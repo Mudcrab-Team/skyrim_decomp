@@ -39,8 +39,8 @@
       "harness": "shadows E round",
       "lane": "internal",
       "best_code": {
-        "kind": "draft",
-        "ref": "drafts/sse-steam-1-7-104/150dbf0.cpp"
+        "kind": "note",
+        "ref": "docs/cookbook-notes/150dbf0-removelightassociations-guard-erase-order.md"
       }
     }
   ]

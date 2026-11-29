@@ -23,8 +23,8 @@
       "harness": "shadows E round",
       "lane": "internal",
       "best_code": {
-        "kind": "draft",
-        "ref": "drafts/sse-steam-1-7-104/150d410.cpp"
+        "kind": "note",
+        "ref": "docs/cookbook-notes/150d410-shadowscenenode-processqueuedlights.md"
       }
     }
   ]

@@ -23,8 +23,8 @@
       "harness": "shadows E round",
       "lane": "internal",
       "best_code": {
-        "kind": "draft",
-        "ref": "drafts/sse-steam-1-7-104/1511980.cpp"
+        "kind": "note",
+        "ref": "docs/cookbook-notes/1511980-resetscene-field-access-hoisting.md"
       }
     }
   ]

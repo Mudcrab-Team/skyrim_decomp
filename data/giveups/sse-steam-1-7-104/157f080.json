@@ -22,8 +22,8 @@
       "harness": "shadows E round",
       "lane": "internal",
       "best_code": {
-        "kind": "draft",
-        "ref": "drafts/sse-steam-1-7-104/157f080.cpp"
+        "kind": "note",
+        "ref": "docs/cookbook-notes/157f080-bsshadowdirectionallight-updatecamera.md"
       }
     }
   ]
