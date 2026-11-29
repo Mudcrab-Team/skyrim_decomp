@@ -240,6 +240,8 @@ def runbook_checklist(root):
 # tools/verifier/attempt exit code for a unit whose include the recipe cannot resolve (not counted as an attempt).
 COMPILE_FAILED_EXIT = 3
 REFUSED_INCLUDE_EXIT = 4
+# The exits that mean the unit was compared (or refused for its own content); any other exit is the host's.
+COMPARE_EXITS = (0, 1, REFUSED_INCLUDE_EXIT, COMPILE_FAILED_EXIT)
 RECORD_CALL = """import json, sys
 sys.path.insert(0, sys.argv[1] + '/tools')
 import record
@@ -318,6 +320,24 @@ def recorded_symbol_hints(task, rvas):
     wanted = {hex(r) for r in rvas}
     return {rec['symbol']: rec['rva'].lower() for rec in task.get('export', {}).get('unit_already_records', [])
             if rec.get('symbol') and str(rec.get('rva', '')).lower() in wanted}
+
+
+def publishable_finding(line):
+    """The finding as a public comment may carry it, or None when nothing publishable is left.
+
+    A lint or origin line quotes code now and then (a brace, a hex run, a path). Dropping the whole line left
+    the contributor with "N more finding(s) not shown" and no way to tell what to fix, so the offending
+    fragments are cut out and the rest of the sentence, with its "fix:" half, stays.
+    """
+    import check
+    text = line[:600]
+    if check.naming_finding_problem(text) is None:
+        return text
+    for pattern, _what in check.NAMING_FINDING_BANNED:
+        text = pattern.sub('...', text)
+    text = check.BYTE_RUN.sub('...', text)
+    text = re.sub(r'(?:\.\.\.[ ,;:-]*){2,}', '... ', text).strip()
+    return text if check.naming_finding_problem(text) is None and text.replace('.', '').strip() else None
 
 
 def scope_problem(files):
@@ -3006,12 +3026,20 @@ class Bot:
                 (task / 'bind-hints.json').write_text(json.dumps(hints, indent=1) + '\n')
         # Units are independent (each task directory has its own lock), and a PR near the function cap has
         # hundreds of them: one after another they outlast the head's chance to stay unchanged.
-        def attempt(task):
+        def attempt_once(task):
             try:
-                ran = self.run([sys.executable, 'tools/verifier/attempt', task, '--agent', 'tools/pr_bot.py', '--no-advisory'],
-                               cwd=self.tree, check=False, timeout=self.config['compare_timeout'])
+                return self.run([sys.executable, 'tools/verifier/attempt', task, '--agent', 'tools/pr_bot.py', '--no-advisory'],
+                                cwd=self.tree, check=False, timeout=self.config['compare_timeout'])
             except subprocess.TimeoutExpired:
                 raise HostFailure(f'verifier host timed out ({tid_of(task)})')
+
+        def attempt(task):
+            ran = attempt_once(task)
+            if ran.returncode not in COMPARE_EXITS:
+                # A host that drops out mid-run fails the units it held with an infrastructure exit. The
+                # second run probes the hosts again and skips the dead one; without it the single exit
+                # discards every other unit's finished comparison once the whole batch ends.
+                ran = attempt_once(task)
             if progress:
                 progress.advance(ran.returncode == 0)
             return ran
@@ -3030,7 +3058,7 @@ class Bot:
         retries = []
         for task, done in zip(tasks, finished):
             code = done.returncode
-            if code not in (0, 1, REFUSED_INCLUDE_EXIT, COMPILE_FAILED_EXIT):
+            if code not in COMPARE_EXITS:
                 # The tool's own last line says why (a bad task row, a missing toolchain); without it every
                 # failure looks the same in the service log.
                 lines = [l for l in done.stderr.decode(errors='replace').splitlines() if l.strip()]
@@ -3068,7 +3096,7 @@ class Bot:
             with ThreadPoolExecutor(max_workers=workers) as pool:
                 tried = pool.map(attempt, (retry for *_, retry in retries))
                 for (task, info, fn, rva, report_path, retry), done in zip(retries, tried):
-                    if done.returncode not in (0, 1, REFUSED_INCLUDE_EXIT, COMPILE_FAILED_EXIT):
+                    if done.returncode not in COMPARE_EXITS:
                         raise HostFailure(f'isolated verifier compare did not complete (exit {done.returncode}, {retry.name})')
                     if done.returncode:
                         shutil.rmtree(retry)
@@ -3931,8 +3959,14 @@ class Bot:
         safe = {}
         for rva, lines in out.items():
             # 220 cut the "fix:" half of a finding off, leaving the contributor the problem without the remedy.
-            shown = [l[:600] for l in dict.fromkeys(lines) if not check.naming_finding_problem(l[:600])]
-            hidden = len(set(lines)) - len(shown)
+            unique = list(dict.fromkeys(lines))
+            shown = [t for t in map(publishable_finding, unique) if t is not None]
+            hidden = len(unique) - len(shown)
+            for line in unique:
+                if publishable_finding(line) is None:
+                    # The comment can only count it; the bot's own log keeps the words for the operator.
+                    print(f'{stamp()} {tag}: precheck finding for 0x{rva:x} withheld from the comment: {line[:600]}',
+                          file=sys.stderr, flush=True)
             safe[rva] = shown + ([f'{hidden} more finding(s) not shown; run `python3 tools/prereview.py` locally']
                                  if hidden else [])
         return safe
@@ -4046,6 +4080,10 @@ class Bot:
             raise Stop('scope check has no run on this head yet')
         if run['status'] != 'completed':
             raise Waiting('scope check has not finished')
+        if run.get('conclusion') == 'cancelled':
+            # A superseded run (the workflow restarts when the PR is marked ready) ends cancelled while its
+            # replacement is about to start; judging the head now would block it for good, as the decision is cached.
+            raise Waiting('scope check was cancelled; waiting for its replacement run')
         if run.get('conclusion') != 'success':
             return dict(blocked, blocked='scope-ci')
         tip = self.run(['git', 'rev-parse', 'origin/main']).stdout.decode().strip()

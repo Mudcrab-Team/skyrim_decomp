@@ -954,9 +954,50 @@ def build_pack(image_bytes, rva, size, identity, names):
             r['at'].append(off + field[0])
     note = add_funclet_references(image_bytes, rva, refs, names) or note
     pdata = [e for e in image.runtime_functions() if rva <= e[0] < rva + size]
-    return {'pack_schema': 1, 'source': 'local-exe', 'identity': dict(identity, name_how=None),
+    pack = {'pack_schema': 1, 'source': 'local-exe', 'identity': dict(identity, name_how=None),
             'bytes_hex': code.hex(), 'instructions': rows, 'references': list(refs.values()),
             'unwind_entries': len(pdata), 'note': note}
+    life = object_lifetimes(image_bytes, rva)
+    if life:
+        pack['object_lifetimes'] = life
+    return pack
+
+
+def object_lifetimes(image_bytes, rva):
+    """The unwind-map states of the function and the destructor each state's funclet calls, or None.
+
+    bind reads this table to place an unwind funclet's calls by position; without it a destructor that
+    only the cleanup path calls stays unbound and the compare reports an unresolved symbol, which a pack
+    from the analysis (the bot's) never does. The image alone is enough: each funclet's own calls name the
+    destructor.
+    """
+    try:
+        import export_pack
+        return export_pack.lifetime_outline(export_pack.ImageFacts(blob=image_bytes), rva)[1]
+    except Exception:  # a reading aid: the pack is still usable without the table
+        return None
+
+
+def upgrade_pack_lifetimes(exe, task):
+    """Add the lifetime table to a task's local packs written before it existed; the paths that changed."""
+    changed = []
+    blob = None
+    for fn in task.get('functions', []):
+        path = Path(fn.get('pack') or '') / 'pack.json'
+        if not fn.get('pack') or not path.is_file():
+            continue
+        try:
+            pack = json.loads(path.read_text())
+        except ValueError:
+            continue
+        if pack.get('source') != 'local-exe' or 'object_lifetimes' in pack:
+            continue
+        blob = blob or Path(exe).read_bytes()
+        life = object_lifetimes(blob, parse_rva(fn['rva']))
+        pack['object_lifetimes'] = life
+        path.write_text(json.dumps(pack, indent=1) + '\n')
+        changed.append(str(path))
+    return changed
 
 
 def pack_listing(pack):
@@ -2350,6 +2391,18 @@ def merge_header_additions(text, blocks):
     return '\n'.join(head + rest)
 
 
+def enginefixes_hints(repo, fns):
+    """Lines giving the name aers/EngineFixesSkyrim64 uses for a function, from the committed table
+    data/enginefixes-names.tsv; nothing, silently, when it is absent or knows none of them."""
+    try:
+        import enginefixes_names
+        table, _label = enginefixes_names.load(Path(repo) / 'data/enginefixes-names.tsv')
+        return [f'EngineFixes name for 0x{fn["rva"]:x}: {table[fn["rva"]][0]} (a community guess, not evidence; '
+                f'if you use it, label it {table[fn["rva"]][1]})' for fn in fns if fn['rva'] in table]
+    except Exception:  # an optional hint must never stop `start`
+        return []
+
+
 def pdb_hints(repo, fns):
     """Lines naming the CrashLogger-PDB layout header (and names) of the functions, from the committed
     reconstruction/generated output; nothing, silently, when that is absent or knows none of them."""
@@ -2745,7 +2798,7 @@ def start(ctx, args, quiet=False):
                     + (' and decomp.c (untrusted hint)' if (Path(p) / 'decomp.c').is_file() else ''))
         if sibling:
             ctx.say(f'sibling source pointers (FNV; shape and names only, never evidence): {tdir / "sibling.md"}')
-        for line in pdb_hints(ctx.repo, fns):
+        for line in pdb_hints(ctx.repo, fns) + enginefixes_hints(ctx.repo, fns):
             ctx.say(line)
         if cls:
             for line in symbol_name_hints(ctx.repo, cls, fns):
@@ -3064,6 +3117,7 @@ def run_compare(ctx, ident=None, root=None, retry=True, quiet=False, draft_rva=N
     number = len([p for p in runs.glob('[0-9][0-9][0-9]')]) + 1 if runs.is_dir() else 1
     out = runs / f'{number:03d}'
     refresh_symbols(ctx, tdir, task['build_id'])
+    upgrade_pack_lifetimes(exe, task)
     warnings = pdb_warnings(ctx, task, root)
     for w in warnings:
         say(f'PDB warning (advisory; a byte match decides): {w}')

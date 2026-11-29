@@ -276,6 +276,16 @@ So the bloom colour is `b = k_r × S_b × Σ_j w_j Σ_i w_i max(c_ji / k_r − T
 - **Static only.** No runtime trace and no visual claim. A frame capture or a runtime watch would settle the open points on sampler states, blend states and render targets.
 - Caller lists come from searches for direct calls and direct address uses. Calls through pointers and aliased writes can be missed.
 
+## Amendment (2026-11-25, from SPEC-2, UNREVIEWED): volumetric default, pre-effects and earlier slots
+
+**Scope.** Two statements of L07 and one limit of L08. Addresses are RVAs. Static only. No visual result is claimed. Source: [spec-hdr-output-retail-facts.md](spec-hdr-output-retail-facts.md), sections 8 and 14. That merged file had no separate review of its final wording. Evidence: separate `claude-sonnet-5-5` runs (the author, reviewer, second binary check and finalizer of that specification).
+
+1. **L07, volumetric gate (completion that changes the reading).** "Before it calls `PostProcessing`, it runs the volumetric-lighting effects (`0x153df60` and `0x15403f0`) only if byte `0x3435f44` and a manager object field are set (the image value of the byte is 0)." The condition and the image value are correct. **Verified:** start-up code writes the byte from `bVolumetricLightingEnable` (compiled 1) (`0x1531009`). A per-scene function (`0x15312d0`) disables the effects when the byte `0x343635e` is set, or when `bVolumetricLightingDisableInterior` (compiled 1) is set and byte `0x3436311` is nonzero. `0x657c90` stores that byte (`0x65803b`): 1 when the pointer at `+0xc0` of the object at `[0x32303b8]` is nonzero, or when the current world space flag byte `+0xa0` has bit `0x40` or `0x20`. So with defaults the steps **run** outdoors, except in such world spaces, and do not run in interiors (**inferred** from community field names). The console command `ToggleVolumetricLighting` can flip byte `0x3435f44`.
+2. **L07, `0x14edfd0` (resolution).** "It also calls `0x14edfd0` (not traced)" is answered. **Verified:** the function runs indirect lighting (`bIndEnable`, off by default), image-based lens flare (`bIBLFEnable`, on by default) and the additive composite of lens flare and volumetrics onto the scene (`0x1540ae0`), and copies the result back to target 1 when needed. All of this precedes `PostProcessing`.
+3. **L08, earlier slots (resolution).** "**Medium** for `t1` when earlier slots are active (their identity was not resolved)." The earlier slots are 0 world map, 1 refraction and 2 FXAA. Slots 3 to 7 are deferred while `usesLDR` is set, which is its default; the console command `TogglePostponeBlurryEffect` can clear it, and then they also precede the HDR effect.
+
+**Confidence: high**, except where item 1 says inferred. The original text stays unchanged. This amendment supersedes it for the statements named here only.
+
 ## Independent review
 
 Reviewer: a separate fresh-context run of `claude-sonnet-5-5`. The reviewer is not the author. A Sol run was not available because of a usage limit. **Disclosure:** before it started, the reviewer read a memory note that summarised the author's claims. It used the note as a pointer to the topic and re-derived each item from the binary. Its agreement on points that the note states is slightly weaker than a fully blind result. It saved its independent results before it opened the text under review. It did not open the author's work directory before that.
@@ -305,3 +315,11 @@ Verdict: **7 confirmed, 5 corrected, 1 unverified and cut.** The groups L11 and 
 Source exposure of the review: mixed. The reviewer used the pinned executable, the shipped shader package, the committed name and layout tables and published findings. It did not open a game plugin. This is a static review. It is not match evidence for any function, and it does not decide transfer eligibility.
 
 Reviewer and outcome: Reviewed independently by a separate fresh-context `claude-sonnet-5-5` run. Outcome: 7 confirmed, 5 corrected, 1 unverified and cut, 0 rejected. Static evidence only. Transfer status: UNREVIEWED.
+
+## Amendment (2026-11-25, UNREVIEWED): eye-adaptation step sign at rate 0
+
+**Scope.** One sentence of L02. Static only. No visual result is claimed. Source: [spec-near-lighting-retail-facts.md](spec-near-lighting-retail-facts.md), section 13. That merged file had no separate review of its final wording. Evidence: two separate `claude-sonnet-5-5` runs decoded the adapt pixel shaders (groups 32 and 34); one of them also re-read the parameter update at `0x153daeb–0x153dbe3`.
+
+1. **L02 (correction).** "With `T = 0` both adapt rates are 0, and each channel moves only by the `1/256` floor per adapt draw." is replaced by: "With `T = 0` both adapt rates are 0, and neither channel moves." The shader takes the step sign from `Δ × r_i`, not from `Δ`. The L01 statement about the `1/256` floor applies to nonzero rates.
+
+**Confidence: high.** The original text above stays unchanged. This amendment supersedes it for the statements named here only.

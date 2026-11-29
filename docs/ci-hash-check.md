@@ -122,8 +122,14 @@ A linked PE does not retain the original COFF relocations. The local extractor i
 four-byte reference fields (including REL32 trailing-immediate variants), four-byte direct calls
 (including self calls) and branches outside the function. It also infers the four-byte TLS
 section offset in a local-static guard or in an access to the block obtained through the image's
-TLS index. A block access may encode the offset as a memory displacement or add it to the block
-pointer. Other internal branches and unrelated immediates stay unmasked.
+TLS index. A block access may encode the offset as a memory displacement, add it to the block
+pointer (either operand order) or use it as the index of a `[block + offset]` operand. The block and
+offset registers are followed through conditional branches and, for non-volatile registers, through
+calls; an unconditional jump or return ends the run. Other internal branches and unrelated immediates
+stay unmasked. A function that passes the local comparator but reports `no-target` or `mismatch` only
+because a thread-local field was not inferred is a normaliser defect: fix the normaliser and regenerate
+the rows. It is never a contributor strike (the ledger in `data/contributor-strikes.json` is written
+only by a maintainer, for a claim the completed comparison contradicts).
 This is labelled `linked-reference-inference`, **not a claim of recovered original relocations**.
 Other relocation forms, linker transformations and unusual instruction streams can require additional
 local evidence. An optional private layout file can supply comparator-checked fields; it never
@@ -167,6 +173,8 @@ target's size, committed layout and digest fixed. CI uses the first recipe path 
 typically on the `Recipe:` line, and falls back to the default v141 recipe if the unit names none.
 The selected recipe must be approved by the trusted target-hash manifest. A recipe-only edit
 triggers a compile, and the regression check uses the declared recipe at each revision.
+A prose-only edit asks for no compile, except in a unit that claims a function with a published target that is not
+matched at base: that function has no accepted record to carry, so the unit is compiled and the function gets its row.
 Unknown or unsupported bindings remain `no-target`. A compact claim may also name the decorated
 symbol or the full template specialization. The checker tests that definition even when other
 definitions have the same hash. A claim that selects no matching definition or several identical

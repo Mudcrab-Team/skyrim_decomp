@@ -267,6 +267,16 @@ Published corrections stay in force.
 - **Unverified.** The independent review did not re-read the technique-level reach of the Lighting setup (it rests on #946 and #1003), the grass PS multiply by `k`, the other 15 `k` readers or the derivation of `q`.
 - **Verified.** The overlaps with earlier findings were re-read and agree: the `1/fGamma` constant, the SunlightScale product in the Lighting writer, the IMAD lerp, and the Lighting `k` expression (exterior-fog finding, `E = S × (L − k × M)`). Two items that earlier findings left unverified are now resolved: the active target format by setting (G02) and the pixel-side use of the global boosts (G05).
 
+## Amendment (2026-11-25, from SPEC-2, UNREVIEWED): earlier effect slots and `usesLDR`
+
+**Scope.** Two statements of G01 and the open lists that repeat them. Addresses are RVAs. Static only. No visual result is claimed. Source: [spec-hdr-output-retail-facts.md](spec-hdr-output-retail-facts.md), sections 8 and 14. That merged file had no separate review of its final wording. Evidence: separate `claude-sonnet-5-5` runs (the author, reviewer, second binary check and finalizer of that specification).
+
+1. **G01, open items (resolution).** "**Unverified.** The identity of slots 0 to 7, the default state of `usesLDR`, and whether a stock exterior frame uses the deferred branch." is answered. **Verified.** `usesLDR` (manager `+0x210`) is 1 from the manager constructor (`0x14ed449`). The one other direct writer found is the console command `TogglePostponeBlurryEffect` (`tpbe`, handler `0x380340`), which flips it. The slots are 0 world map, 1 refraction, 2 FXAA, 3 depth of field, 4 none registered, 5 radial blur, 6 full-screen blur and 7 double vision. With defaults, slots 3 to 7 take the deferred branch after the HDR effect. Each does work only when it reports active.
+2. **G01, slot 34 (resolution).** "**Inferred.** Slot 34 is the non-HDR alternative. Its class was not resolved here." is replaced by: "**Verified.** Slot 34, the non-HDR alternative, is an effect built on the copy shader (`ISCopy`)."
+3. **Open lists.** The entries "manager effect slots 0 to 7 and 34" and "the default of `usesLDR`" in "Negative results and limitations" and in the amendment of 2026-11-25 are answered by items 1 and 2. All run-time values stay open.
+
+**Confidence: high.** The original text stays unchanged. This amendment supersedes it for the statements named here only.
+
 ## Independent review
 
 Reviewer: a separate fresh-context run of `claude-sonnet-5-5`. The reviewer is not the author. A Sol run was not available because of usage limits. The reviewer ran from 02:03 to 02:22 CST on 2026-11-24. It saved an independent extraction for the format, the HDR passes, the adaptation rule, the SunlightScale readers and the setting names before it read the body of the text under review.
@@ -326,3 +336,12 @@ The original text above stays unchanged. The amendment supersedes it for these t
 **Open lists after this amendment.** These entries of G03, G04, G05, G08 and "Negative results and limitations" are now answered: the meaning of `T` (item 2), the first-frame adapted texture (item 11), the native names of `t0` and `t1` (item 6) and the frame order of the modifier apply and normaliser (item 10). The adapted texture size is 2 by 2 (1 by 1 with `bUseMultipleLuminanceReferences` 0). Still open: manager effect slots 0 to 7 and 34, the default of `usesLDR`, all runtime values and visual results, and the constants `cb12[43]` and `cb12[44]` (dynamic resolution).
 
 The original text above stays unchanged. This amendment supersedes it for the statements listed above only.
+
+## Amendment (2026-11-25, UNREVIEWED): eye-adaptation step sign at rate 0
+
+**Scope.** The G04 step rule and item 3 of the earlier amendment of 2026-11-25. Addresses are RVAs. Static only. No visual result is claimed. Source: [spec-near-lighting-retail-facts.md](spec-near-lighting-retail-facts.md), section 13. That merged file had no separate review of its final wording. Evidence: two separate `claude-sonnet-5-5` runs (the review of the specification and its finalizer) decoded the adapt pixel shaders (groups 32 and 34). The finalizer also re-read the parameter update at `0x153daeb–0x153dbe3`.
+
+1. **G04, step rule (correction).** In the sentence "For each of two channels `i` it computes `Δ = n − p`, `step = sign(Δ) × min(|Δ|, max(|Δ × r_i|, 1/256))` and `out = p + step`.", the step reads `step = sign(Δ × r_i) × min(|Δ|, max(|Δ × r_i|, 1/256))`. The shader takes the sign from the product, and the sign of 0 is 0. For a positive rate both forms give the same result.
+2. **Amendment of 2026-11-25, item 3 (correction).** "The `1/256` floor applies even when the rate is 0. Each channel still moves by `min(|Δ|, 1/256)` per adapt draw." is replaced by: "At rate 0 the channel does not move. For a nonzero `Δ × r_i` the `1/256` floor applies, bounded by `|Δ|`." With `T = 0` the parameter update gives `r_x = r_y = 0`.
+
+**Confidence: high.** The original text above stays unchanged. This amendment supersedes it for the statements named here only.

@@ -88,9 +88,8 @@ def against_main(root, main, head, *, incoming_only=False):
 
     A PR is checked against the base it was opened on. When another PR lands on main afterwards, the
     two can repeat an RVA although neither check saw the other, so the bot asks this at merge time.
-    Units the PR deletes, and units where the PR itself removed the marker, no longer count on main's
-    side. With incoming_only, return only the paths that the PR introduces for each colliding RVA,
-    leaving main's copies out of the result.
+    Units the PR deletes no longer count on main's side. With incoming_only, return only the paths
+    that the PR introduces for each colliding RVA, leaving main's copies out of the result.
     """
     base = git_lines(root, 'merge-base', main, head)[0]
     paths = ('--', 'reconstruction/*.cpp')
@@ -102,10 +101,9 @@ def against_main(root, main, head, *, incoming_only=False):
     found = {}
     for rva, units in at_head.items():
         mine = {u for u in units if u in added and u not in on_main.get(rva, ())}
-        # A unit that marked the RVA when the PR began and no longer does at its head had the marker
-        # removed by the PR; the merge carries that removal, so it is not a second claim.
-        dropped = set(at_base.get(rva, ())) - units
-        others = set(on_main.get(rva, ())) - gone - mine - dropped
+        # A unit the PR edited to drop this marker (the marker moved to a new unit) no longer holds the RVA.
+        released = {u for u in at_base.get(rva, ()) if u not in units}
+        others = set(on_main.get(rva, ())) - gone - mine - released
         if mine and others:
             found[rva] = sorted(mine if incoming_only else mine | others)
     return dict(sorted(found.items()))
