@@ -11,7 +11,7 @@
 
 ## What differed
 An earlier draft sat at 644/656. The text literals the listing references had been invented instead of read from the image, and one of them was kept in a local character array. The array length is the literal length, so the invented 17-byte literal compiled to a 16-byte vector copy plus one byte where the image copies a 4-byte word as well, a 10-byte size gap.
-The two CrashLogger names for this address and for the part from the "return register" line on (0x14a0c40) are one function; no unwind entry starts at 0x14a0c40, so it is no unit of its own. The function is a script stack dump, not a shadow scene node method.
+The two CrashLogger names for this address and for the part from the return-register line on (0x14a0c40) are one function; no unwind entry starts at 0x14a0c40, so it is no unit of its own. The function is a script stack dump, not a shadow scene node method.
 
 ## Spellings tried that did not help
 - Keeping the invented literals and padding the array with digits to a guessed length.
