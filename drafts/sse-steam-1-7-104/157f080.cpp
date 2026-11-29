@@ -14,7 +14,8 @@
 #include "include/157f080/BSShadowDirectionalLight_157f080.h"
 
 
-// Cross, GetScrapHeap, UnitizeLocal, BuildSectionCorners, SnapToCell, StorePlane, ProjectedPoint: GUESS(low); helpers named by their role, Cross takes its body from the sibling listed above
+// Cross: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); the body follows the sibling's NiPoint3 cross product listed above
+// GetScrapHeap, UnitizeLocal, BuildSectionCorners, SnapToCell, StorePlane, ProjectedPoint: GUESS(low); helpers named by their role
 // g_activeShadowDistance, g_shadowMapResolution, g_sunTimerMode, g_realDeltaTime, fSunShadowUpdateTime: GUESS(low); the engine values the sun update reads
 // fShadowDistance, fFirstSliceDistance, fSplitOverlap, bDirShadowMapFullViewPort: GUESS(low); shadow settings read by their setting names
 // g_upAxis, g_screenPointInit, g_accumulatorMask: GUESS(low); the world up vector, the start value of a projected point and the shared accumulator value
