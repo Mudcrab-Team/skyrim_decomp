@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x7ae170",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Plain bool return of the flag-is-false compare after the null test: 23 bytes, null arm placed as fall-through (rule 2 reorder not yet applied).",
+        "Full-width local holding the compare, returned as bool (rule 66): still 23 bytes, same branch flip.",
+        "Handler in a local, non-null arm first, full-width local compare (rules 2 and 66): branch shape matches, 7 of 24 bytes, pointer in the wrong scratch.",
+        "Zero-valued full-width local as the comparand with a bool result: no gain, still 23 bytes.",
+        "Zero held in a uint32 local, then compared to the flag byte: 23 bytes, the compiler folds the zero into an immediate compare.",
+        "Flag typed as a byte with a byte-typed zero local (rule style): same 23-byte output.",
+        "Zero in a small inline member function on the handler struct, early return for null handler: same 23 bytes.",
+        "Single result local, true by default and set only when the handler exists: same 23 bytes."
+      ],
+      "still_differs": "The target loads the handler into the second scratch register and zeroes the accumulator before the flag compare, comparing the flag byte against the low accumulator byte. Ours loads into the accumulator and compares against an immediate zero, one byte shorter.",
+      "suspected_cause": "The original probably compares the flag against a non-constant zero, such as a value returned by an out-of-line or differently typed helper, so the compiler cannot fold it into an immediate.",
+      "model": "claude-haiku-5-5+claude-sonnet-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

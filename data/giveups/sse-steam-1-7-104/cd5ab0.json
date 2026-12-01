@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xcd5ab0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Plain clamp with one tail call: size 61 vs 57, the lower compare loads its constant into a register.",
+        "Early return in the upper branch with negated lower test: size 57, one mismatch, vtable load before the 1.0 store. Best.",
+        "Reversed outer test with the negated lower test: size 61, regressed to 29 of 57 matching bytes.",
+        "Early-return form with the tail call duplicated in each branch (rule 34 style). The vtable load is still hoisted above the 1.0 store.",
+        "Local copy of the clamped value, stored twice. Size grew to 61 bytes (rule 42 style), so it was worse.",
+        "else-if chain with one shared tail call. Same 57 bytes, with the same two instructions in the wrong order.",
+        "Two separate ifs testing the member after the store (rule 58 style), not an else-if: same 57 bytes, vtable load still before the 1.0 store.",
+        "Clamp through an inline static helper writing a float reference, then the call: identical object code, 54 of 57."
+      ],
+      "still_differs": "Only the upper-clamp branch differs. The target stores the 1.0 immediate into the volume member and then loads the vtable pointer. The candidate does the two in the opposite order. Size, the lower branch and both compares match: 54 of 57 bytes.",
+      "suspected_cause": "The scheduler in the pinned compiler moves the vtable load ahead of the store in the duplicated tail block, whatever the source spelling, even with volatile. The original was probably built with different scheduling settings or a different compiler build, or the call was not a plain virtual call through this; a permuter run is the next step.",
+      "model": "claude-haiku-5-5+claude-sonnet-5-5+claude-opus-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

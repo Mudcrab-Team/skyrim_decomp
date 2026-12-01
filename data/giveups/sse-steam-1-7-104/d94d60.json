@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd94d60",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Plain 16-bit flag fields with a null-checked branch on the state pointer; 48 bytes, both loads narrowed to byte width.",
+        "Flag words as 16-bit bit-field structs (rule 52 idea); still 48 bytes, loads still byte-wide, no gain.",
+        "Copy the 16-bit flag word into a local, then test the bit; still 48 bytes, no gain.",
+        "Plain shift-and-mask on the 16-bit flag members: the compiler narrowed to byte loads and a byte shift (48 bytes, target 50).",
+        "Rule 16, by-value bit-index helper taking 16-bit word and bit: same byte-narrowed result.",
+        "Helper with a 16-bit intermediate shifted value, mask in helper: same byte-narrowed result.",
+        "Helper returning the 16-bit shifted value, caller masks with 1: same byte-narrowed result."
+      ],
+      "still_differs": "Control flow and the first two loads match. The target loads each flag as a 16-bit word and shifts the 16-bit register. The candidate loads a byte and shifts the byte register. The result is 48 bytes against 50.",
+      "suspected_cause": "The flag member is probably wider or typed differently (for example a 32-bit field or bit-field struct read through a 16-bit view), so the compiler keeps the full 16-bit width.",
+      "model": "claude-haiku-5-5+claude-sonnet-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
