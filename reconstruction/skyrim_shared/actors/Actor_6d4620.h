@@ -1,25 +1,29 @@
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original, from the pinned image listing.
-// Actor, ActorInventorySlot, inventorySlot, Function6d4620: GUESS(low)
-// Function164140 (callee, takes the slot address and returns a pointer or null): GUESS(low)
+// Source exposure: mixed (pinned image listing; community source).
+// Code origin: original, from the pinned image listing; extraList from community declarations; adapted bodies: Actor::GetExtraList (the sibling's one-line accessor).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_006a0000_o2.cpp:38688
+// ExtraDataList, extraList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GetExtraList: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
+// Actor, Function6d4620, Function164140: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-// Embedded sub-object at 0x70 of Actor; contents unknown.
-class ActorInventorySlot
+class ExtraDataList
 {
 public:
+    void* Function164140();  // 0x164140; returns an entry or null
+
     std::uint64_t unk00;
 };
-
-ActorInventorySlot* Function164140(ActorInventorySlot* a_slot);
 
 class Actor
 {
 public:
     bool Function6d4620();  // 0x6d4620
+
+    ExtraDataList* GetExtraList() { return &extraList; }
 
     std::uint64_t unk00;
     std::uint64_t unk08;
@@ -35,7 +39,7 @@ public:
     std::uint64_t unk58;
     std::uint64_t unk60;
     std::uint64_t unk68;
-    ActorInventorySlot inventorySlot;  // 0x70
+    ExtraDataList extraList;  // 70
 };
 
-static_assert(offsetof(Actor, inventorySlot) == 0x70, "Actor::inventorySlot offset");
+static_assert(offsetof(Actor, extraList) == 0x70, "Actor::extraList offset");
