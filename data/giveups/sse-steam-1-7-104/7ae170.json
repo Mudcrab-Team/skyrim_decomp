@@ -6,17 +6,15 @@
     {
       "category": "register-schedule",
       "tried": [
-        "Plain bool return of the flag-is-false compare after the null test: 23 bytes, null arm placed as fall-through (rule 2 reorder not yet applied).",
-        "Full-width local holding the compare, returned as bool (rule 66): still 23 bytes, same branch flip.",
-        "Handler in a local, non-null arm first, full-width local compare (rules 2 and 66): branch shape matches, 7 of 24 bytes, pointer in the wrong scratch.",
-        "Zero-valued full-width local as the comparand with a bool result: no gain, still 23 bytes.",
-        "Zero held in a uint32 local, then compared to the flag byte: 23 bytes, the compiler folds the zero into an immediate compare.",
-        "Flag typed as a byte with a byte-typed zero local (rule style): same 23-byte output.",
-        "Zero in a small inline member function on the handler struct, early return for null handler: same 23 bytes.",
-        "Single result local, true by default and set only when the handler exists: same 23 bytes."
+        "Null check first, flag compared to a literal zero: 23 bytes, 4 of 24 aligned.",
+        "Null check first, flag compared to a zero local: still 23 bytes, 4 of 24 aligned.",
+        "Non-null branch first with a zero local: 23 bytes, 7 of 24 aligned, best so far.",
+        "Bool result local with the compare folded into it: 23 bytes, 7 of 24 aligned, no gain.",
+        "Early return on null, then compare the flag byte with a zero local. The optimizer folded it to a compare with an immediate, giving 23 bytes.",
+        "Bool locals (zero-initialised, null-flag reuse, ternary). The same folding happened."
       ],
-      "still_differs": "The target loads the handler into the second scratch register and zeroes the accumulator before the flag compare, comparing the flag byte against the low accumulator byte. Ours loads into the accumulator and compares against an immediate zero, one byte shorter.",
-      "suspected_cause": "The original probably compares the flag against a non-constant zero, such as a value returned by an out-of-line or differently typed helper, so the compiler cannot fold it into an immediate.",
+      "still_differs": "The target loads the pointer into the rdx register, zeroes eax, and compares the flag byte against al. Our code loads into rax and compares against an immediate zero, so it is 23 bytes against 24.",
+      "suspected_cause": "The zero is likely a live value the compiler cannot fold, such as an inlined helper's result or a field of another type. The compare against a register suggests a non-constant source.",
       "model": "claude-haiku-5-5+claude-sonnet-5-5",
       "harness": "sr.cmd",
       "lane": "contributor",
