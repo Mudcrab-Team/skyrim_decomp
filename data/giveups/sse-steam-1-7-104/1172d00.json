@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1172d00",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "Tag word stored in the constructor body: the compiler sinks it to the end. Gave 11 of 62 bytes.",
+        "Tag word and zero fields as default member initialisers: zeros hoisted above vtable stores. Gave 39 of 62.",
+        "Tag word as initialiser, zeros in body: count store moves after derived vtable store. Gave 25 of 62.",
+        "Base count set in base constructor body instead of initialiser: no change. Gave 25 of 62.",
+        "Default member initialiser for the 5 and a body store for the count in the base: the store of 5 comes after the first vtable store, as in the draft.",
+        "Added a middle base class holding the 5 and its padding word: compiled once the offsets were fixed, but the output order was unchanged.",
+        "Constructor-body assignment of the 5 in the middle class: identical output.",
+        "Rebuilt the layout from community headers: state type 5 set by base initialiser, hash table member with sentinel at 30. All instruction bytes identical."
+      ],
+      "still_differs": "Only the derived vtable relocation: the local bind hint maps the derived vtable symbol to the base vtable's address, but the target stores a different vtable.",
+      "suspected_cause": "An old local bind hint from an earlier drafter's first run sends the derived vtable to the base vtable address; the source itself matches.",
+      "model": "claude-haiku-5-5+claude-sonnet-5-5+claude-opus-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
