@@ -1,4 +1,5 @@
 // Source exposure: mixed (pinned image listing; community headers).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original, from the pinned image listing.
 // BSGeometry, BSGeometry::UpdateSelectedDownwardPass, NiUpdateData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiParticleMeshes, Functionf15d40, unk158, updateTime: GUESS(low)
