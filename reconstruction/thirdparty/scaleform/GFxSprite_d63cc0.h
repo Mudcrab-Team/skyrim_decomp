@@ -1,56 +1,71 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original, from the pinned image listing.
-// GFxSprite, Functiond63cc0, GFxSpriteRecord, VirtualSlot00 to VirtualSlot32: GUESS(low)
+// GFxSprite, Eventd63cc0, Eventd63cc0::id, Eventd63cc0::unk04, Eventd63cc0::unk08, Eventd63cc0::unk0C, Eventd63cc0::unk0D, Eventd63cc0::Eventd63cc0, GFxSprite::Slot00..GFxSprite::Slot20, GFxSprite::Functiond63cc0: GUESS(low)
 #pragma once
 
+#include <cstddef>
 #include <cstdint>
 
-struct GFxSpriteRecord
+struct Eventd63cc0
 {
-    std::uint64_t value00;  // 00
-    std::uint32_t value08;  // 08
-    std::uint8_t  value0C;  // 0C
-    std::uint8_t  value0D;  // 0D
-    std::uint16_t pad0E;    // 0E
+    Eventd63cc0(std::uint32_t eventId, std::uint32_t field04, std::uint32_t field08, std::uint8_t field0C, std::uint8_t field0D) :
+        id(eventId),
+        unk04(field04),
+        unk08(field08),
+        unk0C(field0C),
+        unk0D(field0D)
+    {}
+
+    std::uint32_t id;     // 00
+    std::uint32_t unk04;  // 04
+    std::uint32_t unk08;  // 08
+    std::uint8_t  unk0C;  // 0C
+    std::uint8_t  unk0D;  // 0D
 };
-static_assert(sizeof(GFxSpriteRecord) == 0x10, "GFxSpriteRecord size");
+
+static_assert(offsetof(Eventd63cc0, id) == 0x00, "Eventd63cc0::id offset");
+static_assert(offsetof(Eventd63cc0, unk04) == 0x04, "Eventd63cc0::unk04 offset");
+static_assert(offsetof(Eventd63cc0, unk08) == 0x08, "Eventd63cc0::unk08 offset");
+static_assert(offsetof(Eventd63cc0, unk0C) == 0x0C, "Eventd63cc0::unk0C offset");
+static_assert(offsetof(Eventd63cc0, unk0D) == 0x0D, "Eventd63cc0::unk0D offset");
+static_assert(sizeof(Eventd63cc0) == 0x10, "Eventd63cc0 size");
 
 class GFxSprite
 {
 public:
-    virtual void VirtualSlot00();                             // slot 00
-    virtual void VirtualSlot01();                             // slot 01
-    virtual void VirtualSlot02();                             // slot 02
-    virtual void VirtualSlot03();                             // slot 03
-    virtual void VirtualSlot04();                             // slot 04
-    virtual void VirtualSlot05();                             // slot 05
-    virtual void VirtualSlot06();                             // slot 06
-    virtual void VirtualSlot07();                             // slot 07
-    virtual void VirtualSlot08();                             // slot 08
-    virtual void VirtualSlot09();                             // slot 09
-    virtual void VirtualSlot10();                             // slot 10
-    virtual void VirtualSlot11();                             // slot 11
-    virtual void VirtualSlot12();                             // slot 12
-    virtual void VirtualSlot13();                             // slot 13
-    virtual void VirtualSlot14();                             // slot 14
-    virtual void VirtualSlot15();                             // slot 15
-    virtual void VirtualSlot16();                             // slot 16
-    virtual void VirtualSlot17();                             // slot 17
-    virtual void VirtualSlot18();                             // slot 18
-    virtual void VirtualSlot19();                             // slot 19
-    virtual void VirtualSlot20();                             // slot 20
-    virtual void VirtualSlot21();                             // slot 21
-    virtual void VirtualSlot22();                             // slot 22
-    virtual void VirtualSlot23();                             // slot 23
-    virtual void VirtualSlot24();                             // slot 24
-    virtual void VirtualSlot25();                             // slot 25
-    virtual void VirtualSlot26();                             // slot 26
-    virtual void VirtualSlot27();                             // slot 27
-    virtual void VirtualSlot28();                             // slot 28
-    virtual void VirtualSlot29();                             // slot 29
-    virtual void VirtualSlot30();                             // slot 30
-    virtual void VirtualSlot31();                             // slot 31
-    virtual void VirtualSlot32(GFxSpriteRecord* a_record);   // slot 32
+    virtual void Slot00();  // 00
+    virtual void Slot01();  // 08
+    virtual void Slot02();  // 10
+    virtual void Slot03();  // 18
+    virtual void Slot04();  // 20
+    virtual void Slot05();  // 28
+    virtual void Slot06();  // 30
+    virtual void Slot07();  // 38
+    virtual void Slot08();  // 40
+    virtual void Slot09();  // 48
+    virtual void Slot0A();  // 50
+    virtual void Slot0B();  // 58
+    virtual void Slot0C();  // 60
+    virtual void Slot0D();  // 68
+    virtual void Slot0E();  // 70
+    virtual void Slot0F();  // 78
+    virtual void Slot10();  // 80
+    virtual void Slot11();  // 88
+    virtual void Slot12();  // 90
+    virtual void Slot13();  // 98
+    virtual void Slot14();  // A0
+    virtual void Slot15();  // A8
+    virtual void Slot16();  // B0
+    virtual void Slot17();  // B8
+    virtual void Slot18();  // C0
+    virtual void Slot19();  // C8
+    virtual void Slot1A();  // D0
+    virtual void Slot1B();  // D8
+    virtual void Slot1C();  // E0
+    virtual void Slot1D();  // E8
+    virtual void Slot1E();  // F0
+    virtual void Slot1F();  // F8
+    virtual void Slot20(const Eventd63cc0& event);  // 100
 
     void Functiond63cc0();
 };

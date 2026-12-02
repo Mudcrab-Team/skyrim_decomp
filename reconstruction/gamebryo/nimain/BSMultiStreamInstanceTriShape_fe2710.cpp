@@ -1,25 +1,21 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: binary-analysis (the pinned image listing)
 // Code origin: original, from the pinned image listing.
-// 0xfe2710 BSMultiStreamInstanceTriShape::Functionfe2710
-// CI hash: 0xfe2710 ?Functionfe2710@BSMultiStreamInstanceTriShape@@QEAAHXZ
 // Adapted bodies: none
+// SPDX-License-Identifier: CC0-1.0
+// 0xfe2710 BSMultiStreamInstanceTriShape::Functionfe2710
 #include "BSMultiStreamInstanceTriShape_fe2710.h"
 
-// Sums the weights of the enabled, non-null entries in the entry array. Returns 0 when the array is empty.
-int BSMultiStreamInstanceTriShape::Functionfe2710()
+// Sum values from active entries in the shape's instance array.
+std::uint32_t BSMultiStreamInstanceTriShape::Functionfe2710() const
 {
-    int sum = 0;
-    std::uint64_t remaining = entryCount;
-    if (static_cast<std::uint32_t>(remaining) != 0) {
-        BSMultiStreamInstanceTriShapeEntry** cursor = entries;
-        do {
-            BSMultiStreamInstanceTriShapeEntry* entry = *cursor;
-            if (entry && entry->enabled) {
-                sum += entry->weight;
-            }
-            ++cursor;
-            --remaining;
-        } while (remaining != 0);
+    std::uint32_t total = 0;
+    for (std::uint32_t i = 0; i < itemCount; ++i)
+    {
+        Entry* entry = items[i];
+        if (entry && entry->active)
+        {
+            total += entry->value;
+        }
     }
-    return sum;
+    return total;
 }
