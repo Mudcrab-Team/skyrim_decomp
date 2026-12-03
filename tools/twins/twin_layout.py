@@ -163,11 +163,21 @@ def opaque_array(decl, name, lay):
     return (n, lay.sizes[name] // n) if n and lay.sizes[name] % n == 0 else None
 
 
+def remove_decl(text, start, end):
+    """`text` without the declaration at [start, end); a line left holding only its comment goes too."""
+    line_start = text.rfind('\n', 0, start) + 1
+    line_end = text.find('\n', end)
+    line_end = len(text) if line_end < 0 else line_end
+    if not text[line_start:start].strip() and re.fullmatch(r'\s*(?://[^\n]*)?', text[end:line_end]):
+        return text[:line_start] + text[line_end + 1:]
+    return text[:start] + text[end:]
+
+
 def set_count(text, decl, name, count):
     """`name[...]` declared with `count` elements; the declaration is removed when `count` is 0."""
     start, match = member_at(text, decl, name)
     if not count:
-        return text[:start] + text[match.end():]
+        return remove_decl(text, start, match.end())
     old = text[match.start():match.end()]
     new = re.sub(r'\[\s*([^\]]+)\s*\]',
                  lambda m: '[' + (hex(count) if m[1].strip().lower().startswith('0x') else str(count)) + ']', old)
@@ -241,7 +251,7 @@ def relocate(cls_text, moves, check_texts=(), *, headers=(), used=()):
                              lambda m: '[' + (hex(count) if m[1].strip().lower().startswith('0x') else str(count)) + ']', old)
                 text = text[:match.start()] + new + text[match.end():]
             else:
-                text = text[:start] + text[match.end():]
+                text = remove_decl(text, start, match.end())
         elif delta > 0:
             start, _ = member_at(text, by_name[name][1], name)
             padding = f'unsigned char padTwin{original.offsets[name]:X}[{delta}];'

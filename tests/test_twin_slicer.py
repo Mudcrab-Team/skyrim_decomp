@@ -214,6 +214,14 @@ class LayoutCommentTests(unittest.TestCase):
         self.assertIn('unknown00[5]', text)
         self.assertNotIn('padTwin30', text)
         self.assertEqual(delta, -16)
+        # the emptied array leaves no blank or comment-only line behind
+        self.assertEqual(text, 'class A {\npublic:\n    bool F() const;\n    std::uint64_t unknown00[5];\n    bool flag;\n};')
+
+    def test_removed_declaration_takes_its_offset_comment_along(self):
+        text = '    int a;  // 00\n    std::uint8_t pad04[4];  // 04\n    int b;  // 08\n'
+        start = text.index('std::uint8_t')
+        self.assertEqual(layout.remove_decl(text, start, text.index(';', start) + 1),
+                         '    int a;  // 00\n    int b;  // 08\n')
 
     def test_an_opaque_array_the_code_reads_is_not_shrunk(self):
         cls = 'class A {\npublic:\n    std::uint64_t unknown00[6];\n    bool flag;\n};'
