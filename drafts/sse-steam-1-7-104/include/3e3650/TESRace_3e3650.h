@@ -11,7 +11,7 @@
 class BSFixedString
 {
 public:
-    std::int32_t HasValue() const;  // CrashLogger suffix _140C28FE0 dropped
+    std::int32_t HasValue() const;  // CrashLogger name, its address suffix dropped
 
     const char* data;  // 00
 };
