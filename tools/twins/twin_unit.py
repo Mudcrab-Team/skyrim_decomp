@@ -29,7 +29,6 @@ import twin_source as S  # noqa: E402
 HEADER_LIMIT = 6
 GUESS_LEAD = 'same compiled code as matched 0x%x apart from relocated fields'
 DROP_PREFIXES = ('// Drafted by', '// Task', '// Evidence', '// Labels', '// Cookbook:')
-ADAPTED = re.compile(r'^//\s*Adapted bodies:\s*(?P<names>.*?)(?P<rest>,\s*treated as adapted:.*|;.*|\.?)$')
 LABEL_WORD = re.compile(r'\b(COMMUNITY|SIBLING|GUESS|EXE_RTTI|OBSERVED|STANDIN|CRASHLOGGER_PDB|SYMBOLS)\b')
 LABEL_LINE = re.compile(r'^//\s*(?P<names>\S.*?)\s*:\s*(?P<labels>(?:COMMUNITY|SIBLING|CRASHLOGGER_PDB|SYMBOLS|GUESS|EXE_RTTI|STANDIN|OBSERVED).*)$')
 INCLUDE = re.compile(r'^\s*#\s*include\s+"([^"]+)"', re.M)
@@ -315,39 +314,23 @@ def build_header_comment(ex, lines, mapping, twin, body_text, note):
     lines = [l for l in lines if l.strip() and not l.startswith(DROP_PREFIXES)]
     lines = [l for l in lines if not S.HEADER_LINE.match(l.strip()) and not CI_HASH.match(l.strip())]
     lines, standins = label_rewrite(lines, mapping, body_text)
+    # `Adapted bodies:` and `Sibling source:` lines are carried as written: they cite the upstream file,
+    # revision and licence of a body the twin keeps (a reviewer rejects an adapted body without them),
+    # and the names they cite are upstream names, never renamed here. A stamped twin's RVA rename
+    # (applied by the caller) still reaches the exemplar's own placeholder names in them.
     out, seen = [], False
     for l in lines:
         if l.startswith('// Code origin:') and not seen:
             l = l.rstrip()
             l = (l if l.endswith(('.', ':')) else l + '.') + note
             seen = True
-        elif ADAPTED.match(l.strip()):
-            l = adapted_line(l.strip(), mapping, body_text)
-            if l is None:
-                continue
+        if l in out:
+            continue  # an exemplar line repeated verbatim (a second SPDX line) is written once
         out.append(l)
     if not seen:
         pos = next((i + 1 for i, l in enumerate(out) if l.startswith('// Source exposure')), 0)
         out.insert(pos, '// Code origin:' + note)
     return out, standins
-
-
-def adapted_line(line, mapping, body_text):
-    """An `Adapted bodies:` line naming only the adapted functions the twin keeps, renamed; None when none is kept.
-
-    The line declares which bodies follow a cited source (prereview checks it against the body), so a twin
-    that keeps such a body keeps the declaration with it."""
-    m = ADAPTED.match(line)
-    names = [n.strip() for n in re.split(r',|\band\b', m.group('names')) if n.strip()]
-    if not names or names == ['none']:
-        return line
-    words = set(S.IDENT.findall(S.mask_text(body_text)))
-    kept = [S.rename_identifiers(n, mapping) for n in names
-            if S.simple_name(n).lstrip('~') in words or S.simple_name(S.rename_identifiers(n, mapping)).lstrip('~') in words]
-    if not kept:
-        return None
-    joined = kept[0] if len(kept) == 1 else ', '.join(kept[:-1]) + ' and ' + kept[-1]
-    return '// Adapted bodies: ' + joined + m.group('rest')
 
 
 def relabel_body(text, mapping, drop_hex=None):

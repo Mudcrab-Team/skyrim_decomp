@@ -130,14 +130,14 @@ class SlicerTests(Fixture):
         origin = U.build_header_comment(None, ['// Code origin: original stand-in'], {}, None, '', ' Stamped as a twin.')[0]
         self.assertEqual(origin, ['// Code origin: original stand-in. Stamped as a twin.'])
 
-    def test_adapted_line_drops_functions_the_twin_does_not_keep(self):
-        line = '// Adapted bodies: A::Run and B::Stop, treated as adapted: shaped like X in the source.'
-        self.assertEqual(U.adapted_line(line, {}, 'void A::Run() {}'),
-                         '// Adapted bodies: A::Run, treated as adapted: shaped like X in the source.')
-        self.assertIsNone(U.adapted_line(line, {}, 'int unrelated;'))
-        self.assertEqual(U.adapted_line('// Adapted bodies: none', {}, ''), '// Adapted bodies: none')
-        self.assertEqual(U.adapted_line(line, {'A': 'Owner9'}, 'void Owner9::Run() {}'),
-                         '// Adapted bodies: Owner9::Run, treated as adapted: shaped like X in the source.')
+    def test_adapted_and_sibling_lines_are_carried_as_written_and_spdx_once(self):
+        spdx = '// SPDX-License-Identifier: MIT (synthetic declarations; full text: licenses/Example.txt)'
+        adapted = '// Adapted bodies: Lock::Unlock (example/upstream@0000000 src/Lock.cpp, MIT)'
+        sibling = '// Sibling source: example/sibling@0000000 src/list.inl:1'
+        lines = ['// Source exposure: mixed (synthetic).', '// Code origin: adapted', spdx, adapted, sibling, spdx]
+        out, _ = U.build_header_comment(None, lines, {'Lock': 'Owner9'}, None, 'void Owner9::Run() {}', ' Stamped.')
+        self.assertEqual(out, ['// Source exposure: mixed (synthetic).', '// Code origin: adapted. Stamped.',
+                               spdx, adapted, sibling])
 
     def test_bases_of_derived_declarations(self):
         self.assertEqual(U.class_bases('class C final : public ns::B, private virtual D<int> { };'), {'C': ['B', 'D']})
