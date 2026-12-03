@@ -21,8 +21,11 @@
 // 0xee0930 NiAVObject::UpdateObjectUpwards
 // 0xee0970 NiAVObject::UpdateSelectedObjectUpwards
 // 0xee0ef0 NiAVObject::SetParent
+// 0x1052030 NiAVObject::FindCollisionObjectRecursive
+// 0x404ff0 NiAVObject::Function404ff0
 // NiAVObject::UpdateObjectUpwards, NiAVObject::SetParent: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiAVObject::UpdateSelectedObjectUpwards: GUESS(low)
+// NiAVObject::FindCollisionObjectRecursive: CRASHLOGGER_PDB(59818@2026.10.24)
+// NiAVObject::UpdateSelectedObjectUpwards, NiAVObject::Function404ff0: GUESS(low)
 #include "NiAVObject.h"
 
 // PerformOpFunc: GUESS(low); declared complete only here so the shared class keeps its vtable order.
@@ -181,4 +184,50 @@ void NiAVObject::SetParent(NiNode* a_parent)
         parent->DetachChild2(this);
     }
     parent = a_parent;
+}
+
+NiCollisionObject* NiAVObject::FindCollisionObjectRecursive(NiAVObject* a_object)
+{
+    NiCollisionObject* result;
+    if (a_object) {
+        result = a_object->collisionObject.pointer;
+        if (!result && a_object->AsNode()) {
+            NiNode* node = static_cast<NiNode*>(a_object);
+            for (std::uint32_t i = 0; i < node->childrenSize && !result; ++i) {
+                NiAVObject* child = node->children[i];
+                if (child) {
+                    result = FindCollisionObjectRecursive(child);
+                }
+            }
+        }
+    } else {
+        result = nullptr;
+    }
+    return result;
+}
+
+// Detaches collision objects recursively down the scene graph.
+void NiAVObject::Function404ff0(NiAVObject* a_object)
+{
+    if (!a_object) {
+        return;
+    }
+
+    if (NiCollisionObject* coll = a_object->collisionObject.pointer) {
+        a_object->collisionObject.pointer = nullptr;
+        const auto count = _InterlockedDecrement(reinterpret_cast<volatile long*>(&coll->_refCount));  // atomic reference count decrement
+        if (count == 0) {
+            coll->DeleteThis();
+        }
+        if (a_object->collisionObject.pointer && a_object->collisionObject.pointer->sceneObject != a_object) {
+            a_object->collisionObject.pointer->Unk_25(a_object);
+        }
+    }
+
+    if (a_object->AsNode()) {
+        NiNode* node = static_cast<NiNode*>(a_object);
+        for (std::uint32_t i = 0; i < node->childrenSize; ++i) {
+            Function404ff0(node->children[i]);
+        }
+    }
 }

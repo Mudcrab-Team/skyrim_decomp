@@ -1,4 +1,5 @@
 // Source exposure: mixed (binary-analysis of the pinned image, community-headers).
+// Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BaseFormComponent: STANDIN EXE_RTTI COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only class names, base chain,
 // slot order and sizes are claimed.
@@ -19,7 +20,7 @@ public:
 	// BaseFormComponent::ClearDataComponent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slot 2, target 0x15a97c8
 	virtual void ClearDataComponent();  // 02
 	// BaseFormComponent::CopyComponent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slot 3, target 0x145470
-	virtual void CopyComponent();  // 03
+	virtual void CopyComponent(BaseFormComponent* a_rhs);  // 03
 };
 static_assert(sizeof(BaseFormComponent) == 0x8, "layout");
 
@@ -41,7 +42,7 @@ public:
 	// TESDescription::ClearDataComponent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slot 2, target 0x1e1250, inherited name
 	void ClearDataComponent() override;  // 02
 	// TESDescription::CopyComponent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slot 3, target 0x1e1260, inherited name
-	void CopyComponent() override;  // 03
+	void CopyComponent(BaseFormComponent* a_rhs) override;  // 03
     void GetDescription(BSString&, TESForm*, std::uint32_t);
 
 	// fileOffset: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

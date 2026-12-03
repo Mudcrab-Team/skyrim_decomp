@@ -31,6 +31,10 @@
 // 0x2e4a60 TESObjectREFR::Function2e4a60
 // 0x2e4a90 TESObjectREFR::Function2e4a90
 // 0x2e4800 TESObjectREFR::Function2e4800
+// 0x301630 TESObjectREFR::Function301630
+// 0x47c560 TESObjectREFR::Function47c560
+// Function47c560, Function16d980, Function2ffa40, Function26e700, g_min47c560: GUESS(low)
+// Cookbook: 0x301630 34
 // Drafted by v-macrev, assisted by claude-sonnet-5-5.
 #include "TESObjectREFR.h"
 
@@ -336,6 +340,36 @@ bool TESObjectREFR::Function2e4800() const
         if (formFlags & 0x100) {
             result = true;
         }
+    }
+    return result;
+}
+
+bool TESObjectREFR::Function301630() const
+{
+    TESBoundObject* base   = data.objectReference;
+    bool            result = false;
+    if (base && base->formType == FormType::NPC) {
+        if (extraList.HasLevCreaCalced()) {
+            result = true;
+        } else if (static_cast<TESNPC*>(data.objectReference)->HasLeveledTemplate()) {
+            result = true;
+        }
+    }
+    return result;
+}
+
+extern const float g_min47c560;
+
+float TESObjectREFR::Function47c560() const
+{
+    float result = 0.0f;
+    if (const float* val = extraList.Function16d980()) {
+        if (*val > result) {
+            result = *val;
+        }
+    }
+    if (Function2ffa40() && data.objectReference && !data.objectReference->Function26e700()) {
+        return (g_min47c560 > result) ? g_min47c560 : result;
     }
     return result;
 }

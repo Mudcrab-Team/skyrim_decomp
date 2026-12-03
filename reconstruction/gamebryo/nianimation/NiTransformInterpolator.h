@@ -1,14 +1,90 @@
 // Source exposure: mixed (local binary analysis and public names).
 // Origin: {"generator_family":"const-return","generator_version":"2","name_source":{"confidence":"medium","kind":"public","repository":"meh321/AddressLibraryDatabase","revision":"0379cb6fdaa0d68e69ef9ad1a2d39caa6611ac91","source":"meh321"},"template_digest":"df32415c55896040a11705484c0f0da5801925ec042c4cc3a23c954179756459"}
 // Adapted bodies: none. Body synthesized from the bounded leaf template.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiTransformInterpolator: EXE_RTTI
 // IsTransformValueSupported: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // member, padding: GUESS(low); storage names invented for the measured member offset
+// NiPoint3, NiQuaternion, NiTransformData: GUESS(low) STANDIN
+// NiInterpolator, NiQuatTransform: SIBLING(momusdigital/fnv_decomp@2b07cb3, CC0-1.0) STANDIN
+// NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
+// gInvalidPoint3, gInvalidQuat, gInvalidScale, transformValue, transformData, unk40, unk44, unk46, unknown08: GUESS(low)
 #pragma once
+#include <cfloat>
 #include <cstdint>
+#include <intrin.h>
 // IsTransformValueSupported: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
-class NiTransformInterpolator
+struct NiPoint3
+{
+    float x, y, z;
+};
+
+struct NiQuaternion
+{
+    float w, x, y, z;
+};
+
+extern NiPoint3 gInvalidPoint3;
+extern NiQuaternion gInvalidQuat;
+extern float gInvalidScale;
+
+class NiQuatTransform
 {
 public:
+    NiQuatTransform()
+    {
+        translate.x = gInvalidPoint3.x;
+        translate.y = gInvalidPoint3.y;
+        translate.z = gInvalidPoint3.z;
+        rotate = gInvalidQuat;
+        scale = gInvalidScale;
+    }
+
+    NiPoint3 translate;
+    NiQuaternion rotate;
+    float scale;
+};
+
+class NiTransformData
+{
+public:
+    virtual ~NiTransformData();
+    // volatile: reference count is updated atomically across threads.
+    volatile long refCount;
+};
+
+template <class T>
+class NiPointer
+{
+public:
+    NiPointer(T* a_ptr) : ptr(a_ptr)
+    {
+        if (ptr) {
+            _InterlockedIncrement(&ptr->refCount);  // atomic reference count increment
+        }
+    }
+
+    T* ptr;
+};
+
+class NiInterpolator
+{
+public:
+    NiInterpolator();
+    virtual ~NiInterpolator();
+
+    std::uint8_t unknown08[0x10];
+};
+
+class NiTransformInterpolator : public NiInterpolator
+{
+public:
+    NiTransformInterpolator(NiTransformData* a_data);
     virtual std::uint8_t IsTransformValueSupported() const;
+
+    NiQuatTransform transformValue;
+    NiPointer<NiTransformData> transformData;
+    std::uint32_t unk40;
+    std::uint16_t unk44;
+    std::uint8_t unk46;
 };

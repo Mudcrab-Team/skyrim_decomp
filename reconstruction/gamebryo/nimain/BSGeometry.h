@@ -10,6 +10,7 @@
 // Base-class calls and out-of-unit callees the compared code makes, declared only and bound by bind-hints.json: BaseUpdateDownwardPass, BaseUpdateSelectedDownwardPass, BaseSetSelectiveUpdateFlags, BaseRegisterStreamables, BaseSaveBinary, BaseLoadBinary,
 // UpdateBoundFromFlags: GUESS(low)
 // BSGeometryData110: GUESS(low); the object at +0x110, saved and loaded field by field
+// g_memoryContext_tls_0x768, AutoMemContext, NiCullingProcess, AppendVirtual: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -56,6 +57,7 @@ public:
     virtual void LoadBinary(NiStream& a_stream);  // compared: 0xefc150
     virtual void UpdateWorldBound();  // compared: 0xefc810
     virtual void ProcessClone(NiCloningProcess& a_cloning);  // compared: 0xefc9f0
+    virtual void OnVisible(NiCullingProcess& a_process, std::uint32_t a_flags);  // 34
 
     void BaseUpdateDownwardPass(NiUpdateData& a_data, std::uint32_t a_arg2);
     void BaseUpdateSelectedDownwardPass(NiUpdateData& a_data, std::uint32_t a_arg2);

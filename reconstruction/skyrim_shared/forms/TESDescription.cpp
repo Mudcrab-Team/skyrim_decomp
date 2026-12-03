@@ -1,6 +1,8 @@
 // Source exposure: mixed. Drafted by claude-sonnet-5-5 from the local instruction listings of the
+// Code origin: original reconstruction from the pinned image listing.
 // pinned image, with the class layout from the header beside this file. Names are from CharmedBaryon/CommonLibSSE-NG b93280e (MIT) unless labelled in the header.
 // 0x1e1240 TESDescription::InitializeDataComponent
+// 0x1e1260 TESDescription::CopyComponent
 // 0x1e1380 TESDescription::GetDescription
 #include "TESDescription.h"
 
@@ -87,5 +89,15 @@ void TESDescription::GetDescription(BSString& a_out, TESForm* a_parent, std::uin
                 } while (dup->SeekNextSubrecord());
             }
         }
+    }
+}
+
+void TESDescription::CopyComponent(BaseFormComponent* a_rhs)
+{
+    TESDescriptionTlsScope tlsScope;
+    TESDescription* rhs = dynamic_cast<TESDescription*>(a_rhs);
+    if (rhs) {
+        unk0C      = rhs->unk0C;
+        fileOffset = rhs->fileOffset;
     }
 }

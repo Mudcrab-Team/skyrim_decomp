@@ -75,6 +75,7 @@
 // 0x700140 ActorProcess::Function700140
 // 0x6e97b0 ActorProcess::Function6e97b0
 // 0x7220d0 ActorProcess::Function7220d0
+// 0x727b20 ActorProcess::Function727b20
 #include "ActorProcess.h"
 
 extern std::uint32_t defaultUnk114;
@@ -699,4 +700,56 @@ void* ActorProcess::Function7220d0()
     ProcessData* data = middleHigh;
     void* second = data ? data->unk60 : nullptr;
     return second ? &data->unk58 : &fallbackRecord;
+}
+
+struct CachedValues
+{
+    std::uint8_t pad00[0x2C];
+    std::uint32_t flags;
+};
+
+struct ExtraDataList
+{
+    bool IsGhost();
+};
+
+class ActorValueOwner
+{
+public:
+    virtual ~ActorValueOwner();
+    virtual float GetActorValue(std::uint32_t a_akValue);
+    virtual float GetPermanentActorValue(std::uint32_t a_akValue);
+};
+
+class Actor
+{
+public:
+    std::uint8_t pad00[0x70];
+    ExtraDataList extraList;
+    std::uint8_t pad71[0x47];
+    ActorValueOwner actorValueOwner;
+};
+
+// Updates cached wounded and ghost flags from actor health and extra data.
+void ActorProcess::Function727b20(Actor* a_actor)
+{
+    if (!middleHigh) {
+        return;
+    }
+
+    const float currentHealth = a_actor->actorValueOwner.GetActorValue(0x18);
+    const float permanentHealth = a_actor->actorValueOwner.GetPermanentActorValue(0x18);
+    const bool wounded = permanentHealth > currentHealth;
+    if (cachedValues) {
+        if (wounded) {
+            cachedValues->flags |= (1u << 21);
+        } else {
+            cachedValues->flags &= ~(1u << 21);
+        }
+    }
+
+    const bool ghost = a_actor->extraList.IsGhost();
+    if (cachedValues) {
+        cachedValues->flags = ghost ? (cachedValues->flags | (1u << 20)) : (cachedValues->flags & ~(1u << 20));
+    }
 }

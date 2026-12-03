@@ -15,6 +15,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x2e6710 Actor::GetMountInteraction
 // 0x681d60 Actor::Function681d60
+// 0x6756b0 Actor::IsGhost_1405D2520
+// 0x6a7b30 TESObjectREFR::ComputeForwardLength
 #include "Actor.h"
 
 bool Actor::GetMountInteraction(MountInteraction*& a_out)
@@ -239,4 +241,42 @@ bool Actor::Function681d60() const
         return true;
     }
     return false;
+}
+
+bool Actor::IsGhost_1405D2520() const
+{
+    const bool baseGhost = static_cast<const TESNPC*>(data.objectReference)->IsGhost();
+    bool       hasExtra;
+    {
+        const BSReadLockGuard locker(extraLock);
+        hasExtra = extraList.HasType(0x1f);
+    }
+    if (hasExtra) {
+        if (currentProcess) {
+            return currentProcess->unk50 ? static_cast<bool>(currentProcess->unk50->isGhost) : false;
+        }
+        return extraList.IsGhost();
+    }
+    return baseGhost;
+}
+
+float TESObjectREFR::ComputeForwardLength()
+{
+    const NiPoint3 boundMax = GetBoundMax();
+    const NiPoint3 boundMin = GetBoundMin();
+    float length = boundMax.y;
+    float result;
+    if (length - boundMin.y > 0.0f) {
+        length *= GetScale();
+        result = length;
+        if (AIProcess* process = static_cast<Actor*>(this)->currentProcess) {
+            if (process->unk50) {
+                process->unk50->cachedForwardLength = length;
+                process->unk50->flags |= 0x8000;
+            }
+        }
+    } else {
+        result = 16.0f;
+    }
+    return result;
 }
