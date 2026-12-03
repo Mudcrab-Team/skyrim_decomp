@@ -1,35 +1,15 @@
 // Source exposure: mixed (community headers; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// MemoryManager, Instance, Allocate, Deallocate, BSTScatterTableEntry, Key, Value, pNext: SYMBOLS(fo4-pdb) STANDIN
+// BSTScatterTableEntry, Key, Value, pNext: SYMBOLS(fo4-pdb) STANDIN
 // CRC32Calculator, SizeOf32: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Function89e420, ScatterTable89e420, BSTScatterTableEntry89e420, EnsureInit, storage, unk00, uiSize, uiFree, uiLastFree, pSentinel, pTable, GetNewEntry: GUESS(low)
+// Function89e420, ScatterTable89e420, BSTScatterTableEntry89e420, unk00, uiSize, uiFree, uiLastFree, pSentinel, pTable, GetNewEntry: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <cstring>
-
-class MemoryManager
-{
-public:
-    static MemoryManager& Instance();
-    static void EnsureInit(void* a_storage, std::uint32_t* a_fence);
-    void* Allocate(std::size_t a_size, std::uint32_t a_align, bool a_aligned);
-    void Deallocate(void* a_ptr, bool a_aligned);
-
-    std::uint8_t storage[1160];
-};
-
-inline MemoryManager& MemoryManager::Instance()
-{
-    static char cbuffer[sizeof(MemoryManager)];
-    static std::uint32_t uiinitFence;
-    if (uiinitFence != 2) {
-        EnsureInit(cbuffer, &uiinitFence);
-    }
-    return *reinterpret_cast<MemoryManager*>(cbuffer);
-}
+#include "../../bscore/MemoryManager.h"
 
 struct CRC32Calculator
 {
