@@ -1,4 +1,5 @@
 // Source exposure: mixed (pinned image listing; CrashLogger PDB names and layout).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original, from the pinned image listing; names and offsets from the CrashLogger PDB.
 // BGSSaveLoadManager: CRASHLOGGER_PDB(59818@2026.10.24)
 // BGSSaveLoadManager__Thread, sub_14058C2E0, thread: CRASHLOGGER_PDB(59818@2026.10.24)
