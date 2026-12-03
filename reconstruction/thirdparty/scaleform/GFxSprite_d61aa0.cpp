@@ -6,9 +6,9 @@
 #include "GFxSprite_d61aa0.h"
 
 // The sprite's override of GASObjectInterface slot 4. The slot is reached through the GASObjectInterface
-// base at offset 0x98, so the compiler moves this back to the sprite before forwarding to the helper with
-// zero flags.
+// base at offset 0x98, so the compiler moves this back to the sprite before forwarding to the helper,
+// which takes an environment or a string context; this slot has no string context.
 void GFxSprite::GASObjectInterface_04(GASEnvironment* a_env, const GASString& a_name, GASValue* a_value)
 {
-    Functiond61380(a_env, 0, a_name, a_value);
+    Functiond61380(a_env, nullptr, a_name, a_value);
 }
