@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x4e2590",
+  "records": [
+    {
+      "category": "signature-wrong",
+      "tried": [
+        "No compare run and no source written. The function loads a string constant address, which cannot be written without copying image text.",
+        "Static member taking an unused pointer and a 32-bit value, passing the value's address to the callee; gave 37 bytes against 33 because the argument is spil...",
+        "Took the second argument by reference and passed its pointer; not compared, since it would put a pointer in the wrong register."
+      ],
+      "still_differs": "The target stores nothing for the second argument and passes the address of its caller-side save slot, and the callee fills it in. Every spelling tried spills the incoming register into that slot first.",
+      "suspected_cause": "The real signature probably has a parameter or return shape that does not need the spill, such as a larger by-value type or a different argument layout, which I could not identify.",
+      "model": "claude-haiku-5-5+claude-sonnet-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

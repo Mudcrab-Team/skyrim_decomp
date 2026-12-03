@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd61aa0",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "One counted attempt: GFxSprite member forwarding to a declared member helper with zero in the second slot. Compare gave 25 of 32 bytes, size mismatch."
+      ],
+      "still_differs": "comparator result: matched but failed the source lint: the header names 14 data members the function never uses (resourceID, pad24, createdFrame, parentClip); name only what the function touches and call the rest unkXX. The reviewer rejects unused names copied from a PDB.",
+      "suspected_cause": "not identified by the automated drafts",
+      "model": "claude-haiku-5-5+claude-sonnet-5-5+claude-opus-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
