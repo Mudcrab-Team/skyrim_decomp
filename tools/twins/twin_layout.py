@@ -207,4 +207,36 @@ def relocate(cls_text, moves, check_texts=(), *, headers=()):
         _, lay = compute(text, headers)
     if any(lay.offsets.get(name) != target for name, target in requested.items()):
         raise Unsupported('layout-offset-alignment')
-    return text, lay.size - original.size, fix_checks(check_texts, rec.name, lay.size, lay.offsets)
+    moved = {name: (original.offsets[name], lay.offsets[name]) for name in lay.offsets
+             if name in original.offsets and original.offsets[name] != lay.offsets[name]}
+    checks = [retag_message(check, rec.name, moved) for check in fix_checks(check_texts, rec.name, lay.size, lay.offsets)]
+    return retag_comments(text, moved), lay.size - original.size, checks
+
+
+def hex_like(old, value):
+    """`value` in hex, spelled like `old` (prefix, case, zero padding)."""
+    digits = old[2:] if old.lower().startswith('0x') else old
+    out = '%0*x' % (len(digits), value)
+    if digits.isdigit() or digits != digits.lower():
+        out = out.upper()
+    return (old[:2] if old.lower().startswith('0x') else '') + out
+
+
+def retag_comments(text, moved):
+    """Trailing `// <offset>` comments of moved members follow the move (only a comment that gave the old offset)."""
+    for name, (old, new) in moved.items():
+        pattern = re.compile(r'(?m)^(?P<decl>[^\n]*(?<![\w.])' + re.escape(name)
+                             + r'\s*(?:\[[^\]\n]*\])?\s*;\s*//\s*)(?P<off>(?:0[xX])?[0-9A-Fa-f]+)\b')
+        text = pattern.sub(lambda m: m['decl'] + (hex_like(m['off'], new) if int(m['off'], 16) == old else m['off']), text)
+    return text
+
+
+def retag_message(check, owner, moved):
+    """An offset quoted in the message of `static_assert(offsetof(owner, member) == ...)` follows the move."""
+    m = re.search(rf'offsetof\(\s*{re.escape(owner)}\s*,\s*({IDENT})\s*\)', check)
+    if not m or m[1] not in moved:
+        return check
+    old, new = moved[m[1]]
+    return re.sub(r'"[^"]*"', lambda s: re.sub(r'\b0[xX]([0-9A-Fa-f]+)\b',
+                                               lambda h: hex_like(h[0], new) if int(h[1], 16) == old else h[0], s[0]),
+                  check)

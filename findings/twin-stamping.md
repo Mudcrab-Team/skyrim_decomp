@@ -49,6 +49,22 @@ Commands are in `docs/generators.md`; the index, plan and compare output stay un
 
 Static initializers, teardowns and thunks use the internal-linkage comparator contract and are not stamped. Compiler-made symbols (deleting destructors with no source definition, adjustor thunks) have no definition to cut out and are skipped. A type or width change moves opcode bytes, so such pairs never share a shape here. Exemplars whose header line is missing, whose owner is a template or nested class, or whose preprocessor lines are conditional are not used. A masked shape is a lead; the unchanged comparator, two hosts and one review decide.
 
+## Slicer and shape fixes
+
+Status: OBSERVED local comparator results on a Windows contributor host (`tools/contrib.py compare`, pinned recipe).
+
+Three later stamping batches (#1653, #1657, #1659) showed gaps in the generator. All are fixed in `tools/twins/`:
+
+- The cut kept only definitions the kept code names. A stamped twin now also keeps the destructors that code runs without naming them: those of the owner's bases, which run after a derived destructor body, and those of the classes it names (`delete p` runs `~T`). Without them the twin called what the exemplar had inlined. The three affected exemplar groups (`0x1c6ff0`, `0x17f6b0`, `0x216160`; 60 strict twins) all failed with `function-size-mismatch`, and all 60 passed after a repair by hand (58 were shipped; 2 were left out for their CrashLogger owner names). Samples of each group now pass straight from the generator. A stand-in twin keeps the old rule, because there those destructors belong to the exemplar's real classes.
+- A class of the unit's own header whose members the twin defines, but whose name carries no RVA, takes the twin's RVA, so that twins never define the same symbol.
+- The `Adapted bodies:` line was dropped while the `Sibling source:` lines stayed. It is now kept, naming only the adapted functions the twin keeps (renamed), and it is not counted against the header budget.
+- A stamped header whose exemplar label lines name nothing the twin keeps gets a `GUESS(low) STANDIN` line for what it declares. Such headers used to fail the source lint.
+- Stamped mode wrote the twin's own RVA into the "same compiled code as matched 0x…" comment. It now names the exemplar. The `Code origin:` line ends its sentence before "Stamped as a twin".
+- Loose member moves resized the padding but left the old offset in the moved member's `// <offset>` comment and in `static_assert` messages. Both now follow the move.
+- The shape digests record only whether a function has an exception handler. Of the strict twins in the first batch, 32 in 3 exemplar groups failed with `FuncInfo.max_state differs`: the exemplar had no unwind state and the twin had one. The index (version 2) now stores the `FuncInfo` state count, and the count is part of the strict and loose keys.
+
+Tests: `tests/test_twin_slicer.py` (synthetic sources).
+
 ## Reviewer and outcome
 
 Tooling and stand-in units only; no function is accepted by this finding.
