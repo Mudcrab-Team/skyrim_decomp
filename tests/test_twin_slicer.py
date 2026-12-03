@@ -146,6 +146,53 @@ class SlicerTests(Fixture):
         self.assertFalse(U.is_destructor_of('B::Reset', {'B'}))
 
 
+STAMPED_LAYOUT_H = """// Source exposure: binary-analysis (synthetic).
+// Code origin: original stand-in.
+// Holder111111, Item111111, flag, data, unk00: GUESS(low) STANDIN
+#pragma once
+#include <cstdint>
+
+struct Item111111
+{
+    std::uint64_t data;
+};
+
+class Holder111111
+{
+public:
+    bool Get() const;
+    std::uint8_t unk00[0x10];
+    bool flag;  // 10
+};
+"""
+STAMPED_LAYOUT_CPP = """// Source exposure: binary-analysis (synthetic).
+// Code origin: original stand-in.
+// 0x111111 Holder111111::Get
+#include "Holder111111.h"
+
+bool Holder111111::Get() const
+{
+    return flag;
+}
+"""
+
+
+class StampedLayoutTests(Fixture):
+    def test_member_of_the_stamped_class_moves(self):
+        root = self.fixture({'unmapped/Holder111111.h': STAMPED_LAYOUT_H, 'unmapped/Holder111111.cpp': STAMPED_LAYOUT_CPP})
+        twin = U.build(root, U.load_exemplar(root, 0x111111, 'unmapped/Holder111111'), 0x444444)
+        U.apply_layout(twin, [(0x10, 0x18)])
+        header = twin.files['unmapped/Holder444444.h']
+        self.assertIn('unk00[0x18]', header)
+        self.assertIn('flag;  // 18', header)
+
+    def test_an_offset_no_stamped_class_holds_is_refused(self):
+        root = self.fixture({'unmapped/Holder111111.h': STAMPED_LAYOUT_H, 'unmapped/Holder111111.cpp': STAMPED_LAYOUT_CPP})
+        twin = U.build(root, U.load_exemplar(root, 0x111111, 'unmapped/Holder111111'), 0x444444)
+        with self.assertRaises(U.Unsupported):
+            U.apply_layout(twin, [(0x40, 0x48)])
+
+
 class LayoutCommentTests(unittest.TestCase):
     def test_moved_member_comment_and_assertion_message_follow_the_move(self):
         cls = ('class A {\npublic:\n    void F();\n    std::uint8_t pad00[0x10];\n'
@@ -157,6 +204,21 @@ class LayoutCommentTests(unittest.TestCase):
         self.assertIn('other;  // 1C', text)
         self.assertEqual(out, ['static_assert(offsetof(A, value) == 0x18, "value must sit at offset 0x18");'])
         self.assertEqual(delta, 8)
+
+    def test_unread_opaque_arrays_in_front_shrink_by_whole_elements(self):
+        cls = ('class A {\npublic:\n    bool F() const;\n    std::uint64_t unknown00[6];\n'
+               '    unsigned char padTwin30[9];\n    bool flag;\n};')
+        text, delta, _ = layout.relocate(cls, [(0x39, 0x28)], used={'flag'})
+        _, computed = layout.compute(text, ())
+        self.assertEqual(computed.offsets['flag'], 0x28)
+        self.assertIn('unknown00[5]', text)
+        self.assertNotIn('padTwin30', text)
+        self.assertEqual(delta, -16)
+
+    def test_an_opaque_array_the_code_reads_is_not_shrunk(self):
+        cls = 'class A {\npublic:\n    std::uint64_t unknown00[6];\n    bool flag;\n};'
+        with self.assertRaisesRegex(U.Unsupported, 'layout-cannot-shrink'):
+            layout.relocate(cls, [(0x30, 0x28)], used={'flag', 'unknown00'})
 
     def test_comment_with_another_value_is_left_alone(self):
         text = layout.retag_comments('    int value;  // see note 7\n    int other;  // 0x10\n', {'other': (0x10, 0x20)})

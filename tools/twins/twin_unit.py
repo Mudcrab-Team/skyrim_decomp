@@ -15,6 +15,7 @@ with names replaced by stand-ins that claim nothing:
 Unsupported shapes raise `Unsupported` with a short reason; the planner counts them by reason.
 """
 from dataclasses import dataclass, field
+import collections
 import json
 from pathlib import Path
 import re
@@ -633,21 +634,50 @@ def apply_constants(twin, imap):
 
 
 def apply_layout(twin, moves, *, headers=()):
-    """Loose twin: re-lay out the stand-in owner so members sit at the twin's displacements."""
+    """Loose twin: re-lay out the owner so members sit at the twin's displacements.
+
+    A stand-in twin edits its cloned owner. A stamped twin edits one of the placeholder classes of its own
+    header (those carrying the twin's RVA): the one in which every moved offset falls on a member. When none
+    or more than one does, the twin is refused, since the code does not say which object it reads."""
     import twin_layout as layout
-    if twin.mode != 'standin':
-        raise Unsupported('layout-of-stamped-unit')
-    path = twin.stem + '.h'
+    if twin.mode == 'standin':
+        path = twin.stem + '.h'
+        if path not in twin.files:
+            raise Unsupported('owner-not-in-header')
+        owners = [S.simple_name(twin.name.split('::')[0])]
+    else:
+        own_headers = [p for p in twin.files if p.endswith('.h')]
+        if len(own_headers) != 1:
+            raise Unsupported('layout-of-stamped-unit')
+        path = own_headers[0]
+        owners = None
     text = twin.files[path]
     head, body = S.split_header(text)
     segs = S.segments(body)
-    owner = S.simple_name(twin.name.split('::')[0])
-    cls = [s for s in segs if s.kind == 'class' and s.name == owner and '{' in s.text]
-    if not cls:
-        raise Unsupported('owner-not-in-header')
-    checks = [s for s in segs if s.text.lstrip().startswith('static_assert') and owner in s.mentions]
-    new_cls, delta, new_checks = layout.relocate(cls[0].text, moves, [c.text for c in checks], headers=headers)
-    pieces = [(cls[0], new_cls)] + list(zip(checks, new_checks))
+    if owners is None:
+        mark = '%x' % twin.rva
+        owners = [s.name for s in segs if s.kind == 'class' and '{' in s.text and mark in s.name]
+    # a name that appears beyond its one declaration is read somewhere (or asserted): never shrink it
+    words = collections.Counter(w for t in twin.files.values() for w in S.IDENT.findall(S.mask_text(t)))
+    used = {w for w, n in words.items() if n > 1}
+    results, last = [], None
+    for owner in owners:
+        cls = [s for s in segs if s.kind == 'class' and s.name == owner and '{' in s.text]
+        if not cls:
+            continue
+        checks = [s for s in segs if s.text.lstrip().startswith('static_assert') and owner in s.mentions]
+        try:
+            relocated = layout.relocate(cls[0].text, moves, [c.text for c in checks], headers=headers, used=used)
+        except Unsupported as exc:
+            last = exc
+            continue
+        results.append((cls[0], checks, relocated))
+    if not results:
+        raise last or Unsupported('owner-not-in-header')
+    if len(results) > 1:
+        raise Unsupported('layout-ambiguous-class')
+    cls_seg, checks, (new_cls, delta, new_checks) = results[0]
+    pieces = [(cls_seg, new_cls)] + list(zip(checks, new_checks))
     for seg, new in sorted(pieces, key=lambda p: -p[0].start):
         body = body[:seg.start] + new + body[seg.end:]
     twin.files[path] = '\n'.join(head) + '\n' + body

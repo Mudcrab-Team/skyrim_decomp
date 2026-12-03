@@ -154,8 +154,55 @@ def fix_checks(checks, name, size, offsets):
                           lambda m: m[1] + value(m[2], size), check)) for check in checks]
 
 
-def relocate(cls_text, moves, check_texts=(), *, headers=()):
-    """Apply (exemplar offset, twin offset) pairs; keep existing bases and check the final layout."""
+def opaque_array(decl, name, lay):
+    """(count, element size) of an opaque array member (`unknown00[6]`, `pad08[0x10]`), else None."""
+    count = re.fullmatch(rf'{re.escape(name)}\s*\[\s*(0[xX][0-9a-fA-F]+|[1-9][0-9]*)\s*\]', decl)
+    if not count or not PAD_NAME.fullmatch(name) or name not in lay.sizes:
+        return None
+    n = int(count[1], 0)
+    return (n, lay.sizes[name] // n) if n and lay.sizes[name] % n == 0 else None
+
+
+def set_count(text, decl, name, count):
+    """`name[...]` declared with `count` elements; the declaration is removed when `count` is 0."""
+    start, match = member_at(text, decl, name)
+    if not count:
+        return text[:start] + text[match.end():]
+    old = text[match.start():match.end()]
+    new = re.sub(r'\[\s*([^\]]+)\s*\]',
+                 lambda m: '[' + (hex(count) if m[1].strip().lower().startswith('0x') else str(count)) + ']', old)
+    return text[:match.start()] + new + text[match.end():]
+
+
+def shrink_before(text, before, by_name, lay, need, keep):
+    """Take `need` bytes out of the opaque arrays directly in front of a member, nearest first.
+
+    Only a contiguous run of opaque arrays that the function does not read (`keep` holds the names it
+    uses or moves) is shrunk, by whole elements from its end, so every element still read keeps its
+    offset. Raises layout-cannot-shrink when the run is too short."""
+    edits = []
+    for name in reversed(before):
+        if not need:
+            break
+        found = opaque_array(by_name[name][1], name, lay) if name not in keep else None
+        if not found:
+            break
+        count, size = found
+        take = min(count, need // size)
+        if take:
+            edits.append((name, count - take))
+            need -= take * size
+    if need:
+        raise Unsupported('layout-cannot-shrink')
+    for name, count in edits:
+        text = set_count(text, by_name[name][1], name, count)
+    return text
+
+
+def relocate(cls_text, moves, check_texts=(), *, headers=(), used=()):
+    """Apply (exemplar offset, twin offset) pairs; keep existing bases and check the final layout.
+
+    `used` names the identifiers the twin's code mentions: their arrays are never shrunk."""
     rec, original = compute(cls_text, headers)
     by_name = {member[2]: member for member in rec.members}
     pads = {name for _, decl, name, _ in rec.members if is_pad(decl, name, original)}
@@ -203,7 +250,8 @@ def relocate(cls_text, moves, check_texts=(), *, headers=()):
             separator = '\n' + indent if not indent.strip() else ' '
             text = text[:start] + padding + separator + text[start:]
         else:
-            raise Unsupported('layout-cannot-shrink')
+            # nothing directly in front grows or shrinks enough: shrink a run of unread opaque arrays
+            text = shrink_before(text, names[:index], by_name, lay, -delta, set(used) | set(requested))
         _, lay = compute(text, headers)
     if any(lay.offsets.get(name) != target for name, target in requested.items()):
         raise Unsupported('layout-offset-alignment')
