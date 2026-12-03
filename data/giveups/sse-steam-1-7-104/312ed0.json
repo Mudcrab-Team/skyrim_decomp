@@ -19,26 +19,6 @@
         "ref": "drafts/sse-steam-1-7-104/312ed0.cpp"
       },
       "similarity_basis": "comparator exact byte coverage"
-    },
-    {
-      "category": "control-flow",
-      "tried": [
-        "One condition, form type 0x3C or 0x4A returns true, else tail call to the static cell-child type test: shared true block placed at the end.",
-        "Two separate if-return-true tests then the tail call: same block order.",
-        "Second type test moved into an inline static helper: same block order.",
-        "Switch with both form types returning true and a default tail call: same block order."
-      ],
-      "still_differs": "Best draft (14 of 21 bytes; the call binds and the length is right): the target places the shared return-true block straight after the first form-type test, and the second test branches back to it. Every candidate places that block at the end, after the tail call.",
-      "suspected_cause": "The original probably calls the second test as a separate, not inlined, static member, or is a virtual override, which changes block layout.",
-      "best_similarity": 66.7,
-      "similarity_basis": "aligned_matching_bytes 14/21",
-      "model": "claude-opus-5-5",
-      "harness": "sr.cmd",
-      "lane": "contributor",
-      "best_code": {
-        "kind": "draft",
-        "ref": "drafts/sse-steam-1-7-104/312ed0.cpp"
-      }
     }
   ]
 }
