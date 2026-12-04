@@ -7,7 +7,7 @@
 - Outcome: unsolved
 - Cause: register-allocation
 - Best score: 141/141 bytes aligned; the slot pointer and the entry array in other volatile registers
-- Attempts: 6
+- Attempts: 6, then about 20 more spellings in one sweep (2026-12-04)
 
 ## What differed
 
@@ -22,6 +22,8 @@ target (before the hash call and before the loop), which the draft already does.
   the delete then becomes a tail call and the function grows.
 - Reading the entry array through the table at each use; the key comparison and the index operands swapped.
 - An unused argument (as for 0x45ed50): worse.
+- An inline search helper returning the entry or null (key by value or by reference, hash before or after the entry check, one `return`): the function grows to 146-154 bytes.
+- The key test as a `while` or `for (;;)` loop with the found case after the loop (worse); a found-entry local or a `bool` flag; the value read into a local inside the loop.
 
 ## Spelling that fixed it
 
