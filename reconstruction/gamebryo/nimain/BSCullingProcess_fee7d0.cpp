@@ -12,15 +12,15 @@ namespace {
 class AutoMemContext {
 public:
     // Saves the current thread allocation context and installs the requested context.
-    explicit AutoMemContext(std::uint32_t context) : previous(g_memoryContext)
+    explicit AutoMemContext(std::uint32_t context) : previous(g_memoryContext_tls_0x768)
     {
-        g_memoryContext = context;
+        g_memoryContext_tls_0x768 = context;
     }
 
     // Restores the previous thread allocation context.
     ~AutoMemContext()
     {
-        g_memoryContext = previous;
+        g_memoryContext_tls_0x768 = previous;
     }
 
 private:
