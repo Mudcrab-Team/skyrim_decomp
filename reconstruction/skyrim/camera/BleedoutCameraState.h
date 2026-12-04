@@ -1,6 +1,8 @@
 // Source exposure: mixed (community headers; the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original; the listing and community declarations only
+// Adapted bodies: NiPointer::~NiPointer (momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/nimain/nipersistentsrctexturerendererdata.cpp:906, CC0-1.0).
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/nimain/nipersistentsrctexturerendererdata.cpp:906 (reference release).
 // BleedoutCameraState, BleedoutCameraState::~BleedoutCameraState, BleedoutCameraState::Begin, BleedoutCameraState::End, BleedoutCameraState::Update, ThirdPersonState, ThirdPersonState::~ThirdPersonState, ThirdPersonState::Begin, ThirdPersonState::CanProcess, ThirdPersonState::End, ThirdPersonState::Update, ThirdPersonState::GetRotation, ThirdPersonState::ProcessButton, ThirdPersonState::GetTranslation, ThirdPersonState::SaveGame, ThirdPersonState::LoadGame, ThirdPersonState::Revert, ThirdPersonState::SetCameraHandle, ThirdPersonState::Unk_0A, ThirdPersonState::ProcessWeaponDrawnChange, ThirdPersonState::GetFreeRotationMode, ThirdPersonState::SetFreeRotationMode, ThirdPersonState::UpdateRotation, ThirdPersonState::HandleLookInput, PlayerInputHandler, PlayerInputHandler::~PlayerInputHandler, PlayerInputHandler::CanProcess, PlayerInputHandler::ProcessThumbstick, PlayerInputHandler::ProcessMouseMove, PlayerInputHandler::ProcessButton, NiRefObject, NiRefObject::~NiRefObject, NiRefObject::_refCount, NiRefObject::DeleteThis, NiAVObject, NiPointer, NiMatrix3, NiMatrix3::entry, BSSoundHandle, BSSoundHandle::soundID, BSSoundHandle::assumeSuccess, BSSoundHandle::state: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the same source names every ThirdPersonState and BleedoutCameraState member below
 // NiPointer::pointer, NiPointer::~NiPointer: GUESS(low); the inline release is reconstructed from the compared image (one interlocked decrement, then a virtual DeleteThis at count zero)
 // unknown05, unknown06, unknown09, unknown0A, unknown0C, unknown11C, unknown135, unknown136, unknown8C, unknownDE, unknownE2, unknownE4: GUESS(low); typed fields at their observed offsets whose meaning the pinned community headers do not name
@@ -77,6 +79,9 @@ static_assert(sizeof(NiMatrix3) == 0x24, "NiMatrix3 community size");
 class BSSoundHandle
 {
 public:
+    // Stop: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the compared 0xcc96a0 body, returning whether the handle was live.
+    bool Stop();
+
     std::uint32_t soundID;        // 00
     bool assumeSuccess;           // 04
     std::uint8_t unknown05;       // 05
@@ -158,6 +163,11 @@ public:
     std::uint32_t unknownE4;             // E4
 };
 static_assert(sizeof(ThirdPersonState) == 0xE8, "ThirdPersonState size");
+
+// gCameraMotionState, ResetCameraMotion, NotifyVatsPlayback: GUESS(low); the exit path's global and callees at 0x808210 and 0x9350a0
+extern void* gCameraMotionState;
+void ResetCameraMotion(void* a_manager, float a_start, float a_end);
+void NotifyVatsPlayback(const char* a_event);
 
 class BleedoutCameraState : public ThirdPersonState
 {
