@@ -5,7 +5,7 @@
 // Adapted bodies: none
 #include "CombatMagicCasterScript_838310.h"
 
-// Returns 4 when the float at offset 0x38 of the state object is at least 30, otherwise 0.
+// Returns 4 when the float at offset 0x38 of the state object is at or above a threshold, otherwise 0.
 // The owner is kept as the file's class: the listing shows no destructor, vtable store or factory call.
 std::uint32_t CombatMagicCasterScript::Function838310()
 {
