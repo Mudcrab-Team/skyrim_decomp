@@ -18,8 +18,8 @@
       "harness": "sr.cmd",
       "lane": "contributor",
       "best_code": {
-        "kind": "draft",
-        "ref": "drafts/sse-steam-1-7-104/45c7c0.cpp"
+        "kind": "note",
+        "ref": "docs/cookbook-notes/45c7c0-function45c7c0.md"
       }
     }
   ]
