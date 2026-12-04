@@ -24,6 +24,7 @@ target (before the hash call and before the loop), which the draft already does.
 - An unused argument (as for 0x45ed50): worse.
 - An inline search helper returning the entry or null (key by value or by reference, hash before or after the entry check, one `return`): the function grows to 146-154 bytes.
 - The key test as a `while` or `for (;;)` loop with the found case after the loop (worse); a found-entry local or a `bool` flag; the value read into a local inside the loop.
+- A local permutation search (`permute.py mutate` stacking one to three rules, scored by the local compare): 200 candidates, 10 distinct objects, none above 95. The only other state at 95 swaps the key comparison and adds an `else`.
 
 ## Spelling that fixed it
 
