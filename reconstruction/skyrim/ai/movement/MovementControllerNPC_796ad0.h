@@ -10,7 +10,8 @@
 #include <cstddef>
 
 extern __declspec(thread) std::uint32_t g_scopedValue;
-extern void* kSomeType;  // GUESS(low); the type argument the callee loads
+// kSomeType: GUESS(low); the type argument the callee loads
+extern void* kSomeType;
 
 class ScopedValue
 {
@@ -21,7 +22,7 @@ public:
         g_scopedValue = a_value;
     }
 
-    __forceinline ~ScopedValue()
+    __forceinline ~ScopedValue()  // scope guard: the restore is inlined at every exit and in the unwind path
     {
         g_scopedValue = saved;
     }
