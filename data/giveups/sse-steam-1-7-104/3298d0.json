@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x3298d0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Parameter used for both stores, guard read after the store: 74 of 64 bytes, xmm6 spill.",
+        "Guard read before the store into a local: 74 of 64, rbx saved to keep the object live.",
+        "Parent id read into its own local before the call: no change, still the xmm6 spill.",
+        "Mask test instead of shift-then-test: byte test, same frame, same spill.",
+        "Float pointer taken before the call and dereferenced after it: 63 of 64, rbx still saved.",
+        "Self pointer copied to a local inside the guard: 63 of 64, rbx still saved.",
+        "Early return instead of a nested if: 74 of 64, worse.",
+        "Second store re-reading the field: 63 to 68 of 64, rbx saved instead of xmm.",
+        "Table-style helper taking the float and pointers: inlined back to the same shape."
+      ],
+      "still_differs": "The float argument stays in xmm1 in the target and is spilled to xmm6 in every candidate. The guard also differs in form: the target shifts the flag word and tests the low bit, the candidate tests the mask directly.",
+      "suspected_cause": "The float is live across the child-resolve call in the source shape the compiler can produce, but not in the original. Either the original reloads it in a way this expression cannot express, or a callee-saved register is genuinely required and the target's frame is smaller because its guard uses fewer live values.",
+      "model": "DeepSeek V4.1 Flash 1017",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
