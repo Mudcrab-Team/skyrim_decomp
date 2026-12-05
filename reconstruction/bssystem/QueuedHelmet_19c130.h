@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // QueuedHelmet, QueuedHelmet::~QueuedHelmet, QueuedReference, BipedAnim: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
 // QueuedFile, NiAVObject, NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
-// QueuedReferenceSecondaryBase, SubObj, FaceGenNode, RefPtrStandIn, DecRefCount, data, unk08, unk40, unk58, unk2E0, unk308, unk310, unk460, unk5B0, refCount, ptr, pad04: GUESS(low) STANDIN
+// QueuedReferenceSecondaryBase, SubObj, FaceGenNode, RefPtrStandIn, DecRefCount, pad000, unk08, unk40, unk58, unk2E0, unk308, unk310, unk460, unk5B0, refCount, ptr, pad04: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>
@@ -61,7 +61,7 @@ class SubObj
 public:
     ~SubObj();
 
-    std::uint8_t data[0x288];  // 00
+    std::uint8_t pad000[0x288];  // 00
 };
 static_assert(sizeof(SubObj) == 0x288, "SubObj size");
 
@@ -93,7 +93,8 @@ static_assert(sizeof(QueuedReference) == 0x2E0, "QueuedReference size");
 class QueuedHelmet : public QueuedReference
 {
 public:
-    ~QueuedHelmet() override;
+// 0x192770 non-deleting destructor
+    ~QueuedHelmet() override;  // 00, compared: 0x192770, 0x19c130
 
     std::uint8_t                 unk2E0[0x28];  // 2E0
     RefPtrStandIn<BipedAnim>      unk308;        // 308
