@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Labels: v2
 // NiStream__BackgroundLoadProcedure: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
-// Functionee4720, _stream: GUESS(low)
+// Functionee4720, _stream, SignalPendingLoad: GUESS(low)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 #pragma once
 

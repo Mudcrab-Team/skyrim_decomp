@@ -9,6 +9,18 @@
 
 #include "NiStream__BackgroundLoadProcedure_ee4720.h"
 
+namespace {
+// Counts one finished load, wakes the consumer and returns the pending count. NiStream 0xee43b0
+// runs the same sequence and returns the count; here the caller ignores it.
+inline long SignalPendingLoad()
+{
+    // counter is shared with the consuming thread
+    _InterlockedIncrement(&g_pendingCount);
+    ReleaseSemaphore(g_semaphore, 1, nullptr);
+    return g_pendingCount;
+}
+}  // namespace
+
 std::uint32_t NiStream__BackgroundLoadProcedure::Functionee4720()
 {
     NiStream* const stream = _stream;
@@ -18,9 +30,6 @@ std::uint32_t NiStream__BackgroundLoadProcedure::Functionee4720()
         stream->unk2DC = stream->LoadStream();
     }
     stream->Unk_07();
-    // Match target atomic increment instruction
-    _InterlockedIncrement(&g_pendingCount);
-    ReleaseSemaphore(g_semaphore, 1, nullptr);
-    (void)g_pendingCount;
+    SignalPendingLoad();
     return 0;
 }
