@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x1573b0 ExtraDataList::Function1573b0
 // 0x1573e0 ExtraDataList::Function1573e0
+// 0x157420 ExtraDataList::ExtraDataList
 // Adapted bodies: none
 // Drafted by v-macrev, assisted by claude-sonnet-5-5.
 #include "ExtraDataList.h"
@@ -11,6 +12,10 @@ namespace ResearchLayouts {
 // BSExtraData, PresenceBitfield: GUESS(low); minimal stand-in layouts
 class BSExtraData { public: virtual ~BSExtraData(); BSExtraData* next; };
 struct PresenceBitfield { std::uint8_t bits[0x17]; };
+
+ExtraDataList::ExtraDataList() : list(), lock()
+{
+}
 
 unsigned int ExtraDataList::Function1573b0() const
 {

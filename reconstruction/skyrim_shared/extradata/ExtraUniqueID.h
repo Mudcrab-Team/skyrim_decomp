@@ -11,4 +11,11 @@ class ExtraUniqueID
 {
 public:
     virtual std::uint32_t GetType() const;
+    // Function18b1c0: GUESS(low); compares the unique and base IDs of two records.
+    bool Function18b1c0(const ExtraUniqueID& rhs) const;
+
+    // member, padding: GUESS(low); storage names invented for the measured member offsets
+    std::uint64_t field08;  // +0x08 base storage before the ID fields
+    std::uint32_t field10;  // +0x10 base ID compared by Function18b1c0
+    std::uint16_t field14;  // +0x14 unique ID compared by Function18b1c0
 };

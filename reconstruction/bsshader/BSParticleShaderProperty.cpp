@@ -5,7 +5,23 @@
 // Adapted bodies: none
 // 0x1533bd0 BSParticleShaderProperty::GetBaseTexture
 // 0x1532ca0 BSParticleShaderProperty::SetupGeometry
+// 0x15339c0 BSTArray<NiPointer<BSParticleShaderEmitter>>::~BSTArray
 #include "BSParticleShaderProperty.h"
+
+// Destroys each refcounted emitter pointer and releases the array buffer.
+template <>
+BSTArray<NiPointer<BSParticleShaderEmitter>>::~BSTArray()
+{
+    auto* items = static_cast<NiPointer<BSParticleShaderEmitter>*>(data);
+    if (items) {
+        const std::uint32_t count = size;
+        for (std::uint32_t i = 0; i < count; ++i) {
+            items[i].~NiPointer();
+        }
+        Deallocate();
+        size = 0;
+    }
+}
 
 NiSourceTexture* BSParticleShaderProperty::GetBaseTexture()
 {
