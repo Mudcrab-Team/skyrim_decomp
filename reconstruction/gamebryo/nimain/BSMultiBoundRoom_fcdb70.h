@@ -1,0 +1,27 @@
+// Source exposure: mixed (community headers, symbol tables, sibling source, and the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing and cited sources.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// BSMultiBoundRoom: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
+// BSMultiBoundRoom::ctor: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSMultiBoundRoom::portalList, BSMultiBoundRoom::occluderList, BSMultiBoundRoom::joinedMultiBoundList, BSMultiBoundRoom::lights: CRASHLOGGER_PDB(59818@2026.10.24)
+#pragma once
+
+#include "BSMultiBoundNode_ff2880.h"
+
+class BSMultiBoundRoom : public BSMultiBoundNode
+{
+public:
+    BSMultiBoundRoom();
+    ~BSMultiBoundRoom() override;
+    void UpdateWorldBound() override;
+    void OnVisible(NiCullingProcess& a_process, std::int32_t a_alphaGroupIndex) override;
+    bool QPointWithin(const NiPoint3& a_point) override;
+    void Functionfcdf10(BSOcclusionShape* a_occluder);
+    void Functionfcdfc0(BSOcclusionShape* a_occluder);
+
+    NiTPointerList<BSPortal*>             portalList;            // 138
+    NiTPointerList<BSOcclusionShape*>     occluderList;          // 150
+    NiTPointerList<NiPointer<BSMultiBound>> joinedMultiBoundList;  // 168
+    BSTArray<BSLight*>                    lights;                // 180
+};
+static_assert(sizeof(BSMultiBoundRoom) == 0x198, "BSMultiBoundRoom size");
