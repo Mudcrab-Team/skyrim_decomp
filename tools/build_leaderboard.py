@@ -8,6 +8,7 @@ import re
 
 import record_store
 import build_model_trend as attribution
+import site_chrome as chrome
 
 ROOT = Path(__file__).resolve().parents[1]
 HANDLE = re.compile(r'@?([A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?)\Z')
@@ -106,13 +107,21 @@ def window_note(window):
 def html(rows, window=None):
     body = ''.join(f'<tr><td>{escape(r["contributor"])}</td><td>{r["functions"]:,}</td>'
                    f'<td>{r["bytes"]:,}</td><td>{r["tier"]}</td></tr>' for r in rows)
-    return ('<!doctype html><html lang="en"><meta charset="utf-8">'
+    return ('<!doctype html><html lang="en"><head><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width,initial-scale=1">'
-            '<title>Contributor leaderboard · Skyrim Research</title><link rel="stylesheet" href="style.css">'
-            '<main><p><a href="index.html">Skyrim Research</a> / Contributors</p>'
-            '<h1>Contributor leaderboard</h1><p>' + escape(NOTE) + '</p>' + window_note(window) +
+            '<title>Contributor leaderboard · Skyrim SE Decompilation</title><link rel="icon" href="ui/knot-end.svg">'
+            '<link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css"></head>'
+            '<body class="journal-page">' + chrome.compass('ledger') +
+            '<main><section class="screen journal"><div class="world" aria-hidden="true"></div>'
+            '<div class="tabbar"><a href="join.html">Quests</a><a href="leaderboard.html" aria-current="page">Guild ledger</a>'
+            '<a href="index.html#stats">General stats</a></div>'
+            '<div class="frame ledger"><h1 class="quest-title"><span>Contributor leaderboard</span></h1>'
             '<div style="overflow-x:auto"><table><thead><tr><th>Contributor</th><th>Functions</th>'
-            '<th>Bytes</th><th>Tier</th></tr></thead><tbody>' + body + '</tbody></table></div></main></html>')
+            '<th>Bytes</th><th>Tier</th></tr></thead><tbody>' + body + '</tbody></table></div>'
+            '<p class="note">' + escape(NOTE) + '</p>' + window_note(window) +
+            '</div><div class="bottombar"><div class="level"><span class="k">Names in the ledger</span> '
+            f'<b>{len(rows):,}</b></div><p class="date"><a href="join.html">Add yours</a></p></div>'
+            '</section></main>' + chrome.legal() + '</body></html>')
 
 
 def public_records(root, rows):
