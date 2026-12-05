@@ -5,9 +5,9 @@
 #include "Character_8f3720.h"
 
 // Passes the float at offset 0x44 of the actor returned by Actor::Function6c8000,
-// together with two constants, to Character::Function8f1b70 as a tail call.
+// together with two global floats, to Character::Function8f1b70 as a tail call.
 void Character::Function8f3720()
 {
     Actor* actor = Actor::Function6c8000();
-    return Function8f1b70(actor->unk44, -1.0f, 0.5f);
+    return Function8f1b70(actor->unk44, g_unk20A3730, g_unk20A3748);
 }

@@ -6,8 +6,8 @@
 // Adapted bodies: none
 #include "BSGamepadDevice_cfbd40.h"
 
-// kMaxValue: GUESS(low); analog stick raw range
-static const float kMaxValue = 32767.0f;
+// kMaxValue: GUESS(low); the value is the constant the target reads; its role is not established
+static const float kMaxValue = 255.0f;
 
 float BSGamepadDevice::Functioncfbd40(int raw, float threshold)
 {

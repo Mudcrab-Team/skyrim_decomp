@@ -2,10 +2,14 @@
 // Code origin: original, from the pinned image listing.
 // CombatMagicCasterCloak, Function8362a0, unk00, unk08, target10: GUESS(low)
 // CombatMagicCasterCloakTarget, unk00..unk30, value38: GUESS(low)
+// g_unk20A2A88: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+
+// Threshold the target reads from writable data.
+extern float g_unk20A2A88;
 
 struct CombatMagicCasterCloakTarget
 {

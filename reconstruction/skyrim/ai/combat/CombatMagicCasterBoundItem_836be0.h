@@ -1,11 +1,15 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original, from the pinned image listing.
 // CombatMagicCasterBoundItem, data, CombatMagicCasterBoundItemData, Function836be0: GUESS(low)
-// unk00, unk08, unk10, unk18, unk20, unk28, unk30, value38, threshold 0.5f: GUESS(low)
+// unk00, unk08, unk10, unk18, unk20, unk28, unk30, value38: GUESS(low)
+// g_unk20A2A88: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+
+// Threshold the target reads from writable data.
+extern float g_unk20A2A88;
 
 struct CombatMagicCasterBoundItemData
 {
