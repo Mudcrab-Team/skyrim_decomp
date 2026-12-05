@@ -56,7 +56,7 @@ def cost_section(data, costs):
     note = ''
     if s['average']:
         avg = s['average']
-        note = (f'Average direct cost per accepted function ({s["accepted"]}): {avg["input"]:,.0f} input tokens '
+        note = (f'Average direct cost per accepted function ({s["accepted"]:,}): {avg["input"]:,.0f} input tokens '
                 f'incl. cache, {avg["output"]:,.0f} output tokens, {avg["boat_seconds"]:,.0f} s Boat; shared '
                 'tooling and review overhead excluded. ')
     who = 'subagents and the orchestrator session' if s['orchestrator'] else 'subagents only; orchestrator tokens are not captured'
@@ -152,8 +152,8 @@ def render_join(data, revision):
     return Template((ROOT / 'site/join.html').read_text(encoding='utf-8')).substitute(
         compass=chrome.compass('journal'), back=chrome.back(), legal=chrome.legal(), go_words=escape(chrome.GO_WORDS),
         speculation=chrome.speculation('join.html'),
-        date=chrome.journal_date(data['updated_at']), matched=counts['matched'], mapped=counts['mapped'],
-        inventory=len(data['functions']), version=escape(target.get('version') or 'unknown'))
+        date=chrome.journal_date(data['updated_at']), matched=f"{counts['matched']:,}", mapped=f"{counts['mapped']:,}",
+        inventory=f"{len(data['functions']):,}", version=escape(target.get('version') or 'unknown'))
 
 
 def validated_data():
