@@ -31,7 +31,7 @@
 // NiCollisionObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slots 25 to 29 and sceneObject
 // sceneObject, Unk_25, Unk_26, Unk_27, Unk_28, Unk_29: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiAVObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); 53 vftable slots in the image, sizeof 0x110
-// RegisterStreamables, GetObjectByName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// LinkObject, RegisterStreamables, GetObjectByName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Clone: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; signature restored from the listing
 // SetName, RecalculateWorldTransform, GetBoneFromName: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission) OBSERVED; signatures restored from the listings
 // UpdateControllers, PerformOp, AttachProperty, SetMaterialNeedsUpdate, SetDefaultMaterialNeedsUpdateFlag: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slot placeholders so GetObjectByName lands on slot 42
@@ -55,6 +55,7 @@
 // SetSelectiveUpdateFlags, UpdateDownwardPass, UpdateSelectedDownwardPass, UpdateRigidDownwardPass, UpdateWorldBound, UpdateWorldData, UpdateTransformAndBounds, PreAttachUpdate, PostAttachUpdate, OnVisible: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiNode::AttachChild, NiNode::InsertChildAt, NiNode::DetachChild1, NiNode::DetachChild2, NiNode::DetachChildAt1, NiNode::DetachChildAt2, NiNode::SetAt1, NiNode::SetAt2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiAVObject::UpdateObjectUpwards, NiAVObject::SetParent: CRASHLOGGER_PDB(59818@2026.10.24)
+// Functionee0c90: GUESS(low)
 #pragma once
 
 #include "NiObject.h"
@@ -164,6 +165,7 @@ extern const BSFixedString kBoneMapName;
 
 class NiObjectNET : public NiObject {
 public:
+	void LinkObject(NiStream& a_stream) override;                // 19
 	bool RegisterStreamables(NiStream& a_stream) override;       // 1A
 	NiExtraData* GetExtraData(const BSFixedString& a_key) const;
 
@@ -182,13 +184,14 @@ public:
 	virtual void Unk_26();  // 26
 	virtual void Unk_27();  // 27
 	virtual void Unk_28();  // 28
-	virtual void Unk_29();  // 29
+	virtual void Unk_29(std::uint32_t a_arg1, std::uint32_t a_arg2);  // 29
 
 	NiAVObject* sceneObject;  // 10
 };
 
 class NiAVObject : public NiObjectNET {
 public:
+	void LinkObject(NiStream& a_stream) override;           // 19
 	bool RegisterStreamables(NiStream& a_stream) override;  // 1A
 
 	virtual void UpdateControllers();                                   // 25
@@ -214,6 +217,7 @@ public:
 	void RecalculateWorldTransform();
 	void UpdateObjectUpwards(NiUpdateData& a_data);
 	void UpdateSelectedObjectUpwards(NiUpdateData& a_data);
+	void Functionee0c90(NiUpdateData& a_data);
 	void SetParent(NiNode* a_parent);
 	static NiAVObject* GetBoneFromName(NiAVObject* a_root, const BSFixedString& a_name, bool a_flag);
 

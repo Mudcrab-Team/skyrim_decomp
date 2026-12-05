@@ -13,6 +13,9 @@
 // QMaterialAlpha: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // 0x151d520 BSLightingShaderProperty::GetBaseTexture
 // 0x151d560 BSLightingShaderProperty::SetMaterialAlpha
+// 0x1519140 BSLightingShaderProperty::InitINISettings
+// InitINISettings: CRASHLOGGER_PDB(59818@2026.10.24)
+// g_iniSetting0, g_iniSetting1, g_iniSetting2, g_iniSetting3, g_iniSetting4, g_iniSetting5, g_iniSetting6, g_cachedSetting0, g_cachedSetting1, g_cachedSetting2, g_cachedSetting3, g_cachedSetting4, g_cachedSetting5, g_cachedSetting6: GUESS(low)
 // Drafted by v-macrev, assisted by claude-haiku-5-5.
 #include "BSLightingShaderProperty.h"
 // QShader: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -54,4 +57,31 @@ void* BSLightingShaderProperty::GetBaseTexture() const
 void BSLightingShaderProperty::SetMaterialAlpha(float a_alpha)
 {
     material->materialAlpha = a_alpha;
+}
+
+static float g_iniSetting0;
+static float g_iniSetting1;
+static float g_iniSetting2;
+static float g_iniSetting3;
+static float g_iniSetting4;
+static float g_iniSetting5;
+static float g_iniSetting6;
+
+static float g_cachedSetting0;
+static float g_cachedSetting1;
+static float g_cachedSetting2;
+static float g_cachedSetting3;
+static float g_cachedSetting4;
+static float g_cachedSetting5;
+static float g_cachedSetting6;
+
+void BSLightingShaderProperty::InitINISettings()
+{
+    g_cachedSetting0 = g_iniSetting0;
+    g_cachedSetting1 = g_iniSetting1;
+    g_cachedSetting2 = g_iniSetting2;
+    g_cachedSetting4 = g_iniSetting4;
+    g_cachedSetting3 = g_iniSetting3;
+    g_cachedSetting6 = g_iniSetting6;
+    g_cachedSetting5 = g_iniSetting5;
 }

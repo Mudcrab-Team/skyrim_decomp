@@ -8,6 +8,7 @@
 // pad08, pad40: GUESS(low); storage names invented for the measured member offsets
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // QMaterialAlpha, material, unk80, materialAlpha: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// InitINISettings: CRASHLOGGER_PDB(59818@2026.10.24)
 // baseTexture: GUESS(low); offset 0x48 measured from the getter listing
 #pragma once
 #include <cstdint>
@@ -49,4 +50,5 @@ public:
     void* GetBaseTexture() const;
 public:
     void SetMaterialAlpha(float a_alpha);
+    static void InitINISettings();
 };

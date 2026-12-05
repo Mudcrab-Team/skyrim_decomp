@@ -8,7 +8,7 @@
 // IsMagicItem: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // GetSpellType: CRASHLOGGER_PDB(59818@2026.10.24)
 // Unk_00..Unk_28, Unk_2A..Unk_52: GUESS(low); stand-in slots before the spell-type accessor
-// member, padding: GUESS(low); storage names invented for the measured member offset
+// member, padding, Effect, MagicItemTraversalFunctor, MagicItemFindFunctor, LocalFindFunctor, LocalCountFunctor, Function151b40, Function151c60, VisitEffects, effects, effectCapacity, effectCount: GUESS(low); storage names invented for the measured member offset
 #pragma once
 #include <cstdint>
 // IsValid: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -102,4 +102,12 @@ public:
     virtual std::uint32_t GetSpellType() const;  // 53
 
     bool IsValid() const;
+    std::int32_t Function151b40();
+    std::int32_t Function151c60(void* a_target);
+
+    std::uint8_t pad08[0x50];      // 08
+    void** effects;                // 58
+    std::uint32_t effectCapacity;  // 60
+    std::uint32_t effectPad;       // 64
+    std::uint32_t effectCount;     // 68
 };
