@@ -5,7 +5,7 @@ Checks, in order:
   LINT, SCREEN    tools/lint_reconstruction.py (compact header rule) and the submit screen
   LABEL           tools/check_labels.py
   ORIGIN          tools/check_origin.py: an undeclared resemblance fails, a declared one is a note
-  LITERAL         string literals outside comments, #include and static_assert (game text is never allowed)
+  LITERAL         string literals outside comments, #include, static_assert and extern "C" (game text is never allowed)
   CRLF            Windows line endings
   GPL             a line shares an 8 token window with the GPL fork (powerof3/CommonLibSSE) and no window
                   with CommonLibSSE-NG: reword it, or, if it really follows that code, label it GPL and
@@ -31,6 +31,7 @@ from _common import BUILD, INDEX, REPO, window_hashes
 SIBLING_MIN = 12
 PDB_MAX = 9
 LIT = re.compile(r'"(?:[^"\\]|\\.)*"')
+LINKAGE = re.compile(r'\bextern\s+"C(?:\+\+)?"')  # a linkage specification, not text
 DRAFT_BAD = re.compile(r'\b(?:0x)?14[0-9a-fA-F]{7}\b|\bsub_[0-9A-Fa-f]{5,}\b|\?\?_|\?[A-Za-z_]\w*@@|// CI hash:')
 
 
@@ -112,6 +113,7 @@ for f in files:
                        for p in pair)
     nocomment = re.sub(r'/\*.*?\*/', lambda m: '\n' * m.group(0).count('\n'), text, flags=re.S)
     for no, line in enumerate(nocomment.splitlines(), 1):
+        line = LINKAGE.sub('extern', line)
         code = re.sub(r'//.*', '', LIT.sub('""', line))
         if line.strip().startswith('#include') or 'static_assert' in line or '"' not in code:
             continue
