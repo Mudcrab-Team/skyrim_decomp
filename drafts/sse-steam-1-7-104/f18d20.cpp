@@ -6,10 +6,10 @@
 // Adapted bodies: none
 #include "include/f18d20/NiTriStripsData_f18d20.h"
 
-NiTriStripsData::NiTriStripsData(std::uint16_t vertexCount, NiPoint3* vertices, NiPoint3* normals, DataFlags flags, std::uint16_t triangleCount, std::uint16_t strips, std::uint16_t* lengths, std::uint16_t* lists) :
-    NiTriBasedGeomData(vertexCount, vertices, normals, nullptr, nullptr, 0, flags, triangleCount)
+NiTriStripsData::NiTriStripsData(std::uint16_t vertexTotal, NiPoint3* positions, NiPoint3* normalVectors, DataFlags flags, std::uint16_t triangleTotal, std::uint16_t stripCount, std::uint16_t* stripSizes, std::uint16_t* stripIndices) :
+    NiTriBasedGeomData(vertexTotal, positions, normalVectors, nullptr, nullptr, 0, flags, triangleTotal)
 {
-    stripCount = strips;
-    stripLengths = lengths;
-    stripLists = lists;
+    stripCount = stripCount;
+    stripLengths = stripSizes;
+    stripLists = stripIndices;
 }

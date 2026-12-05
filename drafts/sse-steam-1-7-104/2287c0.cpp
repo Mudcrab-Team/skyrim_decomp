@@ -9,8 +9,8 @@
 float InventoryEntryData::GetTemper() const
 {
     float temper = kUntempered;
-    for (const BSSimpleList<ExtraDataList*>* node = extraLists; node; node = node->next) {
-        const ExtraDataList* const list = node->item;
+    for (const BSSimpleList<ExtraDataList*>* link = extraLists; link; link = link->next) {
+        const ExtraDataList* const list = link->item;
         if (!list) {
             break;
         }

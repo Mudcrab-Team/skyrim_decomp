@@ -4,7 +4,7 @@
 // DiveBombSpeedController, CombatPathSpeedController, CombatObject, NiRefObject, TESObjectREFR, TESForm, BSHandleRefObject, BGSSaveGameBuffer: EXE_RTTI
 // BGSSaveGameBuffer::SaveForm: CRASHLOGGER_PDB(59818@2026.10.24)
 // SaveGame, BSPointerHandleManagerInterface, GetSmartPointer, BSPointerHandle, NiPointer, DeleteThis, DecRefCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// HeldReference, reference, held, targetHandle, handleValue, useCount, unk0C, unk08, unk08Form, wordFlag: GUESS(low)
+// HeldReference, reference, held, targetHandle, handleValue, useCount, unk0C, unk08, unk08Form, wordFlag, lookupHandle, resolved, Handle, Pointer: GUESS(low)
 // Adapted bodies: BSHandleRefObject::DecRefCount resembles CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSHandleRefObject.h (DecRefCount: decrement, then DeleteThis when the masked count is zero), MIT; that body was not opened for this unit.
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:2513
@@ -75,7 +75,11 @@ template <class T, class Manager>
 class BSPointerHandleManagerInterface
 {
 public:
-    static bool GetSmartPointer(BSPointerHandle<T>& handle, NiPointer<T>& out);
+    using Handle = BSPointerHandle<T>;
+    using Pointer = NiPointer<T>;
+
+    // Resolves the handle; the result holds a reference while it lives.
+    static bool GetSmartPointer(Handle& lookupHandle, Pointer& resolved);
 };
 
 // Holds the reference a handle names, for as long as the holder lives.

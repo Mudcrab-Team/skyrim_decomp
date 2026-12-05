@@ -10,8 +10,8 @@ bool VectorListsMatch(const VectorList& first, const VectorList& second)
 {
     bool same = first.count == second.count;
     if (same) {
-        for (std::int32_t i = 0; i < first.count; ++i) {
-            same = same && first.entries[i].IsNear(second.entries[i]);
+        for (std::int32_t idx = 0; idx < first.count; ++idx) {
+            same = same && first.entries[idx].IsNear(second.entries[idx]);
         }
     }
     return same;

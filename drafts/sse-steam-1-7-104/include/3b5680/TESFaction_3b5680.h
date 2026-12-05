@@ -40,7 +40,7 @@ public:
     FormArray3b5680<TESForm> formArrays[0x8A];
     std::uint8_t gapD00[0xC0];
 };
-static_assert(sizeof(TESDataHandler) == 0xDC0, "handler size");
+static_assert(0xDC0 == sizeof(TESDataHandler), "handler size");
 extern TESDataHandler* g_dataHandler219ded8;
 
 class TESFaction

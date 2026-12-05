@@ -2,8 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESFaction: EXE_RTTI
-// crimeGoldMap, data, crimeData, vendorData, rankData, majorCrime, minorCrime, resistArrestTimeStamp, pcEnemyFlagTimeStamp, AITimeStamp, timeStamp: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// FACTION_DATA, FACTION_CRIME_DATA, FACTION_CRIME_DATA_VALUES, FACTION_VENDOR_DATA, FACTION_VENDOR_DATA_VALUES, flags, factionJailMarker, factionWaitMarker, factionStolenContainer, factionPlayerInventoryContainer, crimeGroup, jailOutfit, crimevalues, arrest, attackOnSight, murderCrimeGold, assaultCrimeGold, trespassCrimeGold, pickpocketCrimeGold, pad0A, stealCrimeGoldMult, escapeCrimeGold, werewolfCrimeGold, pad44, vendorValues, startHour, endHour, locationRadius, buysStolen, notBuySell, buysNonStolen, padB, pad0C, vendorLocation, vendorConditions, vendorSellBuyList, merchantContainer, lastDayReset, pad34: CRASHLOGGER_PDB(59818@2026.10.24)
+// crimeGoldMap, data, crimeData, vendorData, majorCrime, minorCrime, resistArrestTimeStamp, pcEnemyFlagTimeStamp, AITimeStamp, timeStamp: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// FACTION_DATA, FACTION_CRIME_DATA, FACTION_CRIME_DATA_VALUES, FACTION_VENDOR_DATA, crimevalues, arrest, attackOnSight, lastDayReset: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESFaction::ResetOwnData, kNeverTime17f4248, unk*: GUESS(low)
 #pragma once
 
@@ -21,7 +21,7 @@ struct AITimeStamp
 struct FACTION_DATA
 {
     // 0
-    std::uint32_t flags;
+    std::uint32_t unk0;
 };
 
 struct FACTION_CRIME_DATA_VALUES
@@ -31,80 +31,34 @@ struct FACTION_CRIME_DATA_VALUES
     // 01
     bool attackOnSight;
     // 02
-    std::uint16_t murderCrimeGold;
-    // 04
-    std::uint16_t assaultCrimeGold;
-    // 06
-    std::uint16_t trespassCrimeGold;
-    // 08
-    std::uint16_t pickpocketCrimeGold;
-    // 0A
-    std::uint16_t pad0A;
+    std::uint16_t unk02[0x5];
     // 0C
-    float stealCrimeGoldMult;
+    float unk0C;
     // 10
-    std::uint16_t escapeCrimeGold;
-    // 12
-    std::uint16_t werewolfCrimeGold;
+    std::uint16_t unk10[0x2];
 };
 
 struct FACTION_CRIME_DATA
 {
     // 00
-    void* factionJailMarker;
-    // 08
-    void* factionWaitMarker;
-    // 10
-    void* factionStolenContainer;
-    // 18
-    void* factionPlayerInventoryContainer;
-    // 20
-    void* crimeGroup;
-    // 28
-    void* jailOutfit;
+    void* unk00[0x6];
     // 30
     FACTION_CRIME_DATA_VALUES crimevalues;
     // 44
-    std::uint32_t pad44;
+    std::uint32_t unk44;
 };
 static_assert(0x48 == sizeof(FACTION_CRIME_DATA), "crime block size per the PDB layout");
-
-struct FACTION_VENDOR_DATA_VALUES
-{
-    // 00
-    std::uint16_t startHour;
-    // 02
-    std::uint16_t endHour;
-    // 04
-    std::uint32_t locationRadius;
-    // 08
-    bool buysStolen;
-    // 09
-    bool notBuySell;
-    // 0A
-    bool buysNonStolen;
-    // 0B
-    std::uint8_t padB;
-};
 
 struct FACTION_VENDOR_DATA
 {
     // 00
-    FACTION_VENDOR_DATA_VALUES vendorValues;
-    // 0C
-    std::uint32_t pad0C;
+    std::uint8_t unk00[0x10];
     // 10
-    void* vendorLocation;
-    // 18
-    void* vendorConditions;
-    // 20
-    void* vendorSellBuyList;
-    // 28
-    void* merchantContainer;
+    void* unk10[0x4];
     // 30
     std::uint32_t lastDayReset;
     // 34
-    std::uint32_t pad34;
+    std::uint32_t unk34;
 };
 static_assert(0x38 == sizeof(FACTION_VENDOR_DATA), "vendor block size per the PDB layout");
 
@@ -127,7 +81,7 @@ public:
     // A8
     FACTION_VENDOR_DATA vendorData;
     // E0
-    std::uint8_t rankData[0x10];
+    std::uint8_t unkE0[0x10];
     // F0
     std::int32_t majorCrime;
     // F4

@@ -4,7 +4,7 @@
 // ActorKnowledge, NiRefObject, Actor, TESObjectREFR, TESForm, BSHandleRefObject, ActorProcess: EXE_RTTI
 // ActorKnowledge::owner, ActorKnowledge::target, ActorKnowledge::detectionQueuedTimeStamp, AITimeStamp, Actor::currentProcess: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSPointerHandleManagerInterface, GetSmartPointer, BSPointerHandle, NiPointer, DeleteThis, DecRefCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ActorKnowledge::QueueDetection, DetectionQueue, Enqueue, g_detectionQueue3250828, ActorProcess::NoteDetectionQueued, TargetHolder, actor, held, handleValue, useCount, stamp, queuedAt, knowledge, wanted, out, g_unqueuedTime17f4248, queuedBefore, unk*: GUESS(low)
+// ActorKnowledge::QueueDetection, DetectionQueue, Enqueue, g_detectionQueue3250828, ActorProcess::NoteDetectionQueued, TargetHolder, actor, held, handleValue, useCount, stamp, queuedAt, knowledge, wanted, lookupHandle, resolved, Handle, Pointer, g_unqueuedTime17f4248, queuedBefore, unk*: GUESS(low)
 // Adapted bodies: BSHandleRefObject::DecRefCount resembles CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSHandleRefObject.h (DecRefCount: decrement, then DeleteThis when the masked count is zero), MIT, as in reconstruction/gamebryo/nianimation/DiveBombSpeedController_8ae830.h; that body was not opened.
 // NiPointer::~NiPointer: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0) SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 (resembles the null-checked release; not opened)
@@ -88,7 +88,11 @@ template <class T, class Manager>
 class BSPointerHandleManagerInterface
 {
 public:
-    static bool GetSmartPointer(BSPointerHandle<T>& wanted, NiPointer<T>& out);
+    using Handle = BSPointerHandle<T>;
+    using Pointer = NiPointer<T>;
+
+    // Resolves the handle; the result holds a reference while it lives.
+    static bool GetSmartPointer(Handle& lookupHandle, Pointer& resolved);
 };
 
 // Holds the actor a handle names for as long as the holder lives.

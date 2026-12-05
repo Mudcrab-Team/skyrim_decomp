@@ -4,7 +4,7 @@
 // GFxResourceWeakLib::PinResource: CRASHLOGGER_PDB(59818@2026.10.24)
 // GFxResourceWeakLib, GFxResourceLib, GFxResource, GFxResource::AddRef, strongLib, resourceLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // PinnedSet, Find, Add, pinnedResources, CriticalSection, ResourceLock, Scope, held: GUESS(low); the lock follows the merged unit thirdparty/scaleform/GFxResourceWeakLib_d07ef0.h
-// refCount, pinned, heapOwner, debugInfo, lockCount, recursionCount, owningThread, lockSemaphore, spinCount, target_, libHead, libBody, setBody, resourceVtable: GUESS(low)
+// debugInfo, heapOwner, libBody, libHead, lockCount, lockSemaphore, owningThread, pinned, recursionCount, refCount, resourceVtable, setBody, spinCount, target_: GUESS(low)
 // Adapted bodies: GFxResource::AddRef was written from the listing; it may resemble the body of GFxResource::AddRef declared at CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GFxResource.h:70 (MIT), which was not opened.
 #pragma once
 

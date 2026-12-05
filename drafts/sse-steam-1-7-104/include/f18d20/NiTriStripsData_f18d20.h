@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // NiTriStripsData, NiTriBasedGeomData, NiGeometryData, NiObject: EXE_RTTI
 // NiTriBasedGeomData::NiTriBasedGeomData, NiTriStripsData::numStrips, NiTriStripsData::stripLengths, NiTriStripsData::stripLists: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiPoint2, NiPoint3, NiColorA, DataFlags, vertexCount, vertices, normals, colors, textureCoords, textureSets, flags, triangleCount, strips, lengths, lists, unk08, unk10, pad72: GUESS(low)
+// NiPoint2, NiPoint3, NiColorA, DataFlags, vertexTotal, positions, normalVectors, vertexColors, uvCoords, uvSetCount, flags, triangleTotal, stripCount, stripSizes, stripIndices, unk08, unk10, pad72: GUESS(low)
 // Adapted bodies: none
 #pragma once
 
@@ -32,7 +32,7 @@ public:
 class NiTriBasedGeomData : public NiGeometryData
 {
 public:
-    NiTriBasedGeomData(std::uint16_t vertexCount, NiPoint3* vertices, NiPoint3* normals, NiColorA* colors, NiPoint2* textureCoords, std::uint16_t textureSets, DataFlags flags, std::uint16_t triangleCount);
+    NiTriBasedGeomData(std::uint16_t vertexTotal, NiPoint3* positions, NiPoint3* normalVectors, NiColorA* vertexColors, NiPoint2* uvCoords, std::uint16_t uvSetCount, DataFlags flags, std::uint16_t triangleTotal);
     ~NiTriBasedGeomData() override;
 
     // 10: the vertex arrays, bound, flags and the triangle count
@@ -43,8 +43,8 @@ static_assert(0x70 == sizeof(NiTriBasedGeomData), "triangle data base ends at 0x
 class NiTriStripsData : public NiTriBasedGeomData
 {
 public:
-    // Strip data with positions, normals and flags.
-    NiTriStripsData(std::uint16_t vertexCount, NiPoint3* vertices, NiPoint3* normals, DataFlags flags, std::uint16_t triangleCount, std::uint16_t strips, std::uint16_t* lengths, std::uint16_t* lists);
+    // Strip data with positions, normalVectors and flags.
+    NiTriStripsData(std::uint16_t vertexTotal, NiPoint3* positions, NiPoint3* normalVectors, DataFlags flags, std::uint16_t triangleTotal, std::uint16_t stripCount, std::uint16_t* stripSizes, std::uint16_t* stripIndices);
 
     // 70
     std::uint16_t stripCount;

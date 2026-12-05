@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // UI_Text: CRASHLOGGER_PDB(59818@2026.10.24)
-// ElementBounds15f4c20, CenterOn, MoveCenterTo, CenterX, CenterY, gap00, left, top, right, bottom, bounds, centerX, centerY, shiftX, shiftY: GUESS(low)
+// bottom, bounds, CenterOn, CenterX, centerX, CenterY, centerY, ElementBounds15f4c20, gap00, left, MoveCenterTo, right, shiftX, shiftY, top: GUESS(low)
 #pragma once
 
 #include <cstddef>
