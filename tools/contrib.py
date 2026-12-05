@@ -2707,9 +2707,8 @@ def start(ctx, args, quiet=False):
     created = []
     existing = (ctx.repo / cpp).is_file()
     extending_skeleton = existing and BODY_MARKER in (ctx.repo / cpp).read_text(encoding='utf-8-sig')
-    if not args.practice and (not existing or extending_skeleton) and not getattr(args, 'code_origin', None) and ctx.interactive:
-        args.code_origin = input('Code origin: describe the actual sources and any adaptation '
-                                 '(leave blank to fill the required header after drafting): ').strip() or None
+    # `start` never reads stdin: an agent harness on a pseudo-terminal looks like a person, and a
+    # prompt there waits for ever. The code origin comes from --code-origin or the unit header.
     if not (ctx.repo / cpp).exists():
         if args.practice:
             raise Stop(USAGE, f'{cpp} does not exist; practice works on accepted units only')
@@ -2861,6 +2860,7 @@ def compare_with_local_dir(ctx, task_file, built, exe, report_path, diagnostics)
     unchanged; contributors with an override use the same engine and report validator here.
     """
     import compare_runtime
+    import literal_content
     import verify_function
     from pecoff import Reject
     task, recipe, symbols, manifest = verify_function.load_task_file(task_file)
@@ -2872,11 +2872,13 @@ def compare_with_local_dir(ctx, task_file, built, exe, report_path, diagnostics)
         if stale.exists():
             stale.unlink()
     try:
+        object_blob, image_blob, symbols_blob = built['object'].read_bytes(), Path(exe).read_bytes(), symbols.read_bytes()
         report = compare_runtime.compare(
             task, json.loads(manifest.read_text()), recipe.read_bytes(),
-            json.loads(built['build_record'].read_text()), built['object'].read_bytes(),
-            Path(exe).read_bytes(), symbols.read_bytes(), diagnostics=diagnostics, private_root=ctx.local)
-        report = verify_function.check_report(report)
+            json.loads(built['build_record'].read_text()), object_blob,
+            image_blob, symbols_blob, diagnostics=diagnostics, private_root=ctx.local)
+        report = verify_function.check_report(
+            literal_content.gate_report(report, task, object_blob, image_blob, symbols_blob))
     except (OSError, ValueError, Reject) as exc:
         report = verify_function.error_record(task, 2, str(exc))
         report_path.write_text(json.dumps(report, indent=2) + '\n')
@@ -4107,7 +4109,8 @@ def parser():
     s.add_argument('--deleting-cleanup', choices=('inline', 'out-of-line'),
                    help='for a scalar deleting destructor identified locally: inline complete cleanup or call out')
     s.add_argument('--practice', action='store_true', help='try an already matched function as an exercise')
-    s.add_argument('--code-origin', help='truthful code/declaration origin, including any adapted sources; otherwise a required placeholder')
+    s.add_argument('--code-origin', help='truthful code/declaration origin, including any adapted sources; otherwise a '
+                   'required placeholder to fill in the unit header (start never asks for it)')
     s.add_argument('--profile', choices=CONTRIB_PROFILES,
                    help='cheap (default: small card, Haiku/Luna-class) or full (full card, Sonnet-class); never changes the gate')
     s.add_argument('--no-branch', action='store_true')
