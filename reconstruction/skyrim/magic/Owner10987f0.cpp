@@ -6,4 +6,5 @@
 #include "Owner10987f0.h"
 
 // guess: same compiled code as matched 0x5e5c10 apart from relocated fields; its role here is not established.
-float Owner10987f0::Function10987f0() const { return 3.0f; }
+// The returned value is the constant the target reads; it differs from the exemplar's.
+float Owner10987f0::Function10987f0() const { return 0.75f; }

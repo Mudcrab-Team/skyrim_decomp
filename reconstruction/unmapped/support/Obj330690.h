@@ -4,7 +4,7 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesconditionfunctions.cpp:15046
 // SPDX-License-Identifier: CC0-1.0
 // Obj330690, Vec3_330690, Ref330690: GUESS(low); PDB lists GameFunc__native::GetStartingAngle_1402D4950
-// Obj330690::GetStartingAngle: CRASHLOGGER_PDB(59818@2026.10.24)
+// GetStartingAngle (method name only; the PDB owner differs from the stand-in Obj330690): CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
 #include <cstdint>
