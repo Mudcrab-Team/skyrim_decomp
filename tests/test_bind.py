@@ -397,6 +397,8 @@ class DestructorTests(unittest.TestCase):
 
 DTOR = 'SyntheticDtor'
 DTOR_RVA = fx.LAYOUT[fx.OTHER_CALLEE]
+GUARD = '?guard@@3HA'
+GUARD_RVA = 0x3180
 
 
 class ClassSpecialNameTests(unittest.TestCase):
@@ -746,6 +748,53 @@ class FuncletTests(unittest.TestCase):
         report, symbols = self.run_bind(image=False)
         self.assertEqual(symbols[DTOR]['rva'], DTOR_RVA)
         self.assertEqual({r['symbol']: r['how'] for r in report['references']}[DTOR], 'object lifetime')
+
+    def guard_funclet(self):
+        """Make dtor$0 pass a variable's address to its callee, as a static local's funclet passes
+        the initialisation guard to `_Init_thread_abort`: `lea rcx, [rip+guard]; jmp callee`."""
+        x = next(i for i, sec in enumerate(self.unit.sections, 1) if sec[0] == '.text$x')
+        self.unit.sections[x - 1][1][0x21:0x28] = bytes.fromhex('488d0d00000000')
+        self.unit.external(GUARD)
+        self.unit.reloc(x, 0x24, GUARD, fx.REL32)
+        self.externals[GUARD] = GUARD_RVA
+        self.image = self.unit.link(self.externals)
+        (self.root / 'obj').write_bytes(self.unit.coff())
+        (self.root / 'image').write_bytes(self.image)
+
+    def guard_hints(self):
+        # Every reference but the guard is named: the parent's callee, its global and the funclet's callee.
+        return {fx.BASE: '0x3100', fx.CALLEE: hex(fx.LAYOUT[fx.CALLEE]), DTOR: hex(DTOR_RVA)}
+
+    def test_data_operand_never_takes_the_lifetime_call(self):
+        # The callee is hinted, so the variable is the only name left; it is still not the call.
+        self.guard_funclet()
+        self.setup_task([hex(DTOR_RVA)], hints=self.guard_hints(), funclet=False)
+        report, symbols = self.run_bind(image=False)
+        self.assertNotIn(GUARD, symbols)
+        self.assertEqual(report['unbound_references'], [GUARD])
+
+    def test_variable_of_an_unwind_funclet_binds_from_the_target_field(self):
+        self.guard_funclet()
+        self.setup_task([hex(DTOR_RVA)], hints={fx.BASE: '0x3100', DTOR: hex(DTOR_RVA)})
+        path = self.root / 'packs' / 'c' / 'pack.json'
+        pack = json.loads(path.read_text())
+        pack['references'].append({'target_rva': GUARD_RVA, 'community_names': []})
+        path.write_text(json.dumps(pack))
+        report, symbols = self.run_bind()
+        self.assertEqual(report['unbound_references'], [])
+        self.assertEqual(symbols[GUARD]['rva'], GUARD_RVA)
+
+    def test_lifetime_call_another_callee_holds_is_not_given_twice(self):
+        # The pack's one call is already hinted to another callee of the funclet.
+        self.guard_funclet()
+        x = next(i for i, sec in enumerate(self.unit.sections, 1) if sec[0] == '.text$x')
+        # lea rcx,[rip+guard] becomes `nop; nop; call guard`: two callees, one of them hinted.
+        self.unit.sections[x - 1][1][0x21:0x24] = bytes.fromhex('9090e8')
+        (self.root / 'obj').write_bytes(self.unit.coff())
+        self.setup_task([hex(DTOR_RVA)], hints=self.guard_hints(), funclet=False)
+        report, symbols = self.run_bind(image=False)
+        self.assertNotIn(GUARD, symbols)
+        self.assertEqual(report['unbound_references'], [GUARD])
 
     def test_position_contradicting_the_lifetime_call_does_not_bind(self):
         self.setup_task(['0x1004'], hints={fx.BASE: '0x3100'})
