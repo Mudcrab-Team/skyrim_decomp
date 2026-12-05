@@ -5,7 +5,18 @@ import re
 import sys
 from pathlib import Path
 
-REPO = Path(__file__).resolve().parents[2]
+
+def _repo():
+    """The clone to check: the current directory when it is a repository root (so a newer copy of these
+    scripts, for example from a worktree of another branch, can check any clone), else the clone holding
+    this file."""
+    cwd = Path.cwd().resolve()
+    if (cwd / 'tools' / 'contrib.py').is_file() and (cwd / 'builds' / 'target.json').is_file():
+        return cwd
+    return Path(__file__).resolve().parents[2]
+
+
+REPO = _repo()
 sys.path.insert(0, str(REPO / 'tools'))
 import contrib  # noqa: E402  (source pins)
 from local_paths import local_path  # noqa: E402  (SR_LOCAL_DIR and the linked worktree fallback)

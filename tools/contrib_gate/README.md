@@ -6,11 +6,14 @@ local inputs (the pinned community and sibling checkouts that `contrib.py setup`
 counts, never source text. They use the Python standard library and `tools/`; nothing here changes a
 rule, a check or a gate, and passing them is not evidence of anything: only the comparator is.
 
-Run them from the repository root, in this order.
+Run them from the repository root, in this order. They check the clone in the current directory, so a
+newer copy (for example from a worktree of another branch) can check your own checkout.
 
 | Script | When | What it does |
 | --- | --- | --- |
 | `buildindex.py` | once, and when a source pin moves | Hashes every 8 token window of CommonLibSSE NG, of the GPL fork (keeping the windows NG lacks) and of the admitted siblings into `.local/contrib/gate-index/`. About a minute. |
+| `pickreuse.py [--min 256] [--max 1024] [--count 40] [--ref <ref>]...` | when planning | Ranks queue functions by how many merged units their class already has (proven layouts and callee declarations to reuse), groups them by class and drops functions that already have a unit or a give-up record on `origin/main` or on the refs you add. Writes a plan for `queuescreen.py`. The queue does not know other people's claims, so claim with `--skip-conflicts`. About 4 min, mostly `contrib.py next`. |
+| `giveupindex.py [--min 95] [--category C] [--model M] [--ref <ref>]...` | when looking for near misses | Indexes the open give-up records by wall class and best score, dropping functions already matched. When a spelling closes one wall, revisit the others of that class first. |
 | `queuescreen.py <plan>` | before drafting | Flags planned rows (`<rva> <Class> <unit path> [<size>]`) whose queued size covers only the first chained unwind part, whose unit name the leak scan rejects, that need the Havok compiler, whose community name is a bare `ctor`/`dtor`, or whose unit file already exists on `origin/main`. |
 | `unitgate.py [--draft] <files>` | after every unit | Lint (compact header rule), submit screen, labels, origin, string literals, CRLF, lines that share a window only with the GPL fork, a note for long sibling runs, the CrashLogger name cap; with `--draft`, absolute addresses, `sub_` names, decorated names and CI hash lines in drafts. Exit 1 on findings. |
 | `attrib.py [--gpl] <unit.cpp> "<what>" <Class::Method>...` | before the final compare | Looks up the file and line of the community definition a body resembles and writes the "follows, same shape ... that body was not opened" credit and the licence line. `--gpl` cites the GPL fork with its `COMMUNITY(..., GPL-3.0)` label and the GPL notice. |

@@ -70,7 +70,7 @@ notes = []
 def report(kind, where, msg):
     global found
     found += 1
-    print(f'{kind} {where}: {msg}')
+    print(f'{kind} {where}: {msg}' if where else f'{kind} {msg}')
 
 
 if not draft:
@@ -79,7 +79,7 @@ if not draft:
     import lint_reconstruction
     for n in files:
         for p in lint_reconstruction.lint_file('.', n, BUILD, compact=True):
-            report('LINT', n, p)
+            report('LINT', '', p)
     for p in contrib_validation.source_problems('.', files, BUILD):
         report('SCREEN', '', p)
     lab = subprocess.run([sys.executable, 'tools/check_labels.py', '--verbose', *files], capture_output=True, text=True)
