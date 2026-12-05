@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x6879a0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "if-chain, switch and by-value state struct"
+      ],
+      "still_differs": "the target recomputes the life-state mask before each comparison",
+      "suspected_cause": "a helper reading the state field through a volatile or bitfield accessor",
+      "best_similarity": 15.52,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
