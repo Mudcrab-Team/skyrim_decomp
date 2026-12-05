@@ -5,6 +5,12 @@ import re
 import sys
 from pathlib import Path
 
+if any(a in ('-h', '--help') for a in sys.argv[1:]):
+    # Every script imports this module first: print the calling script's own docstring and stop before it does any work.
+    import __main__
+    print((getattr(__main__, '__doc__', None) or 'no usage text').strip())
+    sys.exit(0)
+
 
 def _repo():
     """The clone to check: the current directory when it is a repository root (so a newer copy of these

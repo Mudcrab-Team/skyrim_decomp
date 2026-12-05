@@ -7,7 +7,8 @@ counts, never source text. They use the Python standard library and `tools/`; no
 rule, a check or a gate, and passing them is not evidence of anything: only the comparator is.
 
 Run them from the repository root, in this order. They check the clone in the current directory, so a
-newer copy (for example from a worktree of another branch) can check your own checkout.
+newer copy (for example from a worktree of another branch) can check your own checkout. Every script prints
+its usage with `--help` (or `-h`) and does nothing else.
 
 | Script | When | What it does |
 | --- | --- | --- |
