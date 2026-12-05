@@ -16,6 +16,40 @@
 // 0x1b4660 TES::ScalarDeletingDestructor
 // CI hash: 0x1b4660 ?ScalarDeletingDestructor@TES@@QEAAPEAV1@I@Z
 // 0x1a2610 TES::GetWorldSpace
+// GrassManager::RemoveCellGrass, TES::GetLoadedCell, TESDataHandler::CreateCellAt, TESObjectLAND::GetGeometry, BGSTerrainManager::hasLOD: CRASHLOGGER_PDB(59818@2026.10.24)
+// TESWorldSpace::GetWorldTerrainManager: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// TESObjectREFR, TESObjectREFR::Get3D2, NiAVObject, NiNode, NiNode::DetachChild2, BSGeometry, BSShaderProperty, BSShaderProperty::SetFlags, BGSTerrainManager, ShadowSceneNode: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectLAND::HasVertices: GUESS(low); 2013 map name
+// TESWorldSpace::CellAtCoordinates, TESObjectLAND::Function2b2c60, TESObjectLAND::Function2ad340, TESObjectREFR::Function2e49c0, TESObjectREFR::Function2e4a20, TESObjectREFR::Function2eb8f0, TESObjectREFR::Function2e4a30: GUESS(low)
+// ShadowSceneNode::Function150f340, BGSTerrainManager::Function516750, iTempExteriorBufferSize, g_grassGridRadius, g_shadowSceneNode, g_havokUpdateLock, g_unk219e5f5, kBlendMask, kLandLodBlendFlag, g_grassManager: GUESS(low)
+// 0x1a1830 TES::LockHavokUpdateMT
+// CI hash: 0x1a1830 ?LockHavokUpdateMT@TES@@QEAAX_N@Z
+// 0x1a1f10 TES::Function1a1f10
+// CI hash: 0x1a1f10 ?Function1a1f10@TES@@QEAAXPEAVTESWorldSpace@@@Z
+// 0x1a2360 TES::Function1a2360
+// CI hash: 0x1a2360 ?Function1a2360@TES@@QEAAXAEAUGridBounds@@@Z
+// 0x1a46c0 TES::AddGrassForGrid
+// CI hash: 0x1a46c0 ?AddGrassForGrid@TES@@QEAAXXZ
+// 0x1a47e0 TES::RemoveGrassForGrid
+// CI hash: 0x1a47e0 ?RemoveGrassForGrid@TES@@QEAAXXZ
+// 0x1a5fd0 TES::Function1a5fd0
+// CI hash: 0x1a5fd0 ?Function1a5fd0@TES@@QEAAXPEAVTESObjectREFR@@@Z
+// 0x1a6070 TES::Function1a6070
+// CI hash: 0x1a6070 ?Function1a6070@TES@@QEAAXXZ
+// 0x1a6bf0 TES::SortExteriorBuffer
+// CI hash: 0x1a6bf0 ?SortExteriorBuffer@TES@@QEAAXXZ
+// 0x1a6d40 TES::MoveToEndOfExteriorBuffer
+// CI hash: 0x1a6d40 ?MoveToEndOfExteriorBuffer@TES@@QEAAXPEAVTESObjectCELL@@@Z
+// 0x1a7fb0 TES::Function1a7fb0
+// CI hash: 0x1a7fb0 ?Function1a7fb0@TES@@QEAAXXZ
+// 0x1a8150 TES::Function1a8150
+// CI hash: 0x1a8150 ?Function1a8150@TES@@QEAAXXZ
+// 0x1aa1a0 TES::InitDistantTextureBlending
+// CI hash: 0x1aa1a0 ?InitDistantTextureBlending@TES@@QEAAXXZ
+// 0x1aa240 TES::ActivateAllSubmergedReferencesIslands
+// CI hash: 0x1aa240 ?ActivateAllSubmergedReferencesIslands@TES@@QEAAXXZ
+// 0x1ab970 TES::UpdateLandLODBlendFlags
+// CI hash: 0x1ab970 ?UpdateLandLODBlendFlags@TES@@QEAAXXZ
 // TESWorldSpace, TESDataHandler: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESDataHandler::UnloadCell: CRASHLOGGER_PDB(59818@2026.10.24)
 // Function30fa00, Function5267c0, dataHandler, a_flag1, a_flag2: GUESS(low)
@@ -35,18 +69,121 @@
 #include "../bscore/MemoryLevelManager.h"
 #include "../bscore/MemoryManager.h"
 #include "../skyrim_shared/world/GridCellArray_226c40.h"
+#include "../bscore/BSSpinLock.h"
+#include <cstring>
 
 class TESWorldSpace
 {
 public:
     void Function30fa00();
     TESObjectCELL* GetSkyCell();
+    TESObjectCELL* CellAtCoordinates(std::int32_t a_x, std::int32_t a_y);
+    class BGSTerrainManager* GetWorldTerrainManager();
 };
 
 class TESDataHandler
 {
 public:
     void UnloadCell(TESObjectCELL* a_cell);
+    TESObjectCELL* CreateCellAt(std::int32_t a_x, std::int32_t a_y, TESWorldSpace* a_worldSpace, bool a_create);
+};
+
+class BSShaderProperty
+{
+public:
+    enum class EShaderPropertyFlag8 : std::uint32_t
+    {
+    };
+
+    void SetFlags(EShaderPropertyFlag8 a_flag, bool a_set);
+};
+
+class BSGeometry
+{
+public:
+    std::uint8_t      unknown00[0x128];
+    BSShaderProperty* shaderProperty;  // 128
+};
+
+class TESObjectLAND
+{
+public:
+    bool HasVertices() const { return loadedData != nullptr; }
+    void Function2b2c60();
+    float Function2ad340();
+    BSGeometry* GetGeometry(std::uint32_t a_quad) const;
+
+    std::uint8_t unknown00[0x40];
+    void*        loadedData;  // 40
+};
+
+class BGSTerrainManager
+{
+public:
+    void Function516750(TESObjectCELL* a_cell);
+
+    std::uint8_t unknown00[0x36];
+    bool         hasLOD;  // 36
+};
+
+class GrassManager
+{
+public:
+    void RemoveCellGrass(TESObjectCELL* a_cell);
+};
+
+class ShadowSceneNode
+{
+public:
+    void Function150f340(bool a_arg1, bool a_arg2);
+};
+
+class NiNode;
+
+class NiAVObject
+{
+public:
+    virtual ~NiAVObject();
+    std::uint8_t unknown08[0x28];
+    NiNode*      parent;  // 30
+};
+
+class NiNode : public NiAVObject
+{
+public:
+    virtual void U01(); virtual void U02(); virtual void U03(); virtual void U04(); virtual void U05(); virtual void U06(); virtual void U07();
+    virtual void U08(); virtual void U09(); virtual void U0A(); virtual void U0B(); virtual void U0C(); virtual void U0D(); virtual void U0E(); virtual void U0F();
+    virtual void U10(); virtual void U11(); virtual void U12(); virtual void U13(); virtual void U14(); virtual void U15(); virtual void U16(); virtual void U17();
+    virtual void U18(); virtual void U19(); virtual void U1A(); virtual void U1B(); virtual void U1C(); virtual void U1D(); virtual void U1E(); virtual void U1F();
+    virtual void U20(); virtual void U21(); virtual void U22(); virtual void U23(); virtual void U24(); virtual void U25(); virtual void U26(); virtual void U27();
+    virtual void U28(); virtual void U29(); virtual void U2A(); virtual void U2B(); virtual void U2C(); virtual void U2D(); virtual void U2E(); virtual void U2F();
+    virtual void U30(); virtual void U31(); virtual void U32(); virtual void U33(); virtual void U34(); virtual void U35(); virtual void U36(); virtual void U37();
+    virtual void DetachChild2(NiAVObject* a_child);  // 38
+};
+
+class TESObjectREFR
+{
+public:
+    virtual void U00(); virtual void U01(); virtual void U02(); virtual void U03(); virtual void U04(); virtual void U05(); virtual void U06(); virtual void U07();
+    virtual void U08(); virtual void U09(); virtual void U0A(); virtual void U0B(); virtual void U0C(); virtual void U0D(); virtual void U0E(); virtual void U0F();
+    virtual void U10(); virtual void U11(); virtual void U12(); virtual void U13(); virtual void U14(); virtual void U15(); virtual void U16(); virtual void U17();
+    virtual void U18(); virtual void U19(); virtual void U1A(); virtual void U1B(); virtual void U1C(); virtual void U1D(); virtual void U1E(); virtual void U1F();
+    virtual void U20(); virtual void U21(); virtual void U22(); virtual void U23(); virtual void U24(); virtual void U25(); virtual void U26(); virtual void U27();
+    virtual void U28(); virtual void U29(); virtual void U2A(); virtual void U2B(); virtual void U2C(); virtual void U2D(); virtual void U2E(); virtual void U2F();
+    virtual void U30(); virtual void U31(); virtual void U32(); virtual void U33(); virtual void U34(); virtual void U35(); virtual void U36(); virtual void U37();
+    virtual void U38(); virtual void U39(); virtual void U3A(); virtual void U3B(); virtual void U3C(); virtual void U3D(); virtual void U3E(); virtual void U3F();
+    virtual void U40(); virtual void U41(); virtual void U42(); virtual void U43(); virtual void U44(); virtual void U45(); virtual void U46(); virtual void U47();
+    virtual void U48(); virtual void U49(); virtual void U4A(); virtual void U4B(); virtual void U4C(); virtual void U4D(); virtual void U4E(); virtual void U4F();
+    virtual void U50(); virtual void U51(); virtual void U52(); virtual void U53(); virtual void U54(); virtual void U55(); virtual void U56(); virtual void U57();
+    virtual void U58(); virtual void U59(); virtual void U5A(); virtual void U5B(); virtual void U5C(); virtual void U5D(); virtual void U5E(); virtual void U5F();
+    virtual void U60(); virtual void U61(); virtual void U62(); virtual void U63(); virtual void U64(); virtual void U65(); virtual void U66(); virtual void U67();
+    virtual void U68(); virtual void U69(); virtual void U6A(); virtual void U6B(); virtual void U6C(); virtual void U6D(); virtual void U6E(); virtual void U6F();
+    virtual NiAVObject* Get3D2() const;  // 70
+
+    bool Function2e49c0();
+    bool Function2e4a20();
+    void Function2eb8f0(bool a_arg);
+    void Function2e4a30(bool a_arg);
 };
 
 void Function5267c0(void* a_arg);
@@ -58,6 +195,12 @@ void Functioncdd6d0(MemoryManager& a_manager, void* a_ptr) noexcept;
 extern TESDataHandler* dataHandler;
 extern std::uint32_t   iTempInteriorBufferSize;
 extern std::uint32_t   g_uGridsToLoad;
+extern std::uint32_t   iTempExteriorBufferSize;
+extern std::int32_t    g_grassGridRadius;
+extern GrassManager*   g_grassManager;
+extern ShadowSceneNode* g_shadowSceneNode;
+extern BSSpinLock      g_havokUpdateLock;
+extern bool            g_unk219e5f5;
 
 // Return the worldspace containing the current exterior grid.
 TESWorldSpace* TES::GetWorldSpace() const
@@ -209,4 +352,357 @@ __declspec(noinline) std::uint32_t TES::PurgeInteriorBuffer(bool a_checkAttached
         }
     }
     return purged;
+}
+
+// Takes or releases the havok update lock.
+void TES::LockHavokUpdateMT(bool a_lock)
+{
+    if (a_lock) {
+        g_havokUpdateLock.Lock(0);
+    } else {
+        g_havokUpdateLock.Unlock();
+    }
+}
+
+// Unloads every buffered exterior cell of one worldspace and closes the gaps in the buffer.
+void TES::Function1a1f10(TESWorldSpace* a_worldSpace)
+{
+    for (std::uint32_t i = 0; i < iTempExteriorBufferSize; ++i) {
+        TESObjectCELL* cell = exteriorBuffer[i];
+        if (!cell) {
+            continue;
+        }
+
+        TESWorldSpace* cellWorld = (cell->cellFlags & 1) ? nullptr : cell->worldSpace;
+        if (cellWorld != a_worldSpace) {
+            continue;
+        }
+
+        for (std::uint32_t j = 0; j < iTempExteriorBufferSize; ++j) {
+            if (cell == exteriorBuffer[j]) {
+                gridCells->Function227aa0(cell);
+                dataHandler->UnloadCell(cell);
+                exteriorBuffer[j] = nullptr;
+                for (std::uint32_t k = j; k < iTempExteriorBufferSize - 1; ++k) {
+                    exteriorBuffer[k] = exteriorBuffer[k + 1];
+                }
+                exteriorBuffer[iTempExteriorBufferSize - 1] = nullptr;
+                break;
+            }
+        }
+        --i;
+    }
+}
+
+static inline bool HasShallowLand(TESWorldSpace* a_worldSpace, std::int32_t a_x, std::int32_t a_y)
+{
+    if (a_worldSpace) {
+        TESObjectCELL* cell = a_worldSpace->CellAtCoordinates(a_x, a_y);
+        if (cell) {
+            TESObjectLAND* land = cell->Function2bcbf0();
+            if (land) {
+                if (land->Function2ad340() >= 1.0f) {
+                    return false;
+                }
+                return true;
+            }
+        }
+    }
+
+    return false;
+}
+
+// Bounds of the loaded grid in world units, pulled in by one cell on sides with shallow land.
+void TES::Function1a2360(GridBounds& a_bounds)
+{
+    std::int32_t half = static_cast<std::int32_t>(g_uGridsToLoad >> 1);
+    std::int32_t west = currentGridX - half;
+    std::int32_t south = currentGridY - half;
+    std::int32_t east = currentGridX + half;
+    std::int32_t north = currentGridY + half;
+
+    std::int32_t outWest = HasShallowLand(worldSpace, west, currentGridY) ? (west + 1) : west;
+    std::int32_t outSouth = HasShallowLand(worldSpace, currentGridX, south) ? (south + 1) : south;
+    std::int32_t outEast = HasShallowLand(worldSpace, east, currentGridY) ? (east - 1) : east;
+    std::int32_t outNorth = HasShallowLand(worldSpace, currentGridX, north) ? (north - 1) : north;
+
+    a_bounds.west = outWest << 12;
+    a_bounds.east = (outEast + 1) << 12;
+    a_bounds.south = outSouth << 12;
+    a_bounds.north = (outNorth + 1) << 12;
+}
+
+// Not compared here: the grid callers below expand it.
+TESObjectCELL* TES::GetLoadedCell(std::int32_t a_x, std::int32_t a_y)
+{
+    std::uint32_t grids = g_uGridsToLoad;
+    std::int32_t half = static_cast<std::int32_t>(grids >> 1);
+    TESObjectCELL* cell = nullptr;
+    std::int32_t gridX = half - currentGridX + a_x;
+    std::int32_t gridY = half - currentGridY + a_y;
+
+    if (gridX < static_cast<std::int32_t>(grids) && gridY < static_cast<std::int32_t>(grids) && gridX >= 0 && gridY >= 0) {
+        cell = *gridCells->GetCellSlot(static_cast<std::uint32_t>(gridX), static_cast<std::uint32_t>(gridY));
+    }
+
+    if (!cell && worldSpace) {
+        cell = dataHandler->CreateCellAt(
+            static_cast<std::int16_t>(a_x),
+            static_cast<std::int16_t>(a_y),
+            worldSpace,
+            false);
+    }
+
+    return cell;
+}
+
+void TES::AddGrassForGrid()
+{
+    const std::int32_t radius = g_grassGridRadius;
+    for (std::int32_t y = currentGridY - radius; y <= currentGridY + radius; ++y) {
+        for (std::int32_t x = currentGridX - radius; x <= currentGridX + radius; ++x) {
+            TESObjectCELL* cell = GetLoadedCell(x, y);
+            if (cell) {
+                cell->QueueAddCellGrassTask();
+            }
+        }
+    }
+}
+
+void TES::RemoveGrassForGrid()
+{
+    const std::int32_t radius = g_grassGridRadius;
+    for (std::int32_t y = currentGridY - radius; y <= currentGridY + radius; ++y) {
+        for (std::int32_t x = currentGridX - radius; x <= currentGridX + radius; ++x) {
+            TESObjectCELL* cell = GetLoadedCell(x, y);
+            if (cell) {
+                g_grassManager->RemoveCellGrass(cell);
+            }
+        }
+    }
+}
+
+// Detaches a reference's 3D from its parent node and clears two of its state bits.
+void TES::Function1a5fd0(TESObjectREFR* a_ref)
+{
+    if (a_ref->Function2e49c0() && a_ref->Get3D2() && a_ref->Function2e4a20()) {
+        NiNode* parent = a_ref->Get3D2()->parent;
+        if (parent) {
+            parent->DetachChild2(a_ref->Get3D2());
+        }
+        a_ref->Function2eb8f0(false);
+        a_ref->Function2e4a30(false);
+    }
+}
+
+void TES::Function1a6070()
+{
+    for (std::uint32_t x = 0; x < g_uGridsToLoad; ++x) {
+        for (std::uint32_t y = 0; y < g_uGridsToLoad; ++y) {
+            TESObjectCELL* cell = *gridCells->GetCellSlot(x, y);
+            if (cell && IsAttached(cell)) {
+                cell->Function2c18e0(true);
+            }
+        }
+    }
+
+    if (worldSpace) {
+        TESObjectCELL* skyCell = worldSpace->GetSkyCell();
+        if (skyCell && IsAttached(skyCell)) {
+            skyCell->Function2c18e0(true);
+        }
+    }
+
+    g_shadowSceneNode->Function150f340(true, true);
+}
+
+// Moves buffered cells that the queued grid centre covers towards the front of the buffer.
+void TES::SortExteriorBuffer()
+{
+    if (currentGridX == currentQueuedX && currentGridY == currentQueuedY) {
+        return;
+    }
+
+    std::uint32_t grids = g_uGridsToLoad;
+    std::int32_t half = static_cast<std::int32_t>(grids >> 1);
+    std::uint32_t dst = 0;
+
+    for (std::uint32_t i = grids * grids; i < iTempExteriorBufferSize - 1; ++i) {
+        TESObjectCELL* cell = exteriorBuffer[i];
+        if (!cell) {
+            break;
+        }
+
+        std::int32_t cellX;
+        std::int32_t cellY;
+        cell->GetCoordinates(cellX, cellY);
+
+        std::int32_t dx = currentQueuedX - cellX;
+        std::int32_t dy = currentQueuedY - cellY;
+        if (dx >= -half && dx <= half && dy >= -half && dy <= half && dst != 0) {
+            std::memmove(
+                &exteriorBuffer[dst + 1],
+                &exteriorBuffer[dst],
+                (i - dst) * sizeof(TESObjectCELL*));
+            exteriorBuffer[dst] = cell;
+            i = dst + 1;
+            dst = 0;
+        } else {
+            dst = i;
+        }
+    }
+}
+
+void TES::MoveToEndOfExteriorBuffer(TESObjectCELL* a_cell)
+{
+    if (!a_cell) {
+        return;
+    }
+
+    int limit = static_cast<int>(iTempExteriorBufferSize) - 1;
+    int i = 0;
+    if (limit <= 0) {
+        return;
+    }
+
+    for (; i < limit; ++i) {
+        if (a_cell == exteriorBuffer[i]) {
+            for (; i < limit; ++i) {
+                TESObjectCELL* next = exteriorBuffer[i + 1];
+                if (!next || !IsAttached(next)) {
+                    break;
+                }
+                exteriorBuffer[i] = next;
+            }
+            exteriorBuffer[i] = a_cell;
+            return;
+        }
+        if (!exteriorBuffer[i]) {
+            return;
+        }
+    }
+}
+
+void TES::Function1a7fb0()
+{
+    if (!dataHandler) {
+        return;
+    }
+
+    if (interiorCell && IsAttached(interiorCell)) {
+        interiorCell->Function2bf910(0);
+    }
+
+    for (std::uint32_t x = 0; x < g_uGridsToLoad; ++x) {
+        for (std::uint32_t y = 0; y < g_uGridsToLoad; ++y) {
+            TESObjectCELL* cell = *gridCells->GetCellSlot(x, y);
+            if (cell && IsAttached(cell)) {
+                cell->Function2bf910(0);
+            }
+        }
+    }
+
+    if (worldSpace) {
+        TESObjectCELL* skyCell = worldSpace->GetSkyCell();
+        if (skyCell && IsAttached(skyCell)) {
+            skyCell->Function2bf910(0);
+        }
+    }
+}
+
+void TES::Function1a8150()
+{
+    if (!dataHandler || !worldSpace) {
+        return;
+    }
+
+    BGSTerrainManager* terrainManager = worldSpace->GetWorldTerrainManager();
+    if (!terrainManager) {
+        return;
+    }
+
+    for (std::uint32_t x = 0; x < g_uGridsToLoad; ++x) {
+        for (std::uint32_t y = 0; y < g_uGridsToLoad; ++y) {
+            TESObjectCELL* cell = *gridCells->GetCellSlot(x, y);
+            if (cell && IsAttached(cell)) {
+                terrainManager->Function516750(cell);
+            }
+        }
+    }
+}
+
+void TES::InitDistantTextureBlending()
+{
+    for (std::uint32_t x = 0; x < g_uGridsToLoad; ++x) {
+        for (std::uint32_t y = 0; y < g_uGridsToLoad; ++y) {
+            TESObjectCELL* cell = *gridCells->GetCellSlot(x, y);
+            if (cell) {
+                TESObjectLAND* land = cell->Function2bcbf0();
+                if (land && land->HasVertices()) {
+                    cell->Function2bcbf0()->Function2b2c60();
+                }
+            }
+        }
+    }
+}
+
+void TES::ActivateAllSubmergedReferencesIslands()
+{
+    if (interiorCell) {
+        interiorCell->Function2cb270();
+        return;
+    }
+
+    for (std::uint32_t x = 0; x < g_uGridsToLoad; ++x) {
+        for (std::uint32_t y = 0; y < g_uGridsToLoad; ++y) {
+            TESObjectCELL* cell = *gridCells->GetCellSlot(x, y);
+            if (cell) {
+                cell->Function2cb270();
+            }
+        }
+    }
+}
+
+namespace {
+constexpr bool kBlendMask[5][5] = {
+    { false, false, false, false, false },
+    { false, false, true, false, false },
+    { false, true, true, true, false },
+    { false, false, true, false, false },
+    { false, false, false, false, false }
+};
+constexpr std::uint32_t kLandLodBlendFlag = 0x2E;
+}
+
+// Chooses per quad of the five by five grid whether land blends with the distant LOD.
+void TES::UpdateLandLODBlendFlags()
+{
+    if (!worldSpace || !worldSpace->GetWorldTerrainManager()->hasLOD || g_uGridsToLoad != 5) {
+        return;
+    }
+
+    for (std::uint32_t x = 0; x < gridCells->length; ++x) {
+        for (std::uint32_t y = 0; y < gridCells->length; ++y) {
+            bool disableBlend = false;
+            if (g_unk219e5f5) {
+                if (x == 2 && y == 2) {
+                    disableBlend = true;
+                }
+            } else {
+                disableBlend = kBlendMask[x][y];
+            }
+
+            TESObjectCELL** cellSlot = gridCells->GetCellSlot(x, y);
+            if (cellSlot && *cellSlot) {
+                for (std::int32_t i = 0; i < 4; ++i) {
+                    BSGeometry* geom = (*cellSlot)->Function2bcbf0()->GetGeometry(i);
+                    if (geom) {
+                        geom->shaderProperty->SetFlags(
+                            static_cast<BSShaderProperty::EShaderPropertyFlag8>(kLandLodBlendFlag),
+                            disableBlend == false);
+                    }
+                }
+            }
+        }
+    }
 }

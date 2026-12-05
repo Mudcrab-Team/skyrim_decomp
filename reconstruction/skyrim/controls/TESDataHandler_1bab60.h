@@ -1,0 +1,58 @@
+// Source exposure: mixed (binary-analysis of the pinned image, community-headers).
+// Code origin: original reconstruction from binary analysis; declarations from CommonLibSSE-NG (MIT) and CrashLogger PDB.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// TESDataHandler, TESObjectCELL, TESWorldSpace, cellFlags, SetFormEditorID, InitItemImpl: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESDataHandler::CreateCellAt: CRASHLOGGER_PDB(59818@2026.10.24)
+// TESDataHandler::NewCell, TESWorldSpace::CellAtCoordinates: GUESS(low); 2013 map names, identification at these addresses is inferred
+// SetCellCoordinates, Function2bf550, Function2bbc80, Function30ea60, g_tls5D8, unk008, unk042: GUESS(low)
+#pragma once
+
+#include "bscore/MemoryManager.h"
+#include <cstddef>
+#include <cstdint>
+
+// 51 virtual slots precede SetFormEditorID.
+class TESObjectCELL {
+public:
+    static void* operator new(std::size_t a_size)
+    {
+        return MemoryManager::Instance().Allocate(a_size, 0, false);
+    }
+
+    virtual ~TESObjectCELL();
+    virtual void U01(); virtual void U02(); virtual void U03(); virtual void U04(); virtual void U05(); virtual void U06(); virtual void U07(); virtual void U08();
+    virtual void U09(); virtual void U0A(); virtual void U0B(); virtual void U0C(); virtual void U0D(); virtual void U0E(); virtual void U0F(); virtual void U10();
+    virtual void U11(); virtual void U12();
+    virtual void InitItemImpl();  // 13
+    virtual void U14(); virtual void U15(); virtual void U16(); virtual void U17(); virtual void U18(); virtual void U19(); virtual void U1A(); virtual void U1B();
+    virtual void U1C(); virtual void U1D(); virtual void U1E(); virtual void U1F(); virtual void U20(); virtual void U21(); virtual void U22(); virtual void U23();
+    virtual void U24(); virtual void U25(); virtual void U26(); virtual void U27(); virtual void U28(); virtual void U29(); virtual void U2A(); virtual void U2B();
+    virtual void U2C(); virtual void U2D(); virtual void U2E(); virtual void U2F(); virtual void U30(); virtual void U31(); virtual void U32();
+    virtual bool SetFormEditorID(const char* a_str);  // 33
+
+    TESObjectCELL();
+    void Function2bf550(bool a_set);
+    void Function2bbc80();
+    void SetCellCoordinates(std::int32_t a_x, std::int32_t a_y);
+
+    std::uint8_t  unk008[0x38];   // 008
+    std::uint16_t cellFlags;      // 040
+    std::uint8_t  unk042[0x106];  // 042
+};
+static_assert(offsetof(TESObjectCELL, cellFlags) == 0x40, "cell flags offset");
+static_assert(sizeof(TESObjectCELL) == 0x148, "cell size");
+
+class TESWorldSpace {
+public:
+    TESObjectCELL* CellAtCoordinates(std::int32_t a_x, std::int32_t a_y);
+    bool Function30ea60(TESObjectCELL* a_cell);
+};
+
+class TESDataHandler {
+public:
+    // noinline: NewCell has its own body at RVA 0x1bab60 and CreateCellAt calls it.
+    __declspec(noinline) TESObjectCELL* NewCell(const char* a_editorID, std::int32_t a_x, std::int32_t a_y, TESWorldSpace* a_world);
+    TESObjectCELL* CreateCellAt(std::int32_t a_x, std::int32_t a_y, TESWorldSpace* a_world, bool a_create);
+};
+
+extern __declspec(thread) bool g_tls5D8;
