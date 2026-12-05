@@ -90,9 +90,9 @@ def constellation(key, classes):
                  f'L{x - 3} {y + 3}L{x - 17} {y}L{x - 3} {y - 3}Z"/>') if kind == 'taken' else ''
         name = escape(item['name'], quote=True)
         anchor = 'start' if x < 220 else 'end' if x > 780 else 'middle'
-        stars.append(f'<g class="star {kind}" tabindex="0" role="button" data-name="{name}" data-done="{done}" '
+        stars.append(f'<g class="star {kind}" tabindex="0" role="button" aria-pressed="false" data-name="{name}" data-done="{done}" '
                      f'data-total="{total}" aria-label="{name}: {done:,} of {total:,} functions matched">'
-                     f'<circle class="hit" cx="{x}" cy="{y}" r="20"/><circle class="halo" cx="{x}" cy="{y}" r="{radius * 3:.1f}" opacity="{glow if done else 0}"/>'
+                     f'<circle class="hit" cx="{x}" cy="{y}" r="32"/><circle class="halo" cx="{x}" cy="{y}" r="{radius * 3:.1f}" opacity="{glow if done else 0}"/>'
                      f'{spark}<circle class="core" cx="{x}" cy="{y}" r="{radius:.1f}"/>'
                      f'<text x="{x}" y="{y - 20}" text-anchor="{anchor}">{escape(item["name"])}</text></g>')
     return (f'<svg viewBox="0 0 1000 560" role="group" aria-label="{short} classes">'
@@ -100,7 +100,7 @@ def constellation(key, classes):
 
 
 def bar(colour, value, total):
-    return f'<span class="bar {colour}" style="--v:{value / total if total else 0:.4f}"><i></i></span>'
+    return f'<span class="bar {colour}" style="--v:{value / total if total else 0:.4f}" aria-hidden="true"><i></i></span>'
 
 
 def vital(label, colour, value, total, text):
@@ -129,25 +129,27 @@ def render(data, scope, root, version):
         short, about, _ = SKILLS[key]
         done = sum(c['done'] for c in area['classes'])
         total = sum(c['functions'] for c in area['classes'])
-        rows = ''.join(f'<tr><td>{escape(c["name"])}</td><td>{c["done"]:,} of {c["functions"]:,}</td></tr>' for c in area['classes'])
+        rows = ''.join(f'<tr><td><button type="button" class="pick" data-pick="{escape(c["name"], quote=True)}">'
+                       f'{escape(c["name"])}</button></td><td>{c["done"]:,} of {c["functions"]:,}</td></tr>' for c in area['classes'])
         figures.append(f'<div class="skill-view" id="sky-{key}" data-view="{key}">{constellation(key, area["classes"])}'
                        f'<p class="about"><strong>{short}.</strong> {escape(about)} {done:,} of {total:,} functions matched in its '
                        f'{len(area["classes"])} largest classes.</p>'
-                       f'<details><summary>List these classes</summary><table>{rows}</table></details></div>')
+                       f'<details><summary>List these classes</summary><table><thead><tr><th scope="col">Class (select one)</th>'
+                       f'<th scope="col">Matched</th></tr></thead><tbody>{rows}</tbody></table></details></div>')
         strip.append(f'<button type="button" class="skill" data-skill="{key}" aria-pressed="{"true" if n == 0 else "false"}">'
                      f'<span>{short}</span><b>{done:,}</b><i class="trap" style="--v:{done / total:.4f}"><i></i></i></button>')
     vitals = (vital('Functions', 'magicka', st['matched'], den['functions'], f'{st["matched"]:,}/{den["functions"]:,}')
               + vital('Bytes', 'health', st['matched_bytes'], den['bytes'],
                       f'{st["matched_bytes"] / 1e6:.2f}/{den["bytes"] / 1e6:.2f} MB')
               + vital('Names checked', 'stamina', st['named'], st['matched'], f'{st["named"]:,}/{st["matched"]:,}'))
-    return ('<section class="screen skills" id="skills" aria-labelledby="skills-h"><h2 id="skills-h" class="sr">Skills: matched classes by engine area</h2>'
+    return ('<section class="screen skills" id="skills" aria-labelledby="skills-h"><h1 id="skills-h" class="sr">Classes: matched functions by engine area</h1>'
             '<div class="topbar"><div class="plate"><div><span class="k">Name</span> <b>Skyrim SE</b></div>'
             f'<div><span class="k">Matched</span> <b>{st["matched"]:,}</b>{bar("level", st["matched"], den["functions"])}</div>'
             f'<div><span class="k">Build</span> <b>{escape(version)}</b></div></div>'
             f'<p class="tray">Mapped, waiting for a match: {waiting:,}</p></div>'
             f'<div class="views">{"".join(figures)}</div>'
             f'<div class="strip" role="group" aria-label="Engine areas">{"".join(strip)}</div>'
-            f'<div class="perk" data-words="Read {chrome.SITE}agents.md and go on class " hidden><h3></h3><p class="count"></p><div class="say"><code id="perk-words"></code>'
+            f'<div class="perk" data-words="Read {chrome.SITE}agents.md and go on class " hidden><h2></h2><p class="count"></p><div class="say"><code id="perk-words"></code>'
             f'<button type="button" data-copy="#perk-words">Copy</button></div></div>'
             f'<div class="vitals">{vitals}</div>'
             '<p class="denom">Functions and bytes are measured against every function in the image except exception-handling '

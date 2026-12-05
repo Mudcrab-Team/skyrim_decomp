@@ -1,6 +1,7 @@
 """Generate an offline-capable report from validated public metadata."""
 import argparse
 from collections import Counter
+import hashlib
 from html import escape
 import json
 import re
@@ -13,6 +14,7 @@ import sparse_checkouts as sparse
 import cost_ledger
 import build_model_trend
 import build_leaderboard
+import site_charts
 import site_chrome as chrome
 import site_sky
 
@@ -75,13 +77,12 @@ def trend_section(rows):
         count = sum(model not in ('Not reported', 'Scripts and tools') for model in row['models'])
         details.append(f'<tr><td>{day}</td><td>{sum(row["families"].values()):,}</td>'
                        f'<td>{row["functions"]:,}</td><td>{models}</td><td>{count}</td></tr>')
-    return ('<div class="section"><h3 class="rule-title"><span>Daily accepted code</span></h3>'
-            '<img src="progress-trend.svg" alt="Cumulative matched bytes and functions">'
-            '<img src="model-trend.svg" alt="Gross accepted bytes by model family">'
+    return ('<div class="section"><h2 class="rule-title"><span>Daily accepted code</span></h2>'
+            + site_charts.daily(rows) +
             '<p>Gross acceptances by accepting commit date (UTC). Attribution is a recorded claim '
             'about the Drafter or generating tool, not proof of authorship; review and acceptance '
             'models are not counted. Counts exclude tools and unreported models.</p>'
-            '<div style="overflow-x:auto"><table><thead><tr><th>UTC date</th><th>Bytes</th>'
+            '<div style="overflow-x:auto" tabindex="0" role="region" aria-label="Daily figures table"><table><thead><tr><th>UTC date</th><th>Bytes</th>'
             '<th>Functions</th><th>Bytes per individual model or tool</th><th>Distinct models</th>'
             '</tr></thead><tbody>' + ''.join(details) + '</tbody></table></div></div>')
 
@@ -132,6 +133,8 @@ def render(data, revision, costs=None, trends=None, scope=None):
         level_bar = site_sky.bar('level', matched, scope['denominators']['functions_excluding_funclets_and_thunks']['functions'])
     return Template((ROOT / 'site/index.html').read_text(encoding='utf-8')).substitute(
         compass=chrome.compass('menu'), legal=chrome.legal(), go_words=escape(chrome.GO_WORDS), version=escape(version),
+        speculation=chrome.speculation('index.html'),
+        standing=site_charts.standing(data, scope, ROOT) or '<p class="note">No class map for the pinned build.</p>',
         skills=skills, matched_level=f'{matched:,}', level_bar=level_bar, date=chrome.journal_date(data['updated_at']),
         costs=cost_section(data, costs), trends=trend_section(trends or {}),
         phase=escape(data['phase']), phase_blurb=escape(phase_blurb), revision=escape(revision),
@@ -147,7 +150,8 @@ def render_join(data, revision):
     counts = Counter(fn['status'] for fn in data['functions'])
     target = json.loads((ROOT / 'builds/target.json').read_text(encoding='utf-8'))
     return Template((ROOT / 'site/join.html').read_text(encoding='utf-8')).substitute(
-        compass=chrome.compass('journal'), legal=chrome.legal(), go_words=escape(chrome.GO_WORDS),
+        compass=chrome.compass('journal'), back=chrome.back(), legal=chrome.legal(), go_words=escape(chrome.GO_WORDS),
+        speculation=chrome.speculation('join.html'),
         date=chrome.journal_date(data['updated_at']), matched=counts['matched'], mapped=counts['mapped'],
         inventory=len(data['functions']), version=escape(target.get('version') or 'unknown'))
 
@@ -172,6 +176,25 @@ def agent_page(text):
         path = target[3:] if target.startswith('../') else 'docs/' + target
         return f']({chrome.REPO}/blob/main/{path})'
     return re.sub(r'\]\((?!https?:|#)([^)\s]+)\)', absolute, text)
+
+
+PRECACHE = ('index.html', 'join.html', 'leaderboard.html', 'agents.md', 'style.css', 'fonts.css', 'app.js',
+            'progress-map.svg')
+
+
+def offline(output):
+    """sw.js: every page and picture the site shows, downloaded in the background and cached together
+    under the hash of their content. The full metadata download, progress.json, is never preloaded."""
+    template = ROOT / 'site/sw.js'
+    if not template.exists():
+        return
+    names = [name for name in PRECACHE if (output / name).is_file()]
+    names += sorted(f'ui/{path.name}' for path in (ROOT / 'site/ui').glob('*.svg'))
+    digest = hashlib.sha256()
+    for name in names:
+        digest.update(name.encode() + b'\0' + (output / name).read_bytes())
+    (output / 'sw.js').write_text(Template(template.read_text(encoding='utf-8')).substitute(
+        version=digest.hexdigest()[:16], files=json.dumps(names)), encoding='utf-8')
 
 
 def build(data, trends_file=None):
@@ -215,6 +238,7 @@ def build(data, trends_file=None):
             (output / name).write_text(graphic.read_text(encoding='utf-8'))
     (output / 'progress.json').write_text(json.dumps(data, indent=2) + '\n', encoding='utf-8')
     (output / '.nojekyll').touch()
+    offline(output)
     print(f'Built {output / "index.html"}; source {revision}; no game data included.')
 
 

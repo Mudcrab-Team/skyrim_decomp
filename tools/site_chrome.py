@@ -1,6 +1,7 @@
 """Shared page furniture for the report site: compass, journal tabs, footer and the date line."""
 from datetime import datetime
 from html import escape
+import json
 
 REPO = 'https://github.com/Mudcrab-Team/skyrim_decomp'
 SITE = 'https://mudcrab-team.github.io/skyrim_decomp/'
@@ -27,8 +28,10 @@ def journal_date(stamp):
 
 
 def compass(current):
-    marks = (('menu', 'index.html', 'Main menu'), ('skills', 'index.html#skills', 'Skills'), 'N',
-             ('journal', 'join.html', 'Journal'), ('ledger', 'leaderboard.html', 'Ledger'))
+    # On the title page its own screens are same-document links.
+    home = '' if current == 'menu' else 'index.html'
+    marks = (('menu', f'{home}#menu', 'Main menu'), ('skills', f'{home}#skills', 'Classes'), 'N',
+             ('stats', f'{home}#stats', 'Stats'), ('journal', 'join.html', 'Join'), ('ledger', 'leaderboard.html', 'Leaderboard'))
     out = ['<span class="point" aria-hidden="true">W</span>']
     for mark in marks:
         if mark == 'N':
@@ -39,6 +42,18 @@ def compass(current):
         out.append(f'<a href="{href}"{here}>{label}</a>')
     out.append('<span class="point" aria-hidden="true">E</span>')
     return f'<nav class="compass" aria-label="Pages"><div>{"".join(out)}</div></nav>'
+
+
+def back():
+    """The Esc control of the journal and ledger pages: back to the title screen's main menu."""
+    return '<nav aria-label="Back"><a class="back" href="index.html#menu"><kbd>Esc</kbd>Main menu</a></nav>'
+
+
+def speculation(current):
+    """Ask the browser to prepare the other pages in the background, so opening one is instant."""
+    pages = [name for name in ('index.html', 'join.html', 'leaderboard.html') if name != current]
+    return ('<script type="speculationrules">' + json.dumps({'prerender': [{'urls': pages, 'eagerness': 'immediate'}]})
+            + '</script>')
 
 
 def legal():

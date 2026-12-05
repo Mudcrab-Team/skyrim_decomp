@@ -3,20 +3,21 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="How to join the Skyrim Special Edition matching decompilation: give your coding agent one line, or match a function by hand.">
-<title>Quest journal · Skyrim SE Decompilation</title>
+<title>How to join · Skyrim SE Decompilation</title>
 <link rel="icon" href="ui/knot-end.svg">
 <link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css">
+$speculation
 </head>
 <body class="journal-page">
 $compass
 <main>
 <section class="screen journal" aria-labelledby="journal-h">
-<h1 id="journal-h" class="sr">Quest journal: how to join</h1>
+<h1 id="journal-h" class="sr">How to join</h1>
 <div class="world" aria-hidden="true"></div>
-<div class="tabbar"><a href="join.html" aria-current="page">Quests</a><a href="index.html#stats">General stats</a><a href="index.html#stats" data-system>System</a></div>
+<div class="tabbar"><a href="join.html" aria-current="page">How to join</a><a href="index.html#stats">General stats</a><a href="index.html#system">Project</a><a href="leaderboard.html">Leaderboard</a></div>
 <div class="frame quests">
-<div class="cats" role="group" aria-label="Quests"><button type="button" data-cat="go" aria-pressed="true">Say go</button><button type="button" data-cat="hand" aria-pressed="false">Match one by hand</button><button type="button" data-cat="star" aria-pressed="false">Choose your star</button><button type="button" data-cat="after" aria-pressed="false">After you submit</button><button type="button" data-cat="names" aria-pressed="false">Names and labels</button><button type="button" data-cat="broken" aria-pressed="false">When a step breaks</button></div>
-<div class="pane">
+<div class="cats" role="group" aria-label="Topics"><button type="button" data-cat="go" aria-pressed="true">Say go</button><button type="button" data-cat="hand" aria-pressed="false">Match one by hand</button><button type="button" data-cat="star" aria-pressed="false">Choose a class</button><button type="button" data-cat="after" aria-pressed="false">After you submit</button><button type="button" data-cat="names" aria-pressed="false">Names and labels</button><button type="button" data-cat="broken" aria-pressed="false">When a step breaks</button></div>
+<div class="pane" tabindex="0" role="region" aria-label="Instructions">
 <article data-view="go" id="go"><h2 class="quest-title"><span>Say go</span></h2>
 <p>Each function of the game is rebuilt in C++ until the same Microsoft compiler produces exactly its bytes. Your coding agent can do the work. You bring your own copy of the game and make the decisions that are yours.</p>
 <div class="say"><code id="go-words">$go_words</code><button type="button" data-copy="#go-words">Copy</button></div>
@@ -28,14 +29,14 @@ $compass
 <h3 class="rule-title"><span>Objectives</span></h3>
 <ul class="objectives steps"><li><code>./sr go</code><p>Checks your machine, installs what is missing, picks a small unclaimed function, claims it on GitHub and creates its source file. It may ask for your SkyrimSE.exe path, licence acceptance and GitHub sign-in. Your system may ask for a password or, on Apple silicon, to install Rosetta 2.</p></li><li><code>./sr compare</code><p>Compiles your C++ and compares it with the function in your own copy, on your machine. Repeat until it says PASS.</p></li><li><code>./sr submit --dry-run</code><p>Runs the checks and lists anything that blocks the pull request.</p></li><li><code>./sr submit</code><p>Opens the pull request with your source and a summary of hashes and counts.</p></li></ul>
 <p class="note">On Windows use <code>.\sr.cmd</code> in place of <code>./sr</code>.</p></article>
-<article data-view="star" id="star"><h2 class="quest-title"><span>Choose your star</span></h2>
-<p>You do not have to take the next function in line. Open the <a href="index.html#skills">skills screen</a>, pick a class that is still dim, and copy its words. Your agent lists the unclaimed functions of that class and works through them.</p>
+<article data-view="star" id="star"><h2 class="quest-title"><span>Choose a class</span></h2>
+<p>You do not have to take the next function in line. Open the <a href="index.html#skills">Classes screen</a>, pick a class that is still dim, and copy its words. Your agent lists the unclaimed functions of that class and works through them.</p>
 <h3 class="rule-title"><span>Objectives</span></h3>
-<ul class="objectives"><li class="you">(You) Pick a class on the skills screen</li><li>The agent lists what is unclaimed with <code>./sr next --class</code></li><li>It claims a batch, matches it and sends one pull request</li></ul></article>
+<ul class="objectives"><li class="you">(You) Pick a class on the Classes screen</li><li>The agent lists what is unclaimed with <code>./sr next --class</code></li><li>It claims a batch, matches it and sends one pull request</li></ul></article>
 <article data-view="after" id="after"><h2 class="quest-title"><span>After you submit</span></h2>
 <p>Your pass is checked again. Checks compile your source on a second host and compare it, and a Reviewer reads it for plausible source and honest provenance. Then the function counts as matched and the commit credits you. If not, the reasons come back on your pull request. There is no promised turnaround; follow the labels and comments.</p>
 <h3 class="rule-title"><span>Objectives</span></h3>
-<ul class="objectives"><li>A path and leak scan, and a Windows compile checked against published hashes</li><li>A comparison on the project's own host and one review</li><li>Merge, with your credit, and a place in the <a href="leaderboard.html">guild ledger</a></li></ul>
+<ul class="objectives"><li>A path and leak scan, and a Windows compile checked against published hashes</li><li>A comparison on the project's own host and one review</li><li>Merge, with your credit, and a place on the <a href="leaderboard.html">leaderboard</a></li></ul>
 <p><a href="https://github.com/Mudcrab-Team/skyrim_decomp/blob/main/CONTRIBUTING.md">Full contribution guide</a></p></article>
 <article data-view="names" id="names"><h2 class="quest-title"><span>Names and labels</span></h2>
 <p>Matched functions whose names or labels still have open findings show <code>open</code> in the names column of <code>reconstruction/INDEX.md</code>. Fixing them, or replacing offset casts and padding members with real types, makes the source readable.</p>
@@ -50,6 +51,7 @@ $compass
 <div class="bottombar"><div class="level"><span class="k">So far</span> <b>$matched accepted</b> <small>$mapped mapped and waiting, $inventory inventoried</small></div><p class="date">$date</p></div>
 </section>
 </main>
+$back
 $legal
 <div class="notice" role="status" aria-live="polite"></div>
 <script src="app.js" defer></script>

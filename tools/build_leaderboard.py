@@ -110,18 +110,21 @@ def html(rows, window=None):
     return ('<!doctype html><html lang="en"><head><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width,initial-scale=1">'
             '<title>Contributor leaderboard · Skyrim SE Decompilation</title><link rel="icon" href="ui/knot-end.svg">'
-            '<link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css"></head>'
+            '<link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css">'
+            + chrome.speculation('leaderboard.html') + '</head>'
             '<body class="journal-page">' + chrome.compass('ledger') +
             '<main><section class="screen journal"><div class="world" aria-hidden="true"></div>'
-            '<div class="tabbar"><a href="join.html">Quests</a><a href="leaderboard.html" aria-current="page">Guild ledger</a>'
-            '<a href="index.html#stats">General stats</a></div>'
-            '<div class="frame ledger"><h1 class="quest-title"><span>Contributor leaderboard</span></h1>'
-            '<div style="overflow-x:auto"><table><thead><tr><th>Contributor</th><th>Functions</th>'
-            '<th>Bytes</th><th>Tier</th></tr></thead><tbody>' + body + '</tbody></table></div>'
+            '<div class="tabbar"><a href="join.html">How to join</a><a href="index.html#stats">General stats</a>'
+            '<a href="index.html#system">Project</a><a href="leaderboard.html" aria-current="page">Leaderboard</a></div>'
+            '<div class="frame ledger" tabindex="0" role="region" aria-label="Contributor leaderboard">'
+            '<h1 class="quest-title"><span>Contributor leaderboard</span></h1>'
+            '<div style="overflow-x:auto"><table><thead><tr><th scope="col">Contributor</th><th scope="col">Functions</th>'
+            '<th scope="col">Bytes</th><th scope="col">Tier</th></tr></thead><tbody>' + body + '</tbody></table></div>'
             '<p class="note">' + escape(NOTE) + '</p>' + window_note(window) +
-            '</div><div class="bottombar"><div class="level"><span class="k">Names in the ledger</span> '
+            '</div><div class="bottombar"><div class="level"><span class="k">Contributors listed</span> '
             f'<b>{len(rows):,}</b></div><p class="date"><a href="join.html">Add yours</a></p></div>'
-            '</section></main>' + chrome.legal() + '</body></html>')
+            '</section></main>' + chrome.back() + chrome.legal() +
+            '<div class="notice" role="status" aria-live="polite"></div><script src="app.js" defer></script></body></html>')
 
 
 def public_records(root, rows):
