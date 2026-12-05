@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xbb76e0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "No compare run. The match needs a string literal from the image, which must not be copied; the rule for this case is to give up as other.",
+        "Plain int member compared twice around the call; the target compares memory directly and the candidate loads the member into a register first bytes).",
+        "Wrapped the test in an inline helper, then in a small struct member with its own helper; the bytes were unchanged",
+        "Made the member volatile; this changed the code but the size stayed 50 against 46 aligned)."
+      ],
+      "still_differs": "The target compares the member against -1 directly in memory, copies the output-string pointer into the return register right away, and reloads the member after the call. The candidate loads the member into a register and moves the pointer into a scratch register.",
+      "suspected_cause": "The member is probably a differently typed field, or the output pointer is used in some other way, so that the first compare uses memory directly; I could not find that shape in four attempts.",
+      "model": "claude-haiku-5-5+claude-sonnet-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
