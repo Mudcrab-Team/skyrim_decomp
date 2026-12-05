@@ -5,6 +5,8 @@
 // NiSourceTexture, NiTexture and their slots 02, 25-2A: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiRefObject, NiObject (self-contained stand-ins of the community classes): STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiTexture, FormatPrefs, BSFixedString and all data members: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiSourceTexture::NiSourceTexture, NiTexture::NiTexture, AddTextureToList: SYMBOLS(tesv-2013-map)
+// Flags bitfield at 0x50: GUESS(low); bit positions observed in the pinned image listing.
 #pragma once
 
 #include <cstdint>
@@ -52,6 +54,7 @@ static_assert(sizeof(NiRefObject) == 0x10, "NiRefObject size");
 class NiObject : public NiRefObject
 {
 public:
+    NiObject();
     ~NiObject() override;  // 00
     virtual const NiRTTI* GetRTTI() const;  // 02
     virtual NiNode* AsNode();  // 03
@@ -93,6 +96,8 @@ static_assert(sizeof(NiObject) == 0x10, "NiObject size");
 
 struct NiTextureFormatPrefs
 {
+    NiTextureFormatPrefs() : pixelLayout(6), alphaFormat(3), mipMapped(2) {}
+
     std::uint32_t pixelLayout;  // 00
     std::uint32_t alphaFormat;  // 04
     std::uint32_t mipMapped;  // 08
@@ -102,12 +107,15 @@ static_assert(sizeof(NiTextureFormatPrefs) == 0x10, "FormatPrefs size");
 
 struct BSFixedString
 {
+    BSFixedString() : data(nullptr) {}
+
     const char* data;  // 00
 };
 
 class NiTexture : public NiObject
 {
 public:
+    NiTexture();
     const NiRTTI* GetRTTI() const override;  // 02
     virtual std::uint64_t Unk_25(void);  // 25 (result type is a low-confidence guess)
     virtual std::uint64_t Unk_26(void);  // 26 (result type is a low-confidence guess)
@@ -115,6 +123,8 @@ public:
     virtual void Unk_28(void);  // 28
     virtual void Unk_29(void);  // 29
     virtual void Unk_2A(void);  // 2A
+
+    void AddTextureToList();
 
     NiTextureFormatPrefs formatPrefs;  // 10
     BSFixedString name;  // 20
@@ -125,9 +135,30 @@ public:
 };
 static_assert(sizeof(NiTexture) == 0x40, "NiTexture size");
 
+template <class T>
+class NiPointer
+{
+public:
+    NiPointer() : ptr(nullptr) {}
+
+    T* ptr;
+};
+
 class NiSourceTexture : public NiTexture
 {
 public:
+    struct TextureFlags
+    {
+        std::uint8_t isStatic : 1;
+        std::uint8_t isDirect : 1;
+        std::uint8_t isPersistent : 1;
+        std::uint8_t unk3 : 1;
+        std::uint8_t unk4 : 1;
+        std::uint8_t unk5 : 1;
+        std::uint8_t unk6 : 2;
+    };
+
+    NiSourceTexture();
     ~NiSourceTexture() override;  // 00
     const NiRTTI* GetRTTI() const override;  // 02
     std::uint64_t Unk_25() override;  // compared: 0xef3500  // slot 25
@@ -137,9 +168,9 @@ public:
     void Unk_29(void) override;  // 29
     void Unk_2A(void) override;  // 2A
 
-    BSResourceStream* unk40;  // 40
+    NiPointer<BSResourceStream> unk40;  // 40
     BSGraphicsTexture* rendererTexture;  // 48
-    std::uint8_t flags;  // 50
+    TextureFlags flags;  // 50
     std::uint8_t pad51;  // 51
     std::uint16_t pad52;  // 52
     std::uint32_t pad54;  // 54
