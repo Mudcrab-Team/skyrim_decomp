@@ -7,6 +7,7 @@
 // MemoryStats: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT)
 // BSCriticalSection, BSSmallBlockAllocatorUtil::BlockPage, BSSmallBlockAllocatorUtil::Pool: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT)
 // Ownercea520: GUESS(low) STANDIN
+// Ownercea520::QBlockInStore: CRASHLOGGER_PDB(59818@2026.10.24)
 // IMemoryStore, BlockPageInternal: GUESS(low) STANDIN
 #pragma once
 #include "BSSmallBlockAllocator.h"
@@ -37,7 +38,7 @@ public:
     ~Ownercea520() override;  // 00
     std::size_t Size(const void* a_block) const override;  // 01, compared: 0xcea3f0
     void GetMemoryStats(MemoryStats* a_stats) override;  // 02
-    bool ContainsBlockImpl(const void* a_block) const override;  // 03, compared: 0xcea710
+    bool QBlockInStore(const void* a_block) const;  // 0xcea520
     void* AllocateAlignImpl(std::size_t a_size, std::uint32_t a_alignment) override;  // 04
     void DeallocateAlignImpl(void*& a_freeBlock) override;  // 05
     void* TryAllocateImpl(std::size_t a_size, std::uint32_t a_alignment) override;  // 06, compared: 0xcea5a0

@@ -5,6 +5,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiFile: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // NiFile::good: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiFile::seek, bufferAllocSize, bufferReadSize, pos, total, buffer: CRASHLOGGER_PDB(59818@2026.10.24)
 // unknown20: GUESS(low)
 #pragma once
 
@@ -16,10 +17,13 @@ class NiFile : public NiBinaryStream
 public:
     virtual bool good() const;  // compared: 0xeaf5b0
     virtual std::uint32_t size() const;  // compared: 0xeadd20
+    virtual void seek(std::int32_t a_offset, std::int32_t a_whence);
 
-    std::uint64_t unknown20;  // 20
-    std::uint64_t unknown28;  // 28
-    std::uint64_t unknown30;  // 30
+    std::uint32_t bufferAllocSize;  // 20
+    std::uint32_t bufferReadSize;  // 24
+    std::uint32_t pos;  // 28
+    std::uint32_t total;  // 2C
+    std::uint8_t* buffer;  // 30
     void* file;  // 38
     std::uint32_t unknown40;  // 40
     // good44: GUESS(low)
