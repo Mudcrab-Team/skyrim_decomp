@@ -3,11 +3,17 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // Adapted bodies: none.
+// 0xff2d10 BSMultiBoundNode::~BSMultiBoundNode
 // 0xff2bc0 BSMultiBoundNode::IsEqual
 // 0xff3430 BSMultiBoundNode::QPointWithin
 // 0xff3450 BSMultiBoundNode::CheckBound2
 // 0xff3470 BSMultiBoundNode::CheckBound1
 #include "BSMultiBoundNode.h"
+
+BSMultiBoundNode::~BSMultiBoundNode()
+{
+    multiBound = nullptr;
+}
 
 bool BSMultiBoundNode::IsEqual(NiObject* a_object)
 {

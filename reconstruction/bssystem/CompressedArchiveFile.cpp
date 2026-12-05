@@ -8,7 +8,9 @@
 // 0xeb9ef0 CompressedArchiveFile::Functioneb9ef0
 // 0xeb9f10 CompressedArchiveFile::Functioneb9f10
 // 0xeb9f40 CompressedArchiveFile::Functioneb9f40
+// 0xeb9e60 CompressedArchiveFile::Functioneb9e60
 #include "CompressedArchiveFile.h"
+#include "../unmapped/wrappers/MemoryAllocDynamic.h"
 
 void CompressedReadFn();
 void CompressedWriteFn();
@@ -42,4 +44,19 @@ void CompressedArchiveFile::Functioneb9f40(bool a_doSwap)
     }
     readFn = reinterpret_cast<void*>(&CompressedReadFn);
     writeFn = reinterpret_cast<void*>(&CompressedWriteFn);
+}
+
+bool CompressedArchiveFile::Functioneb9e60()
+{
+    if (field30 != nullptr) {
+        return true;
+    }
+    field24 = nullptr;
+    field30 = nullptr;
+    std::uint32_t size = field20;
+    if (size != 0) {
+        field30 = MemoryAllocDynamic::Op10ba30(size);
+    }
+    field44 = 1;
+    return true;
 }
