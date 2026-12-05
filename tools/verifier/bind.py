@@ -1644,14 +1644,15 @@ def bind(task_dir, obj_path, image_path=None, objdump=None, repo=REPO, *, source
                     # An unwind funclet destroys what its state owns: when the pack lists exactly one
                     # destructor call for that state and the funclet leaves exactly one name unbound,
                     # that is the call. Only a call or jump operand can be that callee: a data operand
-                    # (the static-initialisation guard that `_Init_thread_abort` is given) is not, and
-                    # a call another callee of the funclet is already bound or hinted to is spoken for.
-                    # The comparator still checks the encoded address.
+                    # (the static-initialisation guard that `_Init_thread_abort` is given) is not. A
+                    # call another callee of the funclet is already bound or hinted to is spoken for,
+                    # and then nothing binds: a state that lists two or more calls stays ambiguous,
+                    # never decided by elimination. The comparator still checks the encoded address.
                     others = {t.name for o, t in outgoing(obj, index) if t.name != ref and is_branch(obj, index, o)}
                     spoken = {symbols[n].get('rva') if n in symbols else hint_for(n) for n in others}
-                    targets = {r for r, _ in calls.get(state, [])} - spoken
+                    targets = {r for r, _ in calls.get(state, [])}
                     names_left = {t.name for _, t in pending if t.name not in symbols and hint_for(t.name) is None}
-                    if len(targets) == 1 and names_left == {ref}:
+                    if len(targets) == 1 and not targets & spoken and names_left == {ref}:
                         hit = targets.pop()
                         if not contradicts(target, hit, 'object lifetime'):
                             how, value = 'object lifetime', hit

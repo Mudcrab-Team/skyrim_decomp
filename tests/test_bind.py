@@ -14,9 +14,12 @@ from unittest import mock
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools' / 'verifier'))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import align  # noqa: E402
+import auto_hints  # noqa: E402
 import bind  # noqa: E402
 from compare import compare  # noqa: E402
 import synthetic_pecoff as fx  # noqa: E402
+import test_align as ta  # noqa: E402
 
 
 class BindTests(unittest.TestCase):
@@ -784,17 +787,78 @@ class FuncletTests(unittest.TestCase):
         self.assertEqual(report['unbound_references'], [])
         self.assertEqual(symbols[GUARD]['rva'], GUARD_RVA)
 
-    def test_lifetime_call_another_callee_holds_is_not_given_twice(self):
-        # The pack's one call is already hinted to another callee of the funclet.
+    def two_callee_funclet(self):
+        """The guard funclet with `lea rcx, [rip+guard]` as `nop; nop; call guard`: dtor$0 calls two callees."""
         self.guard_funclet()
         x = next(i for i, sec in enumerate(self.unit.sections, 1) if sec[0] == '.text$x')
-        # lea rcx,[rip+guard] becomes `nop; nop; call guard`: two callees, one of them hinted.
         self.unit.sections[x - 1][1][0x21:0x24] = bytes.fromhex('9090e8')
         (self.root / 'obj').write_bytes(self.unit.coff())
-        self.setup_task([hex(DTOR_RVA)], hints=self.guard_hints(), funclet=False)
+
+    def assert_guard_unbound(self):
         report, symbols = self.run_bind(image=False)
         self.assertNotIn(GUARD, symbols)
         self.assertEqual(report['unbound_references'], [GUARD])
+
+    def test_single_lifetime_call_binds_beside_a_callee_that_holds_another_address(self):
+        # The control of the refusals below: the one listed call is held by nobody, so it binds.
+        self.two_callee_funclet()
+        self.setup_task([hex(GUARD_RVA)], hints=self.guard_hints(), funclet=False)
+        report, symbols = self.run_bind(image=False)
+        self.assertEqual(symbols[GUARD]['rva'], GUARD_RVA)
+        self.assertEqual({r['symbol']: r['how'] for r in report['references']}[GUARD], 'object lifetime')
+
+    def test_lifetime_call_another_callee_is_hinted_to_is_not_given_twice(self):
+        # The pack's one call is already hinted to the other callee of the funclet.
+        self.two_callee_funclet()
+        self.setup_task([hex(DTOR_RVA)], hints=self.guard_hints(), funclet=False)
+        self.assert_guard_unbound()
+
+    def test_lifetime_call_another_callee_is_bound_to_is_not_given_twice(self):
+        # As above, with the other callee already in the symbol map rather than hinted.
+        self.two_callee_funclet()
+        hints = self.guard_hints()
+        del hints[DTOR]
+        self.setup_task([hex(DTOR_RVA)], hints=hints, funclet=False)
+        (self.task_dir / 'symbols.json').write_text(
+            json.dumps({'schema': 1, 'symbols': {DTOR: {'rva': DTOR_RVA, 'size': None}}}))
+        self.assert_guard_unbound()
+
+    def test_two_listed_calls_are_never_decided_by_elimination(self):
+        # The other callee holds one of the state's two calls: the remaining one is still not given out.
+        self.two_callee_funclet()
+        self.setup_task([hex(DTOR_RVA), hex(GUARD_RVA)], hints=self.guard_hints(), funclet=False)
+        self.assert_guard_unbound()
+
+    def test_two_listed_calls_bind_nothing_when_neither_is_held(self):
+        self.two_callee_funclet()
+        self.setup_task([hex(GUARD_RVA), '0x1004'], hints=self.guard_hints(), funclet=False)
+        self.assert_guard_unbound()
+
+    def test_guard_left_unbound_without_an_image_is_derived_from_the_alignment(self):
+        # No image: bind leaves the guard open, auto_hints takes the target's field from the aligned
+        # instruction (a synthetic listing of the access to the guard), and the second bind reads it.
+        self.guard_funclet()
+        self.setup_task([hex(DTOR_RVA)], hints=self.guard_hints(), funclet=False)
+        path = self.root / 'packs' / 'c' / 'pack.json'
+        pack = json.loads(path.read_text())
+        pack['references'].append({'target_rva': GUARD_RVA, 'community_names': []})
+        path.write_text(json.dumps(pack))
+        report, symbols = self.run_bind(image=False)
+        self.assertEqual(report['unbound_references'], [GUARD])
+        rows = [(None, '48 8d 0d ?? ?? ?? ??', 'lea rcx, [{T}]', ('rip', GUARD)), (None, 'c3', 'ret', None)]
+        _, data = align.summarise(ta.listing(rows, symbols={GUARD: GUARD_RVA}), ta.listing(rows, candidate=True),
+                                  symbols={}, image_base=ta.BASE)
+        dest = self.task_dir / 'attempts' / '001'
+        fdir = dest / hex(fx.section_rva(self.unit, fx.CATCH_FUNCTION))
+        fdir.mkdir(parents=True)
+        (dest / 'candidate.obj').write_bytes(self.unit.coff())
+        (fdir / 'align.json').write_text(json.dumps({'reference_pairs': data['reference_pairs']}))
+        added, _, _ = auto_hints.derive(self.task_dir, dest, report, {}, repo=self.root)
+        self.assertEqual(added, {GUARD: hex(GUARD_RVA)})
+        report = bind.bind(self.task_dir, self.root / 'obj', None, repo=self.root)
+        symbols = json.loads((self.task_dir / 'symbols.json').read_text())['symbols']
+        self.assertEqual(report['unbound_references'], [])
+        self.assertEqual(symbols[GUARD]['rva'], GUARD_RVA)
 
     def test_position_contradicting_the_lifetime_call_does_not_bind(self):
         self.setup_task(['0x1004'], hints={fx.BASE: '0x3100'})
