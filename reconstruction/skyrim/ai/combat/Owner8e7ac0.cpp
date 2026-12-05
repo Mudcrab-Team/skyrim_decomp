@@ -5,4 +5,5 @@
 #include "Owner8e7ac0.h"
 
 // guess: same compiled code as matched 0x861f40 apart from relocated fields; its role here is not established.
-unsigned int Owner8e7ac0::Function8e7ac0() const { static unsigned int type = CombatObjectBase::GenerateClassType("Owner8e7ac0"); return type; }
+// String literal: EXE_RTTI; the text occurs as a class name in the image's RTTI, and its length and checksum equal the data the target refers to.
+unsigned int Owner8e7ac0::Function8e7ac0() const { static unsigned int type = CombatObjectBase::GenerateClassType("CombatPathingDebugData"); return type; }

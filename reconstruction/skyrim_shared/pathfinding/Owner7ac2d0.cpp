@@ -6,10 +6,11 @@
 #include "Owner7ac2d0.h"
 
 // guess: same compiled code as matched 0x4e3300 apart from relocated fields; its role here is not established.
+// String literal: EXE_RTTI; the text occurs as a class name in the image's RTTI, and its length and checksum equal the data the target refers to.
 unsigned int Owner7ac2d0::Function7ac2d0() const {
     unsigned int result = PathingRequestCRC;
     if (!result) {
-        BSCRC32::GenerateCRC(PathingRequestCRC, "Owner7ac2d0", 0);
+        BSCRC32::GenerateCRC(PathingRequestCRC, "PathingStreamSaveGame", 0);
         return PathingRequestCRC;
     }
     return result;

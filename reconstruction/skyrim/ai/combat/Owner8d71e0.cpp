@@ -7,11 +7,12 @@
 #include "Owner8d71e0.h"
 
 // guess: same compiled code as matched 0x89d8a0 apart from relocated fields; its role here is not established.
+// String literal: EXE_RTTI; the text occurs as a class name in the image's RTTI, and its length and checksum equal the data the target refers to.
 unsigned int Owner8d71e0::Function8d71e0()
 {
     static unsigned int uiclassType = [] {
         unsigned int aiCRC = 0;
-        BSCRC32::GenerateCRC(aiCRC, "Owner8d71e0", 0);
+        BSCRC32::GenerateCRC(aiCRC, "CombatPathingGoalPolicyFindCover", 0);
         return aiCRC;
     }();
     return uiclassType;
