@@ -19,12 +19,16 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nimain/nistream.cpp:4024
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nimain/nistream.cpp:2621
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nimain/nistream.cpp:4180
-// Adapted bodies: NiStream::NiStream, NiStream::Load, NiStream::Save, NiStream::GetVersionFromString, NiStream::SaveCString, NiStream::LoadFixedString, NiStream::RegisterFixedString, NiStream::RegisterSaveObject, NiStream::ChangeObject, NiStream::Functionee5430, NiStream::SaveHeader, NiStream::LoadStream, NiStream::SaveStream, NiStream::LoadTopLevelObjects, NiStream::LoadObject, NiStream::FreeLoadData, NiStream::SaveRTTI follow momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nimain/nistream.cpp
+// Adapted bodies: NiStream::NiStream, NiStream::Load, NiStream::Save, NiStream::GetVersionFromString, NiStream::SaveCString, NiStream::LoadFixedString, NiStream::RegisterFixedString, NiStream::RegisterSaveObject, NiStream::ChangeObject, NiStream::Functionee5430, NiStream::SaveHeader, NiStream::LoadStream, NiStream::SaveStream, NiStream::LoadTopLevelObjects, NiStream::LoadObject, NiStream::FreeLoadData, NiStream::SaveRTTI, NiStream::~NiStream follow momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nimain/nistream.cpp
 // Labels: v2
 // Names: see NiStream_ee3980.h
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0xee3980 NiStream::NiStream
 // CI hash: 0xee3980 ??0NiStream@@QEAA@XZ
+// 0xee3be0 NiStream::~NiStream
+// CI hash: 0xee3be0 ??1NiStream@@UEAA@XZ
+// 0xee3ed0 NiStream::Functionee3ed0
+// CI hash: 0xee3ed0 ?Functionee3ed0@NiStream@@QEAAXPEAVNiObject@@@Z
 // 0xee3f50 NiStream::RemoveAllObjects
 // CI hash: 0xee3f50 ?RemoveAllObjects@NiStream@@QEAAXXZ
 // 0xee4030 NiStream::Load
@@ -122,6 +126,24 @@ NiStream::NiStream() :
     std::memset(filePath, 0, sizeof(filePath));
 }
 
+NiStream::~NiStream()
+{
+    delete iStr;
+    delete oStr;
+    RemoveAllObjects();
+    delete unk2F8;
+}
+
+void NiStream::Functionee3ed0(NiObject* a_object)
+{
+    for (std::uint32_t i = 0; i < topObjects._freeIdx; ++i) {
+        if (a_object == topObjects._data[i].get()) {
+            topObjects.RemoveAt(i);
+            return;
+        }
+    }
+}
+
 void NiStream::RemoveAllObjects()
 {
     EnterCriticalSection(&ms_kCleanupCriticalSection);
@@ -196,7 +218,7 @@ std::uint32_t NiStream::Functionee4480(float* a_stats)
     if (unk2D8 == 1 || unk2D8 == 2) {
         if (g_pendingCount > 0) {
             if (WaitForSingleObject(g_semaphore, 0xFFFFFFFFu) != 0x102u) {
-                // Match target atomic decrement instruction
+                // guess: the finished wait consumes one pending item
                 _InterlockedDecrement(&g_pendingCount);
             }
             delete unk2F0;
@@ -225,7 +247,7 @@ bool NiStream::Functionee4630()
     }
     if (unk2D8 == 1 || unk2D8 == 2) {
         if (WaitForSingleObject(g_semaphore, 0xFFFFFFFFu) != 0x102u) {
-            // Match target atomic decrement instruction
+            // guess: the finished wait consumes one pending item
             _InterlockedDecrement(&g_pendingCount);
         }
         delete unk2F0;

@@ -95,6 +95,7 @@ extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(BSCriticalS
 extern "C" __declspec(dllimport) int __stdcall ReleaseSemaphore(void* a_handle, long a_releaseCount, long* a_previousCount) noexcept;
 extern "C" __declspec(dllimport) std::uint32_t __stdcall WaitForSingleObject(void* a_handle, std::uint32_t a_milliseconds) noexcept;
 
+// volatile: shared counter, read at each test and changed with _InterlockedDecrement
 extern volatile long g_pendingCount;
 extern void* g_semaphore;
 
@@ -168,6 +169,7 @@ public:
         }
     }
 
+    // volatile: reference count shared between threads; changed with the interlocked intrinsics
     volatile std::uint32_t _refCount;  // 08
     std::uint32_t _pad0C;              // 0C
 };
@@ -236,7 +238,14 @@ public:
     ~NiPointer()
     {
         if (_ptr) {
-            _ptr->DecRefCount();
+            // SHAPING: member decrement instead of DecRefCount, for the second member read in 0xee3ed0
+            // Atomic release; the count after release decides deletion. The release is written on
+            // the member and not through DecRefCount: the compared code of 0xee3ed0 reads the member
+            // again before DeleteThis (inferred source form).
+            const long count = _InterlockedDecrement(reinterpret_cast<volatile long*>(&_ptr->_refCount));
+            if (count == 0) {
+                _ptr->DeleteThis();
+            }
         }
     }
 
@@ -915,11 +924,9 @@ public:
 
     ~BSTSmallArray()
     {
-        void* p = this->data();
-        if (!this->local()) {
-            if (p) {
-                this->Deallocate();
-            }
+        // free and clear only while the array holds data (inferred source form)
+        if (this->data()) {
+            this->Deallocate();
             this->_size = 0;
         }
     }
@@ -1074,6 +1081,7 @@ public:
     void LoadFixedString(BSFixedString& a_string);
     void SaveFixedString(const BSFixedString& a_string);
     void Functionee5430(std::uint32_t a_count);
+    void Functionee3ed0(NiObject* a_object);
     NiObjectGroup* GetGroupFromID(std::uint32_t a_id) const noexcept;
     static int RegisterLoader(const char* a_className, NiStreamCreateObjectFn a_func);
     static void UnregisterLoader(const char* a_className);

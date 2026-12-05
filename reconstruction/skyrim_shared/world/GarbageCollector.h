@@ -1,6 +1,8 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; symbol files; the pinned image listing).
 // Code origin: original declarations from the pinned image listing; names and layout as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp (similar generic body: NiPointer::~NiPointer; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceshadermenuunpack.cpp (similar generic body: NiPointer::~NiPointer; CC0-1.0)
 // Labels: v2
 // GarbageCollector, garbageCollection, GarbageCollection, lock, animations, baseObjects, objectHandles, actorNodes, bipedAnims, tempEffects, queuedFiles, cloneReservers, navMeshes, deleting: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSAnimationGraphManager, BipedAnim, NavMesh, QueuedFile, BSCloneReserver, BSTempEffect, NiAVObject, PositionPlayerEvent: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
@@ -8,9 +10,10 @@
 // GarbageCollector::~GarbageCollector, GarbageCollector::Add, GarbageCollector::CanRunGarbageCollector: SYMBOLS(tesv-2013-map); the identification of each function at its address is inferred
 // BSTEventSink, BSTSingletonSDM, BSTSingletonSDMOpStaticBuffer, BSTSDMTraits, BSEventNotifyControl, BSTEventSource, BSTArray, BSTArrayHeapAllocator, BSTSmartPointer, NiPointer, IAllocatorFunctor, Allocate, Reallocate, Deallocate, BSTArray::data, BSTArray::capacity, BSTArray::size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // QueuedFile::refCount: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
+// BSTempEffect::DeleteThis: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // ProcessEvent: SYMBOLS(tesv-2013-map)
 // BSTArrayAllocatorFunctor: OBSERVED STANDIN; the RTTI type name of the vftable the compared Add functions store
-// GarbageCollectionLock, CleanupFn, g_canRunGC_tls_0x678, g_cleanupCallbacks, g_saveLoadGame64e400, BGSSaveLoadGame64e400, SaveLoadFlags64e400, IsInLoading, CleanupSlot0, CleanupSlot1, CleanupSlot2, CleanupSlot3, CleanupSlot4, CleanupSlot5, CleanupSlot6, CleanupSlot7, ArrayBase64e070, AppendIndex, Reset, singleton, BSTSingletonSDMBase, allocator, ptr, BSAnimationGraphManager::refCount, NiAVObject::refCount, BipedAnim::refCount, BSCloneReserver::refCount, NavMesh::refCount, flags340, flag0, inLoading, flagsRest, pad00, pad04, pad0C, unk00: GUESS(low)
+// CleanupFn, ClearTempEffects, BSTempEffect::Unk00, BSTempEffect::refCount, g_canRunGC_tls_0x678, g_cleanupCallbacks, g_saveLoadGame64e400, BGSSaveLoadGame64e400, SaveLoadFlags64e400, IsInLoading, CleanupSlot0, CleanupSlot1, CleanupSlot2, CleanupSlot3, CleanupSlot4, CleanupSlot5, CleanupSlot6, CleanupSlot7, ArrayBase64e070, AppendIndex, Reset, singleton, BSTSingletonSDMBase, allocator, ptr, BSAnimationGraphManager::refCount, NiAVObject::refCount, BipedAnim::refCount, BSCloneReserver::refCount, NavMesh::refCount, flags340, flag0, inLoading, flagsRest, pad00, pad04, pad0C, unk00: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -82,6 +85,7 @@ struct BSTSingletonSDM : public BSTSingletonSDMBase<BSTSDMTraits<T, Singleton<T>
 struct BSAnimationGraphManager
 {
     std::uint8_t  pad00[0x08];  // 00
+    // volatile: reference count shared between threads; changed with the interlocked intrinsics
     volatile long refCount;     // 08
 };
 static_assert(offsetof(BSAnimationGraphManager, refCount) == 0x08, "BSAnimationGraphManager::refCount offset");
@@ -89,12 +93,14 @@ static_assert(offsetof(BSAnimationGraphManager, refCount) == 0x08, "BSAnimationG
 struct NiAVObject
 {
     std::uint8_t  pad00[0x08];  // 00
+    // volatile: reference count shared between threads; changed with the interlocked intrinsics
     volatile long refCount;     // 08
 };
 static_assert(offsetof(NiAVObject, refCount) == 0x08, "NiAVObject::refCount offset");
 
 struct BipedAnim
 {
+    // volatile: reference count shared between threads; changed with the interlocked intrinsics
     volatile long refCount;       // 00
     std::uint8_t  pad04[0x2774];  // 04
 
@@ -105,6 +111,7 @@ static_assert(sizeof(BipedAnim) == 0x2778, "BipedAnim size");
 struct QueuedFile
 {
     std::uint8_t  pad00[0x08];  // 00
+    // volatile: reference count shared between threads; changed with the interlocked intrinsics
     volatile long refCount;     // 08
 };
 static_assert(offsetof(QueuedFile, refCount) == 0x08, "QueuedFile::refCount offset");
@@ -112,6 +119,7 @@ static_assert(offsetof(QueuedFile, refCount) == 0x08, "QueuedFile::refCount offs
 struct BSCloneReserver
 {
     std::uint8_t  pad00[0x0C];  // 00
+    // volatile: reference count shared between threads; changed with the interlocked intrinsics
     volatile long refCount;     // 0C
 };
 static_assert(offsetof(BSCloneReserver, refCount) == 0x0C, "BSCloneReserver::refCount offset");
@@ -119,11 +127,29 @@ static_assert(offsetof(BSCloneReserver, refCount) == 0x0C, "BSCloneReserver::ref
 struct NavMesh
 {
     std::uint8_t  pad00[0x30];  // 00
+    // volatile: reference count shared between threads; changed with the interlocked intrinsics
     volatile long refCount;     // 30
 };
 static_assert(offsetof(NavMesh, refCount) == 0x30, "NavMesh::refCount offset");
 
-struct BSTempEffect;
+struct BSTempEffect
+{
+    virtual void Unk00();       // 00
+    virtual void DeleteThis();  // 08
+
+    void DecRefCount()
+    {
+        // the reference count is shared with other threads
+        const long count = _InterlockedDecrement(&refCount);
+        if (count == 0) {
+            DeleteThis();
+        }
+    }
+
+    // volatile: reference count shared between threads; changed with the interlocked intrinsics
+    volatile long refCount;  // 08
+};
+static_assert(offsetof(BSTempEffect, refCount) == 0x08, "BSTempEffect::refCount offset");
 
 // A smart pointer whose copy assignment stores the pointer, then takes the reference.
 template <class T>
@@ -172,6 +198,21 @@ struct NiPointer
     }
 };
 
+// The temp effect element releases its reference when it is destroyed. The other element types
+// are declared without a destructor, because no compared function destroys one.
+template <>
+struct NiPointer<BSTempEffect>
+{
+    ~NiPointer()
+    {
+        if (ptr) {
+            ptr->DecRefCount();
+        }
+    }
+
+    BSTempEffect* ptr;  // 00
+};
+
 class IAllocatorFunctor
 {
 public:
@@ -218,13 +259,6 @@ struct BSTArray
 };
 static_assert(sizeof(BSTArray<void*>) == 0x18, "BSTArray size");
 
-// A view of the shared lock with a non-throwing Lock: the compared exception tables of these
-// functions treat the lock call as unable to throw.
-struct GarbageCollectionLock : BSSpinLock
-{
-    void Lock(std::uint32_t a_pauses = 0) noexcept;
-};
-
 struct GarbageCollection
 {
     GarbageCollection();
@@ -235,7 +269,7 @@ struct GarbageCollection
         return MemoryManager::Instance().Allocate(a_size, 0, false);
     }
 
-    GarbageCollectionLock                              lock;            // 00
+    BSSpinLock                                         lock;            // 00
     BSTArray<BSTSmartPointer<BSAnimationGraphManager>> animations;      // 08
     BSTArray<void*>                                    baseObjects;     // 20
     BSTArray<std::uint32_t>                            objectHandles;   // 38
@@ -307,6 +341,7 @@ public:
     void Add(NiPointer<QueuedFile>& a_obj);                           // compared: 0x64e660
     void Add(NiPointer<BSCloneReserver>& a_obj);                      // compared: 0x64e780
     void CanRunGarbageCollector(bool a_enable);                       // compared: 0x64f270
+    void ClearTempEffects();                                          // compared: 0x64eab0
 
     GarbageCollection* garbageCollection;  // 10
 };

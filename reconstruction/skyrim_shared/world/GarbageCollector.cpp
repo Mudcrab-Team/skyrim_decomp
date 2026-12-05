@@ -21,6 +21,8 @@
 // CI hash: 0x64e780 ?Add@GarbageCollector@@QEAAXAEAU?$NiPointer@UBSCloneReserver@@@@@Z
 // 0x64f270 GarbageCollector::CanRunGarbageCollector
 // CI hash: 0x64f270 ?CanRunGarbageCollector@GarbageCollector@@QEAAX_N@Z
+// 0x64eab0 GarbageCollector::ClearTempEffects
+// CI hash: 0x64eab0 ?ClearTempEffects@GarbageCollector@@QEAAXXZ
 // 0x6505c0 GarbageCollector::dtor_deleting
 // CI hash: 0x6505c0 ??_GGarbageCollector@@UEAAPEAXI@Z
 #include "GarbageCollector.h"
@@ -182,4 +184,23 @@ void GarbageCollector::Add(NiPointer<BSCloneReserver>& a_obj)
 void GarbageCollector::CanRunGarbageCollector(bool a_enable)
 {
     g_canRunGC_tls_0x678 = a_enable;
+}
+
+// Releases all queued temp effects under the garbage collection lock and clears the array size.
+void GarbageCollector::ClearTempEffects()
+{
+    if (garbageCollection->tempEffects.base.size != 0) {
+        garbageCollection->lock.Lock(0);
+        BSTArray<NiPointer<BSTempEffect>>& array = garbageCollection->tempEffects;
+        NiPointer<BSTempEffect>*           data = array.data;
+        if (data) {
+            const std::uint32_t count = array.base.size;
+            for (std::uint32_t i = 0; i < count; ++i) {
+                // SHAPING: explicit element destructor call reproduces the clear loop of 0x64eab0 (inferred source form)
+                data[i].~NiPointer();  // the clear destroys each element (inferred source form)
+            }
+            array.base.size = 0;
+        }
+        garbageCollection->lock.Unlock();
+    }
 }
