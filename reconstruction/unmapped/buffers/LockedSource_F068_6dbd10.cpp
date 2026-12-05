@@ -7,6 +7,7 @@
 // GetCurrentThreadId: OBSERVED
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x6dbd10 p117_6dbd10::LockedSource_F068_6dbd10::Remove
+// CI hash: 0x6dbd10 ?Remove@LockedSource_F068_6dbd10@p117_6dbd10@@QEAAXPEAUSink@2@@Z
 #include "LockedSource_F068_6dbd10.h"
 namespace p117_6dbd10 {
 void LockedSource_F068_6dbd10::Remove(Sink* sink) {

@@ -7,6 +7,7 @@
 // GetCurrentThreadId: OBSERVED
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x76fe60 p117_76fe60::LockedSource_F063_76fe60::Add
+// CI hash: 0x76fe60 ?Add@LockedSource_F063_76fe60@p117_76fe60@@QEAAXPEAUSink@2@@Z
 #include "LockedSource_F063_76fe60.h"
 namespace p117_76fe60 {
 void LockedSource_F063_76fe60::Add(Sink* const sink) {

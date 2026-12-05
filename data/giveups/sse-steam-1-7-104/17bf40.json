@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x17bf40",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "owning next pointer with a noexcept move",
+        "per-step temporary owner",
+        "external free in the owner's destructor"
+      ],
+      "still_differs": "the target has one terminate state with no code range; the draft's trailing check is not folded",
+      "suspected_cause": "a folded call in an inlined noexcept helper that the unit has not identified",
+      "best_similarity": 59.0,
+      "similarity_basis": "aligned_matching_bytes 79/134",
+      "model": "claude-opus-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "note",
+        "ref": "docs/cookbook-notes/17bf40-node17bf40-deleting-destructor.md"
+      }
+    }
+  ]
+}
