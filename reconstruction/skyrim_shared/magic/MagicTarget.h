@@ -1,11 +1,12 @@
 // Source exposure: mixed (names and declarations from community headers; pinned-image observations).
-// Code origin: original; target observations and community/PDB declarations
+// Code origin: original; target observations and community/PDB declarations. GetTargetStatsObject, IsInvulnerable, MagicTargetIsActor from community declarations; HasMagicEffect reconstructed from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // MagicTarget: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // MagicTarget::GetTargetStatsObject, MagicTarget::IsInvulnerable, MagicTarget::MagicTargetIsActor, MagicTarget::GetActiveEffectList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MagicTarget::sub_140552840: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESObjectREFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActiveEffect, EffectNode, EffectVisitor, Sub140552840Visitor, unknown08: GUESS(low)
+// ActiveEffect::GetBaseObject: GUESS(low); the active-effect node carries the effect base pointer the compared loop reads
 #pragma once
 
 #include <cstdint>
@@ -13,6 +14,14 @@
 
 class ActiveEffect;
 class TESObjectREFR;
+class EffectSetting;
+
+// ActiveEffect, ActiveEffect::GetBaseObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the one member call the compared loop makes
+class ActiveEffect
+{
+public:
+    EffectSetting* GetBaseObject() const;  // bound: 0x5bb090
+};
 
 struct EffectNode
 {
@@ -40,6 +49,7 @@ public:
     virtual EffectNode* GetActiveEffectList();
 
     void sub_140552840(void* arg1, const std::uint32_t& arg2, void* arg3, void* arg4, std::uint32_t arg5);
+    bool HasMagicEffect(EffectSetting* a_effect);  // compared: 0x5d16d0
 
     // TODO members: replace part of the padding with the members the bodies read,
     // keeping every offset and the size check true.

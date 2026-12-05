@@ -2,6 +2,7 @@
 // Source exposure: binary-analysis. Drafted by Taylor Turner, assisted by claude-sonnet-5-5.
 // 0x26d4d0 BSTriShape::AsTriShape
 // 0xef2120 BSTriShape::IsEqual
+// 0xee0d70 BSTriShape::sub_140C56F70
 #include "BSTriShape.h"
 
 BSTriShape* BSTriShape::AsTriShape()
@@ -12,4 +13,11 @@ BSTriShape* BSTriShape::AsTriShape()
 bool BSTriShape::IsEqual(NiObject*)
 {
     return false;
+}
+
+void BSTriShape::sub_140C56F70(const BSTriShape* a_other)
+{
+    local = a_other->local;
+    world = a_other->world;
+    previousWorld = a_other->previousWorld;
 }

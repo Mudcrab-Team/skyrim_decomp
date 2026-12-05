@@ -17,6 +17,9 @@
 // 0x2e6710 Actor::GetMountInteraction
 // 0x681d60 Actor::Function681d60
 // 0x685a30 Actor::GetHeight
+// 0x6756b0 Actor::IsGhost
+// 0x6a7b30 TESObjectREFR::ComputeForwardLength
+// 0x6d9340 Actor::Function6d9340
 #include "Actor.h"
 
 bool Actor::GetMountInteraction(MountInteraction*& a_out)
@@ -256,4 +259,49 @@ float Actor::GetHeight() const
     }
     const float diff = GetBoundMax().z - GetBoundMin().z;
     return GetScale() * diff;
+}
+
+bool Actor::IsGhost() const
+{
+    const bool baseGhost = static_cast<const TESNPC*>(data.objectReference)->IsGhost();
+    bool       hasExtra;
+    {
+        const BSReadLockGuard locker(extraLock);
+        hasExtra = extraList.HasType(0x1f);
+    }
+    if (hasExtra) {
+        if (currentProcess) {
+            return currentProcess->unk50 ? static_cast<bool>(currentProcess->unk50->isGhost) : false;
+        }
+        return extraList.IsGhost();
+    }
+    return baseGhost;
+}
+
+float TESObjectREFR::ComputeForwardLength()
+{
+    const NiPoint3 boundMax = GetBoundMax();
+    const NiPoint3 boundMin = GetBoundMin();
+    float length = boundMax.y;
+    float result;
+    if (length - boundMin.y > 0.0f) {
+        length *= GetScale();
+        result = length;
+        if (AIProcess* process = static_cast<Actor*>(this)->currentProcess) {
+            if (process->unk50) {
+                process->unk50->cachedForwardLength = length;
+                process->unk50->flags |= 0x8000;
+            }
+        }
+    } else {
+        result = 16.0f;
+    }
+    return result;
+}
+
+bool Actor::Function6d9340(SpellItem* a_spell) const
+{
+    TESShout* const shout = currentProcess ? currentProcess->GetCurrentShout() : nullptr;
+    const std::uint32_t voiceState = currentProcess ? currentProcess->GetVoiceState() : 0;
+    return shout && voiceState != 0 && TestBit6d9340(shout->formFlags, 7) && shout->IsSpellItem(a_spell);
 }

@@ -1,6 +1,6 @@
 // Source exposure: mixed (binary-analysis of the pinned image, community-headers).
 // Code origin: original reconstruction from the pinned image and community declarations.
-// Adapted bodies: ActorState::IsUnconscious, from CharmedBaryon/CommonLibSSE-NG at b93280e (MIT), include/RE/A/ActorState.h.
+// Adapted bodies: ActorState::IsUnconscious, from CharmedBaryon/CommonLibSSE-NG at b93280e (MIT), include/RE/A/ActorState.h; BSReadLockGuard::BSReadLockGuard and BSReadLockGuard::~BSReadLockGuard, from CharmedBaryon/CommonLibSSE-NG at b93280e (MIT), src/RE/B/BSAtomic.cpp:114, src/RE/B/BSAtomic.cpp:120.
 // Consulted (private, not in repo): decompiler control-flow hints.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the bases, members and virtual slots the functions use
@@ -45,6 +45,9 @@
 // AIProcess::GetVoiceRecoveryTime: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) GUESS(medium); NG declares it with an inline body and no address; that the callee at RVA 0x700100 is it is the guess
 // ActorValueStorage::GetModifiers: GUESS; callee at RVA 0x6e3500 that looks up the modifier block of one actor value
 // Licence: three member names come from powerof3/CommonLibSSE (GPL-3.0), so this file is GPL-3.0.
+// NiPoint3, GetBoundMin, GetBoundMax, cachedForwardLength, SpellItem: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectREFR::ComputeForwardLength, TESShout::IsSpellItem: CRASHLOGGER_PDB(59818@2026.10.24)
+// AIProcess::GetCurrentShout, AIProcess::GetVoiceState, TESShout::unk00, TESShout::formFlags, TestBit6d9340, Actor::Function6d9340: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -52,6 +55,11 @@
 
 class BGSPerk;
 class TESForm;
+struct NiPoint3 {
+    float x;
+    float y;
+    float z;
+};
 // bhkCharacterController, bhkCharacterMoveFinishEvent, TESObjectCELL, TESRace, NiAVObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // bhkCharacterController, hkpCharacterContext, hkpCharacterStateType, kSwimming, CHARACTER_FLAGS, kHitDamage, hkVector4, BSBound, hkpSurfaceInfo, hkStepInfo, collisionBound, bumperCollisionBound, forwardVec, stepInfo, outVelocity, initialVelocity, velocityMod, direction, rotCenter, pushDelta, fakeSupportStart, up, supportNorm, orientationCtrl, surfaceInfo, context, flags, GetPositionImpl, SetPositionImpl, GetTransformImpl, SetTransformImpl, GetLinearVelocityImpl, SetLinearVelocityImpl, GetCollisionFilterInfo, CheckSupportImpl, Unk_09, Unk_0A, Unk_0B, Unk_0C, Unk_0E, Unk_0F: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a prefix of NG's layout up to flags at 0x218; the members after flags are not declared
 // GetFallDistance, SetJumpHeight, Unk_01, unknown008 to unknown068, unknown180, unknown188, unknown198, hkTransform: GUESS(low); unresolved words at their offsets and the two calls the compared code makes
@@ -186,10 +194,38 @@ struct BSSimpleList {
 class MountInteraction;
 
 // ExtraDataList::GetMountInteraction: CRASHLOGGER_PDB(59818@2026.10.24); 0x18 bytes as in NG, members not modelled
+// ExtraDataList::HasType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ExtraDataList::IsGhost: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSReadWriteLock, BSReadWriteLock::LockForRead, BSReadWriteLock::UnlockRead, BSReadLockGuard: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MountInteraction: GUESS(low); the out parameter is modelled as a plain pointer
+struct BSReadWriteLock {
+    void LockForRead();
+    void UnlockRead();
+
+    std::uint64_t state;  // 00
+};
+
+struct BSReadLockGuard {
+    explicit BSReadLockGuard(BSReadWriteLock& a_lock) : lock(&a_lock)
+    {
+        lock->LockForRead();
+    }
+
+    ~BSReadLockGuard()
+    {
+        if (lock) {
+            lock->UnlockRead();
+        }
+    }
+
+    BSReadWriteLock* lock;  // 00
+};
+
 class ExtraDataList {
 public:
     void GetMountInteraction(MountInteraction*& a_out);
+    bool HasType(std::uint32_t a_type) const;
+    bool IsGhost() const;
 
     std::uint8_t unk00[0x18];
 };
@@ -244,12 +280,22 @@ struct ActorValueStorage {
 
 class TESBoundObject {
 public:
-    std::uint8_t unk00[0x30];
+    virtual void Unk_00();
+
+    std::uint8_t unk08[0x28];
 };
 
+// TESActorBaseData::IsGhost: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 class TESActorBaseData {
 public:
-    std::uint8_t unk00[0x58];
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual bool IsGhost() const;
+
+    std::uint8_t unk08[0x50];
 
     std::uint16_t GetLevel() const;
 };
@@ -259,7 +305,20 @@ public:
     std::uint8_t unk00[0x18];
 };
 
-class TESShout;
+class SpellItem;
+
+class TESShout {
+public:
+    bool IsSpellItem(SpellItem* a_spell);
+
+    std::uint8_t  unk00[0x10];
+    std::uint32_t formFlags;
+};
+
+inline bool TestBit6d9340(std::uint32_t a_flags, std::uint32_t a_bit)
+{
+    return ((a_flags >> a_bit) & 1) != 0;
+}
 
 class TESSpellList {
 public:
@@ -285,6 +344,21 @@ struct MiddleHighProcessData {
     std::uint8_t alarmState;   // 24
 };
 
+// GhostProcessData, unk50, isGhost: GUESS(low); unresolved process subobject and bitfield at 0x2c
+struct GhostProcessData {
+    std::uint8_t  pad00[0x0c];          // 00
+    float         cachedForwardLength;  // 0c
+    std::uint8_t  pad10[0x1c];          // 10
+    union {
+        struct {
+            std::uint32_t unk2C_00 : 20;
+            std::uint32_t isGhost : 1;
+            std::uint32_t unk2C_21 : 11;
+        };
+        std::uint32_t flags;
+    };
+};
+
 class AIProcess {
 public:
     float GetMoveDirectionRelativeToFacing();
@@ -293,10 +367,14 @@ public:
     bhkCharacterController* GetCharController();
     float GetHeight() const;
     void  SetHeight(float a_height);
+    TESShout*               GetCurrentShout() const;
+    std::uint32_t           GetVoiceState() const;
 
     std::uint8_t           pad00[0x20];   // 00
     MiddleHighProcessData* middleHigh;    // 20
-    std::uint8_t           pad28[0x10f];  // 28
+    std::uint8_t           pad28[0x30];   // 28
+    GhostProcessData*      unk50;         // 50
+    std::uint8_t           pad58[0xdf];   // 58
     std::uint8_t           processLevel;  // 137
 };
 
@@ -472,8 +550,10 @@ public:
     TESObjectCELL* parentCell;
     // extraList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); at 0x70
     std::uint8_t unk68[0x8];
-    ExtraDataList extraList;
-    std::uint8_t unk88[0x18];
+    ExtraDataList           extraList;
+    // extraLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); at 0x88
+    mutable BSReadWriteLock extraLock;
+    std::uint8_t            unk90[0x10];
 
     // GetScale: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
     float GetScale() const;
@@ -481,6 +561,7 @@ public:
     // Function6bd530: GUESS(low)
     float Function6bd530(float a_distance, float a_scale);
 
+    float ComputeForwardLength();
 };
 
 class MagicTarget {
@@ -596,6 +677,9 @@ public:
     void AddPerk(BGSPerk* a_perk, std::uint32_t a_rank = 0);  // compared: 0x69f8e0
     bool Function681d60() const;
     float GetHeight() const;
+    // IsGhost: CRASHLOGGER_PDB(59818@2026.10.24)
+    bool IsGhost() const;
+    bool Function6d9340(SpellItem* a_spell) const;
 };
 
 static_assert(offsetof(AIProcess, processLevel) == 0x137, "AIProcess::processLevel offset");
