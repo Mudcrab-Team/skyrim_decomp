@@ -2,9 +2,9 @@
 // Code origin: original reconstruction written from the pinned image listing; declarations from CommonLibSSE-NG.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSScript: EXE_RTTI
-// Variable, Variable::Cleanup, Variable::SetObject, type, value, TypeInfo, kNone, kObject, kString, kInt, kFloat, kBool, Stack, StackFrame, parent, GetPageForFrame, IVirtualMachine, NativeFunctionBase, MarshallAndDispatch, stub: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// kNoneArray, kObjectArray, kStringArray, kIntArray, kFloatArray, kBoolArray, kArraysEnd, IsArray, IsObjectArray, IsObject, GetTypeInfo, Object, ObjectTypeInfo, BSTSmartPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NoneVariable, UnpackObject, UnpackArgument, PackObject, IsBuiltinArray, Stub, raw, unk08: GUESS(low) STANDIN
+// Variable, Variable::Cleanup, Variable::SetObject, type, value, TypeInfo, kNone, kObject, kString, kInt, kFloat, kBool, Stack, StackFrame, parent, size, GetPageForFrame, GetStackFrameVariable, IVirtualMachine, NativeFunctionBase, MarshallAndDispatch, stub: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// kNoneArray, kObjectArray, kStringArray, kIntArray, kFloatArray, kBoolArray, kArraysEnd, IsArray, IsObjectArray, IsObject, GetUnmangledRawType, GetTypeInfo, GetObject, Object, ObjectTypeInfo, BSTSmartPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NoneVariable, UnpackObject, UnpackArgument, PackObject, IsBuiltinArray, HasObjectClass, Stub, raw, unk08: GUESS(low) STANDIN
 // What the Papyrus native-function dispatchers share: script values, the stack frame they read their
 // arguments from, and the per-type helpers that move native values in and out of script values.
 #pragma once
@@ -65,7 +65,18 @@ namespace BSScript
         bool IsBuiltinArray() const { return static_cast<std::uint32_t>(type - kObjectArray) <= kBoolArray - kObjectArray; }
         bool IsObjectArray() const { return type >= kArraysEnd && (raw & kObject) != 0; }
         bool IsArray() const { return IsBuiltinArray() || IsObjectArray(); }
-        bool IsObject() const { return type >= kArraysEnd && !IsArray(); }
+        // A class pointer with the low bit clear: an object whose script class is known.
+        bool HasObjectClass() const { return type >= kArraysEnd && !IsArray(); }
+
+        RawType GetUnmangledRawType() const
+        {
+            if (type < kArraysEnd) {
+                return type;
+            }
+            return IsArray() ? kObjectArray : kObject;
+        }
+
+        bool IsObject() const { return GetUnmangledRawType() == kObject; }
 
         // The class of an object type, whose low bit is clear.
         ObjectTypeInfo* GetTypeInfo() const { return reinterpret_cast<ObjectTypeInfo*>(raw); }
@@ -107,6 +118,9 @@ namespace BSScript
         // Holds a reference to a_object; the type is set beforehand.
         void SetObject(BSTSmartPointer<Object>& a_object);
 
+        // The script object this value holds.
+        BSTSmartPointer<Object>& GetObject();
+
         TypeInfo      type;   // 00
         std::uint64_t value;  // 08
     };
@@ -131,12 +145,15 @@ namespace BSScript
     {
     public:
         std::uint32_t GetPageForFrame(const StackFrame* a_frame) const;
+        Variable&     GetStackFrameVariable(const StackFrame* a_frame, std::uint32_t a_index, std::uint32_t a_pageHint);
     };
 
     class StackFrame
     {
     public:
-        Stack* parent;  // 00
+        Stack*        parent;     // 00
+        std::uint8_t  unk08[0x30];  // 08
+        std::uint32_t size;       // 38
     };
 
     class NativeFunctionBase

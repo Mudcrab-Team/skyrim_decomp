@@ -3,11 +3,11 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSScript, BSScript::ObjectBindPolicy: EXE_RTTI
 // IVirtualMachine, GetScriptObjectType2, GetTypeIDForScriptObject, CreateObject2, FindBoundObject, GetObjectHandlePolicy1, GetObjectBindPolicy1: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// IObjectHandlePolicy, HandleIsType, IsHandleObjectAvailable, EmptyHandle, GetHandleForObject, ObjectBindPolicy, BindObject, BindID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ObjectTypeInfo, Object, IncRef, DecRef, name, type, BSTSmartPointer, get, BSFixedString, c_str, VMHandle, VMTypeID, FORMTYPE: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// IObjectHandlePolicy, HandleIsType, IsHandleObjectAvailable, EmptyHandle, GetHandleForObject, HasParent, GetParentHandle, GetHandleScriptsMovedFrom, GetObjectForHandle, ObjectBindPolicy, BindObject, BindID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ObjectTypeInfo, Object, IncRef, DecRef, name, type, BSTSmartPointer, get, BSFixedString, c_str, VMHandle, VMTypeID, FORMTYPE, VMTYPEID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // The other IVirtualMachine slot names (01 to 2F): COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Object::DecRef, Object::~Object, ObjectBindPolicy::BindObject, MemoryManager::EnsureInit: CRASHLOGGER_PDB(59818@2026.10.24)
-// MemoryManager, MemoryManager::Deallocate, MemoryManager::Instance, g_memoryManager, g_memoryManagerGuard, refCount, ptr, data, unk00, unk04, unk10, PackObject, GetObjectTypeInfo: GUESS(low)
+// Object::DecRef, Object::~Object, Object::GetHandle, ObjectBindPolicy::BindObject, MemoryManager::EnsureInit: CRASHLOGGER_PDB(59818@2026.10.24)
+// MemoryManager, MemoryManager::Deallocate, MemoryManager::Instance, g_memoryManager, g_memoryManagerGuard, refCount, ptr, data, unk00, unk04, unk10, PackObject, GetObjectTypeInfo, VMTypeIDOf, g_objectHandlePolicy: GUESS(low)
 // The script machine interfaces that move a native object into a script value: the machine, its handle and bind
 // policies, the reference-counted script class and object, and the per-type packer.
 #pragma once
@@ -15,6 +15,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
+#include <type_traits>
 
 #include "NativeFunctionBase.h"
 
@@ -119,6 +120,7 @@ namespace BSScript
         static void operator delete(void* a_memory) { MemoryManager::Instance().Deallocate(a_memory, false); }
 
         std::uint32_t DecRef();
+        VMHandle      GetHandle() const;
 
         std::uint64_t                   unk00;  // 00
         BSTSmartPointer<ObjectTypeInfo> type;   // 08
@@ -131,6 +133,10 @@ namespace BSScript
         virtual bool     IsHandleObjectAvailable(VMHandle a_handle) const = 0;                    // 02
         virtual VMHandle EmptyHandle() const = 0;                                                 // 03
         virtual VMHandle GetHandleForObject(VMTypeID a_typeID, const void* a_srcData) const = 0;  // 04
+        virtual bool     HasParent(VMHandle a_handle) const = 0;                                  // 05
+        virtual VMHandle GetParentHandle(VMHandle a_handle) const = 0;                            // 06
+        virtual VMHandle GetHandleScriptsMovedFrom(VMHandle a_handle) const = 0;                  // 07
+        virtual void*    GetObjectForHandle(VMTypeID a_typeID, VMHandle a_handle) const = 0;      // 08
     };
 
     class ObjectBindPolicy
@@ -193,6 +199,13 @@ namespace BSScript
         virtual ObjectBindPolicy*    GetObjectBindPolicy1() = 0;                                         // 2F
     };
 
+}
+
+// The machine's handle policy.
+extern BSScript::IObjectHandlePolicy* g_objectHandlePolicy;
+
+namespace BSScript
+{
     // The script class registered for a form type, or a plain object type when none is.
     inline TypeInfo GetObjectTypeInfo(VMTypeID a_typeID, IVirtualMachine& a_vm)
     {
@@ -214,6 +227,48 @@ namespace BSScript
         }
     }
 
+    // The script type id of a native type: a form's FORMTYPE, or the VMTYPEID of the other script-visible types.
+    template <class T, class = void>
+    struct VMTypeIDOf
+    {
+        static constexpr VMTypeID value = T::FORMTYPE;
+    };
+
+    template <class T>
+    struct VMTypeIDOf<T, std::void_t<decltype(T::VMTYPEID)>>
+    {
+        static constexpr VMTypeID value = T::VMTYPEID;
+    };
+
+    // Reads the native object a script value stands for: only an object whose handle is of the type asked for
+    // and still refers to a live object; anything else reads as null. One instantiation per object type.
+    template <class T>
+    T* UnpackObject(Variable& a_value, IVirtualMachine&)
+    {
+        T* result = nullptr;
+        if (a_value.type.IsObject()) {
+            Object* object = a_value.GetObject().get();
+            if (object && g_objectHandlePolicy->HandleIsType(VMTypeIDOf<T>::value, object->GetHandle())) {
+                object = a_value.GetObject().get();
+                if (object) {
+                    VMHandle handle = object->GetHandle();
+                    if (g_objectHandlePolicy->IsHandleObjectAvailable(handle)) {
+                        result = static_cast<T*>(g_objectHandlePolicy->GetObjectForHandle(VMTypeIDOf<T>::value, handle));
+                    }
+                }
+            }
+        }
+        return result;
+    }
+
+    // Reads native object argument a_index of a call; an index past the frame reads as null. One instantiation
+    // per argument type; only object pointers are defined here.
+    template <class T>
+    T UnpackArgument(const StackFrame& a_frame, std::uint32_t a_index, std::uint32_t a_page, IVirtualMachine& a_vm)
+    {
+        return a_index < a_frame.size ? UnpackObject<std::remove_pointer_t<T>>(a_frame.parent->GetStackFrameVariable(&a_frame, a_index, a_page), a_vm) : nullptr;
+    }
+
     // Packs a native form into a script value: finds the script object bound to its handle, or makes and binds
     // one; a null form packs as no value. One instantiation per form type.
     template <class T>
@@ -221,13 +276,13 @@ namespace BSScript
     {
         Variable result;
         if (a_src) {
-            TypeInfo typeInfo = GetObjectTypeInfo(T::FORMTYPE, a_vm);
-            ObjectTypeInfo* classInfo = typeInfo.IsObject() ? typeInfo.GetTypeInfo() : nullptr;
+            TypeInfo typeInfo = GetObjectTypeInfo(VMTypeIDOf<T>::value, a_vm);
+            ObjectTypeInfo* classInfo = typeInfo.HasObjectClass() ? typeInfo.GetTypeInfo() : nullptr;
             BSTSmartPointer<Object> objectPtr;
-            VMHandle handle = a_vm.GetObjectHandlePolicy1()->GetHandleForObject(T::FORMTYPE, a_src);
+            VMHandle handle = a_vm.GetObjectHandlePolicy1()->GetHandleForObject(VMTypeIDOf<T>::value, a_src);
             if (!a_vm.FindBoundObject(handle, classInfo->name.c_str(), objectPtr) &&
                 a_vm.CreateObject2(classInfo->name, objectPtr) && objectPtr) {
-                BindID(objectPtr, a_src, T::FORMTYPE, a_vm);
+                BindID(objectPtr, a_src, VMTypeIDOf<T>::value, a_vm);
             }
             if (objectPtr) {
                 result = Variable(TypeInfo(classInfo));
