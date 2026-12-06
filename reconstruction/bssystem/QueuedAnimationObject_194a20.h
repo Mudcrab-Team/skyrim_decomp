@@ -3,7 +3,7 @@
 // QueuedAnimationObject, QueuedAnimationObject::QueuedAnimationObject, QueuedAnimationObject::~QueuedAnimationObject: CRASHLOGGER_PDB(59818@2026.10.24)
 // QueuedModel, TESModel, TESQueuedHandles: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
 // BSModelDB, BSModelDB::DBTraits, BSModelDB::DBTraits::ArgsType, QueuedAnimationObject::pModel: SYMBOLS(fo4-pdb) STANDIN
-// TESModelDB: OBSERVED; the RTTI type name of the vftables the compared destructors store
+// TESModelDB: EXE_RTTI; the class name recorded by the image's RTTI for the owning namespace of the handle class
 // QueuedHandlesPrimaryBase, QueuedHandlesSecondaryBase, BSQueuedHandles, QueuedAnimationObject::Function194ac0, g_tls_0x5d4, Function1eb580, Function1d1790, unk00, unk04, unk08, unk40, unk80, unk84, unk88, unk8C: GUESS(low) STANDIN
 #pragma once
 

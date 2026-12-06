@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // QueuedModel, QueuedModel::~QueuedModel: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESQueuedHandles: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
-// TESModelDB: OBSERVED; the RTTI type name of the vftables the compared destructors store
+// TESModelDB: EXE_RTTI; the class name recorded by the image's RTTI for the owning namespace of the handle class
 // QueuedHandlesPrimaryBase, QueuedHandlesSecondaryBase, BSQueuedHandles, unk08, unk40: GUESS(low) STANDIN
 #pragma once
 

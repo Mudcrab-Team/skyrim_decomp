@@ -4,7 +4,7 @@
 // TESWorldSpace, TESObjectCELL, TESDataHandler, TESFile, TESForm, BaseFormComponent, BGSLargeRefData, BGSEncounterZone, BGSLocation, formID, formFlags, cellFlags, worldSpace, largeRefData, encounterZone, location: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // AddCompileIndex, GetFile, LookupByID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // IsFormIDCreated: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESWorldSpace::GetLocation: GUESS(low); 2013 map name, identification at this address is inferred
+// TESWorldSpace::GetLocation: SYMBOLS(tesv-2013-map); identification at this address is inferred
 // Function30d360, Function291880, Function616430, Function30ebe0, IsRecordFileLoaded, Unk3223E18, IsFlagBitSet, g_dataHandler, g_unk3223E18, gDefaultEncounterZone: GUESS(low) STANDIN
 #pragma once
 

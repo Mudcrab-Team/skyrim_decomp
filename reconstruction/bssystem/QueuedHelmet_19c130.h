@@ -2,7 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // QueuedHelmet, QueuedHelmet::~QueuedHelmet, QueuedReference, BipedAnim: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
-// QueuedFile, NiAVObject, NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
+// NiAVObject, NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
+// QueuedFile: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) SYMBOLS(fo4-pdb) STANDIN
 // QueuedReferenceSecondaryBase, SubObj, FaceGenNode, RefPtrStandIn, DecRefCount, data, unk08, unk40, unk58, unk2E0, unk308, unk310, unk460, unk5B0, refCount, ptr, pad04: GUESS(low) STANDIN
 #pragma once
 

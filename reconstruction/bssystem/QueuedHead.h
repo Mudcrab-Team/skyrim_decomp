@@ -1,7 +1,8 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; symbol files; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // QueuedHead, QueuedHead::QueuedHead: CRASHLOGGER_PDB(59818@2026.10.24)
-// QueuedFile: SYMBOLS(fo4-pdb) STANDIN
+// QueuedFile: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) SYMBOLS(fo4-pdb) STANDIN
 // unk08, ref, unk3C, unk40, unk48: GUESS(low)
 #pragma once
 

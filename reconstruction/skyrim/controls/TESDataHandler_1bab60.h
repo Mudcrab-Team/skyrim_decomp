@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESDataHandler, TESObjectCELL, TESWorldSpace, cellFlags, SetFormEditorID, InitItemImpl: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESDataHandler::CreateCellAt: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESDataHandler::NewCell, TESWorldSpace::CellAtCoordinates: GUESS(low); 2013 map names, identification at these addresses is inferred
+// TESDataHandler::NewCell, TESWorldSpace::CellAtCoordinates: SYMBOLS(tesv-2013-map); identification at these addresses is inferred
 // SetCellCoordinates, Function2bf550, Function2bbc80, Function30ea60, g_tls5D8, unk008, unk042: GUESS(low)
 #pragma once
 

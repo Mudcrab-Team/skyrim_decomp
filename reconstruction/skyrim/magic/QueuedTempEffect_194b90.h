@@ -4,7 +4,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // QueuedTempEffect, QueuedTempEffect::QueuedTempEffect: CRASHLOGGER_PDB(59818@2026.10.24)
 // IOTask, BSTempEffect: SYMBOLS(tesv-2013-map) STANDIN
-// BSTask: OBSERVED STANDIN; the RTTI type name of the first vftable the compared constructor stores
+// BSTask: EXE_RTTI STANDIN; the base class name recorded by the image's RTTI
 // NiPointer, IncRefCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // NiPointer::NiPointer: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
 // g_ioTaskCount, unk08, field0C, field10, target, refCount, ptr: GUESS(low)
