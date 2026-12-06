@@ -2,6 +2,7 @@
 // Code origin: original; target behavior and labelled naming sources.
 // SPDX-License-Identifier: CC0-1.0
 // 0x1a9350 TES::SetNavMeshInfoMap
+// CI hash: 0x1a9350 ?SetNavMeshInfoMap@TES@@QEAAXPEAVNavMeshInfoMap@@@Z
 // Adapted bodies: none.
 // NavMeshMemoryScope, previous: GUESS(low); restore the caller's allocation context on every exit
 #include "TES_1a9350.h"

@@ -6,7 +6,9 @@
 // BipedPointer, DecalGroup, ExtraListVirtual, Apply3D, Reset, Finish, Clear, Function2f54f0, Function2f3980, Function2e4040, GetBase3D, GetBaseBiped, Slot: STANDIN GUESS(low); inferred support declarations.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x747af0 P2062::PlayerVirtual::Get3D2
+// CI hash: 0x747af0 ?Get3D2@PlayerVirtual@P2062@@UEBAPEAUNiAVObject@2@XZ
 // 0x748c50 P2062::PlayerVirtual::GetBiped2
+// CI hash: 0x748c50 ?GetBiped2@PlayerVirtual@P2062@@UEBAAEBUBipedPointer@2@XZ
 
 #include "PlayerVirtual.h"
 namespace P2062 {

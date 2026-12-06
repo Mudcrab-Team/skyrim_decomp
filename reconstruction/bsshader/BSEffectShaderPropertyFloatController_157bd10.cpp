@@ -5,6 +5,7 @@
 // LinkObject: SYMBOLS(tesv-2013-map)
 // Cookbook: 21
 // 0x157bd10 BSEffectShaderPropertyFloatController::LinkObject
+// CI hash: 0x157bd10 ?LinkObject@BSEffectShaderPropertyFloatController@@QEAAXAEAVNiStream@@@Z
 #include "BSEffectShaderPropertyFloatController_157bd10.h"
 
 void BSEffectShaderPropertyFloatController::LinkObject(NiStream& stream)

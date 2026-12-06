@@ -5,6 +5,7 @@
 // RunWithTaskFlag, RunBaseTask: GUESS(low); scoped task call, exact identity unknown.
 // TaskFlagScope, threadTaskFlag: GUESS(low); restoration guard and thread-local task state.
 // 0x1518d70 BSLightingShaderProperty::RunWithTaskFlag
+// CI hash: 0x1518d70 ?RunWithTaskFlag@BSLightingShaderProperty@@QEAAXPEAX@Z
 #include "BSLightingShaderProperty_1518d70.h"
 
 // Run the base operation with a temporary thread task flag.

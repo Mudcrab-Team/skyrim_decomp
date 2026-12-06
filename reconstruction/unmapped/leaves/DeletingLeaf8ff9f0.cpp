@@ -2,6 +2,7 @@
 // Code origin: names from the inventory and the pinned image listing; the destructor body is written from the listing
 // SPDX-License-Identifier: CC0-1.0
 // 0x8ff9f0 DeletingLeaf8ff9f0::~DeletingLeaf8ff9f0
+// CI hash: 0x8ff9f0 ??_GDeletingLeaf8ff9f0@@UEAAPEAXI@Z
 // Adapted bodies: none
 #include "DeletingLeaf8ff9f0.h"
 

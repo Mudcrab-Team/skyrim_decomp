@@ -7,6 +7,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x8f7970 IronSightsState::GetRotation
 // 0x8f79a0 IronSightsState::GetCurrentPosition
+// CI hash: 0x8f79a0 ?GetCurrentPosition@IronSightsState@@QEBAXAEAUNiPoint3@@@Z
 #include "IronSightsState.h"
 void IronSightsState::GetRotation(NiQuaternion& out) const { if (cameraObject) out.FromRotation(cameraObject->world.rotation); else out = identityQuaternion; }
 void IronSightsState::GetCurrentPosition(NiPoint3& a_out) const

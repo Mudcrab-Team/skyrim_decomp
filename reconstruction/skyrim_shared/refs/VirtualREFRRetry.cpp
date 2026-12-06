@@ -6,6 +6,7 @@
 // BipedPointer, DecalGroup, ExtraListVirtual, Apply3D, Reset, Finish, Clear, Function2f54f0, Function2f3980, Function2e4040, GetBase3D, GetBaseBiped, Slot: STANDIN GUESS(low); inferred support declarations.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x2e4040 P2062::VirtualREFRRetry::Function2e4040
+// CI hash: 0x2e4040 ?Function2e4040@VirtualREFRRetry@P2062@@QEAAXXZ
 
 #include "VirtualREFRRetry.h"
 namespace P2062 {
