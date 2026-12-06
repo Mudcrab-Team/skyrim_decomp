@@ -40,8 +40,6 @@ void CellLoaderTask::PostProcess()
 // Takes the task's cell off the queued list and unloads it unless the world still wants it.
 void CellLoaderTask::Cancel(std::uint32_t a_previousState, void* a_unk)
 {
-    (void)a_previousState;
-    (void)a_unk;
     TESObjectCELL* localCell = cell;
     if (hasCell) {
         loader->Function2a2680(localCell->formID);

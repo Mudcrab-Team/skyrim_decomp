@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESBoundObject: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESObjectREFR, TESForm, TESNPC, TESModel, TESBipedModelForm, TESObjectREFR::GetOwner, formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
-// TESBoundObject::Function19ce40, Function2eebe0, Function3afeb0, Function1df8d0, pad00, pad08, unk1B, baseObj: GUESS(low)
+// TESBoundObject::Function19ce40, Function2eebe0, Function3afeb0, Function1df8d0, unk00, unk08, unk1B, baseObj: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -16,7 +16,7 @@ class TESForm
 public:
     virtual ~TESForm();  // 00
 
-    std::uint8_t pad08[0x12];  // 08
+    std::uint8_t unk08[0x12];  // 08
     std::uint8_t formType;     // 1A
     std::uint8_t unk1B[0x05];  // 1B
 };
@@ -35,7 +35,7 @@ public:
     void*    Function2eebe0();
     TESForm* GetOwner() const;
 
-    std::uint8_t    pad00[0x40];  // 00
+    std::uint8_t    unk00[0x40];  // 00
     TESBoundObject* baseObj;      // 40
 };
 static_assert(offsetof(TESObjectREFR, baseObj) == 0x40, "TESObjectREFR::baseObj offset");

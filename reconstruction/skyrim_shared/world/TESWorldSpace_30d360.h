@@ -39,7 +39,7 @@ public:
     std::uint32_t formID;           // 14
     std::uint16_t inGameFormFlags;  // 18
     std::uint8_t  formType;         // 1A
-    std::uint8_t  pad1B[5];         // 1B
+    std::uint8_t  unk1B[5];         // 1B
 };
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
