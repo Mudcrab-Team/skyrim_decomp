@@ -28,8 +28,6 @@
 // CI hash: 0xb4c760 ?Deleteb4c760@HavokRouterTableDeallocators2@@SAPEAXPEAUHavokRouterTableDeallocators2TaggedObject@@I@Z
 // 0xb4ff10 HavokRouterTableDeallocators2::Deleteb4ff10
 // CI hash: 0xb4ff10 ?Deleteb4ff10@HavokRouterTableDeallocators2@@SAPEAXPEAUHavokRouterTableDeallocators2TaggedObject@@I@Z
-// 0xb518f0 HavokRouterTableDeallocators2::Deleteb518f0
-// CI hash: 0xb518f0 ?Deleteb518f0@HavokRouterTableDeallocators2@@SAPEAXPEAUHavokRouterTableDeallocators2TaggedObject@@I@Z
 // 0xb51980 HavokRouterTableDeallocators2::Deleteb51980
 // CI hash: 0xb51980 ?Deleteb51980@HavokRouterTableDeallocators2@@SAPEAXPEAUHavokRouterTableDeallocators2TaggedObject@@I@Z
 // 0xb51a90 HavokRouterTableDeallocators2::Deleteb51a90

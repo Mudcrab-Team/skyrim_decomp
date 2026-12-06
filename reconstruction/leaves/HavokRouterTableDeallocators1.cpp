@@ -6,8 +6,6 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2.json
 // 0xa9ef70 HavokRouterTableDeallocators1::Deletea9ef70
 // CI hash: 0xa9ef70 ?Deletea9ef70@HavokRouterTableDeallocators1@@SAPEAXPEAUHavokRouterTableDeallocators1TaggedObject@@I@Z
-// 0xaaa2e0 HavokRouterTableDeallocators1::Deleteaaa2e0
-// CI hash: 0xaaa2e0 ?Deleteaaa2e0@HavokRouterTableDeallocators1@@SAPEAXPEAUHavokRouterTableDeallocators1TaggedObject@@I@Z
 // 0xaacf40 HavokRouterTableDeallocators1::Deleteaacf40
 // CI hash: 0xaacf40 ?Deleteaacf40@HavokRouterTableDeallocators1@@SAPEAXPEAUHavokRouterTableDeallocators1TaggedObject@@I@Z
 // 0xab2470 HavokRouterTableDeallocators1::Deleteab2470
