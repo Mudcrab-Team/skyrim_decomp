@@ -1,5 +1,8 @@
 # Agent entry point
 
+**Told only "go"** (or "start", "contribute", "help out"), with no internal role brief? You are an
+external contributor: follow [docs/go.md](docs/go.md) now.
+
 **External contributor:** follow [docs/contributing-agent.md](docs/contributing-agent.md) and
 [the contributor card](docs/contributor-card.md). Use `tools/contrib.py` on your own machine.
 Read the common publication and evidence rules below. Internal runners, queues and role briefs
@@ -15,7 +18,7 @@ before operating verifier hosts or publication. It preserves the role, gate, sta
 tooling-push and exact-SHA CI requirements. Its lane, queue, review-group and claims sections are
 superseded and pending deletion.
 
-Intake operators: docs/watcher.md.
+Intake operators: [watcher runbook](docs/watcher.md) and [service setup](docs/pr-bot-service.md).
 
 Read `LEGAL.md`, `PROVENANCE.md` and `docs/clean-room.md` before research or publication.
 [The full acceptance specification](docs/verification.md) remains authoritative; the contributor
@@ -73,6 +76,20 @@ independent of Mudcrab; never apply another checkout's build/cache instructions 
   identity; only a byte match is acceptance.
 - Stop the affected publication if provenance is uncertain. Record the question without reproducing
   suspect content. Unrelated original tooling work may continue.
+
+## Self-review before any review
+
+Every PR touching `reconstruction/` needs a self-review. The author starts a brand-new subagent
+with clean context and none of the drafting conversation using [the brief](docs/self-review.md),
+then posts its result as a separate PR comment with `<!-- self-review v1 head=<sha> -->` and verdict
+`ready`. `python3 tools/contrib.py self-review N` prints the brief and `--post FILE` posts the result.
+
+The PR bot, Reviewer subagents, maintainers, operators, their agents and manual reviewers all
+wait for a `ready` self-review for the current head. An older result counts only if every later
+commit stayed outside `reconstruction/` and `drafts/`. If the result is missing, stale or
+`not-ready`, point the author to the command once and move on. Internal drafting agents follow
+the same rule before requesting review. Tooling- and docs-only PRs are exempt. Self-review is an
+author-run filter. Acceptance still requires a two-host byte match plus one admitted review.
 
 ## Report bottlenecks and suspicious behaviour
 
