@@ -6,9 +6,11 @@
 // Partition::vertexDesc, ::bones, ::weights, ::vertexMap, ::bonePalette, ::triList, ::stripLengths, ::vertices, ::triangles, ::numBones, ::strips, ::bonesPerVertex, ::unk44, ::buffData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // IRendererResourceManager, BSGraphics::TriShape: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSGraphics::TriShapeDataAccess, BSGraphics::TriShapeDataAccess::rawVertexData, ::rawIndexData: SYMBOLS(fo4-pdb) GUESS(low)
-// ScrapHeap, ScrapHeap::Allocate, ScrapHeap::Deallocate, MemoryManager::GetThreadScrapHeap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// The fo4-pdb names and layouts above are permitted by the maintainer decision of 2026-11-22 in docs/authorizations.md.
+// ScrapHeap, ScrapHeap::Allocate, ScrapHeap::Deallocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiSkinPartition::SetPartitions, ::dtor_deleting: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiSkinPartition::DrawPartition, NiSkinPartition_DrawContext, Partition::SetBuffData, Partition::RemapTriList, Partition::LoadBinary, Partition::SaveBinary, Partition::FreeArrays, Partition::IsEqual, Partition::GetStripIndexCount: CRASHLOGGER_PDB(59818@2026.10.24)
+// IRendererResourceManager::Slot00, Slot01, Slot02, Slot08 through Slot1D, CreateVertexBuffer, ReleaseVertexBuffer, DrawGeometry::Slot01 through Slot0B: GUESS(low)
 // unk08, unk10, unk20, unk42, unk43, Interaction, VertexInteractions, NormalizeWeights, bone, weight, items, capacity, count, IndexSet, Realloc, CollectMatchingIndices, data, g_rendererResourceManager, g_skinPartitionDrawTable, CreateTriShape, AddRefTriShape, ReleaseTriShape, DrawTriShapeDynamic, DrawTriShape, NiAlloc, NiFree, GetThreadScrapHeap, ReadBytes, WriteBytes, ReadStreamArray, ReadStreamValue, WriteStreamArray, WriteStreamValue, CalculateVertexSize, DrawContextHandler, DrawGeometry, PrepareSkinData, GetDynamicData, worldTransform, skinInstance, handler, geometry, passIndex, techniqueIndex, drawFlags: GUESS(low)
 #pragma once
 
@@ -26,7 +28,7 @@ public:
     void Deallocate(void* a_mem);
 };
 
-// Free-function wrapper for MemoryManager::GetThreadScrapHeap (not declared in bscore/MemoryManager.h).
+// Free-function stand-in for the community MemoryManager::GetThreadScrapHeap member, which bscore/MemoryManager.h does not declare.
 ScrapHeap* GetThreadScrapHeap(MemoryManager* a_mgr, std::uint32_t a_unk = 0);
 
 namespace BSGraphics
@@ -165,6 +167,7 @@ static_assert(offsetof(NiSkinPartition_DrawContext, drawFlags) == 0x24, "NiSkinP
 void* NiAlloc(std::size_t a_size);
 void NiFree(void* a_ptr);
 
+// RULE-EXCEPTION: R1, NiSkinPartition_f090f0.h declares a partial view of this class for the destructor unit; each unit is compiled alone.
 class NiSkinPartition : public NiObject
 {
 public:

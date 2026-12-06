@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0xf09600 NiSkinInstance::CopyMembers
 // 0xf096e0 NiSkinInstance::LinkObject
-// 0xf09ab0 NiSkinInstance::Functionf09ab0
+// 0xf09ab0 NiSkinInstance::NiSkinInstance
 // 0xf09fe0 NiSkinInstance::GetBoneToRootParentTransform
 // 0xf0a0c0 NiSkinInstance::GetBoneToRPHelper
 // 0xf0a190 NiSkinInstance::NeedClone
@@ -13,8 +13,7 @@
 // CI hash: 0xf09ab0 ??0NiSkinInstance@@QEAA@PEAV0@AEAVNiCloningProcess@@@Z
 #include "NiSkinInstance_f09600.h"
 
-// RULE-EXCEPTION: R1, the image has BuildBoneWorldTranformArray both as its own function (NiSkinInstance_f0a420.cpp) and inlined into LinkObject and PostCopy;
-// each unit is compiled alone, so each carries one definition of the same body.
+// Allocates the bone world-transform pointer table and populates it from each bone's world transform.
 void NiSkinInstance::BuildBoneWorldTranformArray()
 {
 	const std::uint32_t count = skinData->bones;
@@ -120,13 +119,13 @@ void NiSkinInstance::PostCopy(NiSkinInstance* a_dest, NiCloningProcess& a_clonin
 // Returns whether the root parent or any bone already has a clone entry.
 bool NiSkinInstance::NeedClone(NiCloningProcess& a_cloning) const
 {
-	if (a_cloning.HasClone(rootParent)) {
+	NiObject* clone;
+	if (a_cloning.GetClone(rootParent, clone)) {
 		return true;
 	}
 	const std::uint32_t boneCount = skinData->bones;
-	// RULE-EXCEPTION: loop index type, the original loops with a signed int index against the unsigned bone count.
 	for (int i = 0; i < boneCount; ++i) {
-		if (a_cloning.HasClone(bones[i])) {
+		if (a_cloning.GetClone(bones[i], clone)) {
 			return true;
 		}
 	}

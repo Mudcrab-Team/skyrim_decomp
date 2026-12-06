@@ -2,9 +2,12 @@
 // Code origin: declarations and layout from community headers and pinned-image analysis; one shared partial view of the scene graph classes that the skin and geometry units use.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiAVObject, NiObjectNET, NiCloningProcess, CRC32Calculator: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// CRC32Calculator::SizeOf64: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiObjectNET::GetRTTI, ::LoadBinary, ::LinkObject, ::RegisterStreamables, ::SaveBinary, ::IsEqual, ::ProcessClone, ::PostLinkObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiAVObject::GetRTTI, ::LoadBinary, ::LinkObject, ::RegisterStreamables, ::SaveBinary, ::IsEqual, ::ProcessClone, ::PostLinkObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiAVObject::parent, ::local, ::world, ::unk10A: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiMalloc: SYMBOLS(tesv-2013-map)
-// NiCloningProcess::HasClone, ::GetClone, CloneNode, cloneMapCapacity, cloneMapEnd, cloneMapEntries, unk10, unk38, unkB0, flags109, unknown00, unknown10, unknown20, key, value, next: GUESS(low)
+// NiCloningProcess::GetClone, CloneNode, cloneMapCapacity, cloneMapEnd, cloneMapEntries, unk10, unk38, unkB0, flags109, unknown00, unknown10, unknown20, key, value, next: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -33,29 +36,6 @@ static_assert(sizeof(CloneNode) == 0x18, "CloneNode size");
 class NiCloningProcess
 {
 public:
-	// RULE-EXCEPTION: R38 (forced inlining), the original inlines HasClone at both of its call sites in NeedClone.
-	__forceinline bool HasClone(const NiObject* a_object) const
-	{
-		std::uint32_t hash;
-		CRC32Calculator::SizeOf64(hash, reinterpret_cast<std::uint64_t>(a_object));
-		CloneNode* entries = cloneMapEntries;
-		if (!entries) {
-			return false;
-		}
-		std::size_t index = static_cast<std::size_t>(cloneMapCapacity - 1) & hash;
-		CloneNode* entry = &entries[index];
-		if (!entry->next) {
-			return false;
-		}
-		do {
-			if (entry->key == a_object) {
-				return true;
-			}
-			entry = entry->next;
-		} while (entry != cloneMapEnd);
-		return false;
-	}
-
 	bool GetClone(const NiObject* a_object, NiObject*& a_clone) const
 	{
 		std::uint32_t hash;
@@ -108,7 +88,6 @@ static_assert(sizeof(NiObjectNET) == 0x30, "NiObjectNET size");
 class NiAVObject : public NiObjectNET
 {
 public:
-	NiAVObject();
 	~NiAVObject() override;  // 00
 	const NiRTTI* GetRTTI() const override;  // 02
 	void LoadBinary(NiStream& a_stream) override;  // 18

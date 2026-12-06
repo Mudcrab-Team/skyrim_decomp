@@ -7,7 +7,7 @@
 
 #include "NiSkinPartition_f090f0.h"
 
-// Releases the skin partition array and decrements the live NiRefObject counter.
+// Releases the partition array; the NiObject and NiRefObject base destructors run after this body.
 NiSkinPartition::~NiSkinPartition()
 {
     delete[] partitions;

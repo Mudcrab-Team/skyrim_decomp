@@ -58,7 +58,7 @@ void NiSkinPartition::LoadBinary(NiStream& a_stream)
         ReadStreamValue(a_stream, vertexDesc);
         vertexCount = vertexDataSize / vertexStride;
 
-        // The vertex-descriptor flag masks and the stream version threshold are constants of the pinned image; their names are not recovered.
+        // The names of the vertex-descriptor flag masks and of the stream version threshold are not recovered.
         std::uint32_t componentSizes[64];
         componentSizes[0] = 2;
         componentSizes[1] = 2;

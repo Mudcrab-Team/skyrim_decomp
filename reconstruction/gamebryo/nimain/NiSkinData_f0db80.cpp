@@ -3,24 +3,15 @@
 // Adapted bodies: none
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast-reconstruction.json
-// 0xf0dea0 NiSkinData::Functionf0dea0
 // 0xf0e090 NiSkinData::BoneData::Functionf0e090
 // 0xf0e350 NiSkinData::Functionf0e350
 // 0xf0e540 NiSkinData::Functionf0e540
 // 0xf0e720 NiSkinData::sub_140C82D50
-// 0xf0eab0 NiSkinData::Functionf0eab0
 
 #include "NiSkinData_f0db80.h"
 
 // qsort comes from the C runtime header that <algorithm> includes.
 #include <algorithm>
-
-// Allocates and constructs an initialized NiSkinData instance in allocation context 0x40.
-NiSkinData* NiSkinData::Functionf0dea0()
-{
-    AutoMemContext context(0x40);
-    return new NiSkinData();
-}
 
 // Sorts and merges duplicate vertex weights in a single bone's weight array.
 void NiSkinData::BoneData::Functionf0e090()
@@ -112,11 +103,4 @@ void NiSkinData::sub_140C82D50()
         BoneVertData::operator delete[](boneData[i].boneVertData);
         boneData[i].boneVertData = nullptr;
     }
-}
-
-// Allocates and constructs an initialized NiSkinData instance in allocation context 0x40.
-NiSkinData* NiSkinData::Functionf0eab0()
-{
-    AutoMemContext context(0x40);
-    return new NiSkinData();
 }

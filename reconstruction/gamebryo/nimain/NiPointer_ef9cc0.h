@@ -14,7 +14,7 @@ public:
 	static void Retain(T* a_obj) noexcept
 	{
 		if (a_obj != nullptr) {
-			// hot path: atomic refcount increment
+			// atomic reference count increment, as in CommonLibSSE-NG NiRefObject::IncRefCount
 			_InterlockedIncrement(reinterpret_cast<volatile long*>(&a_obj->_refCount));
 		}
 	}
@@ -22,7 +22,7 @@ public:
 	static void Release(T* a_obj) noexcept
 	{
 		if (a_obj != nullptr) {
-			// hot path: atomic refcount decrement
+			// atomic reference count decrement, as in CommonLibSSE-NG NiRefObject::DecRefCount
 			if (_InterlockedDecrement(reinterpret_cast<volatile long*>(&a_obj->_refCount)) == 0) {
 				a_obj->DeleteThis();
 			}
@@ -53,12 +53,12 @@ public:
 		T* old = _ptr;
 		if (old != a_object) {
 			if (a_object) {
-				// hot path: atomic refcount increment
+				// atomic reference count increment, as in CommonLibSSE-NG NiRefObject::IncRefCount
 				_InterlockedIncrement(reinterpret_cast<volatile long*>(&a_object->_refCount));
 			}
 			_ptr = a_object;
 			if (old) {
-				// hot path: atomic refcount decrement
+				// atomic reference count decrement, as in CommonLibSSE-NG NiRefObject::DecRefCount
 				const long count = _InterlockedDecrement(reinterpret_cast<volatile long*>(&old->_refCount));
 				if (count == 0) {
 					old->DeleteThis();
@@ -74,12 +74,12 @@ public:
 		T* obj = a_other._ptr;
 		if (old != obj) {
 			if (obj) {
-				// hot path: atomic refcount increment
+				// atomic reference count increment, as in CommonLibSSE-NG NiRefObject::IncRefCount
 				_InterlockedIncrement(reinterpret_cast<volatile long*>(&obj->_refCount));
 			}
 			_ptr = obj;
 			if (old) {
-				// hot path: atomic refcount decrement
+				// atomic reference count decrement, as in CommonLibSSE-NG NiRefObject::DecRefCount
 				const long count = _InterlockedDecrement(reinterpret_cast<volatile long*>(&old->_refCount));
 				if (count == 0) {
 					old->DeleteThis();

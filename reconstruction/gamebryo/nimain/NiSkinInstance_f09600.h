@@ -5,10 +5,11 @@
 // NiSkinInstance::CreateClone, NiSkinInstance::LinkObject: CRASHLOGGER_PDB(59818@2026.10.24) SYMBOLS(tesv-2013-map) SYMBOLS(fo4-pdb)
 // NiSkinInstance::CopyMembers, NiSkinInstance::PostCopy, NiSkinInstance::NeedClone: SYMBOLS(tesv-2013-map) SYMBOLS(fo4-pdb)
 // NiSkinInstance::GetBoneToRootParentTransform, NiSkinInstance::GetBoneToRPHelper: SYMBOLS(fo4-pdb)
-// NiSkinInstance::Functionf09ab0: GUESS(low)
+// NiSkinInstance::NiSkinInstance (clone constructor; the CrashLogger name for it is NiSkinInstance::sub_140C7DF80): GUESS(low)
+// NiObject::CopyMembers: SYMBOLS(tesv-2013-map)
 // skinData, skinPartition, rootParent, bones, boneWorldTransforms, frameID, numMatrices, numRegisters, allocatedSize, boneMatrices, prevBoneMatrices, skinToWorldWorldToSkinMatrix, lock, parent, local, world, rotate, translate, scale, x, y, z, entry: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiMalloc, BuildBoneWorldTranformArray: SYMBOLS(tesv-2013-map)
-// InitializeCriticalSection: OBSERVED
+// InitializeCriticalSection: GUESS(low)
 // SkinInstanceLock, DebugInfo, LockCount, RecursionCount, OwningThread, LockSemaphore, SpinCount: GUESS(low)
 // FindCommonAncestor, MakeIdentity: GUESS(low)
 #pragma once
@@ -23,10 +24,11 @@
 #include "gamebryo/nimain/NiAVObject_f09600.h"
 #include "gamebryo/nimain/NiSkinData_f0db80.h"
 
-// NiObject_CopyMembers: GUESS(low); the image has NiObject::CopyMembers as its own function
+// NiObject_CopyMembers: GUESS(low); a free-function stand-in for NiObject::CopyMembers, which the 2013 map lists as an own function.
 void NiObject_CopyMembers(NiObject* a_src, NiObject* a_dest, NiCloningProcess& a_cloning);
 
-// The image imports InitializeCriticalSection; SkinInstanceLock stands for the critical-section sized lock member of NiSkinInstance.
+// The Windows SDK declares InitializeCriticalSection(LPCRITICAL_SECTION) in synchapi.h. SkinInstanceLock has the field layout of
+// RTL_CRITICAL_SECTION (winnt.h) and stands for the critical-section lock member of NiSkinInstance.
 struct SkinInstanceLock;
 extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(SkinInstanceLock* a_lock);
 
@@ -71,12 +73,12 @@ public:
 
 	bool NeedClone(NiCloningProcess& a_cloning) const;
 
-	// noinline: own function in the image; called from the clone constructor
+	// noinline: the 2013 map and the Fallout 4 PDB list this as an own function (see the symbol labels above); called from the clone constructor
 	__declspec(noinline) void CopyMembers(NiSkinInstance* a_dest, NiCloningProcess& a_cloning);
-	// noinline: own function in the image; called from the clone constructor
+	// noinline: the 2013 map and the Fallout 4 PDB list this as an own function (see the symbol labels above); called from the clone constructor
 	__declspec(noinline) void PostCopy(NiSkinInstance* a_dest, NiCloningProcess& a_cloning);
 	void GetBoneToRootParentTransform(NiTransform& a_out, std::uint32_t a_boneIndex);
-	// noinline: own function in the image; called from GetBoneToRootParentTransform and from itself
+	// noinline: the Fallout 4 PDB lists this as an own function (see the symbol label above); called from GetBoneToRootParentTransform and from itself
 	__declspec(noinline) void GetBoneToRPHelper(NiAVObject* a_node, NiAVObject* a_ancestor, NiTransform& a_out);
 	NiAVObject* FindCommonAncestor(NiAVObject* a_first, NiAVObject* a_second);
 

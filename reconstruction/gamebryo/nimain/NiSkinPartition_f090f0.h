@@ -11,8 +11,8 @@
 #include <cstdint>
 #include <intrin.h>
 
-// RULE-EXCEPTION: R1, this unit's NiRefObject, NiObject and NiSkinPartition are partial views: the destructor of NiRefObject is defined inline
-// here (it lowers the live-object count), while the shared NiObject.h declares it out of line.
+// RULE-EXCEPTION: R1, NiRefObject, NiObject and NiSkinPartition here are partial views. This unit defines the NiRefObject destructor body, which
+// decrements the live-object count as in CommonLibSSE-NG src/RE/N/NiRefObject.cpp (written with an intrinsic); the shared NiObject.h only declares it.
 class NiRefObject
 {
 public:
