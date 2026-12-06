@@ -50,14 +50,6 @@
 // CI hash: 0xfd8ed0 ?Opfd8ed0@EhCreateDerived2@@SAPEAXXZ
 // 0xfdd750 EhCreateDerived2::Opfdd750
 // CI hash: 0xfdd750 ?Opfdd750@EhCreateDerived2@@SAPEAXXZ
-// 0xfdfb00 EhCreateDerived2::Opfdfb00
-// CI hash: 0xfdfb00 ?Opfdfb00@EhCreateDerived2@@SAPEAXXZ
-// 0xfdfb80 EhCreateDerived2::Opfdfb80
-// CI hash: 0xfdfb80 ?Opfdfb80@EhCreateDerived2@@SAPEAXXZ
-// 0xfdfd60 EhCreateDerived2::Opfdfd60
-// CI hash: 0xfdfd60 ?Opfdfd60@EhCreateDerived2@@SAPEAXXZ
-// 0xfdfde0 EhCreateDerived2::Opfdfde0
-// CI hash: 0xfdfde0 ?Opfdfde0@EhCreateDerived2@@SAPEAXXZ
 // 0xfdffc0 EhCreateDerived2::Opfdffc0
 // CI hash: 0xfdffc0 ?Opfdffc0@EhCreateDerived2@@SAPEAXXZ
 #include "EhCreateDerived2.h"
@@ -198,30 +190,6 @@ void* EhCreateDerived2::Opfd8ed0()
 void* EhCreateDerived2::Opfdd750()
 {
     return new Prod_fdd750();
-}
-
-// Allocate and construct 0x130-byte derived object.
-void* EhCreateDerived2::Opfdfb00()
-{
-    return new Prod_fdfb00();
-}
-
-// Allocate and construct 0x130-byte derived object.
-void* EhCreateDerived2::Opfdfb80()
-{
-    return new Prod_fdfb80();
-}
-
-// Allocate and construct 0x130-byte derived object.
-void* EhCreateDerived2::Opfdfd60()
-{
-    return new Prod_fdfd60();
-}
-
-// Allocate and construct 0x130-byte derived object.
-void* EhCreateDerived2::Opfdfde0()
-{
-    return new Prod_fdfde0();
 }
 
 // Allocate and construct 0x130-byte derived object.

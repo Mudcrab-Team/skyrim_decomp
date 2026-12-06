@@ -17,18 +17,12 @@
 // CI hash: 0xf09a10 ?Opf09a10@EhContextCreateDirect1@@SAPEAXXZ
 // 0xf0a4a0 EhContextCreateDirect1::Opf0a4a0
 // CI hash: 0xf0a4a0 ?Opf0a4a0@EhContextCreateDirect1@@SAPEAXXZ
-// 0xf103c0 EhContextCreateDirect1::Opf103c0
-// CI hash: 0xf103c0 ?Opf103c0@EhContextCreateDirect1@@SAPEAXXZ
-// 0xf107a0 EhContextCreateDirect1::Opf107a0
-// CI hash: 0xf107a0 ?Opf107a0@EhContextCreateDirect1@@SAPEAXXZ
 // 0xf11d10 EhContextCreateDirect1::Opf11d10
 // CI hash: 0xf11d10 ?Opf11d10@EhContextCreateDirect1@@SAPEAXXZ
 // 0xf11e90 EhContextCreateDirect1::Opf11e90
 // CI hash: 0xf11e90 ?Opf11e90@EhContextCreateDirect1@@SAPEAXXZ
 // 0xf14550 EhContextCreateDirect1::Opf14550
 // CI hash: 0xf14550 ?Opf14550@EhContextCreateDirect1@@SAPEAXXZ
-// 0xf15010 EhContextCreateDirect1::Opf15010
-// CI hash: 0xf15010 ?Opf15010@EhContextCreateDirect1@@SAPEAXXZ
 // 0xf236a0 EhContextCreateDirect1::Opf236a0
 // CI hash: 0xf236a0 ?Opf236a0@EhContextCreateDirect1@@SAPEAXXZ
 // 0xf243c0 EhContextCreateDirect1::Opf243c0
@@ -109,20 +103,6 @@ void* EhContextCreateDirect1::Opf0a4a0()
     return new Prod_f0a4a0();
 }
 
-// Allocate and construct 0x148-byte object in memory context 0x3d.
-void* EhContextCreateDirect1::Opf103c0()
-{
-    AutoMemContext ctx(0x3du);
-    return new Prod_f103c0();
-}
-
-// Allocate and construct 0x148-byte object in memory context 0x3d.
-void* EhContextCreateDirect1::Opf107a0()
-{
-    AutoMemContext ctx(0x3du);
-    return new Prod_f107a0();
-}
-
 // Allocate and construct 0x50-byte object in memory context 0x3d.
 void* EhContextCreateDirect1::Opf11d10()
 {
@@ -142,13 +122,6 @@ void* EhContextCreateDirect1::Opf14550()
 {
     AutoMemContext ctx(0x3du);
     return new Prod_f14550();
-}
-
-// Allocate and construct 0x90-byte object in memory context 0x3d.
-void* EhContextCreateDirect1::Opf15010()
-{
-    AutoMemContext ctx(0x3du);
-    return new Prod_f15010();
 }
 
 // Allocate and construct 0x78-byte object in memory context 0x3d.

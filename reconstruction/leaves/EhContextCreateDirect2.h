@@ -112,16 +112,6 @@ struct Prod_ffdf50 : EhContextCreateDirect2Heap::HeapBase {
     Prod_ffdf50();
 };
 
-struct Prod_1004240 : EhContextCreateDirect2Heap::HeapBase {
-    std::uint8_t pad[0x70];
-    Prod_1004240();
-};
-
-struct Prod_1004b20 : EhContextCreateDirect2Heap::HeapBase {
-    std::uint8_t pad[0x70];
-    Prod_1004b20();
-};
-
 struct Prod_1056de0 : EhContextCreateDirect2Heap::HeapBase {
     std::uint8_t pad[0x40];
     Prod_1056de0();
@@ -207,8 +197,6 @@ struct EhContextCreateDirect2 {
     static void* Opffbf00();
     static void* Opffcbb0();
     static void* Opffdf50();
-    static void* Op1004240();
-    static void* Op1004b20();
     static void* Op1056de0();
     static void* Op105b9a0();
     static void* Op10883f0();

@@ -27,11 +27,6 @@ struct HeapBase {
 };
 }
 
-struct Prod_fce9b0 : EhCreateDirect2Heap::HeapBase {
-    std::uint8_t pad[0x40];
-    Prod_fce9b0();
-};
-
 struct Prod_fcf4c0 : EhCreateDirect2Heap::HeapBase {
     std::uint8_t pad[0x40];
     Prod_fcf4c0();
@@ -72,28 +67,12 @@ struct Prod_14e8880 : EhCreateDirect2Heap::HeapBase {
     Prod_14e8880();
 };
 
-struct Prod_14e8a90 : EhCreateDirect2Heap::HeapBase {
-    std::uint8_t pad[0x170];
-    Prod_14e8a90();
-};
-
 struct Prod_14e9090 : EhCreateDirect2Heap::HeapBase {
     std::uint8_t pad[0x1b8];
     Prod_14e9090();
 };
 
-struct Prod_1556200 : EhCreateDirect2Heap::HeapBase {
-    std::uint8_t pad[0x88];
-    Prod_1556200();
-};
-
-struct Prod_155adb0 : EhCreateDirect2Heap::HeapBase {
-    std::uint8_t pad[0x180];
-    Prod_155adb0();
-};
-
 struct EhCreateDirect2 {
-    static void* Opfce9b0();
     static void* Opfcf4c0();
     static void* Opfe0d60();
     static void* Opfe1a70();
@@ -102,8 +81,5 @@ struct EhCreateDirect2 {
     void* Op11cc460();
     void* Op122d200();
     static void* Op14e8880();
-    static void* Op14e8a90();
     static void* Op14e9090();
-    void* Op1556200();
-    void* Op155adb0();
 };

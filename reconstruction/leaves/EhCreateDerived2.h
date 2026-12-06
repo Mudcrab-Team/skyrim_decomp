@@ -351,50 +351,6 @@ struct Prod_fdd750 : Base_fdd750 {
     }
 };
 
-struct Base_fdfb00 : EhCreateDerived2Heap::HeapBase {
-    void* vftable;
-    std::uint8_t pad_end[0x128];
-    Base_fdfb00();
-};
-struct Prod_fdfb00 : Base_fdfb00 {
-    Prod_fdfb00() : Base_fdfb00() {
-        vftable = Data_1a6c138;
-    }
-};
-
-struct Base_fdfb80 : EhCreateDerived2Heap::HeapBase {
-    void* vftable;
-    std::uint8_t pad_end[0x128];
-    Base_fdfb80();
-};
-struct Prod_fdfb80 : Base_fdfb80 {
-    Prod_fdfb80() : Base_fdfb80() {
-        vftable = Data_1a6c138;
-    }
-};
-
-struct Base_fdfd60 : EhCreateDerived2Heap::HeapBase {
-    void* vftable;
-    std::uint8_t pad_end[0x128];
-    Base_fdfd60();
-};
-struct Prod_fdfd60 : Base_fdfd60 {
-    Prod_fdfd60() : Base_fdfd60() {
-        vftable = Data_1a6c3b0;
-    }
-};
-
-struct Base_fdfde0 : EhCreateDerived2Heap::HeapBase {
-    void* vftable;
-    std::uint8_t pad_end[0x128];
-    Base_fdfde0();
-};
-struct Prod_fdfde0 : Base_fdfde0 {
-    Prod_fdfde0() : Base_fdfde0() {
-        vftable = Data_1a6c3b0;
-    }
-};
-
 struct Base_fdffc0 : EhCreateDerived2Heap::HeapBase {
     void* vftable;
     std::uint8_t pad_end[0x128];
@@ -430,9 +386,5 @@ struct EhCreateDerived2 {
     static void* Opfd8d00();
     static void* Opfd8ed0();
     static void* Opfdd750();
-    static void* Opfdfb00();
-    static void* Opfdfb80();
-    static void* Opfdfd60();
-    static void* Opfdfde0();
     static void* Opfdffc0();
 };

@@ -87,11 +87,6 @@ struct Prod_15187c0 : EhContextCreateDirect3Heap::HeapBase {
     Prod_15187c0();
 };
 
-struct Prod_151d260 : EhContextCreateDirect3Heap::HeapBase {
-    std::uint8_t pad[0x160];
-    Prod_151d260();
-};
-
 struct Prod_151d6e0 : EhContextCreateDirect3Heap::HeapBase {
     std::uint8_t pad[0x1d0];
     Prod_151d6e0();
@@ -152,7 +147,6 @@ struct EhContextCreateDirect3 {
     static void* Op10be870();
     static void* Op10bee10();
     static void* Op15187c0();
-    static void* Op151d260();
     static void* Op151d6e0();
     static void* Op151dcd0();
     static void* Op1529900();

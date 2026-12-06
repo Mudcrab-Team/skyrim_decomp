@@ -23,8 +23,6 @@
 // CI hash: 0x10bee10 ?Op10bee10@EhContextCreateDirect3@@SAPEAXXZ
 // 0x15187c0 EhContextCreateDirect3::Op15187c0
 // CI hash: 0x15187c0 ?Op15187c0@EhContextCreateDirect3@@SAPEAXXZ
-// 0x151d260 EhContextCreateDirect3::Op151d260
-// CI hash: 0x151d260 ?Op151d260@EhContextCreateDirect3@@SAPEAXXZ
 // 0x151d6e0 EhContextCreateDirect3::Op151d6e0
 // CI hash: 0x151d6e0 ?Op151d6e0@EhContextCreateDirect3@@SAPEAXXZ
 // 0x151dcd0 EhContextCreateDirect3::Op151dcd0
@@ -108,13 +106,6 @@ void* EhContextCreateDirect3::Op15187c0()
 {
     AutoMemContext ctx(0x3du);
     return new Prod_15187c0();
-}
-
-// Allocate and construct 0x160-byte object in memory context 0x3d.
-void* EhContextCreateDirect3::Op151d260()
-{
-    AutoMemContext ctx(0x3du);
-    return new Prod_151d260();
 }
 
 // Allocate and construct 0x1d0-byte object in memory context 0x3d.
