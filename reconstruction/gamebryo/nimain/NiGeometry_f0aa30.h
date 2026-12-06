@@ -1,6 +1,6 @@
 // Source exposure: mixed (community headers, symbol facts, pinned-image analysis).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: original reconstruction from pinned-image analysis and sibling context
+// Code origin: original reconstruction from pinned-image analysis
 // NiGeometry, NiGeometry::~NiGeometry, NiGeometry::LoadBinary, NiGeometry::IsEqual, NiGeometry::ProcessClone: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) CRASHLOGGER_PDB(59818@2026.10.24) SYMBOLS(tesv-2013-map) SYMBOLS(fo4-pdb)
 // BSFixedString, NiProperty: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // _data, vertices, vertex, normal: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -52,8 +52,8 @@ struct BSCRC32
 	std::uint32_t hashValue;  // 00
 };
 
-// ScatterPoint3: GUESS(low); a plain three-float value. The scatter table copies whole entries, and a table entry that holds
-// the shared NiPoint3 (user-declared assignment) copies member by member and no longer matches 0xf0c840.
+// ScatterPoint3: GUESS(low); a plain three-float value.
+// RULE-EXCEPTION: R1, the scatter table entry copies as a plain value; an entry that held the shared NiPoint3 (user-declared assignment) copies member by member.
 struct ScatterPoint3
 {
 	// Copies the twelve bytes of a point as one value.

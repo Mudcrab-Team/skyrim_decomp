@@ -1,5 +1,5 @@
-// Source exposure: mixed (community headers, symbol tables, sibling source, and the pinned image listing).
-// Code origin: original declarations and layout from the pinned image listing and cited sources; one shared view of the value types that the skin units use.
+// Source exposure: mixed (community headers, symbol tables, sibling source, and pinned-image analysis).
+// Code origin: declarations and layout from community headers and pinned-image analysis; NiPoint3::operator= adapted from the cited sibling; one shared view of the value types that the skin units use.
 // Adapted bodies: NiPoint3::operator= (momusdigital/f3_decomp@f5bac1b5, CC0-1.0; Sibling source below).
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)

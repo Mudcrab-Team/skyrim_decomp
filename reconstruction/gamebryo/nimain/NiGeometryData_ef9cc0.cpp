@@ -1,9 +1,8 @@
-// Source exposure: mixed (community headers, symbol tables, sibling source, and the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing and cited sibling source.
+// Source exposure: mixed (community headers, symbol tables, and pinned-image analysis).
+// Code origin: original reconstruction from pinned-image analysis.
+// Adapted bodies: none
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nimain/nigeometrydata.cpp:1517
 // Recipe: reconstruction/recipes/o2-fpfast-reconstruction.json
-// 0xefa1d0 NiGeometryData::SaveBinary
 // 0xefac20 NiGeometryData::ClearNormals
 // 0xefac80 NiGeometryData::ClearColors
 // 0xefadb0 NiGeometryData::CreateTextures
@@ -26,58 +25,6 @@
 // 0xefa980 NiGeometryData::CreateVertices
 // 0xefaa20 NiGeometryData::CreateNormals
 #include "NiGeometryData_ef9cc0.h"
-
-// Serializes geometry buffers, bounds, flags, and additional geometry data to a stream.
-void NiGeometryData::SaveBinary(NiStream& a_stream)
-{
-    NiObject::SaveBinary(a_stream);
-
-    std::uint32_t groupId = 0;
-    a_stream.oStr->WriteValue(groupId);
-
-    a_stream.oStr->WriteValue(vertices);
-    a_stream.oStr->WriteValue(keepFlags);
-    a_stream.oStr->WriteValue(compressFlags);
-
-    bool hasVertex = (vertex != nullptr);
-    a_stream.oStr->WriteValue(hasVertex);
-    if (hasVertex && hasGeoData) {
-        a_stream.oStr->Write(vertex, static_cast<std::uint32_t>(vertices) * 12, 4);
-    }
-
-    if (texture == nullptr) {
-        dataFlags &= static_cast<std::uint16_t>(~TEXTURE_SET_MASK);
-    }
-    a_stream.oStr->WriteValue(dataFlags);
-
-    std::uint32_t normalCount = vertices;
-    if (dataFlags & NBT_METHOD_MASK) {
-        normalCount *= 3;
-    }
-    a_stream.oStr->WriteValue(unk50);
-
-    bool hasNormal = (normal != nullptr);
-    a_stream.oStr->WriteValue(hasNormal);
-    if (hasNormal && hasGeoData) {
-        a_stream.oStr->Write(normal, normalCount * 12, 4);
-    }
-
-    bound.SaveBound(a_stream);
-
-    bool hasColor = (color != nullptr);
-    a_stream.oStr->WriteValue(hasColor);
-    if (hasColor && hasGeoData) {
-        NiColorA::SaveColors(a_stream, color, vertices);
-    }
-
-    const std::uint32_t texCount = (dataFlags & TEXTURE_SET_MASK) * vertices;
-    if (texCount && texture && hasGeoData) {
-        a_stream.oStr->Write(texture, texCount * 8, 4);
-    }
-
-    a_stream.oStr->WriteValue(static_cast<std::uint16_t>(dirtyFlags & CONSISTENCY_MASK));
-    a_stream.SaveLinkID(additionalGeomData);
-}
 
 // Frees normal buffer storage and clears the normal pointer.
 void NiGeometryData::ClearNormals()

@@ -1,8 +1,8 @@
-// Source exposure: mixed (community declarations and the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
+// Source exposure: mixed (community declarations and pinned-image analysis).
+// Code origin: original reconstruction from pinned-image analysis.
+// Adapted bodies: none
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast-reconstruction.json
-// 0xf0db80 NiSkinData::SaveBinary
 // 0xf0dea0 NiSkinData::Functionf0dea0
 // 0xf0e090 NiSkinData::BoneData::Functionf0e090
 // 0xf0e350 NiSkinData::Functionf0e350
@@ -12,49 +12,8 @@
 
 #include "NiSkinData_f0db80.h"
 
-// qsort comes from the C runtime header that <algorithm> includes; the submit screen has no <cstdlib>.
+// qsort comes from the C runtime header that <algorithm> includes.
 #include <algorithm>
-
-// Writes a count of T elements to the binary stream and advances the stream position.
-template <class T>
-inline void WriteStreamArray(NiBinaryStream& a_str, const T* a_data, std::uint32_t a_count)
-{
-    std::uint32_t size = sizeof(T);
-    a_str.WriteBytes(a_data, a_count * size, &size, 1);
-}
-
-// Writes a single T value to the stream's output binary stream.
-template <class T>
-inline void WriteStreamValue(NiStream& a_stream, const T& a_value)
-{
-    WriteStreamArray(*a_stream.oStr, &a_value, 1);
-}
-
-// Saves root skinning transform, bone transforms, bounds, and per-bone weights.
-void NiSkinData::SaveBinary(NiStream& a_stream)
-{
-    NiObject::SaveBinary(a_stream);
-
-    rootParentToSkin.SaveBinary(a_stream);
-    WriteStreamValue(a_stream, bones);
-
-    const bool hasBoneVertData = (boneData->boneVertData != nullptr);
-    WriteStreamValue(a_stream, hasBoneVertData);
-
-    for (std::uint32_t i = 0; i < bones; ++i) {
-        BoneData& bone = boneData[i];
-        bone.skinToBone.SaveBinary(a_stream);
-        bone.bound.SaveBinary(a_stream);
-        WriteStreamValue(a_stream, bone.verts);
-        if (hasBoneVertData) {
-            for (std::uint32_t v = 0; v < bone.verts; ++v) {
-                const BoneVertData& bv = bone.boneVertData[v];
-                WriteStreamValue(a_stream, bv.vert);
-                WriteStreamValue(a_stream, bv.weight);
-            }
-        }
-    }
-}
 
 // Allocates and constructs an initialized NiSkinData instance in allocation context 0x40.
 NiSkinData* NiSkinData::Functionf0dea0()

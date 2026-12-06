@@ -1,5 +1,5 @@
-// Source exposure: mixed (community headers, symbol tables, sibling context, and the pinned image listing).
-// Code origin: original declarations and layout from the pinned image listing and cited sources; one shared partial view of the scene graph classes that the skin and geometry units use.
+// Source exposure: mixed (community headers, symbol tables, and pinned-image analysis).
+// Code origin: declarations and layout from community headers and pinned-image analysis; one shared partial view of the scene graph classes that the skin and geometry units use.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiAVObject, NiObjectNET, NiCloningProcess, CRC32Calculator: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiAVObject::parent, ::local, ::world, ::unk10A: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -33,7 +33,7 @@ static_assert(sizeof(CloneNode) == 0x18, "CloneNode size");
 class NiCloningProcess
 {
 public:
-	// SHAPING: __forceinline on HasClone: without it MSVC leaves the first call out of line
+	// RULE-EXCEPTION: R38 (forced inlining), the original inlines HasClone at both of its call sites in NeedClone.
 	__forceinline bool HasClone(const NiObject* a_object) const
 	{
 		std::uint32_t hash;

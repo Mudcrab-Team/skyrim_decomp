@@ -1,5 +1,5 @@
-// Source exposure: mixed (community headers, symbol tables, sibling source, and the pinned image listing).
-// Code origin: original declarations and layout from the pinned image listing and cited sources.
+// Source exposure: mixed (community headers, symbol tables, sibling source, and pinned-image analysis).
+// Code origin: declarations and layout from community headers and pinned-image analysis; NiPoint3::operator= adapted from the cited sibling.
 // Adapted bodies: NiPoint3::operator= (momusdigital/f3_decomp@f5bac1b5, CC0-1.0; Sibling source below).
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
@@ -8,7 +8,7 @@
 // NiSkinPartition, NiTransform, NiMatrix3, NiPoint3, NiBound, NiStream, NiBinaryStream: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiPoint3::ZERO, NiPoint3::operator=: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
 // NiSkinData::sub_140C82D50: CRASHLOGGER_PDB(59818@2026.10.24)
-// Functionf0dea0, Functionf0e090, Functionf0e350, Functionf0e540, Functionf0eab0, CompareBoneVertData, kIdentityMatrix, WriteBytes, WriteStreamArray, WriteStreamValue: GUESS(low)
+// Functionf0dea0, Functionf0e090, Functionf0e350, Functionf0e540, Functionf0eab0, CompareBoneVertData, kIdentityMatrix: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -57,7 +57,7 @@ public:
     };
     static_assert(sizeof(BoneData) == 0x58, "BoneData size");
 
-    // SHAPING: __forceinline on the constructor: with a plain inline constructor both factory helpers (0xf0dea0, 0xf0eab0) keep a call to it and compile to 141 bytes instead of 262.
+    // RULE-EXCEPTION: R38 (forced inlining), the original inlines this constructor into both factory functions (Functionf0dea0, Functionf0eab0).
     __forceinline NiSkinData()
         : skinPartition{ nullptr }
         , rootParentToSkin()
@@ -82,6 +82,7 @@ public:
     static NiSkinData* Functionf0dea0();
     bool Functionf0e350(const std::int32_t* a_vertexMap);
     void Functionf0e540();
+    // The name is as recorded for this RVA in reconstruction/generated/crashlogger_pdb/names/0f.tsv (see the CrashLogger label line above); the hex number in it comes from that map, not from this unit's RVA.
     void sub_140C82D50();
     static NiSkinData* Functionf0eab0();
 

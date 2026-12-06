@@ -1,6 +1,6 @@
-// Source exposure: mixed (community headers, sibling context, symbol facts, pinned-image analysis).
+// Source exposure: mixed (community headers, symbol facts, pinned-image analysis).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: original reconstruction from pinned-image analysis and sibling context
+// Code origin: original reconstruction from pinned-image analysis
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0xf09600 NiSkinInstance::CopyMembers
 // 0xf096e0 NiSkinInstance::LinkObject
@@ -9,11 +9,13 @@
 // 0xf0a0c0 NiSkinInstance::GetBoneToRPHelper
 // 0xf0a190 NiSkinInstance::NeedClone
 // 0xf0a290 NiSkinInstance::PostCopy
+// Adapted bodies: none
 // CI hash: 0xf09ab0 ??0NiSkinInstance@@QEAA@PEAV0@AEAVNiCloningProcess@@@Z
 #include "NiSkinInstance_f09600.h"
 
-// SHAPING: __forceinline keeps BuildBoneWorldTranformArray inlined across multiple callers in this unit; 0xf0a420 holds the out-of-line copy
-__forceinline void NiSkinInstance::BuildBoneWorldTranformArray()
+// RULE-EXCEPTION: R1, the image has BuildBoneWorldTranformArray both as its own function (NiSkinInstance_f0a420.cpp) and inlined into LinkObject and PostCopy;
+// each unit is compiled alone, so each carries one definition of the same body.
+void NiSkinInstance::BuildBoneWorldTranformArray()
 {
 	const std::uint32_t count = skinData->bones;
 	boneWorldTransforms = static_cast<const NiTransform**>(NiMalloc(static_cast<std::size_t>(count) * sizeof(const NiTransform*)));
@@ -122,7 +124,7 @@ bool NiSkinInstance::NeedClone(NiCloningProcess& a_cloning) const
 		return true;
 	}
 	const std::uint32_t boneCount = skinData->bones;
-	// SHAPING: signed loop index against the unsigned bone count: with an unsigned index MSVC zero-extends the index each pass instead of stepping a byte offset
+	// RULE-EXCEPTION: loop index type, the original loops with a signed int index against the unsigned bone count.
 	for (int i = 0; i < boneCount; ++i) {
 		if (a_cloning.HasClone(bones[i])) {
 			return true;

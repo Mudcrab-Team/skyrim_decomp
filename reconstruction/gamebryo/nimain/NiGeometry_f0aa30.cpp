@@ -1,6 +1,7 @@
-// Source exposure: mixed (community headers, sibling context, symbol facts, pinned-image analysis).
+// Source exposure: mixed (community headers, symbol facts, pinned-image analysis).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: original reconstruction from pinned-image analysis and sibling context
+// Code origin: original reconstruction from pinned-image analysis
+// Adapted bodies: none
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0xf0aa30 NiGeometry::LoadBinary
 // 0xf0aec0 NiGeometry::IsEqual
@@ -22,6 +23,7 @@
 #include "NiGeometry_f0aa30.h"
 
 // Reads geometry link IDs, material entries, and legacy flag fields from the stream.
+// Low confidence: the legacy material list, active material and dirty flag are read and not kept; NiGeometry has no members for them.
 void NiGeometry::LoadBinary(NiStream& a_stream)
 {
 	NiAVObject::LoadBinary(a_stream);
@@ -65,7 +67,8 @@ bool NiGeometry::IsEqual(NiObject* a_object)
 	return spModelData._ptr->IsEqual(other->spModelData._ptr);
 }
 
-// Releases model data, skin instance, and property state smart pointers before base destruction.
+// Releases the model data reference explicitly; the skin instance and property smart pointers are released by member destruction.
+// Low confidence: a real destructor body would hold this release.
 NiGeometry::~NiGeometry()
 {
 	spModelData = nullptr;

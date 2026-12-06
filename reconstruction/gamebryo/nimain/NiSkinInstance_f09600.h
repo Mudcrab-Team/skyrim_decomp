@@ -1,6 +1,6 @@
-// Source exposure: mixed (community headers, sibling context, symbol facts, pinned-image analysis).
+// Source exposure: mixed (community headers, symbol facts, pinned-image analysis).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: original reconstruction from pinned-image analysis and sibling context
+// Code origin: original reconstruction from pinned-image analysis
 // NiSkinInstance: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // NiSkinInstance::CreateClone, NiSkinInstance::LinkObject: CRASHLOGGER_PDB(59818@2026.10.24) SYMBOLS(tesv-2013-map) SYMBOLS(fo4-pdb)
 // NiSkinInstance::CopyMembers, NiSkinInstance::PostCopy, NiSkinInstance::NeedClone: SYMBOLS(tesv-2013-map) SYMBOLS(fo4-pdb)
@@ -23,9 +23,10 @@
 #include "gamebryo/nimain/NiAVObject_f09600.h"
 #include "gamebryo/nimain/NiSkinData_f0db80.h"
 
-// NiObject_CopyMembers: GUESS(low); out-of-line NiObject::CopyMembers at 0xedc750
+// NiObject_CopyMembers: GUESS(low); the image has NiObject::CopyMembers as its own function
 void NiObject_CopyMembers(NiObject* a_src, NiObject* a_dest, NiCloningProcess& a_cloning);
 
+// The image imports InitializeCriticalSection; SkinInstanceLock stands for the critical-section sized lock member of NiSkinInstance.
 struct SkinInstanceLock;
 extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(SkinInstanceLock* a_lock);
 
@@ -70,12 +71,12 @@ public:
 
 	bool NeedClone(NiCloningProcess& a_cloning) const;
 
-	// noinline: 0xf09ab0 calls CopyMembers (0xf09600) out of line
+	// noinline: own function in the image; called from the clone constructor
 	__declspec(noinline) void CopyMembers(NiSkinInstance* a_dest, NiCloningProcess& a_cloning);
-	// noinline: 0xf09ab0 calls PostCopy (0xf0a290) out of line
+	// noinline: own function in the image; called from the clone constructor
 	__declspec(noinline) void PostCopy(NiSkinInstance* a_dest, NiCloningProcess& a_cloning);
 	void GetBoneToRootParentTransform(NiTransform& a_out, std::uint32_t a_boneIndex);
-	// noinline: 0xf09fe0 calls GetBoneToRPHelper (0xf0a0c0) out of line
+	// noinline: own function in the image; called from GetBoneToRootParentTransform and from itself
 	__declspec(noinline) void GetBoneToRPHelper(NiAVObject* a_node, NiAVObject* a_ancestor, NiTransform& a_out);
 	NiAVObject* FindCommonAncestor(NiAVObject* a_first, NiAVObject* a_second);
 

@@ -7,5 +7,5 @@
 
 #include "gamebryo/nimain/NiSkinInstance_f09600.h"
 
-// NiSkinInstance is declared in NiSkinInstance_f09600.h; this unit holds the out-of-line copy of BuildBoneWorldTranformArray.
+// NiSkinInstance is declared in NiSkinInstance_f09600.h; this unit holds the stand-alone BuildBoneWorldTranformArray.
 static_assert(sizeof(class NiSkinInstance) == 0x88, "NiSkinInstance size");

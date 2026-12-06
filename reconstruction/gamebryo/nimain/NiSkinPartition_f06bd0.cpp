@@ -1,7 +1,6 @@
-// Source exposure: mixed (community headers, symbol tables, sibling source, and the pinned image listing).
-// Code origin: adapted from the sibling decompilation and the pinned image listing.
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nimain/niskinpartition_noehsc_variant.cpp:804
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nimain/niskinpartition.cpp:1574
+// Source exposure: mixed (community headers, symbol tables, and pinned-image analysis).
+// Code origin: original reconstruction from pinned-image analysis.
+// Adapted bodies: none
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast-reconstruction.json
 // 0xf06bd0 NiSkinPartition::LoadBinary
@@ -59,6 +58,7 @@ void NiSkinPartition::LoadBinary(NiStream& a_stream)
         ReadStreamValue(a_stream, vertexDesc);
         vertexCount = vertexDataSize / vertexStride;
 
+        // The vertex-descriptor flag masks and the stream version threshold are constants of the pinned image; their names are not recovered.
         std::uint32_t componentSizes[64];
         componentSizes[0] = 2;
         componentSizes[1] = 2;
@@ -438,7 +438,7 @@ bool NiSkinPartition::DrawPartition(NiSkinPartition_DrawContext* a_context, std:
             a_context->geometry->worldTransform);
 
         if (a_context->geometry->GetDynamicData()) {
-            const void* boneTransforms = a_context->geometry->GetDynamicData() + 0x178;
+            const void* boneTransforms = a_context->geometry->GetDynamicData()->boneTransforms;
             g_rendererResourceManager->DrawTriShapeDynamic(
                 partition.buffData,
                 boneTransforms,

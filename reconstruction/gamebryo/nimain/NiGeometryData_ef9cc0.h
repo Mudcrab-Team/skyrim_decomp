@@ -1,8 +1,6 @@
-// Source exposure: mixed (community headers, symbol tables, sibling source, and the pinned image listing).
-// Code origin: original declarations and layout from the pinned image listing and cited sources.
+// Source exposure: mixed (community headers, symbol tables, and pinned-image analysis).
+// Code origin: declarations and layout from community headers, the CrashLogger layout and pinned-image analysis.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e include/NiGeometryData.h:21
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nimain/nigeometrydata.cpp:2004
 // NiGeometryData, NiPoint2, NiColorA, NiAdditionalGeometryData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiGeometryData::vertices, ::id, ::dirtyFlags, ::dataFlags, ::bound, ::vertex, ::normal, ::color, ::texture, ::additionalGeomData, ::keepFlags, ::compressFlags, ::hasGeoData: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiGeometryData::Consistency, ::DataFlags, ::TPtrAllocation, ::LoadBinary, ::SaveBinary, ::IsEqual, ::CreateVertices, ::CreateNormals, ::StoreNormalBinormalTangent, ::ClearNormals, ::ClearColors, ::CreateColors, ::CreateTextures, ::AppendTextureSet, ::Replace, ::SetConsistency, ::MarkAsChanged, ::SetData, ::IndexSort, ::VertexCompare, ::AllocateVertices, ::AllocateNormals, ::AllocateColors, ::AllocateTextures, ::DeallocateVertices, ::DeallocateNormals, ::DeallocateColors, ::DeallocateTextures, ::IndexQSort, ::ChoosePivot: SYMBOLS(tesv-2013-map) SYMBOLS(fo4-pdb)

@@ -1,5 +1,5 @@
-// Source exposure: mixed (community headers, symbol tables, sibling source, and the pinned image listing).
-// Code origin: original declarations and layout from the pinned image listing and cited sources.
+// Source exposure: mixed (community headers, symbol tables, and pinned-image analysis).
+// Code origin: declarations and layout from community headers, the CrashLogger layout and pinned-image analysis.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiSkinPartition, NiSkinPartition::Partition, NiStream, BSStreamHeader, NiBinaryStream: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiSkinPartition::LoadBinary, ::SaveBinary, ::IsEqual, ::numPartitions, ::partitions, ::vertexCount, ::unk24: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -26,7 +26,7 @@ public:
     void Deallocate(void* a_mem);
 };
 
-// Free-function wrapper for MemoryManager::GetThreadScrapHeap (header-gap in bscore/MemoryManager.h).
+// Free-function wrapper for MemoryManager::GetThreadScrapHeap (not declared in bscore/MemoryManager.h).
 ScrapHeap* GetThreadScrapHeap(MemoryManager* a_mgr, std::uint32_t a_unk = 0);
 
 namespace BSGraphics
@@ -68,19 +68,19 @@ public:
         void*         a_vb,
         std::uint64_t a_vertexDesc,
         std::uint16_t* a_indices,
-        std::uint32_t a_numIndices);  // 03 (0x18)
-    virtual void AddRefTriShape(BSGraphics::TriShape* a_triShape);  // 04 (0x20)
-    virtual void ReleaseTriShape(BSGraphics::TriShape* a_triShape);  // 05 (0x28)
+        std::uint32_t a_numIndices);
+    virtual void AddRefTriShape(BSGraphics::TriShape* a_triShape);
+    virtual void ReleaseTriShape(BSGraphics::TriShape* a_triShape);
     virtual void DrawTriShapeDynamic(
         BSGraphics::TriShape* a_triShape,
         const void*           a_boneTransforms,
         void*                 a_reserved,
         std::uint32_t         a_numTriangles,
-        std::uint32_t         a_drawFlags);  // 06 (0x30)
+        std::uint32_t         a_drawFlags);
     virtual void DrawTriShape(
         BSGraphics::TriShape* a_triShape,
         void*                 a_reserved,
-        std::uint32_t         a_numTriangles);  // 07 (0x38)
+        std::uint32_t         a_numTriangles);
     virtual void Slot08();
     virtual void Slot09();
     virtual void Slot0A();
@@ -103,16 +103,23 @@ public:
     virtual void Slot1B();
     virtual void Slot1C();
     virtual void Slot1D();
-    virtual void* CreateVertexBuffer(std::uint32_t a_size, const void* a_data, std::uint64_t a_vertexDesc);  // 1E (0xf0)
-    virtual void ReleaseVertexBuffer(void* a_vb);  // 1F (0xf8)
+    virtual void* CreateVertexBuffer(std::uint32_t a_size, const void* a_data, std::uint64_t a_vertexDesc);
+    virtual void ReleaseVertexBuffer(void* a_vb);
 };
 
 extern IRendererResourceManager* g_rendererResourceManager;
 extern std::uint8_t g_skinPartitionDrawTable[4][4][3];
 
+// Partial view: only the start of the bone transform array is known.
+struct DrawDynamicData
+{
+    std::uint8_t unk00[0x178];       // 00
+    std::uint8_t boneTransforms[1];  // 178
+};
+
 struct DrawGeometry
 {
-    virtual ~DrawGeometry();  // 00
+    virtual ~DrawGeometry();
     virtual void Slot01();
     virtual void Slot02();
     virtual void Slot03();
@@ -124,7 +131,7 @@ struct DrawGeometry
     virtual void Slot09();
     virtual void Slot0A();
     virtual void Slot0B();
-    virtual std::uint8_t* GetDynamicData();  // 0C (0x60)
+    virtual DrawDynamicData* GetDynamicData();
 
     std::uint8_t unk08[0x74];             // 08
     std::uint8_t worldTransform[0xB4];    // 7C
@@ -135,11 +142,11 @@ static_assert(offsetof(DrawGeometry, skinInstance) == 0x130, "DrawGeometry skinI
 
 struct DrawContextHandler
 {
-    virtual ~DrawContextHandler();  // 00
+    virtual ~DrawContextHandler();
     virtual void PrepareSkinData(
         void*       a_skinInstance,
         const void* a_partition,
-        const void* a_worldTransform);  // 01 (0x08)
+        const void* a_worldTransform);
 };
 
 struct NiSkinPartition_DrawContext

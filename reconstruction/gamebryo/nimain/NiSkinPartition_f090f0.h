@@ -1,5 +1,5 @@
-// Source exposure: mixed (community headers, symbol tables, and the pinned image listing).
-// Code origin: original declarations and layout from the pinned image listing and cited sources.
+// Source exposure: mixed (community headers, symbol tables, and pinned-image analysis).
+// Code origin: declarations and layout from community headers and pinned-image analysis; a partial view of NiSkinPartition.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiSkinPartition, NiSkinPartition::Partition, NiSkinPartition::numPartitions, ::partitions, ::vertexCount, ::unk24, NiObject, NiRefObject, NiRefObject::DeleteThis: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiSkinPartition::dtor_deleting: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -11,6 +11,8 @@
 #include <cstdint>
 #include <intrin.h>
 
+// RULE-EXCEPTION: R1, this unit's NiRefObject, NiObject and NiSkinPartition are partial views: the destructor of NiRefObject is defined inline
+// here (it lowers the live-object count), while the shared NiObject.h declares it out of line.
 class NiRefObject
 {
 public:

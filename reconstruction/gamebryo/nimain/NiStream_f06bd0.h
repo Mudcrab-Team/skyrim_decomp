@@ -1,5 +1,5 @@
-// Source exposure: mixed (community headers, symbol tables, and the pinned image listing).
-// Code origin: original declarations and layout from the pinned image listing and cited sources; one shared view of the stream classes that the skin units use.
+// Source exposure: mixed (community headers, symbol tables, and pinned-image analysis).
+// Code origin: declarations and layout from community headers and pinned-image analysis; one shared view of the stream classes that the skin units use.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiStream, NiBinaryStream, BSStreamHeader, NiObjectGroup: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiStream::iStr, ::oStr, ::header, ::SaveLinkID, ::GetLinkIDFromObject, NiBinaryStream::_absoluteCurrentPos, ::_readFn, ::_writeFn, ::binary_read, BSStreamHeader::version: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
