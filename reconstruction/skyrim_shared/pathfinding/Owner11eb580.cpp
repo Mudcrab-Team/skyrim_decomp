@@ -6,10 +6,11 @@
 #include "Owner11eb580.h"
 
 // guess: same compiled code as matched 0x4e3300 apart from relocated fields; its role here is not established.
+// String literal: EXE_RTTI; the text occurs as a class name in the image's RTTI, and its length and checksum equal the data the target refers to.
 unsigned int Owner11eb580::Function11eb580() const {
     unsigned int result = PathingRequestCRC;
     if (!result) {
-        BSCRC32::GenerateCRC(PathingRequestCRC, "Owner11eb580", 0);
+        BSCRC32::GenerateCRC(PathingRequestCRC, "BSPathingStreamSimpleBufferRead", 0);
         return PathingRequestCRC;
     }
     return result;

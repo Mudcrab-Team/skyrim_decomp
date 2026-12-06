@@ -6,10 +6,11 @@
 #include "Owner1237850.h"
 
 // guess: same compiled code as matched 0x4e3300 apart from relocated fields; its role here is not established.
+// String literal: EXE_RTTI; the text occurs as a class name in the image's RTTI, and its length and checksum equal the data the target refers to.
 unsigned int Owner1237850::Function1237850() const {
     unsigned int result = PathingRequestCRC;
     if (!result) {
-        BSCRC32::GenerateCRC(PathingRequestCRC, "Owner1237850", 0);
+        BSCRC32::GenerateCRC(PathingRequestCRC, "MovementMessagePathFailed", 0);
         return PathingRequestCRC;
     }
     return result;
