@@ -99,8 +99,8 @@ namespace BSScript
     public:
         ~ObjectTypeInfo();
 
-        void          IncRef() { _InterlockedIncrement(&refCount); }
-        std::uint32_t DecRef() { return _InterlockedDecrement(&refCount); }
+        void          IncRef() { _InterlockedIncrement(&refCount); }         // interlocked: other threads share the class
+        std::uint32_t DecRef() { return _InterlockedDecrement(&refCount); }  // interlocked: other threads share the class
 
         volatile long refCount;   // 00
         std::uint32_t pad04;      // 04
