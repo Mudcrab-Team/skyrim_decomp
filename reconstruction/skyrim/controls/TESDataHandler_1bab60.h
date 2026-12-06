@@ -50,7 +50,7 @@ public:
 
 class TESDataHandler {
 public:
-    // noinline: NewCell has its own body at RVA 0x1bab60 and CreateCellAt calls it.
+    // noinline: NewCell is an own function in the image, called from TESDataHandler::CreateCellAt.
     __declspec(noinline) TESObjectCELL* NewCell(const char* a_editorID, std::int32_t a_x, std::int32_t a_y, TESWorldSpace* a_world);
     TESObjectCELL* CreateCellAt(std::int32_t a_x, std::int32_t a_y, TESWorldSpace* a_world, bool a_create);
 };

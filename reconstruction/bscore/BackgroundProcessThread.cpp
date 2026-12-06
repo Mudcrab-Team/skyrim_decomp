@@ -9,7 +9,7 @@
 #include "BackgroundProcessThread.h"
 #include "bscore/AutoMemContext.h"
 
-// The constructor is not compared: it makes this unit emit the vftable and the deleting destructor.
+// BackgroundProcessThread::BackgroundProcessThread: GUESS(low); the class has a constructor, its body is not recovered and is empty here.
 BackgroundProcessThread::BackgroundProcessThread() {}
 
 BackgroundProcessThread::~BackgroundProcessThread()

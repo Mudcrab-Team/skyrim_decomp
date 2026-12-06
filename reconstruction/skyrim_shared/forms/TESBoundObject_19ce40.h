@@ -40,7 +40,7 @@ public:
 };
 static_assert(offsetof(TESObjectREFR, baseObj) == 0x40, "TESObjectREFR::baseObj offset");
 
-// Target of the first cast: the type descriptor the compared function passes names TESModel.
+// The first cast targets TESModel.
 class TESModel
 {
 public:

@@ -337,7 +337,7 @@ void TES::UpdateFadeNodesForAttachedCells()
 }
 
 // Unloads the buffered interior cells that nothing holds and returns how many went.
-// noinline: own body at 0x1ab660; the image calls it from 0x1a18f0
+// noinline: an own function in the image, called from TES::Function1a18f0
 __declspec(noinline) std::uint32_t TES::PurgeInteriorBuffer(bool a_checkAttached)
 {
     std::uint32_t purged = 0;
@@ -432,7 +432,7 @@ void TES::Function1a2360(GridBounds& a_bounds)
     a_bounds.north = (outNorth + 1) << 12;
 }
 
-// Not compared here: the grid callers below expand it.
+// Used by the grid functions below.
 TESObjectCELL* TES::GetLoadedCell(std::int32_t a_x, std::int32_t a_y)
 {
     std::uint32_t grids = g_uGridsToLoad;
