@@ -24,8 +24,6 @@ struct ExtraList_18_17e840_17fa30 {
     MutexRW lock;
     void* GetByType(std::uint32_t type);
     void Remove(void* extra, bool freeIt);
-    void Op169b80();
-    void Op16d7e0();
     void Op16d9b0();
     void Op16db40();
     void Op16dd80();
@@ -34,8 +32,6 @@ struct ExtraList_18_17e840_17fa30 {
     void Op16eca0();
     void Op16ed10();
     void Op16edb0();
-    void Op171110();
-    void Op171380();
 };
 
 struct ExtraListRemove {};

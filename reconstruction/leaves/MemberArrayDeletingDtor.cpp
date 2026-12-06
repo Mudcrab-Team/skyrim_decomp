@@ -4,8 +4,6 @@
 // Callee targets, offsets, sizes and static addresses: OBSERVED
 // Boundary source: CRASHLOGGER_PDB(59818@2026.10.24)
 // Helper types, member names and stand-in layouts: GUESS(low) STANDIN
-// 0x51c2e0 ArrDer_51c2e0::scalar_deleting_dtor
-// CI hash: 0x51c2e0 ??_GArrDer_51c2e0@@UEAAPEAXI@Z
 // 0x51c4b0 ArrDer_51c4b0::scalar_deleting_dtor
 // CI hash: 0x51c4b0 ??_GArrDer_51c4b0@@UEAAPEAXI@Z
 // 0x904a30 ArrDer_904a30::scalar_deleting_dtor
@@ -27,15 +25,6 @@
 // 0x9a3120 ArrDer_9a3120::scalar_deleting_dtor
 // CI hash: 0x9a3120 ??_GArrDer_9a3120@@UEAAPEAXI@Z
 #include "MemberArrayDeletingDtor.h"
-
-// Anchor vftable and emit scalar deleting destructor for 4-element member array.
-ArrDer_51c2e0::ArrDer_51c2e0() {}
-
-// Trigger scalar deleting destructor emission for ArrDer_51c2e0.
-void MemberArrayDeletingDtor::Delete_51c2e0(ArrDer_51c2e0* p)
-{
-    delete p;
-}
 
 // Anchor vftable and emit scalar deleting destructor for 4-element member array.
 ArrDer_51c4b0::ArrDer_51c4b0() {}

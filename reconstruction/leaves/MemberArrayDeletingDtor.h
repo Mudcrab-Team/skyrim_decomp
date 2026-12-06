@@ -32,12 +32,6 @@ struct ArrBase_196f398_8 {
     virtual ~ArrBase_196f398_8() {}
 };
 
-struct ArrDer_51c2e0 : ArrBase_18e3018_18 {
-    Elem_506dd0_8 elems[4];
-    std::uint8_t unk_tail[0x8];
-    ArrDer_51c2e0();
-};
-
 struct ArrDer_51c4b0 : ArrBase_18e3018_18 {
     Elem_512840_8 elems[4];
     ArrDer_51c4b0();
@@ -98,7 +92,6 @@ struct ArrDer_9a3120 : ArrBase_196f398_8 {
 };
 
 struct MemberArrayDeletingDtor {
-    static void Delete_51c2e0(ArrDer_51c2e0* p);
     static void Delete_51c4b0(ArrDer_51c4b0* p);
     static void Delete_904a30(ArrDer_904a30* p);
     static void Delete_904a90(ArrDer_904a90* p);

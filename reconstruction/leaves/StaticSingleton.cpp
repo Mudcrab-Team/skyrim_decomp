@@ -8,8 +8,6 @@
 // CI hash: 0x19d810 ?Op19d810@StaticSingleton@@SAPEAUSingle_19d810@@XZ
 // 0x1ea850 StaticSingleton::Op1ea850
 // CI hash: 0x1ea850 ?Op1ea850@StaticSingleton@@SAPEAUSingle_1ea850@@XZ
-// 0x36dc90 StaticSingleton::Op36dc90
-// CI hash: 0x36dc90 ?Op36dc90@StaticSingleton@@SAPEAUSingle_36dc90@@XZ
 // 0x4d45c0 StaticSingleton::Op4d45c0
 // CI hash: 0x4d45c0 ?Op4d45c0@StaticSingleton@@SAPEAUSingle_4d45c0@@XZ
 // 0xed2f00 StaticSingleton::Oped2f00
@@ -39,13 +37,6 @@ Single_19d810* StaticSingleton::Op19d810()
 Single_1ea850* StaticSingleton::Op1ea850()
 {
     static Single_1ea850 s_inst;
-    return &s_inst;
-}
-
-// Return lazily initialized function-local singleton.
-Single_36dc90* StaticSingleton::Op36dc90()
-{
-    static Single_36dc90 s_inst;
     return &s_inst;
 }
 

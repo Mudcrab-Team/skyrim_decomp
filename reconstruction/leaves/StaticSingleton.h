@@ -18,11 +18,6 @@ struct Single_1ea850 {
     ~Single_1ea850();
 };
 
-struct Single_36dc90 {
-    Single_36dc90();
-    ~Single_36dc90();
-};
-
 struct Single_4d45c0 {
     Single_4d45c0();
     ~Single_4d45c0();
@@ -66,7 +61,6 @@ struct Single_159efb0 {
 struct StaticSingleton {
     static Single_19d810* Op19d810();
     static Single_1ea850* Op1ea850();
-    static Single_36dc90* Op36dc90();
     static Single_4d45c0* Op4d45c0();
     static Single_ed2f00* Oped2f00();
     static Single_15999d0* Op15999d0();

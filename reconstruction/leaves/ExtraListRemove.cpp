@@ -4,10 +4,6 @@
 // Callee targets, offsets, sizes and static addresses: OBSERVED
 // Boundary source: CRASHLOGGER_PDB(59818@2026.10.24)
 // Helper types, member names and stand-in layouts: GUESS(low) STANDIN
-// 0x169b80 ExtraList_18_17e840_17fa30::Op169b80
-// CI hash: 0x169b80 ?Op169b80@ExtraList_18_17e840_17fa30@@QEAAXXZ
-// 0x16d7e0 ExtraList_18_17e840_17fa30::Op16d7e0
-// CI hash: 0x16d7e0 ?Op16d7e0@ExtraList_18_17e840_17fa30@@QEAAXXZ
 // 0x16d9b0 ExtraList_18_17e840_17fa30::Op16d9b0
 // CI hash: 0x16d9b0 ?Op16d9b0@ExtraList_18_17e840_17fa30@@QEAAXXZ
 // 0x16db40 ExtraList_18_17e840_17fa30::Op16db40
@@ -24,31 +20,7 @@
 // CI hash: 0x16ed10 ?Op16ed10@ExtraList_18_17e840_17fa30@@QEAAXXZ
 // 0x16edb0 ExtraList_18_17e840_17fa30::Op16edb0
 // CI hash: 0x16edb0 ?Op16edb0@ExtraList_18_17e840_17fa30@@QEAAXXZ
-// 0x171110 ExtraList_18_17e840_17fa30::Op171110
-// CI hash: 0x171110 ?Op171110@ExtraList_18_17e840_17fa30@@QEAAXXZ
-// 0x171380 ExtraList_18_17e840_17fa30::Op171380
-// CI hash: 0x171380 ?Op171380@ExtraList_18_17e840_17fa30@@QEAAXXZ
 #include "ExtraListRemove.h"
-
-// Remove extra-data entry 0x93 under write lock.
-void ExtraList_18_17e840_17fa30::Op169b80()
-{
-    WriteGuard_17b5b0 guard(&lock);
-    void* e = GetByType(0x93u);
-    if (e) {
-        Remove(e, true);
-    }
-}
-
-// Remove extra-data entry 0x67 under write lock.
-void ExtraList_18_17e840_17fa30::Op16d7e0()
-{
-    WriteGuard_17b5b0 guard(&lock);
-    void* e = GetByType(0x67u);
-    if (e) {
-        Remove(e, true);
-    }
-}
 
 // Remove extra-data entry 0x6b under write lock.
 void ExtraList_18_17e840_17fa30::Op16d9b0()
@@ -125,26 +97,6 @@ void ExtraList_18_17e840_17fa30::Op16edb0()
 {
     WriteGuard_17b5b0 guard(&lock);
     void* e = GetByType(0x71u);
-    if (e) {
-        Remove(e, true);
-    }
-}
-
-// Remove extra-data entry 0x5b under write lock.
-void ExtraList_18_17e840_17fa30::Op171110()
-{
-    WriteGuard_17b5b0 guard(&lock);
-    void* e = GetByType(0x5bu);
-    if (e) {
-        Remove(e, true);
-    }
-}
-
-// Remove extra-data entry 0x5c under write lock.
-void ExtraList_18_17e840_17fa30::Op171380()
-{
-    WriteGuard_17b5b0 guard(&lock);
-    void* e = GetByType(0x5cu);
     if (e) {
         Remove(e, true);
     }
