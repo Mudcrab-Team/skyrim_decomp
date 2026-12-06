@@ -6,6 +6,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // Adapted bodies: none.
 // 0x266b20 BGSStaticCollection::ClearData
+// CI hash: 0x266b20 ?ClearData@BGSStaticCollection@@UEAAXXZ
 #include "BGSStaticCollection.h"
 
 void BGSStaticCollection::ClearData()

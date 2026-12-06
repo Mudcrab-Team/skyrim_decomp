@@ -6,6 +6,7 @@
 // 0x204320 QueuedPromoteReferencesTask::Finish
 // 0x204340 QueuedPromoteReferencesTask::Cancel
 // 0x2041d0 QueuedPromoteReferencesTask::Function2041d0
+// CI hash: 0x2041d0 ?Function2041d0@QueuedPromoteReferencesTask@@QEAAXAEBUEntry@1@@Z
 #include "QueuedPromoteReferencesTask.h"
 void QueuedPromoteReferencesTask::Finish() { BGSDynamicPersistenceManager::instance->RemoveTask(this); }
 void QueuedPromoteReferencesTask::Cancel(int state, void*) { if (state != 5) BGSDynamicPersistenceManager::instance->RemoveTask(this); }

@@ -4,6 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x14b4f0 EffectSetting::Function14b4f0
 // 0x14b510 EffectSetting::HasKeyword
+// CI hash: 0x14b510 ?HasKeyword@EffectSetting@@UEBA_NPEBVBGSKeyword@@@Z
 // 0x14b6a0 EffectSetting::Function14b6a0
 // 0x14b6d0 EffectSetting::Function14b6d0
 // 0x14b740 EffectSetting::Function14b740

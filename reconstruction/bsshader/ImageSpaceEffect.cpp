@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original; the listing and the community declarations only
 // 0x1565300 ImageSpaceEffect::~ImageSpaceEffect
+// CI hash: 0x1565300 ??_EThunkHost@@WJA@EAAPEAXI@Z
 // Adapted bodies: none
 // ImageSpaceEffect::~ImageSpaceEffect: GUESS(low); the this-adjusting deleting-destructor thunk
 // Prefix90, ThunkHost: GUESS(low); stand-ins that place the secondary base at the thunk's offset

@@ -2,6 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // 0x7969f0 MovementControllerNPC::Unk_0D
+// CI hash: 0x7969f0 ?Unk_0D@MovementControllerNPC@@UEAAXXZ
 // Adapted bodies: none
 #include "MovementControllerNPC_7969f0.h"
 

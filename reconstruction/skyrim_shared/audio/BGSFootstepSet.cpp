@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x31d370 BGSFootstepSet::~BGSFootstepSet
 // 0x31cd90 BGSFootstepSet::InitializeData
+// CI hash: 0x31cd90 ?InitializeData@BGSFootstepSet@@UEAAXXZ
 // 0x31d180 BGSFootstepSet::InitItemImpl
 #include "BGSFootstepSet.h"
 // TestBit: GUESS(low); bit-index accessor following the normal card.

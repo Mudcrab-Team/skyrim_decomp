@@ -7,6 +7,7 @@
 // 0x3aaf60 BGSSceneAction::ClearFlags
 // 0x3ab130 BGSSceneAction::Unk_11
 // 0x3aaf20 BGSSceneAction::Unk_02
+// CI hash: 0x3aaf20 ?Unk_02@BGSSceneAction@@UEAAXPEAV1@@Z
 #include <atomic>
 
 #include "BGSSceneAction.h"

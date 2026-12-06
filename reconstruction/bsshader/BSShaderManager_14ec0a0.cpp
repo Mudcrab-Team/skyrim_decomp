@@ -4,6 +4,7 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/bsshadermanager.cpp:270
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x14ec0a0 BSShaderManager::GetTexture
+// CI hash: 0x14ec0a0 ?GetTexture@BSShaderManager@@SAXPEBD_NAEAV?$NiPointer@VNiTexture@@@@1@Z
 #include "BSShaderManager_14ec0a0.h"
 
 #include <cstring>

@@ -6,9 +6,11 @@
 // stream helpers no community name.
 // 0xeeb940 NiObjectNET::ctor
 // 0xeea6c0 NiObjectNET::LoadBinary
+// CI hash: 0xeea6c0 ?LoadBinary@NiObjectNET@@UEAAXAEAVNiStream@@@Z
 // 0xeeb8c0 NiObjectNET::ProcessClone
 // 0xeea7b0 NiObjectNET::RegisterStreamables
 // 0xeea880 NiObjectNET::SaveBinary
+// CI hash: 0xeea880 ?SaveBinary@NiObjectNET@@UEAAXAEAVNiStream@@@Z
 #include "NiObjectNET.h"
 
 // Stream helpers without community names; free functions taking the stream first.

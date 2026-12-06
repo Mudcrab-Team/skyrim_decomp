@@ -6,9 +6,13 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // Adapted bodies: none
 // 0xf98f50 NiParticleSystem::LoadBinary
+// CI hash: 0xf98f50 ?LoadBinary@NiParticleSystem@@UEAAXAEAVNiStream@@@Z
 // 0xf99260 NiParticleSystem::RegisterStreamables
+// CI hash: 0xf99260 ?RegisterStreamables@NiParticleSystem@@UEAA_NAEAVNiStream@@@Z
 // 0xf992c0 NiParticleSystem::SaveBinary
+// CI hash: 0xf992c0 ?SaveBinary@NiParticleSystem@@UEAAXAEAVNiStream@@@Z
 // 0xf99390 NiParticleSystem::IsEqual
+// CI hash: 0xf99390 ?IsEqual@NiParticleSystem@@UEAA_NPEAVNiObject@@@Z
 // 0xf99a30 NiParticleSystem::UpdateDownwardPass
 // 0xf99aa0 NiParticleSystem::UpdateSelectedDownwardPass
 // 0xf99ba0 NiParticleSystem::SetSelectiveUpdateFlags

@@ -4,6 +4,7 @@
 // Adapted bodies: GetObjectType from fo4-private@1b765c70; Function834190 original.
 // 0x850ef0 CombatMagicCasterWard::GetObjectType
 // 0x834190 CombatMagicCasterWard::Function834190
+// CI hash: 0x834190 ?Function834190@CombatMagicCasterWard@@QEBAIXZ
 #include "CombatMagicCasterWard.h"
 
 unsigned int CombatMagicCasterWard::GetObjectType() const

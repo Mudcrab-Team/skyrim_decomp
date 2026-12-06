@@ -2,6 +2,7 @@
 // Code origin: written for this reconstruction from the listing; names from the header.
 // Adapted bodies: none
 // 0x862b50 CombatTargetSelectorFixed::Function862b50
+// CI hash: 0x862b50 ?Function862b50@CombatTargetSelectorFixed@@QEAAPEAIPEAI@Z
 // Sibling source: fo4-private@1b765c70 src/Game/AI/Combat/CombatTargetSelector.cpp:134
 // CombatTargetSelectorFixed, GetClassType: SIBLING(fo4-private@1b765c70, author-permission)
 // 0x8632b0 CombatTargetSelectorFixed::GetClassType

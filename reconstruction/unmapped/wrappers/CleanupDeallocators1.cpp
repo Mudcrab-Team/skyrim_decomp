@@ -4,6 +4,7 @@
 // CleanupDeallocators1, methods and callees: GUESS(low) STANDIN
 // Adapted bodies: none
 // 0x419860 CleanupDeallocators1::Delete419860
+// CI hash: 0x419860 ?Delete419860@CleanupDeallocators1@@SAPEAXPEAXI@Z
 #include "CleanupDeallocators1.h"
 
 void* CleanupDeallocators1::Delete419860(void* object, unsigned int flags)
