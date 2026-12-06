@@ -9,7 +9,7 @@ It links the [contributor guide](docs/contributing-agent.md) and the
 before you operate verifier hosts or publish. Its claims, lane, queue and review-group sections are
 superseded; the rest still applies.
 
-**Intake operator:** read [docs/watcher.md](docs/watcher.md).
+**Intake operator:** read the [watcher runbook](docs/watcher.md) and [service setup](docs/pr-bot-service.md).
 
 Everyone reads `LEGAL.md`, `PROVENANCE.md` and `docs/clean-room.md` before research or publication,
 and follows `docs/anti-eu-bureaucracy.md`. Never apply another checkout's (Mudcrab's) build or cache instructions here.
@@ -51,6 +51,20 @@ Green CI alone is not a match. It does not review the source, prove legality or 
 - Sibling symbol files (2013 map, Fallout 4 PDBs, three Xbox 360 FNV PDBs): label `SYMBOLS(<source-id>)`. Never commit the files or any dump.
 
 Leaked or Bethesda debug symbols and other PDBs or maps stay forbidden.
+
+## Self-review before any review
+
+Every PR touching `reconstruction/` needs a self-review. The author starts a brand-new subagent
+with clean context and none of the drafting conversation using [the brief](docs/self-review.md),
+then posts its result as a separate PR comment with `<!-- self-review v1 head=<sha> -->` and verdict
+`ready`. `python3 tools/contrib.py self-review N` prints the brief and `--post FILE` posts the result.
+
+The PR bot, Reviewer subagents, maintainers, operators, their agents and manual reviewers all
+wait for a `ready` self-review for the current head. An older result counts only if every later
+commit stayed outside `reconstruction/` and `drafts/`. If the result is missing, stale or
+`not-ready`, point the author to the command once and move on. Internal drafting agents follow
+the same rule before requesting review. Tooling- and docs-only PRs are exempt. Self-review is an
+author-run filter. Acceptance still requires a two-host byte match plus one admitted review.
 
 ## Be precise about evidence
 

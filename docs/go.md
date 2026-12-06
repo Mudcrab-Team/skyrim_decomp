@@ -128,6 +128,18 @@ A claim tells others you are working on a function, so nobody drafts the same on
 ./sr --json submit                # several tasks: submit --all-dirty
 ```
 
+Then self-review the pull request. Nothing reviews it until you do
+([rule](../AGENTS.md#self-review-before-any-review)):
+
+1. `python3 tools/contrib.py self-review <PR>` prints a brief for the current head.
+2. Give that brief to a brand-new subagent with clean context and none of your drafting conversation.
+   Save its reply to a file.
+3. If the reply is `ready`, post it with `python3 tools/contrib.py self-review <PR> --post <file>`.
+   If it is `not-ready`, fix the findings, push, and start again with a new subagent.
+
+A new push to `reconstruction/` or `drafts/` needs a new self-review. The bot, maintainers and
+reviewers skip a pull request with a missing, stale or `not-ready` self-review.
+
 A local PASS is not yet a match: the project compares again and reviews. At the start of each later
 session run `./sr --json feedback` and push fixes to the same branch.
 
@@ -156,7 +168,8 @@ strikes stop automatic intake. `compile_error`, `needs_review` and `debt` never 
 
 ### When the bot is slow or down
 
-The bot and its second host run on a maintainer's machine, so they can be down. You can tell when
+First check that your current head has a `ready` self-review; without one the bot skips the PR.
+The bot and its second host run on maintainers' machines, so they can be down. You can tell when
 the sticky comment on your PR has not changed for well over an hour while new heads wait, and other
 PRs show the same. Then:
 
@@ -164,6 +177,9 @@ PRs show the same. Then:
 - Do not compare or accept by hand.
 - Keep drafting the next batch instead of waiting. Release claims you will not use.
 - Mention it once under "Bottlenecks" with your wait time. Do not promise times.
+
+A maintainer's bot assigns itself to the PR it works on. That assignment is the maintainer's review
+claim on the PR. It is separate from your function claims and changes nothing for you.
 
 ## 7. Keep going, or stop
 

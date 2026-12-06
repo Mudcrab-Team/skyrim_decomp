@@ -5,6 +5,8 @@ here runs on the contributor's computer. Do not use the project's internal runne
 verifier hosts. [go.md](go.md) is the page to read first; claims, bot verdicts and what to do when
 the bot is slow are there.
 
+Follow [Self-review before any review](../AGENTS.md#self-review-before-any-review) and use [the fresh-context brief](self-review.md).
+
 ## The flow
 
 1. Draft the reconstruction locally and get a local comparator PASS.
@@ -12,7 +14,7 @@ the bot is slow are there.
    for your function's class or cause before drafting, and **send your lessons** with the functions (below).
 3. Checks run on the PR: a path and leak scan, and a Windows compile whose hashes are compared to
    the published target hashes (host 1). The project's bot compares on a second host, reviews the
-   source once and squash-merges the PR with its own message. Nothing else is needed from you.
+   source after your self-review and squash-merges the PR with its own message.
 
 A function counts as `matched` only after both host comparisons and one review; a local pass is a
 candidate. A function that fails stays a draft and the bot comment names a reason code. The bot keeps

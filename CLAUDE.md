@@ -2,6 +2,8 @@
 
 @AGENTS.md
 
+Follow [Self-review before any review](AGENTS.md#self-review-before-any-review) for every function PR.
+
 For an external contributor, read [docs/go.md](docs/go.md); the
 [contributor guide](docs/contributing-agent.md) and [contributor card](docs/contributor-card.md) are reference. Follow AGENTS.md's common privacy/evidence rules;
 do not import the internal pipeline's runner, queue or role workflow into a contributor clone.
