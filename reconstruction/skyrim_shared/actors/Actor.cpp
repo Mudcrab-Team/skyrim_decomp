@@ -15,7 +15,14 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x2e6710 Actor::GetMountInteraction
 // 0x681d60 Actor::Function681d60
+// 0x6d2f90 Actor::Function6d2f90
 #include "Actor.h"
+
+bool Actor::Function6d2f90()
+{
+    BSTSmartPointer<MountInteraction> interaction;
+    return extraList.HasType(0xA9) && TESObjectREFR::GetMountInteraction(interaction) && interaction.ptr->Unk_04();
+}
 
 bool Actor::GetMountInteraction(MountInteraction*& a_out)
 {

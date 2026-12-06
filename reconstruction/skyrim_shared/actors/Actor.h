@@ -45,9 +45,11 @@
 // AIProcess::GetVoiceRecoveryTime: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) GUESS(medium); NG declares it with an inline body and no address; that the callee at RVA 0x700100 is it is the guess
 // ActorValueStorage::GetModifiers: GUESS; callee at RVA 0x6e3500 that looks up the modifier block of one actor value
 // Licence: three member names come from powerof3/CommonLibSSE (GPL-3.0), so this file is GPL-3.0.
+// BSReadWriteLock BSReadLockGuard BSTSmartPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>
+#include <intrin.h>
 #include <cstdint>
 
 class BGSPerk;
@@ -183,15 +185,66 @@ struct BSSimpleList {
     BSSimpleList* next;  // 0x08
 };
 
-class MountInteraction;
+class BSReadWriteLock {
+public:
+    void LockForRead();
+    void UnlockForRead();
+    std::uint32_t writerThread;
+    std::uint32_t _lock;
+};
+
+class BSReadLockGuard {
+public:
+    explicit BSReadLockGuard(BSReadWriteLock& a_lock) : lock(&a_lock) { lock->LockForRead(); }
+    ~BSReadLockGuard() { if (lock) lock->UnlockForRead(); }
+private:
+    BSReadWriteLock* lock;
+};
+
+class MountInteraction {
+public:
+    virtual ~MountInteraction();  // 00
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual bool Unk_04();
+
+    volatile long refCount;  // 08
+    std::uint32_t unk0C;     // 0C
+};
+
+template <class T>
+class BSTSmartPointer {
+public:
+    BSTSmartPointer() : ptr(nullptr) {}
+    ~BSTSmartPointer()
+    {
+        T* target = ptr;
+        if (target != nullptr) {
+            // Atomic reference count decrement on intrusive smart pointer.
+            if (_InterlockedExchangeAdd(&target->refCount, -1) == 1) {
+                delete target;
+            }
+        }
+    }
+
+    T* ptr;  // 00
+};
 
 // ExtraDataList::GetMountInteraction: CRASHLOGGER_PDB(59818@2026.10.24); 0x18 bytes as in NG, members not modelled
 // MountInteraction: GUESS(low); the out parameter is modelled as a plain pointer
 class ExtraDataList {
 public:
     void GetMountInteraction(MountInteraction*& a_out);
+    bool Function1573e0(unsigned int a_type) const;
+    bool HasType(unsigned int a_type) const
+    {
+        BSReadLockGuard guard(lock);
+        return Function1573e0(a_type);
+    }
 
-    std::uint8_t unk00[0x18];
+    std::uint8_t            unk00[0x18];
+    mutable BSReadWriteLock lock;  // 18
 };
 
 class InventoryEntryData {
@@ -460,13 +513,14 @@ public:
     // extraList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); at 0x70
     std::uint8_t unk68[0x8];
     ExtraDataList extraList;
-    std::uint8_t unk88[0x18];
+    std::uint8_t unk90[0x10];
 
     // GetScale: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
     float GetScale() const;
 
     // Function6bd530: GUESS(low)
     float Function6bd530(float a_distance, float a_scale);
+    bool GetMountInteraction(BSTSmartPointer<MountInteraction>& a_out);
 
 };
 
@@ -582,6 +636,7 @@ public:
     void UseSkill(ActorValue a_av, float a_points, TESForm* a_arg3);  // compared: 0x6990e0
     void AddPerk(BGSPerk* a_perk, std::uint32_t a_rank = 0);  // compared: 0x69f8e0
     bool Function681d60() const;
+    bool Function6d2f90();
 };
 
 static_assert(offsetof(TESObjectREFR, extraList) == 0x70, "TESObjectREFR::extraList offset");

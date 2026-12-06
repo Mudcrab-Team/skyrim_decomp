@@ -60,3 +60,13 @@ void BGSRagdoll::InitItemImpl()
         SetFormFlag(this, true);
     }
 }
+
+// Defined so the compiler emits the vftable and, beside the secondary base's vtable, the
+// destructor adjustor thunk that is compared (cookbook rule 25 / rule 14).
+BGSRagdoll::BGSRagdoll()
+{
+}
+
+BGSRagdoll::~BGSRagdoll()
+{
+}

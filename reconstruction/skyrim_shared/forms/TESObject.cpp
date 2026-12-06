@@ -4,6 +4,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0x275ee0 TESObject::IsOcclusionMarker
 // 0x275b20 TESObject::~TESObject
+// 0x275f10 TESObject::ReplaceModel_1402208A0
+// ScopedMemoryContext275f10: GUESS(low)
 // Adapted bodies: none
 #include "TESObject.h"
 
@@ -37,5 +39,28 @@ bool TESObject::IsOcclusionMarker()
     if (g_occlusionMarkerC != this) {
         return false;
     }
+    return true;
+}
+
+class ScopedMemoryContext275f10 {
+public:
+    ScopedMemoryContext275f10() : previous(g_memoryContext_tls_0x768)
+    {
+        g_memoryContext_tls_0x768 = 0x67;
+    }
+    ~ScopedMemoryContext275f10()
+    {
+        g_memoryContext_tls_0x768 = previous;
+    }
+private:
+    std::uint32_t previous;
+};
+
+bool TESObject::ReplaceModel_1402208A0()
+{
+    ScopedMemoryContext275f10 scope;
+    NiAVObject275f10* obj = LoadGraphics(nullptr);
+    NiUpdateData275f10 data{0.0f, 0};
+    obj->Update(data);
     return true;
 }

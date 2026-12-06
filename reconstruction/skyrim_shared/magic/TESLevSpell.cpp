@@ -10,6 +10,10 @@
 // 0x272ec0 TESLevSpell::GetCanContainFormsOfType
 #include "TESLevSpell.h"
 
+TESLevSpell::~TESLevSpell()
+{
+}
+
 // TESLeveledList is a secondary base at offset 0x30, so the base calls take this + 0x30.
 void TESLevSpell::SaveGame(BGSSaveFormBuffer* a_buf)
 {

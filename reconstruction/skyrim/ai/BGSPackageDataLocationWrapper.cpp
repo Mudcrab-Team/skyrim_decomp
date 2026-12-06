@@ -27,3 +27,47 @@ void BGSPackageDataLocationWrapper::LoadGame(BGSLoadGameBuffer& a_buffer)
 {
     loadedLocation = ReadPackageLocation(a_buffer);
 }
+
+// 0x44e320 BGSPackageDataLocationWrapper::Function44e320
+// Forwards the loaded package location to the helper that consumes it (tail call).
+void PackageLocationTargetCall(PackageLocationTarget* a_target);
+
+void BGSPackageDataLocationWrapper::Function44e320()
+{
+    PackageLocationTargetCall(loadedLocation);
+}
+
+// 0x44e370 BGSPackageDataLocationWrapper::Function44e370
+// Calls a virtual method on the loaded location, then tail-calls the helper with the original
+// argument, a shared global and the returned object's vtable pointer.
+extern std::uint8_t g_18c56d8;
+void Tail127190(void* a_arg2, void* a_global, void* a_vptr);
+
+void BGSPackageDataLocationWrapper::Function44e370(void* a_arg2)
+{
+    void* result = loadedLocation->Slot19(a_arg2);
+    Tail127190(a_arg2, &g_18c56d8, *reinterpret_cast<void**>(result));
+}
+
+// 0x4507bc BGSPackageDataLocationWrapper::dtor
+// Secondary-base destructor adjustor thunk: BGSPackageDataLocationWrapper sits at +8 in the
+// complete object, so adjust `this` and tail-call the complete destructor (cookbook rule 25).
+// CI hash: 0x4507bc ??_EPackageLocationWrapperDerived@@W7EAAPEAXI@Z
+BGSPackageDataLocationWrapper::~BGSPackageDataLocationWrapper()
+{
+}
+
+class PackageLocationWrapperPrimary
+{
+public:
+    virtual ~PackageLocationWrapperPrimary() {}
+};
+
+class PackageLocationWrapperDerived : public PackageLocationWrapperPrimary, public BGSPackageDataLocationWrapper
+{
+public:
+    PackageLocationWrapperDerived() {}
+    ~PackageLocationWrapperDerived() override {}
+};
+
+PackageLocationWrapperDerived g_packageLocationWrapperDerived;
