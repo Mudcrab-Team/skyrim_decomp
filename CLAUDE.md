@@ -2,8 +2,8 @@
 
 @AGENTS.md
 
-For an external contributor, start with [the contributor guide](docs/contributing-agent.md) and
-[contributor card](docs/contributor-card.md). Follow AGENTS.md's common privacy/evidence rules;
+For an external contributor, read [docs/go.md](docs/go.md); the
+[contributor guide](docs/contributing-agent.md) and [contributor card](docs/contributor-card.md) are reference. Follow AGENTS.md's common privacy/evidence rules;
 do not import the internal pipeline's runner, queue or role workflow into a contributor clone.
 
 Internal project workers must additionally read [the internal workflow](docs/internal-agent-workflow.md).
