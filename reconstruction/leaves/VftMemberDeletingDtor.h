@@ -148,13 +148,6 @@ struct DelVft_edabc0 {
     virtual ~DelVft_edabc0() noexcept;
 };
 
-struct DelVft_1599860 {
-    Mem_1599770 m;
-    std::uint8_t unk_9[0x11f];
-    DelVft_1599860();
-    virtual ~DelVft_1599860() noexcept;
-};
-
 struct VftMemberDeletingDtor {
     static void Delete_21f070(DelVft_21f070* p);
     static void Delete_5c2890(DelVft_5c2890* p);
@@ -172,5 +165,4 @@ struct VftMemberDeletingDtor {
     static void Delete_6bc0c0(DelVft_6bc0c0* p);
     static void Delete_73ddb0(DelVft_73ddb0* p);
     static void Delete_edabc0(DelVft_edabc0* p);
-    static void Delete_1599860(DelVft_1599860* p);
 };

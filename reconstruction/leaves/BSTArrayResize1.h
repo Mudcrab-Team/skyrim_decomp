@@ -152,28 +152,6 @@ struct Arr_71e740 : HeapAlloc, BSTArrayBase {
     bool Op71e740(std::uint32_t newCap);
 };
 
-struct Functor_76b010 : IAllocatorFunctor {
-    ScrapAlloc* alloc;
-    Functor_76b010(ScrapAlloc* a) : alloc(a) {}
-    bool Allocate(std::uint32_t a, std::uint32_t b) override;
-    bool Reallocate(std::uint32_t a, std::uint32_t b, std::uint32_t c) override;
-    void Deallocate() override;
-};
-struct Arr_76b010 : ScrapAlloc, BSTArrayBase {
-    bool Op76b010(std::uint32_t newCap);
-};
-
-struct Functor_76b060 : IAllocatorFunctor {
-    HeapAlloc* alloc;
-    Functor_76b060(HeapAlloc* a) : alloc(a) {}
-    bool Allocate(std::uint32_t a, std::uint32_t b) override;
-    bool Reallocate(std::uint32_t a, std::uint32_t b, std::uint32_t c) override;
-    void Deallocate() override;
-};
-struct Arr_76b060 : HeapAlloc, BSTArrayBase {
-    bool Op76b060(std::uint32_t newCap);
-};
-
 struct Functor_79aca0 : IAllocatorFunctor {
     ScrapAlloc* alloc;
     Functor_79aca0(ScrapAlloc* a) : alloc(a) {}

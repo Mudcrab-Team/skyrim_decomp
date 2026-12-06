@@ -26,10 +26,6 @@
 // CI hash: 0x585ca0 ?Op585ca0@Arr_585ca0@@QEAA_NI@Z
 // 0x71e740 Arr_71e740::Op71e740
 // CI hash: 0x71e740 ?Op71e740@Arr_71e740@@QEAA_NI@Z
-// 0x76b010 Arr_76b010::Op76b010
-// CI hash: 0x76b010 ?Op76b010@Arr_76b010@@QEAA_NI@Z
-// 0x76b060 Arr_76b060::Op76b060
-// CI hash: 0x76b060 ?Op76b060@Arr_76b060@@QEAA_NI@Z
 // 0x79aca0 Arr_79aca0::Op79aca0
 // CI hash: 0x79aca0 ?Op79aca0@Arr_79aca0@@QEAA_NI@Z
 // 0x812cf0 Arr_812cf0::Op812cf0
@@ -131,20 +127,6 @@ bool Arr_71e740::Op71e740(std::uint32_t newCap)
 {
     Functor_71e740 fn(this);
     return ChangeCapacity(fn, data, cap, newCap, 0x10u);
-}
-
-// Resize scrap array capacity for 0x8-byte elements.
-bool Arr_76b010::Op76b010(std::uint32_t newCap)
-{
-    Functor_76b010 fn(this);
-    return ChangeCapacity(fn, data, cap, newCap, 0x8u);
-}
-
-// Resize heap array capacity for 0x4-byte elements.
-bool Arr_76b060::Op76b060(std::uint32_t newCap)
-{
-    Functor_76b060 fn(this);
-    return ChangeCapacity(fn, data, cap, newCap, 0x4u);
 }
 
 // Resize scrap array capacity for 0x8-byte elements.

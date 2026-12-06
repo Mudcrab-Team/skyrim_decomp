@@ -79,18 +79,6 @@ struct Base_1496cd0_8 {
     virtual ~Base_1496cd0_8() noexcept;
 };
 
-struct DelBase_4f38c0 : Base_4e3290_100 {
-    Mem_4f3660 m;
-    std::uint8_t unk_101[0x1f];
-    DelBase_4f38c0();
-};
-
-struct DelBase_4f67f0 : Base_4e3290_138 {
-    Mem_4f6700 m;
-    std::uint8_t unk_139[0x17];
-    DelBase_4f67f0();
-};
-
 struct DelBase_5519f0 : Base_bdc810_20 {
     Mem_eb1100 m;
     std::uint8_t unk_21[0x7];
@@ -218,8 +206,6 @@ struct DelBase_9f0e90 : Base_1496cd0_8 {
 };
 
 struct BaseMemberDeletingDtor {
-    static void Delete_4f38c0(DelBase_4f38c0* p);
-    static void Delete_4f67f0(DelBase_4f67f0* p);
     static void Delete_5519f0(DelBase_5519f0* p);
     static void Delete_83ba30(DelBase_83ba30* p);
     static void Delete_855860(DelBase_855860* p);

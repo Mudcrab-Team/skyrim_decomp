@@ -36,8 +36,6 @@
 // CI hash: 0x73ddb0 ??_GDelVft_73ddb0@@UEAAPEAXI@Z
 // 0xedabc0 DelVft_edabc0::scalar_deleting_dtor
 // CI hash: 0xedabc0 ??_GDelVft_edabc0@@UEAAPEAXI@Z
-// 0x1599860 DelVft_1599860::scalar_deleting_dtor
-// CI hash: 0x1599860 ??_GDelVft_1599860@@UEAAPEAXI@Z
 #include "VftMemberDeletingDtor.h"
 
 // Anchor vftable and emit non-EH scalar deleting destructor.
@@ -196,16 +194,6 @@ DelVft_edabc0::~DelVft_edabc0() noexcept {}
 
 // Trigger scalar deleting destructor emission for DelVft_edabc0.
 void VftMemberDeletingDtor::Delete_edabc0(DelVft_edabc0* p)
-{
-    delete p;
-}
-
-// Anchor vftable and emit non-EH scalar deleting destructor.
-DelVft_1599860::DelVft_1599860() {}
-DelVft_1599860::~DelVft_1599860() noexcept {}
-
-// Trigger scalar deleting destructor emission for DelVft_1599860.
-void VftMemberDeletingDtor::Delete_1599860(DelVft_1599860* p)
 {
     delete p;
 }

@@ -4,10 +4,6 @@
 // Callee targets, offsets, sizes and static addresses: OBSERVED
 // Boundary source: CRASHLOGGER_PDB(59818@2026.10.24)
 // Helper types, member names and stand-in layouts: GUESS(low) STANDIN
-// 0x4f38c0 DelBase_4f38c0::scalar_deleting_dtor
-// CI hash: 0x4f38c0 ??_GDelBase_4f38c0@@UEAAPEAXI@Z
-// 0x4f67f0 DelBase_4f67f0::scalar_deleting_dtor
-// CI hash: 0x4f67f0 ??_GDelBase_4f67f0@@UEAAPEAXI@Z
 // 0x5519f0 DelBase_5519f0::scalar_deleting_dtor
 // CI hash: 0x5519f0 ??_GDelBase_5519f0@@UEAAPEAXI@Z
 // 0x83ba30 DelBase_83ba30::scalar_deleting_dtor
@@ -51,24 +47,6 @@
 // 0x9f0e90 DelBase_9f0e90::scalar_deleting_dtor
 // CI hash: 0x9f0e90 ??_GDelBase_9f0e90@@UEAAPEAXI@Z
 #include "BaseMemberDeletingDtor.h"
-
-// Anchor derived vftable and emit non-EH scalar deleting destructor.
-DelBase_4f38c0::DelBase_4f38c0() {}
-
-// Trigger scalar deleting destructor emission for DelBase_4f38c0.
-void BaseMemberDeletingDtor::Delete_4f38c0(DelBase_4f38c0* p)
-{
-    delete p;
-}
-
-// Anchor derived vftable and emit non-EH scalar deleting destructor.
-DelBase_4f67f0::DelBase_4f67f0() {}
-
-// Trigger scalar deleting destructor emission for DelBase_4f67f0.
-void BaseMemberDeletingDtor::Delete_4f67f0(DelBase_4f67f0* p)
-{
-    delete p;
-}
 
 // Anchor derived vftable and emit non-EH scalar deleting destructor.
 DelBase_5519f0::DelBase_5519f0() {}
