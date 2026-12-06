@@ -1,0 +1,431 @@
+// Build sse-steam-1-7-104. Source exposure: mixed (community headers, symbol tables, sibling names, and the pinned image listing).
+// Code origin: original declarations; community and sibling names as labelled below.
+// Declarations derived from powerof3/CommonLibSSE are GPL-3.0 (full text: licenses/CommonLibSSE-GPL-3.0.txt).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Labels: v2
+// ExteriorCellLoader::lock, ExteriorCellLoader::queuedCellMap, ExteriorCellLoader::QueueCellLoad: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
+// ExteriorCellLoader, ExteriorCellLoader::ExteriorCellLoader, ExteriorCellLoader::~ExteriorCellLoader, ExteriorCellLoader::Initialize, ExteriorCellLoader::Release, ExteriorCellLoader::ClearData, ExteriorCellLoader::CellIsQueued, ExteriorCellLoader::PostProcessCompletedTasks, ExteriorCellLoader::TryCancelTasks, ExteriorCellLoader::WaitForTasks, ExteriorCellLoader::RemoveCell, ExteriorCellLoader::QueuedCellCount, ExteriorCellLoader::LoadCellData, ExteriorCellLoader::AttachLoadedCell, EXTERIOR_CELL_DATA: SYMBOLS(tesv-2013-map)
+// ExteriorCellLoader::GetQueuedCell, ExteriorCellLoader::QQueuedCells, CELL_LOAD_DATA: SYMBOLS(fo4-pdb)
+// ExteriorCellLoader::FinishLoadingAllQueuedCells: CRASHLOGGER_PDB(59818@2026.10.24)
+// SetAtImpl, NoOpPreviousValueFunctor, GenerateCRC, CRC, QTerminatorAddr, KillTable, RemoveAtImpl, RemoveImpl, BSTScatterTableKernel, BSTScatterTableTraits, BSTScatterTableEntry, BSTScatterTableDefaultKVStorage, GetNewEntry, EntryType, Key, Value, uiSize, uiFree, uiLastFree, pNext: SYMBOLS(tesv-2013-map) STANDIN
+// IOManager, CompletedTaskQueue, SynchronizedQueue, QueueTlsEntry, QueueTlsTable, QueueLock, QueueLockGuard, AddCompletedTask, EnqueueSlot, HashKey, Grow, Remove, QueueTask, Flush, Enqueue, buckets, completedQueue, tlsTable, queueLock, capacity, tlsIndex, entries, nextSlot, threadId, queue, owningThread, lockCount, pSentinel, pTable, unk00, unk08, unk18, unk28, state, g_ioManager, g_exteriorCellLoader, g_scatterTableSentinel, g_worldCellMapLock: GUESS(low) STANDIN
+// GetCurrentThreadId, Sleep, TlsGetValue, TlsSetValue: OBSERVED
+// Function2a2d60, SkipFreeRange, FindEntry, ContainsEntry: GUESS(low) STANDIN
+#pragma once
+
+#include "../../bscore/BSTScatterTableKernel_12b7770.h"
+#include "CellLoaderTask_2a12e0.h"
+#include <cstddef>
+#include <cstdint>
+#include <cstring>
+#include <intrin.h>
+#include <new>
+
+extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
+extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long a_ms);
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long a_tlsIndex);
+extern "C" __declspec(dllimport) int __stdcall TlsSetValue(unsigned long a_tlsIndex, void* a_value);
+
+struct QueueTlsEntry
+{
+    std::uint32_t threadId;  // 00
+    void* queue;             // 08
+};
+
+struct QueueTlsTable
+{
+    std::uint32_t capacity;  // 00
+    std::uint32_t tlsIndex;  // 04
+    QueueTlsEntry* entries;  // 08
+    long nextSlot;           // 10
+};
+
+struct QueueLock
+{
+    bool TryLock()
+    {
+        // atomic spinlock acquire attempt
+        return _InterlockedCompareExchange(&lockCount, 1, 0) == 0;
+    }
+
+    void Lock()
+    {
+        std::uint32_t tid = GetCurrentThreadId();
+        // fence orders owner read after prior memory accesses
+        _mm_lfence();
+        if (owningThread == tid) {
+            // atomic nested spinlock acquisition
+            _InterlockedIncrement(&lockCount);
+        } else {
+            if (!TryLock()) {
+                std::uint32_t spins = 0;
+                // hardware pause hint while spinning on lock
+                _mm_pause();
+                while (!TryLock()) {
+                    ++spins;
+                    Sleep(spins <= 10000 ? 0 : 1);
+                    if (TryLock()) {
+                        break;
+                    }
+                }
+            }
+            // fence before publishing new lock owner
+            _mm_lfence();
+            owningThread = tid;
+            // fence ensures owner store is visible
+            _mm_sfence();
+        }
+    }
+
+    void Unlock()
+    {
+        // fence orders owner read after locked section
+        _mm_lfence();
+        std::uint32_t tid = GetCurrentThreadId();
+        if (owningThread == tid) {
+            if (lockCount == 1) {
+                owningThread = 0;
+                // fence publishes cleared owner before lock release
+                _mm_mfence();
+                // atomic lock release
+                _InterlockedCompareExchange(&lockCount, 0, 1);
+            } else {
+                // atomic nested spinlock release
+                _InterlockedDecrement(&lockCount);
+            }
+        }
+    }
+
+    std::uint32_t owningThread;  // 00
+    // volatile: shared lock word, changed with the interlocked intrinsics
+    volatile long lockCount;     // 04
+};
+
+class QueueLockGuard
+{
+public:
+    explicit QueueLockGuard(QueueLock& a_lock) : _lock(a_lock) { _lock.Lock(); }
+    ~QueueLockGuard() { _lock.Unlock(); }
+
+private:
+    QueueLock& _lock;
+};
+
+void EnqueueSlot(void* a_queue, const NiPointer<BSTask>& a_task);
+
+class SynchronizedQueue
+{
+public:
+    virtual ~SynchronizedQueue();
+    virtual void* Grow(std::uint32_t a_slot);
+
+    void Enqueue(const NiPointer<BSTask>& a_task);
+
+    std::uint8_t unk08[0x20];  // 08
+    QueueTlsTable* tlsTable;   // 28
+    std::uint32_t unk30;       // 30
+    QueueLock queueLock;       // 34
+};
+static_assert(offsetof(SynchronizedQueue, tlsTable) == 0x28, "SynchronizedQueue::tlsTable offset");
+static_assert(offsetof(SynchronizedQueue, queueLock) == 0x34, "SynchronizedQueue::queueLock offset");
+
+class CompletedTaskQueue
+{
+public:
+    virtual ~CompletedTaskQueue();
+    virtual void Unk_01();
+
+    SynchronizedQueue** buckets;  // 08
+};
+
+class IOManager
+{
+public:
+    virtual ~IOManager();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual void Unk_0E();
+    virtual void Unk_0F();
+    virtual void Unk_10();
+    virtual void QueueTask(IOTask* a_task);  // slot 17 (+0x88)
+
+    void Functionfc2e10(BSTask* a_task, void* a_arg);
+    bool Functionfc2f60(BSTask* a_task, bool a_flag);
+    void Functionfc30e0(BSTask* a_task);
+    void Flush(bool a_flag);
+
+    void AddCompletedTask(const NiPointer<BSTask>& a_task)
+    {
+        CompletedTaskQueue* queue = completedQueue;
+        std::uint8_t bucket = static_cast<std::uint8_t>(static_cast<std::int64_t>(a_task->key32) >> 16);
+        queue->buckets[bucket]->Enqueue(a_task);
+        queue->Unk_01();
+    }
+
+    std::uint8_t unk08[0xD8];            // 08
+    CompletedTaskQueue* completedQueue;  // E0
+};
+static_assert(offsetof(IOManager, completedQueue) == 0xE0, "IOManager::completedQueue offset");
+
+extern IOManager* g_ioManager;
+extern ExteriorCellLoader* g_exteriorCellLoader;
+extern BSReadWriteLock g_worldCellMapLock;
+extern __declspec(thread) bool g_tls_0x5d8;
+
+struct ExteriorCellEntry
+{
+    ExteriorCellEntry(const std::uint32_t& a_key, const NiPointer<CellLoaderTask>& a_value, ExteriorCellEntry* a_next)
+        : Key(a_key), Value(a_value), pNext(a_next)
+    {
+    }
+
+    std::uint32_t Key;                // 00
+    NiPointer<CellLoaderTask> Value;  // 08
+    ExteriorCellEntry* pNext;         // 10
+};
+static_assert(sizeof(ExteriorCellEntry) == 0x18, "ExteriorCellEntry size");
+
+extern ExteriorCellEntry g_scatterTableSentinel;
+
+struct ExteriorCellNoOpFunctor
+{
+};
+
+struct ExteriorCellScatterTraits
+{
+    typedef ExteriorCellEntry EntryType;
+};
+
+void GenerateCRC_2a1950(std::uint32_t& a_crc, std::uint32_t a_key);
+
+inline std::uint32_t CRC_2a1950(const std::uint32_t& a_key)
+{
+    std::uint32_t crc;
+    GenerateCRC_2a1950(crc, a_key);
+    return crc;
+}
+
+class ExteriorCellScatterTable : public BSTScatterTableKernel<ExteriorCellScatterTraits>
+{
+public:
+    struct Iterator
+    {
+        ExteriorCellEntry* cur;
+        ExteriorCellEntry* end;
+
+        bool operator!=(const Iterator& a_rhs) const noexcept { return cur != a_rhs.cur; }
+        bool operator==(const Iterator& a_rhs) const noexcept { return cur == a_rhs.cur; }
+
+        void SkipFree()
+        {
+            bool found = false;
+            do {
+                if (cur >= end) {
+                    break;
+                }
+                if (cur->pNext) {
+                    found = true;
+                } else {
+                    ++cur;
+                }
+            } while (!found);
+        }
+
+        Iterator& operator++()
+        {
+            do {
+                ++cur;
+            } while (cur < end && !cur->pNext);
+            return *this;
+        }
+    };
+
+    static ExteriorCellEntry* QTerminatorAddr() noexcept
+    {
+        return &g_scatterTableSentinel;
+    }
+
+    ExteriorCellScatterTable(std::uint32_t a_count)
+    {
+        std::uint32_t size = 1;
+        std::uint32_t shift = 0x1F;
+        do {
+            if (shift-- == 0) {
+                break;
+            }
+            size *= 2;
+        } while (size < a_count);
+        uiSize = size;
+        uiFree = size;
+        uiLastFree = size;
+        pSentinel = QTerminatorAddr();
+        pTable = static_cast<ExteriorCellEntry*>(
+            MemoryManager::Instance().Allocate(sizeof(ExteriorCellEntry) * size, 0, false));
+        if (pTable && uiSize != 0) {
+            ExteriorCellEntry* entry = pTable;
+            std::uint32_t rem = uiSize;
+            do {
+                entry->pNext = nullptr;
+                ++entry;
+                --rem;
+            } while (rem != 0);
+        }
+    }
+
+    ~ExteriorCellScatterTable();  // 0x2a2c10
+
+    static void Function2a2d60(ExteriorCellEntry* a_entry, NiPointer<CellLoaderTask>* a_value);
+
+    // matches lookup helper inlining across callers
+    // SHAPING: __forceinline reproduces the inlining of this lookup in the compared callers
+    __forceinline bool FindEntry(std::uint32_t a_key, const ExteriorCellEntry*& a_out) const
+    {
+        const std::uint32_t crc = CRC_2a1950(a_key);
+        const ExteriorCellEntry* table = pTable;
+        if (table) {
+            const ExteriorCellEntry* entry = &table[crc & (uiSize - 1)];
+            if (entry->pNext) {
+                do {
+                    if (entry->Key == a_key) {
+                        a_out = entry;
+                        return true;
+                    }
+                    entry = entry->pNext;
+                } while (entry != pSentinel);
+            }
+        }
+        return false;
+    }
+
+    // Membership test: the same walk as FindEntry with one exit; CellIsQueued compares with this shape.
+    // SHAPING: __forceinline and the single exit reproduce the compared body of 0x2a1950
+    __forceinline bool ContainsEntry(std::uint32_t a_key) const
+    {
+        const std::uint32_t crc = CRC_2a1950(a_key);
+        const ExteriorCellEntry* table = pTable;
+        bool found = false;
+        if (table) {
+            const ExteriorCellEntry* entry = &table[crc & (uiSize - 1)];
+            if (entry->pNext) {
+                do {
+                    if (entry->Key == a_key) {
+                        found = true;
+                        break;
+                    }
+                    entry = entry->pNext;
+                } while (entry != pSentinel);
+            }
+        }
+        return found;
+    }
+
+    Iterator begin() const
+    {
+        Iterator it;
+        it.cur = pTable;
+        it.end = pTable ? pTable + uiSize : nullptr;
+        it.SkipFree();
+        return it;
+    }
+
+    Iterator end() const
+    {
+        Iterator it;
+        it.cur = pTable ? pTable + uiSize : nullptr;
+        it.end = it.cur;
+        return it;
+    }
+
+    template <class F>
+    bool SetAtImpl(const std::uint32_t& a_key, const NiPointer<CellLoaderTask>& a_val, F& a_prev);  // 0x2a2a20
+
+    static void SkipFreeRange(ExteriorCellEntry*& a_cur, ExteriorCellEntry* a_end)
+    {
+        bool found = false;
+        do {
+            if (a_cur >= a_end) {
+                break;
+            }
+            if (a_cur->pNext) {
+                found = true;
+            } else {
+                ++a_cur;
+            }
+        } while (!found);
+    }
+
+    void Grow();  // 0x2a2ec0
+    Iterator RemoveAtImpl(const Iterator& a_it);  // 0x2a3290
+
+    ExteriorCellEntry* pSentinel;  // 10 (table + 0x20)
+    std::uint64_t unk18;           // 18 (table + 0x28)
+    ExteriorCellEntry* pTable;     // 20 (table + 0x30)
+};
+static_assert(sizeof(ExteriorCellScatterTable) == 0x28, "ExteriorCellScatterTable size");
+
+class ExteriorCellQueuedMap
+{
+public:
+    ExteriorCellQueuedMap(std::uint32_t a_count = 0x20) : table(a_count) {}
+
+    bool Remove(const std::uint32_t& a_key);  // 0x2a3140
+
+    std::uint64_t unk00;             // 00
+    ExteriorCellScatterTable table;  // 08
+};
+static_assert(sizeof(ExteriorCellQueuedMap) == 0x30, "ExteriorCellQueuedMap size");
+
+struct EXTERIOR_CELL_DATA
+{
+    TESWorldSpace* world;  // 00
+    TESObjectCELL* cell;   // 08
+    std::int32_t x;        // 10
+    std::int32_t y;        // 14
+    std::uint32_t state;   // 18
+    bool hasCell;          // 1C
+};
+static_assert(sizeof(EXTERIOR_CELL_DATA) == 0x20, "EXTERIOR_CELL_DATA size");
+
+class ExteriorCellLoader
+{
+public:
+    ExteriorCellLoader();   // 0x2a16c0
+    ~ExteriorCellLoader();  // 0x2a1790
+
+    static void Initialize();  // 0x2a17c0
+    static void Release();     // 0x2a18f0
+
+    bool CellIsQueued(std::int16_t a_x, std::int16_t a_y) const;                             // 0x2a1950
+    bool CellIsQueued(TESObjectCELL* a_cell) const;                                          // 0x2a19f0 (matched)
+    void GetQueuedCell(std::int16_t a_x, std::int16_t a_y, NiPointer<CellLoaderTask>& a_out) const;  // 0x2a1aa0
+    void QueueCellLoad(TESObjectCELL* a_cell, bool a_full3D);                                // 0x2a1b90
+    void QueueCellLoad(TESWorldSpace* a_world, std::int16_t a_x, std::int16_t a_y, bool a_full3D);   // 0x2a1d90
+    std::uint32_t TryCancelTasks();                                                          // 0x2a2030
+    void WaitForTasks();                                                                     // 0x2a2210
+    void PostProcessCompletedTasks();                                                        // 0x2a2400
+    void RemoveCell(std::int16_t a_x, std::int16_t a_y);                                     // 0x2a25e0
+    void RemoveCell(std::uint32_t a_formID);                                                 // 0x2a2680
+    std::uint32_t QueuedCellCount() const;                                                   // 0x2a26f0
+    void FinishLoadingAllQueuedCells();                                                      // 0x2a2700
+    void LoadCellData(EXTERIOR_CELL_DATA& a_data);                                           // 0x2a2740
+    void AttachLoadedCell(TESObjectCELL* a_cell);                                            // 0x2a2890
+    const ExteriorCellQueuedMap& QQueuedCells(BSReadLockGuard& a_lock) const;                // 0x2a28d0
+    void ClearData();                                                                        // 0x2a2940
+
+    mutable BSReadWriteLock lock;         // 00
+    ExteriorCellQueuedMap queuedCellMap;  // 08
+};
+static_assert(offsetof(ExteriorCellLoader, lock) == 0x00, "ExteriorCellLoader::lock offset");
+static_assert(offsetof(ExteriorCellLoader, queuedCellMap) == 0x08, "ExteriorCellLoader::queuedCellMap offset");
+static_assert(sizeof(ExteriorCellLoader) == 0x38, "ExteriorCellLoader size");

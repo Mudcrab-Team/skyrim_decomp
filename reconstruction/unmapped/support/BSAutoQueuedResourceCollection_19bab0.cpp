@@ -1,0 +1,21 @@
+// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing.
+// SPDX-License-Identifier: CC0-1.0
+// Labels: v2
+// 0x19bab0 BSAutoQueuedResourceCollection::dtor_deleting
+// CI hash: 0x19bab0 ??_GBSAutoQueuedResourceCollection@@UEAAPEAXI@Z
+// Adapted bodies: none
+#include "BSAutoQueuedResourceCollection_19bab0.h"
+
+// Not compared: emits the vftable and the deleting destructor.
+BSAutoQueuedResourceCollection::BSAutoQueuedResourceCollection() {}
+
+BSAutoQueuedResourceCollection::~BSAutoQueuedResourceCollection()
+{
+    if (handles) {
+        handles->Functionfc7a60();
+    }
+    if (handles) {
+        handles->DecRefCount();
+    }
+}
