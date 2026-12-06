@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none
 // 0x1608f60 Owner1608f60::Function1608f60
+// CI hash: 0x1608f60 ?Function1608f60@Owner1608f60@@QEAAXXZ
 #include "Owner1608f60.h"
 
 // guess: same compiled code as matched 0x160ab00 apart from relocated fields; its role here is not established.

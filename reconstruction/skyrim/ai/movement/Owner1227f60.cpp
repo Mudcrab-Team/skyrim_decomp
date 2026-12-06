@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
 // 0x1227f60 Owner1227f60::Function1227f60
+// CI hash: 0x1227f60 ?Function1227f60@Owner1227f60@@QEAAXXZ
 #include "Owner1227f60.h"
 
 // guess: same compiled code as matched 0x11ccff0 apart from relocated fields; its role here is not established.

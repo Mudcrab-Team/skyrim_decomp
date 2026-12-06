@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none
 // 0x11e9bb0 Owner11e9bb0::Function11e9bb0
+// CI hash: 0x11e9bb0 ?Function11e9bb0@Owner11e9bb0@@SAXPEAUNavMeshSlotArray4c0800@@II@Z
 #include "Owner11e9bb0.h"
 
 // guess: same compiled code as matched 0x4c0800 apart from relocated fields; its role here is not established.
