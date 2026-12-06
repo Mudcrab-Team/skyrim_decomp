@@ -14,6 +14,12 @@
 // TES::PurgeBufferedCells: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TES::PurgeInteriorBuffer, TES::UpdateFadeNodesForAttachedCells: CRASHLOGGER_PDB(59818@2026.10.24)
 // TES::Function1a18f0, TES::Function1ab460, TES::Function1ab800, TES::Function1a5d30, g_tes, unknown80, unknownD0, unknown135: GUESS(low)
+// TES::currentGridX, TES::currentGridY, TES::currentQueuedX, TES::currentQueuedY, TES::GetLoadedCell: CRASHLOGGER_PDB(59818@2026.10.24)
+// TES::AddGrassForGrid, TES::RemoveGrassForGrid, TES::UpdateLandLODBlendFlags: CRASHLOGGER_PDB(59818@2026.10.24)
+// TES::InitDistantTextureBlending, TES::ActivateAllSubmergedReferencesIslands: CRASHLOGGER_PDB(59818@2026.10.24)
+// TES::exteriorBuffer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TES::LockHavokUpdateMT, TES::SortExteriorBuffer, TES::MoveToEndOfExteriorBuffer: GUESS(low); 2013 map names, identification at these addresses is inferred
+// TES::Function1a1f10, TES::Function1a2360, TES::Function1a5fd0, TES::Function1a6070, TES::Function1a7fb0, TES::Function1a8150, GridBounds, unk12C, unknownB0, unknownD8: GUESS(low)
 #pragma once
 
 #include "../skyrim_shared/world/ExteriorCellLoader.h"
@@ -27,6 +33,13 @@ extern ExteriorCellLoader* loader;
 class GridCellArray;
 class TESObjectCELL;
 class TESObjectREFR;
+// Four world-unit bounds, in the order the fields are written.
+struct GridBounds {
+    std::int32_t west;   // 00
+    std::int32_t north;  // 04
+    std::int32_t east;   // 08
+    std::int32_t south;  // 0C
+};
 // Function1a2200, Function1a2200Arg, kind, a_flag: GUESS(low); the receiver, the argument type and the byte at 0x44 are unidentified
 struct Function1a2200Arg { unsigned char unk00[0x44]; unsigned char kind; };
 class TES {
@@ -45,13 +58,35 @@ public:
     std::uint32_t PurgeInteriorBuffer(bool a_checkAttached);
     void PurgeBufferedCells();
     void UpdateFadeNodesForAttachedCells();
+    void LockHavokUpdateMT(bool a_lock);
+    void Function1a1f10(TESWorldSpace* a_worldSpace);
+    void Function1a2360(GridBounds& a_bounds);
+    TESObjectCELL* GetLoadedCell(std::int32_t a_x, std::int32_t a_y);
+    void AddGrassForGrid();
+    void RemoveGrassForGrid();
+    void Function1a5fd0(TESObjectREFR* a_ref);
+    void Function1a6070();
+    void SortExteriorBuffer();
+    void MoveToEndOfExteriorBuffer(TESObjectCELL* a_cell);
+    void Function1a7fb0();
+    void Function1a8150();
+    void InitDistantTextureBlending();
+    void ActivateAllSubmergedReferencesIslands();
+    void UpdateLandLODBlendFlags();
 
     unsigned char unknown00[0x78];
     GridCellArray* gridCells;         // 078
-    unsigned char unknown80[0x40];
+    unsigned char unknown80[0x30];
+    std::int32_t currentGridX;        // 0B0
+    std::int32_t currentGridY;        // 0B4
+    std::int32_t currentQueuedX;      // 0B8
+    std::int32_t currentQueuedY;      // 0BC
     TESObjectCELL* interiorCell;      // 0C0
     TESObjectCELL** interiorBuffer;   // 0C8
-    unsigned char unknownD0[0x64];
+    TESObjectCELL** exteriorBuffer;   // 0D0
+    unsigned char unknownD8[0x54];
+    std::uint32_t unk12C;             // 12C
+    unsigned char unknown130[4];
     unsigned char unk134;             // 134
     unsigned char unknown135[0x13];
     TESWorldSpace* worldSpace;        // 148
@@ -59,6 +94,9 @@ public:
 static_assert(offsetof(TES, gridCells) == 0x78, "TES grid cells offset");
 static_assert(offsetof(TES, interiorCell) == 0xC0, "TES interior cell offset");
 static_assert(offsetof(TES, interiorBuffer) == 0xC8, "TES interior buffer offset");
+static_assert(offsetof(TES, currentGridX) == 0xB0, "TES grid x offset");
+static_assert(offsetof(TES, exteriorBuffer) == 0xD0, "TES exterior buffer offset");
+static_assert(offsetof(TES, unk12C) == 0x12C, "TES unk12C offset");
 static_assert(offsetof(TES, unk134) == 0x134, "TES unk134 offset");
 extern TES* g_tes;
 static_assert(offsetof(TES, worldSpace) == 0x148, "TES worldspace offset");
