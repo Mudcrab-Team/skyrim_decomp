@@ -150,9 +150,9 @@ reads it in your terms. The full table is in the [card](contributor-card.md#verd
 
 Stale, record, regression, companion, conflict and duplicate-RVA notes above the table are
 mechanical. A `record` or `stale` note is usually the project's tooling, not your code. A
-`conflict` or `duplicate-RVA` note means merge main and drop the duplicate. Strikes come only from
-a completed CI hash comparison that contradicts a function your PR claims; `compile_error`,
-`needs_review` and `debt` never count.
+`conflict` or `duplicate-RVA` note means merge main and drop the duplicate. The card's
+[Verdicts](contributor-card.md#verdicts) table says which verdicts can count as a strike; three active
+strikes stop automatic intake. `compile_error`, `needs_review` and `debt` never count.
 
 ### When the bot is slow or down
 
