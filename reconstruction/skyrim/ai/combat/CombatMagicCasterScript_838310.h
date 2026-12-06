@@ -2,10 +2,14 @@
 // Code origin: original, from the pinned image listing.
 // CombatMagicCasterScript, Function838310: GUESS(low)
 // CombatMagicCasterState, state, unk38: GUESS(low)
+// g_unk20A2A88: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+
+// Threshold the target reads from writable data.
+extern float g_unk20A2A88;
 
 struct CombatMagicCasterState
 {

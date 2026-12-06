@@ -1,10 +1,14 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original, from the pinned image listing.
 // CombatMagicCasterParalyze, Function837fb0, CombatMagicCasterParalyzeTarget, target10, value38: GUESS(low)
+// g_unk20A2FC8: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+
+// Threshold the target reads from writable data.
+extern float g_unk20A2FC8;
 
 struct CombatMagicCasterParalyzeTarget
 {
