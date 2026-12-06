@@ -1,6 +1,7 @@
-// Source exposure: mixed (pinned image listing; CrashLogger PDB names; sibling source).
-// Code origin: written from the pinned image listing; see Adapted bodies.
-// Adapted bodies: Obj330690::GetStartingAngle, treated as adapted: shaped like Script_GetStartingAngleConditionFunction in the sibling source cited below (CC0-1.0).
+// Source exposure: mixed (pinned image listing; CrashLogger PDB names; sibling source; the function's own float constant).
+// Code origin: adapted from the sibling source cited below, written against the pinned image listing; see Adapted bodies.
+// Adapted bodies: Obj330690::GetStartingAngle, adapted from the sibling function named below
+// Script_GetStartingAngleConditionFunction: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesconditionfunctions.cpp:15046
 // SPDX-License-Identifier: CC0-1.0
 // Obj330690, Vec3_330690, Ref330690: GUESS(low); PDB lists GameFunc__native::GetStartingAngle_1402D4950

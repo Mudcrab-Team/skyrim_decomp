@@ -1,8 +1,9 @@
-// Source exposure: mixed (binary-analysis of the pinned image, community-headers).
+// Source exposure: mixed (binary-analysis of the pinned image, community-headers, the function's own float constant).
 // Code origin: original reconstruction from the pinned image listing; community names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
-// g_sunriseEnd, g_sunsetBegin, kSunTimeScale: GUESS(low); the scale value was checked against the image's constant data (local content check, #1663)
+// g_sunriseEnd, g_sunsetBegin: GUESS(low)
+// kSunTimeScale: GUESS(low) OBSERVED; scale factor, role not established
 // Globals g_sunriseEnd, g_sunsetBegin keep external linkage, as the target's compiler re-reads the flag word after the store.
 // 0x419d00 Sky::CalcSunriseEnd
 // 0x419d50 Sky::CalcSunsetBegin
