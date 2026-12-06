@@ -5,5 +5,5 @@
 #include "Owner850d70.h"
 
 // guess: same compiled code as matched 0x861f40 apart from relocated fields; its role here is not established.
-// String literal: EXE_RTTI; the text occurs as a class name in the image's RTTI, and its length and checksum equal the data the target refers to.
+// String literal: EXE_RTTI; the text occurs as a class name in the image's RTTI.
 unsigned int Owner850d70::Function850d70() const { static unsigned int type = CombatObjectBase::GenerateClassType("CombatMagicCasterStagger"); return type; }

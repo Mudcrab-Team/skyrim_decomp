@@ -7,7 +7,7 @@
 #include "Owner889a80.h"
 
 // guess: same compiled code as matched 0x89d8a0 apart from relocated fields; its role here is not established.
-// String literal: EXE_RTTI; the text occurs as a class name in the image's RTTI, and its length and checksum equal the data the target refers to.
+// String literal: EXE_RTTI; the text occurs as a class name in the image's RTTI.
 unsigned int Owner889a80::Function889a80()
 {
     static unsigned int uiclassType = [] {
