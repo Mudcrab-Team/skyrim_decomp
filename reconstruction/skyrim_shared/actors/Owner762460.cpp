@@ -1,10 +1,10 @@
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original, from the pinned image listing. Stamped as a twin of matched 0x7c2de0 (skyrim_shared/actors/PlayerCharacter_7c2de0): source copied, names replaced by placeholders.
+// Source exposure: binary-analysis (pinned-image observations).
+// Code origin: original, from pinned-image observations. Stamped as a twin of matched 0x7c2de0 (skyrim_shared/actors/PlayerCharacter_7c2de0): source copied, names replaced by placeholders.
 // 0x762460 Owner762460::Function762460
 // CI hash: 0x762460 ?Function762460@Owner762460@@QEAAPEAXXZ
 #include "Owner762460.h"
 
-// Owner kept as Owner762460: the listing and PDB facts give no other owner evidence.
+// Function762460: GUESS(low); Owner762460 is a placeholder owner, and no other owner is established for this function.
 // Passes this, through a local slot, to a helper that takes the address of that slot;
 // the helper's result is returned unchanged.
 void* Owner762460::Function762460()

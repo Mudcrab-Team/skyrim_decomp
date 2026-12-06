@@ -1,8 +1,8 @@
-// Source exposure: mixed (pinned image listing; CrashLogger PDB name; community declarations).
-// Code origin: original, from the pinned image listing; the owner and member names come from community declarations. Stamped as a twin of matched 0x146260 (skyrim_shared/magic/AlchemyItem_146260): source copied, names replaced by placeholders.
+// Source exposure: binary-analysis (pinned-image observations; placeholder names).
+// Code origin: original, from pinned-image observations; the owner and member names are placeholders. Stamped as a twin of matched 0x146260 (skyrim_shared/magic/AlchemyItem_146260): source copied, names replaced by placeholders.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Function17a2a0, Owner17a2a0: GUESS(low) STANDIN
-// isBigEndian, unk00: GUESS(low) STANDIN
+// ReadData, isBigEndian, unk00: GUESS(low) STANDIN
 #pragma once
 #include "AlchemyItem_146260.h"
 #include <intrin.h>

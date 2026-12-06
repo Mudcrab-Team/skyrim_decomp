@@ -1,5 +1,5 @@
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original, from the pinned image listing. Stamped as a twin of matched 0x6cbd70 (skyrim_shared/actors/Character_6cbd70): source copied, names replaced by placeholders.
+// Source exposure: binary-analysis (pinned-image observations).
+// Code origin: original, from pinned-image observations. Stamped as a twin of matched 0x6cbd70 (skyrim_shared/actors/Character_6cbd70): source copied, names replaced by placeholders.
 // CharacterBlock, CharacterSubobject: GUESS(low)
 // Function6ccc10, Owner6ccc10: GUESS(low) STANDIN
 // GetBlock, unk00, unk38: GUESS(low) STANDIN

@@ -1,10 +1,10 @@
-// Source exposure: mixed (pinned image listing; community source; sibling source).
-// Code origin: Actor::IsRefractive adapted from the cited FNV sibling; adapted bodies: TESObjectREFR::GetExtraData (one-line extraList accessor); names from community declarations and sibling symbol names. Stamped as a twin of matched 0x6d4620 (skyrim_shared/actors/Actor_6d4620): source copied, names replaced by placeholders.
+// Source exposure: mixed (pinned-image observations; community source).
+// Code origin: original; the base class and its members come from community declarations, the owner and member names are placeholders. Stamped as a twin of matched 0x6d4620 (skyrim_shared/actors/Actor_6d4620): source copied, names replaced by placeholders.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout/ai/actor_magic.cpp:1082
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_005c0000_o2.cpp:15708
+// Adapted bodies: none.
 // Function2e6a40, Owner2e6a40: GUESS(low) STANDIN
-// TESObjectREFR: GUESS(low) STANDIN
+// TESObjectREFR, ExtraDataList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the header included below
+// GetExtraData, GetRefractionProperty: GUESS(low); the names come from the exemplar 0x6d4620, and whether this function calls the same callees is not established
 #pragma once
 #include "Actor_6d4620.h"
 

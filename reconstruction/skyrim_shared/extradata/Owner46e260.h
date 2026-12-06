@@ -1,5 +1,5 @@
-// Source exposure: mixed (community headers; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below. Stamped as a twin of matched 0x18d240 (skyrim_shared/extradata/ExtraRaceData_18d240): source copied, names replaced by placeholders.
+// Source exposure: mixed (community headers; pinned-image observations).
+// Code origin: original reconstruction from pinned-image observations; names and prototypes as labelled below. Stamped as a twin of matched 0x18d240 (skyrim_shared/extradata/ExtraRaceData_18d240): source copied, names replaced by placeholders.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // RaceDataRef: GUESS(low) STANDIN
 // Owner46e260: GUESS(low) STANDIN

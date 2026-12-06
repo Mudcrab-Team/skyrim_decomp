@@ -6,7 +6,7 @@
 // CI hash: 0x1c6430 ?Function1c6430@Unlock1c6430@@QEAAXXZ
 #include "Unlock1c6430.h"
 
-// guess: same compiled code as matched 0x19aa10 apart from relocated fields; its role here is not established.
+// guess: same source shape as the exemplar 0x19aa10 with other member offsets or constants; its role here is not established.
 void Unlock1c6430::Function1c6430()
 {
     if (pointer) pointer = nullptr;

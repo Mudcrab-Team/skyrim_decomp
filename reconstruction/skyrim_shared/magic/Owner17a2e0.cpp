@@ -1,15 +1,13 @@
-// Source exposure: mixed (pinned image listing; CrashLogger PDB name; community declarations).
-// Code origin: original, from the pinned image listing; the owner and member names come from community declarations. Stamped as a twin of matched 0x146260 (skyrim_shared/magic/AlchemyItem_146260): source copied, names replaced by placeholders.
+// Source exposure: binary-analysis (pinned-image observations; placeholder names).
+// Code origin: original, from pinned-image observations; the owner and member names are placeholders. Stamped as a twin of matched 0x146260 (skyrim_shared/magic/AlchemyItem_146260): source copied, names replaced by placeholders.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x17a2e0 Owner17a2e0::Function17a2e0
 // CI hash: 0x17a2e0 ?Function17a2e0@Owner17a2e0@@QEAA_NPEAI@Z
 #include "Owner17a2e0.h"
 #include <intrin.h>
 
-// Owner is Owner17a2e0 rather than the file's AlchemyItem: the function reads through the
-// file's own reader and tests the file's big-endian flag.
-// Reads one 32-bit value and reverses its byte order when the flag is set.
-// Returns the result of the read.
+// Reads one 32-bit value and reverses its byte order when the flag is set; returns the result of the read.
+// Function17a2e0: GUESS(low); the owner is a reader object whose class is not established. ReadData and isBigEndian are names from the exemplar 0x146260 for the reader call and the flag member.
 bool Owner17a2e0::Function17a2e0(std::uint32_t* a_value)
 {
     bool result = ReadData(a_value, sizeof(std::uint32_t));

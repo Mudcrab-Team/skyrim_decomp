@@ -4,6 +4,7 @@
 // TESForm: STANDIN EXE_RTTI
 // Function639900, Owner639900: GUESS(low) STANDIN
 // BaseFormComponent: GUESS(low) STANDIN
+// GetPickupSound, GetPutdownSound, field08, field10: GUESS(low)
 #pragma once
 #include "BGSPickupPutdownSounds.h"
 #include <new>

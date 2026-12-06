@@ -1,5 +1,5 @@
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original, from the pinned image listing. Stamped as a twin of matched 0x7c2de0 (skyrim_shared/actors/PlayerCharacter_7c2de0): source copied, names replaced by placeholders.
+// Source exposure: binary-analysis (pinned-image observations).
+// Code origin: original, from pinned-image observations. Stamped as a twin of matched 0x7c2de0 (skyrim_shared/actors/PlayerCharacter_7c2de0): source copied, names replaced by placeholders.
 // Function762490, Owner762490: GUESS(low) STANDIN
 // Function7c25d0, Function7c2390: GUESS(low) STANDIN
 #pragma once

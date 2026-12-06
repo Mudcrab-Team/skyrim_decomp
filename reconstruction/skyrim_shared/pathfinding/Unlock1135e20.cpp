@@ -6,7 +6,7 @@
 // CI hash: 0x1135e20 ?Function1135e20@Unlock1135e20@@QEAAPEAUElement1135e20@@G@Z
 #include "Unlock1135e20.h"
 
-// guess: same compiled code as matched 0x1135e30 apart from relocated fields; its role here is not established.
+// guess: same source shape as the exemplar 0x1135e30 with other member offsets or constants; its role here is not established.
 Element1135e20* Unlock1135e20::Function1135e20(std::uint16_t index)
 {
     return data + index;

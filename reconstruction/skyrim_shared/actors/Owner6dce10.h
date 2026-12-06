@@ -1,5 +1,5 @@
-// Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations).
-// Code origin: original reconstruction from the pinned image listing. Stamped as a twin of matched 0x6dc5d0 (skyrim_shared/actors/ActorEquipManager_6dc5d0): source copied, names replaced by placeholders.
+// Source exposure: mixed (pinned-image observations; CommonLibSSE-NG declarations).
+// Code origin: original reconstruction from pinned-image observations. Stamped as a twin of matched 0x6dc5d0 (skyrim_shared/actors/ActorEquipManager_6dc5d0): source copied, names replaced by placeholders.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Actor, TESShout: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ShoutEquipParams: GUESS(low)

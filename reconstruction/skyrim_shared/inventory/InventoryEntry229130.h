@@ -1,6 +1,6 @@
-// Source exposure: mixed (pinned image listing; sibling source).
-// Code origin: written from the pinned image listing; see Adapted bodies. Stamped as a twin of matched 0x229080 (skyrim_shared/inventory/InventoryEntry229080): source copied, names replaced by placeholders.
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/inventorychanges.cpp:353
+// Source exposure: binary-analysis (pinned-image observations).
+// Code origin: written from pinned-image observations. Stamped as a twin of matched 0x229080 (skyrim_shared/inventory/InventoryEntry229080): source copied, names replaced by placeholders.
+// Adapted bodies: none.
 // SPDX-License-Identifier: CC0-1.0
 // ExtraDataList229130, ExtraListNode229130, InventoryEntry229130, HasFlag, GetCount, CountFlagged, item, next, object, extraLists: GUESS(low)
 #pragma once

@@ -1,5 +1,5 @@
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original, from the pinned image listing. Stamped as a twin of matched 0x320ab0 (skyrim_shared/forms/BGSListForm_320ab0): source copied, names replaced by placeholders.
+// Source exposure: binary-analysis (pinned-image observations).
+// Code origin: original, from pinned-image observations. Stamped as a twin of matched 0x320ab0 (skyrim_shared/forms/BGSListForm_320ab0): source copied, names replaced by placeholders.
 // BGSListFormEntries: GUESS(low)
 // Function3eaef0, Owner3eaef0: GUESS(low) STANDIN
 // BGSListFormBase, unk10: GUESS(low) STANDIN

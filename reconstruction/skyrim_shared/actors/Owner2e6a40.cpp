@@ -1,23 +1,15 @@
-// Source exposure: mixed (pinned image listing; community source; sibling source).
-// Code origin: Actor::IsRefractive adapted from the cited FNV sibling; class and member names from community declarations and sibling symbol names. Stamped as a twin of matched 0x6d4620 (skyrim_shared/actors/Actor_6d4620): source copied, names replaced by placeholders.
+// Source exposure: mixed (pinned-image observations; community source).
+// Code origin: original; the base class and its members come from community declarations, the owner and member names are placeholders. Stamped as a twin of matched 0x6d4620 (skyrim_shared/actors/Actor_6d4620): source copied, names replaced by placeholders.
+// Adapted bodies: none.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout/ai/actor_magic.cpp:1082
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_005c0000_o2.cpp:15708
 // 0x2e6a40 Owner2e6a40::Function2e6a40
 // CI hash: 0x2e6a40 ?Function2e6a40@Owner2e6a40@@QEAA_NXZ
 #include "Owner2e6a40.h"
 
-// True when this actor's extra data list contains a refraction property entry.
-// TESObjectREFR::extraList is an embedded subobject at offset 0x70 (matching Owner2e6a40.h and
-// CommonLibSSE-NG); like the FNV sibling Owner2e6a40::Function2e6a40 and the accepted Skyrim unit
-// Owner2e6a40::CheckForCurrentAliasPackage (Actor_671af0.cpp), the original code tests the pointer
-// returned by GetExtraData() for null before dereferencing it, and MSVC preserves that guard
-// in the shipped binary even though the subobject is embedded.
+// True when this reference's extra data list contains a refraction property entry.
+// Function2e6a40: GUESS(low); the owner is not established as an actor, and the refraction test reads as in the exemplar 0x6d4620.
 bool Owner2e6a40::Function2e6a40()
 {
     ExtraDataList* extra = GetExtraData();
-    if (extra && extra->GetRefractionProperty()) {
-        return true;
-    }
-    return false;
+    return extra && extra->GetRefractionProperty();
 }
