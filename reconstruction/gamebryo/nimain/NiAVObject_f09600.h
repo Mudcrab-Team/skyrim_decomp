@@ -88,6 +88,7 @@ static_assert(sizeof(NiObjectNET) == 0x30, "NiObjectNET size");
 class NiAVObject : public NiObjectNET
 {
 public:
+	NiAVObject();
 	~NiAVObject() override;  // 00
 	const NiRTTI* GetRTTI() const override;  // 02
 	void LoadBinary(NiStream& a_stream) override;  // 18
