@@ -8,7 +8,8 @@
 #include <cstddef>
 #include <cstdint>
 
-// Threshold the target reads from writable data.
+// Global float used as a threshold; address-named placeholder, the role is not established.
+// Declared in each of the units that use it; each unit is a self-contained view (partial view, R2).
 extern float g_unk20A2A88;
 
 struct CombatMagicCasterBoundItemData

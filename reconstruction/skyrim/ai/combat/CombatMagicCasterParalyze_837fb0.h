@@ -7,7 +7,7 @@
 #include <cstddef>
 #include <cstdint>
 
-// Threshold the target reads from writable data.
+// Global float used as a threshold; address-named placeholder, the role is not established.
 extern float g_unk20A2FC8;
 
 struct CombatMagicCasterParalyzeTarget

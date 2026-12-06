@@ -7,7 +7,7 @@
 #include <cstddef>
 #include <cstdint>
 
-// Values the target reads from writable data.
+// Global floats passed as arguments; address-named placeholders, the roles are not established.
 extern float g_unk20A3730;
 extern float g_unk20A3748;
 

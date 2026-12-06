@@ -6,7 +6,7 @@
 // Adapted bodies: none
 #include "BSGamepadDevice_cfbd40.h"
 
-// kMaxValue: GUESS(low); the value is the constant the target reads; its role is not established
+// kMaxValue: GUESS(low); the value was checked against the image's constant data (local content check, #1663); its role is not established
 static const float kMaxValue = 255.0f;
 
 float BSGamepadDevice::Functioncfbd40(int raw, float threshold)

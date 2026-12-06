@@ -6,5 +6,5 @@
 #include "Owner1099a30.h"
 
 // guess: same compiled code as matched 0x5e5c10 apart from relocated fields; its role here is not established.
-// The returned value is the constant the target reads; it differs from the exemplar's.
+// The returned value was checked against the image's constant data (local content check, #1663); it differs from the exemplar's.
 float Owner1099a30::Function1099a30() const { return 1.0f; }

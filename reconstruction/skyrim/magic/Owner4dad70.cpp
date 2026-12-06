@@ -6,6 +6,5 @@
 #include "Owner4dad70.h"
 
 // guess: same compiled code as matched 0x5e5c10 apart from relocated fields; its role here is not established.
-// The returned value is the constant the target reads; it differs from the exemplar's.
-// The CrashLogger PDB prototype for this address returns void; this stamped twin returns a float like its exemplar; its role is not established.
+// The returned value was checked against the image's constant data (local content check, #1663); it differs from the exemplar's.
 float Owner4dad70::Function4dad70() const { return 4096.0f; }

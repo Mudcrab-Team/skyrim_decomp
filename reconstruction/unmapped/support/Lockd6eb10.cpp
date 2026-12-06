@@ -11,6 +11,7 @@ Lockd6eb10::Lockd6eb10(std::uint32_t spinCount)
 {
     InitSpinCountFn_d6eb10 initFn;
     if (!g_spinInitResolved_d6eb10) {
+        // The image's bound import for this lookup is LoadLibraryW (see issue 1663).
         void* kernel32 = LoadLibraryW(L"kernel32.dll");
         initFn = reinterpret_cast<InitSpinCountFn_d6eb10>(
             GetProcAddress(kernel32, "InitializeCriticalSectionAndSpinCount"));
