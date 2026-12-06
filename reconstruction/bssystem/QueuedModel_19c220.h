@@ -1,0 +1,53 @@
+// Source exposure: mixed (community headers; CrashLogger PDB names; symbol files; the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing.
+// QueuedModel, QueuedModel::~QueuedModel: CRASHLOGGER_PDB(59818@2026.10.24)
+// TESQueuedHandles: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
+// TESModelDB: OBSERVED; the RTTI type name of the vftables the compared destructors store
+// QueuedHandlesPrimaryBase, QueuedHandlesSecondaryBase, BSQueuedHandles, unk08, unk40: GUESS(low) STANDIN
+#pragma once
+
+#include <cstddef>
+#include <cstdint>
+
+void operator delete(void* a_ptr, std::size_t a_size) noexcept;
+
+class QueuedHandlesPrimaryBase
+{
+public:
+    virtual ~QueuedHandlesPrimaryBase();  // 00
+
+    std::uint64_t unk08[6];  // 08
+};
+static_assert(sizeof(QueuedHandlesPrimaryBase) == 0x38, "QueuedHandlesPrimaryBase size");
+
+class QueuedHandlesSecondaryBase
+{
+public:
+    virtual ~QueuedHandlesSecondaryBase();  // 00
+};
+
+class BSQueuedHandles : public QueuedHandlesPrimaryBase, public QueuedHandlesSecondaryBase
+{
+public:
+    ~BSQueuedHandles() override;
+
+    std::uint8_t unk40[0x50];  // 40
+};
+static_assert(sizeof(BSQueuedHandles) == 0x90, "BSQueuedHandles size");
+
+namespace TESModelDB
+{
+    class TESQueuedHandles : public BSQueuedHandles
+    {
+    public:
+        ~TESQueuedHandles() override {}
+    };
+}
+
+class QueuedModel : public TESModelDB::TESQueuedHandles
+{
+public:
+    QueuedModel();
+    ~QueuedModel() override = default;
+};
+static_assert(sizeof(QueuedModel) == 0x90, "QueuedModel size");
