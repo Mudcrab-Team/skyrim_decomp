@@ -1,0 +1,237 @@
+// Source exposure: mixed (pinned image listing and its RTTI; community declarations).
+// Code origin: original reconstruction written from the pinned image listing; declarations from CommonLibSSE-NG.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// BSScript, BSScript::ObjectBindPolicy, BSScript::IObjectHandlePolicy: EXE_RTTI
+// IVirtualMachine, GetScriptObjectType2, GetTypeIDForScriptObject, CreateObject2, FindBoundObject, GetObjectHandlePolicy1, GetObjectBindPolicy1: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// IObjectHandlePolicy, HandleIsType, EmptyHandle, GetHandleForObject, ObjectBindPolicy, BindObject, BindID, PackHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ObjectTypeInfo, Object, IncRef, DecRef, name, type, BSTSmartPointer, BSFixedString, VMHandle, VMTypeID, IsObject, GetTypeInfo, GetUnmangledRawType, SetObject, FORMTYPE: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Object::DecRef, Object::~Object, ObjectBindPolicy::BindObject, MemoryManager::EnsureInit: CRASHLOGGER_PDB(59818@2026.10.24)
+// MemoryManager, MemoryManager::Deallocate, MemoryManager::Instance, g_memoryManager, g_memoryManagerGuard, refCount, PackObject, GetObjectTypeInfo: GUESS(low)
+// The script machine interfaces that move a native object into a script value: the machine, its handle and bind
+// policies, the reference-counted script class and object, and the per-type packer.
+#pragma once
+
+#include <cstddef>
+#include <cstdint>
+#include <intrin.h>
+
+#include "NativeFunctionBase.h"
+
+using VMHandle = std::uint64_t;
+using VMTypeID = std::uint32_t;
+
+// The game's heap; frees go through its one instance, set up on first use.
+struct MemoryManager
+{
+    void EnsureInit(std::uint32_t* a_guard);
+    void Deallocate(void* a_memory, bool a_aligned);
+
+    static MemoryManager& Instance();
+};
+
+extern MemoryManager g_memoryManager;
+extern std::uint32_t g_memoryManagerGuard;
+
+inline MemoryManager& MemoryManager::Instance()
+{
+    if (g_memoryManagerGuard != 2) {
+        g_memoryManager.EnsureInit(&g_memoryManagerGuard);
+    }
+    return g_memoryManager;
+}
+
+class BSFixedString
+{
+public:
+    const char* c_str() const { return data; }
+
+    const char* data;  // 00
+};
+
+// Holds one reference to an intrusively counted object.
+template <class T>
+class BSTSmartPointer
+{
+public:
+    BSTSmartPointer() :
+        ptr(nullptr)
+    {}
+
+    explicit BSTSmartPointer(T* a_ptr)
+    {
+        ptr = nullptr;
+        if (a_ptr) {
+            a_ptr->IncRef();
+            ptr = a_ptr;
+        }
+    }
+
+    BSTSmartPointer(const BSTSmartPointer& a_rhs)
+    {
+        ptr = nullptr;
+        const BSTSmartPointer* rhs = &a_rhs;
+        if (rhs->ptr) {
+            T* p = rhs->ptr;
+            p->IncRef();
+            ptr = p;
+        }
+    }
+
+    ~BSTSmartPointer()
+    {
+        T* old = ptr;
+        if (old && old->DecRef() == 0) {
+            delete old;
+        }
+    }
+
+    T* get() const { return ptr; }
+    T* operator->() const { return ptr; }
+    explicit operator bool() const { return ptr != nullptr; }
+
+    T* ptr;  // 00
+};
+
+namespace BSScript
+{
+    class ObjectTypeInfo
+    {
+    public:
+        ~ObjectTypeInfo();
+
+        void          IncRef() { _InterlockedIncrement(&refCount); }
+        std::uint32_t DecRef() { return _InterlockedDecrement(&refCount); }
+
+        volatile long refCount;   // 00
+        std::uint32_t pad04;      // 04
+        BSFixedString name;       // 08
+        std::uint8_t  unk10[0x28];  // 10
+    };
+    static_assert(sizeof(ObjectTypeInfo) == 0x38, "ObjectTypeInfo size");
+
+    class Object
+    {
+    public:
+        ~Object();
+
+        static void operator delete(void* a_memory) { MemoryManager::Instance().Deallocate(a_memory, false); }
+
+        std::uint32_t DecRef();
+
+        std::uint64_t                   unk00;  // 00
+        BSTSmartPointer<ObjectTypeInfo> type;   // 08
+    };
+
+    struct IObjectHandlePolicy
+    {
+        virtual ~IObjectHandlePolicy();                                                           // 00
+        virtual bool     HandleIsType(VMTypeID a_typeID, VMHandle a_handle) const = 0;            // 01
+        virtual bool     IsHandleObjectAvailable(VMHandle a_handle) const = 0;                    // 02
+        virtual VMHandle EmptyHandle() const = 0;                                                 // 03
+        virtual VMHandle GetHandleForObject(VMTypeID a_typeID, const void* a_srcData) const = 0;  // 04
+    };
+
+    class ObjectBindPolicy
+    {
+    public:
+        void BindObject(BSTSmartPointer<Object>& a_objectPtr, VMHandle a_handle);
+    };
+
+    // Slots this packer does not call keep their community names; their parameters are left out.
+    class IVirtualMachine
+    {
+    public:
+        virtual ~IVirtualMachine();                                                                       // 00
+        virtual void SetLinkedCallback() = 0;                                                            // 01
+        virtual void TraceStack() = 0;                                                                   // 02
+        virtual void FormatAndPostMessage() = 0;                                                         // 03
+        virtual void Update() = 0;                                                                       // 04
+        virtual void UpdateTasklets() = 0;                                                               // 05
+        virtual void SetOverstressed() = 0;                                                              // 06
+        virtual void IsCompletelyFrozen() = 0;                                                           // 07
+        virtual void RegisterObjectType() = 0;                                                           // 08
+        virtual void GetScriptObjectType1() = 0;                                                         // 09
+        virtual bool GetScriptObjectType2(VMTypeID a_typeID, BSTSmartPointer<ObjectTypeInfo>& a_out) = 0;  // 0A
+        virtual void GetScriptObjectTypeNoLoad1() = 0;                                                   // 0B
+        virtual void GetScriptObjectTypeNoLoad2() = 0;                                                   // 0C
+        virtual bool GetTypeIDForScriptObject(const BSFixedString& a_className, VMTypeID& a_typeID) const = 0;  // 0D
+        virtual void GetScriptObjectsWithATypeID() = 0;                                                  // 0E
+        virtual void GetParentNativeType() = 0;                                                          // 0F
+        virtual void TypeIsValid() = 0;                                                                  // 10
+        virtual void ReloadType() = 0;                                                                   // 11
+        virtual void TasksToJobs() = 0;                                                                  // 12
+        virtual void CalculateFullReloadList() = 0;                                                      // 13
+        virtual void CreateObject1() = 0;                                                                // 14
+        virtual bool CreateObject2(const BSFixedString& a_className, BSTSmartPointer<Object>& a_result) = 0;  // 15
+        virtual void CreateArray1() = 0;                                                                 // 16
+        virtual void CreateArray2() = 0;                                                                 // 17
+        virtual void BindNativeMethod() = 0;                                                             // 18
+        virtual void SetCallableFromTasklets1() = 0;                                                     // 19
+        virtual void SetCallableFromTasklets2() = 0;                                                     // 1A
+        virtual void ForEachBoundObject() = 0;                                                           // 1B
+        virtual bool FindBoundObject(VMHandle a_handle, const char* a_className, BSTSmartPointer<Object>& a_result) const = 0;  // 1C
+        virtual void MoveBoundObjects() = 0;                                                             // 1D
+        virtual void ResetAllBoundObjects() = 0;                                                         // 1E
+        virtual void CastObject() = 0;                                                                   // 1F
+        virtual void SetPropertyValue() = 0;                                                             // 20
+        virtual void GetPropertyValue() = 0;                                                             // 21
+        virtual void GetVariableValue1() = 0;                                                            // 22
+        virtual void GetVariableValue2() = 0;                                                            // 23
+        virtual void SendEvent() = 0;                                                                    // 24
+        virtual void SendEventAll() = 0;                                                                 // 25
+        virtual void DispatchStaticCall() = 0;                                                           // 26
+        virtual void DispatchMethodCall1() = 0;                                                          // 27
+        virtual void DispatchMethodCall2() = 0;                                                          // 28
+        virtual void DispatchUnboundMethodCall() = 0;                                                    // 29
+        virtual void IsWaitingOnLatent() = 0;                                                            // 2A
+        virtual void ReturnFromLatent() = 0;                                                             // 2B
+        virtual void GetErrorLogger() = 0;                                                               // 2C
+        virtual IObjectHandlePolicy* GetObjectHandlePolicy1() = 0;                                       // 2D
+        virtual void                 GetObjectHandlePolicy2() = 0;                                       // 2E
+        virtual ObjectBindPolicy*    GetObjectBindPolicy1() = 0;                                         // 2F
+    };
+
+    // The script class registered for a form type, or a plain object type when none is.
+    inline TypeInfo GetObjectTypeInfo(VMTypeID a_typeID, IVirtualMachine& a_vm)
+    {
+        BSTSmartPointer<ObjectTypeInfo> classPtr;
+        return a_vm.GetScriptObjectType2(a_typeID, classPtr) ? TypeInfo(classPtr.get()) : TypeInfo(TypeInfo::kObject);
+    }
+
+    // Binds a newly made script object to the handle of the native object, when the handle can hold that type.
+    inline void BindID(BSTSmartPointer<Object>& a_objectPtr, const void* a_src, VMTypeID a_typeID, IVirtualMachine& a_vm)
+    {
+        IObjectHandlePolicy* policy = a_vm.GetObjectHandlePolicy1();
+        VMTypeID id = 0;
+        BSTSmartPointer<ObjectTypeInfo> typeInfo(a_objectPtr->type);
+        if (a_vm.GetTypeIDForScriptObject(typeInfo->name, id)) {
+            VMHandle handle = policy->GetHandleForObject(a_typeID, a_src);
+            if (policy->HandleIsType(id, handle) || handle == policy->EmptyHandle()) {
+                a_vm.GetObjectBindPolicy1()->BindObject(a_objectPtr, handle);
+            }
+        }
+    }
+
+    // Packs a native form into a script value: finds the script object bound to its handle, or makes and binds
+    // one; a null form packs as no value. One instantiation per form type.
+    template <class T>
+    Variable PackObject(T* a_src, IVirtualMachine& a_vm)
+    {
+        Variable result;
+        if (a_src) {
+            TypeInfo typeInfo = GetObjectTypeInfo(T::FORMTYPE, a_vm);
+            ObjectTypeInfo* classInfo = typeInfo.IsObject() ? typeInfo.GetTypeInfo() : nullptr;
+            BSTSmartPointer<Object> objectPtr;
+            VMHandle handle = a_vm.GetObjectHandlePolicy1()->GetHandleForObject(T::FORMTYPE, a_src);
+            if (!a_vm.FindBoundObject(handle, classInfo->name.c_str(), objectPtr) &&
+                a_vm.CreateObject2(classInfo->name, objectPtr) && objectPtr) {
+                BindID(objectPtr, a_src, T::FORMTYPE, a_vm);
+            }
+            if (objectPtr) {
+                result = Variable(TypeInfo(classInfo));
+                result.SetObject(objectPtr);
+            }
+        }
+        return result;
+    }
+}

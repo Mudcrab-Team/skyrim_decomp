@@ -29,7 +29,7 @@ namespace BSScript
                 return false;
             }
             R value = callback(&a_vm, a_stackID, base, arg0);
-            Variable result(value, a_vm);
+            Variable result = PackObject(value, a_vm);
             a_resultValue = result;
             return true;
         }

@@ -2,17 +2,23 @@
 // Code origin: original reconstruction written from the pinned image listing; declarations from CommonLibSSE-NG.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSScript: EXE_RTTI
-// Variable, Variable::Cleanup, type, value, TypeInfo, kNone, kObject, kString, kInt, kFloat, kBool, Stack, StackFrame, parent, GetPageForFrame, IVirtualMachine, NativeFunctionBase, MarshallAndDispatch, stub: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NoneVariable, UnpackObject, UnpackArgument, Stub, raw, unk08: GUESS(low) STANDIN
+// Variable, Variable::Cleanup, Variable::SetObject, type, value, TypeInfo, kNone, kObject, kString, kInt, kFloat, kBool, Stack, StackFrame, parent, GetPageForFrame, IVirtualMachine, NativeFunctionBase, MarshallAndDispatch, stub: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// kNoneArray, kObjectArray, kStringArray, kIntArray, kFloatArray, kBoolArray, kArraysEnd, IsArray, IsObjectArray, IsObject, GetTypeInfo, Object, ObjectTypeInfo, BSTSmartPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NoneVariable, UnpackObject, UnpackArgument, PackObject, IsBuiltinArray, Stub, raw, unk08: GUESS(low) STANDIN
 // What the Papyrus native-function dispatchers share: script values, the stack frame they read their
 // arguments from, and the per-type helpers that move native values in and out of script values.
 #pragma once
 
 #include <cstdint>
 
+template <class T>
+class BSTSmartPointer;
+
 namespace BSScript
 {
     class IVirtualMachine;
+    class Object;
+    class ObjectTypeInfo;
     class StackFrame;
 
     class TypeInfo
@@ -25,7 +31,16 @@ namespace BSScript
             kString = 2,
             kInt = 3,
             kFloat = 4,
-            kBool = 5
+            kBool = 5,
+
+            kNoneArray = 10,
+            kObjectArray = 11,
+            kStringArray = 12,
+            kIntArray = 13,
+            kFloatArray = 14,
+            kBoolArray = 15,
+
+            kArraysEnd
         };
 
         TypeInfo(RawType a_type)
@@ -33,6 +48,27 @@ namespace BSScript
             raw = 0;
             type = a_type;
         }
+
+        // A script class stands for its own type; without one the type is a plain object.
+        explicit TypeInfo(ObjectTypeInfo* a_class)
+        {
+            raw = 0;
+            if (a_class) {
+                raw = reinterpret_cast<std::uint64_t>(a_class);
+            } else {
+                type = kObject;
+            }
+        }
+
+        // kObjectArray to kBoolArray; above kArraysEnd the type is a class pointer, and a set low bit makes
+        // it an array of that class.
+        bool IsBuiltinArray() const { return static_cast<std::uint32_t>(type - kObjectArray) <= kBoolArray - kObjectArray; }
+        bool IsObjectArray() const { return type >= kArraysEnd && (raw & kObject) != 0; }
+        bool IsArray() const { return IsBuiltinArray() || IsObjectArray(); }
+        bool IsObject() const { return type >= kArraysEnd && !IsArray(); }
+
+        // The class of an object type, whose low bit is clear.
+        ObjectTypeInfo* GetTypeInfo() const { return reinterpret_cast<ObjectTypeInfo*>(raw); }
 
         union
         {
@@ -57,9 +93,10 @@ namespace BSScript
             *this = a_rhs;
         }
 
-        // Packs a native value for the script; one instantiation per value type.
-        template <class T>
-        Variable(T a_value, IVirtualMachine& a_vm);
+        explicit Variable(const TypeInfo& a_type) :
+            type(a_type),
+            value(0)
+        {}
 
         ~Variable() { Cleanup(); }
 
@@ -67,10 +104,17 @@ namespace BSScript
 
         void Cleanup();
 
+        // Holds a reference to a_object; the type is set beforehand.
+        void SetObject(BSTSmartPointer<Object>& a_object);
+
         TypeInfo      type;   // 00
         std::uint64_t value;  // 08
     };
     static_assert(sizeof(Variable) == 0x10, "Variable size");
+
+    // Packs a native form into a script value; one instantiation per form type, defined in IVirtualMachine.h.
+    template <class T>
+    Variable PackObject(T* a_src, IVirtualMachine& a_vm);
 
     // The shared value that stands for "no value".
     const Variable& NoneVariable();
