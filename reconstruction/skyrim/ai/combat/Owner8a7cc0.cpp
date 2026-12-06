@@ -5,5 +5,6 @@
 #include "Owner8a7cc0.h"
 
 // guess: same compiled code as matched 0x861f40 apart from relocated fields; its role here is not established.
-// String literal: EXE_RTTI; the text occurs as a class name in the image's RTTI.
+// String literal: EXE_RTTI; the class name's type descriptor (build sse-steam-1-7-104) is at RVA 0x2139b78
+// The literal names a class other than this unit's stand-in; that is intended.
 unsigned int Owner8a7cc0::Function8a7cc0() const { static unsigned int type = CombatObjectBase::GenerateClassType("CombatPathDestinationNone"); return type; }

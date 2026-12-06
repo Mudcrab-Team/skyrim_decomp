@@ -7,7 +7,8 @@
 #include "Owner8e7bd0.h"
 
 // guess: same compiled code as matched 0x89d8a0 apart from relocated fields; its role here is not established.
-// String literal: EXE_RTTI; the text occurs as a class name in the image's RTTI.
+// String literal: EXE_RTTI; the class name's type descriptor (build sse-steam-1-7-104) is at RVA 0x21473a0
+// The literal names a class other than this unit's stand-in; that is intended.
 unsigned int Owner8e7bd0::Function8e7bd0()
 {
     static unsigned int uiclassType = [] {
