@@ -16,8 +16,6 @@
 // CI hash: 0x3f0fb0 ??_GEvDer_3f0fb0@@UEAAPEAXI@Z
 // 0x5c4e40 EvDer_5c4e40::scalar_deleting_dtor
 // CI hash: 0x5c4e40 ??_GEvDer_5c4e40@@UEAAPEAXI@Z
-// 0x5da550 EvDer_5da550::scalar_deleting_dtor
-// CI hash: 0x5da550 ??_GEvDer_5da550@@UEAAPEAXI@Z
 // 0x5dd710 EvDer_5dd710::scalar_deleting_dtor
 // CI hash: 0x5dd710 ??_GEvDer_5dd710@@UEAAPEAXI@Z
 // 0x5dda80 EvDer_5dda80::scalar_deleting_dtor
@@ -74,15 +72,6 @@ EvDer_5c4e40::EvDer_5c4e40() {}
 
 // Trigger scalar deleting destructor emission for EvDer_5c4e40.
 void EventFactoryDeletingDtor::Delete_5c4e40(EvDer_5c4e40* p)
-{
-    delete p;
-}
-
-// Anchor vftable and emit event-factory scalar deleting destructor.
-EvDer_5da550::EvDer_5da550() {}
-
-// Trigger scalar deleting destructor emission for EvDer_5da550.
-void EventFactoryDeletingDtor::Delete_5da550(EvDer_5da550* p)
 {
     delete p;
 }

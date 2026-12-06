@@ -30,11 +30,6 @@ struct ExtraBase_18eec28_10 {
     std::uint8_t unk08[0x8];
 };
 
-struct ExtraDer_17c180 : ExtraBase_17e5f20_10 {
-    PtrWrap_441f30 wrap;
-    ExtraDer_17c180();
-};
-
 struct ExtraDer_91d2f0 : ExtraBase_18eec28_10 {
     PtrWrap_cf3250 wrap;
     std::uint8_t unk_tail[0x8];
@@ -77,7 +72,6 @@ struct ExtraDer_91da40 : ExtraBase_18eec28_10 {
 };
 
 struct PtrWrapDeletingDtor {
-    static void Delete_17c180(ExtraDer_17c180* p);
     static void Delete_91d2f0(ExtraDer_91d2f0* p);
     static void Delete_91d4f0(ExtraDer_91d4f0* p);
     static void Delete_91d710(ExtraDer_91d710* p);

@@ -26,26 +26,6 @@ struct HeapBase {
 };
 }
 
-struct Obj_f69370 : FactBfbMem::HeapBase {
-    std::uint8_t unk00[0x50];
-    Obj_f69370(bool b, float f, bool c);
-};
-
-struct Obj_f7c300 : FactBfbMem::HeapBase {
-    std::uint8_t unk00[0x60];
-    Obj_f7c300(bool b, float f, bool c);
-};
-
-struct Obj_f7ca70 : FactBfbMem::HeapBase {
-    std::uint8_t unk00[0x50];
-    Obj_f7ca70(bool b, float f, bool c);
-};
-
-struct Obj_f7d3b0 : FactBfbMem::HeapBase {
-    std::uint8_t unk00[0x58];
-    Obj_f7d3b0(bool b, float f, bool c);
-};
-
 struct Obj_f97d90 : FactBfbMem::HeapBase {
     std::uint8_t unk00[0x58];
     Obj_f97d90(bool b, float f, bool c);
@@ -72,10 +52,6 @@ struct Obj_fc1980 : FactBfbMem::HeapBase {
 };
 
 struct FactBfb {
-    static Obj_f69370* Opf69370(void* a, void* d, bool b, void* e, float f, bool c);
-    static Obj_f7c300* Opf7c300(void* a, void* d, bool b, void* e, float f, bool c);
-    static Obj_f7ca70* Opf7ca70(void* a, void* d, bool b, void* e, float f, bool c);
-    static Obj_f7d3b0* Opf7d3b0(void* a, void* d, bool b, void* e, float f, bool c);
     static Obj_f97d90* Opf97d90(void* a, void* d, bool b, void* e, float f, bool c);
     static Obj_f98040* Opf98040(void* a, void* d, bool b, void* e, float f, bool c);
     static Obj_f988d0* Opf988d0(void* a, void* d, bool b, void* e, float f, bool c);

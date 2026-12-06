@@ -4,8 +4,6 @@
 // Callee targets, offsets, sizes and static addresses: OBSERVED
 // Boundary source: CRASHLOGGER_PDB(59818@2026.10.24)
 // Helper types, member names and stand-in layouts: GUESS(low) STANDIN
-// 0x17c180 ExtraDer_17c180::scalar_deleting_dtor
-// CI hash: 0x17c180 ??_GExtraDer_17c180@@UEAAPEAXI@Z
 // 0x91d2f0 ExtraDer_91d2f0::scalar_deleting_dtor
 // CI hash: 0x91d2f0 ??_GExtraDer_91d2f0@@UEAAPEAXI@Z
 // 0x91d4f0 ExtraDer_91d4f0::scalar_deleting_dtor
@@ -23,15 +21,6 @@
 // 0x91da40 ExtraDer_91da40::scalar_deleting_dtor
 // CI hash: 0x91da40 ??_GExtraDer_91da40@@UEAAPEAXI@Z
 #include "PtrWrapDeletingDtor.h"
-
-// Anchor vftable and emit scalar deleting destructor with nullable pointer release.
-ExtraDer_17c180::ExtraDer_17c180() {}
-
-// Trigger scalar deleting destructor emission for ExtraDer_17c180.
-void PtrWrapDeletingDtor::Delete_17c180(ExtraDer_17c180* p)
-{
-    delete p;
-}
 
 // Anchor vftable and emit scalar deleting destructor with nullable pointer release.
 ExtraDer_91d2f0::ExtraDer_91d2f0() {}

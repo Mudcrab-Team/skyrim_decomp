@@ -59,12 +59,6 @@ struct EvDer_5c4e40 : EvBase_5bccd0_98 {
     ~EvDer_5c4e40() override { Cleanup(); }
 };
 
-struct EvDer_5da550 : EvBase_5bccd0_a0 {
-    void Cleanup();
-    EvDer_5da550();
-    ~EvDer_5da550() override { Cleanup(); }
-};
-
 struct EvDer_5dd710 : EvBase_5bccd0_a0 {
     void Cleanup();
     EvDer_5dd710();
@@ -84,7 +78,6 @@ struct EventFactoryDeletingDtor {
     static void Delete_3e14e0(EvDer_3e14e0* p);
     static void Delete_3f0fb0(EvDer_3f0fb0* p);
     static void Delete_5c4e40(EvDer_5c4e40* p);
-    static void Delete_5da550(EvDer_5da550* p);
     static void Delete_5dd710(EvDer_5dd710* p);
     static void Delete_5dda80(EvDer_5dda80* p);
 };
