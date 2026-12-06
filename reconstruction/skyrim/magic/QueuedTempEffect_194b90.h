@@ -5,8 +5,8 @@
 // Labels: v2
 // QueuedTempEffect, QueuedTempEffect::QueuedTempEffect, QueuedTempEffect::dtor_deleting: CRASHLOGGER_PDB(59818@2026.10.24)
 // IOTask, BSTempEffect: SYMBOLS(tesv-2013-map) STANDIN
-// BSTask: OBSERVED STANDIN; the RTTI type name of the first vftable the compared constructor stores
-// NiPointer, IncRefCount, DecRefCount, DeleteThis: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
+// BSTask: EXE_RTTI STANDIN; the base class name recorded by the image's RTTI
+// NiPointer, IncRefCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // NiPointer::NiPointer: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
 // g_ioTaskCount, unk08, field0C, field10, target, refCount, ptr: GUESS(low)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp (similar generic body: NiPointer::~NiPointer; CC0-1.0)
@@ -73,6 +73,7 @@ public:
 };
 static_assert(offsetof(BSTempEffect, refCount) == 0x08, "BSTempEffect::refCount offset");
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 template <class T>
 class NiPointer
 {

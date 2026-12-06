@@ -18,7 +18,7 @@
 // TES::AddGrassForGrid, TES::RemoveGrassForGrid, TES::UpdateLandLODBlendFlags: CRASHLOGGER_PDB(59818@2026.10.24)
 // TES::InitDistantTextureBlending, TES::ActivateAllSubmergedReferencesIslands: CRASHLOGGER_PDB(59818@2026.10.24)
 // TES::exteriorBuffer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TES::LockHavokUpdateMT, TES::SortExteriorBuffer, TES::MoveToEndOfExteriorBuffer: GUESS(low); 2013 map names, identification at these addresses is inferred
+// TES::LockHavokUpdateMT, TES::SortExteriorBuffer, TES::MoveToEndOfExteriorBuffer: SYMBOLS(tesv-2013-map); identification at these addresses is inferred
 // TES::Function1a1f10, TES::Function1a2360, TES::Function1a5fd0, TES::Function1a6070, TES::Function1a7fb0, TES::Function1a8150, GridBounds, unk12C, unknownB0, unknownD8: GUESS(low)
 #pragma once
 

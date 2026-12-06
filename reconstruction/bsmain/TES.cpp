@@ -19,8 +19,8 @@
 // GrassManager::RemoveCellGrass, TES::GetLoadedCell, TESDataHandler::CreateCellAt, TESObjectLAND::GetGeometry, BGSTerrainManager::hasLOD: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESWorldSpace::GetWorldTerrainManager: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // TESObjectREFR, TESObjectREFR::Get3D2, NiAVObject, NiNode, NiNode::DetachChild2, BSGeometry, BSShaderProperty, BSShaderProperty::SetFlags, BGSTerrainManager, ShadowSceneNode: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESObjectLAND::HasVertices: GUESS(low); 2013 map name
-// TESWorldSpace::CellAtCoordinates, TESObjectLAND::Function2b2c60, TESObjectLAND::Function2ad340, TESObjectREFR::Function2e49c0, TESObjectREFR::Function2e4a20, TESObjectREFR::Function2eb8f0, TESObjectREFR::Function2e4a30: GUESS(low)
+// TESObjectLAND::HasVertices, TESWorldSpace::CellAtCoordinates: SYMBOLS(tesv-2013-map); identification at these addresses is inferred
+// TESObjectLAND::Function2b2c60, TESObjectLAND::Function2ad340, TESObjectREFR::Function2e49c0, TESObjectREFR::Function2e4a20, TESObjectREFR::Function2eb8f0, TESObjectREFR::Function2e4a30: GUESS(low)
 // ShadowSceneNode::Function150f340, BGSTerrainManager::Function516750, iTempExteriorBufferSize, g_grassGridRadius, g_shadowSceneNode, g_havokUpdateLock, g_unk219e5f5, kBlendMask, kLandLodBlendFlag, g_grassManager: GUESS(low)
 // 0x1a1830 TES::LockHavokUpdateMT
 // CI hash: 0x1a1830 ?LockHavokUpdateMT@TES@@QEAAX_N@Z
@@ -72,6 +72,7 @@
 #include "../bscore/BSSpinLock.h"
 #include <cstring>
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 class TESWorldSpace
 {
 public:
@@ -337,7 +338,7 @@ void TES::UpdateFadeNodesForAttachedCells()
 }
 
 // Unloads the buffered interior cells that nothing holds and returns how many went.
-// noinline: own body at 0x1ab660; the image calls it from 0x1a18f0
+// noinline: an own function in the image, called from TES::Function1a18f0
 __declspec(noinline) std::uint32_t TES::PurgeInteriorBuffer(bool a_checkAttached)
 {
     std::uint32_t purged = 0;
@@ -432,7 +433,7 @@ void TES::Function1a2360(GridBounds& a_bounds)
     a_bounds.north = (outNorth + 1) << 12;
 }
 
-// Not compared here: the grid callers below expand it.
+// Used by the grid functions below.
 TESObjectCELL* TES::GetLoadedCell(std::int32_t a_x, std::int32_t a_y)
 {
     std::uint32_t grids = g_uGridsToLoad;
