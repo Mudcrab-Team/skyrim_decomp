@@ -20,6 +20,7 @@ A clean line here is not a match. Run the real compare once the sizes and the sh
 import argparse
 import difflib
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -94,6 +95,40 @@ def target_funclets(exe, rva):
     return [(f, n) for f, n in found]
 
 
+def ci_hash_symbols(root, compiled):
+    """{rva: COFF symbol} from the unit's `// CI hash: <rva> <symbol>` lines."""
+    out = {}
+    for line in (Path(root) / compiled).read_text(encoding='utf-8', errors='replace').splitlines()[:200]:
+        m = re.match(r'//\s*CI hash:\s*(0x[0-9a-fA-F]+)\s+(\S+)', line)
+        if m:
+            out[int(m.group(1), 16)] = m.group(2)
+    return out
+
+
+def resolve_symbol(fn, funcs, hinted):
+    """(symbol, how) for a task function; a task symbol stays `unbound:` until the first compare binds it."""
+    rva = int(fn['rva'], 16)
+    if not fn['symbol'].startswith('unbound:') and fn['symbol'] in funcs:
+        return fn['symbol'], None
+    if hinted.get(rva) in funcs:
+        return hinted[rva], 'from the CI hash line'
+    short = re.split(r'::', fn.get('community_name') or '')[-1]
+    named = [name for name in funcs if short and re.match(r'\??' + re.escape(short) + r'@', name)]
+    if len(named) == 1:
+        return named[0], 'by method name'
+    pack = json.loads((Path(fn['pack']) / 'pack.json').read_text())
+    target = bytes.fromhex(pack['bytes_hex'])
+    best = None
+    for name, (sec, lo, hi) in funcs.items():
+        if '$' in name:
+            continue
+        cand = masked(sec.data[lo:hi], reloc_fields(sec, lo, hi))
+        score = difflib.SequenceMatcher(None, target, cand, autojunk=False).ratio()
+        if best is None or score > best[0]:
+            best = (score, name)
+    return (best[1], 'GUESSED by similarity; add a CI hash line or compare once') if best else (None, None)
+
+
 def line_up(fn, cand, cand_relocs):
     pack = json.loads((Path(fn['pack']) / 'pack.json').read_text())
     target = bytes.fromhex(pack['bytes_hex'])
@@ -137,15 +172,20 @@ def main():
     funcs = candidate_functions(obj)
     wanted = {int(r, 16) for r in args.rva or []}
     worst = 0
+    hinted = ci_hash_symbols(REPO, task['compiled'])
     for fn in task['functions']:
         rva = int(fn['rva'], 16)
         if wanted and rva not in wanted:
             continue
-        if fn['symbol'] not in funcs:
+        symbol, how = resolve_symbol(fn, funcs, hinted)
+        if symbol is None:
             print(f'{fn["rva"]} {fn["community_name"]}: symbol not in the object (name, owner or signature differs)')
             worst = max(worst, 1)
             continue
-        sec, lo, hi = funcs[fn['symbol']]
+        if how:
+            print(f'{fn["rva"]}: candidate {symbol} ({how})')
+        fn = dict(fn, symbol=symbol)
+        sec, lo, hi = funcs[symbol]
         tsize, csize, same, count, first, similar = line_up(fn, sec.data[lo:hi], reloc_fields(sec, lo, hi))
         where = 'none' if first is None else f'+0x{first:x}'
         state = 'lines up' if first is None and tsize == csize else 'differs'
