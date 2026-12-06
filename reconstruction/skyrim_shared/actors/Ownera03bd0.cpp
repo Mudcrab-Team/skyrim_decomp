@@ -4,7 +4,7 @@
 // CI hash: 0xa03bd0 ?Functiona03bd0@Ownera03bd0@@SAXXZ
 #include "Ownera03bd0.h"
 
-// Guess: Initialize shared actor storage on first use.
+// Guess: Initialize shared storage on first use; the storage names are placeholders from the exemplar 0x6a7f00.
 void Ownera03bd0::Functiona03bd0()
 {
     if (!singleton6a7f00) { singleton6a7f00 = storage6a7f00.Initialize(); }

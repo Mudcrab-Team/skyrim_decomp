@@ -5,10 +5,8 @@
 #include "Owner4f9330.h"
 
 // Guess: Copy a pathing request through the source interface.
-// RULE-EXCEPTION: R19, R26, the owner of this function is not identified, so `this` is viewed as the request type of the
-// exemplar 0x4f4f00; a real owner type would replace the cast.
 Owner4f9330* Owner4f9330::Function4f9330(CopySource4f4f00* source)
 {
-    source->CopyTo(reinterpret_cast<PathingRequestFlee*>(this));
+    source->CopyTo(this);
     return this;
 }

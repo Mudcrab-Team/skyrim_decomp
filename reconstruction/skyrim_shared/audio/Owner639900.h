@@ -4,7 +4,9 @@
 // TESForm: STANDIN EXE_RTTI
 // Function639900, Owner639900: GUESS(low) STANDIN
 // BaseFormComponent: GUESS(low) STANDIN
-// GetPickupSound, GetPutdownSound, field08, field10: GUESS(low)
+// BGSSoundDescriptorForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the sound-descriptor pointer type, declared in the header included below
+// ClearDataComponent, InitializeDataComponent: GUESS(low); the virtual names come from the exemplar header, which labels them for its own class, and this owner is not established as that class
+// GetPickupSound, GetPutdownSound, field08, field10: GUESS(low); the names and the two-pointer layout come from the exemplar 0x1db6b0, and the owner is not established as the pickup and putdown sound component
 #pragma once
 #include "BGSPickupPutdownSounds.h"
 #include <new>
