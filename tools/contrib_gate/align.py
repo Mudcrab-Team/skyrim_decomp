@@ -128,6 +128,10 @@ def main():
         exe = Path(contrib.require_exe(ctx, contrib.target_manifest(REPO))['path']).read_bytes()
     except contrib.Stop as stop:
         print(f'align: {stop}', file=sys.stderr)
+        for line in stop.data.get('errors') or []:
+            print(f'  {line}', file=sys.stderr)
+        if stop.data.get('log'):
+            print(f'  full log: {stop.data["log"]}', file=sys.stderr)
         return 2
     obj = CoffObject(Path(built['object']).read_bytes())
     funcs = candidate_functions(obj)
