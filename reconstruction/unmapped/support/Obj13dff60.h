@@ -1,0 +1,29 @@
+// Source exposure: binary-analysis (the pinned image listing).
+// Code origin: twin of the matched 0x126db00 (reconstruction/unmapped/support/Obj126db00.cpp): source copied with names replaced; the same instruction sequence, other references and offsets.
+// SPDX-License-Identifier: CC0-1.0
+// Obj13dff60, Free13dff60, s_heapReady126db00, s_free126db00, data, size, capacity: GUESS(low) STANDIN; original owner is unknown
+#pragma once
+#include <cstdint>
+
+// A global free function, used once the heap is up.
+extern void* s_heapReady126db00;
+extern void (*s_free126db00)(void*);
+
+inline void Free13dff60(void* a_memory) noexcept
+{
+    if (s_heapReady126db00 && s_free126db00) {
+        s_free126db00(a_memory);
+    }
+}
+
+// A block of memory and its sizes.
+class Obj13dff60
+{
+public:
+    std::uint8_t unk00[0x48];
+    ~Obj13dff60();
+
+    void*         data;      // 48
+    std::uint64_t size;      // 50
+    std::uint64_t capacity;  // 58
+};
