@@ -4,7 +4,7 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesobjectcell.cpp:6609
 // SetDetachTime: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // TESObjectCELL, TESForm, BaseFormComponent, ExtraDataList, EXTERIOR_DATA, LOADED_CELL_DATA, BSTArray, BGSWaterUpdateI, TESDataHandler, AddChange, RemoveChange, cellFlags, extraList, cellX, cellY, loadedData, waterObjects: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ExitReferenceListLock: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
+// ExitReferenceListLock: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); the Address Library database is permitted in docs/authorizations.md (author's permission)
 // Unload, UnloadCellMopp: CRASHLOGGER_PDB(59818@2026.10.24)
 // SetDisabled: CRASHLOGGER_PDB(59818@2026.10.24)
 // Function2c09a0, Function2c1330, Function2cc340, Function16f140, Function16f000, Function3fccc0, Function7dc990, Function5266e0, Function1c2280, Function77a9e0, Unk16f140, Unk31DEF30, Unk219E570, Unk21A05D8, UnkD8Elem, WaterObjElem, SaveLoadView, unk340, unk44, unk46, unkD8, unk108, unk16C, unk170, unk174, IsFlagBitSet, gBGSSaveLoadGame, g_unk31DEF30, g_unk21A05D8, g_unk219E570, g_dataHandler: GUESS(low) STANDIN
@@ -73,6 +73,7 @@ public:
     virtual void Unk_03();
 };
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 class TESForm : public BaseFormComponent {
 public:
     virtual void Unk_04();
@@ -112,7 +113,7 @@ struct BSTArray {
     std::uint32_t capacity;  // 08
     std::uint32_t unk0C;     // 0C
     std::uint32_t size;      // 10
-    std::uint32_t pad14;     // 14
+    std::uint32_t unk14;     // 14
 };
 
 namespace BGSWaterCollisionManager {
@@ -132,6 +133,7 @@ struct WaterObjElem {
     BGSWaterCollisionManager::BGSWaterUpdateI waterUpdate;  // 20
 };
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 class TESObjectCELL : public TESForm {
 public:
     void SetDetachTime(std::uint32_t a_time, bool a_force);

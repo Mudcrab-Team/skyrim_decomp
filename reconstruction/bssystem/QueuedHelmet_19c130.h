@@ -2,8 +2,9 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // QueuedHelmet, QueuedHelmet::~QueuedHelmet, QueuedReference, BipedAnim: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
-// QueuedFile, NiAVObject, NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
-// QueuedReferenceSecondaryBase, SubObj, FaceGenNode, RefPtrStandIn, DecRefCount, data, unk08, unk40, unk58, unk2E0, unk308, unk310, unk460, unk5B0, refCount, ptr, pad04: GUESS(low) STANDIN
+// NiAVObject, NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
+// QueuedFile: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) SYMBOLS(fo4-pdb) STANDIN
+// QueuedReferenceSecondaryBase, SubObj, FaceGenNode, RefPtrStandIn, DecRefCount, data, unk08, unk40, unk58, unk2E0, unk308, unk310, unk460, unk5B0, refCount, ptr, unk04: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>
@@ -28,7 +29,7 @@ public:
     }
 
     volatile std::uint32_t refCount;       // 0000
-    std::uint8_t           pad04[0x2774];  // 0004
+    std::uint8_t           unk04[0x2774];  // 0004
 };
 static_assert(sizeof(BipedAnim) == 0x2778, "BipedAnim size");
 
@@ -47,6 +48,7 @@ public:
     T* ptr;  // 00
 };
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 template <class T>
 class NiPointer
 {
@@ -65,6 +67,7 @@ public:
 };
 static_assert(sizeof(SubObj) == 0x288, "SubObj size");
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 class QueuedFile
 {
 public:

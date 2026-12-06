@@ -7,6 +7,7 @@
 
 #include "bssystem/QueuedReference.h"
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 class QueuedActor : public QueuedReference
 {
 public:
