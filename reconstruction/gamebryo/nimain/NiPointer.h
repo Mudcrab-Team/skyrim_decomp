@@ -1,5 +1,5 @@
 // Source exposure: mixed (community headers; the pinned image listing).
-// Code origin: original declarations; the reference count and pointer members follow the community forms and are checked by compare through their callers.
+// Code origin: adapted from the community CommonLibSSE-NG declarations and bodies and from the cited sibling bodies; the reference count and pointer members follow the community forms.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsshader/boltshader.cpp:27 (similar body: NiRefObject::IncRefCount)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/distantlodshader_decls.h:21 (similar body: NiRefObject::IncRefCount)
@@ -35,9 +35,9 @@ public:
 
     void DecRefCount()
     {
-        // Reference counts are updated atomically across engine threads. The named count
-        // reserves the stack slot that the compared releasers show (cookbook rule 29).
-        const long count = _InterlockedDecrement(reinterpret_cast<volatile long*>(&_refCount));
+        // Reference counts are updated atomically across engine threads.
+        // count: GUESS(low); the original plausibly holds the new count in a local before the test.
+        long count = _InterlockedDecrement(reinterpret_cast<volatile long*>(&_refCount));
         if (count == 0) {
             DeleteThis();
         }
