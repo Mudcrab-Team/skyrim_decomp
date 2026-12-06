@@ -4,8 +4,6 @@
 // Callee targets, offsets, sizes and static addresses: OBSERVED
 // Boundary source: CRASHLOGGER_PDB(59818@2026.10.24)
 // Helper types, member names and stand-in layouts: GUESS(low) STANDIN
-// 0x49fdc0 PtrHold_49fdc0::Op49fdc0
-// CI hash: 0x49fdc0 ?Op49fdc0@PtrHold_49fdc0@@QEAAXXZ
 // 0x71c220 PtrHold_71c220::Op71c220
 // CI hash: 0x71c220 ?Op71c220@PtrHold_71c220@@QEAAXXZ
 // 0x9b0fd0 PtrHold_9b0fd0::Op9b0fd0
@@ -25,15 +23,6 @@
 // 0x9ce2c0 PtrHold_9ce2c0::Op9ce2c0
 // CI hash: 0x9ce2c0 ?Op9ce2c0@PtrHold_9ce2c0@@QEAAXXZ
 #include "IntrusiveRefRelease.h"
-
-// Release intrusive refcounted object (0x20 bytes).
-void PtrHold_49fdc0::Op49fdc0()
-{
-    RefObj_49fdc0* p = ptr;
-    if (p && _InterlockedExchangeAdd(&p->refCount, -1) == 1) { // atomic refcount decrement
-        delete p;
-    }
-}
 
 // Release intrusive refcounted object (0x30 bytes).
 void PtrHold_71c220::Op71c220()

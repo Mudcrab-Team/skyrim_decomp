@@ -41,17 +41,6 @@ struct Inner_9cad00 {
     ~Inner_9cad00() noexcept;
 };
 
-struct RefObj_49fdc0 {
-    volatile long refCount;
-    std::uint8_t unk_mid[0x4];
-    Inner_49fd40 inner;
-    std::uint8_t unk_tail[0x17];
-};
-struct PtrHold_49fdc0 {
-    RefObj_49fdc0* ptr;
-    void Op49fdc0();
-};
-
 struct RefObj_71c220 {
     volatile long refCount;
     std::uint8_t unk_mid[0x4];

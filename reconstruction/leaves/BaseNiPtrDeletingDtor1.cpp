@@ -6,10 +6,6 @@
 // Helper types, member names and stand-in layouts: GUESS(low) STANDIN
 // 0x5c74a0 Derived_5c74a0::scalar_deleting_dtor
 // CI hash: 0x5c74a0 ??_GDerived_5c74a0@@UEAAPEAXI@Z
-// 0x5c9c40 Derived_5c9c40::scalar_deleting_dtor
-// CI hash: 0x5c9c40 ??_GDerived_5c9c40@@UEAAPEAXI@Z
-// 0x5e2000 Derived_5e2000::scalar_deleting_dtor
-// CI hash: 0x5e2000 ??_GDerived_5e2000@@UEAAPEAXI@Z
 // 0x5e6050 Derived_5e6050::scalar_deleting_dtor
 // CI hash: 0x5e6050 ??_GDerived_5e6050@@UEAAPEAXI@Z
 // 0x85e090 Derived_85e090::scalar_deleting_dtor
@@ -28,18 +24,8 @@
 // CI hash: 0x8d5d80 ??_GDerived_8d5d80@@UEAAPEAXI@Z
 // 0x983760 Derived_983760::scalar_deleting_dtor
 // CI hash: 0x983760 ??_GDerived_983760@@UEAAPEAXI@Z
-// 0xf63150 Derived_f63150::scalar_deleting_dtor
-// CI hash: 0xf63150 ??_GDerived_f63150@@UEAAPEAXI@Z
-// 0xf64470 Derived_f64470::scalar_deleting_dtor
-// CI hash: 0xf64470 ??_GDerived_f64470@@UEAAPEAXI@Z
-// 0xf6a170 Derived_f6a170::scalar_deleting_dtor
-// CI hash: 0xf6a170 ??_GDerived_f6a170@@UEAAPEAXI@Z
 // 0xf765a0 Derived_f765a0::scalar_deleting_dtor
 // CI hash: 0xf765a0 ??_GDerived_f765a0@@UEAAPEAXI@Z
-// 0xf852a0 Derived_f852a0::scalar_deleting_dtor
-// CI hash: 0xf852a0 ??_GDerived_f852a0@@UEAAPEAXI@Z
-// 0xf85eb0 Derived_f85eb0::scalar_deleting_dtor
-// CI hash: 0xf85eb0 ??_GDerived_f85eb0@@UEAAPEAXI@Z
 // 0xf8a580 Derived_f8a580::scalar_deleting_dtor
 // CI hash: 0xf8a580 ??_GDerived_f8a580@@UEAAPEAXI@Z
 // 0xf97e50 Derived_f97e50::scalar_deleting_dtor
@@ -57,24 +43,6 @@ Derived_5c74a0::Derived_5c74a0() {}
 
 // Trigger scalar deleting destructor emission for Derived_5c74a0.
 void BaseNiPtrDeletingDtor1::Delete_5c74a0(Derived_5c74a0* p)
-{
-    delete p;
-}
-
-// Anchor vftable and emit EH scalar deleting destructor with NiPointer release.
-Derived_5c9c40::Derived_5c9c40() {}
-
-// Trigger scalar deleting destructor emission for Derived_5c9c40.
-void BaseNiPtrDeletingDtor1::Delete_5c9c40(Derived_5c9c40* p)
-{
-    delete p;
-}
-
-// Anchor vftable and emit EH scalar deleting destructor with NiPointer release.
-Derived_5e2000::Derived_5e2000() {}
-
-// Trigger scalar deleting destructor emission for Derived_5e2000.
-void BaseNiPtrDeletingDtor1::Delete_5e2000(Derived_5e2000* p)
 {
     delete p;
 }
@@ -161,55 +129,10 @@ void BaseNiPtrDeletingDtor1::Delete_983760(Derived_983760* p)
 }
 
 // Anchor vftable and emit EH scalar deleting destructor with NiPointer release.
-Derived_f63150::Derived_f63150() {}
-
-// Trigger scalar deleting destructor emission for Derived_f63150.
-void BaseNiPtrDeletingDtor1::Delete_f63150(Derived_f63150* p)
-{
-    delete p;
-}
-
-// Anchor vftable and emit EH scalar deleting destructor with NiPointer release.
-Derived_f64470::Derived_f64470() {}
-
-// Trigger scalar deleting destructor emission for Derived_f64470.
-void BaseNiPtrDeletingDtor1::Delete_f64470(Derived_f64470* p)
-{
-    delete p;
-}
-
-// Anchor vftable and emit EH scalar deleting destructor with NiPointer release.
-Derived_f6a170::Derived_f6a170() {}
-
-// Trigger scalar deleting destructor emission for Derived_f6a170.
-void BaseNiPtrDeletingDtor1::Delete_f6a170(Derived_f6a170* p)
-{
-    delete p;
-}
-
-// Anchor vftable and emit EH scalar deleting destructor with NiPointer release.
 Derived_f765a0::Derived_f765a0() {}
 
 // Trigger scalar deleting destructor emission for Derived_f765a0.
 void BaseNiPtrDeletingDtor1::Delete_f765a0(Derived_f765a0* p)
-{
-    delete p;
-}
-
-// Anchor vftable and emit EH scalar deleting destructor with NiPointer release.
-Derived_f852a0::Derived_f852a0() {}
-
-// Trigger scalar deleting destructor emission for Derived_f852a0.
-void BaseNiPtrDeletingDtor1::Delete_f852a0(Derived_f852a0* p)
-{
-    delete p;
-}
-
-// Anchor vftable and emit EH scalar deleting destructor with NiPointer release.
-Derived_f85eb0::Derived_f85eb0() {}
-
-// Trigger scalar deleting destructor emission for Derived_f85eb0.
-void BaseNiPtrDeletingDtor1::Delete_f85eb0(Derived_f85eb0* p)
 {
     delete p;
 }

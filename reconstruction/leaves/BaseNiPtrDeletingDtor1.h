@@ -95,17 +95,6 @@ struct Derived_5c74a0 : Base_5bccd0_98 {
     Derived_5c74a0();
 };
 
-struct Derived_5c9c40 : Base_5bccd0_90 {
-    NiPtr_8 sp;
-    Derived_5c9c40();
-};
-
-struct Derived_5e2000 : Base_15355b0_ed0 {
-    NiPtr_8 sp;
-    std::uint8_t unk_tail[0x8];
-    Derived_5e2000();
-};
-
 struct Derived_5e6050 : Base_5bccd0_90 {
     NiPtr_8 sp;
     std::uint8_t unk_tail[0x18];
@@ -160,38 +149,10 @@ struct Derived_983760 : Base_556240_20 {
     Derived_983760();
 };
 
-struct Derived_f63150 : Base_ef82c0_48 {
-    NiPtr_8 sp;
-    Derived_f63150();
-};
-
-struct Derived_f64470 : Base_f6e600_38 {
-    NiPtr_8 sp;
-    std::uint8_t unk_tail[0x8];
-    Derived_f64470();
-};
-
-struct Derived_f6a170 : Base_ef82c0_48 {
-    NiPtr_8 sp;
-    Derived_f6a170();
-};
-
 struct Derived_f765a0 : Base_f6e600_20 {
     NiPtr_8 sp;
     std::uint8_t unk_tail[0x10];
     Derived_f765a0();
-};
-
-struct Derived_f852a0 : Base_f6e600_28 {
-    NiPtr_8 sp;
-    std::uint8_t unk_tail[0x8];
-    Derived_f852a0();
-};
-
-struct Derived_f85eb0 : Base_f6e600_28 {
-    NiPtr_8 sp;
-    std::uint8_t unk_tail[0x8];
-    Derived_f85eb0();
 };
 
 struct Derived_f8a580 : Base_ef82c0_48 {
@@ -221,8 +182,6 @@ struct Derived_faa120 : Base_fa1360_30 {
 
 struct BaseNiPtrDeletingDtor1 {
     static void Delete_5c74a0(Derived_5c74a0* p);
-    static void Delete_5c9c40(Derived_5c9c40* p);
-    static void Delete_5e2000(Derived_5e2000* p);
     static void Delete_5e6050(Derived_5e6050* p);
     static void Delete_85e090(Derived_85e090* p);
     static void Delete_8a3d60(Derived_8a3d60* p);
@@ -232,12 +191,7 @@ struct BaseNiPtrDeletingDtor1 {
     static void Delete_8d2f90(Derived_8d2f90* p);
     static void Delete_8d5d80(Derived_8d5d80* p);
     static void Delete_983760(Derived_983760* p);
-    static void Delete_f63150(Derived_f63150* p);
-    static void Delete_f64470(Derived_f64470* p);
-    static void Delete_f6a170(Derived_f6a170* p);
     static void Delete_f765a0(Derived_f765a0* p);
-    static void Delete_f852a0(Derived_f852a0* p);
-    static void Delete_f85eb0(Derived_f85eb0* p);
     static void Delete_f8a580(Derived_f8a580* p);
     static void Delete_f97e50(Derived_f97e50* p);
     static void Delete_f98100(Derived_f98100* p);
