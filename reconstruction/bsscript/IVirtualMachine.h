@@ -1,12 +1,13 @@
 // Source exposure: mixed (pinned image listing and its RTTI; community declarations).
 // Code origin: original reconstruction written from the pinned image listing; declarations from CommonLibSSE-NG.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BSScript, BSScript::ObjectBindPolicy, BSScript::IObjectHandlePolicy: EXE_RTTI
+// BSScript, BSScript::ObjectBindPolicy: EXE_RTTI
 // IVirtualMachine, GetScriptObjectType2, GetTypeIDForScriptObject, CreateObject2, FindBoundObject, GetObjectHandlePolicy1, GetObjectBindPolicy1: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// IObjectHandlePolicy, HandleIsType, EmptyHandle, GetHandleForObject, ObjectBindPolicy, BindObject, BindID, PackHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ObjectTypeInfo, Object, IncRef, DecRef, name, type, BSTSmartPointer, BSFixedString, VMHandle, VMTypeID, IsObject, GetTypeInfo, GetUnmangledRawType, SetObject, FORMTYPE: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// IObjectHandlePolicy, HandleIsType, IsHandleObjectAvailable, EmptyHandle, GetHandleForObject, ObjectBindPolicy, BindObject, BindID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ObjectTypeInfo, Object, IncRef, DecRef, name, type, BSTSmartPointer, get, BSFixedString, c_str, VMHandle, VMTypeID, FORMTYPE: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// The other IVirtualMachine slot names (01 to 2F): COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Object::DecRef, Object::~Object, ObjectBindPolicy::BindObject, MemoryManager::EnsureInit: CRASHLOGGER_PDB(59818@2026.10.24)
-// MemoryManager, MemoryManager::Deallocate, MemoryManager::Instance, g_memoryManager, g_memoryManagerGuard, refCount, PackObject, GetObjectTypeInfo: GUESS(low)
+// MemoryManager, MemoryManager::Deallocate, MemoryManager::Instance, g_memoryManager, g_memoryManagerGuard, refCount, ptr, data, unk00, unk04, unk10, PackObject, GetObjectTypeInfo: GUESS(low)
 // The script machine interfaces that move a native object into a script value: the machine, its handle and bind
 // policies, the reference-counted script class and object, and the per-type packer.
 #pragma once
@@ -102,8 +103,9 @@ namespace BSScript
         void          IncRef() { _InterlockedIncrement(&refCount); }         // interlocked: other threads share the class
         std::uint32_t DecRef() { return _InterlockedDecrement(&refCount); }  // interlocked: other threads share the class
 
+        // volatile: changed by other threads with the interlocked increment and decrement above
         volatile long refCount;   // 00
-        std::uint32_t pad04;      // 04
+        std::uint32_t unk04;      // 04
         BSFixedString name;       // 08
         std::uint8_t  unk10[0x28];  // 10
     };
