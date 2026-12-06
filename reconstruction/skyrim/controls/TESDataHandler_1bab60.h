@@ -12,6 +12,7 @@
 #include <cstdint>
 
 // 51 virtual slots precede SetFormEditorID.
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 class TESObjectCELL {
 public:
     static void* operator new(std::size_t a_size)
@@ -42,6 +43,7 @@ public:
 static_assert(offsetof(TESObjectCELL, cellFlags) == 0x40, "cell flags offset");
 static_assert(sizeof(TESObjectCELL) == 0x148, "cell size");
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 class TESWorldSpace {
 public:
     TESObjectCELL* CellAtCoordinates(std::int32_t a_x, std::int32_t a_y);

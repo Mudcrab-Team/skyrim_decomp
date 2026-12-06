@@ -48,6 +48,7 @@ public:
     T* ptr;  // 00
 };
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 template <class T>
 class NiPointer
 {
@@ -66,6 +67,7 @@ public:
 };
 static_assert(sizeof(SubObj) == 0x288, "SubObj size");
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 class QueuedFile
 {
 public:

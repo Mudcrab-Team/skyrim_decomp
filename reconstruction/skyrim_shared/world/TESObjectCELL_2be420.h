@@ -73,6 +73,7 @@ public:
     virtual void Unk_03();
 };
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 class TESForm : public BaseFormComponent {
 public:
     virtual void Unk_04();
@@ -132,6 +133,7 @@ struct WaterObjElem {
     BGSWaterCollisionManager::BGSWaterUpdateI waterUpdate;  // 20
 };
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 class TESObjectCELL : public TESForm {
 public:
     void SetDetachTime(std::uint32_t a_time, bool a_force);

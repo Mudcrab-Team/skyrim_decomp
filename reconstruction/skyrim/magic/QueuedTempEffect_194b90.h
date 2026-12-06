@@ -60,6 +60,7 @@ public:
 };
 static_assert(offsetof(BSTempEffect, refCount) == 0x08, "BSTempEffect::refCount offset");
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 template <class T>
 class NiPointer
 {

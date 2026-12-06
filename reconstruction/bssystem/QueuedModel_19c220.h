@@ -26,6 +26,7 @@ public:
     virtual ~QueuedHandlesSecondaryBase();  // 00
 };
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 class BSQueuedHandles : public QueuedHandlesPrimaryBase, public QueuedHandlesSecondaryBase
 {
 public:

@@ -33,6 +33,7 @@ public:
     void Function2b0850(float* a_minHeight);
 };
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 class TESObjectCELL
 {
 public:
