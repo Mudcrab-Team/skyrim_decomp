@@ -41,7 +41,6 @@ struct Tag_3f0880;
 struct Tag_3f4560;
 struct Tag_5be9a0;
 struct Tag_5bea30;
-struct Tag_5f2390;
 struct Tag_6d07c0;
 struct Tag_735990;
 struct Tag_eb40b0;
@@ -57,7 +56,6 @@ struct SimpleListDeletingDtor {
     static void Delete_3f4560(SimpleListNode<Tag_3f4560*>* p);
     static void Delete_5be9a0(SimpleListNode<Tag_5be9a0*>* p);
     static void Delete_5bea30(SimpleListNode<Tag_5bea30*>* p);
-    static void Delete_5f2390(SimpleListNode<Tag_5f2390*>* p);
     static void Delete_6d07c0(SimpleListNode<Tag_6d07c0*>* p);
     static void Delete_735990(SimpleListNode<Tag_735990*>* p);
     static void Delete_eb40b0(SimpleListNode<Tag_eb40b0*>* p);

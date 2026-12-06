@@ -26,8 +26,6 @@
 // CI hash: 0x5be9a0 ??_G?$SimpleListNode@PEAUTag_5be9a0@@@@QEAAPEAXI@Z
 // 0x5bea30 SimpleListNode<Tag_5bea30*>::scalar_deleting_dtor
 // CI hash: 0x5bea30 ??_G?$SimpleListNode@PEAUTag_5bea30@@@@QEAAPEAXI@Z
-// 0x5f2390 SimpleListNode<Tag_5f2390*>::scalar_deleting_dtor
-// CI hash: 0x5f2390 ??_G?$SimpleListNode@PEAUTag_5f2390@@@@QEAAPEAXI@Z
 // 0x6d07c0 SimpleListNode<Tag_6d07c0*>::scalar_deleting_dtor
 // CI hash: 0x6d07c0 ??_G?$SimpleListNode@PEAUTag_6d07c0@@@@QEAAPEAXI@Z
 // 0x735990 SimpleListNode<Tag_735990*>::scalar_deleting_dtor
@@ -92,12 +90,6 @@ void SimpleListDeletingDtor::Delete_5be9a0(SimpleListNode<Tag_5be9a0*>* p)
 
 // Trigger scalar deleting destructor emission for SimpleListNode<Tag_5bea30*>.
 void SimpleListDeletingDtor::Delete_5bea30(SimpleListNode<Tag_5bea30*>* p)
-{
-    delete p;
-}
-
-// Trigger scalar deleting destructor emission for SimpleListNode<Tag_5f2390*>.
-void SimpleListDeletingDtor::Delete_5f2390(SimpleListNode<Tag_5f2390*>* p)
 {
     delete p;
 }
