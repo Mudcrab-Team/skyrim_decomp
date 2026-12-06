@@ -39,7 +39,6 @@ struct HeapArray : HeapArrayStorage<T>, ArrayBase {
 };
 
 struct Elem_17e070 { unsigned value; };
-struct Elem_3287b0 { unsigned value; };
 struct Elem_78bb20 { unsigned value; };
 struct Elem_804e50 { unsigned value; };
 

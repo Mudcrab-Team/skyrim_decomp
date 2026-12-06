@@ -21,8 +21,6 @@
 // CI hash: 0x1c73b0 ?Push@?$HeapArray@PEAUElem_1c73b0@BSTArrayPush_01_ns@@@BSTArrayPush_01_ns@@QEAAIAEBQEAUElem_1c73b0@2@@Z
 // 0x1d6940 BSTArrayPush_01_ns::HeapArray::Push
 // CI hash: 0x1d6940 ?Push@?$HeapArray@PEAUElem_1d6940@BSTArrayPush_01_ns@@@BSTArrayPush_01_ns@@QEAAIAEBQEAUElem_1d6940@2@@Z
-// 0x1da3e0 BSTArrayPush_01_ns::HeapArray::Push
-// CI hash: 0x1da3e0 ?Push@?$HeapArray@PEAUElem_1da3e0@BSTArrayPush_01_ns@@@BSTArrayPush_01_ns@@QEAAIAEBQEAUElem_1da3e0@2@@Z
 // 0x1eee70 BSTArrayPush_01_ns::HeapArray::Push
 // CI hash: 0x1eee70 ?Push@?$HeapArray@PEAUElem_1eee70@BSTArrayPush_01_ns@@@BSTArrayPush_01_ns@@QEAAIAEBQEAUElem_1eee70@2@@Z
 // 0x240830 BSTArrayPush_01_ns::HeapArray::Push
@@ -39,10 +37,6 @@
 // CI hash: 0x2808e0 ?Push@?$HeapArray@PEAUElem_2808e0@BSTArrayPush_01_ns@@@BSTArrayPush_01_ns@@QEAAIAEBQEAUElem_2808e0@2@@Z
 // 0x285980 BSTArrayPush_01_ns::HeapArray::Push
 // CI hash: 0x285980 ?Push@?$HeapArray@PEAUElem_285980@BSTArrayPush_01_ns@@@BSTArrayPush_01_ns@@QEAAIAEBQEAUElem_285980@2@@Z
-// 0x28e540 BSTArrayPush_01_ns::HeapArray::Push
-// CI hash: 0x28e540 ?Push@?$HeapArray@PEAUElem_28e540@BSTArrayPush_01_ns@@@BSTArrayPush_01_ns@@QEAAIAEBQEAUElem_28e540@2@@Z
-// 0x29cd80 BSTArrayPush_01_ns::HeapArray::Push
-// CI hash: 0x29cd80 ?Push@?$HeapArray@PEAUElem_29cd80@BSTArrayPush_01_ns@@@BSTArrayPush_01_ns@@QEAAIAEBQEAUElem_29cd80@2@@Z
 // 0x2d3bc0 BSTArrayPush_01_ns::HeapArray::Push
 // CI hash: 0x2d3bc0 ?Push@?$HeapArray@PEAUElem_2d3bc0@BSTArrayPush_01_ns@@@BSTArrayPush_01_ns@@QEAAIAEBQEAUElem_2d3bc0@2@@Z
 // 0x2d3c30 BSTArrayPush_01_ns::HeapArray::Push
@@ -81,7 +75,6 @@ template unsigned HeapArray<Elem_1b4710*>::Push(Elem_1b4710* const&);
 template unsigned HeapArray<Elem_1b4780*>::Push(Elem_1b4780* const&);
 template unsigned HeapArray<Elem_1c73b0*>::Push(Elem_1c73b0* const&);
 template unsigned HeapArray<Elem_1d6940*>::Push(Elem_1d6940* const&);
-template unsigned HeapArray<Elem_1da3e0*>::Push(Elem_1da3e0* const&);
 template unsigned HeapArray<Elem_1eee70*>::Push(Elem_1eee70* const&);
 template unsigned HeapArray<Elem_240830*>::Push(Elem_240830* const&);
 template unsigned HeapArray<Elem_2408a0*>::Push(Elem_2408a0* const&);
@@ -90,8 +83,6 @@ template unsigned HeapArray<Elem_240980*>::Push(Elem_240980* const&);
 template unsigned HeapArray<Elem_24a730*>::Push(Elem_24a730* const&);
 template unsigned HeapArray<Elem_2808e0*>::Push(Elem_2808e0* const&);
 template unsigned HeapArray<Elem_285980*>::Push(Elem_285980* const&);
-template unsigned HeapArray<Elem_28e540*>::Push(Elem_28e540* const&);
-template unsigned HeapArray<Elem_29cd80*>::Push(Elem_29cd80* const&);
 template unsigned HeapArray<Elem_2d3bc0*>::Push(Elem_2d3bc0* const&);
 template unsigned HeapArray<Elem_2d3c30*>::Push(Elem_2d3c30* const&);
 template unsigned HeapArray<Elem_2d3ca0*>::Push(Elem_2d3ca0* const&);

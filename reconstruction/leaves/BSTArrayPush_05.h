@@ -54,7 +54,6 @@ struct Elem_769d30;
 struct Elem_769da0;
 struct Elem_769e10;
 struct Elem_7b1e40;
-struct Elem_7c32d0;
 struct Elem_7e1110;
 struct Elem_804de0;
 struct Elem_86f320;
