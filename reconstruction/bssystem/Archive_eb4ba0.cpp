@@ -1,13 +1,11 @@
 // Source exposure: mixed (community headers, symbol tables, sibling source, and the pinned image listing).
-// Code origin: adapted. LookupExtensionType, TestBit and Archive::OpenFile are adapted from the cited sibling source; the other bodies were written from the functions' observed behaviour, with names from the label lines in the header.
+// Code origin: adapted. LookupExtensionType and TestBit are adapted from the cited sibling source; the other bodies were written from the functions' observed behaviour, with names from the label lines in the header.
 // Sibling pins: permitted by AGENTS.md, 'Keep private inputs private'.
-// Adapted bodies: LookupExtensionType, TestBit, Archive::OpenFile (momusdigital/fnv_decomp@2b07cb3e src/bssystem/archive.cpp:1136, :2020, :2114; momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:1295; momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422)
+// Adapted bodies: LookupExtensionType, TestBit (momusdigital/fnv_decomp@2b07cb3e src/bssystem/archive.cpp:1136; momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:1295; momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 (similar body: TestBit)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bssystem/archive.cpp:1136 (similar body: LookupExtensionType)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:1295 (similar body: LookupExtensionType)
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bssystem/archive.cpp:2020 (similar body: Archive::OpenFile)
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bssystem/archive.cpp:2114 (similar body: Archive::OpenFile)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0xeb4d80 ArchiveManager::GetArchive
 // CI hash: 0xeb4d80 ?GetArchive@ArchiveManager@@SAPEAVArchive@@PEBD@Z
@@ -37,8 +35,6 @@
 // CI hash: 0xeb8380 ?FindDirectory@Archive@@QEAA_NAEBUBSHash@@PEA_KPEBD@Z
 // 0xeb8500 Archive::FindFile
 // CI hash: 0xeb8500 ?FindFile@Archive@@QEAA_N_KAEBUBSHash@@PEA_KPEBD_N@Z
-// 0xeb8890 Archive::OpenFile
-// CI hash: 0xeb8890 ?OpenFile@Archive@@QEAAPEAVArchiveFile@@PEAUBSFileEntry@@_KPEBD@Z
 // 0xeb8a00 Archive::UnkEB8A00
 // CI hash: 0xeb8a00 ?UnkEB8A00@Archive@@QEAAPEAUBSFileEntry@@AEBUBSHash@@0PEBD@Z
 // 0xeb8aa0 Archive::UnkEB8AA0
@@ -210,25 +206,19 @@ std::uint32_t LookupExtensionType(const char* a_ext)
     return 0x100;
 }
 
-// CheckRetain: GUESS(low); whether the setting keeps a section resident; 1 defers to the archive's own flag.
-static bool CheckRetain(bool a_archiveFlag, std::int32_t a_iniFlag)
-{
-    if (a_iniFlag == 1) {
-        return a_archiveFlag;
-    }
-    return a_iniFlag != 0;
-}
-
 void ArchiveManager::UnkEB73B0()
 {
     if (gArchiveArray && !gArchiveArray->empty()) {
         auto end = gArchiveArray->end();
         for (auto it = gArchiveArray->begin(); it != end; ++it) {
-            if (!CheckRetain(((*it)->flags & 8) != 0, gRetainDirectories)) {
+            bool keepDirectories = gRetainDirectories == 1 ? ((*it)->flags & 8) != 0 : gRetainDirectories != 0;
+            if (!keepDirectories) {
                 (*it)->UnkEB92D0();
             }
-            if (!CheckRetain(((*it)->flags & 0x10) != 0, gRetainDirectoryNames)) {
-                (*it)->UnkEB93B0(CheckRetain(((*it)->flags & 0x20) != 0, gRetainFileNames));
+            bool keepNames = gRetainDirectoryNames == 1 ? ((*it)->flags & 0x10) != 0 : gRetainDirectoryNames != 0;
+            if (!keepNames) {
+                bool keepFiles = gRetainFileNames == 1 ? ((*it)->flags & 0x20) != 0 : gRetainFileNames != 0;
+                (*it)->UnkEB93B0(keepFiles);
             }
         }
     }
@@ -288,7 +278,6 @@ bool Archive::FindDirectory(const BSHash& a_dirHash, std::uint64_t* a_outDirInde
     return found;
 }
 
-// TestBit: GUESS(low); a flag-bit test. The name is chosen here; a helper of the same shape exists in the sibling source cited in Adapted bodies, so it is a kept helper and not a split made for readability (R34 note).
 static inline bool TestBit(std::uint32_t a_flags, std::uint32_t a_bit)
 {
     return ((a_flags >> a_bit) & 1) != 0;
@@ -346,20 +335,6 @@ bool Archive::FindFile(std::uint64_t a_dirIndex, const BSHash& a_fileHash, std::
         }
     }
     return found;
-}
-
-// Opens a file from its entry.
-ArchiveFile* Archive::OpenFile(BSFileEntry* a_entry, std::uint64_t a_bufferSize, const char* a_fileName)
-{
-    ArchiveFile* archiveFile = nullptr;
-    if (a_entry && IsFileEntryValid(a_entry, false)) {
-        if (TestBit(flags, 2) == TestBit(a_entry->size, 30)) {
-            archiveFile = new ArchiveFile(a_fileName, this, a_entry->offset & 0x7FFFFFFFu, a_entry->size & 0x3FFFFFFFu, static_cast<std::uint32_t>(a_bufferSize));
-        } else {
-            archiveFile = new CompressedArchiveFile(a_fileName, this, a_entry->offset & 0x7FFFFFFFu, a_entry->size & 0x3FFFFFFFu, static_cast<std::uint32_t>(a_bufferSize));
-        }
-    }
-    return archiveFile;
 }
 
 // Finds the entry of a file by directory and file hash.
