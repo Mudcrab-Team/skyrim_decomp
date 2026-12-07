@@ -1,9 +1,13 @@
 // Source exposure: mixed (community headers, symbol tables, sibling source, and the pinned image listing).
-// Code origin: adapted. The NiRefObject destructor and DeleteThis bodies are adapted from CommonLibSSE-NG; the layouts and member names with a community label below follow it; every other body in this header was written from the functions' observed behaviour, and the other names carry the label lines below.
+// Code origin: adapted. The NiRefObject destructor and DeleteThis bodies are adapted from CommonLibSSE-NG, and TestBit from the cited sibling source; the layouts and member names with a community label below follow it; every other body in this header was written from the functions' observed behaviour, and the other names carry the label lines below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: NiRefObject::{~NiRefObject, DeleteThis} (src/RE/N/NiRefObject.cpp)
+// Adapted bodies: NiRefObject::{~NiRefObject, DeleteThis} (src/RE/N/NiRefObject.cpp); TestBit (momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422); LookupExtensionType (declared here, body in Archive_eb4ba0.cpp)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 (similar body: TestBit)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bssystem/archive.cpp:1136 (similar body: LookupExtensionType)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:1295 (similar body: LookupExtensionType)
+// Sibling pins: permitted by AGENTS.md ('Keep private inputs private'): momusdigital/fnv_decomp@2b07cb3e and momusdigital/f3_decomp@f5bac1b5, both CC0-1.0.
 // Written from observed behaviour: BSHash::{Value, Compare}, Archive::IsFileEntryValid, BSTArray::{empty, begin, end}
-// Archive, Archive::~Archive, BSArchive, BSArchiveHeader, BSFile, NiFile, NiBinaryStream, NiRefObject, NiPointer, BSTArray, BSTArrayBase, BSTArrayHeapAllocator, directories, archiveType, isGood: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Archive, Archive::~Archive, BSArchive, BSArchiveHeader, BSFile, NiFile, NiBinaryStream, NiRefObject, NiPointer, BSTArray, BSTArrayBase, BSTArrayHeapAllocator, directories, archiveType, isGood, NiRefObject::~NiRefObject, NiRefObject::DeleteThis: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // tag, version, headerSize, flags, directoryNamesLength, fileNamesLength, BSArchiveHeader::files: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiBinaryStream::good, NiBinaryStream::seek, NiBinaryStream::tell, NiBinaryStream::get_info, NiBinaryStream::set_endian_swap, ReadFn, WriteFn, _absoluteCurrentPos, _readFn, _writeFn: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiFile::good, NiFile::seek, NiFile::get_info, NiFile::set_endian_swap, NiFile::size, bufferAllocSize, bufferReadSize, pos, buffer, file, mode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -11,19 +15,18 @@
 // useAuxBuffer, auxBuffer, auxTrueFilePos, auxBufferMinIndex, auxBufferMaxIndex, fileName, result, ioSize, trueFilePos, fileSize, virtualAlloc, unk179, unk17A: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // data, capacity, empty, begin, end, BSTArrayBase::size, unk1C0, unk1C8, unk210, unk218, unk220, unk228: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSHash, BSDirectoryEntry, BSFileEntry, ArchiveManager, FileFinder: SYMBOLS(tesv-2013-map)
-// ArchiveFile: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// Archive::OpenFile, LookupExtensionType, SetBufferSize: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// LookupExtensionType: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // LookupExtensionType, TestBit: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
 // Archive::FindFile(BSHash&, BSHash&, std::uint64_t&, std::uint64_t&, const char*): CRASHLOGGER_PDB(59818@2026.10.24)
 // first, last, secondToLast, length, crc, packed, nameHash, dirHash, Value, Compare, WildCardCompare: GUESS(low)
 // BSDirectoryEntry::count, BSDirectoryEntry::files, BSFileEntry::size, BSFileEntry::offset, ext, type: GUESS(low)
-// FileFinder::Functioneb3a20: GUESS(low)
+// FileFinder::Functioneb3a20, Archive::FindFile(std::uint64_t, const BSHash&, std::uint64_t*, const char*, bool): GUESS(low)
 // debugInfo, lockCount, recursionCount, owningThread, lockSemaphore, spinCount: GUESS(low)
-// ArchiveExtension, NormalizeArchivePath, GetArchiveTypeFromPath, HashArchivePath, WildCardMatch: GUESS(low)
+// ArchiveExtension, GetArchiveTypeFromPath, WildCardMatch: GUESS(low)
 // IsFileEntryValid, BSCriticalSectionStorage, lastDirIndex, lastFileIndex, lock, statusFlags, directoryCount: GUESS(low)
-// ArchiveManager::GetArchive, ArchiveManager::RemoveArchive, ArchiveManager::RemoveArchive(Archive*), ArchiveManager::GetArchiveFile, ArchiveManager::FindArchiveWithFile, ArchiveManager::HasArchiveFile, ArchiveManager::GetArchiveFromFile: GUESS(low)
-// ArchiveManager::UnkEB73B0, Archive::FindDirectory, Archive::UnkEB7F30, Archive::UnkEB8A00, Archive::UnkEB8AA0, Archive::UnkEB8B10, Archive::UnkEB8BD0, Archive::UnkEB91E0, Archive::UnkEB92D0, Archive::UnkEB93B0, Archive::GetFileName, BSArchive::UnkEC4A40: GUESS(low)
-// gArchiveExtensions, gExtraArchive, gFileFinder, gArchiveArray, gUnkArchiveFlag6B0, gRetainDirectories, gRetainDirectoryNames, gRetainFileNames, unk17C: GUESS(low)
+// ArchiveManager::GetArchive, ArchiveManager::RemoveArchive, ArchiveManager::RemoveArchive(Archive*), ArchiveManager::FindArchiveWithFile, ArchiveManager::HasArchiveFile: GUESS(low)
+// ArchiveManager::UnkEB73B0, Archive::FindDirectory, Archive::UnkEB7F30, Archive::UnkEB8A00, Archive::UnkEB8AA0, Archive::UnkEB8B10, Archive::UnkEB8BD0, Archive::UnkEB91E0, Archive::UnkEB92D0, Archive::UnkEB93B0, Archive::GetFileName: GUESS(low)
+// gArchiveExtensions, gFileFinder, gArchiveArray, gUnkArchiveFlag6B0, gRetainDirectories, gRetainDirectoryNames, gRetainFileNames, unk17C: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -34,7 +37,6 @@
 #include "gamebryo/nimain/NiPointer.h"
 
 class Archive;
-class ArchiveFile;
 
 extern "C" __declspec(dllimport) int __cdecl _stricmp(const char* a_lhs, const char* a_rhs);
 extern "C" __declspec(dllimport) int __cdecl _splitpath_s(const char* a_path, char* a_drive, std::size_t a_driveCount, char* a_dir, std::size_t a_dirCount, char* a_fname, std::size_t a_fnameCount, char* a_ext, std::size_t a_extCount);
@@ -121,8 +123,6 @@ public:
     virtual void Unk_10();  // 10
     virtual void Unk_11();  // 11
     virtual void Unk_12();  // 12
-
-    bool SetBufferSize(std::uint32_t a_size);
 
     bool useAuxBuffer;               // 048
     char* auxBuffer;                 // 050
@@ -213,11 +213,15 @@ static_assert(sizeof(BSArchiveHeader) == 0x24, "BSArchiveHeader size");
 class BSArchive : public BSArchiveHeader
 {
 public:
-    bool UnkEC4A40(const char* a_path);  // 0xec4a40
-
     BSDirectoryEntry* directories;       // 28
 };
 static_assert(sizeof(BSArchive) == 0x30, "BSArchive size");
+
+// Whether bit a_bit of a flag word is set.
+inline bool TestBit(std::uint32_t a_flags, std::uint32_t a_bit)
+{
+    return ((a_flags >> a_bit) & 1) != 0;
+}
 
 class Archive : public BSArchive, public BSFile, public NiRefObject
 {
@@ -233,8 +237,8 @@ public:
     bool IsFileEntryValid(BSFileEntry* a_file, bool a_ignore) const
     {
         if (!a_ignore) {
-            bool compressed = (a_file->offset & 0x80000000u) != 0;
-            if (compressed != ((statusFlags & 8) != 0)) {
+            bool compressed = TestBit(a_file->offset, 31);
+            if (compressed != TestBit(statusFlags, 3)) {
                 return false;
             }
         }
@@ -243,7 +247,6 @@ public:
         }
         return true;
     }
-    ArchiveFile* OpenFile(std::uint64_t a_dirIndex, std::uint64_t a_fileIndex, std::uint64_t a_bufferSize, const char* a_fileName);
     BSFileEntry* UnkEB8A00(const BSHash& a_dirHash, const BSHash& a_fileHash, const char* a_path);
     bool UnkEB8AA0(std::uint64_t a_dirIndex, const BSHash& a_fileHash, const char* a_fileName);
     bool UnkEB8B10(const BSHash& a_dirHash, const BSHash& a_fileHash, const char* a_fileName);
@@ -311,21 +314,16 @@ public:
     static Archive* GetArchive(const char* a_archiveName);
     static bool RemoveArchive(Archive* a_archive);
     static bool RemoveArchive(const char* a_archiveName);
-    static ArchiveFile* GetArchiveFile(const char* a_path, std::uint64_t a_bufferSize, std::uint32_t a_archiveType);
     static Archive* FindArchiveWithFile(const char* a_path, std::uint32_t a_archiveType);
     static bool HasArchiveFile(const char* a_path, std::uint32_t a_archiveType);
-    static Archive* GetArchiveFromFile(const char* a_fileName);
     static bool WildCardMatch(const char* a_searchName, const BSHash* a_hash);
     static void UnkEB73B0();
 };
 
-const char* NormalizeArchivePath(const char* a_path);
 std::uint32_t GetArchiveTypeFromPath(const char* a_path);
 std::uint32_t LookupExtensionType(const char* a_ext);
-void HashArchivePath(const char* a_path, BSHash* a_dirHash, BSHash* a_fileHash);
 
 extern ArchiveExtension gArchiveExtensions[29];
-extern NiPointer<Archive> gExtraArchive;
 
 extern FileFinder* gFileFinder;
 extern BSTArray<NiPointer<Archive>>* gArchiveArray;

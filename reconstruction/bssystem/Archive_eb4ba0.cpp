@@ -1,26 +1,19 @@
 // Source exposure: mixed (community headers, symbol tables, sibling source, and the pinned image listing).
-// Code origin: adapted. LookupExtensionType and TestBit are adapted from the cited sibling source; the other bodies were written from the functions' observed behaviour, with names from the label lines in the header.
+// Code origin: adapted. LookupExtensionType is adapted from the cited sibling source; the other bodies were written from the functions' observed behaviour, with names from the label lines in the header.
 // Sibling pins: permitted by AGENTS.md, 'Keep private inputs private'.
-// Adapted bodies: LookupExtensionType, TestBit (momusdigital/fnv_decomp@2b07cb3e src/bssystem/archive.cpp:1136; momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:1295; momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422)
+// Adapted bodies: LookupExtensionType (momusdigital/fnv_decomp@2b07cb3e src/bssystem/archive.cpp:1136; momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:1295)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 (similar body: TestBit)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bssystem/archive.cpp:1136 (similar body: LookupExtensionType)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:1295 (similar body: LookupExtensionType)
 // LookupExtensionType: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// LookupExtensionType, TestBit: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
+// LookupExtensionType: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0xeb4d80 ArchiveManager::GetArchive
 // CI hash: 0xeb4d80 ?GetArchive@ArchiveManager@@SAPEAVArchive@@PEBD@Z
 // 0xeb50b0 ArchiveManager::RemoveArchive
 // CI hash: 0xeb50b0 ?RemoveArchive@ArchiveManager@@SA_NPEBD@Z
-// 0xeb53b0 ArchiveManager::GetArchiveFile
-// CI hash: 0xeb53b0 ?GetArchiveFile@ArchiveManager@@SAPEAVArchiveFile@@PEBD_KI@Z
-// 0xeb5600 ArchiveManager::FindArchiveWithFile
-// CI hash: 0xeb5600 ?FindArchiveWithFile@ArchiveManager@@SAPEAVArchive@@PEBDI@Z
 // 0xeb5810 ArchiveManager::HasArchiveFile
 // CI hash: 0xeb5810 ?HasArchiveFile@ArchiveManager@@SA_NPEBDI@Z
-// 0xeb5c00 ArchiveManager::GetArchiveFromFile
-// CI hash: 0xeb5c00 ?GetArchiveFromFile@ArchiveManager@@SAPEAVArchive@@PEBD@Z
 // 0xeb71f0 ArchiveManager::WildCardMatch
 // CI hash: 0xeb71f0 ?WildCardMatch@ArchiveManager@@SA_NPEBDPEBUBSHash@@@Z
 // 0xeb7230 GetArchiveTypeFromPath
@@ -74,102 +67,9 @@ bool ArchiveManager::RemoveArchive(const char* a_archiveName)
     return RemoveArchive(GetArchive(foundPath));
 }
 
-ArchiveFile* ArchiveManager::GetArchiveFile(const char* a_path, std::uint64_t a_bufferSize, std::uint32_t a_archiveType)
-{
-    ArchiveFile* result = nullptr;
-    std::uint64_t dirIndex = 0;
-    std::uint64_t fileIndex = 0;
-    const char* path = NormalizeArchivePath(a_path);
-    if (a_archiveType == 0xFFFFu) {
-        a_archiveType = GetArchiveTypeFromPath(path);
-    }
-
-    BSHash dirHash;
-    BSHash fileHash;
-    HashArchivePath(path, &dirHash, &fileHash);
-
-    NiPointer<Archive> lastArchive = gExtraArchive;
-
-    if (lastArchive && (lastArchive->archiveType & static_cast<std::uint16_t>(a_archiveType)) != 0 &&
-        lastArchive->FindDirectory(dirHash, &dirIndex, path) &&
-        lastArchive->FindFile(dirIndex, fileHash, &fileIndex, path, false)) {
-        result = lastArchive->OpenFile(dirIndex, fileIndex, a_bufferSize, path);
-    } else if (gArchiveArray && !gArchiveArray->empty()) {
-        auto end = gArchiveArray->end();
-        for (auto it = gArchiveArray->begin(); it != end && !result; ++it) {
-            Archive* arch = it->get();
-            if (arch && arch != lastArchive.get() &&
-                (arch->archiveType & static_cast<std::uint16_t>(a_archiveType)) != 0 &&
-                arch->FindDirectory(dirHash, &dirIndex, path) &&
-                arch->FindFile(dirIndex, fileHash, &fileIndex, path, false)) {
-                gExtraArchive = *it;
-                result = (*it)->OpenFile(dirIndex, fileIndex, a_bufferSize, path);
-            }
-        }
-    }
-
-    return result;
-}
-
-Archive* ArchiveManager::FindArchiveWithFile(const char* a_path, std::uint32_t a_archiveType)
-{
-    Archive* result = nullptr;
-    if (gArchiveArray) {
-        const char* path = NormalizeArchivePath(a_path);
-        if (a_archiveType == 0xFFFFu) {
-            a_archiveType = GetArchiveTypeFromPath(path);
-        }
-
-        BSHash dirHash;
-        BSHash fileHash;
-        HashArchivePath(path, &dirHash, &fileHash);
-
-        NiPointer<Archive> lastArchive = gExtraArchive;
-        std::uint64_t dirIndex;
-        std::uint64_t fileIndex;
-
-        if (lastArchive && (lastArchive->archiveType & static_cast<std::uint16_t>(a_archiveType)) != 0 &&
-            lastArchive->FindDirectory(dirHash, &dirIndex, path) &&
-            lastArchive->FindFile(dirIndex, fileHash, &fileIndex, path, false)) {
-            result = lastArchive.get();
-        } else if (!gArchiveArray->empty()) {
-            auto end = gArchiveArray->end();
-            for (auto it = gArchiveArray->begin(); it != end && !result; ++it) {
-                Archive* arch = it->get();
-                if (arch && arch != lastArchive.get() &&
-                    (arch->archiveType & static_cast<std::uint16_t>(a_archiveType)) != 0 &&
-                    arch->FindDirectory(dirHash, &dirIndex, path) &&
-                    arch->FindFile(dirIndex, fileHash, &fileIndex, path, false)) {
-                    gExtraArchive = *it;
-                    result = it->get();
-                }
-            }
-        }
-    }
-    return result;
-}
-
 bool ArchiveManager::HasArchiveFile(const char* a_path, std::uint32_t a_archiveType)
 {
     return FindArchiveWithFile(a_path, a_archiveType) != nullptr;
-}
-
-Archive* ArchiveManager::GetArchiveFromFile(const char* a_fileName)
-{
-    Archive* found = nullptr;
-    NiPointer<Archive> extra = gExtraArchive;
-    if (extra && extra->UnkEC4A40(a_fileName)) {
-        found = extra.get();
-    } else if (!gArchiveArray->empty()) {
-        auto end = gArchiveArray->end();
-        for (auto it = gArchiveArray->begin(); it != end && !found; ++it) {
-            if (*it && it->get() != extra.get() && (*it)->UnkEC4A40(a_fileName)) {
-                gExtraArchive = *it;
-                found = it->get();
-            }
-        }
-    }
-    return found;
 }
 
 bool ArchiveManager::WildCardMatch(const char* a_searchName, const BSHash* a_hash)
@@ -213,13 +113,13 @@ void ArchiveManager::UnkEB73B0()
     if (gArchiveArray && !gArchiveArray->empty()) {
         auto end = gArchiveArray->end();
         for (auto it = gArchiveArray->begin(); it != end; ++it) {
-            bool keepDirectories = gRetainDirectories == 1 ? ((*it)->flags & 8) != 0 : gRetainDirectories != 0;
+            bool keepDirectories = gRetainDirectories == 1 ? TestBit((*it)->flags, 3) : gRetainDirectories != 0;
             if (!keepDirectories) {
                 (*it)->UnkEB92D0();
             }
-            bool keepNames = gRetainDirectoryNames == 1 ? ((*it)->flags & 0x10) != 0 : gRetainDirectoryNames != 0;
+            bool keepNames = gRetainDirectoryNames == 1 ? TestBit((*it)->flags, 4) : gRetainDirectoryNames != 0;
             if (!keepNames) {
-                bool keepFiles = gRetainFileNames == 1 ? ((*it)->flags & 0x20) != 0 : gRetainFileNames != 0;
+                bool keepFiles = gRetainFileNames == 1 ? TestBit((*it)->flags, 5) : gRetainFileNames != 0;
                 (*it)->UnkEB93B0(keepFiles);
             }
         }
@@ -236,7 +136,7 @@ bool Archive::FindFile(BSHash& a_dirHash, BSHash& a_fileHash, std::uint64_t& a_d
 // Finds a directory by hash, checking the last hit first.
 bool Archive::FindDirectory(const BSHash& a_dirHash, std::uint64_t* a_outDirIndex, const char* a_path)
 {
-    if ((statusFlags & 1) != 0) {
+    if (TestBit(statusFlags, 0)) {
         return false;
     }
     bool found = false;
@@ -264,7 +164,7 @@ bool Archive::FindDirectory(const BSHash& a_dirHash, std::uint64_t* a_outDirInde
                     found = true;
                     *a_outDirIndex = mid;
                     lastDirIndex = mid;
-                    if (a_path && gUnkArchiveFlag6B0 && (flags & 1) != 0) {
+                    if (a_path && gUnkArchiveFlag6B0 && TestBit(flags, 0)) {
                         char dir[260];
                         _splitpath_s(a_path, nullptr, 0, dir, sizeof(dir), nullptr, 0, nullptr, 0);
                         const char* dirName = UnkEB8BD0(mid);
@@ -280,15 +180,10 @@ bool Archive::FindDirectory(const BSHash& a_dirHash, std::uint64_t* a_outDirInde
     return found;
 }
 
-static inline bool TestBit(std::uint32_t a_flags, std::uint32_t a_bit)
-{
-    return ((a_flags >> a_bit) & 1) != 0;
-}
-
 // Finds a file by hash in one directory, checking the last hit first.
 bool Archive::FindFile(std::uint64_t a_dirIndex, const BSHash& a_fileHash, std::uint64_t* a_outFileIndex, const char* a_path, bool a_flag)
 {
-    if ((statusFlags & 1) != 0) {
+    if (TestBit(statusFlags, 0)) {
         return false;
     }
     BSDirectoryEntry& dir = directories[a_dirIndex];
@@ -351,6 +246,7 @@ BSFileEntry* Archive::UnkEB8A00(const BSHash& a_dirHash, const BSHash& a_fileHas
 }
 
 // Clears the data offset of a file found by directory index and file hash, keeping its compression bit.
+// a_fileName is part of the declared signature (the CI hash line above) and is unused here.
 bool Archive::UnkEB8AA0(std::uint64_t a_dirIndex, const BSHash& a_fileHash, const char* a_fileName)
 {
     std::uint64_t fileIndex = 0;
@@ -363,6 +259,7 @@ bool Archive::UnkEB8AA0(std::uint64_t a_dirIndex, const BSHash& a_fileHash, cons
 }
 
 // Clears the data offset of a file found by directory and file hash, keeping its compression bit.
+// a_fileName is part of the declared signature (the CI hash line above) and is unused here.
 bool Archive::UnkEB8B10(const BSHash& a_dirHash, const BSHash& a_fileHash, const char* a_fileName)
 {
     std::uint64_t fileIndex = 0;
