@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction and the sibling adaptations cited below.
 // Adapted bodies: GetLandMaterialType, ResumeMasterFileLoads and CancelMasterFileLoads (author-permission).
+// Sibling pin: momusdigital/fnv_decomp@2b07cb3e is allowed by AGENTS.md ("Keep private inputs private") and PROVENANCE.md.
 // Sibling source: fo4-private@1b765c70 src/Shared/FileIO/TES.cpp:158 (TES::GetLandMaterialType)
 // Sibling source: fo4-private@1b765c70 src/Shared/FileIO/TES.cpp:702 (TES::ResumeMasterFileLoads)
 // Sibling source: fo4-private@1b765c70 src/Shared/FileIO/TES.cpp:695 (TES::CancelMasterFileLoads)
@@ -72,7 +73,7 @@
 #include "../bscore/BSSpinLock.h"
 #include <cstring>
 
-// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
 class TESWorldSpace
 {
 public:

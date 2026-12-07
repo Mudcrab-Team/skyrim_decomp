@@ -12,7 +12,7 @@
 #include <cstdint>
 
 // 51 virtual slots precede SetFormEditorID.
-// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
 class TESObjectCELL {
 public:
     static void* operator new(std::size_t a_size)
@@ -43,7 +43,7 @@ public:
 static_assert(offsetof(TESObjectCELL, cellFlags) == 0x40, "cell flags offset");
 static_assert(sizeof(TESObjectCELL) == 0x148, "cell size");
 
-// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
 class TESWorldSpace {
 public:
     TESObjectCELL* CellAtCoordinates(std::int32_t a_x, std::int32_t a_y);
@@ -52,7 +52,7 @@ public:
 
 class TESDataHandler {
 public:
-    // noinline: the 2013 map lists TESDataHandler::NewCell as a symbol of its own, so it is a separate function.
+    // noinline: the 2013 map lists TESDataHandler::NewCell as a function of its own, as labelled above.
     __declspec(noinline) TESObjectCELL* NewCell(const char* a_editorID, std::int32_t a_x, std::int32_t a_y, TESWorldSpace* a_world);
     TESObjectCELL* CreateCellAt(std::int32_t a_x, std::int32_t a_y, TESWorldSpace* a_world, bool a_create);
 };

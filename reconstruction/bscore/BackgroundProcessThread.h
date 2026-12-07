@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // BackgroundProcessThread, BackgroundProcessThread::~BackgroundProcessThread: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSTaskThread: SYMBOLS(fo4-pdb) STANDIN
-// SubObject, unk08, unk70: GUESS(low) STANDIN
+// BackgroundProcessThread::BackgroundProcessThread, SubObject, unk08, unk70: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>

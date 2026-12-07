@@ -9,7 +9,7 @@
 #include "BackgroundProcessThread.h"
 #include "bscore/AutoMemContext.h"
 
-// Guess: the class has a constructor of its own; its body is not recovered and is empty here.
+// Plain constructor of the class; its real body is unknown, so it is empty here.
 BackgroundProcessThread::BackgroundProcessThread() {}
 
 BackgroundProcessThread::~BackgroundProcessThread()

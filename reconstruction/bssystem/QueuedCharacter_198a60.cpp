@@ -6,6 +6,11 @@
 // CI hash: 0x198a60 ??0QueuedCharacter@@QEAA@V?$BSPointerHandle@VTESObjectREFR@@@@I@Z
 #include "QueuedCharacter_198a60.h"
 
+inline QueuedActor::QueuedActor(BSPointerHandle<TESObjectREFR> a_ref, std::uint32_t a_priority) :
+    QueuedReference(a_ref, a_priority)
+{
+}
+
 QueuedCharacter::QueuedCharacter(BSPointerHandle<TESObjectREFR> a_ref, std::uint32_t a_priority) :
     QueuedActor(a_ref, a_priority),
     unk2E0(nullptr),

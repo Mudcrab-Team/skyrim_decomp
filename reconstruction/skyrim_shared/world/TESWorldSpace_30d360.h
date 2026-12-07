@@ -28,7 +28,7 @@ public:
     virtual void Unk_03();
 };
 
-// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
 class TESForm : public BaseFormComponent {
 public:
     static void     AddCompileIndex(std::uint32_t& a_id, TESFile* a_file);
@@ -44,7 +44,7 @@ public:
 };
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
-// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
 class TESObjectCELL : public TESForm {
 public:
     std::uint8_t   unk020[0x20];  // 020
@@ -86,7 +86,7 @@ inline bool IsFlagBitSet(std::uint32_t a_word, std::uint32_t a_bitIndex)
     return ((a_word >> a_bitIndex) & 1) != 0;
 }
 
-// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
 class TESWorldSpace : public TESForm {
 public:
     void Function30d360(TESObjectCELL* a_cell);
