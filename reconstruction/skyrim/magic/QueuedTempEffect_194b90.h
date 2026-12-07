@@ -1,26 +1,18 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; sibling source; symbol files; the pinned image listing).
-// Code origin: adapted; the NiPointer constructor is adapted from the sibling cited below, the rest is original reconstruction.
+// Source exposure: mixed (community headers; CrashLogger PDB names; symbol files; the pinned image listing).
+// Code origin: original reconstruction; declarations follow the community headers labelled below. NiPointer comes from unmapped/support/NiPointer.h.
 // Names from the 2013 map and the Fallout 4 database are permitted by the 2026-11-22 decision in docs/authorizations.md.
-// Sibling pins: permitted by AGENTS.md, 'Keep private inputs private'.
-// Adapted bodies: NiPointer::NiPointer (momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsshader/bsshadernolighting.cpp:1253 (NiPointer::~NiPointer is a similar null-checked release; written from the listing, not copied)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_005e0000_o2.cpp (similar generic body: NiPointer::~NiPointer; CC0-1.0)
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp (similar generic body: NiPointer::~NiPointer; CC0-1.0)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceshadermenuunpack.cpp (similar generic body: NiPointer::~NiPointer; CC0-1.0)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp (similar generic body: NiPointer::~NiPointer; CC0-1.0)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // QueuedTempEffect, QueuedTempEffect::QueuedTempEffect, QueuedTempEffect::dtor_deleting: CRASHLOGGER_PDB(59818@2026.10.24)
-// IOTask, BSTempEffect, BSTask, BSTask::DecRefCount: SYMBOLS(tesv-2013-map) STANDIN
+// IOTask, BSTempEffect, BSTask, BSTask::DecRefCount: SYMBOLS(tesv-2013-map) STANDIN; identification at these addresses is inferred
 // IncRefCount, DecRefCount, DeleteThis: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
-// NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
-// NiPointer::NiPointer: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
+// NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; declared in unmapped/support/NiPointer.h
 // refCount (BSTask, offset 08): COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // _refCount (BSTempEffect): COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // g_ioTaskCount, field0C, field10, target, ptr: GUESS(low)
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp (similar generic body: NiPointer::~NiPointer; CC0-1.0)
 #pragma once
 
+#include "../../unmapped/support/NiPointer.h"
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
@@ -96,81 +88,6 @@ public:
     long _refCount;  // 08
 };
 static_assert(offsetof(BSTempEffect, _refCount) == 0x08, "BSTempEffect::_refCount offset");
-
-// Same text as the NiPointer template in unmapped/support/NiPointer.h.
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() noexcept : _ptr(nullptr) {}
-
-    explicit NiPointer(T* a_ptr) noexcept : _ptr(a_ptr)
-    {
-        if (_ptr) {
-            _ptr->IncRefCount();
-        }
-    }
-
-    NiPointer(const NiPointer& a_rhs) : _ptr(a_rhs._ptr)
-    {
-        if (_ptr) {
-            _ptr->IncRefCount();
-        }
-    }
-
-    ~NiPointer()
-    {
-        if (_ptr) {
-            _ptr->DecRefCount();
-        }
-    }
-
-    NiPointer& operator=(T* a_ptr)
-    {
-        if (_ptr != a_ptr) {
-            T* oldPtr = _ptr;
-            if (a_ptr) {
-                a_ptr->IncRefCount();
-            }
-            _ptr = a_ptr;
-            if (oldPtr) {
-                oldPtr->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    NiPointer& operator=(const NiPointer& a_rhs)
-    {
-        T* oldPtr = _ptr;
-        T* newPtr = a_rhs._ptr;
-        if (oldPtr != newPtr) {
-            if (newPtr) {
-                newPtr->IncRefCount();
-            }
-            _ptr = newPtr;
-            if (oldPtr) {
-                oldPtr->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    T* get() const noexcept { return _ptr; }
-    T* operator->() const noexcept { return _ptr; }
-    operator T*() const noexcept { return _ptr; }
-    explicit operator bool() const noexcept { return _ptr != nullptr; }
-
-    void reset()
-    {
-        if (_ptr) {
-            _ptr->DecRefCount();
-        }
-        _ptr = nullptr;
-    }
-
-    T* _ptr;  // 00
-};
 
 class QueuedTempEffect : public IOTask
 {

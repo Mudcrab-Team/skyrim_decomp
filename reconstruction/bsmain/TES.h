@@ -1,5 +1,6 @@
 // Source exposure: mixed (target listing, anonymous sibling and unverified names).
-// Code origin: original declarations with the cited sibling adaptations.
+// Code origin: adapted in part; original declarations, except the members named in the Adapted bodies line.
+// Adapted bodies: TES::GetLandMaterialType, TES::ResumeMasterFileLoads and TES::CancelMasterFileLoads (fo4-private@1b765c70, author-permission).
 // Names from the 2013 map and the Fallout 4 database are permitted by the 2026-11-22 decision in docs/authorizations.md.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: fo4-private@1b765c70 src/Shared/FileIO/TES.cpp:158 (TES::GetLandMaterialType)
@@ -20,7 +21,7 @@
 // TES::InitDistantTextureBlending, TES::ActivateAllSubmergedReferencesIslands: CRASHLOGGER_PDB(59818@2026.10.24)
 // TES::exteriorBuffer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TES::LockHavokUpdateMT, TES::SortExteriorBuffer, TES::MoveToEndOfExteriorBuffer: SYMBOLS(tesv-2013-map); identification at these addresses is inferred
-// TES::Function1a1f10, TES::Function1a2360, TES::Function1a5fd0, TES::Function1a6070, TES::Function1a7fb0, TES::Function1a8150, GridBounds, GridBounds::west, GridBounds::north, GridBounds::east, GridBounds::south, unk12C, unknownB0, unknownD8: GUESS(low)
+// TES::Function1a1f10, TES::Function1a5fd0, TES::Function1a6070, TES::Function1a7fb0, TES::Function1a8150, unk12C, unknownB0, unknownD8: GUESS(low)
 #pragma once
 
 #include "../skyrim_shared/world/ExteriorCellLoader.h"
@@ -34,13 +35,6 @@ extern ExteriorCellLoader* loader;
 class GridCellArray;
 class TESObjectCELL;
 class TESObjectREFR;
-// Four bounds in world units.
-struct GridBounds {
-    std::int32_t west;   // 00
-    std::int32_t north;  // 04
-    std::int32_t east;   // 08
-    std::int32_t south;  // 0C
-};
 // Function1a2200, Function1a2200Arg, kind, a_flag: GUESS(low); the receiver, the argument type and the byte at 0x44 are unidentified
 struct Function1a2200Arg { unsigned char unk00[0x44]; unsigned char kind; };
 class TES {
@@ -61,7 +55,6 @@ public:
     void UpdateFadeNodesForAttachedCells();
     void LockHavokUpdateMT(bool a_lock);
     void Function1a1f10(TESWorldSpace* a_worldSpace);
-    void Function1a2360(GridBounds& a_bounds);
     TESObjectCELL* GetLoadedCell(std::int32_t a_x, std::int32_t a_y);
     void AddGrassForGrid();
     void RemoveGrassForGrid();

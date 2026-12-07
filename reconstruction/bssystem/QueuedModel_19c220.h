@@ -1,9 +1,9 @@
 // Source exposure: mixed (CrashLogger PDB names; symbol files; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
+// Code origin: original reconstruction from the pinned image listing. Declarations only; no function of this header is compared here.
 // Names from the 2013 map and the Fallout 4 database are permitted by the 2026-11-22 decision in docs/authorizations.md.
 // QueuedModel, QueuedModel::~QueuedModel: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESQueuedHandles: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
-// TESModelDB: SYMBOLS(tesv-2013-map)
+// TESModelDB: SYMBOLS(tesv-2013-map); identification at this address is inferred
 // QueuedModel::QueuedModel, QueuedHandlesPrimaryBase, QueuedHandlesSecondaryBase, BSQueuedHandles, unk08, unk40, unk80, unk84, unk88, unk8C: GUESS(low) STANDIN
 #pragma once
 
@@ -53,7 +53,6 @@ namespace TESModelDB
 class QueuedModel : public TESModelDB::TESQueuedHandles
 {
 public:
-    QueuedModel();
     explicit QueuedModel(std::uint32_t a_priority);
     ~QueuedModel() override = default;
 };

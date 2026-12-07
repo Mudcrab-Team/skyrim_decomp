@@ -3,9 +3,8 @@
 // Names from the 2013 map and the Fallout 4 database are permitted by the 2026-11-22 decision in docs/authorizations.md.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESDataHandler, TESObjectCELL, TESWorldSpace, cellFlags, SetFormEditorID, InitItemImpl: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESDataHandler::CreateCellAt: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESDataHandler::NewCell, TESWorldSpace::CellAtCoordinates: SYMBOLS(tesv-2013-map); identification at these addresses is inferred
-// SetCellCoordinates, Function2bf550, Function2bbc80, Function30ea60, g_tls5D8, unk008, unk042: GUESS(low)
+// SetCellCoordinates, Function2bf550, Function2bbc80, Function30ea60, unk008, unk042: GUESS(low)
 #pragma once
 
 #include "bscore/MemoryManager.h"
@@ -53,9 +52,6 @@ public:
 
 class TESDataHandler {
 public:
-    // noinline: SYMBOLS(tesv-2013-map); the 2013 map lists TESDataHandler::NewCell as a separate function
-    __declspec(noinline) TESObjectCELL* NewCell(const char* a_editorID, std::int32_t a_x, std::int32_t a_y, TESWorldSpace* a_world);
-    TESObjectCELL* CreateCellAt(std::int32_t a_x, std::int32_t a_y, TESWorldSpace* a_world, bool a_create);
+    TESObjectCELL* NewCell(const char* a_editorID, std::int32_t a_x, std::int32_t a_y, TESWorldSpace* a_world);
 };
 
-extern __declspec(thread) bool g_tls5D8;

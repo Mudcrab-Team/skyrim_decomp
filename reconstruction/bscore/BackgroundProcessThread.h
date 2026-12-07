@@ -1,7 +1,7 @@
 // Source exposure: mixed (CrashLogger PDB names; symbol files; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // Labels: v2
-// BackgroundProcessThread, BackgroundProcessThread::BackgroundProcessThread, BackgroundProcessThread::~BackgroundProcessThread: CRASHLOGGER_PDB(59818@2026.10.24)
+// BackgroundProcessThread, BackgroundProcessThread::BackgroundProcessThread, BackgroundProcessThread::~BackgroundProcessThread, BackgroundProcessThread::dtor_deleting: CRASHLOGGER_PDB(59818@2026.10.24)
 // Names from the 2013 map and the Fallout 4 database are permitted by the 2026-11-22 decision in docs/authorizations.md.
 // BSTaskThread: SYMBOLS(fo4-pdb) STANDIN
 // CompletedTaskQueue, unk08, unk68, unk70: GUESS(low) STANDIN
