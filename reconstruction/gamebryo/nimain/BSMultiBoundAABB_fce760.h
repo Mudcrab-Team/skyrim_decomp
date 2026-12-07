@@ -3,9 +3,9 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSMultiBoundAABB: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // BSMultiBoundAABB::CreateClone, BSMultiBoundAABB::IsEqual, BSMultiBoundAABB::GetType, BSMultiBoundAABB::GetLength, BSMultiBoundAABB::GetWithinPoint, BSMultiBoundAABB::SetCenter, BSMultiBoundAABB::center, BSMultiBoundAABB::size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSMultiBoundAABB::CheckBound, BSMultiBoundAABB::WithinFrustum, BSMultiBoundAABB::CompletelyWithinFrustum, BSMultiBoundAABB::GetNiBound, BSMultiBoundAABB::MoveToWorld: SYMBOLS(fo4-pdb)
-// BSMultiBoundAABB::CopyMembers: SYMBOLS(fo4-pdb)
-// BSMultiBoundAABB::Functionfcead0, FastPointWithin: GUESS(low)
+// BSMultiBoundAABB::CheckBound, BSMultiBoundAABB::WithinFrustum, BSMultiBoundAABB::CompletelyWithinFrustum, BSMultiBoundAABB::GetNiBound, BSMultiBoundAABB::MoveToWorld: SYMBOLS(fo4-pdb); names permitted by the 2026-11-22 decision in docs/authorizations.md
+// BSMultiBoundAABB::CopyMembers: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSMultiBoundAABB::Functionfcead0: GUESS(low)
 // unk18, unk28, unk38: GUESS(low)
 #pragma once
 
@@ -37,23 +37,6 @@ public:
     void CopyMembers(BSMultiBoundAABB* a_dest, NiCloningProcess& a_process);
 
     void Functionfcead0(NiPoint3* a_vertices) const;
-
-    bool FastPointWithin(const NiPoint3& a_pos) const
-    {
-        const float dx = a_pos.x - center.x;
-        const float dy = a_pos.y - center.y;
-        const float dz = a_pos.z - center.z;
-        if (fabsf(dx) - size.x > 0.01f) {
-            return false;
-        }
-        if (fabsf(dy) - size.y > 0.01f) {
-            return false;
-        }
-        if (fabsf(dz) - size.z > 0.01f) {
-            return false;
-        }
-        return true;
-    }
 
     std::uint32_t unk18;   // 18
     NiPoint3      center;  // 1C

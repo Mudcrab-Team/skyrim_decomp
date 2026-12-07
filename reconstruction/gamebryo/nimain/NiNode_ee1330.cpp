@@ -1,9 +1,11 @@
 // Source exposure: mixed (community headers, symbol tables, sibling source, and the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; the declarations follow the community headers named in the label lines.
+// Code origin: adapted in part; the declarations follow the community headers named in the label lines, and the SetAt body follows the sibling line below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: none
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsshader/imagespaceeffect.cpp:195 (similar body: NiTArray::SetAt)
+// Adapted bodies: NiTArray<NiPointer<NiAVObject>, NiTNewInterface<NiPointer<NiAVObject>>>::SetAt (the same body as in NiNode_ee1330.h; sibling pin permitted in AGENTS.md, "Keep private inputs private")
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // NiNode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiTArray::SetAt, NiTArray::InsertAt, NiTNewInterface::Allocate: CRASHLOGGER_PDB(59818@2026.10.24)
 // 0xee14a0 NiNode::CopyMembers
 // CI hash: 0xee14a0 ?CopyMembers@NiNode@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z
 // 0xee1940 NiNode::NiNode(std::uint32_t)
@@ -48,10 +50,53 @@
 #include "NiNode_ee1330.h"
 
 template <>
-// noinline: the CrashLogger PDB output (59818, 2026.10.24) lists Allocate as a function of its own (boundaries/0e.tsv, ee3470).
+// noinline: the CrashLogger PDB (59818@2026.10.24) lists Allocate as a separate function.
 __declspec(noinline) NiPointer<NiAVObject>* NiTNewInterface<NiPointer<NiAVObject>>::Allocate(std::uint32_t a_numElements)
 {
     return new NiPointer<NiAVObject>[a_numElements];
+}
+
+template <>
+// noinline: the CrashLogger PDB (59818@2026.10.24) lists SetAt as a separate function.
+__declspec(noinline) void NiTArray<NiPointer<NiAVObject>, NiTNewInterface<NiPointer<NiAVObject>>>::SetAt(std::uint32_t a_index, const NiPointer<NiAVObject>& a_element)
+{
+    if (a_index >= _freeIdx) {
+        _freeIdx = static_cast<std::uint16_t>(a_index + 1);
+        if (a_element != nullptr) {
+            ++_size;
+        }
+    } else {
+        if (a_element != nullptr) {
+            if (_data[a_index] == nullptr) {
+                ++_size;
+            }
+        } else {
+            if (_data[a_index] != nullptr) {
+                --_size;
+            }
+        }
+    }
+    _data[a_index] = a_element;
+}
+
+template <>
+// noinline: the CrashLogger PDB (59818@2026.10.24) lists InsertAt as a separate function.
+__declspec(noinline) std::uint32_t NiTArray<NiPointer<NiAVObject>, NiTNewInterface<NiPointer<NiAVObject>>>::InsertAt(std::uint32_t a_index, const NiPointer<NiAVObject>& a_element)
+{
+    if (a_element == nullptr) {
+        return ~0u;
+    }
+    std::uint32_t size = _freeIdx;
+    for (std::uint32_t i = size; i > a_index; --i) {
+        NiPointer<NiAVObject> elem = _data[i - 1];
+        if (i == size) {
+            SetAtGrow(i, elem);
+        } else {
+            SetAt(i, elem);
+        }
+    }
+    SetAtGrow(a_index, a_element);
+    return a_index;
 }
 
 void NiNode::CopyMembers(NiNode* a_dest, NiCloningProcess& a_cloning)

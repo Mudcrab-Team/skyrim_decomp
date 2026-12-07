@@ -5,15 +5,18 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00420000_o2.cpp:46326 (similar body: NiTPointerList::GetNext)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00b80000_od_o2_nood_variant.cpp:49 (similar body: NiPlane::Distance)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/staging/blk_00b80000_od_o2_nood_variant.cpp:53 (similar body: NiPlane::Distance)
-// BSMultiBound, BSMultiBoundShape, BSMultiBoundAABB, BSMultiBoundOBB, BSMultiBoundSphere, BSMultiBoundCapsule, BSMultiBoundNode, BSMultiBoundRoom, BSNiNode, NiNode, NiAVObject, NiObjectNET, NiObject, NiRefObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
-// NiPointer, NiPoint3, NiMatrix3, NiTransform, NiFrustumPlanes, NiTListBase, NiTArray, NiTObjectArray, BSTArray, BSFixedString, unk64, unk03C, unk10A, unk68, unk6C, Transpose, Invert: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSMultiBound, BSMultiBoundShape, BSMultiBoundAABB, BSMultiBoundOBB, BSMultiBoundSphere, BSMultiBoundCapsule, BSMultiBoundNode, BSMultiBoundRoom, BSNiNode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
+// NiBound, NiPointer, NiPoint3, NiMatrix3, NiTransform, NiFrustumPlanes, NiTListBase, NiTArray, NiTObjectArray, BSTArray, BSFixedString, unk64, unk03C, unk10A, unk68, unk6C, Transpose, Invert: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSMultiBoundRoom::portalList, BSMultiBoundRoom::occluderList, BSMultiBoundRoom::joinedMultiBoundList, BSMultiBoundRoom::lights: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSMultiBoundSphere::center, BSMultiBoundSphere::radius: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // BSMultiBoundCapsule::pointA, BSMultiBoundCapsule::pointB, BSMultiBoundCapsule::radius: GUESS(low)
-// NiBound, NiPlane, NiBinaryStream, NiTListItem: CRASHLOGGER_PDB(59818@2026.10.24) SYMBOLS(fo4-pdb)
+// NiPlane, NiBinaryStream: CRASHLOGGER_PDB(59818@2026.10.24)
+// NiTListItem: CRASHLOGGER_PDB(59818@2026.10.24) SYMBOLS(fo4-pdb); names permitted by the 2026-11-22 decision in docs/authorizations.md
+// BSMultiBoundShape::CopyMembers: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSNiNode::CopyMembers: GUESS(low)
 // NiTPointerList, radiusBits: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // BSCullingProcess, BSCPCullingType, BSPortal, BSOcclusionShape, BSLight, NiStream, NiCloningProcess, NiUpdateData, NiCullingProcess, NiTimeController, NiExtraData, NiCollisionObject, NiRTTI, NiObjectGroup, TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// unknown10, BSCullingFrameCounter, g_cullingFrameCounter, lastAccumFrame, GetFlagBit, SetFlagBit, FastPointWithin: GUESS(low)
+// unknown10, BSCullingFrameCounter, g_cullingFrameCounter: GUESS(low)
 #pragma once
 
 #include <cmath>

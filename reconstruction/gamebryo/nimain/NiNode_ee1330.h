@@ -1,5 +1,5 @@
 // Source exposure: mixed (community headers, symbol tables, sibling source, and the pinned image listing).
-// Code origin: adapted from the community headers and the cited sibling bodies (Adapted bodies lines).
+// Code origin: adapted in part from the community headers and the cited sibling bodies (Adapted bodies lines); the remaining bodies are original.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00460000_o2.cpp:914 (similar body: NiMatrix3::operator*)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00520000_o2.cpp:45175 (similar body: NiPoint3::SqrLength)
@@ -20,16 +20,18 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00760000_o2.cpp:105408 (similar body: NiMatrix3::GetCol)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e include/NiTArray.h:115 (similar bodies: NiTArray::Add, NiTArray::SetAtGrow)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e include/NiSwitchNode.h:18 (similar body: NiTArray::GetAt)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceeffect.cpp:263 (similar body: NiTArray::GetAt)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsshader/imagespaceeffect.cpp:195 (similar body: NiTArray::SetAt)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceeffect.cpp:276 (similar body: NiTArray::SetAt)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00c40000_od_ob1_variant.cpp:13381 (similar body: NiTNewInterface::Deallocate)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsshader/boltshader.cpp:59 (similar body: NiBound::SetCenterAndRadius)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 (similar body: NiPoint3::operator=)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 (similar body: TestBit)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceeffect.cpp:263 (similar body: NiTArray::GetAt)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceeffect.cpp:276 (similar body: NiTArray::SetAt)
 // Adapted bodies: NiPoint3::{operator+, operator-, operator+=, operator-=, operator*, Dot, SqrLength} (src/RE/N/NiPoint3.cpp), NiMatrix3::{Transpose, operator*, operator==} (src/RE/N/NiMatrix3.cpp), NiTransform::operator* (src/RE/N/NiTransform.cpp); sibling pins permitted in AGENTS.md, "Keep private inputs private"
 // Adapted bodies: NiTArray::~NiTArray (include/RE/N/NiTArray.h)
-// NiNode, NiAVObject, NiObjectNET, NiObject, NiRefObject, NiPointer, NiTArray, NiTObjectArray, NiTNewInterface, CRC32Calculator: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Adapted bodies: NiTArray::{Add, SetAtGrow, GetAt, SetAt}, NiTNewInterface::Deallocate, NiPoint3::operator=, NiMatrix3::GetCol, NiBound::SetCenterAndRadius, TestBit (sibling lines above; pins permitted in AGENTS.md, "Keep private inputs private")
+// NiNode, NiAVObject, NiObjectNET, NiObject, NiRefObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
+// NiPointer, NiTArray, NiTObjectArray, NiTNewInterface, CRC32Calculator: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CRC32Calculator::SizeOf64: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiBound, NiPoint3, NiMatrix3, NiTransform, NiUpdateData, NiTimeController, NiCollisionObject, NiCloningProcess, PerformOpFunc, BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiNode::AttachChild, NiNode::InsertChildAt, NiNode::DetachChild1, NiNode::DetachChild2, NiNode::DetachChildAt1, NiNode::DetachChildAt2, NiNode::SetAt1, NiNode::SetAt2, NiNode::UpdateUpwardPass: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -39,7 +41,8 @@
 // NiNode::ProcessClone: CRASHLOGGER_PDB(59818@2026.10.24)
 // SetSize, radiusBits: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // _data, _capacity, _freeIdx, _size, _growthSize, center, radius, time, next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TestBit, FlagWord, FlagByte, CopyMembers, CloneNode, HasClone, cloneMapCapacity, cloneMapEnd, cloneMapEntries, lodMode: GUESS(low)
+// TestBit, FlagWord, FlagByte, GetFlagBit, SetFlagBit, CloneNode, HasClone, cloneMapCapacity, cloneMapEnd, cloneMapEntries, lodMode: GUESS(low)
+// NiAVObject::CopyMembers, NiNode::CopyMembers: SYMBOLS(fo4-pdb); names permitted by the 2026-11-22 decision in docs/authorizations.md
 // NiNode::dtor_deleting: CRASHLOGGER_PDB(59818@2026.10.24)
 // unk10: GUESS(low)
 // Transpose, Invert: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -89,7 +92,7 @@ class bhkLimitedHingeConstraint;
 class bhkNiCollisionObject;
 class bhkRigidBody;
 
-// TestBit: GUESS(low); flag-word bit test by bit index.
+// Flag-word bit test by bit index.
 inline bool TestBit(std::uint32_t a_flags, std::uint32_t a_bit)
 {
     return ((a_flags >> a_bit) & 1) != 0;
@@ -567,10 +570,8 @@ public:
     }
 
     void SetSize(std::uint32_t a_size);
-    // noinline: the CrashLogger PDB output (59818, 2026.10.24) lists SetAt as a function of its own (boundaries/0e.tsv, ee3840).
-    __declspec(noinline) void SetAt(std::uint32_t a_index, const T& a_element);
-    // noinline: the CrashLogger PDB output (59818, 2026.10.24) lists InsertAt as a function of its own (boundaries/0e.tsv, ee3540).
-    __declspec(noinline) std::uint32_t InsertAt(std::uint32_t a_index, const T& a_element);
+    void SetAt(std::uint32_t a_index, const T& a_element);
+    std::uint32_t InsertAt(std::uint32_t a_index, const T& a_element);
     T RemoveAt(std::uint32_t a_index);
 
     std::uint32_t SetAtGrow(std::uint32_t a_index, const T& a_element)
@@ -608,8 +609,7 @@ public:
 static_assert(sizeof(NiTArray<void*, NiTNewInterface<void*>>) == 0x18, "NiTArray size");
 
 template <class T, class Allocator>
-// noinline: the CrashLogger PDB output (59818, 2026.10.24) lists SetAt as a function of its own (boundaries/0e.tsv, ee3840).
-__declspec(noinline) void NiTArray<T, Allocator>::SetAt(std::uint32_t a_index, const T& a_element)
+void NiTArray<T, Allocator>::SetAt(std::uint32_t a_index, const T& a_element)
 {
     if (a_index >= _freeIdx) {
         _freeIdx = static_cast<std::uint16_t>(a_index + 1);
@@ -631,8 +631,7 @@ __declspec(noinline) void NiTArray<T, Allocator>::SetAt(std::uint32_t a_index, c
 }
 
 template <class T, class Allocator>
-// noinline: the CrashLogger PDB output (59818, 2026.10.24) lists InsertAt as a function of its own (boundaries/0e.tsv, ee3540).
-__declspec(noinline) std::uint32_t NiTArray<T, Allocator>::InsertAt(std::uint32_t a_index, const T& a_element)
+std::uint32_t NiTArray<T, Allocator>::InsertAt(std::uint32_t a_index, const T& a_element)
 {
     if (a_element == T(0)) {
         return ~0u;
@@ -666,6 +665,12 @@ T NiTArray<T, Allocator>::RemoveAt(std::uint32_t a_index)
     }
     return removed;
 }
+
+// The pointer-array specializations below are defined out of line in NiNode_ee1330.cpp.
+template <>
+void NiTArray<NiPointer<NiAVObject>, NiTNewInterface<NiPointer<NiAVObject>>>::SetAt(std::uint32_t a_index, const NiPointer<NiAVObject>& a_element);
+template <>
+std::uint32_t NiTArray<NiPointer<NiAVObject>, NiTNewInterface<NiPointer<NiAVObject>>>::InsertAt(std::uint32_t a_index, const NiPointer<NiAVObject>& a_element);
 
 template <class T>
 class NiTObjectArray : public NiTArray<T, NiTNewInterface<T>>

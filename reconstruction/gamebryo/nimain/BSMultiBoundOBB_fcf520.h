@@ -3,12 +3,12 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSMultiBoundOBB: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // BSMultiBoundOBB::rotation, BSMultiBoundOBB::unk64: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSMultiBoundOBB::CreateClone, BSMultiBoundOBB::IsEqual: CRASHLOGGER_PDB(59818@2026.10.24) SYMBOLS(fo4-pdb)
+// BSMultiBoundOBB::CreateClone, BSMultiBoundOBB::IsEqual, BSMultiBoundOBB::Functionfd0af0: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSMultiBoundOBB::GetType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSMultiBoundOBB::CheckBound, BSMultiBoundOBB::WithinFrustum, BSMultiBoundOBB::CompletelyWithinFrustum, BSMultiBoundOBB::MoveToWorld: SYMBOLS(fo4-pdb)
+// BSMultiBoundOBB::CheckBound, BSMultiBoundOBB::WithinFrustum, BSMultiBoundOBB::CompletelyWithinFrustum, BSMultiBoundOBB::MoveToWorld: SYMBOLS(fo4-pdb); names permitted by the 2026-11-22 decision in docs/authorizations.md
 // BSMultiBoundOBB::GetWithinPoint: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSMultiBoundOBB::CopyMembers: SYMBOLS(fo4-pdb)
-// BSMultiBoundOBB::Functionfcf780, BSMultiBoundOBB::Functionfd0ba0, BSMultiBoundOBB::Functionfcf840, BSMultiBoundOBB::Functionfd0af0, GetPlanes: GUESS(low)
+// BSMultiBoundOBB::Functionfcf780, BSMultiBoundOBB::Functionfd0ba0, BSMultiBoundOBB::Functionfcf840: GUESS(low)
 #pragma once
 
 #include "BSMultiBoundAABB_fce760.h"
@@ -39,14 +39,6 @@ public:
 
     void Functionfcf840(NiPoint3* a_vertices) const;
     bool Functionfd0af0() const;
-
-    void GetPlanes(NiPlane* a_planes) const
-    {
-        for (std::int32_t i = 0; i < 3; ++i) {
-            a_planes[i].normal = rotation.GetCol(static_cast<std::uint32_t>(i));
-            a_planes[i].constant = center.Dot(a_planes[i].normal);
-        }
-    }
 
     NiMatrix3     rotation;  // 40
     bool          unk64;     // 64

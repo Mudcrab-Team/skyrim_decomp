@@ -3,8 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSMultiBoundNode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // BSMultiBoundNode::CreateClone, BSMultiBoundNode::LoadBinary, BSMultiBoundNode::UpdateDownwardPass, BSMultiBoundNode::UpdateWorldBound, BSMultiBoundNode::OnVisible, BSMultiBoundNode::GetMultiBoundRoom, BSMultiBoundNode::QPointWithin, BSMultiBoundNode::multiBound, BSMultiBoundNode::cullingMode, BSMultiBoundNode::lastAccumTime: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSMultiBoundNode::CheckBound, BSMultiBoundNode::CopyMembers, BSMultiBoundNode::CreateObject: SYMBOLS(fo4-pdb)
-// BSMultiBoundNode::Functionff3490, lastAccumFrame: GUESS(low)
+// BSMultiBoundNode::CheckBound, BSMultiBoundNode::CopyMembers, BSMultiBoundNode::CreateObject: SYMBOLS(fo4-pdb); names permitted by the 2026-11-22 decision in docs/authorizations.md
+// BSMultiBoundNode::Functionff3490: GUESS(low)
 #pragma once
 
 #include "BSMultiBound_fcdb70.h"
@@ -36,6 +36,7 @@ public:
 
     NiPointer<BSMultiBound> multiBound;     // 128
     BSCPCullingType         cullingMode;    // 130
+    // BSMultiBoundNode::lastAccumFrame: GUESS(low); open guess. The community header has only the float lastAccumTime at this offset; the frame-counter view is unverified.
     union
     {
         float         lastAccumTime;

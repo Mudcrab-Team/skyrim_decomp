@@ -61,7 +61,7 @@ bool BSMultiBoundOBB::MoveToWorld(const NiTransform& a_transform)
     return true;
 }
 
-// noinline: the CrashLogger PDB output (59818, 2026.10.24) lists this function as a function of its own (boundaries/0f.tsv, fd0af0).
+// noinline: the CrashLogger PDB (59818@2026.10.24) lists Functionfd0af0 as a separate function.
 __declspec(noinline) bool BSMultiBoundOBB::Functionfd0af0() const
 {
     const float sum0 = rotation.entry[1][0] + rotation.entry[0][0] + rotation.entry[2][0];
