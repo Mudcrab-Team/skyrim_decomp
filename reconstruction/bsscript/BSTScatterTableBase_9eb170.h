@@ -13,12 +13,6 @@
 
 #include "../bscore/BSStorageWord.h"
 
-// The file's class: kept only so the file name matches a declared class. The function below is a
-// table-walk template instantiation; the file is named after the class whose save path calls it.
-class SkyrimVM
-{
-};
-
 struct WriteBuffer
 {
     std::uint8_t* start;       // 00

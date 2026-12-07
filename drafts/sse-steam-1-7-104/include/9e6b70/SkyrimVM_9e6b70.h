@@ -25,7 +25,7 @@
 #include <intrin.h>
 #include <new>
 
-#include "../bscore/BSStorageWord.h"
+#include "BSStorageWord.h"
 
 // BSSpinLock, Lock, Unlock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSAutoLock, BSAutoLockDefaultPolicy: SYMBOLS(tesv-2013-map)
@@ -392,9 +392,9 @@ public:
         }
     }
 
+    // Inserts or replaces an entry; the template body lives outside this unit.
     template <class Key, class Value, class Functor>
-    // noinline: out-of-line calls to this member in the pinned image
-    __declspec(noinline) bool SetAtImpl(const Key& key, const Value& value, Functor& previousValue);
+    bool SetAtImpl(const Key& key, const Value& value, Functor& previousValue);
 
     void Rehash();
 
@@ -447,62 +447,6 @@ private:
     std::uint64_t unknown00;           // 00
     BSTScatterTableBase<Entry> table;  // 08
 };
-
-template <class Entry>
-template <class Key, class Value, class Functor>
-// noinline: out-of-line calls to this member in the pinned image
-__declspec(noinline) bool BSTScatterTableBase<Entry>::SetAtImpl(const Key& key, const Value& value, Functor& previousValue)
-{
-    const std::uint32_t hash = HashKey(key);
-    for (;;) {
-        if (entries) {
-            const std::uint32_t mask = capacity - 1;
-            Entry* const entry = &entries[hash & mask];
-            if (!entry->next) {
-                entry->Construct(key, value, sentinel);
-                --free;
-                return true;
-            }
-
-            Entry* current = entry;
-            do {
-                if (current->key == key) {
-                    current->SetValue(value, previousValue);
-                    return true;
-                }
-                current = current->next;
-            } while (current != sentinel);
-
-            if (free) {
-                Entry* freeEntry = nullptr;
-                do {
-                    good = (good - 1) & mask;
-                    if (!entries[good].next) {
-                        freeEntry = &entries[good];
-                    }
-                } while (!freeEntry);
-                --free;
-
-                Entry* home = &entries[HashKey(entry->key) & (capacity - 1)];
-                if (entry == home) {
-                    // The slot holds the head of its own chain: link the new entry behind it.
-                    freeEntry->Construct(key, value, entry->next);
-                    entry->next = freeEntry;
-                } else {
-                    // The slot holds an entry of another chain: move that entry out first.
-                    while (home->next != entry) {
-                        home = home->next;
-                    }
-                    std::memcpy(freeEntry, entry, sizeof(Entry));
-                    home->next = freeEntry;
-                    entry->Construct(key, value, sentinel);
-                }
-                return true;
-            }
-        }
-        Rehash();
-    }
-}
 
 class MemoryManager
 {

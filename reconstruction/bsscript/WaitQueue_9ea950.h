@@ -4,8 +4,7 @@
 // BSStorage, BSStorage::Write, BSStorage::swapBytes: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // WriteBuffer, start, capacity, cursor, buffer, buffered, ReserveWrite: GUESS(low)
 // BSStorage::Write<T> by value, BSTArray::ForEach, Begin, End: SYMBOLS(tesv-2013-map)
-// ConstIterator, current, SkyrimVM::WaitTimerQueue: GUESS(low)
-// SkyrimVM: EXE_RTTI
+// ConstIterator, current: GUESS(low)
 
 // WaitCall, timeToSendEvent, stackID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // WaitSave, WaitQueue, WriteSave, entries, size, ok, storage, clock, maxOffset, log, WaitLog, Log, FormatWarning, g_waitOffsetWarning: GUESS(low)
@@ -140,11 +139,4 @@ private:
     WaitCall* entries;     // 00
     std::uint8_t unknown08[8];  // 08
     std::uint32_t size;     // 10
-};
-
-// The script machine owns the queue of latent waits; this view declares only the queue type.
-class SkyrimVM
-{
-public:
-    using WaitTimerQueue = WaitQueue;
 };

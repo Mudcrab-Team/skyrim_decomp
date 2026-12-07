@@ -2,7 +2,7 @@
 // Code origin: original reconstruction; declaration views and names as labelled.
 // 0x9ea950 WaitQueue::WriteSave
 // Adapted bodies: none
-#include "SkyrimVM_9ea950.h"
+#include "WaitQueue_9ea950.h"
 
 VisitResult WaitQueue::WriteSave(WaitSave& a_save) const
 {

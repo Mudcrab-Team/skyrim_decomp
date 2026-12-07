@@ -9,12 +9,6 @@
 
 #include "../bscore/BSStorageWord.h"
 
-// The file's class: kept only so the file name matches a declared class. The code below
-// belongs to a helper whose owner is not established.
-class SkyrimVM
-{
-};
-
 class VMStorage
 {
 public:

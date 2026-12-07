@@ -3,7 +3,7 @@
 // 0x9eb170 BSTScatterTableBase::ForEachImpl
 // CI hash: 0x9eb170 ??$ForEachImpl@VSaveUserLogFunctor@@@BSTScatterTableBase@@QEBA?AW4ForEachResult@BSContainer@@AEAVSaveUserLogFunctor@@@Z
 // Adapted bodies: none
-#include "SkyrimVM_9eb170.h"
+#include "BSTScatterTableBase_9eb170.h"
 
 #include <cstring>
 

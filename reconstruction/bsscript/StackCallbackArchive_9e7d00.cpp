@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // 0x9e7d00 StackCallbackArchive::LoadCallbacks
 // Adapted bodies: none
-#include "SkyrimVM_9e7d00.h"
+#include "StackCallbackArchive_9e7d00.h"
 
 #include <intrin.h>
 
