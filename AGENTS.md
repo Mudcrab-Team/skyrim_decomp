@@ -35,8 +35,9 @@ independent of Mudcrab; never apply another checkout's build/cache instructions 
   (CC0 1.0 for the contributors' own work since `42baf49a`) may be reused in reconstructions, labelled
   `SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)`. The earlier pin `91e1b6e8` (label word `no-licence`)
   stays valid for merged units and is not rewritten. Upstream's Xbox 360 PDB-derived names and
-  Havok/Gamebryo material are not covered by CC0 and stay excluded (`docs/authorizations.md`, Notes;
-  `LEGAL.md`). The x64 ports of both siblings are described in `docs/sibling-x64.md`. The Fallout 3 decompilation
+  original Havok/Gamebryo SDK material are not covered by CC0 and stay excluded (`docs/authorizations.md`, Notes;
+  `LEGAL.md`). The siblings' own reconstructions in their Havok and Gamebryo folders are their contributors'
+  work and may be transplanted like any other sibling code, with the same `SIBLING(...)` label. The x64 ports of both siblings are described in `docs/sibling-x64.md`. The Fallout 3 decompilation
   `momusdigital/f3_decomp@f5bac1b5` (CC0-1.0) is handled the same way, labelled
   `SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)`. The anonymous private Fallout 4 sibling
   `fo4-private@1b765c70` is also permitted for game-code folders only, with author permission conditional on anonymity, labelled
@@ -80,9 +81,10 @@ independent of Mudcrab; never apply another checkout's build/cache instructions 
 ## Self-review before any review
 
 Every PR touching `reconstruction/` needs a self-review. The author starts a brand-new subagent
-with clean context and none of the drafting conversation using [the brief](docs/self-review.md),
-then posts its result as a separate PR comment with `<!-- self-review v1 head=<sha> -->` and verdict
-`ready`. `python3 tools/contrib.py self-review N` prints the brief and `--post FILE` posts the result.
+with clean context and none of the drafting conversation using [the brief](docs/self-review.md).
+`python3 tools/contrib.py self-review N` prints the brief. `--post FILE --model ID` posts the separate
+v2 comment with a visible author disclosure, the subagent’s own model ID and per-check results.
+The model ID can come from the result file alone.
 
 The PR bot, Reviewer subagents, maintainers, operators, their agents and manual reviewers all
 wait for a `ready` self-review for the current head. An older result counts only if every later

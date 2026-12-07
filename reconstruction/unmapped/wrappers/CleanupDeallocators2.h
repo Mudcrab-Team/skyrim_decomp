@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image and community function boundaries).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB function boundaries).
 // Boundary source: CRASHLOGGER_PDB(59818@2026.10.24)
 // Code origin: original conditional sized-deallocator template, and original class declarations whose deleting destructors the compiler generates.
 // CleanupDeallocators2, methods and callees: GUESS(low) STANDIN
