@@ -1,7 +1,7 @@
 // Source exposure: mixed (community headers, CrashLogger PDB names, FO4 PDB hints, pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp (similar generic body: TestBit; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp (similar generic body: a flag-word bit test; CC0-1.0)
 // Labels: v2
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // Adapted bodies: none
@@ -14,6 +14,7 @@
 // 0x1ab800 TES::Function1ab800
 // CI hash: 0x1ab800 ?Function1ab800@TES@@QEAAI_NPEAVTESWorldSpace@@@Z
 #include "TES_1a18a0.h"
+#include "../skyrim_shared/world/FlagWord.h"
 
 void TES::Function1a18a0()
 {
@@ -89,14 +90,6 @@ void TES::Function1ab460(TESObjectCELL* a_cell)
     }
 }
 
-namespace {
-// TestBit: GUESS(low); flag-word bit test by bit index
-inline bool TestBit(std::uint32_t a_flags, std::uint32_t a_bit)
-{
-    return ((a_flags >> a_bit) & 1) != 0;
-}
-}
-
 std::uint32_t TES::Function1ab800(bool a_flag, TESWorldSpace* a_worldSpace)
 {
     std::uint32_t removed = 0;
@@ -116,7 +109,7 @@ std::uint32_t TES::Function1ab800(bool a_flag, TESWorldSpace* a_worldSpace)
             }
         }
 
-        if (TestBit(exteriorBuffer[i]->formFlags, 21)) {
+        if (FlagWord::IsBitSet(exteriorBuffer[i]->formFlags, 21)) {
             continue;
         }
 

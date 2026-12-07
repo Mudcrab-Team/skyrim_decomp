@@ -2,14 +2,13 @@
 // Code origin: original declarations; community and sibling names as labelled below.
 // Declarations derived from powerof3/CommonLibSSE are GPL-3.0 (full text: licenses/CommonLibSSE-GPL-3.0.txt).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 (TestBit is a similar one-line bit test; written from the listing, not copied)
 // Labels: v2
 // CellLoaderTask, CellLoaderTask::Run, CellLoaderTask::Finish, CellLoaderTask::Cancel, CellLoaderTask::GetDescription, CellLoaderTask::PostProcess, CellLoaderTask::loader, CellLoaderTask::world, CellLoaderTask::cell, CellLoaderTask::x, CellLoaderTask::y, CellLoaderTask::state: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // BSTask, IOTask, BSTask::~BSTask, BSTask::Run, BSTask::Finish, BSTask::Cancel, BSTask::GetDescription, BSTask::refCount, BSTask::unk0C, BSTask::unk10, IOTask::~IOTask, IOTask::Process, IOTask::PostProcess, IOTask::GenerateKey, IOTask::Requeue: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0) STANDIN
 // TESObjectCELL, TESObjectCELL::formID, TESObjectCELL::cellFlags, TESObjectCELL::autoWaterLoaded, TESWorldSpace, TESDataHandler, TES, TES::unk12C: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // TESObjectCELL::GetCell3D, TESDataHandler::UnloadCell, TESWorldSpace::LoadCell: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiPointer, NiPointer::get, NiPointer::reset: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
-// BGSAutoWater, TestBit, SetHasWater, rawFlags, formFlags10, WorldCellEntry, WorldCellScatterTable, cellTable, IsCellLoadedOrReady, key, key32, unk12, unk3D, unknown00, unknown18, unknown42, g_tes, g_dataHandler, g_totalTasks, g_autoWaterEnabled, g_autoWaterManager, g_cancellingCellLoads_tls_0x5e8: GUESS(low) STANDIN
+// BGSAutoWater, SetHasWater, rawFlags, formFlags10, WorldCellEntry, WorldCellScatterTable, cellTable, IsCellLoadedOrReady, key, key32, unk12, unk3D, unknown00, unknown18, unknown42, g_tes, g_dataHandler, g_totalTasks, g_autoWaterEnabled, g_autoWaterManager, g_cancellingCellLoads_tls_0x5e8: GUESS(low) STANDIN
 // Function1a2200, Function1ab430, Function1ab720, Function1ab460, Function1bab60, Function1bbc80, Function30d0e0, Function2c52d0, Function2bd4b0, Function2bcbf0, Function2bee00, Function2bf910, Function5210d0: GUESS(low)
 #pragma once
 
@@ -125,12 +124,6 @@ public:
 
     T* _ptr;
 };
-
-// TestBit: GUESS(low); flag-word bit test by bit index taking the word by value.
-inline bool TestBit(std::uint32_t a_flags, std::uint32_t a_bit)
-{
-    return ((a_flags >> a_bit) & 1) != 0;
-}
 
 // RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 class TESObjectCELL
