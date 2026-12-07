@@ -1,5 +1,5 @@
 // Source exposure: mixed (community headers, symbol tables and the pinned image listing).
-// Code origin: original declarations; a second view of the class in ExteriorCellLoader.h with the table members the compared functions use.
+// Code origin: original declarations; a second view of the class in ExteriorCellLoader.h with the table members its functions use.
 // Names from the 2013 map and the Fallout 4 database are permitted by the 2026-11-22 decision in docs/authorizations.md.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESObjectCELL, TESWorldSpace, TESDataHandler, TES, TESObjectLAND, IOManager, formID, cellFlags, autoWaterLoaded: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
