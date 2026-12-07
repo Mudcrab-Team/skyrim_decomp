@@ -10,6 +10,7 @@
 // 0x3ce410 TESQuest::InitializeData
 // 0x3dedb0 TESQuest::~TESQuest
 // 0x3d1b00 TESQuest::FindStage
+// 0x3d5df0 TESQuest::Function3d5df0
 #include "TESQuest.h"
 
 // Find a stage by index in the quest's executed stage list.
@@ -55,4 +56,22 @@ void TESQuest::InitializeData()
     startEventData = nullptr;
     currentInstanceID = 0;
     alreadyRun = false;
+}
+
+// Code origin: original reconstruction from the pinned image listing
+bool TESQuest::Function3d5df0(void* a_arg) const
+{
+    BSReadLockGuard guard(aliasMapLock);
+    bool found = false;
+    for (auto it = unk0A0.begin(); it != unk0A0.end() && !found; ) {
+        void* val = nullptr;
+        if (it._cur) {
+            val = it._cur->value;
+        }
+        ++it;
+        if (val && val == a_arg) {
+            found = true;
+        }
+    }
+    return found;
 }

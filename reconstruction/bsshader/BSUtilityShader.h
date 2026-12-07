@@ -86,6 +86,7 @@ public:
 
     // TODO members: replace part of the padding with the members the bodies read,
     // keeping every offset and the size check true. unknown94 is not read by any compared body.
+    // keeping every offset and the size check true.
     std::uint32_t unknown90;  // 90
     std::uint32_t unknown94;  // 94
 };

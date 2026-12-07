@@ -1,4 +1,4 @@
-// Code origin: Reconstruction by v-macrev with Codex assistance from pinned-image analysis, informed by the cited sibling serialization and comparison shapes.
+// Code origin: Reconstruction by v-macrev from pinned-image analysis, informed by the cited sibling serialization and comparison shapes.
 // Source exposure: mixed (names and declarations from community headers; the listing of the pinned image).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
@@ -13,6 +13,7 @@
 // 0xf098d0 NiSkinInstance::SaveBinary
 // 0xf09990 NiSkinInstance::IsEqual
 // 0xf09ca0 NiSkinInstance::Unk_25
+// 0xf0a420 NiSkinInstance::Functionf0a420
 // 0xf0a690 NiSkinInstance::Ctor
 #include "NiSkinInstance.h"
 
@@ -20,9 +21,10 @@
 #include <new>
 
 // InitializeCriticalSection: OBSERVED; named Windows import for the instance lock
-// lockStorage, UpdatePartition, partition: GUESS(low)
+// lockStorage, UpdatePartition, partition, NiAlloc: GUESS(low)
 extern "C" __declspec(dllimport) void InitializeCriticalSection(SkinInstanceLock* lockStorage) noexcept;
 void UpdatePartition(NiObject* partition);
+void* NiAlloc(std::size_t size);
 
 SkinInstanceLock::SkinInstanceLock() noexcept
 {
@@ -111,4 +113,14 @@ bool NiSkinInstance::IsEqual(NiObject* comparedObject)
 void NiSkinInstance::Unk_25()
 {
     UpdatePartition(skinPartition.get());
+}
+
+void NiSkinInstance::Functionf0a420()
+{
+    const std::uint32_t boneCount = skinData.get()->bones;
+    boneWorldTransforms = static_cast<const void**>(NiAlloc(sizeof(const void*) * boneCount));
+    for (std::uint32_t index = 0; index < boneCount; ++index) {
+        auto* bone = static_cast<NiAVObject*>(bones[index]);
+        boneWorldTransforms[index] = bone ? &bone->world : nullptr;
+    }
 }

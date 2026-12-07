@@ -1,8 +1,10 @@
+// Code origin: original reconstruction from the pinned image listing
 // Source exposure: mixed (names and declarations from community headers; base classes, sizes and
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiStringsExtraData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // NiStringsExtraData::GetRTTI: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// unknown18: GUESS(low)
+// NiStringsExtraData::CopyMembers: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// NiStringsExtraData::size, ::strings: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiRTTI_NiStringsExtraData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); RTTI object bound by hint to its data address
 #pragma once
 
@@ -12,13 +14,18 @@
 
 extern NiRTTI NiRTTI_NiStringsExtraData;
 
+void NiExtraDataCopyMembers(NiExtraData* a_src, NiExtraData* a_dest);
+void* NiAllocBytes(std::size_t a_size);
+
 class NiStringsExtraData : public NiExtraData
 {
 public:
     virtual const NiRTTI* GetRTTI() const;  // compared: 0xeeeec0
 
-    // TODO members: replace part of the padding with the members the bodies read,
-    // keeping every offset and the size check true.
-    std::uint8_t unknown18[0x10];  // 18
+    void CopyMembers(NiStringsExtraData* a_dest);  // compared: 0xeee690
+
+    std::uint32_t size;     // 18
+    std::uint32_t pad1C;    // 1C
+    char**        strings;  // 20
 };
 static_assert(sizeof(NiStringsExtraData) == 0x28, "NiStringsExtraData size");

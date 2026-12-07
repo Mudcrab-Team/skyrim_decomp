@@ -8,6 +8,25 @@
 // 0x15689c0 BSUtilityShader::Function15689c0
 #include "BSUtilityShader.h"
 
+extern std::uint32_t g_shaderDirtyFlags;
+extern std::uint32_t g_shaderDirtyFlags2;
+extern std::uint32_t g_shaderState20CFCA0;
+extern std::uint32_t g_shaderState20CFCA4;
+extern std::uint32_t g_shaderState20CFC88;
+extern std::uint32_t g_shaderState20CFC8C;
+extern std::uint32_t g_shaderState20CFC90;
+extern std::uint32_t g_shaderState20CFC94;
+extern std::uint32_t g_shaderState20D9140;
+extern std::uint32_t g_shaderState20CFCB0;
+extern std::uint8_t g_shaderState20CFCB4;
+extern void* g_shaderPtr20CFD50;
+extern void* g_shaderPtr20CFD58;
+extern void* g_shaderPtr20CFD60;
+extern void* g_shaderPtr20CFD70;
+extern RenderTargetTable3335600 g_renderTargetTable;
+extern DepthStencilEntry3333FE0 g_depthStencilEntries[];
+extern std::uint8_t g_shaderState3331F72;
+
 // RestoreMaterial: the target has no work to do.
 void BSUtilityShader::RestoreMaterial(const BSShaderMaterial* a_material)
 {

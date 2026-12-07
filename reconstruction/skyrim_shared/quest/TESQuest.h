@@ -1,5 +1,7 @@
 // Source exposure: mixed (binary-analysis of the pinned image, community-headers).
 // Code origin: original declarations incorporating the labelled community types and observed list layout.
+// Adapted bodies: BSReadLockGuard::BSReadLockGuard from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp:116 (MIT)
+// BSReadLockGuard, BSReadLockGuard::BSReadLockGuard, BSReadLockGuard::~BSReadLockGuard: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESQuest, ::QConditions, ::GetFormEditorID, ::FinishLoadGame, ::InitializeData, ::instanceData, ::currentInstanceID, ::aliases, ::data, ::eventID, ::objConditions, ::currentStage, ::alreadyRun, ::formEditorID, ::startEventData, ::promoteTask, ::promotedRefs, ::pad054, ::pad0E4, ::pad22B, ::pad22C: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESQuest::~TESQuest: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared out of line, the target's deleting destructor calls the plain one
@@ -22,6 +24,7 @@
 // TESQuest::StageEntry and embedded head: OBSERVED
 #pragma once
 
+#include <cstddef>
 #include <cstdint>
 
 #include "skyrim_shared/forms/TESForm.h"
@@ -77,6 +80,100 @@ public:
     std::uint32_t pad0C;     // 0C
 };
 static_assert(sizeof(BSString) == 0x10, "layout");
+
+class BSReadWriteLock {
+public:
+    void LockForRead();
+    void UnlockForRead();
+
+    std::uint32_t threadID;  // 00
+    std::uint32_t lock;      // 04
+};
+static_assert(sizeof(BSReadWriteLock) == 0x8, "layout");
+
+class BSReadLockGuard {
+public:
+    explicit BSReadLockGuard(BSReadWriteLock& a_lock) : _lock(&a_lock)
+    {
+        _lock->LockForRead();
+    }
+    ~BSReadLockGuard()
+    {
+        if (_lock) {
+            _lock->UnlockForRead();
+        }
+    }
+
+private:
+    BSReadWriteLock* _lock;
+};
+
+template <class Key, class Value>
+class BSTHashMap {
+public:
+    struct Entry {
+        Key    key;    // 00
+        Value  value;  // 08
+        Entry* next;   // 10
+    };
+    static_assert(sizeof(Entry) == 0x18, "layout");
+
+    class iterator {
+    public:
+        iterator(Entry* a_cur, Entry* a_end) : _cur(a_cur), _end(a_end) {}
+        ~iterator() {}
+
+        Entry& operator*() const { return *_cur; }
+        Entry* operator->() const { return _cur; }
+
+        iterator& operator++()
+        {
+            do {
+                ++_cur;
+            } while (_cur < _end && !_cur->next);
+            return *this;
+        }
+
+        bool operator!=(const iterator& a_rhs) const { return _cur != a_rhs._cur; }
+
+        Entry* _cur;
+        Entry* _end;
+    };
+
+    iterator begin() const
+    {
+        Entry* cur = nullptr;
+        Entry* endPtr = nullptr;
+        if (entries) {
+            endPtr = entries + capacity;
+            bool done = false;
+            cur = entries;
+            do {
+                if (cur >= endPtr) {
+                    break;
+                }
+                if (cur->next) {
+                    done = true;
+                } else {
+                    ++cur;
+                }
+            } while (!done);
+        }
+        return iterator(cur, endPtr);
+    }
+
+    iterator end() const
+    {
+        Entry* endPtr = entries ? entries + capacity : nullptr;
+        return iterator(endPtr, endPtr);
+    }
+
+    std::uint8_t  unk00[0x0C];  // 00
+    std::uint32_t capacity;     // 0C
+    std::uint8_t  unk10[0x18];  // 10
+    Entry*        entries;      // 28
+};
+static_assert(sizeof(BSTHashMap<std::uint64_t, void*>) == 0x30, "layout");
 
 class TESQuest;
 
@@ -134,6 +231,7 @@ public:
     const char*   GetFormEditorID() const override;                // 32
     TESCondition* QConditions() override;                          // 3D
     TESQuestStage* FindStage(std::uint16_t a_index) const;
+    bool Function3d5df0(void* a_arg) const;
 
     // members
     std::uint8_t            unk28[0x10];      // 28
@@ -141,7 +239,9 @@ public:
     std::uint32_t           currentInstanceID;  // 50
     std::uint32_t           pad054;           // 54
     BSTArray<BGSBaseAlias*> aliases;          // 58
-    std::uint8_t            unk70[0x68];      // 70
+    std::uint8_t            unk70[0x30];      // 70
+    BSTHashMap<std::uint64_t, void*> unk0A0;  // A0
+    mutable BSReadWriteLock aliasMapLock;     // D0
     QUEST_DATA              data;             // D8
     std::uint32_t           eventID;          // E0
     std::uint32_t           pad0E4;           // E4

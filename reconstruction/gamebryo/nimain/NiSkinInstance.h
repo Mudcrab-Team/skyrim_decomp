@@ -173,6 +173,14 @@ private:
     Value* pointee;
 };
 
+// NiAVObject, NiAVObject::world: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
+class NiAVObject : public NiObject
+{
+public:
+    std::uint8_t pad10[0x7C - 0x10];
+    NiTransform  world;  // 0x7C
+};
+
 class NiSkinInstance : public NiObject
 {
 public:
@@ -188,6 +196,8 @@ public:
     void PostLinkObject(NiStream& streamRef) override;
     virtual void Unk_25();
     NiSkinInstance* Ctor();
+    // Functionf0a420: GUESS(low)
+    void Functionf0a420();
 
     NiPointer<NiSkinData> skinData;
     NiPointer<NiObject> skinPartition;
