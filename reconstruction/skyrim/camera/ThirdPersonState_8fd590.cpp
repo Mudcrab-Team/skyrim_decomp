@@ -5,11 +5,14 @@
 // Cookbook: 0x8fd590 29
 // Recipe: reconstruction/recipes/o2-fpfast.json
 // Adapted bodies: none
+// Unk_0A (ThirdPersonState virtual slot): GUESS(low)
+// object, remaining (NiPointer destructor locals): GUESS(low)
 #include "ThirdPersonState_8fd590.h"
 
 // Applies camera input, updates the pose, and propagates it to the camera node.
 void ThirdPersonState::Update(BSTSmartPointer<TESCameraState>&)
 {
+    // input, zoom, minimum, clamped, orientation, adjusted, rotationMatrix, fov, horizontal, vertical, node, nodeTranslation: GUESS(low)
     if (resetCameraNotification) {
         g_playerCharacter->ClearCameraNotification(false);
         resetCameraNotification = false;
