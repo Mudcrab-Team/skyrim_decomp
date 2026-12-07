@@ -18,8 +18,7 @@ void operator delete(void* a_ptr, std::size_t a_size) noexcept;
 struct HeadEntry19c060
 {
     std::uint8_t  unk00[0x0C];  // 00
-    // volatile: the interlocked intrinsics take a volatile long pointer.
-    volatile long refCount;     // 0C
+    long refCount;     // 0C
 };
 
 struct HeadTable19c060
@@ -94,8 +93,7 @@ public:
         }
     }
 
-    // volatile: the interlocked intrinsics take a volatile long pointer.
-    volatile long refCount;  // 08
+    long refCount;  // 08
 };
 
 template <class T>
