@@ -1,5 +1,7 @@
 // Source exposure: mixed (community headers; symbol hints; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
+// Names from the 2013 map and the Fallout 4 database are permitted by the 2026-11-22 decision in docs/authorizations.md.
+// Sibling pins: permitted by AGENTS.md, 'Keep private inputs private'.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Labels: v2
 // AttachDistant3DTask, AttachDistant3DTask::PostProcess: SYMBOLS(fo4-pdb) SYMBOLS(tesv-2013-map) EXE_RTTI

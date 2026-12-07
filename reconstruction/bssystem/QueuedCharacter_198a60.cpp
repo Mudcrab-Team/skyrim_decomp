@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; symbol files; the pinned image listing).
+// Source exposure: mixed (the pinned image listing; names and declarations come from the labelled header).
 // Code origin: original reconstruction from the pinned image listing.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // Adapted bodies: none
@@ -17,10 +17,8 @@ QueuedCharacter::QueuedCharacter(BSPointerHandle<TESObjectREFR> a_ref, std::uint
 
 void QueuedCharacter::Function198bd0()
 {
-    // RULE-EXCEPTION: R4, the base classes declare this storage as byte arrays; the 64-bit member at offset 0x18 and the
-    // pointer member at offset 0x2C8 of the full class are read through typed views of those arrays.
-    AutoMemContext memContext(static_cast<std::uint32_t>(*reinterpret_cast<const std::uint64_t*>(&unk08[0x10])));
-    if (*reinterpret_cast<void* const*>(&unk58.data[0x270]) == nullptr) {
+    AutoMemContext memContext(static_cast<std::uint32_t>(unk18));
+    if (unk58.unk270 == nullptr) {
         Function198c30();
     }
 }

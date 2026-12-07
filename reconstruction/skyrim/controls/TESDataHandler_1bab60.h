@@ -1,5 +1,6 @@
 // Source exposure: mixed (binary-analysis of the pinned image, community-headers).
 // Code origin: original reconstruction from binary analysis; declarations from CommonLibSSE-NG (MIT) and CrashLogger PDB.
+// Names from the 2013 map and the Fallout 4 database are permitted by the 2026-11-22 decision in docs/authorizations.md.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESDataHandler, TESObjectCELL, TESWorldSpace, cellFlags, SetFormEditorID, InitItemImpl: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESDataHandler::CreateCellAt: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -52,7 +53,7 @@ public:
 
 class TESDataHandler {
 public:
-    // noinline: GUESS(low); the 2013 map lists TESDataHandler::NewCell as its own function in another build
+    // noinline: SYMBOLS(tesv-2013-map); the 2013 map lists TESDataHandler::NewCell as a separate function
     __declspec(noinline) TESObjectCELL* NewCell(const char* a_editorID, std::int32_t a_x, std::int32_t a_y, TESWorldSpace* a_world);
     TESObjectCELL* CreateCellAt(std::int32_t a_x, std::int32_t a_y, TESWorldSpace* a_world, bool a_create);
 };

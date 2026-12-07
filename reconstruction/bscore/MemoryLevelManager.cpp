@@ -1,4 +1,4 @@
-// Source exposure: mixed (binary-analysis of the pinned image listing, CrashLogger PDB names, FO4 PDB hints).
+// Source exposure: mixed (the pinned image listing; names and declarations come from the labelled header).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below and in the included headers
 // Adapted bodies: none
 // SPDX-License-Identifier: CC0-1.0

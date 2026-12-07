@@ -1,8 +1,10 @@
-// Source exposure: mixed (pinned listing, community names and the labelled sibling sources).
+// Source exposure: mixed (community headers; CrashLogger PDB names; symbol files; sibling source; the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // BSGeometry::shaderProperty: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0); declared there as a NiPointer at offset 128, a raw pointer here
 // Code origin: original reconstruction and the sibling adaptations cited below.
+// Names from the 2013 map and the Fallout 4 database are permitted by the 2026-11-22 decision in docs/authorizations.md.
+// Sibling pins: permitted by AGENTS.md, 'Keep private inputs private'.
 // Adapted bodies: GetLandMaterialType, ResumeMasterFileLoads and CancelMasterFileLoads (author-permission).
 // Sibling source: fo4-private@1b765c70 src/Shared/FileIO/TES.cpp:158 (TES::GetLandMaterialType)
 // Sibling source: fo4-private@1b765c70 src/Shared/FileIO/TES.cpp:702 (TES::ResumeMasterFileLoads)
@@ -97,8 +99,7 @@ public:
 class BSShaderProperty
 {
 public:
-    // the underlying type is 32 bits here; the community header declares a byte
-    enum class EShaderPropertyFlag8 : std::uint32_t
+    enum class EShaderPropertyFlag8
     {
     };
 
@@ -352,7 +353,7 @@ void TES::UpdateFadeNodesForAttachedCells()
 }
 
 // Unloads the buffered interior cells that nothing holds and returns how many went.
-// noinline: GUESS(low); the CrashLogger symbol list lists TES::PurgeInteriorBuffer as its own function in another build
+// noinline: CRASHLOGGER_PDB(59818@2026.10.24); the symbol list has TES::PurgeInteriorBuffer as a separate function
 __declspec(noinline) std::uint32_t TES::PurgeInteriorBuffer(bool a_checkAttached)
 {
     std::uint32_t purged = 0;
@@ -409,7 +410,7 @@ void TES::Function1a1f10(TESWorldSpace* a_worldSpace)
     }
 }
 
-static inline bool HasShallowLand(TESWorldSpace* a_worldSpace, std::int32_t a_x, std::int32_t a_y)
+static inline bool LandValueBelowOne(TESWorldSpace* a_worldSpace, std::int32_t a_x, std::int32_t a_y)
 {
     if (a_worldSpace) {
         TESObjectCELL* cell = a_worldSpace->CellAtCoordinates(a_x, a_y);
@@ -427,7 +428,7 @@ static inline bool HasShallowLand(TESWorldSpace* a_worldSpace, std::int32_t a_x,
     return false;
 }
 
-// Bounds of the loaded grid in world units, pulled in by one cell on sides with shallow land.
+// Writes the bounds of the loaded grid in world units.
 void TES::Function1a2360(GridBounds& a_bounds)
 {
     std::int32_t half = static_cast<std::int32_t>(g_uGridsToLoad >> 1);
@@ -436,10 +437,10 @@ void TES::Function1a2360(GridBounds& a_bounds)
     std::int32_t east = currentGridX + half;
     std::int32_t north = currentGridY + half;
 
-    std::int32_t outWest = HasShallowLand(worldSpace, west, currentGridY) ? (west + 1) : west;
-    std::int32_t outSouth = HasShallowLand(worldSpace, currentGridX, south) ? (south + 1) : south;
-    std::int32_t outEast = HasShallowLand(worldSpace, east, currentGridY) ? (east - 1) : east;
-    std::int32_t outNorth = HasShallowLand(worldSpace, currentGridX, north) ? (north - 1) : north;
+    std::int32_t outWest = LandValueBelowOne(worldSpace, west, currentGridY) ? (west + 1) : west;
+    std::int32_t outSouth = LandValueBelowOne(worldSpace, currentGridX, south) ? (south + 1) : south;
+    std::int32_t outEast = LandValueBelowOne(worldSpace, east, currentGridY) ? (east - 1) : east;
+    std::int32_t outNorth = LandValueBelowOne(worldSpace, currentGridX, north) ? (north - 1) : north;
 
     a_bounds.west = outWest << 12;
     a_bounds.east = (outEast + 1) << 12;
@@ -497,7 +498,7 @@ void TES::RemoveGrassForGrid()
     }
 }
 
-// Detaches a reference's 3D from its parent node and clears two of its state bits.
+// Detaches a reference's 3D from its parent node, then calls two setters on the reference with false.
 void TES::Function1a5fd0(TESObjectREFR* a_ref)
 {
     if (a_ref->Function2e49c0() && a_ref->Get3D2() && a_ref->Function2e4a20()) {
@@ -689,7 +690,7 @@ constexpr bool kBlendMask[5][5] = {
 constexpr std::uint32_t kLandLodBlendFlag = 0x2E;
 }
 
-// Chooses per quad of the five by five grid whether land blends with the distant LOD.
+// Sets one flag on the land geometry of each cell of the five by five grid.
 void TES::UpdateLandLODBlendFlags()
 {
     if (!worldSpace || !worldSpace->GetWorldTerrainManager()->hasLOD || g_uGridsToLoad != 5) {

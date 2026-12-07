@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; symbol files; the pinned image listing).
+// Source exposure: mixed (the pinned image listing; names and declarations come from the labelled header).
 // Code origin: original reconstruction from the pinned image listing.
 // Adapted bodies: none
 // 0x19c220 QueuedModel::dtor_deleting

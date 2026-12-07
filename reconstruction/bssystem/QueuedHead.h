@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; symbol files; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Labels: v2
@@ -42,7 +42,7 @@ struct HeadSubSys19c060
 
 extern HeadSubSys19c060* gHeadSys19c060;
 
-// A counted handle to a model database entry; the last holder removes the entry from its table.
+// A handle to an entry that carries a reference count.
 class ModelDBPtr19c060
 {
 public:
@@ -61,7 +61,7 @@ public:
             do {
                 long expected = old;
                 if (old == 0x30000001) {
-                    // the last reference is claimed before the entry is removed
+                    // atomic compare-exchange on the entry count
                     old = _InterlockedCompareExchange(&entry->refCount, 0x40000000, old);
                     if (old == 0x30000001) {
                         sys->table1F8.Remove(entry);

@@ -1,5 +1,6 @@
-// Source exposure: mixed (community headers, symbol tables, sibling source, and the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing and cited sibling source.
+// Source exposure: mixed (sibling source; the pinned image listing).
+// Code origin: adapted: the functions in the Adapted bodies line come from momusdigital/fnv_decomp@2b07cb3e (the siblings' own Gamebryo-folder reconstruction); the remaining functions are original reconstruction from the pinned image listing.
+// Sources permitted: sibling pins (AGENTS.md, 'Keep private inputs private'); sibling Gamebryo-folder reconstructions (docs/authorizations.md, 'Community and sibling source decisions', 2026-11-24); 2013 map and Fallout 4 database names (2026-11-22 decision in docs/authorizations.md).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nimain/nistream.cpp:3888
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nimain/nistream.cpp:1319
@@ -20,7 +21,7 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nimain/nistream.cpp:2621
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nimain/nistream.cpp:4180
 // Adapted bodies: NiStream::NiStream, NiStream::Load, NiStream::Save, NiStream::GetVersionFromString, NiStream::SaveCString, NiStream::LoadFixedString, NiStream::RegisterFixedString, NiStream::RegisterSaveObject, NiStream::ChangeObject, NiStream::Functionee5430, NiStream::SaveHeader, NiStream::LoadStream, NiStream::SaveStream, NiStream::LoadTopLevelObjects, NiStream::LoadObject, NiStream::FreeLoadData, NiStream::SaveRTTI, NiStream::~NiStream follow momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nimain/nistream.cpp
-// Labels: v2
+// NiStream::NiStream, NiStream::Load, NiStream::Save, NiStream::GetVersionFromString, NiStream::SaveCString, NiStream::LoadFixedString, NiStream::RegisterFixedString, NiStream::RegisterSaveObject, NiStream::ChangeObject, NiStream::Functionee5430, NiStream::SaveHeader, NiStream::LoadStream, NiStream::SaveStream, NiStream::LoadTopLevelObjects, NiStream::LoadObject, NiStream::FreeLoadData, NiStream::SaveRTTI, NiStream::~NiStream: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); the message literals of Load, SaveHeader and LoadObject are the text of src/gamebryo2.2/corelibs/nimain/nistream.cpp in that sibling; for GetVersionFromString, LoadFixedString, Functionee5430, FreeLoadData and SaveRTTI only the body is adapted, the names are not the sibling's
 // Names: see NiStream_ee3980.h
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0xee3980 NiStream::NiStream
