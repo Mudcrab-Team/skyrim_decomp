@@ -1,9 +1,7 @@
 // Source exposure: mixed (community headers, symbol tables, sibling source, and the pinned image listing).
-// Code origin: adapted. Declarations and bodies of NiRefObject, NiBinaryStream and BSTArray are adapted from CommonLibSSE-NG (the NiRefObject destructor and DeleteThis bodies are written out in this header from src/RE/N/NiRefObject.cpp, because NiPointer.h is shared with other units and is not edited here); the ArchiveFile operator new declaration, with its attribute, is adapted from momusdigital/fnv_decomp@2b07cb3e and momusdigital/f3_decomp@f5bac1b5; the Archive layout and the other declarations carry the label lines below.
+// Code origin: adapted. Declarations and bodies of NiRefObject, NiBinaryStream and BSTArray are adapted from CommonLibSSE-NG (the NiRefObject destructor and DeleteThis bodies are written out in this header from src/RE/N/NiRefObject.cpp, because NiPointer.h is shared with other units and is not edited here); the Archive layout and the other declarations carry the label lines below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: NiRefObject::{~NiRefObject, DeleteThis} (src/RE/N/NiRefObject.cpp), NiBinaryStream::binary_read (src/RE/N/NiBinaryStream.cpp), ArchiveFile::operator new declaration with its attribute (momusdigital/fnv_decomp@2b07cb3e src/bssystem/archive.cpp:2085, momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:2437)
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bssystem/archive.cpp:2085 (adapted declaration: ArchiveFile::operator new)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:2437 (adapted declaration: ArchiveFile::operator new)
+// Adapted bodies: NiRefObject::{~NiRefObject, DeleteThis} (src/RE/N/NiRefObject.cpp), NiBinaryStream::binary_read (src/RE/N/NiBinaryStream.cpp)
 // Archive, Archive::~Archive, BSArchive, BSArchiveHeader, BSFile, NiFile, NiBinaryStream, NiRefObject, NiPointer, BSTArray, BSTArrayBase, BSTArrayHeapAllocator, IAllocatorFunctor, directories, archiveType, isGood: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // tag, version, headerSize, flags, directoryNamesLength, fileNamesLength, BSArchiveHeader::files: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiBinaryStream::good, NiBinaryStream::seek, NiBinaryStream::tell, NiBinaryStream::get_info, NiBinaryStream::set_endian_swap, binary_read, ReadFn, WriteFn, _absoluteCurrentPos, _readFn, _writeFn: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -14,8 +12,6 @@
 // ArchiveFile, CompressedArchiveFile: EXE_RTTI
 // BSHash, BSDirectoryEntry, BSFileEntry, ArchiveManager, ArchiveManager::OpenArchive, Archive::Archive, FileFinder: SYMBOLS(tesv-2013-map)
 // Archive::OpenFile, LookupExtensionType, SetBufferSize: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// operator new: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// operator new: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
 // TestBit: GUESS(low); the name is chosen here, and the body is adapted from the sibling helper of the same shape (momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422, see Adapted bodies in the .cpp)
 // Archive::FindFile (the overload taking two hashes), ArchiveFile::~ArchiveFile: CRASHLOGGER_PDB(59818@2026.10.24)
 // first, last, secondToLast, length, crc, nameHash, dirHash, Value, Compare, ExtensionIndex, WildCardCompare: GUESS(low)
@@ -24,7 +20,7 @@
 // debugInfo, lockCount, recursionCount, owningThread, lockSemaphore, spinCount: GUESS(low)
 // AllocatorFunctor, ArchiveExtension, NormalizeArchivePath, GetArchiveTypeFromPath, HashArchivePath, WildCardMatch, CheckRetain: GUESS(low)
 // IsFileEntryValid, BSCriticalSectionStorage, lastDirIndex, lastFileIndex, lock, statusFlags, directoryCount: GUESS(low)
-// ArchiveManager::GetArchive, ArchiveManager::RemoveArchive, ArchiveManager::FreeArchives, ArchiveManager::GetArchiveFile, ArchiveManager::FindArchiveWithFile, ArchiveManager::HasArchiveFile, ArchiveManager::OpenMasterArchiveFile, ArchiveManager::GetArchiveFromFile: GUESS(low)
+// ArchiveManager::GetArchive, ArchiveManager::RemoveArchive, ArchiveManager::FreeArchives, ArchiveManager::GetArchiveFile, ArchiveManager::FindArchiveWithFile, ArchiveManager::HasArchiveFile, ArchiveManager::GetArchiveFromFile: GUESS(low)
 // ArchiveManager::UnkEB73B0, Archive::FindDirectory, Archive::UnkEB7F30, Archive::UnkEB8A00, Archive::UnkEB8AA0, Archive::UnkEB8B10, Archive::UnkEB8BD0, Archive::UnkEB91E0, Archive::UnkEB92D0, Archive::UnkEB93B0, Archive::GetFileName, BSArchive::UnkEC4A40: GUESS(low)
 // gUseArchives, gArchiveExtensions, gMasterArchives, gExtraArchive, gUnkArchiveArrayB8, gUnkArchiveArrayC0, gFileFinder, gArchiveArray, gUnkArchiveFlag6B0, gRetainDirectories, gRetainDirectoryNames, gRetainFileNames, gArchiveSeekBegin, unk17C, unk188, unk190, unk198, unk1A0, unk1A8: GUESS(low)
 #pragma once
@@ -259,7 +255,7 @@ static_assert(sizeof(BSArchiveHeader) == 0x24, "BSArchiveHeader size");
 class BSArchive : public BSArchiveHeader
 {
 public:
-    bool UnkEC4A40(const char* a_path);  // 0xec4a40 (inferred)
+    bool UnkEC4A40(const char* a_path);  // 0xec4a40
 
     BSDirectoryEntry* directories;       // 28
 };
@@ -271,7 +267,6 @@ public:
     Archive(const char* a_archiveName, std::int32_t a_bufferSize, bool a_secondaryArchive, bool a_invalidateOtherArchives);
     ~Archive() override;
 
-    // Archives are allocated from the engine allocator.
     static void* operator new(std::size_t a_size)
     {
         return MemoryManager::Instance().Allocate(a_size, 0, false);
@@ -421,8 +416,7 @@ public:
     ArchiveFile(const char* a_fileName, Archive* a_archive, std::uint32_t a_offset, std::uint32_t a_size, std::uint32_t a_bufferSize);
     ~ArchiveFile() override;
 
-    // declaration adapted from the sibling (see Adapted bodies)
-    __forceinline static void* operator new(std::size_t a_size)
+    static void* operator new(std::size_t a_size)
     {
         return MemoryManager::Instance().Allocate(a_size, 0, false);
     }
@@ -463,7 +457,6 @@ public:
     static ArchiveFile* GetArchiveFile(const char* a_path, std::uint64_t a_bufferSize, std::uint32_t a_archiveType);
     static Archive* FindArchiveWithFile(const char* a_path, std::uint32_t a_archiveType);
     static bool HasArchiveFile(const char* a_path, std::uint32_t a_archiveType);
-    static ArchiveFile* OpenMasterArchiveFile(std::int32_t a_archiveType, BSFileEntry* a_fileEntry, std::uint32_t a_bufferSize, const char* a_fileName);
     static Archive* GetArchiveFromFile(const char* a_fileName);
     static bool WildCardMatch(const char* a_searchName, const BSHash* a_hash);
     static void UnkEB73B0();

@@ -22,8 +22,6 @@
 // CI hash: 0xeb5600 ?FindArchiveWithFile@ArchiveManager@@SAPEAVArchive@@PEBDI@Z
 // 0xeb5810 ArchiveManager::HasArchiveFile
 // CI hash: 0xeb5810 ?HasArchiveFile@ArchiveManager@@SA_NPEBDI@Z
-// 0xeb5830 ArchiveManager::OpenMasterArchiveFile
-// CI hash: 0xeb5830 ?OpenMasterArchiveFile@ArchiveManager@@SAPEAVArchiveFile@@HPEAUBSFileEntry@@IPEBD@Z
 // 0xeb5c00 ArchiveManager::GetArchiveFromFile
 // CI hash: 0xeb5c00 ?GetArchiveFromFile@ArchiveManager@@SAPEAVArchive@@PEBD@Z
 // 0xeb71f0 ArchiveManager::WildCardMatch
@@ -142,8 +140,9 @@ void ArchiveManager::FreeArchives()
     }
 
     for (std::uint32_t i = 0; i < 9; ++i) {
-        gMasterArchives[0][static_cast<std::int32_t>(i)] = nullptr;
-        gMasterArchives[1][static_cast<std::int32_t>(i)] = nullptr;
+        std::int32_t index = i;
+        gMasterArchives[0][index] = nullptr;
+        gMasterArchives[1][index] = nullptr;
     }
 }
 
@@ -225,24 +224,6 @@ Archive* ArchiveManager::FindArchiveWithFile(const char* a_path, std::uint32_t a
 bool ArchiveManager::HasArchiveFile(const char* a_path, std::uint32_t a_archiveType)
 {
     return FindArchiveWithFile(a_path, a_archiveType) != nullptr;
-}
-
-ArchiveFile* ArchiveManager::OpenMasterArchiveFile(std::int32_t a_archiveType, BSFileEntry* a_fileEntry, std::uint32_t a_bufferSize, const char* a_fileName)
-{
-    ArchiveFile* result = nullptr;
-    Archive* master = gMasterArchives[a_fileEntry->offset >> 31][a_archiveType].get();
-    // reference: GUESS(low); keeps the master archive alive while the file object is built.
-    NiPointer<Archive> reference(master);
-    if (master &&
-        static_cast<std::uint8_t>(a_fileEntry->offset >> 31) == ((master->statusFlags >> 3) & 1) &&
-        (a_fileEntry->offset & 0x7FFFFFFFu) != 0) {
-        if (((static_cast<std::uint8_t>(master->flags >> 2) ^ static_cast<std::uint8_t>(a_fileEntry->size >> 30)) & 1) == 0) {
-            result = new ArchiveFile(a_fileName, master, a_fileEntry->offset & 0x7FFFFFFFu, a_fileEntry->size & 0x3FFFFFFFu, a_bufferSize);
-        } else {
-            result = new CompressedArchiveFile(a_fileName, master, a_fileEntry->offset & 0x7FFFFFFFu, a_fileEntry->size & 0x3FFFFFFFu, a_bufferSize);
-        }
-    }
-    return result;
 }
 
 Archive* ArchiveManager::GetArchiveFromFile(const char* a_fileName)
