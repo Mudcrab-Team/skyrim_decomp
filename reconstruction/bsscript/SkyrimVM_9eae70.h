@@ -46,7 +46,7 @@ public:
     ErrorCode Write(T a_value)
     {
         if (swapBytes) {
-            BSStorageSwapBytes(a_value);
+            BSStorageWord::SwapBytes(a_value);
         }
         if (buffered && buffer) {
             const auto result = ReserveWrite(sizeof(T));
@@ -65,7 +65,7 @@ public:
     bool WriteWord(std::uint32_t& a_value)
     {
         if (swapBytes) {
-            BSStorageSwapBytes(a_value);
+            BSStorageWord::SwapBytes(a_value);
         }
         if (buffered && buffer) {
             if (ReserveWrite(sizeof(a_value)) != ErrorCode::kSuccess) {

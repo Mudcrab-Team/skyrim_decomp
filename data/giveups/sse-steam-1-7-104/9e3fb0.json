@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x9e3fb0",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "Clearing helpers as plain inline functions, without the free option",
+        "Forced inlining plus a never-set option matches fully; not published"
+      ],
+      "still_differs": "The compiler keeps the array and table clearing helpers as calls instead of expanding them in the function body, so the body is shorter and the exception states differ",
+      "suspected_cause": "Unknown. The original helpers are probably smaller or shaped differently, for example as container members, so they fall under the inlining limit",
+      "best_similarity": 57.24,
+      "similarity_basis": "aligned matching bytes",
+      "model": "gpt-6.2-sol",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/9e3fb0.cpp"
+      }
+    }
+  ]
+}

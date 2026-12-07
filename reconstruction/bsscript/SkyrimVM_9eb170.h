@@ -48,7 +48,7 @@ public:
     ErrorCode Write(T a_value)
     {
         if (swapBytes) {
-            BSStorageSwapBytes(a_value);
+            BSStorageWord::SwapBytes(a_value);
         }
         if (buffered && buffer) {
             const auto result = ReserveWrite(sizeof(T));

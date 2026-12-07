@@ -44,7 +44,7 @@ public:
     {
         int status;
         if (swapBytes) {
-            BSStorageSwapBytes(a_value);
+            BSStorageWord::SwapBytes(a_value);
         }
         if (buffered && buffer) {
             status = ReserveWrite(sizeof(a_value));

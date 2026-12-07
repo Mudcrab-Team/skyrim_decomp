@@ -28,7 +28,7 @@ public:
     {
         int status;
         if (swapEndian) {
-            BSStorageSwapBytes(a_value);
+            BSStorageWord::SwapBytes(a_value);
         }
         if (buffered && buffer) {
             status = Reserve(sizeof(a_value));

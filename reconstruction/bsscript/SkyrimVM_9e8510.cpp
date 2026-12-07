@@ -10,7 +10,7 @@
 static inline bool WriteWord(VMStorage& a_storage, std::uint32_t& a_value)
 {
     if (a_storage.swapEndian) {
-        BSStorageSwapBytes(a_value);
+        BSStorageWord::SwapBytes(a_value);
     }
     if (a_storage.buffered && a_storage.buffer) {
         if (a_storage.Reserve(sizeof(a_value)) != 0) {

@@ -4,9 +4,9 @@
 
 - Function: 0x9e3fb0 SkyrimVM::ClearRuntimeState
 - Label: GUESS(low)
-- Outcome: fixed
+- Outcome: unsolved
 - Cause: other (exception states that the front end allocates and the optimizer empties)
-- Best score: 1962/1962 (aligned_matching_bytes)
+- Best score: 1962/1962 only with the code-steering forms below; 1123/1962 without them, published as a draft (aligned_matching_bytes)
 - Attempts: about 40
 
 ## What differed
@@ -34,7 +34,7 @@ call depends on a parameter that is constant at the call site reproduces it in a
 `noexcept` callee, a callee defined in the same file and known not to throw, and a call-free body all give
 one state fewer.
 
-## Spelling that fixed it
+## Spelling that matched, but is not published
 
 - `noexcept` on the calls that really remain in those regions: lock, handle destroy, name release,
   table clear, value removal, memory free.
@@ -57,3 +57,16 @@ once the counter became a signed 32-bit local.
 
 Rule of thumb: an unwind state with no ip-map entry calls for two things together. A potentially throwing
 call that folds away opens the state, and `noexcept` on the calls that stay keeps it empty.
+
+## Why the unit is a draft
+
+The full match needs the three clearing helpers forced inline and the table helper's never-set option.
+Both only steer code generation, so the unit is not published; review counts a forced inline without
+evidence and an option that is never set as fake code. With the helpers as plain inline functions and
+without the option, the compiler keeps them as calls: 1123/1962. That source is in
+`drafts/sse-steam-1-7-104/9e3fb0.cpp`. The exception-state mechanism above still holds and is the useful
+part of this note.
+
+## Spelling that fixed it
+
+none (the matching form above is not published; the unit is a draft)

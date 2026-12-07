@@ -1,3 +1,4 @@
+// Near miss: 57.24% | inline-set
 // Source exposure: mixed (pinned image listing, CrashLogger PDB names and community declarations).
 // Code origin: original reconstruction using the pinned image and labelled names.
 // 0x9e3fb0 SkyrimVM::ClearRuntimeState
@@ -5,7 +6,7 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00cc0000_o2.cpp:5936
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/staging/blk_00cc0000_o2.cpp:5821
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008c0000_o2.cpp:825
-#include "SkyrimVM_9e3fb0.h"
+#include "include/9e3fb0/SkyrimVM_9e3fb0.h"
 
 #include <intrin.h>
 
@@ -99,8 +100,7 @@ namespace
     }
 
     template <class Element>
-    // forceinline: each owning array drops its elements under its caller's lock.
-    __forceinline void ClearArray(EventArray<Element>& array)
+    inline void ClearArray(EventArray<Element>& array)
     {
         if (auto* values = array.data) {
             const auto count = array.size;
@@ -115,9 +115,9 @@ namespace
         }
     }
 
-    // forceinline: release the strided reference slots under the caller's lock.
+    // Release the strided reference slots under the caller's lock.
     // The loop walks the address of each element's reference field rather than the elements.
-    __forceinline void ClearArray(EventArray<WaitCall>& array)
+    void ClearArray(EventArray<WaitCall>& array)
     {
         if (auto* values = array.data) {
             const auto count = array.size;
@@ -155,8 +155,7 @@ namespace
     }
 
     template <class Entry>
-    // forceinline: the per-entry cleanup is expanded inside each table's locked scope.
-    __forceinline void ClearTable(RegistrationTable<Entry>& table, bool freeEntries = false)
+    inline void ClearTable(RegistrationTable<Entry>& table)
     {
         std::uint32_t available;
         if (auto* entry = table.entries) {
@@ -178,9 +177,6 @@ namespace
         }
         table.freeCount = available;
         table.nextFree = available;
-        if (freeEntries) {
-            table.FreeEntries();
-        }
     }
 
     class DrainedFunctor

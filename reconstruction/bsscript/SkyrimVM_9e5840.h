@@ -40,7 +40,7 @@ protected:
     template <class T>
     void EndianSwap(T& value) const
     {
-        BSStorageSwapBytes(value);
+        BSStorageWord::SwapBytes(value);
     }
 
 private:

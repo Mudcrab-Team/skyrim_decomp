@@ -102,7 +102,7 @@ public:
         if (error == 0) {
             a_value = encoded;
             if (swapBytes) {
-                BSStorageSwapBytes(a_value);
+                BSStorageWord::SwapBytes(a_value);
             }
         }
         return error;

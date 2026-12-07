@@ -91,8 +91,7 @@ namespace
 }
 
 template <BSSpinLock SkyrimVM::* Lock, HandleSet SkyrimVM::* Section>
-// forceinline: both registration sections perform their reads inside the lock.
-__forceinline bool SkyrimVM::ReadHandleSet(SaveStream& stream, HandleReader& reader)
+bool SkyrimVM::ReadHandleSet(SaveStream& stream, HandleReader& reader)
 {
     ScopedSpinLock lock(&(this->*Lock));
     std::uint32_t count = 0;

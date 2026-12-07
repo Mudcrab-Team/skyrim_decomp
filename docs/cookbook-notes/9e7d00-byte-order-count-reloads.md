@@ -58,13 +58,14 @@ byte-order helper; it does not prove it.
 
 ## Spelling that fixed it
 
-One shared header, `reconstruction/bscore/BSStorageWord.h`, holds the only `volatile` accesses, each with a
+One shared header, `reconstruction/bscore/BSStorageWord.h`, holds the only `volatile` accesses, in its swap helper, each with a
 `// volatile:` evidence comment (rule R17 accepts that form; a `volatile` local is not accepted):
 
-- `BSStorageSwapBytes(volatile std::uint32_t&)`, with an `std::int32_t` overload, swaps a word in place. The
-  writer form and the reader that swaps its output word call it.
-- `BSStorageWord` is a decoded local whose `value` member is `volatile`. `BSStorageWord decoded(0);` keeps the
-  zero store before the read; the default constructor leaves it out.
+- `BSStorageWord::SwapBytes(volatile std::uint32_t&)`, with `std::int32_t` and `std::uint16_t` overloads, swaps a word
+  in place. The readers, the writer form and the reader that swaps its output word call it.
+- The readers keep the count in an ordinary local and call the helper on it. An earlier form copied the count
+  into a separate decoded local with a `volatile` member; review called that a `volatile` carrier, and 0x9e7d00
+  and 0x9e83b0 match without it, so it was removed.
 
 0x9e7d00, 0x9e83b0, 0x9e5250, 0x9e4ff0, 0x9e5710, 0x9e4c90 and 0x9e6290 match with it. This is still not a
 proof that the original used `volatile`; the experiments above only rule out the other spellings tried.

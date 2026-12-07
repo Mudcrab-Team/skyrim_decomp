@@ -89,7 +89,7 @@ public:
     {
         if (swapBytes) {
             // Store the count in the byte order requested by the destination.
-            BSStorageSwapBytes(a_count);
+            BSStorageWord::SwapBytes(a_count);
         }
 
         if (bufferedWrites && writeBuffer) {

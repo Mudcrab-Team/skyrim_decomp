@@ -9,15 +9,12 @@
 bool StackCallbackArchive::LoadCallbacks(VMStorage& a_storage, std::uint16_t a_version, CallbackReceiver& a_receiver)
 {
     std::uint32_t count = 0;
-    BSStorageWord decodedCount(0);
     std::uint32_t rawCount;
     const auto status = a_storage.Read(sizeof(rawCount), &rawCount);
     if (status == 0) {
         count = rawCount;
-        decodedCount.value = count;
         if (a_storage.swapEndian) {
-            BSStorageSwapBytes(decodedCount.value);
-            count = decodedCount.value;
+            BSStorageWord::SwapBytes(count);
         }
     }
 
