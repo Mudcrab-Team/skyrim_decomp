@@ -102,15 +102,7 @@ public:
     virtual bool Reallocate(std::uint32_t a_capacity, std::uint32_t a_front, std::uint32_t a_shift,
         std::uint32_t a_back, std::uint32_t a_elementSize) = 0;
     virtual void Deallocate() noexcept = 0;
-    virtual ~ArrayAllocator() noexcept(false) { Finish(false); }
-
-private:
-    void Finish(bool a_release)
-    {
-        if (a_release) {
-            Deallocate();
-        }
-    }
+    virtual ~ArrayAllocator() {}
 };
 
 class HeapArrayAllocator : public ArrayAllocator

@@ -128,12 +128,12 @@ public:
 class SkyrimVM
 {
 public:
-    bool LoadSleepStartRegistrations(HandleReader* a_handles, LoadStorage* a_storage);
+    bool LoadSleepRegistrations(HandleReader* a_handles, LoadStorage* a_storage);
 
     char unk000[0x338];                 // 000
     HandlePolicy handlePolicy;          // 338
     char unk340[0x424];                 // 340
     BSSpinLock registeredSleepEventsLock;     // 764
     char unk76C[0xC];                   // 76C
-    HandleSet sleepStartRegistrations;      // 778
+    HandleSet sleepEventHandles;      // 778
 };

@@ -3,7 +3,8 @@
 // Adapted bodies: BSSpinLock::Unlock is similar to CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp (MIT).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SkyrimVM, handlePolicy, BSSpinLock, Lock and Unlock: CRASHLOGGER_PDB(59818@2026.10.24)
-// Load routine, registration sets and other declarations: GUESS(low)
+// registeredStatsEventsLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// LoadStatsRegistrations, trackedStatsHandles, other registration sets and declarations: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -128,12 +129,12 @@ public:
 class SkyrimVM
 {
 public:
-    bool LoadSleepStopRegistrations(HandleReader* a_handles, LoadStorage* a_storage);
+    bool LoadStatsRegistrations(HandleReader* a_handles, LoadStorage* a_storage);
 
     char unk000[0x338];                 // 000
     HandlePolicy handlePolicy;          // 338
     char unk340[0x460];                 // 340
-    BSSpinLock sleepStopLock;     // 7A0
+    BSSpinLock registeredStatsEventsLock;     // 7A0
     char unk7A8[0x8];                   // 7A8
-    HandleSet sleepStopRegistrations;      // 7B0
+    HandleSet trackedStatsHandles;      // 7B0
 };
