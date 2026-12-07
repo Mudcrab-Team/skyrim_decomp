@@ -5,7 +5,7 @@
 // Adapted bodies: NiTArray<NiPointer<NiAVObject>, NiTNewInterface<NiPointer<NiAVObject>>>::SetAt (the same body as in NiNode_ee1330.h; sibling pin permitted in AGENTS.md, "Keep private inputs private")
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // NiNode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiTArray::SetAt, NiTArray::InsertAt, NiTNewInterface::Allocate: CRASHLOGGER_PDB(59818@2026.10.24)
+// NiTArray::SetAt, NiTArray::InsertAt: CRASHLOGGER_PDB(59818@2026.10.24)
 // 0xee14a0 NiNode::CopyMembers
 // CI hash: 0xee14a0 ?CopyMembers@NiNode@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z
 // 0xee1940 NiNode::NiNode(std::uint32_t)
@@ -44,17 +44,8 @@
 // CI hash: 0xee32a0 ??_G?$NiTObjectArray@V?$NiPointer@VNiAVObject@@@@@@UEAAPEAXI@Z
 // 0xee3330 NiNode::dtor_deleting
 // CI hash: 0xee3330 ??_GNiNode@@UEAAPEAXI@Z
-// 0xee3470 NiTNewInterface<NiPointer<NiAVObject>>::Allocate
-// CI hash: 0xee3470 ?Allocate@?$NiTNewInterface@V?$NiPointer@VNiAVObject@@@@@@SAPEAV?$NiPointer@VNiAVObject@@@@I@Z
 
 #include "NiNode_ee1330.h"
-
-template <>
-// noinline: the CrashLogger PDB (59818@2026.10.24) lists Allocate as a separate function.
-__declspec(noinline) NiPointer<NiAVObject>* NiTNewInterface<NiPointer<NiAVObject>>::Allocate(std::uint32_t a_numElements)
-{
-    return new NiPointer<NiAVObject>[a_numElements];
-}
 
 template <>
 // noinline: the CrashLogger PDB (59818@2026.10.24) lists SetAt as a separate function.
