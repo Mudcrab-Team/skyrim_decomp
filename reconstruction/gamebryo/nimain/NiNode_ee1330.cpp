@@ -16,12 +16,8 @@
 // CI hash: 0xee19d0 ??1NiNode@@UEAA@XZ
 // 0xee1c70 NiNode::InsertChildAt
 // CI hash: 0xee1c70 ?InsertChildAt@NiNode@@UEAAXIPEAVNiAVObject@@@Z
-// 0xee1f20 NiNode::DetachChildAt1
-// CI hash: 0xee1f20 ?DetachChildAt1@NiNode@@UEAAXIAEAV?$NiPointer@VNiAVObject@@@@@Z
 // 0xee2030 NiNode::DetachAllChildren
 // CI hash: 0xee2030 ?DetachAllChildren@NiNode@@QEAAXXZ
-// 0xee2150 NiNode::SetAt1
-// CI hash: 0xee2150 ?SetAt1@NiNode@@UEAAXIPEAVNiAVObject@@AEAV?$NiPointer@VNiAVObject@@@@@Z
 // 0xee2420 NiNode::UpdateControllers
 // CI hash: 0xee2420 ?UpdateControllers@NiNode@@UEAAXAEAVNiUpdateData@@@Z
 // 0xee2680 NiNode::UpdateSelectedDownwardPass
@@ -34,8 +30,6 @@
 // CI hash: 0xee2b70 ?UpdateTransformAndBounds@NiNode@@UEAAXAEAVNiUpdateData@@@Z
 // 0xee2d60 NiNode::Functionee2d60
 // CI hash: 0xee2d60 ?Functionee2d60@NiNode@@SA_NPEAVNiAVObject@@0@Z
-// 0xee2e30 NiNode::SetSelectiveUpdateFlags
-// CI hash: 0xee2e30 ?SetSelectiveUpdateFlags@NiNode@@UEAAXAEA_N_N0@Z
 // 0xee2f60 NiNode::ProcessClone
 // CI hash: 0xee2f60 ?ProcessClone@NiNode@@UEAAXAEAVNiCloningProcess@@@Z
 // 0xee31b0 NiTArray<NiPointer<NiAVObject>, NiTNewInterface<NiPointer<NiAVObject>>>::~NiTArray
@@ -133,21 +127,6 @@ void NiNode::InsertChildAt(std::uint32_t a_idx, NiAVObject* a_child)
     }
 }
 
-void NiNode::DetachChildAt1(std::uint32_t a_idx, NiPointer<NiAVObject>& a_childOut)
-{
-    if (a_idx < children.GetSize()) {
-        NiPointer<NiAVObject> spChild = children.GetAt(a_idx);
-        if (spChild) {
-            spChild->parent = nullptr;
-            spChild->parentIndex = static_cast<std::uint32_t>(-1);
-            children.RemoveAt(a_idx);
-        }
-        a_childOut = spChild;
-        return;
-    }
-    a_childOut = nullptr;
-}
-
 void NiNode::DetachAllChildren()
 {
     for (std::uint32_t i = 0; i < children.GetSize(); ++i) {
@@ -162,30 +141,6 @@ void NiNode::DetachAllChildren()
     }
     children._freeIdx = 0;
     children._size = 0;
-}
-
-void NiNode::SetAt1(std::uint32_t a_idx, NiAVObject* a_child, NiPointer<NiAVObject>& a_childOut)
-{
-    if (children.GetSize() <= a_idx) {
-        if (a_child) {
-            a_child->SetParent(this);
-            a_child->parentIndex = a_idx;
-        }
-        children.SetAtGrow(a_idx, a_child);
-        a_childOut = nullptr;
-    } else {
-        NiPointer<NiAVObject> spFormerChild = children.GetAt(a_idx);
-        if (spFormerChild) {
-            spFormerChild->parent = nullptr;
-            spFormerChild->parentIndex = static_cast<std::uint32_t>(-1);
-        }
-        if (a_child) {
-            a_child->SetParent(this);
-            a_child->parentIndex = a_idx;
-        }
-        children.SetAt(a_idx, a_child);
-        a_childOut = spFormerChild;
-    }
 }
 
 void NiNode::UpdateControllers(NiUpdateData& a_data)
@@ -373,38 +328,6 @@ bool NiNode::Functionee2d60(NiAVObject* a_lhs, NiAVObject* a_rhs)
         }
     }
     return true;
-}
-
-void NiNode::SetSelectiveUpdateFlags(bool& a_selectiveUpdate, bool a_selectiveUpdateTransforms, bool& a_rigid)
-{
-    bool animatedTransform = HasTransformController();
-    if (!a_selectiveUpdateTransforms) {
-        a_selectiveUpdateTransforms = animatedTransform || TestBit(flags, 7);
-    }
-    a_selectiveUpdate = a_selectiveUpdateTransforms;
-
-    bool selUpdate = false;
-    bool rigid = false;
-    for (std::uint32_t i = 0; i < children.GetSize(); ++i) {
-        NiAVObject* child = children.GetAt(i);
-        if (child) {
-            bool childSelUpdate = false;
-            bool childRigid = true;
-            child->SetSelectiveUpdateFlags(childSelUpdate, a_selectiveUpdateTransforms, childRigid);
-            selUpdate |= childSelUpdate;
-            rigid &= childRigid;
-        }
-    }
-
-    bool selectiveUpdate = selUpdate || controllers != nullptr;
-    SetSelectiveUpdate(selectiveUpdate);
-    SetSelectiveUpdateTransforms(a_selectiveUpdateTransforms);
-    SetSelectiveUpdateRigid(rigid);
-    if (animatedTransform) {
-        rigid = false;
-    }
-    a_selectiveUpdate = selectiveUpdate;
-    a_rigid = rigid;
 }
 
 void NiNode::ProcessClone(NiCloningProcess& a_cloning)

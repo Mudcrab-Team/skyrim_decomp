@@ -40,22 +40,21 @@
 // NiAVObject::OnVisible second parameter: CRASHLOGGER_PDB(59818@2026.10.24)
 // _refCount, name, controllers, extra, extraDataSize, maxSize, parent, parentIndex, unk03C, collisionObject, local, world, previousWorld, worldBound, flags, userData, fadeAmount, lastUpdatedFrameCounter, flags02, unk10A, children: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiNode::ProcessClone: CRASHLOGGER_PDB(59818@2026.10.24)
-// SetSize, radiusBits: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// SetSize, radiusBits: GUESS(low); sibling headers declare the same names, and no body is taken from them
 // _data, _capacity, _freeIdx, _size, _growthSize, center, radius, time, next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// FlagWord, FlagByte, GetFlagBit, SetFlagBit, CloneNode, HasClone, cloneMapCapacity, cloneMapEnd, cloneMapEntries, lodMode: GUESS(low)
+// FlagByte, GetFlagBit, CloneNode, HasClone, cloneMapCapacity, cloneMapEnd, cloneMapEntries, lodMode: GUESS(low)
 // NiAVObject::CopyMembers, NiNode::CopyMembers: SYMBOLS(fo4-pdb); names permitted by the 2026-11-22 decision in docs/authorizations.md
 // NiNode::dtor_deleting: CRASHLOGGER_PDB(59818@2026.10.24)
 // unk10: GUESS(low)
 // Transpose, Invert: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiPoint3::operator+, NiPoint3::operator-, NiPoint3::operator+=, NiPoint3::operator*, NiPoint3::Dot, NiPoint3::SqrLength, NiTArray::Add, NiTArray::SetAtGrow, NiTArray::GetAt, NiTArray::SetAt, NiTNewInterface::Deallocate, NiBound::SetCenterAndRadius: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // NiMatrix3::operator*, NiMatrix3::GetCol, NiPoint3::operator+, NiPoint3::operator-, NiPoint3::operator+=, NiPoint3::operator-=, NiPoint3::operator*, NiPoint3::operator=, NiPoint3::Dot, NiPoint3::SqrLength, NiTArray::GetAt, NiTArray::SetAt, TestBit: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
-// NiNode::DetachAllChildren, NiAVObject::HasTransformController, NiAVObject::UpdateObjectControllers: SYMBOLS(fo4-pdb); names permitted by the 2026-11-22 decision in docs/authorizations.md
+// NiNode::DetachAllChildren, NiAVObject::UpdateObjectControllers: SYMBOLS(fo4-pdb); names permitted by the 2026-11-22 decision in docs/authorizations.md
 // Allocate, AsBhkAttachmentCollisionObject, AsBhkBlendCollisionObject, AsBhkLimitedHingeConstraint, AsBhkNiCollisionObject, AsBhkRigidBody, AsDynamicTriShape, AsFadeNode, AsGeometry, AsLinesGeom, AsMultiBoundNode, AsNiControllerManager, AsNiGeometry, AsNiTriBasedGeom, AsNiTriShape, AsNode, AsParticlesGeom, AsSegmentedTriShape, AsSubIndexTriShape, AsSwitchNode, AsTriShape, AsTriStrips, GetBlockAllocationSize, GetGroup, GetRTTI, GetStreamableRTTI, Length, LinkObject, PostLinkObject, RegisterStreamables, SaveBinary, SetGroup, Start, Stop, StreamCanSkip, Update, UpdateControllers: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiTArray::AddFirstEmpty, NiTArray::RemoveAll, NiTArray::RemoveAt, NiBound::GetRadius, NiBound::Merge: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// NiTArray::GetSize: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
+// NiTArray::AddFirstEmpty, NiTArray::RemoveAll, NiTArray::GetSize, NiBound::GetRadius, NiBound::Merge: GUESS(low); sibling headers declare the same names, and no body is taken from them
 // NiTArray::InsertAt: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiAVObject::Cull: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
-// NiNode::Functionee2d60, GetCenter, GetFlag, SetFlag, SetParent, SetSelectiveUpdate, SetSelectiveUpdateRigid, SetSelectiveUpdateTransforms: GUESS(low)
+// NiNode::Functionee2d60, GetCenter, GetFlag, SetFlag, SetParent: GUESS(low)
 #pragma once
 
 #include <cmath>
@@ -479,28 +478,15 @@ public:
     virtual void PostAttachUpdate();                                                                       // 33
     virtual void OnVisible(NiCullingProcess& a_process, std::int32_t a_alphaGroupIndex);                   // 34
 
-    std::uint32_t FlagWord() const { return flags; }
     std::uint8_t FlagByte() const { return static_cast<std::uint8_t>(flags); }
 
     void CopyMembers(NiAVObject* a_dest, NiCloningProcess& a_cloning);
     void SetParent(NiNode* a_parent);
-    bool HasTransformController();
-    void SetFlagBit(std::uint32_t a_mask, bool a_set)
-    {
-        if (a_set) {
-            flags |= a_mask;
-        } else {
-            flags &= ~a_mask;
-        }
-    }
     void Cull(NiCullingProcess& a_culler, std::int32_t a_alphaGroupIndex);
     bool GetFlagBit(std::uint32_t a_bit) const
     {
         return (flags >> a_bit) & 1u;
     }
-    void SetSelectiveUpdate(bool a_set) { SetFlagBit(1u << 1, a_set); }
-    void SetSelectiveUpdateTransforms(bool a_set) { SetFlagBit(1u << 2, a_set); }
-    void SetSelectiveUpdateRigid(bool a_set) { SetFlagBit(1u << 4, a_set); }
     void UpdateObjectControllers(NiUpdateData& a_data)
     {
         if (a_data.flags & 1) {
@@ -582,7 +568,6 @@ public:
     void SetSize(std::uint32_t a_size);
     void SetAt(std::uint32_t a_index, const T& a_element);
     std::uint32_t InsertAt(std::uint32_t a_index, const T& a_element);
-    T RemoveAt(std::uint32_t a_index);
 
     std::uint32_t SetAtGrow(std::uint32_t a_index, const T& a_element)
     {
@@ -657,23 +642,6 @@ std::uint32_t NiTArray<T, Allocator>::InsertAt(std::uint32_t a_index, const T& a
     }
     SetAtGrow(a_index, a_element);
     return a_index;
-}
-
-template <class T, class Allocator>
-T NiTArray<T, Allocator>::RemoveAt(std::uint32_t a_index)
-{
-    if (a_index >= _freeIdx) {
-        return T(0);
-    }
-    T removed = _data[a_index];
-    _data[a_index] = T(0);
-    if (removed != T(0)) {
-        --_size;
-    }
-    if (static_cast<std::uint16_t>(a_index + 1) == _freeIdx) {
-        --_freeIdx;
-    }
-    return removed;
 }
 
 // The pointer-array specializations below are defined out of line in NiNode_ee1330.cpp.

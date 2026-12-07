@@ -7,7 +7,7 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00b80000_od_o2_nood_variant.cpp:49 (similar body: NiPlane::Distance)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/staging/blk_00b80000_od_o2_nood_variant.cpp:53 (similar body: NiPlane::Distance)
 // BSMultiBound, BSMultiBoundShape, BSMultiBoundAABB, BSMultiBoundOBB, BSMultiBoundSphere, BSMultiBoundCapsule, BSMultiBoundNode, BSMultiBoundRoom, BSNiNode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
-// NiBound, NiPointer, NiPoint3, NiMatrix3, NiTransform, NiFrustumPlanes, NiTListBase, NiTArray, NiTObjectArray, BSTArray, BSFixedString, unk64, unk03C, unk10A, unk68, unk6C, Transpose, Invert: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiTPointerList, NiBound, NiPointer, NiPoint3, NiMatrix3, NiTransform, NiFrustumPlanes, NiTListBase, NiTArray, NiTObjectArray, BSTArray, BSFixedString, unk64, unk03C, unk10A, unk68, unk6C, Transpose, Invert: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSMultiBoundRoom::portalList, BSMultiBoundRoom::occluderList, BSMultiBoundRoom::joinedMultiBoundList, BSMultiBoundRoom::lights: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSMultiBoundSphere::center, BSMultiBoundSphere::radius: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // BSMultiBoundCapsule::pointA, BSMultiBoundCapsule::pointB, BSMultiBoundCapsule::radius: GUESS(low)
@@ -15,14 +15,13 @@
 // NiTListItem: CRASHLOGGER_PDB(59818@2026.10.24) SYMBOLS(fo4-pdb); names permitted by the 2026-11-22 decision in docs/authorizations.md
 // BSMultiBoundShape::CopyMembers: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSNiNode::CopyMembers: GUESS(low)
-// NiTPointerList, radiusBits: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // BSCullingProcess, BSCPCullingType, BSPortal, BSOcclusionShape, BSLight, NiStream, NiCloningProcess, NiUpdateData, NiCullingProcess, NiTimeController, NiExtraData, NiCollisionObject, NiRTTI, NiObjectGroup, TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // unknown10, BSCullingFrameCounter, g_cullingFrameCounter: GUESS(low)
 // NiPlane::Distance: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // NiTPointerList::GetNext, NiPlane::Distance: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
 // NiPlane::WhichSide, NiFrustumPlanes::IsPlaneActivePreShifted: SYMBOLS(fo4-pdb); names permitted by the 2026-11-22 decision in docs/authorizations.md
 // BSCompoundFrustum, BSTArrayBase, BSTArrayHeapAllocator, QWithinPoint, Unk_26, Deallocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiTPointerList::AddTail, NiTPointerList::FindPos, NiTPointerList::GetHeadPos, NiTPointerList::IsEmpty, NiTPointerList::RemoveAll, NiTPointerList::RemoveHead, NiTPointerList::RemovePos, NiTPointerList::RemoveTail, NiTPointerList::Remove, NiStream::ReadLinkID, NiBinaryStream::Read: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// NiTPointerList::AddTail, NiTPointerList::FindPos, NiTPointerList::GetHeadPos, NiTPointerList::IsEmpty, NiTPointerList::RemoveAll, NiTPointerList::RemoveHead, NiTPointerList::RemovePos, NiTPointerList::RemoveTail, NiTPointerList::Remove, NiStream::ReadLinkID, NiBinaryStream::Read, radiusBits: GUESS(low); sibling headers declare the same names, and no body is taken from them
 // BSPortalGraphEntry, Clear, FindVisibility, GetFrameCount, GetObjectFromLinkID, Prethread, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot0A, Slot0B, Slot0C, Slot0D, Slot0E, Slot0F, Slot10, Slot11, Slot12, Slot13, Slot14, Slot15, Slot16, Slot17, Slot18, Slot19, Slot1A, Slot1B, Slot1C, Slot1D, Slot1E, Slot1F, Slot20, Slot21, Slot22: GUESS(low)
 #pragma once
 

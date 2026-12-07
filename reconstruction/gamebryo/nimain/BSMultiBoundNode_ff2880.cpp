@@ -65,6 +65,7 @@ BSMultiBoundNode::BSMultiBoundNode()
 {
 }
 
+// guess: the multi-bound cull result is cached per frame, using the frame counter that shares storage with lastAccumTime.
 void BSMultiBoundNode::OnVisible(NiCullingProcess& a_process, std::int32_t)
 {
     if (children._size == 0) {

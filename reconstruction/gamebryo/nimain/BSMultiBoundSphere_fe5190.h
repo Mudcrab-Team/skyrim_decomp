@@ -4,7 +4,7 @@
 // BSMultiBoundSphere: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // BSMultiBoundSphere::CreateClone, BSMultiBoundSphere::IsEqual, BSMultiBoundSphere::WithinFrustum: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSMultiBoundSphere::GetType, BSMultiBoundSphere::GetLength, BSMultiBoundSphere::GetWithinPoint: GUESS(low)
-// BSMultiBoundSphere::center, BSMultiBoundSphere::radius: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// BSMultiBoundSphere::center, BSMultiBoundSphere::radius: GUESS(low)
 // BSMultiBoundSphere::CheckBound, BSMultiBoundSphere::CompletelyWithinFrustum, BSMultiBoundSphere::GetNiBound, BSMultiBoundSphere::SetCenter, BSMultiBoundSphere::MoveToWorld: SYMBOLS(fo4-pdb); names permitted by the 2026-11-22 decision in docs/authorizations.md
 // BSMultiBoundSphere::CopyMembers: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSMultiBoundSphere::Functionfe5410, BSMultiBoundSphere::Functionfe5a20: GUESS(low)
