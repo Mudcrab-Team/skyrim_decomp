@@ -4,8 +4,6 @@
 // Adapted bodies: none
 // 0x1bab60 TESDataHandler::NewCell
 // CI hash: 0x1bab60 ?NewCell@TESDataHandler@@QEAAPEAVTESObjectCELL@@PEBDHHPEAVTESWorldSpace@@@Z
-// 0x1bb4e0 TESDataHandler::CreateCellAt
-// CI hash: 0x1bb4e0 ?CreateCellAt@TESDataHandler@@QEAAPEAVTESObjectCELL@@HHPEAVTESWorldSpace@@_N@Z
 #include "TESDataHandler_1bab60.h"
 #include "bscore/AutoMemContext.h"
 
@@ -30,19 +28,4 @@ TESObjectCELL* TESDataHandler::NewCell(const char* a_editorID, std::int32_t a_x,
         cell->InitItemImpl();
     }
     return cell;
-}
-
-// The cell at the coordinates, created when asked for and the thread flag allows it.
-TESObjectCELL* TESDataHandler::CreateCellAt(std::int32_t a_x, std::int32_t a_y, TESWorldSpace* a_world, bool a_create)
-{
-    if (a_world) {
-        TESObjectCELL* cell = a_world->CellAtCoordinates(a_x, a_y);
-        if (cell) {
-            return cell;
-        }
-        if (!g_tls5D8 && a_create) {
-            return NewCell("", a_x, a_y, a_world);
-        }
-    }
-    return nullptr;
 }

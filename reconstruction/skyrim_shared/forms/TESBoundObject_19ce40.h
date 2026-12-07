@@ -4,7 +4,7 @@
 // TESBoundObject: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESObjectREFR, TESForm, TESNPC, TESObjectREFR::GetOwner, formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // TESBoundObject::Function19ce40, Function2eebe0, Function3afeb0, Function1df8d0, unk00, unk08, unk1B, baseObj: GUESS(low)
-// TESModel, TESBipedModelForm: GUESS(low); the relation of these classes to TESBoundObject, as dynamic_cast targets in Function19ce40, is not shown by the community header
+// TESModel, TESBipedModelForm: EXE_RTTI; class names from the image's type-descriptor list, used as dynamic_cast targets in Function19ce40; their relation to TESBoundObject is not shown by the community header
 #pragma once
 
 #include <cstddef>
