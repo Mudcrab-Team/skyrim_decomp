@@ -1,5 +1,7 @@
 // Source exposure: mixed (pinned listing, community names and the labelled sibling sources).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
+// BSGeometry::shaderProperty: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0); declared there as a NiPointer at offset 128, a raw pointer here
 // Code origin: original reconstruction and the sibling adaptations cited below.
 // Adapted bodies: GetLandMaterialType, ResumeMasterFileLoads and CancelMasterFileLoads (author-permission).
 // Sibling source: fo4-private@1b765c70 src/Shared/FileIO/TES.cpp:158 (TES::GetLandMaterialType)
@@ -18,10 +20,11 @@
 // 0x1a2610 TES::GetWorldSpace
 // GrassManager::RemoveCellGrass, TES::GetLoadedCell, TESDataHandler::CreateCellAt, TESObjectLAND::GetGeometry, BGSTerrainManager::hasLOD: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESWorldSpace::GetWorldTerrainManager: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// TESObjectREFR, TESObjectREFR::Get3D2, NiAVObject, NiNode, NiNode::DetachChild2, BSGeometry, BSShaderProperty, BSShaderProperty::SetFlags, BGSTerrainManager, ShadowSceneNode: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectREFR, TESObjectREFR::Get3D2, NiAVObject, NiNode, NiNode::DetachChild2, BSGeometry, BSShaderProperty, BSShaderProperty::SetFlags, BSShaderProperty::EShaderPropertyFlag8, TESObjectLAND::loadedData, BGSTerrainManager, ShadowSceneNode: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectLAND::HasVertices, TESWorldSpace::CellAtCoordinates: SYMBOLS(tesv-2013-map); identification at these addresses is inferred
 // TESObjectLAND::Function2b2c60, TESObjectLAND::Function2ad340, TESObjectREFR::Function2e49c0, TESObjectREFR::Function2e4a20, TESObjectREFR::Function2eb8f0, TESObjectREFR::Function2e4a30: GUESS(low)
 // ShadowSceneNode::Function150f340, BGSTerrainManager::Function516750, iTempExteriorBufferSize, g_grassGridRadius, g_shadowSceneNode, g_havokUpdateLock, g_unk219e5f5, kBlendMask, kLandLodBlendFlag, g_grassManager: GUESS(low)
+// GridBounds, GridBounds::west, GridBounds::north, GridBounds::east, GridBounds::south: GUESS(low)
 // 0x1a1830 TES::LockHavokUpdateMT
 // CI hash: 0x1a1830 ?LockHavokUpdateMT@TES@@QEAAX_N@Z
 // 0x1a1f10 TES::Function1a1f10
@@ -94,6 +97,7 @@ public:
 class BSShaderProperty
 {
 public:
+    // the underlying type is 32 bits here; the community header declares a byte
     enum class EShaderPropertyFlag8 : std::uint32_t
     {
     };
@@ -348,7 +352,7 @@ void TES::UpdateFadeNodesForAttachedCells()
 }
 
 // Unloads the buffered interior cells that nothing holds and returns how many went.
-// noinline: the CrashLogger symbol list has TES::PurgeInteriorBuffer as a function of its own, as labelled in TES.h; name list from another build, identity at this address is inferred.
+// noinline: GUESS(low); the CrashLogger symbol list lists TES::PurgeInteriorBuffer as its own function in another build
 __declspec(noinline) std::uint32_t TES::PurgeInteriorBuffer(bool a_checkAttached)
 {
     std::uint32_t purged = 0;
