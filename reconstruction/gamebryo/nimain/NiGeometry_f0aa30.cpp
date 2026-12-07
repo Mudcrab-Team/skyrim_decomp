@@ -67,7 +67,8 @@ bool NiGeometry::IsEqual(NiObject* a_object)
 	return spModelData._ptr->IsEqual(other->spModelData._ptr);
 }
 
-// Releases the model data reference; the skin instance and property smart pointers are released by member destruction. GUESS(low)
+// Releases the model data reference; the skin instance and property smart pointers are released by member destruction.
+// spModelData reset: GUESS(low); an explicit reset in the destructor body, as in ordinary code.
 NiGeometry::~NiGeometry()
 {
 	spModelData = nullptr;
