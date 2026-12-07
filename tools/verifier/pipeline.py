@@ -46,7 +46,7 @@ except ImportError:
     cost_hooks = None
 
 TOOL_FILES = ('tools/compare_runtime.py', 'tools/compare_internal.py', 'tools/compare.py', 'tools/pecoff.py', 'tools/source_digest.py', 'tools/digest_v2.py',
-              'tools/verifier/verify_function.py', 'tools/verifier/unit_build.py', 'tools/verifier/toolsets.py', 'tools/verifier/pinned.sha256', 'builds/target.json')
+              'tools/literal_content.py', 'tools/verifier/verify_function.py', 'tools/verifier/unit_build.py', 'tools/verifier/toolsets.py', 'tools/verifier/pinned.sha256', 'builds/target.json')
 TASK_ID = re.compile(r'[a-z0-9][a-z0-9.-]{0,55}')
 PRIVATE_SYMBOLS = 'task/symbols.json'
 DEFAULT_TTL = int(os.environ.get('SR_VERIFIER_TTL', '3600'))
@@ -83,6 +83,27 @@ def load_config(task_dir, repo=REPO):
         if path.is_file():
             return json.loads(path.read_text())
     return {}
+
+
+def binding_image(task_dir, config, runner=None, repo=REPO):
+    """(`config` with an "image" that is a file on this machine, note or None).
+
+    Name binding and the diagnostics read the target image here. Without it they derive fewer names
+    and report differences the source does not have, so a missing image is refused. A local runner
+    host is this machine: its runners config image serves when verifier/config.json names none."""
+    image = config.get('image')
+    if image:
+        if Path(image).is_file():
+            return config, None
+        raise PipelineError(f'no target image for name binding: verifier/config.json "image" is not a file: {image}')
+    if runner and runner.get('backend') == 'local' and runner.get('image') and Path(runner['image']).is_file():
+        return dict(config, image=runner['image']), (
+            f'binding image: from runners config host {runner["host_id"]} (verifier/config.json names none)')
+    looked = dict.fromkeys(str(root / 'verifier' / 'config.json')
+                           for root in (private_root(task_dir), Path(repo) / '.local'))
+    raise PipelineError('no target image for name binding: set "image": "<local SkyrimSE.exe>" in '
+                        + ' or '.join(looked) + ', or attempt on a local runner host whose runners config '
+                        'names a readable "image"')
 
 
 def cost_targets(task):

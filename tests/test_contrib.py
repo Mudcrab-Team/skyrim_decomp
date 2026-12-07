@@ -25,6 +25,8 @@ import contrib  # noqa: E402
 import lint_reconstruction  # noqa: E402
 import synthetic_pecoff as sp  # noqa: E402
 
+SHARD_TEST_CLASSES = True
+
 STUB = json.dumps([sys.executable, str(ROOT / 'tests' / 'stub_cl.py')])
 TARGET = json.loads((ROOT / 'builds/target.json').read_text())
 # A function still open for claims; the inventory changes as functions are accepted.
@@ -411,6 +413,11 @@ class ClaimTests(Base):
         code, _ = self.run_claim(gh, '--take-over')
         self.assertEqual(code, 0)
         self.assertEqual(gh.comments, [7])
+
+    def test_old_open_pull_request_is_not_lapsed(self):
+        pr = dict(item('someone', 72, 7), pull_request=True)
+        mine, fresh, stale = contrib.claim_state([pr], 'me')
+        self.assertEqual((mine, fresh, stale), ([], [pr], []))
 
     def test_own_claim_is_reused(self):
         gh = FakeGitHub({MAPPED: [item('me', 30)]})
@@ -849,6 +856,31 @@ class TaskRoutingTests(Base):
             self.assertEqual(lint_reconstruction.lint_file(self.repo, path, 'toy', skeleton_ok=True), [])
         task = json.loads((self.private / 'tasks' / result['task'] / 'task.json').read_text())
         self.assertEqual(task['functions'][0]['community_name'], 'RunExample')
+
+    def test_start_never_waits_for_input_on_a_terminal(self):
+        # An agent harness on a pseudo-terminal looks interactive; a prompt there waited 14 hours.
+        fn = {'id': 'toy-free', 'build_id': 'toy', 'rva': 0x1234, 'size': 1, 'name': 'RunExample',
+              'status': 'mapped', 'name_origin': 'SYMBOLS(tesv-2013-map)'}
+        report = self.repo / 'reports/toy/symbol-map.json'
+        report.parent.mkdir(parents=True)
+        report.write_text('{"symbols": {}}')
+        args = contrib.parser().parse_args(['start', '0x1234', '--no-branch', '--drafted-by', 'tester'])
+        self.ctx_.interactive = True
+
+        class Unreadable:
+            def __getattr__(self, name):
+                raise AssertionError(f'start used stdin.{name}')
+
+        with unittest.mock.patch.object(contrib, 'inventory', return_value={'functions': [fn]}), \
+                unittest.mock.patch.object(contrib, 'target_manifest', return_value={'build_id': 'toy'}), \
+                unittest.mock.patch.object(contrib, 'require_exe', return_value={'path': self.tmp / 'image'}), \
+                unittest.mock.patch.object(contrib, 'write_pack', return_value=(self.tmp / 'pack', {})), \
+                unittest.mock.patch('x64_lookup.hints', return_value=({}, [])), \
+                unittest.mock.patch('builtins.input', side_effect=AssertionError('start asked a question')), \
+                unittest.mock.patch.object(sys, 'stdin', Unreadable()):
+            code, result, _ = contrib.start(self.ctx_, args, quiet=True)
+        self.assertEqual(code, contrib.OK)
+        self.assertIn('SKELETON_TODO_CODE_ORIGIN', (self.repo / result['created'][1]).read_text())
 
     def test_start_targets_the_claimed_unit_instead_of_the_other_class_task(self):
         task = self.private / 'tasks/contrib-owner'
@@ -1358,7 +1390,7 @@ class JoinPageTests(unittest.TestCase):
         data = contrib.inventory(ROOT)
         page = render_join(data, 'synthetic-revision')
         matched = sum(f['status'] == 'matched' for f in data['functions'])
-        self.assertIn(f'{matched} accepted', page)
+        self.assertIn(f'{matched:,} accepted', page)
         self.assertNotIn('%', page.split('<main>')[1].split('</main>')[0].replace('100%', ''))
 
 
