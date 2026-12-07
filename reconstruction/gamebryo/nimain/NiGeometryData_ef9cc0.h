@@ -164,8 +164,8 @@ public:
     std::uint16_t dataFlags;                                // 16
     NiBound bound;                                          // 18
     NiPoint3* vertex;                                       // 28
-    NiPoint3* normal;                                       // 30
-    NiColorA* color;                                        // 38
+    TPtrAllocation<NiPoint3> normal;                        // 30
+    TPtrAllocation<NiColorA> color;                         // 38
     NiPoint2* texture;                                      // 40
     BSReadWriteLock vbLock;                                 // 48
     std::uint32_t unk50;                                    // 50

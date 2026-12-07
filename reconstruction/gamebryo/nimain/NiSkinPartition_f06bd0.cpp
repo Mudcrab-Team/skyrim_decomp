@@ -4,13 +4,11 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast-reconstruction.json
 // 0xf06bd0 NiSkinPartition::LoadBinary
-// 0xf07040 NiSkinPartition::SaveBinary
 // 0xf07200 NiSkinPartition::IsEqual
 // 0xf074d0 NiSkinPartition::Partition::~Partition
 // 0xf07550 NiSkinPartition::Partition::SetBuffData
 // 0xf075a0 NiSkinPartition::Partition::RemapTriList
 // 0xf075f0 NiSkinPartition::Partition::LoadBinary
-// 0xf07b20 NiSkinPartition::Partition::SaveBinary
 // 0xf080f0 NiSkinPartition::Partition::FreeArrays
 // 0xf08380 NiSkinPartition::SetPartitions
 // 0xf084c0 NiSkinPartition::DrawPartition
@@ -115,53 +113,6 @@ void NiSkinPartition::LoadBinary(NiStream& a_stream)
 
     if (vb) {
         g_rendererResourceManager->ReleaseVertexBuffer(vb);
-    }
-}
-
-// Writes a count of T elements to the binary stream and advances the stream position.
-template <class T>
-inline void WriteStreamArray(NiBinaryStream& a_str, const T* a_data, std::uint32_t a_count)
-{
-    std::uint32_t size = sizeof(T);
-    a_str.WriteBytes(a_data, a_count * size, &size, 1);
-}
-
-// Writes a single T value to the stream's output binary stream.
-template <class T>
-inline void WriteStreamValue(NiStream& a_stream, const T& a_value)
-{
-    WriteStreamArray(*a_stream.oStr, &a_value, 1);
-}
-
-// Computes the packed vertex stride from a BSGraphics vertex descriptor.
-inline std::uint32_t CalculateVertexSize(std::uint64_t a_vertexDesc)
-{
-    return static_cast<std::uint32_t>((a_vertexDesc << 2) & 0x3C);
-}
-
-// Saves skin partitions and shared vertex buffer data to the stream.
-void NiSkinPartition::SaveBinary(NiStream& a_stream)
-{
-    NiObject::SaveBinary(a_stream);
-
-    WriteStreamValue(a_stream, numPartitions);
-    if (partitions) {
-        const std::uint32_t stride = CalculateVertexSize(partitions[0].vertexDesc);
-        const std::uint32_t vertexDataSize = vertexCount * stride;
-        WriteStreamValue(a_stream, vertexDataSize);
-        WriteStreamValue(a_stream, stride);
-        WriteStreamValue(a_stream, partitions[0].vertexDesc);
-
-        BSGraphics::TriShape* buffData = partitions[0].buffData;
-        BSGraphics::TriShapeDataAccess* ptda = new BSGraphics::TriShapeDataAccess;
-        ptda->rawVertexData = buffData->rawVertexData;
-        ptda->rawIndexData = buffData->rawIndexData;
-        WriteStreamArray(*a_stream.oStr, ptda->rawVertexData, vertexDataSize);
-        delete ptda;
-
-        for (std::uint32_t i = 0; i < numPartitions; ++i) {
-            partitions[i].SaveBinary(a_stream);
-        }
     }
 }
 
@@ -344,62 +295,6 @@ void NiSkinPartition::Partition::LoadBinary(NiStream& a_stream, void* a_vb)
         g_rendererResourceManager->ReleaseTriShape(triShape);
         GetThreadScrapHeap(&MemoryManager::Instance())->Deallocate(indices);
     }
-}
-
-// Saves a single skin partition and its GPU index buffer to the stream.
-void NiSkinPartition::Partition::SaveBinary(NiStream& a_stream)
-{
-    WriteStreamValue(a_stream, vertices);
-    WriteStreamValue(a_stream, triangles);
-    WriteStreamValue(a_stream, numBones);
-    WriteStreamValue(a_stream, strips);
-    WriteStreamValue(a_stream, bonesPerVertex);
-
-    WriteStreamArray(*a_stream.oStr, bones, numBones);
-
-    const std::uint8_t hasVertexMap = (vertexMap != nullptr);
-    WriteStreamValue(a_stream, hasVertexMap);
-    if (hasVertexMap) {
-        WriteStreamArray(*a_stream.oStr, vertexMap, vertices);
-    }
-
-    const std::uint32_t weightCount = static_cast<std::uint32_t>(bonesPerVertex) * vertices;
-    const std::uint8_t hasWeights = (weights != nullptr);
-    WriteStreamValue(a_stream, hasWeights);
-    if (hasWeights) {
-        WriteStreamArray(*a_stream.oStr, weights, weightCount);
-    }
-
-    std::uint32_t triListLen;
-    if (strips == 0) {
-        triListLen = triangles * 3;
-    } else {
-        WriteStreamArray(*a_stream.oStr, stripLengths, strips);
-        triListLen = GetStripIndexCount();
-    }
-
-    const std::uint8_t hasTriList = (triList != nullptr);
-    WriteStreamValue(a_stream, hasTriList);
-    if (hasTriList) {
-        WriteStreamArray(*a_stream.oStr, triList, triListLen);
-    }
-
-    const std::uint8_t hasPalette = (bonePalette != nullptr);
-    WriteStreamValue(a_stream, hasPalette);
-    if (hasPalette) {
-        WriteStreamArray(*a_stream.oStr, bonePalette, weightCount);
-    }
-
-    WriteStreamValue(a_stream, unk42);
-    WriteStreamValue(a_stream, unk43);
-    WriteStreamValue(a_stream, vertexDesc);
-
-    BSGraphics::TriShape* shape = buffData;
-    BSGraphics::TriShapeDataAccess* ptda = new BSGraphics::TriShapeDataAccess;
-    ptda->rawVertexData = shape->rawVertexData;
-    ptda->rawIndexData = shape->rawIndexData;
-    WriteStreamArray(*a_stream.oStr, ptda->rawIndexData, triangles * 3);
-    delete ptda;
 }
 
 // Releases CPU skinning arrays, optionally preserving vertex map and triangle list.

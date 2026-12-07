@@ -5,13 +5,12 @@
 // NiSkinPartition::LoadBinary, ::SaveBinary, ::IsEqual, ::numPartitions, ::partitions, ::vertexCount, ::unk24: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Partition::vertexDesc, ::bones, ::weights, ::vertexMap, ::bonePalette, ::triList, ::stripLengths, ::vertices, ::triangles, ::numBones, ::strips, ::bonesPerVertex, ::unk44, ::buffData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // IRendererResourceManager, BSGraphics::TriShape: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSGraphics::TriShapeDataAccess, BSGraphics::TriShapeDataAccess::rawVertexData, ::rawIndexData: SYMBOLS(fo4-pdb) GUESS(low)
-// The fo4-pdb names and layouts above are permitted by the maintainer decision of 2026-11-22 in docs/authorizations.md.
 // ScrapHeap, ScrapHeap::Allocate, ScrapHeap::Deallocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiSkinPartition::SetPartitions, ::dtor_deleting: CRASHLOGGER_PDB(59818@2026.10.24)
+// NiSkinPartition::Partition::~Partition: CRASHLOGGER_PDB(59818@2026.10.24) GUESS(low)
 // NiSkinPartition::DrawPartition, NiSkinPartition_DrawContext, Partition::SetBuffData, Partition::RemapTriList, Partition::LoadBinary, Partition::SaveBinary, Partition::FreeArrays, Partition::IsEqual, Partition::GetStripIndexCount: CRASHLOGGER_PDB(59818@2026.10.24)
 // IRendererResourceManager::Slot00, Slot01, Slot02, Slot08 through Slot1D, CreateVertexBuffer, ReleaseVertexBuffer, DrawGeometry::Slot01 through Slot0B: GUESS(low)
-// unk08, unk10, unk20, unk42, unk43, Interaction, VertexInteractions, NormalizeWeights, bone, weight, items, capacity, count, IndexSet, Realloc, CollectMatchingIndices, data, g_rendererResourceManager, g_skinPartitionDrawTable, CreateTriShape, AddRefTriShape, ReleaseTriShape, DrawTriShapeDynamic, DrawTriShape, NiAlloc, NiFree, GetThreadScrapHeap, ReadBytes, WriteBytes, ReadStreamArray, ReadStreamValue, WriteStreamArray, WriteStreamValue, CalculateVertexSize, DrawContextHandler, DrawGeometry, PrepareSkinData, GetDynamicData, worldTransform, skinInstance, handler, geometry, passIndex, techniqueIndex, drawFlags: GUESS(low)
+// unk08, unk10, unk20, unk42, unk43, Interaction, VertexInteractions, NormalizeWeights, bone, weight, items, capacity, count, IndexSet, Realloc, CollectMatchingIndices, data, g_rendererResourceManager, g_skinPartitionDrawTable, CreateTriShape, AddRefTriShape, ReleaseTriShape, DrawTriShapeDynamic, DrawTriShape, NiAlloc, NiFree, GetThreadScrapHeap, ReadBytes, WriteBytes, ReadStreamArray, ReadStreamValue, DrawContextHandler, DrawGeometry, PrepareSkinData, GetDynamicData, worldTransform, skinInstance, handler, geometry, passIndex, techniqueIndex, drawFlags: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -44,20 +43,6 @@ namespace BSGraphics
         std::uint16_t* rawIndexData;  // 28
     };
     static_assert(sizeof(TriShape) == 0x30, "TriShape size");
-
-    struct TriShapeDataAccess
-    {
-        static void* operator new(std::size_t a_size)
-        {
-            return MemoryManager::Instance().Allocate(a_size, 0, false);
-        }
-
-        static void operator delete(void* a_ptr, std::size_t a_size);
-
-        std::uint8_t*  rawVertexData;  // 00
-        std::uint16_t* rawIndexData;   // 08
-    };
-    static_assert(sizeof(TriShapeDataAccess) == 0x10, "TriShapeDataAccess size");
 }
 
 class IRendererResourceManager

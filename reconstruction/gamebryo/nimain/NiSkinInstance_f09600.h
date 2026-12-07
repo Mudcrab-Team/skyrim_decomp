@@ -5,7 +5,7 @@
 // NiSkinInstance::CreateClone, NiSkinInstance::LinkObject: CRASHLOGGER_PDB(59818@2026.10.24) SYMBOLS(tesv-2013-map) SYMBOLS(fo4-pdb)
 // NiSkinInstance::CopyMembers, NiSkinInstance::PostCopy, NiSkinInstance::NeedClone: SYMBOLS(tesv-2013-map) SYMBOLS(fo4-pdb)
 // NiSkinInstance::GetBoneToRootParentTransform, NiSkinInstance::GetBoneToRPHelper: SYMBOLS(fo4-pdb)
-// NiSkinInstance::NiSkinInstance (clone constructor; the CrashLogger name for it is NiSkinInstance::sub_140C7DF80): GUESS(low)
+// NiSkinInstance::NiSkinInstance (clone constructor): GUESS(low)
 // NiObject::CopyMembers: SYMBOLS(tesv-2013-map)
 // skinData, skinPartition, rootParent, bones, boneWorldTransforms, frameID, numMatrices, numRegisters, allocatedSize, boneMatrices, prevBoneMatrices, skinToWorldWorldToSkinMatrix, lock, parent, local, world, rotate, translate, scale, x, y, z, entry: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiMalloc, BuildBoneWorldTranformArray: SYMBOLS(tesv-2013-map)

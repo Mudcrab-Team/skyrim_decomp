@@ -4,8 +4,7 @@
 // NiSkinData, NiSkinData::BoneData, NiSkinData::BoneVertData, NiSkinData::SaveBinary, ::skinPartition, ::rootParentToSkin, ::boneData, ::bones: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BoneData::skinToBone, ::bound, ::boneVertData, ::verts, BoneVertData::vert, ::weight: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiSkinPartition, NiTransform, NiMatrix3, NiPoint3, NiBound, NiStream, NiBinaryStream: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiSkinData::sub_140C82D50: CRASHLOGGER_PDB(59818@2026.10.24)
-// Functionf0e090, Functionf0e350, Functionf0e540, CompareBoneVertData: GUESS(low)
+// Functionf0e090, Functionf0e350, Functionf0e540, Functionf0e720, CompareBoneVertData: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -61,7 +60,7 @@ public:
     bool Functionf0e350(const std::int32_t* a_vertexMap);
     void Functionf0e540();
     // The name is as recorded for this RVA in reconstruction/generated/crashlogger_pdb/names/0f.tsv (see the CrashLogger label line above); the hex number in it comes from that map, not from this unit's RVA.
-    void sub_140C82D50();
+    void Functionf0e720();
 
     NiPointer<NiSkinPartition> skinPartition;     // 10
     NiTransform                rootParentToSkin;  // 18

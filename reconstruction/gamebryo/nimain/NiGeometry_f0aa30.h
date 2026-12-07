@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from pinned-image analysis
 // NiGeometry, NiGeometry::~NiGeometry, NiGeometry::LoadBinary, NiGeometry::IsEqual, NiGeometry::ProcessClone: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) CRASHLOGGER_PDB(59818@2026.10.24) SYMBOLS(tesv-2013-map) SYMBOLS(fo4-pdb)
+// NiGeometry::dtor_deleting: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSFixedString, NiProperty: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // _data, vertices, vertex, normal: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // spSkinInstance, spModelData, unk130: CRASHLOGGER_PDB(59818@2026.10.24)

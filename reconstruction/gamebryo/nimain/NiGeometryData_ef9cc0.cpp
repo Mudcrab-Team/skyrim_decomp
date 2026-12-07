@@ -29,13 +29,13 @@
 // Frees normal buffer storage and clears the normal pointer.
 void NiGeometryData::ClearNormals()
 {
-    DeallocateNormals(reinterpret_cast<TPtrAllocation<NiPoint3>&>(normal));
+    DeallocateNormals(normal);
 }
 
 // Frees color buffer storage and clears the color pointer.
 void NiGeometryData::ClearColors()
 {
-    DeallocateColors(reinterpret_cast<TPtrAllocation<NiColorA>&>(color));
+    DeallocateColors(color);
 }
 
 // Allocates the UV texture coordinate buffer if absent and optionally zero-initializes it.

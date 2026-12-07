@@ -6,7 +6,7 @@
 // 0xf0e090 NiSkinData::BoneData::Functionf0e090
 // 0xf0e350 NiSkinData::Functionf0e350
 // 0xf0e540 NiSkinData::Functionf0e540
-// 0xf0e720 NiSkinData::sub_140C82D50
+// 0xf0e720 NiSkinData::Functionf0e720
 
 #include "NiSkinData_f0db80.h"
 
@@ -93,7 +93,7 @@ bool NiSkinData::Functionf0e350(const std::int32_t* a_vertexMap)
 }
 
 // Deallocates all per-bone vertex weight arrays while retaining the bone array.
-void NiSkinData::sub_140C82D50()
+void NiSkinData::Functionf0e720()
 {
     if (!boneData) {
         return;

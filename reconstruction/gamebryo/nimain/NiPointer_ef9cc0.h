@@ -1,6 +1,7 @@
 // Source exposure: mixed (community headers; pinned-image analysis).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: original; CommonLibSSE-NG smart-_ptr layout with project-standard atomic refcounting
+// Code origin: adapted from CommonLibSSE-NG (smart-pointer layout; atomic retain and release bodies).
+// Adapted bodies: NiPointer::Retain and NiPointer::Release, following NiRefObject::IncRefCount and NiRefObject::DecRefCount (CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiRefObject.cpp, MIT).
 // NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // _ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once

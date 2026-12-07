@@ -1,8 +1,10 @@
 // Source exposure: mixed (community headers, symbol tables, and pinned-image analysis).
-// Code origin: declarations and layout from community headers and pinned-image analysis; a partial view of NiSkinPartition.
+// Code origin: declarations and layout from community headers and pinned-image analysis; a partial view of NiSkinPartition. The NiRefObject destructor body is adapted from CommonLibSSE-NG.
+// Adapted bodies: NiRefObject::~NiRefObject (CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiRefObject.cpp, MIT).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiSkinPartition, NiSkinPartition::Partition, NiSkinPartition::numPartitions, ::partitions, ::vertexCount, ::unk24, NiObject, NiRefObject, NiRefObject::DeleteThis: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiSkinPartition::dtor_deleting: CRASHLOGGER_PDB(59818@2026.10.24)
+// NiSkinPartition::Partition::~Partition: CRASHLOGGER_PDB(59818@2026.10.24) GUESS(low)
 // NiRefObject::ms_totalObjects, unk14: GUESS(low)
 
 #pragma once
