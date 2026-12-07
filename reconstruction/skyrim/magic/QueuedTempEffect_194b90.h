@@ -14,7 +14,7 @@
 #include <cstdint>
 #include <intrin.h>
 
-extern volatile long g_ioTaskCount;
+extern long g_ioTaskCount;
 
 class BSTask
 {
@@ -24,12 +24,14 @@ public:
         field0C(0),
         field10(0)
     {
-        _InterlockedIncrement(&g_ioTaskCount);  // bumped atomically across loader threads
+        // interlocked increment of the task counter
+        _InterlockedIncrement(&g_ioTaskCount);
         field10 = (field10 & ~0xFF0000ULL) + (static_cast<std::uint64_t>(a_priority) << 16);
     }
 
     virtual ~BSTask();  // 00
 
+    // volatile: guess that this word is the task's reference count; the community declares a reference count volatile (NiRefObject::_refCount, CharmedBaryon/CommonLibSSE-NG@b93280e, include/RE/N/NiRefObject.h:27).
     volatile std::int32_t unk08;    // 08
     std::uint32_t         field0C;  // 0C
     std::uint64_t         field10;  // 10
@@ -53,10 +55,11 @@ public:
 
     void IncRefCount()
     {
-        _InterlockedIncrement(reinterpret_cast<volatile long*>(&refCount));  // thread-safe intrusive refcount
+        // interlocked increment of the reference count
+        _InterlockedIncrement(&refCount);
     }
 
-    volatile std::int32_t refCount;  // 08
+    long refCount;  // 08
 };
 static_assert(offsetof(BSTempEffect, refCount) == 0x08, "BSTempEffect::refCount offset");
 

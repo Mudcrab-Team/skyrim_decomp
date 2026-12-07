@@ -23,12 +23,13 @@ public:
 
     void DecRefCount()
     {
-        if (_InterlockedDecrement(reinterpret_cast<volatile long*>(&refCount)) == 0) {  // atomic reference count decrement
+        // interlocked decrement of the reference count
+        if (_InterlockedDecrement(&refCount) == 0) {
             delete this;
         }
     }
 
-    volatile std::uint32_t refCount;       // 0000
+    long                   refCount;       // 0000
     std::uint8_t           unk04[0x2774];  // 0004
 };
 static_assert(sizeof(BipedAnim) == 0x2778, "BipedAnim size");

@@ -52,7 +52,7 @@ public:
 
 class TESDataHandler {
 public:
-    // noinline: NewCell is an own function in the image, called from TESDataHandler::CreateCellAt.
+    // noinline: the 2013 map lists TESDataHandler::NewCell as a symbol of its own, so it is a separate function.
     __declspec(noinline) TESObjectCELL* NewCell(const char* a_editorID, std::int32_t a_x, std::int32_t a_y, TESWorldSpace* a_world);
     TESObjectCELL* CreateCellAt(std::int32_t a_x, std::int32_t a_y, TESWorldSpace* a_world, bool a_create);
 };

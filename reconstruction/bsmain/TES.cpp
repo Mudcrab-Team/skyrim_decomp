@@ -338,8 +338,7 @@ void TES::UpdateFadeNodesForAttachedCells()
 }
 
 // Unloads the buffered interior cells that nothing holds and returns how many went.
-// noinline: an own function in the image, called from TES::Function1a18f0
-__declspec(noinline) std::uint32_t TES::PurgeInteriorBuffer(bool a_checkAttached)
+std::uint32_t TES::PurgeInteriorBuffer(bool a_checkAttached)
 {
     std::uint32_t purged = 0;
     for (std::uint32_t i = 0; i < iTempInteriorBufferSize; ++i) {
