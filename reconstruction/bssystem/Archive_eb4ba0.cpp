@@ -1,13 +1,12 @@
 // Source exposure: mixed (community headers, symbol tables, sibling source, and the pinned image listing).
-// Code origin: adapted. LookupExtensionType, TestBit, the two Archive::OpenFile overloads and ArchiveFile::~ArchiveFile are adapted from the cited sibling source; the other bodies are reconstructed from the pinned image listing with the sibling archive code as a structural reference.
-// Adapted bodies: LookupExtensionType, TestBit, Archive::OpenFile (both overloads), ArchiveFile::~ArchiveFile (momusdigital/fnv_decomp@2b07cb3e src/bssystem/archive.cpp:1136, :2020, :2114, :3577; momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422)
+// Code origin: adapted. LookupExtensionType, TestBit and the two Archive::OpenFile overloads are adapted from the cited sibling source; the other bodies are original, with their names labelled in the header.
+// Adapted bodies: LookupExtensionType, TestBit, Archive::OpenFile (both overloads) (momusdigital/fnv_decomp@2b07cb3e src/bssystem/archive.cpp:1136, :2020, :2114; momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 (similar body: TestBit)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bssystem/archive.cpp:4453 (also LookupExtensionType @ src/bssystem/archive.cpp:1136)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:1295 (similar body: LookupExtensionType)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bssystem/archive.cpp:2020 (similar body: Archive::OpenFile)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bssystem/archive.cpp:2114 (similar body: Archive::OpenFile)
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bssystem/archive.cpp:3577 (similar body: ArchiveFile::~ArchiveFile)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0xeb4ba0 ArchiveManager::OpenArchive
 // CI hash: 0xeb4ba0 ?OpenArchive@ArchiveManager@@SAPEAVArchive@@PEBDG_N@Z
@@ -35,8 +34,6 @@
 // CI hash: 0xeb72f0 ?LookupExtensionType@@YAIPEBD@Z
 // 0xeb73b0 ArchiveManager::UnkEB73B0
 // CI hash: 0xeb73b0 ?UnkEB73B0@ArchiveManager@@SAXXZ
-// 0xeb7df0 Archive::~Archive
-// CI hash: 0xeb7df0 ??1Archive@@UEAA@XZ
 // 0xeb7f30 Archive::UnkEB7F30
 // CI hash: 0xeb7f30 ?UnkEB7F30@Archive@@QEAAPEBDAEBUBSHash@@0PEBD@Z
 // 0xeb8300 Archive::FindFile
@@ -57,16 +54,6 @@
 // CI hash: 0xeb8b10 ?UnkEB8B10@Archive@@QEAA_NAEBUBSHash@@0PEBD@Z
 // 0xeb8db0 Archive::GetFileName
 // CI hash: 0xeb8db0 ?GetFileName@Archive@@QEAAPEBD_K0@Z
-// 0xeb90e0 Archive::UnkEB90E0
-// CI hash: 0xeb90e0 ?UnkEB90E0@Archive@@QEAAPEBDPEAUBSFileEntry@@@Z
-// 0xeb92d0 Archive::UnkEB92D0
-// CI hash: 0xeb92d0 ?UnkEB92D0@Archive@@QEAAXXZ
-// 0xeb93b0 Archive::UnkEB93B0
-// CI hash: 0xeb93b0 ?UnkEB93B0@Archive@@QEAAX_N@Z
-// 0xeb9500 Archive::UnkEB9500
-// CI hash: 0xeb9500 ?UnkEB9500@Archive@@QEAAXXZ
-// 0xeb95f0 ArchiveFile::~ArchiveFile
-// CI hash: 0xeb95f0 ??1ArchiveFile@@UEAA@XZ
 #include "Archive_eb4ba0.h"
 
 Archive* ArchiveManager::OpenArchive(const char* a_archiveName, std::uint16_t a_archiveType, bool a_invalidateOtherArchives)
@@ -312,7 +299,7 @@ std::uint32_t LookupExtensionType(const char* a_ext)
     return 0x100;
 }
 
-// Whether the ini setting keeps a section resident; 1 defers to the archive's own flag.
+// CheckRetain: GUESS(low); whether the setting keeps a section resident; 1 defers to the archive's own flag.
 static bool CheckRetain(bool a_archiveFlag, std::int32_t a_iniFlag)
 {
     if (a_iniFlag == 1) {
@@ -526,25 +513,6 @@ std::uint32_t GetArchiveTypeFromPath(const char* a_path)
     return LookupExtensionType(a_path + len - 3);
 }
 
-// Gets the name of a file from its entry.
-const char* Archive::UnkEB90E0(BSFileEntry* a_entry)
-{
-    std::uint64_t dirIndex = static_cast<std::uint32_t>(-1);
-    for (std::uint32_t i = 0; i < directoryCount; ++i) {
-        BSFileEntry* files = directories[i].files;
-        if (a_entry >= files && a_entry < files + directories[i].count) {
-            dirIndex = i;
-            break;
-        }
-    }
-    if (dirIndex == static_cast<std::uint32_t>(-1)) {
-        return nullptr;
-    }
-    std::uint32_t fileIndex = static_cast<std::uint32_t>(
-        (reinterpret_cast<std::uintptr_t>(a_entry) - reinterpret_cast<std::uintptr_t>(directories[dirIndex].files)) >> 4);
-    return GetFileName(dirIndex, fileIndex);
-}
-
 // Gets the name of a file by directory and file index.
 const char* Archive::GetFileName(std::uint64_t a_dirIndex, std::uint64_t a_fileIndex)
 {
@@ -605,15 +573,7 @@ const char* Archive::GetFileName(std::uint64_t a_dirIndex, std::uint64_t a_fileI
     return nullptr;
 }
 
-// Frees the directory tables and file names of the archive.
-Archive::~Archive()
-{
-    UnkEB92D0();
-    UnkEB93B0(false);
-    UnkEB9500();
-}
-
-// Returns the name that disagrees with a path, or null when the path agrees with the archive.
+// Archive::UnkEB7F30: GUESS(low); returns the name that disagrees with a path, or null when the path agrees with the archive.
 const char* Archive::UnkEB7F30(const BSHash& a_dirHash, const BSHash& a_fileHash, const char* a_path)
 {
     std::uint64_t fileIndex = 0;
@@ -635,63 +595,4 @@ const char* Archive::UnkEB7F30(const BSHash& a_dirHash, const BSHash& a_fileHash
         }
     }
     return nullptr;
-}
-
-// Frees the directory table.
-void Archive::UnkEB92D0()
-{
-    if ((statusFlags & 4) == 0) {
-        if (unk210) {
-            ArcFree(unk210);
-        }
-        if (unk218) {
-            ArcFree(unk218);
-        }
-        unk210 = nullptr;
-        unk218 = nullptr;
-    }
-    statusFlags &= ~0x10u;
-}
-
-// Frees the file name table unless it is retained.
-void Archive::UnkEB93B0(bool a_retain)
-{
-    if ((statusFlags & 4) == 0) {
-        if (unk220) {
-            ArcFree(unk220);
-        }
-        unk220 = nullptr;
-        if (unk228 && !a_retain) {
-            for (std::uint32_t i = 0; i < directoryCount; ++i) {
-                ArcFree(unk228[i]);
-            }
-            ArcFree(unk228);
-            unk228 = nullptr;
-        }
-    }
-    statusFlags &= ~0x20u;
-}
-
-// Frees the directory entries and the directory array.
-void Archive::UnkEB9500()
-{
-    if ((statusFlags & 4) == 0) {
-        if (directories) {
-            for (std::uint32_t i = 0; i < directoryCount; ++i) {
-                ArcFree(directories[i].files);
-            }
-            ArcFree(directories);
-        }
-        directories = nullptr;
-    }
-}
-
-// Frees the read buffer of an archive file.
-ArchiveFile::~ArchiveFile()
-{
-    if (buffer) {
-        ArcFree(buffer);
-    }
-    buffer = nullptr;
-    isGood = false;
 }

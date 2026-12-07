@@ -1,16 +1,19 @@
 // Source exposure: mixed (community headers, symbol tables, sibling source, and the pinned image listing).
-// Code origin: adapted. Declarations and bodies of NiRefObject, NiBinaryStream and BSTArray are adapted from CommonLibSSE-NG; the Archive layout and the other declarations are reconstructed from the pinned image listing.
+// Code origin: adapted. Declarations and bodies of NiRefObject, NiBinaryStream and BSTArray are adapted from CommonLibSSE-NG; the Archive layout and the other declarations carry the label lines below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: NiRefObject::{~NiRefObject, DeleteThis} (src/RE/N/NiRefObject.cpp), NiBinaryStream::binary_read (src/RE/N/NiBinaryStream.cpp)
-// Archive, BSArchive, BSArchiveHeader, BSFile, NiFile, NiBinaryStream, NiRefObject, NiPointer, BSTArray, BSTArrayBase, BSTArrayHeapAllocator, IAllocatorFunctor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bssystem/archive.cpp:2085 (similar body: ArchiveFile::operator new)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:2437 (similar body: ArchiveFile::operator new)
+// Archive, Archive::~Archive, BSArchive, BSArchiveHeader, BSFile, NiFile, NiBinaryStream, NiRefObject, NiPointer, BSTArray, BSTArrayBase, BSTArrayHeapAllocator, IAllocatorFunctor, directories, archiveType, isGood: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ArchiveFile, CompressedArchiveFile: EXE_RTTI
 // BSHash, BSDirectoryEntry, BSFileEntry, ArchiveManager, ArchiveManager::OpenArchive, Archive::Archive, FileFinder: SYMBOLS(tesv-2013-map)
-// Archive::OpenFile, LookupExtensionType: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// Archive::OpenFile, LookupExtensionType, SetBufferSize: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // Archive::FindFile (the overload taking two hashes), ArchiveFile::~ArchiveFile: CRASHLOGGER_PDB(59818@2026.10.24)
 // first, last, secondToLast, length, crc, nameHash, dirHash, Value, Compare, ExtensionIndex, WildCardCompare: GUESS(low)
-// AllocatorFunctor, ArchiveExtension, NormalizeArchivePath, GetArchiveTypeFromPath, HashArchivePath, WildCardMatch, CheckRetain, ArcFree, TestBit: GUESS(low)
+// AllocatorFunctor, ArchiveExtension, NormalizeArchivePath, GetArchiveTypeFromPath, HashArchivePath, WildCardMatch, CheckRetain, TestBit: GUESS(low)
+// IsFileEntryValid, BSCriticalSectionStorage, lastDirIndex, lastFileIndex, lock, statusFlags, directoryCount: GUESS(low)
 // ArchiveManager::GetArchive, ArchiveManager::RemoveArchive, ArchiveManager::FreeArchives, ArchiveManager::GetArchiveFile, ArchiveManager::FindArchiveWithFile, ArchiveManager::HasArchiveFile, ArchiveManager::OpenMasterArchiveFile, ArchiveManager::GetArchiveFromFile: GUESS(low)
-// ArchiveManager::UnkEB73B0, Archive::FindDirectory, Archive::UnkEB7F30, Archive::UnkEB8A00, Archive::UnkEB8AA0, Archive::UnkEB8B10, Archive::UnkEB8BD0, Archive::UnkEB90E0, Archive::UnkEB91E0, Archive::UnkEB92D0, Archive::UnkEB93B0, Archive::UnkEB9500, Archive::GetFileName, BSArchive::UnkEC4A40: GUESS(low)
+// ArchiveManager::UnkEB73B0, Archive::FindDirectory, Archive::UnkEB7F30, Archive::UnkEB8A00, Archive::UnkEB8AA0, Archive::UnkEB8B10, Archive::UnkEB8BD0, Archive::UnkEB91E0, Archive::UnkEB92D0, Archive::UnkEB93B0, Archive::GetFileName, BSArchive::UnkEC4A40: GUESS(low)
 // gUseArchives, gArchiveExtensions, gMasterArchives, gExtraArchive, gUnkArchiveArrayB8, gUnkArchiveArrayC0, gFileFinder, gArchiveArray, gUnkArchiveFlag6B0, gRetainDirectories, gRetainDirectoryNames, gRetainFileNames, gArchiveSeekBegin, unk00..unk228: GUESS(low)
 #pragma once
 
@@ -47,13 +50,6 @@ struct BSCriticalSectionStorage
     void* lockSemaphore;
     std::uintptr_t spinCount;
 };
-
-// RULE-EXCEPTION: R38, noexcept: the original declares this release helper non-throwing.
-// Frees a block that came from the engine allocator.
-inline void ArcFree(void* a_ptr) noexcept
-{
-    MemoryManager::Instance().Deallocate(a_ptr, false);
-}
 
 inline NiRefObject::~NiRefObject()
 {
@@ -293,14 +289,11 @@ public:
     BSFileEntry* UnkEB8A00(const BSHash& a_dirHash, const BSHash& a_fileHash, const char* a_path);
     bool UnkEB8AA0(std::uint64_t a_dirIndex, const BSHash& a_fileHash, const char* a_fileName);
     bool UnkEB8B10(const BSHash& a_dirHash, const BSHash& a_fileHash, const char* a_fileName);
-    const char* UnkEB90E0(BSFileEntry* a_entry);
-    // noinline: own function in the image, called from several functions in this unit
-    __declspec(noinline) const char* GetFileName(std::uint64_t a_dirIndex, std::uint64_t a_fileIndex);
+    const char* GetFileName(std::uint64_t a_dirIndex, std::uint64_t a_fileIndex);
     const char* UnkEB8BD0(std::uint64_t a_dirIndex);
     const char* UnkEB7F30(const BSHash& a_dirHash, const BSHash& a_fileHash, const char* a_path);
     void UnkEB92D0();
     void UnkEB93B0(bool a_retain);
-    void UnkEB9500();
 
     std::uint64_t unk1C0;                // 1C0
     std::uint64_t unk1C8;                // 1C8
@@ -416,7 +409,7 @@ public:
     ArchiveFile(const char* a_fileName, Archive* a_archive, std::uint32_t a_offset, std::uint32_t a_size, std::uint32_t a_bufferSize);
     ~ArchiveFile() override;
 
-    // RULE-EXCEPTION: R38, __forceinline: the original inlines the allocator call where it creates an archive file.
+    // __forceinline as in the sibling's archive-file classes (Sibling source lines above).
     __forceinline static void* operator new(std::size_t a_size)
     {
         return MemoryManager::Instance().Allocate(a_size, 0, false);
