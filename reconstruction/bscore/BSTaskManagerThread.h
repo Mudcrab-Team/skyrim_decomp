@@ -1,5 +1,6 @@
 // Source exposure: mixed (symbol files; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
+// Names from the 2013 map and the Fallout 4 database are permitted by the 2026-11-22 decision in docs/authorizations.md.
 // SPDX-License-Identifier: CC0-1.0
 // BSTaskManagerThread, BSTaskManagerThread::dtor_deleting: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSTaskThread: SYMBOLS(fo4-pdb) STANDIN
