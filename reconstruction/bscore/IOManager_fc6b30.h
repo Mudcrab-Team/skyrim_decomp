@@ -1,5 +1,6 @@
 // Source exposure: mixed (community headers; the pinned image listing; public symbol names).
 // Code origin: original reconstruction from the pinned image listing.
+// Names from the 2013 map and the Fallout 4 database are permitted by the 2026-11-22 decision in docs/authorizations.md.
 // Declarations derived from powerof3/CommonLibSSE are GPL-3.0 (its licence; full text: licenses/CommonLibSSE-GPL-3.0.txt).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // IOManager: SYMBOLS(tesv-2013-map) STANDIN

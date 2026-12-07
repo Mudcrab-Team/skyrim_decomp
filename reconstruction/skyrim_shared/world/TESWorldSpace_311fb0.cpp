@@ -2,7 +2,7 @@
 // CI hash: 0x311fb0 ?Function311fb0@TESWorldSpace@@QEAAXXZ
 // Labels: v2
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
-// Source exposure: mixed (binary-analysis of the pinned image, community-headers).
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from binary analysis.
 // Adapted bodies: none.
 // SeekForm, GetCurrentSubRecordType, SeekNextSubrecord, ReadData: CRASHLOGGER_PDB(59818@2026.10.24)

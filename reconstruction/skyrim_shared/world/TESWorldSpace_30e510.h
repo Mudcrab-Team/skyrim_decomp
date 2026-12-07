@@ -1,6 +1,7 @@
 // Source exposure: mixed (binary-analysis of the pinned image, community-headers, symbol-tables, sibling-fnv).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: original shared header for TESWorldSpace.obj from pinned layout observations and cited declarations; GetParentWorld, GetParentUseFlag and NiTMapBase methods follow the FNV sibling bodies cited below.
+// Code origin: adapted in part: GetParentWorld, GetParentUseFlag and the NiTMapBase methods are adapted from the sibling bodies cited and labelled below; the rest is an original shared header for TESWorldSpace.obj from pinned layout observations and cited declarations.
+// Sources permitted: sibling pins (AGENTS.md, 'Keep private inputs private'); sibling Gamebryo-folder reconstructions (docs/authorizations.md, 'Community and sibling source decisions', 2026-11-24); 2013 map and Fallout 4 database names (2026-11-22 decision in docs/authorizations.md).
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceshadermenuunpack.cpp (similar generic body: NiRefObject::IncRefCount; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_006c0000_o2.cpp (similar generic body: NiTMapBase::NiTMapBase; CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00d40000_o2.cpp (similar generic body: NiTMapBase::GetAt; CC0-1.0)

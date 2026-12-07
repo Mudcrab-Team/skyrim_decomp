@@ -1,5 +1,6 @@
-// Source exposure: mixed (community headers, CrashLogger PDB names, FO4 PDB hints, pinned image listing).
+// Source exposure: mixed (the pinned image listing; names and declarations come from the labelled header).
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header
+// Sibling pins: permitted by AGENTS.md, 'Keep private inputs private'.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp (similar generic body: a flag-word bit test; CC0-1.0)
 // Labels: v2

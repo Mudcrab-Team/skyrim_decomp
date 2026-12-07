@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; pinned image listing; cited public symbols).
+// Source exposure: mixed (the pinned image listing; names and declarations come from the labelled header).
 // Code origin: original reconstruction from the pinned image listing.
 // Adapted bodies: none
 // 0x196d50 ModelLoader::Function196d50

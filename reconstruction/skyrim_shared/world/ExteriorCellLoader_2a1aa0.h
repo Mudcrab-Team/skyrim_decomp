@@ -1,5 +1,6 @@
 // Build sse-steam-1-7-104. Source exposure: mixed (community headers, symbol tables, sibling names, and the pinned image listing).
 // Code origin: original declarations; community and sibling names as labelled below.
+// Names from the 2013 map and the Fallout 4 database are permitted by the 2026-11-22 decision in docs/authorizations.md.
 // Declarations derived from powerof3/CommonLibSSE are GPL-3.0 (full text: licenses/CommonLibSSE-GPL-3.0.txt).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Labels: v2

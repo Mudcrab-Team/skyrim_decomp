@@ -1,10 +1,13 @@
-// Source exposure: mixed (binary-analysis of the pinned image, community-headers, symbol-tables, sibling-fnv).
+// Source exposure: mixed (sibling source; the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: original reconstruction for TESWorldSpace.obj from the pinned image listing and cited declarations.
+// Code origin: adapted in part: ClearMultiBoundRefs and GetOffsetData (momusdigital/fnv_decomp@2b07cb3e) and Function312f10 (momusdigital/f3_decomp@f5bac1b5) are adapted bodies, labelled below; the other functions are an original reconstruction for TESWorldSpace.obj from the pinned image listing and cited declarations.
+// Sibling pins: permitted by AGENTS.md, 'Keep private inputs private'.
 // Adapted bodies: ClearMultiBoundRefs and GetOffsetData follow the FNV sibling bodies cited below; Function312f10 follows the F3 sibling body cited below (CC0-1.0).
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesworldspace.cpp:1237
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesworldspace.cpp:1089
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00500000_o2.cpp:37295
+// TESWorldSpace::ClearMultiBoundRefs, TESWorldSpace::GetOffsetData: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// Function312f10: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); the body is adapted, the name is a placeholder
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x30ebe0 TESWorldSpace::ReleaseCell
 // CI hash: 0x30ebe0 ?ReleaseCell@TESWorldSpace@@QEAAXPEAVTESObjectCELL@@@Z
