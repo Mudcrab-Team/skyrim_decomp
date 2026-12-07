@@ -28,7 +28,7 @@ struct HeadTable19c060
         RemoveEntry(a_entry, unk30 + 1);
     }
 
-    void RemoveEntry(HeadEntry19c060* a_entry, std::uint32_t a_id);
+    void RemoveEntry(HeadEntry19c060* a_entry, std::uint32_t a_id) noexcept;
 
     std::uint8_t  unk00[0x30];  // 00
     std::uint32_t unk30;        // 30

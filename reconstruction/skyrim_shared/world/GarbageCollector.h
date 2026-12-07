@@ -1,5 +1,6 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; symbol files; the pinned image listing).
 // Code origin: original declarations from the pinned image listing; names and layout as labelled below.
+// Names from the 2013 map and the Fallout 4 database are permitted by the 2026-11-22 decision in docs/authorizations.md.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Labels: v2
 // GarbageCollector, garbageCollection, GarbageCollection, lock, animations, baseObjects, objectHandles, actorNodes, bipedAnims, tempEffects, queuedFiles, cloneReservers, navMeshes, deleting: CRASHLOGGER_PDB(59818@2026.10.24)

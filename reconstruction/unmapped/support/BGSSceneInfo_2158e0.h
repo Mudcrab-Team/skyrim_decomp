@@ -1,5 +1,6 @@
 // Source exposure: mixed (community headers; FO4 PDB hints; the pinned image listing).
 // Code origin: original declarations from the pinned image listing; names as labelled below.
+// Names from the 2013 map and the Fallout 4 database are permitted by the 2026-11-22 decision in docs/authorizations.md.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // INISettingCollection, SettingCollection, SettingCollectionList, Setting, InsertSetting, RemoveSetting, WriteSetting, ReadSetting, OpenHandle, CloseHandle, WriteAllSettings, ReadAllSettings, Unk_07, GetSingleton: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSSceneInfo, ReloadBudgetCaps: SYMBOLS(fo4-pdb)

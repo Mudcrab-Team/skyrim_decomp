@@ -1,4 +1,4 @@
-// Source exposure: mixed (CrashLogger PDB names; symbol files; the pinned image listing).
+// Source exposure: mixed (the pinned image listing; names and declarations come from the labelled header).
 // Code origin: original reconstruction from the pinned image listing; names as labelled in FreeFunction_64fcc0.h.
 // SPDX-License-Identifier: CC0-1.0
 // Labels: v2
