@@ -25,6 +25,8 @@ import contrib  # noqa: E402
 import lint_reconstruction  # noqa: E402
 import synthetic_pecoff as sp  # noqa: E402
 
+SHARD_TEST_CLASSES = True
+
 STUB = json.dumps([sys.executable, str(ROOT / 'tests' / 'stub_cl.py')])
 TARGET = json.loads((ROOT / 'builds/target.json').read_text())
 # A function still open for claims; the inventory changes as functions are accepted.
@@ -411,6 +413,11 @@ class ClaimTests(Base):
         code, _ = self.run_claim(gh, '--take-over')
         self.assertEqual(code, 0)
         self.assertEqual(gh.comments, [7])
+
+    def test_old_open_pull_request_is_not_lapsed(self):
+        pr = dict(item('someone', 72, 7), pull_request=True)
+        mine, fresh, stale = contrib.claim_state([pr], 'me')
+        self.assertEqual((mine, fresh, stale), ([], [pr], []))
 
     def test_own_claim_is_reused(self):
         gh = FakeGitHub({MAPPED: [item('me', 30)]})
