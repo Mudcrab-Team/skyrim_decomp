@@ -1,8 +1,7 @@
-// Source exposure: mixed (community headers, symbol tables, sibling source, and the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; the declarations follow the community headers, and the sibling lines are shape hints with no body adapted.
+// Source exposure: mixed (community headers, symbol tables, and the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing; the declarations follow the community headers named in the label lines.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00c40000_od.cpp:2773 (hint only; no similar body)
 // 0xff2880 BSMultiBoundNode::CreateClone
 // CI hash: 0xff2880 ?CreateClone@BSMultiBoundNode@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z
 // 0xff2990 BSMultiBoundNode::CopyMembers

@@ -1,8 +1,7 @@
-// Source exposure: mixed (community headers, symbol tables, sibling source, and the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; the declarations follow the community headers, and the sibling lines are shape hints with no body adapted.
+// Source exposure: mixed (community headers, symbol tables, and the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing; the declarations follow the community headers named in the label lines.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast-reconstruction.json
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/bgsprimitive.cpp:1298 (hint only; no similar body)
 // 0xfcf520 BSMultiBoundOBB::CreateClone
 // CI hash: 0xfcf520 ?CreateClone@BSMultiBoundOBB@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z
 // 0xfcf6e0 BSMultiBoundOBB::IsEqual

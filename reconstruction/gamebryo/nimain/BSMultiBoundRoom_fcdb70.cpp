@@ -1,9 +1,7 @@
-// Source exposure: mixed (community headers, symbol tables, sibling source, and the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; the declarations follow the community headers, and the sibling lines are shape hints with no body adapted.
+// Source exposure: mixed (community headers, symbol tables, and the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing; the declarations follow the community headers named in the label lines.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00c20000_od_ob1_variant.cpp:1139 (hint only; no similar body)
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00c20000_od.cpp:2204 (hint only; no similar body)
 // 0xfcdb70 BSMultiBoundRoom::BSMultiBoundRoom
 // CI hash: 0xfcdb70 ??0BSMultiBoundRoom@@QEAA@XZ
 // 0xfcddd0 BSMultiBoundRoom::OnVisible
