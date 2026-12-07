@@ -12,6 +12,7 @@ unsigned int CombatTargetSelectorFixed::GetClassType()
 {
     static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatTargetSelectorFixed");
     return uiclassType;
+
 }
 
 // Slot 6 of the CombatTargetSelectorFixed vtable, per the image RTTI.
