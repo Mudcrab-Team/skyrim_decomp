@@ -2,8 +2,9 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESBoundObject: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESObjectREFR, TESForm, TESNPC, TESModel, TESBipedModelForm, TESObjectREFR::GetOwner, formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
+// TESObjectREFR, TESForm, TESNPC, TESObjectREFR::GetOwner, formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // TESBoundObject::Function19ce40, Function2eebe0, Function3afeb0, Function1df8d0, unk00, unk08, unk1B, baseObj: GUESS(low)
+// TESModel, TESBipedModelForm: GUESS(low); the relation of these classes to TESBoundObject, as dynamic_cast targets in Function19ce40, is not shown by the community header
 #pragma once
 
 #include <cstddef>
@@ -43,7 +44,6 @@ public:
 };
 static_assert(offsetof(TESObjectREFR, baseObj) == 0x40, "TESObjectREFR::baseObj offset");
 
-// The first cast targets TESModel.
 // RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
 class TESModel
 {
