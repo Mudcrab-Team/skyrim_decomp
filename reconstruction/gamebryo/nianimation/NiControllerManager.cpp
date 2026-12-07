@@ -436,7 +436,7 @@ bool NiControllerManager::Functionf51a60(const BSFixedString& a_name, float a_de
 
 // Constructs an empty controller manager and allocates its animation note listener.
 // NiControllerManager::NiControllerManager: SYMBOLS(tesv-2013-map) CRASHLOGGER_PDB(59818@2026.10.24)
-// noinline: the 2013 map and the CrashLogger PDB list this constructor as its own function.
+// noinline: the 2013 map and the CrashLogger PDB list this constructor as its own function, so CreateClone calls it instead of expanding it.
 __declspec(noinline) NiControllerManager::NiControllerManager()
     : sequenceArray(0, 10)
     , cumulative(false)

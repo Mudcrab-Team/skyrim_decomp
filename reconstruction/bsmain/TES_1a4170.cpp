@@ -8,7 +8,9 @@
 // TES::GetLandNormal, TES::GetLandColor, TES::CreateTextureImage: CRASHLOGGER_PDB(59818@2026.10.24)
 // Functionfd39a0: GUESS(low)
 // TES::Function1a45c0, TES::Function1a4900, TES::Function1a4a30, TES::Function1a4b80, TES::Function1a5760, TES::Function1a5cd0, TES::Function1a6980, TES::Function1a6af0, TES::Function1a6dd0, TES::Function1a6ec0, TES::Function1a71c0, FloatToIntFloor, PositionToLandGrid, PositionToLandFloored, EmptyString1a71c0: GUESS(low)
+// Sibling pins: permitted by AGENTS.md ('Keep private inputs private'): momusdigital/fnv_decomp@2b07cb3e and momusdigital/f3_decomp@f5bac1b5, both CC0-1.0.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00420000_o2.cpp:747 (the file suffix in TES::Function1a4b80; text only, the body is not adapted)
+// TES::Function1a4b80: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); the file suffix text only
 // 0x1a44d0 TES::CreateTextureImage
 // CI hash: 0x1a44d0 ?CreateTextureImage@TES@@QEAAXPEBDAEAV?$NiPointer@VNiSourceTexture@@@@_N2@Z
 // 0x1a45c0 TES::Function1a45c0

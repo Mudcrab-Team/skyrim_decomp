@@ -2,20 +2,23 @@
 // Code origin: adapted in part; the declarations are original for NiControllerManager.obj and the bodies named under Adapted bodies come from the cited sources.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiControllerManager.obj: SYMBOLS(tesv-2013-map)
-// Adapted bodies: NiTArray::~NiTArray (NiTArray.h), NiTSet::~NiTSet (NiTSet.h), NiTMallocInterface::Deallocate (NiTCollection.h) from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/N/; the three also resemble the FNV bodies cited below; tools/check_origin.py reports no other body above its threshold.
+// Adapted bodies: NiTArray::~NiTArray (NiTArray.h), NiTSet::~NiTSet (NiTSet.h), NiTMallocInterface::Deallocate (NiTCollection.h) from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/N/; the three also resemble the FNV bodies cited below.
+// Sibling pins: permitted by AGENTS.md ('Keep private inputs private'): momusdigital/fnv_decomp@2b07cb3e and momusdigital/f3_decomp@f5bac1b5, both CC0-1.0.
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e include/NiTArray.h:80
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00c40000_od_ob1_variant.cpp:13381
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00c20000_od_ob1_variant.cpp:3252
 // NiControllerManager, NiControllerSequence, NiTimeController, NiObject, NiObjectNET, NiAVObjectPalette, NiDefaultAVObjectPalette: EXE_RTTI
 // NiCloningProcess, NiStream, NiUpdateData, NiRTTI: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // NiTObjectArray, NiTPrimitiveSet, NiTObjectSet, NiTArray, NiTSet, NiTNewInterface, NiTMallocInterface, Deallocate, NiFree, _data, _capacity, _freeIdx, _size, _growthSize, NiBinaryStream, _absoluteCurrentPos, _readFn, _writeFn, iStr, oStr, SaveLinkID, time, empty, kTransSource: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
-// BSFixedString, BSTScatterTable, Key, Value, pNext, pSentinel, pTable, uiSize, uiFree, uiLastFree, RemoveAll, RemoveAt, GetActive, SetSize, GetAt, GenerateCRC: SYMBOLS(fo4-pdb) STANDIN
+// BSFixedString, BSTScatterTable, Key, Value, pNext, pSentinel, pTable, uiSize, uiFree, uiLastFree, RemoveAll, RemoveAt, GetActive, SetSize, GetAt, GenerateCRC: SYMBOLS(fo4-pdb) STANDIN; names only, the layout is a hypothesis
 // sequenceArray, activeSequences, stringMap, listener, cumulative, tempBlendSeqs, objectPalette, flags, frequency, phase, loKeyTime, hiKeyTime, startTime, lastTime, weightedLastTime, scaledTime, target, next, kInactive, accumRootName: CRASHLOGGER_PDB(59818@2026.10.24)
 // CopyMembers, StopTransSourceSequence, AddSequence, CreateObject: SYMBOLS(tesv-2013-map)
 // The fo4-pdb and tesv-2013-map names above are permitted by the 2026-11-22 decision recorded in docs/authorizations.md.
 // GetRTTI, AsNode, AsSwitchNode, AsFadeNode, AsMultiBoundNode, AsGeometry, AsTriStrips, AsTriShape, AsSegmentedTriShape, AsSubIndexTriShape, AsDynamicTriShape, AsNiGeometry, AsNiTriBasedGeom, AsNiTriShape, AsParticlesGeom, AsLinesGeom, AsBhkNiCollisionObject, AsBhkBlendCollisionObject, AsBhkAttachmentCollisionObject, AsBhkRigidBody, AsBhkLimitedHingeConstraint, CreateClone, LoadBinary, LinkObject, RegisterStreamables, SaveBinary, IsEqual, ProcessClone, PostLinkObject, StreamCanSkip, GetStreamableRTTI, GetBlockAllocationSize, GetGroup, SetGroup, AsNiControllerManager, Start, Stop, Update, SetTarget, IsTransformController, IsVertexController, ComputeScaledTime, OnPreDisplay, IsStreamable, TargetIsRequiredType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NiObject.h and NiTimeController.h
 // ReadLinkID: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // kEmptyFixedString, SequenceMap, SequenceStringMap, SequenceMapEntry, kSequenceMapSentinel, unk00, unk08, unk0C, unk18, unk10, unk28, unk6C, unk88, unk90, unk2A0, vslot01, vslot02, vslot03, vslot04, vslot05, vslot06, vslot07, vslot08, vslot09, vslot0A, vslot0B, ReadMultipleLinkIDs, AddSequenceFromFile, CreateObjects, AddSequencesFromFile, BSFixedStringCI, BSAnimNoteListener, blendWeight, NiAnimTargetRoot, NiAnimTargetNode, AnimOverride, AnimQuat, position, rotation, scale, overridden, animTargetRoot, kAnimTargetRootRTTI, kAnimTargetNodeRTTI, NiDynamicCastHelper, FindTarget, ApplyOverride, Inherits, typeName, base: GUESS(low)
+// AnimState, Deactivate, state, owner: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ReadValue, WriteValue, Functionf50860, Functionf50b00, Functionf50b90, Functionf50db0, Functionf50fd0, Functionf51160, Functionf511b0, Functionf51390, Functionf51520, Functionf516f0, Functionf51900, Functionf51a60, Functionf51bd0, Functionf51c50, Functionf51f70, Functionf52020, Functionf52200, Functionf52390, Functionf52bc0, Functionf57d50, Functionf57fc0, Functionf581b0, Functionf58370, vslot25, vslot26, vslot27, vslot28, vslot29, vslot2A, vslot2B, vslot2C, vslot2D, vslot2E, vslot2F, vslot30, vslot31, vslot32, vslot34, vslot35, vslot36, vslot37, vslot38, vslot39, vslot3A, vslot3B, vslot3C: GUESS(low)
 #pragma once
 
 #include <cstddef>
