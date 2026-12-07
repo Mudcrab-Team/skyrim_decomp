@@ -1,10 +1,13 @@
 // Source exposure: mixed (pinned image listing, community headers, CrashLogger PDB names and layout).
 // Code origin: original reconstruction from the pinned image listing.
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TES::GetLandHeight, TES::GetLandTexture: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TES::GetLandNormal, TES::GetLandColor, TES::CreateTextureImage: CRASHLOGGER_PDB(59818@2026.10.24)
 // Functionfd39a0: GUESS(low)
 // TES::Function1a4170, TES::Function1a45c0, TES::Function1a4900, TES::Function1a4a30, TES::Function1a4b80, TES::Function1a5760, TES::Function1a5cd0, TES::Function1a6980, TES::Function1a6af0, TES::Function1a6dd0, TES::Function1a6ec0, TES::Function1a71c0, FloatToIntFloor, PositionToLandGrid, PositionToLandFloored, EmptyString1a71c0: GUESS(low)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tes.cpp:2242 (the trace text in TES::Function1a4170; text only, the body is not adapted)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00420000_o2.cpp:747 (the file suffix in TES::Function1a4b80; text only, the body is not adapted)
 // 0x1a4170 TES::Function1a4170
 // CI hash: 0x1a4170 ?Function1a4170@TES@@QEAAXPEAVTESObjectCELL@@I_K@Z
 // 0x1a44d0 TES::CreateTextureImage

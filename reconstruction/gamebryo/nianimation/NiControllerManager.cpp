@@ -1,7 +1,7 @@
 // Source exposure: mixed (community headers; symbol files; CrashLogger PDB; sibling decompilation; pinned image).
-// Code origin: original reconstruction from the pinned image listing and sibling FNV body.
+// Code origin: original reconstruction from the pinned image listing.
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nianimation/nicontrollermanager.cpp:575
 // 0xf4f100 NiControllerManager::CreateClone
 // CI hash: 0xf4f100 ?CreateClone@NiControllerManager@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z
 // 0xf4f270 NiControllerManager::CopyMembers
@@ -52,8 +52,6 @@
 // CI hash: 0xf51f70 ?Functionf51f70@NiControllerManager@@QEAA_NPEAVNiControllerSequence@@0MEM@Z
 // 0xf52390 NiControllerManager::Functionf52390
 // CI hash: 0xf52390 ?Functionf52390@NiControllerManager@@QEAA_NPEAVNiControllerSequence@@0M@Z
-// 0xf51ce0 NiControllerManager::Functionf51ce0
-// CI hash: 0xf51ce0 ?Functionf51ce0@NiControllerManager@@QEAA_NAEBVBSFixedString@@@Z
 // 0xf52020 NiControllerManager::Functionf52020
 // CI hash: 0xf52020 ?Functionf52020@NiControllerManager@@QEAA_NAEBVBSFixedString@@0M@Z
 // 0xf52200 NiControllerManager::Functionf52200
@@ -440,7 +438,8 @@ bool NiControllerManager::Functionf51a60(const BSFixedString& a_name, float a_de
 template NiTArray<NiPointer<NiControllerSequence>, NiTNewInterface<NiPointer<NiControllerSequence>>>::~NiTArray();
 
 // Constructs an empty controller manager and allocates its animation note listener.
-// noinline: CreateClone (0xf4f100) in the pinned image calls this constructor (0xf52a70); a visible body inlines into it.
+// NiControllerManager::ctor: CRASHLOGGER_PDB(59818@2026.10.24)
+// noinline: the PDB lists the constructor as its own out-of-line function.
 __declspec(noinline) NiControllerManager::NiControllerManager()
     : sequenceArray(0, 10)
     , cumulative(false)
@@ -479,17 +478,6 @@ bool NiControllerManager::Functionf52200(
         source->Deactivate(a_duration, false);
         dest->Deactivate(a_duration, false);
         return true;
-    }
-    return false;
-}
-
-// Looks up a_name in the sequence name map; the lookup result is discarded and false is returned.
-bool NiControllerManager::Functionf51ce0(const BSFixedString& a_name)
-{
-    NiControllerSequence* sequence = nullptr;
-    // SHAPING: both branches return false; the branch gives the stack slots of the pinned image.
-    if (stringMap.table.GetAt(a_name, sequence)) {
-        return false;
     }
     return false;
 }

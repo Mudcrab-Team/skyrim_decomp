@@ -1,18 +1,19 @@
 // Source exposure: mixed (community headers; symbol files; CrashLogger PDB; sibling decompilation; pinned image).
-// Code origin: original slice header for NiControllerManager.obj.
+// Code origin: adapted in part; the declarations are original for NiControllerManager.obj and the bodies named under Adapted bodies come from the cited sources.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: NiTArray::~NiTArray (NiTArray.h), NiTSet::~NiTSet (NiTSet.h), NiTMallocInterface::Deallocate (NiTCollection.h) from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/N/; the three also resemble the FNV bodies cited below; tools/check_origin.py reports no other body above its threshold.
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e include/NiTArray.h:80
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00c40000_od_ob1_variant.cpp:13381
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00c20000_od_ob1_variant.cpp:3252
-// NiControllerManager, NiControllerSequence, NiTimeController, NiObject, NiObjectNET, NiRefObject, NiAVObjectPalette, NiDefaultAVObjectPalette: EXE_RTTI
+// NiControllerManager, NiControllerSequence, NiTimeController, NiObject, NiObjectNET, NiAVObjectPalette, NiDefaultAVObjectPalette: EXE_RTTI
 // NiCloningProcess, NiStream, NiUpdateData, NiRTTI: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
-// NiTObjectArray, NiTPrimitiveSet, NiTObjectSet, NiTArray, NiTSet, NiTNewInterface, NiTMallocInterface, Deallocate, NiFree, _data, _capacity, _freeIdx, _size, _growthSize, NiBinaryStream, _absoluteCurrentPos, _readFn, _writeFn, iStr, oStr, SaveLinkID, time, empty: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
+// NiTObjectArray, NiTPrimitiveSet, NiTObjectSet, NiTArray, NiTSet, NiTNewInterface, NiTMallocInterface, Deallocate, NiFree, _data, _capacity, _freeIdx, _size, _growthSize, NiBinaryStream, _absoluteCurrentPos, _readFn, _writeFn, iStr, oStr, SaveLinkID, time, empty, kTransSource: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // BSFixedString, BSTScatterTable, Key, Value, pNext, pSentinel, pTable, uiSize, uiFree, uiLastFree, RemoveAll, RemoveAt, GetActive, SetSize, GetAt, GenerateCRC: SYMBOLS(fo4-pdb) STANDIN
 // sequenceArray, activeSequences, stringMap, listener, cumulative, tempBlendSeqs, objectPalette, flags, frequency, phase, loKeyTime, hiKeyTime, startTime, lastTime, weightedLastTime, scaledTime, target, next, kInactive, accumRootName: CRASHLOGGER_PDB(59818@2026.10.24)
 // CopyMembers, StopTransSourceSequence, AddSequence, CreateObject: SYMBOLS(tesv-2013-map)
+// The fo4-pdb and tesv-2013-map names above are permitted by the 2026-11-22 decision recorded in docs/authorizations.md.
 // ReadLinkID: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// kEmptyFixedString, refCount, unk00, unk08, unk0C, unk18, unk10, unk28, unk6C, unk88, unk90, unk2A0, vslot01, vslot02, vslot03, vslot04, vslot05, vslot06, vslot07, vslot08, vslot09, vslot0A, vslot0B, ReadMultipleLinkIDs, AddSequenceFromFile, CreateObjects, AddSequencesFromFile, BSFixedStringCI, BSAnimNoteListener, blendWeight, NiAnimTargetRoot, NiAnimTargetNode, AnimOverride, AnimQuat, position, rotation, scale, overridden, animTargetRoot, kAnimTargetRootRTTI, kAnimTargetNodeRTTI, NiDynamicCastHelper, FindTarget, ApplyOverride, Inherits, typeName, base: GUESS(low)
+// kEmptyFixedString, SequenceMap, SequenceStringMap, SequenceMapEntry, kSequenceMapSentinel, unk00, unk08, unk0C, unk18, unk10, unk28, unk6C, unk88, unk90, unk2A0, vslot01, vslot02, vslot03, vslot04, vslot05, vslot06, vslot07, vslot08, vslot09, vslot0A, vslot0B, ReadMultipleLinkIDs, AddSequenceFromFile, CreateObjects, AddSequencesFromFile, BSFixedStringCI, BSAnimNoteListener, blendWeight, NiAnimTargetRoot, NiAnimTargetNode, AnimOverride, AnimQuat, position, rotation, scale, overridden, animTargetRoot, kAnimTargetRootRTTI, kAnimTargetNodeRTTI, NiDynamicCastHelper, FindTarget, ApplyOverride, Inherits, typeName, base: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -113,12 +114,11 @@ public:
 static_assert(offsetof(NiStream, iStr) == 0x298, "NiStream::iStr offset");
 static_assert(offsetof(NiStream, oStr) == 0x2A0, "NiStream::oStr offset");
 
+// RULE-EXCEPTION: R1, partial view of BSFixedString: this unit declares only the members it uses and its published symbols name the type with the class keyword; TES_1a4170.h declares it as a struct.
 class BSFixedString
 {
 public:
     BSFixedString() = default;
-    // Not noexcept: with noexcept on the copy constructor and destructor, the unwind data of ten
-    // functions here (for example 0xf50b90, 0xf50fd0) no longer matches the pinned image.
     BSFixedString(const BSFixedString& a_rhs);
     ~BSFixedString();
     BSFixedString& operator=(const BSFixedString& a_rhs);
@@ -140,7 +140,7 @@ static_assert(sizeof(BSFixedString) == 0x8, "BSFixedString size");
 
 extern BSFixedString kEmptyFixedString;
 
-class NiRefObject
+class NiObject : public NiRefObject
 {
 public:
     static void* operator new(std::size_t a_size)
@@ -148,18 +148,6 @@ public:
         return MemoryManager::Instance().Allocate(a_size, 0, false);
     }
 
-    virtual ~NiRefObject();     // 00
-    virtual void DeleteThis();  // 01
-
-    static long ms_totalObjects;
-
-    long refCount{ 0 };  // 08
-};
-static_assert(sizeof(NiRefObject) == 0x10, "NiRefObject size");
-
-class NiObject : public NiRefObject
-{
-public:
     ~NiObject() override;                                                     // 00
     virtual const NiRTTI* GetRTTI() const;                                    // 02
     virtual NiNode* AsNode();                                                 // 03
@@ -199,6 +187,7 @@ public:
 };
 static_assert(sizeof(NiObject) == 0x10, "NiObject size");
 
+// RULE-EXCEPTION: R1, partial view of NiRTTI: this unit declares only the members it uses and its published symbols name the type with the class keyword; TES_1a4170.h declares it as a struct.
 class NiRTTI
 {
 public:
@@ -280,6 +269,7 @@ public:
 
 NiObject* NiDynamicCastHelper(NiObject* a_object, const NiRTTI* a_rtti);
 
+// RULE-EXCEPTION: R1, partial view of NiUpdateData: this unit declares only the members it uses and its published symbols name the type with the class keyword; TES_1a4170.h declares it as a struct.
 class NiUpdateData
 {
 public:
@@ -460,8 +450,7 @@ public:
 
     static void GenerateCRC(std::uint32_t& a_hash, std::uint64_t a_key);
 
-    // force-inlined scatter-table lookup for stringMap callers
-    __forceinline bool GetAt(const BSFixedStringCI& a_key, NiControllerSequence*& a_value) const
+    bool GetAt(const BSFixedStringCI& a_key, NiControllerSequence*& a_value) const
     {
         std::uint32_t hash;
         GenerateCRC(hash, reinterpret_cast<std::uint64_t>(a_key._data));
@@ -651,7 +640,6 @@ public:
         float a_weight);
     bool Functionf52200(const BSFixedString& a_sourceName, const BSFixedString& a_destName,
         float a_duration);
-    bool Functionf51ce0(const BSFixedString& a_name);
     bool Functionf516f0(const AnimOverride& a_override);
     NiControllerSequence* Functionf52bc0(
         NiControllerSequence* a_sequence, NiControllerSequence* a_timeSyncSeq);
