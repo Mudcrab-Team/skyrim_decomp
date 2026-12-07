@@ -3,17 +3,18 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Labels: v2
 // BipedAnim: CRASHLOGGER_PDB(59818@2026.10.24)
-// SmartPtr6501b0, ArrayAllocator6501b0, ArrayHeader6501b0, Unit6501b0, refCount, pad04, ptr, data, unk08, Deallocate, count: GUESS(low)
+// SmartPtr6501b0, ArrayAllocator6501b0, ArrayHeader6501b0, Unit6501b0, refCount, unk04, ptr, data, unk08, Deallocate, count: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 struct BipedAnim
 {
     volatile long refCount;        // 00
-    std::uint8_t  pad04[0x2774];   // 04
+    std::uint8_t  unk04[0x2774];   // 04
 
     ~BipedAnim();
 };
@@ -27,7 +28,7 @@ struct SmartPtr6501b0
     {
         BipedAnim* old = ptr;
         if (old) {
-            // Atomic intrusive reference-count decrement.
+            // Drop one reference.
             if (_InterlockedExchangeAdd(&old->refCount, -1) == 1) {
                 delete old;
             }
@@ -54,6 +55,6 @@ struct ArrayHeader6501b0
 
 struct Unit6501b0 : ArrayAllocator6501b0, ArrayHeader6501b0
 {
-    ~Unit6501b0();  // compared: 0x6501b0
+    ~Unit6501b0();
 };
 static_assert(offsetof(Unit6501b0, count) == 0x10, "Unit6501b0::count offset");

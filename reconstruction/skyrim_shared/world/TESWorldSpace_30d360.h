@@ -4,7 +4,7 @@
 // TESWorldSpace, TESObjectCELL, TESDataHandler, TESFile, TESForm, BaseFormComponent, BGSLargeRefData, BGSEncounterZone, BGSLocation, formID, formFlags, cellFlags, worldSpace, largeRefData, encounterZone, location: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // AddCompileIndex, GetFile, LookupByID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // IsFormIDCreated: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESWorldSpace::GetLocation: GUESS(low); 2013 map name, identification at this address is inferred
+// TESWorldSpace::GetLocation: SYMBOLS(tesv-2013-map); identification at this address is inferred
 // Function30d360, Function291880, Function616430, Function30ebe0, IsRecordFileLoaded, Unk3223E18, IsFlagBitSet, g_dataHandler, g_unk3223E18, gDefaultEncounterZone: GUESS(low) STANDIN
 #pragma once
 
@@ -28,6 +28,7 @@ public:
     virtual void Unk_03();
 };
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
 class TESForm : public BaseFormComponent {
 public:
     static void     AddCompileIndex(std::uint32_t& a_id, TESFile* a_file);
@@ -39,10 +40,11 @@ public:
     std::uint32_t formID;           // 14
     std::uint16_t inGameFormFlags;  // 18
     std::uint8_t  formType;         // 1A
-    std::uint8_t  pad1B[5];         // 1B
+    std::uint8_t  unk1B[5];         // 1B
 };
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
 class TESObjectCELL : public TESForm {
 public:
     std::uint8_t   unk020[0x20];  // 020
@@ -84,6 +86,7 @@ inline bool IsFlagBitSet(std::uint32_t a_word, std::uint32_t a_bitIndex)
     return ((a_word >> a_bitIndex) & 1) != 0;
 }
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
 class TESWorldSpace : public TESForm {
 public:
     void Function30d360(TESObjectCELL* a_cell);

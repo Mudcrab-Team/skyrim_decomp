@@ -1,14 +1,15 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; compared functions from the pinned image).
+// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Labels: v2
 // QueuedReference, QueuedReference::ctor, QueuedModel: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
-// QueuedModelPrimaryBase, QueuedModelSecondaryBase, SubObj193040, pad08, pad40, unk90, handle, unk2C8, unk2D0, unk2D8, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot10, Slot11, Slot12, Slot13, Slot14, Slot15, Slot16, Slot17, Slot18, Slot19, Slot20, Slot21, Slot22, data: GUESS(low)
+// QueuedModelPrimaryBase, QueuedModelSecondaryBase, SubObj193040, unk08, unk40, unk90, handle, unk2C8, unk2D0, unk2D8, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot10, Slot11, Slot12, Slot13, Slot14, Slot15, Slot16, Slot17, Slot18, Slot19, Slot20, Slot21, Slot22, data: GUESS(low)
 #pragma once
 
 #include <cstdint>
 #include <cstddef>
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 class QueuedModelPrimaryBase
 {
 public:
@@ -36,32 +37,34 @@ public:
     virtual void Slot21();              // A8
     virtual void Slot22();              // B0
 
-    std::uint8_t pad08[0x30];  // 08
+    std::uint8_t unk08[0x30];  // 08
 };
 static_assert(sizeof(QueuedModelPrimaryBase) == 0x38, "QueuedModelPrimaryBase size");
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 class QueuedModelSecondaryBase
 {
 public:
     virtual ~QueuedModelSecondaryBase();  // 00
 
-    std::uint8_t pad40[0x50];  // 40
+    std::uint8_t unk40[0x50];  // 40
 };
 static_assert(sizeof(QueuedModelSecondaryBase) == 0x58, "QueuedModelSecondaryBase size");
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 class QueuedModel : public QueuedModelPrimaryBase, public QueuedModelSecondaryBase
 {
 public:
-    explicit QueuedModel(std::uint32_t a_priority);  // callee at 0x192f70
-    ~QueuedModel() override;                         // callee at 0x192ee0
+    explicit QueuedModel(std::uint32_t a_priority);
+    ~QueuedModel() override;                       
 };
 static_assert(sizeof(QueuedModel) == 0x90, "QueuedModel size");
 
 class SubObj193040
 {
 public:
-    SubObj193040();   // callee at 0x19a060
-    ~SubObj193040();  // callee at 0x19aa10
+    SubObj193040(); 
+    ~SubObj193040();
 
     std::uint8_t data[0x118];  // 00
 };
@@ -70,7 +73,7 @@ static_assert(sizeof(SubObj193040) == 0x118, "SubObj193040 size");
 class QueuedReference : public QueuedModel
 {
 public:
-    QueuedReference(const std::uint32_t& a_handle, std::uint32_t a_priority);  // compared: 0x193040
+    QueuedReference(const std::uint32_t& a_handle, std::uint32_t a_priority);
     ~QueuedReference() override;
 
     SubObj193040  unk90[2];  // 090

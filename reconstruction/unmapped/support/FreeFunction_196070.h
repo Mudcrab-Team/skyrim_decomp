@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; compared functions from the pinned image).
+// Source exposure: mixed (community headers; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Labels: v2
@@ -23,4 +23,4 @@ static_assert(offsetof(Obj196070, size) == 0x28, "Obj196070::size offset");
 
 Handle196070* Function2f60c0(Obj196070* a_obj, Handle196070* a_out);
 void Function197d10(void* a_ctx, Obj196070* a_obj, Handle196070* a_handle, std::uint32_t a_flag);
-void Function196070(void* a_ctx, Obj196070* a_obj);  // compared: 0x196070
+void Function196070(void* a_ctx, Obj196070* a_obj);

@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; compared functions from the pinned image).
+// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Labels: v2
@@ -24,7 +24,7 @@ class SynchronizedPriorityQueue
 {
 public:
     SynchronizedPriorityQueue();
-    virtual ~SynchronizedPriorityQueue();  // 00, compared: 0x19bbb0
+    virtual ~SynchronizedPriorityQueue();
 
     Entry19bbb0** entries;  // 08
     std::uint32_t count;    // 10

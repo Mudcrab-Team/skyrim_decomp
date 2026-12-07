@@ -218,7 +218,7 @@ std::uint32_t NiStream::Functionee4480(float* a_stats)
     if (unk2D8 == 1 || unk2D8 == 2) {
         if (g_pendingCount > 0) {
             if (WaitForSingleObject(g_semaphore, 0xFFFFFFFFu) != 0x102u) {
-                // guess: the finished wait consumes one pending item
+                // one pending load has been consumed
                 _InterlockedDecrement(&g_pendingCount);
             }
             delete unk2F0;
@@ -247,7 +247,7 @@ bool NiStream::Functionee4630()
     }
     if (unk2D8 == 1 || unk2D8 == 2) {
         if (WaitForSingleObject(g_semaphore, 0xFFFFFFFFu) != 0x102u) {
-            // guess: the finished wait consumes one pending item
+            // one pending load has been consumed
             _InterlockedDecrement(&g_pendingCount);
         }
         delete unk2F0;

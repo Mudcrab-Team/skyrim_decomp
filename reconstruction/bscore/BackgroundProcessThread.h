@@ -14,6 +14,7 @@
 void operator delete(void* a_ptr, std::size_t a_size) noexcept;
 
 // Owned queue object with a virtual destructor.
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 class CompletedTaskQueue
 {
 public:

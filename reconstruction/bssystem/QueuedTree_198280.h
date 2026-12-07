@@ -13,6 +13,7 @@
 
 class NiRTTI;
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 class NiAVObject
 {
 public:

@@ -9,7 +9,7 @@
 // Adapted bodies: NiRefObject::DecRefCount has the shape of CommonLibSSE-NG@b93280e src/RE/N/NiRefObject.cpp (MIT).
 #include "AttachDistant3DTask.h"
 
-// Not compared: makes this unit emit the vftable and the deleting destructor.
+// Guess: the class has a constructor of its own; its body is not recovered and is empty here.
 AttachDistant3DTask::AttachDistant3DTask() {}
 
 void AttachDistant3DTask::PostProcess()

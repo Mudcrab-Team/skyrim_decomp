@@ -2,8 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing.
 // QueuedModel, QueuedModel::~QueuedModel: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESQueuedHandles: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
-// TESModelDB: OBSERVED; the RTTI type name of the vftables the compared destructors store
-// QueuedHandlesPrimaryBase, QueuedHandlesSecondaryBase, BSQueuedHandles, unk08, unk40: GUESS(low) STANDIN
+// TESModelDB: EXE_RTTI; the class name recorded by the image's RTTI for the owning namespace of the handle class
+// QueuedModel::QueuedModel, QueuedHandlesPrimaryBase, QueuedHandlesSecondaryBase, BSQueuedHandles, unk08, unk40, unk80, unk84, unk88, unk8C: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>
@@ -26,12 +26,17 @@ public:
     virtual ~QueuedHandlesSecondaryBase();  // 00
 };
 
+// Partial view: the members after the secondary base are only partly known.
 class BSQueuedHandles : public QueuedHandlesPrimaryBase, public QueuedHandlesSecondaryBase
 {
 public:
     ~BSQueuedHandles() override;
 
-    std::uint8_t unk40[0x50];  // 40
+    std::uint8_t  unk40[0x40];  // 40
+    std::uint32_t unk80;        // 80
+    std::uint32_t unk84;        // 84
+    std::uint32_t unk88;        // 88
+    std::uint32_t unk8C;        // 8C
 };
 static_assert(sizeof(BSQueuedHandles) == 0x90, "BSQueuedHandles size");
 
@@ -48,6 +53,7 @@ class QueuedModel : public TESModelDB::TESQueuedHandles
 {
 public:
     QueuedModel();
+    explicit QueuedModel(std::uint32_t a_priority);
     ~QueuedModel() override = default;
 };
 static_assert(sizeof(QueuedModel) == 0x90, "QueuedModel size");

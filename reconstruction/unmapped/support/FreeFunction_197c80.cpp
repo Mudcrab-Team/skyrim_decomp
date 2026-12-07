@@ -10,6 +10,8 @@
 #include <cstdio>
 #include <cstring>
 
+// RULE-EXCEPTION: R17, this looks like a logging function whose output call is not recovered, so the formatted
+// line is built and not used here (low confidence).
 void Function197c80(void*, const char* a_fmt, ...)
 {
     char buf[0x104];

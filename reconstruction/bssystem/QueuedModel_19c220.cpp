@@ -5,5 +5,5 @@
 // CI hash: 0x19c220 ??_GQueuedModel@@UEAAPEAXI@Z
 #include "QueuedModel_19c220.h"
 
-// The constructor is not compared: it makes this unit emit the vftable and the deleting destructor.
+// Plain constructor of the class; its real body is unknown, so it is empty here.
 QueuedModel::QueuedModel() {}

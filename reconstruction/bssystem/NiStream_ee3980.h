@@ -15,7 +15,7 @@
 // NiBinaryStream::Read, ::Write, NiSearchPath, NiMemStream, NiMemObject, BSScrapArray: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // NiSkinPartition::Partition::GetStripIndexCount: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
 // NiBinaryStream::ReadValue, ::WriteValue, ::WriteCString, NiStream::saveLittleEndian, ::sourceIsLittleEndian, ::searchPath, ::LoadFixedStrings, ::GetStringID, NiStreamBackgroundTask, NiStreamCreateObjectFn, NiStreamPostProcessFn, NormalizePath, BSCriticalSectionStorage, g_pendingCount, g_semaphore, g_objectLoaders, g_postProcessFunctions, g_sdmInitialized, gLinkIdList_tls_0x9b8, gLinkIds_tls_0x9c0, gLoadStreamError, NiRTTI_NiSkinPartition: GUESS(low)
-// NiTPointerAllocator: OBSERVED STANDIN; part of the RTTI type names of the map vftables
+// NiTPointerAllocator: EXE_RTTI STANDIN; part of the RTTI type names recorded by the image's RTTI
 // Method names written as Function<rva> are address placeholders: GUESS(low)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsshader/boltshader.cpp (similar generic body: NiRefObject::IncRefCount; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/distantlodshader_decls.h (similar generic body: NiRefObject::IncRefCount; CC0-1.0)
@@ -75,7 +75,7 @@ class bhkRigidBody;
 // CRT import, declared here instead of including the CRT header.
 extern "C" __declspec(dllimport) int __cdecl atoi(const char* a_string);
 
-// Gamebryo memory allocation helpers (0xeac790, 0xeaca30 in pinned image).
+// Gamebryo memory allocation helpers.
 void* NiMalloc(std::size_t a_sizeInBytes);
 void NiFree(void* a_mem);
 
@@ -107,12 +107,14 @@ public:
     void* Forward();
 };
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 class NiObjectGroup
 {
 public:
     std::uint32_t _size;  // 00
 };
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 class NiRTTI
 {
 public:
@@ -123,6 +125,7 @@ static_assert(sizeof(NiRTTI) == 0x10, "NiRTTI size");
 
 extern NiRTTI NiRTTI_NiSkinPartition;
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 class AutoScrapBuffer
 {
 public:
@@ -139,6 +142,7 @@ static_assert(sizeof(AutoScrapBuffer) == 8, "AutoScrapBuffer size");
 class NiAVObject;
 class NiNode;
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 class NiMemObject
 {
 public:
@@ -148,6 +152,7 @@ public:
     }
 };
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 class NiRefObject
 {
 public:
@@ -171,10 +176,11 @@ public:
 
     // volatile: reference count shared between threads; changed with the interlocked intrinsics
     volatile std::uint32_t _refCount;  // 08
-    std::uint32_t _pad0C;              // 0C
+    std::uint32_t _unk0C;              // 0C
 };
 static_assert(sizeof(NiRefObject) == 0x10, "NiRefObject size");
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 class NiObject : public NiRefObject
 {
 public:
@@ -217,6 +223,7 @@ public:
 };
 static_assert(sizeof(NiObject) == 0x10, "NiObject size");
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 template <class T>
 class NiPointer
 {
@@ -289,6 +296,7 @@ public:
     T* _ptr;
 };
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 class BSFixedString
 {
 public:
@@ -341,6 +349,7 @@ public:
     }
 };
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 template <class T, class Allocator>
 class NiTLargeArray
 {
@@ -474,6 +483,7 @@ public:
     void Deallocate(void* a_ptr);
 };
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 template <class Allocator, class Key, class T>
 class NiTMapBase
 {
@@ -592,10 +602,10 @@ public:
     }
 
     std::uint32_t _capacity;             // 08
-    std::uint32_t _pad0C;                // 0C
+    std::uint32_t _unk0C;                // 0C
     value_type** _data;                  // 10
     std::uint32_t _size;                 // 18
-    std::uint32_t _pad1C;                // 1C
+    std::uint32_t _unk1C;                // 1C
 };
 
 template <class Key, class T>
@@ -662,7 +672,7 @@ public:
     }
 
     bool _copy;            // 20
-    std::uint8_t _pad21[7];  // 21
+    std::uint8_t _unk21[7];  // 21
 };
 static_assert(sizeof(NiTStringTemplateMap<NiTPointerMap<const char*, void*>, void*>) == 0x28, "NiTStringTemplateMap size");
 
@@ -682,6 +692,7 @@ public:
 };
 static_assert(sizeof(NiTStringPointerMap<void*>) == 0x28, "NiTStringPointerMap size");
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 template <class T, class Allocator>
 class NiTArray : public NiMemObject
 {
@@ -726,6 +737,7 @@ public:
 };
 static_assert(sizeof(NiTArray<void*, NiTMallocInterface<void*>>) == 0x18, "NiTArray size");
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 template <class T>
 class NiTPrimitiveArray : public NiTArray<T, NiTMallocInterface<T>>
 {
@@ -737,10 +749,11 @@ public:
 };
 static_assert(sizeof(NiTPrimitiveArray<void*>) == 0x18, "NiTPrimitiveArray size");
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 class NiAVObject : public NiObject
 {
 public:
-    std::uint8_t _pad10[0xE4];  // 10
+    std::uint8_t _unk10[0xE4];  // 10
     union
     {
         struct
@@ -751,11 +764,12 @@ public:
         };
         std::uint32_t _flags;
     };                          // F4
-    std::uint8_t _padF8[0x18];  // F8
+    std::uint8_t _unkF8[0x18];  // F8
 };
 static_assert(offsetof(NiAVObject, _flags) == 0xF4, "NiAVObject::_flags offset");
 static_assert(sizeof(NiAVObject) == 0x110, "NiAVObject size");
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 class NiSkinPartition : public NiObject
 {
 public:
@@ -763,16 +777,17 @@ public:
     {
     public:
         void* _vtable;           // 00
-        std::uint8_t _pad08[0x48];  // 08
+        std::uint8_t _unk08[0x48];  // 08
         std::uint32_t GetStripIndexCount();
     };
     static_assert(sizeof(Partition) == 0x50, "Partition size");
 
     std::uint32_t _partitionsCount;  // 10
-    std::uint32_t _pad14;            // 14
+    std::uint32_t _unk14;            // 14
     Partition* _partitions;          // 18
 };
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 class NiNode : public NiAVObject
 {
 public:
@@ -807,11 +822,12 @@ public:
         };
         std::int32_t _raw;                 // 00
     };
-    std::uint32_t _pad04;          // 04
+    std::uint32_t _unk04;          // 04
     Data _data;                    // 08
 };
 static_assert(sizeof(BSTSmallArrayHeapAllocator<32>) == 0x28, "BSTSmallArrayHeapAllocator<32> size");
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 class BSTArrayBase
 {
 public:
@@ -835,6 +851,7 @@ public:
 };
 static_assert(sizeof(BSTArrayBase) == 0x4, "BSTArrayBase size");
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 template <class Allocator>
 struct BSTArrayAllocatorFunctor : BSTArrayBase::IAllocatorFunctor
 {
@@ -848,6 +865,7 @@ struct BSTArrayAllocatorFunctor : BSTArrayBase::IAllocatorFunctor
     Allocator* _allocator;
 };
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 class BSScrapArrayAllocator
 {
 public:
@@ -862,10 +880,11 @@ public:
     void* _buffer;           // 00
     void* _data;             // 08
     std::uint32_t _capacity; // 10
-    std::uint32_t _pad14;    // 14
+    std::uint32_t _unk14;    // 14
 };
 static_assert(sizeof(BSScrapArrayAllocator) == 0x18, "BSScrapArrayAllocator size");
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 template <class T>
 class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase
 {
@@ -912,6 +931,7 @@ extern NiTPrimitiveArray<NiStreamPostProcessFn>* g_postProcessFunctions;
 extern bool g_sdmInitialized;
 extern const char gLoadStreamError[];
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 template <class T, std::uint32_t N>
 class BSTSmallArray : public BSTSmallArrayHeapAllocator<sizeof(T) * N>, public BSTArrayBase
 {
@@ -936,10 +956,11 @@ public:
         return static_cast<const T*>(this->data())[a_index];
     }
 
-    std::uint32_t _pad2C;  // 2C
+    std::uint32_t _unk2C;  // 2C
 };
 static_assert(sizeof(BSTSmallArray<NiObjectGroup*, 4>) == 0x30, "BSTSmallArray<NiObjectGroup*, 4> size");
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 struct BSStreamHeader
 {
     BSStreamHeader() noexcept : version(100)
@@ -953,10 +974,11 @@ struct BSStreamHeader
     char author[64];          // 04
     char processScript[64];   // 44
     char exportScript[64];    // 84
-    std::uint32_t padC4;      // C4
+    std::uint32_t unkC4;      // C4
 };
 static_assert(sizeof(BSStreamHeader) == 0xC8, "BSStreamHeader size");
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 class NiBinaryStream
 {
 public:
@@ -1005,12 +1027,13 @@ public:
     }
 
     std::uint32_t _absoluteCurrentPos;  // 08
-    std::uint32_t _pad0C;               // 0C
+    std::uint32_t _unk0C;               // 0C
     ReadFn* _readFn;                    // 10
     WriteFn* _writeFn;                  // 18
 };
 static_assert(sizeof(NiBinaryStream) == 0x20, "NiBinaryStream size");
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 class NiFile : public NiBinaryStream
 {
 public:
@@ -1024,6 +1047,7 @@ public:
     static NiFile* GetFile(const char* a_name, OpenMode a_mode, std::uint32_t a_bufferSize);
 };
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 class NiMemStream : public NiBinaryStream
 {
 public:
@@ -1033,9 +1057,9 @@ public:
 
     void* Str();
 
-    std::uint8_t _pad20[0x0C];   // 20
+    std::uint8_t _unk20[0x0C];   // 20
     std::uint32_t _logicalSize;  // 2C
-    std::uint64_t _pad30;        // 30
+    std::uint64_t _unk30;        // 30
 };
 static_assert(sizeof(NiMemStream) == 0x38, "NiMemStream size");
 
@@ -1072,7 +1096,7 @@ public:
     virtual bool SaveObjectSizeTable(std::uint32_t a_size);                 // 16
     virtual bool LoadObjectSizeTable();                                     // 17
 
-    // noinline: the pinned LoadStream calls this function and does not expand it.
+    // noinline: the 2013 map lists NiStream::RemoveAllObjects as a function of its own.
     __declspec(noinline) void RemoveAllObjects();
     std::uint32_t Functionee4480(float* a_stats);
     bool Functionee4630();
@@ -1088,7 +1112,7 @@ public:
     static void UnregisterPostProcessFunction(NiStreamPostProcessFn a_func);
     static void _SDMInit();
     static NiObject* CreateObjectByRTTI(const char* a_className);
-    // noinline: the pinned LoadStream calls this function and does not expand it.
+    // noinline: the 2013 map lists NiStream::FreeLoadData as a function of its own.
     __declspec(noinline) void FreeLoadData();
     void LoadRTTIString(char* a_out);
     bool LoadRTTI();
@@ -1149,11 +1173,11 @@ public:
     std::uint16_t unk2D6;                                 // 2D6
     std::uint32_t unk2D8;                                 // 2D8
     bool unk2DC;                                          // 2DC
-    std::uint8_t pad2DD[3];                               // 2DD
+    std::uint8_t unk2DD[3];                               // 2DD
     std::uint32_t load;                                   // 2E0
     std::uint32_t link;                                   // 2E4
     std::uint32_t postLink;                               // 2E8
-    std::uint32_t pad2EC;                                 // 2EC
+    std::uint32_t unk2EC;                                 // 2EC
     NiStreamBackgroundTask* unk2F0;                       // 2F0
     NiObject* unk2F8;                                     // 2F8
     std::uint32_t unk300;                                 // 300
@@ -1163,7 +1187,7 @@ public:
     std::uint32_t lastError;                              // 410
     char lastErrorMessage[260];                           // 414
     char filePath[260];                                   // 518
-    std::uint32_t pad61C;                                 // 61C
+    std::uint32_t unk61C;                                 // 61C
 };
 static_assert(sizeof(NiStream) == 0x620, "NiStream size");
 static_assert(offsetof(NiStream, groups) == 0xD0, "groups offset");

@@ -10,11 +10,11 @@
 #include "NiStream__BackgroundLoadProcedure_ee4720.h"
 
 namespace {
-// Counts one finished load, wakes the consumer and returns the pending count. NiStream 0xee43b0
-// runs the same sequence and returns the count; here the caller ignores it.
+// Counts one finished load, wakes the thread that waits for loads and returns the pending count.
+// The helper and its return value are inferred.
 inline long SignalPendingLoad()
 {
-    // counter is shared with the consuming thread
+    // count the finished load before the waiting thread wakes
     _InterlockedIncrement(&g_pendingCount);
     ReleaseSemaphore(g_semaphore, 1, nullptr);
     return g_pendingCount;

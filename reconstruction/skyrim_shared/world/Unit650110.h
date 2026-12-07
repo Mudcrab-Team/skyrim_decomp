@@ -25,7 +25,7 @@ struct IntrusivePtr650110
     {
         Target650110* old = ptr;
         if (old) {
-            // Atomic intrusive reference-count decrement.
+            // Drop one reference.
             if (_InterlockedExchangeAdd(&old->refCount, -1) == 1) {
                 delete old;
             }
@@ -52,6 +52,6 @@ struct ArrayHeader650110
 
 struct Unit650110 : ArrayAllocator650110, ArrayHeader650110
 {
-    ~Unit650110();  // compared: 0x650110
+    ~Unit650110();
 };
 static_assert(offsetof(Unit650110, count) == 0x10, "Unit650110::count offset");

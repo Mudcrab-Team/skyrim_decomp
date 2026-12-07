@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; FO4 PDB hints; compared functions from the pinned image).
+// Source exposure: mixed (community headers; FO4 PDB hints; the pinned image listing).
 // Code origin: original declarations from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // INISettingCollection, SettingCollection, SettingCollectionList, Setting, InsertSetting, RemoveSetting, WriteSetting, ReadSetting, OpenHandle, CloseHandle, WriteAllSettings, ReadAllSettings, Unk_07, GetSingleton: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -61,6 +61,7 @@ public:
     }
 };
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 class INISettingCollection : public SettingCollectionList2158e0
 {
 public:
@@ -99,5 +100,5 @@ extern BudgetCapEntry2158e0 g_budgetCaps2158e0[16];
 
 struct BGSSceneInfo
 {
-    static void ReloadBudgetCaps();  // compared: 0x2158e0
+    static void ReloadBudgetCaps();
 };

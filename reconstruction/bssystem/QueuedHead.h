@@ -3,9 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Labels: v2
 // QueuedHead, QueuedHead::QueuedHead, QueuedHead::dtor_deleting: CRASHLOGGER_PDB(59818@2026.10.24)
-// QueuedFile: SYMBOLS(fo4-pdb) STANDIN
 // BSHandleRefObject, NiRefObject::DeleteThis: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
-// HeadEntry19c060, HeadTable19c060, HeadSubSys19c060, HeadRefObject19c060, RefPtr19c060, ModelDBPtr19c060, gHeadSys19c060, RemoveEntry, Remove, DecRefCount, unk00, unk08, unk30, unk3C, unk40, unk48, table1F8, pad00, refCount, ref, ptr: GUESS(low) STANDIN
+// HeadEntry19c060, HeadTable19c060, HeadSubSys19c060, HeadRefObject19c060, RefPtr19c060, ModelDBPtr19c060, gHeadSys19c060, RemoveEntry, Remove, DecRefCount, unk00, unk08, unk30, unk3C, unk40, unk48, table1F8, refCount, ref, ptr: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>
@@ -18,7 +17,7 @@ void operator delete(void* a_ptr, std::size_t a_size) noexcept;
 
 struct HeadEntry19c060
 {
-    std::uint8_t  pad00[0x0C];  // 00
+    std::uint8_t  unk00[0x0C];  // 00
     volatile long refCount;     // 0C
 };
 
@@ -52,8 +51,7 @@ public:
     {
     }
 
-    // Forced inline: the pinned deleting destructor expands this release loop.
-    __forceinline ~ModelDBPtr19c060()
+    ~ModelDBPtr19c060()
     {
         HeadEntry19c060* entry = ptr;
         if (entry) {
@@ -63,14 +61,14 @@ public:
             do {
                 long expected = old;
                 if (old == 0x30000001) {
-                    // atomic claim of the last reference before the entry is removed
+                    // the last reference is claimed before the entry is removed
                     old = _InterlockedCompareExchange(&entry->refCount, 0x40000000, old);
                     if (old == 0x30000001) {
                         sys->table1F8.Remove(entry);
                         break;
                     }
                 } else {
-                    // atomic release of one reference
+                    // release one reference
                     old = _InterlockedCompareExchange(&entry->refCount, old - 1, old);
                     done = (old == expected);
                 }
@@ -89,7 +87,7 @@ public:
 
     void DecRefCount()
     {
-        // atomic release: destroy on zero
+        // release one reference; destroy on zero
         if (_InterlockedDecrement(&refCount) == 0) {
             DeleteThis();
         }
@@ -116,16 +114,6 @@ public:
 
     T* ptr;  // 00
 };
-
-class QueuedFile
-{
-public:
-    QueuedFile(std::uint32_t a_priority, QueuedFile* a_parent);
-    virtual ~QueuedFile();  // 00
-
-    std::uint8_t unk08[0x30];  // 08
-};
-static_assert(sizeof(QueuedFile) == 0x38, "QueuedFile size");
 
 class QueuedHead : public QueuedFile
 {

@@ -2,8 +2,9 @@
 // Code origin: original partial layout shared by the queued reference units.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // QueuedReference: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
+// QueuedFile: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) SYMBOLS(fo4-pdb) STANDIN
 // BSPointerHandle, TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
-// QueuedReferencePrimaryBase, QueuedReferenceSecondaryBase, unk08, unk40, handle: GUESS(low) STANDIN
+// QueuedReferenceSecondaryBase, SubObj, data, unk08, unk40, unk58, handle: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>
@@ -23,14 +24,26 @@ public:
     std::uint32_t handle;  // 00
 };
 
-class QueuedReferencePrimaryBase
+// RULE-EXCEPTION: R1, partial view of the class: QueuedFile.h declares the whole class; the queued units of this
+// header need only its size, a constructor and the virtual destructor. Bases and layout beyond them are guesses.
+class QueuedFile
 {
 public:
-    virtual ~QueuedReferencePrimaryBase();  // 00
+    QueuedFile(std::uint32_t a_priority, QueuedFile* a_parent);
+    virtual ~QueuedFile();  // 00
 
-    std::uint64_t unk08[6];  // 08
+    std::uint8_t unk08[0x30];  // 08
 };
-static_assert(sizeof(QueuedReferencePrimaryBase) == 0x38, "QueuedReferencePrimaryBase size");
+static_assert(sizeof(QueuedFile) == 0x38, "QueuedFile size");
+
+class SubObj
+{
+public:
+    ~SubObj();
+
+    std::uint8_t data[0x288];  // 00
+};
+static_assert(sizeof(SubObj) == 0x288, "SubObj size");
 
 class QueuedReferenceSecondaryBase
 {
@@ -38,12 +51,14 @@ public:
     virtual ~QueuedReferenceSecondaryBase();  // 00
 };
 
-class QueuedReference : public QueuedReferencePrimaryBase, public QueuedReferenceSecondaryBase
+// Partial view: the members after the secondary base are only partly known.
+class QueuedReference : public QueuedFile, public QueuedReferenceSecondaryBase
 {
 public:
     QueuedReference(BSPointerHandle<TESObjectREFR> a_ref, std::uint32_t a_priority);
-    ~QueuedReference() override;
+    ~QueuedReference() override = default;
 
-    std::uint8_t unk40[0x2A0];  // 40
+    std::uint8_t unk40[0x18];  // 40
+    SubObj       unk58;        // 58
 };
 static_assert(sizeof(QueuedReference) == 0x2E0, "QueuedReference size");

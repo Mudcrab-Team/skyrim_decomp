@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; compared functions from the pinned image).
+// Source exposure: mixed (community headers; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Labels: v2
@@ -99,4 +99,4 @@ static_assert(offsetof(Ref195780, objectReference) == 0x40, "Ref195780::objectRe
 
 void* Function19ce40(void* a_ctx, Ref195780* a_ref);
 std::uint32_t Function1aa120(void* a_ctx);
-Ret195780* Function195780(Ret195780* a_out, void* a_ctx, Ref195780* a_ref);  // compared: 0x195780
+Ret195780* Function195780(Ret195780* a_out, void* a_ctx, Ref195780* a_ref);

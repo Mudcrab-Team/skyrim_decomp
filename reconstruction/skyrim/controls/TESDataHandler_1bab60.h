@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESDataHandler, TESObjectCELL, TESWorldSpace, cellFlags, SetFormEditorID, InitItemImpl: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESDataHandler::CreateCellAt: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESDataHandler::NewCell, TESWorldSpace::CellAtCoordinates: GUESS(low); 2013 map names, identification at these addresses is inferred
+// TESDataHandler::NewCell, TESWorldSpace::CellAtCoordinates: SYMBOLS(tesv-2013-map); identification at these addresses is inferred
 // SetCellCoordinates, Function2bf550, Function2bbc80, Function30ea60, g_tls5D8, unk008, unk042: GUESS(low)
 #pragma once
 
@@ -12,6 +12,7 @@
 #include <cstdint>
 
 // 51 virtual slots precede SetFormEditorID.
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
 class TESObjectCELL {
 public:
     static void* operator new(std::size_t a_size)
@@ -42,6 +43,7 @@ public:
 static_assert(offsetof(TESObjectCELL, cellFlags) == 0x40, "cell flags offset");
 static_assert(sizeof(TESObjectCELL) == 0x148, "cell size");
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
 class TESWorldSpace {
 public:
     TESObjectCELL* CellAtCoordinates(std::int32_t a_x, std::int32_t a_y);
@@ -50,7 +52,7 @@ public:
 
 class TESDataHandler {
 public:
-    // noinline: NewCell has its own body at RVA 0x1bab60 and CreateCellAt calls it.
+    // noinline: the 2013 map lists TESDataHandler::NewCell as a function of its own, as labelled above.
     __declspec(noinline) TESObjectCELL* NewCell(const char* a_editorID, std::int32_t a_x, std::int32_t a_y, TESWorldSpace* a_world);
     TESObjectCELL* CreateCellAt(std::int32_t a_x, std::int32_t a_y, TESWorldSpace* a_world, bool a_create);
 };

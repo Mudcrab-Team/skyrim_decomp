@@ -4,7 +4,7 @@
 // TESObjectCELL, TESWorldSpace, TESDataHandler, TES, TESObjectLAND, IOManager, formID, cellFlags, autoWaterLoaded: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectCELL::GetCell3D: CRASHLOGGER_PDB(59818@2026.10.24)
 // ExteriorCellLoader: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
-// TESDataHandler::NewCell, ExteriorCellLoader::Release, ExteriorCellLoader::ClearData, ExteriorCellLoader::QueuedCellCount, ExteriorCellLoader::LoadCellData, ExteriorCellLoader::AttachLoadedCell, EXTERIOR_CELL_DATA: GUESS(low); 2013 map names, identification at these addresses is inferred
+// TESDataHandler::NewCell, ExteriorCellLoader::Release, ExteriorCellLoader::ClearData, ExteriorCellLoader::QueuedCellCount, ExteriorCellLoader::LoadCellData, ExteriorCellLoader::AttachLoadedCell, EXTERIOR_CELL_DATA: SYMBOLS(tesv-2013-map); identification at these addresses is inferred
 // ExteriorCellLoader::FinishLoadingAllQueuedCells: CRASHLOGGER_PDB(59818@2026.10.24)
 // ExteriorCellScatterTable, ExteriorCellQueuedMap, queuedCells, Remove, Flush, table, uiSize, uiFree, uiLastFree, pSentinel, pTable, unk00, unk18, unk12C, unknown00, unknown10, unknown42, rawFlags, BGSAutoWater, IsFlagBitSet, SetHasWater, g_tes, g_ioManager, g_dataHandler, g_exteriorCellLoader, g_autoWaterEnabled, g_autoWaterManager, g_cancellingCellLoads_tls_0x5e8: GUESS(low) STANDIN
 // Function2a25e0, Function2a2680, Function1ab460, Function30d0e0, Function2c52d0, Function2bd4b0, Function2bcbf0, Function2bee00, Function2ad4b0, Function2ac260, Function2b0850, Function5210d0: GUESS(low)
@@ -33,6 +33,7 @@ public:
     void Function2b0850(float* a_minHeight);
 };
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
 class TESObjectCELL
 {
 public:
