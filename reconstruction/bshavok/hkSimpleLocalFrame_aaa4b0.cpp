@@ -1,5 +1,5 @@
-// Source exposure: mixed (community headers; the pinned image listing).
-// Code origin: original, from the pinned image listing; member names only from community declarations.
+// Source exposure: mixed (CrashLogger-derived names and layout; community headers; the pinned image listing).
+// Code origin: original, from the pinned image listing; names from the CrashLogger PDB and community declarations, as labelled.
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2.json
 // 0xaaa4b0 hkSimpleLocalFrame::Functionaaa4b0
 // CI hash: 0xaaa4b0 ?Functionaaa4b0@hkSimpleLocalFrame@@SAPEAXXZ

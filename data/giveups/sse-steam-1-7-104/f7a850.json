@@ -30,7 +30,7 @@
         "zero from a value-initialised struct field, a static const array element, or an inline function",
         "plain and 16-bit enums, in-class constant, switch, ternary, mask and bool-flag forms"
       ],
-      "still_differs": "The target clears a second register for the zero and compares its low 16 bits with the argument; every source form reuses the cleared result register or folds into a self-test (best candidate 9 bytes, target 11)",
+      "still_differs": "Every source form tried builds 7 or 9 bytes against the target's 11: the compiler folds the zero operand of the 16-bit comparison in each spelling, and no form kept it as a separate value",
       "suspected_cause": "The zero keeps its own register only if constant propagation runs after register allocation, which suggests a whole-program or cross-unit inlined build that a single-file compile with the pinned recipe cannot reproduce",
       "model": "claude-opus-5-5",
       "harness": "sr.cmd",

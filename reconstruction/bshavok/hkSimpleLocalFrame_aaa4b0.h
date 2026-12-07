@@ -1,6 +1,6 @@
-// Source exposure: mixed (community headers; the pinned image listing).
+// Source exposure: mixed (CrashLogger-derived names and layout; community headers; the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: original, from the pinned image listing; member names only from community declarations.
+// Code origin: original, from the pinned image listing; names from the CrashLogger PDB and community declarations, as labelled.
 // hkSimpleLocalFrame, hkLocalFrame, hkLocalFrameGroup, hkTransform, transform: CRASHLOGGER_PDB(59818@2026.10.24)
 // rotation, translation: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkLocalFrameGroup: EXE_RTTI; the table Functionaaa4b0 stores in its local is hkLocalFrameGroup's in the image RTTI
@@ -35,8 +35,8 @@ struct hkTransform
 };
 static_assert(sizeof(hkTransform) == 0x40, "hkTransform size");
 
-// 0x00-0x0F is the polymorphic base hkLocalFrame (its vtable pointer, memory-size flags and
-// reference count); it is not modelled here because neither function in this unit touches it.
+// 0x00-0x0F belongs to the polymorphic base hkLocalFrame. Neither function in this unit touches
+// it, so unk00 and unk08 stand in for that range instead of a real base class.
 class hkSimpleLocalFrame
 {
 public:
