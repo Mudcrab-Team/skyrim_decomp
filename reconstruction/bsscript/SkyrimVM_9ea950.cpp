@@ -1,0 +1,20 @@
+// Source exposure: mixed (pinned image listing and community declarations).
+// Code origin: original reconstruction; declaration views and names as labelled.
+// 0x9ea950 WaitQueue::WriteSave
+// Adapted bodies: none
+#include "SkyrimVM_9ea950.h"
+
+VisitResult WaitQueue::WriteSave(WaitSave& a_save) const
+{
+    VisitResult result = VisitResult::Continue;
+    if (size != 0) {
+        const ConstIterator end = End();
+        for (ConstIterator it = Begin(); it != end; ++it) {
+            result = a_save(*it);
+            if (result == VisitResult::Stop) {
+                break;
+            }
+        }
+    }
+    return result;
+}
