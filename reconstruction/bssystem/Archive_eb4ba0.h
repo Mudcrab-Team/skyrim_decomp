@@ -1,37 +1,35 @@
 // Source exposure: mixed (community headers, symbol tables, sibling source, and the pinned image listing).
-// Code origin: adapted. The NiRefObject destructor and DeleteThis bodies and the NiBinaryStream::binary_read body are adapted from CommonLibSSE-NG; the layouts and member names with a community label below follow it; every other body in this header is original, and the other names carry the label lines below.
+// Code origin: adapted. The NiRefObject destructor and DeleteThis bodies are adapted from CommonLibSSE-NG; the layouts and member names with a community label below follow it; every other body in this header was written from the functions' observed behaviour, and the other names carry the label lines below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: NiRefObject::{~NiRefObject, DeleteThis} (src/RE/N/NiRefObject.cpp), NiBinaryStream::binary_read (src/RE/N/NiBinaryStream.cpp)
-// Original bodies: BSCriticalSectionStorage::~BSCriticalSectionStorage, BSHash::{Value, Compare}, Archive::{operator new, IsFileEntryValid}, ArchiveFile::operator new, IAllocatorFunctor::~IAllocatorFunctor, AllocatorFunctor members, BSTArray::{BSTArray, ~BSTArray, empty, count, begin, end, Add}
-// Archive, Archive::~Archive, BSArchive, BSArchiveHeader, BSFile, NiFile, NiBinaryStream, NiRefObject, NiPointer, BSTArray, BSTArrayBase, BSTArrayHeapAllocator, IAllocatorFunctor, directories, archiveType, isGood: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Adapted bodies: NiRefObject::{~NiRefObject, DeleteThis} (src/RE/N/NiRefObject.cpp)
+// Written from observed behaviour: BSHash::{Value, Compare}, Archive::IsFileEntryValid, ArchiveFile::operator new, BSTArray::{empty, begin, end}
+// Archive, Archive::~Archive, BSArchive, BSArchiveHeader, BSFile, NiFile, NiBinaryStream, NiRefObject, NiPointer, BSTArray, BSTArrayBase, BSTArrayHeapAllocator, directories, archiveType, isGood: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // tag, version, headerSize, flags, directoryNamesLength, fileNamesLength, BSArchiveHeader::files: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiBinaryStream::good, NiBinaryStream::seek, NiBinaryStream::tell, NiBinaryStream::get_info, NiBinaryStream::set_endian_swap, binary_read, ReadFn, WriteFn, _absoluteCurrentPos, _readFn, _writeFn: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiBinaryStream::good, NiBinaryStream::seek, NiBinaryStream::tell, NiBinaryStream::get_info, NiBinaryStream::set_endian_swap, ReadFn, WriteFn, _absoluteCurrentPos, _readFn, _writeFn: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiFile::good, NiFile::seek, NiFile::get_info, NiFile::set_endian_swap, NiFile::size, bufferAllocSize, bufferReadSize, pos, buffer, file, mode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSFile::seek, BSFile::set_endian_swap, BSFile::size, Unk_08, Unk_09, Unk_0A, Unk_0B, Unk_0C, Unk_0D, Unk_0E, Unk_0F, Unk_10, Unk_11, Unk_12: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // useAuxBuffer, auxBuffer, auxTrueFilePos, auxBufferMinIndex, auxBufferMaxIndex, fileName, result, ioSize, trueFilePos, fileSize, virtualAlloc, unk179, unk17A: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// IAllocatorFunctor::Allocate, IAllocatorFunctor::Reallocate, IAllocatorFunctor::Deallocate, data, capacity, empty, begin, end, BSTArrayBase::size, unk1C0, unk1C8, unk210, unk218, unk220, unk228: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// data, capacity, empty, begin, end, BSTArrayBase::size, unk1C0, unk1C8, unk210, unk218, unk220, unk228: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ArchiveFile, CompressedArchiveFile: EXE_RTTI
-// BSHash, BSDirectoryEntry, BSFileEntry, ArchiveManager, ArchiveManager::OpenArchive, Archive::Archive, FileFinder: SYMBOLS(tesv-2013-map)
+// BSHash, BSDirectoryEntry, BSFileEntry, ArchiveManager, FileFinder: SYMBOLS(tesv-2013-map)
 // Archive::OpenFile, LookupExtensionType, SetBufferSize: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // TestBit: GUESS(low); the name is chosen here, and the body is adapted from the sibling helper of the same shape (momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422, see Adapted bodies in the .cpp)
 // Archive::FindFile(BSHash&, BSHash&, std::uint64_t&, std::uint64_t&, const char*), ArchiveFile::~ArchiveFile: CRASHLOGGER_PDB(59818@2026.10.24)
 // first, last, secondToLast, length, crc, nameHash, dirHash, Value, Compare, WildCardCompare: GUESS(low)
-// BSDirectoryEntry::count, BSDirectoryEntry::files, BSFileEntry::size, BSFileEntry::offset, BSTArrayHeapAllocator::Deallocate, BSTArrayBase::AppendIndex, BSTArray::count, BSTArray::Add, ext, type, allocator: GUESS(low)
+// BSDirectoryEntry::count, BSDirectoryEntry::files, BSFileEntry::size, BSFileEntry::offset, ext, type: GUESS(low)
 // FileFinder::Functioneb3a20, unk180: GUESS(low)
 // debugInfo, lockCount, recursionCount, owningThread, lockSemaphore, spinCount: GUESS(low)
-// AllocatorFunctor, ArchiveExtension, NormalizeArchivePath, GetArchiveTypeFromPath, HashArchivePath, WildCardMatch, CheckRetain: GUESS(low)
+// ArchiveExtension, NormalizeArchivePath, GetArchiveTypeFromPath, HashArchivePath, WildCardMatch, CheckRetain: GUESS(low)
 // IsFileEntryValid, BSCriticalSectionStorage, lastDirIndex, lastFileIndex, lock, statusFlags, directoryCount: GUESS(low)
-// ArchiveManager::GetArchive, ArchiveManager::RemoveArchive, ArchiveManager::FreeArchives, ArchiveManager::GetArchiveFile, ArchiveManager::FindArchiveWithFile, ArchiveManager::HasArchiveFile, ArchiveManager::GetArchiveFromFile: GUESS(low)
+// ArchiveManager::GetArchive, ArchiveManager::RemoveArchive, ArchiveManager::GetArchiveFile, ArchiveManager::FindArchiveWithFile, ArchiveManager::HasArchiveFile, ArchiveManager::GetArchiveFromFile: GUESS(low)
 // ArchiveManager::UnkEB73B0, Archive::FindDirectory, Archive::UnkEB7F30, Archive::UnkEB8A00, Archive::UnkEB8AA0, Archive::UnkEB8B10, Archive::UnkEB8BD0, Archive::UnkEB91E0, Archive::UnkEB92D0, Archive::UnkEB93B0, Archive::GetFileName, BSArchive::UnkEC4A40: GUESS(low)
-// gUseArchives, gArchiveExtensions, gMasterArchives, gExtraArchive, gUnkArchiveArrayB8, gUnkArchiveArrayC0, gFileFinder, gArchiveArray, gUnkArchiveFlag6B0, gRetainDirectories, gRetainDirectoryNames, gRetainFileNames, gArchiveSeekBegin, unk17C, unk188, unk190, unk198, unk1A0, unk1A8: GUESS(low)
+// gArchiveExtensions, gExtraArchive, gFileFinder, gArchiveArray, gUnkArchiveFlag6B0, gRetainDirectories, gRetainDirectoryNames, gRetainFileNames, unk17C, unk188, unk190, unk198, unk1A0, unk1A8: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <cstring>
 #include <intrin.h>
-#include <new>
-#include <type_traits>
 
 #include "bscore/MemoryManager.h"
 #include "gamebryo/nimain/NiPointer.h"
@@ -43,15 +41,8 @@ class CompressedArchiveFile;
 extern "C" __declspec(dllimport) int __cdecl _stricmp(const char* a_lhs, const char* a_rhs);
 extern "C" __declspec(dllimport) int __cdecl _splitpath_s(const char* a_path, char* a_drive, std::size_t a_driveCount, char* a_dir, std::size_t a_dirCount, char* a_fname, std::size_t a_fnameCount, char* a_ext, std::size_t a_extCount);
 
-extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(struct BSCriticalSectionStorage* a_lock);
-
 struct BSCriticalSectionStorage
 {
-    ~BSCriticalSectionStorage()
-    {
-        DeleteCriticalSection(this);
-    }
-
     void* debugInfo;
     long lockCount;
     long recursionCount;
@@ -83,13 +74,6 @@ public:
     virtual std::uint32_t tell() const;                           // 03
     virtual void get_info(void* a_buf);                           // 04
     virtual void set_endian_swap(bool a_doSwap) = 0;              // 05
-
-    std::uint32_t binary_read(void* a_buffer, std::uint32_t a_totalBytes, std::uint32_t* a_componentSizes, std::uint32_t a_numComponents = 1)
-    {
-        std::uint32_t read = _readFn(this, a_buffer, a_totalBytes, a_componentSizes, a_numComponents);
-        _absoluteCurrentPos += read;
-        return read;
-    }
 
     std::uint32_t _absoluteCurrentPos;  // 08
     ReadFn* _readFn;                    // 10
@@ -233,13 +217,7 @@ static_assert(sizeof(BSArchive) == 0x30, "BSArchive size");
 class Archive : public BSArchive, public BSFile, public NiRefObject
 {
 public:
-    Archive(const char* a_archiveName, std::int32_t a_bufferSize, bool a_secondaryArchive, bool a_invalidateOtherArchives);
     ~Archive() override;
-
-    static void* operator new(std::size_t a_size)
-    {
-        return MemoryManager::Instance().Allocate(a_size, 0, false);
-    }
 
     bool FindFile(BSHash& a_dirHash, BSHash& a_fileHash, std::uint64_t& a_dirIndex, std::uint64_t& a_fileIndex, const char* a_fileName);
     bool FindDirectory(const BSHash& a_dirHash, std::uint64_t* a_outDirIndex, const char* a_path);
@@ -287,37 +265,9 @@ static_assert(offsetof(Archive, flags) == 0x19C, "Archive::flags offset");
 static_assert(offsetof(Archive, _refCount) == 0x188, "Archive::_refCount offset");
 static_assert(offsetof(Archive, statusFlags) == 0x208, "Archive::statusFlags offset");
 
-class IAllocatorFunctor
-{
-public:
-    virtual bool Allocate(std::uint32_t a_count, std::uint32_t a_elementSize) = 0;
-    virtual bool Reallocate(std::uint32_t a_minimum, std::uint32_t a_frontCount,
-                            std::uint32_t a_shiftCount, std::uint32_t a_backCount,
-                            std::uint32_t a_elementSize) = 0;
-    virtual void Deallocate() = 0;
-    virtual ~IAllocatorFunctor() {}
-};
-
-// AllocatorFunctor: GUESS(low); a callback object that allocates nothing; BSTArray::Add only needs an object that implements the interface.
-class AllocatorFunctor : public IAllocatorFunctor
-{
-public:
-    bool Allocate(std::uint32_t, std::uint32_t) override { return false; }
-    bool Reallocate(std::uint32_t, std::uint32_t, std::uint32_t, std::uint32_t, std::uint32_t) override { return false; }
-    void Deallocate() override {}
-    ~AllocatorFunctor() override {}
-
-    void* allocator;  // 08
-};
-static_assert(sizeof(AllocatorFunctor) == 0x10, "AllocatorFunctor size");
-
 class BSTArrayHeapAllocator
 {
 public:
-    BSTArrayHeapAllocator();
-    ~BSTArrayHeapAllocator();
-    void Deallocate();
-
     void* data;              // 00
     std::uint32_t capacity;  // 08
 };
@@ -325,11 +275,6 @@ public:
 class BSTArrayBase
 {
 public:
-    BSTArrayBase();
-    ~BSTArrayBase();
-
-    std::uint32_t AppendIndex(IAllocatorFunctor& a_allocator, std::uint32_t a_capacity, std::uint32_t a_elementSize);
-
     std::uint32_t size;  // 00
 };
 
@@ -337,39 +282,9 @@ template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
 {
 public:
-    // An explicit default constructor, a low-confidence guess at the original's form; the base subobjects do the setup.
-    BSTArray() {}
-    ~BSTArray()
-    {
-        if (T* p = static_cast<T*>(data)) {
-            if (!std::is_trivially_destructible<T>::value) {
-                std::uint32_t n = size;
-                for (std::uint32_t i = 0; i < n; ++i, ++p) {
-                    p->~T();
-                }
-            }
-            Deallocate();
-            size = 0;
-        }
-    }
-
     bool empty() const { return size == 0; }
-    std::uint32_t count() const { return size; }
     T* begin() { return static_cast<T*>(data); }
     T* end() { return static_cast<T*>(data) + size; }
-
-    void Add(Archive* a_item)
-    {
-        std::uint32_t idx;
-        {
-            AllocatorFunctor functor;
-            functor.allocator = this;
-            idx = AppendIndex(functor, capacity, sizeof(T));
-        }
-        if (idx != static_cast<std::uint32_t>(-1)) {
-            new (&static_cast<T*>(data)[idx]) T(a_item);
-        }
-    }
 };
 static_assert(sizeof(BSTArray<NiPointer<Archive>>) == 0x18, "BSTArray size");
 
@@ -418,11 +333,9 @@ static_assert(sizeof(ArchiveExtension) == 0x8, "ArchiveExtension size");
 class ArchiveManager
 {
 public:
-    static Archive* OpenArchive(const char* a_archiveName, std::uint16_t a_archiveType, bool a_invalidateOtherArchives);
     static Archive* GetArchive(const char* a_archiveName);
     static bool RemoveArchive(Archive* a_archive);
     static bool RemoveArchive(const char* a_archiveName);
-    static void FreeArchives();
     static ArchiveFile* GetArchiveFile(const char* a_path, std::uint64_t a_bufferSize, std::uint32_t a_archiveType);
     static Archive* FindArchiveWithFile(const char* a_path, std::uint32_t a_archiveType);
     static bool HasArchiveFile(const char* a_path, std::uint32_t a_archiveType);
@@ -436,12 +349,8 @@ std::uint32_t GetArchiveTypeFromPath(const char* a_path);
 std::uint32_t LookupExtensionType(const char* a_ext);
 void HashArchivePath(const char* a_path, BSHash* a_dirHash, BSHash* a_fileHash);
 
-extern bool gUseArchives;
 extern ArchiveExtension gArchiveExtensions[29];
-extern NiPointer<Archive> gMasterArchives[2][9];
 extern NiPointer<Archive> gExtraArchive;
-extern BSTArray<BSHash*>* gUnkArchiveArrayB8;
-extern BSTArray<BSHash*>* gUnkArchiveArrayC0;
 
 extern FileFinder* gFileFinder;
 extern BSTArray<NiPointer<Archive>>* gArchiveArray;
@@ -449,4 +358,3 @@ extern bool gUnkArchiveFlag6B0;
 extern std::int32_t gRetainDirectories;
 extern std::int32_t gRetainDirectoryNames;
 extern std::int32_t gRetainFileNames;
-extern std::int32_t gArchiveSeekBegin;

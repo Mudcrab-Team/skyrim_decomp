@@ -1,6 +1,7 @@
 // Source exposure: mixed (community headers, symbol tables, sibling source, and the pinned image listing).
-// Code origin: adapted. LookupExtensionType, TestBit and the two Archive::OpenFile overloads are adapted from the cited sibling source; the other bodies are original, with their names labelled in the header.
-// Adapted bodies: LookupExtensionType, TestBit, Archive::OpenFile (both overloads) (momusdigital/fnv_decomp@2b07cb3e src/bssystem/archive.cpp:1136, :2020, :2114; momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:1295; momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422)
+// Code origin: adapted. LookupExtensionType, TestBit and Archive::OpenFile are adapted from the cited sibling source; the other bodies were written from the functions' observed behaviour, with names from the label lines in the header.
+// Sibling pins: permitted by AGENTS.md, 'Keep private inputs private'.
+// Adapted bodies: LookupExtensionType, TestBit, Archive::OpenFile (momusdigital/fnv_decomp@2b07cb3e src/bssystem/archive.cpp:1136, :2020, :2114; momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:1295; momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 (similar body: TestBit)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bssystem/archive.cpp:1136 (similar body: LookupExtensionType)
@@ -8,14 +9,10 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bssystem/archive.cpp:2020 (similar body: Archive::OpenFile)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bssystem/archive.cpp:2114 (similar body: Archive::OpenFile)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
-// 0xeb4ba0 ArchiveManager::OpenArchive
-// CI hash: 0xeb4ba0 ?OpenArchive@ArchiveManager@@SAPEAVArchive@@PEBDG_N@Z
 // 0xeb4d80 ArchiveManager::GetArchive
 // CI hash: 0xeb4d80 ?GetArchive@ArchiveManager@@SAPEAVArchive@@PEBD@Z
 // 0xeb50b0 ArchiveManager::RemoveArchive
 // CI hash: 0xeb50b0 ?RemoveArchive@ArchiveManager@@SA_NPEBD@Z
-// 0xeb51b0 ArchiveManager::FreeArchives
-// CI hash: 0xeb51b0 ?FreeArchives@ArchiveManager@@SAXXZ
 // 0xeb53b0 ArchiveManager::GetArchiveFile
 // CI hash: 0xeb53b0 ?GetArchiveFile@ArchiveManager@@SAPEAVArchiveFile@@PEBD_KI@Z
 // 0xeb5600 ArchiveManager::FindArchiveWithFile
@@ -40,8 +37,6 @@
 // CI hash: 0xeb8380 ?FindDirectory@Archive@@QEAA_NAEBUBSHash@@PEA_KPEBD@Z
 // 0xeb8500 Archive::FindFile
 // CI hash: 0xeb8500 ?FindFile@Archive@@QEAA_N_KAEBUBSHash@@PEA_KPEBD_N@Z
-// 0xeb8720 Archive::OpenFile
-// CI hash: 0xeb8720 ?OpenFile@Archive@@QEAAPEAVArchiveFile@@_K00PEBD@Z
 // 0xeb8890 Archive::OpenFile
 // CI hash: 0xeb8890 ?OpenFile@Archive@@QEAAPEAVArchiveFile@@PEAUBSFileEntry@@_KPEBD@Z
 // 0xeb8a00 Archive::UnkEB8A00
@@ -50,45 +45,7 @@
 // CI hash: 0xeb8aa0 ?UnkEB8AA0@Archive@@QEAA_N_KAEBUBSHash@@PEBD@Z
 // 0xeb8b10 Archive::UnkEB8B10
 // CI hash: 0xeb8b10 ?UnkEB8B10@Archive@@QEAA_NAEBUBSHash@@0PEBD@Z
-// 0xeb8db0 Archive::GetFileName
-// CI hash: 0xeb8db0 ?GetFileName@Archive@@QEAAPEBD_K0@Z
 #include "Archive_eb4ba0.h"
-
-Archive* ArchiveManager::OpenArchive(const char* a_archiveName, std::uint16_t a_archiveType, bool a_invalidateOtherArchives)
-{
-    if (!gUseArchives) {
-        return nullptr;
-    }
-
-    char foundPath[260];
-    strcpy_s(foundPath, 260, a_archiveName);
-    if (!gFileFinder || !gFileFinder->Functioneb3a20(a_archiveName, foundPath, 1, 0xFFFFFFFFu)) {
-        return nullptr;
-    }
-
-    // resolvedPath: GUESS(low); the path as the file finder resolved it, copied into the buffer the archive is opened from.
-    char resolvedPath[260];
-    strcpy_s(resolvedPath, 260, foundPath);
-
-    Archive* archive = new Archive(resolvedPath, 0x40000, false, a_invalidateOtherArchives);
-    if (archive) {
-        if (archive->isGood && (archive->statusFlags & 1) == 0) {
-            if (!gArchiveArray) {
-                gArchiveArray = new BSTArray<NiPointer<Archive>>();
-            }
-            gArchiveArray->Add(archive);
-
-            if (a_archiveType) {
-                archive->archiveType = a_archiveType;
-                return archive;
-            }
-        } else {
-            delete archive;
-            archive = nullptr;
-        }
-    }
-    return archive;
-}
 
 Archive* ArchiveManager::GetArchive(const char* a_archiveName)
 {
@@ -117,35 +74,6 @@ bool ArchiveManager::RemoveArchive(const char* a_archiveName)
     }
 
     return RemoveArchive(GetArchive(foundPath));
-}
-
-void ArchiveManager::FreeArchives()
-{
-    if (gArchiveArray) {
-        delete gArchiveArray;
-        gArchiveArray = nullptr;
-    }
-
-    if (gUnkArchiveArrayB8) {
-        for (std::uint32_t i = 0; i < gUnkArchiveArrayB8->count(); ++i) {
-            delete gUnkArchiveArrayB8->begin()[i];
-        }
-        delete gUnkArchiveArrayB8;
-    }
-
-    if (gUnkArchiveArrayC0) {
-        for (std::uint32_t i = 0; i < gUnkArchiveArrayC0->count(); ++i) {
-            delete gUnkArchiveArrayC0->begin()[i];
-        }
-        delete gUnkArchiveArrayC0;
-    }
-
-    for (std::uint32_t i = 0; i < 9; ++i) {
-        // index: GUESS(low); the master archive slot as a signed array index.
-        std::int32_t index = i;
-        gMasterArchives[0][index] = nullptr;
-        gMasterArchives[1][index] = nullptr;
-    }
 }
 
 ArchiveFile* ArchiveManager::GetArchiveFile(const char* a_path, std::uint64_t a_bufferSize, std::uint32_t a_archiveType)
@@ -282,7 +210,7 @@ std::uint32_t LookupExtensionType(const char* a_ext)
     return 0x100;
 }
 
-// CheckRetain: GUESS(low); whether the setting keeps a section resident; 1 defers to the archive's own flag. Split out of the repeated expression in UnkEB73B0 and GetFileName (R34 note); the original may have written it out at each use.
+// CheckRetain: GUESS(low); whether the setting keeps a section resident; 1 defers to the archive's own flag.
 static bool CheckRetain(bool a_archiveFlag, std::int32_t a_iniFlag)
 {
     if (a_iniFlag == 1) {
@@ -320,7 +248,6 @@ bool Archive::FindDirectory(const BSHash& a_dirHash, std::uint64_t* a_outDirInde
         return false;
     }
     bool found = false;
-    // cachedDir: GUESS(low); the directory index of the previous hit.
     std::uint64_t cachedDir = lastDirIndex;
     if (cachedDir < directoryCount &&
         a_dirHash.Compare(directories[cachedDir].dirHash) == 0) {
@@ -374,7 +301,6 @@ bool Archive::FindFile(std::uint64_t a_dirIndex, const BSHash& a_fileHash, std::
         return false;
     }
     BSDirectoryEntry& dir = directories[a_dirIndex];
-    // cachedFile: GUESS(low); the file index of the previous hit.
     std::uint64_t cachedFile = lastFileIndex;
     bool found = false;
     if (cachedFile < dir.count) {
@@ -420,24 +346,6 @@ bool Archive::FindFile(std::uint64_t a_dirIndex, const BSHash& a_fileHash, std::
         }
     }
     return found;
-}
-
-// Opens a file by directory and file index.
-ArchiveFile* Archive::OpenFile(std::uint64_t a_dirIndex, std::uint64_t a_fileIndex, std::uint64_t a_bufferSize, const char* a_fileName)
-{
-    ArchiveFile* archiveFile = nullptr;
-    BSFileEntry* entry = &directories[a_dirIndex].files[a_fileIndex];
-    // entry &&: GUESS(low); a defensive null check on the looked-up entry, like the one in the other OpenFile overload.
-    if (entry && IsFileEntryValid(entry, false)) {
-        // offset: GUESS(low); the data offset of the entry without its flag bit.
-        std::uint32_t offset = entry->offset & 0x7FFFFFFFu;
-        if (TestBit(flags, 2) == TestBit(entry->size, 30)) {
-            archiveFile = new ArchiveFile(a_fileName, this, offset, entry->size & 0x3FFFFFFFu, static_cast<std::uint32_t>(a_bufferSize));
-        } else {
-            archiveFile = new CompressedArchiveFile(a_fileName, this, offset, entry->size & 0x3FFFFFFFu, static_cast<std::uint32_t>(a_bufferSize));
-        }
-    }
-    return archiveFile;
 }
 
 // Opens a file from its entry.
@@ -495,66 +403,6 @@ std::uint32_t GetArchiveTypeFromPath(const char* a_path)
 {
     std::size_t len = std::strlen(a_path);
     return LookupExtensionType(a_path + len - 3);
-}
-
-// Gets the name of a file by directory and file index.
-const char* Archive::GetFileName(std::uint64_t a_dirIndex, std::uint64_t a_fileIndex)
-{
-    if ((statusFlags & 0x20) != 0) {
-        return unk220 + unk228[a_dirIndex][a_fileIndex];
-    }
-    if (TestBit(flags, 1)) {
-        if (unk220) {
-            ::operator delete(unk220);
-            unk220 = nullptr;
-        }
-        unk220 = static_cast<char*>(MemoryManager::Instance().Allocate(0x100, 0, false));
-        std::uint32_t pos = 0;
-        if (CheckRetain((flags & 0x20) != 0, gRetainFileNames)) {
-            seek(static_cast<std::int32_t>(unk1C8) + static_cast<std::int32_t>(unk228[a_dirIndex][a_fileIndex]), gArchiveSeekBegin);
-            std::uint32_t compSize = 1;
-            binary_read(unk220, 1, &compSize, 1);
-            while (unk220[pos] != 0) {
-                ++pos;
-                compSize = 1;
-                binary_read(unk220 + pos, 1, &compSize, 1);
-            }
-            return unk220;
-        }
-        seek(static_cast<std::int32_t>(unk1C8), gArchiveSeekBegin);
-        // GetFileName: GUESS(low); the two blocks scope the temporaries of the two phases: skipping the earlier names (directories first, then files), then reading this file's name.
-        {
-            std::uint8_t ch;
-            std::uint32_t compSize;
-            for (std::uint32_t i = 0; i < a_dirIndex; ++i) {
-                for (std::uint32_t j = 0; j < directories[i].count; ++j) {
-                    ch = 1;
-                    while (ch != 0) {
-                        compSize = 1;
-                        binary_read(&ch, 1, &compSize, 1);
-                    }
-                }
-            }
-            for (std::uint32_t k = 0; k < a_fileIndex; ++k) {
-                ch = 1;
-                while (ch != 0) {
-                    compSize = 1;
-                    binary_read(&ch, 1, &compSize, 1);
-                }
-            }
-        }
-        {
-            std::uint32_t compSize = 1;
-            binary_read(unk220, 1, &compSize, 1);
-            while (unk220[pos] != 0) {
-                ++pos;
-                compSize = 1;
-                binary_read(unk220 + pos, 1, &compSize, 1);
-            }
-            return unk220;
-        }
-    }
-    return nullptr;
 }
 
 // Archive::UnkEB7F30: GUESS(low); returns the name that disagrees with a path, or null when the path agrees with the archive.
