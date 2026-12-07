@@ -1,9 +1,13 @@
 // Source exposure: mixed (community headers, symbol tables, sibling source, and the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing and cited sibling source.
+// Code origin: adapted. LookupExtensionType, TestBit, the two Archive::OpenFile overloads and ArchiveFile::~ArchiveFile are adapted from the cited sibling source; the other bodies are reconstructed from the pinned image listing with the sibling archive code as a structural reference.
+// Adapted bodies: LookupExtensionType, TestBit, Archive::OpenFile (both overloads), ArchiveFile::~ArchiveFile (momusdigital/fnv_decomp@2b07cb3e src/bssystem/archive.cpp:1136, :2020, :2114, :3577; momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 (similar body: TestBit)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bssystem/archive.cpp:4453 (also LookupExtensionType @ src/bssystem/archive.cpp:1136)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:1295 (similar body: LookupExtensionType)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bssystem/archive.cpp:2020 (similar body: Archive::OpenFile)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bssystem/archive.cpp:2114 (similar body: Archive::OpenFile)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bssystem/archive.cpp:3577 (similar body: ArchiveFile::~ArchiveFile)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0xeb4ba0 ArchiveManager::OpenArchive
 // CI hash: 0xeb4ba0 ?OpenArchive@ArchiveManager@@SAPEAVArchive@@PEBDG_N@Z
@@ -308,8 +312,8 @@ std::uint32_t LookupExtensionType(const char* a_ext)
     return 0x100;
 }
 
-// Match inlined archive retention check in ArchiveManager::UnkEB73B0
-static __forceinline bool CheckRetain(bool a_archiveFlag, std::int32_t a_iniFlag)
+// Whether the ini setting keeps a section resident; 1 defers to the archive's own flag.
+static bool CheckRetain(bool a_archiveFlag, std::int32_t a_iniFlag)
 {
     if (a_iniFlag == 1) {
         return a_archiveFlag;
@@ -332,7 +336,7 @@ void ArchiveManager::UnkEB73B0()
     }
 }
 
-// Archive::FindFile: CRASHLOGGER_PDB(59818@2026.10.24); shape from fnv_decomp@2b07cb3e src/bssystem/archive.cpp:381
+// Finds a directory and then a file in it.
 bool Archive::FindFile(BSHash& a_dirHash, BSHash& a_fileHash, std::uint64_t& a_dirIndex, std::uint64_t& a_fileIndex, const char* a_fileName)
 {
     if (FindDirectory(a_dirHash, &a_dirIndex, a_fileName) &&
@@ -342,8 +346,8 @@ bool Archive::FindFile(BSHash& a_dirHash, BSHash& a_fileHash, std::uint64_t& a_d
     return false;
 }
 
-// noinline: own body at 0xeb8380; the image calls it from Archive::FindFile (0xeb8300)
-__declspec(noinline) bool Archive::FindDirectory(const BSHash& a_dirHash, std::uint64_t* a_outDirIndex, const char* a_path)
+// Finds a directory by hash, checking the last hit first.
+bool Archive::FindDirectory(const BSHash& a_dirHash, std::uint64_t* a_outDirIndex, const char* a_path)
 {
     if ((statusFlags & 1) != 0) {
         return false;
@@ -389,14 +393,14 @@ __declspec(noinline) bool Archive::FindDirectory(const BSHash& a_dirHash, std::u
     return found;
 }
 
-// TestBit: GUESS(low); a flag-word bit test by bit index, taking the word by value.
+// Tests one bit of a flag word.
 static inline bool TestBit(std::uint32_t a_flags, std::uint32_t a_bit)
 {
     return ((a_flags >> a_bit) & 1) != 0;
 }
 
-// noinline: own body at 0xeb8500; the image calls it from Archive::FindFile (0xeb8300)
-__declspec(noinline) bool Archive::FindFile(std::uint64_t a_dirIndex, const BSHash& a_fileHash, std::uint64_t* a_outFileIndex, const char* a_path, bool a_flag)
+// Finds a file by hash in one directory, checking the last hit first.
+bool Archive::FindFile(std::uint64_t a_dirIndex, const BSHash& a_fileHash, std::uint64_t* a_outFileIndex, const char* a_path, bool a_flag)
 {
     if ((statusFlags & 1) != 0) {
         return false;
@@ -449,7 +453,7 @@ __declspec(noinline) bool Archive::FindFile(std::uint64_t a_dirIndex, const BSHa
     return found;
 }
 
-// Archive::OpenFile: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); pattern mirrors src/bssystem/archive.cpp:2020
+// Opens a file by directory and file index.
 ArchiveFile* Archive::OpenFile(std::uint64_t a_dirIndex, std::uint64_t a_fileIndex, std::uint64_t a_bufferSize, const char* a_fileName)
 {
     ArchiveFile* archiveFile = nullptr;
@@ -465,7 +469,7 @@ ArchiveFile* Archive::OpenFile(std::uint64_t a_dirIndex, std::uint64_t a_fileInd
     return archiveFile;
 }
 
-// Archive::OpenFile: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); pattern mirrors src/bssystem/archive.cpp:2114
+// Opens a file from its entry.
 ArchiveFile* Archive::OpenFile(BSFileEntry* a_entry, std::uint64_t a_bufferSize, const char* a_fileName)
 {
     ArchiveFile* archiveFile = nullptr;
@@ -479,7 +483,7 @@ ArchiveFile* Archive::OpenFile(BSFileEntry* a_entry, std::uint64_t a_bufferSize,
     return archiveFile;
 }
 
-// Archive::UnkEB8A00: GUESS(medium); pattern mirrors fnv_decomp@2b07cb3e src/bssystem/archive.cpp:395
+// Finds the entry of a file by directory and file hash.
 BSFileEntry* Archive::UnkEB8A00(const BSHash& a_dirHash, const BSHash& a_fileHash, const char* a_path)
 {
     std::uint64_t dirIndex = 0;
@@ -490,10 +494,9 @@ BSFileEntry* Archive::UnkEB8A00(const BSHash& a_dirHash, const BSHash& a_fileHas
     return nullptr;
 }
 
-// Archive::UnkEB8AA0: GUESS(medium); pattern mirrors fnv_decomp@2b07cb3e src/bssystem/archive.cpp:1380
+// Clears the data offset of a file found by directory index and file hash, keeping its compression bit.
 bool Archive::UnkEB8AA0(std::uint64_t a_dirIndex, const BSHash& a_fileHash, const char* a_fileName)
 {
-    (void)a_fileName;
     std::uint64_t fileIndex = 0;
     if (FindFile(a_dirIndex, a_fileHash, &fileIndex, nullptr, false)) {
         BSFileEntry* entry = &directories[a_dirIndex].files[fileIndex];
@@ -503,10 +506,9 @@ bool Archive::UnkEB8AA0(std::uint64_t a_dirIndex, const BSHash& a_fileHash, cons
     return false;
 }
 
-// Archive::UnkEB8B10: GUESS(medium); pattern mirrors fnv_decomp@2b07cb3e src/bssystem/archive.cpp:1334
+// Clears the data offset of a file found by directory and file hash, keeping its compression bit.
 bool Archive::UnkEB8B10(const BSHash& a_dirHash, const BSHash& a_fileHash, const char* a_fileName)
 {
-    (void)a_fileName;
     std::uint64_t fileIndex = 0;
     std::uint64_t dirIndex;
     if (FindDirectory(a_dirHash, &dirIndex, nullptr) && FindFile(dirIndex, a_fileHash, &fileIndex, nullptr, false)) {
@@ -517,14 +519,14 @@ bool Archive::UnkEB8B10(const BSHash& a_dirHash, const BSHash& a_fileHash, const
     return false;
 }
 
-// noinline: own body at 0xeb7230; the image calls it from 0xeb53b0, 0xeb5600 and 0xeb5d20
-__declspec(noinline) std::uint32_t GetArchiveTypeFromPath(const char* a_path)
+// Looks up the archive type of a path by its extension.
+std::uint32_t GetArchiveTypeFromPath(const char* a_path)
 {
     std::size_t len = std::strlen(a_path);
     return LookupExtensionType(a_path + len - 3);
 }
 
-// Archive::UnkEB90E0: GUESS(medium); pattern mirrors fnv_decomp@2b07cb3e src/bssystem/archive.cpp:1295
+// Gets the name of a file from its entry.
 const char* Archive::UnkEB90E0(BSFileEntry* a_entry)
 {
     std::uint64_t dirIndex = static_cast<std::uint32_t>(-1);
@@ -543,7 +545,7 @@ const char* Archive::UnkEB90E0(BSFileEntry* a_entry)
     return GetFileName(dirIndex, fileIndex);
 }
 
-// Archive::GetFileName: GUESS(medium); pattern mirrors fnv_decomp@2b07cb3e src/bssystem/archive.cpp:2457
+// Gets the name of a file by directory and file index.
 const char* Archive::GetFileName(std::uint64_t a_dirIndex, std::uint64_t a_fileIndex)
 {
     if ((statusFlags & 0x20) != 0) {
@@ -603,7 +605,7 @@ const char* Archive::GetFileName(std::uint64_t a_dirIndex, std::uint64_t a_fileI
     return nullptr;
 }
 
-// Archive::~Archive: GUESS(medium); pattern mirrors fnv_decomp@2b07cb3e src/bssystem/archive.cpp:1767
+// Frees the directory tables and file names of the archive.
 Archive::~Archive()
 {
     UnkEB92D0();
@@ -611,7 +613,7 @@ Archive::~Archive()
     UnkEB9500();
 }
 
-// Archive::UnkEB7F30: GUESS(medium)
+// Returns the name that disagrees with a path, or null when the path agrees with the archive.
 const char* Archive::UnkEB7F30(const BSHash& a_dirHash, const BSHash& a_fileHash, const char* a_path)
 {
     std::uint64_t fileIndex = 0;
@@ -635,7 +637,7 @@ const char* Archive::UnkEB7F30(const BSHash& a_dirHash, const BSHash& a_fileHash
     return nullptr;
 }
 
-// Archive::UnkEB92D0: GUESS(medium); pattern mirrors fnv_decomp@2b07cb3e src/bssystem/archive.cpp:1796
+// Frees the directory table.
 void Archive::UnkEB92D0()
 {
     if ((statusFlags & 4) == 0) {
@@ -651,7 +653,7 @@ void Archive::UnkEB92D0()
     statusFlags &= ~0x10u;
 }
 
-// Archive::UnkEB93B0: GUESS(medium); pattern mirrors fnv_decomp@2b07cb3e src/bssystem/archive.cpp:3068
+// Frees the file name table unless it is retained.
 void Archive::UnkEB93B0(bool a_retain)
 {
     if ((statusFlags & 4) == 0) {
@@ -670,7 +672,7 @@ void Archive::UnkEB93B0(bool a_retain)
     statusFlags &= ~0x20u;
 }
 
-// Archive::UnkEB9500: GUESS(medium); pattern mirrors fnv_decomp@2b07cb3e src/bssystem/archive.cpp:1844
+// Frees the directory entries and the directory array.
 void Archive::UnkEB9500()
 {
     if ((statusFlags & 4) == 0) {
@@ -684,7 +686,7 @@ void Archive::UnkEB9500()
     }
 }
 
-// ArchiveFile::~ArchiveFile: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); src/bssystem/archive.cpp:3577
+// Frees the read buffer of an archive file.
 ArchiveFile::~ArchiveFile()
 {
     if (buffer) {

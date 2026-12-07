@@ -1,20 +1,21 @@
 // Source exposure: mixed (community headers, symbol tables, sibling source, and the pinned image listing).
-// Code origin: original declarations and layout from the pinned image listing and cited sources.
+// Code origin: adapted. Declarations and bodies of NiRefObject, NiBinaryStream and BSTArray are adapted from CommonLibSSE-NG; the Archive layout and the other declarations are reconstructed from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nimain/nirefobject.cpp:7 (similar body: NiRefObject::DeleteThis)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/nicollision/niunionbv.cpp:33 (similar body: NiRefObject::DeleteThis)
-// Archive, BSArchive, BSArchiveHeader, BSFile, NiFile, NiBinaryStream, NiRefObject, NiPointer, BSTArray, BSTArrayBase, BSTArrayHeapAllocator, IAllocatorFunctor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Adapted bodies: NiRefObject::{~NiRefObject, DeleteThis} (src/RE/N/NiRefObject.cpp), NiBinaryStream::binary_read (src/RE/N/NiBinaryStream.cpp)
+// Archive, BSArchive, BSArchiveHeader, BSFile, NiFile, NiBinaryStream, NiRefObject, NiPointer, BSTArray, BSTArrayBase, BSTArrayHeapAllocator, IAllocatorFunctor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ArchiveFile, CompressedArchiveFile: EXE_RTTI
-// BSHash, BSDirectoryEntry, BSFileEntry, ArchiveManager, ArchiveManager::OpenMasterArchives, ArchiveManager::OpenArchive, ArchiveManager::LoadInvalidationFile, Archive::Archive, FileFinder: SYMBOLS(tesv-2013-map)
-// Archive::OpenFile: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// Archive::FindFile: CRASHLOGGER_PDB(59818@2026.10.24)
-// kEmptyString, ArchiveExtension, AllocatorFunctor, ArchiveManager::GetArchive, ArchiveManager::AddArchive, ArchiveManager::RemoveArchive, ArchiveManager::FreeArchives, ArchiveManager::GetArchiveFile, ArchiveManager::FindArchiveWithFile, ArchiveManager::HasArchiveFile, ArchiveManager::OpenMasterArchiveFile, ArchiveManager::GetMasterFileEntry, ArchiveManager::GetMasterFileName, BSTArrayBase::InsertSpace, BSTArrayBase::MoveElements, Archive::FindDirectory, Archive::GetFileName, NormalizeArchivePath, GetArchiveTypeFromPath, HashArchivePath, UnkArchiveNode8, gUseArchives, gInvalidationFile, gArchiveListString, gArchiveExtensions, gMasterArchives, gExtraArchive, gUnkArchiveArrayB8, gUnkArchiveArrayC0, gMinBufferSize, gFileFinder, gArchiveArray, gArchiveSeekBegin, gArchiveSeekCurrent, gUnkArchiveFlag980, ArcFree, gNiRefObjectCount, Archive::UnkEB9500, ArchiveManager::GetArchiveFromFile, BSArchive::UnkEC4A40, unk00..unk228: GUESS(low)
+// BSHash, BSDirectoryEntry, BSFileEntry, ArchiveManager, ArchiveManager::OpenArchive, Archive::Archive, FileFinder: SYMBOLS(tesv-2013-map)
+// Archive::OpenFile, LookupExtensionType: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// Archive::FindFile (the overload taking two hashes), ArchiveFile::~ArchiveFile: CRASHLOGGER_PDB(59818@2026.10.24)
+// first, last, secondToLast, length, crc, nameHash, dirHash, Value, Compare, ExtensionIndex, WildCardCompare: GUESS(low)
+// AllocatorFunctor, ArchiveExtension, NormalizeArchivePath, GetArchiveTypeFromPath, HashArchivePath, WildCardMatch, CheckRetain, ArcFree, TestBit: GUESS(low)
+// ArchiveManager::GetArchive, ArchiveManager::RemoveArchive, ArchiveManager::FreeArchives, ArchiveManager::GetArchiveFile, ArchiveManager::FindArchiveWithFile, ArchiveManager::HasArchiveFile, ArchiveManager::OpenMasterArchiveFile, ArchiveManager::GetArchiveFromFile: GUESS(low)
+// ArchiveManager::UnkEB73B0, Archive::FindDirectory, Archive::UnkEB7F30, Archive::UnkEB8A00, Archive::UnkEB8AA0, Archive::UnkEB8B10, Archive::UnkEB8BD0, Archive::UnkEB90E0, Archive::UnkEB91E0, Archive::UnkEB92D0, Archive::UnkEB93B0, Archive::UnkEB9500, Archive::GetFileName, BSArchive::UnkEC4A40: GUESS(low)
+// gUseArchives, gArchiveExtensions, gMasterArchives, gExtraArchive, gUnkArchiveArrayB8, gUnkArchiveArrayC0, gFileFinder, gArchiveArray, gUnkArchiveFlag6B0, gRetainDirectories, gRetainDirectoryNames, gRetainFileNames, gArchiveSeekBegin, unk00..unk228: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-#include <cstdio>
 #include <cstring>
 #include <intrin.h>
 #include <new>
@@ -27,13 +28,9 @@ class Archive;
 class ArchiveFile;
 class CompressedArchiveFile;
 
-extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount();
-extern "C" __declspec(dllimport) int __cdecl _access(const char* a_path, int a_mode);
 extern "C" __declspec(dllimport) int __cdecl _stricmp(const char* a_lhs, const char* a_rhs);
 extern "C" __declspec(dllimport) int __cdecl _splitpath_s(const char* a_path, char* a_drive, std::size_t a_driveCount, char* a_dir, std::size_t a_dirCount, char* a_fname, std::size_t a_fnameCount, char* a_ext, std::size_t a_extCount);
 
-extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(struct BSCriticalSectionStorage* a_lock);
-extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(struct BSCriticalSectionStorage* a_lock);
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(struct BSCriticalSectionStorage* a_lock);
 
 struct BSCriticalSectionStorage
@@ -51,28 +48,12 @@ struct BSCriticalSectionStorage
     std::uintptr_t spinCount;
 };
 
-// ArcFree: GUESS(low); a non-throwing free helper. The compared callers keep a terminate state
-// from the allocator setup call to the free call (cookbook note 126db00).
+// RULE-EXCEPTION: R38, noexcept: the original declares this release helper non-throwing.
+// Frees a block that came from the engine allocator.
 inline void ArcFree(void* a_ptr) noexcept
 {
     MemoryManager::Instance().Deallocate(a_ptr, false);
 }
-
-class BSAutoCriticalSection
-{
-public:
-    explicit BSAutoCriticalSection(BSCriticalSectionStorage& a_lock) :
-        _lock(&a_lock)
-    {
-        EnterCriticalSection(_lock);
-    }
-    ~BSAutoCriticalSection()
-    {
-        LeaveCriticalSection(_lock);
-    }
-
-    BSCriticalSectionStorage* _lock;
-};
 
 inline NiRefObject::~NiRefObject()
 {
@@ -282,57 +263,19 @@ public:
     Archive(const char* a_archiveName, std::int32_t a_bufferSize, bool a_secondaryArchive, bool a_invalidateOtherArchives);
     ~Archive() override;
 
-    // Match MemoryManager operator new inlining in Archive callers
-    __forceinline static void* operator new(std::size_t a_size)
+    // Archives are allocated from the engine allocator.
+    static void* operator new(std::size_t a_size)
     {
         return MemoryManager::Instance().Allocate(a_size, 0, false);
-    }
-
-    bool HasType(std::uint32_t a_type) const
-    {
-        return static_cast<std::uint16_t>(archiveType & (1 << a_type)) != 0;
-    }
-
-    // Match inlined directory lookup in Archive callers
-    __forceinline bool FindDirectoryFast(const BSHash& a_dirHash, std::uint64_t& a_outDirIndex)
-    {
-        if (lastDirIndex < directoryCount &&
-            a_dirHash.Compare(directories[lastDirIndex].dirHash) == 0) {
-            a_outDirIndex = lastDirIndex;
-            return true;
-        }
-        lastFileIndex = static_cast<std::uint64_t>(-1);
-        if (directoryCount == 0) {
-            return false;
-        }
-        std::uint32_t low = 0;
-        std::uint32_t high = directoryCount;
-        std::uint32_t step = 1;
-        while (step != 0) {
-            step = (high - low) >> 1;
-            std::uint32_t mid = low + step;
-            std::int32_t cmp = a_dirHash.Compare(directories[mid].dirHash);
-            if (cmp < 0) {
-                high = mid;
-            } else if (cmp > 0) {
-                low = mid;
-            } else {
-                a_outDirIndex = mid;
-                lastDirIndex = a_outDirIndex;
-                return true;
-            }
-        }
-        return false;
     }
 
     bool FindFile(BSHash& a_dirHash, BSHash& a_fileHash, std::uint64_t& a_dirIndex, std::uint64_t& a_fileIndex, const char* a_fileName);
     bool FindDirectory(const BSHash& a_dirHash, std::uint64_t* a_outDirIndex, const char* a_path);
     bool FindFile(std::uint64_t a_dirIndex, const BSHash& a_fileHash, std::uint64_t* a_outFileIndex, const char* a_path, bool a_flag);
-    // noinline: own body at 0xeb91e0; the image calls it from 0xeb8500
-    __declspec(noinline) bool UnkEB91E0(BSFileEntry* a_file, const char* a_fileName);
+    bool UnkEB91E0(BSFileEntry* a_file, const char* a_fileName);
 
-    // Match inlined BSFileEntry validation helper in Archive::FindFile
-    __forceinline bool IsFileEntryValid(BSFileEntry* a_file, bool a_ignore) const
+    // Whether a file entry is in use and agrees with the archive's compression flag.
+    bool IsFileEntryValid(BSFileEntry* a_file, bool a_ignore) const
     {
         if (!a_ignore) {
             bool compressed = (a_file->offset & 0x80000000u) != 0;
@@ -345,25 +288,19 @@ public:
         }
         return true;
     }
-    ArchiveFile* OpenFile(BSDirectoryEntry* a_dirEntry, BSFileEntry* a_fileEntry, void* a_unk, const char* a_path);
     ArchiveFile* OpenFile(std::uint64_t a_dirIndex, std::uint64_t a_fileIndex, std::uint64_t a_bufferSize, const char* a_fileName);
     ArchiveFile* OpenFile(BSFileEntry* a_entry, std::uint64_t a_bufferSize, const char* a_fileName);
     BSFileEntry* UnkEB8A00(const BSHash& a_dirHash, const BSHash& a_fileHash, const char* a_path);
     bool UnkEB8AA0(std::uint64_t a_dirIndex, const BSHash& a_fileHash, const char* a_fileName);
     bool UnkEB8B10(const BSHash& a_dirHash, const BSHash& a_fileHash, const char* a_fileName);
     const char* UnkEB90E0(BSFileEntry* a_entry);
-    // noinline: own body at 0xeb8db0; the image calls it from 0xeb8070
+    // noinline: own function in the image, called from several functions in this unit
     __declspec(noinline) const char* GetFileName(std::uint64_t a_dirIndex, std::uint64_t a_fileIndex);
-    // noinline: own body at 0xeb8bd0; the image calls it from 0xeb8380
-    __declspec(noinline) const char* UnkEB8BD0(std::uint64_t a_dirIndex);
-    std::uint64_t UnkEB8070();
-    void UnkEC4CE0(std::uint64_t* a_outTime);
-    std::uint32_t UnkEC4AE0(char* a_buf, const char* a_prefix, std::uint64_t* a_time);
+    const char* UnkEB8BD0(std::uint64_t a_dirIndex);
     const char* UnkEB7F30(const BSHash& a_dirHash, const BSHash& a_fileHash, const char* a_path);
     void UnkEB92D0();
     void UnkEB93B0(bool a_retain);
     void UnkEB9500();
-    BSHash** UnkEB5EC0(std::uint32_t a_count, BSHash** a_hashArray, const BSHash& a_dirHash, const BSHash& a_fileHash, struct ArchiveStringNode* a_list, const char* a_dirPath);  // 0xeb5ec0 (inferred)
 
     std::uint64_t unk1C0;                // 1C0
     std::uint64_t unk1C8;                // 1C8
@@ -422,8 +359,6 @@ public:
     ~BSTArrayBase();
 
     std::uint32_t AppendIndex(IAllocatorFunctor& a_allocator, std::uint32_t a_capacity, std::uint32_t a_elementSize);
-    bool InsertSpace(IAllocatorFunctor& a_allocator, void* a_data, std::uint32_t a_capacity, std::uint32_t a_index, std::uint32_t a_elementSize);
-    void MoveElements(void* a_data, std::uint32_t a_dstIndex, std::uint32_t a_srcIndex, std::uint32_t a_count, std::uint32_t a_elementSize);
 
     std::uint32_t size;  // 00
 };
@@ -432,8 +367,8 @@ template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
 {
 public:
-    // Keep trivial default constructor inlined in Archive callers
-    __forceinline BSTArray() {}
+    // The array declares its own constructor; its base constructors set up the storage.
+    BSTArray() {}
     ~BSTArray()
     {
         if (T* p = static_cast<T*>(data)) {
@@ -454,48 +389,6 @@ public:
     T* begin() { return static_cast<T*>(data); }
     T* end() { return size ? static_cast<T*>(data) + size : static_cast<T*>(data); }
 
-    void Remove(Archive* a_item)
-    {
-        std::uint32_t foundIndex = static_cast<std::uint32_t>(-1);
-        std::uint32_t n = size;
-        for (std::uint32_t i = 0; i < n && foundIndex == static_cast<std::uint32_t>(-1); ++i) {
-            if (static_cast<T*>(data)[i] == a_item) {
-                foundIndex = i;
-            }
-        }
-        if (foundIndex != static_cast<std::uint32_t>(-1)) {
-            RemoveAt(foundIndex);
-        }
-    }
-
-    void RemoveAt(std::uint32_t a_index)
-    {
-        if (size == 1) {
-            if (data) {
-                static_cast<T*>(data)[0].~T();
-            }
-            size = 0;
-        } else {
-            static_cast<T*>(data)[a_index].~T();
-            MoveElements(data, a_index, a_index + 1, size - a_index - 1, sizeof(T));
-            --size;
-        }
-    }
-
-    void Insert(T* a_pos, Archive* a_item)
-    {
-        std::uint32_t idx = static_cast<std::uint32_t>(a_pos - begin());
-        bool ok;
-        {
-            AllocatorFunctor functor;
-            functor.allocator = this;
-            ok = InsertSpace(functor, data, capacity, idx, sizeof(T));
-        }
-        if (ok) {
-            new (&static_cast<T*>(data)[idx]) T(a_item);
-        }
-    }
-
     void Add(Archive* a_item)
     {
         std::uint32_t idx;
@@ -507,18 +400,6 @@ public:
         if (idx != static_cast<std::uint32_t>(-1)) {
             new (&static_cast<T*>(data)[idx]) T(a_item);
         }
-    }
-
-    // Match inlined append behavior in LoadInvalidationFile
-    __forceinline void Add(BSHash* a_item)
-    {
-        std::uint32_t idx;
-        {
-            AllocatorFunctor functor;
-            functor.allocator = this;
-            idx = AppendIndex(functor, capacity, sizeof(T));
-        }
-        static_cast<T*>(data)[idx] = a_item;
     }
 };
 static_assert(sizeof(BSTArray<NiPointer<Archive>>) == 0x18, "BSTArray size");
@@ -535,7 +416,7 @@ public:
     ArchiveFile(const char* a_fileName, Archive* a_archive, std::uint32_t a_offset, std::uint32_t a_size, std::uint32_t a_bufferSize);
     ~ArchiveFile() override;
 
-    // Match MemoryManager operator new inlining in Archive callers
+    // RULE-EXCEPTION: R38, __forceinline: the original inlines the allocator call where it creates an archive file.
     __forceinline static void* operator new(std::size_t a_size)
     {
         return MemoryManager::Instance().Allocate(a_size, 0, false);
@@ -569,10 +450,8 @@ static_assert(sizeof(ArchiveExtension) == 0x8, "ArchiveExtension size");
 class ArchiveManager
 {
 public:
-    static bool OpenMasterArchives();
     static Archive* OpenArchive(const char* a_archiveName, std::uint16_t a_archiveType, bool a_invalidateOtherArchives);
     static Archive* GetArchive(const char* a_archiveName);
-    static void AddArchive(Archive* a_archive);
     static bool RemoveArchive(Archive* a_archive);
     static bool RemoveArchive(const char* a_archiveName);
     static void FreeArchives();
@@ -580,15 +459,7 @@ public:
     static Archive* FindArchiveWithFile(const char* a_path, std::uint32_t a_archiveType);
     static bool HasArchiveFile(const char* a_path, std::uint32_t a_archiveType);
     static ArchiveFile* OpenMasterArchiveFile(std::int32_t a_archiveType, BSFileEntry* a_fileEntry, std::uint32_t a_bufferSize, const char* a_fileName);
-    static BSFileEntry* GetMasterFileEntry(std::int32_t a_archiveType, const BSHash& a_dirHash, const BSHash& a_fileHash, const char* a_path);
-    static bool GetMasterFileName(std::int32_t a_archiveType, const BSFileEntry* a_fileEntry, char* a_outName);
     static Archive* GetArchiveFromFile(const char* a_fileName);
-    static void UnkEB5D20(struct ArchiveStringNode* a_list, const char* a_filePath, const char* a_dirPath, std::uint32_t a_archiveTypeFlags);
-    static bool UnkEB62B0(const char* a_path, char* a_outPath, std::uint32_t a_archiveTypeFlags);
-    static bool UnkEB6770(const char* a_path, char* a_outPath, std::uint32_t a_archiveTypeFlags);
-    static void UnkEB6C10(const BSHash& a_dirHash, const BSHash& a_fileHash, std::uint32_t a_archiveType);
-    static bool UnkEB7020(const char* a_path);
-    static void LoadInvalidationFile(const char* a_fileName);
     static bool WildCardMatch(const char* a_searchName, const BSHash* a_hash);
     static void UnkEB73B0();
 };
@@ -597,100 +468,18 @@ const char* NormalizeArchivePath(const char* a_path);
 std::uint32_t GetArchiveTypeFromPath(const char* a_path);
 std::uint32_t LookupExtensionType(const char* a_ext);
 void HashArchivePath(const char* a_path, BSHash* a_dirHash, BSHash* a_fileHash);
-void QuickSortHashArray(BSHash** a_entries, std::int32_t a_left, std::int32_t a_right);
-BSFile* GetFileStreamEB30B0(const char* a_path, std::int32_t a_mode, std::int32_t a_bufferSize);
-
-struct UnkArchiveNode8
-{
-    std::uint64_t unk00;
-};
-
-struct ArchiveStringNode
-{
-    ArchiveStringNode() : item(nullptr), next(nullptr) {}
-    ArchiveStringNode(const char* a_item, ArchiveStringNode* a_next) : item(a_item), next(a_next) {}
-
-    static void* operator new(std::size_t a_size)
-    {
-        return MemoryManager::Instance().Allocate(a_size, 0, false);
-    }
-
-    void PushFront(const char* a_value)
-    {
-        if (!a_value) {
-            return;
-        }
-        if (item) {
-            ArchiveStringNode* node = new ArchiveStringNode(item, nullptr);
-            node->next = next;
-            next = node;
-            item = a_value;
-        } else {
-            item = a_value;
-        }
-    }
-
-    const char* item;
-    ArchiveStringNode* next;
-};
-static_assert(sizeof(ArchiveStringNode) == 0x10, "ArchiveStringNode size");
-
-class BSRandomGen
-{
-public:
-    BSRandomGen();
-    ~BSRandomGen();
-
-    std::uint32_t GetRandomNumber(std::uint32_t a_max);
-};
-
-extern __declspec(thread) std::uint32_t gArchiveTlsContext;
-
-class AutoTlsContext
-{
-public:
-    explicit AutoTlsContext(std::uint32_t a_value) :
-        _prev(gArchiveTlsContext)
-    {
-        gArchiveTlsContext = a_value;
-    }
-    ~AutoTlsContext()
-    {
-        gArchiveTlsContext = _prev;
-    }
-
-    std::uint32_t _prev;
-};
 
 extern bool gUseArchives;
-extern const char* gInvalidationFile;
-extern const char* gArchiveListString;
 extern ArchiveExtension gArchiveExtensions[29];
 extern NiPointer<Archive> gMasterArchives[2][9];
 extern NiPointer<Archive> gExtraArchive;
 extern BSTArray<BSHash*>* gUnkArchiveArrayB8;
 extern BSTArray<BSHash*>* gUnkArchiveArrayC0;
 
-class BSHashArray : public BSTArray<BSHash*>
-{
-public:
-    // Keep trivial default constructor inlined in LoadInvalidationFile
-    __forceinline BSHashArray() {}
-    // Match MemoryManager operator new inlining in Archive callers
-    __forceinline static void* operator new(std::size_t a_size)
-    {
-        return MemoryManager::Instance().Allocate(a_size, 0, false);
-    }
-};
-extern std::uint32_t gMinBufferSize[9];
-extern const char kEmptyString[];
 extern FileFinder* gFileFinder;
 extern BSTArray<NiPointer<Archive>>* gArchiveArray;
-extern char gUnkArchiveBuf6D0[260];
 extern bool gUnkArchiveFlag6B0;
 extern std::int32_t gRetainDirectories;
 extern std::int32_t gRetainDirectoryNames;
 extern std::int32_t gRetainFileNames;
 extern std::int32_t gArchiveSeekBegin;
-extern std::int32_t gArchiveSeekCurrent;
-extern bool gUnkArchiveFlag980;
