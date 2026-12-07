@@ -8,6 +8,7 @@
 #include "hkSimpleLocalFrame_aaa4b0.h"
 
 // Builds a local frame group, calls its leaf member with a zero argument, and returns the group's vtable pointer.
+// Owner unverified: it is kept on hkSimpleLocalFrame from the task's guess, and nothing here ties it to that class.
 void* hkSimpleLocalFrame::Functionaaa4b0()
 {
     hkLocalFrameGroup frame;

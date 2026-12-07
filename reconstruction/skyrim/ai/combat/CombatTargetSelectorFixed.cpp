@@ -5,6 +5,7 @@
 // Sibling source: fo4-private@1b765c70 src/Game/AI/Combat/CombatTargetSelector.cpp:134
 // CombatTargetSelectorFixed, GetClassType: SIBLING(fo4-private@1b765c70, author-permission)
 // 0x8632b0 CombatTargetSelectorFixed::GetClassType
+// CombatTargetSelectorFixed: EXE_RTTI
 // Drafted by v-macrev.
 #include "CombatTargetSelectorFixed.h"
 unsigned int CombatTargetSelectorFixed::GetClassType()

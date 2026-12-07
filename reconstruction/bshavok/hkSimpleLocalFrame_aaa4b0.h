@@ -6,7 +6,8 @@
 // hkLocalFrameGroup: EXE_RTTI; the table Functionaaa4b0 stores in its local is hkLocalFrameGroup's in the image RTTI
 // Functionaaa4b0, Functionab5400: GUESS(low)
 // ReturnLeafaa77c0, Invoke: GUESS(low) STANDIN
-// Slot00, unk00, unk08, leaf: GUESS(low)
+// Slot00, unk00, unk08: GUESS(low) STANDIN
+// leaf: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -19,6 +20,8 @@ public:
     void* Invoke(std::int32_t a_arg);
 };
 
+// Stand-in layout: the real class derives from a polymorphic base that is not modelled here;
+// Slot00 stands in for that base's virtual table so the object has one.
 class hkLocalFrameGroup
 {
 public:

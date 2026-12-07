@@ -1,5 +1,5 @@
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original, from the pinned image listing.
+// Source exposure: mixed (CrashLogger-derived names; the pinned image listing).
+// Code origin: original, from the pinned image listing; names from the CrashLogger PDB, as labelled.
 // hkMemoryAllocator, BlockAlloc: CRASHLOGGER_PDB(59818@2026.10.24)
 // hkMemoryAllocator::~hkMemoryAllocator: CRASHLOGGER_PDB(59818@2026.10.24)
 // Functionaaa720: GUESS(low)
