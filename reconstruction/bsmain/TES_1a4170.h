@@ -9,14 +9,14 @@
 // Functionfd39a0: GUESS(low)
 // unk138, TESObjectCELL, cellFlags, cellGameFlags, cellState, NiAVObject, NiNode, AsNode, flags, NiRTTI, GetRTTI, GetCoordinates, TESActorBase, bhkWorld, GetbhkWorld, NiPoint3, x, y, z, NiColorA, TESObjectLAND, TESLandTexture, Actor, NiUpdateData, time, BSFixedString, data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectCELL::GetCell3D, TESWorldSpace::GetSkyCell, TESDataHandler::UnloadCell, NiAVObject::UpdateObjectUpwards, Actor::UpdateProcessLevel, GarbageCollector, GarbageCollector::Add: CRASHLOGGER_PDB(59818@2026.10.24)
-// ZERO, r, g, b, a: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// RemoveAll, AddHead: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// ZERO, r, g, b, a: GUESS(low); sibling headers declare the same names, and no body is taken from them
 // Sibling pins: permitted by AGENTS.md ('Keep private inputs private'): momusdigital/fnv_decomp@2b07cb3e and momusdigital/f3_decomp@f5bac1b5, both CC0-1.0.
 // Adapted bodies: SliceBSSimpleList::RemoveAll and SliceBSSimpleList::AddHead adapted from fnv_decomp
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bscore/bssimplelist.inl:62 (BSSimpleList::RemoveAll)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bscore/bssimplelist.inl:81 (BSSimpleList::AddHead)
-// SliceTESForm, SliceTESFullName, formID, inGameFormFlags, formType, GetFullName, TES::Function1a4030, TES::Function1a45c0, TES::Function1a4900, TES::Function1a4a30, TES::Function1a4b80, TES::Function1a5760, TES::Function1a5cd0, TES::Function1a6980, TES::Function1a6af0, TES::Function1a6dd0, TES::Function1a6ec0, TES::Function1a71c0, TESDataHandler, CellTestContext, SetGodMode, Function1b4140, Function1bae30, Function1bade0, Function1badf0, Function1aabb0, Function104dea0, Function2bcbf0, Function2b04b0, Function2b1af0, Function2b09e0, Function2b0f50, Function2aaa70, Function227120, Function227aa0, Function2c72b0, Function1acc70, Function1b56c0, Function1b5740, Function30e510, HasNoLandscape, GetCellAtGrid, IsCellLoaded, FloatToIntFloor, g_uGridsToLoad, g_TES, gExteriorbhkWorld, g_landTexCacheX, g_landTexCacheY, g_landTexCache, g_garbageCollector, g_unk2077750, g_unk2077768, NiRefObject, AsTriBasedGeom, GetChild1a6980, childrenData, childrenSize, triangleCount, SliceBSSimpleList, RemoveAll, AddHead, DeadCountItem, actor, count, item, next, unkD8, unk00..unk2B8, unk124, unkF4: GUESS(low)
+// SliceTESForm, SliceTESFullName, formID, inGameFormFlags, formType, TES::Function1a45c0, TES::Function1a4900, TES::Function1a4a30, TES::Function1a4b80, TES::Function1a5760, TES::Function1a5cd0, TES::Function1a6980, TES::Function1a6af0, TES::Function1a6dd0, TES::Function1a6ec0, TES::Function1a71c0, TESDataHandler, Function1aabb0, Function104dea0, Function2bcbf0, Function2b04b0, Function2b1af0, Function2b09e0, Function2b0f50, Function2aaa70, Function227120, Function227aa0, Function2c72b0, Function1acc70, Function1b56c0, Function1b5740, Function30e510, HasNoLandscape, GetCellAtGrid, IsCellLoaded, FloatToIntFloor, g_uGridsToLoad, g_TES, gExteriorbhkWorld, g_landTexCacheX, g_landTexCacheY, g_landTexCache, g_garbageCollector, g_unk2077750, g_unk2077768, NiRefObject, GetChild1a6980, childrenData, childrenSize, triangleCount, SliceBSSimpleList, DeadCountItem, actor, count, item, next, unkD8, unk00..unk2B8, unk124, unkF4: GUESS(low)
 // NiSourceTexture, Sky, TESWorldSpace: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// SliceBSTArray, worldSpaces, begin, end, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08: GUESS(low)
 #pragma once
 
 #include "../bscore/MemoryManager.h"
@@ -92,7 +92,6 @@ public:
     TESLandTexture* Function2aaa70(const NiPoint3& a_pos);
 };
 
-class NiGeometry;
 class NiNode;
 
 // RULE-EXCEPTION: R1, partial view of NiRTTI: this unit declares only the members it uses and its published symbols name the type with the struct keyword; NiControllerManager.h declares it as a class.
@@ -107,12 +106,6 @@ class NiAVObject : public NiRefObject
 public:
     virtual const NiRTTI* GetRTTI() const; // 10
     virtual NiNode* AsNode();              // 18
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual NiGeometry* AsTriBasedGeom(); // 48
     void UpdateObjectUpwards(NiUpdateData& a_data);
 
     std::uint8_t unk10[0xE4];           // 10
@@ -174,11 +167,6 @@ class SliceTESFullName
 {
 public:
     virtual ~SliceTESFullName();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual const char* GetFullName() const;
     std::uint64_t unk08;    // 08
 };
 static_assert(sizeof(SliceTESFullName) == 0x10, "SliceTESFullName size");
@@ -212,31 +200,6 @@ static_assert(offsetof(TESObjectCELL, formID) == 0x14, "TESObjectCELL::formID of
 static_assert(offsetof(TESObjectCELL, cellFlags) == 0x40, "TESObjectCELL::cellFlags offset");
 static_assert(offsetof(TESObjectCELL, cellState) == 0x44, "TESObjectCELL::cellState offset");
 static_assert(offsetof(TESObjectCELL, worldSpace) == 0x128, "TESObjectCELL::worldSpace offset");
-
-template <class T>
-class SliceBSTArray
-{
-public:
-    T* begin() const
-    {
-        T* result = nullptr;
-        if (size) {
-            result = data;
-        }
-        return result;
-    }
-    T* end() const
-    {
-        return !size ? nullptr : data + size;
-    }
-
-    T* data;               // 00
-    std::uint32_t capacity; // 08
-    std::uint32_t unk0C;   // 0C
-    std::uint32_t size;    // 10
-    std::uint32_t unk14;   // 14
-};
-static_assert(sizeof(SliceBSTArray<void*>) == 0x18, "SliceBSTArray size");
 
 template <class T>
 class SliceBSSimpleList
@@ -303,25 +266,11 @@ static_assert(sizeof(DeadCountItem) == 0x10, "DeadCountItem size");
 class TESDataHandler
 {
 public:
-    void Function1bae30();
-    std::uint32_t Function1bade0() const;
-    TESObjectCELL* Function1badf0(std::uint32_t a_index);
     void UnloadCell(TESObjectCELL* a_cell);
-
-    std::uint8_t unk00[0x6B8];
-    SliceBSTArray<TESWorldSpace*> worldSpaces;  // 6B8
 
     static TESDataHandler* singleton;
 };
 
-struct CellTestContext
-{
-    std::uint64_t startTime;
-    std::uint32_t testMask;
-};
-
-void SetGodMode(bool a_enable);
-std::uint32_t Function1b4140(CellTestContext* a_ctx, TESWorldSpace* a_world);
 extern std::uint32_t g_uGridsToLoad;
 extern std::uint32_t g_unk2077750;
 extern std::uint32_t g_unk2077768;
@@ -354,7 +303,6 @@ public:
         NiPointer<NiSourceTexture>& a_outTexture,
         bool a_arg3,
         bool a_noCache);
-    void Function1a4030(std::uint32_t a_testMask);
     void Function1a45c0(TESObjectCELL* a_cell);
     void Function1a4900();
     void Function1a4a30(TESActorBase* a_actor, std::int16_t a_count);
