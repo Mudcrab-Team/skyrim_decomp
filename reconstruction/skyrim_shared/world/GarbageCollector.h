@@ -20,7 +20,7 @@
 #include "../../bscore/BSSpinLock.h"
 #include "../../bscore/MemoryManager.h"
 
-struct PositionPlayerEvent;
+class PositionPlayerEvent;
 
 template <class T>
 class BSTEventSource;
@@ -81,24 +81,27 @@ struct BSTSingletonSDM : public BSTSingletonSDMBase<BSTSDMTraits<T, Singleton<T>
 
 // Reference-counted element classes. Only the reference count is declared.
 // RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
-struct BSAnimationGraphManager
+class BSAnimationGraphManager
 {
+public:
     std::uint8_t  unk00[0x08];  // 00
     volatile long refCount;     // 08
 };
 static_assert(offsetof(BSAnimationGraphManager, refCount) == 0x08, "BSAnimationGraphManager::refCount offset");
 
 // RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
-struct NiAVObject
+class NiAVObject
 {
+public:
     std::uint8_t  unk00[0x08];  // 00
     volatile long refCount;     // 08
 };
 static_assert(offsetof(NiAVObject, refCount) == 0x08, "NiAVObject::refCount offset");
 
 // RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
-struct BipedAnim
+class BipedAnim
 {
+public:
     volatile long refCount;       // 00
     std::uint8_t  unk04[0x2774];  // 04
 
@@ -107,36 +110,40 @@ struct BipedAnim
 static_assert(sizeof(BipedAnim) == 0x2778, "BipedAnim size");
 
 // RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
-struct QueuedFile
+class QueuedFile
 {
+public:
     std::uint8_t  unk00[0x08];  // 00
     volatile long refCount;     // 08
 };
 static_assert(offsetof(QueuedFile, refCount) == 0x08, "QueuedFile::refCount offset");
 
 // RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
-struct BSCloneReserver
+class BSCloneReserver
 {
+public:
     std::uint8_t  unk00[0x0C];  // 00
     volatile long refCount;     // 0C
 };
 static_assert(offsetof(BSCloneReserver, refCount) == 0x0C, "BSCloneReserver::refCount offset");
 
 // RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
-struct NavMesh
+class NavMesh
 {
+public:
     std::uint8_t  unk00[0x30];  // 00
     volatile long refCount;     // 30
 };
 static_assert(offsetof(NavMesh, refCount) == 0x30, "NavMesh::refCount offset");
 
-struct BSTempEffect;
+class BSTempEffect;
 
 // A smart pointer; as in the community smart pointers, copy assignment stores the pointer, then takes the reference.
 // RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 template <class T>
-struct BSTSmartPointer
+class BSTSmartPointer
 {
+public:
     T* ptr;  // 00
 
     BSTSmartPointer& operator=(const BSTSmartPointer& a_rhs)
@@ -162,11 +169,79 @@ struct BSTSmartPointer
     }
 };
 
-// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
+// Same text as the NiPointer template in unmapped/support/NiPointer.h.
 template <class T>
-struct NiPointer
+class NiPointer
 {
-    T* ptr;  // 00
+public:
+    NiPointer() noexcept : _ptr(nullptr) {}
+
+    explicit NiPointer(T* a_ptr) noexcept : _ptr(a_ptr)
+    {
+        if (_ptr) {
+            _ptr->IncRefCount();
+        }
+    }
+
+    NiPointer(const NiPointer& a_rhs) : _ptr(a_rhs._ptr)
+    {
+        if (_ptr) {
+            _ptr->IncRefCount();
+        }
+    }
+
+    ~NiPointer()
+    {
+        if (_ptr) {
+            _ptr->DecRefCount();
+        }
+    }
+
+    NiPointer& operator=(T* a_ptr)
+    {
+        if (_ptr != a_ptr) {
+            T* oldPtr = _ptr;
+            if (a_ptr) {
+                a_ptr->IncRefCount();
+            }
+            _ptr = a_ptr;
+            if (oldPtr) {
+                oldPtr->DecRefCount();
+            }
+        }
+        return *this;
+    }
+
+    NiPointer& operator=(const NiPointer& a_rhs)
+    {
+        T* oldPtr = _ptr;
+        T* newPtr = a_rhs._ptr;
+        if (oldPtr != newPtr) {
+            if (newPtr) {
+                newPtr->IncRefCount();
+            }
+            _ptr = newPtr;
+            if (oldPtr) {
+                oldPtr->DecRefCount();
+            }
+        }
+        return *this;
+    }
+
+    T* get() const noexcept { return _ptr; }
+    T* operator->() const noexcept { return _ptr; }
+    operator T*() const noexcept { return _ptr; }
+    explicit operator bool() const noexcept { return _ptr != nullptr; }
+
+    void reset()
+    {
+        if (_ptr) {
+            _ptr->DecRefCount();
+        }
+        _ptr = nullptr;
+    }
+
+    T* _ptr;  // 00
 };
 
 // RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
@@ -177,8 +252,9 @@ struct ArrayBase64e070
 };
 
 template <class T>
-struct BSTArray
+class BSTArray
 {
+public:
     T*              data;      // 00
     std::uint32_t   capacity;  // 08
     std::uint32_t   unk0C;     // 0C

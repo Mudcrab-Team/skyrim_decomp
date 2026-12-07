@@ -1,11 +1,15 @@
 // Source exposure: mixed (community headers, symbol tables, sibling source, and the pinned image listing).
-// Code origin: original declarations and layout from the pinned image listing and cited sources.
+// Code origin: adapted in part: NiTLargeArray::SetAt, NiTLargeArray::AddFirstEmpty and NiTMapBase::RemoveAt come from momusdigital/fnv_decomp@2b07cb3e (labelled below); the other declarations and the layout are original, from the pinned image listing and cited sources.
+// Names from the 2013 map and the Fallout 4 database are permitted by the 2026-11-22 decision in docs/authorizations.md.
+// Sibling pins: permitted by AGENTS.md, 'Keep private inputs private'.
+// Sibling Gamebryo-folder reconstructions: permitted by docs/authorizations.md, 'Community and sibling source decisions' (2026-11-24).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e include/NiStream.h:24
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nimain/nistream.cpp (NiTLargeArray::SetAt, AddFirstEmpty)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nimain/nitmapbase.inl (NiTMapBase::RemoveAt)
 // Adapted inline helpers from CharmedBaryon/CommonLibSSE-NG@b93280e (MIT): include/RE/N/NiSmartPointer.h (NiPointer::operator*), include/RE/N/NiTCollection.h (NiTMallocInterface::Allocate, Deallocate), include/RE/N/NiTArray.h (NiTLargeArray::~NiTLargeArray, NiTArray::~NiTArray), include/RE/B/BSTArray.h (BSTSmallArrayHeapAllocator::data)
 // Labels: v2
+// NiTLargeArray::SetAt, NiTLargeArray::AddFirstEmpty, NiTMapBase::RemoveAt: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // NiStream, NiBinaryStream, NiFile, NiObjectGroup, NiObject, NiRefObject, NiPointer, NiTLargeArray, NiTLargeObjectArray, NiTLargePrimitiveArray, BSTArrayBase::IAllocatorFunctor, NiTMapItem, NiTMapBase, NiTPointerMap, NiTPrimitiveArray, NiRTTI, BSFixedString, BSScrapArrayAllocator, BSTArrayBase, BSTSmallArrayHeapAllocator, BSTSmallArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiStream::RegisterFixedString, ::RegisterSaveObject, ::ChangeObject, ::GetLinkIDFromObject, ::SaveLinkID, ::LoadHeader, ::SaveHeader, ::LoadStream, ::SaveStream, ::RegisterObjects, ::LoadTopLevelObjects, ::SaveTopLevelObjects, ::LoadObject, ::PreSaveObjectSizeTable, ::SaveObjectSizeTable, ::LoadObjectSizeTable, ::unk20E, ::unk2D8, ::unk2DC, ::unk2F0, ::unk2F8, ::unk300, ::unk304, ::unk308: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiStream::Load, ::Save, ::RemoveAllObjects, ::LoadRTTI, ::SaveRTTI, ::FreeLoadData, ::SaveCString, ::LoadFixedString, ::SaveFixedString, ::LoadObjectGroups, ::UpdateObjectGroups, ::GetGroupFromID, ::RegisterLoader, ::UnregisterLoader, ::UnregisterPostProcessFunction, ::_SDMInit, ::LoadRTTIString: SYMBOLS(tesv-2013-map)
@@ -1089,7 +1093,7 @@ public:
     virtual bool SaveObjectSizeTable(std::uint32_t a_size);                 // 16
     virtual bool LoadObjectSizeTable();                                     // 17
 
-    // noinline: the 2013 map lists NiStream::RemoveAllObjects as a function of its own.
+    // noinline: SYMBOLS(tesv-2013-map); the 2013 map lists NiStream::RemoveAllObjects as a separate function
     __declspec(noinline) void RemoveAllObjects();
     std::uint32_t Functionee4480(float* a_stats);
     bool Functionee4630();
@@ -1104,7 +1108,7 @@ public:
     static void UnregisterPostProcessFunction(NiStreamPostProcessFn a_func);
     static void _SDMInit();
     static NiObject* CreateObjectByRTTI(const char* a_className);
-    // noinline: the 2013 map lists NiStream::FreeLoadData as a function of its own.
+    // noinline: SYMBOLS(tesv-2013-map); the 2013 map lists NiStream::FreeLoadData as a separate function
     __declspec(noinline) void FreeLoadData();
     void LoadRTTIString(char* a_out);
     bool LoadRTTI();
