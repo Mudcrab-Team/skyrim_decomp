@@ -2,11 +2,11 @@
 // Code origin: original C++ for the observed camera state notifications and read lock lifetime.
 // 0x8fb5a0 PlayerCamera::UpdateThirdPerson
 // CI hash: 0x8fb5a0 ?UpdateThirdPerson@PlayerCamera@@QEAAX_N@Z
-// Adapted bodies: the TestBit body is adapted from the sibling helper cited on the Sibling source line (momusdigital/f3_decomp@f5bac1b5, CC0-1.0); the name TestBit is local, the sibling does not declare it. UpdateThirdPerson is original.
+// Adapted bodies: TestBit, name and body taken from the sibling helper cited on the Sibling source line (momusdigital/f3_decomp@f5bac1b5, CC0-1.0); UpdateThirdPerson is original.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422
 // Cookbook: 0x8fb5a0 16
 // kIsAMountBit: GUESS(low); local name for the bit index that the community flag Actor::BOOL_FLAGS::kIsAMount names.
-// TestBit: GUESS(low); local name for the bit helper.
+// TestBit: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); sibling name and body, identity with any function of this image unproven
 #include "PlayerCamera_8fb5a0.h"
 
 namespace {
