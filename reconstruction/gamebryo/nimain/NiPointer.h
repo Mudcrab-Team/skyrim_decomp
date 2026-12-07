@@ -9,7 +9,7 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004a0000_o2.cpp:40412 (similar body: NiPointer::operator*)
 // Adapted bodies: NiRefObject::{IncRefCount, DecRefCount} (src/RE/N/NiRefObject.cpp), NiPointer::{~NiPointer, operator=, operator*} (include/RE/N/NiSmartPointer.h)
 // NiRefObject, NiPointer, _refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ms_totalObjects, unk0C: GUESS(low)
+// ms_totalObjects, unk0C, count: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -36,7 +36,6 @@ public:
     void DecRefCount()
     {
         // Reference counts are updated atomically across engine threads.
-        // count: GUESS(low); the original plausibly holds the new count in a local before the test.
         long count = _InterlockedDecrement(reinterpret_cast<volatile long*>(&_refCount));
         if (count == 0) {
             DeleteThis();
