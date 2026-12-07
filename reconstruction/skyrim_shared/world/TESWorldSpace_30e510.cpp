@@ -5,6 +5,8 @@
 // Adapted bodies: GetOffsetData follows the FNV sibling body cited below; Function312f10 follows the F3 sibling body cited below (CC0-1.0); the sibling names differ from these names, so the names carry the labels of the header.
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesworldspace.cpp:1089
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00500000_o2.cpp:37295
+// TESWorldSpace::GetOffsetData: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0) ; labels the body
+// TESWorldSpace::Function312f10: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0) ; labels the body
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x30ebe0 TESWorldSpace::ReleaseCell
 // CI hash: 0x30ebe0 ?ReleaseCell@TESWorldSpace@@QEAAXPEAVTESObjectCELL@@@Z

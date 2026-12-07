@@ -13,8 +13,8 @@ inline BSTSmartPointer<T>::~BSTSmartPointer()
 {
     T* raw = ptr;
     if (raw) {
-        // other threads share this reference count
-        const long count = _InterlockedDecrement(reinterpret_cast<volatile long*>(&raw->refCount));
+        // atomic release of the reference
+        const long count = _InterlockedDecrement(&raw->refCount);
         if (count == 0) {
             delete raw;
         }
@@ -27,13 +27,13 @@ inline void BSTSmartPointer<T>::Reset(T* a_ptr)
     if (ptr != a_ptr) {
         T* old = ptr;
         if (a_ptr) {
-            // other threads share this reference count
-            _InterlockedIncrement(reinterpret_cast<volatile long*>(&a_ptr->refCount));
+            // atomic increment of the reference count
+            _InterlockedIncrement(&a_ptr->refCount);
         }
         ptr = a_ptr;
         if (old) {
-            // other threads share this reference count
-            const long count = _InterlockedDecrement(reinterpret_cast<volatile long*>(&old->refCount));
+            // atomic release of the old reference
+            const long count = _InterlockedDecrement(&old->refCount);
             if (count == 0) {
                 delete old;
             }

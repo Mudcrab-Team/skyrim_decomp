@@ -23,7 +23,7 @@ class BSTask
 {
 public:
     virtual ~BSTask();
-    std::int32_t refCount;
+    long refCount;
     std::uint32_t unknown0C;
     std::uint64_t unknown10;
 };

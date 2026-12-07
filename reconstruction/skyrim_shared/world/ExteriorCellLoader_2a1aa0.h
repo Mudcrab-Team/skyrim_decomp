@@ -1,15 +1,16 @@
-// Build sse-steam-1-7-104. Source exposure: mixed (community headers, symbol tables, sibling names, and the pinned image listing).
-// Code origin: original declarations; community and sibling names as labelled below.
+// Build sse-steam-1-7-104. Source exposure: mixed (community headers, symbol tables, and the pinned image listing).
+// Code origin: original declarations; community names as labelled below.
 // Names from the 2013 map and the Fallout 4 database are permitted by the 2026-11-22 decision in docs/authorizations.md.
 // Declarations derived from powerof3/CommonLibSSE are GPL-3.0 (full text: licenses/CommonLibSSE-GPL-3.0.txt).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Labels: v2
 // ExteriorCellLoader::lock, ExteriorCellLoader::queuedCellMap, ExteriorCellLoader::QueueCellLoad: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
-// ExteriorCellLoader, ExteriorCellLoader::ExteriorCellLoader, ExteriorCellLoader::~ExteriorCellLoader, ExteriorCellLoader::Initialize, ExteriorCellLoader::Release, ExteriorCellLoader::ClearData, ExteriorCellLoader::CellIsQueued, ExteriorCellLoader::PostProcessCompletedTasks, ExteriorCellLoader::TryCancelTasks, ExteriorCellLoader::WaitForTasks, ExteriorCellLoader::RemoveCell, ExteriorCellLoader::QueuedCellCount, ExteriorCellLoader::LoadCellData, ExteriorCellLoader::AttachLoadedCell, EXTERIOR_CELL_DATA: SYMBOLS(tesv-2013-map)
+// ExteriorCellLoader, ExteriorCellLoader::ExteriorCellLoader, ExteriorCellLoader::~ExteriorCellLoader, ExteriorCellLoader::Initialize, ExteriorCellLoader::Release, ExteriorCellLoader::ClearData, ExteriorCellLoader::CellIsQueued, ExteriorCellLoader::PostProcessCompletedTasks, ExteriorCellLoader::TryCancelTasks, ExteriorCellLoader::WaitForTasks, ExteriorCellLoader::QueuedCellCount, ExteriorCellLoader::LoadCellData, ExteriorCellLoader::AttachLoadedCell, EXTERIOR_CELL_DATA: SYMBOLS(tesv-2013-map)
 // ExteriorCellLoader::GetQueuedCell, ExteriorCellLoader::QQueuedCells, CELL_LOAD_DATA: SYMBOLS(fo4-pdb)
 // ExteriorCellLoader::FinishLoadingAllQueuedCells: CRASHLOGGER_PDB(59818@2026.10.24)
 // SetAtImpl, QTerminatorAddr, RemoveAtImpl, BSTScatterTableKernel, EntryType, Key, Value, uiSize, uiFree, uiLastFree, pNext: SYMBOLS(tesv-2013-map) STANDIN
 // IOManager, Grow, Remove, pSentinel, pTable, unk00, unk18, state, g_ioManager, g_exteriorCellLoader, g_scatterTableSentinel, g_worldCellMapLock: GUESS(low) STANDIN
+// Function2a25e0, Function2a2680: GUESS(low)
 // Function2a2d60, SkipFreeRange, FindEntry, ContainsEntry: GUESS(low) STANDIN
 #pragma once
 
@@ -264,8 +265,8 @@ public:
     std::uint32_t TryCancelTasks();                                                          // 0x2a2030
     void WaitForTasks();                                                                     // 0x2a2210
     void PostProcessCompletedTasks();                                                        // 0x2a2400
-    void RemoveCell(std::int16_t a_x, std::int16_t a_y);                                     // 0x2a25e0
-    void RemoveCell(std::uint32_t a_formID);                                                 // 0x2a2680
+    void Function2a25e0(std::int16_t a_x, std::int16_t a_y);                                 // 0x2a25e0
+    void Function2a2680(std::uint32_t a_formID);                                             // 0x2a2680
     std::uint32_t QueuedCellCount() const;                                                   // 0x2a26f0
     void FinishLoadingAllQueuedCells();                                                      // 0x2a2700
     void LoadCellData(EXTERIOR_CELL_DATA& a_data);                                           // 0x2a2740

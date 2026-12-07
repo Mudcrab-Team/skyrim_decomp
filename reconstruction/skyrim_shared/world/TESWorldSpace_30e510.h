@@ -1,24 +1,24 @@
-// Source exposure: mixed (binary-analysis of the pinned image, community-headers, symbol-tables, sibling-fnv).
+// Source exposure: mixed (binary-analysis of the pinned image, community-headers, symbol-tables, sibling-fnv, sibling-f3).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: adapted in part: GetParentWorld, GetParentUseFlag and the NiTMapBase methods are adapted from the sibling bodies cited and labelled below; the rest is an original shared header for TESWorldSpace.obj from pinned layout observations and cited declarations.
+// Code origin: adapted in part: the bodies in the Adapted bodies line are adapted from the sibling lines cited below; the rest is an original shared header for TESWorldSpace.obj from pinned layout observations and cited declarations.
 // Sources permitted: sibling pins (AGENTS.md, 'Keep private inputs private'); sibling Gamebryo-folder reconstructions (docs/authorizations.md, 'Community and sibling source decisions', 2026-11-24); 2013 map and Fallout 4 database names (2026-11-22 decision in docs/authorizations.md).
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceshadermenuunpack.cpp (similar generic body: NiRefObject::IncRefCount; CC0-1.0)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_006c0000_o2.cpp (similar generic body: NiTMapBase::NiTMapBase; CC0-1.0)
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00d40000_o2.cpp (similar generic body: NiTMapBase::GetAt; CC0-1.0)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_005c0000_o2.cpp (similar generic body: NiTMapBase::GetAt; CC0-1.0)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/nimain/nitmapbase.inl (similar generic body: NiTMapBase::SetAt; CC0-1.0)
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/niconsolerenderer/nid3dshaderfactory.cpp (similar generic body: NiTMapBase::GetFirstPos; CC0-1.0)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/tallgrassshaderproperty_decls.h (similar generic body: NiTMapBase::GetFirstPos; CC0-1.0)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/fallout_shared/tesworldspace.cpp (similar generic body: TESWorldSpace::GetParentWorld; CC0-1.0)
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesworldspace.cpp:81
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesworldspace.cpp:1089
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nimain/nitmapbase.inl:46
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00500000_o2.cpp:37295
+// Adapted bodies: TESWorldSpace::GetParentWorld, TESWorldSpace::GetParentUseFlag, NiTMapBase::NiTMapBase, NiTMapBase::GetAt, NiTMapBase::SetAt, NiTMapBase::GetFirstPos (CC0-1.0; each Sibling source line gives the sibling line)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_006c0000_o2.cpp:8573 (adapted: NiTMapBase::NiTMapBase; CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00d40000_o2.cpp:4429 (adapted: NiTMapBase::GetAt; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_005c0000_o2.cpp:28283 (adapted: NiTMapBase::GetAt; CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nimain/nitmapbase.inl:46 (adapted: NiTMapBase::SetAt; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/nimain/nitmapbase.inl:46 (adapted: NiTMapBase::SetAt; CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/niconsolerenderer/nid3dshaderfactory.cpp:43 (adapted: NiTMapBase::GetFirstPos; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/tallgrassshaderproperty_decls.h:33 (adapted: NiTMapBase::GetFirstPos; CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesworldspace.cpp:81 (adapted: TESWorldSpace::GetParentWorld; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/fallout_shared/tesworldspace.cpp:28 (adapted: TESWorldSpace::GetParentWorld; CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesworldspace.cpp:960 (adapted: TESWorldSpace::GetParentUseFlag; CC0-1.0)
 // TESWorldSpace, TESForm, BaseFormComponent, TESFullName, TESModel, TESTexture, TESObjectCELL, TESObjectREFR, TESFile, TESClimate, TESWaterForm, BGSTerrainManager, BSPortalGraph, BGSLightingTemplate, BGSMusicType, BGSEncounterZone, BGSLocation, BGSLargeRefData, NiNode, NiAVObject, ShadowSceneNode, NiPoint2, BSString, BSFixedString, NiTPointerMap, NiTMapBase, BSTHashMap, BSTScatterTable, BSTArray, BSSimpleList, WORLD_MAP_DATA, WORLD_MAP_OFFSET_DATA, ShortPoint, CellID, FormType, FormID, TESDataHandler, TESRegionList, TESRegion, TESRegionDataList, TESRegionDataManager, TESRegionDataMap, TESRegionPointList, BSReadWriteLock, BSWriteLockGuard: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // sourceFiles, formFlags, formID, inGameFormFlags, formType, fullName, model, textures, addons, numTextures, numAddons, cellMap, persistentCell, terrainManager, climate, flags, unk0A1, parentUseFlags, fixedCenter, fixedPersistentRefMap, mobilePersistentRefs, overlappedMultiboundMap, skyCell, locationMap, portalGraph, unk138, unk140, multiBoundNode, portalSharedNode, parentWorld, lightingTemplate, worldWater, lodWater, lodWaterHeight, unk180, worldMapData, worldMapOffsetData, musicType, minimumCoords, maximumCoords, editorID, defaultLandHeight, defaultWaterHeight, distantLODMult, encounterZone, location, canopyShadowTexture, waterEnvMap, largeRefData, unk2E0, unk2E8, unk318, northRotation, maxHeightData, cellFlags, GetCoordinates, IsInteriorCell, value, DecRefCount, GetFormID, unk10, unk78, get: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // OFFSET_DATA, offsetDataMap: SYMBOLS(fo4-pdb) CRASHLOGGER_PDB(59818@2026.10.24)
 // GetOffsetData, GetMapNameForLocation, AddCell, ReleaseCell, ClearMultiBoundRefs, GetKeyForWorldCoord: SYMBOLS(tesv-2013-map) SYMBOLS(fo4-pdb)
 // PARENT_USE_FLAG, PU_LAND, PU_LOD, PU_MAP, PU_WATER, PU_CLIMATE, PU_IMAGESPACE, GetParentWorld, GetParentUseFlag, GetAt, SetAt, KeyToHashIndex, IsKeysEqual, SetValue, ClearValue, NewItem, DeleteItem, GetFirstPos, GetNext, RemoveAll, SetName: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// NiTMapBase::NiTMapBase: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
 // Enabled, Disabled, Next, g_dataHandler, g_worldSpaceLock, g_shadowSceneNode, kDefaultCellName, EmptyFixedString, Function30e960, IsPersistentCell, SetExteriorWorldSpace, hashValue, Insert, Contains, Remove, ClearAndDestroyValues, table, BSCRC32, unk08, unk00, unk14, unk48, unkC4, objectReference, position, GetExtents, PushFront, NiAlloc, BSPointerHandle, CreateRefHandle, HandleOverlapsCell, NiTMapItem, hashSize, hashTable, count, BSSimpleListClear, BSSimpleListNode, key, Function30efb0, Function30feb0, Function310060, Function3106f0, Function310830, Function312f10, Function30fe40, Add, FindIndex, RemoveRange, RemoveEntry, sharedNode, worldID, AttachSceneNode, isTemporary, Deallocate, AsHandleRef, Function259200, Function2bb150, Function2bbc80, Function2d6f80, Function1ce8b0, Function3134a0, Function1cdd10, Function313ae0, unk2A0, unk2E9, unk41, unk000, unk1B, GetValue, freeAndGood: GUESS(low)
 #pragma once
 

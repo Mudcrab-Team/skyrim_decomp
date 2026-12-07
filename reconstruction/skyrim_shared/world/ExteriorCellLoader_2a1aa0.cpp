@@ -1,5 +1,5 @@
-// Build sse-steam-1-7-104. Source exposure: mixed (community headers, symbol tables, sibling names, and the pinned image listing).
-// Code origin: original declarations; community and sibling names as labelled below.
+// Build sse-steam-1-7-104. Source exposure: mixed (community headers, symbol tables, and the pinned image listing).
+// Code origin: original declarations; community names as labelled below.
 // Declarations derived from powerof3/CommonLibSSE are GPL-3.0 (full text: licenses/CommonLibSSE-GPL-3.0.txt).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x2a1950 ExteriorCellLoader::CellIsQueued
