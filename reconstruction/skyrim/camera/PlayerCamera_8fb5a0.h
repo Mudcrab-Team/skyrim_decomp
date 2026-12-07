@@ -6,7 +6,6 @@
 // extraList, boolFlags, LockForRead, UnlockForRead, ExtraDataType, kInteraction: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Begin, End, Update, GetRotation, GetTranslation, SaveGame, LoadGame, Revert, SetCameraHandle, Unk_0A, BGSSaveFormBuffer, BGSLoadFormBuffer, BSTSmartPointer, NiQuaternion, NiPoint3, RefHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Function6abb10, Function1573e0, singleton, actorPrefix, cameraPrefix, unk90, lock, storage: GUESS(low)
-// Actor::BOOL_FLAGS::kIsAMount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); supplies the name and meaning of the observed bit index.
 #pragma once
 
 #include <cstddef>

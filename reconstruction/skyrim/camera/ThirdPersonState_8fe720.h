@@ -5,6 +5,7 @@
 // ThirdPersonState::UpdateRotation, rotation, targetYaw, currentYaw, freeRotation, applyOffsets: CRASHLOGGER_PDB(59818@2026.10.24)
 // Character::GetRotationX: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // ActorPointer, Function6abb10, Function8fb240, NiQuaternion::FromEulerAnglesXYZ, PlayerCharacter::singleton, unknown layout members and earlier unmodeled vtable signatures: GUESS(low)
+// NiRefObject::refCount: GUESS(low); local spelling of the community reference counter.
 #pragma once
 
 #include <cstddef>
@@ -24,6 +25,7 @@ class NiRefObject
 public:
     virtual ~NiRefObject();
     virtual void DeleteThis();
+    // volatile: the community declaration uses an atomic reference counter at this field.
     volatile long refCount;
 };
 

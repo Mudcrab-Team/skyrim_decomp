@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: minimal layout declarations for the locally observed function, with community names and signatures.
 // PlayerCameraTransitionState, PlayerCameraTransitionState::GetRotation, NiNode, NiAVObject, NiRefObject, NiRefObject::DeleteThis, NiRefObject::_refCount, NiPointer, NiPoint3, NiTransform, NiTransform::rotate, NiAVObject::world, NiMatrix3, TESCameraState, TESCameraState::camera, TESCameraState::Begin, TESCameraState::End, TESCameraState::Update, TESCameraState::GetRotation, TESCameraState::GetTranslation, BSTSmartPointer, NiQuaternion: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESCamera, NiMatrix3::entry, NiQuaternion::w, NiQuaternion::x, NiQuaternion::y, NiQuaternion::z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESCamera::GetNode: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // NiQuaternion::FromRotation, NiAVObject::unk10, NiPointer::pointer, TESCameraState::unk08, TESCameraState::unk18, neutralCameraRotation: GUESS(low)
 #pragma once
