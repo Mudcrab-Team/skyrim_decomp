@@ -1,22 +1,10 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; symbol files; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // QueuedCharacter, QueuedCharacter::QueuedCharacter: CRASHLOGGER_PDB(59818@2026.10.24)
-// QueuedActor: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
 // unk2E0, unk2E8: GUESS(low)
 #pragma once
 
-#include "bssystem/QueuedReference.h"
-
-// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
-class QueuedActor : public QueuedReference
-{
-public:
-    QueuedActor(BSPointerHandle<TESObjectREFR> a_ref, std::uint32_t a_priority) :
-        QueuedReference(a_ref, a_priority)
-    {
-    }
-    ~QueuedActor() override;
-};
+#include "bssystem/QueuedActor_198630.h"
 
 class QueuedCharacter : public QueuedActor
 {
