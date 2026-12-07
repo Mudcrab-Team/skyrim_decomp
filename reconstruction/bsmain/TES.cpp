@@ -339,7 +339,8 @@ void TES::UpdateFadeNodesForAttachedCells()
 }
 
 // Unloads the buffered interior cells that nothing holds and returns how many went.
-std::uint32_t TES::PurgeInteriorBuffer(bool a_checkAttached)
+// noinline: the CrashLogger symbol list has TES::PurgeInteriorBuffer as a function of its own, as labelled in TES.h.
+__declspec(noinline) std::uint32_t TES::PurgeInteriorBuffer(bool a_checkAttached)
 {
     std::uint32_t purged = 0;
     for (std::uint32_t i = 0; i < iTempInteriorBufferSize; ++i) {
