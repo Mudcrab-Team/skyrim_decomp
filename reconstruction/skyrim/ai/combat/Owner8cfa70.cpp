@@ -7,8 +7,8 @@
 #include "Owner8cfa70.h"
 
 // guess: same compiled code as matched 0x89d8a0 apart from relocated fields; its role here is not established.
-// String literal: EXE_RTTI; the class name's type descriptor (build sse-steam-1-7-104) is at RVA 0x2145568
-// The literal names a class other than this unit's stand-in; that is intended.
+// String literal: EXE_RTTI; the string is a class name from the pinned image's RTTI, as PROVENANCE.md and code-rules "Evidence sources" allow.
+// Stand-in class: GUESS(low); the string is observed text this function returns, and this unit's class is not established.
 unsigned int Owner8cfa70::Function8cfa70()
 {
     static unsigned int uiclassType = [] {
