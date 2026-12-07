@@ -101,7 +101,7 @@ extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(BSCriticalS
 extern "C" __declspec(dllimport) int __stdcall ReleaseSemaphore(void* a_handle, long a_releaseCount, long* a_previousCount) noexcept;
 extern "C" __declspec(dllimport) std::uint32_t __stdcall WaitForSingleObject(void* a_handle, std::uint32_t a_milliseconds) noexcept;
 
-extern volatile long g_pendingCount;
+extern long g_pendingCount;
 extern void* g_semaphore;
 
 class NiStreamBackgroundTask
