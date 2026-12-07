@@ -4,6 +4,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // BSTaskManagerThread, BSTaskManagerThread::dtor_deleting: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSTaskThread: SYMBOLS(fo4-pdb) STANDIN
+// BSTaskThread::~BSTaskThread: SYMBOLS(tesv-2013-map)
 // BSThread, BSThread::~BSThread: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
 // CloseHandle: OBSERVED; the kernel32 import
 // taskEvent, pauseSemaphore, bExit, unk08, unk68: GUESS(low)
@@ -31,7 +32,7 @@ static_assert(sizeof(BSThread) == 0x50, "BSThread size");
 class BSTaskThread : public BSThread
 {
 public:
-    BSTaskThread() {}
+    BSTaskThread();
     ~BSTaskThread() override
     {
         CloseHandle(taskEvent);
