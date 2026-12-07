@@ -14,6 +14,8 @@
 // TES::PurgeBufferedCells: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TES::PurgeInteriorBuffer, TES::UpdateFadeNodesForAttachedCells: CRASHLOGGER_PDB(59818@2026.10.24)
 // TES::Function1a18f0, TES::Function1ab460, TES::Function1ab800, TES::Function1a5d30, g_tes, unknown80, unknownD0, unknown135: GUESS(low)
+// TES::Function1a18a0: GUESS(low); the callees are known only by position
+// TES::Function1aa300: GUESS(low); the stored values, the destination block and the callee are known only by position
 #pragma once
 
 #include "../skyrim_shared/world/ExteriorCellLoader.h"
@@ -45,6 +47,8 @@ public:
     std::uint32_t PurgeInteriorBuffer(bool a_checkAttached);
     void PurgeBufferedCells();
     void UpdateFadeNodesForAttachedCells();
+    TESObjectCELL* Function1a18a0();
+    void Function1aa300();
 
     unsigned char unknown00[0x78];
     GridCellArray* gridCells;         // 078

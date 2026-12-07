@@ -79,6 +79,26 @@ public:
     static float Function41f410(float a_value, bool a_flag);
     std::uint32_t* Function756cb0(std::uint32_t* a_out) const;
     void Function697450(Node697450* a_node, bool a_flag);
+    // Function6d6780: GUESS(low)
+    bool Function6d6780(std::uint32_t a_arg);
+    // Function6d9250: GUESS(low)
+    std::uint32_t Function6d9250();
+    // Function6cba30: GUESS(low)
+    bool Function6cba30();
+    // Function748fe0: GUESS(low)
+    void Function748fe0(std::int32_t a_arg);
+    // Function7568c0: GUESS(low)
+    void Function7568c0(bool a_flag);
+    // AddShout_1406B0D80: CRASHLOGGER_PDB(59818@2026.10.24)
+    bool AddShout_1406B0D80(void* a_arg);
+    // Function6d4200: GUESS(low)
+    bool Function6d4200(void* a_arg);
+    // Function75e030: GUESS(low)
+    void Function75e030();
+    // sub_1406226C0: CRASHLOGGER_PDB(59818@2026.10.24)
+    void sub_1406226C0(void* a_arg, float a_valueA, float a_valueB);
+    // AttachArrow_1406D1A90: CRASHLOGGER_PDB(59818@2026.10.24)
+    void AttachArrow_1406D1A90();
 
     std::uint8_t pad14[0x84];  // 14
     std::uint64_t unknown98;   // 98

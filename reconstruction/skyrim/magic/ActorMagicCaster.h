@@ -31,6 +31,7 @@
 #include <cstddef>
 
 class MagicItem;
+class BSFixedString;
 
 namespace MagicSystem { enum class SoundID : int; }
 
@@ -140,8 +141,20 @@ public:
     virtual void ClearMagicNode();  // compared: 0x5c2b80
     virtual void SetDualCasting(bool a_set);  // compared: 0x5c3110
     virtual void PrepareSound(MagicSystem::SoundID a_sound, MagicItem* a_spell);  // compared: 0x5c1800
+    virtual void vslot_60();
+    virtual void vslot_68();
+    virtual void vslot_70();
+    virtual void vslot_78();
+    virtual void vslot_80(MagicItem* a_spell);
+    virtual void vslot_88();
+    virtual void vslot_90();
+    virtual void vslot_98();
+    virtual void vslot_A0(MagicItem* a_spell);
     void Cast();  // compared: 0x5cdb80
     void Function5c15e0();  // compared: 0x5c15e0
+    BSFixedString* Function5c12a0();  // compared: 0x5c12a0
+    void sub_14054C6B0(MagicItem* a_spell, void* a_arg3, bool a_arg4);  // compared: 0x5ca5e0
+    void Function5caca0(float a_arg1, std::uint32_t* a_arg2, void* a_arg3, bool a_arg4, bool a_arg5);
     void PlaySpellSound(MagicSystem::SoundID a_sound, MagicItem* a_spell);
     void StartCast(std::uint32_t a_flag);
 

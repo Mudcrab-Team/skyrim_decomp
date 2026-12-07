@@ -68,11 +68,6 @@ extern Actor* bodyPartOverrideActor;
 
 extern BGSBodyPartData* defaultBodyPartData;
 
-static bool TestBit(std::uint32_t a_flags, std::uint32_t a_bit)
-{
-    return ((a_flags >> a_bit) & 1) != 0;
-}
-
 bool Actor::IsAlarmed()
 {
     return currentProcess && currentProcess->unk20 && currentProcess->unk20->unk24 == 0x15;
@@ -114,7 +109,7 @@ void Actor::UpdateFadeSettings(bhkCharacterController* a_controller)
 {
     if (a_controller) {
         const NiAVObject* node = Get3D2();
-        const bool        far  = node ? TestBit(node->flags, 20) : true;
+        const bool        far  = node ? ((node->flags >> 20) & 1u) != 0 : true;
         const auto        bit  = static_cast<std::uint32_t>(CHARACTER_FLAGS::kFarAway);
         const auto        word = static_cast<std::uint32_t>(a_controller->flags);
         if (far) {

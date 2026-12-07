@@ -1,8 +1,10 @@
 // Source exposure: binary-analysis
 // Code origin: original; pinned-image observations, inferred ownership
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
 // TESObjectREFR: GUESS(low) STANDIN; owner inferred from nearby named functions and body shape
-// MagicTarget, BGSKeyword, GetMagicTarget, HasMagicEffectWithKeyword: GUESS(low); provisional names and shapes
+// MagicTarget, BGSKeyword: GUESS(low); provisional names and shapes
+// GetMagicTarget, HasMagicEffectWithKeyword: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); names from CommonLibSSE-NG.
 #pragma once
 #include <cstdint>
 

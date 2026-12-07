@@ -293,6 +293,7 @@ public:
     bhkCharacterController* GetCharController();
     float GetHeight() const;
     void  SetHeight(float a_height);
+    void* Function6ff550(void* a_actor, void* a_target);
 
     std::uint8_t           pad00[0x20];   // 00
     MiddleHighProcessData* middleHigh;    // 20
@@ -594,6 +595,15 @@ public:
     void SetAvoidanceDisabled(bool a_set);  // compared: 0x675350
     void UseSkill(ActorValue a_av, float a_points, TESForm* a_arg3);  // compared: 0x6990e0
     void AddPerk(BGSPerk* a_perk, std::uint32_t a_rank = 0);  // compared: 0x69f8e0
+    // Actor::GetLineOfSightImplementation: CRASHLOGGER_PDB(59818@2026.10.24)
+    bool GetLineOfSightImplementation(TESObjectREFR* a_target, std::uint32_t a_arg3);
+    // Actor::Func120_140609B20: CRASHLOGGER_PDB(59818@2026.10.24)
+    bool Func120_140609B20(void* a_arg2);
+    bool Function2FD3F0();
+    bool Function673bb0();
+    bool Function8ae7d0();
+    static bool Function9ff820(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4);
+    static bool Function9ff880(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4);
     bool Function681d60() const;
     float GetHeight() const;
 };

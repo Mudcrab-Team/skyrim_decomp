@@ -55,6 +55,11 @@ void Function5267c0(void* a_arg);
 void Function1b3290(TES** a_tes);
 void Functioncdd6d0(MemoryManager& a_manager, void* a_ptr) noexcept;
 
+// The three callees of Function1a18a0 are known only by position.
+TESObjectCELL* Function227810(GridCellArray* a_gridCells);
+TESObjectCELL* Function311640(TESWorldSpace* a_worldSpace);
+TESObjectCELL* Function2ba5d0(TESObjectCELL* a_cell);
+
 extern TESDataHandler* dataHandler;
 extern std::uint32_t   iTempInteriorBufferSize;
 extern std::uint32_t   g_uGridsToLoad;
@@ -209,4 +214,59 @@ __declspec(noinline) std::uint32_t TES::PurgeInteriorBuffer(bool a_checkAttached
         }
     }
     return purged;
+}
+
+// 0x1a18a0 TES::Function1a18a0
+// CI hash: 0x1a18a0 ?Function1a18a0@TES@@QEAAPEAVTESObjectCELL@@XZ
+// Code origin: original reconstruction from the pinned image listing
+// Function227810, Function311640, Function2ba5d0, cell: GUESS(low)
+// Resolves the current cell: the interior cell, else the exterior grid cell, or the world's sky
+// cell when a worldspace is loaded, and hands it to the same resolver.
+TESObjectCELL* TES::Function1a18a0()
+{
+    if (interiorCell) {
+        return Function2ba5d0(interiorCell);
+    }
+    TESObjectCELL* cell = Function227810(gridCells);
+    if (worldSpace) {
+        cell = Function311640(worldSpace);
+        if (cell) {
+            return Function2ba5d0(cell);
+        }
+    }
+    return cell;
+}
+
+// 0x1aa300 TES::Function1aa300
+// CI hash: 0x1aa300 ?Function1aa300@TES@@QEAAXXZ
+// Code origin: original reconstruction from the pinned image listing
+// g_1aa300_6640..g_1aa300_6668, g_1aa300_ptr, the stored values, v, Function208c60: GUESS(low);
+// the stored values, the destination block and the callee are known only by position.
+float g_1aa300_6640;
+float g_1aa300_6644;
+float g_1aa300_6648;
+float g_1aa300_664c;
+float g_1aa300_6650;
+float g_1aa300_6654;
+float g_1aa300_6660;
+float g_1aa300_6668;
+void* g_1aa300_ptr;
+float g_1aa300_k30 = 3.25f;
+void Function208c60(void* a_arg);
+
+// Fills the positional float block from the positional constants, then hands the positional
+// pointer to the callee.
+void TES::Function1aa300()
+{
+    g_1aa300_6648 = 1.25f;
+    float a = 2.25f;
+    float v = g_1aa300_k30;
+    g_1aa300_6640 = v;
+    g_1aa300_6644 = v;
+    g_1aa300_6650 = v;
+    g_1aa300_6654 = v;
+    g_1aa300_6660 = v;
+    g_1aa300_6668 = 4.25f;
+    g_1aa300_664c = a;
+    Function208c60(g_1aa300_ptr);
 }
