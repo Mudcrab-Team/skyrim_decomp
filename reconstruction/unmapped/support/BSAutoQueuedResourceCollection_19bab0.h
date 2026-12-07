@@ -1,9 +1,8 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; compared functions from the pinned image).
+// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Labels: v2
-// BSAutoQueuedResourceCollection_BShkbHkxDB__QueuedHandles___dtor: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSAutoQueuedResourceCollection, QueuedHandles19bab0, Functionfc7a60, Delete, DecRefCount, Release, refCount, handles, unk10: GUESS(low)
+// BSAutoQueuedResourceCollection, QueuedHandles19bab0, Functionfc7a60, Delete, DecRefCount, refCount, handles, unk10: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -15,7 +14,8 @@ void operator delete(void* a_ptr, std::size_t a_size) noexcept;
 class QueuedHandles19bab0
 {
 public:
-    virtual void Delete(std::uint32_t a_flags) noexcept;  // 00, deleting destructor slot
+    // Stand-in for the virtual destructor, so it is noexcept as destructors are by default.
+    virtual void Delete(std::uint32_t a_flags) noexcept;  // 00
 
     void Functionfc7a60();
 
@@ -36,7 +36,7 @@ class BSAutoQueuedResourceCollection
 {
 public:
     BSAutoQueuedResourceCollection();
-    virtual ~BSAutoQueuedResourceCollection();  // 00, compared: 0x19bab0
+    virtual ~BSAutoQueuedResourceCollection();  // 00
 
     QueuedHandles19bab0*              handles;  // 08
     std::uint8_t                      unk10[0x10];  // 10

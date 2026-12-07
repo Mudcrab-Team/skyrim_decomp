@@ -90,7 +90,7 @@ void TES::Function1ab460(TESObjectCELL* a_cell)
 }
 
 namespace {
-// TestBit: GUESS(low); by-value bit-index helper per matching cookbook rule 16
+// TestBit: GUESS(low); flag-word bit test by bit index
 inline bool TestBit(std::uint32_t a_flags, std::uint32_t a_bit)
 {
     return ((a_flags >> a_bit) & 1) != 0;

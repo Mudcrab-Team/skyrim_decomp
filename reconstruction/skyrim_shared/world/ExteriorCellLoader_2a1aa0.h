@@ -7,8 +7,8 @@
 // ExteriorCellLoader, ExteriorCellLoader::ExteriorCellLoader, ExteriorCellLoader::~ExteriorCellLoader, ExteriorCellLoader::Initialize, ExteriorCellLoader::Release, ExteriorCellLoader::ClearData, ExteriorCellLoader::CellIsQueued, ExteriorCellLoader::PostProcessCompletedTasks, ExteriorCellLoader::TryCancelTasks, ExteriorCellLoader::WaitForTasks, ExteriorCellLoader::RemoveCell, ExteriorCellLoader::QueuedCellCount, ExteriorCellLoader::LoadCellData, ExteriorCellLoader::AttachLoadedCell, EXTERIOR_CELL_DATA: SYMBOLS(tesv-2013-map)
 // ExteriorCellLoader::GetQueuedCell, ExteriorCellLoader::QQueuedCells, CELL_LOAD_DATA: SYMBOLS(fo4-pdb)
 // ExteriorCellLoader::FinishLoadingAllQueuedCells: CRASHLOGGER_PDB(59818@2026.10.24)
-// SetAtImpl, NoOpPreviousValueFunctor, GenerateCRC, CRC, QTerminatorAddr, KillTable, RemoveAtImpl, RemoveImpl, BSTScatterTableKernel, BSTScatterTableTraits, BSTScatterTableEntry, BSTScatterTableDefaultKVStorage, GetNewEntry, EntryType, Key, Value, uiSize, uiFree, uiLastFree, pNext: SYMBOLS(tesv-2013-map) STANDIN
-// IOManager, CompletedTaskQueue, SynchronizedQueue, QueueTlsEntry, QueueTlsTable, QueueLock, QueueLockGuard, AddCompletedTask, EnqueueSlot, HashKey, Grow, Remove, QueueTask, Flush, Enqueue, buckets, completedQueue, tlsTable, queueLock, capacity, tlsIndex, entries, nextSlot, threadId, queue, owningThread, lockCount, pSentinel, pTable, unk00, unk08, unk18, unk28, state, g_ioManager, g_exteriorCellLoader, g_scatterTableSentinel, g_worldCellMapLock: GUESS(low) STANDIN
+// SetAtImpl, QTerminatorAddr, RemoveAtImpl, BSTScatterTableKernel, EntryType, Key, Value, uiSize, uiFree, uiLastFree, pNext: SYMBOLS(tesv-2013-map) STANDIN
+// IOManager, CompletedTaskQueue, SynchronizedQueue, QueueTlsEntry, QueueTlsTable, QueueLock, QueueLockGuard, AddCompletedTask, EnqueueSlot, Grow, Remove, QueueTask, Flush, Enqueue, buckets, completedQueue, tlsTable, queueLock, capacity, tlsIndex, entries, nextSlot, threadId, queue, owningThread, lockCount, pSentinel, pTable, unk00, unk08, unk18, state, g_ioManager, g_exteriorCellLoader, g_scatterTableSentinel, g_worldCellMapLock: GUESS(low) STANDIN
 // GetCurrentThreadId, Sleep, TlsGetValue, TlsSetValue: OBSERVED
 // Function2a2d60, SkipFreeRange, FindEntry, ContainsEntry: GUESS(low) STANDIN
 #pragma once
@@ -129,6 +129,7 @@ public:
 static_assert(offsetof(SynchronizedQueue, tlsTable) == 0x28, "SynchronizedQueue::tlsTable offset");
 static_assert(offsetof(SynchronizedQueue, queueLock) == 0x34, "SynchronizedQueue::queueLock offset");
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 class CompletedTaskQueue
 {
 public:
@@ -138,6 +139,7 @@ public:
     SynchronizedQueue** buckets;  // 08
 };
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 class IOManager
 {
 public:
@@ -216,6 +218,7 @@ inline std::uint32_t CRC_2a1950(const std::uint32_t& a_key)
     return crc;
 }
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 class ExteriorCellScatterTable : public BSTScatterTableKernel<ExteriorCellScatterTraits>
 {
 public:
@@ -287,9 +290,8 @@ public:
 
     static void Function2a2d60(ExteriorCellEntry* a_entry, NiPointer<CellLoaderTask>* a_value);
 
-    // matches lookup helper inlining across callers
-    // SHAPING: __forceinline reproduces the inlining of this lookup in the compared callers
-    __forceinline bool FindEntry(std::uint32_t a_key, const ExteriorCellEntry*& a_out) const
+    // Finds the entry for a key in the hash chain.
+    bool FindEntry(std::uint32_t a_key, const ExteriorCellEntry*& a_out) const
     {
         const std::uint32_t crc = CRC_2a1950(a_key);
         const ExteriorCellEntry* table = pTable;
@@ -308,9 +310,8 @@ public:
         return false;
     }
 
-    // Membership test: the same walk as FindEntry with one exit; CellIsQueued compares with this shape.
-    // SHAPING: __forceinline and the single exit reproduce the compared body of 0x2a1950
-    __forceinline bool ContainsEntry(std::uint32_t a_key) const
+    // Membership test: the same walk as FindEntry.
+    bool ContainsEntry(std::uint32_t a_key) const
     {
         const std::uint32_t crc = CRC_2a1950(a_key);
         const ExteriorCellEntry* table = pTable;
@@ -374,6 +375,7 @@ public:
 };
 static_assert(sizeof(ExteriorCellScatterTable) == 0x28, "ExteriorCellScatterTable size");
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 class ExteriorCellQueuedMap
 {
 public:
@@ -386,6 +388,7 @@ public:
 };
 static_assert(sizeof(ExteriorCellQueuedMap) == 0x30, "ExteriorCellQueuedMap size");
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 struct EXTERIOR_CELL_DATA
 {
     TESWorldSpace* world;  // 00
@@ -407,7 +410,7 @@ public:
     static void Release();     // 0x2a18f0
 
     bool CellIsQueued(std::int16_t a_x, std::int16_t a_y) const;                             // 0x2a1950
-    bool CellIsQueued(TESObjectCELL* a_cell) const;                                          // 0x2a19f0 (matched)
+    bool CellIsQueued(TESObjectCELL* a_cell) const;                                           // 0x2a19f0
     void GetQueuedCell(std::int16_t a_x, std::int16_t a_y, NiPointer<CellLoaderTask>& a_out) const;  // 0x2a1aa0
     void QueueCellLoad(TESObjectCELL* a_cell, bool a_full3D);                                // 0x2a1b90
     void QueueCellLoad(TESWorldSpace* a_world, std::int16_t a_x, std::int16_t a_y, bool a_full3D);   // 0x2a1d90

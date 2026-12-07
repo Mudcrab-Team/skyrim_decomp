@@ -11,7 +11,7 @@
 // NiStream::Load, ::Save, ::RemoveAllObjects, ::LoadRTTI, ::SaveRTTI, ::FreeLoadData, ::SaveCString, ::LoadFixedString, ::SaveFixedString, ::LoadObjectGroups, ::UpdateObjectGroups, ::GetGroupFromID, ::RegisterLoader, ::UnregisterLoader, ::UnregisterPostProcessFunction, ::_SDMInit, ::LoadRTTIString: SYMBOLS(tesv-2013-map)
 // NiStream::ms_uiNifMinVersion, ::ms_uiNifMaxVersion, ::ms_uiNifMinUserDefinedVersion, ::ms_uiNifMaxUserDefinedVersion, ::bUseDefaultPath, ::ms_kCleanupCriticalSection: SYMBOLS(tesv-2013-map)
 // NiStream::GetVersionFromString, ::CreateObjectByRTTI, ::ResetLastErrorInfo, ::ResetSearchPath, AutoScrapBuffer::QPtr, BSTArrayBase::InitialReserve, BSTArrayAllocatorFunctor, NiTStringTemplateMap, NiTStringPointerMap, NiMalloc, NiFree: SYMBOLS(fo4-pdb)
-// AutoScrapBuffer, BSStreamHeader, NiSkinPartition, DeepCopyStream: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
+// AutoScrapBuffer, BSStreamHeader, NiSkinPartition: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
 // NiBinaryStream::Read, ::Write, NiSearchPath, NiMemStream, NiMemObject, BSScrapArray: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // NiSkinPartition::Partition::GetStripIndexCount: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
 // NiBinaryStream::ReadValue, ::WriteValue, ::WriteCString, NiStream::saveLittleEndian, ::sourceIsLittleEndian, ::searchPath, ::LoadFixedStrings, ::GetStringID, NiStreamBackgroundTask, NiStreamCreateObjectFn, NiStreamPostProcessFn, NormalizePath, BSCriticalSectionStorage, g_pendingCount, g_semaphore, g_objectLoaders, g_postProcessFunctions, g_sdmInitialized, gLinkIdList_tls_0x9b8, gLinkIds_tls_0x9c0, gLoadStreamError, NiRTTI_NiSkinPartition: GUESS(low)
@@ -245,14 +245,7 @@ public:
     ~NiPointer()
     {
         if (_ptr) {
-            // SHAPING: member decrement instead of DecRefCount, for the second member read in 0xee3ed0
-            // Atomic release; the count after release decides deletion. The release is written on
-            // the member and not through DecRefCount: the compared code of 0xee3ed0 reads the member
-            // again before DeleteThis (inferred source form).
-            const long count = _InterlockedDecrement(reinterpret_cast<volatile long*>(&_ptr->_refCount));
-            if (count == 0) {
-                _ptr->DeleteThis();
-            }
+            _ptr->DecRefCount();
         }
     }
 
@@ -466,6 +459,7 @@ public:
     {}
 };
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 template <class Key, class T>
 class NiTMapItem : public NiMemObject
 {
@@ -608,6 +602,7 @@ public:
     std::uint32_t _unk1C;                // 1C
 };
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 template <class Key, class T>
 class NiTPointerMap : public NiTMapBase<NiTPointerAllocator<std::uintptr_t>, Key, T>
 {
@@ -1105,7 +1100,6 @@ public:
     void LoadFixedString(BSFixedString& a_string);
     void SaveFixedString(const BSFixedString& a_string);
     void Functionee5430(std::uint32_t a_count);
-    void Functionee3ed0(NiObject* a_object);
     NiObjectGroup* GetGroupFromID(std::uint32_t a_id) const noexcept;
     static int RegisterLoader(const char* a_className, NiStreamCreateObjectFn a_func);
     static void UnregisterLoader(const char* a_className);

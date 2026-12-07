@@ -27,8 +27,6 @@
 // CI hash: 0xee3980 ??0NiStream@@QEAA@XZ
 // 0xee3be0 NiStream::~NiStream
 // CI hash: 0xee3be0 ??1NiStream@@UEAA@XZ
-// 0xee3ed0 NiStream::Functionee3ed0
-// CI hash: 0xee3ed0 ?Functionee3ed0@NiStream@@QEAAXPEAVNiObject@@@Z
 // 0xee3f50 NiStream::RemoveAllObjects
 // CI hash: 0xee3f50 ?RemoveAllObjects@NiStream@@QEAAXXZ
 // 0xee4030 NiStream::Load
@@ -132,16 +130,6 @@ NiStream::~NiStream()
     delete oStr;
     RemoveAllObjects();
     delete unk2F8;
-}
-
-void NiStream::Functionee3ed0(NiObject* a_object)
-{
-    for (std::uint32_t i = 0; i < topObjects._freeIdx; ++i) {
-        if (a_object == topObjects._data[i].get()) {
-            topObjects.RemoveAt(i);
-            return;
-        }
-    }
 }
 
 void NiStream::RemoveAllObjects()

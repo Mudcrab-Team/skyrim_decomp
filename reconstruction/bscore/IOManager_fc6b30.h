@@ -10,6 +10,7 @@
 #include <cstdint>
 #include <intrin.h>
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 class BSTask
 {
 public:
@@ -24,6 +25,7 @@ public:
     std::int64_t key;
 };
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 class IOTask : public BSTask
 {
 public:

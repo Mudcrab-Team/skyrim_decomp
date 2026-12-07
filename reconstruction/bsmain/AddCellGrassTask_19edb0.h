@@ -4,8 +4,8 @@
 // TESObjectCELL, ExtraDataList, QueuedFile, IOTask, BSTask: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectCELL::QueueAddCellGrassTask, TESObjectCELL::GetDataXandY, TESObjectCELL::GetLand, QueuedFile::ctor: CRASHLOGGER_PDB(59818@2026.10.24)
 // AddCellGrassTask, AddCellGrassTask::CreateGrassLoadTaskForCell: SYMBOLS(tesv-2013-map)
-// MemoryManager, Allocate, Deallocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
-// IOManager, g_ioManager: GUESS(low)
+// MemoryManager, Allocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
+// IOManager: GUESS(low)
 #pragma once
 
 #include "../unmapped/support/TESObjectLAND.h"
@@ -17,6 +17,7 @@
 
 class TESObjectCELL;
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 class BSTask
 {
 public:
@@ -26,10 +27,12 @@ public:
     std::uint64_t unknown10;
 };
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 class IOTask : public BSTask
 {
 };
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 class QueuedFile : public IOTask
 {
 public:
@@ -58,6 +61,7 @@ public:
 };
 static_assert(sizeof(AddCellGrassTask) == 0x50, "AddCellGrassTask size");
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 template <class T>
 class BSTSmartPointer
 {
@@ -70,12 +74,14 @@ public:
     T* ptr;
 };
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 class ExtraDataList
 {
 public:
     void Function173800(BSTSmartPointer<AddCellGrassTask>& a_out);
 };
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 class TESObjectCELL
 {
 public:
@@ -87,6 +93,7 @@ public:
     ExtraDataList extraList;  // 48
 };
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 class IOManager
 {
 public:

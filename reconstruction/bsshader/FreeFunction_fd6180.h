@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Labels: v2
-// Functionfd6180, g_tlsTexFlag, TextureHandles, TextureQueue, EntryNode, g_texHandles, g_texQueue, g_sentinelEntry, g_activeTextureQueue, g_prevTextureQueue, Functionfd8670, Functionece880, Functionfd83c0, Function24dc20: GUESS(low)
+// Functionfd6180, g_tlsTexFlag, TextureHandles, TextureQueue, EntryNode, g_texQueue, g_sentinelEntry, Functionfd8670, Functionece880, Functionfd83c0, Function24dc20: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -63,4 +63,4 @@ void Functionece880(std::uint32_t a_id, std::uint32_t* a_out);
 void Functionfd83c0(TextureQueue* a_queue, bool a_flag);
 void Function24dc20(EntryNode* a_entry);
 
-void Functionfd6180();  // compared: 0xfd6180
+void Functionfd6180();

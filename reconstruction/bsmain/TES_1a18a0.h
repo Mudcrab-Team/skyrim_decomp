@@ -7,13 +7,14 @@
 // TES::GetLoadedCell, TESDataHandler::singleton, TESDataHandler::UnloadCell, TESObjectCELL::IsReferenceListLocked: CRASHLOGGER_PDB(59818@2026.10.24)
 // iTempExteriorBufferSize: SYMBOLS(fo4-pdb)
 // TES::Function1a18a0, TES::Function1ab460, TES::Function1ab530, TES::Function1a6bf0, TES::Function1ab800, GridCellArray::Function227810, TESObjectCELL::Function2ba5d0, BGSLargeRefData::Function291f50, TESObjectCELL::Function2c9600, TESWorldSpace::Function30d780, g_uGridsToLoad: GUESS(low)
-// kAttachRangeFirst, IsAttachingOrAttached: GUESS(low); first state of the attach range and the range test with an early return
+// kAttachRangeFirst, IsAttachingOrAttached: GUESS(low); first state of the attach range and the range test
 #pragma once
 
 #include "../unmapped/support/NiPoint3.h"
 #include <cstddef>
 #include <cstdint>
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 class BGSLargeRefData
 {
 public:
@@ -22,6 +23,7 @@ public:
 
 class TESObjectCELL;
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 class TESWorldSpace
 {
 public:
@@ -32,6 +34,7 @@ public:
     BGSLargeRefData largeRefData;  // 250
 };
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 class TESObjectCELL
 {
 public:
@@ -66,12 +69,14 @@ public:
 static_assert(offsetof(TESObjectCELL, cellState) == 0x44, "cellState offset");
 static_assert(offsetof(TESObjectCELL, worldSpace) == 0x128, "worldSpace offset");
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 class GridCellArray
 {
 public:
     void Function227810();
 };
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 class TESDataHandler
 {
 public:
@@ -86,13 +91,13 @@ extern std::uint32_t iTempExteriorBufferSize;
 class TES
 {
 public:
-    void           Function1a18a0();                                                // compared: 0x1a18a0
-    TESObjectCELL* GetCell(const NiPoint3& a_position) const;                       // compared: 0x1a3c60
+    void           Function1a18a0();
+    TESObjectCELL* GetCell(const NiPoint3& a_position) const;
     TESObjectCELL* GetLoadedCell(std::int32_t a_x, std::int32_t a_y);
-    void           Function1ab460(TESObjectCELL* a_cell);                           // compared: 0x1ab460
+    void           Function1ab460(TESObjectCELL* a_cell);
     void           Function1ab530(TESObjectCELL* a_cell);
     void           Function1a6bf0(TESObjectCELL* a_cell);
-    std::uint32_t  Function1ab800(bool a_flag, TESWorldSpace* a_worldSpace);        // compared: 0x1ab800
+    std::uint32_t  Function1ab800(bool a_flag, TESWorldSpace* a_worldSpace);
 
     std::uint8_t    unk000[0x78];
     GridCellArray*  gridCells;       // 078

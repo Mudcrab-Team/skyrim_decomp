@@ -1,9 +1,10 @@
-// Source exposure: mixed (community headers; sibling symbols; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // Declarations derived from powerof3/CommonLibSSE are GPL-3.0 (its licence; full text: licenses/CommonLibSSE-GPL-3.0.txt).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// QueuedReference, TESObjectREFR, TESObjectCELL, TES, BSPointerHandle, DeleteThis, DecRefCount, Get3D2, parentCell: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
-// gTES, kNullHandle, unk31df300, Function1a2200, Function1a5c50, LookupByHandle, SmartPointer194050, IOManager194050, gModelLoader194050, EntryPair194050, Process194880, Finish19c490, Enqueue19c3a0, Function194050, handle, refCount, refHandle, smallCount, smallBuf, smallPtr, unk88: GUESS(low) STANDIN
+// QueuedReference: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
+// TESObjectREFR, TES, BSPointerHandle, DecRefCount, Get3D2, parentCell: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
+// gTES, kNullHandle, unk31df300, Function1a2200, Function1a5c50, LookupByHandle, SmartPointer194050, IOManager194050, gModelLoader194050, EntryPair194050, Process194880, Finish19c490, Enqueue19c3a0, Function194050, handle, refHandle, smallCount, smallBuf, smallPtr, unk88: GUESS(low) STANDIN
 #pragma once
 
 #include "../unmapped/support/BSHandleRefObject.h"
@@ -17,6 +18,7 @@ class NiAVObject;
 class TESObjectREFR;
 struct Function1a2200Arg;
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 template <class T>
 class BSPointerHandle
 {
@@ -31,7 +33,7 @@ public:
     std::uint32_t handle;  // 00
 };
 
-// RULE-EXCEPTION: R2, main declares this global with several types; the compared body copies it as a typed handle
+// RULE-EXCEPTION: R2, main declares this global with several types; the body copies it as a typed handle
 extern BSPointerHandle<TESObjectREFR> kNullHandle;  // 0x219e55c
 
 template <class T>
@@ -41,6 +43,7 @@ public:
     explicit SmartPointer194050(BSPointerHandle<T> a_handle);
 };
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 class TESObjectREFR
 {
 public:

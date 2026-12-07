@@ -7,15 +7,16 @@
 // Adapted bodies: none
 #include "BSAutoQueuedResourceCollection_19bab0.h"
 
-// Not compared: emits the vftable and the deleting destructor.
+// Guess: the class has a constructor of its own; its body is not recovered and is empty here.
 BSAutoQueuedResourceCollection::BSAutoQueuedResourceCollection() {}
 
 BSAutoQueuedResourceCollection::~BSAutoQueuedResourceCollection()
 {
     if (handles) {
         handles->Functionfc7a60();
-    }
-    if (handles) {
-        handles->DecRefCount();
+        // Guess: the call can release the handle list, so the pointer is read again before the release.
+        if (handles) {
+            handles->DecRefCount();
+        }
     }
 }

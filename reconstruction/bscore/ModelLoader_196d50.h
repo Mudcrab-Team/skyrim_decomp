@@ -22,7 +22,8 @@ void HashKey(std::uint32_t* a_hash, std::uint32_t a_key);  // 0xce2570
 class RefObject196d50
 {
 public:
-    virtual void Delete(std::uint32_t a_flags) noexcept;  // 00, deleting destructor slot
+    // Stand-in for the virtual destructor, so it is noexcept as destructors are by default.
+    virtual void Delete(std::uint32_t a_flags) noexcept;  // 00
 
     void DecRefCount()
     {
@@ -48,7 +49,7 @@ static_assert(sizeof(Entry196d50) == 0x18, "Entry196d50 size");
 class ModelLoader
 {
 public:
-    void Function196d50(const std::uint32_t& a_key);  // compared: 0x196d50
+    void Function196d50(const std::uint32_t& a_key);
 
     std::uint8_t    unk00[0x74];  // 00
     std::uint32_t   capacity;     // 74

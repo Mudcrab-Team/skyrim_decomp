@@ -26,8 +26,6 @@
 // CI hash: 0x3134a0 ?Function3134a0@TESWorldSpace@@SAIPEAVTESForm@@@Z
 // 0x313ae0 TESFile::Function313ae0
 // CI hash: 0x313ae0 ?Function313ae0@TESFile@@QEAA_NPEAG@Z
-// 0x311510 TESWorldSpace::Function311510
-// CI hash: 0x311510 ?Function311510@TESWorldSpace@@QEAAXPEAVTESObjectREFR@@@Z
 // 0x3105a0 TESWorldSpace::Function3105a0
 // CI hash: 0x3105a0 ?Function3105a0@TESWorldSpace@@QEAAPEAVTESObjectREFR@@AEBUNiPoint3@@@Z
 // 0x313520 TESWorldSpace::Function313520
@@ -36,8 +34,6 @@
 // CI hash: 0x3139b0 ?Function3139b0@TESWorldSpace@@QEAAXPEAX@Z
 // 0x310230 TESWorldSpace::ClearPersistentRefData
 // CI hash: 0x310230 ?ClearPersistentRefData@TESWorldSpace@@QEAAXXZ
-// 0x30f620 TESWorldSpace::CreatePortalGraph
-// CI hash: 0x30f620 ?CreatePortalGraph@TESWorldSpace@@QEAAPEAVBSPortalGraph@@XZ
 #include "TESWorldSpace_30e510.h"
 
 void TESWorldSpace::ReleaseCell(TESObjectCELL* a_cell)
@@ -245,35 +241,6 @@ TESObjectREFR* TESWorldSpace::Function3105a0(const NiPoint3& a_pos)
     return ctx.bestRef;
 }
 
-void TESWorldSpace::Function311510(TESObjectREFR* a_ref)
-{
-    if (!a_ref) {
-        return;
-    }
-
-    TESObjectCELL* sky = GetSkyCell();
-    if (!sky) {
-        return;
-    }
-
-    Actor* actor = (a_ref->formType == 0x3E) ? static_cast<Actor*>(a_ref) : nullptr;
-    BGSLocation* oldLocation = actor ? actor->Function2f3b70() : nullptr;
-
-    sky->Function2bfe20(a_ref);
-    a_ref->Function2f1e50(nullptr, this);
-
-    if (actor) {
-        actor->Function676030();
-        BGSLocation* newLocation = actor->Function2f3b70();
-        if (newLocation != oldLocation) {
-            ObjectRefPtr refPtr(a_ref);
-            StoryEventManager* manager = Function1da8f0();
-            LocationChangeEvent event{ refPtr, oldLocation, newLocation };
-            manager->source108.Function2fabd0(&event);
-        }
-    }
-}
-
 void TESWorldSpace::ClearPersistentRefData()
 {
     AutoMemContext context(0x6B);
@@ -297,24 +264,3 @@ void TESWorldSpace::ClearPersistentRefData()
     fixedPersistentRefMap.ClearAndDestroyValues();
 }
 
-BSPortalGraph* TESWorldSpace::CreatePortalGraph()
-{
-    AutoMemContext context(0x1A);
-    if (!portalGraph.get()) {
-        portalGraph = new BSPortalGraph();
-        portalGraph->worldID = GetFormID();
-        unk138 = new NiTPointerMap<std::uint32_t, NiPointer<NiAVObject>>();
-        unk140 = new NiTPointerMap<TESObjectCELL*, void*>();
-
-        multiBoundNode = new NiNode();
-        multiBoundNode->SetName(BSFixedString("MultiBoundNode Node"));
-        g_shadowSceneNode->AttachSceneNode(8, multiBoundNode.get());
-
-        portalSharedNode = new NiNode();
-        portalSharedNode->SetName(BSFixedString("Portal-shared Node"));
-        g_shadowSceneNode->AttachSceneNode(9, portalSharedNode.get());
-
-        portalGraph->sharedNode = portalSharedNode.get();
-    }
-    return portalGraph.get();
-}

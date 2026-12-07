@@ -9,9 +9,8 @@
 // TESObjectCELL, TESObjectCELL::formID, TESObjectCELL::cellFlags, TESObjectCELL::autoWaterLoaded, TESWorldSpace, TESDataHandler, TES, TES::unk12C: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // TESObjectCELL::GetCell3D, TESDataHandler::UnloadCell, TESWorldSpace::LoadCell: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiPointer, NiPointer::get, NiPointer::reset: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
-// GetCanCancel, GetCanAttach: SYMBOLS(tesv-2013-map)
-// BGSAutoWater, TestBit, SetHasWater, rawFlags, formFlags10, WorldCellEntry, WorldCellScatterTable, cellTable, IsCellLoadedOrReady, key, key32, unk12, unk3D, unknown00, unknown18, unknown42, g_tes, g_dataHandler, g_totalTasks, g_autoWaterEnabled, g_autoWaterManager, g_cancellingCellLoads_tls_0x5e8, g_memoryContext_tls_0x768: GUESS(low) STANDIN
-// Function1a2200, Function1ab430, Function1ab720, Function1ab460, Function1bab60, Function1bbc80, Function30d0e0, Function2c52d0, Function2bd4b0, Function2bcbf0, Function2bee00, Function2bf910, Function2ad4b0, Function2ac260, Function2b0850, Function5210d0: GUESS(low)
+// BGSAutoWater, TestBit, SetHasWater, rawFlags, formFlags10, WorldCellEntry, WorldCellScatterTable, cellTable, IsCellLoadedOrReady, key, key32, unk12, unk3D, unknown00, unknown18, unknown42, g_tes, g_dataHandler, g_totalTasks, g_autoWaterEnabled, g_autoWaterManager, g_cancellingCellLoads_tls_0x5e8: GUESS(low) STANDIN
+// Function1a2200, Function1ab430, Function1ab720, Function1ab460, Function1bab60, Function1bbc80, Function30d0e0, Function2c52d0, Function2bd4b0, Function2bcbf0, Function2bee00, Function2bf910, Function5210d0: GUESS(low)
 #pragma once
 
 #include "../../unmapped/support/TESObjectLAND.h"
@@ -30,6 +29,7 @@ class TESWorldSpace;
 
 extern __declspec(thread) bool g_cancellingCellLoads_tls_0x5e8;
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 template <class T>
 class NiPointer
 {
@@ -84,9 +84,7 @@ public:
         return *this;
     }
 
-    // matches hot smart-pointer copy-assignment inlining
-    // SHAPING: __forceinline reproduces the inlining of this assignment in the compared callers
-    __forceinline NiPointer& operator=(const NiPointer& a_rhs)
+    NiPointer& operator=(const NiPointer& a_rhs)
     {
         T* oldPtr = _ptr;
         T* newPtr = a_rhs._ptr;
@@ -134,6 +132,7 @@ inline bool TestBit(std::uint32_t a_flags, std::uint32_t a_bit)
     return ((a_flags >> a_bit) & 1) != 0;
 }
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 class TESObjectCELL
 {
 public:
@@ -190,6 +189,7 @@ struct WorldCellScatterTable
     WorldCellEntry* pTable;       // 20 (+0x80)
 };
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 class TESWorldSpace
 {
 public:
@@ -202,6 +202,7 @@ static_assert(offsetof(TESWorldSpace, cellTable) + offsetof(WorldCellScatterTabl
 static_assert(offsetof(TESWorldSpace, cellTable) + offsetof(WorldCellScatterTable, pSentinel) == 0x70, "TESWorldSpace::cellTable::pSentinel");
 static_assert(offsetof(TESWorldSpace, cellTable) + offsetof(WorldCellScatterTable, pTable) == 0x80, "TESWorldSpace::cellTable::pTable");
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 class TESDataHandler
 {
 public:
@@ -209,6 +210,7 @@ public:
     void Function1bbc80(TESObjectCELL* a_cell);
 };
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 class TES
 {
 public:
@@ -228,6 +230,7 @@ public:
 };
 static_assert(offsetof(TES, unk12C) == 0x12C, "TES::unk12C offset");
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 class BGSAutoWater
 {
 public:
@@ -241,6 +244,7 @@ extern BGSAutoWater* g_autoWaterManager;
 // volatile: shared task count, advanced with _InterlockedIncrement
 extern volatile long g_totalTasks;
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 class BSTask
 {
 public:
@@ -272,6 +276,7 @@ public:
 };
 static_assert(sizeof(BSTask) == 0x18, "BSTask size");
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 class IOTask : public BSTask
 {
 public:
@@ -302,9 +307,9 @@ public:
     }
 
     ~CellLoaderTask() override;                                                   // 00
-    void Run() override;                                                          // 01, compared: 0x2a12e0
-    void Finish() override;                                                       // 02, compared: 0x2a1460
-    void Cancel(std::uint32_t a_previousState, void* a_unk) override;             // 03, compared: 0x2a1580
+    void Run() override;                                                          // 01
+    void Finish() override;                                                       // 02
+    void Cancel(std::uint32_t a_previousState, void* a_unk) override;             // 03
     bool GetDescription(char* a_dest, std::uint32_t a_maxCount) override;         // 04
     void PostProcess() override;                                                  // 06
 

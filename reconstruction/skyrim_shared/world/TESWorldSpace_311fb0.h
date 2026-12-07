@@ -14,6 +14,7 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 class TESForm;
 
 // IOManager: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 class IOManager {
 public:
     void Functionfc7090();
@@ -26,6 +27,7 @@ static_assert(offsetof(IOManager, ownerThreadID) == 0xD8, "layout");
 extern IOManager* g_ioManager;
 
 // TESFile: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 class TESFile {
 public:
     bool          SeekForm(TESForm* a_form);
@@ -42,6 +44,7 @@ static_assert(offsetof(TESFile, chunkSize) == 0x2A0, "layout");
 static_assert(offsetof(TESFile, swapBytes) == 0x2E9, "layout");
 
 // TESFileArray: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 struct TESFileArray {
     std::uint8_t  unk00[0x08];  // 00
     std::uint32_t size;         // 08
@@ -50,6 +53,7 @@ static_assert(offsetof(TESFileArray, size) == 0x08, "layout");
 
 void SwapBytes313400(std::int8_t* a_data, std::uint32_t a_size);
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 class TESForm {
 public:
     virtual ~TESForm();

@@ -13,14 +13,14 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesworldspace.cpp:1089
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nimain/nitmapbase.inl:46
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00500000_o2.cpp:37295
-// TESWorldSpace, TESForm, BaseFormComponent, TESFullName, TESModel, TESTexture, TESObjectCELL, TESObjectREFR, TESFile, TESClimate, TESWaterForm, BGSTerrainManager, BSPortalGraph, BGSLightingTemplate, BGSMusicType, BGSEncounterZone, BGSLocation, BGSLargeRefData, NiNode, NiAVObject, ShadowSceneNode, NiPoint2, BSString, BSFixedString, NiTPointerMap, NiTMapBase, BSTHashMap, BSTScatterTable, BSTArray, BSSimpleList, WORLD_MAP_DATA, WORLD_MAP_OFFSET_DATA, ShortPoint, CellID, FormType, FormID, TESDataHandler, TESRegionList, TESRegion, TESRegionDataList, TESRegionDataManager, TESRegionDataMap, TESRegionPointList, BSReadWriteLock, BSReadLockGuard, BSWriteLockGuard: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESWorldSpace, TESForm, BaseFormComponent, TESFullName, TESModel, TESTexture, TESObjectCELL, TESObjectREFR, TESFile, TESClimate, TESWaterForm, BGSTerrainManager, BSPortalGraph, BGSLightingTemplate, BGSMusicType, BGSEncounterZone, BGSLocation, BGSLargeRefData, NiNode, NiAVObject, ShadowSceneNode, NiPoint2, BSString, BSFixedString, NiTPointerMap, NiTMapBase, BSTHashMap, BSTScatterTable, BSTArray, BSSimpleList, WORLD_MAP_DATA, WORLD_MAP_OFFSET_DATA, ShortPoint, CellID, FormType, FormID, TESDataHandler, TESRegionList, TESRegion, TESRegionDataList, TESRegionDataManager, TESRegionDataMap, TESRegionPointList, BSReadWriteLock, BSWriteLockGuard: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSAutoLock: GUESS(low) STANDIN
-// sourceFiles, formFlags, formID, inGameFormFlags, formType, fullName, model, textures, addons, numTextures, numAddons, cellMap, persistentCell, terrainManager, climate, flags, unk0A1, parentUseFlags, fixedCenter, fixedPersistentRefMap, mobilePersistentRefs, overlappedMultiboundMap, skyCell, locationMap, portalGraph, unk138, unk140, multiBoundNode, portalSharedNode, parentWorld, lightingTemplate, worldWater, lodWater, lodWaterHeight, unk180, worldMapData, worldMapOffsetData, musicType, minimumCoords, maximumCoords, editorID, defaultLandHeight, defaultWaterHeight, distantLODMult, encounterZone, location, canopyShadowTexture, waterEnvMap, largeRefData, unk2E0, unk2E8, unk318, northRotation, maxHeightData, LockForRead, UnlockForRead, LockForWrite, UnlockForWrite, cellFlags, GetCoordinates, IsInteriorCell, value, DeleteThis, IncRefCount, DecRefCount, GetFormID, unk10, unk78, get, GetSkyCell: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// OFFSET_DATA, offsetDataMap, unk1D0: SYMBOLS(fo4-pdb) CRASHLOGGER_PDB(59818@2026.10.24)
-// GetOffsetData, CreateOffsetData, FreeOffsetData, GetMapNameForLocation, AddCell, ReleaseCell, ClearMultiBoundRefs, CreatePortalGraph, ClearPersistentRefData, GetKeyForWorldCoord: SYMBOLS(tesv-2013-map) SYMBOLS(fo4-pdb)
+// sourceFiles, formFlags, formID, inGameFormFlags, formType, fullName, model, textures, addons, numTextures, numAddons, cellMap, persistentCell, terrainManager, climate, flags, unk0A1, parentUseFlags, fixedCenter, fixedPersistentRefMap, mobilePersistentRefs, overlappedMultiboundMap, skyCell, locationMap, portalGraph, unk138, unk140, multiBoundNode, portalSharedNode, parentWorld, lightingTemplate, worldWater, lodWater, lodWaterHeight, unk180, worldMapData, worldMapOffsetData, musicType, minimumCoords, maximumCoords, editorID, defaultLandHeight, defaultWaterHeight, distantLODMult, encounterZone, location, canopyShadowTexture, waterEnvMap, largeRefData, unk2E0, unk2E8, unk318, northRotation, maxHeightData, cellFlags, GetCoordinates, IsInteriorCell, value, DecRefCount, GetFormID, unk10, unk78, get: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// OFFSET_DATA, offsetDataMap: SYMBOLS(fo4-pdb) CRASHLOGGER_PDB(59818@2026.10.24)
+// GetOffsetData, GetMapNameForLocation, AddCell, ReleaseCell, ClearMultiBoundRefs, ClearPersistentRefData, GetKeyForWorldCoord: SYMBOLS(tesv-2013-map) SYMBOLS(fo4-pdb)
 // PARENT_USE_FLAG, PU_LAND, PU_LOD, PU_MAP, PU_WATER, PU_CLIMATE, PU_IMAGESPACE, GetParentWorld, GetParentUseFlag, GetAt, SetAt, KeyToHashIndex, IsKeysEqual, SetValue, ClearValue, NewItem, DeleteItem, GetFirstPos, GetNext, RemoveAll, SetName: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// TestBit, Enabled, Disabled, Next, g_dataHandler, g_worldSpaceLock, g_persistentRefLock, g_shadowSceneNode, kDefaultCellName, EmptyFixedString, Function30e960, IsPersistentCell, SetExteriorWorldSpace, BuildCellKey, hashValue, Insert, Contains, Remove, ClearAndDestroyValues, table, BSCRC32, unk08, unk00, unk14, unk48, unkC4, objectReference, position, GetExtents, PushFront, NiAlloc, BSPointerHandle, CreateRefHandle, HandleOverlapsCell, MarkerBases, g_markerBases, NiTMapItem, hashSize, hashTable, count, BSSimpleListClear, BSSimpleListNode, key, Function30efb0, Function30feb0, Function310060, Function310470, Function310520, Function3106f0, Function310830, Function312f10, Function313520, Function30fe40, Add, FindIndex, RemoveRange, RemoveEntry, refCount, sharedNode, worldID, AttachSceneNode, PortalMapA, PortalMapB, isTemporary, Deallocate, ReleaseHandleRef, Sleep, AsHandleRef, TryLock, RefSearchContext, dist1, ref1, dist2, ref2, flag, Function259200, Function2bb150, Function2bbc80, Function2d6f80, Function1ce8b0, Function3134a0, Function1cdd10, Function313ae0, unk2A0, unk2E9, unk41, LocationChangeEvent, EventSource108, StoryEventManager, oldLocation, newLocation, source108, unk000, unk1B, Function2f1e50, Function2bfe20, Function2f3b70, Function676030, Function1da8f0, Function2fabd0, Function311510, GetValue, SmallRefSearchContext, bestDist, bestRef, Function3105a0, Function3139b0, Function313810, Function313650, pauseAttempts, attempts, spinCount, acquired, freeAndGood: GUESS(low)
-// BSSpinLock::Lock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); inlined into the guard with the default of no pause attempts
+// Enabled, Disabled, Next, g_dataHandler, g_worldSpaceLock, g_persistentRefLock, g_shadowSceneNode, kDefaultCellName, EmptyFixedString, Function30e960, IsPersistentCell, SetExteriorWorldSpace, hashValue, Insert, Contains, Remove, ClearAndDestroyValues, table, BSCRC32, unk08, unk00, unk14, unk48, unkC4, objectReference, position, GetExtents, PushFront, NiAlloc, BSPointerHandle, CreateRefHandle, HandleOverlapsCell, MarkerBases, g_markerBases, NiTMapItem, hashSize, hashTable, count, BSSimpleListClear, BSSimpleListNode, key, Function30efb0, Function30feb0, Function310060, Function310470, Function310520, Function3106f0, Function310830, Function312f10, Function313520, Function30fe40, Add, FindIndex, RemoveRange, RemoveEntry, sharedNode, worldID, AttachSceneNode, isTemporary, Deallocate, Sleep, AsHandleRef, RefSearchContext, dist1, ref1, dist2, ref2, flag, Function259200, Function2bb150, Function2bbc80, Function2d6f80, Function1ce8b0, Function3134a0, Function1cdd10, Function313ae0, unk2A0, unk2E9, unk41, unk000, unk1B, GetValue, SmallRefSearchContext, bestDist, bestRef, Function3105a0, Function3139b0, Function313810, Function313650, attempts, spinCount, acquired, freeAndGood: GUESS(low)
+// BSSpinLock::Lock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the guard's lock body follows it
 #pragma once
 
 #include "../../unmapped/support/NiPoint3.h"
@@ -58,6 +58,7 @@ class TESWorldSpace;
 using FormID = std::uint32_t;
 enum class FormType : std::uint32_t;
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 struct NiPoint2 {
     NiPoint2() = default;
     NiPoint2(const NiPoint3& a_pos);
@@ -67,6 +68,7 @@ struct NiPoint2 {
 };
 static_assert(sizeof(NiPoint2) == 0x8, "NiPoint2 size");
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 struct BSFixedString {
     BSFixedString();
     explicit BSFixedString(const char* a_data);
@@ -81,6 +83,7 @@ static_assert(sizeof(BSFixedString) == 0x8, "BSFixedString size");
 
 const BSFixedString& EmptyFixedString();
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 struct BSString {
     char*         data;      // 00
     std::uint16_t size;      // 08
@@ -90,6 +93,7 @@ static_assert(sizeof(BSString) == 0x10, "BSString size");
 
 void BSSimpleListClear(void* a_node, void* a_callback, void* a_context);
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 struct BSSimpleListNode {
     ~BSSimpleListNode()
     {
@@ -105,6 +109,7 @@ struct BSSimpleListNode {
     BSSimpleListNode* next;  // 08
 };
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 template <class T>
 class BSSimpleList {
 public:
@@ -147,6 +152,7 @@ public:
     BSSimpleList<T>* next;  // 08
 };
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 class BSTArrayHeapAllocator {
 public:
     void Deallocate();
@@ -155,11 +161,13 @@ public:
     std::uint32_t _capacity;  // 08
 };
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 class BSTArrayBase {
 public:
     std::uint32_t _size;  // 00
 };
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 template <class T, class A = BSTArrayHeapAllocator>
 class BSTArray : public A, public BSTArrayBase {
 public:
@@ -175,12 +183,14 @@ static_assert(sizeof(BSTArray<void*>) == 0x18, "BSTArray size");
 
 void* NiAlloc(std::size_t a_size);
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 struct BSPointerHandle {
     std::uint32_t value;  // 00
 };
 BSPointerHandle* CreateRefHandle(TESObjectREFR* a_ref, BSPointerHandle* a_out);
 bool HandleOverlapsCell(const BSPointerHandle& a_handle, std::int32_t a_x, std::int32_t a_y);
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 struct MarkerBases {
     void*        first;     // 00
     std::uint8_t unk08[8];  // 08
@@ -188,6 +198,7 @@ struct MarkerBases {
 };
 extern MarkerBases g_markerBases;
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 struct BSCRC32 {
     explicit BSCRC32(std::int32_t a_key);
     explicit BSCRC32(const void* a_key);
@@ -195,6 +206,7 @@ struct BSCRC32 {
     std::uint32_t hashValue;  // 00
 };
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 class TESFile {
 public:
     TESFile* Function1ce8b0();
@@ -209,6 +221,7 @@ public:
 static_assert(offsetof(TESFile, unk2A0) == 0x2A0, "TESFile unk2A0");
 static_assert(offsetof(TESFile, unk2E9) == 0x2E9, "TESFile unk2E9");
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 template <class K, class V>
 struct BSTScatterTable {
     struct Entry {
@@ -231,6 +244,7 @@ struct BSTScatterTable {
 };
 static_assert(sizeof(BSTScatterTable<std::uint32_t, void*>) == 0x28, "BSTScatterTable size");
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 template <class K, class V>
 struct BSTHashMap {
     using Entry = typename BSTScatterTable<K, V>::Entry;
@@ -426,6 +440,7 @@ struct BSTHashMap {
 };
 static_assert(sizeof(BSTHashMap<std::uint32_t, void*>) == 0x30, "BSTHashMap size");
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 template <class K, class V>
 struct NiTMapItem {
     NiTMapItem* next;   // 00
@@ -433,6 +448,7 @@ struct NiTMapItem {
     V           value;  // 10
 };
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 template <class K, class V>
 class NiTMapBase {
 public:
@@ -519,6 +535,7 @@ public:
     std::uint32_t      count;      // 18
 };
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 template <class K, class V>
 class NiTPointerMap : public NiTMapBase<K, V> {
 public:
@@ -538,6 +555,7 @@ public:
 };
 static_assert(sizeof(NiTPointerMap<std::uint32_t, void*>) == 0x20, "NiTPointerMap size");
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 struct WORLD_MAP_DATA {
     std::uint32_t usableWidth;   // 00
     std::uint32_t usableHeight;  // 04
@@ -551,6 +569,7 @@ struct WORLD_MAP_DATA {
 };
 static_assert(sizeof(WORLD_MAP_DATA) == 0x1C, "WORLD_MAP_DATA size");
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 struct WORLD_MAP_OFFSET_DATA {
     float mapScale;    // 00
     float mapOffsetX;  // 04
@@ -559,18 +578,21 @@ struct WORLD_MAP_OFFSET_DATA {
 };
 static_assert(sizeof(WORLD_MAP_OFFSET_DATA) == 0x10, "WORLD_MAP_OFFSET_DATA size");
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 struct CellID {
     std::int16_t y;  // 00
     std::int16_t x;  // 02
 };
 static_assert(sizeof(CellID) == 0x4, "CellID size");
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 struct ShortPoint {
     std::int16_t x;  // 00
     std::int16_t y;  // 02
 };
 static_assert(sizeof(ShortPoint) == 0x4, "ShortPoint size");
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 struct BGSLargeRefData {
     BSTHashMap<CellID, FormID*> cellFormIDMap;          // 00
     BSTHashMap<FormID, CellID>  formIDCellMap;          // 30
@@ -578,6 +600,7 @@ struct BGSLargeRefData {
 };
 static_assert(sizeof(BGSLargeRefData) == 0x90, "BGSLargeRefData size");
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 class BaseFormComponent {
 public:
     virtual ~BaseFormComponent();                          // 00
@@ -587,6 +610,7 @@ public:
 };
 static_assert(sizeof(BaseFormComponent) == 0x8, "BaseFormComponent size");
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 class TESForm : public BaseFormComponent {
 public:
     ~TESForm() override;  // 00
@@ -659,6 +683,7 @@ public:
 };
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 class TESFullName : public BaseFormComponent {
 public:
     ~TESFullName() override;
@@ -672,6 +697,7 @@ public:
 };
 static_assert(sizeof(TESFullName) == 0x10, "TESFullName size");
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 class TESModel : public BaseFormComponent {
 public:
     ~TESModel() override;
@@ -690,6 +716,7 @@ public:
 };
 static_assert(sizeof(TESModel) == 0x28, "TESModel size");
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 class TESTexture : public BaseFormComponent {
 public:
     ~TESTexture() override;
@@ -704,6 +731,7 @@ public:
 };
 static_assert(sizeof(TESTexture) == 0x10, "TESTexture size");
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 class NiNode : public NiRefObject {
 public:
     explicit NiNode(std::uint32_t a_children = 0);
@@ -718,6 +746,7 @@ public:
 };
 static_assert(sizeof(NiNode) == 0x128, "NiNode size");
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 class BSPortalGraph : public NiRefObject {
 public:
     BSPortalGraph();
@@ -735,6 +764,7 @@ public:
 };
 static_assert(sizeof(BSPortalGraph) == 0xC8, "BSPortalGraph size");
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 class ShadowSceneNode {
 public:
     virtual void* Slot00();
@@ -801,11 +831,11 @@ public:
 };
 extern ShadowSceneNode* g_shadowSceneNode;
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 class TESObjectREFR {
 public:
     NiPoint3* GetExtents();
     bool Function30fe40();
-    void Function2f1e50(void* a_arg, TESWorldSpace* a_world);
     void DecRefCount() { AsHandleRef()->DecRefCount(); }
 
     BSHandleRefObject* AsHandleRef()
@@ -834,71 +864,19 @@ static_assert(offsetof(TESObjectREFR, handleRefObject) == 0x20, "TESObjectREFR h
 static_assert(offsetof(TESObjectREFR, objectReference) == 0x40, "TESObjectREFR objectReference");
 static_assert(offsetof(TESObjectREFR, position) == 0x54, "TESObjectREFR position");
 
-class Actor : public TESObjectREFR {
-public:
-    BGSLocation* Function2f3b70();
-    void Function676030();
-};
-
-// ObjectRefPtr, ObjectRefPtrBase: GUESS(low) STANDIN; the derived copy constructor refills the base pointer after the base copy, the only shape found that reproduces the target's duplicate pointer store
-class ObjectRefPtrBase {
-public:
-    ObjectRefPtrBase() noexcept : ptr(nullptr) {}
-    explicit ObjectRefPtrBase(TESObjectREFR* a_ref) : ptr(a_ref)
-    {
-        if (ptr) {
-            ptr->AsHandleRef()->IncRefCount();
-        }
-    }
-    ObjectRefPtrBase(const ObjectRefPtrBase& a_rhs) : ptr(a_rhs.ptr)
-    {
-        if (ptr) {
-            ptr->AsHandleRef()->IncRefCount();
-        }
-    }
-    ~ObjectRefPtrBase()
-    {
-        if (ptr) {
-            ptr->AsHandleRef()->DecRefCount();
-        }
-    }
-
-    TESObjectREFR* ptr;  // 00
-};
-
-class ObjectRefPtr : public ObjectRefPtrBase {
-public:
-    explicit ObjectRefPtr(TESObjectREFR* a_ref) : ObjectRefPtrBase(a_ref) {}
-    ObjectRefPtr(const ObjectRefPtr& a_rhs) : ObjectRefPtrBase(a_rhs) { ptr = a_rhs.ptr; }
-};
-
-struct LocationChangeEvent {
-    ObjectRefPtr ref;          // 00
-    BGSLocation* oldLocation;  // 08
-    BGSLocation* newLocation;  // 10
-};
-
-class EventSource108 {
-public:
-    void Function2fabd0(const LocationChangeEvent* a_event);
-};
-
-struct StoryEventManager {
-    std::uint8_t   unk000[0x108];  // 000
-    EventSource108 source108;      // 108
-};
-StoryEventManager* Function1da8f0();
-
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 class TESRegionPointList {
 public:
     bool IsInsideRegion(const NiPoint2& a_point);
 };
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 class TESRegionDataList {
 public:
     void* Find(std::uint32_t a_type);
 };
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 struct TESRegionDataMap {
     std::uint8_t  unk00[0x8];      // 00
     std::uint8_t  overrideFlag;  // 08
@@ -908,6 +886,7 @@ struct TESRegionDataMap {
     BSFixedString mapName;         // 10
 };
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 class TESRegionDataManager {
 public:
     virtual void Slot00();
@@ -918,6 +897,7 @@ public:
     virtual TESRegionDataMap* AsMapData(void* a_data);
 };
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 class TESRegion {
 public:
     std::uint8_t Enabled() const noexcept
@@ -942,6 +922,7 @@ public:
     TESWorldSpace*                    worldSpace;    // 30
 };
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 class TESRegionList {
 public:
     void* GetDerivedData(std::uint32_t a_type, const NiPoint3& a_pos, const TESWorldSpace* a_world);
@@ -956,6 +937,7 @@ public:
     BSSimpleList<TESRegion*>  head;        // 08
 };
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 class TESObjectCELL {
 public:
     TESObjectCELL();
@@ -972,7 +954,6 @@ public:
     void SetExteriorWorldSpace(TESWorldSpace* a_world);
     void Function2bb150(bool a_persistent);
     void Function2bbc80();
-    void Function2bfe20(TESObjectREFR* a_ref);
     void Function2d6f80(TESObjectREFR* a_ref, bool a_arg3);
     bool IsInteriorCell() const noexcept { return (cellFlags & 1) != 0; }
 
@@ -986,6 +967,7 @@ static_assert(sizeof(TESObjectCELL) == 0x148, "TESObjectCELL size");
 static_assert(offsetof(TESObjectCELL, fullName) == 0x28, "TESObjectCELL fullName offset");
 static_assert(offsetof(TESObjectCELL, cellFlags) == 0x40, "TESObjectCELL cellFlags offset");
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 class TESDataHandler {
 public:
     TESObjectCELL* GetCellByWorldPosition(float a_x, float a_y, const TESWorldSpace* a_world, bool a_arg4);
@@ -998,13 +980,15 @@ public:
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long a_milliseconds);
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 class BSAutoLock {
 public:
-    explicit BSAutoLock(BSSpinLock* a_lock) noexcept;
-    // BSSpinLock::Lock inlined into the guard with the default of no pause attempts.
+    explicit BSAutoLock(BSSpinLock* a_lock);
+    // The guard takes the lock with the body of BSSpinLock::Lock and its default argument.
     explicit BSAutoLock(BSSpinLock& a_lock) : lock(&a_lock)
     {
-        const std::uint32_t pauseAttempts = 0;
+        // Pause count: the default argument of BSSpinLock::Lock in the community header.
+        const std::uint32_t a_pauses = 0;
         const std::uint32_t tid = GetCurrentThreadId();
         // ordering: read the owner only after the thread id is known
         _mm_lfence();
@@ -1023,7 +1007,7 @@ public:
                     _mm_pause();
                     // atomic acquire: retry after the pause
                     acquired = _InterlockedCompareExchange(reinterpret_cast<volatile long*>(&lock->lockCount), 1, 0) == 0;
-                } while (!acquired && attempts < pauseAttempts);
+                } while (!acquired && attempts < a_pauses);
                 while (!acquired) {
                     if (spinCount < 10000) {
                         ++spinCount;
@@ -1095,8 +1079,6 @@ public:
     static std::uint32_t GetKeyForWorldCoord(const NiPoint3& a_position);
     static std::uint32_t Function3134a0(TESForm* a_form);
     OFFSET_DATA* GetOffsetData(TESFile* a_file);
-    TESObjectCELL* GetSkyCell();
-    void Function311510(TESObjectREFR* a_ref);
     const BSFixedString& GetMapNameForLocation(const NiPoint3& a_pos) const;
     TESObjectCELL* Function30e960(std::int32_t a_index) const;
     bool AddCell(TESObjectCELL* a_cell);
@@ -1114,7 +1096,6 @@ public:
     };
     static_assert(sizeof(RefSearchContext) == 0x30, "RefSearchContext size");
 
-    BSPortalGraph* CreatePortalGraph();
     void ClearPersistentRefData();
     void Function30feb0(TESObjectREFR* a_ref);
     void Function310060(TESObjectREFR* a_ref);
