@@ -4,6 +4,7 @@
 // SkyrimVM, saveLoadInterface, handlePolicy, objectBindPolicy, profiler and queued event fields: CRASHLOGGER_PDB(59818@2026.10.24)
 // registered sleep and stats event fields, render-safe and post-render queue fields, userLogMap, inventoryEventFilterMap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ClearRuntimeState, storage projections, slot names and callback names: GUESS(low)
+// WaitCall, UpdateDataEvent, LOSDataEvent, InventoryEventFilterLists: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>

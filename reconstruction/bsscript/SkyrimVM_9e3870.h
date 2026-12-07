@@ -7,7 +7,8 @@
 // BSTArray, BSTArrayBase, BSTArrayHeapAllocator, BSTArrayBase::MoveItems, BSTArrayBase::QSize, BSTArrayBase::QEmpty, BSTArray::RemoveFast, BSTArray::DestructItems, BSTArray::MoveItems and their parameter lists: SYMBOLS(tesv-2013-map)
 // TESForm, Actor, TESObjectREFR, formType, FormType, VMHandle, FormID, BSFixedString, BSScript::IFunctionArguments, IVirtualMachine, HandlePolicy, LOSDataEvent and event fields: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESForm, IVirtualMachine and HandlePolicy virtual slot names: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ProcessQueuedLOSChecks, LOSCheckPtr and its members, FreeLOSDataEvent, AutoMemContext and its members, g_memoryContext_tls_0x768, kScriptMemoryContext, LOSEventArguments::Pack, ScriptEventName, ReportMissingEventName, viewer, target, vm, BSTArray helper bodies, GetData, data, capacity, size: GUESS(low)
+// AutoMemContext: SYMBOLS(tesv-2013-map)
+// ProcessQueuedLOSChecks, LOSCheckPtr and its members, FreeLOSDataEvent, the members of AutoMemContext, g_memoryContext_tls_0x768, kScriptMemoryContext, LOSEventArguments::Pack, ScriptEventName, ReportMissingEventName, viewer, target, vm, BSTArray helper bodies, GetData, data, capacity, size: GUESS(low)
 #pragma once
 
 #include <cstddef>

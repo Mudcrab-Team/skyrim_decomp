@@ -22,7 +22,7 @@ state for the static as soon as its base object is constructed, if a call that m
 the same constructor. The optimizer then folds that call away, which leaves the state without any
 instructions (so it disappears from the ip map), but the unwind entry and the `nop` that ends the
 constructor call stay. The same shape is the "throwing path folds away" hypothesis in
-`docs/matching-cookbook.md` (prologue slot without a handler). In this claim it covers 48 functions.
+`docs/matching-cookbook.md` (prologue slot without a handler). In the SkyrimVM claim (#1871) it covers 48 functions, in #1946 and #1947.
 
 ## Spellings tried that did not help
 

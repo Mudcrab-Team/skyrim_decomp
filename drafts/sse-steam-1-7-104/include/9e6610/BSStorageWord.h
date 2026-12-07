@@ -7,7 +7,7 @@
 #include <intrin.h>
 
 // The script storage converts serialized words to and from the destination's byte order in place.
-// docs/cookbook-notes/9e7d00-byte-order-count-reloads.md, submitted with the units that use this helper, records the
+// docs/cookbook-notes/9e7d00-byte-order-count-reloads.md, submitted with the units that use this helper (#1956), records the
 // experiments behind these declarations.
 
 // Swaps a serialized word in place.

@@ -7,7 +7,7 @@
 
 static inline bool TryAcquire(long& a_count)
 {
-    // Atomic exchange releases the lock word.
+    // Atomic compare-exchange takes the free lock word.
     return _InterlockedCompareExchange(&a_count, 1, 0) == 0;
 }
 
