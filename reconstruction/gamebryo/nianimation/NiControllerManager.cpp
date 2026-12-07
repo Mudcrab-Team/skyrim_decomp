@@ -434,12 +434,9 @@ bool NiControllerManager::Functionf51a60(const BSFixedString& a_name, float a_de
     return false;
 }
 
-// Emits the sequence array base class destructor out of line.
-template NiTArray<NiPointer<NiControllerSequence>, NiTNewInterface<NiPointer<NiControllerSequence>>>::~NiTArray();
-
 // Constructs an empty controller manager and allocates its animation note listener.
-// NiControllerManager::ctor: CRASHLOGGER_PDB(59818@2026.10.24)
-// noinline: the PDB lists the constructor as its own out-of-line function.
+// NiControllerManager::NiControllerManager: SYMBOLS(tesv-2013-map) CRASHLOGGER_PDB(59818@2026.10.24)
+// noinline: the 2013 map and the CrashLogger PDB list this constructor as its own function.
 __declspec(noinline) NiControllerManager::NiControllerManager()
     : sequenceArray(0, 10)
     , cumulative(false)

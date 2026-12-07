@@ -1,29 +1,27 @@
 // Source exposure: mixed (pinned image listing, community headers, CrashLogger PDB names and layout).
-// Code origin: original reconstruction of TES.obj slice 19.
+// Code origin: adapted in part. The declarations are original for TES.obj; SliceBSSimpleList::RemoveAll and SliceBSSimpleList::AddHead are adapted from the sibling bodies named under Adapted bodies.
+// TES.obj: SYMBOLS(tesv-2013-map)
+// The tesv-2013-map object-file name above is permitted by the 2026-11-22 decision recorded in docs/authorizations.md.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TES, gridCells, interiorCell, interiorBuffer, worldSpace, TES::GetLandHeight, TES::GetLandTexture: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// objRoot, lodLandRoot, objLODWaterRoot, tempNodeManager, objLight, objFog, currentGridX, currentGridY, currentQueuedX, currentQueuedY, exteriorBuffer, saveGridX, saveGridY, sky, landBorderMode, borderColorAGBR, allowUnusedPurge, deadCount, loadedAreaBound, TES::GetLandNormal, TES::GetLandColor: CRASHLOGGER_PDB(59818@2026.10.24)
+// GridCellArray, NavMeshInfoMap, BSTempNodeManager, NiDirectionalLight, NiFogProperty, objRoot, lodLandRoot, objLODWaterRoot, tempNodeManager, objLight, objFog, currentGridX, currentGridY, currentQueuedX, currentQueuedY, exteriorBuffer, saveGridX, saveGridY, sky, landBorderMode, borderColorAGBR, allowUnusedPurge, deadCount, loadedAreaBound, TES::GetLandNormal, TES::GetLandColor: CRASHLOGGER_PDB(59818@2026.10.24)
 // TES::CreateTextureImage: CRASHLOGGER_PDB(59818@2026.10.24)
 // Functionfd39a0: GUESS(low)
-// TESObjectCELL, cellFlags, cellGameFlags, cellState, PlayerCharacter, NiAVObject, NiNode, AsNode, flags, NiRTTI, GetRTTI, GetCoordinates, TESActorBase, bhkWorld, GetbhkWorld, NiPoint3, x, y, z, NiColorA, TESObjectLAND, TESLandTexture, Actor, NiUpdateData, time, BSFixedString, data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESObjectCELL::GetDataX, TESObjectCELL::GetDataY, TESObjectCELL::GetCell3D, TESWorldSpace::GetSkyCell, TESDataHandler::UnloadCell, NiAVObject::UpdateObjectUpwards, IOManager, ProcessLists, ProcessLists::Update, Actor::UpdateProcessLevel, GarbageCollector, GarbageCollector::Add: CRASHLOGGER_PDB(59818@2026.10.24)
+// unk138, TESObjectCELL, cellFlags, cellGameFlags, cellState, NiAVObject, NiNode, AsNode, flags, NiRTTI, GetRTTI, GetCoordinates, TESActorBase, bhkWorld, GetbhkWorld, NiPoint3, x, y, z, NiColorA, TESObjectLAND, TESLandTexture, Actor, NiUpdateData, time, BSFixedString, data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectCELL::GetCell3D, TESWorldSpace::GetSkyCell, TESDataHandler::UnloadCell, NiAVObject::UpdateObjectUpwards, Actor::UpdateProcessLevel, GarbageCollector, GarbageCollector::Add: CRASHLOGGER_PDB(59818@2026.10.24)
 // ZERO, r, g, b, a: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // Adapted bodies: SliceBSSimpleList::RemoveAll and SliceBSSimpleList::AddHead adapted from fnv_decomp
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bscore/bssimplelist.inl:62 (BSSimpleList::RemoveAll)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bscore/bssimplelist.inl:81 (BSSimpleList::AddHead)
-// SliceTESForm, SliceTESFullName, formID, inGameFormFlags, formType, GetFullName, TES::Function1a4030, TES::Function1a4170, TES::Function1a45c0, TES::Function1a4900, TES::Function1a4a30, TES::Function1a4b80, TES::Function1a5760, TES::Function1a5cd0, TES::Function1a6980, TES::Function1a6af0, TES::Function1a6dd0, TES::Function1a6ec0, TES::Function1a71c0, TESDataHandler, CellTestContext, SetGodMode, Function1b4140, Function1bae30, Function1bade0, Function1badf0, Function1aabb0, Function104dea0, Function2bcbf0, Function2b04b0, Function2b1af0, Function2b09e0, Function2b0f50, Function2aaa70, Function227120, Function227aa0, Function2c72b0, Function1acc70, Function1b56c0, Function1b5740, Function30e510, HasNoLandscape, GetCellAtGrid, IsCellLoaded, FloatToIntFloor, Calendar, g_calendar, g_ioManager, g_uGridsToLoad, g_TES, gExteriorbhkWorld, g_landTexCacheX, g_landTexCacheY, g_landTexCache, g_garbageCollector, g_unk2077750, g_unk2077768, NiRefObject, AsTriBasedGeom, GetChild1a6980, childrenData, childrenSize, triangleCount, SliceBSSimpleList, RemoveAll, AddHead, DeadCountItem, actor, count, item, next, unk00..unk2B8, unk124, unkF4: GUESS(low)
-// GetTickCount: OBSERVED; Windows API import
+// SliceTESForm, SliceTESFullName, formID, inGameFormFlags, formType, GetFullName, TES::Function1a4030, TES::Function1a45c0, TES::Function1a4900, TES::Function1a4a30, TES::Function1a4b80, TES::Function1a5760, TES::Function1a5cd0, TES::Function1a6980, TES::Function1a6af0, TES::Function1a6dd0, TES::Function1a6ec0, TES::Function1a71c0, TESDataHandler, CellTestContext, SetGodMode, Function1b4140, Function1bae30, Function1bade0, Function1badf0, Function1aabb0, Function104dea0, Function2bcbf0, Function2b04b0, Function2b1af0, Function2b09e0, Function2b0f50, Function2aaa70, Function227120, Function227aa0, Function2c72b0, Function1acc70, Function1b56c0, Function1b5740, Function30e510, HasNoLandscape, GetCellAtGrid, IsCellLoaded, FloatToIntFloor, g_uGridsToLoad, g_TES, gExteriorbhkWorld, g_landTexCacheX, g_landTexCacheY, g_landTexCache, g_garbageCollector, g_unk2077750, g_unk2077768, NiRefObject, AsTriBasedGeom, GetChild1a6980, childrenData, childrenSize, triangleCount, SliceBSSimpleList, RemoveAll, AddHead, DeadCountItem, actor, count, item, next, unkD8, unk00..unk2B8, unk124, unkF4: GUESS(low)
 #pragma once
 
 #include "../bscore/MemoryManager.h"
 #include "../bscore/AutoMemContext.h"
 #include "../gamebryo/nimain/NiPointer.h"
-#include "../unmapped/support/Obj1b5300.h"
 #include <cstddef>
 #include <cstdint>
 #include <cstring>
-
-extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount();
 
 struct BSTempNodeManager;
 class LoadedAreaBound;
@@ -192,8 +190,6 @@ extern bhkWorld** gExteriorbhkWorld;
 class TESObjectCELL : public SliceTESForm, public SliceTESFullName
 {
 public:
-    std::int32_t GetDataX() const;
-    std::int32_t GetDataY() const;
     void GetCoordinates(std::int32_t& a_x, std::int32_t& a_y);
     bhkWorld* GetbhkWorld() const;
     TESObjectLAND* Function2bcbf0();
@@ -213,38 +209,6 @@ static_assert(offsetof(TESObjectCELL, formID) == 0x14, "TESObjectCELL::formID of
 static_assert(offsetof(TESObjectCELL, cellFlags) == 0x40, "TESObjectCELL::cellFlags offset");
 static_assert(offsetof(TESObjectCELL, cellState) == 0x44, "TESObjectCELL::cellState offset");
 static_assert(offsetof(TESObjectCELL, worldSpace) == 0x128, "TESObjectCELL::worldSpace offset");
-
-class PlayerCharacter
-{
-public:
-    void CenterOnCell_Impl(const char* a_id, TESObjectCELL* a_cell);
-    static PlayerCharacter* singleton;
-};
-
-class IOManager
-{
-public:
-    void Functionfc6be0(std::int32_t a_arg);
-};
-extern IOManager* g_ioManager;
-
-class Calendar
-{
-public:
-    void Function645d60(float a_value);
-};
-extern Calendar* g_calendar;
-
-class ProcessLists
-{
-public:
-    void Function77abd0();
-    void Update();
-    void Function77d7b0();
-    void Function77df10();
-    void Function77e050();
-    static ProcessLists* singleton;
-};
 
 template <class T>
 class SliceBSTArray
@@ -388,7 +352,6 @@ public:
         bool a_arg3,
         bool a_noCache);
     void Function1a4030(std::uint32_t a_testMask);
-    void Function1a4170(TESObjectCELL* a_cell, std::uint32_t a_testMask, std::uint64_t a_startTime);
     void Function1a45c0(TESObjectCELL* a_cell);
     void Function1a4900();
     void Function1a4a30(TESActorBase* a_actor, std::int16_t a_count);

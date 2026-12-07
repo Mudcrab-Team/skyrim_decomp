@@ -1,15 +1,14 @@
 // Source exposure: mixed (pinned image listing, community headers, CrashLogger PDB names and layout).
-// Code origin: original reconstruction from the pinned image listing.
+// Code origin: adapted in part. The function bodies are original reconstructions of TES.obj; the ".hkx" suffix text in TES::Function1a4b80 is sibling text, named under Sibling source.
+// TES.obj: SYMBOLS(tesv-2013-map)
+// The tesv-2013-map object-file name above is permitted by the 2026-11-22 decision recorded in docs/authorizations.md.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TES::GetLandHeight, TES::GetLandTexture: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TES::GetLandNormal, TES::GetLandColor, TES::CreateTextureImage: CRASHLOGGER_PDB(59818@2026.10.24)
 // Functionfd39a0: GUESS(low)
-// TES::Function1a4170, TES::Function1a45c0, TES::Function1a4900, TES::Function1a4a30, TES::Function1a4b80, TES::Function1a5760, TES::Function1a5cd0, TES::Function1a6980, TES::Function1a6af0, TES::Function1a6dd0, TES::Function1a6ec0, TES::Function1a71c0, FloatToIntFloor, PositionToLandGrid, PositionToLandFloored, EmptyString1a71c0: GUESS(low)
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tes.cpp:2242 (the trace text in TES::Function1a4170; text only, the body is not adapted)
+// TES::Function1a45c0, TES::Function1a4900, TES::Function1a4a30, TES::Function1a4b80, TES::Function1a5760, TES::Function1a5cd0, TES::Function1a6980, TES::Function1a6af0, TES::Function1a6dd0, TES::Function1a6ec0, TES::Function1a71c0, FloatToIntFloor, PositionToLandGrid, PositionToLandFloored, EmptyString1a71c0: GUESS(low)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00420000_o2.cpp:747 (the file suffix in TES::Function1a4b80; text only, the body is not adapted)
-// 0x1a4170 TES::Function1a4170
-// CI hash: 0x1a4170 ?Function1a4170@TES@@QEAAXPEAVTESObjectCELL@@I_K@Z
 // 0x1a44d0 TES::CreateTextureImage
 // CI hash: 0x1a44d0 ?CreateTextureImage@TES@@QEAAXPEBDAEAV?$NiPointer@VNiSourceTexture@@@@_N2@Z
 // 0x1a45c0 TES::Function1a45c0
@@ -44,43 +43,7 @@
 // CI hash: 0x1a71c0 ?Function1a71c0@TES@@QEAAAEBUBSFixedString@@AEBUNiPoint3@@PEAVTESWorldSpace@@@Z
 #include "TES_1a4170.h"
 
-// Moves the player to a cell and steps calendar/process updates for cell testing.
-void TES::Function1a4170(TESObjectCELL* a_cell, std::uint32_t a_testMask, std::uint64_t a_startTime)
-{
-    if (!a_cell) {
-        return;
-    }
-
-    const std::uint32_t formID = a_cell->formID;
-    if (a_cell->cellFlags & 1) {
-        Obj1b5300::Function1b5300("Moving to interior cell %08X %s", formID, a_cell->GetFullName());
-    } else {
-        const char* name = a_cell->GetFullName();
-        const std::int32_t y = a_cell->GetDataY();
-        Obj1b5300::Function1b5300("Moving to exterior cell %08X (%i,%i) %s", formID, a_cell->GetDataX(), y, name);
-    }
-
-    GetTickCount();
-    PlayerCharacter::singleton->CenterOnCell_Impl(nullptr, a_cell);
-    g_ioManager->Functionfc6be0(5);
-    GetTickCount();
-    GetTickCount();
-
-    if (!(a_cell->cellFlags & 1)) {
-        a_cell->GetDataY();
-        a_cell->GetDataX();
-    }
-
-    g_calendar->Function645d60(120.0f);
-    ProcessLists::singleton->Function77abd0();
-    ProcessLists::singleton->Update();
-    ProcessLists::singleton->Function77abd0();
-    ProcessLists::singleton->Function77d7b0();
-    ProcessLists::singleton->Function77df10();
-    ProcessLists::singleton->Function77e050();
-}
-
-// Updates loaded cell grid entry if the exterior cell lies within the loaded uGrids range.
+// Calls Function1aabb0 with the grid and cell coordinates when the exterior cell lies inside the loaded grid of g_uGridsToLoad cells.
 void TES::Function1a45c0(TESObjectCELL* a_cell)
 {
     if ((a_cell->cellFlags & 1) != 0) {
@@ -103,7 +66,7 @@ void TES::Function1a45c0(TESObjectCELL* a_cell)
     }
 }
 
-// Deletes all dead-count entries and clears the dead-count list under system allocation context.
+// Deletes each dead-count entry, then clears the dead-count list. Runs under AutoMemContext(0x5A).
 void TES::Function1a4900()
 {
     AutoMemContext memContext(0x5A);
@@ -115,7 +78,7 @@ void TES::Function1a4900()
     deadCount.RemoveAll(nullptr, nullptr);
 }
 
-// Accumulates a dead-count entry for an actor base or prepends a new entry.
+// Adds a_count to the dead-count entry for a_actor, or adds a new entry at the head of the list. Runs under AutoMemContext(0x5A).
 void TES::Function1a4a30(TESActorBase* a_actor, std::int16_t a_count)
 {
     AutoMemContext memContext(0x5A);
@@ -134,7 +97,7 @@ void TES::Function1a4a30(TESActorBase* a_actor, std::int16_t a_count)
     deadCount.AddHead(entry, nullptr, nullptr);
 }
 
-// Appends the .hkx extension to a filename and loads physics data into the active bhkWorld.
+// Appends ".hkx" to a_filename and passes the path to Function104dea0 of the interior bhkWorld, or of the exterior bhkWorld when there is no interior cell.
 void TES::Function1a4b80(const char* a_filename)
 {
     if (!a_filename) {
@@ -289,7 +252,7 @@ void TES::Function1a5cd0(SliceTESForm* a_form)
     }
 }
 
-// Updates loaded exterior, interior, and sky cell visibility flags and triggers an upward scene update.
+// For each loaded cell (state 7), sets or clears bit 0 of unkF4 in the child at index 1 of its 3D root, then calls Function2c72b0 and Function1acc70 on the cell. Calls Function1b56c0 for the interior and sky cells, then calls UpdateObjectUpwards on objRoot.
 void TES::Function1a6980(bool a_flag)
 {
     if (!TESDataHandler::singleton) {
@@ -334,7 +297,7 @@ void TES::Function1a6980(bool a_flag)
     objRoot->UpdateObjectUpwards(updateData);
 }
 
-// Updates loaded exterior, interior, and sky cell helper state and triggers an upward scene update.
+// Calls Function1b5740 with a_flag for each loaded cell (state 7), the interior cell and the sky cell, then calls UpdateObjectUpwards on objRoot.
 void TES::Function1a6af0(bool a_flag)
 {
     if (!TESDataHandler::singleton) {
