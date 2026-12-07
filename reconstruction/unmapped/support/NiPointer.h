@@ -1,14 +1,14 @@
-// Build sse-steam-1-7-104. Source exposure: mixed (binary-analysis of the pinned image listing, community headers).
-// Code origin: original declarations; names as labelled below.
+// Build sse-steam-1-7-104. Source exposure: mixed (binary-analysis of the pinned image listing, community headers, sibling source).
+// Code origin: adapted in part; the declaration follows the community header, NiPointer::~NiPointer is adapted from the siblings below, the other bodies are written from the declaration's observed behavior.
+// Sibling pins: AGENTS.md ('Keep private inputs private') lists momusdigital/fnv_decomp@2b07cb3e (CC0-1.0) and momusdigital/f3_decomp@f5bac1b5 (CC0-1.0) as permitted sibling pins.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsshader/bsshadernolighting.cpp:1253 (NiPointer::~NiPointer is a similar null-checked release; written from the listing, not copied)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_005e0000_o2.cpp (similar generic body: NiPointer::~NiPointer; CC0-1.0)
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp (similar generic body: NiPointer::~NiPointer; CC0-1.0)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceshadermenuunpack.cpp (similar generic body: NiPointer::~NiPointer; CC0-1.0)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp (similar generic body: NiPointer::~NiPointer; CC0-1.0)
+// Adapted bodies: NiPointer::~NiPointer (momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp, CC0-1.0; momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp, CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp (adapted: NiPointer::~NiPointer; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp (adapted: NiPointer::~NiPointer; CC0-1.0)
 // Labels: v2
 // NiPointer, NiPointer::get, NiPointer::reset, IncRefCount, DecRefCount, _ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
-// Shared by the units of this batch that hold counted pointers. T supplies IncRefCount and DecRefCount.
+// NiPointer::~NiPointer: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// Shared by the units that hold counted pointers. T supplies IncRefCount and DecRefCount.
 #pragma once
 
 template <class T>

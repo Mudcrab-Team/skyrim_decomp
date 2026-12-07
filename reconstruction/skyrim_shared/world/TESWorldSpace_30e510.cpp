@@ -1,18 +1,13 @@
 // Source exposure: mixed (sibling source; the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: adapted in part: ClearMultiBoundRefs and GetOffsetData (momusdigital/fnv_decomp@2b07cb3e) and Function312f10 (momusdigital/f3_decomp@f5bac1b5) are adapted bodies, labelled below; the other functions are an original reconstruction for TESWorldSpace.obj from the pinned image listing and cited declarations.
-// Sibling pins: permitted by AGENTS.md, 'Keep private inputs private'.
-// Adapted bodies: ClearMultiBoundRefs and GetOffsetData follow the FNV sibling bodies cited below; Function312f10 follows the F3 sibling body cited below (CC0-1.0).
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesworldspace.cpp:1237
+// Code origin: adapted in part: GetOffsetData (momusdigital/fnv_decomp@2b07cb3e) and Function312f10 (momusdigital/f3_decomp@f5bac1b5) are adapted bodies, labelled below; the other functions are an original reconstruction for TESWorldSpace.obj from the pinned image listing and cited declarations.
+// Sibling pins: AGENTS.md ('Keep private inputs private') lists momusdigital/fnv_decomp@2b07cb3e (CC0-1.0) and momusdigital/f3_decomp@f5bac1b5 (CC0-1.0) as permitted sibling pins.
+// Adapted bodies: GetOffsetData follows the FNV sibling body cited below; Function312f10 follows the F3 sibling body cited below (CC0-1.0); the sibling names differ from these names, so the names carry the labels of the header.
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesworldspace.cpp:1089
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00500000_o2.cpp:37295
-// TESWorldSpace::ClearMultiBoundRefs, TESWorldSpace::GetOffsetData: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// Function312f10: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); the body is adapted, the name is a placeholder
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x30ebe0 TESWorldSpace::ReleaseCell
 // CI hash: 0x30ebe0 ?ReleaseCell@TESWorldSpace@@QEAAXPEAVTESObjectCELL@@@Z
-// 0x30f470 TESWorldSpace::ClearMultiBoundRefs
-// CI hash: 0x30f470 ?ClearMultiBoundRefs@TESWorldSpace@@QEAAXXZ
 // 0x310470 TESWorldSpace::Function310470
 // CI hash: 0x310470 ?Function310470@TESWorldSpace@@QEAAPEAVTESObjectREFR@@AEBUNiPoint3@@_N11@Z
 // 0x310520 TESWorldSpace::Function310520
@@ -58,25 +53,6 @@ void TESWorldSpace::ReleaseCell(TESObjectCELL* a_cell)
     if (cellMap.GetAt(key, existing) && a_cell == existing) {
         cellMap.Remove(key);
         a_cell->SetExteriorWorldSpace(nullptr);
-    }
-}
-
-void TESWorldSpace::ClearMultiBoundRefs()
-{
-    AutoMemContext context(0x6B);
-    if (overlappedMultiboundMap) {
-        auto* pos = overlappedMultiboundMap->GetFirstPos();
-        while (pos) {
-            std::uint32_t key = 0;
-            BSSimpleList<TESObjectREFR*>* val = nullptr;
-            overlappedMultiboundMap->GetNext(pos, key, val);
-            if (val) {
-                delete val;
-            }
-        }
-        overlappedMultiboundMap->RemoveAll();
-        delete overlappedMultiboundMap;
-        overlappedMultiboundMap = nullptr;
     }
 }
 

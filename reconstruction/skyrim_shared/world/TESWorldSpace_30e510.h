@@ -121,7 +121,7 @@ public:
         while (next != nullptr) {
             BSSimpleList<T>* after = next->next;
             next->next = nullptr;
-            delete reinterpret_cast<BSSimpleListNode*>(next);
+            delete next;
             next = after;
         }
         item = nullptr;

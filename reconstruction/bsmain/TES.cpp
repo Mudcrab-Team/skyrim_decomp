@@ -2,10 +2,11 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // BSGeometry::shaderProperty: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0); declared there as a NiPointer at offset 128, a raw pointer here
-// Code origin: original reconstruction and the sibling adaptations cited below.
+// Code origin: adapted in part; original reconstruction, except the bodies named in the Adapted bodies line.
 // Names from the 2013 map and the Fallout 4 database are permitted by the 2026-11-22 decision in docs/authorizations.md.
-// Sibling pins: permitted by AGENTS.md, 'Keep private inputs private'.
-// Adapted bodies: GetLandMaterialType, ResumeMasterFileLoads and CancelMasterFileLoads (author-permission).
+// Sibling pins: AGENTS.md ('Keep private inputs private') lists momusdigital/fnv_decomp@2b07cb3e (CC0-1.0) and momusdigital/f3_decomp@f5bac1b5 (CC0-1.0) as permitted sibling pins.
+// Adapted bodies: TES::GetLandMaterialType, TES::ResumeMasterFileLoads and TES::CancelMasterFileLoads (fo4-private@1b765c70, author-permission).
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e include/TESWorldSpace.h:63 (TESWorldSpace::GetWorldTerrainManager: name and declaration only)
 // Sibling source: fo4-private@1b765c70 src/Shared/FileIO/TES.cpp:158 (TES::GetLandMaterialType)
 // Sibling source: fo4-private@1b765c70 src/Shared/FileIO/TES.cpp:702 (TES::ResumeMasterFileLoads)
 // Sibling source: fo4-private@1b765c70 src/Shared/FileIO/TES.cpp:695 (TES::CancelMasterFileLoads)
@@ -24,15 +25,12 @@
 // TESWorldSpace::GetWorldTerrainManager: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // TESObjectREFR, TESObjectREFR::Get3D2, NiAVObject, NiNode, NiNode::DetachChild2, BSGeometry, BSShaderProperty, BSShaderProperty::SetFlags, BSShaderProperty::EShaderPropertyFlag8, TESObjectLAND::loadedData, BGSTerrainManager, ShadowSceneNode: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectLAND::HasVertices, TESWorldSpace::CellAtCoordinates: SYMBOLS(tesv-2013-map); identification at these addresses is inferred
-// TESObjectLAND::Function2b2c60, TESObjectLAND::Function2ad340, TESObjectREFR::Function2e49c0, TESObjectREFR::Function2e4a20, TESObjectREFR::Function2eb8f0, TESObjectREFR::Function2e4a30: GUESS(low)
+// TESObjectLAND::Function2b2c60, TESObjectREFR::Function2e49c0, TESObjectREFR::Function2e4a20, TESObjectREFR::Function2eb8f0, TESObjectREFR::Function2e4a30: GUESS(low)
 // ShadowSceneNode::Function150f340, BGSTerrainManager::Function516750, iTempExteriorBufferSize, g_grassGridRadius, g_shadowSceneNode, g_havokUpdateLock, g_unk219e5f5, kBlendMask, kLandLodBlendFlag, g_grassManager: GUESS(low)
-// GridBounds, GridBounds::west, GridBounds::north, GridBounds::east, GridBounds::south: GUESS(low)
 // 0x1a1830 TES::LockHavokUpdateMT
 // CI hash: 0x1a1830 ?LockHavokUpdateMT@TES@@QEAAX_N@Z
 // 0x1a1f10 TES::Function1a1f10
 // CI hash: 0x1a1f10 ?Function1a1f10@TES@@QEAAXPEAVTESWorldSpace@@@Z
-// 0x1a2360 TES::Function1a2360
-// CI hash: 0x1a2360 ?Function1a2360@TES@@QEAAXAEAUGridBounds@@@Z
 // 0x1a46c0 TES::AddGrassForGrid
 // CI hash: 0x1a46c0 ?AddGrassForGrid@TES@@QEAAXXZ
 // 0x1a47e0 TES::RemoveGrassForGrid
@@ -120,7 +118,6 @@ class TESObjectLAND
 public:
     bool HasVertices() const { return loadedData != nullptr; }
     void Function2b2c60();
-    float Function2ad340();
     BSGeometry* GetGeometry(std::uint32_t a_quad) const;
 
     std::uint8_t unknown00[0x40];
@@ -353,7 +350,7 @@ void TES::UpdateFadeNodesForAttachedCells()
 }
 
 // Unloads the buffered interior cells that nothing holds and returns how many went.
-// noinline: CRASHLOGGER_PDB(59818@2026.10.24); the symbol list has TES::PurgeInteriorBuffer as a separate function
+// noinline: own body at 0x1ab660; the image calls it from 0x1a18f0
 __declspec(noinline) std::uint32_t TES::PurgeInteriorBuffer(bool a_checkAttached)
 {
     std::uint32_t purged = 0;
@@ -410,44 +407,6 @@ void TES::Function1a1f10(TESWorldSpace* a_worldSpace)
     }
 }
 
-static inline bool LandValueBelowOne(TESWorldSpace* a_worldSpace, std::int32_t a_x, std::int32_t a_y)
-{
-    if (a_worldSpace) {
-        TESObjectCELL* cell = a_worldSpace->CellAtCoordinates(a_x, a_y);
-        if (cell) {
-            TESObjectLAND* land = cell->Function2bcbf0();
-            if (land) {
-                if (land->Function2ad340() >= 1.0f) {
-                    return false;
-                }
-                return true;
-            }
-        }
-    }
-
-    return false;
-}
-
-// Writes the bounds of the loaded grid in world units.
-void TES::Function1a2360(GridBounds& a_bounds)
-{
-    std::int32_t half = static_cast<std::int32_t>(g_uGridsToLoad >> 1);
-    std::int32_t west = currentGridX - half;
-    std::int32_t south = currentGridY - half;
-    std::int32_t east = currentGridX + half;
-    std::int32_t north = currentGridY + half;
-
-    std::int32_t outWest = LandValueBelowOne(worldSpace, west, currentGridY) ? (west + 1) : west;
-    std::int32_t outSouth = LandValueBelowOne(worldSpace, currentGridX, south) ? (south + 1) : south;
-    std::int32_t outEast = LandValueBelowOne(worldSpace, east, currentGridY) ? (east - 1) : east;
-    std::int32_t outNorth = LandValueBelowOne(worldSpace, currentGridX, north) ? (north - 1) : north;
-
-    a_bounds.west = outWest << 12;
-    a_bounds.east = (outEast + 1) << 12;
-    a_bounds.south = outSouth << 12;
-    a_bounds.north = (outNorth + 1) << 12;
-}
-
 // Used by the grid functions below.
 TESObjectCELL* TES::GetLoadedCell(std::int32_t a_x, std::int32_t a_y)
 {
@@ -498,7 +457,7 @@ void TES::RemoveGrassForGrid()
     }
 }
 
-// Detaches a reference's 3D from its parent node, then calls two setters on the reference with false.
+// guess: removes the reference's 3D from its parent node, then calls two setters on the reference with false.
 void TES::Function1a5fd0(TESObjectREFR* a_ref)
 {
     if (a_ref->Function2e49c0() && a_ref->Get3D2() && a_ref->Function2e4a20()) {

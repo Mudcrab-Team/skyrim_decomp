@@ -11,7 +11,7 @@
 bool IOManager::AddTask(IOTask* a_task)
 {
     if (priorityMode != 6 && static_cast<std::uint8_t>(a_task->key >> 16) <= priorityMode) {
-        reinterpret_cast<std::uint8_t*>(&a_task->key)[2] = 0;
+        a_task->key &= ~(0xFFLL << 16);
     }
     a_task->GenerateKey();
     while (a_task->state != 6) {

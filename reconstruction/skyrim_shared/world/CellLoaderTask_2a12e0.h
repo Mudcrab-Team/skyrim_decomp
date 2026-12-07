@@ -1,5 +1,5 @@
 // Build sse-steam-1-7-104. Source exposure: mixed (community headers, symbol tables, sibling names, and the pinned image listing).
-// Code origin: original declarations; community and sibling names as labelled below.
+// Code origin: original declarations; community and sibling names as labelled below. NiPointer follows the community header declaration (CommonLibSSE-NG) and its bodies are written from observed behaviour, the same origin and labels as unmapped/support/NiPointer.h.
 // Declarations derived from powerof3/CommonLibSSE are GPL-3.0 (full text: licenses/CommonLibSSE-GPL-3.0.txt).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Labels: v2
@@ -116,7 +116,7 @@ public:
             // Atomic release; the count after release decides deletion.
             const long count = _InterlockedDecrement(&_ptr->refCount);
             if (count == 0) {
-            delete _ptr;
+                delete _ptr;
             }
         }
         _ptr = nullptr;

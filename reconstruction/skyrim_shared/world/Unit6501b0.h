@@ -11,8 +11,10 @@
 #include <intrin.h>
 
 // RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
-struct BipedAnim
+class BipedAnim
 {
+public:
+    // volatile: the interlocked intrinsics take a volatile long pointer.
     volatile long refCount;        // 00
     std::uint8_t  unk04[0x2774];   // 04
 

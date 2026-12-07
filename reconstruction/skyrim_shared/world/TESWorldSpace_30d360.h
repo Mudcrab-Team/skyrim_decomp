@@ -6,7 +6,8 @@
 // AddCompileIndex, GetFile, LookupByID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // IsFormIDCreated: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESWorldSpace::GetLocation: SYMBOLS(tesv-2013-map); identification at this address is inferred
-// Function30d360, Function291880, Function616430, Function30ebe0, IsRecordFileLoaded, Unk3223E18, g_dataHandler, g_unk3223E18, gDefaultEncounterZone, encounterZoneID: GUESS(low) STANDIN; shares the slot at 0x220 with the encounterZone pointer in a union
+// Function30d360, Function291880, Function616430, Function30ebe0, IsRecordFileLoaded, Unk3223E18, g_dataHandler, g_unk3223E18, gDefaultEncounterZone: GUESS(low) STANDIN
+// encounterZoneID: GUESS(low) STANDIN; the union of this id with the encounterZone pointer at 0x220 is an unproven layout guess
 #pragma once
 
 #include "FlagWord.h"
