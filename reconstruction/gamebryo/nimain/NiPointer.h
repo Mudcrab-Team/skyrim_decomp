@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; the pinned image listing).
+// Source exposure: mixed (community headers; sibling source; the pinned image listing).
 // Code origin: adapted from the community CommonLibSSE-NG declarations and bodies and from the cited sibling bodies listed under Adapted bodies; the other bodies are original (Original:); the reference count and pointer members follow the community forms.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsshader/boltshader.cpp:27 (similar body: NiRefObject::IncRefCount)
@@ -8,8 +8,11 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00c40000_od_ob1_variant_helpers_variant.cpp:126 (similar body: NiPointer::operator*)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004a0000_o2.cpp:40412 (similar body: NiPointer::operator*)
 // Adapted bodies: NiRefObject::{IncRefCount, DecRefCount} (src/RE/N/NiRefObject.cpp), NiPointer::{~NiPointer, operator=, operator*} (include/RE/N/NiSmartPointer.h); the Sibling source lines name the same-shape sibling bodies of NiRefObject::IncRefCount, NiPointer::~NiPointer and NiPointer::operator*
+// Sibling pins: permitted by AGENTS.md ('Keep private inputs private'): momusdigital/fnv_decomp@2b07cb3e and momusdigital/f3_decomp@f5bac1b5, both CC0-1.0.
 // Original: NiRefObject::NiRefObject, NiPointer::{NiPointer(), NiPointer(T*), NiPointer(const NiPointer&), operator=(T*), operator T*, operator bool, get, operator->} (written here; the one-line constructors and accessors have the same form as the community ones)
-// NiRefObject, NiPointer, _refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiRefObject, NiPointer, _refCount, _ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiRefObject::IncRefCount, NiPointer::~NiPointer, NiPointer::operator*: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// NiRefObject::IncRefCount, NiPointer::~NiPointer, NiPointer::operator*: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
 // ms_totalObjects, unk0C, count, ptr, rhs: GUESS(low)
 #pragma once
 
@@ -41,9 +44,8 @@ public:
         }
     }
 
-    // The live object total that the destructor lowers.
-    // volatile: the Interlocked intrinsics that change this total take a volatile object
-    static volatile long ms_totalObjects;
+    // guess: a total of live objects.
+    static long ms_totalObjects;
 
     // volatile: declared volatile in the community NiRefObject; changed by Interlocked intrinsics
     volatile std::uint32_t _refCount;  // 08
