@@ -87,7 +87,7 @@ void ExteriorCellLoader::LoadCellData(EXTERIOR_CELL_DATA& a_data)
                 float minHeight;
                 a_data.cell->Function2bcbf0()->Function2b0850(&minHeight);
                 a_data.cell->SetHasWater(a_data.cell->Function2bee00() > minHeight);
-                if (g_autoWaterEnabled && IsFlagBitSet(a_data.cell->cellFlags.rawFlags, 1) && !a_data.cell->autoWaterLoaded) {
+                if (g_autoWaterEnabled && FlagWord::IsBitSet(a_data.cell->cellFlags.rawFlags, 1) && !a_data.cell->autoWaterLoaded) {
                     g_autoWaterManager->Function5210d0(a_data.cell, true);
                 }
                 a_data.cell->autoWaterLoaded = true;

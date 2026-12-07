@@ -5,5 +5,6 @@
 // CI hash: 0x19c220 ??_GQueuedModel@@UEAAPEAXI@Z
 #include "QueuedModel_19c220.h"
 
-// Plain constructor of the class; its real body is unknown, so it is empty here.
+// QueuedModel::QueuedModel: GUESS(low)
+// body not recovered
 QueuedModel::QueuedModel() {}

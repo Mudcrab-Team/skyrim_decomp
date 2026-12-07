@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // QueuedTree, QueuedTree::QueuedTree, QueuedTree::AddTreeToManager: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSTreeManager, BSTreeManager::QInstance, NiAVObject::IsExactKindOf: SYMBOLS(fo4-pdb) STANDIN
+// BSTreeManager, BSTreeManager::QInstance: SYMBOLS(fo4-pdb) STANDIN
 // NiAVObject, NiRTTI, GetRTTI: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // g_treeManager, g_instance, g_bsTreeNodeRTTI, g_niNodeRTTI, AddTreeNode, AddNode, Unk_00, Unk_01: GUESS(low)
 #pragma once
@@ -11,6 +11,7 @@
 
 class NiRTTI;
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
 class NiAVObject
 {
 public:
