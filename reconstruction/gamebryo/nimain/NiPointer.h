@@ -7,13 +7,15 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:2513 (similar body: NiPointer::~NiPointer)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00c40000_od_ob1_variant_helpers_variant.cpp:126 (similar body: NiPointer::operator*)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004a0000_o2.cpp:40412 (similar body: NiPointer::operator*)
-// Adapted bodies: NiRefObject::{IncRefCount, DecRefCount} (src/RE/N/NiRefObject.cpp), NiPointer::{~NiPointer, operator=, operator*} (include/RE/N/NiSmartPointer.h); the Sibling source lines name the same-shape sibling bodies of NiRefObject::IncRefCount, NiPointer::~NiPointer and NiPointer::operator*
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsshader/shadowscenenode.cpp:72 (similar body: NiPointer::operator=)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004c0000_o2_2.cpp:1754 (similar body: NiPointer::operator=)
+// Adapted bodies: NiRefObject::DecRefCount (community, src/RE/N/NiRefObject.cpp); NiRefObject::IncRefCount, NiPointer::~NiPointer, NiPointer::operator=(T*) and NiPointer::operator* (the Sibling source lines above; the community bodies in src/RE/N/NiRefObject.cpp and include/RE/N/NiSmartPointer.h have the same form)
 // Sibling pins: permitted by AGENTS.md ('Keep private inputs private'): momusdigital/fnv_decomp@2b07cb3e and momusdigital/f3_decomp@f5bac1b5, both CC0-1.0.
-// Original: NiRefObject::NiRefObject, NiPointer::{NiPointer(), NiPointer(T*), NiPointer(const NiPointer&), operator=(T*), operator T*, operator bool, get, operator->} (written here; the one-line constructors and accessors have the same form as the community ones)
-// NiRefObject, NiPointer, _refCount, _ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiRefObject::IncRefCount, NiPointer::~NiPointer, NiPointer::operator*: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// NiRefObject::IncRefCount, NiPointer::~NiPointer, NiPointer::operator*: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
-// ms_totalObjects, unk0C, count, ptr, rhs: GUESS(low)
+// Original: NiRefObject::NiRefObject, NiPointer::{NiPointer(), NiPointer(T*), NiPointer(const NiPointer&), operator=(const NiPointer&), operator T*, operator bool, get, operator->} (written here; the one-line constructors and accessors have the same form as the community ones)
+// NiRefObject, NiPointer, _refCount, _ptr, NiRefObject::DecRefCount, NiRefObject::~NiRefObject, NiRefObject::DeleteThis: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiRefObject::IncRefCount, NiPointer::~NiPointer, NiPointer::operator=, NiPointer::operator*: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// NiRefObject::IncRefCount, NiPointer::~NiPointer, NiPointer::operator=, NiPointer::operator*: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
+// ms_totalObjects, unk0C, count: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -62,20 +64,12 @@ public:
 
     NiPointer(T* a_ptr) noexcept : _ptr(a_ptr)
     {
-        if (_ptr) {
-            _ptr->IncRefCount();
+        if (a_ptr) {
+            a_ptr->IncRefCount();
         }
     }
 
-    NiPointer(const NiPointer& a_rhs)
-    {
-        // ptr: GUESS(low); the source pointer, read once.
-        T* ptr = a_rhs._ptr;
-        if (ptr) {
-            ptr->IncRefCount();
-        }
-        _ptr = ptr;
-    }
+    NiPointer(const NiPointer& a_rhs) : NiPointer(a_rhs._ptr) {}
 
     ~NiPointer()
     {
@@ -84,22 +78,7 @@ public:
         }
     }
 
-    NiPointer& operator=(const NiPointer& a_rhs)
-    {
-        // rhs: GUESS(low); the source pointer, read once.
-        T* rhs = a_rhs._ptr;
-        if (_ptr != rhs) {
-            T* old = _ptr;
-            if (rhs) {
-                rhs->IncRefCount();
-            }
-            _ptr = rhs;
-            if (old) {
-                old->DecRefCount();
-            }
-        }
-        return *this;
-    }
+    NiPointer& operator=(const NiPointer& a_rhs) { return *this = a_rhs._ptr; }
 
     NiPointer& operator=(T* a_rhs)
     {
