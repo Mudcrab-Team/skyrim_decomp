@@ -11,16 +11,17 @@
 // useAuxBuffer, auxBuffer, auxTrueFilePos, auxBufferMinIndex, auxBufferMaxIndex, fileName, result, ioSize, trueFilePos, fileSize, virtualAlloc, unk179, unk17A: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // data, capacity, empty, begin, end, BSTArrayBase::size, unk1C0, unk1C8, unk210, unk218, unk220, unk228: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSHash, BSDirectoryEntry, BSFileEntry, ArchiveManager, FileFinder: SYMBOLS(tesv-2013-map)
+// ArchiveFile: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // Archive::OpenFile, LookupExtensionType, SetBufferSize: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // LookupExtensionType, TestBit: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
 // Archive::FindFile(BSHash&, BSHash&, std::uint64_t&, std::uint64_t&, const char*): CRASHLOGGER_PDB(59818@2026.10.24)
-// first, last, secondToLast, length, crc, nameHash, dirHash, Value, Compare, WildCardCompare: GUESS(low)
+// first, last, secondToLast, length, crc, packed, nameHash, dirHash, Value, Compare, WildCardCompare: GUESS(low)
 // BSDirectoryEntry::count, BSDirectoryEntry::files, BSFileEntry::size, BSFileEntry::offset, ext, type: GUESS(low)
 // FileFinder::Functioneb3a20: GUESS(low)
 // debugInfo, lockCount, recursionCount, owningThread, lockSemaphore, spinCount: GUESS(low)
 // ArchiveExtension, NormalizeArchivePath, GetArchiveTypeFromPath, HashArchivePath, WildCardMatch: GUESS(low)
 // IsFileEntryValid, BSCriticalSectionStorage, lastDirIndex, lastFileIndex, lock, statusFlags, directoryCount: GUESS(low)
-// ArchiveManager::GetArchive, ArchiveManager::RemoveArchive, ArchiveManager::GetArchiveFile, ArchiveManager::FindArchiveWithFile, ArchiveManager::HasArchiveFile, ArchiveManager::GetArchiveFromFile: GUESS(low)
+// ArchiveManager::GetArchive, ArchiveManager::RemoveArchive, ArchiveManager::RemoveArchive(Archive*), ArchiveManager::GetArchiveFile, ArchiveManager::FindArchiveWithFile, ArchiveManager::HasArchiveFile, ArchiveManager::GetArchiveFromFile: GUESS(low)
 // ArchiveManager::UnkEB73B0, Archive::FindDirectory, Archive::UnkEB7F30, Archive::UnkEB8A00, Archive::UnkEB8AA0, Archive::UnkEB8B10, Archive::UnkEB8BD0, Archive::UnkEB91E0, Archive::UnkEB92D0, Archive::UnkEB93B0, Archive::GetFileName, BSArchive::UnkEC4A40: GUESS(low)
 // gArchiveExtensions, gExtraArchive, gFileFinder, gArchiveArray, gUnkArchiveFlag6B0, gRetainDirectories, gRetainDirectoryNames, gRetainFileNames, unk17C: GUESS(low)
 #pragma once
@@ -147,7 +148,7 @@ struct BSHash
 
     std::uint64_t Value() const
     {
-        return *reinterpret_cast<const std::uint64_t*>(this);
+        return packed;
     }
 
     std::int32_t Compare(const BSHash& a_rhs) const
@@ -163,11 +164,18 @@ struct BSHash
 
     std::int32_t WildCardCompare(const BSHash* a_rhs) const;
 
-    std::uint8_t last;          // 00
-    std::uint8_t secondToLast;  // 01
-    std::uint8_t length;        // 02
-    std::uint8_t first;         // 03
-    std::uint32_t crc;          // 04
+    union
+    {
+        struct
+        {
+            std::uint8_t last;          // 00
+            std::uint8_t secondToLast;  // 01
+            std::uint8_t length;        // 02
+            std::uint8_t first;         // 03
+            std::uint32_t crc;          // 04
+        };
+        std::uint64_t packed;  // 00
+    };
 };
 static_assert(sizeof(BSHash) == 0x8, "BSHash size");
 
