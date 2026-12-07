@@ -1,8 +1,8 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
+// Source exposure: mixed (the pinned image listing; community headers).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Function_fc3840, Function_fc3840::Functionfc3840, TaskEventSourcefc3840, TaskThreadfc3840, Notify, taskEvent, pauseSemaphore, eventSource, threads, pausedCount, pauseDepth, threadCount, unk00, unk40: GUESS(low)
-// Sleep, SetEvent, ReleaseSemaphore: OBSERVED; Windows imports at RVAs 0x17c8448, 0x17c8128, 0x17c8430
+// Sleep, SetEvent, ReleaseSemaphore: OBSERVED; the kernel32 imports
 #pragma once
 
 #include <cstddef>
@@ -33,12 +33,14 @@ struct TaskEventSourcefc3840
 class Function_fc3840
 {
 public:
-    bool Functionfc3840();  // compared: 0xfc3840
+    bool Functionfc3840();
 
     std::uint8_t unk00[0x40];          // 00
     TaskEventSourcefc3840 eventSource; // 40
     TaskThreadfc3840** threads;        // 98
+    // volatile: operand of the _Interlocked intrinsics, which take a volatile long pointer (intrin.h); the community declares atomically updated counts the same way (CharmedBaryon/CommonLibSSE-NG@b93280e, include/RE/N/NiRefObject.h:27).
     volatile long pausedCount;         // A0
+    // volatile: operand of the _Interlocked intrinsics, as for pausedCount above.
     volatile long pauseDepth;          // A4
     std::uint32_t threadCount;         // A8
 };

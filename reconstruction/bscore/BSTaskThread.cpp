@@ -8,7 +8,7 @@
 // Adapted bodies: none
 #include "BSTaskThread.h"
 
-// The constructor is not compared: it makes this unit emit the vftable and the deleting destructor.
+// Guess: the class has a constructor of its own; its body is not recovered and is empty here.
 BSTaskThread::BSTaskThread() {}
 
 BSTaskThread::~BSTaskThread()

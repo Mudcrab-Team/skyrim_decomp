@@ -1,8 +1,8 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
+// Source exposure: mixed (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Functionfc3450, TaskThreadfc3450, TaskManagerfc3450, event, threads, threadCount: GUESS(low)
-// SetEvent: OBSERVED; Windows import at RVA 0x17c8128
+// SetEvent: OBSERVED; the kernel32 import
 #pragma once
 
 #include <cstdint>
@@ -23,4 +23,4 @@ struct TaskManagerfc3450
     std::uint32_t threadCount;      // A8
 };
 
-void Functionfc3450(TaskManagerfc3450* a_manager);  // compared: 0xfc3450
+void Functionfc3450(TaskManagerfc3450* a_manager);

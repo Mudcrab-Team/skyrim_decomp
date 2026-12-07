@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; symbol files; the pinned image listing).
+// Source exposure: mixed (community declarations; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSSpinLock: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -10,7 +10,7 @@
 #include <cstddef>
 #include <cstdint>
 
-// Holds the map's spin lock for a scope; the constructor is a separate engine function.
+// Holds the map's spin lock for a scope. The constructor is declared here and defined in another unit.
 struct AutoLockfc5bb0
 {
     explicit AutoLockfc5bb0(BSSpinLock& a_lock) noexcept;
@@ -50,7 +50,7 @@ class SynchronizedMap_fc5bb0
 public:
     Cursorfc5bb0* GetThreadCursorfc4fb0();
 
-    bool Functionfc5bb0(const void* a_key);  // compared: 0xfc5bb0
+    bool Functionfc5bb0(const void* a_key);
 
     std::uint8_t unk08[0x34];  // 00
     BSSpinLock   spinLock;     // 34

@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; symbol files; the pinned image listing).
+// Source exposure: mixed (community declarations; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0xfc5bb0 SynchronizedMap_fc5bb0::Functionfc5bb0

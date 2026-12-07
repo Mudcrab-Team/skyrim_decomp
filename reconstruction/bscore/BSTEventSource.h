@@ -45,7 +45,7 @@ namespace event_source_fc4040
         SinkArray pendingUnregisters;
         BSSpinLock lock;
         bool notifying;
-        ~BSTEventSource();  // compared: 0xfc4040
+        ~BSTEventSource();
     };
 
     static_assert(sizeof(BSTEventSource<void>) == 0x58, "event source size");

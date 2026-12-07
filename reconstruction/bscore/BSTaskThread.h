@@ -4,7 +4,7 @@
 // BSTaskThread: SYMBOLS(fo4-pdb)
 // BSTaskThread::~BSTaskThread: SYMBOLS(tesv-2013-map)
 // BSThread, BSThread::~BSThread: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
-// CloseHandle: OBSERVED; Windows import at RVA 0x17c8270
+// CloseHandle: OBSERVED; the kernel32 import
 // taskEvent, pauseSemaphore, bExit, unk08: GUESS(low)
 #pragma once
 
@@ -15,6 +15,7 @@ void operator delete(void* a_ptr, std::size_t a_size) noexcept;
 
 extern "C" __declspec(dllimport) std::int32_t __stdcall CloseHandle(void* a_object);
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 class BSThread
 {
 public:
@@ -25,11 +26,12 @@ public:
 };
 static_assert(sizeof(BSThread) == 0x50, "BSThread size");
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 class BSTaskThread : public BSThread
 {
 public:
     BSTaskThread();
-    ~BSTaskThread() override;  // compared: 0xfc2770, 0xfc47b0
+    ~BSTaskThread() override;
 
     void* taskEvent;       // 50
     void* pauseSemaphore;  // 58

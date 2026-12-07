@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
+// Source exposure: mixed (the pinned image listing; community headers).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // 0xfc3840 Function_fc3840::Functionfc3840
@@ -9,7 +9,7 @@
 
 bool Function_fc3840::Functionfc3840()
 {
-    // atomic reference-counted pause depth decremented across callers
+    // interlocked decrement of the pause depth
     if (pauseDepth == 0 || (_InterlockedExchangeAdd(&pauseDepth, -1) - 1) != 0) {
         return false;
     }
@@ -24,7 +24,7 @@ bool Function_fc3840::Functionfc3840()
         TaskThreadfc3840* thread = threads[i];
         SetEvent(thread->taskEvent);
         ReleaseSemaphore(thread->pauseSemaphore, 1, nullptr);
-        // worker resumes: decrement active paused thread count atomically
+        // interlocked decrement of the paused thread count
         _InterlockedDecrement(&pausedCount);
     }
 

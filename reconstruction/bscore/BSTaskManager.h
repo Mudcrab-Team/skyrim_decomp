@@ -1,16 +1,17 @@
-// Source exposure: mixed (the pinned image listing; community headers; symbol files; CrashLogger PDB names).
-// Code origin: original reconstruction from the pinned image listing.
+// Source exposure: mixed (the pinned image listing; community headers; sibling source; symbol files; CrashLogger PDB names).
+// Code origin: original reconstruction from the pinned image listing; the NiPointer destructor follows the sibling cited below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSTaskManager: SYMBOLS(tesv-2013-map)
 // BSTaskManager::dtor_deleting, BSTaskManager::vfunc_6, BSTaskManager::vfunc_7: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSTask: STANDIN EXE_RTTI
-// NiPointer, _ptr, NiPointer::~NiPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPointer, _ptr: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPointer::~NiPointer: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
 // BSTask::refCount: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
 // BSTask::DecRefCount: STANDIN SYMBOLS(tesv-2013-map)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004c0000_o2.cpp (similar generic body: NiPointer::~NiPointer; CC0-1.0)
-// BSTaskManager::Functionfc2dc0, BSTaskManager::Functionfc2d40, BSTask::Unk_01, BSTask::Unk_02, BSTask::taskState: GUESS(low)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004c0000_o2.cpp:18770
+// BSTask::Unk_01, BSTask::Unk_02, BSTask::taskState: GUESS(low)
 // BSThreadfc4620, Functionce4190, SynchronizedMapfc4620, BSAutoLockfc5710, Cursorfc5710, GetOrCreateThreadValue, Functionfc5870: GUESS(low)
-// U01, U02, U03, U04, U05, Acquire, count, spinLock, eventSource, threads, threadCount, unk08, unk14, unk3C, unkA0, padAC, unkB0, unkB8: GUESS(low)
+// U01, U02, U03, U04, U05, count, spinLock, eventSource, threads, threadCount, unk08, unk14, unk3C, unkA0, unkAC, unkB0, unkB8: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -20,6 +21,7 @@
 #include "BSSpinLock.h"
 #include "BSTEventSource.h"
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 class BSTask
 {
 public:
@@ -30,35 +32,29 @@ public:
     // Releases one reference and deletes the task when the last one goes.
     void DecRefCount()
     {
-        // the count is shared across worker threads
+        // interlocked decrement of the reference count
         if (_InterlockedDecrement(&refCount) == 0) {
             delete this;
         }
     }
 
-    volatile long refCount;   // 08
+    long          refCount;   // 08
     std::uint32_t taskState;  // 0C
 };
 static_assert(offsetof(BSTask, refCount) == 0x8, "BSTask::refCount offset");
 static_assert(offsetof(BSTask, taskState) == 0xC, "BSTask::taskState offset");
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 template <class T>
 class NiPointer
 {
 public:
-    static T* Acquire(T* a_ptr)
-    {
-        if (a_ptr) {
-            // atomic refcount increment across worker threads
-            _InterlockedIncrement(&a_ptr->refCount);
-        }
-        return a_ptr;
-    }
-
-    // The image stores the copied pointer both before and after it takes the reference.
     NiPointer(const NiPointer& a_rhs) : _ptr(a_rhs._ptr)
     {
-        _ptr = Acquire(a_rhs._ptr);
+        if (_ptr) {
+            // interlocked increment of the reference count
+            _InterlockedIncrement(&_ptr->refCount);
+        }
     }
 
     ~NiPointer()
@@ -72,7 +68,7 @@ public:
     T* _ptr;
 };
 
-// Holds a spin lock for a scope; the constructor is a separate engine function.
+// Holds a spin lock for a scope. The constructor is declared here and defined in another unit.
 struct BSAutoLockfc5710
 {
     explicit BSAutoLockfc5710(BSSpinLock& a_lock) noexcept;
@@ -95,14 +91,14 @@ struct Cursorfc5710
 class BSThreadfc4620
 {
 public:
-    virtual ~BSThreadfc4620() noexcept;
+    virtual ~BSThreadfc4620();
     void Functionce4190();
 };
 
 class SynchronizedMapfc4620
 {
 public:
-    virtual ~SynchronizedMapfc4620();  // callee at 0xfc4130
+    virtual ~SynchronizedMapfc4620();
 
     std::uint8_t  unk08[0x8];   // 08
     std::uint32_t count;        // 10
@@ -118,25 +114,23 @@ class BSTaskManager : public SynchronizedMapfc4620
 {
 public:
     BSTaskManager();
-    ~BSTaskManager() override;  // compared: 0xfc4620 (scalar deleting destructor)
+    ~BSTaskManager() override;
 
     virtual void U01();
     virtual void U02();
     virtual void U03();
     virtual void U04();
     virtual void U05();
-    virtual bool vfunc_6(std::uint32_t a_index, NiPointer<BSTask> a_task);  // compared: 0xfc5710
-    virtual bool vfunc_7(NiPointer<BSTask> a_task);                         // compared: 0xfc57d0
-    virtual void Functionfc2dc0(BSTask* a_task);                            // compared: 0xfc2dc0; slot not known
+    virtual bool vfunc_6(std::uint32_t a_index, NiPointer<BSTask> a_task);
+    virtual bool vfunc_7(NiPointer<BSTask> a_task);
 
     Cursorfc5710* GetOrCreateThreadValue();
-    bool Functionfc2d40(BSTask* a_task);
 
     event_source_fc4040::BSTEventSource<struct Event_fc4620> eventSource;  // 40
     BSThreadfc4620** threads;      // 98
     std::uint64_t    unkA0;        // A0
     std::uint32_t    threadCount;  // A8
-    std::uint32_t    padAC;        // AC
+    std::uint32_t    unkAC;        // AC
     void*            unkB0;        // B0
     std::uint64_t    unkB8;        // B8
 };

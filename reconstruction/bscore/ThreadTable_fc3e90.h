@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // MemoryManager: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // AutoMemContext: SYMBOLS(fo4-pdb)
-// TlsAlloc: OBSERVED; Windows import at RVA 0x17c8420
+// TlsAlloc: OBSERVED; the kernel32 import
 // ThreadTable_fc3e90, Slotfc3e90, slotCount, tlsIndex, slots, usedCount, unk14, owner, record: GUESS(low)
 #pragma once
 
@@ -31,7 +31,7 @@ static_assert(sizeof(Slotfc3e90) == 0x10, "Slotfc3e90 size");
 class ThreadTable_fc3e90
 {
 public:
-    explicit ThreadTable_fc3e90(std::uint32_t a_slotCount);  // compared: 0xfc3e90
+    explicit ThreadTable_fc3e90(std::uint32_t a_slotCount);
 
     std::uint32_t slotCount;  // 00
     std::uint32_t tlsIndex;   // 04
