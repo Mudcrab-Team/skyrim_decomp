@@ -119,7 +119,8 @@ blocks; list what you find as `naming_findings` and still approve.
    Admitted Reviewers are authorized to read the FNV source and local index for this comparison (see `docs/authorizations.md`, Notes).
    Open the FNV function the pack or `.local/analysis/fnv_index.jsonl` lists for each reviewed
    function and compare; reuse without a `Sibling source:` line, or a false origin or licence
-   statement, is a blocking provenance ground.
+   statement, is a blocking provenance ground. The siblings' own reconstructions in their Havok and Gamebryo folders (for example FNV `src/gamebryo2.2/`, F3 `bshavok/` and `gamebryo/`) are the decomp contributors' work and are transplanted like any other sibling code under the same `SIBLING(...)` label; only original Havok/Gamebryo SDK source and material the sibling itself tags as taken from it stay excluded (`docs/authorizations.md`, Notes); never reject a declared,
+   correctly labelled body for coming from such a folder.
 3. **Report binding.** The report's source revision (the digest you computed with
    `tools/source_digest.py`), recipe, compiler hash and target image hash agree with the files you
    hashed and with `builds/target.json`; the second-host reproduction is present;
@@ -132,8 +133,9 @@ blocks; list what you find as `naming_findings` and still approve.
    `SIBLING`, `CRASHLOGGER_PDB`, `SYMBOLS`, `EXE_RTTI`, `OBSERVED`, `GUESS`, `STANDIN`) and each label is true. A
    `CRASHLOGGER_PDB(59818@<version>)` name is a known source like `COMMUNITY`, not evidence of identity; copying
    names in bulk from the PDB or its output into a unit outside the generated directory is a hygiene ground. A
-   `SYMBOLS(<source-id>)` name is the same kind of source (a sibling build's member name, never identity); an
-   address, type, decorated name or object-file list from those files in a unit is a hygiene ground. Unlabelled
+   `SYMBOLS(<source-id>)` name is the same kind of source (a sibling build's member name, never identity). Names,
+   prototypes and types derived from those files may be used and committed (`docs/authorizations.md`, Notes); only
+   a map or PDB address, a raw symbol listing or an excerpt of those files in a unit is a hygiene ground. Unlabelled
    community names, a missing or imperfect `SIBLING` label on a name, `GUESS` where a community
    or sibling name exists, placeholder naming, dead declarations that compile to nothing, header
    or comment wording and missing notes go in `naming_findings`, one short line each, at most 20
@@ -142,8 +144,8 @@ blocks; list what you find as `naming_findings` and still approve.
 7. **PDB agreement (not blocking).** The packet and the binding sheet list the PDB facts held for each function
    (CrashLogger prototype, name and size; the 2013 map's name, prototype and object file; the Fallout 4 layout).
    When a prototype, name or size exists, the reconstruction has to agree with it or say in a comment or the
-   handoff why it does not (another build, a shared `this`, inlining). A silent disagreement is a naming finding;
-   an agreement is not evidence of identity, and a byte match remains the only acceptance.
+   handoff why it does not (another build, a shared `this`, inlining). A silent disagreement is a naming finding,
+   never a reject reason; an agreement is not evidence of identity, and a byte match remains the only acceptance.
 
 For a change to the comparator, the validator's gate logic or the acceptance rule, review instead
 whether it keeps every existing fail-closed check, has tests for the new behaviour (including
