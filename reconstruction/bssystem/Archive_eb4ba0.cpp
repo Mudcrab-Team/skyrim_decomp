@@ -3,7 +3,7 @@
 // Adapted bodies: LookupExtensionType, TestBit, Archive::OpenFile (both overloads) (momusdigital/fnv_decomp@2b07cb3e src/bssystem/archive.cpp:1136, :2020, :2114; momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 (similar body: TestBit)
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bssystem/archive.cpp:4453 (also LookupExtensionType @ src/bssystem/archive.cpp:1136)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bssystem/archive.cpp:1136 (similar body: LookupExtensionType)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:1295 (similar body: LookupExtensionType)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bssystem/archive.cpp:2020 (similar body: Archive::OpenFile)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bssystem/archive.cpp:2114 (similar body: Archive::OpenFile)
@@ -64,7 +64,7 @@ Archive* ArchiveManager::OpenArchive(const char* a_archiveName, std::uint16_t a_
 
     char foundPath[260];
     strcpy_s(foundPath, 260, a_archiveName);
-    if (!gFileFinder || !gFileFinder->GetFileLocation(a_archiveName, foundPath, 1, 0xFFFFFFFFu)) {
+    if (!gFileFinder || !gFileFinder->Functioneb3a20(a_archiveName, foundPath, 1, 0xFFFFFFFFu)) {
         return nullptr;
     }
 
@@ -113,7 +113,7 @@ bool ArchiveManager::RemoveArchive(const char* a_archiveName)
 
     char foundPath[260];
     strcpy_s(foundPath, 260, a_archiveName);
-    if (!gFileFinder || !gFileFinder->GetFileLocation(a_archiveName, foundPath, 1, 0xFFFFFFFFu)) {
+    if (!gFileFinder || !gFileFinder->Functioneb3a20(a_archiveName, foundPath, 1, 0xFFFFFFFFu)) {
         return false;
     }
 
@@ -142,9 +142,8 @@ void ArchiveManager::FreeArchives()
     }
 
     for (std::uint32_t i = 0; i < 9; ++i) {
-        const std::int32_t kind = static_cast<std::int32_t>(i);
-        gMasterArchives[0][kind] = nullptr;
-        gMasterArchives[1][kind] = nullptr;
+        gMasterArchives[0][static_cast<std::int32_t>(i)] = nullptr;
+        gMasterArchives[1][static_cast<std::int32_t>(i)] = nullptr;
     }
 }
 
@@ -232,6 +231,7 @@ ArchiveFile* ArchiveManager::OpenMasterArchiveFile(std::int32_t a_archiveType, B
 {
     ArchiveFile* result = nullptr;
     Archive* master = gMasterArchives[a_fileEntry->offset >> 31][a_archiveType].get();
+    // reference: GUESS(low); keeps the master archive alive while the file object is built.
     NiPointer<Archive> reference(master);
     if (master &&
         static_cast<std::uint8_t>(a_fileEntry->offset >> 31) == ((master->statusFlags >> 3) & 1) &&
@@ -539,6 +539,7 @@ const char* Archive::GetFileName(std::uint64_t a_dirIndex, std::uint64_t a_fileI
             return unk220;
         }
         seek(static_cast<std::int32_t>(unk1C8), gArchiveSeekBegin);
+        // Skip the names of the earlier directories, then of the earlier files in this directory.
         {
             std::uint8_t ch;
             std::uint32_t compSize;
