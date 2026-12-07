@@ -1,7 +1,7 @@
-// Source exposure: mixed (pinned image listing; CrashLogger PDB and community declarations).
+// Source exposure: mixed (pinned image listing; CrashLogger PDB and community declarations; 2013 map names).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original declaration view from the pinned image and labelled sources.
-// Adapted bodies: AutoMemContext::AutoMemContext is similar to the sibling body cited below (CC0-1.0).
+// Adapted bodies: none known. The origin check reports AutoMemContext::AutoMemContext as similar to the sibling body cited below (CC0-1.0); the unit was drafted from the pinned image listing, and no reuse of that body is known.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_005e0000_o2.cpp:27019
 // SkyrimVM, impl, handlePolicy, queuedLOSEventChecks, currentLOSEventCheckIndex, TESForm::LookupFormById, GameScript::DetectionLOSToTarget, LOSEventArguments: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSTArray, BSTArrayBase, BSTArrayHeapAllocator, BSTArrayBase::MoveItems, BSTArrayBase::QSize, BSTArrayBase::QEmpty, BSTArray::RemoveFast, BSTArray::DestructItems, BSTArray::MoveItems and their parameter lists: SYMBOLS(tesv-2013-map)

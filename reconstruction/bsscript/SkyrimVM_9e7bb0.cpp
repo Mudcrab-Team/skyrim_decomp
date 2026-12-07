@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image listing).
+// Source exposure: mixed (pinned image listing; 2013 map names).
 // Code origin: original reconstruction from the pinned image listing.
 // 0x9e7bb0 StackCallbackArchive::SaveCallbacks
 // Adapted bodies: none

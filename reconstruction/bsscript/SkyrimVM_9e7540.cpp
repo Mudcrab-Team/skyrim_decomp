@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image listing and CrashLogger PDB names/layout).
+// Source exposure: mixed (pinned image listing and CrashLogger PDB names/layout; 2013 map names).
 // Code origin: original reconstruction from the pinned image listing.
 // 0x9e7540 SkyrimVM::LoadUpdate
 // Adapted bodies: none

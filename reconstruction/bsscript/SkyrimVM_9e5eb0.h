@@ -104,7 +104,7 @@ public:
 
 struct UpdateQueue
 {
-    char pad00[0x18];  // 00
+    char unknown00[0x18];  // 00
 };
 
 class GameClock
@@ -125,15 +125,15 @@ public:
     bool LoadWait(const LoadStorage& a_storage, std::uint32_t a_now, std::uint32_t a_limit, WaitQueue& a_queue);
     bool LoadUpdate(HandleReader* a_handles, LoadStorage* a_storage, std::uint32_t a_now, std::uint32_t a_limit, UpdateQueue& a_queue);
 
-    char pad000[0x6AC];                    // 000
+    char unk000[0x6AC];                    // 000
     BSSpinLock queuedWaitEventLock;        // 6AC
-    char pad6B4[4];                        // 6B4
+    char unk6B4[4];                        // 6B4
     WaitQueue queuedWaitCalls;             // 6B8
     WaitQueue queuedWaitMenuModeCalls;     // 6D0
     WaitQueue queuedWaitGameCalls;         // 6E8
-    char pad700[0x24];                     // 700
+    char unk700[0x24];                     // 700
     BSSpinLock queuedOnUpdateEventLock;    // 724
-    char pad72C[4];                        // 72C
+    char unk72C[4];                        // 72C
     UpdateQueue queuedOnUpdateEvents;      // 730
     UpdateQueue queuedOnUpdateGameEvents;  // 748
 };

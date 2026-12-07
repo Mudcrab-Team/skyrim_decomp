@@ -1,6 +1,6 @@
 // Source exposure: mixed (pinned image listing and CrashLogger PDB names/layout).
 // Code origin: original reconstruction from the pinned image listing.
-// Adapted bodies: MemoryContextGuard::~MemoryContextGuard is similar to the sibling body cited below (CC0-1.0).
+// Adapted bodies: none known. The origin check reports MemoryContextGuard::~MemoryContextGuard as similar to the sibling body cited below (CC0-1.0); the unit was drafted from the pinned image listing, and no reuse of that body is known.
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bshavok/bhkrigidbody_h_unit.cpp:15
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bshavok/bhkrigidbody_h_unit.cpp:14
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)

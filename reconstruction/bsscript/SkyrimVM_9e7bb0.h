@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image listing).
+// Source exposure: mixed (pinned image listing; 2013 map names).
 // Code origin: original reconstruction from the pinned image listing.
 // BSStorage::Write<T>, BSContainer::ForEachResult, ForEach, ForEachCounter: SYMBOLS(tesv-2013-map)
 // VMStorage, Slot01, Slot02, Slot03, Read, Write, Reserve, ReadFormID, swapEndian, buffered, Buffer, buffer, cursor, destination: GUESS(low)

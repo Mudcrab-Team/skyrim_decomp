@@ -1,7 +1,7 @@
 // Source exposure: mixed (pinned image listing; CrashLogger PDB and community declarations).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original declaration view from the pinned image and labelled sources.
-// Adapted bodies: AutoMemContext::AutoMemContext is similar to the sibling body cited below (CC0-1.0).
+// Adapted bodies: none known. The origin check reports AutoMemContext::AutoMemContext as similar to the sibling body cited below (CC0-1.0); the unit was drafted from the pinned image listing, and no reuse of that body is known.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_005e0000_o2.cpp:27019
 // SkyrimVM, RelayEvent, impl, MagicTarget::ForEachActiveEffect: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSScript, IVirtualMachine, IObjectHandlePolicy, VMHandle, IFunctionArguments, ISendEventFilter, TESObjectREFR, Actor, MagicTarget, BSFixedString, FormType, formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image listing; community-generated names).
+// Source exposure: mixed (pinned image listing; community-generated names; 2013 map names).
 // Code origin: original reconstruction from the pinned image listing.
 // SkyrimVM: CRASHLOGGER_PDB(59818@2026.10.24)
 // SkyrimVM::InventoryFilter, PassesFilter, TESForm, TESObjectREFR, BGSListForm, GetItemIndex, BSContainer, ForEachResult, CheckListFilterFunctor, QFound: SYMBOLS(tesv-2013-map)

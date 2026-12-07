@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image listing and CrashLogger PDB names).
+// Source exposure: mixed (pinned image listing and CrashLogger PDB names; 2013 map names).
 // Code origin: original reconstruction; declaration views and names as labelled.
 // 0x9eb380 NamedRegistrationTable::Clear
 // Adapted bodies: none

@@ -1,7 +1,7 @@
 // Source exposure: mixed (pinned image listing, CrashLogger PDB names and community declarations).
 // Code origin: original reconstruction using the pinned image and labelled names.
 // 0x9e3fb0 SkyrimVM::ClearRuntimeState
-// Adapted bodies: AllocationContext::~AllocationContext, Release are similar to the sibling bodies cited below (CC0-1.0).
+// Adapted bodies: none known. The origin check reports AllocationContext::~AllocationContext, Release as similar to the sibling bodies cited below (CC0-1.0); the unit was drafted from the pinned image listing, and no reuse of that body is known.
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00cc0000_o2.cpp:5936
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/staging/blk_00cc0000_o2.cpp:5821
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008c0000_o2.cpp:825

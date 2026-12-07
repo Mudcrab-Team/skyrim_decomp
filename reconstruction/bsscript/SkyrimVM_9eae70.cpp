@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image listing and community declarations).
+// Source exposure: mixed (pinned image listing and community declarations; 2013 map names).
 // Code origin: original reconstruction; declaration views and names as labelled.
 // 0x9eae70 InventoryFilterTable::WriteSave
 // Adapted bodies: none

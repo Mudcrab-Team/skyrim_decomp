@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image listing and CrashLogger PDB names).
+// Source exposure: mixed (pinned image listing and CrashLogger PDB names; 2013 map names).
 // Code origin: original reconstruction using the pinned image and labelled names.
 // SkyrimVM, logger, objectBindPolicy, handlePolicy, saveLoadInterface, SaveFileHandleReaderWriter: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSStorage, BSStorage::ErrorCode, BSStorage::Read, BSStorage::EndianSwap: SYMBOLS(tesv-2013-map)
@@ -143,23 +143,23 @@ private:
     bool ReadVersionFiveState(SkyrimScript::SaveFileHandleReaderWriter& handles, SaveStream& stream);
     bool ReadCallQueue(SaveStream& stream, std::uint16_t version, void* queue);
 
-    std::uint8_t pad000[0x218];
+    std::uint8_t unk000[0x218];
     SaveLoadInterface* saveLoadInterface;       // 0218
-    std::uint8_t pad220[0x68];
+    std::uint8_t unk220[0x68];
     ScriptLogger logger;                       // 0288
-    std::uint8_t pad289[0xAF];
+    std::uint8_t unk289[0xAF];
     HandlePolicy handlePolicy;                 // 0338
-    std::uint8_t pad340[0x68];
+    std::uint8_t unk340[0x68];
     ObjectBindPolicy objectBindPolicy;         // 03A8
-    std::uint8_t pad3A9[0x3BB];
+    std::uint8_t unk3A9[0x3BB];
     BSSpinLock firstRegistrationLock;          // 0764
-    std::uint8_t pad76C[0xC];
+    std::uint8_t unk76C[0xC];
     HandleSet firstRegistrations;              // 0778
-    std::uint8_t pad779[0x27];
+    std::uint8_t unk779[0x27];
     BSSpinLock secondRegistrationLock;         // 07A0
-    std::uint8_t pad7A8[0x8];
+    std::uint8_t unk7A8[0x8];
     HandleSet secondRegistrations;             // 07B0
-    std::uint8_t pad7B1[0x8127];
+    std::uint8_t unk7B1[0x8127];
     BSSpinLock firstQueueLock;                 // 88D8
     void* firstReadQueue;                      // 88E0
     void* firstWriteQueue;                     // 88E8

@@ -1,7 +1,7 @@
 // Source exposure: mixed (pinned image listing and labelled declarations).
 // Code origin: original reconstruction; names and declarations as labelled.
 // 0x9e1dd0 SkyrimVM::LogUpdateRegistrations
-// Adapted bodies: Visit from the project's UpdateRegistrationList::PrintIntervals draft (SkyrimVM_9ea820.cpp).
+// Adapted bodies: Visit from the project's UpdateRegistrationList::PrintIntervals unit (SkyrimVM_9ea820.cpp).
 #include "SkyrimVM_9e1dd0.h"
 
 // Report the real-time and game-time update queues under their shared lock.

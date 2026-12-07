@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image listing).
+// Source exposure: mixed (pinned image listing; 2013 map names).
 // Code origin: original reconstruction from the pinned image listing.
 // SkyrimVM, SkyrimVM::InventoryEventFilter: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSStorage::Write<T>, BSContainer::ForEachResult, BSTSet::ForEach, BSTScatterTableBase, QSize: SYMBOLS(tesv-2013-map)

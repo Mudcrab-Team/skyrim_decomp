@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (pinned image listing).
+// Source exposure: mixed (pinned image listing; 2013 map names).
 // Code origin: original reconstruction from the pinned image listing.
 // 0x9e71b0 SkyrimVM::LOSEventSaveFunctor::operator()
 // Adapted bodies: none

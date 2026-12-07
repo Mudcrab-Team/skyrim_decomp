@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image listing and CrashLogger PDB names).
+// Source exposure: mixed (pinned image listing and CrashLogger PDB names; 2013 map names).
 // Code origin: original reconstruction; names and declaration views as labelled.
 // 0x9eb710 PairedRegistrationTable::Clear
 // Adapted bodies: none

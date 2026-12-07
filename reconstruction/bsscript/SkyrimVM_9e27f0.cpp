@@ -1,7 +1,7 @@
 // Source exposure: mixed (pinned image listing and community declarations).
 // Code origin: original reconstruction using the pinned image and labelled declarations.
 // 0x9e27f0 RE::SkyrimVM::RegisterEventSinks
-// Adapted bodies: MemoryContextScope::~MemoryContextScope is similar to the sibling body cited below (CC0-1.0).
+// Adapted bodies: none known. The origin check reports MemoryContextScope::~MemoryContextScope as similar to the sibling body cited below (CC0-1.0); the unit was drafted from the pinned image listing, and no reuse of that body is known.
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/globalfunc_o2_nood_variant.cpp:52
 #include "SkyrimVM_9e27f0.h"
 

@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image listing; CrashLogger PDB and community declarations).
+// Source exposure: mixed (pinned image listing; CrashLogger PDB and community declarations; 2013 map names).
 // Code origin: original reconstruction from the pinned image listing.
 // 0x9e3870 SkyrimVM::ProcessQueuedLOSChecks
 // Adapted bodies: none

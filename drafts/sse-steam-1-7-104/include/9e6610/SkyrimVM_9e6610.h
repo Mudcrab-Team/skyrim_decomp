@@ -5,14 +5,20 @@
 // SkyrimVM: EXE_RTTI
 // SkyrimVM::handlePolicy, queuedLOSEventCheckLock, queuedLOSEventChecks: CRASHLOGGER_PDB(59818@2026.10.24)
 // VMHandle, FormID, LOSDataEvent fields handle, akViewerFormID, akTargetFormID, losEventType, lastLOSCheckResult: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// HandlePolicy, EmptyHandle, PersistHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// HandlePolicy, HandleIsType, IsHandleObjectAvailable, EmptyHandle, GetHandleForObject, HasParent, GetParentHandle,
+//   GetHandleScriptsMovedFrom, GetObjectForHandle, PersistHandle, ReleaseHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// PreviousLOS, kGain, kLost, kBoth, kNoLOS: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MemoryManager, MemoryManager::Allocate: CRASHLOGGER_PDB(59818@2026.10.24)
-// SkyrimVM::LoadLOSRegistrations (original LoadLOSEvents), SkyrimVM::LOSEventData, its constructor and EventType: SYMBOLS(tesv-2013-map)
+// SkyrimVM::LOSEventData, its constructor and EventType: SYMBOLS(tesv-2013-map)
+// SkyrimVM::LoadLOSRegistrations: GUESS(low); the 2013 map uses a different name for the matching member
 // BSTSmartPointer, its constructors, operator->, BSTSmartPointerIntrusiveRefCount, Acquire, Release: SYMBOLS(tesv-2013-map)
-// BSTArray, Add, AddUninitialized, ConstructItems, BSTArrayHeapAllocator, BSTArrayBase, BSTArrayBase::AddUninitialized: SYMBOLS(tesv-2013-map)
+// BSTArray, Add, AddUninitialized, ConstructItems, BSTArrayHeapAllocator, BSTArrayBase, BSTArrayBase::AddUninitialized,
+//   BSTArrayBase::QSize, BSTArrayBase::QEmpty: SYMBOLS(tesv-2013-map)
 // BSTArrayBase::IAllocatorFunctor, BSTArrayAllocatorFunctor, Allocate, Reallocate, Deallocate: SYMBOLS(tesv-2013-map)
 // SkyrimScript::ReadFormIDFromSave: SYMBOLS(tesv-2013-map)
 // LoadStorage, ReadWord, HandleReader, ReadHandle, EnsureInitialized, filterAllocator, allocatorState, refCount, data, capacity, size, allocator, kTotal: GUESS(low)
+// Read, swapBytes, BSStorageSwapBytes, GetData, QBufferSize, kUnknown, kHasLOS: GUESS(low)
+// Slot00..Slot03, unk08, unknown000, unknown340: GUESS(low); placeholders that keep the named members on their offsets
 // Only the SkyrimVM member is compared; the container bodies reconstruct the template code it calls.
 #pragma once
 

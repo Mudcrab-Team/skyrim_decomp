@@ -3,7 +3,7 @@
 <!-- tags: wall/register-schedule, method/diagnostic, construct/destructor -->
 
 - Function: 0x9e8e30 (pinned name), and nine more instantiations of the same template in this range
-- Label: GUESS(low)
+- Label: GUESS(low) for PackObject, as in reconstruction/bsscript/IVirtualMachine.h; the form type names COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 - Outcome: fixed
 - Cause: register-allocation
 - Best score: 667/684 before, 684/684 after (all ten; the eleventh, with type id 0, passes in both forms)

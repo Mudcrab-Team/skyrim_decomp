@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image listing and CrashLogger PDB names).
+// Source exposure: mixed (pinned image listing and CrashLogger PDB names; 2013 map names).
 // Code origin: original reconstruction; names and declaration views as labelled.
 // MemoryManager, MemoryManager::EnsureInit: CRASHLOGGER_PDB(59818@2026.10.24)
 // PairedRegistrationTable, Clear, Entry, Teardown, SlotCounts, counts, capacity, freeCount, lastFree, buckets, owner, payload, next, PairedRegistration, RegistrationList, registrations, pending, refs, Destroy, FreeSized, g_memoryManager, g_memoryManagerState, GetMemoryManager, Free: GUESS(low)

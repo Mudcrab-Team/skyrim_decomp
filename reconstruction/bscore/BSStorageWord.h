@@ -10,7 +10,7 @@
 // docs/cookbook-notes/9e7d00-byte-order-count-reloads.md records the experiments behind both declarations.
 
 // Swaps a serialized word in place.
-// volatile: the binary loads, swaps, stores and reloads the word in memory; only a volatile access gives that.
+// volatile: the binary loads, swaps, stores and reloads the word in memory; none of the non-volatile spellings tried in the note above gives that.
 inline void BSStorageSwapBytes(volatile std::uint32_t& a_value)
 {
     // Reverse the four bytes of the word.

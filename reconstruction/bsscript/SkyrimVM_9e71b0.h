@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (pinned image listing).
+// Source exposure: mixed (pinned image listing; 2013 map names).
 // Code origin: original reconstruction from the pinned image listing.
 // Adapted bodies: none
 // SkyrimVM::LOSEventSaveFunctor::operator(), LOSEventData, BSTSmartPointer, BSStorage, IHandleReaderWriter, ForEachResult: SYMBOLS(tesv-2013-map)

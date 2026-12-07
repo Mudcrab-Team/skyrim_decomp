@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image listing and CrashLogger PDB names/layout).
+// Source exposure: mixed (pinned image listing and CrashLogger PDB names/layout; 2013 map names).
 // Code origin: original reconstruction from the pinned image listing.
 // Adapted bodies: none
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
@@ -186,7 +186,7 @@ public:
 
     RegistrationPtr<T>* entries;               // 00
     std::uint32_t capacity;    // 08
-    char pad0C[4];             // 0C
+    char unk0C[4];             // 0C
     ArrayLength length;        // 10
 };
 
@@ -249,8 +249,8 @@ class SkyrimVM
 public:
     bool LoadUpdate(HandleReader* a_handles, LoadStorage* a_storage, std::uint32_t a_now, std::uint32_t a_limit, UpdateQueue& a_queue);
 
-    char pad000[0x210];         // 000
+    char unk000[0x210];         // 000
     ScriptVM* impl;             // 210
-    char pad218[0x120];         // 218
+    char unk218[0x120];         // 218
     HandlePolicy handlePolicy; // 338
 };

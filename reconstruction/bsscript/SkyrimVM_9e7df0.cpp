@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image listing; community declarations).
+// Source exposure: mixed (pinned image listing; community declarations; 2013 map names).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x9e7df0 SkyrimVM::DispatchFunctors
@@ -46,7 +46,7 @@ static inline void AcquireQueueLock(BSSpinLock& a_lock, std::uint32_t a_pauseAtt
         if (!acquired) {
             do {
                 ++spins;
-                // Atomic operation required by the shared state.
+                // Pause hint while another thread holds the lock.
                 _mm_pause();
                 acquired = TryAcquire(a_lock.lockCount);
                 if (acquired) {
@@ -61,7 +61,7 @@ static inline void AcquireQueueLock(BSSpinLock& a_lock, std::uint32_t a_pauseAtt
             _mm_lfence();
         }
         a_lock.owningThread = thread;
-        // Atomic operation required by the shared state.
+        // Store fence publishes the new owner before the lock is used.
         _mm_sfence();
     }
 }
