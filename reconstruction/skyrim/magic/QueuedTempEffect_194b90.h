@@ -11,7 +11,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // QueuedTempEffect, QueuedTempEffect::QueuedTempEffect: CRASHLOGGER_PDB(59818@2026.10.24)
-// IOTask, BSTempEffect, BSTask: SYMBOLS(tesv-2013-map) STANDIN
+// IOTask, BSTempEffect, BSTask, BSTask::DecRefCount: SYMBOLS(tesv-2013-map) STANDIN
 // IncRefCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // NiPointer::NiPointer: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
@@ -41,10 +41,19 @@ public:
 
     virtual ~BSTask();  // 00
 
+    // Releases one reference and deletes the task when the last one goes.
+    void DecRefCount()
+    {
+        // interlocked decrement of the reference count
+        if (_InterlockedDecrement(&refCount) == 0) {
+            delete this;
+        }
+    }
+
     // volatile: CommonLibSSE-po3 declares BSTask::refCount volatile at offset 08.
-    volatile std::int32_t refCount;  // 08
-    std::uint32_t         field0C;   // 0C
-    std::uint64_t         field10;   // 10
+    volatile long refCount;  // 08
+    std::uint32_t field0C;   // 0C
+    std::uint64_t field10;   // 10
 };
 static_assert(sizeof(BSTask) == 0x18, "BSTask size");
 
