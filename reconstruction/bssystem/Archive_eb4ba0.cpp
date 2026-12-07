@@ -1,6 +1,6 @@
 // Source exposure: mixed (community headers, symbol tables, sibling source, and the pinned image listing).
 // Code origin: adapted. LookupExtensionType, TestBit and the two Archive::OpenFile overloads are adapted from the cited sibling source; the other bodies are original, with their names labelled in the header.
-// Adapted bodies: LookupExtensionType, TestBit, Archive::OpenFile (both overloads) (momusdigital/fnv_decomp@2b07cb3e src/bssystem/archive.cpp:1136, :2020, :2114; momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422)
+// Adapted bodies: LookupExtensionType, TestBit, Archive::OpenFile (both overloads) (momusdigital/fnv_decomp@2b07cb3e src/bssystem/archive.cpp:1136, :2020, :2114; momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:1295; momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 (similar body: TestBit)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bssystem/archive.cpp:1136 (similar body: LookupExtensionType)
@@ -66,6 +66,7 @@ Archive* ArchiveManager::OpenArchive(const char* a_archiveName, std::uint16_t a_
         return nullptr;
     }
 
+    // resolvedPath: GUESS(low); the path as the file finder resolved it, copied into the buffer the archive is opened from.
     char resolvedPath[260];
     strcpy_s(resolvedPath, 260, foundPath);
 
@@ -140,6 +141,7 @@ void ArchiveManager::FreeArchives()
     }
 
     for (std::uint32_t i = 0; i < 9; ++i) {
+        // index: GUESS(low); the master archive slot as a signed array index.
         std::int32_t index = i;
         gMasterArchives[0][index] = nullptr;
         gMasterArchives[1][index] = nullptr;
@@ -280,7 +282,7 @@ std::uint32_t LookupExtensionType(const char* a_ext)
     return 0x100;
 }
 
-// CheckRetain: GUESS(low); whether the setting keeps a section resident; 1 defers to the archive's own flag.
+// CheckRetain: GUESS(low); whether the setting keeps a section resident; 1 defers to the archive's own flag. Split out of the repeated expression in UnkEB73B0 and GetFileName (R34 note); the original may have written it out at each use.
 static bool CheckRetain(bool a_archiveFlag, std::int32_t a_iniFlag)
 {
     if (a_iniFlag == 1) {
@@ -307,11 +309,8 @@ void ArchiveManager::UnkEB73B0()
 // Finds a directory and then a file in it.
 bool Archive::FindFile(BSHash& a_dirHash, BSHash& a_fileHash, std::uint64_t& a_dirIndex, std::uint64_t& a_fileIndex, const char* a_fileName)
 {
-    if (FindDirectory(a_dirHash, &a_dirIndex, a_fileName) &&
-        FindFile(a_dirIndex, a_fileHash, &a_fileIndex, a_fileName, false)) {
-        return true;
-    }
-    return false;
+    return FindDirectory(a_dirHash, &a_dirIndex, a_fileName) &&
+           FindFile(a_dirIndex, a_fileHash, &a_fileIndex, a_fileName, false);
 }
 
 // Finds a directory by hash, checking the last hit first.
@@ -321,6 +320,7 @@ bool Archive::FindDirectory(const BSHash& a_dirHash, std::uint64_t* a_outDirInde
         return false;
     }
     bool found = false;
+    // cachedDir: GUESS(low); the directory index of the previous hit.
     std::uint64_t cachedDir = lastDirIndex;
     if (cachedDir < directoryCount &&
         a_dirHash.Compare(directories[cachedDir].dirHash) == 0) {
@@ -361,7 +361,7 @@ bool Archive::FindDirectory(const BSHash& a_dirHash, std::uint64_t* a_outDirInde
     return found;
 }
 
-// Tests one bit of a flag word.
+// TestBit: GUESS(low); a flag-bit test. The name is chosen here; a helper of the same shape exists in the sibling source cited in Adapted bodies, so it is a kept helper and not a split made for readability (R34 note).
 static inline bool TestBit(std::uint32_t a_flags, std::uint32_t a_bit)
 {
     return ((a_flags >> a_bit) & 1) != 0;
@@ -374,6 +374,7 @@ bool Archive::FindFile(std::uint64_t a_dirIndex, const BSHash& a_fileHash, std::
         return false;
     }
     BSDirectoryEntry& dir = directories[a_dirIndex];
+    // cachedFile: GUESS(low); the file index of the previous hit.
     std::uint64_t cachedFile = lastFileIndex;
     bool found = false;
     if (cachedFile < dir.count) {
@@ -426,7 +427,9 @@ ArchiveFile* Archive::OpenFile(std::uint64_t a_dirIndex, std::uint64_t a_fileInd
 {
     ArchiveFile* archiveFile = nullptr;
     BSFileEntry* entry = &directories[a_dirIndex].files[a_fileIndex];
+    // entry &&: GUESS(low); a defensive null check on the looked-up entry, like the one in the other OpenFile overload.
     if (entry && IsFileEntryValid(entry, false)) {
+        // offset: GUESS(low); the data offset of the entry without its flag bit.
         std::uint32_t offset = entry->offset & 0x7FFFFFFFu;
         if (TestBit(flags, 2) == TestBit(entry->size, 30)) {
             archiveFile = new ArchiveFile(a_fileName, this, offset, entry->size & 0x3FFFFFFFu, static_cast<std::uint32_t>(a_bufferSize));
@@ -507,8 +510,7 @@ const char* Archive::GetFileName(std::uint64_t a_dirIndex, std::uint64_t a_fileI
         }
         unk220 = static_cast<char*>(MemoryManager::Instance().Allocate(0x100, 0, false));
         std::uint32_t pos = 0;
-        bool retain = (gRetainFileNames == 1) ? ((flags & 0x20) != 0) : (gRetainFileNames != 0);
-        if (retain) {
+        if (CheckRetain((flags & 0x20) != 0, gRetainFileNames)) {
             seek(static_cast<std::int32_t>(unk1C8) + static_cast<std::int32_t>(unk228[a_dirIndex][a_fileIndex]), gArchiveSeekBegin);
             std::uint32_t compSize = 1;
             binary_read(unk220, 1, &compSize, 1);
@@ -520,7 +522,7 @@ const char* Archive::GetFileName(std::uint64_t a_dirIndex, std::uint64_t a_fileI
             return unk220;
         }
         seek(static_cast<std::int32_t>(unk1C8), gArchiveSeekBegin);
-        // Skip the names of the earlier directories, then of the earlier files in this directory.
+        // GetFileName: GUESS(low); the two blocks scope the temporaries of the two phases: skipping the earlier names (directories first, then files), then reading this file's name.
         {
             std::uint8_t ch;
             std::uint32_t compSize;

@@ -1,7 +1,8 @@
 // Source exposure: mixed (community headers, symbol tables, sibling source, and the pinned image listing).
-// Code origin: adapted. Declarations and bodies of NiRefObject, NiBinaryStream and BSTArray are adapted from CommonLibSSE-NG (the NiRefObject destructor and DeleteThis bodies are written out in this header from src/RE/N/NiRefObject.cpp, because NiPointer.h is shared with other units and is not edited here); the Archive layout and the other declarations carry the label lines below.
+// Code origin: adapted. The NiRefObject destructor and DeleteThis bodies and the NiBinaryStream::binary_read body are adapted from CommonLibSSE-NG; the layouts and member names with a community label below follow it; every other body in this header is original, and the other names carry the label lines below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: NiRefObject::{~NiRefObject, DeleteThis} (src/RE/N/NiRefObject.cpp), NiBinaryStream::binary_read (src/RE/N/NiBinaryStream.cpp)
+// Original bodies: BSCriticalSectionStorage::~BSCriticalSectionStorage, BSHash::{Value, Compare}, Archive::{operator new, IsFileEntryValid}, ArchiveFile::operator new, IAllocatorFunctor::~IAllocatorFunctor, AllocatorFunctor members, BSTArray::{BSTArray, ~BSTArray, empty, count, begin, end, Add}
 // Archive, Archive::~Archive, BSArchive, BSArchiveHeader, BSFile, NiFile, NiBinaryStream, NiRefObject, NiPointer, BSTArray, BSTArrayBase, BSTArrayHeapAllocator, IAllocatorFunctor, directories, archiveType, isGood: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // tag, version, headerSize, flags, directoryNamesLength, fileNamesLength, BSArchiveHeader::files: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiBinaryStream::good, NiBinaryStream::seek, NiBinaryStream::tell, NiBinaryStream::get_info, NiBinaryStream::set_endian_swap, binary_read, ReadFn, WriteFn, _absoluteCurrentPos, _readFn, _writeFn: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -13,8 +14,8 @@
 // BSHash, BSDirectoryEntry, BSFileEntry, ArchiveManager, ArchiveManager::OpenArchive, Archive::Archive, FileFinder: SYMBOLS(tesv-2013-map)
 // Archive::OpenFile, LookupExtensionType, SetBufferSize: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // TestBit: GUESS(low); the name is chosen here, and the body is adapted from the sibling helper of the same shape (momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422, see Adapted bodies in the .cpp)
-// Archive::FindFile (the overload taking two hashes), ArchiveFile::~ArchiveFile: CRASHLOGGER_PDB(59818@2026.10.24)
-// first, last, secondToLast, length, crc, nameHash, dirHash, Value, Compare, ExtensionIndex, WildCardCompare: GUESS(low)
+// Archive::FindFile(BSHash&, BSHash&, std::uint64_t&, std::uint64_t&, const char*), ArchiveFile::~ArchiveFile: CRASHLOGGER_PDB(59818@2026.10.24)
+// first, last, secondToLast, length, crc, nameHash, dirHash, Value, Compare, WildCardCompare: GUESS(low)
 // BSDirectoryEntry::count, BSDirectoryEntry::files, BSFileEntry::size, BSFileEntry::offset, BSTArrayHeapAllocator::Deallocate, BSTArrayBase::AppendIndex, BSTArray::count, BSTArray::Add, ext, type, allocator: GUESS(low)
 // FileFinder::Functioneb3a20, unk180: GUESS(low)
 // debugInfo, lockCount, recursionCount, owningThread, lockSemaphore, spinCount: GUESS(low)
@@ -163,11 +164,6 @@ struct BSHash
     BSHash() = default;
     BSHash(const char* a_path, std::int32_t a_process);
 
-    static void* operator new(std::size_t a_size)
-    {
-        return MemoryManager::Instance().Allocate(a_size, 0, false);
-    }
-
     std::uint64_t Value() const
     {
         return *reinterpret_cast<const std::uint64_t*>(this);
@@ -184,34 +180,7 @@ struct BSHash
         return 0;
     }
 
-    std::uint8_t ExtensionIndex() const
-    {
-        return static_cast<std::uint8_t>(
-            ((first >> 5) & 4) +
-            ((last >> 6) & 2) +
-            (secondToLast >> 7));
-    }
-
     std::int32_t WildCardCompare(const BSHash* a_rhs) const;
-    std::int32_t WildCardCompare(const BSHash& a_rhs) const
-    {
-        if ((first & 0x7F) == '*') {
-            return 0;
-        }
-        if (crc < a_rhs.crc) {
-            return -1;
-        }
-        if (crc > a_rhs.crc) {
-            return 1;
-        }
-        if (length != a_rhs.length) {
-            return 1;
-        }
-        if (a_rhs.ExtensionIndex() != ExtensionIndex()) {
-            return 1;
-        }
-        return 0;
-    }
 
     std::uint8_t last;          // 00
     std::uint8_t secondToLast;  // 01
@@ -329,6 +298,7 @@ public:
     virtual ~IAllocatorFunctor() {}
 };
 
+// AllocatorFunctor: GUESS(low); a callback object that allocates nothing; BSTArray::Add only needs an object that implements the interface.
 class AllocatorFunctor : public IAllocatorFunctor
 {
 public:
@@ -367,7 +337,7 @@ template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
 {
 public:
-    // The array declares its own constructor; its base constructors set up the storage.
+    // An explicit default constructor, a low-confidence guess at the original's form; the base subobjects do the setup.
     BSTArray() {}
     ~BSTArray()
     {
@@ -385,9 +355,8 @@ public:
 
     bool empty() const { return size == 0; }
     std::uint32_t count() const { return size; }
-    T& operator[](std::uint32_t a_index) { return static_cast<T*>(data)[a_index]; }
     T* begin() { return static_cast<T*>(data); }
-    T* end() { return size ? static_cast<T*>(data) + size : static_cast<T*>(data); }
+    T* end() { return static_cast<T*>(data) + size; }
 
     void Add(Archive* a_item)
     {
