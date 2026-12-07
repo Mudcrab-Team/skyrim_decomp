@@ -1,7 +1,6 @@
 // Source exposure: mixed (binary-analysis of the pinned image, community-headers, sibling-fnv).
 // Code origin: original reconstruction from binary analysis; the SetDetachTime control flow follows the sibling cited below.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
-// Sibling pin: momusdigital/fnv_decomp@2b07cb3e is allowed by AGENTS.md ("Keep private inputs private") and PROVENANCE.md.
 // Adapted bodies: TESObjectCELL::SetDetachTime (momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesobjectcell.cpp:6609
 // SetDetachTime: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
@@ -37,7 +36,7 @@ void TESObjectCELL::Unload()
 
 void TESObjectCELL::SetDetachTime(std::uint32_t a_time, bool a_force)
 {
-    if (!IsFlagBitSet(gBGSSaveLoadGame->unk340, 1) || a_time == 0 || a_force) {
+    if (!FlagWord::IsBitSet(gBGSSaveLoadGame->unk340, 1) || a_time == 0 || a_force) {
         extraList.SetDetachTime(a_time);
     }
     if (a_time != 0) {

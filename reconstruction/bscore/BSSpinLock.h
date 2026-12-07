@@ -27,9 +27,9 @@ public:
             if (lockCount == 1) {
                 owningThread = 0;
                 _mm_mfence();  // full fence after clearing the owner, as in the community Unlock
-                _InterlockedCompareExchange(reinterpret_cast<volatile long*>(&lockCount), 0, 1);  // interlocked intrinsics take pointers to volatile long
+                _InterlockedCompareExchange(reinterpret_cast<volatile long*>(&lockCount), 0, 1);  // volatile: the interlocked intrinsics take a volatile long pointer
             } else {
-                _InterlockedDecrement(reinterpret_cast<volatile long*>(&lockCount));  // decrement of the recursive count, as in the community Unlock
+                _InterlockedDecrement(reinterpret_cast<volatile long*>(&lockCount));  // volatile: the interlocked intrinsics take a volatile long pointer
             }
         }
     }

@@ -52,7 +52,7 @@ public:
 
 class TESDataHandler {
 public:
-    // noinline: the 2013 map lists TESDataHandler::NewCell as a function of its own, as labelled above.
+    // noinline: GUESS(low); the 2013 map lists TESDataHandler::NewCell as its own function in another build
     __declspec(noinline) TESObjectCELL* NewCell(const char* a_editorID, std::int32_t a_x, std::int32_t a_y, TESWorldSpace* a_world);
     TESObjectCELL* CreateCellAt(std::int32_t a_x, std::int32_t a_y, TESWorldSpace* a_world, bool a_create);
 };
