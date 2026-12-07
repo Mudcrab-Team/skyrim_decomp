@@ -13,6 +13,7 @@ struct Target650110
 {
     virtual ~Target650110();
 
+    // volatile: the interlocked intrinsics take a volatile long pointer.
     volatile long refCount;  // 08
 };
 static_assert(offsetof(Target650110, refCount) == 0x08, "Target650110::refCount offset");

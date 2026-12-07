@@ -1,10 +1,10 @@
 // Source exposure: mixed (the pinned image listing; names and declarations come from the labelled header).
-// Code origin: original reconstruction from the pinned image listing.
+// Code origin: adapted in part; TestBit is adapted from the sibling cited in the header, the rest is original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Labels: v2
 // 0x197a30 Function197a30
 // CI hash: 0x197a30 ?Function197a30@@YAXPEAXPEAVRef197a30@@PEAVNiAVObject@@@Z
-// Adapted bodies: none
+// Adapted bodies: TestBit (momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
 #include "FreeFunction_197a30.h"
 
 void Function197a30(void* a_ctx, Ref197a30* a_ref, NiAVObject* a_obj)

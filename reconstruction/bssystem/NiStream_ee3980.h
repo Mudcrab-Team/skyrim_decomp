@@ -1,6 +1,8 @@
 // Source exposure: mixed (community headers, symbol tables, sibling source, and the pinned image listing).
-// Code origin: adapted in part: NiTLargeArray::SetAt, NiTLargeArray::AddFirstEmpty and NiTMapBase::RemoveAt come from momusdigital/fnv_decomp@2b07cb3e (labelled below); the other declarations and the layout are original, from the pinned image listing and cited sources.
-// Sources permitted: sibling pins (AGENTS.md, 'Keep private inputs private'); sibling Gamebryo-folder reconstructions (docs/authorizations.md, 'Community and sibling source decisions', 2026-11-24); 2013 map and Fallout 4 database names (2026-11-22 decision in docs/authorizations.md).
+// Code origin: adapted in part; the bodies named in the Adapted bodies lines come from the cited sources, the other declarations and the layout are original, from the pinned image listing and cited sources.
+// Sibling pins: AGENTS.md ('Keep private inputs private') lists momusdigital/fnv_decomp@2b07cb3e (CC0-1.0) and momusdigital/f3_decomp@f5bac1b5 (CC0-1.0) as permitted sibling pins.
+// Sources permitted: sibling Gamebryo-folder reconstructions (docs/authorizations.md, 'Community and sibling source decisions', 2026-11-24); 2013 map and Fallout 4 database names (2026-11-22 decision in docs/authorizations.md).
+// Adapted bodies: NiTLargeArray::SetAt, NiTLargeArray::AddFirstEmpty, NiTMapBase::RemoveAt (momusdigital/fnv_decomp@2b07cb3e, CC0-1.0) ; NiRefObject::IncRefCount, NiPointer::~NiPointer, NiTNewInterface::Allocate, NiTNewInterface::Deallocate, NiTLargeArray::SetAtGrow, NiTLargeArray::Add, NiTMapBase::~NiTMapBase, NiTMapBase::GetFirstPos, NiTPointerMap::~NiTPointerMap (momusdigital/fnv_decomp@2b07cb3e or momusdigital/f3_decomp@f5bac1b5, CC0-1.0, as the Sibling source lines cite) ; NiPointer::operator*, NiTMallocInterface::Allocate, NiTMallocInterface::Deallocate, NiTLargeArray::~NiTLargeArray, NiTArray::~NiTArray, BSTSmallArrayHeapAllocator::data (CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e include/NiStream.h:24
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nimain/nistream.cpp (NiTLargeArray::SetAt, AddFirstEmpty)
@@ -16,25 +18,29 @@
 // NiBinaryStream::Read, ::Write, NiSearchPath, NiMemStream, NiMemObject, BSScrapArray: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // NiSkinPartition::Partition::GetStripIndexCount: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
 // NiBinaryStream::ReadValue, ::WriteValue, ::WriteCString, NiStream::saveLittleEndian, ::sourceIsLittleEndian, ::searchPath, ::LoadFixedStrings, ::GetStringID, NiStreamBackgroundTask, NiStreamCreateObjectFn, NiStreamPostProcessFn, NormalizePath, BSCriticalSectionStorage, g_pendingCount, g_semaphore, g_objectLoaders, g_postProcessFunctions, g_sdmInitialized, gLinkIdList_tls_0x9b8, gLinkIds_tls_0x9c0, gLoadStreamError, NiRTTI_NiSkinPartition: GUESS(low)
+// NiRefObject::IncRefCount, NiPointer::~NiPointer, NiTNewInterface::Allocate, NiTNewInterface::Deallocate, NiTLargeArray::SetAtGrow, NiTLargeArray::Add, NiTMapBase::~NiTMapBase, NiTMapBase::GetFirstPos, NiTPointerMap::~NiTPointerMap: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// NiPointer::operator*, NiTMallocInterface::Allocate, NiTMallocInterface::Deallocate, NiTLargeArray::~NiTLargeArray, NiTArray::~NiTArray, BSTSmallArrayHeapAllocator::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
+// BSDynamicTriShape, BSFadeNode, BSGeometry, BSLines, BSMultiBoundNode, BSSegmentedTriShape, BSSubIndexTriShape, BSTriShape, NiAVObject, NiCloningProcess, NiControllerManager, NiGeometry, NiNode, NiParticles, NiSwitchNode, NiTriBasedGeom, NiTriShape, NiTriStrips, bhkAttachmentCollisionObject, bhkBlendCollisionObject, bhkLimitedHingeConstraint, bhkNiCollisionObject, bhkRigidBody, _absoluteCurrentPos, _capacity, _data, _freeIdx, _growthSize, _ptr, _refCount, _size, _readFn, _writeFn, author, exportScript, filePath, fixedStrings, groups, header, iStr, inputFilePath, lastError, lastErrorMessage, lastLoadedRTTI, linkBlockIndex, linkIndex, niAVObjectFlags, niPropertyFlags, niTimeControllerFlags, nifMaxUserDefinedVersion, nifMaxVersion, oStr, objectSizes, objects, postLink, processScript, registerMap, topObjects, version, _copy, first, item, next, second, link, load, read, local, heap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
+// _base, _buffer, _children, _flags, _logicalSize, _name, _partitions, _partitionsCount, _raw, _vtable, debugInfo, lockCount, lockSemaphore, owningThread, recursionCount, spinCount, unk2D6, unk2DD, unk2EC, unk61C, unkC4, _unk04, _unk08, _unk0C, _unk10, _unk14, _unk1C, _unk20, _unk21, _unk2C, _unk30, _unkF8, _allocator: GUESS(low)
 // NiTPointerAllocator: EXE_RTTI STANDIN; part of the RTTI type names recorded by the image's RTTI
 // Method names written as Function<rva> are address placeholders: GUESS(low)
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsshader/boltshader.cpp (similar generic body: NiRefObject::IncRefCount; CC0-1.0)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/distantlodshader_decls.h (similar generic body: NiRefObject::IncRefCount; CC0-1.0)
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp (similar generic body: NiPointer::~NiPointer; CC0-1.0)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp (similar generic body: NiPointer::~NiPointer; CC0-1.0)
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00c40000_od_ob1_variant_helpers_variant.cpp (similar generic body: NiPointer::operator*; CC0-1.0)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004a0000_o2.cpp (similar generic body: NiPointer::operator*; CC0-1.0)
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/niparticle/nimeshpsysdata.cpp (similar generic body: NiTNewInterface::Allocate; CC0-1.0)
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00c40000_od_ob1_variant.cpp (similar generic body: NiTNewInterface::Deallocate; CC0-1.0)
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00c20000_od_ob1_variant.cpp (similar generic body: NiTMallocInterface::Deallocate; CC0-1.0)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/nimain/nistream.cpp (similar generic body: NiTLargeArray::SetAt; CC0-1.0)
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00cc0000_o2.cpp (similar generic body: NiTLargeArray::SetAtGrow, NiTLargeArray::Add; CC0-1.0)
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00e80000_o2.cpp (similar generic body: NiTMapBase::~NiTMapBase; CC0-1.0)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/nimain/nipersistentsrctexturerendererdata.cpp (similar generic body: NiTMapBase::~NiTMapBase; CC0-1.0)
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/niconsolerenderer/nid3dshaderfactory.cpp (similar generic body: NiTMapBase::GetFirstPos; CC0-1.0)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00560000_o2_2.cpp (similar generic body: NiTMapBase::GetFirstPos, NiTPointerMap::~NiTPointerMap; CC0-1.0)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/nimain/nitmapbase.inl (similar generic body: NiTMapBase::RemoveAt; CC0-1.0)
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsshader/bsshaderaccumulator.cpp (similar generic body: NiTPointerMap::~NiTPointerMap; CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsshader/boltshader.cpp (adapted: NiRefObject::IncRefCount; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/distantlodshader_decls.h (adapted: NiRefObject::IncRefCount; CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp (adapted: NiPointer::~NiPointer; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp (adapted: NiPointer::~NiPointer; CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00c40000_od_ob1_variant_helpers_variant.cpp (adapted: NiPointer::operator*; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004a0000_o2.cpp (adapted: NiPointer::operator*; CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/niparticle/nimeshpsysdata.cpp (adapted: NiTNewInterface::Allocate; CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00c40000_od_ob1_variant.cpp (adapted: NiTNewInterface::Deallocate; CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00c20000_od_ob1_variant.cpp (adapted: NiTMallocInterface::Deallocate; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/nimain/nistream.cpp (adapted: NiTLargeArray::SetAt; CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00cc0000_o2.cpp (adapted: NiTLargeArray::SetAtGrow, NiTLargeArray::Add; CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00e80000_o2.cpp (adapted: NiTMapBase::~NiTMapBase; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/nimain/nipersistentsrctexturerendererdata.cpp (adapted: NiTMapBase::~NiTMapBase; CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/niconsolerenderer/nid3dshaderfactory.cpp (adapted: NiTMapBase::GetFirstPos; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00560000_o2_2.cpp (adapted: NiTMapBase::GetFirstPos, NiTPointerMap::~NiTPointerMap; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/nimain/nitmapbase.inl (adapted: NiTMapBase::RemoveAt; CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsshader/bsshaderaccumulator.cpp (adapted: NiTPointerMap::~NiTPointerMap; CC0-1.0)
 #pragma once
 
 #include <cstddef>
@@ -96,6 +102,7 @@ extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(BSCriticalS
 extern "C" __declspec(dllimport) int __stdcall ReleaseSemaphore(void* a_handle, long a_releaseCount, long* a_previousCount) noexcept;
 extern "C" __declspec(dllimport) std::uint32_t __stdcall WaitForSingleObject(void* a_handle, std::uint32_t a_milliseconds) noexcept;
 
+// volatile: the interlocked intrinsics take a volatile long pointer.
 extern volatile long g_pendingCount;
 extern void* g_semaphore;
 
@@ -174,6 +181,7 @@ public:
         }
     }
 
+    // volatile: CommonLibSSE-NG declares the NiRefObject reference count volatile at offset 08.
     volatile std::uint32_t _refCount;  // 08
     std::uint32_t _unk0C;              // 0C
 };

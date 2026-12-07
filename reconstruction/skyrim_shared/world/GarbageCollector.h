@@ -7,7 +7,7 @@
 // BSAnimationGraphManager, BipedAnim, NavMesh, QueuedFile, BSCloneReserver, BSTempEffect, NiAVObject, PositionPlayerEvent: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
 // GarbageCollector::GarbageCollector, GarbageCollector::dtor_deleting: CRASHLOGGER_PDB(59818@2026.10.24)
 // GarbageCollector::~GarbageCollector, GarbageCollector::CanRunGarbageCollector: SYMBOLS(tesv-2013-map); the identification of each function at its address is inferred
-// BSTEventSink, BSTSingletonSDM, BSTSingletonSDMOpStaticBuffer, BSTSDMTraits, BSEventNotifyControl, BSTEventSource, BSTArray, BSTSmartPointer, NiPointer, BSTArray::data, BSTArray::capacity, BSTArray::size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
+// BSTEventSink, BSTSingletonSDM, BSTSingletonSDMOpStaticBuffer, BSTSDMTraits, BSEventNotifyControl, BSTEventSource, BSTArray, BSTSmartPointer, BSTArray::data, BSTArray::capacity, BSTArray::size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // QueuedFile::refCount: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
 // ProcessEvent: SYMBOLS(tesv-2013-map)
 // CleanupFn, g_canRunGC_tls_0x678, g_cleanupCallbacks, g_saveLoadGame64e400, BGSSaveLoadGame64e400, SaveLoadFlags64e400, IsInLoading, CleanupSlot0, CleanupSlot1, CleanupSlot2, CleanupSlot3, CleanupSlot4, CleanupSlot5, CleanupSlot6, CleanupSlot7, ArrayBase64e070, Reset, singleton, BSTSingletonSDMBase, ptr, BSAnimationGraphManager::refCount, NiAVObject::refCount, BipedAnim::refCount, BSCloneReserver::refCount, NavMesh::refCount, flags340, flag0, inLoading, flagsRest, unk00, unk04, unk0C: GUESS(low)
@@ -20,6 +20,7 @@
 #include "../../bscore/AutoMemContext.h"
 #include "../../bscore/BSSpinLock.h"
 #include "../../bscore/MemoryManager.h"
+#include "../../unmapped/support/NiPointer.h"
 
 class PositionPlayerEvent;
 
@@ -86,6 +87,7 @@ class BSAnimationGraphManager
 {
 public:
     std::uint8_t  unk00[0x08];  // 00
+    // volatile: the interlocked intrinsics take a volatile long pointer.
     volatile long refCount;     // 08
 };
 static_assert(offsetof(BSAnimationGraphManager, refCount) == 0x08, "BSAnimationGraphManager::refCount offset");
@@ -95,6 +97,7 @@ class NiAVObject
 {
 public:
     std::uint8_t  unk00[0x08];  // 00
+    // volatile: the interlocked intrinsics take a volatile long pointer.
     volatile long refCount;     // 08
 };
 static_assert(offsetof(NiAVObject, refCount) == 0x08, "NiAVObject::refCount offset");
@@ -103,6 +106,7 @@ static_assert(offsetof(NiAVObject, refCount) == 0x08, "NiAVObject::refCount offs
 class BipedAnim
 {
 public:
+    // volatile: the interlocked intrinsics take a volatile long pointer.
     volatile long refCount;       // 00
     std::uint8_t  unk04[0x2774];  // 04
 
@@ -115,6 +119,7 @@ class QueuedFile
 {
 public:
     std::uint8_t  unk00[0x08];  // 00
+    // volatile: the interlocked intrinsics take a volatile long pointer.
     volatile long refCount;     // 08
 };
 static_assert(offsetof(QueuedFile, refCount) == 0x08, "QueuedFile::refCount offset");
@@ -124,6 +129,7 @@ class BSCloneReserver
 {
 public:
     std::uint8_t  unk00[0x0C];  // 00
+    // volatile: the interlocked intrinsics take a volatile long pointer.
     volatile long refCount;     // 0C
 };
 static_assert(offsetof(BSCloneReserver, refCount) == 0x0C, "BSCloneReserver::refCount offset");
@@ -133,13 +139,14 @@ class NavMesh
 {
 public:
     std::uint8_t  unk00[0x30];  // 00
+    // volatile: the interlocked intrinsics take a volatile long pointer.
     volatile long refCount;     // 30
 };
 static_assert(offsetof(NavMesh, refCount) == 0x30, "NavMesh::refCount offset");
 
 class BSTempEffect;
 
-// A smart pointer; as in the community smart pointers, copy assignment stores the pointer, then takes the reference.
+// A smart pointer. guess: copy assignment stores the pointer, then takes a reference to the shared object.
 // RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 template <class T>
 class BSTSmartPointer
@@ -168,81 +175,6 @@ public:
             }
         }
     }
-};
-
-// Same text as the NiPointer template in unmapped/support/NiPointer.h.
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() noexcept : _ptr(nullptr) {}
-
-    explicit NiPointer(T* a_ptr) noexcept : _ptr(a_ptr)
-    {
-        if (_ptr) {
-            _ptr->IncRefCount();
-        }
-    }
-
-    NiPointer(const NiPointer& a_rhs) : _ptr(a_rhs._ptr)
-    {
-        if (_ptr) {
-            _ptr->IncRefCount();
-        }
-    }
-
-    ~NiPointer()
-    {
-        if (_ptr) {
-            _ptr->DecRefCount();
-        }
-    }
-
-    NiPointer& operator=(T* a_ptr)
-    {
-        if (_ptr != a_ptr) {
-            T* oldPtr = _ptr;
-            if (a_ptr) {
-                a_ptr->IncRefCount();
-            }
-            _ptr = a_ptr;
-            if (oldPtr) {
-                oldPtr->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    NiPointer& operator=(const NiPointer& a_rhs)
-    {
-        T* oldPtr = _ptr;
-        T* newPtr = a_rhs._ptr;
-        if (oldPtr != newPtr) {
-            if (newPtr) {
-                newPtr->IncRefCount();
-            }
-            _ptr = newPtr;
-            if (oldPtr) {
-                oldPtr->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    T* get() const noexcept { return _ptr; }
-    T* operator->() const noexcept { return _ptr; }
-    operator T*() const noexcept { return _ptr; }
-    explicit operator bool() const noexcept { return _ptr != nullptr; }
-
-    void reset()
-    {
-        if (_ptr) {
-            _ptr->DecRefCount();
-        }
-        _ptr = nullptr;
-    }
-
-    T* _ptr;  // 00
 };
 
 // RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.

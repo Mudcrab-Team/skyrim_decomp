@@ -1,6 +1,7 @@
 // Source exposure: mixed (sibling source; the pinned image listing).
-// Code origin: adapted: the functions in the Adapted bodies line come from momusdigital/fnv_decomp@2b07cb3e (the siblings' own Gamebryo-folder reconstruction); the remaining functions are original reconstruction from the pinned image listing.
-// Sources permitted: sibling pins (AGENTS.md, 'Keep private inputs private'); sibling Gamebryo-folder reconstructions (docs/authorizations.md, 'Community and sibling source decisions', 2026-11-24); 2013 map and Fallout 4 database names (2026-11-22 decision in docs/authorizations.md).
+// Code origin: adapted in part; the functions in the Adapted bodies line come from momusdigital/fnv_decomp@2b07cb3e (the siblings' own Gamebryo-folder reconstruction); the remaining functions are original reconstruction from the pinned image listing.
+// Sibling pins: AGENTS.md ('Keep private inputs private') lists momusdigital/fnv_decomp@2b07cb3e (CC0-1.0) and momusdigital/f3_decomp@f5bac1b5 (CC0-1.0) as permitted sibling pins.
+// Sources permitted: sibling Gamebryo-folder reconstructions (docs/authorizations.md, 'Community and sibling source decisions', 2026-11-24); 2013 map and Fallout 4 database names (2026-11-22 decision in docs/authorizations.md).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nimain/nistream.cpp:3888
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nimain/nistream.cpp:1319
@@ -20,9 +21,11 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nimain/nistream.cpp:4024
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nimain/nistream.cpp:2621
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nimain/nistream.cpp:4180
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nimain/nistream.cpp:1341 (message literal of NiStream::Load)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nimain/nistream.cpp:2319 (header line literal of NiStream::SaveHeader)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nimain/nistream.cpp:4037 (message literal of NiStream::LoadObject)
 // Adapted bodies: NiStream::NiStream, NiStream::Load, NiStream::Save, NiStream::GetVersionFromString, NiStream::SaveCString, NiStream::LoadFixedString, NiStream::RegisterFixedString, NiStream::RegisterSaveObject, NiStream::ChangeObject, NiStream::Functionee5430, NiStream::SaveHeader, NiStream::LoadStream, NiStream::SaveStream, NiStream::LoadTopLevelObjects, NiStream::LoadObject, NiStream::FreeLoadData, NiStream::SaveRTTI follow momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nimain/nistream.cpp
-// NiStream::NiStream, NiStream::Load, NiStream::Save, NiStream::GetVersionFromString, NiStream::SaveCString, NiStream::LoadFixedString, NiStream::RegisterFixedString, NiStream::RegisterSaveObject, NiStream::ChangeObject, NiStream::Functionee5430, NiStream::SaveHeader, NiStream::LoadStream, NiStream::SaveStream, NiStream::LoadTopLevelObjects, NiStream::LoadObject, NiStream::FreeLoadData, NiStream::SaveRTTI: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); the message literals of Load, SaveHeader and LoadObject are the text of src/gamebryo2.2/corelibs/nimain/nistream.cpp in that sibling; for GetVersionFromString, LoadFixedString, Functionee5430, FreeLoadData and SaveRTTI only the body is adapted, the names are not the sibling's
-// Names: see NiStream_ee3980.h
+// NiStream::NiStream, NiStream::Load, NiStream::Save, NiStream::SaveCString, NiStream::RegisterFixedString, NiStream::RegisterSaveObject, NiStream::ChangeObject, NiStream::SaveHeader, NiStream::LoadStream, NiStream::SaveStream, NiStream::LoadTopLevelObjects, NiStream::LoadObject: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0xee3980 NiStream::NiStream
 // CI hash: 0xee3980 ??0NiStream@@QEAA@XZ
@@ -156,6 +159,7 @@ bool NiStream::Load(const char* a_path)
         result = Load(file.get());
     } else {
         lastError = 1;
+        // error-message text: from the sibling source line cited in the header (nistream.cpp:1341)
         strcpy_s(lastErrorMessage, sizeof(lastErrorMessage), "Cannot open file.");
     }
     return result;
@@ -358,6 +362,7 @@ NiObject* NiStream::CreateObjectByRTTI(const char* a_className)
 void NiStream::SaveHeader()
 {
     oStr->SetEndianSwap(false);
+    // header-line text: from the sibling source line cited in the header (nistream.cpp:2319)
     oStr->WriteCString("Gamebryo File Format, Version 20.2.0.7\n");
     oStr->Write(&ms_uiNifMaxVersion, sizeof(std::uint32_t), sizeof(std::uint32_t));
     oStr->Write(&saveLittleEndian, sizeof(bool), sizeof(bool));
@@ -592,6 +597,7 @@ bool NiStream::LoadObject()
     if (!g_objectLoaders->GetAt(className, createFn)) {
         lastError = 5;
         strcpy_s(lastErrorMessage, sizeof(lastErrorMessage), className);
+        // error-message text: from the sibling source line cited in the header (nistream.cpp:4037)
         strcat_s(lastErrorMessage, sizeof(lastErrorMessage), ": cannot find create function.");
         return false;
     }
