@@ -2,7 +2,8 @@
 // Code origin: original reconstruction from the pinned blend and spline code.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiBlendFloatInterpolator: EXE_RTTI
-// value, gDefaultValue, gInvalidTime, UpdateFloat: GUESS(low)
+// UpdateFloat: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// value, gDefaultValue, gInvalidTime: GUESS(low)
 #pragma once
 
 #include "NiBlendInterpolator_f72bc0.h"

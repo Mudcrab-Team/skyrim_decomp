@@ -12,6 +12,7 @@ unsigned int CombatMagicCasterWard::GetObjectType() const
     return classType;
 }
 
+// Slot 5 of the CombatMagicCasterWard vtable, per the image RTTI.
 std::uint32_t CombatMagicCasterWard::Function834190() const
 {
     return (wardTarget->value38 < 30.0f) ? 3u : 2u;
