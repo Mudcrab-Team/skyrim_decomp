@@ -1,5 +1,5 @@
-// Source exposure: mixed (community headers, symbol tables, sibling source, and the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing and cited sources.
+// Source exposure: mixed (community headers, symbol tables, and the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing; the declarations follow the community headers named in the label lines.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast-reconstruction.json
 // 0xfce760 BSMultiBoundAABB::CreateClone

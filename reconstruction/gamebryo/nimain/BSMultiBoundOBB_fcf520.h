@@ -1,8 +1,12 @@
-// Source exposure: mixed (community headers, symbol tables, sibling source, and the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing and cited sources.
+// Source exposure: mixed (community headers, symbol tables, and the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing; the declarations follow the community headers named in the label lines.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BSMultiBoundOBB, BSMultiBoundOBB::rotation, BSMultiBoundOBB::unk64: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
-// BSMultiBoundOBB::CreateClone, BSMultiBoundOBB::IsEqual, BSMultiBoundOBB::GetType, BSMultiBoundOBB::CheckBound, BSMultiBoundOBB::WithinFrustum, BSMultiBoundOBB::CompletelyWithinFrustum, BSMultiBoundOBB::GetWithinPoint, BSMultiBoundOBB::MoveToWorld: CRASHLOGGER_PDB(59818@2026.10.24) SYMBOLS(fo4-pdb)
+// BSMultiBoundOBB: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
+// BSMultiBoundOBB::rotation, BSMultiBoundOBB::unk64: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSMultiBoundOBB::CreateClone, BSMultiBoundOBB::IsEqual: CRASHLOGGER_PDB(59818@2026.10.24) SYMBOLS(fo4-pdb)
+// BSMultiBoundOBB::GetType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSMultiBoundOBB::CheckBound, BSMultiBoundOBB::WithinFrustum, BSMultiBoundOBB::CompletelyWithinFrustum, BSMultiBoundOBB::MoveToWorld: SYMBOLS(fo4-pdb)
+// BSMultiBoundOBB::GetWithinPoint: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSMultiBoundOBB::CopyMembers: SYMBOLS(fo4-pdb)
 // BSMultiBoundOBB::Functionfcf780, BSMultiBoundOBB::Functionfd0ba0, BSMultiBoundOBB::Functionfcf840, BSMultiBoundOBB::Functionfd0af0, GetPlanes: GUESS(low)
 #pragma once

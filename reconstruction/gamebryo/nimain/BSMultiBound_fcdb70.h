@@ -1,13 +1,16 @@
 // Source exposure: mixed (community headers, symbol tables, sibling source, and the pinned image listing).
-// Code origin: shared family declarations and layouts for the BSMultiBound object files.
+// Code origin: adapted; the family declarations and layouts follow the community headers, and the bodies in the Adapted bodies line follow the cited sibling lines.
+// Adapted bodies: NiTPointerList::GetNext, NiPlane::Distance (sibling lines below; pins permitted in AGENTS.md, "Keep private inputs private")
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00420000_o2.cpp:46326 (similar body: NiTPointerList::GetNext)
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nianimation/nibsplinefloatinterpolator.cpp:29 (similar body: NiBinaryStream::Read)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00b80000_od_o2_nood_variant.cpp:49 (similar body: NiPlane::Distance)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/staging/blk_00b80000_od_o2_nood_variant.cpp:53 (similar body: NiPlane::Distance)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/nianimation/niboolinterpolator.cpp:678 (similar body: NiBinaryStream::Read)
-// BSMultiBound, BSMultiBoundShape, BSMultiBoundAABB, BSMultiBoundOBB, BSMultiBoundSphere, BSMultiBoundCapsule, BSMultiBoundNode, BSMultiBoundRoom, BSNiNode, NiNode, NiAVObject, NiObjectNET, NiObject, NiRefObject, NiPointer, NiPoint3, NiMatrix3, NiTransform, NiFrustumPlanes, NiTListBase, NiTArray, NiTObjectArray, BSTArray, BSFixedString, unk64, unk03C, unk10A, unk68, unk6C, Transpose, Invert: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
-// BSMultiBoundRoom::portalList, BSMultiBoundRoom::occluderList, BSMultiBoundRoom::joinedMultiBoundList, BSMultiBoundRoom::lights, BSMultiBoundSphere::center, BSMultiBoundSphere::radius, BSMultiBoundCapsule::pointA, BSMultiBoundCapsule::pointB, BSMultiBoundCapsule::radius, NiBound, NiPlane, NiBinaryStream, NiTListItem: CRASHLOGGER_PDB(59818@2026.10.24) SYMBOLS(fo4-pdb)
+// BSMultiBound, BSMultiBoundShape, BSMultiBoundAABB, BSMultiBoundOBB, BSMultiBoundSphere, BSMultiBoundCapsule, BSMultiBoundNode, BSMultiBoundRoom, BSNiNode, NiNode, NiAVObject, NiObjectNET, NiObject, NiRefObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
+// NiPointer, NiPoint3, NiMatrix3, NiTransform, NiFrustumPlanes, NiTListBase, NiTArray, NiTObjectArray, BSTArray, BSFixedString, unk64, unk03C, unk10A, unk68, unk6C, Transpose, Invert: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSMultiBoundRoom::portalList, BSMultiBoundRoom::occluderList, BSMultiBoundRoom::joinedMultiBoundList, BSMultiBoundRoom::lights: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSMultiBoundSphere::center, BSMultiBoundSphere::radius: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// BSMultiBoundCapsule::pointA, BSMultiBoundCapsule::pointB, BSMultiBoundCapsule::radius: GUESS(low)
+// NiBound, NiPlane, NiBinaryStream, NiTListItem: CRASHLOGGER_PDB(59818@2026.10.24) SYMBOLS(fo4-pdb)
 // NiTPointerList, radiusBits: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // BSCullingProcess, BSCPCullingType, BSPortal, BSOcclusionShape, BSLight, NiStream, NiCloningProcess, NiUpdateData, NiCullingProcess, NiTimeController, NiExtraData, NiCollisionObject, NiRTTI, NiObjectGroup, TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // unknown10, BSCullingFrameCounter, g_cullingFrameCounter, lastAccumFrame, GetFlagBit, SetFlagBit, FastPointWithin: GUESS(low)
@@ -122,8 +125,9 @@ public:
     template <class T>
     void Read(T& a_value)
     {
-        std::uint32_t size = sizeof(T);
-        absoluteCurrentPos += readFn(this, &a_value, sizeof(T), &size, 1);
+        std::uint32_t componentSize = sizeof(T);
+        std::uint32_t bytesRead = readFn(this, &a_value, sizeof(T), &componentSize, 1);
+        absoluteCurrentPos += bytesRead;
     }
 
     std::uint32_t absoluteCurrentPos;  // 08

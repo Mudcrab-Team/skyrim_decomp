@@ -1,14 +1,12 @@
 // Source exposure: mixed (community headers, symbol tables, sibling source, and the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing and cited sources.
+// Code origin: original reconstruction from the pinned image listing; the declarations follow the community headers, and the sibling lines are shape hints with no body adapted.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast-reconstruction.json
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/bgsprimitive.cpp:1298
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/bgsprimitive.cpp:1298 (hint only; no similar body)
 // 0xfcf520 BSMultiBoundOBB::CreateClone
 // CI hash: 0xfcf520 ?CreateClone@BSMultiBoundOBB@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z
 // 0xfcf6e0 BSMultiBoundOBB::IsEqual
 // CI hash: 0xfcf6e0 ?IsEqual@BSMultiBoundOBB@@UEAA_NPEAVNiObject@@@Z
-// 0xfd02b0 BSMultiBoundOBB::WithinFrustum
-// CI hash: 0xfd02b0 ?WithinFrustum@BSMultiBoundOBB@@UEBA_NAEBUNiFrustumPlanes@@@Z
 // 0xfd0410 BSMultiBoundOBB::CompletelyWithinFrustum
 // CI hash: 0xfd0410 ?CompletelyWithinFrustum@BSMultiBoundOBB@@UEBA_NAEBUNiFrustumPlanes@@@Z
 // 0xfd0740 BSMultiBoundOBB::MoveToWorld
@@ -64,7 +62,7 @@ bool BSMultiBoundOBB::MoveToWorld(const NiTransform& a_transform)
     return true;
 }
 
-// noinline: own body at 0xfd0af0; the image calls it out of line from 0xfd0740
+// noinline: the CrashLogger PDB output (59818, 2026.10.24) lists this function as a function of its own (boundaries/0f.tsv, fd0af0).
 __declspec(noinline) bool BSMultiBoundOBB::Functionfd0af0() const
 {
     const float sum0 = rotation.entry[1][0] + rotation.entry[0][0] + rotation.entry[2][0];
@@ -80,41 +78,6 @@ __declspec(noinline) bool BSMultiBoundOBB::Functionfd0af0() const
         return false;
     }
     return true;
-}
-
-bool BSMultiBoundOBB::WithinFrustum(const NiFrustumPlanes& a_planes) const
-{
-    if (unk64) {
-        return BSMultiBoundAABB::WithinFrustum(a_planes);
-    } else {
-        NiPoint3 verts[8];
-        Functionfcf840(verts);
-
-        // The stored bits of size.z are tested as an integer; a float compare does not match.
-        const bool flat = (*reinterpret_cast<const std::int32_t*>(&size.z) == 0);
-        const std::int32_t start = flat ? 1 : 0;
-        const std::int32_t step = flat ? 2 : 1;
-
-        bool result = true;
-        std::uint32_t mask = 1;
-        for (std::int32_t i = 0; i < 6; ++i, mask <<= 1) {
-            if (!result) {
-                break;
-            }
-            if ((a_planes.activePlanes & mask) != 0) {
-                bool allNegative = true;
-                for (std::int32_t j = start; j < 8; j += step) {
-                    if (!allNegative) {
-                        break;
-                    }
-                    allNegative = (a_planes.cullingPlanes[i].WhichSide(verts[j]) == 2);
-                }
-                result = !allNegative;
-            }
-        }
-
-        return result;
-    }
 }
 
 bool BSMultiBoundOBB::CompletelyWithinFrustum(const NiFrustumPlanes& a_planes) const

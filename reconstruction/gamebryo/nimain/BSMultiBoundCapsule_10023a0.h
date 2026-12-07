@@ -1,8 +1,10 @@
-// Source exposure: mixed (community headers, symbol tables, sibling source, and the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing and cited sources.
+// Source exposure: mixed (community headers, symbol tables, and the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing; the declarations follow the community headers named in the label lines.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSMultiBoundCapsule: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
-// BSMultiBoundCapsule::CreateClone, BSMultiBoundCapsule::IsEqual, BSMultiBoundCapsule::GetType, BSMultiBoundCapsule::GetLength, BSMultiBoundCapsule::CheckBound, BSMultiBoundCapsule::WithinFrustum, BSMultiBoundCapsule::CompletelyWithinFrustum, BSMultiBoundCapsule::GetNiBound, BSMultiBoundCapsule::pointA, BSMultiBoundCapsule::pointB, BSMultiBoundCapsule::radius: CRASHLOGGER_PDB(59818@2026.10.24) SYMBOLS(fo4-pdb)
+// BSMultiBoundCapsule::CreateClone, BSMultiBoundCapsule::IsEqual, BSMultiBoundCapsule::CheckBound: CRASHLOGGER_PDB(59818@2026.10.24) SYMBOLS(fo4-pdb)
+// BSMultiBoundCapsule::GetType, BSMultiBoundCapsule::GetLength, BSMultiBoundCapsule::pointA, BSMultiBoundCapsule::pointB, BSMultiBoundCapsule::radius: GUESS(low)
+// BSMultiBoundCapsule::WithinFrustum, BSMultiBoundCapsule::CompletelyWithinFrustum, BSMultiBoundCapsule::GetNiBound: SYMBOLS(fo4-pdb)
 // BSMultiBoundCapsule::CopyMembers: SYMBOLS(fo4-pdb)
 // BSMultiBoundCapsule::Function10027b0: GUESS(low)
 #pragma once

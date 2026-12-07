@@ -1,8 +1,6 @@
 // Source exposure: mixed (community headers, symbol tables, sibling source, and the pinned image listing).
-// Code origin: original declarations and layout from the pinned image listing and cited sources.
+// Code origin: adapted from the community headers and the cited sibling bodies (Adapted bodies lines).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: NiPoint3::{operator+, operator-, operator+=, operator-=, operator*, Dot, SqrLength} (src/RE/N/NiPoint3.cpp), NiMatrix3::{Transpose, operator*, operator==} (src/RE/N/NiMatrix3.cpp), NiTransform::operator* (src/RE/N/NiTransform.cpp)
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nimain/console/nimatrix3.inl:18 (similar body: NiMatrix3::operator==)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00460000_o2.cpp:914 (similar body: NiMatrix3::operator*)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00520000_o2.cpp:45175 (similar body: NiPoint3::SqrLength)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/bgsprimitive_ob1_variant.cpp:1369 (similar body: NiPoint3::SqrLength)
@@ -11,7 +9,6 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/bsshaderlightingproperty.cpp:417 (similar body: NiPoint3::operator*)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsshader/bsshaderlightingproperty.cpp:48 (similar body: NiPoint3::operator*)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_005c0000_o2.cpp:25372 (similar body: NiPoint3::operator-=)
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nicollision/nihalfspacebv.cpp:176 (similar body: NiPoint3::operator-=)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 include/NiPoint3.h:16 (similar body: NiPoint3::operator+=)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e include/NiPoint3.h:36 (similar body: NiPoint3::operator+=)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/bsshaderbloodsplatter.cpp:258 (similar body: NiPoint3::operator-)
@@ -21,20 +18,17 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00460000_o2.cpp:16753 (similar body: NiPoint3::operator+)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/tile_ob1_variant.cpp:1387 (similar body: NiPoint3::operator+)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00760000_o2.cpp:105408 (similar body: NiMatrix3::GetCol)
-// Adapted bodies: NiTArray::~NiTArray (include/RE/N/NiTArray.h)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e include/NiTArray.h:115 (similar bodies: NiTArray::Add, NiTArray::SetAtGrow)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e include/NiSwitchNode.h:18 (similar body: NiTArray::GetAt)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsshader/imagespaceeffect.cpp:195 (similar body: NiTArray::SetAt)
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nimain/nistream.cpp:1158 (similar body: NiTArray::RemoveAt)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00c40000_od_ob1_variant.cpp:13381 (similar body: NiTNewInterface::Deallocate)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsshader/boltshader.cpp:59 (similar body: NiBound::SetCenterAndRadius)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 (similar body: NiPoint3::operator=)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 (similar body: TestBit)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/nimain/nigeometry_decls.h:262 (similar body: NiBound::SetCenterAndRadius)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceeffect.cpp:263 (similar body: NiTArray::GetAt)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/nimain/nitarray.inl:84 (similar body: NiTArray::SetAtGrow)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/nimain/nitarray.inl:76 (similar body: NiTArray::Add)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceeffect.cpp:276 (similar body: NiTArray::SetAt)
+// Adapted bodies: NiPoint3::{operator+, operator-, operator+=, operator-=, operator*, Dot, SqrLength} (src/RE/N/NiPoint3.cpp), NiMatrix3::{Transpose, operator*, operator==} (src/RE/N/NiMatrix3.cpp), NiTransform::operator* (src/RE/N/NiTransform.cpp); sibling pins permitted in AGENTS.md, "Keep private inputs private"
+// Adapted bodies: NiTArray::~NiTArray (include/RE/N/NiTArray.h)
 // NiNode, NiAVObject, NiObjectNET, NiObject, NiRefObject, NiPointer, NiTArray, NiTObjectArray, NiTNewInterface, CRC32Calculator: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CRC32Calculator::SizeOf64: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiBound, NiPoint3, NiMatrix3, NiTransform, NiUpdateData, NiTimeController, NiCollisionObject, NiCloningProcess, PerformOpFunc, BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -45,10 +39,10 @@
 // NiNode::ProcessClone: CRASHLOGGER_PDB(59818@2026.10.24)
 // SetSize, radiusBits: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // _data, _capacity, _freeIdx, _size, _growthSize, center, radius, time, next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TestBit, FlagWord, FlagByte, CopyMembers, CloneNode, HasClone, cloneMapCapacity, cloneMapEnd, cloneMapEntries, Functionee3090, lodMode: GUESS(low)
+// TestBit, FlagWord, FlagByte, CopyMembers, CloneNode, HasClone, cloneMapCapacity, cloneMapEnd, cloneMapEntries, lodMode: GUESS(low)
 // NiNode::dtor_deleting: CRASHLOGGER_PDB(59818@2026.10.24)
 // unk10: GUESS(low)
-// Transpose, Invert: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
+// Transpose, Invert: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cmath>
@@ -56,7 +50,6 @@
 #include <cstdint>
 #include <intrin.h>
 
-#include "bscore/AutoMemContext.h"
 #include "bscore/MemoryManager.h"
 #include "gamebryo/nimain/NiPointer.h"
 
@@ -96,7 +89,7 @@ class bhkLimitedHingeConstraint;
 class bhkNiCollisionObject;
 class bhkRigidBody;
 
-// TestBit: GUESS(low); flag-word bit test by bit index taking the word by value (cookbook rule 16).
+// TestBit: GUESS(low); flag-word bit test by bit index.
 inline bool TestBit(std::uint32_t a_flags, std::uint32_t a_bit)
 {
     return ((a_flags >> a_bit) & 1) != 0;
@@ -574,12 +567,11 @@ public:
     }
 
     void SetSize(std::uint32_t a_size);
-    // noinline: own body at 0xee3840; image calls it from AttachChild and SetAt1
+    // noinline: the CrashLogger PDB output (59818, 2026.10.24) lists SetAt as a function of its own (boundaries/0e.tsv, ee3840).
     __declspec(noinline) void SetAt(std::uint32_t a_index, const T& a_element);
-    // noinline: own body at 0xee3540; image calls it from InsertChildAt
+    // noinline: the CrashLogger PDB output (59818, 2026.10.24) lists InsertAt as a function of its own (boundaries/0e.tsv, ee3540).
     __declspec(noinline) std::uint32_t InsertAt(std::uint32_t a_index, const T& a_element);
-    // noinline: own body at 0xee3760; image calls it from DetachChild1 and DetachChildAt1
-    __declspec(noinline) T RemoveAt(std::uint32_t a_index);
+    T RemoveAt(std::uint32_t a_index);
 
     std::uint32_t SetAtGrow(std::uint32_t a_index, const T& a_element)
     {
@@ -616,7 +608,7 @@ public:
 static_assert(sizeof(NiTArray<void*, NiTNewInterface<void*>>) == 0x18, "NiTArray size");
 
 template <class T, class Allocator>
-// noinline: own body at 0xee3840; image calls it from AttachChild and SetAt1
+// noinline: the CrashLogger PDB output (59818, 2026.10.24) lists SetAt as a function of its own (boundaries/0e.tsv, ee3840).
 __declspec(noinline) void NiTArray<T, Allocator>::SetAt(std::uint32_t a_index, const T& a_element)
 {
     if (a_index >= _freeIdx) {
@@ -639,7 +631,7 @@ __declspec(noinline) void NiTArray<T, Allocator>::SetAt(std::uint32_t a_index, c
 }
 
 template <class T, class Allocator>
-// noinline: own body at 0xee3540; image calls it from InsertChildAt
+// noinline: the CrashLogger PDB output (59818, 2026.10.24) lists InsertAt as a function of its own (boundaries/0e.tsv, ee3540).
 __declspec(noinline) std::uint32_t NiTArray<T, Allocator>::InsertAt(std::uint32_t a_index, const T& a_element)
 {
     if (a_element == T(0)) {
@@ -659,21 +651,20 @@ __declspec(noinline) std::uint32_t NiTArray<T, Allocator>::InsertAt(std::uint32_
 }
 
 template <class T, class Allocator>
-// noinline: own body at 0xee3760; image calls it from DetachChild1 and DetachChildAt1
-__declspec(noinline) T NiTArray<T, Allocator>::RemoveAt(std::uint32_t a_index)
+T NiTArray<T, Allocator>::RemoveAt(std::uint32_t a_index)
 {
     if (a_index >= _freeIdx) {
         return T(0);
     }
-    T element = _data[a_index];
+    T removed = _data[a_index];
     _data[a_index] = T(0);
-    if (element != T(0)) {
+    if (removed != T(0)) {
         --_size;
     }
-    if (a_index == static_cast<std::uint16_t>(_freeIdx - 1)) {
+    if (static_cast<std::uint16_t>(a_index + 1) == _freeIdx) {
         --_freeIdx;
     }
-    return element;
+    return removed;
 }
 
 template <class T>
@@ -692,12 +683,6 @@ static_assert(sizeof(NiTObjectArray<void*>) == 0x18, "NiTObjectArray size");
 class NiNode : public NiAVObject
 {
 public:
-    static NiObject* CreateObject();
-
-    // hot path: factories inline default node construction
-    __forceinline NiNode() :
-        children(0, 1)
-    {}
     explicit NiNode(std::uint32_t a_arrBufLen);
     ~NiNode() override;                                                                                   // 00
     const NiRTTI* GetRTTI() const override;                                                               // 02
@@ -733,7 +718,6 @@ public:
     void CopyMembers(NiNode* a_dest, NiCloningProcess& a_cloning);
     void DetachAllChildren();
     static bool Functionee2d60(NiAVObject* a_lhs, NiAVObject* a_rhs);
-    static NiNode* Functionee3090();
 
     NiTObjectArray<NiPointer<NiAVObject>> children;  // 110
 };

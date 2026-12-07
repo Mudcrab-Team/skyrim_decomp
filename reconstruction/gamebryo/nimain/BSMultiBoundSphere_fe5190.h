@@ -1,8 +1,11 @@
-// Source exposure: mixed (community headers, symbol tables, sibling source, and the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing and cited sources.
+// Source exposure: mixed (community headers, symbol tables, and the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing; the declarations follow the community headers named in the label lines.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSMultiBoundSphere: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
-// BSMultiBoundSphere::CreateClone, BSMultiBoundSphere::IsEqual, BSMultiBoundSphere::GetType, BSMultiBoundSphere::GetLength, BSMultiBoundSphere::CheckBound, BSMultiBoundSphere::WithinFrustum, BSMultiBoundSphere::CompletelyWithinFrustum, BSMultiBoundSphere::GetNiBound, BSMultiBoundSphere::GetWithinPoint, BSMultiBoundSphere::SetCenter, BSMultiBoundSphere::MoveToWorld, BSMultiBoundSphere::center, BSMultiBoundSphere::radius: CRASHLOGGER_PDB(59818@2026.10.24) SYMBOLS(fo4-pdb)
+// BSMultiBoundSphere::CreateClone, BSMultiBoundSphere::IsEqual, BSMultiBoundSphere::WithinFrustum: CRASHLOGGER_PDB(59818@2026.10.24) SYMBOLS(fo4-pdb)
+// BSMultiBoundSphere::GetType, BSMultiBoundSphere::GetLength, BSMultiBoundSphere::GetWithinPoint: GUESS(low)
+// BSMultiBoundSphere::center, BSMultiBoundSphere::radius: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// BSMultiBoundSphere::CheckBound, BSMultiBoundSphere::CompletelyWithinFrustum, BSMultiBoundSphere::GetNiBound, BSMultiBoundSphere::SetCenter, BSMultiBoundSphere::MoveToWorld: SYMBOLS(fo4-pdb)
 // BSMultiBoundSphere::CopyMembers: SYMBOLS(fo4-pdb)
 // BSMultiBoundSphere::Functionfe5410, BSMultiBoundSphere::Functionfe5a20: GUESS(low)
 #pragma once

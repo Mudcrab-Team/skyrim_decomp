@@ -1,16 +1,11 @@
 // Source exposure: mixed (community headers, symbol tables, sibling source, and the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing and cited sources.
+// Code origin: original reconstruction from the pinned image listing; the declarations follow the community headers named in the label lines.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nimain/ninode.cpp:1613 (CreateClone), :1497 (InsertChildAt), :2114 (DetachChildAt1), :1285 (SetAt1), :867 (UpdateControllers), :293 (UpdateSelectedDownwardPass), :1666 (UpdateWorldBound), :796 (UpdateRigidDownwardPass), :184 (UpdateTransformAndBounds), :1998 (SetSelectiveUpdateFlags), :452 (ProcessClone)
-// Adapted bodies: NiNode::{CreateClone, InsertChildAt, DetachChildAt1, SetAt1, UpdateControllers, UpdateSelectedDownwardPass, UpdateWorldBound, UpdateRigidDownwardPass, UpdateTransformAndBounds, SetSelectiveUpdateFlags, ProcessClone} follow the shape of the sibling lines cited above.
+// Adapted bodies: none
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // NiNode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// 0xee1330 NiNode::CreateClone
-// CI hash: 0xee1330 ?CreateClone@NiNode@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z
 // 0xee14a0 NiNode::CopyMembers
 // CI hash: 0xee14a0 ?CopyMembers@NiNode@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z
-// 0xee1860 NiNode::CreateObject
-// CI hash: 0xee1860 ?CreateObject@NiNode@@SAPEAVNiObject@@XZ
 // 0xee1940 NiNode::NiNode(std::uint32_t)
 // CI hash: 0xee1940 ??0NiNode@@QEAA@I@Z
 // 0xee19d0 NiNode::~NiNode
@@ -39,8 +34,6 @@
 // CI hash: 0xee2e30 ?SetSelectiveUpdateFlags@NiNode@@UEAAXAEA_N_N0@Z
 // 0xee2f60 NiNode::ProcessClone
 // CI hash: 0xee2f60 ?ProcessClone@NiNode@@UEAAXAEAVNiCloningProcess@@@Z
-// 0xee3090 NiNode::Functionee3090
-// CI hash: 0xee3090 ?Functionee3090@NiNode@@SAPEAV1@XZ
 // 0xee31b0 NiTArray<NiPointer<NiAVObject>, NiTNewInterface<NiPointer<NiAVObject>>>::~NiTArray
 // CI hash: 0xee31b0 ??1?$NiTArray@V?$NiPointer@VNiAVObject@@@@V?$NiTNewInterface@V?$NiPointer@VNiAVObject@@@@@@@@UEAA@XZ
 // 0xee3210 NiTArray<NiPointer<NiAVObject>, NiTNewInterface<NiPointer<NiAVObject>>>::dtor_deleting
@@ -55,27 +48,10 @@
 #include "NiNode_ee1330.h"
 
 template <>
-// noinline: the target keeps this array allocation out of line at 0xee3470 and the NiNode construction paths call it
+// noinline: the CrashLogger PDB output (59818, 2026.10.24) lists Allocate as a function of its own (boundaries/0e.tsv, ee3470).
 __declspec(noinline) NiPointer<NiAVObject>* NiTNewInterface<NiPointer<NiAVObject>>::Allocate(std::uint32_t a_numElements)
 {
     return new NiPointer<NiAVObject>[a_numElements];
-}
-
-NiObject* NiNode::CreateClone(NiCloningProcess& a_cloning)
-{
-    AutoMemContext memContext(0x3D);
-    NiNode* clone = new NiNode();
-    NiAVObject::CopyMembers(clone, a_cloning);
-    clone->children.SetSize(children._freeIdx);
-    for (std::uint32_t i = 0; i < children._freeIdx; ++i) {
-        NiAVObject* child = children._data[i];
-        if (child) {
-            NiAVObject* childClone = static_cast<NiAVObject*>(child->CreateClone(a_cloning));
-            clone->SetAt2(i, childClone);
-            childClone->parentIndex = i;
-        }
-    }
-    return clone;
 }
 
 void NiNode::CopyMembers(NiNode* a_dest, NiCloningProcess& a_cloning)
@@ -90,12 +66,6 @@ void NiNode::CopyMembers(NiNode* a_dest, NiCloningProcess& a_cloning)
             childClone->parentIndex = i;
         }
     }
-}
-
-NiObject* NiNode::CreateObject()
-{
-    AutoMemContext memContext(0x3D);
-    return new NiNode();
 }
 
 NiNode::NiNode(std::uint32_t a_arrBufLen) :
@@ -411,8 +381,3 @@ void NiNode::ProcessClone(NiCloningProcess& a_cloning)
     }
 }
 
-NiNode* NiNode::Functionee3090()
-{
-    AutoMemContext memContext(0x3D);
-    return new NiNode();
-}

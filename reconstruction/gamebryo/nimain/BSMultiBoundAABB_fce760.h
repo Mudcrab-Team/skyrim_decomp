@@ -1,8 +1,9 @@
 // Source exposure: mixed (community headers, symbol tables, and the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing and cited sources.
+// Code origin: original reconstruction from the pinned image listing; the declarations follow the community headers named in the label lines.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BSMultiBoundAABB, BSMultiBoundAABB::CreateClone, BSMultiBoundAABB::IsEqual, BSMultiBoundAABB::GetType, BSMultiBoundAABB::GetLength, BSMultiBoundAABB::GetWithinPoint, BSMultiBoundAABB::SetCenter, BSMultiBoundAABB::center, BSMultiBoundAABB::size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
-// BSMultiBoundAABB::CheckBound, BSMultiBoundAABB::WithinFrustum, BSMultiBoundAABB::CompletelyWithinFrustum, BSMultiBoundAABB::GetNiBound, BSMultiBoundAABB::MoveToWorld: CRASHLOGGER_PDB(59818@2026.10.24) SYMBOLS(fo4-pdb)
+// BSMultiBoundAABB: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
+// BSMultiBoundAABB::CreateClone, BSMultiBoundAABB::IsEqual, BSMultiBoundAABB::GetType, BSMultiBoundAABB::GetLength, BSMultiBoundAABB::GetWithinPoint, BSMultiBoundAABB::SetCenter, BSMultiBoundAABB::center, BSMultiBoundAABB::size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSMultiBoundAABB::CheckBound, BSMultiBoundAABB::WithinFrustum, BSMultiBoundAABB::CompletelyWithinFrustum, BSMultiBoundAABB::GetNiBound, BSMultiBoundAABB::MoveToWorld: SYMBOLS(fo4-pdb)
 // BSMultiBoundAABB::CopyMembers: SYMBOLS(fo4-pdb)
 // BSMultiBoundAABB::Functionfcead0, FastPointWithin: GUESS(low)
 // unk18, unk28, unk38: GUESS(low)
