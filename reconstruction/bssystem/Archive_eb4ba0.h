@@ -5,16 +5,26 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bssystem/archive.cpp:2085 (similar body: ArchiveFile::operator new)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:2437 (similar body: ArchiveFile::operator new)
 // Archive, Archive::~Archive, BSArchive, BSArchiveHeader, BSFile, NiFile, NiBinaryStream, NiRefObject, NiPointer, BSTArray, BSTArrayBase, BSTArrayHeapAllocator, IAllocatorFunctor, directories, archiveType, isGood: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// tag, version, headerSize, flags, directoryNamesLength, fileNamesLength, BSArchiveHeader::files: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiBinaryStream::good, NiBinaryStream::seek, NiBinaryStream::tell, NiBinaryStream::get_info, NiBinaryStream::set_endian_swap, binary_read, ReadFn, WriteFn, _absoluteCurrentPos, _readFn, _writeFn: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiFile::good, NiFile::seek, NiFile::get_info, NiFile::set_endian_swap, NiFile::size, bufferAllocSize, bufferReadSize, pos, buffer, file, mode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSFile::seek, BSFile::set_endian_swap, BSFile::size, Unk_08, Unk_09, Unk_0A, Unk_0B, Unk_0C, Unk_0D, Unk_0E, Unk_0F, Unk_10, Unk_11, Unk_12: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// useAuxBuffer, auxBuffer, auxTrueFilePos, auxBufferMinIndex, auxBufferMaxIndex, fileName, result, ioSize, trueFilePos, fileSize, virtualAlloc, unk179, unk17A: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// IAllocatorFunctor::Allocate, IAllocatorFunctor::Reallocate, IAllocatorFunctor::Deallocate, data, capacity, empty, begin, end, BSTArrayBase::size, unk1C0, unk1C8, unk210, unk218, unk220, unk228: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ArchiveFile, CompressedArchiveFile: EXE_RTTI
 // BSHash, BSDirectoryEntry, BSFileEntry, ArchiveManager, ArchiveManager::OpenArchive, Archive::Archive, FileFinder: SYMBOLS(tesv-2013-map)
 // Archive::OpenFile, LookupExtensionType, SetBufferSize: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// TestBit: GUESS(low); the name is chosen here, and the body is adapted from the sibling helper of the same shape (momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422, see Adapted bodies in the .cpp)
 // Archive::FindFile (the overload taking two hashes), ArchiveFile::~ArchiveFile: CRASHLOGGER_PDB(59818@2026.10.24)
 // first, last, secondToLast, length, crc, nameHash, dirHash, Value, Compare, ExtensionIndex, WildCardCompare: GUESS(low)
-// AllocatorFunctor, ArchiveExtension, NormalizeArchivePath, GetArchiveTypeFromPath, HashArchivePath, WildCardMatch, CheckRetain, TestBit: GUESS(low)
+// BSDirectoryEntry::count, BSDirectoryEntry::files, BSFileEntry::size, BSFileEntry::offset, BSTArrayHeapAllocator::Deallocate, BSTArrayBase::AppendIndex, BSTArray::count, BSTArray::Add, ext, type, allocator: GUESS(low)
+// FileFinder::GetFileLocation, archive: GUESS(low); the sibling has the same name in a header whose class is tagged as taken from an Xbox 360 PDB (excluded), and its member for archive is spelled differently, so neither name is taken from it
+// debugInfo, lockCount, recursionCount, owningThread, lockSemaphore, spinCount: GUESS(low)
+// AllocatorFunctor, ArchiveExtension, NormalizeArchivePath, GetArchiveTypeFromPath, HashArchivePath, WildCardMatch, CheckRetain: GUESS(low)
 // IsFileEntryValid, BSCriticalSectionStorage, lastDirIndex, lastFileIndex, lock, statusFlags, directoryCount: GUESS(low)
 // ArchiveManager::GetArchive, ArchiveManager::RemoveArchive, ArchiveManager::FreeArchives, ArchiveManager::GetArchiveFile, ArchiveManager::FindArchiveWithFile, ArchiveManager::HasArchiveFile, ArchiveManager::OpenMasterArchiveFile, ArchiveManager::GetArchiveFromFile: GUESS(low)
 // ArchiveManager::UnkEB73B0, Archive::FindDirectory, Archive::UnkEB7F30, Archive::UnkEB8A00, Archive::UnkEB8AA0, Archive::UnkEB8B10, Archive::UnkEB8BD0, Archive::UnkEB91E0, Archive::UnkEB92D0, Archive::UnkEB93B0, Archive::GetFileName, BSArchive::UnkEC4A40: GUESS(low)
-// gUseArchives, gArchiveExtensions, gMasterArchives, gExtraArchive, gUnkArchiveArrayB8, gUnkArchiveArrayC0, gFileFinder, gArchiveArray, gUnkArchiveFlag6B0, gRetainDirectories, gRetainDirectoryNames, gRetainFileNames, gArchiveSeekBegin, unk00..unk228: GUESS(low)
+// gUseArchives, gArchiveExtensions, gMasterArchives, gExtraArchive, gUnkArchiveArrayB8, gUnkArchiveArrayC0, gFileFinder, gArchiveArray, gUnkArchiveFlag6B0, gRetainDirectories, gRetainDirectoryNames, gRetainFileNames, gArchiveSeekBegin, unk17C, unk188, unk190, unk198, unk1A0, unk1A8: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -409,7 +419,7 @@ public:
     ArchiveFile(const char* a_fileName, Archive* a_archive, std::uint32_t a_offset, std::uint32_t a_size, std::uint32_t a_bufferSize);
     ~ArchiveFile() override;
 
-    // __forceinline as in the sibling's archive-file classes (Sibling source lines above).
+    // `__forceinline`: the sibling declares it on the same operator, momusdigital/fnv_decomp@2b07cb3e src/bssystem/archive.cpp:2085 and momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:2437
     __forceinline static void* operator new(std::size_t a_size)
     {
         return MemoryManager::Instance().Allocate(a_size, 0, false);
