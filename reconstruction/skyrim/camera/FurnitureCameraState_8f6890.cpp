@@ -3,6 +3,7 @@
 // 0x8f6890 FurnitureCameraState::GetRotation
 // CI hash: 0x8f6890 ?GetRotation@FurnitureCameraState@@UEAAXAEAVNiQuaternion@@@Z
 // Adapted bodies: none
+// handle, remaining, target, heading (local names): GUESS(low)
 #include "FurnitureCameraState_8f6890.h"
 
 #include <intrin.h>

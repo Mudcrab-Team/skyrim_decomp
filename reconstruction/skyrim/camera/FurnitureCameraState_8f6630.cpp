@@ -3,6 +3,7 @@
 // 0x8f6630 FurnitureCameraState::Begin
 // CI hash: 0x8f6630 ?Begin@FurnitureCameraState@@UEAAXXZ
 // Adapted bodies: none
+// refObject, remaining, target, playerCamera (local names): GUESS(low)
 #include "FurnitureCameraState_8f6630.h"
 
 #include <intrin.h>

@@ -3,6 +3,7 @@
 // 0x8f69b0 FurnitureCameraState::Function8f69b0
 // CI hash: 0x8f69b0 ?Function8f69b0@FurnitureCameraState@@QEAAXPEAVThirdPersonState@@@Z
 // Adapted bodies: none
+// offset (local name): GUESS(low)
 #include "FurnitureCameraState_8f69b0.h"
 
 void FurnitureCameraState::Function8f69b0(ThirdPersonState* previousState)

@@ -3,8 +3,10 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // FurnitureCameraState: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
-// ThirdPersonState, ThirdPersonState::toggleAnimCam, NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Function8f69b0, CameraFloatSetting, cameraDistance, pitch, yawOffset, targetOffset, useActorHeading, defaultTargetOffset, camera settings and unknown members: GUESS(low)
+// ThirdPersonState, ThirdPersonState::toggleAnimCam, NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// FurnitureCameraState::Function8f69b0, FurnitureCameraState::baseYaw, FurnitureCameraState::cameraDistance, FurnitureCameraState::pitch, FurnitureCameraState::yawOffset, FurnitureCameraState::targetOffset, FurnitureCameraState::useActorHeading: GUESS(low)
+// CameraFloatSetting, CameraFloatSetting::value, CameraFloatSetting::unknown00, ThirdPersonState::unknown00, FurnitureCameraState::unknown00, FurnitureCameraState::unknown3c, FurnitureCameraState::unknown3e, previousState (parameter name): GUESS(low)
+// followCameraDistance, followCameraPitch, followCameraYaw, followTargetOffsetX, followTargetOffsetY, followTargetOffsetZ, normalCameraDistance, normalCameraPitch, defaultTargetOffset: GUESS(low)
 #pragma once
 
 #include <cstddef>

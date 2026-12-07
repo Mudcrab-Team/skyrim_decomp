@@ -4,7 +4,13 @@
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // FurnitureCameraState, FurnitureCameraState::GetRotation: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // TESCameraState, TESCamera, PlayerCamera, TESForm, TESObjectREFR, Actor, Actor::GetHeading, NiRefObject, NiRefObject::DeleteThis, BSHandleRefObject, NiQuaternion, NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ActorPointer, Function8fb240, NiQuaternion::FromEulerAnglesXYZ, pitch, baseYaw, yawOffset, useActorHeading, unknown members and unmodeled vtable signatures: GUESS(low)
+// TESCameraState::~TESCameraState, TESCameraState::Begin, TESCameraState::End, TESCameraState::Update, TESCameraState::GetRotation, TESCameraState::GetTranslation, TESCameraState::SaveGame, TESCameraState::LoadGame, TESCameraState::Revert, TESCameraState::camera: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiRefObject::~NiRefObject, TESForm::~TESForm, TESCamera::~TESCamera, BSHandleRefObject::kRefCountMask, NiQuaternion::w, NiQuaternion::x, NiQuaternion::y, NiQuaternion::z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTSmartPointer, T (template parameter), BGSSaveFormBuffer, BGSLoadFormBuffer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ActorPointer, ActorPointer::~ActorPointer, ActorPointer::pointer, PlayerCamera::Function8fb240, NiRefObject::refCount, NiQuaternion::FromEulerAnglesXYZ, FurnitureCameraState::pitch, FurnitureCameraState::baseYaw, FurnitureCameraState::yawOffset, FurnitureCameraState::useActorHeading: GUESS(low)
+// TESForm::unknown08, TESCameraState::unknown08, TESCameraState::unknown18, FurnitureCameraState::unknown24, FurnitureCameraState::unknown3c, FurnitureCameraState::unknown3e: GUESS(low)
+// TESForm::Unk_01..Unk_3A, TESObjectREFR::Unk_3B..Unk_A1, Actor::Unk_A2..Unk_A3: GUESS(low)
+// FromEulerAnglesXYZ::pitch, roll, yaw, ignoreRaceSettings, target, nextState, value, buffer (parameter names): GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -22,7 +28,8 @@ class NiRefObject
 public:
     virtual ~NiRefObject();
     virtual void DeleteThis();
-    volatile long refCount;  // volatile: the observed handle release uses an interlocked decrement.
+    // volatile: the observed handle release uses an interlocked decrement.
+    volatile long refCount;
 };
 
 class BSHandleRefObject : public NiRefObject
@@ -235,7 +242,6 @@ template <class T> class BSTSmartPointer;
 class NiPoint3;
 class BGSSaveFormBuffer;
 class BGSLoadFormBuffer;
-class RefHandle;
 
 class TESCameraState
 {

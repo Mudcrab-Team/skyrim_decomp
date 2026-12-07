@@ -1,9 +1,10 @@
-// Source exposure: mixed (public community declarations and the pinned image listing).
+// Source exposure: mixed (public community declarations, the CrashLogger PDB, the Address Library database, and the pinned image listing).
 // Code origin: original C++ for the observed camera update and node lifetime.
 // 0x8f66f0 FurnitureCameraState::Update
 // CI hash: 0x8f66f0 ?Update@FurnitureCameraState@@UEAAXAEAV?$BSTSmartPointer@VTESCameraState@@@@@Z
 // Cookbook: 0x8f66f0 31
 // Adapted bodies: none.
+// object, remaining, translation, rotation, matrix, node, localTranslation, update (local names): GUESS(low)
 #include "FurnitureCameraState_8f66f0.h"
 
 #include <intrin.h>

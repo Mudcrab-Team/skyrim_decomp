@@ -4,8 +4,13 @@
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // FurnitureCameraState, FurnitureCameraState::Begin: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // TESCameraState, TESCameraState::camera, TESCameraState::Begin, TESCamera, PlayerCamera, PlayerCamera::allowAutoVanityMode, TESForm, TESObjectREFR, Actor, Actor::GetHeading, Actor::SetRotationX, NiRefObject, NiRefObject::DeleteThis, BSHandleRefObject, BSHandleRefObject::kRefCountMask, ActorState1, ActorState1::sitSleepState, SIT_SLEEP_STATE, kNormal: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ActorState1, ActorState1::sitSleepState, Actor, PlayerCamera: CRASHLOGGER_PDB(59818@2026.10.24); corroborates the accessed layouts.
-// ActorPointer, actorState, refCount, Function8fb240, SetAllowAutoVanityMode, furnitureYaw, savedAutoVanityMode, furnitureCameraPitch, unmodeled slot signatures and unknown fields: GUESS(low)
+// NiRefObject::~NiRefObject, TESForm::~TESForm, TESCamera::~TESCamera, TESCameraState::~TESCameraState: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// The CrashLogger PDB corroborates the accessed layouts.
+// ActorState1, ActorState1::sitSleepState, Actor, PlayerCamera: CRASHLOGGER_PDB(59818@2026.10.24)
+// ActorPointer, ActorPointer::~ActorPointer, ActorPointer::pointer, Actor::actorState, NiRefObject::refCount, PlayerCamera::Function8fb240, PlayerCamera::SetAllowAutoVanityMode, FurnitureCameraState::furnitureYaw, FurnitureCameraState::savedAutoVanityMode, furnitureCameraPitch: GUESS(low)
+// TESForm::unknown08, ActorState1::unknown00, ActorState1::unknown18, Actor::unknown30, PlayerCamera::unknown08, TESCameraState::unknown08, TESCameraState::unknown18, FurnitureCameraState::unknown24: GUESS(low)
+// TESForm::Unk_01..Unk_3A, TESObjectREFR::Unk_3B..Unk_A1, Actor::Unk_A2..Unk_A3: GUESS(low)
+// ignoreRaceSettings, SetRotationX::angle, target, allow (parameter names): GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -16,6 +21,7 @@ class NiRefObject
 public:
     virtual ~NiRefObject();
     virtual void DeleteThis();
+    // volatile: the community declaration uses an atomic reference counter at this field.
     volatile long refCount;
 };
 
