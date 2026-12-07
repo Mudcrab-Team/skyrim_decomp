@@ -11,7 +11,7 @@
 
 class TESBoundObject;
 
-// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
 class TESForm
 {
 public:

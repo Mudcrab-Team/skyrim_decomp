@@ -3,7 +3,6 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Labels: v2
 // QueuedHead, QueuedHead::QueuedHead, QueuedHead::dtor_deleting: CRASHLOGGER_PDB(59818@2026.10.24)
-// QueuedFile: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) SYMBOLS(fo4-pdb) STANDIN
 // BSHandleRefObject, NiRefObject::DeleteThis: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // HeadEntry19c060, HeadTable19c060, HeadSubSys19c060, HeadRefObject19c060, RefPtr19c060, ModelDBPtr19c060, gHeadSys19c060, RemoveEntry, Remove, DecRefCount, unk00, unk08, unk30, unk3C, unk40, unk48, table1F8, refCount, ref, ptr: GUESS(low) STANDIN
 #pragma once
@@ -115,17 +114,6 @@ public:
 
     T* ptr;  // 00
 };
-
-// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
-class QueuedFile
-{
-public:
-    QueuedFile(std::uint32_t a_priority, QueuedFile* a_parent);
-    virtual ~QueuedFile();  // 00
-
-    std::uint8_t unk08[0x30];  // 08
-};
-static_assert(sizeof(QueuedFile) == 0x38, "QueuedFile size");
 
 class QueuedHead : public QueuedFile
 {

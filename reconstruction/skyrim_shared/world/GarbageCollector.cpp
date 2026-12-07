@@ -7,14 +7,6 @@
 // CI hash: 0x64d900 ??0GarbageCollector@@QEAA@XZ
 // 0x64da50 GarbageCollector::~GarbageCollector
 // CI hash: 0x64da50 ??1GarbageCollector@@UEAA@XZ
-// 0x64e070 GarbageCollector::Add
-// CI hash: 0x64e070 ?Add@GarbageCollector@@QEAAXAEBU?$BSTSmartPointer@UBSAnimationGraphManager@@@@@Z
-// 0x64e180 GarbageCollector::Add
-// CI hash: 0x64e180 ?Add@GarbageCollector@@QEAAXPEAUNiAVObject@@@Z
-// 0x64e400 GarbageCollector::Add
-// CI hash: 0x64e400 ?Add@GarbageCollector@@QEAAXAEAU?$BSTSmartPointer@UBipedAnim@@@@@Z
-// 0x64e550 GarbageCollector::Add
-// CI hash: 0x64e550 ?Add@GarbageCollector@@QEAAXAEBU?$BSTSmartPointer@UNavMesh@@@@@Z
 // 0x64f270 GarbageCollector::CanRunGarbageCollector
 // CI hash: 0x64f270 ?CanRunGarbageCollector@GarbageCollector@@QEAAX_N@Z
 // 0x6505c0 GarbageCollector::dtor_deleting
@@ -40,96 +32,6 @@ GarbageCollector::GarbageCollector()
 GarbageCollector::~GarbageCollector()
 {
     delete garbageCollection;
-}
-
-// Queues an animation graph manager while the thread may collect.
-void GarbageCollector::Add(const BSTSmartPointer<BSAnimationGraphManager>& a_obj)
-{
-    AutoMemContext memContext(0x59);
-    garbageCollection->lock.Lock(0);
-    if (g_canRunGC_tls_0x678) {
-        BSTArray<BSTSmartPointer<BSAnimationGraphManager>>& arr = garbageCollection->animations;
-        std::uint32_t idx;
-        {
-            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(arr.Allocator());
-            idx = arr.base.AppendIndex(functor, arr.capacity, sizeof(BSTSmartPointer<BSAnimationGraphManager>));
-        }
-        if (idx != static_cast<std::uint32_t>(-1)) {
-            BSTSmartPointer<BSAnimationGraphManager>* data = arr.data;
-            data[idx] = a_obj;
-        }
-    }
-    garbageCollection->lock.Unlock();
-}
-
-// Queues a scene object and takes a reference to it.
-void GarbageCollector::Add(NiAVObject* a_obj)
-{
-    AutoMemContext memContext(0x59);
-    garbageCollection->lock.Lock(0);
-    if (g_canRunGC_tls_0x678) {
-        BSTArray<NiPointer<NiAVObject>>& arr = garbageCollection->actorNodes;
-        std::uint32_t idx;
-        {
-            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(arr.Allocator());
-            idx = arr.base.AppendIndex(functor, arr.capacity, sizeof(NiPointer<NiAVObject>));
-        }
-        if (idx != static_cast<std::uint32_t>(-1)) {
-            NiPointer<NiAVObject>* data = arr.data;
-            data[idx].ptr = a_obj;
-            if (a_obj) {
-                // take a reference to the shared object
-                _InterlockedIncrement(&a_obj->refCount);
-            }
-        }
-    }
-    garbageCollection->lock.Unlock();
-}
-
-// Queues a biped animation outside loading, then releases the caller's reference.
-void GarbageCollector::Add(BSTSmartPointer<BipedAnim>& a_obj)
-{
-    AutoMemContext memContext(0x59);
-    garbageCollection->lock.Lock(0);
-    if (g_canRunGC_tls_0x678 && (!g_saveLoadGame64e400 || !g_saveLoadGame64e400->IsInLoading())) {
-        BSTArray<BSTSmartPointer<BipedAnim>>& arr = garbageCollection->bipedAnims;
-        std::uint32_t idx;
-        {
-            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(arr.Allocator());
-            idx = arr.base.AppendIndex(functor, arr.capacity, sizeof(BSTSmartPointer<BipedAnim>));
-        }
-        if (idx != static_cast<std::uint32_t>(-1)) {
-            BSTSmartPointer<BipedAnim>* data = arr.data;
-            data[idx] = a_obj;
-        }
-    }
-    a_obj.Reset();
-    garbageCollection->lock.Unlock();
-}
-
-// Queues a navmesh and takes a reference to it.
-void GarbageCollector::Add(const BSTSmartPointer<NavMesh>& a_obj)
-{
-    AutoMemContext memContext(0x59);
-    garbageCollection->lock.Lock(0);
-    if (g_canRunGC_tls_0x678) {
-        NavMesh* nav = a_obj.ptr;
-        BSTArray<BSTSmartPointer<NavMesh>>& arr = garbageCollection->navMeshes;
-        std::uint32_t idx;
-        {
-            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(arr.Allocator());
-            idx = arr.base.AppendIndex(functor, arr.capacity, sizeof(BSTSmartPointer<NavMesh>));
-        }
-        if (idx != static_cast<std::uint32_t>(-1)) {
-            BSTSmartPointer<NavMesh>* data = arr.data;
-            data[idx].ptr = nav;
-            if (nav) {
-                // take a reference to the shared object
-                _InterlockedIncrement(&nav->refCount);
-            }
-        }
-    }
-    garbageCollection->lock.Unlock();
 }
 
 // Sets the thread-local flag that lets this thread queue garbage.

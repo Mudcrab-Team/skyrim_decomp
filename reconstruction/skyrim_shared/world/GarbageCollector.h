@@ -5,12 +5,11 @@
 // GarbageCollector, garbageCollection, GarbageCollection, lock, animations, baseObjects, objectHandles, actorNodes, bipedAnims, tempEffects, queuedFiles, cloneReservers, navMeshes, deleting: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSAnimationGraphManager, BipedAnim, NavMesh, QueuedFile, BSCloneReserver, BSTempEffect, NiAVObject, PositionPlayerEvent: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
 // GarbageCollector::GarbageCollector, GarbageCollector::dtor_deleting: CRASHLOGGER_PDB(59818@2026.10.24)
-// GarbageCollector::~GarbageCollector, GarbageCollector::Add, GarbageCollector::CanRunGarbageCollector: SYMBOLS(tesv-2013-map); the identification of each function at its address is inferred
-// BSTEventSink, BSTSingletonSDM, BSTSingletonSDMOpStaticBuffer, BSTSDMTraits, BSEventNotifyControl, BSTEventSource, BSTArray, BSTArrayHeapAllocator, BSTSmartPointer, NiPointer, IAllocatorFunctor, Allocate, Reallocate, Deallocate, BSTArray::data, BSTArray::capacity, BSTArray::size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
+// GarbageCollector::~GarbageCollector, GarbageCollector::CanRunGarbageCollector: SYMBOLS(tesv-2013-map); the identification of each function at its address is inferred
+// BSTEventSink, BSTSingletonSDM, BSTSingletonSDMOpStaticBuffer, BSTSDMTraits, BSEventNotifyControl, BSTEventSource, BSTArray, BSTSmartPointer, NiPointer, BSTArray::data, BSTArray::capacity, BSTArray::size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // QueuedFile::refCount: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
 // ProcessEvent: SYMBOLS(tesv-2013-map)
-// BSTArrayAllocatorFunctor: EXE_RTTI STANDIN; the allocator functor class name recorded by the image's RTTI
-// CleanupFn, g_canRunGC_tls_0x678, g_cleanupCallbacks, g_saveLoadGame64e400, BGSSaveLoadGame64e400, SaveLoadFlags64e400, IsInLoading, CleanupSlot0, CleanupSlot1, CleanupSlot2, CleanupSlot3, CleanupSlot4, CleanupSlot5, CleanupSlot6, CleanupSlot7, ArrayBase64e070, AppendIndex, Reset, singleton, BSTSingletonSDMBase, allocator, ptr, BSAnimationGraphManager::refCount, NiAVObject::refCount, BipedAnim::refCount, BSCloneReserver::refCount, NavMesh::refCount, flags340, flag0, inLoading, flagsRest, unk00, unk04, unk0C: GUESS(low)
+// CleanupFn, g_canRunGC_tls_0x678, g_cleanupCallbacks, g_saveLoadGame64e400, BGSSaveLoadGame64e400, SaveLoadFlags64e400, IsInLoading, CleanupSlot0, CleanupSlot1, CleanupSlot2, CleanupSlot3, CleanupSlot4, CleanupSlot5, CleanupSlot6, CleanupSlot7, ArrayBase64e070, Reset, singleton, BSTSingletonSDMBase, ptr, BSAnimationGraphManager::refCount, NiAVObject::refCount, BipedAnim::refCount, BSCloneReserver::refCount, NavMesh::refCount, flags340, flag0, inLoading, flagsRest, unk00, unk04, unk0C: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -171,44 +170,12 @@ struct NiPointer
 };
 
 // RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
-class IAllocatorFunctor
-{
-public:
-    virtual bool Allocate(std::uint32_t a_count, std::uint32_t a_elementSize) = 0;
-    virtual bool Reallocate(std::uint32_t a_minimum, std::uint32_t a_frontCount,
-                            std::uint32_t a_shiftCount, std::uint32_t a_backCount,
-                            std::uint32_t a_elementSize) = 0;
-    virtual void Deallocate() = 0;
-    virtual ~IAllocatorFunctor() {}
-};
-
 struct ArrayBase64e070
 {
     std::uint32_t size;   // 00
     std::uint32_t unk04;  // 04
-
-    std::uint32_t AppendIndex(IAllocatorFunctor& a_functor, std::uint32_t a_capacity, std::uint32_t a_elementSize);  // 0xce0a20
 };
 
-// The heap allocator part of an array: its data pointer and capacity.
-class BSTArrayHeapAllocator;
-
-// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
-template <class Allocator>
-struct BSTArrayAllocatorFunctor : IAllocatorFunctor
-{
-    explicit BSTArrayAllocatorFunctor(Allocator* a_allocator) : allocator(a_allocator) {}
-    bool Allocate(std::uint32_t a_count, std::uint32_t a_elementSize) override;
-    bool Reallocate(std::uint32_t a_minimum, std::uint32_t a_frontCount,
-                    std::uint32_t a_shiftCount, std::uint32_t a_backCount,
-                    std::uint32_t a_elementSize) override;
-    void Deallocate() override;
-    ~BSTArrayAllocatorFunctor() override = default;
-
-    Allocator* allocator;
-};
-
-// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 template <class T>
 struct BSTArray
 {
@@ -216,9 +183,6 @@ struct BSTArray
     std::uint32_t   capacity;  // 08
     std::uint32_t   unk0C;     // 0C
     ArrayBase64e070 base;      // 10
-
-    // RULE-EXCEPTION: R19, this unit declares BSTArray flat: its first members are the members of the heap allocator.
-    BSTArrayHeapAllocator* Allocator() { return reinterpret_cast<BSTArrayHeapAllocator*>(this); }
 };
 static_assert(sizeof(BSTArray<void*>) == 0x18, "BSTArray size");
 
@@ -298,10 +262,6 @@ public:
     ~GarbageCollector() override;
     BSEventNotifyControl ProcessEvent(const PositionPlayerEvent* a_event, BSTEventSource<PositionPlayerEvent>* a_eventSource) override;  // 01
 
-    void Add(const BSTSmartPointer<BSAnimationGraphManager>& a_obj);
-    void Add(NiAVObject* a_obj);                                    
-    void Add(BSTSmartPointer<BipedAnim>& a_obj);                    
-    void Add(const BSTSmartPointer<NavMesh>& a_obj);                
     void CanRunGarbageCollector(bool a_enable);                     
 
     GarbageCollection* garbageCollection;  // 10
