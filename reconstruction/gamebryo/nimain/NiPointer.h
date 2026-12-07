@@ -8,16 +8,14 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00c40000_od_ob1_variant_helpers_variant.cpp:126 (similar body: NiPointer::operator*)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004a0000_o2.cpp:40412 (similar body: NiPointer::operator*)
 // Adapted bodies: NiRefObject::{IncRefCount, DecRefCount} (src/RE/N/NiRefObject.cpp), NiPointer::{~NiPointer, operator=, operator*} (include/RE/N/NiSmartPointer.h); the Sibling source lines name the same-shape sibling bodies of NiRefObject::IncRefCount, NiPointer::~NiPointer and NiPointer::operator*
-// Original: NiRefObject::NiRefObject, NiPointer::{NiPointer(), NiPointer(T*), NiPointer(const NiPointer&), operator=(T*), operator T*, operator bool, get, operator->}, NiPointer::operator new[] (written here; the one-line constructors and accessors have the same form as the community ones)
+// Original: NiRefObject::NiRefObject, NiPointer::{NiPointer(), NiPointer(T*), NiPointer(const NiPointer&), operator=(T*), operator T*, operator bool, get, operator->} (written here; the one-line constructors and accessors have the same form as the community ones)
 // NiRefObject, NiPointer, _refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ms_totalObjects, unk0C, count, ptr, rhs, NiPointer::operator new[], NiPointer::operator delete[]: GUESS(low)
+// ms_totalObjects, unk0C, count, ptr, rhs: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
-
-#include "bscore/MemoryManager.h"
 
 // An intrusively reference-counted engine object.
 class NiRefObject
@@ -121,13 +119,6 @@ public:
     T* get() const noexcept { return _ptr; }
     T& operator*() const noexcept { return *_ptr; }
     T* operator->() const noexcept { return _ptr; }
-
-    static void* operator new[](std::size_t a_size)
-    {
-        return MemoryManager::Instance().Allocate(a_size, 0, false);
-    }
-
-    static void operator delete[](void* a_ptr, std::size_t a_size);
 
     T* _ptr;  // 00
 };
