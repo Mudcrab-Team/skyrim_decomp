@@ -5,7 +5,7 @@
 // QueuedReference: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
 // QueuedFile: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) SYMBOLS(fo4-pdb) STANDIN
 // BSPointerHandle, TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
-// QueuedReferenceSecondaryBase, SubObj, data, unk08, unk40, unk58, handle: GUESS(low) STANDIN
+// QueuedReferenceSecondaryBase, SubObj, data, unk08, unk18, unk20, unk270, unk278, unk40, unk58, handle: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>
@@ -33,7 +33,9 @@ public:
     QueuedFile(std::uint32_t a_priority, QueuedFile* a_parent);
     virtual ~QueuedFile();  // 00
 
-    std::uint8_t unk08[0x30];  // 08
+    std::uint8_t  unk08[0x10];  // 08
+    std::uint64_t unk18;        // 18
+    std::uint8_t  unk20[0x18];  // 20
 };
 static_assert(sizeof(QueuedFile) == 0x38, "QueuedFile size");
 
@@ -42,7 +44,9 @@ class SubObj
 public:
     ~SubObj();
 
-    std::uint8_t data[0x288];  // 00
+    std::uint8_t data[0x270];  // 00
+    void*        unk270;       // 270
+    std::uint8_t unk278[0x10];  // 278
 };
 static_assert(sizeof(SubObj) == 0x288, "SubObj size");
 
