@@ -6,7 +6,6 @@
 // 0xf096e0 NiSkinInstance::LinkObject
 // 0xf09ab0 NiSkinInstance::NiSkinInstance
 // 0xf09fe0 NiSkinInstance::GetBoneToRootParentTransform
-// 0xf0a0c0 NiSkinInstance::GetBoneToRPHelper
 // 0xf0a190 NiSkinInstance::NeedClone
 // 0xf0a290 NiSkinInstance::PostCopy
 // Adapted bodies: none
@@ -86,17 +85,6 @@ found_ancestor:
 	}
 	GetBoneToRPHelper(bone->parent, ancestor, a_out);
 	a_out = a_out * bone->local;
-}
-
-// Recursively accumulates local bone transforms from a node up to an ancestor.
-void NiSkinInstance::GetBoneToRPHelper(NiAVObject* a_node, NiAVObject* a_ancestor, NiTransform& a_out)
-{
-	if (a_node == a_ancestor) {
-		a_out.MakeIdentity();
-		return;
-	}
-	GetBoneToRPHelper(a_node->parent, a_ancestor, a_out);
-	a_out = a_out * a_node->local;
 }
 
 // Rebinds cloned root and bone pointers on a copied skin instance and builds world transforms.

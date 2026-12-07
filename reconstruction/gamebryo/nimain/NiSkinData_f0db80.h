@@ -59,7 +59,6 @@ public:
 
     bool Functionf0e350(const std::int32_t* a_vertexMap);
     void Functionf0e540();
-    // The name is as recorded for this RVA in reconstruction/generated/crashlogger_pdb/names/0f.tsv (see the CrashLogger label line above); the hex number in it comes from that map, not from this unit's RVA.
     void Functionf0e720();
 
     NiPointer<NiSkinPartition> skinPartition;     // 10

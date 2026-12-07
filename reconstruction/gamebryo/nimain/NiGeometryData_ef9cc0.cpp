@@ -291,7 +291,7 @@ void NiGeometryData::DeallocateTextures(TPtrAllocation<NiPoint2>& a_alloc)
     a_alloc._ptr = nullptr;
 }
 
-// Sorts vertex index slice [a_left, a_right] using Hoare-style quicksort.
+// IndexQSort behaviour: GUESS(low); sorts the vertex index slice [a_left, a_right] with a quicksort-like partition.
 void NiGeometryData::IndexQSort(
     std::uint16_t* a_index,
     std::int32_t a_left,
@@ -334,7 +334,7 @@ void NiGeometryData::IndexQSort(
     }
 }
 
-// Selects a median-of-three pivot vertex index from [a_left, a_right].
+// ChoosePivot behaviour: GUESS(low); picks a pivot vertex index from [a_left, a_right].
 std::int32_t NiGeometryData::ChoosePivot(
     std::uint16_t* a_index,
     std::int32_t a_left,

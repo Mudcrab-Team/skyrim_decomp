@@ -73,13 +73,12 @@ public:
 
 	bool NeedClone(NiCloningProcess& a_cloning) const;
 
-	// noinline: the 2013 map and the Fallout 4 PDB list this as an own function (see the symbol labels above); called from the clone constructor
+	// noinline: listed as an own function in the 2013 map and the Fallout 4 PDB (labels above)
 	__declspec(noinline) void CopyMembers(NiSkinInstance* a_dest, NiCloningProcess& a_cloning);
-	// noinline: the 2013 map and the Fallout 4 PDB list this as an own function (see the symbol labels above); called from the clone constructor
+	// noinline: listed as an own function in the 2013 map and the Fallout 4 PDB (labels above)
 	__declspec(noinline) void PostCopy(NiSkinInstance* a_dest, NiCloningProcess& a_cloning);
 	void GetBoneToRootParentTransform(NiTransform& a_out, std::uint32_t a_boneIndex);
-	// noinline: the Fallout 4 PDB lists this as an own function (see the symbol label above); called from GetBoneToRootParentTransform and from itself
-	__declspec(noinline) void GetBoneToRPHelper(NiAVObject* a_node, NiAVObject* a_ancestor, NiTransform& a_out);
+	void GetBoneToRPHelper(NiAVObject* a_node, NiAVObject* a_ancestor, NiTransform& a_out);
 	NiAVObject* FindCommonAncestor(NiAVObject* a_first, NiAVObject* a_second);
 
 	void BuildBoneWorldTranformArray();

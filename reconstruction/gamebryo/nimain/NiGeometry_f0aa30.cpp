@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from pinned-image analysis
 // Adapted bodies: none
+// numEntries, entryValue, trailingValue, trailingFlag: GUESS(low)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0xf0aa30 NiGeometry::LoadBinary
 // 0xf0aec0 NiGeometry::IsEqual
@@ -11,19 +12,16 @@
 // 0xf0c340 NiGeometry::Functionf0c340
 // 0xf0c430 NiGeometry::NiGeometry
 // 0xf0c510 NiGeometry::NiGeometry
-// 0xf0c840 ScatterTablef0c840::Functionf0c840
 // 0xf0cab0 NiGeometry::dtor_deleting
 // CI hash: 0xf0af40 ??1NiGeometry@@UEAA@XZ
 // CI hash: 0xf0c430 ??0NiGeometry@@QEAA@XZ
 // CI hash: 0xf0c510 ??0NiGeometry@@QEAA@PEAVNiGeometryData@@@Z
-// CI hash: 0xf0c840 ?Functionf0c840@ScatterTablef0c840@@QEAA_NAEBIAEBVNiPoint3@@PEA_N@Z
 // CI hash: 0xf0cab0 ??_GNiGeometry@@UEAAPEAXI@Z
 // CI hash: 0x321bb0 ??1?$NiPointer@VNiProperty@@@@QEAA@XZ
 
 #include "NiGeometry_f0aa30.h"
 
-// Reads geometry link IDs, material entries, and legacy flag fields from the stream.
-// Low confidence: the legacy material list, active material and dirty flag are read and not kept; NiGeometry has no members for them.
+// Reads geometry link IDs and further stream fields that NiGeometry does not store.
 void NiGeometry::LoadBinary(NiStream& a_stream)
 {
 	NiAVObject::LoadBinary(a_stream);
@@ -31,19 +29,19 @@ void NiGeometry::LoadBinary(NiStream& a_stream)
 	a_stream.LoadLinkID();
 	a_stream.LoadLinkID();
 
-	std::uint32_t numMaterials = 0;
-	NiStreamLoadBinary(a_stream, numMaterials);
-	for (std::uint32_t i = 0; i < numMaterials; ++i) {
+	std::uint32_t numEntries = 0;
+	NiStreamLoadBinary(a_stream, numEntries);
+	for (std::uint32_t i = 0; i < numEntries; ++i) {
 		BSFixedString name;
 		a_stream.LoadFixedString(name);
-		std::uint32_t extraData;
-		NiStreamLoadBinary(a_stream, extraData);
+		std::uint32_t entryValue;
+		NiStreamLoadBinary(a_stream, entryValue);
 	}
 
-	std::uint32_t activeMaterial;
-	NiStreamLoadBinary(a_stream, activeMaterial);
-	std::uint8_t defaultMaterialDirtyFlag = 0;
-	NiStreamLoadBinary(a_stream, defaultMaterialDirtyFlag);
+	std::uint32_t trailingValue;
+	NiStreamLoadBinary(a_stream, trailingValue);
+	std::uint8_t trailingFlag = 0;
+	NiStreamLoadBinary(a_stream, trailingFlag);
 
 	a_stream.LoadLinkID();
 	a_stream.LoadLinkID();
@@ -138,52 +136,4 @@ NiGeometry::NiGeometry(NiGeometryData* a_modelData) :
 	spProperties[1] = nullptr;
 	spProperties[0] = nullptr;
 	flags109 &= static_cast<std::uint8_t>(~0x08u);
-}
-
-// Inserts or updates a point entry in the scatter table, growing when no free slots remain.
-bool ScatterTablef0c840::Functionf0c840(const std::uint32_t& a_key, const NiPoint3& a_value, bool*)
-{
-	BSCRC32 keyHash(a_key);
-	const std::uint32_t hash = keyHash.hashValue;
-	for (;;) {
-		ScatterEntryf0c840* table = entries;
-		if (table != nullptr) {
-			ScatterEntryf0c840* bucket = &table[hash & (capacity - 1)];
-			if (bucket->next == nullptr) {
-				SetEntry(bucket, a_key, a_value, sentinel);
-				--freeCount;
-				return true;
-			}
-
-			ScatterEntryf0c840* cursor = bucket;
-			do {
-				if (cursor->key == a_key) {
-					cursor->value.Set(a_value);
-					return true;
-				}
-				cursor = cursor->next;
-			} while (cursor != sentinel);
-
-			ScatterEntryf0c840* freeSlot = GetNewEntry(table);
-			if (freeSlot != nullptr) {
-				BSCRC32 bucketHash(bucket->key);
-				const std::uint32_t existingHash = bucketHash.hashValue;
-				ScatterEntryf0c840* home = &table[existingHash & (capacity - 1)];
-				if (bucket == home) {
-					SetEntry(freeSlot, a_key, a_value, bucket->next);
-					bucket->next = freeSlot;
-				} else {
-					ScatterEntryf0c840* prev = home;
-					while (prev->next != bucket) {
-						prev = prev->next;
-					}
-					*freeSlot = *bucket;
-					prev->next = freeSlot;
-					SetEntry(bucket, a_key, a_value, sentinel);
-				}
-				return true;
-			}
-		}
-		Grow();
-	}
 }
