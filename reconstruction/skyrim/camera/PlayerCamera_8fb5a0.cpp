@@ -5,7 +5,9 @@
 // Adapted bodies: TestBit from momusdigital/f3_decomp@f5bac1b5 (CC0-1.0); UpdateThirdPerson is original.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422
 // Cookbook: 0x8fb5a0 16
-// TestBit, kIsAMountBit: GUESS(low); local name for the bit helper and its named index.
+// kIsAMountBit: GUESS(low); local name for the named bit index.
+// TestBit: GUESS(low); local name for the bit helper.
+// TestBit body: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); adapted from the Sibling source line above.
 #include "PlayerCamera_8fb5a0.h"
 
 namespace {
