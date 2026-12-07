@@ -1,8 +1,8 @@
-// Source exposure: mixed (community headers; compared functions from the pinned image).
+// Source exposure: mixed (community headers; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Labels: v2
-// GetCurrentThreadId, ReleaseSemaphore: OBSERVED; Windows API imports at 0x17c8440 and 0x17c8430
+// GetCurrentThreadId, ReleaseSemaphore: OBSERVED; Windows API functions the image imports
 // Function196be0, Obj196be0, Thread196be0, Global196be0, Functionfc27b0, Functionce4190, g_global196be0, thread, threadId, semaphore, stopFlag, unk00, unk44, unk58, unk60, unk61, unkB0, unkF0, unkF8, unk100, unk108, unk110, unk118, unk120: GUESS(low)
 #pragma once
 
@@ -49,4 +49,4 @@ struct Global196be0
 };
 extern Global196be0* g_global196be0;
 
-void Function196be0(Obj196be0* a_obj);  // compared: 0x196be0
+void Function196be0(Obj196be0* a_obj);

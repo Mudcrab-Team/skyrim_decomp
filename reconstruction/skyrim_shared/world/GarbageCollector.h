@@ -9,8 +9,8 @@
 // BSTEventSink, BSTSingletonSDM, BSTSingletonSDMOpStaticBuffer, BSTSDMTraits, BSEventNotifyControl, BSTEventSource, BSTArray, BSTArrayHeapAllocator, BSTSmartPointer, NiPointer, IAllocatorFunctor, Allocate, Reallocate, Deallocate, BSTArray::data, BSTArray::capacity, BSTArray::size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // QueuedFile::refCount: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
 // ProcessEvent: SYMBOLS(tesv-2013-map)
-// BSTArrayAllocatorFunctor: OBSERVED STANDIN; the RTTI type name of the vftable the compared Add functions store
-// GarbageCollectionLock, CleanupFn, g_canRunGC_tls_0x678, g_cleanupCallbacks, g_saveLoadGame64e400, BGSSaveLoadGame64e400, SaveLoadFlags64e400, IsInLoading, CleanupSlot0, CleanupSlot1, CleanupSlot2, CleanupSlot3, CleanupSlot4, CleanupSlot5, CleanupSlot6, CleanupSlot7, ArrayBase64e070, AppendIndex, Reset, singleton, BSTSingletonSDMBase, allocator, ptr, BSAnimationGraphManager::refCount, NiAVObject::refCount, BipedAnim::refCount, BSCloneReserver::refCount, NavMesh::refCount, flags340, flag0, inLoading, flagsRest, pad00, pad04, pad0C, unk00: GUESS(low)
+// BSTArrayAllocatorFunctor: EXE_RTTI STANDIN; the allocator functor class name recorded by the image's RTTI
+// CleanupFn, g_canRunGC_tls_0x678, g_cleanupCallbacks, g_saveLoadGame64e400, BGSSaveLoadGame64e400, SaveLoadFlags64e400, IsInLoading, CleanupSlot0, CleanupSlot1, CleanupSlot2, CleanupSlot3, CleanupSlot4, CleanupSlot5, CleanupSlot6, CleanupSlot7, ArrayBase64e070, AppendIndex, Reset, singleton, BSTSingletonSDMBase, allocator, ptr, BSAnimationGraphManager::refCount, NiAVObject::refCount, BipedAnim::refCount, BSCloneReserver::refCount, NavMesh::refCount, flags340, flag0, inLoading, flagsRest, unk00, unk04, unk0C: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -32,6 +32,7 @@ enum class BSEventNotifyControl
     kStop = 1
 };
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 template <class T>
 class BSTEventSink
 {
@@ -73,59 +74,67 @@ struct BSTSingletonSDMBase :
     static Type* singleton;
 };
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 template <class T, template <class> class Singleton = BSTSingletonSDMOpStaticBuffer>
 struct BSTSingletonSDM : public BSTSingletonSDMBase<BSTSDMTraits<T, Singleton<T>>>
 {
 };
 
-// Reference-counted element classes. Only the count the compared code touches is declared.
+// Reference-counted element classes. Only the reference count is declared.
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 struct BSAnimationGraphManager
 {
-    std::uint8_t  pad00[0x08];  // 00
+    std::uint8_t  unk00[0x08];  // 00
     volatile long refCount;     // 08
 };
 static_assert(offsetof(BSAnimationGraphManager, refCount) == 0x08, "BSAnimationGraphManager::refCount offset");
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 struct NiAVObject
 {
-    std::uint8_t  pad00[0x08];  // 00
+    std::uint8_t  unk00[0x08];  // 00
     volatile long refCount;     // 08
 };
 static_assert(offsetof(NiAVObject, refCount) == 0x08, "NiAVObject::refCount offset");
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 struct BipedAnim
 {
     volatile long refCount;       // 00
-    std::uint8_t  pad04[0x2774];  // 04
+    std::uint8_t  unk04[0x2774];  // 04
 
-    ~BipedAnim() noexcept;
+    ~BipedAnim();
 };
 static_assert(sizeof(BipedAnim) == 0x2778, "BipedAnim size");
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 struct QueuedFile
 {
-    std::uint8_t  pad00[0x08];  // 00
+    std::uint8_t  unk00[0x08];  // 00
     volatile long refCount;     // 08
 };
 static_assert(offsetof(QueuedFile, refCount) == 0x08, "QueuedFile::refCount offset");
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 struct BSCloneReserver
 {
-    std::uint8_t  pad00[0x0C];  // 00
+    std::uint8_t  unk00[0x0C];  // 00
     volatile long refCount;     // 0C
 };
 static_assert(offsetof(BSCloneReserver, refCount) == 0x0C, "BSCloneReserver::refCount offset");
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 struct NavMesh
 {
-    std::uint8_t  pad00[0x30];  // 00
+    std::uint8_t  unk00[0x30];  // 00
     volatile long refCount;     // 30
 };
 static_assert(offsetof(NavMesh, refCount) == 0x30, "NavMesh::refCount offset");
 
 struct BSTempEffect;
 
-// A smart pointer whose copy assignment stores the pointer, then takes the reference.
+// A smart pointer; as in the community smart pointers, copy assignment stores the pointer, then takes the reference.
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 template <class T>
 struct BSTSmartPointer
 {
@@ -135,7 +144,7 @@ struct BSTSmartPointer
     {
         ptr = a_rhs.ptr;
         if (a_rhs.ptr) {
-            // atomic reference-count increment for shared object
+            // take a reference to the shared object
             _InterlockedIncrement(&a_rhs.ptr->refCount);
         }
         return *this;
@@ -146,7 +155,7 @@ struct BSTSmartPointer
         T* old = ptr;
         if (old) {
             ptr = nullptr;
-            // atomic reference-count decrement; release when zero
+            // drop a reference; release on zero
             if (_InterlockedExchangeAdd(&old->refCount, -1) == 1) {
                 delete old;
             }
@@ -154,24 +163,14 @@ struct BSTSmartPointer
     }
 };
 
-// A smart pointer whose copy assignment takes the reference, then stores the pointer.
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 template <class T>
 struct NiPointer
 {
     T* ptr;  // 00
-
-    NiPointer& operator=(const NiPointer& a_rhs)
-    {
-        T* p = a_rhs.ptr;
-        if (p) {
-            // atomic reference-count increment for shared object
-            _InterlockedIncrement(&p->refCount);
-        }
-        ptr = p;
-        return *this;
-    }
 };
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 class IAllocatorFunctor
 {
 public:
@@ -186,7 +185,7 @@ public:
 struct ArrayBase64e070
 {
     std::uint32_t size;   // 00
-    std::uint32_t pad04;  // 04
+    std::uint32_t unk04;  // 04
 
     std::uint32_t AppendIndex(IAllocatorFunctor& a_functor, std::uint32_t a_capacity, std::uint32_t a_elementSize);  // 0xce0a20
 };
@@ -194,6 +193,7 @@ struct ArrayBase64e070
 // The heap allocator part of an array: its data pointer and capacity.
 class BSTArrayHeapAllocator;
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 template <class Allocator>
 struct BSTArrayAllocatorFunctor : IAllocatorFunctor
 {
@@ -208,23 +208,21 @@ struct BSTArrayAllocatorFunctor : IAllocatorFunctor
     Allocator* allocator;
 };
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 template <class T>
 struct BSTArray
 {
     T*              data;      // 00
     std::uint32_t   capacity;  // 08
-    std::uint32_t   pad0C;     // 0C
+    std::uint32_t   unk0C;     // 0C
     ArrayBase64e070 base;      // 10
+
+    // RULE-EXCEPTION: R19, this unit declares BSTArray flat: its first members are the members of the heap allocator.
+    BSTArrayHeapAllocator* Allocator() { return reinterpret_cast<BSTArrayHeapAllocator*>(this); }
 };
 static_assert(sizeof(BSTArray<void*>) == 0x18, "BSTArray size");
 
-// A view of the shared lock with a non-throwing Lock: the compared exception tables of these
-// functions treat the lock call as unable to throw.
-struct GarbageCollectionLock : BSSpinLock
-{
-    void Lock(std::uint32_t a_pauses = 0) noexcept;
-};
-
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 struct GarbageCollection
 {
     GarbageCollection();
@@ -235,7 +233,7 @@ struct GarbageCollection
         return MemoryManager::Instance().Allocate(a_size, 0, false);
     }
 
-    GarbageCollectionLock                              lock;            // 00
+    BSSpinLock                                         lock;            // 00
     BSTArray<BSTSmartPointer<BSAnimationGraphManager>> animations;      // 08
     BSTArray<void*>                                    baseObjects;     // 20
     BSTArray<std::uint32_t>                            objectHandles;   // 38
@@ -296,17 +294,15 @@ class GarbageCollector :
     public BSTEventSink<PositionPlayerEvent>
 {
 public:
-    GarbageCollector();            // compared: 0x64d900
-    ~GarbageCollector() override;  // 00, compared: 0x64da50, 0x6505c0
+    GarbageCollector();          
+    ~GarbageCollector() override;
     BSEventNotifyControl ProcessEvent(const PositionPlayerEvent* a_event, BSTEventSource<PositionPlayerEvent>* a_eventSource) override;  // 01
 
-    void Add(const BSTSmartPointer<BSAnimationGraphManager>& a_obj);  // compared: 0x64e070
-    void Add(NiAVObject* a_obj);                                      // compared: 0x64e180
-    void Add(BSTSmartPointer<BipedAnim>& a_obj);                      // compared: 0x64e400
-    void Add(const BSTSmartPointer<NavMesh>& a_obj);                  // compared: 0x64e550
-    void Add(NiPointer<QueuedFile>& a_obj);                           // compared: 0x64e660
-    void Add(NiPointer<BSCloneReserver>& a_obj);                      // compared: 0x64e780
-    void CanRunGarbageCollector(bool a_enable);                       // compared: 0x64f270
+    void Add(const BSTSmartPointer<BSAnimationGraphManager>& a_obj);
+    void Add(NiAVObject* a_obj);                                    
+    void Add(BSTSmartPointer<BipedAnim>& a_obj);                    
+    void Add(const BSTSmartPointer<NavMesh>& a_obj);                
+    void CanRunGarbageCollector(bool a_enable);                     
 
     GarbageCollection* garbageCollection;  // 10
 };

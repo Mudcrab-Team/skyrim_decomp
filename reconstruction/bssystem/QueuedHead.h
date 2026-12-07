@@ -18,7 +18,7 @@ void operator delete(void* a_ptr, std::size_t a_size) noexcept;
 
 struct HeadEntry19c060
 {
-    std::uint8_t  pad00[0x0C];  // 00
+    std::uint8_t  unk00[0x0C];  // 00
     volatile long refCount;     // 0C
 };
 
@@ -52,8 +52,7 @@ public:
     {
     }
 
-    // Forced inline: the pinned deleting destructor expands this release loop.
-    __forceinline ~ModelDBPtr19c060()
+    ~ModelDBPtr19c060()
     {
         HeadEntry19c060* entry = ptr;
         if (entry) {
@@ -63,14 +62,14 @@ public:
             do {
                 long expected = old;
                 if (old == 0x30000001) {
-                    // atomic claim of the last reference before the entry is removed
+                    // the last reference is claimed before the entry is removed
                     old = _InterlockedCompareExchange(&entry->refCount, 0x40000000, old);
                     if (old == 0x30000001) {
                         sys->table1F8.Remove(entry);
                         break;
                     }
                 } else {
-                    // atomic release of one reference
+                    // release one reference
                     old = _InterlockedCompareExchange(&entry->refCount, old - 1, old);
                     done = (old == expected);
                 }
@@ -89,7 +88,7 @@ public:
 
     void DecRefCount()
     {
-        // atomic release: destroy on zero
+        // release one reference; destroy on zero
         if (_InterlockedDecrement(&refCount) == 0) {
             DeleteThis();
         }

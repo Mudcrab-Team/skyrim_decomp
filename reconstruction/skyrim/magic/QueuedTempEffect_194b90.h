@@ -20,6 +20,7 @@ void operator delete(void* a_ptr, std::size_t a_size) noexcept;
 
 extern volatile long g_ioTaskCount;
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 class BSTask
 {
 public:
@@ -28,7 +29,7 @@ public:
         field0C(0),
         field10(0)
     {
-        _InterlockedIncrement(&g_ioTaskCount);  // bumped atomically across loader threads
+        _InterlockedIncrement(&g_ioTaskCount);  // count of queued tasks
         field10 = (field10 & ~0xFF0000ULL) + (static_cast<std::uint64_t>(a_priority) << 16);
     }
 
@@ -40,6 +41,7 @@ public:
 };
 static_assert(sizeof(BSTask) == 0x18, "BSTask size");
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 class IOTask : public BSTask
 {
 public:
@@ -50,6 +52,7 @@ public:
     ~IOTask() override;
 };
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 class BSTempEffect
 {
 public:
@@ -58,12 +61,12 @@ public:
 
     void IncRefCount()
     {
-        _InterlockedIncrement(reinterpret_cast<volatile long*>(&refCount));  // thread-safe intrusive refcount
+        _InterlockedIncrement(reinterpret_cast<volatile long*>(&refCount));  // take a reference
     }
 
     void DecRefCount()
     {
-        // atomic release: decrement intrusive refcount and destroy on zero
+        // release one reference; destroy on zero
         if (_InterlockedExchangeAdd(reinterpret_cast<volatile long*>(&refCount), -1) == 1) {
             DeleteThis();
         }

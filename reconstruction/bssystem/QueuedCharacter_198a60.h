@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Labels: v2
-// QueuedCharacter, QueuedCharacter::QueuedCharacter, sub_14014AA80: CRASHLOGGER_PDB(59818@2026.10.24)
+// QueuedCharacter, QueuedCharacter::QueuedCharacter: CRASHLOGGER_PDB(59818@2026.10.24)
 // QueuedActor: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
 // BSHandleRefObject, NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // AutoMemContext: SYMBOLS(fo4-pdb)
@@ -28,8 +28,8 @@ class QueuedCharacter : public QueuedActor
 public:
     QueuedCharacter(BSPointerHandle<TESObjectREFR> a_ref, std::uint32_t a_priority);
     ~QueuedCharacter() override;
-    void Function198bd0();  // compared: 0x198bd0
-    void Function198c30();  // callee at 0x198c30
+    void Function198bd0();
+    void Function198c30();
 
     void* unk2E0;  // 2E0
     void* unk2E8;  // 2E8

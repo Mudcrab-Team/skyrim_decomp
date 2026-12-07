@@ -68,12 +68,7 @@ NiSourceTexture* NiSourceTexture::Functionef3980(BSResourceEntry** a_stream, con
         tex->flags = (tex->flags & 0xDF) | (static_cast<std::uint8_t>(a_arg5) << 5);
     }
 
-    struct VTableObj
-    {
-        void (*slots[27])(void*, NiSourceTexture*);
-    };
-    VTableObj** mgr = reinterpret_cast<VTableObj**>(g_rendererMgr);
-    (*mgr)->slots[26](g_rendererMgr, tex);
+    g_rendererMgr->RegisterTexture(tex);
 
     return tex;
 }

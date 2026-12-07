@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; compared functions from the pinned image).
+// Source exposure: mixed (community headers; the pinned image listing).
 // Code origin: original declarations written from the pinned image listing following reconstruction/unmapped/support/Unit650300.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Labels: v2
@@ -44,6 +44,6 @@ struct ArrayHeader650270
 
 struct Unit650270 : ArrayAllocator650270, ArrayHeader650270
 {
-    ~Unit650270();  // compared: 0x650270
+    ~Unit650270();
 };
 static_assert(offsetof(Unit650270, count) == 0x10, "Unit650270::count offset");

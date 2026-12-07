@@ -18,6 +18,7 @@ QueuedCharacter::QueuedCharacter(BSPointerHandle<TESObjectREFR> a_ref, std::uint
 void QueuedCharacter::Function198bd0()
 {
     AutoMemContext memContext(static_cast<std::uint32_t>(unk08[2]));
+    // RULE-EXCEPTION: R4, the base class declares this storage as a byte array; the member at offset 0x2C8 of the full class is read as a pointer.
     if (*reinterpret_cast<void* const*>(&unk40[0x288]) == nullptr) {
         Function198c30();
     }

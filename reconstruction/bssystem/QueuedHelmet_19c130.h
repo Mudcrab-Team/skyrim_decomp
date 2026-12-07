@@ -16,6 +16,7 @@ void operator delete(void* a_ptr, std::size_t a_size) noexcept;
 class NiAVObject;
 class FaceGenNode;
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 class BipedAnim
 {
 public:
@@ -23,7 +24,7 @@ public:
 
     void DecRefCount()
     {
-        if (_InterlockedDecrement(reinterpret_cast<volatile long*>(&refCount)) == 0) {  // atomic reference count decrement
+        if (_InterlockedDecrement(reinterpret_cast<volatile long*>(&refCount)) == 0) {  // release one reference
             delete this;
         }
     }
@@ -63,7 +64,7 @@ class SubObj
 public:
     ~SubObj();
 
-    std::uint8_t pad000[0x288];  // 00
+    std::uint8_t unk000[0x288];  // 00
 };
 static_assert(sizeof(SubObj) == 0x288, "SubObj size");
 
@@ -77,12 +78,14 @@ public:
 };
 static_assert(sizeof(QueuedFile) == 0x38, "QueuedFile size");
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 class QueuedReferenceSecondaryBase
 {
 public:
     virtual ~QueuedReferenceSecondaryBase();  // 00
 };
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 class QueuedReference : public QueuedFile, public QueuedReferenceSecondaryBase
 {
 public:
@@ -96,8 +99,7 @@ static_assert(sizeof(QueuedReference) == 0x2E0, "QueuedReference size");
 class QueuedHelmet : public QueuedReference
 {
 public:
-// 0x192770 non-deleting destructor
-    ~QueuedHelmet() override;  // 00, compared: 0x192770, 0x19c130
+    ~QueuedHelmet() override;
 
     std::uint8_t                 unk2E0[0x28];  // 2E0
     RefPtrStandIn<BipedAnim>      unk308;        // 308

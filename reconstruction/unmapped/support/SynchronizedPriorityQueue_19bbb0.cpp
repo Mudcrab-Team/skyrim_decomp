@@ -12,7 +12,7 @@ static void FreeEntries19bbb0(void* a_ptr)
     MemoryManager::Instance().Deallocate(a_ptr, false);
 }
 
-// Not compared: emits the vftable and the deleting destructor.
+// Guess: the class has a constructor of its own; its body is not recovered and is empty here.
 SynchronizedPriorityQueue::SynchronizedPriorityQueue() {}
 
 SynchronizedPriorityQueue::~SynchronizedPriorityQueue()

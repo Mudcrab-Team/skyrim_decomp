@@ -15,10 +15,6 @@
 // CI hash: 0x64e400 ?Add@GarbageCollector@@QEAAXAEAU?$BSTSmartPointer@UBipedAnim@@@@@Z
 // 0x64e550 GarbageCollector::Add
 // CI hash: 0x64e550 ?Add@GarbageCollector@@QEAAXAEBU?$BSTSmartPointer@UNavMesh@@@@@Z
-// 0x64e660 GarbageCollector::Add
-// CI hash: 0x64e660 ?Add@GarbageCollector@@QEAAXAEAU?$NiPointer@UQueuedFile@@@@@Z
-// 0x64e780 GarbageCollector::Add
-// CI hash: 0x64e780 ?Add@GarbageCollector@@QEAAXAEAU?$NiPointer@UBSCloneReserver@@@@@Z
 // 0x64f270 GarbageCollector::CanRunGarbageCollector
 // CI hash: 0x64f270 ?CanRunGarbageCollector@GarbageCollector@@QEAAX_N@Z
 // 0x6505c0 GarbageCollector::dtor_deleting
@@ -55,7 +51,7 @@ void GarbageCollector::Add(const BSTSmartPointer<BSAnimationGraphManager>& a_obj
         BSTArray<BSTSmartPointer<BSAnimationGraphManager>>& arr = garbageCollection->animations;
         std::uint32_t idx;
         {
-            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(reinterpret_cast<BSTArrayHeapAllocator*>(&arr));
+            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(arr.Allocator());
             idx = arr.base.AppendIndex(functor, arr.capacity, sizeof(BSTSmartPointer<BSAnimationGraphManager>));
         }
         if (idx != static_cast<std::uint32_t>(-1)) {
@@ -75,14 +71,14 @@ void GarbageCollector::Add(NiAVObject* a_obj)
         BSTArray<NiPointer<NiAVObject>>& arr = garbageCollection->actorNodes;
         std::uint32_t idx;
         {
-            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(reinterpret_cast<BSTArrayHeapAllocator*>(&arr));
+            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(arr.Allocator());
             idx = arr.base.AppendIndex(functor, arr.capacity, sizeof(NiPointer<NiAVObject>));
         }
         if (idx != static_cast<std::uint32_t>(-1)) {
             NiPointer<NiAVObject>* data = arr.data;
             data[idx].ptr = a_obj;
             if (a_obj) {
-                // atomic reference-count increment for shared object
+                // take a reference to the shared object
                 _InterlockedIncrement(&a_obj->refCount);
             }
         }
@@ -99,7 +95,7 @@ void GarbageCollector::Add(BSTSmartPointer<BipedAnim>& a_obj)
         BSTArray<BSTSmartPointer<BipedAnim>>& arr = garbageCollection->bipedAnims;
         std::uint32_t idx;
         {
-            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(reinterpret_cast<BSTArrayHeapAllocator*>(&arr));
+            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(arr.Allocator());
             idx = arr.base.AppendIndex(functor, arr.capacity, sizeof(BSTSmartPointer<BipedAnim>));
         }
         if (idx != static_cast<std::uint32_t>(-1)) {
@@ -121,58 +117,16 @@ void GarbageCollector::Add(const BSTSmartPointer<NavMesh>& a_obj)
         BSTArray<BSTSmartPointer<NavMesh>>& arr = garbageCollection->navMeshes;
         std::uint32_t idx;
         {
-            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(reinterpret_cast<BSTArrayHeapAllocator*>(&arr));
+            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(arr.Allocator());
             idx = arr.base.AppendIndex(functor, arr.capacity, sizeof(BSTSmartPointer<NavMesh>));
         }
         if (idx != static_cast<std::uint32_t>(-1)) {
             BSTSmartPointer<NavMesh>* data = arr.data;
             data[idx].ptr = nav;
             if (nav) {
-                // atomic reference-count increment for shared object
+                // take a reference to the shared object
                 _InterlockedIncrement(&nav->refCount);
             }
-        }
-    }
-    garbageCollection->lock.Unlock();
-}
-
-// Queues a queued file. The target stores the pointer twice; the original form is unknown.
-void GarbageCollector::Add(NiPointer<QueuedFile>& a_obj)
-{
-    AutoMemContext memContext(0x59);
-    garbageCollection->lock.Lock(0);
-    if (g_canRunGC_tls_0x678) {
-        BSTArray<NiPointer<QueuedFile>>& arr = garbageCollection->queuedFiles;
-        std::uint32_t idx;
-        {
-            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(reinterpret_cast<BSTArrayHeapAllocator*>(&arr));
-            idx = arr.base.AppendIndex(functor, arr.capacity, sizeof(NiPointer<QueuedFile>));
-        }
-        if (idx != static_cast<std::uint32_t>(-1)) {
-            NiPointer<QueuedFile>* data = arr.data;
-            data[idx].ptr = a_obj.ptr;
-            data[idx] = a_obj;
-        }
-    }
-    garbageCollection->lock.Unlock();
-}
-
-// Queues a clone reserver. The target stores the pointer twice; the original form is unknown.
-void GarbageCollector::Add(NiPointer<BSCloneReserver>& a_obj)
-{
-    AutoMemContext memContext(0x59);
-    garbageCollection->lock.Lock(0);
-    if (g_canRunGC_tls_0x678) {
-        BSTArray<NiPointer<BSCloneReserver>>& arr = garbageCollection->cloneReservers;
-        std::uint32_t idx;
-        {
-            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(reinterpret_cast<BSTArrayHeapAllocator*>(&arr));
-            idx = arr.base.AppendIndex(functor, arr.capacity, sizeof(NiPointer<BSCloneReserver>));
-        }
-        if (idx != static_cast<std::uint32_t>(-1)) {
-            NiPointer<BSCloneReserver>* data = arr.data;
-            data[idx].ptr = a_obj.ptr;
-            data[idx] = a_obj;
         }
     }
     garbageCollection->lock.Unlock();

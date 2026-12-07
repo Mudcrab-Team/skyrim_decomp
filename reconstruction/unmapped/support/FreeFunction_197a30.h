@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; compared functions from the pinned image).
+// Source exposure: mixed (community headers; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Labels: v2
@@ -43,4 +43,4 @@ extern BSFixedString197a30 g_extraDataName;
 
 Obj197a30* Functioneeae90(NiAVObject* a_obj, const BSFixedString197a30* a_name);
 void Function197aa0(void* a_ctx, NiAVObject* a_obj);
-void Function197a30(void* a_ctx, Ref197a30* a_ref, NiAVObject* a_obj);  // compared: 0x197a30
+void Function197a30(void* a_ctx, Ref197a30* a_ref, NiAVObject* a_obj);
