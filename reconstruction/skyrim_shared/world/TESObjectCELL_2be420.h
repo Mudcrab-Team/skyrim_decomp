@@ -1,16 +1,17 @@
 // Source exposure: mixed (binary-analysis of the pinned image, community-headers, sibling-fnv).
 // Code origin: original reconstruction from binary analysis, a second partial view of the class (see TESObjectCELL.h); the SetDetachTime body is adapted from the sibling cited below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Sibling pin: momusdigital/fnv_decomp@2b07cb3e is allowed by AGENTS.md ("Keep private inputs private") and PROVENANCE.md.
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesobjectcell.cpp:6609
 // SetDetachTime: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // TESObjectCELL, TESForm, BaseFormComponent, ExtraDataList, EXTERIOR_DATA, LOADED_CELL_DATA, BSTArray, BGSWaterUpdateI, TESDataHandler, AddChange, RemoveChange, cellFlags, extraList, cellX, cellY, loadedData, waterObjects: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ExitReferenceListLock: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); docs/authorizations.md line 76 grants this use ("meh321's Address Library database and its name lists may be used", with the author's permission as reported by the maintainer)
+// ExitReferenceListLock: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // Unload, UnloadCellMopp: CRASHLOGGER_PDB(59818@2026.10.24)
 // SetDisabled: CRASHLOGGER_PDB(59818@2026.10.24)
-// Function2c09a0, Function2c1330, Function2cc340, Function16f140, Function16f000, Function3fccc0, Function7dc990, Function5266e0, Function1c2280, Function77a9e0, Unk16f140, Unk31DEF30, Unk219E570, Unk21A05D8, UnkD8Elem, WaterObjElem, SaveLoadView, unk340, unk44, unk46, unkD8, unk108, unk16C, unk170, unk174, IsFlagBitSet, gBGSSaveLoadGame, g_unk31DEF30, g_unk21A05D8, g_unk219E570, g_dataHandler: GUESS(low) STANDIN
+// Function2c09a0, Function2c1330, Function2cc340, Function16f140, Function16f000, Function3fccc0, Function7dc990, Function5266e0, Function1c2280, Function77a9e0, Unk16f140, Unk31DEF30, Unk219E570, Unk21A05D8, UnkD8Elem, WaterObjElem, SaveLoadView, unk340, unk44, unk46, unkD8, unk108, unk16C, unk170, unk174, g_unk31DEF30, g_unk21A05D8, g_unk219E570, g_dataHandler: GUESS(low) STANDIN
+// gBGSSaveLoadGame, unk340: GUESS(low); not taken from the sibling, whose names for the save-load object and its flag word differ.
 #pragma once
 
+#include "FlagWord.h"
 #include "bscore/BSSpinLock.h"
 #include <cstddef>
 #include <cstdint>
@@ -45,6 +46,7 @@ public:
     void Function7dc990();
 };
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
 class TESDataHandler {
 public:
     bool Function1c2280();
@@ -60,12 +62,7 @@ extern Unk21A05D8* g_unk21A05D8;
 extern TESDataHandler* g_dataHandler;
 extern Unk219E570* g_unk219E570;
 
-// Tests one bit in a flag word by shift index.
-inline bool IsFlagBitSet(std::uint32_t a_word, std::uint32_t a_bitIndex)
-{
-    return ((a_word >> a_bitIndex) & 1) != 0;
-}
-
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
 class BaseFormComponent {
 public:
     virtual ~BaseFormComponent();
@@ -92,6 +89,7 @@ struct EXTERIOR_DATA {
     std::int32_t cellY;  // 04
 };
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
 class ExtraDataList {
 public:
     void SetDetachTime(std::uint32_t a_time);

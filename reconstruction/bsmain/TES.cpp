@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction and the sibling adaptations cited below.
 // Adapted bodies: GetLandMaterialType, ResumeMasterFileLoads and CancelMasterFileLoads (author-permission).
-// Sibling pin: momusdigital/fnv_decomp@2b07cb3e is allowed by AGENTS.md ("Keep private inputs private") and PROVENANCE.md.
 // Sibling source: fo4-private@1b765c70 src/Shared/FileIO/TES.cpp:158 (TES::GetLandMaterialType)
 // Sibling source: fo4-private@1b765c70 src/Shared/FileIO/TES.cpp:702 (TES::ResumeMasterFileLoads)
 // Sibling source: fo4-private@1b765c70 src/Shared/FileIO/TES.cpp:695 (TES::CancelMasterFileLoads)
@@ -83,6 +82,7 @@ public:
     class BGSTerrainManager* GetWorldTerrainManager();
 };
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
 class TESDataHandler
 {
 public:
@@ -90,6 +90,7 @@ public:
     TESObjectCELL* CreateCellAt(std::int32_t a_x, std::int32_t a_y, TESWorldSpace* a_worldSpace, bool a_create);
 };
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
 class BSShaderProperty
 {
 public:
@@ -100,6 +101,7 @@ public:
     void SetFlags(EShaderPropertyFlag8 a_flag, bool a_set);
 };
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
 class BSGeometry
 {
 public:
@@ -107,6 +109,7 @@ public:
     BSShaderProperty* shaderProperty;  // 128
 };
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
 class TESObjectLAND
 {
 public:
@@ -119,6 +122,7 @@ public:
     void*        loadedData;  // 40
 };
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
 class BGSTerrainManager
 {
 public:
@@ -128,12 +132,14 @@ public:
     bool         hasLOD;  // 36
 };
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
 class GrassManager
 {
 public:
     void RemoveCellGrass(TESObjectCELL* a_cell);
 };
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
 class ShadowSceneNode
 {
 public:
@@ -142,6 +148,7 @@ public:
 
 class NiNode;
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
 class NiAVObject
 {
 public:
@@ -150,6 +157,7 @@ public:
     NiNode*      parent;  // 30
 };
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
 class NiNode : public NiAVObject
 {
 public:
@@ -163,6 +171,7 @@ public:
     virtual void DetachChild2(NiAVObject* a_child);  // 38
 };
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
 class TESObjectREFR
 {
 public:
@@ -339,7 +348,7 @@ void TES::UpdateFadeNodesForAttachedCells()
 }
 
 // Unloads the buffered interior cells that nothing holds and returns how many went.
-// noinline: the CrashLogger symbol list has TES::PurgeInteriorBuffer as a function of its own, as labelled in TES.h.
+// noinline: the CrashLogger symbol list has TES::PurgeInteriorBuffer as a function of its own, as labelled in TES.h; name list from another build, identity at this address is inferred.
 __declspec(noinline) std::uint32_t TES::PurgeInteriorBuffer(bool a_checkAttached)
 {
     std::uint32_t purged = 0;

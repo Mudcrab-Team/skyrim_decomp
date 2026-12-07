@@ -6,10 +6,11 @@
 // ExteriorCellLoader: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
 // TESDataHandler::NewCell, ExteriorCellLoader::Release, ExteriorCellLoader::ClearData, ExteriorCellLoader::QueuedCellCount, ExteriorCellLoader::LoadCellData, ExteriorCellLoader::AttachLoadedCell, EXTERIOR_CELL_DATA: SYMBOLS(tesv-2013-map); identification at these addresses is inferred
 // ExteriorCellLoader::FinishLoadingAllQueuedCells: CRASHLOGGER_PDB(59818@2026.10.24)
-// ExteriorCellScatterTable, ExteriorCellQueuedMap, queuedCells, Remove, Flush, table, uiSize, uiFree, uiLastFree, pSentinel, pTable, unk00, unk18, unk12C, unknown00, unknown10, unknown42, rawFlags, BGSAutoWater, IsFlagBitSet, SetHasWater, g_tes, g_ioManager, g_dataHandler, g_exteriorCellLoader, g_autoWaterEnabled, g_autoWaterManager, g_cancellingCellLoads_tls_0x5e8: GUESS(low) STANDIN
+// ExteriorCellScatterTable, ExteriorCellQueuedMap, queuedCells, Remove, Flush, table, uiSize, uiFree, uiLastFree, pSentinel, pTable, unk00, unk18, unk12C, unknown00, unknown10, unknown42, rawFlags, BGSAutoWater, SetHasWater, g_tes, g_ioManager, g_dataHandler, g_exteriorCellLoader, g_autoWaterEnabled, g_autoWaterManager, g_cancellingCellLoads_tls_0x5e8: GUESS(low) STANDIN
 // Function2a25e0, Function2a2680, Function1ab460, Function30d0e0, Function2c52d0, Function2bd4b0, Function2bcbf0, Function2bee00, Function2ad4b0, Function2ac260, Function2b0850, Function5210d0: GUESS(low)
 #pragma once
 
+#include "FlagWord.h"
 #include "bscore/BSReadWriteLock.h"
 #include <cstddef>
 #include <cstdint>
@@ -19,12 +20,7 @@ class TESObjectCELL;
 
 extern __declspec(thread) bool g_cancellingCellLoads_tls_0x5e8;
 
-// IsFlagBitSet: tests one bit in a flag word by shift index.
-inline bool IsFlagBitSet(std::uint32_t a_word, std::uint32_t a_bitIndex)
-{
-    return ((a_word >> a_bitIndex) & 1) != 0;
-}
-
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
 class TESObjectLAND
 {
 public:
@@ -67,18 +63,21 @@ public:
 static_assert(offsetof(TESObjectCELL, cellFlags) == 0x40, "TESObjectCELL::cellFlags offset");
 static_assert(offsetof(TESObjectCELL, autoWaterLoaded) == 0x45, "TESObjectCELL::autoWaterLoaded offset");
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
 class TESWorldSpace
 {
 public:
     TESObjectCELL* Function30d0e0(std::int32_t a_x, std::int32_t a_y);
 };
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
 class TESDataHandler
 {
 public:
     TESObjectCELL* NewCell(const char* a_editorID, std::int32_t a_x, std::int32_t a_y, TESWorldSpace* a_world);
 };
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
 class TES
 {
 public:
@@ -89,12 +88,14 @@ public:
 };
 static_assert(offsetof(TES, unk12C) == 0x12C, "TES::unk12C offset");
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
 class BGSAutoWater
 {
 public:
     void Function5210d0(TESObjectCELL* a_cell, bool a_flag);
 };
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
 class IOManager
 {
 public:

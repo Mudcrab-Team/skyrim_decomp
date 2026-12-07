@@ -5,9 +5,10 @@
 // AddCompileIndex, GetFile, LookupByID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // IsFormIDCreated: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESWorldSpace::GetLocation: SYMBOLS(tesv-2013-map); identification at this address is inferred
-// Function30d360, Function291880, Function616430, Function30ebe0, IsRecordFileLoaded, Unk3223E18, IsFlagBitSet, g_dataHandler, g_unk3223E18, gDefaultEncounterZone: GUESS(low) STANDIN
+// Function30d360, Function291880, Function616430, Function30ebe0, IsRecordFileLoaded, Unk3223E18, g_dataHandler, g_unk3223E18, gDefaultEncounterZone, encounterZoneID: GUESS(low) STANDIN
 #pragma once
 
+#include "FlagWord.h"
 #include <cstddef>
 #include <cstdint>
 
@@ -15,11 +16,13 @@ class BGSLocation;
 class TESWorldSpace;
 class TESObjectCELL;
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
 class TESFile {
 public:
     bool IsRecordFileLoaded();
 };
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
 class BaseFormComponent {
 public:
     virtual ~BaseFormComponent();
@@ -55,6 +58,7 @@ public:
 static_assert(offsetof(TESObjectCELL, cellFlags) == 0x40, "cell flags offset");
 static_assert(offsetof(TESObjectCELL, worldSpace) == 0x128, "cell world offset");
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
 class TESDataHandler {
 public:
     bool IsFormIDCreated(std::uint32_t a_formID);
@@ -65,11 +69,13 @@ public:
     void Function616430(TESObjectCELL* a_cell, std::uint32_t a_arg);
 };
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
 struct BGSLargeRefData {
     void Function291880();
 };
 
 // The location sits at 0x28.
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
 class BGSEncounterZone : public TESForm {
 public:
     std::uint8_t unk20[0x8];  // 20
@@ -80,12 +86,6 @@ extern TESDataHandler* g_dataHandler;
 extern Unk3223E18* g_unk3223E18;
 extern BGSEncounterZone* gDefaultEncounterZone;
 
-// Tests one bit in a flag word by shift index.
-inline bool IsFlagBitSet(std::uint32_t a_word, std::uint32_t a_bitIndex)
-{
-    return ((a_word >> a_bitIndex) & 1) != 0;
-}
-
 // RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
 class TESWorldSpace : public TESForm {
 public:
@@ -94,7 +94,10 @@ public:
     BGSLocation* GetLocation();
 
     std::uint8_t      unk20[0x200];  // 020
-    BGSEncounterZone* encounterZone;  // 220
+    union {
+        BGSEncounterZone* encounterZone;    // 220
+        std::uint32_t     encounterZoneID;  // 220
+    };
     BGSLocation*      location;       // 228
     std::uint8_t      unk230[0x20];   // 230
     BGSLargeRefData   largeRefData;   // 250
