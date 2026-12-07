@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image listing).
+// Source exposure: mixed (pinned image listing; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing.
 // 0x9e83b0 SkyrimVM::InventoryEventFilter::Load
 // Adapted bodies: none

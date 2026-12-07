@@ -2,6 +2,8 @@
 // Code origin: original reconstruction using the pinned image and labelled names.
 // 0x9e5840 SkyrimVM::LoadSavedState
 // Adapted bodies: none known. The origin check reports AllocationContext::~AllocationContext as similar to the sibling body cited below (CC0-1.0); the unit was drafted from the pinned image listing, and no reuse of that body is known.
+//   The ScopedSpinLock destructor's release is similar to BSSpinLock::Unlock in CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp (MIT).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00cc0000_o2.cpp:5936
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/staging/blk_00cc0000_o2.cpp:5821
 #include "SkyrimVM_9e5840.h"

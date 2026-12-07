@@ -1,6 +1,6 @@
 // Source exposure: mixed (pinned image listing and labelled declarations; 2013 map names).
 // Code origin: original reconstruction from the pinned image listing.
-// Adapted bodies: BSTSmartPointerIntrusiveRefCount::Release is similar to CommonLibSSE-NG@b93280e include/RE/B/BSTSmartPointer.h (MIT).
+// Adapted bodies: BSTSmartPointerIntrusiveRefCount::Release is similar to CommonLibSSE-NG@b93280e include/RE/B/BSTSmartPointer.h (MIT); BSSpinLock::Unlock is similar to CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp (MIT).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SkyrimVM: EXE_RTTI
 // SkyrimVM::impl: CRASHLOGGER_PDB(59818@2026.10.24)

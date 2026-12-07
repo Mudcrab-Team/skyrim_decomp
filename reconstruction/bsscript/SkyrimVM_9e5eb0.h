@@ -1,6 +1,7 @@
 // Source exposure: mixed (pinned image listing and CrashLogger PDB names/layout).
 // Code origin: original reconstruction from the pinned image listing.
-// Adapted bodies: none
+// Adapted bodies: BSSpinLock::Unlock is similar to CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp (MIT).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SkyrimVM and labelled members: CRASHLOGGER_PDB(59818@2026.10.24)
 // queuedWaitEventLock, queuedWaitCalls, queuedWaitMenuModeCalls, queuedWaitGameCalls, queuedOnUpdateEventLock, queuedOnUpdateEvents, queuedOnUpdateGameEvents: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSSpinLock, Lock and Unlock: CRASHLOGGER_PDB(59818@2026.10.24)
