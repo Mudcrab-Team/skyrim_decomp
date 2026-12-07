@@ -1,6 +1,7 @@
 // Source exposure: mixed (community headers, symbol tables, sibling source, and the pinned image listing).
 // Code origin: adapted; the family declarations and layouts follow the community headers, and the bodies in the Adapted bodies line follow the cited sibling lines.
 // Adapted bodies: NiTPointerList::GetNext, NiPlane::Distance (sibling lines below; pins permitted in AGENTS.md, "Keep private inputs private")
+// Sibling pins: permitted by AGENTS.md ('Keep private inputs private'): momusdigital/fnv_decomp@2b07cb3e and momusdigital/f3_decomp@f5bac1b5, both CC0-1.0.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00420000_o2.cpp:46326 (similar body: NiTPointerList::GetNext)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00b80000_od_o2_nood_variant.cpp:49 (similar body: NiPlane::Distance)
@@ -17,6 +18,12 @@
 // NiTPointerList, radiusBits: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // BSCullingProcess, BSCPCullingType, BSPortal, BSOcclusionShape, BSLight, NiStream, NiCloningProcess, NiUpdateData, NiCullingProcess, NiTimeController, NiExtraData, NiCollisionObject, NiRTTI, NiObjectGroup, TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // unknown10, BSCullingFrameCounter, g_cullingFrameCounter: GUESS(low)
+// NiPlane::Distance: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// NiTPointerList::GetNext, NiPlane::Distance: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
+// NiPlane::WhichSide, NiFrustumPlanes::IsPlaneActivePreShifted: SYMBOLS(fo4-pdb); names permitted by the 2026-11-22 decision in docs/authorizations.md
+// BSCompoundFrustum, BSTArrayBase, BSTArrayHeapAllocator, QWithinPoint, Unk_26, Deallocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiTPointerList::AddTail, NiTPointerList::FindPos, NiTPointerList::GetHeadPos, NiTPointerList::IsEmpty, NiTPointerList::RemoveAll, NiTPointerList::RemoveHead, NiTPointerList::RemovePos, NiTPointerList::RemoveTail, NiTPointerList::Remove, NiStream::ReadLinkID, NiBinaryStream::Read: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// BSPortalGraphEntry, Clear, FindVisibility, GetFrameCount, GetObjectFromLinkID, Prethread, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot0A, Slot0B, Slot0C, Slot0D, Slot0E, Slot0F, Slot10, Slot11, Slot12, Slot13, Slot14, Slot15, Slot16, Slot17, Slot18, Slot19, Slot1A, Slot1B, Slot1C, Slot1D, Slot1E, Slot1F, Slot20, Slot21, Slot22: GUESS(low)
 #pragma once
 
 #include <cmath>

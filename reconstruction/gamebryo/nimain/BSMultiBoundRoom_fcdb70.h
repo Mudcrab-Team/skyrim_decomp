@@ -1,9 +1,13 @@
 // Source exposure: mixed (community headers, symbol tables, and the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; the declarations follow the community headers named in the label lines.
+// Declarations derived from powerof3/CommonLibSSE are GPL-3.0 (its licence).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSMultiBoundRoom: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // BSMultiBoundRoom::ctor: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSMultiBoundRoom::portalList, BSMultiBoundRoom::occluderList, BSMultiBoundRoom::joinedMultiBoundList, BSMultiBoundRoom::lights: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSMultiBoundRoom::QPointWithin: SYMBOLS(fo4-pdb); names permitted by the 2026-11-22 decision in docs/authorizations.md
+// BSMultiBoundRoom::UpdateWorldBound: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
+// BSMultiBoundRoom::Functionfcdf10, BSMultiBoundRoom::Functionfcdfc0: GUESS(low)
 #pragma once
 
 #include "BSMultiBoundNode_ff2880.h"
