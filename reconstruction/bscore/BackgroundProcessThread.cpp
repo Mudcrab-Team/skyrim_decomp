@@ -9,10 +9,6 @@
 #include "BackgroundProcessThread.h"
 #include "bscore/AutoMemContext.h"
 
-// BackgroundProcessThread::BackgroundProcessThread: GUESS(low)
-// body not recovered
-BackgroundProcessThread::BackgroundProcessThread() {}
-
 BackgroundProcessThread::~BackgroundProcessThread()
 {
     AutoMemContext memContext(0x59);

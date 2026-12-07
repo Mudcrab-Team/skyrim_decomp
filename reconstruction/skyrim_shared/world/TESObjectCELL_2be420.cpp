@@ -1,6 +1,6 @@
 // Source exposure: mixed (sibling source; the pinned image listing).
-// Code origin: SetDetachTime adapted from momusdigital/fnv_decomp@2b07cb3e (cited below); the other functions are an original reconstruction from binary analysis.
-// Sibling pins: permitted by AGENTS.md, 'Keep private inputs private'.
+// Code origin: adapted in part; TESObjectCELL::SetDetachTime is adapted from momusdigital/fnv_decomp@2b07cb3e (cited below), the other functions are an original reconstruction from binary analysis.
+// Sibling pins: AGENTS.md ('Keep private inputs private') lists momusdigital/fnv_decomp@2b07cb3e (CC0-1.0) and momusdigital/f3_decomp@f5bac1b5 (CC0-1.0) as permitted sibling pins.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // Adapted bodies: TESObjectCELL::SetDetachTime (momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesobjectcell.cpp:6609

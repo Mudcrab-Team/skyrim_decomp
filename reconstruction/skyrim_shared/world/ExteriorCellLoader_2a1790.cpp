@@ -33,7 +33,7 @@ void ExteriorCellLoader::Release()
     }
 }
 
-// Drops a queued exterior cell by grid coordinates, unless this thread is cancelling loads.
+// guess: drops a queued exterior cell by grid coordinates while a thread-local flag is clear.
 void ExteriorCellLoader::Function2a25e0(std::int16_t a_x, std::int16_t a_y)
 {
     if (!g_cancellingCellLoads_tls_0x5e8) {
