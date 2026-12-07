@@ -37,8 +37,7 @@ public:
     virtual void Requeue(std::uint32_t a_newPriority);
 };
 
-// volatile: shared sequence counter, advanced with _InterlockedIncrement
-extern volatile long g_taskSubSeq;
+extern long g_taskSubSeq;
 
 inline std::uint16_t NextSubSequence()
 {

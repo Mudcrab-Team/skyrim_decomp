@@ -15,13 +15,11 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nimain/nitmapbase.inl:46
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00500000_o2.cpp:37295
 // TESWorldSpace, TESForm, BaseFormComponent, TESFullName, TESModel, TESTexture, TESObjectCELL, TESObjectREFR, TESFile, TESClimate, TESWaterForm, BGSTerrainManager, BSPortalGraph, BGSLightingTemplate, BGSMusicType, BGSEncounterZone, BGSLocation, BGSLargeRefData, NiNode, NiAVObject, ShadowSceneNode, NiPoint2, BSString, BSFixedString, NiTPointerMap, NiTMapBase, BSTHashMap, BSTScatterTable, BSTArray, BSSimpleList, WORLD_MAP_DATA, WORLD_MAP_OFFSET_DATA, ShortPoint, CellID, FormType, FormID, TESDataHandler, TESRegionList, TESRegion, TESRegionDataList, TESRegionDataManager, TESRegionDataMap, TESRegionPointList, BSReadWriteLock, BSWriteLockGuard: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSAutoLock: GUESS(low) STANDIN
 // sourceFiles, formFlags, formID, inGameFormFlags, formType, fullName, model, textures, addons, numTextures, numAddons, cellMap, persistentCell, terrainManager, climate, flags, unk0A1, parentUseFlags, fixedCenter, fixedPersistentRefMap, mobilePersistentRefs, overlappedMultiboundMap, skyCell, locationMap, portalGraph, unk138, unk140, multiBoundNode, portalSharedNode, parentWorld, lightingTemplate, worldWater, lodWater, lodWaterHeight, unk180, worldMapData, worldMapOffsetData, musicType, minimumCoords, maximumCoords, editorID, defaultLandHeight, defaultWaterHeight, distantLODMult, encounterZone, location, canopyShadowTexture, waterEnvMap, largeRefData, unk2E0, unk2E8, unk318, northRotation, maxHeightData, cellFlags, GetCoordinates, IsInteriorCell, value, DecRefCount, GetFormID, unk10, unk78, get: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // OFFSET_DATA, offsetDataMap: SYMBOLS(fo4-pdb) CRASHLOGGER_PDB(59818@2026.10.24)
-// GetOffsetData, GetMapNameForLocation, AddCell, ReleaseCell, ClearMultiBoundRefs, ClearPersistentRefData, GetKeyForWorldCoord: SYMBOLS(tesv-2013-map) SYMBOLS(fo4-pdb)
+// GetOffsetData, GetMapNameForLocation, AddCell, ReleaseCell, ClearMultiBoundRefs, GetKeyForWorldCoord: SYMBOLS(tesv-2013-map) SYMBOLS(fo4-pdb)
 // PARENT_USE_FLAG, PU_LAND, PU_LOD, PU_MAP, PU_WATER, PU_CLIMATE, PU_IMAGESPACE, GetParentWorld, GetParentUseFlag, GetAt, SetAt, KeyToHashIndex, IsKeysEqual, SetValue, ClearValue, NewItem, DeleteItem, GetFirstPos, GetNext, RemoveAll, SetName: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// Enabled, Disabled, Next, g_dataHandler, g_worldSpaceLock, g_persistentRefLock, g_shadowSceneNode, kDefaultCellName, EmptyFixedString, Function30e960, IsPersistentCell, SetExteriorWorldSpace, hashValue, Insert, Contains, Remove, ClearAndDestroyValues, table, BSCRC32, unk08, unk00, unk14, unk48, unkC4, objectReference, position, GetExtents, PushFront, NiAlloc, BSPointerHandle, CreateRefHandle, HandleOverlapsCell, MarkerBases, g_markerBases, NiTMapItem, hashSize, hashTable, count, BSSimpleListClear, BSSimpleListNode, key, Function30efb0, Function30feb0, Function310060, Function310470, Function310520, Function3106f0, Function310830, Function312f10, Function313520, Function30fe40, Add, FindIndex, RemoveRange, RemoveEntry, sharedNode, worldID, AttachSceneNode, isTemporary, Deallocate, Sleep, AsHandleRef, RefSearchContext, dist1, ref1, dist2, ref2, flag, Function259200, Function2bb150, Function2bbc80, Function2d6f80, Function1ce8b0, Function3134a0, Function1cdd10, Function313ae0, unk2A0, unk2E9, unk41, unk000, unk1B, GetValue, SmallRefSearchContext, bestDist, bestRef, Function3105a0, Function3139b0, Function313810, Function313650, attempts, spinCount, acquired, freeAndGood: GUESS(low)
-// BSSpinLock::Lock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the guard's lock body follows it
+// Enabled, Disabled, Next, g_dataHandler, g_worldSpaceLock, g_shadowSceneNode, kDefaultCellName, EmptyFixedString, Function30e960, IsPersistentCell, SetExteriorWorldSpace, hashValue, Insert, Contains, Remove, ClearAndDestroyValues, table, BSCRC32, unk08, unk00, unk14, unk48, unkC4, objectReference, position, GetExtents, PushFront, NiAlloc, BSPointerHandle, CreateRefHandle, HandleOverlapsCell, NiTMapItem, hashSize, hashTable, count, BSSimpleListClear, BSSimpleListNode, key, Function30efb0, Function30feb0, Function310060, Function3106f0, Function310830, Function312f10, Function30fe40, Add, FindIndex, RemoveRange, RemoveEntry, sharedNode, worldID, AttachSceneNode, isTemporary, Deallocate, AsHandleRef, Function259200, Function2bb150, Function2bbc80, Function2d6f80, Function1ce8b0, Function3134a0, Function1cdd10, Function313ae0, unk2A0, unk2E9, unk41, unk000, unk1B, GetValue, freeAndGood: GUESS(low)
 #pragma once
 
 #include "../../unmapped/support/NiPoint3.h"
@@ -37,7 +35,6 @@
 
 #include "bscore/AutoMemContext.h"
 #include "bscore/BSReadWriteLock.h"
-#include "bscore/BSSpinLock.h"
 #include "bscore/MemoryManager.h"
 
 class BGSEncounterZone;
@@ -192,14 +189,6 @@ BSPointerHandle* CreateRefHandle(TESObjectREFR* a_ref, BSPointerHandle* a_out);
 bool HandleOverlapsCell(const BSPointerHandle& a_handle, std::int32_t a_x, std::int32_t a_y);
 
 // RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
-struct MarkerBases {
-    void*        first;     // 00
-    std::uint8_t unk08[8];  // 08
-    void*        second;    // 10
-};
-extern MarkerBases g_markerBases;
-
-// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 struct BSCRC32 {
     explicit BSCRC32(std::int32_t a_key);
     explicit BSCRC32(const void* a_key);
@@ -232,8 +221,6 @@ struct BSTScatterTable {
     };
 
     bool Insert(const K& a_key, const V& a_value, bool* a_replaced);
-    void Function313810(void*& a_ctx);
-    void Function313650(void*& a_ctx);
 
     std::uint32_t unk00;      // 00
     std::uint32_t capacity;   // 04
@@ -979,66 +966,6 @@ public:
     TESRegionDataManager* regionDataManager;  // DB0
 };
 
-extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long a_milliseconds);
-
-// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
-class BSAutoLock {
-public:
-    explicit BSAutoLock(BSSpinLock* a_lock);
-    // The guard takes the lock with the body of BSSpinLock::Lock and its default argument.
-    explicit BSAutoLock(BSSpinLock& a_lock) : lock(&a_lock)
-    {
-        // Pause count: the default argument of BSSpinLock::Lock in the community header.
-        const std::uint32_t a_pauses = 0;
-        const std::uint32_t tid = GetCurrentThreadId();
-        // ordering: read the owner only after the thread id is known
-        _mm_lfence();
-        if (lock->owningThread == tid) {
-            // atomic increment: the owner re-enters the lock
-            _InterlockedIncrement(reinterpret_cast<volatile long*>(&lock->lockCount));
-        } else {
-            std::uint32_t attempts = 0;
-            std::uint32_t spinCount = 0;
-            // atomic acquire: take the count from zero to one
-            bool acquired = _InterlockedCompareExchange(reinterpret_cast<volatile long*>(&lock->lockCount), 1, 0) == 0;
-            if (!acquired) {
-                do {
-                    ++attempts;
-                    // back off once before sleeping
-                    _mm_pause();
-                    // atomic acquire: retry after the pause
-                    acquired = _InterlockedCompareExchange(reinterpret_cast<volatile long*>(&lock->lockCount), 1, 0) == 0;
-                } while (!acquired && attempts < a_pauses);
-                while (!acquired) {
-                    if (spinCount < 10000) {
-                        ++spinCount;
-                        Sleep(0);
-                    } else {
-                        Sleep(1);
-                    }
-                    // atomic acquire: retry after each sleep
-                    acquired = _InterlockedCompareExchange(reinterpret_cast<volatile long*>(&lock->lockCount), 1, 0) == 0;
-                }
-                // ordering: later loads see the previous owner writes
-                _mm_lfence();
-            }
-            lock->owningThread = tid;
-            // ordering: publish the owner
-            _mm_sfence();
-        }
-    }
-    ~BSAutoLock()
-    {
-        if (lock) {
-            lock->Unlock();
-        }
-    }
-
-    BSSpinLock* lock;  // 00
-};
-
-extern BSSpinLock g_persistentRefLock;
-
 extern TESDataHandler* g_dataHandler;
 extern BSReadWriteLock g_worldSpaceLock;
 extern const char* kDefaultCellName;
@@ -1087,33 +1014,11 @@ public:
     void Function30edc0();
     void Function30efb0(TESObjectREFR* a_ref);
     void ClearMultiBoundRefs();
-    struct RefSearchContext {
-        NiPoint3       position;  // 00
-        float          dist1;     // 0C
-        TESObjectREFR* ref1;      // 10
-        float          dist2;     // 18
-        TESObjectREFR* ref2;      // 20
-        bool           flag;      // 28
-    };
-    static_assert(sizeof(RefSearchContext) == 0x30, "RefSearchContext size");
-
-    void ClearPersistentRefData();
     void Function30feb0(TESObjectREFR* a_ref);
     void Function310060(TESObjectREFR* a_ref);
-    TESObjectREFR* Function310470(const NiPoint3& a_pos, bool a_arg3, bool a_arg4, bool a_arg5);
-    void Function310520(const NiPoint3& a_pos, TESObjectREFR*& a_out1, TESObjectREFR*& a_out2);
     void Function3106f0(TESObjectREFR* a_ref);
     TESObjectCELL* Function310830();
     bool Function312f10(const NiPoint3& a_pos);
-    void Function313520(RefSearchContext* a_ctx);
-    void Function3139b0(void* a_ctx);
-
-    struct SmallRefSearchContext {
-        NiPoint3       position;  // 00
-        float          bestDist;  // 0C
-        TESObjectREFR* bestRef;   // 10
-    };
-    TESObjectREFR* Function3105a0(const NiPoint3& a_pos);
 
     BSTHashMap<std::int32_t, TESObjectCELL*>                         cellMap;                  // 058
     TESObjectCELL*                                                   persistentCell;           // 088

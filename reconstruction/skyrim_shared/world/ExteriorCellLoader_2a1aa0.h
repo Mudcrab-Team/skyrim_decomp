@@ -9,8 +9,7 @@
 // ExteriorCellLoader::GetQueuedCell, ExteriorCellLoader::QQueuedCells, CELL_LOAD_DATA: SYMBOLS(fo4-pdb)
 // ExteriorCellLoader::FinishLoadingAllQueuedCells: CRASHLOGGER_PDB(59818@2026.10.24)
 // SetAtImpl, QTerminatorAddr, RemoveAtImpl, BSTScatterTableKernel, EntryType, Key, Value, uiSize, uiFree, uiLastFree, pNext: SYMBOLS(tesv-2013-map) STANDIN
-// IOManager, CompletedTaskQueue, SynchronizedQueue, QueueTlsEntry, QueueTlsTable, QueueLock, QueueLockGuard, AddCompletedTask, EnqueueSlot, Grow, Remove, QueueTask, Flush, Enqueue, buckets, completedQueue, tlsTable, queueLock, capacity, tlsIndex, entries, nextSlot, threadId, queue, owningThread, lockCount, pSentinel, pTable, unk00, unk08, unk18, state, g_ioManager, g_exteriorCellLoader, g_scatterTableSentinel, g_worldCellMapLock: GUESS(low) STANDIN
-// GetCurrentThreadId, Sleep, TlsGetValue, TlsSetValue: OBSERVED
+// IOManager, Grow, Remove, pSentinel, pTable, unk00, unk18, state, g_ioManager, g_exteriorCellLoader, g_scatterTableSentinel, g_worldCellMapLock: GUESS(low) STANDIN
 // Function2a2d60, SkipFreeRange, FindEntry, ContainsEntry: GUESS(low) STANDIN
 #pragma once
 
@@ -19,167 +18,14 @@
 #include <cstddef>
 #include <cstdint>
 #include <cstring>
-#include <intrin.h>
 #include <new>
-
-extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
-extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long a_ms);
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long a_tlsIndex);
-extern "C" __declspec(dllimport) int __stdcall TlsSetValue(unsigned long a_tlsIndex, void* a_value);
-
-struct QueueTlsEntry
-{
-    std::uint32_t threadId;  // 00
-    void* queue;             // 08
-};
-
-struct QueueTlsTable
-{
-    std::uint32_t capacity;  // 00
-    std::uint32_t tlsIndex;  // 04
-    QueueTlsEntry* entries;  // 08
-    long nextSlot;           // 10
-};
-
-struct QueueLock
-{
-    bool TryLock()
-    {
-        // atomic spinlock acquire attempt
-        return _InterlockedCompareExchange(&lockCount, 1, 0) == 0;
-    }
-
-    void Lock()
-    {
-        std::uint32_t tid = GetCurrentThreadId();
-        // fence orders owner read after prior memory accesses
-        _mm_lfence();
-        if (owningThread == tid) {
-            // atomic nested spinlock acquisition
-            _InterlockedIncrement(&lockCount);
-        } else {
-            if (!TryLock()) {
-                std::uint32_t spins = 0;
-                // hardware pause hint while spinning on lock
-                _mm_pause();
-                while (!TryLock()) {
-                    ++spins;
-                    Sleep(spins <= 10000 ? 0 : 1);
-                    if (TryLock()) {
-                        break;
-                    }
-                }
-            }
-            // fence before publishing new lock owner
-            _mm_lfence();
-            owningThread = tid;
-            // fence ensures owner store is visible
-            _mm_sfence();
-        }
-    }
-
-    void Unlock()
-    {
-        // fence orders owner read after locked section
-        _mm_lfence();
-        std::uint32_t tid = GetCurrentThreadId();
-        if (owningThread == tid) {
-            if (lockCount == 1) {
-                owningThread = 0;
-                // fence publishes cleared owner before lock release
-                _mm_mfence();
-                // atomic lock release
-                _InterlockedCompareExchange(&lockCount, 0, 1);
-            } else {
-                // atomic nested spinlock release
-                _InterlockedDecrement(&lockCount);
-            }
-        }
-    }
-
-    std::uint32_t owningThread;  // 00
-    // volatile: shared lock word, changed with the interlocked intrinsics
-    volatile long lockCount;     // 04
-};
-
-class QueueLockGuard
-{
-public:
-    explicit QueueLockGuard(QueueLock& a_lock) : _lock(a_lock) { _lock.Lock(); }
-    ~QueueLockGuard() { _lock.Unlock(); }
-
-private:
-    QueueLock& _lock;
-};
-
-void EnqueueSlot(void* a_queue, const NiPointer<BSTask>& a_task);
-
-class SynchronizedQueue
-{
-public:
-    virtual ~SynchronizedQueue();
-    virtual void* Grow(std::uint32_t a_slot);
-
-    void Enqueue(const NiPointer<BSTask>& a_task);
-
-    std::uint8_t unk08[0x20];  // 08
-    QueueTlsTable* tlsTable;   // 28
-    std::uint32_t unk30;       // 30
-    QueueLock queueLock;       // 34
-};
-static_assert(offsetof(SynchronizedQueue, tlsTable) == 0x28, "SynchronizedQueue::tlsTable offset");
-static_assert(offsetof(SynchronizedQueue, queueLock) == 0x34, "SynchronizedQueue::queueLock offset");
-
-// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
-class CompletedTaskQueue
-{
-public:
-    virtual ~CompletedTaskQueue();
-    virtual void Unk_01();
-
-    SynchronizedQueue** buckets;  // 08
-};
 
 // RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 class IOManager
 {
 public:
-    virtual ~IOManager();
-    virtual void Unk_01();
-    virtual void Unk_02();
-    virtual void Unk_03();
-    virtual void Unk_04();
-    virtual void Unk_05();
-    virtual void Unk_06();
-    virtual void Unk_07();
-    virtual void Unk_08();
-    virtual void Unk_09();
-    virtual void Unk_0A();
-    virtual void Unk_0B();
-    virtual void Unk_0C();
-    virtual void Unk_0D();
-    virtual void Unk_0E();
-    virtual void Unk_0F();
-    virtual void Unk_10();
-    virtual void QueueTask(IOTask* a_task);  // slot 17 (+0x88)
-
     void Functionfc2e10(BSTask* a_task, void* a_arg);
-    bool Functionfc2f60(BSTask* a_task, bool a_flag);
-    void Functionfc30e0(BSTask* a_task);
-    void Flush(bool a_flag);
-
-    void AddCompletedTask(const NiPointer<BSTask>& a_task)
-    {
-        CompletedTaskQueue* queue = completedQueue;
-        std::uint8_t bucket = static_cast<std::uint8_t>(static_cast<std::int64_t>(a_task->key32) >> 16);
-        queue->buckets[bucket]->Enqueue(a_task);
-        queue->Unk_01();
-    }
-
-    std::uint8_t unk08[0xD8];            // 08
-    CompletedTaskQueue* completedQueue;  // E0
 };
-static_assert(offsetof(IOManager, completedQueue) == 0xE0, "IOManager::completedQueue offset");
 
 extern IOManager* g_ioManager;
 extern ExteriorCellLoader* g_exteriorCellLoader;

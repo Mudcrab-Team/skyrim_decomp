@@ -15,7 +15,6 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nimain/nistream.cpp:414
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nimain/nistream.cpp:2207
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nimain/nistream.cpp:2316
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nimain/nistream.cpp:3433
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nimain/nistream.cpp:4294
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nimain/nistream.cpp:3048
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nimain/nistream.cpp:4024
@@ -24,13 +23,11 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nimain/nistream.cpp:1341 (message literal of NiStream::Load)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nimain/nistream.cpp:2319 (header line literal of NiStream::SaveHeader)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nimain/nistream.cpp:4037 (message literal of NiStream::LoadObject)
-// Adapted bodies: NiStream::NiStream, NiStream::Load, NiStream::Save, NiStream::GetVersionFromString, NiStream::SaveCString, NiStream::LoadFixedString, NiStream::RegisterFixedString, NiStream::RegisterSaveObject, NiStream::ChangeObject, NiStream::Functionee5430, NiStream::SaveHeader, NiStream::LoadStream, NiStream::SaveStream, NiStream::LoadTopLevelObjects, NiStream::LoadObject, NiStream::FreeLoadData, NiStream::SaveRTTI, NiStream::~NiStream follow momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nimain/nistream.cpp
-// NiStream::NiStream, NiStream::Load, NiStream::Save, NiStream::SaveCString, NiStream::RegisterFixedString, NiStream::RegisterSaveObject, NiStream::ChangeObject, NiStream::SaveHeader, NiStream::LoadStream, NiStream::SaveStream, NiStream::LoadTopLevelObjects, NiStream::LoadObject, NiStream::~NiStream: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// Adapted bodies: NiStream::NiStream, NiStream::Load, NiStream::Save, NiStream::GetVersionFromString, NiStream::SaveCString, NiStream::LoadFixedString, NiStream::RegisterFixedString, NiStream::RegisterSaveObject, NiStream::ChangeObject, NiStream::Functionee5430, NiStream::SaveHeader, NiStream::SaveStream, NiStream::LoadTopLevelObjects, NiStream::LoadObject, NiStream::FreeLoadData, NiStream::SaveRTTI follow momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nimain/nistream.cpp
+// NiStream::NiStream, NiStream::Load, NiStream::Save, NiStream::SaveCString, NiStream::RegisterFixedString, NiStream::RegisterSaveObject, NiStream::ChangeObject, NiStream::SaveHeader, NiStream::SaveStream, NiStream::LoadTopLevelObjects, NiStream::LoadObject: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0xee3980 NiStream::NiStream
 // CI hash: 0xee3980 ??0NiStream@@QEAA@XZ
-// 0xee3be0 NiStream::~NiStream
-// CI hash: 0xee3be0 ??1NiStream@@UEAA@XZ
 // 0xee3f50 NiStream::RemoveAllObjects
 // CI hash: 0xee3f50 ?RemoveAllObjects@NiStream@@QEAAXXZ
 // 0xee4030 NiStream::Load
@@ -39,8 +36,6 @@
 // CI hash: 0xee4140 ?Save@NiStream@@UEAA_NPEBD@Z
 // 0xee4280 NiStream::Save
 // CI hash: 0xee4280 ?Save@NiStream@@UEAA_NAEAPEADAEAH@Z
-// 0xee4480 NiStream::Functionee4480
-// CI hash: 0xee4480 ?Functionee4480@NiStream@@QEAAIPEAM@Z
 // 0xee4630 NiStream::Functionee4630
 // CI hash: 0xee4630 ?Functionee4630@NiStream@@QEAA_NXZ
 // 0xee4790 NiStream::GetVersionFromString
@@ -73,8 +68,6 @@
 // CI hash: 0xee5970 ?CreateObjectByRTTI@NiStream@@SAPEAVNiObject@@PEBD@Z
 // 0xee5ed0 NiStream::SaveHeader
 // CI hash: 0xee5ed0 ?SaveHeader@NiStream@@UEAAXXZ
-// 0xee6190 NiStream::LoadStream
-// CI hash: 0xee6190 ?LoadStream@NiStream@@UEAA_NXZ
 // 0xee6670 NiStream::SaveStream
 // CI hash: 0xee6670 ?SaveStream@NiStream@@UEAA_NXZ
 // 0xee6a20 NiStream::LoadTopLevelObjects
@@ -126,14 +119,6 @@ NiStream::NiStream() :
     postLink = 0;
     std::memset(lastLoadedRTTI, 0, sizeof(lastLoadedRTTI));
     std::memset(filePath, 0, sizeof(filePath));
-}
-
-NiStream::~NiStream()
-{
-    delete iStr;
-    delete oStr;
-    RemoveAllObjects();
-    delete unk2F8;
 }
 
 void NiStream::RemoveAllObjects()
@@ -204,32 +189,6 @@ bool NiStream::Save(char*& a_buffer, int& a_bufferSize)
     a_bufferSize = static_cast<int>(stream._logicalSize);
     a_buffer = static_cast<char*>(stream.Str());
     return result;
-}
-
-std::uint32_t NiStream::Functionee4480(float* a_stats)
-{
-    if (unk2D8 == 1 || unk2D8 == 2) {
-        if (g_pendingCount > 0) {
-            if (WaitForSingleObject(g_semaphore, 0xFFFFFFFFu) != 0x102u) {
-                // one pending load has been consumed
-                _InterlockedDecrement(&g_pendingCount);
-            }
-            delete unk2F0;
-            unk2F0 = nullptr;
-            unk2D8 = 0;
-        }
-    }
-    if (a_stats && (unk2D8 == 1 || unk2D8 == 4)) {
-        if (load == 0xFFFFFFFFu) {
-            a_stats[0] = 0.0f;
-            a_stats[1] = 0.0f;
-        } else {
-            const std::uint32_t cap = objects._capacity;
-            a_stats[0] = static_cast<float>(load) / static_cast<float>(cap);
-            a_stats[1] = static_cast<float>(postLink + link) / static_cast<float>(cap * 2);
-        }
-    }
-    return unk2D8;
 }
 
 bool NiStream::Functionee4630()
@@ -394,142 +353,6 @@ void NiStream::SaveHeader()
         oStr->Write(header.exportScript, length, sizeof(std::uint8_t));
     }
     oStr->SetEndianSwap(saveLittleEndian ^ true);
-}
-
-bool NiStream::LoadStream()
-{
-    BSScrapArray<std::uint32_t> linkIds(0x40);
-    BSScrapArray<std::uint32_t> linkIdBlocks(0x40);
-    gLinkIds_tls_0x9c0 = &linkIds;
-    gLinkIdList_tls_0x9b8 = &linkIdBlocks;
-
-    if (!LoadHeader()) {
-        return false;
-    }
-
-    postLink = 0;
-    link = 0;
-    load = 0;
-    RemoveAllObjects();
-    if (!LoadRTTI()) {
-        return false;
-    }
-    if (!LoadObjectSizeTable()) {
-        return false;
-    }
-    if (!LoadFixedStrings()) {
-        return false;
-    }
-    LoadObjectGroups();
-
-    const std::uint32_t numObjects = objects._capacity;
-    for (; load < numObjects; ++load) {
-        if (unk2D8 == 2) {
-            EnterCriticalSection(&ms_kCleanupCriticalSection);
-            objects.RemoveAll();
-            linkIndex = 0;
-            linkBlockIndex = 0;
-            LeaveCriticalSection(&ms_kCleanupCriticalSection);
-            return false;
-        }
-        if (unk2D8 == 3) {
-            unk2D8 = 4;
-            unk2F0->Suspend();
-        }
-        NiObject* obj = objects._data[load].get();
-        if (obj) {
-            obj->LoadBinary(*this);
-            const NiRTTI* rtti = obj->GetRTTI();
-            while (rtti) {
-                if (rtti == &NiRTTI_NiSkinPartition) {
-                    auto* skin = static_cast<NiSkinPartition*>(obj);
-                    bool hasStrips = false;
-                    for (std::uint32_t k = 0; k < skin->_partitionsCount; ++k) {
-                        hasStrips |= (skin->_partitions[k].GetStripIndexCount() != 0);
-                    }
-                    if (hasStrips) {
-                        lastError = 1;
-                        strcpy_s(lastErrorMessage, sizeof(lastErrorMessage), gLoadStreamError);
-                        FreeLoadData();
-                        return false;
-                    }
-                    break;
-                }
-                rtti = rtti->_base;
-            }
-        } else {
-            iStr->tell();
-            const std::uint32_t objSize = objectSizes._data[load];
-            iStr->seek(static_cast<std::int32_t>(objSize));
-        }
-    }
-
-    LoadTopLevelObjects();
-
-    for (; link < numObjects; ++link) {
-        if (unk2D8 == 3) {
-            unk2D8 = 4;
-            unk2F0->Suspend();
-        }
-        NiObject* obj = objects._data[link].get();
-        if (obj) {
-            obj->LinkObject(*this);
-        }
-    }
-
-    for (; postLink < numObjects; ++postLink) {
-        if (unk2D8 == 3) {
-            unk2D8 = 4;
-            unk2F0->Suspend();
-        }
-        NiObject* obj = objects._data[postLink].get();
-        if (obj) {
-            obj->PostLinkObject(*this);
-        }
-    }
-
-    if (unk2D8 == 2) {
-        EnterCriticalSection(&ms_kCleanupCriticalSection);
-        objects.RemoveAll();
-        linkIndex = 0;
-        linkBlockIndex = 0;
-        LeaveCriticalSection(&ms_kCleanupCriticalSection);
-        return false;
-    }
-    if (unk2D8 == 3) {
-        unk2D8 = 4;
-        unk2F0->Suspend();
-    }
-
-    if (g_postProcessFunctions->_size > 0) {
-        for (std::uint32_t i = 0; i < topObjects._freeIdx; ++i) {
-            NiObject* top = topObjects._data[i].get();
-            if (top) {
-                for (std::uint32_t j = 0; j < g_postProcessFunctions->_freeIdx; ++j) {
-                    NiStreamPostProcessFn fn = g_postProcessFunctions->_data[j];
-                    if (fn) {
-                        fn(*this, top);
-                    }
-                }
-            }
-        }
-    }
-
-    if (unk2D8 == 2) {
-        EnterCriticalSection(&ms_kCleanupCriticalSection);
-        objects.RemoveAll();
-        linkIndex = 0;
-        linkBlockIndex = 0;
-        LeaveCriticalSection(&ms_kCleanupCriticalSection);
-        return false;
-    }
-
-    EnterCriticalSection(&ms_kCleanupCriticalSection);
-    objects.RemoveAll();
-    linkIndex = 0;
-    linkBlockIndex = 0;
-    LeaveCriticalSection(&ms_kCleanupCriticalSection);
-    return true;
 }
 
 bool NiStream::SaveStream()

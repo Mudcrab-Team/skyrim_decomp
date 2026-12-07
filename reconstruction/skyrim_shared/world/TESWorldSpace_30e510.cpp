@@ -8,10 +8,6 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x30ebe0 TESWorldSpace::ReleaseCell
 // CI hash: 0x30ebe0 ?ReleaseCell@TESWorldSpace@@QEAAXPEAVTESObjectCELL@@@Z
-// 0x310470 TESWorldSpace::Function310470
-// CI hash: 0x310470 ?Function310470@TESWorldSpace@@QEAAPEAVTESObjectREFR@@AEBUNiPoint3@@_N11@Z
-// 0x310520 TESWorldSpace::Function310520
-// CI hash: 0x310520 ?Function310520@TESWorldSpace@@QEAAXAEBUNiPoint3@@AEAPEAVTESObjectREFR@@1@Z
 // 0x3106f0 TESWorldSpace::Function3106f0
 // CI hash: 0x3106f0 ?Function3106f0@TESWorldSpace@@QEAAXPEAVTESObjectREFR@@@Z
 // 0x310830 TESWorldSpace::Function310830
@@ -24,14 +20,6 @@
 // CI hash: 0x3134a0 ?Function3134a0@TESWorldSpace@@SAIPEAVTESForm@@@Z
 // 0x313ae0 TESFile::Function313ae0
 // CI hash: 0x313ae0 ?Function313ae0@TESFile@@QEAA_NPEAG@Z
-// 0x3105a0 TESWorldSpace::Function3105a0
-// CI hash: 0x3105a0 ?Function3105a0@TESWorldSpace@@QEAAPEAVTESObjectREFR@@AEBUNiPoint3@@@Z
-// 0x313520 TESWorldSpace::Function313520
-// CI hash: 0x313520 ?Function313520@TESWorldSpace@@QEAAXPEAURefSearchContext@1@@Z
-// 0x3139b0 TESWorldSpace::Function3139b0
-// CI hash: 0x3139b0 ?Function3139b0@TESWorldSpace@@QEAAXPEAX@Z
-// 0x310230 TESWorldSpace::ClearPersistentRefData
-// CI hash: 0x310230 ?ClearPersistentRefData@TESWorldSpace@@QEAAXXZ
 #include "TESWorldSpace_30e510.h"
 
 void TESWorldSpace::ReleaseCell(TESObjectCELL* a_cell)
@@ -54,44 +42,6 @@ void TESWorldSpace::ReleaseCell(TESObjectCELL* a_cell)
         cellMap.Remove(key);
         a_cell->SetExteriorWorldSpace(nullptr);
     }
-}
-
-TESObjectREFR* TESWorldSpace::Function310470(const NiPoint3& a_pos, bool a_arg3, bool a_arg4, bool a_arg5)
-{
-    RefSearchContext ctx;
-    ctx.position.x = a_pos.x;
-    ctx.position.y = a_pos.y;
-    ctx.position.z = a_pos.z;
-    ctx.ref1 = nullptr;
-    ctx.ref2 = nullptr;
-    ctx.flag = a_arg5;
-    ctx.dist1 = FLT_MAX;
-    ctx.dist2 = FLT_MAX;
-    Function313520(&ctx);
-    if (a_arg4) {
-        TESObjectREFR* result = ctx.ref2;
-        if (a_arg3 && ctx.dist2 > ctx.dist1) {
-            result = ctx.ref1;
-        }
-        return result;
-    }
-    return ctx.ref1;
-}
-
-void TESWorldSpace::Function310520(const NiPoint3& a_pos, TESObjectREFR*& a_out1, TESObjectREFR*& a_out2)
-{
-    RefSearchContext ctx;
-    ctx.position.x = a_pos.x;
-    ctx.position.y = a_pos.y;
-    ctx.position.z = a_pos.z;
-    ctx.dist1 = FLT_MAX;
-    ctx.ref1 = nullptr;
-    ctx.dist2 = FLT_MAX;
-    ctx.ref2 = nullptr;
-    ctx.flag = false;
-    Function313520(&ctx);
-    a_out1 = ctx.ref1;
-    a_out2 = ctx.ref2;
 }
 
 void TESWorldSpace::Function3106f0(TESObjectREFR* a_ref)
@@ -174,72 +124,17 @@ std::uint32_t TESWorldSpace::Function3134a0(TESForm* a_form)
 bool TESFile::Function313ae0(std::uint16_t* a_data)
 {
     if (unk2E9 && unk2A0 < 4) {
-        // Byte-swap pair before writing or reading big-endian TESFile header.
+        // guess: converts the two words of a big-endian TESFile header before the call.
         a_data[0] = _byteswap_ushort(a_data[0]);
-        // Byte-swap second word in big-endian TESFile pair.
+        // same conversion for the second word
         a_data[1] = _byteswap_ushort(a_data[1]);
     }
     const bool ok = Function1cdd10(a_data, 4);
     if (unk2E9) {
-        // Restore host byte order after reading big-endian TESFile words.
+        // guess: converts the two words back to host byte order.
         a_data[0] = _byteswap_ushort(a_data[0]);
-        // Restore host byte order for second big-endian word.
+        // same conversion for the second word
         a_data[1] = _byteswap_ushort(a_data[1]);
     }
     return ok;
 }
-
-void TESWorldSpace::Function313520(RefSearchContext* a_ctx)
-{
-    BSAutoLock lock(g_persistentRefLock);
-    void* context = a_ctx;
-    fixedPersistentRefMap.table.Function313650(context);
-}
-
-void TESWorldSpace::Function3139b0(void* a_ctx)
-{
-    BSAutoLock lock(g_persistentRefLock);
-    void* context = a_ctx;
-    fixedPersistentRefMap.table.Function313810(context);
-}
-
-TESObjectREFR* TESWorldSpace::Function3105a0(const NiPoint3& a_pos)
-{
-    SmallRefSearchContext ctx;
-    ctx.position.x = a_pos.x;
-    ctx.position.y = a_pos.y;
-    ctx.position.z = a_pos.z;
-    ctx.bestDist = FLT_MAX;
-    ctx.bestRef = nullptr;
-
-    {
-        BSAutoLock lock(g_persistentRefLock);
-        void* ctxPtr = &ctx;
-        fixedPersistentRefMap.table.Function313810(ctxPtr);
-    }
-    return ctx.bestRef;
-}
-
-void TESWorldSpace::ClearPersistentRefData()
-{
-    AutoMemContext context(0x6B);
-    BSAutoLock lock(g_persistentRefLock);
-
-    if (mobilePersistentRefs._data) {
-        const std::uint32_t size = mobilePersistentRefs._size;
-        if (size != 0) {
-            auto* cur = static_cast<NiPointer<TESObjectREFR>*>(mobilePersistentRefs._data);
-            std::size_t count = size;
-            do {
-                cur->~NiPointer();
-                ++cur;
-                --count;
-            } while (count != 0);
-        }
-        mobilePersistentRefs.Deallocate();
-        mobilePersistentRefs._size = 0;
-    }
-
-    fixedPersistentRefMap.ClearAndDestroyValues();
-}
-

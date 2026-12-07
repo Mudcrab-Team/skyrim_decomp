@@ -27,8 +27,7 @@ public:
         }
     }
 
-    // volatile: reference count shared between threads; changed with the interlocked intrinsics
-    volatile long refCount;  // 08
+    long refCount;  // 08
 };
 static_assert(offsetof(QueuedHandles19bab0, refCount) == 0x08, "QueuedHandles19bab0::refCount offset");
 

@@ -234,8 +234,7 @@ extern TES* g_tes;
 extern TESDataHandler* g_dataHandler;
 extern bool g_autoWaterEnabled;
 extern BGSAutoWater* g_autoWaterManager;
-// volatile: shared task count, advanced with _InterlockedIncrement
-extern volatile long g_totalTasks;
+extern long g_totalTasks;
 
 // RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 class BSTask
@@ -253,8 +252,7 @@ public:
     virtual void Cancel(std::uint32_t a_previousState, void* a_unk);     // 03
     virtual bool GetDescription(char* a_dest, std::uint32_t a_maxCount); // 04
 
-    // volatile: reference count shared between threads; changed with the interlocked intrinsics
-    volatile long refCount;     // 08
+    long refCount;     // 08
     std::uint32_t unk0C;        // 0C
     union
     {

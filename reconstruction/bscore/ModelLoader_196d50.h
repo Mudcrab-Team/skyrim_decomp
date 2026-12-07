@@ -35,8 +35,7 @@ public:
         }
     }
 
-    // volatile: reference count shared between threads; changed with the interlocked intrinsics
-    volatile long refCount;  // 08
+    long refCount;  // 08
 };
 
 struct Entry196d50

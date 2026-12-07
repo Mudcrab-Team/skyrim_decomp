@@ -26,7 +26,6 @@ public:
     void Functionfc7ab0();
 
     unsigned char unk08[0x28];  // 08
-    // volatile: task state claimed across threads with _InterlockedCompareExchange
-    volatile long state;        // 30
+    long state;        // 30
 };
 static_assert(offsetof(QueuedFile, state) == 0x30, "QueuedFile::state offset");

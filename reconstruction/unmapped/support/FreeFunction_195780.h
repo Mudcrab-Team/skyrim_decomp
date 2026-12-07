@@ -1,8 +1,6 @@
-// Source exposure: mixed (community headers; the pinned image listing).
+// Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Labels: v2
-// TESObjectREFR, TESBoundObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // Function195780, Ret195780, Ref195780, BoundObj195780, Function19ce40, Function2e49c0, Function1aa120, VSlot_42, unk00, unk40, priority: GUESS(low)
 #pragma once
 

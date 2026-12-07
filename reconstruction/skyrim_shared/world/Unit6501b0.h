@@ -14,8 +14,7 @@
 class BipedAnim
 {
 public:
-    // volatile: the interlocked intrinsics take a volatile long pointer.
-    volatile long refCount;        // 00
+    long refCount;        // 00
     std::uint8_t  unk04[0x2774];   // 04
 
     ~BipedAnim();

@@ -14,14 +14,13 @@
 // NiStream::Load, ::Save, ::RemoveAllObjects, ::LoadRTTI, ::SaveRTTI, ::FreeLoadData, ::SaveCString, ::LoadFixedString, ::SaveFixedString, ::LoadObjectGroups, ::UpdateObjectGroups, ::GetGroupFromID, ::RegisterLoader, ::UnregisterLoader, ::UnregisterPostProcessFunction, ::_SDMInit, ::LoadRTTIString: SYMBOLS(tesv-2013-map)
 // NiStream::ms_uiNifMinVersion, ::ms_uiNifMaxVersion, ::ms_uiNifMinUserDefinedVersion, ::ms_uiNifMaxUserDefinedVersion, ::bUseDefaultPath, ::ms_kCleanupCriticalSection: SYMBOLS(tesv-2013-map)
 // NiStream::GetVersionFromString, ::CreateObjectByRTTI, ::ResetLastErrorInfo, ::ResetSearchPath, AutoScrapBuffer::QPtr, BSTArrayBase::InitialReserve, BSTArrayAllocatorFunctor, NiTStringTemplateMap, NiTStringPointerMap, NiMalloc, NiFree: SYMBOLS(fo4-pdb)
-// AutoScrapBuffer, BSStreamHeader, NiSkinPartition: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
+// AutoScrapBuffer, BSStreamHeader, DeepCopyStream: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
 // NiBinaryStream::Read, ::Write, NiSearchPath, NiMemStream, NiMemObject, BSScrapArray: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// NiSkinPartition::Partition::GetStripIndexCount: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
-// NiBinaryStream::ReadValue, ::WriteValue, ::WriteCString, NiStream::saveLittleEndian, ::sourceIsLittleEndian, ::searchPath, ::LoadFixedStrings, ::GetStringID, NiStreamBackgroundTask, NiStreamCreateObjectFn, NiStreamPostProcessFn, NormalizePath, BSCriticalSectionStorage, g_pendingCount, g_semaphore, g_objectLoaders, g_postProcessFunctions, g_sdmInitialized, gLinkIdList_tls_0x9b8, gLinkIds_tls_0x9c0, gLoadStreamError, NiRTTI_NiSkinPartition: GUESS(low)
+// NiBinaryStream::ReadValue, ::WriteValue, ::WriteCString, NiStream::saveLittleEndian, ::sourceIsLittleEndian, ::searchPath, ::LoadFixedStrings, ::GetStringID, NiStreamBackgroundTask, NiStreamCreateObjectFn, NiStreamPostProcessFn, NormalizePath, BSCriticalSectionStorage, g_pendingCount, g_semaphore, g_objectLoaders, g_postProcessFunctions, g_sdmInitialized, gLinkIdList_tls_0x9b8: GUESS(low)
 // NiRefObject::IncRefCount, NiPointer::~NiPointer, NiTNewInterface::Allocate, NiTNewInterface::Deallocate, NiTLargeArray::SetAtGrow, NiTLargeArray::Add, NiTMapBase::~NiTMapBase, NiTMapBase::GetFirstPos, NiTPointerMap::~NiTPointerMap: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // NiPointer::operator*, NiTMallocInterface::Allocate, NiTMallocInterface::Deallocate, NiTLargeArray::~NiTLargeArray, NiTArray::~NiTArray, BSTSmallArrayHeapAllocator::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // BSDynamicTriShape, BSFadeNode, BSGeometry, BSLines, BSMultiBoundNode, BSSegmentedTriShape, BSSubIndexTriShape, BSTriShape, NiAVObject, NiCloningProcess, NiControllerManager, NiGeometry, NiNode, NiParticles, NiSwitchNode, NiTriBasedGeom, NiTriShape, NiTriStrips, bhkAttachmentCollisionObject, bhkBlendCollisionObject, bhkLimitedHingeConstraint, bhkNiCollisionObject, bhkRigidBody, _absoluteCurrentPos, _capacity, _data, _freeIdx, _growthSize, _ptr, _refCount, _size, _readFn, _writeFn, author, exportScript, filePath, fixedStrings, groups, header, iStr, inputFilePath, lastError, lastErrorMessage, lastLoadedRTTI, linkBlockIndex, linkIndex, niAVObjectFlags, niPropertyFlags, niTimeControllerFlags, nifMaxUserDefinedVersion, nifMaxVersion, oStr, objectSizes, objects, postLink, processScript, registerMap, topObjects, version, _copy, first, item, next, second, link, load, read, local, heap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
-// _base, _buffer, _children, _flags, _logicalSize, _name, _partitions, _partitionsCount, _raw, _vtable, debugInfo, lockCount, lockSemaphore, owningThread, recursionCount, spinCount, unk2D6, unk2DD, unk2EC, unk61C, unkC4, _unk04, _unk08, _unk0C, _unk10, _unk14, _unk1C, _unk20, _unk21, _unk2C, _unk30, _unkF8, _allocator: GUESS(low)
+// _base, _buffer, _children, _flags, _logicalSize, _name, _raw, _vtable, debugInfo, lockCount, lockSemaphore, owningThread, recursionCount, spinCount, unk2D6, unk2DD, unk2EC, unk61C, unkC4, _unk04, _unk08, _unk0C, _unk10, _unk14, _unk1C, _unk20, _unk21, _unk2C, _unk30, _unkF8, _allocator: GUESS(low)
 // NiTPointerAllocator: EXE_RTTI STANDIN; part of the RTTI type names recorded by the image's RTTI
 // Method names written as Function<rva> are address placeholders: GUESS(low)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsshader/boltshader.cpp (adapted: NiRefObject::IncRefCount; CC0-1.0)
@@ -102,7 +101,6 @@ extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(BSCriticalS
 extern "C" __declspec(dllimport) int __stdcall ReleaseSemaphore(void* a_handle, long a_releaseCount, long* a_previousCount) noexcept;
 extern "C" __declspec(dllimport) std::uint32_t __stdcall WaitForSingleObject(void* a_handle, std::uint32_t a_milliseconds) noexcept;
 
-// volatile: the interlocked intrinsics take a volatile long pointer.
 extern volatile long g_pendingCount;
 extern void* g_semaphore;
 
@@ -130,7 +128,6 @@ public:
 };
 static_assert(sizeof(NiRTTI) == 0x10, "NiRTTI size");
 
-extern NiRTTI NiRTTI_NiSkinPartition;
 
 // RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 class AutoScrapBuffer
@@ -181,8 +178,7 @@ public:
         }
     }
 
-    // volatile: CommonLibSSE-NG declares the NiRefObject reference count volatile at offset 08.
-    volatile std::uint32_t _refCount;  // 08
+    std::uint32_t _refCount;  // 08
     std::uint32_t _unk0C;              // 0C
 };
 static_assert(sizeof(NiRefObject) == 0x10, "NiRefObject size");
@@ -466,7 +462,6 @@ public:
     {}
 };
 
-// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 template <class Key, class T>
 class NiTMapItem : public NiMemObject
 {
@@ -609,7 +604,6 @@ public:
     std::uint32_t _unk1C;                // 1C
 };
 
-// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 template <class Key, class T>
 class NiTPointerMap : public NiTMapBase<NiTPointerAllocator<std::uintptr_t>, Key, T>
 {
@@ -772,24 +766,6 @@ static_assert(offsetof(NiAVObject, _flags) == 0xF4, "NiAVObject::_flags offset")
 static_assert(sizeof(NiAVObject) == 0x110, "NiAVObject size");
 
 // RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
-class NiSkinPartition : public NiObject
-{
-public:
-    class Partition
-    {
-    public:
-        void* _vtable;           // 00
-        std::uint8_t _unk08[0x48];  // 08
-        std::uint32_t GetStripIndexCount();
-    };
-    static_assert(sizeof(Partition) == 0x50, "Partition size");
-
-    std::uint32_t _partitionsCount;  // 10
-    std::uint32_t _unk14;            // 14
-    Partition* _partitions;          // 18
-};
-
-// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 class NiNode : public NiAVObject
 {
 public:
@@ -924,14 +900,12 @@ public:
 static_assert(sizeof(BSScrapArray<std::uint32_t>) == 0x20, "BSScrapArray size");
 
 extern __declspec(thread) BSScrapArray<std::uint32_t>* gLinkIdList_tls_0x9b8;
-extern __declspec(thread) BSScrapArray<std::uint32_t>* gLinkIds_tls_0x9c0;
 
 using NiStreamCreateObjectFn = NiObject* (*)();
 using NiStreamPostProcessFn = void (*)(NiStream&, NiObject*);
 extern NiTStringPointerMap<NiStreamCreateObjectFn>* g_objectLoaders;
 extern NiTPrimitiveArray<NiStreamPostProcessFn>* g_postProcessFunctions;
 extern bool g_sdmInitialized;
-extern const char gLoadStreamError[];
 
 // RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
 template <class T, std::uint32_t N>
@@ -946,9 +920,11 @@ public:
 
     ~BSTSmallArray()
     {
-        // free and clear only while the array holds data (inferred source form)
-        if (this->data()) {
-            this->Deallocate();
+        void* p = this->data();
+        if (!this->local()) {
+            if (p) {
+                this->Deallocate();
+            }
             this->_size = 0;
         }
     }
@@ -1098,8 +1074,7 @@ public:
     virtual bool SaveObjectSizeTable(std::uint32_t a_size);                 // 16
     virtual bool LoadObjectSizeTable();                                     // 17
 
-    // noinline: SYMBOLS(tesv-2013-map); the 2013 map lists NiStream::RemoveAllObjects as a separate function
-    __declspec(noinline) void RemoveAllObjects();
+    void RemoveAllObjects();
     std::uint32_t Functionee4480(float* a_stats);
     bool Functionee4630();
     static std::uint32_t GetVersionFromString(const char* a_versionString);
@@ -1113,8 +1088,7 @@ public:
     static void UnregisterPostProcessFunction(NiStreamPostProcessFn a_func);
     static void _SDMInit();
     static NiObject* CreateObjectByRTTI(const char* a_className);
-    // noinline: SYMBOLS(tesv-2013-map); the 2013 map lists NiStream::FreeLoadData as a separate function
-    __declspec(noinline) void FreeLoadData();
+    void FreeLoadData();
     void LoadRTTIString(char* a_out);
     bool LoadRTTI();
     void SaveRTTI();
