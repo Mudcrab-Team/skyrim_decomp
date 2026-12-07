@@ -38,8 +38,8 @@ BGSLocation* TESWorldSpace::GetLocation()
     BGSLocation* result = location;
     if (!result && encounterZone) {
         BGSEncounterZone* zone = encounterZone;
-        if (!IsFlagBitSet(formFlags, 3)) {
-            std::uint32_t id = static_cast<std::uint32_t>(reinterpret_cast<std::uintptr_t>(zone));
+        if (!FlagWord::IsBitSet(formFlags, 3)) {
+            std::uint32_t id = encounterZoneID;
             TESForm::AddCompileIndex(id, GetFile(-1));
             zone = static_cast<BGSEncounterZone*>(TESForm::LookupByID(id));
         }

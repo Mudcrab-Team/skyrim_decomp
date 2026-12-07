@@ -33,7 +33,7 @@ extern ExteriorCellLoader* loader;
 class GridCellArray;
 class TESObjectCELL;
 class TESObjectREFR;
-// Four world-unit bounds, in the order the fields are written.
+// Four bounds in world units.
 struct GridBounds {
     std::int32_t west;   // 00
     std::int32_t north;  // 04

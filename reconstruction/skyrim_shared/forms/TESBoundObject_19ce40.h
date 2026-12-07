@@ -24,12 +24,14 @@ public:
 static_assert(offsetof(TESForm, formType) == 0x1A, "TESForm::formType offset");
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
 class TESNPC : public TESForm
 {
 public:
     std::uint32_t Function3afeb0();
 };
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
 class TESObjectREFR
 {
 public:
@@ -42,11 +44,13 @@ public:
 static_assert(offsetof(TESObjectREFR, baseObj) == 0x40, "TESObjectREFR::baseObj offset");
 
 // The first cast targets TESModel.
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
 class TESModel
 {
 public:
 };
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
 class TESBipedModelForm
 {
 public:

@@ -17,6 +17,7 @@ void operator delete(void* a_ptr, std::size_t a_size) noexcept;
 class NiAVObject;
 class FaceGenNode;
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
 class BipedAnim
 {
 public:
@@ -24,7 +25,7 @@ public:
 
     void DecRefCount()
     {
-        // The reference count is shared between threads, so it is decremented atomically.
+        // atomic decrement; the object deletes itself at zero
         if (_InterlockedDecrement(&refCount) == 0) {
             delete this;
         }

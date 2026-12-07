@@ -11,6 +11,7 @@
 // Adapted bodies: none
 #include "CellLoaderTask.h"
 
+// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
 class TESDataHandler
 {
 public:
@@ -46,6 +47,7 @@ void CellLoaderTask::Cancel(std::uint32_t a_previousState, void* a_unk)
     } else {
         loader->Function2a25e0(static_cast<std::int16_t>(x), static_cast<std::int16_t>(y));
     }
+    // RULE-EXCEPTION: R19, the parameter type of TES::Function1a2200 is unresolved; the cell pointer is passed as that type.
     if (localCell && g_tes->Function1a2200(reinterpret_cast<const Function1a2200Arg*>(localCell), false)) {
         dataHandler->UnloadCell(localCell);
     }
