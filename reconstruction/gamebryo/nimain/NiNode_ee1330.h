@@ -1,24 +1,24 @@
 // Source exposure: mixed (community headers, symbol tables, sibling source, and the pinned image listing).
 // Code origin: adapted in part from the community headers and the cited sibling bodies (Adapted bodies lines); the remaining bodies are original.
-// Declarations derived from powerof3/CommonLibSSE are GPL-3.0 (its licence).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Sibling pins: permitted by AGENTS.md ('Keep private inputs private'): momusdigital/fnv_decomp@2b07cb3e and momusdigital/f3_decomp@f5bac1b5, both CC0-1.0.
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00460000_o2.cpp:914 (similar body: NiMatrix3::operator*)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00520000_o2.cpp:45175 (similar body: NiPoint3::SqrLength)
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/bgsprimitive_ob1_variant.cpp:1369 (similar body: NiPoint3::SqrLength)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 include/NiPoint3.h:30 (similar body: NiPoint3::Dot)
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e include/NiPoint3.h:73 (similar body: NiPoint3::Dot)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/bsshaderlightingproperty.cpp:417 (similar body: NiPoint3::operator*)
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsshader/bsshaderlightingproperty.cpp:48 (similar body: NiPoint3::operator*)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_005c0000_o2.cpp:25372 (similar body: NiPoint3::operator-=)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 include/NiPoint3.h:16 (similar body: NiPoint3::operator+=)
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e include/NiPoint3.h:36 (similar body: NiPoint3::operator+=)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/bsshaderbloodsplatter.cpp:258 (similar body: NiPoint3::operator-)
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/tile_ob1_variant.cpp:1386 (similar body: NiPoint3::operator-)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceeffectsunbeams.cpp:194 (similar body: NiPoint3::operator-)
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsaudio/bsaudiomanager_ob1_variant.cpp:7 (similar body: NiPoint3::operator-)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00460000_o2.cpp:16753 (similar body: NiPoint3::operator+)
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/tile_ob1_variant.cpp:1387 (similar body: NiPoint3::operator+)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00460000_o2.cpp:914 (similar body: NiMatrix3::operator*; this body follows CommonLibSSE-NG)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00520000_o2.cpp:45175 (similar body: NiPoint3::SqrLength; this body follows CommonLibSSE-NG)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/bgsprimitive_ob1_variant.cpp:1369 (similar body: NiPoint3::SqrLength; this body follows CommonLibSSE-NG)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 include/NiPoint3.h:30 (similar body: NiPoint3::Dot; this body follows CommonLibSSE-NG)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e include/NiPoint3.h:73 (similar body: NiPoint3::Dot; this body follows CommonLibSSE-NG)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/bsshaderlightingproperty.cpp:417 (similar body: NiPoint3::operator*; this body follows CommonLibSSE-NG)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsshader/bsshaderlightingproperty.cpp:48 (similar body: NiPoint3::operator*; this body follows CommonLibSSE-NG)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_005c0000_o2.cpp:25372 (similar body: NiPoint3::operator-=; this body follows CommonLibSSE-NG)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 include/NiPoint3.h:16 (similar body: NiPoint3::operator+=; this body follows CommonLibSSE-NG)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e include/NiPoint3.h:36 (similar body: NiPoint3::operator+=; this body follows CommonLibSSE-NG)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/bsshaderbloodsplatter.cpp:258 (similar body: NiPoint3::operator-; this body follows CommonLibSSE-NG)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/tile_ob1_variant.cpp:1386 (similar body: NiPoint3::operator-; this body follows CommonLibSSE-NG)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceeffectsunbeams.cpp:194 (similar body: NiPoint3::operator-; this body follows CommonLibSSE-NG)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsaudio/bsaudiomanager_ob1_variant.cpp:7 (similar body: NiPoint3::operator-; this body follows CommonLibSSE-NG)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00460000_o2.cpp:16753 (similar body: NiPoint3::operator+; this body follows CommonLibSSE-NG)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/tile_ob1_variant.cpp:1387 (similar body: NiPoint3::operator+; this body follows CommonLibSSE-NG)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00760000_o2.cpp:105408 (similar body: NiMatrix3::GetCol)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e include/NiTArray.h:115 (similar bodies: NiTArray::Add, NiTArray::SetAtGrow)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e include/NiSwitchNode.h:18 (similar body: NiTArray::GetAt)
@@ -29,7 +29,7 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsshader/boltshader.cpp:59 (similar body: NiBound::SetCenterAndRadius)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 (similar body: NiPoint3::operator=)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 (similar body: TestBit)
-// Adapted bodies: NiPoint3::{operator+, operator-, operator+=, operator-=, operator*, Dot, SqrLength} (src/RE/N/NiPoint3.cpp), NiMatrix3::{Transpose, operator*, operator==} (src/RE/N/NiMatrix3.cpp), NiTransform::operator* (src/RE/N/NiTransform.cpp), NiTArray::~NiTArray (include/RE/N/NiTArray.h)
+// Adapted bodies: CharmedBaryon/CommonLibSSE-NG@b93280e: NiPoint3::{operator+, operator-, operator+=, operator-=, operator*, operator==, Dot, SqrLength, Length} (src/RE/N/NiPoint3.cpp), NiMatrix3::{Transpose, operator*, operator==} (src/RE/N/NiMatrix3.cpp), NiTransform::operator* (src/RE/N/NiTransform.cpp), NiTArray::~NiTArray (include/RE/N/NiTArray.h)
 // Adapted bodies: NiTArray::{Add, SetAtGrow, GetAt, SetAt}, NiTNewInterface::Deallocate, NiPoint3::operator=, NiMatrix3::GetCol, NiBound::SetCenterAndRadius, TestBit (sibling lines above; pins permitted in AGENTS.md, "Keep private inputs private")
 // NiNode, NiAVObject, NiObjectNET, NiObject, NiRefObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // NiPointer, NiTArray, NiTObjectArray, NiTNewInterface, CRC32Calculator: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -41,18 +41,19 @@
 // _refCount, name, controllers, extra, extraDataSize, maxSize, parent, parentIndex, unk03C, collisionObject, local, world, previousWorld, worldBound, flags, userData, fadeAmount, lastUpdatedFrameCounter, flags02, unk10A, children: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiNode::ProcessClone: CRASHLOGGER_PDB(59818@2026.10.24)
 // SetSize, radiusBits: GUESS(low); sibling headers declare the same names, and no body is taken from them
-// _data, _capacity, _freeIdx, _size, _growthSize, center, radius, time, next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// _data, _capacity, _freeIdx, _size, _growthSize, NiBound::center, NiBound::radius, time, next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // FlagByte, GetFlagBit, CloneNode, HasClone, cloneMapCapacity, cloneMapEnd, cloneMapEntries, lodMode: GUESS(low)
 // NiAVObject::CopyMembers, NiNode::CopyMembers: SYMBOLS(fo4-pdb); names permitted by the 2026-11-22 decision in docs/authorizations.md
 // NiNode::dtor_deleting: CRASHLOGGER_PDB(59818@2026.10.24)
 // unk10: GUESS(low)
 // Transpose, Invert: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiPoint3::operator+, NiPoint3::operator-, NiPoint3::operator+=, NiPoint3::operator*, NiPoint3::Dot, NiPoint3::SqrLength, NiTArray::Add, NiTArray::SetAtGrow, NiTArray::GetAt, NiTArray::SetAt, NiTNewInterface::Deallocate, NiBound::SetCenterAndRadius: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// NiMatrix3::operator*, NiMatrix3::GetCol, NiPoint3::operator+, NiPoint3::operator-, NiPoint3::operator+=, NiPoint3::operator-=, NiPoint3::operator*, NiPoint3::operator=, NiPoint3::Dot, NiPoint3::SqrLength, NiTArray::GetAt, NiTArray::SetAt, TestBit: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
+// NiPoint3::operator+, NiPoint3::operator-, NiPoint3::operator+=, NiPoint3::operator-=, NiPoint3::operator*, NiPoint3::operator==, NiPoint3::Dot, NiPoint3::SqrLength, NiPoint3::Length, NiMatrix3::Transpose, NiMatrix3::operator*, NiMatrix3::operator==, NiTransform::operator*, NiTArray::~NiTArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiTArray::Add, NiTArray::SetAtGrow, NiTArray::GetAt, NiTArray::SetAt, NiTNewInterface::Deallocate, NiBound::SetCenterAndRadius: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// NiMatrix3::GetCol, NiPoint3::operator=, NiTArray::GetAt, NiTArray::SetAt, TestBit: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
 // NiNode::DetachAllChildren, NiAVObject::UpdateObjectControllers: SYMBOLS(fo4-pdb); names permitted by the 2026-11-22 decision in docs/authorizations.md
 // Allocate, AsBhkAttachmentCollisionObject, AsBhkBlendCollisionObject, AsBhkLimitedHingeConstraint, AsBhkNiCollisionObject, AsBhkRigidBody, AsDynamicTriShape, AsFadeNode, AsGeometry, AsLinesGeom, AsMultiBoundNode, AsNiControllerManager, AsNiGeometry, AsNiTriBasedGeom, AsNiTriShape, AsNode, AsParticlesGeom, AsSegmentedTriShape, AsSubIndexTriShape, AsSwitchNode, AsTriShape, AsTriStrips, GetBlockAllocationSize, GetGroup, GetRTTI, GetStreamableRTTI, Length, LinkObject, PostLinkObject, RegisterStreamables, SaveBinary, SetGroup, Start, Stop, StreamCanSkip, Update, UpdateControllers: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiTArray::AddFirstEmpty, NiTArray::RemoveAll, NiTArray::GetSize, NiBound::GetRadius, NiBound::Merge: GUESS(low); sibling headers declare the same names, and no body is taken from them
-// NiTArray::InsertAt: CRASHLOGGER_PDB(59818@2026.10.24)
+// NiTArray::InsertAt: SYMBOLS(tesv-2013-map); names permitted by the 2026-11-22 decision in docs/authorizations.md
 // NiAVObject::Cull: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // NiNode::Functionee2d60, GetCenter, GetFlag, SetFlag, SetParent: GUESS(low)
 #pragma once
@@ -643,12 +644,6 @@ std::uint32_t NiTArray<T, Allocator>::InsertAt(std::uint32_t a_index, const T& a
     SetAtGrow(a_index, a_element);
     return a_index;
 }
-
-// The pointer-array specializations below are defined out of line in NiNode_ee1330.cpp.
-template <>
-void NiTArray<NiPointer<NiAVObject>, NiTNewInterface<NiPointer<NiAVObject>>>::SetAt(std::uint32_t a_index, const NiPointer<NiAVObject>& a_element);
-template <>
-std::uint32_t NiTArray<NiPointer<NiAVObject>, NiTNewInterface<NiPointer<NiAVObject>>>::InsertAt(std::uint32_t a_index, const NiPointer<NiAVObject>& a_element);
 
 template <class T>
 class NiTObjectArray : public NiTArray<T, NiTNewInterface<T>>

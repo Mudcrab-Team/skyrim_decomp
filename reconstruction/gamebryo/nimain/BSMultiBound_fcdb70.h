@@ -9,10 +9,9 @@
 // BSMultiBound, BSMultiBoundShape, BSMultiBoundAABB, BSMultiBoundOBB, BSMultiBoundSphere, BSMultiBoundCapsule, BSMultiBoundNode, BSMultiBoundRoom, BSNiNode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // NiTPointerList, NiBound, NiPointer, NiPoint3, NiMatrix3, NiTransform, NiFrustumPlanes, NiTListBase, NiTArray, NiTObjectArray, BSTArray, BSFixedString, unk64, unk03C, unk10A, unk68, unk6C, Transpose, Invert: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSMultiBoundRoom::portalList, BSMultiBoundRoom::occluderList, BSMultiBoundRoom::joinedMultiBoundList, BSMultiBoundRoom::lights: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSMultiBoundSphere::center, BSMultiBoundSphere::radius: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// BSMultiBoundSphere::center, BSMultiBoundSphere::radius: GUESS(low)
 // BSMultiBoundCapsule::pointA, BSMultiBoundCapsule::pointB, BSMultiBoundCapsule::radius: GUESS(low)
-// NiPlane, NiBinaryStream: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiTListItem: CRASHLOGGER_PDB(59818@2026.10.24) SYMBOLS(fo4-pdb); names permitted by the 2026-11-22 decision in docs/authorizations.md
+// NiPlane, NiBinaryStream, NiTListItem: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSMultiBoundShape::CopyMembers: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSNiNode::CopyMembers: GUESS(low)
 // BSCullingProcess, BSCPCullingType, BSPortal, BSOcclusionShape, BSLight, NiStream, NiCloningProcess, NiUpdateData, NiCullingProcess, NiTimeController, NiExtraData, NiCollisionObject, NiRTTI, NiObjectGroup, TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -166,8 +165,6 @@ static_assert(sizeof(NiPointer<NiRefObject>) == 0x8, "NiPointer size");
 template <class T>
 struct NiTListItem
 {
-    NiTListItem() noexcept : prev(nullptr) {}
-
     static void* operator new(std::size_t a_size)
     {
         return MemoryManager::Instance().Allocate(a_size, 0, false);

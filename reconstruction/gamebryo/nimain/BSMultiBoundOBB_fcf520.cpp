@@ -12,8 +12,6 @@
 // CI hash: 0xfd0740 ?MoveToWorld@BSMultiBoundOBB@@UEAA_NAEBUNiTransform@@@Z
 // 0xfcf780 BSMultiBoundOBB::Functionfcf780
 // CI hash: 0xfcf780 ?Functionfcf780@BSMultiBoundOBB@@SAPEAVNiObject@@XZ
-// 0xfd0af0 BSMultiBoundOBB::Functionfd0af0
-// CI hash: 0xfd0af0 ?Functionfd0af0@BSMultiBoundOBB@@QEBA_NXZ
 // 0xfd0ba0 BSMultiBoundOBB::Functionfd0ba0
 // CI hash: 0xfd0ba0 ?Functionfd0ba0@BSMultiBoundOBB@@SAPEAVNiObject@@XZ
 #include "BSMultiBoundOBB_fcf520.h"
@@ -58,24 +56,6 @@ bool BSMultiBoundOBB::MoveToWorld(const NiTransform& a_transform)
         size.z = fabsf(size.z);
     }
     unk64 = isAxisAligned;
-    return true;
-}
-
-// noinline: the CrashLogger PDB (59818@2026.10.24) lists Functionfd0af0 as a separate function.
-__declspec(noinline) bool BSMultiBoundOBB::Functionfd0af0() const
-{
-    const float sum0 = rotation.entry[1][0] + rotation.entry[0][0] + rotation.entry[2][0];
-    if (fabsf(sum0 - (-1.0f)) > 0.001f && fabsf(sum0 - 1.0f) > 0.001f) {
-        return false;
-    }
-    const float sum1 = rotation.entry[1][1] + rotation.entry[0][1] + rotation.entry[2][1];
-    if (fabsf(sum1 - (-1.0f)) > 0.001f && fabsf(sum1 - 1.0f) > 0.001f) {
-        return false;
-    }
-    const float sum2 = rotation.entry[1][2] + rotation.entry[0][2] + rotation.entry[2][2];
-    if (fabsf(sum2 - (-1.0f)) > 0.001f && fabsf(sum2 - 1.0f) > 0.001f) {
-        return false;
-    }
     return true;
 }
 
