@@ -23,9 +23,3 @@ public:
 };
 static_assert(offsetof(QueuedCharacter, unk2E0) == 0x2E0, "QueuedCharacter::unk2E0 offset");
 static_assert(offsetof(QueuedCharacter, unk2E8) == 0x2E8, "QueuedCharacter::unk2E8 offset");
-
-// RULE-EXCEPTION: R1, ODR: QueuedActor_198630.cpp defines this constructor out of line; units that include this header define it inline so that calls to it are expanded in place.
-inline QueuedActor::QueuedActor(BSPointerHandle<TESObjectREFR> a_ref, std::uint32_t a_priority) :
-    QueuedReference(a_ref, a_priority)
-{
-}
