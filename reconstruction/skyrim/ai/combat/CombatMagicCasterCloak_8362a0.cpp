@@ -9,5 +9,5 @@
 // held in a global float, otherwise 4.
 std::int32_t CombatMagicCasterCloak::Function8362a0()
 {
-    return static_cast<std::int32_t>(g_unk20A2A88 > target10->value38) + 4;
+    return static_cast<std::int32_t>(0.5f > target10->value38) + 4;
 }
