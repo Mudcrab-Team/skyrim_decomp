@@ -1,4 +1,5 @@
 // Source exposure: mixed (CommonLibSSE-NG declarations; CrashLogger PDB names; the pinned image listing).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original, from the pinned image listing.
 // Character::sub_1405FA460, CreateRefHandleId: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESForm::AddChange: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the slot at 0x50 of the vtable is the listing's

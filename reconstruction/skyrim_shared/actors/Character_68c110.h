@@ -1,4 +1,5 @@
 // Source exposure: binary-analysis (the pinned image listing).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original, from the pinned image listing.
 // ActorValueOwner, ActorValueOwner::GetActorValue, ActorValue, ActorValue::kAggression: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the member at 0xb8 and the slot are from the listing
 // Character, Function68c110, Function68c170, unk00, actorValueOwner, a_target, a_flag, a_value: GUESS(low)

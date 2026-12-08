@@ -1,4 +1,5 @@
 // Source exposure: binary-analysis (the pinned image listing).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original, from the pinned image listing.
 // Character::sub_1405F83C0: CRASHLOGGER_PDB(59818@2026.10.24)
 // processLevel: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); an AIProcess member in NG, here on ActorProcess at the offset the listing shows
