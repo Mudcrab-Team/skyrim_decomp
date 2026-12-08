@@ -45,7 +45,8 @@
 // AIProcess::GetVoiceRecoveryTime: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) GUESS(medium); NG declares it with an inline body and no address; that the callee at RVA 0x700100 is it is the guess
 // ActorValueStorage::GetModifiers: GUESS; callee at RVA 0x6e3500 that looks up the modifier block of one actor value
 // Licence: three member names come from powerof3/CommonLibSSE (GPL-3.0), so this file is GPL-3.0.
-// BSReadWriteLock BSReadLockGuard BSTSmartPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSReadWriteLock, BSReadLockGuard, BSTSmartPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); storage and helpers sized for the compared body
+// MountInteraction, MountInteraction::refCount, MountInteraction::Unk_04, ExtraDataList::lock: GUESS(low); the intrusive count at 0x08 and the read-write lock at 0x18 the compared body touches
 #pragma once
 
 #include <cstddef>
@@ -209,6 +210,7 @@ public:
     virtual void Unk_03();
     virtual bool Unk_04();
 
+    // volatile: _InterlockedExchangeAdd takes a volatile long* and the released pointer reloads the count.
     volatile long refCount;  // 08
     std::uint32_t unk0C;     // 0C
 };
@@ -231,8 +233,9 @@ public:
     T* ptr;  // 00
 };
 
-// ExtraDataList::GetMountInteraction: CRASHLOGGER_PDB(59818@2026.10.24); 0x18 bytes as in NG, members not modelled
-// MountInteraction: GUESS(low); the out parameter is modelled as a plain pointer
+// ExtraDataList::GetMountInteraction: CRASHLOGGER_PDB(59818@2026.10.24); the out parameter is a smart pointer to the mount interaction
+// ExtraDataList: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); 0x20 bytes in this build, the lock at 0x18 and the storage before it unmodelled
+// MountInteraction: GUESS(low); the intrusive-counted record held by the actor's extra-data entry
 class ExtraDataList {
 public:
     void GetMountInteraction(MountInteraction*& a_out);
@@ -246,6 +249,7 @@ public:
     std::uint8_t            unk00[0x18];
     mutable BSReadWriteLock lock;  // 18
 };
+static_assert(sizeof(ExtraDataList) == 0x20, "ExtraDataList size");
 
 class InventoryEntryData {
 public:

@@ -1,9 +1,10 @@
 // Source exposure: mixed (names and declarations from community headers; the listing of the pinned
 // image).
-// Code origin: original; the listing and community declarations only
+// Code origin: original except NiFile::seek, adapted from the sibling named under Adapted bodies.
 // Adapted bodies: NiFile::seek adapted from momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nisystem/console/nifile_console.cpp:172.
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nisystem/console/nifile_console.cpp:172
-// NiFile::seek: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0) CRASHLOGGER_PDB(59818@2026.10.24)
+// NiFile_Seek: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// NiFile::seek: CRASHLOGGER_PDB(59818@2026.10.24)
 // 0xeaf5b0 NiFile::good
 // 0xeadd20 NiFile::size
 // 0xeadc50 NiFile::seek

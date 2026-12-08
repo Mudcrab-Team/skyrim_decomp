@@ -1,12 +1,16 @@
 // Source exposure: mixed (local binary analysis and public names).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: Written for this reconstruction from the listing; names invented.
 // Origin: {"generator_family":"const-return","generator_version":"2","name_source":{"confidence":"low","kind":"guess","owner":"PlayerCharacter","rationale":"vtable owner and slot; method spelling invented","slot":8},"template_digest":"df32415c55896040a11705484c0f0da5801925ec042c4cc3a23c954179756459"}
 // Adapted bodies: none. Body synthesized from the bounded leaf template.
 // PlayerCharacter: EXE_RTTI
 // Slot8: GUESS(low)
 // Function75d390, Function5d2080, unknown98, Function6972a0: GUESS(low)
-// member, padding, Function1e6030, flags10, currentProcess, Get3D: GUESS(low); storage names invented for the measured member offset
-// ActorProcess, NiAVObject, NiNode, parent, Function727420: STANDIN GUESS(low)
+// member, padding, Function1e6030, flags10: GUESS(low); storage names invented for the measured member offset
+// currentProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG names the member in Actor, the offset 0xf8 is measured here and the process type is a stand-in
+// Get3D2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG's virtual TESObjectREFR::Get3D2 at vtable slot 0x70
+// ActorProcess, NiAVObject, NiNode, Function727420: STANDIN GUESS(low)
+// parent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG's NiAVObject::parent at 0x30
 // Function758680, Function69dcd0, Function3a4e00, g_unk209f3f8, g_unk209f410, g_unk209a548, TESNPC: GUESS(low)
 #pragma once
 #include <cstddef>
@@ -48,11 +52,13 @@ struct SelectionEntry
 };
 static_assert(sizeof(SelectionEntry) == 12, "SelectionEntry size");
 
+class NiNode;
+
 class NiAVObject
 {
 public:
-    std::uint8_t pad00[0x30];  // 00
-    NiAVObject* parent;        // 30
+    std::uint8_t unk00[0x30];  // 00
+    NiNode* parent;            // 30
 };
 static_assert(offsetof(NiAVObject, parent) == 0x30, "NiAVObject::parent offset");
 
@@ -67,30 +73,32 @@ class ActorProcess
 {
 public:
     NiNode* Function727420(std::int32_t a_index) const;
-    // FadeOut: name from the AIProcess sibling reconstruction; this stub only needs the symbol to tail-call RVA 0x6fe0b0.
+    // FadeOut: GUESS(low); forwards the actor, fade trigger and teleport flag to the active process.
     void FadeOut(Actor* a_actor, TESObjectREFR* a_trigger, bool a_teleport);
 };
 
+// PlayerCharacter::vslot00 to vslot07, Slot8, vslot09 to vslot6F: GUESS(low); placeholder virtual slots so that Get3D2 sits at vtable offset 0x380
 // Slot8: GUESS(low); method name inferred from vtable owner and slot
 class PlayerCharacter
 {
 public:
+    virtual void vslot00(); virtual void vslot01(); virtual void vslot02(); virtual void vslot03();
+    virtual void vslot04(); virtual void vslot05(); virtual void vslot06(); virtual void vslot07();
     virtual std::uint8_t Slot8() const;
-    virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
-    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
-    virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
-    virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47();
-    virtual void v48(); virtual void v49(); virtual void v50(); virtual void v51(); virtual void v52(); virtual void v53(); virtual void v54(); virtual void v55();
-    virtual void v56(); virtual void v57(); virtual void v58(); virtual void v59(); virtual void v60(); virtual void v61(); virtual void v62(); virtual void v63();
-    virtual void v64(); virtual void v65(); virtual void v66(); virtual void v67(); virtual void v68(); virtual void v69(); virtual void v70(); virtual void v71();
-    virtual void v72(); virtual void v73(); virtual void v74(); virtual void v75(); virtual void v76(); virtual void v77(); virtual void v78(); virtual void v79();
-    virtual void v80(); virtual void v81(); virtual void v82(); virtual void v83(); virtual void v84(); virtual void v85(); virtual void v86(); virtual void v87();
-    virtual void v88(); virtual void v89(); virtual void v90(); virtual void v91(); virtual void v92(); virtual void v93(); virtual void v94(); virtual void v95();
-    virtual void v96(); virtual void v97(); virtual void v98(); virtual void v99(); virtual void v100(); virtual void v101(); virtual void v102(); virtual void v103();
-    virtual void v104(); virtual void v105(); virtual void v106(); virtual void v107(); virtual void v108(); virtual void v109(); virtual void v110(); virtual void v111();
-    virtual NiAVObject* Get3D();  // 70 (0x380)
+    virtual void vslot09(); virtual void vslot0A(); virtual void vslot0B(); virtual void vslot0C(); virtual void vslot0D(); virtual void vslot0E(); virtual void vslot0F();
+    virtual void vslot10(); virtual void vslot11(); virtual void vslot12(); virtual void vslot13(); virtual void vslot14(); virtual void vslot15(); virtual void vslot16(); virtual void vslot17();
+    virtual void vslot18(); virtual void vslot19(); virtual void vslot1A(); virtual void vslot1B(); virtual void vslot1C(); virtual void vslot1D(); virtual void vslot1E(); virtual void vslot1F();
+    virtual void vslot20(); virtual void vslot21(); virtual void vslot22(); virtual void vslot23(); virtual void vslot24(); virtual void vslot25(); virtual void vslot26(); virtual void vslot27();
+    virtual void vslot28(); virtual void vslot29(); virtual void vslot2A(); virtual void vslot2B(); virtual void vslot2C(); virtual void vslot2D(); virtual void vslot2E(); virtual void vslot2F();
+    virtual void vslot30(); virtual void vslot31(); virtual void vslot32(); virtual void vslot33(); virtual void vslot34(); virtual void vslot35(); virtual void vslot36(); virtual void vslot37();
+    virtual void vslot38(); virtual void vslot39(); virtual void vslot3A(); virtual void vslot3B(); virtual void vslot3C(); virtual void vslot3D(); virtual void vslot3E(); virtual void vslot3F();
+    virtual void vslot40(); virtual void vslot41(); virtual void vslot42(); virtual void vslot43(); virtual void vslot44(); virtual void vslot45(); virtual void vslot46(); virtual void vslot47();
+    virtual void vslot48(); virtual void vslot49(); virtual void vslot4A(); virtual void vslot4B(); virtual void vslot4C(); virtual void vslot4D(); virtual void vslot4E(); virtual void vslot4F();
+    virtual void vslot50(); virtual void vslot51(); virtual void vslot52(); virtual void vslot53(); virtual void vslot54(); virtual void vslot55(); virtual void vslot56(); virtual void vslot57();
+    virtual void vslot58(); virtual void vslot59(); virtual void vslot5A(); virtual void vslot5B(); virtual void vslot5C(); virtual void vslot5D(); virtual void vslot5E(); virtual void vslot5F();
+    virtual void vslot60(); virtual void vslot61(); virtual void vslot62(); virtual void vslot63(); virtual void vslot64(); virtual void vslot65(); virtual void vslot66(); virtual void vslot67();
+    virtual void vslot68(); virtual void vslot69(); virtual void vslot6A(); virtual void vslot6B(); virtual void vslot6C(); virtual void vslot6D(); virtual void vslot6E(); virtual void vslot6F();
+    virtual NiAVObject* Get3D2();  // slot 0x70
 
     void Function1e6030(bool a_set);
 
@@ -99,7 +107,6 @@ public:
     std::uint32_t flags10;  // 10
     void Function75d390();
     static float Function41f410(float a_value, bool a_flag);
-    static bool Function9d1a40(PlayerCharacter* a_ref, struct TESForm9d1a40* a_form, struct ScriptErrorLogger* a_logger, std::uint32_t a_stackID);
     std::uint32_t* Function756cb0(std::uint32_t* a_out) const;
     std::int32_t Function6972a0(NiAVObject* a_node);
     bool Function758680(void* a_actor, std::uint32_t a_value);
@@ -112,7 +119,7 @@ public:
     MagicTargetPrefix magicTarget;  // a0
     std::uint8_t padB8[0xf8 - 0xb8];  // b8
     ActorProcess* currentProcess;     // f8
-    std::uint8_t pad100[0x7ec - 0x100];  // 100
+    std::uint8_t unk100[0x7ec - 0x100];  // 100
     // selectionEntries: GUESS(low); 15 records of 12 bytes ending at selectedIndex, base inferred from stride and bound.
     SelectionEntry selectionEntries[15];  // 7ec
     // selectedIndex: GUESS(low); measured offset, invented name.
@@ -127,26 +134,8 @@ static_assert(offsetof(PlayerCharacter, sleepSeconds) == 0x8f4, "runtime word of
 static_assert(offsetof(PlayerCharacter, selectedIndex) == 0x8a0, "selected index offset");
 static_assert(sizeof(PlayerCharacter) == 0x8f8, "PlayerCharacter size");
 
-// Function5d2080: GUESS(low); declared only, the target tail-jumps to RVA 0x5d2080.
+// Function5d2080: GUESS(low); declared only, called by Function75d390.
 void Function5d2080(MagicTargetPrefix* a_target, float a_value);
-
-struct TESForm9d1a40
-{
-    std::uint8_t pad00[0x1A];  // 00
-    std::uint8_t formType;     // 1A
-};
-
-struct ScriptErrorLogger
-{
-    virtual void Unk_00();
-    virtual void Unk_01();
-    virtual void Log(const char* a_msg, std::uint32_t a_stackID, std::uint32_t a_severity);
-};
-
-extern PlayerCharacter* g_thePlayer;
-extern const char kMsgNullRef[];
-extern const char kMsgNullForm[];
-extern const char kMsgNotActor[];
 
 class TESNPC;
 TESNPC* Function69dcd0(const void* a_actor);  // bound: 0x69dcd0

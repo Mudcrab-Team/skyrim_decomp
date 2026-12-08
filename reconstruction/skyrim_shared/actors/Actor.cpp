@@ -18,10 +18,14 @@
 // 0x6d2f90 Actor::Function6d2f90
 #include "Actor.h"
 
+// kMountInteractionExtraDataType: GUESS(low); the extra-data type Function6d2f90 looks up.
+constexpr unsigned int kMountInteractionExtraDataType = 0xA9;
+
+// Returns true when the mount-interaction extra data is present and its slot-4 test passes.
 bool Actor::Function6d2f90()
 {
     BSTSmartPointer<MountInteraction> interaction;
-    return extraList.HasType(0xA9) && TESObjectREFR::GetMountInteraction(interaction) && interaction.ptr->Unk_04();
+    return extraList.HasType(kMountInteractionExtraDataType) && TESObjectREFR::GetMountInteraction(interaction) && interaction.ptr->Unk_04();
 }
 
 bool Actor::GetMountInteraction(MountInteraction*& a_out)

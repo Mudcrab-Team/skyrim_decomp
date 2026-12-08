@@ -10,10 +10,8 @@
 // 0x75d390 PlayerCharacter::Function75d390
 // Code origin: Function75d390 original reconstruction from the pinned listing and community declarations (names only); no adapted body; original; Slot8 from template and Function1e6030 from the listing
 // 0x756cb0 PlayerCharacter::Function756cb0
-// 0x9d1a40 PlayerCharacter::Function9d1a40
 // 0x6972a0 PlayerCharacter::Function6972a0
 // 0x758680 PlayerCharacter::Function758680
-// Drafted by v-macrev, assisted by claude-sonnet-5-5.
 #include "PlayerCharacter.h"
 // Slot8: GUESS(low); method name inferred from vtable owner and slot
 std::uint8_t PlayerCharacter::Slot8() const
@@ -52,33 +50,19 @@ std::uint32_t* PlayerCharacter::Function756cb0(std::uint32_t* a_out) const
     return a_out;
 }
 
-bool PlayerCharacter::Function9d1a40(PlayerCharacter* a_ref, TESForm9d1a40* a_form, ScriptErrorLogger* a_logger, std::uint32_t a_stackID)
-{
-    if (a_ref) {
-        if (a_form) {
-            if (a_ref == g_thePlayer || (a_form->formType == 0x3E ? a_form : nullptr) != nullptr) {
-                return true;
-            }
-            a_logger->Log(kMsgNotActor, a_stackID, 2);
-        } else {
-            a_logger->Log(kMsgNullForm, a_stackID, 2);
-        }
-    } else {
-        a_logger->Log(kMsgNullRef, a_stackID, 2);
-    }
-    return false;
-}
+// kRootEntryCount: GUESS(low); the number of process-root entries Function6972a0 scans.
+constexpr std::int32_t kRootEntryCount = 6;
 
-// Walks up from a_node to the actor's 3D root and returns the matching damage root index, or -1.
+// Walks up from a_node to the actor's 3D root and returns the index of the matching entry, or -1.
 std::int32_t PlayerCharacter::Function6972a0(NiAVObject* a_node)
 {
     if (!a_node || !currentProcess) {
         return -1;
     }
 
-    NiAVObject* root = Get3D();
+    NiAVObject* root = Get3D2();
     while (a_node && a_node != root) {
-        for (std::int32_t i = 0; i < 6; ++i) {
+        for (std::int32_t i = 0; i < kRootEntryCount; ++i) {
             if (currentProcess->Function727420(i) == a_node) {
                 return i;
             }
