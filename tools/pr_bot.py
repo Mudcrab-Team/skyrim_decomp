@@ -647,6 +647,25 @@ def settled(state, pr=None, code=None, leak_policy=None):
     return state.get('merged') or (state.get('summary') or {}).get('blocked') != 'record'
 
 
+# Finished outcomes the author must act on (a push): a conflict the bot could not merge away and a red check job.
+AUTHOR_WAITS = frozenset({'conflict', 'ci', 'check-ci', 'scope-ci', 'mapping-ci'})
+
+
+def waits_on_author(state, code=None):
+    """True when the bot does nothing more on this head until its author acts, so it must not hold a capped claim.
+
+    That is a self-review hold, a finished head blocked on AUTHOR_WAITS, or a rejection by the running revision
+    `code`. A merge, a head still in work and an outcome the bot or the maintainer must act on do not qualify.
+    """
+    summary = state.get('summary') or {}
+    if summary.get('blocked') == 'self-review':
+        return True
+    rejected = rejection_info(state)
+    if rejected.get('reason') and code and rejected.get('code') == code:
+        return True
+    return bool(state.get('done')) and not state.get('merged') and summary.get('blocked') in AUTHOR_WAITS
+
+
 def failure_record(previous, signature, now, post=False):
     """The failure ledger for one head after one more failure with `signature`.
 
@@ -2421,17 +2440,37 @@ class Bot:
         number, head = pr['number'], pr['headRefOid']
         state = State(self.work / ('dry' if self.dry_run else 'state'), number, head)
         summary = dict(pr=number, head=head, blocked='self-review', self_review=status, merge=False, verdicts={})
-        state.set('summary', summary)
         if not self.dry_run:
             text = (f'The author’s self-review is {status}. Post a separate ready v2 self-review for this head '
                     f'before review. Run `python3 tools/contrib.py self-review {number}` for the brief.')
             if notice := state.get('self_review_notice'):
                 text += f'\n\n{notice}'
             self.say(number, sticky_body(head, text))
+        # Saved only once said: a recheck skips a head whose saved verdict is unchanged, so a hold saved before a
+        # failed edit was never said at all.
+        state.set('summary', summary)
         # A PR waiting on its author must not hold one of the operator's capped claims.
         if release and self.pr_claims is not None and not self.dry_run:
             self.pr_claims.release(number, missing_ok=True)
         return summary
+
+    def give_back_waiting_claim(self, pr):
+        """Release the operator's claim on a head that now waits on its author (`waits_on_author`).
+
+        True when a claim was released. A failure is printed and the claim kept: the poll's sweep at the claim cap
+        tries again, so one failed call cannot hold a cap slot for the whole lapse time.
+        """
+        if self.pr_claims is None or self.dry_run:
+            return False
+        number = pr['number']
+        if not waits_on_author(State(self.work / 'state', number, pr['headRefOid']), self.code_sha):
+            return False
+        try:
+            return bool(self.pr_claims.release(number, missing_ok=True))
+        except (pr_claims.ClaimError, Stop, subprocess.SubprocessError, OSError, ValueError) as exc:
+            print(f'{stamp()} pr {number}: could not give back the claim of a head waiting on its author '
+                  f'({type(exc).__name__}: {exc})', file=sys.stderr, flush=True)
+            return False
 
     def check_head(self, number, head, stage):
         """Raise HeadMoved when the PR's head is no longer `head`; one REST call, made before an expensive stage.
@@ -6204,6 +6243,12 @@ COMPARE_WORKERS = 4
 EXTRA_SLOT_LOAD_FACTOR = 2
 BASE_SLOTS = 2
 HASH_YIELD_AFTER = 120  # seconds a PR may hold a slot on the hash check while another PR is ready
+# Self-review rechecks are GitHub and Git reads on their own lane, never a compile slot; this bounds the lane's
+# threads and how many held heads it queues at once, so a long list of holds cannot flood it.
+RECHECK_WORKERS = 2
+RECHECK_QUEUE = 8
+# PR numbers named in the poll's claim-cap line; the count is always given in full.
+CAP_LINE_NUMBERS = 20
 
 
 def mark_owner_reconstruction(bot, prs, known):
@@ -6315,8 +6360,35 @@ def awaiting_self_review(state):
     return ((state.get('summary') or {}).get('blocked') == 'self-review')
 
 
+def holds_claim(bot, pr):
+    """True when the listing shows the PR assigned to this bot's login."""
+    return any(pr_claims.login(who) == bot.login for who in pr.get('assignees') or [])
+
+
+def at_cap(bot, prs, inflight, refusal, waiting):
+    """At the operator's claim cap: give back claims on listed heads that wait on their authors, and say who waits.
+
+    A PR left unclaimed gets no sticky (a write needs the claim), so this line is what shows the cap is the
+    reason. Released claims make room for the next tick. A PR in work keeps its claim.
+    """
+    freed = []
+    for pr in prs:
+        if pr['number'] not in inflight and holds_claim(bot, pr) and bot.give_back_waiting_claim(pr):
+            freed.append(pr['number'])
+    named = ', '.join(f'#{n}' for n in waiting[:CAP_LINE_NUMBERS]) + (' ...' if len(waiting) > CAP_LINE_NUMBERS else '')
+    print(f'{stamp()} poll: {refusal}; {len(waiting)} PR(s) wait for a claim{": " + named if waiting else ""}; '
+          f'gave back {len(freed)} claim(s) of heads waiting on their authors'
+          f'{": " + ", ".join(f"#{n}" for n in freed) if freed else ""}', flush=True)
+    return freed
+
+
 def recheck_self_review(slots, gh, pr):
-    """A head last held for its self-review is re-checked unclaimed; only a ready one goes on to a claim."""
+    """A head last held for its self-review is re-checked on the recheck lane, with reads only and no compile.
+
+    An unchanged verdict ends here, unclaimed. A changed verdict that is still not ready is said in the sticky
+    under a claim that the hold gives back at once. A ready one has its hold cleared, so the next tick admits
+    the head like any other: on a compile slot, with a claim, and counted against the pool.
+    """
     slot = slots.get()
     try:
         pr = current(slot, pr)
@@ -6324,11 +6396,23 @@ def recheck_self_review(slots, gh, pr):
             return
         verdict, _ = slot.self_review_status(pr)
         state = State(slot.work / ('dry' if slot.dry_run else 'state'), pr['number'], pr['headRefOid'])
-        if verdict != 'ready' and (state.get('summary') or {}).get('self_review') == verdict:
+        if verdict == 'ready':
+            state.drop('summary')
+            gh.succeeded()
+            print(f'{stamp()} pr {pr["number"]}: self-review ready; queued for review', flush=True)
+            return
+        if (state.get('summary') or {}).get('self_review') == verdict:
             gh.succeeded()
             return
-        # A changed verdict goes through the claimed path: the sticky edit needs the claim, and a hold returns it.
-        acquired = slot.pr_claims.take(pr['number']) if slot.pr_claims is not None else None
+        # The sticky edit needs the claim, and the hold returns it.
+        with slot.claim_pr(pr):
+            try:
+                slot.check_self_review(pr, state)
+            except SelfReviewHold as exc:
+                slot.hold_for_self_review(pr, str(exc), release=True)
+            else:  # ready between the two reads
+                state.drop('summary')
+        gh.succeeded()
     except pr_claims.ClaimError as exc:
         print(f'{stamp()} poll: {exc}', flush=True)
         return
@@ -6343,7 +6427,6 @@ def recheck_self_review(slots, gh, pr):
         return
     finally:
         slots.put(slot)
-    work_one(slots, gh, pr, acquired=acquired)
 
 
 def work_one(slots, gh, pr, only_conflicting=False, acquired=None):
@@ -6364,7 +6447,11 @@ def work_one(slots, gh, pr, only_conflicting=False, acquired=None):
                 raise
             except (Stop, subprocess.SubprocessError, OSError, ValueError, KeyError) as exc:
                 print(f'{stamp()} pr {pr["number"]}: warm: {type(exc).__name__}: {exc}', file=sys.stderr, flush=True)
-            result = slot.attempt(pr)
+            try:
+                result = slot.attempt(pr)
+            finally:
+                # Also after a rejection, which raises; a head that waits on its author holds no capped claim.
+                slot.give_back_waiting_claim(pr)
         if result is not None:
             gh.succeeded()
             # The state of a finished PR is large and was printed again every tick; the summary says what happened.
@@ -6512,6 +6599,11 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
     # does not wait for a compile slot that outside PRs and long owner PRs keep busy.
     merge_slots = queue.Queue()
     merge_slots.put(bot.for_slot('merge'))
+    # A head held for its self-review is re-checked with reads only on its own lane, so neither busy compile slots
+    # nor the claim cap keep a newly posted self-review waiting.
+    recheck_slots = queue.Queue()
+    for index in range(RECHECK_WORKERS):
+        recheck_slots.put(bot.for_slot(f'recheck-{index}'))
     refilled = None
     retried = None
     swept = None
@@ -6520,7 +6612,8 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
     reconstruction_heads = {}  # (number, head) -> whether an owner PR changes only reconstruction/
     directory = bot.work / ('dry' if bot.dry_run else 'state')
     with (ThreadPoolExecutor(max_workers=workers) as pool, ThreadPoolExecutor(max_workers=1) as conflict_pool,
-          ThreadPoolExecutor(max_workers=1) as merge_pool, ThreadPoolExecutor(max_workers=1) as maint_pool):
+          ThreadPoolExecutor(max_workers=1) as merge_pool, ThreadPoolExecutor(max_workers=1) as maint_pool,
+          ThreadPoolExecutor(max_workers=RECHECK_WORKERS) as recheck_pool):
         turn = 0
         while rounds is None or turn < rounds:
             turn += 1
@@ -6585,10 +6678,10 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
             now = time.time()
             bot.demand[0] = 0
             leak_policy = bot.leak_policy
-            at_claim_limit = False
+            at_claim_limit = None  # the refusal, once a claim hits the operator's cap this tick
+            waiting_for_claim = []
+            rechecks = sum(executor is recheck_pool for executor in fast_lanes.values())
             for pr in outside_first(pollable(prs, bot.maintainers), bot.maintainers):
-                if at_claim_limit and not any(pr_claims.login(who) == bot.login for who in pr.get('assignees') or []):
-                    continue
                 state = State(directory, pr['number'], pr['headRefOid'])
                 ledger = state.get('failure') or {}
                 # Rejections by this revision skip warming and queueing to avoid redundant GitHub calls.
@@ -6597,6 +6690,15 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                         or bot.already_rejected(pr) or bot.bot_error_blocked(pr)):
                     continue
                 number = pr['number']
+                if awaiting_self_review(state):
+                    if rechecks < RECHECK_QUEUE:
+                        inflight[number] = recheck_pool.submit(recheck_self_review, recheck_slots, gh, pr)
+                        fast_lanes[number] = recheck_pool
+                        rechecks += 1
+                    continue
+                if at_claim_limit and not holds_claim(bot, pr):
+                    waiting_for_claim.append(number)
+                    continue
                 internal = is_maintainer(pr, bot.maintainers)
                 if pr.get('mergeable') == 'CONFLICTING':
                     executor, lane = conflict_pool, conflict_slots
@@ -6610,14 +6712,11 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                     continue
                 if executor in fast_lanes.values():
                     continue
-                if awaiting_self_review(state):
-                    inflight[number] = executor.submit(recheck_self_review, lane, gh, pr)
-                    continue
                 try:
                     acquired = bot.pr_claims.take(number) if bot.pr_claims is not None else None
                 except pr_claims.ClaimLimit as exc:
-                    at_claim_limit = True
-                    print(f'{stamp()} poll: {exc}', flush=True)
+                    at_claim_limit = exc
+                    waiting_for_claim.append(number)
                     continue
                 except pr_claims.ClaimError as exc:
                     print(f'{stamp()} poll: {exc}', flush=True)
@@ -6634,6 +6733,8 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                         owner_on_pool.add(number)
                 else:
                     fast_lanes[number] = executor
+            if at_claim_limit:
+                at_cap(bot, prs, inflight, at_claim_limit, waiting_for_claim)
             sleep(interval)
         for future in list(inflight.values()):
             future.result()
