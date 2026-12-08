@@ -1,7 +1,5 @@
 // Source exposure: mixed (binary-analysis of the pinned image, community-headers).
 // Code origin: original declarations incorporating the labelled community types and observed list layout.
-// Adapted bodies: BSReadLockGuard::BSReadLockGuard from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp:116 (MIT)
-// BSReadLockGuard, BSReadLockGuard::BSReadLockGuard, BSReadLockGuard::~BSReadLockGuard: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESQuest, ::QConditions, ::GetFormEditorID, ::FinishLoadGame, ::InitializeData, ::instanceData, ::currentInstanceID, ::aliases, ::data, ::eventID, ::objConditions, ::currentStage, ::alreadyRun, ::formEditorID, ::startEventData, ::promoteTask, ::promotedRefs, ::pad054, ::pad0E4, ::pad22B, ::pad22C: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESQuest::~TESQuest: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared out of line, the target's deleting destructor calls the plain one
@@ -19,14 +17,18 @@
 // BGSStoryManagerTreeVisitor, BGSStoryManagerTreeVisitor::VisitControl: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the type is needed for the slot signature
 // BGSStoryManagerTreeForm::AcceptVisitor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; slot 3E, only the slot matters here
 // TESCondition, TESCondition::head: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); one pointer
-// TESQuestStage, QUEST_STAGE_DATA and index: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// QUEST_STAGE_DATA, QUEST_STAGE_DATA::index: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESQuestStage: GUESS(low); global stand-in for NG's nested type, layout measured from the listing
 // TESQuest::FindStage, TESQuest::executedStages: CRASHLOGGER_PDB(59818@2026.10.24)
+// TESQuest::unk0A0: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); name only, the table type is the stand-in below
+// TESQuest::Function3d5df0, ::aliasMapLock, BSTHashMap, BSTHashMap::Entry, ::iterator, ::begin, ::end: GUESS(low); placeholder names for the measured 0xA0 and 0xD0 members
 // TESQuest::StageEntry and embedded head: OBSERVED
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "bscore/BSReadWriteLock.h"
 #include "skyrim_shared/forms/TESForm.h"
 
 class BGSStoryManagerTreeVisitor {
@@ -81,33 +83,6 @@ public:
 };
 static_assert(sizeof(BSString) == 0x10, "layout");
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockForRead();
-
-    std::uint32_t threadID;  // 00
-    std::uint32_t lock;      // 04
-};
-static_assert(sizeof(BSReadWriteLock) == 0x8, "layout");
-
-class BSReadLockGuard {
-public:
-    explicit BSReadLockGuard(BSReadWriteLock& a_lock) : _lock(&a_lock)
-    {
-        _lock->LockForRead();
-    }
-    ~BSReadLockGuard()
-    {
-        if (_lock) {
-            _lock->UnlockForRead();
-        }
-    }
-
-private:
-    BSReadWriteLock* _lock;
-};
-
 template <class Key, class Value>
 class BSTHashMap {
 public:
@@ -136,6 +111,10 @@ public:
 
         bool operator!=(const iterator& a_rhs) const { return _cur != a_rhs._cur; }
 
+        // A cursor the table has not run past points at an entry.
+        explicit operator bool() const { return _cur != nullptr; }
+
+    private:
         Entry* _cur;
         Entry* _end;
     };

@@ -58,15 +58,15 @@ void TESQuest::InitializeData()
     alreadyRun = false;
 }
 
-// Code origin: original reconstruction from the pinned image listing
+// True when the alias map holds the given value; the read lock spans the scan.
 bool TESQuest::Function3d5df0(void* a_arg) const
 {
     BSReadLockGuard guard(aliasMapLock);
     bool found = false;
     for (auto it = unk0A0.begin(); it != unk0A0.end() && !found; ) {
         void* val = nullptr;
-        if (it._cur) {
-            val = it._cur->value;
+        if (it) {
+            val = it->value;
         }
         ++it;
         if (val && val == a_arg) {

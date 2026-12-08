@@ -39,6 +39,7 @@ struct Function15689c0Arg
 // The shader's dirty-bit words and the render state the two compared functions read and write.
 // g_shaderDirtyFlags, g_shaderDirtyFlags2, g_shaderState*, g_shaderPtr*, g_renderTargetTable,
 // g_depthStencilEntries, g_shaderState3331F72: GUESS(low); globals at the addresses the listing reads.
+// g_shaderDirtyFlags, g_shaderDirtyFlags2, g_shaderState20CFC88, ::20CFC8C, ::20CFC90, ::20CFC94, ::20CFCA0, ::20CFCA4, ::20CFCB0, ::20CFCB4, ::20D9140, g_shaderPtr20CFD50, ::20CFD58, ::20CFD60, ::20CFD70, g_renderTargetTable, g_depthStencilEntries, g_shaderState3331F72: GUESS(low); engine state at the addressed data RVAs, purposes unrecovered
 extern std::uint32_t g_shaderDirtyFlags;
 extern std::uint32_t g_shaderDirtyFlags2;
 extern std::uint32_t g_shaderState20CFCA0;

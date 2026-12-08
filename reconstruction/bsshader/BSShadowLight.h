@@ -1,7 +1,8 @@
 // Source exposure: mixed (local binary analysis and public names).
 // Code origin: original declarations from local binary analysis.
 // Origin: {"generator_family":"const-return","generator_version":"2","name_source":{"confidence":"medium","kind":"public","repository":"CharmedBaryon/CommonLibSSE-NG","revision":"b93280e832f263dbef44e44cbe2936622a02f91a","source":"ng-slot"},"template_digest":"df32415c55896040a11705484c0f0da5801925ec042c4cc3a23c954179756459"}
-// Adapted bodies: none. Body synthesized from the bounded leaf template.
+// Adapted bodies: NiPointer<NiRefObject>::~NiPointer follows the sibling line cited below (CC0-1.0); the remaining bodies are the bounded leaf stubs or written from the listing.
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/nimain/nipersistentsrctexturerendererdata.cpp:900
 // BSShadowLight: EXE_RTTI
 // Unk_03: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // member, padding: GUESS(low); storage names invented for the measured member offset
@@ -10,7 +11,7 @@
 #include <cstdint>
 // Unk_03: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // shadowLightDefault, shadowLightCurrent: GUESS(low); a read-only default at RVA 0x20d9008 copied into a global at RVA 0x34869c0
-// NiRefObject, NiPointer, ShadowMapEntry, ShadowMapArray, BSTArrayHeap_Release_ce0ed0, Function155d970: GUESS(low)
+// NiRefObject, NiPointer, ShadowMapEntry, ShadowMapArray, BSTArrayHeap_Release_ce0ed0, Function155d970: GUESS(low) STANDIN
 extern const std::uint32_t shadowLightDefault;
 extern std::uint32_t shadowLightCurrent;
 
@@ -19,7 +20,7 @@ class NiRefObject
 public:
     virtual ~NiRefObject();
     virtual void DeleteThis();
-    long refCount;  // 08
+    long refCount;  // 08; long is the operand width _InterlockedDecrement takes
 };
 
 template <class T>
@@ -32,17 +33,17 @@ public:
 
 struct ShadowMapEntry
 {
-    std::uint8_t             pad00[0x40];  // 00
+    std::uint8_t             unk00[0x40];  // 00
     NiPointer<NiRefObject>   ptr40;        // 40
     NiPointer<NiRefObject>   ptr48;        // 48
-    std::uint8_t             pad50[0xF0 - 0x50];  // 50
+    std::uint8_t             unk50[0xF0 - 0x50];  // 50
 };
 static_assert(sizeof(ShadowMapEntry) == 0xF0, "ShadowMapEntry size");
 
 struct ShadowMapArray
 {
     ShadowMapEntry* data;   // 00
-    std::uint64_t   pad08;  // 08
+    std::uint64_t   unk08;  // 08
     std::uint32_t   size;   // 10
 };
 

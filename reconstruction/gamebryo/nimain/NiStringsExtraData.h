@@ -4,7 +4,8 @@
 // NiStringsExtraData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // NiStringsExtraData::GetRTTI: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiStringsExtraData::CopyMembers: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// NiStringsExtraData::size, ::strings: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nimain/nistringsextradata.cpp:74
+// NiStringsExtraData::size, ::value: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiRTTI_NiStringsExtraData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); RTTI object bound by hint to its data address
 #pragma once
 
@@ -25,7 +26,7 @@ public:
     void CopyMembers(NiStringsExtraData* a_dest);  // compared: 0xeee690
 
     std::uint32_t size;     // 18
-    std::uint32_t pad1C;    // 1C
-    char**        strings;  // 20
+    std::uint32_t unk1C;    // 1C
+    char**        value;    // 20
 };
 static_assert(sizeof(NiStringsExtraData) == 0x28, "NiStringsExtraData size");

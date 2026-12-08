@@ -20,23 +20,25 @@ void TESObjectLAND::SetAltered(bool a_set)
     }
 }
 
-inline float TESObjectLAND::GetTexturePercent(std::uint8_t a_quad, std::uint16_t a_idx, std::uint16_t a_texIdx) const
+// Weight of one texture channel at one vertex of one quadrant, as a fraction of full weight.
+float TESObjectLAND::GetTexturePercent(std::uint8_t a_quad, std::uint16_t a_idx, std::uint16_t a_texIdx) const
 {
     float pct = 0.0f;
     if (a_quad < 4 && a_idx < 289 && a_texIdx < 5 && loadedData) {
-        pct = static_cast<float>(loadedData->texturePercents[a_quad][a_idx][a_texIdx]) * (1.0f / 255.0f);
+        pct = static_cast<float>(loadedData->percents[a_quad][a_idx][a_texIdx]) * (1.0f / 255.0f);
     }
     return pct;
 }
 
+// Make one quadrant texture layer the base texture and give the base its weight back.
 void TESObjectLAND::Function2ab550(std::uint8_t a_quad, std::uint16_t a_texIdx)
 {
     if (a_quad >= 4 || a_texIdx >= 5 || !loadedData) {
         return;
     }
 
-    TESLandTexture* oldBase                    = loadedData->baseTextures[a_quad];
-    loadedData->baseTextures[a_quad]           = loadedData->quadTextures[a_quad][a_texIdx];
+    TESLandTexture* oldBase                    = loadedData->defQuadTextures[a_quad];
+    loadedData->defQuadTextures[a_quad]        = loadedData->quadTextures[a_quad][a_texIdx];
     loadedData->quadTextures[a_quad][a_texIdx] = oldBase;
 
     for (std::uint16_t idx = 0; idx < 289; ++idx) {
@@ -45,6 +47,6 @@ void TESObjectLAND::Function2ab550(std::uint8_t a_quad, std::uint16_t a_texIdx)
             sum += GetTexturePercent(a_quad, idx, i);
         }
         const float rem = (1.0f - sum > 0.0f) ? (1.0f - sum) : 0.0f;
-        loadedData->texturePercents[a_quad][idx][a_texIdx] = static_cast<std::uint8_t>(rem * 255.0f);
+        loadedData->percents[a_quad][idx][a_texIdx] = static_cast<std::uint8_t>(rem * 255.0f);
     }
 }

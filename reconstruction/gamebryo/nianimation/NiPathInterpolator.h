@@ -4,17 +4,18 @@
 // Adapted bodies: none. Body synthesized from the bounded leaf template.
 // NiPathInterpolator: EXE_RTTI
 // IsTransformValueSupported: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
-// GetActiveTimeRange_140CD4AB0, SaveBinary_140CD3E40: CRASHLOGGER_PDB(59818@2026.10.24)
-// GetKeyCount, GetKeyAt, Slot00..Slot39, Functionf66bf0, NiPathVec3, NiPathPosData, g_gaussPoints, g_gaussWeights, g_interpD1Funcs, NiPathBinaryStream, NiPathStream, NiKeyBasedInterpolator_SaveBinary: GUESS(low)
-// member, padding: GUESS(low); storage names invented for the measured member offset
+// GetActiveTimeRange_140CD4AB0, SaveBinary_140CD3E40: CRASHLOGGER_PDB(59818@2026.10.24); the address inside each name is the one that database records, not this build's RVA (the // 0x lines below give the RVA)
+// GetKeyAt, Slot00..Slot3F, Functionf66bf0, NiPathVec3, NiPathPosData, g_gaussPoints, g_gaussWeights, g_interpD1Funcs, NiPathBinaryStream, NiPathStream, NiKeyBasedInterpolator_SaveBinary: GUESS(low)
+// GetKeyCount: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); the image's slot 0x3A holds it
+// member, padding: GUESS(low); the m_ member style follows the Gamebryo sibling, storage names invented for the measured offsets
 #pragma once
 #include <cstdint>
 
 struct NiPathBinaryStream
 {
-    std::uint8_t pad00[0x08];
+    std::uint8_t unk00[0x08];
     std::uint32_t m_uiAbsoluteCurrentPos;  // 08
-    std::uint8_t pad0C[0x0C];
+    std::uint8_t unk0C[0x0C];
     std::uint32_t (*Write)(NiPathBinaryStream* a_stream, const void* a_buffer, std::uint32_t a_bytes,
         std::uint32_t* a_componentSizes, std::uint32_t a_numComponents);  // 18
 
@@ -34,7 +35,7 @@ public:
     virtual void Slot08(); virtual void Slot09(); virtual void Slot0A(); virtual void Slot0B();
     virtual void SaveLinkID(const void* a_object);  // 0C (0x60)
 
-    std::uint8_t pad08[0x298];
+    std::uint8_t unk08[0x298];
     NiPathBinaryStream* m_pkOStream;  // 2A0
 };
 
@@ -47,7 +48,7 @@ struct NiPathVec3
 
 struct NiPathPosData
 {
-    std::uint8_t pad00[0x18];
+    std::uint8_t unk00[0x18];
     const std::uint8_t* keys;  // 18
     std::int32_t type;         // 20
     std::uint8_t stride;       // 24
@@ -60,6 +61,8 @@ extern const float g_gaussWeights[5];
 extern NiPathInterpD1Fn g_interpD1Funcs[];
 
 // IsTransformValueSupported: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
+// The image's NiPathInterpolator vtable (RTTI 0x1c46408) has 0x40 slots: IsTransformValueSupported
+// at 0x30, GetActiveTimeRange at 0x32 and GetKeyCount at 0x3A. Unnamed slots are placeholders.
 class NiPathInterpolator
 {
 public:
@@ -75,27 +78,29 @@ public:
     virtual void Slot24(); virtual void Slot25(); virtual void Slot26(); virtual void Slot27();
     virtual void Slot28(); virtual void Slot29(); virtual void Slot2A(); virtual void Slot2B();
     virtual void Slot2C(); virtual void Slot2D(); virtual void Slot2E(); virtual void Slot2F();
-    virtual void Slot30(); virtual void Slot31();
-    virtual void GetActiveTimeRange_140CD4AB0(float& a_begin, float& a_end) const;
+    virtual std::uint8_t IsTransformValueSupported() const;  // 30
+    virtual void Slot31();
+    virtual void GetActiveTimeRange_140CD4AB0(float& a_begin, float& a_end) const;  // 32
     virtual void Slot33(); virtual void Slot34(); virtual void Slot35(); virtual void Slot36();
     virtual void Slot37(); virtual void Slot38(); virtual void Slot39();
-    virtual std::uint32_t GetKeyCount(std::uint16_t a_channel) const;
-    virtual std::uint8_t IsTransformValueSupported() const;
+    virtual std::uint32_t GetKeyCount(std::uint16_t a_channel) const;  // 3A
+    virtual void Slot3B(); virtual void Slot3C(); virtual void Slot3D(); virtual void Slot3E();
+    virtual void Slot3F();
 
     const float* GetKeyAt(std::uint32_t a_index, std::uint16_t a_channel) const;
     float Functionf66bf0(std::uint32_t a_key1, std::uint32_t a_key2, float a_dt) const;
     void SaveBinary_140CD3E40(NiPathStream& a_stream);
 
-    std::uint8_t pad08[0x10];       // 08..18
+    std::uint8_t unk08[0x10];       // 08..18
     std::uint16_t m_uFlags;         // 18
-    std::uint8_t pad1A[0x0E];       // 1A..28
+    std::uint8_t unk1A[0x0E];       // 1A..28
     NiPathPosData* m_spPathData;    // 28
     void* m_spPctData;              // 30
-    std::uint8_t pad38[0x0C];       // 38..44
+    std::uint8_t unk38[0x0C];       // 38..44
     float m_fMaxBankAngle;          // 44
     float m_fSmoothing;             // 48
     std::uint16_t m_usFollowAxis;   // 4C
-    std::uint8_t pad4E[0x06];       // 4E..54
+    std::uint8_t unk4E[0x06];       // 4E..54
     std::int32_t m_eBankDir;        // 54
 };
 

@@ -5,8 +5,8 @@
 // Adapted bodies: none. Body synthesized from the bounded leaf template.
 // NiPathInterpolator: EXE_RTTI
 // IsTransformValueSupported: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
-// GetActiveTimeRange_140CD4AB0: CRASHLOGGER_PDB(59818@2026.10.24)
-// member, padding: GUESS(low); storage names invented for the measured member offset
+// GetActiveTimeRange_140CD4AB0, SaveBinary_140CD3E40: CRASHLOGGER_PDB(59818@2026.10.24); the address inside each name is the one that database records, not this build's RVA (the // 0x lines below give the RVA)
+// member, padding: GUESS(low); the m_ member style follows the Gamebryo sibling, storage names invented for the measured offsets
 // 0xf64b30 NiPathInterpolator::SaveBinary_140CD3E40
 // 0xf65420 NiPathInterpolator::IsTransformValueSupported
 // 0xf658c0 NiPathInterpolator::GetActiveTimeRange_140CD4AB0
@@ -22,6 +22,7 @@ std::uint8_t NiPathInterpolator::IsTransformValueSupported() const
     return 0x1;
 }
 
+// Time range spanned by the position keys of channel 1; zero when the channel has no keys.
 void NiPathInterpolator::GetActiveTimeRange_140CD4AB0(float& a_begin, float& a_end) const
 {
     a_begin = FLT_MAX;
@@ -46,6 +47,7 @@ void NiPathInterpolator::GetActiveTimeRange_140CD4AB0(float& a_begin, float& a_e
     }
 }
 
+// Path length between two keys, integrated with a five-point Gauss rule over the derivative.
 float NiPathInterpolator::Functionf66bf0(std::uint32_t a_key1, std::uint32_t a_key2, float a_dt) const
 {
     float total = 0.0f;
@@ -74,6 +76,7 @@ float NiPathInterpolator::Functionf66bf0(std::uint32_t a_key1, std::uint32_t a_k
     return total * a_dt;
 }
 
+// Write the base interpolator state, then this class's flags, bank angles and key links.
 void NiPathInterpolator::SaveBinary_140CD3E40(NiPathStream& a_stream)
 {
     NiKeyBasedInterpolator_SaveBinary(this, a_stream);

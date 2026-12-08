@@ -5,7 +5,12 @@
 // tools/check_origin.py reports no other body above its threshold.
 // TESObjectLAND, TESObjectLAND::CreateDuplicateForm, ::SetAltered, ::parentCell, ::data, ::pad2C: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectLAND::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; a 4-byte block here, NG declares OBJ_LAND
-// TESObjectLAND::unk38: GUESS(low); stands for queuedTextures and loadedData
+// TESObjectLAND::unk38: GUESS(low); community declares a queuedTextures pointer here
+// TESObjectLAND::loadedData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); measured at 0x40 as the community header places it
+// TESObjectLAND::GetTexturePercent: GUESS(low); helper for 0x2ab550
+// TESLandLoadedData: GUESS(low); global stand-in for NG's nested TESObjectLAND::LoadedLandData
+// TESLandLoadedData::percents, ::defQuadTextures, ::quadTextures: GUESS(low); the names follow NG's nested TESObjectLAND::LoadedLandData, the offsets are measured
+// TESLandLoadedData::unk00, ::unk2D48, ::unk4970: GUESS(low); unknown ranges by offset
 // TESChildCell, TESChildCell::GetSaveParentCell: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectCELL: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the TESForm base is needed
 #pragma once
@@ -19,19 +24,15 @@ class TESLandTexture;
 
 struct TESLandLoadedData {
     std::uint8_t    unk00[0x1230];
-    std::uint8_t    texturePercents[4][289][6];  // 1230
+    std::uint8_t    percents[4][289][6];        // 1230
     std::uint8_t    unk2D48[0x4890 - 0x2D48];
-    TESLandTexture* baseTextures[4];            // 4890
+    TESLandTexture* defQuadTextures[4];         // 4890
     TESLandTexture* quadTextures[4][6];         // 48B0
-    std::uint8_t    unk4970[0x49B8 - 0x4970];
-    std::int32_t    baseCellX;                  // 49B8
-    std::int32_t    baseCellY;                  // 49BC
+    std::uint8_t    unk4970[0x49D0 - 0x4970];   // tail; extent from the community layout, not read by this unit's bodies
 };
-static_assert(offsetof(TESLandLoadedData, texturePercents) == 0x1230, "texturePercents offset");
-static_assert(offsetof(TESLandLoadedData, baseTextures) == 0x4890, "baseTextures offset");
+static_assert(offsetof(TESLandLoadedData, percents) == 0x1230, "percents offset");
+static_assert(offsetof(TESLandLoadedData, defQuadTextures) == 0x4890, "defQuadTextures offset");
 static_assert(offsetof(TESLandLoadedData, quadTextures) == 0x48B0, "quadTextures offset");
-static_assert(offsetof(TESLandLoadedData, baseCellX) == 0x49B8, "baseCellX offset");
-static_assert(offsetof(TESLandLoadedData, baseCellY) == 0x49BC, "baseCellY offset");
 
 class TESObjectCELL : public TESForm {
 };

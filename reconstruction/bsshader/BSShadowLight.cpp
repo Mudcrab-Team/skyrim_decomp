@@ -1,8 +1,8 @@
 // Source exposure: mixed (local binary analysis and public names).
 // Origin: {"generator_family":"const-return","generator_version":"2","name_source":{"confidence":"medium","kind":"public","repository":"CharmedBaryon/CommonLibSSE-NG","revision":"b93280e832f263dbef44e44cbe2936622a02f91a","source":"ng-slot"},"template_digest":"df32415c55896040a11705484c0f0da5801925ec042c4cc3a23c954179756459"}
 // Code origin: original body written from the local listing.
-// Sibling source: momusdigital/f3_decomp@f5bac1b src/gamebryo2.2/corelibs/nimain/nipersistentsrctexturerendererdata.cpp
-// Adapted bodies: NiPointer::~NiPointer matches the shape of momusdigital/f3_decomp@f5bac1b src/gamebryo2.2/corelibs/nimain/nipersistentsrctexturerendererdata.cpp.
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/nimain/nipersistentsrctexturerendererdata.cpp:900
+// Adapted bodies: NiPointer<NiRefObject>::~NiPointer, treated as adapted: it follows the sibling NiPointer::~NiPointer at the cited line (CC0-1.0); its own code is not compared, and it is defined so ShadowMapEntry destruction in the compared function below reaches a release routine.
 // BSShadowLight: EXE_RTTI
 // Unk_03: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // member, padding: GUESS(low); storage names invented for the measured member offset
@@ -41,12 +41,14 @@ void BSShadowLight::Function155c650()
     shadowLightCurrent = shadowLightDefault;
 }
 
+// Not compared: the template instantiation the compiler emits for ShadowMapEntry destruction; it
+// releases the reference this pointer owns and deletes the object with the last one.
 template <class T>
 NiPointer<T>::~NiPointer()
 {
     T* p = ptr;
     if (p) {
-        // atomic refcount decrement matching the locked xadd instruction
+        // release one reference; the last holder deletes the object
         const std::uint32_t remaining = _InterlockedDecrement(&p->refCount);
         if (remaining == 0) {
             p->DeleteThis();

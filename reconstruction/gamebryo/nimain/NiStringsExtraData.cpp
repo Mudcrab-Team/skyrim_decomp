@@ -1,7 +1,8 @@
 // Source exposure: mixed (names and declarations from community headers; the listing of the pinned
 // image).
-// Code origin: original reconstruction from the pinned image listing
-// Adapted bodies: none
+// Code origin: original bodies from the pinned image listing; CopyMembers follows the sibling body cited below.
+// Adapted bodies: NiStringsExtraData::CopyMembers, treated as adapted: it follows the sibling body at the cited line (CC0-1.0).
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nimain/nistringsextradata.cpp:74
 // 0xeeeec0 NiStringsExtraData::GetRTTI
 // 0xeee690 NiStringsExtraData::CopyMembers
 #include "NiStringsExtraData.h"
@@ -14,24 +15,25 @@ const NiRTTI* NiStringsExtraData::GetRTTI() const
     return &NiRTTI_NiStringsExtraData;
 }
 
+// Copy the string array into the destination, allocating an array and each string.
 void NiStringsExtraData::CopyMembers(NiStringsExtraData* a_dest)
 {
     NiExtraDataCopyMembers(this, a_dest);
 
-    if (strings && size) {
+    if (value && size) {
         a_dest->size = size;
-        a_dest->strings = static_cast<char**>(NiAllocBytes(static_cast<std::size_t>(size) * sizeof(char*)));
+        a_dest->value = static_cast<char**>(NiAllocBytes(static_cast<std::size_t>(size) * sizeof(char*)));
         for (std::uint32_t i = 0; i < size; ++i) {
-            if (strings[i]) {
-                const std::size_t len = std::strlen(strings[i]) + 1;
-                a_dest->strings[i] = static_cast<char*>(NiAllocBytes(len));
-                strcpy_s(a_dest->strings[i], len, strings[i]);
+            if (value[i]) {
+                const std::size_t len = std::strlen(value[i]) + 1;
+                a_dest->value[i] = static_cast<char*>(NiAllocBytes(len));
+                strcpy_s(a_dest->value[i], len, value[i]);
             } else {
-                a_dest->strings[i] = nullptr;
+                a_dest->value[i] = nullptr;
             }
         }
     } else {
-        a_dest->strings = nullptr;
+        a_dest->value = nullptr;
         a_dest->size = 0;
     }
 }
