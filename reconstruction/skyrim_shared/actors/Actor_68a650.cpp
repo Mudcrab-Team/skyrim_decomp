@@ -8,7 +8,8 @@
 
 void Actor::DoTrap1_1405E5AF0(void* source)
 {
-    TrapScratch scratch;
-    scratch.Fill(source, this);
-    Function6ca640(&scratch);
+    HitData hitData;
+    hitData.Populate(source, this);
+    Function6ca640(&hitData);
 }
+

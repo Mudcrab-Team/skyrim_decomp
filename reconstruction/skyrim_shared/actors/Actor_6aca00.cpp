@@ -6,7 +6,8 @@
 
 void Actor::ClearExtraArrows()
 {
-    ExtraList* list = &extraList;
-    ExtraListLockGuard guard(&list->lock);
+    ExtraDataList* list = &extraList;
+    BSWriteLockGuard guard(list->lock);
     list->RemoveByType(0x98);
 }
+
