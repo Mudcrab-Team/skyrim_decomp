@@ -117,7 +117,7 @@ public:
     std::uint64_t unknown98;   // 98
     // magicTarget: GUESS(low); the target adds 0xa0 to the receiver and passes that address to the callee.
     MagicTargetPrefix magicTarget;  // a0
-    std::uint8_t padB8[0xf8 - 0xb8];  // b8
+    std::uint8_t unkB8[0xf8 - 0xb8];  // b8
     ActorProcess* currentProcess;     // f8
     std::uint8_t unk100[0x7ec - 0x100];  // 100
     // selectionEntries: GUESS(low); 15 records of 12 bytes ending at selectedIndex, base inferred from stride and bound.
