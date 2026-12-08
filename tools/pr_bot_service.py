@@ -407,7 +407,7 @@ def start_command(config, env):
             git('fetch', '--quiet', 'origin', 'main')
             candidate = git('rev-parse', 'refs/remotes/origin/main')
             if candidate != pin:
-                timeout = int(env.get('SR_BOT_DRY_RUN_TIMEOUT') or 900) + 300
+                timeout = int(env.get('SR_BOT_DRY_RUN_TIMEOUT') or 3600) + 300
                 subprocess.run([sys.executable, str(SCRIPT.with_name('pr_bot_deploy.py')), candidate],
                                cwd=config.root, env=env, check=True, timeout=timeout,
                                stdout=sys.stdout, stderr=sys.stderr)

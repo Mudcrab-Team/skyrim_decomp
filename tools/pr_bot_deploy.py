@@ -8,7 +8,7 @@ import sys
 import tempfile
 
 
-DRY_RUN_TIMEOUT = 900  # seconds; override with SR_BOT_DRY_RUN_TIMEOUT
+DRY_RUN_TIMEOUT = 3600  # seconds, as before this change; override with SR_BOT_DRY_RUN_TIMEOUT
 
 
 def write_pin(pin, sha):
