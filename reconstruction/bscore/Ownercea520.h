@@ -6,7 +6,7 @@
 // MemoryStats: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT)
 // BSCriticalSection, BSSmallBlockAllocatorUtil::BlockPage, BSSmallBlockAllocatorUtil::Pool: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT)
 // Ownercea520: GUESS(low) STANDIN
-// Ownercea520::QBlockInStore: CRASHLOGGER_PDB(59818@2026.10.24)
+// QBlockInStore: CRASHLOGGER_PDB(59818@2026.10.24); the PDB's class spelling is BSSmallBlockAllocator, this unit's class name is a stand-in
 // BlockPageInternal: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT)
 // IMemoryStore: GUESS(low) STANDIN
 // BSSmallBlockAllocator::ContainsBlockImpl: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT); slot 03 of the twin class, matched at 0xcea710

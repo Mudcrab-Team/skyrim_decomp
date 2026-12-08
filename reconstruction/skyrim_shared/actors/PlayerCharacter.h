@@ -1,6 +1,6 @@
 // Source exposure: mixed (local binary analysis and public names).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: Written for this reconstruction from the listing; names invented.
+// Code origin: written for this reconstruction from the listing; names are placeholders except where a label line names the source.
 // Origin: {"generator_family":"const-return","generator_version":"2","name_source":{"confidence":"low","kind":"guess","owner":"PlayerCharacter","rationale":"vtable owner and slot; method spelling invented","slot":8},"template_digest":"df32415c55896040a11705484c0f0da5801925ec042c4cc3a23c954179756459"}
 // Adapted bodies: none. Body synthesized from the bounded leaf template.
 // PlayerCharacter: EXE_RTTI
@@ -110,7 +110,7 @@ public:
     std::uint32_t* Function756cb0(std::uint32_t* a_out) const;
     std::int32_t Function6972a0(NiAVObject* a_node);
     bool Function758680(void* a_actor, std::uint32_t a_value);
-    // FadeOut_1405ECB10: CRASHLOGGER_PDB(59818@2026.10.24); name suggestion, forwards to the process FadeOut when present.
+    // FadeOut_1405ECB10: CRASHLOGGER_PDB(59818@2026.10.24); the PDB spelling for 0x691a40, its trailing address suffix included
     void FadeOut_1405ECB10();
 
     std::uint8_t pad14[0x84];  // 14

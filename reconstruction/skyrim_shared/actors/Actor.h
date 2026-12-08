@@ -233,13 +233,14 @@ public:
     T* ptr;  // 00
 };
 
-// ExtraDataList::GetMountInteraction: CRASHLOGGER_PDB(59818@2026.10.24); the out parameter is a smart pointer to the mount interaction
+// ExtraDataList::GetMountInteraction: CRASHLOGGER_PDB(59818@2026.10.24); out parameter modelled as a plain pointer here, the target stores into the reference it is given and add-refs and releases at +0x08
 // ExtraDataList: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); 0x20 bytes in this build, the lock at 0x18 and the storage before it unmodelled
+// ExtraDataList::Function1573e0: CRASHLOGGER_PDB(59818@2026.10.24); bound to 0x1573e0, the PDB spells it BSExtraDataList::HasExtraData_Unsafe_140107650
 // MountInteraction: GUESS(low); the intrusive-counted record held by the actor's extra-data entry
 class ExtraDataList {
 public:
     void GetMountInteraction(MountInteraction*& a_out);
-    bool Function1573e0(unsigned int a_type) const;
+    bool Function1573e0(unsigned int a_type) const;  // bound: 0x1573e0
     bool HasType(unsigned int a_type) const
     {
         BSReadLockGuard guard(lock);
@@ -524,7 +525,8 @@ public:
 
     // Function6bd530: GUESS(low)
     float Function6bd530(float a_distance, float a_scale);
-    bool GetMountInteraction(BSTSmartPointer<MountInteraction>& a_out);
+    // TESObjectREFR::GetMountInteraction: CRASHLOGGER_PDB(59818@2026.10.24); the same target 0x2e6710 as Actor::GetMountInteraction, typed here on the BSTSmartPointer reference the target add-refs and releases
+    bool GetMountInteraction(BSTSmartPointer<MountInteraction>& a_out);  // bound: 0x2e6710
 
 };
 
@@ -624,8 +626,8 @@ public:
     // GetCharController, IsOnMount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
     bhkCharacterController* GetCharController() const;
     bool IsOnMount() const;
-    // GetMountInteraction: CRASHLOGGER_PDB(59818@2026.10.24)
-    bool GetMountInteraction(MountInteraction*& a_out);
+    // GetMountInteraction: CRASHLOGGER_PDB(59818@2026.10.24); bound to 0x2e6710, one target with the TESObjectREFR overload above
+    bool GetMountInteraction(MountInteraction*& a_out);  // bound: 0x2e6710
 
     bool          HasOutfitItems(BGSOutfit* a_outfit);
     std::uint16_t GetLevel() const;

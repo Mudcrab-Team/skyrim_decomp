@@ -2,7 +2,7 @@
 // Source exposure: mixed (names and declarations from community headers; the listing of the pinned
 // image).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Ownercea520::QBlockInStore: CRASHLOGGER_PDB(59818@2026.10.24)
+// QBlockInStore: CRASHLOGGER_PDB(59818@2026.10.24); the PDB's class spelling is BSSmallBlockAllocator, this unit's class name is a stand-in
 // 0xcea520 Ownercea520::QBlockInStore
 #include "Ownercea520.h"
 

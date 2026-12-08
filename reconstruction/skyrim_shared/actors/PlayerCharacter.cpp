@@ -8,10 +8,11 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0x1e6030 PlayerCharacter::Function1e6030
 // 0x75d390 PlayerCharacter::Function75d390
-// Code origin: Function75d390 original reconstruction from the pinned listing and community declarations (names only); no adapted body; original; Slot8 from template and Function1e6030 from the listing
+// Code origin: every body here is an original reconstruction from the pinned listing and community declarations (names only); no adapted body. Slot8 comes from the bounded leaf template; Function1e6030, Function75d390, Function756cb0, Function6972a0, Function758680 and FadeOut_1405ECB10 from the listing
 // 0x756cb0 PlayerCharacter::Function756cb0
 // 0x6972a0 PlayerCharacter::Function6972a0
 // 0x758680 PlayerCharacter::Function758680
+// 0x691a40 PlayerCharacter::FadeOut_1405ECB10
 #include "PlayerCharacter.h"
 // Slot8: GUESS(low); method name inferred from vtable owner and slot
 std::uint8_t PlayerCharacter::Slot8() const
@@ -72,7 +73,7 @@ std::int32_t PlayerCharacter::Function6972a0(NiAVObject* a_node)
     return -1;
 }
 
-// PlayerCharacter::FadeOut_1405ECB10: CRASHLOGGER_PDB(59818@2026.10.24); name suggestion, forwards to the process FadeOut when present.
+// Forwards the actor, a null fade trigger and the no-teleport flag to the process fade-out.
 void PlayerCharacter::FadeOut_1405ECB10()
 {
     if (currentProcess) {
