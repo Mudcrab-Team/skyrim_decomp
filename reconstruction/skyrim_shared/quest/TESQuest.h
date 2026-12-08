@@ -21,7 +21,7 @@
 // TESQuestStage: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG nests it in TESQuest, this global stand-in keeps the measured layout
 // TESQuest::FindStage, TESQuest::executedStages: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESQuest::unk0A0: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); name only, the table type is the stand-in below
-// TESQuest::Function3d5df0, ::aliasMapLock, BSTHashMap, BSTHashMap::Entry, ::iterator, ::begin, ::end: GUESS(low); stand-in names for the map type and the lock the compared body uses, no shared declaration models this entry chain
+// TESQuest::Function3d5df0, ::aliasMapLock, BSTHashMap, BSTHashMap::Entry, ::iterator, ::begin, ::end: GUESS(low); stand-in names for the map type and the lock the compared body uses
 // TESQuest::StageEntry and embedded head: OBSERVED
 #pragma once
 
@@ -83,8 +83,10 @@ public:
 };
 static_assert(sizeof(BSString) == 0x10, "layout");
 
+// The TESWorldSpace stand-in of this name models Find only; this unit needs the iterator chain,
+// so the table is declared again here with the same keyword and the same 0x30 layout.
 template <class Key, class Value>
-class BSTHashMap {
+struct BSTHashMap {
 public:
     struct Entry {
         Key    key;    // 00
@@ -213,7 +215,7 @@ public:
     const char*   GetFormEditorID() const override;                // 32
     TESCondition* QConditions() override;                          // 3D
     TESQuestStage* FindStage(std::uint16_t a_index) const;
-    bool Function3d5df0(void* a_arg) const;
+    bool Function3d5df0(void* a_arg) const;  // compared: 0x3d5df0
 
     // members
     std::uint8_t            unk28[0x10];      // 28

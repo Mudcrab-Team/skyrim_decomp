@@ -14,7 +14,7 @@
 // shadowLightDefault, shadowLightCurrent: GUESS(low); a read-only default at RVA 0x20d9008 copied into a global at RVA 0x34869c0
 // NiRefObject, NiPointer, ShadowMapEntry, ShadowMapArray, BSTArrayHeap_Release_ce0ed0, Function155d970: GUESS(low) STANDIN
 // NiPointer is declared here because no shared header carries the release shape this unit's destructor needs
-// NiRefObject: the deleting destructor calls the second virtual slot; refCount names the first word of the 8-byte field at 0x08
+// NiRefObject: refCount names the first word of the 8-byte field at 0x08
 extern const std::uint32_t shadowLightDefault;
 extern std::uint32_t shadowLightCurrent;
 
@@ -56,7 +56,7 @@ class BSShadowLight
 {
 public:
     static void Function155c650();  // compared: 0x155c650
-    static void Function155d970(ShadowMapArray* a_array, bool a_free);
+    static void Function155d970(ShadowMapArray* a_array, bool a_free);  // compared: 0x155d970
     virtual std::uint8_t Unk_03() const;
     // Unk_04, Unk_06, Unk_08: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
     // return type: GUESS(low); the listing returns a zero byte in AL

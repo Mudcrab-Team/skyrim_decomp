@@ -80,9 +80,9 @@ class BSUtilityShader : public BSShader
 {
 public:
     virtual void RestoreMaterial(const BSShaderMaterial* a_material);  // compared: 0x15673e0
-    void Function1566500(std::uint32_t a_technique);
+    void Function1566500(std::uint32_t a_technique);  // compared: 0x1566500
     bool Function15666e0(void* a_arg);
-    void Function15689c0(const Function15689c0Arg* a_arg) const;
+    void Function15689c0(const Function15689c0Arg* a_arg) const;  // compared: 0x15689c0
     void Function1579240();
 
     // TODO members: replace part of the padding with the members the bodies read,

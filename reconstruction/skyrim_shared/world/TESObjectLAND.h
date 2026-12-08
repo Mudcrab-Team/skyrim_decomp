@@ -6,7 +6,7 @@
 // TESObjectLAND::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; a 4-byte block here, NG declares OBJ_LAND
 // TESObjectLAND::unk38: GUESS(low); community declares a queuedTextures pointer here
 // TESObjectLAND::loadedData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); measured at 0x40 as the community header places it
-// TESObjectLAND::GetTexturePercent: SYMBOLS(tesv-2013-map); listed for this class in the 2013 map and the Fallout 4 database, helper for 0x2ab550
+// TESObjectLAND::GetTexturePercent: SYMBOLS(tesv-2013-map); listed for this class in the 2013 map, helper for 0x2ab550
 // TESLandLoadedData: GUESS(low); global stand-in for NG's nested TESObjectLAND::LoadedLandData
 // TESLandLoadedData::percents, ::defQuadTextures, ::quadTextures: GUESS(low); the names follow NG's nested TESObjectLAND::LoadedLandData, the offsets are measured
 // TESLandLoadedData::unk00, ::unk2D48, ::unk4970: GUESS(low); unknown ranges by offset
@@ -32,6 +32,7 @@ struct TESLandLoadedData {
 static_assert(offsetof(TESLandLoadedData, percents) == 0x1230, "percents offset");
 static_assert(offsetof(TESLandLoadedData, defQuadTextures) == 0x4890, "defQuadTextures offset");
 static_assert(offsetof(TESLandLoadedData, quadTextures) == 0x48B0, "quadTextures offset");
+static_assert(sizeof(TESLandLoadedData) == 0x49D0, "TESLandLoadedData size");
 
 class TESObjectCELL : public TESForm {
 };

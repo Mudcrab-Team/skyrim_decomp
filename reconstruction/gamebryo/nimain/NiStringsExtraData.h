@@ -7,7 +7,7 @@
 // NiStringsExtraData::CopyMembers: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nimain/nistringsextradata.cpp:74
 // NiStringsExtraData::size, ::value: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiExtraDataCopyMembers, NiAlloc: GUESS(low); call targets named from their use in this unit
+// NiExtraDataCopyMembers, NiAlloc: GUESS(low); call targets named from their use in this unit, the base copy reached by a direct call in the compared body
 // NiRTTI_NiStringsExtraData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); RTTI object bound by hint to its data address
 #pragma once
 

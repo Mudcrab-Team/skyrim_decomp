@@ -202,7 +202,7 @@ public:
     virtual void Unk_25();
     NiSkinInstance* Ctor();
     // Functionf0a420: GUESS(low)
-    void Functionf0a420();
+    void Functionf0a420();  // compared: 0xf0a420
 
     NiPointer<NiSkinData> skinData;
     NiPointer<NiObject> skinPartition;
