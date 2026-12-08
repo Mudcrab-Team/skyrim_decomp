@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x6cb840",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "same source as the passing sibling 0x6cb8b0",
+        "an extra unused parameter"
+      ],
+      "still_differs": "only the two scratch registers of the thread-local index and offset differ; one byte shorter",
+      "suspected_cause": "outside the visible source; a permuter run is the next step",
+      "best_similarity": 78.26,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

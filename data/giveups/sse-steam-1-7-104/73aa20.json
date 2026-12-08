@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x73aa20",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "base class plus a no-vtable derived class for the destructor shape"
+      ],
+      "still_differs": "target pushes an unused register and spills another; candidate ends in a tail jump and is shorter",
+      "suspected_cause": "an extra local or exception state held across the calls in the original",
+      "best_similarity": 84.34,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
