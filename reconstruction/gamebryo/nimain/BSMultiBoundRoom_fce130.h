@@ -8,6 +8,7 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b src/bssystem/archive.cpp:2513
 // Sibling source: momusdigital/f3_decomp@f5bac1b src/bsshader/particleshaderproperty.cpp:104
 // Sibling source: momusdigital/f3_decomp@f5bac1b src/gamebryo2.2/corelibs/nimain/nitpointerlistbase.inl:28
+// NiPointer::~NiPointer, NiPointer::operator=, NiTPointerListBase::RemoveAll bodies: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0) SIBLING(momusdigital/f3_decomp@f5bac1b, CC0-1.0)
 // BSMultiBoundRoom, BSMultiBound, BSMultiBoundShape, NiBound, joinedMultiBoundList, multiBound, CheckBound1, CheckBound2: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // portalList, occluderList, lights: CRASHLOGGER_PDB(59818@2026.10.24)
 // RoomBoundShapeVTable, CheckJoinedBounds, size, unk08, unkF8, unk0C: GUESS(low)

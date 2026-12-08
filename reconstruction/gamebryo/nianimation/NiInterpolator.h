@@ -1,6 +1,6 @@
-// Source exposure: mixed (binary-analysis of the pinned image, community-headers).
+// Source exposure: mixed (binary-analysis of the pinned image, community-headers, sibling symbol names).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Names follow CharmedBaryon/CommonLibSSE-NG b93280e (MIT) include/RE/N/NiInterpolator.h, include/RE/N/NiObject.h and include/RE/N/NiRefObject.h. No body here is adapted from a community source; the only inline bodies are single returns or stores forced by the image.
+// Code origin: original; names follow CharmedBaryon/CommonLibSSE-NG b93280e (MIT) include/RE/N/NiInterpolator.h, include/RE/N/NiObject.h and include/RE/N/NiRefObject.h, and TimeHasChanged the Fallout 4 PDB. No body here is adapted from a community source; the only inline bodies are single returns or stores forced by the image.
 // The name Clone is taken from powerof3/CommonLibSSE 654e55f (GPL-3.0) include/RE/N/NiObject.h;
 // because of that one name this file states GPL-3.0 as its licence. It does not reproduce the
 // GPL-3.0 text.
@@ -114,7 +114,8 @@ extern NiRTTI NiRTTI_NiInterpolator;
 // NiInterpolator: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // ResolveDependencies, GetActiveTimeRange, GetSequenceInterpolator: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Update1, Update2, Update3, Update4, Update5, Update6, IsBoolValueSupported, IsFloatValueSupported, IsQuaternionValueSupported, IsPoint3ValueSupported, IsColorAValueSupported, IsTransformValueSupported, Collapse, GuaranteeTimeRange, SetUpDependencies, AlwaysUpdate, AsNiBoolInterpolator: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slot names and order from the skeleton
-// unk10: GUESS(low); members not recovered, sized so the static_assert holds
+// lastTime: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TimeHasChanged: SYMBOLS(fo4-pdb)
 // Clone: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0) OBSERVED; po3 declares NiObject::Clone, here a non-virtual member returning NiInterpolator* for the image function GetSequenceInterpolator calls. This file therefore states GPL-3.0 for that name
 class NiInterpolator : public NiObject
 {
@@ -146,6 +147,9 @@ public:
 
 	NiInterpolator* Clone();
 
-	std::uint8_t unk10[0x8];  // 10
+	// Whether an update at this time has anything new to compute.
+	bool TimeHasChanged(float a_time) const { return lastTime != a_time; }
+
+	float         lastTime;  // 10
 };
 static_assert(sizeof(NiInterpolator) == 0x18, "NiInterpolator size");
