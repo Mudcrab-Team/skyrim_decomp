@@ -1218,6 +1218,9 @@ def claim_state(items, me, now=None):
         if me and me in (it.get('assignees') or [it.get('author')]):
             mine.append(it)
             continue
+        if it.get('pull_request'):
+            fresh.append(it)
+            continue
         try:
             updated = datetime.fromisoformat(str(it.get('updated_at')).replace('Z', '+00:00'))
         except ValueError:
@@ -2707,9 +2710,8 @@ def start(ctx, args, quiet=False):
     created = []
     existing = (ctx.repo / cpp).is_file()
     extending_skeleton = existing and BODY_MARKER in (ctx.repo / cpp).read_text(encoding='utf-8-sig')
-    if not args.practice and (not existing or extending_skeleton) and not getattr(args, 'code_origin', None) and ctx.interactive:
-        args.code_origin = input('Code origin: describe the actual sources and any adaptation '
-                                 '(leave blank to fill the required header after drafting): ').strip() or None
+    # `start` never reads stdin: an agent harness on a pseudo-terminal looks like a person, and a
+    # prompt there waits for ever. The code origin comes from --code-origin or the unit header.
     if not (ctx.repo / cpp).exists():
         if args.practice:
             raise Stop(USAGE, f'{cpp} does not exist; practice works on accepted units only')
@@ -2861,6 +2863,7 @@ def compare_with_local_dir(ctx, task_file, built, exe, report_path, diagnostics)
     unchanged; contributors with an override use the same engine and report validator here.
     """
     import compare_runtime
+    import literal_content
     import verify_function
     from pecoff import Reject
     task, recipe, symbols, manifest = verify_function.load_task_file(task_file)
@@ -2872,11 +2875,13 @@ def compare_with_local_dir(ctx, task_file, built, exe, report_path, diagnostics)
         if stale.exists():
             stale.unlink()
     try:
+        object_blob, image_blob, symbols_blob = built['object'].read_bytes(), Path(exe).read_bytes(), symbols.read_bytes()
         report = compare_runtime.compare(
             task, json.loads(manifest.read_text()), recipe.read_bytes(),
-            json.loads(built['build_record'].read_text()), built['object'].read_bytes(),
-            Path(exe).read_bytes(), symbols.read_bytes(), diagnostics=diagnostics, private_root=ctx.local)
-        report = verify_function.check_report(report)
+            json.loads(built['build_record'].read_text()), object_blob,
+            image_blob, symbols_blob, diagnostics=diagnostics, private_root=ctx.local)
+        report = verify_function.check_report(
+            literal_content.gate_report(report, task, object_blob, image_blob, symbols_blob))
     except (OSError, ValueError, Reject) as exc:
         report = verify_function.error_record(task, 2, str(exc))
         report_path.write_text(json.dumps(report, indent=2) + '\n')
@@ -3935,6 +3940,89 @@ def cmd_feedback(ctx, args):
         if count else None)
 
 
+SELF_REVIEW_BLOBS = 100  # objects per GraphQL query; keeps one query well under GitHub's node limit
+
+
+def self_review_expected(reader, number, pull, head):
+    """{unit: {rva: claimed on base}} for the PR's changed units, read from GitHub at head and merge base."""
+    import self_review
+
+    units = self_review.changed_units(reader.pages(f'repos/{reader.repo}/pulls/{number}/files'))
+    if not units:
+        return {}
+    base = reader.read(f'repos/{reader.repo}/compare/{pull["base"]["sha"]}...{head}')['merge_base_commit']['sha']
+    if not re.fullmatch(r'[0-9a-f]{40}', base):
+        raise ValueError('invalid merge base')
+    wanted = [(unit, ref, unit[:-4] + suffix) for unit in units for ref in (head, base)
+              for suffix in self_review.UNIT_SUFFIXES]
+    if any(not re.fullmatch(r'[A-Za-z0-9_./+-]+', path) for _, _, path in wanted):
+        raise ValueError('unit path cannot be queried')
+    owner, name = reader.repo.split('/')
+    texts = {unit: ([], []) for unit in units}
+    for start in range(0, len(wanted), SELF_REVIEW_BLOBS):
+        chunk = wanted[start:start + SELF_REVIEW_BLOBS]
+        fields = ' '.join(f'b{i}: object(expression: "{ref}:{path}") {{ ... on Blob {{ text isTruncated isBinary }} }}'
+                          for i, (_, ref, path) in enumerate(chunk))
+        repo = reader.graphql(f'query($owner: String!, $name: String!) {{ repository(owner: $owner, name: $name) '
+                              f'{{ {fields} }} }}', owner=owner, name=name)['repository']
+        for i, (unit, ref, _) in enumerate(chunk):
+            blob = repo.get(f'b{i}')
+            if blob is None:
+                continue  # the unit has no such file at that revision
+            if blob.get('isTruncated') or blob.get('isBinary') or blob.get('text') is None:
+                raise ValueError('unit text unavailable')
+            texts[unit][0 if ref == head else 1].append(blob['text'])
+    return self_review.expected_functions(texts)
+
+
+def cmd_self_review(ctx, args):
+    from contrib_feedback import Reader, Unavailable
+    import self_review
+
+    if args.pr < 1:
+        raise Stop(USAGE, 'give a positive PR number')
+    if args.model is not None and args.post is None:
+        raise Stop(USAGE, '--model is only used with --post')
+    try:
+        reader = Reader(ctx.github())
+        endpoint = f'repos/{reader.repo}/pulls/{args.pr}'
+        pull = reader.read(endpoint)
+        head = pull['head']['sha']
+        if not re.fullmatch(r'[0-9a-f]{40}', head):
+            raise ValueError('invalid head')
+        expected = self_review_expected(reader, args.pr, pull, head)
+        if args.post is None:
+            brief = self_review.brief(reader.repo, args.pr, head, expected)
+        else:
+            body, result = self_review.build_comment(args.post.read_text(encoding='utf-8'), args.model, expected)
+            if result.head != head:
+                raise Stop(FAILED, 'self-review head differs from the current PR head; start a new self-review')
+            hits = self_review.leak_hits(body, head, ctx.local / 'leakgrep-private.txt')
+            if hits:
+                raise Stop(FAILED, 'self-review comment refused by leakgrep: ' + ', '.join(hits))
+            if reader.read(endpoint)['head']['sha'] != head:
+                raise Stop(FAILED, 'PR head moved; start a new self-review')
+            posted = ctx.run([reader.gh, 'pr', 'comment', str(args.pr), '--repo', reader.repo,
+                              '--body-file', '-'], input=body, capture_output=True, text=True,
+                             encoding='utf-8', timeout=20)
+            if posted.returncode:
+                raise Stop(NETWORK, 'could not post the self-review; check GitHub access')
+    except Unavailable as exc:
+        raise Stop(NETWORK, str(exc)) from None
+    except self_review.FormatError as exc:
+        raise Stop(USAGE, str(exc)) from None
+    except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError):
+        raise Stop(FAILED, 'could not read the self-review file or confirm GitHub PR details') from None
+    data = dict(pr=args.pr, head=head, functions=sum(len(rvas) for rvas in expected.values()))
+    if args.post is None:
+        if not ctx.as_json:
+            ctx.say(brief)
+        return OK, dict(data, brief=brief), None
+    url = posted.stdout.strip()
+    ctx.say(f'self-review posted: {url}')
+    return OK, dict(data, verdict=result.verdict, model=result.model, url=url), None
+
+
 def feedback_hint(ctx):
     """An advisory read must never prevent local work or submission while offline."""
     import contrib_feedback
@@ -4052,6 +4140,11 @@ def parser():
     s.add_argument('pr', nargs='?', type=int)
     s.add_argument('--json', action='store_true', default=argparse.SUPPRESS,
                    help='one JSON object on stdout; also accepted before feedback')
+    s = sub.add_parser('self-review', help='print the fresh-context brief or post its result')
+    s.add_argument('pr', type=int)
+    s.add_argument('--post', type=Path, metavar='FILE')
+    s.add_argument('--model', metavar='ID', help='exact model ID to verify against the subagent’s report')
+    s.add_argument('--json', action='store_true', default=argparse.SUPPRESS, help='one JSON object on stdout')
     s = sub.add_parser('setup')
     s.add_argument('--decompiler', action=argparse.BooleanOptionalAction, default=True,
                    help='recommended private Ghidra view (default on; --no-decompiler skips it)')
@@ -4107,7 +4200,8 @@ def parser():
     s.add_argument('--deleting-cleanup', choices=('inline', 'out-of-line'),
                    help='for a scalar deleting destructor identified locally: inline complete cleanup or call out')
     s.add_argument('--practice', action='store_true', help='try an already matched function as an exercise')
-    s.add_argument('--code-origin', help='truthful code/declaration origin, including any adapted sources; otherwise a required placeholder')
+    s.add_argument('--code-origin', help='truthful code/declaration origin, including any adapted sources; otherwise a '
+                   'required placeholder to fill in the unit header (start never asks for it)')
     s.add_argument('--profile', choices=CONTRIB_PROFILES,
                    help='cheap (default: small card, Haiku/Luna-class) or full (full card, Sonnet-class); never changes the gate')
     s.add_argument('--no-branch', action='store_true')
@@ -4176,7 +4270,8 @@ def parser():
 COMMANDS = {'sheet': cmd_sheet, 'lessons': cmd_lessons, 'doctor': cmd_doctor, 'setup': cmd_setup, 'next': cmd_next, 'claim': cmd_claim, 'release': cmd_release,
             'start': cmd_start, 'facts': cmd_facts, 'decomp': cmd_decomp, 'compare': cmd_compare, 'bind': cmd_bind,
             'note': cmd_note, 'lesson': cmd_lesson, 'submit': cmd_submit,
-            'preflight': cmd_preflight, 'intake': cmd_intake, 'go': cmd_go, 'feedback': cmd_feedback}
+            'preflight': cmd_preflight, 'intake': cmd_intake, 'go': cmd_go, 'feedback': cmd_feedback,
+            'self-review': cmd_self_review}
 
 
 def main(argv=None, ctx=None):

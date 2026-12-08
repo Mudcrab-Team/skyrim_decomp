@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x9b9970",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Used checked accessors for the packed fields",
+        "Compared alternate category dispatch layouts",
+        "Discarded the earlier higher scoring version with invented handle extractors and an external proxy for the local inventory helper.",
+        "Kept the call to the separate inventory helper through the existing reconstruction declaration; an intermediate version with a local body inlined it."
+      ],
+      "still_differs": "The resolved inventory and active effect paths still differ.",
+      "suspected_cause": "The historical visitor scope is known but the placement of the traversal calls and their cleanup is not settled.",
+      "best_similarity": 28.98,
+      "similarity_basis": "aligned matching bytes",
+      "model": "gpt-6.2-sol",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/9b9970.cpp"
+      }
+    }
+  ]
+}
