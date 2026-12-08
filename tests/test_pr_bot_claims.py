@@ -6,9 +6,11 @@ import io
 import json
 import os
 from pathlib import Path
+import queue
 import re
 import subprocess
 import tempfile
+import threading
 import unittest
 from unittest.mock import Mock, patch
 
@@ -210,6 +212,85 @@ class PrClaimTests(unittest.TestCase):
         self.assertIn('claimed by second', output.getvalue())
         self.assertEqual(seen, [('warm', 2), ('work', 2)])
         self.assertEqual(self.api.writes, [(1, 'POST', 'second'), (2, 'POST', 'first')])
+
+
+    def claim_bot(self, path, rows):
+        bot = FakeBot(Path(path))
+        bot.pr_claims = self.first
+        bot.login = 'first'
+        bot.maintainers = self.maintainers
+
+        def listed(n):
+            row = next(r for r in rows if r['number'] == n)
+            return dict(row, assignees=[{'login': who} for who in sorted(self.api.assignees[n])])
+        bot.gh_json = lambda *args: ([listed(r['number']) for r in rows] if args[:2] == ('pr', 'list')
+                                     else dict(listed(int(args[2])), state='OPEN'))
+        bot.close_done_claims = lambda: ([], [])
+        bot.sweep_probes = lambda: []
+        return bot
+
+    @staticmethod
+    def row(number, mergeable='MERGEABLE'):
+        return dict(number=number, author={'login': 'contributor'}, headRefOid=chr(96 + number) * 40,
+                    baseRefName='main', isDraft=False, mergeable=mergeable)
+
+    def test_a_worker_gives_back_the_claim_once_the_head_waits_on_its_author(self):
+        for blocked, kept in (('conflict', False), ('check-ci', False), ('leak', True), (None, True)):
+            with self.subTest(blocked=blocked), tempfile.TemporaryDirectory() as path:
+                self.api.assignees[1] = set()
+                bot = self.claim_bot(path, [self.row(1)])
+                bot.warm = lambda pr: None
+
+                def attempt(pr):
+                    state = pr_bot.State(bot.work / 'state', 1, pr['headRefOid'])
+                    state.set('summary', dict(pr=1, blocked=blocked, merge=False, verdicts={}))
+                    state.set('done', True)
+                    return state.get('summary')
+                bot.attempt = attempt
+                slots = queue.Queue()
+                slots.put(bot)
+                pr_bot.work_one(slots, pr_bot.GhBackoff(), self.row(1))
+                self.assertEqual(self.api.assignees[1], {'first'} if kept else set())
+
+    def test_at_the_cap_the_poll_names_who_waits_and_gives_back_author_waits(self):
+        self.first = self.manager('first', cap=1)
+        self.first.take(1)  # held from an earlier run that answered a conflict
+        rows = [self.row(1, 'CONFLICTING'), self.row(2)]
+        seen = []
+        with tempfile.TemporaryDirectory() as path:
+            bot = self.claim_bot(path, rows)
+            state = pr_bot.State(bot.work / 'state', 1, rows[0]['headRefOid'])
+            state.set('summary', dict(pr=1, blocked='conflict', merge=False, verdicts={}))
+            state.set('done', True)
+            bot.warm = lambda pr: None
+            bot.attempt = lambda pr: seen.append(pr['number'])
+            with contextlib.redirect_stdout(io.StringIO()) as output:
+                pr_bot.poll(bot, 0, workers=1, sleep=lambda _: None, rounds=1)
+            self.assertEqual(seen, [])
+            self.assertIn('first holds 1 PR claims (limit 1); 1 PR(s) wait for a claim: #2; gave back 1 claim(s) '
+                          'of heads waiting on their authors: #1', output.getvalue())
+            self.assertEqual(self.api.assignees[1], set())
+            with contextlib.redirect_stdout(io.StringIO()):
+                pr_bot.poll(bot, 0, workers=1, sleep=lambda _: None, rounds=1)
+        self.assertEqual(seen, [2])  # the freed slot goes to the waiting PR on the next tick
+
+    def test_a_held_self_review_is_rechecked_while_the_only_slot_is_busy(self):
+        rows = [self.row(2), self.row(1)]
+        checked, release = [], threading.Event()
+        with tempfile.TemporaryDirectory() as path:
+            bot = self.claim_bot(path, rows)
+            state = pr_bot.State(bot.work / 'state', 1, rows[1]['headRefOid'])
+            state.set('summary', dict(pr=1, blocked='self-review', self_review='missing', merge=False, verdicts={}))
+            bot.warm = lambda pr: None
+            bot.attempt = lambda pr: release.wait(5) and None  # PR 2 holds the only slot
+            bot.self_review_status = lambda pr: (checked.append(pr['number']), ('missing', None))[1]
+
+            def sleep(_):
+                release.set()
+            with contextlib.redirect_stdout(io.StringIO()):
+                pr_bot.poll(bot, 0, workers=1, sleep=sleep, rounds=1)
+        self.assertEqual(checked, [1])
+        self.assertEqual(self.api.assignees[1], set())  # an unchanged verdict takes no claim
 
 
 class OperatorTests(unittest.TestCase):
