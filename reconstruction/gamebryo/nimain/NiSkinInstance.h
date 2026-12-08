@@ -15,6 +15,7 @@
 // NiSkinInstance::Ctor: OBSERVED; placement construction entry
 #pragma once
 
+#include <cstddef>
 #include <cstdint>
 #include "NiObject.h"
 
@@ -177,9 +178,13 @@ private:
 class NiAVObject : public NiObject
 {
 public:
-    std::uint8_t pad10[0x7C - 0x10];
+    std::uint8_t unk10[0x7C - 0x10];
     NiTransform  world;  // 0x7C
 };
+
+// UpdatePartition, NiAlloc: GUESS(low); callees named from their use in this unit
+void UpdatePartition(NiObject* partition);
+void* NiAlloc(std::size_t size);
 
 class NiSkinInstance : public NiObject
 {

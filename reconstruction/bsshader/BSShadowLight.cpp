@@ -1,8 +1,9 @@
 // Source exposure: mixed (local binary analysis and public names).
 // Origin: {"generator_family":"const-return","generator_version":"2","name_source":{"confidence":"medium","kind":"public","repository":"CharmedBaryon/CommonLibSSE-NG","revision":"b93280e832f263dbef44e44cbe2936622a02f91a","source":"ng-slot"},"template_digest":"df32415c55896040a11705484c0f0da5801925ec042c4cc3a23c954179756459"}
-// Code origin: original body written from the local listing.
+// Code origin: original body written from the local listing; NiPointer::~NiPointer is adapted as labelled below.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/nimain/nipersistentsrctexturerendererdata.cpp:900
-// Adapted bodies: NiPointer<NiRefObject>::~NiPointer, treated as adapted: it follows the sibling NiPointer::~NiPointer at the cited line (CC0-1.0); its own code is not compared, and it is defined so ShadowMapEntry destruction in the compared function below reaches a release routine.
+// NiPointer::~NiPointer: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
+// Adapted bodies: NiPointer::~NiPointer follows the sibling at the cited line; it is not compared on its own and is defined so ShadowMapEntry destruction in the compared function reaches a release routine.
 // BSShadowLight: EXE_RTTI
 // Unk_03: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // member, padding: GUESS(low); storage names invented for the measured member offset

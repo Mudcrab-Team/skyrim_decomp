@@ -17,14 +17,11 @@
 // 0xf0a690 NiSkinInstance::Ctor
 #include "NiSkinInstance.h"
 
-#include <cstddef>
 #include <new>
 
 // InitializeCriticalSection: OBSERVED; named Windows import for the instance lock
-// lockStorage, UpdatePartition, partition, NiAlloc: GUESS(low)
+// lockStorage, partition: GUESS(low)
 extern "C" __declspec(dllimport) void InitializeCriticalSection(SkinInstanceLock* lockStorage) noexcept;
-void UpdatePartition(NiObject* partition);
-void* NiAlloc(std::size_t size);
 
 SkinInstanceLock::SkinInstanceLock() noexcept
 {

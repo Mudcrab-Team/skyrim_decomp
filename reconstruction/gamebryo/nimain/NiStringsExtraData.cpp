@@ -22,11 +22,11 @@ void NiStringsExtraData::CopyMembers(NiStringsExtraData* a_dest)
 
     if (value && size) {
         a_dest->size = size;
-        a_dest->value = static_cast<char**>(NiAllocBytes(static_cast<std::size_t>(size) * sizeof(char*)));
+        a_dest->value = static_cast<char**>(NiAlloc(static_cast<std::size_t>(size) * sizeof(char*)));
         for (std::uint32_t i = 0; i < size; ++i) {
             if (value[i]) {
                 const std::size_t len = std::strlen(value[i]) + 1;
-                a_dest->value[i] = static_cast<char*>(NiAllocBytes(len));
+                a_dest->value[i] = static_cast<char*>(NiAlloc(len));
                 strcpy_s(a_dest->value[i], len, value[i]);
             } else {
                 a_dest->value[i] = nullptr;

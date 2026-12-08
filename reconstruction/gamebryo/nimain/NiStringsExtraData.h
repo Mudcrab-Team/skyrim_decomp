@@ -16,7 +16,7 @@
 extern NiRTTI NiRTTI_NiStringsExtraData;
 
 void NiExtraDataCopyMembers(NiExtraData* a_src, NiExtraData* a_dest);
-void* NiAllocBytes(std::size_t a_size);
+void* NiAlloc(std::size_t a_size);
 
 class NiStringsExtraData : public NiExtraData
 {

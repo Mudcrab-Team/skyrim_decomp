@@ -1,7 +1,7 @@
 // Source exposure: mixed (local binary analysis and public names).
 // Code origin: original reconstruction from the pinned image listing
 // Origin: {"generator_family":"const-return","generator_version":"2","name_source":{"confidence":"medium","kind":"public","repository":"meh321/AddressLibraryDatabase","revision":"0379cb6fdaa0d68e69ef9ad1a2d39caa6611ac91","source":"meh321"},"template_digest":"df32415c55896040a11705484c0f0da5801925ec042c4cc3a23c954179756459"}
-// Adapted bodies: none. Body synthesized from the bounded leaf template.
+// Adapted bodies: none; the compared bodies are written from the pinned image listing.
 // NiPathInterpolator: EXE_RTTI
 // IsTransformValueSupported: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // GetActiveTimeRange_140CD4AB0, SaveBinary_140CD3E40: CRASHLOGGER_PDB(59818@2026.10.24); the address inside each name is the one that database records, not this build's RVA (the // 0x lines below give the RVA)
@@ -61,7 +61,7 @@ extern const float g_gaussWeights[5];
 extern NiPathInterpD1Fn g_interpD1Funcs[];
 
 // IsTransformValueSupported: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
-// The image's NiPathInterpolator vtable (RTTI 0x1c46408) has 0x40 slots: IsTransformValueSupported
+// The image's NiPathInterpolator vtable at 0x1a54380 has 0x40 slots: IsTransformValueSupported
 // at 0x30, GetActiveTimeRange at 0x32 and GetKeyCount at 0x3A. Unnamed slots are placeholders.
 class NiPathInterpolator
 {
