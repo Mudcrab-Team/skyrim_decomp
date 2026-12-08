@@ -5,7 +5,6 @@
 // TESObject, TESBoundObject, TESLeveledList, TESLevSpell, LEVELED_OBJECT, SimpleArray, NiNPShortPoint3, TESGlobal: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT)
 // TESBoundObject::boundData, TESBoundObject::pad2C, TESLeveledList::entries, TESLeveledList::chanceNone, TESLeveledList::llFlags, TESLeveledList::numEntries, TESLeveledList::unk13, TESLeveledList::pad14, TESLeveledList::unk18, TESLeveledList::chanceGlobal: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT)
 // TESLevSpell::SaveGame, TESLevSpell::LoadGame, TESLevSpell::Revert: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT)
-// TESLevSpell::~TESLevSpell: GUESS(low) STANDIN; empty body defined so the secondary-base destructor adjustor is emitted
 // TESLeveledList::SaveGame, TESLeveledList::LoadGame, TESLeveledList::Revert: STANDIN GUESS(low)
 #pragma once
 

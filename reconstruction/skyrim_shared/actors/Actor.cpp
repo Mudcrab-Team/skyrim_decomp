@@ -192,13 +192,7 @@ public:
     void BuildSoundDataFromEditorID(BSSoundHandle& a_sound, const char* a_name, std::uint32_t a_flags);
 };
 
-// playerActor, defaultFallScale, landingSoundThreshold, heavyLandingSound, lightLandingSound: GUESS(low); fall-damage and audio inputs.
 // HasLandingFlag: GUESS(low); common bit extraction for two flag types.
-extern Actor* playerActor;
-extern const float defaultFallScale;
-extern float landingSoundThreshold;
-extern const char heavyLandingSound[];
-extern const char lightLandingSound[];
 
 static bool HasLandingFlag(std::uint32_t a_flags)
 {

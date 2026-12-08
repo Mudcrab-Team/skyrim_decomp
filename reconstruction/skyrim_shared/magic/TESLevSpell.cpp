@@ -10,6 +10,7 @@
 // 0x272ec0 TESLevSpell::GetCanContainFormsOfType
 // 0x273274 TESLevSpell secondary destructor adjustor
 // CI hash: 0x273274 ??_ETESLevSpell@@WDA@EAAPEAXI@Z
+// TESLevSpell::~TESLevSpell: GUESS(low) STANDIN; empty body defined so the secondary-base destructor adjustor is emitted
 #include "TESLevSpell.h"
 
 // Empty stand-in body; it makes the compiler emit the secondary-base vtable and the destructor
