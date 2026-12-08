@@ -1,5 +1,6 @@
-// Source exposure: mixed (binary-analysis of the pinned image, community-headers).
+// Source exposure: mixed (binary-analysis of the pinned image, community-headers, sibling symbol names).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Code origin: original; names from CharmedBaryon/CommonLibSSE-NG b93280e, meh321/AddressLibraryDatabase 0379cb6 and the 2013 linker map, the rest guessed
 // Adapted bodies: none declared; tools/check_origin.py reports none above its threshold (0.75)
 // at CommonLibSSE-NG b93280e, powerof3/CommonLibSSE 654e55f and momusdigital/fnv_decomp 91e1b6e8.
 // TESWorldSpace, IsFormTypeChild, GetFormEditorID, SetFormEditorID, FindInFileFast, ClearData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -16,11 +17,21 @@
 // kEmptyString: GUESS(low); global at RVA 0x1b58020, the empty text a BSString returns when it holds nothing.
 // FloorToCell: GUESS(low); the cell-grid coordinate of a world position, 4096 units per cell.
 // TESWorldSpace::IsParentForm, TESForm::IsParentForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slot 34 of TESForm
+// climate, worldWater, lodWater, lodWaterHeight, defaultLandHeight, defaultWaterHeight, model, TESModel, SetModel, TESObjectREFR, TESClimate, TESWaterForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// WORLD_MAP_DATA, worldMapData, usableWidth, usableHeight, nwCellX, nwCellY, seCellX, seCellY, CameraData, cameraData, minHeight, maxHeight, initialPitch: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ClearSharableData, FindClosestLandingZone, FindClosestLandingZones, FindClosestLandingZoneFunctor: SYMBOLS(tesv-2013-map)
+// ClearSharableData, FindClosestLandingZone, FindClosestLandingZones: GUESS(low); which function carries each map name is inferred from its body
+// point, firstDistance, firstMarker, secondDistance, secondMarker, filter, ForEachLandingZone, a_useFirst, a_useSecond, unk58, unkA0, unk17C, unk1A4, unk218: GUESS(low)
 #pragma once
 
+#include <cfloat>
+#include <cstddef>
 #include <cstdint>
 
+class TESClimate;
 class TESObjectCELL;
+class TESObjectREFR;
+class TESWaterForm;
 
 // Empty text of a BSString (global in the image).
 extern const char kEmptyString[];
@@ -48,7 +59,6 @@ struct BSString {
     char*         data;      // 00
     std::uint16_t size;      // 08
     std::uint16_t capacity;  // 0A
-    std::uint32_t pad0C;     // 0C
 };
 static_assert(sizeof(BSString) == 0x10, "layout");
 
@@ -142,7 +152,6 @@ public:
     std::uint32_t formID;            // 14
     std::uint16_t inGameFormFlags;   // 18
     std::uint8_t  formType;          // 1A
-    std::uint8_t  pad1B[5];          // 1B
 };
 static_assert(sizeof(TESForm) == 0x20, "layout");
 
@@ -152,6 +161,51 @@ inline std::int32_t FloorToCell(float a_pos)
     float whole = static_cast<float>(static_cast<std::int32_t>(a_pos));
     return static_cast<std::int32_t>(a_pos - whole >= 0.0f ? whole : whole - 1.0f) >> 12;
 }
+
+// TESModel: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a base of TESWorldSpace, reached here as storage
+class TESModel {
+public:
+    void SetModel(const char* a_model);
+
+    std::uint8_t unk00[0x28];  // 00
+};
+
+struct WORLD_MAP_DATA {
+    struct CameraData {
+        float minHeight;     // 0
+        float maxHeight;     // 4
+        float initialPitch;  // 8
+    };
+
+    std::uint32_t usableWidth;   // 00
+    std::uint32_t usableHeight;  // 04
+    std::int16_t  nwCellX;       // 08
+    std::int16_t  nwCellY;       // 0A
+    std::int16_t  seCellX;       // 0C
+    std::int16_t  seCellY;       // 0E
+    CameraData    cameraData;    // 10
+};
+static_assert(sizeof(WORLD_MAP_DATA) == 0x1C, "layout");
+
+// Searches a world space's landing zones for the two closest to a point.
+struct FindClosestLandingZoneFunctor {
+    FindClosestLandingZoneFunctor(const NiPoint3& a_point, bool a_filter) :
+        point{ a_point.x, a_point.y, a_point.z },
+        firstDistance(FLT_MAX),
+        firstMarker(nullptr),
+        secondDistance(FLT_MAX),
+        secondMarker(nullptr),
+        filter(a_filter)
+    {
+    }
+
+    NiPoint3       point;           // 00
+    float          firstDistance;   // 0C
+    TESObjectREFR* firstMarker;     // 10
+    float          secondDistance;  // 18
+    TESObjectREFR* secondMarker;    // 20
+    bool           filter;          // 28
+};
 
 // TESWorldSpace: EXE_RTTI; class name and base from the image RTTI, 59 primary vftable slots
 // sizeof TESWorldSpace 0x358: OBSERVED; size argument of operator delete in the deleting destructor (slot 0)
@@ -168,12 +222,32 @@ public:
     bool        IsParentForm() override;            // 34
 
     TESObjectCELL* GetCellByPosition(const NiPoint3& a_pos) const;
+    void           ClearSharableData();
+    TESObjectREFR* FindClosestLandingZone(const NiPoint3& a_pos, bool a_useFirst, bool a_useSecond, bool a_filter);
+    void           FindClosestLandingZones(const NiPoint3& a_pos, TESObjectREFR*& a_first, TESObjectREFR*& a_second);
+    void           ForEachLandingZone(FindClosestLandingZoneFunctor& a_functor);
 
     OffsetData*    GetOffsetData() const;
     TESObjectCELL* CellAtCoordinates(std::int32_t a_x, std::int32_t a_y) const;
 
-    std::uint8_t unk20[0x1E0];  // 20
-    BSString     editorID;      // 200
-    std::uint8_t unk210[0x148];  // 210
+    std::uint8_t   unk20[0x10];         // 20
+    TESModel       model;               // 30
+    std::uint8_t   unk58[0x40];         // 58
+    TESClimate*    climate;             // 98
+    std::uint8_t   unkA0[0xC8];         // A0
+    TESWaterForm*  worldWater;          // 168
+    TESWaterForm*  lodWater;            // 170
+    float          lodWaterHeight;      // 178
+    std::uint8_t   unk17C[0xC];         // 17C
+    WORLD_MAP_DATA worldMapData;        // 188
+    std::uint8_t   unk1A4[0x5C];        // 1A4
+    BSString       editorID;            // 200
+    float          defaultLandHeight;   // 210
+    float          defaultWaterHeight;  // 214
+    std::uint8_t   unk218[0x140];       // 218
 };
+static_assert(offsetof(TESWorldSpace, climate) == 0x98, "layout");
+static_assert(offsetof(TESWorldSpace, worldWater) == 0x168, "layout");
+static_assert(offsetof(TESWorldSpace, worldMapData) == 0x188, "layout");
+static_assert(offsetof(TESWorldSpace, defaultLandHeight) == 0x210, "layout");
 static_assert(sizeof(TESWorldSpace) == 0x358, "layout");

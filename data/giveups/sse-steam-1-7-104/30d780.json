@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x30d780",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "release the height data, then hand back the persistent cell when the buffer still holds it",
+        "height-data release written out in place"
+      ],
+      "still_differs": "the compiled body is shorter: part of the original's inlined work is missing",
+      "suspected_cause": "a callee the original inlines (height-data release or the buffer check) has a body not yet reconstructed",
+      "best_similarity": 50.66,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

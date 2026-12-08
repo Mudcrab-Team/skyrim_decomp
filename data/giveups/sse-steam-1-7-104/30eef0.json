@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x30eef0",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "pointer-map lookup helper with virtual hash and key compare",
+        "cell coordinates packed into one key"
+      ],
+      "still_differs": "the compiled body is shorter; the original's map lookup does more work in place",
+      "suspected_cause": "the original map lookup inlines its hash or compare instead of calling them through the vtable",
+      "best_similarity": 68.82,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

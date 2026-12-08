@@ -1,7 +1,11 @@
-// Source exposure: mixed (pinned image and public declarations).
-// Code origin: original reconstruction of joined room-bound traversal.
+// Source exposure: mixed (pinned image, public declarations, sibling symbol names and the CrashLogger PDB output).
+// Code origin: original reconstruction of joined room-bound traversal; names and layouts from powerof3/CommonLibSSE, CharmedBaryon/CommonLibSSE-NG, the 2013 linker map and the CrashLogger PDB output as labelled in the header, the rest guessed.
 // 0xfce130 BSMultiBoundRoom::CheckBound2
 // 0xfce1c0 BSMultiBoundRoom::CheckBound1
+// 0xfcdb70 BSMultiBoundRoom::BSMultiBoundRoom
+// 0xfce500 BSMultiBoundRoom::~BSMultiBoundRoom
+// 0xfce4e0 NiTPointerList<NiPointer<BSMultiBound>>::~NiTPointerList
+// BSMultiBoundRoom::BSMultiBoundRoom, ~BSMultiBoundRoom: CRASHLOGGER_PDB(59818@2026.10.24)
 #include "BSMultiBoundRoom_fce130.h"
 
 template <typename Bound>
@@ -10,13 +14,13 @@ BSMBCullResult BSMultiBoundRoom::CheckJoinedBounds(
 {
     auto* shape = multiBound->shape;
     auto result = (shape->vtable->*check)(shape, target);
-    if (result != BSMBCullResult::kCullVisible && joinedMultiBoundList.count != 0) {
+    if (result != BSMBCullResult::kCullVisible && joinedMultiBoundList.allocator.size != 0) {
         auto* node = joinedMultiBoundList.head;
         do {
             if (!node) {
                 break;
             }
-            auto& bound = node->bound;
+            auto& bound = node->element;
             node = node->next;
             auto* joined = bound->shape;
             const auto next = (joined->vtable->*check)(joined, target);
@@ -36,4 +40,19 @@ BSMBCullResult BSMultiBoundRoom::CheckBound1(const BSMultiBound& target) const
 BSMBCullResult BSMultiBoundRoom::CheckBound2(const NiBound& target) const
 {
     return CheckJoinedBounds(target, &RoomBoundShapeVTable::CheckBound2);
+}
+
+// Builds the empty room lists and sets the always-draw flag.
+BSMultiBoundRoom::BSMultiBoundRoom()
+{
+    flags |= kAlwaysDraw;
+}
+
+// Releases every portal, occluder, joined bound and light the room holds.
+BSMultiBoundRoom::~BSMultiBoundRoom()
+{
+    portalList.RemoveAll();
+    occluderList.RemoveAll();
+    joinedMultiBoundList.RemoveAll();
+    lights.Clear();
 }
