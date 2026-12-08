@@ -17,18 +17,13 @@
 // BGSStoryManagerTreeVisitor, BGSStoryManagerTreeVisitor::VisitControl: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the type is needed for the slot signature
 // BGSStoryManagerTreeForm::AcceptVisitor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; slot 3E, only the slot matters here
 // TESCondition, TESCondition::head: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); one pointer
-// QUEST_STAGE_DATA, QUEST_STAGE_DATA::index: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESQuestStage: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG nests it in TESQuest, this global stand-in keeps the measured layout
+// TESQuestStage, QUEST_STAGE_DATA and index: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESQuest::FindStage, TESQuest::executedStages: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESQuest::unk0A0: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); name only, the table type is the stand-in below
-// TESQuest::Function3d5df0, ::aliasMapLock, BSTHashMap, BSTHashMap::Entry, ::iterator, ::begin, ::end: GUESS(low); stand-in names for the map type and the lock the compared body uses
 // TESQuest::StageEntry and embedded head: OBSERVED
 #pragma once
 
-#include <cstddef>
 #include <cstdint>
 
-#include "bscore/BSReadWriteLock.h"
 #include "skyrim_shared/forms/TESForm.h"
 
 class BGSStoryManagerTreeVisitor {
@@ -82,82 +77,6 @@ public:
     std::uint32_t pad0C;     // 0C
 };
 static_assert(sizeof(BSString) == 0x10, "layout");
-
-// The TESWorldSpace stand-in of this name models Find only; this unit needs the iterator chain,
-// so the table is declared again here with the same keyword and the same 0x30 layout.
-template <class Key, class Value>
-struct BSTHashMap {
-public:
-    struct Entry {
-        Key    key;    // 00
-        Value  value;  // 08
-        Entry* next;   // 10
-    };
-    static_assert(sizeof(Entry) == 0x18, "layout");
-
-    class iterator {
-    public:
-        iterator(Entry* a_cur, Entry* a_end) : _cur(a_cur), _end(a_end) {}
-        // RULE-EXCEPTION: R17, the original map iterator's destructor is declared out of line, so
-        // the type is not trivially destructible and the compared function's unwind keeps an
-        // iterator live across the scan. Nothing is released here, so the body is empty.
-        ~iterator() {}
-
-        Entry& operator*() const { return *_cur; }
-        Entry* operator->() const { return _cur; }
-
-        iterator& operator++()
-        {
-            do {
-                ++_cur;
-            } while (_cur < _end && !_cur->next);
-            return *this;
-        }
-
-        bool operator!=(const iterator& a_rhs) const { return _cur != a_rhs._cur; }
-
-        // True when the cursor holds an entry pointer.
-        explicit operator bool() const { return _cur != nullptr; }
-
-    private:
-        Entry* _cur;
-        Entry* _end;
-    };
-
-    iterator begin() const
-    {
-        Entry* cur = nullptr;
-        Entry* endPtr = nullptr;
-        if (entries) {
-            endPtr = entries + capacity;
-            bool done = false;
-            cur = entries;
-            do {
-                if (cur >= endPtr) {
-                    break;
-                }
-                if (cur->next) {
-                    done = true;
-                } else {
-                    ++cur;
-                }
-            } while (!done);
-        }
-        return iterator(cur, endPtr);
-    }
-
-    iterator end() const
-    {
-        Entry* endPtr = entries ? entries + capacity : nullptr;
-        return iterator(endPtr, endPtr);
-    }
-
-    std::uint8_t  unk00[0x0C];  // 00
-    std::uint32_t capacity;     // 0C
-    std::uint8_t  unk10[0x18];  // 10
-    Entry*        entries;      // 28
-};
-static_assert(sizeof(BSTHashMap<std::uint64_t, void*>) == 0x30, "layout");
 
 class TESQuest;
 
@@ -215,7 +134,6 @@ public:
     const char*   GetFormEditorID() const override;                // 32
     TESCondition* QConditions() override;                          // 3D
     TESQuestStage* FindStage(std::uint16_t a_index) const;
-    bool Function3d5df0(void* a_arg) const;  // compared: 0x3d5df0
 
     // members
     std::uint8_t            unk28[0x10];      // 28
@@ -223,9 +141,7 @@ public:
     std::uint32_t           currentInstanceID;  // 50
     std::uint32_t           pad054;           // 54
     BSTArray<BGSBaseAlias*> aliases;          // 58
-    std::uint8_t            unk70[0x30];      // 70
-    BSTHashMap<std::uint64_t, void*> unk0A0;  // A0
-    mutable BSReadWriteLock aliasMapLock;     // D0
+    std::uint8_t            unk70[0x68];      // 70
     QUEST_DATA              data;             // D8
     std::uint32_t           eventID;          // E0
     std::uint32_t           pad0E4;           // E4

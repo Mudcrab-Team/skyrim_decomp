@@ -1,4 +1,5 @@
 // Source exposure: mixed (community declaration; the destructor is adapted from the sibling below).
+// Code origin: original declaration for the pointer shape; NiPointer::~NiPointer is adapted from the sibling below.
 // Adapted bodies: NiPointer::~NiPointer follows the sibling release at the Sibling source line below
 // (CC0-1.0); releasing one reference and deleting on the last is the same algorithm as the community
 // release routine.
@@ -14,8 +15,8 @@
 #include <intrin.h>
 
 // Holds one reference to a reference-counted object at offset 0 and releases it on destruction.
-// The pointee only has to provide the intrusive release members the destructor calls, so the
-// destructor is instantiated where the unit's own refcounted base is visible.
+// The pointee provides the intrusive count member and the community delete slot the destructor
+// calls, so the destructor is instantiated where the unit's own refcounted base is visible.
 template <class T>
 class NiPointer
 {
