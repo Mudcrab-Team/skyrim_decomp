@@ -5,6 +5,8 @@
 // BSScript, SkyrimScript, handle accessors and predicates: SYMBOLS(tesv-2013-map)
 // IObjectHandlePolicy, VMHandle, VMTypeID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // IObjectHandlePolicy::IsHandleObjectAvailable: CRASHLOGGER_PDB(59818@2026.10.24) COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// HandlePolicy::IsHandleLoaded: SYMBOLS(tesv-2013-map); historical name of the corresponding override in slot 02.
+// kBit0, kBit1, kShift32, kShift48, kAllBits16, kMask32To47: GUESS(low); neutral names for the observed bit positions and masks.
 // Handle constants: OBSERVED; (values and bit positions only).
 // local and parameter names: GUESS(low)
 #pragma once
@@ -39,34 +41,17 @@ namespace SkyrimScript
 {
     namespace
     {
-        constexpr unsigned kHandleIDShift = 32;
-        constexpr unsigned kHandleFlagShift = 48;
-        constexpr auto kNoAlias = static_cast<std::uint16_t>(-1);
-        constexpr VMHandle kFormHandle = VMHandle{kNoAlias} << kHandleIDShift;
-        constexpr auto kAliasType = VMTypeID{139};
-        constexpr auto kReferenceAliasType = VMTypeID{140};
-        constexpr auto kLocationAliasType = VMTypeID{141};
-        constexpr auto kActiveEffectType = VMTypeID{142};
-        constexpr auto kReferenceType = VMTypeID{61};
-        constexpr std::uint16_t kInventoryFlag = 1;
-        constexpr std::uint16_t kActiveEffectFlag = 2;
-
-        // Check whether the requested script type is an alias type.
-        inline bool IsAliasType(VMTypeID typeID)
-        {
-            return typeID - kAliasType <= kLocationAliasType - kAliasType;
-        }
-
-        // Check whether the requested script type is an active effect.
-        inline bool IsActiveEffectType(VMTypeID typeID)
-        {
-            return typeID == kActiveEffectType;
-        }
+        constexpr unsigned kShift32 = 32;
+        constexpr unsigned kShift48 = 48;
+        constexpr auto kAllBits16 = static_cast<std::uint16_t>(-1);
+        constexpr VMHandle kMask32To47 = VMHandle{kAllBits16} << kShift32;
+        constexpr unsigned kBit0 = 0;
+        constexpr unsigned kBit1 = 1;
 
         // Extract the handle category flags.
         inline std::uint16_t GetFlags(VMHandle handle)
         {
-            return static_cast<std::uint16_t>(handle >> kHandleFlagShift);
+            return static_cast<std::uint16_t>(handle >> kShift48);
         }
 
         // Check for an untagged form or quest alias.
@@ -78,18 +63,18 @@ namespace SkyrimScript
         // Check the inventory handle flag.
         inline bool HandleIsInventoryID(VMHandle handle)
         {
-            return (GetFlags(handle) & kInventoryFlag) != 0;
+            return (GetFlags(handle) & (1u << kBit0)) != 0;
         }
 
         // Check the active-effect handle flag.
         inline bool HandleIsActiveEffectID(VMHandle handle)
         {
-            return (GetFlags(handle) & kActiveEffectFlag) != 0;
+            return (GetFlags(handle) & (1u << kBit1)) != 0;
         }
 
         inline std::uint16_t GetAliasID(VMHandle handle)
         {
-            return HandleIsAliasOrForm(handle) ? static_cast<std::uint16_t>(handle >> kHandleIDShift) : kNoAlias;
+            return HandleIsAliasOrForm(handle) ? static_cast<std::uint16_t>(handle >> kShift32) : kAllBits16;
         }
 
         inline std::uint32_t GetFormID(VMHandle handle)
@@ -99,7 +84,7 @@ namespace SkyrimScript
 
         inline std::uint16_t GetUniqueInventoryID(VMHandle handle)
         {
-            return HandleIsInventoryID(handle) ? static_cast<std::uint16_t>(handle >> kHandleIDShift) : 0;
+            return HandleIsInventoryID(handle) ? static_cast<std::uint16_t>(handle >> kShift32) : 0;
         }
 
         inline std::uint32_t GetContainerID(VMHandle handle)
@@ -109,7 +94,7 @@ namespace SkyrimScript
 
         inline std::uint16_t GetActiveEffectID(VMHandle handle)
         {
-            return static_cast<std::uint16_t>(handle >> kHandleIDShift);
+            return static_cast<std::uint16_t>(handle >> kShift32);
         }
 
         inline std::uint32_t GetEffectTargetID(VMHandle handle)

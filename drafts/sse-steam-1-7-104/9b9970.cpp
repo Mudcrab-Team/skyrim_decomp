@@ -3,14 +3,29 @@
 // Code origin: original reconstruction for the pinned build.
 // SPDX-License-Identifier: CC0-1.0
 // 0x9b9970 SkyrimScript::HandlePolicy::GetObjectForHandle
-// Adapted bodies: GetInventoryObjectRefr was re-expressed from reconstruction/bsscript/FreeFunction_9bb560.cpp (CC0-1.0); also uses the labelled visitor.
+// Adapted bodies: GetInventoryObjectRefr was re-expressed from reconstruction/bsscript/FreeFunction_9bb560.cpp on origin/main at 2c13d0e338 (CC0-1.0); also uses the labelled visitor.
 // local and parameter names: GUESS(low)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 #include "include/9b9970/HandlePolicy_9b9970.h"
+#include "include/9b9970/BGSRefAlias.h"
 #include "include/9b9970/FindRefrObjVisitor_9bac30.h"
 
 namespace SkyrimScript
 {
+    namespace
+    {
+        // IsAliasType, IsActiveEffectType: SYMBOLS(tesv-2013-map)
+        inline bool IsAliasType(VMTypeID typeID)
+        {
+            return typeID - BGSBaseAlias::VMTYPEID <= BGSLocAlias::VMTYPEID - BGSBaseAlias::VMTYPEID;
+        }
+
+        inline bool IsActiveEffectType(VMTypeID typeID)
+        {
+            return typeID == ActiveEffect::VMTYPEID;
+        }
+    }
+
     // Find an inventory reference in its owning container.
     TESObjectREFR* GetInventoryObjectRefr(std::uint16_t uniqueID, std::uint32_t containerID)
     {
@@ -39,13 +54,13 @@ namespace SkyrimScript
                 auto formID = GetFormID(handle);
                 if (IsAliasType(typeID)) {
                     auto* form = TESForm::LookupByID(formID);
-                    if (form && form->formType == FormType::Quest && aliasID != kNoAlias) {
+                    if (form && form->formType == FormType::Quest && aliasID != kAllBits16) {
                         object = static_cast<TESQuest*>(form)->GetAlias(aliasID);
                     }
                 } else if (!IsActiveEffectType(typeID)) {
                     object = TESForm::LookupByID(formID);
                 }
-            } else if ((upperFlags & kInventoryFlag) != 0) {
+            } else if ((upperFlags & (1u << kBit0)) != 0) {
                 const auto containerID = GetContainerID(handle);
                 const auto uniqueID = GetUniqueInventoryID(handle);
                 object = GetInventoryObjectRefr(uniqueID, containerID);

@@ -16,14 +16,17 @@ namespace SkyrimScript
     {
         // Anonymous functor names and call signatures: SYMBOLS(tesv-2013-map)
         // The promotion predicate's implementation belongs to its own unresolved target.
-        struct HandlePromoteFunctor
+        class HandlePromoteFunctor
         {
+        public:
             BSContainer::ForEachResult operator()(VMHandle handle, bool promote, bool& remove);
         };
 
         // Merge a saved transition with requests received while it was processed.
-        struct MergeHandlePromoteFunctor
+        class MergeHandlePromoteFunctor
         {
+        public:
+            // unk00: GUESS(low) STANDIN; original member name unknown.
             BSTHashMap<VMHandle, bool>& unk00;
 
             BSContainer::ForEachResult operator()(VMHandle handle, bool promote)

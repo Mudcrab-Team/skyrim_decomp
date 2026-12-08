@@ -10,11 +10,12 @@
         "Compared the placement of retained pointer cleanup",
         "One permuter run ran four seeds with a budget of 300 per seed and found no behavior preserving improvement.",
         "The only distance gain in the paired trials narrowed the persistence count and was rejected.",
-        "Discarded the earlier higher scoring version with a replacement table, lock guard and unsupported smart pointer reset signature."
+        "Discarded the earlier higher scoring version with a replacement table, lock guard and unsupported smart pointer reset signature.",
+        "Restored the virtual destructor to the first virtual machine slot so the warning call uses the intended slot."
       ],
       "still_differs": "Map lookups, cleanup and logging paths still differ.",
       "suspected_cause": "The original container expansion and the lifetime of the logging interface remain unresolved.",
-      "best_similarity": 20.17,
+      "best_similarity": 22.04,
       "similarity_basis": "aligned matching bytes",
       "model": "gpt-6.2-sol",
       "harness": "sr",

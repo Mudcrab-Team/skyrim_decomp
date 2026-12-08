@@ -6,11 +6,20 @@
 // MagicTarget::ForEachActiveEffect: SYMBOLS(tesv-2013-map)
 // MagicTarget::VisitEffects: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); corresponding name.
 // ActiveEffect::usUniqueID, ActiveEffectReferenceEffectController, BSSoundHandle, BSPointerHandle, BSUntypedPointerHandle: CRASHLOGGER_PDB(59818@2026.10.24) COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ActiveEffect::GetBaseObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ActiveEffect virtual slots after the destructor and the Actor bases after MagicTarget are not modelled by this draft.
+// ActiveEffect::GetBaseObject, ActiveEffect::VMTYPEID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GetBaseObject returns const TESForm* in this draft, whereas NG returns const EffectSetting* for the const overload.
+// ActiveEffect::hitEffectController, ::persistentSound, ::caster, ::sourceNode, ::spell, ::effect, ::target, ::source, ::hitEffects: CRASHLOGGER_PDB(59818@2026.10.24) COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ActiveEffect::displacementSpell, ::elapsedSeconds, ::duration, ::magnitude, ::flags, ::conditionStatus, ::castingSource: CRASHLOGGER_PDB(59818@2026.10.24) COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ReferenceEffectController, NiNode, NiPoint3, MagicItem, ReferenceEffect, Effect: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ActiveEffectReferenceEffectController::effect, ::target, ::windPoint: CRASHLOGGER_PDB(59818@2026.10.24) COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSSoundHandle::soundID, ::assumeSuccess, ::state: CRASHLOGGER_PDB(59818@2026.10.24) COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ActiveEffect::ConditionStatus, MagicSystem::CastingSource, BSSoundHandle::AssumedState: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); enum names only, declared at global scope in this snapshot.
+// BSUntypedPointerHandle::_handle, BSPointerHandle::_handle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Only the ActiveEffect destructor is declared. Its vtable and Actor bases after MagicTarget are not modelled.
 // local and parameter names: GUESS(low)
 #pragma once
 
+#include "IObjectHandlePolicy.h"
 #include "InventoryChanges.h"
 #include "NiPointer.h"
 
@@ -81,6 +90,8 @@ struct BSSoundHandle
 class ActiveEffect
 {
 public:
+    static constexpr VMTypeID VMTYPEID = 142;
+
     virtual ~ActiveEffect();
     const TESForm* GetBaseObject() const;
 

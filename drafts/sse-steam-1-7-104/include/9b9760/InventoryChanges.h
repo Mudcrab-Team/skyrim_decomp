@@ -4,6 +4,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // InventoryChanges, IItemChangeVisitor, ShouldVisit, BSSimpleList, item, next, BSContainer::ForEachResult: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // IItemChangeVisitor: EXE_RTTI COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slot count and order from RTTI, additional signatures from the community declarations.
+// InventoryChanges::VisitInventory, IItemChangeVisitor::Unk_03: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ItemChange: SYMBOLS(tesv-2013-map)
 // ItemChange::object, ItemChange::extraLists, ItemChange::countDelta: CRASHLOGGER_PDB(59818@2026.10.24); the layout source calls the type InventoryEntryData.
 // InventoryEntryData::object, InventoryEntryData::extraLists, InventoryEntryData::countDelta: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); corroborating modern layout.

@@ -1,6 +1,6 @@
-// Near miss: 47.91% | control-flow
+// Near miss: 46.11% | control-flow
 // Source exposure: mixed (local observations, cited community declarations in the included headers, CrashLogger PDB names and names from the 2013 linker map).
-// Code origin: original reconstruction for the pinned build, with included bodies as cited below.
+// Code origin: original reconstruction for the pinned build.
 // SPDX-License-Identifier: CC0-1.0
 // 0x9b9ff0 SkyrimScript::HandlePolicy::ConvertHandleToString
 // Adapted bodies: none known; the included context header discloses its origin-check similarity.
@@ -24,53 +24,53 @@ namespace SkyrimScript
             const auto flags = GetFlags(handle);
             if (flags == 0) {
                 const auto formID = GetFormID(handle);
+                const TESForm* form = nullptr;
+                const BGSBaseAlias* alias = nullptr;
                 if (HandleIsType(0, handle)) {
-                    const auto* form = static_cast<const TESForm*>(GetObjectForHandle(0, handle));
-                    if (form) {
-                        if (form->formType == FormType::Info) {
-                            const auto* topic = static_cast<const TESTopicInfo*>(form)->parentTopic;
-                            const TESForm* quest = topic && (topic->formFlags & (1u << kBit3)) != 0
-                                ? topic->ownerQuest
-                                : nullptr;
-                            if (quest) {
-                                strncpy_s(name, sizeof(name), quest->GetEditorId(), sizeof(name) - 1);
-                                name[sizeof(name) - 1] = char{};
-                                Function118990(description, sizeof(description), g_198af18,
-                                    form->formID, name, quest->formID);
-                            } else {
-                                Function118990(description, sizeof(description), g_198af40, form->formID);
-                            }
-                        } else {
-                            strncpy_s(name, sizeof(name), form->GetEditorId(), sizeof(name) - 1);
-                            name[sizeof(name) - 1] = char{};
-                            Function118990(description, sizeof(description), g_1803058, name, form->formID);
-                        }
-                        goto store;
-                    }
-                } else if (HandleIsType(kAliasType, handle)) {
-                    const auto* alias = static_cast<const BGSBaseAlias*>(GetObjectForHandle(kAliasType, handle));
-                    if (alias) {
-                        strncpy_s(name, sizeof(name), alias->aliasName._data, sizeof(name) - 1);
-                        name[sizeof(name) - 1] = char{};
-                        if (alias->owningQuest) {
-                            strncpy_s(questName, sizeof(questName), alias->owningQuest->GetEditorId(), sizeof(questName) - 1);
-                            questName[sizeof(questName) - 1] = char{};
-                            Function118990(description, sizeof(description), g_198af68,
-                                name, questName, alias->owningQuest->formID);
-                        } else {
-                            Function118990(description, sizeof(description), g_198af88, name, formID);
-                        }
-                        goto store;
-                    }
+                    form = static_cast<const TESForm*>(GetObjectForHandle(0, handle));
+                } else if (HandleIsType(BGSBaseAlias::VMTYPEID, handle)) {
+                    alias = static_cast<const BGSBaseAlias*>(GetObjectForHandle(BGSBaseAlias::VMTYPEID, handle));
                 }
 
-                const auto aliasID = GetAliasID(handle);
-                if (aliasID != kNoAlias) {
-                    Function118990(description, sizeof(description), g_198afb0, aliasID, formID);
+                if (form) {
+                    if (form->formType == FormType::Info) {
+                        const auto* topic = static_cast<const TESTopicInfo*>(form)->parentTopic;
+                        const TESForm* quest = topic && (topic->formFlags & (1u << kBit3)) != 0
+                            ? topic->ownerQuest
+                            : nullptr;
+                        if (quest) {
+                            strncpy_s(name, sizeof(name), quest->GetEditorId(), sizeof(name) - 1);
+                            name[sizeof(name) - 1] = char{};
+                            Function118990(description, sizeof(description), g_198af18,
+                                form->formID, name, quest->formID);
+                        } else {
+                            Function118990(description, sizeof(description), g_198af40, form->formID);
+                        }
+                    } else {
+                        strncpy_s(name, sizeof(name), form->GetEditorId(), sizeof(name) - 1);
+                        name[sizeof(name) - 1] = char{};
+                        Function118990(description, sizeof(description), g_1803058, name, form->formID);
+                    }
+                } else if (alias) {
+                    strncpy_s(name, sizeof(name), alias->aliasName._data, sizeof(name) - 1);
+                    name[sizeof(name) - 1] = char{};
+                    if (alias->owningQuest) {
+                        strncpy_s(questName, sizeof(questName), alias->owningQuest->GetEditorId(), sizeof(questName) - 1);
+                        questName[sizeof(questName) - 1] = char{};
+                        Function118990(description, sizeof(description), g_198af68,
+                            name, questName, alias->owningQuest->formID);
+                    } else {
+                        Function118990(description, sizeof(description), g_198af88, name, formID);
+                    }
                 } else {
-                    Function118990(description, sizeof(description), g_198afe0, formID);
+                    const auto aliasID = GetAliasID(handle);
+                    if (aliasID != kAllBits16) {
+                        Function118990(description, sizeof(description), g_198afb0, aliasID, formID);
+                    } else {
+                        Function118990(description, sizeof(description), g_198afe0, formID);
+                    }
                 }
-            } else if (flags & kInventoryFlag) {
+            } else if (flags & (1u << kBit0)) {
                 const auto itemID = GetUniqueInventoryID(handle);
                 const auto formID = GetContainerID(handle);
                 if (const auto* container = TESForm::LookupByID(formID)) {
@@ -95,7 +95,6 @@ namespace SkyrimScript
             }
         }
 
-    store:
         AutoMemContext context(static_cast<MEM_CONTEXT>(20));
         result = BSFixedString(description);
     }

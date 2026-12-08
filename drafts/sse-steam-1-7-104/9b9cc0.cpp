@@ -1,4 +1,4 @@
-// Near miss: 20.17% | register-schedule
+// Near miss: 22.04% | register-schedule
 // Source exposure: mixed (local observations, cited community declarations in the included headers, CrashLogger PDB names and names from the 2013 linker map).
 // Code origin: original reconstruction for the pinned build, with included bodies as cited below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
@@ -8,6 +8,7 @@
 // local and parameter names: GUESS(low)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 #include "include/9b9cc0/HandlePolicy_9b9cc0.h"
+#include "include/9b9cc0/FormType.h"
 #include "include/9b9cc0/AutoMemContext.h"
 
 namespace SkyrimScript
@@ -32,7 +33,7 @@ namespace SkyrimScript
             } else {
                 unk10.SetAt(handle, count - 1);
             }
-        } else if (HandleIsType(kReferenceType, handle)) {
+        } else if (HandleIsType(static_cast<VMTypeID>(FormType::Reference), handle)) {
             BSFixedString name;
             ConvertHandleToString(handle, name);
             char message[1024];

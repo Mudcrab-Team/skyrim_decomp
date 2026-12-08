@@ -7,6 +7,7 @@
 // local and parameter names: GUESS(low)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 #include "include/9b9b00/HandlePolicy_9b9b00.h"
+#include "include/9b9b00/FormType.h"
 #include "include/9b9b00/AutoMemContext.h"
 
 namespace SkyrimScript
@@ -14,7 +15,7 @@ namespace SkyrimScript
     // Count persistence requests and schedule promotion on the first request.
     void HandlePolicy::PersistHandle(VMHandle handle)
     {
-        if (HandleIsType(kReferenceType, handle)) {
+        if (HandleIsType(static_cast<VMTypeID>(FormType::Reference), handle)) {
             AutoMemContext context(static_cast<MEM_CONTEXT>(20));
             BSAutoLock<BSSpinLock> guard(unk08);
             std::uint32_t count = 0;

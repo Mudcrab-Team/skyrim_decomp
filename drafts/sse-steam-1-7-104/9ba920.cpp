@@ -22,15 +22,15 @@ namespace SkyrimScript
         read = read && ReadFormID(storage, formID);
         if (read) {
             const std::uint64_t idBits = std::uint64_t{localID} << 32;
-            if (flags & kInventoryFlag) {
-                handle = idBits | formID | (std::uint64_t{kInventoryFlag} << 48);
-            } else if (flags & kActiveEffectFlag) {
-                handle = idBits | formID | (std::uint64_t{kActiveEffectFlag} << 48);
+            if (flags & (1u << kBit0)) {
+                handle = idBits | formID | (std::uint64_t{(1u << kBit0)} << 48);
+            } else if (flags & (1u << kBit1)) {
+                handle = idBits | formID | (std::uint64_t{(1u << kBit1)} << 48);
             } else {
                 handle = idBits | formID;
             }
         } else {
-            handle = kFormHandle;
+            handle = kMask32To47;
         }
         return read;
     }

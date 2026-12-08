@@ -15,7 +15,7 @@ namespace SkyrimScript
     {
         // GetInventoryObjectBase: SYMBOLS(tesv-2013-map)
         // Find an inventory object's base record in its owning container.
-        inline TESBoundObject* GetInventoryObjectBase(std::uint16_t uniqueID, std::uint32_t containerID)
+        TESForm* GetInventoryObjectBase(std::uint16_t uniqueID, std::uint32_t containerID)
         {
             if (auto* form = TESForm::LookupByID(containerID)) {
                 if (auto* reference = form->GetObjectReference()) {
@@ -36,10 +36,9 @@ namespace SkyrimScript
     VMHandle HandlePolicy::GetParentHandle(VMHandle handle) const
     {
         VMHandle parent = EmptyHandle();
-        constexpr VMHandle flagMask = VMHandle{0xffff} << 48;
-        const auto flags = (handle & flagMask) >> 48;
-        if (static_cast<std::uint16_t>(flags) == 0) {
-            if (auto* reference = static_cast<TESObjectREFR*>(GetObjectForHandle(kReferenceType, handle))) {
+        const auto flags = GetFlags(handle);
+        if (HandleIsAliasOrForm(handle)) {
+            if (auto* reference = static_cast<TESObjectREFR*>(GetObjectForHandle(static_cast<VMTypeID>(FormType::Reference), handle))) {
                 auto* base = reference->extraList.GetLeveledNPC();
                 if (!base) {
                     base = reference->data.objectReference;
@@ -48,13 +47,13 @@ namespace SkyrimScript
                     parent = GetHandleForFormID(base->formID);
                 }
             }
-        } else if (flags & kInventoryFlag) {
+        } else if (flags & (1u << kBit0)) {
             const auto* base = GetInventoryObjectBase(GetUniqueInventoryID(handle), GetContainerID(handle));
             if (base) {
                 parent = GetHandleForFormID(base->formID);
             }
         } else if (HandleIsActiveEffectID(handle)) {
-            if (const auto* effect = static_cast<const ActiveEffect*>(GetObjectForHandle(kActiveEffectType, handle))) {
+            if (const auto* effect = static_cast<const ActiveEffect*>(GetObjectForHandle(ActiveEffect::VMTYPEID, handle))) {
                 if (effect->GetBaseObject()) {
                     parent = GetHandleForFormID(effect->GetBaseObject()->formID);
                 }

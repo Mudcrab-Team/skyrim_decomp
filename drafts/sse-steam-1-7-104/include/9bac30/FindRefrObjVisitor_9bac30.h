@@ -6,7 +6,7 @@
 // Historical unnamed namespace and visitor owner: EXE_RTTI SYMBOLS(tesv-2013-map)
 // External linkage: GUESS(low)
 // InventoryChanges, IItemChangeVisitor, BSContainer, ForEachResult, TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// unk08, unk10: GUESS(low) STANDIN
+// unk08, unk10: GUESS(low) STANDIN; original member names unknown.
 // local and parameter names: GUESS(low)
 #pragma once
 

@@ -20,6 +20,8 @@
 #include "Function118990.h"
 #include "BSFixedString.h"
 
+extern const char g_198aee8[];
+
 namespace SkyrimScript
 {
     class HandlePolicy : public BSScript::IObjectHandlePolicy
@@ -35,5 +37,4 @@ namespace SkyrimScript
         BSTHashMap<VMHandle, bool> unk40;            // 40
     };
     static_assert(sizeof(HandlePolicy) == 0x70, "HandlePolicy size");
-    extern const char g_198aee8[];
 }

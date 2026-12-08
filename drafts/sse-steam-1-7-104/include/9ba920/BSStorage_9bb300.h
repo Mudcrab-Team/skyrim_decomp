@@ -5,6 +5,7 @@
 // BSStorage: EXE_RTTI CRASHLOGGER_PDB(59818@2026.10.24) SYMBOLS(tesv-2013-map) COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetSize, GetPosition, Seek, Read, Write: CRASHLOGGER_PDB(59818@2026.10.24) COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSStorage::Read, BSStorage::Write: SYMBOLS(tesv-2013-map); scalar templates.
+// BSStorage::Write attribution to this RVA: GUESS(low); CrashLogger names SaveStorageWrapper instead.
 // ErrorCode names, WriteBuffer, size, startPtr, curPtr, buffer, bWriteToBuffer, swapBytes: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSStorageDefs::ErrorCode, BSStorageDefs::SeekMode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // QEndianSwap, EndianSwap: SYMBOLS(tesv-2013-map)
@@ -69,21 +70,8 @@ public:
         return error;
     }
 
-    // Write one scalar to the stream or to its active write buffer.
     template <class T>
-    ErrorCode Write(T value)
-    {
-        EndianSwap(value);
-        if (bWriteToBuffer && buffer) {
-            auto error = Function2fec00(sizeof(value));
-            if (error == ErrorCode::kNone) {
-                std::memcpy(buffer->curPtr, &value, sizeof(value));
-                buffer->curPtr = static_cast<std::uint8_t*>(buffer->curPtr) + sizeof(value);
-            }
-            return error;
-        }
-        return Write(sizeof(value), reinterpret_cast<const std::uint8_t*>(&value));
-    }
+    ErrorCode Write(T value);
 
 protected:
     bool QEndianSwap() const { return swapBytes; }
@@ -119,5 +107,20 @@ inline void BSStorage::EndianSwap(std::uint32_t& value) const
     }
 }
 
-template <>
-BSStorage::ErrorCode BSStorage::Write(std::uint16_t value);
+// Write one scalar to the stream or to its active write buffer.
+template <class T>
+BSStorage::ErrorCode BSStorage::Write(T value)
+{
+    EndianSwap(value);
+    if (bWriteToBuffer && buffer) {
+        auto error = Function2fec00(sizeof(value));
+        if (error == ErrorCode::kNone) {
+            std::memcpy(buffer->curPtr, &value, sizeof(value));
+            buffer->curPtr = static_cast<std::uint8_t*>(buffer->curPtr) + sizeof(value);
+        }
+        return error;
+    }
+    return Write(sizeof(value), reinterpret_cast<const std::uint8_t*>(&value));
+}
+
+extern template BSStorage::ErrorCode BSStorage::Write<std::uint16_t>(std::uint16_t);

@@ -18,6 +18,20 @@
 #include "TESForm.h"
 #include "Function118990.h"
 
+extern const char g_17e3be0[];
+extern const char g_198af18[];
+extern const char g_198af40[];
+extern const char g_1803058[];
+extern const char g_198af68[];
+extern const char g_198af88[];
+extern const char g_198afb0[];
+extern const char g_198afe0[];
+extern const char g_198aff8[];
+extern const char g_198b018[];
+extern const char g_198b040[];
+extern const char g_198b060[];
+extern const char g_198b090[];
+
 namespace SkyrimScript
 {
     class HandlePolicy : public BSScript::IObjectHandlePolicy
@@ -28,17 +42,4 @@ namespace SkyrimScript
         void* GetObjectForHandle(VMTypeID type, VMHandle handle) const override;
         void ConvertHandleToString(VMHandle handle, BSFixedString& result) const override;
     };
-    extern const char g_17e3be0[];
-    extern const char g_198af18[];
-    extern const char g_198af40[];
-    extern const char g_1803058[];
-    extern const char g_198af68[];
-    extern const char g_198af88[];
-    extern const char g_198afb0[];
-    extern const char g_198afe0[];
-    extern const char g_198aff8[];
-    extern const char g_198b018[];
-    extern const char g_198b040[];
-    extern const char g_198b060[];
-    extern const char g_198b090[];
 }

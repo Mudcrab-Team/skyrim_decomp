@@ -8,7 +8,7 @@
 // BSTSmartPointer, BSTSmartPointerIntrusiveRefCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) SYMBOLS(tesv-2013-map)
 // BSTSmartPointer::_ptr, SkyrimVM::impl: CRASHLOGGER_PDB(59818@2026.10.24) COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SkyrimVM::unk000: GUESS(low) STANDIN; (preceding layout not reconstructed).
-// g_21a36e0: OBSERVED GUESS(low); placeholder for the singleton pointer reference at the observed RVA.
+// g_21a36e0: OBSERVED GUESS(low); global spelling as in reconstruction/unmapped/support/Function_9fbf30.h.
 // local and parameter names: GUESS(low)
 #pragma once
 
@@ -105,7 +105,7 @@ namespace BSScript
     {
     public:
         using Severity = ErrorLogger::Severity;
-        ~IVirtualMachine();  // 00
+        virtual ~IVirtualMachine();  // 00
         virtual void SetLinkedCallback(ITypeLinkedCallback* a_callback) = 0;  // 01
         virtual void TraceStack(const char* a_str, VMStackID a_stackID, Severity a_severity) = 0;  // 02
         virtual void FormatAndPostMessage(const char* a_message, Severity a_severity) = 0;  // 03
@@ -169,7 +169,4 @@ public:
     BSTSmartPointer<BSScript::IVirtualMachine> impl;
 };
 
-namespace SkyrimScript
-{
-    extern SkyrimVM* g_21a36e0;
-}
+extern SkyrimVM* g_21a36e0;
