@@ -38,7 +38,7 @@ extern void SetFormFlag(BGSRagdoll* a_self, bool a_set);
 // The flags word of TESForm sits in the shared declaration's padding; this view names it.
 struct FormFlagsView
 {
-    std::uint8_t pad00[0x10];
+    std::uint8_t unk00[0x10];
     std::uint32_t formFlags;
 };
 

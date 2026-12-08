@@ -327,7 +327,7 @@ class TESNPC : public TESBoundObject, public TESActorBaseData, public TESContain
 };
 
 struct MiddleHighProcessData {
-    std::uint8_t pad00[0x24];  // 00
+    std::uint8_t unk00[0x24];  // 00
     std::uint8_t alarmState;   // 24
 };
 
@@ -338,7 +338,7 @@ public:
     // AIProcess::GetCharController: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
     bhkCharacterController* GetCharController();
 
-    std::uint8_t           pad00[0x20];  // 00
+    std::uint8_t           unk00[0x20];  // 00
     MiddleHighProcessData* middleHigh;   // 20
 };
 
