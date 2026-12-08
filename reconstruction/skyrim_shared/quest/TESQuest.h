@@ -96,8 +96,9 @@ public:
     class iterator {
     public:
         iterator(Entry* a_cur, Entry* a_end) : _cur(a_cur), _end(a_end) {}
-        // Declared and empty so the iterator is a cleanup object in the compared scan, whose unwind
-        // state covers it; nothing it holds needs releasing.
+        // RULE-EXCEPTION: R17, the compared function's unwind data keeps the iterator alive across
+        // the scan, so the original map iterator is not trivially destructible; this empty body
+        // reproduces that shape and releases nothing.
         ~iterator() {}
 
         Entry& operator*() const { return *_cur; }

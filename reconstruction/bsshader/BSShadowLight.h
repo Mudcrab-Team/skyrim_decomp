@@ -13,7 +13,8 @@
 // Unk_03: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // shadowLightDefault, shadowLightCurrent: GUESS(low); a read-only default at RVA 0x20d9008 copied into a global at RVA 0x34869c0
 // NiRefObject, NiPointer, ShadowMapEntry, ShadowMapArray, BSTArrayHeap_Release_ce0ed0, Function155d970: GUESS(low) STANDIN
-// NiRefObject: the two virtuals match reconstruction/declarations/NiRefObject.h; refCount names the first word of its unknown08 storage
+// NiPointer is declared here because no shared header carries the release shape this unit's destructor needs
+// NiRefObject: the deleting destructor calls the second virtual slot; refCount names the first word of the 8-byte field at 0x08
 extern const std::uint32_t shadowLightDefault;
 extern std::uint32_t shadowLightCurrent;
 

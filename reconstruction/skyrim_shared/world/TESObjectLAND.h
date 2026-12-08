@@ -6,7 +6,7 @@
 // TESObjectLAND::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; a 4-byte block here, NG declares OBJ_LAND
 // TESObjectLAND::unk38: GUESS(low); community declares a queuedTextures pointer here
 // TESObjectLAND::loadedData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); measured at 0x40 as the community header places it
-// TESObjectLAND::GetTexturePercent: GUESS(low); helper for 0x2ab550
+// TESObjectLAND::GetTexturePercent: SYMBOLS(tesv-2013-map); listed for this class in the 2013 map and the Fallout 4 database, helper for 0x2ab550
 // TESLandLoadedData: GUESS(low); global stand-in for NG's nested TESObjectLAND::LoadedLandData
 // TESLandLoadedData::percents, ::defQuadTextures, ::quadTextures: GUESS(low); the names follow NG's nested TESObjectLAND::LoadedLandData, the offsets are measured
 // TESLandLoadedData::unk00, ::unk2D48, ::unk4970: GUESS(low); unknown ranges by offset
@@ -23,7 +23,7 @@ class TESLandTexture;
 
 struct TESLandLoadedData {
     std::uint8_t    unk00[0x1230];
-    std::uint8_t    percents[4][289][6];        // 1230
+    std::uint8_t    percents[4][289][6];        // 1230; six slots per vertex, the compared bodies use the first five
     std::uint8_t    unk2D48[0x4890 - 0x2D48];
     TESLandTexture* defQuadTextures[4];         // 4890
     TESLandTexture* quadTextures[4][6];         // 48B0

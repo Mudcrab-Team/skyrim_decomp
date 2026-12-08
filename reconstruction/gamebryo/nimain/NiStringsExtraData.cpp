@@ -1,11 +1,12 @@
 // Source exposure: mixed (names and declarations from community headers; the listing of the pinned
 // image).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original bodies from the pinned image listing; CopyMembers follows the sibling body cited below.
 // Adapted bodies: NiStringsExtraData::CopyMembers, treated as adapted: it follows the sibling body at the cited line (CC0-1.0).
 // NiStringsExtraData::CopyMembers: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nimain/nistringsextradata.cpp:74
-// 0xeeeec0 NiStringsExtraData::GetRTTI
 // 0xeee690 NiStringsExtraData::CopyMembers
+// 0xeeeec0 NiStringsExtraData::GetRTTI
 #include "NiStringsExtraData.h"
 
 #include <cstring>
