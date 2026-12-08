@@ -30,7 +30,8 @@ float TESObjectLAND::GetTexturePercent(std::uint8_t a_quad, std::uint16_t a_idx,
     return pct;
 }
 
-// Make one quadrant texture layer the base texture and give the base its weight back.
+// Swap the selected quadrant layer with the quadrant's base texture, then set the slot that now
+// holds the old base to the share the five layers leave unused (clamped at zero).
 void TESObjectLAND::Function2ab550(std::uint8_t a_quad, std::uint16_t a_texIdx)
 {
     if (a_quad >= 4 || a_texIdx >= 5 || !loadedData) {

@@ -18,6 +18,7 @@
 #include <cstddef>
 #include <cstdint>
 #include "NiObject.h"
+#include "NiPointer.h"
 
 class NiPoint3
 {
@@ -156,25 +157,10 @@ struct SkinInstanceLock
 };
 static_assert(sizeof(SkinInstanceLock) == 0x28, "SkinInstanceLock size");
 
-// NiPointer, get: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// pointee: GUESS(low)
-template <class Value>
-class NiPointer
-{
-public:
-    NiPointer() noexcept : pointee(nullptr) {}
-    ~NiPointer() noexcept;
-
-    Value* get() const noexcept
-    {
-        return pointee;
-    }
-
-private:
-    Value* pointee;
-};
-
-// NiAVObject, NiAVObject::world: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; the declarations/NiAVObject.h stand-in keeps world as unknown storage, so this unit declares the one field it reads
+// NiPointer: declared in NiPointer.h; this unit only reads through get()
+// NiAVObject, NiAVObject::world: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; the shared
+// declarations/NiAVObject.h is rooted in the community declarations/ base chain (declarations/NiObject.h),
+// which cannot be mixed with this unit's NiObject.h base, so this unit declares the one field it reads
 class NiAVObject : public NiObject
 {
 public:

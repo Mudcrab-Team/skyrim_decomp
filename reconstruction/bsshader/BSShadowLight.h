@@ -1,45 +1,28 @@
 // Source exposure: mixed (local binary analysis and public names).
-// Code origin: original declarations from local binary analysis; NiPointer::~NiPointer is adapted as labelled below.
+// Code origin: original declarations from local binary analysis; NiPointer::~NiPointer is adapted from the sibling named in NiPointer.h.
 // Origin: {"generator_family":"const-return","generator_version":"2","name_source":{"confidence":"medium","kind":"public","repository":"CharmedBaryon/CommonLibSSE-NG","revision":"b93280e832f263dbef44e44cbe2936622a02f91a","source":"ng-slot"},"template_digest":"df32415c55896040a11705484c0f0da5801925ec042c4cc3a23c954179756459"}
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/nimain/nipersistentsrctexturerendererdata.cpp:900
-// NiPointer::~NiPointer: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
-// Adapted bodies: NiPointer::~NiPointer follows the sibling line above; the remaining bodies are the bounded leaf stubs or written from the listing.
+// Adapted bodies: none in this unit; NiPointer's destructor is declared in gamebryo/nimain/NiPointer.h.
 // BSShadowLight: EXE_RTTI
 // Unk_03: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // member, padding: GUESS(low); storage names invented for the measured member offset
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 #pragma once
 #include <cstdint>
+#include "../gamebryo/nimain/NiPointer.h"
+#include "../gamebryo/nimain/NiRefObject.h"
 // Unk_03: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // shadowLightDefault, shadowLightCurrent: GUESS(low); a read-only default at RVA 0x20d9008 copied into a global at RVA 0x34869c0
-// NiRefObject, NiPointer, ShadowMapEntry, ShadowMapArray, BSTArrayHeap_Release_ce0ed0, Function155d970: GUESS(low) STANDIN
-// NiPointer is declared here because no shared header carries the release shape this unit's destructor needs
-// NiRefObject: refCount names the first word of the 8-byte field at 0x08
+// ShadowMapEntry, ShadowMapArray, BSTArrayHeap_Release_ce0ed0, Function155d970: GUESS(low) STANDIN
+// ShadowMapEntry owns two references, released by its destructor in reverse declaration order.
 extern const std::uint32_t shadowLightDefault;
 extern std::uint32_t shadowLightCurrent;
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    long refCount;  // 08; long is the operand width _InterlockedDecrement takes
-};
-
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer();
-    T* ptr;
-};
-
 struct ShadowMapEntry
 {
-    std::uint8_t             unk00[0x40];  // 00
-    NiPointer<NiRefObject>   ptr40;        // 40
-    NiPointer<NiRefObject>   ptr48;        // 48
-    std::uint8_t             unk50[0xF0 - 0x50];  // 50
+    std::uint8_t           unk00[0x40];  // 00
+    NiPointer<NiRefObject> ptr40;        // 40
+    NiPointer<NiRefObject> ptr48;        // 48
+    std::uint8_t           unk50[0xF0 - 0x50];  // 50
 };
 static_assert(sizeof(ShadowMapEntry) == 0xF0, "ShadowMapEntry size");
 

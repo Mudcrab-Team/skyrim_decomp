@@ -1,5 +1,6 @@
 // Source exposure: mixed (names and declarations from community headers; the listing of the pinned
 // image).
+// Code origin: original reconstruction from the pinned image listing; no adapted body.
 // Adapted bodies: none
 // 0x1507e00 BSImagespaceShaderBlur3::~BSImagespaceShaderBlur3
 // 0x1509cb0 BSImagespaceShaderBlur3::Unk_0D

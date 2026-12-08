@@ -1,6 +1,6 @@
 // Source exposure: mixed (names and declarations from community headers; base classes, sizes and
-// 0xfda6e0 compared function
-// the compared functions from the pinned image).
+// the compared functions from the pinned image); 0xfda6e0 compared function.
+// Code origin: original declarations written for this reconstruction; compared bodies written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSPortalGraph: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // BSPortalGraph::~BSPortalGraph: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

@@ -1,5 +1,6 @@
 // Source exposure: mixed (names and declarations from community headers; the listing of the pinned
 // image).
+// Code origin: original reconstruction from the pinned image listing; no adapted body.
 // Adapted bodies: none
 // 0x1578910 Leaf1578910::Invoke
 // 0x1578920 Leaf1578920::Invoke

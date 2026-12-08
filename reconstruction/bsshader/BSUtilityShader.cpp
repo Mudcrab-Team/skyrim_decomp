@@ -47,7 +47,7 @@ void BSUtilityShader::Function1566500(std::uint32_t a_technique)
             g_shaderDirtyFlags |= 0x1000u;
             g_shaderState20CFCA4 = 0;
         }
-        // the technique is tested as an offset from 0x2B; one bit of that offset selects the render-target path
+        // a render-target technique past the base id also has render-target state to clear
         if ((a_technique - 0x2Bu) & 0x2000u) {
             if (g_shaderState20CFCB4 != 0) {
                 g_shaderDirtyFlags |= 0x100u;

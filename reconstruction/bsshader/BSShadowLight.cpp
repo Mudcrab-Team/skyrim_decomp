@@ -1,9 +1,7 @@
 // Source exposure: mixed (local binary analysis and public names).
 // Origin: {"generator_family":"const-return","generator_version":"2","name_source":{"confidence":"medium","kind":"public","repository":"CharmedBaryon/CommonLibSSE-NG","revision":"b93280e832f263dbef44e44cbe2936622a02f91a","source":"ng-slot"},"template_digest":"df32415c55896040a11705484c0f0da5801925ec042c4cc3a23c954179756459"}
-// Code origin: original body written from the local listing; NiPointer::~NiPointer is adapted as labelled below.
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/nimain/nipersistentsrctexturerendererdata.cpp:900
-// NiPointer::~NiPointer: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
-// Adapted bodies: NiPointer::~NiPointer follows the sibling at the cited line; it is not compared on its own and is defined so ShadowMapEntry destruction in the compared function reaches a release routine.
+// Code origin: original body written from the local listing.
+// Adapted bodies: none. Body synthesized from the bounded leaf template.
 // BSShadowLight: EXE_RTTI
 // Unk_03: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // member, padding: GUESS(low); storage names invented for the measured member offset
@@ -12,7 +10,6 @@
 // 0x155c650 BSShadowLight::Function155c650
 // 0x155d970 BSShadowLight::Function155d970
 #include "BSShadowLight.h"
-#include <intrin.h>
 // Unk_03: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 std::uint8_t BSShadowLight::Unk_03() const
 {
@@ -40,21 +37,6 @@ std::uint8_t BSShadowLight::Unk_08()
 void BSShadowLight::Function155c650()
 {
     shadowLightCurrent = shadowLightDefault;
-}
-
-// Not compared: the template instantiation the compiler emits for ShadowMapEntry destruction; it
-// releases the reference this pointer owns and deletes the object with the last one.
-template <class T>
-NiPointer<T>::~NiPointer()
-{
-    T* p = ptr;
-    if (p) {
-        // release one reference; the last holder deletes the object
-        const std::uint32_t remaining = _InterlockedDecrement(&p->refCount);
-        if (remaining == 0) {
-            p->DeleteThis();
-        }
-    }
 }
 
 // Destroy each shadow-map entry and release the array heap when the caller asks for it.

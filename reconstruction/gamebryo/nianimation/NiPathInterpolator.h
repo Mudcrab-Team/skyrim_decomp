@@ -62,8 +62,8 @@ extern const float g_gaussWeights[5];
 extern NiPathInterpD1Fn g_interpD1Funcs[];
 
 // IsTransformValueSupported: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
-// The image's NiPathInterpolator vtable at 0x1a54380 has 0x40 slots: IsTransformValueSupported
-// at 0x30, GetActiveTimeRange at 0x32 and GetKeyCount at 0x3A. Unnamed slots are placeholders.
+// vtable: EXE_RTTI; the image's NiPathInterpolator vtable at 0x1a54380 has 0x40 slots, with
+// IsTransformValueSupported at 0x30, GetActiveTimeRange at 0x32 and GetKeyCount at 0x3A. Unnamed slots are placeholders.
 class NiPathInterpolator
 {
 public:
