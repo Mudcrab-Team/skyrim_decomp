@@ -1,4 +1,5 @@
 // Source exposure: mixed (pinned image, public declarations, sibling symbol names and the CrashLogger PDB output).
+// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Code origin: original reconstruction of joined room-bound traversal; names and layouts from powerof3/CommonLibSSE, CharmedBaryon/CommonLibSSE-NG, the 2013 linker map and the CrashLogger PDB output as labelled in the header, the rest guessed.
 // 0xfce130 BSMultiBoundRoom::CheckBound2
 // 0xfce1c0 BSMultiBoundRoom::CheckBound1
