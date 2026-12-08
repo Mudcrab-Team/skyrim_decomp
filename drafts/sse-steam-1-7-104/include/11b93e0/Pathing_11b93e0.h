@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // BSPathBuilder, BSPathBuilder::BSPathBuilder, BSPathBuilder::~BSPathBuilder, BSPathBuilder::RebuildDetailedPath: CRASHLOGGER_PDB(59818@2026.10.24)
-// Pathing, Pathing::Function11b93e0, BSPathBuilder::RebuildDetailedPath, unk00, unk08, unk10, unk18, unk20, pad21: GUESS(low)
+// Pathing, Pathing::Function11b93e0, unk00, unk08, unk10, unk18, unk20, pad21: GUESS(low)
 #pragma once
 
 #include <cstdint>
