@@ -67,3 +67,24 @@ void PlayerCharacter::Function697450(Node697450* a_node, bool a_flag)
         Function697450(a_node->children[i], true);
     }
 }
+
+// 0x7490c0 PlayerCharacter::Func180_1406A1BF0
+// Code origin: original reconstruction from the pinned image listing
+// IsTaskPoolRequired: CRASHLOGGER_PDB(59818@2026.10.24)
+// g_taskQueue3242650, TaskQueueInterface7490c0, Function668a00, Function6b2330: GUESS(low)
+void PlayerCharacter::Func180_1406A1BF0(void* a_object, std::uint8_t a_argument, std::uint8_t a_extra)
+{
+    if (IsTaskPoolRequired(this)) {
+        g_taskQueue3242650->Function668a00(reinterpret_cast<TaskReference*>(this), a_object, a_argument, a_extra);
+        return;
+    }
+
+    void* result = (*reinterpret_cast<void* (**)(PlayerCharacter*, std::uint8_t)>(*reinterpret_cast<void***>(this) + (0x378 / 8)))(this, 0);
+    Function6b2330(this, a_object, a_argument, result, a_extra);
+    result = (*reinterpret_cast<void* (**)(PlayerCharacter*, std::uint8_t)>(*reinterpret_cast<void***>(this) + (0x378 / 8)))(this, 1);
+    Function6b2330(this, a_object, a_argument, result, a_extra);
+
+
+
+}
+

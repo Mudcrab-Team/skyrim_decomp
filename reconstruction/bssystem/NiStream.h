@@ -7,7 +7,9 @@
 // Adapted bodies: NiBinaryStream::read, from CharmedBaryon/CommonLibSSE-NG at b93280e (MIT), include/RE/N/NiBinaryStream.h:70 (kept in the stand-in NiBinaryStream, with the read-function call inlined)
 // NiBinaryStream, NiBinaryStream::ReadFn, NiBinaryStream::read, NiBinaryStream::_absoluteCurrentPos, NiBinaryStream::_readFn: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // unk01..unk0F, Unk_10: GUESS(low); placeholder vtable slots that put Unk_10 at slot 16 (offset 0x80), the slot Save1 calls
-// streamPtr2A0, unknown0C, unknown008..unknown210, unknown2A8..unknown618: GUESS(low); the pointer at 0x2A0 that Save1 sets and clears; the 0x0C word and the unrecovered ranges otherwise
+// streamPtr2A0, unknown0C, unknown008..unknown100, unknown20C..unknown210, unknown2A8..unknown408, unknown61C: GUESS(low); the pointer at 0x2A0 that Save1 sets and clears; the 0x0C word and the unrecovered ranges otherwise
+// acFileName, acFilePath: GUESS(low); the two 0x104-byte save path buffers
+// loadError, acErrorText: GUESS(low); the error code and message a failed file open records
 // NiTLargeArray, NiTLargeArray::_data, NiTLargeArray::_capacity, NiTLargeArray::_freeIdx, NiTLargeArray::_size, NiTLargeArray::_growthSize: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiTLargeArray::SetEntryCount: GUESS(low); the out-of-line call that gives the table room for a count of entries
 // the complete destructor ??1NiStream: GUESS(low); declared only, bound by address through bind-hints.json
@@ -17,7 +19,44 @@
 #include <cstddef>
 
 class NiObject;
-class BSFixedString;
+
+// BSFixedString: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Only the members this unit calls are declared; bscore/Unlockeb1250 holds a different partial view.
+// BSFixedString ctor, BSFixedString::~BSFixedString, BSFixedString::operator=: GUESS(low); each has
+// its own out-of-line body in the image (0xeb0f90, 0xeb1100, 0xeb1250) and is declared only here.
+class BSFixedString
+{
+public:
+    BSFixedString(const char* a_string);
+    ~BSFixedString();
+    BSFixedString& operator=(BSFixedString&& a_other);
+
+    const char* data;  // 00
+};
+static_assert(sizeof(BSFixedString) == 8, "BSFixedString size");
+
+// CriticalSection: GUESS(low) STANDIN; the Windows critical section the compared body locks.
+// EnterCriticalSection, LeaveCriticalSection: Windows API names.
+struct CriticalSection
+{
+    void* debugInfo;              // 00
+    std::int32_t lockCount;       // 08
+    std::int32_t recursionCount;  // 0C
+    void* owningThread;           // 10
+    void* lockSemaphore;          // 18
+    std::uint64_t spinCount;      // 20
+};
+static_assert(sizeof(CriticalSection) == 0x28, "CriticalSection size");
+
+extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CriticalSection* a_section);
+extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CriticalSection* a_section);
+
+// strcpy_s, strncpy_s: Windows CRT imports (api-ms-win-crt-string-l1-1-0.dll)
+extern "C" __declspec(dllimport) int strcpy_s(char* a_dest, std::size_t a_size, const char* a_src);
+extern "C" __declspec(dllimport) int strncpy_s(char* a_dest, std::size_t a_size, const char* a_src, std::size_t a_count);
+
+// g_streamLock: GUESS(low); the process-wide critical section the stream's load data is cleared under
+extern CriticalSection g_streamLock;
 
 // NiBinaryStream: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Another unit (bssystem/NiBinaryStream.h) holds a different partial view of this class; one shared
@@ -48,6 +87,59 @@ public:
 };
 static_assert(sizeof(NiBinaryStream) == 0x18, "NiBinaryStream size");
 
+// NiMemStream: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// A minimal stand-in for the memory-backed binary stream that 0xee4280 builds on the stack;
+// bssystem/NiMemStream_156a9e0 holds the full class. It derives from the unit's partial
+// NiBinaryStream so the stream-save slot accepts it, and keeps every member the compared body
+// reads at the offsets the listing shows (the length word at 0x2C).
+class NiMemStream : public NiBinaryStream
+{
+public:
+    NiMemStream();           // declared only; its body is at 0x156a970 in the image
+    virtual ~NiMemStream();  // 0x156a9e0
+    void* ReleaseBuffer();   // 0x156aa90
+
+    // unknown18, unknown20, position, capacity, externalBuffer, released: GUESS(low);
+    // the unrecovered stream words, named or typed by offset only.
+    std::uint64_t unknown18;  // 18
+    void* unknown20;          // 20
+    std::uint32_t position;   // 28
+    std::uint32_t length;     // 2C
+    std::uint32_t capacity;   // 30
+    bool externalBuffer;      // 34
+    bool released;            // 35
+};
+static_assert(sizeof(NiMemStream) == 0x38, "NiMemStream size");
+
+// NiFile: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Only the base and the open test this unit calls are declared; bssystem/NiFile.h holds the
+// full class with a different partial NiBinaryStream, so it cannot be included here.
+class NiFile : public NiBinaryStream
+{
+public:
+    virtual bool good() const;  // 08, slot 1
+};
+
+// NiFilePtr: GUESS(low); the owning local the load entry keeps the opened file stream in. Its
+// destructor deletes the stream (the listing inlines `if (ptr) delete ptr` at both exits). The
+// original owner type is unrecovered.
+class NiFilePtr
+{
+public:
+    explicit NiFilePtr(NiFile* a_file) : file(a_file) {}
+    ~NiFilePtr() { delete file; }
+    NiFile* operator->() const { return file; }
+    explicit operator bool() const { return file != nullptr; }
+    NiFile* get() const { return file; }
+
+    NiFile* file;
+};
+
+// Functioneaf3c0: GUESS(low); the file-stream factory at 0xeaf3c0 (path, mode, flags).
+NiFile* Functioneaf3c0(const char* a_path, int a_mode, unsigned int a_flags);
+// Functionead760: GUESS(low); the path hook at 0xead760, an empty leaf in this build.
+int Functionead760(char* a_path);
+
 // NiTLargeArray: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // The four element arrays of NiStream share this layout; each differs only in its element type.
 template <class T>
@@ -56,8 +148,10 @@ class NiTLargeArray
 public:
     virtual ~NiTLargeArray();  // 00
 
-    // SetEntryCount: GUESS(low); the resize the compared body calls, out of line in the image
+    // SetEntryCount, RemoveAll: GUESS(low); the resize and clear calls the compared bodies make,
+    // both out of line in the image
     void SetEntryCount(std::uint32_t a_count);
+    void RemoveAll();
 
     T* _data;                    // 08
     std::uint32_t _capacity;     // 10
@@ -71,13 +165,18 @@ class NiStream
 {
 public:
     NiStream();
+    // Not compared: the constructor whose body emits the vftable in this unit; the default
+    // constructor itself is left to its own translation unit (its body is at 0xee3980).
+    NiStream(const NiStream& a_other);
     virtual ~NiStream();  // compared: 0xee9550 (scalar deleting destructor; the listing calls the complete destructor)
 
     // unk01..unk0F: GUESS(low); placeholder slots, only their order matters
-    virtual void unk01();
+    // unk01: slot 1 (offset 0x08), the load-from-a-stream slot 0xee4030 calls
+    virtual bool unk01(NiBinaryStream* a_stream);
     virtual void unk02();
     virtual void unk03();
-    virtual void unk04();
+    // unk04: GUESS(low); slot 4 (offset 0x20), the serialize-into-a-stream slot 0xee4280 calls
+    virtual bool unk04(NiBinaryStream& a_stream);
     virtual void unk05();
     virtual void unk06();
     virtual void Unk_07();  // compared: 0xee4710
@@ -94,13 +193,37 @@ public:
     // Save1: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
     void Save1(NiBinaryStream* a_stream);  // compared: 0xee4350
 
+    // Save3: GUESS(low); saves this stream to the file named by a_path.
+    bool Save3(const char* a_path);  // compared: 0xee4140
+
+    // LoadFile: GUESS(low); the file-load entry at 0xee4030. It reads its argument as a
+    // NUL-terminated path.
+    // noinline: 0xf55880 calls it across an object-file boundary, so the image does not inline it
+    __declspec(noinline) bool LoadFile(const char* a_path);
+    // Functionf55900: GUESS(low); the stream-write entry at 0xf55900.
+    bool Functionf55900(NiBinaryStream* a_out);
+
+    // Functionf55880: GUESS(low); writes this stream out through a temporary copy, so the save
+    // does not disturb the state of the stream it was called on.
+    bool Functionf55880(NiBinaryStream* a_out);  // compared: 0xf55880
+
+    // FreeLoadData: SYMBOLS(fnv-x360-pdb) SYMBOLS(fo4-pdb) SYMBOLS(tesv-2013-map)
+    // FreeLoadData shape: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); reset the stream's
+    // load state under the critical section. Body at 0xee3f50.
+    void FreeLoadData();  // compared: 0xee3f50
+
+    // Functionee4280: GUESS(low); streams this stream's contents through slot 4 into a memory
+    // stream and hands the released buffer and length back through the two out-parameters.
+    bool Functionee4280(void** a_buffer, std::uint32_t* a_size);  // compared: 0xee4280
+
     // LoadObjectSizeTable: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
     bool LoadObjectSizeTable();  // compared: 0xee6f60
 
     // The stream header fields between the vftable and 0x218 are not recovered, and the compared
     // body reads nothing below 0x22C. Each member below is one typed unrecovered slot at its
     // observed offset: the word size follows from the offset column.
-    // unknown008..unknown210: GUESS(low); unrecovered stream header words, named by offset only.
+    // unknown008..unknown100, unknown20C..unknown210: GUESS(low); unrecovered stream header
+    // words, named by offset only.
     std::uint64_t unknown008;  // 008
     std::uint64_t unknown010;  // 010
     std::uint64_t unknown018;  // 018
@@ -133,39 +256,9 @@ public:
     std::uint64_t unknown0F0;  // 0F0
     std::uint64_t unknown0F8;  // 0F8
     std::uint64_t unknown100;  // 100
-    std::uint64_t unknown108;  // 108
-    std::uint64_t unknown110;  // 110
-    std::uint64_t unknown118;  // 118
-    std::uint64_t unknown120;  // 120
-    std::uint64_t unknown128;  // 128
-    std::uint64_t unknown130;  // 130
-    std::uint64_t unknown138;  // 138
-    std::uint64_t unknown140;  // 140
-    std::uint64_t unknown148;  // 148
-    std::uint64_t unknown150;  // 150
-    std::uint64_t unknown158;  // 158
-    std::uint64_t unknown160;  // 160
-    std::uint64_t unknown168;  // 168
-    std::uint64_t unknown170;  // 170
-    std::uint64_t unknown178;  // 178
-    std::uint64_t unknown180;  // 180
-    std::uint64_t unknown188;  // 188
-    std::uint64_t unknown190;  // 190
-    std::uint64_t unknown198;  // 198
-    std::uint64_t unknown1A0;  // 1A0
-    std::uint64_t unknown1A8;  // 1A8
-    std::uint64_t unknown1B0;  // 1B0
-    std::uint64_t unknown1B8;  // 1B8
-    std::uint64_t unknown1C0;  // 1C0
-    std::uint64_t unknown1C8;  // 1C8
-    std::uint64_t unknown1D0;  // 1D0
-    std::uint64_t unknown1D8;  // 1D8
-    std::uint64_t unknown1E0;  // 1E0
-    std::uint64_t unknown1E8;  // 1E8
-    std::uint64_t unknown1F0;  // 1F0
-    std::uint64_t unknown1F8;  // 1F8
-    std::uint64_t unknown200;  // 200
-    std::uint64_t unknown208;  // 208
+    // acFileName: GUESS(low); the 0x104-byte path buffer a save copies the requested name into.
+    char acFileName[0x104];  // 108
+    std::uint32_t unknown20C;  // 20C
     std::uint64_t unknown210;  // 210
     // objects, objectSizes, topObjects, fixedStrings: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
     NiTLargeArray<NiObject*> objects;          // 218
@@ -176,7 +269,7 @@ public:
     NiBinaryStream* iStr;  // 298
     // streamPtr2A0: GUESS(low); set to the argument for the duration of the virtual call in Save1
     NiBinaryStream* streamPtr2A0;  // 2A0
-    // unknown2A8..unknown618: GUESS(low); the tail from 0x2A8 to the 0x620 size is not recovered,
+    // unknown2A8..unknown408, unknown61C: GUESS(low); the tail from 0x2A8 to the 0x620 size is not recovered,
     // so each remaining slot is a typed unrecovered word at its observed offset.
     std::uint64_t unknown2A8;  // 2A8
     std::uint64_t unknown2B0;  // 2B0
@@ -223,71 +316,10 @@ public:
     std::uint64_t unknown3F8;  // 3F8
     std::uint64_t unknown400;  // 400
     std::uint64_t unknown408;  // 408
-    std::uint64_t unknown410;  // 410
-    std::uint64_t unknown418;  // 418
-    std::uint64_t unknown420;  // 420
-    std::uint64_t unknown428;  // 428
-    std::uint64_t unknown430;  // 430
-    std::uint64_t unknown438;  // 438
-    std::uint64_t unknown440;  // 440
-    std::uint64_t unknown448;  // 448
-    std::uint64_t unknown450;  // 450
-    std::uint64_t unknown458;  // 458
-    std::uint64_t unknown460;  // 460
-    std::uint64_t unknown468;  // 468
-    std::uint64_t unknown470;  // 470
-    std::uint64_t unknown478;  // 478
-    std::uint64_t unknown480;  // 480
-    std::uint64_t unknown488;  // 488
-    std::uint64_t unknown490;  // 490
-    std::uint64_t unknown498;  // 498
-    std::uint64_t unknown4A0;  // 4A0
-    std::uint64_t unknown4A8;  // 4A8
-    std::uint64_t unknown4B0;  // 4B0
-    std::uint64_t unknown4B8;  // 4B8
-    std::uint64_t unknown4C0;  // 4C0
-    std::uint64_t unknown4C8;  // 4C8
-    std::uint64_t unknown4D0;  // 4D0
-    std::uint64_t unknown4D8;  // 4D8
-    std::uint64_t unknown4E0;  // 4E0
-    std::uint64_t unknown4E8;  // 4E8
-    std::uint64_t unknown4F0;  // 4F0
-    std::uint64_t unknown4F8;  // 4F8
-    std::uint64_t unknown500;  // 500
-    std::uint64_t unknown508;  // 508
-    std::uint64_t unknown510;  // 510
-    std::uint64_t unknown518;  // 518
-    std::uint64_t unknown520;  // 520
-    std::uint64_t unknown528;  // 528
-    std::uint64_t unknown530;  // 530
-    std::uint64_t unknown538;  // 538
-    std::uint64_t unknown540;  // 540
-    std::uint64_t unknown548;  // 548
-    std::uint64_t unknown550;  // 550
-    std::uint64_t unknown558;  // 558
-    std::uint64_t unknown560;  // 560
-    std::uint64_t unknown568;  // 568
-    std::uint64_t unknown570;  // 570
-    std::uint64_t unknown578;  // 578
-    std::uint64_t unknown580;  // 580
-    std::uint64_t unknown588;  // 588
-    std::uint64_t unknown590;  // 590
-    std::uint64_t unknown598;  // 598
-    std::uint64_t unknown5A0;  // 5A0
-    std::uint64_t unknown5A8;  // 5A8
-    std::uint64_t unknown5B0;  // 5B0
-    std::uint64_t unknown5B8;  // 5B8
-    std::uint64_t unknown5C0;  // 5C0
-    std::uint64_t unknown5C8;  // 5C8
-    std::uint64_t unknown5D0;  // 5D0
-    std::uint64_t unknown5D8;  // 5D8
-    std::uint64_t unknown5E0;  // 5E0
-    std::uint64_t unknown5E8;  // 5E8
-    std::uint64_t unknown5F0;  // 5F0
-    std::uint64_t unknown5F8;  // 5F8
-    std::uint64_t unknown600;  // 600
-    std::uint64_t unknown608;  // 608
-    std::uint64_t unknown610;  // 610
-    std::uint64_t unknown618;  // 618
+    std::uint32_t loadError;  // 410
+    char acErrorText[0x104];  // 414
+    // acFilePath: GUESS(low); the 0x104-byte path buffer the save hands to the file factory.
+    char acFilePath[0x104];  // 518
+    std::uint32_t unknown61C;  // 61C
 };
 static_assert(sizeof(NiStream) == 0x620, "NiStream size");
