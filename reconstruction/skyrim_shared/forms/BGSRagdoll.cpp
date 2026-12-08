@@ -61,8 +61,10 @@ void BGSRagdoll::InitItemImpl()
     }
 }
 
-// Defined so the compiler emits the vftable and, beside the secondary base's vtable, the
-// destructor adjustor thunk that is compared (cookbook rule 25 / rule 14).
+// 0x39e998 BGSRagdoll secondary destructor adjustor
+// CI hash: 0x39e998 ??_EBGSRagdoll@@WCA@EAAPEAXI@Z
+// BGSRagdoll::BGSRagdoll, BGSRagdoll::~BGSRagdoll: GUESS(low) STANDIN; empty bodies that make the
+// class vftables and the second base's destructor adjustor thunk emit (cookbook rule 25).
 BGSRagdoll::BGSRagdoll()
 {
 }

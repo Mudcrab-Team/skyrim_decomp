@@ -5,7 +5,8 @@
 // 0x275ee0 TESObject::IsOcclusionMarker
 // 0x275b20 TESObject::~TESObject
 // 0x275f10 TESObject::ReplaceModel_1402208A0
-// ScopedMemoryContext275f10: GUESS(low)
+// CI hash: 0x275f10 ?ReplaceModel_1402208A0@TESObject@@QEAA_NXZ
+// ScopedMemoryContext275f10, kMemoryContextReplaceModel: GUESS(low)
 // Adapted bodies: none
 #include "TESObject.h"
 
@@ -42,11 +43,14 @@ bool TESObject::IsOcclusionMarker()
     return true;
 }
 
+// kMemoryContextReplaceModel: GUESS(low); the memory-context value the body sets while the model is replaced.
+constexpr std::uint32_t kMemoryContextReplaceModel = 0x67;
+
 class ScopedMemoryContext275f10 {
 public:
     ScopedMemoryContext275f10() : previous(g_memoryContext_tls_0x768)
     {
-        g_memoryContext_tls_0x768 = 0x67;
+        g_memoryContext_tls_0x768 = kMemoryContextReplaceModel;
     }
     ~ScopedMemoryContext275f10()
     {

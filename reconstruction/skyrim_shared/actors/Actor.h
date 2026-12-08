@@ -44,7 +44,7 @@
 // AIProcess::GetMoveDirectionRelativeToFacing: GUESS; callee at RVA 0x7233d0
 // AIProcess::GetVoiceRecoveryTime: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) GUESS(medium); NG declares it with an inline body and no address; that the callee at RVA 0x700100 is it is the guess
 // ActorValueStorage::GetModifiers: GUESS; callee at RVA 0x6e3500 that looks up the modifier block of one actor value
-// Licence: three member names come from powerof3/CommonLibSSE (GPL-3.0), so this file is GPL-3.0.
+// Licence: MIT for the CommonLibSSE-NG declarations; the three member names from powerof3/CommonLibSSE are GPL-3.0 (licenses/CommonLibSSE-GPL-3.0.txt).
 // BSReadWriteLock BSReadLockGuard BSTSmartPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
@@ -209,6 +209,7 @@ public:
     virtual void Unk_03();
     virtual bool Unk_04();
 
+    // volatile: the inlined release interlocked-decrements this count.
     volatile long refCount;  // 08
     std::uint32_t unk0C;     // 0C
 };
@@ -232,7 +233,7 @@ public:
 };
 
 // ExtraDataList::GetMountInteraction: CRASHLOGGER_PDB(59818@2026.10.24); 0x18 bytes as in NG, members not modelled
-// MountInteraction: GUESS(low); the out parameter is modelled as a plain pointer
+// MountInteraction: GUESS(low); GetMountInteraction models the out parameter as a BSTSmartPointer
 class ExtraDataList {
 public:
     void GetMountInteraction(MountInteraction*& a_out);

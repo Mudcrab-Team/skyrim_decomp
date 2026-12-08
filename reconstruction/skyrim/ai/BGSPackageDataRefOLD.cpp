@@ -5,7 +5,7 @@
 // Slot6: GUESS(low)
 // member, padding: GUESS(low); storage names invented for the measured member offset
 // 0x44dce0 BGSPackageDataRefOLD::Slot6
-// Code origin: original reconstruction from the pinned image listing
+// Code origin: original; the listing and community declarations only
 // 0x44dc60 BGSPackageDataRefOLD::Function44dc60
 #include "BGSPackageDataRefOLD.h"
 // Slot6: GUESS(low); method name inferred from vtable owner and slot
@@ -19,26 +19,3 @@ std::uint32_t* BGSPackageDataRefOLD::Function44dc60(std::uint32_t* a_out) const
     *a_out = value;
     return a_out;
 }
-
-// 0x44e914 BGSPackageDataRefOLD::dtor
-// Secondary-base destructor adjustor thunk: BGSPackageDataRefOLD sits at +8 in the
-// complete object, so adjust `this` and tail-call the complete destructor (cookbook rule 25).
-// CI hash: 0x44e914 ??_EBGSPackageDataRefDerived@@W7EAAPEAXI@Z
-BGSPackageDataRefOLD::~BGSPackageDataRefOLD()
-{
-}
-
-class PackageDataRefPrimary
-{
-public:
-    virtual ~PackageDataRefPrimary() {}
-};
-
-class BGSPackageDataRefDerived : public PackageDataRefPrimary, public BGSPackageDataRefOLD
-{
-public:
-    BGSPackageDataRefDerived() {}
-    ~BGSPackageDataRefDerived() override {}
-};
-
-BGSPackageDataRefDerived g_bgspackagedatarefDerived;

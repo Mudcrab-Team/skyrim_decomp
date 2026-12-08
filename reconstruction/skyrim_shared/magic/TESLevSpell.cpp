@@ -8,8 +8,12 @@
 // 0x272f20 TESLevSpell::LoadGame
 // 0x272f60 TESLevSpell::Revert
 // 0x272ec0 TESLevSpell::GetCanContainFormsOfType
+// 0x273274 TESLevSpell secondary destructor adjustor
+// CI hash: 0x273274 ??_ETESLevSpell@@WDA@EAAPEAXI@Z
 #include "TESLevSpell.h"
 
+// Empty stand-in body; it makes the compiler emit the secondary-base vtable and the destructor
+// adjustor thunk that is compared at 0x273274 (cookbook rule 25).
 TESLevSpell::~TESLevSpell()
 {
 }

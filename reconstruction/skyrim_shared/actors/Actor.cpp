@@ -16,8 +16,10 @@
 // 0x2e6710 Actor::GetMountInteraction
 // 0x681d60 Actor::Function681d60
 // 0x6d2f90 Actor::Function6d2f90
+// CI hash: 0x6d2f90 ?Function6d2f90@Actor@@QEAA_NXZ
 #include "Actor.h"
 
+// Reports whether the actor's extra data carries a mount interaction whose slot 4 is set.
 bool Actor::Function6d2f90()
 {
     BSTSmartPointer<MountInteraction> interaction;

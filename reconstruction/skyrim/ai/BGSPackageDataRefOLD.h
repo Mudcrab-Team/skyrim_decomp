@@ -11,8 +11,6 @@ class BGSPackageDataRefOLD
 {
 public:
     virtual std::uint32_t Slot6() const;
-    // BGSPackageDataRefOLD::dtor: CRASHLOGGER_PDB(59818@2026.10.24)
-    virtual ~BGSPackageDataRefOLD();
     // BGSPackageDataRefOLD::Function44dc60: GUESS(low); copies the stored dword to the out pointer
     std::uint32_t* Function44dc60(std::uint32_t* a_out) const;
 
