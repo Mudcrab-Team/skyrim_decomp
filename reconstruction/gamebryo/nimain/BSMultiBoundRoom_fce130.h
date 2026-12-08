@@ -1,4 +1,5 @@
 // Source exposure: mixed (pinned image, public declarations, sibling symbol names and the CrashLogger PDB output).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Code origin: original partial layouts for the primary and joined room bounds; names and layouts from powerof3/CommonLibSSE, CharmedBaryon/CommonLibSSE-NG, the 2013 linker map and the CrashLogger PDB output as labelled, the rest guessed.
 // Declarations informed by powerof3/CommonLibSSE, GPL-3.0.
