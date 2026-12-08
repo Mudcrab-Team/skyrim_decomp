@@ -233,7 +233,7 @@ public:
     T* ptr;  // 00
 };
 
-// ExtraDataList::GetMountInteraction: CRASHLOGGER_PDB(59818@2026.10.24); 0x18 bytes as in NG, members not modelled
+// ExtraDataList::GetMountInteraction: CRASHLOGGER_PDB(59818@2026.10.24); 0x18 bytes of unmodelled data as in NG, then the read lock at 0x18
 // MountInteraction: GUESS(low); GetMountInteraction models the out parameter as a BSTSmartPointer
 class ExtraDataList {
 public:
