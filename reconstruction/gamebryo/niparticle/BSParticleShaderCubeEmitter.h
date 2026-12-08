@@ -1,6 +1,6 @@
 // Source exposure: mixed (names and declarations from community headers; base classes, sizes and
 // the compared functions from the pinned image).
-// Code origin: original declarations written for this reconstruction; compared bodies written from the pinned image listing.
+// Code origin: original layout reconstruction; declarations and names from CommonLibSSE-NG as labelled, bodies from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSParticleShaderCubeEmitter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // BSParticleShaderEmitter: STANDIN EXE_RTTI

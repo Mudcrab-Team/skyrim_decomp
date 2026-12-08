@@ -157,7 +157,7 @@ struct SkinInstanceLock
 };
 static_assert(sizeof(SkinInstanceLock) == 0x28, "SkinInstanceLock size");
 
-// NiPointer: declared in NiPointer.h; this unit only reads through get()
+// NiPointer: declared in NiPointer.h; its adapted destructor is not instantiated here, this unit only reads through get()
 // NiAVObject, NiAVObject::world: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; the shared
 // declarations/NiAVObject.h is rooted in the community declarations/ base chain (declarations/NiObject.h),
 // which cannot be mixed with this unit's NiObject.h base, so this unit declares the one field it reads

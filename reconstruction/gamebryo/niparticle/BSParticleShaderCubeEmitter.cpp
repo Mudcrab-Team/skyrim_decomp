@@ -1,8 +1,7 @@
 // Source exposure: mixed (names and declarations from community headers; the listing of the pinned
 // image).
 // Code origin: original reconstruction from the pinned image listing; no adapted body.
-// Adapted bodies: none (write "none" when attempt prints no "origin advice" line;
-// otherwise name each adapted body, its upstream file, revision and licence).
+// Adapted bodies: none
 // 0x2a0b60 BSParticleShaderCubeEmitter::~BSParticleShaderCubeEmitter
 #include "BSParticleShaderCubeEmitter.h"
 

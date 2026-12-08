@@ -1,6 +1,5 @@
 // Source exposure: mixed (local binary analysis and public names).
 // Code origin: original declarations from local binary analysis.
-// Origin: {"generator_family":"const-return","generator_version":"2","name_source":{"confidence":"medium","kind":"public","repository":"CharmedBaryon/CommonLibSSE-NG","revision":"b93280e832f263dbef44e44cbe2936622a02f91a","source":"ng-slot"},"template_digest":"df32415c55896040a11705484c0f0da5801925ec042c4cc3a23c954179756459"}
 // Adapted bodies: none in this unit; the pointer destructor it uses lives in gamebryo/nimain/NiPointer.h.
 // BSShadowLight: EXE_RTTI
 // Unk_03: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -30,7 +29,7 @@ struct ShadowMapArray
 {
     ShadowMapEntry* data;   // 00
     std::uint64_t   unk08;  // 08
-    std::uint32_t   size;   // 10
+    std::uint32_t   size;   // 10; measured from the compared function
 };
 
 void BSTArrayHeap_Release_ce0ed0(ShadowMapArray* a_array);
@@ -42,7 +41,7 @@ public:
     static void Function155d970(ShadowMapArray* a_array, bool a_free);  // compared: 0x155d970
     virtual std::uint8_t Unk_03() const;
     // Unk_04, Unk_06, Unk_08: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-    // return type: GUESS(low); the listing returns a zero byte in AL
+    // return type: GUESS(low); the compared function returns zero
     virtual std::uint8_t Unk_04();
     virtual std::uint8_t Unk_06();
     virtual std::uint8_t Unk_08();
