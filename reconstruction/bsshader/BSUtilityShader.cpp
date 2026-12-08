@@ -93,6 +93,7 @@ void BSUtilityShader::Function1566500(std::uint32_t a_technique)
 // Refreshes the render state the technique argument selects and returns it to the light list state.
 // guess: 0x100000 names the family whose render state is dropped; unk1C == 10 is taken as that family's id.
 // Apply the state the new flags and argument imply, invalidating what they change.
+// Invalidate the state the new flags change, then carry the pending technique value into the state word and retire it.
 void BSUtilityShader::Function15689c0(const Function15689c0Arg* a_arg) const
 {
     std::uint32_t flags = unknown90;

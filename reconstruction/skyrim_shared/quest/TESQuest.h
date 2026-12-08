@@ -18,7 +18,7 @@
 // BGSStoryManagerTreeForm::AcceptVisitor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; slot 3E, only the slot matters here
 // TESCondition, TESCondition::head: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); one pointer
 // QUEST_STAGE_DATA, QUEST_STAGE_DATA::index: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESQuestStage: GUESS(low); global stand-in for NG's nested type, layout measured from the listing
+// TESQuestStage: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG nests it in TESQuest, this global stand-in keeps the measured layout
 // TESQuest::FindStage, TESQuest::executedStages: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESQuest::unk0A0: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); name only, the table type is the stand-in below
 // TESQuest::Function3d5df0, ::aliasMapLock, BSTHashMap, BSTHashMap::Entry, ::iterator, ::begin, ::end: GUESS(low); stand-in names for the map type and the lock the compared body uses, no shared declaration models this entry chain
@@ -96,6 +96,8 @@ public:
     class iterator {
     public:
         iterator(Entry* a_cur, Entry* a_end) : _cur(a_cur), _end(a_end) {}
+        // Declared and empty so the iterator is a cleanup object in the compared scan, whose unwind
+        // state covers it; nothing it holds needs releasing.
         ~iterator() {}
 
         Entry& operator*() const { return *_cur; }

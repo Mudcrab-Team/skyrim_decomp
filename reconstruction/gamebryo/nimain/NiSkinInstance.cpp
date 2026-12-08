@@ -7,6 +7,7 @@
 // Sibling source: momusdigital/fnv_decomp@91e1b6e8 src/gamebryo2.2/corelibs/nimain/niskininstance.cpp:58
 // Sibling source: momusdigital/fnv_decomp@91e1b6e8 src/gamebryo2.2/corelibs/nimain/niskininstance.cpp:187
 // Adapted bodies: SaveBinary, RegisterStreamables and IsEqual use the cited sibling control flow, with layout, call sites and argument order checked against the pinned image; LoadBinary was reconstructed from the pinned image.
+// NiSkinInstance::SaveBinary, NiSkinInstance::RegisterStreamables, NiSkinInstance::IsEqual: SIBLING(momusdigital/fnv_decomp@91e1b6e8, no-licence)
 // 0xef6f50 NiSkinInstance::~NiSkinInstance
 // 0xf096a0 NiSkinInstance::LoadBinary
 // 0xf09820 NiSkinInstance::RegisterStreamables

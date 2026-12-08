@@ -1,7 +1,7 @@
+// Source exposure: mixed (names and declarations from community headers; base classes, sizes and the listing of the pinned image).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original declarations from the pinned image listing; NiStringsExtraData::CopyMembers is adapted as labelled below.
 // Adapted bodies: NiStringsExtraData::CopyMembers, defined in the .cpp, follows the sibling line below (CC0-1.0).
-// Source exposure: mixed (names and declarations from community headers; base classes, sizes and
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiStringsExtraData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // NiStringsExtraData::GetRTTI: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiStringsExtraData::CopyMembers: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)

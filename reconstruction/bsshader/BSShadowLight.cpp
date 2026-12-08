@@ -57,6 +57,7 @@ NiPointer<T>::~NiPointer()
     }
 }
 
+// Destroy each shadow-map entry and release the array heap when the caller asks for it.
 void BSShadowLight::Function155d970(ShadowMapArray* a_array, bool a_free)
 {
     ShadowMapEntry* p = a_array->data;

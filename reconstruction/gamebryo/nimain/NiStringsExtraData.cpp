@@ -2,6 +2,7 @@
 // image).
 // Code origin: original bodies from the pinned image listing; CopyMembers follows the sibling body cited below.
 // Adapted bodies: NiStringsExtraData::CopyMembers, treated as adapted: it follows the sibling body at the cited line (CC0-1.0).
+// NiStringsExtraData::CopyMembers: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nimain/nistringsextradata.cpp:74
 // 0xeeeec0 NiStringsExtraData::GetRTTI
 // 0xeee690 NiStringsExtraData::CopyMembers
