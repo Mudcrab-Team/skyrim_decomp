@@ -1,4 +1,6 @@
 """pr_bot pre-review gate, failure backoff, gh backoff and the two-slot pool, with every host and GitHub call stubbed."""
+import contextlib
+import io
 import json
 from pathlib import Path
 import subprocess
@@ -539,6 +541,146 @@ class PoolTests(WorkDir):
         bot.work.mkdir(parents=True, exist_ok=True)
         pr_bot.poll(bot, 0, workers=1, sleep=lambda s: None, rounds=3, restart_on=marker)
 
+    def test_restart_after_drains_busy_queue_instead_of_taking_new_work(self):
+        release, started, calls = threading.Event(), threading.Event(), []
+        now = [0.0]
+
+        def arrived(pr, tree):
+            calls.append(pr['number'])
+            started.set()
+            release.wait(5)
+        bot = self.pool_bot(lambda *a: self.prs(1, 2), arrived)
+        bot.work.mkdir(parents=True, exist_ok=True)
+        ticks = []
+
+        def sleep(seconds):
+            ticks.append(1)
+            started.wait(5)
+            if len(ticks) == 1:
+                now[0] = 3601.0  # restart_after elapses while PR 1 is still running
+            if len(ticks) >= 3:
+                release.set()
+        forced = []
+        self.assertEqual(
+            pr_bot.poll(bot, 0, restart_after=3600, workers=1, sleep=sleep,
+                        clock=lambda: now[0], force_exit=lambda: forced.append(1)),
+            0,
+        )
+        # PR 1 finished and PR 2 was never started; clean drain did not force-exit.
+        self.assertEqual(calls, [1])
+        self.assertEqual(forced, [])
+
+    def test_drain_cap_forces_restart_when_a_worker_is_stuck(self):
+        release, started = threading.Event(), threading.Event()
+        self.addCleanup(release.set)
+        now = [0.0]
+
+        def stuck(pr, tree):
+            started.set()
+            release.wait(10)
+        bot = self.pool_bot(lambda *a: self.prs(1, 2), stuck)
+        bot.work.mkdir(parents=True, exist_ok=True)
+        ticks = []
+
+        def sleep(seconds):
+            ticks.append(seconds)
+            started.wait(5)
+            if len(ticks) == 1:
+                now[0] = 100.0  # triggers restart_after drain at t=100
+            else:
+                now[0] += 60.0  # advances past drain_timeout=120 while PR 1 stays stuck
+        forced = []
+        err = io.StringIO()
+        t0 = time.monotonic()
+        with contextlib.redirect_stderr(err):
+            rc = pr_bot.poll(bot, 60, restart_after=50, drain_timeout=120, workers=1, sleep=sleep,
+                             clock=lambda: now[0], force_exit=lambda: forced.append(1))
+        elapsed = time.monotonic() - t0
+        self.assertEqual(rc, 0)
+        self.assertEqual(forced, [1])
+        self.assertLess(elapsed, 2.0)  # returned without waiting for the 10s stuck worker
+        self.assertIn('drain cap (120s) reached', err.getvalue())
+        self.assertIn('[1]', err.getvalue())
+
+    def test_background_deploy_check_rewrites_pin_while_busy_and_triggers_drain(self):
+        marker = self.work / 'approved-revision'
+        marker.write_text('a' * 40 + '\n')
+        release, started, deploy_ran = threading.Event(), threading.Event(), threading.Event()
+        calls = []
+
+        def arrived(pr, tree):
+            calls.append(pr['number'])
+            started.set()
+            release.wait(5)
+
+        def fake_deploy():
+            started.wait(5)
+            marker.write_text('b' * 40 + '\n')
+            deploy_ran.set()
+            return True
+
+        bot = self.pool_bot(lambda *a: self.prs(1, 2), arrived)
+        bot.work.mkdir(parents=True, exist_ok=True)
+        ticks = []
+
+        def sleep(seconds):
+            ticks.append(1)
+            started.wait(5)
+            deploy_ran.wait(5)
+            if len(ticks) >= 2:
+                release.set()
+
+        rc = pr_bot.poll(bot, 0, workers=1, sleep=sleep, restart_on=marker,
+                         deploy_every=60, deploy_check=fake_deploy)
+        self.assertEqual(rc, 0)
+        self.assertTrue(deploy_ran.is_set())
+        self.assertEqual(calls, [1])
+
+    def test_deploy_check_once_pins_new_revision_skips_same_and_logs_failures_loudly(self):
+        src = self.work / 'src'
+        src.mkdir()
+        (src / '.git').mkdir()
+        pin = self.work / 'approved-revision'
+        old_sha, new_sha = '1' * 40, '2' * 40
+        pin.write_text(old_sha + '\n')
+        bot = FakeBot(self.work)
+
+        # Up to date: origin/main equals pin -> no deploy script invoked.
+        seen = []
+
+        def run_same(argv, **kwargs):
+            seen.append(argv)
+            if 'rev-parse' in argv:
+                return subprocess.CompletedProcess(argv, 0, old_sha + '\n', '')
+            return subprocess.CompletedProcess(argv, 0, '', '')
+        self.assertFalse(pr_bot.deploy_check_once(bot, pin, source=src, run=run_same))
+        self.assertFalse(any('pr_bot_deploy.py' in str(a) for cmd in seen for a in cmd))
+
+        # Newer candidate fails replay -> loud stderr line with reason, pin unchanged.
+        def run_fail(argv, **kwargs):
+            if 'rev-parse' in argv:
+                return subprocess.CompletedProcess(argv, 0, new_sha + '\n', '')
+            if any('pr_bot_deploy.py' in str(a) for a in argv):
+                return subprocess.CompletedProcess(argv, 1, '', 'pr-bot deploy FAILED: dry run boom\n')
+            return subprocess.CompletedProcess(argv, 0, '', '')
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err):
+            self.assertFalse(pr_bot.deploy_check_once(bot, pin, source=src, run=run_fail))
+        self.assertIn('deploy check FAILED', err.getvalue())
+        self.assertIn('dry run boom', err.getvalue())
+        self.assertEqual(pin.read_text().strip(), old_sha)
+
+        # Newer candidate passes replay -> rewrites pin and returns True.
+        def run_ok(argv, **kwargs):
+            if 'rev-parse' in argv:
+                return subprocess.CompletedProcess(argv, 0, new_sha + '\n', '')
+            if any('pr_bot_deploy.py' in str(a) for a in argv):
+                pin.write_text(new_sha + '\n')
+                return subprocess.CompletedProcess(argv, 0, 'pinned\n', '')
+            return subprocess.CompletedProcess(argv, 0, '', '')
+        self.assertTrue(pr_bot.deploy_check_once(bot, pin, source=src, run=run_ok))
+        self.assertEqual(pin.read_text().strip(), new_sha)
+
     def test_a_third_pr_waits_for_a_free_slot_and_a_running_pr_is_not_queued_twice(self):
         release, started, calls = threading.Event(), threading.Event(), []
 
@@ -718,11 +860,122 @@ class PoolTests(WorkDir):
 
     def test_pushes_to_main_take_turns(self):
         bot = FakeBot(self.work)
-        held = []
+        held, say_held = [], []
         bot.record = lambda pr, state, rvas: (held.append(bot.land_lock.locked()), state.set('recorded', True))
+        orig_say = bot.say
+        bot.say = lambda *a, **kw: (say_held.append(bot.land_lock.locked()), orig_say(*a, **kw))[1]
         bot.process(PR)
         self.assertEqual(held, [True])
+        self.assertEqual(say_held, [False])
         self.assertFalse(bot.land_lock.locked())
+
+    def test_posting_a_non_merge_outcome_does_not_wait_on_land_lock(self):
+        bot = FakeBot(self.work)
+        state = pr_bot.State(self.work / 'state', PR['number'], PR['headRefOid'])
+        decision = dict(blocked='host2', merge=False, verdicts={0x10: 'fail:host2'})
+        done = threading.Event()
+        result = []
+
+        def run_finish():
+            result.append(bot.finish(PR, state, decision, time.time()))
+            done.set()
+
+        # Another PR holds land_lock during a merge/record; non-merge finish must post without waiting.
+        with bot.land_lock:
+            thread = threading.Thread(target=run_finish)
+            thread.start()
+            self.assertTrue(done.wait(2.0), 'non-merge finish blocked on land_lock')
+            thread.join(timeout=2.0)
+        self.assertEqual(len(result), 1)
+        self.assertTrue(state.get('commented'))
+        self.assertTrue(bot.comments)
+
+    def test_non_merge_notes_lane_does_not_wait_on_land_lock(self):
+        bot = FakeBot(self.work)
+        state = pr_bot.State(self.work / 'state', PR['number'], PR['headRefOid'])
+        state.set('decision', dict(blocked='review', merge=False, verdicts={}, notes=['needs work']))
+        files = [{'filename': 'docs/cookbook-notes/0001-note.md', 'status': 'added'}]
+        done = threading.Event()
+
+        def run_notes():
+            bot.process_notes(PR, state, files, time.time())
+            done.set()
+
+        with bot.land_lock:
+            thread = threading.Thread(target=run_notes)
+            thread.start()
+            self.assertTrue(done.wait(2.0), 'non-merge process_notes blocked on land_lock')
+            thread.join(timeout=2.0)
+        self.assertTrue(state.get('commented'))
+
+    def test_progress_inventory_caches_per_main_revision_across_rvas_and_slots(self):
+        git_env = {'GIT_AUTHOR_NAME': 'f', 'GIT_AUTHOR_EMAIL': 'f@example.invalid',
+                   'GIT_COMMITTER_NAME': 'f', 'GIT_COMMITTER_EMAIL': 'f@example.invalid',
+                   'PATH': subprocess.os.environ.get('PATH', '')}
+
+        def git(cwd, *args):
+            return subprocess.check_output(['git', '-C', str(cwd), *args], text=True, env=git_env).strip()
+
+        repo = self.work / 'repo'
+        repo.mkdir()
+        git(repo, 'init', '-q', '-b', 'main')
+        (repo / 'data').mkdir()
+        (repo / 'data/progress.json').write_text(json.dumps({'functions': [
+            {'rva': 0x10, 'status': 'matched', 'report': 'reports/b/0x10.json'},
+            {'rva': 0x20, 'status': 'matched', 'report': 'reports/b/0x20.json'},
+        ]}))
+        git(repo, 'add', '-A')
+        git(repo, 'commit', '-q', '-m', 'rev1')
+        rev1 = git(repo, 'rev-parse', 'HEAD')
+
+        clone2 = self.work / 'repo2'
+        git(self.work, 'clone', '-q', str(repo), str(clone2))
+
+        bot = FakeBot(self.work)
+        slot0 = bot.for_slot(0)
+        slot1 = bot.for_slot(1)
+        slot0.tree = repo
+        slot1.tree = clone2
+        slot0.digest_equals_record = lambda rva, unit, inv, row=None: True
+
+        reads = []
+        real_loads = pr_bot.json.loads
+
+        def counting_loads(text, *args, **kwargs):
+            data = real_loads(text, *args, **kwargs)
+            if isinstance(data, dict) and 'functions' in data:
+                reads.append(len(data['functions']))
+            return data
+
+        with mock.patch.object(pr_bot.json, 'loads', side_effect=counting_loads), \
+                mock.patch.object(pr_bot.record_store, 'read_text',
+                                  return_value=json.dumps({'source': {'compiled': 'reconstruction/a/B.cpp'}})):
+            # Multiple RVAs on slot0 and a second checkout on slot1 at rev1 parse progress.json only once.
+            self.assertTrue(slot0.record_is_current(0x10))
+            self.assertTrue(slot0.record_is_current(0x20))
+            self.assertFalse(slot0.record_is_current(0x30))
+            inv1 = slot1.progress_inventory()
+            self.assertEqual(len(inv1['functions']), 2)
+            self.assertEqual(reads, [2])
+
+            # Advancing main to rev2 invalidates the cache and parses the new revision once.
+            (repo / 'data/progress.json').write_text(json.dumps({'functions': [
+                {'rva': 0x10, 'status': 'matched', 'report': 'reports/b/0x10.json'},
+                {'rva': 0x20, 'status': 'matched', 'report': 'reports/b/0x20.json'},
+                {'rva': 0x30, 'status': 'matched', 'report': 'reports/b/0x30.json'},
+            ]}))
+            git(repo, 'commit', '-q', '-am', 'rev2')
+            self.assertNotEqual(git(repo, 'rev-parse', 'HEAD'), rev1)
+            self.assertTrue(slot0.record_is_current(0x30))
+            self.assertTrue(slot0.record_is_current(0x10))
+            self.assertEqual(reads, [2, 3])
+
+            # An uncommitted edit on disk is read fresh without overwriting rev2's cached blob.
+            (repo / 'data/progress.json').write_text(json.dumps({'functions': [
+                {'rva': 0x40, 'status': 'matched', 'report': 'reports/b/0x40.json'},
+            ]}))
+            self.assertEqual([fn['rva'] for fn in slot0.progress_inventory()['functions']], [0x40])
+            self.assertEqual(reads, [2, 3, 1])
 
     def test_a_merged_pr_without_records_is_retried_and_a_recorded_one_is_not(self):
         state = self.work / 'state'

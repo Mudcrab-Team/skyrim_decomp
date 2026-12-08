@@ -183,6 +183,10 @@ PROBE_TITLE = re.compile(r'pr-check run for the head of #(\d+)')
 PROBE_SWEEP_EVERY = 120  # seconds between closings of finished probe PRs
 CLAIM_SWEEP_EVERY = 3600  # seconds between closings of claim issues that are fully matched or lapsed
 RECORD_RETRY_WINDOW = 3 * 86400  # a merged PR whose records are still missing is retried for this long
+DEPLOY_CHECK_EVERY = 900  # seconds between background checks for a newer approved revision
+DEPLOY_TIMEOUT = 1200  # seconds allowed for one background pr_bot_deploy.py run
+DRAIN_CAP = 1800  # seconds a restart drain may wait for in-flight workers before forcing exit
+PROGRESS_CACHE_MAX = 4  # keep parsed data/progress.json for at most this many committed revisions
 
 
 def is_generated(name):
@@ -2102,6 +2106,47 @@ def pin_git_credentials(env):
     env['GIT_TERMINAL_PROMPT'] = '0'
 
 
+def _git_head_sha(tree):
+    """Best-effort current HEAD commit SHA of `tree` by reading .git/HEAD directly; None when unavailable."""
+    dot_git = tree / '.git'
+    try:
+        if dot_git.is_file():
+            line = dot_git.read_text(encoding='utf-8', errors='replace').strip()
+            if not line.startswith('gitdir:'):
+                return None
+            git_dir = Path(line.split(':', 1)[1].strip())
+            if not git_dir.is_absolute():
+                git_dir = (tree / git_dir).resolve()
+        elif dot_git.is_dir():
+            git_dir = dot_git
+        else:
+            return None
+        head = (git_dir / 'HEAD').read_text(encoding='utf-8', errors='replace').strip()
+        if SHA.fullmatch(head):
+            return head
+        if head.startswith('ref:'):
+            ref = head.split(':', 1)[1].strip()
+            for base in (git_dir, git_dir / (git_dir / 'commondir').read_text(encoding='utf-8').strip()
+                         if (git_dir / 'commondir').is_file() else git_dir):
+                ref_path = base / ref
+                if ref_path.is_file():
+                    sha = ref_path.read_text(encoding='utf-8', errors='replace').strip()
+                    if SHA.fullmatch(sha):
+                        return sha
+    except OSError:
+        return None
+    return None
+
+
+def _progress_report_rows(inventory):
+    """Map RVA -> first inventory entry with a non-empty `report`, matching `next(...)` semantics."""
+    rows = {}
+    for fn in inventory.get('functions') or ():
+        if fn.get('report') and 'rva' in fn:
+            rows.setdefault(fn['rva'], fn)
+    return rows
+
+
 class Bot:
     def __init__(self, root=ROOT, work=None, dry_run=False, host1='check-run', config=None):
         self.root = Path(root)
@@ -2142,10 +2187,86 @@ class Bot:
         # worker that started in that tree meanwhile wiped the untracked records and unit maps the retry had written.
         self.tree_locks = {}
         self.tree_locks_guard = threading.Lock()
+        # Shared parsed data/progress.json cache across slots, keyed by committed git blob SHA (LRU).
+        self.progress_cache_lock = threading.Lock()
+        self.progress_cache = collections.OrderedDict()
+        self.progress_tree_cache = {}
 
     def tree_lock(self):
         with self.tree_locks_guard:
             return self.tree_locks.setdefault(str(self.tree), threading.RLock())
+
+    def _progress_entry(self, tree=None):
+        """Return (inventory_dict, report_rows_by_rva) for `tree/data/progress.json`, cached per git revision.
+
+        Real checkouts share the parsed inventory across slots and per-RVA checks whenever `data/progress.json`
+        matches its committed git blob at HEAD, avoiding re-parsing ~29 MB per RVA or per review chunk.
+        Uncommitted edits and non-git synthetic test trees are read fresh from disk.
+        """
+        tree = Path(tree) if tree is not None else self.tree
+        path = tree / 'data/progress.json'
+        st = path.stat()
+        if not (tree / '.git').exists():
+            inventory = json.loads(path.read_text())
+            return inventory, _progress_report_rows(inventory)
+
+        cache_lock = getattr(self, 'progress_cache_lock', None)
+        cache = getattr(self, 'progress_cache', None)
+        tree_cache = getattr(self, 'progress_tree_cache', None)
+        if cache_lock is None or cache is None or tree_cache is None:
+            inventory = json.loads(path.read_text())
+            return inventory, _progress_report_rows(inventory)
+
+        path_key = str(path)
+        head_sha = _git_head_sha(tree)
+        fast_key = (head_sha, st.st_dev, st.st_ino, st.st_mtime_ns, st.st_size) if head_sha else None
+        if fast_key is not None:
+            with cache_lock:
+                meta = tree_cache.get(path_key)
+                if meta is not None and meta[0] == fast_key:
+                    entry = cache.get(meta[1])
+                    if entry is not None:
+                        cache.move_to_end(meta[1])
+                        return entry
+
+        blob_key = None
+        try:
+            rev = subprocess.run(['git', '-C', str(tree), 'rev-parse', 'HEAD', 'HEAD:data/progress.json'],
+                                 capture_output=True, timeout=30)
+            out = rev.stdout.decode(errors='replace') if isinstance(rev.stdout, bytes) else (rev.stdout or '')
+            lines = out.strip().splitlines() if rev.returncode == 0 else []
+            if len(lines) == 2 and SHA.fullmatch(lines[0]) and SHA.fullmatch(lines[1]):
+                diff = subprocess.run(['git', '-C', str(tree), 'diff', '--quiet', 'HEAD', '--', 'data/progress.json'],
+                                      capture_output=True, timeout=30)
+                if diff.returncode == 0:
+                    head_sha = lines[0]
+                    blob_key = lines[1]
+                    fast_key = (head_sha, st.st_dev, st.st_ino, st.st_mtime_ns, st.st_size)
+        except (OSError, subprocess.SubprocessError):
+            blob_key = None
+
+        if blob_key is None:
+            inventory = json.loads(path.read_text())
+            return inventory, _progress_report_rows(inventory)
+
+        with cache_lock:
+            entry = cache.get(blob_key)
+            if entry is not None:
+                cache.move_to_end(blob_key)
+                tree_cache[path_key] = (fast_key, blob_key)
+                return entry
+            inventory = json.loads(path.read_text())
+            entry = (inventory, _progress_report_rows(inventory))
+            cache[blob_key] = entry
+            cache.move_to_end(blob_key)
+            while len(cache) > PROGRESS_CACHE_MAX:
+                cache.popitem(last=False)
+            tree_cache[path_key] = (fast_key, blob_key)
+            return entry
+
+    def progress_inventory(self, tree=None):
+        """Parsed `data/progress.json` for `tree` (default `self.tree`), cached per committed revision."""
+        return self._progress_entry(tree)[0]
 
     @property
     def code_sha(self):
@@ -2929,7 +3050,7 @@ class Bot:
         from digest_v2 import tu_digest
         tree, evidence = self.tree, evidence or {}
         changed = set(changed) if changed is not None else None
-        data = json.loads((tree / 'data/progress.json').read_text())
+        data = self.progress_inventory(tree)
         target = json.loads((tree / 'builds/target.json').read_text())
         rows = {fn['rva']: fn for fn in data['functions'] if fn['build_id'] == target['build_id']}
         pins = (tree / 'tools/verifier/pinned.sha256').read_text().strip().splitlines()
@@ -3118,7 +3239,7 @@ class Bot:
         tree = self.tree
         changed = {f['filename'] for f in files}
         target = json.loads((tree / 'builds/target.json').read_text())['build_id']
-        inventory = json.loads((tree / 'data/progress.json').read_text())
+        inventory = self.progress_inventory(tree)
         named, current, out = set(functions), {}, {}
         for fn in inventory['functions']:
             if fn['build_id'] != target or fn['status'] != 'matched' or fn['rva'] in named or not fn.get('report'):
@@ -3146,7 +3267,7 @@ class Bot:
         tree = self.tree
         changed = {f['filename'] for f in files}
         target = json.loads((tree / 'builds/target.json').read_text())['build_id']
-        inventory = json.loads((tree / 'data/progress.json').read_text())
+        inventory = self.progress_inventory(tree)
         present = set(named) | {r for rs in units.values() for r in rs}
         out = []
         for fn in inventory['functions']:
@@ -3197,7 +3318,7 @@ class Bot:
         tree = self.tree
         changed = {f['filename'] for f in files}
         target = json.loads((tree / 'builds/target.json').read_text())['build_id']
-        inventory = json.loads((tree / 'data/progress.json').read_text())
+        inventory = self.progress_inventory(tree)
         names = {fn['rva']: fn.get('name') for fn in inventory['functions']
                  if fn['build_id'] == target and fn['status'] == 'matched' and fn.get('report') and fn.get('name')}
         out = set()
@@ -3273,7 +3394,7 @@ class Bot:
         if not candidates:
             return {}
         published = None
-        inventory = json.loads((self.tree / 'data/progress.json').read_text())
+        inventory = self.progress_inventory()
         accepted = {fn['rva'] for fn in inventory['functions'] if fn['status'] == 'matched' and fn.get('report')}
         names = {fn['rva']: fn.get('name') for fn in inventory['functions']}
         changed = {f['filename'] for f in files}
@@ -3312,11 +3433,12 @@ class Bot:
                 print(f'{stamp()} 0x{rva:x}: {reason}', file=sys.stderr, flush=True)
         return out
 
-    def digest_equals_record(self, rva, unit, inventory):
+    def digest_equals_record(self, rva, unit, inventory, row=None):
         """True when the unit's current digest (v2) and translation unit equal those of the function's accepted record."""
         from digest_v2 import tu_digest
         from source_digest import include_closure
-        row = next((fn for fn in inventory['functions'] if fn['rva'] == rva and fn.get('report')), None)
+        if row is None:
+            row = next((fn for fn in inventory['functions'] if fn['rva'] == rva and fn.get('report')), None)
         try:
             source = json.loads(record_store.read_text((self.tree / row['report']))).get('source') or {}
             closure = sorted(include_closure(self.tree, unit))
@@ -3329,12 +3451,12 @@ class Bot:
     def record_is_current(self, rva):
         """True when the function's accepted record already binds the unit text now on main."""
         try:
-            inventory = json.loads((self.tree / 'data/progress.json').read_text())
-            row = next((fn for fn in inventory['functions'] if fn['rva'] == rva and fn.get('report')), None)
+            inventory, report_rows = self._progress_entry()
+            row = report_rows.get(rva)
             unit = json.loads(record_store.read_text((self.tree / row['report'])))['source']['compiled']
         except (OSError, ValueError, KeyError, TypeError):
             return False
-        return self.digest_equals_record(rva, unit, inventory)
+        return self.digest_equals_record(rva, unit, inventory, row=row)
 
     def carried_records(self, tag, rvas, build_id, reasons=None):
         """Records for carried functions, from the accepted record of each; {rva} that could not be carried."""
@@ -4584,8 +4706,9 @@ class Bot:
         state.set('summary', summary)
         if self.dry_run:
             return summary
-        with self.land_lock:
-            if decision['merge'] and not state.get('merged'):
+        if decision['merge'] and not state.get('merged'):
+            refused = False
+            with self.land_lock:
                 if any(draft_bundle.owner(f['filename']) for f in files):
                     self.run(['git', 'fetch', '--quiet', 'origin', 'main'])
                     found = giveup.git_pair_problems(self.root, [f['filename'] for f in files], head, 'origin/main')
@@ -4602,8 +4725,11 @@ class Bot:
                         f'Co-authored-by: {login} <{uid}+{login}@users.noreply.github.com>')
                 merged = self.merge_pr(number, head, subject, body, check=False)
                 if merged.returncode:
-                    return self.merge_refused(pr, state, summary)
-                state.set('merged', True)
+                    refused = True
+                else:
+                    state.set('merged', True)
+            if refused:
+                return self.merge_refused(pr, state, summary)
         if not state.get('commented'):
             text = 'Merged: contributor notes added.' if decision['merge'] else notes_comment(decision)
             self.say(number, sticky_body(head, text), create=not decision['merge'])
@@ -4688,8 +4814,9 @@ class Bot:
         state.set('summary', summary)
         if self.dry_run:
             return summary
-        with self.land_lock:
-            if decision['merge'] and not state.get('merged'):
+        if decision['merge'] and not state.get('merged'):
+            refused = False
+            with self.land_lock:
                 login = pr['author']['login']
                 uid = self.gh_json('api', f'users/{login}')['id']
                 plural = 's' if len(files) != 1 else ''
@@ -4699,8 +4826,11 @@ class Bot:
                         f'Co-authored-by: {login} <{uid}+{login}@users.noreply.github.com>')
                 merged = self.merge_pr(number, head, subject, body, check=False)
                 if merged.returncode:
-                    return self.merge_refused(pr, state, summary)
-                state.set('merged', True)
+                    refused = True
+                else:
+                    state.set('merged', True)
+            if refused:
+                return self.merge_refused(pr, state, summary)
         if not state.get('commented'):
             text = 'Merged: findings added.' if decision['merge'] else findings_comment(decision)
             text += '\n\nA red `scope` check is expected for findings PRs.'
@@ -4799,15 +4929,19 @@ class Bot:
         state.set('summary', summary)
         if self.dry_run:
             return summary
-        with self.land_lock:
-            if decision['merge'] and not state.get('merged'):
+        if decision['merge'] and not state.get('merged'):
+            refused = False
+            with self.land_lock:
                 login = pr['author']['login']
                 uid = self.gh_json('api', f'users/{login}')['id']
                 merged = self.merge_pr(number, head, *deletion_squash_message(number, login, uid, len(names)),
                                   check=False)
                 if merged.returncode:
-                    return self.merge_refused(pr, state, summary)
-                state.set('merged', True)
+                    refused = True
+                else:
+                    state.set('merged', True)
+            if refused:
+                return self.merge_refused(pr, state, summary)
         if not state.get('commented'):
             text = ('Merged: unit files deleted. No function was matched by this change.' if decision['merge']
                     else deletion_comment(decision))
@@ -4963,8 +5097,9 @@ class Bot:
         state.set('summary', summary)
         if self.dry_run:
             return summary
-        with self.land_lock:
-            if decision['merge'] and not state.get('merged'):
+        if decision['merge'] and not state.get('merged'):
+            refused = False
+            with self.land_lock:
                 login = pr['author']['login']
                 uid = self.gh_json('api', f'users/{login}')['id']
                 plural = 's' if len(files) != 1 else ''
@@ -4982,8 +5117,11 @@ class Bot:
                             f'Co-authored-by: {login} <{uid}+{login}@users.noreply.github.com>')
                 merged = self.merge_pr(number, head, subject, body, check=False)
                 if merged.returncode:
-                    return self.merge_refused(pr, state, summary)
-                state.set('merged', True)
+                    refused = True
+                else:
+                    state.set('merged', True)
+            if refused:
+                return self.merge_refused(pr, state, summary)
         if not state.get('commented'):
             merged_text = 'Merged: include respelling.' if lane == 'include' else 'Merged: comment-only change.'
             text = merged_text if decision['merge'] else carried_comment(decision)
@@ -5016,18 +5154,23 @@ class Bot:
         state.set('summary', summary)
         if self.dry_run:
             return summary
-        with self.land_lock:
-            if decision['merge'] and not state.get('merged'):
-                login = pr['author']['login']
-                uid = self.gh_json('api', f'users/{login}')['id']
-                merged = self.merge_pr(number, head, *carried_squash_message(number, login, uid, rvas),
-                                  check=False)
-                if merged.returncode:
-                    return self.merge_refused(pr, state, summary)
-                state.set('merged', True)
-            if state.get('merged') and not state.get('compacted'):
-                self.compact_records(number)
-                state.set('compacted', True)
+        if (decision['merge'] and not state.get('merged')) or (state.get('merged') and not state.get('compacted')):
+            refused = False
+            with self.land_lock:
+                if decision['merge'] and not state.get('merged'):
+                    login = pr['author']['login']
+                    uid = self.gh_json('api', f'users/{login}')['id']
+                    merged = self.merge_pr(number, head, *carried_squash_message(number, login, uid, rvas),
+                                      check=False)
+                    if merged.returncode:
+                        refused = True
+                    else:
+                        state.set('merged', True)
+                if not refused and state.get('merged') and not state.get('compacted'):
+                    self.compact_records(number)
+                    state.set('compacted', True)
+            if refused:
+                return self.merge_refused(pr, state, summary)
         if not state.get('commented'):
             text = ('Merged: the carried records verified.' if decision['merge'] else carried_comment(decision))
             self.say(number, sticky_body(head, text), create=not decision['merge'])
@@ -5093,18 +5236,23 @@ class Bot:
         state.set('summary', summary)
         if self.dry_run:
             return summary
-        with self.land_lock:
-            if decision['merge'] and not state.get('merged'):
-                login = pr['author']['login']
-                uid = self.gh_json('api', f'users/{login}')['id']
-                merged = self.merge_pr(number, head, *mapping_squash_message(number, login, uid, count),
-                                  check=False)
-                if merged.returncode:
-                    return self.merge_refused(pr, state, summary)
-                state.set('merged', True)
-            if state.get('merged') and not state.get('regenerated'):
-                self.regenerate(number)
-                state.set('regenerated', True)
+        if (decision['merge'] and not state.get('merged')) or (state.get('merged') and not state.get('regenerated')):
+            refused = False
+            with self.land_lock:
+                if decision['merge'] and not state.get('merged'):
+                    login = pr['author']['login']
+                    uid = self.gh_json('api', f'users/{login}')['id']
+                    merged = self.merge_pr(number, head, *mapping_squash_message(number, login, uid, count),
+                                      check=False)
+                    if merged.returncode:
+                        refused = True
+                    else:
+                        state.set('merged', True)
+                if not refused and state.get('merged') and not state.get('regenerated'):
+                    self.regenerate(number)
+                    state.set('regenerated', True)
+            if refused:
+                return self.merge_refused(pr, state, summary)
         if not state.get('commented'):
             if decision['merge']:
                 text = f'Merged: {count} mapped entries added. No function was matched by this change.'
@@ -5174,7 +5322,7 @@ class Bot:
         now = time.time() if now is None else now
         try:
             claimed = json.loads((self.tree / 'data/target-hashes/contributor-targets.json').read_text())['claim_function_count']
-            inventory = json.loads((self.tree / 'data/progress.json').read_text())
+            inventory = self.progress_inventory()
             reports = {fn['report'] for fn in inventory['functions'] if fn.get('owner') == 'claim-time' and fn.get('report')}
             added = self.run(['git', 'log', 'origin/main', '--since=7 days ago', '--diff-filter=A', '--name-only',
                               '--format=%ct', '--', 'reports'], cwd=self.tree).stdout.decode().split('\n')
@@ -5272,7 +5420,7 @@ class Bot:
         with self.root_lock:
             self.run(['git', 'fetch', '--quiet', 'origin', 'main'], cwd=self.tree)
             self.run(['git', 'checkout', '--quiet', '--force', '-B', 'record', 'origin/main'], cwd=self.tree)
-        inventory = {f['rva'] for f in json.loads((self.tree / 'data/progress.json').read_text())['functions']}
+        inventory = {f['rva'] for f in self.progress_inventory()['functions']}
         missing = sorted(set(rvas) - self.target_rvas() - inventory)
         if not missing:
             return []
@@ -5358,13 +5506,13 @@ class Bot:
         The hash job compares a head row with the base compile of the same unit; a function new in
         this PR has nothing at base to have failed, so its failure is a plain failure.
         """
-        inventory = json.loads((self.tree / 'data/progress.json').read_text())
+        inventory = self.progress_inventory()
         matched = {fn['rva'] for fn in inventory['functions'] if fn['status'] == 'matched'}
         return {r: ('fail' if v == 'preexisting-fail' and r not in matched else v) for r, v in host1.items()}
 
     def classify_debt(self, host2, host1, base, units, state):
         """A head failure of a function matched on base is debt if it fails on base too, else a regression."""
-        inventory = json.loads((self.tree / 'data/progress.json').read_text())
+        inventory = self.progress_inventory()
         matched = {fn['rva'] for fn in inventory['functions'] if fn['status'] == 'matched'}
         suspects = {r for r, v in host2.items() if v == 'fail' and r in matched and host1.get(r) != 'preexisting-fail'}
         if not suspects:
@@ -5461,7 +5609,7 @@ class Bot:
             if table is None:
                 print(f'{stamp()} pr {number}: no function table here, so no rows are published', file=sys.stderr, flush=True)
                 return dict(published=[], asked=before)
-            known = {f['rva'] for f in json.loads((self.tree / 'data/progress.json').read_text())['functions']}
+            known = {f['rva'] for f in self.progress_inventory()['functions']}
             wanted, _refused = target_hash_offers.select_on_demand(table, known, missing)
             if not wanted:
                 return dict(published=[], asked=before)
@@ -5494,43 +5642,53 @@ class Bot:
         state.set('summary', summary)
         if self.dry_run:
             return summary
-        with self.land_lock:  # merges, the history merge and the record push to main take turns
-            return self._finish(pr, state, decision, summary, comment, leak_codes, land)
+        return self._finish(pr, state, decision, summary, comment, leak_codes, land)
 
     def _finish(self, pr, state, decision, summary, comment, leak_codes, land):
         number, head = pr['number'], pr['headRefOid']
         verdicts = decision['verdicts']
-        if decision['merge'] and not state.get('merged') and not self.still_open(number):
-            return self.closed(pr, state)
-        if decision['merge'] and not state.get('merged'):
-            again = {int(r) for r in decision.get('companions') or ()}
-            matched = [int(r) for r, v in verdicts.items() if v == 'matched' and int(r) not in again]
-            login = pr['author']['login']
-            uid = self.gh_json('api', f'users/{login}')['id']
-            subject, body = squash_message(number, login, uid, matched, again)
-            self.check_head(number, head, 'merge')
-            checked_main = self.refuse_repeats_from_main(number, head)
-            if self.land_with_records(pr, state, [int(r) for r, v in verdicts.items() if v == 'matched'],
-                                      subject, body, checked_main):
-                state.set('merged', True)
-                state.set('recorded', True)
-            else:
-                merged = self.merge_pr(number, head, subject, body, check=False)
-                if merged.returncode:
-                    return self.merge_refused(pr, state, summary)
-                state.set('merged', True)
-        if land and not state.get('merged'):
-            outcome = self.merge_landed(pr, land)
-            if outcome == 'head-changed':
-                state.data.clear()
-                raise Stop('the head moved; starting over on the next tick')
-            if outcome == 'merged':
-                state.set('merged', True)
-            else:
-                comment = ('Everything in this PR is already on main, but its commit history cannot be merged as it '
-                           'is, so the PR stays open for the maintainer.')
-        if state.get('merged') and not state.get('recorded') and decision['merge']:
-            self.record(pr, state, [int(r) for r, v in verdicts.items() if v == 'matched'])
+        needs_land = bool(
+            (decision['merge'] and not state.get('merged'))
+            or (land and not state.get('merged'))
+            or (state.get('merged') and not state.get('recorded') and decision['merge'])
+        )
+        if needs_land:
+            refused = False
+            with self.land_lock:  # merges, the history merge and the record push to main take turns
+                if decision['merge'] and not state.get('merged') and not self.still_open(number):
+                    return self.closed(pr, state)
+                if decision['merge'] and not state.get('merged'):
+                    again = {int(r) for r in decision.get('companions') or ()}
+                    matched = [int(r) for r, v in verdicts.items() if v == 'matched' and int(r) not in again]
+                    login = pr['author']['login']
+                    uid = self.gh_json('api', f'users/{login}')['id']
+                    subject, body = squash_message(number, login, uid, matched, again)
+                    self.check_head(number, head, 'merge')
+                    checked_main = self.refuse_repeats_from_main(number, head)
+                    if self.land_with_records(pr, state, [int(r) for r, v in verdicts.items() if v == 'matched'],
+                                              subject, body, checked_main):
+                        state.set('merged', True)
+                        state.set('recorded', True)
+                    else:
+                        merged = self.merge_pr(number, head, subject, body, check=False)
+                        if merged.returncode:
+                            refused = True
+                        else:
+                            state.set('merged', True)
+                if not refused and land and not state.get('merged'):
+                    outcome = self.merge_landed(pr, land)
+                    if outcome == 'head-changed':
+                        state.data.clear()
+                        raise Stop('the head moved; starting over on the next tick')
+                    if outcome == 'merged':
+                        state.set('merged', True)
+                    else:
+                        comment = ('Everything in this PR is already on main, but its commit history cannot be merged as it '
+                                   'is, so the PR stays open for the maintainer.')
+                if not refused and state.get('merged') and not state.get('recorded') and decision['merge']:
+                    self.record(pr, state, [int(r) for r, v in verdicts.items() if v == 'matched'])
+            if refused:
+                return self.merge_refused(pr, state, summary)
         if not state.get('commented'):
             # A clean merge needs no new comment, but an existing one must not keep showing an old rejection.
             create = bool(comment or decision['blocked'] or state.get('batch') or decision.get('pdb_advisory')
@@ -5824,7 +5982,7 @@ class Bot:
             return False
         try:
             build = json.loads((self.tree / 'builds/target.json').read_text())['build_id']
-            inventory = json.loads((self.tree / 'data/progress.json').read_text())
+            inventory = self.progress_inventory()
         except (OSError, ValueError, KeyError):
             return False  # no inventory to tell what is accepted: repair nothing rather than guess
         accepted = {fn['rva']: fn['name'] for fn in inventory['functions']
@@ -6046,7 +6204,7 @@ class Bot:
             if any(n and not in_scope(n) for n in names):
                 return abandon()
             build = json.loads((tree / 'builds/target.json').read_text())['build_id']
-            inventory = json.loads((tree / 'data/progress.json').read_text())
+            inventory = self.progress_inventory(tree)
             matched = {fn['rva'] for fn in inventory['functions'] if fn['build_id'] == build and fn['status'] == 'matched'}
             todo = [r for r in rvas if r not in matched or not self.settled(build, r, task_id)]
             files = []
@@ -6113,7 +6271,7 @@ class Bot:
         # A retry after a partial record must not offer what this PR already recorded on main. A function
         # matched by an earlier PR whose record this PR's unit text outdated is recorded again.
         task_id = f'pr-bot-{pr["number"]}-{pr["headRefOid"][:8]}'
-        inventory = json.loads((self.tree / 'data/progress.json').read_text())
+        inventory = self.progress_inventory()
         matched = {fn['rva'] for fn in inventory['functions'] if fn['build_id'] == build and fn['status'] == 'matched'}
         rvas = [r for r in rvas if r not in matched or not self.settled(build, r, task_id)]
         if not rvas:
@@ -6467,8 +6625,90 @@ def marker_text(path):
         return None
 
 
+def force_restart_exit():
+    """Exit after a restart drain hits its cap so a stuck worker thread cannot block the restart."""
+    kill_live_groups()
+    sys.stdout.flush()
+    sys.stderr.flush()
+    os._exit(0)
+
+
+def deploy_check_once(bot, pin_path, source=None, deploy_script=None, timeout=DEPLOY_TIMEOUT, run=None):
+    """Fetch origin/main in the bot source checkout and replay/pin a newer candidate via pr_bot_deploy.py.
+
+    Runs on a background thread beside `_poll` so the bot keeps polling during the dry-run replay.
+    When the replay passes, `pr_bot_deploy.py` rewrites `pin_path` and `--restart-on` triggers a drain.
+    Returns True if a new revision was pinned, False otherwise; never raises to its caller.
+    """
+    pin_path = Path(pin_path)
+    source = Path(source or os.environ.get('SR_BOT_SRC') or bot.tools.parent).resolve()
+    deploy_script = Path(deploy_script or bot.tools / 'pr_bot_deploy.py')
+    env = dict(bot.github_env) if getattr(bot, 'github_env', None) else dict(os.environ)
+    env.update(SR_BOT_ROOT=str(bot.root), SR_BOT_SRC=str(source), SR_BOT_PIN=str(pin_path),
+               SR_BOT_PYTHON=env.get('SR_BOT_PYTHON') or sys.executable)
+    runner = run or subprocess.run
+    git = shutil.which('git', path=env.get('PATH')) or 'git'
+
+    def as_text(raw):
+        return raw.decode(errors='replace') if isinstance(raw, bytes) else (raw or '')
+
+    try:
+        if not (source / '.git').exists():
+            print(f'{stamp()} deploy check skipped: bot source {source} is not a git checkout',
+                  file=sys.stderr, flush=True)
+            return False
+        pinned = marker_text(pin_path)
+        fetch = runner([git, '-C', str(source), 'fetch', '--quiet', 'origin', 'main'],
+                       env=env, capture_output=True, text=True, timeout=120)
+        if fetch.returncode:
+            lines = [line.strip() for line in (as_text(fetch.stderr) or as_text(fetch.stdout)).splitlines() if line.strip()]
+            reason = lines[-1][:200] if lines else f'exit {fetch.returncode}'
+            print(f'{stamp()} deploy check FAILED: git fetch origin main failed ({reason})',
+                  file=sys.stderr, flush=True)
+            return False
+        rev = runner([git, '-C', str(source), 'rev-parse', 'refs/remotes/origin/main'],
+                     env=env, capture_output=True, text=True, timeout=30)
+        if rev.returncode:
+            lines = [line.strip() for line in (as_text(rev.stderr) or as_text(rev.stdout)).splitlines() if line.strip()]
+            reason = lines[-1][:200] if lines else f'exit {rev.returncode}'
+            print(f'{stamp()} deploy check FAILED: git rev-parse origin/main failed ({reason})',
+                  file=sys.stderr, flush=True)
+            return False
+        candidate = as_text(rev.stdout).strip()
+        if not candidate or candidate == pinned:
+            return False
+        print(f'{stamp()} deploy check: testing candidate {candidate[:12]} '
+              f'(pinned {(pinned or "none")[:12]})', flush=True)
+        done = runner([env['SR_BOT_PYTHON'], str(deploy_script), candidate],
+                      cwd=bot.root, env=env, capture_output=True, text=True, timeout=timeout)
+        if done.returncode:
+            lines = [line.strip() for line in as_text(done.stderr).splitlines() if line.strip()]
+            if not lines:
+                lines = [line.strip() for line in as_text(done.stdout).splitlines() if 'FAILED ' in line]
+            reason = lines[-1][:300] if lines else f'exit {done.returncode}'
+            print(f'{stamp()} deploy check FAILED for {candidate[:12]}: {reason}',
+                  file=sys.stderr, flush=True)
+            return False
+        new_pin = marker_text(pin_path)
+        if new_pin == candidate:
+            print(f'{stamp()} deploy check: pinned {candidate[:12]}; restart drain will follow', flush=True)
+            return True
+        print(f'{stamp()} deploy check FAILED for {candidate[:12]}: deploy exited 0 but pin is {new_pin!r}',
+              file=sys.stderr, flush=True)
+        return False
+    except subprocess.TimeoutExpired as exc:
+        print(f'{stamp()} deploy check FAILED: timed out after {exc.timeout}s',
+              file=sys.stderr, flush=True)
+        return False
+    except (OSError, subprocess.SubprocessError, ValueError) as exc:
+        print(f'{stamp()} deploy check FAILED: {type(exc).__name__}: {exc}',
+              file=sys.stderr, flush=True)
+        return False
+
+
 def poll(bot, interval, restart_after=None, workers=POOL_SIZE, gh=None, sleep=time.sleep, rounds=None,
-         refill_every=None, await_housekeeping=None, restart_on=None):
+         refill_every=None, await_housekeeping=None, restart_on=None, drain_timeout=DRAIN_CAP,
+         deploy_every=None, deploy_check=None, force_exit=None, clock=None):
     """List the open PRs every `interval` seconds and work on up to `workers` at once, each on its own tree.
 
     A PR is never queued twice, and a finished head or one that is backing off costs no worker. After a
@@ -6476,9 +6716,10 @@ def poll(bot, interval, restart_after=None, workers=POOL_SIZE, gh=None, sleep=ti
     loop for tests. With `refill_every`, an idle bot checks the offered window at most that often. That check
     and the other housekeeping run beside the loop (`housekeeping`), never in it; `await_housekeeping`
     (default: when `rounds` is set) makes each tick wait for a pass it started, so a test counts exactly.
-    `restart_on` names a deploy marker file: once its text differs from what it held at start the loop stops
-    taking new work, lets the running PRs finish and returns, so a busy queue (which is never idle at the
-    `restart_after` check) still moves onto the newly pinned revision when the supervisor restarts it.
+    `restart_on` names a deploy marker file and `restart_after` bounds how long the loop runs before draining:
+    either trigger stops new work, lets running PRs finish up to `drain_timeout` seconds, and exits for the
+    supervisor to restart. With `deploy_every` and `restart_on`, a background check periodically replays and
+    pins newer revisions so `--restart-on` fires without blocking polling.
     """
     with open(bot.work / 'poll.lock', 'a+') as lock:
         try:
@@ -6487,15 +6728,19 @@ def poll(bot, interval, restart_after=None, workers=POOL_SIZE, gh=None, sleep=ti
             print('another pr_bot --poll holds the lock', file=sys.stderr)
             return 1
         return _poll(bot, interval, restart_after, workers, gh, sleep, rounds,
-                     refill_every, await_housekeeping, restart_on)
+                     refill_every, await_housekeeping, restart_on, drain_timeout,
+                     deploy_every, deploy_check, force_exit, clock)
 
 
-def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every, await_housekeeping, restart_on):
+def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every, await_housekeeping, restart_on,
+          drain_timeout=DRAIN_CAP, deploy_every=None, deploy_check=None, force_exit=None, clock=None):
     if await_housekeeping is None:
         await_housekeeping = rounds is not None
-    started = time.time()
+    now_fn = (lambda: time.time()) if clock is None else clock
+    started = now_fn()
     marker_at_start = marker_text(restart_on) if restart_on else None
     draining = False
+    drain_started = None
     gh = gh or GhBackoff()
     slots = queue.Queue()
     for index in range(workers):
@@ -6517,10 +6762,21 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
     swept = None
     probes = None
     maint = None  # the running housekeeping pass, if any
+    deploy_checked = None
+    deploy_future = None
+    deploy_fn = deploy_check or (lambda: deploy_check_once(bot, restart_on))
     reconstruction_heads = {}  # (number, head) -> whether an owner PR changes only reconstruction/
     directory = bot.work / ('dry' if bot.dry_run else 'state')
-    with (ThreadPoolExecutor(max_workers=workers) as pool, ThreadPoolExecutor(max_workers=1) as conflict_pool,
-          ThreadPoolExecutor(max_workers=1) as merge_pool, ThreadPoolExecutor(max_workers=1) as maint_pool):
+    executors = (
+        ThreadPoolExecutor(max_workers=workers),
+        ThreadPoolExecutor(max_workers=1),
+        ThreadPoolExecutor(max_workers=1),
+        ThreadPoolExecutor(max_workers=1),
+        ThreadPoolExecutor(max_workers=1),
+    )
+    pool, conflict_pool, merge_pool, maint_pool, deploy_pool = executors
+    forced_restart = False
+    try:
         turn = 0
         while rounds is None or turn < rounds:
             turn += 1
@@ -6531,15 +6787,45 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                 owner_on_pool.discard(number)
             if maint is not None and maint.done():
                 maint = None
+            if deploy_future is not None and deploy_future.done():
+                exc = deploy_future.exception()
+                if exc is not None:
+                    print(f'{stamp()} deploy check FAILED: {type(exc).__name__}: {exc}',
+                          file=sys.stderr, flush=True)
+                deploy_future = None
+            tick_now = now_fn()
             if restart_on and not draining and marker_text(restart_on) != marker_at_start:
                 draining = True
+                drain_started = tick_now
                 print(f'{stamp()} poll: a new revision is pinned; taking no new work until {len(inflight)} '
                       'running PR(s) finish, then restarting', flush=True)
-            if (draining or restart_after and time.time() - started > restart_after) and not inflight and maint is None:
+            if restart_after and not draining and tick_now - started >= restart_after:
+                draining = True
+                drain_started = tick_now
+                print(f'{stamp()} poll: restart-after ({restart_after}s) elapsed; taking no new work until '
+                      f'{len(inflight)} running PR(s) finish, then restarting', flush=True)
+            if draining and not inflight and maint is None and deploy_future is None:
                 return 0  # between cycles only; the supervisor restarts it on freshly fetched tools
+            if draining and drain_timeout is not None and tick_now - drain_started >= drain_timeout:
+                waiting = sorted(inflight)
+                extra = []
+                if maint is not None:
+                    extra.append('housekeeping')
+                if deploy_future is not None:
+                    extra.append('deploy check')
+                tail = f' and {" and ".join(extra)}' if extra else ''
+                print(f'{stamp()} poll: drain cap ({drain_timeout}s) reached with {len(waiting)} PR(s) still '
+                      f'running ({waiting}){tail}; forcing restart', file=sys.stderr, flush=True)
+                forced_restart = True
+                break
             if draining:
-                sleep(interval)
+                remaining = drain_timeout - (tick_now - drain_started) if drain_timeout is not None else interval
+                sleep(min(interval, max(0.0, remaining)) if drain_timeout is not None else interval)
                 continue
+            if (deploy_every and restart_on and not bot.dry_run and deploy_future is None
+                    and (deploy_checked is None or tick_now - deploy_checked >= deploy_every)):
+                deploy_checked = tick_now
+                deploy_future = deploy_pool.submit(deploy_fn)
             wait = gh.remaining()
             if wait:
                 sleep(min(wait, interval))
@@ -6635,9 +6921,27 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                 else:
                     fast_lanes[number] = executor
             sleep(interval)
-        for future in list(inflight.values()):
-            future.result()
+        if not forced_restart:
+            for future in list(inflight.values()):
+                future.result()
+    finally:
+        for ex in executors:
+            ex.shutdown(wait=not forced_restart, cancel_futures=forced_restart)
+    if forced_restart and force_exit is not None:
+        force_exit()
     return 0
+
+
+NON_TRANSIENT_GH = re.compile(
+    r'unknown flag|unknown command|unknown shorthand|accepts \d+ arg|'
+    r'\b401\b|bad credentials|not logged in|token expired|authentication',
+    re.I,
+)
+
+
+def is_transient_gh_failure(exc):
+    """True when a GhFailure looks transient rather than a broken CLI invocation or dead auth."""
+    return isinstance(exc, GhFailure) and not NON_TRANSIENT_GH.search(str(exc))
 
 
 def dry_run_sample(bot, directory, limit):
@@ -6653,13 +6957,20 @@ def dry_run_sample(bot, directory, limit):
             continue
         pr = dict(number=number, headRefOid=head, author=row.get('user'), baseRefName=row['base']['ref'],
                   isDraft=row.get('draft'), labels=row.get('labels'))
-        mark_owner_reconstruction(bot, [pr], known)
-        eligible = bool(pollable([pr], bot.maintainers))
-        if not blocked and not eligible:
+        try:
+            mark_owner_reconstruction(bot, [pr], known)
+            eligible = bool(pollable([pr], bot.maintainers))
+            if not blocked and not eligible:
+                continue
+            # The paginated REST listing is ordered but omits mergeability.
+            live = bot.gh_json('pr', 'view', str(number), '-R', REPOSITORY, '--json',
+                               'number,headRefOid,author,baseRefName,isDraft,mergeable,labels,state')
+        except GhFailure as exc:
+            if not is_transient_gh_failure(exc):
+                raise
+            print(f'{stamp()} dry run sample pr {number}: skipped (transient GhFailure: {str(exc)[:200]})',
+                  flush=True)
             continue
-        # The paginated REST listing is ordered but omits mergeability.
-        live = bot.gh_json('pr', 'view', str(number), '-R', REPOSITORY, '--json',
-                           'number,headRefOid,author,baseRefName,isDraft,mergeable,labels,state')
         if live.pop('state', None) != 'OPEN' or live['headRefOid'] != head:
             continue
         selected.append({**pr, **live})
@@ -6673,12 +6984,16 @@ def dry_run_open_prs(bot, seed=None, sample_limit=None):
 
     State goes to the bot's own scratch directory, optionally seeded with copies of the live per-head files so
     cached stages run the code paths a live tick would. A stage that would pay for a compile or a review ends that
-    PR's run ("stopped before spending"); a rejection is a finding about the PR. Any other exception is a fault.
+    PR's run ("stopped before spending"); a rejection is a finding about the PR; HeadMoved, Waiting and transient
+    GitHub blips on a replayed PR are skipped without failing the deploy. Any other exception is a fault.
     """
     directory = bot.work / 'dry'
     directory.mkdir(parents=True, exist_ok=True)
     for path in Path(seed).glob('pr*-*.json') if seed else ():
-        shutil.copy2(path, directory / path.name)
+        try:
+            shutil.copy2(path, directory / path.name)
+        except FileNotFoundError:
+            continue
     if sample_limit is None:
         prs = bot.gh_json('pr', 'list', '-R', REPOSITORY, '--state', 'open', '--limit', OPEN_PR_LIMIT,
                           '--json', 'number,headRefOid,author,baseRefName,isDraft,mergeable,labels')
@@ -6688,7 +7003,7 @@ def dry_run_open_prs(bot, seed=None, sample_limit=None):
         prs = dry_run_sample(bot, directory, sample_limit)
         print(f'{stamp()} dry run: selected {len(prs)} PR(s), up to {sample_limit} recent plus saved bot errors',
               flush=True)
-    failures = 0
+    failures, skipped, reasons = 0, 0, []
     for pr in outside_first(prs, bot.maintainers):
         try:
             result = bot.process(pr)
@@ -6697,13 +7012,31 @@ def dry_run_open_prs(bot, seed=None, sample_limit=None):
             verdict = f'ok, stopped before spending on: {exc}'
         except Rejected as exc:
             verdict = f'ok, rejected: {exc}'
+        except (HeadMoved, Waiting) as exc:
+            skipped += 1
+            verdict = f'ok, skipped ({type(exc).__name__}): {str(exc)[:200]}'
+        except GhFailure as exc:
+            if is_transient_gh_failure(exc):
+                skipped += 1
+                verdict = f'ok, skipped (transient GhFailure): {str(exc)[:200]}'
+            else:
+                failures += 1
+                frames = traceback.extract_tb(exc.__traceback__)
+                where = f'{Path(frames[-1].filename).name}:{frames[-1].lineno}' if frames else '?'
+                verdict = f'FAILED {type(exc).__name__}: {str(exc)[:200]} ({where})'
+                reasons.append(f'pr #{pr["number"]} ({pr["headRefOid"][:8]}): {type(exc).__name__}: {str(exc)[:160]}')
         except Exception as exc:
             failures += 1
             frames = traceback.extract_tb(exc.__traceback__)
             where = f'{Path(frames[-1].filename).name}:{frames[-1].lineno}' if frames else '?'
             verdict = f'FAILED {type(exc).__name__}: {str(exc)[:200]} ({where})'
+            reasons.append(f'pr #{pr["number"]} ({pr["headRefOid"][:8]}): {type(exc).__name__}: {str(exc)[:160]}')
         print(f'{stamp()} dry run pr {pr["number"]} {pr["headRefOid"][:8]}: {verdict}', flush=True)
-    print(f'{stamp()} dry run: {failures} failure(s); refused {len(bot.blocked_writes)} write(s)', flush=True)
+    if failures:
+        print(f'{stamp()} dry run FAILED: {failures} failure(s): {"; ".join(reasons[:3])}',
+              file=sys.stderr, flush=True)
+    print(f'{stamp()} dry run: {failures} failure(s); {skipped} skipped; refused {len(bot.blocked_writes)} write(s)',
+          flush=True)
     return failures
 
 
@@ -6818,9 +7151,13 @@ def main(argv=None):
     p.add_argument('number', nargs='?', type=int)
     p.add_argument('--poll', action='store_true')
     p.add_argument('--interval', type=int, default=60)
-    p.add_argument('--restart-after', type=int, help='--poll: exit between cycles after this many seconds')
+    p.add_argument('--restart-after', type=int, help='--poll: drain and exit after this many seconds')
     p.add_argument('--restart-on', type=Path, help='--poll: marker file a deploy rewrites; when its text changes, '
                    'take no new work, let the running PRs finish, then exit for the supervisor to restart')
+    p.add_argument('--drain-timeout', type=int, default=DRAIN_CAP,
+                   help='--poll: maximum seconds to wait for running work during a restart drain before forcing exit')
+    p.add_argument('--deploy-every', type=int,
+                   help='--poll: seconds between background checks for a newer approved revision (needs --restart-on)')
     p.add_argument('--dry-run', action='store_true',
                    help='no merge, push, comment, label or live state write; alone, run every open PR once and '
                         'exit non-zero on any exception')
@@ -6851,8 +7188,20 @@ def main(argv=None):
     bot.work.mkdir(parents=True, exist_ok=True)
     if a.poll:
         signal.signal(signal.SIGTERM, stop_on_sigterm)
+        if a.drain_timeout < 0:
+            p.error('--drain-timeout must not be negative')
+        deploy_every = a.deploy_every
+        if deploy_every is not None:
+            if deploy_every < 1:
+                p.error('--deploy-every must be positive')
+            if not a.restart_on:
+                p.error('--deploy-every requires --restart-on')
+        if deploy_every is None and a.restart_on and os.environ.get('SR_BOT_AUTO_DEPLOY') == '1':
+            raw = os.environ.get('SR_BOT_DEPLOY_EVERY')
+            deploy_every = int(raw) if raw else DEPLOY_CHECK_EVERY
         return poll(bot, a.interval, a.restart_after, refill_every=REFILL_EVERY,
-                    restart_on=a.restart_on)
+                    restart_on=a.restart_on, drain_timeout=a.drain_timeout,
+                    deploy_every=deploy_every, force_exit=force_restart_exit)
     if a.dry_run and a.command is None:
         return 1 if dry_run_open_prs(bot, a.seed_state, a.sample_limit) else 0
     pr = bot.gh_json('pr', 'view', str(a.number), '-R', REPOSITORY, '--json', 'number,headRefOid,author')

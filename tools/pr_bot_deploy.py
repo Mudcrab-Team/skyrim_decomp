@@ -8,6 +8,9 @@ import sys
 import tempfile
 
 
+DRY_RUN_TIMEOUT = 900  # seconds; override with SR_BOT_DRY_RUN_TIMEOUT
+
+
 def write_pin(pin, sha):
     pin.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.NamedTemporaryFile(mode='w', encoding='utf-8', dir=pin.parent, delete=False) as tmp:
@@ -19,7 +22,28 @@ def write_pin(pin, sha):
         temporary.unlink(missing_ok=True)
 
 
-def deploy(revision, root, source, python, pin=None, sample_limit=10, allow_stale=False, label=None):
+def dry_run_reason(stdout, stderr, returncode):
+    """One-line reason extracted from a failed dry-run replay for loud deploy logs."""
+    failed = [line.strip() for line in (stdout or '').splitlines() if 'FAILED ' in line]
+    if failed:
+        return '; '.join(failed[:3])[:400]
+    for stream in (stderr, stdout):
+        lines = [line.strip() for line in (stream or '').splitlines() if line.strip()]
+        if lines:
+            return lines[-1][:400]
+    return f'exit {returncode}'
+
+
+def _echo_streams(stdout, stderr):
+    for stream, target in ((stdout, sys.stdout), (stderr, sys.stderr)):
+        if not stream:
+            continue
+        text = stream.decode(errors='replace') if isinstance(stream, bytes) else stream
+        print(text, end='' if text.endswith('\n') else '\n', file=target, flush=True)
+
+
+def deploy(revision, root, source, python, pin=None, sample_limit=10, allow_stale=False, label=None,
+           dry_run_timeout=DRY_RUN_TIMEOUT):
     def git(*args, check=True, quiet=False):
         return subprocess.run(['git', '-C', str(source), *map(str, args)], check=check,
                               capture_output=quiet, text=True, timeout=120)
@@ -44,8 +68,17 @@ def deploy(revision, root, source, python, pin=None, sample_limit=10, allow_stal
             if seed.is_dir():
                 argv.extend(['--seed-state', str(seed)])
             print(f'dry run of {sha}: {sample_limit} recent PRs plus saved bot errors', flush=True)
-            if subprocess.run(argv, timeout=3600).returncode:
-                raise ValueError('dry run failed; candidate was not deployed')
+            try:
+                done = subprocess.run(argv, capture_output=True, text=True, timeout=dry_run_timeout)
+            except subprocess.TimeoutExpired as exc:
+                _echo_streams(exc.stdout, exc.stderr)
+                raise ValueError(
+                    f'dry run of {sha[:12]} timed out after {dry_run_timeout}s; candidate was not deployed'
+                ) from None
+            _echo_streams(done.stdout, done.stderr)
+            if done.returncode:
+                reason = dry_run_reason(done.stdout, done.stderr, done.returncode)
+                raise ValueError(f'dry run of {sha[:12]} failed ({reason}); candidate was not deployed')
         finally:
             git('worktree', 'remove', '--force', code)
     if pin is not None:
@@ -70,10 +103,14 @@ def main(argv=None):
         limit = int(os.environ.get('SR_BOT_DRY_RUN_LIMIT', '10'))
         if limit < 1:
             raise ValueError('SR_BOT_DRY_RUN_LIMIT must be positive')
+        dry_run_timeout = int(os.environ.get('SR_BOT_DRY_RUN_TIMEOUT') or DRY_RUN_TIMEOUT)
+        if dry_run_timeout < 1:
+            raise ValueError('SR_BOT_DRY_RUN_TIMEOUT must be positive')
         deploy(args.revision, root, source, os.environ.get('SR_BOT_PYTHON') or sys.executable,
-               Path(value).resolve() if value else None, limit, args.allow_stale, os.environ.get('SR_BOT_LABEL'))
+               Path(value).resolve() if value else None, limit, args.allow_stale, os.environ.get('SR_BOT_LABEL'),
+               dry_run_timeout=dry_run_timeout)
     except (KeyError, OSError, ValueError, subprocess.SubprocessError) as exc:
-        print(f'pr-bot deploy: {exc}', file=sys.stderr)
+        print(f'pr-bot deploy FAILED ({args.revision}): {exc}', file=sys.stderr, flush=True)
         return 1
     return 0
 

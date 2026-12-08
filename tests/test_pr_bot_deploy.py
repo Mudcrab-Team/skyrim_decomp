@@ -115,6 +115,38 @@ class DeployTests(unittest.TestCase):
         self.assertEqual(done.returncode, 2)
         self.assertFalse(self.kicked.exists())
 
+    def test_a_failing_dry_run_logs_the_failure_reason_loudly_on_stderr(self):
+        (self.src / 'tools/pr_bot.py').write_text(
+            'import sys\n'
+            'print("dry run pr 7 abcdef01: FAILED AttributeError: boom (pr_bot.py:42)", flush=True)\n'
+            'sys.exit(1)\n'
+        )
+        git(self.src, 'add', '-A')
+        git(self.src, 'commit', '-q', '-m', 'loud-fail')
+        bad = git(self.src, 'rev-parse', 'HEAD')
+        git(self.src, 'checkout', '-q', '--detach', self.old)
+        done = self.deploy(bad)
+        self.assertNotEqual(done.returncode, 0)
+        self.assertIn('FAILED', done.stderr)
+        self.assertIn('AttributeError: boom', done.stderr)
+        self.assertFalse((self.dir / 'pin').exists())
+
+    def test_a_timed_out_dry_run_logs_the_timeout_reason_and_keeps_pin_unchanged(self):
+        (self.src / 'tools/pr_bot.py').write_text(
+            'import time\ntime.sleep(5)\n'
+        )
+        git(self.src, 'add', '-A')
+        git(self.src, 'commit', '-q', '-m', 'slow-dry-run')
+        slow = git(self.src, 'rev-parse', 'HEAD')
+        git(self.src, 'checkout', '-q', '--detach', self.old)
+        env = {**ENV, 'PATH': f'{self.dir / "bin"}:{os.environ["PATH"]}', 'SR_BOT_ROOT': str(self.dir),
+               'SR_BOT_SRC': str(self.src), 'SR_BOT_PYTHON': sys.executable,
+               'SR_BOT_PIN': str(self.dir / 'pin'), 'SR_BOT_DRY_RUN_TIMEOUT': '1'}
+        done = subprocess.run(['sh', str(SCRIPT), slow], capture_output=True, text=True, env=env)
+        self.assertNotEqual(done.returncode, 0)
+        self.assertIn('timed out after 1s', done.stderr)
+        self.assertFalse((self.dir / 'pin').exists())
+
 
 if __name__ == '__main__':
     unittest.main()
