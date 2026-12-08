@@ -283,6 +283,7 @@ class World:
         self.wipe_maps_on_merge = False
         self.bots = []
         self.patches = [mock.patch.object(subprocess, 'run', self.route),
+                        mock.patch.object(pr_bot, 'run_in_group', self.run_in_group),
                         mock.patch.object(pr_bot.time, 'sleep', lambda s: None)]
         for p in self.patches:
             p.start()
@@ -375,6 +376,9 @@ class World:
         return git(self.origin, 'log', '--format=%s', 'main').splitlines()
 
     # ---- the scripted subprocess boundary ----
+    def run_in_group(self, argv, cwd, input, timeout):
+        return self.route(argv, cwd=cwd, input=input, timeout=timeout)
+
     def route(self, argv, **kw):
         names = [str(a) for a in argv]
         tool = Path(names[0]).name

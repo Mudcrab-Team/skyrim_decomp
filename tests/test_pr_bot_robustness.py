@@ -1,4 +1,5 @@
 """pr_bot pre-review gate, failure backoff, gh backoff and the two-slot pool, with every host and GitHub call stubbed."""
+import io
 import json
 from pathlib import Path
 import subprocess
@@ -380,6 +381,33 @@ class GhFailureTests(WorkDir):
             with self.assertRaises(subprocess.TimeoutExpired):
                 bot.run(['codex'], timeout=1)
 
+    def test_gh_and_git_defaults_use_the_existing_failure_paths(self):
+        bot = pr_bot.Bot(root=ROOT, work=self.work)
+        with mock.patch.object(subprocess, 'run', side_effect=subprocess.TimeoutExpired('command', 1)) as run:
+            with self.assertRaisesRegex(pr_bot.GhFailure, 'gh timed out'):
+                bot.gh_json('pr', 'list')
+            self.assertEqual(run.call_args.kwargs['timeout'], 60)
+            with self.assertRaisesRegex(pr_bot.GhFailure, 'gh timed out'):
+                bot.gh_json('api', '--paginate', 'issues')
+            self.assertEqual(run.call_args.kwargs['timeout'], 120)
+            with self.assertRaisesRegex(pr_bot.Stop, 'git timed out') as raised:
+                bot.run(['git', 'fetch'], check=False)
+            self.assertNotIsInstance(raised.exception, pr_bot.GhFailure)
+            self.assertEqual(run.call_args.kwargs['timeout'], 300)
+            with self.assertRaisesRegex(pr_bot.Stop, 'git timed out'):
+                bot.run(['git', 'show'], timeout=5)
+            self.assertEqual(run.call_args.kwargs['timeout'], 5)
+
+    def test_pr_claim_and_issue_claim_calls_report_timeouts_as_gh_failures(self):
+        bot = pr_bot.Bot(root=ROOT, work=self.work)
+        with mock.patch.object(subprocess, 'run', side_effect=subprocess.TimeoutExpired('gh', 1)) as run:
+            with self.assertRaisesRegex(pr_bot.GhFailure, 'gh timed out'):
+                bot.claim_api('api', '--paginate', '--slurp', 'issues')
+            self.assertEqual(run.call_args.kwargs['timeout'], 30)
+            with self.assertRaisesRegex(pr_bot.GhFailure, 'gh timed out'):
+                bot.github_issues().run('api', 'issues')
+            self.assertEqual(run.call_args.kwargs['timeout'], 60)
+
     def test_backoff_doubles_to_a_cap_and_resets_on_success(self):
         now = [100.0]
         gh = pr_bot.GhBackoff(clock=lambda: now[0])
@@ -699,6 +727,31 @@ class PoolTests(WorkDir):
         # First try fails at once; the next tries come only after 60 s, then 120 s, never at full speed.
         self.assertEqual(listed, [0.0, 60.0, 180.0])
         self.assertTrue(all(n > 0 for n in naps))
+
+    def test_an_unexpected_listing_error_is_logged_and_the_next_tick_lists_again(self):
+        listed = iter([FileNotFoundError('gh missing'), []])
+
+        def listing(*args):
+            result = next(listed)
+            if isinstance(result, Exception):
+                raise result
+            return result
+
+        bot = self.pool_bot(listing, lambda pr, tree: self.fail('should not run'))
+        with mock.patch('sys.stderr', new_callable=io.StringIO) as log:
+            self.assertEqual(pr_bot.poll(bot, 0, sleep=lambda _: None, rounds=2), 0)
+        self.assertIn('listing open PRs: FileNotFoundError: gh missing', log.getvalue())
+        self.assertEqual(list(listed), [])
+
+    def test_an_unexpected_intake_error_does_not_block_a_later_pr(self):
+        worked = []
+        bot = self.pool_bot(lambda *a: self.prs(1, 2), lambda pr, tree: worked.append(pr['number']))
+        state = pr_bot.State(self.work / 'state', 1, 'a' * 40)
+        state.path.write_text('[]')
+        with mock.patch('sys.stderr', new_callable=io.StringIO) as log:
+            self.assertEqual(pr_bot.poll(bot, 0, sleep=lambda _: None, rounds=1), 0)
+        self.assertIn('PR #1: AttributeError', log.getvalue())
+        self.assertEqual(worked, [2])
 
     def test_a_finished_head_and_a_head_backing_off_cost_no_worker(self):
         bot = self.pool_bot(lambda *a: self.prs(1, 2), lambda pr, tree: self.fail('should not run'))

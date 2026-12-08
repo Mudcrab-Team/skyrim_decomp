@@ -46,8 +46,10 @@ class FallbackTests(unittest.TestCase):
                 raise code
             if code == 0:
                 self.out.write_text(text.decode())
-            return subprocess.CompletedProcess(argv, code, b'', err)
+            return subprocess.CompletedProcess(argv, code, text, err)
         code, err, text = self.claude
+        if isinstance(code, Exception):
+            raise code
         return subprocess.CompletedProcess(argv, code, text, err)
 
     def names(self):
@@ -94,6 +96,24 @@ class FallbackTests(unittest.TestCase):
         self.assertEqual(self.bot.run_model('p', self.out), VERDICT)
         self.assertEqual(self.names(), ['codex', 'claude'])
 
+    def test_a_codex_timeout_falls_back_and_pauses_codex(self):
+        self.codex = (subprocess.TimeoutExpired('codex', 3000), b'', b'')
+        self.assertEqual(self.bot.run_model('p', self.out), VERDICT)
+        self.assertEqual(self.names(), ['codex', 'claude'])
+        self.assertEqual(self.bot.codex_paused_until[0], self.now[0] + pr_bot.CODEX_PAUSE)
+        for _, _, kwargs in self.calls:
+            self.assertTrue(kwargs['own_group'])
+            self.assertEqual(kwargs['timeout'], self.bot.config['model_timeout'])
+
+    def test_codex_account_errors_without_an_error_line_fall_back(self):
+        for stderr, stdout in ((b'client: rate limit reached', b''), (b'', b"You've hit your limit")):
+            with self.subTest(stderr=stderr, stdout=stdout):
+                self.calls.clear()
+                self.bot.codex_paused_until[0] = 0
+                self.codex = (1, stderr, stdout)
+                self.assertEqual(self.bot.run_model('p', self.out), VERDICT)
+                self.assertEqual(self.names(), ['codex', 'claude'])
+
     def test_a_reject_verdict_is_not_a_failure(self):
         reject = 'LEAK: no\nVERDICT 0x10: reject\n'
         self.codex = (0, b'', reject.encode())
@@ -107,6 +127,13 @@ class FallbackTests(unittest.TestCase):
         self.codex = (1, b'ERROR: invalid schema\n', b'')
         with self.assertRaises(pr_bot.Stop):
             self.bot.run_model('p', self.out)
+        self.assertEqual(self.names(), ['codex'])
+
+    def test_an_author_error_without_an_error_line_does_not_pause_codex(self):
+        self.codex = (1, b'could not read author field', b'')
+        with self.assertRaisesRegex(pr_bot.Stop, 'codex failed'):
+            self.bot.run_model('p', self.out)
+        self.assertEqual(self.bot.codex_paused_until[0], 0)
         self.assertEqual(self.names(), ['codex'])
 
     def test_codex_is_skipped_for_the_pause_then_probed_again(self):
@@ -137,9 +164,32 @@ class FallbackTests(unittest.TestCase):
         self.assertEqual(pr_bot.parse_review(via_claude, {0x10}), pr_bot.parse_review(via_codex, {0x10}))
 
     def test_a_claude_failure_stops(self):
-        self.claude = (1, b'not logged in', b'')
-        with self.assertRaises(pr_bot.Stop):
+        self.claude = (1, b'invalid invocation', b'')
+        with self.assertRaisesRegex(pr_bot.Stop, 'claude failed'):
             self.bot.run_model('p', self.out)
+        self.assertEqual(self.bot.claude_paused_until[0], 0)
+
+    def test_claude_provider_failures_pause_every_slot_until_expiry(self):
+        for failure in ((subprocess.TimeoutExpired('claude', 3000), b'', b''),
+                        (1, b'', b"You've hit your limit"),
+                        (1, b'not logged in', b''),
+                        (FileNotFoundError('claude'), b'', b'')):
+            with self.subTest(failure=failure):
+                self.calls.clear()
+                self.bot.codex_paused_until[0] = 0
+                self.bot.claude_paused_until[0] = 0
+                self.claude = failure
+                with self.assertRaisesRegex(pr_bot.Waiting, 'claude reviewer paused'):
+                    self.bot.run_model('p', self.out)
+                self.assertEqual(self.bot.claude_paused_until[0], self.now[0] + pr_bot.CODEX_PAUSE)
+                other = self.bot.for_slot(1)
+                with self.assertRaisesRegex(pr_bot.Waiting, 'claude reviewer paused'):
+                    other.run_model('p', self.out)
+                self.assertEqual(self.names(), ['codex', 'claude'])
+                self.now[0] += pr_bot.CODEX_PAUSE
+                self.claude = (0, b'', VERDICT.encode())
+                self.assertEqual(other.run_model('p', self.out), VERDICT)
+                self.assertEqual(self.names(), ['codex', 'claude', 'codex', 'claude'])
 
 
 if __name__ == '__main__':

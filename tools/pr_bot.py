@@ -52,7 +52,6 @@ import collections
 from concurrent.futures import ThreadPoolExecutor
 import contextlib
 import copy
-import functools
 import hashlib
 import json
 import os
@@ -72,6 +71,7 @@ import traceback
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import file_lock as fcntl  # noqa: E402
+from claims import GIT_TIMEOUT, gh_timeout  # noqa: E402
 import cookbook_notes  # noqa: E402
 import findings_check  # noqa: E402
 import record_store  # noqa: E402
@@ -120,10 +120,10 @@ CLAUDE_REVIEW_MODEL = 'claude-sonnet-5-5'
 # chunks of whole units; every function still gets exactly one verdict from exactly one chunk.
 REVIEW_CHUNK_FUNCTIONS = 40
 REVIEW_CHUNK_WORKERS = 6
-CODEX_PAUSE = 1800  # seconds codex is skipped after an out-of-credits style failure
+CODEX_PAUSE = 1800  # seconds either reviewer is skipped after an account failure or timeout
 ACCOUNT_FAILURE = re.compile(r'credit|quota|rate.?limit|usage limit|insufficient|billing|capacity|overloaded|'
-                             r'too many requests|\b429\b|unauthorized|\b401\b|log ?in|sign ?in|auth|token expired|'
-                             r'not authenticated', re.I)
+                             r'too many requests|\b429\b|unauthorized|\b401\b|log(?:ged)?[ -]?in|sign(?:ed)?[ -]?in|'
+                             r'\bauth\b|authentication|token expired|not authenticated|hit your limit', re.I)
 GROUNDS = ('plausibility', 'provenance', 'binding', 'claim', 'hygiene')
 # Fixed reason codes: a comment never carries compiler output, which can echo host paths.
 REASONS = {
@@ -2125,6 +2125,7 @@ class Bot:
         self.progress_by_tag = {}  # tag -> Progress of the PR head being worked, shared by every slot
         self.used = threading.local()  # the reviewer of this thread's latest review
         self.codex_paused_until = [0.0]  # shared by every slot: one dead account is skipped by all of them
+        self.claude_paused_until = [0.0]
         self.carry_targets = {}  # revision -> RVAs with a published target hash there, for the comment-only carry
         self.demand = [0]  # shared by every slot: PRs the poll has ready to run but no free slot for
         self.host2_why = {}  # tag -> {rva: category} for the standing host's failures, kept for the comment
@@ -2260,6 +2261,11 @@ class Bot:
             self.require_claim(pr_number)
         if os.name == 'nt' and name == 'codex':
             argv = [shutil.which(name) or name, *argv[1:]]
+        if timeout is None:
+            if name == 'gh':
+                timeout = gh_timeout(argv)
+            elif name == 'git':
+                timeout = GIT_TIMEOUT
         try:
             if own_group:
                 result = run_in_group([str(a) for a in argv], cwd or self.root, input, timeout)
@@ -2267,9 +2273,11 @@ class Bot:
                 env = getattr(self, 'github_env', None) if name in ('gh', 'git') or writes else None
                 result = subprocess.run([str(a) for a in argv], cwd=cwd or self.root, input=input,
                                         capture_output=True, timeout=timeout, env=env)
-        except subprocess.TimeoutExpired:
+        except subprocess.TimeoutExpired as exc:
             if name == 'gh':
-                raise GhFailure('gh timed out')
+                raise GhFailure('gh timed out') from exc
+            if name == 'git':
+                raise Stop(f'git timed out ({" ".join(map(str, argv[1:3]))})') from exc
             raise
         if check and result.returncode:
             # A bare "git failed" hid which command broke; keep the last stderr line and the subcommand.
@@ -2304,30 +2312,52 @@ class Bot:
                                    '--sandbox', 'read-only',
                                    '-c', 'approval_policy="never"', '--cd', self.tree, '--output-last-message', out,
                                    '-'], cwd=self.tree, input=prompt.encode(), timeout=self.config['model_timeout'],
-                                  check=False)
+                                  check=False, own_group=True)
             except FileNotFoundError:
-                result, why = None, 'codex binary missing'
+                why = 'codex binary missing'
+            except subprocess.TimeoutExpired:
+                why = 'codex timed out'
             else:
-                errors = [l for l in result.stderr.decode(errors='replace').splitlines() if l.startswith('ERROR')]
-                why = errors[-1][:200] if errors else ''
                 if result.returncode == 0:
                     text = Path(out).read_text()
-                elif not ACCOUNT_FAILURE.search(' '.join(errors)):
-                    raise Stop(f'codex failed ({why})' if why else 'codex failed')
+                else:
+                    stderr = result.stderr.decode(errors='replace')
+                    errors = [line for line in stderr.splitlines() if line.startswith('ERROR')]
+                    diagnostic = '\n'.join(errors) if errors else stderr + '\n' + result.stdout.decode(errors='replace')
+                    if not ACCOUNT_FAILURE.search(diagnostic):
+                        raise Stop(f'codex failed ({errors[-1][:200]})' if errors else 'codex failed')
+                    why = errors[-1][:200] if errors else 'account or capacity error'
             if text is None:
                 self.codex_paused_until[0] = self.clock() + CODEX_PAUSE
-                print(f'{stamp()} codex unavailable ({why}); reviewing with {CLAUDE_REVIEW_MODEL}, '
-                      f'codex skipped for {CODEX_PAUSE // 60} min', file=sys.stderr, flush=True)
+                print(f'{stamp()} codex unavailable ({why}); codex skipped for {CODEX_PAUSE // 60} min',
+                      file=sys.stderr, flush=True)
         if text is None:
+            if self.clock() < self.claude_paused_until[0]:
+                raise Waiting('claude reviewer paused after a provider failure')
             reviewer = CLAUDE_REVIEW_MODEL
-            result = self.run([CLAUDE_BIN, '-p', '--model', CLAUDE_REVIEW_MODEL, '--tools', 'Read,Grep,Glob',
-                               '--permission-mode', 'dontAsk', '--no-session-persistence'], cwd=self.tree,
-                              input=prompt.encode(), timeout=self.config['model_timeout'], check=False)
-            if result.returncode:
-                tail = (result.stderr or result.stdout).decode(errors='replace').strip().splitlines()
-                raise Stop(f'claude failed ({tail[-1][:200] if tail else result.returncode})')
-            text = result.stdout.decode(errors='replace')
-            Path(out).write_text(text)
+            try:
+                result = self.run([CLAUDE_BIN, '-p', '--model', CLAUDE_REVIEW_MODEL, '--tools', 'Read,Grep,Glob',
+                                   '--permission-mode', 'dontAsk', '--no-session-persistence'], cwd=self.tree,
+                                  input=prompt.encode(), timeout=self.config['model_timeout'], check=False,
+                                  own_group=True)
+            except FileNotFoundError:
+                why = 'claude binary missing'
+            except subprocess.TimeoutExpired:
+                why = 'claude timed out'
+            else:
+                if result.returncode == 0:
+                    text = result.stdout.decode(errors='replace')
+                    Path(out).write_text(text)
+                elif ACCOUNT_FAILURE.search((result.stderr + b'\n' + result.stdout).decode(errors='replace')):
+                    why = 'account or capacity error'
+                else:
+                    tail = (result.stderr or result.stdout).decode(errors='replace').strip().splitlines()
+                    raise Stop(f'claude failed ({tail[-1][:200] if tail else result.returncode})')
+            if text is None:
+                self.claude_paused_until[0] = self.clock() + CODEX_PAUSE
+                print(f'{stamp()} claude unavailable ({why}); claude skipped for {CODEX_PAUSE // 60} min',
+                      file=sys.stderr, flush=True)
+                raise Waiting(f'claude reviewer paused after a provider failure ({why})')
         print(f'{stamp()} reviewer: {reviewer}', file=sys.stderr, flush=True)
         self.used.reviewer = reviewer
         return text
@@ -5291,7 +5321,14 @@ class Bot:
 
     def github_issues(self):
         import claims
-        return claims.GitHub(self.tree, runner=functools.partial(subprocess.run, env=self.github_env))
+
+        def run(argv, **kwargs):
+            try:
+                return subprocess.run(argv, env=self.github_env, **kwargs)
+            except subprocess.TimeoutExpired as exc:
+                raise GhFailure('gh timed out') from exc
+
+        return claims.GitHub(self.tree, runner=run)
 
     def close_done_claims(self):
         """Close claim issues that are fully matched on origin/main or have lapsed. Returns (matched, lapsed)."""
@@ -6575,46 +6612,61 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                 print(stamp(), f'poll: gh failed: {exc}; GitHub calls back off for {delay:.0f}s', file=sys.stderr,
                       flush=True)
                 continue
+            except Exception as exc:
+                print(f'{stamp()} poll: listing open PRs: {error_signature(exc)}', file=sys.stderr, flush=True)
+                sleep(interval)
+                continue
             try:
                 mark_owner_reconstruction(bot, prs, reconstruction_heads)
+                candidates = outside_first(pollable(prs, bot.maintainers), bot.maintainers)
+                leak_policy = bot.leak_policy
             except GhFailure as exc:
                 delay = gh.failed()
                 print(f'{stamp()} poll: owner PR files: gh failed ({exc}); GitHub calls back off for {delay:.0f}s',
                       file=sys.stderr, flush=True)
                 continue
+            except Exception as exc:
+                print(f'{stamp()} poll: preparing intake: {error_signature(exc)}', file=sys.stderr, flush=True)
+                sleep(interval)
+                continue
             now = time.time()
             bot.demand[0] = 0
-            leak_policy = bot.leak_policy
             at_claim_limit = False
-            for pr in outside_first(pollable(prs, bot.maintainers), bot.maintainers):
-                if at_claim_limit and not any(pr_claims.login(who) == bot.login for who in pr.get('assignees') or []):
-                    continue
-                state = State(directory, pr['number'], pr['headRefOid'])
-                ledger = state.get('failure') or {}
-                # Rejections by this revision skip warming and queueing to avoid redundant GitHub calls.
-                if (pr['number'] in inflight or settled(state, pr, bot.code_sha, leak_policy)
-                        or ledger.get('next', 0) > now
-                        or bot.already_rejected(pr) or bot.bot_error_blocked(pr)):
-                    continue
-                number = pr['number']
-                internal = is_maintainer(pr, bot.maintainers)
-                if pr.get('mergeable') == 'CONFLICTING':
-                    executor, lane = conflict_pool, conflict_slots
-                elif merge_ready(state, pr, bot.maintainers):
-                    executor, lane = merge_pool, merge_slots
-                elif (slot_free(len(on_pool), workers) and
-                      (not internal or len(owner_on_pool) < max(1, workers - 1))):
-                    executor, lane = pool, slots
-                else:
-                    bot.demand[0] += 1
-                    continue
-                if executor in fast_lanes.values():
-                    continue
-                if awaiting_self_review(state):
-                    inflight[number] = executor.submit(recheck_self_review, lane, gh, pr)
+            for pr in candidates:
+                try:
+                    if at_claim_limit and not any(pr_claims.login(who) == bot.login for who in pr.get('assignees') or []):
+                        continue
+                    state = State(directory, pr['number'], pr['headRefOid'])
+                    ledger = state.get('failure') or {}
+                    # Rejections by this revision skip warming and queueing to avoid redundant GitHub calls.
+                    if (pr['number'] in inflight or settled(state, pr, bot.code_sha, leak_policy)
+                            or ledger.get('next', 0) > now
+                            or bot.already_rejected(pr) or bot.bot_error_blocked(pr)):
+                        continue
+                    number = pr['number']
+                    internal = is_maintainer(pr, bot.maintainers)
+                    if pr.get('mergeable') == 'CONFLICTING':
+                        executor, lane = conflict_pool, conflict_slots
+                    elif merge_ready(state, pr, bot.maintainers):
+                        executor, lane = merge_pool, merge_slots
+                    elif (slot_free(len(on_pool), workers) and
+                          (not internal or len(owner_on_pool) < max(1, workers - 1))):
+                        executor, lane = pool, slots
+                    else:
+                        bot.demand[0] += 1
+                        continue
+                    if executor in fast_lanes.values():
+                        continue
+                    if awaiting_self_review(state):
+                        inflight[number] = executor.submit(recheck_self_review, lane, gh, pr)
+                        continue
+                except Exception as exc:
+                    print(f'{stamp()} poll: PR #{pr.get("number")}: {error_signature(exc)}', file=sys.stderr,
+                          flush=True)
                     continue
                 try:
                     acquired = bot.pr_claims.take(number) if bot.pr_claims is not None else None
+                    inflight[number] = executor.submit(work_one, lane, gh, pr, executor == conflict_pool, acquired)
                 except pr_claims.ClaimLimit as exc:
                     at_claim_limit = True
                     print(f'{stamp()} poll: {exc}', flush=True)
@@ -6627,7 +6679,10 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                     print(f'{stamp()} poll: PR #{number} claim lookup failed ({exc}); retry in {delay:.0f}s',
                           file=sys.stderr, flush=True)
                     break
-                inflight[number] = executor.submit(work_one, lane, gh, pr, executor == conflict_pool, acquired)
+                except Exception as exc:
+                    print(f'{stamp()} poll: PR #{number} dispatch: {error_signature(exc)}', file=sys.stderr,
+                          flush=True)
+                    continue
                 if executor == pool:
                     on_pool.add(number)
                     if internal:
