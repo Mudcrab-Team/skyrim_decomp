@@ -1,5 +1,5 @@
 // Near miss: 19.87% | control-flow
-// Source exposure: mixed (local observations, cited community declarations in the included headers and names from the 2013 linker map).
+// Source exposure: mixed (local observations, cited community declarations in the included headers, CrashLogger PDB names and names from the 2013 linker map).
 // Code origin: original reconstruction for the pinned build.
 // SPDX-License-Identifier: CC0-1.0
 // 0x9ba920 SkyrimScript::BaseHandleReaderWriter::ReadHandle
@@ -23,9 +23,9 @@ namespace SkyrimScript
         if (read) {
             const std::uint64_t idBits = std::uint64_t{localID} << 32;
             if (flags & (1u << kBit0)) {
-                handle = idBits | formID | (std::uint64_t{(1u << kBit0)} << 48);
+                handle = idBits | formID | (std::uint64_t{(1u << kBit0)} << kShift48);
             } else if (flags & (1u << kBit1)) {
-                handle = idBits | formID | (std::uint64_t{(1u << kBit1)} << 48);
+                handle = idBits | formID | (std::uint64_t{(1u << kBit1)} << kShift48);
             } else {
                 handle = idBits | formID;
             }

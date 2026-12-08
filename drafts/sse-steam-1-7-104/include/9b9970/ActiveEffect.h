@@ -15,7 +15,8 @@
 // BSSoundHandle::soundID, ::assumeSuccess, ::state: CRASHLOGGER_PDB(59818@2026.10.24) COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActiveEffect::ConditionStatus, MagicSystem::CastingSource, BSSoundHandle::AssumedState: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); enum names only, declared at global scope in this snapshot.
 // BSUntypedPointerHandle::_handle, BSPointerHandle::_handle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Only the ActiveEffect destructor is declared. Its vtable and Actor bases after MagicTarget are not modelled.
+// ActiveEffect, MagicTarget and Actor have partial virtual slot lists. Only their destructors are declared.
+// The Actor bases after MagicTarget are not modelled.
 // local and parameter names: GUESS(low)
 #pragma once
 

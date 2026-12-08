@@ -1,14 +1,13 @@
-// Near miss: 51.44% | control-flow
-// Source exposure: mixed (local observations, cited community declarations in the included headers and names from the 2013 linker map).
+// Near miss: 28.98% | control-flow
+// Source exposure: mixed (local observations, cited community declarations in the included headers, CrashLogger PDB names, names from the 2013 linker map and the merged unit cited below).
 // Code origin: original reconstruction for the pinned build.
 // SPDX-License-Identifier: CC0-1.0
 // 0x9b9970 SkyrimScript::HandlePolicy::GetObjectForHandle
-// Adapted bodies: GetInventoryObjectRefr was re-expressed from reconstruction/bsscript/FreeFunction_9bb560.cpp on origin/main at 2c13d0e338 (CC0-1.0); also uses the labelled visitor.
+// Adapted bodies: none. GetInventoryObjectRefr is called out of line. Its matched body is in reconstruction/bsscript/FreeFunction_9bb560.cpp on origin/main at 2c13d0e338.
 // local and parameter names: GUESS(low)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 #include "include/9b9970/HandlePolicy_9b9970.h"
 #include "include/9b9970/BGSRefAlias.h"
-#include "include/9b9970/FindRefrObjVisitor_9bac30.h"
 
 namespace SkyrimScript
 {
@@ -24,23 +23,6 @@ namespace SkyrimScript
         {
             return typeID == ActiveEffect::VMTYPEID;
         }
-    }
-
-    // Find an inventory reference in its owning container.
-    TESObjectREFR* GetInventoryObjectRefr(std::uint16_t uniqueID, std::uint32_t containerID)
-    {
-        if (auto* form = TESForm::LookupByID(containerID)) {
-            if (auto* ref = form->GetObjectReference()) {
-                if (ref->GetContainer()) {
-                    if (auto* changes = ref->GetInventoryChanges(false)) {
-                        FindRefrObjVisitor visitor(uniqueID);
-                        changes->VisitInventory(visitor);
-                        return visitor.QFoundObj();
-                    }
-                }
-            }
-        }
-        return nullptr;
     }
 
     // Resolve the category only after checking that the handle supports the requested type.

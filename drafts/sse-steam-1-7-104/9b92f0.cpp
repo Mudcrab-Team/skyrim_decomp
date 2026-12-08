@@ -1,9 +1,9 @@
-// Near miss: 20.55% | control-flow
-// Source exposure: mixed (local observations, cited community declarations in the included headers and names from the 2013 linker map).
+// Near miss: 39.27% | control-flow
+// Source exposure: mixed (local observations, cited community declarations in the included headers, CrashLogger PDB names, names from the 2013 linker map and the merged unit cited below).
 // Code origin: original reconstruction for the pinned build.
 // SPDX-License-Identifier: CC0-1.0
 // 0x9b92f0 SkyrimScript::HandlePolicy::HandleIsType
-// Adapted bodies: GetAlias was re-expressed from reconstruction/bsscript/FreeFunction_9bb520.cpp on origin/main at 2c13d0e338 (CC0-1.0).
+// Adapted bodies: none. GetAlias is called out of line. Its matched body is in reconstruction/bsscript/FreeFunction_9bb520.cpp on origin/main at 2c13d0e338.
 // local and parameter names: GUESS(low)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 #include "include/9b92f0/HandlePolicy_9b92f0.h"
@@ -23,17 +23,6 @@ namespace SkyrimScript
         inline bool IsActiveEffectType(VMTypeID typeID)
         {
             return typeID == ActiveEffect::VMTYPEID;
-        }
-
-        // GetAlias: SYMBOLS(tesv-2013-map) CRASHLOGGER_PDB(59818@2026.10.24); the latter corroborates the anonymous scope.
-        // Resolve an alias by its owner and local identifier.
-        BGSBaseAlias* GetAlias(std::uint16_t aliasID, std::uint32_t questID)
-        {
-            auto* form = TESForm::LookupByID(questID);
-            if (form && form->formType == FormType::Quest && aliasID != kAllBits16) {
-                return static_cast<TESQuest*>(form)->GetAlias(aliasID);
-            }
-            return nullptr;
         }
     }
 

@@ -3,7 +3,8 @@
 // Adapted bodies: none.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSScript, SkyrimScript, handle accessors and predicates: SYMBOLS(tesv-2013-map)
-// IObjectHandlePolicy, VMHandle, VMTypeID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// IObjectHandlePolicy class key (struct): SYMBOLS(tesv-2013-map)
+// IObjectHandlePolicy, VMHandle, VMTypeID, BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the IObjectHandlePolicy class label covers the virtual prototypes.
 // IObjectHandlePolicy::IsHandleObjectAvailable: CRASHLOGGER_PDB(59818@2026.10.24) COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // HandlePolicy::IsHandleLoaded: SYMBOLS(tesv-2013-map); historical name of the corresponding override in slot 02.
 // kBit0, kBit1, kShift32, kShift48, kAllBits16, kMask32To47: GUESS(low); neutral names for the observed bit positions and masks.
@@ -19,9 +20,8 @@ class BSFixedString;
 
 namespace BSScript
 {
-    class IObjectHandlePolicy
+    struct IObjectHandlePolicy
     {
-    public:
         virtual ~IObjectHandlePolicy();
         virtual bool HandleIsType(VMTypeID type, VMHandle handle) const = 0;
         virtual bool IsHandleObjectAvailable(VMHandle handle) const = 0;

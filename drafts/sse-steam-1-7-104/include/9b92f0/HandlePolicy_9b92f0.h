@@ -1,4 +1,4 @@
-// Source exposure: mixed (local observations, cited community declarations, names from the 2013 linker map).
+// Source exposure: mixed (local observations, cited community declarations, CrashLogger PDB names and names from the 2013 linker map).
 // Code origin: original reconstruction with the labelled declarations below.
 // Adapted bodies: none.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
@@ -24,3 +24,7 @@ namespace SkyrimScript
 
 extern const BSFixedString g_31e0290;
 extern const BSFixedString g_31e0190;
+
+// GetAlias: SYMBOLS(tesv-2013-map) CRASHLOGGER_PDB(59818@2026.10.24); the historical helper is in an unnamed namespace.
+// External linkage: GUESS(low); reconstruction choice following reconstruction/bsscript/FreeFunction_9bb520.h on origin/main at 2c13d0e338.
+BGSBaseAlias* GetAlias(std::uint16_t aliasID, std::uint32_t questID);

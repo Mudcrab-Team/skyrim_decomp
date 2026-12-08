@@ -1,4 +1,4 @@
-// Near miss: 22.04% | register-schedule
+// Near miss: 22.04% | inline-set
 // Source exposure: mixed (local observations, cited community declarations in the included headers, CrashLogger PDB names and names from the 2013 linker map).
 // Code origin: original reconstruction for the pinned build, with included bodies as cited below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)

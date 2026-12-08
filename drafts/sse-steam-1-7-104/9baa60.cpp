@@ -1,5 +1,5 @@
 // Near miss: 61.67% | register-schedule
-// Source exposure: mixed (local observations, cited community declarations in the included headers and names from the 2013 linker map).
+// Source exposure: mixed (local observations, cited community declarations in the included headers, CrashLogger PDB names and names from the 2013 linker map).
 // Code origin: original reconstruction for the pinned build.
 // SPDX-License-Identifier: CC0-1.0
 // 0x9baa60 SkyrimScript::DataFileHandleReaderWriter::WriteFormID

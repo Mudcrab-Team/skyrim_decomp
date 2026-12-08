@@ -9,6 +9,9 @@
 // ExtraDataList::GetUniqueID: SYMBOLS(tesv-2013-map)
 // ExtraDataList::GetReferenceHandle, ExtraDataList::GetLeveledNPC: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // unk90, unk98: GUESS(low) STANDIN; (the last part of this layout is not established).
+// NiRefObject::DeleteThis: CRASHLOGGER_PDB(59818@2026.10.24) COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESContainer, InventoryChanges, TESObjectCELL, LOADED_REF_DATA, BSAnimationGraphEvent, BSExtraData, BSTEventSource, BSEventNotifyControl: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// PresenceBitfield: CRASHLOGGER_PDB(59818@2026.10.24)
 // local and parameter names: GUESS(low)
 #pragma once
 
@@ -64,6 +67,7 @@ public:
     virtual BSEventNotifyControl ProcessEvent(const Event*, BSTEventSource<Event>*) = 0;
 };
 
+// Partial virtual slot list, limited to the destructor.
 class IAnimationGraphManagerHolder
 {
 public:
@@ -130,6 +134,7 @@ public:
     BSReadWriteLock _lock;
 };
 
+// Partial virtual interface: this snapshot uses the inherited slots and omits the additional slots.
 class TESObjectREFR : public TESForm, public BSHandleRefObject,
                       public BSTEventSink<BSAnimationGraphEvent>, public IAnimationGraphManagerHolder
 {

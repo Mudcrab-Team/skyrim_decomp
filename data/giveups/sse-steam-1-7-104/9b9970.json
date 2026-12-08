@@ -9,11 +9,11 @@
         "Used checked accessors for the packed fields",
         "Compared alternate category dispatch layouts",
         "Discarded the earlier higher scoring version with invented handle extractors and an external proxy for the local inventory helper.",
-        "Kept the inventory helper under its historical name with external linkage for draft comparison, without a proxy."
+        "Restored the call to the separate inventory helper using the existing reconstruction declaration."
       ],
       "still_differs": "The resolved inventory and active effect paths still differ.",
       "suspected_cause": "The historical visitor scope is known but the placement of the traversal calls and their cleanup is not settled.",
-      "best_similarity": 51.44,
+      "best_similarity": 28.98,
       "similarity_basis": "aligned matching bytes",
       "model": "gpt-6.2-sol",
       "harness": "sr",

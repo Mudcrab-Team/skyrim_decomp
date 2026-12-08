@@ -8,6 +8,7 @@
 // TESForm::LookupByID, TESForm::AddCompileIndex, TESFile, formFlags, formID, formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESForm::AddCompileIndex: SYMBOLS(tesv-2013-map)
 // unk1B: GUESS(low) STANDIN; (unidentified storage).
+// TESObjectREFR, TESBoundObject, BGSSaveFormBuffer, BGSLoadFormBuffer, BSFixedString, FORM, FORM_GROUP, TESFileArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward-declared names.
 // local and parameter names: GUESS(low)
 #pragma once
 

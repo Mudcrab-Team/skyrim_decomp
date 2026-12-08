@@ -6,7 +6,9 @@
 // HandlePolicy: EXE_RTTI SYMBOLS(tesv-2013-map) COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSSpinLock, IObjectHandlePolicy: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // HandlePolicy::unk08, HandlePolicy::unk10, HandlePolicy::unk40: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; offset placeholder spelling only, not the community types.
-// Function9bb600, Function9bb610: OBSERVED STANDIN; bound targets with provisional prototypes.
+// Function9bb600, Function9bb610: OBSERVED STANDIN; target placeholders.
+// Clear callback prototypes: SYMBOLS(tesv-2013-map); both parameters are const references in the historical KillTable callbacks.
+// Callback placement in SkyrimScript: GUESS(low); the map places the historical NoOpFunctor in the table kernel, but the pinned callbacks have no established owner.
 // local and parameter names: GUESS(low)
 #pragma once
 
@@ -16,9 +18,8 @@
 
 namespace SkyrimScript
 {
-    void Function9bb600(const VMHandle& handle, std::uint32_t& value);
-    void Function9bb610(const VMHandle& handle, bool& value);
-
+    void Function9bb600(const VMHandle& handle, const std::uint32_t& value);
+    void Function9bb610(const VMHandle& handle, const bool& value);
 
     class HandlePolicy : public BSScript::IObjectHandlePolicy
     {

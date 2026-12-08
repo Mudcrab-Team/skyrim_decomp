@@ -123,4 +123,5 @@ BSStorage::ErrorCode BSStorage::Write(T value)
     return Write(sizeof(value), reinterpret_cast<const std::uint8_t*>(&value));
 }
 
+// This extern template declaration corresponds to the explicit instantiation disclosed in the Write draft.
 extern template BSStorage::ErrorCode BSStorage::Write<std::uint16_t>(std::uint16_t);
