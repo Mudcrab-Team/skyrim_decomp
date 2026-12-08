@@ -1,5 +1,5 @@
 // Source exposure: mixed (names and declarations from community headers; base classes, sizes and
-// the compared functions from the pinned image); 0xfda6e0 compared function.
+// the compared functions from the pinned image).
 // Code origin: original declarations written for this reconstruction; compared bodies written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSPortalGraph: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
@@ -20,8 +20,8 @@ public:
     std::uint32_t Functionfda6e0() const;
 
     // member: GUESS(low); storage at the offset the compared getter reads
-    std::uint8_t pad10[0x58];  // 10
+    std::uint8_t unk10[0x58];  // 10
     std::uint32_t member68;    // 68
-    std::uint8_t pad6C[0x5C];  // 6C
+    std::uint8_t unk6C[0x5C];  // 6C
 };
 static_assert(sizeof(BSPortalGraph) == 0xC8, "BSPortalGraph size");

@@ -12,7 +12,7 @@
 #include "../gamebryo/nimain/NiRefObject.h"
 // Unk_03: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // shadowLightDefault, shadowLightCurrent: GUESS(low); a read-only default at RVA 0x20d9008 copied into a global at RVA 0x34869c0
-// ShadowMapEntry, ShadowMapArray, BSTArrayHeap_Release_ce0ed0, Function155d970: GUESS(low) STANDIN
+// ShadowMapEntry, ShadowMapArray, BSTArrayHeap_Release_ce0ed0: GUESS(low) STANDIN
 // ShadowMapEntry owns two references, released by its destructor in reverse declaration order.
 extern const std::uint32_t shadowLightDefault;
 extern std::uint32_t shadowLightCurrent;

@@ -1,6 +1,9 @@
-// Code origin: original reconstruction from the pinned image listing
 // Source exposure: mixed (binary-analysis of the pinned image, community-headers).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Code origin: written from the pinned image listing; see Adapted bodies.
+// Adapted bodies: TESObjectLAND::GetTexturePercent and TESObjectLAND::Function2ab550, treated as adapted: shaped like TESObjectLAND_GetTexturePercent and TESObjectLAND_SetNewDefaultTexture in the sibling source cited below (CC0-1.0).
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesland_od_variant.cpp:1968
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesland_od_variant.cpp:2050
 // TESObjectLAND, TESObjectLAND::CreateDuplicateForm, ::SetAltered, ::parentCell, ::data, ::pad2C: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectLAND::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; a 4-byte block here, NG declares OBJ_LAND
 // TESObjectLAND::unk38: GUESS(low); community declares a queuedTextures pointer here
@@ -45,8 +48,18 @@ public:
 
     TESForm* CreateDuplicateForm(bool a_createEditorID, void* a_arg2) override;  // 09
     void     SetAltered(bool a_set) override;                                    // 24
-    float    GetTexturePercent(std::uint8_t a_quad, std::uint16_t a_idx, std::uint16_t a_texIdx) const;
     void     Function2ab550(std::uint8_t a_quad, std::uint16_t a_texIdx);        // compared: 0x2ab550
+
+    // Weight of one texture channel at one vertex of one quadrant, as a fraction of full weight.
+    // Inline helper: the compared function has no call to it, so it exists only at this site.
+    float GetTexturePercent(std::uint8_t a_quad, std::uint16_t a_idx, std::uint16_t a_texIdx) const
+    {
+        float pct = 0.0f;
+        if (a_quad < 4 && a_idx < 289 && a_texIdx < 5 && loadedData) {
+            pct = static_cast<float>(loadedData->percents[a_quad][a_idx][a_texIdx]) * (1.0f / 255.0f);
+        }
+        return pct;
+    }
 
     std::uint32_t  data;        // 28
     std::uint32_t  pad2C;       // 2C

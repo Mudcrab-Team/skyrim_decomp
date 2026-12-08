@@ -1,6 +1,10 @@
-// Code origin: original reconstruction from the pinned image listing
 // Source exposure: mixed. Drafted from local instruction listings of the
 // pinned image. Names are from CharmedBaryon/CommonLibSSE-NG b93280e (MIT).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Code origin: written from the pinned image listing; see Adapted bodies.
+// Adapted bodies: TESObjectLAND::GetTexturePercent and TESObjectLAND::Function2ab550, treated as adapted: shaped like TESObjectLAND_GetTexturePercent and TESObjectLAND_SetNewDefaultTexture in the sibling source cited below (CC0-1.0).
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesland_od_variant.cpp:1968
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesland_od_variant.cpp:2050
 // 0x2a9130 TESObjectLAND::CreateDuplicateForm
 // 0x2aa2e0 TESObjectLAND::SetAltered
 // 0x2ab550 TESObjectLAND::Function2ab550
@@ -18,16 +22,6 @@ void TESObjectLAND::SetAltered(bool a_set)
     if (a_set && parentCell) {
         parentCell->SetAltered(true);
     }
-}
-
-// Weight of one texture channel at one vertex of one quadrant, as a fraction of full weight.
-float TESObjectLAND::GetTexturePercent(std::uint8_t a_quad, std::uint16_t a_idx, std::uint16_t a_texIdx) const
-{
-    float pct = 0.0f;
-    if (a_quad < 4 && a_idx < 289 && a_texIdx < 5 && loadedData) {
-        pct = static_cast<float>(loadedData->percents[a_quad][a_idx][a_texIdx]) * (1.0f / 255.0f);
-    }
-    return pct;
 }
 
 // Swap the selected quadrant layer with the quadrant's base texture, then set the slot that now

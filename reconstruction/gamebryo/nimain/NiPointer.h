@@ -17,6 +17,8 @@
 // Holds one reference to a reference-counted object at offset 0 and releases it on destruction.
 // The pointee provides the intrusive count member and the community delete slot the destructor
 // calls, so the destructor is instantiated where the unit's own refcounted base is visible.
+// NOTE: only construction, destruction and observation are recovered here; no copy or assignment
+// is declared, so a copy would share the reference without acquiring one.
 template <class T>
 class NiPointer
 {

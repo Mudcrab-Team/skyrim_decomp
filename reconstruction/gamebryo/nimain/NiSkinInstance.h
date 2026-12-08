@@ -165,7 +165,7 @@ class NiAVObject : public NiObject
 {
 public:
     std::uint8_t unk10[0x7C - 0x10];
-    NiTransform  world;  // 0x7C
+    NiTransform  world;  // 0x7C; measured
 };
 
 // UpdatePartition, NiAlloc: GUESS(low); callees named from their use in this unit

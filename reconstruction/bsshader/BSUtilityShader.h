@@ -89,6 +89,6 @@ public:
     // keeping every offset and the size check true. unknown94 is not read by any compared body.
     // keeping every offset and the size check true.
     std::uint32_t unknown90;  // 90
-    std::uint32_t unknown94;  // 94
+    std::uint8_t  unknown94[0x4];  // 94
 };
 static_assert(sizeof(BSUtilityShader) == 0x98, "BSUtilityShader size");
