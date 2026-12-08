@@ -1,13 +1,11 @@
-// Source exposure: mixed (local observations, cited community declarations, names from the 2013 linker map).
+// Source exposure: mixed (local observations and the labelled sources below).
 // Code origin: original reconstruction with the labelled declarations below.
 // Adapted bodies: none.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// GetFlags, HandleIsAliasOrForm, HandleIsInventoryID, HandleIsActiveEffectID, IsAliasType, IsActiveEffectType, BSScript, SkyrimScript, HandleIsType, IsHandleLoaded, EmptyHandle, GetHandleForObject, HasParent, GetParentHandle, GetHandleScriptsMovedFrom, GetObjectForHandle, PersistHandle, ReleaseHandle, ConvertHandleToString: SYMBOLS(tesv-2013-map)
-// GetLocalID, GetOwnerID, PackFormID, handle constants: GUESS(low)
-// IObjectHandlePolicy, VMHandle, VMTypeID, BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// kReferenceType, TestFlagBit: GUESS(low)
-// GetAliasID, GetFormID, GetUniqueInventoryID, GetContainerID, GetActiveEffectID: GUESS(low); draft accessor names
-// Slot 02 is IsHandleObjectAvailable in reconstruction/bsscript/IVirtualMachine.h, following CommonLibSSE-NG.
+// BSScript, SkyrimScript, handle accessors and predicates: SYMBOLS(tesv-2013-map)
+// IObjectHandlePolicy, VMHandle, VMTypeID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// IObjectHandlePolicy::IsHandleObjectAvailable: CRASHLOGGER_PDB(59818@2026.10.24) COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Handle constants: OBSERVED; (values and bit positions only).
 // local and parameter names: GUESS(low)
 #pragma once
 
@@ -24,7 +22,7 @@ namespace BSScript
     public:
         virtual ~IObjectHandlePolicy();
         virtual bool HandleIsType(VMTypeID type, VMHandle handle) const = 0;
-        virtual bool IsHandleLoaded(VMHandle handle) const = 0;
+        virtual bool IsHandleObjectAvailable(VMHandle handle) const = 0;
         virtual VMHandle EmptyHandle() const = 0;
         virtual VMHandle GetHandleForObject(VMTypeID type, const void* object) const = 0;
         virtual bool HasParent(VMHandle handle) const = 0;
@@ -43,7 +41,6 @@ namespace SkyrimScript
     {
         constexpr unsigned kHandleIDShift = 32;
         constexpr unsigned kHandleFlagShift = 48;
-        constexpr VMHandle kHandleFlagsMask = VMHandle{0xffff} << kHandleFlagShift;
         constexpr auto kNoAlias = static_cast<std::uint16_t>(-1);
         constexpr VMHandle kFormHandle = VMHandle{kNoAlias} << kHandleIDShift;
         constexpr auto kAliasType = VMTypeID{139};
@@ -53,12 +50,6 @@ namespace SkyrimScript
         constexpr auto kReferenceType = VMTypeID{61};
         constexpr std::uint16_t kInventoryFlag = 1;
         constexpr std::uint16_t kActiveEffectFlag = 2;
-
-        // Test a bit index in a flag word.
-        inline bool TestFlagBit(std::uint32_t flags, unsigned bit)
-        {
-            return ((flags >> bit) & 1u) != 0;
-        }
 
         // Check whether the requested script type is an alias type.
         inline bool IsAliasType(VMTypeID typeID)
@@ -96,54 +87,34 @@ namespace SkyrimScript
             return (GetFlags(handle) & kActiveEffectFlag) != 0;
         }
 
-        // Extract the ID local to the handle's owner.
-        inline std::uint16_t GetLocalID(VMHandle handle)
+        inline std::uint16_t GetAliasID(VMHandle handle)
+        {
+            return HandleIsAliasOrForm(handle) ? static_cast<std::uint16_t>(handle >> kHandleIDShift) : kNoAlias;
+        }
+
+        inline std::uint32_t GetFormID(VMHandle handle)
+        {
+            return HandleIsAliasOrForm(handle) ? static_cast<std::uint32_t>(handle) : 0;
+        }
+
+        inline std::uint16_t GetUniqueInventoryID(VMHandle handle)
+        {
+            return HandleIsInventoryID(handle) ? static_cast<std::uint16_t>(handle >> kHandleIDShift) : 0;
+        }
+
+        inline std::uint32_t GetContainerID(VMHandle handle)
+        {
+            return HandleIsInventoryID(handle) ? static_cast<std::uint32_t>(handle) : 0;
+        }
+
+        inline std::uint16_t GetActiveEffectID(VMHandle handle)
         {
             return static_cast<std::uint16_t>(handle >> kHandleIDShift);
         }
 
-        // Extract the owner form ID.
-        inline std::uint32_t GetOwnerID(VMHandle handle)
+        inline std::uint32_t GetEffectTargetID(VMHandle handle)
         {
             return static_cast<std::uint32_t>(handle);
-        }
-
-        inline VMHandle PackFormID(std::uint32_t formID)
-        {
-            return formID | kFormHandle;
-        }
-
-        inline std::uint16_t GetAliasID(const VMHandle& handle)
-        {
-            std::uint16_t id = kNoAlias;
-            if (GetFlags(handle) == 0) {
-                id = GetLocalID(handle);
-            }
-            return id;
-        }
-
-        inline std::uint32_t GetFormID(const VMHandle& handle)
-        {
-            return GetFlags(handle) == 0 ? GetOwnerID(handle) : 0;
-        }
-
-        inline std::uint16_t GetUniqueInventoryID(const VMHandle& handle)
-        {
-            std::uint16_t id = 0;
-            if (GetFlags(handle) & kInventoryFlag) {
-                id = GetLocalID(handle);
-            }
-            return id;
-        }
-
-        inline std::uint32_t GetContainerID(const VMHandle& handle)
-        {
-            return (GetFlags(handle) & kInventoryFlag) ? GetOwnerID(handle) : 0;
-        }
-
-        inline std::uint16_t GetActiveEffectID(const VMHandle& handle)
-        {
-            return GetLocalID(handle);
         }
     }
 }

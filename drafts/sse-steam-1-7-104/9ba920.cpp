@@ -1,4 +1,4 @@
-// Near miss: 34.53% | control-flow
+// Near miss: 19.87% | control-flow
 // Source exposure: mixed (local observations, cited community declarations in the included headers and names from the 2013 linker map).
 // Code origin: original reconstruction for the pinned build.
 // SPDX-License-Identifier: CC0-1.0
@@ -17,8 +17,8 @@ namespace SkyrimScript
         std::uint16_t flags;
         std::uint16_t localID = 0;
         std::uint32_t formID = 0;
-        bool read = storage.Read(flags) == BSStorage::ErrorCode::Ok;
-        read = read && storage.Read(localID) == BSStorage::ErrorCode::Ok;
+        bool read = storage.Read(flags) == BSStorage::ErrorCode::kNone;
+        read = read && storage.Read(localID) == BSStorage::ErrorCode::kNone;
         read = read && ReadFormID(storage, formID);
         if (read) {
             const std::uint64_t idBits = std::uint64_t{localID} << 32;

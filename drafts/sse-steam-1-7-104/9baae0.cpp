@@ -1,4 +1,4 @@
-// Near miss: 95.52% | register-schedule
+// Near miss: 75.37% | register-schedule
 // Source exposure: mixed (local observations, cited community declarations in the included headers and names from the 2013 linker map).
 // Code origin: original reconstruction for the pinned build.
 // SPDX-License-Identifier: CC0-1.0
@@ -13,9 +13,9 @@
 // Reads a form ID and maps its file index to the compiled load order.
 bool SkyrimScript::DataFileHandleReaderWriter::ReadFormID(const BSStorage& a_storage, std::uint32_t& a_formID) const
 {
-    const bool success = a_storage.Read(a_formID) == BSStorage::ErrorCode::Ok;
+    const bool success = a_storage.Read(a_formID) == BSStorage::ErrorCode::kNone;
     if (success) {
-        TESForm::AddCompileIndex(a_formID, file);
+        TESForm::AddCompileIndex(a_formID, unk08);
     } else {
         a_formID = 0;
     }
