@@ -5,7 +5,7 @@
 // Adapted bodies: none
 #include "Character_68c110.h"
 
-// Reads actor value zero, truncates it to an integer and tail-calls the worker with the flag.
+// Reads actor value zero, truncates it to an integer and passes it with the flag to the worker.
 void Character::Function68c110(void* a_target, bool a_flag) {
     float value = actorValueOwner.GetActorValue(ActorValue::kAggression);
     Function68c170(a_target, static_cast<std::int32_t>(value), a_flag);

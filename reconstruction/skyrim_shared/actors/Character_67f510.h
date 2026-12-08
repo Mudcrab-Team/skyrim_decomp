@@ -1,7 +1,7 @@
 // Source exposure: mixed (community headers; compared functions from the pinned image).
 // Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Character, Function67f510, RefTarget, unk28, ProcessView, Function6e9750, RefHandle, CreateRefHandle17e640, kNullHandle: GUESS(low); placeholder owner, anonymous callees; kNullHandle named after the symbol map
+// Character, Function67f510, RefTarget, unk28, ProcessView, Function6e9750, RefHandle, CreateRefHandle17e640, kNullHandle: GUESS(low); placeholder owner, anonymous callees and global
 // currentProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); at this build's offset 0xF8
 #pragma once
 

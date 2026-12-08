@@ -5,7 +5,7 @@
 // Adapted bodies: none
 #include "Character_69bb40.h"
 
-// Clears both hand items on the process, then tail-calls the follow-up update.
+// Clears both hand items on the process, then runs the follow-up update.
 void Character::sub_1405F6270() {
     if (currentProcess) {
         currentProcess->SetEquippedHandItem(nullptr, false, nullptr);
