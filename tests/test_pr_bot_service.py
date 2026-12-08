@@ -1,4 +1,6 @@
 """Service configuration, portable unit definitions, and deploy sampling with fakes."""
+import contextlib
+import io
 import json
 from pathlib import Path
 import plistlib
@@ -137,6 +139,95 @@ class ServiceTests(unittest.TestCase):
             service.set_running(config, unit, ['status'], True, 'linux')
         run.assert_called_once_with(['systemctl', '--user', 'enable', '--now', 'test.service'],
                                     check=True, timeout=30)
+
+    def _make_git_source(self, name, pr_bot_text):
+        src = self.root / name
+        src.mkdir(parents=True, exist_ok=True)
+        git_env = {'GIT_AUTHOR_NAME': 'f', 'GIT_AUTHOR_EMAIL': 'f@example.invalid',
+                   'GIT_COMMITTER_NAME': 'f', 'GIT_COMMITTER_EMAIL': 'f@example.invalid',
+                   'PATH': subprocess.os.environ.get('PATH', '')}
+        subprocess.run(['git', '-C', str(src), 'init', '-q', '-b', 'main'], check=True, env=git_env)
+        (src / 'tools').mkdir(exist_ok=True)
+        (src / 'tools/pr_bot.py').write_text(pr_bot_text, encoding='utf-8')
+        subprocess.run(['git', '-C', str(src), 'add', '-A'], check=True, env=git_env)
+        subprocess.run(['git', '-C', str(src), 'commit', '-q', '-m', 'init'], check=True, env=git_env)
+        sha = subprocess.check_output(['git', '-C', str(src), 'rev-parse', 'HEAD'], text=True, env=git_env).strip()
+        origin = self.root / f'{name}-origin.git'
+        subprocess.run(['git', 'init', '-q', '--bare', '-b', 'main', str(origin)], check=True, env=git_env)
+        subprocess.run(['git', '-C', str(src), 'remote', 'add', 'origin', str(origin)], check=True, env=git_env)
+        subprocess.run(['git', '-C', str(src), 'push', '-q', 'origin', 'main'], check=True, env=git_env)
+        return src, sha, git_env
+
+    def test_auto_deploy_env_and_background_capable_pin_skip_blocking_startup_deploy(self):
+        src, sha, git_env = self._make_git_source('src-bg', '# supports SR_BOT_AUTO_DEPLOY\n')
+        # Advance origin/main ahead of the pin to prove startup still does not block on a replay.
+        (src / 'tools/pr_bot.py').write_text('# supports SR_BOT_AUTO_DEPLOY v2\n', encoding='utf-8')
+        subprocess.run(['git', '-C', str(src), 'commit', '-q', '-am', 'next'], check=True, env=git_env)
+        subprocess.run(['git', '-C', str(src), 'push', '-q', 'origin', 'main'], check=True, env=git_env)
+        subprocess.run(['git', '-C', str(src), 'checkout', '-q', '--detach', sha], check=True, env=git_env)
+
+        service.init(self.path, root=self.root, platform='darwin')
+        self.path.write_text(
+            self.path.read_text()
+            .replace('login = ""', 'login = "maintainer"')
+            .replace('bot_source = "."', f'bot_source = {json.dumps(str(src))}')
+            .replace('target_image = ""', 'target_image = "target.exe"')
+            .replace('auto_deploy = false', 'auto_deploy = true')
+        )
+        config = service.load_config(self.path)
+        self.assertEqual(config.env()['SR_BOT_AUTO_DEPLOY'], '1')
+        config.pin.write_text(sha + '\n', encoding='utf-8')
+
+        real_run = subprocess.run
+        deploy_calls = []
+
+        def fake_run(argv, *args, **kwargs):
+            if any('pr_bot_deploy.py' in str(part) for part in argv):
+                deploy_calls.append(argv)
+                return subprocess.CompletedProcess(argv, 0)
+            return real_run(argv, *args, **kwargs)
+
+        with patch.object(subprocess, 'run', side_effect=fake_run):
+            argv = service.start_command(config, config.env())
+        self.assertEqual(deploy_calls, [])
+        self.assertIn('--restart-on', argv)
+        self.assertEqual(subprocess.check_output(['git', '-C', str(src), 'rev-parse', 'HEAD'], text=True).strip(), sha)
+
+    def test_legacy_pin_startup_deploy_failure_logs_reason_and_keeps_previous_pin(self):
+        src, sha, git_env = self._make_git_source('src-legacy', '# old bot without background deploy\n')
+        (src / 'tools/pr_bot.py').write_text('# newer revision\n', encoding='utf-8')
+        subprocess.run(['git', '-C', str(src), 'commit', '-q', '-am', 'next'], check=True, env=git_env)
+        newer = subprocess.check_output(['git', '-C', str(src), 'rev-parse', 'HEAD'], text=True, env=git_env).strip()
+        subprocess.run(['git', '-C', str(src), 'push', '-q', 'origin', 'main'], check=True, env=git_env)
+        subprocess.run(['git', '-C', str(src), 'checkout', '-q', '--detach', sha], check=True, env=git_env)
+
+        service.init(self.path, root=self.root, platform='darwin')
+        self.path.write_text(
+            self.path.read_text()
+            .replace('login = ""', 'login = "maintainer"')
+            .replace('bot_source = "."', f'bot_source = {json.dumps(str(src))}')
+            .replace('target_image = ""', 'target_image = "target.exe"')
+            .replace('auto_deploy = false', 'auto_deploy = true')
+        )
+        config = service.load_config(self.path)
+        config.pin.write_text(sha + '\n', encoding='utf-8')
+
+        real_run = subprocess.run
+        deploy_calls = []
+
+        def fail_deploy(argv, *args, **kwargs):
+            if any('pr_bot_deploy.py' in str(part) for part in argv):
+                deploy_calls.append(argv)
+                raise subprocess.CalledProcessError(1, argv)
+            return real_run(argv, *args, **kwargs)
+
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err), patch.object(subprocess, 'run', side_effect=fail_deploy):
+            service.start_command(config, config.env())
+        self.assertEqual(len(deploy_calls), 1)
+        self.assertIn(newer, err.getvalue())
+        self.assertIn('CalledProcessError', err.getvalue())
+        self.assertIn(sha, err.getvalue())
 
 
 class SampleTests(unittest.TestCase):
