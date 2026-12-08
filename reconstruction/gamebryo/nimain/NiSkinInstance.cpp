@@ -112,6 +112,7 @@ void NiSkinInstance::Unk_25()
     UpdatePartition(skinPartition.get());
 }
 
+// Allocate the bone world-transform pointer array and point each entry at its bone transform.
 void NiSkinInstance::Functionf0a420()
 {
     const std::uint32_t boneCount = skinData.get()->bones;

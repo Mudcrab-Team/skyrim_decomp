@@ -174,7 +174,7 @@ private:
     Value* pointee;
 };
 
-// NiAVObject, NiAVObject::world: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
+// NiAVObject, NiAVObject::world: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; the declarations/NiAVObject.h stand-in keeps world as unknown storage, so this unit declares the one field it reads
 class NiAVObject : public NiObject
 {
 public:

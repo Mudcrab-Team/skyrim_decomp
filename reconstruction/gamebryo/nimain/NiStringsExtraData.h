@@ -1,4 +1,5 @@
-// Code origin: original reconstruction from the pinned image listing
+// Code origin: original declarations from the pinned image listing; NiStringsExtraData::CopyMembers is adapted as labelled below.
+// Adapted bodies: NiStringsExtraData::CopyMembers, defined in the .cpp, follows the sibling line below (CC0-1.0).
 // Source exposure: mixed (names and declarations from community headers; base classes, sizes and
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiStringsExtraData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
@@ -6,6 +7,7 @@
 // NiStringsExtraData::CopyMembers: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nimain/nistringsextradata.cpp:74
 // NiStringsExtraData::size, ::value: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiExtraDataCopyMembers, NiAlloc: GUESS(low); call targets named from their use in this unit; NiAlloc returns void*, as the call target's database symbol records
 // NiRTTI_NiStringsExtraData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); RTTI object bound by hint to its data address
 #pragma once
 

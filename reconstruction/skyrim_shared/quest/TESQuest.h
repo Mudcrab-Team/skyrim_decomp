@@ -21,7 +21,7 @@
 // TESQuestStage: GUESS(low); global stand-in for NG's nested type, layout measured from the listing
 // TESQuest::FindStage, TESQuest::executedStages: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESQuest::unk0A0: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); name only, the table type is the stand-in below
-// TESQuest::Function3d5df0, ::aliasMapLock, BSTHashMap, BSTHashMap::Entry, ::iterator, ::begin, ::end: GUESS(low); stand-in names for the map type and the lock the compared body uses
+// TESQuest::Function3d5df0, ::aliasMapLock, BSTHashMap, BSTHashMap::Entry, ::iterator, ::begin, ::end: GUESS(low); stand-in names for the map type and the lock the compared body uses, no shared declaration models this entry chain
 // TESQuest::StageEntry and embedded head: OBSERVED
 #pragma once
 
@@ -111,7 +111,7 @@ public:
 
         bool operator!=(const iterator& a_rhs) const { return _cur != a_rhs._cur; }
 
-        // A cursor the table has not run past points at an entry.
+        // True when the cursor holds an entry pointer.
         explicit operator bool() const { return _cur != nullptr; }
 
     private:
