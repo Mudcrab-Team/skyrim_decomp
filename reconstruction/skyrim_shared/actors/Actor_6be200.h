@@ -1,4 +1,5 @@
 // Source exposure: binary-analysis (pinned image listing only).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original, from the pinned image listing; no community name for this function.
 // BSReadWriteLock, LockForRead, UnlockForRead, BSReadLockGuard, HasType, ExtraDataList, Actor::extraList: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Function6be200, flags204, ExtraDataList::lock, BSReadWriteLock::writerThread, BSReadWriteLock::lock, unk00, unk90: GUESS(low)
