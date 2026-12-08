@@ -124,6 +124,22 @@ CODEX_PAUSE = 1800  # seconds either reviewer is skipped after an account failur
 ACCOUNT_FAILURE = re.compile(r'credit|quota|rate.?limit|usage limit|insufficient|billing|capacity|overloaded|'
                              r'too many requests|\b429\b|unauthorized|\b401\b|log(?:ged)?[ -]?in|sign(?:ed)?[ -]?in|'
                              r'\bauth\b|authentication|token expired|not authenticated|hit your limit', re.I)
+CODEX_STDERR_TAIL = 5  # closing stderr lines searched for an account failure when codex printed no ERROR line
+
+
+def codex_diagnostic(stderr, prompt):
+    """(ERROR lines, text to search for an account failure) from a failed codex run's stderr.
+
+    codex echoes the session, prompt included, to stderr, and the prompt carries contributor text: only its
+    ERROR lines, or else its closing lines, are read, and never a line that the prompt itself contains.
+    """
+    echoed = {line.strip() for line in prompt.splitlines()}
+    lines = [line for line in stderr.splitlines() if line.strip()]
+    errors = [line for line in lines if line.startswith('ERROR') and line.strip() not in echoed]
+    searched = errors or [line for line in lines[-CODEX_STDERR_TAIL:] if line.strip() not in echoed]
+    return errors, '\n'.join(searched)
+
+
 GROUNDS = ('plausibility', 'provenance', 'binding', 'claim', 'hygiene')
 # Fixed reason codes: a comment never carries compiler output, which can echo host paths.
 REASONS = {
@@ -183,9 +199,8 @@ PROBE_TITLE = re.compile(r'pr-check run for the head of #(\d+)')
 PROBE_SWEEP_EVERY = 120  # seconds between closings of finished probe PRs
 CLAIM_SWEEP_EVERY = 3600  # seconds between closings of claim issues that are fully matched or lapsed
 RECORD_RETRY_WINDOW = 3 * 86400  # a merged PR whose records are still missing is retried for this long
-DEPLOY_CHECK_EVERY = 900  # seconds between background checks for a newer approved revision
-DEPLOY_TIMEOUT = 1200  # seconds allowed for one background pr_bot_deploy.py run
-DRAIN_CAP = 1800  # seconds a restart drain may wait for in-flight workers before forcing exit
+DRAIN_MARGIN = 900  # seconds a restart drain allows beyond the longest single stage (see drain_cap)
+MERGE_TIMEOUT = 600  # seconds for `gh pr merge`; a squash of a large PR outlasts the usual gh limit
 PROGRESS_CACHE_MAX = 4  # keep parsed data/progress.json for at most this many committed revisions
 
 
@@ -2441,11 +2456,14 @@ class Bot:
     def run_model(self, prompt, out, effort=None):
         """One review: codex first, the Claude Code CLI on Sonnet when codex fails for an account or capacity reason.
 
-        A review verdict or malformed output is never a failure here; only the invocation is judged."""
+        A review verdict or malformed output is never a failure here; only the invocation is judged. An account or
+        capacity failure (or a missing binary) pauses that reviewer for every slot; a timeout is a property of the
+        one request, so it only moves this call to the other reviewer."""
         if self.dry_run:
             raise WouldSpend('review')
         text, reviewer = None, 'codex'
         if self.clock() >= self.codex_paused_until[0]:
+            pause = True
             try:
                 result = self.run(['codex', 'exec', '--ignore-user-config', '--ignore-rules', '--ephemeral', '--model',
                                    REVIEW_MODEL, '-c', f'model_reasoning_effort="{effort or self.config["review_effort"]}"',
@@ -2456,21 +2474,20 @@ class Bot:
             except FileNotFoundError:
                 why = 'codex binary missing'
             except subprocess.TimeoutExpired:
-                why = 'codex timed out'
+                why, pause = 'codex timed out', False
             else:
                 if result.returncode == 0:
                     text = Path(out).read_text()
                 else:
-                    stderr = result.stderr.decode(errors='replace')
-                    errors = [line for line in stderr.splitlines() if line.startswith('ERROR')]
-                    diagnostic = '\n'.join(errors) if errors else stderr + '\n' + result.stdout.decode(errors='replace')
+                    errors, diagnostic = codex_diagnostic(result.stderr.decode(errors='replace'), prompt)
                     if not ACCOUNT_FAILURE.search(diagnostic):
                         raise Stop(f'codex failed ({errors[-1][:200]})' if errors else 'codex failed')
                     why = errors[-1][:200] if errors else 'account or capacity error'
             if text is None:
-                self.codex_paused_until[0] = self.clock() + CODEX_PAUSE
-                print(f'{stamp()} codex unavailable ({why}); codex skipped for {CODEX_PAUSE // 60} min',
-                      file=sys.stderr, flush=True)
+                if pause:
+                    self.codex_paused_until[0] = self.clock() + CODEX_PAUSE
+                skipped = f'codex skipped for {CODEX_PAUSE // 60} min' if pause else 'this call only'
+                print(f'{stamp()} codex unavailable ({why}); {skipped}', file=sys.stderr, flush=True)
         if text is None:
             if self.clock() < self.claude_paused_until[0]:
                 raise Waiting('claude reviewer paused after a provider failure')
@@ -2483,7 +2500,9 @@ class Bot:
             except FileNotFoundError:
                 why = 'claude binary missing'
             except subprocess.TimeoutExpired:
-                why = 'claude timed out'
+                # No pause. Waiting keeps the error breaker out; the head's failure ledger still backs it off.
+                print(f'{stamp()} claude timed out; this call only', file=sys.stderr, flush=True)
+                raise Waiting('claude reviewer timed out') from None
             else:
                 if result.returncode == 0:
                     text = result.stdout.decode(errors='replace')
@@ -2691,7 +2710,24 @@ class Bot:
         red = self.main_watch.red_sha()
         if red:
             raise Waiting(f'main red at {red}; holding merges')
-        return self.run(merge_command(number, head, subject, body), check=check, pr_number=number)
+        argv = merge_command(number, head, subject, body)
+        try:
+            result = self.run(argv, check=check, pr_number=number, timeout=MERGE_TIMEOUT)
+        except GhFailure:
+            if not self.merged_at(number, head):
+                raise
+        else:
+            if not result.returncode or not self.merged_at(number, head):
+                return result
+        # GitHub finished the merge although the call did not: report success so the caller records it.
+        print(f'{stamp()} pr {number}: the merge call failed but GitHub merged {head[:8]}; recording it',
+              file=sys.stderr, flush=True)
+        return subprocess.CompletedProcess(argv, 0, b'', b'')
+
+    def merged_at(self, number, head):
+        """Whether GitHub shows the PR as merged with exactly this head."""
+        live = self.gh_json('pr', 'view', str(number), '-R', REPOSITORY, '--json', 'headRefOid,state')
+        return live.get('state') == 'MERGED' and live.get('headRefOid') == head
 
     def bot_comments(self, number):
         """Live, marked comments from maintainers, oldest first."""
@@ -6749,6 +6785,13 @@ def marker_text(path):
         return None
 
 
+def drain_cap(config):
+    """Seconds a restart drain waits before forcing exit: longer than any one stage the bot allows, so a long
+    but healthy compare, review or pack export is never cut off. It is only the backstop for a stuck worker."""
+    longest = max(config['compare_timeout'] + config['model_timeout'], pack_export_timeout(config['max_functions']))
+    return longest + DRAIN_MARGIN
+
+
 def force_restart_exit():
     """Exit after a restart drain hits its cap so a stuck worker thread cannot block the restart."""
     kill_live_groups()
@@ -6757,82 +6800,9 @@ def force_restart_exit():
     os._exit(0)
 
 
-def deploy_check_once(bot, pin_path, source=None, deploy_script=None, timeout=DEPLOY_TIMEOUT, run=None):
-    """Fetch origin/main in the bot source checkout and replay/pin a newer candidate via pr_bot_deploy.py.
-
-    Runs on a background thread beside `_poll` so the bot keeps polling during the dry-run replay.
-    When the replay passes, `pr_bot_deploy.py` rewrites `pin_path` and `--restart-on` triggers a drain.
-    Returns True if a new revision was pinned, False otherwise; never raises to its caller.
-    """
-    pin_path = Path(pin_path)
-    source = Path(source or os.environ.get('SR_BOT_SRC') or bot.tools.parent).resolve()
-    deploy_script = Path(deploy_script or bot.tools / 'pr_bot_deploy.py')
-    env = dict(bot.github_env) if getattr(bot, 'github_env', None) else dict(os.environ)
-    env.update(SR_BOT_ROOT=str(bot.root), SR_BOT_SRC=str(source), SR_BOT_PIN=str(pin_path),
-               SR_BOT_PYTHON=env.get('SR_BOT_PYTHON') or sys.executable)
-    runner = run or subprocess.run
-    git = shutil.which('git', path=env.get('PATH')) or 'git'
-
-    def as_text(raw):
-        return raw.decode(errors='replace') if isinstance(raw, bytes) else (raw or '')
-
-    try:
-        if not (source / '.git').exists():
-            print(f'{stamp()} deploy check skipped: bot source {source} is not a git checkout',
-                  file=sys.stderr, flush=True)
-            return False
-        pinned = marker_text(pin_path)
-        fetch = runner([git, '-C', str(source), 'fetch', '--quiet', 'origin', 'main'],
-                       env=env, capture_output=True, text=True, timeout=120)
-        if fetch.returncode:
-            lines = [line.strip() for line in (as_text(fetch.stderr) or as_text(fetch.stdout)).splitlines() if line.strip()]
-            reason = lines[-1][:200] if lines else f'exit {fetch.returncode}'
-            print(f'{stamp()} deploy check FAILED: git fetch origin main failed ({reason})',
-                  file=sys.stderr, flush=True)
-            return False
-        rev = runner([git, '-C', str(source), 'rev-parse', 'refs/remotes/origin/main'],
-                     env=env, capture_output=True, text=True, timeout=30)
-        if rev.returncode:
-            lines = [line.strip() for line in (as_text(rev.stderr) or as_text(rev.stdout)).splitlines() if line.strip()]
-            reason = lines[-1][:200] if lines else f'exit {rev.returncode}'
-            print(f'{stamp()} deploy check FAILED: git rev-parse origin/main failed ({reason})',
-                  file=sys.stderr, flush=True)
-            return False
-        candidate = as_text(rev.stdout).strip()
-        if not candidate or candidate == pinned:
-            return False
-        print(f'{stamp()} deploy check: testing candidate {candidate[:12]} '
-              f'(pinned {(pinned or "none")[:12]})', flush=True)
-        done = runner([env['SR_BOT_PYTHON'], str(deploy_script), candidate],
-                      cwd=bot.root, env=env, capture_output=True, text=True, timeout=timeout)
-        if done.returncode:
-            lines = [line.strip() for line in as_text(done.stderr).splitlines() if line.strip()]
-            if not lines:
-                lines = [line.strip() for line in as_text(done.stdout).splitlines() if 'FAILED ' in line]
-            reason = lines[-1][:300] if lines else f'exit {done.returncode}'
-            print(f'{stamp()} deploy check FAILED for {candidate[:12]}: {reason}',
-                  file=sys.stderr, flush=True)
-            return False
-        new_pin = marker_text(pin_path)
-        if new_pin == candidate:
-            print(f'{stamp()} deploy check: pinned {candidate[:12]}; restart drain will follow', flush=True)
-            return True
-        print(f'{stamp()} deploy check FAILED for {candidate[:12]}: deploy exited 0 but pin is {new_pin!r}',
-              file=sys.stderr, flush=True)
-        return False
-    except subprocess.TimeoutExpired as exc:
-        print(f'{stamp()} deploy check FAILED: timed out after {exc.timeout}s',
-              file=sys.stderr, flush=True)
-        return False
-    except (OSError, subprocess.SubprocessError, ValueError) as exc:
-        print(f'{stamp()} deploy check FAILED: {type(exc).__name__}: {exc}',
-              file=sys.stderr, flush=True)
-        return False
-
-
 def poll(bot, interval, restart_after=None, workers=POOL_SIZE, gh=None, sleep=time.sleep, rounds=None,
-         refill_every=None, await_housekeeping=None, restart_on=None, drain_timeout=DRAIN_CAP,
-         deploy_every=None, deploy_check=None, force_exit=None, clock=None):
+         refill_every=None, await_housekeeping=None, restart_on=None, drain_timeout=None,
+         force_exit=None, clock=None):
     """List the open PRs every `interval` seconds and work on up to `workers` at once, each on its own tree.
 
     A PR is never queued twice, and a finished head or one that is backing off costs no worker. After a
@@ -6841,9 +6811,8 @@ def poll(bot, interval, restart_after=None, workers=POOL_SIZE, gh=None, sleep=ti
     and the other housekeeping run beside the loop (`housekeeping`), never in it; `await_housekeeping`
     (default: when `rounds` is set) makes each tick wait for a pass it started, so a test counts exactly.
     `restart_on` names a deploy marker file and `restart_after` bounds how long the loop runs before draining:
-    either trigger stops new work, lets running PRs finish up to `drain_timeout` seconds, and exits for the
-    supervisor to restart. With `deploy_every` and `restart_on`, a background check periodically replays and
-    pins newer revisions so `--restart-on` fires without blocking polling.
+    either trigger stops new work, lets running PRs finish up to `drain_timeout` seconds (default
+    `drain_cap`), and exits for the supervisor to restart.
     """
     with open(bot.work / 'poll.lock', 'a+') as lock:
         try:
@@ -6852,14 +6821,15 @@ def poll(bot, interval, restart_after=None, workers=POOL_SIZE, gh=None, sleep=ti
             print('another pr_bot --poll holds the lock', file=sys.stderr)
             return 1
         return _poll(bot, interval, restart_after, workers, gh, sleep, rounds,
-                     refill_every, await_housekeeping, restart_on, drain_timeout,
-                     deploy_every, deploy_check, force_exit, clock)
+                     refill_every, await_housekeeping, restart_on, drain_timeout, force_exit, clock)
 
 
 def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every, await_housekeeping, restart_on,
-          drain_timeout=DRAIN_CAP, deploy_every=None, deploy_check=None, force_exit=None, clock=None):
+          drain_timeout=None, force_exit=None, clock=None):
     if await_housekeeping is None:
         await_housekeeping = rounds is not None
+    if drain_timeout is None:
+        drain_timeout = drain_cap(bot.config)
     now_fn = (lambda: time.time()) if clock is None else clock
     started = now_fn()
     marker_at_start = marker_text(restart_on) if restart_on else None
@@ -6891,9 +6861,6 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
     swept = None
     probes = None
     maint = None  # the running housekeeping pass, if any
-    deploy_checked = None
-    deploy_future = None
-    deploy_fn = deploy_check or (lambda: deploy_check_once(bot, restart_on))
     reconstruction_heads = {}  # (number, head) -> whether an owner PR changes only reconstruction/
     directory = bot.work / ('dry' if bot.dry_run else 'state')
     executors = (
@@ -6901,10 +6868,9 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
         ThreadPoolExecutor(max_workers=1),
         ThreadPoolExecutor(max_workers=1),
         ThreadPoolExecutor(max_workers=1),
-        ThreadPoolExecutor(max_workers=1),
         ThreadPoolExecutor(max_workers=RECHECK_WORKERS),
     )
-    pool, conflict_pool, merge_pool, maint_pool, deploy_pool, recheck_pool = executors
+    pool, conflict_pool, merge_pool, maint_pool, recheck_pool = executors
     forced_restart = False
     try:
         turn = 0
@@ -6917,12 +6883,6 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                 owner_on_pool.discard(number)
             if maint is not None and maint.done():
                 maint = None
-            if deploy_future is not None and deploy_future.done():
-                exc = deploy_future.exception()
-                if exc is not None:
-                    print(f'{stamp()} deploy check FAILED: {type(exc).__name__}: {exc}',
-                          file=sys.stderr, flush=True)
-                deploy_future = None
             tick_now = now_fn()
             if restart_on and not draining and marker_text(restart_on) != marker_at_start:
                 draining = True
@@ -6934,28 +6894,18 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                 drain_started = tick_now
                 print(f'{stamp()} poll: restart-after ({restart_after}s) elapsed; taking no new work until '
                       f'{len(inflight)} running PR(s) finish, then restarting', flush=True)
-            if draining and not inflight and maint is None and deploy_future is None:
+            if draining and not inflight and maint is None:
                 return 0  # between cycles only; the supervisor restarts it on freshly fetched tools
-            if draining and drain_timeout is not None and tick_now - drain_started >= drain_timeout:
+            if draining and tick_now - drain_started >= drain_timeout:
                 waiting = sorted(inflight)
-                extra = []
-                if maint is not None:
-                    extra.append('housekeeping')
-                if deploy_future is not None:
-                    extra.append('deploy check')
-                tail = f' and {" and ".join(extra)}' if extra else ''
+                tail = ' and housekeeping' if maint is not None else ''
                 print(f'{stamp()} poll: drain cap ({drain_timeout}s) reached with {len(waiting)} PR(s) still '
                       f'running ({waiting}){tail}; forcing restart', file=sys.stderr, flush=True)
                 forced_restart = True
                 break
             if draining:
-                remaining = drain_timeout - (tick_now - drain_started) if drain_timeout is not None else interval
-                sleep(min(interval, max(0.0, remaining)) if drain_timeout is not None else interval)
+                sleep(min(interval, max(0.0, drain_timeout - (tick_now - drain_started))))
                 continue
-            if (deploy_every and restart_on and not bot.dry_run and deploy_future is None
-                    and (deploy_checked is None or tick_now - deploy_checked >= deploy_every)):
-                deploy_checked = tick_now
-                deploy_future = deploy_pool.submit(deploy_fn)
             wait = gh.remaining()
             if wait:
                 sleep(min(wait, interval))
@@ -7310,10 +7260,9 @@ def main(argv=None):
     p.add_argument('--restart-after', type=int, help='--poll: drain and exit after this many seconds')
     p.add_argument('--restart-on', type=Path, help='--poll: marker file a deploy rewrites; when its text changes, '
                    'take no new work, let the running PRs finish, then exit for the supervisor to restart')
-    p.add_argument('--drain-timeout', type=int, default=DRAIN_CAP,
-                   help='--poll: maximum seconds to wait for running work during a restart drain before forcing exit')
-    p.add_argument('--deploy-every', type=int,
-                   help='--poll: seconds between background checks for a newer approved revision (needs --restart-on)')
+    p.add_argument('--drain-timeout', type=int,
+                   help='--poll: maximum seconds to wait for running work during a restart drain before forcing exit '
+                        '(default: longer than the longest single stage)')
     p.add_argument('--dry-run', action='store_true',
                    help='no merge, push, comment, label or live state write; alone, run every open PR once and '
                         'exit non-zero on any exception')
@@ -7344,20 +7293,10 @@ def main(argv=None):
     bot.work.mkdir(parents=True, exist_ok=True)
     if a.poll:
         signal.signal(signal.SIGTERM, stop_on_sigterm)
-        if a.drain_timeout < 0:
+        if a.drain_timeout is not None and a.drain_timeout < 0:
             p.error('--drain-timeout must not be negative')
-        deploy_every = a.deploy_every
-        if deploy_every is not None:
-            if deploy_every < 1:
-                p.error('--deploy-every must be positive')
-            if not a.restart_on:
-                p.error('--deploy-every requires --restart-on')
-        if deploy_every is None and a.restart_on and os.environ.get('SR_BOT_AUTO_DEPLOY') == '1':
-            raw = os.environ.get('SR_BOT_DEPLOY_EVERY')
-            deploy_every = int(raw) if raw else DEPLOY_CHECK_EVERY
         return poll(bot, a.interval, a.restart_after, refill_every=REFILL_EVERY,
-                    restart_on=a.restart_on, drain_timeout=a.drain_timeout,
-                    deploy_every=deploy_every, force_exit=force_restart_exit)
+                    restart_on=a.restart_on, drain_timeout=a.drain_timeout, force_exit=force_restart_exit)
     if a.dry_run and a.command is None:
         return 1 if dry_run_open_prs(bot, a.seed_state, a.sample_limit) else 0
     pr = bot.gh_json('pr', 'view', str(a.number), '-R', REPOSITORY, '--json', 'number,headRefOid,author')

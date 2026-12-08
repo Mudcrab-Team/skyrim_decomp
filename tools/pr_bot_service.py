@@ -61,7 +61,6 @@ class Config:
         env = {**os.environ, **self.extra_env}
         env.update(SR_BOT_LOGIN=self.login, SR_BOT_ROOT=str(self.root), SR_BOT_SRC=str(self.source),
                    SR_BOT_PIN=str(self.pin), SR_BOT_PYTHON=sys.executable, SR_BOT_DRY_RUN_LIMIT=str(self.sample_limit),
-                   SR_BOT_AUTO_DEPLOY='1' if self.auto_deploy else '0',
                    SR_RUNNERS_CONFIG=str(self.runners), SR_TARGET_IMAGE=str(self.image),
                    SR_FUNCTION_TABLE=str(self.table), PYTHONUNBUFFERED='1', PYTHONIOENCODING='utf-8',
                    GH_HOST='github.com')
@@ -388,14 +387,6 @@ def show_status(config, command, unit):
     return 0 if loaded and alive else 1
 
 
-def supports_background_deploy(source):
-    """True when the pinned bot revision runs periodic background deploy checks beside polling."""
-    try:
-        return 'SR_BOT_AUTO_DEPLOY' in (source / 'tools/pr_bot.py').read_text(encoding='utf-8', errors='replace')
-    except OSError:
-        return False
-
-
 def start_command(config, env):
     executable = shutil.which('git', path=env.get('PATH')) or 'git'
 
@@ -410,11 +401,7 @@ def start_command(config, env):
     pin = config.pin.read_text(encoding='utf-8').strip() if config.pin.is_file() else None
     if pin is not None and not SHA.fullmatch(pin):
         raise ValueError('the approved revision pin is invalid')
-    if pin is not None and pin != git('rev-parse', 'HEAD'):
-        git('checkout', '--quiet', '--detach', pin)
-    # Once a pinned revision supports background deploy checks, start polling at once instead of blocking
-    # startup on a replay; bootstrap (no pin) and pre-background pins still run the startup deploy once.
-    if config.auto_deploy and (pin is None or not supports_background_deploy(config.source)):
+    if config.auto_deploy:
         candidate = None
         try:
             git('fetch', '--quiet', 'origin', 'main')

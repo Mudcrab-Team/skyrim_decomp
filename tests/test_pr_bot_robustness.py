@@ -629,84 +629,96 @@ class PoolTests(WorkDir):
         self.assertIn('drain cap (120s) reached', err.getvalue())
         self.assertIn('[1]', err.getvalue())
 
-    def test_background_deploy_check_rewrites_pin_while_busy_and_triggers_drain(self):
-        marker = self.work / 'approved-revision'
-        marker.write_text('a' * 40 + '\n')
-        release, started, deploy_ran = threading.Event(), threading.Event(), threading.Event()
-        calls = []
+    def test_the_default_drain_cap_outlasts_every_single_stage(self):
+        config = FakeBot(self.work).config
+        cap = pr_bot.drain_cap(config)
+        self.assertGreater(cap, config['compare_timeout'] + config['model_timeout'])
+        self.assertGreater(cap, pr_bot.pack_export_timeout(config['max_functions']))
+        # A longer configured stage lengthens the cap with it.
+        self.assertGreater(pr_bot.drain_cap(dict(config, compare_timeout=100000)), 100000 + config['model_timeout'])
 
-        def arrived(pr, tree):
-            calls.append(pr['number'])
+    def test_a_drain_without_a_timeout_argument_waits_out_a_long_stage(self):
+        release, started = threading.Event(), threading.Event()
+        self.addCleanup(release.set)
+        now, forced, ticks = [0.0], [], []
+
+        def long_stage(pr, tree):
             started.set()
-            release.wait(5)
-
-        def fake_deploy():
-            started.wait(5)
-            marker.write_text('b' * 40 + '\n')
-            deploy_ran.set()
-            return True
-
-        bot = self.pool_bot(lambda *a: self.prs(1, 2), arrived)
+            release.wait(10)
+        bot = self.pool_bot(lambda *a: self.prs(1), long_stage)
         bot.work.mkdir(parents=True, exist_ok=True)
-        ticks = []
+        config = bot.config
 
         def sleep(seconds):
             ticks.append(1)
             started.wait(5)
-            deploy_ran.wait(5)
-            if len(ticks) >= 2:
+            if len(ticks) == 1:
+                now[0] = 100.0
+            elif len(ticks) == 2:
+                now[0] = 100.0 + config['compare_timeout'] + config['model_timeout']
+            else:
                 release.set()
+        self.assertEqual(pr_bot.poll(bot, 0, restart_after=50, workers=1, sleep=sleep, clock=lambda: now[0],
+                                     force_exit=lambda: forced.append(1)), 0)
+        self.assertEqual(forced, [])
 
-        rc = pr_bot.poll(bot, 0, workers=1, sleep=sleep, restart_on=marker,
-                         deploy_every=60, deploy_check=fake_deploy)
-        self.assertEqual(rc, 0)
-        self.assertTrue(deploy_ran.is_set())
-        self.assertEqual(calls, [1])
+    def test_a_forced_restart_exit_kills_the_tracked_process_groups_first(self):
+        order = []
+        self.addCleanup(pr_bot.TERMINATING.clear)
+        with mock.patch.object(pr_bot, 'LIVE_GROUPS', {4242}), \
+                mock.patch.object(pr_bot, 'kill_export', lambda pid: order.append(('kill', pid))), \
+                mock.patch.object(pr_bot.os, '_exit', lambda code: order.append(('exit', code))):
+            pr_bot.force_restart_exit()
+        self.assertEqual(order, [('kill', 4242), ('exit', 0)])
 
-    def test_deploy_check_once_pins_new_revision_skips_same_and_logs_failures_loudly(self):
-        src = self.work / 'src'
-        src.mkdir()
-        (src / '.git').mkdir()
-        pin = self.work / 'approved-revision'
-        old_sha, new_sha = '1' * 40, '2' * 40
-        pin.write_text(old_sha + '\n')
+    def merge_bot(self, outcome, live):
+        """A FakeBot whose `gh pr merge` times out or exits 1, with GitHub then showing `live`."""
         bot = FakeBot(self.work)
+        bot.merge_calls = []
+        real_run, real_json = bot.run, bot.gh_json
 
-        # Up to date: origin/main equals pin -> no deploy script invoked.
-        seen = []
+        def run(argv, **kw):
+            if [str(a) for a in argv[:3]] != ['gh', 'pr', 'merge']:
+                return real_run(argv, **kw)
+            bot.merge_calls.append(kw)
+            if outcome == 'timeout':
+                raise pr_bot.GhFailure('gh timed out')
+            return subprocess.CompletedProcess(argv, 1, b'', b'HTTP 502')
 
-        def run_same(argv, **kwargs):
-            seen.append(argv)
-            if 'rev-parse' in argv:
-                return subprocess.CompletedProcess(argv, 0, old_sha + '\n', '')
-            return subprocess.CompletedProcess(argv, 0, '', '')
-        self.assertFalse(pr_bot.deploy_check_once(bot, pin, source=src, run=run_same))
-        self.assertFalse(any('pr_bot_deploy.py' in str(a) for cmd in seen for a in cmd))
+        def gh_json(*args):
+            if bot.merge_calls and args[:2] == ('pr', 'view'):
+                return dict(live)
+            return real_json(*args)
+        bot.run, bot.gh_json = run, gh_json
+        return bot
 
-        # Newer candidate fails replay -> loud stderr line with reason, pin unchanged.
-        def run_fail(argv, **kwargs):
-            if 'rev-parse' in argv:
-                return subprocess.CompletedProcess(argv, 0, new_sha + '\n', '')
-            if any('pr_bot_deploy.py' in str(a) for a in argv):
-                return subprocess.CompletedProcess(argv, 1, '', 'pr-bot deploy FAILED: dry run boom\n')
-            return subprocess.CompletedProcess(argv, 0, '', '')
-        err = io.StringIO()
-        with contextlib.redirect_stderr(err):
-            self.assertFalse(pr_bot.deploy_check_once(bot, pin, source=src, run=run_fail))
-        self.assertIn('deploy check FAILED', err.getvalue())
-        self.assertIn('dry run boom', err.getvalue())
-        self.assertEqual(pin.read_text().strip(), old_sha)
+    def test_the_merge_call_gets_a_long_timeout_and_a_completed_merge_is_still_recorded(self):
+        for outcome in ('timeout', 'exit'):
+            with self.subTest(outcome=outcome):
+                self.work = Path(tempfile.mkdtemp(dir=self.work))
+                bot = self.merge_bot(outcome, {'state': 'MERGED', 'headRefOid': PR['headRefOid']})
+                recorded = []
+                bot.record = lambda pr, state, rvas: (recorded.append(rvas), state.set('recorded', True))
+                with mock.patch('sys.stderr', new_callable=io.StringIO) as log:
+                    bot.process(PR)
+                self.assertEqual([kw['timeout'] for kw in bot.merge_calls], [600])
+                state = pr_bot.State(self.work / 'state', PR['number'], PR['headRefOid'])
+                self.assertTrue(state.get('merged'))
+                self.assertEqual(len(recorded), 1)
+                self.assertIn('GitHub merged', log.getvalue())
 
-        # Newer candidate passes replay -> rewrites pin and returns True.
-        def run_ok(argv, **kwargs):
-            if 'rev-parse' in argv:
-                return subprocess.CompletedProcess(argv, 0, new_sha + '\n', '')
-            if any('pr_bot_deploy.py' in str(a) for a in argv):
-                pin.write_text(new_sha + '\n')
-                return subprocess.CompletedProcess(argv, 0, 'pinned\n', '')
-            return subprocess.CompletedProcess(argv, 0, '', '')
-        self.assertTrue(pr_bot.deploy_check_once(bot, pin, source=src, run=run_ok))
-        self.assertEqual(pin.read_text().strip(), new_sha)
+    def test_a_failed_merge_call_that_did_not_merge_this_head_is_not_recorded(self):
+        head = PR['headRefOid']
+        for outcome, live in (('timeout', {'state': 'OPEN', 'headRefOid': head}),
+                              ('exit', {'state': 'OPEN', 'headRefOid': head, 'mergeable': 'UNKNOWN'}),
+                              ('timeout', {'state': 'MERGED', 'headRefOid': 'c' * 40})):
+            with self.subTest(outcome=outcome, live=live):
+                self.work = Path(tempfile.mkdtemp(dir=self.work))
+                bot = self.merge_bot(outcome, live)
+                bot.record = lambda *a: self.fail('nothing merged')
+                with self.assertRaises(pr_bot.Stop):
+                    bot.process(PR)
+                self.assertFalse(pr_bot.State(self.work / 'state', PR['number'], head).get('merged'))
 
     def test_a_third_pr_waits_for_a_free_slot_and_a_running_pr_is_not_queued_twice(self):
         release, started, calls = threading.Event(), threading.Event(), []

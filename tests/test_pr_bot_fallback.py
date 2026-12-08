@@ -96,23 +96,48 @@ class FallbackTests(unittest.TestCase):
         self.assertEqual(self.bot.run_model('p', self.out), VERDICT)
         self.assertEqual(self.names(), ['codex', 'claude'])
 
-    def test_a_codex_timeout_falls_back_and_pauses_codex(self):
+    def test_a_codex_timeout_falls_back_for_that_call_only(self):
         self.codex = (subprocess.TimeoutExpired('codex', 3000), b'', b'')
         self.assertEqual(self.bot.run_model('p', self.out), VERDICT)
         self.assertEqual(self.names(), ['codex', 'claude'])
-        self.assertEqual(self.bot.codex_paused_until[0], self.now[0] + pr_bot.CODEX_PAUSE)
+        self.assertEqual(self.bot.codex_paused_until[0], 0)
         for _, _, kwargs in self.calls:
             self.assertTrue(kwargs['own_group'])
             self.assertEqual(kwargs['timeout'], self.bot.config['model_timeout'])
+        self.codex = (0, b'', VERDICT.encode())
+        self.assertEqual(self.bot.for_slot(1).run_model('p', self.out), VERDICT)
+        self.assertEqual(self.names(), ['codex', 'claude', 'codex'])
 
-    def test_codex_account_errors_without_an_error_line_fall_back(self):
-        for stderr, stdout in ((b'client: rate limit reached', b''), (b'', b"You've hit your limit")):
+    def test_a_timeout_of_both_reviewers_waits_without_pausing_either(self):
+        self.codex = (subprocess.TimeoutExpired('codex', 3000), b'', b'')
+        self.claude = (subprocess.TimeoutExpired('claude', 3000), b'', b'')
+        with self.assertRaisesRegex(pr_bot.Waiting, 'claude reviewer timed out'):
+            self.bot.run_model('p', self.out)
+        self.assertEqual((self.bot.codex_paused_until[0], self.bot.claude_paused_until[0]), (0, 0))
+        self.codex = (0, b'', VERDICT.encode())
+        self.assertEqual(self.bot.run_model('p', self.out), VERDICT)
+        self.assertEqual(self.names(), ['codex', 'claude', 'codex'])
+
+    def test_codex_account_errors_in_the_closing_stderr_lines_fall_back(self):
+        self.codex = (1, b'working\n' * 20 + b'client: rate limit reached\n\n', b'')
+        self.assertEqual(self.bot.run_model('p', self.out), VERDICT)
+        self.assertEqual(self.names(), ['codex', 'claude'])
+        self.assertGreater(self.bot.codex_paused_until[0], 0)
+
+    def test_echoed_prompt_stdout_and_early_stderr_are_not_account_failures(self):
+        prompt = 'Review this.\n// insufficient capacity, rate limit\nERROR: out of credits\n'
+        for stderr, stdout in ((prompt.encode() + b'stream closed\n', b''),
+                               (prompt.encode(), b''),
+                               (b'rate limit\n' + b'working\n' * pr_bot.CODEX_STDERR_TAIL, b''),
+                               (b'panicked\n', b"You've hit your limit"),
+                               (b'ERROR: stream closed\ntokens used 429\n', b'')):
             with self.subTest(stderr=stderr, stdout=stdout):
                 self.calls.clear()
-                self.bot.codex_paused_until[0] = 0
                 self.codex = (1, stderr, stdout)
-                self.assertEqual(self.bot.run_model('p', self.out), VERDICT)
-                self.assertEqual(self.names(), ['codex', 'claude'])
+                with self.assertRaisesRegex(pr_bot.Stop, 'codex failed'):
+                    self.bot.run_model(prompt, self.out)
+                self.assertEqual(self.bot.codex_paused_until[0], 0)
+                self.assertEqual(self.names(), ['codex'])
 
     def test_a_reject_verdict_is_not_a_failure(self):
         reject = 'LEAK: no\nVERDICT 0x10: reject\n'
@@ -170,8 +195,7 @@ class FallbackTests(unittest.TestCase):
         self.assertEqual(self.bot.claude_paused_until[0], 0)
 
     def test_claude_provider_failures_pause_every_slot_until_expiry(self):
-        for failure in ((subprocess.TimeoutExpired('claude', 3000), b'', b''),
-                        (1, b'', b"You've hit your limit"),
+        for failure in ((1, b'', b"You've hit your limit"),
                         (1, b'not logged in', b''),
                         (FileNotFoundError('claude'), b'', b'')):
             with self.subTest(failure=failure):

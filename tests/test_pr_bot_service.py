@@ -158,49 +158,14 @@ class ServiceTests(unittest.TestCase):
         subprocess.run(['git', '-C', str(src), 'push', '-q', 'origin', 'main'], check=True, env=git_env)
         return src, sha, git_env
 
-    def test_auto_deploy_env_and_background_capable_pin_skip_blocking_startup_deploy(self):
-        src, sha, git_env = self._make_git_source('src-bg', '# supports SR_BOT_AUTO_DEPLOY\n')
-        # Advance origin/main ahead of the pin to prove startup still does not block on a replay.
-        (src / 'tools/pr_bot.py').write_text('# supports SR_BOT_AUTO_DEPLOY v2\n', encoding='utf-8')
-        subprocess.run(['git', '-C', str(src), 'commit', '-q', '-am', 'next'], check=True, env=git_env)
-        subprocess.run(['git', '-C', str(src), 'push', '-q', 'origin', 'main'], check=True, env=git_env)
-        subprocess.run(['git', '-C', str(src), 'checkout', '-q', '--detach', sha], check=True, env=git_env)
-
-        service.init(self.path, root=self.root, platform='darwin')
-        self.path.write_text(
-            self.path.read_text()
-            .replace('login = ""', 'login = "maintainer"')
-            .replace('bot_source = "."', f'bot_source = {json.dumps(str(src))}')
-            .replace('target_image = ""', 'target_image = "target.exe"')
-            .replace('auto_deploy = false', 'auto_deploy = true')
-        )
-        config = service.load_config(self.path)
-        self.assertEqual(config.env()['SR_BOT_AUTO_DEPLOY'], '1')
-        config.pin.write_text(sha + '\n', encoding='utf-8')
-
-        real_run = subprocess.run
-        deploy_calls = []
-
-        def fake_run(argv, *args, **kwargs):
-            if any('pr_bot_deploy.py' in str(part) for part in argv):
-                deploy_calls.append(argv)
-                return subprocess.CompletedProcess(argv, 0)
-            return real_run(argv, *args, **kwargs)
-
-        with patch.object(subprocess, 'run', side_effect=fake_run):
-            argv = service.start_command(config, config.env())
-        self.assertEqual(deploy_calls, [])
-        self.assertIn('--restart-on', argv)
-        self.assertEqual(subprocess.check_output(['git', '-C', str(src), 'rev-parse', 'HEAD'], text=True).strip(), sha)
-
-    def test_legacy_pin_startup_deploy_failure_logs_reason_and_keeps_previous_pin(self):
-        src, sha, git_env = self._make_git_source('src-legacy', '# old bot without background deploy\n')
+    def _stale_pin_config(self):
+        """An auto-deploy config whose source is pinned one commit behind origin/main."""
+        src, sha, git_env = self._make_git_source('src', '# pinned revision\n')
         (src / 'tools/pr_bot.py').write_text('# newer revision\n', encoding='utf-8')
         subprocess.run(['git', '-C', str(src), 'commit', '-q', '-am', 'next'], check=True, env=git_env)
         newer = subprocess.check_output(['git', '-C', str(src), 'rev-parse', 'HEAD'], text=True, env=git_env).strip()
         subprocess.run(['git', '-C', str(src), 'push', '-q', 'origin', 'main'], check=True, env=git_env)
         subprocess.run(['git', '-C', str(src), 'checkout', '-q', '--detach', sha], check=True, env=git_env)
-
         service.init(self.path, root=self.root, platform='darwin')
         self.path.write_text(
             self.path.read_text()
@@ -211,20 +176,46 @@ class ServiceTests(unittest.TestCase):
         )
         config = service.load_config(self.path)
         config.pin.write_text(sha + '\n', encoding='utf-8')
+        return config, src, sha, newer
 
+    def _start_with_deploy(self, config, deploy):
+        """start_command with pr_bot_deploy.py replaced by `deploy(argv)`; git runs for real."""
         real_run = subprocess.run
-        deploy_calls = []
 
-        def fail_deploy(argv, *args, **kwargs):
+        def run(argv, *args, **kwargs):
             if any('pr_bot_deploy.py' in str(part) for part in argv):
-                deploy_calls.append(argv)
-                raise subprocess.CalledProcessError(1, argv)
+                return deploy(argv)
             return real_run(argv, *args, **kwargs)
 
+        with patch.object(subprocess, 'run', side_effect=run):
+            return service.start_command(config, config.env())
+
+    def test_startup_replays_a_newer_main_before_running_the_new_pin(self):
+        config, src, sha, newer = self._stale_pin_config()
+        deployed = []
+
+        def head():
+            return subprocess.check_output(['git', '-C', str(src), 'rev-parse', 'HEAD'], text=True).strip()
+
+        def deploy(argv):
+            deployed.append((argv[-1], head()))
+            config.pin.write_text(newer + '\n', encoding='utf-8')
+            return subprocess.CompletedProcess(argv, 0)
+
+        self._start_with_deploy(config, deploy)
+        self.assertEqual(deployed, [(newer, sha)])
+        self.assertEqual(head(), newer)
+
+    def test_startup_deploy_failure_logs_the_reason_and_keeps_the_previous_pin(self):
+        config, _, sha, newer = self._stale_pin_config()
+
+        def deploy(argv):
+            raise subprocess.CalledProcessError(1, argv)
+
         err = io.StringIO()
-        with contextlib.redirect_stderr(err), patch.object(subprocess, 'run', side_effect=fail_deploy):
-            service.start_command(config, config.env())
-        self.assertEqual(len(deploy_calls), 1)
+        with contextlib.redirect_stderr(err):
+            self._start_with_deploy(config, deploy)
+        self.assertEqual(config.pin.read_text().strip(), sha)
         self.assertIn(newer, err.getvalue())
         self.assertIn('CalledProcessError', err.getvalue())
         self.assertIn(sha, err.getvalue())
