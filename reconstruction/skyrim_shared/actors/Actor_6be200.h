@@ -1,8 +1,7 @@
 // Source exposure: binary-analysis (pinned image listing only).
 // Code origin: original, from the pinned image listing; no community name for this function.
-// BSReadWriteLock, LockForRead, UnlockForRead, BSReadLockGuard, HasType, Actor::extraList: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ExtraDataList: STANDIN GUESS(low)
-// Function6be200, flags204, ExtraDataList::lock, unk00, unk98: GUESS(low)
+// BSReadWriteLock, LockForRead, UnlockForRead, BSReadLockGuard, HasType, ExtraDataList, Actor::extraList: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Function6be200, flags204, ExtraDataList::lock, BSReadWriteLock::writerThread, BSReadWriteLock::lock, unk00, unk90: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -55,7 +54,7 @@ public:
 
     std::uint8_t unk00[0x70];
     ExtraDataList extraList;  // 70
-    std::uint8_t unk88[0x204 - 0x70 - sizeof(ExtraDataList)];
+    std::uint8_t unk90[0x204 - 0x70 - sizeof(ExtraDataList)];
     std::uint32_t flags204;  // 204
 };
 static_assert(offsetof(Actor, extraList) == 0x70, "extra list offset");

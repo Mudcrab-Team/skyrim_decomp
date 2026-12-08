@@ -3,13 +3,11 @@
 // Code origin: original; the listing and community declarations only
 // Adapted bodies: none
 // Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiPoint3, HitData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// HitData::position, HitData::direction and the other HitData members: GUESS(low); named after the community layout
-// unk24: GUESS(low)
+// NiPoint3, HitData, HitData::Populate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); Populate is declared here with two parameters, not the header's three
+// HitData::hitPosition, HitData::hitDirection, HitData::aggressor, HitData::target, HitData::sourceRef, HitData::attackData, HitData::weapon, HitData::criticalEffect, HitData::attackDataSpell, HitData::VATSCommand, HitData::totalDamage, HitData::physicalDamage, HitData::targetedLimbDamage, HitData::percentBlocked, HitData::resistedPhysicalDamage, HitData::resistedTypedDamage, HitData::stagger, HitData::sneakAttackBonus, HitData::bonusHealthDamageMult, HitData::pushBack, HitData::reflectedDamage, HitData::criticalDamageMult, HitData::flags, HitData::equipIndex, HitData::skill, HitData::damageLimb: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// HitData::unk24: GUESS(low)
 // BGSAttackData, MagicItem, SpellItem, TESObjectWEAP: EXE_RTTI
-// HitData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); size 0x90 agrees with the CrashLogger PDB layout
 // Actor::DoTrap1_1405E5AF0: CRASHLOGGER_PDB(59818@2026.10.24)
-// HitData::Populate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor::Function6ca640: GUESS(low)
 #pragma once
 
@@ -64,7 +62,7 @@ public:
     std::int32_t skill;             // 88
     std::int32_t damageLimb;        // 8C
 };
-static_assert(sizeof(HitData) == 0x90, "hit data size per the CrashLogger layout");
+static_assert(sizeof(HitData) == 0x90, "hit data size");
 
 class Actor
 {

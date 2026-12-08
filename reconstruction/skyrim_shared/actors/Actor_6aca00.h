@@ -2,7 +2,7 @@
 // Code origin: original, from the pinned image listing; the owner class is from the CrashLogger PDB hint.
 // Actor, ClearExtraArrows: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSReadWriteLock, LockForWrite, UnlockForWrite, BSWriteLockGuard, ExtraDataList, RemoveByType, Actor::extraList: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ExtraDataList::lock, extraList, unk00: GUESS(low)
+// ExtraDataList::lock, BSReadWriteLock::writerThread, BSReadWriteLock::lock, extraList, unk00: GUESS(low)
 #pragma once
 
 #include <cstddef>
