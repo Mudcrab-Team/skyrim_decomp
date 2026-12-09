@@ -14,8 +14,10 @@ jobs:
       - run: du -sh .git/objects; git count-objects -vH
       - uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
-          path: .git/objects
-          key: exp-objects-${{ github.run_id }}
+          path: |
+            .git/objects
+            .git/refs
+          key: exp2-objects-${{ github.run_id }}
   cached:
     needs: control
     runs-on: ubuntu-latest
@@ -23,8 +25,10 @@ jobs:
       - id: restore
         uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
-          path: .git/objects
-          key: exp-objects-${{ github.run_id }}
+          path: |
+            .git/objects
+            .git/refs
+          key: exp2-objects-${{ github.run_id }}
       - run: |
           git init -q .
           git remote add origin "https://github.com/${{ github.repository }}"
