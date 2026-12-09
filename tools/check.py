@@ -9,6 +9,7 @@ import json
 import multiprocessing
 import os
 from pathlib import Path, PurePosixPath
+import pickle
 import re
 import subprocess
 import sys
@@ -769,21 +770,70 @@ def _check_function(fn, target, root):
 
 
 # Entries are independent of each other, so a large inventory is split across forked workers.
-# Results come back in inventory order, so the first failure reported is the one a serial run
-# would report. Small inventories (tests, fresh checkouts) stay in-process.
+# Validating an entry reads its match and review records, which live in xz shards (record_store);
+# a worker keeps only a few decompressed, so entries are dispatched shard by shard and a shard is
+# unpacked about once per worker instead of once per run of 64 neighbours in inventory order.
+# Outcomes are still handed back in inventory order and an exception is raised where that entry
+# comes up, so the first failure reported is the one a serial run would report. Small inventories
+# (tests, fresh checkouts) stay in-process.
 _PARALLEL_MIN = 512
 _CHUNK = 64
 _WORK = None
 
 
-def _work(fn):
-    target, root = _WORK
-    outcome = _check_function(fn, target, root)
+def _shard_key(fn):
+    """The record shard an entry's validation reads first; '' for an entry without a record."""
+    found = record_store.split(fn['report']) if isinstance(fn.get('report'), str) else None
+    kind = record_store.shard_of(found[1]) if found else None
+    return f'{found[0]}/{kind[0]}-{kind[1]}' if kind else ''
+
+
+def _shard_groups(entries):
+    """Index lists, one per record shard, biggest first so the last group to finish is a small one."""
+    groups = {}
+    for index, fn in enumerate(entries):
+        groups.setdefault(_shard_key(fn), []).append(index)
+    return sorted(groups.values(), key=len, reverse=True)
+
+
+def _run_group(indices):
+    """[(index, ('ok', outcome) | ('err', exception), staleness learned)] for entries of one shard."""
+    entries, target, root = _WORK
     memo = _STALE_MEMO.get()
-    if memo is None or fn['status'] != 'matched':
-        return outcome, None
-    key = (str(ROOT if root is None else root), fn.get('id'), fn.get('report'))
-    return outcome, (key, memo.get(key))
+    results = []
+    for index in indices:
+        fn = entries[index]
+        try:
+            result = ('ok', _check_function(fn, target, root))
+        except Exception as exc:  # noqa: BLE001 - re-raised in inventory order by the caller
+            try:
+                pickle.dumps(exc)
+            except Exception:  # noqa: BLE001 - an exception the pool could not carry back
+                exc = ValueError(str(exc) or type(exc).__name__)
+            result = ('err', exc)
+        learned = None
+        if memo is not None and fn['status'] == 'matched':
+            key = (str(ROOT if root is None else root), fn.get('id'), fn.get('report'))
+            learned = (key, memo.get(key))
+        results.append((index, result, learned))
+    return results
+
+
+def _in_inventory_order(count, batches, memo=None):
+    """Yield outcomes of entries 0..count-1 in order from batches of results that arrive in any order."""
+    pending, wanted = {}, 0
+    for batch in batches:
+        for index, result, learned in batch:
+            pending[index] = (result, learned)
+        while wanted in pending:
+            (state, value), learned = pending.pop(wanted)
+            wanted += 1
+            if memo is not None and learned is not None and learned[1] is not None:
+                memo[learned[0]] = learned[1]
+            if state == 'err':
+                raise value
+            yield value
+    assert wanted == count
 
 
 def _check_functions(entries, target, root, *, staged=False):
@@ -802,18 +852,16 @@ def _check_functions(entries, target, root, *, staged=False):
     global _WORK
     # A machine capped by local_max_heavy gets no more workers than the slots it was granted.
     with local_load.heavy('check', want=jobs, foreground=False) as granted:
-        if granted < 2:
-            for fn in entries:
-                yield _check_function(fn, target, root)
-            return
-        _WORK = (target, root)
+        _WORK = (entries, target, root)
         try:
+            groups = _shard_groups(entries)
+            if granted < 2:
+                # The staleness memo is filled in this process, so nothing needs handing back.
+                yield from _in_inventory_order(len(entries), map(_run_group, groups))
+                return
             with multiprocessing.get_context('fork').Pool(granted) as pool:
-                memo = _STALE_MEMO.get()
-                for outcome, learned in pool.imap(_work, entries, chunksize=_CHUNK):
-                    if memo is not None and learned is not None and learned[1] is not None:
-                        memo[learned[0]] = learned[1]
-                    yield outcome
+                yield from _in_inventory_order(len(entries), pool.imap_unordered(_run_group, groups),
+                                               _STALE_MEMO.get())
         finally:
             _WORK = None
 
