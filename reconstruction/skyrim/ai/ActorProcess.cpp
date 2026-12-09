@@ -69,7 +69,6 @@
 // 0x7270a0 ActorProcess::Function7270a0
 // 0x727eb0 ActorProcess::Function727eb0
 // 0x6ff530 ActorProcess::Function6ff530
-// Drafted by v-macrev, assisted by claude-sonnet-5-5.
 // 0x7206c0 ActorProcess::Function7206c0
 // 0x6fe650 ActorProcess::Function6fe650
 // 0x700140 ActorProcess::Function700140

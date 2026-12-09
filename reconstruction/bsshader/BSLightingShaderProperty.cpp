@@ -16,7 +16,6 @@
 // 0x1519140 BSLightingShaderProperty::InitINISettings
 // InitINISettings: CRASHLOGGER_PDB(59818@2026.10.24)
 // g_iniSetting0, g_iniSetting1, g_iniSetting2, g_iniSetting3, g_iniSetting4, g_iniSetting5, g_iniSetting6, g_cachedSetting0, g_cachedSetting1, g_cachedSetting2, g_cachedSetting3, g_cachedSetting4, g_cachedSetting5, g_cachedSetting6: GUESS(low)
-// Drafted by v-macrev, assisted by claude-haiku-5-5.
 #include "BSLightingShaderProperty.h"
 // QShader: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 std::uint32_t BSLightingShaderProperty::QShader() const

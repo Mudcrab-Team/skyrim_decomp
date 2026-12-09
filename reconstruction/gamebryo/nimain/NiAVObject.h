@@ -42,7 +42,7 @@
 // TestBit: GUESS(low); a flag-word bit test by bit index, taking the word by value
 // NiNode: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the base class, parent->world is all the unit reads
 // CloneHashMap: GUESS; the layout of NG's BSTHashMap, 0x30 bytes
-// _pad00, _pad08, _capacity, _free, _good, _sentinel, _pad20, _entries: GUESS(low); the first six follow NG's BSTScatterTable member names, the last two are unobserved by the compared code
+// unk00, unk08, _capacity, _free, _good, _sentinel, unk20, _entries: GUESS(low); the first six follow NG's BSTScatterTable member names, the last two are unobserved by the compared code
 // NiCloningProcess: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); layout and sizeof 0x78
 // cloneMap, processMap, copyType, appendChar, unk65, unk68: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // kDefaultCopyType, kDefaultAppendChar, kCloneMapSentinel, kProcessMapSentinel: GUESS; globals the constructor reads or points at, bound by address
@@ -277,13 +277,13 @@ void DisableRigidConstraints(NiAVObject* a_object, const std::uint8_t& a_arg);
 // Clone helpers: the hash tables inside a cloning process.
 class CloneHashMap {
 public:
-	std::uint64_t        _pad00;      // 00
-	std::uint32_t        _pad08;      // 08
+	std::uint64_t        unk00;       // 00
+	std::uint32_t        unk08;       // 08
 	std::uint32_t        _capacity;   // 0C
 	std::uint32_t        _free;       // 10
 	std::uint32_t        _good;       // 14
 	const void*          _sentinel;   // 18
-	std::uint64_t        _pad20;      // 20
+	std::uint64_t        unk20;      // 20
 	void*                _entries;    // 28
 };
 static_assert(sizeof(CloneHashMap) == 0x30, "CloneHashMap size");
@@ -320,8 +320,8 @@ public:
 
 	~NiCloningProcess()
 	{
-		fUnk_CleanupCloneList1(&processMap._pad08);
-		fUnk_CleanupCloneList2(&cloneMap._pad08);
+		fUnk_CleanupCloneList1(&processMap.unk08);
+		fUnk_CleanupCloneList2(&cloneMap.unk08);
 	}
 
 	CloneHashMap  cloneMap;    // 00
