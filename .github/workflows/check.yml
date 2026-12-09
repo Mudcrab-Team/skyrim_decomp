@@ -22,20 +22,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
-      - if: github.event_name == 'push'
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      # Full history and blobs for pushes and PRs alike: a sparse or shallow checkout is a promisor
+      # clone, and the full validation then lazy-fetches every blob one request at a time.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 0
-      - if: github.event_name == 'pull_request'
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-        with:
-          # PR merge and first parent are enough to scan isolated infrastructure changes.
-          # ci_check expands the checkout and history for the full validation path.
-          fetch-depth: 2
-          sparse-checkout: |
-            .github/workflows
-            tests
-            tools
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: '3.13'
@@ -51,12 +42,13 @@ jobs:
       # history trend computed in a second process meanwhile. See tools/ci_check.py.
       - run: |
           if [ -n "$PR_BASE" ]; then
-            python3 tools/ci_check.py --pr-base "$PR_BASE"
+            python3 tools/ci_check.py --pr-base "$PR_BASE" --pr-head "$PR_HEAD"
           else
             python3 tools/ci_check.py
           fi
         env:
           PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
           SR_REVISION_CACHE_PRUNE: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && '1' || '0' }}
       - if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
