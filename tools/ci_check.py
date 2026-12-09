@@ -96,14 +96,26 @@ def main(argv=None):
                 count = check.check_git(ROOT, staged=True, only=paths) if paths else 0
                 print(f'PASS: {count} changed infrastructure files. No Skyrim byte comparison performed.')
                 return 0
-            if subprocess.check_output(['git', 'rev-parse', '--is-shallow-repository'], cwd=ROOT).strip() == b'true':
-                head = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT).decode().strip()
-                subprocess.run(['git', 'fetch', '--no-tags', '--no-filter', '--unshallow', 'origin', head],
-                               cwd=ROOT, check=True)
         except (ValueError, OSError, subprocess.CalledProcessError) as exc:
             print(f'FAIL: {exc}', file=sys.stderr)
             return 1
+    try:
+        incomplete_clone()
+    except (ValueError, OSError, subprocess.CalledProcessError) as exc:
+        print(f'FAIL: {exc}', file=sys.stderr)
+        return 1
     return full_check()
+
+
+def incomplete_clone():
+    """Refuse a shallow or promisor clone: the full check would fetch missing blobs one request at a time."""
+    if git_out('rev-parse', '--is-shallow-repository') == 'true':
+        raise ValueError('incomplete clone (shallow); requeue the check with a full-history checkout')
+    promisor = subprocess.run(['git', 'config', '--get-regexp', r'^remote\..*\.promisor$'],
+                              cwd=ROOT, capture_output=True, text=True)
+    if any(line.split()[-1] == 'true' for line in promisor.stdout.splitlines()):
+        raise ValueError('incomplete clone (partial clone with missing blobs); requeue the check with a '
+                         'full checkout')
 
 
 def full_check():
