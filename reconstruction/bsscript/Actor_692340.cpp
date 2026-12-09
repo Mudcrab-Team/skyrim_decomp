@@ -6,17 +6,6 @@
 #include "Actor_692340.h"
 
 // Without cached values, calculates the actor's run speed; returns the cached run speed when its flag is set, otherwise calculates and caches it.
-float AIProcess::GetCachedRunSpeed(const Actor* actor) const
-{
-    if (!cachedValues) {
-        return actor->CalculateRunSpeed();
-    }
-    if (!cachedValues->IsRunSpeedStale()) {
-        return cachedValues->cachedRunSpeed;
-    }
-    return actor->CalculateCachedRunSpeed();
-}
-
 // Returns the current process's cached run speed, or calculates it when there is no process.
 float Actor::GetRunSpeed() const
 {

@@ -9,7 +9,7 @@ void TESFile::ApplyFormHeader1ce0d0(TESForm* form)
 {
     form->formType = static_cast<std::uint8_t>(GetFormType());
     std::uint32_t kept = form->formFlags & kKeptFormFlags;
-    if (HasFlagBit(form->formFlags, kPersistentBit) && (currentform.flags & 0x20)) {
+    if (HasFlagBit(form->formFlags, kPersistentBit) && (currentform.flags & kRecordPersistentFlag)) {
         kept |= 1u << kPersistentBit;
     }
     form->formFlags = currentform.flags | kept;

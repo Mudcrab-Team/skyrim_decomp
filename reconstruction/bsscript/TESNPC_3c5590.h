@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; executable RTTI; the in-tree declarations/TESForm.h; the pinned image listing).
+// Source exposure: mixed (community headers; sibling build symbol names (tesv-2013-map); executable RTTI; the in-tree declarations/TESForm.h; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; array and biped declarations from community headers
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESNPC, BSTArrayBase::IAllocatorFunctor, BSTArrayAllocatorFunctor, BSTArrayHeapAllocator: EXE_RTTI

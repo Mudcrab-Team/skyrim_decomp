@@ -4,7 +4,7 @@
 // TESFile, TESForm: EXE_RTTI
 // TESFile::currentform, TESFile::currentchunkID, TESFile::actualChunkSize, TESFile::GetFormType, FORM, FORM::form, FORM::length, FORM::flags, FORM::formID, FORM::versionControl, FORM::formVersion, FORM::vcVersion, TESForm::SetFormID, TESForm::formFlags, TESForm::formID, TESForm::formType, FormType, FormType::None: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESForm::SetFile: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESFile::ApplyFormHeader1ce0d0, TESFile::LoadRecordHeader, TESFile::LoadChunkHeader, TESFile::kPersistentBit, TESFile::kKeptFormFlags, ConvertFormType, HasFlagBit, TESForm::Slot00 to Slot37, unk08, unk18, unk1B, unk1C, unk000, unk2A4: GUESS(low)
+// TESFile::ApplyFormHeader1ce0d0, TESFile::LoadRecordHeader, TESFile::LoadChunkHeader, TESFile::kPersistentBit, TESFile::kRecordPersistentFlag, TESFile::kKeptFormFlags, ConvertFormType, HasFlagBit, TESForm::Slot00 to Slot37, unk08, unk18, unk1B, unk1C, unk000, unk2A4: GUESS(low)
 // Adapted bodies: none known. The header's inline TESFile::GetFormType follows, same shape, CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/T/TESFile.cpp:26 (MIT); that body was not opened.
 #pragma once
 
@@ -130,6 +130,8 @@ public:
     static constexpr std::uint32_t kKeptFormFlags = 0x604000;
     // the form flag bit kept only while the record header has bit 5 set
     static constexpr std::uint32_t kPersistentBit = 3;
+    // record header flag the persistent bit is taken from
+    static constexpr std::uint32_t kRecordPersistentFlag = 0x20;
 
     // Copies the current record header (type, flags, id) into the form and records this file as its source.
     void ApplyFormHeader1ce0d0(TESForm* form);

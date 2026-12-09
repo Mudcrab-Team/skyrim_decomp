@@ -132,7 +132,7 @@ public:
 };
 static_assert(offsetof(TESObjectWEAP, weaponData) + offsetof(TESObjectWEAP::Data, animationType) == 0x19D, "the weapon type byte");
 
-// One bow shot: a tick count stamped when the shot is recorded.
+// One bow shot record; the meaning of its second field as a tick count is a guess, and this function only zeroes it.
 struct BowShotRecord
 {
     BowShotRecord() :

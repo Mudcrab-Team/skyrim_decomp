@@ -6,17 +6,6 @@
 #include "Actor_692460.h"
 
 // Without cached values, calculates the actor's fastWalk speed; returns the cached fastWalk speed when its flag is set, otherwise calculates and caches it.
-float AIProcess::GetCachedFastWalkSpeed(const Actor* actor) const
-{
-    if (!cachedValues) {
-        return actor->CalculateFastWalkSpeed();
-    }
-    if (!cachedValues->IsFastWalkSpeedStale()) {
-        return cachedValues->cachedFastWalkSpeed;
-    }
-    return actor->CalculateCachedFastWalkSpeed();
-}
-
 // Returns the current process's cached fastWalk speed, or calculates it when there is no process.
 float Actor::GetFastWalkSpeed() const
 {

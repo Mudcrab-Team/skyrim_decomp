@@ -320,3 +320,15 @@ public:
     AIProcess*   currentProcess;
 };
 static_assert(offsetof(Actor, currentProcess) == 0xF8, "process pointer of the actor");
+
+// Returns the cached speed, computing it when the process has no cache or the cached value is stale.
+inline float AIProcess::GetCachedRunSpeed(const Actor* actor) const
+{
+    if (!cachedValues) {
+        return actor->CalculateRunSpeed();
+    }
+    if (!cachedValues->IsRunSpeedStale()) {
+        return cachedValues->cachedRunSpeed;
+    }
+    return actor->CalculateCachedRunSpeed();
+}
