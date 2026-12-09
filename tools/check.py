@@ -865,6 +865,26 @@ def _check_functions(entries, target, root, *, staged=False):
             _WORK = None
 
 
+def _record_evidence_exists(functions, root):
+    """{evidence path: whether it exists} for entries whose evidence is a packed record.
+
+    Over a quarter of the inventory cites its own match record, and the shard cache holds a fraction
+    of the shards, so asking in inventory order unpacks each shard dozens of times in the one process
+    that runs before the workers start. The answers do not depend on the order they are asked in, and
+    the validation loop still asks per entry, in order, so what it reports is unchanged.
+    """
+    base = ROOT if root is None else root
+    cited = [fn['evidence'] for fn in functions if isinstance(fn.get('evidence'), str)
+             and fn['evidence'].startswith('reports/')]
+    found = {}
+    for evidence in sorted(set(cited), key=lambda name: record_store.shard_key(Path(name))):
+        try:
+            found[evidence] = record_store.is_file(base / Path(evidence))
+        except Exception:  # noqa: BLE001 - the loop asks again and reports it at this entry
+            pass
+    return found
+
+
 def validate(data, target, root=None, stale_ok=False, *, staged=False):
     """Validate the inventory; `stale_ok` (for tools that are about to clear staleness) skips the
     `matched` checks of stale entries instead of failing on them: True for every entry, or a set of
@@ -889,6 +909,7 @@ def validate(data, target, root=None, stale_ok=False, *, staged=False):
             'Measured scope needs a reviewed inventory/schema extension; bootstrap totals stay null')
     seen, ranges, stale, heavy = set(), [], [], []
     require(isinstance(data['functions'], list), 'functions must be a list')
+    evidence_exists = _record_evidence_exists([fn for fn in data['functions'] if isinstance(fn, dict)], root)
     for fn in data['functions']:
         require(target['status'] == 'pinned', 'Pin target before recording functions')
         require(fn['build_id'] == target['build_id'], 'Function belongs to another build')
@@ -904,7 +925,8 @@ def validate(data, target, root=None, stale_ok=False, *, staged=False):
         path = Path(fn['evidence'])
         require(not path.is_absolute() and '..' not in path.parts and path.parts[0] in {'findings', 'reports'},
                 'Evidence must reference public findings or reports')
-        require(record_store.is_file((ROOT if root is None else root) / path), 'Evidence does not exist')
+        require(evidence_exists[fn['evidence']] if fn['evidence'] in evidence_exists
+                else record_store.is_file((ROOT if root is None else root) / path), 'Evidence does not exist')
         heavy.append(fn)
     # Units share headers and most entries share a unit, so resolving include closures once per
     # validation (not once per entry, per worker) is what keeps a full-inventory pass tolerable.

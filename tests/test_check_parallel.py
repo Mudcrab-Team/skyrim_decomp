@@ -1,6 +1,7 @@
 import multiprocessing
 import os
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -186,6 +187,37 @@ class ShardOrder(unittest.TestCase):
         self.assertEqual(check._shard_key({'report': None}), '')
         self.assertEqual(check._shard_key({}), '')
         self.assertEqual(check._shard_key({'report': 'elsewhere/0x10.json'}), '')
+
+
+class EvidenceLookups(unittest.TestCase):
+    def test_answers_match_the_per_entry_lookup_and_unpack_each_shard_once(self):
+        import record_store
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            build = root / 'reports' / 'b'
+            build.mkdir(parents=True)
+            names = [f'0x{rva:x}.json' for rva in (0x1000, 0x20000, 0x1010, 0x20010, 0x30000)]
+            for name in names:
+                (build / name).write_text('{}\n', newline='\n')
+            record_store.pack_build(build)
+            (build / '0x40000.json').write_text('{}\n', newline='\n')
+            (root / 'findings').mkdir()
+            (root / 'findings/a.md').write_text('x')
+            evidence = [f'reports/b/{name}' for name in names] + ['reports/b/0x40000.json', 'reports/b/0x50000.json',
+                                                                  'reports/b/0x1000.json', 'findings/a.md']
+            functions = [{'evidence': name} for name in evidence] + [{'evidence': None}, {}]
+            unpacked = []
+            real = record_store.lzma.decompress
+            record_store._cache.clear()
+            with mock.patch.object(record_store, 'CACHE_SHARDS', 1), \
+                    mock.patch.object(record_store.lzma, 'decompress', lambda blob: unpacked.append(1) or real(blob)):
+                found = check._record_evidence_exists(functions, root)
+            self.assertEqual(len(unpacked), 3)  # shards 000, 002 and 003
+            self.assertEqual(sorted(found), sorted(n for n in set(evidence) if n.startswith('reports/')))
+            record_store._cache.clear()
+            for name, exists in found.items():
+                self.assertEqual(exists, record_store.is_file(root / name), name)
+            self.assertEqual([found[n] for n in ('reports/b/0x40000.json', 'reports/b/0x50000.json')], [True, False])
 
 
 if __name__ == '__main__':
