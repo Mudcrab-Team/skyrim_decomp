@@ -17,7 +17,7 @@ jobs:
           path: |
             .git/objects
             .git/refs
-          key: exp2-objects-${{ github.run_id }}
+          key: exp3-objects-${{ github.run_id }}
   cached:
     needs: control
     runs-on: ubuntu-latest
@@ -28,10 +28,12 @@ jobs:
           path: |
             .git/objects
             .git/refs
-          key: exp2-objects-${{ github.run_id }}
+          key: exp3-objects-${{ github.run_id }}
       - run: |
           git init -q .
           git remote add origin "https://github.com/${{ github.repository }}"
+          git update-ref refs/heads/seed refs/remotes/origin/main
+          git symbolic-ref HEAD refs/heads/seed
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 0
