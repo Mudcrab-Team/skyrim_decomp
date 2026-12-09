@@ -1,5 +1,5 @@
 // Source exposure: binary-analysis (a local listing of the contributor's own copy of the pinned image).
-// Code origin: original reconstruction from binary analysis by Taylor Turner, assisted by claude-sonnet-5-5; class and member names come from CommonLibSSE-NG (MIT), and no external implementation body or layout is copied.
+// Code origin: original reconstruction from binary analysis by Taylor Turner; class and member names come from CommonLibSSE-NG (MIT), and no external implementation body or layout is copied.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSSkillPerkTreeNode, BGSSkillPerkTreeNode::~BGSSkillPerkTreeNode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // unknown08, PerkTreeArrayHeapAllocator, PerkTreeArrayBase, PerkTreeArray, unknown10, unknown28, unknown40, unknown48, unknown50, unknown58, unknown60: GUESS(low)

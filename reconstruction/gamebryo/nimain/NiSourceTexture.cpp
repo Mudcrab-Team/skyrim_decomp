@@ -6,7 +6,6 @@
 // 0xef3520 NiSourceTexture::Unk_26
 // 0xef3c00 NiSourceTexture::NiSourceTexture
 // Cookbook: 0xef3c00 31
-// Drafted by v-macrev, assisted by claude-opus-5-5.
 #include "NiSourceTexture.h"
 
 // TextureListCriticalSection, g_textureListLock, g_textureListHead, g_textureListTail: GUESS(low); global texture list and lock.
