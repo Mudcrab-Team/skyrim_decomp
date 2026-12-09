@@ -5,7 +5,6 @@
 // Adapted bodies: none
 #include "Actor_6923d0.h"
 
-// Without cached values, calculates the actor's jog speed; returns the cached jog speed when its flag is set, otherwise calculates and caches it.
 // Returns the current process's cached jog speed, or calculates it when there is no process.
 float Actor::GetJogSpeed() const
 {

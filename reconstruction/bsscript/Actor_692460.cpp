@@ -5,7 +5,6 @@
 // Adapted bodies: none
 #include "Actor_692460.h"
 
-// Without cached values, calculates the actor's fastWalk speed; returns the cached fastWalk speed when its flag is set, otherwise calculates and caches it.
 // Returns the current process's cached fastWalk speed, or calculates it when there is no process.
 float Actor::GetFastWalkSpeed() const
 {

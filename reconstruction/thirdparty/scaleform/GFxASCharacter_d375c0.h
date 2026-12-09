@@ -67,7 +67,8 @@ struct GeometryRecordd375c0
     // statistics id the record is allocated under
     static constexpr std::uint32_t kGeometryStatId = 0x143;
 
-    // noexcept: the target tests the allocation for null before it copies into it
+    // noexcept: the heap returns null when it runs out of memory instead of throwing, so a new expression
+    // through this allocator checks the result before constructing
     static void* operator new(std::size_t size, const void* owner) noexcept
     {
         AllocInfo info(kGeometryStatId);

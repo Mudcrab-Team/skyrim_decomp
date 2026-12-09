@@ -11,6 +11,7 @@ void GFxASCharacter::StoreGeometryd375c0(const GeometryRecordd375c0& source)
     if (geometry) {
         *geometry = source;
     } else {
+        // this is the owner the heap attributes the allocation to, not the storage
         geometry = new (this) GeometryRecordd375c0(source);
     }
 }
