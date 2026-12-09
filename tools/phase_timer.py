@@ -43,7 +43,7 @@ class PhaseTimer:
         return time.monotonic() - self._start
 
     def summary(self):
-        return {name: round(seconds, 2) for name, seconds in self.phases.items() if seconds >= 0.005}
+        return {name: round(seconds, 2) for name, seconds in self.phases.items()}
 
     def line(self):
         parts = ', '.join(f'{name} {seconds:.1f}s' for name, seconds in sorted(
