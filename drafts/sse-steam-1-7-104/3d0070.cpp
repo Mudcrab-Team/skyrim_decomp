@@ -7,8 +7,8 @@
 #include "include/3d0070/TESQuest_3d0070.h"
 
 // Walks the objective list. An objective with flag bit 0 clear starts the array afresh; one with the
-// bit set is appended. The given objective is kept (alone, unless the array already holds entries and
-// its bit is set), and the walk stops at the first later objective with the bit clear.
+// bit set is appended. The given objective replaces the array's contents when the array is empty or its
+// bit is clear, and is not added otherwise; the walk stops at the first later objective with the bit clear.
 void TESQuest::CollectObjectives3d0070(BSTArray<BGSQuestObjective*>& shown, BGSQuestObjective* objective)
 {
     bool passed = false;
