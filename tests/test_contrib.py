@@ -15,6 +15,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 import unittest.mock
 
@@ -24,6 +25,8 @@ sys.path.insert(0, str(ROOT / 'tools'))
 import contrib  # noqa: E402
 import lint_reconstruction  # noqa: E402
 import synthetic_pecoff as sp  # noqa: E402
+
+SHARD_TEST_CLASSES = True
 
 STUB = json.dumps([sys.executable, str(ROOT / 'tests' / 'stub_cl.py')])
 TARGET = json.loads((ROOT / 'builds/target.json').read_text())
@@ -412,6 +415,11 @@ class ClaimTests(Base):
         self.assertEqual(code, 0)
         self.assertEqual(gh.comments, [7])
 
+    def test_old_open_pull_request_is_not_lapsed(self):
+        pr = dict(item('someone', 72, 7), pull_request=True)
+        mine, fresh, stale = contrib.claim_state([pr], 'me')
+        self.assertEqual((mine, fresh, stale), ([], [pr], []))
+
     def test_own_claim_is_reused(self):
         gh = FakeGitHub({MAPPED: [item('me', 30)]})
         code, out = self.run_claim(gh)
@@ -754,7 +762,8 @@ class CompareTests(Base):
         self.assertEqual(code, default_code)
         self.assertEqual(data['functions'], default_data['functions'])
         self.assertEqual(data['comparator'], default_data['comparator'])
-        self.assertTrue((shared / f'contrib/diagnostics/contrib-synthetic-{sp.LAYOUT[sp.FUNCTION]:x}.json').is_file())
+        kept = shared / f'contrib/diagnostics/contrib-synthetic-{sp.LAYOUT[sp.FUNCTION]:x}'
+        self.assertEqual(len(list(kept.glob('run-*/diagnostics.json'))), 1)
         self.assertTrue(Path(data['private_dir']).is_relative_to(shared))
         # A failure must also agree with the default path, not merely a successful fixture.
         code = bytearray(sp.CODE)
@@ -767,6 +776,75 @@ class CompareTests(Base):
         code, data, _ = contrib.run_compare(ctx, 'contrib-synthetic')
         self.assertEqual((code, data['functions']), (default_code, default_data['functions']))
         self.assertEqual(code, contrib.FAILED)
+
+    def second_variant(self):
+        """A copy of the fixture whose image and manifest carry a different function body."""
+        repo, private = self.tmp / 'repo-b', self.tmp / 'private-b'
+        shutil.copytree(self.repo, repo)
+        shutil.copytree(self.private, private)
+        code = bytearray(sp.CODE)
+        code[0x17] = 2  # Synthetic add operand differs, with the same instruction shape.
+        inputs = sp.inputs(image=sp.pe_image(code=bytes(code)))
+        image = self.tmp / 'image-b.pe'
+        image.write_bytes(inputs['image_bytes'])
+        (repo / 'builds/target.json').write_text(json.dumps(dict(inputs['manifest'], version='synthetic', store='none')))
+        return contrib.Ctx(repo=repo, private=private, interactive=False, as_json=True,
+                           env=dict(self.ctx_.env, SR_SKYRIM_EXE=str(image)))
+
+    def test_overlapping_comparisons_of_one_task_do_not_share_diagnostics(self):
+        """Two comparisons of the same synthetic task id and RVA, one against a different image and
+        manifest, are held between writing their flat task and launching the comparator. Each must still
+        read its own task: the first passes and the second is rejected for its code bytes."""
+        import threading
+        import verify_function
+        ctx_b = self.second_variant()
+        both_written = threading.Barrier(2, timeout=30)
+        real = subprocess.run
+        outcomes, errors = {}, []
+
+        class Shim:
+            def __getattr__(self, name):
+                return getattr(subprocess, name)
+
+            @staticmethod
+            def run(cmd, *args, **kwargs):
+                if '--task' in cmd:
+                    both_written.wait()
+                return real(cmd, *args, **kwargs)
+
+        def compare(name, ctx):
+            try:
+                code, data, _ = contrib.run_compare(ctx, 'contrib-synthetic', retry=False)
+                outcomes[name] = (code, data['functions'][0]['reason'])
+            except Exception as exc:  # noqa: BLE001 - reported by the assertion below
+                errors.append(f'{name}: {type(exc).__name__}: {exc}')
+
+        with unittest.mock.patch.object(verify_function, 'subprocess', Shim()):
+            threads = [threading.Thread(target=compare, args=item) for item in (('a', self.ctx_), ('b', ctx_b))]
+            for thread in threads:
+                thread.start()
+            for thread in threads:
+                thread.join()
+        self.assertEqual(errors, [])
+        self.assertEqual(outcomes['a'], (contrib.OK, 'all-checks-passed'))
+        self.assertEqual(outcomes['b'], (contrib.FAILED, 'code-byte-mismatch'))
+
+    def test_each_invocation_gets_its_own_diagnostics_folder(self):
+        first = contrib.invocation_diagnostics(self.tmp, 'task-1')
+        second = contrib.invocation_diagnostics(self.tmp, 'task-1')
+        self.assertNotEqual(first.parent, second.parent)
+        self.assertTrue(first.parent.is_dir() and second.parent.is_dir())
+        self.assertEqual(first.parent.parent, second.parent.parent)
+
+    def test_stale_invocation_folders_are_pruned_and_fresh_ones_kept(self):
+        first = contrib.invocation_diagnostics(self.tmp, 'task-1')
+        stale = first.parent
+        age = time.time() - contrib.DIAGNOSTICS_KEEP_SECONDS - 60
+        os.utime(stale, (age, age))
+        fresh = contrib.invocation_diagnostics(self.tmp, 'task-1')
+        again = contrib.invocation_diagnostics(self.tmp, 'task-1')
+        self.assertFalse(stale.exists())
+        self.assertTrue(fresh.parent.is_dir() and again.parent.is_dir())
 
     def test_shared_compare_keeps_diagnostics_containment(self):
         import verify_function
@@ -849,6 +927,31 @@ class TaskRoutingTests(Base):
             self.assertEqual(lint_reconstruction.lint_file(self.repo, path, 'toy', skeleton_ok=True), [])
         task = json.loads((self.private / 'tasks' / result['task'] / 'task.json').read_text())
         self.assertEqual(task['functions'][0]['community_name'], 'RunExample')
+
+    def test_start_never_waits_for_input_on_a_terminal(self):
+        # An agent harness on a pseudo-terminal looks interactive; a prompt there waited 14 hours.
+        fn = {'id': 'toy-free', 'build_id': 'toy', 'rva': 0x1234, 'size': 1, 'name': 'RunExample',
+              'status': 'mapped', 'name_origin': 'SYMBOLS(tesv-2013-map)'}
+        report = self.repo / 'reports/toy/symbol-map.json'
+        report.parent.mkdir(parents=True)
+        report.write_text('{"symbols": {}}')
+        args = contrib.parser().parse_args(['start', '0x1234', '--no-branch', '--drafted-by', 'tester'])
+        self.ctx_.interactive = True
+
+        class Unreadable:
+            def __getattr__(self, name):
+                raise AssertionError(f'start used stdin.{name}')
+
+        with unittest.mock.patch.object(contrib, 'inventory', return_value={'functions': [fn]}), \
+                unittest.mock.patch.object(contrib, 'target_manifest', return_value={'build_id': 'toy'}), \
+                unittest.mock.patch.object(contrib, 'require_exe', return_value={'path': self.tmp / 'image'}), \
+                unittest.mock.patch.object(contrib, 'write_pack', return_value=(self.tmp / 'pack', {})), \
+                unittest.mock.patch('x64_lookup.hints', return_value=({}, [])), \
+                unittest.mock.patch('builtins.input', side_effect=AssertionError('start asked a question')), \
+                unittest.mock.patch.object(sys, 'stdin', Unreadable()):
+            code, result, _ = contrib.start(self.ctx_, args, quiet=True)
+        self.assertEqual(code, contrib.OK)
+        self.assertIn('SKELETON_TODO_CODE_ORIGIN', (self.repo / result['created'][1]).read_text())
 
     def test_start_targets_the_claimed_unit_instead_of_the_other_class_task(self):
         task = self.private / 'tasks/contrib-owner'
@@ -1358,7 +1461,7 @@ class JoinPageTests(unittest.TestCase):
         data = contrib.inventory(ROOT)
         page = render_join(data, 'synthetic-revision')
         matched = sum(f['status'] == 'matched' for f in data['functions'])
-        self.assertIn(f'{matched} accepted', page)
+        self.assertIn(f'{matched:,} accepted', page)
         self.assertNotIn('%', page.split('<main>')[1].split('</main>')[0].replace('100%', ''))
 
 
