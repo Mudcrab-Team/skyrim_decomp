@@ -131,8 +131,10 @@ def main(argv=None):
                 return 0
             if subprocess.check_output(['git', 'rev-parse', '--is-shallow-repository'], cwd=ROOT).strip() == b'true':
                 head = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT).decode().strip()
+                fetched = time.monotonic()
                 subprocess.run(['git', 'fetch', '--no-tags', '--no-filter', '--unshallow', 'origin', head],
                                cwd=ROOT, check=True)
+                print(f'TIMING history fetch {time.monotonic() - fetched:.0f}s', file=sys.stderr)
         except (ValueError, OSError, subprocess.CalledProcessError) as exc:
             print(f'FAIL: {exc}', file=sys.stderr)
             return 1
@@ -151,7 +153,10 @@ def full_check():
             for name in filter(None, names):
                 if not (draft_bundle.owner(name) or giveup.RECORD_FILE.fullmatch(name)):
                     raise ValueError('unexpected path under drafts/ or data/giveups/')
+            listed = time.monotonic()
             problems = giveup.git_pair_problems(ROOT, names, 'HEAD', 'HEAD')
+            print(f'TIMING draft and give-up pairs ({len(names)} files) {time.monotonic() - listed:.0f}s '
+                  f'after {listed - started:.0f}s', file=sys.stderr)
             if problems:
                 for name, codes in problems:
                     print(f'{name}: {", ".join(codes)}', file=sys.stderr)
