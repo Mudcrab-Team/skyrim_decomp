@@ -6,7 +6,6 @@
 // 0x170840 ExtraDataList::Function170840
 // 0x167ae0 ExtraDataList::Function167ae0
 // Adapted bodies: none
-// Drafted by v-macrev, assisted by claude-sonnet-5-5.
 #include "ExtraDataList.h"
 
 namespace ResearchLayouts {

@@ -11,7 +11,7 @@ namespace ResearchLayouts {
 class BGSScene; class BGSLocation; class TESGlobal; class BGSAcousticSpace;
 class REFR_LIGHT; class MapMarkerData; class REFR_LOCK; class BGSLocationRefType;
 class TESObjectREFR; class TESObjectCELL; class EnableStateChildren; class BGSKeyword;
-class TESFileArray; class TESBoundObject; class LOADED_REF_DATA; class BSExtraData; using ObjectRefHandle = std::uint32_t;
+class TESFileArray; class TESBoundObject; class LOADED_REF_DATA; class BSExtraData; class RefrPrefix; class CellPrefix; using ObjectRefHandle = std::uint32_t;
 struct PresenceBitfield;
 enum class OBJECT_ACTION;
 // Prefix stand-ins: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -94,6 +94,48 @@ public:
     std::uint8_t pad44[0x128 - 0x44];
     TESForm* worldSpace;
 };
+class NiRefObject { public: virtual ~NiRefObject(); virtual void DeleteThis(); volatile std::uint32_t refCount; std::uint32_t pad0C; };
+class BSHandleRefObject : public NiRefObject {};
+class BSAnimationGraphEventSink { public: virtual ~BSAnimationGraphEventSink(); };
+class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder(); };
+struct NiPoint3 { float x; float y; float z; };
+struct OBJ_REFR { TESBoundObject* objectReference; NiPoint3 angle; NiPoint3 location; };
+static_assert(sizeof(OBJ_REFR) == 0x20, "OBJ_REFR prefix");
+struct BSFixedString { const char* data; };
+class TESFullName { public: virtual ~TESFullName(); BSFixedString fullName; };
+class BSSpinLock { public: volatile std::uint32_t owningThread; volatile std::uint32_t lockCount; };
+class BSReadWriteLock { public: volatile std::uint32_t writerThread; volatile std::uint32_t lock; void Lock(); void Unlock(); };
+class BaseExtraList { public: virtual ~BaseExtraList(); BSExtraData* data; PresenceBitfield* presence; };
+class ExtraDataList { public:
+void ForceEditorLocation(BGSLocation*); BGSScene* GetCurrentScene() const; void SetCurrentScene(BGSScene*);
+TESGlobal* GetGlobal() const;
+unsigned int GetDetachTime() const;
+BGSAcousticSpace* GetAcousticSpace() const;
+REFR_LIGHT* GetMagicLightData() const;
+OBJECT_ACTION GetAction() const;
+bool HasAction(unsigned int flags) const;
+TESObjectREFR* GetActionReference() const;
+TESForm* GetOwner();
+MapMarkerData* GetMapMarkerData() const;
+REFR_LOCK* GetLock() const;
+TESObjectREFR* GetMultiBoundRef() const;
+BGSLocationRefType* GetLocationRefType() const;
+TESForm* GetEmittanceSource() const;
+TESObjectREFR* GetRandomTeleportMarker() const;
+bool IsOppositeEnableState() const;
+EnableStateChildren* GetEnableStateChildren() const;
+TESObjectREFR* GetLinkedRef(BGSKeyword* keyword);
+    BaseExtraList list;
+    BSReadWriteLock lock;
+    unsigned int Function1573b0() const;
+    bool Function1573e0(unsigned int type) const;
+    void Function170720(TESForm* target);
+    void Function170840(RefrPrefix* object);
+    void Function167ae0(RefrPrefix* owner);
+    BSExtraData* GetByType(unsigned int kind) const;
+    void DropLinkedRefChild167cf0(const ObjectRefHandle& child, BGSKeyword* keyword);
+};
+
 class RefrPrefix : public TESForm {
 public:
     virtual void Unk_3B();
@@ -198,47 +240,6 @@ public:
     RefrPrefix* ptr128;
 };
 
-class NiRefObject { public: virtual ~NiRefObject(); virtual void DeleteThis(); volatile std::uint32_t refCount; std::uint32_t pad0C; };
-class BSHandleRefObject : public NiRefObject {};
-class BSAnimationGraphEventSink { public: virtual ~BSAnimationGraphEventSink(); };
-class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder(); };
-struct NiPoint3 { float x; float y; float z; };
-struct OBJ_REFR { TESBoundObject* objectReference; NiPoint3 angle; NiPoint3 location; };
-static_assert(sizeof(OBJ_REFR) == 0x20, "OBJ_REFR prefix");
-struct BSFixedString { const char* data; };
-class TESFullName { public: virtual ~TESFullName(); BSFixedString fullName; };
-class BSSpinLock { public: volatile std::uint32_t owningThread; volatile std::uint32_t lockCount; };
-class BSReadWriteLock { public: volatile std::uint32_t writerThread; volatile std::uint32_t lock; void Lock(); void Unlock(); };
-class BaseExtraList { public: virtual ~BaseExtraList(); BSExtraData* data; PresenceBitfield* presence; };
-class ExtraDataList { public:
-void ForceEditorLocation(BGSLocation*); BGSScene* GetCurrentScene() const; void SetCurrentScene(BGSScene*);
-TESGlobal* GetGlobal() const;
-unsigned int GetDetachTime() const;
-BGSAcousticSpace* GetAcousticSpace() const;
-REFR_LIGHT* GetMagicLightData() const;
-OBJECT_ACTION GetAction() const;
-bool HasAction(unsigned int flags) const;
-TESObjectREFR* GetActionReference() const;
-TESForm* GetOwner();
-MapMarkerData* GetMapMarkerData() const;
-REFR_LOCK* GetLock() const;
-TESObjectREFR* GetMultiBoundRef() const;
-BGSLocationRefType* GetLocationRefType() const;
-TESForm* GetEmittanceSource() const;
-TESObjectREFR* GetRandomTeleportMarker() const;
-bool IsOppositeEnableState() const;
-EnableStateChildren* GetEnableStateChildren() const;
-TESObjectREFR* GetLinkedRef(BGSKeyword* keyword);
-    BaseExtraList list;
-    BSReadWriteLock lock;
-    unsigned int Function1573b0() const;
-    bool Function1573e0(unsigned int type) const;
-    void Function170720(TESForm* target);
-    void Function170840(RefrPrefix* object);
-    void Function167ae0(RefrPrefix* owner);
-    BSExtraData* GetByType(unsigned int kind) const;
-    void DropLinkedRefChild167cf0(const ObjectRefHandle& child, BGSKeyword* keyword);
-};
 
 static_assert(sizeof(BaseExtraList) == 0x18, "AE BaseExtraList representation");
 static_assert(offsetof(ExtraDataList, lock) == 0x18, "observed list lock offset");

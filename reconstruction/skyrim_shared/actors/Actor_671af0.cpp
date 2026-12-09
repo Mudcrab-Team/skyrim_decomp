@@ -1,4 +1,4 @@
-// Source exposure: mixed. Existing bodies were drafted by claude-sonnet-5-5 from the pinned image.
+// Source exposure: mixed
 // Code origin: original reconstruction from the pinned image and community declarations; GetMountInteraction from the listing and the CrashLogger PDB name.; the seven added Actor functions from the listings and the CrashLogger and FO4 names
 // Adapted bodies: none in this change.
 // FindOutfitExtra: GUESS(low); callee of HasOutfitItems.
