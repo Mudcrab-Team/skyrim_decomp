@@ -12,11 +12,13 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
+import time
 
 import build_site
 import check
 import draft_bundle
 import giveup
+import tool_closure
 from check import ROOT
 
 
@@ -63,10 +65,29 @@ def resolve_pr_base(event_base, event_head=None):
     return first_parent
 
 
+def check_closure():
+    """Fail if this process loaded a tools file that tool_closure says no check can execute.
+
+    The closure decides which tools edits skip the full check, so a file the check really used but
+    the closure missed would let such an edit through unchecked. Forked checks and the trend
+    process are not visible here; the latter is a closure root and the former run check.py code.
+    """
+    tools = (ROOT / 'tools').resolve()
+    allowed = {(tools / name).resolve() for name in tool_closure.closure(tools, tool_closure.SITE_ROOTS)}
+    loaded = {Path(m.__file__).resolve() for m in list(sys.modules.values())
+              if getattr(m, '__file__', None) and tools in Path(m.__file__).resolve().parents}
+    unexpected = sorted(p.relative_to(tools).as_posix() for p in loaded - allowed)
+    if unexpected:
+        raise ValueError('tools/tool_closure.py misses files this check loaded (' + ', '.join(unexpected) +
+                         '); extend the closure so edits to them take the full check')
+
+
 def scoped_pr_paths(base):
     """Return changed files only if no validator, source, metadata or site input changed."""
     # These entry points are exercised by the test suite. Everything else under tools/
-    # can affect validation or site generation and takes the complete path.
+    # can affect validation or site generation and takes the complete path, unless it is
+    # a Python file that nothing the check imports can load (tool_closure): such a file
+    # never runs during validation or the site build, and the test job covers it.
     independent_tools = {'tools/ci_check.py', 'tools/merge_tooling_pr.py', 'tools/test_suite.py',
                          'tools/pr_bot.py', 'tools/pr_bot_deploy.py', 'tools/pr_bot_service.py'}
     first_parent = git_out('rev-parse', 'HEAD^1')
@@ -74,10 +95,24 @@ def scoped_pr_paths(base):
         raise ValueError('PR base is not the first parent of the checked-out merge commit')
     changed = subprocess.check_output(['git', 'diff', '--no-renames', '--name-only', '-z', base, 'HEAD'],
                                       cwd=ROOT).decode().split('\0')[:-1]
-    if len(changed) <= 500 and all(path in independent_tools or path.startswith(('tests/', '.github/workflows/'))
-                                   for path in changed):
-        return changed
-    return None
+    if len(changed) > 500:
+        return None
+    outside = None
+
+    def independent(path):
+        nonlocal outside
+        if path in independent_tools or path.startswith(('tests/', '.github/workflows/')):
+            return True
+        if not (path.startswith('tools/') and path.endswith('.py') and (ROOT / path).is_file()):
+            return False
+        if outside is None:
+            tools = ROOT / 'tools'
+            inside = tool_closure.closure(tools, tool_closure.SITE_ROOTS)
+            outside = {p.relative_to(ROOT).as_posix() for p in tool_closure.python_files(tools)
+                       if p.relative_to(tools).as_posix() not in inside}
+        return path in outside
+
+    return changed if all(independent(path) for path in changed) else None
 
 
 def main(argv=None):
@@ -105,6 +140,7 @@ def main(argv=None):
 
 
 def full_check():
+    started = time.monotonic()
     with tempfile.TemporaryDirectory() as tmp:
         rows = os.path.join(tmp, 'trend-rows.json')
         trend = subprocess.Popen([sys.executable, str(Path(__file__).with_name('build_model_trend.py')),
@@ -121,6 +157,7 @@ def full_check():
                     print(f'{name}: {", ".join(codes)}', file=sys.stderr)
                 raise ValueError(f'{len(problems)} draft or give-up file(s) refused')
             count, _ = check.run(then=lambda data: build_after(data, trend, rows))
+            check_closure()
         except (ValueError, KeyError, TypeError, OSError, subprocess.CalledProcessError) as exc:
             print(f'FAIL: {exc}', file=sys.stderr)
             return 1
@@ -129,6 +166,7 @@ def full_check():
                 trend.kill()
             trend.wait()
     print(f'PASS: metadata and {count} tracked files. No Skyrim byte comparison performed.')
+    print(f'TIMING full check {time.monotonic() - started:.0f}s', file=sys.stderr)
     return 0
 
 
