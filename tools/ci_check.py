@@ -188,9 +188,12 @@ def full_check():
 
 
 def build_after(data, trend, rows):
+    waited = time.monotonic()
     if trend.wait() != 0:
         raise ValueError('trend history failed')
+    built = time.monotonic()
     build_site.build(data, rows)
+    print(f'TIMING trend wait {built - waited:.0f}s, site build {time.monotonic() - built:.0f}s', file=sys.stderr)
 
 
 if __name__ == '__main__':
