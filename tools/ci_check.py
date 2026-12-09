@@ -165,7 +165,10 @@ def full_check():
             for name in filter(None, names):
                 if not (draft_bundle.owner(name) or giveup.RECORD_FILE.fullmatch(name)):
                     raise ValueError('unexpected path under drafts/ or data/giveups/')
+            listed = time.monotonic()
             problems = giveup.git_pair_problems(ROOT, names, 'HEAD', 'HEAD')
+            print(f'TIMING draft and give-up pairs ({len(names)} files) {time.monotonic() - listed:.0f}s '
+                  f'after {listed - started:.0f}s', file=sys.stderr)
             if problems:
                 for name, codes in problems:
                     print(f'{name}: {", ".join(codes)}', file=sys.stderr)
