@@ -97,6 +97,10 @@ blocks; list what you find as `naming_findings` and still approve.
    - no byte steering: no nonsensical control flow, dead code, helper, attribute or intrinsic
      whose only plausible reason is forcing bytes; a justification comment that is not a reason a
      programmer had counts here;
+   - exception: an inline `noexcept` helper around a call is not byte steering when its
+     `// noexcept:` comment cites a terminate state in the target's exception data and its name is
+     labelled `GUESS(low)` (`docs/code-rules.md`, R38; `docs/authorizations.md`, Notes). Codegen-only
+     `noinline` stays steering;
    - named unknown members (for example `std::uint64_t unk10;`) at their offsets are acceptable for
      regions the reviewed function does not access. Reject only when a field the function reads or
      writes is hidden in opaque storage, a byte array or filler, or when one big array stands in for
@@ -112,14 +116,20 @@ blocks; list what you find as `naming_findings` and still approve.
    `momusdigital/fnv_decomp@2b07cb3e` or `momusdigital/f3_decomp@f5bac1b5` (allowed by maintainer decision), no leaked or proprietary
    material. The source header states provenance and source exposure, and what it says about
    origin and licence is true. Start from the packet's `body origin` list and its per-function
-   `community/sibling body similarity` line: every `adapted` body must be named in the unit
+   `community/sibling body similarity` line: every `similar` body must be named in the unit
    header with its upstream file, revision and licence (NG: MIT, with NG's notice kept in the file as the one-line `SPDX-License-Identifier: MIT (... Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)`, which is the whole notice the header policy asks for; do not reject because the full licence text was removed;
    powerof3: GPL-3.0; FNV: a `Sibling source:` line), and a header claim about what is not copied
-   must be true. `trivial` bodies need no statement; a body that is one `return` of comparisons and `&&`/`||`/`!` over parameters, members and literals counts as trivial.
+   must be true. `similar` is a token-similarity measure, not a finding of adaptation: a header that
+   names the resemblance and says the upstream body was not opened (the tool prints `declares it
+   not opened`) does not contradict a `similar` hit, and is judged like any other claim, against the
+   unit and the upstream body. A `short helper` hit (a spin lock unlock, refcount or small vector
+   operator) has few natural spellings, so a close match is weak evidence of copying on its own.
+   `trivial` bodies need no statement; a body that is one `return` of comparisons and `&&`/`||`/`!` over parameters, members and literals counts as trivial.
    Admitted Reviewers are authorized to read the FNV source and local index for this comparison (see `docs/authorizations.md`, Notes).
    Open the FNV function the pack or `.local/analysis/fnv_index.jsonl` lists for each reviewed
    function and compare; reuse without a `Sibling source:` line, or a false origin or licence
-   statement, is a blocking provenance ground.
+   statement, is a blocking provenance ground. The siblings' own reconstructions in their Havok and Gamebryo folders (for example FNV `src/gamebryo2.2/`, F3 `bshavok/` and `gamebryo/`) are the decomp contributors' work and are transplanted like any other sibling code under the same `SIBLING(...)` label; only original Havok/Gamebryo SDK source and material the sibling itself tags as taken from it stay excluded (`docs/authorizations.md`, Notes); never reject a declared,
+   correctly labelled body for coming from such a folder.
 3. **Report binding.** The report's source revision (the digest you computed with
    `tools/source_digest.py`), recipe, compiler hash and target image hash agree with the files you
    hashed and with `builds/target.json`; the second-host reproduction is present;
@@ -132,8 +142,9 @@ blocks; list what you find as `naming_findings` and still approve.
    `SIBLING`, `CRASHLOGGER_PDB`, `SYMBOLS`, `EXE_RTTI`, `OBSERVED`, `GUESS`, `STANDIN`) and each label is true. A
    `CRASHLOGGER_PDB(59818@<version>)` name is a known source like `COMMUNITY`, not evidence of identity; copying
    names in bulk from the PDB or its output into a unit outside the generated directory is a hygiene ground. A
-   `SYMBOLS(<source-id>)` name is the same kind of source (a sibling build's member name, never identity); an
-   address, type, decorated name or object-file list from those files in a unit is a hygiene ground. Unlabelled
+   `SYMBOLS(<source-id>)` name is the same kind of source (a sibling build's member name, never identity). Names,
+   prototypes and types derived from those files may be used and committed (`docs/authorizations.md`, Notes); only
+   a map or PDB address, a raw symbol listing or an excerpt of those files in a unit is a hygiene ground. Unlabelled
    community names, a missing or imperfect `SIBLING` label on a name, `GUESS` where a community
    or sibling name exists, placeholder naming, dead declarations that compile to nothing, header
    or comment wording and missing notes go in `naming_findings`, one short line each, at most 20
@@ -142,8 +153,8 @@ blocks; list what you find as `naming_findings` and still approve.
 7. **PDB agreement (not blocking).** The packet and the binding sheet list the PDB facts held for each function
    (CrashLogger prototype, name and size; the 2013 map's name, prototype and object file; the Fallout 4 layout).
    When a prototype, name or size exists, the reconstruction has to agree with it or say in a comment or the
-   handoff why it does not (another build, a shared `this`, inlining). A silent disagreement is a naming finding;
-   an agreement is not evidence of identity, and a byte match remains the only acceptance.
+   handoff why it does not (another build, a shared `this`, inlining). A silent disagreement is a naming finding,
+   never a reject reason; an agreement is not evidence of identity, and a byte match remains the only acceptance.
 
 For a change to the comparator, the validator's gate logic or the acceptance rule, review instead
 whether it keeps every existing fail-closed check, has tests for the new behaviour (including
