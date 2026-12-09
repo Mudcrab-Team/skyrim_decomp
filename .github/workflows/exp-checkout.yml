@@ -1,0 +1,38 @@
+name: exp-checkout
+on:
+  pull_request:
+    paths: ['.github/workflows/exp-checkout.yml']
+permissions:
+  contents: read
+jobs:
+  control:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+      - run: du -sh .git/objects; git count-objects -vH
+      - uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: .git/objects
+          key: exp-objects-${{ github.run_id }}
+  cached:
+    needs: control
+    runs-on: ubuntu-latest
+    steps:
+      - id: restore
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: .git/objects
+          key: exp-objects-${{ github.run_id }}
+      - run: |
+          git init -q .
+          git remote add origin "https://github.com/${{ github.repository }}"
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+      - run: |
+          git count-objects -vH
+          git rev-parse --is-shallow-repository
+          git config --get-regexp 'remote\..*promisor' || echo no-promisor
+          git fsck --connectivity-only --no-dangling 2>&1 | tail -3
