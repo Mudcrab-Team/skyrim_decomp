@@ -11,6 +11,9 @@
 // Code origin: Function75d390 original reconstruction from the pinned listing and community declarations (names only); no adapted body; original; Slot8 from template and Function1e6030 from the listing
 // 0x756cb0 PlayerCharacter::Function756cb0
 // 0x697450 PlayerCharacter::Function697450
+// 0x9d1a40 PlayerCharacter::Function9d1a40
+// 0x6972a0 PlayerCharacter::Function6972a0
+// 0x758680 PlayerCharacter::Function758680
 // Function697450, Node697450, g_collectedNodes, g_collectedNodeCount: GUESS(low)
 #include "PlayerCharacter.h"
 // Slot8: GUESS(low); method name inferred from vtable owner and slot

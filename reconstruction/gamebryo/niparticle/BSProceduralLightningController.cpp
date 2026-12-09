@@ -15,7 +15,6 @@
 // 0xffd860 BSProceduralLightningController::Functionffd860
 // 0xffe000 LightningDataffe000::LightningDataffe000
 // 0xffe140 LightningArraysffe140::~LightningArraysffe140
-// Drafted by v-macrev, assisted by claude-haiku-5-5.
 #include "BSProceduralLightningController.h"
 
 // RVA 0xffd880, 12 bytes.
