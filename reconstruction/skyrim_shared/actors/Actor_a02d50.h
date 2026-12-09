@@ -5,6 +5,8 @@
 // Actor, TESObjectREFR, TESForm, VM: EXE_RTTI
 // TESObjectREFR::extraList, TESForm::formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Handle32, ExtraDataList::Function172010, TESObjectREFR::Function2f60c0, Actor::Function6abc00, g_invalidHandle: GUESS(low)
+// ExtraDataList::data, ExtraDataList::presence, ExtraDataList::lock: GUESS(low); laid out like the community BaseExtraList and BSReadWriteLock
+// ExtraDataList::vftable: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -23,13 +25,27 @@ struct Handle32
     std::uint32_t value;
 };
 
+class BSExtraData;
+struct PresenceBitfield;
+
+class BSReadWriteLock
+{
+public:
+    std::uint32_t writerThread;  // 00
+    std::uint32_t lock;          // 04
+};
+
 class ExtraDataList
 {
 public:
     void Function172010(Handle32 a_handle);
 
-    std::uint8_t data[0x18];
+    std::uint8_t vftable[0x8];     // 00
+    BSExtraData* data;             // 08
+    PresenceBitfield* presence;    // 10
+    BSReadWriteLock lock;          // 18
 };
+static_assert(sizeof(ExtraDataList) == 0x20, "extra list size");
 
 class TESForm
 {
@@ -63,3 +79,4 @@ namespace papyrus
         static void SetVehicle(VM* a_vm, std::uint32_t a_stackId, ::Actor* a_self, TESObjectREFR* a_vehicle);
     };
 }
+

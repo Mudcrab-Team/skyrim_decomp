@@ -6,11 +6,12 @@
 
 bool Actor::Function6be200()
 {
-    if (static_cast<std::uint8_t>(flags204 >> 1) & 1) {
+    std::uint8_t shifted = flags204 >> 1;
+    if (shifted & 1) {
         bool found;
         {
-            ExtraList* list = &extraList;
-            ExtraListLockGuard guard(&list->lock);
+            ExtraDataList* list = &extraList;
+            BSReadLockGuard guard(list->lock);
             found = list->HasType(0xA9);
         }
         if (found) {
@@ -19,3 +20,4 @@ bool Actor::Function6be200()
     }
     return false;
 }
+
