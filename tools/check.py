@@ -783,9 +783,8 @@ _WORK = None
 
 def _shard_key(fn):
     """The record shard an entry's validation reads first; '' for an entry without a record."""
-    found = record_store.split(fn['report']) if isinstance(fn.get('report'), str) else None
-    kind = record_store.shard_of(found[1]) if found else None
-    return f'{found[0]}/{kind[0]}-{kind[1]}' if kind else ''
+    report = fn.get('report')
+    return record_store.shard_key(Path(report))[0] if isinstance(report, str) else ''
 
 
 def _shard_groups(entries):

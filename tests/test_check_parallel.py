@@ -182,7 +182,7 @@ class ShardOrder(unittest.TestCase):
         self.assertTrue(all(len(pids) == 1 for pids in visits.values()), visits)
 
     def test_shard_key_follows_the_record_the_entry_names(self):
-        self.assertEqual(check._shard_key({'report': 'reports/b/0x1f0000.json'}), 'reports/b/match-01f')
+        self.assertEqual(check._shard_key({'report': 'reports/b/0x1f0000.json'}), 'reports/b/packs/match-01f.xz')
         self.assertEqual(check._shard_key({'report': None}), '')
         self.assertEqual(check._shard_key({}), '')
         self.assertEqual(check._shard_key({'report': 'elsewhere/0x10.json'}), '')
