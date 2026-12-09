@@ -49,8 +49,10 @@ def resolve_pr_base(event_base, event_head=None):
     if first_parent != event_base:
         try:
             # A shallow checkout lacks the history between the two bases; only this path pays for it.
+            # Blobs must come along: a blobless result would make main() skip its own full unshallow and
+            # leave the scan reading every blob through one-at-a-time promisor fetches.
             if git_out('rev-parse', '--is-shallow-repository') == 'true':
-                subprocess.run(['git', 'fetch', '--no-tags', '--filter=blob:none', '--unshallow', 'origin'],
+                subprocess.run(['git', 'fetch', '--no-tags', '--no-filter', '--unshallow', 'origin'],
                                cwd=ROOT, check=True)
             ancestor = subprocess.run(['git', 'merge-base', '--is-ancestor', event_base, first_parent],
                                       cwd=ROOT, capture_output=True)

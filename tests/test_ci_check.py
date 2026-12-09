@@ -142,3 +142,17 @@ class CiCheckTests(unittest.TestCase):
             with self.assertRaises(ValueError) as caught:
                 ci_check.resolve_pr_base(self.base, self.head)
         self.assertIn('requeue', str(caught.exception))
+
+    def test_resolving_a_moved_base_does_not_make_a_partial_clone(self):
+        self.git('config', 'uploadpack.allowFilter', 'true')
+        self.merge_after_base_moved()
+        shallow = self.root.parent / (self.root.name + '-partial')
+        self.addCleanup(shutil.rmtree, shallow, ignore_errors=True)
+        subprocess.check_call(['git', 'clone', '-q', '--depth=2', self.root.as_uri(), str(shallow)])
+        with patch.object(ci_check, 'ROOT', shallow):
+            self.assertEqual(ci_check.resolve_pr_base(self.base, self.head), self.moved)
+        self.assertEqual(subprocess.check_output(['git', 'rev-parse', '--is-shallow-repository'],
+                                                 cwd=shallow, text=True).strip(), 'false')
+        for key in ('remote.origin.promisor', 'remote.origin.partialclonefilter', 'extensions.partialclone'):
+            probe = subprocess.run(['git', 'config', '--get', key], cwd=shallow, capture_output=True)
+            self.assertNotEqual(probe.returncode, 0, key)
