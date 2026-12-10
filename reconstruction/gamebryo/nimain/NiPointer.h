@@ -1,37 +1,46 @@
-// Source exposure: mixed (community declaration; the destructor is adapted from the sibling below).
-// Code origin: original declaration for the pointer shape; NiPointer::~NiPointer is adapted from the sibling below.
-// Adapted bodies: NiPointer::~NiPointer follows the sibling release at the Sibling source line below
-// (CC0-1.0); releasing one reference and deleting on the last is the same algorithm as the community
-// release routine.
+// Source exposure: mixed (community declaration; the release body is original, written from the pinned
+// image listing).
+// Code origin: original reconstruction from the pinned image listing; declarations from COMMON.
+// Adapted bodies: none. The release body is written from the pinned image listing, not transplanted, so
+// no sibling is claimed for it.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiPointer, NiPointer::get, _ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/nimain/nismartpointer.h
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nimain/nismartpointer.h
-// NiPointer::~NiPointer, object: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0) SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// remaining: GUESS(low)
+// NiPointerPointee: STANDIN GUESS(low)
+// DeleteThis: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
+#include <cstddef>
 #include <cstdint>
 #include <intrin.h>
 
-// Holds one reference to a reference-counted object at offset 0 and releases it on destruction.
-// The pointee provides the intrusive count member and the community delete slot the destructor
-// calls, so the destructor is instantiated where the unit's own refcounted base is visible.
-// NOTE: only construction, destruction and observation are recovered here; no copy or assignment
-// is declared, so a copy would share the reference without acquiring one.
-// The pointee's intrusive count and the community delete slot the destructor calls; declared here so
-// this pointer header does not depend on the shared NiRefObject definition. refCount layout is a guess
-// taken from the release sequence: a single 32-bit count at offset 0.
-// NiPointerPointee: STANDIN GUESS(low)
-// DeleteThis: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// _refCount: GUESS(low); one 32-bit count at offset 0, read from the release sequence
+#include "NiRefObject.h"
+
+// A smart pointer that holds one reference to a reference-counted object at offset 0 and releases it
+// when destroyed. Only construction, destruction and observation are recovered here; no copy or
+// assignment is declared, so a copy would share the reference without acquiring one.
+//
+// The pointee's intrusive count and delete slot are not part of the shared NiRefObject declaration, so
+// they are named here in a stand-in shape and reached through a pointer cast. The static_asserts below
+// tie that stand-in to NiRefObject, so a change to the shared base breaks the build instead of silently
+// shifting the offsets the destructor's bytes depend on.
+// NiPointerPointee: STANDIN GUESS(low); a view of NiRefObject with the count and delete slot it uses
 struct NiPointerPointee
 {
     virtual ~NiPointerPointee();
     virtual void DeleteThis();
 
+    // volatile: read from the release sequence, which decrements the count atomically; the row is the
+    // one the destructor's bytes depend on.
     volatile long _refCount;
 };
+
+// The stand-in must agree with the shared base on the things the release body assumes: one vtable slot
+// at 0, and a 32-bit count at 0x8 on a 64-bit target.
+static_assert(sizeof(NiPointerPointee) == 0x10, "NiPointerPointee must match NiRefObject's size");
+static_assert(sizeof(NiPointerPointee) == sizeof(NiRefObject),
+              "NiPointerPointee and NiRefObject must have the same size");
+static_assert(offsetof(NiPointerPointee, _refCount) == offsetof(NiRefObject, unknown08),
+              "the count must sit where NiRefObject's first member sits");
 
 template <class T>
 class NiPointer
