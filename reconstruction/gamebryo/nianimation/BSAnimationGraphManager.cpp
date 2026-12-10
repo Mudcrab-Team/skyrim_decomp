@@ -133,6 +133,7 @@ bool BSAnimationGraphManager::Functionbc0e70(void* a_arg2, void* a_arg3)
             do {
                 void* obj = *ptr;
                 if (obj) {
+                    // Interlocked: the shared reference count must drop atomically across threads.
                     long prev = _InterlockedExchangeAdd(reinterpret_cast<volatile long*>(reinterpret_cast<char*>(obj) + 8), -1);
                     if (prev == 1) {
                         void** vtbl = *reinterpret_cast<void***>(obj);
