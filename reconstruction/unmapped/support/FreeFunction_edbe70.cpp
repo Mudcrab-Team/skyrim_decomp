@@ -28,5 +28,5 @@ float Functionedbe70(const Vec2_edbe70* vec)
     if (x > 0.0f) {
         return 1.5707964f;
     }
-    return kThreeHalfPi;
+    return -1.5707964f;
 }
