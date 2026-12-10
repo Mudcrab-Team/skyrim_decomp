@@ -118,10 +118,13 @@ public:
     // add
     virtual void Unk_03(void);  // 03
     virtual void Unk_04(void);  // 04
-    virtual void Unk_05(void);  // 05
+    virtual bool Unk_05(GASObject* a_object, GASObject* a_other);  // 05
     virtual void Unk_06(void);  // 06
     virtual void Unk_07(void);  // 07
     virtual void Unk_08(void);  // 08
+
+    bool Functiond13570(GASObject* a_object, GASObject* a_other, bool a_flag);
+    bool Functiond14290(GASObject* a_object, GASObject* a_other, bool a_flag);
 
     std::uint64_t unk38;  // 38
     std::uint64_t unk40;  // 40
