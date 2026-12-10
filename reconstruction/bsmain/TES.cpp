@@ -23,9 +23,9 @@
 // 0x1a2610 TES::GetWorldSpace
 // GrassManager::RemoveCellGrass, TES::GetLoadedCell, TESDataHandler::CreateCellAt, TESObjectLAND::GetGeometry, BGSTerrainManager::hasLOD: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESWorldSpace::GetWorldTerrainManager: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// TESObjectREFR, TESObjectREFR::Get3D2, NiAVObject, NiNode, NiNode::DetachChild2, BSGeometry, BSShaderProperty, BSShaderProperty::SetFlags, BSShaderProperty::EShaderPropertyFlag8, TESObjectLAND::loadedData, BGSTerrainManager, ShadowSceneNode: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSGeometry, BSShaderProperty, BSShaderProperty::SetFlags, BSShaderProperty::EShaderPropertyFlag8, TESObjectLAND::loadedData, BGSTerrainManager, ShadowSceneNode: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectLAND::HasVertices, TESWorldSpace::CellAtCoordinates: SYMBOLS(tesv-2013-map); identification at these addresses is inferred
-// TESObjectLAND::Function2b2c60, TESObjectREFR::Function2e49c0, TESObjectREFR::Function2e4a20, TESObjectREFR::Function2eb8f0, TESObjectREFR::Function2e4a30: GUESS(low)
+// TESObjectLAND::Function2b2c60: GUESS(low)
 // ShadowSceneNode::Function150f340, BGSTerrainManager::Function516750, iTempExteriorBufferSize, g_grassGridRadius, g_shadowSceneNode, g_havokUpdateLock, g_unk219e5f5, kBlendMask, kLandLodBlendFlag, g_grassManager: GUESS(low)
 // 0x1a1830 TES::LockHavokUpdateMT
 // CI hash: 0x1a1830 ?LockHavokUpdateMT@TES@@QEAAX_N@Z
@@ -35,14 +35,8 @@
 // CI hash: 0x1a46c0 ?AddGrassForGrid@TES@@QEAAXXZ
 // 0x1a47e0 TES::RemoveGrassForGrid
 // CI hash: 0x1a47e0 ?RemoveGrassForGrid@TES@@QEAAXXZ
-// 0x1a5fd0 TES::Function1a5fd0
-// CI hash: 0x1a5fd0 ?Function1a5fd0@TES@@QEAAXPEAVTESObjectREFR@@@Z
 // 0x1a6070 TES::Function1a6070
 // CI hash: 0x1a6070 ?Function1a6070@TES@@QEAAXXZ
-// 0x1a6bf0 TES::SortExteriorBuffer
-// CI hash: 0x1a6bf0 ?SortExteriorBuffer@TES@@QEAAXXZ
-// 0x1a6d40 TES::MoveToEndOfExteriorBuffer
-// CI hash: 0x1a6d40 ?MoveToEndOfExteriorBuffer@TES@@QEAAXPEAVTESObjectCELL@@@Z
 // 0x1a7fb0 TES::Function1a7fb0
 // CI hash: 0x1a7fb0 ?Function1a7fb0@TES@@QEAAXXZ
 // 0x1a8150 TES::Function1a8150
@@ -73,7 +67,6 @@
 #include "../bscore/MemoryManager.h"
 #include "../skyrim_shared/world/GridCellArray_226c40.h"
 #include "../bscore/BSSpinLock.h"
-#include <cstring>
 
 // RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
 class TESWorldSpace
@@ -146,57 +139,6 @@ class ShadowSceneNode
 {
 public:
     void Function150f340(bool a_arg1, bool a_arg2);
-};
-
-class NiNode;
-
-// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
-class NiAVObject
-{
-public:
-    virtual ~NiAVObject();
-    std::uint8_t unknown08[0x28];
-    NiNode*      parent;  // 30
-};
-
-// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
-class NiNode : public NiAVObject
-{
-public:
-    virtual void U01(); virtual void U02(); virtual void U03(); virtual void U04(); virtual void U05(); virtual void U06(); virtual void U07();
-    virtual void U08(); virtual void U09(); virtual void U0A(); virtual void U0B(); virtual void U0C(); virtual void U0D(); virtual void U0E(); virtual void U0F();
-    virtual void U10(); virtual void U11(); virtual void U12(); virtual void U13(); virtual void U14(); virtual void U15(); virtual void U16(); virtual void U17();
-    virtual void U18(); virtual void U19(); virtual void U1A(); virtual void U1B(); virtual void U1C(); virtual void U1D(); virtual void U1E(); virtual void U1F();
-    virtual void U20(); virtual void U21(); virtual void U22(); virtual void U23(); virtual void U24(); virtual void U25(); virtual void U26(); virtual void U27();
-    virtual void U28(); virtual void U29(); virtual void U2A(); virtual void U2B(); virtual void U2C(); virtual void U2D(); virtual void U2E(); virtual void U2F();
-    virtual void U30(); virtual void U31(); virtual void U32(); virtual void U33(); virtual void U34(); virtual void U35(); virtual void U36(); virtual void U37();
-    virtual void DetachChild2(NiAVObject* a_child);  // 38
-};
-
-// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts. Bases and layout beyond the named members are guesses.
-class TESObjectREFR
-{
-public:
-    virtual void U00(); virtual void U01(); virtual void U02(); virtual void U03(); virtual void U04(); virtual void U05(); virtual void U06(); virtual void U07();
-    virtual void U08(); virtual void U09(); virtual void U0A(); virtual void U0B(); virtual void U0C(); virtual void U0D(); virtual void U0E(); virtual void U0F();
-    virtual void U10(); virtual void U11(); virtual void U12(); virtual void U13(); virtual void U14(); virtual void U15(); virtual void U16(); virtual void U17();
-    virtual void U18(); virtual void U19(); virtual void U1A(); virtual void U1B(); virtual void U1C(); virtual void U1D(); virtual void U1E(); virtual void U1F();
-    virtual void U20(); virtual void U21(); virtual void U22(); virtual void U23(); virtual void U24(); virtual void U25(); virtual void U26(); virtual void U27();
-    virtual void U28(); virtual void U29(); virtual void U2A(); virtual void U2B(); virtual void U2C(); virtual void U2D(); virtual void U2E(); virtual void U2F();
-    virtual void U30(); virtual void U31(); virtual void U32(); virtual void U33(); virtual void U34(); virtual void U35(); virtual void U36(); virtual void U37();
-    virtual void U38(); virtual void U39(); virtual void U3A(); virtual void U3B(); virtual void U3C(); virtual void U3D(); virtual void U3E(); virtual void U3F();
-    virtual void U40(); virtual void U41(); virtual void U42(); virtual void U43(); virtual void U44(); virtual void U45(); virtual void U46(); virtual void U47();
-    virtual void U48(); virtual void U49(); virtual void U4A(); virtual void U4B(); virtual void U4C(); virtual void U4D(); virtual void U4E(); virtual void U4F();
-    virtual void U50(); virtual void U51(); virtual void U52(); virtual void U53(); virtual void U54(); virtual void U55(); virtual void U56(); virtual void U57();
-    virtual void U58(); virtual void U59(); virtual void U5A(); virtual void U5B(); virtual void U5C(); virtual void U5D(); virtual void U5E(); virtual void U5F();
-    virtual void U60(); virtual void U61(); virtual void U62(); virtual void U63(); virtual void U64(); virtual void U65(); virtual void U66(); virtual void U67();
-    virtual void U68(); virtual void U69(); virtual void U6A(); virtual void U6B(); virtual void U6C(); virtual void U6D(); virtual void U6E(); virtual void U6F();
-    virtual NiAVObject* Get3D2() const;  // 70
-
-    bool Function2e49c0();
-    bool Function2e4a20();
-    void Function2eb8f0(bool a_arg);
-    void Function2e4a30(bool a_arg);
 };
 
 void Function5267c0(void* a_arg);
@@ -459,19 +401,6 @@ void TES::RemoveGrassForGrid()
     }
 }
 
-// guess: removes the reference's 3D from its parent node, then calls two setters on the reference with false.
-void TES::Function1a5fd0(TESObjectREFR* a_ref)
-{
-    if (a_ref->Function2e49c0() && a_ref->Get3D2() && a_ref->Function2e4a20()) {
-        NiNode* parent = a_ref->Get3D2()->parent;
-        if (parent) {
-            parent->DetachChild2(a_ref->Get3D2());
-        }
-        a_ref->Function2eb8f0(false);
-        a_ref->Function2e4a30(false);
-    }
-}
-
 void TES::Function1a6070()
 {
     for (std::uint32_t x = 0; x < g_uGridsToLoad; ++x) {
@@ -491,73 +420,6 @@ void TES::Function1a6070()
     }
 
     g_shadowSceneNode->Function150f340(true, true);
-}
-
-// Moves buffered cells that the queued grid centre covers towards the front of the buffer.
-void TES::SortExteriorBuffer()
-{
-    if (currentGridX == currentQueuedX && currentGridY == currentQueuedY) {
-        return;
-    }
-
-    std::uint32_t grids = g_uGridsToLoad;
-    std::int32_t half = static_cast<std::int32_t>(grids >> 1);
-    std::uint32_t dst = 0;
-
-    for (std::uint32_t i = grids * grids; i < iTempExteriorBufferSize - 1; ++i) {
-        TESObjectCELL* cell = exteriorBuffer[i];
-        if (!cell) {
-            break;
-        }
-
-        std::int32_t cellX;
-        std::int32_t cellY;
-        cell->GetCoordinates(cellX, cellY);
-
-        std::int32_t dx = currentQueuedX - cellX;
-        std::int32_t dy = currentQueuedY - cellY;
-        if (dx >= -half && dx <= half && dy >= -half && dy <= half && dst != 0) {
-            std::memmove(
-                &exteriorBuffer[dst + 1],
-                &exteriorBuffer[dst],
-                (i - dst) * sizeof(TESObjectCELL*));
-            exteriorBuffer[dst] = cell;
-            i = dst + 1;
-            dst = 0;
-        } else {
-            dst = i;
-        }
-    }
-}
-
-void TES::MoveToEndOfExteriorBuffer(TESObjectCELL* a_cell)
-{
-    if (!a_cell) {
-        return;
-    }
-
-    int limit = static_cast<int>(iTempExteriorBufferSize) - 1;
-    int i = 0;
-    if (limit <= 0) {
-        return;
-    }
-
-    for (; i < limit; ++i) {
-        if (a_cell == exteriorBuffer[i]) {
-            for (; i < limit; ++i) {
-                TESObjectCELL* next = exteriorBuffer[i + 1];
-                if (!next || !IsAttached(next)) {
-                    break;
-                }
-                exteriorBuffer[i] = next;
-            }
-            exteriorBuffer[i] = a_cell;
-            return;
-        }
-        if (!exteriorBuffer[i]) {
-            return;
-        }
-    }
 }
 
 void TES::Function1a7fb0()

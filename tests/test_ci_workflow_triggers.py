@@ -14,7 +14,12 @@ class PrCheckWorkflow(unittest.TestCase):
         self.assertNotIn('secrets.', self.text)
 
     def test_trusted_tools_come_from_the_base_revision(self):
-        self.assertEqual(self.text.count('ref: ${{ github.event.pull_request.base.sha }}'), 4)
+        base = 'ref: ${{ github.event.pull_request.base.sha }}'
+        shared = 'uses: ./.github/workflows/pr-paths.yml'
+        self.assertEqual(self.text.count(base), 3)
+        self.assertIn(shared, self.text)
+        self.assertIn(shared, (WORKFLOWS / 'check.yml').read_text())
+        self.assertEqual((WORKFLOWS / 'pr-paths.yml').read_text().count(base), 1)
 
     def test_both_jobs_exist_and_hash_blocks_only_through_regress(self):
         self.assertIn('\n  scope:', self.text)
@@ -28,6 +33,23 @@ class PrCheckWorkflow(unittest.TestCase):
         self.assertEqual(self.text.count("if: needs.shape.outputs.mapping != 'true'"), 2)
         self.assertEqual(self.text.count("if: needs.shape.outputs.mapping == 'true'"), 1)
         self.assertNotIn('secrets.', self.text)
+
+
+class CheckWorkflowCacheCleanup(unittest.TestCase):
+    text = (WORKFLOWS / 'check.yml').read_text()
+
+    def test_only_the_main_push_cleanup_job_may_delete_caches_and_it_runs_no_repository_code(self):
+        self.assertEqual(self.text.count('actions: write'), 1)
+        cleanup = self.text.split('\n  cache-cleanup:\n', 1)[1].split('\n  progress-report:\n', 1)[0]
+        self.assertIn('actions: write', cleanup)
+        self.assertIn("github.event_name == 'push' && github.ref == 'refs/heads/main'", cleanup)
+        self.assertNotIn('checkout', cleanup)
+        self.assertNotIn('python3 tools/', cleanup)
+
+    def test_cleanup_keeps_a_few_recent_main_entries_of_each_cache_family(self):
+        self.assertIn('prune scan-cache- 3', self.text)
+        self.assertIn('prune git-history- 2', self.text)
+        self.assertIn('--ref "$GITHUB_REF"', self.text)
 
 
 if __name__ == '__main__':

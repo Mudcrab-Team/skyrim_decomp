@@ -20,8 +20,8 @@
 // TES::AddGrassForGrid, TES::RemoveGrassForGrid, TES::UpdateLandLODBlendFlags: CRASHLOGGER_PDB(59818@2026.10.24)
 // TES::InitDistantTextureBlending, TES::ActivateAllSubmergedReferencesIslands: CRASHLOGGER_PDB(59818@2026.10.24)
 // TES::exteriorBuffer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TES::LockHavokUpdateMT, TES::SortExteriorBuffer, TES::MoveToEndOfExteriorBuffer: SYMBOLS(tesv-2013-map); identification at these addresses is inferred
-// TES::Function1a1f10, TES::Function1a5fd0, TES::Function1a6070, TES::Function1a7fb0, TES::Function1a8150, unk12C, unknownB0, unknownD8: GUESS(low)
+// TES::LockHavokUpdateMT: SYMBOLS(tesv-2013-map); identification at this address is inferred
+// TES::Function1a1f10, TES::Function1a6070, TES::Function1a7fb0, TES::Function1a8150, unk12C, unknownB0, unknownD8: GUESS(low)
 #pragma once
 
 #include "../skyrim_shared/world/ExteriorCellLoader.h"
@@ -58,10 +58,7 @@ public:
     TESObjectCELL* GetLoadedCell(std::int32_t a_x, std::int32_t a_y);
     void AddGrassForGrid();
     void RemoveGrassForGrid();
-    void Function1a5fd0(TESObjectREFR* a_ref);
     void Function1a6070();
-    void SortExteriorBuffer();
-    void MoveToEndOfExteriorBuffer(TESObjectCELL* a_cell);
     void Function1a7fb0();
     void Function1a8150();
     void InitDistantTextureBlending();
