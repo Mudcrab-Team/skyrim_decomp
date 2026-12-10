@@ -1,0 +1,24 @@
+// Source exposure: mixed (the pinned image listing; names and declarations come from the labelled header).
+// Code origin: original reconstruction from the pinned image listing.
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
+// Adapted bodies: none
+// 0x198a60 QueuedCharacter::ctor
+// 0x198bd0 QueuedCharacter::Function198bd0
+// CI hash: 0x198a60 ??0QueuedCharacter@@QEAA@V?$BSPointerHandle@VTESObjectREFR@@@@I@Z
+// CI hash: 0x198bd0 ?Function198bd0@QueuedCharacter@@QEAAXXZ
+#include "QueuedCharacter_198a60.h"
+
+QueuedCharacter::QueuedCharacter(BSPointerHandle<TESObjectREFR> a_ref, std::uint32_t a_priority) :
+    QueuedActor(a_ref, a_priority),
+    unk2E0(nullptr),
+    unk2E8(nullptr)
+{
+}
+
+void QueuedCharacter::Function198bd0()
+{
+    AutoMemContext memContext(static_cast<std::uint32_t>(unk18));
+    if (unk58.unk270 == nullptr) {
+        Function198c30();
+    }
+}
