@@ -145,16 +145,16 @@ The PR bot refreshes this block and the tracking and task issue bodies during ho
 
 <!-- inventory:start -->
 
-Build `sse-steam-1-7-104`. The published queue lists 18868 of 18868 ready functions. Matched functions come from `data/progress.json`, and functions under 11 open claim issues are counted as claimed.
+Build `sse-steam-1-7-104`. The published queue lists 18868 of 18868 ready functions. Matched functions come from `data/progress.json`, and functions under 12 open claim issues are counted as claimed.
 
 | Workstream | Known | Matched | Matched % | Claimed | Ready | Waiting | Unlisted | Open bytes |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | A: Foundation | 455 | 272 | 59.8% | 8 | 33 | 142 | 0 | 54168 |
 | B: Shaders and materials | 481 | 280 | 58.2% | 3 | 35 | 163 | 0 | 87273 |
-| C: Batching, passes, camera, culling | 356 | 296 | 83.1% | 0 | 10 | 50 | 0 | 36502 |
+| C: Batching, passes, camera, culling | 356 | 296 | 83.1% | 1 | 10 | 49 | 0 | 36327 |
 | D: Image space, sky, water system | 797 | 732 | 91.8% | 11 | 5 | 49 | 0 | 51559 |
 | E: Shadows | 133 | 107 | 80.5% | 1 | 0 | 25 | 0 | 41429 |
-| **Total A-E** | 2222 | 1687 | 75.9% | 23 | 83 | 429 | 0 | 270931 |
+| **Total A-E** | 2222 | 1687 | 75.9% | 24 | 83 | 428 | 0 | 270756 |
 | Adjacent, not assigned | 1134 | 740 | 65.3% | 18 | 55 | 321 | 0 | 149677 |
 
 Known counts functions named in the CrashLogger tables or `data/progress.json`. Ready counts available functions in the published queue. Waiting covers give-ups, functions of unknown size and functions absent from the portion of the queue with complete coverage. Unlisted marks unknown readiness when the queue has incomplete coverage or is unavailable. Open bytes sum the sizes of the Ready, Waiting and Unlisted functions.
@@ -285,7 +285,7 @@ Scope: render passes, batch renderer, accumulators, camera, frustum, culling, po
 
 | Group | Known | Matched | Claimed | Ready | Waiting | Unlisted | Main blocker | Unit area |
 |---|---:|---:|---:|---:|---:|---:|---|---|
-| C1 Render passes, batch renderer, accumulators | 133 | 109 | 0 | 0 | 24 | 0 | absent from the ready queue (19) | bsshader |
+| C1 Render passes, batch renderer, accumulators | 133 | 109 | 1 | 0 | 23 | 0 | absent from the ready queue (19) | bsshader |
 | C2 Camera, frustum, culling, occlusion and portals | 223 | 187 | 0 | 10 | 26 | 0 | absent from the ready queue (24) | gamebryo |
 
 <details><summary>Classes of workstream C with unmatched functions</summary>
@@ -293,7 +293,7 @@ Scope: render passes, batch renderer, accumulators, camera, frustum, culling, po
 | Class | Group | Known | Matched | Claimed | Ready | Waiting | Unlisted | Sibling names not placed |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
 | BSShaderAccumulator | C1 | 48 | 40 | 0 | 0 | 8 | 0 | 145 |
-| BSBatchRenderer | C1 | 37 | 26 | 0 | 0 | 11 | 0 | 0 |
+| BSBatchRenderer | C1 | 37 | 26 | 1 | 0 | 10 | 0 | 0 |
 | NiAlphaAccumulator | C1 | 10 | 9 | 0 | 0 | 1 | 0 | 12 |
 | BSShaderProperty::RenderPassArray | C1 | 7 | 6 | 0 | 0 | 1 | 0 | 0 |
 | AccumulateSceneGraphNode | C1 | 1 | 0 | 0 | 0 | 1 | 0 | 0 |
