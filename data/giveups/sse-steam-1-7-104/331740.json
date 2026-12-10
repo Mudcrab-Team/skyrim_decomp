@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x331740",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "item count through the inventory changes, with a form-list branch",
+        "explicit empty-list path",
+        "control-flow shape of the cited sibling body"
+      ],
+      "still_differs": "the stack frame size and the branch layout for an empty list differ",
+      "suspected_cause": "a local or temporary of the original lives on the stack in a different form, which also moves the empty-list branch",
+      "best_similarity": 84.8,
+      "similarity_basis": "aligned matching bytes",
+      "model": "claude-opus-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/331740.cpp"
+      }
+    }
+  ]
+}

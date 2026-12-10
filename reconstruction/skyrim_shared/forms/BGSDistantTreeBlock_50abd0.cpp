@@ -2,6 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // 0x50abd0 BGSDistantTreeBlock::BGSDistantTreeBlock
+// CI hash: 0x50abd0 ??0BGSDistantTreeBlock@@QEAA@PEAVBGSTerrainNode@@I@Z
 // Adapted bodies: none
 #include "BGSDistantTreeBlock_50abd0.h"
 
