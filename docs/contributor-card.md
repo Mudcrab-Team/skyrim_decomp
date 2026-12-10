@@ -40,12 +40,28 @@ includes affect each failed or unavailable comparison. A configured Windows PC c
 the compiles. Local compilation uses up to four jobs. `./sr compare --dependents` adds the
 working-tree recheck to a normal task comparison.
 
+`./sr start --unit reconstruction/<area>/<Class>.cpp` names the unit to use; when the file does not exist
+yet, `start` creates the header and source pair there (the file is named for the class, `<Class>_<hex>.cpp`
+for a split unit, or `FreeFunction_<rva>.cpp` for a free function, in an area from `tools/unit_paths.py`).
+`./sr compare` prints a `timing:` line and appends the same phase times (compile, bind, diff and the rest) to a
+private log, `<private store>/contrib/timings/compare.jsonl`; `python3 tools/phase_timer.py <log> compare`
+shows median and p90 per phase.
+
+`./sr next`, `claim` and `start` share one GitHub listing of open claims and open PRs per clone, in
+`<private store>/contrib/claims-cache.json` (about 175 KB) and `open-pr-files.json` (about 90 KB). A listing is
+reused for 10 and 5 minutes; past that a run refetches the list (about 3 s) and reads the comment timeline only
+for claims that changed or whose saved timeline is over an hour old. A cold run takes about 8 s (it was about
+50 s), a warm one under 2 s. Delete the two files to force a full refetch.
+
 `./sr start` keeps existing hand-written source as written. Add the declarations, bodies, function
 header lines and provenance for your new work. When it can tie a known name to the RVA, `start`
 records the name and its origin in the task.
 
 `next --class REGEX` ranks matching classes across all sizes. Add `--max-size` to limit the results.
 `claim ... --skip-conflicts` claims the functions nobody holds and names the others with their claim issues.
+`next`, `claim` and `start` also warn, without blocking, when another open PR already changes the unit the work
+lands in, and name that PR. Two PRs on one unit usually conflict when the second merges, so pick another unit or agree
+the split with that author first. The open-PR file list is one GitHub call, kept for five minutes in your `.local`.
 `next` offers callee-ready functions first. The complete list is published in shards indexed by
 `data/ready-queue.json` and regenerated with `tools/ready_queue.py`. The 500 ready functions that
 unblock the most callers per byte (`unlock_rank`) come before the rest. The ordering is advisory.
@@ -82,7 +98,8 @@ equivalent). Cheaper models are fine for drafting.
 1. The lead agent picks one family or class and runs `start` for 50 to 150 functions.
 2. It splits them into batches of 10 to 15 and gives each subagent one batch.
 3. Each subagent works in its own worktree and its own new unit files, one unit per function. It
-   never edits a shared header or an already matched unit, since that makes matched functions stale.
+   never edits a shared header or an already matched unit, since parallel edits there conflict; it
+   reports the declarations it needs, and the lead adds them (see "Extending a shared header").
    Name each new unit `<Class>_<rva>.h` and `<Class>_<rva>.cpp` (RVA in lowercase hex, no `0x`).
 4. Each subagent loops `compare` on its tasks until PASS and gives up on a function after a few tries.
 5. The lead merges the passing branches into one, runs `submit --dry-run`, and opens one PR with
@@ -158,6 +175,21 @@ A local PASS is a candidate, not acceptance: the project confirms on two hosts a
 approves the source before a function counts as `matched`. Ask once before reading listings or
 pseudo-C; see [the guide](contributing-agent.md).
 
+## Extending a shared header
+
+A PR may add members or declarations to a shared header, or fold duplicate declarations into one,
+when its new units need them, instead of keeping private copies of those types (R1). The rule is the
+gate itself: every already matched function whose include closure the edit touches must still byte-match
+on both hosts against your version. The bot finds them, compares them with your functions, re-reviews
+only those whose own definition changed, writes their new records into the merge commit and blocks the
+merge if any one fails. `./sr preflight` lists them as `project re-confirmation needed (no action for
+you)`, and `./sr compare --dependents` (or `preflight --base <ref>`) rechecks them locally first.
+`tools/check.py` on your branch reports them as `Stale acceptance (unit changed)`; that is expected
+until the bot merges, and is not a contributor check. Keep the edit additive: a change that moves an
+existing member or alters a matched function's code fails the compare and blocks the PR. The header
+ships in the same PR as the units that use it. A unit header whose class is defined in that shared
+header names it by including the header; it does not repeat the class, even in a comment.
+
 ## When a function needs a hint
 
 `compare` and intake find each function's decorated symbol from its `// 0x<rva> Class::Method` header
@@ -224,7 +256,7 @@ The table below is generated from `tools/verdicts.py`.
 | `matched` | Byte match on both hosts and one approved review. | none | Merged and recorded; nothing to do. |
 | `mismatch` | The compiled function differs from the game's bytes on a host that finished the comparison. | counts when an explicit claim is contradicted by the completed CI hash comparison | Run `./sr compare`, read the first mismatch and the hint, change the source and push. |
 | `compile_error` | Nothing was compared: the unit did not compile, an include did not resolve, or no symbol bound to the RVA. | contributor's fault, no ledger entry today (the strike ledger excludes compile and setup errors) | Compile it locally with the unit's recipe (`./sr compare`), fix the error, include or binding and push. |
-| `unfit` | Both hosts byte-matched the function on its own, but not as part of its unit file or the others in the PR: a mechanical check on the unit (lint, undeclared adapted body, or a binding that does not equal the unit as pushed) refused it before any review. | none | Keep the function in a unit of its own or fix the finding the comment names; merge main if the branch is behind. Left alone, it goes back to the pool unclaimed. |
+| `unfit` | Both hosts byte-matched the function on its own, but not as part of its unit file or the others in the PR: a mechanical check on the unit (lint, undeclared adapted body, or a binding that does not equal the unit as pushed) refused it before any review. An accepted function whose definition the PR leaves unchanged is not refused for the unit's other functions. | none | Keep the function in a unit of its own or fix the finding the comment names; merge main if the branch is behind. Left alone, it goes back to the pool unclaimed. |
 | `needs_review` | A failure on our side: toolchain, verifier host, CI hash infrastructure, or a record that could not be written. The function was not judged. | none | Nothing to do: the bot re-verifies the head automatically, and a maintainer looks if it repeats. |
 | `refused_rules` | The unit breaks a mechanical source rule (R38 codegen steering, R39 decompiler leftovers, R40 comment contents) and was refused before any compare. | counts only if the rule was in docs/code-rules.md at the PR's base; none for a newer rule | Fix the line the finding names and push. |
 | `review_rejected` | Both hosts byte-matched, but the review did not approve the source. | none | Read the notes under the function, fix the ground they name and push. |

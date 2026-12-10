@@ -1,5 +1,10 @@
 # Agent entry point
 
+This repository reconstructs functions of The Elder Scrolls V: Skyrim Special Edition 1.7.104
+(the build pinned in `builds/target.json`) as readable C++ that compiles to the same bytes. A
+function is done when it is `matched` under the rule in "Flow for everyone" below; everything
+else here protects that claim or keeps private inputs private.
+
 **Told only "go"** (or "start", "contribute", "help out"), with no internal role brief? You are an
 external contributor: follow [docs/go.md](docs/go.md) now.
 
@@ -22,7 +27,9 @@ Intake operators: [watcher runbook](docs/watcher.md) and [service setup](docs/pr
 
 Read `LEGAL.md`, `PROVENANCE.md` and `docs/clean-room.md` before research or publication.
 [The full acceptance specification](docs/verification.md) remains authoritative; the contributor
-card explains the local-pass boundary. Follow `docs/anti-eu-bureaucracy.md`. This repository is
+card explains the local-pass boundary. Follow `docs/anti-eu-bureaucracy.md`: process exists only
+where it prevents a false match or a leak, so when instructions are silent, take the cheapest
+option that keeps that floor, note it in one line and continue. This repository is
 independent of Mudcrab; never apply another checkout's build/cache instructions here.
 
 ## Keep private inputs private
@@ -35,11 +42,9 @@ independent of Mudcrab; never apply another checkout's build/cache instructions 
   (CC0 1.0 for the contributors' own work since `42baf49a`) may be reused in reconstructions, labelled
   `SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)`. The earlier pin `91e1b6e8` (label word `no-licence`)
   stays valid for merged units and is not rewritten. Upstream's Xbox 360 PDB-derived names and
-  original Havok/Gamebryo SDK source, including code a sibling tags as taken from it, are not covered
-  by CC0 and stay excluded (`docs/authorizations.md`, Notes; `LEGAL.md`). The siblings' own
-  reconstructions in their Havok and Gamebryo folders (for example `gamebryo2.2`) are their
-  contributors' work and may be transplanted with the same `SIBLING(...)` label (maintainer decision
-  2026-11-24, `docs/authorizations.md`). The x64 ports of both siblings are described in `docs/sibling-x64.md`. The Fallout 3 decompilation
+  original Havok/Gamebryo SDK material are not covered by CC0 and stay excluded (`docs/authorizations.md`, Notes;
+  `LEGAL.md`). The siblings' own reconstructions in their Havok and Gamebryo folders are their contributors'
+  work and may be transplanted like any other sibling code, with the same `SIBLING(...)` label. The x64 ports of both siblings are described in `docs/sibling-x64.md`. The Fallout 3 decompilation
   `momusdigital/f3_decomp@f5bac1b5` (CC0-1.0) is handled the same way, labelled
   `SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)`. The anonymous private Fallout 4 sibling
   `fo4-private@1b765c70` is also permitted for game-code folders only, with author permission conditional on anonymity, labelled
@@ -83,9 +88,10 @@ independent of Mudcrab; never apply another checkout's build/cache instructions 
 ## Self-review before any review
 
 Every PR touching `reconstruction/` needs a self-review. The author starts a brand-new subagent
-with clean context and none of the drafting conversation using [the brief](docs/self-review.md),
-then posts its result as a separate PR comment with `<!-- self-review v1 head=<sha> -->` and verdict
-`ready`. `python3 tools/contrib.py self-review N` prints the brief and `--post FILE` posts the result.
+with clean context and none of the drafting conversation using [the brief](docs/self-review.md).
+`python3 tools/contrib.py self-review N` prints the brief. `--post FILE --model ID` posts the separate
+v2 comment with a visible author disclosure, the subagent’s own model ID and per-check results.
+The model ID can come from the result file alone.
 
 The PR bot, Reviewer subagents, maintainers, operators, their agents and manual reviewers all
 wait for a `ready` self-review for the current head. An older result counts only if every later
@@ -124,7 +130,7 @@ measure on the single PR instead.
 - Mark a function `matched` only under the implemented matching gate and acceptance rule in
   `docs/verification.md`: byte match on two hosts plus one Reviewer
   approval, integration. Bootstrap CI checks only publication hygiene, metadata and site
-  generation; it does NOT compare against the game. The separate CI-hash job (docs/verification.md, "CI hash check as the second host") does compare compiled functions against published target hashes and counts as the second verifier host.
+  generation; it does not compare against the game. The separate CI-hash job (docs/verification.md, "CI hash check as the second host") does compare compiled functions against published target hashes and counts as the second verifier host.
 - A byte match is not yet readable source. [docs/code-rules.md](docs/code-rules.md) holds the code rules and
   the project profile; `python3 tools/check_code_rules.py --list <files>` reports a unit's findings. It is
   advisory and changes no gate.
