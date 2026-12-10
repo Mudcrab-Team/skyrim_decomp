@@ -10,15 +10,16 @@
 // hkxSparselyAnimatedEnumLayout, hkxTextureFileLayout, BasicArrayImplementation_uint8Layout, ArrayOfTuplesImplementationLayout, ByteArrayImplementationLayout, hkDataClassDictLayout: EXE_RTTI STANDIN
 // hkDataObjectDictLayout, hkpSymmetricAgentLinearCast_hkpMultiRayConvexAgentLayout, hkpMultiRayConvexAgentLayout, hkbBehaviorEventsInfoLayout, hkbSetNodePropertyCommandLayout, hkpSymmetricAgent_hkpHeightFieldAgentLayout: EXE_RTTI STANDIN
 // hkpSymmetricAgentLinearCast_hkpHeightFieldAgentLayout, hkpHeightFieldAgentLayout, hkbHandleLayout: EXE_RTTI STANDIN
-// hkpAction: EXE_RTTI STANDIN
-// hkBaseObject: EXE_RTTI STANDIN; the name RTTI gives the root base. The one-virtual declaration is the stand-in in bshavok/hkReferencedObject_aa26b0.h
+// hkpAction: EXE_RTTI STANDIN; partial, it declares the community members but only the destructor of its virtual functions
+// hkBaseObject: GUESS(low) STANDIN; the local stand-in in bshavok/hkReferencedObject_aa26b0.h, with the label that header gives it
 // hkpShapeContainer_vftable, hkpSingleShapeContainer_vftable, hkMoppBvTreeShapeBase_vftable, hkpConstraintListener_vftable: EXE_RTTI
 // hkDataRefCounted_vftable, hkDataClassDict_vftable, hkDataObjectDict_vftable, hkpHeightFieldAgent_vftable: EXE_RTTI
 // BasicArrayImplementation_uint8_vftable, ArrayOfTuplesImplementation_vftable: EXE_RTTI
 // HkpSingleShapeContainerLayout: EXE_RTTI STANDIN
 // hkCriticalSection, m_section_0, RTL_CRITICAL_SECTION: CRASHLOGGER_PDB(59818@2026.10.24); m_section_0 is what DeleteCriticalSection takes
 // oldHandle: GUESS(medium); the Havok reflection data of the pinned image gives hkbEvaluateHandleModifier a member of this name and of class hkbHandle at +0x90
-// hkpSingleShapeContainer::childShape, hkbProjectData::stringData, hkMoppBvTreeShapeBase::code, hkpAction::name: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); used for the same offsets of the Layout views
+// hkpSingleShapeContainer::childShape, hkbProjectData::stringData, hkMoppBvTreeShapeBase::code: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); used for the same offsets of the Layout views
+// hkpAction::world, hkpAction::island, hkpAction::userData, hkpAction::name, hkpWorld, hkpSimulationIsland: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkStringPtr_Destroy: GUESS(medium); the community layout of hkpAction types the member it runs on as hkStringPtr. FreeFunction_aa77d0 has only an address placeholder for it
 // hkbBindable_Destroy: GUESS(low); owner class from the placeholder names hkbBindable::sub_* in CrashLogger and in meh321/AddressLibraryDatabase@0379cb6 (ID 58391), used with permission
 // hkpSampledHeightFieldShape_Destroy: GUESS(low); owner class from a placeholder name in meh321/AddressLibraryDatabase@0379cb6, used with permission. Other units have only address placeholders for it
@@ -76,18 +77,21 @@ struct HkDataRefCountedLayout
 };
 
 // guess: the destructor is empty and inline, so a derived destructor ends in the hkBaseObject table store.
-// The shared header declares it with no body.
+// The shared header declares it with no body, and with that declaration alone 0xae2f80, 0xb502b0 and
+// 0xb51c30 do not match. The body stays here because a change to the shared header would also change
+// the other units that include it.
 inline hkReferencedObject::~hkReferencedObject() {}
 
 // guess: stores the primary table of an intermediate class, as the inlined destructor of that class does.
 // The cast is the vtable pointer at offset 0, which C++ gives no typed name. It stands in where a real
 // intermediate destructor does not match as declared here:
-// - hkMoppBvTreeShapeBase: RemoveReference is not declared noexcept in the shared header, so a real
-//   destructor gets an unwind frame for the base.
-// - hkpHeightFieldAgent: the compiler calls the destructor out of line.
+// - hkMoppBvTreeShapeBase (0xb3db80): RemoveReference is not declared noexcept in the shared header, so a
+//   real destructor gets an unwind frame for the base.
+// - hkpHeightFieldAgent (0x10d3580, 0x10d3650, 0x10d3750): the compiler calls the destructor out of line.
 // hkpAction has no such problem and is written as a real destructor below.
 inline void StoreTable(hkReferencedObject* object, void* table)
 {
+    // RULE-EXCEPTION: R19, a real intermediate destructor does not match here (unwind frame for hkMoppBvTreeShapeBase, out-of-line call for hkpHeightFieldAgent)
     *reinterpret_cast<void**>(object) = table;
 }
 
@@ -318,10 +322,18 @@ struct hkpTriSampledHeightFieldBvTreeShapeLayout : hkReferencedObject
 };
 static_assert(sizeof(hkpTriSampledHeightFieldBvTreeShapeLayout) == 80, "hkpTriSampledHeightFieldBvTreeShapeLayout size");
 
-// guess: partial view of hkpAction, under its own name so its table store binds.
+class hkpWorld;
+class hkpSimulationIsland;
+
+// guess: a partial stand-in for hkpAction, under its own name so its table store binds.
+// The members are those of the community declaration. Its virtual functions after the destructor are
+// left out, because the shared hkReferencedObject declares only the destructor and they would take
+// the wrong slots.
 struct hkpAction : hkReferencedObject
 {
-    unsigned char unk10[0x18];
+    hkpWorld* world;
+    hkpSimulationIsland* island;
+    std::uint64_t userData;
     hkStringPtr name;
 
     // guess: the destructor. The two action deleting destructors inline it.
@@ -530,29 +542,27 @@ struct hkbSetNodePropertyCommandLayout : hkReferencedObject
 };
 static_assert(sizeof(hkbSetNodePropertyCommandLayout) == 48, "hkbSetNodePropertyCommandLayout size");
 
-// guess: partial layout of hkpSymmetricAgent<hkpHeightFieldAgent>.
-struct hkpSymmetricAgent_hkpHeightFieldAgentLayout : hkReferencedObject
-{
-    unsigned char unk10[0x8];
-    hkArray<std::int16_t> array18;
-};
-static_assert(sizeof(hkpSymmetricAgent_hkpHeightFieldAgentLayout) == 40, "hkpSymmetricAgent_hkpHeightFieldAgentLayout size");
-
-// guess: partial layout of hkpSymmetricAgentLinearCast<hkpHeightFieldAgent>.
-struct hkpSymmetricAgentLinearCast_hkpHeightFieldAgentLayout : hkReferencedObject
-{
-    unsigned char unk10[0x8];
-    hkArray<std::int16_t> array18;
-};
-static_assert(sizeof(hkpSymmetricAgentLinearCast_hkpHeightFieldAgentLayout) == 40, "hkpSymmetricAgentLinearCast_hkpHeightFieldAgentLayout size");
-
-// guess: partial layout of hkpHeightFieldAgent.
+// guess: partial layout of hkpHeightFieldAgent. RTTI puts hkpCollisionAgent between it and
+// hkReferencedObject; that base is not modelled.
 struct hkpHeightFieldAgentLayout : hkReferencedObject
 {
     unsigned char unk10[0x8];
     hkArray<std::int16_t> array18;
 };
 static_assert(sizeof(hkpHeightFieldAgentLayout) == 40, "hkpHeightFieldAgentLayout size");
+
+// guess: partial layout of hkpSymmetricAgentLinearCast<hkpHeightFieldAgent>. RTTI gives it the base hkpHeightFieldAgent.
+struct hkpSymmetricAgentLinearCast_hkpHeightFieldAgentLayout : hkpHeightFieldAgentLayout
+{
+};
+static_assert(sizeof(hkpSymmetricAgentLinearCast_hkpHeightFieldAgentLayout) == 40, "hkpSymmetricAgentLinearCast_hkpHeightFieldAgentLayout size");
+
+// guess: partial layout of hkpSymmetricAgent<hkpHeightFieldAgent>. RTTI gives it the base
+// hkpSymmetricAgentLinearCast<hkpHeightFieldAgent>.
+struct hkpSymmetricAgent_hkpHeightFieldAgentLayout : hkpSymmetricAgentLinearCast_hkpHeightFieldAgentLayout
+{
+};
+static_assert(sizeof(hkpSymmetricAgent_hkpHeightFieldAgentLayout) == 40, "hkpSymmetricAgent_hkpHeightFieldAgentLayout size");
 
 struct HavokRouterTeardownDeallocators
 {

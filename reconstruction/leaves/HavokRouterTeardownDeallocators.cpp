@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // HavokRouterTeardownDeallocators, Delete_ method prefix: GUESS(low) STANDIN
 // Class names in the method names: EXE_RTTI
-// hkBaseObject: EXE_RTTI STANDIN; declared in bshavok/hkReferencedObject_aa26b0.h
+// hkBaseObject: GUESS(low) STANDIN; the local stand-in in bshavok/hkReferencedObject_aa26b0.h, with the label that header gives it
 // Adapted bodies: none
 // 0xaa2d70 HavokRouterTeardownDeallocators::Delete_hkReferencedObjectLock
 // CI hash: 0xaa2d70 ?Delete_hkReferencedObjectLock@HavokRouterTeardownDeallocators@@SAPEAXPEAUhkReferencedObjectLockLayout@@I@Z
