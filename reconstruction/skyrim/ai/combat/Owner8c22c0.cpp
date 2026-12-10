@@ -1,5 +1,5 @@
 // Source exposure: mixed (authorized target analysis and anonymous permitted sibling source).
-// Code origin: Stamped as a twin of matched 0x89d8a0 (skyrim/ai/combat/CombatPathingGoalPolicyFlank): source copied, names replaced by placeholders; the type-name string the target passes stays in the image and is referenced as Owner8c22c0TypeName.
+// Code origin: Stamped as a twin of matched 0x89d8a0 (skyrim/ai/combat/CombatPathingGoalPolicyFlank): source copied, names replaced by placeholders; the data the target passes (believed to be a type-name string) stays in the image and is referenced as Owner8c22c0TypeName.
 // Origin: adapted from the cited game-code body under anonymous author permission.
 // Licence: fo4-private reused with author permission conditional on anonymity.
 // Sibling source: fo4-private@1b765c70 src/Game/AI/Combat/CombatBehaviorFlankingMovement.cpp:321
