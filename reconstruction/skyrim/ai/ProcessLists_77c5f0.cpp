@@ -4,7 +4,8 @@
 // 0x77c5f0 ProcessLists::UpdateMiddleHighList
 // CrashLogger names this method UpdateMiddleHighActors; the 2013 map names it UpdateMiddleHighList with parameters (PeriodicUpdateTimer*, bool&, float, bool), consistent with the CrashLogger prototype.
 // Recipe: reconstruction/recipes/o2-fpfast.json
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout/ai/processlists.cpp:7840 (ProcessLists_UpdateMiddleHighList)
+// Origin: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout/ai/processlists.cpp:7840
 // Adapted bodies: ProcessLists::UpdateMiddleHighList adapts the game-time update sequence of momusdigital/fnv_decomp@2b07cb3e src/fallout/ai/processlists.cpp:7840 (CC0-1.0). The header discloses its adapted bodies.
 // ProcessLists::UpdateMiddleHighList: SYMBOLS(tesv-2013-map)
 // lastTime, currentTime: OBSERVED
