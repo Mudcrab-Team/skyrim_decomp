@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // 0x6d2f90 Actor::Function6d2f90
-// CI hash: 0x6d2f90 ?Function6d2f90@Actor@@QEAAPEAIPEAI@Z
+// CI hash: 0x6d2f90 ?Function6d2f90@Actor@@QEAA_NXZ
 // Adapted bodies: none
 #include "Actor_6d2f90.h"
 

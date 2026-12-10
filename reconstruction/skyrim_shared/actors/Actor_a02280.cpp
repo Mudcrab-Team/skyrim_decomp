@@ -12,7 +12,7 @@ void Actor::SetCriticalStage(VM* a_vm, std::uint32_t a_stackId, Actor* a_actor, 
         a_actor->Function6939e0(a_stage);
     } else {
         char message[0x400];
-        FormatMessage(message, sizeof(message), "Actor critical stage of %d is invalid", a_stage);
+        FormatMessage(message, sizeof(message), kInvalidStageMessage, a_stage);
         a_vm->ReportError(message, a_stackId, 2);
     }
 }

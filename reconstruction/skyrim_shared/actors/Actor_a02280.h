@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (pinned image listing only).
 // Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
 // SPDX-License-Identifier: CC0-1.0
-// Actor, VM, FormatMessage, Function6939e0: GUESS(low); stand-in members and classes
+// Actor, VM, FormatMessage, Function6939e0, kInvalidStageMessage: GUESS(low); stand-in members and classes
 // SetCriticalStage: CRASHLOGGER_PDB(59818@2026.10.24); the name there is papyrus__Actor::SetCriticalStage_14094C6E0
 #pragma once
 
@@ -22,5 +22,6 @@ class Actor
 {
 public:
     static void SetCriticalStage(VM* a_vm, std::uint32_t a_stackId, Actor* a_actor, std::uint32_t a_stage);  // compared: 0xa02280
+    static const char kInvalidStageMessage[];
     void Function6939e0(std::uint32_t a_stage);                                                               // callee at 0x6939e0
 };
