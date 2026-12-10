@@ -14,6 +14,7 @@
 // 0x1a4670 TES::CancelMasterFileLoads
 // 0x1a2200 TES::Function1a2200
 // 0x1b4660 TES::ScalarDeletingDestructor
+// 0x1a6ec0 TES::Function1a6ec0
 // CI hash: 0x1b4660 ?ScalarDeletingDestructor@TES@@QEAAPEAV1@I@Z
 // 0x1a2610 TES::GetWorldSpace
 // TESWorldSpace, TESDataHandler: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -209,4 +210,30 @@ __declspec(noinline) std::uint32_t TES::PurgeInteriorBuffer(bool a_checkAttached
         }
     }
     return purged;
+}
+
+// Owner of the callback run before a buffered cell is dropped.
+class ReferenceListOwner
+{
+public:
+    void Function1bbc80();
+};
+extern ReferenceListOwner* gReferenceListOwner;
+
+// 0x1a6ec0: drops one cell from the interior buffer and compacts the buffer.
+void TES::Function1a6ec0(TESObjectCELL* a_cell)
+{
+    std::uint32_t index = 0;
+    for (; index < iTempInteriorBufferSize; ++index) {
+        if (a_cell == interiorBuffer[index]) {
+            gReferenceListOwner->Function1bbc80();
+            interiorBuffer[index] = nullptr;
+            break;
+        }
+    }
+    while (index < iTempInteriorBufferSize - 1) {
+        interiorBuffer[index] = interiorBuffer[index + 1];
+        ++index;
+    }
+    interiorBuffer[iTempInteriorBufferSize - 1] = nullptr;
 }

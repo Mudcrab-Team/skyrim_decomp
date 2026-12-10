@@ -47,4 +47,8 @@ public:
     unsigned castingSource;
 public:
     void* Function5d3e00();
+    // Function5bb0a0: GUESS(low); target 0x5bb0a0
+    float Function5bb0a0();
+    // GetTaperedMagnitude: GUESS(low); the shared magnitude curve helper
+    static float GetTaperedMagnitude(float a_curve, float a_weight, float a_duration, float a_elapsed, float a_magnitude);
 };
