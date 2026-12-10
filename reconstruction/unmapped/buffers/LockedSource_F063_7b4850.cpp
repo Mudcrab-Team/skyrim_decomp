@@ -7,6 +7,7 @@
 // GetCurrentThreadId: OBSERVED
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x7b4850 p117_7b4850::LockedSource_F063_7b4850::Add
+// 0x7b54f0 p117_7b4850::LockedSource_F063_7b4850::Remove
 #include "LockedSource_F063_7b4850.h"
 namespace p117_7b4850 {
 void LockedSource_F063_7b4850::Add(Sink* const sink) {
@@ -19,5 +20,17 @@ void LockedSource_F063_7b4850::Add(Sink* const sink) {
     }
     unsigned index = pendingUnregisters.Find(sink);
     if (index != ~0u) pendingUnregisters.Erase(index);
+}
+void LockedSource_F063_7b4850::Remove(Sink* sink) {
+    if (!sink) return;
+    Guard guard(lock);
+    if (notifying) {
+        if (pendingUnregisters.Find(sink) == ~0u) pendingUnregisters.Push(sink);
+    } else {
+        unsigned index = sinks.Find(sink);
+        if (index != ~0u) sinks.EraseExternal(index, 1);
+    }
+    unsigned index = pendingRegisters.Find(sink);
+    if (index != ~0u) pendingRegisters.Erase(index);
 }
 }

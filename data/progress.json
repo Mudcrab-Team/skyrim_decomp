@@ -357831,7 +357831,7 @@
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x1ef430",
@@ -357839,11 +357839,11 @@
       "rva": 2028592,
       "size": 386,
       "status": "mapped",
-      "name": "p117_1ef430::LockedSource_F068_1ef430::Remove",
+      "name": "p117_1ef250::LockedSource_F063_1ef250::Remove",
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x241b90",
@@ -357855,7 +357855,7 @@
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x280cc0",
@@ -357867,7 +357867,7 @@
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x285f10",
@@ -357879,7 +357879,7 @@
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x29d390",
@@ -357891,7 +357891,7 @@
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x2fba00",
@@ -357903,7 +357903,7 @@
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x2fe580",
@@ -357915,7 +357915,7 @@
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x31c170",
@@ -357927,7 +357927,7 @@
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x398910",
@@ -357939,7 +357939,7 @@
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x39c430",
@@ -357951,7 +357951,7 @@
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x3ccde0",
@@ -357963,7 +357963,7 @@
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x3e0040",
@@ -357975,7 +357975,7 @@
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x485650",
@@ -357987,7 +357987,7 @@
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x4b8a50",
@@ -357999,7 +357999,7 @@
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x5b9680",
@@ -358011,7 +358011,7 @@
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x5b9800",
@@ -358023,7 +358023,7 @@
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x5eb300",
@@ -358035,7 +358035,7 @@
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x5eb480",
@@ -358047,7 +358047,7 @@
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x60b0a0",
@@ -358059,7 +358059,7 @@
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x62f900",
@@ -358071,7 +358071,7 @@
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x63d8d0",
@@ -358083,8 +358083,7 @@
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x63d8d0.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x644f40",
@@ -358096,8 +358095,7 @@
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x644f40.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x6471b0",
@@ -358109,8 +358107,7 @@
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x6471b0.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x64ccc0",
@@ -358122,8 +358119,7 @@
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x64ccc0.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x662fb0",
@@ -358135,8 +358131,7 @@
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x662fb0.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x663130",
@@ -358148,8 +358143,7 @@
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x663130.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x6632b0",
@@ -358161,8 +358155,7 @@
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x6632b0.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x663430",
@@ -358174,8 +358167,7 @@
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x663430.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x6635b0",
@@ -358187,8 +358179,7 @@
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x6635b0.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x663730",
@@ -358200,8 +358191,7 @@
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x663730.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x6638b0",
@@ -358213,8 +358203,7 @@
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x6638b0.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x663a30",
@@ -358226,8 +358215,7 @@
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x663a30.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x663bb0",
@@ -358239,8 +358227,7 @@
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x663bb0.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x663d30",
@@ -358252,8 +358239,7 @@
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x663d30.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x6c11f0",
@@ -358265,8 +358251,7 @@
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x6c11f0.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x6c1370",
@@ -358278,8 +358263,7 @@
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x6c1370.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x6c14f0",
@@ -358291,8 +358275,7 @@
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x6c14f0.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x6c1670",
@@ -358304,8 +358287,7 @@
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x6c1670.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x6c17f0",
@@ -358317,8 +358299,7 @@
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x6c17f0.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x6c1970",
@@ -358330,8 +358311,7 @@
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x6c1970.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x6c1af0",
@@ -358343,8 +358323,7 @@
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x6c1af0.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x6c1c70",
@@ -358356,8 +358335,7 @@
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x6c1c70.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x6c1df0",
@@ -358369,8 +358347,7 @@
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x6c1df0.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x6c7770",
@@ -358382,8 +358359,7 @@
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x6c7770.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x6d1840",
@@ -358395,8 +358371,7 @@
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x6d1840.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x6d19c0",
@@ -358408,8 +358383,7 @@
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x6d19c0.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x6d1b40",
@@ -358421,8 +358395,7 @@
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x6d1b40.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x6db7c0",
@@ -358434,8 +358407,7 @@
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x6db7c0.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x6db940",
@@ -358447,8 +358419,7 @@
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x6db940.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x71f010",
@@ -358460,8 +358431,7 @@
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x71f010.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x7377c0",
@@ -358473,8 +358443,7 @@
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x7377c0.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x73b9e0",
@@ -358486,8 +358455,7 @@
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x73b9e0.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x73bb60",
@@ -358499,8 +358467,7 @@
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x73bb60.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x76f860",
@@ -358512,8 +358479,7 @@
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x76f860.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x76f9e0",
@@ -358525,8 +358491,7 @@
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x76f9e0.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x76fb60",
@@ -358538,8 +358503,7 @@
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x76fb60.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x76fce0",
@@ -358551,8 +358515,7 @@
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x76fce0.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x76fe60",
@@ -358564,8 +358527,7 @@
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x76fe60.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x76ffe0",
@@ -358577,8 +358539,7 @@
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x76ffe0.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x770160",
@@ -358590,8 +358551,7 @@
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x770160.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x7702e0",
@@ -358603,8 +358563,7 @@
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x7702e0.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x770460",
@@ -358616,8 +358575,7 @@
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x770460.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x7705e0",
@@ -358629,8 +358587,7 @@
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x7705e0.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x770760",
@@ -358642,8 +358599,7 @@
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x770760.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x7708e0",
@@ -358655,8 +358611,7 @@
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x7708e0.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x770a60",
@@ -358668,8 +358623,7 @@
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x770a60.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x770be0",
@@ -358681,8 +358635,7 @@
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x770be0.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x770d60",
@@ -358694,8 +358647,7 @@
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x770d60.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x770ee0",
@@ -358707,8 +358659,7 @@
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x770ee0.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x771060",
@@ -358720,8 +358671,7 @@
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x771060.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x7b4850",
@@ -358733,8 +358683,7 @@
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x7b4850.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x7b49d0",
@@ -358746,8 +358695,7 @@
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x7b49d0.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x7c36c0",
@@ -358759,8 +358707,7 @@
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x7c36c0.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x7e1460",
@@ -358772,8 +358719,7 @@
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x7e1460.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x8054b0",
@@ -358785,8 +358731,7 @@
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x8054b0.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x905990",
@@ -358798,8 +358743,7 @@
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x905990.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x915800",
@@ -358811,8 +358755,7 @@
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x915800.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x915980",
@@ -358824,8 +358767,7 @@
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x915980.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x924a40",
@@ -358837,8 +358779,7 @@
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x924a40.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x93c990",
@@ -358850,8 +358791,7 @@
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x93c990.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x946c20",
@@ -358863,8 +358803,7 @@
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x946c20.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x950c90",
@@ -358876,8 +358815,7 @@
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x950c90.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x9744e0",
@@ -358889,8 +358827,7 @@
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x9744e0.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x975c30",
@@ -358902,8 +358839,7 @@
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x975c30.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x986850",
@@ -358915,8 +358851,7 @@
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x986850.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x9c2c00",
@@ -358928,8 +358863,7 @@
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x9c2c00.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x9cb930",
@@ -358941,8 +358875,7 @@
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x9cb930.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0xcdef90",
@@ -358954,8 +358887,7 @@
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0xcdef90.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0xce1eb0",
@@ -358967,8 +358899,7 @@
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0xce1eb0.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0xceb960",
@@ -358980,8 +358911,7 @@
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0xceb960.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0xecc8a0",
@@ -358993,8 +358923,7 @@
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0xecc8a0.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0xed2f90",
@@ -359006,8 +358935,7 @@
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0xed2f90.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0xed3110",
@@ -359019,8 +358947,7 @@
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0xed3110.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0xed3290",
@@ -359032,8 +358959,7 @@
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0xed3290.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x1596c70",
@@ -359045,8 +358971,7 @@
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x1596c70.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x2420e0",
@@ -359054,11 +358979,11 @@
       "rva": 2367712,
       "size": 386,
       "status": "mapped",
-      "name": "p117_2420e0::LockedSource_F068_2420e0::Remove",
+      "name": "p117_241b90::LockedSource_F063_241b90::Remove",
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x280f10",
@@ -359066,11 +358991,11 @@
       "rva": 2625296,
       "size": 386,
       "status": "mapped",
-      "name": "p117_280f10::LockedSource_F068_280f10::Remove",
+      "name": "p117_280cc0::LockedSource_F063_280cc0::Remove",
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x2861e0",
@@ -359078,11 +359003,11 @@
       "rva": 2646496,
       "size": 386,
       "status": "mapped",
-      "name": "p117_2861e0::LockedSource_F068_2861e0::Remove",
+      "name": "p117_285f10::LockedSource_F063_285f10::Remove",
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x29e1f0",
@@ -359090,11 +359015,11 @@
       "rva": 2744816,
       "size": 386,
       "status": "mapped",
-      "name": "p117_29e1f0::LockedSource_F068_29e1f0::Remove",
+      "name": "p117_29d390::LockedSource_F063_29d390::Remove",
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x2fbf50",
@@ -359102,11 +359027,11 @@
       "rva": 3129168,
       "size": 386,
       "status": "mapped",
-      "name": "p117_2fbf50::LockedSource_F068_2fbf50::Remove",
+      "name": "p117_2fba00::LockedSource_F063_2fba00::Remove",
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x31c350",
@@ -359114,11 +359039,11 @@
       "rva": 3261264,
       "size": 386,
       "status": "mapped",
-      "name": "p117_31c350::LockedSource_F068_31c350::Remove",
+      "name": "p117_31c170::LockedSource_F063_31c170::Remove",
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x398b50",
@@ -359126,11 +359051,11 @@
       "rva": 3771216,
       "size": 386,
       "status": "mapped",
-      "name": "p117_398b50::LockedSource_F068_398b50::Remove",
+      "name": "p117_398910::LockedSource_F063_398910::Remove",
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x39c610",
@@ -359138,11 +359063,11 @@
       "rva": 3786256,
       "size": 386,
       "status": "mapped",
-      "name": "p117_39c610::LockedSource_F068_39c610::Remove",
+      "name": "p117_39c430::LockedSource_F063_39c430::Remove",
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x3cd9e0",
@@ -359150,11 +359075,11 @@
       "rva": 3987936,
       "size": 386,
       "status": "mapped",
-      "name": "p117_3cd9e0::LockedSource_F068_3cd9e0::Remove",
+      "name": "p117_3ccde0::LockedSource_F063_3ccde0::Remove",
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x3e0cc0",
@@ -359162,11 +359087,11 @@
       "rva": 4066496,
       "size": 386,
       "status": "mapped",
-      "name": "p117_3e0cc0::LockedSource_F068_3e0cc0::Remove",
+      "name": "p117_3e0040::LockedSource_F063_3e0040::Remove",
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x485830",
@@ -359174,11 +359099,11 @@
       "rva": 4741168,
       "size": 386,
       "status": "mapped",
-      "name": "p117_485830::LockedSource_F068_485830::Remove",
+      "name": "p117_485650::LockedSource_F063_485650::Remove",
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x4b8c50",
@@ -359186,11 +359111,11 @@
       "rva": 4951120,
       "size": 386,
       "status": "mapped",
-      "name": "p117_4b8c50::LockedSource_F068_4b8c50::Remove",
+      "name": "p117_4b8a50::LockedSource_F063_4b8a50::Remove",
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x5b9a40",
@@ -359198,11 +359123,11 @@
       "rva": 6003264,
       "size": 386,
       "status": "mapped",
-      "name": "p117_5b9a40::LockedSource_F068_5b9a40::Remove",
+      "name": "p117_5b9680::LockedSource_F063_5b9680::Remove",
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x5b9bd0",
@@ -359210,11 +359135,11 @@
       "rva": 6003664,
       "size": 386,
       "status": "mapped",
-      "name": "p117_5b9bd0::LockedSource_F068_5b9bd0::Remove",
+      "name": "p117_5b9800::LockedSource_F063_5b9800::Remove",
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x5eba40",
@@ -359222,11 +359147,11 @@
       "rva": 6208064,
       "size": 386,
       "status": "mapped",
-      "name": "p117_5eba40::LockedSource_F068_5eba40::Remove",
+      "name": "p117_5eb300::LockedSource_F063_5eb300::Remove",
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x5ebbd0",
@@ -359234,11 +359159,11 @@
       "rva": 6208464,
       "size": 386,
       "status": "mapped",
-      "name": "p117_5ebbd0::LockedSource_F068_5ebbd0::Remove",
+      "name": "p117_5eb480::LockedSource_F063_5eb480::Remove",
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x60b2e0",
@@ -359246,11 +359171,11 @@
       "rva": 6337248,
       "size": 386,
       "status": "mapped",
-      "name": "p117_60b2e0::LockedSource_F068_60b2e0::Remove",
+      "name": "p117_60b0a0::LockedSource_F063_60b0a0::Remove",
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x6309a0",
@@ -359258,11 +359183,11 @@
       "rva": 6490528,
       "size": 386,
       "status": "mapped",
-      "name": "p117_6309a0::LockedSource_F068_6309a0::Remove",
+      "name": "p117_62f900::LockedSource_F063_62f900::Remove",
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x63e1e0",
@@ -359270,11 +359195,11 @@
       "rva": 6545888,
       "size": 386,
       "status": "mapped",
-      "name": "p117_63e1e0::LockedSource_F068_63e1e0::Remove",
+      "name": "p117_63d8d0::LockedSource_F063_63d8d0::Remove",
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x645140",
@@ -359282,12 +359207,11 @@
       "rva": 6574400,
       "size": 386,
       "status": "mapped",
-      "name": "p117_645140::LockedSource_F068_645140::Remove",
+      "name": "p117_644f40::LockedSource_F063_644f40::Remove",
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x645140.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x647390",
@@ -359295,12 +359219,11 @@
       "rva": 6583184,
       "size": 386,
       "status": "mapped",
-      "name": "p117_647390::LockedSource_F068_647390::Remove",
+      "name": "p117_6471b0::LockedSource_F063_6471b0::Remove",
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x647390.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x64ced0",
@@ -359308,12 +359231,11 @@
       "rva": 6606544,
       "size": 386,
       "status": "mapped",
-      "name": "p117_64ced0::LockedSource_F068_64ced0::Remove",
+      "name": "p117_64ccc0::LockedSource_F063_64ccc0::Remove",
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x64ced0.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x664370",
@@ -359321,12 +359243,11 @@
       "rva": 6701936,
       "size": 386,
       "status": "mapped",
-      "name": "p117_664370::LockedSource_F068_664370::Remove",
+      "name": "p117_662fb0::LockedSource_F063_662fb0::Remove",
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x664370.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x664500",
@@ -359334,12 +359255,11 @@
       "rva": 6702336,
       "size": 386,
       "status": "mapped",
-      "name": "p117_664500::LockedSource_F068_664500::Remove",
+      "name": "p117_663430::LockedSource_F063_663430::Remove",
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x664500.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x664690",
@@ -359347,12 +359267,11 @@
       "rva": 6702736,
       "size": 386,
       "status": "mapped",
-      "name": "p117_664690::LockedSource_F068_664690::Remove",
+      "name": "p117_6635b0::LockedSource_F063_6635b0::Remove",
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x664690.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x6c2dd0",
@@ -359360,12 +359279,11 @@
       "rva": 7089616,
       "size": 386,
       "status": "mapped",
-      "name": "p117_6c2dd0::LockedSource_F068_6c2dd0::Remove",
+      "name": "p117_2fe580::LockedSource_F063_2fe580::Remove",
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x6c2dd0.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x6c2f60",
@@ -359373,12 +359291,11 @@
       "rva": 7090016,
       "size": 386,
       "status": "mapped",
-      "name": "p117_6c2f60::LockedSource_F068_6c2f60::Remove",
+      "name": "p117_6c11f0::LockedSource_F063_6c11f0::Remove",
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x6c2f60.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x6c30f0",
@@ -359386,12 +359303,11 @@
       "rva": 7090416,
       "size": 386,
       "status": "mapped",
-      "name": "p117_6c30f0::LockedSource_F068_6c30f0::Remove",
+      "name": "p117_6c1370::LockedSource_F063_6c1370::Remove",
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x6c30f0.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x6c3280",
@@ -359399,12 +359315,11 @@
       "rva": 7090816,
       "size": 386,
       "status": "mapped",
-      "name": "p117_6c3280::LockedSource_F068_6c3280::Remove",
+      "name": "p117_6c14f0::LockedSource_F063_6c14f0::Remove",
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x6c3280.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x6c3410",
@@ -359412,12 +359327,11 @@
       "rva": 7091216,
       "size": 386,
       "status": "mapped",
-      "name": "p117_6c3410::LockedSource_F068_6c3410::Remove",
+      "name": "p117_6c1670::LockedSource_F063_6c1670::Remove",
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x6c3410.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x6c35a0",
@@ -359425,12 +359339,11 @@
       "rva": 7091616,
       "size": 386,
       "status": "mapped",
-      "name": "p117_6c35a0::LockedSource_F068_6c35a0::Remove",
+      "name": "p117_6c17f0::LockedSource_F063_6c17f0::Remove",
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x6c35a0.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x6c3730",
@@ -359438,12 +359351,11 @@
       "rva": 7092016,
       "size": 386,
       "status": "mapped",
-      "name": "p117_6c3730::LockedSource_F068_6c3730::Remove",
+      "name": "p117_6c1970::LockedSource_F063_6c1970::Remove",
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x6c3730.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x6c38c0",
@@ -359451,12 +359363,11 @@
       "rva": 7092416,
       "size": 386,
       "status": "mapped",
-      "name": "p117_6c38c0::LockedSource_F068_6c38c0::Remove",
+      "name": "p117_6c1af0::LockedSource_F063_6c1af0::Remove",
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x6c38c0.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x6c3a50",
@@ -359464,12 +359375,11 @@
       "rva": 7092816,
       "size": 386,
       "status": "mapped",
-      "name": "p117_6c3a50::LockedSource_F068_6c3a50::Remove",
+      "name": "p117_6c1c70::LockedSource_F063_6c1c70::Remove",
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x6c3a50.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x6c3be0",
@@ -359477,12 +359387,11 @@
       "rva": 7093216,
       "size": 386,
       "status": "mapped",
-      "name": "p117_6c3be0::LockedSource_F068_6c3be0::Remove",
+      "name": "p117_6c1df0::LockedSource_F063_6c1df0::Remove",
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x6c3be0.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x6c7950",
@@ -359490,12 +359399,11 @@
       "rva": 7108944,
       "size": 386,
       "status": "mapped",
-      "name": "p117_6c7950::LockedSource_F068_6c7950::Remove",
+      "name": "p117_6c7770::LockedSource_F063_6c7770::Remove",
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x6c7950.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x6d1f80",
@@ -359503,12 +359411,11 @@
       "rva": 7151488,
       "size": 386,
       "status": "mapped",
-      "name": "p117_6d1f80::LockedSource_F068_6d1f80::Remove",
+      "name": "p117_6d1840::LockedSource_F063_6d1840::Remove",
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x6d1f80.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x6d2110",
@@ -359516,12 +359423,11 @@
       "rva": 7151888,
       "size": 386,
       "status": "mapped",
-      "name": "p117_6d2110::LockedSource_F068_6d2110::Remove",
+      "name": "p117_6d19c0::LockedSource_F063_6d19c0::Remove",
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x6d2110.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x6d22a0",
@@ -359529,12 +359435,11 @@
       "rva": 7152288,
       "size": 386,
       "status": "mapped",
-      "name": "p117_6d22a0::LockedSource_F068_6d22a0::Remove",
+      "name": "p117_6d1b40::LockedSource_F063_6d1b40::Remove",
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x6d22a0.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x6dbb80",
@@ -359542,12 +359447,11 @@
       "rva": 7191424,
       "size": 386,
       "status": "mapped",
-      "name": "p117_6dbb80::LockedSource_F068_6dbb80::Remove",
+      "name": "p117_6db7c0::LockedSource_F063_6db7c0::Remove",
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x6dbb80.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x6dbd10",
@@ -359555,12 +359459,11 @@
       "rva": 7191824,
       "size": 386,
       "status": "mapped",
-      "name": "p117_6dbd10::LockedSource_F068_6dbd10::Remove",
+      "name": "p117_6db940::LockedSource_F063_6db940::Remove",
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x6dbd10.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x73bda0",
@@ -359568,12 +359471,11 @@
       "rva": 7585184,
       "size": 386,
       "status": "mapped",
-      "name": "p117_73bda0::LockedSource_F068_73bda0::Remove",
+      "name": "p117_73b9e0::LockedSource_F063_73b9e0::Remove",
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x73bda0.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x73bf30",
@@ -359581,12 +359483,11 @@
       "rva": 7585584,
       "size": 386,
       "status": "mapped",
-      "name": "p117_73bf30::LockedSource_F068_73bf30::Remove",
+      "name": "p117_73bb60::LockedSource_F063_73bb60::Remove",
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x73bf30.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x773250",
@@ -359594,12 +359495,11 @@
       "rva": 7811664,
       "size": 386,
       "status": "mapped",
-      "name": "p117_773250::LockedSource_F068_773250::Remove",
+      "name": "p117_76f860::LockedSource_F063_76f860::Remove",
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x773250.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x7733e0",
@@ -359607,12 +359507,11 @@
       "rva": 7812064,
       "size": 386,
       "status": "mapped",
-      "name": "p117_7733e0::LockedSource_F068_7733e0::Remove",
+      "name": "p117_76f9e0::LockedSource_F063_76f9e0::Remove",
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x7733e0.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x773570",
@@ -359620,12 +359519,11 @@
       "rva": 7812464,
       "size": 386,
       "status": "mapped",
-      "name": "p117_773570::LockedSource_F068_773570::Remove",
+      "name": "p117_76fb60::LockedSource_F063_76fb60::Remove",
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x773570.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x773700",
@@ -359633,12 +359531,11 @@
       "rva": 7812864,
       "size": 386,
       "status": "mapped",
-      "name": "p117_773700::LockedSource_F068_773700::Remove",
+      "name": "p117_76fce0::LockedSource_F063_76fce0::Remove",
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x773700.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x773890",
@@ -359646,12 +359543,11 @@
       "rva": 7813264,
       "size": 386,
       "status": "mapped",
-      "name": "p117_773890::LockedSource_F068_773890::Remove",
+      "name": "p117_76fe60::LockedSource_F063_76fe60::Remove",
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x773890.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x773a20",
@@ -359659,12 +359555,11 @@
       "rva": 7813664,
       "size": 386,
       "status": "mapped",
-      "name": "p117_773a20::LockedSource_F068_773a20::Remove",
+      "name": "p117_76ffe0::LockedSource_F063_76ffe0::Remove",
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x773a20.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x773bb0",
@@ -359672,12 +359567,11 @@
       "rva": 7814064,
       "size": 386,
       "status": "mapped",
-      "name": "p117_773bb0::LockedSource_F068_773bb0::Remove",
+      "name": "p117_770160::LockedSource_F063_770160::Remove",
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x773bb0.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x773d40",
@@ -359685,12 +359579,11 @@
       "rva": 7814464,
       "size": 386,
       "status": "mapped",
-      "name": "p117_773d40::LockedSource_F068_773d40::Remove",
+      "name": "p117_7702e0::LockedSource_F063_7702e0::Remove",
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x773d40.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x773ed0",
@@ -359698,12 +359591,11 @@
       "rva": 7814864,
       "size": 386,
       "status": "mapped",
-      "name": "p117_773ed0::LockedSource_F068_773ed0::Remove",
+      "name": "p117_770460::LockedSource_F063_770460::Remove",
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x773ed0.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x774060",
@@ -359711,12 +359603,11 @@
       "rva": 7815264,
       "size": 386,
       "status": "mapped",
-      "name": "p117_774060::LockedSource_F068_774060::Remove",
+      "name": "p117_7705e0::LockedSource_F063_7705e0::Remove",
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x774060.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x7741f0",
@@ -359724,12 +359615,11 @@
       "rva": 7815664,
       "size": 386,
       "status": "mapped",
-      "name": "p117_7741f0::LockedSource_F068_7741f0::Remove",
+      "name": "p117_770760::LockedSource_F063_770760::Remove",
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x7741f0.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x774380",
@@ -359737,12 +359627,11 @@
       "rva": 7816064,
       "size": 386,
       "status": "mapped",
-      "name": "p117_774380::LockedSource_F068_774380::Remove",
+      "name": "p117_7708e0::LockedSource_F063_7708e0::Remove",
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x774380.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x774510",
@@ -359750,12 +359639,11 @@
       "rva": 7816464,
       "size": 386,
       "status": "mapped",
-      "name": "p117_774510::LockedSource_F068_774510::Remove",
+      "name": "p117_770a60::LockedSource_F063_770a60::Remove",
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x774510.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x7746a0",
@@ -359763,12 +359651,11 @@
       "rva": 7816864,
       "size": 386,
       "status": "mapped",
-      "name": "p117_7746a0::LockedSource_F068_7746a0::Remove",
+      "name": "p117_770be0::LockedSource_F063_770be0::Remove",
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x7746a0.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x774830",
@@ -359776,12 +359663,11 @@
       "rva": 7817264,
       "size": 386,
       "status": "mapped",
-      "name": "p117_774830::LockedSource_F068_774830::Remove",
+      "name": "p117_770d60::LockedSource_F063_770d60::Remove",
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x774830.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x7749c0",
@@ -359789,12 +359675,11 @@
       "rva": 7817664,
       "size": 386,
       "status": "mapped",
-      "name": "p117_7749c0::LockedSource_F068_7749c0::Remove",
+      "name": "p117_770ee0::LockedSource_F063_770ee0::Remove",
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x7749c0.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x774b50",
@@ -359802,12 +359687,11 @@
       "rva": 7818064,
       "size": 386,
       "status": "mapped",
-      "name": "p117_774b50::LockedSource_F068_774b50::Remove",
+      "name": "p117_771060::LockedSource_F063_771060::Remove",
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x774b50.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x7b54f0",
@@ -359815,12 +359699,11 @@
       "rva": 8082672,
       "size": 386,
       "status": "mapped",
-      "name": "p117_7b54f0::LockedSource_F068_7b54f0::Remove",
+      "name": "p117_7b4850::LockedSource_F063_7b4850::Remove",
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x7b54f0.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x7b5680",
@@ -359828,12 +359711,11 @@
       "rva": 8083072,
       "size": 386,
       "status": "mapped",
-      "name": "p117_7b5680::LockedSource_F068_7b5680::Remove",
+      "name": "p117_7b49d0::LockedSource_F063_7b49d0::Remove",
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x7b5680.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x7c38a0",
@@ -359841,12 +359723,11 @@
       "rva": 8140960,
       "size": 386,
       "status": "mapped",
-      "name": "p117_7c38a0::LockedSource_F068_7c38a0::Remove",
+      "name": "p117_7c36c0::LockedSource_F063_7c36c0::Remove",
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x7c38a0.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x805860",
@@ -359854,12 +359735,11 @@
       "rva": 8411232,
       "size": 386,
       "status": "mapped",
-      "name": "p117_805860::LockedSource_F068_805860::Remove",
+      "name": "p117_8054b0::LockedSource_F063_8054b0::Remove",
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x805860.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x905d30",
@@ -359867,12 +359747,11 @@
       "rva": 9461040,
       "size": 386,
       "status": "mapped",
-      "name": "p117_905d30::LockedSource_F068_905d30::Remove",
+      "name": "p117_905990::LockedSource_F063_905990::Remove",
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x905d30.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x915c20",
@@ -359880,12 +359759,11 @@
       "rva": 9526304,
       "size": 386,
       "status": "mapped",
-      "name": "p117_915c20::LockedSource_F068_915c20::Remove",
+      "name": "p117_915800::LockedSource_F063_915800::Remove",
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x915c20.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x915db0",
@@ -359893,12 +359771,11 @@
       "rva": 9526704,
       "size": 386,
       "status": "mapped",
-      "name": "p117_915db0::LockedSource_F068_915db0::Remove",
+      "name": "p117_915980::LockedSource_F063_915980::Remove",
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x915db0.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x926df0",
@@ -359906,12 +359783,11 @@
       "rva": 9596400,
       "size": 386,
       "status": "mapped",
-      "name": "p117_926df0::LockedSource_F068_926df0::Remove",
+      "name": "p117_924a40::LockedSource_F063_924a40::Remove",
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x926df0.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x93d020",
@@ -359919,12 +359795,11 @@
       "rva": 9687072,
       "size": 386,
       "status": "mapped",
-      "name": "p117_93d020::LockedSource_F068_93d020::Remove",
+      "name": "p117_93c990::LockedSource_F063_93c990::Remove",
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x93d020.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x946e00",
@@ -359932,12 +359807,11 @@
       "rva": 9727488,
       "size": 386,
       "status": "mapped",
-      "name": "p117_946e00::LockedSource_F068_946e00::Remove",
+      "name": "p117_946c20::LockedSource_F063_946c20::Remove",
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x946e00.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x950e70",
@@ -359945,12 +359819,11 @@
       "rva": 9768560,
       "size": 386,
       "status": "mapped",
-      "name": "p117_950e70::LockedSource_F068_950e70::Remove",
+      "name": "p117_950c90::LockedSource_F063_950c90::Remove",
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x950e70.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x9746c0",
@@ -359958,12 +359831,11 @@
       "rva": 9914048,
       "size": 386,
       "status": "mapped",
-      "name": "p117_9746c0::LockedSource_F068_9746c0::Remove",
+      "name": "p117_9744e0::LockedSource_F063_9744e0::Remove",
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x9746c0.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x975e10",
@@ -359971,12 +359843,11 @@
       "rva": 9920016,
       "size": 386,
       "status": "mapped",
-      "name": "p117_975e10::LockedSource_F068_975e10::Remove",
+      "name": "p117_975c30::LockedSource_F063_975c30::Remove",
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x975e10.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x986a30",
@@ -359984,12 +359855,11 @@
       "rva": 9988656,
       "size": 386,
       "status": "mapped",
-      "name": "p117_986a30::LockedSource_F068_986a30::Remove",
+      "name": "p117_986850::LockedSource_F063_986850::Remove",
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x986a30.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x9c3070",
@@ -359997,12 +359867,11 @@
       "rva": 10236016,
       "size": 386,
       "status": "mapped",
-      "name": "p117_9c3070::LockedSource_F068_9c3070::Remove",
+      "name": "p117_9c2c00::LockedSource_F063_9c2c00::Remove",
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x9c3070.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x9cc910",
@@ -360010,12 +359879,11 @@
       "rva": 10275088,
       "size": 386,
       "status": "mapped",
-      "name": "p117_9cc910::LockedSource_F068_9cc910::Remove",
+      "name": "p117_71f010::LockedSource_F063_71f010::Remove",
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x9cc910.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x9ccaa0",
@@ -360023,12 +359891,11 @@
       "rva": 10275488,
       "size": 386,
       "status": "mapped",
-      "name": "p117_9ccaa0::LockedSource_F068_9ccaa0::Remove",
+      "name": "p117_9cb930::LockedSource_F063_9cb930::Remove",
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x9ccaa0.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0xcdf170",
@@ -360036,12 +359903,11 @@
       "rva": 13496688,
       "size": 386,
       "status": "mapped",
-      "name": "p117_cdf170::LockedSource_F068_cdf170::Remove",
+      "name": "p117_cdef90::LockedSource_F063_cdef90::Remove",
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0xcdf170.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0xce2090",
@@ -360049,12 +359915,11 @@
       "rva": 13508752,
       "size": 386,
       "status": "mapped",
-      "name": "p117_ce2090::LockedSource_F068_ce2090::Remove",
+      "name": "p117_ce1eb0::LockedSource_F063_ce1eb0::Remove",
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0xce2090.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0xcebb40",
@@ -360062,12 +359927,11 @@
       "rva": 13548352,
       "size": 386,
       "status": "mapped",
-      "name": "p117_cebb40::LockedSource_F068_cebb40::Remove",
+      "name": "p117_ceb960::LockedSource_F063_ceb960::Remove",
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0xcebb40.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0xecd110",
@@ -360075,12 +359939,11 @@
       "rva": 15520016,
       "size": 386,
       "status": "mapped",
-      "name": "p117_ecd110::LockedSource_F068_ecd110::Remove",
+      "name": "p117_ecc8a0::LockedSource_F063_ecc8a0::Remove",
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0xecd110.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0xed3730",
@@ -360088,12 +359951,11 @@
       "rva": 15546160,
       "size": 386,
       "status": "mapped",
-      "name": "p117_ed3730::LockedSource_F068_ed3730::Remove",
+      "name": "p117_ed2f90::LockedSource_F063_ed2f90::Remove",
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0xed3730.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0xed38c0",
@@ -360101,12 +359963,11 @@
       "rva": 15546560,
       "size": 386,
       "status": "mapped",
-      "name": "p117_ed38c0::LockedSource_F068_ed38c0::Remove",
+      "name": "p117_ed3110::LockedSource_F063_ed3110::Remove",
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0xed38c0.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0xed3a50",
@@ -360114,12 +359975,11 @@
       "rva": 15546960,
       "size": 386,
       "status": "mapped",
-      "name": "p117_ed3a50::LockedSource_F068_ed3a50::Remove",
+      "name": "p117_ed3290::LockedSource_F063_ed3290::Remove",
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0xed3a50.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x1596e50",
@@ -360127,12 +359987,11 @@
       "rva": 22638160,
       "size": 386,
       "status": "mapped",
-      "name": "p117_1596e50::LockedSource_F068_1596e50::Remove",
+      "name": "p117_1596c70::LockedSource_F063_1596c70::Remove",
       "name_origin": "GUESS",
       "name_source": "GUESS(low): inferred mutation and ABI stand-in; specialization unknown.",
       "owner": "awarebayes",
-      "evidence": "findings/ghidra-import.md",
-      "report": "reports/sse-steam-1-7-104/0x1596e50.json"
+      "evidence": "findings/locked-array-event-sinks.md"
     },
     {
       "id": "sse-steam-1-7-104-0x1473f0",
