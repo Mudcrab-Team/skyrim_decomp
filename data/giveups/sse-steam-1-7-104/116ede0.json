@@ -50,7 +50,7 @@
         "local copy fed to switch"
       ],
       "still_differs": "The message type check differs: the target loads the 32-bit type into a scratch register before testing it against 6, while my build compares the message field directly in memory. The compiled candidate is 58 bytes and the target is 62 bytes.",
-      "suspected_cause": "The original reads the type through a form the compiler refuses to fold into the compare, most likely an enum wrapper or a bitfield; the rest of the function is already exact",
+      "suspected_cause": "The original reads the type through a form the compiler refuses to fold into the compare, most likely an enum wrapper or a bitfield.",
       "best_similarity": 87.1,
       "similarity_basis": "aligned matching bytes 54 of 62",
       "model": "deepseek-v4.1-flash",
