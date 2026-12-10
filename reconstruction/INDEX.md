@@ -21270,7 +21270,14 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `skyrim_shared/sky/SkyEffectController` | `SkyEffectController::RemoveHitEffect` (GUESS) | `sse-steam-1-7-104` / `0x5dd1d0` / 8 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x5dd1d0.json` | matched | full | open |
 | `skyrim_shared/sky/SkyEffectController` | `SkyEffectController::GetAttachRoot` (GUESS) | `sse-steam-1-7-104` / `0x5dd1e0` / 8 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x5dd1e0.json` | matched | full | open |
 | `skyrim_shared/saveload/BGSLoadGameBuffer_5dd1f0` | `TempLoadGameBuffer::Function5dd1f0` (GUESS) | `sse-steam-1-7-104` / `0x5dd1f0` / 92 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x5dd1f0.json` | matched | full | - |
+| `skyrim/magic/ScriptEffect` | `Function5dd2c0` (GUESS) | `sse-steam-1-7-104` / `0x5dd2c0` / 86 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x5dd2c0.json` | matched | full | - |
 | `unmapped/support/Obj5dd320` | `Function5dd320` (GUESS) | `sse-steam-1-7-104` / `0x5dd320` / 47 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x5dd320.json` | matched | full | - |
+| `skyrim/magic/ScriptEffect` | `Function5dd360` (GUESS) | `sse-steam-1-7-104` / `0x5dd360` / 64 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x5dd360.json` | matched | full | - |
+| `skyrim/magic/ScriptEffect` | `Function5dd3b0` (GUESS) | `sse-steam-1-7-104` / `0x5dd3b0` / 235 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x5dd3b0.json` | matched | full | - |
+| `skyrim/magic/ScriptEffect` | `Function5dd4b0` (GUESS) | `sse-steam-1-7-104` / `0x5dd4b0` / 87 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x5dd4b0.json` | matched | full | - |
+| `skyrim/magic/ScriptEffect` | `Function5dd510` (GUESS) | `sse-steam-1-7-104` / `0x5dd510` / 118 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x5dd510.json` | matched | full | - |
+| `skyrim/magic/ScriptEffect` | `Function5dd590` (GUESS) | `sse-steam-1-7-104` / `0x5dd590` / 78 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x5dd590.json` | matched | full | - |
+| `skyrim/magic/ScriptEffect` | `Function5dd5f0` (GUESS) | `sse-steam-1-7-104` / `0x5dd5f0` / 97 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x5dd5f0.json` | matched | full | - |
 | `leaves/EventFactoryDeletingDtor` | `Function5dd710` (GUESS) | `sse-steam-1-7-104` / `0x5dd710` / 83 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x5dd710.json` | matched | full | - |
 | `unmapped/support/Obj5dd940` | `Function5dd940` (GUESS) | `sse-steam-1-7-104` / `0x5dd940` / 56 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x5dd940.json` | matched | full | - |
 | `bscore/Unlock5dd9a0` | `Function5dd9a0` (GUESS) | `sse-steam-1-7-104` / `0x5dd9a0` / 56 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x5dd9a0.json` | matched | full | - |
