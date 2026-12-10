@@ -19,11 +19,12 @@
 // when destroyed. Only construction, destruction and observation are recovered here; no copy or
 // assignment is declared, so a copy would share the reference without acquiring one.
 //
-// The pointee's intrusive count and delete slot are not part of the shared NiRefObject declaration, so
-// they are named here in a stand-in shape and reached through a pointer cast. The static_asserts below
-// tie that stand-in to NiRefObject, so a change to the shared base breaks the build instead of silently
-// shifting the offsets the destructor's bytes depend on.
-// NiPointerPointee: STANDIN GUESS(low); a view of NiRefObject with the count and delete slot it uses
+// The pointee's intrusive count and delete slot are not named in the shared NiRefObject declaration: it
+// declares the storage as an opaque block and no delete slot, so this header names them in a stand-in
+// shape and reaches them through a pointer cast. The static_asserts below tie that stand-in to the
+// shared declaration, so a change to the base breaks the build instead of silently shifting the offsets
+// the destructor's bytes depend on.
+// NiPointerPointee: STANDIN GUESS(low); names the count and delete slot the shared declaration leaves opaque
 struct NiPointerPointee
 {
     virtual ~NiPointerPointee();
@@ -46,6 +47,7 @@ template <class T>
 class NiPointer
 {
 public:
+    // noexcept: the default constructor only stores a null pointer, and the accessor only reads it; neither can throw.
     NiPointer() noexcept : _ptr(nullptr) {}
 
     ~NiPointer()
@@ -62,6 +64,7 @@ public:
         }
     }
 
+    // noexcept: reads the stored pointer and returns it; no allocation or call that can throw.
     T* get() const noexcept { return _ptr; }
 
 private:

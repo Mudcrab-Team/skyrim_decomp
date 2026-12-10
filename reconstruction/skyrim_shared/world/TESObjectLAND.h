@@ -1,10 +1,10 @@
 // Source exposure: mixed (binary-analysis of the pinned image, community-headers).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: written from the pinned image listing; see Adapted bodies.
-// Adapted bodies: TESObjectLAND::GetTexturePercent follows the sibling body at the first Sibling source line below (CC0-1.0). TESObjectLAND::Function2ab550 follows the sibling body at the second Sibling source line below (CC0-1.0). The mapping is one body per line, in that order.
+// Adapted bodies: TESObjectLAND::GetTexturePercent follows the sibling body at the first Sibling source line below (CC0-1.0). Function2ab550 is defined in TESObjectLAND.cpp, which claims its own adapted body.
+// Sibling source: momusdigital/fnv_decomp@91e1b6e8 src/fallout_shared/tesland_od_variant.cpp:928
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesland_od_variant.cpp:1968
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesland_od_variant.cpp:2050
-// GetTexturePercent, Function2ab550: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// GetTexturePercent: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // TESObjectLAND, TESObjectLAND::CreateDuplicateForm, ::SetAltered, ::parentCell, ::data, ::pad2C: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectLAND::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; a 4-byte block here, NG declares OBJ_LAND
 // TESObjectLAND::unk38: GUESS(low); community declares a queuedTextures pointer here

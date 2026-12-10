@@ -1,6 +1,5 @@
 // Source exposure: mixed (local binary analysis and public names).
 // Code origin: original reconstruction from the pinned image listing
-// Recipe: reconstruction/recipes/o2-fpfast.json
 // Adapted bodies: none; the compared bodies are written from the pinned image listing.
 // NiPathInterpolator: EXE_RTTI
 // IsTransformValueSupported: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)

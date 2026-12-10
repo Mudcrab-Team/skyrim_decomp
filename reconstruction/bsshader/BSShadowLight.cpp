@@ -1,6 +1,7 @@
 // Source exposure: mixed (local binary analysis and public names).
 // Code origin: original body written from the local listing.
-// Adapted bodies: none in this unit; the compared function destroys NiPointer objects whose release body is adapted in gamebryo/nimain/NiPointer.h.
+// Adapted bodies: none in this unit; the compared function destroys NiPointer objects, and the release
+// body it depends on is in gamebryo/nimain/NiPointer.h, written from the listing rather than transplanted.
 // BSShadowLight: EXE_RTTI
 // Unk_03: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // member, padding: GUESS(low); storage names invented for the measured member offset
