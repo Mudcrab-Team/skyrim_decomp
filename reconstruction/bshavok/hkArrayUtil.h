@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkArrayUtil, hkArrayUtil::_reserve, hkArrayUtil::_reserveMore: SYMBOLS(tesv-2013-map)
 // hkArray, _data, _size, _capacityAndFlags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// kCapacityMask, a_allocator, a_array, a_numElements, a_elementSize: GUESS(low)
+// hkArray::kCapacityMask: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); hkArrayUtil repeats the constant of that name and value
+// a_allocator, a_array, a_numElements, a_elementSize: GUESS(low)
 #pragma once
 
 #include <cstdint>

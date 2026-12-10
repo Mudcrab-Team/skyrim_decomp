@@ -11,14 +11,13 @@
 // hkpBvTreeAgent, hkpBvTreeStreamAgent: EXE_RTTI STANDIN; partial, only the array and the destructor
 // hkDataObjectImpl: EXE_RTTI
 // hkBaseObject: GUESS(low) STANDIN; the local stand-in in bshavok/hkReferencedObject_aa26b0.h, with the label that header gives it
-// BasicArrayImplementation_float_vftable, BasicArrayImplementation_charPtr_vftable, BasicArrayImplementation_objectPtr_vftable: EXE_RTTI
-// VecArrayImplementation_vftable, hkDataRefCounted_vftable: EXE_RTTI
+// hkDataRefCounted, hkDataArrayImpl, BasicArrayImplementation, RealArrayImplementation, VecArrayImplementation: EXE_RTTI STANDIN; partial, only the members the destructors use
 // HavokElementLayout: GUESS(low) STANDIN; the element types are unknown, only their sizes are used
 // hkStringPtr_Destroy: GUESS(medium); the name HavokRouterTeardownDeallocators.h gives 0xaa77d0
 // hkbBindable_Destroy: GUESS(low); owner class from the placeholder names hkbBindable::sub_* in CrashLogger and in meh321/AddressLibraryDatabase@0379cb6 (ID 58391), used with permission
 // hkpSampledHeightFieldShape_Destroy: GUESS(low); owner class from a placeholder name in meh321/AddressLibraryDatabase@0379cb6, used with permission
 // CleanupTargetb50130, CleanupTargetba6b20: GUESS(low) STANDIN; the address placeholders RouterCleanupDeallocators5 declares
-// ReleaseArray: GUESS(low)
+// ReleaseArray, FreeTeardownStorage: GUESS(low)
 // hkMemoryAllocator::BlockFree: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the third allocator slot and its arguments, which HavokRouterArrayDeallocatorsBlockHeap stands in for
 // Adapted bodies: none
 #pragma once
@@ -35,11 +34,6 @@ extern "C" void hkbBindable_Destroy(void* object);
 extern "C" void hkpSampledHeightFieldShape_Destroy(void* object);
 extern "C" void CleanupTargetb50130(void* object);
 extern "C" void CleanupTargetba6b20(void* object);
-extern "C" unsigned char BasicArrayImplementation_float_vftable[];
-extern "C" unsigned char BasicArrayImplementation_charPtr_vftable[];
-extern "C" unsigned char BasicArrayImplementation_objectPtr_vftable[];
-extern "C" unsigned char VecArrayImplementation_vftable[];
-extern "C" unsigned char hkDataRefCounted_vftable[];
 
 class hkDataObjectImpl;
 
@@ -69,59 +63,85 @@ inline void ReleaseArray(hkArray<T>& array, HavokRouterArrayDeallocatorsContaine
     array._capacityAndFlags = static_cast<int>(0x80000000u);
 }
 
-// guess: partial layout of BasicArrayImplementation<float, 3>.
-struct BasicArrayImplementation_floatLayout
+// guess: a partial stand-in for hkDataRefCounted, under its own name so its table store binds.
+// The members after the table are the ones the free tail reads.
+class hkDataRefCounted
 {
-    void* table;
-    unsigned short memSizeAndFlags;
-    unsigned char unk0a[0x6];
-    hkArray<float> array10;
-    HavokRouterArrayDeallocatorsContainerAllocator* allocator20;
+public:
+    virtual ~hkDataRefCounted() {}
+
+    std::uint16_t memSizeAndFlags;  // 08
+    unsigned char unk0a[0x6];       // 0A
+};
+
+// guess: the class RTTI puts between hkDataRefCounted and the array implementations. Nothing of it is modelled.
+class hkDataArrayImpl : public hkDataRefCounted
+{
+};
+
+// guess: a partial stand-in for BasicArrayImplementation<T, N>: the array and the allocator that owns its storage.
+// RTTI gives the template arguments. What N means is unknown.
+template <class T, int N>
+struct BasicArrayImplementation : hkDataArrayImpl
+{
+    hkArray<T> array10;                                            // 10
+    HavokRouterArrayDeallocatorsContainerAllocator* allocator20;  // 20
+
+    // guess: the destructor. The deleting destructors of this class and of RealArrayImplementation inline it.
+    ~BasicArrayImplementation() override
+    {
+        ReleaseArray(array10, allocator20);
+    }
+};
+
+// guess: a partial stand-in for RealArrayImplementation. RTTI gives it the base BasicArrayImplementation<float, 3>
+// and it declares no destructor here, so destroying it runs the base destructor. That is why the table the
+// deleting destructor at 0xc5e1e0 uses is the one of the float base.
+struct RealArrayImplementation : BasicArrayImplementation<float, 3>
+{
+};
+
+// guess: a partial stand-in for VecArrayImplementation.
+struct VecArrayImplementation : hkDataArrayImpl
+{
+    hkArray<float> array10;                                        // 10
+    HavokRouterArrayDeallocatorsContainerAllocator* allocator20;  // 20
+    unsigned char unk28[0x8];                                      // 28
+
+    // guess: the destructor.
+    ~VecArrayImplementation() override
+    {
+        ReleaseArray(array10, allocator20);
+    }
+};
+
+// guess: partial layout of BasicArrayImplementation<float, 3>.
+struct BasicArrayImplementation_floatLayout : BasicArrayImplementation<float, 3>
+{
 };
 static_assert(sizeof(BasicArrayImplementation_floatLayout) == 40, "BasicArrayImplementation_floatLayout size");
 
 // guess: partial layout of BasicArrayImplementation<char*, 10>.
-struct BasicArrayImplementation_charPtrLayout
+struct BasicArrayImplementation_charPtrLayout : BasicArrayImplementation<char*, 10>
 {
-    void* table;
-    unsigned short memSizeAndFlags;
-    unsigned char unk0a[0x6];
-    hkArray<char*> array10;
-    HavokRouterArrayDeallocatorsContainerAllocator* allocator20;
 };
 static_assert(sizeof(BasicArrayImplementation_charPtrLayout) == 40, "BasicArrayImplementation_charPtrLayout size");
 
 // guess: partial layout of BasicArrayImplementation<hkDataObjectImpl*, 8>.
-struct BasicArrayImplementation_objectPtrLayout
+struct BasicArrayImplementation_objectPtrLayout : BasicArrayImplementation<hkDataObjectImpl*, 8>
 {
-    void* table;
-    unsigned short memSizeAndFlags;
-    unsigned char unk0a[0x6];
-    hkArray<hkDataObjectImpl*> array10;
-    HavokRouterArrayDeallocatorsContainerAllocator* allocator20;
 };
 static_assert(sizeof(BasicArrayImplementation_objectPtrLayout) == 40, "BasicArrayImplementation_objectPtrLayout size");
 
 // guess: partial layout of RealArrayImplementation.
-struct RealArrayImplementationLayout
+struct RealArrayImplementationLayout : RealArrayImplementation
 {
-    void* table;
-    unsigned short memSizeAndFlags;
-    unsigned char unk0a[0x6];
-    hkArray<float> array10;
-    HavokRouterArrayDeallocatorsContainerAllocator* allocator20;
 };
 static_assert(sizeof(RealArrayImplementationLayout) == 40, "RealArrayImplementationLayout size");
 
 // guess: partial layout of VecArrayImplementation.
-struct VecArrayImplementationLayout
+struct VecArrayImplementationLayout : VecArrayImplementation
 {
-    void* table;
-    unsigned short memSizeAndFlags;
-    unsigned char unk0a[0x6];
-    hkArray<float> array10;
-    HavokRouterArrayDeallocatorsContainerAllocator* allocator20;
-    unsigned char unk28[0x8];
 };
 static_assert(sizeof(VecArrayImplementationLayout) == 48, "VecArrayImplementationLayout size");
 
@@ -283,6 +303,28 @@ struct hkpSymmetricAgent_hkpBvTreeStreamAgentLayout : hkpSymmetricAgentLinearCas
 {
 };
 static_assert(sizeof(hkpSymmetricAgent_hkpBvTreeStreamAgentLayout) == 80, "hkpSymmetricAgent_hkpBvTreeStreamAgentLayout size");
+
+// guess: the free half of the scalar deleting destructor. Bit 0 of the flags asks for the free and bit 2
+// picks the global deallocator. sizeof(Object) is the size the target passes.
+// It returns nothing: with a helper that returns the object, the unit does not match.
+template <class Object>
+inline void FreeTeardownStorage(Object* object, unsigned int flags)
+{
+    if ((flags & 1u) != 0u)
+    {
+        if ((flags & 4u) == 0u)
+        {
+            unsigned short tagged = object->memSizeAndFlags;
+            int allocSize = (tagged == 0xffffu) ? static_cast<int>(sizeof(Object)) : tagged;
+            HavokRouterArrayDeallocatorsMemoryRouter* router = static_cast<HavokRouterArrayDeallocatorsMemoryRouter*>(TlsGetValueSlot17c8418(RouterTlsSlot325a844));
+            router->heap->BlockFree(object, allocSize);
+        }
+        else
+        {
+            GlobalDeallocTarget1177a80(object, sizeof(Object));
+        }
+    }
+}
 
 struct HavokRouterArrayTeardownDeallocators
 {

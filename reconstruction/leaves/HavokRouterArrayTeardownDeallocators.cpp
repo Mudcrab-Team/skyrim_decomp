@@ -2,8 +2,8 @@
 // Boundary source: CRASHLOGGER_PDB(59818@2026.10.24)
 // Code origin: original custom-allocator deleting-destructor template (Havok compiler).
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-root-includes.json
-// The recipe builds without C++ exception handling: with it, this compiler calls the two agent destructors
-// out of line and only 13 of the 22 match.
+// The recipe builds without C++ exception handling: no target has a handler, and with it this compiler
+// calls the class destructors out of line, so only 8 of the 22 match.
 // HavokRouterArrayTeardownDeallocators, Delete_ method prefix: GUESS(low) STANDIN
 // Class names in the method names: EXE_RTTI
 // hkBaseObject: GUESS(low) STANDIN; the local stand-in in bshavok/hkReferencedObject_aa26b0.h, with the label that header gives it
@@ -54,29 +54,13 @@
 // CI hash: 0xc80b40 ?Delete_hkpMoppAgent@HavokRouterArrayTeardownDeallocators@@SAPEAXPEAUhkpMoppAgentLayout@@I@Z
 #include "HavokRouterArrayTeardownDeallocators.h"
 
-// Each function ends in the same free tail. It is written out, as in HavokRouterArrayDeallocators.cpp:
-// this compiler does not inline a helper that holds it.
-
 // guess: scalar deleting destructor of hkbAttributeModifier; releases the array at +0x50, destroys the string at +0x38, runs a cleanup on the whole object, then frees the object if asked.
 void* HavokRouterArrayTeardownDeallocators::Delete_hkbAttributeModifier(hkbAttributeModifierLayout* object, unsigned int flags)
 {
     ReleaseArray(object->array50, &ContainerAllocator20bce08);
     hkStringPtr_Destroy(&object->string38);
     hkbBindable_Destroy(object);
-    if ((flags & 1u) != 0u)
-    {
-        if ((flags & 4u) == 0u)
-        {
-            unsigned short tagged = object->memSizeAndFlags;
-            int allocSize = (tagged == 0xffffu) ? static_cast<int>(sizeof(*object)) : tagged;
-            HavokRouterArrayDeallocatorsMemoryRouter* router = static_cast<HavokRouterArrayDeallocatorsMemoryRouter*>(TlsGetValueSlot17c8418(RouterTlsSlot325a844));
-            router->heap->BlockFree(object, allocSize);
-        }
-        else
-        {
-            GlobalDeallocTarget1177a80(object, sizeof(*object));
-        }
-    }
+    FreeTeardownStorage(object, flags);
     return object;
 }
 
@@ -86,20 +70,7 @@ void* HavokRouterArrayTeardownDeallocators::Delete_hkbBlendingTransitionEffect(h
     ReleaseArray(object->array70, &ContainerAllocator20bce08);
     hkStringPtr_Destroy(&object->string38);
     hkbBindable_Destroy(object);
-    if ((flags & 1u) != 0u)
-    {
-        if ((flags & 4u) == 0u)
-        {
-            unsigned short tagged = object->memSizeAndFlags;
-            int allocSize = (tagged == 0xffffu) ? static_cast<int>(sizeof(*object)) : tagged;
-            HavokRouterArrayDeallocatorsMemoryRouter* router = static_cast<HavokRouterArrayDeallocatorsMemoryRouter*>(TlsGetValueSlot17c8418(RouterTlsSlot325a844));
-            router->heap->BlockFree(object, allocSize);
-        }
-        else
-        {
-            GlobalDeallocTarget1177a80(object, sizeof(*object));
-        }
-    }
+    FreeTeardownStorage(object, flags);
     return object;
 }
 
@@ -108,20 +79,7 @@ void* HavokRouterArrayTeardownDeallocators::Delete_hkbBlendingTransitionEffectIn
 {
     ReleaseArray(object->array10, &ContainerAllocator20bce08);
     object->hkBaseObject::~hkBaseObject();
-    if ((flags & 1u) != 0u)
-    {
-        if ((flags & 4u) == 0u)
-        {
-            unsigned short tagged = object->memSizeAndFlags;
-            int allocSize = (tagged == 0xffffu) ? static_cast<int>(sizeof(*object)) : tagged;
-            HavokRouterArrayDeallocatorsMemoryRouter* router = static_cast<HavokRouterArrayDeallocatorsMemoryRouter*>(TlsGetValueSlot17c8418(RouterTlsSlot325a844));
-            router->heap->BlockFree(object, allocSize);
-        }
-        else
-        {
-            GlobalDeallocTarget1177a80(object, sizeof(*object));
-        }
-    }
+    FreeTeardownStorage(object, flags);
     return object;
 }
 
@@ -130,20 +88,7 @@ void* HavokRouterArrayTeardownDeallocators::Delete_hkbFootIkDriverInfo(hkbFootIk
 {
     ReleaseArray(object->array10, &ContainerAllocator20bce08);
     object->hkBaseObject::~hkBaseObject();
-    if ((flags & 1u) != 0u)
-    {
-        if ((flags & 4u) == 0u)
-        {
-            unsigned short tagged = object->memSizeAndFlags;
-            int allocSize = (tagged == 0xffffu) ? static_cast<int>(sizeof(*object)) : tagged;
-            HavokRouterArrayDeallocatorsMemoryRouter* router = static_cast<HavokRouterArrayDeallocatorsMemoryRouter*>(TlsGetValueSlot17c8418(RouterTlsSlot325a844));
-            router->heap->BlockFree(object, allocSize);
-        }
-        else
-        {
-            GlobalDeallocTarget1177a80(object, sizeof(*object));
-        }
-    }
+    FreeTeardownStorage(object, flags);
     return object;
 }
 
@@ -153,20 +98,7 @@ void* HavokRouterArrayTeardownDeallocators::Delete_hkbHandIkControlsModifier(hkb
     ReleaseArray(object->array50, &ContainerAllocator20bce08);
     hkStringPtr_Destroy(&object->string38);
     hkbBindable_Destroy(object);
-    if ((flags & 1u) != 0u)
-    {
-        if ((flags & 4u) == 0u)
-        {
-            unsigned short tagged = object->memSizeAndFlags;
-            int allocSize = (tagged == 0xffffu) ? static_cast<int>(sizeof(*object)) : tagged;
-            HavokRouterArrayDeallocatorsMemoryRouter* router = static_cast<HavokRouterArrayDeallocatorsMemoryRouter*>(TlsGetValueSlot17c8418(RouterTlsSlot325a844));
-            router->heap->BlockFree(object, allocSize);
-        }
-        else
-        {
-            GlobalDeallocTarget1177a80(object, sizeof(*object));
-        }
-    }
+    FreeTeardownStorage(object, flags);
     return object;
 }
 
@@ -175,20 +107,7 @@ void* HavokRouterArrayTeardownDeallocators::Delete_hkpStorageSampledHeightFieldS
 {
     ReleaseArray(object->array70, &ContainerAllocator20bce08);
     hkpSampledHeightFieldShape_Destroy(object);
-    if ((flags & 1u) != 0u)
-    {
-        if ((flags & 4u) == 0u)
-        {
-            unsigned short tagged = object->memSizeAndFlags;
-            int allocSize = (tagged == 0xffffu) ? static_cast<int>(sizeof(*object)) : tagged;
-            HavokRouterArrayDeallocatorsMemoryRouter* router = static_cast<HavokRouterArrayDeallocatorsMemoryRouter*>(TlsGetValueSlot17c8418(RouterTlsSlot325a844));
-            router->heap->BlockFree(object, allocSize);
-        }
-        else
-        {
-            GlobalDeallocTarget1177a80(object, sizeof(*object));
-        }
-    }
+    FreeTeardownStorage(object, flags);
     return object;
 }
 
@@ -197,20 +116,7 @@ void* HavokRouterArrayTeardownDeallocators::Delete_hkpMouseSpringAction(hkpMouse
 {
     ReleaseArray(object->array78, &ContainerAllocator20bce08);
     CleanupTargetb50130(object);
-    if ((flags & 1u) != 0u)
-    {
-        if ((flags & 4u) == 0u)
-        {
-            unsigned short tagged = object->memSizeAndFlags;
-            int allocSize = (tagged == 0xffffu) ? static_cast<int>(sizeof(*object)) : tagged;
-            HavokRouterArrayDeallocatorsMemoryRouter* router = static_cast<HavokRouterArrayDeallocatorsMemoryRouter*>(TlsGetValueSlot17c8418(RouterTlsSlot325a844));
-            router->heap->BlockFree(object, allocSize);
-        }
-        else
-        {
-            GlobalDeallocTarget1177a80(object, sizeof(*object));
-        }
-    }
+    FreeTeardownStorage(object, flags);
     return object;
 }
 
@@ -219,135 +125,47 @@ void* HavokRouterArrayTeardownDeallocators::Delete_hkpGravityGun(hkpGravityGunLa
 {
     ReleaseArray(object->array38, &ContainerAllocator20bce08);
     CleanupTargetba6b20(object);
-    if ((flags & 1u) != 0u)
-    {
-        if ((flags & 4u) == 0u)
-        {
-            unsigned short tagged = object->memSizeAndFlags;
-            int allocSize = (tagged == 0xffffu) ? static_cast<int>(sizeof(*object)) : tagged;
-            HavokRouterArrayDeallocatorsMemoryRouter* router = static_cast<HavokRouterArrayDeallocatorsMemoryRouter*>(TlsGetValueSlot17c8418(RouterTlsSlot325a844));
-            router->heap->BlockFree(object, allocSize);
-        }
-        else
-        {
-            GlobalDeallocTarget1177a80(object, sizeof(*object));
-        }
-    }
+    FreeTeardownStorage(object, flags);
     return object;
 }
 
-// guess: scalar deleting destructor of BasicArrayImplementation<float, 3>; stores a class table, releases the array at +0x10 through the object's allocator, stores the base table, then frees the object if asked.
+// guess: scalar deleting destructor of BasicArrayImplementation<float, 3>; runs the destructor, which releases the array at +0x10 through the object's allocator, then frees the object if asked.
 void* HavokRouterArrayTeardownDeallocators::Delete_BasicArrayImplementation_float(BasicArrayImplementation_floatLayout* object, unsigned int flags)
 {
-    object->table = BasicArrayImplementation_float_vftable;
-    ReleaseArray(object->array10, object->allocator20);
-    object->table = hkDataRefCounted_vftable;
-    if ((flags & 1u) != 0u)
-    {
-        if ((flags & 4u) == 0u)
-        {
-            unsigned short tagged = object->memSizeAndFlags;
-            int allocSize = (tagged == 0xffffu) ? static_cast<int>(sizeof(*object)) : tagged;
-            HavokRouterArrayDeallocatorsMemoryRouter* router = static_cast<HavokRouterArrayDeallocatorsMemoryRouter*>(TlsGetValueSlot17c8418(RouterTlsSlot325a844));
-            router->heap->BlockFree(object, allocSize);
-        }
-        else
-        {
-            GlobalDeallocTarget1177a80(object, sizeof(*object));
-        }
-    }
+    object->BasicArrayImplementation_floatLayout::~BasicArrayImplementation_floatLayout();
+    FreeTeardownStorage(object, flags);
     return object;
 }
 
-// guess: scalar deleting destructor of BasicArrayImplementation<char*, 10>; stores a class table, releases the array at +0x10 through the object's allocator, stores the base table, then frees the object if asked.
+// guess: scalar deleting destructor of BasicArrayImplementation<char*, 10>; runs the destructor, which releases the array at +0x10 through the object's allocator, then frees the object if asked.
 void* HavokRouterArrayTeardownDeallocators::Delete_BasicArrayImplementation_charPtr(BasicArrayImplementation_charPtrLayout* object, unsigned int flags)
 {
-    object->table = BasicArrayImplementation_charPtr_vftable;
-    ReleaseArray(object->array10, object->allocator20);
-    object->table = hkDataRefCounted_vftable;
-    if ((flags & 1u) != 0u)
-    {
-        if ((flags & 4u) == 0u)
-        {
-            unsigned short tagged = object->memSizeAndFlags;
-            int allocSize = (tagged == 0xffffu) ? static_cast<int>(sizeof(*object)) : tagged;
-            HavokRouterArrayDeallocatorsMemoryRouter* router = static_cast<HavokRouterArrayDeallocatorsMemoryRouter*>(TlsGetValueSlot17c8418(RouterTlsSlot325a844));
-            router->heap->BlockFree(object, allocSize);
-        }
-        else
-        {
-            GlobalDeallocTarget1177a80(object, sizeof(*object));
-        }
-    }
+    object->BasicArrayImplementation_charPtrLayout::~BasicArrayImplementation_charPtrLayout();
+    FreeTeardownStorage(object, flags);
     return object;
 }
 
-// guess: scalar deleting destructor of BasicArrayImplementation<hkDataObjectImpl*, 8>; stores a class table, releases the array at +0x10 through the object's allocator, stores the base table, then frees the object if asked.
+// guess: scalar deleting destructor of BasicArrayImplementation<hkDataObjectImpl*, 8>; runs the destructor, which releases the array at +0x10 through the object's allocator, then frees the object if asked.
 void* HavokRouterArrayTeardownDeallocators::Delete_BasicArrayImplementation_objectPtr(BasicArrayImplementation_objectPtrLayout* object, unsigned int flags)
 {
-    object->table = BasicArrayImplementation_objectPtr_vftable;
-    ReleaseArray(object->array10, object->allocator20);
-    object->table = hkDataRefCounted_vftable;
-    if ((flags & 1u) != 0u)
-    {
-        if ((flags & 4u) == 0u)
-        {
-            unsigned short tagged = object->memSizeAndFlags;
-            int allocSize = (tagged == 0xffffu) ? static_cast<int>(sizeof(*object)) : tagged;
-            HavokRouterArrayDeallocatorsMemoryRouter* router = static_cast<HavokRouterArrayDeallocatorsMemoryRouter*>(TlsGetValueSlot17c8418(RouterTlsSlot325a844));
-            router->heap->BlockFree(object, allocSize);
-        }
-        else
-        {
-            GlobalDeallocTarget1177a80(object, sizeof(*object));
-        }
-    }
+    object->BasicArrayImplementation_objectPtrLayout::~BasicArrayImplementation_objectPtrLayout();
+    FreeTeardownStorage(object, flags);
     return object;
 }
 
-// guess: scalar deleting destructor of RealArrayImplementation; stores a class table, releases the array at +0x10 through the object's allocator, stores the base table, then frees the object if asked.
+// guess: scalar deleting destructor of RealArrayImplementation; runs the destructor, which releases the array at +0x10 through the object's allocator, then frees the object if asked.
 void* HavokRouterArrayTeardownDeallocators::Delete_RealArrayImplementation(RealArrayImplementationLayout* object, unsigned int flags)
 {
-    object->table = BasicArrayImplementation_float_vftable;
-    ReleaseArray(object->array10, object->allocator20);
-    object->table = hkDataRefCounted_vftable;
-    if ((flags & 1u) != 0u)
-    {
-        if ((flags & 4u) == 0u)
-        {
-            unsigned short tagged = object->memSizeAndFlags;
-            int allocSize = (tagged == 0xffffu) ? static_cast<int>(sizeof(*object)) : tagged;
-            HavokRouterArrayDeallocatorsMemoryRouter* router = static_cast<HavokRouterArrayDeallocatorsMemoryRouter*>(TlsGetValueSlot17c8418(RouterTlsSlot325a844));
-            router->heap->BlockFree(object, allocSize);
-        }
-        else
-        {
-            GlobalDeallocTarget1177a80(object, sizeof(*object));
-        }
-    }
+    object->RealArrayImplementationLayout::~RealArrayImplementationLayout();
+    FreeTeardownStorage(object, flags);
     return object;
 }
 
-// guess: scalar deleting destructor of VecArrayImplementation; stores a class table, releases the array at +0x10 through the object's allocator, stores the base table, then frees the object if asked.
+// guess: scalar deleting destructor of VecArrayImplementation; runs the destructor, which releases the array at +0x10 through the object's allocator, then frees the object if asked.
 void* HavokRouterArrayTeardownDeallocators::Delete_VecArrayImplementation(VecArrayImplementationLayout* object, unsigned int flags)
 {
-    object->table = VecArrayImplementation_vftable;
-    ReleaseArray(object->array10, object->allocator20);
-    object->table = hkDataRefCounted_vftable;
-    if ((flags & 1u) != 0u)
-    {
-        if ((flags & 4u) == 0u)
-        {
-            unsigned short tagged = object->memSizeAndFlags;
-            int allocSize = (tagged == 0xffffu) ? static_cast<int>(sizeof(*object)) : tagged;
-            HavokRouterArrayDeallocatorsMemoryRouter* router = static_cast<HavokRouterArrayDeallocatorsMemoryRouter*>(TlsGetValueSlot17c8418(RouterTlsSlot325a844));
-            router->heap->BlockFree(object, allocSize);
-        }
-        else
-        {
-            GlobalDeallocTarget1177a80(object, sizeof(*object));
-        }
-    }
+    object->VecArrayImplementationLayout::~VecArrayImplementationLayout();
+    FreeTeardownStorage(object, flags);
     return object;
 }
 
@@ -355,20 +173,7 @@ void* HavokRouterArrayTeardownDeallocators::Delete_VecArrayImplementation(VecArr
 void* HavokRouterArrayTeardownDeallocators::Delete_hkpSymmetricAgent_hkpBvTreeAgent(hkpSymmetricAgent_hkpBvTreeAgentLayout* object, unsigned int flags)
 {
     object->hkpSymmetricAgent_hkpBvTreeAgentLayout::~hkpSymmetricAgent_hkpBvTreeAgentLayout();
-    if ((flags & 1u) != 0u)
-    {
-        if ((flags & 4u) == 0u)
-        {
-            unsigned short tagged = object->memSizeAndFlags;
-            int allocSize = (tagged == 0xffffu) ? static_cast<int>(sizeof(*object)) : tagged;
-            HavokRouterArrayDeallocatorsMemoryRouter* router = static_cast<HavokRouterArrayDeallocatorsMemoryRouter*>(TlsGetValueSlot17c8418(RouterTlsSlot325a844));
-            router->heap->BlockFree(object, allocSize);
-        }
-        else
-        {
-            GlobalDeallocTarget1177a80(object, sizeof(*object));
-        }
-    }
+    FreeTeardownStorage(object, flags);
     return object;
 }
 
@@ -376,20 +181,7 @@ void* HavokRouterArrayTeardownDeallocators::Delete_hkpSymmetricAgent_hkpBvTreeAg
 void* HavokRouterArrayTeardownDeallocators::Delete_hkpSymmetricAgentLinearCast_hkpBvTreeAgent(hkpSymmetricAgentLinearCast_hkpBvTreeAgentLayout* object, unsigned int flags)
 {
     object->hkpSymmetricAgentLinearCast_hkpBvTreeAgentLayout::~hkpSymmetricAgentLinearCast_hkpBvTreeAgentLayout();
-    if ((flags & 1u) != 0u)
-    {
-        if ((flags & 4u) == 0u)
-        {
-            unsigned short tagged = object->memSizeAndFlags;
-            int allocSize = (tagged == 0xffffu) ? static_cast<int>(sizeof(*object)) : tagged;
-            HavokRouterArrayDeallocatorsMemoryRouter* router = static_cast<HavokRouterArrayDeallocatorsMemoryRouter*>(TlsGetValueSlot17c8418(RouterTlsSlot325a844));
-            router->heap->BlockFree(object, allocSize);
-        }
-        else
-        {
-            GlobalDeallocTarget1177a80(object, sizeof(*object));
-        }
-    }
+    FreeTeardownStorage(object, flags);
     return object;
 }
 
@@ -397,20 +189,7 @@ void* HavokRouterArrayTeardownDeallocators::Delete_hkpSymmetricAgentLinearCast_h
 void* HavokRouterArrayTeardownDeallocators::Delete_hkpBvTreeAgent(hkpBvTreeAgentLayout* object, unsigned int flags)
 {
     object->hkpBvTreeAgentLayout::~hkpBvTreeAgentLayout();
-    if ((flags & 1u) != 0u)
-    {
-        if ((flags & 4u) == 0u)
-        {
-            unsigned short tagged = object->memSizeAndFlags;
-            int allocSize = (tagged == 0xffffu) ? static_cast<int>(sizeof(*object)) : tagged;
-            HavokRouterArrayDeallocatorsMemoryRouter* router = static_cast<HavokRouterArrayDeallocatorsMemoryRouter*>(TlsGetValueSlot17c8418(RouterTlsSlot325a844));
-            router->heap->BlockFree(object, allocSize);
-        }
-        else
-        {
-            GlobalDeallocTarget1177a80(object, sizeof(*object));
-        }
-    }
+    FreeTeardownStorage(object, flags);
     return object;
 }
 
@@ -418,20 +197,7 @@ void* HavokRouterArrayTeardownDeallocators::Delete_hkpBvTreeAgent(hkpBvTreeAgent
 void* HavokRouterArrayTeardownDeallocators::Delete_hkpSymmetricAgent_hkpBvTreeStreamAgent(hkpSymmetricAgent_hkpBvTreeStreamAgentLayout* object, unsigned int flags)
 {
     object->hkpSymmetricAgent_hkpBvTreeStreamAgentLayout::~hkpSymmetricAgent_hkpBvTreeStreamAgentLayout();
-    if ((flags & 1u) != 0u)
-    {
-        if ((flags & 4u) == 0u)
-        {
-            unsigned short tagged = object->memSizeAndFlags;
-            int allocSize = (tagged == 0xffffu) ? static_cast<int>(sizeof(*object)) : tagged;
-            HavokRouterArrayDeallocatorsMemoryRouter* router = static_cast<HavokRouterArrayDeallocatorsMemoryRouter*>(TlsGetValueSlot17c8418(RouterTlsSlot325a844));
-            router->heap->BlockFree(object, allocSize);
-        }
-        else
-        {
-            GlobalDeallocTarget1177a80(object, sizeof(*object));
-        }
-    }
+    FreeTeardownStorage(object, flags);
     return object;
 }
 
@@ -439,20 +205,7 @@ void* HavokRouterArrayTeardownDeallocators::Delete_hkpSymmetricAgent_hkpBvTreeSt
 void* HavokRouterArrayTeardownDeallocators::Delete_hkpSymmetricAgentLinearCast_hkpBvTreeStreamAgent(hkpSymmetricAgentLinearCast_hkpBvTreeStreamAgentLayout* object, unsigned int flags)
 {
     object->hkpSymmetricAgentLinearCast_hkpBvTreeStreamAgentLayout::~hkpSymmetricAgentLinearCast_hkpBvTreeStreamAgentLayout();
-    if ((flags & 1u) != 0u)
-    {
-        if ((flags & 4u) == 0u)
-        {
-            unsigned short tagged = object->memSizeAndFlags;
-            int allocSize = (tagged == 0xffffu) ? static_cast<int>(sizeof(*object)) : tagged;
-            HavokRouterArrayDeallocatorsMemoryRouter* router = static_cast<HavokRouterArrayDeallocatorsMemoryRouter*>(TlsGetValueSlot17c8418(RouterTlsSlot325a844));
-            router->heap->BlockFree(object, allocSize);
-        }
-        else
-        {
-            GlobalDeallocTarget1177a80(object, sizeof(*object));
-        }
-    }
+    FreeTeardownStorage(object, flags);
     return object;
 }
 
@@ -460,20 +213,7 @@ void* HavokRouterArrayTeardownDeallocators::Delete_hkpSymmetricAgentLinearCast_h
 void* HavokRouterArrayTeardownDeallocators::Delete_hkpBvTreeStreamAgent(hkpBvTreeStreamAgentLayout* object, unsigned int flags)
 {
     object->hkpBvTreeStreamAgentLayout::~hkpBvTreeStreamAgentLayout();
-    if ((flags & 1u) != 0u)
-    {
-        if ((flags & 4u) == 0u)
-        {
-            unsigned short tagged = object->memSizeAndFlags;
-            int allocSize = (tagged == 0xffffu) ? static_cast<int>(sizeof(*object)) : tagged;
-            HavokRouterArrayDeallocatorsMemoryRouter* router = static_cast<HavokRouterArrayDeallocatorsMemoryRouter*>(TlsGetValueSlot17c8418(RouterTlsSlot325a844));
-            router->heap->BlockFree(object, allocSize);
-        }
-        else
-        {
-            GlobalDeallocTarget1177a80(object, sizeof(*object));
-        }
-    }
+    FreeTeardownStorage(object, flags);
     return object;
 }
 
@@ -481,20 +221,7 @@ void* HavokRouterArrayTeardownDeallocators::Delete_hkpBvTreeStreamAgent(hkpBvTre
 void* HavokRouterArrayTeardownDeallocators::Delete_hkpSymmetricAgent_hkpMoppAgent(hkpSymmetricAgent_hkpMoppAgentLayout* object, unsigned int flags)
 {
     object->hkpSymmetricAgent_hkpMoppAgentLayout::~hkpSymmetricAgent_hkpMoppAgentLayout();
-    if ((flags & 1u) != 0u)
-    {
-        if ((flags & 4u) == 0u)
-        {
-            unsigned short tagged = object->memSizeAndFlags;
-            int allocSize = (tagged == 0xffffu) ? static_cast<int>(sizeof(*object)) : tagged;
-            HavokRouterArrayDeallocatorsMemoryRouter* router = static_cast<HavokRouterArrayDeallocatorsMemoryRouter*>(TlsGetValueSlot17c8418(RouterTlsSlot325a844));
-            router->heap->BlockFree(object, allocSize);
-        }
-        else
-        {
-            GlobalDeallocTarget1177a80(object, sizeof(*object));
-        }
-    }
+    FreeTeardownStorage(object, flags);
     return object;
 }
 
@@ -502,20 +229,7 @@ void* HavokRouterArrayTeardownDeallocators::Delete_hkpSymmetricAgent_hkpMoppAgen
 void* HavokRouterArrayTeardownDeallocators::Delete_hkpSymmetricAgentLinearCast_hkpMoppAgent(hkpSymmetricAgentLinearCast_hkpMoppAgentLayout* object, unsigned int flags)
 {
     object->hkpSymmetricAgentLinearCast_hkpMoppAgentLayout::~hkpSymmetricAgentLinearCast_hkpMoppAgentLayout();
-    if ((flags & 1u) != 0u)
-    {
-        if ((flags & 4u) == 0u)
-        {
-            unsigned short tagged = object->memSizeAndFlags;
-            int allocSize = (tagged == 0xffffu) ? static_cast<int>(sizeof(*object)) : tagged;
-            HavokRouterArrayDeallocatorsMemoryRouter* router = static_cast<HavokRouterArrayDeallocatorsMemoryRouter*>(TlsGetValueSlot17c8418(RouterTlsSlot325a844));
-            router->heap->BlockFree(object, allocSize);
-        }
-        else
-        {
-            GlobalDeallocTarget1177a80(object, sizeof(*object));
-        }
-    }
+    FreeTeardownStorage(object, flags);
     return object;
 }
 
@@ -523,19 +237,6 @@ void* HavokRouterArrayTeardownDeallocators::Delete_hkpSymmetricAgentLinearCast_h
 void* HavokRouterArrayTeardownDeallocators::Delete_hkpMoppAgent(hkpMoppAgentLayout* object, unsigned int flags)
 {
     object->hkpMoppAgentLayout::~hkpMoppAgentLayout();
-    if ((flags & 1u) != 0u)
-    {
-        if ((flags & 4u) == 0u)
-        {
-            unsigned short tagged = object->memSizeAndFlags;
-            int allocSize = (tagged == 0xffffu) ? static_cast<int>(sizeof(*object)) : tagged;
-            HavokRouterArrayDeallocatorsMemoryRouter* router = static_cast<HavokRouterArrayDeallocatorsMemoryRouter*>(TlsGetValueSlot17c8418(RouterTlsSlot325a844));
-            router->heap->BlockFree(object, allocSize);
-        }
-        else
-        {
-            GlobalDeallocTarget1177a80(object, sizeof(*object));
-        }
-    }
+    FreeTeardownStorage(object, flags);
     return object;
 }
