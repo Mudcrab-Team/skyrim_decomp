@@ -14529,6 +14529,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/leaves/ReturnLeaf2fa2d0` | `ReturnLeaf2fa2d0::Invoke` (GUESS) | `sse-steam-1-7-104` / `0x2fa2d0` / 3 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x2fa2d0.json` | matched | family | open |
 | `unmapped/leaves/ReturnLeaf2fa2e0` | `ReturnLeaf2fa2e0::Invoke` (GUESS) | `sse-steam-1-7-104` / `0x2fa2e0` / 4 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x2fa2e0.json` | matched | family | open |
 | `unmapped/leaves/ReturnLeaf2fa2f0` | `ReturnLeaf2fa2f0::Invoke` (GUESS) | `sse-steam-1-7-104` / `0x2fa2f0` / 4 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x2fa2f0.json` | matched | family | open |
+| `bscore/BSSimpleList_2fa300` | `Function2fa300` (GUESS) | `sse-steam-1-7-104` / `0x2fa300` / 18 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x2fa300.json` | matched | full | - |
 | `unmapped/leaves/ReturnLeaf2fa320` | `ReturnLeaf2fa320::Invoke` (GUESS) | `sse-steam-1-7-104` / `0x2fa320` / 3 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x2fa320.json` | matched | family | open |
 | `unmapped/support/Obj2fa330` | `Function2fa330` (GUESS) | `sse-steam-1-7-104` / `0x2fa330` / 9 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x2fa330.json` | matched | full | - |
 | `unmapped/leaves/ReturnLeaf2fa340` | `ReturnLeaf2fa340::Invoke` (GUESS) | `sse-steam-1-7-104` / `0x2fa340` / 3 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x2fa340.json` | matched | family | open |
