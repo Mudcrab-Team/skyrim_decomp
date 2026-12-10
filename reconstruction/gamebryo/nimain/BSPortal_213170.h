@@ -78,8 +78,9 @@ public:
 
     void ReleaseRef()
     {
-        // Reference counts are updated concurrently across threads.
+        // volatile: reference count is updated concurrently across threads
         std::uint32_t count = static_cast<std::uint32_t>(_InterlockedDecrement(
+            // volatile: required by _InterlockedDecrement signature on shared reference count
             reinterpret_cast<volatile long*>(&_refCount)));
         if (count == 0) {
             DeleteThis();

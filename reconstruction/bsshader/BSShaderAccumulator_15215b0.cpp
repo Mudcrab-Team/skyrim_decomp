@@ -87,6 +87,7 @@ void BSShaderAccumulator::DrawCollectedLodLandscapeGeometry()
     while (geom) {
         BSShaderProperty* prop = geom->shaderProperty;
         RenderLockGuard guard(BSGraphics::GetThreadRenderContextLock());
+        // NOTE: original binary passes null as the first argument to BSShader::MakeRenderPass here.
         BSRenderPass* pass = static_cast<BSShader*>(nullptr)->MakeRenderPass(prop, geom, 0x5C006075u, 0, nullptr);
         BSBatchRenderer::SetupAndDrawPass(pass, pass->passEnum, true, 0);
         BSRenderPass::ClearRenderPass(pass);

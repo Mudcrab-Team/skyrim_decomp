@@ -10,7 +10,7 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 (ref-counted pointer release)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceshadermenuunpack.cpp:36 (ref-counted pointer release)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 (element-wise NiPoint3 assignment)
-// PopulateLocalMapScene, UpdateSceneGraph, SetTranslate, LocalMapCellCollector, ProcessCell, g_memoryManager, g_memoryManagerGuard, g_tes, refCount, ptr, unk10C, childrenData, childrenCapacity, childrenFirstFree, childrenSize, childrenGrowth, childrenCount, unrecovered00, unrecovered00000, unrecovered000, unrecovered080, unrecovered0C8, unrecovered301F8, unrecovered302B0, root: GUESS(low) STANDIN
+// PopulateLocalMapScene, UpdateSceneGraph, Update, SetTranslate, LocalMapCellCollector, ProcessCell, g_memoryManager, g_memoryManagerGuard, g_tes, refCount, ptr, unk10C, childrenData, childrenCapacity, childrenFirstFree, childrenSize, childrenGrowth, childrenCount, unrecovered00, unrecovered00000, unrecovered000, unrecovered080, unrecovered0C8, unrecovered301F8, unrecovered302B0, root: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>
