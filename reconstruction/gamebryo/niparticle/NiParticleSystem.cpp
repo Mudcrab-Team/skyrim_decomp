@@ -13,7 +13,11 @@
 // 0xf99aa0 NiParticleSystem::UpdateSelectedDownwardPass
 // 0xf99ba0 NiParticleSystem::SetSelectiveUpdateFlags
 // 0xf9a140 NiParticleSystem::~NiParticleSystem
+// 0xf99460 NiParticleSystem::Functionf99460
+// 0xf99b20 NiParticleSystem::Functionf99b20
 #include "NiParticleSystem.h"
+#include "../../bscore/AutoMemContext.h"
+#include "../../bscore/MemoryManager.h"
 
 // kSelectiveUpdate, kSelectiveUpdateTransforms, kSelectiveUpdateController, kSelectiveUpdateRigid: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NiAVObject flag bits
 static const std::uint32_t kSelectiveUpdate = 1u << 1;
@@ -178,3 +182,25 @@ void NiParticleSystem::SetSelectiveUpdateFlags(bool& a_selectiveUpdate, bool a_s
 NiParticleSystem::NiParticleSystem()
 {
 }
+// RVA 0xf99b20, 109 bytes. Same shape as the selected pass above: this second entry exists in the
+// image under a distinct non-virtual name, so it is written out again rather than shared.
+void NiParticleSystem::Functionf99b20(NiUpdateData& a_data, std::uint32_t a_arg2)
+{
+    if (TestBit(a_data.flags, 1)) {
+        a_data.flags |= 1u << 8;
+        return;
+    }
+    if (TestBit(this->flags, 2)) {
+        UpdateSystemForPass(a_data);
+    }
+    BSGeometry::UpdateSelectedDownwardPass(a_data, a_arg2);
+}
+
+// RVA 0xf99460, 142 bytes. Creates a system in the particle memory context: the context is set, the
+// object is allocated from the process heap and constructed, and the previous context is restored.
+NiParticleSystem* NiParticleSystem::Functionf99460()
+{
+    AutoMemContext context(kParticleSystemMemoryContext);
+    return new NiParticleSystem;
+}
+
