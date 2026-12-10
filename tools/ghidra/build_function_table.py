@@ -2,6 +2,7 @@
 
     python3 tools/ghidra/build_function_table.py [--config .local/config/export_pack.json]
             [--ghidra-dir DIR] [--rerun-ghidra] [--rerun-disasm] [--out .local/analysis]
+            [--max-unexplained 0.001] [--write-candidates FILE]
 
 Writes, all private (game-derived) under `.local/analysis/`:
 
@@ -13,7 +14,13 @@ Writes, all private (game-derived) under `.local/analysis/`:
   the deleting destructor, the community join with the per-class checks C1 to C4 of
   docs/resource-guidelines.md, and the slot names each source contributes where its checks pass.
 - `callsites.json`: per callee, what direct callers set up before the call (P5 evidence).
-- `table-meta.json`: inputs, their hashes and the time each stage took.
+- `function-bytes.csv`: one line per row (rva, size, ghidra_size, kind, group, name), largest first.
+- `table-meta.json`: inputs, their hashes, the time each stage took and the byte reconciliation of
+  `.text` (rows, padding, unexplained). The run exits non-zero when the unexplained bytes exceed
+  `--max-unexplained`, a fraction of `.text`.
+
+`--write-candidates FILE` also writes the start addresses of probably missed functions, the input of
+`CreateFunctions.java`.
 
 Inputs: one headless Ghidra run over every function (`ExportPack.java @all refs`, about 35 s,
 cached under `.local/analysis/cache/`), one llvm-objdump pass over the image (cached), the image's
@@ -23,6 +30,7 @@ checkouts and meh321's name list from the private config. Original code; no game
 import argparse
 import bisect
 from collections import Counter, defaultdict
+import csv
 import hashlib
 import json
 import os
@@ -693,6 +701,156 @@ def class_checks(decl, own, parent, asserted, image_size, rtti_match, header_bas
 
 
 # ---------------------------------------------------------------------------------------------
+# Byte reconciliation: does every byte of .text belong to a row or to padding?
+
+PADDING = b'\xcc\x90\x00'
+PADDING_RUN = re.compile(rb'\xcc+')
+MAX_UNEXPLAINED = 0.001
+
+
+def merge_ranges(ranges, lo, hi):
+    """Sorted, disjoint [start, end) pairs of `ranges` clipped to [lo, hi)."""
+    out = []
+    for a, b in sorted(ranges):
+        a, b = max(a, lo), min(b, hi)
+        if b <= a:
+            continue
+        if out and a <= out[-1][1]:
+            out[-1][1] = max(out[-1][1], b)
+        else:
+            out.append([a, b])
+    return out
+
+
+def gaps_of(covered, lo, hi):
+    pos = lo
+    for a, b in covered:
+        if a > pos:
+            yield pos, a
+        pos = b
+    if pos < hi:
+        yield pos, hi
+
+
+def funclet_size(rva, ghidra_size, ranges, entry):
+    """Size of an EH funclet. Its .pdata entry (`entry`: (end, unwind rva)) states where it ends, and
+    the analysis body of a one-range funclet can stop before that."""
+    if entry and len(ranges) == 1:
+        return max(ghidra_size, entry[0] - rva)
+    return ghidra_size
+
+
+def row_ranges(row, body):
+    """The bytes a row accounts for: its [rva, rva + size) extent and its analysis body ranges. A
+    split body's size is a byte count, not an extent, so only its ranges count."""
+    split = 'split-body' in ((row.get('v2') or {}).get('reasons') or [])
+    out = list(body or ())
+    if not (split and out):
+        out.append((row['rva'], row['rva'] + (row['size'] or 0)))
+    return out
+
+
+def padding_bytes(blob, start):
+    """Padding in one uncovered range starting at rva `start`. A range of only int3, nop and zero
+    bytes is all padding; otherwise only the int3 runs that open the range, close it or reach a
+    16-byte boundary count (alignment fill), so a 0xCC inside an instruction does not."""
+    if not blob.strip(PADDING):
+        return len(blob)
+    total = 0
+    for m in PADDING_RUN.finditer(blob):
+        if m.start() == 0 or m.end() == len(blob) or (start + m.end()) % 16 == 0:
+            total += m.end() - m.start()
+    return total
+
+
+def reconcile(rows, bodies, text_rva, text):
+    """(counts, gaps): the partition of .text (`text`, at rva `text_rva`) into bytes of rows,
+    padding and unexplained bytes. `bodies`: {rva: [(lo, hi)]} analysis body ranges. Rows that start
+    outside .text are counted apart and take no part."""
+    lo, hi = text_rva, text_rva + len(text)
+    inside = [r for r in rows if lo <= r['rva'] < hi]
+    outside = [r for r in rows if not lo <= r['rva'] < hi]
+    covered = merge_ranges((x for r in inside for x in row_ranges(r, bodies.get(r['rva']))), lo, hi)
+    gaps = list(gaps_of(covered, lo, hi))
+    row_bytes = sum(b - a for a, b in covered)
+    padding = sum(padding_bytes(text[a - lo:b - lo], a) for a, b in gaps)
+    unexplained = len(text) - row_bytes - padding
+    return {'text_bytes': len(text), 'rows': len(inside), 'row_bytes': row_bytes, 'padding_bytes': padding,
+            'unexplained_bytes': unexplained,
+            'unexplained_fraction': round(unexplained / len(text), 6) if text else 0.0,
+            'rows_outside_text': len(outside), 'rows_outside_text_bytes': sum(r['size'] or 0 for r in outside)}, gaps
+
+
+def reconcile_line(c):
+    return ('.text %d bytes = rows %d + padding %d + unexplained %d (%.3f%%); %d rows outside .text (%d bytes)'
+            % (c['text_bytes'], c['row_bytes'], c['padding_bytes'], c['unexplained_bytes'],
+               100 * c['unexplained_fraction'], c['rows_outside_text'], c['rows_outside_text_bytes']))
+
+
+def candidate_starts(gaps, text_rva, text, pdata_begins, pointer_targets):
+    """[(rva, source)] of probably missed functions inside the uncovered ranges, strongest evidence
+    first: `pdata` (a .pdata begin), `reloc` (a DIR64 relocated pointer targets it), then two byte
+    heuristics for a non-padding byte on a 16-byte boundary: `island` (right after an int3) and
+    `adjacent` (right after a row that ends on the boundary, so no padding separates them; skipped
+    when two image-relative pointers into .text open the range, as in a switch table). Each address
+    is listed once."""
+    starts = [a for a, _ in gaps]
+
+    def uncovered(x):
+        i = bisect.bisect_right(starts, x) - 1
+        return i >= 0 and x < gaps[i][1]
+
+    def table(i):
+        if i + 8 > len(text):
+            return False
+        return all(text_rva <= v < text_rva + len(text) for v in struct.unpack_from('<II', text, i))
+
+    islands, adjacent = [], []
+    for a, b in gaps:
+        for rva in range((a + 15) & ~15, b, 16):
+            i = rva - text_rva
+            if i <= 0 or text[i] in PADDING:
+                continue
+            if text[i - 1] == 0xCC:
+                islands.append(rva)
+            elif rva == a and not table(i):
+                adjacent.append(rva)
+    out, seen = [], set()
+    for source, found in (('pdata', pdata_begins), ('reloc', pointer_targets), ('island', islands),
+                          ('adjacent', adjacent)):
+        for rva in sorted(set(found)):
+            if rva not in seen and uncovered(rva):
+                seen.add(rva)
+                out.append((rva, source))
+    return out
+
+
+def text_section(img):
+    for s in img.pe.sections:
+        if s.name == '.text':
+            return s.vaddr, img.read(s.vaddr, s.vsize)
+    raise SystemExit('the image has no .text section')
+
+
+def pointer_targets(img, base):
+    for pos in img.dir64:
+        try:
+            (va,) = struct.unpack('<Q', img.read(pos, 8))
+        except Exception:
+            continue
+        yield va - base
+
+
+def write_function_bytes(path, rows):
+    with open(path, 'w', newline='') as fh:
+        w = csv.writer(fh, lineterminator='\n')
+        w.writerow(('rva', 'size', 'ghidra_size', 'kind', 'group', 'name'))
+        for r in sorted(rows, key=lambda r: (-(r['size'] or 0), r['rva'])):
+            name = r['names'][0]['name'] if r.get('names') else ''
+            w.writerow((hex(r['rva']), r['size'], r['ghidra_size'], r['kind'], r['group'] or '', name))
+
+
+# ---------------------------------------------------------------------------------------------
 # Areas (reconstruction/README.md rule: owning system, then prefix).
 
 AREA_LABELS = {
@@ -778,7 +936,7 @@ def meh321_placeholder(name):
 
 # ---------------------------------------------------------------------------------------------
 
-def build(cfg, ghidra_dir, out_dir, rerun_ghidra=False, rerun_disasm=False):
+def build(cfg, ghidra_dir, out_dir, rerun_ghidra=False, rerun_disasm=False, candidates=None):
     timing = {}
     t = time.monotonic()
     target, img, addrlib, comms = ep.setup(cfg)
@@ -787,6 +945,7 @@ def build(cfg, ghidra_dir, out_dir, rerun_ghidra=False, rerun_disasm=False):
 
     t = time.monotonic()
     if rerun_ghidra or not (ghidra_dir / 'meta.tsv').is_file():
+        ghidra_dir.parent.mkdir(parents=True, exist_ok=True)
         ep.run_ghidra(cfg, '@all', ghidra_dir, 'refs', ghidra_dir.with_suffix('.log'))
         timing['ghidra_run_s'] = round(time.monotonic() - t, 1)
     meta = ep.load_meta(ghidra_dir)
@@ -1065,7 +1224,7 @@ def build(cfg, ghidra_dir, out_dir, rerun_ghidra=False, rerun_disasm=False):
                 row['size'] = row['ghidra_size']
                 row['v2'] = {'verdict': 'unsupported', 'reasons': ['exporter-error'], 'cautions': [str(exc)[:80]]}
         else:
-            row['size'] = row['ghidra_size']
+            row['size'] = funclet_size(rva, row['ghidra_size'], m['ranges'], entry)
             row['v2'] = None
         # Names and owner.
         names = id_names(rva)
@@ -1179,7 +1338,20 @@ def build(cfg, ghidra_dir, out_dir, rerun_ghidra=False, rerun_disasm=False):
                     break
 
     t = time.monotonic()
+    text_rva, text = text_section(img)
+    counts, gaps = reconcile(rows, {r: m['ranges'] for r, m in funcs.items()}, text_rva, text)
+    for r in rows:
+        if not text_rva <= r['rva'] < text_rva + len(text):
+            r['outside_text'] = True
+    if candidates:
+        found = candidate_starts(gaps, text_rva, text, img.pdata_begins, pointer_targets(img, base))
+        Path(candidates).parent.mkdir(parents=True, exist_ok=True)
+        Path(candidates).write_text(''.join(f'{rva:#x} {source}\n' for rva, source in found))
+    timing['reconcile_s'] = round(time.monotonic() - t, 1)
+
+    t = time.monotonic()
     out_dir.mkdir(parents=True, exist_ok=True)
+    write_function_bytes(out_dir / 'function-bytes.csv', rows)
     with open(out_dir / 'functions.jsonl', 'w') as fh:
         for r in rows:
             fh.write(json.dumps(r, sort_keys=True) + '\n')
@@ -1194,7 +1366,7 @@ def build(cfg, ghidra_dir, out_dir, rerun_ghidra=False, rerun_disasm=False):
               'delete_callees': len(deletes)}
     meta_out = {'schema': TABLE_SCHEMA, 'build_id': target['build_id'], 'inputs': inputs, 'timing': timing,
                 'harvest': {'script_table': table_stats, 'registrations': reg_stats},
-                'functions': len(rows), 'classes': len(classes)}
+                'functions': len(rows), 'classes': len(classes), 'reconciliation': counts}
     (out_dir / 'table-meta.json').write_text(json.dumps(meta_out, indent=2) + '\n')
     return rows, classes, meta_out
 
@@ -1222,7 +1394,7 @@ def scope_areas(rows, classes, top=30):
     per = defaultdict(lambda: defaultdict(lambda: [0, 0]))
     adjacent = [0, 0]
     for r in rows:
-        if r['kind'] != 'ordinary':
+        if r['kind'] != 'ordinary' or r.get('outside_text'):
             continue
         size = r['size'] or 0
         owner = r.get('owner') or {}
@@ -1269,7 +1441,7 @@ def scope_areas(rows, classes, top=30):
 def write_scope(path, rows, classes, meta):
     scope = json.loads(Path(path).read_text())
     blocks = scope_areas(rows, classes)
-    ordinary = [r for r in rows if r['kind'] == 'ordinary']
+    ordinary = [r for r in rows if r['kind'] == 'ordinary' and not r.get('outside_text')]
     scope['areas'] = {
         'note': ('Sanitized aggregates of the private function table (tools/ghidra/build_function_table.py): area '
                  'and class names with function counts and byte totals; no addresses, bytes or disassembly. '
@@ -1279,7 +1451,11 @@ def write_scope(path, rows, classes, meta):
                        'method': ('Ghidra function entries that are not EH funclets, thunks, import thunks, static '
                                   'initializers or teardown functions (POGO .text$di, .text$yd). Size is the '
                                   'comparator v2 extent (.pdata with chained entries and switch tables), or the '
-                                  'analysis body where v2 refuses the range.')},
+                                  'analysis body where v2 refuses the range. Entries outside the .text section '
+                                  'are excluded. The count includes entries tools/ghidra/CreateFunctions.java '
+                                  'adds for starts the analysis missed: .pdata begins, relocated code pointers '
+                                  'and byte heuristics (code on a 16-byte boundary after int3 padding or right '
+                                  'after a function that ends on the boundary).')},
         'classes_with_primary_vftable': {'value': len(classes), 'basis': 'measured',
                                          'method': 'CompleteObjectLocators reached through relocated pointers.'},
         'classes_passing_checks': {'value': sum(1 for c in classes.values() if c['passes']), 'basis': 'measured',
@@ -1300,18 +1476,31 @@ def main(argv=None):
     p.add_argument('--rerun-disasm', action='store_true')
     p.add_argument('--write-scope', default=None, metavar='data/scope.json',
                    help='Also write the sanitized area and class breakdown into this scope file')
+    p.add_argument('--max-unexplained', type=float, default=MAX_UNEXPLAINED, metavar='FRACTION',
+                   help='Exit non-zero when more than this fraction of .text is neither in a row nor padding '
+                        '(default %(default)s)')
+    p.add_argument('--write-candidates', default=None, metavar='FILE',
+                   help='Write the probably missed function starts for CreateFunctions.java (private)')
     a = p.parse_args(argv)
     cfg = ep.load_config(a.config)
     out = Path(a.out)
     gdir = Path(a.ghidra_dir) if a.ghidra_dir else out / 'cache' / 'ghidra-all'
     t0 = time.monotonic()
-    rows, classes, m = build(cfg, gdir, out, a.rerun_ghidra, a.rerun_disasm)
+    rows, classes, m = build(cfg, gdir, out, a.rerun_ghidra, a.rerun_disasm, a.write_candidates)
     m['timing']['total_s'] = round(time.monotonic() - t0, 1)
     (out / 'table-meta.json').write_text(json.dumps(m, indent=2) + '\n')
     if a.write_scope:
         write_scope(a.write_scope, rows, classes, m)
     kinds = Counter(r['kind'] for r in rows)
     print(json.dumps({'functions': len(rows), 'classes': len(classes), 'kinds': kinds, 'timing': m['timing']}))
+    check_reconciliation(m['reconciliation'], a.max_unexplained)
+
+
+def check_reconciliation(counts, limit):
+    print(reconcile_line(counts))
+    if counts['unexplained_bytes'] > limit * counts['text_bytes']:
+        raise SystemExit('unexplained .text bytes exceed --max-unexplained %g; the table is written, but it '
+                         'does not account for every byte' % limit)
 
 
 if __name__ == '__main__':

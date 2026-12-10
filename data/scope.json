@@ -176,10 +176,10 @@
   "areas": {
     "note": "Sanitized aggregates of the private function table (tools/ghidra/build_function_table.py): area and class names with function counts and byte totals; no addresses, bytes or disassembly. Class names come from the image RTTI or an approved naming source; template instantiations are folded into their family.",
     "population": {
-      "functions": 89973,
-      "bytes": 20613329,
+      "functions": 110632,
+      "bytes": 21005222,
       "basis": "measured",
-      "method": "Ghidra function entries that are not EH funclets, thunks, import thunks, static initializers or teardown functions (POGO .text$di, .text$yd). Size is the comparator v2 extent (.pdata with chained entries and switch tables), or the analysis body where v2 refuses the range."
+      "method": "Ghidra function entries that are not EH funclets, thunks, import thunks, static initializers or teardown functions (POGO .text$di, .text$yd). Size is the comparator v2 extent (.pdata with chained entries and switch tables), or the analysis body where v2 refuses the range. Entries outside the .text section are excluded. The count includes entries tools/ghidra/CreateFunctions.java adds for starts the analysis missed: .pdata begins, relocated code pointers and byte heuristics (code on a 16-byte boundary after int3 padding or right after a function that ends on the boundary)."
     },
     "classes_with_primary_vftable": {
       "value": 7390,
@@ -187,7 +187,7 @@
       "method": "CompleteObjectLocators reached through relocated pointers."
     },
     "classes_passing_checks": {
-      "value": 1104,
+      "value": 1162,
       "basis": "measured",
       "method": "Checks C1 to C4, RTTI name and base chain of docs/resource-guidelines.md for at least one community header (CommonLibSSE-NG or the powerof3 fork)."
     },
@@ -195,8 +195,8 @@
       {
         "id": "netimmerse",
         "label": "NetImmerse (Ni*)",
-        "functions": 2501,
-        "bytes": 380519,
+        "functions": 2502,
+        "bytes": 380532,
         "basis": "measured",
         "treatment": "in_scope",
         "classes": [
@@ -208,8 +208,8 @@
           },
           {
             "name": "NiNode",
-            "functions": 68,
-            "bytes": 15561,
+            "functions": 69,
+            "bytes": 15574,
             "basis": "measured"
           },
           {
@@ -392,8 +392,8 @@
       {
         "id": "bsengine",
         "label": "Bethesda engine (BS*)",
-        "functions": 6948,
-        "bytes": 984265,
+        "functions": 7026,
+        "bytes": 993095,
         "basis": "measured",
         "treatment": "in_scope",
         "classes": [
@@ -411,8 +411,8 @@
           },
           {
             "name": "BSScript::Internal::VirtualMachine",
-            "functions": 75,
-            "bytes": 35638,
+            "functions": 90,
+            "bytes": 36632,
             "basis": "measured"
           },
           {
@@ -524,6 +524,12 @@
             "basis": "measured"
           },
           {
+            "name": "BSScaleformMovieLoadTask",
+            "functions": 59,
+            "bytes": 7909,
+            "basis": "measured"
+          },
+          {
             "name": "BSEffectShader",
             "functions": 10,
             "bytes": 7796,
@@ -570,18 +576,12 @@
             "functions": 16,
             "bytes": 5882,
             "basis": "measured"
-          },
-          {
-            "name": "NativeFunction5<>",
-            "functions": 24,
-            "bytes": 5764,
-            "basis": "measured"
           }
         ],
         "other_classes": {
           "classes": 649,
-          "functions": 4023,
-          "bytes": 507375,
+          "functions": 4051,
+          "bytes": 513066,
           "basis": "measured"
         },
         "method": "Ordinary functions whose class is known from the image RTTI vftables (the most basic class holding the implementation) or an approved Address Library id name; area by reconstruction/README.md, owning system then prefix."
@@ -786,15 +786,15 @@
       {
         "id": "actors",
         "label": "Actors",
-        "functions": 1524,
-        "bytes": 453926,
+        "functions": 1610,
+        "bytes": 455582,
         "basis": "measured",
         "treatment": "in_scope",
         "classes": [
           {
             "name": "Actor",
-            "functions": 658,
-            "bytes": 203257,
+            "functions": 744,
+            "bytes": 204913,
             "basis": "measured"
           },
           {
@@ -839,8 +839,8 @@
       {
         "id": "magic",
         "label": "Magic",
-        "functions": 744,
-        "bytes": 116043,
+        "functions": 745,
+        "bytes": 116068,
         "basis": "measured",
         "treatment": "in_scope",
         "classes": [
@@ -1027,8 +1027,8 @@
         ],
         "other_classes": {
           "classes": 46,
-          "functions": 145,
-          "bytes": 15080,
+          "functions": 146,
+          "bytes": 15105,
           "basis": "measured"
         },
         "method": "Ordinary functions whose class is known from the image RTTI vftables (the most basic class holding the implementation) or an approved Address Library id name; area by reconstruction/README.md, owning system then prefix."
@@ -1036,27 +1036,27 @@
       {
         "id": "other",
         "label": "Other engine classes",
-        "functions": 15869,
-        "bytes": 2715857,
+        "functions": 16448,
+        "bytes": 2723371,
         "basis": "measured",
         "treatment": "in_scope",
         "classes": [
           {
             "name": "handler",
-            "functions": 787,
-            "bytes": 179651,
+            "functions": 1139,
+            "bytes": 183620,
+            "basis": "measured"
+          },
+          {
+            "name": "native",
+            "functions": 393,
+            "bytes": 63092,
             "basis": "measured"
           },
           {
             "name": "SkyrimVM",
             "functions": 176,
             "bytes": 62955,
-            "basis": "measured"
-          },
-          {
-            "name": "native",
-            "functions": 380,
-            "bytes": 62724,
             "basis": "measured"
           },
           {
@@ -1151,8 +1151,8 @@
           },
           {
             "name": "ObjectReference",
-            "functions": 88,
-            "bytes": 22143,
+            "functions": 114,
+            "bytes": 22435,
             "basis": "measured"
           },
           {
@@ -1223,9 +1223,9 @@
           }
         ],
         "other_classes": {
-          "classes": 1876,
-          "functions": 10165,
-          "bytes": 1690761,
+          "classes": 1890,
+          "functions": 10353,
+          "bytes": 1693646,
           "basis": "measured"
         },
         "method": "Ordinary functions whose class is known from the image RTTI vftables (the most basic class holding the implementation) or an approved Address Library id name; area by reconstruction/README.md, owning system then prefix."
@@ -1233,8 +1233,8 @@
       {
         "id": "havok",
         "label": "Havok (hk*)",
-        "functions": 3796,
-        "bytes": 767253,
+        "functions": 3797,
+        "bytes": 767289,
         "basis": "measured",
         "treatment": "out_of_scope",
         "classes": [
@@ -1421,8 +1421,8 @@
         ],
         "other_classes": {
           "classes": 651,
-          "functions": 3041,
-          "bytes": 422331,
+          "functions": 3042,
+          "bytes": 422367,
           "basis": "measured"
         },
         "method": "Ordinary functions whose class is known from the image RTTI vftables (the most basic class holding the implementation) or an approved Address Library id name; area by reconstruction/README.md, owning system then prefix."
@@ -1430,39 +1430,39 @@
       {
         "id": "scaleform",
         "label": "Scaleform (GFx)",
-        "functions": 676,
-        "bytes": 233521,
+        "functions": 1061,
+        "bytes": 233313,
         "basis": "measured",
         "treatment": "out_of_scope",
         "classes": [
           {
             "name": "GFxEditTextCharacter",
-            "functions": 44,
-            "bytes": 30666,
+            "functions": 65,
+            "bytes": 31674,
             "basis": "measured"
           },
           {
             "name": "GFxMovieRoot",
-            "functions": 39,
-            "bytes": 26329,
+            "functions": 78,
+            "bytes": 27191,
             "basis": "measured"
           },
           {
             "name": "GFxSprite",
-            "functions": 53,
-            "bytes": 19535,
+            "functions": 72,
+            "bytes": 19836,
             "basis": "measured"
           },
           {
             "name": "GFxASCharacter",
-            "functions": 35,
-            "bytes": 19005,
+            "functions": 64,
+            "bytes": 19289,
             "basis": "measured"
           },
           {
             "name": "GFxButtonCharacter",
-            "functions": 26,
-            "bytes": 9352,
+            "functions": 33,
+            "bytes": 9413,
             "basis": "measured"
           },
           {
@@ -1473,20 +1473,14 @@
           },
           {
             "name": "GFxMovieDefImpl",
-            "functions": 15,
-            "bytes": 6754,
-            "basis": "measured"
-          },
-          {
-            "name": "GFxDrawTextImpl",
-            "functions": 26,
-            "bytes": 6511,
+            "functions": 32,
+            "bytes": 7065,
             "basis": "measured"
           },
           {
             "name": "GASObject",
-            "functions": 18,
-            "bytes": 5678,
+            "functions": 26,
+            "bytes": 5749,
             "basis": "measured"
           },
           {
@@ -1503,14 +1497,14 @@
           },
           {
             "name": "GFxStaticTextCharacter",
-            "functions": 4,
-            "bytes": 3537,
+            "functions": 7,
+            "bytes": 3738,
             "basis": "measured"
           },
           {
             "name": "GFxIMEManager",
-            "functions": 14,
-            "bytes": 3214,
+            "functions": 32,
+            "bytes": 3311,
             "basis": "measured"
           },
           {
@@ -1521,8 +1515,14 @@
           },
           {
             "name": "GFxPlaceObject3",
-            "functions": 5,
-            "bytes": 2697,
+            "functions": 6,
+            "bytes": 2749,
+            "basis": "measured"
+          },
+          {
+            "name": "GFxSpriteDef",
+            "functions": 22,
+            "bytes": 2349,
             "basis": "measured"
           },
           {
@@ -1532,15 +1532,15 @@
             "basis": "measured"
           },
           {
-            "name": "GFxSpriteDef",
-            "functions": 5,
-            "bytes": 2153,
-            "basis": "measured"
-          },
-          {
             "name": "GFxButtonCharacterDef",
             "functions": 2,
             "bytes": 2076,
+            "basis": "measured"
+          },
+          {
+            "name": "GFxLoaderImpl",
+            "functions": 7,
+            "bytes": 2021,
             "basis": "measured"
           },
           {
@@ -1550,9 +1550,9 @@
             "basis": "measured"
           },
           {
-            "name": "GFxLoaderImpl",
-            "functions": 4,
-            "bytes": 1985,
+            "name": "GFxFontData",
+            "functions": 18,
+            "bytes": 1871,
             "basis": "measured"
           },
           {
@@ -1574,27 +1574,33 @@
             "basis": "measured"
           },
           {
-            "name": "GFxFontData",
-            "functions": 7,
-            "bytes": 1408,
+            "name": "GFxFontDataCompactedSwf",
+            "functions": 17,
+            "bytes": 1497,
             "basis": "measured"
           },
           {
             "name": "GASUserDefinedFunctionObject",
-            "functions": 4,
-            "bytes": 1370,
+            "functions": 8,
+            "bytes": 1393,
+            "basis": "measured"
+          },
+          {
+            "name": "GFxFontDataCompactedGfx",
+            "functions": 17,
+            "bytes": 1349,
             "basis": "measured"
           },
           {
             "name": "GFxMovieView",
-            "functions": 4,
-            "bytes": 1284,
+            "functions": 5,
+            "bytes": 1293,
             "basis": "measured"
           },
           {
-            "name": "GFxFontDataCompactedSwf",
-            "functions": 8,
-            "bytes": 1247,
+            "name": "GFxCharacter",
+            "functions": 39,
+            "bytes": 1273,
             "basis": "measured"
           },
           {
@@ -1605,21 +1611,15 @@
           },
           {
             "name": "GFxStateBagImpl",
-            "functions": 4,
-            "bytes": 1197,
-            "basis": "measured"
-          },
-          {
-            "name": "GASStyleSheetProto",
-            "functions": 3,
-            "bytes": 1192,
+            "functions": 6,
+            "bytes": 1215,
             "basis": "measured"
           }
         ],
         "other_classes": {
           "classes": 159,
-          "functions": 309,
-          "bytes": 54930,
+          "functions": 458,
+          "bytes": 55560,
           "basis": "measured"
         },
         "method": "Ordinary functions whose class is known from the image RTTI vftables (the most basic class holding the implementation) or an approved Address Library id name; area by reconstruction/README.md, owning system then prefix."
@@ -1691,16 +1691,16 @@
       },
       {
         "id": "std",
-        "label": "std and CRT",
-        "functions": 1011,
-        "bytes": 29382,
+        "label": "CRT and unsplit std",
+        "functions": 1018,
+        "bytes": 29461,
         "basis": "measured",
         "treatment": "out_of_scope",
         "classes": [
           {
             "name": "_Func_impl_no_alloc<>",
-            "functions": 887,
-            "bytes": 21450,
+            "functions": 894,
+            "bytes": 21529,
             "basis": "measured"
           },
           {
@@ -1751,15 +1751,15 @@
       {
         "id": "unattributed",
         "label": "No class known",
-        "functions": 51294,
-        "bytes": 13688450,
+        "functions": 70815,
+        "bytes": 14062398,
         "basis": "measured",
         "treatment": "in_scope",
         "classes": [],
-        "method": "Ordinary functions no vftable slot or approved id name ties to a class. Of them, 7,282 (1,587,240 bytes) lie within 4 KiB between two functions of one class: an address-neighbourhood estimate, not an attribution.",
+        "method": "Ordinary functions no vftable slot or approved id name ties to a class. Of them, 9,340 (1,638,485 bytes) lie within 4 KiB between two functions of one class: an address-neighbourhood estimate, not an attribution.",
         "adjacent_estimate": {
-          "functions": 7282,
-          "bytes": 1587240,
+          "functions": 9340,
+          "bytes": 1638485,
           "basis": "estimated"
         }
       }

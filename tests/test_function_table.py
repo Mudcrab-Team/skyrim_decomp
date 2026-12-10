@@ -3,6 +3,7 @@ parsing, the per-class checks, class skeletons, the fan-in planner and the scope
 No game data: every listing, header and table row below is invented for the test."""
 from pathlib import Path
 import sys
+import tempfile
 import unittest
 from unittest import mock
 
@@ -248,7 +249,80 @@ class PlanTests(unittest.TestCase):
         self.assertIn('GPL-3.0', inv['name_source'])
 
 
+class ReconciliationTests(unittest.TestCase):
+    """An invented .text of 96 bytes at rva 0x1000: 0x11 stands for any non-padding byte."""
+
+    TEXT = (b'\x11' * 12 + b'\xcc' * 4 +        # 0x1000 row, alignment fill
+            b'\x11' * 6 + b'\xcc' * 10 +        # 0x1010 missed function on a boundary
+            b'\x11' * 8 +                        # 0x1020 row ...
+            b'\x11' * 3 + b'\xcc' + b'\x11' * 4 +  # ... then bytes no row claims, a 0xCC inside
+            b'\x11' * 16 +                       # 0x1030 split body: only its ranges count
+            b'\x90\x00' * 8 +                   # 0x1040 filler only
+            b'\x11' * 8 + b'\x11' * 8)           # 0x1050 row, then code off the boundary
+
+    def reconcile(self):
+        rows = [{'rva': 0x1000, 'size': 12}, {'rva': 0x1020, 'size': 8},
+                {'rva': 0x1030, 'size': 40, 'v2': {'reasons': ['split-body']}}, {'rva': 0x1050, 'size': 8},
+                {'rva': 0x9000, 'size': 100}]
+        return bft.reconcile(rows, {0x1030: [(0x1030, 0x1040)]}, 0x1000, self.TEXT)
+
+    def test_partition_adds_up_and_excludes_rows_outside_text(self):
+        counts, gaps = self.reconcile()
+        self.assertEqual(len(self.TEXT), 96)
+        self.assertEqual(counts['rows'], 4)
+        self.assertEqual(counts['row_bytes'], 12 + 8 + 16 + 8)
+        self.assertEqual(counts['padding_bytes'], 4 + 10 + 16)
+        self.assertEqual(counts['unexplained_bytes'], 6 + 8 + 8)
+        self.assertEqual(counts['row_bytes'] + counts['padding_bytes'] + counts['unexplained_bytes'], 96)
+        self.assertEqual((counts['rows_outside_text'], counts['rows_outside_text_bytes']), (1, 100))
+        self.assertEqual(gaps, [(0x100c, 0x1020), (0x1028, 0x1030), (0x1040, 0x1050), (0x1058, 0x1060)])
+
+    def test_candidates_by_source_each_once_and_only_in_gaps(self):
+        _, gaps = self.reconcile()
+        found = bft.candidate_starts(gaps, 0x1000, self.TEXT, pdata_begins=[0x1000, 0x102c],
+                                     pointer_targets=[0x102c, 0x1058, 0x1020, 0x9000])
+        self.assertEqual(found, [(0x102c, 'pdata'), (0x1058, 'reloc'), (0x1010, 'island')])
+
+    def test_candidate_right_after_a_row_that_ends_on_the_boundary(self):
+        # Rows at 0x1000 and 0x1020, 16 bytes each. 0x1010 follows a row with no padding; 0x1030
+        # does too, but two pointers into .text open it (a switch table, not code).
+        table = (0x1000).to_bytes(4, 'little') + (0x1004).to_bytes(4, 'little') + b'\x11' * 8
+        text = b'\x11' * 48 + table
+        found = bft.candidate_starts([(0x1010, 0x1020), (0x1030, 0x1040)], 0x1000, text, [], [])
+        self.assertEqual(found, [(0x1010, 'adjacent')])
+
+    def test_funclet_size_runs_to_its_pdata_end(self):
+        self.assertEqual(bft.funclet_size(0x1000, 10, [(0x1000, 0x100a)], (0x1018, 0)), 24)
+        self.assertEqual(bft.funclet_size(0x1000, 10, [(0x1000, 0x100a)], None), 10)
+        self.assertEqual(bft.funclet_size(0x1000, 10, [(0x1000, 0x1004), (0x2000, 0x2006)], (0x1018, 0)), 10)
+
+    def test_threshold(self):
+        counts, _ = self.reconcile()
+        with mock.patch('builtins.print') as out:
+            bft.check_reconciliation(counts, 0.25)
+            with self.assertRaises(SystemExit):
+                bft.check_reconciliation(counts, bft.MAX_UNEXPLAINED)
+        self.assertIn('unexplained 22', out.call_args.args[0])
+
+    def test_function_bytes_largest_first(self):
+        rows = [{'rva': 0x1000, 'size': 4, 'ghidra_size': 4, 'kind': 'thunk', 'group': None, 'names': []},
+                {'rva': 0x1010, 'size': 9, 'ghidra_size': 8, 'kind': 'ordinary', 'group': '.text$mn',
+                 'names': [{'name': 'A::B<int,int>'}]}]
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / 'function-bytes.csv'
+            bft.write_function_bytes(path, rows)
+            self.assertEqual(path.read_text().splitlines(),
+                             ['rva,size,ghidra_size,kind,group,name',
+                              '0x1010,9,8,ordinary,.text$mn,"A::B<int,int>"', '0x1000,4,4,thunk,,'])
+
+
 class ScopeTests(unittest.TestCase):
+    def test_rows_outside_text_are_not_in_scope(self):
+        rows = [{'kind': 'ordinary', 'size': 10, 'owner': None},
+                {'kind': 'ordinary', 'size': 500, 'owner': None, 'outside_text': True}]
+        (block,) = bft.scope_areas(rows, {})
+        self.assertEqual((block['functions'], block['bytes']), (1, 10))
+
     def test_areas_partition_ordinary_functions(self):
         classes = {'TESAlpha': {'area': 'forms'}, 'hkpGamma': {'area': 'havok'}}
         rows = [row(1, 'TESAlpha', size=10), row(2, 'TESAlpha', size=20), row(3, 'hkpGamma', size=5),
