@@ -28,8 +28,8 @@ template <class T>
 class BSAutoLock {
 public:
     // noexcept: the exception data of the compared callers needs a constructor that cannot throw, and taking a spin lock
-    // only spins and yields. The accepted units EventSourceAddInl_01 and EventSourceSendInl_01 declare their lock acquire
-    // noexcept for the same reason. The spelling is a guess: the original can be noexcept, throw() or __declspec(nothrow).
+    // only spins and yields. The accepted unit EventSourceAddInl_01 declares its lock acquire noexcept too. The spelling
+    // is a guess: the original can be noexcept, throw() or __declspec(nothrow).
     explicit BSAutoLock(T& arLock) noexcept;
     ~BSAutoLock() {
         if (pLock) {
