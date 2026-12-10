@@ -6537,8 +6537,12 @@ def outside_first(prs, maintainers):
     The pool takes work in submission order, so a contributor's PR must not queue behind the owner's own
     long-running ones. GitHub lists newest first, and every tick refills the free slots from the front, so
     a newer owner PR that keeps coming back (a head waiting on CI, a new push) would starve an older one
-    for hours; the owner's PRs therefore run in number order.
+    for hours; the owner's PRs therefore run in number order. With SR_PR_ORDER=oldest the operator asks for
+    every PR in number order instead, outside and owner alike.
     """
+    if os.environ.get('SR_PR_ORDER', '').strip().lower() == 'oldest':
+        # Operator choice: every PR in number order, oldest first, so a backlog drains from the bottom.
+        return sorted(prs, key=lambda pr: pr['number'])
     return sorted(prs, key=lambda pr: (1, pr['number']) if is_maintainer(pr, maintainers) else (0, 0))
 
 
