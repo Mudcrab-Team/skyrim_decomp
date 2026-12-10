@@ -16,6 +16,10 @@
 #include <intrin.h>
 
 // Takes the lock. The owner only adds a hold; another thread polls, then sleeps, until the count is zero.
+// The CrashLogger PDB calls this function Mutex::Lock1_140132BD0. This unit keeps the community name, because the
+// declaration and the body follow the community class. Neither name is verified for this address.
+// NiCamera_935fb0.cpp and BSParabolicCullingProcess_1586dd0.cpp have their own bodies of this function for their
+// own compares. Folding them into one shared definition is open work.
 void BSSpinLock::Lock(std::uint32_t a_pauseAttempts)
 {
     const std::uint32_t currentThread = GetCurrentThreadId();
@@ -49,7 +53,7 @@ void BSSpinLock::Lock(std::uint32_t a_pauseAttempts)
 
 // guess: the constructor of the community lock guard. It stores the lock and calls Lock with a pause count of zero;
 // a contended Lock still pauses and retries once before it first sleeps.
-BSSpinLockGuard::BSSpinLockGuard(BSSpinLock& a_lock) :
+BSSpinLockGuard::BSSpinLockGuard(BSSpinLock& a_lock) noexcept :
     _lock(a_lock)
 {
     _lock.Lock();
