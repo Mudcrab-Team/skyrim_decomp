@@ -8,7 +8,7 @@
 void BSParabolicCullingProcess::UpdateLightPlanes(NiCamera* newCamera, float radius, bool rememberCamera)
 {
     camera = newCamera;
-    if (rememberCamera && !lightCamera.pointer)
+    if (rememberCamera && !lightCamera._ptr)
         lightCamera = newCamera;
 
     const NiTransform& world = newCamera->world;

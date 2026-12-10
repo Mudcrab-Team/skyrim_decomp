@@ -77,8 +77,8 @@ bool NiAVObject::RegisterStreamables(NiStream& a_stream)
     if (!NiObjectNET::RegisterStreamables(a_stream)) {
         return false;
     }
-    if (collisionObject.pointer) {
-        collisionObject.pointer->RegisterStreamables(a_stream);
+    if (collisionObject._ptr) {
+        collisionObject._ptr->RegisterStreamables(a_stream);
     }
     return true;
 }
@@ -96,7 +96,7 @@ static bool IsKindOf(const NiObject* a_object, const NiRTTI* a_type)
 
 bhkCollisionObject* NiAVObject::GetCollisionObject()
 {
-    NiCollisionObject* object = collisionObject.pointer;
+    NiCollisionObject* object = collisionObject._ptr;
     if (!object) {
         return nullptr;
     }
@@ -189,7 +189,7 @@ NiCollisionObject* NiAVObject::FindCollisionObjectRecursive(NiAVObject* a_object
 {
     NiCollisionObject* result;
     if (a_object) {
-        result = a_object->collisionObject.pointer;
+        result = a_object->collisionObject._ptr;
         if (!result && a_object->AsNode()) {
             NiNode* node = static_cast<NiNode*>(a_object);
             for (std::uint32_t i = 0; i < node->childrenSize && !result; ++i) {

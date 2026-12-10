@@ -3,6 +3,9 @@
 // as its licence. It does not reproduce the GPL-3.0 text.
 // Adapted code: the inline bodies of AsNode through AsBhkLimitedHingeConstraint (slots 03 to 16, each returning nullptr) are taken from CharmedBaryon/CommonLibSSE-NG b93280e include/RE/N/NiObject.h under its MIT licence. The body of NiObject::IsEqual in NiObject.cpp is adapted from NG b93280e src/RE/N/NiObject.cpp under the same licence, with NiRTTI's name read through its member instead of NG's GetName(). The NiRefObject constructor follows the logic of NG src/RE/N/NiRefObject.cpp, written here with a compiler intrinsic and a counter named by guess. CreateClone, StreamCanSkip and GetGroup are single-statement bodies (return this, false, nullptr) that necessarily coincide with NG's inline declarations.
 // Bodies adapted from community sources are listed above; tools/check_origin.py reports none other above its threshold (0.75) at CommonLibSSE-NG b93280e, powerof3/CommonLibSSE 654e55f and momusdigital/fnv_decomp 91e1b6e8. NG's licence notice is the SPDX line below, with its full text in licenses/CommonLibSSE-NG.txt.
+// NiRefObject::IncRefCount and NiRefObject::DecRefCount follow NG src/RE/N/NiRefObject.cpp (MIT), written with compiler intrinsics on the plain count word; IncRefCount is also similar to the sibling bodies below, which were not opened while writing it.
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsshader/boltshader.cpp:27 (similar body: NiRefObject::IncRefCount, not opened)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/distantlodshader_decls.h:21 (similar body: NiRefObject::IncRefCount, not opened)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiObject, NiRefObject, NiCloningProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; each declaration below carries its own label
 #pragma once
@@ -60,6 +63,24 @@ public:
 	NiRefObject() { _InterlockedIncrement(&ms_totalObjects); }
 	virtual ~NiRefObject();  // 00
 	virtual void DeleteThis();  // 01
+
+	// IncRefCount, DecRefCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); inline in every caller.
+	// The count is a plain word (see _refCount above), so the atomic update takes it as a long.
+	void IncRefCount()
+	{
+		// hot path: references are taken from several engine threads at once
+		_InterlockedIncrement(reinterpret_cast<volatile long*>(&_refCount));
+	}
+
+	void DecRefCount()
+	{
+		// hot path: the thread that drops the last reference deletes the object; the count is
+		// named, as in the image's releasers (docs/matching-cookbook.md, rule 29)
+		const long count = _InterlockedDecrement(reinterpret_cast<volatile long*>(&_refCount));
+		if (count == 0) {
+			DeleteThis();
+		}
+	}
 
 	static volatile long ms_totalObjects;
 
