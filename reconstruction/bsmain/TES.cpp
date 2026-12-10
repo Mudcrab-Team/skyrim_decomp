@@ -220,7 +220,9 @@ public:
 };
 extern ReferenceListOwner* gReferenceListOwner;
 
-// 0x1a6ec0: drops one cell from the interior buffer and compacts the buffer.
+// 0x1a6ec0: removes a cell from the interior buffer. The callback runs only when the cell is
+// found; the compaction runs unconditionally from the last index tested, so a miss still clears
+// the final slot. Reproduced as compiled, not as intended.
 void TES::Function1a6ec0(TESObjectCELL* a_cell)
 {
     std::uint32_t index = 0;

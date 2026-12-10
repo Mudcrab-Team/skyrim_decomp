@@ -332,7 +332,8 @@ class NiParticleSystem : public NiParticles
 public:
     // Defined empty only to emit the vftable, not compared. The destructor is implicit; its scalar
     // deleting destructor is compared: 0xf9a140
-    // noinline: the factory below calls this constructor at its own address in the target
+    // noinline: without it the factory inlines this constructor and overshoots the target
+    // length (171 vs 142 bytes, measured with ./sr compare), so the out-of-line call is required
     __declspec(noinline) NiParticleSystem();
     void LoadBinary(NiStream& a_stream) override;  // compared: 0xf98f50
     bool RegisterStreamables(NiStream& a_stream) override;  // compared: 0xf99260
