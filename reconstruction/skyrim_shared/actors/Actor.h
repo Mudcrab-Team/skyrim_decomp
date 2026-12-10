@@ -361,7 +361,7 @@ public:
 
     std::uint8_t           pad00[0x20];   // 00
     MiddleHighProcessData* middleHigh;    // 20
-    std::uint8_t           pad28[0x30];   // 28
+    std::uint8_t           pad28[0x28];   // 28
     GhostProcessData*      unk50;         // 50
     std::uint8_t           pad58[0xdf];   // 58
     std::uint8_t           processLevel;  // 137
