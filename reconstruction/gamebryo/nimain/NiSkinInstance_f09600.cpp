@@ -8,6 +8,7 @@
 // 0xf09fe0 NiSkinInstance::GetBoneToRootParentTransform
 // 0xf0a190 NiSkinInstance::NeedClone
 // 0xf0a290 NiSkinInstance::PostCopy
+// 0xf0a420 NiSkinInstance::BuildBoneWorldTranformArray
 // Adapted bodies: none
 // CI hash: 0xf09ab0 ??0NiSkinInstance@@QEAA@PEAV0@AEAVNiCloningProcess@@@Z
 #include "NiSkinInstance_f09600.h"

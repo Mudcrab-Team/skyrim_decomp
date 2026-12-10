@@ -116,8 +116,9 @@ void NiSkinPartition::LoadBinary(NiStream& a_stream)
     }
 }
 
-// Compares two skin partitions for field and buffer equality.
-bool NiSkinPartition::Partition::IsEqual(const Partition& a_other) const
+// Inline helper of NiSkinPartition::IsEqual: compares two partition records field by field and buffer by
+// buffer. It is compared only as inlined into that function; this unit does not claim an out-of-line copy.
+inline bool NiSkinPartition::Partition::IsEqual(const Partition& a_other) const
 {
     if (vertices != a_other.vertices) {
         return false;
