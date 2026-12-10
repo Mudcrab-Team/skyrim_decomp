@@ -197,7 +197,7 @@ void NiParticleSystem::Functionf99b20(NiUpdateData& a_data, std::uint32_t a_arg2
 }
 
 // RVA 0xf99460, 142 bytes. Creates a system in the particle memory context: the context is set, the
-// object is allocated from the process heap and constructed, and the previous context is restored.
+// object is allocated through the memory manager and constructed, and the previous context is restored.
 NiParticleSystem* NiParticleSystem::Functionf99460()
 {
     AutoMemContext context(kParticleSystemMemoryContext);

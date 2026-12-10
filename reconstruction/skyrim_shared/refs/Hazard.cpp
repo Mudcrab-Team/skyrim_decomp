@@ -47,8 +47,8 @@ void Hazard::Function7ee870()
 
     *reinterpret_cast<void**>(reinterpret_cast<std::uint8_t*>(this) + 0xC8) = nullptr;
 
-    // volatile: the counter is shared with other references released on another thread,
-    // so the read-modify-write must not be cached in a register.
+    // The counter is shared with references released on other threads.
+    // volatile: the read-modify-write must not be cached in a register
     auto* refCount = reinterpret_cast<volatile long*>(reinterpret_cast<std::uint8_t*>(current) + 0x8);
     // Interlocked: shared counter decrement must be atomic across threads.
     if (_InterlockedDecrement(refCount) == 0) {
