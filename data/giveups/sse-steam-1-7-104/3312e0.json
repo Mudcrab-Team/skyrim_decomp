@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x3312e0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "same shapes as for SameFaction, with the player as the second actor",
+        "control-flow shape of the cited sibling body",
+        "fast floating point recipe"
+      ],
+      "still_differs": "the iterator end tests, the loop exits and the saved registers differ, as for SameFaction",
+      "suspected_cause": "same cause as SameFaction: the faction array type or its iterator differs from the draft's declaration",
+      "best_similarity": 45.6,
+      "similarity_basis": "aligned matching bytes",
+      "model": "claude-opus-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/3312e0.cpp"
+      }
+    }
+  ]
+}
