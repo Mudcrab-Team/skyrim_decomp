@@ -5,8 +5,8 @@
 // BSFaceGenDB::BaseData::BaseData: SYMBOLS(fo4-pdb); signature and protected access
 // BSFaceGenDB::BaseData::Name: SYMBOLS(fo4-pdb)
 // BSIntrusiveRefCounted, BSIntrusiveRefCounted::BSIntrusiveRefCounted, uiRefCount: STANDIN SYMBOLS(fo4-pdb)
-// BSResourceFaceGenBinaryFile, BSResourceFaceGenBinaryFile::m_fname: STANDIN SYMBOLS(fo4-pdb)
-// BSResourceFaceGenBinaryFile::unk00, a_file: GUESS(low)
+// BSResourceFaceGenBinaryFile, FutBinaryFileC, FutBinaryFileC::m_fname, FutBinaryFileC::getFileName: STANDIN SYMBOLS(fo4-pdb)
+// FutBinaryFileC::unk00, a_file: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -23,13 +23,19 @@ struct BSIntrusiveRefCounted
     std::uint32_t uiRefCount;
 };
 
-// Reduced to the file name. In the FO4 PDB this class derives from the polymorphic FutBinaryFileC:
-// unk00 stands for its vftable pointer, and m_fname is its file name.
-class BSResourceFaceGenBinaryFile
+// Reduced to the file name and its accessor. The class is polymorphic in the FO4 PDB; unk00 stands
+// for its vftable pointer.
+class FutBinaryFileC
 {
 public:
-    std::uint64_t unk00;
-    std::string m_fname;
+    const std::string& getFileName() const { return m_fname; }
+
+    std::uint64_t unk00;  // 00
+    std::string m_fname;  // 08
+};
+
+class BSResourceFaceGenBinaryFile : public FutBinaryFileC
+{
 };
 
 namespace BSFaceGenDB
