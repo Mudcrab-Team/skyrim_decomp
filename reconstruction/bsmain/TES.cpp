@@ -60,10 +60,6 @@ TESObjectCELL* Function227810(GridCellArray* a_gridCells);
 TESObjectCELL* Function311640(TESWorldSpace* a_worldSpace);
 TESObjectCELL* Function2ba5d0(TESObjectCELL* a_cell);
 
-extern TESDataHandler* dataHandler;
-extern std::uint32_t   iTempInteriorBufferSize;
-extern std::uint32_t   g_uGridsToLoad;
-
 // Return the worldspace containing the current exterior grid.
 TESWorldSpace* TES::GetWorldSpace() const
 {

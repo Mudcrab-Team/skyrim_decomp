@@ -14,63 +14,7 @@
 // 0x3d8590 TESQuest::Function3d8590
 // 0x3d8bd0 TESQuest::Function3d8bd0
 // 0x3d32d0 TESQuest::Function3d32d0
-// 0x3db180 TESQuest::Function3db180
 #include "TESQuest.h"
-
-// Helpers of the instance-text registration path, named by the RVA they are called at.
-BGSQuestInstanceText* Function_399350(TESQuest* a_quest, std::uint32_t a_id);
-
-namespace {
-// Allocator functor of the instance array and the append operation it drives.
-// IAllocatorFunctor, ArrayAppendBase::AppendIndex: GUESS(low) STANDIN; shapes read from the listing.
-class IAllocatorFunctor {
-public:
-    virtual bool Allocate(std::uint32_t a_count, std::uint32_t a_elementSize) = 0;
-    virtual bool Reallocate(std::uint32_t a_minimumCount, std::uint32_t a_frontCount,
-                            std::uint32_t a_shiftCount, std::uint32_t a_backCount,
-                            std::uint32_t a_elementSize) = 0;
-    virtual void Deallocate() = 0;
-    virtual ~IAllocatorFunctor() {}
-};
-
-class AllocatorFunctor3d0220 : public IAllocatorFunctor {
-public:
-    AllocatorFunctor3d0220(void* a_array) :
-        array(a_array)
-    {
-    }
-
-    bool Allocate(std::uint32_t a_count, std::uint32_t a_elementSize) override;
-    bool Reallocate(std::uint32_t a_minimumCount, std::uint32_t a_frontCount,
-                    std::uint32_t a_shiftCount, std::uint32_t a_backCount,
-                    std::uint32_t a_elementSize) override;
-    void Deallocate() override;
-    ~AllocatorFunctor3d0220() override {}
-
-    void* array;  // 08
-};
-
-struct ArrayAppendBase {
-    std::uint32_t size;  // 00
-
-    std::uint32_t AppendIndex(IAllocatorFunctor& a_allocator, std::uint32_t a_capacity,
-                              std::uint32_t a_elementSize);
-};
-}
-
-// Append one element through the allocator functor and store it at the returned index.
-template <class T>
-void BSTArray<T>::push_back(T a_item)
-{
-    std::uint32_t index;
-    {
-        AllocatorFunctor3d0220 functor(this);
-        index = reinterpret_cast<ArrayAppendBase*>(&size)->AppendIndex(functor, capacity, sizeof(T));
-    }
-    if (index != static_cast<std::uint32_t>(-1)) {
-        data[index] = a_item;
-    }
-}
 
 // Take the read lock, publish the null handle and ask the alias container for the reference.
 std::uint32_t* TESQuest::Function3d8590(std::uint32_t* a_out, std::uint32_t a_aliasID)
@@ -175,19 +119,4 @@ void TESQuest::InitializeData()
     startEventData = nullptr;
     currentInstanceID = 0;
     alreadyRun = false;
-}
-
-// Register a fresh instance-text entry for the next instance id and notify the form.
-void TESQuest::Function3db180()
-{
-    BGSQuestInstanceText* instance = Function_399350(this, currentInstanceID + 1);
-    if (!instance) {
-        return;
-    }
-    ++currentInstanceID;
-
-    instanceData.push_back(instance);
-
-    const auto vtable = *reinterpret_cast<void***>(this);
-    reinterpret_cast<void(__fastcall*)(TESQuest*, std::uint32_t)>(vtable[0x50 / 8])(this, 0x8000000);
 }

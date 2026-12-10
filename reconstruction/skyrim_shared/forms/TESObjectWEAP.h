@@ -83,3 +83,13 @@ TESFile* ResolveOwnerFile(const TESForm* a_form, std::uint32_t a_index);
 
 // ImpactDataSetFunction31e710: GUESS(low); the callee at 0x31e710 takes the impact data set and returns a pointer
 void* ImpactDataSetFunction31e710(BGSImpactDataSet* a_set);
+
+// Function28E5F0, Function1CDD10, FunctionCDE250, FunctionCDE810, g_unk14369AC98, g_unk14369A810,
+// g_unk207b170: GUESS(low); the callees and globals of the ranged-data bodies, known only by position.
+void  Function28E5F0(void* a_arg);
+bool  Function1CDD10(void* a_this, void* a_arg, std::uint32_t a_value);
+void* FunctionCDE250(void* a_mgr, std::uint32_t a_size, std::uint32_t a_arg2, std::uint32_t a_arg3);
+void  FunctionCDE810(void* a_mgr, std::uint32_t* a_flag);
+extern std::uint32_t      g_unk14369AC98;
+extern std::uint8_t      g_unk14369A810;
+extern const std::uint8_t g_unk207b170;

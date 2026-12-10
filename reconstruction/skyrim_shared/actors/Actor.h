@@ -595,18 +595,23 @@ public:
     void SetAvoidanceDisabled(bool a_set);  // compared: 0x675350
     void UseSkill(ActorValue a_av, float a_points, TESForm* a_arg3);  // compared: 0x6990e0
     void AddPerk(BGSPerk* a_perk, std::uint32_t a_rank = 0);  // compared: 0x69f8e0
-    // Actor::GetLineOfSightImplementation: CRASHLOGGER_PDB(59818@2026.10.24)
-    bool GetLineOfSightImplementation(TESObjectREFR* a_target, std::uint32_t a_arg3);
     // Actor::Func120_140609B20: CRASHLOGGER_PDB(59818@2026.10.24)
     bool Func120_140609B20(void* a_arg2);
     bool Function2FD3F0();
-    bool Function673bb0();
-    bool Function8ae7d0();
-    static bool Function9ff820(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4);
-    static bool Function9ff880(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4);
     bool Function681d60() const;
     float GetHeight() const;
 };
+
+// Result6b0010, FunctionEEB7A0: GUESS(low); the callee that fills the menu-queue record is known
+// only by position.
+struct Result6b0010 {
+    std::uint8_t  unknown00[0x10];  // 00
+    std::uint16_t flags;            // 10
+};
+
+// g_14331DDB8: GUESS(low); the process string the record lookup is keyed on.
+extern char   g_14331DDB8;
+Result6b0010* FunctionEEB7A0(void* a_arg, void* a_str);
 
 static_assert(offsetof(AIProcess, processLevel) == 0x137, "AIProcess::processLevel offset");
 

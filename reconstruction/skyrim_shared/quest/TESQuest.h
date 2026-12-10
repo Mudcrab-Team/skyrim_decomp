@@ -67,8 +67,6 @@ static_assert(sizeof(BGSStoryManagerTreeForm) == 0x28, "layout");
 template <class T>
 class BSTArray {
 public:
-    void push_back(T a_item);
-
     T*            data;      // 00
     std::uint32_t capacity;  // 08
     std::uint32_t pad0C;     // 0C
@@ -171,7 +169,6 @@ public:
     std::uint32_t* Function3d8590(std::uint32_t* a_out, std::uint32_t a_aliasID);
     void           Function3d8bd0(std::uint16_t a_index, bool a_flag);
     BGSBaseAlias*  Function3d32d0(std::uint32_t a_aliasID);
-    void           Function3db180();
 
     // members
     std::uint8_t            unk28[0x10];      // 28

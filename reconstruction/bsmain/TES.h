@@ -29,6 +29,13 @@ extern ExteriorCellLoader* loader;
 class GridCellArray;
 class TESObjectCELL;
 class TESObjectREFR;
+class TESDataHandler;
+// TES::Function1a18a0: GUESS(low); the callees are known only by position
+// TES::Function1aa300: GUESS(low); the stored values, the destination block and the callee are known only by position
+// The three process globals the purge and fade paths read; declared once here, defined by the image.
+extern TESDataHandler* dataHandler;
+extern std::uint32_t   iTempInteriorBufferSize;
+extern std::uint32_t   g_uGridsToLoad;
 // Function1a2200, Function1a2200Arg, kind, a_flag: GUESS(low); the receiver, the argument type and the byte at 0x44 are unidentified
 struct Function1a2200Arg { unsigned char unk00[0x44]; unsigned char kind; };
 class TES {

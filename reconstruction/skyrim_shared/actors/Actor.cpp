@@ -258,85 +258,12 @@ float Actor::GetHeight() const
     return GetScale() * diff;
 }
 
-void* Function7c3eb0(void* a_arg1, std::uint32_t a_arg2);
-
-// Actor::GetLineOfSightImplementation: CRASHLOGGER_PDB(59818@2026.10.24)
-// Code origin: original reconstruction from the pinned image listing
-bool Actor::GetLineOfSightImplementation(TESObjectREFR* a_target, std::uint32_t a_arg3)
-{
-    AIProcess* process = this->currentProcess;
-    if (!process || process->processLevel != 0) {
-        return false;
-    }
-    void* v1 = process->Function6ff550(this, a_target);
-    if (!v1) {
-        return false;
-    }
-    std::uint8_t* v2 = reinterpret_cast<std::uint8_t*>(Function7c3eb0(v1, a_arg3));
-    if (!v2) {
-        return false;
-    }
-    return *reinterpret_cast<bool*>(v2 + 0x14);
-}
-
-// Code origin: original reconstruction from the pinned image listing
-bool Actor::Function8ae7d0()
-{
-    if (Function673bb0()) {
-        std::uint32_t masked = (*reinterpret_cast<std::uint32_t*>(&actorState1)) & 0x1C0000;
-        if (masked == 0) {
-            return true;
-        }
-        if (masked == 0x140000) {
-            return true;
-        }
-    }
-    std::uint32_t masked2 = ((*reinterpret_cast<volatile std::uint32_t*>(&actorState1)) & 0x1C0000) - 0xC0000u;
-    if ((masked2 & 0xFFFBFFFFu) != 0) {
-        return false;
-    }
-    return true;
-}
-
-extern std::uint32_t g_14219E55C;
-
-class TaskQueueInterface9ff820 {
-public:
-    void Function668FD0(void* a_local, void* a_arg);
-    void Function669010(void* a_local, void* a_arg);
-};
-
-extern TaskQueueInterface9ff820* g_taskQueue3242650;
-void Function17e4b0(void* a_local, void* a_src);
-
-// Code origin: original reconstruction from the pinned image listing
-bool Actor::Function9ff820(void*, void*, void* a_arg3, void* a_arg4)
-{
-    std::uint32_t local;
-    if (a_arg3 && (*reinterpret_cast<std::uint32_t*>(reinterpret_cast<std::uint8_t*>(a_arg3) + 0x28) & 0x3FFu) == 0) {
-        local = g_14219E55C;
-    } else {
-        Function17e4b0(&local, a_arg3);
-    }
-    g_taskQueue3242650->Function668FD0(&local, a_arg4);
-    return true;
-}
-
-// Code origin: original reconstruction from the pinned image listing
-bool Actor::Function9ff880(void*, void*, void* a_arg3, void* a_arg4)
-{
-    std::uint32_t local;
-    if (a_arg3 && (*reinterpret_cast<std::uint32_t*>(reinterpret_cast<std::uint8_t*>(a_arg3) + 0x28) & 0x3FFu) == 0) {
-        local = g_14219E55C;
-    } else {
-        Function17e4b0(&local, a_arg3);
-    }
-    g_taskQueue3242650->Function669010(&local, a_arg4);
-    return true;
-}
+// Actor::GetLineOfSightImplementation and Actor::Function8ae7d0 are matched in their own units
+// (Actor_6a2400.cpp, Actor_8ae7d0.cpp); this unit does not redefine them.
 
 
-
+// Actor::Function9ff820 and Actor::Function9ff880 are matched in their own units (Actor_9ff820.cpp,
+// Actor_9ff880.cpp); this unit does not redefine them.
 
 // Code origin: original reconstruction from the pinned image listing
 class AIProcess_6b0010 {
@@ -345,13 +272,7 @@ public:
     void Function720740(void* a_item, std::uint8_t a_flag, std::uint32_t a_zero);
 };
 
-extern char g_14331DDB8;
-struct Result6b0010 {
-    std::uint8_t pad[0x10];
-    std::uint16_t flags;
-};
-Result6b0010* FunctionEEB7A0(void* a_arg, void* a_str);
-
+// Code origin: original reconstruction from the pinned image listing
 bool Actor::Func120_140609B20(void* a_arg2)
 {
     Actor* self = this;

@@ -37,7 +37,6 @@ void PlayerCharacter::Function75d390()
     Function5d2080(&magicTarget, 0.0f);
 }
 
-
 std::uint32_t* PlayerCharacter::Function756cb0(std::uint32_t* a_out) const
 {
     const std::uint32_t* src;
@@ -66,15 +65,6 @@ void PlayerCharacter::Function697450(Node697450* a_node, bool a_flag)
         Function697450(a_node->children[i], true);
     }
 }
-
-extern void* Function1544f0();
-extern void* Function2ebce0(PlayerCharacter* a_self);
-extern void Function21a960(void* a_obj, std::int32_t a_arg);
-extern void Function6771e0(PlayerCharacter* a_self, std::int32_t a_arg);
-extern void* g_unk1431A5720;
-extern void Function806b40(void* a_self, std::uint32_t a_arg0, std::uint8_t a_arg1, std::uint32_t a_arg2);
-extern void Function755cb0(PlayerCharacter* a_self, std::uint32_t a_arg);
-extern void Function3b5520(void* a_ptr);
 
 // Code origin: original reconstruction from the pinned image listing
 // 0x6cba30 PlayerCharacter::Function6cba30
@@ -163,14 +153,6 @@ void PlayerCharacter::Function7568c0(bool a_flag)
     Function3b5520(c);
 }
 
-
-extern void Function530880(void* a_out, PlayerCharacter* a_self, void* a_arg);
-extern void* Function36dc90();
-extern void Function5339b0(void* a_rcx, std::uint32_t a_edx, void* a_r8);
-extern void FunctionA66fc0(void* a_rcx);
-extern std::uint32_t g_unk1420B3A94;
-extern void* g_unk1432113E8;
-
 // 0x7583e0 PlayerCharacter::AddShout_1406B0D80
 // Code origin: original reconstruction from the pinned image listing
 bool PlayerCharacter::AddShout_1406B0D80(void* a_arg)
@@ -186,18 +168,6 @@ bool PlayerCharacter::AddShout_1406B0D80(void* a_arg)
     return ok;
 }
 
-
-extern void Function8f9bb0(void* a_arg);
-extern void FunctionCefb50(void* a_arg);
-extern void Function9350a0(const void* a_arg);
-extern void Function763f20(std::uint32_t a_arg);
-extern void Function931430(void* a_rcx, void* a_rdx);
-extern void* g_unk1431A5478;
-extern void* g_unk1431A5690;
-extern void* g_unk143245338;
-extern std::uint8_t* g_unk1432048D0;
-extern const char g_unk14191C180[];
-
 // 0x75e030 PlayerCharacter::Function75e030
 // Code origin: original reconstruction from the pinned image listing
 void PlayerCharacter::Function75e030()
@@ -211,14 +181,6 @@ void PlayerCharacter::Function75e030()
     Function931430(g_unk143245338, g_unk1432048D0 + 0x90);
     Function931430(g_unk143245338, g_unk1432048D0 + 0x250);
 }
-
-
-extern void Function692580(PlayerCharacter* a_self, void* a_arg);
-extern void Function6ae230(PlayerCharacter* a_self);
-extern void Function74ce20(void* a_rcx, std::uint8_t a_flag);
-extern std::uint8_t* g_unk143223E18;
-extern PlayerCharacter* g_unk1431DF300;
-extern std::uint8_t* g_unk143230778;
 
 // 0x6c67c0 PlayerCharacter::sub_1406226C0
 // Code origin: original reconstruction from the pinned image listing
@@ -248,16 +210,6 @@ void PlayerCharacter::sub_1406226C0(void* a_arg, float a_valueA, float a_valueB)
         Function74ce20(g_unk143230778, 1);
     }
 }
-
-
-
-extern void* Function7206a0(void* a_arg);
-extern std::uint32_t Function68ab20(PlayerCharacter* a_self, void* a_arg);
-extern void Function22a560(void* a_rcx, std::uint32_t a_edx);
-extern void* Function229670(void* a_rcx);
-extern void Function228e80(void* a_rcx);
-extern void Function935800(void* a_rcx, std::uint32_t a_edx, std::uint32_t a_r8);
-extern void Function6c82d0(PlayerCharacter* a_self, void* a_arg);
 
 // 0x778bb0 PlayerCharacter::AttachArrow_1406D1A90
 // Code origin: original reconstruction from the pinned image listing

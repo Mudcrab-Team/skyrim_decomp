@@ -69,15 +69,6 @@ std::uint32_t TESObjectWEAP::Function28baf0() const
     return 0xFFFFFFFFu;
 }
 
-void Function28E5F0(void* a_arg);
-bool Function1CDD10(void* a_this, void* a_arg, std::uint32_t a_value);
-extern std::uint32_t g_unk14369AC98;
-extern std::uint8_t g_unk14369A810;
-void* FunctionCDE250(void* a_mgr, std::uint32_t a_size, std::uint32_t a_arg2, std::uint32_t a_arg3);
-void FunctionCDE810(void* a_mgr, std::uint32_t* a_flag);
-extern const std::uint8_t g_unk207b170;
-
-
 // Code origin: original reconstruction from the pinned image listing
 // 0x28bc20 TESObjectWEAP::Function28bc20
 void TESObjectWEAP::Function28bc20(std::uint8_t a_value)
