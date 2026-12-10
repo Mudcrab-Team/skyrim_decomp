@@ -24,4 +24,5 @@ public:
     void Unk_A3();  // compared: 0x7ee090
     virtual bool OnAddCellPerformQueueReference(TESObjectCELL& a_cell) const;  // compared: 0x7ee9c0
     bool IsPermanent() const;  // compared: 0x7ee8d0
+    void Function7ee870();  // compared: 0x7ee870
 };
