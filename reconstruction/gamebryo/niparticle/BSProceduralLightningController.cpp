@@ -117,10 +117,6 @@ void BSProceduralLightningController::SendGeomEvent()
     geometryEvents.SendEvent(event);
 }
 
-extern float g_lightningX;
-extern float g_lightningY;
-extern float g_lightningZ;
-
 LightningDataffe000::LightningDataffe000()
     : unk00()
     , unk08(0)

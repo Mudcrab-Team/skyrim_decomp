@@ -93,6 +93,10 @@ extern NiRTTI NiRTTI_NiFloatInterpolator;
 extern NiRTTI NiRTTI_NiBoolTimelineInterpolator;
 // g_procLightningIDNames: GUESS(low)
 extern const char* const g_procLightningIDNames[9];
+// g_lightningX, g_lightningY, g_lightningZ: GUESS(low); the three words the lightning-data constructor reads
+extern float g_lightningX;
+extern float g_lightningY;
+extern float g_lightningZ;
 
 class BSDynamicTriShape;
 

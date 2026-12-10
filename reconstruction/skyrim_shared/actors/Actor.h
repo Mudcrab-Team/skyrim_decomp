@@ -45,9 +45,8 @@
 // AIProcess::GetVoiceRecoveryTime: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) GUESS(medium); NG declares it with an inline body and no address; that the callee at RVA 0x700100 is it is the guess
 // ActorValueStorage::GetModifiers: GUESS; callee at RVA 0x6e3500 that looks up the modifier block of one actor value
 // Licence: three member names come from powerof3/CommonLibSSE (GPL-3.0), so this file is GPL-3.0.
-// NiPoint3, GetBoundMin, GetBoundMax, cachedForwardLength, SpellItem: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESObjectREFR::ComputeForwardLength, TESShout::IsSpellItem: CRASHLOGGER_PDB(59818@2026.10.24)
-// AIProcess::GetCurrentShout, AIProcess::GetVoiceState, TESShout::unk00, TESShout::formFlags, TestBit6d9340, Actor::Function6d9340: GUESS(low)
+// NiPoint3, GetBoundMin, GetBoundMax, cachedForwardLength: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// AIProcess::GetCurrentShout, AIProcess::GetVoiceState, TESShout::unk00, TESShout::formFlags: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -55,11 +54,6 @@
 
 class BGSPerk;
 class TESForm;
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-};
 // bhkCharacterController, bhkCharacterMoveFinishEvent, TESObjectCELL, TESRace, NiAVObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // bhkCharacterController, hkpCharacterContext, hkpCharacterStateType, kSwimming, CHARACTER_FLAGS, kHitDamage, hkVector4, BSBound, hkpSurfaceInfo, hkStepInfo, collisionBound, bumperCollisionBound, forwardVec, stepInfo, outVelocity, initialVelocity, velocityMod, direction, rotCenter, pushDelta, fakeSupportStart, up, supportNorm, orientationCtrl, surfaceInfo, context, flags, GetPositionImpl, SetPositionImpl, GetTransformImpl, SetTransformImpl, GetLinearVelocityImpl, SetLinearVelocityImpl, GetCollisionFilterInfo, CheckSupportImpl, Unk_09, Unk_0A, Unk_0B, Unk_0C, Unk_0E, Unk_0F: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a prefix of NG's layout up to flags at 0x218; the members after flags are not declared
 // GetFallDistance, SetJumpHeight, Unk_01, unknown008 to unknown068, unknown180, unknown188, unknown198, hkTransform: GUESS(low); unresolved words at their offsets and the two calls the compared code makes
@@ -315,11 +309,6 @@ public:
     std::uint32_t formFlags;
 };
 
-inline bool TestBit6d9340(std::uint32_t a_flags, std::uint32_t a_bit)
-{
-    return ((a_flags >> a_bit) & 1) != 0;
-}
-
 class TESSpellList {
 public:
     std::uint8_t unk00[0x10];
@@ -560,8 +549,6 @@ public:
 
     // Function6bd530: GUESS(low)
     float Function6bd530(float a_distance, float a_scale);
-
-    float ComputeForwardLength();
 };
 
 class MagicTarget {
@@ -679,7 +666,6 @@ public:
     float GetHeight() const;
     // IsGhost: CRASHLOGGER_PDB(59818@2026.10.24)
     bool IsGhost() const;
-    bool Function6d9340(SpellItem* a_spell) const;
 };
 
 static_assert(offsetof(AIProcess, processLevel) == 0x137, "AIProcess::processLevel offset");

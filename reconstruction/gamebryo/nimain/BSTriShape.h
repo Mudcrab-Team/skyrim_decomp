@@ -1,8 +1,7 @@
 // Code origin: original reconstruction from binary analysis by Taylor Turner; class and member names come from CommonLibSSE-NG (MIT), and no external implementation body or layout is copied.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Source exposure: binary-analysis (a local listing of the contributor's own copy of the pinned image).
-// Adapted bodies: NiPoint3::operator= matches momusdigital/f3_decomp@f5bac1b src/f3staging/f3blk_008e0000_o2.cpp:22380 (CC0-1.0).
-// Sibling source: momusdigital/f3_decomp@f5bac1b src/f3staging/f3blk_008e0000_o2.cpp:22380
+// Adapted bodies: none
 // BSTriShape, BSTriShape::AsTriShape, IsEqual, NiObject, NiPoint3, NiMatrix3, NiTransform, rotate, translate, scale, local, world, previousWorld: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTriShape::sub_140C56F70: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
@@ -11,18 +10,13 @@
 
 class NiObject;
 
+// The three-component vector every unit of the tree declares; no member function, so the
+// per-unit copies agree on one body (R1).
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 struct NiPoint3 {
     float x;
     float y;
     float z;
-
-    NiPoint3& operator=(const NiPoint3& other)
-    {
-        x = other.x;
-        y = other.y;
-        z = other.z;
-        return *this;
-    }
 };
 
 struct NiMatrix3 {
