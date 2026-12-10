@@ -321,6 +321,22 @@ class ReconciliationTests(unittest.TestCase):
         self.assertEqual(bft.candidate_starts(gaps, 0x1000, text, begins, [0x1010], chained),
                          [(0x1020, 'pdata')])
 
+    def test_byte_count_size_counts_only_body_ranges(self):
+        # A refused body (size is a byte count) and a two-range EH funclet: their [rva, rva + size)
+        # extent would reach 0x1008..0x1010 and 0x1028..0x1030, which no body holds.
+        refused = {'rva': 0x1000, 'size': 16, 'v2': {'reasons': ['multiple-pdata']}}
+        funclet = {'rva': 0x1020, 'size': 16, 'kind': 'eh-funclet', 'v2': None}
+        one_range = {'rva': 0x1040, 'size': 16, 'kind': 'eh-funclet', 'v2': None}
+        self.assertEqual(bft.row_ranges(refused, [(0x1000, 0x1008), (0x1010, 0x1018)]),
+                         [(0x1000, 0x1008), (0x1010, 0x1018)])
+        self.assertEqual(bft.row_ranges(funclet, [(0x1020, 0x1028), (0x1030, 0x1038)]),
+                         [(0x1020, 0x1028), (0x1030, 0x1038)])
+        # A one-range funclet's size is an extent (its .pdata end), so the extent still counts.
+        self.assertEqual(bft.row_ranges(one_range, [(0x1040, 0x1048)]), [(0x1040, 0x1048), (0x1040, 0x1050)])
+        # An ordinary supported row keeps its extent.
+        self.assertEqual(bft.row_ranges({'rva': 0x1060, 'size': 8, 'v2': {'reasons': []}}, [(0x1060, 0x1064)]),
+                         [(0x1060, 0x1064), (0x1060, 0x1068)])
+
     def test_no_source_takes_a_start_on_a_padding_byte(self):
         # 0x1010 and 0x1018 hold int3 fill; a .pdata begin or a relocated pointer there is not a start.
         text = b'\x11' * 16 + b'\xcc' * 16 + b'\x11' * 16

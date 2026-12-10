@@ -743,12 +743,24 @@ def funclet_size(rva, ghidra_size, ranges, entry):
     return ghidra_size
 
 
+# v2 reasons after which a row's size is the analysis byte count (the sum of its body ranges), not an
+# extent from its start.
+SIZE_IS_BYTE_COUNT = frozenset({'split-body', 'pdata-not-at-entry', 'multiple-pdata', 'not-a-function',
+                                'exporter-error'})
+
+
 def row_ranges(row, body):
-    """The bytes a row accounts for: its [rva, rva + size) extent and its analysis body ranges. A
-    split body's size is a byte count, not an extent, so only its ranges count."""
-    split = 'split-body' in ((row.get('v2') or {}).get('reasons') or [])
+    """The bytes a row accounts for: its [rva, rva + size) extent and its analysis body ranges. When the
+    size is a byte count, not an extent (a v2 reason in SIZE_IS_BYTE_COUNT, or an EH funclet whose
+    body has more than one range), only the body ranges count: the extent could reach bytes outside
+    the body."""
     out = list(body or ())
-    if not (split and out):
+    v2 = row.get('v2')
+    if v2 is None:
+        byte_count = row.get('kind') == 'eh-funclet' and len(out) > 1
+    else:
+        byte_count = bool(SIZE_IS_BYTE_COUNT & set(v2.get('reasons') or ()))
+    if not (byte_count and out):
         out.append((row['rva'], row['rva'] + (row['size'] or 0)))
     return out
 
@@ -1226,7 +1238,7 @@ def build(cfg, ghidra_dir, out_dir, rerun_ghidra=False, rerun_disasm=False, cand
             try:
                 fact = ep.classify(img, addrlib, comms, rva, m, grefs)
                 row['size'] = fact.get('size')
-                if set(fact['reasons']) & {'split-body', 'pdata-not-at-entry', 'multiple-pdata', 'not-a-function'}:
+                if SIZE_IS_BYTE_COUNT & set(fact['reasons']):
                     # The v2 extent of a refused body can reach a distant chunk; count what the analysis holds.
                     row['size'] = row['ghidra_size']
                 row['v2'] = {'verdict': fact['verdict'], 'reasons': fact['reasons'],

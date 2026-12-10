@@ -134,7 +134,7 @@ list stops shrinking. A chained `.pdata` entry is never a candidate (it continue
 and neither byte heuristic takes a start that looks like a switch table.
 
 `--write-scope data/scope.json` writes only when the reconciliation passes. Add
-`--created <dir>/created.tsv` (once per result file) so that its method text says how many of the
+`--created <dir>/created-<n>.tsv` (once per pass, for every result file) so that its method text says how many of the
 counted functions `CreateFunctions.java` added.
 
 ### plan: class units from the survey
