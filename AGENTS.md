@@ -1,5 +1,10 @@
 # Agent entry point
 
+This repository reconstructs functions of The Elder Scrolls V: Skyrim Special Edition 1.7.104
+(the build pinned in `builds/target.json`) as readable C++ that compiles to the same bytes. A
+function is done when it is `matched` under the rule in "How a function is accepted" below; everything
+else here protects that claim or keeps private inputs private.
+
 **Told "go" (or "start", "contribute", "help out") with no internal role brief?** You are an
 external contributor. Read [docs/go.md](docs/go.md) and follow it. It is the one page you must read.
 It links the [contributor guide](docs/contributing-agent.md) and the
@@ -12,7 +17,9 @@ superseded; the rest still applies.
 **Intake operator:** read the [watcher runbook](docs/watcher.md) and [service setup](docs/pr-bot-service.md).
 
 Everyone reads `LEGAL.md`, `PROVENANCE.md` and `docs/clean-room.md` before research or publication,
-and follows `docs/anti-eu-bureaucracy.md`. Never apply another checkout's (Mudcrab's) build or cache instructions here.
+and follows `docs/anti-eu-bureaucracy.md`: process exists only where it prevents a false match or a
+leak, so when instructions are silent, take the cheapest option that keeps that floor, note it in one
+line and continue. Never apply another checkout's (Mudcrab's) build or cache instructions here.
 
 ## How a function is accepted
 
@@ -45,7 +52,7 @@ Green CI alone is not a match. It does not review the source, prove legality or 
 
 - FNV decompilation `momusdigital/fnv_decomp@2b07cb3e`: label `SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)`. The earlier pin `91e1b6e8` stays valid in merged units.
 - FO3 decompilation `momusdigital/f3_decomp@f5bac1b5`: label `SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)`.
-- Names that upstream tags as Xbox 360 PDB-derived, and Havok or Gamebryo material, are not covered by CC0 and stay excluded. The x64 ports are in `docs/sibling-x64.md`.
+- Names that upstream tags as Xbox 360 PDB-derived, and original Havok or Gamebryo SDK material, are not covered by CC0 and stay excluded. The siblings' own reconstructions in their Havok and Gamebryo folders are their contributors' work and may be transplanted like any other sibling code, with the same `SIBLING(...)` label. The x64 ports are in `docs/sibling-x64.md`.
 - Anonymous private Fallout 4 sibling: label `SIBLING(fo4-private@1b765c70, author-permission)`, game-code folders only; its middleware folders and mixed generated aggregates are excluded.
 - CrashLogger PDB (Nexus 59818): generated output only, in `reconstruction/generated/crashlogger_pdb/`, label `CRASHLOGGER_PDB(59818@<version>)`. Never commit the `.pdb`.
 - Sibling symbol files (2013 map, Fallout 4 PDBs, three Xbox 360 FNV PDBs): label `SYMBOLS(<source-id>)`. Never commit the files or any dump.
@@ -55,9 +62,10 @@ Leaked or Bethesda debug symbols and other PDBs or maps stay forbidden.
 ## Self-review before any review
 
 Every PR touching `reconstruction/` needs a self-review. The author starts a brand-new subagent
-with clean context and none of the drafting conversation using [the brief](docs/self-review.md),
-then posts its result as a separate PR comment with `<!-- self-review v1 head=<sha> -->` and verdict
-`ready`. `python3 tools/contrib.py self-review N` prints the brief and `--post FILE` posts the result.
+with clean context and none of the drafting conversation using [the brief](docs/self-review.md).
+`python3 tools/contrib.py self-review N` prints the brief. `--post FILE --model ID` posts the separate
+v2 comment with a visible author disclosure, the subagent’s own model ID and per-check results.
+The model ID can come from the result file alone.
 
 The PR bot, Reviewer subagents, maintainers, operators, their agents and manual reviewers all
 wait for a `ready` self-review for the current head. An older result counts only if every later

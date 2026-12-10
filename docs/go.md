@@ -134,7 +134,8 @@ Then self-review the pull request. Nothing reviews it until you do
 1. `python3 tools/contrib.py self-review <PR>` prints a brief for the current head.
 2. Give that brief to a brand-new subagent with clean context and none of your drafting conversation.
    Save its reply to a file.
-3. If the reply is `ready`, post it with `python3 tools/contrib.py self-review <PR> --post <file>`.
+3. If the reply is `ready`, post it with
+   `python3 tools/contrib.py self-review <PR> --post <file> --model <the subagent's model id>`.
    If it is `not-ready`, fix the findings, push, and start again with a new subagent.
 
 A new push to `reconstruction/` or `drafts/` needs a new self-review. The bot, maintainers and
