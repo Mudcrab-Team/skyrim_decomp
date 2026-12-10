@@ -19,8 +19,80 @@
 #include "../skyrim_shared/world/ExteriorCellLoader.h"
 #include <cstddef>
 #include <cstdint>
+#include <intrin.h>
 class NiPoint3;
 class TESWorldSpace;
+
+// Reference-counted base of the objects held through NiPointer.
+// NiRefObject, DeleteThis, useCount: GUESS(low) STANDIN
+class NiRefObject
+{
+public:
+    virtual ~NiRefObject();
+    virtual void DeleteThis();
+
+    // The count is shared between threads, so it changes atomically.
+    void IncRefCount() { _InterlockedIncrement(&useCount); }
+    void DecRefCount()
+    {
+        // atomic release of the reference count, one refcount field shared across threads
+        if (_InterlockedDecrement(&useCount) == 0) {
+            DeleteThis();
+        }
+    }
+
+    volatile long useCount;   // 08
+    std::uint32_t gap0C;      // 0C
+};
+
+// Intrusive smart pointer: the held object carries its own count.
+template <class T>
+class NiPointer
+{
+public:
+    NiPointer() : held(nullptr) {}
+    explicit NiPointer(T* a_pointee) : held(a_pointee)
+    {
+        if (held) {
+            held->IncRefCount();
+        }
+    }
+    NiPointer(const NiPointer& a_rhs) : held(a_rhs.held)
+    {
+        if (held) {
+            held->IncRefCount();
+        }
+    }
+    ~NiPointer()
+    {
+        if (held) {
+            held->DecRefCount();
+        }
+    }
+
+    NiPointer& operator=(T* a_rhs)
+    {
+        T* old = held;
+        if (old != a_rhs) {
+            if (a_rhs) {
+                a_rhs->IncRefCount();
+            }
+            held = a_rhs;
+            if (old) {
+                old->DecRefCount();
+            }
+        }
+        return *this;
+    }
+    NiPointer& operator=(const NiPointer& a_rhs) { return operator=(a_rhs.held); }
+
+    T* get() const { return held; }
+    T* operator->() const { return held; }
+    explicit operator bool() const { return held != nullptr; }
+
+private:
+    T* held;
+};
 class TESLandTexture { public: unsigned int GetHavokMaterialType(); };
 class BGSDynamicPersistenceManager { public: static BGSDynamicPersistenceManager* instance; void Pause(); void Resume(); };
 extern ExteriorCellLoader* loader;
@@ -28,11 +100,14 @@ class GridCellArray;
 class TESObjectCELL;
 class TESObjectREFR;
 // Function1a2200, Function1a2200Arg, kind, a_flag: GUESS(low); the receiver, the argument type and the byte at 0x44 are unidentified
+// 0x1a44d0 TES::Function1a44d0
+// Function1a44d0, NiRefObject, NiPointer, DeleteThis, useCount, held: GUESS(low) STANDIN
 struct Function1a2200Arg { unsigned char unk00[0x44]; unsigned char kind; };
 class TES {
 public:
     TESWorldSpace* GetWorldSpace() const;
     bool Function1a2200(const Function1a2200Arg* a_arg, bool a_flag) const;
+    void Function1a44d0(const char* a_name, NiPointer<NiRefObject>* a_out, void* a_arg4, bool a_flag);
     void ResumeMasterFileLoads();
     void CancelMasterFileLoads();
     TESLandTexture* GetLandTexture(const NiPoint3& coord);
@@ -45,6 +120,14 @@ public:
     std::uint32_t PurgeInteriorBuffer(bool a_checkAttached);
     void PurgeBufferedCells();
     void UpdateFadeNodesForAttachedCells();
+    // 0x1aa1a0 TES::InitDistantTextureBlending
+    void InitDistantTextureBlending();
+    // 0x1a6070 TES::Function1a6070
+    void Function1a6070();
+    // 0x1a6ec0 TES::Function1a6ec0
+    void Function1a6ec0(TESObjectCELL* a_cell);
+    // 0x1a7fb0 TES::Function1a7fb0
+    void Function1a7fb0();
 
     unsigned char unknown00[0x78];
     GridCellArray* gridCells;         // 078

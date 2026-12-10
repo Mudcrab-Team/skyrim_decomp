@@ -5,6 +5,7 @@
 // 0x17ee30 MagicTarget::IsInvulnerable
 // 0x17eea0 MagicTarget::MagicTargetIsActor
 // 0x5d0e30 MagicTarget::sub_140552840
+// 0x5d1820 MagicTarget::sub_140553220
 #include "MagicTarget.h"
 
 static void VisitEffects(EffectNode* node, EffectVisitor& visitor)
@@ -35,4 +36,18 @@ void MagicTarget::sub_140552840(void* arg1, const std::uint32_t& arg2, void* arg
 {
     Sub140552840Visitor visitor(arg1, arg2, arg3, arg4, this, arg5);
     VisitEffects(GetActiveEffectList(), visitor);
+}
+
+bool MagicTarget::sub_140553220(ActiveEffect* a_caster)
+{
+    EffectNode* node = GetActiveEffectList();
+    // A lone node without an item is the empty-list form, so the walk stops there.
+    while (node && (node->next || node->item)) {
+        ActiveEffect* effect = node->item;
+        if (effect && effect->effect->Function1489c0() && effect->IsCaster(a_caster)) {
+            return true;
+        }
+        node = node->next;
+    }
+    return false;
 }

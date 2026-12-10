@@ -48,4 +48,6 @@ public:
     Data data;  // 130
     std::uint16_t bitFlags;  // 138
     void Function14ef00(std::uint32_t bit);
+    // Function14f490: GUESS(low); defined in the .cpp.
+    bool Function14f490(void* a_data);
 };

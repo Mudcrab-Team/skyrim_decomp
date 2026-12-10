@@ -36,6 +36,7 @@
 #include "../bscore/MemoryManager.h"
 #include "../skyrim_shared/world/GridCellArray_226c40.h"
 
+
 class TESWorldSpace
 {
 public:
@@ -93,6 +94,22 @@ bool TES::Function1a2200(const Function1a2200Arg* a_arg, bool a_flag) const
         return true;
     default:
         return false;
+    }
+}
+
+// Callee known only by position: looks the named resource up and fills the pointer.
+int Functionfd39a0(const char* a_name, NiPointer<NiRefObject>& a_out, bool a_flag,
+                   int a_arg4, int a_arg5, bool a_arg6, bool a_arg7);
+
+// 0x1a44d0: replaces the held object with the one the name lookup returns, when it succeeds.
+// Code origin: original reconstruction from the pinned image listing
+void TES::Function1a44d0(const char* a_name, NiPointer<NiRefObject>* a_out, void* a_arg4, bool a_flag)
+{
+    (void)a_arg4;
+    *a_out = nullptr;
+    NiPointer<NiRefObject> p;
+    if (Functionfd39a0(a_name, p, !a_flag, 0, 3, false, false) == 0) {
+        *a_out = p;
     }
 }
 
@@ -210,3 +227,127 @@ __declspec(noinline) std::uint32_t TES::PurgeInteriorBuffer(bool a_checkAttached
     }
     return purged;
 }
+
+// View of the land record's attachment pointer used by InitDistantTextureBlending.
+struct LandView
+{
+    std::uint8_t unk00[0x40];
+    void* field40;  // 40
+};
+
+// Both callees are known only by position.
+class TESObjectCELL;
+class TESObjectLAND;
+TESObjectLAND* GetLand(TESObjectCELL* a_cell);
+void Function2b2c60(TESObjectLAND* a_land);
+
+// 0x1aa1a0: asks every land record of every grid cell to initialise its distant texture blending.
+void TES::InitDistantTextureBlending()
+{
+    for (std::uint32_t x = 0; x < g_uGridsToLoad; ++x) {
+        for (std::uint32_t y = 0; y < g_uGridsToLoad; ++y) {
+            TESObjectCELL* cell = *gridCells->GetCellSlot(x, y);
+            if (!cell) {
+                continue;
+            }
+            TESObjectLAND* land = GetLand(cell);
+            if (land && reinterpret_cast<LandView*>(land)->field40) {
+                Function2b2c60(GetLand(cell));
+            }
+        }
+    }
+}
+
+
+// View of the grid cell's kind byte read by Function1a6070.
+struct CellView
+{
+    std::uint8_t unk00[0x44];
+    std::uint8_t kind;  // 44
+};
+
+// Callees known only by position.
+class ShadowSceneNode
+{
+public:
+    void ClearLights_Flagged(bool a_clear, bool a_keepArrays);
+};
+extern ShadowSceneNode* gShadowSceneNode;
+void Function2c18e0(TESObjectCELL* a_cell, bool a_flag);
+
+// 0x1a6070: marks every grid cell of the wanted kind and the sky cell, then notifies the loader.
+void TES::Function1a6070()
+{
+    for (std::uint32_t x = 0; x < g_uGridsToLoad; ++x) {
+        for (std::uint32_t y = 0; y < g_uGridsToLoad; ++y) {
+            TESObjectCELL* cell = *gridCells->GetCellSlot(x, y);
+            if (cell && reinterpret_cast<CellView*>(cell)->kind == 7) {
+                Function2c18e0(cell, true);
+            }
+        }
+    }
+    if (worldSpace) {
+        TESObjectCELL* skyCell = worldSpace->GetSkyCell();
+        if (skyCell && reinterpret_cast<CellView*>(skyCell)->kind == 7) {
+            Function2c18e0(skyCell, true);
+        }
+    }
+    gShadowSceneNode->ClearLights_Flagged(true, true);
+}
+
+// Owner of the callback run before a buffered cell is dropped.
+class ReferenceListOwner
+{
+public:
+    void Function1bbc80();
+};
+extern ReferenceListOwner* gReferenceListOwner;
+
+// 0x1a6ec0: drops one cell from the interior buffer and compacts the buffer.
+void TES::Function1a6ec0(TESObjectCELL* a_cell)
+{
+    std::uint32_t index = 0;
+    for (; index < iTempInteriorBufferSize; ++index) {
+        if (a_cell == interiorBuffer[index]) {
+            gReferenceListOwner->Function1bbc80();
+            interiorBuffer[index] = nullptr;
+            break;
+        }
+    }
+    while (index < iTempInteriorBufferSize - 1) {
+        interiorBuffer[index] = interiorBuffer[index + 1];
+        ++index;
+    }
+    interiorBuffer[iTempInteriorBufferSize - 1] = nullptr;
+}
+
+
+// Callee known only by position.
+void Function2bf910(TESObjectCELL* a_cell, bool a_flag);
+
+// 0x1a7fb0: clears the wanted flag on the interior, grid and sky cells.
+void TES::Function1a7fb0()
+{
+    if (!gReferenceListOwner) {
+        return;
+    }
+    TESObjectCELL* interior = interiorCell;
+    if (interior && reinterpret_cast<CellView*>(interior)->kind == 7) {
+        Function2bf910(interior, false);
+    }
+    for (std::uint32_t x = 0; x < g_uGridsToLoad; ++x) {
+        for (std::uint32_t y = 0; y < g_uGridsToLoad; ++y) {
+            TESObjectCELL* cell = *gridCells->GetCellSlot(x, y);
+            if (cell && reinterpret_cast<CellView*>(cell)->kind == 7) {
+                Function2bf910(cell, false);
+            }
+        }
+    }
+    if (worldSpace) {
+        TESObjectCELL* skyCell = worldSpace->GetSkyCell();
+        if (skyCell && reinterpret_cast<CellView*>(skyCell)->kind == 7) {
+            Function2bf910(skyCell, false);
+        }
+    }
+}
+

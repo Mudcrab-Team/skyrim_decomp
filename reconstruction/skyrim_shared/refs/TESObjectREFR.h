@@ -4,6 +4,7 @@
 // Names follow CharmedBaryon/CommonLibSSE-NG b93280e832f263dbef44e44cbe2936622a02f91a (MIT) and powerof3/CommonLibSSE 654e55f7979c1733033d5dbef176e43827bac944 (GPL-3.0), and callee names from meh321/AddressLibraryDatabase 0379cb6 (used with the author's permission as reported by the maintainer).
 // Adapted bodies: none declared; tools/check_origin.py reports none above its threshold (0.75)
 // at CommonLibSSE-NG b93280e, powerof3/CommonLibSSE 654e55f and momusdigital/fnv_decomp 91e1b6e8.
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 (TestBit)
 // Because it uses powerof3 names, this header is GPL-3.0. Every class other than TESObjectREFR is a minimal stand-in that declares only the members and virtual slots the compared code needs, so the layouts of the stand-ins are not claimed to match the game. Unk_NN placeholders only keep the compared virtual slots at the vtable offsets the image encodes (slot NN is the byte offset NN * 8).
 // TESObjectREFR, GetScale, GetCurrentLocation, GetCalcLevel, GetTransform, CanBeMoved, HasQuestObject, GetBaseObject, GetContainer, Get3D2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
@@ -207,8 +208,13 @@ public:
     TESWorldSpace* worldSpace;     // 128
 };
 
-// NiAVObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); opaque here.
-class NiAVObject;
+// NiAVObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the world-bound center the compared code reads is declared.
+// NiAVObject::worldBoundCenter: CRASHLOGGER_PDB(59818@2026.10.24); at offset 0xE4 as the generated PDB type lays it out.
+class NiAVObject {
+public:
+    std::uint8_t unk00[0xE4];        // 00
+    NiPoint3     worldBoundCenter;  // E4
+};
 
 // LoadedRefData: STANDIN GUESS; stands in for NG's REFR_LOADED_DATA-style block that loadedData points at, with the 3D root at 0x68.
 struct LoadedRefData {
@@ -226,6 +232,7 @@ public:
 
     // ExtraDataList::GetTeleportData: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); the callee at RVA 0x1644b0 (id 11688); the result type is a stand-in for NG's DoorTeleportData.
     DoorTeleportData* GetTeleportData() const;
+
 
     // ExtraDataList::GetInventoryChanges: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); the callee at RVA 0x164c20 (id 11717), taking the same argument as TESObjectREFR::GetInventoryChanges.
     InventoryChanges* GetInventoryChanges(FormType a_type) const;
@@ -401,6 +408,9 @@ public:
     virtual void Unk_96();
     // GetSaveParentCell: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); virtual slot 0x97.
     virtual TESObjectCELL* GetSaveParentCell() const;  // 97
+    virtual void Unk_98();
+    // IsDead: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); virtual slot 0x99 (byte offset 0x4c8).
+    virtual bool IsDead(bool a_notEssential = true) const;  // 99
 
     float         GetScale() const;
 
@@ -413,6 +423,9 @@ public:
     BGSLocation*  GetCurrentLocation() const;
     std::uint16_t GetCalcLevel(bool a_adjustLevel) const;
     void          GetTransform(NiTransform& a_transform) const;
+    // Function5dbc40: GUESS(low); fills the center point of the reference: the 3D world-bound center
+    // for non-actors, the position plus half the height for actors.
+    void          Function5dbc40(NiPoint3& a_out) const;
     bool          CanBeMoved();
     bool          HasQuestObject() const;
 
@@ -487,12 +500,21 @@ public:
     bool Function2e4ae0() const;
     bool Function2e49c0() const;
     bool Function2e4800() const;
+
+    // GetLinearVelocity_140296B50: CRASHLOGGER_PDB(59818@2026.10.24) GUESS(low); fills the reference's linear velocity.
+    void GetLinearVelocity_140296B50(NiPoint3& a_velocity) const;
+
+
+
 };
 
 // Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the character reference type that GetTransform tests for.
 class Actor : public TESObjectREFR {
 public:
     static constexpr FormType FORMTYPE = FormType::ActorCharacter;
+
+    // Actor::GetHeight: CRASHLOGGER_PDB(59818@2026.10.24); the callee at RVA 0x685a30.
+    float GetHeight() const;
 };
 
 template <class T>

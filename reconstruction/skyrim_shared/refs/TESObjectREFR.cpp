@@ -23,6 +23,7 @@
 // ForwardExtraList, QueryExtraList, ExtraDataList::Unk15eb00, ExtraDataList::Unk166af0: GUESS(low)
 // Code origin: brown-room reconstruction from disassembly; the listing and community declarations only; Written for this reconstruction from the listing; names are placeholders from the unit, field names from the header.
 // Adapted bodies: none
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_007c0000_o2.cpp:13697 (IsKindOf)
 // 0x2e3c40 TESObjectREFR::Function2e3c40
 // 0x1e64c0 TESObjectREFR::Function1e64c0
 // 0x2e4920 TESObjectREFR::Function2e4920
@@ -346,3 +347,109 @@ bool TESObjectREFR::Function2e4800() const
     }
     return result;
 }
+
+// 0x5dbc40 TESObjectREFR::Function5dbc40
+// Code origin: original reconstruction from the pinned image listing
+void TESObjectREFR::Function5dbc40(NiPoint3& a_out) const
+{
+    if (!this) {
+        return;
+    }
+    a_out.x = data.location.x;
+    a_out.y = data.location.y;
+    a_out.z = data.location.z;
+    const Actor* actor = As<Actor>();
+    if (!actor) {
+        NiAVObject* object = Get3D2();
+        if (!object) {
+            return;
+        }
+        a_out.x = object->worldBoundCenter.x;
+        a_out.y = object->worldBoundCenter.y;
+        a_out.z = object->worldBoundCenter.z;
+        return;
+    }
+    if (actor->IsDead(false)) {
+        return;
+    }
+    a_out.z += actor->GetHeight() * 0.5f;
+}
+
+
+
+
+// 0x2f1100 TESObjectREFR::GetLinearVelocity_140296B50
+// Code origin: original reconstruction from the pinned image listing
+// g_pointZero331c458: GUESS(low); the zero vector copied into the result, RVA 0x331c458.
+extern NiPoint3 g_pointZero331c458;
+
+// NiRTTI: CRASHLOGGER_PDB(59818@2026.10.24); the runtime type name chain.
+struct NiRTTI {
+    const char* name;      // 00
+    NiRTTI*     baseRTTI;  // 08
+};
+
+// NiRTTI_bhkRigidBody: CRASHLOGGER_PDB(59818@2026.10.24); the RTTI record the walk looks for, RVA 0x3337678.
+extern NiRTTI NiRTTI_bhkRigidBody;
+
+// bhkWorldObject: CRASHLOGGER_PDB(59818@2026.10.24); only the RTTI slot the compared code calls.
+class bhkWorldObject {
+public:
+    virtual ~bhkWorldObject();
+    virtual void    Unk_01();
+    virtual NiRTTI* GetRTTI() const;
+};
+
+class bhkRigidBody : public bhkWorldObject {
+};
+
+// bhkCollisionObject: CRASHLOGGER_PDB(59818@2026.10.24); the collision body at 0x20.
+class bhkCollisionObject {
+public:
+    std::uint8_t    unk00[0x20];  // 00
+    bhkWorldObject* body;        // 20
+};
+
+// GetCollisionObject: CRASHLOGGER_PDB(59818@2026.10.24); NiAVObject's collision object, RVA 0x405a50.
+bhkCollisionObject* GetCollisionObject(NiAVObject* a_object);
+
+// bhkRigidBody_GetLinearVelocity: GUESS(low); fills the velocity, RVA 0x2fa050.
+void bhkRigidBody_GetLinearVelocity(bhkRigidBody* a_body, NiPoint3& a_out);
+
+static bool IsKindOf(NiRTTI* a_rtti, NiRTTI* a_target)
+{
+    while (a_rtti) {
+        if (a_rtti == a_target) {
+            return true;
+        }
+        a_rtti = a_rtti->baseRTTI;
+    }
+    return false;
+}
+
+void TESObjectREFR::GetLinearVelocity_140296B50(NiPoint3& a_velocity) const
+{
+    a_velocity.x = g_pointZero331c458.x;
+    a_velocity.y = g_pointZero331c458.y;
+    a_velocity.z = g_pointZero331c458.z;
+    NiAVObject* object = Get3D2();
+    if (!object) {
+        return;
+    }
+    bhkCollisionObject* collision = GetCollisionObject(object);
+    if (!collision) {
+        return;
+    }
+    bhkWorldObject* body = collision->body;
+    if (!body) {
+        return;
+    }
+    bhkRigidBody* rigid = IsKindOf(body->GetRTTI(), &NiRTTI_bhkRigidBody) ? static_cast<bhkRigidBody*>(body) : nullptr;
+    if (!rigid) {
+        return;
+    }
+    bhkRigidBody_GetLinearVelocity(rigid, a_velocity);
+}
+
+
+

@@ -77,10 +77,15 @@ public:
 void NiTimeController_LoadBinary(NiTimeController* a_self, NiStream& a_stream);
 bool NiTimeController_RegisterStreamables(NiTimeController* a_self, NiStream& a_stream);
 bool NiTimeController_IsEqual(NiTimeController* a_self, NiObject* a_object);
+// NiTimeController_SaveBinary: GUESS(low); enclosing NiTimeController::SaveBinary in CharmedBaryon/CommonLibSSE-NG@b93280e (MIT)
+void NiTimeController_SaveBinary(NiTimeController* a_self, NiStream& a_stream);
 // StreamReadSlot, ReadStreamSubA, ReadStreamSubB, CompareSubA, CompareSubB: GUESS(low)
 void StreamReadSlot(NiStream& a_stream);
 void ReadStreamSubA(void* a_sub, NiStream& a_stream);
 void ReadStreamSubB(void* a_sub, NiStream& a_stream);
+// WriteStreamSubA, WriteStreamSubB: GUESS(low); save-side counterparts of ReadStreamSubA and ReadStreamSubB
+void WriteStreamSubA(void* a_sub, NiStream& a_stream);
+void WriteStreamSubB(void* a_sub, NiStream& a_stream);
 bool CompareSubA(void* a_sub, void* a_other);
 bool CompareSubB(void* a_sub, void* a_other);
 
@@ -129,6 +134,8 @@ public:
     virtual bool InterpolatorIsCorrectType(NiInterpolator* a_interpolator, std::uint16_t a_index) const;
     // RegisterStreamables: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0); RVA 0xffc920
     virtual bool RegisterStreamables(NiStream& a_stream);
+    // SaveBinary: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0) CRASHLOGGER_PDB(59818@2026.10.24); RVA 0xffc9c0
+    virtual void SaveBinary(NiStream& a_stream);
     // IsEqual: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0); RVA 0xffca50
     virtual bool IsEqual(NiObject* a_object);
     // unk44 through unk48: GUESS(low); vtable slots 0x2C through 0x30 of the pinned layout, not yet identified
@@ -141,6 +148,8 @@ public:
     virtual void* unk49(void* a_arg);
     // Functionffd860: GUESS(low); RVA 0xffd860; forwards the value stored at a_ref to slot 0x188
     void* Functionffd860(void** a_ref);
+    // Functionffdb70: GUESS(low); RVA 0xffdb70
+    void Functionffdb70(float a_time);
 
     // unknown48: GUESS(low); padding up to the first member, apart from the offsets the bodies read
     void SendGeomEvent();

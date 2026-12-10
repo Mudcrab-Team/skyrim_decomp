@@ -2,7 +2,8 @@
 // Code origin: brown-room reconstruction from disassembly (ReadFormHeader); other bodies as labelled below (OpenTES is adapted from the fo4-private sibling)
 // 0x1cf0f0 TESFile::ReadFormHeader
 // 0x1cdf30 TESFile::Function1cdf30
-// Function1cdf30, Function1cdd10Stub: GUESS(low)
+// 0x1ce330 TESFile::Function1ce330
+// Function1cdf30, Function1cdd10Stub, Function1ce330, Function1cfe50: GUESS(low)
 // Adapted bodies: TESFile::OpenTES (Sibling source line below)
 // Source exposure: mixed. Drafted by claude-sonnet-5-5 from local instruction listings of the
 // pinned image, with the class layout from the header beside this file. SeekNextSubrecord, Duplicate and Seek were finished by claude-opus-5-5 from the Drafter's near-misses.
@@ -221,6 +222,27 @@ std::uint32_t TESFile::QueryFilePosition()
         position = file->trueFilePos;
     }
     return position;
+}
+
+bool TESFile::Function1ce330(void* a_buffer, std::uint32_t a_offset)
+{
+    if (!a_buffer) {
+        return false;
+    }
+    using SeekFn = void(__fastcall*)(BSFile*, std::uint32_t, std::uint32_t);
+    (*reinterpret_cast<SeekFn**>(file))[6](file, a_offset, g_seekOrigin);
+    std::uint32_t position = file->auxTrueFilePos;
+    if (position == 0xFFFFFFFF) {
+        position = file->trueFilePos;
+    }
+    fileOffset = position;
+    if (position == 0xFFFFFFFF) {
+        return false;
+    }
+    if (Function1cfe50(a_buffer, 0x18) != 0) {
+        return false;
+    }
+    return true;
 }
 
 void TESFile::Function1cdf30(std::uint32_t a_arg)

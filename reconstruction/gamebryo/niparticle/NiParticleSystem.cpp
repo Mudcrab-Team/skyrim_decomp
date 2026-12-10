@@ -4,7 +4,8 @@
 // image).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
-// Adapted bodies: none
+// Adapted bodies: StreamWrite resembles, same shape, NiBinaryStream write helper in CharmedBaryon/CommonLibSSE-NG@b93280e (MIT); that body was not opened while drafting, and nothing was adapted from it. StreamRead resembles, same shape, NiBinaryStream read helper in CharmedBaryon/CommonLibSSE-NG@b93280e (MIT); that body was not opened while drafting, and nothing was adapted from it. TestBit resembles, same shape, small flag helpers in CharmedBaryon/CommonLibSSE-NG@b93280e (MIT); that body was not opened while drafting, and nothing was adapted from it. SetBit resembles, same shape, small flag helpers in CharmedBaryon/CommonLibSSE-NG@b93280e (MIT); that body was not opened while drafting, and nothing was adapted from it. GetModifierByName resembles, same shape, NiParticleSystem::GetModifierByName in CharmedBaryon/CommonLibSSE-NG@b93280e (MIT); that body was not opened while drafting, and nothing was adapted from it.
+// Sibling source: momusdigital/f3_decomp@f5bac1b src/f3staging/f3blk_004e0000_o2.cpp:49422 resembles TestBit (not opened while drafting; nothing was adapted from it; CC0-1.0).
 // 0xf98f50 NiParticleSystem::LoadBinary
 // 0xf99260 NiParticleSystem::RegisterStreamables
 // 0xf992c0 NiParticleSystem::SaveBinary
@@ -160,6 +161,28 @@ void NiParticleSystem::UpdateSelectedDownwardPass(NiUpdateData& a_data, std::uin
         UpdateSystemForPass(a_data);
     }
     BSGeometry::UpdateSelectedDownwardPass(a_data, a_arg2);
+}
+
+// RVA 0xf99b20, 109 bytes. Same shape as the selected pass above: this second entry exists in the
+// image under a distinct non-virtual name, so it is written out again rather than shared.
+void NiParticleSystem::Functionf99b20(NiUpdateData& a_data, std::uint32_t a_arg2)
+{
+    if (TestBit(a_data.flags, 1)) {
+        a_data.flags |= 1u << 8;
+        return;
+    }
+    if (TestBit(this->flags, 2)) {
+        UpdateSystemForPass(a_data);
+    }
+    BSGeometry::UpdateSelectedDownwardPass(a_data, a_arg2);
+}
+
+// RVA 0xf99460, 142 bytes. Creates a system in the particle memory context: the context is set, the
+// object is allocated from the process heap and constructed, and the previous context is restored.
+NiParticleSystem* NiParticleSystem::Functionf99460()
+{
+    AutoMemContext context(kParticleSystemMemoryContext);
+    return new NiParticleSystem;
 }
 
 // RVA 0xf99ba0, 68 bytes.

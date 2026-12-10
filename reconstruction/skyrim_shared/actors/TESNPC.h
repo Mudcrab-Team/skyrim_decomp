@@ -1,4 +1,7 @@
 // Source exposure: mixed (binary-analysis of the pinned image, community-headers).
+// Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below.
+// Adapted bodies: TESNPC::GetCombatStyle from CharmedBaryon/CommonLibSSE-NG b93280e (MIT).
+// Adapted bodies: TESNPC::SetCombatStyle from CharmedBaryon/CommonLibSSE-NG b93280e (MIT).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Names and slot order follow CharmedBaryon/CommonLibSSE-NG b93280e (MIT): include/RE/T/TESNPC.h and the vftables of the pinned image; the powerof3 fork (GPL-3.0) declares the same names.
 // BaseFormComponent, TESForm, TESObject, TESBoundObject, TESBoundAnimObject, TESActorBase: STANDIN EXE_RTTI COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT);
@@ -616,6 +619,11 @@ public:
 	float GetScale();
 	// TESNPC::HasOverlays: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); target 0x3c8c00
 	bool HasOverlays();
+
+	// TESNPC::Function3c8700: GUESS(low); target 0x3c8700
+	std::int32_t Function3c8700(std::uint16_t a_id);
+	// TESNPC::Function3c87b0: GUESS(low); target 0x3c87b0
+	float Function3c87b0(std::uint16_t a_id);
 
 	// unk150: GUESS(low); the TESRaceForm vftable pointer
 	std::uint8_t unk150[0x08];  // 150

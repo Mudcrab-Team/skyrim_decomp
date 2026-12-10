@@ -4,10 +4,14 @@
 // bases, sizes and slots are community hypotheses).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiParticleSystem, NiParticleSystem::LoadBinary, NiParticleSystem::RegisterStreamables, NiParticleSystem::SaveBinary, NiParticleSystem::IsEqual, NiParticleSystem::UpdateDownwardPass, NiParticleSystem::UpdateSelectedDownwardPass, NiParticleSystem::SetSelectiveUpdateFlags, NiParticleSystem::~NiParticleSystem (implicit here), NiParticles::LoadBinary, NiParticles::RegisterStreamables, NiParticles::SaveBinary, NiParticles::IsEqual, NiParticles::~NiParticles, BSGeometry::SetSelectiveUpdateFlags, BSGeometry::UpdateDownwardPass, BSGeometry::UpdateSelectedDownwardPass: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Adapted bodies: StreamWrite resembles, same shape, NiBinaryStream write helper in CharmedBaryon/CommonLibSSE-NG@b93280e (MIT); that body was not opened while drafting, and nothing was adapted from it. StreamRead resembles, same shape, NiBinaryStream read helper in CharmedBaryon/CommonLibSSE-NG@b93280e (MIT); that body was not opened while drafting, and nothing was adapted from it. TestBit resembles, same shape, small flag helpers in CharmedBaryon/CommonLibSSE-NG@b93280e (MIT); that body was not opened while drafting, and nothing was adapted from it. SetBit resembles, same shape, small flag helpers in CharmedBaryon/CommonLibSSE-NG@b93280e (MIT); that body was not opened while drafting, and nothing was adapted from it. GetModifierByName resembles, same shape, NiParticleSystem::GetModifierByName in CharmedBaryon/CommonLibSSE-NG@b93280e (MIT); that body was not opened while drafting, and nothing was adapted from it.
 #pragma once
 
 #include <cstdint>
 #include <cstddef>
+
+#include "../../bscore/AutoMemContext.h"
+#include "../../bscore/MemoryManager.h"
 
 class NiObject;
 class NiTimeController;
@@ -312,7 +316,8 @@ public:
     // Declared only; the emission constructor of NiParticleSystem calls it.
     NiParticles();
     // NiParticles::~NiParticles: declared only; the compared destructor calls it, bound by address
-    ~NiParticles() override;
+    ~NiParticles() override;  // compared: 0xf05520
+    // CI hash: 0xf05520 ??1NiParticles@@UEAA@XZ
     // LoadBinary, RegisterStreamables, SaveBinary, IsEqual: declared only; the compared overrides call them directly, bound by address
     void LoadBinary(NiStream& a_stream) override;
     bool RegisterStreamables(NiStream& a_stream) override;
@@ -330,7 +335,7 @@ class NiParticleSystem : public NiParticles
 public:
     // Defined empty only to emit the vftable, not compared. The destructor is implicit; its scalar
     // deleting destructor is compared: 0xf9a140
-    NiParticleSystem();
+    __declspec(noinline) NiParticleSystem();  // noinline: the creator at 0xf99460 calls this constructor at 0xf99cb0
     void LoadBinary(NiStream& a_stream) override;  // compared: 0xf98f50
     bool RegisterStreamables(NiStream& a_stream) override;  // compared: 0xf99260
     void SaveBinary(NiStream& a_stream) override;  // compared: 0xf992c0
@@ -339,6 +344,17 @@ public:
     void UpdateDownwardPass(NiUpdateData& a_data, std::uint32_t a_arg2) override;  // compared: 0xf99a30
     void UpdateSelectedDownwardPass(NiUpdateData& a_data, std::uint32_t a_arg2) override;  // compared: 0xf99aa0
 
+    // Functionf99b20: GUESS(low); the second update pass entry, non-virtual and under its own name.
+    void Functionf99b20(NiUpdateData& a_data, std::uint32_t a_arg2);  // compared: 0xf99b20
+    // memory context the creation below runs under
+    static constexpr std::uint32_t kParticleSystemMemoryContext = 0x42;
+    // Functionf99460: GUESS(low); creation goes through the process allocator under the particle memory context.
+    static NiParticleSystem* Functionf99460();  // compared: 0xf99460
+    // The system is allocated from the general heap, never from the stack.
+    static void* operator new(std::size_t a_size)
+    {
+        return MemoryManager::Instance().Allocate(a_size, 0, false);
+    }
     // UpdateSystemForPass: GUESS(low); the helper both update passes call, declared only, bound by address
     void UpdateSystemForPass(NiUpdateData& a_data);
     // GetModifierByName: GUESS(low); the lookup IsEqual makes in the other system

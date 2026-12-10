@@ -17,7 +17,40 @@
 // 0x2e6710 Actor::GetMountInteraction
 // 0x681d60 Actor::Function681d60
 // 0x685a30 Actor::GetHeight
+// 0xa004e0 Actor::Functiona004e0
+// 0xa00940 Actor::Functiona00940
 #include "Actor.h"
+
+// Local minimal views for Functiona00940; the shared header keeps its own shapes.
+// VM: GUESS(low); slot 2 (byte offset 0x10) is the message logger.
+class VM
+{
+public:
+    virtual ~VM();
+    virtual void Unk_01();
+    virtual void LogMessage(const char* a_text, std::uint32_t a_stackId, std::uint32_t a_severity);
+};
+
+// ActorProcess: GUESS(low); the two hand getters of the actor process.
+class ActorProcess
+{
+public:
+    void*    GetEquippedLeftHand() const;
+    TESForm* GetEquippedRightHand() const;
+};
+
+// TESForm: GUESS(low); only the item-type id the equipped item yields.
+class TESForm
+{
+public:
+    static std::int16_t GetEquippedItemTypeId(TESForm* a_item);
+};
+
+// WritePapyrusLog: GUESS(low); the free logger at 0x9cf6e0.
+void WritePapyrusLog(Actor* a_ref, const char* a_msg, VM* a_vm, std::uint32_t a_stackId, std::uint32_t a_severity);
+// g_msga00940Process, g_msga00940Slot: GUESS(low); message text kept in the image, only its address is used.
+extern const char g_msga00940Process[];
+extern const char g_msga00940Slot[];
 
 bool Actor::GetMountInteraction(MountInteraction*& a_out)
 {
@@ -256,4 +289,44 @@ float Actor::GetHeight() const
     }
     const float diff = GetBoundMax().z - GetBoundMin().z;
     return GetScale() * diff;
+}
+
+float Actor::Functiona004e0(IVirtualMachine* a_vm, std::uint32_t a_stackId, Actor* a_self, NameA004e0* a_name)
+{
+    const std::int32_t av = Function443320a004e0(a_name->text);
+    if (av == 0xA4) {
+        ReportActorValueErrora004e0(a_name->text, g_msgA004e0, a_vm, a_stackId);
+        return 0.0f;
+    }
+    // A disabled reference reaches its value owner through the object, a live one through the actor.
+    ActorValueOwnerA004e0* owner;
+    if (!TestBitA004e0(reinterpret_cast<ActorFlagsViewA004e0*>(a_self)->recordFlags, 11)) {
+        owner = reinterpret_cast<ActorValueOwnerA004e0*>(reinterpret_cast<char*>(a_self) + 0xB8);
+    } else {
+        owner = reinterpret_cast<ActorValueOwnerA004e0*>(
+            reinterpret_cast<char*>(a_self->data.objectReference) + 0xE8);
+    }
+    return owner->GetActorValue(av);
+}
+
+std::int32_t Actor::Functiona00940(VM* a_vm, std::uint32_t a_stackId, Actor* a_self, std::int32_t a_slot)
+{
+    ActorProcess* process = reinterpret_cast<ActorProcess*>(a_self->currentProcess);
+    if (process) {
+        TESForm* item;
+        if (a_slot == 0) {
+            item = static_cast<TESForm*>(process->GetEquippedLeftHand());
+        } else if (a_slot == 1) {
+            item = process->GetEquippedRightHand();
+        } else {
+            a_vm->LogMessage(g_msga00940Slot, a_stackId, 2);
+            return 0;
+        }
+        if (!item) {
+            return 0;
+        }
+        return TESForm::GetEquippedItemTypeId(item);
+    }
+    WritePapyrusLog(a_self, g_msga00940Process, a_vm, a_stackId, 2);
+    return 0;
 }

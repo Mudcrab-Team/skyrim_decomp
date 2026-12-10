@@ -15,6 +15,7 @@ public:
     void Function5bcba0(const void* a_location);
     void Function5bb320(TESBoundObject* a_source, bool a_enchanting);
     void Function5bb990(bool a_enabled);
+    void Function5e7340(float a_arg);
 private:
     std::uint8_t unknown00[0x58];
     TESBoundObject* source;

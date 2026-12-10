@@ -47,4 +47,9 @@ public:
     unsigned castingSource;
 public:
     void* Function5d3e00();
+    float Function5bb0a0();
+    void ApplySoundEffects();
+    void FinishLoadGame(class BGSLoadFormBuffer* a_buf);
+
+    static float GetTaperedMagnitude(float a_magnitude, float a_elapsed, float a_duration, float a_taperWeight, float a_taperCurve);
 };

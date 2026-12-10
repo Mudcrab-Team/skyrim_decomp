@@ -1,18 +1,40 @@
 // Source exposure: mixed (names and declarations from community headers; pinned-image observations).
-// Code origin: original; target observations and community/PDB declarations
+// Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // MagicTarget: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // MagicTarget::GetTargetStatsObject, MagicTarget::IsInvulnerable, MagicTarget::MagicTargetIsActor, MagicTarget::GetActiveEffectList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// MagicTarget::sub_140552840: CRASHLOGGER_PDB(59818@2026.10.24)
+// MagicTarget::sub_140552840, MagicTarget::sub_140553220, ActiveEffect::IsCaster, ActiveEffect::effect: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESObjectREFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ActiveEffect, EffectNode, EffectVisitor, Sub140552840Visitor, unknown08: GUESS(low)
+// EffectNode, EffectVisitor, Sub140552840Visitor, unknown08: GUESS(low)
+// Effect::Function1489c0: same-repository unit skyrim_shared/magic/Unlock1489c0, already matched at 0x1489c0
+// Effect: GUESS(low); the member name follows that unit's class name for the same address
+// Adapted bodies: none
 #pragma once
 
 #include <cstdint>
 #include <cstddef>
 
-class ActiveEffect;
 class TESObjectREFR;
+
+// Stand-in for the effect object an active effect points at (ActiveEffect::effect at 0x48):
+// only the predicate the target calls is declared, so the call binds at that object's own RVA.
+class Effect
+{
+public:
+    bool Function1489c0();
+
+    std::uint8_t  unknown00[0x68];
+    std::uint32_t flags;  // 68
+};
+
+class ActiveEffect
+{
+public:
+    bool IsCaster(ActiveEffect* a_caster);
+
+    std::uint8_t unknown00[0x48];
+    Effect*      effect;  // 48
+};
 
 struct EffectNode
 {
@@ -40,6 +62,7 @@ public:
     virtual EffectNode* GetActiveEffectList();
 
     void sub_140552840(void* arg1, const std::uint32_t& arg2, void* arg3, void* arg4, std::uint32_t arg5);
+    bool sub_140553220(ActiveEffect* a_caster);  // compared: 0x5d1820
 
     // TODO members: replace part of the padding with the members the bodies read,
     // keeping every offset and the size check true.

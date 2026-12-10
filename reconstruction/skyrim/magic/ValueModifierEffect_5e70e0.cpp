@@ -2,7 +2,9 @@
 // Code origin: adapted permitted sibling body, checked against the local target.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: fo4-private@1b765c70 src/Game/Magic/ValueModifierEffect.cpp:100
+// Sibling source: momusdigital/f3_decomp@f5bac1b src/f3staging/f3blk_006c0000_o2.cpp:30251 resembles TestFlag (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Adapted bodies: ValueModifierEffect::IsZeroDurationException from the cited sibling, author-permission.
+// Adapted bodies: none known. The origin check reports TestFlag as similar to momusdigital/f3_decomp@f5bac1b src/f3staging/f3blk_006c0000_o2.cpp:30251 (CC0-1.0); that file was not opened while drafting and nothing was adapted from it.
 // 0x5e70e0 ValueModifierEffect::IsZeroDurationException
 // TestFlag: GUESS(low); by-value bit-index accessor.
 // TestFlag is original source following cookbook rule 16; its generic expression is not a sibling adaptation.

@@ -313,6 +313,8 @@ public:
     LOADED_CELL_DATA*  loadedData;         // 130
     void*              lightingTemplate;   // 138
     std::uint64_t      unk140;             // 140
+void Function2c0450();
+    void Function2c1ed0();
     int  Function2c1210();
     bool QCanHideLOD() const;
     void Function2c5ca0(LODSource* a_src);

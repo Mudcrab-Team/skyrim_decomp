@@ -23,6 +23,27 @@
 // 0x2c5ce0 TESObjectCELL::QCanHideLOD
 #include "TESObjectCELL.h"
 
+void Function2cdd80(void* a_this, void* a_arg);
+void Function2cdee0(void* a_this, void* a_arg);
+
+void TESObjectCELL::Function2c0450()
+{
+    spinLock.Lock();
+    std::uint8_t local = 0;
+    std::uint8_t* ptr = &local;
+    Function2cdd80(reinterpret_cast<std::uint8_t*>(this) + 0x90, reinterpret_cast<void**>(&ptr));
+    spinLock.Unlock();
+}
+
+void TESObjectCELL::Function2c1ed0()
+{
+    spinLock.Lock();
+    std::uint8_t local = 0;
+    std::uint8_t* ptr = &local;
+    Function2cdee0(reinterpret_cast<std::uint8_t*>(this) + 0x90, reinterpret_cast<void**>(&ptr));
+    spinLock.Unlock();
+}
+
 void TESObjectCELL::EnterReferenceListLock()
 {
     spinLock.Lock();
@@ -64,6 +85,7 @@ BGSEncounterZone* TESObjectCELL::GetEncounterZone() const
     }
     return zone;
 }
+
 
 TESForm* TESObjectCELL::GetOwner()
 {
@@ -216,3 +238,7 @@ bool TESObjectCELL::QCanHideLOD() const
     }
     return false;
 }
+
+
+
+

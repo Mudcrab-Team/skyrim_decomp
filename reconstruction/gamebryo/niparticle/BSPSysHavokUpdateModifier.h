@@ -15,6 +15,7 @@ public:
     void LoadBinary(NiStream& stream) override;
     void SaveBinary(NiStream& stream) override;
     void PostLinkObject(NiStream& stream);
+    bool Update(float a_time, NiPSysData* a_particleData, NiPoint3* a_position, NiPoint3* a_radii, NiColorA* a_rotation) override;  // 25
 
 private:
     std::uint8_t padding30[0x20];

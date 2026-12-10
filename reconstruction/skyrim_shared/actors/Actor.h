@@ -52,6 +52,19 @@
 
 class BGSPerk;
 class TESForm;
+// VM: GUESS(low); only the virtual slot the logging call uses.
+class VM;
+// IVirtualMachine: STANDIN GUESS(low); only the pointer type of the logging call.
+class IVirtualMachine;
+// NameA004e0: GUESS(low); the interned script string, only its text pointer is read.
+struct NameA004e0
+{
+    const char* text;
+};
+// Function443320a004e0, ReportActorValueErrora004e0, g_msgA004e0: GUESS(low); the actor value lookup, the error logger and its message.
+std::int32_t Function443320a004e0(const char* a_name);
+void ReportActorValueErrora004e0(const char* a_name, const char* a_text, IVirtualMachine* a_vm, std::uint32_t a_stackId);
+extern const char g_msgA004e0[];
 // bhkCharacterController, bhkCharacterMoveFinishEvent, TESObjectCELL, TESRace, NiAVObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // bhkCharacterController, hkpCharacterContext, hkpCharacterStateType, kSwimming, CHARACTER_FLAGS, kHitDamage, hkVector4, BSBound, hkpSurfaceInfo, hkStepInfo, collisionBound, bumperCollisionBound, forwardVec, stepInfo, outVelocity, initialVelocity, velocityMod, direction, rotCenter, pushDelta, fakeSupportStart, up, supportNorm, orientationCtrl, surfaceInfo, context, flags, GetPositionImpl, SetPositionImpl, GetTransformImpl, SetTransformImpl, GetLinearVelocityImpl, SetLinearVelocityImpl, GetCollisionFilterInfo, CheckSupportImpl, Unk_09, Unk_0A, Unk_0B, Unk_0C, Unk_0E, Unk_0F: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a prefix of NG's layout up to flags at 0x218; the members after flags are not declared
 // GetFallDistance, SetJumpHeight, Unk_01, unknown008 to unknown068, unknown180, unknown188, unknown198, hkTransform: GUESS(low); unresolved words at their offsets and the two calls the compared code makes
@@ -596,7 +609,35 @@ public:
     void AddPerk(BGSPerk* a_perk, std::uint32_t a_rank = 0);  // compared: 0x69f8e0
     bool Function681d60() const;
     float GetHeight() const;
+    // Functiona004e0: GUESS(low); reads one actor value by script name, logs an unknown one.
+    static float Functiona004e0(IVirtualMachine* a_vm, std::uint32_t a_stackId, Actor* a_self, NameA004e0* a_name);
+    // Functiona00940: GUESS(low); reports the equipped item type of one hand.
+    static std::int32_t Functiona00940(VM* a_vm, std::uint32_t a_stackId, Actor* a_self, std::int32_t a_slot);
 };
+
+// ActorValueOwnerA004e0: GUESS(low) STANDIN; only the second virtual slot is called, and the owner
+// sits either at 0xB8 of the actor or at 0xE8 of the reference's object.
+class ActorValueOwnerA004e0
+{
+public:
+    virtual ~ActorValueOwnerA004e0();
+    virtual float GetActorValue(std::int32_t a_value);
+};
+
+// ActorFlagsViewA004e0: GUESS(low) STANDIN; the form flag word at 0x10, inside the reference prefix
+// Actor::unk08 already reserves. Bit 11 is the disabled flag this function branches on.
+struct ActorFlagsViewA004e0
+{
+    std::uint8_t  pad00[0x10];
+    std::uint32_t recordFlags;  // 0x10
+};
+static_assert(sizeof(ActorFlagsViewA004e0) == 0x14, "ActorFlagsViewA004e0 stays inside the reference prefix");
+
+// TestBitA004e0: GUESS(low); a flag-word bit test by index, taking the word by value.
+inline bool TestBitA004e0(std::uint32_t a_flags, std::uint32_t a_bit)
+{
+    return ((a_flags >> a_bit) & 1) != 0;
+}
 
 static_assert(offsetof(AIProcess, processLevel) == 0x137, "AIProcess::processLevel offset");
 

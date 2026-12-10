@@ -1,10 +1,9 @@
 // Source exposure: mixed (binary-analysis of the pinned image, community-headers); declarations written here.
+// Code origin: original reconstruction from the pinned image listing
 // 0x1cdf30 compared function
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: TESFile::OpenTES from fo4-private@1b765c70 (author-permission), declared in TESFile.cpp;
-// tools/check_origin.py reports no other above its threshold (0.75) at CommonLibSSE-NG b93280e, powerof3/CommonLibSSE 654e55f and momusdigital/fnv_decomp 91e1b6e8.
-// TESFile, TESFile::OpenTES, ::Seek, ::SeekNextSubrecord, ::GetFormType, ::GetCurrentSubRecordType,
-// ::Duplicate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// tools/check_origin.py reports no other above its threshold (0.75) at CommonLibSSE-NG b93280e, powerof3/CommonLibSSE 654e55f and momusdigital/fnv_decomp 91e1b6e8; TESFile, TESFile::OpenTES, ::Seek, ::SeekNextSubrecord, ::GetFormType, ::GetCurrentSubRecordType, ::Duplicate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESFile::threadSafeParent, ::file, ::fileName, ::path, ::currentform, ::currentchunkID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESFile::actualChunkSize, ::filesize, ::fileOffset, ::formoffset, ::chunkoffset: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESFile::decompressedFormBuffer, ::decompressedFormBufferSize, ::lastError: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -21,6 +20,7 @@
 // BSFile: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the two position members
 // BSFile::auxTrueFilePos, ::trueFilePos: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; NG declares auxTrueFilePos as std::int32_t, read here as an unsigned position
 // Function1cdf30: GUESS(low)
+// Function1ce330, Function1cfe50: GUESS(low); unnamed callee and wrapper (0x1ce330/0x1cfe50)
 // TESFile::OpenInternal, ::ReadFormHeader, ::ReadChunkHeader, ::SeekRaw, ::DuplicateForThread: GUESS; callees at 0x1ca490, 0x1cf0f0, 0x1cf2e0, 0x1cfcf0, 0x1cf680 (image RVAs) with no community name
 // TESFile::EnsureOpen, ::IsCompressed, ::IsOpen, ::FindMaster, ::GetRootFile, ::QueryFilePosition: GUESS; inline helpers with no address of their own, named for what they do
 // ConvertFormType: GUESS; the callee at RVA 0x1e5c10 maps a form record type to a FormType
@@ -83,12 +83,14 @@ public:
     FormType GetFormType();
     std::uint32_t GetCurrentSubRecordType();
     TESFile* Duplicate(std::uint32_t a_cacheSize = 0x4000);
+    bool Function1ce330(void* a_buffer, std::uint32_t a_offset);
     void Function1cdf30(std::uint32_t a_arg);
 
 private:
     bool     OpenInternal(char* a_path, char* a_fileName, NiFile::OpenMode a_mode, bool a_lock);
     bool     ReadFormHeader();
     bool     ReadChunkHeader();
+    std::uint32_t Function1cfe50(void* a_buffer, std::uint32_t a_size);
     void     SeekRaw(std::uint32_t a_offset, std::uint32_t a_origin);
     TESFile* DuplicateForThread(std::uint32_t a_threadID, std::uint32_t a_cacheSize);
 

@@ -24,4 +24,8 @@ public:
     void Unk_A3();  // compared: 0x7ee090
     virtual bool OnAddCellPerformQueueReference(TESObjectCELL& a_cell) const;  // compared: 0x7ee9c0
     bool IsPermanent() const;  // compared: 0x7ee8d0
+    // Hazard::FinishLoadGame_1407410C0: CRASHLOGGER_PDB(59818@2026.10.24)
+    void FinishLoadGame_1407410C0();  // compared: 0x7ee630
+    void Function7ee870();  // compared: 0x7ee870
+    void Function7ee940();  // compared: 0x7ee940
 };
