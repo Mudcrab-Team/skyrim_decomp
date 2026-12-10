@@ -407,8 +407,10 @@ void TES::Function1a1f10(TESWorldSpace* a_worldSpace)
     }
 }
 
-// Used by the grid functions below.
-TESObjectCELL* TES::GetLoadedCell(std::int32_t a_x, std::int32_t a_y)
+// Inline helper of AddGrassForGrid and RemoveGrassForGrid: returns the loaded cell at the grid
+// coordinates, or asks the data handler for it. It is compared only as inlined into those two;
+// this unit does not claim an out-of-line copy.
+inline TESObjectCELL* TES::GetLoadedCell(std::int32_t a_x, std::int32_t a_y)
 {
     std::uint32_t grids = g_uGridsToLoad;
     std::int32_t half = static_cast<std::int32_t>(grids >> 1);
