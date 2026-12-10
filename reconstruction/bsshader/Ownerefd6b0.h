@@ -8,10 +8,10 @@
 #include "../bscore/BSSpinLock.h"
 #include <cstdint>
 
+// value160, spinLock: GUESS(low)
 class Ownerefd6b0
 {
 public:
-    Ownerefd6b0();
     virtual ~Ownerefd6b0();
     void* Functionefd6b0();
 

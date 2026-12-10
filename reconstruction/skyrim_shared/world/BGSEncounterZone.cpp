@@ -15,14 +15,14 @@
 #include <cstring>
 
 // TestBit: GUESS(low); a flag-word bit test by bit index, taking the word by value.
-// No address line: a local inline helper for which this unit claims no function.
+// No address line: every call here is inlined into a compared function, and no retail address is claimed for a standalone copy.
 inline bool TestBit(std::uint32_t a_flags, std::uint32_t a_bit)
 {
     return ((a_flags >> a_bit) & 1) != 0;
 }
 
-// GetChangeFlags: GUESS(low); the save buffer's change-flag dword sits at 0x1b, unaligned, past the byte TESForm.h models.
-// No address line: a local helper for which this unit claims no function.
+// GetChangeFlags: GUESS(low); the save buffer's change-flag dword sits at 0x1b, unaligned, past the byte TESForm.h models (header-gap BGSSaveFormBuffer).
+// No address line: both calls are inlined into SaveGame, and no retail address is claimed for a standalone copy.
 static std::uint32_t GetChangeFlags(BGSSaveFormBuffer* a_buf)
 {
     return *reinterpret_cast<std::uint32_t*>(&a_buf->unk1B);

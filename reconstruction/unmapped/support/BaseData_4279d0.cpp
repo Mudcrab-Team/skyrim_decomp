@@ -7,6 +7,6 @@
 
 // Names the face data after the file it is read from.
 BSFaceGenDB::BaseData::BaseData(BSResourceFaceGenBinaryFile& a_file) :
-    Name(a_file.m_fname.c_str())
+    Name(a_file.getFileName().c_str())
 {
 }

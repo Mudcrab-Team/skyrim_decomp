@@ -8,7 +8,6 @@
 // BGSEncounterZone::ChangeFlags, ::kZoneFlags, ::kGameData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSEncounterZone::AddCompileIndex, ::GetFile, ::LookupByID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG declares them on TESForm (RVAs 0x1e6d00, 0x1e5ae0, 0x1e5860), declared here because TESForm.h has none (header-gap TESForm)
 // BGSEncounterZone::SetFormFlag: GUESS(low); a non-virtual TESForm helper at 0x1e60b0 taking this and a bool, called at the end of InitItemImpl (header-gap TESForm)
-// BGSEncounterZone::GetChangeFlags: GUESS(low); reads the dword at offset 0x1b of the save buffer, which TESForm.h models as a byte (header-gap BGSSaveFormBuffer)
 // BGSLocation: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the type is needed for the dynamic cast
 #pragma once
 
