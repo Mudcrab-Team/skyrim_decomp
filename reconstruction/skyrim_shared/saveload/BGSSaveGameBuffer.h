@@ -1,4 +1,4 @@
-// Source exposure: mixed (names and declarations from community headers; base classes, sizes and
+// Source exposure: mixed (CommonLibSSE-NG names and declarations; base classes and sizes from the image's run-time type information and the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing
 // BGSSaveGameBuffer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
@@ -8,6 +8,7 @@
 // MemoryManager, MemoryManager::EnsureInit, g_memoryManager, g_memoryManagerState: CRASHLOGGER_PDB(59818@2026.10.24); names from the pinned image's memory helpers
 // MemoryFree: GUESS(low) STANDIN
 // SaveBlock16, ExpandBuffer, Block16, ProduceBlock16, SaveManager639f80, gSaveManager639f80: GUESS(low)
+// SaveData: GUESS(low); a non-virtual write taking one pointer, as the combat behaviors' saves call it
 #pragma once
 
 #include <cstdint>
@@ -195,6 +196,9 @@ public:
     void SaveVariable(std::uint32_t a_value);
     // 0x639f00 BGSSaveGameBuffer::SaveDataEndian
     void SaveDataEndian(const void* a_data, std::uint32_t a_size, std::uint32_t a_arg3, std::uint32_t a_arg4);
+    // Declared by main for the combat behaviors' saves; no body exists in the tree, so it stays a
+    // declaration here and the subclasses that need it supply their own form.
+    void SaveData(const void* a_data);
     // 0x63ffa0 BGSSaveGameBuffer::sub_1405A06B0
     void sub_1405A06B0(SaveList* a_list);
     // 0x5bc0d0 BGSSaveGameBuffer::Function5bc0d0

@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x331dd0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "reference looked up from the furniture handle into a smart pointer",
+        "explicit release of the looked-up reference before the result store"
+      ],
+      "still_differs": "the conditional release of the looked-up reference and the store of the result are placed differently",
+      "suspected_cause": "the original probably uses a different owner type or scope for the looked-up reference",
+      "best_similarity": 67.0,
+      "similarity_basis": "aligned matching bytes",
+      "model": "claude-opus-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/331dd0.cpp"
+      }
+    }
+  ]
+}

@@ -2,6 +2,7 @@
 // Code origin: adapted from the sibling decompilation; adapted bodies: SolveMatrixColumns.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/niconsolerenderer/nid3dshaderprogramcreatorhlsl.cpp:870
 // 0xcb8f10 SolveMatrixColumns
+// CI hash: 0xcb8f10 ?SolveMatrixColumns@@YA?AUMatResult@@PEAXAEAUMatrixNm@@1HM@Z
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/niconsolerenderer/nid3dshaderprogramcreatorhlsl.cpp:789
 #include "Globals_cb8f10.h"
 

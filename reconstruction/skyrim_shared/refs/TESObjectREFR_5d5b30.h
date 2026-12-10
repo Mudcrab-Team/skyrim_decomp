@@ -1,38 +1,43 @@
-// Source exposure: mixed (community headers; the pinned image listing).
+// Source exposure: mixed (community headers; the pinned image listing and its RTTI).
 // Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESObjectREFR, InventoryChanges, IItemChangeVisitor, InventoryEntryData, GetInventoryChanges, VisitWornItems, Visit: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); minimal views.
-// WornVisitorA, WornVisitorB, VisitWorn5d5b30: GUESS(low); the visitor class chain and its dtor order are read from the unwind data.
+// TESObjectREFR, InventoryChanges: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// InventoryChanges::IItemChangeVisitor: EXE_RTTI
+// InventoryEntryData, GetInventoryChanges, VisitWornItems, Visit: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// WornVisitorA, VisitWorn5d5b30: GUESS(low); the visitor subclass and its dtor order are read from the unwind data.
 #pragma once
 
 #include <cstdint>
-#include <cstddef>
 
 class InventoryEntryData;
 
-class IItemChangeVisitor
+class WornVisitorA;
+
+class InventoryChanges
 {
 public:
-    virtual ~IItemChangeVisitor() {}
-    virtual std::uint32_t Visit(InventoryEntryData* a_entryData) = 0;
+    class IItemChangeVisitor
+    {
+    public:
+        virtual ~IItemChangeVisitor() {}
+        virtual std::uint32_t Visit(InventoryEntryData* a_entryData) = 0;
+    };
+
+    // callee 0x236300
+    void VisitWornItems(IItemChangeVisitor& a_visitor);
 };
 
-class WornVisitorA : public IItemChangeVisitor
+class WornVisitorA : public InventoryChanges::IItemChangeVisitor
 {
 public:
     ~WornVisitorA() override {}
     std::uint32_t Visit(InventoryEntryData* a_entryData) override { return 1; }
 };
 
-class InventoryChanges
-{
-public:
-    void VisitWornItems(IItemChangeVisitor& a_visitor);
-};
-
 class TESObjectREFR
 {
 public:
+    // callee 0x22b2c0
     InventoryChanges* GetInventoryChanges();
     void VisitWorn5d5b30();
 };
