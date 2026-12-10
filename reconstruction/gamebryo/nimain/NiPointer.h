@@ -22,7 +22,9 @@
 // The pointee's intrusive count and the community delete slot the destructor calls; declared here so
 // this pointer header does not depend on the shared NiRefObject definition. refCount layout is a guess
 // taken from the release sequence: a single 32-bit count at offset 0.
-// refCount: GUESS(low) STANDIN; DeleteThis: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPointerPointee: STANDIN GUESS(low)
+// DeleteThis: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// _refCount: GUESS(low); one 32-bit count at offset 0, read from the release sequence
 struct NiPointerPointee
 {
     virtual ~NiPointerPointee();
@@ -44,7 +46,7 @@ public:
             // release one reference; the last holder deletes the object
             auto* pointee = reinterpret_cast<NiPointerPointee*>(object);
             const std::uint32_t remaining = static_cast<std::uint32_t>(
-                _InterlockedDecrement(reinterpret_cast<volatile long*>(&pointee->_refCount)));
+                _InterlockedDecrement(reinterpret_cast<volatile long*>(&pointee->_refCount)));  // atomic release across holders
             if (remaining == 0) {
                 pointee->DeleteThis();
             }
