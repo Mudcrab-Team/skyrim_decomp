@@ -110,8 +110,8 @@ exits non-zero when more than `--max-unexplained` (default 0.001 of `.text`) is 
 outside `.text` (the executable also has other code blocks) are counted apart and left out of the
 scope figures.
 
-Ghidra does not create a function for every start, mostly leaf functions without `.pdata` that are
-reached only through a pointer. To add them, work on a **private copy** of the analysed project
+Ghidra does not create a function for every start, mostly leaf functions without `.pdata`; for many
+of them no reference is found at all. To add them, work on a **private copy** of the analysed project
 (Ghidra refuses a project path with a directory starting with `.`, so the copy cannot live under
 `.local/`), point a copy of the private config at it, and:
 
@@ -127,7 +127,12 @@ The candidates are `.pdata` begins, DIR64 relocation targets and, as byte heuris
 16-byte boundary right after an int3 or right after a function that ends on that boundary. Ghidra's
 own body rules decide each extent. A function so created is an analysis result, not a proven
 boundary. A new function can expose the next one, so repeat the three commands until the candidate
-list stops shrinking.
+list stops shrinking. A chained `.pdata` entry is never a candidate (it continues another function),
+and neither byte heuristic takes a start that looks like a switch table.
+
+`--write-scope data/scope.json` writes only when the reconciliation passes. Add
+`--created <dir>/created.tsv` (once per result file) so that its method text says how many of the
+counted functions `CreateFunctions.java` added.
 
 ### plan: class units from the survey
 

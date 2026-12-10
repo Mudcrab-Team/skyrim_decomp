@@ -19,6 +19,8 @@ Writes, all private (game-derived) under `.local/analysis/`:
   `.text` (rows, padding, unexplained). The run exits non-zero when the unexplained bytes exceed
   `--max-unexplained`, a fraction of `.text`.
 
+`--write-scope` writes only when that check passes.
+
 `--write-candidates FILE` also writes the start addresses of probably missed functions, the input of
 `CreateFunctions.java`.
 
@@ -706,6 +708,7 @@ def class_checks(decl, own, parent, asserted, image_size, rtti_match, header_bas
 PADDING = b'\xcc\x90\x00'
 PADDING_RUN = re.compile(rb'\xcc+')
 MAX_UNEXPLAINED = 0.001
+SWITCH_REACH = 0x10000  # how far before a switch table its case labels are looked for
 
 
 def merge_ranges(ranges, lo, hi):
@@ -787,35 +790,43 @@ def reconcile_line(c):
                100 * c['unexplained_fraction'], c['rows_outside_text'], c['rows_outside_text_bytes']))
 
 
-def candidate_starts(gaps, text_rva, text, pdata_begins, pointer_targets):
+def chained_begins(img):
+    """Begins of .pdata entries whose unwind info is chained: each continues another function, so a
+    function created there would split it."""
+    return {begin for begin, _, unwind in img.pdata if ep.chain_root(img, begin, unwind) != begin}
+
+
+def candidate_starts(gaps, text_rva, text, pdata_begins, pointer_targets, chained=()):
     """[(rva, source)] of probably missed functions inside the uncovered ranges, strongest evidence
     first: `pdata` (a .pdata begin), `reloc` (a DIR64 relocated pointer targets it), then two byte
     heuristics for a non-padding byte on a 16-byte boundary: `island` (right after an int3) and
-    `adjacent` (right after a row that ends on the boundary, so no padding separates them; skipped
-    when two image-relative pointers into .text open the range, as in a switch table). Each address
-    is listed once."""
+    `adjacent` (right after a row that ends on the boundary, so no padding separates them). Both
+    heuristics skip a start that opens with two image-relative pointers to code shortly before it,
+    as a switch table does. No source lists an address in `chained`. Each address is listed once."""
     starts = [a for a, _ in gaps]
 
     def uncovered(x):
         i = bisect.bisect_right(starts, x) - 1
         return i >= 0 and x < gaps[i][1]
 
-    def table(i):
+    def table(rva):
+        i = rva - text_rva
         if i + 8 > len(text):
             return False
-        return all(text_rva <= v < text_rva + len(text) for v in struct.unpack_from('<II', text, i))
+        lo = max(text_rva, rva - SWITCH_REACH)
+        return all(lo <= v < rva for v in struct.unpack_from('<II', text, i))
 
     islands, adjacent = [], []
     for a, b in gaps:
         for rva in range((a + 15) & ~15, b, 16):
             i = rva - text_rva
-            if i <= 0 or text[i] in PADDING:
+            if i <= 0 or text[i] in PADDING or table(rva):
                 continue
             if text[i - 1] == 0xCC:
                 islands.append(rva)
-            elif rva == a and not table(i):
+            elif rva == a:
                 adjacent.append(rva)
-    out, seen = [], set()
+    out, seen = [], set(chained)
     for source, found in (('pdata', pdata_begins), ('reloc', pointer_targets), ('island', islands),
                           ('adjacent', adjacent)):
         for rva in sorted(set(found)):
@@ -1344,7 +1355,8 @@ def build(cfg, ghidra_dir, out_dir, rerun_ghidra=False, rerun_disasm=False, cand
         if not text_rva <= r['rva'] < text_rva + len(text):
             r['outside_text'] = True
     if candidates:
-        found = candidate_starts(gaps, text_rva, text, img.pdata_begins, pointer_targets(img, base))
+        found = candidate_starts(gaps, text_rva, text, img.pdata_begins, pointer_targets(img, base),
+                                 chained_begins(img))
         Path(candidates).parent.mkdir(parents=True, exist_ok=True)
         Path(candidates).write_text(''.join(f'{rva:#x} {source}\n' for rva, source in found))
     timing['reconcile_s'] = round(time.monotonic() - t, 1)
@@ -1438,10 +1450,26 @@ def scope_areas(rows, classes, top=30):
     return blocks
 
 
-def write_scope(path, rows, classes, meta):
+def created_starts(paths):
+    """RVAs that CreateFunctions.java result files report as `created`."""
+    out = set()
+    for path in paths:
+        for line in Path(path).read_text().splitlines():
+            fields = line.split('\t')
+            if len(fields) == 3 and fields[2] == 'created':
+                out.add(int(fields[0], 16))
+    return out
+
+
+def write_scope(path, rows, classes, meta, created=()):
     scope = json.loads(Path(path).read_text())
     blocks = scope_areas(rows, classes)
     ordinary = [r for r in rows if r['kind'] == 'ordinary' and not r.get('outside_text')]
+    added = sum(1 for r in ordinary if r['rva'] in created)
+    added_note = ('' if not added else
+                  f' The count includes {added:,} entries that tools/ghidra/CreateFunctions.java added for starts '
+                  'the analysis missed: .pdata begins, relocated code pointers and byte heuristics (code on a '
+                  '16-byte boundary after int3 padding or right after a function that ends on the boundary).')
     scope['areas'] = {
         'note': ('Sanitized aggregates of the private function table (tools/ghidra/build_function_table.py): area '
                  'and class names with function counts and byte totals; no addresses, bytes or disassembly. '
@@ -1452,10 +1480,7 @@ def write_scope(path, rows, classes, meta):
                                   'initializers or teardown functions (POGO .text$di, .text$yd). Size is the '
                                   'comparator v2 extent (.pdata with chained entries and switch tables), or the '
                                   'analysis body where v2 refuses the range. Entries outside the .text section '
-                                  'are excluded. The count includes entries tools/ghidra/CreateFunctions.java '
-                                  'adds for starts the analysis missed: .pdata begins, relocated code pointers '
-                                  'and byte heuristics (code on a 16-byte boundary after int3 padding or right '
-                                  'after a function that ends on the boundary).')},
+                                  'are excluded.' + added_note)},
         'classes_with_primary_vftable': {'value': len(classes), 'basis': 'measured',
                                          'method': 'CompleteObjectLocators reached through relocated pointers.'},
         'classes_passing_checks': {'value': sum(1 for c in classes.values() if c['passes']), 'basis': 'measured',
@@ -1475,7 +1500,11 @@ def main(argv=None):
     p.add_argument('--rerun-ghidra', action='store_true')
     p.add_argument('--rerun-disasm', action='store_true')
     p.add_argument('--write-scope', default=None, metavar='data/scope.json',
-                   help='Also write the sanitized area and class breakdown into this scope file')
+                   help='Also write the sanitized area and class breakdown into this scope file; not written '
+                        'when the byte reconciliation fails')
+    p.add_argument('--created', action='append', default=[], metavar='FILE',
+                   help='A CreateFunctions.java result file (repeatable); --write-scope then says how many '
+                        'of its functions the count includes')
     p.add_argument('--max-unexplained', type=float, default=MAX_UNEXPLAINED, metavar='FRACTION',
                    help='Exit non-zero when more than this fraction of .text is neither in a row nor padding '
                         '(default %(default)s)')
@@ -1489,18 +1518,18 @@ def main(argv=None):
     rows, classes, m = build(cfg, gdir, out, a.rerun_ghidra, a.rerun_disasm, a.write_candidates)
     m['timing']['total_s'] = round(time.monotonic() - t0, 1)
     (out / 'table-meta.json').write_text(json.dumps(m, indent=2) + '\n')
-    if a.write_scope:
-        write_scope(a.write_scope, rows, classes, m)
     kinds = Counter(r['kind'] for r in rows)
     print(json.dumps({'functions': len(rows), 'classes': len(classes), 'kinds': kinds, 'timing': m['timing']}))
     check_reconciliation(m['reconciliation'], a.max_unexplained)
+    if a.write_scope:
+        write_scope(a.write_scope, rows, classes, m, created_starts(a.created))
 
 
 def check_reconciliation(counts, limit):
     print(reconcile_line(counts))
     if counts['unexplained_bytes'] > limit * counts['text_bytes']:
         raise SystemExit('unexplained .text bytes exceed --max-unexplained %g; the table is written, but it '
-                         'does not account for every byte' % limit)
+                         'does not account for every byte, and no scope file is written' % limit)
 
 
 if __name__ == '__main__':

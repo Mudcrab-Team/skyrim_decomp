@@ -2,6 +2,7 @@
 parsing, the per-class checks, class skeletons, the fan-in planner and the scope breakdown.
 No game data: every listing, header and table row below is invented for the test."""
 from pathlib import Path
+import json
 import sys
 import tempfile
 import unittest
@@ -291,6 +292,35 @@ class ReconciliationTests(unittest.TestCase):
         found = bft.candidate_starts([(0x1010, 0x1020), (0x1030, 0x1040)], 0x1000, text, [], [])
         self.assertEqual(found, [(0x1010, 'adjacent')])
 
+    def test_switch_table_is_not_a_candidate_after_int3_either(self):
+        # 0x1010 follows int3 fill but opens with two pointers into .text; 0x1020 is ordinary code.
+        table = (0x1000).to_bytes(4, 'little') + (0x1004).to_bytes(4, 'little') + b'\x11' * 7 + b'\xcc'
+        text = b'\x11' * 15 + b'\xcc' + table + b'\x11' * 16
+        found = bft.candidate_starts([(0x1010, 0x1030)], 0x1000, text, [], [])
+        self.assertEqual(found, [(0x1020, 'island')])
+        # Two values that point into .text but not before the start are not case labels.
+        ahead = (0x1020).to_bytes(4, 'little') + (0x1024).to_bytes(4, 'little')
+        found = bft.candidate_starts([(0x1010, 0x1030)], 0x1000, text[:16] + ahead + text[24:], [], [])
+        self.assertEqual(found, [(0x1010, 'island'), (0x1020, 'island')])
+
+    def test_chained_pdata_entry_is_not_a_candidate_from_any_source(self):
+        # Version 1 unwind info with no codes: flags 0 at 0x100, CHAININFO (parent 0x1000) at 0x200.
+        unwind = {0x100: bytes((1, 0, 0, 0)),
+                  0x200: bytes((1 | 4 << 3, 0, 0, 0)) + struct.pack('<III', 0x1000, 0x1008, 0x100)}
+
+        def read(rva, size):
+            base = max(a for a in unwind if a <= rva)
+            return unwind[base][rva - base:rva - base + size]
+
+        img = SimpleNamespace(read=read, pdata=[(0x1000, 0x1008, 0x100), (0x1010, 0x1018, 0x200),
+                                                (0x1020, 0x1028, 0x100)])
+        chained = bft.chained_begins(img)
+        self.assertEqual(chained, {0x1010})
+        text = (b'\x11' * 8 + b'\xcc' * 8) * 3
+        gaps, begins = [(0x1008, 0x1030)], [b for b, _, _ in img.pdata]
+        self.assertEqual(bft.candidate_starts(gaps, 0x1000, text, begins, [0x1010], chained),
+                         [(0x1020, 'pdata')])
+
     def test_funclet_size_runs_to_its_pdata_end(self):
         self.assertEqual(bft.funclet_size(0x1000, 10, [(0x1000, 0x100a)], (0x1018, 0)), 24)
         self.assertEqual(bft.funclet_size(0x1000, 10, [(0x1000, 0x100a)], None), 10)
@@ -317,6 +347,41 @@ class ReconciliationTests(unittest.TestCase):
 
 
 class ScopeTests(unittest.TestCase):
+    def write(self, rows, created=()):
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / 'scope.json'
+            path.write_text('{}')
+            bft.write_scope(path, rows, {}, {}, created)
+            return json.loads(path.read_text())['areas']['population']['method']
+
+    def test_method_names_created_functions_only_when_the_count_has_them(self):
+        rows = [{'rva': 0x1000, 'kind': 'ordinary', 'size': 10, 'owner': None},
+                {'rva': 0x1010, 'kind': 'ordinary', 'size': 4, 'owner': None}]
+        self.assertNotIn('CreateFunctions', self.write(rows))
+        self.assertNotIn('CreateFunctions', self.write(rows, {0x9000}))
+        self.assertIn('includes 1 entries that tools/ghidra/CreateFunctions.java', self.write(rows, {0x1010}))
+
+    def test_created_starts_reads_only_created_outcomes(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / 'created.tsv'
+            path.write_text('0x1000\tisland\tcreated\n0x1010\tisland\tinside\n')
+            self.assertEqual(bft.created_starts([path]), {0x1000})
+
+    def test_failed_reconciliation_writes_no_scope(self):
+        meta = {'timing': {}, 'reconciliation': {
+            'text_bytes': 100, 'row_bytes': 0, 'padding_bytes': 0, 'unexplained_bytes': 100,
+            'unexplained_fraction': 1.0, 'rows_outside_text': 0, 'rows_outside_text_bytes': 0}}
+        with tempfile.TemporaryDirectory() as d, \
+                mock.patch.object(bft.ep, 'load_config', return_value={}), \
+                mock.patch.object(bft, 'build', return_value=([], {}, meta)), \
+                mock.patch.object(bft, 'write_scope') as write, mock.patch('builtins.print'):
+            with self.assertRaises(SystemExit):
+                bft.main(['--out', d, '--write-scope', str(Path(d) / 'scope.json')])
+            write.assert_not_called()
+            meta['reconciliation']['unexplained_bytes'] = 0
+            bft.main(['--out', d, '--write-scope', str(Path(d) / 'scope.json')])
+            write.assert_called_once()
+
     def test_rows_outside_text_are_not_in_scope(self):
         rows = [{'kind': 'ordinary', 'size': 10, 'owner': None},
                 {'kind': 'ordinary', 'size': 500, 'owner': None, 'outside_text': True}]
