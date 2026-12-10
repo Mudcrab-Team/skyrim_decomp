@@ -15,11 +15,16 @@ class NiAVObject : public NiRefObject {};
 class BSHandleRefObject : public NiRefObject {};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 class Actor : public TESObjectREFR {};
-union PackedTaskData { std::uint32_t integer; void* pointer; };
+union PackedTaskData { std::uint32_t integer; void* pointer; float f32; };
 struct BSPackedTask { PackedTaskData data[16]; };
+struct NiPoint3 { float x; float y; float z; };
 class TaskQueueInterface {
 public:
     void QueueIfActive(BSPackedTask& task);
     void QueueNodeDetach(NiAVObject* object);
     void QueueActorKnockParalyze(Actor* actor);
+    void Function6682b0(TESObjectREFR* ref, float a2, float a3, float a4, float a5);
+    void Function6686c0(TESObjectREFR* ref);
+    void Function668bd0(TESObjectREFR* ref, NiPoint3* pos, float a4, std::uint8_t a5);
+    void Function6690a0(TESObjectREFR* ref);
 };
