@@ -3,8 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Actor, Character, MovementControllerNPC: EXE_RTTI
 // BSTSmartPointer, BSTSmartPointer::get, BSTSmartPointerIntrusiveRefCount, BSTSmartPointerIntrusiveRefCount::Acquire, BSTSmartPointerIntrusiveRefCount::Release: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Actor::GetMovementControllerRef6a51b0, Character::QueryMovementInterface7d7720, MovementControllerNPC::QueryInterface7d7720, BSIntrusiveRefCounted, BSIntrusiveRefCounted::IncRef, BSIntrusiveRefCounted::DecRef, BSIntrusiveRefCounted::_refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// MovementInterface7d7720, MovementInterfaceId7d7720, g_movementInterfaceId324f0b0, Slot01, Slot02: GUESS(low)
+// BSIntrusiveRefCounted, BSIntrusiveRefCounted::IncRef, BSIntrusiveRefCounted::DecRef, BSIntrusiveRefCounted::_refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Actor::GetMovementControllerRef6a51b0, Character::QueryMovementInterface7d7720, MovementControllerNPC::QueryInterface7d7720, MovementInterface7d7720, MovementInterfaceId7d7720, g_movementInterfaceId324f0b0, Slot01, Slot02: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -16,7 +16,7 @@ struct MovementInterfaceId7d7720;
 // The identifier the queried movement interface is registered under.
 extern MovementInterfaceId7d7720 g_movementInterfaceId324f0b0;
 
-// An intrusive use count; the image changes it only with locked adds.
+// An intrusive use count, shared across threads and changed only atomically.
 class BSIntrusiveRefCounted
 {
 public:
@@ -62,14 +62,14 @@ public:
         pointer(other.pointer)
     {
         if (pointer) {
-            // the image takes the reference with a locked increment
+            // take a reference; the count is changed atomically
             BSTSmartPointerIntrusiveRefCount::Acquire(pointer);
         }
     }
 
     ~BSTSmartPointer()
     {
-        // the image drops the reference with a locked exchange add of minus one
+        // drop the reference; the count is changed atomically
         if (pointer && BSTSmartPointerIntrusiveRefCount::Release(pointer)) {
             delete pointer;
         }

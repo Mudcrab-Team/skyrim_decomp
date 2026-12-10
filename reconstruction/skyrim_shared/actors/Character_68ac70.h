@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESObjectWEAP, TESObjectWEAP::Data, TESObjectWEAP::weaponData, TESObjectWEAP::Data::flags2, TESObjectWEAP::Data::animationType, TESObjectWEAP::Data::flags, kPlayerOnly, kNonPlayable: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Character, Actor::race, TESRace, TESRace::QCanUseWeaponType: CRASHLOGGER_PDB(59818@2026.10.24)
-// Character::Function68ac70, TESObjectWEAP::Data::IsPlayable, a_weapon, a_ignorePlayable, unk*: GUESS(low)
+// Character::Function68ac70, TESObjectWEAP::Data::IsPlayable, TESObjectWEAP::Data::playerOnly, TESObjectWEAP::Data::nonPlayable, a_weapon, a_ignorePlayable, unk*: GUESS(low)
 #pragma once
 
 #include <cstddef>
