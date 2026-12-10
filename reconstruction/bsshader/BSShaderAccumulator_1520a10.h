@@ -1,8 +1,8 @@
 // Source exposure: mixed (local pinned-image analysis and community PDB facts).
 // Code origin: original reconstruction from the contributor-owned image.
 // SPDX-License-Identifier: CC0-1.0
-// BSShaderAccumulator, BSBatchRenderer, GeometryGroup, RendererShadowState, NiCamera, RenderFirstPersonViewPasses, RenderBatches, SetCurrentAccumulator, batchRenderer, geometryGroups, flags: CRASHLOGGER_PDB(59818@2026.10.24)
-// RenderGeometryGroup, RenderGroup, ClearPasses, RenderTargetManager, SetRenderTarget, CameraStateManager, SetCameraData, ViewportManager, PushDepthRange, PopDepthRange, shadowState, SetAlphaBlendMode, SetDepthMode, updateFlags, depthMode, depthModePrevious, blendMode, camera, passCount, g_firstPersonRendered, g_firstPersonQueued, g_renderTargetManager, g_cameraStateManager, g_viewportManager, unrecovered000, unrecovered004, unrecovered018, unrecovered090: GUESS(low) STANDIN
+// BSShaderAccumulator, BSBatchRenderer, GeometryGroup, RendererShadowState, RenderTargetManager, SetRenderTarget, NiCamera, RenderFirstPersonViewPasses, RenderBatches, batchRenderer, geometryGroups, camera, flags: CRASHLOGGER_PDB(59818@2026.10.24)
+// RenderGeometryGroup, RenderGroup, ClearPasses, SetCurrentAccumulator, CameraStateManager, SetCameraData, ViewportManager, PushDepthRange, PopDepthRange, shadowState, SetAlphaBlendMode, SetDepthMode, updateFlags, depthMode, depthModePrevious, blendMode, passCount, g_firstPersonRendered, g_firstPersonQueued, g_renderTargetManager, g_cameraStateManager, g_viewportManager, unrecovered000, unrecovered004, unrecovered018, unrecovered090: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>

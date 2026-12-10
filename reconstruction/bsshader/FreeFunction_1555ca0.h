@@ -4,7 +4,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // DrainRenderPassDeferredFreeQueue, BSRenderPass, passEnum, extraParam, next, cachePoolId: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSSpinLock, Lock, Unlock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// owningThread, lockCount, RenderPassQueue, Acquire, Publish, pendingSlots, freeSlots, CachePool, ReturnPass, cachePools, freeHead, freeTail, lock: GUESS(low)
+// owningThread, lockCount, RenderPassQueue, Acquire, Publish, pendingSlots, freeSlots, CachePool, ReturnPass, cachePools, freeHead, freeTail, lock, unrecovered000, unrecovered01C, unrecovered01E, unrecovered030: GUESS(low)
 #pragma once
 
 #include <cstddef>

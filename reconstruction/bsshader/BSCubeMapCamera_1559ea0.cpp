@@ -3,14 +3,13 @@
 // Adapted bodies: NiPointer::~NiPointer, NiPointer::operator=, NiRefObject::DecRefCount, BSShaderAccumulator::DecRefCount (sibling similarity cited in header, CC0-1.0).
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceshadermenuunpack.cpp:36
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e include/NiRefObject_inline.h:32
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:7827
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BSCubeMapCamera, NiCamera, NiAVObject, BSShaderAccumulator, scenes, accumulator, silhouetteColor, viewFrustum, activeShadowSceneNode, renderMode, eyePosition, RenderFaces, SetFace: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSCubeMapCamera, NiCamera, NiAVObject, BSShaderAccumulator, SetDepthStencilRenderTarget, DispatchCullAndAccumulate, RenderCameraView, scenes, accumulator, silhouetteColor, viewFrustum, activeShadowSceneNode, renderMode, eyePosition, RenderFaces, SetFace: CRASHLOGGER_PDB(59818@2026.10.24)
 // UpdateViewPort: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiPointer::~NiPointer, NiPointer::operator=, NiRefObject::DecRefCount, BSShaderAccumulator::DecRefCount: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// NiPointer::~NiPointer, NiPointer::operator=: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // NiPointer::~NiPointer, NiPointer::operator=, NiRefObject::DecRefCount, BSShaderAccumulator::DecRefCount: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
-// StartAccumulating, SetCubeMapRenderTarget, SetDepthStencilRenderTarget, UpdateRenderTargetsAndStates, CullDescriptor, RenderCameraView, g_renderTargetManager, g_renderer, g_shadowSceneNode, g_stateDirtyFlags, g_depthStencilMode, g_depthStencilModeCurrent, g_cullMode, worldTranslate: GUESS(low)
+// StartAccumulating, SetCubeMapRenderTarget, UpdateRenderTargetsAndStates, CullDescriptor, g_renderTargetManager, g_renderer, g_shadowSceneNode, g_stateDirtyFlags, g_depthStencilMode, g_depthStencilModeCurrent, g_cullMode, worldTranslate: GUESS(low)
 // 0x1559ea0 BSCubeMapCamera::RenderFaces
 // CI hash: 0x1559ea0 ?RenderFaces@BSCubeMapCamera@@QEAAXI_N00@Z
 #include "BSCubeMapCamera_1559ea0.h"

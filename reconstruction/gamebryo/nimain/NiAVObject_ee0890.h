@@ -5,12 +5,11 @@
 // NiAVObject, NiObjectNET, NiRefObject, NiPointer, NiCollisionObject, collisionObject: CRASHLOGGER_PDB(59818@2026.10.24)
 // DeleteThis, DecRefCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiRefObject::DecRefCount, NiPointer::~NiPointer, NiPointer::operator=: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
-// NiRefObject::DecRefCount, NiPointer::~NiPointer, NiPointer::operator=: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// NiPointer::~NiPointer, NiPointer::operator=: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:7827 (NiRefObject atomic reference decrement)
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e include/NiRefObject_inline.h:32 (NiRefObject atomic reference decrement)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceshadermenuunpack.cpp:36 (NiPointer destructor decrementing owned object)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 (NiPointer destructor decrementing owned object)
-// refCount, SetSceneGraphObject: GUESS(low)
+// refCount, ptr, SetSceneGraphObject, unrecovered0C, unrecovered10, unrecovered30: GUESS(low)
 #pragma once
 
 #include <cstddef>

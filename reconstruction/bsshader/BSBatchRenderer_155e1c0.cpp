@@ -7,7 +7,7 @@
 // AutoMemContext::AutoMemContext, AutoMemContext::~AutoMemContext: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
 // 0x155e1c0 BSBatchRenderer::BSBatchRenderer
 // CI hash: 0x155e1c0 ??0BSBatchRenderer@@QEAA@I@Z
-// PDB prototype omits the maxPass parameter required by the switch body.
+// CrashLogger PDB prototype omits the maxPass parameter required by the switch body.
 #include "BSBatchRenderer_155e1c0.h"
 
 class AutoMemContext {
@@ -26,6 +26,7 @@ private:
     std::uint32_t previous;
 };
 
+// Constructs the batch renderer, clears existing pass state, and initializes geometry groups for the pass profile.
 BSBatchRenderer::BSBatchRenderer(std::uint32_t maxPass)
     : autoClearPasses(true), unkF8(nullptr), unk100(nullptr)
 {

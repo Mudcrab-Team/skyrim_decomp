@@ -6,7 +6,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // BSBatchRenderer, GeometryGroup, ClearAllRenderPasses, renderPass, renderPassMap, activePassIndexList, currentFirstPass, autoClearPasses, geometryGroups, alphaGroup, flags, batchRenderer, unk100, AutoMemContext: CRASHLOGGER_PDB(59818@2026.10.24)
 // AutoMemContext::AutoMemContext, AutoMemContext::~AutoMemContext: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
-// RenderPassArrayAllocator, RenderPassArrayBase, RenderPassArray, RenderPassMap, PassIndexNode, MemoryManager, EnsureInitialized, Allocate, g_memoryContext_tls_0x768, g_memoryManagerState, g_memoryManagerInstance, g_scatterSentinel, passCount, passListHead, passListTail, unk18, unk20, data, capacity, size, freeCount, sentinel, entries, pass, next, unk28, unk34, unk40, unrecovered50, unkF8: GUESS(low)
+// RenderPassArrayAllocator, RenderPassArrayBase, RenderPassArray, RenderPassMap, PassIndexNode, MemoryManager, EnsureInitialized, Allocate, g_memoryContext_tls_0x768, g_memoryManagerState, g_memoryManagerInstance, g_scatterSentinel, previous, passCount, passListHead, passListTail, unk18, unk20, data, capacity, size, freeCount, sentinel, entries, pass, next, unk28, unk34, unk40, unrecovered50, unkF8: GUESS(low)
 #pragma once
 
 #include <cstddef>
