@@ -16230,6 +16230,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `leaves/BSTArrayMemberCtors_01` | `Function398d80` (GUESS) | `sse-steam-1-7-104` / `0x398d80` / 119 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x398d80.json` | matched | full | - |
 | `leaves/BSTArrayMemberCtors_01` | `Function398e00` (GUESS) | `sse-steam-1-7-104` / `0x398e00` / 108 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x398e00.json` | matched | full | - |
 | `unmapped/support/Obj398e80` | `Function398e80` (GUESS) | `sse-steam-1-7-104` / `0x398e80` / 132 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x398e80.json` | matched | full | - |
+| `skyrim_shared/quest/BGSQuestInstanceTextGlobalValueLayout` | `Function399a90` (GUESS) | `sse-steam-1-7-104` / `0x399a90` / 58 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x399a90.json` | matched | full | - |
 | `skyrim_shared/saveload/BGSLoadGameBuffer_399ce0` | `TempLoadGameBuffer::Function399ce0` (GUESS) | `sse-steam-1-7-104` / `0x399ce0` / 92 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x399ce0.json` | matched | full | - |
 | `unmapped/leaves/ArrayLeaf39a4f0` | `Function39a4f0` (GUESS) | `sse-steam-1-7-104` / `0x39a4f0` / 82 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x39a4f0.json` | matched | full | - |
 | `skyrim/ai/combat/Owner39a5c0` | `Function39a5c0` (GUESS) | `sse-steam-1-7-104` / `0x39a5c0` / 9 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x39a5c0.json` | matched | full | - |
