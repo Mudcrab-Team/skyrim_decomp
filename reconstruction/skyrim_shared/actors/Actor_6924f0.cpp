@@ -1,25 +1,27 @@
-// Source exposure: binary-analysis (pinned image listing only).
-// Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
-// SPDX-License-Identifier: CC0-1.0
-// 0x6924f0 Actor::Function6924f0
-// CI hash: 0x6924f0 ?Function6924f0@Actor@@QEAAMXZ
+// Source exposure: mixed (community headers; sibling-build symbol names; the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing; names and layouts as labelled in the header
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// 0x6924f0 Actor::GetWalkSpeed
 // Adapted bodies: none
 #include "Actor_6924f0.h"
 
-float Actor::Function6924f0()
+// Without cached values, calculates the actor's walk speed; returns the cached walk speed when its flag is set, otherwise calculates and caches it.
+float AIProcess::GetCachedWalkSpeed(const Actor* a_actor) const
 {
-    AIProcess* process = currentProcess;
-    if (process && process->middleHigh) {
-        if (!FlagIsClear(process->middleHigh->flags, 12)) {
-            return process->middleHigh->cachedValue;
-        }
-        float speed = CalcSpeed();
-        process = currentProcess;
-        if (process && process->middleHigh) {
-            process->middleHigh->cachedValue = speed;
-            process->middleHigh->flags |= 0x1000;
-        }
-        return speed;
+    if (!cachedValues) {
+        return a_actor->CalculateWalkSpeed();
     }
-    return CalcSpeed();
+    if (!cachedValues->IsWalkSpeedStale()) {
+        return cachedValues->cachedWalkSpeed;
+    }
+    return a_actor->CalculateCachedWalkSpeed();
+}
+
+// Returns the current process's cached walk speed, or calculates it when there is no process.
+float Actor::GetWalkSpeed() const
+{
+    if (currentProcess) {
+        return currentProcess->GetCachedWalkSpeed(this);
+    }
+    return CalculateWalkSpeed();
 }

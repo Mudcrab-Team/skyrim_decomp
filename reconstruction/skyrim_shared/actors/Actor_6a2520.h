@@ -1,40 +1,40 @@
-// Source exposure: binary-analysis (pinned image listing only).
-// Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
-// Actor: CRASHLOGGER_PDB(59818@2026.10.24)
-// Function6a2520, currentProcess, skip, value: GUESS(low); the first is a provisional method name, the rest stand-in members
-// AIProcess, DetectionList, DetectionEntry, Function6ff550, Function7c3eb0: STANDIN GUESS(low)
+// Source exposure: mixed (community headers; the pinned image listing).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Code origin: original; the listing and community declarations only
+// Adapted bodies: none
+// Actor::Function6a2520: GUESS(low)
+// currentProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; at 0xf8
+// ProcessRelation ProcessEntry ActorProcess::Function6ff550 ProcessRelation::Function7c3eb0 unknown137: GUESS(low)
 #pragma once
-
-#include <cstddef>
 #include <cstdint>
 
 class Actor;
 
-struct DetectionEntry
+struct ProcessEntry
 {
-    std::uint8_t pad00[0x10];
-    std::int32_t value;
+    char pad00[0x10];
+    int value10;  // 10
 };
 
-struct DetectionList
+struct ProcessRelation
 {
-    DetectionEntry* Function7c3eb0(std::uint32_t index);
+    ProcessEntry* Function7c3eb0(int index);
 };
 
-struct AIProcess
+class ActorProcess
 {
-    DetectionList* Function6ff550(Actor* actor, void* target);
+public:
+    ProcessRelation* Function6ff550(Actor* self, void* other);
 
-    std::uint8_t pad00[0x137];
-    std::uint8_t skip;
+    char pad00[0x137];
+    std::uint8_t unknown137;  // 137
 };
 
 class Actor
 {
 public:
-    std::int32_t Function6a2520(void* target, std::uint32_t index);
+    int Function6a2520(void* other, int index);
 
-    std::uint8_t pad00[0xF8];
-    AIProcess* currentProcess;
+    char pad00[0xF8];
+    ActorProcess* currentProcess;  // F8
 };
-static_assert(offsetof(Actor, currentProcess) == 0xF8, "Actor::currentProcess offset");

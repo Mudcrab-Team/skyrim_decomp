@@ -6,14 +6,14 @@
     {
       "category": "control-flow",
       "tried": [
-        "several loop spellings for zero-filling a five-slot local"
+        "value-init MaxSpeeds; ctor with nested or single loop; per-direction zeroing struct; init-list value-init"
       ],
-      "still_differs": "the compiler unrolls into vector stores while the target keeps a loop",
-      "suspected_cause": "a constructor loop over an array of small objects",
-      "best_similarity": 64.38,
+      "still_differs": "zeroing of the max-speeds local is written differently; one more saved register; 10 bytes shorter",
+      "suspected_cause": "the zeroing constructor of the speeds struct is written differently",
+      "best_similarity": 66.67,
       "similarity_basis": "aligned matching bytes of the last compare",
       "model": "claude-opus-5-5",
-      "harness": "sr",
+      "harness": "sr.cmd",
       "lane": "contributor",
       "best_code": {
         "kind": "none"

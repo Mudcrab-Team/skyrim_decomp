@@ -1,288 +1,317 @@
-// Source exposure: binary-analysis (pinned image listing only).
-// Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
-// SPDX-License-Identifier: CC0-1.0
-// Actor, AIProcess, MiddleHighData, currentProcess, middleHigh, flags, cachedValue, Function6924f0: GUESS(low); stand-in members and classes
-// FlagIsSet, FlagIsClear, CalcSpeed: GUESS(low)
-// Slot000: GUESS(low); filler virtual slots run from Slot000 to Slot237, the slot after them is the observed speed getter
-// Actor::GetRunSpeed, Actor::GetJogSpeed, Actor::GetFastWalkSpeed, Actor::GetWalkSpeed: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0); the neighbouring slot names only
+// Source exposure: mixed (community headers; sibling-build symbol names; the pinned image listing).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Code origin: original reconstruction from the pinned image listing; names and layouts as labelled below
+// Actor::GetWalkSpeed, Actor::CalculateCachedWalkSpeed, Actor::CalculateWalkSpeed: SYMBOLS(tesv-2013-map)
+// AIProcess::GetCachedWalkSpeed, AIProcess::SetCachedWalkSpeed: SYMBOLS(tesv-2013-map)
+// GetWalkSpeed is also the community name of the virtual slot that the sibling-build map calls CalculateWalkSpeed; this unit follows the map
+// Actor, AIProcess, CachedValues: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members this unit reads
+// currentProcess, cachedValues, cachedWalkSpeed, flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Slot position of CalculateWalkSpeed: OBSERVED
+// a_actor, unk00: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// kWalkSpeed, IsWalkSpeedCached, IsWalkSpeedStale, a_speed, speed: GUESS(low)
+// unk000 through unk0ED, unk08, unk1C: GUESS(low); unk000 through unk0ED are the unnamed virtual slot placeholders
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-// FlagIsSet: GUESS(low); a flag-word bit test by bit index, taking the word by value.
-inline bool FlagIsSet(std::uint32_t a_flags, std::uint32_t a_bit)
-{
-    std::uint32_t shifted = a_flags >> a_bit;
-    return (shifted & 1u) == 1u;
-}
+class Actor;
 
-// FlagIsClear: GUESS(low); the negated form of the flag-bit test.
-inline bool FlagIsClear(std::uint32_t a_flags, std::uint32_t a_bit)
+struct CachedValues
 {
-    std::uint32_t shifted = a_flags >> a_bit;
-    return (shifted & 1u) == 0u;
-}
+    enum Flags : std::uint32_t
+    {
+        kWalkSpeed = 1u << 12
+    };
 
-struct MiddleHighData
-{
-    std::uint8_t pad00[0x18];
-    float cachedValue;
-    std::uint8_t pad_after[0x2C - 0x18 - 4];
-    std::uint32_t flags;
+    // Returns whether the walk speed flag bit is set.
+    bool IsWalkSpeedCached() const { return (flags & kWalkSpeed) != 0; }
+
+    // Returns whether the walk speed flag bit is clear.
+    bool IsWalkSpeedStale() const { return !IsWalkSpeedCached(); }
+
+    std::uint8_t  unk00[0x18];      // 00
+    float         cachedWalkSpeed;  // 18
+    std::uint8_t  unk1C[0x2C - 0x1C];
+    std::uint32_t flags;            // 2C
 };
+static_assert(offsetof(CachedValues, flags) == 0x2C, "CachedValues::flags offset");
 
-struct AIProcess
+class AIProcess
 {
-    std::uint8_t pad00[0x50];
-    MiddleHighData* middleHigh;
+public:
+    float GetCachedWalkSpeed(const Actor* a_actor) const;
+
+    // Stores the walk speed in the cached values, when present, and marks it valid.
+    void SetCachedWalkSpeed(float a_speed)
+    {
+        if (cachedValues) {
+            cachedValues->cachedWalkSpeed = a_speed;
+            cachedValues->flags |= CachedValues::kWalkSpeed;
+        }
+    }
+
+    std::uint8_t  unk00[0x50];   // 00
+    CachedValues* cachedValues;  // 50
 };
+static_assert(offsetof(AIProcess, cachedValues) == 0x50, "AIProcess::cachedValues offset");
 
 class Actor
 {
 public:
-    virtual void Slot000();
-    virtual void Slot001();
-    virtual void Slot002();
-    virtual void Slot003();
-    virtual void Slot004();
-    virtual void Slot005();
-    virtual void Slot006();
-    virtual void Slot007();
-    virtual void Slot008();
-    virtual void Slot009();
-    virtual void Slot010();
-    virtual void Slot011();
-    virtual void Slot012();
-    virtual void Slot013();
-    virtual void Slot014();
-    virtual void Slot015();
-    virtual void Slot016();
-    virtual void Slot017();
-    virtual void Slot018();
-    virtual void Slot019();
-    virtual void Slot020();
-    virtual void Slot021();
-    virtual void Slot022();
-    virtual void Slot023();
-    virtual void Slot024();
-    virtual void Slot025();
-    virtual void Slot026();
-    virtual void Slot027();
-    virtual void Slot028();
-    virtual void Slot029();
-    virtual void Slot030();
-    virtual void Slot031();
-    virtual void Slot032();
-    virtual void Slot033();
-    virtual void Slot034();
-    virtual void Slot035();
-    virtual void Slot036();
-    virtual void Slot037();
-    virtual void Slot038();
-    virtual void Slot039();
-    virtual void Slot040();
-    virtual void Slot041();
-    virtual void Slot042();
-    virtual void Slot043();
-    virtual void Slot044();
-    virtual void Slot045();
-    virtual void Slot046();
-    virtual void Slot047();
-    virtual void Slot048();
-    virtual void Slot049();
-    virtual void Slot050();
-    virtual void Slot051();
-    virtual void Slot052();
-    virtual void Slot053();
-    virtual void Slot054();
-    virtual void Slot055();
-    virtual void Slot056();
-    virtual void Slot057();
-    virtual void Slot058();
-    virtual void Slot059();
-    virtual void Slot060();
-    virtual void Slot061();
-    virtual void Slot062();
-    virtual void Slot063();
-    virtual void Slot064();
-    virtual void Slot065();
-    virtual void Slot066();
-    virtual void Slot067();
-    virtual void Slot068();
-    virtual void Slot069();
-    virtual void Slot070();
-    virtual void Slot071();
-    virtual void Slot072();
-    virtual void Slot073();
-    virtual void Slot074();
-    virtual void Slot075();
-    virtual void Slot076();
-    virtual void Slot077();
-    virtual void Slot078();
-    virtual void Slot079();
-    virtual void Slot080();
-    virtual void Slot081();
-    virtual void Slot082();
-    virtual void Slot083();
-    virtual void Slot084();
-    virtual void Slot085();
-    virtual void Slot086();
-    virtual void Slot087();
-    virtual void Slot088();
-    virtual void Slot089();
-    virtual void Slot090();
-    virtual void Slot091();
-    virtual void Slot092();
-    virtual void Slot093();
-    virtual void Slot094();
-    virtual void Slot095();
-    virtual void Slot096();
-    virtual void Slot097();
-    virtual void Slot098();
-    virtual void Slot099();
-    virtual void Slot100();
-    virtual void Slot101();
-    virtual void Slot102();
-    virtual void Slot103();
-    virtual void Slot104();
-    virtual void Slot105();
-    virtual void Slot106();
-    virtual void Slot107();
-    virtual void Slot108();
-    virtual void Slot109();
-    virtual void Slot110();
-    virtual void Slot111();
-    virtual void Slot112();
-    virtual void Slot113();
-    virtual void Slot114();
-    virtual void Slot115();
-    virtual void Slot116();
-    virtual void Slot117();
-    virtual void Slot118();
-    virtual void Slot119();
-    virtual void Slot120();
-    virtual void Slot121();
-    virtual void Slot122();
-    virtual void Slot123();
-    virtual void Slot124();
-    virtual void Slot125();
-    virtual void Slot126();
-    virtual void Slot127();
-    virtual void Slot128();
-    virtual void Slot129();
-    virtual void Slot130();
-    virtual void Slot131();
-    virtual void Slot132();
-    virtual void Slot133();
-    virtual void Slot134();
-    virtual void Slot135();
-    virtual void Slot136();
-    virtual void Slot137();
-    virtual void Slot138();
-    virtual void Slot139();
-    virtual void Slot140();
-    virtual void Slot141();
-    virtual void Slot142();
-    virtual void Slot143();
-    virtual void Slot144();
-    virtual void Slot145();
-    virtual void Slot146();
-    virtual void Slot147();
-    virtual void Slot148();
-    virtual void Slot149();
-    virtual void Slot150();
-    virtual void Slot151();
-    virtual void Slot152();
-    virtual void Slot153();
-    virtual void Slot154();
-    virtual void Slot155();
-    virtual void Slot156();
-    virtual void Slot157();
-    virtual void Slot158();
-    virtual void Slot159();
-    virtual void Slot160();
-    virtual void Slot161();
-    virtual void Slot162();
-    virtual void Slot163();
-    virtual void Slot164();
-    virtual void Slot165();
-    virtual void Slot166();
-    virtual void Slot167();
-    virtual void Slot168();
-    virtual void Slot169();
-    virtual void Slot170();
-    virtual void Slot171();
-    virtual void Slot172();
-    virtual void Slot173();
-    virtual void Slot174();
-    virtual void Slot175();
-    virtual void Slot176();
-    virtual void Slot177();
-    virtual void Slot178();
-    virtual void Slot179();
-    virtual void Slot180();
-    virtual void Slot181();
-    virtual void Slot182();
-    virtual void Slot183();
-    virtual void Slot184();
-    virtual void Slot185();
-    virtual void Slot186();
-    virtual void Slot187();
-    virtual void Slot188();
-    virtual void Slot189();
-    virtual void Slot190();
-    virtual void Slot191();
-    virtual void Slot192();
-    virtual void Slot193();
-    virtual void Slot194();
-    virtual void Slot195();
-    virtual void Slot196();
-    virtual void Slot197();
-    virtual void Slot198();
-    virtual void Slot199();
-    virtual void Slot200();
-    virtual void Slot201();
-    virtual void Slot202();
-    virtual void Slot203();
-    virtual void Slot204();
-    virtual void Slot205();
-    virtual void Slot206();
-    virtual void Slot207();
-    virtual void Slot208();
-    virtual void Slot209();
-    virtual void Slot210();
-    virtual void Slot211();
-    virtual void Slot212();
-    virtual void Slot213();
-    virtual void Slot214();
-    virtual void Slot215();
-    virtual void Slot216();
-    virtual void Slot217();
-    virtual void Slot218();
-    virtual void Slot219();
-    virtual void Slot220();
-    virtual void Slot221();
-    virtual void Slot222();
-    virtual void Slot223();
-    virtual void Slot224();
-    virtual void Slot225();
-    virtual void Slot226();
-    virtual void Slot227();
-    virtual void Slot228();
-    virtual void Slot229();
-    virtual void Slot230();
-    virtual void Slot231();
-    virtual void Slot232();
-    virtual void Slot233();
-    virtual void Slot234();
-    virtual void Slot235();
-    virtual void Slot236();
-    virtual void Slot237();
-    virtual float CalcSpeed();  // slot 238
+    virtual void unk000();
+    virtual void unk001();
+    virtual void unk002();
+    virtual void unk003();
+    virtual void unk004();
+    virtual void unk005();
+    virtual void unk006();
+    virtual void unk007();
+    virtual void unk008();
+    virtual void unk009();
+    virtual void unk00A();
+    virtual void unk00B();
+    virtual void unk00C();
+    virtual void unk00D();
+    virtual void unk00E();
+    virtual void unk00F();
+    virtual void unk010();
+    virtual void unk011();
+    virtual void unk012();
+    virtual void unk013();
+    virtual void unk014();
+    virtual void unk015();
+    virtual void unk016();
+    virtual void unk017();
+    virtual void unk018();
+    virtual void unk019();
+    virtual void unk01A();
+    virtual void unk01B();
+    virtual void unk01C();
+    virtual void unk01D();
+    virtual void unk01E();
+    virtual void unk01F();
+    virtual void unk020();
+    virtual void unk021();
+    virtual void unk022();
+    virtual void unk023();
+    virtual void unk024();
+    virtual void unk025();
+    virtual void unk026();
+    virtual void unk027();
+    virtual void unk028();
+    virtual void unk029();
+    virtual void unk02A();
+    virtual void unk02B();
+    virtual void unk02C();
+    virtual void unk02D();
+    virtual void unk02E();
+    virtual void unk02F();
+    virtual void unk030();
+    virtual void unk031();
+    virtual void unk032();
+    virtual void unk033();
+    virtual void unk034();
+    virtual void unk035();
+    virtual void unk036();
+    virtual void unk037();
+    virtual void unk038();
+    virtual void unk039();
+    virtual void unk03A();
+    virtual void unk03B();
+    virtual void unk03C();
+    virtual void unk03D();
+    virtual void unk03E();
+    virtual void unk03F();
+    virtual void unk040();
+    virtual void unk041();
+    virtual void unk042();
+    virtual void unk043();
+    virtual void unk044();
+    virtual void unk045();
+    virtual void unk046();
+    virtual void unk047();
+    virtual void unk048();
+    virtual void unk049();
+    virtual void unk04A();
+    virtual void unk04B();
+    virtual void unk04C();
+    virtual void unk04D();
+    virtual void unk04E();
+    virtual void unk04F();
+    virtual void unk050();
+    virtual void unk051();
+    virtual void unk052();
+    virtual void unk053();
+    virtual void unk054();
+    virtual void unk055();
+    virtual void unk056();
+    virtual void unk057();
+    virtual void unk058();
+    virtual void unk059();
+    virtual void unk05A();
+    virtual void unk05B();
+    virtual void unk05C();
+    virtual void unk05D();
+    virtual void unk05E();
+    virtual void unk05F();
+    virtual void unk060();
+    virtual void unk061();
+    virtual void unk062();
+    virtual void unk063();
+    virtual void unk064();
+    virtual void unk065();
+    virtual void unk066();
+    virtual void unk067();
+    virtual void unk068();
+    virtual void unk069();
+    virtual void unk06A();
+    virtual void unk06B();
+    virtual void unk06C();
+    virtual void unk06D();
+    virtual void unk06E();
+    virtual void unk06F();
+    virtual void unk070();
+    virtual void unk071();
+    virtual void unk072();
+    virtual void unk073();
+    virtual void unk074();
+    virtual void unk075();
+    virtual void unk076();
+    virtual void unk077();
+    virtual void unk078();
+    virtual void unk079();
+    virtual void unk07A();
+    virtual void unk07B();
+    virtual void unk07C();
+    virtual void unk07D();
+    virtual void unk07E();
+    virtual void unk07F();
+    virtual void unk080();
+    virtual void unk081();
+    virtual void unk082();
+    virtual void unk083();
+    virtual void unk084();
+    virtual void unk085();
+    virtual void unk086();
+    virtual void unk087();
+    virtual void unk088();
+    virtual void unk089();
+    virtual void unk08A();
+    virtual void unk08B();
+    virtual void unk08C();
+    virtual void unk08D();
+    virtual void unk08E();
+    virtual void unk08F();
+    virtual void unk090();
+    virtual void unk091();
+    virtual void unk092();
+    virtual void unk093();
+    virtual void unk094();
+    virtual void unk095();
+    virtual void unk096();
+    virtual void unk097();
+    virtual void unk098();
+    virtual void unk099();
+    virtual void unk09A();
+    virtual void unk09B();
+    virtual void unk09C();
+    virtual void unk09D();
+    virtual void unk09E();
+    virtual void unk09F();
+    virtual void unk0A0();
+    virtual void unk0A1();
+    virtual void unk0A2();
+    virtual void unk0A3();
+    virtual void unk0A4();
+    virtual void unk0A5();
+    virtual void unk0A6();
+    virtual void unk0A7();
+    virtual void unk0A8();
+    virtual void unk0A9();
+    virtual void unk0AA();
+    virtual void unk0AB();
+    virtual void unk0AC();
+    virtual void unk0AD();
+    virtual void unk0AE();
+    virtual void unk0AF();
+    virtual void unk0B0();
+    virtual void unk0B1();
+    virtual void unk0B2();
+    virtual void unk0B3();
+    virtual void unk0B4();
+    virtual void unk0B5();
+    virtual void unk0B6();
+    virtual void unk0B7();
+    virtual void unk0B8();
+    virtual void unk0B9();
+    virtual void unk0BA();
+    virtual void unk0BB();
+    virtual void unk0BC();
+    virtual void unk0BD();
+    virtual void unk0BE();
+    virtual void unk0BF();
+    virtual void unk0C0();
+    virtual void unk0C1();
+    virtual void unk0C2();
+    virtual void unk0C3();
+    virtual void unk0C4();
+    virtual void unk0C5();
+    virtual void unk0C6();
+    virtual void unk0C7();
+    virtual void unk0C8();
+    virtual void unk0C9();
+    virtual void unk0CA();
+    virtual void unk0CB();
+    virtual void unk0CC();
+    virtual void unk0CD();
+    virtual void unk0CE();
+    virtual void unk0CF();
+    virtual void unk0D0();
+    virtual void unk0D1();
+    virtual void unk0D2();
+    virtual void unk0D3();
+    virtual void unk0D4();
+    virtual void unk0D5();
+    virtual void unk0D6();
+    virtual void unk0D7();
+    virtual void unk0D8();
+    virtual void unk0D9();
+    virtual void unk0DA();
+    virtual void unk0DB();
+    virtual void unk0DC();
+    virtual void unk0DD();
+    virtual void unk0DE();
+    virtual void unk0DF();
+    virtual void unk0E0();
+    virtual void unk0E1();
+    virtual void unk0E2();
+    virtual void unk0E3();
+    virtual void unk0E4();
+    virtual void unk0E5();
+    virtual void unk0E6();
+    virtual void unk0E7();
+    virtual void unk0E8();
+    virtual void unk0E9();
+    virtual void unk0EA();
+    virtual void unk0EB();
+    virtual void unk0EC();
+    virtual void unk0ED();
+    virtual float CalculateWalkSpeed() const;  // 0EE
 
-    float Function6924f0();  // compared: 0x6924f0
+    float GetWalkSpeed() const;
 
-    std::uint8_t pad08[0xF8 - 0x08];
-    AIProcess* currentProcess;
+    // Calculates the walk speed and stores it in the current process, when there is one.
+    float CalculateCachedWalkSpeed() const
+    {
+        float speed = CalculateWalkSpeed();
+        if (currentProcess) {
+            currentProcess->SetCachedWalkSpeed(speed);
+        }
+        return speed;
+    }
+
+    std::uint8_t unk08[0xF8 - 0x8];
+    AIProcess*   currentProcess;  // F8
 };
+static_assert(offsetof(Actor, currentProcess) == 0xF8, "Actor::currentProcess offset");

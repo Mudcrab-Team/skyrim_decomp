@@ -1,20 +1,19 @@
-// Source exposure: binary-analysis (pinned image listing only).
-// Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
-// Actor, Actor::SetLookAtTarget: CRASHLOGGER_PDB(59818@2026.10.24)
-// AIProcess, Actor::Function6a5540, AIProcess::Function790970: STANDIN GUESS(low); callees at RVAs 0x6a5540 and 0x790970
+// Source exposure: mixed (community headers; the pinned image listing).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Code origin: original; the listing and community declarations only
+// Adapted bodies: none
+// Actor::SetLookAtTarget: CRASHLOGGER_PDB(59818@2026.10.24)
+// ActorMover::Function790970 Actor::GetActorMover: GUESS(low)
 #pragma once
-
-#include <cstdint>
-
-class AIProcess
+class ActorMover
 {
 public:
-    void Function790970(float a_x, float a_y, float a_z, float a_w);
+    void Function790970(float x, float y, float z, float w);
 };
 
 class Actor
 {
 public:
-    void SetLookAtTarget(float a_x, float a_y, float a_z, float a_w);  // compared: 0x6a6b70
-    AIProcess* Function6a5540();
+    void SetLookAtTarget(float x, float y, float z, float w);
+    ActorMover* GetActorMover();
 };

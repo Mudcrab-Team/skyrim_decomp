@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x9b9ff0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Shared the name buffer and reused typed lookup and flag helpers",
+        "Tried alternate field extraction and explicit joins for formatting calls",
+        "Discarded the earlier higher scoring version with an invented name copy helper and invented diagnostic symbol names.",
+        "Used structured branches for the same diagnostic lookups and fallback formatting."
+      ],
+      "still_differs": "The name copying, packed field extraction and formatting paths still differ.",
+      "suspected_cause": "The bitmap test and the placement of the formatting and allocation context operations remain open.",
+      "best_similarity": 46.11,
+      "similarity_basis": "aligned matching bytes",
+      "model": "gpt-6.2-sol",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/9b9ff0.cpp"
+      }
+    }
+  ]
+}

@@ -1,16 +1,14 @@
-// Source exposure: binary-analysis (pinned image listing only).
-// Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
-// CombatUtilities, ComputeProjectileArcAngle: CRASHLOGGER_PDB(59818@2026.10.24)
-// gArcNoSolution, gArcScale: GUESS(low); constants read from the image
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing; names as labelled below
+// SPDX-License-Identifier: CC0-1.0
+// CombatUtilities: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
+// CombatUtilities::ComputeProjectileArcAngle: CRASHLOGGER_PDB(59818@2026.10.24)
+// a_distance, a_height, a_projectileSpeed, a_gravityAcceleration, a_highArc: GUESS(low)
+// kUnreachableAngle, speedSquared, scaledDistance, discriminant, root, inverse, low, high, slope: GUESS(low)
 #pragma once
-
-#include <cmath>
-
-extern float gArcScale;
-extern float gArcNoSolution;
 
 class CombatUtilities
 {
 public:
-    static float ComputeProjectileArcAngle(float a_gravity, float a_height, float a_range, float a_speed, bool a_highArc);  // compared: 0x867700
+    static float ComputeProjectileArcAngle(float a_distance, float a_height, float a_projectileSpeed, float a_gravityAcceleration, bool a_highArc);
 };

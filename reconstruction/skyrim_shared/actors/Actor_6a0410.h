@@ -1,134 +1,136 @@
-// Source exposure: binary-analysis (pinned image listing only).
-// Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
-// Actor, MagicTarget::IsInvulnerable: CRASHLOGGER_PDB(59818@2026.10.24); the body runs on the MagicTarget subobject
-// Function6a0410, Function6756b0, FunctionSlot5E, FunctionSlot06, BaseSub, BaseObject, baseForm, sub: GUESS(low)
-// FunctionSlot00 to FunctionSlot5D: STANDIN GUESS(low); vtable placeholders
+// Source exposure: mixed (community headers; the pinned image listing).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Code origin: original; the listing and community declarations only
+// Adapted bodies: none
+// MagicTarget: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; its subobject sits at 0xa0 of the actor
+// MagicTarget::Function6a0410 Actor::Function6756b0 Actor::Unk5E BaseData BaseObject objectReference: GUESS(low)
 #pragma once
-
-#include <cstddef>
-#include <cstdint>
-
-class BaseSub
+class BaseData
 {
 public:
-    virtual void FunctionSlot00();
-    virtual void FunctionSlot01();
-    virtual void FunctionSlot02();
-    virtual void FunctionSlot03();
-    virtual void FunctionSlot04();
-    virtual void FunctionSlot05();
-    virtual bool FunctionSlot06();
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual bool Unk06();
 };
 
 struct BaseObject
 {
-    std::uint8_t pad00[0x30 - 0x00];
-    BaseSub sub;
+    char pad00[0x30];
+    BaseData data;  // 30
 };
 
 class Actor
 {
 public:
-    virtual void FunctionSlot00();
-    virtual void FunctionSlot01();
-    virtual void FunctionSlot02();
-    virtual void FunctionSlot03();
-    virtual void FunctionSlot04();
-    virtual void FunctionSlot05();
-    virtual void FunctionSlot06();
-    virtual void FunctionSlot07();
-    virtual void FunctionSlot08();
-    virtual void FunctionSlot09();
-    virtual void FunctionSlot0A();
-    virtual void FunctionSlot0B();
-    virtual void FunctionSlot0C();
-    virtual void FunctionSlot0D();
-    virtual void FunctionSlot0E();
-    virtual void FunctionSlot0F();
-    virtual void FunctionSlot10();
-    virtual void FunctionSlot11();
-    virtual void FunctionSlot12();
-    virtual void FunctionSlot13();
-    virtual void FunctionSlot14();
-    virtual void FunctionSlot15();
-    virtual void FunctionSlot16();
-    virtual void FunctionSlot17();
-    virtual void FunctionSlot18();
-    virtual void FunctionSlot19();
-    virtual void FunctionSlot1A();
-    virtual void FunctionSlot1B();
-    virtual void FunctionSlot1C();
-    virtual void FunctionSlot1D();
-    virtual void FunctionSlot1E();
-    virtual void FunctionSlot1F();
-    virtual void FunctionSlot20();
-    virtual void FunctionSlot21();
-    virtual void FunctionSlot22();
-    virtual void FunctionSlot23();
-    virtual void FunctionSlot24();
-    virtual void FunctionSlot25();
-    virtual void FunctionSlot26();
-    virtual void FunctionSlot27();
-    virtual void FunctionSlot28();
-    virtual void FunctionSlot29();
-    virtual void FunctionSlot2A();
-    virtual void FunctionSlot2B();
-    virtual void FunctionSlot2C();
-    virtual void FunctionSlot2D();
-    virtual void FunctionSlot2E();
-    virtual void FunctionSlot2F();
-    virtual void FunctionSlot30();
-    virtual void FunctionSlot31();
-    virtual void FunctionSlot32();
-    virtual void FunctionSlot33();
-    virtual void FunctionSlot34();
-    virtual void FunctionSlot35();
-    virtual void FunctionSlot36();
-    virtual void FunctionSlot37();
-    virtual void FunctionSlot38();
-    virtual void FunctionSlot39();
-    virtual void FunctionSlot3A();
-    virtual void FunctionSlot3B();
-    virtual void FunctionSlot3C();
-    virtual void FunctionSlot3D();
-    virtual void FunctionSlot3E();
-    virtual void FunctionSlot3F();
-    virtual void FunctionSlot40();
-    virtual void FunctionSlot41();
-    virtual void FunctionSlot42();
-    virtual void FunctionSlot43();
-    virtual void FunctionSlot44();
-    virtual void FunctionSlot45();
-    virtual void FunctionSlot46();
-    virtual void FunctionSlot47();
-    virtual void FunctionSlot48();
-    virtual void FunctionSlot49();
-    virtual void FunctionSlot4A();
-    virtual void FunctionSlot4B();
-    virtual void FunctionSlot4C();
-    virtual void FunctionSlot4D();
-    virtual void FunctionSlot4E();
-    virtual void FunctionSlot4F();
-    virtual void FunctionSlot50();
-    virtual void FunctionSlot51();
-    virtual void FunctionSlot52();
-    virtual void FunctionSlot53();
-    virtual void FunctionSlot54();
-    virtual void FunctionSlot55();
-    virtual void FunctionSlot56();
-    virtual void FunctionSlot57();
-    virtual void FunctionSlot58();
-    virtual void FunctionSlot59();
-    virtual void FunctionSlot5A();
-    virtual void FunctionSlot5B();
-    virtual void FunctionSlot5C();
-    virtual void FunctionSlot5D();
-    virtual bool FunctionSlot5E();
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void Unk0A();
+    virtual void Unk0B();
+    virtual void Unk0C();
+    virtual void Unk0D();
+    virtual void Unk0E();
+    virtual void Unk0F();
+    virtual void Unk10();
+    virtual void Unk11();
+    virtual void Unk12();
+    virtual void Unk13();
+    virtual void Unk14();
+    virtual void Unk15();
+    virtual void Unk16();
+    virtual void Unk17();
+    virtual void Unk18();
+    virtual void Unk19();
+    virtual void Unk1A();
+    virtual void Unk1B();
+    virtual void Unk1C();
+    virtual void Unk1D();
+    virtual void Unk1E();
+    virtual void Unk1F();
+    virtual void Unk20();
+    virtual void Unk21();
+    virtual void Unk22();
+    virtual void Unk23();
+    virtual void Unk24();
+    virtual void Unk25();
+    virtual void Unk26();
+    virtual void Unk27();
+    virtual void Unk28();
+    virtual void Unk29();
+    virtual void Unk2A();
+    virtual void Unk2B();
+    virtual void Unk2C();
+    virtual void Unk2D();
+    virtual void Unk2E();
+    virtual void Unk2F();
+    virtual void Unk30();
+    virtual void Unk31();
+    virtual void Unk32();
+    virtual void Unk33();
+    virtual void Unk34();
+    virtual void Unk35();
+    virtual void Unk36();
+    virtual void Unk37();
+    virtual void Unk38();
+    virtual void Unk39();
+    virtual void Unk3A();
+    virtual void Unk3B();
+    virtual void Unk3C();
+    virtual void Unk3D();
+    virtual void Unk3E();
+    virtual void Unk3F();
+    virtual void Unk40();
+    virtual void Unk41();
+    virtual void Unk42();
+    virtual void Unk43();
+    virtual void Unk44();
+    virtual void Unk45();
+    virtual void Unk46();
+    virtual void Unk47();
+    virtual void Unk48();
+    virtual void Unk49();
+    virtual void Unk4A();
+    virtual void Unk4B();
+    virtual void Unk4C();
+    virtual void Unk4D();
+    virtual void Unk4E();
+    virtual void Unk4F();
+    virtual void Unk50();
+    virtual void Unk51();
+    virtual void Unk52();
+    virtual void Unk53();
+    virtual void Unk54();
+    virtual void Unk55();
+    virtual void Unk56();
+    virtual void Unk57();
+    virtual void Unk58();
+    virtual void Unk59();
+    virtual void Unk5A();
+    virtual void Unk5B();
+    virtual void Unk5C();
+    virtual void Unk5D();
+    virtual bool Unk5E();
 
-    bool Function6a0410();
     bool Function6756b0();
 
-    std::uint8_t pad08[0x40 - 0x08];
-    BaseObject* baseForm;
+    char pad08[0x38];
+    BaseObject* objectReference;  // 40
 };
-static_assert(offsetof(Actor, baseForm) == 0x40, "Actor::baseForm offset");
+
+class MagicTarget
+{
+public:
+    bool Function6a0410();
+    Actor* GetActor();
+};

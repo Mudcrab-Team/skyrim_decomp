@@ -1,36 +1,37 @@
-// Source exposure: binary-analysis (pinned image listing only).
-// Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
-// Actor, Actor::StopCombat_14094D7B0: CRASHLOGGER_PDB(59818@2026.10.24)
-// VM, CombatController, Actor::combatController, Actor::Function16eaf0, Actor::Function6864b0, g_player, Unk_E5, member70: STANDIN GUESS(low); callees at RVAs 0x16eaf0 and 0x6864b0
+// Source exposure: mixed (CrashLogger PDB names; the executable's RTTI; community declarations; the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// papyrus::Actor::StopCombat: CRASHLOGGER_PDB(59818@2026.10.24)
+// Actor, VM: EXE_RTTI
+// Actor::extraList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// CombatController03480, CombatController03480::stopFlag, Actor::combatController, ExtraDataList::Function16eaf0, Actor::Function6864b0, Actor::Unk_00 to Actor::Unk_E5, g_actor31df300: GUESS(low)
 #pragma once
 
-#include <cstdint>
 #include <cstddef>
+#include <cstdint>
 
 class VM;
+class Actor;
 
-class CombatController
+class ExtraDataList
+{
+public:
+    void Function16eaf0(Actor* a_owner);
+
+    std::uint8_t data[0x18];
+};
+
+class CombatController03480
 {
 public:
     std::uint8_t pad00[0x40];
-    bool stopped;  // 0x40
+    bool         stopFlag;  // 0x40
 };
-static_assert(offsetof(CombatController, stopped) == 0x40, "stopped");
-
-class Actor;
-
-class ActorMember70
-{
-public:
-    void Function16eaf0(Actor* a_actor);
-};
+static_assert(offsetof(CombatController03480, stopFlag) == 0x40, "stop flag offset");
 
 class Actor
 {
 public:
-    static void StopCombat_14094D7B0(VM* a_vm, std::uint32_t a_stackId, Actor* a_actor);  // compared: 0xa03480
-    void Function6864b0(bool a_flag);
-
     virtual void Unk_00();
     virtual void Unk_01();
     virtual void Unk_02();
@@ -262,12 +263,23 @@ public:
     virtual void Unk_E4();
     virtual void Unk_E5();
 
-    std::uint8_t pad08[0x70 - 0x08];
-    ActorMember70 member70;  // 0x70
-    std::uint8_t pad71[0x160 - 0x71];
-    CombatController* combatController;  // 0x160
-};
-static_assert(offsetof(Actor, member70) == 0x70, "member70");
-static_assert(offsetof(Actor, combatController) == 0x160, "combatController");
+    void Function6864b0(std::uint32_t a_arg);
 
-extern Actor* g_player;
+    std::uint8_t           pad08[0x68];
+    ExtraDataList          extraList;  // 0x70
+    std::uint8_t           pad88[0xD8];
+    CombatController03480* combatController;  // 0x160
+};
+static_assert(offsetof(Actor, extraList) == 0x70, "extra list offset");
+static_assert(offsetof(Actor, combatController) == 0x160, "combat controller offset");
+
+extern Actor* g_actor31df300;
+
+namespace papyrus
+{
+    class Actor
+    {
+    public:
+        static void StopCombat(VM* a_vm, std::uint32_t a_stackId, ::Actor* a_self);
+    };
+}

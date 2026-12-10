@@ -6,14 +6,16 @@
     {
       "category": "register-schedule",
       "tried": [
-        "early return, if/else and local-copy spellings"
+        "branch order swap",
+        "const local copy of the flag",
+        "widening the flag to an integer at entry"
       ],
-      "still_differs": "two callee-saved registers holding the bool result and this are swapped",
-      "suspected_cause": "register allocation order",
+      "still_differs": "saved-register roles swapped, one extra prefix byte",
+      "suspected_cause": "the cookbook rule 12 register swap",
       "best_similarity": 50.67,
       "similarity_basis": "aligned matching bytes of the last compare",
       "model": "claude-opus-5-5",
-      "harness": "sr",
+      "harness": "sr.cmd",
       "lane": "contributor",
       "best_code": {
         "kind": "none"

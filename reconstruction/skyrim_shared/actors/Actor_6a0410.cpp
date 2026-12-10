@@ -1,27 +1,25 @@
-// Source exposure: binary-analysis (pinned image listing only).
-// Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
-// SPDX-License-Identifier: CC0-1.0
-// 0x6a0410 Actor::Function6a0410
-// CI hash: 0x6a0410 ?Function6a0410@Actor@@QEAA_NXZ
+// Source exposure: mixed (community headers; the pinned image listing).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Code origin: original; the listing and community declarations only
 // Adapted bodies: none
+// 0x6a0410 MagicTarget::Function6a0410
+// CI hash: 0x6a0410 ?Function6a0410@MagicTarget@@QEAA_NXZ
 #include "Actor_6a0410.h"
 
-static Actor* ActorOf(std::uint8_t* target)
+Actor* MagicTarget::GetActor()
 {
-    return reinterpret_cast<Actor*>(target - 0xA0);
+    return reinterpret_cast<Actor*>(reinterpret_cast<char*>(this) - 0xA0);
 }
 
-// The receiver is the magic-target subobject, 0xA0 bytes into the actor.
-bool Actor::Function6a0410()
+bool MagicTarget::Function6a0410()
 {
-    std::uint8_t* target = reinterpret_cast<std::uint8_t*>(this);
-    if (ActorOf(target)->baseForm->sub.FunctionSlot06()) {
+    if (GetActor()->objectReference->data.Unk06()) {
         return true;
     }
-    if (ActorOf(target)->Function6756b0()) {
+    if (GetActor()->Function6756b0()) {
         return true;
     }
-    if (ActorOf(target)->FunctionSlot5E()) {
+    if (GetActor()->Unk5E()) {
         return true;
     }
     return false;

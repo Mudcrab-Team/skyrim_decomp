@@ -1,23 +1,13 @@
-// Source exposure: binary-analysis (pinned image listing only).
-// Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
-// SPDX-License-Identifier: CC0-1.0
-// 0xa0d5b0 Actor::IsBeingRidden
-// CI hash: 0xa0d5b0 ?IsBeingRidden@Actor@@SA_NPEAXIPEAV1@@Z
+// Source exposure: mixed (CrashLogger PDB names; the executable's RTTI; community declarations; the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// 0xa0d5b0 papyrus::Actor::IsBeingRidden
+// CI hash: 0xa0d5b0 ?IsBeingRidden@Actor@papyrus@@SA_NPEAVVM@@IPEAV1@@Z
+// Cookbook: 0xa0d5b0 16
 // Adapted bodies: none
 #include "Actor_a0d5b0.h"
 
-bool Actor::IsBeingRidden(void* a_vm, std::uint32_t a_stackId, Actor* a_actor)
+bool papyrus::Actor::IsBeingRidden(VM*, std::uint32_t, ::Actor* a_self)
 {
-    if (FlagIsSet(a_actor->flags, 1)) {
-        ExtraList* list = &a_actor->extraList;
-        bool found;
-        {
-            ReadLockGuard guard(list->lock);
-            found = list->HasExtra(0xA9);
-        }
-        if (found) {
-            return true;
-        }
-    }
-    return false;
+    return IsBitSet0d5b0(a_self->flags204, 1) && a_self->extraList.HasType(::Actor::kRiddenExtraType);
 }

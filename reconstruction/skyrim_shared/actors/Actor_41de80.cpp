@@ -1,5 +1,5 @@
-// Source exposure: mixed (community headers; compared functions from the pinned image).
-// Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
+// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x41de80 Actor::GetWarmthRating
 // CI hash: 0x41de80 ?GetWarmthRating@Actor@@QEAAMXZ
@@ -8,22 +8,26 @@
 
 namespace
 {
-    class WarmthVisitor : public IItemChangeVisitor
+    // Sums the warmth of each worn item.
+    class WarmthCalcFunc : public InventoryChanges::IItemChangeVisitor
     {
     public:
-        bool Visit(InventoryEntryData* a_entryData) override;
+        WarmthCalcFunc() : warmth(0.0f) {}
 
-        float total = 0.0f;
+        InventoryChanges::VisitResult Visit(InventoryEntryData* a_entryData) override;
+
+        float warmth;  // 08
     };
 }
 
 float Actor::GetWarmthRating()
 {
-    float warmth = 0.0f;
-    if (InventoryChanges* changes = GetInventoryChanges()) {
-        WarmthVisitor visitor;
+    float total = 0.0f;
+    InventoryChanges* changes = GetInventoryChanges();
+    if (changes) {
+        WarmthCalcFunc visitor;
         changes->VisitWornItems(visitor);
-        warmth = visitor.total;
+        total = visitor.warmth;
     }
-    return avOwner.GetActorValue(ActorValue::kWarmthRating) + warmth;
+    return actorValueOwner.GetActorValue(0x4c) + total;
 }

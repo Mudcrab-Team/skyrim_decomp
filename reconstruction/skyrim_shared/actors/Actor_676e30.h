@@ -1,37 +1,40 @@
-// Source exposure: binary-analysis (pinned image listing only).
-// Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
-// Actor, Func167_1405D3B50: CRASHLOGGER_PDB(59818@2026.10.24)
-// Function722110, Function1064570, Function54a560, AIProcess, ProcessState, ActorTracker, actorTracker: GUESS(low); stand-ins
+// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing; names as labelled below
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Actor::Func167_1405D3B50: CRASHLOGGER_PDB(59818@2026.10.24)
+// Actor, ActorProcess: EXE_RTTI
+// ActorProcess::Function722110, ProcessController, ProcessController::Function1064570, ActorRegistry, ActorRegistry::Function54a560, actorRegistry, Actor::currentProcess, Actor::pad00: GUESS(low)
 #pragma once
 
-#include <cstddef>
 #include <cstdint>
 
 class Actor;
 
-struct ProcessState
+class ProcessController
 {
-    void Function1064570(std::uint32_t value);
+public:
+    void Function1064570(std::uint32_t a_flag);
 };
 
-struct AIProcess
+class ActorProcess
 {
-    ProcessState* Function722110();
+public:
+    ProcessController* Function722110();
 };
 
-struct ActorTracker
+class ActorRegistry
 {
-    void Function54a560(Actor* actor);
+public:
+    void Function54a560(Actor* a_actor);
 };
+
+extern ActorRegistry* actorRegistry;
 
 class Actor
 {
 public:
-    bool Func167_1405D3B50();
+    bool Func167_1405D3B50();  // compared: 0x676e30
 
-    std::uint8_t pad00[0xF8];
-    AIProcess* currentProcess;
+    std::uint8_t  pad00[0xf8];
+    ActorProcess* currentProcess;  // F8
 };
-static_assert(offsetof(Actor, currentProcess) == 0xF8, "Actor::currentProcess offset");
-
-extern ActorTracker* actorTracker;

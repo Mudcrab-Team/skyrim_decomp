@@ -1,109 +1,107 @@
-// Source exposure: binary-analysis (pinned image listing only).
-// Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
-// Actor, AddCastPower_140630410: CRASHLOGGER_PDB(59818@2026.10.24)
-// Function6d4fa0, Function5d5ba0, FunctionSlot53, CastItem, playerActor: GUESS(low); stand-ins
-// FunctionSlot00 to FunctionSlot52: STANDIN GUESS(low); vtable placeholders
+// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
+// Code origin: original; the listing and CrashLogger PDB names only
+// SPDX-License-Identifier: CC0-1.0
+// Actor::Function6d4dd0: CRASHLOGGER_PDB(59818@2026.10.24); the name there is Actor::AddCastPower_140630410
+// Actor, Target6d4dd0, Actor::Function5d5ba0, Actor::Function6d4fa0, g_actor31df300, Slot000 to Slot082, Function298: GUESS(low)
 #pragma once
 
-#include <cstddef>
 #include <cstdint>
 
-class CastItem
+class Target6d4dd0
 {
 public:
-    virtual void FunctionSlot00();
-    virtual void FunctionSlot01();
-    virtual void FunctionSlot02();
-    virtual void FunctionSlot03();
-    virtual void FunctionSlot04();
-    virtual void FunctionSlot05();
-    virtual void FunctionSlot06();
-    virtual void FunctionSlot07();
-    virtual void FunctionSlot08();
-    virtual void FunctionSlot09();
-    virtual void FunctionSlot0A();
-    virtual void FunctionSlot0B();
-    virtual void FunctionSlot0C();
-    virtual void FunctionSlot0D();
-    virtual void FunctionSlot0E();
-    virtual void FunctionSlot0F();
-    virtual void FunctionSlot10();
-    virtual void FunctionSlot11();
-    virtual void FunctionSlot12();
-    virtual void FunctionSlot13();
-    virtual void FunctionSlot14();
-    virtual void FunctionSlot15();
-    virtual void FunctionSlot16();
-    virtual void FunctionSlot17();
-    virtual void FunctionSlot18();
-    virtual void FunctionSlot19();
-    virtual void FunctionSlot1A();
-    virtual void FunctionSlot1B();
-    virtual void FunctionSlot1C();
-    virtual void FunctionSlot1D();
-    virtual void FunctionSlot1E();
-    virtual void FunctionSlot1F();
-    virtual void FunctionSlot20();
-    virtual void FunctionSlot21();
-    virtual void FunctionSlot22();
-    virtual void FunctionSlot23();
-    virtual void FunctionSlot24();
-    virtual void FunctionSlot25();
-    virtual void FunctionSlot26();
-    virtual void FunctionSlot27();
-    virtual void FunctionSlot28();
-    virtual void FunctionSlot29();
-    virtual void FunctionSlot2A();
-    virtual void FunctionSlot2B();
-    virtual void FunctionSlot2C();
-    virtual void FunctionSlot2D();
-    virtual void FunctionSlot2E();
-    virtual void FunctionSlot2F();
-    virtual void FunctionSlot30();
-    virtual void FunctionSlot31();
-    virtual void FunctionSlot32();
-    virtual void FunctionSlot33();
-    virtual void FunctionSlot34();
-    virtual void FunctionSlot35();
-    virtual void FunctionSlot36();
-    virtual void FunctionSlot37();
-    virtual void FunctionSlot38();
-    virtual void FunctionSlot39();
-    virtual void FunctionSlot3A();
-    virtual void FunctionSlot3B();
-    virtual void FunctionSlot3C();
-    virtual void FunctionSlot3D();
-    virtual void FunctionSlot3E();
-    virtual void FunctionSlot3F();
-    virtual void FunctionSlot40();
-    virtual void FunctionSlot41();
-    virtual void FunctionSlot42();
-    virtual void FunctionSlot43();
-    virtual void FunctionSlot44();
-    virtual void FunctionSlot45();
-    virtual void FunctionSlot46();
-    virtual void FunctionSlot47();
-    virtual void FunctionSlot48();
-    virtual void FunctionSlot49();
-    virtual void FunctionSlot4A();
-    virtual void FunctionSlot4B();
-    virtual void FunctionSlot4C();
-    virtual void FunctionSlot4D();
-    virtual void FunctionSlot4E();
-    virtual void FunctionSlot4F();
-    virtual void FunctionSlot50();
-    virtual void FunctionSlot51();
-    virtual void FunctionSlot52();
-    virtual std::uint32_t FunctionSlot53();
-
-    float Function5d5ba0();
+    virtual ~Target6d4dd0();
+    virtual void Slot000();
+    virtual void Slot001();
+    virtual void Slot002();
+    virtual void Slot003();
+    virtual void Slot004();
+    virtual void Slot005();
+    virtual void Slot006();
+    virtual void Slot007();
+    virtual void Slot008();
+    virtual void Slot009();
+    virtual void Slot010();
+    virtual void Slot011();
+    virtual void Slot012();
+    virtual void Slot013();
+    virtual void Slot014();
+    virtual void Slot015();
+    virtual void Slot016();
+    virtual void Slot017();
+    virtual void Slot018();
+    virtual void Slot019();
+    virtual void Slot020();
+    virtual void Slot021();
+    virtual void Slot022();
+    virtual void Slot023();
+    virtual void Slot024();
+    virtual void Slot025();
+    virtual void Slot026();
+    virtual void Slot027();
+    virtual void Slot028();
+    virtual void Slot029();
+    virtual void Slot030();
+    virtual void Slot031();
+    virtual void Slot032();
+    virtual void Slot033();
+    virtual void Slot034();
+    virtual void Slot035();
+    virtual void Slot036();
+    virtual void Slot037();
+    virtual void Slot038();
+    virtual void Slot039();
+    virtual void Slot040();
+    virtual void Slot041();
+    virtual void Slot042();
+    virtual void Slot043();
+    virtual void Slot044();
+    virtual void Slot045();
+    virtual void Slot046();
+    virtual void Slot047();
+    virtual void Slot048();
+    virtual void Slot049();
+    virtual void Slot050();
+    virtual void Slot051();
+    virtual void Slot052();
+    virtual void Slot053();
+    virtual void Slot054();
+    virtual void Slot055();
+    virtual void Slot056();
+    virtual void Slot057();
+    virtual void Slot058();
+    virtual void Slot059();
+    virtual void Slot060();
+    virtual void Slot061();
+    virtual void Slot062();
+    virtual void Slot063();
+    virtual void Slot064();
+    virtual void Slot065();
+    virtual void Slot066();
+    virtual void Slot067();
+    virtual void Slot068();
+    virtual void Slot069();
+    virtual void Slot070();
+    virtual void Slot071();
+    virtual void Slot072();
+    virtual void Slot073();
+    virtual void Slot074();
+    virtual void Slot075();
+    virtual void Slot076();
+    virtual void Slot077();
+    virtual void Slot078();
+    virtual void Slot079();
+    virtual void Slot080();
+    virtual void Slot081();
+    virtual std::int32_t Function298();
 };
 
 class Actor
 {
 public:
-    void AddCastPower_140630410(CastItem* item);
-    void Function6d4fa0(CastItem* item, float magnitude);
+    void Function6d4dd0(Target6d4dd0* a_target);
+    static float Function5d5ba0(Target6d4dd0* a_target);
+    void Function6d4fa0(Target6d4dd0* a_target, float a_value);
 };
 
-extern Actor* playerActor;
+extern Actor* g_actor31df300;

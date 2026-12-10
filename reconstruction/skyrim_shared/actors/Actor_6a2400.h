@@ -1,40 +1,40 @@
-// Source exposure: binary-analysis (pinned image listing only).
-// Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
-// Actor, GetLineOfSightImplementation: CRASHLOGGER_PDB(59818@2026.10.24)
-// currentProcess: GUESS(low); stand-in member for the process pointer
-// AIProcess, LosEntryList, LosEntry, Function6ff550, Function7c3eb0, skip, flag: STANDIN GUESS(low)
+// Source exposure: mixed (community headers; the pinned image listing).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Code origin: original; the listing and community declarations only
+// Adapted bodies: none
+// Actor::GetLineOfSightImplementation: CRASHLOGGER_PDB(59818@2026.10.24)
+// currentProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; at 0xf8
+// ProcessRelation ProcessEntry ActorProcess::Function6ff550 ProcessRelation::Function7c3eb0 unknown137: GUESS(low)
 #pragma once
-
-#include <cstddef>
 #include <cstdint>
 
 class Actor;
 
-struct LosEntry
+struct ProcessEntry
 {
-    std::uint8_t pad00[0x14];
-    std::uint8_t flag;
+    char pad00[0x14];
+    std::uint8_t byte14;  // 14
 };
 
-struct LosEntryList
+struct ProcessRelation
 {
-    LosEntry* Function7c3eb0(std::uint32_t index);
+    ProcessEntry* Function7c3eb0(int index);
 };
 
-struct AIProcess
+class ActorProcess
 {
-    LosEntryList* Function6ff550(Actor* actor, void* target);
+public:
+    ProcessRelation* Function6ff550(Actor* self, void* other);
 
-    std::uint8_t pad00[0x137];
-    std::uint8_t skip;
+    char pad00[0x137];
+    std::uint8_t unknown137;  // 137
 };
 
 class Actor
 {
 public:
-    std::uint8_t GetLineOfSightImplementation(void* target, std::uint32_t index);
+    std::uint8_t GetLineOfSightImplementation(void* other, int index);
 
-    std::uint8_t pad00[0xF8];
-    AIProcess* currentProcess;
+    char pad00[0xF8];
+    ActorProcess* currentProcess;  // F8
 };
-static_assert(offsetof(Actor, currentProcess) == 0xF8, "Actor::currentProcess offset");

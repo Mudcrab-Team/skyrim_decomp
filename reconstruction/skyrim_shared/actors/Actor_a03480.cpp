@@ -1,18 +1,19 @@
-// Source exposure: binary-analysis (pinned image listing only).
-// Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
-// SPDX-License-Identifier: CC0-1.0
-// 0xa03480 Actor::StopCombat_14094D7B0
-// CI hash: 0xa03480 ?StopCombat_14094D7B0@Actor@@SAXPEAVVM@@IPEAV1@@Z
+// Source exposure: mixed (CrashLogger PDB names; the executable's RTTI; community declarations; the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// 0xa03480 papyrus::Actor::StopCombat
+// CI hash: 0xa03480 ?StopCombat@Actor@papyrus@@SAXPEAVVM@@IPEAV1@@Z
 // Adapted bodies: none
 #include "Actor_a03480.h"
 
-void Actor::StopCombat_14094D7B0(VM*, std::uint32_t, Actor* a_actor)
+void papyrus::Actor::StopCombat(VM*, std::uint32_t, ::Actor* a_self)
 {
-    if (a_actor->combatController) {
-        a_actor->combatController->stopped = true;
-    } else if (a_actor == g_player) {
-        a_actor->Unk_E5();
+    CombatController03480* controller = a_self->combatController;
+    if (controller) {
+        controller->stopFlag = true;
+    } else if (a_self == g_actor31df300) {
+        a_self->Unk_E5();
     }
-    a_actor->member70.Function16eaf0(a_actor);
-    a_actor->Function6864b0(false);
+    a_self->extraList.Function16eaf0(a_self);
+    a_self->Function6864b0(0);
 }

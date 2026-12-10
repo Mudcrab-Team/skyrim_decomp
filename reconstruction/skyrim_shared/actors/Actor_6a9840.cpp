@@ -1,18 +1,14 @@
 // Source exposure: binary-analysis (pinned image listing only).
-// Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
-// SPDX-License-Identifier: CC0-1.0
+// Code origin: original, from the pinned image listing; no community name for this function.
 // 0x6a9840 Actor::Function6a9840
-// CI hash: 0x6a9840 ?Function6a9840@Actor@@QEAAIXZ
 // Adapted bodies: none
 #include "Actor_6a9840.h"
 
-std::uint32_t Actor::Function6a9840()
+int Actor::Function6a9840()
 {
-    AIProcess* process = currentProcess;
-    if (process && !process->skip && process->Function6fe000() == 2) {
-        if (currentProcess->Function703320()) {
-            currentProcess->Function6fe650(this);
-        }
+    Controller* c = controller;
+    if (c && !c->flag137 && c->Query1() == 2 && controller->Query2()) {
+        controller->Apply(this);
     }
     return 1;
 }
