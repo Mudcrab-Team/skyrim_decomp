@@ -1,4 +1,4 @@
-// Source exposure: mixed. Drafted by claude-sonnet-5-5 from local instruction listings of the
+// Source exposure: mixed. Reconstructed from local instruction listings of the
 // pinned image, with the class layout from the header beside this file. Names are from CharmedBaryon/CommonLibSSE-NG b93280e (MIT) and meh321's Address Library name list; the powerof3
 // fork (GPL-3.0) uses the same ones. A byte match shows that this source and recipe produce the checked code; it does not verify the community names or that the original source looked like this.
 // 0x3cd8d0 TESNPC::SetObjectVoiceType
@@ -8,7 +8,11 @@
 // 0x3c8c00 TESNPC::HasOverlays
 // 0x3c6150 TESNPC::GetCombatStyle
 // 0x3c9100 TESNPC::SetCombatStyle
+// 0x3c8700 TESNPC::Function3c8700
+// 0x3c87b0 TESNPC::Function3c87b0
 #include "TESNPC.h"
+#include "../../unmapped/support/Obj3e8380.h"
+#include "../../unmapped/support/Obj3cc660.h"
 
 // SetObjectVoiceType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 void TESNPC::SetObjectVoiceType(BGSVoiceType* a_voiceType)
@@ -99,4 +103,87 @@ bool TESNPC::HasOverlays()
 		return playerRace && playerRace != race && overlays;
 	}
 	return originalRace && originalRace != race;
+}
+// Function3c8700: GUESS(low); target 0x3c8700
+std::int32_t TESNPC::Function3c8700(std::uint16_t a_id)
+{
+	std::int32_t result = -1;
+	bool found = false;
+	std::uint16_t id = a_id;
+	struct TintArray {
+		Layer** data;
+		std::uint32_t capacity;
+		std::uint32_t pad;
+		std::uint32_t count;
+	};
+	TintArray* layers = reinterpret_cast<TintArray*>(tintLayers);
+	if (layers) {
+		std::uint32_t i = 0;
+		while (i < layers->count) {
+			Layer* layer = layers->data[i];
+			if (*reinterpret_cast<std::uint16_t*>(reinterpret_cast<std::uint8_t*>(layer) + 4) == id) {
+				result = *reinterpret_cast<std::int32_t*>(layer);
+				found = true;
+			}
+			++i;
+			if (!found) {
+				continue;
+			}
+			return result;
+		}
+		if (found) {
+			return result;
+		}
+	}
+	if (race) {
+		Obj3e8380::Item* item = reinterpret_cast<const Obj3e8380*>(race)->Function3e8380(id);
+		if (item) {
+			std::uint8_t* inner = *reinterpret_cast<std::uint8_t**>(reinterpret_cast<std::uint8_t*>(item) + 0x18);
+			if (inner) {
+				return *reinterpret_cast<std::int32_t*>(inner + 0x30);
+			}
+		}
+	}
+	return result;
+}
+
+// Code origin: original reconstruction from the pinned image listing
+// Function3c87b0: GUESS(low); target 0x3c87b0
+float TESNPC::Function3c87b0(std::uint16_t a_id)
+{
+	float result = 0.0f;
+	bool found = false;
+	std::uint16_t id = a_id;
+	struct TintArray {
+		Layer** data;
+		std::uint32_t capacity;
+		std::uint32_t pad;
+		std::uint32_t count;
+	};
+	TintArray* layers = reinterpret_cast<TintArray*>(tintLayers);
+	if (layers) {
+		std::uint32_t i = 0;
+		while (i < layers->count) {
+			Layer* layer = layers->data[i];
+			if (*reinterpret_cast<std::uint16_t*>(reinterpret_cast<std::uint8_t*>(layer) + 4) == id) {
+				result = static_cast<float>(*reinterpret_cast<std::int8_t*>(reinterpret_cast<std::uint8_t*>(layer) + 8)) * 0.01f;
+				found = true;
+			}
+			++i;
+			if (!found) {
+				continue;
+			}
+			return result;
+		}
+		if (found) {
+			return result;
+		}
+	}
+	if (race) {
+		Obj3e8380::Item* item = reinterpret_cast<const Obj3e8380*>(race)->Function3e8380(id);
+		if (item) {
+			return reinterpret_cast<const Obj3cc660*>(item)->Function3cc660();
+		}
+	}
+	return result;
 }
