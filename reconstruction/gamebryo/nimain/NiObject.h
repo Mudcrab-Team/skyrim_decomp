@@ -64,7 +64,8 @@ public:
 	virtual ~NiRefObject();  // 00
 	virtual void DeleteThis();  // 01
 
-	// IncRefCount, DecRefCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); defined inline, as in NG.
+	// IncRefCount, DecRefCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); defined inline here. NG
+	// defines them out of line, in src/RE/N/NiRefObject.cpp.
 	// The count is a plain word (see _refCount above), so the atomic update takes it as a long.
 	void IncRefCount()
 	{
@@ -74,8 +75,9 @@ public:
 
 	void DecRefCount()
 	{
-		// hot path: the count is updated atomically, and the last release deletes the object; the count is
-		// named, as in the image's releasers (docs/matching-cookbook.md, rule 29)
+		// hot path: the count is updated atomically, and the last release deletes the object. The decremented
+		// value is held in a named local: docs/matching-cookbook.md rule 29 attributes the frame layout of
+		// some functions that inline a release to such a local.
 		const long count = _InterlockedDecrement(reinterpret_cast<volatile long*>(&_refCount));
 		if (count == 0) {
 			DeleteThis();

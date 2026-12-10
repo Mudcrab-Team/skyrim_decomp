@@ -1,6 +1,6 @@
 // Source exposure: mixed (names and declarations from community headers; the listing of the pinned
 // image).
-// Code origin: original reconstruction from the pinned image listing, with names and declarations from the community headers named below.
+// Code origin: original reconstruction from the pinned image listing, with names and declarations from the community headers named in the .h file beside this one.
 // Adapted bodies: none (write "none" when attempt prints no "origin advice" line;
 // otherwise name each adapted body, its upstream file, revision and licence).
 // 0xefbff0 NiGeometryData::GetActiveVertexCount

@@ -1,7 +1,8 @@
 // Source exposure: community-headers (declarations and member names); the forms are checked by compare through their callers.
 // Code origin: adapted from CharmedBaryon/CommonLibSSE-NG b93280e include/RE/N/NiSmartPointer.h (MIT); the adapted bodies are listed on the next line.
-// Adapted bodies: NiPointer::{NiPointer, ~NiPointer, operator=, get, operator->, operator*, operator T*} follow NG include/RE/N/NiSmartPointer.h (MIT); operator=(T*) reads the
-// old pointer before the compare, the order docs/cookbook-notes/73c350-nipointer-cache-old-before-inc.md records.
+// Adapted bodies: NiPointer::{NiPointer, ~NiPointer, get, operator->, operator*} follow NG include/RE/N/NiSmartPointer.h (MIT). NiPointer::operator=(const NiPointer&) is the NG
+// operator of that signature, written here as a call to operator=(T*). NG has no raw-pointer assignment: NiPointer::operator=(T*) is modelled on NG's reset(Y*), and reads the
+// old pointer before the compare, the order docs/cookbook-notes/73c350-nipointer-cache-old-before-inc.md records. NiPointer::operator T* is original to this project; NG has no implicit conversion to T*.
 // ~NiPointer and operator* are also similar to the sibling bodies below, which were not opened while writing them.
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 (similar body: NiPointer::~NiPointer, not opened)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:2513 (similar body: NiPointer::~NiPointer, not opened)
@@ -14,7 +15,8 @@
 // A smart pointer that holds one reference to an object counted by NiRefObject
 // (gamebryo/nimain/NiObject.h) or BSHandleRefObject (bscore/BSHandleRefObject.h). T needs
 // IncRefCount and DecRefCount only where a member that uses them is instantiated.
-// Include this header; do not declare NiPointer again in a unit.
+// Include this header; do not declare NiPointer again in a unit. NiObjectNET.h still declares an older
+// copy (member `pointer`); it is the next one to move onto this header.
 template <class T>
 class NiPointer
 {
