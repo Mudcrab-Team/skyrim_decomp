@@ -1,9 +1,10 @@
-// Source exposure: mixed (the pinned image listing and RTTI; CrashLogger PDB boundaries and names; CommonLibSSE-NG declarations; meh321 Address Library names).
+// Source exposure: mixed (the pinned image listing, RTTI and Havok reflection data; CrashLogger PDB boundaries and names; CommonLibSSE-NG declarations; meh321 Address Library names).
 // Boundary source: CRASHLOGGER_PDB(59818@2026.10.24)
 // Code origin: original custom-allocator deleting-destructor template.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // HavokRouterTeardownDeallocators, Delete_ method prefix: GUESS(low) STANDIN
 // Class names in the method names: EXE_RTTI
+// hkBaseObject: EXE_RTTI STANDIN; declared in bshavok/hkReferencedObject_aa26b0.h
 // Adapted bodies: none
 // 0xaa2d70 HavokRouterTeardownDeallocators::Delete_hkReferencedObjectLock
 // CI hash: 0xaa2d70 ?Delete_hkReferencedObjectLock@HavokRouterTeardownDeallocators@@SAPEAXPEAUhkReferencedObjectLockLayout@@I@Z
@@ -85,7 +86,7 @@
 
 // guess: where a body stores two tables for one offset, the first belongs to the derived
 // destructor and the second to the base destructor that is inlined after it.
-// The explicit hkBaseObject destructor call is that base store for the hkReferencedObject classes.
+// Where only the base table is stored, the explicit hkBaseObject destructor call is that store.
 
 // guess: the CrashLogger PDB names some of these functions as the class destructor (Class::dtor).
 // This unit writes each one as a static Delete_ method that takes the object and the delete flags,
@@ -94,7 +95,7 @@
 // guess: scalar deleting destructor of hkReferencedObjectLock; deletes the critical section at +0x28, destroys the base, then frees the object if asked.
 void* HavokRouterTeardownDeallocators::Delete_hkReferencedObjectLock(hkReferencedObjectLockLayout* object, unsigned int flags)
 {
-    DeleteCriticalSectionSlot17c8248(&object->criticalSection28);
+    DeleteCriticalSectionSlot17c8248(&object->criticalSection28.m_section_0);
     object->hkBaseObject::~hkBaseObject();
     return FreeTeardownObject(object, flags);
 }
@@ -116,10 +117,10 @@ void* HavokRouterTeardownDeallocators::Delete_hkbBlenderGeneratorChild(hkbBlende
     return FreeTeardownObject(object, flags);
 }
 
-// guess: scalar deleting destructor of hkbEvaluateHandleModifier; destroys the member at +0x90, releases the reference at +0x50, destroys the string at +0x38, runs a cleanup on the whole object, then frees the object if asked.
+// guess: scalar deleting destructor of hkbEvaluateHandleModifier; destroys the handle at +0x90, releases the reference at +0x50, destroys the string at +0x38, runs a cleanup on the whole object, then frees the object if asked.
 void* HavokRouterTeardownDeallocators::Delete_hkbEvaluateHandleModifier(hkbEvaluateHandleModifierLayout* object, unsigned int flags)
 {
-    object->unk90.hkBaseObject::~hkBaseObject();
+    object->oldHandle.hkbHandleLayout::~hkbHandleLayout();
     ReleaseReference(object->reference50);
     hkStringPtr_Destroy(&object->string38);
     hkbBindable_Destroy(object);
@@ -220,21 +221,17 @@ void* HavokRouterTeardownDeallocators::Delete_hkpTriSampledHeightFieldBvTreeShap
     return FreeTeardownObject(object, flags);
 }
 
-// guess: scalar deleting destructor of hkpAction; stores a class table, destroys the string at +0x28, destroys the base, then frees the object if asked.
+// guess: scalar deleting destructor of hkpAction; runs the class destructor, which destroys the string at +0x28, then frees the object if asked.
 void* HavokRouterTeardownDeallocators::Delete_hkpAction(hkpActionLayout* object, unsigned int flags)
 {
-    StoreTable(object, hkpAction_vftable);
-    hkStringPtr_Destroy(&object->name);
-    object->hkBaseObject::~hkBaseObject();
+    object->hkpActionLayout::~hkpActionLayout();
     return FreeTeardownObject(object, flags);
 }
 
-// guess: scalar deleting destructor of hkpConstraintChainInstanceAction; stores a class table, destroys the string at +0x28, destroys the base, then frees the object if asked.
+// guess: scalar deleting destructor of hkpConstraintChainInstanceAction; runs the inherited hkpAction destructor, which destroys the string at +0x28, then frees the object if asked.
 void* HavokRouterTeardownDeallocators::Delete_hkpConstraintChainInstanceAction(hkpConstraintChainInstanceActionLayout* object, unsigned int flags)
 {
-    StoreTable(object, hkpAction_vftable);
-    hkStringPtr_Destroy(&object->name);
-    object->hkBaseObject::~hkBaseObject();
+    object->hkpConstraintChainInstanceActionLayout::~hkpConstraintChainInstanceActionLayout();
     return FreeTeardownObject(object, flags);
 }
 
