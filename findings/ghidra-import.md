@@ -211,7 +211,3 @@ For build sse-steam-1-7-104, acceptance was revoked for 0x1ef250, 0x241b90, 0x28
 ### 2026-11-15 — F068 source-approval revocation
 
 For build sse-steam-1-7-104, acceptance was revoked for 0x1ef430, 0x2420e0, 0x280f10, 0x2861e0, 0x29e1f0, 0x2fbf50, 0x31c350, 0x398b50, 0x39c610, 0x3cd9e0, 0x3e0cc0, 0x485830, 0x4b8c50, 0x5b9a40, 0x5b9bd0, 0x5eba40, 0x5ebbd0, 0x60b2e0, 0x6309a0, 0x63e1e0. Fresh independent strong review directly confirmed the same unsupported noinline append helper on the active removal path in every family member. This invalidates source-plausibility approval, not the historical comparator results. These entries return to mapped. Historical reports and approvals remain in git history. Corrected source, fresh required reviews and comparisons are needed before reacceptance.
-
-### 2026-12-10 — F063/F068 corrected source proposed
-
-The corrected units remove the `noinline` append. Each unit now holds the visible append body and both members of one instantiation. `Find` reads elements through an index iterator, not through the in-loop alias locals for which #1746 was closed. Method, local comparator results and limits: `findings/locked-array-event-sinks.md`. This is not reacceptance. The fresh reviews and the second-host comparison are still required.

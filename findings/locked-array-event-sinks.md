@@ -1,6 +1,6 @@
 # Finding: locked event-sink Add/Remove without a noinline append
 
-Status: HYPOTHESIS (one-host local comparator evidence; second-host comparison and family review pending)
+Status: HYPOTHESIS (one-host local comparator evidence; the tested source is not in the tree)
 Author / human operator: Taylor Turner
 AI assistance / model: Claude Opus 5.5 (`claude-opus-5-5`)
 Date (UTC): 2026-12-10
@@ -11,6 +11,14 @@ Sources and immutable revisions / licenses: CharmedBaryon/CommonLibSSE-NG@b93280
 Name provenance: GUESS
 Confidence: medium (compiled code); low (names and ownership)
 
+## Current state
+
+PR #2143 merged on 2026-12-10, while this work was in review. `main` now records all 181 functions
+below as `matched`. Its units keep the `__declspec(noinline)` `Push` and the two alias locals in
+`Find`. The source tested in this note is not merged and does not replace those units. It is at commit
+`7b037d844606c475ea1624c5afcb712703282797`, in the history of PR #2111. The author self-review of
+that commit rejected `ArrayIterator` (see "Reviewer and outcome"). This note keeps the measurements.
+
 ## Question and method
 
 On 2026-11-15 the F063 and F068 approvals were revoked (`findings/ghidra-import.md`, "F063
@@ -18,7 +26,7 @@ source-approval revocation" and "F068 source-approval revocation"). The reason: 
 `__declspec(noinline)` append (`Push`) whose only stated purpose was to keep the call boundary.
 
 Question: is there a source shape without a match-forcing construct that still compiles to the
-same Add and Remove bytes? Method: edit the units on `main`, compile with the pinned recipe
+same Add and Remove bytes? Method: edit the units then on `main`, compile with the pinned recipe
 (`msvc-19.16.27054-o2`) and run `./sr compare` on this Mac under Wine.
 
 ## Observations
@@ -54,7 +62,7 @@ same Add and Remove bytes? Method: edit the units on `main`, compile with the pi
 
 ## Interpretation and alternatives
 
-The new shape:
+The tested shape:
 
 - `Push` is an ordinary in-class member with the body of the separately matched append: it
   returns the index and copies through `CopyRange`. There is no `noinline`, no attribute and no
@@ -75,6 +83,9 @@ separate objects too.
 
 ## Reproduction and sanitized evidence
 
+The units and commands below apply to the tree at commit
+`7b037d844606c475ea1624c5afcb712703282797`, not to `main`.
+
 Units: `reconstruction/unmapped/buffers/LockedSource_F063_<add rva>.{h,cpp}` and
 `LockedArray_<add rva>.h`. The pair units name both RVAs in their marker lines. After the hex
 suffixes are replaced, the 86 pair units are byte-identical, and so are the 9 single units and
@@ -90,12 +101,11 @@ Local result (this Mac, 2026-12-10): F063 95/95 and F068 86/86 pass, 181/181.
 
 ## Negative results and limitations
 
-- One host only (this Mac, Wine). The pull request's Windows compile and the bot's comparison
-  supply the second host.
-- `tools/locked_array_template_v1.py` and `tools/locked_array_population.py` still emit the revoked
-  shape and the old per-RVA layout. They also predate the subsystem move (#260) and the SPDX header
-  form, so they do not reproduce `main` today. The units here were transformed from `main`
-  mechanically. A generator update is a separate tooling change.
+- One host only (this Mac, Wine). No second-host comparison exists: the pull request's Windows
+  `hash` job refused the change in its prepare step, so it did not compile the units.
+- `tools/locked_array_template_v1.py` and `tools/locked_array_population.py` emit the `noinline`
+  append and the old per-RVA layout. They also predate the subsystem move (#260) and the SPDX header
+  form. The tested units were transformed from the units then on `main` mechanically.
 - `ArrayIterator` is a guess. Nothing in the binary shows a separate type; the evidence is only that
   this element-access path compiles to the target and the plain subscript does not. A reviewer can
   judge it a match-forcing construct; the plain-subscript sizes above are the fallback evidence.
@@ -104,6 +114,11 @@ Local result (this Mac, 2026-12-10): F063 95/95 and F068 86/86 pass, 181/181.
 
 ## Reviewer and outcome
 
-Pending. The family needs the review that `docs/verification.md` ("Families") describes: the
-exemplar pair (0x1ef250 Add, 0x1ef430 Remove) and the first 20 members by RVA, then a seeded random
-sample of the rest.
+The author self-review of commit `7b037d844606c475ea1624c5afcb712703282797` (`claude-opus-5-5`,
+fresh context) returned not-ready. It judged `ArrayIterator` to be the pair of alias locals for
+which #1746 was closed, moved into a struct. It judged the visible `Push` acceptable. A later search
+of 30 local compares on 0x1ef250 and 0x1ef430 found no natural `Find` that passes: the closest shapes
+have the correct size and differ in 6 rows. No independent family review of this source took place.
+
+An open question for a later change: observations 3 and 4 show a way to remove the `noinline`
+attribute, but a natural `Find` shape is still unknown.
