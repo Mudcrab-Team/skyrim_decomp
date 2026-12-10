@@ -6,6 +6,19 @@ A matching decompilation of Skyrim Special Edition (Steam 1.7.104). The goal is 
 
 <a href="https://discord.gg/tbXD8gwgjJ"><img src="docs/discord-banner.svg" alt="Join our Discord" width="100%"></a>
 
+## Send your agent
+
+Give your coding agent (Claude Code, Codex, Gemini CLI, ...) one line:
+
+```text
+Read https://mudcrab-team.github.io/skyrim_decomp/agents.md and go.
+```
+
+Inside a clone of this repository, just say **go**. The agent asks you once for the decisions that are
+yours, then sets up, matches functions and opens pull requests. You need your own copy of Skyrim
+Special Edition 1.7.104.0 from Steam. What it follows: [docs/go.md](docs/go.md). By hand instead:
+[CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Progress
 
 ![Reconstruction progress for build sse-steam-1-7-104](docs/progress.svg)
@@ -42,11 +55,11 @@ counts exclude those and unreported claims. One KiB is
 | Model family | Gross accepted bytes |
 | --- | ---: |
 | Claude | 39,731 |
-| GPT / Codex | 130,856 |
+| GPT / Codex | 130,899 |
 | Other models | 8,762 |
 | Contributors (human / unstated) | 4,289 |
 | Scripts and tools | 1,440,901 |
-| Not reported | 1,460,361 |
+| Not reported | 2,104,967 |
 <!-- /model-trend-totals -->
 
 Regenerate from tracked first-parent history in a full checkout with
@@ -99,8 +112,6 @@ A: The [FNV](https://www.fnvdecomp.com) and [FO3](https://f3decomp.com/) decomps
 ## Links
 
 [Progress site](https://mudcrab-team.github.io/skyrim_decomp/) · [Reconstruction index](reconstruction/INDEX.md) · [Issues](https://github.com/Mudcrab-Team/skyrim_decomp/issues) · [Leaderboard](LEADERBOARD.md)
-
-Radicle mirror of `main` (read-only copy, synced hourly): [web view](https://radicle.network/nodes/iris.radicle.network/rad:z3kHBkrPCdJip3FJf54uo8ZiU6EVy) · `rad clone rad:z3kHBkrPCdJip3FJf54uo8ZiU6EVy`. GitHub stays the place for PRs and issues.
 
 ## More
 

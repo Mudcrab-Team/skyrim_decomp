@@ -13,8 +13,6 @@
 // CI hash: 0xee1c70 ?InsertChildAt@NiNode@@UEAAXIPEAVNiAVObject@@@Z
 // 0xee2030 NiNode::DetachAllChildren
 // CI hash: 0xee2030 ?DetachAllChildren@NiNode@@QEAAXXZ
-// 0xee2420 NiNode::UpdateControllers
-// CI hash: 0xee2420 ?UpdateControllers@NiNode@@UEAAXAEAVNiUpdateData@@@Z
 // 0xee2680 NiNode::UpdateSelectedDownwardPass
 // CI hash: 0xee2680 ?UpdateSelectedDownwardPass@NiNode@@UEAAXAEAVNiUpdateData@@I@Z
 // 0xee2920 NiNode::UpdateWorldBound
@@ -95,17 +93,6 @@ void NiNode::DetachAllChildren()
     children._size = 0;
 }
 
-void NiNode::UpdateControllers(NiUpdateData& a_data)
-{
-    UpdateObjectControllers(a_data);
-    std::uint32_t count = children.GetSize();
-    for (std::uint32_t i = 0; i < count; ++i) {
-        NiAVObject* child = children.GetAt(i);
-        if (child) {
-            child->UpdateControllers(a_data);
-        }
-    }
-}
 
 void NiNode::UpdateSelectedDownwardPass(NiUpdateData& a_data, std::uint32_t a_arg2)
 {
