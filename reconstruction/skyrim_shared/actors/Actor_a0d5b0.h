@@ -1,6 +1,6 @@
 // Source exposure: binary-analysis (pinned image listing only).
 // Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Actor, ExtraList, ReadLockGuard, flags, extraList, lock, HasExtra, LockForRead, FlagIsSet: GUESS(low); stand-in members and classes
 // BSReadWriteLock, UnlockForRead: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // IsBeingRidden: CRASHLOGGER_PDB(59818@2026.10.24); the name there is papyrus::Actor::IsBeingRidden
