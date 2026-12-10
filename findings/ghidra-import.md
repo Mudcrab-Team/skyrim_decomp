@@ -214,4 +214,4 @@ For build sse-steam-1-7-104, acceptance was revoked for 0x1ef430, 0x2420e0, 0x28
 
 ### 2026-12-10 — F063/F068 corrected source proposed
 
-The corrected units remove the `noinline` append. Each unit now holds the visible append body and both members of one instantiation. Method, local comparator results and limits: `findings/locked-array-event-sinks.md`. This is not reacceptance. The fresh reviews and the second-host comparison are still required.
+The corrected units remove the `noinline` append. Each unit now holds the visible append body and both members of one instantiation. `Find` reads elements through an index iterator, not through the in-loop alias locals for which #1746 was closed. Method, local comparator results and limits: `findings/locked-array-event-sinks.md`. This is not reacceptance. The fresh reviews and the second-host comparison are still required.
