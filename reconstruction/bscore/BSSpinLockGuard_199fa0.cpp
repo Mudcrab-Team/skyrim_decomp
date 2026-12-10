@@ -1,15 +1,17 @@
 // Source exposure: mixed (community headers; Fallout 4 PDB names; the pinned image listing).
 // Code origin: adapted in part; both functions follow the cited community bodies.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x1b4d80 BSSpinLock::Lock
 // 0x199fa0 BSSpinLockGuard::BSSpinLockGuard
 // CI hash: 0x1b4d80 ?Lock@BSSpinLock@@QEAAXI@Z
 // CI hash: 0x199fa0 ??0BSSpinLockGuard@@QEAA@AEAVBSSpinLock@@@Z
-// Adapted bodies: BSSpinLock::Lock and BSSpinLockGuard::BSSpinLockGuard from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp (MIT); Lock is restructured so that its sleep step sits in BSSafeSleep::Sleep.
+// Adapted bodies: BSSpinLock::Lock and BSSpinLockGuard::BSSpinLockGuard from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp (MIT). The constructor body is unchanged. Changes in Lock: the owner path returns early instead of using else; the nested loop with a break is two loops in sequence with a success flag; the sleep step and its counter are in BSSafeSleep, declared before the first acquire; the first longer sleep comes one iteration later and the counter stops at the threshold; the Win32 interlocked calls are MSVC intrinsics with volatile long casts; the members are not declared volatile; the thread id local is renamed and const.
+// BSSpinLock::Lock, a_pauseAttempts: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // currentThread, sleeper: SYMBOLS(fo4-pdb)
 // attempts: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // acquired: GUESS(low)
-#include "BSSpinLock_1b4d80.h"
+#include "BSSpinLockGuard_199fa0.h"
 
 #include <intrin.h>
 
@@ -45,7 +47,8 @@ void BSSpinLock::Lock(std::uint32_t a_pauseAttempts)
     _mm_sfence();  // store fence after the owner is written
 }
 
-// guess: the constructor of the community lock guard; it stores the lock and takes it with no pause attempts.
+// guess: the constructor of the community lock guard. It stores the lock and calls Lock with a pause count of zero;
+// a contended Lock still pauses and retries once before it first sleeps.
 BSSpinLockGuard::BSSpinLockGuard(BSSpinLock& a_lock) :
     _lock(a_lock)
 {
