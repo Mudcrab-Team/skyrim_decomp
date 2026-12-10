@@ -166,7 +166,7 @@ public:
 
 class NiAVObject : public NiObjectNET {
 public:
-	// NiAVObject::~NiAVObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); out of line (0xee1250), so derived
+	// NiAVObject::~NiAVObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); out of line (slot 0 target), so derived
 	// destructors call it instead of releasing the members themselves
 	~NiAVObject() override;  // 00
 	bool RegisterStreamables(NiStream& a_stream) override;  // 1A

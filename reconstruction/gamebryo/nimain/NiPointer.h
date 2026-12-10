@@ -1,5 +1,5 @@
 // Source exposure: community-headers (declarations and member names); the forms are checked by compare through their callers.
-// Code origin: original; the member set and names follow CharmedBaryon/CommonLibSSE-NG b93280e include/RE/N/NiSmartPointer.h (MIT).
+// Code origin: adapted from CharmedBaryon/CommonLibSSE-NG b93280e include/RE/N/NiSmartPointer.h (MIT); the adapted bodies are listed on the next line.
 // Adapted bodies: NiPointer::{NiPointer, ~NiPointer, operator=, get, operator->, operator*, operator T*} follow NG include/RE/N/NiSmartPointer.h (MIT); operator=(T*) reads the
 // old pointer before the compare, the order docs/cookbook-notes/73c350-nipointer-cache-old-before-inc.md records.
 // ~NiPointer and operator* are also similar to the sibling bodies below, which were not opened while writing them.

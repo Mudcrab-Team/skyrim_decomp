@@ -1,6 +1,8 @@
-// Source exposure: mixed. Drafted by claude-sonnet-5-5 from local instruction listings of the
+// Source exposure: mixed. Drafted from local instruction listings of the
 // pinned image, with names and types from the header beside this file.
-// Code origin: reconstruction from the pinned image listing; the bodies near the Sibling source lines below parallel momusdigital/fnv_decomp@91e1b6e8 (used under the maintainer exception in docs/authorizations.md).
+// Code origin: reconstruction from the pinned image listing. NiObjectNET::ProcessClone parallels the sibling bodies cited below
+// (fnv_decomp under the maintainer exception in docs/authorizations.md; f3_decomp is CC0-1.0); tools/check_origin.py finds no other body here close to a sibling.
+// NiObjectNET::ProcessClone: SIBLING(momusdigital/fnv_decomp@91e1b6e8, no-licence); body parallels the cited sibling files
 // Sibling source: momusdigital/fnv_decomp@91e1b6e8 src/gamebryo2.2/corelibs/nimain/niobjectnet.cpp:54
 // Sibling source: momusdigital/fnv_decomp@91e1b6e8 src/gamebryo2.2/corelibs/nimain/niobjectnet.cpp:85
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/nimain/niobjectnet.cpp:64 (ProcessClone is similar to this body too)

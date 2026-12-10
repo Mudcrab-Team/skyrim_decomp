@@ -64,17 +64,17 @@ public:
 	virtual ~NiRefObject();  // 00
 	virtual void DeleteThis();  // 01
 
-	// IncRefCount, DecRefCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); inline in every caller.
+	// IncRefCount, DecRefCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); defined inline, as in NG.
 	// The count is a plain word (see _refCount above), so the atomic update takes it as a long.
 	void IncRefCount()
 	{
-		// hot path: references are taken from several engine threads at once
+		// hot path: the count is updated atomically
 		_InterlockedIncrement(reinterpret_cast<volatile long*>(&_refCount));
 	}
 
 	void DecRefCount()
 	{
-		// hot path: the thread that drops the last reference deletes the object; the count is
+		// hot path: the count is updated atomically, and the last release deletes the object; the count is
 		// named, as in the image's releasers (docs/matching-cookbook.md, rule 29)
 		const long count = _InterlockedDecrement(reinterpret_cast<volatile long*>(&_refCount));
 		if (count == 0) {
