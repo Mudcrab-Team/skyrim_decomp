@@ -802,7 +802,8 @@ def candidate_starts(gaps, text_rva, text, pdata_begins, pointer_targets, chaine
     heuristics for a non-padding byte on a 16-byte boundary: `island` (right after an int3) and
     `adjacent` (right after a row that ends on the boundary, so no padding separates them). Both
     heuristics skip a start that opens with two image-relative pointers to code shortly before it,
-    as a switch table does. No source lists an address in `chained`. Each address is listed once."""
+    as a switch table does. No source lists an address in `chained` or one whose first byte is
+    padding. Each address is listed once."""
     starts = [a for a, _ in gaps]
 
     def uncovered(x):
@@ -830,7 +831,7 @@ def candidate_starts(gaps, text_rva, text, pdata_begins, pointer_targets, chaine
     for source, found in (('pdata', pdata_begins), ('reloc', pointer_targets), ('island', islands),
                           ('adjacent', adjacent)):
         for rva in sorted(set(found)):
-            if rva not in seen and uncovered(rva):
+            if rva not in seen and uncovered(rva) and text[rva - text_rva] not in PADDING:
                 seen.add(rva)
                 out.append((rva, source))
     return out

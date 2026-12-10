@@ -119,9 +119,12 @@ of them no reference is found at all. To add them, work on a **private copy** of
 python3 tools/ghidra/build_function_table.py --config <config> --out <dir> --rerun-ghidra \
     --rerun-disasm --write-candidates <dir>/candidates.txt        # exits 1 while bytes are unexplained
 JAVA_HOME=<java_home> <analyze_headless> <copy> <project_name> -process <program> -noanalysis \
-    -scriptPath tools/ghidra -postScript CreateFunctions.java <dir>/candidates.txt <dir>/created.tsv
+    -scriptPath tools/ghidra -postScript CreateFunctions.java <dir>/candidates.txt <dir>/created-<n>.tsv
 python3 tools/ghidra/build_function_table.py --config <config> --out <dir> --rerun-ghidra --rerun-disasm
 ```
+
+Give each pass its own result file (`created-1.tsv`, `created-2.tsv`, ...). With `--write-scope`, pass
+every one of them, one `--created <file>` each, so the method text counts all created functions.
 
 The candidates are `.pdata` begins, DIR64 relocation targets and, as byte heuristics, code on a
 16-byte boundary right after an int3 or right after a function that ends on that boundary. Ghidra's

@@ -321,6 +321,12 @@ class ReconciliationTests(unittest.TestCase):
         self.assertEqual(bft.candidate_starts(gaps, 0x1000, text, begins, [0x1010], chained),
                          [(0x1020, 'pdata')])
 
+    def test_no_source_takes_a_start_on_a_padding_byte(self):
+        # 0x1010 and 0x1018 hold int3 fill; a .pdata begin or a relocated pointer there is not a start.
+        text = b'\x11' * 16 + b'\xcc' * 16 + b'\x11' * 16
+        found = bft.candidate_starts([(0x1010, 0x1030)], 0x1000, text, [0x1010], [0x1018, 0x1020])
+        self.assertEqual(found, [(0x1020, 'reloc')])
+
     def test_funclet_size_runs_to_its_pdata_end(self):
         self.assertEqual(bft.funclet_size(0x1000, 10, [(0x1000, 0x100a)], (0x1018, 0)), 24)
         self.assertEqual(bft.funclet_size(0x1000, 10, [(0x1000, 0x100a)], None), 10)
