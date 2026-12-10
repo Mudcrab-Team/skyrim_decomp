@@ -1,7 +1,9 @@
 // Source exposure: mixed (local pinned-image analysis and community PDB facts).
-// Code origin: original reconstruction from the contributor-owned image; smart-pointer release helpers adapted from sibling sources cited in header.
-// Adapted bodies: NiPointer::operator=, NiRefObject::IncRefCount, NiRefObject::DecRefCount (fnv_decomp/f3_decomp CC0-1.0, cited in header).
+// Code origin: reconstructed from the contributor-owned image with adapted sibling helpers declared in header.
+// Adapted bodies: NiPointer::operator=, NiRefObject::IncRefCount, NiRefObject::DecRefCount (declared in header).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// NiPointer::operator=, NiRefObject::IncRefCount, NiRefObject::DecRefCount: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// NiPointer::operator=, NiRefObject::IncRefCount, NiRefObject::DecRefCount: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
 // 0x2485d0 LocalMapCullingProcess::RenderLocalMap
 // CI hash: 0x2485d0 ?RenderLocalMap@LocalMapCullingProcess@@QEAAXXZ
 #include "BSCullingProcess_2485d0.h"

@@ -1,10 +1,12 @@
 // Source exposure: mixed (local pinned-image analysis and community PDB facts).
 // Code origin: original reconstruction from the contributor-owned image.
 // Adapted bodies: none.
+// SPDX-License-Identifier: CC0-1.0
 // 0x1520a10 BSShaderAccumulator::RenderFirstPersonViewPasses
 // CI hash: 0x1520a10 ?RenderFirstPersonViewPasses@BSShaderAccumulator@@QEAA_NPEAUNiCamera@@@Z
 #include "BSShaderAccumulator_1520a10.h"
 
+// Renders a single geometry group either via its own pass list or the batch renderer.
 inline void BSShaderAccumulator::RenderGeometryGroup(int index, std::uint32_t renderFlags)
 {
     const std::uint32_t lastPass = 0x5C006074u;
@@ -18,6 +20,7 @@ inline void BSShaderAccumulator::RenderGeometryGroup(int index, std::uint32_t re
     }
 }
 
+// Renders queued first-person geometry groups with adjusted depth range and render states.
 bool BSShaderAccumulator::RenderFirstPersonViewPasses(NiCamera* viewCamera)
 {
     NiCamera* savedCamera = camera;

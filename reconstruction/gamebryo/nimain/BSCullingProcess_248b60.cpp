@@ -1,6 +1,7 @@
 // Source exposure: mixed (local pinned-image analysis and community PDB facts).
-// Code origin: original reconstruction from the contributor-owned image; smart-pointer release helpers adapted from sibling sources declared in the header.
+// Code origin: reconstructed from the contributor-owned image with adapted sibling helpers declared in header.
 // Adapted bodies: NiPointer::operator=, NiRefObject::IncRefCount, NiRefObject::DecRefCount, NiPoint3::operator= (declared in header).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x248b60 LocalMapCullingProcess::PopulateLocalMapScene
 // CI hash: 0x248b60 ?PopulateLocalMapScene@LocalMapCullingProcess@@QEAAXXZ
 // Cookbook: 0x248b60 29

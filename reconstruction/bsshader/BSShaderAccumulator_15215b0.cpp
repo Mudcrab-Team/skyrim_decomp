@@ -4,13 +4,10 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSShaderAccumulator, BSBatchRenderer, BSShader, BSShaderProperty, BSRenderPass, BSGeometry, BSSpinLock, DrawCollectedLodLandscapeGeometry, ClearBSShaders, MakeRenderPass, SetupAndDrawPass, ClearRenderPass, BSGraphics::GetThreadRenderContextLock, shaderProperty, passEnum, itemsList, numItems, items, currItem: CRASHLOGGER_PDB(59818@2026.10.24)
 // Lock, Unlock, next, item: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// owningThread, lockCount, RenderLockGuard, GeometryList, RemoveAll: GUESS(low)
+// owningThread, lockCount, RenderLockGuard, GeometryList, RemoveHead: GUESS(low)
 // 0x15215b0 BSShaderAccumulator::DrawCollectedLodLandscapeGeometry
 // CI hash: 0x15215b0 ?DrawCollectedLodLandscapeGeometry@BSShaderAccumulator@@QEAAXXZ
 #include "BSShaderAccumulator_15215b0.h"
-
-extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
-extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
 inline void BSSpinLock::Lock(std::uint32_t pauseAttempts)
 {
@@ -80,6 +77,7 @@ inline RenderLockGuard::~RenderLockGuard()
     lock->Unlock();
 }
 
+// Draws all collected LOD landscape geometry entries under the render context lock and clears the list.
 void BSShaderAccumulator::DrawCollectedLodLandscapeGeometry()
 {
     ClearBSShaders(false);

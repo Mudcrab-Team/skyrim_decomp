@@ -1,12 +1,13 @@
 // Source exposure: mixed (local pinned-image analysis and community-generated names and layouts).
-// Code origin: original reconstruction from local observations.
-// Adapted bodies: AutoMemContext ctor/dtor (f3_decomp CC0-1.0).
+// Code origin: reconstructed from local observations with adapted sibling helpers below.
+// Adapted bodies: AutoMemContext::AutoMemContext, AutoMemContext::~AutoMemContext (momusdigital/f3_decomp@f5bac1b5, CC0-1.0).
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_005e0000_o2.cpp:27019 (allocation-context save and install).
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/fallout/ai/combat/explosion_o2_variant.cpp:386 (allocation-context restore).
 // SPDX-License-Identifier: CC0-1.0
+// AutoMemContext::AutoMemContext, AutoMemContext::~AutoMemContext: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
 // 0x155e1c0 BSBatchRenderer::BSBatchRenderer
 // CI hash: 0x155e1c0 ??0BSBatchRenderer@@QEAA@I@Z
-// PDB prototype lists only `this`; the binary reads the maxPass argument in edx.
+// PDB prototype omits the maxPass parameter required by the switch body.
 #include "BSBatchRenderer_155e1c0.h"
 
 class AutoMemContext {

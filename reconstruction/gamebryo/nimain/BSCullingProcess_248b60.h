@@ -1,5 +1,6 @@
 // Source exposure: mixed (local pinned-image analysis and community PDB facts).
-// Code origin: original reconstruction from the contributor-owned image; smart-pointer release helpers adapted from sibling sources below.
+// Code origin: reconstructed from the contributor-owned image with adapted sibling helpers below.
+// Adapted bodies: NiPointer::operator=, NiRefObject::IncRefCount, NiRefObject::DecRefCount, NiPoint3::operator= (momusdigital/fnv_decomp@2b07cb3e, momusdigital/f3_decomp@f5bac1b5, CC0-1.0).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSCullingProcess, LocalMapCullingProcess, LocalMapCamera, NiNode, NiAVObject, NiRefObject, NiPointer, NiPoint3, NiMatrix3, NiTransform, NiBound, NiUpdateData, TES, GridCellArray, TESObjectCELL, TESWorldSpace, MemoryManager, EnsureInit, Allocate, Get, GetSkyCell, cullingProcess, gridCells, interiorCell, worldSpace, length, cellState, maxExtent, minExtent, camera, unk30358: CRASHLOGGER_PDB(59818@2026.10.24)
 // DeleteThis, IncRefCount, DecRefCount, local, world, previousWorld, worldBound, flags, center, radius, rotate, translate, scale, parent, parentIndex, collisionObject, name, controllers, extra, extraDataSize, userData, fadeAmount, lastUpdatedFrameCounter, unk108, flags02, unk10A, time, x, y, z, entry: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

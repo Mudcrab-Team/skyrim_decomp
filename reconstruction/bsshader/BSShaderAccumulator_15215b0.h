@@ -1,6 +1,6 @@
 // Source exposure: mixed (local pinned-image analysis and labelled declarations).
 // Code origin: reconstructed from the local listing and the sources named below.
-// Adapted bodies: BSSpinLock::Lock, BSSpinLock::Unlock (CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp, MIT).
+// Adapted bodies: BSSpinLock::Lock, BSSpinLock::Unlock (defined in BSShaderAccumulator_15215b0.cpp; CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp, MIT).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSShaderAccumulator, BSBatchRenderer, BSShader, BSShaderProperty, BSRenderPass, BSGeometry, BSSpinLock, DrawCollectedLodLandscapeGeometry, ClearBSShaders, MakeRenderPass, SetupAndDrawPass, ClearRenderPass, BSGraphics::GetThreadRenderContextLock, shaderProperty, passEnum, itemsList, numItems, items, currItem: CRASHLOGGER_PDB(59818@2026.10.24)
 // Lock, Unlock, next, item: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -10,6 +10,9 @@
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
+
+extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
+extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
 class BSShaderProperty;
 class BSGeometry;

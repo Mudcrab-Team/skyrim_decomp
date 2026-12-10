@@ -1,6 +1,7 @@
 // Source exposure: mixed (local pinned-image analysis and community PDB facts).
-// Code origin: original reconstruction from the contributor-owned image.
+// Code origin: reconstructed from the contributor-owned image with adapted community spinlock helpers declared in header.
 // Adapted bodies: BSSpinLock::Lock and BSSpinLock::Unlock (declared in header).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0xfee1d0 BSCullingProcess::AccumulateGeometry
 // CI hash: 0xfee1d0 ?AccumulateGeometry@BSCullingProcess@@QEAAXPEAUBSShaderAccumulator@@@Z
 #include "BSCullingProcess_fee1d0.h"

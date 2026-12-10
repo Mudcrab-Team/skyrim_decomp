@@ -1,8 +1,11 @@
 // Source exposure: mixed (local pinned-image analysis and community-generated names and layouts).
-// Code origin: original reconstruction from local observations.
-// Adapted bodies: AutoMemContext ctor/dtor (f3_decomp CC0-1.0, cited in .cpp).
+// Code origin: reconstructed from local observations with adapted sibling helpers declared in .cpp.
+// Adapted bodies: AutoMemContext::AutoMemContext, AutoMemContext::~AutoMemContext (momusdigital/f3_decomp@f5bac1b5, CC0-1.0).
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_005e0000_o2.cpp:27019
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/fallout/ai/combat/explosion_o2_variant.cpp:386
 // SPDX-License-Identifier: CC0-1.0
 // BSBatchRenderer, GeometryGroup, ClearAllRenderPasses, renderPass, renderPassMap, activePassIndexList, currentFirstPass, autoClearPasses, geometryGroups, alphaGroup, flags, batchRenderer, unk100, AutoMemContext: CRASHLOGGER_PDB(59818@2026.10.24)
+// AutoMemContext::AutoMemContext, AutoMemContext::~AutoMemContext: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
 // RenderPassArrayAllocator, RenderPassArrayBase, RenderPassArray, RenderPassMap, PassIndexNode, MemoryManager, EnsureInitialized, Allocate, g_memoryContext_tls_0x768, g_memoryManagerState, g_memoryManagerInstance, g_scatterSentinel, passCount, passListHead, passListTail, unk18, unk20, data, capacity, size, freeCount, sentinel, entries, pass, next, unk28, unk34, unk40, unrecovered50, unkF8: GUESS(low)
 #pragma once
 

@@ -1,14 +1,15 @@
 // Source exposure: mixed (local pinned-image analysis and labelled declarations).
-// Code origin: original reconstruction from the pinned image listing and labelled declarations.
+// Code origin: reconstructed from the pinned image listing with adapted sibling helpers declared in header.
 // Adapted bodies: NiPointer::~NiPointer, NiRefObject::DecRefCount (sibling similarity cited in header, CC0-1.0).
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceshadermenuunpack.cpp:36
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e include/NiRefObject_inline.h:32
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:7827
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BSCubeMapCamera, NiCamera, NiAVObject, BSShaderAccumulator, scenes, accumulator, silhouetteColor, viewFrustum, RenderFaces, SetFace: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSCubeMapCamera, NiCamera, NiAVObject, BSShaderAccumulator, scenes, accumulator, silhouetteColor, viewFrustum, activeShadowSceneNode, renderMode, eyePosition, RenderFaces, SetFace: CRASHLOGGER_PDB(59818@2026.10.24)
 // UpdateViewPort: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// activeShadowSceneNode, renderMode, eyePosition: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
+// NiPointer::~NiPointer, NiRefObject::DecRefCount: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// NiPointer::~NiPointer, NiRefObject::DecRefCount: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
 // StartAccumulating, SetCubeMapRenderTarget, SetDepthStencilRenderTarget, UpdateRenderTargetsAndStates, CullDescriptor, RenderCameraView, g_renderTargetManager, g_renderer, g_shadowSceneNode, g_stateDirtyFlags, g_depthStencilMode, g_depthStencilModeCurrent, g_cullMode, worldTranslate: GUESS(low)
 // 0x1559ea0 BSCubeMapCamera::RenderFaces
 // CI hash: 0x1559ea0 ?RenderFaces@BSCubeMapCamera@@QEAAXI_N00@Z

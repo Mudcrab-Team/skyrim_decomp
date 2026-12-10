@@ -1,13 +1,12 @@
 // Source exposure: mixed (local pinned-image analysis and published declarations).
-// Code origin: original reconstruction from local observations.
-// Adapted bodies: NiPointer::~NiPointer and NiPointer::operator= match sibling shape (CC0-1.0).
+// Code origin: reconstructed from local observations with adapted sibling helpers below.
+// Adapted bodies: NiPointer::~NiPointer and NiPointer::operator= (momusdigital/f3_decomp@f5bac1b5, CC0-1.0).
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceshadermenuunpack.cpp:36
-// Declarations informed by powerof3/CommonLibSSE, GPL-3.0.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BSPortalGraphEntry, BSPortalGraph, BSMultiBoundRoom, BSCompoundFrustum, BSTArrayHeapAllocator, BSTArrayBase, portalGraph, multiBoundRoomAccumList, multiBoundRoomRoot, visibilityMap, compoundFrustum, cellId: CRASHLOGGER_PDB(59818@2026.10.24)
-// ClearVisibility: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
+// BSPortalGraphEntry, BSPortalGraph, BSMultiBoundRoom, BSCompoundFrustum, BSTArrayHeapAllocator, BSTArrayBase, ClearVisibility, portalGraph, multiBoundRoomAccumList, multiBoundRoomRoot, visibilityMap, compoundFrustum, cellId: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiRefObject, DeleteThis, BSReadWriteLock, LockForWrite, UnlockForWrite, IncRefCount, NiPointer, data, capacity, size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// RoomArray, VisibilityEntry, VisibilityTableCore, ReleaseToPool, Deallocate, ReleaseRef, Reset, Clear, UnlockWriteNoexcept, ms_totalObjects, portalVisibilityLock, refCount, ptr, freeCount, nextFree, entries, frustum, next, unrecovered00, unrecovered0C, unrecovered10, unrecovered38, unrecovered130: GUESS(low)
+// NiPointer::~NiPointer, NiPointer::operator=: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
+// RoomArray, VisibilityEntry, VisibilityTableCore, ReleaseToPool, Deallocate, ReleaseRef, Reset, Clear, UnlockWriteNoexcept, ms_totalObjects, portalVisibilityLock, refCount, ptr, freeCount, nextFree, entries, space, frustum, next, unrecovered00, unrecovered0C, unrecovered10, unrecovered38, unrecovered130: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -19,6 +18,7 @@ class BSReadWriteLock
 public:
     void LockForWrite();
     void UnlockForWrite();
+    // noexcept: target exception data has a terminate state covering the destructor's write-lock release.
     void UnlockWriteNoexcept() noexcept
     {
         UnlockForWrite();

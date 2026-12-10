@@ -1,13 +1,14 @@
 // Source exposure: mixed (local pinned-image analysis and community declarations).
-// Code origin: original reconstruction from local observations.
-// Adapted bodies: AutoMemContext ctor/dtor match sibling shape (CC0-1.0); NiPointer::~NiPointer and NiPointer::operator= match sibling shape (CC0-1.0).
+// Code origin: reconstructed from local observations with adapted sibling helpers below.
+// Adapted bodies: AutoMemContext::AutoMemContext, AutoMemContext::~AutoMemContext, NiPointer::~NiPointer, NiPointer::operator= (momusdigital/f3_decomp@f5bac1b5, CC0-1.0).
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_005e0000_o2.cpp:27019
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/fallout/ai/combat/explosion_o2_variant.cpp:386
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceshadermenuunpack.cpp:36
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSPortal, BSOcclusionPlane, BSOcclusionShape, BSMultiBoundRoom, BSPortalSharedNode, BGSPrimitive, NiPoint2, NiPoint3, NiMatrix3, AutoMemContext, Create, visibilityState, updateFacesOrVertices, entranceRoom, exitRoom, portalSharedNode, bounds, _refCount: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiRefObject, NiObject, DeleteThis, NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiPoint3Constants, ZERO, NiMatrix3Constants, IDENTITY, g_memoryContext_tls_0x768, savedContext, ReleaseRef, ptr, unrecovered00, unrecovered0C, unrecovered10, unrecovered45: GUESS(low)
+// AutoMemContext::AutoMemContext, AutoMemContext::~AutoMemContext, NiPointer::~NiPointer, NiPointer::operator=: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
+// NiPoint3Constants, ZERO, NiMatrix3Constants, IDENTITY, g_memoryContext_tls_0x768, savedContext, ReleaseRef, ptr, unrecovered00, unrecovered0C, unrecovered10, unrecovered48: GUESS(low)
 #pragma once
 
 #include "PortalHeapObject.h"
@@ -85,6 +86,7 @@ public:
         }
     }
 
+    // volatile: reference count is updated concurrently across threads through interlocked operations
     volatile std::uint32_t _refCount;
     std::uint32_t unrecovered0C;
 };

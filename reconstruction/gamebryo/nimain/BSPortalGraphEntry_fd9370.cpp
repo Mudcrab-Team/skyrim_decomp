@@ -1,7 +1,9 @@
 // Source exposure: mixed (local pinned-image analysis and published declarations).
-// Code origin: original reconstruction from local observations.
+// Code origin: reconstructed from local observations with adapted sibling helpers declared in header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: NiPointer ref-release declared in BSPortalGraphEntry_fd9370.h.
+// Adapted bodies: NiPointer::~NiPointer and NiPointer::operator= (declared in BSPortalGraphEntry_fd9370.h).
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceshadermenuunpack.cpp:36
+// NiPointer::~NiPointer, NiPointer::operator=: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
 // 0xfd9370 BSPortalGraphEntry::~BSPortalGraphEntry
 // CI hash: 0xfd9370 ??1BSPortalGraphEntry@@UEAA@XZ
 // Cookbook: 0xfd9370 29, 30

@@ -1,6 +1,6 @@
 // Source exposure: mixed (pinned-image analysis and community-generated names and layouts).
-// Code origin: original reconstruction from local observations; BSSpinLock adapted as noted in the source file.
-// Adapted bodies: none.
+// Code origin: reconstructed from local observations; BSSpinLock adapted as noted in the source file.
+// Adapted bodies: BSSpinLock::Lock, BSSpinLock::Unlock (defined in FreeFunction_1555ca0.cpp; CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp, MIT).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // DrainRenderPassDeferredFreeQueue, BSRenderPass, passEnum, extraParam, next, cachePoolId: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSSpinLock, Lock, Unlock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

@@ -1,10 +1,10 @@
 // Source exposure: mixed (local pinned-image analysis and community PDB facts).
-// Code origin: original reconstruction from the contributor-owned image.
+// Code origin: reconstructed from the contributor-owned image with adapted community spinlock helpers below.
 // Adapted bodies: BSSpinLock::Lock and BSSpinLock::Unlock (CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp, MIT).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSCullingProcess, AccumulateGeometry, FlushAlphaGroupQueue, BSShaderAccumulator, AccumulateObject, BSGraphics::GetThreadRenderContextLock, BSGeometry, NiAVObject, NiBound, alphaGroups, alphaGroupIndex: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSSpinLock, Lock, Unlock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// owningThread, lockCount, RenderContextGuard, StartAlphaGroup, EndAlphaGroup, SlotPad, AlphaGroupChunk, AlphaGroupQueue, AlphaGroupArray, CollectedGeometryArray, Data, Iterator, Begin, End, GetBoundOwner, unrecovered00000, unrecovered00140: GUESS(low) STANDIN
+// owningThread, lockCount, RenderContextGuard, lock, StartAlphaGroup, EndAlphaGroup, Unk_01, AlphaGroupChunk, AlphaGroupQueue, AlphaGroupArray, CollectedGeometryArray, collectedGeometry, Data, Iterator, Begin, End, GetBoundOwner, center, radius, worldBound, data, capacity, unk0C, size, unk14, items, next, chunk, cursor, head, tailNext, tail, freeChunks, writeCursor, readCursor, count, unrecovered000, unrecovered00000, unrecovered00140: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>
@@ -33,45 +33,45 @@ struct BSGeometry {
 
 struct BSShaderAccumulator {
     virtual ~BSShaderAccumulator();
-    virtual void SlotPad01();
-    virtual void SlotPad02();
-    virtual void SlotPad03();
-    virtual void SlotPad04();
-    virtual void SlotPad05();
-    virtual void SlotPad06();
-    virtual void SlotPad07();
-    virtual void SlotPad08();
-    virtual void SlotPad09();
-    virtual void SlotPad10();
-    virtual void SlotPad11();
-    virtual void SlotPad12();
-    virtual void SlotPad13();
-    virtual void SlotPad14();
-    virtual void SlotPad15();
-    virtual void SlotPad16();
-    virtual void SlotPad17();
-    virtual void SlotPad18();
-    virtual void SlotPad19();
-    virtual void SlotPad20();
-    virtual void SlotPad21();
-    virtual void SlotPad22();
-    virtual void SlotPad23();
-    virtual void SlotPad24();
-    virtual void SlotPad25();
-    virtual void SlotPad26();
-    virtual void SlotPad27();
-    virtual void SlotPad28();
-    virtual void SlotPad29();
-    virtual void SlotPad30();
-    virtual void SlotPad31();
-    virtual void SlotPad32();
-    virtual void SlotPad33();
-    virtual void SlotPad34();
-    virtual void SlotPad35();
-    virtual void SlotPad36();
-    virtual void SlotPad37();
-    virtual void SlotPad38();
-    virtual void SlotPad39();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual void Unk_0E();
+    virtual void Unk_0F();
+    virtual void Unk_10();
+    virtual void Unk_11();
+    virtual void Unk_12();
+    virtual void Unk_13();
+    virtual void Unk_14();
+    virtual void Unk_15();
+    virtual void Unk_16();
+    virtual void Unk_17();
+    virtual void Unk_18();
+    virtual void Unk_19();
+    virtual void Unk_1A();
+    virtual void Unk_1B();
+    virtual void Unk_1C();
+    virtual void Unk_1D();
+    virtual void Unk_1E();
+    virtual void Unk_1F();
+    virtual void Unk_20();
+    virtual void Unk_21();
+    virtual void Unk_22();
+    virtual void Unk_23();
+    virtual void Unk_24();
+    virtual void Unk_25();
+    virtual void Unk_26();
+    virtual void Unk_27();
     virtual void* StartAlphaGroup(const NiBound* bound);
     virtual void EndAlphaGroup(void* group);
 
@@ -88,19 +88,19 @@ struct BSSpinLock {
         // ordering: serialise earlier loads before checking the lock owner
         _mm_lfence();
         if (owningThread == myThreadID) {
-            // atomic increment: recursive lock count is shared across threads
+            // volatile: spinlock count is updated atomically across threads
             _InterlockedIncrement(reinterpret_cast<volatile long*>(&lockCount));
         } else {
             std::uint32_t attempts = 0;
             std::uint32_t spinCount = 0;
-            // atomic acquire: contend on the shared spinlock counter
+            // volatile: spinlock count is updated atomically across threads
             bool acquired = _InterlockedCompareExchange(reinterpret_cast<volatile long*>(&lockCount), 1, 0) == 0;
             if (!acquired) {
                 do {
                     ++attempts;
                     // backoff: reduce bus contention while spinning
                     _mm_pause();
-                    // atomic acquire: re-attempt after pause
+                    // volatile: spinlock count is updated atomically across threads
                     acquired = _InterlockedCompareExchange(reinterpret_cast<volatile long*>(&lockCount), 1, 0) == 0;
                 } while (!acquired && attempts < pauseAttempts);
                 while (!acquired) {
@@ -110,7 +110,7 @@ struct BSSpinLock {
                     } else {
                         Sleep(1);
                     }
-                    // atomic acquire: re-attempt after sleeping
+                    // volatile: spinlock count is updated atomically across threads
                     acquired = _InterlockedCompareExchange(reinterpret_cast<volatile long*>(&lockCount), 1, 0) == 0;
                 }
                 // ordering: prevent speculative loads before acquisition completes
@@ -131,10 +131,10 @@ struct BSSpinLock {
                 owningThread = 0;
                 // ordering: publish the cleared owner before releasing the count
                 _mm_mfence();
-                // atomic release: other threads spin on this count
+                // volatile: spinlock count is updated atomically across threads
                 _InterlockedCompareExchange(reinterpret_cast<volatile long*>(&lockCount), 0, 1);
             } else {
-                // atomic release: other threads spin on this count
+                // volatile: spinlock count is updated atomically across threads
                 _InterlockedDecrement(reinterpret_cast<volatile long*>(&lockCount));
             }
         }

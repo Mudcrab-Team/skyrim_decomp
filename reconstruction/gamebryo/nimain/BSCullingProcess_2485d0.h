@@ -1,5 +1,6 @@
 // Source exposure: mixed (local pinned-image analysis and community PDB facts).
-// Code origin: original reconstruction from the contributor-owned image; smart-pointer release helpers adapted from sibling sources below.
+// Code origin: reconstructed from the contributor-owned image with adapted sibling helpers below.
+// Adapted bodies: NiPointer::operator=, NiRefObject::IncRefCount, NiRefObject::DecRefCount (momusdigital/fnv_decomp@2b07cb3e, momusdigital/f3_decomp@f5bac1b5, CC0-1.0).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // LocalMapCullingProcess, BSCullingProcess, BSCullingJob, LocalMapCamera, BSShaderAccumulator, ImageSpaceShaderParam, ShadowSceneNode, NiNode, NiAVObject, NiCamera, NiRefObject, NiPointer, TES, GridCellArray, TESObjectCELL, TESWorldSpace, RenderTargetManager, cullingProcess, cullingJob, camera, accumulator, imageSpaceShaderParam, unk30358, gridCells, interiorCell, worldSpace, cellState, disableLightUpdate, GetSkyCell, DispatchCullAndAccumulate, RenderCameraView, RenderFirstPersonView_End, SetDepthStencilRenderTarget, GetDepthStencilTarget_MAIN, SetRenderTarget, SetClearColors, SetRenderMode: CRASHLOGGER_PDB(59818@2026.10.24)
 // DeleteThis, IncRefCount, DecRefCount, flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
