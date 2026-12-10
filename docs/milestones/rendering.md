@@ -145,16 +145,16 @@ The PR bot refreshes this block and the tracking and task issue bodies during ho
 
 <!-- inventory:start -->
 
-Build `sse-steam-1-7-104`. The published queue lists 18868 of 18868 ready functions. Matched functions come from `data/progress.json`, and functions under 12 open claim issues are counted as claimed.
+Build `sse-steam-1-7-104`. The published queue lists 18868 of 18868 ready functions. Matched functions come from `data/progress.json`, and functions under 11 open claim issues are counted as claimed.
 
 | Workstream | Known | Matched | Matched % | Claimed | Ready | Waiting | Unlisted | Open bytes |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| A: Foundation | 454 | 267 | 58.8% | 11 | 33 | 143 | 0 | 54392 |
+| A: Foundation | 455 | 272 | 59.8% | 8 | 33 | 142 | 0 | 54168 |
 | B: Shaders and materials | 481 | 280 | 58.2% | 3 | 35 | 163 | 0 | 87273 |
 | C: Batching, passes, camera, culling | 356 | 296 | 83.1% | 0 | 10 | 50 | 0 | 36502 |
-| D: Image space, sky, water system | 797 | 731 | 91.7% | 12 | 5 | 49 | 0 | 51559 |
+| D: Image space, sky, water system | 797 | 732 | 91.8% | 11 | 5 | 49 | 0 | 51559 |
 | E: Shadows | 133 | 107 | 80.5% | 1 | 0 | 25 | 0 | 41429 |
-| **Total A-E** | 2221 | 1681 | 75.7% | 27 | 83 | 430 | 0 | 271155 |
+| **Total A-E** | 2222 | 1687 | 75.9% | 23 | 83 | 429 | 0 | 270931 |
 | Adjacent, not assigned | 1134 | 740 | 65.3% | 18 | 55 | 321 | 0 | 149677 |
 
 Known counts functions named in the CrashLogger tables or `data/progress.json`. Ready counts available functions in the published queue. Waiting covers give-ups, functions of unknown size and functions absent from the portion of the queue with complete coverage. Unlisted marks unknown readiness when the queue has incomplete coverage or is unavailable. Open bytes sum the sizes of the Ready, Waiting and Unlisted functions.
@@ -169,7 +169,7 @@ Scope: BSGraphics state, render targets, buffers, textures and resources, render
 | A2 Render targets, buffers and depth-stencil | 9 | 5 | 0 | 2 | 2 | 0 | absent from the ready queue (2) | bsshader |
 | A3 Shader manager, shader resources and textures | 69 | 51 | 1 | 3 | 14 | 0 | absent from the ready queue (13) | bsshader |
 | A4 Lights | 79 | 38 | 4 | 11 | 26 | 0 | absent from the ready queue (26) | gamebryo |
-| A5 Render geometry (shapes, skin instances) | 228 | 149 | 6 | 6 | 67 | 0 | absent from the ready queue (66) | gamebryo |
+| A5 Render geometry (shapes, skin instances) | 229 | 154 | 3 | 6 | 66 | 0 | absent from the ready queue (65) | gamebryo |
 
 <details><summary>Classes of workstream A with unmatched functions</summary>
 
@@ -198,7 +198,7 @@ Scope: BSGraphics state, render targets, buffers, textures and resources, render
 | NiDirectionalLight | A4 | 6 | 4 | 0 | 0 | 2 | 0 | 13 |
 | NiAmbientLight | A4 | 4 | 3 | 0 | 0 | 1 | 0 | 0 |
 | CalculateActiveNonShadowCasterLights | A4 | 1 | 0 | 0 | 0 | 1 | 0 | 0 |
-| NiGeometry | A5 | 29 | 21 | 4 | 0 | 4 | 0 | 48 |
+| NiGeometry | A5 | 30 | 26 | 1 | 0 | 3 | 0 | 48 |
 | BSGeometry | A5 | 27 | 19 | 0 | 0 | 8 | 0 | 52 |
 | BSDynamicTriShape | A5 | 24 | 12 | 0 | 0 | 12 | 0 | 24 |
 | NiSkinInstance | A5 | 24 | 18 | 2 | 0 | 4 | 0 | 31 |
@@ -322,7 +322,7 @@ Scope: image space, sky, weather, fog, water.
 
 | Group | Known | Matched | Claimed | Ready | Waiting | Unlisted | Main blocker | Unit area |
 |---|---:|---:|---:|---:|---:|---:|---|---|
-| D2 Image space: manager, effects and image-space shaders | 670 | 634 | 8 | 4 | 24 | 0 | absent from the ready queue (24) | bsshader |
+| D2 Image space: manager, effects and image-space shaders | 670 | 635 | 7 | 4 | 24 | 0 | absent from the ready queue (24) | bsshader |
 | D3 Sky, sun, clouds, weather and fog | 86 | 65 | 2 | 0 | 19 | 0 | absent from the ready queue (17) | skyrim_shared |
 | D4 Water system, displacement and reflections | 41 | 32 | 2 | 1 | 6 | 0 | absent from the ready queue (6) | skyrim_shared |
 
@@ -347,7 +347,7 @@ Scope: image space, sky, weather, fog, water.
 | ImageSpaceEffectMap | D2 | 3 | 2 | 0 | 0 | 1 | 0 | 0 |
 | ImageSpaceEffectVolumetricLighting | D2 | 3 | 1 | 0 | 0 | 2 | 0 | 0 |
 | ImageSpaceEffectWaterDisplacement | D2 | 3 | 2 | 0 | 0 | 1 | 0 | 0 |
-| ImageSpaceEffectWorldMap | D2 | 3 | 1 | 1 | 0 | 1 | 0 | 0 |
+| ImageSpaceEffectWorldMap | D2 | 3 | 2 | 0 | 0 | 1 | 0 | 0 |
 | ImageSpaceManager | D2 | 3 | 2 | 0 | 1 | 0 | 0 | 0 |
 | ImageSpaceEffectParam | D2 | 2 | 1 | 0 | 0 | 1 | 0 | 0 |
 | ImageSpaceEffectRadialBlur | D2 | 2 | 1 | 0 | 0 | 1 | 0 | 0 |
