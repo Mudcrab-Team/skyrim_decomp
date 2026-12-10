@@ -32,8 +32,6 @@
 // CI hash: 0x1a5760 ?Function1a5760@TES@@QEAAPEAVTESLandTexture@@AEBUNiPoint3@@@Z
 // 0x1a5860 TES::GetLandTexture
 // CI hash: 0x1a5860 ?GetLandTexture@TES@@QEAAPEAVTESLandTexture@@AEBUNiPoint3@@@Z
-// 0x1a5cd0 TES::Function1a5cd0
-// CI hash: 0x1a5cd0 ?Function1a5cd0@TES@@QEAAXPEAVSliceTESForm@@@Z
 // 0x1a6980 TES::Function1a6980
 // CI hash: 0x1a6980 ?Function1a6980@TES@@QEAAX_N@Z
 // 0x1a6af0 TES::Function1a6af0
@@ -239,21 +237,6 @@ TESLandTexture* TES::GetLandTexture(const NiPoint3& a_pos)
 }
 
 // Updates an actor's process level and submits it to the garbage collector when flagged.
-void TES::Function1a5cd0(SliceTESForm* a_form)
-{
-    if (!a_form) {
-        return;
-    }
-
-    Actor* actor = (a_form->formType == 0x3E) ? static_cast<Actor*>(a_form) : nullptr;
-    if (actor) {
-        bool changed;
-        actor->UpdateProcessLevel(&changed, false, false);
-        if (changed) {
-            g_garbageCollector->Add(actor, true);
-        }
-    }
-}
 
 // For each loaded cell (state 7), sets or clears bit 0 of unkF4 in the child at index 1 of its 3D root, then calls Function2c72b0 and Function1acc70 on the cell. Calls Function1b56c0 for the interior and sky cells, then calls UpdateObjectUpwards on objRoot.
 void TES::Function1a6980(bool a_flag)

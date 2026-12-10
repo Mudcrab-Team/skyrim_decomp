@@ -8,6 +8,9 @@ sys.path.insert(0, str(ROOT / 'tools'))
 
 import site_first_frame as first_frame
 
+sys.path.insert(0, str(ROOT / 'tests'))
+from site_checkout import require_site
+
 
 def shipped_sheets():
     return {name: first_frame.inline_art((ROOT / 'site' / name).read_text(encoding='utf-8'))
@@ -15,6 +18,9 @@ def shipped_sheets():
 
 
 class FirstFrameTests(unittest.TestCase):
+    def setUp(self):
+        require_site(ROOT)
+
     def test_every_page_and_stylesheet_ships_complete(self):
         import build_leaderboard
         import build_site
@@ -28,6 +34,18 @@ class FirstFrameTests(unittest.TestCase):
         for name, page in pages.items():
             self.assertIn('document.documentElement.classList.add', page, name)
             self.assertIn(first_frame.FONT_TAGS, page.split('</head>')[0], name)
+
+    def test_a_paint_before_the_stylesheet_is_black(self):
+        sheet = (ROOT / 'site/style.css').read_text(encoding='utf-8')
+        self.assertIn('html{scroll-behavior:smooth;background:#000}', sheet)
+        self.assertIn('background:#000', first_frame.EARLY)
+        page = first_frame.seal('<html><head><meta charset="utf-8"><link rel="stylesheet" href="style.css"></head>'
+                                '<body></body></html>')
+        self.assertIn(first_frame.CHARSET + first_frame.EARLY + '<link rel="stylesheet"', page)
+        late = page.replace(first_frame.EARLY, '').replace('</head>', first_frame.EARLY + '</head>')
+        found = first_frame.problems({'x.html': late}, {})
+        self.assertEqual(len(found), 1)
+        self.assertIn('right after the charset', found[0])
 
     def test_every_face_is_built_before_the_first_frame(self):
         css = (ROOT / 'site/fonts.css').read_text(encoding='utf-8')
