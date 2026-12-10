@@ -3,13 +3,12 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x275250 TESObjectLIGH::LoadGame
 // Adapted bodies: none
+// CI hash: 0x275250 ?LoadGame@TESObjectLIGH@@UEAAXPEAVBGSLoadFormBuffer@@@Z
 #include "TESObjectLIGH_275250.h"
 
-// LoadValueState: GUESS(low)
-void LoadValueState(void* value, BGSLoadFormBuffer* buffer);
-
-void TESObjectLIGH::LoadGame(BGSLoadFormBuffer* buffer)
+// Loads the form's own change data, then the value component's.
+void TESObjectLIGH::LoadGame(BGSLoadFormBuffer* a_buf)
 {
-    TESForm::LoadGame(buffer);
-    return LoadValueState(valueForm, buffer);
+    TESForm::LoadGame(a_buf);
+    valueForm.LoadGame(a_buf);
 }

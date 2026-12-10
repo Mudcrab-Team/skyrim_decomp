@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x3321d0",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "both quest flags tested with masks in one condition, followed by the promotion-task test",
+        "the flag tests written as separate early returns",
+        "the merged GetQuestCompleted neighbour's shape without its bit-test helper"
+      ],
+      "still_differs": "the target tests the two quest flags with separate instructions; every tried form lets the compiler combine them into one masked compare",
+      "suspected_cause": "the original probably reads each flag through a small accessor or bit-test function, as the merged neighbour does with a helper; no evidence for such a function was found, so the draft does not add one",
+      "best_similarity": 88.1,
+      "similarity_basis": "aligned matching bytes",
+      "model": "claude-opus-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/3321d0.cpp"
+      }
+    }
+  ]
+}
