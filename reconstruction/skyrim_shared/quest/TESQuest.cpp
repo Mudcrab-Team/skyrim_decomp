@@ -19,7 +19,6 @@
 // 0x3d8900 TESQuest::Function3d8900
 // 0x3d32d0 TESQuest::Function3d32d0
 // 0x3d33c0 TESQuest::Function3d33c0
-// 0x3db180 TESQuest::Function3db180
 // 0x3d03d0 TESQuest::Function3d03d0
 // 0x3d3100 TESQuest::Function3d3100
 #include "TESQuest.h"
@@ -269,19 +268,6 @@ void TESQuest::InitializeData()
 }
 
 // Register a fresh instance-text entry for the next instance id and notify the form.
-void TESQuest::Function3db180()
-{
-    BGSQuestInstanceText* instance = Function_399350(this, currentInstanceID + 1);
-    if (!instance) {
-        return;
-    }
-    ++currentInstanceID;
-
-    instanceData.push_back(instance);
-
-    const auto vtable = *reinterpret_cast<void***>(this);
-    reinterpret_cast<void(__fastcall*)(TESQuest*, std::uint32_t)>(vtable[0x50 / 8])(this, 0x8000000);
-}
 
 // The teardown behind RVA 0x3d8900 works on a counted object whose vtable sits 0x20 bytes into the
 // target and whose 0x3FF-masked count word sits at +0x28, plus a bare 32-bit reference handle.
