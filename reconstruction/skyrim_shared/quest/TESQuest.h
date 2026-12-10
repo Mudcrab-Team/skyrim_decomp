@@ -25,7 +25,7 @@
 // LoadFormState and Function3e1610: GUESS(low) STANDIN; the second argument is only read as a byte at 0x15 and the callee at RVA 0x3e1610 takes a stage plus that byte and returns the same pointer type
 // TESQuest::Function3d0aa0: OBSERVED
 // TESQuest::readLock, BSReadLockGuard: OBSERVED; the guard is the existing bscore header
-// g_nullHandle219e55c: GUESS(low); name from the address library database (meh321/AddressLibraryDatabase@0379cb6, permission), the 32-bit null reference handle at RVA 0x219e55c
+// g_nullHandle219e55c: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); the 32-bit null reference handle at RVA 0x219e55c
 // Function3df830: GUESS(low) STANDIN; callee at RVA 0x3df830 taking the container at this+0x70, an id pointer and an out pointer
 // TESQuest::Function3d8590: OBSERVED
 // BGSQuestInstanceText, BGSQuestInstanceText::Function399b60: GUESS(low) STANDIN; the array element's first dword is the instance id and the callee at RVA 0x399b60 takes (uint16, bool)
