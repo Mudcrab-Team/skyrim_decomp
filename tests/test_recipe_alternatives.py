@@ -170,6 +170,17 @@ class GsFrames(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             self.assertFalse(self.frames(Path(tmp)).has_gs_handler(0x1000, 0x100))
 
+    def test_the_public_symbol_map_binds_what_a_gs_compile_references(self):
+        # A /GS object names its handler in .xdata and reads the cookie in its prologue; bind runs on the
+        # unit's own compile only, so without these entries a `gs` retry of a /GS- unit stops at
+        # unresolved-symbol. Each named entry sits where the committed CrashLogger map names it.
+        import crashlogger_pdb
+        smap = json.loads((ROOT / 'reports/sse-steam-1-7-104/symbol-map.json').read_text())['symbols']
+        for name in ('__GSHandlerCheck', '__GSHandlerCheck_EH', '__security_check_cookie'):
+            self.assertIn(name, smap)
+            self.assertEqual(crashlogger_pdb.committed_name(ROOT, smap[name]['rva']), name)
+        self.assertIn('__security_cookie', smap)
+
 
 class ContribRetry(unittest.TestCase):
     def run_retry(self, results, passing, frames_by_rva, gs_by_rva=None):
