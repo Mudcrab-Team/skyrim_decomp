@@ -27,5 +27,5 @@ public:
     // Hazard::FinishLoadGame_1407410C0: CRASHLOGGER_PDB(59818@2026.10.24)
     void FinishLoadGame_1407410C0();  // compared: 0x7ee630
     void Function7ee870();  // compared: 0x7ee870
-    void Function7ee940();  // compared: 0x7ee940
+    // Function7ee940 is excluded from this change; see the note in Hazard.cpp.
 };

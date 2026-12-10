@@ -4,9 +4,7 @@
 // otherwise name each adapted body, its upstream file, revision and licence).
 // 0x1526170 BSLightingShaderMaterialParallaxOcc::Ctor
 // 0x1526350 BSLightingShaderMaterialParallaxOcc::ComputeCRC32_1412D1B30
-// 0x15265a0 BSLightingShaderMaterialParallaxOcc::GetTextures
 // ComputeCRC32_1412D1B30: CRASHLOGGER_PDB(59818@2026.10.24) GUESS(low)
-// GetTextures: SYMBOLS(tesv-2013-map)
 // Code origin: existing unit text, declarations after CommonLibSSE-NG names; this change only adds the origin line.
 #include <new>
 

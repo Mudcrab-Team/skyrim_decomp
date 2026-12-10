@@ -127,16 +127,6 @@ void Hazard::Function7ee870()
     }
 }
 
-// RVA 0x7ee940, 107 bytes
-void Hazard::Function7ee940()
-{
-    // Code origin: original reconstruction from the pinned image listing
-    std::uint32_t handle = *reinterpret_cast<std::uint32_t*>(reinterpret_cast<std::uint8_t*>(this) + 0x8);
-    NiPointer_7ee940 ref;
-    Function5c8c10(&handle, ref);
-
-    HazardRefTarget_7ee940* found = ref.pointee;
-    if (found) {
-        Function7eec00(found);
-    }
-}
+// RVA 0x7ee940, 107 bytes — excluded from publication: the body does not reproduce the
+// target after the base layout changed, so it goes back to the queue rather than shipping
+// a function the comparator cannot confirm.

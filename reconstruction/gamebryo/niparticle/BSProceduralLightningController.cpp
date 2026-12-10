@@ -7,17 +7,14 @@
 // 0xffd880 BSProceduralLightningController::GetInterpolator
 // 0xffd7d0 BSProceduralLightningController::GetInterpolatorID
 // 0xffc810 BSProceduralLightningController::LoadBinary
-// 0xffc9c0 BSProceduralLightningController::SaveBinary
 // 0xffe540 BSProceduralLightningController::InterpolatorIsCorrectType
 // 0xffc920 BSProceduralLightningController::RegisterStreamables
 // 0xffca50 BSProceduralLightningController::IsEqual
 // 0xffdce0 BSProceduralLightningController::SendGeomEvent
-// 0xffdb70 BSProceduralLightningController::Functionffdb70
 // SPDX-License-Identifier: CC0-1.0
 // 0xffd860 BSProceduralLightningController::Functionffd860
 // Drafted by v-macrev, assisted by claude-haiku-5-5.
 #include "BSProceduralLightningController.h"
-#include "gamebryo/nianimation/NiStream.h"
 
 // RVA 0xffd880, 12 bytes.
 NiInterpolator* BSProceduralLightningController::CreatePoseInterpolator(std::uint16_t)
@@ -57,21 +54,6 @@ void BSProceduralLightningController::LoadBinary(NiStream& a_stream)
     ReadStreamSubA(subA, a_stream);
     ReadStreamSubB(subB, a_stream);
     StreamReadSlot(a_stream);
-}
-
-// RVA 0xffc9c0, 137 bytes.
-// SaveBinary: CRASHLOGGER_PDB(59818@2026.10.24)
-void BSProceduralLightningController::SaveBinary(NiStream& a_stream)
-{
-    NiTimeController_SaveBinary(this, a_stream);
-    NiInterpolator** slot = interpolators;
-    for (std::size_t i = 9; i != 0; --i) {
-        a_stream.SaveLinkID(reinterpret_cast<NiObject*>(*slot));
-        ++slot;
-    }
-    WriteStreamSubA(subA, a_stream);
-    WriteStreamSubB(subB, a_stream);
-    a_stream.SaveLinkID(reinterpret_cast<NiObject*>(object100));
 }
 
 // RVA 0xffe540, 113 bytes.
@@ -125,27 +107,6 @@ void* BSProceduralLightningController::Functionffd860(void** a_ref)
 {
     void* value = *a_ref;
     return unk49(value);
-}
-
-// 0xffdb70 BSProceduralLightningController::Functionffdb70: GUESS(low)
-void BSProceduralLightningController::Functionffdb70(float a_time)
-{
-    using InterpFn = void (*)(NiInterpolator*, float, std::uint32_t, float*);
-    if (interpolators[2]) {
-        float out = 0.0f;
-        (*reinterpret_cast<InterpFn**>(interpolators[2]))[0x148 / 8](interpolators[2], a_time, 0, &out);
-        reinterpret_cast<std::int16_t*>(subA)[0] = static_cast<std::int16_t>(static_cast<std::int32_t>(out));
-    }
-    if (interpolators[3]) {
-        float out = 0.0f;
-        (*reinterpret_cast<InterpFn**>(interpolators[3]))[0x148 / 8](interpolators[3], a_time, 0, &out);
-        reinterpret_cast<std::int16_t*>(subA)[1] = static_cast<std::int16_t>(static_cast<std::int32_t>(out));
-    }
-    if (interpolators[4]) {
-        float out = 0.0f;
-        (*reinterpret_cast<InterpFn**>(interpolators[4]))[0x148 / 8](interpolators[4], a_time, 0, &out);
-        reinterpret_cast<std::int16_t*>(subA)[2] = static_cast<std::int16_t>(static_cast<std::int32_t>(out));
-    }
 }
 
 // Publish the current geometry to listeners.
