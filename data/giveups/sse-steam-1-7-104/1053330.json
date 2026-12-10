@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1053330",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "a local for the body before the append",
+        "the append wrapped in a null test",
+        "a const reference append (worse)",
+        "a 16 bit loop variable (worse)",
+        "a hoisted count (worse)",
+        "a grow by one helper returning the new slot (best, kept)",
+        "push shapes: post increment store, slot pointer, end, index operator",
+        "placement new by value and by const reference",
+        "reserve one, is full and reserve more helpers",
+        "the array taken by pointer",
+        "the compiler setting sweep (default kept)"
+      ],
+      "still_differs": "every register now agrees; only the push tail differs: ours raises the count before the store, the target stores and then raises the count in memory",
+      "suspected_cause": "a push helper whose increment comes after the store in the original; no natural form found",
+      "best_similarity": 85.42,
+      "similarity_basis": "matched bytes of the best compare of the draft (first or second pass)",
+      "model": "claude-sonnet-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/1053330.cpp"
+      }
+    }
+  ]
+}
