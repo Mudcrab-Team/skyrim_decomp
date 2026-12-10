@@ -38,6 +38,20 @@ same Add and Remove bytes? Method: edit the units on `main`, compile with the pi
 5. Every Remove member calls the same append function as exactly one Add member (86 pairs). Nine
    Add members have no Remove member. In every pair, Remove has the higher address.
 
+6. `Find` loop shapes, measured on the exemplar pair (Add 373 bytes, Remove 386 bytes):
+   - A direct subscript (`this->data[i]`, also through `At(i)` or a `const T&` local, a member helper
+     taking the index, or a `while` loop) becomes a running byte offset: 378 and 389 bytes.
+   - Return on the first hit: 328 bytes. Buffer pointer read once before the loop: 363 bytes.
+   - An index iterator that reads `array->data[index]` when dereferenced (as the loop variable, or
+     built per element, with either member order, `*(p + i)` spelling or `begin() + i`): correct
+     size, but the index widening is scheduled before the buffer load (3 rows per loop differ).
+   - An index iterator whose constructor reads the buffer pointer and then stores the position,
+     dereferenced through `At(i)` (the shape used), or named in the loop, or returned by an
+     accessor: Add and Remove pass.
+   The iterator member is the index that MSVC does not reduce to a byte offset; reading the buffer
+   in the constructor orders the load before the widening. This is a compiler-behaviour
+   observation, not evidence that the original had such a type.
+
 ## Interpretation and alternatives
 
 The new shape:
@@ -48,6 +62,11 @@ The new shape:
 - One unit per event-source instantiation holds both `Add` and `Remove`. The shared append callee
   and the address order suggest that the original instantiated both members together. That is the
   normal result of a class template whose register and unregister members are both used.
+- `Find` is a plain index loop: `for (i < count) { if (found != ~0u) break; if (At(i) == value) found = i; }`.
+  `At` reads the element through a small index iterator (`ArrayIterator`), whose constructor takes
+  the array's buffer pointer and then the position. An earlier draft of this change wrote the same
+  effect as two alias locals in the loop body (`auto* entries = this->data; const unsigned index = i;`),
+  the construct for which PR #1746 was closed. That draft is not used.
 
 Whether MSVC inlines `Push` now depends on its own heuristics (body size and call count), not on an
 annotation. The shared append and the address order are inference, not proof, of one original
@@ -67,7 +86,7 @@ the 95 array headers.
 ./sr --json compare contrib-lockedsource-f063-<add> --no-retry </dev/null
 ```
 
-Local result: see the pull request that adds this note (per-family pass counts).
+Local result (this Mac, 2026-12-10): F063 95/95 and F068 86/86 pass, 181/181.
 
 ## Negative results and limitations
 
@@ -77,6 +96,9 @@ Local result: see the pull request that adds this note (per-family pass counts).
   shape and the old per-RVA layout. They also predate the subsystem move (#260) and the SPDX header
   form, so they do not reproduce `main` today. The units here were transformed from `main`
   mechanically. A generator update is a separate tooling change.
+- `ArrayIterator` is a guess. Nothing in the binary shows a separate type; the evidence is only that
+  this element-access path compiles to the target and the plain subscript does not. A reviewer can
+  judge it a match-forcing construct; the plain-subscript sizes above are the fallback evidence.
 - The class keeps the `F063` tag in its name although it now also holds Remove. All names stay
   `GUESS(low) STANDIN`. The specialization, the event type and the original helper names are unknown.
 

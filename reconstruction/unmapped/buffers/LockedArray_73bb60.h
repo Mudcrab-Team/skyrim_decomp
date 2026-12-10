@@ -1,9 +1,9 @@
 // Source exposure: mixed (binary-analysis, community-headers).
 // Community source: CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT.
 // Array storage, indexed search, append and removal reconstructed from the selected build.
-// LockedArray_73bb60, Sink, Event, ArrayFunctor, ArrayStorage, ArrayBase, Lock, Guard: GUESS(low) STANDIN
+// LockedArray_73bb60, Sink, Event, ArrayFunctor, ArrayStorage, ArrayIterator, ArrayBase, Lock, Guard: GUESS(low) STANDIN
 // Add, Remove, Push, CopyRange, Find, At, Erase, EraseExternal, Reserve, Move, Allocate, Reallocate, Deallocate, Unlock: GUESS(low)
-// data, capacity, size, array, owner, count, sinks, pendingRegisters, pendingUnregisters, lock, notifying, ProcessEvent: GUESS(low)
+// data, capacity, size, array, owner, count, entries, index, position, sinks, pendingRegisters, pendingUnregisters, lock, notifying, ProcessEvent: GUESS(low)
 // GetCurrentThreadId: OBSERVED
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 #pragma once
@@ -22,14 +22,21 @@ struct ArrayFunctor {
 };
 struct ArrayBase { unsigned size; void Move(void*,unsigned,unsigned,unsigned,unsigned); unsigned Reserve(ArrayFunctor&&,unsigned,unsigned); };
 template<class T> struct ArrayStorage { T* data; unsigned capacity; };
+template<class T> struct ArrayIterator {
+ T* entries; unsigned index;
+ ArrayIterator(const ArrayStorage<T>& array,unsigned position) : entries(array.data), index(position) {}
+ T& operator*() const { return entries[index]; }
+};
 template<class T> inline void CopyRange(T* destination,const T* source,unsigned count) { for(unsigned i=0;i<count;++i) destination[i]=source[i]; }
 template<class T> struct LockedArray_73bb60 : ArrayStorage<T>, ArrayBase {
+ // Element access goes through an index iterator that captures the buffer, then the position.
+ // A direct `data[index]` subscript lets the search loop become a running byte offset (measured).
+ T& At(unsigned index) const { return *ArrayIterator<T>(*this,index); }
  unsigned Find(const T& value) const {
   unsigned found=~0u; unsigned count=this->size;
-  for(unsigned i=0;i<count;++i) { if(found!=~0u) break; auto* entries=this->data; const unsigned index=i; if(entries[index]==value) found=index; }
+  for(unsigned i=0;i<count;++i) { if(found!=~0u) break; if(At(i)==value) found=i; }
   return found;
  }
- T& At(unsigned index) const { return this->data[index]; }
  // Append: reserve one slot, copy the element through the range helper, return its index (~0u if none).
  unsigned Push(const T& value) {
   unsigned index=Reserve(ArrayFunctor(this),this->capacity,sizeof(T));
