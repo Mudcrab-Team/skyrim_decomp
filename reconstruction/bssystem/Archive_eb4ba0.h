@@ -5,6 +5,8 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 (similar body: TestBit)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bssystem/archive.cpp:1136 (similar body: LookupExtensionType)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:1295 (similar body: LookupExtensionType)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nimain/nirefobject.cpp:7 (resemblance: NiRefObject::DeleteThis; the body here is adapted from CommonLibSSE-NG)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/nicollision/niunionbv.cpp:33 (resemblance: NiRefObject::DeleteThis; the body here is adapted from CommonLibSSE-NG)
 // Sibling pins: permitted by AGENTS.md ('Keep private inputs private'): momusdigital/fnv_decomp@2b07cb3e and momusdigital/f3_decomp@f5bac1b5, both CC0-1.0.
 // Written from observed behaviour: BSHash::{Value, Compare}, Archive::IsFileEntryValid, BSTArray::{empty, begin, end}
 // Archive, Archive::~Archive, BSArchive, BSArchiveHeader, BSFile, NiFile, NiBinaryStream, NiRefObject, NiPointer, BSTArray, BSTArrayBase, BSTArrayHeapAllocator, directories, archiveType, isGood, NiRefObject::~NiRefObject, NiRefObject::DeleteThis: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

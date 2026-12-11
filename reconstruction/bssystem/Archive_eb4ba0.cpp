@@ -38,6 +38,7 @@
 // CI hash: 0xeb8b10 ?UnkEB8B10@Archive@@QEAA_NAEBUBSHash@@0PEBD@Z
 #include "Archive_eb4ba0.h"
 
+// Returns the first listed archive whose file name equals a_archiveName, ignoring case, or null.
 Archive* ArchiveManager::GetArchive(const char* a_archiveName)
 {
     Archive* found = nullptr;
@@ -52,6 +53,7 @@ Archive* ArchiveManager::GetArchive(const char* a_archiveName)
     return found;
 }
 
+// Resolves a name to a path through the file finder, then removes the listed archive with that path.
 bool ArchiveManager::RemoveArchive(const char* a_archiveName)
 {
     if (!gArchiveArray) {
@@ -67,17 +69,20 @@ bool ArchiveManager::RemoveArchive(const char* a_archiveName)
     return RemoveArchive(GetArchive(foundPath));
 }
 
+// Whether FindArchiveWithFile finds an archive for the path and type.
 bool ArchiveManager::HasArchiveFile(const char* a_path, std::uint32_t a_archiveType)
 {
     return FindArchiveWithFile(a_path, a_archiveType) != nullptr;
 }
 
+// Whether the hash of a search name matches a hash under the wildcard comparison.
 bool ArchiveManager::WildCardMatch(const char* a_searchName, const BSHash* a_hash)
 {
     BSHash searchHash(a_searchName, 0);
     return a_hash->WildCardCompare(&searchHash) == 0;
 }
 
+// Binary search of the extension table, after an optional leading dot. Returns the type, or 0x100 when not listed.
 std::uint32_t LookupExtensionType(const char* a_ext)
 {
     std::uint32_t low = 0;
@@ -108,6 +113,7 @@ std::uint32_t LookupExtensionType(const char* a_ext)
     return 0x100;
 }
 
+// For each listed archive, calls UnkEB92D0 and UnkEB93B0 as the retain settings and the archive's flags direct.
 void ArchiveManager::UnkEB73B0()
 {
     if (gArchiveArray && !gArchiveArray->empty()) {
