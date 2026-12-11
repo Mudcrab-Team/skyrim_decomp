@@ -2,6 +2,7 @@
 // Code origin: original reconstruction from the pinned image and community declarations; GetMountInteraction from the listing and the CrashLogger PDB name.
 // Consulted (private, not in repo): decompiler control-flow hints.
 // Adapted bodies: none in this change.
+// Recipe: reconstruction/recipes/o2-fpfast.json
 // FindOutfitExtra: GUESS(low); callee of HasOutfitItems.
 // 0x6b21b0 Actor::ProcessEvent
 // 0x2e7fc0 Actor::HasOutfitItems
@@ -16,6 +17,7 @@
 // 0x2e6710 Actor::GetMountInteraction
 // 0x681d60 Actor::Function681d60
 // 0x6d2f90 Actor::Function6d2f90
+// 0x685a30 Actor::GetHeight
 #include "Actor.h"
 
 // kMountInteractionExtraDataType: GUESS(low); the extra-data type Function6d2f90 looks up.
@@ -250,4 +252,19 @@ bool Actor::Function681d60() const
         return true;
     }
     return false;
+}
+
+float Actor::GetHeight() const
+{
+    if (currentProcess && currentProcess->processLevel == 0) {
+        float height = currentProcess->GetHeight();
+        if (height == 0.0f) {
+            const float diff = GetBoundMax().z - GetBoundMin().z;
+            height = GetScale() * diff;
+            currentProcess->SetHeight(height);
+        }
+        return height;
+    }
+    const float diff = GetBoundMax().z - GetBoundMin().z;
+    return GetScale() * diff;
 }

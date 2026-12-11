@@ -13,6 +13,9 @@
 // 0x6972a0 PlayerCharacter::Function6972a0
 // 0x758680 PlayerCharacter::Function758680
 // 0x691a40 PlayerCharacter::FadeOut_1405ECB10
+// 0x697450 PlayerCharacter::Function697450
+// Function697450, Node697450, g_collectedNodes, g_collectedNodeCount: GUESS(low)
+// Drafted by v-macrev, assisted by claude-sonnet-5-5.
 #include "PlayerCharacter.h"
 // Slot8: GUESS(low); method name inferred from vtable owner and slot
 std::uint8_t PlayerCharacter::Slot8() const
@@ -97,4 +100,20 @@ bool PlayerCharacter::Function758680(void* a_actor, std::uint32_t a_value)
         }
     }
     return result;
+}
+void PlayerCharacter::Function697450(Node697450* a_node, bool a_flag)
+{
+    if (!a_flag) {
+        std::memset(g_collectedNodes, 0, sizeof(g_collectedNodes));
+        g_collectedNodeCount = 0;
+    }
+    if (!a_node || !a_node->Slot3()) {
+        return;
+    }
+    if (g_collectedNodeCount < 0x100) {
+        g_collectedNodes[g_collectedNodeCount++] = a_node;
+    }
+    for (std::uint32_t i = 0; i < a_node->childCount; ++i) {
+        Function697450(a_node->children[i], true);
+    }
 }

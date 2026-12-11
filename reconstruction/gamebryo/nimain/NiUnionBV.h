@@ -89,4 +89,23 @@ public:
 
     NiTPrimitiveArray<NiBoundingVolume*> m_kBoundingVolumes;
     std::uint32_t m_uiWhichBV;
+// Slot3: GUESS(low)
+// member, padding: GUESS(low); storage names invented for the measured member offset
+// NiAlloc, NiFree, Functionf3e360, data, capacity, count, elementCount: GUESS(low)
+#pragma once
+#include <cstddef>
+#include <cstdint>
+void* NiAlloc(std::size_t a_size);
+void NiFree(void* a_ptr);
+// Slot3: GUESS(low); method name inferred from vtable owner and slot
+class NiUnionBV
+{
+public:
+    virtual std::uint32_t Slot3() const;
+    void Functionf3e360(std::uint32_t a_newSize);
+
+    void** data;               // 08
+    std::uint16_t capacity;    // 10
+    std::uint16_t count;       // 12
+    std::uint16_t elementCount;  // 14
 };

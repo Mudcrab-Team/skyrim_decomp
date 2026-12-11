@@ -6,6 +6,7 @@
 // PlayerCharacter: EXE_RTTI
 // Slot8: GUESS(low)
 // Function75d390, Function5d2080, unknown98, Function6972a0: GUESS(low)
+// Function75d390, Function5d2080, unknown98, Function697450, Node697450, g_collectedNodes, g_collectedNodeCount: GUESS(low)
 // member, padding, Function1e6030, flags10: GUESS(low); storage names invented for the measured member offset
 // currentProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG names the member in Actor, the offset 0xf8 is measured here and the process type is a stand-in
 // Get3D2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG's virtual TESObjectREFR::Get3D2 at vtable slot 0x70
@@ -15,6 +16,7 @@
 #pragma once
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 
 // MagicTargetPrefix: STANDIN GUESS(low); invented prefix name for the MagicTarget-shaped receiver subobject at 0xa0, sized only.
 // flags, postUpdateDispelList: GUESS(low); spellings follow NG's MagicTarget fields, the prefix above is invented.
@@ -78,6 +80,24 @@ public:
 };
 
 // PlayerCharacter::vslot00 to vslot07, Slot8, vslot09 to vslot6F: GUESS(low); placeholder virtual slots so that Get3D2 sits at vtable offset 0x380
+// Node697450: GUESS(low) STANDIN; NiNode-like scene graph node with children array at 0x118 and count at 0x122
+struct Node697450
+{
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void* Slot3();
+
+    std::uint8_t pad08[0x110];     // 08
+    Node697450** children;         // 118
+    std::uint16_t unknown120;      // 120
+    std::uint16_t childCount;      // 122
+};
+static_assert(offsetof(Node697450, children) == 0x118, "Node697450 children offset");
+static_assert(offsetof(Node697450, childCount) == 0x122, "Node697450 childCount offset");
+
+extern Node697450* g_collectedNodes[0x100];
+extern std::uint32_t g_collectedNodeCount;
 // Slot8: GUESS(low); method name inferred from vtable owner and slot
 class PlayerCharacter
 {
@@ -112,6 +132,7 @@ public:
     bool Function758680(void* a_actor, std::uint32_t a_value);
     // FadeOut_1405ECB10: CRASHLOGGER_PDB(59818@2026.10.24); the PDB spelling for 0x691a40, its trailing address suffix included
     void FadeOut_1405ECB10();
+    void Function697450(Node697450* a_node, bool a_flag);
 
     std::uint8_t pad14[0x84];  // 14
     std::uint64_t unknown98;   // 98

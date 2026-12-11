@@ -13,6 +13,7 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00c20000_od_ob1_variant.cpp:3252
 // 0xf3e460 NiUnionBV::Slot3
 // 0xf3d580 NiUnionBV::NiUnionBV
+// 0xf3e360 NiUnionBV::Functionf3e360
 #include "NiUnionBV.h"
 // Slot3: GUESS(low); method name inferred from vtable owner and slot
 std::uint32_t NiUnionBV::Slot3() const
@@ -25,4 +26,34 @@ NiUnionBV::NiUnionBV()
     : m_kBoundingVolumes(2, 1)
     , m_uiWhichBV(0)
 {
+void NiUnionBV::Functionf3e360(std::uint32_t a_newSize)
+{
+    if (a_newSize == capacity) {
+        return;
+    }
+
+    if (a_newSize < count) {
+        for (std::uint16_t i = static_cast<std::uint16_t>(a_newSize); i < count; ++i) {
+            if (data[i] != nullptr) {
+                data[i] = nullptr;
+                --elementCount;
+            }
+        }
+        count = static_cast<std::uint16_t>(a_newSize);
+    }
+
+    void** oldData = data;
+    capacity = static_cast<std::uint16_t>(a_newSize);
+    if (a_newSize > 0) {
+        data = static_cast<void**>(NiAlloc(sizeof(void*) * capacity));
+        for (std::uint16_t i = 0; i < count; ++i) {
+            data[i] = oldData[i];
+        }
+        for (std::uint16_t i = count; i < capacity; ++i) {
+            data[i] = nullptr;
+        }
+    } else {
+        data = nullptr;
+    }
+    NiFree(oldData);
 }
