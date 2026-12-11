@@ -47,7 +47,8 @@ class EffectVisitor
 {
 public:
     virtual ~EffectVisitor() {}
-    virtual std::uint32_t Accept(ActiveEffect* effect) = 0;
+    // The concrete Accept bodies live with their own units; the base only declares the slot.
+    virtual std::uint32_t Accept(ActiveEffect* effect);
 };
 
 class MagicTarget
@@ -94,7 +95,6 @@ class Sub5d2f30Visitor : public EffectVisitor
 {
 public:
     explicit Sub5d2f30Visitor(std::uint16_t a_word) : word(a_word), result(nullptr) {}
-    std::uint32_t Accept(ActiveEffect* effect) override;
 
     std::uint16_t word;   // 08
     ActiveEffect* result; // 10

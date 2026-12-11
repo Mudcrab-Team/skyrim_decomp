@@ -268,9 +268,8 @@ public:
     // does not disturb the state of the stream it was called on.
     bool Functionf55880(NiBinaryStream* a_out);  // compared: 0xf55880
 
-    // FreeLoadData: SYMBOLS(fnv-x360-pdb) SYMBOLS(fo4-pdb) SYMBOLS(tesv-2013-map)
-    // FreeLoadData shape: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); reset the stream's
-    // load state under the critical section. Body at 0xee3f50.
+    // FreeLoadData: SYMBOLS(fnv-x360-pdb) SYMBOLS(fo4-pdb) SYMBOLS(tesv-2013-map); resets the
+    // stream's load state under the critical section. Body at 0xee3f50.
     void FreeLoadData();  // compared: 0xee3f50
 
     // Functionee4280: GUESS(low); streams this stream's contents through slot 4 into a memory

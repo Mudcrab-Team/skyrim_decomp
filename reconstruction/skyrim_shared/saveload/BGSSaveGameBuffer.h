@@ -13,12 +13,18 @@
 
 #include <cstdint>
 #include <cstddef>
+#include <cstring>
 
 #include "../../unmapped/wrappers/BSInlineHost855420.h"
 
 class Actor;
 class TESForm;
 class TESObjectREFR;
+
+// Lives in bssystem/Win32FileType_61c130.cpp. The target's symbol at 0x614100 is the one-argument
+// ?LogLoadGameError@@YAXPEBD@Z (the unit's symbols.json lists it there), so this unit declares
+// that overload instead of carrying a prototype inside its .cpp.
+void LogLoadGameError(const char* a_message);
 
 // Sixteen-byte value handed to the save buffer as one block.
 struct Block16
@@ -245,8 +251,22 @@ public:
     void sub_1406926E0(SaveRecord* a_record, std::uint32_t (*a_callback)(std::uint32_t));
     // 0x639b90 saves a length-prefixed string.
     void Function639b90(const char* a_string);
-    // Saves a raw run of bytes at the current position.
-    __forceinline void SaveBytes(const void* a_data, std::uint32_t a_size);
+    // Saves a raw run of bytes at the current position. Inline: the target has no out-of-line
+    // body for it, so it inlines into SaveVariable and Function639b90.
+    __forceinline void SaveBytes(const void* a_data, std::uint32_t a_size)
+    {
+        const std::uint32_t position = bufferPosition;
+        const std::uint32_t end = position + a_size;
+        ExpandBuffer(end);
+        if (!gSaveManager639f80->skipPayload)
+        {
+            std::memcpy(static_cast<std::uint8_t*>(buffer) + position, a_data, a_size);
+        }
+        if (end > bufferPosition)
+        {
+            bufferPosition = end;
+        }
+    }
     // 0x9a3a80 BGSSaveGameBuffer::sub_1408EB9B0
     void sub_1408EB9B0();
     // 0x854fa0 BGSSaveGameBuffer::sub_1407A9300

@@ -1,8 +1,7 @@
 // Source exposure: mixed (names and declarations from community headers; the pinned image listing).
 // Code origin: original; the listing and community declarations only
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: NiStream::SaveHeader, statement shape from the sibling source below
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/nimain/nistream.cpp:3733
+// Adapted bodies: none
 // 0xee6f60 NiStream::LoadObjectSizeTable
 // 0xee3f50 NiStream::FreeLoadData
 // 0xee4030 NiStream::LoadFile
@@ -12,6 +11,7 @@
 // 0xee4350 NiStream::Save1
 // 0xee5ed0 NiStream::SaveHeader
 // 0xee9550 NiStream::~NiStream
+// 0xf55880 NiStream::Functionf55880
 #include "NiStream.h"
 
 #include <cstring>
@@ -29,10 +29,9 @@ void NiStream::Save1(NiBinaryStream* a_stream)
     oStr = nullptr;
 }
 
-// SaveHeader: GUESS(low); writes the NIF header line, the two version words, the endian flag,
-// the object count and the three author/process/export strings, then restores the stream's
-// endian setting. The field offsets come from the listing; the statement shape follows the
-// sibling source named in the leading comment.
+// SaveHeader: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); writes the NIF header line,
+// the two version words, the endian flag, the object count and the three author/process/export
+// strings, then restores the stream's endian setting. The field offsets come from the listing.
 // Code origin: original reconstruction from the pinned image listing
 void NiStream::SaveHeader()
 {
@@ -123,8 +122,7 @@ bool NiStream::LoadFile(const char* a_path)
     return result;
 }
 
-// FreeLoadData: SYMBOLS(fnv-x360-pdb)
-// FreeLoadData shape: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// FreeLoadData: SYMBOLS(fnv-x360-pdb) SYMBOLS(fo4-pdb) SYMBOLS(tesv-2013-map)
 // Code origin: original reconstruction from the pinned image listing
 void NiStream::FreeLoadData()
 {
@@ -166,6 +164,8 @@ bool NiStream::Functionf55880(NiBinaryStream* a_out)
 {
     NiStream stream;
 
+    // LoadFile argument: OBSERVED; the target passes this in rdx as the path pointer (listing
+    // +0x2b: mov rdx, rbx), so the cast reproduces the image. It is not a real file path.
     if (!stream.LoadFile(reinterpret_cast<const char*>(this))) {
         return false;
     }

@@ -8,8 +8,14 @@
 // 0x63a2e0 BGSSaveGameBuffer::GetActor
 // 0x63a2f0 BGSSaveGameBuffer::GetForm
 // 0x63a300 BGSSaveGameBuffer::GetReference
-
-// 0x614100 LogLoadGameError
+// 0x5e9cd0 BGSSaveGameBuffer::Function5e9cd0
+// 0x63ffa0 BGSSaveGameBuffer::sub_1405A06B0
+// 0x5bc0d0 BGSSaveGameBuffer::Function5bc0d0
+// 0x738f60 BGSSaveGameBuffer::sub_1406926E0
+// 0x639cd0 BGSSaveGameBuffer::SaveVariable
+// 0x639b90 BGSSaveGameBuffer::Function639b90
+// 0x9a3a80 BGSSaveGameBuffer::sub_1408EB9B0
+// 0x854fa0 BGSSaveGameBuffer::sub_1407A9300
 #include "BGSSaveGameBuffer.h"
 
 #include <cstring>
@@ -145,23 +151,6 @@ void BGSSaveGameBuffer::sub_1406926E0(SaveRecord* a_record, std::uint32_t (*a_ca
     }
 }
 
-// Saves a raw run of bytes at the current position.
-void BGSSaveGameBuffer::SaveBytes(const void* a_data, std::uint32_t a_size)
-{
-    const std::uint32_t position = bufferPosition;
-    const std::uint32_t end = position + a_size;
-    ExpandBuffer(end);
-    if (!gSaveManager639f80->skipPayload)
-    {
-        std::memcpy(static_cast<std::uint8_t*>(buffer) + position, a_data, a_size);
-    }
-    if (end > bufferPosition)
-    {
-        bufferPosition = end;
-    }
-}
-
-void LogLoadGameError(const char* a_message);
 // 0x1907D18: message logged when a variable-length value does not fit the four-byte encoding.
 extern const char gSaveVariableError[];
 
