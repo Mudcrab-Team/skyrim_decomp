@@ -398,7 +398,7 @@ Scope: listed for context, owned by the general rounds.
 |---|---:|---:|---:|---:|---:|---:|---|---|
 | X1 Particle systems and emitters | 664 | 463 | 14 | 34 | 153 | 0 | absent from the ready queue (146) | gamebryo |
 | X2 Scaleform UI renderer | 49 | 6 | 0 | 12 | 31 | 0 | absent from the ready queue (31) | bsscaleform |
-| X3 Game cameras and camera states | 163 | 107 | 2 | 4 | 50 | 0 | absent from the ready queue (48) | skyrim |
+| X3 Game cameras and camera states | 163 | 107 | 2 | 4 | 50 | 0 | absent from the ready queue (47) | skyrim |
 | X4 Render-related forms, decals, effects, grass and LOD | 258 | 164 | 2 | 5 | 87 | 0 | absent from the ready queue (85) | skyrim_shared |
 
 <details><summary>Classes of adjacent with unmatched functions</summary>
