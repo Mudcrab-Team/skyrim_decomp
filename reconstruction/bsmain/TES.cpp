@@ -140,14 +140,6 @@ void Function5267c0(void* a_arg);
 void Function1b3290(TES** a_tes);
 void Functioncdd6d0(MemoryManager& a_manager, void* a_ptr) noexcept;
 
-extern std::uint32_t   iTempInteriorBufferSize;
-extern std::uint32_t   g_uGridsToLoad;
-extern std::uint32_t   iTempExteriorBufferSize;
-extern std::int32_t    g_grassGridRadius;
-extern GrassManager*   g_grassManager;
-extern ShadowSceneNode* g_shadowSceneNode;
-extern BSSpinLock      g_havokUpdateLock;
-extern bool            g_unk219e5f5;
 
 // Return the worldspace containing the current exterior grid.
 TESWorldSpace* TES::GetWorldSpace() const
