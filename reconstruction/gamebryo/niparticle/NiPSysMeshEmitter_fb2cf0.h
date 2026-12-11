@@ -2,7 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing; the copy order follows the
 // accepted EmitterCopyLeaff9fdc0 and NiPSysMeshEmitter units.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// NiPSysMeshEmitter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) CRASHLOGGER_PDB(59818@2026.10.24) EXE_RTTI
+// NiPSysMeshEmitter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
+// NiPSysMeshEmitter: CRASHLOGGER_PDB(59818@2026.10.24)
 // meshCount, fields, Functionfb2cf0, meshes, EmitterCloneProcess: GUESS(low); the array count, copied dwords, array storage, process type and this address's purpose
 // BaseCopy, SetMeshArraySize: GUESS(low); free-function stand-ins for the calls at 0xf9fdc0 and 0xfb51c0
 #pragma once
