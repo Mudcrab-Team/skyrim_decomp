@@ -16,6 +16,11 @@ public:
     NiRefObject();
     virtual ~NiRefObject();  // compared: 0x213be0 (scalar deleting destructor)
 
+    // The count the reference-counted holders read and write. It is the first four bytes of
+    // unknown08; the static_asserts tie the two views to the same storage.
+    void IncRefCount() noexcept;
+    void DecRefCount();
+
     std::uint8_t unknown08[0x8];  // 08
 };
 static_assert(sizeof(NiRefObject) == 0x10, "NiRefObject size");

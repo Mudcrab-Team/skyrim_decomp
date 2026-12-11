@@ -1,12 +1,21 @@
-// Source exposure: mixed (community declaration; the release body is original, written from the pinned
-// image listing).
-// Code origin: original reconstruction from the pinned image listing; declarations from COMMON.
-// Adapted bodies: none. The release body is written from the pinned image listing, not transplanted, so
-// no sibling is claimed for it.
+// Source exposure: mixed (community headers; sibling source; the pinned image listing).
+// Code origin: adapted from the community CommonLibSSE-NG declarations and bodies and from the cited sibling bodies listed under Adapted bodies; the other bodies are original (Original:); the reference count and pointer members follow the community forms.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// NiPointer, NiPointer::get, _ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiPointerPointee: STANDIN GUESS(low)
-// DeleteThis: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsshader/boltshader.cpp:27 (similar body: NiRefObject::IncRefCount)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/distantlodshader_decls.h:21 (similar body: NiRefObject::IncRefCount)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 (similar body: NiPointer::~NiPointer)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:2513 (similar body: NiPointer::~NiPointer)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00c40000_od_ob1_variant_helpers_variant.cpp:126 (similar body: NiPointer::operator*)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004a0000_o2.cpp:40412 (similar body: NiPointer::operator*)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsshader/shadowscenenode.cpp:72 (similar body: NiPointer::operator=)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004c0000_o2_2.cpp:1754 (similar body: NiPointer::operator=)
+// Adapted bodies: NiRefObject::DecRefCount (community, src/RE/N/NiRefObject.cpp); NiRefObject::IncRefCount, NiPointer::~NiPointer, NiPointer::operator=(T*) and NiPointer::operator* (the Sibling source lines above; the community bodies in src/RE/N/NiRefObject.cpp and include/RE/N/NiSmartPointer.h have the same form)
+// Sibling pins: permitted by AGENTS.md ('Keep private inputs private'): momusdigital/fnv_decomp@2b07cb3e and momusdigital/f3_decomp@f5bac1b5, both CC0-1.0.
+// Original: NiRefObject::NiRefObject, NiPointer::{NiPointer(), NiPointer(T*), NiPointer(const NiPointer&), operator=(const NiPointer&), operator T*, operator bool, get, operator->} (written here; the one-line constructors and accessors have the same form as the community ones)
+// NiRefObject, NiPointer, _refCount, _ptr, NiRefObject::DecRefCount, NiRefObject::~NiRefObject, NiRefObject::DeleteThis: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiRefObject::IncRefCount, NiPointer::~NiPointer, NiPointer::operator=, NiPointer::operator*: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// NiRefObject::IncRefCount, NiPointer::~NiPointer, NiPointer::operator=, NiPointer::operator*: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
+// ms_totalObjects, unk0C, count: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -15,58 +24,52 @@
 
 #include "NiRefObject.h"
 
-// A smart pointer that holds one reference to a reference-counted object at offset 0 and releases it
-// when destroyed. Only construction, destruction and observation are recovered here; no copy or
-// assignment is declared, so a copy would share the reference without acquiring one.
-//
-// The pointee's intrusive count and delete slot are not named in the shared NiRefObject declaration: it
-// declares the storage as an opaque block and no delete slot, so this header names them in a stand-in
-// shape and reaches them through a pointer cast. The static_asserts below tie that stand-in to the
-// shared declaration, so a change to the base breaks the build instead of silently shifting the offsets
-// the destructor's bytes depend on.
-// NiPointerPointee: STANDIN GUESS(low); names the count and delete slot the shared declaration leaves opaque
-struct NiPointerPointee
-{
-    virtual ~NiPointerPointee();
-    virtual void DeleteThis();
 
-    // volatile: read from the release sequence, which decrements the count atomically; the row is the
-    // one the destructor's bytes depend on.
-    volatile long _refCount;
-};
-
-// The stand-in must agree with the shared base on the things the release body assumes: one vtable slot
-// at 0, and a 32-bit count at 0x8 on a 64-bit target.
-static_assert(sizeof(NiPointerPointee) == 0x10, "NiPointerPointee must match NiRefObject's size");
-static_assert(sizeof(NiPointerPointee) == sizeof(NiRefObject),
-              "NiPointerPointee and NiRefObject must have the same size");
-static_assert(offsetof(NiPointerPointee, _refCount) == offsetof(NiRefObject, unknown08),
-              "the count must sit where NiRefObject's first member sits");
-
+// A smart pointer that holds one reference to its object.
 template <class T>
 class NiPointer
 {
 public:
-    // noexcept: the default constructor only stores a null pointer, and the accessor only reads it; neither can throw.
-    NiPointer() noexcept : _ptr(nullptr) {}
+    NiPointer() : _ptr(nullptr) {}
 
-    ~NiPointer()
+    NiPointer(T* a_ptr) noexcept : _ptr(a_ptr)
     {
-        T* object = _ptr;
-        if (object) {
-            // release one reference; the last holder deletes the object
-            auto* pointee = reinterpret_cast<NiPointerPointee*>(object);
-            const std::uint32_t remaining = static_cast<std::uint32_t>(
-                _InterlockedDecrement(reinterpret_cast<volatile long*>(&pointee->_refCount)));  // atomic release across holders
-            if (remaining == 0) {
-                pointee->DeleteThis();
-            }
+        if (a_ptr) {
+            a_ptr->IncRefCount();
         }
     }
 
-    // noexcept: reads the stored pointer and returns it; no allocation or call that can throw.
-    T* get() const noexcept { return _ptr; }
+    NiPointer(const NiPointer& a_rhs) : NiPointer(a_rhs._ptr) {}
 
-private:
-    T* _ptr;
+    ~NiPointer()
+    {
+        if (_ptr) {
+            _ptr->DecRefCount();
+        }
+    }
+
+    NiPointer& operator=(const NiPointer& a_rhs) { return *this = a_rhs._ptr; }
+
+    NiPointer& operator=(T* a_rhs)
+    {
+        if (_ptr != a_rhs) {
+            T* old = _ptr;
+            if (a_rhs) {
+                a_rhs->IncRefCount();
+            }
+            _ptr = a_rhs;
+            if (old) {
+                old->DecRefCount();
+            }
+        }
+        return *this;
+    }
+
+    operator T*() const noexcept { return _ptr; }
+    explicit operator bool() const noexcept { return _ptr != nullptr; }
+    T* get() const noexcept { return _ptr; }
+    T& operator*() const noexcept { return *_ptr; }
+    T* operator->() const noexcept { return _ptr; }
+
+    T* _ptr;  // 00
 };
