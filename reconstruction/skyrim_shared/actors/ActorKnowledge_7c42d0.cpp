@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x7c42d0 ActorKnowledge::AddListener
 // CI hash: 0x7c42d0 ?AddListener@ActorKnowledge@@QEAAXPEAVDetectionListener@@@Z
-// Adapted bodies: none.
+// Adapted bodies: ActorKnowledge_7c4750.h (BSTArray and NiPointer helper declarations), this repository, MIT.
 #include "ActorKnowledge_7c42d0.h"
 
 // Appends the listener to the knowledge record's listener array.

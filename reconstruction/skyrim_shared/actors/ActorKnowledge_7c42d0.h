@@ -1,8 +1,9 @@
 // Source exposure: mixed (image RTTI; CrashLogger PDB names; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; the group layout and array helpers follow the accepted ActorKnowledge unit.
+// Code origin: original reconstruction from the pinned image listing; the group layout and the array-helper declarations are adapted from the accepted ActorKnowledge_7c4750 unit in this repository (MIT).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ActorKnowledge, NiRefObject, DetectionState, DetectionListener: EXE_RTTI
 // listeners, BSTArray, BSTArrayBase, BSTArrayHeapAllocator, AppendSlot: CRASHLOGGER_PDB(59818@2026.10.24)
+// owner, target, factionFightReaction, shouldAttackAt, detectionState, flags, queuedAt: CRASHLOGGER_PDB(59818@2026.10.24); field names from the record layout
 // NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // AddReference, DropReference, references: GUESS(low); the intrusive count helpers used by this pointer
 // AddListener: GUESS(low); the listener-array append this address performs
