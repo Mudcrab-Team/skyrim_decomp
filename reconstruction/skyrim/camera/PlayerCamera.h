@@ -71,6 +71,7 @@ static_assert(offsetof(TESCameraState, id) == 0x18, "camera state ID offset");
 class ThirdPersonState : public TESCameraState {
 public:
     void PrepareThirdPerson(bool a_wasDrawn, bool a_isDrawn);
+    void Function8fd920(bool a_arg1, bool a_arg2);
 };
 
 // unknown31, unknown32, unknown34: GUESS(low); unknown words after the enabled flag.
@@ -114,7 +115,10 @@ public:
     std::uint16_t unknown3A;    // 3A
     unsigned cameraTarget;      // 3C
     CameraReturnStates tempReturnStates;
-    TESCameraState* cameraStates[CameraStates::kTotal];
+    TESCameraState* cameraStates[CameraStates::kTotal]; // 0xB8
+    void* unknown120;                                     // 0x120
+    std::uint8_t unknown128_pad[0x3D];                    // 0x128
+    bool unknown165;                                      // 0x165
 
     void SetCameraTarget(Actor*);
     // GetCurrentNormalFOV: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
@@ -123,6 +127,11 @@ public:
     void ForceFirstPerson();
     void ForceThirdPerson();
     void SetFirstPersonMode();
+    void Function8f8ed0();
+    void Function8fa1e0();
+    void Function8f9910();
+    void sub_14084BE40(TESObjectREFR** a_ref);
 };
 static_assert(offsetof(PlayerCamera, cameraTarget) == 0x3c, "camera target offset");
 static_assert(offsetof(PlayerCamera, cameraStates) == 0xb8, "camera states offset");
+static_assert(offsetof(PlayerCamera, unknown165) == 0x165, "camera unknown165 offset");

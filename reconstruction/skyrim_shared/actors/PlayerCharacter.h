@@ -65,6 +65,17 @@ static_assert(offsetof(Node697450, childCount) == 0x122, "Node697450 childCount 
 extern Node697450* g_collectedNodes[0x100];
 extern std::uint32_t g_collectedNodeCount;
 
+// TaskQueueInterface, TaskReference: STANDIN GUESS(low); minimal task queue used by Func180_1406A1BF0.
+struct TaskReference;
+class TaskQueueInterface7490c0
+{
+public:
+    void Function668a00(TaskReference* a_target, void* a_object, std::uint8_t a_argument, std::uint8_t a_extra);
+};
+
+// g_taskQueue3242650: GUESS(low); global task queue pointer at RVA 0x3242650.
+extern TaskQueueInterface7490c0* g_taskQueue3242650;
+
 // Slot8: GUESS(low); method name inferred from vtable owner and slot
 class PlayerCharacter
 {
@@ -79,6 +90,8 @@ public:
     static float Function41f410(float a_value, bool a_flag);
     std::uint32_t* Function756cb0(std::uint32_t* a_out) const;
     void Function697450(Node697450* a_node, bool a_flag);
+    // Func180_1406A1BF0: CRASHLOGGER_PDB(59818@2026.10.24); shape from pinned listing
+    void Func180_1406A1BF0(void* a_object, std::uint8_t a_argument, std::uint8_t a_extra);
 
     std::uint8_t pad14[0x84];  // 14
     std::uint64_t unknown98;   // 98
@@ -93,6 +106,11 @@ public:
     // sleepSeconds: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG names the runtime word, the offset here is measured.
     std::uint32_t sleepSeconds;  // 8f4
 };
+
+// IsTaskPoolRequired: CRASHLOGGER_PDB(59818@2026.10.24)
+bool IsTaskPoolRequired(PlayerCharacter* a_self);
+// Function6b2330: GUESS(low); helper called by Func180_1406A1BF0.
+void Function6b2330(PlayerCharacter* a_self, void* a_object, std::uint8_t a_argument, void* a_result, std::uint8_t a_extra);
 static_assert(offsetof(PlayerCharacter, flags10) == 0x10, "flags offset");
 static_assert(offsetof(PlayerCharacter, magicTarget) == 0xa0, "receiver subobject offset");
 static_assert(offsetof(PlayerCharacter, sleepSeconds) == 0x8f4, "runtime word offset");

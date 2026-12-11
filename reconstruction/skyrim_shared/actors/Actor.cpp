@@ -17,6 +17,7 @@
 // 0x2e6710 Actor::GetMountInteraction
 // 0x681d60 Actor::Function681d60
 // 0x685a30 Actor::GetHeight
+// 0x6d3c80 Actor::SetRefraction_14062F480
 #include "Actor.h"
 
 bool Actor::GetMountInteraction(MountInteraction*& a_out)
@@ -256,4 +257,33 @@ float Actor::GetHeight() const
     }
     const float diff = GetBoundMax().z - GetBoundMin().z;
     return GetScale() * diff;
+}
+
+// Code origin: original reconstruction from the pinned image listing
+// SetRefraction_14062F480: CRASHLOGGER_PDB(59818@2026.10.24); name hint, not evidence
+// Function1519B70: GUESS(low)
+void Function1519B70(void* a_node, bool a_enable, float a_refraction, std::uint32_t a_arg4);
+
+void Actor::SetRefraction_14062F480(bool a_enable, float a_refraction)
+{
+    float adjusted = a_refraction;
+    if (a_enable && !(a_refraction > 0.0f)) {
+        if (currentProcess) {
+            adjusted = currentProcess->Function7270F0();
+        }
+    }
+
+    bool enable = a_enable;
+    if (enable && !(adjusted > 0.0f)) {
+        enable = false;
+    }
+
+    auto** vtbl = *reinterpret_cast<void***>(this);
+    void* node = reinterpret_cast<void* (*)(Actor*)>(vtbl[0x70])(this);
+    Function1519B70(node, enable, adjusted, 0);
+
+    ExtraDataList* extra = &extraList;
+    if (extra) {
+        extra->Function164010(enable, a_refraction);
+    }
 }
