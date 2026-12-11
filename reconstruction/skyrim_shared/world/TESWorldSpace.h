@@ -1,4 +1,5 @@
 // Source exposure: mixed (binary-analysis of the pinned image, community-headers).
+// Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none declared; tools/check_origin.py reports none above its threshold (0.75)
 // at CommonLibSSE-NG b93280e, powerof3/CommonLibSSE 654e55f and momusdigital/fnv_decomp 91e1b6e8.
@@ -16,9 +17,15 @@
 // kEmptyString: GUESS(low); global at RVA 0x1b58020, the empty text a BSString returns when it holds nothing.
 // FloorToCell: GUESS(low); the cell-grid coordinate of a world position, 4096 units per cell.
 // TESWorldSpace::IsParentForm, TESForm::IsParentForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slot 34 of TESForm
+// TESWorldSpace::ClearData: CRASHLOGGER_PDB(59818@2026.10.24); name and size from the PDB, body from the pinned listing
+// BSPortalGraph, portalGraph, NiPointer<BSPortalGraph>: CRASHLOGGER_PDB(59818@2026.10.24)
+// Function30fa00, unknown138, unknown140, g_heapGuard369ac98, g_heapState369a810, HeapEnsure_cde810, HeapFree_cde6a0, ReleaseHeapBlock: GUESS(low); callees and globals named by the addresses in the listing
+// maxHeightData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstdint>
+#include <cstddef>
+#include <intrin.h>
 
 class TESObjectCELL;
 
@@ -153,6 +160,47 @@ inline std::int32_t FloorToCell(float a_pos)
     return static_cast<std::int32_t>(a_pos - whole >= 0.0f ? whole : whole - 1.0f) >> 12;
 }
 
+// BSPortalGraph: a reference-counted scene-graph object reached from slot 0x130.
+// Only the reference count is touched here; DeleteThis is vftable slot 1.
+class BSPortalGraph {
+public:
+    virtual ~BSPortalGraph();
+    virtual void DeleteThis();
+
+    void DecRefCount()
+    {
+        // the count is shared between threads, so it changes atomically
+        std::uint32_t count = _InterlockedDecrement(&useCount);
+        if (count == 0) {
+            DeleteThis();
+        }
+    }
+
+    volatile long useCount;  // 08
+};
+static_assert(offsetof(BSPortalGraph, useCount) == 0x8, "reference count sits at 08");
+
+// Type of the two objects released from slots 0x138 and 0x140; only their
+// polymorphic deletion is observed.
+class BSPortalGraphPart {
+public:
+    virtual ~BSPortalGraphPart();
+};
+
+extern std::uint32_t g_heapGuard369ac98;
+extern std::uint8_t  g_heapState369a810[1];
+void HeapEnsure_cde810(void* a_heap, std::uint32_t* a_state);
+void HeapFree_cde6a0(void* a_heap, void* a_block, bool a_aligned);
+
+// Returns a block to the game heap, making sure the heap is set up first.
+inline void ReleaseHeapBlock(void* a_block) noexcept
+{
+    if (g_heapGuard369ac98 != 2u) {
+        HeapEnsure_cde810(g_heapState369a810, &g_heapGuard369ac98);
+    }
+    HeapFree_cde6a0(g_heapState369a810, a_block, false);
+}
+
 // TESWorldSpace: EXE_RTTI; class name and base from the image RTTI, 59 primary vftable slots
 // sizeof TESWorldSpace 0x358: OBSERVED; size argument of operator delete in the deleting destructor (slot 0)
 // Other RTTI bases (not declared here; their vftable pointers lie inside the members): .?AVTESFullName@@, .?AVTESModel@@
@@ -171,9 +219,20 @@ public:
 
     OffsetData*    GetOffsetData() const;
     TESObjectCELL* CellAtCoordinates(std::int32_t a_x, std::int32_t a_y) const;
+    void           Function30fa00();
 
-    std::uint8_t unk20[0x1E0];  // 20
-    BSString     editorID;      // 200
-    std::uint8_t unk210[0x148];  // 210
+    std::uint8_t unk20[0x110];    // 20
+    BSPortalGraph*     portalGraph;   // 130
+    BSPortalGraphPart* unknown138;    // 138
+    BSPortalGraphPart* unknown140;    // 140
+    std::uint8_t unk148[0xB8];    // 148
+    BSString     editorID;        // 200
+    std::uint8_t unk210[0x140];   // 210
+    void*        maxHeightData;   // 350
 };
+static_assert(offsetof(TESWorldSpace, portalGraph) == 0x130, "layout");
+static_assert(offsetof(TESWorldSpace, unknown138) == 0x138, "layout");
+static_assert(offsetof(TESWorldSpace, unknown140) == 0x140, "layout");
+static_assert(offsetof(TESWorldSpace, editorID) == 0x200, "layout");
+static_assert(offsetof(TESWorldSpace, maxHeightData) == 0x350, "layout");
 static_assert(sizeof(TESWorldSpace) == 0x358, "layout");
