@@ -6,11 +6,11 @@
 // Adapted bodies: none.
 #include "NiPSysMeshEmitter_fb2cf0.h"
 
-// Copies the base emitter data, the mesh array and the five trailing dwords.
+// Copies the base emitter data and the five trailing dwords, and resizes the destination mesh array.
 void NiPSysMeshEmitter::Functionfb2cf0(NiPSysMeshEmitter* a_dest, EmitterCloneProcess& a_process)
 {
     BaseCopy(this, a_dest, a_process);
-    CopyMeshArray(a_dest->meshes, meshCount);
+    SetMeshArraySize(a_dest->meshes, meshCount);
     a_dest->fields[0] = fields[0];
     a_dest->fields[1] = fields[1];
     a_dest->fields[2] = fields[2];
