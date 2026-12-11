@@ -1,7 +1,7 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community declarations; the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from pinned-image observations and community headers.
-// 0xf0e240 NiSkinData::ctor
+// 0xf0e240 NiSkinData::~NiSkinData
 // CI hash: 0xf0e240 ??1NiSkinData@@UEAA@XZ
 // Adapted bodies: none
 #include "NiSkinData_f0e240.h"

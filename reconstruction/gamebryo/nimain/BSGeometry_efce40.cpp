@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from pinned-image observations and community headers.
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
@@ -15,7 +15,8 @@ BSGeometry::~BSGeometry()
         // volatile: atomic reference-count decrement on shared block
         const std::uint32_t prev = _InterlockedExchangeAdd(reinterpret_cast<volatile long*>(&unknown140->refCount), -1);
         if (prev == 1) {
-            delete unknown140;
+            // NOTE: original binary passes size 2 to sized operator delete for this shared block.
+            ::operator delete(unknown140, 2);
             unknown140 = nullptr;
         }
     }

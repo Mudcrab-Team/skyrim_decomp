@@ -1,4 +1,4 @@
-// Source exposure: mixed (CrashLogger PDB names and layouts; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction from pinned-image observations and CrashLogger PDB layouts.
 // BSLODTriShape, BSLODTriShape::GetTriangleCountForLOD, lodTriangleCounts: CRASHLOGGER_PDB(59818@2026.10.24)

@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from pinned-image observations and community headers.
 // BSGeometry, BSGeometry::~BSGeometry, BSGeometry::GetRTTI, BSGeometry::AsGeometry, BSGeometry::LoadBinary, BSGeometry::LinkObject, BSGeometry::RegisterStreamables, BSGeometry::SaveBinary, BSGeometry::IsEqual, BSGeometry::ProcessClone, BSGeometry::PostLinkObject, BSGeometry::AttachProperty, BSGeometry::SetSelectiveUpdateFlags, BSGeometry::UpdateDownwardPass, BSGeometry::UpdateSelectedDownwardPass, BSGeometry::UpdateRigidDownwardPass, BSGeometry::UpdateWorldBound, BSGeometry::OnVisible, BSGeometry::AsMultiIndexTriShape, BSGeometry::AsSkinnedDecalTriShape, BSGeometry::Unk_37, NiStream, NiSkinInstance, BSShaderProperty, NiPointer, DeleteThis, DecRefCount, SetupGeometry, skinInstance: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -29,7 +29,7 @@ public:
 
     void DecRefCount()
     {
-        // atomic reference-count decrement shared across threads
+        // volatile: atomic reference-count decrement shared across threads
         std::uint32_t count = static_cast<std::uint32_t>(_InterlockedExchangeAdd(reinterpret_cast<volatile long*>(&refCount), -1) - 1);
         if (count == 0) {
             DeleteThis();
@@ -85,7 +85,7 @@ public:
 
     void DecRefCount()
     {
-        // atomic reference-count decrement shared across threads
+        // volatile: atomic reference-count decrement shared across threads
         std::uint32_t count = static_cast<std::uint32_t>(_InterlockedExchangeAdd(reinterpret_cast<volatile long*>(&refCount), -1) - 1);
         if (count == 0) {
             DeleteThis();
@@ -104,7 +104,7 @@ public:
         T* old = pointer;
         if (old != a_object) {
             if (a_object) {
-                // atomic reference-count increment shared across threads
+                // volatile: atomic reference-count increment shared across threads
                 _InterlockedIncrement(reinterpret_cast<volatile long*>(&a_object->refCount));
             }
             pointer = a_object;

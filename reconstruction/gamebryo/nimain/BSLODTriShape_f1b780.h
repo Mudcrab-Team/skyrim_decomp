@@ -1,9 +1,9 @@
-// Source exposure: mixed (community headers; CrashLogger PDB; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from pinned-image observations and community headers.
 // BSLODTriShape, NiTriShape, MemoryManager::Allocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSLODTriShape::Create, MemoryManager::EnsureInit, lodTriangleCounts: CRASHLOGGER_PDB(59818@2026.10.24)
-// MemoryManager, g_memoryManager, g_memoryManagerState, g_tlsTag768, TagScope768, saved, unknown08, unknown108, unknown109, unknown144: GUESS(low) STANDIN
+// MemoryManager::EnsureInit, lodTriangleCounts: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSLODTriShape::Functionf1b780, MemoryManager, g_memoryManager, g_memoryManagerState, g_tlsTag768, TagScope768, saved, unknown08, unknown108, unknown109, unknown144: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>
@@ -67,7 +67,7 @@ public:
         unknown108 = 3;
     }
 
-    static BSLODTriShape* Create();  // compared: 0xf1b780
+    static BSLODTriShape* Functionf1b780();  // compared: 0xf1b780
 
     std::uint32_t lodTriangleCounts[3];  // 138
     std::uint32_t unknown144;            // 144

@@ -1,8 +1,8 @@
 // Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction from pinned-image observations.
-// QueuedFile, QueuedHandles::dtor_deleting: CRASHLOGGER_PDB(59818@2026.10.24)
-// SecondaryHandleBase, QueuedHandleList, QueuedHandles, unknown08, unknown00, handleList: GUESS(low)
+// QueuedFile, QueuedHandles, QueuedHandles::dtor_deleting: CRASHLOGGER_PDB(59818@2026.10.24)
+// SecondaryHandleBase, QueuedHandleList, unknown08, unknown00, handleList: GUESS(low)
 #pragma once
 
 #include <cstddef>

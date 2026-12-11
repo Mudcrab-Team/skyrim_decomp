@@ -6,5 +6,5 @@
 // Adapted bodies: none
 #include "QueuedHandles_fd78e0.h"
 
-// Destroy the queued handle list and both virtual base subobjects.
+// Destroy the queued handle list and both polymorphic base subobjects.
 QueuedHandles::~QueuedHandles() = default;

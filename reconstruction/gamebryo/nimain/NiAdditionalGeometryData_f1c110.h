@@ -1,8 +1,7 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community declarations; the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from pinned-image observations and community headers.
 // NiAdditionalGeometryData, NiObject, NiRefObject: EXE_RTTI
-// NiAdditionalGeometryData::ctor: CRASHLOGGER_PDB(59818@2026.10.24)
 // MemoryManager, Deallocate: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiAGDDataStream, NiFree, g_memoryManager, g_memoryManagerGuard, InitMemoryManager, ms_totalObjects, ClearDataStream, numVertices, numStreams, dataStreams, dataBlockSize, dataBlock, ownsData, unknown00, unknown01, unknown02, unknown03, unknown04, unknown08, unknown10, unknown17, unknown24, unknown31, unknown32, unknown33: GUESS(low)
 #pragma once

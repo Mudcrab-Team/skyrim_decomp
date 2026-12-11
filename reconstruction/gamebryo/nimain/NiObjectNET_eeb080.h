@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; CrashLogger PDB; the pinned image listing).
+// Source exposure: mixed (community declarations; the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from pinned-image observations and community headers.
 // NiObjectNET, BSReadWriteLock, BSWriteLockGuard, extraDataSize, RemoveExtraDataAt, DeleteExtraData, LockForWrite, UnlockForWrite: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

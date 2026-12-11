@@ -1,5 +1,6 @@
-// Source exposure: mixed (community declarations; the pinned image listing).
-// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE and CommonLibSSE-NG declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Code origin: original reconstruction from pinned-image observations and community headers.
 // Renderer, RendererData, ID3D11Resource, ID3D11DeviceContext, CopyResource, renderTargets: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // RendererShadowState, stateUpdateFlags, cubeMapRenderTarget, setRenderTargetMode: STANDIN COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)

@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction from pinned-image observations.
 // 0xfd7dd0 BSTextureDB__anonymous_namespace__NiTextureDBForwarded::Func3_140D3C590

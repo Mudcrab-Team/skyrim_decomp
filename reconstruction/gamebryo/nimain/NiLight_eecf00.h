@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling FNV decompilation; the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from pinned-image observations and community headers.
 // NiLight, NiAVObject, NiColor, NiStream, NiBinaryStream, ambient, diffuse, radius, fade, LoadBinary, ReadFn, iStr, unk138: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

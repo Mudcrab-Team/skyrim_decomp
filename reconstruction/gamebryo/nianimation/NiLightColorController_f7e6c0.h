@@ -1,4 +1,4 @@
-// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; sibling FNV decompilation; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction from pinned-image observations.
 // NiLightColorController, NiLightColorController::IsEqual: CRASHLOGGER_PDB(59818@2026.10.24)

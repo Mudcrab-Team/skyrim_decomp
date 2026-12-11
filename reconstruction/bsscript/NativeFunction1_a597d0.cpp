@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its RTTI; community declarations in NativeFunctionBase.h).
+// Source exposure: mixed (community declarations; the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from pinned-image observations on shared NativeFunction1 declarations.
 // 0xa597d0 BSScript::NativeFunction1<TESObjectREFR, bool, bool>::MarshallAndDispatch

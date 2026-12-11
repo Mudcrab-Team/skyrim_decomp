@@ -1,8 +1,7 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community declarations; the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from pinned-image observations and community headers.
 // NiSkinData, NiSkinPartition, NiObject, NiRefObject: EXE_RTTI
-// NiSkinData::ctor: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiSkinData::BoneData, NiSkinData::BoneVertData, skinPartition, boneData, bones, boneVertData, NiPointer, DeleteThis, DecRefCount, MemoryManager, Deallocate: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // g_memoryManager, g_memoryManagerGuard, InitMemoryManager, ms_totalObjects, refCount, ptr, unknown00, unknown0C, unknown18, unknown50, unknown5C: GUESS(low)
 // Sibling source: momusdigital/fnv_decomp@91e1b6e src/bsmenu/debugtext_ob1_variant.cpp:1509 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; no-licence)
