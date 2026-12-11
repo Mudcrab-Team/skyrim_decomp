@@ -33,15 +33,11 @@
 // 0x2e49c0 TESObjectREFR::Function2e49c0
 // Cookbook: 0x2e49c0 16
 // 0x2e4800 TESObjectREFR::Function2e4800
-// 0x301630 TESObjectREFR::Function301630
-// 0x47c560 TESObjectREFR::Function47c560
 // Function47c560, Function16d980, Function2ffa40, Function26e700, g_min47c560: GUESS(low)
 // Cookbook: 0x301630 34
-// Drafted by v-macrev, assisted by claude-sonnet-5-5.
 #include "TESObjectREFR.h"
 
 #include <limits>
-
 
 // Globals read by GetCalcLevel; the image keeps them at fixed addresses.
 // gDefaultEncounterZone: GUESS(low); RVA 0x31a5728, compared against the reference's zone. meh321 names
@@ -230,7 +226,6 @@ bool TESObjectREFR::GetAllowPromoteToPersistent() const
     return true;
 }
 
-
 void TESObjectREFR::ForwardExtraList()
 {
     extraList.Unk15eb00(this);
@@ -333,8 +328,6 @@ bool TESObjectREFR::Function2e4a90() const
     return worldLookup->Function1a2200(parentCell, true);
 }
 
-
-
 bool TESObjectREFR::Function2e49c0() const
 {
     return (formFlags & 0x8000) != 0 || (data.objectReference && TestBit(data.objectReference->formFlags, 15));
@@ -351,32 +344,5 @@ bool TESObjectREFR::Function2e4800() const
     return result;
 }
 
-bool TESObjectREFR::Function301630() const
-{
-    TESBoundObject* base   = data.objectReference;
-    bool            result = false;
-    if (base && base->formType == FormType::NPC) {
-        if (extraList.HasLevCreaCalced()) {
-            result = true;
-        } else if (static_cast<TESNPC*>(data.objectReference)->HasLeveledTemplate()) {
-            result = true;
-        }
-    }
-    return result;
-}
-
 extern const float g_min47c560;
 
-float TESObjectREFR::Function47c560() const
-{
-    float result = 0.0f;
-    if (const float* val = extraList.Function16d980()) {
-        if (*val > result) {
-            result = *val;
-        }
-    }
-    if (Function2ffa40() && data.objectReference && !data.objectReference->Function26e700()) {
-        return (g_min47c560 > result) ? g_min47c560 : result;
-    }
-    return result;
-}

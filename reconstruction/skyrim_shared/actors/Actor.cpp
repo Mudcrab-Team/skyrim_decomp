@@ -17,7 +17,6 @@
 // 0x2e6710 Actor::GetMountInteraction
 // 0x681d60 Actor::Function681d60
 // 0x6756b0 Actor::IsGhost_1405D2520
-// 0x6a7b30 TESObjectREFR::ComputeForwardLength
 // 0x685a30 Actor::GetHeight
 #include "Actor.h"
 
@@ -260,27 +259,6 @@ bool Actor::IsGhost_1405D2520() const
         return extraList.IsGhost();
     }
     return baseGhost;
-}
-
-float TESObjectREFR::ComputeForwardLength()
-{
-    const NiPoint3 boundMax = GetBoundMax();
-    const NiPoint3 boundMin = GetBoundMin();
-    float length = boundMax.y;
-    float result;
-    if (length - boundMin.y > 0.0f) {
-        length *= GetScale();
-        result = length;
-        if (AIProcess* process = static_cast<Actor*>(this)->currentProcess) {
-            if (process->unk50) {
-                process->unk50->cachedForwardLength = length;
-                process->unk50->flags |= 0x8000;
-            }
-        }
-    } else {
-        result = 16.0f;
-    }
-    return result;
 }
 
 float Actor::GetHeight() const

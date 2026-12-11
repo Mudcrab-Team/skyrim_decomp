@@ -69,13 +69,11 @@
 // 0x7270a0 ActorProcess::Function7270a0
 // 0x727eb0 ActorProcess::Function727eb0
 // 0x6ff530 ActorProcess::Function6ff530
-// Drafted by v-macrev, assisted by claude-sonnet-5-5.
 // 0x7206c0 ActorProcess::Function7206c0
 // 0x6fe650 ActorProcess::Function6fe650
 // 0x700140 ActorProcess::Function700140
 // 0x6e97b0 ActorProcess::Function6e97b0
 // 0x7220d0 ActorProcess::Function7220d0
-// 0x727b20 ActorProcess::Function727b20
 #include "ActorProcess.h"
 
 extern std::uint32_t defaultUnk114;
@@ -632,7 +630,6 @@ ObjectRefHandle& ActorProcess::Function727eb0(ObjectRefHandle& a_handle) const
     return a_handle;
 }
 
-
 std::uint32_t ActorProcess::Function6ff530() const
 {
     if (high) {
@@ -640,9 +637,6 @@ std::uint32_t ActorProcess::Function6ff530() const
     }
     return 0;
 }
-
-
-
 
 void* ActorProcess::Function7206c0(bool a_flag) const
 {
@@ -731,25 +725,3 @@ public:
 };
 
 // Updates cached wounded and ghost flags from actor health and extra data.
-void ActorProcess::Function727b20(Actor* a_actor)
-{
-    if (!middleHigh) {
-        return;
-    }
-
-    const float currentHealth = a_actor->actorValueOwner.GetActorValue(0x18);
-    const float permanentHealth = a_actor->actorValueOwner.GetPermanentActorValue(0x18);
-    const bool wounded = permanentHealth > currentHealth;
-    if (cachedValues) {
-        if (wounded) {
-            cachedValues->flags |= (1u << 21);
-        } else {
-            cachedValues->flags &= ~(1u << 21);
-        }
-    }
-
-    const bool ghost = a_actor->extraList.IsGhost();
-    if (cachedValues) {
-        cachedValues->flags = ghost ? (cachedValues->flags | (1u << 20)) : (cachedValues->flags & ~(1u << 20));
-    }
-}

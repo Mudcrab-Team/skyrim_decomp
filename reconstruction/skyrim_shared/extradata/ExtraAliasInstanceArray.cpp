@@ -9,7 +9,6 @@
 // aliases, lock, BGSRefAliasInstanceData, BGSBaseAlias, BSReadWriteLock, BSReadLockGuard: CRASHLOGGER_PDB(59818@2026.10.24)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x188a70 ExtraAliasInstanceArray::GetType
-// 0x187920 ExtraAliasInstanceArray::ForEachAlias
 #include "ExtraAliasInstanceArray.h"
 // GetType: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 std::uint32_t ExtraAliasInstanceArray::GetType() const
@@ -17,20 +16,3 @@ std::uint32_t ExtraAliasInstanceArray::GetType() const
     return 0x88;
 }
 
-void ExtraAliasInstanceArray::ForEachAlias(ForEachAliasVisitor& a_visitor)
-{
-    BSReadLockGuard guard(lock);
-    std::uint32_t count = aliases.size();
-    if (count != 0) {
-        BGSRefAliasInstanceData** it = aliases.begin();
-        BGSRefAliasInstanceData** end = it + count;
-        for (; it != end; ++it) {
-            BGSRefAliasInstanceData* inst = *it;
-            if (inst && inst->alias) {
-                if (a_visitor.Visit(inst->alias) != ForEachResult::kContinue) {
-                    break;
-                }
-            }
-        }
-    }
-}

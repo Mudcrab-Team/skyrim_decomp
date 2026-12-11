@@ -6,7 +6,6 @@
 // Cookbook: 0x5e2250 29
 // 0x5e2320 ShaderReferenceEffect::Function5e2320
 // 0x5dfed0 ShaderReferenceEffect::GetStackable
-// Drafted by v-macrev, assisted by claude-sonnet-5-5.
 #include "ShaderReferenceEffect.h"
 #include <intrin.h>
 

@@ -8,7 +8,6 @@
 // 0xefc720 BSGeometry::UpdateSelectedDownwardPass
 // 0xefc680 BSGeometry::SetSelectiveUpdateFlags
 // 0xefc380 BSGeometry::RegisterStreamables
-// 0xefc980 BSGeometry::OnVisible
 // g_memoryContext_tls_0x768, NiCullingProcess: GUESS(low)
 // AutoMemContext: SIBLING(momusdigital/f3_decomp@f5bac1b, CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b src/f3staging/f3blk_005e0000_o2.cpp:27019
@@ -105,11 +104,4 @@ public:
 };
 
 // Sets the active memory context and appends this geometry if it has a shader property.
-void BSGeometry::OnVisible(NiCullingProcess& a_process, std::uint32_t a_flags)
-{
-    AutoMemContext memContext(0x43);
-    if (shaderProperty.pointer != nullptr) {
-        a_process.AppendVirtual(this, a_flags);
-    }
-}
 
