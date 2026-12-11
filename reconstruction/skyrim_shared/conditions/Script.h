@@ -35,6 +35,28 @@
 // Script::GetShouldAttackConditionFunction: SYMBOLS(tesv-2013-map)
 // Script::IsHostileToActorConditionFunction: SYMBOLS(tesv-2013-map)
 // Script::GetShouldHelpConditionFunction: SYMBOLS(tesv-2013-map)
+// Script::GetInSameCellConditionFunction: SYMBOLS(tesv-2013-map)
+// Script::GetIsClassConditionFunction: SYMBOLS(tesv-2013-map)
+// Script::GetIsSexConditionFunction: SYMBOLS(tesv-2013-map)
+// Script::GetIsPlayableRaceConditionFunction: SYMBOLS(tesv-2013-map)
+// Script::GetPCIsClassConditionFunction: SYMBOLS(tesv-2013-map)
+// Script::GetPCIsRaceConditionFunction: SYMBOLS(tesv-2013-map)
+// Script::GetPCInFactionConditionFunction: SYMBOLS(tesv-2013-map)
+// Script::GetIsUsedItemConditionFunction: SYMBOLS(tesv-2013-map)
+// Script::GetIsUsedItemTypeConditionFunction: SYMBOLS(tesv-2013-map)
+// Script::GetFactionRankConditionFunction: SYMBOLS(tesv-2013-map)
+// Script::GetLevelConditionFunction: SYMBOLS(tesv-2013-map)
+// Script::GetDeadCountConditionFunction: SYMBOLS(tesv-2013-map)
+// Script::GetAlertConditionFunction: SYMBOLS(tesv-2013-map)
+// Script::IsWeaponInListConditionFunction: SYMBOLS(tesv-2013-map)
+// Script::IsTorchOutConditionFunction: SYMBOLS(tesv-2013-map)
+// Script::IsShieldOutConditionFunction: SYMBOLS(tesv-2013-map)
+// Script::IsFacingUpConditionFunction: SYMBOLS(tesv-2013-map)
+// Script::IsLeftUpConditionFunction: SYMBOLS(tesv-2013-map)
+// Script::GetKnockStateEnumConditionFunction: SYMBOLS(tesv-2013-map)
+// Script::GetAttackStateConditionFunction: SYMBOLS(tesv-2013-map)
+// Script::GetWeaponAnimTypeConditionFunction: SYMBOLS(tesv-2013-map)
+// Script::IsWeaponSkillTypeConditionFunction: SYMBOLS(tesv-2013-map)
 #pragma once
 
 #include "../../skyrim/interface/ConsoleLog_90f1b0.h"
@@ -82,4 +104,26 @@ public:
     static bool GetShouldAttackConditionFunction(TESObjectREFR*, void*, void*, double&);
     static bool IsHostileToActorConditionFunction(TESObjectREFR*, void*, void*, double&);
     static bool GetShouldHelpConditionFunction(TESObjectREFR*, void*, void*, double&);
+    static bool GetInSameCellConditionFunction(TESObjectREFR*, void*, void*, double&);
+    static bool GetIsClassConditionFunction(TESObjectREFR*, void*, void*, double&);
+    static bool GetIsSexConditionFunction(TESObjectREFR*, void*, void*, double&);
+    static bool GetIsPlayableRaceConditionFunction(TESObjectREFR*, void*, void*, double&);
+    static bool GetPCIsClassConditionFunction(TESObjectREFR*, void*, void*, double&);
+    static bool GetPCIsRaceConditionFunction(TESObjectREFR*, void*, void*, double&);
+    static bool GetPCInFactionConditionFunction(TESObjectREFR*, void*, void*, double&);
+    static bool GetIsUsedItemConditionFunction(TESObjectREFR*, void*, void*, double&);
+    static bool GetIsUsedItemTypeConditionFunction(TESObjectREFR*, void*, void*, double&);
+    static bool GetFactionRankConditionFunction(TESObjectREFR*, void*, void*, double&);
+    static bool GetLevelConditionFunction(TESObjectREFR*, void*, void*, double&);
+    static bool GetDeadCountConditionFunction(TESObjectREFR*, void*, void*, double&);
+    static bool GetAlertConditionFunction(TESObjectREFR*, void*, void*, double&);
+    static bool IsWeaponInListConditionFunction(TESObjectREFR*, void*, void*, double&);
+    static bool IsTorchOutConditionFunction(TESObjectREFR*, void*, void*, double&);
+    static bool IsShieldOutConditionFunction(TESObjectREFR*, void*, void*, double&);
+    static bool IsFacingUpConditionFunction(TESObjectREFR*, void*, void*, double&);
+    static bool IsLeftUpConditionFunction(TESObjectREFR*, void*, void*, double&);
+    static bool GetKnockStateEnumConditionFunction(TESObjectREFR*, void*, void*, double&);
+    static bool GetAttackStateConditionFunction(TESObjectREFR*, void*, void*, double&);
+    static bool GetWeaponAnimTypeConditionFunction(TESObjectREFR*, void*, void*, double&);
+    static bool IsWeaponSkillTypeConditionFunction(TESObjectREFR*, void*, void*, double&);
 };
