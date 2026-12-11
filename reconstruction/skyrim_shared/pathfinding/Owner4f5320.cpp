@@ -1,0 +1,12 @@
+// Source exposure: binary-analysis
+// Code origin: original; pinned-image observations, inferred ownership. Stamped as a twin of matched 0x4f4f00 (skyrim_shared/pathfinding/PathingRequestFlee_4f4f00): source copied, names replaced by placeholders.
+// 0x4f5320 Owner4f5320::Function4f5320
+// CI hash: 0x4f5320 ?Function4f5320@Owner4f5320@@QEAAPEAV1@PEAUCopySource4f4f00@@@Z
+#include "Owner4f5320.h"
+
+// Guess: Copy a pathing request through the source interface.
+Owner4f5320* Owner4f5320::Function4f5320(CopySource4f4f00* source)
+{
+    source->CopyTo(this);
+    return this;
+}
