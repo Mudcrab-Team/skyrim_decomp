@@ -38002,6 +38002,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `gamebryo/niparticle/NiParticlesData_f151f0` | `NiParticlesData::Functionf151f0` (GUESS) | `sse-steam-1-7-104` / `0xf151f0` / 14 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xf151f0.json` | matched | full | - |
 | `unmapped/wrappers/BSTArrayResizeTrivial2` | `Functionf15200` (GUESS) | `sse-steam-1-7-104` / `0xf15200` / 113 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xf15200.json` | matched | full | - |
 | `gamebryo/niparticle/Ownerf15280` | `Functionf15280` (GUESS) | `sse-steam-1-7-104` / `0xf15280` / 27 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xf15280.json` | matched | full | - |
+| `gamebryo/niparticle/NiParticleMeshesData_f153b0` | `Functionf153b0` (GUESS) | `sse-steam-1-7-104` / `0xf153b0` / 78 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0xf153b0.json` | matched | full | - |
 | `unmapped/leaves/LeafAddressf15ad0` | `LeafAddressf15ad0::Address` (GUESS) | `sse-steam-1-7-104` / `0xf15ad0` / 8 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xf15ad0.json` | matched | family | open |
 | `unmapped/leaves/LeafForwardf15bd0` | `LeafForwardf15bd0::Forward` (GUESS) | `sse-steam-1-7-104` / `0xf15bd0` / 5 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xf15bd0.json` | matched | family | open |
 | `unmapped/leaves/LeafForwardf15be0` | `LeafForwardf15be0::Forward` (GUESS) | `sse-steam-1-7-104` / `0xf15be0` / 5 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xf15be0.json` | matched | family | open |
