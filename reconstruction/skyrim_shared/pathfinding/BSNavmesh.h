@@ -4,7 +4,8 @@
 // BSNavmesh, BSNavmesh::~BSNavmesh, BSNavmesh::doorPortals, BSNavmesh::meshGrid, BSNavmesh::unk110, BSNavmesh::vertices: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // BSNavmeshTriangleDoorPortal, owningTriangleIndex, BSNavmeshGrid, gridSize, gridData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSNavmeshVertex: CRASHLOGGER_PDB(59818@2026.10.24)
-// NavmeshCursor, NavmeshEdgeOut, BSNavmeshGridCell, BSNavmeshDoorPortalArray, BSNavmeshVertexArray, g_memoryContext_tls_0x768, unknown08, unknown0C, unknown14, unknown28, unknown70, unknownD0, ForwardMeshGrid, Function11deea0, Function11df2c0, Function11dfcc0, Function11e0100, Function11e01e0, Function11e02a0, Function11e02c0, Function11e70c0: GUESS(low)
+// NavmeshCursor, NavmeshEdgeOut, BSNavmeshGridCell, BSNavmeshDoorPortalArray, BSNavmeshVertexArray, g_memoryContext_tls_0x768, unknown08, unknown0C, unknown14, unknown28, unknown70, unknownD0, ForwardMeshGrid, Function11deea0, Function11dfcc0, Function11e0100, Function11e01e0, Function11e02a0, Function11e02c0, Function11e70c0: GUESS(low)
+// BSNavmesh::Function11df2c0: not declared here; it is BSNavmesh::AddVertex, reconstructed in BSNavmesh_11df2c0.cpp (0x11df2c0)
 // BSNavmesh::GetGridCellCount: CRASHLOGGER_PDB(59818@2026.10.24) SYMBOLS(tesv-2013-map)
 #pragma once
 
@@ -82,8 +83,6 @@ static_assert(sizeof(BSNavmeshVertex) == 0x0C, "BSNavmeshVertex size");
 
 struct BSNavmeshVertexArray
 {
-    std::uint32_t Add(const BSNavmeshVertex& a_vertex);
-
     BSNavmeshVertex* data;  // 00
     std::uint32_t capacity;  // 08
     std::uint32_t unknown0C;  // 0C
@@ -102,7 +101,6 @@ public:
 
     void ForwardMeshGrid();
     void* Function11deea0() const;
-    std::uint32_t Function11df2c0(const BSNavmeshVertex& a_vertex);
     static void Function11dfcc0(const NavmeshCursor* a_cursor, NavmeshEdgeOut* a_out);
     static void Function11e0100(const NavmeshCursor* a_cursor, NavmeshEdgeOut* a_out);
     BSNavmeshTriangleDoorPortal* Function11e01e0(std::uint16_t a_index) const;
