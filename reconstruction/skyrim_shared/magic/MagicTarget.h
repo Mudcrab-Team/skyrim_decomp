@@ -1,46 +1,55 @@
-// Source exposure: mixed (names and declarations from community headers; base classes, sizes and
-// the compared functions from the pinned image).
-// Code origin: original declarations with the labelled community layouts.
+// Source exposure: mixed (names and declarations from community headers; pinned-image observations).
+// Code origin: original; target observations and community/PDB declarations
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // MagicTarget: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // MagicTarget::GetTargetStatsObject, MagicTarget::IsInvulnerable, MagicTarget::MagicTargetIsActor, MagicTarget::GetActiveEffectList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// MagicTarget::sub_140552840: CRASHLOGGER_PDB(59818@2026.10.24)
+// TESObjectREFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MagicTarget::HasMagicEffect_1405530D0: CRASHLOGGER_PDB(59818@2026.10.24)
-// Function5d14f0: GUESS(low)
-// TESObjectREFR, BSSimpleList, ActiveEffect, ActiveEffect::GetBaseObject, EffectSetting: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// unknown08, Unk_00, Unk_01, Unk_05, Unk_06: GUESS(low)
+// MagicTarget::Function5d14f0: GUESS(low)
+// ActiveEffect, EffectNode, EffectVisitor, Sub140552840Visitor, unknown08: GUESS(low)
 #pragma once
 
 #include <cstdint>
 #include <cstddef>
 
-class TESObjectREFR;
 class EffectSetting;
 
 class ActiveEffect
 {
 public:
-    const EffectSetting* GetBaseObject() const noexcept;  // bound: 0x5bb090
+    // ActiveEffect::GetBaseObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); bound at 0x5bb090
+    const EffectSetting* GetBaseObject() const noexcept;
+};
+class TESObjectREFR;
+class EffectSetting;
+
+struct EffectNode
+{
+    ActiveEffect* item;
+    EffectNode* next;
 };
 
-template <class T>
-struct BSSimpleList
+class EffectVisitor
 {
-    T item;                 // 00
-    BSSimpleList* next;     // 08
+public:
+    virtual ~EffectVisitor() {}
+    virtual std::uint32_t Accept(ActiveEffect* effect) = 0;
 };
 
 class MagicTarget
 {
 public:
-    virtual void Unk_00();  // 00
-    virtual void Unk_01();  // 01
+    virtual ~MagicTarget();
+    virtual bool AddTarget(void*);
     virtual TESObjectREFR* GetTargetStatsObject();  // compared: 0x17ee10
     virtual bool MagicTargetIsActor() const;  // compared: 0x17eea0
     virtual bool IsInvulnerable();  // compared: 0x17ee30
-    virtual void Unk_05();  // 05
-    virtual void Unk_06();  // 06
-    virtual BSSimpleList<ActiveEffect*>* GetActiveEffectList();  // 07
+    virtual void InvalidateCommandedActorEffect(void*);
+    virtual bool CanAddActiveEffect();
+    virtual EffectNode* GetActiveEffectList();
 
+    void sub_140552840(void* arg1, const std::uint32_t& arg2, void* arg3, void* arg4, std::uint32_t arg5);
     bool HasMagicEffect_1405530D0(EffectSetting* a_effect);
     bool Function5d14f0(std::uint32_t a_unk);
 
@@ -49,3 +58,18 @@ public:
     std::uint8_t unknown08[0x10];  // 08
 };
 static_assert(sizeof(MagicTarget) == 0x18, "MagicTarget size");
+
+class Sub140552840Visitor : public EffectVisitor
+{
+public:
+    Sub140552840Visitor(void* a_arg1, std::uint32_t a_arg2, void* a_arg3, void* a_arg4, MagicTarget* a_target, std::uint32_t a_arg5)
+        : arg1(a_arg1), arg2(a_arg2), arg3(a_arg3), arg4(a_arg4), target(a_target), arg5(a_arg5) {}
+    std::uint32_t Accept(ActiveEffect* effect) override;
+
+    void* arg1;          // 08
+    std::uint32_t arg2;  // 10
+    void* arg3;          // 18
+    void* arg4;          // 20
+    MagicTarget* target; // 28
+    std::uint32_t arg5;  // 30
+};

@@ -11,9 +11,11 @@ sys.path.insert(0, str(ROOT / 'tools'))
 import twin_layout as layout  # noqa: E402
 import twin_callees as callees  # noqa: E402
 import twin_names as names  # noqa: E402
+import twin_runner as runner  # noqa: E402
 import twin_shapes as shapes  # noqa: E402
 import twin_source as S  # noqa: E402
 import twin_subst as subst  # noqa: E402
+import twin_template as template  # noqa: E402
 import twin_unit as U  # noqa: E402
 
 STAMPED_H = """// Source exposure: binary-analysis (synthetic).
@@ -82,6 +84,55 @@ std::uint32_t Widget::GetMode() const
 """
 
 
+IMPORTS_H = """// Source exposure: binary-analysis (synthetic).
+// Code origin: original stand-in.
+// Leaf111111: GUESS(low) STANDIN
+#pragma once
+
+extern "C" {
+void SyntheticBegin(int value);
+long _SyntheticIntrinsic(long volatile* value);
+}
+
+extern "C" __declspec(dllimport) void __stdcall SyntheticImport(void* handle);
+
+extern "C" {
+void SyntheticUnused(void);
+}
+
+using Count111111 = unsigned int;
+using Callback = void (*)(Count111111);
+
+struct Leaf111111
+{
+    void Run();
+    long volatile uses;
+    Callback callback;
+};
+"""
+IMPORTS_CPP = """// Source exposure: binary-analysis (synthetic).
+// Code origin: original stand-in.
+// 0x111111 Leaf111111::Run
+#include "Leaf111111.h"
+
+using Handle = void*;
+
+void Leaf111111::Run()
+{
+    Handle handle = this;
+    SyntheticBegin(static_cast<int>(_SyntheticIntrinsic(&uses)));
+    SyntheticImport(handle);
+    callback(1);
+}
+"""
+STANDIN_IMPORT_CPP = REAL_CPP.replace('''// helper_hash: GUESS(low)''', '''using Total = std::uint32_t;
+extern "C" __declspec(dllimport) Total __stdcall SyntheticTotal();
+extern "C" long _SyntheticIntrinsic(long value);
+
+// helper_hash: GUESS(low)''').replace('return mode + 5 + helper_hash;',
+                                     'return SyntheticTotal() + _SyntheticIntrinsic(mode) + helper_hash;')
+
+
 class SourceTests(unittest.TestCase):
     def test_segments_and_names(self):
         segs = S.segments(STAMPED_CPP.split('#include "Leaf111111.h"')[1])
@@ -94,6 +145,13 @@ class SourceTests(unittest.TestCase):
 
     def test_compared_lines(self):
         self.assertEqual(S.compared(STAMPED_CPP), [(0x111111, 'Leaf111111::~Leaf111111'), (0x222222, 'Other222222::Get')])
+
+    def test_using_and_linkage_declarations_are_named(self):
+        segs = S.segments('using Callback = void (*)(int);\nusing Id = std::uint32_t;\n'
+                          'extern "C" __declspec(dllimport) void __stdcall SyntheticImport(void*);\n'
+                          'extern "C" {\nvoid First(int);\nint Second;\n}')
+        self.assertEqual([S.provides(s) for s in segs],
+                         [['Callback'], ['Id'], ['SyntheticImport'], ['First', 'Second']])
 
     def test_rename_identifiers_whole_words(self):
         self.assertEqual(S.rename_identifiers('Widget WidgetX Widget::f', {'Widget': 'Owner1'}), 'Owner1 WidgetX Owner1::f')
@@ -148,6 +206,51 @@ class UnitTests(unittest.TestCase):
         twin = U.build(tmp.name, ex, 0x444444)
         self.assertIn('// CI hash: 0x444444 ??_GLeaf444444@@UEAAPEAXI@Z', twin.files[twin.stem + '.cpp'])
         self.assertIn('Leaf444444::~Leaf444444()', twin.files[twin.stem + '.cpp'])
+
+    def test_stamped_header_keeps_the_imported_declarations_and_aliases_it_uses(self):
+        tmp = self.fixture({'unmapped/Leaf111111.h': IMPORTS_H, 'unmapped/Leaf111111.cpp': IMPORTS_CPP})
+        twin = U.build(tmp.name, U.load_exemplar(tmp.name, 0x111111, 'unmapped/Leaf111111'), 0x444444)
+        header, cpp = twin.files['unmapped/Leaf444444.h'], twin.files['unmapped/Leaf444444.cpp']
+        for text in ('void SyntheticBegin(int value);', 'long _SyntheticIntrinsic(long volatile* value);',
+                     'extern "C" __declspec(dllimport) void __stdcall SyntheticImport(void* handle);',
+                     'using Count444444 = unsigned int;', 'using Callback = void (*)(Count444444);'):
+            self.assertIn(text, header)
+        self.assertNotIn('SyntheticUnused', header)
+        self.assertIn('using Handle = void*;', cpp)
+
+    def test_standin_keeps_aliases_and_does_not_rename_imports(self):
+        tmp = self.fixture({'unmapped/Widget.h': REAL_H, 'unmapped/Widget.cpp': STANDIN_IMPORT_CPP})
+        twin = U.build(tmp.name, U.load_exemplar(tmp.name, 0x333333, 'unmapped/Widget'), 0x555555)
+        cpp = twin.files['unmapped/Owner555555.cpp']
+        for text in ('using Total = std::uint32_t;', '__stdcall SyntheticTotal();', 'long _SyntheticIntrinsic(long value);',
+                     'return SyntheticTotal() + _SyntheticIntrinsic(mode) + helper_hash_555555;'):
+            self.assertIn(text, cpp)
+        self.assertNotIn('__declspec_555555', cpp)
+
+    def test_standin_ci_hash_names_the_standin(self):
+        cpp = REAL_CPP.replace('// 0x333333 Widget::GetMode\n',
+                               '// 0x333333 Widget::GetMode\n// CI hash: 0x333333 ?GetMode@Widget@@QEBAIXZ\n')
+        tmp = self.fixture({'unmapped/Widget.h': REAL_H, 'unmapped/Widget.cpp': cpp})
+        twin = U.build(tmp.name, U.load_exemplar(tmp.name, 0x333333, 'unmapped/Widget'), 0x555555)
+        self.assertIn('// CI hash: 0x555555 ?Function555555@Owner555555@@QEBAIXZ\n', twin.files[twin.stem + '.cpp'])
+
+    def test_standin_symbol_forms(self):
+        def symbol(text, method, new_method):
+            return U.standin_symbol(text, 'Widget', 'Owner5', method, new_method)
+        self.assertEqual(symbol('?Draw@Widget@@UEAAXXZ', 'Draw', 'Draw'), '?Draw@Owner5@@UEAAXXZ')
+        self.assertEqual(symbol('??1Widget@@UEAA@XZ', '~Widget', '~Owner5'), '??1Owner5@@UEAA@XZ')
+        self.assertEqual(symbol('??0Widget@@QEAA@AEBV0@@Z', 'Widget', 'Owner5'), '??0Owner5@@QEAA@AEBV0@@Z')
+        self.assertEqual(symbol('?Add@Widget@@QEAAXPEAV?$List@VWidget@@@@PEAVBigWidget@@@Z', 'Add', 'Function5'),
+                         '?Function5@Owner5@@QEAAXPEAV?$List@VOwner5@@@@PEAVBigWidget@@@Z')
+        self.assertIsNone(symbol('?Other@Gadget@@QEAAXXZ', 'Other', 'Function5'))
+
+    def test_standin_without_a_derivable_symbol_writes_no_ci_hash(self):
+        cpp = REAL_CPP.replace('// 0x333333 Widget::GetMode\n',
+                               '// 0x333333 Widget::GetMode\n// CI hash: 0x333333 SyntheticPlainName\n')
+        tmp = self.fixture({'unmapped/Widget.h': REAL_H, 'unmapped/Widget.cpp': cpp})
+        twin = U.build(tmp.name, U.load_exemplar(tmp.name, 0x333333, 'unmapped/Widget'), 0x555555)
+        self.assertNotIn('CI hash', twin.files[twin.stem + '.cpp'])
+        self.assertTrue(any(n.startswith('no CI hash line') for n in twin.notes))
 
     def test_constants_substitute_in_the_function_only(self):
         tmp = self.fixture({'unmapped/Widget.h': REAL_H, 'unmapped/Widget.cpp': REAL_CPP})
@@ -270,6 +373,121 @@ class ShapeTests(unittest.TestCase):
         self.assertEqual(shapes.diff(a, [(1, 4, 9, 'disp'), (5, 4, 1, 'imm')]), [(0, 5, 9, 'disp', 4)])
         self.assertIsNone(shapes.diff(a, a[:1]))
         self.assertIsNone(shapes.diff(a, [(1, 4, 5, 'imm'), (5, 4, 1, 'imm')]))
+
+
+VECTOR_H = """// Source exposure: binary-analysis (synthetic).
+// Code origin: original; explicit instantiation of std::vector over a stand-in element type
+// SPDX-License-Identifier: CC0-1.0
+// Elem111111: GUESS(low) STANDIN
+#pragma once
+
+#include <vector>
+
+struct Elem111111
+{
+};
+"""
+VECTOR_CPP = """// Source exposure: binary-analysis (synthetic).
+// Code origin: original; explicit instantiation of std::vector over int
+// SPDX-License-Identifier: CC0-1.0
+// 0x111111 std::vector<int>::_Xlength
+// CI hash: 0x111111 ?_Xlength@?$vector@HV?$allocator@H@std@@@std@@CAXXZ
+#include "Elem111111.h"
+
+template class std::vector<int>;
+"""
+SIZED_H = VECTOR_H.replace("""struct Elem111111
+{
+};""", """struct Elem111111
+{
+    ~Elem111111();
+    unsigned char unk00[0xF8];
+};
+static_assert(sizeof(Elem111111) == 0xF8, "Elem111111 size");""")
+SIZED_CPP = """// Source exposure: binary-analysis (synthetic).
+// Code origin: original; explicit instantiation of std::vector over Elem111111
+// 0x111111 std::vector<Elem111111>::_Change_array
+// CI hash: 0x111111 ?_Change_array@?$vector@UElem111111@@@std@@AEAAXXZ
+#include "Elem111111.h"
+
+template class std::vector<Elem111111>;
+"""
+TREE_H = VECTOR_H.replace("#include <vector>", "#include <map>").replace("""struct Elem111111
+{
+};""", """struct Elem111111
+{
+    int a, b;
+};""")
+TREE_CPP = """// Source exposure: binary-analysis (synthetic).
+// Code origin: original; explicit instantiation of std::map over a stand-in element type
+// 0x111111 std::_Tree<>::_Insert_at
+// CI hash: 0x111111 ??$_Insert_at@XX@?$_Tree@UElem111111@@@std@@QEAAXXZ
+#include "Elem111111.h"
+
+template class std::map<Elem111111, Elem111111>;
+"""
+
+
+class LiteralTests(unittest.TestCase):
+    def test_a_string_bound_to_other_text_is_reported(self):
+        name = '??_C@_05AAAAAAAA@hello@'
+        class Image:
+            def read(self, rva, size, why):
+                return None, {0x10: b'hello\0', 0x20: b'world\0'}[rva][:size]
+        self.assertEqual(runner.mismatched_literals([name], {name: {'rva': 0x10}}, Image()), [])
+        self.assertEqual(runner.mismatched_literals([name, 'plain'], {name: {'rva': 0x20}, 'plain': {'rva': 0x20}},
+                                                    Image()), [name])
+
+
+class InstantiationTests(unittest.TestCase):
+    fixture = lambda self, header, cpp: UnitTests.fixture(self, {'std/Elem111111.h': header, 'std/Elem111111.cpp': cpp})
+
+    def twin(self, header, cpp):
+        tmp = self.fixture(header, cpp)
+        return U.build(tmp.name, U.load_exemplar(tmp.name, 0x111111, 'std/Elem111111'), 0x444444)
+
+    def test_builtin_element_becomes_the_placeholder_struct(self):
+        twin = self.twin(VECTOR_H, VECTOR_CPP)
+        cpp, header = twin.files['std/Elem444444.cpp'], twin.files['std/Elem444444.h']
+        self.assertEqual(twin.mode, 'instantiation')
+        self.assertIn('// 0x444444 std::vector<Elem444444>::_Xlength', cpp)
+        self.assertIn('// CI hash: 0x444444 ?_Xlength@?$vector@UElem444444@@V?$allocator@UElem444444@@@std@@@std@@CAXXZ', cpp)
+        self.assertIn('template class std::vector<Elem444444>;', cpp)
+        self.assertIn('#include "Elem444444.h"', cpp)
+        self.assertIn('struct Elem444444', header)
+        self.assertIn('element type is unknown', header)
+        self.assertIn('// Elem444444: GUESS(low) STANDIN', header)
+        self.assertNotIn('Elem111111', cpp.replace('(std/Elem111111)', '') + header.replace('(std/Elem111111)', ''))
+        self.assertEqual(S.compared(cpp), [(0x444444, 'std::vector<Elem444444>::_Xlength')])
+
+    def test_sized_element_follows_the_immediate(self):
+        twin = self.twin(SIZED_H, SIZED_CPP)
+        U.apply_constants(twin, {0xF8: (0x170, 4), 7: (8, 1)})
+        header = twin.files['std/Elem444444.h']
+        self.assertIn('unk00[0x170]', header)
+        self.assertIn('sizeof(Elem444444) == 0x170', header)
+
+    def test_tree_element_grows_by_the_node_size_difference(self):
+        twin = self.twin(TREE_H, TREE_CPP)
+        top = (1 << 64) - 1
+        U.apply_constants(twin, {top // 48 - 1: (top // 72 - 1, 8)})
+        self.assertIn('unsigned char unkPad[0xc];', twin.files['std/Elem444444.h'])
+        self.assertIn('Elem444444, unkPad: GUESS(low) STANDIN', twin.files['std/Elem444444.h'])
+
+    def test_unexplained_constant_is_refused(self):
+        twin = self.twin(TREE_H, TREE_CPP)
+        with self.assertRaisesRegex(U.Unsupported, 'instantiation-constant'):
+            U.apply_constants(twin, {12345: (6789, 4)})
+
+    def test_without_a_decorated_symbol_is_refused(self):
+        with self.assertRaisesRegex(U.Unsupported, 'instantiation-without-ci-hash'):
+            self.twin(VECTOR_H, '\n'.join(l for l in VECTOR_CPP.split('\n') if 'CI hash' not in l))
+
+    def test_a_defined_std_function_still_takes_the_slicing_path(self):
+        tmp = self.fixture(VECTOR_H, VECTOR_CPP)
+        ex = U.load_exemplar(tmp.name, 0x111111, 'std/Elem111111')
+        defined = S.segments('void std::vector<int>::_Xlength() {}\ntemplate class std::vector<int>;')
+        self.assertFalse(template.applies(ex, defined))
 
 
 if __name__ == '__main__':

@@ -2,6 +2,7 @@
 // Code origin: original reconstruction from the pinned image and community declarations; GetMountInteraction from the listing and the CrashLogger PDB name.
 // Consulted (private, not in repo): decompiler control-flow hints.
 // Adapted bodies: none in this change.
+// Recipe: reconstruction/recipes/o2-fpfast.json
 // FindOutfitExtra: GUESS(low); callee of HasOutfitItems.
 // 0x6b21b0 Actor::ProcessEvent
 // 0x2e7fc0 Actor::HasOutfitItems
@@ -20,6 +21,7 @@
 // 0x6d9340 Actor::Function6d9340
 // 0x688fb0 Actor::EnableAI
 // 0x41de80 Actor::GetWarmthRating
+// 0x685a30 Actor::GetHeight
 // Cookbook: 0x6d9340 16
 #include "Actor.h"
 
@@ -333,3 +335,17 @@ float Actor::GetWarmthRating()
     }
     return GetActorValue(static_cast<ActorValue>(0x4C)) + totalWarmth;
 }
+
+float Actor::GetHeight() const
+{
+    if (currentProcess && currentProcess->processLevel == 0) {
+        float height = currentProcess->GetHeight();
+        if (height == 0.0f) {
+            const float diff = GetBoundMax().z - GetBoundMin().z;
+            height = GetScale() * diff;
+            currentProcess->SetHeight(height);
+        }
+        return height;
+    }
+    const float diff = GetBoundMax().z - GetBoundMin().z;
+    return GetScale() * diff;}

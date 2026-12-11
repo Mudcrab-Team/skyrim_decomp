@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x9ba880",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Shared ID extraction across handle categories",
+        "Tried setting defaults up front and searched source permutations",
+        "One permuter run tried three seeds on the handle paths and found no behavior preserving improvement or distance gain.",
+        "Discarded the earlier higher scoring version with invented generic handle extractors and buffered write wrappers."
+      ],
+      "still_differs": "Category extraction and the storage write path still differ.",
+      "suspected_cause": "The original placement of the category helpers and the serialized word write needs further evidence.",
+      "best_similarity": 67.38,
+      "similarity_basis": "aligned matching bytes",
+      "model": "gpt-6.2-sol",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/9ba880.cpp"
+      }
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x2bf490",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "a handle reference first form",
+        "a by value lookup helper",
+        "a raw out slot with an adopting pointer constructor (154 bytes, not kept: it misstates the out type)",
+        "a derived smart pointer whose constructor does the lookup (exception layout matches, kept)"
+      ],
+      "still_differs": "the same wall as 0x301580: the target keeps the looked up pointer in a callee saved register across a virtual call, ours reloads it from its slot",
+      "suspected_cause": "the original compiler knew the lookup does not keep the slot address; a standalone unit cannot reproduce it",
+      "best_similarity": 44.57,
+      "similarity_basis": "matched bytes of the best compare of the draft (first or second pass)",
+      "model": "claude-sonnet-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/2bf490.cpp"
+      }
+    }
+  ]
+}

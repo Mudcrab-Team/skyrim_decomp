@@ -340,6 +340,10 @@ public:
 class TESNPC : public TESBoundObject, public TESActorBaseData, public TESContainer, public TESSpellList {
 };
 
+// NiPoint3, TESObjectREFR::GetBoundMin, TESObjectREFR::GetBoundMax: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// AIProcess::processLevel, Actor::GetHeight: CRASHLOGGER_PDB(59818@2026.10.24)
+// AIProcess::GetHeight, AIProcess::SetHeight: GUESS(low); callees at 0x702370 and 0x7023a0
+
 struct MiddleHighProcessData {
     std::uint8_t pad00[0x24];  // 00
     std::uint8_t alarmState;   // 24
@@ -368,11 +372,15 @@ public:
     bhkCharacterController* GetCharController();
     TESShout*               GetCurrentShout() const;
     std::uint32_t           GetVoiceState() const;
+    float GetHeight() const;
+    void  SetHeight(float a_height);
 
-    std::uint8_t           pad00[0x20];  // 00
-    MiddleHighProcessData* middleHigh;   // 20
-    std::uint8_t           pad28[0x28];  // 28
-    GhostProcessData*      unk50;        // 50
+    std::uint8_t           pad00[0x20];          // 00
+    MiddleHighProcessData* middleHigh;           // 20
+    std::uint8_t           pad28[0x50 - 0x28];   // 28
+    GhostProcessData*      unk50;                // 50
+    std::uint8_t           pad58[0x137 - 0x58];  // 58
+    std::uint8_t           processLevel;         // 137
 };
 
 struct OBJ_REFR {
@@ -498,8 +506,8 @@ public:
     virtual NiAVObject* Get3D2() const;
     virtual void Unk_71();
     virtual void Unk_72();
-    virtual NiPoint3 GetBoundMin() const;
-    virtual NiPoint3 GetBoundMax() const;
+    virtual NiPoint3 GetBoundMin() const;  // 73
+    virtual NiPoint3 GetBoundMax() const;  // 74
     virtual void Unk_75();
     virtual void Unk_76();
     virtual void Unk_77();
@@ -682,7 +690,10 @@ public:
     // EnableAI: CRASHLOGGER_PDB(59818@2026.10.24)
     void EnableAI(bool a_enable);
     float GetWarmthRating();
+    float GetHeight() const;
 };
+
+static_assert(offsetof(AIProcess, processLevel) == 0x137, "AIProcess::processLevel offset");
 
 // g_havokWorldScale, g_vecZero: GUESS(low)
 extern const float g_havokWorldScale;

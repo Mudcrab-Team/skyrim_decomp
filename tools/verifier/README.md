@@ -27,7 +27,11 @@ tools/verifier/confirm --session <task-dir>... [--out DIR] # confirm a batch
 names the hosts. Supported operation uses `local` (a local
 compiler installation, no network) and `ssh` (a host reached with its own private ssh_config).
 `"attempt"` picks the host `attempt` uses; `"confirm"` lists the compile hosts of a runner confirm
-(two machines, two loaders). Configure these explicitly; the historical Boat fallback is retired.
+(two machines, two loaders). Configure these explicitly. Boat is retired: without this file `attempt`
+and `confirm` refuse to run and name the path they read (`SR_RUNNERS_CONFIG` selects another).
+`attempt` also needs the target image on the calling machine, for name binding:
+`.local/verifier/config.json` `"image"`, else the `"image"` of a `local` attempt host. With neither
+it refuses before compiling.
 
 A local or ssh run uploads one archive (the unit's include closure, the comparator and host
 scripts, the spec) and `host_agent.py`; the command line holds only paths and fixed options. The
@@ -185,7 +189,11 @@ objects, validates records before publication, and refuses to overwrite records 
   object and altered maps or images fail. Metadata output only.
 - `synthetic/`: original test sources. No third-party code.
 - `verify_function.py`: runs `tools/compare.py` for one candidate function from a task
-  description file and prints a sanitized summary.
+  description file and prints a sanitized summary. It then applies `tools/literal_content.py`: a pass
+  whose string literals, pool constants or COMDAT data differ from the image at the bound address
+  becomes `literal-content-mismatch`. `bind.py` and `auto_hints.py` use the same check and never bind
+  such an address. `tools/literal_check.py --image <exe>` (local only) lists matched records whose
+  bound literals or pool constants differ; it prints RVAs, lengths and counts.
 - `tu_task.py`: writes that task description and the build record for a compiled
   translation unit under `reconstruction/`. It takes identity from the inventory and
   `builds/target.json`, and the source revision from `tools/source_digest.py`.
