@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x12461d0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "three direct assignments to a local point before the call",
+        "named component locals with aggregate initialization",
+        "named component locals assigned to the point afterwards"
+      ],
+      "still_differs": "the candidate is 107 bytes like the target; the guard, the three subtractions, the call arguments and the two return paths match, but the image stores each delta component after the next subtraction while the candidate stores each one immediately",
+      "suspected_cause": "scheduling of the three delta stores against the following subtractions; the field offsets and the call set match",
+      "best_similarity": 88.8,
+      "similarity_basis": "aligned matching bytes 95 of 107",
+      "model": "deepseek-v4.1-flash",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
