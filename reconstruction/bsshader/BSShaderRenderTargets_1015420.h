@@ -36,5 +36,5 @@ class BSShaderRenderTargets
 public:
     void CreateRenderTarget(std::int32_t a_index, const RenderTargetProperties& a_properties);
 
-    RenderTargetProperties renderTargetData[1];  // 00
+    RenderTargetProperties renderTargetData[114];  // 00
 };

@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSGraphics, Renderer, ClearRenderTargetViewNone: CRASHLOGGER_PDB(59818@2026.10.24)
 // RenderTargetData, texture, textureCopy, RTV, SRV, SRVCopy, UAV, RenderTargetManager, RendererData, renderTargets, clearColor, data: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GetCurrentRenderTarget, g_rendererContext, g_renderTargetManager, unknown00, unknown0A78: GUESS(low)
+// GetCurrentRenderTarget, g_rendererContext, g_renderTargetManager, unknown00, unknown1FA8: GUESS(low)
 // ID3D11DeviceContext, IDXGISwapChain, ID3D11Resource, ID3D11Texture2D, ID3D11Buffer, ID3D11RenderTargetView, ID3D11ShaderResourceView, ID3D11UnorderedAccessView, ID3D11VertexShader, ID3D11PixelShader, ID3D11ComputeShader, ID3D11ClassInstance, D3D11_RECT, D3D11Guid: GUESS(low) STANDIN
 #pragma once
 
@@ -157,8 +157,8 @@ namespace BSGraphics
     struct RendererData
     {
         std::uint8_t     unknown00[0x0A48];    // 0000
-        RenderTargetData renderTargets[1];     // 0A48
-        std::uint8_t     unknown0A78[0x1D50];  // 0A78
+        RenderTargetData renderTargets[114];   // 0A48
+        std::uint8_t     unknown1FA8[0x820];   // 1FA8
         float            clearColor[4];        // 27C8
     };
     static_assert(offsetof(RendererData, renderTargets) == 0x0A48, "renderTargets offset");
