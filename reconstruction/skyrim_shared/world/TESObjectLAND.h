@@ -5,7 +5,7 @@
 // Sibling source: momusdigital/fnv_decomp@91e1b6e8 src/fallout_shared/tesland_od_variant.cpp:928
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesland_od_variant.cpp:1968
 // GetTexturePercent: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// TESObjectLAND, TESObjectLAND::CreateDuplicateForm, ::SetAltered, ::parentCell, ::data, ::pad2C: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectLAND, TESObjectLAND::CreateDuplicateForm, ::SetAltered, ::parentCell, ::data, ::queuedTextureCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectLAND::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; a 4-byte block here, NG declares OBJ_LAND
 // TESObjectLAND::unk38: GUESS(low); community declares a queuedTextures pointer here
 // TESObjectLAND::loadedData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); measured at 0x40 as the community header places it
@@ -63,7 +63,7 @@ public:
     }
 
     std::uint32_t  data;        // 28
-    std::uint32_t  pad2C;       // 2C
+    std::uint32_t  queuedTextureCount;  // 2C
     TESObjectCELL* parentCell;  // 30
     void*          unk38;       // 38; community's queuedTextures pointer
     LoadedLandData* loadedData; // 40
