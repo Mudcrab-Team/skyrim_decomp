@@ -1,4 +1,5 @@
 // Source exposure: mixed (binary-analysis of the pinned image, community-headers).
+// Adapted bodies: ActorState::IsUnconscious, from CharmedBaryon/CommonLibSSE-NG at b93280e (MIT), include/RE/A/ActorState.h; Actor::IsGuard, from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/A/Actor.cpp:831 (MIT).
 // Bodies adapted from community sources are listed above; tools/check_origin.py reports none other above its threshold (0.75) at CommonLibSSE-NG b93280e, powerof3/CommonLibSSE 654e55f and momusdigital/fnv_decomp 91e1b6e8. NG's licence notice, from its LICENSE at b93280e, is kept as it requires:
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the bases, members and virtual slots the functions use
@@ -36,6 +37,9 @@
 // ATTACK_STATE_ENUM ATTACK_STATE_ENUM::kNone: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorState::GetAttackState ActorState::GetKnockState ActorState::GetLifeState ActorState::IsUnconscious: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorState::IsReanimating: GUESS; accessor in the style of NG's IsSneaking for the reanimating bit, NG has none
+// Actor::IsGuard, Actor::BOOL_BITS::kGuard: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); IsGuard adapted from NG src/RE/A/Actor.cpp:831 (MIT), the all-bits test on boolBits
+// ActorState::Function6e1530: GUESS(low); the spelling of the merged ActorState_6c2cc0.h declaration
+// a_flags: GUESS(low)
 // Actor::IsParalyzed: GUESS; accessor for the kParalyzed bit of boolBits, NG has none
 // FindOutfitExtra OutfitExtra OutfitExtra::outfitID: GUESS; callee at RVA 0x1648b0 takes an ExtraDataList* and returns a record whose word at 0x10 is compared with the outfit form id
 // TESSpellList::HasShout: GUESS; callee at RVA 0x1f20e0 reached through the TESSpellList base at 0xa0
@@ -362,6 +366,7 @@ public:
     ACTOR_LIFE_STATE  GetLifeState() const noexcept { return actorState1.lifeState; }
     bool              IsUnconscious() const noexcept { return GetLifeState() == ACTOR_LIFE_STATE::kUnconcious; }
     bool              IsReanimating() const noexcept { return static_cast<bool>(actorState2.reanimating); }
+    bool              Function6e1530(std::uint16_t a_flags) const;
 
     std::uint64_t unk00;        // 0x00, the vftable pointer of NG's IMovementState base
     ActorState1   actorState1;  // 0x08
@@ -371,9 +376,11 @@ public:
 class Actor : public TESObjectREFR, public MagicTarget, public ActorValueOwner, public ActorState {
 public:
     enum class BOOL_BITS : std::uint32_t {
+        kGuard = 1u << 30,
         kParalyzed = 1u << 31,
     };
 
+    bool IsGuard() const { return (boolBits & static_cast<std::uint32_t>(BOOL_BITS::kGuard)) == static_cast<std::uint32_t>(BOOL_BITS::kGuard); }
     bool IsParalyzed() const noexcept { return (boolBits & static_cast<std::uint32_t>(BOOL_BITS::kParalyzed)) != 0; }
 
     std::uint8_t      unkD0[0x18];
