@@ -1,7 +1,7 @@
-// Source exposure: mixed (community declarations; the pinned image listing).
+// Source exposure: mixed (community declarations; a sibling decompilation file opened while drafting; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nimain/nitlargearray.inl:60 (its set-at helper has the same branch shape as NiObjectTable::SetAt; the file was opened while drafting, after that branch structure was already written; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nimain/nitlargearray.inl:60 (line 60 is the first line of that file's set-at helper, a member function whose body ends at line 78; it has the same branch shape as NiObjectTable::SetAt; the file was opened while drafting, after that branch structure was already written; nothing was adapted from it; CC0-1.0)
 // NiStream: EXE_RTTI
 // NiStream::Functionee4f80, NiStream::loadedCount, NiObjectTable, NiObjectTable::SetAt, NiObjectTable::data, NiObjectTable::capacity, NiObjectTable::freeIdx, NiObjectTable::size, NiObjectTable::growthSize, NiRefObject, NiRefObject::refCount, NiObjectPtr: GUESS(low)
 // NiStream::objects, NiRefObject::DeleteThis: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
