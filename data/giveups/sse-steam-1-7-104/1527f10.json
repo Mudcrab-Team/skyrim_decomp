@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1527f10",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "one local array pointer reused for every store",
+        "the count and return shape used by the accepted material GetTextures units"
+      ],
+      "still_differs": "the candidate is 153 bytes like the target; every texture load and store matches in order, but the image keeps this in R9 and borrows RCX for each texture while the candidate keeps this in RCX and borrows R9",
+      "suspected_cause": "a register-allocation tie between the object pointer and the texture temporary across the seven checks; the field offsets and the final count shape match",
+      "best_similarity": 42.5,
+      "similarity_basis": "aligned matching bytes 65 of 153",
+      "model": "deepseek-v4.1-flash",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
