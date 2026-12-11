@@ -8,6 +8,8 @@
 // 0x63a2e0 BGSSaveGameBuffer::GetActor
 // 0x63a2f0 BGSSaveGameBuffer::GetForm
 // 0x63a300 BGSSaveGameBuffer::GetReference
+
+// 0x614100 LogLoadGameError
 #include "BGSSaveGameBuffer.h"
 
 #include <cstring>
@@ -159,7 +161,6 @@ void BGSSaveGameBuffer::SaveBytes(const void* a_data, std::uint32_t a_size)
     }
 }
 
-// 0x614100 LogLoadGameError
 void LogLoadGameError(const char* a_message);
 // 0x1907D18: message logged when a variable-length value does not fit the four-byte encoding.
 extern const char gSaveVariableError[];

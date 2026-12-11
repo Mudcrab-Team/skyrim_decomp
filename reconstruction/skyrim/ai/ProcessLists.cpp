@@ -6,6 +6,8 @@
 // 0x780fd0 ProcessLists::StopCombatAndAlarmOnActor
 //   StopCombatAndAlarmOnActor: CRASHLOGGER_PDB(59818@2026.10.24); name hint only
 // Code origin: original reconstruction from the pinned image listing
+
+// 0x77e2f0 ProcessLists::ContainsNearbyActor
 #include "ProcessLists.h"
 
 #include <cstddef>
@@ -105,7 +107,6 @@ void ProcessLists::StopCombatAndAlarmOnActor(Actor* a_actor, bool a_flag)
 
 
 
-// 0x77e2f0 ProcessLists::ContainsNearbyActor
 //   ContainsNearbyActor: CRASHLOGGER_PDB(59818@2026.10.24); name hint only
 bool ProcessLists::ContainsNearbyActor(Actor* a_actor, std::uint32_t a_count, float a_distance,
                                        bool (*a_filter)(std::uint32_t*))
