@@ -15,7 +15,7 @@ struct EmitterCloneProcess
     std::uint8_t unknown00[0x8];
 };
 
-// The class is a per-unit STANDIN carrying only the offsets this body reads; its total size is not the accepted class size.
+// NiPSysMeshEmitter layout: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; only the offsets this body reads, not the accepted class size
 class NiPSysMeshEmitter
 {
 public:
