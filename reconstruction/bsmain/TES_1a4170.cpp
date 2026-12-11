@@ -7,7 +7,7 @@
 // TES::GetLandHeight, TES::GetLandTexture: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TES::GetLandNormal, TES::GetLandColor, TES::CreateTextureImage: CRASHLOGGER_PDB(59818@2026.10.24)
 // Functionfd39a0: GUESS(low)
-// TES::Function1a45c0, TES::Function1a4900, TES::Function1a4a30, TES::Function1a4b80, TES::Function1a5760, TES::Function1a5cd0, TES::Function1a6980, TES::Function1a6af0, TES::Function1a6dd0, TES::Function1a6ec0, TES::Function1a71c0, FloatToIntFloor, PositionToLandGrid, PositionToLandFloored, EmptyString1a71c0: GUESS(low)
+// TES::Function1a45c0, TES::Function1a4900, TES::Function1a4a30, TES::Function1a4b80, TES::Function1a5760, TES::Function1a5cd0, TES::Function1a6980, TES::Function1a6af0, TES::Function1a6dd0, TES::Function1a6ec0, TES::Function1a71c0, EmptyString1a71c0: GUESS(low)
 // Sibling pins: permitted by AGENTS.md ('Keep private inputs private'): momusdigital/fnv_decomp@2b07cb3e and momusdigital/f3_decomp@f5bac1b5, both CC0-1.0.
 // Adapted bodies: TES::Function1a4b80 (the file suffix text only, from the Sibling source line below)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00420000_o2.cpp:747 (the file suffix in TES::Function1a4b80; text only, the body is not adapted)
@@ -114,48 +114,32 @@ void TES::Function1a4b80(const char* a_filename)
     }
 }
 
-namespace
-{
-    // Rounds a float down to the next lower integer (truncation corrected for negative values).
-    inline std::int32_t FloatToIntFloor(float a_value)
-    {
-        std::int32_t truncated = static_cast<std::int32_t>(a_value);
-        float floored = static_cast<float>(truncated);
-        return static_cast<std::int32_t>((a_value - floored >= 0.0f) ? floored : floored - 1.0f);
-    }
-
-    // Floors a world position to integers; a position exactly on a 4096 boundary counts as the lower cell.
-    inline void PositionToLandFloored(const NiPoint3& a_pos, std::int32_t& a_x, std::int32_t& a_y)
-    {
-        std::int32_t x = FloatToIntFloor(a_pos.x);
-        std::int32_t y = FloatToIntFloor(a_pos.y);
-        if ((x % 4096) == 0 && !(a_pos.x >= static_cast<float>(x))) {
-            --x;
-        }
-        if ((y % 4096) == 0 && !(a_pos.y >= static_cast<float>(y))) {
-            --y;
-        }
-        a_x = x;
-        a_y = y;
-    }
-
-    // Converts a world position to land grid cell coordinates (4096 units per cell).
-    inline void PositionToLandGrid(const NiPoint3& a_pos, std::int32_t& a_cellX, std::int32_t& a_cellY)
-    {
-        std::int32_t x;
-        std::int32_t y;
-        PositionToLandFloored(a_pos, x, y);
-        a_cellX = x >> 12;
-        a_cellY = y >> 12;
-    }
-}
-
 // Queries terrain height at a world coordinate when its exterior cell and landscape are loaded.
 bool TES::GetLandHeight(const NiPoint3& a_pos, float& a_height)
 {
     std::int32_t cellX;
     std::int32_t cellY;
-    PositionToLandGrid(a_pos, cellX, cellY);
+    auto floorPosition = [](const NiPoint3& pos, std::int32_t& x, std::int32_t& y) {
+        auto floorValue = [](float value) {
+            std::int32_t truncated = static_cast<std::int32_t>(value);
+            float floored = static_cast<float>(truncated);
+            return static_cast<std::int32_t>((value - floored >= 0.0f) ? floored : floored - 1.0f);
+        };
+        x = floorValue(pos.x);
+        y = floorValue(pos.y);
+        // Decrement a boundary integer when the coordinate is not greater than or equal to it.
+        if ((x % 4096) == 0 && !(pos.x >= static_cast<float>(x))) {
+            --x;
+        }
+        if ((y % 4096) == 0 && !(pos.y >= static_cast<float>(y))) {
+            --y;
+        }
+    };
+    std::int32_t x;
+    std::int32_t y;
+    floorPosition(a_pos, x, y);
+    cellX = x >> 12;
+    cellY = y >> 12;
 
     a_height = -2048.0f;
     TESObjectCELL* cell = GetCellAtGrid(cellX, cellY);
@@ -170,7 +154,27 @@ bool TES::GetLandNormal(const NiPoint3& a_pos, NiPoint3& a_normal, NiPoint3& a_t
 {
     std::int32_t cellX;
     std::int32_t cellY;
-    PositionToLandGrid(a_pos, cellX, cellY);
+    auto floorPosition = [](const NiPoint3& pos, std::int32_t& x, std::int32_t& y) {
+        auto floorValue = [](float value) {
+            std::int32_t truncated = static_cast<std::int32_t>(value);
+            float floored = static_cast<float>(truncated);
+            return static_cast<std::int32_t>((value - floored >= 0.0f) ? floored : floored - 1.0f);
+        };
+        x = floorValue(pos.x);
+        y = floorValue(pos.y);
+        // Decrement a boundary integer when the coordinate is not greater than or equal to it.
+        if ((x % 4096) == 0 && !(pos.x >= static_cast<float>(x))) {
+            --x;
+        }
+        if ((y % 4096) == 0 && !(pos.y >= static_cast<float>(y))) {
+            --y;
+        }
+    };
+    std::int32_t x;
+    std::int32_t y;
+    floorPosition(a_pos, x, y);
+    cellX = x >> 12;
+    cellY = y >> 12;
 
     a_normal.x = NiPoint3::ZERO.x;
     a_normal.y = NiPoint3::ZERO.y;
@@ -187,7 +191,27 @@ bool TES::GetLandColor(const NiPoint3& a_pos, NiColorA& a_color)
 {
     std::int32_t cellX;
     std::int32_t cellY;
-    PositionToLandGrid(a_pos, cellX, cellY);
+    auto floorPosition = [](const NiPoint3& pos, std::int32_t& x, std::int32_t& y) {
+        auto floorValue = [](float value) {
+            std::int32_t truncated = static_cast<std::int32_t>(value);
+            float floored = static_cast<float>(truncated);
+            return static_cast<std::int32_t>((value - floored >= 0.0f) ? floored : floored - 1.0f);
+        };
+        x = floorValue(pos.x);
+        y = floorValue(pos.y);
+        // Decrement a boundary integer when the coordinate is not greater than or equal to it.
+        if ((x % 4096) == 0 && !(pos.x >= static_cast<float>(x))) {
+            --x;
+        }
+        if ((y % 4096) == 0 && !(pos.y >= static_cast<float>(y))) {
+            --y;
+        }
+    };
+    std::int32_t x;
+    std::int32_t y;
+    floorPosition(a_pos, x, y);
+    cellX = x >> 12;
+    cellY = y >> 12;
 
     TESObjectCELL* cell = GetCellAtGrid(cellX, cellY);
     if (!IsCellLoaded(cell, false)) {
@@ -201,7 +225,27 @@ TESLandTexture* TES::Function1a5760(const NiPoint3& a_pos)
 {
     std::int32_t cellX;
     std::int32_t cellY;
-    PositionToLandGrid(a_pos, cellX, cellY);
+    auto floorPosition = [](const NiPoint3& pos, std::int32_t& x, std::int32_t& y) {
+        auto floorValue = [](float value) {
+            std::int32_t truncated = static_cast<std::int32_t>(value);
+            float floored = static_cast<float>(truncated);
+            return static_cast<std::int32_t>((value - floored >= 0.0f) ? floored : floored - 1.0f);
+        };
+        x = floorValue(pos.x);
+        y = floorValue(pos.y);
+        // Decrement a boundary integer when the coordinate is not greater than or equal to it.
+        if ((x % 4096) == 0 && !(pos.x >= static_cast<float>(x))) {
+            --x;
+        }
+        if ((y % 4096) == 0 && !(pos.y >= static_cast<float>(y))) {
+            --y;
+        }
+    };
+    std::int32_t x;
+    std::int32_t y;
+    floorPosition(a_pos, x, y);
+    cellX = x >> 12;
+    cellY = y >> 12;
 
     TESObjectCELL* cell = GetCellAtGrid(cellX, cellY);
     if (!IsCellLoaded(cell, false)) {
@@ -216,7 +260,23 @@ TESLandTexture* TES::GetLandTexture(const NiPoint3& a_pos)
     TESLandTexture* texture = nullptr;
     std::int32_t x;
     std::int32_t y;
-    PositionToLandFloored(a_pos, x, y);
+    auto floorPosition = [](const NiPoint3& pos, std::int32_t& x, std::int32_t& y) {
+        auto floorValue = [](float value) {
+            std::int32_t truncated = static_cast<std::int32_t>(value);
+            float floored = static_cast<float>(truncated);
+            return static_cast<std::int32_t>((value - floored >= 0.0f) ? floored : floored - 1.0f);
+        };
+        x = floorValue(pos.x);
+        y = floorValue(pos.y);
+        // Decrement a boundary integer when the coordinate is not greater than or equal to it.
+        if ((x % 4096) == 0 && !(pos.x >= static_cast<float>(x))) {
+            --x;
+        }
+        if ((y % 4096) == 0 && !(pos.y >= static_cast<float>(y))) {
+            --y;
+        }
+    };
+    floorPosition(a_pos, x, y);
 
     const std::int32_t quadX = x - (x % 128);
     const std::int32_t quadY = y - (y % 128);
@@ -235,8 +295,6 @@ TESLandTexture* TES::GetLandTexture(const NiPoint3& a_pos)
     }
     return texture;
 }
-
-// Updates an actor's process level and submits it to the garbage collector when flagged.
 
 // For each loaded cell (state 7), sets or clears bit 0 of unkF4 in the child at index 1 of its 3D root, then calls Function2c72b0 and Function1acc70 on the cell. Calls Function1b56c0 for the interior and sky cells, then calls UpdateObjectUpwards on objRoot.
 void TES::Function1a6980(bool a_flag)
