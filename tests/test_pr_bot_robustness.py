@@ -399,6 +399,22 @@ class GhFailureTests(WorkDir):
                 bot.run(['git', 'show'], timeout=5)
             self.assertEqual(run.call_args.kwargs['timeout'], 5)
 
+    def test_git_calls_that_write_a_tree_get_a_longer_limit(self):
+        bot = pr_bot.Bot(root=ROOT, work=self.work)
+        slow = (['git', 'checkout', '--detach', 'x'], ['git', 'clone', '--shared', 'a', 'b'],
+                ['git', 'reset', '--hard'], ['git', '-c', 'core.x=y', 'worktree', 'add', 'p'],
+                ['git', '-C', 'dir', 'checkout', 'x'])
+        usual = (['git', 'fetch'], ['git', 'show', 'HEAD:worktree'], ['git', '-c', 'alias.x=checkout', 'status'],
+                 ['git'])
+        with mock.patch.object(subprocess, 'run',
+                               return_value=subprocess.CompletedProcess(['git'], 0, b'', b'')) as run:
+            for argvs, limit in ((slow, pr_bot.GIT_TREE_TIMEOUT), (usual, pr_bot.GIT_TIMEOUT)):
+                for argv in argvs:
+                    with self.subTest(argv=argv):
+                        bot.run(argv)
+                        self.assertEqual(run.call_args.kwargs['timeout'], limit)
+        self.assertGreater(pr_bot.GIT_TREE_TIMEOUT, pr_bot.GIT_TIMEOUT)
+
     def test_pr_claim_and_issue_claim_calls_report_timeouts_as_gh_failures(self):
         bot = pr_bot.Bot(root=ROOT, work=self.work)
         with mock.patch.object(subprocess, 'run', side_effect=subprocess.TimeoutExpired('gh', 1)) as run:
@@ -744,38 +760,50 @@ class PoolTests(WorkDir):
         bot.work.mkdir(parents=True, exist_ok=True)
         pr_bot.poll(bot, 0, workers=1, sleep=lambda s: None, rounds=3, restart_on=marker)
 
-    def test_restart_after_drains_busy_queue_instead_of_taking_new_work(self):
-        release, started, calls = threading.Event(), threading.Event(), []
-        now = [0.0]
+    def test_restart_after_keeps_taking_work_while_busy_and_exits_only_when_idle(self):
+        release, first, second = threading.Event(), threading.Event(), threading.Event()
+        self.addCleanup(release.set)
+        now, listing, ticks, forced = [0.0], [1], [], []
 
         def arrived(pr, tree):
-            calls.append(pr['number'])
-            started.set()
-            release.wait(5)
-        bot = self.pool_bot(lambda *a: self.prs(1, 2), arrived)
+            (first if pr['number'] == 1 else second).set()
+            release.wait(10)
+        bot = self.pool_bot(lambda *a: self.prs(*listing), arrived)
         bot.work.mkdir(parents=True, exist_ok=True)
-        ticks = []
 
         def sleep(seconds):
             ticks.append(1)
-            started.wait(5)
+            self.assertLess(len(ticks), 500, 'the loop never took PR 2 or never exited')
             if len(ticks) == 1:
-                now[0] = 3601.0  # restart_after elapses while PR 1 is still running
-            if len(ticks) >= 3:
+                first.wait(5)
+                now[0] = 100000.0  # far past restart_after and the drain timeout, PR 1 still running
+                listing.append(2)
+            elif second.is_set():
+                listing.clear()
                 release.set()
-        forced = []
-        self.assertEqual(
-            pr_bot.poll(bot, 0, restart_after=3600, workers=1, sleep=sleep,
-                        clock=lambda: now[0], force_exit=lambda: forced.append(1)),
-            0,
-        )
-        # PR 1 finished and PR 2 was never started; clean drain did not force-exit.
-        self.assertEqual(calls, [1])
+            time.sleep(0.01)
+        self.assertEqual(pr_bot.poll(bot, 0, restart_after=3600, drain_timeout=120, workers=2, sleep=sleep,
+                                     clock=lambda: now[0], force_exit=lambda: forced.append(1)), 0)
+        self.assertTrue(second.is_set())  # a free slot still took new work after restart_after
         self.assertEqual(forced, [])
+
+    def test_restart_after_exits_an_idle_bot_only_once_the_time_has_passed(self):
+        now, ticks = [0.0], []
+        bot = self.pool_bot(lambda *a: [], lambda pr, tree: None)
+        bot.work.mkdir(parents=True, exist_ok=True)
+
+        def sleep(seconds):
+            ticks.append(1)
+            now[0] += 1500.0
+        self.assertEqual(pr_bot.poll(bot, 0, restart_after=3600, workers=1, sleep=sleep, clock=lambda: now[0],
+                                     rounds=10), 0)
+        self.assertEqual(len(ticks), 3)
 
     def test_drain_cap_forces_restart_when_a_worker_is_stuck(self):
         release, started = threading.Event(), threading.Event()
         self.addCleanup(release.set)
+        marker = Path(tempfile.mkdtemp()) / 'pin'
+        marker.write_text('old')
         now = [0.0]
 
         def stuck(pr, tree):
@@ -789,14 +817,15 @@ class PoolTests(WorkDir):
             ticks.append(seconds)
             started.wait(5)
             if len(ticks) == 1:
-                now[0] = 100.0  # triggers restart_after drain at t=100
+                marker.write_text('new')  # a new pin starts the drain at t=100
+                now[0] = 100.0
             else:
                 now[0] += 60.0  # advances past drain_timeout=120 while PR 1 stays stuck
         forced = []
         err = io.StringIO()
         t0 = time.monotonic()
         with contextlib.redirect_stderr(err):
-            rc = pr_bot.poll(bot, 60, restart_after=50, drain_timeout=120, workers=1, sleep=sleep,
+            rc = pr_bot.poll(bot, 60, restart_on=marker, drain_timeout=120, workers=1, sleep=sleep,
                              clock=lambda: now[0], force_exit=lambda: forced.append(1))
         elapsed = time.monotonic() - t0
         self.assertEqual(rc, 0)
@@ -816,6 +845,8 @@ class PoolTests(WorkDir):
     def test_a_drain_without_a_timeout_argument_waits_out_a_long_stage(self):
         release, started = threading.Event(), threading.Event()
         self.addCleanup(release.set)
+        marker = Path(tempfile.mkdtemp()) / 'pin'
+        marker.write_text('old')
         now, forced, ticks = [0.0], [], []
 
         def long_stage(pr, tree):
@@ -829,12 +860,13 @@ class PoolTests(WorkDir):
             ticks.append(1)
             started.wait(5)
             if len(ticks) == 1:
+                marker.write_text('new')
                 now[0] = 100.0
             elif len(ticks) == 2:
                 now[0] = 100.0 + config['compare_timeout'] + config['model_timeout']
             else:
                 release.set()
-        self.assertEqual(pr_bot.poll(bot, 0, restart_after=50, workers=1, sleep=sleep, clock=lambda: now[0],
+        self.assertEqual(pr_bot.poll(bot, 0, restart_on=marker, workers=1, sleep=sleep, clock=lambda: now[0],
                                      force_exit=lambda: forced.append(1)), 0)
         self.assertEqual(forced, [])
 

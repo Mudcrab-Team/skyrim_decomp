@@ -12,6 +12,14 @@ import time
 DRY_RUN_TIMEOUT = 3600  # seconds, as before this change; override with SR_BOT_DRY_RUN_TIMEOUT
 
 
+def dry_run_timeout_from_env(env=None):
+    """Seconds one replay may take: SR_BOT_DRY_RUN_TIMEOUT, else the default."""
+    value = int((os.environ if env is None else env).get('SR_BOT_DRY_RUN_TIMEOUT') or DRY_RUN_TIMEOUT)
+    if value < 1:
+        raise ValueError('SR_BOT_DRY_RUN_TIMEOUT must be positive')
+    return value
+
+
 def write_pin(pin, sha):
     pin.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.NamedTemporaryFile(mode='w', encoding='utf-8', dir=pin.parent, delete=False) as tmp:
@@ -102,8 +110,9 @@ class MainWatcher:
     """
 
     def __init__(self, root, source, python, pin, sample_limit=10, deploy_fn=deploy, run=subprocess.run,
-                 clock=time.time, log=print):
+                 clock=time.time, log=print, dry_run_timeout=DRY_RUN_TIMEOUT):
         self.root, self.source, self.python, self.pin = root, source, python, pin
+        self.dry_run_timeout = dry_run_timeout
         self.sample_limit, self.deploy_fn, self.run, self.clock, self.log = sample_limit, deploy_fn, run, clock, log
         self.refused = None
 
@@ -132,7 +141,8 @@ class MainWatcher:
             return 'failed'
         began = self.clock()
         try:
-            self.deploy_fn(candidate, self.root, self.source, self.python, self.pin, self.sample_limit)
+            self.deploy_fn(candidate, self.root, self.source, self.python, self.pin, self.sample_limit,
+                           dry_run_timeout=self.dry_run_timeout)
         except (OSError, ValueError, subprocess.SubprocessError) as exc:
             self.refused = candidate
             self.log(f'auto-deploy: {candidate[:10]} not pinned ({type(exc).__name__}: {exc}); '
@@ -155,9 +165,7 @@ def main(argv=None):
         limit = int(os.environ.get('SR_BOT_DRY_RUN_LIMIT', '10'))
         if limit < 1:
             raise ValueError('SR_BOT_DRY_RUN_LIMIT must be positive')
-        dry_run_timeout = int(os.environ.get('SR_BOT_DRY_RUN_TIMEOUT') or DRY_RUN_TIMEOUT)
-        if dry_run_timeout < 1:
-            raise ValueError('SR_BOT_DRY_RUN_TIMEOUT must be positive')
+        dry_run_timeout = dry_run_timeout_from_env()
         deploy(args.revision, root, source, os.environ.get('SR_BOT_PYTHON') or sys.executable,
                Path(value).resolve() if value else None, limit, args.allow_stale, os.environ.get('SR_BOT_LABEL'),
                dry_run_timeout=dry_run_timeout)

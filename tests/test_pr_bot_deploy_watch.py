@@ -9,6 +9,7 @@ from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
+import pr_bot  # noqa: E402
 import pr_bot_deploy  # noqa: E402
 import pr_bot_service as service  # noqa: E402
 
@@ -33,7 +34,7 @@ class WatcherTests(unittest.TestCase):
         git(self.dir, 'clone', '-q', str(self.origin), str(self.source))
         self.pin = self.dir / 'approved-revision'
         self.pin.write_text(self.first + '\n')
-        self.deployed, self.logged = [], []
+        self.deployed, self.logged, self.timeouts = [], [], []
 
     def commit(self, name):
         (self.origin / name).write_text(name)
@@ -41,14 +42,15 @@ class WatcherTests(unittest.TestCase):
         git(self.origin, 'commit', '-q', '-m', name)
         return git(self.origin, 'rev-parse', 'HEAD')
 
-    def watcher(self, fail=False):
-        def deploy(revision, root, source, python, pin, sample_limit):
+    def watcher(self, fail=False, **options):
+        def deploy(revision, root, source, python, pin, sample_limit, dry_run_timeout):
             self.deployed.append(revision)
+            self.timeouts.append(dry_run_timeout)
             if fail:
                 raise ValueError('dry run failed; candidate was not deployed')
             pr_bot_deploy.write_pin(pin, revision)
         return pr_bot_deploy.MainWatcher(self.dir, self.source, sys.executable, self.pin, 10, deploy_fn=deploy,
-                                         log=lambda *a, **k: self.logged.append(a[0]))
+                                         log=lambda *a, **k: self.logged.append(a[0]), **options)
 
     def test_an_unchanged_origin_costs_no_replay(self):
         watcher = self.watcher()
@@ -63,6 +65,31 @@ class WatcherTests(unittest.TestCase):
         self.assertEqual(watcher.check(), 'current')
         self.assertEqual(self.deployed, [second])
         self.assertIn(second[:10], self.logged[0])
+
+    def test_the_replay_gets_the_watchers_time_limit(self):
+        for options, expected in (({}, pr_bot_deploy.DRY_RUN_TIMEOUT), ({'dry_run_timeout': 7200}, 7200)):
+            with self.subTest(options=options):
+                watcher = self.watcher(**options)
+                self.commit(f'next-{expected}')
+                self.assertEqual(watcher.check(), 'pinned')
+                self.assertEqual(self.timeouts[-1], expected)
+
+    def test_the_replay_time_limit_comes_from_the_environment(self):
+        read = pr_bot_deploy.dry_run_timeout_from_env
+        self.assertEqual(read({}), pr_bot_deploy.DRY_RUN_TIMEOUT)
+        self.assertEqual(read({'SR_BOT_DRY_RUN_TIMEOUT': '7200'}), 7200)
+        with self.assertRaisesRegex(ValueError, 'must be positive'):
+            read({'SR_BOT_DRY_RUN_TIMEOUT': '0'})
+
+    def test_the_poll_command_hands_that_limit_to_its_watcher(self):
+        env = {'SR_BOT_SRC': str(self.source), 'SR_BOT_DRY_RUN_TIMEOUT': '7200'}
+        with patch.dict(os.environ, env), patch.object(pr_bot, 'Bot') as bot, \
+                patch.object(pr_bot, 'poll', return_value=0), patch.object(pr_bot.signal, 'signal'), \
+                patch.object(pr_bot_deploy, 'MainWatcher') as watcher:
+            bot.return_value.work = self.dir / 'work'
+            bot.return_value.root = self.dir
+            self.assertEqual(pr_bot.main(['--poll', '--restart-on', str(self.pin)]), 0)
+        self.assertEqual(watcher.call_args.kwargs['dry_run_timeout'], 7200)
 
     def test_a_failed_replay_is_not_repeated_until_origin_moves(self):
         watcher = self.watcher(fail=True)

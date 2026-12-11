@@ -2052,6 +2052,39 @@ def error_of(raiser):
         return exc
 
 
+# What `gh` prints on stderr, with the telling line first and an unhelpful one last where gh does that.
+TRANSIENT_GH_STDERR = {
+    'rate-limit': 'GraphQL: API rate limit exceeded for user ID 1.',
+    'secondary': 'HTTP 403: You have exceeded a secondary rate limit (https://api.github.com/graphql)',
+    'server': 'HTTP 502: Bad Gateway (https://api.github.com/graphql)',
+    'network': 'Post "https://api.github.com/graphql": dial tcp: lookup api.github.com: no such host',
+}
+PERMANENT_GH_STDERR = {
+    'unknown flag': ('other', 'unknown flag: --nope\n\nUsage:  gh pr view [<number> | <url> | <branch>] [flags]\n\n'
+                              'Flags:\n  -w, --web   Open a pull request in the browser\n'),
+    'unknown JSON field': ('other', 'Unknown JSON field: "nope"\nAvailable fields:\n  additions\n  url\n'),
+    'bad token': ('auth', 'HTTP 401: Bad credentials (https://api.github.com/graphql)\n'
+                          'Try authenticating with:  gh auth login\n'),
+    'not found': ('client', 'gh: Not Found (HTTP 404)\n'),
+}
+
+
+def gh_error(bot, stderr):
+    """The GhFailure the bot itself builds for a failed `gh` call; the quota lookup it may make is stubbed out."""
+    failed = subprocess.CompletedProcess(['gh'], 1, b'', stderr.encode())
+    with mock.patch.object(pr_bot.subprocess, 'run', return_value=failed):
+        return bot.gh_failure(failed)
+
+
+def replay_with(bot, errors):
+    """(failures, stdout, stderr) of a dry run in which processing PR n raises errors[n]."""
+    bot.process = lambda pr: (_ for _ in ()).throw(errors[pr['number']])
+    out, err = io.StringIO(), io.StringIO()
+    with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+        failures = pr_bot.dry_run_open_prs(bot)
+    return failures, out.getvalue(), err.getvalue()
+
+
 class DryRunTests(Replay):
     def test_every_open_pr_is_run_without_one_write_and_without_touching_the_live_state(self):
         self.w.make_pr(7, {unit_path(0x1000): unit(0x1000)})
@@ -2085,15 +2118,15 @@ class DryRunTests(Replay):
         self.assertIn('dry run FAILED: 1 failure(s)', err.getvalue())
         self.assertIn('AttributeError: broken', err.getvalue())
 
-    def test_dry_run_skips_head_moved_waiting_and_transient_gh_failure_but_fails_permanent_gh_error(self):
-        self.w.make_pr(7, {unit_path(0x1000): unit(0x1000)})
-        self.w.make_pr(8, {unit_path(0x2000): unit(0x2000)})
-        self.w.make_pr(9, {unit_path(0x3000): unit(0x3000)})
+    def test_dry_run_skips_head_moved_waiting_and_a_timed_out_gh_call(self):
+        for number in (7, 8, 9, 10):
+            self.w.make_pr(number, {unit_path(number * 0x1000): unit(number * 0x1000)})
         bot = self.w.bot(dry_run=True)
         errors = {
             7: pr_bot.HeadMoved('head changed during replay'),
             8: pr_bot.Waiting('hash check has not finished'),
-            9: pr_bot.GhFailure('gh timed out'),
+            9: pr_bot.GhFailure('gh timed out', 'timeout'),
+            10: pr_bot.WouldSpend('review'),  # this one ran
         }
         bot.process = lambda pr: (_ for _ in ()).throw(errors[pr['number']])
         out, err = io.StringIO(), io.StringIO()
@@ -2105,18 +2138,57 @@ class DryRunTests(Replay):
         self.assertIn('skipped (Waiting)', out.getvalue())
         self.assertIn('skipped (transient GhFailure)', out.getvalue())
 
-        # A non-transient CLI/auth GhFailure still fails the deploy loudly.
-        bot.process = lambda pr: (_ for _ in ()).throw(pr_bot.GhFailure('gh failed (unknown flag: --bogus)'))
-        out2, err2 = io.StringIO(), io.StringIO()
-        with contextlib.redirect_stdout(out2), contextlib.redirect_stderr(err2):
-            failures2 = pr_bot.dry_run_open_prs(bot)
-        self.assertEqual(failures2, 3)
-        self.assertIn('FAILED GhFailure', out2.getvalue())
-        self.assertIn('dry run FAILED', err2.getvalue())
+    def test_dry_run_decides_a_gh_failure_by_its_cause(self):
+        self.w.make_pr(7, {unit_path(0x1000): unit(0x1000)})
+        self.w.make_pr(8, {unit_path(0x2000): unit(0x2000)})
+        bot = self.w.bot(dry_run=True)
+        for kind, stderr in TRANSIENT_GH_STDERR.items():
+            with self.subTest(kind=kind):
+                error = gh_error(bot, stderr)
+                self.assertEqual(error.kind, kind)
+                failures, out, _ = replay_with(bot, {7: error, 8: pr_bot.WouldSpend('review')})
+                self.assertEqual(failures, 0, out)
+                self.assertIn('skipped (transient GhFailure)', out)
+        for name, (kind, stderr) in PERMANENT_GH_STDERR.items():
+            with self.subTest(name):
+                error = gh_error(bot, stderr)
+                self.assertEqual(error.kind, kind)
+                failures, out, err = replay_with(bot, {7: error, 8: pr_bot.WouldSpend('review')})
+                self.assertEqual(failures, 1, out)
+                self.assertIn('FAILED GhFailure', out)
+                self.assertIn('dry run FAILED', err)
+
+    def test_a_replay_in_which_every_pr_was_skipped_fails(self):
+        self.w.make_pr(7, {unit_path(0x1000): unit(0x1000)})
+        self.w.make_pr(8, {unit_path(0x2000): unit(0x2000)})
+        bot = self.w.bot(dry_run=True)
+        failures, out, err = replay_with(bot, {7: pr_bot.HeadMoved('head changed'),
+                                               8: pr_bot.Waiting('hash check has not finished')})
+        self.assertEqual(failures, 1, out)
+        self.assertIn('no sampled PR ran (2 skipped)', err)
+
+    def test_a_replay_whose_sample_skipped_every_pr_fails_but_an_empty_one_passes(self):
+        bot = self.w.bot(dry_run=True)
+
+        def sample(skips):
+            def run(bot, directory, limit, skipped):
+                skipped.extend(skips)
+                return []
+            return run
+        for skips, expected in (([7, 8], 1), ([], 0)):
+            with self.subTest(skips=skips), mock.patch.object(pr_bot, 'dry_run_sample', sample(skips)):
+                out, err = io.StringIO(), io.StringIO()
+                with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+                    self.assertEqual(pr_bot.dry_run_open_prs(bot, sample_limit=5), expected, out.getvalue())
 
     def test_dry_run_sample_skips_transient_gh_failure_on_one_pr(self):
+        real = self.w.bot(dry_run=True)
+
         class Bot:
             maintainers = {'maintainer'}
+
+            def __init__(self, error):
+                self.error = error
 
             def gh_json(self, *args):
                 if args[0] == 'api':
@@ -2125,14 +2197,19 @@ class DryRunTests(Replay):
                         dict(number=11, head={'sha': 'b' * 40}, base={'ref': 'main'}, user={'login': 'alice'}),
                     ]]
                 if args[2] == '10':
-                    raise pr_bot.GhFailure('gh timed out')
+                    raise self.error
                 return dict(state='OPEN', mergeable='MERGEABLE', headRefOid='b' * 40)
 
-        out = io.StringIO()
+        out, skipped = io.StringIO(), []
         with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stdout(out):
-            prs = pr_bot.dry_run_sample(Bot(), Path(tmp), 5)
+            prs = pr_bot.dry_run_sample(Bot(gh_error(real, TRANSIENT_GH_STDERR['server'])), Path(tmp), 5, skipped)
         self.assertEqual([pr['number'] for pr in prs], [11])
+        self.assertEqual(skipped, [10])
         self.assertIn('dry run sample pr 10: skipped (transient GhFailure', out.getvalue())
+        for name, (_, stderr) in PERMANENT_GH_STDERR.items():
+            with self.subTest(name), tempfile.TemporaryDirectory() as tmp:
+                with self.assertRaises(pr_bot.GhFailure):
+                    pr_bot.dry_run_sample(Bot(gh_error(real, stderr)), Path(tmp), 5)
 
     def test_a_probe_the_bot_would_request_is_refused_not_sent(self):
         head = self.w.make_pr(7, {unit_path(0x1000): unit(0x1000)}, ci='none')

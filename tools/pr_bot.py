@@ -202,6 +202,9 @@ CLAIM_SWEEP_EVERY = 3600  # seconds between closings of claim issues that are fu
 RECORD_RETRY_WINDOW = 3 * 86400  # a merged PR whose records are still missing is retried for this long
 DRAIN_MARGIN = 900  # seconds a restart drain allows beyond the longest single stage (see drain_cap)
 MERGE_TIMEOUT = 600  # seconds for `gh pr merge`; a squash of a large PR outlasts the usual gh limit
+# Git commands that write a whole tree. Killing one midway can leave `index.lock` behind, so they get far longer.
+GIT_TREE_COMMANDS = frozenset({'checkout', 'clone', 'reset', 'worktree'})
+GIT_TREE_TIMEOUT = 1800
 PROGRESS_CACHE_MAX = 4  # keep parsed data/progress.json for at most this many committed revisions
 
 
@@ -723,6 +726,17 @@ def error_signature(exc):
 OPEN_PR_LIMIT = '2000'
 GH_READ_VERBS = {'view', 'list', 'diff', 'checks', 'status', 'download', 'watch'}
 GH_STATEFUL = {'pr', 'issue', 'run', 'workflow', 'label', 'release', 'repo', 'secret', 'variable'}
+
+
+def git_timeout(argv):
+    """Default seconds for a `git` call, by its subcommand (the first word after `-c`/`-C` options)."""
+    words = iter([str(a) for a in argv[1:]])
+    for word in words:
+        if word in ('-c', '-C'):
+            next(words, None)
+        elif not word.startswith('-'):
+            return GIT_TREE_TIMEOUT if word in GIT_TREE_COMMANDS else GIT_TIMEOUT
+    return GIT_TIMEOUT
 
 
 def is_write(argv):
@@ -2519,7 +2533,7 @@ class Bot:
             if name == 'gh':
                 timeout = gh_timeout(argv)
             elif name == 'git':
-                timeout = GIT_TIMEOUT
+                timeout = git_timeout(argv)
         try:
             if own_group:
                 result = run_in_group([str(a) for a in argv], cwd or self.root, input, timeout)
@@ -7047,9 +7061,11 @@ def poll(bot, interval, restart_after=None, workers=POOL_SIZE, gh=None, sleep=ti
     loop for tests. With `refill_every`, an idle bot checks the offered window at most that often. That check
     and the other housekeeping run beside the loop (`housekeeping`), never in it; `await_housekeeping`
     (default: when `rounds` is set) makes each tick wait for a pass it started, so a test counts exactly.
-    `restart_on` names a deploy marker file and `restart_after` bounds how long the loop runs before draining:
-    either trigger stops new work, lets running PRs finish up to `drain_timeout` seconds (default
-    `drain_cap`), and exits for the supervisor to restart.
+    `restart_on` names a deploy marker file: once its text differs from what it held at start the loop stops
+    taking new work, lets the running PRs finish up to `drain_timeout` seconds (default `drain_cap`) and exits,
+    so a busy queue (which is never idle at the `restart_after` check) still moves onto the newly pinned
+    revision when the supervisor restarts it. `restart_after` never drains: the loop keeps taking work and
+    returns only once that many seconds have passed and nothing is running.
     `watcher` (see pr_bot_deploy.MainWatcher) is looked at every `watch_every` seconds beside the loop and pins a
     new origin/main itself, so the pin watch above sees a merged fix within a tick instead of at the next restart.
     """
@@ -7148,12 +7164,8 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                 drain_started = tick_now
                 print(f'{stamp()} poll: a new revision is pinned; taking no new work until {len(inflight)} '
                       'running PR(s) finish, then restarting', flush=True)
-            if restart_after and not draining and tick_now - started >= restart_after:
-                draining = True
-                drain_started = tick_now
-                print(f'{stamp()} poll: restart-after ({restart_after}s) elapsed; taking no new work until '
-                      f'{len(inflight)} running PR(s) finish, then restarting', flush=True)
-            if draining and not inflight and maint is None:
+            expired = restart_after and tick_now - started > restart_after
+            if (draining or expired) and not inflight and maint is None:
                 return 0  # between cycles only; the supervisor restarts it on freshly fetched tools
             if draining and tick_now - drain_started >= drain_timeout:
                 waiting = sorted(inflight)
@@ -7322,20 +7334,21 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
     return 0
 
 
-NON_TRANSIENT_GH = re.compile(
-    r'unknown flag|unknown command|unknown shorthand|accepts \d+ arg|'
-    r'\b401\b|bad credentials|not logged in|token expired|authentication',
-    re.I,
-)
+# The GhFailure kinds that pass by themselves. `auth`, `client` and `other` (a bad flag or JSON field) do not.
+TRANSIENT_GH_KINDS = frozenset({'rate-limit', 'secondary', 'server', 'network', 'timeout'})
 
 
 def is_transient_gh_failure(exc):
-    """True when a GhFailure looks transient rather than a broken CLI invocation or dead auth."""
-    return isinstance(exc, GhFailure) and not NON_TRANSIENT_GH.search(str(exc))
+    """True when a GhFailure's cause is GitHub or the network, not the command the replayed code built."""
+    return isinstance(exc, GhFailure) and exc.kind in TRANSIENT_GH_KINDS
 
 
-def dry_run_sample(bot, directory, limit):
-    """The most recently updated open PRs the bot would process, plus heads with a saved bot error."""
+def dry_run_sample(bot, directory, limit, skipped=None):
+    """The most recently updated open PRs the bot would process, plus heads with a saved bot error.
+
+    The number of a PR that should have been sampled but could not be is appended to `skipped`.
+    """
+    skipped = [] if skipped is None else skipped
     pages = bot.gh_json('api', '--paginate', '--slurp',
                         f'repos/{REPOSITORY}/pulls?state=open&sort=updated&direction=desc&per_page=100')
     selected, recent, known, seen = [], 0, {}, set()
@@ -7360,8 +7373,10 @@ def dry_run_sample(bot, directory, limit):
                 raise
             print(f'{stamp()} dry run sample pr {number}: skipped (transient GhFailure: {str(exc)[:200]})',
                   flush=True)
+            skipped.append(number)
             continue
         if live.pop('state', None) != 'OPEN' or live['headRefOid'] != head:
+            skipped.append(number)
             continue
         selected.append({**pr, **live})
         seen.add(number)
@@ -7375,7 +7390,8 @@ def dry_run_open_prs(bot, seed=None, sample_limit=None):
     State goes to the bot's own scratch directory, optionally seeded with copies of the live per-head files so
     cached stages run the code paths a live tick would. A stage that would pay for a compile or a review ends that
     PR's run ("stopped before spending"); a rejection is a finding about the PR; HeadMoved, Waiting and transient
-    GitHub blips on a replayed PR are skipped without failing the deploy. Any other exception is a fault.
+    GitHub blips on a replayed PR are skipped without failing the deploy. Any other exception is a fault, and so is
+    a replay in which every PR was skipped, because it ran none of the candidate. With no PR to sample it passes.
     """
     directory = bot.work / 'dry'
     directory.mkdir(parents=True, exist_ok=True)
@@ -7384,16 +7400,17 @@ def dry_run_open_prs(bot, seed=None, sample_limit=None):
             shutil.copy2(path, directory / path.name)
         except FileNotFoundError:
             continue
+    unsampled = []
     if sample_limit is None:
         prs = bot.gh_json('pr', 'list', '-R', REPOSITORY, '--state', 'open', '--limit', OPEN_PR_LIMIT,
                           '--json', 'number,headRefOid,author,baseRefName,isDraft,mergeable,labels')
         mark_owner_reconstruction(bot, prs, {})
         prs = pollable(prs, bot.maintainers)
     else:
-        prs = dry_run_sample(bot, directory, sample_limit)
+        prs = dry_run_sample(bot, directory, sample_limit, unsampled)
         print(f'{stamp()} dry run: selected {len(prs)} PR(s), up to {sample_limit} recent plus saved bot errors',
               flush=True)
-    failures, skipped, reasons = 0, 0, []
+    failures, skipped, reasons = 0, len(unsampled), []
     for pr in outside_first(prs, bot.maintainers):
         try:
             result = bot.process(pr)
@@ -7422,6 +7439,9 @@ def dry_run_open_prs(bot, seed=None, sample_limit=None):
             verdict = f'FAILED {type(exc).__name__}: {str(exc)[:200]} ({where})'
             reasons.append(f'pr #{pr["number"]} ({pr["headRefOid"][:8]}): {type(exc).__name__}: {str(exc)[:160]}')
         print(f'{stamp()} dry run pr {pr["number"]} {pr["headRefOid"][:8]}: {verdict}', flush=True)
+    if not failures and skipped == len(prs) + len(unsampled) and skipped:
+        failures = 1
+        reasons.append(f'no sampled PR ran ({skipped} skipped)')
     if failures:
         print(f'{stamp()} dry run FAILED: {failures} failure(s): {"; ".join(reasons[:3])}',
               file=sys.stderr, flush=True)
@@ -7541,12 +7561,12 @@ def main(argv=None):
     p.add_argument('number', nargs='?', type=int)
     p.add_argument('--poll', action='store_true')
     p.add_argument('--interval', type=int, default=60)
-    p.add_argument('--restart-after', type=int, help='--poll: drain and exit after this many seconds')
+    p.add_argument('--restart-after', type=int, help='--poll: exit between cycles after this many seconds')
     p.add_argument('--restart-on', type=Path, help='--poll: marker file a deploy rewrites; when its text changes, '
                    'take no new work, let the running PRs finish, then exit for the supervisor to restart')
     p.add_argument('--drain-timeout', type=int,
-                   help='--poll: maximum seconds to wait for running work during a restart drain before forcing exit '
-                        '(default: longer than the longest single stage)')
+                   help='--poll with --restart-on: maximum seconds to wait for running work after a new revision is '
+                        'pinned before forcing exit (default: longer than the longest single stage)')
     p.add_argument('--watch-main', type=int, metavar='SECONDS',
                    help='--poll with --restart-on: every SECONDS pin a new origin/main after the deploy replay, '
                         'so a merged fix reaches the bot without waiting for the supervisor restart (needs '
@@ -7584,6 +7604,10 @@ def main(argv=None):
         if a.drain_timeout is not None and a.drain_timeout < 0:
             p.error('--drain-timeout must not be negative')
         watcher = None
+        try:
+            replay_timeout = pr_bot_deploy.dry_run_timeout_from_env()
+        except ValueError as exc:
+            p.error(str(exc))
         if a.watch_main and (not a.restart_on or not os.environ.get('SR_BOT_SRC')):
             p.error('--watch-main needs --restart-on and SR_BOT_SRC')
         # The service wrapper that builds this command line lives in the operator's checkout and can be many
@@ -7592,7 +7616,8 @@ def main(argv=None):
         if a.restart_on and os.environ.get('SR_BOT_SRC') and not a.dry_run:
             watcher = pr_bot_deploy.MainWatcher(
                 bot.root, Path(os.environ['SR_BOT_SRC']), os.environ.get('SR_BOT_PYTHON') or sys.executable,
-                a.restart_on.resolve(), int(os.environ.get('SR_BOT_DRY_RUN_LIMIT', '10')), log=print)
+                a.restart_on.resolve(), int(os.environ.get('SR_BOT_DRY_RUN_LIMIT', '10')), log=print,
+                dry_run_timeout=replay_timeout)
         else:
             print(f'{stamp()} poll: NOT watching origin/main for a new revision (needs --restart-on and '
                   'SR_BOT_SRC); merged bot fixes reach this bot only at its next restart', flush=True)
