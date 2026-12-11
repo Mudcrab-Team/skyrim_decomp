@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; the pinned image listing).
+// Source exposure: mixed (community declarations; sibling symbol names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; the class layout follows the
 // accepted BSMultiBoundSphere_fe54d0 unit.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)

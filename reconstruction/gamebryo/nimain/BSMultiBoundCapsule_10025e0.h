@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; sibling symbol names; the pinned image listing).
+// Source exposure: mixed (community declarations; sibling symbol names; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; the comparison shape follows the
 // accepted BSMultiBoundAABB::IsEqual and BSMultiBoundSphere::IsEqual units.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
