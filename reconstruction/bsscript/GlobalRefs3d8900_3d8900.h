@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing).
+// Source exposure: mixed (community declarations; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none known. HandledRef3d8900::DecRefCount follows, same shape, CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSHandleRefObject.cpp:12 (MIT); that body was not opened.

@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none known. The slot's operator= and Drop follows, same shape, CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/N/NiSmartPointer.h:78 (NiPointer::operator=), src/RE/N/NiRefObject.cpp:28 (NiRefObject::DecRefCount), src/RE/N/NiRefObject.cpp:22 (NiRefObject::IncRefCount) (MIT); those bodies were not opened.
@@ -145,13 +145,7 @@ class NiAVObject : public NiObjectNET
 public:
     NiAVObject();
 
-    ~NiAVObject() override
-    {
-        if (collisionObject) {
-            collisionObject->Unk_25(nullptr);
-        }
-        collisionObject = nullptr;
-    }
+    ~NiAVObject() override;
 
     // 30
     std::uint8_t unk30[0x10];

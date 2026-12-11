@@ -67,7 +67,7 @@ class PlayerCharacter
 public:
     static void Function763f20(std::uint32_t a_arg);
 
-    // Resets the camera, control and event state tied to the mount control mode and clears a stored index.
+    // Calls the camera, control map, HUD message, static helper and input target helpers in turn and stores 0xFFFFFFFF in unk9D4.
     void Function75e030();
 
     // 00

@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its RTTI; community declarations).
+// Source exposure: mixed (the pinned image listing and its RTTI; CrashLogger PDB names; community declarations).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none known. The origin check reports TestBit as similar to momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 (CC0-1.0); those files were not opened while drafting; nothing was adapted from them.
@@ -6,7 +6,7 @@
 // Actor, TESObjectREFR, TESForm, ActorValueOwner, TESNPC: EXE_RTTI
 // Actor::GetActorValue (the Papyrus native this unit compares): CRASHLOGGER_PDB(59818@2026.10.24); the listing is the unit's only evidence for its parameters
 // TESForm::formFlags, TESObjectREFR::IsDisabled, TESObjectREFR::data, OBJ_REFR::objectReference, ActorValueOwner::GetActorValue, BSFixedString, BSFixedString::data, TESForm::sourceFiles: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Actor::Functiona004e0, Function443320, Functiona0e650, kText19952c0, TestBit, TESForm::unk18, TESObjectREFR::unk20, TESObjectREFR::unk60, TESNPC::unk20, TESNPC::actorValueOwner, Actor::unk98, Actor::actorValueOwner: GUESS(low)
+// Actor::Functiona004e0, Function443320, Functiona0e650, kText19952c0, kActorValueNotFound, TestBit, TESForm::unk18, TESObjectREFR::unk20, TESObjectREFR::unk60, TESNPC::unk20, TESNPC::actorValueOwner, Actor::unk98, Actor::actorValueOwner: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -96,3 +96,10 @@ public:
     // B8
     ActorValueOwner actorValueOwner;
 };
+
+// Looks an actor value up by its name text; the not-found value means no such actor value.
+std::int32_t Function443320(const char* a_name);
+constexpr std::int32_t kActorValueNotFound = 0xA4;
+// Reports an error of the named script call; the text is the constant at kText19952c0.
+void Functiona0e650(const char* a_name, const char* a_text, BSScript::IVirtualMachine* a_vm, std::uint32_t a_stackId);
+extern const char kText19952c0[];

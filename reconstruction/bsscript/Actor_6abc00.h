@@ -1,8 +1,7 @@
-// Source exposure: mixed (the pinned image listing and its RTTI; CrashLogger PDB names; community declarations).
+// Source exposure: mixed (the pinned image listing and its RTTI; community declarations).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Actor, PlayerCharacter, TESObjectREFR, TESForm, BaseFormComponent, BSHandleRefObject: EXE_RTTI
-// Actor::Function304fd0: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger places this address under TESObjectREFRSync::Remove, which does not fit a call on the actor, so the callee is named by address only
 // TESForm, BaseFormComponent, PlayerCharacter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor::Function6abc00, Actor::Function6e1bd0, Actor::Function304fd0, Actor::Function304cf0, Actor::targetHandle1F0, Actor::unk20Fields, Actor::Slot70, Slot70Target, Slot70Target::unk00, Slot70Target::scale78, g_nullRefHandle219e55c, g_player3230778, TESForm::unk18, TESForm::unk1B, SlotNN: GUESS(low)
 // TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

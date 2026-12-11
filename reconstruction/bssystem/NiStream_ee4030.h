@@ -3,11 +3,13 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiStream: EXE_RTTI
 // NiStream::Load3, NiStream::inputFilePath, NiStream::filePath, NiStream::Save1, NiStream::Load1, NiStream::Load2, NiStream::lastError, NiStream::lastErrorMessage, NiStream::Save3, NiStream::Save2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiStream::StoreFilePath, NiFileOwner, NiFileOwner::file, g_openFailText1a474d0, NiBinaryStream, NiBinaryStream::IsValid, Functionead760, Functioneaf3c0, strcpy_s, strncpy_s: GUESS(low)
+// NiStream::StoreFilePath, NiFileOwner, NiFileOwner::file, g_openFailText1a474d0, NiBinaryStream, NiBinaryStream::IsValid, Functionead760, Functioneaf3c0: GUESS(low)
+// strcpy_s, strncpy_s: the C runtime's secure string copy functions, as declared in the standard headers
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include <string.h>
 
 // Stand-in for the file stream object; the destructor and the validity query are its first two slots.
 class NiBinaryStream
@@ -22,9 +24,6 @@ void Functionead760(char* a_path);
 
 // Opens a file stream for a path; the second argument selects the open mode and the third the buffer size.
 NiBinaryStream* Functioneaf3c0(const char* a_path, std::uint32_t a_mode, std::uint32_t a_bufferSize);
-
-extern "C" __declspec(dllimport) int strcpy_s(char* a_dest, std::size_t a_destSize, const char* a_source);
-extern "C" __declspec(dllimport) int strncpy_s(char* a_dest, std::size_t a_destSize, const char* a_source, std::size_t a_count);
 
 // Owns the opened file stream and deletes it when it goes out of scope.
 class NiFileOwner

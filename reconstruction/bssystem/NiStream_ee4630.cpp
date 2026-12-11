@@ -14,7 +14,7 @@ bool NiStream::Functionee4630()
         state = 1;
     }
     if (state == 1 || state == 2) {
-        if (WaitForSingleObject(g_semaphore20cedd8, 0xFFFFFFFFu) != 0x102u) {
+        if (WaitForSingleObject(g_semaphore20cedd8, kWaitInfinite) != kWaitTimeout) {
             // The shared pending counter is decremented with a locked instruction.
             _InterlockedDecrement(&g_pendingCount20cedd0);
         }

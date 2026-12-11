@@ -11,7 +11,7 @@ std::uint32_t NiStream::Functionee4480(NiStreamProgress* a_progress)
 {
     if (state == 1 || state == 2) {
         if (g_pendingCount20cedd0 > 0) {
-            if (WaitForSingleObject(g_semaphore20cedd8, 0xFFFFFFFFu) != 0x102u) {
+            if (WaitForSingleObject(g_semaphore20cedd8, kWaitInfinite) != kWaitTimeout) {
                 // The shared pending counter is decremented with a locked instruction.
                 _InterlockedDecrement(&g_pendingCount20cedd0);
             }
@@ -22,7 +22,7 @@ std::uint32_t NiStream::Functionee4480(NiStreamProgress* a_progress)
     }
     if (a_progress) {
         if (state == 1 || state == 4) {
-            if (loadedCount == 0xFFFFFFFFu) {
+            if (loadedCount == kLoadedCountUnset) {
                 a_progress->loadFraction = 0.0f;
                 a_progress->linkFraction = 0.0f;
             } else {

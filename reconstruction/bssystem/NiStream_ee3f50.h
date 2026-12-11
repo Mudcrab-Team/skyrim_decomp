@@ -1,9 +1,10 @@
-// Source exposure: binary-analysis (names are guesses; layout read from the pinned image listing).
+// Source exposure: mixed (community declarations; names are guesses; layout read from the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiStream: EXE_RTTI
 // NiStream::objectSizes, NiStream::topObjects, NiStream::fixedStrings: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiStream::Functionee3f50, NiStreamArray, NiStreamArray::data, NiStreamArray::capacity, NiStreamArray::freeIdx, NiStreamArray::size, NiStreamArray::growthSize, StreamLockSection, g_streamLock331c580, Functionee9c10, EnterCriticalSection, LeaveCriticalSection: GUESS(low)
+// NiStream::Functionee3f50, NiStreamArray, NiStreamArray::data, NiStreamArray::capacity, NiStreamArray::freeIdx, NiStreamArray::size, NiStreamArray::growthSize, g_streamLock331c580, Functionee9c10: GUESS(low)
+// CRITICAL_SECTION, EnterCriticalSection, LeaveCriticalSection: the two Windows imports the listing calls and the Windows type they take
 #pragma once
 
 #include <cstddef>
@@ -31,11 +32,11 @@ public:
 };
 static_assert(sizeof(NiStreamArray<void*>) == 0x20, "table header size");
 
-// Win32 critical section storage; the stream's global lock is one of these.
-struct StreamLockSection;
-extern StreamLockSection g_streamLock331c580;
-extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(StreamLockSection* a_section);
-extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(StreamLockSection* a_section);
+// The stream's global lock, a Windows critical section.
+struct CRITICAL_SECTION;
+extern CRITICAL_SECTION g_streamLock331c580;
+extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION* a_section);
+extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CRITICAL_SECTION* a_section);
 
 // Out-of-line routine that clears the table passed to it.
 void Functionee9c10(NiStreamArray<void*>* a_table);

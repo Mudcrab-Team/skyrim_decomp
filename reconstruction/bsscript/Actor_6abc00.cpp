@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its RTTI; CrashLogger PDB names; community declarations).
+// Source exposure: mixed (the pinned image listing and its RTTI; community declarations).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x6abc00 Actor::Function6abc00

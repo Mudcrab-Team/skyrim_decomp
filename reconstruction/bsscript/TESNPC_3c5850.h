@@ -4,7 +4,7 @@
 // TESNPC: EXE_RTTI
 // TESNPC::headParts, TESNPC::numHeadParts, BGSHeadPart: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MemoryManager, MemoryManager::EnsureInit, MemoryManager::Deallocate: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESNPC::Function3c5850, TESNPC::unk000, TESNPC::g_memoryManager369a810, g_memoryManagerState369ac98, GetMemoryManager, FreeHeapBlock, list, count: GUESS(low)
+// TESNPC::Function3c5850, TESNPC::unk000, g_memoryManager369a810, g_memoryManagerState369ac98, GetMemoryManager, FreeHeapBlock, list, count: GUESS(low)
 #pragma once
 
 #include <cstddef>

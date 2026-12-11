@@ -2,7 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // NiStream: EXE_RTTI
-// NiStream::Functionee4480, NiStream::state, NiStream::loadedCount, NiStream::linkedCount, NiStream::postCount, NiStream::worker, NiStreamProgress, NiStreamProgress::loadFraction, NiStreamProgress::linkFraction, NiStreamWorker, NiTLargeArrayHeader, g_pendingCount20cedd0, g_semaphore20cedd8, WaitForSingleObject: GUESS(low)
+// NiStream::Functionee4480, NiStream::state, NiStream::loadedCount, NiStream::linkedCount, NiStream::postCount, NiStream::worker, NiStreamProgress, NiStreamProgress::loadFraction, NiStreamProgress::linkFraction, NiStreamWorker, NiTLargeArrayHeader, kLoadedCountUnset, g_pendingCount20cedd0, g_semaphore20cedd8: GUESS(low)
+// WaitForSingleObject, kWaitInfinite, kWaitTimeout: the Windows import the listing calls and the Windows values INFINITE and WAIT_TIMEOUT, named as constants here
 #pragma once
 
 #include <cstddef>
@@ -37,10 +38,15 @@ public:
 };
 static_assert(sizeof(NiTLargeArrayHeader) == 0x20, "array header size");
 
+// Value of the loaded count while nothing has been loaded yet.
+constexpr std::uint32_t kLoadedCountUnset = 0xFFFFFFFFu;
+
 // volatile: the counter is decremented with a locked instruction, so other threads update it too.
 extern volatile long g_pendingCount20cedd0;
 extern void* g_semaphore20cedd8;
 extern "C" __declspec(dllimport) std::uint32_t __stdcall WaitForSingleObject(void* a_handle, std::uint32_t a_milliseconds);
+constexpr std::uint32_t kWaitInfinite = 0xFFFFFFFFu;
+constexpr std::uint32_t kWaitTimeout = 0x102u;
 
 class NiStream
 {

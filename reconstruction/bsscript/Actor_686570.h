@@ -2,7 +2,6 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Actor, TESObjectREFR, TESForm, BSHandleRefObject: EXE_RTTI
-// ExtraDataList::Function171280: CRASHLOGGER_PDB(59818@2026.10.24); inventory name only, no prototype given
 // TESObjectREFR::IsDead, TESObjectREFR::extraList, TESObjectREFR::data, TESObjectREFR::parentCell, TESForm::AddChange, ExtraDataList, BaseExtraList, BSReadWriteLock, BSExtraData, BSExtraData::next, BaseExtraList::data, BaseExtraList::presence: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor::Function686570, ExtraDataList::Function17e840, ExtraDataList::Function171280, ExtraFlagged686570, ExtraFlagged686570::unk10, ExtraFlagged686570::flag12, kExtraType686570, TESForm::unk18, TESForm::unk1B, TESObjectREFR::unk30, TESObjectREFR::unk68, BaseExtraList::unk10, BSReadWriteLock::writerThread, BSReadWriteLock::lockCount, SlotNN: GUESS(low)
 // TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

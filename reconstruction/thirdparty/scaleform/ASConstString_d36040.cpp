@@ -14,7 +14,7 @@ bool ASConstString::Functiond36040(ASConstString* result)
     if (!Functiond0a470()) {
         return false;
     }
-    if (Functiond0a410(0) != 0x5f) {
+    if (Functiond0a410(0) != '_') {
         return false;
     }
     GASStringNode* tail;

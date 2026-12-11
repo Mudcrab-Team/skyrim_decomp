@@ -1,4 +1,4 @@
-// Source exposure: mixed (CrashLogger PDB names; executable RTTI; the pinned image listing).
+// Source exposure: mixed (executable RTTI; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // 0x3c43b0 TESNPC::Function3c43b0

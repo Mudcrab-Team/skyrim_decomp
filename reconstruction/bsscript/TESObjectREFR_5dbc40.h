@@ -218,7 +218,7 @@ public:
     virtual void Slot98();
     virtual bool Slot99(std::uint32_t arg);
 
-    // Stores the position of refr in out; an actor with Slot99 false has its height added to z, any other reference with a 3D node takes the node's bound centre.
+    // Stores the position of refr in out; for an actor whose Slot99(0) is false, adds half the result of Function685a30 to z (a guess: that result may be a height); for a non-actor with a 3D node, takes the node's world bound centre.
     static void Function5dbc40(TESObjectREFR* refr, NiPoint3* out);
 
     // 08

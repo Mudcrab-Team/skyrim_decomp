@@ -62,3 +62,9 @@ public:
     // F8
     AIProcess* currentProcess;
 };
+
+extern const char kText19953d8[];
+extern const char kText1995420[];
+
+// Writes a script log line for the actor; the text and stack are those of the failing call.
+void WritePapyrusLog(Actor* a_actor, const char* a_text, BSScript::IVirtualMachine* a_vm, std::uint32_t a_stackId, std::uint32_t a_severity);
