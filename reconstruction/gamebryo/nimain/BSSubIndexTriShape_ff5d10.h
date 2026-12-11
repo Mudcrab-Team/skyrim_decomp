@@ -2,8 +2,8 @@
 // Code origin: original reconstruction from pinned-image observations and community headers; AutoMemContext scope guard from shared header bscore/AutoMemContext.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSSubIndexTriShape, BSTriShape, NiObject, NiCloningProcess, CreateClone, type: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSSubIndexTriShape::CreateClone, BSTriShape::CopyMembers, MemoryManager::Allocate, MemoryManager::Deallocate, MemoryManager::EnsureInit, segmentData, numSegments, unkSegCount: CRASHLOGGER_PDB(59818@2026.10.24)
-// MemoryManager, g_memoryManager, g_memoryManagerGuard, kCloneContext, kGeometryTypeSubIndexTriShape, SegmentEntry, unknown00, unknown08, unknown151, unknown158, unknown170, unknown171, unknown172: GUESS(low) STANDIN
+// BSSubIndexTriShape::CreateClone, BSTriShape::CopyMembers, MemoryManager::Allocate, MemoryManager::Deallocate, MemoryManager::EnsureInit, SegmentData, index, unkTriCount, unkFlags, numTris, flags, segmentData, numSegments, unkSegCount, unk170, nonSegmented: CRASHLOGGER_PDB(59818@2026.10.24)
+// MemoryManager, g_memoryManager, g_memoryManagerGuard, kCloneContext, kGeometryTypeSubIndexTriShape, unknown08, unknown09, unknown10, unknown11, unknown151, unknown158, unknown172: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>
@@ -11,7 +11,6 @@
 
 #include "bscore/AutoMemContext.h"
 
-class NiObject;
 class NiCloningProcess;
 
 class MemoryManager
@@ -25,7 +24,7 @@ public:
 extern MemoryManager g_memoryManager;
 extern std::int32_t  g_memoryManagerGuard;
 
-struct SegmentEntry
+struct SegmentData
 {
     static void* operator new[](std::size_t a_size)
     {
@@ -43,20 +42,35 @@ struct SegmentEntry
         g_memoryManager.Deallocate(a_ptr, false);
     }
 
-    std::uint32_t unknown00[5];  // 00
+    std::uint32_t index;         // 00
+    std::uint32_t unkTriCount;   // 04
+    std::uint8_t  unkFlags;      // 08
+    std::uint8_t  unknown09[3];  // 09
+    std::uint32_t numTris;       // 0C
+    std::uint8_t  flags;         // 10
+    std::uint8_t  unknown11[3];  // 11
 };
-static_assert(sizeof(SegmentEntry) == 0x14, "SegmentEntry size");
+static_assert(sizeof(SegmentData) == 0x14, "SegmentData size");
 
-class BSTriShape
+class NiObject
+{
+public:
+    virtual ~NiObject();
+    virtual NiObject* CreateClone(NiCloningProcess& a_cloning);
+
+    std::uint8_t unknown08[0x08];  // 008
+};
+static_assert(sizeof(NiObject) == 0x10, "NiObject size");
+
+class BSTriShape : public NiObject
 {
 public:
     BSTriShape();
-    virtual ~BSTriShape();
-    virtual NiObject* CreateClone(NiCloningProcess& a_cloning);
+    ~BSTriShape() override;
 
     void CopyMembers(BSTriShape* a_dest, NiCloningProcess& a_cloning);
 
-    std::uint8_t unknown08[0x148];  // 008
+    std::uint8_t unknown10[0x140];  // 010
     std::uint8_t type;              // 150
     std::uint8_t unknown151[0x07];  // 151
     std::uint8_t unknown158[0x08];  // 158
@@ -77,24 +91,25 @@ public:
         return g_memoryManager.Allocate(a_size, 0, false);
     }
 
+    // Initialize an empty segmented tri-shape before copying base and segment fields.
     BSSubIndexTriShape() :
         BSTriShape()
     {
         numSegments = 0;
         unkSegCount = 0;
         segmentData = nullptr;
-        unknown170 = false;
-        unknown171 = false;
+        unk170 = false;
+        nonSegmented = false;
         type = kGeometryTypeSubIndexTriShape;
     }
 
     NiObject* CreateClone(NiCloningProcess& a_cloning) override;  // compared: 0xff5d10
 
-    SegmentEntry* segmentData;       // 160
+    SegmentData*  segmentData;       // 160
     std::uint32_t numSegments;       // 168
     std::uint32_t unkSegCount;       // 16C
-    bool          unknown170;        // 170
-    bool          unknown171;        // 171
+    bool          unk170;            // 170
+    bool          nonSegmented;      // 171
     std::uint8_t  unknown172[0x06];  // 172
 };
 static_assert(sizeof(BSSubIndexTriShape) == 0x178, "BSSubIndexTriShape size");
