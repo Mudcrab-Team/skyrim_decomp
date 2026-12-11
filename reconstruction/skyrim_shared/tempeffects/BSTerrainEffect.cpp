@@ -4,6 +4,8 @@
 // Adapted bodies: none.
 // ITempEffectFactory, ConcreteTempEffectFactory_BSTerrainEffect_0_, ITempEffectFactory::UnregisterFactory: GUESS(low); the factory type and the unregister call the compared destructor makes for BSTerrainEffect
 // 0x4b7c40 BSTerrainEffect::GetManagerHandlesSaveLoad
+
+// 0x4b8590 ConcreteTempEffectFactory_BSTerrainEffect_0_::~ConcreteTempEffectFactory_BSTerrainEffect_0_
 #include "BSTerrainEffect.h"
 
 // Base type of the temp-effect factory; UnregisterFactory removes a registered factory by type.
@@ -22,7 +24,6 @@ public:
 
 // Deleting destructor of the factory registered for BSTerrainEffect; it removes the factory from
 // the table.
-// 0x4b8590 ConcreteTempEffectFactory_BSTerrainEffect_0_::~ConcreteTempEffectFactory_BSTerrainEffect_0_
 // CI hash: 0x4b8590 ??1ConcreteTempEffectFactory_BSTerrainEffect_0_@@UEAA@XZ
 ConcreteTempEffectFactory_BSTerrainEffect_0_::~ConcreteTempEffectFactory_BSTerrainEffect_0_()
 {
