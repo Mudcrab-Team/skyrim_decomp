@@ -7,6 +7,8 @@
 #include "BSSubIndexTriShape_ff5d10.h"
 
 // Allocate a cloned BSSubIndexTriShape, copy base BSTriShape members, and deep-copy segment metadata.
+// Prototype differs from CrashLogger PDB's single-argument BSMeshLODTriShape* hint: this is the
+// virtual NiObject::CreateClone(NiCloningProcess&) override, forwarding a_cloning to BSTriShape::CopyMembers.
 NiObject* BSSubIndexTriShape::CreateClone(NiCloningProcess& a_cloning)
 {
     AutoMemContext context(kCloneContext);
@@ -19,8 +21,8 @@ NiObject* BSSubIndexTriShape::CreateClone(NiCloningProcess& a_cloning)
 
     if (segmentData != nullptr) {
         clone->numSegments = numSegments;
-        clone->unknown170 = unknown170;
-        clone->segmentData = new SegmentEntry[numSegments];
+        clone->unk170 = unk170;
+        clone->segmentData = new SegmentData[numSegments];
         clone->unkSegCount = unkSegCount;
         for (std::uint32_t i = 0; i < numSegments; ++i) {
             clone->segmentData[i] = segmentData[i];
@@ -30,5 +32,5 @@ NiObject* BSSubIndexTriShape::CreateClone(NiCloningProcess& a_cloning)
         clone->numSegments = 0;
     }
 
-    return reinterpret_cast<NiObject*>(clone);
+    return clone;
 }

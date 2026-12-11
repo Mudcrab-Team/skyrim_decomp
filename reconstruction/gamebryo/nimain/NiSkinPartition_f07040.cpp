@@ -19,10 +19,9 @@ void NiSkinPartition::SaveBinary(NiStream& a_stream)
         a_stream.oStr->WriteValue(vertexSize);
         a_stream.oStr->WriteValue(partitions->vertexDesc);
 
-        BSGraphics::TriShape* const buffData = partitions->buffData;
-        auto* const rawData = new TriShapeRawData;
-        rawData->rawVertexData = buffData->rawVertexData;
-        rawData->rawIndexData = buffData->rawIndexData;
+        // Acquire the shared raw buffer descriptor (which snapshots both vertex and index pointers),
+        // serialize the shared vertex payload, and free the descriptor.
+        TriShapeRawData* const rawData = partitions->buffData->AcquireRawData();
         a_stream.oStr->Write(rawData->rawVertexData, vertexDataSize, 1);
         delete rawData;
 

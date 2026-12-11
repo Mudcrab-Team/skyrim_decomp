@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiSkinPartition, NiSkinPartition::Partition, NiSkinPartition::SaveBinary, NiObject, NiStream, BSGraphics, TriShape, numPartitions, partitions, vertexCount, unk24, vertexDesc, buffData, vertexBuffer, indexBuffer, refCount, rawVertexData, rawIndexData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Partition::SaveBinary: CRASHLOGGER_PDB(59818@2026.10.24)
-// TriShapeRawData, unk14, unk1C, unknown08: GUESS(low) STANDIN
+// TriShapeRawData, AcquireRawData, unk14, unk1C, unknown08: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>
@@ -12,21 +12,6 @@
 #include "bscore/MemoryManager.h"
 #include "gamebryo/nimain/NiObject.h"
 #include "gamebryo/nimain/NiStream_f06bd0.h"
-
-namespace BSGraphics
-{
-    struct TriShape
-    {
-        void*          vertexBuffer;   // 00
-        void*          indexBuffer;    // 08
-        std::uint64_t  vertexDesc;     // 10
-        std::uint32_t  refCount;       // 18
-        std::uint32_t  unk1C;          // 1C
-        std::uint8_t*  rawVertexData;  // 20
-        std::uint16_t* rawIndexData;   // 28
-    };
-    static_assert(sizeof(TriShape) == 0x30, "TriShape size");
-}
 
 struct TriShapeRawData
 {
@@ -39,6 +24,30 @@ struct TriShapeRawData
     std::uint16_t* rawIndexData;   // 08
 };
 static_assert(sizeof(TriShapeRawData) == 0x10, "TriShapeRawData size");
+
+namespace BSGraphics
+{
+    struct TriShape
+    {
+        // Allocate a snapshot view of the tri-shape's raw vertex and index pointers for shared callers.
+        TriShapeRawData* AcquireRawData() const
+        {
+            auto* const rawData = new TriShapeRawData;
+            rawData->rawVertexData = rawVertexData;
+            rawData->rawIndexData = rawIndexData;
+            return rawData;
+        }
+
+        void*          vertexBuffer;   // 00
+        void*          indexBuffer;    // 08
+        std::uint64_t  vertexDesc;     // 10
+        std::uint32_t  refCount;       // 18
+        std::uint32_t  unk1C;          // 1C
+        std::uint8_t*  rawVertexData;  // 20
+        std::uint16_t* rawIndexData;   // 28
+    };
+    static_assert(sizeof(TriShape) == 0x30, "TriShape size");
+}
 
 class NiSkinPartition : public NiObject
 {
