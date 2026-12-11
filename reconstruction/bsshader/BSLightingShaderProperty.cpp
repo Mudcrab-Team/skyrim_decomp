@@ -14,6 +14,7 @@
 // 0x151d520 BSLightingShaderProperty::GetBaseTexture
 // 0x151d560 BSLightingShaderProperty::SetMaterialAlpha
 // 0x1519140 BSLightingShaderProperty::InitINISettings
+// CI hash: 0x1519140 ?InitINISettings@BSLightingShaderProperty@@QEAAXXZ
 // InitINISettings: CRASHLOGGER_PDB(59818@2026.10.24)
 // g_iniSetting0, g_iniSetting1, g_iniSetting2, g_iniSetting3, g_iniSetting4, g_iniSetting5, g_iniSetting6, g_cachedSetting0, g_cachedSetting1, g_cachedSetting2, g_cachedSetting3, g_cachedSetting4, g_cachedSetting5, g_cachedSetting6: GUESS(low)
 #include "BSLightingShaderProperty.h"
@@ -74,13 +75,14 @@ static float g_cachedSetting4;
 static float g_cachedSetting5;
 static float g_cachedSetting6;
 
+// Seeds the lighting shader settings from their default values.
 void BSLightingShaderProperty::InitINISettings()
 {
-    g_cachedSetting0 = g_iniSetting0;
-    g_cachedSetting1 = g_iniSetting1;
-    g_cachedSetting2 = g_iniSetting2;
-    g_cachedSetting4 = g_iniSetting4;
-    g_cachedSetting3 = g_iniSetting3;
-    g_cachedSetting6 = g_iniSetting6;
-    g_cachedSetting5 = g_iniSetting5;
+    gShaderIni0 = kShaderIniDefault0;
+    gShaderIni1 = kShaderIniDefault2;
+    gShaderIni2 = kShaderIniDefault1;
+    gShaderIni3 = kShaderIniDefault3;
+    gShaderIni4 = kShaderIniDefault4;
+    gShaderIni5 = kShaderIniDefault5;
+    gShaderIni6 = kShaderIniDefault6;
 }

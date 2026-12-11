@@ -4,6 +4,7 @@
 // 0x150310 MagicItem::IsValid
 // 0x151b40 MagicItem::Function151b40
 // 0x151c60 MagicItem::Function151c60
+// 0x5d1470 MagicItem::Function5d1470
 // Adapted bodies: none
 // Source exposure: mixed (local binary analysis and public names).
 // Origin: {"generator_family":"const-return","generator_version":"2","name_source":{"confidence":"medium","kind":"public","repository":"meh321/AddressLibraryDatabase","revision":"0379cb6fdaa0d68e69ef9ad1a2d39caa6611ac91","source":"meh321"},"template_digest":"df32415c55896040a11705484c0f0da5801925ec042c4cc3a23c954179756459"}
@@ -130,4 +131,18 @@ std::int32_t MagicItem::Function151c60(void* a_target)
     LocalFindFunctor visitor(a_target);
     VisitEffectsHelper(this, &visitor);
     return visitor.index;
+
+static void VisitEffects(EffectNode* a_node, EffectVisitor& a_visitor)
+{
+    std::uint32_t result = a_node && a_node->item ? 1 : 0;
+    while (a_node && result == 1) {
+        result = a_visitor.Accept(a_node->item);
+        a_node = a_node->next;
+    }
 }
+
+bool MagicTarget::sub_140552E80(void* a_target)
+{
+    HasTargetVisitor visitor(a_target);
+    VisitEffects(GetActiveEffectList(), visitor);
+    return visitor.found;}

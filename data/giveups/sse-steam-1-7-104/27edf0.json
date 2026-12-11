@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x27edf0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "switch with case 0 first: 33 of 31 bytes, value materialised into a register.",
+        "if chain testing 1 before 0 with an arithmetic return: 31 bytes, wrong test order.",
+        "if chain testing 0 first, then 1: 31 bytes, second test becomes a conditional move.",
+        "Single result variable initialised to the default: 33 bytes, both arms become conditional moves.",
+        "switch with case 1 listed first: identical to the switch form, same branch sense.",
+        "Nested if on not-zero: 33 bytes, the second test still becomes a conditional move."
+      ],
+      "still_differs": "The target branches to the empty case first and falls through to the second case value, using two conditional jumps and no conditional move. Every candidate either uses a conditional move for the second test or reverses the first branch sense.",
+      "suspected_cause": "The compiler prefers a compare-and-move over two branches when both bodies are this small. The original's shape comes from a source form this build no longer reproduces at this size.",
+      "model": "DeepSeek V4.1 Flash 1017",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
