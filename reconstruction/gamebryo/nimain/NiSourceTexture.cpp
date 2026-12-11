@@ -8,17 +8,6 @@
 // Cookbook: 0xef3c00 31
 #include "NiSourceTexture.h"
 
-// TextureListCriticalSection, g_textureListLock, g_textureListHead, g_textureListTail: GUESS(low); global texture list and lock.
-struct TextureListCriticalSection;
-extern TextureListCriticalSection g_textureListLock;
-extern NiTexture* g_textureListHead;
-extern NiTexture* g_textureListTail;
-
-extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(TextureListCriticalSection* a_cs);
-extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(TextureListCriticalSection* a_cs);
-// TextureLookupState, g_textureLookupState, LookupRendererTexture, UpdateRendererTexture: STANDIN GUESS(low); names invented
-struct TextureLookupState;
-extern TextureLookupState g_textureLookupState;
 std::uint64_t LookupRendererTexture(TextureLookupState* a_state, BSGraphicsTexture* a_texture);
 std::uint64_t UpdateRendererTexture(TextureLookupState* a_state, BSGraphicsTexture* a_texture);
 
@@ -38,29 +27,6 @@ std::uint64_t NiSourceTexture::Unk_26()
         return UpdateRendererTexture(&g_textureLookupState, rendererTexture);
     }
     return 0;
-}
-
-void NiTexture::AddTextureToList()
-{
-    EnterCriticalSection(&g_textureListLock);
-    if (!g_textureListHead) {
-        g_textureListHead = this;
-    }
-    if (g_textureListTail) {
-        g_textureListTail->next = this;
-        prev = g_textureListTail;
-    } else {
-        prev = nullptr;
-    }
-    g_textureListTail = this;
-    next = nullptr;
-    LeaveCriticalSection(&g_textureListLock);
-}
-
-NiTexture::NiTexture()
-{
-    unk28 = 0xFFFFFF;
-    AddTextureToList();
 }
 
 NiSourceTexture::NiSourceTexture()

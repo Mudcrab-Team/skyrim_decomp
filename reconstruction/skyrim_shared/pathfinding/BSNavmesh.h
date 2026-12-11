@@ -12,24 +12,20 @@
 
 struct BSNavmeshTriangleDoorPortal
 {
-    BSNavmeshTriangleDoorPortal& operator=(const BSNavmeshTriangleDoorPortal& a_other);
-
     void* door;  // 00
     std::uint16_t owningTriangleIndex;  // 08
-    std::uint16_t pad0A;  // 0A
-    std::uint32_t pad0C;  // 0C
+    std::uint16_t unknown0A;  // 0A
+    std::uint32_t unknown0C;  // 0C
 };
 static_assert(sizeof(BSNavmeshTriangleDoorPortal) == 0x10, "BSNavmeshTriangleDoorPortal size");
 
 struct BSNavmeshDoorPortalArray
 {
-    std::uint32_t Add(const BSNavmeshTriangleDoorPortal& a_portal);
-
     BSNavmeshTriangleDoorPortal* data;  // 00
     std::uint32_t capacity;  // 08
-    std::uint32_t pad0C;  // 0C
+    std::uint32_t unknown0C;  // 0C
     std::uint32_t size;  // 10
-    std::uint32_t pad14;  // 14
+    std::uint32_t unknown14;  // 14
 };
 static_assert(sizeof(BSNavmeshDoorPortalArray) == 0x18, "BSNavmeshDoorPortalArray size");
 
@@ -56,8 +52,8 @@ struct NavmeshCursor
 {
     void* mesh;  // 00
     std::uint16_t triangleIndex;  // 08
-    std::uint16_t pad0A;  // 0A
-    std::uint32_t pad0C;  // 0C
+    std::uint16_t unknown0A;  // 0A
+    std::uint32_t unknown0C;  // 0C
     std::uint32_t edgeIndex;  // 10
 };
 
@@ -86,8 +82,6 @@ static_assert(sizeof(BSNavmeshVertex) == 0x0C, "BSNavmeshVertex size");
 
 struct BSNavmeshVertexArray
 {
-    std::uint32_t Add(const BSNavmeshVertex& a_vertex);
-
     BSNavmeshVertex* data;  // 00
     std::uint32_t capacity;  // 08
     std::uint32_t unknown0C;  // 0C

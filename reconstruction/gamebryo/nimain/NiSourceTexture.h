@@ -47,7 +47,7 @@ public:
     virtual void DeleteThis();  // 01
 
     std::uint32_t refCount;  // 08
-    std::uint32_t pad0C;  // 0C
+    std::uint32_t unknown0C;  // 0C
 };
 static_assert(sizeof(NiRefObject) == 0x10, "NiRefObject size");
 
@@ -101,7 +101,7 @@ struct NiTextureFormatPrefs
     std::uint32_t pixelLayout;  // 00
     std::uint32_t alphaFormat;  // 04
     std::uint32_t mipMapped;  // 08
-    std::uint32_t pad0C;  // 0C
+    std::uint32_t unknown0C;  // 0C
 };
 static_assert(sizeof(NiTextureFormatPrefs) == 0x10, "FormatPrefs size");
 
@@ -112,10 +112,24 @@ struct BSFixedString
     const char* data;  // 00
 };
 
+// Texture list globals (shared by every unit that links textures); declared here, defined by the image.
+class NiTexture;
+struct TextureListCriticalSection;
+extern TextureListCriticalSection g_textureListLock;
+extern NiTexture* g_textureListHead;
+extern NiTexture* g_textureListTail;
+
+// TextureLookupState and g_textureLookupState: STANDIN GUESS(low); names invented.
+struct TextureLookupState;
+extern TextureLookupState g_textureLookupState;
+extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(TextureListCriticalSection* a_cs);
+extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(TextureListCriticalSection* a_cs);
+
 class NiTexture : public NiObject
 {
 public:
-    NiTexture();
+    // Inlined into NiSourceTexture::NiSourceTexture (0xef3c00); no separate target.
+    NiTexture() : unk28(0xFFFFFF) { AddTextureToList(); }
     const NiRTTI* GetRTTI() const override;  // 02
     virtual std::uint64_t Unk_25(void);  // 25 (result type is a low-confidence guess)
     virtual std::uint64_t Unk_26(void);  // 26 (result type is a low-confidence guess)
@@ -124,7 +138,23 @@ public:
     virtual void Unk_29(void);  // 29
     virtual void Unk_2A(void);  // 2A
 
-    void AddTextureToList();
+    // Inlined into NiSourceTexture::NiSourceTexture (0xef3c00); no separate target.
+    void AddTextureToList()
+    {
+        EnterCriticalSection(&g_textureListLock);
+        if (!g_textureListHead) {
+            g_textureListHead = this;
+        }
+        if (g_textureListTail) {
+            g_textureListTail->next = this;
+            prev = g_textureListTail;
+        } else {
+            prev = nullptr;
+        }
+        g_textureListTail = this;
+        next = nullptr;
+        LeaveCriticalSection(&g_textureListLock);
+    }
 
     NiTextureFormatPrefs formatPrefs;  // 10
     BSFixedString name;  // 20
@@ -171,9 +201,9 @@ public:
     NiPointer<BSResourceStream> unk40;  // 40
     BSGraphicsTexture* rendererTexture;  // 48
     TextureFlags flags;  // 50
-    std::uint8_t pad51;  // 51
-    std::uint16_t pad52;  // 52
-    std::uint32_t pad54;  // 54
+    std::uint8_t unknown51;  // 51
+    std::uint16_t unknown52;  // 52
+    std::uint32_t unknown54;  // 54
 };
 static_assert(sizeof(NiSourceTexture) == 0x58, "NiSourceTexture size");
 static_assert(offsetof(NiSourceTexture, rendererTexture) == 0x48, "NiSourceTexture members");
