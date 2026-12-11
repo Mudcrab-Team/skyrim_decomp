@@ -59,6 +59,7 @@ records the name and its origin in the task.
 
 `next --class REGEX` ranks matching classes across all sizes. Add `--max-size` to limit the results.
 `claim ... --skip-conflicts` claims the functions nobody holds and names the others with their claim issues.
+`start` refuses a function that someone else has claimed in the last 24 hours; `--force` starts it anyway.
 `next`, `claim` and `start` also warn, without blocking, when another open PR already changes the unit the work
 lands in, and name that PR. Two PRs on one unit usually conflict when the second merges, so pick another unit or agree
 the split with that author first. The open-PR file list is one GitHub call, kept for five minutes in your `.local`.
