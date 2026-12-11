@@ -1278,5 +1278,30 @@ class DeclaredTlsNameTests(unittest.TestCase):
         self.assertEqual([r['how'] for r in report['references']], ['thread-local hint'])
 
 
+class HintWindowTests(unittest.TestCase):
+    """`// CI hash:` lines are read from whole lines in the first 8192 characters (PR 2120)."""
+
+    def unit(self, tmp, text):
+        path = Path(tmp) / 'u.cpp'
+        path.write_text(text)
+        return {'compiled': 'u.cpp', 'functions': [{'rva': '0x10'}, {'rva': '0x20'}]}
+
+    def test_line_cut_by_the_limit_is_dropped_not_shortened(self):
+        first = '// CI hash: 0x10 ?first@@YAXXZ\n'
+        cut = '// CI hash: 0x20 ?second_long_symbol@@YAXXZ\n'
+        pad = '//' + 'x' * (bind.HINT_WINDOW - len(first) - 10) + '\n'
+        text = first + pad + cut + 'int x;\n'
+        self.assertLess(len(first + pad), bind.HINT_WINDOW)
+        self.assertGreater(len(first + pad + cut), bind.HINT_WINDOW)
+        with tempfile.TemporaryDirectory() as tmp:
+            hints = bind.unit_hints(tmp, self.unit(tmp, text))
+        self.assertEqual(hints, {'?first@@YAXXZ': 0x10})
+
+    def test_short_unit_and_exact_boundary_are_read_whole(self):
+        self.assertEqual(bind.hint_window('a\nb'), 'a\nb')
+        line = 'y' * (bind.HINT_WINDOW - 1) + '\n'
+        self.assertEqual(bind.hint_window(line + 'more\n'), line)
+
+
 if __name__ == '__main__':
     unittest.main()
