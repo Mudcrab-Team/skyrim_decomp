@@ -1302,6 +1302,17 @@ class HintWindowTests(unittest.TestCase):
         line = 'y' * (bind.HINT_WINDOW - 1) + '\n'
         self.assertEqual(bind.hint_window(line + 'more\n'), line)
 
+    def test_crlf_and_lf_copies_give_the_same_window(self):
+        first = '// CI hash: 0x10 ?first@@YAXXZ\n'
+        pad = ('//' + 'x' * 60 + '\n') * ((bind.HINT_WINDOW - len(first) - 40) // 63)
+        late = '// CI hash: 0x20 ?second@@YAXXZ\n'
+        lf = first + pad + late + 'int x;\n'
+        crlf = lf.replace('\n', '\r\n')
+        self.assertLessEqual(len(first + pad + late), bind.HINT_WINDOW)
+        self.assertGreater(len(crlf), bind.HINT_WINDOW)
+        self.assertEqual(bind.hint_window(crlf), bind.hint_window(lf))
+        self.assertIn('?second@@YAXXZ', bind.hint_window(crlf))
+
 
 if __name__ == '__main__':
     unittest.main()

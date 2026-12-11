@@ -1076,11 +1076,14 @@ HINT_WINDOW = 8192
 
 
 def hint_window(text):
-    """The part of a unit that `// CI hash:` lines are read from: its first 8192 characters, whole lines only.
+    """The part of a unit that `// CI hash:` lines are read from: its first 8192 characters after newline
+    normalisation (CRLF and CR become LF), whole lines only.
 
     A line cut by the limit is dropped, not read as a shorter one: its cut symbol named nothing in the object,
     so it was ignored and blocked the binding of every function in the unit (PR 2120).
     """
+    # Path.read_text turns CRLF into LF and a git blob does not; count the same characters either way.
+    text = text.replace('\r\n', '\n').replace('\r', '\n')
     if len(text) <= HINT_WINDOW:
         return text
     head = text[:HINT_WINDOW]
