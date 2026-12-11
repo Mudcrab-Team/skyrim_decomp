@@ -2811,13 +2811,12 @@ def exclude_source_claims(root, rows):
     return [row for row in rows if parse_rva(row['rva']) not in claimed]
 
 
-def start_claim_conflicts(ctx, fns):
+def start_claim_conflicts(ctx, fns, build):
     """{rva: fresh claim items} for claims by other people, or None when GitHub cannot be asked."""
     addresses = [fn['rva'] for fn in fns]
     gh = ctx.github()
     try:
-        index = gh.open_items(build=fns[0].get('build_id'),
-                              entries=[(address, address + 1) for address in addresses])
+        index = gh.open_items(build=build, entries=[(address, address + 1) for address in addresses])
         me = gh.user()
     except Offline:
         return None
@@ -2983,7 +2982,7 @@ def start(ctx, args, quiet=False):
     free = all(FREE_NAME.fullmatch(fn.get('name') or '') for fn in fns)
     rvas = {fn['rva'] for fn in fns}
     if not args.practice and not quiet and not getattr(args, 'force', False):
-        fresh = start_claim_conflicts(ctx, fns)
+        fresh = start_claim_conflicts(ctx, fns, target['build_id'])
         if fresh:
             first = min(fresh)
             raise Stop(CLAIMED, 'scope is claimed: ' + describe_conflicts(fresh),
