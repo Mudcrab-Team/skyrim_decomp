@@ -163,3 +163,4 @@ public:
 
     bool sub_140552E80(void* a_target);
 };
+

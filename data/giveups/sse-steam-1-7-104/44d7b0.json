@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x44d7b0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried a 1-bit bitfield struct, cookbook rule 16 with uint8 and uint32 by-value bit-index helpers, and both ternary and if-else forms; all produced 36 bytes..."
+      ],
+      "still_differs": "Candidate folds the bit-1 check into a single memory test and hoists the zeroed length argument before the conditional select, whereas the target loads the byte into a register, shifts right by 1, tests the low bit, and zeroes the length argument just before the tail jump.",
+      "suspected_cause": "MSVC folds the inline bit-index helper when the bit index is a compile-time constant on a byte member, so a different accessor or flag wrapper shape is needed to preserve the load-shift-test sequence.",
+      "model": "gemini-4-neon-low",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Rule 16, by-value bit helper on the member read directly: 36 bytes, the bit test folded into one memory test; 3 bytes matched.",
+        "Rule 16, same helper on a local copy of the byte: 36 bytes, still folded; 8 bytes matched.",
+        "Rule 16 variant, shift right by one then test the low bit: 36 bytes, still folded; 8 bytes matched.",
+        "Rule 59, divide by two then remainder by two: 54 bytes, two matching regions; 15 bytes matched, best so far.",
+        "Rule 16 by-value bit helper with an if-else choosing the text pointer; still 36 bytes.",
+        "Rule 16 helper inside a ternary between two const text pointers; still 36 bytes.",
+        "Original divide-by-two draft (the 54-byte starting point); worse than the helper forms."
+      ],
+      "still_differs": "The target keeps the destination in a second register and copies it back into the first argument register just before the tail jump. It selects between two text addresses with a conditional move after the shift and test. My version is 4 bytes shorter and lacks that extra register copy.",
+      "suspected_cause": "The extra register copy suggests the target comes from an inlined wrapper that holds the destination in a local. The callee may be a method on the string class rather than a free function, but I did not test that.",
+      "model": "claude-haiku-5-5+claude-sonnet-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

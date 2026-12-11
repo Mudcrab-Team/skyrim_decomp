@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x332a40",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "two equality tests against the essential-down and bleedout life states",
+        "a range test on the life state, as a member of the actor state",
+        "the fast floating point recipe"
+      ],
+      "still_differs": "the range arithmetic on the life state and the branch taken when the actor process is absent are laid out differently",
+      "suspected_cause": "the life-state predicate or the process query is probably a separate non-inlined or differently declared function in the original",
+      "best_similarity": 93.5,
+      "similarity_basis": "aligned matching bytes",
+      "model": "claude-opus-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/332a40.cpp"
+      }
+    }
+  ]
+}

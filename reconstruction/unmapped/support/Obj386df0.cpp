@@ -2,6 +2,7 @@
 // Code origin: original; reconstructed from the pinned image listing only.
 // SPDX-License-Identifier: CC0-1.0
 // 0x386df0 Obj386df0::ReportError
+// CI hash: 0x386df0 ?ReportError@Obj386df0@@QEAAXPEAUTarget386df0@@PEBDZZ
 // Adapted bodies: none
 #include "Obj386df0.h"
 

@@ -100,9 +100,27 @@ class Config(unittest.TestCase):
                 runners.validate(raw, root='/repo')
             self.assertIn(words, str(cm.exception))
 
-    def test_missing_file_means_boat(self):
+    def test_missing_file_is_refused_not_sent_to_boat(self):
         with tempfile.TemporaryDirectory() as tmp:
-            self.assertIsNone(runners.load(Path(tmp) / 'runners.json'))
+            path = Path(tmp) / 'runners.json'
+            self.assertIsNone(runners.load(path))
+            with mock.patch.dict(os.environ, {'SR_RUNNERS_CONFIG': str(path)}):
+                for select in (runners.for_attempt, runners.for_confirm, runners.first_confirm_host):
+                    with self.subTest(select=select.__name__), self.assertRaises(runners.RunnerError) as cm:
+                        select()
+                    for words in (str(path), 'SR_RUNNERS_CONFIG', 'Boat is retired', 'runners.example.json'):
+                        self.assertIn(words, str(cm.exception))
+                lines = []
+                self.assertEqual(runners.status(log=lines.append), 1)
+                self.assertIn('no runners config', lines[0])
+                for command in ('status', 'check-config'):
+                    run = subprocess.run([sys.executable, str(ROOT / 'tools/verifier/runners.py'), command],
+                                         env=dict(os.environ), capture_output=True, text=True, timeout=60)
+                    self.assertNotEqual(run.returncode, 0, command)
+                    self.assertIn('Boat is retired', run.stdout + run.stderr)
+
+    def test_a_config_may_still_name_boat(self):
+        with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / 'runners.json'
             path.write_text(json.dumps(config(attempt='boat')))
             self.assertIsNone(runners.for_attempt(runners.load(path, root=tmp)))
@@ -234,6 +252,23 @@ class FirstHost(unittest.TestCase):
 
     def test_no_confirm_setting_means_no_registered_first_host(self):
         self.assertIsNone(runners.first_confirm_host(self.cfg(confirm=[])))
+
+    def test_first_host_confirmation_uses_a_local_native_windows_runner(self):
+        import wine_confirm
+        task = {'dir': Path('/fake-task')}
+        native = host(host_id='local-native', machine='separate-windows', loader='native')
+        worker = mock.Mock()
+        worker.run.return_value = (0, '')
+        with mock.patch.object(wine_confirm.sys, 'platform', 'win32'), \
+                mock.patch.object(wine_confirm.pipeline, 'load_task', return_value=task), \
+                mock.patch.object(wine_confirm.pipeline, 'unit_manifest', return_value=({}, [])), \
+                mock.patch.object(wine_confirm.compare_batch, 'confirm_done', return_value=None), \
+                mock.patch.object(wine_confirm.compare_batch, 'mark_confirm') as mark, \
+                mock.patch.object(runners, 'first_confirm_host', return_value=native), \
+                mock.patch.object(runners, 'AgentHost', return_value=worker) as agent:
+            self.assertEqual(wine_confirm.run(task['dir']), 0)
+        self.assertEqual(agent.call_args.args[0]['loader'], 'native')
+        mark.assert_called_once_with(task['dir'], task, {}, 'local-native', 0)
 
     def test_wine_confirm_does_not_fall_back_to_the_attempt_host_when_the_first_host_is_down(self):
         import wine_confirm
@@ -714,7 +749,7 @@ class AgentEndToEnd(unittest.TestCase):
         (bindir / 'cl').chmod(0o755)
         files = {}
         for name in ('tools/compare_runtime.py', 'tools/compare_internal.py', 'tools/compare.py', 'tools/pecoff.py', 'tools/source_digest.py', 'tools/digest_v2.py',
-                     'tools/verifier/verify_function.py', 'tools/verifier/unit_build.py', 'tools/verifier/toolsets.py'):
+                     'tools/literal_content.py', 'tools/verifier/verify_function.py', 'tools/verifier/unit_build.py', 'tools/verifier/toolsets.py'):
             files[name] = ROOT / name
         pins = src / 'tools/verifier/pinned.sha256'
         pins.parent.mkdir(parents=True)
