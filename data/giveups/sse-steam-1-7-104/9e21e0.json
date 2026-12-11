@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x9e21e0",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "Body as published here: code bytes and size match; only the exception data differs",
+        "An unused reference local in the reload loop gives a full match, but it is a dummy local (R17), so it is not published"
+      ],
+      "still_differs": "The exception data of the reload loop: the target has one more unwind state there, as if a local with a destructor lived in the loop body",
+      "suspected_cause": "Unknown. A loop-scoped object with a destructor that never holds a value, for example a type reference the loop body no longer fills",
+      "best_similarity": 96.82,
+      "similarity_basis": "aligned matching bytes",
+      "model": "gpt-6.2-sol",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/9e21e0.cpp"
+      }
+    }
+  ]
+}

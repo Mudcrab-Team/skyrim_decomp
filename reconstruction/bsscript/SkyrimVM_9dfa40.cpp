@@ -1,0 +1,16 @@
+// Source exposure: mixed (pinned image listing, CrashLogger PDB names and community declarations).
+// Code origin: original reconstruction; names as labelled in the header.
+// 0x9dfa40 SkyrimVM::ProcessEvent
+// Adapted bodies: none
+#include "SkyrimVM_9dfa40.h"
+
+std::uint32_t SkyrimVM::ProcessEvent(const TESTrackedStatsEvent* a_event, BSTEventSource<TESTrackedStatsEvent>*)
+{
+    ScriptMemoryScope memory(kScriptMemoryContext);
+    BSSpinLockGuard lock(registeredStatsEventsLock);
+    TrackedStatsEventFunctor arguments(a_event->stat, a_event->value, impl);
+    for (const VMHandle handle : registeredStatsEvents) {
+        arguments.Send(handle);
+    }
+    return 0;
+}
