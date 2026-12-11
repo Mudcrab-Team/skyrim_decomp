@@ -150,11 +150,11 @@ Build `sse-steam-1-7-104`. The published queue lists 18868 of 18868 ready functi
 | Workstream | Known | Matched | Matched % | Claimed | Ready | Waiting | Unlisted | Open bytes |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | A: Foundation | 455 | 272 | 59.8% | 8 | 33 | 142 | 0 | 54168 |
-| B: Shaders and materials | 481 | 280 | 58.2% | 3 | 35 | 163 | 0 | 87273 |
-| C: Batching, passes, camera, culling | 356 | 296 | 83.1% | 1 | 10 | 49 | 0 | 36327 |
+| B: Shaders and materials | 481 | 280 | 58.2% | 4 | 35 | 162 | 0 | 87264 |
+| C: Batching, passes, camera, culling | 359 | 308 | 85.8% | 1 | 10 | 40 | 0 | 29545 |
 | D: Image space, sky, water system | 797 | 732 | 91.8% | 11 | 5 | 49 | 0 | 51559 |
 | E: Shadows | 133 | 107 | 80.5% | 1 | 0 | 25 | 0 | 41429 |
-| **Total A-E** | 2222 | 1687 | 75.9% | 24 | 83 | 428 | 0 | 270756 |
+| **Total A-E** | 2225 | 1699 | 76.4% | 25 | 83 | 418 | 0 | 263965 |
 | Adjacent, not assigned | 1134 | 740 | 65.3% | 18 | 55 | 321 | 0 | 149677 |
 
 Known counts functions named in the CrashLogger tables or `data/progress.json`. Ready counts available functions in the published queue. Waiting covers give-ups, functions of unknown size and functions absent from the portion of the queue with complete coverage. Unlisted marks unknown readiness when the queue has incomplete coverage or is unavailable. Open bytes sum the sizes of the Ready, Waiting and Unlisted functions.
@@ -223,7 +223,7 @@ Scope: shader classes, shader properties, materials, sky and water shaders.
 |---|---:|---:|---:|---:|---:|---:|---|---|
 | B1 Shader classes (lighting, effect, grass, tree, blood, particle, utility) | 57 | 20 | 1 | 5 | 31 | 0 | absent from the ready queue (31) | bsshader |
 | B2 Shader properties and their controllers | 210 | 125 | 0 | 13 | 72 | 0 | absent from the ready queue (71) | bsshader |
-| B3 Shader materials and texture sets | 165 | 112 | 1 | 13 | 39 | 0 | absent from the ready queue (37) | bsshader |
+| B3 Shader materials and texture sets | 165 | 112 | 2 | 13 | 38 | 0 | absent from the ready queue (37) | bsshader |
 | B4 Sky and water shaders, properties and materials | 49 | 23 | 1 | 4 | 21 | 0 | absent from the ready queue (21) | bsshader |
 
 <details><summary>Classes of workstream B with unmatched functions</summary>
@@ -269,7 +269,7 @@ Scope: shader classes, shader properties, materials, sky and water shaders.
 | BSLightingShaderMaterialHairTint | B3 | 8 | 6 | 0 | 0 | 2 | 0 | 5 |
 | BSLightingShaderMaterialLODLandscape | B3 | 8 | 5 | 0 | 1 | 2 | 0 | 10 |
 | BSShaderTextureSet | B3 | 8 | 6 | 0 | 0 | 2 | 0 | 12 |
-| BSTextureSet | B3 | 5 | 2 | 0 | 0 | 3 | 0 | 0 |
+| BSTextureSet | B3 | 5 | 2 | 1 | 0 | 2 | 0 | 0 |
 | BSLightingShaderMaterial | B3 | 4 | 2 | 0 | 0 | 2 | 0 | 0 |
 | BSWaterShaderMaterial | B4 | 14 | 8 | 0 | 4 | 2 | 0 | 9 |
 | BSWaterShaderProperty | B4 | 14 | 8 | 1 | 0 | 5 | 0 | 24 |
@@ -285,31 +285,29 @@ Scope: render passes, batch renderer, accumulators, camera, frustum, culling, po
 
 | Group | Known | Matched | Claimed | Ready | Waiting | Unlisted | Main blocker | Unit area |
 |---|---:|---:|---:|---:|---:|---:|---|---|
-| C1 Render passes, batch renderer, accumulators | 133 | 109 | 1 | 0 | 23 | 0 | absent from the ready queue (19) | bsshader |
-| C2 Camera, frustum, culling, occlusion and portals | 223 | 187 | 0 | 10 | 26 | 0 | absent from the ready queue (24) | gamebryo |
+| C1 Render passes, batch renderer, accumulators | 133 | 114 | 1 | 0 | 18 | 0 | absent from the ready queue (14) | bsshader |
+| C2 Camera, frustum, culling, occlusion and portals | 226 | 194 | 0 | 10 | 22 | 0 | absent from the ready queue (20) | gamebryo |
 
 <details><summary>Classes of workstream C with unmatched functions</summary>
 
 | Class | Group | Known | Matched | Claimed | Ready | Waiting | Unlisted | Sibling names not placed |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| BSShaderAccumulator | C1 | 48 | 40 | 0 | 0 | 8 | 0 | 145 |
-| BSBatchRenderer | C1 | 37 | 26 | 1 | 0 | 10 | 0 | 0 |
+| BSShaderAccumulator | C1 | 48 | 43 | 0 | 0 | 5 | 0 | 145 |
+| BSBatchRenderer | C1 | 37 | 27 | 1 | 0 | 9 | 0 | 0 |
 | NiAlphaAccumulator | C1 | 10 | 9 | 0 | 0 | 1 | 0 | 12 |
 | BSShaderProperty::RenderPassArray | C1 | 7 | 6 | 0 | 0 | 1 | 0 | 0 |
 | AccumulateSceneGraphNode | C1 | 1 | 0 | 0 | 0 | 1 | 0 | 0 |
 | CullJob_SetupDeferredAppend | C1 | 1 | 0 | 0 | 0 | 1 | 0 | 0 |
-| DrainRenderPassDeferredFreeQueue | C1 | 1 | 0 | 0 | 0 | 1 | 0 | 0 |
-| NiCamera | C2 | 31 | 27 | 0 | 0 | 4 | 0 | 36 |
+| NiCamera | C2 | 32 | 28 | 0 | 0 | 4 | 0 | 36 |
 | BSCompoundFrustum | C2 | 29 | 22 | 0 | 4 | 3 | 0 | 0 |
-| BSCullingProcess | C2 | 27 | 22 | 0 | 1 | 4 | 0 | 0 |
+| BSCullingProcess | C2 | 29 | 25 | 0 | 1 | 3 | 0 | 0 |
 | BSPortalGraph | C2 | 22 | 19 | 0 | 2 | 1 | 0 | 0 |
 | BSOcclusionPlane | C2 | 18 | 16 | 0 | 1 | 1 | 0 | 30 |
 | BSOcclusionBox | C2 | 17 | 14 | 0 | 0 | 3 | 0 | 19 |
 | BSParabolicCullingProcess | C2 | 14 | 12 | 0 | 1 | 1 | 0 | 0 |
-| BSPortalGraphEntry | C2 | 12 | 9 | 0 | 1 | 2 | 0 | 19 |
-| BSCubeMapCamera | C2 | 7 | 5 | 0 | 0 | 2 | 0 | 11 |
+| BSPortalGraphEntry | C2 | 12 | 10 | 0 | 1 | 1 | 0 | 19 |
+| BSCubeMapCamera | C2 | 7 | 6 | 0 | 0 | 1 | 0 | 11 |
 | BSGeometryListCullingProcess | C2 | 6 | 5 | 0 | 0 | 1 | 0 | 0 |
-| BSPortal | C2 | 4 | 3 | 0 | 0 | 1 | 0 | 0 |
 | NiFrustumPlanes | C2 | 2 | 1 | 0 | 0 | 1 | 0 | 0 |
 | PruneFrustumPlanes | C2 | 1 | 0 | 0 | 0 | 1 | 0 | 0 |
 | SetupCullingJobManager | C2 | 1 | 0 | 0 | 0 | 1 | 0 | 0 |
