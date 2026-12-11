@@ -19,6 +19,8 @@
 // 0x1a4670 TES::CancelMasterFileLoads
 // 0x1a2200 TES::Function1a2200
 // 0x1b4660 TES::ScalarDeletingDestructor
+// 0x1a18a0 TES::Function1a18a0
+// 0x1aa300 TES::Function1aa300
 // CI hash: 0x1b4660 ?ScalarDeletingDestructor@TES@@QEAAPEAV1@I@Z
 // 0x1a2610 TES::GetWorldSpace
 // GrassManager::RemoveCellGrass, TES::GetLoadedCell, TESObjectLAND::GetGeometry, BGSTerrainManager::hasLOD: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -138,14 +140,6 @@ void Function5267c0(void* a_arg);
 void Function1b3290(TES** a_tes);
 void Functioncdd6d0(MemoryManager& a_manager, void* a_ptr) noexcept;
 
-extern std::uint32_t   iTempInteriorBufferSize;
-extern std::uint32_t   g_uGridsToLoad;
-extern std::uint32_t   iTempExteriorBufferSize;
-extern std::int32_t    g_grassGridRadius;
-extern GrassManager*   g_grassManager;
-extern ShadowSceneNode* g_shadowSceneNode;
-extern BSSpinLock      g_havokUpdateLock;
-extern bool            g_unk219e5f5;
 
 // Return the worldspace containing the current exterior grid.
 TESWorldSpace* TES::GetWorldSpace() const
@@ -534,4 +528,55 @@ void TES::UpdateLandLODBlendFlags()
             }
         }
     }
+}
+
+float g_1aa300_6640;
+float g_1aa300_6644;
+float g_1aa300_6648;
+float g_1aa300_664c;
+float g_1aa300_6650;
+float g_1aa300_6654;
+float g_1aa300_6660;
+float g_1aa300_6668;
+void* g_1aa300_ptr;
+float g_1aa300_k30 = 3.25f;
+void Function208c60(void* a_arg);
+
+// Fills the positional float block from the positional constants, then hands the positional
+// pointer to the callee.
+
+// Function227810, Function311640, Function2ba5d0, Function208c60: GUESS(low)
+TESObjectCELL* Function227810(GridCellArray* a_gridCells);
+TESObjectCELL* Function311640(TESWorldSpace* a_worldSpace);
+TESObjectCELL* Function2ba5d0(TESObjectCELL* a_cell);
+void Function208c60(void* a_arg);
+
+TESObjectCELL* TES::Function1a18a0()
+{
+    if (interiorCell) {
+        return Function2ba5d0(interiorCell);
+    }
+    TESObjectCELL* cell = Function227810(gridCells);
+    if (worldSpace) {
+        cell = Function311640(worldSpace);
+        if (cell) {
+            return Function2ba5d0(cell);
+        }
+    }
+    return cell;
+}
+
+void TES::Function1aa300()
+{
+    g_1aa300_6648 = 1.25f;
+    float a = 2.25f;
+    float v = g_1aa300_k30;
+    g_1aa300_6640 = v;
+    g_1aa300_6644 = v;
+    g_1aa300_6650 = v;
+    g_1aa300_6654 = v;
+    g_1aa300_6660 = v;
+    g_1aa300_6668 = 4.25f;
+    g_1aa300_664c = a;
+    Function208c60(g_1aa300_ptr);
 }

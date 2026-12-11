@@ -7,6 +7,8 @@
 // TESQuest::promoteTask: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; NG declares NiPointer<QueuedPromoteQuestTask>, a raw pointer here
 // QUEST_DATA, QUEST_DATA::flags, ::priority, ::questType, ::questDelayTime, QuestFlag, QuestFlag::kRunOnce: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); plain integers for the stl::enumeration members
 // BGSBaseAlias, BGSBaseAlias::aliasName, ::owningQuest, ::aliasID: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BGSBaseAlias virtual slots 01, 02 and the global g_aliasObjectType_31e0190: GUESS(low) STANDIN; the listing calls vtable entry 3 and compares its first word with the pointer at RVA 0x31e0190
+// TESQuest::Function3d32d0: OBSERVED
 // BSTArray, BSTArray::data, ::capacity, ::size: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); layout (data, capacity, size) read from the listings, NG wraps it in an allocator
 // BSString: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); data pointer first, the length fields are placeholders
 // BSString::c_str: GUESS(low); NG declares c_str on BSStringT, the stand-in has it on BSString and returns an empty string for a null data pointer as the listing does
@@ -20,10 +22,19 @@
 // TESQuestStage, QUEST_STAGE_DATA and index: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESQuest::FindStage, TESQuest::executedStages: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESQuest::StageEntry and embedded head: OBSERVED
+// LoadFormState and Function3e1610: GUESS(low) STANDIN; the second argument is only read as a byte at 0x15 and the callee at RVA 0x3e1610 takes a stage plus that byte and returns the same pointer type
+// TESQuest::Function3d0aa0: OBSERVED
+// TESQuest::readLock, BSReadLockGuard: OBSERVED; the guard is the existing bscore header
+// g_nullHandle219e55c: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); the 32-bit null reference handle at RVA 0x219e55c
+// Function3df830: GUESS(low) STANDIN; callee at RVA 0x3df830 taking the container at this+0x70, an id pointer and an out pointer
+// TESQuest::Function3d8590: OBSERVED
+// BGSQuestInstanceText, BGSQuestInstanceText::Function399b60: GUESS(low) STANDIN; the array element's first dword is the instance id and the callee at RVA 0x399b60 takes (uint16, bool)
+// TESQuest::Function3d8bd0: OBSERVED
 #pragma once
 
 #include <cstdint>
 
+#include "bscore/BSReadWriteLock.h"
 #include "skyrim_shared/forms/TESForm.h"
 
 class BGSStoryManagerTreeVisitor {
@@ -82,13 +93,20 @@ class TESQuest;
 
 class BGSBaseAlias {
 public:
-    virtual ~BGSBaseAlias();  // 00
+    virtual ~BGSBaseAlias();              // 00
+    virtual void        Unk01();          // 01
+    virtual void        Unk02();          // 02
+    virtual const void* GetAliasObject();  // 03
 
     void*         aliasName;    // 08
     TESQuest*     owningQuest;  // 10
     std::uint32_t aliasID;      // 18
     std::uint32_t pad1C;        // 1C
 };
+
+extern void* g_aliasObjectType_31e0190;
+extern std::uint32_t g_nullHandle219e55c;
+void Function3df830(void* a_container, const std::uint32_t* a_id, std::uint32_t* a_out);
 
 class QueuedPromoteQuestTask {
 public:
@@ -119,6 +137,19 @@ public:
     QUEST_STAGE_DATA data;
 };
 
+struct LoadFormState {
+    std::uint8_t padding00[0x15];  // 00
+    std::uint8_t unk15;           // 15
+};
+LoadFormState* Function3e1610(TESQuestStage* a_stage, std::uint8_t a_type);
+
+class BGSQuestInstanceText {
+public:
+    void Function399b60(std::uint16_t a_index, bool a_flag);
+
+    std::uint32_t id;  // 00
+};
+
 class TESQuest : public BGSStoryManagerTreeForm {
 public:
     struct StageEntry {
@@ -134,14 +165,19 @@ public:
     const char*   GetFormEditorID() const override;                // 32
     TESCondition* QConditions() override;                          // 3D
     TESQuestStage* FindStage(std::uint16_t a_index) const;
+    std::uint16_t  Function3d0aa0(LoadFormState* a_state);
+    std::uint32_t* Function3d8590(std::uint32_t* a_out, std::uint32_t a_aliasID);
+    void           Function3d8bd0(std::uint16_t a_index, bool a_flag);
+    BGSBaseAlias*  Function3d32d0(std::uint32_t a_aliasID);
 
     // members
     std::uint8_t            unk28[0x10];      // 28
-    BSTArray<void*>         instanceData;     // 38
+    BSTArray<BGSQuestInstanceText*> instanceData;  // 38
     std::uint32_t           currentInstanceID;  // 50
     std::uint32_t           pad054;           // 54
     BSTArray<BGSBaseAlias*> aliases;          // 58
-    std::uint8_t            unk70[0x68];      // 70
+    std::uint8_t            unk70[0x60];      // 70
+    BSReadWriteLock         readLock;         // D0
     QUEST_DATA              data;             // D8
     std::uint32_t           eventID;          // E0
     std::uint32_t           pad0E4;           // E4

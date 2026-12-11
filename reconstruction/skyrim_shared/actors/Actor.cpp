@@ -10,6 +10,7 @@
 // 0x6cb920 Actor::IsAttacking
 // 0x6d7750 Actor::HasShout
 // 0x6af1b0 Actor::GetMoveDirectionRelativeToFacing
+// 0x6b0010 Actor::Func120_140609B20
 // 0x6d92b0 Actor::GetVoiceRecoveryTime
 // 0x687c20 Actor::IsInRagdollState
 // 0x6c5440 Actor::GetActorValueModifier
@@ -256,4 +257,37 @@ float Actor::GetHeight() const
     }
     const float diff = GetBoundMax().z - GetBoundMin().z;
     return GetScale() * diff;
+}
+
+// Actor::GetLineOfSightImplementation and Actor::Function8ae7d0 are matched in their own units
+// (Actor_6a2400.cpp, Actor_8ae7d0.cpp); this unit does not redefine them.
+
+
+// Actor::Function9ff820 and Actor::Function9ff880 are matched in their own units (Actor_9ff820.cpp,
+// Actor_9ff880.cpp); this unit does not redefine them.
+
+// Code origin: original reconstruction from the pinned image listing
+class AIProcess_6b0010 {
+public:
+    void* Function720660(std::uint8_t a_left);
+    void Function720740(void* a_item, std::uint8_t a_flag, std::uint32_t a_zero);
+};
+
+// Code origin: original reconstruction from the pinned image listing
+bool Actor::Func120_140609B20(void* a_arg2)
+{
+    Actor* self = this;
+    bool result = self->Function2FD3F0();
+    if (result) {
+        auto* proc = reinterpret_cast<AIProcess_6b0010*>(self->currentProcess);
+        void* weapon0 = proc->Function720660(0);
+        proc->Function720740(weapon0, 0, 0);
+        void* weapon1 = proc->Function720660(1);
+        proc->Function720740(weapon1, 1, 0);
+        Result6b0010* r = FunctionEEB7A0(a_arg2, &g_14331DDB8);
+        if (r) {
+            r->flags |= 0x40;
+        }
+    }
+    return result;
 }

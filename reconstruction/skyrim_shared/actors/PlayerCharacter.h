@@ -79,6 +79,26 @@ public:
     static float Function41f410(float a_value, bool a_flag);
     std::uint32_t* Function756cb0(std::uint32_t* a_out) const;
     void Function697450(Node697450* a_node, bool a_flag);
+    // Function6d6780: GUESS(low)
+    bool Function6d6780(std::uint32_t a_arg);
+    // Function6d9250: GUESS(low)
+    std::uint32_t Function6d9250();
+    // Function6cba30: GUESS(low)
+    bool Function6cba30();
+    // Function748fe0: GUESS(low)
+    void Function748fe0(std::int32_t a_arg);
+    // Function7568c0: GUESS(low)
+    void Function7568c0(bool a_flag);
+    // AddShout_1406B0D80: CRASHLOGGER_PDB(59818@2026.10.24)
+    bool AddShout_1406B0D80(void* a_arg);
+    // Function6d4200: GUESS(low)
+    bool Function6d4200(void* a_arg);
+    // Function75e030: GUESS(low)
+    void Function75e030();
+    // sub_1406226C0: GUESS(low); the name map's only entry at RVA 0x6c67c0 is itself a decompiler placeholder, so the identifier stays unnamed.
+    void sub_1406226C0(void* a_arg, float a_valueA, float a_valueB);
+    // AttachArrow_1406D1A90: CRASHLOGGER_PDB(59818@2026.10.24)
+    void AttachArrow_1406D1A90();
 
     std::uint8_t pad14[0x84];  // 14
     std::uint64_t unknown98;   // 98
@@ -101,3 +121,50 @@ static_assert(sizeof(PlayerCharacter) == 0x8f8, "PlayerCharacter size");
 
 // Function5d2080: GUESS(low); declared only, the target tail-jumps to RVA 0x5d2080.
 void Function5d2080(MagicTargetPrefix* a_target, float a_value);
+
+// Function1544f0, Function2ebce0, Function21a960, Function6771e0, Function806b40, Function755cb0,
+// Function3b5520, Function530880, Function36dc90, Function5339b0, FunctionA66fc0, Function8f9bb0,
+// FunctionCefb50, Function9350a0, Function763f20, Function931430, Function692580, Function6ae230,
+// Function74ce20, Function7206a0, Function68ab20, Function22a560, Function229670, Function228e80,
+// Function935800, Function6c82d0: GUESS(low); the callees of the added bodies, known only by position.
+void* Function1544f0();
+void* Function2ebce0(PlayerCharacter* a_self);
+void  Function21a960(void* a_obj, std::int32_t a_arg);
+void  Function6771e0(PlayerCharacter* a_self, std::int32_t a_arg);
+void  Function806b40(void* a_self, std::uint32_t a_arg0, std::uint8_t a_arg1, std::uint32_t a_arg2);
+void  Function755cb0(PlayerCharacter* a_self, std::uint32_t a_arg);
+void  Function3b5520(void* a_ptr);
+void  Function530880(void* a_out, PlayerCharacter* a_self, void* a_arg);
+void* Function36dc90();
+void  Function5339b0(void* a_rcx, std::uint32_t a_edx, void* a_r8);
+void  FunctionA66fc0(void* a_rcx);
+void  Function8f9bb0(void* a_arg);
+void  FunctionCefb50(void* a_arg);
+void  Function9350a0(const void* a_arg);
+void  Function763f20(std::uint32_t a_arg);
+void  Function931430(void* a_rcx, void* a_rdx);
+void  Function692580(PlayerCharacter* a_self, void* a_arg);
+void  Function6ae230(PlayerCharacter* a_self);
+void  Function74ce20(void* a_rcx, std::uint8_t a_flag);
+void* Function7206a0(void* a_arg);
+std::uint32_t Function68ab20(PlayerCharacter* a_self, void* a_arg);
+void  Function22a560(void* a_rcx, std::uint32_t a_edx);
+void* Function229670(void* a_rcx);
+void  Function228e80(void* a_rcx);
+void  Function935800(void* a_rcx, std::uint32_t a_edx, std::uint32_t a_r8);
+void  Function6c82d0(PlayerCharacter* a_self, void* a_arg);
+
+// Process globals the added bodies read; declared once here, defined by the image.
+// g_unk1431A5720, g_unk1420B3A94, g_unk1432113E8, g_unk1431A5478, g_unk1431A5690,
+// g_unk143245338, g_unk1432048D0, g_unk14191C180, g_unk143223E18, g_unk1431DF300, g_unk143230778: GUESS(low)
+extern void*                g_unk1431A5720;
+extern std::uint32_t        g_unk1420B3A94;
+extern void*                g_unk1432113E8;
+extern void*                g_unk1431A5478;
+extern void*                g_unk1431A5690;
+extern void*                g_unk143245338;
+extern std::uint8_t*        g_unk1432048D0;
+extern const char           g_unk14191C180[];
+extern std::uint8_t*        g_unk143223E18;
+extern PlayerCharacter*     g_unk1431DF300;
+extern std::uint8_t*        g_unk143230778;

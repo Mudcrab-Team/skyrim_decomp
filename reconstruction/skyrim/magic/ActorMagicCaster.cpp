@@ -14,7 +14,33 @@
 // 0x5c1800 ActorMagicCaster::PrepareSound
 // 0x5cdb80 ActorMagicCaster::Cast
 // 0x5c15e0 ActorMagicCaster::Function5c15e0
+// 0x5c12a0 ActorMagicCaster::Function5c12a0
+// 0x5ca5e0 ActorMagicCaster::sub_14054C6B0
 #include "ActorMagicCaster.h"
+
+class BSFixedString
+{
+public:
+    BSFixedString(const BSFixedString& other);
+    ~BSFixedString();
+    const char* entry;
+};
+
+class ClassTypeLeaf17eed0
+{
+public:
+    static const BSFixedString& QClassType();
+};
+
+class Singleton1544f0
+{
+public:
+    static Singleton1544f0* Function1544f0();
+    std::uint8_t unknown[0x430];
+    BSFixedString slot0;
+    BSFixedString slot1;
+    BSFixedString slot2;
+};
 
 // RVA 0x5c1260, 8 bytes, ActorMagicCaster::SetSkipCheckCast.
 void ActorMagicCaster::SetSkipCheckCast()
@@ -82,6 +108,43 @@ void ActorMagicCaster::Function5c15e0()
     }
     castFlags.all &= ~8u;
     return casterStats->Function6d7770(slotIndex, (casterStats->actorState2 & 0xE0u) >= 0x60u, true);
+}
+
+// RVA 0x5c12a0, 208 bytes, ActorMagicCaster::Function5c12a0.
+// Returns the slot's name string; slots 0-2 use the singleton's stored strings and other slots use a process-static default.
+BSFixedString* ActorMagicCaster::Function5c12a0()
+{
+    switch (slotIndex) {
+    case 0:
+        return &Singleton1544f0::Function1544f0()->slot0;
+    case 1:
+        return &Singleton1544f0::Function1544f0()->slot1;
+    case 2:
+        return &Singleton1544f0::Function1544f0()->slot2;
+    default: {
+        static BSFixedString defaultString(ClassTypeLeaf17eed0::QClassType());
+        return &defaultString;
+    }
+    }
+}
+
+// RVA 0x5ca5e0, 131 bytes, ActorMagicCaster::sub_14054C6B0.
+// ActorMagicCaster::sub_14054C6B0: GUESS(low); the name map's only entry at RVA 0x5ca5e0 is itself a decompiler placeholder, so the identifier stays unnamed.
+// Code origin: original reconstruction from the pinned image listing
+void ActorMagicCaster::sub_14054C6B0(MagicItem* a_spell, void* a_arg3, bool a_arg4)
+{
+    if (a_spell == nullptr)
+    {
+        return;
+    }
+
+    currentSpell = a_spell;
+    vslot_A0(a_spell);
+    castState = 0;
+    vslot_80(a_spell);
+
+    std::uint32_t local = 0;
+    Function5caca0(0.0f, &local, a_arg3, a_arg4, false);
 }
 
 // Accepted leaf retained from the integrated version.
