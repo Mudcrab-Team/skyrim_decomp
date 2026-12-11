@@ -16,6 +16,7 @@
 // Renderer, g_renderer, Renderer::SetFlagA, Renderer::SetFlagB, Renderer::SetFlagC, Renderer::SetFlagD, Renderer::SetFlagE, Renderer::SetFlagF, Renderer::CopyBytes: GUESS(low)
 // g_shadowFlags, g_shadowModeA, g_shadowModeB, g_shadowSlotB, g_shadowDirtyB: GUESS(low); the globals are bound by the unit's bind-hints.json
 // ImageSpaceRange: GUESS(low); layout inferred from the stores of Function15410e0
+// Function1541d90, RefArray1541d90, RefObject1541d90, RefPtr1541d90: GUESS(low) STANDIN
 #pragma once
 
 #include <cstdint>
@@ -46,10 +47,37 @@ public:
 };
 static_assert(sizeof(NiRefObject) == 0x10, "NiRefObject size");
 
+struct RefObject1541d90
+{
+    std::uint8_t unknown00[0x8];
+    long refCount;
+};
+
+struct RefPtr1541d90
+{
+    RefObject1541d90* ptr;
+};
+
+class IAllocatorFunctor1541d90;
+
+struct RefArray1541d90
+{
+    RefObject1541d90** data;    // 00
+    std::uint32_t capacity;     // 08
+    std::uint32_t pad0C;        // 0c
+    std::uint32_t size;         // 10
+    std::uint32_t pad14;        // 14
+
+    std::uint32_t AppendIndex(IAllocatorFunctor1541d90& a_allocator, std::uint32_t a_capacity, std::uint32_t a_elementSize);
+};
+static_assert(sizeof(RefArray1541d90) == 0x18, "RefArray1541d90 size");
+
 class BSShader : public NiRefObject
 {
 public:
-    std::uint8_t unknown10[0x80];  // 10
+    std::uint8_t unknown10[0x8];   // 10
+    RefArray1541d90 array18;       // 18
+    std::uint8_t unknown30[0x60];  // 30
 };
 static_assert(sizeof(BSShader) == 0x90, "BSShader size");
 
@@ -155,6 +183,7 @@ public:
     std::uint64_t* GetShaderMacros(std::uint64_t* a_out);
 public:
     static ImageSpaceRange* Function15410e0(ImageSpaceRange* a_result, void* a_value);
+    void Function1541d90(const RefPtr1541d90& a_ptr);
 };
 static_assert(sizeof(BSImagespaceShader) == 0x1A8, "BSImagespaceShader size");
 

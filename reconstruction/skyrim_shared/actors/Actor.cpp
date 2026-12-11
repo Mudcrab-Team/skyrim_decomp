@@ -16,7 +16,9 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x2e6710 Actor::GetMountInteraction
 // 0x681d60 Actor::Function681d60
+// 0x6756b0 Actor::IsGhost_1405D2520
 // 0x685a30 Actor::GetHeight
+// Cookbook: 0x6d9340 16
 #include "Actor.h"
 
 bool Actor::GetMountInteraction(MountInteraction*& a_out)
@@ -243,6 +245,33 @@ bool Actor::Function681d60() const
     return false;
 }
 
+bool Actor::IsGhost_1405D2520() const
+{
+    const bool baseGhost = static_cast<const TESNPC*>(data.objectReference)->IsGhost();
+    bool       hasExtra;
+    {
+        const BSReadLockGuard locker(extraLock);
+        hasExtra = extraList.HasType(0x1f);
+    }
+    if (hasExtra) {
+        if (currentProcess) {
+            return currentProcess->unk50 ? static_cast<bool>(currentProcess->unk50->isGhost) : false;
+        }
+        return extraList.IsGhost();
+    }
+    return baseGhost;
+}
+
+namespace {
+class WarmthVisitor : public InventoryChanges::IItemChangeVisitor {
+public:
+    ~WarmthVisitor() override {}
+    std::uint32_t Visit(InventoryEntryData*) override { return 1; }
+
+    float warmth = 0.0f;
+};
+}  // namespace
+
 float Actor::GetHeight() const
 {
     if (currentProcess && currentProcess->processLevel == 0) {
@@ -255,5 +284,4 @@ float Actor::GetHeight() const
         return height;
     }
     const float diff = GetBoundMax().z - GetBoundMin().z;
-    return GetScale() * diff;
-}
+    return GetScale() * diff;}
