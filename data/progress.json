@@ -438900,12 +438900,13 @@
       "build_id": "sse-steam-1-7-104",
       "rva": 2922752,
       "size": 193,
-      "status": "mapped",
+      "status": "matched",
       "name": "TESObjectCELL::DecQueuedDistantRefCount",
       "name_origin": "CRASHLOGGER_PDB",
       "name_source": "CRASHLOGGER_PDB(59818@2026.10.24): public name at RVA 0x2c9900 in the CrashLogger community PDB (reconstruction/generated/crashlogger_pdb/names); a community guess, not evidence. Size is the extent of local static analysis of the pinned image, not yet compared with the project's extent table.",
       "owner": "awarebayes",
-      "evidence": "findings/contributor-address-list-313.md"
+      "evidence": "reports/sse-steam-1-7-104/0x2c9900.json",
+      "report": "reports/sse-steam-1-7-104/0x2c9900.json"
     },
     {
       "id": "sse-steam-1-7-104-0x2c9b90",
@@ -774076,6 +774077,32 @@
       "owner": "claim-time",
       "evidence": "reports/sse-steam-1-7-104/0x15265a0.json",
       "report": "reports/sse-steam-1-7-104/0x15265a0.json"
+    },
+    {
+      "id": "sse-steam-1-7-104-0x9969f0",
+      "build_id": "sse-steam-1-7-104",
+      "rva": 10054128,
+      "size": 10,
+      "status": "matched",
+      "name": "TESCamera::Function9969f0",
+      "name_origin": "GUESS",
+      "name_source": "GUESS(low): placeholder name from the RVA; the class is the vtable owner in the project function table. RVA 0x9969f0; size from the published function bounds.",
+      "owner": "claim-time",
+      "evidence": "reports/sse-steam-1-7-104/0x9969f0.json",
+      "report": "reports/sse-steam-1-7-104/0x9969f0.json"
+    },
+    {
+      "id": "sse-steam-1-7-104-0xaa2af0",
+      "build_id": "sse-steam-1-7-104",
+      "rva": 11152112,
+      "size": 81,
+      "status": "matched",
+      "name": "hkReferencedObject::Functionaa2af0",
+      "name_origin": "GUESS",
+      "name_source": "GUESS(low): placeholder name from the RVA; the class is the vtable owner in the project function table. RVA 0xaa2af0; size from the published function bounds.",
+      "owner": "claim-time",
+      "evidence": "reports/sse-steam-1-7-104/0xaa2af0.json",
+      "report": "reports/sse-steam-1-7-104/0xaa2af0.json"
     }
   ],
   "milestones": [
@@ -774118,7 +774145,7 @@
     "notes": "Inventory and exclusions have not been established. No completion percentage is meaningful yet."
   },
   "target_build_id": "sse-steam-1-7-104",
-  "updated_at": "2026-12-11T07:02:02Z",
+  "updated_at": "2026-12-11T07:11:09Z",
   "work_items": [
     {
       "id": "pin-target",
