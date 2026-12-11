@@ -30,6 +30,8 @@
 // 0x2e4a30 TESObjectREFR::Function2e4a30
 // 0x2e4a60 TESObjectREFR::Function2e4a60
 // 0x2e4a90 TESObjectREFR::Function2e4a90
+// 0x2e49c0 TESObjectREFR::Function2e49c0
+// Cookbook: 0x2e49c0 16
 // 0x2e4800 TESObjectREFR::Function2e4800
 // 0x301630 TESObjectREFR::Function301630
 // 0x47c560 TESObjectREFR::Function47c560
@@ -332,6 +334,11 @@ bool TESObjectREFR::Function2e4a90() const
 }
 
 
+
+bool TESObjectREFR::Function2e49c0() const
+{
+    return (formFlags & 0x8000) != 0 || (data.objectReference && TestBit(data.objectReference->formFlags, 15));
+}
 
 bool TESObjectREFR::Function2e4800() const
 {

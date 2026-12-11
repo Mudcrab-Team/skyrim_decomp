@@ -3,10 +3,12 @@
 // Array storage, indexed search, append and removal reconstructed from the selected build.
 // LockedSource_F068_9746c0, Sink, Event, ArrayFunctor, ArrayStorage, ArrayBase, Lock, Guard: GUESS(low) STANDIN
 // Add, Remove, Push, Find, At, Erase, EraseExternal, Reserve, Move, Allocate, Reallocate, Deallocate, Unlock: GUESS(low)
-// data, capacity, size, array, owner, count, sinks, pendingRegisters, pendingUnregisters, lock, notifying, ProcessEvent: GUESS(low)
+// data, capacity, size, array, owner, count, ProcessEvent: GUESS(low)
+// BSTEventSource::lock, BSTEventSource::notifying, BSTEventSource::pendingRegisters, BSTEventSource::pendingUnregisters, BSTEventSource::sinks: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the placeholder class here uses these member names of CommonLibSSE-NG's BSTEventSource
 // GetCurrentThreadId: OBSERVED
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x9746c0 p117_9746c0::LockedSource_F068_9746c0::Remove
+// CI hash: 0x9746c0 ?Remove@LockedSource_F068_9746c0@p117_9746c0@@QEAAXPEAUSink@2@@Z
 #include "LockedSource_F068_9746c0.h"
 namespace p117_9746c0 {
 void LockedSource_F068_9746c0::Remove(Sink* sink) {

@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x331c10",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "comparisons on a local copy of the sit-sleep state",
+        "a switch over the state",
+        "an if-else chain reading the accessor in every test",
+        "a signed underlying type for the state enum",
+        "the field read directly and through the community accessor with different neighbouring bitfield declarations"
+      ],
+      "still_differs": "the target masks the state bitfield again before every comparison; every tried form masks it once",
+      "suspected_cause": "a small helper that compares two states by their signed difference reproduces every byte, but nothing shows the original had one, so the draft does not use it",
+      "best_similarity": 76.6,
+      "similarity_basis": "aligned matching bytes",
+      "model": "claude-opus-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/331c10.cpp"
+      }
+    }
+  ]
+}

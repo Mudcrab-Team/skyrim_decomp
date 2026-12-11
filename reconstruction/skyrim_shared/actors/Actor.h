@@ -318,6 +318,9 @@ public:
 class TESNPC : public TESBoundObject, public TESActorBaseData, public TESContainer, public TESSpellList {
 };
 
+// AIProcess::processLevel, Actor::GetHeight: CRASHLOGGER_PDB(59818@2026.10.24)
+// AIProcess::GetHeight, AIProcess::SetHeight: GUESS(low); callees at 0x702370 and 0x7023a0
+
 struct MiddleHighProcessData {
     std::uint8_t pad00[0x24];  // 00
     std::uint8_t alarmState;   // 24
@@ -344,11 +347,15 @@ public:
     float GetVoiceRecoveryTime() const;
     // AIProcess::GetCharController: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
     bhkCharacterController* GetCharController();
+    float GetHeight() const;
+    void  SetHeight(float a_height);
 
-    std::uint8_t           pad00[0x20];  // 00
-    MiddleHighProcessData* middleHigh;   // 20
-    std::uint8_t           pad28[0x28];  // 28
-    GhostProcessData*      unk50;        // 50
+    std::uint8_t           pad00[0x20];          // 00
+    MiddleHighProcessData* middleHigh;           // 20
+    std::uint8_t           pad28[0x50 - 0x28];   // 28
+    GhostProcessData*      unk50;                // 50
+    std::uint8_t           pad58[0x137 - 0x58];  // 58
+    std::uint8_t           processLevel;         // 137
 };
 
 struct OBJ_REFR {
@@ -474,8 +481,8 @@ public:
     virtual NiAVObject* Get3D2() const;
     virtual void Unk_71();
     virtual void Unk_72();
-    virtual NiPoint3 GetBoundMin() const;
-    virtual NiPoint3 GetBoundMax() const;
+    virtual NiPoint3 GetBoundMin() const;  // 73
+    virtual NiPoint3 GetBoundMax() const;  // 74
     virtual void Unk_75();
     virtual void Unk_76();
     virtual void Unk_77();
@@ -651,7 +658,10 @@ public:
     bool Function681d60() const;
     // IsGhost_1405D2520: CRASHLOGGER_PDB(59818@2026.10.24)
     bool IsGhost_1405D2520() const;
+    float GetHeight() const;
 };
+
+static_assert(offsetof(AIProcess, processLevel) == 0x137, "AIProcess::processLevel offset");
 
 static_assert(offsetof(TESObjectREFR, extraList) == 0x70, "TESObjectREFR::extraList offset");
 static_assert(offsetof(Actor, moveFinishSink) == 0xd8, "Actor::moveFinishSink offset");
