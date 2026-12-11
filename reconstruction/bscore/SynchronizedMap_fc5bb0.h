@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSSpinLock: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// SynchronizedMap_fc5bb0, Cursorfc5bb0, Tablefc5bb0, AutoLockfc5bb0, GetThreadCursorfc4fb0, Erasefc5c60, HashKey, table, spinLock, lock, unk08: GUESS(low)
+// SynchronizedMap_fc5bb0, Cursorfc5bb0, Tablefc5bb0, AutoLockfc5bb0, GetThreadCursorfc4fb0, Erasefc5c60, HashKey, table, spinLock, lock, unk00: GUESS(low)
 #pragma once
 
 #include "BSSpinLock.h"
@@ -52,7 +52,7 @@ public:
 
     bool Functionfc5bb0(const void* a_key);
 
-    std::uint8_t unk08[0x34];  // 00
+    std::uint8_t unk00[0x34];  // 00
     BSSpinLock   spinLock;     // 34
 };
 static_assert(offsetof(SynchronizedMap_fc5bb0, spinLock) == 0x34, "SynchronizedMap_fc5bb0::spinLock offset");

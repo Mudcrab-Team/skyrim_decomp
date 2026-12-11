@@ -8,9 +8,6 @@
 // Adapted bodies: none
 #include "BSTaskThread.h"
 
-// Guess: the class has a constructor of its own; its body is not recovered and is empty here.
-BSTaskThread::BSTaskThread() {}
-
 BSTaskThread::~BSTaskThread()
 {
     CloseHandle(taskEvent);

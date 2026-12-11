@@ -16,7 +16,7 @@ void operator delete(void* a_ptr, std::size_t a_size) noexcept;
 
 extern "C" __declspec(dllimport) std::int32_t __stdcall CloseHandle(void* a_object);
 
-// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
+// Partial stand-in, open R1 work: only the members that the including units use. Bases and layout beyond the named members are guesses.
 class BSThread
 {
 public:
@@ -27,7 +27,7 @@ public:
 };
 static_assert(sizeof(BSThread) == 0x50, "BSThread size");
 
-// RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
+// Partial stand-in, open R1 work: only the members that the including units use. Bases and layout beyond the named members are guesses.
 class BSTaskThread : public BSThread
 {
 public:
