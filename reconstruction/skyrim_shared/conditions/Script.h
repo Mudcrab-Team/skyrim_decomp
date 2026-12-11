@@ -57,6 +57,27 @@
 // Script::GetAttackStateConditionFunction: SYMBOLS(tesv-2013-map)
 // Script::GetWeaponAnimTypeConditionFunction: SYMBOLS(tesv-2013-map)
 // Script::IsWeaponSkillTypeConditionFunction: SYMBOLS(tesv-2013-map)
+// Script::GetCrimeConditionFunction: SYMBOLS(tesv-2013-map)
+// Script::IsGuardConditionFunction: SYMBOLS(tesv-2013-map)
+// Script::Function335690: GUESS(low)
+// Script::Function335710: GUESS(low)
+// Script::Function335820: GUESS(low)
+// Script::GetTrespassWarningLevelConditionFunction: SYMBOLS(tesv-2013-map)
+// Script::IsTrespassingConditionFunction: SYMBOLS(tesv-2013-map)
+// Script::IsInMyOwnedCellConditionFunction: SYMBOLS(tesv-2013-map)
+// Script::IsContinuingPackagePCNearConditionFunction: SYMBOLS(tesv-2013-map)
+// Script::GetOpenStateConditionFunction: SYMBOLS(tesv-2013-map)
+// Script::GetIsCurrentPackageConditionFunction: SYMBOLS(tesv-2013-map)
+// Script::GetDayOfWeekConditionFunction: SYMBOLS(tesv-2013-map)
+// Script::IsPCAMurdererConditionFunction: SYMBOLS(tesv-2013-map)
+// Script::GetLockedConditionFunction: SYMBOLS(tesv-2013-map)
+// Script::GetLockLevelConditionFunction: SYMBOLS(tesv-2013-map)
+// Script::GetIsLockBrokenConditionFunction: SYMBOLS(tesv-2013-map)
+// Script::GetEquippedConditionFunction: SYMBOLS(tesv-2013-map)
+// Script::IsSwimmingConditionFunction: SYMBOLS(tesv-2013-map)
+// Script::IsInListConditionFunction: SYMBOLS(tesv-2013-map)
+// Script::GetPCExpelledConditionFunction: SYMBOLS(tesv-2013-map)
+// Script::GetPCFactionMurderConditionFunction: SYMBOLS(tesv-2013-map)
 #pragma once
 
 #include "../../skyrim/interface/ConsoleLog_90f1b0.h"
@@ -126,4 +147,25 @@ public:
     static bool GetAttackStateConditionFunction(TESObjectREFR*, void*, void*, double&);
     static bool GetWeaponAnimTypeConditionFunction(TESObjectREFR*, void*, void*, double&);
     static bool IsWeaponSkillTypeConditionFunction(TESObjectREFR*, void*, void*, double&);
+    static bool GetCrimeConditionFunction(TESObjectREFR*, void*, void*, double&);
+    static bool IsGuardConditionFunction(TESObjectREFR*, void*, void*, double&);
+    static bool Function335690(TESObjectREFR*, void*, void*, double&);
+    static bool Function335710(TESObjectREFR*, void*, void*, double&);
+    static bool Function335820(TESObjectREFR*, void*, void*, double&);
+    static bool GetTrespassWarningLevelConditionFunction(TESObjectREFR*, void*, void*, double&);
+    static bool IsTrespassingConditionFunction(TESObjectREFR*, void*, void*, double&);
+    static bool IsInMyOwnedCellConditionFunction(TESObjectREFR*, void*, void*, double&);
+    static bool IsContinuingPackagePCNearConditionFunction(TESObjectREFR*, void*, void*, double&);
+    static bool GetOpenStateConditionFunction(TESObjectREFR*, void*, void*, double&);
+    static bool GetIsCurrentPackageConditionFunction(TESObjectREFR*, void*, void*, double&);
+    static bool GetDayOfWeekConditionFunction(TESObjectREFR*, void*, void*, double&);
+    static bool IsPCAMurdererConditionFunction(TESObjectREFR*, void*, void*, double&);
+    static bool GetLockedConditionFunction(TESObjectREFR*, void*, void*, double&);
+    static bool GetLockLevelConditionFunction(TESObjectREFR*, void*, void*, double&);
+    static bool GetIsLockBrokenConditionFunction(TESObjectREFR*, void*, void*, double&);
+    static bool GetEquippedConditionFunction(TESObjectREFR*, void*, void*, double&);
+    static bool IsSwimmingConditionFunction(TESObjectREFR*, void*, void*, double&);
+    static bool IsInListConditionFunction(TESObjectREFR*, void*, void*, double&);
+    static bool GetPCExpelledConditionFunction(TESObjectREFR*, void*, void*, double&);
+    static bool GetPCFactionMurderConditionFunction(TESObjectREFR*, void*, void*, double&);
 };

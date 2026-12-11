@@ -49,6 +49,13 @@
 // Actor::Function675560: GUESS(low); existing tree spelling.
 // kWeapon: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Function320140: GUESS(low); existing list search spelling.
+// Actor::Function679b50: CRASHLOGGER_PDB(59818@2026.10.24) GUESS(low); existing tree placeholder on Actor. CrashLogger gives the Character owner.
+// Actor::GetWalkSpeed: SYMBOLS(tesv-2013-map); existing defining unit uses this name for the nonvirtual cached query.
+// TESPackage: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward declaration.
+// Actor::Function6a15c0: GUESS(low); existing tree spelling.
+// REFR_LOCK: CRASHLOGGER_PDB(59818@2026.10.24); forward declaration.
+// TESObjectREFR::GetLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// InventoryChanges::FindEntry234260: GUESS(low); existing tree spelling.
 #pragma once
 
 #include <cstddef>
@@ -56,6 +63,8 @@
 #include "../skyrim_shared/forms/TESForm.h"
 #include "../skyrim_shared/conditions/Script.h"
 
+class TESPackage;
+struct REFR_LOCK;
 class TESContainer;
 class TESRace;
 class TESClass;
@@ -124,6 +133,7 @@ static_assert(offsetof(TESObjectWEAP::Data, skill) == 0x28 && offsetof(TESObject
 class InventoryChanges
 {
 public:
+    void* FindEntry234260(TESBoundObject*, void*, void*);
     std::uint32_t GetItemCountWithKeyword(const BGSKeyword*) const;
     std::uint32_t GetWornApparelCountWithKeyword(const BGSKeyword*) const;
 };
@@ -182,6 +192,7 @@ public:
 
     const char* GetReferenceName() const;
     const char* GetDisplayFullName();
+    REFR_LOCK* GetLock() const;
     TESContainer* GetContainer() const;
     float GetItemHealthPercent() const;
     InventoryChanges* GetInventoryChanges() const;
@@ -368,6 +379,11 @@ public:
     virtual void Unk_F7();
     virtual void Unk_F8();
     virtual bool IsInFaction(const TESFaction*) const;
+
+    float Function679b50();
+    float GetWalkSpeed() const;
+
+    TESPackage* Function6a15c0() const;
 
     bool CanFly();
     bool Function675560() const;
