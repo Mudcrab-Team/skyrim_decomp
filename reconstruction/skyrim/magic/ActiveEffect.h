@@ -49,6 +49,6 @@ public:
     void* Function5d3e00();
     // Function5bb0a0: GUESS(low); target 0x5bb0a0
     float Function5bb0a0();
-    // GetTaperedMagnitude: GUESS(low); the shared magnitude curve helper, defined at 0x4220e0
+    // GetTaperedMagnitude: CRASHLOGGER_PDB(59818@2026.10.24); the shared magnitude curve helper, defined at 0x4220e0
     static float GetTaperedMagnitude(float a_magnitude, float a_elapsed, float a_duration, float a_taperWeight, float a_taperCurve);
 };

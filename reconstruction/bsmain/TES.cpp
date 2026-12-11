@@ -24,6 +24,7 @@
 // TESWorldSpace::GetSkyCell: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // g_uGridsToLoad, IsAttached: GUESS(low)
 // iTempInteriorBufferSize: SYMBOLS(fo4-pdb)
+// ReferenceListOwner, gReferenceListOwner, Function1bbc80: GUESS(low); invented names for unnamed slots
 // 0x1a18f0 TES::Function1a18f0
 // CI hash: 0x1a18f0 ?Function1a18f0@TES@@QEAAX_N0@Z
 // 0x1a1da0 TES::PurgeBufferedCells

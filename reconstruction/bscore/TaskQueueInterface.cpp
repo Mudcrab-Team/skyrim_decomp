@@ -15,6 +15,16 @@
 // 0x6690a0 TaskQueueInterface::Function6690a0
 #include "TaskQueueInterface.h"
 #include <intrin.h>
+
+// NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); minimal stand-in body for the forward declaration in the header
+class NiPoint3
+{
+public:
+    float x;
+    float y;
+    float z;
+};
+
 void TaskQueueInterface::QueueNodeDetach(NiAVObject* object) {
     if (object) {
         BSPackedTask task;
