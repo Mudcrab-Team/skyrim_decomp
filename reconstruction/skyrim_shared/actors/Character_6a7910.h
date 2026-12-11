@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESObjectREFR, Actor, Character, AIProcess: EXE_RTTI
 // NiPoint3, TESObjectREFR::GetBoundMin, TESObjectREFR::GetBoundMax, TESObjectREFR::GetScale, Actor::currentProcess, AIProcess::cachedValues, CachedValues, CachedValues::cachedRadius: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Character::UpdateCachedRadius6a7910, CachedValues::dirtyFlags, kRadiusDirty, SlotNN, unk*: GUESS(low)
+// Character::UpdateCachedRadius6a7910, CachedValues::validFlags, kRadiusValid, SlotNN, unk*: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -16,12 +16,11 @@ struct NiPoint3
     float z;
 };
 
-class CachedValues
+struct CachedValues
 {
-public:
     enum : std::uint32_t
     {
-        kRadiusDirty = 1u << 0
+        kRadiusValid = 1u << 0
     };
 
     // 00
@@ -29,9 +28,9 @@ public:
     // 04
     std::uint8_t unk04[0x28];
     // 2C
-    std::uint32_t dirtyFlags;
+    std::uint32_t validFlags;
 };
-static_assert(offsetof(CachedValues, dirtyFlags) == 0x2C, "the dirty flags sit at 0x2C");
+static_assert(offsetof(CachedValues, validFlags) == 0x2C, "the valid flags sit at 0x2C");
 
 class AIProcess
 {

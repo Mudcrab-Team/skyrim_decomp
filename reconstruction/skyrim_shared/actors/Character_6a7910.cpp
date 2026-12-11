@@ -23,7 +23,7 @@ float Character::UpdateCachedRadius6a7910()
         AIProcess* process = currentProcess;
         if (process && process->cachedValues) {
             process->cachedValues->cachedRadius = radius;
-            process->cachedValues->dirtyFlags |= CachedValues::kRadiusDirty;
+            process->cachedValues->validFlags |= CachedValues::kRadiusValid;
         }
     }
     return radius;
