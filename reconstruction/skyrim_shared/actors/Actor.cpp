@@ -17,10 +17,6 @@
 // 0x2e6710 Actor::GetMountInteraction
 // 0x681d60 Actor::Function681d60
 // 0x6756b0 Actor::IsGhost_1405D2520
-// 0x6a7b30 TESObjectREFR::ComputeForwardLength
-// 0x6d9340 Actor::Function6d9340
-// 0x688fb0 Actor::EnableAI
-// 0x41de80 Actor::GetWarmthRating
 // 0x685a30 Actor::GetHeight
 // Cookbook: 0x6d9340 16
 #include "Actor.h"
@@ -266,54 +262,6 @@ bool Actor::IsGhost_1405D2520() const
     return baseGhost;
 }
 
-float TESObjectREFR::ComputeForwardLength()
-{
-    const NiPoint3 boundMax = GetBoundMax();
-    const NiPoint3 boundMin = GetBoundMin();
-    float length = boundMax.y;
-    float result;
-    if (length - boundMin.y > 0.0f) {
-        length *= GetScale();
-        result = length;
-        if (AIProcess* process = static_cast<Actor*>(this)->currentProcess) {
-            if (process->unk50) {
-                process->unk50->cachedForwardLength = length;
-                process->unk50->flags |= 0x8000;
-            }
-        }
-    } else {
-        result = 16.0f;
-    }
-    return result;
-}
-
-bool Actor::Function6d9340(SpellItem* a_spell) const
-{
-    TESShout* const shout = currentProcess ? currentProcess->GetCurrentShout() : nullptr;
-    const std::uint32_t voiceState = currentProcess ? currentProcess->GetVoiceState() : 0;
-    return shout && voiceState != 0 && TestBit6d9340(shout->formFlags, 7) && shout->IsSpellItem(a_spell);
-}
-
-void Actor::EnableAI(bool a_enable)
-{
-    if (a_enable) {
-        boolBits |= 0x2;
-    } else {
-        boolBits &= ~0x2u;
-    }
-    if (!a_enable && currentProcess) {
-        if (bhkCharacterController* controller = currentProcess->GetCharController()) {
-            const float scale = g_havokWorldScale;
-            hkVector4 vel;
-            vel.x = g_vecZero.x * scale;
-            vel.z = g_vecZero.z * scale;
-            vel.y = g_vecZero.y * scale;
-            vel.w = 0.0f;
-            controller->SetLinearVelocityImpl(vel);
-        }
-    }
-}
-
 namespace {
 class WarmthVisitor : public InventoryChanges::IItemChangeVisitor {
 public:
@@ -323,18 +271,6 @@ public:
     float warmth = 0.0f;
 };
 }  // namespace
-
-float Actor::GetWarmthRating()
-{
-    float totalWarmth = 0.0f;
-    InventoryChanges* changes = GetInventoryChanges();
-    if (changes) {
-        WarmthVisitor visitor;
-        changes->VisitWornItems(visitor);
-        totalWarmth = visitor.warmth;
-    }
-    return GetActorValue(static_cast<ActorValue>(0x4C)) + totalWarmth;
-}
 
 float Actor::GetHeight() const
 {
