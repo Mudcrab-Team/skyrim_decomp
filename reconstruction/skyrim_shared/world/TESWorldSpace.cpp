@@ -3,7 +3,6 @@
 // b93280e (MIT), and GetCellByPosition's from meh321/AddressLibraryDatabase 0379cb6. A byte match
 // shows that this source and recipe produce the checked code; it does not verify the community
 // method names or that the original source looked like this.
-// 0x30b630 TESWorldSpace::ClearData
 // 0x30b710 TESWorldSpace::GetFormEditorID
 // 0x314930 TESWorldSpace::~TESWorldSpace
 // 0x30e8d0 TESWorldSpace::GetCellByPosition
@@ -19,29 +18,6 @@ TESWorldSpace::TESWorldSpace()
 }
 
 // Code origin: original reconstruction from the pinned image listing
-void TESWorldSpace::ClearData()
-{
-    Function30fa00();
-
-    BSPortalGraph* graph = portalGraph;
-    if (graph) {
-        portalGraph = nullptr;
-        graph->DecRefCount();
-    }
-
-    if (unknown138) {
-        delete unknown138;
-        unknown138 = nullptr;
-    }
-
-    if (unknown140) {
-        delete unknown140;
-        unknown140 = nullptr;
-    }
-
-    ReleaseHeapBlock(maxHeightData);
-    maxHeightData = nullptr;
-}
 
 const char* TESWorldSpace::GetFormEditorID() const
 {
