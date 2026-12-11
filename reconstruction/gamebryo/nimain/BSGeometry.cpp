@@ -1,12 +1,17 @@
 // Source exposure: mixed (names and declarations from community headers; the listing of the pinned
 // image).
 // Code origin: community declarations; bodies written from the pinned listing
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast.json
-// Adapted bodies: none
+// Adapted bodies: AutoMemContext::AutoMemContext parallels momusdigital/f3_decomp@f5bac1b (CC0-1.0), src/f3staging/f3blk_005e0000_o2.cpp:27019.
 // 0xefc6e0 BSGeometry::UpdateDownwardPass
 // 0xefc720 BSGeometry::UpdateSelectedDownwardPass
 // 0xefc680 BSGeometry::SetSelectiveUpdateFlags
 // 0xefc380 BSGeometry::RegisterStreamables
+// g_memoryContext_tls_0x768, NiCullingProcess: GUESS(low)
+// AutoMemContext: SIBLING(momusdigital/f3_decomp@f5bac1b, CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b src/f3staging/f3blk_005e0000_o2.cpp:27019
+// NiCullingProcess::AppendVirtual: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #include "BSGeometry.h"
 
 #include <cstdint>
@@ -66,4 +71,37 @@ bool BSGeometry::RegisterStreamables(NiStream& a_stream)
     }
     return true;
 }
+
+extern __declspec(thread) unsigned int g_memoryContext_tls_0x768;
+
+class AutoMemContext
+{
+public:
+    explicit AutoMemContext(unsigned int a_context) : previous(g_memoryContext_tls_0x768)
+    {
+        g_memoryContext_tls_0x768 = a_context;
+    }
+
+    ~AutoMemContext()
+    {
+        g_memoryContext_tls_0x768 = previous;
+    }
+
+private:
+    unsigned int previous;
+};
+
+class NiCullingProcess
+{
+public:
+    virtual void Slot00(); virtual void Slot01(); virtual void Slot02(); virtual void Slot03();
+    virtual void Slot04(); virtual void Slot05(); virtual void Slot06(); virtual void Slot07();
+    virtual void Slot08(); virtual void Slot09(); virtual void Slot0A(); virtual void Slot0B();
+    virtual void Slot0C(); virtual void Slot0D(); virtual void Slot0E(); virtual void Slot0F();
+    virtual void Slot10(); virtual void Slot11(); virtual void Slot12(); virtual void Slot13();
+    virtual void Slot14(); virtual void Slot15(); virtual void Slot16(); virtual void Slot17();
+    virtual void AppendVirtual(BSGeometry* a_geometry, std::uint32_t a_flags);  // 18 (0xC0)
+};
+
+// Sets the active memory context and appends this geometry if it has a shader property.
 

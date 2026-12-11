@@ -17,7 +17,8 @@
 // Function727e10, Function727e30, Function727e50, Function727e70, Function727e90: GUESS(low)
 // Function727ee0, Function727f00, Function727f20, Function727f40, Function727f60: GUESS(low)
 // Function7284e0, Function728500, Function728520, Function728540, Function728560: GUESS(low)
-// Function728580: GUESS(low)
+// Function728580, Function727b20, CachedValues: GUESS(low)
+// Actor, ActorValueOwner, ExtraDataList, IsGhost, GetActorValue, GetPermanentActorValue: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
 #include <cstdint>
@@ -48,6 +49,8 @@ class BSFaceGenNiNode;
 class InventoryEntryData;
 class NiAVObject;
 class NiNode;
+class Actor;
+struct CachedValues;
 namespace MagicSystem
 {
     enum class WardState;
@@ -169,10 +172,13 @@ public:
     HighProcessData* high;  // 10
     // fallbackRecord: STANDIN GUESS(low); same kind of record as ProcessData::unk58
     void* fallbackRecord;  // 18
-    std::uint8_t padding[0xd0];  // 20
+    std::uint8_t pad020[0x30];  // 20
+    CachedValues* cachedValues;  // 50
+    std::uint8_t pad058[0x98];  // 58
     void* member;  // F0
     std::uint8_t pad0F8[0x1c];  // F8
     std::uint32_t unk114;  // 114
     void* Function6fe650(ActorProcessTarget* a_target);
     float Function700140(std::int32_t a_index) const;
+    void Function727b20(Actor* a_actor);
 };

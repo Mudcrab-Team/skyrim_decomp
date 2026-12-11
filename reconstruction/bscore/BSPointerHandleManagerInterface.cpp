@@ -1,5 +1,6 @@
 // Source exposure: mixed.
 // Code origin: original reconstruction from the pinned image listing
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x240f50 BSPointerHandleManagerInterface::GetHandle
 // 0x18ff80 BSPointerHandleManagerInterface<TESObjectREFR, BSPointerHandleManager>::GetSmartPointer
 #include "BSPointerHandleManagerInterface.h"

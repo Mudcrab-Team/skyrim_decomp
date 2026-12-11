@@ -6,6 +6,9 @@
 // at CommonLibSSE-NG b93280e, powerof3/CommonLibSSE 654e55f and momusdigital/fnv_decomp 91e1b6e8.
 // Because it uses powerof3 names, this header is GPL-3.0. Every class other than TESObjectREFR is a minimal stand-in that declares only the members and virtual slots the compared code needs, so the layouts of the stand-ins are not claimed to match the game. Unk_NN placeholders only keep the compared virtual slots at the vtable offsets the image encodes (slot NN is the byte offset NN * 8).
 // TESObjectREFR, GetScale, GetCurrentLocation, GetCalcLevel, GetTransform, CanBeMoved, HasQuestObject, GetBaseObject, GetContainer, Get3D2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// HasLevCreaCalced: SYMBOLS(tesv-2013-map)
+// HasLeveledTemplate: CRASHLOGGER_PDB(59818@2026.10.24)
+// Function301630, Function47c560, Function16d980, Function2ffa40, Function26e700, g_min47c560: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -135,6 +138,7 @@ public:
     virtual void Unk_41();
     // IsMarker: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG declares it on TESObject at slot 0x42.
     virtual bool IsMarker();
+    bool Function26e700() const;
 };
 
 // TESBoundAnimObject, TESActorBaseData, TESContainer, TESObjectCONT: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only
@@ -147,6 +151,7 @@ public:
 class TESActorBaseData {
 public:
     virtual ~TESActorBaseData();
+    bool HasLeveledTemplate() const;
     std::uint8_t unk08[0x50];  // 08
 };
 
@@ -237,6 +242,8 @@ public:
     // Function16c9f0, Function16cb90: GUESS(low); per-light extra data, the callees at RVA 0x16c9f0 and 0x16cb90.
     void Function16c9f0();
     bool Function16cb90() const;
+    bool HasLevCreaCalced() const;
+    const float* Function16d980() const;
 
     std::uint8_t unk00[0x28];
 };
@@ -487,6 +494,9 @@ public:
     bool Function2e4ae0() const;
     bool Function2e49c0() const;
     bool Function2e4800() const;
+    bool Function301630() const;
+    bool Function2ffa40() const;
+    float Function47c560() const;
 };
 
 // Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the character reference type that GetTransform tests for.

@@ -4,15 +4,18 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSDynamicTriShape, BSDynamicTriShape::IsEqual, ::AsDynamicTriShape, ::GetRTTI, ::CreateClone, ::LoadBinary, ::LinkObject, ::RegisterStreamables, ::SaveBinary: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSDynamicTriShape::dynamicData, ::lock, ::dataSize, ::frameCount, ::unk178, ::unk17C: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSGeometry, BSGeometry::properties, ::skinInstance, ::rendererData, ::unk20, ::vertexDesc, ::modelBound, ::type, ::pad31, ::pad32, ::pad34 and its virtual overrides: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSTriShape, BSTriShape::triangleCount, ::vertexCount, ::pad15C and its virtual overrides: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSGeometry, BSGeometry::properties, ::skinInstance, ::rendererData, ::unk20, ::vertexDesc, ::modelBound, ::type, ::pad31, ::pad32, ::pad34: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); and its virtual overrides
+// BSTriShape, BSTriShape::triangleCount, ::vertexCount, ::pad15C: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); and its virtual overrides
 // BSMultiIndexTriShape, BSSkinnedDecalTriShape, NiProperty, NiSkinInstance, BSGraphics::TriShape: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward declarations only
 // NiBound, NiPointer, BSGraphics::VertexDesc, BSSpinLock: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); reduced to their size and fields
 // BSGeometry::Unk_37: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) GUESS(low)
+// BSReadWriteLock, LockForWrite, UnlockForWrite: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// RefCountedEntry, RefCountedSlotArray, RemoveAt: GUESS(low)
 #pragma once
 
 #include <cstdint>
 #include <cstddef>
+#include <intrin.h>
 #include "declarations/NiAVObject.h"
 
 class BSMultiIndexTriShape;
@@ -137,3 +140,37 @@ public:
 };
 static_assert(sizeof(BSDynamicTriShape) == 0x180, "BSDynamicTriShape size");
 static_assert(offsetof(BSDynamicTriShape, dynamicData) == 0x160, "BSDynamicTriShape::dynamicData offset");
+
+class BSReadWriteLock
+{
+public:
+    void LockForWrite();
+    void UnlockForWrite();
+};
+
+class RefCountedEntry
+{
+public:
+    virtual ~RefCountedEntry();
+    virtual void DeleteThis();
+
+    void DecRefCount()
+    {
+        const std::uint32_t remaining = _InterlockedDecrement(&refCount);  // atomic reference count decrement
+        if (remaining == 0) {
+            DeleteThis();
+        }
+    }
+
+    volatile long refCount;  // 08
+};
+
+class RefCountedSlotArray
+{
+public:
+    void RemoveAt(std::uint16_t a_index);
+
+    std::uint8_t      pad00[0x20];  // 00
+    RefCountedEntry** items;        // 20
+    std::uint16_t     count;        // 28
+};

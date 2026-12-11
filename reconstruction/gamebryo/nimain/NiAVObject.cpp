@@ -22,9 +22,10 @@
 // 0xee0970 NiAVObject::UpdateSelectedObjectUpwards
 // 0xee0ef0 NiAVObject::SetParent
 // 0x1052030 NiAVObject::FindCollisionObjectRecursive
+// 0x404ff0 NiAVObject::Function404ff0
 // NiAVObject::UpdateObjectUpwards, NiAVObject::SetParent: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiAVObject::FindCollisionObjectRecursive: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiAVObject::UpdateSelectedObjectUpwards: GUESS(low)
+// NiAVObject::UpdateSelectedObjectUpwards, NiAVObject::Function404ff0: GUESS(low)
 #include "NiAVObject.h"
 
 // PerformOpFunc: GUESS(low); declared complete only here so the shared class keeps its vtable order.
@@ -204,3 +205,30 @@ NiCollisionObject* NiAVObject::FindCollisionObjectRecursive(NiAVObject* a_object
     }
     return result;
 }
+
+// Detaches collision objects recursively down the scene graph.
+void NiAVObject::Function404ff0(NiAVObject* a_object)
+{
+    if (!a_object) {
+        return;
+    }
+
+    if (NiCollisionObject* coll = a_object->collisionObject.pointer) {
+        a_object->collisionObject.pointer = nullptr;
+        const auto count = _InterlockedDecrement(reinterpret_cast<volatile long*>(&coll->_refCount));  // atomic reference count decrement
+        if (count == 0) {
+            coll->DeleteThis();
+        }
+        if (a_object->collisionObject.pointer && a_object->collisionObject.pointer->sceneObject != a_object) {
+            a_object->collisionObject.pointer->Unk_25(a_object);
+        }
+    }
+
+    if (a_object->AsNode()) {
+        NiNode* node = static_cast<NiNode*>(a_object);
+        for (std::uint32_t i = 0; i < node->childrenSize; ++i) {
+            Function404ff0(node->children[i]);
+        }
+    }
+}
+
