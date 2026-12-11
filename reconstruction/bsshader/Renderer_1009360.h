@@ -1,9 +1,11 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing and community headers.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // BSGraphics, Renderer, WindowSizeChanged, CreateSwapChainRenderTargetView, UpdateViewPort: CRASHLOGGER_PDB(59818@2026.10.24)
 // RendererWindow, RendererData, RenderTargetData, DepthStencilData, RenderTargetManager, State, hWnd, windowWidth, windowHeight, swapChain, renderView, resourceView, isNotWindowed, renderWindows, renderTargets, depthStencils, texture, textureCopy, RTV, SRV, SRVCopy, UAV, views, readOnlyViews, depthSRV, stencilSRV, data: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Win32Rect, IUnknown, ID3D11Texture2D, ID3D11RenderTargetView, ID3D11ShaderResourceView, ID3D11UnorderedAccessView, ID3D11DepthStencilView, IDXGIOutput, IDXGISwapChain, ID3D11DeviceContext, NiRectFloat, Viewport, RendererShadowState, ResetState, GetCubeMapWidth, GetCubeMapHeight, GetRenderTargetWidth, GetRenderTargetHeight, g_rendererContext, g_windowSizeChangedCallback, g_state, g_renderTargetManager, g_shadowState, unorderedAccessView, dynamicResScaleX, dynamicResScaleY, dynamicResDisabled, dirtyStateFlags, activeCubeMapTarget, viewport, normalizedViewport, topLeftX, topLeftY, width, height, left, right, top, bottom, unknown00, unknown04, unknown08, unknown20, unknown40, unknown44, unknown80, unknown11C: GUESS(low) STANDIN
+// RendererShadowState: STANDIN COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
+// Win32Rect, IUnknown, ID3D11Texture2D, ID3D11RenderTargetView, ID3D11ShaderResourceView, ID3D11UnorderedAccessView, ID3D11DepthStencilView, IDXGIOutput, IDXGISwapChain, ID3D11DeviceContext, NiRectFloat, Viewport, ResetState, GetCubeMapWidth, GetCubeMapHeight, GetRenderTargetWidth, GetRenderTargetHeight, g_rendererContext, g_windowSizeChangedCallback, g_state, g_renderTargetManager, g_shadowState, unorderedAccessView, dynamicResScaleX, dynamicResScaleY, dynamicResDisabled, dirtyStateFlags, activeCubeMapTarget, viewport, normalizedViewport, topLeftX, topLeftY, width, height, left, right, top, bottom, unknown00, unknown04, unknown08, unknown20, unknown40, unknown44, unknown80, unknown11C: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>

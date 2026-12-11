@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community declarations and implementation source; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing and community headers; spinlock helpers adapted from the cited community source; BSTArray container layout follows the in-tree ShadowSceneNode.h pattern.
 // Adapted bodies: BSSpinLock::Lock, BSSpinLock::Unlock (CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp, MIT); AutoMemContext follows the in-tree AutoMemContext.h pattern.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
@@ -73,24 +73,24 @@ public:
         // Order reading the owner after obtaining the caller thread id.
         _mm_lfence();
         if (owningThread == threadId) {
-            // Increment recursion count atomically for re-entrant acquisition.
+            // volatile: atomic spinlock recursion counter accessed via interlocked intrinsic
             _InterlockedIncrement(reinterpret_cast<volatile long*>(&lockCount));
         } else {
             std::uint32_t attempts = 0;
             SpinBackoff backoff;
-            // Attempt uncontended acquisition of the lock count.
+            // volatile: atomic spinlock count accessed via interlocked compare-exchange
             bool acquired = (_InterlockedCompareExchange(reinterpret_cast<volatile long*>(&lockCount), 1, 0) == 0);
             if (!acquired) {
                 do {
                     ++attempts;
                     // Back off briefly before re-testing the lock count.
                     _mm_pause();
-                    // Retry acquisition after the backoff hint.
+                    // volatile: atomic spinlock count retry via interlocked compare-exchange
                     acquired = (_InterlockedCompareExchange(reinterpret_cast<volatile long*>(&lockCount), 1, 0) == 0);
                 } while (!acquired && attempts < a_pauseAttempts);
                 while (!acquired) {
                     backoff.Pause();
-                    // Retry acquisition after yielding the thread slice.
+                    // volatile: atomic spinlock count retry after thread yield
                     acquired = (_InterlockedCompareExchange(reinterpret_cast<volatile long*>(&lockCount), 1, 0) == 0);
                 }
                 // Order subsequent reads after contended lock acquisition.
@@ -112,10 +112,10 @@ public:
                 owningThread = 0;
                 // Publish the cleared owner before releasing the final hold count.
                 _mm_mfence();
-                // Release the final hold count atomically.
+                // volatile: atomic spinlock release via interlocked compare-exchange
                 _InterlockedCompareExchange(reinterpret_cast<volatile long*>(&lockCount), 0, 1);
             } else {
-                // Decrement the nested hold count atomically.
+                // volatile: atomic nested spinlock release via interlocked decrement
                 _InterlockedDecrement(reinterpret_cast<volatile long*>(&lockCount));
             }
         }

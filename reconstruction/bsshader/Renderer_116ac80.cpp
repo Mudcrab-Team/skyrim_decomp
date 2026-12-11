@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community declarations and implementation source; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing and community headers; spinlock helpers adapted in the header; BSTArray container layout follows the in-tree ShadowSceneNode.h pattern.
 // Adapted bodies: BSSpinLock::Lock, BSSpinLock::Unlock in Renderer_116ac80.h (CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp, MIT); AutoMemContext in Renderer_116ac80.h follows the in-tree AutoMemContext.h pattern.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
