@@ -23,7 +23,10 @@
 // 0x798e20 MovementControllerNPC::Function798e20
 // 0x1215420 MovementControllerNPC::Function1215420
 // 0x12154f0 MovementControllerNPC::Function12154f0
-// 0x12155c0 MovementControllerNPC::Function12155c0
+// 0x12155c0 Function12155C0
+// 0x795c60 MovementControllerNPC::Function795c60
+// 0x795d90 MovementControllerNPC::Function795d90
+// 0x798d30 MovementControllerNPC::Function798d30
 #include "MovementControllerNPC.h"
 
 #include <intrin.h>
@@ -605,7 +608,6 @@ bool MovementControllerNPC::Function1215420(const void* a_key, MovementSmartRef*
 }
 
 // The same find-and-assign over the small array at +0x30 with the third predicate.
-// 0x12155c0 Function12155C0
 // CI hash: 0x12155c0 ?Function12155C0@@YA_NPEAXPEBX0@Z
 // Code origin: original reconstruction from the pinned image listing
 bool Function12155C0(void* a_owner, const void* a_key, void* a_result)

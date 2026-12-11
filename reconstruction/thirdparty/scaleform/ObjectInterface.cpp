@@ -2,6 +2,10 @@
 // Code origin: original implementations based on the pinned game build, with the cited declarations.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0xcf54a0 GFxValue::ObjectInterface::GetArraySize
+// 0xcf6890 GFxValue::ObjectInterface::Functioncf6890
+// 0xcf6930 GFxValue::ObjectInterface::Functioncf6930
+// 0xcf6b00 SegmentedArray::Functioncf6b00
+// 0xcf8450 GFxValue::ObjectInterface::Functioncf8450
 // Adapted bodies: none
 #include "ObjectInterface.h"
 

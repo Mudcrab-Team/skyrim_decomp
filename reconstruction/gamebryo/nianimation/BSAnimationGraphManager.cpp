@@ -4,6 +4,7 @@
 // 0xbc0bf0 BSAnimationGraphManager::Functionbc0bf0
 // 0xbc0fb0 BSAnimationGraphManager::Functionbc0fb0
 // 0xbc0e60 BSAnimationGraphManager::Functionbc0e60
+// 0xbc0e70 BSAnimationGraphManager::Functionbc0e70
 // Adapted bodies: none
 #include "BSAnimationGraphManager.h"
 

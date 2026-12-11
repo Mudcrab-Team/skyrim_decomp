@@ -11,10 +11,13 @@
 // names: GUESS(low); names and original signatures are tentative.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x8fb250 PlayerCamera::SetCameraTarget
+// 0x8f9aa0 PlayerCamera::sub_14084BE40
+// 0x8f8ed0 PlayerCamera::Function8f8ed0
+// 0x8fa1e0 PlayerCamera::Function8fa1e0
+// 0x8f9910 PlayerCamera::Function8f9910
 #include "PlayerCamera.h"
 #include <cstring>
 
-// 0x8f9aa0 PlayerCamera::sub_14084BE40
 // sub_14084BE40, Function673b40, Function8fc920, Function935090, g_unk1420B3EB8, g_unk143230778, g_unk14196DC30: GUESS(low)
 // Code origin: original reconstruction from the pinned image listing
 extern std::uint8_t g_unk1420B3EB8;
@@ -114,7 +117,6 @@ void PlayerCamera::ForceThirdPerson()
     }
 }
 
-// 0x8f8ed0 PlayerCamera::Function8f8ed0
 // Function8f8ed0, Function7ae030, g_unk1431A5698: GUESS(low)
 // Code origin: original reconstruction from the pinned image listing
 extern void* g_unk1431A5698;
@@ -135,7 +137,6 @@ void PlayerCamera::Function8f8ed0()
     SetState(thirdPerson);
 }
 
-// 0x8fa1e0 PlayerCamera::Function8fa1e0
 // Function8fa1e0, Function8fc200, Function8fc730, Function8fd920, unknown165: GUESS(low)
 // Code origin: original reconstruction from the pinned image listing
 void Function8fc200(CameraReturnStates* a_states, TESCameraState* a_state);
@@ -160,7 +161,6 @@ void PlayerCamera::Function8fa1e0()
     unknown165 = true;
 }
 
-// 0x8f9910 PlayerCamera::Function8f9910
 // Function8f9910, g_unk1431A5478: GUESS(low)
 // Code origin: original reconstruction from the pinned image listing
 extern std::uint8_t* g_unk1431A5478;

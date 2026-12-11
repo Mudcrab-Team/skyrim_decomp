@@ -11,6 +11,7 @@
 // Code origin: Function75d390 original reconstruction from the pinned listing and community declarations (names only); no adapted body; original; Slot8 from template and Function1e6030 from the listing
 // 0x756cb0 PlayerCharacter::Function756cb0
 // 0x697450 PlayerCharacter::Function697450
+// 0x7490c0 PlayerCharacter::Func180_1406A1BF0
 // Function697450, Node697450, g_collectedNodes, g_collectedNodeCount: GUESS(low)
 // Drafted by v-macrev, assisted by claude-sonnet-5-5.
 #include "PlayerCharacter.h"
@@ -68,7 +69,6 @@ void PlayerCharacter::Function697450(Node697450* a_node, bool a_flag)
     }
 }
 
-// 0x7490c0 PlayerCharacter::Func180_1406A1BF0
 // Code origin: original reconstruction from the pinned image listing
 // IsTaskPoolRequired: CRASHLOGGER_PDB(59818@2026.10.24)
 // g_taskQueue3242650, TaskQueueInterface7490c0, Function668a00, Function6b2330: GUESS(low)

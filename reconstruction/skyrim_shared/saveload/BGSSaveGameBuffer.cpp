@@ -8,6 +8,9 @@
 // 0x63a2e0 BGSSaveGameBuffer::GetActor
 // 0x63a2f0 BGSSaveGameBuffer::GetForm
 // 0x63a300 BGSSaveGameBuffer::GetReference
+// 0x5e9cd0 BGSSaveGameBuffer::Function5e9cd0
+// 0x5bc0d0 BGSSaveGameBuffer::Function5bc0d0
+// 0x639b90 BGSSaveGameBuffer::Function639b90
 #include "BGSSaveGameBuffer.h"
 
 #include <cstring>

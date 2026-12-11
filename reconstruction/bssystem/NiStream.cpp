@@ -10,6 +10,7 @@
 // 0xee4710 Leafee4710::Invoke
 // 0xee4350 NiStream::Save1
 // 0xee9550 NiStream::~NiStream
+// 0xf55880 NiStream::Functionf55880
 #include "NiStream.h"
 
 // Unk_07: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

@@ -3,6 +3,11 @@
 // Code origin: original reconstruction from the pinned image listing
 // Adapted bodies: none
 // 0x3aa560 BGSScene::~BGSScene
+// 0x3a92b0 BGSScene::Function3a92b0
+// 0x3a9420 BGSScene::Function3a9420
+// 0x3a93c0 BGSScene::Function3a93c0
+// 0x3a7630 BGSScene::Function3a7630
+// 0x3a7d20 BGSScene::Function3a7d20
 #include "BGSScene.h"
 
 // Not compared: defined so that the compiler emits the vftable and, beside it, the
@@ -11,7 +16,6 @@ BGSScene::BGSScene()
 {
 }
 
-// 0x3a92b0 BGSScene::Function3a92b0
 void BGSScene::Function3a92b0()
 {
     SceneActionVisitor visitor;
@@ -31,7 +35,6 @@ void BGSScene::Function3a92b0()
     }
 }
 
-// 0x3a9420 BGSScene::Function3a9420
 void BGSScene::Function3a9420()
 {
     if (actions.size == 0) {
@@ -60,7 +63,6 @@ void BGSScene::Function3a9420()
     }
 }
 
-// 0x3a93c0 BGSScene::Function3a93c0
 void BGSScene::Function3a93c0(bool a_flag)
 {
     SceneActorVisitor visitor;
@@ -76,7 +78,6 @@ void BGSScene::Function3a93c0(bool a_flag)
     }
 }
 
-// 0x3a7630 BGSScene::Function3a7630
 bool BGSScene::Function3a7630(std::uint32_t a_arg, std::uint32_t a_bit)
 {
     std::uint32_t value = Function3a9f60();
@@ -95,7 +96,6 @@ bool BGSScene::Function3a7630(std::uint32_t a_arg, std::uint32_t a_bit)
     return true;
 }
 
-// 0x3a7d20 BGSScene::Function3a7d20
 void BGSScene::Function3a7d20(HandledObject* a_object)
 {
     BSPointerHandle aliasHandle;

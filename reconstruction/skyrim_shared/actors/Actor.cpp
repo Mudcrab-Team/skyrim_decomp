@@ -17,6 +17,7 @@
 // 0x2e6710 Actor::GetMountInteraction
 // 0x681d60 Actor::Function681d60
 // 0x685a30 Actor::GetHeight
+// 0x6d3c80 Actor::SetRefraction_14062F480
 #include "Actor.h"
 
 bool Actor::GetMountInteraction(MountInteraction*& a_out)
@@ -258,7 +259,6 @@ float Actor::GetHeight() const
     return GetScale() * diff;
 }
 
-// 0x6d3c80 Actor::SetRefraction_14062F480
 // Code origin: original reconstruction from the pinned image listing
 // SetRefraction_14062F480: CRASHLOGGER_PDB(59818@2026.10.24); name hint, not evidence
 // Function1519B70: GUESS(low)
