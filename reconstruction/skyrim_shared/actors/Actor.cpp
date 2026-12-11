@@ -17,6 +17,9 @@
 // 0x2e6710 Actor::GetMountInteraction
 // 0x681d60 Actor::Function681d60
 // 0x685a30 Actor::GetHeight
+// 0x675350 Actor::SetAvoidanceDisabled
+// 0x6990e0 Actor::UseSkill
+// 0x69f8e0 Actor::AddPerk
 #include "Actor.h"
 
 // kMountInteractionExtraDataType: GUESS(low); the extra-data type Function6d2f90 looks up.
