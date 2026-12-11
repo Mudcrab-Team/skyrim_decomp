@@ -3,9 +3,13 @@
 // SPDX-License-Identifier: CC0-1.0
 // NiTextKey, NiTextKey::NiTextKey, m_fTime, m_kText, fTime, kText: SYMBOLS(fo4-pdb)
 // NiTextKey::NiTextKey: GUESS(medium); no source names this address
+// NiTextKey, RegisterStreamables: CRASHLOGGER_PDB(59818@2026.10.24)
+// a_stream: GUESS(low)
 #pragma once
 
 #include "../../bscore/BSFixedString.h"
+
+class NiStream;
 
 // A time paired with a pooled name. That the compared function is this constructor is inferred: its
 // signature and member layout agree with the FO4 PDB class, and the CrashLogger name table gives a
@@ -14,6 +18,7 @@ class NiTextKey
 {
 public:
     NiTextKey(float fTime, const BSFixedString& kText);  // compared: 0xf98580
+    bool RegisterStreamables(NiStream* a_stream);        // compared: 0xf98740
 
     float m_fTime;          // 00
     BSFixedString m_kText;  // 08
