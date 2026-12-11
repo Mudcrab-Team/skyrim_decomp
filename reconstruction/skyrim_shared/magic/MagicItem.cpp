@@ -72,12 +72,12 @@ public:
 class MagicItemCountTraversalFunctor
 {
 public:
-    MagicItemCountTraversalFunctor() : index(0), pad0C(0) {}
+    MagicItemCountTraversalFunctor() : index(0), unknown0C(0) {}
     virtual ~MagicItemCountTraversalFunctor() {}
     virtual std::int32_t Visit(void* effect) = 0;
 
-    std::int32_t index;  // 08
-    std::uint32_t pad0C; // 0C
+    std::int32_t index;      // 08
+    std::uint32_t unknown0C; // 0C
 };
 
 class LocalCountFunctor : public MagicItemCountTraversalFunctor

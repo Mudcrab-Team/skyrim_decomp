@@ -8,7 +8,7 @@
 // IsMagicItem: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // GetSpellType: CRASHLOGGER_PDB(59818@2026.10.24)
 // Unk_00..Unk_28, Unk_2A..Unk_52: GUESS(low); stand-in slots before the spell-type accessor
-// member, padding, Effect, MagicItemTraversalFunctor, MagicItemFindFunctor, LocalFindFunctor, LocalCountFunctor, Function151b40, Function151c60, VisitEffects, effects, effectCapacity, effectCount: GUESS(low); storage names invented for the measured member offset
+// member, padding, Effect, MagicItemTraversalFunctor, MagicItemCountTraversalFunctor, MagicItemFindFunctor, LocalFindFunctor, LocalCountFunctor, VisitEffectsCountHelper, Function151b40, Function151c60, VisitEffects, effects, effectCapacity, effectCount: GUESS(low); storage names invented for the measured member offset
 // MagicTarget, GetActiveEffectList, ActiveEffect: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MagicTarget::sub_140552E80: CRASHLOGGER_PDB(59818@2026.10.24)
 // EffectNode, EffectVisitor, HasTargetVisitor, Accept, target, found: GUESS(low)
@@ -108,10 +108,10 @@ public:
     std::int32_t Function151b40();
     std::int32_t Function151c60(void* a_target);
 
-    std::uint8_t pad08[0x50];      // 08
+    std::uint8_t unknown08[0x50];  // 08
     void** effects;                // 58
     std::uint32_t effectCapacity;  // 60
-    std::uint32_t effectPad;       // 64
+    std::uint32_t effectUnknown64; // 64
     std::uint32_t effectCount;     // 68
 };
 
