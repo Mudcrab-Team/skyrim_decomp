@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // g_sunriseEnd, g_sunsetBegin: GUESS(low)
 // kSunTimeScale: GUESS(low) OBSERVED; scale factor, role not established
-// Globals g_sunriseEnd, g_sunsetBegin keep external linkage, as the target's compiler re-reads the flag word after the store.
+// g_sunriseEnd and g_sunsetBegin have external linkage.
 // 0x419d00 Sky::CalcSunriseEnd
 // 0x419d50 Sky::CalcSunsetBegin
 #include "Sky_419d00.h"
