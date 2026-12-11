@@ -6,7 +6,7 @@
 // GetActiveTimeRange_140CD4AB0, SaveBinary_140CD3E40: CRASHLOGGER_PDB(59818@2026.10.24); the address inside each name is the one that database records, not this build's RVA (the // 0x lines below give the RVA)
 // Slot00..Slot3F, Functionf66bf0, NiPathVec3, NiPathPosData, g_gaussPoints, g_gaussWeights, g_interpD1Funcs, NiPathBinaryStream, NiPathBinaryStream::Write, NiPathBinaryStream::m_uiAbsoluteCurrentPos, NiPathStream, NiPathStream::SaveLinkID, NiPathStream::m_pkOStream, NiKeyBasedInterpolator_SaveBinary: GUESS(low)
 // GetKeyCount: SYMBOLS(tesv-2013-map); listed for this class by the symbol files, and the image's slot 0x3A holds it
-// GetKeyAt: SYMBOLS(tesv-2013-map); the symbol files list this name under the base class NiKeyBasedInterpolator, but this unit declares and defines it on NiPathInterpolator as a non-virtual member, which is what the compared body shows
+// GetKeyAt: SYMBOLS(tesv-2013-map); the symbol files list this name under the base class NiKeyBasedInterpolator, and this unit only declares it on NiPathInterpolator as a non-virtual member: no definition exists in the tree yet. The recovered base-class definition is NiKeyBasedInterpolator::GetKeyAt at 0xf6e6d0, but it returns std::uint8_t* while this declaration returns const float*, and NiPathInterpolator here does not derive from NiKeyBasedInterpolator, so the call cannot be routed to it without changing the class shape. The definition must be authored.
 // member, padding: GUESS(low); the m_ member style follows the Gamebryo sibling, storage names invented for the measured offsets
 #pragma once
 #include <cstdint>

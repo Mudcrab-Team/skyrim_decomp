@@ -1,7 +1,7 @@
 // Source exposure: mixed (binary-analysis of the pinned image, community-headers).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: written from the pinned image listing; see Adapted bodies.
-// Adapted bodies: TESObjectLAND::GetTexturePercent follows the sibling body at the first Sibling source line below (CC0-1.0). Function2ab550 is defined in TESObjectLAND.cpp, which claims its own adapted body.
+// Adapted bodies: TESObjectLAND::GetTexturePercent follows the sibling body at the 2b07cb3e Sibling source line below (CC0-1.0); the older 91e1b6e8 line is the no-licence pin carried from main and no body here follows it. Function2ab550 is defined in TESObjectLAND.cpp, which claims its own adapted body.
 // Sibling source: momusdigital/fnv_decomp@91e1b6e8 src/fallout_shared/tesland_od_variant.cpp:928
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesland_od_variant.cpp:1968
 // GetTexturePercent: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
