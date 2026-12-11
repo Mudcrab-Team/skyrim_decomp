@@ -19,6 +19,8 @@
 // 0x1a4670 TES::CancelMasterFileLoads
 // 0x1a2200 TES::Function1a2200
 // 0x1b4660 TES::ScalarDeletingDestructor
+// 0x1a18a0 TES::Function1a18a0
+// 0x1aa300 TES::Function1aa300
 // CI hash: 0x1b4660 ?ScalarDeletingDestructor@TES@@QEAAPEAV1@I@Z
 // 0x1a2610 TES::GetWorldSpace
 // GrassManager::RemoveCellGrass, TES::GetLoadedCell, TESObjectLAND::GetGeometry, BGSTerrainManager::hasLOD: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -557,8 +559,6 @@ TESObjectCELL* Function311640(TESWorldSpace* a_worldSpace);
 TESObjectCELL* Function2ba5d0(TESObjectCELL* a_cell);
 void Function208c60(void* a_arg);
 
-// 0x1a18a0 TES::Function1a18a0
-// 0x1aa300 TES::Function1aa300
 TESObjectCELL* TES::Function1a18a0()
 {
     if (interiorCell) {

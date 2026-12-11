@@ -12,7 +12,6 @@
 // 0x677330 Actor::OnAddCellPerformQueueReference
 // 0x6b1620 Actor::UpdateFadeSettings
 // 0x67f620 Actor::CheckForCurrentAliasPackage
-// 0x31e0180
 #include "Actor_671af0.h"
 
 // RACE_DATA, RACE_DATA::Flag, kFlies, TESRace::data, RACE_DATA::flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

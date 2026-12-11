@@ -12,6 +12,11 @@
 // 0x28e7d0 TESObjectWEAP::GetNumProjectiles
 // g_defaultNumProjectiles: GUESS(low); the byte returned when the weapon has no ranged data
 // 0x28baf0 TESObjectWEAP::Function28baf0
+
+// 0x28bc20 TESObjectWEAP::Function28bc20
+// 0x28da20 TESObjectWEAP::Function28da20
+// 0x28da90 TESObjectWEAP::Function28da90
+// 0x28e6a0 TESObjectWEAP::Function28e6a0
 #include "TESObjectWEAP.h"
 #include <intrin.h>
 
@@ -70,7 +75,6 @@ std::uint32_t TESObjectWEAP::Function28baf0() const
 }
 
 // Code origin: original reconstruction from the pinned image listing
-// 0x28bc20 TESObjectWEAP::Function28bc20
 void TESObjectWEAP::Function28bc20(std::uint8_t a_value)
 {
     if (a_value != g_unk207b170 && !rangedData) {
@@ -84,7 +88,6 @@ void TESObjectWEAP::Function28bc20(std::uint8_t a_value)
     }
 }
 // Code origin: original reconstruction from the pinned image listing
-// 0x28da20 TESObjectWEAP::Function28da20
 bool TESObjectWEAP::Function28da20(void* a_arg)
 {
     if (*reinterpret_cast<std::uint8_t*>(reinterpret_cast<std::uint8_t*>(this) + 0x2E9) != 0 &&
@@ -99,7 +102,6 @@ bool TESObjectWEAP::Function28da20(void* a_arg)
 }
 
 // Code origin: original reconstruction from the pinned image listing
-// 0x28da90 TESObjectWEAP::Function28da90
 bool TESObjectWEAP::Function28da90(void* a_arg)
 {
     if (*reinterpret_cast<std::uint8_t*>(reinterpret_cast<std::uint8_t*>(this) + 0x2E9) != 0 &&
@@ -114,7 +116,6 @@ bool TESObjectWEAP::Function28da90(void* a_arg)
 }
 
 // Code origin: original reconstruction from the pinned image listing
-// 0x28e6a0 TESObjectWEAP::Function28e6a0
 void TESObjectWEAP::Function28e6a0()
 {
     // endian swap of stored field

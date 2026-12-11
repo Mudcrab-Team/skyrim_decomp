@@ -12,6 +12,12 @@
 // 0x756cb0 PlayerCharacter::Function756cb0
 // 0x697450 PlayerCharacter::Function697450
 // Function697450, Node697450, g_collectedNodes, g_collectedNodeCount: GUESS(low)
+
+// 0x6cba30 PlayerCharacter::Function6cba30
+// 0x748fe0 PlayerCharacter::Function748fe0
+// 0x7568c0 PlayerCharacter::Function7568c0
+// 0x7583e0 PlayerCharacter::AddShout_1406B0D80
+// 0x778bb0 PlayerCharacter::AttachArrow_1406D1A90
 #include "PlayerCharacter.h"
 // Slot8: GUESS(low); method name inferred from vtable owner and slot
 std::uint8_t PlayerCharacter::Slot8() const
@@ -67,7 +73,6 @@ void PlayerCharacter::Function697450(Node697450* a_node, bool a_flag)
 }
 
 // Code origin: original reconstruction from the pinned image listing
-// 0x6cba30 PlayerCharacter::Function6cba30
 bool PlayerCharacter::Function6cba30()
 {
     bool out = false;
@@ -97,7 +102,6 @@ bool PlayerCharacter::Function6cba30()
     return out;
 }
 
-// 0x748fe0 PlayerCharacter::Function748fe0
 // Code origin: original reconstruction from the pinned image listing
 void PlayerCharacter::Function748fe0(std::int32_t a_arg)
 {
@@ -126,7 +130,6 @@ void PlayerCharacter::Function748fe0(std::int32_t a_arg)
     Function6771e0(this, a_arg);
 }
 
-// 0x7568c0 PlayerCharacter::Function7568c0
 // Code origin: original reconstruction from the pinned image listing
 void PlayerCharacter::Function7568c0(bool a_flag)
 {
@@ -153,7 +156,6 @@ void PlayerCharacter::Function7568c0(bool a_flag)
     Function3b5520(c);
 }
 
-// 0x7583e0 PlayerCharacter::AddShout_1406B0D80
 // Code origin: original reconstruction from the pinned image listing
 bool PlayerCharacter::AddShout_1406B0D80(void* a_arg)
 {
@@ -173,7 +175,6 @@ bool PlayerCharacter::AddShout_1406B0D80(void* a_arg)
 // Code origin: original reconstruction from the pinned image listing
 // sub_1406226C0: CRASHLOGGER_PDB(59818@2026.10.24)
 
-// 0x778bb0 PlayerCharacter::AttachArrow_1406D1A90
 // Code origin: original reconstruction from the pinned image listing
 // AttachArrow_1406D1A90: CRASHLOGGER_PDB(59818@2026.10.24)
 void PlayerCharacter::AttachArrow_1406D1A90()
