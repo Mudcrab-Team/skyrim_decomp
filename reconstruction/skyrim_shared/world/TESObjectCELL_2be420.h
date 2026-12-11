@@ -1,4 +1,4 @@
-// Source exposure: mixed (binary-analysis of the pinned image, community-headers, sibling-fnv).
+// Source exposure: mixed (binary-analysis of the pinned image, community-headers, sibling-fnv, CrashLogger PDB names, Address Library name list).
 // Code origin: adapted in part; TESObjectCELL::SetDetachTime is adapted from momusdigital/fnv_decomp@2b07cb3e (cited below), the other members are an original reconstruction from binary analysis, a second partial view of the class (see TESObjectCELL.h).
 // Adapted bodies: TESObjectCELL::SetDetachTime (momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // Sibling pins: AGENTS.md ('Keep private inputs private') lists momusdigital/fnv_decomp@2b07cb3e (CC0-1.0) and momusdigital/f3_decomp@f5bac1b5 (CC0-1.0) as permitted sibling pins.

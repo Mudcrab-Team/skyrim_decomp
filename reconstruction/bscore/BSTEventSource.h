@@ -1,9 +1,11 @@
 // Source exposure: mixed (pinned executable and community declarations).
 // Code origin: original destructor reconstruction using community layout declarations; the shape follows the project unit reconstruction/unmapped/represented/BSTEventSource.cpp.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BSTArray, BSTArrayBase, BSTArrayHeapAllocator, BSTEventSource, BSTEventSink, BSSpinLock, size, data, capacity, sinks, pendingRegisters, pendingUnregisters, lock, notifying: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ownerThread, lockCount, Event_fc4040, Deallocate: GUESS(low) STANDIN; the event type and ownership of this specialization
+// BSTArray, BSTArrayBase, BSTArrayHeapAllocator, BSTEventSource, BSTEventSink, size, data, capacity, sinks, pendingRegisters, pendingUnregisters, lock, notifying: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Event_fc4040, Deallocate: GUESS(low) STANDIN; the event type and ownership of this specialization
 #pragma once
+
+#include "BSSpinLock.h"
 
 namespace event_source_fc4040
 {
@@ -29,12 +31,6 @@ namespace event_source_fc4040
 
     template <class Event>
     struct BSTEventSink;
-
-    struct BSSpinLock
-    {
-        unsigned ownerThread;
-        unsigned lockCount;
-    };
 
     template <class Event>
     struct BSTEventSource

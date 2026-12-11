@@ -1,4 +1,4 @@
-// Source exposure: mixed (sibling source; the pinned image listing).
+// Source exposure: mixed (sibling source; community declarations; CrashLogger PDB names; Address Library name list; the pinned image listing).
 // Code origin: adapted in part; TESObjectCELL::SetDetachTime is adapted from momusdigital/fnv_decomp@2b07cb3e (cited below), the other functions are an original reconstruction from binary analysis.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling pins: AGENTS.md ('Keep private inputs private') lists momusdigital/fnv_decomp@2b07cb3e (CC0-1.0) and momusdigital/f3_decomp@f5bac1b5 (CC0-1.0) as permitted sibling pins.

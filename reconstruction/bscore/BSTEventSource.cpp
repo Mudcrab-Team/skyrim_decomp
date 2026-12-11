@@ -8,6 +8,8 @@
 
 namespace event_source_fc4040
 {
+    // Compared only as inlined into 0xfc4040. The compiler can also emit an out-of-line copy of this
+    // destructor; no address line claims that copy and it is not compared.
     template <class T>
     BSTArray<T>::~BSTArray()
     {

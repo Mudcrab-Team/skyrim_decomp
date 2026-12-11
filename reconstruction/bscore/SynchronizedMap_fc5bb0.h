@@ -13,6 +13,8 @@
 // Holds the map's spin lock for a scope. The constructor is declared here and defined in another unit.
 struct AutoLockfc5bb0
 {
+    // noexcept: the target's exception data for 0xfc5bb0 matches only with this specifier. Without it the
+    // IP-to-state map has a different entry count (FuncInfo.n_ip_map). The constructor body is not reconstructed.
     explicit AutoLockfc5bb0(BSSpinLock& a_lock) noexcept;
 
     ~AutoLockfc5bb0()
