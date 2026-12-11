@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x9e6b70",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "Insert template body visible with no attribute: the call is inlined, the size differs",
+        "Same body with plain inline: the call is inlined, the size differs",
+        "Insert template only declared, as published here: the call stays out of line, but the frame is larger and registers differ",
+        "Declared insert template with noexcept: no change",
+        "Body visible with a noinline attribute gives a full match, but the attribute has no evidence beyond the call itself, so it is not published"
+      ],
+      "still_differs": "With the insert template only declared, the frame is larger and the saved registers are assigned differently around the insert call",
+      "suspected_cause": "The original insert template body is larger or shaped differently, so the compiler kept it out of line on its own; the reconstructed body is small enough to inline",
+      "best_similarity": 61.71,
+      "similarity_basis": "aligned matching bytes",
+      "model": "gpt-6.2-sol",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/9e6b70.cpp"
+      }
+    }
+  ]
+}

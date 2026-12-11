@@ -1,0 +1,21 @@
+// Source exposure: mixed (pinned image listing; CrashLogger PDB and community declarations).
+// Code origin: original reconstruction from the pinned image listing.
+// 0x9e4ff0 SkyrimVM::SaveUserLogMap
+// Adapted bodies: none
+#include "SkyrimVM_9e4ff0.h"
+
+bool SkyrimVM::SaveUserLogMap(BSStorage* a_storage)
+{
+    BSSpinLockGuard guard(userLogMapLock);
+    auto& logs = userLogMap;
+    std::uint32_t count = userLogMap.capacity - userLogMap.freeCount;
+    int error;
+    a_storage->WriteCount(count, error);
+    bool saved = error == 0;
+    if (error == 0) {
+        SaveState state{ true, a_storage };
+        logs.SaveEntries(state);
+        saved = state.saved;
+    }
+    return saved;
+}
