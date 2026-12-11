@@ -163,7 +163,7 @@ namespace BSGraphics
     struct RendererData
     {
         std::uint8_t     unknown00[0x0A48];  // 0000
-        RenderTargetData renderTargets[1];   // 0A48
+        RenderTargetData renderTargets[114]; // 0A48
     };
     static_assert(offsetof(RendererData, renderTargets) == 0x0A48, "renderTargets offset");
 
