@@ -11,10 +11,10 @@
 void Function101e2d0(CounterHolder* a_object, bool a_decrement)
 {
     if (!a_decrement) {
-        // Atomic locked increment matches the pinned image's lock inc instruction.
+        // Atomically increment the shared counter.
         _InterlockedIncrement(reinterpret_cast<long*>(&a_object->unknown128));
     } else if (a_object->unknown128 > 0) {
-        // Atomic locked decrement matches the pinned image's lock dec instruction.
+        // Atomically decrement the shared counter when positive.
         _InterlockedDecrement(reinterpret_cast<long*>(&a_object->unknown128));
     }
 }

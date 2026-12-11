@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from pinned-image observations and community headers.
 // BSDynamicTriShape, BSTriShape, rendererData, dynamicData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSDynamicTriShape::dtor_deleting: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiFree, RendererInterface, g_renderer, DestroyDynamicTriShape, Unk_00, Unk_01, Unk_02, Unk_03, Unk_04, Unk_05, Unk_06, Unk_07, Unk_08, Unk_09, Unk_0A, unknown08, unknown140, unknown168: GUESS(low) STANDIN
 #pragma once
 
@@ -31,7 +32,6 @@ extern RendererInterface* g_renderer;
 class BSTriShape
 {
 public:
-    BSTriShape();
     virtual ~BSTriShape();
 
     std::uint8_t unknown08[0x130];  // 008
@@ -43,17 +43,7 @@ static_assert(sizeof(BSTriShape) == 0x160, "BSTriShape size");
 class BSDynamicTriShape : public BSTriShape
 {
 public:
-    BSDynamicTriShape();
-    ~BSDynamicTriShape() override  // compared: 0xefe000 (scalar deleting destructor)
-    {
-        if (dynamicData) {
-            NiFree(dynamicData);
-        }
-        if (rendererData) {
-            g_renderer->DestroyDynamicTriShape(rendererData);
-            rendererData = nullptr;
-        }
-    }
+    ~BSDynamicTriShape() override;  // compared: 0xefe000 (scalar deleting destructor)
 
     void*        dynamicData;       // 160
     std::uint8_t unknown168[0x18];  // 168

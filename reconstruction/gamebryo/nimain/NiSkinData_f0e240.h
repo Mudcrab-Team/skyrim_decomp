@@ -5,7 +5,7 @@
 // NiSkinData::ctor: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiSkinData::BoneData, NiSkinData::BoneVertData, skinPartition, boneData, bones, boneVertData, NiPointer, DeleteThis, DecRefCount, MemoryManager, Deallocate: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // g_memoryManager, g_memoryManagerGuard, InitMemoryManager, ms_totalObjects, refCount, ptr, unknown00, unknown0C, unknown18, unknown50, unknown5C: GUESS(low)
-// Sibling source: momusdigital/fnv_decomp@91e1b6e src/bsmenu/debugtext_ob1_variant.cpp:1509 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@91e1b6e src/bsmenu/debugtext_ob1_variant.cpp:1509 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; no-licence)
 // Sibling source: momusdigital/f3_decomp@f5bac1b src/bsshader/imagespaceshadermenuunpack.cpp:36 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 

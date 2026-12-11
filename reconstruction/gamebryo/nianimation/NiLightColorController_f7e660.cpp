@@ -1,6 +1,6 @@
-// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
-// SPDX-License-Identifier: CC0-1.0
-// Code origin: original reconstruction from pinned-image observations.
+// Source exposure: mixed (community headers; CrashLogger PDB names; sibling FNV decompilation; the pinned image listing).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Code origin: original reconstruction from pinned-image observations and community headers.
 // 0xf7e660 NiLightColorController::SaveBinary
 // Adapted bodies: none
 #include "NiLightColorController_f7e660.h"

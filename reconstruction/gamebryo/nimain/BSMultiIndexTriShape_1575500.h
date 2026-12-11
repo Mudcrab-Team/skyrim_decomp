@@ -5,9 +5,9 @@
 // BSMultiIndexTriShape::dtor_deleting, altIndexBuffer, additionalShaderProperty: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSGraphics, IndexBuffer, BSGraphics::Renderer, NiRefObject, NiPointer, BSShaderProperty, DeleteThis, DecRefCount: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSGraphics::Renderer::ReleaseIndexBuffer, BSGraphics::renderer, refCount, ptr, unknown08, unknown0C, unknown168, unknown1B8: GUESS(low)
-// Sibling source: momusdigital/fnv_decomp@91e1b6e include/NiRefObject_inline.h:32 resembles NiRefObject::DecRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@91e1b6e include/NiRefObject_inline.h:32 resembles NiRefObject::DecRefCount (not opened while drafting; nothing was adapted from it; no-licence)
 // Sibling source: momusdigital/f3_decomp@f5bac1b src/bssystem/archive.cpp:7827 resembles NiRefObject::DecRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/fnv_decomp@91e1b6e src/bsmenu/debugtext_ob1_variant.cpp:1509 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@91e1b6e src/bsmenu/debugtext_ob1_variant.cpp:1509 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; no-licence)
 // Sibling source: momusdigital/f3_decomp@f5bac1b src/bsshader/imagespaceshadermenuunpack.cpp:36 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 

@@ -1,9 +1,9 @@
 // Source exposure: mixed (community headers; CrashLogger PDB; the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from pinned-image observations and community headers.
-// BSSubIndexTriShape, BSTriShape, MemoryManager::Deallocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// MemoryManager::EnsureInit, segmentData, numSegments, unkSegCount: CRASHLOGGER_PDB(59818@2026.10.24)
-// MemoryManager, MemoryFree, SegmentArray, segments, g_memoryManager, g_memoryManagerState, unknown08, unknown170: GUESS(low) STANDIN
+// BSSubIndexTriShape, BSTriShape, MemoryManager, MemoryManager::Deallocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSSubIndexTriShape::dtor_deleting, MemoryManager::EnsureInit, segmentData, numSegments, unkSegCount: CRASHLOGGER_PDB(59818@2026.10.24)
+// MemoryFree, SegmentArray, segments, g_memoryManager, g_memoryManagerState, unknown08, unknown170: GUESS(low) STANDIN
 #pragma once
 
 #include <cstdint>
@@ -41,7 +41,6 @@ struct SegmentArray
 class BSTriShape
 {
 public:
-    BSTriShape();
     virtual ~BSTriShape();
 
     std::uint8_t unknown08[0x158];  // 008
@@ -51,8 +50,7 @@ static_assert(sizeof(BSTriShape) == 0x160, "BSTriShape size");
 class BSSubIndexTriShape : public BSTriShape
 {
 public:
-    BSSubIndexTriShape();
-    ~BSSubIndexTriShape() override {}  // compared: 0xff6b10 (scalar deleting destructor)
+    ~BSSubIndexTriShape() override;  // compared: 0xff6b10 (scalar deleting destructor)
 
     SegmentArray segments;         // 160
     std::uint8_t unknown170[0x8];  // 170

@@ -4,7 +4,7 @@
 // BSDynamicTriShape, BSTriShape, NiStream, NiBinaryStream, SaveBinary, dynamicData, dataSize: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // oStr, _absoluteCurrentPos, _writeFn: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiStreamSaveBinary, WriteCallback, unknown08, unknown0C, unknown10, unknown168, unknown174: GUESS(low) STANDIN
-// Sibling source: momusdigital/fnv_decomp@91e1b6e src/gamebryo2.2/corelibs/nianimation/bsanimnote.cpp:239 resembles NiBinaryStream::BinaryWrite (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@91e1b6e src/gamebryo2.2/corelibs/nianimation/bsanimnote.cpp:239 resembles NiBinaryStream::BinaryWrite (not opened while drafting; nothing was adapted from it; no-licence)
 // Sibling source: momusdigital/f3_decomp@f5bac1b src/f3staging/f3blk_00560000_o2.cpp:14071 resembles NiBinaryStream::BinaryWrite (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 

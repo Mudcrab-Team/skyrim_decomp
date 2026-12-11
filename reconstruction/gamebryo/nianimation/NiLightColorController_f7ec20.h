@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling FNV decompilation; the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from pinned-image observations and community headers.
 // NiLightColorController, NiLightColorController::dtor_deleting: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -6,7 +6,7 @@
 // NiRefObject, NiObject, NiPointer, _refCount, DeleteThis: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // interpolator, flags: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // ReleaseRef, unk08, unk0C, ptr: GUESS(low)
-// Sibling source: momusdigital/fnv_decomp@91e1b6e src/bsmenu/debugtext_ob1_variant.cpp:1509 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@91e1b6e src/bsmenu/debugtext_ob1_variant.cpp:1509 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; no-licence)
 // Sibling source: momusdigital/f3_decomp@f5bac1b src/bsshader/imagespaceshadermenuunpack.cpp:36 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
@@ -59,7 +59,6 @@ public:
 class NiTimeController
 {
 public:
-    NiTimeController();
     virtual ~NiTimeController();
 
     std::uint8_t unk08[0x40];  // 08
@@ -84,8 +83,7 @@ class NiPoint3InterpController : public NiSingleInterpController
 class NiLightColorController : public NiPoint3InterpController
 {
 public:
-    NiLightColorController();
-    ~NiLightColorController() override {}
+    ~NiLightColorController() override;
 
     std::uint16_t flags;  // 50
 };

@@ -1,8 +1,8 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction from pinned-image observations.
-// QueuedFile: CRASHLOGGER_PDB(59818@2026.10.24)
-// SecondaryHandleBase, QueuedHandleList, QueuedHandles, Functionfd78e0, unknown08, unknown00, handleList: GUESS(low)
+// QueuedFile, QueuedHandles::dtor_deleting: CRASHLOGGER_PDB(59818@2026.10.24)
+// SecondaryHandleBase, QueuedHandleList, QueuedHandles, unknown08, unknown00, handleList: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -37,12 +37,9 @@ static_assert(sizeof(QueuedHandleList) == 0x30, "QueuedHandleList size");
 class QueuedHandles : public QueuedFile, public SecondaryHandleBase
 {
 public:
-    QueuedHandles();
-    ~QueuedHandles() override {}
+    ~QueuedHandles() override;
 
     QueuedHandleList handleList;  // 58
 };
 static_assert(offsetof(QueuedHandles, handleList) == 0x58, "QueuedHandles::handleList offset");
 static_assert(sizeof(QueuedHandles) == 0x88, "QueuedHandles size");
-
-QueuedHandles* Functionfd78e0(QueuedHandles* a_self);

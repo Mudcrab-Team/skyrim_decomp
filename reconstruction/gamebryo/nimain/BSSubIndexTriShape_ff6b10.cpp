@@ -6,7 +6,5 @@
 // Adapted bodies: none
 #include "BSSubIndexTriShape_ff6b10.h"
 
-// Emit the vftable and scalar deleting destructor for BSSubIndexTriShape.
-BSSubIndexTriShape::BSSubIndexTriShape()
-{
-}
+// Release the segment array and destroy the base BSTriShape.
+BSSubIndexTriShape::~BSSubIndexTriShape() = default;

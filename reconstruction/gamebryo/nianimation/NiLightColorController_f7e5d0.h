@@ -1,6 +1,6 @@
-// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community headers; CrashLogger PDB names; sibling FNV decompilation; the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: original reconstruction from pinned-image observations.
+// Code origin: original reconstruction from pinned-image observations and community headers.
 // NiLightColorController, NiLightColorController::LoadBinary: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiBinaryStream, NiStream, NiPoint3InterpController: STANDIN EXE_RTTI
 // ReadFn, iStr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

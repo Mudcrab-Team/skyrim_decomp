@@ -4,7 +4,7 @@
 // BSScaleformExternalTexture, BSScaleformExternalTexture::SetTexture, NiRefObject, NiTexture, BSFixedString, DeleteThis, IncRefCount, DecRefCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSScaleformExternalTexture::ReleaseTexture, gamebryoTexture, renderTarget, filePath: CRASHLOGGER_PDB(59818@2026.10.24)
 // ScaleformManager, ExternalTextureLoader, g_scaleformManager, loader, refCount, unknown0C, unknown00: GUESS(low)
-// Sibling source: momusdigital/fnv_decomp@91e1b6e src/bsshader/boltshader.cpp:27 resembles NiRefObject::IncRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@91e1b6e src/bsshader/boltshader.cpp:27 resembles NiRefObject::IncRefCount (not opened while drafting; nothing was adapted from it; no-licence)
 // Sibling source: momusdigital/f3_decomp@f5bac1b src/bsshader/distantlodshader_decls.h:21 resembles NiRefObject::IncRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 

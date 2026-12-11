@@ -5,7 +5,7 @@
 // NiSkinInstance::~NiSkinInstance, skinData, skinPartition, bones, boneWorldTransforms, boneMatrices, prevBoneMatrices, lock: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiPointer, DeleteThis, DecRefCount: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiFree, NiAlignedFree, DeleteCriticalSection, CriticalSection, ms_totalObjects, refCount, ptr, unknown0C, unknown20, unknown38, unknown58, data: GUESS(low)
-// Sibling source: momusdigital/fnv_decomp@91e1b6e src/bsmenu/debugtext_ob1_variant.cpp:1509 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@91e1b6e src/bsmenu/debugtext_ob1_variant.cpp:1509 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; no-licence)
 // Sibling source: momusdigital/f3_decomp@f5bac1b src/bsshader/imagespaceshadermenuunpack.cpp:36 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 

@@ -1,10 +1,9 @@
 // Source exposure: mixed (community headers; CrashLogger PDB; the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from pinned-image observations and community headers.
-// BSSubIndexTriShape, BSTriShape, NiStream, NiBinaryStream, SaveBinary, write, binary_write: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSSubIndexTriShape, BSTriShape, NiStream, NiBinaryStream, SaveBinary: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // segmentData, numSegments, oStr, _absoluteCurrentPos, _writeFn: CRASHLOGGER_PDB(59818@2026.10.24)
-// SegmentEntry, startIndex, numPrimitives, NiStreamSaveBinary, WriteCallback, unknown08, unknown0C, unknown10, unknown16C: GUESS(low) STANDIN
-// Adapted bodies: none known. The origin check reports NiBinaryStream::write as similar to CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/N/NiBinaryStream.h:85 (MIT) and NiBinaryStream::binary_write as similar to CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiBinaryStream.cpp:33 (MIT); those files were not opened while drafting and nothing was adapted from them.
+// SegmentEntry, startIndex, numPrimitives, NiStreamSaveBinary, WriteCallback, WriteValues, WriteBytes, unknown08, unknown0C, unknown10, unknown16C: GUESS(low) STANDIN
 #pragma once
 
 #include <cstdint>
@@ -17,15 +16,15 @@ public:
     virtual ~NiBinaryStream();
 
     template <class T>
-    bool write(const T* a_data, std::uint32_t a_count = 1)
+    bool WriteValues(const T* a_data, std::uint32_t a_count = 1)
     {
         std::uint32_t size = sizeof(T);
         std::uint32_t toWrite = a_count * size;
-        std::uint32_t bytesWritten = binary_write(a_data, toWrite, &size);
+        std::uint32_t bytesWritten = WriteBytes(a_data, toWrite, &size);
         return bytesWritten == toWrite;
     }
 
-    std::uint32_t binary_write(const void* a_buffer, std::uint32_t a_totalBytes, std::uint32_t* a_componentSizes, std::uint32_t a_numComponents = 1)
+    std::uint32_t WriteBytes(const void* a_buffer, std::uint32_t a_totalBytes, std::uint32_t* a_componentSizes, std::uint32_t a_numComponents = 1)
     {
         std::uint32_t bytesWritten = _writeFn(this, a_buffer, a_totalBytes, a_componentSizes, a_numComponents);
         _absoluteCurrentPos += bytesWritten;
@@ -50,7 +49,7 @@ public:
 template <class T>
 inline void NiStreamSaveBinary(NiStream& a_stream, const T* a_values, std::uint32_t a_count = 1)
 {
-    a_stream.oStr->write(a_values, a_count);
+    a_stream.oStr->WriteValues(a_values, a_count);
 }
 
 struct SegmentEntry

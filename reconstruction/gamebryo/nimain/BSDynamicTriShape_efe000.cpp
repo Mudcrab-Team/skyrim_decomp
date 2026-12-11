@@ -6,7 +6,14 @@
 // Adapted bodies: none
 #include "BSDynamicTriShape_efe000.h"
 
-// Emit the vftable and scalar deleting destructor for BSDynamicTriShape.
-BSDynamicTriShape::BSDynamicTriShape()
+// Release dynamic vertex data and renderer tri-shape resources before destroying BSTriShape.
+BSDynamicTriShape::~BSDynamicTriShape()
 {
+    if (dynamicData) {
+        NiFree(dynamicData);
+    }
+    if (rendererData) {
+        g_renderer->DestroyDynamicTriShape(rendererData);
+        rendererData = nullptr;
+    }
 }
