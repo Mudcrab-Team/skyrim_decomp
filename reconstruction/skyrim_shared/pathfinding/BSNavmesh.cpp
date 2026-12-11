@@ -4,7 +4,6 @@
 // 0x11e99f0 BSNavmesh::~BSNavmesh
 // 0x11e7580 BSNavmesh::ForwardMeshGrid
 // 0x11deea0 BSNavmesh::Function11deea0
-// 0x11df2c0 BSNavmesh::Function11df2c0
 // 0x11dfcc0 BSNavmesh::Function11dfcc0
 // 0x11e0100 BSNavmesh::Function11e0100
 // 0x11e01e0 BSNavmesh::Function11e01e0
@@ -139,12 +138,6 @@ std::uint32_t BSNavmeshVertexArray::Add(const BSNavmeshVertex& a_vertex)
         dst[idx] = a_vertex;
     }
     return idx;
-}
-
-std::uint32_t BSNavmesh::Function11df2c0(const BSNavmeshVertex& a_vertex)
-{
-    NavMeshMemoryScope scope(76);
-    return vertices.Add(a_vertex);
 }
 
 BSNavmeshTriangleDoorPortal& BSNavmeshTriangleDoorPortal::operator=(const BSNavmeshTriangleDoorPortal& a_other)
