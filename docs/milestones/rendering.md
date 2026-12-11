@@ -155,7 +155,7 @@ Build `sse-steam-1-7-104`. The published queue lists 18868 of 18868 ready functi
 | D: Image space, sky, water system | 797 | 732 | 91.8% | 11 | 5 | 49 | 0 | 51559 |
 | E: Shadows | 133 | 107 | 80.5% | 1 | 0 | 25 | 0 | 41429 |
 | **Total A-E** | 2227 | 1826 | 82.0% | 34 | 49 | 318 | 0 | 227039 |
-| Adjacent, not assigned | 1135 | 746 | 65.7% | 15 | 54 | 320 | 0 | 149661 |
+| Adjacent, not assigned | 1136 | 747 | 65.8% | 15 | 54 | 320 | 0 | 149661 |
 
 Known counts functions named in the CrashLogger tables or `data/progress.json`. Ready counts available functions in the published queue. Waiting covers give-ups, functions of unknown size and functions absent from the portion of the queue with complete coverage. Unlisted marks unknown readiness when the queue has incomplete coverage or is unavailable. Open bytes sum the sizes of the Ready, Waiting and Unlisted functions.
 
@@ -379,7 +379,7 @@ Scope: listed for context, owned by the general rounds.
 
 | Group | Known | Matched | Claimed | Ready | Waiting | Unlisted | Main blocker | Unit area |
 |---|---:|---:|---:|---:|---:|---:|---|---|
-| X1 Particle systems and emitters | 665 | 467 | 12 | 33 | 153 | 0 | absent from the ready queue (146) | gamebryo |
+| X1 Particle systems and emitters | 666 | 468 | 12 | 33 | 153 | 0 | absent from the ready queue (146) | gamebryo |
 | X2 Scaleform UI renderer | 49 | 7 | 0 | 12 | 30 | 0 | absent from the ready queue (30) | bsscaleform |
 | X3 Game cameras and camera states | 163 | 108 | 1 | 4 | 50 | 0 | absent from the ready queue (47) | skyrim |
 | X4 Render-related forms, decals, effects, grass and LOD | 258 | 164 | 2 | 5 | 87 | 0 | absent from the ready queue (85) | skyrim_shared |
@@ -392,7 +392,7 @@ Scope: listed for context, owned by the general rounds.
 | NiParticleSystem | X1 | 21 | 9 | 4 | 2 | 6 | 0 | 0 |
 | BSMasterParticleSystem | X1 | 20 | 14 | 0 | 0 | 6 | 0 | 0 |
 | BSParticleSystemManager | X1 | 19 | 12 | 0 | 0 | 7 | 0 | 0 |
-| NiPSysData | X1 | 18 | 13 | 0 | 0 | 5 | 0 | 22 |
+| NiPSysData | X1 | 19 | 14 | 0 | 0 | 5 | 0 | 22 |
 | NiPSysBombModifier | X1 | 17 | 14 | 0 | 0 | 3 | 0 | 0 |
 | NiPSysGravityModifier | X1 | 15 | 11 | 0 | 1 | 3 | 0 | 0 |
 | BSPSysHavokUpdateModifier | X1 | 14 | 9 | 0 | 1 | 4 | 0 | 0 |
