@@ -1,11 +1,13 @@
-// Source exposure: mixed (community declarations; sibling symbol names; the pinned image listing).
+// Source exposure: mixed (community declarations; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; the class layout follows the
 // accepted BSMultiBoundSphere_fe54d0 unit.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSMultiBoundSphere, NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// center, radius: SYMBOLS(fo4-pdb); offsets read from the listing
-// NiBound, Functionfe54f0: GUESS(low); the bound argument and the sphere-overlap test this address performs
-// unknown08, unknown10, GetType: GUESS(low); storage and the vtable slot this unit does not read
+// NiBound, center, radius, GetType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// offsets 0x18 and 0x24: OBSERVED; read from the listing
+// Functionfe54f0: GUESS(low); the sphere-overlap test this address performs
+// unknown08, unknown10: GUESS(low); storage this unit does not read
+// The class is a stand-in without its bases; the two virtual slots it declares are not the image's slot numbers.
 #pragma once
 
 #include <cstdint>

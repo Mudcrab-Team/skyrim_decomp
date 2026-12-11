@@ -8,7 +8,8 @@
 
 #include <cmath>
 
-// 2 when the other bound is fully inside this sphere, otherwise whether the two bounds overlap.
+// 2 when the other bound is fully inside this sphere, otherwise whether the two bounds overlap;
+// the 0/1/2 return contract is a guess.
 int BSMultiBoundSphere::Functionfe54f0(const NiBound& a_bound) const
 {
     const float dx = center.x - a_bound.center.x;

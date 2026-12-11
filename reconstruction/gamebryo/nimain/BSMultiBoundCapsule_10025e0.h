@@ -1,9 +1,12 @@
-// Source exposure: mixed (community declarations; sibling symbol names; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; the comparison shape follows the
 // accepted BSMultiBoundAABB::IsEqual and BSMultiBoundSphere::IsEqual units.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BSMultiBoundCapsule, IsEqual, pointA, pointB, radius: SYMBOLS(fo4-pdb) CRASHLOGGER_PDB(59818@2026.10.24)
+// BSMultiBoundCapsule, IsEqual: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// pointA, pointB, radius: GUESS(low); offsets read from the listing
+// The class is a stand-in without its bases; the two virtual slots it declares are not the image's slot numbers.
 // NiObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GetType: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared to give the class its vptr, not read by this unit
 // IsEqualBase: GUESS(low); address 0xfe4f60, the shared shape comparison the image calls first, bound by hint
 #pragma once
 
