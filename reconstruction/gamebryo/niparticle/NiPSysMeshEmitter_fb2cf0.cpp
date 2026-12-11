@@ -10,7 +10,7 @@
 void NiPSysMeshEmitter::Functionfb2cf0(NiPSysMeshEmitter* a_dest, EmitterCloneProcess& a_process)
 {
     BaseCopy(this, a_dest, a_process);
-    SetMeshArraySize(a_dest->meshes, meshCount);
+    a_dest->meshes.SetSize(meshes.count);
     a_dest->fields[0] = fields[0];
     a_dest->fields[1] = fields[1];
     a_dest->fields[2] = fields[2];
