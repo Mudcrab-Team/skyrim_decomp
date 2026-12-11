@@ -953,7 +953,7 @@ class TaskRoutingTests(Base):
         self.assertEqual(task['functions'][0]['community_name'], 'RunExample')
 
     def test_start_refuses_a_fresh_claim_by_someone_else(self):
-        fn = {'id': 'toy-fn', 'build_id': 'toy', 'rva': 0x22, 'size': 1, 'name': 'Owner::Large', 'status': 'mapped'}
+        fn = {'id': 'toy-fn', 'rva': 0x22, 'size': 1, 'name': 'Owner::Large', 'status': 'mapped'}
         report = self.repo / 'reports/toy/symbol-map.json'
         report.parent.mkdir(parents=True)
         report.write_text('{"symbols": {}}')

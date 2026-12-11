@@ -2816,7 +2816,8 @@ def start_claim_conflicts(ctx, fns):
     addresses = [fn['rva'] for fn in fns]
     gh = ctx.github()
     try:
-        index = gh.open_items(build=fns[0]['build_id'], entries=[(address, address + 1) for address in addresses])
+        index = gh.open_items(build=fns[0].get('build_id'),
+                              entries=[(address, address + 1) for address in addresses])
         me = gh.user()
     except Offline:
         return None
