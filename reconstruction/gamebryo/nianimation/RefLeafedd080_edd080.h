@@ -12,6 +12,7 @@ class LeafBaseedd080
 {
 public:
     virtual ~LeafBaseedd080();
+    virtual LeafBaseedd080* Functionedd080(unsigned __int8 a_delete);
     std::uint64_t objectState;
 };
 class RefLeafedd080 : public LeafBaseedd080

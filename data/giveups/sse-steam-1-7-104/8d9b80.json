@@ -23,6 +23,25 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Wrote the body as a member forwarding to the location dispatch with the table index written as a literal zero: 24 of 31 bytes, first...",
+        "Passed the slot as an integer parameter; the decorated name gained a parameter suffix and the comparator reported the symbol missing...",
+        "Passed an unnamed integer parameter the body never reads; the register disappeared and the constant-index load returned.",
+        "Built the index from a member-cast predicate to get a live register; the compiler emitted a helper call and a conditional move, 60 bytes.",
+        "Held the table entry in a local pointer and called the setter through it; no change.",
+        "Called the dispatch through a static trampoline declared naked; this compiler rejects the keyword on x64 before any comparison."
+      ],
+      "still_differs": "The index register is never written in the body; the target reads it from the caller and reuses it as the table load destination. No member spelling can make it live without changing the decorated name.",
+      "suspected_cause": "The original is a free or static forwarder whose index comes from its caller as a second register argument; a member of the same shape cannot carry that without renaming.",
+      "model": "DeepSeek V4.1 Flash 1017",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
