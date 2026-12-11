@@ -55,11 +55,11 @@ counts exclude those and unreported claims. One KiB is
 | Model family | Gross accepted bytes |
 | --- | ---: |
 | Claude | 39,731 |
-| GPT / Codex | 130,899 |
+| GPT / Codex | 131,327 |
 | Other models | 8,762 |
 | Contributors (human / unstated) | 4,289 |
 | Scripts and tools | 1,440,901 |
-| Not reported | 2,009,176 |
+| Not reported | 2,350,135 |
 <!-- /model-trend-totals -->
 
 Regenerate from tracked first-parent history in a full checkout with
@@ -112,8 +112,6 @@ A: The [FNV](https://www.fnvdecomp.com) and [FO3](https://f3decomp.com/) decomps
 ## Links
 
 [Progress site](https://mudcrab-team.github.io/skyrim_decomp/) · [Reconstruction index](reconstruction/INDEX.md) · [Issues](https://github.com/Mudcrab-Team/skyrim_decomp/issues) · [Leaderboard](LEADERBOARD.md)
-
-Radicle mirror of `main` (read-only copy, synced hourly): [web view](https://radicle.network/nodes/iris.radicle.network/rad:z3kHBkrPCdJip3FJf54uo8ZiU6EVy) · `rad clone rad:z3kHBkrPCdJip3FJf54uo8ZiU6EVy`. GitHub stays the place for PRs and issues.
 
 ## More
 
