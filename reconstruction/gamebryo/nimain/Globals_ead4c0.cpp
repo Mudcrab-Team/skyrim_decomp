@@ -2,6 +2,7 @@
 // Code origin: adapted from the sibling decompilation; adapted bodies: BuildAbsolutePath.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/nisystem/nipath.cpp:125
 // 0xead4c0 BuildAbsolutePath
+// CI hash: 0xead4c0 ?BuildAbsolutePath@@YA_KPEAD_KPEBD2@Z
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nisystem/nipath.cpp:130
 #include "Globals_ead4c0.h"
 

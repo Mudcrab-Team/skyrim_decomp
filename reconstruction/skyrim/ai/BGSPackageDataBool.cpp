@@ -3,6 +3,7 @@
 // Source exposure: mixed (names and declarations from community headers; the listing of the pinned
 // image).
 // Adapted bodies: none
+// 0x44d840 BGSPackageDataBool::IsNotEqual
 // 0x44d980 BGSPackageDataBool::Unk_07
 // 0x44e660 BGSPackageDataBool::~BGSPackageDataBool
 #include "BGSPackageDataBool.h"
@@ -26,7 +27,7 @@ void BGSPackageDataBool::Unk_07(BGSSaveGameBuffer* a_buf)
 // RVA 0x44d8e0, 107 bytes
 void BGSPackageDataBool::LoadPackage(TESFile* a_mod)
 {
-    BGSNamedPackageData_VIPackageData::LoadPackage(a_mod);
+    BGSNamedPackageData<IPackageData>::LoadPackage(a_mod);
     // subrecord type "CNAM" read as a little-endian uint32
     if (a_mod->GetCurrentSubRecordType() == 0x4d414e43) {
         bool value = false;
@@ -41,6 +42,23 @@ void BGSPackageDataBool::LoadPackage(TESFile* a_mod)
 // RVA 0x44d7e0, 87 bytes
 
 // RVA 0x44d840, 151 bytes
+bool BGSPackageDataBool::IsNotEqual(IPackageData* a_other) const
+{
+    auto* named = dynamic_cast<BGSNamedPackageData<IPackageData>*>(a_other);
+    if (!named || ((named->flags08 ^ flags08) & ~std::uint64_t{3}) != 0) {
+        return true;
+    }
+    auto* otherBool = dynamic_cast<BGSPackageDataBool*>(a_other);
+    if (!otherBool) {
+        return true;
+    }
+    const bool otherVal = ((otherBool->flags08 >> 1) & 1) != 0;
+    const bool thisVal = ((flags08 >> 1) & 1) != 0;
+    if (otherVal != thisVal) {
+        return true;
+    }
+    return false;
+}
 
 // RVA 0x44e660, 81 bytes. The packed-name member releases its storage in its own destructor.
 BGSPackageDataBool::~BGSPackageDataBool()
