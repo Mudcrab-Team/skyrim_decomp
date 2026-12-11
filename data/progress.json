@@ -775029,6 +775029,32 @@
       "owner": "claim-time",
       "evidence": "reports/sse-steam-1-7-104/0xfab8e0.json",
       "report": "reports/sse-steam-1-7-104/0xfab8e0.json"
+    },
+    {
+      "id": "sse-steam-1-7-104-0xfe54f0",
+      "build_id": "sse-steam-1-7-104",
+      "rva": 16667888,
+      "size": 111,
+      "status": "matched",
+      "name": "BSMultiBoundSphere::Functionfe54f0",
+      "name_origin": "GUESS",
+      "name_source": "GUESS(low): placeholder name from the RVA; the class is the vtable owner in the project function table. RVA 0xfe54f0; size from the published function bounds.",
+      "owner": "claim-time",
+      "evidence": "reports/sse-steam-1-7-104/0xfe54f0.json",
+      "report": "reports/sse-steam-1-7-104/0xfe54f0.json"
+    },
+    {
+      "id": "sse-steam-1-7-104-0x10025e0",
+      "build_id": "sse-steam-1-7-104",
+      "rva": 16786912,
+      "size": 129,
+      "status": "matched",
+      "name": "BSMultiBoundCapsule::Function10025e0",
+      "name_origin": "GUESS",
+      "name_source": "GUESS(low): placeholder name from the RVA; the class is the vtable owner in the project function table. RVA 0x10025e0; size from the published function bounds.",
+      "owner": "claim-time",
+      "evidence": "reports/sse-steam-1-7-104/0x10025e0.json",
+      "report": "reports/sse-steam-1-7-104/0x10025e0.json"
     }
   ],
   "milestones": [
@@ -775071,7 +775097,7 @@
     "notes": "Inventory and exclusions have not been established. No completion percentage is meaningful yet."
   },
   "target_build_id": "sse-steam-1-7-104",
-  "updated_at": "2026-12-11T07:26:28Z",
+  "updated_at": "2026-12-11T08:00:18Z",
   "work_items": [
     {
       "id": "pin-target",
