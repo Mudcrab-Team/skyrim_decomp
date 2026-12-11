@@ -1,29 +1,50 @@
-// Source exposure: mixed (community headers, symbol tables, and pinned-image analysis).
+// Source exposure: mixed (community headers, symbol tables, and pinned-image analysis; CrashLogger PDB names).
 // Code origin: original reconstruction from pinned-image analysis.
 // Adapted bodies: none
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast-reconstruction.json
 // 0xefac20 NiGeometryData::ClearNormals
+// CI hash: 0xefac20 ?ClearNormals@NiGeometryData@@QEAAXXZ
 // 0xefac80 NiGeometryData::ClearColors
+// CI hash: 0xefac80 ?ClearColors@NiGeometryData@@QEAAXXZ
 // 0xefadb0 NiGeometryData::CreateTextures
+// CI hash: 0xefadb0 ?CreateTextures@NiGeometryData@@QEAAX_NG@Z
 // 0xefae50 NiGeometryData::AppendTextureSet
+// CI hash: 0xefae50 ?AppendTextureSet@NiGeometryData@@QEAAXPEBVNiPoint2@@@Z
 // 0xefb0b0 NiGeometryData::SetConsistency
+// CI hash: 0xefb0b0 ?SetConsistency@NiGeometryData@@QEAAXW4Consistency@1@@Z
 // 0xefb0e0 NiGeometryData::MarkAsChanged
+// CI hash: 0xefb0e0 ?MarkAsChanged@NiGeometryData@@QEAAXG@Z
 // 0xefb150 NiGeometryData::SetData
+// CI hash: 0xefb150 ?SetData@NiGeometryData@@QEAAXGPEAVNiPoint3@@0PEAUNiColorA@@PEAVNiPoint2@@GG@Z
 // 0xefb210 NiGeometryData::IndexSort
+// CI hash: 0xefb210 ?IndexSort@NiGeometryData@@QEBAXAEAPEAG0E@Z
 // 0xefb320 NiGeometryData::VertexCompare
+// CI hash: 0xefb320 ?VertexCompare@NiGeometryData@@QEBAHGGPEBVNiPoint3@@0PEBUNiColorA@@PEBVNiPoint2@@@Z
 // 0xefb480 NiGeometryData::AllocateVertices
+// CI hash: 0xefb480 ?AllocateVertices@NiGeometryData@@SA?AU?$TPtrAllocation@VNiPoint3@@@1@II_N@Z
 // 0xefb4f0 NiGeometryData::AllocateNormals
+// CI hash: 0xefb4f0 ?AllocateNormals@NiGeometryData@@SA?AU?$TPtrAllocation@VNiPoint3@@@1@II_N@Z
 // 0xefb560 NiGeometryData::AllocateColors
+// CI hash: 0xefb560 ?AllocateColors@NiGeometryData@@SA?AU?$TPtrAllocation@UNiColorA@@@1@II_N@Z
 // 0xefb5f0 NiGeometryData::AllocateTextures
+// CI hash: 0xefb5f0 ?AllocateTextures@NiGeometryData@@SA?AU?$TPtrAllocation@VNiPoint2@@@1@II_N@Z
 // 0xefb660 NiGeometryData::DeallocateVertices
+// CI hash: 0xefb660 ?DeallocateVertices@NiGeometryData@@SAXAEAU?$TPtrAllocation@VNiPoint3@@@1@@Z
 // 0xefb6c0 NiGeometryData::DeallocateNormals
+// CI hash: 0xefb6c0 ?DeallocateNormals@NiGeometryData@@SAXAEAU?$TPtrAllocation@VNiPoint3@@@1@@Z
 // 0xefb720 NiGeometryData::DeallocateColors
+// CI hash: 0xefb720 ?DeallocateColors@NiGeometryData@@SAXAEAU?$TPtrAllocation@UNiColorA@@@1@@Z
 // 0xefb780 NiGeometryData::DeallocateTextures
+// CI hash: 0xefb780 ?DeallocateTextures@NiGeometryData@@SAXAEAU?$TPtrAllocation@VNiPoint2@@@1@@Z
 // 0xefb9c0 NiGeometryData::IndexQSort
+// CI hash: 0xefb9c0 ?IndexQSort@NiGeometryData@@QEBAXPEAGHHPEBVNiPoint3@@1PEBUNiColorA@@PEBVNiPoint2@@@Z
 // 0xefbcf0 NiGeometryData::ChoosePivot
+// CI hash: 0xefbcf0 ?ChoosePivot@NiGeometryData@@QEBAHPEAGHHPEBVNiPoint3@@1PEBUNiColorA@@PEBVNiPoint2@@@Z
 // 0xefa980 NiGeometryData::CreateVertices
+// CI hash: 0xefa980 ?CreateVertices@NiGeometryData@@QEAAX_N@Z
 // 0xefaa20 NiGeometryData::CreateNormals
+// CI hash: 0xefaa20 ?CreateNormals@NiGeometryData@@QEAAX_N@Z
 #include "NiGeometryData_ef9cc0.h"
 
 // Frees normal buffer storage and clears the normal pointer.
