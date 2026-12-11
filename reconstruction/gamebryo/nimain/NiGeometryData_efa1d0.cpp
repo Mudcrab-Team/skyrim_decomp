@@ -24,12 +24,12 @@ void NiGeometryData::SaveBinary(NiStream& a_stream)
     }
 
     if (texture == nullptr) {
-        dataFlags &= ~TEXTURE_SET_MASK;
+        dataFlags &= ~kTextureSetMask;
     }
     NiStreamSaveBinary(a_stream, dataFlags);
 
     std::uint32_t normalCount = vertices;
-    if ((dataFlags & NBT_METHOD_MASK) != 0) {
+    if ((dataFlags & kNormalBinormalTangentMask) != 0) {
         normalCount *= 3;
     }
 
@@ -49,12 +49,12 @@ void NiGeometryData::SaveBinary(NiStream& a_stream)
         SaveColors(a_stream, color, vertices);
     }
 
-    std::uint32_t uvCount = (dataFlags & TEXTURE_SET_MASK) * vertices;
+    std::uint32_t uvCount = (dataFlags & kTextureSetMask) * vertices;
     if (uvCount != 0 && texture != nullptr && unk62 != 0) {
         NiPoint2::SaveBinary(a_stream, texture, uvCount);
     }
 
-    NiStreamSaveBinary(a_stream, static_cast<std::uint16_t>(dirtyFlags & CONSISTENCY_MASK));
+    NiStreamSaveBinary(a_stream, static_cast<std::uint16_t>(dirtyFlags & kConsistencyMask));
 
     a_stream.SaveLinkID(additionalGeomData);
 }

@@ -133,8 +133,31 @@ public:
         return MemoryManager::Instance().Allocate(a_size, 0, false);
     }
 
-    BSMultiIndexTriShape();
-    void CopyMembers(BSMultiIndexTriShape* a_dest, NiCloningProcess& a_cloning);
+    // Default-construct a multi-index tri-shape with cleared alternate buffer and shader state.
+    BSMultiIndexTriShape() :
+        BSTriShape(),
+        altIndexBuffer(nullptr),
+        useAdditionalTriList(0)
+    {
+        additionalShaderProperty = nullptr;
+        type = kGeometryTypeMultiIndexTriShape;
+    }
+
+    // Copy base tri-shape members and alternate index-buffer state into the cloned destination.
+    void CopyMembers(BSMultiIndexTriShape* a_dest, NiCloningProcess& a_cloning)
+    {
+        BSTriShape::CopyMembers(a_dest, a_cloning);
+
+        if (a_dest->altIndexBuffer) {
+            BSGraphics::renderer.ReleaseIndexBuffer(a_dest->altIndexBuffer);
+        }
+        if (altIndexBuffer) {
+            BSGraphics::renderer.AddRefIndexBuffer(altIndexBuffer);
+        }
+        a_dest->altIndexBuffer = altIndexBuffer;
+        a_dest->altPrimCount = altPrimCount;
+        a_dest->materialParams = materialParams;
+    }
 
     NiObject* CreateClone(NiCloningProcess& a_cloning) override;  // compared: 0x1574e40
 

@@ -2,8 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing and community headers.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSTriShape, NiCloningProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSTriShape::sub_141333E80, MemoryManager::Allocate, MemoryManager::EnsureInit: CRASHLOGGER_PDB(59818@2026.10.24)
-// MemoryManager, g_memoryManager, g_memoryManagerGuard, CopyMembers, BSSegmentedTriShapeBase, BSSubIndexTriShapeLike, count168, data178, unknown08, unknown160, unknown16C: GUESS(low) STANDIN
+// sub_141333E80, MemoryManager::Allocate, MemoryManager::EnsureInit: CRASHLOGGER_PDB(59818@2026.10.24)
+// MemoryManager, g_memoryManager, g_memoryManagerGuard, CopyMembers, BSSubIndexTriShapeLike, count168, data178, unknown08, unknown160, unknown16C: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>

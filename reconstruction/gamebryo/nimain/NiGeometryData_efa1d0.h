@@ -3,9 +3,9 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Base form: shared header declarations/NiObject.h for NiObject.
 // NiGeometryData, NiGeometryData::~NiGeometryData, NiGeometryData::GetRTTI, NiGeometryData::LoadBinary, NiGeometryData::LinkObject, NiGeometryData::RegisterStreamables, NiGeometryData::SaveBinary, NiGeometryData::IsEqual, NiGeometryData::SetActiveVertexCount, NiGeometryData::GetActiveVertexCount, NiGeometryData::AsTriStripsData, NiGeometryData::AsTriShapeData, NiGeometryData::Unk_29, NiStream, NiStream::Load1, NiStream::Load2, NiStream::Load3, NiStream::Save1, NiStream::Save2, NiStream::Save3, NiStream::Unk_07, NiStream::RegisterFixedString, NiStream::RegisterSaveObject, NiStream::ChangeObject, NiStream::GetLinkIDFromObject, NiStream::SaveLinkID, NiBinaryStream, NiPoint2, NiPoint3, NiColorA, NiBound, NiAdditionalGeometryData, BSFixedString, vertices, id, dirtyFlags, dataFlags, bound, vertex, normal, color, texture, additionalGeomData, keepFlags, compressFlags, unk50, unk62: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiGeometryData::SaveBinary_140C6EFC0, oStr, _absoluteCurrentPos, _writeFn: CRASHLOGGER_PDB(59818@2026.10.24)
+// oStr, _absoluteCurrentPos, _writeFn: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiTriStripsData, NiTriShapeData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// WriteCallback, WriteValues, WriteBytes, NiStreamSaveBinary, SaveColors, unknown08, unknown0C, unknown10, unknown48, unknown54, unknown63: GUESS(low) STANDIN
+// WriteCallback, WriteValues, WriteBytes, NiStreamSaveBinary, SaveColors, kNormalBinormalTangentMask, kTextureSetMask, kConsistencyMask, unknown08, unknown0C, unknown10, unknown48, unknown54, unknown63: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>
@@ -124,9 +124,9 @@ static_assert(sizeof(NiBound) == 0x10, "NiBound size");
 class NiGeometryData : public NiObject
 {
 public:
-    static constexpr std::uint16_t NBT_METHOD_MASK = 0xF000;
-    static constexpr std::uint16_t TEXTURE_SET_MASK = 0x0001;
-    static constexpr std::uint16_t CONSISTENCY_MASK = 0x7000;
+    static constexpr std::uint16_t kNormalBinormalTangentMask = 0xF000;
+    static constexpr std::uint16_t kTextureSetMask = 0x0001;
+    static constexpr std::uint16_t kConsistencyMask = 0x7000;
 
     ~NiGeometryData() override;  // 00
     const NiRTTI* GetRTTI() const override;  // 02

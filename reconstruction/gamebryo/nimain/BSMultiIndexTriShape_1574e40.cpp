@@ -6,30 +6,6 @@
 // Adapted bodies: none
 #include "BSMultiIndexTriShape_1574e40.h"
 
-BSMultiIndexTriShape::BSMultiIndexTriShape() :
-    BSTriShape(),
-    altIndexBuffer(nullptr),
-    useAdditionalTriList(0)
-{
-    additionalShaderProperty = nullptr;
-    type = kGeometryTypeMultiIndexTriShape;
-}
-
-void BSMultiIndexTriShape::CopyMembers(BSMultiIndexTriShape* a_dest, NiCloningProcess& a_cloning)
-{
-    BSTriShape::CopyMembers(a_dest, a_cloning);
-
-    if (a_dest->altIndexBuffer) {
-        BSGraphics::renderer.ReleaseIndexBuffer(a_dest->altIndexBuffer);
-    }
-    if (altIndexBuffer) {
-        BSGraphics::renderer.AddRefIndexBuffer(altIndexBuffer);
-    }
-    a_dest->altIndexBuffer = altIndexBuffer;
-    a_dest->altPrimCount = altPrimCount;
-    a_dest->materialParams = materialParams;
-}
-
 // Allocate a cloned BSMultiIndexTriShape, copy base tri-shape members, and clone alternate index buffer state.
 NiObject* BSMultiIndexTriShape::CreateClone(NiCloningProcess& a_cloning)
 {

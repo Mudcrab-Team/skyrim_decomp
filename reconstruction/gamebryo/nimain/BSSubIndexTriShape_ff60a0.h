@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from pinned-image observations and community headers.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSSubIndexTriShape, BSTriShape, NiStream, NiBinaryStream, LoadBinary, triangleCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSSubIndexTriShape::LoadBinary_140D58C80, BSTriShape::LoadBinary, MemoryManager::Allocate, MemoryManager::Deallocate, MemoryManager::EnsureInit, segmentData, numSegments, unkSegCount, iStr, _absoluteCurrentPos, _readFn: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSTriShape::LoadBinary, MemoryManager::Allocate, MemoryManager::Deallocate, MemoryManager::EnsureInit, segmentData, numSegments, unkSegCount, iStr, _absoluteCurrentPos, _readFn: CRASHLOGGER_PDB(59818@2026.10.24)
 // MemoryManager, g_memoryManager, g_memoryManagerGuard, SegmentEntry, NiStreamLoadBinary, ReadCallback, ReadValues, ReadBytes, startIndex, numPrimitives, unknown08, unknown09, unknown0C, unknown10, unknown11, unknown15A, unknown170, unknown171: GUESS(low) STANDIN
 #pragma once
 

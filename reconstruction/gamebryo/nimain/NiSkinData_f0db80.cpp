@@ -1,9 +1,8 @@
-// Source exposure: mixed (community headers, symbol tables, and pinned-image analysis).
+// Source exposure: mixed (community declarations and pinned-image analysis).
 // Code origin: original reconstruction from pinned-image analysis.
 // Adapted bodies: none
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast-reconstruction.json
-// 0xf0db80 NiSkinData::SaveBinary
 // 0xf0e090 NiSkinData::BoneData::Functionf0e090
 // 0xf0e350 NiSkinData::Functionf0e350
 // 0xf0e540 NiSkinData::Functionf0e540
@@ -13,30 +12,6 @@
 
 // qsort comes from the C runtime header that <algorithm> includes.
 #include <algorithm>
-
-// Serializes the root skin transform, bone count, weight presence flag, and per-bone skin data.
-void NiSkinData::SaveBinary(NiStream& a_stream)
-{
-    NiObject::SaveBinary(a_stream);
-    rootParentToSkin.SaveBinary(a_stream);
-    a_stream.oStr->WriteValue(bones);
-    bool hasWeights = boneData->boneVertData != nullptr;
-    a_stream.oStr->WriteValue(hasWeights);
-
-    for (std::uint32_t i = 0; i < bones; ++i) {
-        BoneData& bone = boneData[i];
-        bone.skinToBone.SaveBinary(a_stream);
-        bone.bound.SaveBinary(a_stream);
-        a_stream.oStr->WriteValue(bone.verts);
-        if (hasWeights) {
-            for (std::uint32_t j = 0; j < bone.verts; ++j) {
-                BoneVertData& vertData = bone.boneVertData[j];
-                a_stream.oStr->WriteValue(vertData.vert);
-                a_stream.oStr->WriteValue(vertData.weight);
-            }
-        }
-    }
-}
 
 // Sorts and merges duplicate vertex weights in a single bone's weight array.
 void NiSkinData::BoneData::Functionf0e090()

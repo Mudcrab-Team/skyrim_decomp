@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing and community headers.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSTriShape, BSMultiIndexTriShape, NiCloningProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSTriShape::sub_141330500: CRASHLOGGER_PDB(59818@2026.10.24)
+// sub_141330500: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSLODMultiIndexTriShape, CopyMembers, lodMode, lodCounts, unknown08, unknown109, unknown160: GUESS(low) STANDIN
 #pragma once
 
