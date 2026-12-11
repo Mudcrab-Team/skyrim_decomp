@@ -168,48 +168,10 @@ bool PlayerCharacter::AddShout_1406B0D80(void* a_arg)
     return ok;
 }
 
-// 0x75e030 PlayerCharacter::Function75e030
 // Code origin: original reconstruction from the pinned image listing
-void PlayerCharacter::Function75e030()
-{
-    Function8f9bb0(g_unk1431A5478);
-    FunctionCefb50(g_unk1431A5690);
-    Function9350a0(g_unk14191C180);
-    *reinterpret_cast<std::uint32_t*>(reinterpret_cast<std::uint8_t*>(this) + 0x9D4) = 0xFFFFFFFFu;
-    Function763f20(0);
-    Function931430(g_unk143245338, g_unk1432048D0 + 0x78);
-    Function931430(g_unk143245338, g_unk1432048D0 + 0x90);
-    Function931430(g_unk143245338, g_unk1432048D0 + 0x250);
-}
 
-// 0x6c67c0 PlayerCharacter::sub_1406226C0
 // Code origin: original reconstruction from the pinned image listing
 // sub_1406226C0: CRASHLOGGER_PDB(59818@2026.10.24)
-void PlayerCharacter::sub_1406226C0(void* a_arg, float a_valueA, float a_valueB)
-{
-    Function692580(this, a_arg);
-    std::uint32_t flags = *reinterpret_cast<std::uint32_t*>(g_unk143223E18 + 0x340);
-    std::uint8_t shifted = static_cast<std::uint8_t>(flags >> 1);
-    if ((shifted & 1) == 0) {
-        Function6ae230(this);
-    }
-    if (this != g_unk1431DF300) {
-        return;
-    }
-    if (a_valueB >= 0.0f) {
-        return;
-    }
-    std::uint8_t* obj = g_unk143230778;
-    auto** vtbl = *reinterpret_cast<void***>(obj + 0xB8);
-    float v = reinterpret_cast<float (*)(void*, std::uint32_t)>(vtbl[1])(obj + 0xB8, 0x1F);
-    if (v > a_valueA) {
-        return;
-    }
-    float sum = a_valueA + a_valueB;
-    if (v > sum) {
-        Function74ce20(g_unk143230778, 1);
-    }
-}
 
 // 0x778bb0 PlayerCharacter::AttachArrow_1406D1A90
 // Code origin: original reconstruction from the pinned image listing
