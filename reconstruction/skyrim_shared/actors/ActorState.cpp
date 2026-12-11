@@ -6,7 +6,9 @@
 // 0x75e4a0 Transition
 // 0x6e1ab0 P2073::ActorState::Function6e1ab0
 // 0x11d6760 P2073::ActorState::Function11d6760
+// CI hash: 0x11d6760 ?Function11d6760@ActorState@P2073@@QEAAMXZ
 // 0x11d6c80 P2073::ActorState::Function11d6c80
+// CI hash: 0x11d6c80 ?Function11d6c80@ActorState@P2073@@QEAAMM@Z
 // Unk120f780::Function120f780, FloatScale120f780: GUESS(low); the accepted declarations in
 // unmapped/leaves/Unk120f780_120f780.h, called with the out block the state query fills
 #include "ActorState.h"

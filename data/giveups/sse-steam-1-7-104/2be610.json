@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x2be610",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "a local bool",
+        "a struct copy",
+        "a two int helper",
+        "an in range helper",
+        "a by value struct helper (one wide load and a shift)",
+        "x and y locals",
+        "a non short circuit or (gives a set on condition form)",
+        "an inverted in range condition",
+        "a signed bounds two int helper"
+      ],
+      "still_differs": "the target loads both coordinate words before the first range test; ours sinks the second load past the first test, 3 bytes shorter",
+      "suspected_cause": "a source form that makes both loads happen first; possibly the coordinates read through a helper that returns both",
+      "best_similarity": 98.39,
+      "similarity_basis": "matched bytes of the best compare of the draft (first or second pass)",
+      "model": "claude-sonnet-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft-history",
+        "ref": "drafts/sse-steam-1-7-104/2be610.cpp"
+      }
+    }
+  ]
+}
