@@ -31978,6 +31978,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `leaves/VPtrDispatch1` | `Functiona1b060` (GUESS) | `sse-steam-1-7-104` / `0xa1b060` / 22 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xa1b060.json` | matched | full | - |
 | `skyrim/papyrus/NativeFunctionLayout` | `NativeFunctionLayout::~NativeFunctionLayout` (GUESS) | `sse-steam-1-7-104` / `0xa1b210` / 52 | `represented-wrapper-o2` | `reports/sse-steam-1-7-104/0xa1b210.json` | matched | family | open |
 | `unmapped/fields/FieldLeafa1b410` | `FieldLeafa1b410::Read` (GUESS) | `sse-steam-1-7-104` / `0xa1b410` / 9 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xa1b410.json` | matched | family | open |
+| `bsscript/NativeFunction0_a1b420` | `Functiona1b420` (GUESS) | `sse-steam-1-7-104` / `0xa1b420` / 86 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xa1b420.json` | matched | full | - |
 | `leaves/VPtrDispatch1` | `Functiona1b480` (GUESS) | `sse-steam-1-7-104` / `0xa1b480` / 22 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xa1b480.json` | matched | full | - |
 | `leaves/VPtrDispatch1` | `Functiona1b4a0` (GUESS) | `sse-steam-1-7-104` / `0xa1b4a0` / 22 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xa1b4a0.json` | matched | full | - |
 | `unmapped/leaves/Leafa1b4c0` | `Leafa1b4c0::Invoke` (GUESS) | `sse-steam-1-7-104` / `0xa1b4c0` / 3 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xa1b4c0.json` | matched | family | open |
@@ -32735,6 +32736,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `leaves/VPtrDispatch2` | `Functiona633d0` (GUESS) | `sse-steam-1-7-104` / `0xa633d0` / 22 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xa633d0.json` | matched | full | - |
 | `skyrim/papyrus/NativeFunctionLayout` | `NativeFunctionLayout::~NativeFunctionLayout` (GUESS) | `sse-steam-1-7-104` / `0xa634e0` / 52 | `represented-wrapper-o2` | `reports/sse-steam-1-7-104/0xa634e0.json` | matched | family | open |
 | `unmapped/fields/FieldLeafa636e0` | `FieldLeafa636e0::Read` (GUESS) | `sse-steam-1-7-104` / `0xa636e0` / 9 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xa636e0.json` | matched | family | open |
+| `bsscript/NativeFunction0_a636f0` | `Functiona636f0` (GUESS) | `sse-steam-1-7-104` / `0xa636f0` / 86 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xa636f0.json` | matched | full | - |
 | `leaves/VPtrDispatch2` | `Functiona63770` (GUESS) | `sse-steam-1-7-104` / `0xa63770` / 22 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xa63770.json` | matched | full | - |
 | `bsscript/TESQuest_a63920` | `Functiona63920` (GUESS) | `sse-steam-1-7-104` / `0xa63920` / 684 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xa63920.json` | matched | full | - |
 | `skyrim/papyrus/NativeFunctionLayout` | `NativeFunctionLayout::~NativeFunctionLayout` (GUESS) | `sse-steam-1-7-104` / `0xa63bd0` / 52 | `represented-wrapper-o2` | `reports/sse-steam-1-7-104/0xa63bd0.json` | matched | family | open |
