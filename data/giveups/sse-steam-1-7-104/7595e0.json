@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x7595e0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "a while loop with early return",
+        "a do while with a 64 bit payload cast to 32 bits",
+        "a table member lookup by key with an 8 byte payload struct",
+        "the same lookup with a 64 bit out parameter",
+        "returning the found value or zero at function level (worse)",
+        "a zeroed 64 bit value filled by the lookup, low half returned (best, kept)",
+        "a value struct with a zeroing constructor",
+        "aggregate initialised values",
+        "a single member struct with a low half accessor",
+        "a truncating 32 bit out parameter",
+        "the compiler setting sweep (default kept)"
+      ],
+      "still_differs": "on a hit the target stores the whole 8 byte payload to the stack slot the hash used and then takes its low half; ours loads the payload straight into the result register, 7 bytes shorter",
+      "suspected_cause": "the exact lookup helper and value types of the engine hash map; a retained store suggests the value is an object passed by address",
+      "best_similarity": 88.28,
+      "similarity_basis": "matched bytes of the best compare of the draft (first or second pass)",
+      "model": "claude-sonnet-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/7595e0.cpp"
+      }
+    }
+  ]
+}
