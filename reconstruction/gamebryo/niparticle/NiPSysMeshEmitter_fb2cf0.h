@@ -4,7 +4,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiPSysMeshEmitter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // NiPSysMeshEmitter: CRASHLOGGER_PDB(59818@2026.10.24)
-// MeshArray, SetSize, count, fields, Functionfb2cf0, EmitterCloneProcess: GUESS(low); the typed array stand-in, its resize call, the array count, copied dwords, process type and this address's purpose
+// MeshArray, SetSize, count, valueA0, emissionType, valueA8, valueAC, valueB0, Functionfb2cf0, EmitterCloneProcess: GUESS(low); the typed array stand-in, its resize call, the array count, the five copied members, process type and this address's purpose
+// emissionType: GUESS(low); the spawn function at 0xfb3860 compares this word with 1 and 3
 // BaseCopy: GUESS(low); free-function stand-in for the call at 0xf9fdc0
 #pragma once
 
@@ -35,7 +36,11 @@ public:
     std::uint8_t unknown00[0x70];  // 00
     MeshArray    meshes;           // 70
     std::uint8_t unknown84[0x1C];  // 84
-    std::uint32_t fields[5];       // A0
+    std::uint32_t valueA0;         // A0
+    std::uint32_t emissionType;    // A4
+    std::uint32_t valueA8;         // A8
+    std::uint32_t valueAC;         // AC
+    std::uint32_t valueB0;         // B0
 };
 static_assert(sizeof(NiPSysMeshEmitter) == 0xB4, "NiPSysMeshEmitter size");
 
