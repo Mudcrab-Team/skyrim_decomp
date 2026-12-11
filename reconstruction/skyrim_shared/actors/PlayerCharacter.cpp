@@ -173,7 +173,7 @@ bool PlayerCharacter::AddShout_1406B0D80(void* a_arg)
 // Code origin: original reconstruction from the pinned image listing
 
 // Code origin: original reconstruction from the pinned image listing
-// sub_1406226C0: CRASHLOGGER_PDB(59818@2026.10.24)
+// sub_1406226C0: GUESS(low); the name map's only entry at RVA 0x6c67c0 is itself a decompiler placeholder, so the identifier stays unnamed.
 
 // Code origin: original reconstruction from the pinned image listing
 // AttachArrow_1406D1A90: CRASHLOGGER_PDB(59818@2026.10.24)

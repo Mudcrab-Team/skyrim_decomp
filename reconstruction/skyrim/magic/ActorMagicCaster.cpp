@@ -15,6 +15,7 @@
 // 0x5cdb80 ActorMagicCaster::Cast
 // 0x5c15e0 ActorMagicCaster::Function5c15e0
 // 0x5c12a0 ActorMagicCaster::Function5c12a0
+// 0x5ca5e0 ActorMagicCaster::sub_14054C6B0
 #include "ActorMagicCaster.h"
 
 class BSFixedString
@@ -128,7 +129,7 @@ BSFixedString* ActorMagicCaster::Function5c12a0()
 }
 
 // RVA 0x5ca5e0, 131 bytes, ActorMagicCaster::sub_14054C6B0.
-// ActorMagicCaster::sub_14054C6B0: CRASHLOGGER_PDB(59818@2026.10.24)
+// ActorMagicCaster::sub_14054C6B0: GUESS(low); the name map's only entry at RVA 0x5ca5e0 is itself a decompiler placeholder, so the identifier stays unnamed.
 // Code origin: original reconstruction from the pinned image listing
 void ActorMagicCaster::sub_14054C6B0(MagicItem* a_spell, void* a_arg3, bool a_arg4)
 {

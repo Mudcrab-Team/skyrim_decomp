@@ -95,7 +95,7 @@ public:
     bool Function6d4200(void* a_arg);
     // Function75e030: GUESS(low)
     void Function75e030();
-    // sub_1406226C0: CRASHLOGGER_PDB(59818@2026.10.24)
+    // sub_1406226C0: GUESS(low); the name map's only entry at RVA 0x6c67c0 is itself a decompiler placeholder, so the identifier stays unnamed.
     void sub_1406226C0(void* a_arg, float a_valueA, float a_valueB);
     // AttachArrow_1406D1A90: CRASHLOGGER_PDB(59818@2026.10.24)
     void AttachArrow_1406D1A90();

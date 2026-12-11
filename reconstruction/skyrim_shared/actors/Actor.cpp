@@ -10,6 +10,7 @@
 // 0x6cb920 Actor::IsAttacking
 // 0x6d7750 Actor::HasShout
 // 0x6af1b0 Actor::GetMoveDirectionRelativeToFacing
+// 0x6b0010 Actor::Func120_140609B20
 // 0x6d92b0 Actor::GetVoiceRecoveryTime
 // 0x687c20 Actor::IsInRagdollState
 // 0x6c5440 Actor::GetActorValueModifier
