@@ -5,9 +5,19 @@
 // GetType: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // member, padding: GUESS(low); storage names invented for the measured member offset
 // 0x18b1f0 ExtraUniqueID::GetType
+// 0x18b1c0 ExtraUniqueID::Function18b1c0
 #include "ExtraUniqueID.h"
 // GetType: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 std::uint32_t ExtraUniqueID::GetType() const
 {
     return 0x9f;
+}
+
+// Function18b1c0: GUESS(low); returns true when the unique or base ID differs.
+bool ExtraUniqueID::Function18b1c0(const ExtraUniqueID& rhs) const
+{
+    std::uint8_t result = 0;
+    if (rhs.field14 != field14) { result = 1; }
+    else if (rhs.field10 != field10) { result = 1; }
+    return result;
 }

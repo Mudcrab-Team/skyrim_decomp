@@ -53,6 +53,7 @@ public:
     bool Function51b2f0() const;
     void Function51b3b0();
     void Function51b320();
+    bool Function51c590() const;
 
     QueuedLodObjectOwner* owner;
     std::uint8_t unknown10[4];

@@ -33,7 +33,7 @@
 // 0x2e49c0 TESObjectREFR::Function2e49c0
 // Cookbook: 0x2e49c0 16
 // 0x2e4800 TESObjectREFR::Function2e4800
-// Drafted by v-macrev, assisted by claude-sonnet-5-5.
+// 0x78d010 TESObjectREFR::Function78d010
 #include "TESObjectREFR.h"
 
 #include <limits>
@@ -345,4 +345,15 @@ bool TESObjectREFR::Function2e4800() const
         }
     }
     return result;
+}
+
+// Clear mount interaction state when the reference carries the matching extra data type.
+void TESObjectREFR::Function78d010()
+{
+    if (extraList.HasType(0xA9)) {
+        BSTSmartPointer<MountInteraction> interaction;
+        if (GetMountInteraction(interaction)) {
+            interaction.ptr->Unk_09(nullptr, nullptr);
+        }
+    }
 }
