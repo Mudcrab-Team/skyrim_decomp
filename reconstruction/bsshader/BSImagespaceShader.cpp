@@ -15,7 +15,7 @@
 // ISShaderInitA, ISShaderInitA::Initialize: STANDIN GUESS(low); the compared initialiser writes a tiny object that is not a BSImagespaceShader
 // SPDX-License-Identifier: CC0-1.0
 // 0x1541630 ISShaderInitA::Initialize
-// 0x15410e0 ISShaderInitB::Initialize
+// 0x15410e0 BSImagespaceShader::Function15410e0
 // 0x1541d90 BSImagespaceShader::Function1541d90
 // 0x150ac20 BSImagespaceShader::GetShaderMacros
 // IAllocatorFunctor1541d90, ArrayAllocatorFunctor1541d90, AppendIndex1541d90: GUESS(low) STANDIN

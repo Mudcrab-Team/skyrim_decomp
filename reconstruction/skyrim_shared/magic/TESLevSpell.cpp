@@ -8,6 +8,8 @@
 // 0x272f20 TESLevSpell::LoadGame
 // 0x272f60 TESLevSpell::Revert
 // 0x272ec0 TESLevSpell::GetCanContainFormsOfType
+// 0x273280 Function273280_instantiate
+// 0x273310 TESLevSpell::~TESLevSpell
 // CI hash: 0x273280 ??_G?$BSSimpleList@PEAX@@QEAAPEAXI@Z
 // CI hash: 0x273310 ??_GTESLevSpell@@UEAAPEAXI@Z
 #include "TESLevSpell.h"

@@ -50,7 +50,7 @@ static_assert(sizeof(NiRefObject) == 0x10, "NiRefObject size");
 struct RefObject1541d90
 {
     std::uint8_t unknown00[0x8];
-    volatile long refCount;
+    long refCount;
 };
 
 struct RefPtr1541d90
@@ -58,7 +58,7 @@ struct RefPtr1541d90
     RefObject1541d90* ptr;
 };
 
-struct IAllocatorFunctor1541d90;
+class IAllocatorFunctor1541d90;
 
 struct RefArray1541d90
 {
