@@ -28,6 +28,7 @@ public:
     virtual void Unk_09();  // 09
 };
 
+#pragma pack(push, 1)
 class CompressedArchiveFile : public NiFile
 {
 public:
@@ -37,12 +38,20 @@ public:
     std::uint32_t Functioneb9ef0() const;
     bool Functioneb9f10() const;
     void Functioneb9f40(bool a_doSwap);
+    bool Functioneb9e60();
 
     std::uint8_t padding08[0x8];  // 08
     void* readFn;  // 10
     void* writeFn;  // 18
-    std::uint8_t padding20[0x160];  // 20
+    std::uint32_t field20;  // 20
+    void* field24;  // 24
+    std::uint8_t pad2C[0x4];  // 2C
+    void* field30;  // 30
+    std::uint8_t pad38[0xC];  // 38
+    std::uint8_t field44;  // 44
+    std::uint8_t pad45[0x13B];  // 45
     void* streamPtr;  // 180
     std::uint8_t padding188[0x18];  // 188
     std::uint32_t member;  // 1A0
 };
+#pragma pack(pop)

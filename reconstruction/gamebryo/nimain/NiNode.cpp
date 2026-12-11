@@ -15,6 +15,7 @@
 // 0xfd8fa0 BSTempNodeManager::~BSTempNodeManager
 // 0x1005370 BSNiNode::~BSNiNode
 // 0x224640 NodeInFrustum
+// 0x2e6190 NiNode::FindAddonAttachPoint
 // Functionee2310: GUESS(low); the unit's task name for the compared routine
 // Adapted bodies: none
 #include "NiNode.h"
@@ -72,6 +73,41 @@ void NiNode::Functionee2310(PerformOpFunc& a_func)
 				child->PerformOp(a_func);
 			}
 		}
+	}
+}
+
+struct NiRTTILink
+{
+	const char*       name;
+	const NiRTTILink* baseRTTI;
+};
+extern const NiRTTILink addonType;
+
+void NiNode::FindAddonAttachPoint(NiNode* a_root)
+{
+	if (!a_root) {
+		return;
+	}
+	for (std::uint32_t i = 0; i < a_root->children._size; ++i) {
+		NiAVObject* child = a_root->children._data[i];
+		if (!child) {
+			continue;
+		}
+		NiNode* node = child->AsNode();
+		if (!node) {
+			continue;
+		}
+		const auto* rtti = reinterpret_cast<const NiRTTILink*>(node->GetRTTI());
+		while (rtti) {
+			if (rtti == &addonType) {
+				a_root->DetachChildAt(i);
+				--i;
+				goto next;
+			}
+			rtti = rtti->baseRTTI;
+		}
+		FindAddonAttachPoint(node);
+	next:;
 	}
 }
 

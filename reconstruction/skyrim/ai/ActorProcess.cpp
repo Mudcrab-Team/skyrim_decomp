@@ -75,7 +75,19 @@
 // 0x700140 ActorProcess::Function700140
 // 0x6e97b0 ActorProcess::Function6e97b0
 // 0x7220d0 ActorProcess::Function7220d0
+// 0x721270 ActorProcess::Function721270
 #include "ActorProcess.h"
+
+#include <cstddef>
+
+extern "C" int sprintf_s(char* buffer, std::size_t size, const char* format, ...);
+
+struct QueuedEquipItem
+{
+    QueuedEquipItem* next;    // 00
+    TESForm*         object;  // 08
+    void*            extra;   // 10
+};
 
 extern std::uint32_t defaultUnk114;
 std::uint32_t Function71d100(ActorProcess::HighProcessData* a_data);
@@ -131,7 +143,7 @@ struct ActorProcess::ProcessData
     BSFaceGenNiNode* faceNodeSkinned;
     std::uint8_t pad178[0x8];
     std::uint64_t unk180;
-    void* unk188;
+    QueuedEquipItem* unk188;
     std::uint8_t pad190[0x88];
     ObjectRefHandle commandedActor;
     std::uint8_t pad21C[0x4];
@@ -699,4 +711,23 @@ void* ActorProcess::Function7220d0()
     ProcessData* data = middleHigh;
     void* second = data ? data->unk60 : nullptr;
     return second ? &data->unk58 : &fallbackRecord;
+}
+
+void ActorProcess::Function721270(TESForm* a_actor, void* a_extra)
+{
+    if (!middleHigh || !a_actor) {
+        return;
+    }
+    for (QueuedEquipItem* item = middleHigh->unk188; item; item = item->next) {
+        if (item->extra == a_extra) {
+            item->extra = nullptr;
+            char buffer[260];
+            sprintf_s(
+                buffer,
+                sizeof(buffer),
+                "Deleting an extra that is currently queued to be equipped!  Actor: %s, Item: %s",
+                a_actor->GetFormEditorID(),
+                item->object->GetFormEditorID());
+        }
+    }
 }

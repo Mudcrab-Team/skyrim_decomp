@@ -8,6 +8,7 @@
 // 0x51ac30 BGSQueuedTerrainDowngrade::Function51ac30
 // 0x51acf0 BGSQueuedTerrainDowngrade::Function51acf0
 // 0x51ac60 BGSQueuedTerrainDowngrade::CommitTerrainDowngrade
+// 0x51c650 BGSQueuedTerrainDowngrade::Function51c650
 #include "BGSQueuedTerrainDowngrade.h"
 // Slot5: GUESS(low); method name inferred from vtable owner and slot
 std::uint32_t BGSQueuedTerrainDowngrade::Slot5() const
@@ -67,4 +68,15 @@ void BGSQueuedTerrainDowngrade::CommitTerrainDowngrade()
         TerrainNode* node = owner->nodes ? &owner->nodes[i] : nullptr;
         UnloadDataRecurse(node, 1u);
     }
+}
+
+// Return true when the owner is in the downgrade state (bit 3 of its flag word)
+// and this request has not been cancelled.
+bool BGSQueuedTerrainDowngrade::Function51c650() const
+{
+    // volatile: the flag word is read through a volatile pointer so the load is
+    // actually performed before the bit is extracted.
+    const std::uint32_t flags = *reinterpret_cast<const volatile std::uint32_t*>(&owner->flags);
+    const std::uint8_t bit = static_cast<std::uint8_t>(flags >> 3);
+    return (bit & 1u) != 0 && !cancelled;
 }

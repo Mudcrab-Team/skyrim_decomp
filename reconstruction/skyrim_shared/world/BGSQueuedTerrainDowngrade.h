@@ -76,6 +76,7 @@ public:
     virtual std::uint32_t Slot5() const;
 
     bool Function51ac30() const;
+    bool Function51c650() const;
     void Function51acf0();
     void CommitTerrainDowngrade();
 
