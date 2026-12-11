@@ -16,7 +16,6 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x2e6710 Actor::GetMountInteraction
 // 0x681d60 Actor::Function681d60
-// 0x6d2f90 Actor::Function6d2f90
 // 0x685a30 Actor::GetHeight
 #include "Actor.h"
 
@@ -24,11 +23,6 @@
 constexpr unsigned int kMountInteractionExtraDataType = 0xA9;
 
 // Returns true when the mount-interaction extra data is present and its slot-4 test passes.
-bool Actor::Function6d2f90()
-{
-    BSTSmartPointer<MountInteraction> interaction;
-    return extraList.HasType(kMountInteractionExtraDataType) && TESObjectREFR::GetMountInteraction(interaction) && interaction.ptr->Unk_04();
-}
 
 bool Actor::GetMountInteraction(MountInteraction*& a_out)
 {

@@ -10,9 +10,6 @@
 // 0x75d390 PlayerCharacter::Function75d390
 // Code origin: every body here is an original reconstruction from the pinned listing and community declarations (names only); no adapted body. Slot8 comes from the bounded leaf template; Function1e6030, Function75d390, Function756cb0, Function6972a0, Function758680 and FadeOut_1405ECB10 from the listing
 // 0x756cb0 PlayerCharacter::Function756cb0
-// 0x6972a0 PlayerCharacter::Function6972a0
-// 0x758680 PlayerCharacter::Function758680
-// 0x691a40 PlayerCharacter::FadeOut_1405ECB10
 // 0x697450 PlayerCharacter::Function697450
 // Function697450, Node697450, g_collectedNodes, g_collectedNodeCount: GUESS(low)
 // Drafted by v-macrev, assisted by claude-sonnet-5-5.
@@ -41,7 +38,6 @@ void PlayerCharacter::Function75d390()
     Function5d2080(&magicTarget, 0.0f);
 }
 
-
 std::uint32_t* PlayerCharacter::Function756cb0(std::uint32_t* a_out) const
 {
     const std::uint32_t* src;
@@ -58,49 +54,10 @@ std::uint32_t* PlayerCharacter::Function756cb0(std::uint32_t* a_out) const
 constexpr std::int32_t kRootEntryCount = 6;
 
 // Walks up from a_node to the actor's 3D root and returns the index of the matching entry, or -1.
-std::int32_t PlayerCharacter::Function6972a0(NiAVObject* a_node)
-{
-    if (!a_node || !currentProcess) {
-        return -1;
-    }
-
-    NiAVObject* root = Get3D2();
-    while (a_node && a_node != root) {
-        for (std::int32_t i = 0; i < kRootEntryCount; ++i) {
-            if (currentProcess->Function727420(i) == a_node) {
-                return i;
-            }
-        }
-        a_node = a_node->parent;
-    }
-    return -1;
-}
 
 // Forwards the actor, a null fade trigger and the no-teleport flag to the process fade-out.
-void PlayerCharacter::FadeOut_1405ECB10()
-{
-    if (currentProcess) {
-        currentProcess->FadeOut(reinterpret_cast<Actor*>(this), nullptr, false);
-    }
-}
 
 // Checks whether the scaled value exceeds the relationship rank threshold against a_actor.
-bool PlayerCharacter::Function758680(void* a_actor, std::uint32_t a_value)
-{
-    bool result = true;
-    if (a_actor) {
-        TESNPC* targetBase = Function69dcd0(a_actor);
-        if (targetBase) {
-            const std::int32_t threshold = static_cast<std::int32_t>(
-                static_cast<float>(a_value) * g_unk209f410 + static_cast<float>(g_unk209f3f8));
-            const std::int32_t rank = Function3a4e00(Function69dcd0(this), targetBase);
-            if (threshold <= g_unk209a548[rank]) {
-                result = false;
-            }
-        }
-    }
-    return result;
-}
 void PlayerCharacter::Function697450(Node697450* a_node, bool a_flag)
 {
     if (!a_flag) {
