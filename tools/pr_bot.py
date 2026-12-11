@@ -203,7 +203,7 @@ RECORD_RETRY_WINDOW = 3 * 86400  # a merged PR whose records are still missing i
 DRAIN_MARGIN = 900  # seconds a restart drain allows beyond the longest single stage (see drain_cap)
 MERGE_TIMEOUT = 600  # seconds for `gh pr merge`; a squash of a large PR outlasts the usual gh limit
 # Git commands that write a whole tree. Killing one midway can leave `index.lock` behind, so they get far longer.
-GIT_TREE_COMMANDS = frozenset({'checkout', 'clone', 'reset', 'worktree'})
+GIT_TREE_COMMANDS = frozenset({'checkout', 'clone', 'merge', 'reset', 'worktree'})
 GIT_TREE_TIMEOUT = 1800
 PROGRESS_CACHE_MAX = 4  # keep parsed data/progress.json for at most this many committed revisions
 
@@ -7392,7 +7392,9 @@ def dry_run_open_prs(bot, seed=None, sample_limit=None):
     PR's run ("stopped before spending"); a rejection is a finding about the PR; HeadMoved, Waiting and transient
     GitHub blips on a replayed PR are skipped without failing the deploy. Any other exception is a fault, and so is
     a replay in which every PR was skipped, because it ran none of the candidate. With no PR to sample it passes.
+    Every skip is temporary, so that last case also sets `bot.replay_ran_nothing`: the deploy tries again later.
     """
+    bot.replay_ran_nothing = False
     directory = bot.work / 'dry'
     directory.mkdir(parents=True, exist_ok=True)
     for path in Path(seed).glob('pr*-*.json') if seed else ():
@@ -7441,6 +7443,7 @@ def dry_run_open_prs(bot, seed=None, sample_limit=None):
         print(f'{stamp()} dry run pr {pr["number"]} {pr["headRefOid"][:8]}: {verdict}', flush=True)
     if not failures and skipped == len(prs) + len(unsampled) and skipped:
         failures = 1
+        bot.replay_ran_nothing = True
         reasons.append(f'no sampled PR ran ({skipped} skipped)')
     if failures:
         print(f'{stamp()} dry run FAILED: {failures} failure(s): {"; ".join(reasons[:3])}',
@@ -7625,7 +7628,9 @@ def main(argv=None):
                     restart_on=a.restart_on, watcher=watcher, watch_every=a.watch_main or WATCH_MAIN_EVERY,
                     drain_timeout=a.drain_timeout, force_exit=force_restart_exit)
     if a.dry_run and a.command is None:
-        return 1 if dry_run_open_prs(bot, a.seed_state, a.sample_limit) else 0
+        if not dry_run_open_prs(bot, a.seed_state, a.sample_limit):
+            return 0
+        return pr_bot_deploy.NOTHING_RAN_EXIT if bot.replay_ran_nothing else 1
     pr = bot.gh_json('pr', 'view', str(a.number), '-R', REPOSITORY, '--json', 'number,headRefOid,author')
     if a.head:
         pr['headRefOid'] = a.head

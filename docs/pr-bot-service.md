@@ -117,7 +117,8 @@ head is replayed in the background and then pinned; the poll loop sees the pin c
 takes no new PR, lets the running PRs finish and exits, and the service restarts it on the new revision.
 A merged bot fix therefore reaches the live bot in about two minutes when it is idle (one poll interval,
 the 30-second restart delay and startup), not at the next hourly restart. A head whose replay failed is not
-replayed again until `origin/main` moves. The log says `auto-deploy: pinned ...`, `a new revision is pinned`
+replayed again until `origin/main` moves, except that a head whose replay skipped every PR is replayed again
+after 10 minutes. The log says `auto-deploy: pinned ...`, `a new revision is pinned`
 and, after the restart, `running revision ...`; the time between the first and the last is the deploy latency.
 
 If a PR is still running after the drain timeout, the bot forces the exit. The default is the longest single

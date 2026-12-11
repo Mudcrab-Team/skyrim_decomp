@@ -2166,6 +2166,10 @@ class DryRunTests(Replay):
                                                8: pr_bot.Waiting('hash check has not finished')})
         self.assertEqual(failures, 1, out)
         self.assertIn('no sampled PR ran (2 skipped)', err)
+        self.assertTrue(bot.replay_ran_nothing)
+        failures, out, _ = replay_with(bot, {7: pr_bot.HeadMoved('head changed'), 8: AttributeError('broken')})
+        self.assertEqual(failures, 1, out)
+        self.assertFalse(bot.replay_ran_nothing)
 
     def test_a_replay_whose_sample_skipped_every_pr_fails_but_an_empty_one_passes(self):
         bot = self.w.bot(dry_run=True)

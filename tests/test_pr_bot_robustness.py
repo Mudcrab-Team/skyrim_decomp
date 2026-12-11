@@ -403,9 +403,11 @@ class GhFailureTests(WorkDir):
         bot = pr_bot.Bot(root=ROOT, work=self.work)
         slow = (['git', 'checkout', '--detach', 'x'], ['git', 'clone', '--shared', 'a', 'b'],
                 ['git', 'reset', '--hard'], ['git', '-c', 'core.x=y', 'worktree', 'add', 'p'],
-                ['git', '-C', 'dir', 'checkout', 'x'])
+                ['git', '-C', 'dir', 'checkout', 'x'], ['git', 'merge', '--squash', 'x'],
+                ['git', 'merge', '-s', 'ours', '--no-ff', 'x'],
+                ['git', '-c', 'core.x=y', 'merge', '--no-ff', '--no-commit', 'x'])
         usual = (['git', 'fetch'], ['git', 'show', 'HEAD:worktree'], ['git', '-c', 'alias.x=checkout', 'status'],
-                 ['git'])
+                 ['git', 'merge-base', 'a', 'b'], ['git'])
         with mock.patch.object(subprocess, 'run',
                                return_value=subprocess.CompletedProcess(['git'], 0, b'', b'')) as run:
             for argvs, limit in ((slow, pr_bot.GIT_TREE_TIMEOUT), (usual, pr_bot.GIT_TIMEOUT)):
