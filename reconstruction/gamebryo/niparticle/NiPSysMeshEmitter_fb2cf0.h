@@ -1,10 +1,10 @@
-// Source exposure: mixed (community declarations; the pinned image listing).
+// Source exposure: mixed (community declarations; image RTTI; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; the copy order follows the
 // accepted EmitterCopyLeaff9fdc0 and NiPSysMeshEmitter units.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// NiPSysMeshEmitter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPSysMeshEmitter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) CRASHLOGGER_PDB(59818@2026.10.24) EXE_RTTI
 // meshCount, fields, Functionfb2cf0, meshes, EmitterCloneProcess: GUESS(low); the array count, copied dwords, array storage, process type and this address's purpose
-// BaseCopy, SetMeshArraySize: GUESS(low); free-function stand-ins for the member calls at 0xf9fdc0 and 0xfb51c0
+// BaseCopy, SetMeshArraySize: GUESS(low); free-function stand-ins for the calls at 0xf9fdc0 and 0xfb51c0
 #pragma once
 
 #include <cstdint>
@@ -14,6 +14,7 @@ struct EmitterCloneProcess
     std::uint8_t unknown00[0x8];
 };
 
+// The class is a per-unit STANDIN carrying only the offsets this body reads; its total size is not the accepted class size.
 class NiPSysMeshEmitter
 {
 public:
