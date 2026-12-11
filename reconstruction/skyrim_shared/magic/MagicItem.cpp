@@ -131,6 +131,7 @@ std::int32_t MagicItem::Function151c60(void* a_target)
     LocalFindFunctor visitor(a_target);
     VisitEffectsHelper(this, &visitor);
     return visitor.index;
+}
 
 static void VisitEffects(EffectNode* a_node, EffectVisitor& a_visitor)
 {
