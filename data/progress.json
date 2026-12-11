@@ -775003,6 +775003,32 @@
       "owner": "claim-time",
       "evidence": "reports/sse-steam-1-7-104/0x158a7f0.json",
       "report": "reports/sse-steam-1-7-104/0x158a7f0.json"
+    },
+    {
+      "id": "sse-steam-1-7-104-0xfab840",
+      "build_id": "sse-steam-1-7-104",
+      "rva": 16431168,
+      "size": 113,
+      "status": "matched",
+      "name": "NiPSysDragFieldModifier::Functionfab840",
+      "name_origin": "GUESS",
+      "name_source": "GUESS(low): placeholder name from the RVA; the class is the vtable owner in the project function table. RVA 0xfab840; size from the published function bounds.",
+      "owner": "claim-time",
+      "evidence": "reports/sse-steam-1-7-104/0xfab840.json",
+      "report": "reports/sse-steam-1-7-104/0xfab840.json"
+    },
+    {
+      "id": "sse-steam-1-7-104-0xfab8e0",
+      "build_id": "sse-steam-1-7-104",
+      "rva": 16431328,
+      "size": 110,
+      "status": "matched",
+      "name": "NiPSysDragFieldModifier::Functionfab8e0",
+      "name_origin": "GUESS",
+      "name_source": "GUESS(low): placeholder name from the RVA; the class is the vtable owner in the project function table. RVA 0xfab8e0; size from the published function bounds.",
+      "owner": "claim-time",
+      "evidence": "reports/sse-steam-1-7-104/0xfab8e0.json",
+      "report": "reports/sse-steam-1-7-104/0xfab8e0.json"
     }
   ],
   "milestones": [
@@ -775045,7 +775071,7 @@
     "notes": "Inventory and exclusions have not been established. No completion percentage is meaningful yet."
   },
   "target_build_id": "sse-steam-1-7-104",
-  "updated_at": "2026-12-11T07:23:43Z",
+  "updated_at": "2026-12-11T07:26:28Z",
   "work_items": [
     {
       "id": "pin-target",
