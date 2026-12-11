@@ -1,11 +1,10 @@
 // Source exposure: mixed (image RTTI; CrashLogger PDB names; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; the group layout and the array-helper declarations are adapted from the accepted ActorKnowledge_7c4750 unit in this repository (MIT).
+// Code origin: original reconstruction from the pinned image listing; the group layout and pointer helpers are adapted from the accepted ActorKnowledge_7c4030 unit, and the array declarations from the accepted ActorKnowledge_7c4750 unit, both in this repository (MIT).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ActorKnowledge, NiRefObject, DetectionState, DetectionListener: EXE_RTTI
-// listeners, BSTArray, BSTArrayBase, BSTArrayHeapAllocator, AppendSlot: CRASHLOGGER_PDB(59818@2026.10.24)
-// owner, target, factionFightReaction, shouldAttackAt, detectionState, flags, queuedAt: CRASHLOGGER_PDB(59818@2026.10.24); field names from the record layout
-// NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// AddReference, DropReference, references: GUESS(low); the intrusive count helpers used by this pointer
+// listeners, BSTArray, BSTArrayBase, BSTArrayHeapAllocator, NiPointer: CRASHLOGGER_PDB(59818@2026.10.24)
+// owner, target, factionFightReaction, shouldAttackTargetTimeStamp, detectionState, flags, detectionQueuedTimeStamp: CRASHLOGGER_PDB(59818@2026.10.24); the record's own fields
+// AddReference, DropReference, references, Assign, pointee, IAllocatorFunctor, Grow, Resize, Release, Allocate, Reallocate, Deallocate, _data, _capacity, _size, allocator, Data, Append, AppendSlot: GUESS(low); helper names used by this unit
 // AddListener: GUESS(low); the listener-array append this address performs
 #pragma once
 
@@ -151,10 +150,10 @@ public:
     std::uint32_t owner;                  // 10
     std::uint32_t target;                 // 14
     std::uint32_t factionFightReaction;   // 18
-    float         shouldAttackAt;        // 1C
+    float         shouldAttackTargetTimeStamp;  // 1C
     NiPointer<DetectionState> detectionState;  // 20
     BSTArray<NiPointer<DetectionListener>> listeners;  // 28
     std::uint32_t flags;                  // 40
-    float         queuedAt;               // 44
+    float         detectionQueuedTimeStamp;  // 44
 };
 static_assert(0x48 == sizeof(ActorKnowledge), "knowledge record spans 0x48 bytes");
