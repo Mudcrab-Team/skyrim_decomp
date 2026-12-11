@@ -145,16 +145,16 @@ The PR bot refreshes this block and the tracking and task issue bodies during ho
 
 <!-- inventory:start -->
 
-Build `sse-steam-1-7-104`. The published queue lists 18868 of 18868 ready functions. Matched functions come from `data/progress.json`, and functions under 12 open claim issues are counted as claimed.
+Build `sse-steam-1-7-104`. The published queue lists 18868 of 18868 ready functions. Matched functions come from `data/progress.json`, and functions under 13 open claim issues are counted as claimed.
 
 | Workstream | Known | Matched | Matched % | Claimed | Ready | Waiting | Unlisted | Open bytes |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| A: Foundation | 455 | 272 | 59.8% | 8 | 33 | 142 | 0 | 54168 |
+| A: Foundation | 455 | 272 | 59.8% | 95 | 9 | 79 | 0 | 39795 |
 | B: Shaders and materials | 481 | 280 | 58.2% | 4 | 35 | 162 | 0 | 87264 |
 | C: Batching, passes, camera, culling | 359 | 308 | 85.8% | 1 | 10 | 40 | 0 | 29545 |
 | D: Image space, sky, water system | 797 | 732 | 91.8% | 11 | 5 | 49 | 0 | 51559 |
 | E: Shadows | 133 | 107 | 80.5% | 1 | 0 | 25 | 0 | 41429 |
-| **Total A-E** | 2225 | 1699 | 76.4% | 25 | 83 | 418 | 0 | 263965 |
+| **Total A-E** | 2225 | 1699 | 76.4% | 112 | 59 | 355 | 0 | 249592 |
 | Adjacent, not assigned | 1134 | 740 | 65.3% | 18 | 55 | 321 | 0 | 149677 |
 
 Known counts functions named in the CrashLogger tables or `data/progress.json`. Ready counts available functions in the published queue. Waiting covers give-ups, functions of unknown size and functions absent from the portion of the queue with complete coverage. Unlisted marks unknown readiness when the queue has incomplete coverage or is unavailable. Open bytes sum the sizes of the Ready, Waiting and Unlisted functions.
@@ -165,53 +165,53 @@ Scope: BSGraphics state, render targets, buffers, textures and resources, render
 
 | Group | Known | Matched | Claimed | Ready | Waiting | Unlisted | Main blocker | Unit area |
 |---|---:|---:|---:|---:|---:|---:|---|---|
-| A1 BSGraphics renderer and state | 69 | 24 | 0 | 11 | 34 | 0 | absent from the ready queue (33) | bsshader |
-| A2 Render targets, buffers and depth-stencil | 9 | 5 | 0 | 2 | 2 | 0 | absent from the ready queue (2) | bsshader |
-| A3 Shader manager, shader resources and textures | 69 | 51 | 1 | 3 | 14 | 0 | absent from the ready queue (13) | bsshader |
-| A4 Lights | 79 | 38 | 4 | 11 | 26 | 0 | absent from the ready queue (26) | gamebryo |
-| A5 Render geometry (shapes, skin instances) | 229 | 154 | 3 | 6 | 66 | 0 | absent from the ready queue (65) | gamebryo |
+| A1 BSGraphics renderer and state | 69 | 24 | 18 | 2 | 25 | 0 | absent from the ready queue (24) | bsshader |
+| A2 Render targets, buffers and depth-stencil | 9 | 5 | 4 | 0 | 0 | 0 |  | bsshader |
+| A3 Shader manager, shader resources and textures | 69 | 51 | 6 | 2 | 10 | 0 | absent from the ready queue (9) | bsshader |
+| A4 Lights | 79 | 38 | 29 | 2 | 10 | 0 | absent from the ready queue (10) | gamebryo |
+| A5 Render geometry (shapes, skin instances) | 229 | 154 | 38 | 3 | 34 | 0 | absent from the ready queue (33) | gamebryo |
 
 <details><summary>Classes of workstream A with unmatched functions</summary>
 
 | Class | Group | Known | Matched | Claimed | Ready | Waiting | Unlisted | Sibling names not placed |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| BSGraphics::Renderer | A1 | 63 | 22 | 0 | 10 | 31 | 0 | 0 |
-| BSGraphics::State | A1 | 3 | 0 | 0 | 0 | 3 | 0 | 0 |
-| RendererShadowState | A1 | 1 | 0 | 0 | 1 | 0 | 0 | 0 |
-| BSGraphics::RenderTargetManager | A2 | 1 | 0 | 0 | 0 | 1 | 0 | 0 |
-| BSShaderRenderTargets | A2 | 1 | 0 | 0 | 0 | 1 | 0 | 0 |
-| PollOcclusionQuery | A2 | 1 | 0 | 0 | 1 | 0 | 0 | 0 |
-| SetPSTextureFilterMode | A2 | 1 | 0 | 0 | 1 | 0 | 0 | 0 |
+| BSGraphics::Renderer | A1 | 63 | 22 | 16 | 2 | 23 | 0 | 0 |
+| BSGraphics::State | A1 | 3 | 0 | 1 | 0 | 2 | 0 | 0 |
+| RendererShadowState | A1 | 1 | 0 | 1 | 0 | 0 | 0 | 0 |
+| BSGraphics::RenderTargetManager | A2 | 1 | 0 | 1 | 0 | 0 | 0 | 0 |
+| BSShaderRenderTargets | A2 | 1 | 0 | 1 | 0 | 0 | 0 | 0 |
+| PollOcclusionQuery | A2 | 1 | 0 | 1 | 0 | 0 | 0 | 0 |
+| SetPSTextureFilterMode | A2 | 1 | 0 | 1 | 0 | 0 | 0 | 0 |
 | NiSourceTexture | A3 | 11 | 6 | 0 | 1 | 4 | 0 | 32 |
 | NiTexture | A3 | 10 | 6 | 0 | 1 | 3 | 0 | 56 |
-| BSScaleformExternalTexture | A3 | 6 | 3 | 0 | 0 | 3 | 0 | 0 |
-| BSShaderManager | A3 | 5 | 2 | 1 | 1 | 1 | 0 | 0 |
-| BSTextureDB__QueuedHandles__dtor | A3 | 2 | 1 | 0 | 0 | 1 | 0 | 0 |
-| BSTextureDB__anonymous_namespace__NiTextureDBForwarded | A3 | 1 | 0 | 0 | 0 | 1 | 0 | 0 |
+| BSScaleformExternalTexture | A3 | 6 | 3 | 2 | 0 | 1 | 0 | 0 |
+| BSShaderManager | A3 | 5 | 2 | 2 | 0 | 1 | 0 | 0 |
+| BSTextureDB__QueuedHandles__dtor | A3 | 2 | 1 | 1 | 0 | 0 | 0 | 0 |
+| BSTextureDB__anonymous_namespace__NiTextureDBForwarded | A3 | 1 | 0 | 1 | 0 | 0 | 0 | 0 |
 | CreateSourceTexture | A3 | 1 | 0 | 0 | 0 | 1 | 0 | 0 |
-| BSLight | A4 | 20 | 5 | 0 | 5 | 10 | 0 | 105 |
-| NiPointLight | A4 | 15 | 8 | 2 | 1 | 4 | 0 | 17 |
-| NiLight | A4 | 9 | 5 | 0 | 0 | 4 | 0 | 19 |
-| NiLightColorController | A4 | 8 | 2 | 0 | 4 | 2 | 0 | 0 |
-| NiLightDimmerController | A4 | 8 | 5 | 2 | 1 | 0 | 0 | 12 |
-| NiSpotLight | A4 | 8 | 6 | 0 | 0 | 2 | 0 | 0 |
-| NiDirectionalLight | A4 | 6 | 4 | 0 | 0 | 2 | 0 | 13 |
-| NiAmbientLight | A4 | 4 | 3 | 0 | 0 | 1 | 0 | 0 |
+| BSLight | A4 | 20 | 5 | 8 | 1 | 6 | 0 | 105 |
+| NiPointLight | A4 | 15 | 8 | 3 | 1 | 3 | 0 | 17 |
+| NiLight | A4 | 9 | 5 | 4 | 0 | 0 | 0 | 19 |
+| NiLightColorController | A4 | 8 | 2 | 6 | 0 | 0 | 0 | 0 |
+| NiLightDimmerController | A4 | 8 | 5 | 3 | 0 | 0 | 0 | 12 |
+| NiSpotLight | A4 | 8 | 6 | 2 | 0 | 0 | 0 | 0 |
+| NiDirectionalLight | A4 | 6 | 4 | 2 | 0 | 0 | 0 | 13 |
+| NiAmbientLight | A4 | 4 | 3 | 1 | 0 | 0 | 0 | 0 |
 | CalculateActiveNonShadowCasterLights | A4 | 1 | 0 | 0 | 0 | 1 | 0 | 0 |
 | NiGeometry | A5 | 30 | 26 | 1 | 0 | 3 | 0 | 48 |
-| BSGeometry | A5 | 27 | 19 | 0 | 0 | 8 | 0 | 52 |
-| BSDynamicTriShape | A5 | 24 | 12 | 0 | 0 | 12 | 0 | 24 |
-| NiSkinInstance | A5 | 24 | 18 | 2 | 0 | 4 | 0 | 31 |
+| BSGeometry | A5 | 27 | 19 | 5 | 0 | 3 | 0 | 52 |
+| BSDynamicTriShape | A5 | 24 | 12 | 8 | 0 | 4 | 0 | 24 |
+| NiSkinInstance | A5 | 24 | 18 | 3 | 0 | 3 | 0 | 31 |
 | NiSkinPartition | A5 | 23 | 21 | 0 | 0 | 2 | 0 | 0 |
 | BSTriShape | A5 | 18 | 9 | 0 | 2 | 7 | 0 | 13 |
-| BSLODTriShape | A5 | 14 | 9 | 0 | 1 | 4 | 0 | 0 |
+| BSLODTriShape | A5 | 14 | 9 | 5 | 0 | 0 | 0 | 0 |
 | NiGeometryData | A5 | 13 | 7 | 0 | 1 | 5 | 0 | 84 |
-| BSSubIndexTriShape | A5 | 12 | 7 | 0 | 0 | 5 | 0 | 21 |
-| BSMeshLODTriShape | A5 | 11 | 8 | 0 | 0 | 3 | 0 | 0 |
-| BSMultiIndexTriShape | A5 | 10 | 8 | 0 | 0 | 2 | 0 | 23 |
-| NiSkinData | A5 | 10 | 6 | 0 | 0 | 4 | 0 | 0 |
-| BSLODMultiIndexTriShape | A5 | 7 | 4 | 0 | 0 | 3 | 0 | 0 |
-| NiAdditionalGeometryData | A5 | 6 | 0 | 0 | 2 | 4 | 0 | 0 |
+| BSSubIndexTriShape | A5 | 12 | 7 | 3 | 0 | 2 | 0 | 21 |
+| BSMeshLODTriShape | A5 | 11 | 8 | 2 | 0 | 1 | 0 | 0 |
+| BSMultiIndexTriShape | A5 | 10 | 8 | 1 | 0 | 1 | 0 | 23 |
+| NiSkinData | A5 | 10 | 6 | 3 | 0 | 1 | 0 | 0 |
+| BSLODMultiIndexTriShape | A5 | 7 | 4 | 3 | 0 | 0 | 0 | 0 |
+| NiAdditionalGeometryData | A5 | 6 | 0 | 4 | 0 | 2 | 0 | 0 |
 
 </details>
 
@@ -526,21 +526,15 @@ Scope: listed for context, owned by the general rounds.
 
 | RVA | Name | Size | State | Callers unlocked |
 |---|---|---:|---|---:|
-| `0x101d730` | RendererShadowState::GetViewDepthRange | 16 | ready | 0 |
-| `0x101e2d0` | SetPSTextureFilterMode | 29 | ready | 0 |
-| `0x100c6f0` | BSGraphics::Renderer::UnmapDynamicBuffer | 34 | ready | 0 |
-| `0x1010290` | BSGraphics::Renderer_SetPixelShader | 36 | ready | 0 |
-| `0x100fee0` | BSGraphics::Renderer_SetShader | 41 | ready | 0 |
-| `0xf7e6c0` | NiLightColorController::IsEqual | 62 | ready | 0 |
-| `0x1010620` | Renderer::SetScissorRect | 63 | ready | 0 |
-| `0x14ec290` | BSShaderManager::SetRenderMode | 76 | ready | 0 |
-| `0xf7e5d0` | NiLightColorController::LoadBinary | 79 | ready | 0 |
-| `0xf7e660` | NiLightColorController::SaveBinary | 79 | ready | 0 |
 | `0x154cbf0` | NiSourceTexture::sub_1412F57E0 | 79 | ready | 0 |
-| `0xf7eaf0` | NiLightColorController::Func61_140CEB130 | 94 | ready | 0 |
-| `0x100a4c0` | BSGraphics::Renderer::ClearRenderTargetViewNone | 97 | ready | 0 |
-| `0x1577100` | BSLight::PushGeometryListFence | 104 | ready | 0 |
 | `0x158a590` | BSTriShape::sub_141330500 | 104 | ready | 0 |
+| `0xef3c00` | NiTexture::ctor | 192 | ready | 0 |
+| `0xee0d70` | BSTriShape::sub_140C56F70 | 217 | ready | 0 |
+| `0x10097f0` | Renderer::ResizeWindow | 362 | ready | 0 |
+| `0x1575d20` | BSLight::UpdateLODFadeAndCull | 452 | ready | 1 |
+| `0x275600` | NiPointLight::SetLightAttenuation | 462 | ready | 0 |
+| `0xefa520` | NiGeometryData::IsEqual | 716 | ready | 1 |
+| `0x100a050` | Renderer::UpdateRenderTargetsAndStates | 890 | ready | 2 |
 
 **Workstream B entry points** (names are CrashLogger-derived, CRASHLOGGER_PDB(59818@2026.10.24))
 
