@@ -54,7 +54,7 @@ struct Node697450
     virtual void Slot2();
     virtual void* Slot3();
 
-    std::uint8_t pad08[0x110];     // 08
+    std::uint8_t unk08[0x110];     // 08
     Node697450** children;         // 118
     std::uint16_t unknown120;      // 120
     std::uint16_t childCount;      // 122
@@ -72,24 +72,25 @@ public:
     virtual std::uint8_t Slot8() const;
     void Function1e6030(bool a_set);
 
-    std::uint32_t pad08;    // 08
-    std::uint32_t pad0C;    // 0C
+    std::uint32_t unk08;    // 08
+    std::uint32_t unk0C;    // 0C
     std::uint32_t flags10;  // 10
     void Function75d390();
     static float Function41f410(float a_value, bool a_flag);
     std::uint32_t* Function756cb0(std::uint32_t* a_out) const;
     void Function697450(Node697450* a_node, bool a_flag);
 
-    std::uint8_t pad14[0x84];  // 14
+    std::uint8_t unk14[0x84];  // 14
     std::uint64_t unknown98;   // 98
     // magicTarget: GUESS(low); the target adds 0xa0 to the receiver and passes that address to the callee.
     MagicTargetPrefix magicTarget;  // a0
-    std::uint8_t padB8[0x7ec - 0xb8];  // b8
+    std::uint8_t unkB8[0x100 - 0xb8];  // b8
+    std::uint8_t unk100[0x7ec - 0x100];  // 100
     // selectionEntries: GUESS(low); 15 records of 12 bytes ending at selectedIndex, base inferred from stride and bound.
     SelectionEntry selectionEntries[15];  // 7ec
     // selectedIndex: GUESS(low); measured offset, invented name.
     int selectedIndex;  // 8a0
-    std::uint8_t pad8A4[0x8f4 - 0x8a4];  // 8a4
+    std::uint8_t unk8A4[0x8f4 - 0x8a4];  // 8a4
     // sleepSeconds: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG names the runtime word, the offset here is measured.
     std::uint32_t sleepSeconds;  // 8f4
 };

@@ -13,7 +13,8 @@
 // 0xffdce0 BSProceduralLightningController::SendGeomEvent
 // SPDX-License-Identifier: CC0-1.0
 // 0xffd860 BSProceduralLightningController::Functionffd860
-// Drafted by v-macrev, assisted by claude-haiku-5-5.
+// 0xffe000 LightningDataffe000::LightningDataffe000
+// 0xffe140 LightningArraysffe140::~LightningArraysffe140
 #include "BSProceduralLightningController.h"
 
 // RVA 0xffd880, 12 bytes.
@@ -114,4 +115,23 @@ void BSProceduralLightningController::SendGeomEvent()
 {
     BSProceduralGeomEvent event{geometry};
     geometryEvents.SendEvent(event);
+}
+
+LightningDataffe000::LightningDataffe000()
+    : unk00()
+    , unk08(0)
+    , unk10(0)
+    , unk18(0)
+    , unk20(0)
+    , unk28(0)
+    , unk2C(g_lightningX)
+    , unk30(g_lightningY)
+    , unk34(g_lightningZ)
+    , unk38(0)
+    , points(32)
+{
+}
+
+LightningArraysffe140::~LightningArraysffe140()
+{
 }

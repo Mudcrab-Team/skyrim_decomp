@@ -10,6 +10,7 @@
 // BSFadeNode::SetCollisionState (address 0x106b870): STANDIN GUESS(low); a non-virtual helper taking the value by reference
 // BSFadeNode::Function14e6a10: GUESS(low); placeholder name for the compared setter of the low nibble of unk153
 // BSFadeNode::InitRuntimeData (address 0x14e5eb0): STANDIN GUESS(low); a non-virtual helper called at the end of the constructor
+// BSFadeNode::Function14e68f0, NiAVObjectState, NiCameraView, TestBit, g_lodMultipliers, g_fadeMult, lodAdjust, worldTranslate, flags: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -98,6 +99,7 @@ public:
     virtual BSLeafAnimNode* AsLeafAnimNode();  // 3F
     void UpdateCollisionObject(bool a_arg);  // compared: 0x106b550
     void Function14e6a10(std::uint8_t a_value);  // compared: 0x14e6a10
+    bool Function14e68f0(const struct NiCameraView* a_camera, float a_scale) const;
 
     void SetCollisionState(const std::uint32_t& a_state);  // address 0x106b870
     void InitRuntimeData() noexcept;                       // address 0x14e5eb0; declared noexcept because the compared constructor emits no exception-unwind state around this call (evidence from the compare, name is a guess)
@@ -121,3 +123,22 @@ public:
 };
 static_assert(sizeof(BSFadeNode) == 0x158, "BSFadeNode size");
 static_assert(offsetof(BSFadeNode, unk128) == 0x128, "BSFadeNode::unk128 offset");
+
+struct NiAVObjectState
+{
+    std::uint8_t  unknown30[0x70];     // 30
+    float         worldTranslate[3];   // A0
+    std::uint8_t  unknownAC[0x48];     // AC
+    std::uint32_t flags;               // F4
+    std::uint8_t  unknownF8[0x18];     // F8
+};
+static_assert(sizeof(NiAVObjectState) == 0xE0, "NiAVObjectState size");
+
+struct NiCameraView : public NiAVObject
+{
+    std::uint8_t unknown110[0x74];  // 110
+    float        lodAdjust;         // 184
+};
+
+extern const float g_lodMultipliers[];
+extern const float g_fadeMult;
