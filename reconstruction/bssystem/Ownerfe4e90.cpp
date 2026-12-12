@@ -6,12 +6,6 @@
 // CI hash: 0xfe4e90 ??_GOwnerfe4e90@@UEAAPEAXI@Z
 #include "Ownerfe4e90.h"
 
-// Not compared: defined so the compiler emits the vtable and, beside it, the scalar deleting
-// destructor that is compared.
-Ownerfe4e90::Ownerfe4e90()
-{
-}
-
 Ownerfe4e90::~Ownerfe4e90()
 {
     BSResource::Stream* const source = stream._ptr;
