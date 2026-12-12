@@ -1,6 +1,7 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB size; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; bases and member names as labelled below. Stamped as a twin of matched 0xfce9b0 (gamebryo/nimain/BSMultiBoundAABB_fce9b0): source copied, names replaced by placeholders.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Ownerfcf4c0: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // g_memoryManagerState369ac98, g_memoryManager369a810: GUESS(low)
 // Functionfcf4c0, Ownerfcf4c0: GUESS(low) STANDIN

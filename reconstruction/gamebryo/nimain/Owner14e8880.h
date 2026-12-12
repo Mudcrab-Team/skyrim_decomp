@@ -1,6 +1,7 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB size; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; bases and member names as labelled below. Stamped as a twin of matched 0x14e8a90 (gamebryo/nimain/BSLeafAnimNode_14e8a90): source copied, names replaced by placeholders.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Owner14e8880: CRASHLOGGER_PDB(59818@2026.10.24)
 // g_memoryManagerState369ac98, g_memoryManager369a810: GUESS(low)
 // Function14e8880, Owner14e8880: GUESS(low) STANDIN
 // BSFadeNode, InitHeap_cde810, AllocateFromHeap_cde250: GUESS(low) STANDIN
