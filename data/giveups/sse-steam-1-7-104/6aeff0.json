@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x6aeff0",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "fabs, fabsf and std::fabs on a float",
+        "early-return form"
+      ],
+      "still_differs": "candidate converts to double for the absolute value; target masks the float directly",
+      "suspected_cause": "the original used an engine helper or a different spelling for the float absolute value",
+      "best_similarity": 85.71,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
