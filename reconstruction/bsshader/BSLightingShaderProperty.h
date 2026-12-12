@@ -5,9 +5,10 @@
 // BSLightingShaderProperty: EXE_RTTI
 // QShader: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; offset measured
-// pad08, pad40: GUESS(low); storage names invented for the measured member offsets
+// unk08, unk40: GUESS(low); storage names invented for the measured member offsets
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // QMaterialAlpha, material, unk80, materialAlpha: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// InitINISettings: CRASHLOGGER_PDB(59818@2026.10.24)
 // baseTexture: GUESS(low); offset 0x48 measured from the getter listing
 #pragma once
 #include <cstdint>
@@ -23,9 +24,9 @@ struct PropertyFlagHolder
 class BSLightingShaderMaterialBase
 {
 public:
-    std::uint8_t pad00[0x48];  // 00
+    std::uint8_t unk00[0x48];  // 00
     void* baseTexture;         // 48
-    std::uint8_t pad50[0x30];  // 50
+    std::uint8_t unk50[0x30];  // 50
     float materialAlpha;       // 80
 };
 
@@ -39,9 +40,9 @@ public:
     bool Function14e8350(const PropertyFlagHolder* a_other) const;
     virtual float QMaterialAlpha();  // NG slot 32
 
-    std::uint8_t    pad08[0x30];  // 08
+    std::uint8_t    unk08[0x30];  // 08
     std::uint64_t   flags;        // 38
-    std::uint8_t    pad40[0x38];  // 40
+    std::uint8_t    unk40[0x38];  // 40
     BSLightingShaderMaterialBase* material;  // 78
     std::uint64_t   unk80;        // 80
 public:

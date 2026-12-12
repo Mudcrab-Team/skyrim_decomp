@@ -17,7 +17,7 @@
 // Function727e10, Function727e30, Function727e50, Function727e70, Function727e90: GUESS(low)
 // Function727ee0, Function727f00, Function727f20, Function727f40, Function727f60: GUESS(low)
 // Function7284e0, Function728500, Function728520, Function728540, Function728560: GUESS(low)
-// Function728580: GUESS(low)
+// Function728580, Function7022e0, Function7272c0, BGSBodyPartData, Function727bf0, Function727130: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -48,6 +48,8 @@ class BSFaceGenNiNode;
 class InventoryEntryData;
 class NiAVObject;
 class NiNode;
+class BGSBodyPartData;
+struct SimpleListNode727130;
 namespace MagicSystem
 {
     enum class WardState;
@@ -88,6 +90,9 @@ public:
     virtual void* Function6fe650Target();
 };
 
+// g_tlsUnk768: GUESS(low); the thread-local the scoped-value body saves and restores
+extern thread_local std::uint32_t g_tlsUnk768;
+
 class ActorProcess
 {
 public:
@@ -113,6 +118,7 @@ public:
     NiAVObject* Function727440() const;
     NiAVObject* Function727460() const;
     void Function7274a0(bool a_value);
+    void Function7274c0(ActorProcessTarget* a_actor);
     BSFaceGenNiNode* Function727ae0() const;
     void Function727b00(BSFaceGenNiNode* a_value);
     bool Function727cf0() const;
@@ -175,4 +181,8 @@ public:
     std::uint32_t unk114;  // 114
     void* Function6fe650(ActorProcessTarget* a_target);
     float Function700140(std::int32_t a_index) const;
+    void Function7022e0();
+    void Function7272c0(NiAVObject* a_root, BGSBodyPartData* a_bodyPartData);
+    bool Function727bf0(const std::uint32_t& a_value) const;
+    bool Function727130(SimpleListNode727130* a_list, std::uint32_t a_mask);
 };

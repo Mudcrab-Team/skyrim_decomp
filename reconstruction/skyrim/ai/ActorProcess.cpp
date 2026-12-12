@@ -69,13 +69,18 @@
 // 0x7270a0 ActorProcess::Function7270a0
 // 0x727eb0 ActorProcess::Function727eb0
 // 0x6ff530 ActorProcess::Function6ff530
-// Drafted by v-macrev, assisted by claude-sonnet-5-5.
 // 0x7206c0 ActorProcess::Function7206c0
 // 0x6fe650 ActorProcess::Function6fe650
 // 0x700140 ActorProcess::Function700140
 // 0x6e97b0 ActorProcess::Function6e97b0
 // 0x7220d0 ActorProcess::Function7220d0
+// 0x7274c0 ActorProcess::Function7274c0
+// 0x7022e0 ActorProcess::Function7022e0
+// 0x7272c0 ActorProcess::Function7272c0
+// 0x727bf0 ActorProcess::Function727bf0
+// 0x727130 ActorProcess::Function727130
 #include "ActorProcess.h"
+#include <intrin.h>
 
 extern std::uint32_t defaultUnk114;
 std::uint32_t Function71d100(ActorProcess::HighProcessData* a_data);
@@ -104,8 +109,8 @@ struct FormHolder
 // MiddleHighProcessData::unk2B0, MiddleHighProcessData::unk2B8, MiddleHighProcessData::bleedoutAttacker, MiddleHighProcessData::unk32A, MiddleHighProcessData::killQueued: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MiddleHighProcessData::wardState, MiddleHighProcessData::soulTrapped: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // pad000, pad0F4, pad148, pad168, pad178: STANDIN GUESS(low)
-// pad068, pad190, pad21C, pad319, unknown000, unknown0DC, unknown134, unknown13C: STANDIN GUESS(low)
-// ProcessData::unk60, ProcessData::unk188, ProcessData::commandedActor: GUESS(low); the pointer members read by the compared bodies
+// pad068, pad190, pad21C, unknown000, unknown0DC, unknown134, unknown13C, unk319: STANDIN GUESS(low)
+// ProcessData::unk60, ProcessData::unk88, ProcessData::unk98, ProcessData::unk188, ProcessData::commandedActor: GUESS(low); the pointer members read by the compared bodies
 // HighProcessData::lastExtDoorActivated, HighProcessData::fadeState, HighProcessData::fadeAlpha, HighProcessData::headTrackTarget, HighProcessData::headTracked: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // HighProcessData::pathLookAtTarget, HighProcessData::unk2D0, HighProcessData::animAction, HighProcessData::breathTimer, HighProcessData::detectionModifier: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // HighProcessData::detectionModifierTimer, HighProcessData::doorActivated, HighProcessData::unk3F8, MiddleHighProcessData::unk317, MiddleHighProcessData::unk318, ObjectRefHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -114,12 +119,70 @@ struct FormHolder
 // pad188, pad240, pad250, pad2BC, pad2D0: STANDIN GUESS(low)
 // pad31B, pad320, pad322, pad326, pad32B: STANDIN GUESS(low)
 // Function733f00, Function736230, Function736a30, Function736c00: GUESS(low)
+// Function7022e0, RefCountedTarget, ScopedTlsValue, g_tlsUnk768, unk1E8, unknown1F0: GUESS(low)
+// Function7272c0, BodyPartEntry, BodyPartSub, GetBodyPartArray, GetBodyPartByIndex, GetBoneFromName, bodyPart, name, partIndex: GUESS(low)
+// Function7274c0, InventoryChanges, IItemChangeVisitor, VisitWornItems, InventoryEntryData, GetInventoryChanges, WornItemVisitor7274c0: GUESS(low); stand-in types and names for the unnamed inventory visitor the body drives
+// Function727130, SimpleListNode727130, Function5bb090, Function1539e0, unk2FC: GUESS(low)
+
+struct BodyPartEntry
+{
+    const char*  name;           // 00
+    std::uint8_t unknown08[0x75];// 08
+    std::uint8_t partIndex;      // 7D
+};
+
+struct BodyPartSub
+{
+    std::uint8_t unknown00[0x08];// 00
+    const char*  name;           // 08
+};
+
+BodyPartEntry** GetBodyPartArray(BGSBodyPartData* a_data);
+BodyPartSub* GetBodyPartByIndex(BGSBodyPartData* a_data, std::int32_t a_index);
+NiAVObject* GetBoneFromName(NiAVObject* a_root, const char* const& a_name, bool a_flag);
+
+struct RefCountedTarget
+{
+    virtual ~RefCountedTarget() = default;
+    virtual void DeleteThis();
+
+    std::uint32_t refCount;  // 08
+};
+
+struct SimpleListNode727130
+{
+    void* item;
+    SimpleListNode727130* next;
+};
+
+void* Function5bb090(void* a_item);
+std::uint32_t Function1539e0(void* a_arg);
+
+struct ScopedTlsValue
+{
+    std::uint32_t saved;
+
+    explicit ScopedTlsValue(std::uint32_t a_value)
+        : saved(g_tlsUnk768)
+    {
+        g_tlsUnk768 = a_value;
+    }
+
+    ~ScopedTlsValue()
+    {
+        g_tlsUnk768 = saved;
+    }
+};
 struct ActorProcess::ProcessData
 {
     std::uint8_t pad000[0x58];
     void* unk58;
     void* unk60;
-    std::uint8_t pad068[0x84];
+    std::uint8_t pad068[0x20];
+    std::uint32_t* unk88;
+    std::uint8_t pad090[0x8];
+    std::uint32_t unk98;
+    std::uint8_t pad09C[0x50];
     std::uint32_t bleedoutAttacker;
     MagicSystem::WardState wardState;
     std::uint8_t pad0F4[0x24];
@@ -149,10 +212,12 @@ struct ActorProcess::ProcessData
     std::uint8_t pad2BC[0xc];
     float alphaMult;
     float scriptRefractPower;
-    std::uint8_t pad2D0[0x47];
+    std::uint8_t pad2D0[0x2c];
+    std::uint32_t unk2FC;
+    std::uint8_t pad300[0x17];
     bool unk317;
     bool unk318;
-    std::uint8_t pad319[0x1];
+    bool unk319;
     bool unk31A;
     std::uint8_t pad31B[0x1];
     bool summonedCreature;
@@ -194,7 +259,9 @@ struct ActorProcess::HighProcessData
     bool headTracked[6];
     std::uint8_t unknown15E[0x1e];
     ObjectRefHandle pathLookAtTarget;
-    std::uint8_t unknown180[0x150];
+    std::uint8_t unknown180[0x68];
+    RefCountedTarget* unk1E8;
+    std::uint8_t unknown1F0[0xe0];
     std::uint64_t unk2D0;
     std::uint16_t animAction;
     std::uint8_t unknown2DA[0x4a];
@@ -699,4 +766,129 @@ void* ActorProcess::Function7220d0()
     ProcessData* data = middleHigh;
     void* second = data ? data->unk60 : nullptr;
     return second ? &data->unk58 : &fallbackRecord;
+}
+
+class InventoryEntryData;
+
+class InventoryChanges
+{
+public:
+    class IItemChangeVisitor
+    {
+    public:
+        virtual ~IItemChangeVisitor() {}
+        virtual std::uint32_t Visit(InventoryEntryData* a_entryData) = 0;
+    };
+
+    void VisitWornItems(IItemChangeVisitor& a_visitor);
+};
+
+InventoryChanges* GetInventoryChanges(ActorProcessTarget* a_actor);
+
+namespace
+{
+    class WornItemVisitor7274c0 : public InventoryChanges::IItemChangeVisitor
+    {
+    public:
+        WornItemVisitor7274c0() { found = false; }
+        ~WornItemVisitor7274c0() override {}
+        std::uint32_t Visit(InventoryEntryData*) override { return 1; }
+        bool found;
+    };
+}
+
+void ActorProcess::Function7274c0(ActorProcessTarget* a_actor)
+{
+    if (!middleHigh) {
+        return;
+    }
+    InventoryChanges* changes = GetInventoryChanges(a_actor);
+    if (changes) {
+        WornItemVisitor7274c0 visitor;
+        changes->VisitWornItems(visitor);
+        middleHigh->unk319 = visitor.found;
+    } else {
+        middleHigh->unk319 = false;
+    }
+}
+
+void ActorProcess::Function7022e0()
+{
+    if (high && high->unk1E8) {
+        ScopedTlsValue guard(0x34);
+        RefCountedTarget* old = high->unk1E8;
+        if (old) {
+            high->unk1E8 = nullptr;
+            // reference count must be decremented atomically across threads
+            if (_InterlockedDecrement(reinterpret_cast<volatile long*>(&old->refCount)) == 0) {
+                old->DeleteThis();
+            }
+        }
+    }
+}
+
+void ActorProcess::Function7272c0(NiAVObject* a_root, BGSBodyPartData* a_bodyPartData)
+{
+    if (!middleHigh) {
+        return;
+    }
+
+    BodyPartEntry** entries = GetBodyPartArray(a_bodyPartData);
+    std::uint64_t remaining = 6;
+    do {
+        BodyPartEntry* entry = *entries;
+        if (entry) {
+            NiAVObject* bone = entry->name ? GetBoneFromName(a_root, entry->name, true) : nullptr;
+            middleHigh->damageRootNode[entry->partIndex] = reinterpret_cast<NiNode*>(bone);
+        }
+        ++entries;
+        --remaining;
+    } while (remaining != 0);
+
+    if (a_bodyPartData) {
+        BodyPartSub* head = GetBodyPartByIndex(a_bodyPartData, 1);
+        if (head && head->name) {
+            middleHigh->headNode = GetBoneFromName(a_root, head->name, true);
+        }
+        BodyPartSub* torso = GetBodyPartByIndex(a_bodyPartData, 0);
+        if (torso && torso->name) {
+            middleHigh->torsoNode = GetBoneFromName(a_root, torso->name, true);
+        }
+    }
+}
+
+bool ActorProcess::Function727bf0(const std::uint32_t& a_value) const
+{
+    if (middleHigh) {
+        const std::uint32_t count = middleHigh->unk98;
+        std::int32_t found = -1;
+        for (std::uint32_t i = 0; i < count && found == -1; ++i) {
+            if (middleHigh->unk88[i] == a_value) {
+                found = static_cast<std::int32_t>(i);
+            }
+        }
+        if (found != -1) {
+            return true;
+        }
+    }
+    return false;
+}
+
+bool ActorProcess::Function727130(SimpleListNode727130* a_list, std::uint32_t a_mask)
+{
+    if (middleHigh) {
+        std::uint32_t flags = middleHigh->unk2FC;
+        if (middleHigh->unk31A) {
+            for (SimpleListNode727130* node = a_list; node; node = node->next) {
+                if (!node->next && !node->item) {
+                    break;
+                }
+                flags |= Function1539e0(Function5bb090(node->item));
+            }
+            middleHigh->unk31A = false;
+        }
+        middleHigh->unk2FC = flags;
+        return (flags & a_mask) > 0;
+    }
+    return false;
 }
