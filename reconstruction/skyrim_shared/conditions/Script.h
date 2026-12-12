@@ -78,6 +78,22 @@
 // Script::IsInListConditionFunction: SYMBOLS(tesv-2013-map)
 // Script::GetPCExpelledConditionFunction: SYMBOLS(tesv-2013-map)
 // Script::GetPCFactionMurderConditionFunction: SYMBOLS(tesv-2013-map)
+// Script::GetPlayerEnemyofFactionConditionFunction: SYMBOLS(tesv-2013-map)
+// Script::GetPCFactionAttackConditionFunction: SYMBOLS(tesv-2013-map)
+// Script::HasMagicEffectConditionFunction: SYMBOLS(tesv-2013-map)
+// Script::IsSpellTargetConditionFunction: SYMBOLS(tesv-2013-map)
+// Script::GetSpellUsageNumberConditionFunction: SYMBOLS(tesv-2013-map)
+// Script::HasEquippedSpellConditionFunction: SYMBOLS(tesv-2013-map)
+// Script::GetIsClassDefaultConditionFunction: SYMBOLS(tesv-2013-map)
+// Script::GetUnconsciousConditionFunction: SYMBOLS(tesv-2013-map)
+// Script::GetRestrainedConditionFunction: SYMBOLS(tesv-2013-map)
+// Script::Function337700: GUESS(low); CrashLogger gives no name, and the 2013 map has several candidates at this place
+// Script::IsTimePassingConditionFunction: SYMBOLS(tesv-2013-map)
+// Script::IsSneakingConditionFunction: SYMBOLS(tesv-2013-map)
+// Script::IsRunningConditionFunction: SYMBOLS(tesv-2013-map)
+// Script::IsSprintingConditionFunction: SYMBOLS(tesv-2013-map)
+// Script::GetWantBlockingConditionFunction: SYMBOLS(tesv-2013-map)
+// Script::IsBlockingConditionFunction: SYMBOLS(tesv-2013-map)
 #pragma once
 
 #include "../../skyrim/interface/ConsoleLog_90f1b0.h"
@@ -168,4 +184,20 @@ public:
     static bool IsInListConditionFunction(TESObjectREFR*, void*, void*, double&);
     static bool GetPCExpelledConditionFunction(TESObjectREFR*, void*, void*, double&);
     static bool GetPCFactionMurderConditionFunction(TESObjectREFR*, void*, void*, double&);
+    static bool GetPlayerEnemyofFactionConditionFunction(TESObjectREFR*, void*, void*, double&);
+    static bool GetPCFactionAttackConditionFunction(TESObjectREFR*, void*, void*, double&);
+    static bool HasMagicEffectConditionFunction(TESObjectREFR*, void*, void*, double&);
+    static bool IsSpellTargetConditionFunction(TESObjectREFR*, void*, void*, double&);
+    static bool GetSpellUsageNumberConditionFunction(TESObjectREFR*, void*, void*, double&);
+    static bool HasEquippedSpellConditionFunction(TESObjectREFR*, void*, void*, double&);
+    static bool GetIsClassDefaultConditionFunction(TESObjectREFR*, void*, void*, double&);
+    static bool GetUnconsciousConditionFunction(TESObjectREFR*, void*, void*, double&);
+    static bool GetRestrainedConditionFunction(TESObjectREFR*, void*, void*, double&);
+    static bool Function337700(TESObjectREFR*, void*, void*, double&);
+    static bool IsTimePassingConditionFunction(TESObjectREFR*, void*, void*, double&);
+    static bool IsSneakingConditionFunction(TESObjectREFR*, void*, void*, double&);
+    static bool IsRunningConditionFunction(TESObjectREFR*, void*, void*, double&);
+    static bool IsSprintingConditionFunction(TESObjectREFR*, void*, void*, double&);
+    static bool GetWantBlockingConditionFunction(TESObjectREFR*, void*, void*, double&);
+    static bool IsBlockingConditionFunction(TESObjectREFR*, void*, void*, double&);
 };

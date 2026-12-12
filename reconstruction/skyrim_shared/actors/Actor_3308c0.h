@@ -1,4 +1,4 @@
-// Source exposure: mixed (binary-analysis of the pinned image, community-headers).
+// Source exposure: mixed (binary-analysis of the pinned image, community-headers, AddressLibraryDatabase names, CrashLogger PDB names, 2013 map names).
 // Adapted bodies: ActorState::IsUnconscious, from CharmedBaryon/CommonLibSSE-NG at b93280e (MIT), include/RE/A/ActorState.h; Actor::IsGuard, from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/A/Actor.cpp:831 (MIT).
 // Bodies adapted from community sources are listed above; tools/check_origin.py reports none other above its threshold (0.75) at CommonLibSSE-NG b93280e, powerof3/CommonLibSSE 654e55f and momusdigital/fnv_decomp 91e1b6e8. NG's licence notice, from its LICENSE at b93280e, is kept as it requires:
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
@@ -19,6 +19,9 @@
 // Modifiers Modifiers::modifiers: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorValueStorage: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); 0x20 bytes, members not modelled
 // OBJ_REFR OBJ_REFR::objectReference TESObjectREFR::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); data at 0x40
+// TESObjectREFR::GetReferenceName: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
+// TESObjectREFR::GetFormName: GUESS(low); AddressLibraryDatabase@0379cb6 names this function TESForm::GetFormName and CrashLogger names it TESForm::GetFullName; declared here on the TESObjectREFR stand-in that flattens the TESForm base
+// Actor::IsOnMount, Actor::IsRunning, Actor::IsBlocking: CRASHLOGGER_PDB(59818@2026.10.24) COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::IsDead TESObjectREFR::MakeInventoryChanges: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); IsDead is virtual slot 0x99 (byte offset 0x4c8)
 // TESActorBaseData::GetLevel: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor::HasOutfitItems: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -32,8 +35,11 @@
 // Actor::avStorage Actor::exclusiveBranch: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); at 0x208 and 0x228
 // Actor::healthModifiers Actor::magickaModifiers Actor::staminaModifiers Actor::voicePointsModifiers: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); at 0x230, 0x23c, 0x248, 0x254
 // ActorState::ActorState1 ActorState::ActorState2 ActorState::actorState1 ActorState::actorState2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); words at 0xc8 and 0xcc of the actor
+// ActorState2::wantBlocking: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); bit 8
+// ActorState::GetWantBlocking: SYMBOLS(tesv-2013-map)
+// ActorState2::unk09: GUESS(low)
 // ActorState1::lifeState ActorState1::knockState ActorState1::meleeAttackState ActorState2::reanimating: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); bits 21-24, 25-27, 28-31 and bit 4
-// ACTOR_LIFE_STATE ACTOR_LIFE_STATE::kUnconcious KNOCK_STATE_ENUM KNOCK_STATE_ENUM::kNormal KNOCK_STATE_ENUM::kGetUp: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ACTOR_LIFE_STATE ACTOR_LIFE_STATE::kUnconcious ACTOR_LIFE_STATE::kRestrained KNOCK_STATE_ENUM KNOCK_STATE_ENUM::kNormal KNOCK_STATE_ENUM::kGetUp: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ATTACK_STATE_ENUM ATTACK_STATE_ENUM::kNone: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorState::GetAttackState ActorState::GetKnockState ActorState::GetLifeState ActorState::IsUnconscious: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorState::IsReanimating: GUESS; accessor in the style of NG's IsSneaking for the reanimating bit, NG has none
@@ -309,6 +315,8 @@ public:
     virtual bool IsDead(bool a_notEssential = true) const;  // 0x99
 
     InventoryChanges* MakeInventoryChanges();
+    const char* GetReferenceName() const;
+    const char* GetFormName() const;
 
     void* sourceFiles;
     std::uint32_t formFlags, formID;
@@ -335,6 +343,7 @@ public:
 
 enum class ACTOR_LIFE_STATE : std::uint32_t {
     kUnconcious = 3,
+    kRestrained = 6,
 };
 
 enum class KNOCK_STATE_ENUM : std::uint32_t {
@@ -358,13 +367,16 @@ public:
     struct ActorState2 {
         std::uint32_t unk00 : 4;
         std::uint32_t reanimating : 1;  // bit 4
-        std::uint32_t unk05 : 27;
+        std::uint32_t unk05 : 3;
+        std::uint32_t wantBlocking : 1;  // bit 8
+        std::uint32_t unk09 : 23;
     };
 
     ATTACK_STATE_ENUM GetAttackState() const noexcept { return actorState1.meleeAttackState; }
     KNOCK_STATE_ENUM  GetKnockState() const noexcept { return actorState1.knockState; }
     ACTOR_LIFE_STATE  GetLifeState() const noexcept { return actorState1.lifeState; }
     bool              IsUnconscious() const noexcept { return GetLifeState() == ACTOR_LIFE_STATE::kUnconcious; }
+    bool              GetWantBlocking() const noexcept { return actorState2.wantBlocking; }
     bool              IsReanimating() const noexcept { return static_cast<bool>(actorState2.reanimating); }
     bool              Function6e1530(std::uint16_t a_flags) const;
 
@@ -380,6 +392,9 @@ public:
         kParalyzed = 1u << 31,
     };
 
+    bool IsOnMount() const;
+    bool IsRunning() const;
+    bool IsBlocking() const;
     bool IsGuard() const { return (boolBits & static_cast<std::uint32_t>(BOOL_BITS::kGuard)) == static_cast<std::uint32_t>(BOOL_BITS::kGuard); }
     bool IsParalyzed() const noexcept { return (boolBits & static_cast<std::uint32_t>(BOOL_BITS::kParalyzed)) != 0; }
 
