@@ -6,9 +6,11 @@
 // Adapted bodies: none
 // CI hash: 0xf57cb0 ?Functionf57cb0@NiControllerSequence@@QEAAXXZ
 // 0xf5a030 NiControllerSequence::Functionf5a030
+// 0xf56d70 NiControllerSequence::Functionf56d70
 // 0xf57cb0 NiControllerSequence::Functionf57cb0
 // Cookbook: 0xf57cb0 29
 #include "NiControllerSequence.h"
+#include <cfloat>
 #include <intrin.h>
 
 // Not compared: defined so that the compiler emits the vftable and, beside it, the
@@ -29,6 +31,21 @@ bool NiControllerSequence::Functionf5a030(NiControllerSequence* a_other)
         }
     }
     return true;
+}
+
+// Return the time of the first text key accepted by the partner, or -FLT_MAX when none is.
+float NiControllerSequence::Functionf56d70(NiKeySyncTarget* a_other)
+{
+    if (a_other && textKeyData) {
+        std::uint32_t count = textKeyData->numKeys;
+        NiTextKeyEntry* keys = textKeyData->keys;
+        for (std::uint32_t i = 0; i < count; ++i) {
+            if (a_other->MatchKey(&keys[i].text)) {
+                return keys[i].time;
+            }
+        }
+    }
+    return -FLT_MAX;
 }
 
 // Deactivate sequence if active and clear temporary interpolator controller and blend references.

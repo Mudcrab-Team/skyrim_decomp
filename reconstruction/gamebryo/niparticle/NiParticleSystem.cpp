@@ -2,9 +2,10 @@
 // declarations from CommonLibSSE-NG. No community or sibling body is adapted.
 // Source exposure: mixed (names and declarations from community headers; the listing of the pinned
 // image).
+// Adapted bodies: none; the sibling resemblance below is declared and not adapted
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 (resemblance only; the upstream body was not opened and TestBit is a canonical bit test)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
-// Adapted bodies: none
 // 0xf98f50 NiParticleSystem::LoadBinary
 // 0xf99260 NiParticleSystem::RegisterStreamables
 // 0xf992c0 NiParticleSystem::SaveBinary
@@ -13,7 +14,9 @@
 // 0xf99aa0 NiParticleSystem::UpdateSelectedDownwardPass
 // 0xf99ba0 NiParticleSystem::SetSelectiveUpdateFlags
 // 0xf9a140 NiParticleSystem::~NiParticleSystem
+// 0xf9a0b0 NiTPointerList::~NiTPointerList
 #include "NiParticleSystem.h"
+#include <intrin.h>
 
 // kSelectiveUpdate, kSelectiveUpdateTransforms, kSelectiveUpdateController, kSelectiveUpdateRigid: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NiAVObject flag bits
 static const std::uint32_t kSelectiveUpdate = 1u << 1;
@@ -177,4 +180,31 @@ void NiParticleSystem::SetSelectiveUpdateFlags(bool& a_selectiveUpdate, bool a_s
 // destructor compared at RVA 0xf9a140 (67 bytes), which runs the implicit destructor.
 NiParticleSystem::NiParticleSystem()
 {
+}
+
+// RVA 0xf9a0b0, 139 bytes. The list destructor: walk the modifier list, drop each node's element
+// reference, then free the node itself. The element pointer is cleared before the count drops, and
+// the node is freed whatever the count was. The head, tail and allocator size are then zeroed.
+NiTPointerList::~NiTPointerList()
+{
+    NiTListItem<NiPointer<NiPSysModifier>>* item = head;
+    while (item) {
+        NiTListItem<NiPointer<NiPSysModifier>>* current = item;
+        item = current->next;
+        NiPSysModifier* modifier = current->element.get();
+        if (modifier) {
+            current->element._ptr = nullptr;
+            // The reference counter is decremented atomically, and the resulting count is named
+            // before it is tested (docs/matching-cookbook.md rule 29).
+            std::uint32_t count = _InterlockedDecrement(reinterpret_cast<volatile long*>(&modifier->unk08));
+            if (count == 0) {
+                // Slot 1 of the object's vtable is its DeleteThis.
+                modifier->Unk_01();
+            }
+        }
+        operator delete(current, sizeof(*current));
+    }
+    allocator.size = 0;
+    head = nullptr;
+    tail = nullptr;
 }

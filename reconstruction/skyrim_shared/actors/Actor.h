@@ -51,7 +51,41 @@
 #include <cstdint>
 
 class BGSPerk;
-class TESForm;
+// TESForm, ITEM_REMOVE_REASON, ITEM_REMOVE_REASON::kNone: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the vftable pointer and the one call Function6d5890 makes, the form members are not modelled
+// TESForm::IsTemporaryFormID: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); NG declares IsPersistent only on TESObjectREFR
+// MagicSystem::CastingSource, kInstant: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); 3 is the source the compared code passes in EDX, as in TESWaterForm
+// ObjectRefHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the handle RemoveItem writes through its first pointer
+class TESForm {
+public:
+    virtual ~TESForm();
+
+    bool IsTemporaryFormID() const;
+};
+
+enum class ITEM_REMOVE_REASON : std::int32_t {
+    kNone = 0,
+};
+
+namespace MagicSystem {
+enum class CastingSource : std::int32_t {
+    kInstant = 3,
+};
+}
+
+struct ObjectRefHandle {
+    std::uint32_t value;
+};
+
+class MagicCaster;
+class TESBoundObject;
+struct NiPoint3;
+
+// Function5cab50, Function63f650, g_unk219e588: GUESS(low); the callees at RVA 0x5cab50 and 0x63f650 and the pointer at image offset 0x219e588 have no public name
+void Function5cab50(MagicCaster* a_caster, TESBoundObject* a_item, std::int32_t a_unk0, std::int32_t a_unk1, bool a_unk2);
+void Function63f650(void* a_global, TESBoundObject* a_item);
+extern void* g_unk219e588;
+// TestBitZero: GUESS(low); a bit test by index, the form the compared code inlines
+inline bool TestBitZero(std::uint32_t a_flags, std::uint32_t a_bit) { return ((a_flags >> a_bit) & 1) == 0; }
 // bhkCharacterController, bhkCharacterMoveFinishEvent, TESObjectCELL, TESRace, NiAVObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // bhkCharacterController, hkpCharacterContext, hkpCharacterStateType, kSwimming, CHARACTER_FLAGS, kHitDamage, hkVector4, BSBound, hkpSurfaceInfo, hkStepInfo, collisionBound, bumperCollisionBound, forwardVec, stepInfo, outVelocity, initialVelocity, velocityMod, direction, rotCenter, pushDelta, fakeSupportStart, up, supportNorm, orientationCtrl, surfaceInfo, context, flags, GetPositionImpl, SetPositionImpl, GetTransformImpl, SetTransformImpl, GetLinearVelocityImpl, SetLinearVelocityImpl, GetCollisionFilterInfo, CheckSupportImpl, Unk_09, Unk_0A, Unk_0B, Unk_0C, Unk_0E, Unk_0F: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a prefix of NG's layout up to flags at 0x218; the members after flags are not declared
 // GetFallDistance, SetJumpHeight, Unk_01, unknown008 to unknown068, unknown180, unknown188, unknown198, hkTransform: GUESS(low); unresolved words at their offsets and the two calls the compared code makes
@@ -242,9 +276,9 @@ struct ActorValueStorage {
     const Modifiers* GetModifiers(ActorValue a_value) const;
 };
 
-class TESBoundObject {
+class TESBoundObject : public TESForm {
 public:
-    std::uint8_t unk00[0x30];
+    std::uint8_t unk00[0x28];
 };
 
 class TESActorBaseData {
@@ -285,6 +319,13 @@ struct MiddleHighProcessData {
     std::uint8_t alarmState;   // 24
 };
 
+struct AIProcessUnk50 {
+    std::uint8_t  pad00[0x20];  // 00
+    float         unk20;       // 20
+    std::uint8_t  pad24[0x8];   // 24
+    std::uint32_t flags2C;     // 2c
+};
+
 class AIProcess {
 public:
     float GetMoveDirectionRelativeToFacing();
@@ -296,7 +337,9 @@ public:
 
     std::uint8_t           pad00[0x20];   // 00
     MiddleHighProcessData* middleHigh;    // 20
-    std::uint8_t           pad28[0x10f];  // 28
+    std::uint8_t           pad28[0x28];   // 28
+    AIProcessUnk50*        unk50;         // 50
+    std::uint8_t           pad58[0xdf];   // 58
     std::uint8_t           processLevel;  // 137
 };
 
@@ -393,13 +436,17 @@ public:
     virtual void Unk_53();
     virtual void Unk_54();
     virtual void Unk_55();
-    virtual void Unk_56();
+    // RemoveItem: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); virtual slot 0x56 (byte offset 0x2b0); this build takes the out handle as a leading pointer, nine parameters in total
+    virtual void RemoveItem(ObjectRefHandle* a_handle, TESBoundObject* a_item, std::int32_t a_count,
+                            ITEM_REMOVE_REASON a_reason, ExtraDataList* a_extraList, TESObjectREFR* a_moveToRef,
+                            const NiPoint3* a_dropLoc, const NiPoint3* a_rotate);
     virtual void Unk_57();
     virtual void Unk_58();
     virtual void Unk_59();
     virtual void Unk_5A();
     virtual void Unk_5B();
-    virtual void Unk_5C();
+    // GetMagicCaster: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); virtual slot 0x5C (byte offset 0x2e0)
+    virtual MagicCaster* GetMagicCaster(MagicSystem::CastingSource a_source);
     virtual void Unk_5D();
     virtual void Unk_5E();
     virtual void Unk_5F();
@@ -534,6 +581,30 @@ public:
 
 class Actor : public TESObjectREFR, public MagicTarget, public ActorValueOwner, public ActorState {
 public:
+    // Unk_9A to Unk_EB (placeholder virtual slots keeping the vtable order): GUESS(low)
+    // Unk_EC: GUESS(low); slot at vtable offset 0x760, returns float
+    virtual void Unk_9A(); virtual void Unk_9B(); virtual void Unk_9C(); virtual void Unk_9D();
+    virtual void Unk_9E(); virtual void Unk_9F(); virtual void Unk_A0(); virtual void Unk_A1();
+    virtual void Unk_A2(); virtual void Unk_A3(); virtual void Unk_A4(); virtual void Unk_A5();
+    virtual void Unk_A6(); virtual void Unk_A7(); virtual void Unk_A8(); virtual void Unk_A9();
+    virtual void Unk_AA(); virtual void Unk_AB(); virtual void Unk_AC(); virtual void Unk_AD();
+    virtual void Unk_AE(); virtual void Unk_AF(); virtual void Unk_B0(); virtual void Unk_B1();
+    virtual void Unk_B2(); virtual void Unk_B3(); virtual void Unk_B4(); virtual void Unk_B5();
+    virtual void Unk_B6(); virtual void Unk_B7(); virtual void Unk_B8(); virtual void Unk_B9();
+    virtual void Unk_BA(); virtual void Unk_BB(); virtual void Unk_BC(); virtual void Unk_BD();
+    virtual void Unk_BE(); virtual void Unk_BF(); virtual void Unk_C0(); virtual void Unk_C1();
+    virtual void Unk_C2(); virtual void Unk_C3(); virtual void Unk_C4(); virtual void Unk_C5();
+    virtual void Unk_C6(); virtual void Unk_C7(); virtual void Unk_C8(); virtual void Unk_C9();
+    virtual void Unk_CA(); virtual void Unk_CB(); virtual void Unk_CC(); virtual void Unk_CD();
+    virtual void Unk_CE(); virtual void Unk_CF(); virtual void Unk_D0(); virtual void Unk_D1();
+    virtual void Unk_D2(); virtual void Unk_D3(); virtual void Unk_D4(); virtual void Unk_D5();
+    virtual void Unk_D6(); virtual void Unk_D7(); virtual void Unk_D8(); virtual void Unk_D9();
+    virtual void Unk_DA(); virtual void Unk_DB(); virtual void Unk_DC(); virtual void Unk_DD();
+    virtual void Unk_DE(); virtual void Unk_DF(); virtual void Unk_E0(); virtual void Unk_E1();
+    virtual void Unk_E2(); virtual void Unk_E3(); virtual void Unk_E4(); virtual void Unk_E5();
+    virtual void Unk_E6(); virtual void Unk_E7(); virtual void Unk_E8(); virtual void Unk_E9();
+    virtual void Unk_EA(); virtual void Unk_EB(); virtual float Unk_EC();
+
     enum class BOOL_BITS : std::uint32_t {
         kParalyzed = 1u << 31,
     };
@@ -596,6 +667,11 @@ public:
     void AddPerk(BGSPerk* a_perk, std::uint32_t a_rank = 0);  // compared: 0x69f8e0
     bool Function681d60() const;
     float GetHeight() const;
+    // Function6d5890: CRASHLOGGER_PDB(59818@2026.10.24); the PDB name is Actor::Func271_140630E80, the meaning is not public
+    // a_item, a_extraList: GUESS(low); the first argument is the item RemoveItem removes and the second is its extra list
+    bool Function6d5890(TESBoundObject* a_item, ExtraDataList* a_extraList);
+    // Function6923d0: CRASHLOGGER_PDB(59818@2026.10.24); the meaning is not public
+    float Function6923d0();
 };
 
 static_assert(offsetof(AIProcess, processLevel) == 0x137, "AIProcess::processLevel offset");
