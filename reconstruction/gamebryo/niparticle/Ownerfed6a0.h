@@ -1,5 +1,6 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original, from the pinned image listing. Stamped as a twin of matched 0xffd790 (gamebryo/niparticle/BSProceduralLightningController_ffd790): source copied, names replaced by placeholders.
+// SPDX-License-Identifier: CC0-1.0
 // RequiredTypeSource: GUESS(low)
 // Functionfed6a0, Ownerfed6a0: GUESS(low) STANDIN
 // unk00, unk08, unk10, unk18, unk20, unk28, unk30, requiredSource: GUESS(low) STANDIN

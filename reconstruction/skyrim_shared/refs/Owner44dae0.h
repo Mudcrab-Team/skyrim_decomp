@@ -1,5 +1,6 @@
 // Source exposure: mixed (pinned image listing; CrashLogger PDB names).
 // Code origin: original, from the pinned image listing; names also from the CrashLogger PDB. Stamped as a twin of matched 0x44da60 (skyrim_shared/refs/Projectile_44da60): source copied, names replaced by placeholders.
+// SPDX-License-Identifier: CC0-1.0
 // BGSSaveGameBuffer: CRASHLOGGER_PDB(59818@2026.10.24)
 // a_buffer: GUESS(low)
 // Function44dae0, Owner44dae0: GUESS(low) STANDIN

@@ -1,9 +1,8 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; symbol files; sibling source; the pinned image listing).
+// Source exposure: mixed (community headers; the pinned image listing; CrashLogger PDB names).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
-// Code origin: adapted in part; original reconstruction, except the bodies named in the Adapted bodies line. Stamped as a twin of matched 0x1a1830 (bsmain/TES): source copied, names replaced by placeholders.
+// Code origin: original; the listing and community declarations only. Stamped as a twin of matched 0x1a1830 (bsmain/TES): source copied, names replaced by placeholders.
 // Adapted bodies: none
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e include/TESWorldSpace.h:63 (TESWorldSpace::GetWorldTerrainManager: name and declaration only)
 // 0x7815b0 Owner7815b0::Function7815b0
 // CI hash: 0x7815b0 ?Function7815b0@Owner7815b0@@QEAAX_N@Z
 #include "Owner7815b0.h"

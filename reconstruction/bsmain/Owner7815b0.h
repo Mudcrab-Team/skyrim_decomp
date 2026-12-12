@@ -1,5 +1,5 @@
-// Source exposure: mixed (target listing; community headers; CrashLogger PDB names; symbol files; anonymous sibling and unverified names).
-// Code origin: adapted in part; original declarations, except the members named in the Adapted bodies line. Stamped as a twin of matched 0x1a1830 (bsmain/TES): source copied, names replaced by placeholders.
+// Source exposure: mixed (community headers; the pinned image listing; CrashLogger PDB names).
+// Code origin: original; the listing and community declarations only. Stamped as a twin of matched 0x1a1830 (bsmain/TES): source copied, names replaced by placeholders.
 // Adapted bodies: none
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiPoint3, TESLandTexture, coord: GUESS(low)

@@ -1,5 +1,5 @@
-// Source exposure: mixed (community declarations and the contributor-owned pack).
-// Code origin: original; the listing and community declarations only Stamped as a twin of matched 0xeebf20 (skyrim/ai/combat/CombatGroupDetectionListener): source copied, names replaced by placeholders.
+// Source exposure: mixed (community headers; the pinned image listing).
+// Code origin: original; the listing and community declarations only. Stamped as a twin of matched 0xeebf20 (skyrim/ai/combat/CombatGroupDetectionListener): source copied, names replaced by placeholders.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Ownerb7ed00: GUESS(low) STANDIN
 // DetectionListener, unknown10: GUESS(low) STANDIN
