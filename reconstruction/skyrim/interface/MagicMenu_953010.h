@@ -2,8 +2,9 @@
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // 0x953010 MagicMenu::Function953010
-// MagicMenu: CRASHLOGGER_PDB(59818@ae17); unk00, unk08, unk10, unk18, unk20, unk28
+// MagicMenu: CRASHLOGGER_PDB(59818@ae17)
 // MagicMenu::Function953010: GUESS(low); RVA-derived placeholder, that address has no entry in the name map
+// unk00, unk08, unk10, unk18, unk20, unk28: GUESS(low); offset placeholders, the PDB names no member of this class
 // MagicMenu953010_Item, unk30: GUESS(low)
 // MagicMenu953010_Flag, unk10: GUESS(low)
 // MagicMenu953010_Result, unk18: GUESS(low)
