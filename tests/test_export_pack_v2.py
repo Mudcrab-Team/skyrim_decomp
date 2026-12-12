@@ -28,7 +28,7 @@ def gmeta(rva, size, computed_jumps=0, computed_targets=0):
 
 
 class ExportV2Tests(unittest.TestCase):
-    def facts(self, unit, symbol, analysed_size=None, **g):
+    def facts(self, unit, symbol, analysed_size=None, grefs=(), imports=None, **g):
         image = unit.link(fx.image_externals())
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
@@ -37,9 +37,11 @@ class ExportV2Tests(unittest.TestCase):
         img = ep.ImageFacts(path)
         # The synthetic thunks import nothing; name them as the private config would.
         img.handler_names = {rva: name for name, rva in fx.HANDLER_THUNKS.items()}
+        img.imports.update(imports or {})
         rva = fx.section_rva(unit, symbol)
         size = len(unit.sections[next(s for s in unit.symbols if s[0] == symbol)[2] - 1][1])
-        fact = ep.classify(img, ADDRLIB, [], rva, gmeta(rva, analysed_size or size, **g), [])
+        refs = [dict(r, target=r['target'](rva) if callable(r['target']) else r['target']) for r in grefs]
+        fact = ep.classify(img, ADDRLIB, [], rva, gmeta(rva, analysed_size or size, **g), refs)
         return fact, image, rva, size
 
     def comparator_with_exporter_map(self, unit, symbol, fact, image):
@@ -68,6 +70,41 @@ class ExportV2Tests(unittest.TestCase):
         self.assertNotIn('jump-table', fact['reasons'])
         self.assertEqual(self.comparator_with_exporter_map(fx.switch_unit(), fx.SWITCH_FUNCTION, fact, image)['result'],
                          'pass')
+
+    def test_switch_table_after_nop_alignment(self):
+        # MSVC 19.16 fills the gap before a leaf function's table with one nop (`66 90`, `0f 1f 00`).
+        unit = fx.switch_unit(align=bytes.fromhex('0f1f00'))
+        fact, image, rva, size = self.facts(unit, fx.SWITCH_FUNCTION, analysed_size=0x31,
+                                            computed_jumps=1, computed_targets=3)
+        self.assertEqual((fact['size'], fact['switch_table_entries']), (size, 3))
+        self.assertNotIn('jump-table', fact['reasons'])
+        self.assertEqual(self.comparator_with_exporter_map(unit, fx.SWITCH_FUNCTION, fact, image)['result'], 'pass')
+
+    def test_switch_table_inside_the_pdata_range(self):
+        # The .pdata entry already covers the table, so nothing follows the range; the table read
+        # the analysis lists inside it is the evidence.
+        unit = fx.switch_unit(pdata=True)
+        table_read = {'offset': 0x0f, 'ref_type': 'READ', 'target': lambda rva: rva + fx.SWITCH_TABLE,
+                      'mnemonic': 'MOV', 'operand': 1, 'ghidra_names': '', 'target_entry': -1}
+        fact, image, rva, size = self.facts(unit, fx.SWITCH_FUNCTION, grefs=[table_read],
+                                            computed_jumps=1, computed_targets=3)
+        self.assertEqual((fact['size'], fact['switch_table_entries']), (size, 3))
+        self.assertNotIn('jump-table', fact['reasons'])
+        self.assertEqual(self.comparator_with_exporter_map(unit, fx.SWITCH_FUNCTION, fact, image)['result'], 'pass')
+
+    def test_table_inside_the_range_needs_a_table_read(self):
+        unit = fx.switch_unit(pdata=True)
+        fact, *_ = self.facts(unit, fx.SWITCH_FUNCTION, computed_jumps=1, computed_targets=3)
+        self.assertIn('jump-table', fact['reasons'])
+
+    def test_import_tail_jumps_are_not_a_switch(self):
+        slots = {0x7000: ('synthetic.dll', 'Exit'), 0x7008: ('synthetic.dll', 'Abort')}
+        refs = [{'offset': off, 'ref_type': 'INDIRECTION', 'target': slot, 'mnemonic': 'JMP', 'operand': 0,
+                 'ghidra_names': '', 'target_entry': -1} for off, slot in ((0x20, 0x7000), (0x26, 0x7008))]
+        fact, *_ = self.facts(fx.chain_unit(), fx.CHAIN_FUNCTION, grefs=refs, imports=slots,
+                              computed_jumps=2, computed_targets=2)
+        self.assertNotIn('jump-table', fact['reasons'])
+        self.assertFalse(any(c.startswith('indirect jump') for c in fact['cautions']))
 
     def test_switch_without_table_after_code_stays_unsupported(self):
         unit = fx.chain_unit()
