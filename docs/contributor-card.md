@@ -90,29 +90,10 @@ Skills in `.claude/skills/` (adapted from lemiur's Game-Decompilation-Skill, CC-
 allocation or ordering differs (check types, store placement and callee bodies first), `wall-identifier` when a function stalls, to classify the wall
 before giving up.
 
-## Big batches: use subagents
+## Big batches
 
-Don't try to do it all in one go; spawn subagents (Claude Code's Agent tool, Codex subagents or any
-equivalent). Cheaper models are fine for drafting.
-
-1. The lead agent picks one family or class and runs `start` for 50 to 150 functions.
-2. It splits them into batches of 10 to 15 and gives each subagent one batch.
-3. Each subagent works in its own worktree and its own new unit files, one unit per function. It
-   never edits a shared header or an already matched unit, since parallel edits there conflict; it
-   reports the declarations it needs, and the lead adds them (see "Extending a shared header").
-   Name each new unit `<Class>_<rva>.h` and `<Class>_<rva>.cpp` (RVA in lowercase hex, no `0x`).
-4. Each subagent loops `compare` on its tasks until PASS and gives up on a function after a few tries.
-5. The lead merges the passing branches into one, runs `submit --dry-run`, and opens one PR with
-   `submit --all-dirty`.
-6. Every subagent brief asks it to report bottlenecks and suspicious behaviour, one line each with a
-   time cost (AGENTS.md, "Report bottlenecks"). The lead lists them under "Bottlenecks" in the PR
-   description, or opens a `tooling.yml` issue for a step that costs more than about 5 minutes per function.
-
-**Subagent batches are a drafting split, not a PR split.** Never open one PR per subagent, worktree or
-batch of 10 to 15. Subagents never open PRs or run `submit`; only the lead does, once, for the whole
-run. Split only above the 2000 cap, and never open extra PRs just to trigger checks.
-
-Worktree and storage setup for this is in [contributor-parallel.md](contributor-parallel.md).
+For 50 or more functions, split drafting across subagents and submit once from the lead. The steps and the
+"drafting split, not a PR split" rule are in [the contributor guide](contributing-agent.md#big-batches-use-subagents).
 
 Read `docs/contributor-lessons.md` before your first PR: common Reviewer rejections.
 

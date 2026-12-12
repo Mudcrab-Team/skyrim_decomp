@@ -2,88 +2,62 @@
 
 This repository reconstructs functions of The Elder Scrolls V: Skyrim Special Edition 1.7.104
 (the build pinned in `builds/target.json`) as readable C++ that compiles to the same bytes. A
-function is done when it is `matched` under the rule in "Flow for everyone" below; everything
+function is done when it is `matched` under the rule in "How a function is accepted" below; everything
 else here protects that claim or keeps private inputs private.
 
-**Told only "go"** (or "start", "contribute", "help out"), with no internal role brief? You are an
-external contributor: follow [docs/go.md](docs/go.md) now.
+**Told "go" (or "start", "contribute", "help out") with no internal role brief?** You are an
+external contributor. Read [docs/go.md](docs/go.md) and follow it. It is the one page you must read.
+It links the [contributor guide](docs/contributing-agent.md) and the
+[contributor card](docs/contributor-card.md) as reference.
 
-**External contributor:** follow [docs/contributing-agent.md](docs/contributing-agent.md) and
-[the contributor card](docs/contributor-card.md). Use `tools/contrib.py` on your own machine.
-Read the common publication and evidence rules below. Internal runners, queues and role briefs
-are not prerequisites for drafting or submitting a function.
+**Internal project worker:** also read [docs/internal-agent-workflow.md](docs/internal-agent-workflow.md)
+before you operate verifier hosts or publish. Its claims, lane, queue and review-group sections are
+superseded; the rest still applies.
 
-**Flow for everyone:** open a PR touching only `reconstruction/**`, `docs/cookbook-notes/**`, `data/giveups/**` and `drafts/**`; checks run (scope and leak scan,
-Windows CI-hash compile); the bot compares on a second host, makes one review and squash-merges.
-A function is `matched` on a byte match on two hosts plus one admitted review
+**Intake operator:** read the [watcher runbook](docs/watcher.md) and [service setup](docs/pr-bot-service.md).
+
+Everyone reads `LEGAL.md`, `PROVENANCE.md` and `docs/clean-room.md` before research or publication,
+and follows `docs/anti-eu-bureaucracy.md`: process exists only where it prevents a false match or a
+leak, so when instructions are silent, take the cheapest option that keeps that floor, note it in one
+line and continue. Never apply another checkout's (Mudcrab's) build or cache instructions here.
+
+## How a function is accepted
+
+A function PR touches only `reconstruction/**`, `docs/cookbook-notes/**`, `data/giveups/**` and
+`drafts/**`. CI runs a scope and leak scan, repository checks, and the `hash` job: a Windows compile
+whose function hashes are compared with the published target hashes. That job counts as one of the
+two hosts. The bot compares on the other host, reviews once and squash-merges.
+
+A function is `matched` only after a byte match on two hosts and one admitted review
 ([docs/verification.md](docs/verification.md), [docs/threat-model.md](docs/threat-model.md)).
-
-**Internal project worker:** also read [the internal agent workflow](docs/internal-agent-workflow.md)
-before operating verifier hosts or publication. It preserves the role, gate, staged-check,
-tooling-push and exact-SHA CI requirements. Its lane, queue, review-group and claims sections are
-superseded and pending deletion.
-
-Intake operators: [watcher runbook](docs/watcher.md) and [service setup](docs/pr-bot-service.md).
-
-Read `LEGAL.md`, `PROVENANCE.md` and `docs/clean-room.md` before research or publication.
-[The full acceptance specification](docs/verification.md) remains authoritative; the contributor
-card explains the local-pass boundary. Follow `docs/anti-eu-bureaucracy.md`: process exists only
-where it prevents a false match or a leak, so when instructions are silent, take the cheapest
-option that keeps that floor, note it in one line and continue. This repository is
-independent of Mudcrab; never apply another checkout's build/cache instructions here.
+Green CI alone is not a match. It does not review the source, prove legality or prove gameplay parity.
 
 ## Keep private inputs private
 
-- Use `.local/` for legally obtained executables, toolchains, databases, raw decompiler output,
-  traces, saves and generated objects. Never force-add ignored paths.
-- No game files, binary bytes, disassembly, dumps, proprietary symbols/SDKs, leaked code or
-  unlicensed copied code in commits, PRs, issues, logs, releases or CI artifacts. Maintainer
-  exceptions: names, declarations and code from the FNV decompilation `momusdigital/fnv_decomp@2b07cb3e`
-  (CC0 1.0 for the contributors' own work since `42baf49a`) may be reused in reconstructions, labelled
-  `SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)`. The earlier pin `91e1b6e8` (label word `no-licence`)
-  stays valid for merged units and is not rewritten. Upstream's Xbox 360 PDB-derived names and
-  original Havok/Gamebryo SDK material are not covered by CC0 and stay excluded (`docs/authorizations.md`, Notes;
-  `LEGAL.md`). The siblings' own reconstructions in their Havok and Gamebryo folders are their contributors'
-  work and may be transplanted like any other sibling code, with the same `SIBLING(...)` label. The x64 ports of both siblings are described in `docs/sibling-x64.md`. The Fallout 3 decompilation
-  `momusdigital/f3_decomp@f5bac1b5` (CC0-1.0) is handled the same way, labelled
-  `SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)`. The anonymous private Fallout 4 sibling
-  `fo4-private@1b765c70` is also permitted for game-code folders only, with author permission conditional on anonymity, labelled
-  `SIBLING(fo4-private@1b765c70, author-permission)` (same policy references). Its middleware
-  folders and mixed generated aggregates are excluded. None of the siblings is
-  evidence about the Skyrim binary.
-- Do not upload game-derived material to an AI/cloud service without explicit owner authorization
-  and assessment of the service terms. Permission to research locally is not permission to upload.
-  An external contributor may let their own coding agent read listings made locally from their own
-  legally obtained copy, under their own account and their AI provider's terms; that is their
-  decision and responsibility, and the contributor docs say so and ask once. Nothing game-derived
-  goes into the repository, PRs, issues or CI either way (`docs/authorizations.md`, Notes).
-- Analyze your own legally obtained inputs. Do not download game binaries from anyone else or
-  unofficial PDBs, acquire cracks, or add copy-protection removal instructions/tools. An owner
-  fetching their own purchased copy with their own account through Valve's Steam client or SteamCMD
-  is fine; the project itself never distributes a game file.
-- One narrow exception to the PDB rule: the CrashLogger PDBs (Nexus mod 59818, "CrashLogger PDBs",
-  author "CrashLogger Contributors", alandtse/CrashLoggerSSE; the `ae17` variant for the pinned 1.7.104
-  build) are community-generated from the CrashLogger authors' Ghidra project, not Bethesda debug
-  symbols. Content generated from them (layout headers, an RVA-to-name map, a README crediting the source)
-  may be committed in the one directory `reconstruction/generated/crashlogger_pdb/`, every file there
-  carrying `CRASHLOGGER_PDB(59818@<version>)`; it is regenerated, never edited by hand, and can be stripped
-  in bulk. A name or layout a unit takes from it carries the same label. The `.pdb` itself is never
-  committed or redistributed (a contributor may keep their own download under `.local/` to refresh the
-  output); leaked or real Bethesda PDBs, MAP files and similar stay forbidden. A name from it is not
-  evidence of identity; only a byte match is acceptance (`docs/authorizations.md`, Notes).
-- A second narrow exception to the PDB rule: five symbol files of sibling builds (a 2013 linker map of this
-  game, one Fallout 4 program database, three Xbox 360 Fallout: New Vegas program databases, identified by
-  SHA-256 and size in `docs/authorizations.md`, Notes) are allowed as name evidence only, except that the 2013 map, the Fallout 4 database and `Fallout4Beta.pdb` are
-  widened to full use by the 2026-11-22 decision (`docs/authorizations.md`; only the `.map`/`.pdb` files, never the
-  bundled executables, and no dump or excerpt is ever committed). Their class-member and
-  object-file names may stay in `data/name-corroboration.json`, `data/symbol-names.json` and
-  `findings/sibling-symbol-files.md`; a name a unit takes from them carries `SYMBOLS(<source-id>)` with
-  `<source-id>` one of `tesv-2013-map`, `fo4-pdb`, `fnv-x360-pdb`. The files themselves and any dump of them are
-  never committed; for the three Xbox 360 files no address, type or decorated name is published. This is separate from the
-  `fo4-private` game-code sibling above and does not touch its anonymity. A name from them is not evidence of
-  identity; only a byte match is acceptance.
-- Stop the affected publication if provenance is uncertain. Record the question without reproducing
-  suspect content. Unrelated original tooling work may continue.
+- Keep executables, toolchains, databases, raw decompiler output, traces, saves and generated objects
+  under `.local/`. Never force-add an ignored path.
+- Never put game files, bytes, disassembly, dumps, proprietary symbols or SDKs, leaked code or
+  unlicensed copied code in a commit, PR, issue, log, release or CI artifact.
+- Do not upload game-derived material to an AI or cloud service without the owner's authorization and
+  an assessment of the service terms. A contributor may let their own coding agent read listings
+  made from their own copy, under their own account and provider terms. That is their decision;
+  ask once.
+- Analyze only your own legally obtained inputs. Do not download game binaries from anyone else, or
+  PDBs other than the sources below. Do not acquire cracks or add copy-protection removal.
+  Fetching your own purchased copy through Steam or SteamCMD is fine.
+- If provenance is uncertain, stop that publication and record the question without the suspect content.
+
+**Allowed outside sources.** Terms, pins and limits are in `docs/authorizations.md` (Notes),
+`LEGAL.md` and `PROVENANCE.md`. None of them is evidence about the Skyrim binary.
+
+- FNV decompilation `momusdigital/fnv_decomp@2b07cb3e`: label `SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)`. The earlier pin `91e1b6e8` stays valid in merged units.
+- FO3 decompilation `momusdigital/f3_decomp@f5bac1b5`: label `SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)`.
+- Names that upstream tags as Xbox 360 PDB-derived, and original Havok or Gamebryo SDK material, are not covered by CC0 and stay excluded. The siblings' own reconstructions in their Havok and Gamebryo folders are their contributors' work and may be transplanted like any other sibling code, with the same `SIBLING(...)` label. The x64 ports are in `docs/sibling-x64.md`.
+- Anonymous private Fallout 4 sibling: label `SIBLING(fo4-private@1b765c70, author-permission)`, game-code folders only; its middleware folders and mixed generated aggregates are excluded.
+- CrashLogger PDB (Nexus 59818): generated output only, in `reconstruction/generated/crashlogger_pdb/`, label `CRASHLOGGER_PDB(59818@<version>)`. Never commit the `.pdb`.
+- Sibling symbol files (2013 map, Fallout 4 PDBs, three Xbox 360 FNV PDBs): label `SYMBOLS(<source-id>)`. Never commit the files or any dump.
+
+Leaked or Bethesda debug symbols and other PDBs or maps stay forbidden.
 
 ## Self-review before any review
 
@@ -100,41 +74,31 @@ commit stayed outside `reconstruction/` and `drafts/`. If the result is missing,
 the same rule before requesting review. Tooling- and docs-only PRs are exempt. Self-review is an
 author-run filter. Acceptance still requires a two-host byte match plus one admitted review.
 
+## Be precise about evidence
+
+- `builds/target.json` pins the target. Do not invent a version, checksum, compiler, address, test
+  result, cost or completion denominator.
+- Address identity is `(build id, RVA)`. Do not move an address between versions without proof.
+- Every finding names sources, revisions, exposure, method, limits and confidence. Label inferred names as guesses.
+- Byte match, semantic equivalence, inferred behaviour and layout-size agreement are different claims.
+- Progress comes only from `data/progress.json`. Totals are derived. Unknown scope means no percentage.
+  The objdiff report may show exact matched bytes only as a lower-bound percentage of the pinned
+  `.text` size ([denominator](docs/authorizations.md#objdiff-code-section-denominator)).
+- A byte match is not yet readable source. [docs/code-rules.md](docs/code-rules.md) holds the code
+  rules. Intake refuses three of them: R38 (codegen steering), R39 (decompiler leftovers) and R40
+  (model, tool or path names in comments). The other rules are reported as findings and change no
+  gate. `python3 tools/check_code_rules.py --list <files>` lists them.
+
 ## Report bottlenecks and suspicious behaviour
 
-Every agent, and every subagent it starts, reports any slow step, repeated failure, wasted work, queue
-or odd tool output it notices. Report each as one line with an estimated time cost, for example
-"staged check about 20 min per unit". Do not quietly work around it. A lead agent puts this
-request in every subagent brief, and reads these lines first when results come back. If one step
-costs more than about 5 minutes per function, stop the batch and get it fixed. Contributors put the
-list under a "Bottlenecks" heading in the PR description, or file it as a `tooling.yml` issue
-(see [docs/contributing-agent.md](docs/contributing-agent.md), "Getting help"). Name problems by
-tool and step only, never with game bytes or disassembly.
+Every agent and subagent reports each slow step, repeated failure, wasted work or odd tool output as
+one line with an estimated time cost. Do not work around it quietly. A lead puts this request in every
+subagent brief and reads these lines first. If one step costs more than about 5 minutes per function,
+stop the batch and get it fixed. Contributors list them under "Bottlenecks" in the PR description, or
+file a `tooling.yml` issue ([how](docs/contributing-agent.md#getting-help)). Name the tool and step, never game bytes.
 
 ## Ship bulk work in one go
 
-Bulk work ships as one commit and one PR: hash or data publishes, inventory refreshes, mechanical
-rewrites, folder moves. Split it only for a named hard limit, such as the 1 MiB per-file cap (split
-files, not PRs), the 2000-function cap per reconstruction PR, or a GitHub size limit. Name that
-limit in the PR. "Test the first chunk", "safer in pieces" and staged rollouts are not reasons:
-measure on the single PR instead.
-
-## Be precise about evidence
-
-- The target is pinned by `builds/target.json`, including its locally measured hash.
-  Do not invent a version, checksum, compiler, address, test result, cost or completion denominator.
-- Address identity is `(build id, RVA)`; never transfer an address between versions without proof.
-- Every finding identifies sources, revisions, source exposure, method, limitations and confidence.
-  Label inferred names as guesses. Preserve unknowns rather than filling them plausibly.
-- Byte match, semantic equivalence, inferred behavior and layout-size agreement are different claims.
-- Mark a function `matched` only under the implemented matching gate and acceptance rule in
-  `docs/verification.md`: byte match on two hosts plus one Reviewer
-  approval, integration. Bootstrap CI checks only publication hygiene, metadata and site
-  generation; it does not compare against the game. The separate CI-hash job (docs/verification.md, "CI hash check as the second host") does compare compiled functions against published target hashes and counts as the second verifier host.
-- A byte match is not yet readable source. [docs/code-rules.md](docs/code-rules.md) holds the code rules and
-  the project profile; `python3 tools/check_code_rules.py --list <files>` reports a unit's findings. It is
-  advisory and changes no gate.
-- Progress comes only from `data/progress.json`; totals are derived, not manually entered into HTML.
-  Unknown scope means no completion percentage. No dummy success records or fake history.
-- The objdiff report may show exact matched bytes as a lower-bound percentage of the pinned
-  executable's measured `.text` size, including CRT and import code. See [authorizations](docs/authorizations.md#objdiff-code-section-denominator).
+Ship bulk work as one commit and one PR. Split only for a named hard limit: the 1 MiB per-file cap,
+the 2000-function cap per reconstruction PR, or a GitHub size limit. Name the limit in the PR.
+"Test the first chunk" and staged rollouts are not reasons.

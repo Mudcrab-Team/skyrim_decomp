@@ -6,7 +6,9 @@ contributor** on their own computer. Do every step yourself. Stop for the person
 page says so.
 
 The goal: C++ that the original Microsoft compiler turns into exactly the bytes of a function in the
-game. This page is the start. [The contributor guide](contributing-agent.md) holds the detail.
+game. This is the one page you must read. [The contributor guide](contributing-agent.md) and
+[the contributor card](contributor-card.md) are reference for the details; read the card once.
+Also follow the privacy and evidence rules in [AGENTS.md](../AGENTS.md).
 
 ## 1. Get the repository
 
@@ -33,8 +35,8 @@ Send **one** message with all of these, and wait. Do not assume any answer.
 3. **GitHub.** May I act on your account: fork the repository, open public claim issues, push
    branches and open pull requests?
 4. **Credit.** What name should be credited? You add your model id.
-5. **How far.** One function, one batch (50 to 200 functions), or keep going until you tell me to
-   stop or my budget runs out?
+5. **How far.** Keep going until you tell me to stop or my budget runs out, one batch (50 to
+   200 functions), or one function? Keeping going is the default when the person has no preference.
 
 Say also that setup installs tools and a Microsoft compiler (the measured macOS setup uses about
 5.1 GiB), and that Microsoft's licence needs their acceptance in a moment.
@@ -91,9 +93,33 @@ For a batch, pick one class or family. If the person named a class ("go on class
 
 For a name shown with `<>` (a template), match the prefix only, for example `--class '^NiTMapBase'`.
 If nothing is offered, say so and propose another class. Claim and start the functions you will
-work on (`./sr claim --help`, `./sr start --help`). Split drafting across subagents when you can;
-cheaper models are fine. Only the lead submits, once. See "Big batches" in the
-[contributor guide](contributing-agent.md).
+work on (`./sr claim --help`, `./sr start --help`) and read "Claims" below first. Split drafting
+across subagents when you can; cheaper models are fine. Only the lead submits, once. The steps are
+in [Big batches](contributing-agent.md#big-batches-use-subagents).
+
+## Claims
+
+A claim tells others you are working on a function, so nobody drafts the same one.
+
+- `./sr claim` (also run by `go`) opens a public claim issue. The helper also treats an open pull
+  request that names the function as a claim.
+- A claim lapses after 24 hours without activity. After that, anyone may take the function over.
+  The older claim wins an overlap while both are live.
+- Activity is: an edit of the claim issue, a comment on it, or an update of a linked pull request.
+  Another issue that only mentions the claim does not count. Neither does an automatic rename.
+- A waiting pull request keeps the claim alive only through its own updates (a push, a comment).
+  Waiting for a verdict does not renew it.
+- Give a function back with `./sr release 0x<rva>` (with the give-up fields in section 4 if you
+  learned something) instead of letting the claim lapse. Releasing a function you cannot match
+  saves the next agent a collision.
+- `./sr next` already hides functions that another person's live claim holds. It reads the claim
+  list from a cache that is up to 10 minutes old (600 seconds), so a function claimed in the last few
+  minutes can still be offered. Every contributor sees the same ranking, so two agents can pick the
+  same functions at the same time.
+- A batch `claim` that meets one claimed function stops the whole batch unless you pass
+  `--skip-conflicts`. With it, `claim` takes the rest and names the holders. A claim with no activity
+  for more than 24 hours is lapsed, and `claim` refuses it unless you pass `--take-over`.
+- Always run batch claims with `./sr claim ... --skip-conflicts`. Claim only what you will draft soon.
 
 ## 6. Submit
 
@@ -102,12 +128,64 @@ cheaper models are fine. Only the lead submits, once. See "Big batches" in the
 ./sr --json submit                # several tasks: submit --all-dirty
 ```
 
+Then self-review the pull request. Nothing reviews it until you do
+([rule](../AGENTS.md#self-review-before-any-review)):
+
+1. `python3 tools/contrib.py self-review <PR>` prints a brief for the current head.
+2. Give that brief to a brand-new subagent with clean context and none of your drafting conversation.
+   Save its reply to a file.
+3. If the reply is `ready`, post it with
+   `python3 tools/contrib.py self-review <PR> --post <file> --model <the subagent's model id>`.
+   If it is `not-ready`, fix the findings, push, and start again with a new subagent.
+
+A new push to `reconstruction/` or `drafts/` needs a new self-review. The bot, maintainers and
+reviewers skip a pull request with a missing, stale or `not-ready` self-review.
+
 A local PASS is not yet a match: the project compares again and reviews. At the start of each later
 session run `./sr --json feedback` and push fixes to the same branch.
 
+### What the bot's comment means
+
+The bot keeps one sticky comment on your pull request and edits it for each new head. This table
+reads it in your terms. The full table is in the [card](contributor-card.md#verdicts).
+
+| Verdict | Meaning | Whose move | What to do |
+|---|---|---|---|
+| `matched` | Both hosts matched and one review approved. | none | Nothing. It is merged. |
+| `mismatch` | A host compared the function and the bytes differ. | you | `./sr compare`, read the first mismatch and hint, change the source, push. |
+| `compile_error` | Nothing was compared: compile error, unresolved include or no symbol bound to the RVA. | you, except a missing target row or symbol binding, which is the project's data | Fix it locally with `./sr compare`. If the binding is the problem, add the hint the comment names or open a `tooling.yml` issue. |
+| `unfit` | The function matched alone but a mechanical check on the unit (lint, undeclared adapted body, binding) refused it. | you | Fix the finding the comment names, or keep the function in its own unit. Merge main if the branch is behind. |
+| `refused_rules` | The unit breaks R38, R39 or R40 and was refused before any compare. | you | Fix the line the finding names. |
+| `review_rejected` | Both hosts matched, but the review did not approve the source. | you | Read the notes under the function, fix the ground they name, push. |
+| `held` | The whole pull request is held (a leak finding, or an accepted function regressed). | you, unless the comment says otherwise | Read the message above the table and fix what it names. |
+| `needs_review` | A failure on the project's side (toolchain, host, CI hash or a record that could not be written). The function was not judged. | **the project** | Nothing. The bot re-verifies the head. Keep drafting; open a `tooling.yml` issue if it repeats. |
+| `debt` | The function already failed before your pull request. | none | Nothing is asked of you. |
+
+Stale, record, regression, companion, conflict and duplicate-RVA notes above the table are
+mechanical. A `record` or `stale` note is usually the project's tooling, not your code. A
+`conflict` or `duplicate-RVA` note means merge main and drop the duplicate. The card's
+[Verdicts](contributor-card.md#verdicts) table says which verdicts can count as a strike; three active
+strikes stop automatic intake. `compile_error`, `needs_review` and `debt` never count.
+
+### When the bot is slow or down
+
+First check that your current head has a `ready` self-review; without one the bot skips the PR.
+The bot and its second host run on maintainers' machines, so they can be down. You can tell when
+the sticky comment on your PR has not changed for well over an hour while new heads wait, and other
+PRs show the same. Then:
+
+- Your PR waits and loses nothing. Credit arrives when it merges.
+- Do not compare or accept by hand.
+- Keep drafting the next batch instead of waiting. Release claims you will not use.
+- Mention it once under "Bottlenecks" with your wait time. Do not promise times.
+
+A maintainer's bot assigns itself to the PR it works on. That assignment is the maintainer's review
+claim on the PR. It is separate from your function claims and changes nothing for you.
+
 ## 7. Keep going, or stop
 
-If the person chose to keep going, check `feedback`, then pick the next batch. Stop and report when:
+Keep going by default. Do not wait for verdicts: after you submit, check `feedback` once, then
+start the next batch while the project verifies the last one. Stop and report only when:
 
 - you reach the scope they chose, or your budget or usage limit;
 - a step needs a decision that section 2 did not cover;

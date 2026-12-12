@@ -2,7 +2,8 @@
 
 You are helping an **external contributor** match functions of Skyrim Special Edition. Everything
 here runs on the contributor's computer. Do not use the project's internal runners, queues or
-verifier hosts.
+verifier hosts. [go.md](go.md) is the page to read first; claims, bot verdicts and what to do when
+the bot is slow are there.
 
 Follow [Self-review before any review](../AGENTS.md#self-review-before-any-review) and use [the fresh-context brief](self-review.md).
 
