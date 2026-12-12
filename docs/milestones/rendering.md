@@ -145,16 +145,16 @@ The PR bot refreshes this block and the tracking and task issue bodies during ho
 
 <!-- inventory:start -->
 
-Build `sse-steam-1-7-104`. The published queue lists 18868 of 18868 ready functions. Matched functions come from `data/progress.json`, and functions under 15 open claim issues are counted as claimed.
+Build `sse-steam-1-7-104`. The published queue lists 18868 of 18868 ready functions. Matched functions come from `data/progress.json`, and functions under 14 open claim issues are counted as claimed.
 
 | Workstream | Known | Matched | Matched % | Claimed | Ready | Waiting | Unlisted | Open bytes |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| A: Foundation | 455 | 397 | 87.3% | 0 | 3 | 55 | 0 | 22611 |
+| A: Foundation | 455 | 397 | 87.3% | 21 | 3 | 34 | 0 | 15975 |
 | B: Shaders and materials | 483 | 282 | 58.4% | 1 | 33 | 167 | 0 | 86223 |
 | C: Batching, passes, camera, culling | 359 | 308 | 85.8% | 0 | 10 | 41 | 0 | 29720 |
 | D: Image space, sky, water system | 797 | 732 | 91.8% | 1 | 8 | 56 | 0 | 55433 |
 | E: Shadows | 133 | 107 | 80.5% | 0 | 0 | 26 | 0 | 42578 |
-| **Total A-E** | 2227 | 1826 | 82.0% | 2 | 54 | 345 | 0 | 236565 |
+| **Total A-E** | 2227 | 1826 | 82.0% | 23 | 54 | 324 | 0 | 229929 |
 | Adjacent, not assigned | 1136 | 748 | 65.8% | 2 | 60 | 326 | 0 | 151235 |
 
 Known counts functions named in the CrashLogger tables or `data/progress.json`. Ready counts available functions in the published queue. Waiting covers give-ups, functions of unknown size and functions absent from the portion of the queue with complete coverage. Unlisted marks unknown readiness when the queue has incomplete coverage or is unavailable. Open bytes sum the sizes of the Ready, Waiting and Unlisted functions.
@@ -165,35 +165,35 @@ Scope: BSGraphics state, render targets, buffers, textures and resources, render
 
 | Group | Known | Matched | Claimed | Ready | Waiting | Unlisted | Main blocker | Unit area |
 |---|---:|---:|---:|---:|---:|---:|---|---|
-| A1 BSGraphics renderer and state | 69 | 54 | 0 | 0 | 15 | 0 | absent from the ready queue (7) | bsshader |
+| A1 BSGraphics renderer and state | 69 | 54 | 2 | 0 | 13 | 0 | absent from the ready queue (6) | bsshader |
 | A2 Render targets, buffers and depth-stencil | 9 | 8 | 0 | 0 | 1 | 0 | give-up record, register-schedule (1) | bsshader |
-| A3 Shader manager, shader resources and textures | 69 | 60 | 0 | 2 | 7 | 0 | give-up record, register-schedule (4) | bsshader |
-| A4 Lights | 79 | 62 | 0 | 0 | 17 | 0 | give-up record, register-schedule (10) | gamebryo |
-| A5 Render geometry (shapes, skin instances) | 229 | 213 | 0 | 1 | 15 | 0 | give-up record, register-schedule (10) | gamebryo |
+| A3 Shader manager, shader resources and textures | 69 | 60 | 4 | 2 | 3 | 0 | absent from the ready queue (2) | bsshader |
+| A4 Lights | 79 | 62 | 4 | 0 | 13 | 0 | give-up record, register-schedule (10) | gamebryo |
+| A5 Render geometry (shapes, skin instances) | 229 | 213 | 11 | 1 | 4 | 0 | give-up record, register-schedule (2) | gamebryo |
 
 <details><summary>Classes of workstream A with unmatched functions</summary>
 
 | Class | Group | Known | Matched | Claimed | Ready | Waiting | Unlisted | Sibling names not placed |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| BSGraphics::Renderer | A1 | 63 | 51 | 0 | 0 | 12 | 0 | 0 |
+| BSGraphics::Renderer | A1 | 63 | 51 | 2 | 0 | 10 | 0 | 0 |
 | BSGraphics::State | A1 | 3 | 0 | 0 | 0 | 3 | 0 | 0 |
 | PollOcclusionQuery | A2 | 1 | 0 | 0 | 0 | 1 | 0 | 0 |
-| NiSourceTexture | A3 | 11 | 9 | 0 | 0 | 2 | 0 | 32 |
+| NiSourceTexture | A3 | 11 | 9 | 2 | 0 | 0 | 0 | 32 |
 | NiTexture | A3 | 10 | 8 | 0 | 1 | 1 | 0 | 56 |
-| BSScaleformExternalTexture | A3 | 6 | 4 | 0 | 0 | 2 | 0 | 0 |
-| BSShaderManager | A3 | 5 | 2 | 0 | 1 | 2 | 0 | 0 |
+| BSScaleformExternalTexture | A3 | 6 | 4 | 1 | 0 | 1 | 0 | 0 |
+| BSShaderManager | A3 | 5 | 2 | 1 | 1 | 1 | 0 | 0 |
 | BSLight | A4 | 20 | 10 | 0 | 0 | 10 | 0 | 105 |
-| NiPointLight | A4 | 15 | 12 | 0 | 0 | 3 | 0 | 17 |
-| NiLightDimmerController | A4 | 8 | 6 | 0 | 0 | 2 | 0 | 12 |
+| NiPointLight | A4 | 15 | 12 | 2 | 0 | 1 | 0 | 17 |
+| NiLightDimmerController | A4 | 8 | 6 | 2 | 0 | 0 | 0 | 12 |
 | NiSpotLight | A4 | 8 | 7 | 0 | 0 | 1 | 0 | 0 |
 | CalculateActiveNonShadowCasterLights | A4 | 1 | 0 | 0 | 0 | 1 | 0 | 0 |
-| NiGeometry | A5 | 30 | 29 | 0 | 0 | 1 | 0 | 48 |
-| BSGeometry | A5 | 27 | 24 | 0 | 0 | 3 | 0 | 52 |
-| NiSkinInstance | A5 | 24 | 21 | 0 | 0 | 3 | 0 | 31 |
-| NiSkinPartition | A5 | 23 | 22 | 0 | 0 | 1 | 0 | 0 |
-| BSTriShape | A5 | 18 | 14 | 0 | 1 | 3 | 0 | 13 |
+| NiGeometry | A5 | 30 | 29 | 1 | 0 | 0 | 0 | 48 |
+| BSGeometry | A5 | 27 | 24 | 2 | 0 | 1 | 0 | 52 |
+| NiSkinInstance | A5 | 24 | 21 | 3 | 0 | 0 | 0 | 31 |
+| NiSkinPartition | A5 | 23 | 22 | 1 | 0 | 0 | 0 | 0 |
+| BSTriShape | A5 | 18 | 14 | 3 | 1 | 0 | 0 | 13 |
 | NiGeometryData | A5 | 13 | 11 | 0 | 0 | 2 | 0 | 84 |
-| BSMeshLODTriShape | A5 | 11 | 10 | 0 | 0 | 1 | 0 | 0 |
+| BSMeshLODTriShape | A5 | 11 | 10 | 1 | 0 | 0 | 0 | 0 |
 | NiAdditionalGeometryData | A5 | 6 | 5 | 0 | 0 | 1 | 0 | 0 |
 
 </details>
