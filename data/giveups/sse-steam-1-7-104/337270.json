@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x337270",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "range test written as two comparisons against kLeftHand and kInstant, in both orders",
+        "range test on the signed slot index against 0 and 4",
+        "range test and spell comparison in nested ifs",
+        "permuter run, about 480 candidates, no improvement"
+      ],
+      "still_differs": "The target tests the casting source with two separate signed branches, negative and at least four; the candidate gets one unsigned compare, so it is shorter.",
+      "suspected_cause": "The compiler folds the two-sided range test into one unsigned compare for every tested spelling; the original source likely orders or splits the checks so the fold does not apply.",
+      "best_similarity": 93.33,
+      "similarity_basis": "aligned matching bytes",
+      "model": "claude-opus-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/337270.cpp"
+      }
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x336ec0",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "NiPointer returned by value from a handle get() helper (named return value)",
+        "a local NiPointer filled through BSPointerHandle::get_smartptr",
+        "move assignment from get() into an existing NiPointer",
+        "explicit constructor and destructor forms of NiPointer",
+        "permuter run, about 480 candidates, no improvement"
+      ],
+      "still_differs": "Same instruction count. The target has a one-byte no-op after the handle lookup call that the candidate lacks, and the candidate reloads the smart pointer from its stack slot before releasing it; it is 4 bytes longer. Two more rows reference a callee and a global that the draft compare leaves unbound.",
+      "suspected_cause": "The no-op marks an exception-state change after the lookup call; the original probably builds the smart pointer through a temporary whose lifetime begins only after the call returns, which none of the tested spellings reproduces.",
+      "best_similarity": 93.52,
+      "similarity_basis": "aligned matching bytes",
+      "model": "claude-opus-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/336ec0.cpp"
+      }
+    }
+  ]
+}
