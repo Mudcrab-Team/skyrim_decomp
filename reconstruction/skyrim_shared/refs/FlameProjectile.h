@@ -2,7 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing; adapted bodies: none.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // FlameProjectile: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
-// MissileProjectile: EXE_RTTI; its constructor at RVA 0x7f1fc0 is grouped into this address-range unit
+// MissileProjectile: EXE_RTTI; its constructor is matched at RVA 0x7f2020 in the unit that owns it
+// and is only declared here, because this unit instantiates the class.
 // NiAVObject::Function404e40, NiAVObject::Get3D slot, g_zeroPoint331c458, sub_14073F8F0, sub_140801510, unk3B to unk6F: GUESS(low)
 #pragma once
 #include <cstdint>
