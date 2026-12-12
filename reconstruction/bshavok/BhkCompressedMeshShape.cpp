@@ -12,7 +12,7 @@
 // Compares the base object, then the compressed mesh data pointer.
 bool BhkCompressedMeshShape::IsEqual(NiObject* a_object)
 {
-    bool equal = IsEqualBase(reinterpret_cast<NiObject*>(this), a_object);
+    bool equal = BhkShapeIsEqual(reinterpret_cast<NiObject*>(this), a_object);
     if (equal) {
         auto other = reinterpret_cast<BhkCompressedMeshShape*>(a_object);
         equal = data._ptr == other->data._ptr;

@@ -17,8 +17,8 @@
 
 class NiObject;
 
-// IsEqualBase: GUESS(low); address 0x1082df0, the bhkShape comparison the image calls first, bound by hint
-bool IsEqualBase(NiObject* a_self, NiObject* a_object);
+// BhkShapeIsEqual: GUESS(low); address 0x1082df0, the bhkShape comparison the image calls first, bound by hint
+bool BhkShapeIsEqual(NiObject* a_self, NiObject* a_object);
 
 class BhkCompressedMeshShape
 {
