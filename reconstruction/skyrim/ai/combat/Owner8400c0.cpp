@@ -6,7 +6,7 @@
 // CI hash: 0x8400c0 ??_GOwner8400c0@@UEAAPEAXI@Z
 #include "Owner8400c0.h"
 
-// Destroy a Owner8400c0, releasing its magic inventory item and base object.
+// Not compared: defaulted constructor, present only so the deleting destructor below is emitted.
 Owner8400c0::Owner8400c0() = default;
 
 // guess: same compiled code as matched 0x83f2f0 apart from relocated fields; its role here is not established.
