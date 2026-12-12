@@ -94,6 +94,27 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "direct member compare with the type passed as the call's third argument",
+        "message type copied to a local used by both the guard and the call",
+        "32-bit bitfield type member",
+        "assignment to the type inside the condition",
+        "type read from the member for the call while the guard uses a local"
+      ],
+      "still_differs": "the target keeps the loaded message type in the register it passes as the call's third argument and compares that register, while every build folds the compared constant into that argument and compares the field in memory instead",
+      "suspected_cause": "the original translation unit stopped the pinned compiler propagating the compared constant into the call's argument, so the load-then-compare shape is not reachable from the spellings tested",
+      "best_similarity": 77.4,
+      "similarity_basis": "aligned_matching_bytes 48 of 62",
+      "model": "qwen3.8-flash-next-unsloth-ud-q4_k_xl",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/116ede0.cpp"
+      }
     }
   ]
 }
