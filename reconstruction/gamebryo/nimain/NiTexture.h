@@ -1,4 +1,5 @@
-// Source exposure: mixed (names and declarations from community headers; base classes, sizes and
+// Source exposure: mixed (names and declarations from community headers; base classes, sizes and the compared functions from the pinned image).
+// Code origin: original reconstruction from the pinned image listing, with names and declarations from the community headers named below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiTexture: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // NiTexture::Unk_28, NiTexture::~NiTexture: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -14,8 +15,9 @@ class NiTexture : public NiObject
 public:
     NiTexture();
     virtual void Unk_28(std::uint32_t& a_arg1, std::uint32_t& a_arg2, std::uint32_t& a_arg3, std::uint32_t& a_arg4);  // compared: 0xf05970
-    // Keep the complete destructor as a separate call, matching the engine's out-of-line cleanup.
-    __declspec(noinline) virtual ~NiTexture();  // compared: 0xef3ea0 (scalar deleting destructor)
+    // Declared only. The scalar deleting destructor, RVA 0xef3ea0, is compared in contrib_nitexture/NiTexture.cpp,
+    // not in this unit.
+    virtual ~NiTexture();
 
     // TODO members: replace part of the padding with the members the bodies read,
     // keeping every offset and the size check true.

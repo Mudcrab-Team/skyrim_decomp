@@ -22,6 +22,7 @@
 #include <cstdint>
 #include <intrin.h>
 
+#ifndef SKYRIM_NIOBJECT_NIREF
 // An intrusively reference-counted engine object.
 class NiRefObject
 {
@@ -54,6 +55,7 @@ public:
     std::uint32_t unk0C;               // 0C
 };
 static_assert(sizeof(NiRefObject) == 0x10, "NiRefObject size");
+#endif
 
 // A smart pointer that holds one reference to its object.
 template <class T>
