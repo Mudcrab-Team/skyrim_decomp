@@ -7,9 +7,6 @@
 // 0x7ee680 Hazard::Revert
 #include "Hazard_7ee680.h"
 
-// Same invalid-reference sentinel the rest of the tree already reads at this address.
-extern std::uint32_t g_invalidRefHandle219e55c;
-
 // Resets the base object, then clears the hazard state the constructor left behind: the owner
 // reference, the lifetime counters and the magnitude, both timers and the flag word, releasing the
 // attached light and stopping the looping sound.

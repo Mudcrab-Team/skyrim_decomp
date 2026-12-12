@@ -8,6 +8,7 @@
 
 namespace
 {
+// PutScalar: GUESS(low); a file-local helper with no RVA of its own, reached from the compared function
 // Writes one four-byte scalar through the output stream's own callback, advancing the stream
 // position by the byte count the callback reports.
 inline void PutScalar(NiBinaryStream* output, const void* field, std::uint32_t bytes)

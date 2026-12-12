@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiCapsuleBV: GUESS(low)
 // NiCapsuleBV::Func1_140CA1950: CRASHLOGGER_PDB(59818@2026.10.24)
-// unk08, unk14, unk20, unknown24, unk3C, WriteScalar: GUESS(low); storage names invented for the measured member offsets
+// unk08, unk14, unk20, unknown24, unk3C, PutScalar: GUESS(low); storage names invented for the measured member offsets
 #pragma once
 
 #include <cstdint>

@@ -4,12 +4,15 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Hazard, Hazard::Revert, Hazard::age, Hazard::lifetime, Hazard::TargetTimer, Hazard::Radius, Hazard::magnitude, Hazard::flags, BSSoundHandle, BSSoundHandle::Stop, NiLight, NiPointer: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESForm, TESObjectREFR, BGSLoadFormBuffer, NiLight::DeleteThis, RefCountedHandle: STANDIN CRASHLOGGER_PDB(59818@2026.10.24) GUESS(low)
-// Hazard::OwnerActorRefHandle, Hazard::light, Hazard::sound, Hazard::hazard, Hazard::unk98, g_invalidRefHandle219e55c: GUESS(low); the PDB object is eight bytes shorter than the target and carries two unexplained eight-byte gaps, so these members follow the offsets the target body touches rather than the PDB order
+// Hazard::OwnerActorRefHandle, Hazard::light, Hazard::sound, Hazard::hazard, Hazard::unk98, g_invalidRefHandle219e55c: GUESS(low); these members follow the offsets the target body touches
 #pragma once
 
 #include <intrin.h>
 #include <cstddef>
 #include <cstdint>
+
+// Same invalid-reference sentinel the rest of the tree already reads at this address.
+extern std::uint32_t g_invalidRefHandle219e55c;
 
 class BGSLoadFormBuffer;
 class BGSHazard;

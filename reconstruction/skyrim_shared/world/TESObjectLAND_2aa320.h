@@ -13,6 +13,9 @@
 #include <cstddef>
 #include "declarations/TESForm.h"
 
+// The 32-bit record code this method compares the group header against.
+extern std::uint32_t g_tes4RecordType;
+
 struct FORM
 {
     std::uint32_t form;            // 00

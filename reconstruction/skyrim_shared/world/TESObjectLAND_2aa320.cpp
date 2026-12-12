@@ -10,8 +10,6 @@
 // Adapted bodies: TESObjectLAND::BelongsInGroup, switch shape only; labels and callees checked against the pinned listing
 #include "TESObjectLAND_2aa320.h"
 
-extern std::uint32_t g_tes4RecordType;
-
 // Take a group header for this land when it names the record code, then decide by its label: the
 // cell-children labels are settled here against the parent cell's ID, any other label asks that cell.
 bool TESObjectLAND::BelongsInGroup(FORM* a_form, bool a_allowParentGroups, bool a_currentOnly)

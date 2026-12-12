@@ -15,6 +15,7 @@ void ModelReferenceEffect::PostChangeAnimationManager(
     BSTSmartPointer<BSAnimationGraphManager> manager;
     Actor* target = GetTargetActor();
     if (target) {
+        // RULE-EXCEPTION: R4, Actor is only forward-declared in this unit, so the base subobject cannot be named; the target body adds 0x38 to reach the IAnimationGraphManagerHolder base
         auto* holder = reinterpret_cast<IAnimationGraphManagerHolder*>(reinterpret_cast<std::uintptr_t>(target) + 0x38);
         if (holder->GetAnimationGraphManagerImpl(manager)) {
             if (a_arg1.ptr) {
