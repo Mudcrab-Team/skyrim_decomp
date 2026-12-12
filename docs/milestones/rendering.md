@@ -145,7 +145,7 @@ The PR bot refreshes this block and the tracking and task issue bodies during ho
 
 <!-- inventory:start -->
 
-Build `sse-steam-1-7-104`. The published queue lists 18868 of 18868 ready functions. Matched functions come from `data/progress.json`, and functions under 17 open claim issues are counted as claimed.
+Build `sse-steam-1-7-104`. The published queue lists 18868 of 18868 ready functions. Matched functions come from `data/progress.json`, and functions under 15 open claim issues are counted as claimed.
 
 | Workstream | Known | Matched | Matched % | Claimed | Ready | Waiting | Unlisted | Open bytes |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -155,7 +155,7 @@ Build `sse-steam-1-7-104`. The published queue lists 18868 of 18868 ready functi
 | D: Image space, sky, water system | 797 | 732 | 91.8% | 11 | 5 | 49 | 0 | 51559 |
 | E: Shadows | 133 | 107 | 80.5% | 1 | 0 | 25 | 0 | 41429 |
 | **Total A-E** | 2227 | 1826 | 82.0% | 33 | 49 | 319 | 0 | 227048 |
-| Adjacent, not assigned | 1136 | 747 | 65.8% | 15 | 54 | 320 | 0 | 149661 |
+| Adjacent, not assigned | 1136 | 747 | 65.8% | 16 | 53 | 320 | 0 | 149629 |
 
 Known counts functions named in the CrashLogger tables or `data/progress.json`. Ready counts available functions in the published queue. Waiting covers give-ups, functions of unknown size and functions absent from the portion of the queue with complete coverage. Unlisted marks unknown readiness when the queue has incomplete coverage or is unavailable. Open bytes sum the sizes of the Ready, Waiting and Unlisted functions.
 
@@ -380,7 +380,7 @@ Scope: listed for context, owned by the general rounds.
 | Group | Known | Matched | Claimed | Ready | Waiting | Unlisted | Main blocker | Unit area |
 |---|---:|---:|---:|---:|---:|---:|---|---|
 | X1 Particle systems and emitters | 666 | 468 | 12 | 33 | 153 | 0 | absent from the ready queue (146) | gamebryo |
-| X2 Scaleform UI renderer | 49 | 7 | 0 | 12 | 30 | 0 | absent from the ready queue (30) | bsscaleform |
+| X2 Scaleform UI renderer | 49 | 7 | 1 | 11 | 30 | 0 | absent from the ready queue (30) | bsscaleform |
 | X3 Game cameras and camera states | 163 | 108 | 1 | 4 | 50 | 0 | absent from the ready queue (47) | skyrim |
 | X4 Render-related forms, decals, effects, grass and LOD | 258 | 164 | 2 | 5 | 87 | 0 | absent from the ready queue (85) | skyrim_shared |
 
@@ -452,7 +452,7 @@ Scope: listed for context, owned by the general rounds.
 | Scaleform::Render::Text::DocView | X2 | 15 | 1 | 0 | 0 | 14 | 0 | 0 |
 | Scaleform::Render::Text | X2 | 6 | 1 | 0 | 1 | 4 | 0 | 0 |
 | Scaleform::Render::Text::ParagraphFormat | X2 | 4 | 0 | 0 | 2 | 2 | 0 | 0 |
-| Scaleform::Render::Text::Highlighter | X2 | 3 | 0 | 0 | 2 | 1 | 0 | 0 |
+| Scaleform::Render::Text::Highlighter | X2 | 3 | 0 | 1 | 1 | 1 | 0 | 0 |
 | Scaleform::Render::Text::HighlighterRangeIterator | X2 | 2 | 0 | 0 | 2 | 0 | 0 | 0 |
 | Scaleform::Render::Text::Paragraph | X2 | 2 | 0 | 0 | 1 | 1 | 0 | 0 |
 | Scaleform::Render::Text::TextFormat | X2 | 2 | 1 | 0 | 0 | 1 | 0 | 0 |
