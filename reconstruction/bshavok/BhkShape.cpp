@@ -1,6 +1,6 @@
 // Source exposure: mixed (community declarations; sibling body; CrashLogger PDB names; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; the comparison shape follows the
-// accepted BSMultiBoundCapsule::IsEqual unit.
+// Code origin: the comparison shape follows the accepted BSMultiBoundCapsule::IsEqual unit; the
+// comparison body is adapted from the CC0 sibling cited below.
 // SPDX-License-Identifier: CC0-1.0
 // IsEqual: CRASHLOGGER_PDB(59818@2026.10.24); name hint, not evidence
 // body: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); adapted comparison body, name not taken from it

@@ -1,6 +1,6 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; the comparison shape follows the
-// accepted BSMultiBoundCapsule::IsEqual unit, and the body follows the CC0 sibling shape noted below.
+// Code origin: the comparison shape follows the accepted BSMultiBoundCapsule::IsEqual unit; the
+// comparison body is adapted from the CC0 sibling cited below.
 // SPDX-License-Identifier: CC0-1.0
 // BhkCompressedMeshShape: STANDIN GUESS(low); local name for bhkCompressedMeshShape
 // The class is a stand-in without its bases; the two virtual slots it declares are not the image's slot numbers.
