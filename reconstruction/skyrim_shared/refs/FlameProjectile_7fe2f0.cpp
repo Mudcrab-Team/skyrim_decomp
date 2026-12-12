@@ -1,4 +1,5 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB hints).
+// SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction from the pinned image listing.
 // 0x7fe2f0 FlameProjectile::sub_14074FE30
 // Adapted bodies: none

@@ -1,4 +1,5 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB hints).
+// SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction from the pinned image listing.
 // FlameProjectile, sub_14074FE30: CRASHLOGGER_PDB(59818@2026.10.24); placeholder name only, class kept
 // NiPoint3, hkVector4, bhkSimpleShapePhantom, shapePhantom, SetPosition: GUESS(low); the member

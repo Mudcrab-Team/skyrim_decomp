@@ -25,12 +25,12 @@ public:
         if (old != a_object) {
             if (a_object) {
                 // atomic reference count increment, as in the community retain path
-                _InterlockedIncrement(reinterpret_cast<volatile long*>(&a_object->_refCount));
+                _InterlockedIncrement(reinterpret_cast<volatile long*>(&a_object->_refCount));  // volatile: the interlocked intrinsics take a volatile long pointer
             }
             _ptr = a_object;
             if (old) {
                 // atomic reference count decrement, as in the community release path
-                const long count = _InterlockedDecrement(reinterpret_cast<volatile long*>(&old->_refCount));
+                const long count = _InterlockedDecrement(reinterpret_cast<volatile long*>(&old->_refCount));  // volatile: the interlocked intrinsics take a volatile long pointer
                 if (count == 0) {
                     old->DeleteThis();
                 }
@@ -43,7 +43,7 @@ public:
     {
         if (T* const obj = _ptr) {
             // atomic reference count decrement, as in the community release path
-            const long count = _InterlockedDecrement(reinterpret_cast<volatile long*>(&obj->_refCount));
+            const long count = _InterlockedDecrement(reinterpret_cast<volatile long*>(&obj->_refCount));  // volatile: the interlocked intrinsics take a volatile long pointer
             if (count == 0) {
                 obj->DeleteThis();
             }

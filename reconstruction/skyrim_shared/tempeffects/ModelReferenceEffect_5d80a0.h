@@ -47,7 +47,7 @@ public:
 
 struct BSIntrusiveRefCounted
 {
-    volatile long refCount;  // 00, atomic refcount changed with interlocked operations
+    volatile long refCount;  // 00; volatile: the reference count is updated through interlocked operations
 };
 
 // Minimal smart pointer: holds one intrusive ref and releases it on replacement/destruction.

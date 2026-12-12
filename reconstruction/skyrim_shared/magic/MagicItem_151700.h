@@ -23,9 +23,9 @@ struct MagicItemEffects
 {
     void** data;             // 58
     std::uint32_t capacity;  // 60
-    std::uint32_t pad64;     // 64
+    std::uint32_t unknown64; // 64
     std::uint32_t count;     // 68
-    std::uint32_t pad6c;     // 6c
+    std::uint32_t unknown6c; // 6c
 };
 static_assert(sizeof(MagicItemEffects) == 0x18, "effects block size");
 static_assert(offsetof(MagicItemEffects, data) == 0x00, "effects data offset");

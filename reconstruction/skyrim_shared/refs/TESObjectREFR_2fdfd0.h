@@ -18,7 +18,7 @@ class BSAnimationGraphManager
 public:
     virtual ~BSAnimationGraphManager();
 
-    volatile long refCount;  // 08
+    volatile long refCount;  // 08; volatile: released through an interlocked decrement, so the compiler must not cache it
 };
 
 // Intrusive reference counted pointer; the last release runs the pointee's deleting destructor.
