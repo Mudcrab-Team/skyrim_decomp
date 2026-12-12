@@ -9,13 +9,14 @@
 #include "NiTransformInterpolator_f63c00.h"
 
 // The guard asks the interpolator's own vftable for the channel's key count. Slot 0x1D0 is the
-// key-count query of the key-based interpolator chain; the query answers in EAX with 0 for a channel
-// that carries no keys, so the call is spelled with a 32-bit result and the channel forwarded as is.
+// key-count query of the key-based interpolator chain; a channel that carries no keys reports zero,
+// so the call is spelled with a 32-bit result and the channel forwarded as is.
 // The slot is re-read from the object on every path because the call may replace the table.
 namespace
 {
     using KeyCountQuery = std::uint32_t (*)(const void*, std::uint16_t);
 
+    // QueryChannelKeyCount: GUESS(low); inline helper reached from the compared function 0xf63c00, so it carries no line of its own
     inline std::uint32_t QueryChannelKeyCount(const void* a_object, std::uint16_t a_channel)
     {
         void* const* const vftable = *static_cast<void* const* const*>(a_object);

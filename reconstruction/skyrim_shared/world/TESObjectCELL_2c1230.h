@@ -32,6 +32,7 @@ class NiTObjectArray
 public:
     // Returns null instead of reading when the slot is past the live objects; that null then
     // leaves the caller's own null test to skip the node.
+    // GetAt: inline helper reached from the compared function 0x2c1230, so it carries no line of its own
     NiAVObject* GetAt(std::uint16_t a_index) const
     {
         return a_index < liveSize ? _data[a_index] : nullptr;

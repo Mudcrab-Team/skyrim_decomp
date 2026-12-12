@@ -17,6 +17,7 @@ class ReferenceEffectController;
 class BSFixedString
 {
 public:
+    // operator==: inline helper reached from the compared function 0x5d7770, so it carries no line of its own
     friend bool operator==(const BSFixedString& a_lhs, const BSFixedString& a_rhs) { return a_lhs._data == a_rhs._data; }
 
     const char* _data;  // 00

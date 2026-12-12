@@ -21,12 +21,12 @@ namespace MagicSystem
     };
 }
 
-// The validator this entry point forwards to: it fills the reason out-parameter and answers in AL.
+// The validator this entry point forwards to: it fills the reason out-parameter and reports whether the cast is allowed.
 bool CheckCastImpl(MagicItem* a_spell, Effect* a_effect, MagicSystem::CannotCastReason* a_reason);
 
 class PlayerCharacter
 {
 public:
-    // compared: 0x749510; named by the CrashLogger PDB for a PlayerCharacter* this; answers in AL
+    // compared: 0x749510; named by the CrashLogger PDB for a PlayerCharacter* this; reports a yes/no verdict
     bool CheckCast_1406A2060(MagicItem* a_spell, Effect* a_effect, MagicSystem::CannotCastReason& a_reason);
 };
