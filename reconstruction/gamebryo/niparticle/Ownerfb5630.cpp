@@ -6,7 +6,6 @@
 // Adapted bodies: none
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0xfb5630 Ownerfb5630::Functionfb5630
-// CI hash: 0xfb5630 ?Functionfb5630@Ownerfb5630@@SAPEAVNiObject@@XZ
 #include "Ownerfb5630.h"
 #include "bscore/AutoMemContext.h"
 

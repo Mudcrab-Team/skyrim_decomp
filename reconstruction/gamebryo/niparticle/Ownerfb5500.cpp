@@ -6,7 +6,6 @@
 // Adapted bodies: none
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0xfb5500 Ownerfb5500::CreateClone
-// CI hash: 0xfb5500 ?CreateClone@Ownerfb5500@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z
 #include "Ownerfb5500.h"
 #include "bscore/AutoMemContext.h"
 

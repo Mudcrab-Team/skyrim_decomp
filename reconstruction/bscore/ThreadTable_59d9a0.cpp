@@ -3,7 +3,6 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
 // 0x59d9a0 ThreadTable_59d9a0::ThreadTable_59d9a0
-// CI hash: 0x59d9a0 ??0ThreadTable_59d9a0@@QEAA@I@Z
 #include "ThreadTable_59d9a0.h"
 #include "AutoMemContext.h"
 

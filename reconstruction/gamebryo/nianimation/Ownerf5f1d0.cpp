@@ -3,7 +3,6 @@
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none
 // 0xf5f1d0 Ownerf5f1d0::Functionf5f1d0
-// CI hash: 0xf5f1d0 ?Functionf5f1d0@Ownerf5f1d0@@QEAAPEAUBSBlendTreadTransfInterpolator@@G@Z
 #include "Ownerf5f1d0.h"
 
 // Returns the interpolator at a_index in the array at BlendInterpsA, with no bounds check.

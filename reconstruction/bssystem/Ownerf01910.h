@@ -20,4 +20,4 @@ public:
     StreamBuffer*        buffer;
     std::uint64_t        streamPos;
 };
-static_assert(offsetof(Ownerf01910, streamPos) == 0x30, "streamPos offset");
+static_assert(offsetof(Ownerf01910, streamPos) == 0x30, "stream position offset");

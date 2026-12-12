@@ -1,7 +1,12 @@
-// Source exposure: mixed (community headers; the pinned image listing; CrashLogger PDB names).
-// Code origin: original; the listing and community declarations only. Stamped as a twin of matched 0x1a1830 (bsmain/TES): source copied, names replaced by placeholders.
-// Adapted bodies: none
+// Source exposure: mixed (target listing; community headers; CrashLogger PDB names; symbol files; anonymous sibling and unverified names).
+// Code origin: adapted in part; original declarations, except the members named in the Adapted bodies line. Stamped as a twin of matched 0x1a1830 (bsmain/TES): source copied, names replaced by placeholders.
+// Adapted bodies: TES::GetLandMaterialType, TES::ResumeMasterFileLoads and TES::CancelMasterFileLoads (fo4-private@1b765c70, author-permission).
+// TES::GetLandMaterialType, TES::ResumeMasterFileLoads, TES::CancelMasterFileLoads: SIBLING(fo4-private@1b765c70, author-permission)
+// TESWorldSpace::GetWorldTerrainManager: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: fo4-private@1b765c70 src/Shared/FileIO/TES.cpp:158 (TES::GetLandMaterialType)
+// Sibling source: fo4-private@1b765c70 src/Shared/FileIO/TES.cpp:702 (TES::ResumeMasterFileLoads)
+// Sibling source: fo4-private@1b765c70 src/Shared/FileIO/TES.cpp:695 (TES::CancelMasterFileLoads)
 // NiPoint3, TESLandTexture, coord: GUESS(low)
 // TESWorldSpace: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GridCellArray, TESObjectCELL, TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -9,6 +14,9 @@
 // GetLandMaterialType, GetLandTexture, worldSpace, unknown00, unknown80, unknown135, unk12C, unknownD8: GUESS(low) STANDIN
 #pragma once
 #include "TES.h"
+#include "../bscore/BSSpinLock.h"
+
+extern BSSpinLock g_havokUpdateLock_7815b0;
 
 class Owner7815b0 {
 public:

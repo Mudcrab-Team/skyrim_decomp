@@ -6,6 +6,12 @@
 // CI hash: 0x10ca950 ??_GObj10ca950@@UEAAPEAXI@Z
 #include "Obj10ca950.h"
 
+// Not compared: defined so that the compiler emits the vftable and, beside it, the
+// deleting destructor that is compared (cookbook rule 14).
+Obj10ca950::Obj10ca950()
+{
+}
+
 // Destroys Obj10ca950 and frees fixed-size storage through the TLS memory router.
 Obj10ca950::~Obj10ca950()
 {

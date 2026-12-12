@@ -3,7 +3,6 @@
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none
 // 0xfe4af0 Ownerfe4af0::~Ownerfe4af0
-// CI hash: 0xfe4af0 ??1Ownerfe4af0@@UEAA@XZ
 #include "Ownerfe4af0.h"
 
 // Closes the stream if one is attached; the base destructor then releases it and the name.

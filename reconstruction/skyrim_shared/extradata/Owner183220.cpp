@@ -3,7 +3,6 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
 // 0x183220 Owner183220::~Owner183220
-// CI hash: 0x183220 ??1Owner183220@@UEAA@XZ
 #include "Owner183220.h"
 
 // guess: same compiled code as matched 0x182dc0 apart from relocated fields; its role here is not established.

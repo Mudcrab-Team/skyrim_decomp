@@ -5,7 +5,7 @@
 // 0xce9050 Ownerce9050::~Ownerce9050
 #include "Ownerce9050.h"
 
-// Releases the heap's virtual memory region; the compiler also emits the scalar deleting destructor at 0xce9140.
+// Releases the heap's virtual memory region; the compiler also emits the scalar deleting destructor at 0xce9050.
 Ownerce9050::~Ownerce9050()
 {
     if (memoryBase != nullptr) {

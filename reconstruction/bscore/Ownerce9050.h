@@ -2,7 +2,6 @@
 // Code origin: all 11 compared ZeroOverheadHeap functions are original reconstructions from the pinned image listing; declarations from CommonLibSSE-NG, additional names from CrashLogger PDB; helper BSSpinLock::Lock/Unlock follow the in-tree MIT form from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp. Stamped as a twin of matched 0xce8c20 (bscore/ZeroOverheadHeap): source copied, names replaced by placeholders.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: BSSpinLock::Lock and BSSpinLock::Unlock follow CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp:26 and :55 (MIT); no compared ZeroOverheadHeap function body is adapted.
-// Base form: local stand-ins (IMemoryHeap, IMemoryStore, IMemoryStoreBase have no shared C++ virtual header).
 // MEM_CONTEXT, MemoryStats, MemoryStats::name, HeapStats, BSSpinLock: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // IMemoryHeap::IMemoryHeap: GUESS(low) STANDIN
 // Ownerce9050: GUESS(low) STANDIN

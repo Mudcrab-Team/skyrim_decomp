@@ -6,7 +6,6 @@
 // Adapted bodies: none
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0xf69540 Ownerf69540::CreateClone
-// CI hash: 0xf69540 ?CreateClone@Ownerf69540@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z
 #include "Ownerf69540.h"
 #include "bscore/AutoMemContext.h"
 

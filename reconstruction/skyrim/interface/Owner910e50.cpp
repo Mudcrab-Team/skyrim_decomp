@@ -3,7 +3,6 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
 // 0x910e50 Owner910e50::Function910e50
-// CI hash: 0x910e50 ?Function910e50@Owner910e50@@QEAAXXZ
 #include "Owner910e50.h"
 
 // Displays the menu's Scaleform movie and renders the 3D inventory preview when a movie is present.

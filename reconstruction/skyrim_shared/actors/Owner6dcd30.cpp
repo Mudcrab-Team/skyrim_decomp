@@ -3,7 +3,6 @@
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none
 // 0x6dcd30 Owner6dcd30::Function6dcd30
-// CI hash: 0x6dcd30 ?Function6dcd30@Owner6dcd30@@QEAAXPEAVActor@@PEAVSpellItem@@PEAVBGSEquipSlot@@@Z
 #include "Owner6dcd30.h"
 
 // Equips a spell on an actor, falling back to the default equip slot when none is provided.

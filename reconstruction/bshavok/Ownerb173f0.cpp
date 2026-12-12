@@ -3,7 +3,6 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none.
 // 0xb173f0 Ownerb173f0::Functionb173f0
-// CI hash: 0xb173f0 ?Functionb173f0@Ownerb173f0@@SAPEAV1@XZ
 #include "Ownerb173f0.h"
 #include <new>
 

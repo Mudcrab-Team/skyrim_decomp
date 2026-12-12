@@ -16,7 +16,7 @@ public:
     // Takes a new text colour; the rendered text is dropped so it is drawn again in that colour.
     void Function1608550(const NiColorA& newColor);
 
-    // Lets go of the rendered text.
+    // Lets go of the rendered text (defined outside this unit).
     void DropRenderedText()
     {
         if (renderedText) {

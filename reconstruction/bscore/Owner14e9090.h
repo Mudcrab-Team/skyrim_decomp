@@ -1,7 +1,7 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB size; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; bases and member names as labelled below and in the included leaf node header. Stamped as a twin of matched 0x14e98d0 (bscore/BSTreeNode_14e98d0): source copied, names replaced by placeholders.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Owner14e9090: CRASHLOGGER_PDB(59818@2026.10.24)
+// Owner14e9090 size: CRASHLOGGER_PDB(59818@2026.10.24); 0x1B8 bytes, as in the generated layout
 // Function14e9090, Owner14e9090: GUESS(low) STANDIN
 #pragma once
 #include "BSTreeNode_14e98d0.h"

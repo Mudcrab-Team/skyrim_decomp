@@ -5,6 +5,12 @@
 // CI hash: 0x1069980 ??_GObj1069980@@UEAAPEAXI@Z
 #include "Obj1069980.h"
 
+// Not compared: defined so that the compiler emits the vftable and, beside it, the
+// deleting destructor that is compared (cookbook rule 14).
+Obj1069980::Obj1069980()
+{
+}
+
 // Destroys Obj1069980; the PDB name and prototype void(hkpWorldExtension*) disagree with
 // the observed scalar deleting destructor freeing through the TLS memory router.
 Obj1069980::~Obj1069980()

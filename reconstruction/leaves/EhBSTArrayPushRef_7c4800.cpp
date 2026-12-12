@@ -2,7 +2,6 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB function boundaries; CrashLogger PDB names; CommonLibSSE-NG declarations).
 // Code origin: original reconstruction from pinned-image container patterns. Adapted bodies: none. Stamped as a twin of matched 0x201ba0 (leaves/EhBSTArrayPushRef): source copied, names replaced by placeholders.
 // 0x7c4800 EhBSTArrayPushRef::Host_7c4800::PushRef
-// CI hash: 0x7c4800 ?PushRef@Host_7c4800@EhBSTArrayPushRef@@QEAAIPEAURef_7c4800@2@@Z
 #include "EhBSTArrayPushRef_7c4800.h"
 
 // Append refcounted pointer (refCount +0x8) to BSTArray.

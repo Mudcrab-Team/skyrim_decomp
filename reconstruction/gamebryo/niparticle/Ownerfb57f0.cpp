@@ -6,7 +6,6 @@
 // Adapted bodies: none
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0xfb57f0 Ownerfb57f0::Functionfb57f0
-// CI hash: 0xfb57f0 ?Functionfb57f0@Ownerfb57f0@@SAPEAVNiObject@@XZ
 #include "Ownerfb57f0.h"
 #include "bscore/AutoMemContext.h"
 
