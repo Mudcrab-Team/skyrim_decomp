@@ -12,7 +12,7 @@ class Owner14e8880 : public BSFadeNode
 {
 public:
     // Scene nodes come from the game heap, whose singleton is initialised on first use.
-    static void* operator new(std::size_t a_size) throw()
+    static void* operator new(std::size_t a_size)
     {
         if (g_memoryManagerState369ac98 != 2) {
             InitHeap_cde810(&g_memoryManager369a810, &g_memoryManagerState369ac98);

@@ -1,6 +1,5 @@
 // Source exposure: mixed (local binary analysis and public names; CommonLibSSE-NG declarations; community declarations; sibling symbol-file names).
 // Code origin: Stamped as a twin of matched 0xf69680 (gamebryo/nianimation/NiTransformController_f69680): source copied, names replaced by placeholders.
-// Origin: {"generator_family":"const-return","generator_version":"2","name_source":{"confidence":"medium","kind":"public","repository":"meh321/AddressLibraryDatabase","revision":"0379cb6fdaa0d68e69ef9ad1a2d39caa6611ac91","source":"meh321"},"template_digest":"df32415c55896040a11705484c0f0da5801925ec042c4cc3a23c954179756459"}
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none. Body synthesized from the bounded leaf template.
 // ObjectBasef69680, a_size: GUESS(low) STANDIN; the direct base, whose constructor is out of line, standing for the leading whole object, which the stub left undeclared

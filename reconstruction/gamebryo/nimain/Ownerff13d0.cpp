@@ -2,7 +2,6 @@
 // Code origin: adapted from the cited sibling body; the kind-of walk follows the merged unit NiAVObject.cpp. Stamped as a twin of matched 0xff19f0 (gamebryo/nimain/BSFadeNode_ff19f0): source copied, names replaced by placeholders.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: the body shape of GetBoundExtraData (a result cleared first, an explicit null branch, then the kind-of test) follows momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nimain/niintegersextradata_ob1_variant.cpp:138 (CC0-1.0); no name taken from it.
-// Functionff13d0: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // 0xff13d0 Ownerff13d0::Functionff13d0
 // CI hash: 0xff13d0 ?Functionff13d0@Ownerff13d0@@SAPEAVBSBound@@PEAVNiAVObject@@@Z
 #include "Ownerff13d0.h"
