@@ -49,6 +49,7 @@ ActiveEffect* MagicTarget::Function5d2f30(std::uint16_t a_word)
     return visitor.result;
 }
 
+// 0x5d3fb0 Sub5d2f30Visitor::Accept
 // Accept: OBSERVED; the visitor's own slot in the vtable the 0x5d2f30 body builds. Records the
 // first effect whose word at 0x84 matches the visitor's and continues otherwise.
 std::uint32_t Sub5d2f30Visitor::Accept(ActiveEffect* effect)
@@ -56,7 +57,7 @@ std::uint32_t Sub5d2f30Visitor::Accept(ActiveEffect* effect)
     if (!effect) {
         return 1;
     }
-    if (*reinterpret_cast<std::uint16_t*>(reinterpret_cast<std::uint8_t*>(effect) + 0x84) == word) {
+    if (effect->field84 == word) {
         result = effect;
         return 0;
     }

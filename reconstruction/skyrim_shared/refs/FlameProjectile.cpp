@@ -26,13 +26,5 @@ void FlameProjectile::sub_14073F8F0()
 }
 
 
-// Code origin: original reconstruction from the pinned image listing
-// Sets the missile form type and clears the impact result and the trailing byte.
-// Not compared: MissileProjectile's constructor is matched at 0x7f2020 in its own unit; this body
-// stays only because the class is declared here.
-MissileProjectile::MissileProjectile()
-{
-    formType = static_cast<FormType>(0x3F);
-    impactResult = 0;
-    unk1E4 = 0;
-}
+// MissileProjectile's constructor is defined and matched at 0x7f2020 in its own unit.
+

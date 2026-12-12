@@ -177,6 +177,7 @@ public:
 struct LoadFormState {
     std::uint8_t padding00[0x15];  // 00
     std::uint8_t unk15;           // 15
+    std::uint8_t unk16;           // 16
 };
 LoadFormState* Function3e1610(TESQuestStage* a_stage, std::uint8_t a_type);
 
@@ -184,7 +185,7 @@ LoadFormState* Function3e1610(TESQuestStage* a_stage, std::uint8_t a_type);
 // link to the next entry of the same bucket.
 struct QuestScatterEntry {
     std::uint32_t       key;    // 00
-    std::uint32_t       pad04;  // 04
+    std::uint32_t       unknown04;  // 04
     void*               value;  // 08
     QuestScatterEntry*  next;   // 10
 };
@@ -192,11 +193,11 @@ static_assert(sizeof(QuestScatterEntry) == 0x18, "scatter entry size");
 
 // Members of the alias table at this+0xA0 read by the lookup at RVA 0x3d8610.
 struct QuestScatterTable {
-    std::uint8_t        pad00[0x0C];  // 00
+    std::uint8_t        unknown00[0x0C];  // 00
     std::uint32_t       capacity;     // 0C
-    std::uint8_t        pad10[0x08];  // 10
+    std::uint8_t        unknown10[0x08];  // 10
     QuestScatterEntry*  sentinel;     // 18
-    std::uint8_t        pad20[0x08];  // 20
+    std::uint8_t        unknown20[0x08];  // 20
     QuestScatterEntry*  entries;      // 28
 };
 static_assert(sizeof(QuestScatterTable) == 0x30, "scatter table size");

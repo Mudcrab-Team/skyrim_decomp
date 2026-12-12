@@ -378,7 +378,7 @@ void TESQuest::Function3d8d30(BSString* a_out, std::uint16_t a_index, bool a_fla
             if (!state) {
                 return;
             }
-            if (reinterpret_cast<std::uint8_t*>(state)[0x16] == 0) {
+            if (state->unk16 == 0) {
                 return;
             }
             a_out->Set(Function3e1cd0(state, this), 0);

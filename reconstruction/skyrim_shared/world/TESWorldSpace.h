@@ -19,7 +19,7 @@
 // TESWorldSpace::IsParentForm, TESForm::IsParentForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slot 34 of TESForm
 // TESWorldSpace::ClearData: CRASHLOGGER_PDB(59818@2026.10.24); name and size from the PDB, body from the pinned listing
 // BSPortalGraph, portalGraph, NiPointer<BSPortalGraph>: CRASHLOGGER_PDB(59818@2026.10.24)
-// Function30fa00, unknown138, unknown140, g_heapGuard369ac98, g_heapState369a810, HeapEnsure_cde810, HeapFree_cde6a0, ReleaseHeapBlock: GUESS(low); callees and globals named by the addresses in the listing
+// Function30fa00, unknown138, unknown140, g_heapGuard369ac98, g_heapState369a810, HeapEnsure_cde810, HeapFree_cde6a0: GUESS(low); callees and globals named by the addresses in the listing
 // maxHeightData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
@@ -55,7 +55,7 @@ struct BSString {
     char*         data;      // 00
     std::uint16_t size;      // 08
     std::uint16_t capacity;  // 0A
-    std::uint32_t pad0C;     // 0C
+    std::uint32_t unknown0C;  // 0C
 };
 static_assert(sizeof(BSString) == 0x10, "layout");
 
@@ -149,7 +149,7 @@ public:
     std::uint32_t formID;            // 14
     std::uint16_t inGameFormFlags;   // 18
     std::uint8_t  formType;          // 1A
-    std::uint8_t  pad1B[5];          // 1B
+    std::uint8_t  unknown1B[5];      // 1B
 };
 static_assert(sizeof(TESForm) == 0x20, "layout");
 
@@ -176,6 +176,9 @@ public:
         }
     }
 
+    // volatile: the counted object is destroyed when the count reaches zero, so the decrement must
+    // re-read the word rather than act on a cached copy; the bodies that build and release this
+    // object are the evidence, no other unit writes it
     volatile long useCount;  // 08
 };
 static_assert(offsetof(BSPortalGraph, useCount) == 0x8, "reference count sits at 08");
@@ -192,14 +195,7 @@ extern std::uint8_t  g_heapState369a810[1];
 void HeapEnsure_cde810(void* a_heap, std::uint32_t* a_state);
 void HeapFree_cde6a0(void* a_heap, void* a_block, bool a_aligned);
 
-// Returns a block to the game heap, making sure the heap is set up first.
-inline void ReleaseHeapBlock(void* a_block) noexcept
-{
-    if (g_heapGuard369ac98 != 2u) {
-        HeapEnsure_cde810(g_heapState369a810, &g_heapGuard369ac98);
-    }
-    HeapFree_cde6a0(g_heapState369a810, a_block, false);
-}
+
 
 // TESWorldSpace: EXE_RTTI; class name and base from the image RTTI, 59 primary vftable slots
 // sizeof TESWorldSpace 0x358: OBSERVED; size argument of operator delete in the deleting destructor (slot 0)

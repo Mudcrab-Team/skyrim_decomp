@@ -35,8 +35,11 @@ public:
     void* field58;               // 58
     std::uint8_t unknown60[0x1C]; // 60
     std::uint32_t field7C;       // 7C
+    std::uint32_t unknown80;     // 80
+    std::uint16_t field84;       // 84
 };
 static_assert(offsetof(ActiveEffect, field7C) == 0x7C, "ActiveEffect flags offset");
+static_assert(offsetof(ActiveEffect, field84) == 0x84, "ActiveEffect match word offset");
 
 struct EffectNode
 {

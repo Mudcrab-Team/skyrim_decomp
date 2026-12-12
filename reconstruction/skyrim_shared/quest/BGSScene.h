@@ -36,7 +36,7 @@ public:
     virtual void Activate(BGSScene* a_scene);  // 10 (offset 0x80)
 
     std::uint32_t actorID;    // 08
-    std::uint8_t  pad0C[0x08]; // 0C
+    std::uint8_t  unknown0C[0x08]; // 0C
     std::uint8_t unk14 : 1;    // 14
     std::uint8_t unk14b : 1;   // 14, bit 1
 };
@@ -56,18 +56,18 @@ struct SceneActionArray
 {
     BGSSceneAction** data;      // 00
     std::uint32_t    capacity;  // 08
-    std::uint32_t    pad0C;     // 0C
+    std::uint32_t    unknown0C;  // 0C
     std::uint32_t    size;      // 10
-    std::uint32_t    pad14;     // 14
+    std::uint32_t    unknown14;  // 14
 };
 
 struct SceneUint32Array
 {
     std::uint32_t* data;      // 00
     std::uint32_t  capacity;  // 08
-    std::uint32_t  pad0C;     // 0C
+    std::uint32_t  unknown0C;  // 0C
     std::uint32_t  size;      // 10
-    std::uint32_t  pad14;     // 14
+    std::uint32_t  unknown14;  // 14
 };
 
 // SceneActorVisitor, Visit: GUESS(low); Visit is the direct callee at 0x3a9630, and the
