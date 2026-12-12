@@ -143,14 +143,6 @@ bhkCollisionObject* NiAVObject::GetCollisionObject()
     return IsKindOf(object, &NiRTTI_bhkCollisionObject) ? reinterpret_cast<bhkCollisionObject*>(object) : nullptr;
 }
 
-NiAVObject* NiAVObject::Clone()
-{
-    NiCloningProcess cloning;
-    NiObject* clone = CreateClone(cloning);
-    ProcessClone(cloning);
-    return static_cast<NiAVObject*>(clone);
-}
-
 NiAVObject* NiAVObject::GetBoneFromName(NiAVObject* a_root, const BSFixedString& a_name, bool a_flag)
 {
     NiAVObject* result = nullptr;

@@ -5,7 +5,7 @@
 // BSLightingShaderProperty: EXE_RTTI
 // QShader: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; offset measured
-// pad08, pad40: GUESS(low); storage names invented for the measured member offsets
+// unk08, unk40: GUESS(low); storage names invented for the measured member offsets
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // QMaterialAlpha, material, unk80, materialAlpha: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // InitINISettings: CRASHLOGGER_PDB(59818@2026.10.24)

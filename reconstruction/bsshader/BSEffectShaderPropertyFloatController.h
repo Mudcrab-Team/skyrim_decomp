@@ -18,8 +18,6 @@
 
 // kEffectFloatCtlrIDs: GUESS(low); table of controller-ID strings indexed by the controlled variable
 extern const char* const kEffectFloatCtlrIDs[];
-// gEffectFloatOffsets: GUESS(low); table of controlled float offsets initialized by InitSDM
-extern std::uint32_t gEffectFloatOffsets[];
 
 class ObjectBase157bdf0 : public NiObject
 {
@@ -43,9 +41,6 @@ public:
     // Build an empty object for the stream loader.
     static NiObject* CreateObject();
     static NiObject* CreateStreamObject();
-
-    // InitSDM: CRASHLOGGER_PDB(59818@2026.10.24)
-    static void InitSDM();
 
     const char* GetCtlrID();
 

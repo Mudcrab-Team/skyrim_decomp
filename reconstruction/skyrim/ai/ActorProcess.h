@@ -87,6 +87,9 @@ public:
     virtual void* Function6fe650Target();
 };
 
+// g_tlsUnk768: GUESS(low); the thread-local the scoped-value body saves and restores
+extern thread_local std::uint32_t g_tlsUnk768;
+
 class ActorProcess
 {
 public:

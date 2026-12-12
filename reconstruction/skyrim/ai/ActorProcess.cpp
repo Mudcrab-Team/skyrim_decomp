@@ -109,7 +109,7 @@ struct FormHolder
 // MiddleHighProcessData::unk2B0, MiddleHighProcessData::unk2B8, MiddleHighProcessData::bleedoutAttacker, MiddleHighProcessData::unk32A, MiddleHighProcessData::killQueued: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MiddleHighProcessData::wardState, MiddleHighProcessData::soulTrapped: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // pad000, pad0F4, pad148, pad168, pad178: STANDIN GUESS(low)
-// pad068, pad190, pad21C, pad319, unknown000, unknown0DC, unknown134, unknown13C: STANDIN GUESS(low)
+// pad068, pad190, pad21C, unknown000, unknown0DC, unknown134, unknown13C, unk319: STANDIN GUESS(low)
 // ProcessData::unk60, ProcessData::unk88, ProcessData::unk98, ProcessData::unk188, ProcessData::commandedActor: GUESS(low); the pointer members read by the compared bodies
 // HighProcessData::lastExtDoorActivated, HighProcessData::fadeState, HighProcessData::fadeAlpha, HighProcessData::headTrackTarget, HighProcessData::headTracked: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // HighProcessData::pathLookAtTarget, HighProcessData::unk2D0, HighProcessData::animAction, HighProcessData::breathTimer, HighProcessData::detectionModifier: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -120,21 +120,21 @@ struct FormHolder
 // pad31B, pad320, pad322, pad326, pad32B: STANDIN GUESS(low)
 // Function733f00, Function736230, Function736a30, Function736c00: GUESS(low)
 // Function7022e0, RefCountedTarget, ScopedTlsValue, g_tlsUnk768, unk1E8, unknown1F0: GUESS(low)
-// Function7272c0, BodyPartEntry, BodyPartSub, GetBodyPartArray, GetBodyPartByIndex, GetBoneFromName: GUESS(low)
+// Function7272c0, BodyPartEntry, BodyPartSub, GetBodyPartArray, GetBodyPartByIndex, GetBoneFromName, bodyPart, name, partIndex: GUESS(low)
+// Function7274c0, InventoryChanges, IItemChangeVisitor, VisitWornItems, InventoryEntryData, GetInventoryChanges, WornItemVisitor7274c0: GUESS(low); stand-in types and names for the unnamed inventory visitor the body drives
 // Function727130, SimpleListNode727130, Function5bb090, Function1539e0, unk2FC: GUESS(low)
-extern thread_local std::uint32_t g_tlsUnk768;
 
 struct BodyPartEntry
 {
-    const char*  name;         // 00
-    std::uint8_t pad08[0x75];  // 08
-    std::uint8_t partIndex;    // 7D
+    const char*  name;           // 00
+    std::uint8_t unknown08[0x75];// 08
+    std::uint8_t partIndex;      // 7D
 };
 
 struct BodyPartSub
 {
-    std::uint8_t pad00[0x08];  // 00
-    const char*  name;         // 08
+    std::uint8_t unknown00[0x08];// 00
+    const char*  name;           // 08
 };
 
 BodyPartEntry** GetBodyPartArray(BGSBodyPartData* a_data);

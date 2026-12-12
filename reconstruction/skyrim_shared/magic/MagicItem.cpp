@@ -1,6 +1,7 @@
 // Source exposure: mixed (community headers; the pinned image listing).
 // Code origin: original; the listing and community declarations only
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// 0x146900 MagicItem::IsMagicItem
 // 0x150310 MagicItem::IsValid
 // 0x151b40 MagicItem::Function151b40
 // 0x151c60 MagicItem::Function151c60
@@ -39,8 +40,8 @@ public:
         std::uint64_t raw08 = 0;
         struct
         {
-            std::int32_t index;  // 08
-            std::uint32_t pad0C; // 0C
+            std::int32_t index;      // 08
+            std::uint32_t unknown0C; // 0C
         };
     };
 };
