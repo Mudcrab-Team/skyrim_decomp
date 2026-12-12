@@ -1,0 +1,21 @@
+// Source exposure: mixed (community declarations; sibling body; CrashLogger PDB names; the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing; the comparison shape follows the
+// accepted BSMultiBoundCapsule::IsEqual unit.
+// SPDX-License-Identifier: CC0-1.0
+// IsEqual: CRASHLOGGER_PDB(59818@2026.10.24); name hint, not evidence
+// body: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); adapted comparison body, name not taken from it
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00c80000_o2.cpp:5942 (C8CCC0Derived::bhkRigidBody_IsEqual)
+// Adapted bodies: IsEqual follows the CC0 sibling comparison; the field names are the local bhkShape model.
+// 0x1082df0 BhkShape::IsEqual
+#include "BhkShape.h"
+
+// Compares the base object, then the shape's material ID.
+bool BhkShape::IsEqual(NiObject* a_object)
+{
+    bool equal = IsEqualBase(reinterpret_cast<NiObject*>(this), a_object);
+    if (equal) {
+        auto other = reinterpret_cast<BhkShape*>(a_object);
+        equal = other->materialID == materialID;
+    }
+    return equal;
+}
