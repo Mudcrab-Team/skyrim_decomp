@@ -3,9 +3,10 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
 // 0xfaa030 Ownerfaa030::Ownerfaa030
+// CI hash: 0xfaa030 ??0Ownerfaa030@@QEAA@XZ
 #include "Ownerfaa030.h"
 
-// The default constructor used by streaming: the base modifier, then no scale data.
+// Default constructor: runs the base modifier constructor and sets no scale data.
 Ownerfaa030::Ownerfaa030()
 {
 }

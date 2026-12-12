@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
 // 0x4a07d0 Owner4a07d0::Function4a07d0
+// CI hash: 0x4a07d0 ?Function4a07d0@Owner4a07d0@@QEAAXPEAVSaveBuffer49eab0@@@Z
 #include "Owner4a07d0.h"
 
 // guess: same compiled code as matched 0x49eab0 apart from relocated fields; its role here is not established.

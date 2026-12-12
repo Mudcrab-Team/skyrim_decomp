@@ -13,7 +13,7 @@ public:
     Ownerfaa030();
     ~Ownerfaa030() override;
 
-    // The scale curve object; the copy routine treats it as a counted reference.
+    // guess: the scale curve object; the copy routine may treat it as a counted reference.
     NiPointer<NiRefObject> scaleData;  // 30
 };
 static_assert(offsetof(Ownerfaa030, scaleData) == 0x30, "Ownerfaa030::scaleData offset");

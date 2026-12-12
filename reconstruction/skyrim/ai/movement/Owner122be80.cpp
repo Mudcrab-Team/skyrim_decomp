@@ -1,5 +1,5 @@
-// Source exposure: mixed (pinned image listing; CrashLogger PDB names).
-// Code origin: original, from the pinned image listing; names also from the CrashLogger PDB. Stamped as a twin of matched 0x1232910 (skyrim/ai/movement/MovementTweenerAgent_1232910): source copied, names replaced by placeholders.
+// Source exposure: binary-analysis (the pinned image listing).
+// Code origin: original, from the pinned image listing. Stamped as a twin of matched 0x1232910 (skyrim/ai/movement/MovementTweenerAgent_1232910): source copied, names replaced by placeholders.
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none
 // 0x122be80 Owner122be80::Owner122be80

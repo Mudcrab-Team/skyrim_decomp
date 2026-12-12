@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: CC0-1.0
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB function boundaries; CrashLogger PDB names).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB function boundaries).
 // Code origin: original reconstruction from pinned-image patterns. Adapted bodies: none. Stamped as a twin of matched 0x79a080 (leaves/BSScrapArrayDtor): source copied, names replaced by placeholders.
 // 0xbd7bf0 ScrapArr_bd7bf0::~ScrapArr_bd7bf0
 // CI hash: 0xbd7bf0 ??1ScrapArr_bd7bf0@@QEAA@XZ

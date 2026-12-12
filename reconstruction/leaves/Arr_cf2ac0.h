@@ -2,6 +2,7 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB function boundaries; CrashLogger PDB names).
 // Code origin: original reconstruction from pinned-image patterns. Adapted bodies: none. Stamped as a twin of matched 0x861570 (leaves/BSTArrayResize1): source copied, names replaced by placeholders.
 // BSTArrayBase: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; array base type name from the CrashLogger PDB; its members and methods are guesses
+// IAllocatorFunctor, HeapAlloc, Functor_cf2ac0, Arr_cf2ac0, Opcf2ac0: GUESS(low) STANDIN; helper names invented for this twin
 #pragma once
 #include <cstddef>
 #include <cstdint>

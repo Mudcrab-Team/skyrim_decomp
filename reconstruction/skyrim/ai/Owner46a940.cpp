@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
 // 0x46a940 Owner46a940::Function46a940
+// CI hash: 0x46a940 ?Function46a940@Owner46a940@@QEAAXPEAPEAVActor@@@Z
 #include "Owner46a940.h"
 
 // guess: same compiled code as matched 0x4649d0 apart from relocated fields; its role here is not established.

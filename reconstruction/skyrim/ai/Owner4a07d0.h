@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // AmbushPayload49eab0, SaveBuffer49eab0: GUESS(low)
 // Function4a07d0, Owner4a07d0: GUESS(low) STANDIN
-// TESPackageData: GUESS(low) STANDIN
+// TESPackageData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 #pragma once
 #include "TESAmbushPackageData_49eab0.h"
 
