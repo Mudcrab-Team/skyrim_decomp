@@ -97,7 +97,7 @@ public:
 
     std::uint8_t  unknown68[0x68];  // 68
     std::uint32_t flags;            // D0, reference effect flag word
-    std::uint32_t padD4;            // D4
+    std::uint32_t unkD4;            // D4
 };
 static_assert(sizeof(ModelReferenceEffect) == 0xD8, "ModelReferenceEffect size");
 static_assert(offsetof(ModelReferenceEffect, flags) == 0xD0, "ModelReferenceEffect::flags offset");

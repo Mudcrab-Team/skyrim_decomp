@@ -26,6 +26,8 @@ class FaderRef
 public:
     virtual ~FaderRef();  // 00
 
+    // volatile: the count is exchanged with an interlocked read-modify-write so every owner sees one
+    // serialised value; the target reaches this slot through an atomic decrement.
     void DecRefCount()
     {
         // The counter is shared between threads, so the last owner is found with an atomic exchange.
@@ -34,6 +36,7 @@ public:
         }
     }
 
+    // DecRefCount: GUESS(low); inline helper reached from the compared function 0x92c4a0, so it carries no line of its own
     volatile std::int32_t refCount;  // 08
     std::uint32_t unk0C;             // 0C
 };

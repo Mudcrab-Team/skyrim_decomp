@@ -9,6 +9,7 @@
 
 // Guess: walks the children of the cell scene node's second child, the node that holds the
 // location markers, and drops every child named for one, in the allocation context cells use.
+// The name literal is the engine's own location-marker node name, compared byte for byte.
 void TESObjectCELL::Function2c1230()
 {
     AutoMemContext context(0x6A);

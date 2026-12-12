@@ -75,7 +75,7 @@ public:
     // 3A: takes the index of the child slot it is asked about
     virtual void Slot3A(std::uint32_t a_index);
 
-    std::uint8_t   unknown108[0x108];  // 108
+    std::uint8_t   unknown08[0x108];  // 08
     // 110
     NiTObjectArray children;
 };

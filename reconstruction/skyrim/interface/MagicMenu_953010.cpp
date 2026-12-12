@@ -1,5 +1,6 @@
 // Source exposure: mixed (pinned image listing; CrashLogger PDB names).
 // Code origin: original, from the pinned image listing.
+// SPDX-License-Identifier: CC0-1.0
 // 0x953010 MagicMenu::Function953010
 // Adapted bodies: none
 #include "MagicMenu_953010.h"

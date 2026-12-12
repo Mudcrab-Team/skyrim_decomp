@@ -1,7 +1,8 @@
 // Source exposure: mixed (pinned image listing; CrashLogger PDB names).
 // Code origin: original, from the pinned image listing.
+// SPDX-License-Identifier: CC0-1.0
 // 0x953010 MagicMenu::Function953010
-// MagicMenu, MagicMenu::Function953010, unk00, unk08, unk10, unk18, unk20, unk28: GUESS(low)
+// MagicMenu, MagicMenu::Function953010: CRASHLOGGER_PDB(59818@ae17); unk00, unk08, unk10, unk18, unk20, unk28
 // MagicMenu953010_Item, unk30: GUESS(low)
 // MagicMenu953010_Flag, unk10: GUESS(low)
 // MagicMenu953010_Result, unk18: GUESS(low)
