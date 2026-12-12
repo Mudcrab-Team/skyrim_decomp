@@ -2707,6 +2707,15 @@ def pdb_hints(repo, fns):
         return []
 
 
+def pattern_hint_lines(ctx, fns):
+    """Lines from the optional private pattern-hint file (tools/pattern_hints.py); nothing without it."""
+    try:
+        import pattern_hints
+        return pattern_hints.lines(ctx.repo, [fn['rva'] for fn in fns], ctx.env)
+    except Exception:  # an optional hint must never stop `start`
+        return []
+
+
 SYMBOL_SOURCE_IDS = {'a': 'tesv-2013-map', 'b': 'fo4-pdb', 'c': 'fnv-x360-pdb', 'd': 'fnv-x360-pdb',
                      'e': 'fnv-x360-pdb'}
 SYMBOL_NAME_CAP = 12
@@ -3105,6 +3114,7 @@ def start(ctx, args, quiet=False):
                                              ctx.local / 'sources', find_objdump(ctx), exe, fns)
     x64_lookup.write_record(tdir, x64_record)
     fact_lines = pdb_fact_lines(ctx, fns)
+    patterns = pattern_hint_lines(ctx, fns)
     if overlap_job:
         import unit_overlap
         for line in unit_overlap.warning_lines(overlap_job(), ctx.cli):
@@ -3122,7 +3132,7 @@ def start(ctx, args, quiet=False):
                     + (' and decomp.c (untrusted hint)' if (Path(p) / 'decomp.c').is_file() else ''))
         if sibling:
             ctx.say(f'sibling source pointers (FNV; shape and names only, never evidence): {tdir / "sibling.md"}')
-        for line in pdb_hints(ctx.repo, fns) + enginefixes_hints(ctx.repo, fns):
+        for line in patterns + pdb_hints(ctx.repo, fns) + enginefixes_hints(ctx.repo, fns):
             ctx.say(line)
         if cls:
             for line in symbol_name_hints(ctx.repo, cls, fns):
@@ -3137,7 +3147,7 @@ def start(ctx, args, quiet=False):
                 'practice': bool(args.practice), 'declarations': declaration_advice,
                 'sibling': str(tdir / 'sibling.md') if sibling else None, 'sibling_x64': str(tdir / 'sibling_x64.json'),
                  'pdb': pdb_hints(ctx.repo, fns),
-                'pdb_facts': fact_lines,
+                'pdb_facts': fact_lines, 'pattern_hints': patterns,
                 'profile': prof['name'], 'read': prof['contrib_docs'], 'max_tries': prof['contrib_max_tries'],
                 'cost': prof['cost'], **({'pdb_names': suggestions} if suggestions else {})}, \
         f'edit {cpp}, then {ctx.cli} compare'
@@ -3156,11 +3166,13 @@ def cmd_decomp(ctx, args):
 
 def cmd_facts(ctx, args):
     rva = parse_rva(args.rva)
+    patterns = pattern_hint_lines(ctx, [{'rva': rva}])
     lines = pdb_fact_lines(ctx, [{'rva': rva}])
-    for line in lines:
+    for line in patterns + lines:
         ctx.say(line)
     earlier = giveup_notice(ctx, [rva])
-    return OK, {'rva': f'0x{rva:x}', 'pdb_facts': lines, 'giveups': earlier}, f'{ctx.cli} start 0x{rva:x}'
+    return OK, {'rva': f'0x{rva:x}', 'pdb_facts': lines, 'pattern_hints': patterns, 'giveups': earlier}, \
+        f'{ctx.cli} start 0x{rva:x}'
 
 
 def cmd_start(ctx, args):

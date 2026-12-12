@@ -2,6 +2,7 @@
 """Compact task facts, without including listings or decompiler output."""
 import json
 from pathlib import Path
+import pattern_hints
 import unit_skeleton
 
 
@@ -34,6 +35,7 @@ def render(repo, task_dir, rva, max_chars=8000):
              f'Task: {task_dir}; compared symbol: {fn.get("symbol", "unbound")}',
              f'Attempt: tools/verifier/attempt {task_dir}',
              f'Bind hints: {task_dir / "bind-hints.json"} (use only references in the pack).']
+    lines.extend(pattern_hints.lines(repo, [rva]))
     pack = Path(fn['pack']) if fn.get('pack') else None
     if pack and not pack.is_absolute():
         pack = Path(repo) / pack
