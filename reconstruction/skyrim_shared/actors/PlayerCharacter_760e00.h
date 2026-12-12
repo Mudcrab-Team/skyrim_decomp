@@ -1,9 +1,11 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; the executable's RTTI; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: none known. The origin check reports BSPointerHandle::BSPointerHandle as similar to CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSPointerHandle.h:120 (MIT); the header's operator== follows, same shape, include/RE/B/BSPointerHandle.h:166 (BSPointerHandle::operator==) (MIT); those files were not opened while drafting; nothing was adapted from them.
+// Adapted bodies: Actor::IsTrespassing adapted from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/A/Actor.cpp:935 (MIT). Otherwise none known. The origin check reports BSPointerHandle::BSPointerHandle as similar to CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSPointerHandle.h:120 (MIT); the header's operator== follows, same shape, include/RE/B/BSPointerHandle.h:166 (BSPointerHandle::operator==) (MIT); those files were not opened while drafting; nothing was adapted from them.
 // PlayerCharacter, Character, Actor, TESObjectREFR, ActorState, PlayerCamera: EXE_RTTI; the function sits in the vtable for the subobject at 0xC0, where RTTI places ActorState
 // Actor::IsOnMount: CRASHLOGGER_PDB(59818@2026.10.24)
+// Actor::IsTrespassing: SYMBOLS(tesv-2013-map) COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Actor::BOOL_FLAGS, Actor::BOOL_FLAGS::kIsTrespassing: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); IsTrespassing adapted from NG src/RE/A/Actor.cpp:935 (MIT), the all-bits test on boolFlags
 // ActorState::Unk_15, Actor::GetHandle, ActorHandle, BSPointerHandle, _handle, cameraTarget, isWeapSheathed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorState::Slot01 to ActorState::Slot14, stateWord, weaponStateWord, drawn, other: STANDIN GUESS(low)
 // The bool parameter and result of Unk_15 are a guess that follows the merged ActorState_6c2cc0 unit
@@ -125,10 +127,16 @@ class TESRace;
 class Actor : public TESObjectREFR, public ActorState
 {
 public:
+    enum class BOOL_FLAGS : std::uint32_t
+    {
+        kIsTrespassing = 1u << 12
+    };
+
     bool Unk_15(bool drawn) override;
 
     ActorHandle GetHandle();
     bool        IsOnMount() const;
+    bool        IsTrespassing() const { return (boolFlags & static_cast<std::uint32_t>(BOOL_FLAGS::kIsTrespassing)) == static_cast<std::uint32_t>(BOOL_FLAGS::kIsTrespassing); }
 
     // D0
     std::uint8_t unkD0[0x18];
