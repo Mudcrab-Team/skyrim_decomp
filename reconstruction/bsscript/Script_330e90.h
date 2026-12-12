@@ -13,8 +13,15 @@
 // g_fmt1836fc8, g_fmt1837018, g_fmt1837030, g_fmt1837080, TESObjectREFR::unk20, TESObjectREFR::unk48, TESNPC::unk30, TESBoundObject::unk20, Actor::unkB8, MagicTarget::unk08: GUESS(low)
 // PlayerCharacter::singleton: STANDIN GUESS(low)
 // TESObjectREFR::AsActor: GUESS(low); follows the existing tree's actor helper name.
-// ActorCharacter, NPC: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ConditionFormType: GUESS(low); stand-in holder for NG FormType::ActorCharacter and FormType::NPC, missing from the shared TESForm.h.
+// EffectSetting, MagicTarget::HasMagicEffect, a_effect: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward declaration and member
+// MagicTarget::Function5d19b0: GUESS(low); CrashLogger gives no name, and the spell parameter and float result are read from the call
+// MagicTarget::sub_140552E80: CRASHLOGGER_PDB(59818@2026.10.24); also the spelling of the merged skyrim_shared/magic/MagicItem.h declaration; the 2013 map lists a MagicTarget::IsSpellTarget that this call may be
+// MagicSystem::CastingSource, kLeftHand, kRightHand, kOther, kInstant, a_source: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Actor::HasCastableSpell: CRASHLOGGER_PDB(59818@2026.10.24) SYMBOLS(tesv-2013-map); the merged skyrim_shared/actors/Actor_6d6d00.cpp defines this address as HasSelectedSpell
+// PlayerCharacter::Function741350, Actor::Function691930: GUESS(low); CrashLogger and the 2013 map give no names for these calls
+// PlayerCharacter::Function7517a0: GUESS(low); an out-of-line getter for the member NG names defaultClass; no source names the getter
+// ActorCharacter, NPC, Class: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ConditionFormType: GUESS(low); stand-in holder for NG FormType::ActorCharacter, FormType::NPC and FormType::Class, missing from the shared TESForm.h.
 // Actor::GetDetectionCalculatedValue: CRASHLOGGER_PDB(59818@2026.10.24) GUESS(low); CrashLogger provides the method name on Character. The Actor owner is inferred from this caller. The defining unit calls it Actor::Function6a2520.
 // Unk_3B, Unk_3C, Unk_3D, Unk_3E, Unk_3F, Unk_40, Unk_41, Unk_42, Unk_43, Unk_44, Unk_45, Unk_46, Unk_47, Unk_48, Unk_49, Unk_4A, Unk_4B, Unk_4C, Unk_4D, Unk_4E, Unk_4F, Unk_50, Unk_51, Unk_52, Unk_53, Unk_54, Unk_55, Unk_56, Unk_57, Unk_58, Unk_59, Unk_5A, Unk_5B, Unk_5C: OBSERVED; slot indices with existing tree placeholder spelling.
 // MagicSystem, MagicSystem::SpellType, MagicSystem::SpellType::kDisease: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -71,6 +78,7 @@ class TESClass;
 class TESFaction;
 class BGSKeyword;
 class MagicTarget;
+class EffectSetting;
 class CombatController;
 
 class ActorProcess;
@@ -79,6 +87,7 @@ namespace ConditionFormType
 {
     constexpr auto ActorCharacter = static_cast<FormType>(0x3E);
     constexpr auto NPC = static_cast<FormType>(0x2B);
+    constexpr auto Class = static_cast<FormType>(0x0A);
 }
 
 class TESBoundObject : public TESForm
@@ -208,6 +217,14 @@ namespace MagicSystem
     {
         kDisease = 1
     };
+
+    enum class CastingSource : std::int32_t
+    {
+        kLeftHand = 0,
+        kRightHand = 1,
+        kOther = 2,
+        kInstant = 3
+    };
 }
 
 class MagicTarget
@@ -215,6 +232,9 @@ class MagicTarget
 public:
     virtual ~MagicTarget();
     bool IsSpellTypeTarget(MagicSystem::SpellType);
+    bool HasMagicEffect(EffectSetting* a_effect);
+    bool sub_140552E80(void*);
+    float Function5d19b0(void*);
 
     std::uint8_t unk08[16];
 };
@@ -380,6 +400,9 @@ public:
     virtual void Unk_F8();
     virtual bool IsInFaction(const TESFaction*) const;
 
+    bool HasCastableSpell(MagicSystem::CastingSource a_source);
+    bool Function691930();
+
     float Function679b50();
     float GetWalkSpeed() const;
 
@@ -423,6 +446,8 @@ inline Actor* TESObjectREFR::AsActor()
 class PlayerCharacter : public Actor
 {
 public:
+    TESClass* Function7517a0() const;
+    bool Function741350() const;
     bool Function75dc60();
     bool Function75dc70();
     static PlayerCharacter* singleton;
