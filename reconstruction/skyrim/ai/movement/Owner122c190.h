@@ -1,0 +1,15 @@
+// Source exposure: mixed (pinned image listing; CrashLogger PDB names).
+// Code origin: original, from the pinned image listing; names also from the CrashLogger PDB. Stamped as a twin of matched 0x1232910 (skyrim/ai/movement/MovementTweenerAgent_1232910): source copied, names replaced by placeholders.
+// MovementTweenerBase: GUESS(low)
+// Owner122c190: GUESS(low) STANDIN
+// MovementTweenerSecondary: GUESS(low) STANDIN
+#pragma once
+#include "MovementTweenerAgent_1232910.h"
+
+class Owner122c190 : public MovementTweenerBase, public MovementTweenerSecondary
+{
+public:
+    Owner122c190();
+    ~Owner122c190() override;
+};
+
