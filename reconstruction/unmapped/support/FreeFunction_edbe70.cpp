@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (pinned image listing).
+// Source exposure: binary-analysis (pinned image listing; the function's own float constant).
 // Code origin: original; written from the listing
 // SPDX-License-Identifier: CC0-1.0
 // 0xedbe70 Functionedbe70
@@ -8,7 +8,11 @@
 
 #include <cmath>
 
+// kThreeHalfPi: GUESS(low) OBSERVED; single-precision value of 3 * pi / 2
+static const float kThreeHalfPi = 4.712389f;
+
 // Computes the angle in radians from the positive Y axis for a 2D vector (x, y).
+// A vector along the negative X axis gives three halves of pi.
 // The community name table calls this NiPoint3AngleFromXAxis (a hint, not proof); the comment above states what the code computes, and the names are stand-ins.
 float Functionedbe70(const Vec2_edbe70* vec)
 {
@@ -24,5 +28,5 @@ float Functionedbe70(const Vec2_edbe70* vec)
     if (x > 0.0f) {
         return 1.5707964f;
     }
-    return -1.5707964f;
+    return kThreeHalfPi;
 }

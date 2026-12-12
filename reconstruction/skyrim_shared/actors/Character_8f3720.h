@@ -1,11 +1,15 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original, from the pinned image listing.
-// Character, Function8f3720, Function8f1b70: GUESS(low)
+// Character, Function8f3720, Function8f1b70, g_unk20A3730, g_unk20A3748: GUESS(low)
 // Actor, Function6c8000, unk44: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+
+// Global floats passed as arguments; address-named placeholders, the roles are not established.
+extern float g_unk20A3730;
+extern float g_unk20A3748;
 
 class Actor
 {

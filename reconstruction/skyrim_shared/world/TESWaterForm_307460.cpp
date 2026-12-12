@@ -1,4 +1,4 @@
-// Source exposure: mixed (binary-analysis of the pinned image, CrashLogger PDB names, community-headers).
+// Source exposure: mixed (binary-analysis of the pinned image, CrashLogger PDB names, community-headers, the function's own float constant).
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast.json
@@ -8,6 +8,9 @@
 namespace
 {
     static constexpr float kRecip255 = 1.0f / 255.0f;
+
+    // kScale154: GUESS(low) OBSERVED; scale factor, role not established
+    static constexpr float kScale154 = 4.0f;
 
     // Unpack a packed 24-bit RGB color and separate alpha into normalized floats.
     inline NiColorA UnpackRGBA(std::uint32_t a_packed, float a_alpha)
@@ -75,7 +78,7 @@ void TESWaterForm::Function307460(BSWaterShaderMaterial* a_material)
     }
     a_material->unk15C = diff;
 
-    float f154 = unk154 * 100.0f;
+    float f154 = unk154 * kScale154;
     if (f154 < 1.0f)
     {
         f154 = 1.0f;

@@ -2,10 +2,15 @@
 // Code origin: original, from the pinned image listing.
 // CombatMagicCasterScript, Function838310: GUESS(low)
 // CombatMagicCasterState, state, unk38: GUESS(low)
+// g_unk20A2A88: GUESS(low); the name comes from one address, and that the three units read the same object is a guess
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+
+// Global float used as a threshold; address-named placeholder, the role is not established.
+// RULE-EXCEPTION: R2, these three units share no header yet, so each declares the global it reads
+extern float g_unk20A2A88;
 
 struct CombatMagicCasterState
 {

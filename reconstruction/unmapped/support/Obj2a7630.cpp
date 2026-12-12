@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis
+// Source exposure: binary-analysis (pinned image listing; the function's own float constant)
 // Code origin: original; written from the pinned image listing
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/o2-fpfast.json
@@ -6,10 +6,13 @@
 // Adapted bodies: none
 #include "Obj2a7630.h"
 
+// kStartTimeThreshold: GUESS(low) OBSERVED; role not established
+static const float kStartTimeThreshold = -10001.0f;
+
 // Returns true when active, startTime exceeds threshold, and elapsed time exceeds duration.
 bool Obj2a7630::Function2a7630(float a_startTime) const
 {
-    if (!active || a_startTime <= 0.0001f) {
+    if (!active || a_startTime <= kStartTimeThreshold) {
         return false;
     }
     return (g_currentTime2a7630 - a_startTime) > duration;
