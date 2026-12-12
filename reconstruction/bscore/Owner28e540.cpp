@@ -1,6 +1,6 @@
 // Source exposure: mixed (community names; the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: original; the pinned image listing, the committed CrashLogger PDB names and labelled CommonLibSSE-NG declarations; Function14e9650: written for this reconstruction from the listing; names from the header; Push14e9e00 is shaped after the matched array push at 0x111af0. Stamped as a twin of matched 0x14e9e00 (bscore/BSTreeNode): source copied, names replaced by placeholders.
+// Code origin: original; the pinned image listing and labelled CommonLibSSE-NG declarations. Stamped as a twin of matched 0x14e9e00 (bscore/BSTreeNode): source copied, names replaced by placeholders.
 // Adapted bodies: none
 // 0x28e540 Owner28e540::Function28e540
 // CI hash: 0x28e540 ?Function28e540@Owner28e540@@QEAAIAEBQEAUArrayElem@@@Z
