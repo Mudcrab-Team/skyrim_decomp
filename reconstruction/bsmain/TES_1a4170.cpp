@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image listing, community headers, CrashLogger PDB names and layout).
+// Source exposure: mixed (pinned image listing, community headers, symbol files, CrashLogger PDB names and layout, sibling decompilation).
 // Code origin: adapted in part. The function bodies are original reconstructions of TES.obj; the ".hkx" suffix text in TES::Function1a4b80 is sibling text, named under Sibling source.
 // TES.obj: SYMBOLS(tesv-2013-map)
 // The tesv-2013-map object-file name above is permitted by the 2026-11-22 decision recorded in docs/authorizations.md.

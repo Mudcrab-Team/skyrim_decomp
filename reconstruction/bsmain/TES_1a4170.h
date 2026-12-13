@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image listing, community headers, CrashLogger PDB names and layout).
+// Source exposure: mixed (pinned image listing, community headers, symbol files, CrashLogger PDB names and layout, sibling decompilation).
 // Code origin: adapted in part. The declarations are original for TES.obj; SliceBSSimpleList::RemoveAll and SliceBSSimpleList::AddHead are adapted from the sibling bodies named under Adapted bodies.
 // TES.obj: SYMBOLS(tesv-2013-map)
 // The tesv-2013-map object-file name above is permitted by the 2026-11-22 decision recorded in docs/authorizations.md.

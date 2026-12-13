@@ -1,5 +1,11 @@
 // Source exposure: mixed (community headers; symbol files; CrashLogger PDB; sibling decompilation; pinned image).
-// Code origin: original reconstruction from the pinned image listing.
+// Code origin: adapted in part; the out-of-line NiControllerManager bodies are original reconstructions from the pinned image listing, while 0xf53080 (NiTArray::~NiTArray) and the header helper bodies named under Adapted bodies are adapted from the cited sources.
+// Adapted bodies: NiTArray::~NiTArray (0xf53080, NiTArray.h), NiTSet::~NiTSet (NiTSet.h), NiTMallocInterface::Deallocate (NiTCollection.h) from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/N/; the three also resemble the FNV bodies cited below.
+// Sibling pins: permitted by AGENTS.md ('Keep private inputs private'): momusdigital/fnv_decomp@2b07cb3e and momusdigital/f3_decomp@f5bac1b5, both CC0-1.0.
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e include/NiTArray.h:80
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00c40000_od_ob1_variant.cpp:13381
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00c20000_od_ob1_variant.cpp:3252
+// NiTArray::~NiTArray, NiTSet::~NiTSet, NiTMallocInterface::Deallocate: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0) COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the bodies named under Adapted bodies
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0xf4f100 NiControllerManager::CreateClone
