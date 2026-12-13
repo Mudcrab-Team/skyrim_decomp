@@ -14,7 +14,11 @@ BSAudio& BSAudioManager::QPlatformInstance() { return *platformInstance; }
 // Audio requires both the platform and manager instances.
 bool BSAudioManager::QInitialized()
 {
-    return platformInstance != nullptr && audioManagerInstance != nullptr;
+    if (platformInstance == nullptr)
+        return false;
+    if (audioManagerInstance == nullptr)
+        return false;
+    return true;
 }
 
 void BSAudioManager::Functionccb0a0(std::uint32_t a_value)

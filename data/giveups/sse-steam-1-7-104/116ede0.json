@@ -75,6 +75,25 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "nested if, single short-circuit &&, early returns, one-case switch",
+        "volatile member, volatile local, 32-bit bitfield, union and reinterpret type-punning, memcpy copy",
+        "type copied to a local before the guard, inside the branch, and as a const reference local",
+        "type passed as the callee's third argument by value as enum, uint32, uint64 and single-field struct; also by const reference"
+      ],
+      "still_differs": "the target compares a loaded register and reuses it as the call's third argument; by-value drafts compare the field in memory (58 bytes), passing the field by value makes the compiler write the constant 6 (64 bytes), and a const-reference third argument reaches 62 bytes but passes the field's address instead of the loaded value",
+      "suspected_cause": "the call takes the loaded type by value and the original translation unit's context stopped the pinned compiler propagating the compared constant into that argument; no source spelling tested reproduces the load-then-compare shape",
+      "best_similarity": 87.1,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "qwen3.8-flash-next-unsloth-ud-q4_k_xl",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x3373a0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "comparison written in both operand orders, and with the player singleton held in a local",
+        "the virtual call made on the reference instead of the singleton",
+        "with and without a separate value local",
+        "permuter run, about 460 candidates, no improvement"
+      ],
+      "still_differs": "Call set, branch shape and length agree; the reference and the player singleton sit in swapped registers around the virtual call.",
+      "suspected_cause": "Register allocation residue around the virtual call; the original likely names the player and the reference in a different order or through a different local.",
+      "best_similarity": 85.0,
+      "similarity_basis": "aligned matching bytes",
+      "model": "claude-opus-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/3373a0.cpp"
+      }
+    }
+  ]
+}

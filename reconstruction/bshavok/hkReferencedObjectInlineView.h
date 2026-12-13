@@ -1,9 +1,9 @@
 // Source exposure: mixed (pinned image listing; community declarations, also through hkReferencedObject.h; CommonLibSSE-NG declarations).
 // Code origin: original reconstruction from the pinned image listing; DeallocateTagged follows the operator delete of the matched 0x3fe870 (reconstruction/bshavok/hkError.h).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// hkMemoryAllocator, hkMemoryAllocator::BlockFree: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// hkMemoryAllocator, hkMemoryAllocator::BlockAlloc, hkMemoryAllocator::BlockFree: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkMemoryRouter, g_hkMemoryRouterTlsSlot, TlsGetValue, allocator58: GUESS(low) STANDIN
-// hkReferencedObjectInlineView, DeallocateTagged, memSizeAndFlags, referenceCount, unk0C, a_ptr, a_size, object, memSize, size, router: GUESS(low) STANDIN; stands for hkReferencedObject with its destructor inline, which the shared hkReferencedObject.h declares out of line
+// hkReferencedObjectInlineView, DeallocateTagged, AllocateBlock, a_numBytes, memSizeAndFlags, referenceCount, unk0C, a_ptr, a_size, object, memSize, size, router: GUESS(low) STANDIN; stands for hkReferencedObject with its destructor inline, which the shared hkReferencedObject.h declares out of line
 #pragma once
 
 #include <cstddef>
@@ -17,10 +17,11 @@ class hkMemoryAllocator
 {
 public:
     virtual void Slot00() = 0;
-    virtual void Slot01() = 0;
+    virtual void* BlockAlloc(std::int32_t a_numBytes) = 0;
     virtual void BlockFree(void* a_ptr, std::int32_t a_size) = 0;
 };
 
+// A partial view of hkMemoryRouter: only the heap allocator at 0x58 is reached here.
 struct hkMemoryRouter
 {
     std::uint8_t unk00[0x58];
@@ -36,8 +37,19 @@ extern std::uint32_t g_hkMemoryRouterTlsSlot;
 class hkReferencedObjectInlineView : public hkBaseObject
 {
 public:
+    // A new object is untagged (size 0xFFFF) and holds one reference.
+    hkReferencedObjectInlineView() :
+        memSizeAndFlags(0xFFFF),
+        referenceCount(1)
+    {}
     ~hkReferencedObjectInlineView() override {}
 
+    // A block from the calling thread's memory router, for an object built in it with placement new.
+    static void* AllocateBlock(std::size_t a_size)
+    {
+        auto* router = static_cast<hkMemoryRouter*>(TlsGetValue(g_hkMemoryRouterTlsSlot));
+        return router->allocator58->BlockAlloc(static_cast<std::int32_t>(a_size));
+    }
     static void operator delete(void* a_ptr, std::size_t a_size) { DeallocateTagged(a_ptr, a_size); }
 
     static void DeallocateTagged(void* a_ptr, std::size_t a_size)
