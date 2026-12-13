@@ -52,7 +52,6 @@ public:
 class PortalRefArray : public PortalBSTArrayHeapAllocator, public PortalBSTArrayBase
 {
 public:
-    ~PortalRefArray();
 };
 static_assert(sizeof(PortalRefArray) == 0x18, "PortalRefArray size");
 

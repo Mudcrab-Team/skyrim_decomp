@@ -44,5 +44,4 @@ public:
     virtual void Unk_65(); virtual void Unk_66(); virtual void Unk_67();
     virtual std::uint32_t GetChunkID() const;      // 68 (0x340)
 
-    static bool Function5d5310(SpellItem* a_spell, std::uint32_t a_arg2);
 };

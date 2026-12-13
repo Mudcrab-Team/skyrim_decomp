@@ -8,7 +8,6 @@
 // Function5d5310: GUESS(low)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x154ce0 SpellItem::GetChunkID
-// 0x5d5310 SpellItem::Function5d5310
 #include "SpellItem.h"
 // GetChunkID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 std::uint32_t SpellItem::GetChunkID() const
@@ -17,26 +16,3 @@ std::uint32_t SpellItem::GetChunkID() const
 }
 
 // Checks whether a spell supports charging/casting under the given hand or slot mode.
-bool SpellItem::Function5d5310(SpellItem* a_spell, std::uint32_t a_arg2)
-{
-    if (!a_spell) {
-        return false;
-    }
-    switch (a_spell->GetSpellType()) {
-    case 6:
-    case 12:
-        if (a_spell->GetCastingType() == 0 || a_arg2 == 3) {
-            return false;
-        }
-        // fallthrough
-    case 0:
-    case 3:
-    case 5:
-        if (a_spell->GetChargeTime() != 0.0f && a_spell->GetCastingType() == 1) {
-            return true;
-        }
-        return false;
-    default:
-        return false;
-    }
-}

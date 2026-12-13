@@ -29,7 +29,6 @@ class VATSCameraState
 {
 public:
     void Begin();
-    void GetTranslation(NiPoint3& value) const;
 
     std::uint64_t unk00;  // 00
     std::uint64_t unk08;  // 08

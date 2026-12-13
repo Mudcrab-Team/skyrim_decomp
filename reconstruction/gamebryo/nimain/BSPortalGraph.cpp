@@ -2,7 +2,6 @@
 // Code origin: original; the listing and community declarations only
 // SPDX-License-Identifier: CC0-1.0
 // 0xfda6e0 BSPortalGraph::Functionfda6e0
-// 0xfdaf80 PortalRefArray::~PortalRefArray
 // Adapted bodies: none
 #include "BSPortalGraph.h"
 #include <intrin.h>
@@ -36,15 +35,3 @@ inline PortalRefPtr::~PortalRefPtr()
     }
 }
 
-PortalRefArray::~PortalRefArray()
-{
-    if (data) {
-        PortalRefPtr* items = static_cast<PortalRefPtr*>(data);
-        const std::uint32_t count = size;
-        for (std::uint32_t i = 0; i < count; ++i) {
-            items[i].~PortalRefPtr();
-        }
-        Release();
-        size = 0;
-    }
-}
