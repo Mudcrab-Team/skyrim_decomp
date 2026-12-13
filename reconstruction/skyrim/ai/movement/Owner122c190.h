@@ -1,16 +1,16 @@
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original, from the pinned image listing. Stamped as a twin of matched 0x1232910 (skyrim/ai/movement/MovementTweenerAgent_1232910): source copied, names replaced by placeholders.
-// SPDX-License-Identifier: CC0-1.0
+// Source exposure: mixed (pinned image listing; CrashLogger PDB names).
+// Code origin: original, from the pinned image listing; names also from the CrashLogger PDB. Stamped as a twin of matched 0x1232910 (skyrim/ai/movement/MovementTweenerAgent_1232910): source copied, names replaced by placeholders.
 // MovementTweenerBase: GUESS(low)
 // Owner122c190: GUESS(low) STANDIN
 // MovementTweenerSecondary: GUESS(low) STANDIN
 #pragma once
 #include "MovementTweenerAgent_1232910.h"
 
+// CrashLogger lists this function's class with size 0x1, its placeholder for an unsized class; this object has
+// two vtable-bearing bases (0x30 bytes), so the sizes are not compared.
 class Owner122c190 : public MovementTweenerBase, public MovementTweenerSecondary
 {
 public:
     Owner122c190();
     ~Owner122c190() override;
 };
-

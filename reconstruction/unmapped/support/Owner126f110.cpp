@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; through Function_10d6a0.h, MemoryManager.h, CommonLibSSE-NG declarations, sibling symbol-file names).
 // Code origin: original reconstruction from the pinned image listing. Stamped as a twin of matched 0x125ad10 (unmapped/support/Owner125ad10): source copied, names replaced by placeholders.
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none
