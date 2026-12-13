@@ -7,7 +7,7 @@
 // TES::GetLandHeight, TES::GetLandTexture: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TES::GetLandNormal, TES::GetLandColor, TES::CreateTextureImage: CRASHLOGGER_PDB(59818@2026.10.24)
 // Functionfd39a0: GUESS(low)
-// TES::Function1a45c0, TES::Function1a4900, TES::Function1a4a30, TES::Function1a4b80, TES::Function1a5760, TES::Function1a5cd0, TES::Function1a6980, TES::Function1a6af0, TES::Function1a6dd0, TES::Function1a6ec0, TES::Function1a71c0, EmptyString1a71c0: GUESS(low)
+// TES::Function1a45c0, TES::Function1a4900, TES::Function1a4a30, TES::Function1a4b80, TES::Function1a5760, TES::Function1a5cd0, TES::Function1a6980, TES::Function1a6af0, TES::Function1a6dd0, TES::Function1a6ec0, TES::Function1a71c0: GUESS(low)
 // Sibling pins: permitted by AGENTS.md ('Keep private inputs private'): momusdigital/fnv_decomp@2b07cb3e and momusdigital/f3_decomp@f5bac1b5, both CC0-1.0.
 // Adapted bodies: TES::Function1a4b80 (the file suffix text only, from the Sibling source line below)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00420000_o2.cpp:747 (the file suffix in TES::Function1a4b80; text only, the body is not adapted)
@@ -411,18 +411,15 @@ void TES::Function1a6ec0(TESObjectCELL* a_cell)
     interiorBuffer[g_unk2077750 - 1] = nullptr;
 }
 
-// Returns the shared empty fixed string.
-static inline const BSFixedString& EmptyString1a71c0()
-{
-    static const BSFixedString empty("");
-    return empty;
-}
-
 // Returns the fixed string that the world space gives for a position, or the empty string without a world space.
 const BSFixedString& TES::Function1a71c0(const NiPoint3& a_pos, TESWorldSpace* a_world)
 {
     TESWorldSpace* world = a_world ? a_world : worldSpace;
-    return world ? world->Function30e510(a_pos) : EmptyString1a71c0();
+    if (world) {
+        return world->Function30e510(a_pos);
+    }
+    static const BSFixedString empty("");
+    return empty;
 }
 
 // Clears the output texture, then loads the named texture into it unless the load fails.
