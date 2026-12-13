@@ -4,7 +4,7 @@
 // Adapted bodies: none in this unit; the shared header it includes names its own.
 // Allocate, byteCount: GUESS(low)
 // Function151d6e0, Owner151d6e0: GUESS(low) STANDIN
-// NiObject, GetShaderHeap, gap10: GUESS(low) STANDIN
+// NiObject, GetShaderHeap: GUESS(low) STANDIN
 #pragma once
 #include "NiObject_151d260.h"
 
