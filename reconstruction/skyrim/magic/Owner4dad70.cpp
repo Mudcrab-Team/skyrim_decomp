@@ -1,6 +1,7 @@
 // Source exposure: mixed (pinned image listing, anonymous sibling hints and the function's own float constant).
-// Code origin: Stamped as a twin of matched 0x5e5c10 (skyrim/magic/FrenzyEffect): source copied, names replaced by placeholders.
-// Origin: anonymous sibling and target listing.
+// Code origin: adapted in part; stamped as a twin of matched 0x5e5c10 (skyrim/magic/FrenzyEffect), body adapted from fo4-private@1b765c70 (author-permission, docs/authorizations.md 2026-11-14; no third-party SPDX licence applies), names replaced by placeholders and return constant updated.
+// Adapted bodies: Owner4dad70::Function4dad70 from fo4-private@1b765c70 src/Game/Magic/TargetValueModifierEffect.cpp:198 (author-permission, docs/authorizations.md 2026-11-14).
+// Owner4dad70::Function4dad70: SIBLING(fo4-private@1b765c70, author-permission) GUESS(low) STANDIN; body shape adapted from sibling, placeholder names
 // Sibling source: fo4-private@1b765c70 src/Game/Magic/TargetValueModifierEffect.cpp:198
 // 0x4dad70 Owner4dad70::Function4dad70
 #include "Owner4dad70.h"
