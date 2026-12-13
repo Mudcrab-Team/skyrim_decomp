@@ -6,12 +6,6 @@
 // 0xf05970 NiTexture::Unk_28
 #include "NiTexture.h"
 
-// Not compared: defined so that the compiler emits the vftable and, beside it, the
-// deleting destructor that is compared (cookbook rule 14).
-NiTexture::NiTexture()
-{
-}
-
 // Sets all four output arguments to zero.
 void NiTexture::Unk_28(std::uint32_t& a_arg1, std::uint32_t& a_arg2, std::uint32_t& a_arg3, std::uint32_t& a_arg4)
 {

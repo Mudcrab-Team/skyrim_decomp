@@ -2,7 +2,7 @@
 // pinned image, with names and types from the header beside this file.
 // Code origin: reconstruction from the pinned image listing. NiObjectNET::ProcessClone parallels the sibling bodies cited below
 // (fnv_decomp under the maintainer exception in docs/authorizations.md; f3_decomp is CC0-1.0); tools/check_origin.py finds no other body here close to a sibling.
-// NiObjectNET::ProcessClone: SIBLING(momusdigital/fnv_decomp@91e1b6e8, no-licence); body parallels the cited sibling files
+// NiObjectNET::ProcessClone: SIBLING(momusdigital/fnv_decomp@91e1b6e8, no-licence) SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); body parallels the cited sibling files
 // Sibling source: momusdigital/fnv_decomp@91e1b6e8 src/gamebryo2.2/corelibs/nimain/niobjectnet.cpp:54
 // Sibling source: momusdigital/fnv_decomp@91e1b6e8 src/gamebryo2.2/corelibs/nimain/niobjectnet.cpp:85
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/nimain/niobjectnet.cpp:64 (ProcessClone is similar to this body too)

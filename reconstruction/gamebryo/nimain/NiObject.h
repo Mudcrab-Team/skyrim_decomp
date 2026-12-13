@@ -6,6 +6,7 @@
 // NiRefObject::IncRefCount and NiRefObject::DecRefCount follow NG src/RE/N/NiRefObject.cpp (MIT), written with compiler intrinsics on the plain count word; IncRefCount is also similar to the sibling bodies below, which were not opened while writing it.
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsshader/boltshader.cpp:27 (similar body: NiRefObject::IncRefCount, not opened)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/distantlodshader_decls.h:21 (similar body: NiRefObject::IncRefCount, not opened)
+// NiRefObject::IncRefCount: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0) SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiObject, NiRefObject, NiCloningProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; each declaration below carries its own label
 #pragma once
@@ -76,9 +77,7 @@ public:
 
 	void DecRefCount()
 	{
-		// hot path: the count is updated atomically, and the last release deletes the object. The decremented
-		// value is held in a named local: docs/matching-cookbook.md rule 29 attributes the frame layout of
-		// some functions that inline a release to such a local.
+		// hot path: the count is updated atomically, and the last release deletes the object.
 		const long count = _InterlockedDecrement(reinterpret_cast<volatile long*>(&_refCount));
 		if (count == 0) {
 			DeleteThis();

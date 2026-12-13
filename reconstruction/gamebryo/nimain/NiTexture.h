@@ -13,7 +13,6 @@
 class NiTexture : public NiObject
 {
 public:
-    NiTexture();
     virtual void Unk_28(std::uint32_t& a_arg1, std::uint32_t& a_arg2, std::uint32_t& a_arg3, std::uint32_t& a_arg4);  // compared: 0xf05970
     // Declared only. The scalar deleting destructor, RVA 0xef3ea0, is compared in contrib_nitexture/NiTexture.cpp,
     // not in this unit.

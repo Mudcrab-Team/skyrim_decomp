@@ -18,11 +18,6 @@ NiTriStripsData* NiGeometryData::AsTriStripsData()
     return nullptr;
 }
 
-// Not compared here: 0xefc030 is compared in unmapped/leaves/Leafefc030.cpp; this definition completes the class.
-void NiGeometryData::SetActiveVertexCount(std::uint16_t)
-{
-}
-
 std::uint16_t NiGeometryData::GetActiveVertexCount() const
 {
     return activeVertexCount;
