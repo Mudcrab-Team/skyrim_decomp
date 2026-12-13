@@ -6,11 +6,12 @@
 // 0x199fa0 BSSpinLockGuard::BSSpinLockGuard
 // CI hash: 0x1b4d80 ?Lock@BSSpinLock@@QEAAXI@Z
 // CI hash: 0x199fa0 ??0BSSpinLockGuard@@QEAA@AEAVBSSpinLock@@@Z
-// Adapted bodies: BSSpinLock::Lock and BSSpinLockGuard::BSSpinLockGuard from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp (MIT). The constructor body is unchanged. Changes in Lock: the owner path returns early instead of using else; the nested loop with a break is two loops in sequence with a success flag; the sleep step and its counter are in BSSafeSleep, declared before the first acquire; the first longer sleep comes one iteration later and the counter stops at the threshold; the Win32 interlocked calls are MSVC intrinsics with volatile long casts; the members are not declared volatile; the thread id local is renamed and const.
+// Adapted bodies: BSSpinLock::Lock and BSSpinLockGuard::BSSpinLockGuard from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp (MIT). The constructor body is unchanged. Changes in Lock: the owner path returns early instead of using else; the nested loop with a break is two loops in sequence with a success flag; the sleep step is in the sleep loop, and its counter is a member of a local struct declared before the first acquire; the first longer sleep comes one iteration later and the counter stops at the threshold; the Win32 interlocked calls are MSVC intrinsics with volatile long casts; the members are not declared volatile; the thread id local is renamed and const.
 // BSSpinLock::Lock, a_pauseAttempts: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// currentThread, sleeper: SYMBOLS(fo4-pdb)
+// currentThread, sleeper, uiCounter: SYMBOLS(fo4-pdb)
 // attempts: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // acquired: GUESS(low)
+// kFastSpinThreshold: GUESS(low); the community header declares a constant of this name and value in BSSpinLock
 #include "BSSpinLockGuard_199fa0.h"
 
 #include <intrin.h>
@@ -29,7 +30,11 @@ void BSSpinLock::Lock(std::uint32_t a_pauseAttempts)
         _InterlockedIncrement(reinterpret_cast<volatile long*>(&_lockCount));  // volatile: the interlocked intrinsics take a volatile long pointer
         return;
     }
-    BSSafeSleep sleeper;
+    constexpr std::uint32_t kFastSpinThreshold = 10000;
+    struct
+    {
+        std::uint32_t uiCounter;
+    } sleeper = { 0 };
     std::uint32_t attempts = 0;
     // atomic: take the lock only while the count is zero
     bool acquired = _InterlockedCompareExchange(reinterpret_cast<volatile long*>(&_lockCount), 1, 0) == 0;  // volatile: the interlocked intrinsics take a volatile long pointer
@@ -41,7 +46,12 @@ void BSSpinLock::Lock(std::uint32_t a_pauseAttempts)
             acquired = _InterlockedCompareExchange(reinterpret_cast<volatile long*>(&_lockCount), 1, 0) == 0;  // volatile: the interlocked intrinsics take a volatile long pointer
         } while (!acquired && attempts < a_pauseAttempts);
         while (!acquired) {
-            sleeper.Sleep();
+            if (sleeper.uiCounter < kFastSpinThreshold) {
+                ++sleeper.uiCounter;
+                Sleep(0);
+            } else {
+                Sleep(1);
+            }
             // atomic: retry the acquire after each sleep
             acquired = _InterlockedCompareExchange(reinterpret_cast<volatile long*>(&_lockCount), 1, 0) == 0;  // volatile: the interlocked intrinsics take a volatile long pointer
         }
