@@ -13,11 +13,36 @@
 
 class NiRTTI;
 
+// ListEntry, ListBase, PointerListBase, RemoveNode: GUESS(low)
+struct ListEntry
+{
+    ListEntry* next;  // 00
+};
+
+class ListBase
+{
+public:
+    virtual ~ListBase() {}
+    virtual void Unk01();
+    virtual void RemoveNode(ListEntry* a_entry);
+
+    ListEntry*   head;   // 08
+    ListEntry*   tail;   // 10
+    std::uint32_t count;  // 18
+};
+static_assert(sizeof(ListBase) == 0x20, "ListBase size");
+
+class PointerListBase : public ListBase
+{
+public:
+    ~PointerListBase() override;
+};
+
 class BSTempEffectDebris : public BSTempEffect
 {
 public:
     virtual ~BSTempEffectDebris() ;  // 00
-    virtual const NiRTTI* GetRTTI() const ;  // 02
+    virtual void* GetRTTI() const override;  // 02
     virtual bool Update(float a_arg1) ;  // 28
     virtual NiAVObject* Get3D() const ;  // 29
     virtual TEMP_EFFECT_TYPE GetType() const ;  // 2C

@@ -32,7 +32,9 @@ public:
     // not show that CommonLibSSE-NG's inline data() is out of line in the image.
     const char* data() const;
     int HasValue() const;
+    BSFixedString* Functioneb1090(BSFixedString* a_other);  // GUESS(low)
 
     // The pooled string.
     const char* value;
 };
+void Functioneb2360(BSFixedString* a_other);  // GUESS(low)
