@@ -25,7 +25,7 @@ void TESTexture::ClearDataComponent()
 // Body done: RVA 0x1f3320, 8 bytes, TESTexture::GetDefaultPath.
 const char* TESTexture::GetDefaultPath() const
 {
-    return "Textures\\";
+    return R"(Textures\)";
 }
 
 const char* TESTexture::Function1f3240(TESForm* a_form, void* a_arg2)
