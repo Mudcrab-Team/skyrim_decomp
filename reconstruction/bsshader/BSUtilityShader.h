@@ -66,6 +66,12 @@ public:
 };
 extern ShaderPartnerManager* g_shaderPartnerManager;
 
+// FormatBuffer118990, g_stringAppend17C91D8: GUESS(low); formatting helper at 0x118990 and the
+// indirect string-append pointer the listing calls for every flagged technique name
+int FormatBuffer118990(char* a_buffer, std::size_t a_size, const char* a_format, ...);
+using StringAppend17C91D8 = void (*)(char* a_buffer, std::size_t a_value, const char* a_text);
+extern StringAppend17C91D8 g_stringAppend17C91D8;
+
 class BSShader : public NiRefObject
 {
 public:
@@ -82,6 +88,7 @@ public:
     void Function1566500(std::uint32_t a_technique);
     bool Function15666e0(void* a_arg);
     void Function15689c0(const Function15689c0Arg* a_arg) const;
+    static void Function1568ab0(std::uint32_t a_flags, char* a_buffer, std::uint32_t a_value);
     void Function1579240();
 
     // TODO members: replace part of the padding with the members the bodies read,

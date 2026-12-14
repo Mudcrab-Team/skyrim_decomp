@@ -6,6 +6,7 @@
 // 0x15666e0 BSUtilityShader::Function15666e0
 // 0x15673e0 Leaf15673e0::Invoke
 // 0x15689c0 BSUtilityShader::Function15689c0
+// 0x1568ab0 BSUtilityShader::Function1568ab0
 #include "BSUtilityShader.h"
 
 // RestoreMaterial: the target has no work to do.
@@ -125,5 +126,104 @@ void BSUtilityShader::Function15689c0(const Function15689c0Arg* a_arg) const
             g_shaderState20CFCB0 = val;
         }
         g_shaderState20D9140 = 13;
+    }
+}
+
+// Appends the technique name each set flag selects to the caller's buffer.
+// Function1568ab0, masked1200, flag8000: GUESS(low); flag word, masked field and bit test recovered from the listing order
+void BSUtilityShader::Function1568ab0(std::uint32_t a_flags, char* a_buffer, std::uint32_t a_value)
+{
+    FormatBuffer118990(a_buffer, a_value, "BSUtility");
+    if ((a_flags & 0x1u) != 0) {
+        g_stringAppend17C91D8(a_buffer, a_value, "Vc");
+    }
+    if ((a_flags & 0x2u) != 0) {
+        g_stringAppend17C91D8(a_buffer, a_value, "T");
+    }
+    if ((a_flags & 0x4u) != 0) {
+        g_stringAppend17C91D8(a_buffer, a_value, "Sk");
+    }
+    if ((a_flags & 0x8u) != 0) {
+        g_stringAppend17C91D8(a_buffer, a_value, "N");
+    }
+    if ((a_flags & 0x10u) != 0) {
+        g_stringAppend17C91D8(a_buffer, a_value, "BT");
+    }
+    if ((a_flags & 0x20u) != 0) {
+        g_stringAppend17C91D8(a_buffer, a_value, "L");
+    }
+    if ((a_flags & 0x80u) != 0) {
+        g_stringAppend17C91D8(a_buffer, a_value, "At");
+    }
+    if ((a_flags & 0x100u) != 0) {
+        g_stringAppend17C91D8(a_buffer, a_value, "Llod");
+    }
+    std::uint32_t masked1200 = a_flags & 0x1200u;
+    if (masked1200 == 0x200u) {
+        g_stringAppend17C91D8(a_buffer, a_value, "Norm");
+    }
+    if ((a_flags & 0x400u) != 0) {
+        g_stringAppend17C91D8(a_buffer, a_value, "NFall");
+    }
+    if ((a_flags & 0x800u) != 0) {
+        g_stringAppend17C91D8(a_buffer, a_value, "NClamp");
+    }
+    if (masked1200 == 0x1000u) {
+        g_stringAppend17C91D8(a_buffer, a_value, "NClear");
+    }
+    if ((a_flags & 0x2000u) != 0) {
+        g_stringAppend17C91D8(a_buffer, a_value, "Depth");
+    }
+    if ((a_flags & 0x4000u) != 0) {
+        g_stringAppend17C91D8(a_buffer, a_value, "Sm");
+    }
+    std::uint32_t flag8000 = a_flags & 0x8000u;
+    if (flag8000 != 0) {
+        g_stringAppend17C91D8(a_buffer, a_value, "Smclamp");
+    }
+    if ((a_flags & 0x10000u) != 0) {
+        g_stringAppend17C91D8(a_buffer, a_value, "Smpb");
+    }
+    if ((a_flags & 0x20000u) != 0) {
+        g_stringAppend17C91D8(a_buffer, a_value, "DbgCol");
+    }
+    if ((a_flags & 0x40000u) != 0) {
+        g_stringAppend17C91D8(a_buffer, a_value, "Pssm");
+    }
+    if ((a_flags & 0x80000u) != 0) {
+        g_stringAppend17C91D8(a_buffer, a_value, "SilCol");
+    }
+    if ((a_flags & 0x100000u) != 0) {
+        g_stringAppend17C91D8(a_buffer, a_value, "GryMsk");
+    }
+    if ((a_flags & 0x200000u) != 0) {
+        g_stringAppend17C91D8(a_buffer, a_value, "Shdwmsk");
+    }
+    if ((a_flags & 0x400000u) != 0) {
+        g_stringAppend17C91D8(a_buffer, a_value, "ShdwmskSpot");
+    }
+    if ((a_flags & 0x800000u) != 0) {
+        g_stringAppend17C91D8(a_buffer, a_value, "ShdwmskPb");
+    }
+    if ((a_flags & 0x1000000u) != 0) {
+        g_stringAppend17C91D8(a_buffer, a_value, "ShdwmskDpb");
+    }
+    if ((a_flags & 0x2000000u) != 0) {
+        g_stringAppend17C91D8(a_buffer, a_value, "BaseTex");
+    }
+    if ((a_flags & 0x10000000u) != 0) {
+        g_stringAppend17C91D8(a_buffer, a_value, "FogOfWar");
+    }
+    if (masked1200 == 0x1200u) {
+        g_stringAppend17C91D8(a_buffer, a_value, "Stencil");
+    }
+    if ((a_flags & 0x20000000u) != 0) {
+        g_stringAppend17C91D8(a_buffer, a_value, "OpaqEffs");
+    }
+    if (flag8000 != 0) {
+        g_stringAppend17C91D8(a_buffer, a_value, "OpqFGAlpha");
+    }
+    if ((a_flags & 0x14000u) == 0x10000u) {
+        g_stringAppend17C91D8(a_buffer, a_value, "Aam");
     }
 }
