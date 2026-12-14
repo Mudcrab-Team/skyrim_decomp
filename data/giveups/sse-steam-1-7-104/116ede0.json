@@ -98,17 +98,15 @@
     {
       "category": "register-schedule",
       "tried": [
-        "direct member compare with the type passed as the call's third argument",
-        "message type copied to a local used by both the guard and the call",
-        "32-bit bitfield type member",
-        "assignment to the type inside the condition",
-        "type read from the member for the call while the guard uses a local"
+        "Direct typed guard restored as the best source: 58 bytes with 54 of 62 aligned",
+        "Volatile message type field: 60 bytes with the same aligned score",
+        "Local type passed as an additional virtual-call argument: 64 bytes and a lower aligned score"
       ],
-      "still_differs": "the target keeps the loaded message type in the register it passes as the call's third argument and compares that register, while every build folds the compared constant into that argument and compares the field in memory instead",
-      "suspected_cause": "the original translation unit stopped the pinned compiler propagating the compared constant into the call's argument, so the load-then-compare shape is not reachable from the spellings tested",
-      "best_similarity": 77.4,
-      "similarity_basis": "aligned_matching_bytes 48 of 62",
-      "model": "qwen3.8-flash-next-unsloth-ud-q4_k_xl",
+      "still_differs": "The target loads the message type into a scratch register before comparing; the best source folds the comparison into a memory operand",
+      "suspected_cause": "An unreproduced wrapper or inlining context keeps the type live without turning it into a constant call argument",
+      "best_similarity": 87.1,
+      "similarity_basis": "aligned_matching_bytes",
+      "model": "moonshotai/kimi-k3.1-pro",
       "harness": "sr.cmd",
       "lane": "contributor",
       "best_code": {
