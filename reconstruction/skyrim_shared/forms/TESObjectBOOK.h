@@ -58,6 +58,9 @@ extern const char* g_activateVerbSteal;
 // FormatString: GUESS(low); the image calls it with the destination, a format and two strings
 void FormatString(BSString& a_dst, const char* a_fmt, const char* a_first, const char* a_second);
 
+// Function280ea0: GUESS(low); the image calls it with the data flags address, a bit index and a flag
+void Function280ea0(std::uint8_t* a_data, std::uint32_t a_type, std::uint32_t a_flag);
+
 class TESObjectBOOK : public TESBoundObject
 {
 public:
@@ -67,6 +70,7 @@ public:
     virtual void SaveGame(BGSSaveFormBuffer* a_buf);  // compared: 0x2804e0
     virtual bool GetActivateText(TESObjectREFR* a_activator, BSString& a_dst);  // compared: 0x280210
     SpellItem* GetSpell();  // compared: 0x27ff40
+    void Function27ff60(SpellItem* a_spell);  // compared: 0x27ff60
 
     // unk20: GUESS(low); bytes up to the sub-object at 0x88
     std::uint8_t unk20[0x68];  // 20
