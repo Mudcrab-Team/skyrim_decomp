@@ -8,11 +8,35 @@
 // 0x233f90 InventoryChanges::InitOutfitItems
 // 0x2372c0 InventoryChanges::VisitInventory
 // 0x237300 InventoryChanges::VisitWornItems
+// 0x234340 InventoryChanges::Function234340
 #include "InventoryChanges.h"
 
 // The community name for RVA 0x22b710 (InventoryChanges::GetItemCount) does not fit a function
 // that only stores a vftable pointer; the destructor identity is labelled in the header.
 InventoryUtils::ItemFilter::~ItemFilter() {}
+
+bool InventoryChanges::Function234340()
+{
+    auto* node = entryList;
+    if (!node) {
+        return false;
+    }
+    do {
+        InventoryEntryData* entry = node->item;
+        if (!entry) {
+            return false;
+        }
+        if (entry->object->formType == 0x1A) {
+            auto* lists = entry->extraLists;
+            while (lists && lists->item) {
+                lists->item->IsWorn(true, false);
+                lists = lists->next;
+            }
+        }
+        node = node->next;
+    } while (node);
+    return false;
+}
 
 void InventoryChanges::InitOutfitItems(BGSOutfit* a_outfit, std::uint16_t a_npcLevel)
 {

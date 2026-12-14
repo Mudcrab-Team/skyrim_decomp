@@ -116,6 +116,7 @@ public:
     // VisitWornItems: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
     void VisitWornItems(IItemChangeVisitor& visitor);
     void InitOutfitItems(BGSOutfit* a_outfit, std::uint16_t a_npcLevel);
+    bool Function234340();
 
     BSSimpleList<InventoryEntryData*>* entryList;  // 0x00
     TESObjectREFR*                     owner;      // 0x08
