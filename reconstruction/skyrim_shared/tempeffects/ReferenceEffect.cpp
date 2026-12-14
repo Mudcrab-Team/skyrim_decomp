@@ -6,6 +6,7 @@
 // 0x5dbc30 ReferenceEffect::GetAttached
 // 0x5d88c0 ReferenceEffect::Function5d88c0
 // 0x5db6e0 ReferenceEffect::CheckAge
+// 0x5db670 ReferenceEffect::GetTargetActor
 #include "ReferenceEffect.h"
 
 std::uint8_t ReferenceEffect::GetAttached() const
