@@ -1,5 +1,6 @@
 // Source exposure: mixed (pinned image listing and anonymous sibling hints).
 // Origin: target listing and anonymous sibling hints.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // MemoryHeap, BaseAllocate, BaseFree, Allocate, Deallocate, Size, TotalSize: GUESS(low)
 // AbstractHeap, AbstractHeap::AbstractHeap, MemoryHeap::~MemoryHeap, MemoryHeap::Functioncec170, UnitTestMemoryHeap, UnitTestMemoryHeap::~UnitTestMemoryHeap, deletingHeap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // UnitTestMemoryHeap::UnitTestMemoryHeap: GUESS(low); signature inferred from the forwarded constructor arguments
