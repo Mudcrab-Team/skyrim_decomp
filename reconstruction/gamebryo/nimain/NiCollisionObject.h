@@ -57,10 +57,12 @@ public:
 
     void AddRef()
     {
+        // atomic refcount increment
         _InterlockedIncrement(reinterpret_cast<volatile long*>(reinterpret_cast<std::uint8_t*>(this) + 8));
     }
     void Release()
     {
+        // atomic refcount decrement test
         if (_InterlockedExchangeAdd(reinterpret_cast<volatile long*>(reinterpret_cast<std::uint8_t*>(this) + 8), -1) == 1) {
             DeleteThis();
         }

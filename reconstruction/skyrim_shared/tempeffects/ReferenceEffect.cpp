@@ -1,4 +1,4 @@
-﻿// Source exposure: mixed (pinned image listing and labelled declarations).
+// Source exposure: mixed (pinned image listing and labelled declarations).
 // Code origin: original reconstruction from the pinned listing and labelled declarations.
 // Adapted bodies: none.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
@@ -34,6 +34,7 @@ TESObjectREFR* ReferenceEffect::GetTargetActor()
 {
     NiPointer<TESObjectREFR> refr;
     Function17ebe0(&target, &refr);
+    // nop present in target listing
     __nop();
     TESObjectREFR* result = nullptr;
     if (refr.get() != nullptr && refr->formType == 0x3e) {

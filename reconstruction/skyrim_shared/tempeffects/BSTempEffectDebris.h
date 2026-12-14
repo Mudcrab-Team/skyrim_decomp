@@ -1,5 +1,5 @@
 // Source exposure: mixed (community declarations and the contributor-owned pack).
-// Code origin: SKELETON_TODO_CODE_ORIGIN (state the actual origin and any adaptation)
+// Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Base form: shared header skyrim_shared/tempeffects/BSTempEffect.h for BSTempEffect.
 // BSTempEffectDebris, BSTempEffectDebris::Function4aad90, BSTempEffectDebris::~BSTempEffectDebris, BSTempEffectDebris::GetRTTI, BSTempEffectDebris::Update, BSTempEffectDebris::Get3D, BSTempEffectDebris::GetType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

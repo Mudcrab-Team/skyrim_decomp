@@ -1,4 +1,4 @@
-﻿// Source exposure: mixed (pinned image listing and anonymous sibling hints).
+// Source exposure: mixed (pinned image listing and anonymous sibling hints).
 // Origin: target listing and anonymous sibling hints.
 // MemoryHeap, BaseAllocate, BaseFree, Allocate, Deallocate, Size, TotalSize: GUESS(low)
 // AbstractHeap, AbstractHeap::AbstractHeap, MemoryHeap::~MemoryHeap, MemoryHeap::Functioncec170, UnitTestMemoryHeap, UnitTestMemoryHeap::~UnitTestMemoryHeap, deletingHeap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

@@ -18,6 +18,7 @@ BSFixedString* BSFixedString::Functioneb1090(BSFixedString* a_other)
             if ((current & 0x7fff) >= 0x7fff) {
                 break;
             }
+            // atomic reference count update
             current = _InterlockedCompareExchange(flags, current + 1, current);
         } while (current != previous);
     }

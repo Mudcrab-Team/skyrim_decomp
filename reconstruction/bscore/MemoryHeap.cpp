@@ -1,4 +1,4 @@
-﻿// Source exposure: mixed (pinned image listing and anonymous sibling hints).
+// Source exposure: mixed (pinned image listing and anonymous sibling hints).
 // Origin: anonymous sibling and target listing.
 // Allocate, Deallocate, Size, TotalSize: SIBLING(fo4-private@1b765c70, author-permission)
 // Sibling source: fo4-private@1b765c70 src/BSCore/MemoryHeap.cpp:30

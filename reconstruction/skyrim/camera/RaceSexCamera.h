@@ -1,4 +1,4 @@
-﻿// Source exposure: mixed (community headers; the pinned image listing).
+// Source exposure: mixed (community headers; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // RaceSexCamera, RaceSexCamera::~RaceSexCamera, RaceSexCamera::SetCameraRoot, RaceSexCamera::Update, TESCamera, TESCamera::~TESCamera, TESCamera::SetCameraRoot, TESCamera::Update, TESCameraState, NiRefObject, NiRefObject::DeleteThis, NiRefObject::_refCount, NiNode, NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -45,6 +45,7 @@ public:
     {
         T* object = pointer;
         if (object) {
+            // atomic refcount decrement
             const long remaining = _InterlockedDecrement(&object->_refCount);
             if (remaining == 0) {
                 object->DeleteThis();
@@ -63,6 +64,7 @@ public:
     {
         T* object = ptr;
         if (object) {
+            // atomic refcount decrement
             const long remaining = _InterlockedDecrement(&object->refCount);
             if (remaining == 0) {
                 object->Release(1);

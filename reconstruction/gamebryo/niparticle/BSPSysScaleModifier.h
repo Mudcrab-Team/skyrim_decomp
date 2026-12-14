@@ -78,6 +78,7 @@ public:
     NiPointer(T* a_ptr) : value(a_ptr)
     {
         if (value) {
+            // atomic object refcount increment
             _InterlockedIncrement(reinterpret_cast<volatile long*>(&value->refCount));
         }
     }

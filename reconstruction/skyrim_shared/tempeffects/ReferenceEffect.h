@@ -1,4 +1,4 @@
-﻿// Source exposure: mixed (pinned image listing and community names).
+// Source exposure: mixed (pinned image listing and community names).
 // Code origin: existing leaf plus original reconstruction of Function5d88c0.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ReferenceEffect, GetAttached, ReferenceEffectController, controller: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
@@ -18,6 +18,7 @@ public:
 
     void DecRefCount()
     {
+        // atomic refcount decrement
         const std::uint32_t remaining = static_cast<std::uint32_t>(_InterlockedExchangeAdd(&refCount, -1)) - 1;
         if ((remaining & 0x3ff) == 0) {
             DeleteThis();

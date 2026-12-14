@@ -29,6 +29,7 @@ void BGSPackageDataRefOLD::Function44dea0(TESFile* a_file)
         Function1cdd10(a_file, const_cast<std::uint32_t*>(&loaded), 4);
         a_file->SeekNextSubrecord();
         if (a_file->swapEndian != 0) {
+            // big endian word swap
             loaded = _byteswap_ulong(loaded);
         }
         value = loaded;
