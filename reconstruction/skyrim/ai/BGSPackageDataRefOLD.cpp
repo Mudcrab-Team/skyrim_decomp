@@ -7,7 +7,9 @@
 // 0x44dce0 BGSPackageDataRefOLD::Slot6
 // Code origin: original; the listing and community declarations only
 // 0x44dc60 BGSPackageDataRefOLD::Function44dc60
+// 0x44dea0 BGSPackageDataRefOLD::Function44dea0
 #include "BGSPackageDataRefOLD.h"
+#include <intrin.h>
 // Slot6: GUESS(low); method name inferred from vtable owner and slot
 std::uint32_t BGSPackageDataRefOLD::Slot6() const
 {
@@ -18,4 +20,17 @@ std::uint32_t* BGSPackageDataRefOLD::Function44dc60(std::uint32_t* a_out) const
 {
     *a_out = value;
     return a_out;
+}
+
+void BGSPackageDataRefOLD::Function44dea0(TESFile* a_file)
+{
+    if (a_file->GetCurrentSubRecordType() == 0x4d414e43) {
+        volatile std::uint32_t loaded = 0;
+        Function1cdd10(a_file, const_cast<std::uint32_t*>(&loaded), 4);
+        a_file->SeekNextSubrecord();
+        if (a_file->swapEndian != 0) {
+            loaded = _byteswap_ulong(loaded);
+        }
+        value = loaded;
+    }
 }

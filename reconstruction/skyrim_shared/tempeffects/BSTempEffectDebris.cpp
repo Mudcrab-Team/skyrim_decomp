@@ -3,12 +3,19 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x4aad90 BSTempEffectDebris::Function4aad90
-// Adapted bodies: SKELETON_TODO_ORIGIN (write "none" when attempt prints no "origin advice" line;
-// otherwise name each adapted body, its upstream file, revision and licence).
+// CI hash: 0x4aad90 ??1PointerListBase@@UEAA@XZ
+// Adapted bodies: none
 #include "BSTempEffectDebris.h"
 
-// TODO body: RVA 0x4aad90, 103 bytes, BSTempEffectDebris::Function4aad90.
-void BSTempEffectDebris::Function4aad90()
+PointerListBase::~PointerListBase()
 {
-    SKELETON_TODO_BODY;
+    ListEntry* entry = head;
+    while (entry != nullptr) {
+        ListEntry* current = entry;
+        entry = entry->next;
+        static_cast<ListBase*>(this)->RemoveNode(current);
+    }
+    count = 0;
+    head = nullptr;
+    tail = nullptr;
 }

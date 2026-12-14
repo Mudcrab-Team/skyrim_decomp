@@ -15,7 +15,7 @@
 class MoviePlayer
 {
 public:
-    virtual ~MoviePlayer() = default;
+    virtual ~MoviePlayer();
     std::uint8_t unknown08[0x50];  // 08
 };
 static_assert(sizeof(MoviePlayer) == 0x58, "MoviePlayer size");
@@ -58,9 +58,32 @@ public:
     void Release(unsigned a_flag);
 };
 
-class BGSMoviePlayer : public MoviePlayer
+struct EventSource
+{
+    std::uint8_t unknown00[0x58];  // 00
+};
+
+struct EventSourceHolder
+{
+    ~EventSourceHolder();
+    std::uint8_t unknown00[0x60];  // 00
+};
+
+class BSTEventSinkBase
 {
 public:
+    virtual ~BSTEventSinkBase() {}
+
+    EventSourceHolder eventSource;  // 08
+};
+
+extern EventSource* g_moviePlayerEventSource;
+void RemoveEventSink(EventSource* a_source, void* a_sink);
+
+class BGSMoviePlayer : public MoviePlayer, public BSTEventSinkBase
+{
+public:
+    ~BGSMoviePlayer() override;
     virtual void Unk_06();  // compared: 0x645120
     virtual void Unk_05();  // compared: 0x645130
     virtual std::uint32_t Unk_0A();  // compared: 0x644920
@@ -70,9 +93,5 @@ public:
     virtual std::uint32_t Unk_0C();  // compared: 0x644940
     void Function11b24e0(bool a_flag);
     void Unk_01();  // compared: 0x6447f0
-
-    // TODO members: replace part of the padding with the members the bodies read,
-    // keeping every offset and the size check true.
-    std::uint8_t unknown58[0x68];  // 58
 };
 static_assert(sizeof(BGSMoviePlayer) == 0xC0, "BGSMoviePlayer size");

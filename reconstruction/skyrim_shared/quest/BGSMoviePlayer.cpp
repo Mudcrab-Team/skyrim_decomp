@@ -12,6 +12,8 @@
 // 0x644920 BGSMoviePlayer::Unk_0A
 // 0x11b24e0 BGSMoviePlayer::Function11b24e0
 // 0x6447f0 BGSMoviePlayer::Unk_01
+// 0x644780 BGSMoviePlayer::ctor
+// CI hash: 0x644780 ??1BGSMoviePlayer@@UEAA@XZ
 #include "BGSMoviePlayer.h"
 std::uint32_t BGSMoviePlayer::Unk_09() { return g_moviePlayerValue09; }
 std::uint8_t BGSMoviePlayer::Unk_0B() { return g_moviePlayerFlag0B; }
@@ -60,4 +62,9 @@ void BGSMoviePlayer::Unk_01()
         LocalType local(&source->field30);
         local.Release(0);
     }
+}
+
+BGSMoviePlayer::~BGSMoviePlayer()
+{
+    RemoveEventSink(g_moviePlayerEventSource, static_cast<BSTEventSinkBase*>(this));
 }
