@@ -1,8 +1,9 @@
-// Source exposure: mixed (binary-analysis, community headers, sibling symbol data).
+// Source exposure: mixed (binary-analysis, community headers, sibling symbol data, CrashLogger PDB names).
 // Code origin: original reconstruction; dispatch steps follow the project unit EventSourceSendInl_01; names follow BSTEventSource.h
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSTEventSource, BSTEventSource::SendEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSTEventSource::SendEvent: CRASHLOGGER_PDB(59818@2026.10.24); lists 0x2413e0, 0x241860, 0x2fabd0 as instantiations
+// BSTEventSource::SendEvent: CRASHLOGGER_PDB(59818@2026.10.24); lists 0x2413e0, 0x241860, 0x2fabd0 as instantiations and names their event types
+// BSTEventSource::SendEvent: CRASHLOGGER_PDB(59818@2026.10.24); difference: its prototypes for 0x2413e0 and 0x2fabd0 give the parameter type TESUniqueIDChangeEvent*, not the event type in the function name.
 // BSTEventSource::SendEvent: SYMBOLS(fo4-pdb); lists each instantiation of this template method (there named Notify) as its own function
 // CI hash: 0x1d6b10 ?SendEvent@?$BSTEventSource@UEvent_1d6b10@@@@QEAAXPEBUEvent_1d6b10@@@Z
 // CI hash: 0x1da520 ?SendEvent@?$BSTEventSource@UEvent_1da520@@@@QEAAXPEBUEvent_1da520@@@Z

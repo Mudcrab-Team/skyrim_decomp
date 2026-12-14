@@ -139,6 +139,50 @@ def claude_usage(stdout):
                   output_tokens=made, reasoning_output_tokens=thought, total_tokens=given + made), cost, None
 
 
+def agy_usage(stdout):
+    """(counts, ok_status, reason): parse `agy --output-format stream-json` result/usage events if present."""
+    events = list(json_objects(stdout.decode(errors='replace')))
+    result = None
+    usage = None
+    for event in events:
+        if event.get('event') == 'result' and isinstance(event.get('result'), dict):
+            result = event['result']
+            if isinstance(result.get('usage'), dict):
+                usage = result['usage']
+        elif 'status' in event and ('response' in event or 'error' in event):
+            result = event
+            if isinstance(event.get('usage'), dict):
+                usage = event['usage']
+        elif isinstance(event.get('usage'), dict):
+            usage = event['usage']
+    status = str((result or {}).get('status') or '')
+    ok_status = status == 'SUCCESS' and isinstance((result or {}).get('response'), str)
+    err = None if ok_status else (status or 'missing result')
+    if isinstance(usage, dict):
+        given = whole(usage.get('input_tokens'))
+        if given is None:
+            given = whole(usage.get('inputTokens'))
+        made = whole(usage.get('output_tokens'))
+        if made is None:
+            made = whole(usage.get('outputTokens'))
+        if given is not None and made is not None:
+            cached = whole(usage.get('cached_input_tokens'))
+            if cached is None:
+                cached = whole(usage.get('cachedInputTokens'))
+            written = whole(usage.get('cache_write_input_tokens'))
+            if written is None:
+                written = whole(usage.get('cacheWriteInputTokens'))
+            thought = whole(usage.get('reasoning_output_tokens'))
+            if thought is None:
+                thought = whole(usage.get('thinkingTokens'))
+            return counts(input_tokens=given, cached_input_tokens=cached, cache_write_input_tokens=written,
+                          output_tokens=made, reasoning_output_tokens=thought, total_tokens=given + made), ok_status, err
+    reason = 'agy reported no usage'
+    if err:
+        reason = f'{err}; {reason}'
+    return counts(), ok_status, reason
+
+
 class TokenMeter:
     """Tokens since the last report and since this process started, for the poll's report line."""
 
@@ -190,9 +234,18 @@ def record(meter, log, reviewer, model, effort, out, seconds, result=None, why=N
             try:
                 if reviewer == 'codex':
                     usage, reason = codex_usage(result.stdout, result.stderr)
-                else:
+                elif reviewer == 'claude':
                     usage, cost, reason = claude_usage(result.stdout)
-                    ok = ok and claude_reply(result.stdout)[1] is None
+                    failure = claude_reply(result.stdout)[1]
+                    if failure is not None:
+                        ok = False
+                        if not result.returncode:
+                            reason = f'error: {failure}' + (f'; {reason}' if reason else '')
+                elif reviewer == 'agy':
+                    usage, ok_status, reason = agy_usage(result.stdout)
+                    ok = ok and ok_status
+                else:
+                    reason = f'unknown reviewer ({reviewer})'
             except Exception as exc:  # whatever a CLI prints, the call is still logged
                 reason = f'usage not parsed ({type(exc).__name__})'
             if result.returncode:

@@ -119,7 +119,9 @@ class BotCalls(unittest.TestCase):
         self.out = self.dir / f'pr7-{HEAD}-c2.txt'
         self.codex = (0, CODEX_JSON, b'')
         self.claude = (0, claude_json(), b'')
+        self.agy = (0, lines({'event': 'result', 'result': {'status': 'SUCCESS', 'response': VERDICT}}), b'')
         self.argv = []
+        self.kwargs = []
         self.bot.run = self.fake_run
         old = pr_bot.TOKENS
         pr_bot.TOKENS = pr_bot_usage.TokenMeter()
@@ -127,12 +129,20 @@ class BotCalls(unittest.TestCase):
 
     def fake_run(self, argv, **kw):
         self.argv.append([str(a) for a in argv])
-        if argv[0] == 'codex':
+        self.kwargs.append(kw)
+        name = Path(str(argv[0])).name
+        if name == 'codex':
             if isinstance(self.codex, Exception):
                 raise self.codex
             if self.codex[0] == 0:
                 self.out.write_text(VERDICT)
             return subprocess.CompletedProcess(argv, *self.codex)
+        if name == Path(pr_bot.AGY_BIN).name:
+            if isinstance(self.agy, Exception):
+                raise self.agy
+            return subprocess.CompletedProcess(argv, *self.agy)
+        if isinstance(self.claude, Exception):
+            raise self.claude
         return subprocess.CompletedProcess(argv, *self.claude)
 
     def review(self):
@@ -178,11 +188,41 @@ class BotCalls(unittest.TestCase):
 
     def test_a_claude_error_names_the_message_not_the_stderr_notice(self):
         self.codex = FileNotFoundError('codex')
-        self.claude = (1, claude_json('Not logged in', is_error=True), b'Warning: synthetic notice\n')
-        with self.assertRaisesRegex(pr_bot.Stop, r'claude failed \(Not logged in\)'):
+        self.claude = (1, claude_json('invalid schema', is_error=True), b'Warning: synthetic notice\n')
+        with self.assertRaisesRegex(pr_bot.Stop, r'claude failed \(invalid schema\)'):
             self.review()
         (entry,) = self.logged()  # the missing codex binary never ran, so it is not a call
         self.assertEqual((entry['reviewer'], entry['ok']), ('claude', False))
+        self.assertTrue(self.kwargs[0]['own_group'])
+
+    def test_a_claude_json_account_error_pauses_claude_and_records_reason_on_exit_zero(self):
+        self.codex = FileNotFoundError('codex')
+        self.claude = (0, claude_json('Not logged in', is_error=True), b'')
+        with self.assertRaisesRegex(pr_bot.Waiting, 'claude reviewer paused'):
+            self.review()
+        (entry,) = self.logged()
+        self.assertEqual((entry['reviewer'], entry['ok']), ('claude', False))
+        self.assertIn('Not logged in', entry['reason'])
+
+    def test_an_agy_review_is_logged_with_or_without_usage(self):
+        self.bot.config['review_backend'] = 'agy'
+        self.bot.config['review_model'] = 'gemini-4-neon-high'
+        text, said = self.review()
+        self.assertEqual(text, VERDICT)
+        self.assertTrue(self.kwargs[0]['own_group'])
+        (first,) = self.logged()
+        self.assertEqual((first['reviewer'], first['model'], first['ok'], first['total_tokens'], first['reason']),
+                         ('agy', 'gemini-4-neon-high', True, None, 'agy reported no usage'))
+        self.assertIn('usage: agy gemini-4-neon-high pr 7 chunk 2: no token count', said)
+
+        self.agy = (0, lines({'event': 'result', 'result': {
+            'status': 'SUCCESS', 'response': VERDICT,
+            'usage': {'input_tokens': 1200, 'cached_input_tokens': 400, 'output_tokens': 80},
+        }}), b'')
+        self.review()
+        second = self.logged()[-1]
+        self.assertEqual((second['reviewer'], second['ok'], second['total_tokens'], second['cached_input_tokens'],
+                          second['reason']), ('agy', True, 1280, 400, None))
 
     def test_unreadable_usage_does_not_fail_the_review(self):
         self.codex = (0, b'{garbage\n', b'')
@@ -204,12 +244,15 @@ class BotCalls(unittest.TestCase):
         self.assertEqual(text, VERDICT)
         self.assertIn('call not recorded', said)
 
-    def test_a_timeout_is_logged_and_still_raised(self):
+    def test_a_timeout_is_logged_and_falls_back(self):
         self.codex = subprocess.TimeoutExpired('codex', 1)
-        with self.assertRaises(subprocess.TimeoutExpired):
-            self.review()
-        (entry,) = self.logged()
-        self.assertEqual((entry['ok'], entry['total_tokens'], entry['reason']), (False, None, 'timeout'))
+        text, _ = self.review()
+        self.assertEqual(text, VERDICT + '\n')
+        first, second = self.logged()
+        self.assertEqual((first['reviewer'], first['ok'], first['total_tokens'], first['reason']),
+                         ('codex', False, None, 'timeout'))
+        self.assertEqual((second['reviewer'], second['ok'], second['total_tokens']), ('claude', True, 1080))
+        self.assertTrue(all(kw['own_group'] for kw in self.kwargs))
 
 
 class Meter(unittest.TestCase):

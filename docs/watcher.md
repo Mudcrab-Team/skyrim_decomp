@@ -21,6 +21,10 @@ For manual work, self-assign in GitHub before writing to the PR.
 Only a maintainer assignment counts, and each bot skips PRs held by another maintainer.
 The default cap is 10 open claims per operator. Set `SR_PR_CLAIM_LIMIT` to change it. The bot returns the
 claim of a PR that only waits on its author, so the cap counts PRs that need work.
+By default outside contributors' PRs go first, in GitHub's order, then the maintainers' PRs oldest first.
+Set `SR_PR_ORDER=oldest` to take every PR in number order instead, so a backlog drains from the oldest PR.
+A bot under the service pins each new `origin/main` by itself. To keep a hand-deployed revision that is not on
+`origin/main` yet, set `SR_BOT_WATCH_MAIN=0` in the service's `extra_env`; remove it to follow `main` again.
 The assignment lapses after 24 hours without activity from its holder. A sticky edit, a bot
 review run or a bot branch push renews it. GitHub reviews and visible push activity count too.
 GitHub can delay ordinary push events, so use `claim N` to renew immediately after a manual push.
@@ -38,7 +42,7 @@ the unassignment on each PR timeline.
 
 The bot appends one JSON line per model call to `.local/pr-bot/usage.jsonl` under its `--root`
 checkout (`usage.jsonl` in the `--work` directory if you set one). A line holds the end time,
-reviewer (`codex` or `claude`), model, effort, PR, head, chunk, wall seconds, `ok`, the token
+reviewer (`codex`, `claude`, or `agy`), model, effort, PR, head, chunk, wall seconds, `ok`, the token
 counts, and `cost_usd` where the CLI gives a list-price figure. It holds no prompt or review text.
 `input_tokens` includes cached input, `total_tokens` is input plus output, and reasoning is part
 of output. A call whose usage cannot be read has null counts and a `reason`; the review goes on.

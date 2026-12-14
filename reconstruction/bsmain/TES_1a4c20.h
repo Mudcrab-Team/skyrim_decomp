@@ -1,10 +1,11 @@
 // Source exposure: mixed (community headers; the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original; the listing and community declarations only
-// TES, GridCellArray, TESDataHandler, TESObjectCELL, ICellAttachDetachEventSource: EXE_RTTI
+// TES, GridCellArray, TESDataHandler, TESObjectCELL, ICellAttachDetachEventSource, TESNPC: EXE_RTTI
 // unk070, gridCells, objRoot, lodLandRoot, objLODWaterRoot, tempNodeManager, unk0A0, unk0A8, unk0B0, unk0B4, unk0B8, interiorCell, interiorBuffer, exteriorBuffer, unk0D8, unk0E0, unk0E8, unk0F0, unk0F8, sky, Sky, activeImageSpaceModifiers, unk118, unk120: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // unk128, landBorderMode, borderColorAGBR, NiNode, BSTempNodeManager: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TES::SetLandBorderMode, TESDataHandler::singleton, GridCellArray::RefreshLandBorders, eventSourceState, archiveOpenedSink, positionPlayerSink, ModifierList, ModifierList::item, ModifierList::next: GUESS(low)
+// TES::GetDeadCountOf, a_npc, g_tes32303b8: GUESS(low); declarations reused from the dead-count view and the wind-speed callback, respectively.
 #pragma once
 
 #include <cstddef>
@@ -13,6 +14,7 @@
 class NiNode;
 class BSTempNodeManager;
 class TESObjectCELL;
+class TESNPC;
 class Sky;
 
 // The active image space modifier list: first entry and link to the rest.
@@ -50,6 +52,7 @@ class TES : public ICellAttachDetachEventSource
 {
 public:
     void SetLandBorderMode(std::uint32_t a_mode, std::uint32_t a_color);  // compared: 0x1a4c20
+    std::uint16_t GetDeadCountOf(const TESNPC* a_npc) const;
 
     std::uint64_t      unk070;           // 070
     GridCellArray*     gridCells;        // 078
@@ -81,3 +84,5 @@ public:
 static_assert(offsetof(TES, gridCells) == 0x78, "TES::gridCells offset");
 static_assert(offsetof(TES, interiorCell) == 0xC0, "TES::interiorCell offset");
 static_assert(offsetof(TES, landBorderMode) == 0x12C, "TES::landBorderMode offset");
+
+extern TES* g_tes32303b8;
