@@ -5,6 +5,9 @@
 // Function5d88c0, unknown08: GUESS(low)
 // ReferenceEffect::CheckAge, finished, lifetime, age: CRASHLOGGER_PDB(59818@2026.10.24)
 // GetTargetActor, target, aimAtTarget, TESObjectREFR, BSHandleRefObject, NiPointer: GUESS(low) STANDIN
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b src/bsshader/imagespaceshadermenuunpack.cpp:36 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Adapted bodies: none known. The origin check reports NiPointer::~NiPointer as similar to momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp and momusdigital/f3_decomp@f5bac1b src/bsshader/imagespaceshadermenuunpack.cpp (CC0-1.0); those files were not opened while drafting and nothing was adapted from them.
 #pragma once
 #include <cstdint>
 #include <intrin.h>

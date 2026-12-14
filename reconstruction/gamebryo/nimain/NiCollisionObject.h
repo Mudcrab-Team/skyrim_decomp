@@ -4,6 +4,8 @@
 // Base form: shared header declarations/NiObject.h for NiObject.
 // NiCollisionObject, NiCollisionObject::Function156af80, NiCollisionObject::~NiCollisionObject, NiCollisionObject::GetRTTI, NiCollisionObject::LoadBinary, NiCollisionObject::LinkObject, NiCollisionObject::RegisterStreamables, NiCollisionObject::SaveBinary, NiCollisionObject::IsEqual, NiCollisionObject::Unk_25, NiCollisionObject::Unk_26, NiCollisionObject::Unk_27, NiCollisionObject::Unk_28, NiCollisionObject::Unk_29: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiPointer, NiAVObject, collisionObject, sceneObject: GUESS(low); stand-ins for the accessed layout.
+// Sibling source: momusdigital/f3_decomp@f5bac1b src/bsshader/bsshaderbloodsplatter_decls.h:16 resembles NiPointer::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Adapted bodies: none known. The origin check reports NiPointer::operator= as similar to momusdigital/f3_decomp@f5bac1b src/bsshader/bsshaderbloodsplatter_decls.h (CC0-1.0); that file was not opened while drafting and nothing was adapted from it.
 #pragma once
 
 #include <cstdint>
