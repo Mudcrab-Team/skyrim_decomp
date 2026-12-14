@@ -1,8 +1,9 @@
 // Code origin: original; the listing and community declarations only
 // Source exposure: mixed (binary-analysis of the pinned image, community-headers).
-// Function14e77f0, Function14e7a80, SetNextPass: GUESS(low); bodies written from the local listing
+// Function14e77f0, Function14e7a80, Function14e8530, SetNextPass: GUESS(low); bodies written from the local listing
 // 0x14e77f0 BSShaderProperty::Function14e77f0
 // 0x14e7a80 BSShaderProperty::Function14e7a80
+// 0x14e8530 BSShaderProperty::Function14e8530
 // 0x14e85f0 BSShaderProperty::ForEachTexture
 // 0x14e8680 BSShaderProperty::QMaterialAlpha
 // 0x14e7fb0 BSShaderProperty::DoClearRenderPasses
@@ -105,4 +106,14 @@ BSRenderPass* BSShaderProperty::Function14e7a80(RenderPassArray* a_array, BSRend
 	pass->SetNextPass(*a_other);
 	*a_other = pass;
 	return pass;
+}
+
+void BSShaderProperty::Function14e8530(RenderPassArray* a_array) noexcept
+{
+	for (BSRenderPass* pass = a_array->head; pass;) {
+		BSRenderPass* next = pass->next;
+		pass->ClearRenderPass();
+		pass = next;
+	}
+	a_array->head = nullptr;
 }
