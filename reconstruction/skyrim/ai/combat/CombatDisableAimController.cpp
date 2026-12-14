@@ -6,7 +6,17 @@
 // Sibling source: fo4-private@1b765c70 src/Game/AI/Combat/CombatAimController.cpp:27
 // CombatDisableAimController, GetClassType: SIBLING(fo4-private@1b765c70, author-permission)
 // 0x80da80 CombatDisableAimController::GetClassType
+// 0x80d680 CombatDisableAimController::dtor_deleting
+// CI hash: 0x80d680 ??_GCombatDisableAimController@@UEAAPEAXI@Z
 #include "CombatDisableAimController.h"
+CombatDisableAimController::CombatDisableAimController()
+{
+}
+
+CombatDisableAimController::~CombatDisableAimController()
+{
+}
+
 unsigned int CombatDisableAimController::GetClassType()
 {
     static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatDisableAimController");

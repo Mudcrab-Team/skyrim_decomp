@@ -12,10 +12,32 @@
 #pragma once
 
 #include <cstdint>
+#include <cstddef>
 #include "TESForm.h"
 
 class BGSSaveFormBuffer;
 class TESObjectLIGH;
+
+class BSFixedString
+{
+public:
+    std::uint32_t HasValue() const;
+    const char* data;
+};
+
+class TESModel : public BaseFormComponent
+{
+public:
+    virtual const char* GetModel();
+    BSFixedString ModelName;
+};
+static_assert(offsetof(TESModel, ModelName) == 8, "TESModel::ModelName offset");
+
+class TESObjectREFR : public TESForm
+{
+};
+
+TESModel* FindReferenceModel1df810(TESForm* queried, TESObjectREFR* reference);
 
 // Callee of SaveGame (RVA 0x1f3660); declared, not defined here.
 void SaveValueState(void* a_value, BGSSaveFormBuffer* a_buf);
@@ -47,6 +69,7 @@ class TESObjectLIGH : public TESBoundAnimObject
 public:
     virtual bool Activate(TESObjectREFR* a_targetRef, TESObjectREFR* a_activatorRef, std::uint8_t a_arg3, TESBoundObject* a_object, std::int32_t a_targetCount);  // compared: 0x275080
     virtual void SaveGame(BGSSaveFormBuffer* a_buf);  // compared: 0x275210
+    static std::uint32_t Function1eb370(TESForm* a_form);
 
     std::uint8_t unknown20[0x90];  // 20
     std::uint8_t unknownB0[0x3C];  // B0

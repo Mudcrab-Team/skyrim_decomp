@@ -3,6 +3,7 @@
 // Adapted bodies: none.
 // 0x275080 TESObjectLIGH::Activate
 // 0x275210 TESObjectLIGH::SaveGame
+// 0x1eb370 TESObjectLIGH::Function1eb370
 #include "TESObjectLIGH.h"
 
 // Body done: RVA 0x275080, 20 bytes, TESObjectLIGH::Activate. The fallback is a tail call in the
@@ -21,4 +22,16 @@ void TESObjectLIGH::SaveGame(BGSSaveFormBuffer* a_buf)
 {
     TESForm::SaveGame(a_buf);
     SaveValueState(unknownB0, a_buf);
+}
+
+std::uint32_t TESObjectLIGH::Function1eb370(TESForm* a_form)
+{
+    TESModel* model = dynamic_cast<TESModel*>(a_form);
+    if (!model) {
+        model = FindReferenceModel1df810(a_form, dynamic_cast<TESObjectREFR*>(a_form));
+    }
+    if (model) {
+        return model->ModelName.HasValue();
+    }
+    return 0;
 }
