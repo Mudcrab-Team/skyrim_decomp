@@ -9,5 +9,5 @@
 // The owner class is a stand-in; no further class identity is claimed.
 std::uint32_t CombatMagicCasterScript::Function838310()
 {
-    return !(state->unk38 < g_unk20A2A88) ? 4 : 0;
+    return !(state->unk38 < 0.5f) ? 4 : 0;
 }
