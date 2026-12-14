@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x331010",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "range-for over the faction rank array of both actor bases",
+        "index loop over the same arrays",
+        "control-flow shape of the cited sibling body",
+        "fast floating point recipe"
+      ],
+      "still_differs": "the iterator end tests, the loop exits and the saved registers differ; the target keeps a different loop structure",
+      "suspected_cause": "the array type or its iterator is declared differently in the original, so the loop is compiled with a different exit layout",
+      "best_similarity": 45.9,
+      "similarity_basis": "aligned matching bytes",
+      "model": "claude-opus-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/331010.cpp"
+      }
+    }
+  ]
+}

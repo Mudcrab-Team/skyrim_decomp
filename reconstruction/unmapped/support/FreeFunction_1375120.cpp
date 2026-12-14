@@ -2,6 +2,7 @@
 // Code origin: original; written from the listing
 // SPDX-License-Identifier: CC0-1.0
 // 0x1375120 Function1375120
+// CI hash: 0x1375120 ?Function1375120@@YAXPEAUConnection_1375120@@@Z
 // Adapted bodies: none
 #include "FreeFunction_1375120.h"
 

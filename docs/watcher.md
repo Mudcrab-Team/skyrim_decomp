@@ -21,6 +21,10 @@ For manual work, self-assign in GitHub before writing to the PR.
 Only a maintainer assignment counts, and each bot skips PRs held by another maintainer.
 The default cap is 10 open claims per operator. Set `SR_PR_CLAIM_LIMIT` to change it. The bot returns the
 claim of a PR that only waits on its author, so the cap counts PRs that need work.
+By default outside contributors' PRs go first, in GitHub's order, then the maintainers' PRs oldest first.
+Set `SR_PR_ORDER=oldest` to take every PR in number order instead, so a backlog drains from the oldest PR.
+A bot under the service pins each new `origin/main` by itself. To keep a hand-deployed revision that is not on
+`origin/main` yet, set `SR_BOT_WATCH_MAIN=0` in the service's `extra_env`; remove it to follow `main` again.
 The assignment lapses after 24 hours without activity from its holder. A sticky edit, a bot
 review run or a bot branch push renews it. GitHub reviews and visible push activity count too.
 GitHub can delay ordinary push events, so use `claim N` to renew immediately after a manual push.
@@ -33,6 +37,28 @@ let the current worker finish or stop it, then unassign yourself in GitHub or ru
 Keep one maintainer assignee per PR so the bot can verify ownership before it writes or merges.
 Use `release --mine` to hand over all open PR claims for your verified login. GitHub records
 the unassignment on each PR timeline.
+
+## Token use of the reviews
+
+The bot appends one JSON line per model call to `.local/pr-bot/usage.jsonl` under its `--root`
+checkout (`usage.jsonl` in the `--work` directory if you set one). A line holds the end time,
+reviewer (`codex`, `claude`, or `agy`), model, effort, PR, head, chunk, wall seconds, `ok`, the token
+counts, and `cost_usd` where the CLI gives a list-price figure. It holds no prompt or review text.
+`input_tokens` includes cached input, `total_tokens` is input plus output, and reasoning is part
+of output. A call whose usage cannot be read has null counts and a `reason`; the review goes on.
+A call that timed out is logged the same way, so its tokens are missing from the sums.
+
+The bot log has one `usage:` line per call. The 10-minute `poll:` report line ends with the model
+tokens of that window and since this bot process started; a restart resets the second figure.
+
+```sh
+python3 tools/pr_bot_usage.py --since 24h --root <the bot's checkout>
+```
+
+This reads the log only. It prints calls, tokens and tokens per hour by reviewer and model.
+`--since` takes `m`, `h` or `d`; without it the whole log is summed. `--root` defaults to
+`SR_BOT_ROOT`, then to the checkout the script is in. When the log is younger than the period,
+the hourly rate uses the age of the log, so a rate from a few minutes of data means little.
 
 ## Each tick (about every 30 minutes)
 

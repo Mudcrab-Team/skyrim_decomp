@@ -72,6 +72,7 @@ def per_byte(e):
     return -e['unlock'] / (e['size'] + UNLOCK_COST), -e['blocks'], e['size'], e['rva']
 
 
+
 def rank(rows, matched, runtime=frozenset()):
     """Return (ready entries in order, counts) from function-table rows and the matched RVA set.
 
