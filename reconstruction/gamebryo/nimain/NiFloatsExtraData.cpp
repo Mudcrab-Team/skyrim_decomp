@@ -5,6 +5,7 @@
 // 0xf119b0 NiFloatsExtraData::GetRTTI
 // 0xf11850 NiFloatsExtraData::Functionf11850
 // 0xf11870 NiFloatsExtraData::Functionf11870
+// 0xf11420 NiFloatsExtraData::SaveBinary
 #include "NiFloatsExtraData.h"
 
 // NiRTTI_NiFloatsExtraData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -30,4 +31,11 @@ float NiFloatsExtraData::Functionf11870(std::uint32_t a_index) const
         return value[a_index];
     }
     return 0.0f;
+}
+
+void NiFloatsExtraData::SaveBinary(NiStream& a_stream)
+{
+    NiExtraData::SaveBinary(a_stream);
+    NiStreamSaveBinary(a_stream, &size);
+    NiStreamSaveBinary(a_stream, value, size);
 }
