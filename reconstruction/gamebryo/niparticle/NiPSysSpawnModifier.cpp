@@ -9,7 +9,7 @@
 // 0xfb9810 NiPSysSpawnModifier::Update
 // 0xfb9820 NiPSysSpawnModifier::SpawnParticles
 #include "NiPSysSpawnModifier.h"
-#include <cstdlib>
+extern "C" __declspec(dllimport) int __cdecl rand(void);
 // Update: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 std::uint8_t NiPSysSpawnModifier::Update() const
 {
@@ -20,8 +20,8 @@ void NiPSysSpawnModifier::SpawnParticles(float a_currentTime, float a_spawnTime,
 {
     NiPSysData* data = a_system->geometryData;
     if (data->particleInfo[a_index].firstValue < numSpawnGenerations) {
-        if (!(static_cast<float>(std::rand()) * randomUnitScale > spawnPercentageScale * percentageSpawned)) {
-            std::rand();
+        if (!(static_cast<float>(rand()) * randomUnitScale > spawnPercentageScale * percentageSpawned)) {
+            rand();
         }
     }
 }
