@@ -1,7 +1,22 @@
-// Source exposure: mixed. Drafted by claude-sonnet-5-5 from local instruction listings of the
-// pinned image. Names are from CharmedBaryon/CommonLibSSE-NG b93280e (MIT).
+// Source exposure: mixed (binary-analysis of the pinned image, community-headers).
+// Code origin: original reconstruction from the pinned image listing.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x3eee90 TESTopic::IsFormTypeChild
+// 0x3ee3d0 TESTopic::Function3ee3d0
+// Adapted bodies: none
 #include "TESTopic.h"
+
+#include <cstring>
+
+std::uint32_t TESTopic::Function3ee3d0() const
+{
+    std::uint32_t length = Function20d280(&fullName);
+    if (length == 0) {
+        const char* name = gDefaultNames[defaultNameIndex].holder->name;
+        return static_cast<std::uint32_t>(std::strlen(name));
+    }
+    return length;
+}
 
 bool TESTopic::IsFormTypeChild(FormType a_type)
 {
