@@ -377,6 +377,22 @@ class RecheckLaneTests(unittest.TestCase):
         self.assertEqual(state.get('summary')['self_review'], 'not-ready')
         self.assertIn('self-review is not-ready', bot.comments[-1]['body'])
 
+    def test_a_recheck_claim_error_records_recheck_seen_to_prevent_starvation(self):
+        bot, _ = self.held()
+        bot.rows.append(review(verdict='not-ready'))
+
+        class CappedClaims:
+            def take(self, number, steal=False):
+                raise pr_bot.pr_claims.ClaimLimit('at claim limit')
+
+        bot.pr_claims = CappedClaims()
+        listed = dict(self.LISTED, updatedAt='2026-12-14T10:00:00Z')
+        slots = queue.Queue()
+        slots.put(bot)
+        pr_bot.recheck_self_review(slots, pr_bot.GhBackoff(), listed)
+        state = pr_bot.State(bot.work / 'state', PR['number'], HEAD)
+        self.assertFalse(pr_bot.recheck_due(state, listed, state.get('recheck_seen')['at'] + 1))
+
     def test_a_ready_verdict_clears_the_hold_for_normal_admission(self):
         bot, events = self.held()
         bot.rows.append(review())

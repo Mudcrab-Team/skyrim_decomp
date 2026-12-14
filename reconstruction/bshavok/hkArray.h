@@ -2,6 +2,7 @@
 // Code origin: declarations after CommonLibSSE-NG, reduced to what the Havok clone units need.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkArray, _data, _size, _capacityAndFlags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the type of the stored elements is not modelled
+// hkArray::swap, a_other, data, size, capacityAndFlags: GUESS(low)
 // A Havok array: the data, its size, and the capacity with the not-owned flag in the top bit.
 #pragma once
 
@@ -10,6 +11,20 @@
 template <class T>
 struct hkArray
 {
+    // Exchanges the contents of two arrays, member by member.
+    void swap(hkArray& a_other)
+    {
+        T* data = _data;
+        _data = a_other._data;
+        a_other._data = data;
+        std::int32_t size = _size;
+        _size = a_other._size;
+        a_other._size = size;
+        std::int32_t capacityAndFlags = _capacityAndFlags;
+        _capacityAndFlags = a_other._capacityAndFlags;
+        a_other._capacityAndFlags = capacityAndFlags;
+    }
+
     T*           _data;              // 00
     std::int32_t _size;              // 08
     std::int32_t _capacityAndFlags;  // 0C

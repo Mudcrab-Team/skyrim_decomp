@@ -90,14 +90,19 @@ GitHub reports Maintain as `permission: write` with `role_name: maintain`, so
 Set `SR_BOT_SERVICE_CONFIG` or use `--config FILE` on every command to choose a
 different config file. The generated service captures the installation PATH. Set
 `extra_env.PATH` in the config to override it. Put any other environment settings
-in `[extra_env]`. An optional `low_disk_hook` runs before startup as a command
-and argument list.
+in `[extra_env]`, such as `SR_REVIEW_BACKEND` (`codex`, `claude`, or `agy`) and
+`SR_REVIEW_MODEL` (for example `gemini-4-neon-high` with `agy`; any model used
+for live acceptance must still be admitted in [verification.md](verification.md)).
+An optional `low_disk_hook` runs before startup as a command and argument list.
 
 To enable automatic deployment, use a clean separate source checkout and set
 `bot_source` to it and `auto_deploy = true`. For example, on any of the three OSes
 run `git clone https://github.com/Mudcrab-Team/skyrim_decomp.git .local/pr-bot/source`
-and set `bot_source = ".local/pr-bot/source"`. On startup the service tests a
-new revision in a disposable worktree, then updates its approved revision pin.
+and set `bot_source = ".local/pr-bot/source"`. On startup and while polling,
+the service checks `origin/main`, skips commits that change only reconstruction
+content, reports, charts or inventory data since the pinned revision, and tests
+any bot/tooling/policy change in a disposable worktree before updating its
+approved revision pin.
 The default replay selects ten recently updated PRs plus open heads with a
 saved bot error. Change `dry_run_sample` to adjust it. The replay refuses
 GitHub writes and paid work. It skips a PR whose head moved, that has to wait, or

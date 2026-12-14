@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x3360c0",
+  "records": [
+    {
+      "category": "signature-wrong",
+      "tried": [
+        "its own declaration of the node query with the node pointer that AsNode returns"
+      ],
+      "still_differs": "bytes match locally, but the merged support unit for the node query at 0x2e6300 declares the same class on a stand-in node type with a different parameter type; the second definition would change that matched unit's rule status",
+      "suspected_cause": "the stand-in node type of the support unit and the tree's NiNode need to be unified before this callback can be a unit",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes",
+      "model": "claude-opus-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/3360c0.cpp"
+      }
+    }
+  ]
+}

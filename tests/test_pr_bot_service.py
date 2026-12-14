@@ -100,6 +100,20 @@ class ServiceTests(unittest.TestCase):
                 self.assertTrue(any('Wine is missing' in item for item in issues))
                 self.assertTrue(any('reviewer CLI' in item for item in issues))
 
+    def test_service_check_honours_agy_review_backend(self):
+        self.config('linux')
+        self.path.write_text(self.path.read_text() + 'SR_REVIEW_BACKEND = "agy"\n')
+        config = service.load_config(self.path)
+        missing = service.check(config, 'linux', self.mock_git(),
+                                lambda exe, **kwargs: exe if exe in ('git', 'wine', 'codex') else None)
+        self.assertTrue(any('reviewer CLI (agy)' in item for item in missing))
+        present = service.check(config, 'linux', self.mock_git(),
+                                lambda exe, **kwargs: exe if exe in ('git', 'wine', 'agy') else None)
+        self.assertFalse(any('reviewer CLI' in item for item in present))
+        self.path.write_text(self.path.read_text().replace('SR_REVIEW_BACKEND = "agy"', 'SR_REVIEW_BACKEND = "bogus"'))
+        bad = service.check(service.load_config(self.path), 'linux', self.mock_git(), lambda exe, **kwargs: exe)
+        self.assertTrue(any('SR_REVIEW_BACKEND' in item for item in bad))
+
     def test_service_definitions_preserve_arguments_and_restart(self):
         args = ['python', 'path with a space/service.py', '--config', 'private config.toml', 'run']
         mac = plistlib.loads(service.service_definition('darwin', 'fake-service', args))
@@ -219,6 +233,30 @@ class ServiceTests(unittest.TestCase):
         self.assertIn(newer, err.getvalue())
         self.assertIn('CalledProcessError', err.getvalue())
         self.assertIn(sha, err.getvalue())
+
+    def test_startup_deploy_validates_dry_run_timeout_and_keeps_pin_on_bad_env(self):
+        config, _, sha, newer = self._stale_pin_config()
+        seen_timeouts = []
+        real_run = subprocess.run
+
+        def run(argv, *args, **kwargs):
+            if any('pr_bot_deploy.py' in str(part) for part in argv):
+                seen_timeouts.append(kwargs.get('timeout'))
+                config.pin.write_text(newer + '\n', encoding='utf-8')
+                return subprocess.CompletedProcess(argv, 0)
+            return real_run(argv, *args, **kwargs)
+
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err), patch.object(subprocess, 'run', side_effect=run):
+            service.start_command(config, {**config.env(), 'SR_BOT_DRY_RUN_TIMEOUT': '0'})
+        self.assertEqual(seen_timeouts, [])
+        self.assertEqual(config.pin.read_text().strip(), sha)
+        self.assertIn('ValueError', err.getvalue())
+
+        with patch.object(subprocess, 'run', side_effect=run):
+            service.start_command(config, {**config.env(), 'SR_BOT_DRY_RUN_TIMEOUT': '7200'})
+        self.assertEqual(seen_timeouts, [7500])
+        self.assertEqual(config.pin.read_text().strip(), newer)
 
 
 class SampleTests(unittest.TestCase):

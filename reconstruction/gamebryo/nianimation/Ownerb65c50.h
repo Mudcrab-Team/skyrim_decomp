@@ -1,0 +1,24 @@
+// Source exposure: mixed (local binary analysis and public names).
+// Code origin: Stamped as a twin of matched 0xbafba0 (gamebryo/nianimation/BGSGamebryoSequenceGenerator): source copied, names replaced by placeholders.
+// Functionbafba0: GUESS(low); storage names invented for the measured member offsets
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Functionb65c50, Ownerb65c50: GUESS(low) STANDIN
+// Unk_18, unknown08, field68, field68Float, field6C: GUESS(low) STANDIN
+#pragma once
+#include "BGSGamebryoSequenceGenerator.h"
+
+class Ownerb65c50
+{
+public:
+    virtual std::uint8_t Unk_18() const;
+    // Ownerb65c50::Functionb65c50: stores the incoming float at 0x68
+    void Functionb65c50(float a_value);
+
+private:
+    std::uint64_t unknown08[0x68 / 8 - 1];  // 08 .. 68
+    union {
+        float         field68Float;  // 68
+        std::uint32_t field68;       // 68
+    };
+    std::uint8_t field6C;   // 6C
+};

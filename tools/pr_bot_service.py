@@ -15,6 +15,7 @@ import time
 import tomllib
 import xml.etree.ElementTree as ET
 
+import pr_bot_deploy
 import repo_slug
 
 
@@ -190,8 +191,14 @@ def check(config, platform=sys.platform, run=subprocess.run, which=shutil.which)
         problems.append('the local Ghidra export configuration is missing')
     if not which('git', path=env.get('PATH')):
         problems.append('Git is missing from the service PATH')
-    if not any(which(cli, path=env.get('PATH')) for cli in ('codex', 'claude')):
-        problems.append('a reviewer CLI (codex or claude) is missing from the service PATH')
+    backend = env.get('SR_REVIEW_BACKEND', '').strip().lower() or 'codex'
+    if backend not in ('codex', 'claude', 'agy'):
+        problems.append(f'SR_REVIEW_BACKEND must be one of codex, claude, agy (got {backend!r})')
+    elif backend == 'codex':
+        if not any(which(cli, path=env.get('PATH')) for cli in ('codex', 'claude')):
+            problems.append('a reviewer CLI (codex or claude) is missing from the service PATH')
+    elif not which(backend, path=env.get('PATH')):
+        problems.append(f'reviewer CLI ({backend}) is missing from the service PATH')
     try:
         pin_identity(config.login, env, run)
     except ValueError as exc:
@@ -408,12 +415,16 @@ def start_command(config, env):
             git('fetch', '--quiet', 'origin', 'main')
             candidate = git('rev-parse', 'refs/remotes/origin/main')
             if candidate != pin:
-                timeout = int(env.get('SR_BOT_DRY_RUN_TIMEOUT') or 3600) + 300
-                subprocess.run([sys.executable, str(SCRIPT.with_name('pr_bot_deploy.py')), candidate],
-                               cwd=config.root, env=env, check=True, timeout=timeout,
-                               stdout=sys.stdout, stderr=sys.stderr)
-                pin = config.pin.read_text(encoding='utf-8').strip()
-        except (OSError, subprocess.SubprocessError) as exc:
+                if pr_bot_deploy.needs_deploy(config.source, pin, candidate, git_bin=executable, env=env):
+                    timeout = pr_bot_deploy.dry_run_timeout_from_env(env) + 300
+                    subprocess.run([sys.executable, str(SCRIPT.with_name('pr_bot_deploy.py')), candidate],
+                                   cwd=config.root, env=env, check=True, timeout=timeout,
+                                   stdout=sys.stdout, stderr=sys.stderr)
+                    pin = config.pin.read_text(encoding='utf-8').strip()
+                else:
+                    print(f'auto-deploy: {candidate[:10]} changes no bot/runtime files since {pin[:10]}; keeping pin',
+                          flush=True)
+        except (OSError, ValueError, subprocess.SubprocessError) as exc:
             detail = f'{type(exc).__name__}: {exc}'
             if pin is None:
                 raise ValueError(f'auto-deploy failed before a revision could be approved ({detail})') from None

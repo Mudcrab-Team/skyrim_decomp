@@ -36,8 +36,10 @@ class WatcherTests(unittest.TestCase):
         self.pin.write_text(self.first + '\n')
         self.deployed, self.logged, self.timeouts = [], [], []
 
-    def commit(self, name):
-        (self.origin / name).write_text(name)
+    def commit(self, name, relpath=None):
+        target = self.origin / (relpath or name)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(name)
         git(self.origin, 'add', '.')
         git(self.origin, 'commit', '-q', '-m', name)
         return git(self.origin, 'rev-parse', 'HEAD')
@@ -150,6 +152,19 @@ class WatcherTests(unittest.TestCase):
                 bot.return_value.work = self.dir / 'work'
                 self.assertEqual(pr_bot.main(['--dry-run']), expected)
 
+    def test_the_dry_run_command_defers_on_transient_gh_failure_during_auth_or_listing(self):
+        for stage in ('auth', 'list'):
+            for kind, expected in (('server', pr_bot_deploy.NOTHING_RAN_EXIT), ('auth', 1)):
+                with self.subTest(stage=stage, kind=kind), patch.object(pr_bot, 'Bot') as bot:
+                    bot.return_value.work = self.dir / 'work'
+                    exc = pr_bot.GhFailure(f'{kind}: boom', kind)
+                    if stage == 'auth':
+                        bot.return_value.authenticate.side_effect = exc
+                        self.assertEqual(pr_bot.main(['--dry-run']), expected)
+                    else:
+                        with patch.object(pr_bot, 'dry_run_open_prs', side_effect=exc):
+                            self.assertEqual(pr_bot.main(['--dry-run']), expected)
+
     def test_an_unreachable_origin_is_reported_and_changes_nothing(self):
         watcher = self.watcher()
         git(self.source, 'remote', 'set-url', 'origin', str(self.dir / 'missing'))
@@ -161,6 +176,54 @@ class WatcherTests(unittest.TestCase):
         self.pin.unlink()
         self.assertEqual(watcher.check(), 'pinned')
         self.assertEqual(self.pin.read_text().strip(), self.first)
+
+    def test_content_only_commits_keep_the_pin_without_replaying(self):
+        watcher = self.watcher()
+        content = self.commit('unit', 'reconstruction/skyrim/Example.cpp')
+        self.assertEqual(watcher.check(), 'current')
+        self.assertEqual(self.deployed, [])
+        self.assertEqual(self.pin.read_text().strip(), self.first)
+        self.assertEqual(len(self.logged), 1)
+        self.assertIn(content[:10], self.logged[0])
+        # Repeating the same skipped head does not log again.
+        self.assertEqual(watcher.check(), 'current')
+        self.assertEqual(len(self.logged), 1)
+        # Charts, reports, drafts, giveups and inventory updates also keep the pin.
+        for path in ('reports/sse-steam-1-7-104/0x100.json', 'data/progress.json', 'docs/progress.svg',
+                     'docs/progress-trend.svg', 'docs/model-trend.svg', 'docs/cookbook-notes/0x100-note.md',
+                     'docs/milestones/rendering.md', 'data/giveups/sse-steam-1-7-104/0x100.json',
+                     'data/target-hashes/sse-steam-1-7-104-part-000.json', 'data/ready-queue-part-000.json',
+                     'drafts/sse-steam-1-7-104/0x100.cpp', 'README.md'):
+            self.commit(path, path)
+            self.assertEqual(watcher.check(), 'current')
+        self.assertEqual(self.deployed, [])
+        self.assertEqual(self.pin.read_text().strip(), self.first)
+
+    def test_bot_or_policy_change_after_content_commits_triggers_replay(self):
+        watcher = self.watcher()
+        self.commit('unit', 'reconstruction/skyrim/Example.cpp')
+        self.assertEqual(watcher.check(), 'current')
+        self.assertEqual(self.deployed, [])
+        for path in ('tools/pr_bot.py', 'docs/self-review.md', 'reconstruction/recipes/msvc-19.16.27054-o2.json',
+                     'builds/target.json'):
+            rev = self.commit(path, path)
+            self.assertEqual(watcher.check(), 'pinned')
+            self.assertEqual(self.pin.read_text().strip(), rev)
+        self.assertEqual(len(self.deployed), 4)
+
+    def test_needs_deploy_fails_safe_when_pinned_commit_is_missing(self):
+        self.assertTrue(pr_bot_deploy.needs_deploy(self.source, '0' * 40, self.first))
+        self.assertTrue(pr_bot_deploy.needs_deploy(self.source, None, self.first))
+
+
+class WatchHoldTests(unittest.TestCase):
+    def test_only_an_explicit_zero_holds_the_pinned_revision(self):
+        sys.path.insert(0, str(ROOT / 'tools'))
+        import pr_bot
+        self.assertTrue(pr_bot.watch_main_held({'SR_BOT_WATCH_MAIN': '0'}))
+        self.assertTrue(pr_bot.watch_main_held({'SR_BOT_WATCH_MAIN': ' 0 '}))
+        for env in ({}, {'SR_BOT_WATCH_MAIN': ''}, {'SR_BOT_WATCH_MAIN': '1'}, {'SR_BOT_WATCH_MAIN': 'no'}):
+            self.assertFalse(pr_bot.watch_main_held(env))
 
 
 class ServiceArgumentsTests(unittest.TestCase):
@@ -206,6 +269,31 @@ class ServiceArgumentsTests(unittest.TestCase):
                 self.assertIn('--restart-on', argv)
                 if expected:
                     self.assertEqual(argv[argv.index('--watch-main') + 1], str(service.WATCH_MAIN_EVERY))
+
+    def test_startup_auto_deploy_skips_content_only_origin_commits(self):
+        origin = self.root / 'origin'
+        git(self.root, 'clone', '-q', str(self.source), str(origin))
+        git(self.source, 'remote', 'add', 'origin', str(origin))
+        (origin / 'reconstruction/skyrim').mkdir(parents=True)
+        (origin / 'reconstruction/skyrim/Example.cpp').write_text('// unit\n')
+        git(origin, 'add', '.')
+        git(origin, 'commit', '-q', '-m', 'recomp')
+        config = self.config(True)
+        ran = self.root / 'deploy-ran'
+        stub = self.root / 'bin'
+        stub.mkdir(exist_ok=True)
+        (stub / 'pr_bot_deploy.py').write_text(f'open({str(ran)!r}, "w").close()\n')
+        with patch.object(service, 'SCRIPT', stub / 'pr_bot_service.py'):
+            service.start_command(config, dict(os.environ))
+        self.assertFalse(ran.exists())
+        self.assertEqual((self.root / 'approved-revision').read_text().strip(), self.head)
+        # A bot-code commit on origin triggers the startup deploy.
+        (origin / 'tools/pr_bot.py').write_text('# changed\n')
+        git(origin, 'add', '.')
+        git(origin, 'commit', '-q', '-m', 'bot fix')
+        with patch.object(service, 'SCRIPT', stub / 'pr_bot_service.py'):
+            service.start_command(config, dict(os.environ))
+        self.assertTrue(ran.exists())
 
 
 if __name__ == '__main__':
