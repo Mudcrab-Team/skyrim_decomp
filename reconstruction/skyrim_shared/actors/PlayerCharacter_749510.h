@@ -5,9 +5,6 @@
 // PlayerCharacter, PlayerCharacter::CheckCast, MagicItem, Effect, MagicSystem, CannotCastReason,
 // kOK, a_spell, a_effect, a_reason: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // PlayerCharacter::CheckCast_1406A2060: CRASHLOGGER_PDB(59818@2026.10.24)
-//   the _140… suffix is the PDB's own disambiguating suffix, not this function's address: the map
-//   keys 0x749510 to this name, and 4601 of the 4613 such names in the map carry a suffix that does
-//   not equal their key. Same spelling 646 files in origin/main already use.
 // CheckCastImpl: GUESS(low)
 #pragma once
 
