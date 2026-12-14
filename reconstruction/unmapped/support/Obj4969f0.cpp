@@ -5,6 +5,7 @@
 // CrashLogger names this address PackageCreator::dtor_deleting; the placeholder class models the 0x8-byte allocated object
 // (which may be a nested subobject or derived class whose size differs from the enclosing CrashLogger layout header)
 // and the fields this function touches.
+// 0x4969f0 Obj4969f0::~Obj4969f0
 // CI hash: 0x4969f0 ??_GObj4969f0@@UEAAPEAXI@Z
 // Adapted bodies: none.
 #include "Obj4969f0.h"
