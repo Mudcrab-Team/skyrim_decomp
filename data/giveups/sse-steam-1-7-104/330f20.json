@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x330f20",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "actor cast from the reference, then the player singleton compared by pointer",
+        "the feed state read through the community accessor"
+      ],
+      "still_differs": "the player singleton is loaded at a different point and the call to the feed query is set up in a different register order",
+      "suspected_cause": "the player comparison is probably written in a different order or form than in the draft",
+      "best_similarity": 89.2,
+      "similarity_basis": "aligned matching bytes",
+      "model": "claude-opus-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/330f20.cpp"
+      }
+    }
+  ]
+}

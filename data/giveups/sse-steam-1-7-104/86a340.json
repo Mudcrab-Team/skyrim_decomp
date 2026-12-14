@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x86a340",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "operand order",
+        "an if with assignment",
+        "radius divided by two",
+        "an inline maximum helper",
+        "the single precision absolute value functions",
+        "swapped operands of the vertical difference",
+        "a point difference operator (not inlined under the fast float recipe)",
+        "the fast float recipe (kept)"
+      ],
+      "still_differs": "the target copies the call result into another vector register and loads the one half constant once, late; ours loads the constant earlier into a third register and needs one copy fewer",
+      "suspected_cause": "register and schedule choice for vector registers under the fast float recipe",
+      "best_similarity": 98.14,
+      "similarity_basis": "matched bytes of the best compare of the draft (first or second pass)",
+      "model": "claude-sonnet-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/86a340.cpp"
+      }
+    }
+  ]
+}

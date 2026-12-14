@@ -20,8 +20,6 @@
 // CI hash: 0x1a4900 ?Function1a4900@TES@@QEAAXXZ
 // 0x1a4a30 TES::Function1a4a30
 // CI hash: 0x1a4a30 ?Function1a4a30@TES@@QEAAXPEAVTESActorBase@@F@Z
-// 0x1a4b80 TES::Function1a4b80
-// CI hash: 0x1a4b80 ?Function1a4b80@TES@@QEAAXPEBD@Z
 // 0x1a53d0 TES::GetLandHeight
 // CI hash: 0x1a53d0 ?GetLandHeight@TES@@QEAA_NAEBUNiPoint3@@AEAM@Z
 // 0x1a5510 TES::GetLandNormal
@@ -99,20 +97,6 @@ void TES::Function1a4a30(TESActorBase* a_actor, std::int16_t a_count)
 }
 
 // Appends ".hkx" to a_filename and passes the path to Function104dea0 of the interior bhkWorld, or of the exterior bhkWorld when there is no interior cell.
-void TES::Function1a4b80(const char* a_filename)
-{
-    if (!a_filename) {
-        return;
-    }
-
-    bhkWorld* world = g_TES->interiorCell ? g_TES->interiorCell->GetbhkWorld() : *gExteriorbhkWorld;
-    if (world) {
-        char path[0x104];
-        strcpy_s(path, 0x104, a_filename);
-        strcat_s(path, 0x104, ".hkx");
-        world->Function104dea0(path);
-    }
-}
 
 // Queries terrain height at a world coordinate when its exterior cell and landscape are loaded.
 bool TES::GetLandHeight(const NiPoint3& a_pos, float& a_height)

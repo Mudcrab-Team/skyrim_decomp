@@ -9,11 +9,11 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_005e0000_o2.cpp:27019 (allocation-context save and install).
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/fallout/ai/combat/explosion_o2_variant.cpp:386 (allocation-context restore on scope exit).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BSShaderAccumulator, NiAlphaAccumulator, BSBatchRenderer, BSFadeNodeMap, NiRefObject, SunOcclusionTest, AutoMemContext, NiPoint3, MemoryManager, EnsureInit, Allocate, useEqualDepthTest, sunPixelCount, waitingForSunQuery, percentSunOccludedStored, sunOcclusionTests, occlusionQuery, percentOccluded, pixelCount, frameCount, waiting, unkB8, noFade, unkBA, fadeNodeMap, hashSize, buckets, count, unk108, unk110, unk114, silhouetteColor, firstPerson, unk12A, drawDecals, isShadowMapAccumulator, isDirectionalShadowMap, batchRenderer, renderMode, unk158, flagOverrideMode, flagOverrideMask, shadowMapIndex, eyePosition: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSShaderAccumulator, NiAlphaAccumulator, BSBatchRenderer, GeometryGroup, BSFadeNodeMap, NiRefObject, SunOcclusionTest, AutoMemContext, NiPoint3, MemoryManager, EnsureInit, Allocate, geometryGroups, alphaGroup, useEqualDepthTest, sunPixelCount, waitingForSunQuery, percentSunOccludedStored, sunOcclusionTests, occlusionQuery, percentOccluded, pixelCount, frameCount, waiting, unkB8, noFade, unkBA, fadeNodeMap, hashSize, buckets, count, unk108, unk110, unk114, silhouetteColor, firstPerson, unk12A, drawDecals, isShadowMapAccumulator, isDirectionalShadowMap, batchRenderer, renderMode, unk158, flagOverrideMode, flagOverrideMask, shadowMapIndex, eyePosition: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiPointer, NiColorA, NiTMapBase, DeleteThis, DecRefCount, red, green, blue, alpha, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiPoint3::operator=, NiRefObject::DecRefCount, NiPointer::~NiPointer, AutoMemContext::AutoMemContext, AutoMemContext::~AutoMemContext: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
 // NiRefObject::DecRefCount, NiPointer::~NiPointer: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// g_memoryContext, g_memoryManager, g_memoryManagerGuard, g_zeroPoint, Unk108Ref, Unk158Ref, refCount, ptr, crashlogger_layout, unrecovered008, unrecovered015, unrecovered058, unrecovered05D, unrecovered065, unrecovered06C, unrecovered0BB, unrecovered0F0, unrecovered115, unrecovered129, unrecovered12B, unrecovered12F, unrecovered138, unrecovered154, unrecovered178, unrecovered179: GUESS(low)
+// g_memoryContext_tls_0x768, g_memoryManager, g_memoryManagerGuard, g_zeroPoint, Unk108Ref, Unk158Ref, refCount, ptr, unrecovered008, unrecovered015, unrecovered058, unrecovered05D, unrecovered065, unrecovered06C, unrecovered0BB, unrecovered0F0, unrecovered0F8, unrecovered115, unrecovered129, unrecovered12B, unrecovered12F, unrecovered138, unrecovered154, unrecovered178, unrecovered179: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -22,7 +22,7 @@
 #include <intrin.h>
 #include <new>
 
-extern __declspec(thread) std::uint32_t g_memoryContext;
+extern __declspec(thread) std::uint32_t g_memoryContext_tls_0x768;
 
 class MemoryManager
 {
@@ -171,15 +171,13 @@ public:
 };
 static_assert(sizeof(BSFadeNodeMap) == 0x20, "BSFadeNodeMap size");
 
-namespace crashlogger_layout
-{
-#include "../generated/crashlogger_pdb/types/BSBatchRenderer.h"
-}  // namespace crashlogger_layout
+struct GeometryGroup;
 
-class BSBatchRenderer : public crashlogger_layout::BSBatchRenderer
+class BSBatchRenderer
 {
 public:
     explicit BSBatchRenderer(unsigned int maxBatchCount);
+    virtual ~BSBatchRenderer();
 
     static void* operator new(std::size_t size)
     {
@@ -188,7 +186,14 @@ public:
         }
         return g_memoryManager.Allocate(static_cast<std::uint32_t>(size), 0, false);
     }
+
+    unsigned char unrecovered008[0x68];
+    GeometryGroup* geometryGroups[16];
+    GeometryGroup* alphaGroup;
+    unsigned char unrecovered0F8[0x10];
 };
+static_assert(offsetof(BSBatchRenderer, geometryGroups) == 0x70, "BSBatchRenderer::geometryGroups offset");
+static_assert(offsetof(BSBatchRenderer, alphaGroup) == 0xF0, "BSBatchRenderer::alphaGroup offset");
 static_assert(sizeof(BSBatchRenderer) == 0x108, "BSBatchRenderer size");
 
 class BSShaderAccumulator : public NiAlphaAccumulator

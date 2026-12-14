@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x3b06b0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "an and chain",
+        "a nested if",
+        "a process local",
+        "the process pointer loaded first",
+        "the global read twice and three times",
+        "the player global as a smart pointer with a getter",
+        "an inline process helper on the player type",
+        "reversed compare operands",
+        "a ternary process select",
+        "a reference local and a bool local",
+        "an early return",
+        "the compiler setting sweep (default kept)"
+      ],
+      "still_differs": "same size; the target keeps the player pointer in the return register, ours in the first argument register, which moves several instructions",
+      "suspected_cause": "register choice from a source or type fact about the player global not found",
+      "best_similarity": 87.92,
+      "similarity_basis": "matched bytes of the best compare of the draft (first or second pass)",
+      "model": "claude-sonnet-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/3b06b0.cpp"
+      }
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x755c20",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the link in a local, then the call on it",
+        "the slot call inlined into the argument",
+        "the body from a ternary",
+        "the body preset to null, then assigned",
+        "the lookup result in a raw local first",
+        "the callee as a member of the controller",
+        "declarations in the if conditions",
+        "early returns (longer)",
+        "nested ifs for the reference and form type tests",
+        "a const reference to the body",
+        "a derived pointer calling the base virtual",
+        "the compiler setting sweep (default kept)"
+      ],
+      "still_differs": "after the call that returns the body the target tests the result and only then sets up the virtual call; ours copies the result into the this register before the test, so the vtable lands in another register",
+      "suspected_cause": "register and schedule choice; a reference return from the slot 0x10 virtual and the real callee types are untried",
+      "best_similarity": 89.39,
+      "similarity_basis": "matched bytes of the best compare of the draft (first or second pass)",
+      "model": "claude-sonnet-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/755c20.cpp"
+      }
+    }
+  ]
+}
