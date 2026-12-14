@@ -12,6 +12,6 @@ class BaseFormComponent { public: virtual ~BaseFormComponent(); };
 class TESForm : public BaseFormComponent { public: FileContainer sourceFiles; unsigned formFlags, formID; unsigned short inGameFlags; unsigned char formType, pad; unsigned pad2; };
 class TESModel : public BaseFormComponent { public: const char* model; void* textures; unsigned* addons; unsigned short numTextures, numAddons; unsigned pad; };
 class BGSPreloadable : public BaseFormComponent {};
-class BGSBodyPart;
+class BGSBodyPart { public: void Function38aca0(void* a_arg1, unsigned a_arg2, void* a_arg3); };
 class BGSRagdoll;
-class BGSBodyPartData : public TESForm, public TESModel, public BGSPreloadable { public: BGSBodyPart* parts[6]; BGSRagdoll* ragdoll; BGSBodyPart* GetBodyPart(int type) const; void InitializeData(); };
+class BGSBodyPartData : public TESForm, public TESModel, public BGSPreloadable { public: BGSBodyPart* parts[6]; BGSRagdoll* ragdoll; BGSBodyPart* GetBodyPart(int type) const; void InitializeData(); void Function38c210(void* a_arg1, unsigned a_arg2, void* a_arg3); };

@@ -3,6 +3,8 @@
 // Code origin: bodies written from the pinned image listing; class name from image RTTI
 // 0x80a2f0 CombatAimController::Function80a2f0
 // 0x80a280 CombatAimController::Function80a280
+// 0x80d490 CombatAimController::dtor_deleting
+// CI hash: 0x80d490 ??_GCombatAimController@@UEAAPEAXI@Z
 // Adapted bodies: none
 // Source exposure: mixed (local binary analysis and public names).
 // Origin: {"generator_family":"const-return","generator_version":"2","name_source":{"confidence":"low","kind":"guess","owner":"CombatAimController","rationale":"vtable owner and slot; method spelling invented","slot":6},"template_digest":"df32415c55896040a11705484c0f0da5801925ec042c4cc3a23c954179756459"}
@@ -11,6 +13,11 @@
 // Slot6: GUESS(low)
 // member, padding: GUESS(low); storage names invented for the measured member offset
 #include "CombatAimController.h"
+
+CombatAimController::CombatAimController()
+{
+}
+
 // Slot6: GUESS(low); method name inferred from vtable owner and slot
 std::uint8_t CombatAimController::Slot6() const
 {

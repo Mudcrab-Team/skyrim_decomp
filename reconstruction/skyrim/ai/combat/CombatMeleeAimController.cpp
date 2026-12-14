@@ -6,7 +6,17 @@
 // Sibling source: fo4-private@1b765c70 src/Game/AI/Combat/CombatAimController.cpp:13
 // CombatMeleeAimController, GetClassType: SIBLING(fo4-private@1b765c70, author-permission)
 // 0x80db00 CombatMeleeAimController::GetClassType
+// 0x80d570 CombatMeleeAimController::dtor_deleting
+// CI hash: 0x80d570 ??_GCombatMeleeAimController@@UEAAPEAXI@Z
 #include "CombatMeleeAimController.h"
+CombatMeleeAimController::CombatMeleeAimController()
+{
+}
+
+CombatMeleeAimController::~CombatMeleeAimController()
+{
+}
+
 unsigned int CombatMeleeAimController::GetClassType()
 {
     static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatMeleeAimController");
