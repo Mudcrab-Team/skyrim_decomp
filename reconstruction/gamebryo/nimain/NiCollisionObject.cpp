@@ -1,14 +1,19 @@
 // Source exposure: mixed (community headers; the pinned image listing).
-// Code origin: SKELETON_TODO_CODE_ORIGIN (state the actual origin and any adaptation)
+// Code origin: original reconstruction from the pinned image listing; declarations adapted from CommonLibSSE-NG.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x156af80 NiCollisionObject::Function156af80
-// Adapted bodies: SKELETON_TODO_ORIGIN (write "none" when attempt prints no "origin advice" line;
-// otherwise name each adapted body, its upstream file, revision and licence).
+// Adapted bodies: none
 #include "NiCollisionObject.h"
 
-// TODO body: RVA 0x156af80, 103 bytes, NiCollisionObject::Function156af80.
-void NiCollisionObject::Function156af80()
+void NiCollisionObject::Function156af80(NiAVObject* a_sceneObject)
 {
-    SKELETON_TODO_BODY;
+    sceneObject = a_sceneObject;
+    if (a_sceneObject && a_sceneObject->collisionObject != this) {
+        a_sceneObject->collisionObject = this;
+        NiCollisionObject* collision = a_sceneObject->collisionObject;
+        if (collision && collision->sceneObject != a_sceneObject) {
+            collision->Unk_25(a_sceneObject);
+        }
+    }
 }

@@ -3,7 +3,8 @@
 // TESTexture: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // BaseFormComponent: STANDIN EXE_RTTI
 // TESTexture::GetMaxAllowedSize, TESTexture::ClearDataComponent, TESTexture::GetDefaultPath: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BaseFormComponent::~BaseFormComponent, unknown08: GUESS(low)
+// BaseFormComponent::~BaseFormComponent: GUESS(low)
+// TESForm, textureName, Function1f3240, Function1df5b0, kEmptyString: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -16,6 +17,17 @@ public:
 };
 static_assert(sizeof(BaseFormComponent) == 0x8, "BaseFormComponent size");
 
+class TESForm
+{
+public:
+    virtual ~TESForm();
+};
+
+struct BSFixedString
+{
+    const char* data;
+};
+
 class TESTexture : public BaseFormComponent
 {
 public:
@@ -23,8 +35,8 @@ public:
     virtual void ClearDataComponent();  // compared: 0x1f2b20
     virtual const char* GetDefaultPath() const;  // compared: 0x1f3320
 
-    // TODO members: replace part of the padding with the members the bodies read,
-    // keeping every offset and the size check true.
-    std::uint8_t unknown08[0x8];  // 08
+    static const char* Function1f3240(TESForm* a_form, void* a_arg2);  // compared: 0x1f3240
+
+    BSFixedString textureName;  // 08
 };
 static_assert(sizeof(TESTexture) == 0x10, "TESTexture size");
