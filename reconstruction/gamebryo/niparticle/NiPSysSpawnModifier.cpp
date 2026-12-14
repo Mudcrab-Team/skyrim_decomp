@@ -1,14 +1,27 @@
-// Source exposure: mixed (local binary analysis and public names).
+﻿// Source exposure: mixed (local binary analysis and public names).
 // Origin: {"generator_family":"const-return","generator_version":"2","name_source":{"confidence":"medium","kind":"public","repository":"CharmedBaryon/CommonLibSSE-NG","revision":"b93280e832f263dbef44e44cbe2936622a02f91a","source":"ng-slot"},"template_digest":"df32415c55896040a11705484c0f0da5801925ec042c4cc3a23c954179756459"}
 // Adapted bodies: none. Body synthesized from the bounded leaf template.
 // NiPSysSpawnModifier: EXE_RTTI
 // Update: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // member, padding: GUESS(low); storage names invented for the measured member offset
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SpawnParticles: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); shape lead
 // 0xfb9810 NiPSysSpawnModifier::Update
+// 0xfb9820 NiPSysSpawnModifier::SpawnParticles
 #include "NiPSysSpawnModifier.h"
+#include <cstdlib>
 // Update: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 std::uint8_t NiPSysSpawnModifier::Update() const
 {
     return 0x1;
+}
+
+void NiPSysSpawnModifier::SpawnParticles(float a_currentTime, float a_spawnTime, std::uint16_t a_index, NiParticleSystem* a_system)
+{
+    NiPSysData* data = a_system->geometryData;
+    if (data->particleInfo[a_index].firstValue < numSpawnGenerations) {
+        if (!(static_cast<float>(std::rand()) * randomUnitScale > spawnPercentageScale * percentageSpawned)) {
+            std::rand();
+        }
+    }
 }
