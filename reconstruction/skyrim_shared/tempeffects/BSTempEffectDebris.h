@@ -3,7 +3,6 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Base form: shared header skyrim_shared/tempeffects/BSTempEffect.h for BSTempEffect.
 // BSTempEffectDebris, BSTempEffectDebris::~BSTempEffectDebris, BSTempEffectDebris::GetRTTI, BSTempEffectDebris::Update, BSTempEffectDebris::Get3D, BSTempEffectDebris::GetType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Function4aad90: GUESS(low)
 // NiRTTI: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // unknown30: GUESS(low)
 #pragma once

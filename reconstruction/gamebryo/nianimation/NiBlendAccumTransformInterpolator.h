@@ -18,6 +18,8 @@ public:
     virtual ~NiBlendInterpolator();
 };
 
+// Release the accumulator storage owned by the blend data.
+// noexcept: the target's exception data has a terminate state for this helper
 inline void ReleaseBlendStorage(void* a_ptr) noexcept
 {
     if (Unk_14369ac98 != 2) {

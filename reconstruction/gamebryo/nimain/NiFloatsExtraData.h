@@ -10,8 +10,8 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/nimain/nifloatsextradata.cpp:376 shape lead only, body not adapted
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nimain/nifloatsextradata.cpp:333 shape lead only, body not adapted
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nianimation/bsanimnote.cpp:265 resembles NiBinaryStream::BinaryWrite (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f3_decomp@f5bac1b src/f3staging/f3blk_00560000_o2.cpp:14071 resembles NiBinaryStream::BinaryWrite (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Adapted bodies: none known. The origin check reports NiBinaryStream::BinaryWrite as similar to momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nianimation/bsanimnote.cpp and momusdigital/f3_decomp@f5bac1b src/f3staging/f3blk_00560000_o2.cpp (CC0-1.0); those files were not opened while drafting and nothing was adapted from them.
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00560000_o2.cpp:14071 resembles NiBinaryStream::BinaryWrite (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Adapted bodies: none known. The origin check reports NiBinaryStream::BinaryWrite as similar to momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nianimation/bsanimnote.cpp and momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00560000_o2.cpp (CC0-1.0); those files were not opened while drafting and nothing was adapted from them.
 #pragma once
 
 #include <cstdint>

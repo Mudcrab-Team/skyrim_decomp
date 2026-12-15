@@ -108,6 +108,8 @@ BSRenderPass* BSShaderProperty::Function14e7a80(RenderPassArray* a_array, BSRend
 	return pass;
 }
 
+// Clear every render pass in the array and reset its head.
+// noexcept: the target's exception data has a terminate state for this call
 void BSShaderProperty::Function14e8530(RenderPassArray* a_array) noexcept
 {
 	for (BSRenderPass* pass = a_array->head; pass;) {

@@ -10,7 +10,7 @@ BSFixedString* BSFixedString::Functioneb1090(BSFixedString* a_other)
 {
     const char* value = a_other->value;
     if (value) {
-        auto flags = reinterpret_cast<volatile long*>(const_cast<char*>(value) - 16);
+        auto flags = reinterpret_cast<volatile long*>(const_cast<char*>(value) - 16);  // volatile: the interlocked intrinsics take a volatile long pointer
         long current = *flags;
         long previous;
         do {

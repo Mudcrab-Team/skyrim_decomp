@@ -198,6 +198,7 @@ public:
 	// Function14e77f0, Function14e7a80, Function14e8530: GUESS(low); purposes unrecovered
 	static void    Function14e77f0(RenderPassArray* a_array);
 	static BSRenderPass* Function14e7a80(RenderPassArray* a_array, BSRenderPass** a_other);
+	// noexcept: the target's exception data has a terminate state for this call
 	static void    Function14e8530(RenderPassArray* a_array) noexcept;
 
 	float          alpha;                // 30

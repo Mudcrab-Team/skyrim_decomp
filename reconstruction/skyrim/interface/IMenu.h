@@ -8,7 +8,7 @@
 // GRefCountImplCore, GRefCountImpl, GRefCountBase, GPtr, FxDelegateHandler, CallbackProcessor, _refCount, _ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GFxMovieView, FxDelegate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // IMenu::IMenu: CRASHLOGGER_PDB(59818@2026.10.24)
-// DialogueMenu, DialogueMenuData, BSTEventSinkMenuOpenClose, EventSourceHolder219E5C0, g_eventSourceHolder219e5c0, Remove: GUESS(low)
+// DialogueMenu, DialogueMenuData, BSTEventSinkMenuOpenClose, EventSourceHolder219E5C0, g_eventSourceHolder219e5c0, Remove, p117_3cd9e0, LockedSource_F068_3cd9e0: GUESS(low)
 #pragma once
 
 #include <cstdint>

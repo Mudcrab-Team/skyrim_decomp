@@ -10,8 +10,8 @@
 // SaveValueState: GUESS(low); callee at 0x1f3660 that takes the sub-object at +0xB0 (NG: TESValueForm there)
 // unknownEC: GUESS(low); NG nests the light flags as data.flags at 0xE0 + 0x0C
 // unknown20, unknownB0: GUESS(low); padding around the members the bodies read
-// Sibling source: momusdigital/f3_decomp@f5bac1b src/f3staging/f3blk_004e0000_o2.cpp:49422 resembles TestBit (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Adapted bodies: none known. The origin check reports TestBit as similar to momusdigital/f3_decomp@f5bac1b src/f3staging/f3blk_004e0000_o2.cpp (CC0-1.0); that file was not opened while drafting and nothing was adapted from it.
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 resembles TestBit (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Adapted bodies: none known. The origin check reports TestBit as similar to momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp (CC0-1.0); that file was not opened while drafting and nothing was adapted from it.
 #pragma once
 
 #include <cstdint>

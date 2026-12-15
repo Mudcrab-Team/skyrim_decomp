@@ -4,8 +4,8 @@
 // RaceSexCamera, RaceSexCamera::~RaceSexCamera, RaceSexCamera::SetCameraRoot, RaceSexCamera::Update, TESCamera, TESCamera::~TESCamera, TESCamera::SetCameraRoot, TESCamera::Update, TESCameraState, NiRefObject, NiRefObject::DeleteThis, NiRefObject::_refCount, NiNode, NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESCamera::Release, TESCamera::refCount, BSTSmartPointer: GUESS(low); the smart pointer release is reconstructed from the pinned listing
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsshader/bsshadernolighting.cpp:1253 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f3_decomp@f5bac1b src/gamebryo2.2/corelibs/nimain/nipersistentsrctexturerendererdata.cpp:906 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Adapted bodies: none known. The origin check reports NiPointer::~NiPointer as similar to momusdigital/fnv_decomp@2b07cb3e src/bsshader/bsshadernolighting.cpp and momusdigital/f3_decomp@f5bac1b src/gamebryo2.2/corelibs/nimain/nipersistentsrctexturerendererdata.cpp (CC0-1.0); those files were not opened while drafting and nothing was adapted from them.
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/nimain/nipersistentsrctexturerendererdata.cpp:906 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Adapted bodies: none known. The origin check reports NiPointer::~NiPointer as similar to momusdigital/fnv_decomp@2b07cb3e src/bsshader/bsshadernolighting.cpp and momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/nimain/nipersistentsrctexturerendererdata.cpp (CC0-1.0); those files were not opened while drafting and nothing was adapted from them.
 #pragma once
 
 #include <cstdint>
@@ -17,12 +17,13 @@ template <class T> class BSTSmartPointer;
 class TESCameraState
 {
 public:
+    // noexcept: the target's exception data has a terminate state for this call
     virtual void Release(std::uint32_t a_free) noexcept;  // 00
     virtual void Begin();  // 01
     virtual void End();  // 02
     virtual void Update(BSTSmartPointer<TESCameraState>& a_nextState);  // 03
 
-    volatile long refCount;  // 08
+    volatile long refCount;  // 08; volatile: updated by the interlocked helpers
     std::uint32_t unk0C;     // 0C
 };
 
@@ -32,7 +33,7 @@ public:
     virtual ~NiRefObject();     // 00
     virtual void DeleteThis();  // 01
 
-    volatile long _refCount;  // 08
+    volatile long _refCount;  // 08; volatile: updated by the interlocked helpers
     std::uint32_t pad0C;      // 0C
 };
 

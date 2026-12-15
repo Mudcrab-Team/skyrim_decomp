@@ -23,6 +23,7 @@ struct LockGuard
 {
     BSSpinLock* lock;  // 00
 
+    // noexcept: the target's exception data has a terminate state for this call
     ~LockGuard() noexcept
     {
         if (lock != nullptr) {
@@ -31,6 +32,7 @@ struct LockGuard
     }
 };
 
+// noexcept: the target's exception data has a terminate state for this call
 void Function199fa0(LockGuard* a_guard, BSSpinLock* a_lock) noexcept;
 
 class CombatTargetLocationSearch

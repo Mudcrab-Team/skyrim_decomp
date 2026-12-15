@@ -44,7 +44,7 @@ struct TerrainGlobal
 // g_terrainGlobal, TerrainGlobal: GUESS(low)
 extern TerrainGlobal* g_terrainGlobal;
 
-// g_terrainToggleFlag: GUESS(low); named after the symbols list entry
+// g_terrainToggleFlag: GUESS(low)
 extern std::uint8_t g_terrainToggleFlag;
 
 // Function519350, Function519530, Function51b560: GUESS(low); helper names are tentative

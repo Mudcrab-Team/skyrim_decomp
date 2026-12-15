@@ -4,7 +4,7 @@
 // NiLookAtInterpolator: EXE_RTTI
 // IsTransformValueSupported: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // member, padding: GUESS(low); storage names invented for the measured member offset
-// SetUpDependencies, SetUpDependencies: CRASHLOGGER_PDB(59818@2026.10.24)
+// SetUpDependencies: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSFixedString, BSFixedString::BSFixedString, BSFixedString::~BSFixedString, BSFixedString::Copy, emptyLookAtName, lookAt, targetName, name: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); shape and names
 // BSFixedString layout, NiAVObject name offset: GUESS(low)
 // NiAVObject, unknown00: GUESS(low)
