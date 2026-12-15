@@ -1,14 +1,14 @@
 // Source exposure: mixed (community headers and the pinned image).
-// Code origin: existing unit plus original reconstruction of Functionf11850 and Functionf11870.
+// Code origin: existing unit plus original reconstruction of Functionf11850, Functionf11870 and SaveBinary.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiFloatsExtraData, GetRTTI, size, value: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // Functionf11850, Functionf11870, pad1C: GUESS(low)
-// SaveBinary: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// SaveBinary: GUESS(low); shape lead from the sibling source noted below
 // NiBinaryStream, BinaryWrite: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // oStr, _absoluteCurrentPos, _writeFn: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiStreamLayout, NiStreamSaveBinary: GUESS(low)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/nimain/nifloatsextradata.cpp:376 shape lead only, body not adapted
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nimain/nifloatsextradata.cpp:333 shape lead only, body not adapted
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/nimain/nifloatsextradata.cpp:376 shape lead only, body not adapted; CC0-1.0
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nimain/nifloatsextradata.cpp:333 shape lead only, body not adapted; CC0-1.0
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nianimation/bsanimnote.cpp:265 resembles NiBinaryStream::BinaryWrite (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00560000_o2.cpp:14071 resembles NiBinaryStream::BinaryWrite (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Adapted bodies: none known. The origin check reports NiBinaryStream::BinaryWrite as similar to momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nianimation/bsanimnote.cpp and momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00560000_o2.cpp (CC0-1.0); those files were not opened while drafting and nothing was adapted from them.

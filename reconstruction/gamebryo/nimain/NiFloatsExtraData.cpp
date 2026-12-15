@@ -1,5 +1,5 @@
 // Source exposure: mixed (community headers and the pinned image listing).
-// Code origin: existing unit plus original reconstruction of Functionf11850 and Functionf11870.
+// Code origin: existing unit plus original reconstruction of Functionf11850, Functionf11870 and SaveBinary.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
 // 0xf119b0 NiFloatsExtraData::GetRTTI

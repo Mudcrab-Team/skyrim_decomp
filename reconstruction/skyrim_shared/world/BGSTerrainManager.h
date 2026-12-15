@@ -65,7 +65,7 @@ public:
     // Function516740, Function516750: GUESS(low); the second is the tail-call target, declared only.
     void Function516740(void* a_block);
     void Function516750(void* a_value);
-    // Function516e40: GUESS(low); method name inferred from its mangled symbol
+    // Function516e40: GUESS(low); placeholder name for the method at this RVA
     void Function516e40(bool a_enable, bool a_wait);
 
     NiTexture* GetDiffuseTextureForPoint(const NiPoint3& a_point);

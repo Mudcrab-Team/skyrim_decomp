@@ -4,7 +4,8 @@
 // BGSMoviePlayer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // MoviePlayer: STANDIN EXE_RTTI
 // BGSMoviePlayer::Unk_06, BGSMoviePlayer::Unk_05, BGSMoviePlayer::Unk_0A, BGSMoviePlayer::Unk_07, BGSMoviePlayer::Unk_09, BGSMoviePlayer::Unk_0B, BGSMoviePlayer::Unk_0C: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// MoviePlayer::~MoviePlayer, unknown08, unknown58: GUESS(low)
+// MoviePlayer::~MoviePlayer, unknown08: GUESS(low)
+// EventSource, EventSourceHolder, BSTEventSinkBase, eventSource, g_moviePlayerEventSource, RemoveEventSink: GUESS(low) STANDIN
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // unk00, unk08, unk10, unk18, unk20: GUESS(low); storage before unk28, not read by the compared code
 #pragma once
