@@ -4,7 +4,7 @@
 // BSPSysScaleModifier, SaveBinary: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // ParticleScaleData, scaleData: STANDIN GUESS(low)
 // NiPSysModifier, BSFixedString, NiRefObject, NiObject, ORDER, NiPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Function1003ae0: GUESS(low)
+// BSPSysScaleModifier::BSPSysScaleModifier: GUESS(low)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsshader/bsshadermanager.cpp:2760 resembles NiPointer::NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/bsshadermanager.cpp:2805 resembles NiPointer::NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Adapted bodies: none known. The origin check reports NiPointer::NiPointer as similar to momusdigital/fnv_decomp@2b07cb3e src/bsshader/bsshadermanager.cpp and momusdigital/f3_decomp@f5bac1b5 src/bsshader/bsshadermanager.cpp (CC0-1.0); those files were not opened while drafting and nothing was adapted from them.

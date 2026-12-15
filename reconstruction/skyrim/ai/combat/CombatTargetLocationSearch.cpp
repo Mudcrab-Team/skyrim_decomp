@@ -24,4 +24,7 @@ void CombatTargetLocationSearch::Function859fe0()
     LockGuard guard;
     Function199fa0(&guard, &lock);
     field10 = 0;
+    if (guard.lock != nullptr) {
+        guard.lock->Unlock();
+    }
 }

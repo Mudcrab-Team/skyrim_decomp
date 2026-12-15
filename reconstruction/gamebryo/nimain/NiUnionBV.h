@@ -49,8 +49,7 @@ class NiUnionBVObject : public NiBoundingVolumeBase
 {
 public:
     virtual ~NiUnionBVObject();
-    // noexcept: the target's exception data has a terminate state for this call
-    void RemoveAllChildren() noexcept;
+    void RemoveAllChildren() throw();
 
     NiTArrayMember children;          // 08
     std::uint32_t whichObjectIntersect;  // 20
