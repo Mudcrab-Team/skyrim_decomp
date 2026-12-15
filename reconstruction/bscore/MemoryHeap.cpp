@@ -1,5 +1,5 @@
 // Source exposure: mixed (pinned image listing and anonymous sibling hints).
-// Code origin: original reconstruction from the target listing; anonymous sibling hints consulted for shape.
+// Code origin: original reconstruction from the target listing; Allocate, Deallocate, Size and TotalSize carry the pre-existing SIBLING attribution below; anonymous sibling hints were consulted for shape only.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Allocate, Deallocate, Size, TotalSize: SIBLING(fo4-private@1b765c70, author-permission)
 // Sibling source: fo4-private@1b765c70 src/BSCore/MemoryHeap.cpp:30

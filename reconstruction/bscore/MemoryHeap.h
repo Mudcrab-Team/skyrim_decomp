@@ -1,12 +1,14 @@
 // Source exposure: mixed (pinned image listing and anonymous sibling hints).
-// Code origin: original reconstruction from the target listing; anonymous sibling hints consulted for shape.
+// Code origin: original reconstruction from the target listing; Allocate, Deallocate, Size and TotalSize carry the pre-existing SIBLING attribution recorded in the .cpp; anonymous sibling hints were consulted for shape only.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// MemoryHeap, BaseAllocate, BaseFree, Allocate, Deallocate, Size, TotalSize: GUESS(low)
-// AbstractHeap, AbstractHeap::AbstractHeap, MemoryHeap::~MemoryHeap, MemoryHeap::Functioncec170, UnitTestMemoryHeap, UnitTestMemoryHeap::~UnitTestMemoryHeap, deletingHeap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// MemoryHeap, BaseAllocate, BaseFree: GUESS(low)
+// Allocate, Deallocate, Size, TotalSize: SIBLING(fo4-private@1b765c70, author-permission)
+// AbstractHeap, AbstractHeap::AbstractHeap, MemoryHeap::~MemoryHeap, UnitTestMemoryHeap, UnitTestMemoryHeap::~UnitTestMemoryHeap, deletingHeap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// MemoryHeap::Functioncec170: GUESS(low)
 // UnitTestMemoryHeap::UnitTestMemoryHeap: GUESS(low); signature inferred from the forwarded constructor arguments
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bscore/memoryheap.cpp:18 resembles MemoryHeap::Allocate (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bscore/memoryheap.cpp:27 resembles MemoryHeap::Deallocate (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Adapted bodies: none known. The origin check reports MemoryHeap::Allocate and MemoryHeap::Deallocate as similar to momusdigital/fnv_decomp@2b07cb3e src/bscore/memoryheap.cpp (CC0-1.0); that file was not opened while drafting and nothing was adapted from it.
+// Adapted bodies: Allocate, Deallocate, Size and TotalSize carry the pre-existing SIBLING(fo4-private@1b765c70, author-permission) attribution. The origin check reports MemoryHeap::Allocate and MemoryHeap::Deallocate as similar to momusdigital/fnv_decomp@2b07cb3e src/bscore/memoryheap.cpp (CC0-1.0); that file was not opened while drafting and nothing was adapted from it.
 #pragma once
 #include <cstddef>
 #include <cstdint>
