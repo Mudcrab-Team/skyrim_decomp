@@ -4,11 +4,8 @@
 // NiUnionBV: EXE_RTTI
 // Slot3: GUESS(low)
 // member, padding: GUESS(low); storage names invented for the measured member offset
-// NiUnionBVObject::~NiUnionBVObject: GUESS(low); original reconstruction from the pinned image listing
 // 0xf3e460 NiUnionBV::Slot3
 // 0xf3e360 NiUnionBV::Functionf3e360
-// 0xf3e2f0 NiUnionBVObject::~NiUnionBVObject
-// CI hash: 0xf3e2f0 ??_GNiUnionBVObject@@UEAAPEAXI@Z
 #include "NiUnionBV.h"
 // Slot3: GUESS(low); method name inferred from vtable owner and slot
 std::uint32_t NiUnionBV::Slot3() const
@@ -46,9 +43,4 @@ void NiUnionBV::Functionf3e360(std::uint32_t a_newSize)
         data = nullptr;
     }
     NiFree(oldData);
-}
-
-NiUnionBVObject::~NiUnionBVObject()
-{
-    RemoveAllChildren();
 }
