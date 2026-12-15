@@ -9,8 +9,13 @@
 // 0x44dc60 BGSPackageDataRefOLD::Function44dc60
 // 0x44dea0 BGSPackageDataRefOLD::Function44dea0
 #include "BGSPackageDataRefOLD.h"
-#include <atomic>
 #include <intrin.h>
+struct LoadedWord
+{
+    // volatile: the word escapes to the reader and is reloaded after the optional swap
+    volatile std::uint32_t value;
+};
+
 // Slot6: GUESS(low); method name inferred from vtable owner and slot
 std::uint32_t BGSPackageDataRefOLD::Slot6() const
 {
@@ -26,13 +31,13 @@ std::uint32_t* BGSPackageDataRefOLD::Function44dc60(std::uint32_t* a_out) const
 void BGSPackageDataRefOLD::Function44dea0(TESFile* a_file)
 {
     if (a_file->GetCurrentSubRecordType() == 0x4d414e43) {
-        std::atomic<std::uint32_t> loaded{ 0 };
-        Function1cdd10(a_file, reinterpret_cast<std::uint32_t*>(&loaded), 4);
+        LoadedWord loaded = { 0 };
+        Function1cdd10(a_file, const_cast<std::uint32_t*>(&loaded.value), 4);
         a_file->SeekNextSubrecord();
         if (a_file->swapEndian != 0) {
             // big endian word swap
-            loaded.store(_byteswap_ulong(loaded.load(std::memory_order_relaxed)), std::memory_order_relaxed);
+            loaded.value = _byteswap_ulong(loaded.value);
         }
-        value = loaded.load(std::memory_order_relaxed);
+        value = loaded.value;
     }
 }

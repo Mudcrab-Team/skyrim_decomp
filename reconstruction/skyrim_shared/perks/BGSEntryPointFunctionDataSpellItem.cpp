@@ -8,8 +8,13 @@
 // 0x38eec0 BGSEntryPointFunctionDataSpellItem::GetType
 // 0x38e4d0 BGSEntryPointFunctionDataSpellItem::LoadFunctionData
 #include "BGSEntryPointFunctionDataSpellItem.h"
-#include <atomic>
 #include <intrin.h>
+struct LoadedWord
+{
+    // volatile: the word escapes to the reader and is reloaded after the optional swap
+    volatile std::uint32_t value;
+};
+
 // GetType: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 std::uint32_t BGSEntryPointFunctionDataSpellItem::GetType() const
 {
@@ -22,12 +27,12 @@ bool BGSEntryPointFunctionDataSpellItem::LoadFunctionData(BGSLoadFormBuffer* a_b
     if (a_buffer->recordKind != 4) {
         return false;
     }
-    std::atomic<std::uint32_t> spellID{ 0 };
-    a_buffer->ReadBytes(reinterpret_cast<std::uint32_t*>(&spellID), 4);
+    LoadedWord spellID = { 0 };
+    a_buffer->ReadBytes(const_cast<std::uint32_t*>(&spellID.value), 4);
     if (a_buffer->swapBytes) {
         // big endian word swap
-        spellID.store(_byteswap_ulong(spellID.load(std::memory_order_relaxed)), std::memory_order_relaxed);
+        spellID.value = _byteswap_ulong(spellID.value);
     }
-    spell = reinterpret_cast<void*>(static_cast<std::uintptr_t>(spellID.load(std::memory_order_relaxed)));
+    spell = reinterpret_cast<void*>(static_cast<std::uintptr_t>(spellID.value));
     return true;
 }
