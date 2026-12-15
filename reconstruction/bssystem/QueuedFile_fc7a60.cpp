@@ -22,8 +22,8 @@ void QueuedFile::BeginProcessing()
         default:
             return;
         }
-        // volatile: the interlocked compare-exchange takes a volatile long pointer
         const std::uint32_t previous = static_cast<std::uint32_t>(
+            // volatile: the interlocked compare-exchange takes a volatile long pointer
             _InterlockedCompareExchange(reinterpret_cast<volatile long*>(&state), 2, static_cast<long>(expected)));
         if (previous == expected) {
             break;
