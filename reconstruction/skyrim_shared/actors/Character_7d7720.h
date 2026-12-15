@@ -23,12 +23,14 @@ public:
     std::uint32_t IncRef()
     {
         // Atomic increment: the use count is shared across threads.
+        // volatile: the interlocked intrinsic takes a volatile long pointer; the member itself is not volatile.
         return static_cast<std::uint32_t>(_InterlockedIncrement(reinterpret_cast<volatile long*>(&_refCount)));
     }
 
     std::uint32_t DecRef()
     {
         // Atomic decrement: the use count is shared across threads.
+        // volatile: the interlocked intrinsic takes a volatile long pointer; the member itself is not volatile.
         return static_cast<std::uint32_t>(_InterlockedDecrement(reinterpret_cast<volatile long*>(&_refCount)));
     }
 

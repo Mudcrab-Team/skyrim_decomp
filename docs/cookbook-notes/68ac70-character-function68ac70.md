@@ -1,8 +1,8 @@
-# 0x68ac70 Character::sub_1405E6110
+# 0x68ac70 Character::Function68ac70
 
 <!-- tags: wall/register-schedule, wall/flag-fold, construct/bitfield -->
 
-- Function: 0x68ac70 Character::sub_1405E6110
+- Function: 0x68ac70 Character::Function68ac70
 - Label: GUESS(low)
 - Outcome: fixed
 - Cause: register-allocation

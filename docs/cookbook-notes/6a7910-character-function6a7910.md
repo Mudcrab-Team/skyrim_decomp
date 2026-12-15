@@ -1,4 +1,4 @@
-# 0x6a7910 Character::Function6a7910
+# 0x6a7910 Character::UpdateCachedRadius6a7910
 
 <!-- tags: construct/float, wall/constant, wall/register-schedule -->
 

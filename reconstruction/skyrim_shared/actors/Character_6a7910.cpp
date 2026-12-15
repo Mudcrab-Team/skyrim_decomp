@@ -12,7 +12,7 @@
 float Character::UpdateCachedRadius6a7910()
 {
     // Without a footprint the smallest radius stands.
-    float radius = 16.0f;
+    float radius = 16.0f;  // RULE-EXCEPTION: R11, a named constant or global changes the codegen (see the 0x6a7910 cookbook note)
     const NiPoint3 boundMax = GetBoundMax();
     const NiPoint3 boundMin = GetBoundMin();
     const float width = boundMax.x - boundMin.x;
