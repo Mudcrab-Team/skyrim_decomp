@@ -8,7 +8,7 @@
 // UnitTestMemoryHeap::UnitTestMemoryHeap: GUESS(low); signature inferred from the forwarded constructor arguments
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bscore/memoryheap.cpp:18 resembles MemoryHeap::Allocate (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bscore/memoryheap.cpp:27 resembles MemoryHeap::Deallocate (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Adapted bodies: Allocate, Deallocate, Size and TotalSize carry the pre-existing SIBLING(fo4-private@1b765c70, author-permission) attribution. The origin check reports MemoryHeap::Allocate and MemoryHeap::Deallocate as similar to momusdigital/fnv_decomp@2b07cb3e src/bscore/memoryheap.cpp (CC0-1.0); that file was not opened while drafting and nothing was adapted from it.
+// Adapted bodies: Allocate, Deallocate, Size and TotalSize carry the pre-existing sibling attribution for fo4-private revision 1b765c70 under author permission. The origin check reports MemoryHeap::Allocate and MemoryHeap::Deallocate as similar to momusdigital/fnv_decomp@2b07cb3e src/bscore/memoryheap.cpp (CC0-1.0); that file was not opened while drafting and nothing was adapted from it.
 #pragma once
 #include <cstddef>
 #include <cstdint>
