@@ -1,0 +1,283 @@
+// Source exposure: mixed (community headers, symbol tables, sibling source, and the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing; the declarations follow the community headers named in the label lines.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
+// NiNode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// 0xee14a0 NiNode::CopyMembers
+// CI hash: 0xee14a0 ?CopyMembers@NiNode@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z
+// 0xee1940 NiNode::NiNode(std::uint32_t)
+// CI hash: 0xee1940 ??0NiNode@@QEAA@I@Z
+// 0xee19d0 NiNode::~NiNode
+// CI hash: 0xee19d0 ??1NiNode@@UEAA@XZ
+// 0xee1c70 NiNode::InsertChildAt
+// CI hash: 0xee1c70 ?InsertChildAt@NiNode@@UEAAXIPEAVNiAVObject@@@Z
+// 0xee2030 NiNode::DetachAllChildren
+// CI hash: 0xee2030 ?DetachAllChildren@NiNode@@QEAAXXZ
+// 0xee2680 NiNode::UpdateSelectedDownwardPass
+// CI hash: 0xee2680 ?UpdateSelectedDownwardPass@NiNode@@UEAAXAEAVNiUpdateData@@I@Z
+// 0xee2920 NiNode::UpdateWorldBound
+// CI hash: 0xee2920 ?UpdateWorldBound@NiNode@@UEAAXXZ
+// 0xee2a40 NiNode::UpdateRigidDownwardPass
+// CI hash: 0xee2a40 ?UpdateRigidDownwardPass@NiNode@@UEAAXAEAVNiUpdateData@@I@Z
+// 0xee2b70 NiNode::UpdateTransformAndBounds
+// CI hash: 0xee2b70 ?UpdateTransformAndBounds@NiNode@@UEAAXAEAVNiUpdateData@@@Z
+// 0xee2d60 NiNode::Functionee2d60
+// CI hash: 0xee2d60 ?Functionee2d60@NiNode@@SA_NPEAVNiAVObject@@0@Z
+// 0xee2f60 NiNode::ProcessClone
+// CI hash: 0xee2f60 ?ProcessClone@NiNode@@UEAAXAEAVNiCloningProcess@@@Z
+// 0xee31b0 NiTArray<NiPointer<NiAVObject>, NiTNewInterface<NiPointer<NiAVObject>>>::~NiTArray
+// CI hash: 0xee31b0 ??1?$NiTArray@V?$NiPointer@VNiAVObject@@@@V?$NiTNewInterface@V?$NiPointer@VNiAVObject@@@@@@@@UEAA@XZ
+// 0xee3210 NiTArray<NiPointer<NiAVObject>, NiTNewInterface<NiPointer<NiAVObject>>>::dtor_deleting
+// CI hash: 0xee3210 ??_G?$NiTArray@V?$NiPointer@VNiAVObject@@@@V?$NiTNewInterface@V?$NiPointer@VNiAVObject@@@@@@@@UEAAPEAXI@Z
+// 0xee32a0 NiTObjectArray<NiPointer<NiAVObject>>::dtor_deleting
+// CI hash: 0xee32a0 ??_G?$NiTObjectArray@V?$NiPointer@VNiAVObject@@@@@@UEAAPEAXI@Z
+// 0xee3330 NiNode::dtor_deleting
+// CI hash: 0xee3330 ??_GNiNode@@UEAAPEAXI@Z
+
+#include "NiNode_ee1330.h"
+
+void NiNode::CopyMembers(NiNode* a_dest, NiCloningProcess& a_cloning)
+{
+    NiAVObject::CopyMembers(a_dest, a_cloning);
+    a_dest->children.SetSize(children._freeIdx);
+    for (std::uint32_t i = 0; i < children._freeIdx; ++i) {
+        NiAVObject* child = children._data[i];
+        if (child) {
+            NiAVObject* childClone = static_cast<NiAVObject*>(child->CreateClone(a_cloning));
+            a_dest->SetAt2(i, childClone);
+            childClone->parentIndex = i;
+        }
+    }
+}
+
+NiNode::NiNode(std::uint32_t a_arrBufLen) :
+    children(a_arrBufLen, 1)
+{}
+
+NiNode::~NiNode()
+{
+    for (std::uint32_t i = 0; i < children._freeIdx; ++i) {
+        NiAVObject* child = children._data[i];
+        if (child) {
+            child->parent = nullptr;
+            child->parentIndex = 0xFFFFFFFF;
+        }
+    }
+    children.RemoveAll();
+}
+
+void NiNode::InsertChildAt(std::uint32_t a_idx, NiAVObject* a_child)
+{
+    if (a_child) {
+        a_child->IncRefCount();
+        a_child->SetParent(this);
+        a_child->parentIndex = a_idx;
+        children.InsertAt(a_idx, a_child);
+        a_child->DecRefCount();
+    }
+}
+
+void NiNode::DetachAllChildren()
+{
+    for (std::uint32_t i = 0; i < children.GetSize(); ++i) {
+        NiAVObject* child = children.GetAt(i);
+        if (child) {
+            child->parent = nullptr;
+            child->parentIndex = 0xFFFFFFFF;
+        }
+    }
+    for (std::uint16_t i = 0; i < children.GetSize(); ++i) {
+        children._data[i] = NiPointer<NiAVObject>(nullptr);
+    }
+    children._freeIdx = 0;
+    children._size = 0;
+}
+
+
+void NiNode::UpdateSelectedDownwardPass(NiUpdateData& a_data, std::uint32_t a_arg2)
+{
+    bool oldUpdateValue = a_data.GetFlag(1);
+    a_data.SetFlag(1, TestBit(flags, 3));
+    UpdateObjectControllers(a_data);
+    a_data.SetFlag(1, oldUpdateValue);
+
+    bool doTransforms = !a_data.GetFlag(2);
+    if (TestBit(flags, 2) && doTransforms) {
+        UpdateWorldData(&a_data);
+    }
+
+    if (FlagByte() & 1) {
+        a_arg2 |= 1;
+    }
+
+    std::uint32_t count = children.GetSize();
+    std::uint32_t i = 0;
+    if (!TestBit(flags, 13)) {
+        if (doTransforms) {
+            worldBound.radiusBits = 0;
+        }
+        for (; i < count; ++i) {
+            NiAVObject* child = children.GetAt(i);
+            if (child) {
+                if (TestBit(child->flags, 1)) {
+                    if (TestBit(child->flags, 4)) {
+                        child->UpdateRigidDownwardPass(a_data, a_arg2);
+                    } else {
+                        child->UpdateSelectedDownwardPass(a_data, a_arg2);
+                    }
+                }
+                if (child->worldBound.radiusBits != 0 && doTransforms) {
+                    worldBound.SetCenterAndRadius(child->worldBound.center, child->worldBound.radius);
+                    ++i;
+                    break;
+                }
+            }
+        }
+    }
+
+    for (; i < count; ++i) {
+        NiAVObject* child = children.GetAt(i);
+        if (child) {
+            if (TestBit(child->flags, 1)) {
+                if (TestBit(child->flags, 4)) {
+                    child->UpdateRigidDownwardPass(a_data, a_arg2);
+                } else {
+                    child->UpdateSelectedDownwardPass(a_data, a_arg2);
+                }
+            }
+            if (!TestBit(flags, 13) && child->worldBound.radiusBits != 0) {
+                worldBound.Merge(&child->worldBound);
+            }
+        }
+    }
+}
+
+void NiNode::UpdateWorldBound()
+{
+    if (!TestBit(flags, 13)) {
+        std::uint32_t count = children.GetSize();
+        worldBound.radiusBits = 0;
+        std::uint32_t i = 0;
+        while (i < count) {
+            NiAVObject* child = children.GetAt(i);
+            if (child && child->worldBound.radiusBits != 0) {
+                worldBound.SetCenterAndRadius(child->worldBound.center, child->worldBound.radius);
+                ++i;
+                while (i < count) {
+                    NiAVObject* otherChild = children.GetAt(i);
+                    if (otherChild && otherChild->worldBound.radiusBits != 0) {
+                        worldBound.Merge(&otherChild->worldBound);
+                    }
+                    ++i;
+                }
+            } else {
+                ++i;
+            }
+        }
+    }
+}
+
+void NiNode::UpdateRigidDownwardPass(NiUpdateData& a_data, std::uint32_t a_arg2)
+{
+    bool oldUpdateValue = a_data.GetFlag(1);
+    a_data.SetFlag(1, TestBit(flags, 3));
+    UpdateObjectControllers(a_data);
+    a_data.SetFlag(1, oldUpdateValue);
+
+    if (TestBit(flags, 2)) {
+        UpdateWorldData(&a_data);
+    }
+
+    if (FlagByte() & 1) {
+        a_arg2 |= 1;
+    }
+
+    std::uint32_t count = children.GetSize();
+    for (std::uint32_t i = 0; i < count; ++i) {
+        NiAVObject* child = children.GetAt(i);
+        if (child) {
+            if (TestBit(child->flags, 1)) {
+                child->UpdateRigidDownwardPass(a_data, a_arg2);
+            }
+        }
+    }
+}
+
+void NiNode::UpdateTransformAndBounds(NiUpdateData& a_data)
+{
+    if (TestBit(flags, 2)) {
+        UpdateWorldData(&a_data);
+    }
+
+    std::uint32_t count = children.GetSize();
+    std::uint32_t i = 0;
+    if (!TestBit(flags, 13)) {
+        worldBound.radiusBits = 0;
+        for (; i < count; ++i) {
+            NiAVObject* child = children.GetAt(i);
+            if (child) {
+                child->UpdateTransformAndBounds(a_data);
+                if (child->worldBound.radiusBits != 0) {
+                    worldBound.SetCenterAndRadius(child->worldBound.center, child->worldBound.radius);
+                    ++i;
+                    break;
+                }
+            }
+        }
+    }
+
+    for (; i < count; ++i) {
+        NiAVObject* child = children.GetAt(i);
+        if (child) {
+            child->UpdateTransformAndBounds(a_data);
+            if (!TestBit(flags, 13) && child->worldBound.radiusBits != 0) {
+                worldBound.Merge(&child->worldBound);
+            }
+        }
+    }
+}
+
+bool NiNode::Functionee2d60(NiAVObject* a_lhs, NiAVObject* a_rhs)
+{
+    if (a_lhs == a_rhs) {
+        return true;
+    }
+    const NiRTTI* rhsRTTI = a_rhs->GetRTTI();
+    if (a_lhs->GetRTTI() != rhsRTTI) {
+        return false;
+    }
+    NiNode* leftNode = a_lhs->AsNode();
+    if (!leftNode) {
+        return true;
+    }
+    NiNode* rightNode = static_cast<NiNode*>(static_cast<NiObject*>(a_rhs));
+    std::uint32_t count = leftNode->children.GetSize();
+    if (count != rightNode->children.GetSize()) {
+        return false;
+    }
+    for (std::uint32_t i = 0; i < count; ++i) {
+        NiAVObject* leftChild = leftNode->children.GetAt(i);
+        NiAVObject* rightChild = rightNode->children.GetAt(i);
+        if (leftChild) {
+            if (!rightChild || !Functionee2d60(leftChild, rightChild)) {
+                return false;
+            }
+        } else if (rightChild) {
+            return false;
+        }
+    }
+    return true;
+}
+
+void NiNode::ProcessClone(NiCloningProcess& a_cloning)
+{
+    NiAVObject::ProcessClone(a_cloning);
+    a_cloning.HasClone(this);
+    for (std::uint32_t i = 0; i < children.GetSize(); ++i) {
+        NiAVObject* child = children.GetAt(i);
+        if (child) {
+            child->ProcessClone(a_cloning);
+        }
+    }
+}
+
