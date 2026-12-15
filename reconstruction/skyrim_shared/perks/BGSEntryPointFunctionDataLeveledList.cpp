@@ -3,11 +3,12 @@
 // Adapted bodies: none.
 // BGSEntryPointFunctionDataLeveledList: EXE_RTTI
 // GetType: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
-// LoadFunctionData: SIBLING(momusdigital/fnv_decomp@91e1b6e8, no-licence); shape; the leveled list pointer is written from the loaded form ID
+// LoadFunctionData: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); shape; the leveled list pointer is written from the loaded form ID
 // member, padding: GUESS(low); storage names invented for the measured member offset
 // 0x38eea0 BGSEntryPointFunctionDataLeveledList::GetType
 // 0x38e3c0 BGSEntryPointFunctionDataLeveledList::LoadFunctionData
 #include "BGSEntryPointFunctionDataLeveledList.h"
+#include <atomic>
 #include <intrin.h>
 // GetType: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 std::uint32_t BGSEntryPointFunctionDataLeveledList::GetType() const
@@ -15,18 +16,18 @@ std::uint32_t BGSEntryPointFunctionDataLeveledList::GetType() const
     return 0x3;
 }
 
-// LoadFunctionData: SIBLING(momusdigital/fnv_decomp@91e1b6e8, no-licence)
+// LoadFunctionData: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 bool BGSEntryPointFunctionDataLeveledList::LoadFunctionData(BGSLoadFormBuffer* a_buffer)
 {
     if (a_buffer->recordKind != 4) {
         return false;
     }
-    volatile std::uint32_t leveledListID = 0;
-    a_buffer->ReadBytes(const_cast<std::uint32_t*>(&leveledListID), 4);
+    std::atomic<std::uint32_t> leveledListID{ 0 };
+    a_buffer->ReadBytes(reinterpret_cast<std::uint32_t*>(&leveledListID), 4);
     if (a_buffer->swapBytes) {
         // big endian word swap
-        leveledListID = _byteswap_ulong(leveledListID);
+        leveledListID.store(_byteswap_ulong(leveledListID.load(std::memory_order_relaxed)), std::memory_order_relaxed);
     }
-    leveledList = reinterpret_cast<void*>(static_cast<std::uintptr_t>(leveledListID));
+    leveledList = reinterpret_cast<void*>(static_cast<std::uintptr_t>(leveledListID.load(std::memory_order_relaxed)));
     return true;
 }

@@ -6,7 +6,6 @@
 // 0x5dbc30 ReferenceEffect::GetAttached
 // 0x5d88c0 ReferenceEffect::Function5d88c0
 // 0x5db6e0 ReferenceEffect::CheckAge
-// 0x5db670 ReferenceEffect::GetTargetActor
 #include "ReferenceEffect.h"
 
 std::uint8_t ReferenceEffect::GetAttached() const
@@ -29,17 +28,4 @@ bool ReferenceEffect::CheckAge() const
         return true;
     }
     return false;
-}
-
-TESObjectREFR* ReferenceEffect::GetTargetActor()
-{
-    NiPointer<TESObjectREFR> refr;
-    Function17ebe0(&target, &refr);
-    // nop present in target listing
-    __nop();
-    TESObjectREFR* result = nullptr;
-    if (refr.get() != nullptr && refr->formType == 0x3e) {
-        result = refr.get();
-    }
-    return result;
 }

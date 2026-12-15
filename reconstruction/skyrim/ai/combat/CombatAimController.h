@@ -45,13 +45,7 @@ public:
 class CombatAimController : public CombatAimControllerBase
 {
 public:
-    CombatAimController();
-    virtual ~CombatAimController()
-    {
-        if (combat_control) {
-            combat_control->Function5628c0(this);
-        }
-    }
+    virtual ~CombatAimController();
     virtual std::uint8_t Slot6() const;
     void Function80a280();   // compared: 0x80a280
     void Function80a2f0();   // compared: 0x80a2f0

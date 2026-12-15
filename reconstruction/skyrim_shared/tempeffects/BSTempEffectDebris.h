@@ -2,7 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Base form: shared header skyrim_shared/tempeffects/BSTempEffect.h for BSTempEffect.
-// BSTempEffectDebris, BSTempEffectDebris::Function4aad90, BSTempEffectDebris::~BSTempEffectDebris, BSTempEffectDebris::GetRTTI, BSTempEffectDebris::Update, BSTempEffectDebris::Get3D, BSTempEffectDebris::GetType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTempEffectDebris, BSTempEffectDebris::~BSTempEffectDebris, BSTempEffectDebris::GetRTTI, BSTempEffectDebris::Update, BSTempEffectDebris::Get3D, BSTempEffectDebris::GetType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Function4aad90: GUESS(low)
 // NiRTTI: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // unknown30: GUESS(low)
 #pragma once
@@ -13,7 +14,7 @@
 
 class NiRTTI;
 
-// ListEntry, ListBase, PointerListBase, RemoveNode: GUESS(low)
+// ListEntry, ListBase, PointerListBase, PointerListBase::~PointerListBase, RemoveNode: GUESS(low)
 struct ListEntry
 {
     ListEntry* next;  // 00
@@ -46,7 +47,6 @@ public:
     virtual bool Update(float a_arg1) ;  // 28
     virtual NiAVObject* Get3D() const ;  // 29
     virtual TEMP_EFFECT_TYPE GetType() const ;  // 2C
-    void Function4aad90();  // compared: 0x4aad90; TODO signature: no community declaration, read it from the listing
 
     // TODO members: replace part of the padding with the members the bodies read,
     // keeping every offset and the size check true.

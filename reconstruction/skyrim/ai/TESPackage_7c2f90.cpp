@@ -8,10 +8,6 @@
 
 void Function16ee20(void* a_list, TESPackage* a_package);
 
-TESPackage::TESPackage()
-{
-}
-
 TESPackage::~TESPackage()
 {
     if (PlayerCharacter::singleton) {

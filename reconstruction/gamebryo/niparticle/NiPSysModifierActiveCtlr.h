@@ -4,7 +4,7 @@
 // NiPSysModifier, active, SetActive: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiPSysModifierActiveCtlr, GetTargetValue, SetTargetValue, modifier: GUESS(low)
 // InterpTargetIsCorrectType, NiPSysModifierCtlr, modifierName: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiObjectNET, NiPointer, NiTListItem, NiTPointerList, modifierList, head, next, element, get: SIBLING(momusdigital/fnv_decomp@91e1b6e8, no-licence); shape
+// NiObjectNET, NiPointer, NiTListItem, NiTPointerList, modifierList, head, next, element, get: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); shape
 // NiParticleSystem-like target layout: GUESS(low)
 #pragma once
 

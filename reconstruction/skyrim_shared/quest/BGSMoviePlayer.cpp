@@ -12,7 +12,7 @@
 // 0x644920 BGSMoviePlayer::Unk_0A
 // 0x11b24e0 BGSMoviePlayer::Function11b24e0
 // 0x6447f0 BGSMoviePlayer::Unk_01
-// 0x644780 BGSMoviePlayer::ctor
+// 0x644780 BGSMoviePlayer::~BGSMoviePlayer
 // CI hash: 0x644780 ??1BGSMoviePlayer@@UEAA@XZ
 #include "BGSMoviePlayer.h"
 std::uint32_t BGSMoviePlayer::Unk_09() { return g_moviePlayerValue09; }

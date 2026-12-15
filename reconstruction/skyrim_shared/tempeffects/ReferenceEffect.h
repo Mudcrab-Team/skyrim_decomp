@@ -4,57 +4,8 @@
 // ReferenceEffect, GetAttached, ReferenceEffectController, controller: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // Function5d88c0, unknown08: GUESS(low)
 // ReferenceEffect::CheckAge, finished, lifetime, age: CRASHLOGGER_PDB(59818@2026.10.24)
-// GetTargetActor, target, aimAtTarget, TESObjectREFR, BSHandleRefObject, NiPointer: GUESS(low) STANDIN
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f3_decomp@f5bac1b src/bsshader/imagespaceshadermenuunpack.cpp:36 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Adapted bodies: none known. The origin check reports NiPointer::~NiPointer as similar to momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp and momusdigital/f3_decomp@f5bac1b src/bsshader/imagespaceshadermenuunpack.cpp (CC0-1.0); those files were not opened while drafting and nothing was adapted from them.
 #pragma once
 #include <cstdint>
-#include <intrin.h>
-
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    long refCount;
-
-    void DecRefCount()
-    {
-        // atomic refcount decrement
-        const std::uint32_t remaining = static_cast<std::uint32_t>(_InterlockedExchangeAdd(&refCount, -1)) - 1;
-        if ((remaining & 0x3ff) == 0) {
-            DeleteThis();
-        }
-    }
-};
-
-class TESObjectREFR
-{
-public:
-    std::uint8_t pad00[0x1a];
-    std::uint8_t formType;
-    std::uint8_t pad1b[5];
-    BSHandleRefObject handle;
-};
-
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : ptr(nullptr) {}
-    ~NiPointer()
-    {
-        if (ptr) {
-            ptr->handle.DecRefCount();
-        }
-    }
-    T* get() const { return ptr; }
-    T* operator->() const { return ptr; }
-    T* ptr;
-};
-
-void Function17ebe0(const void* a_handle, NiPointer<TESObjectREFR>* a_out);
 
 class ReferenceEffectController
 {
@@ -91,7 +42,6 @@ public:
     bool Function5d88c0();
 
     bool CheckAge() const;
-    TESObjectREFR* GetTargetActor();  // compared: 0x5db670
 
     std::uint8_t unknown08[8];
     float lifetime;
@@ -99,7 +49,6 @@ public:
     float age;
     std::uint8_t unknown24[12];
     ReferenceEffectController* controller;
-    std::uint32_t target;  // 38
-    std::uint32_t aimAtTarget;  // 3c
+    std::uint8_t unknown38[8];
     bool finished;
 };

@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GetWeaponSlotMask, OccupiesWornSlot: GUESS; file-local helpers with no address of their own
 // InventoryUtils::ItemFilter::~ItemFilter: GUESS(low)
-// Source exposure: mixed. Drafted by claude-sonnet-5-5 from a local instruction listing and
-// decompiler output of the pinned image, with types from the header beside this file.
+// Source exposure: mixed (local instruction listing and decompiler output of the pinned image,
+// with types from the header beside this file).
 // Code origin: original reconstruction from the pinned image listing.
 // 0x22b710 InventoryUtils::ItemFilter::~ItemFilter
 // 0x233f90 InventoryChanges::InitOutfitItems

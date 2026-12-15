@@ -3,7 +3,7 @@
 // Adapted bodies: none.
 // BGSEntryPointFunctionDataSpellItem: EXE_RTTI
 // GetType: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
-// LoadFunctionData, spell: SIBLING(momusdigital/fnv_decomp@91e1b6e8, no-licence); names
+// LoadFunctionData, spell: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); names
 // BGSLoadFormBuffer layout: GUESS(low)
 // member, padding: GUESS(low); storage names invented for the measured member offset
 #pragma once

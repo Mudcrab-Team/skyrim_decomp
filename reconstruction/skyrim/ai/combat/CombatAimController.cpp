@@ -14,8 +14,11 @@
 // member, padding: GUESS(low); storage names invented for the measured member offset
 #include "CombatAimController.h"
 
-CombatAimController::CombatAimController()
+CombatAimController::~CombatAimController()
 {
+    if (combat_control) {
+        combat_control->Function5628c0(this);
+    }
 }
 
 // Slot6: GUESS(low); method name inferred from vtable owner and slot

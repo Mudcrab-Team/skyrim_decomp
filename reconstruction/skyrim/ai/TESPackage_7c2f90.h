@@ -29,7 +29,6 @@ static_assert(sizeof(TESPackageBase) == 0x20, "TESPackageBase size");
 class TESPackage : public TESPackageBase
 {
 public:
-    TESPackage();
     // IsPackageOwner: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
     virtual std::uint8_t IsPackageOwner() const;
     virtual std::uint32_t GetRefCount() const;

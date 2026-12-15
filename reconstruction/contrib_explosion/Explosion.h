@@ -3,63 +3,11 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x7e5170 Explosion::AsExplosion
 // 0x7e9010 Explosion::OnAddCellPerformQueueReference
-// 0x7e59f0 Explosion::Function7e59f0
 // Explosion: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
-// Explosion::AsExplosion, Explosion::OnAddCellPerformQueueReference, Explosion::Function7e59f0: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Explosion::AsExplosion, Explosion::OnAddCellPerformQueueReference: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectCELL: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward declaration only
 // Slot00 through Slot8D, Slot8F: GUESS(low); placeholder virtual slots that keep the named slots at slots 0x8E and 0x90
-// RefBase, FoundPrefix, FoundForm, FoundRef, Function17ed00, DeleteThis, Release: GUESS(low) STANDIN
-// pointer, formType, refCount, pad0C, pad08, pad1b, unknown08, lookupField: GUESS(low)
 #pragma once
-#include <cstdint>
-#include <intrin.h>
-
-class RefBase
-{
-public:
-    virtual ~RefBase() {}
-    virtual void DeleteThis();
-    void Release()
-    {
-        // Atomic decrement intrinsic used in the reference-count helper.
-        if ((_InterlockedDecrement(reinterpret_cast<volatile long*>(&refCount)) & 0x3ff) == 0) {
-            DeleteThis();
-        }
-    }
-
-    std::uint32_t refCount;  // 08
-    std::uint32_t pad0C;     // 0C
-};
-static_assert(sizeof(RefBase) == 0x10, "RefBase size");
-
-class FoundPrefix
-{
-public:
-    virtual ~FoundPrefix() {}
-    std::uint8_t pad08[0x12];  // 08
-    std::uint8_t formType;     // 1a
-    std::uint8_t pad1b[5];     // 1b
-};
-static_assert(sizeof(FoundPrefix) == 0x20, "FoundPrefix size");
-
-class FoundForm : public FoundPrefix, public RefBase
-{
-};
-
-class FoundRef
-{
-public:
-    ~FoundRef()
-    {
-        if (pointer != nullptr) {
-            pointer->Release();
-        }
-    }
-
-    FoundForm* pointer;
-};
-
-void Function17ed00(void* a_table, FoundForm** a_out);
 
 class TESObjectCELL;
 
@@ -211,8 +159,4 @@ public:
     virtual Explosion* AsExplosion();  // 8E
     virtual void Slot8F();
     virtual bool OnAddCellPerformQueueReference(TESObjectCELL& a_cell) const;  // 90
-    Explosion* Function7e59f0();
-
-    std::uint8_t unknown08[0xF0];  // 08
-    std::uint8_t lookupField[8];   // F8
 };

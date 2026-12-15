@@ -11,7 +11,12 @@
 class Ownerfbbdf0 : public NiPSysFieldModifier
 {
 public:
-    Ownerfbbdf0();
+    Ownerfbbdf0()
+        : unk50(0)
+    {
+        unk58 = -FLT_MAX;
+        unk54 = 10000.0f;
+    }
     static Ownerfbbdf0* Functionfbbdf0();
 
     std::uint32_t unk50;     // 50

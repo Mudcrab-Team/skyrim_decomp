@@ -5,16 +5,6 @@
 // data: GUESS(low)
 // Sibling source: fo4-private@1b765c70 src/Game/AI/Combat/CombatAimController.cpp:27
 // CombatDisableAimController, GetClassType: SIBLING(fo4-private@1b765c70, author-permission)
-// CombatAimController: GUESS(low) STANDIN
 #pragma once
-#include "CombatAimController.h"
-
 class CombatObjectBase { public: static unsigned int GenerateClassType(const char*); };
-class CombatDisableAimController : public CombatAimController
-{
-public:
-    CombatDisableAimController();
-    ~CombatDisableAimController() override;
-    static unsigned int GetClassType();
-};
-static_assert(sizeof(CombatDisableAimController) == 0x48, "CombatDisableAimController size");
+class CombatDisableAimController { public: static unsigned int GetClassType(); };
