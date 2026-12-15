@@ -1,4 +1,5 @@
 // Source exposure: mixed (community headers; the pinned image listing).
+// CombatAimController::dtor_deleting: CRASHLOGGER_PDB(59818@2026.10.24)
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: bodies written from the pinned image listing; class name from image RTTI
 // 0x80a2f0 CombatAimController::Function80a2f0

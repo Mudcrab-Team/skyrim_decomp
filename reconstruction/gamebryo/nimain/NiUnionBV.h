@@ -49,6 +49,7 @@ class NiUnionBVObject : public NiBoundingVolumeBase
 {
 public:
     virtual ~NiUnionBVObject();
+    // noexcept: the target's exception data has no terminate state for this call; the callee does not throw
     void RemoveAllChildren() throw();
 
     NiTArrayMember children;          // 08

@@ -7,18 +7,5 @@
 // names: GUESS(low); names and original signatures are tentative.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x38b720 BGSBodyPartData::GetBodyPart
-// 0x38c210 BGSBodyPartData::Function38c210
 #include "BGSBodyPartData.h"
 BGSBodyPart* BGSBodyPartData::GetBodyPart(int type) const { return (unsigned)type <= 5 ? parts[type] : nullptr; }
-void BGSBodyPartData::Function38c210(void* a_arg1, unsigned a_arg2, void* a_arg3)
-{
-    BGSBodyPart** slots = reinterpret_cast<BGSBodyPart**>(reinterpret_cast<unsigned char*>(this) + 8);
-    long long remaining = 6;
-    do {
-        BGSBodyPart* part = *slots;
-        if (part) {
-            part->Function38aca0(a_arg1, a_arg2, a_arg3);
-        }
-        ++slots;
-    } while (--remaining != 0);
-}

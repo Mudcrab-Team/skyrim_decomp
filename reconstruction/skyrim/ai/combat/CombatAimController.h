@@ -1,4 +1,5 @@
 // Source exposure: mixed (local binary analysis and public names).
+// CombatAimController::dtor_deleting: CRASHLOGGER_PDB(59818@2026.10.24)
 // 0x80a2f0 compared function
 // 0x80a280 compared function
 // SPDX-License-Identifier: CC0-1.0
