@@ -5,9 +5,10 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: bodies written from the pinned image listing; class name from image RTTI
 // Adapted bodies: none
-// CombatAimController: EXE_RTTI
+// CombatAimController: EXE_RTTI CRASHLOGGER_PDB(59818@2026.10.24); class layout and member offsets match the generated PDB type
+// CombatController, mcaster, field24, combat_control, target, priority1: CRASHLOGGER_PDB(59818@2026.10.24)
 // Slot6, flags3C, aimValue, aimCount, gAimDefault: GUESS(low) STANDIN
-// CombatObject, CombatAimControllerBase, CombatController, NiRefObject, mcaster, P18, field24, combat_control, target, priority1, unknown38: GUESS(low) STANDIN
+// CombatObject, CombatAimControllerBase, NiRefObject, P18, unknown38: GUESS(low) STANDIN
 // CombatController::Function5628c0: GUESS(low)
 #pragma once
 

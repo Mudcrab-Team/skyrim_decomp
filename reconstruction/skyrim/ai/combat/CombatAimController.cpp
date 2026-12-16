@@ -12,7 +12,8 @@
 // Adapted bodies: none. Body synthesized from the bounded leaf template.
 // CombatAimController: EXE_RTTI
 // Slot6: GUESS(low)
-// member, padding: GUESS(low); storage names invented for the measured member offset
+// CombatController, mcaster, field24, combat_control, target, priority1: CRASHLOGGER_PDB(59818@2026.10.24)
+// Slot6, flags3C, aimValue, aimCount, gAimDefault, P18, unknown38: GUESS(low) STANDIN
 #include "CombatAimController.h"
 
 CombatAimController::~CombatAimController()
