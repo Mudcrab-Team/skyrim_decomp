@@ -1030,6 +1030,10 @@ def function_sheet(unit, fn, sibling=False, repo=None):
     earlier = giveup.lines_for(repo, [rva])
     if earlier:
         out += [''] + earlier
+    import pattern_hints
+    patterns = pattern_hints.lines(repo, [rva])
+    if patterns:
+        out += [''] + patterns
     conv = readme_section(readme, 'Calling and return convention')
     conv = '\n'.join(line for line in conv.splitlines() if line.startswith('- '))
     out += ['', '## Signature and registers', conv or '- No community declaration; derive the signature from the listing.']
