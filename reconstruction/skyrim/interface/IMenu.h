@@ -143,7 +143,7 @@ class DialogueMenuData
 {
 public:
     ~DialogueMenuData();
-    std::uint8_t pad[0x18];
+    std::uint8_t unknown00[0x18];  // 00
 };
 
 class DialogueMenu : public IMenu, public BSTEventSinkMenuOpenClose

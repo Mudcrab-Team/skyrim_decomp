@@ -1,9 +1,9 @@
-// Source exposure: mixed (names and declarations from community headers; base classes, sizes and
+// Source exposure: mixed (names and declarations from community headers; base classes and sizes from the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESTexture: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // BaseFormComponent: STANDIN EXE_RTTI
-// TESForm, textureName, Function1f3240, Function1df5b0, kEmptyString: GUESS(low)
+// TESForm, BSFixedString, data, textureName, Function1f3240, Function1df5b0, kEmptyString: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -26,6 +26,9 @@ struct BSFixedString
 {
     const char* data;
 };
+
+extern const char kEmptyString[];
+const char* Function1df5b0(TESForm* a_form, void* a_arg2);
 
 class TESTexture : public BaseFormComponent
 {

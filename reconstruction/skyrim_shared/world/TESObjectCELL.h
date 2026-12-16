@@ -7,7 +7,8 @@
 // TESObjectCELL, GetbhkWorld, GetCoordinates, GetLocation, GetOwner: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // EnterReferenceListLock, ExitReferenceListLock, GetEncounterZone: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); names from the Address Library function table, no declaration in the community headers.
 // BaseFormComponent, TESForm, BGSEncounterZone, BGSLocation, bhkWorld, TESWorldSpace, LOADED_CELL_DATA, EXTERIOR_DATA, INTERIOR_DATA, ExtraDataList, BSSpinLock: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// IDecalRefFunctor, UpdateAllDecalsRefFunctor, Function2da2e0, ForEachDecalRef: GUESS(low)
+// IDecalRefFunctor, UpdateAllDecalsRefFunctor: CRASHLOGGER_PDB(59818@2026.10.24); destructor names at 0x2d3990 and 0x2dc9d0
+// Function2da2e0, ForEachDecalRef: GUESS(low)
 #pragma once
 
 #include <cstddef>

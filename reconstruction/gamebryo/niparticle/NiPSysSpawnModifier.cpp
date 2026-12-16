@@ -16,7 +16,7 @@ std::uint8_t NiPSysSpawnModifier::Update() const
     return 0x1;
 }
 
-// Spawn timing is driven by the particle system; this stage only updates the percentage counters, so the time arguments are unused here.
+// Spawn timing is driven by the particle system; this stage only checks the configured spawn percentage, so the time arguments are unused here.
 // The second draw advances the shared random sequence when the percentage test fails.
 void NiPSysSpawnModifier::SpawnParticles(float a_currentTime, float a_spawnTime, std::uint16_t a_index, NiParticleSystem* a_system)
 {

@@ -7,7 +7,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 #pragma once
 #include <cstdint>
-// TESForm, TESObjectREFR, AITimeStamp, LoadGameResult, ReadFormIdFromBuffer, sub_1407F6BA0: GUESS(low)
+// sub_1407F6BA0: CRASHLOGGER_PDB(59818@2026.10.24)
+// TESForm, TESObjectREFR, AITimeStamp, LoadGameResult, ReadFormIdFromBuffer: GUESS(low)
 class TESForm
 {
 public:
