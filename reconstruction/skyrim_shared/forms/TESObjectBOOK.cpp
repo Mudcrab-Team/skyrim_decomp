@@ -7,7 +7,6 @@
 // 0x2804e0 TESObjectBOOK::SaveGame
 // 0x280210 TESObjectBOOK::GetActivateText
 // 0x27ff40 TESObjectBOOK::GetSpell
-// 0x27ff60 TESObjectBOOK::Function27ff60
 // Adapted bodies: none
 #include "TESObjectBOOK.h"
 
@@ -65,28 +64,4 @@ SpellItem* TESObjectBOOK::GetSpell()
         return teaches.spell;
     }
     return nullptr;
-}
-
-// RVA 0x27ff60, 100 bytes
-void TESObjectBOOK::Function27ff60(SpellItem* a_spell)
-{
-    std::uint8_t* flags = reinterpret_cast<std::uint8_t*>(&data);
-    if (a_spell != nullptr) {
-        teaches.spell = a_spell;
-        *flags |= 4;
-        int i = 0;
-        do {
-            if (static_cast<std::uint32_t>(i) <= 0u) {
-                Function280ea0(flags, i, 0);
-            }
-            ++i;
-        } while (i < 4);
-    } else {
-        std::uint8_t low = *flags;
-        if ((low & 4) != 0) {
-            teaches.spell = nullptr;
-            low &= ~4;
-            *flags = low;
-        }
-    }
 }
