@@ -7,5 +7,5 @@
 #include "Obje1b140.h"
 float Obje1b140::Functione1b140()
 {
-    return 1e+02f;
+    return 100.0f;
 }

@@ -7,5 +7,5 @@
 #include "Obj15c3290.h"
 float Obj15c3290::Function15c3290()
 {
-    return 8e+01f;
+    return 80.0f;
 }
