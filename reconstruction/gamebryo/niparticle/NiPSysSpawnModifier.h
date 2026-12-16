@@ -6,6 +6,7 @@
 // member, padding: GUESS(low); storage names invented for the measured member offset
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SpawnParticles, numSpawnGenerations, percentageSpawned, NiPSysData, particleInfo, firstValue, NiParticleSystem, geometryData, spawnPercentageScale, randomUnitScale: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); shape; field and helper names are guesses
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/niparticle/nipsysspawnmodifier.cpp:431 shape lead for SpawnParticles
 #pragma once
 #include <cstdint>
 

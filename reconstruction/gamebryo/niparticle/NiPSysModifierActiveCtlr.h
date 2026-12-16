@@ -2,8 +2,8 @@
 // Code origin: original reconstruction using an existing modifier declaration.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiPSysModifier, active, SetActive: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiPSysModifierActiveCtlr, GetTargetValue, SetTargetValue, modifier: GUESS(low)
-// InterpTargetIsCorrectType, NiPSysModifierCtlr, modifierName: CRASHLOGGER_PDB(59818@2026.10.24)
+// NiPSysModifierActiveCtlr, GetTargetValue, SetTargetValue, modifier, modifierName: GUESS(low)
+// InterpTargetIsCorrectType, NiPSysModifierCtlr: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiObjectNET, NiPointer, NiTListItem, NiTPointerList, modifierList, head, next, element, get: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); shape
 // NiParticleSystem-like target layout: GUESS(low)
 #pragma once

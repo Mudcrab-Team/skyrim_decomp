@@ -1,5 +1,5 @@
-// Source exposure: mixed (pinned image listing and anonymous sibling hints).
-// Code origin: original reconstruction from the target listing; Allocate, Deallocate, Size and TotalSize carry the pre-existing sibling attribution recorded in the .cpp; anonymous sibling hints were consulted for shape only.
+// Source exposure: mixed (pinned image listing and fo4-private@1b765c70 sibling source under author permission).
+// Code origin: original reconstruction from the target listing; Allocate, Deallocate, Size and TotalSize carry the pre-existing fo4-private@1b765c70 sibling attribution recorded in the .cpp.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // MemoryHeap, BaseAllocate, BaseFree: GUESS(low)
 // Allocate, Deallocate, Size, TotalSize: SIBLING(fo4-private@1b765c70, author-permission)
@@ -41,7 +41,7 @@ public:
     void Functioncec170();
 
     bool deletingHeap;             // 2A8
-    std::uint8_t pad2A9[7];        // 2A9
+    std::uint8_t unknown2A9[7];    // 2A9
 };
 static_assert(sizeof(MemoryHeap) == 0x2B0, "MemoryHeap size");
 
