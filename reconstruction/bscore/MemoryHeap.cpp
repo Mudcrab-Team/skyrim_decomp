@@ -1,6 +1,7 @@
 // Source exposure: mixed (pinned image listing and anonymous sibling hints).
 // Code origin: original reconstruction from the target listing; Allocate, Deallocate, Size and TotalSize carry the pre-existing sibling attribution below; anonymous sibling hints were consulted for shape only.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Adapted bodies: Allocate, Deallocate, Size and TotalSize retain their pre-existing fo4-private@1b765c70 sibling attribution under author permission; the origin check reports similar FNV short helpers as declared in MemoryHeap.h and nothing was adapted from FNV.
 // Allocate, Deallocate, Size, TotalSize: SIBLING(fo4-private@1b765c70, author-permission)
 // Sibling source: fo4-private@1b765c70 src/BSCore/MemoryHeap.cpp:30
 // Sibling source: fo4-private@1b765c70 src/BSCore/MemoryHeap.cpp:36

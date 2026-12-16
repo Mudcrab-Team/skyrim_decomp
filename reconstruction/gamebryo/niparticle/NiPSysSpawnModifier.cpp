@@ -1,6 +1,6 @@
 // Source exposure: mixed (local binary analysis and public names).
 // Origin: {"generator_family":"const-return","generator_version":"2","name_source":{"confidence":"medium","kind":"public","repository":"CharmedBaryon/CommonLibSSE-NG","revision":"b93280e832f263dbef44e44cbe2936622a02f91a","source":"ng-slot"},"template_digest":"df32415c55896040a11705484c0f0da5801925ec042c4cc3a23c954179756459"}
-// Adapted bodies: none. Body synthesized from the bounded leaf template.
+// Adapted bodies: Update follows the bounded leaf template; SpawnParticles is original code written from the target listing, with the cited FNV sibling as a shape lead only.
 // NiPSysSpawnModifier: EXE_RTTI
 // Update: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // member, padding: GUESS(low); storage names invented for the measured member offset
@@ -16,6 +16,8 @@ std::uint8_t NiPSysSpawnModifier::Update() const
     return 0x1;
 }
 
+// Spawn timing is driven by the particle system; this stage only updates the percentage counters, so the time arguments are unused here.
+// The second draw advances the shared random sequence when the percentage test fails.
 void NiPSysSpawnModifier::SpawnParticles(float a_currentTime, float a_spawnTime, std::uint16_t a_index, NiParticleSystem* a_system)
 {
     NiPSysData* data = a_system->geometryData;

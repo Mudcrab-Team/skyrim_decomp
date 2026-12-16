@@ -1,5 +1,4 @@
 // Source exposure: mixed (names and declarations from community headers; base classes, sizes and
-// Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESObjectLIGH: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // TESObject, TESBoundObject, TESBoundAnimObject: STANDIN EXE_RTTI
@@ -10,37 +9,13 @@
 // SaveValueState: GUESS(low); callee at 0x1f3660 that takes the sub-object at +0xB0 (NG: TESValueForm there)
 // unknownEC: GUESS(low); NG nests the light flags as data.flags at 0xE0 + 0x0C
 // unknown20, unknownB0: GUESS(low); padding around the members the bodies read
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 resembles TestBit (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Adapted bodies: none known. The origin check reports TestBit as similar to momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp (CC0-1.0); that file was not opened while drafting and nothing was adapted from it.
 #pragma once
 
 #include <cstdint>
-#include <cstddef>
 #include "TESForm.h"
 
 class BGSSaveFormBuffer;
 class TESObjectLIGH;
-
-class BSFixedString
-{
-public:
-    std::uint32_t HasValue() const;
-    const char* data;
-};
-
-class TESModel : public BaseFormComponent
-{
-public:
-    virtual const char* GetModel();
-    BSFixedString ModelName;
-};
-static_assert(offsetof(TESModel, ModelName) == 8, "TESModel::ModelName offset");
-
-class TESObjectREFR : public TESForm
-{
-};
-
-TESModel* FindReferenceModel1df810(TESForm* queried, TESObjectREFR* reference);
 
 // Callee of SaveGame (RVA 0x1f3660); declared, not defined here.
 void SaveValueState(void* a_value, BGSSaveFormBuffer* a_buf);
@@ -72,7 +47,6 @@ class TESObjectLIGH : public TESBoundAnimObject
 public:
     virtual bool Activate(TESObjectREFR* a_targetRef, TESObjectREFR* a_activatorRef, std::uint8_t a_arg3, TESBoundObject* a_object, std::int32_t a_targetCount);  // compared: 0x275080
     virtual void SaveGame(BGSSaveFormBuffer* a_buf);  // compared: 0x275210
-    static std::uint32_t Function1eb370(TESForm* a_form);
 
     std::uint8_t unknown20[0x90];  // 20
     std::uint8_t unknownB0[0x3C];  // B0

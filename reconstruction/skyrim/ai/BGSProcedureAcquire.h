@@ -4,7 +4,8 @@
 // Adapted bodies: none. Body synthesized from the bounded leaf template.
 // BGSProcedureAcquire: EXE_RTTI STANDIN; the base from the image's run-time type information
 // Slot17: GUESS(low)
-// Process, BGSProcessContext, BGSProcessContextOwner, BGSProcessContextSub, BGSProcessContextState, Function496600, Function45db50: GUESS(low)
+// Process, BGSProcessContext: CRASHLOGGER_PDB(59818@2026.10.24)
+// BGSProcessContextOwner, BGSProcessContextSub, BGSProcessContextState, Function496600, Function45db50: GUESS(low)
 #pragma once
 #include "BGSProcedureBase.h"
 #include <cstdint>

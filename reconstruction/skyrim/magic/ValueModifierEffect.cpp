@@ -8,7 +8,6 @@
 // 0x5bcba0 ValueModifierEffect::Function5bcba0
 // 0x5bb320 ValueModifierEffect::Function5bb320
 // 0x5bb990 ValueModifierEffect::Function5bb990
-// 0x5e7340 ValueModifierEffect::Function5e7340
 // ActiveEffect::source, ActiveEffect::flags, ActiveEffect::Flag::kEnchanting: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // kModeFlag04, kModeFlag10: OBSERVED
 // ValueModifierEffect::SetActorValue: SIBLING(fo4-private@1b765c70, author-permission)
@@ -82,10 +81,4 @@ void ValueModifierEffect::Function5bb990(bool a_enabled)
     auto updated = a_enabled ? (flags | kModeFlag04) : (flags & ~kModeFlag04);
     updated = a_enabled ? (updated | kModeFlag10) : (updated & ~kModeFlag10);
     flags = updated;
-}
-
-void ValueModifierEffect::Function5e7340(float a_delta)
-{
-    Actor* actor = target ? target->GetOwnerActor() : nullptr;
-    ModifyActorValue(actor, GetMagnitude() * a_delta, -1);
 }

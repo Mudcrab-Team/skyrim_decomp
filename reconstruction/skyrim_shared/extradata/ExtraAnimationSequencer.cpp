@@ -5,16 +5,9 @@
 // GetType: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // member, padding: GUESS(low); storage names invented for the measured member offset
 // 0x1892d0 ExtraAnimationSequencer::GetType
-// 0x18edd0 ExtraAnimationSequencer::dtor_deleting
-// CI hash: 0x18edd0 ??_GExtraAnimationSequencer@@UEAAPEAXI@Z
 #include "ExtraAnimationSequencer.h"
 // GetType: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 std::uint32_t ExtraAnimationSequencer::GetType() const
 {
     return 0x8d;
-}
-
-ExtraAnimationSequencer::~ExtraAnimationSequencer()
-{
-    delete sequencer;
 }
