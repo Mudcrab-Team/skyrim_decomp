@@ -38,6 +38,10 @@
 // CI hash: 0x3cdd40 ?CreateImpl@?$ConcreteFormFactory@VTESQuest@@$0EN@@@UEAAPEAVTESForm@@XZ
 // 0x3e2e80 ConcreteFormFactory<TESRace,14>::CreateImpl
 // CI hash: 0x3e2e80 ?CreateImpl@?$ConcreteFormFactory@VTESRace@@$0O@@@UEAAPEAVTESForm@@XZ
+// 0x2a6840 ConcreteFormFactory<TESImageSpaceModifier,90>::CreateImpl
+// CI hash: 0x2a6840 ?CreateImpl@?$ConcreteFormFactory@VTESImageSpaceModifier@@$0FK@@@UEAAPEAVTESForm@@XZ
+// 0x2b7650 ConcreteFormFactory<TESObjectCELL,60>::CreateImpl
+// CI hash: 0x2b7650 ?CreateImpl@?$ConcreteFormFactory@VTESObjectCELL@@$0DM@@@UEAAPEAVTESForm@@XZ
 // CrashLogger flattens template arguments in its CreateImpl names. RTTI identifies the
 // factory specializations below. For BGSFootstepSet it calls slot one vfunc_1 and gives an IMemoryHeap* return.
 // The base and derived factories share this entry. The callee constructs BGSFootstepSet,
@@ -68,3 +72,5 @@ template TESForm* ConcreteFormFactory<BGSRagdoll, 106>::CreateImpl();
 template TESForm* ConcreteFormFactory<TESNPC, 43>::CreateImpl();
 template TESForm* ConcreteFormFactory<TESQuest, 77>::CreateImpl();
 template TESForm* ConcreteFormFactory<TESRace, 14>::CreateImpl();
+template TESForm* ConcreteFormFactory<TESImageSpaceModifier, 90>::CreateImpl();
+template TESForm* ConcreteFormFactory<TESObjectCELL, 60>::CreateImpl();

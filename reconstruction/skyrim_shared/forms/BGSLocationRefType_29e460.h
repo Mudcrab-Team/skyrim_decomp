@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; the image's run-time type information; community declarations).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BGSLocationRefType, TESImageSpaceModifier, TESObjectCELL: EXE_RTTI COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the template arguments in the type descriptors of the factory classes whose vftables hold the functions
+// BGSLocationRefType: EXE_RTTI COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the template argument in the type descriptor of the factory class whose vftable holds the function
 // TESForm, TESForm::formType, BGSKeyword: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // unk08, unk1B, unk20, a_size: GUESS(low)
 #pragma once
@@ -44,21 +44,3 @@ public:
     BGSLocationRefType() { formType = 5; }
 };
 static_assert(sizeof(BGSLocationRefType) == 0x28, "the allocation size the factory requests");
-
-class TESImageSpaceModifier : public TESForm
-{
-public:
-    TESImageSpaceModifier();  // callee at 0x2a6bc0
-
-    std::uint8_t unk20[0x2c0];  // 20
-};
-static_assert(sizeof(TESImageSpaceModifier) == 0x2e0, "the allocation size the factory requests");
-
-class TESObjectCELL : public TESForm
-{
-public:
-    TESObjectCELL();  // callee at 0x2b7ce0
-
-    std::uint8_t unk20[0x128];  // 20
-};
-static_assert(sizeof(TESObjectCELL) == 0x148, "the allocation size the factory requests");
