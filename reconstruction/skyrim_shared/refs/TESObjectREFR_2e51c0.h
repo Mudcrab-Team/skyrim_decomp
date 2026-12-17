@@ -1,9 +1,10 @@
 // Source exposure: mixed (community declarations and the contributor-owned pack).
 // Code origin: original stand-in declarations for this unit; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESForm, TESObjectREFR, BSHandleRefObject, DeleteThis, DecRefCount, NiPointer, ObjectRefHandle, CreateRefHandle, kNullHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESForm::formFlags, formType, TESObjectREFR::baseObject, LookupReferenceByHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESObjectREFR::Function2e51c0, TESForm::Slot42Test2e51c0, TESObjectREFR::Count2e51c0, GetTarget2e51c0, SetTarget2e51c0, TargetTest2e51c0, AcquireReference2e51c0, RefPointer2e51c0, ObjectRefHandle2e51c0, kFormType*2e51c0, kFlagsBlocked2e51c0, SlotNN, unk*: GUESS(low) STANDIN
+// TESForm, TESObjectREFR, BSHandleRefObject, DeleteThis, DecRefCount, NiPointer, ObjectRefHandle, CreateRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESForm::formFlags, formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectREFR::baseObject, LookupReferenceByHandle: GUESS(low)
+// TESObjectREFR::Function2e51c0, TESForm::Slot42Test2e51c0, TESObjectREFR::Count2e51c0, GetTarget2e51c0, SetTarget2e51c0, TargetTest2e51c0, AcquireReference2e51c0, RefPointer2e51c0, ObjectRefHandle2e51c0, kFormType*2e51c0, kFlagsBlocked2e51c0, SlotNN, unk*, kNullHandle: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>

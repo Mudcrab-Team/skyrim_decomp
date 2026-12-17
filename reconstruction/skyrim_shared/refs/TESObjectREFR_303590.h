@@ -3,8 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESForm, TESObjectREFR, BSHandleRefObject, NiPointer, NiObject, NiAVObject, NiNode, ExtraDataList, BSFixedString: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiAVObject::GetBoneFromName: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
-// BSHandleRefObject::DeleteThis, BSHandleRefObject::refCount, TESObjectREFR::Get3D2, TESObjectREFR::extraList, NiObject::AsNode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESObjectREFR::Function303590, ExtraDataList::GetLinkedRef165bb0, BSFixedString::BSFixedString(0xeb0f90), BSFixedString::~BSFixedString(0xeb1100), NiAVObject::GetObjectByName, NiNode::AttachToNode3044d0, g_nodeName207bcf8, kRefCountMask, SlotNN, unk*: GUESS(low)
+// BSHandleRefObject::DeleteThis, TESObjectREFR::Get3D2, TESObjectREFR::extraList, NiObject::AsNode, NiAVObject::GetObjectByName, kRefCountMask: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectREFR::Function303590, ExtraDataList::GetLinkedRef165bb0, BSFixedString::BSFixedString(0xeb0f90), BSFixedString::~BSFixedString(0xeb1100), NiNode::AttachToNode3044d0, g_nodeName207bcf8, SlotNN, unk*, BSHandleRefObject::refCount: GUESS(low)
 #pragma once
 
 #include <cstddef>

@@ -4,8 +4,8 @@
 // Adapted bodies: none
 // MissileProjectile::~MissileProjectile, Projectile::~Projectile, TESObjectREFR::Predestroy: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESForm, TESObjectREFR, Projectile, MissileProjectile, BGSProjectile, BSHandleRefObject, BSTEventSink, IAnimationGraphManagerHolder, OBJ_REFR, NiAVObject, NiNode, BSFixedString: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); local views, only the bases, slots and members used here
-// TESObjectREFR::Get3D2, TESObjectREFR::Predestroy, NiAVObject::GetObjectByName, NiNode::DetachChild2, NiAVObject::parent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// FixedStrings, FixedStrings::GetSingleton, FixedStrings::unk1F8, BGSProjectile::flags80, TestBit: GUESS(low); the callee at RVA 0x1544f0 and the string at 0x1F8 of the object it returns
+// TESObjectREFR::Get3D2, TESObjectREFR::Predestroy, NiAVObject::GetObjectByName, NiNode::DetachChild2, NiAVObject::parent, FixedStrings::GetSingleton: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// FixedStrings, FixedStrings::unk1F8, BGSProjectile::flags80, TestBit: GUESS(low); the callee at RVA 0x1544f0 and the string at 0x1F8 of the object it returns
 // Unk_NN: GUESS(low); placeholder virtual slots that keep the used slots at their vtable offsets
 #pragma once
 

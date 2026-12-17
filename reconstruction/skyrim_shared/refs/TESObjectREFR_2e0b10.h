@@ -3,8 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESForm, TESObjectREFR, Actor, ExtraDataList, InventoryChanges, BGSSaveGameBuffer, BGSSaveFormBuffer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::SaveGame, TESForm::SaveGame: CRASHLOGGER_PDB(59818@2026.10.24) SYMBOLS(fo4-pdb)
-// refScale, extraList, formType, kActorCharacter, SaveDataEndian, ExtraDataList::SaveGame, InventoryChanges::SaveGame, GetInventoryChanges: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ChangeFlags2e0b10, TestChange2e0b10, ForceInventoryChanges2e0b10, SaveFormId2e0b10, BeginChunk2e0b10, EndChunk2e0b10, SaveExtraState2e0b10, ExtraDataList::GetSavedState2e0b10, SavedState2e0b10, SavedState2e0b10::Write, kChange* masks, unk*: GUESS(low)
+// refScale, extraList, formType, SaveDataEndian, GetInventoryChanges: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ChangeFlags2e0b10, TestChange2e0b10, ForceInventoryChanges2e0b10, SaveFormId2e0b10, BeginChunk2e0b10, EndChunk2e0b10, SaveExtraState2e0b10, ExtraDataList::GetSavedState2e0b10, SavedState2e0b10, SavedState2e0b10::Write, kChange* masks, unk*, kActorCharacter, ExtraDataList::SaveGame, InventoryChanges::SaveGame: GUESS(low)
 #pragma once
 
 #include <cstddef>

@@ -2,8 +2,8 @@
 // Code origin: original, from the pinned image listing; declarations as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESObjectREFR::sub_1406018A0: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESObjectREFR, NiAVObject, BSFixedString, BSTArray, GetObjectByName, Get3D2, name, _data, _capacity, _size: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Unk_00 to Unk_6F, Function6a7660, NodeList6a7660, FindNodeList, GetScale2e6f30, CopyFrom109cec0, kNodeListName, nodes, all gaps: STANDIN GUESS(low)
+// TESObjectREFR, NiAVObject, BSFixedString, BSTArray, GetObjectByName, Get3D2, name, _data, _size: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Unk_00 to Unk_6F, Function6a7660, NodeList6a7660, FindNodeList, GetScale2e6f30, CopyFrom109cec0, kNodeListName, nodes, _capacity, all gaps: STANDIN GUESS(low)
 #pragma once
 
 #include <cstddef>

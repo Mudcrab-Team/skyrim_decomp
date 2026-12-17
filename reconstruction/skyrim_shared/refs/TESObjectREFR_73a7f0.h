@@ -1,10 +1,10 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
 // Code origin: original; declarations written from the listing and community names
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESObjectREFR, TESObjectREFR::GetInventoryChanges, InventoryChanges, InventoryChanges::VisitWornItems, IItemChangeVisitor, Visit, ShouldVisit, Unk_03, InventoryEntryData, TESBoundObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectREFR, TESObjectREFR::GetInventoryChanges, InventoryChanges, InventoryChanges::VisitWornItems, IItemChangeVisitor, Visit, ShouldVisit, Unk_03, InventoryEntryData, TESBoundObject, Setting::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Setting, name: CRASHLOGGER_PDB(59818@2026.10.24)
 // fClothingArmorScale, fClothingArmorBase: OBSERVED
-// TESObjectREFR::Function73a7f0, Setting::data, VisitResult, pad00: GUESS(low)
+// TESObjectREFR::Function73a7f0, VisitResult, pad00: GUESS(low)
 #pragma once
 
 #include <cstdint>

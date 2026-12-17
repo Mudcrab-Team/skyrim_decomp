@@ -1,7 +1,8 @@
 // Source exposure: mixed (community declarations; the pinned image listing).
 // Code origin: original; target observations with labelled declarations
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESObjectREFR, TESObjectREFR::IsDead, TESObjectREFR::GetLock, TESObjectREFR::GetTeleportData, TESObjectREFR::data, OBJ_REFR, OBJ_REFR::objectReference, DoorTeleportData, DoorTeleportData::linkedDoor, ObjectRefHandle, TESBoundObject, FormType::Door, TESForm, TESForm::formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectREFR, TESObjectREFR::IsDead, TESObjectREFR::GetLock, TESObjectREFR::data, OBJ_REFR, OBJ_REFR::objectReference, DoorTeleportData, DoorTeleportData::linkedDoor, ObjectRefHandle, TESBoundObject, FormType::Door, TESForm, TESForm::formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectREFR::GetTeleportData: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // TESObjectREFR::Function6e65e0, TESObjectREFR::Function300cf0, TESObjectREFR::Function301540, Function191c00, REFR_LOCK, Unk_01..Unk_98: GUESS(low) STANDIN
 #pragma once
 

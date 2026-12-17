@@ -2,9 +2,9 @@
 // Code origin: original stand-in declarations for this unit; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESObjectREFR, TESBoundObject, NiAVObject, NiObjectNET, NiExtraData, BSBound, NiPoint3, BSFixedString, LOADED_REF_DATA: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESObjectREFR::objectReference, TESObjectREFR::loadedData, LOADED_REF_DATA::data3D, BSBound::center, BSBound::extents, NiObjectNET::GetExtraData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectREFR::loadedData, LOADED_REF_DATA::data3D, BSBound::center, BSBound::extents, NiObjectNET::GetExtraData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::GetBoundMax_1402948D0: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESObjectREFR::Get3D2eefc0, TESBoundObject::GetBoundMax277a40, g_bbxName14332e3b0, g_boundMax1431df358, g_cachedRef_tls_0x5f8, g_cached3D_tls_0x5f0, unk*: GUESS(low)
+// TESObjectREFR::Get3D2eefc0, TESBoundObject::GetBoundMax277a40, g_bbxName14332e3b0, g_boundMax1431df358, g_cachedRef_tls_0x5f8, g_cached3D_tls_0x5f0, unk*, TESObjectREFR::objectReference: GUESS(low)
 #pragma once
 
 #include <cstddef>

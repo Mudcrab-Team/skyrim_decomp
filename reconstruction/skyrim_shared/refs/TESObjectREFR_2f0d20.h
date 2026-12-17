@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESObjectREFR, TESForm: EXE_RTTI
 // TESObjectREFR::SetRotationX: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESForm virtuals, AddChange, OBJ_REFR, data, angle, location, objectReference, NiPoint3, x, y, z, loadedData, LOADED_REF_DATA, flags, currentWaterType, relevantWaterHeight, cachedRadius, underwaterCount, parentCell: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESForm, TESForm::InitializeDataComponent, TESForm::ClearDataComponent, TESForm::CopyComponent, TESForm::InitializeData, TESForm::ClearData, TESForm::Load, TESForm::LoadPartial, TESForm::LoadEdit, TESForm::CreateDuplicateForm, TESForm::AddChange, OBJ_REFR, data, angle, location, objectReference, NiPoint3, x, y, z, loadedData, LOADED_REF_DATA, flags, currentWaterType, relevantWaterHeight, cachedRadius, underwaterCount, parentCell: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::Function2e7310, kMoveChangeFlag, kRotationChangedShift, GetRotationChanged, SetRotationChanged, a_angle, unkNN: GUESS(low)
 #pragma once
 

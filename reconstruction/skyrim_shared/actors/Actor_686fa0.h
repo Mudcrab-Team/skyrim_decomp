@@ -1,8 +1,8 @@
 // Source exposure: mixed (community declarations; the pinned image listing).
 // Code origin: original, from the pinned image listing; declarations as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Actor, ExtraDataList, TESObjectCELL, NiPoint3, extraList, parentCell, location, GetHeading: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Unk_00 to Unk_A3, Function686fa0, Function169a90, Function164c50, Function6845f0, Function6e9a80, Function2f3e00, Function303ba0, Mover686fa0, mover, all gaps and parameters: STANDIN GUESS(low)
+// Actor, ExtraDataList, TESObjectCELL, NiPoint3, extraList, parentCell, GetHeading: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Unk_00 to Unk_A3, Function686fa0, Function169a90, Function164c50, Function6845f0, Function6e9a80, Function2f3e00, Function303ba0, Mover686fa0, mover, location, all gaps and parameters: STANDIN GUESS(low)
 #pragma once
 
 #include <cstddef>

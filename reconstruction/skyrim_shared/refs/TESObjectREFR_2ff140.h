@@ -3,9 +3,9 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESObjectREFR, TESBoundObject, ExtraDataList, ExtraUsedMarkers, BSExtraData: EXE_RTTI
 // ExtraDataList::GetExtraDataUnsafe: CRASHLOGGER_PDB(59818@2026.10.24)
-// ExtraDataList::GetByType, ExtraDataType, kUsedMarkers, TESObjectREFR::data, ::extraList, OBJ_REFR, OBJ_REFR::objectReference, TESForm::formType, _lock, BSReadWriteLock, LockForRead, UnlockForRead, ObjectRefHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSReadLockGuard2ff140: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESObjectREFR::Function2ff140, ExtraUsedMarkers::Function1820a0, ExtraRecord7e2ff140, ExtraRecord7e2ff140::Function1824d0, kRecord7eType, kFurnitureFormType, markerIndex, skipRecord7e, gNullHandle, native, held, writerOwner, readerCount, list, unkNN: GUESS(low)
+// ExtraDataList::GetByType, ExtraDataType, kUsedMarkers, TESObjectREFR::data, ::extraList, OBJ_REFR, OBJ_REFR::objectReference, TESForm::formType, _lock, BSReadWriteLock, LockForRead, UnlockForRead: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSReadLockGuard2ff140: STANDIN GUESS(low)
+// TESObjectREFR::Function2ff140, ExtraUsedMarkers::Function1820a0, ExtraRecord7e2ff140, ExtraRecord7e2ff140::Function1824d0, kRecord7eType, kFurnitureFormType, markerIndex, skipRecord7e, gNullHandle, native, held, writerOwner, readerCount, list, unkNN, ObjectRefHandle: GUESS(low)
 #pragma once
 
 #include <cstddef>

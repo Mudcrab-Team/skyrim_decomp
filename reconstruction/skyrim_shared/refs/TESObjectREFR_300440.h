@@ -1,9 +1,9 @@
 // Source exposure: mixed (community declarations; the pinned image listing).
 // Code origin: original; target observations with labelled declarations
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESForm, TESForm::formType, TESObjectREFR, TESObjectREFR::data, TESObjectREFR::parentCell, TESObjectREFR::extraList, OBJ_REFR, BSHandleRefObject, DeleteThis, DecRefCount, NiPointer, ObjectRefHandle, DoorTeleportData, DoorTeleportData::linkedDoor, ExtraDataList, ExtraDataList::GetOwner, TESObjectCELL, TESObjectCELL::GetOwner, BGSEncounterZone, BGSEncounterZone::data, ENCOUNTER_ZONE_DATA, ENCOUNTER_ZONE_DATA::zoneOwner, Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESForm, TESForm::formType, TESObjectREFR, TESObjectREFR::data, TESObjectREFR::parentCell, TESObjectREFR::extraList, OBJ_REFR, BSHandleRefObject, DeleteThis, DecRefCount, NiPointer, ObjectRefHandle, DoorTeleportData, DoorTeleportData::linkedDoor, ExtraDataList, ExtraDataList::GetOwner, TESObjectCELL, TESObjectCELL::GetOwner, BGSEncounterZone, BGSEncounterZone::data, ENCOUNTER_ZONE_DATA, ENCOUNTER_ZONE_DATA::zoneOwner, Actor, TESObjectREFR::As: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::GetOwner, TESObjectREFR::GetEncounterZone, ExtraDataList::GetTeleportData: CRASHLOGGER_PDB(59818@2026.10.24)
-// AcquireReferenceByHandle300440, LookupReferenceByHandle300440, RefPointer300440, g_defaultEncounterZone300440, TESObjectREFR::As, kFurniture, kDoor, kActivator: GUESS(low) STANDIN
+// AcquireReferenceByHandle300440, LookupReferenceByHandle300440, RefPointer300440, g_defaultEncounterZone300440, kFurniture, kDoor, kActivator: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>

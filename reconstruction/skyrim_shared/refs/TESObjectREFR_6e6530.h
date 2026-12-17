@@ -1,8 +1,8 @@
 // Source exposure: mixed (community headers; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESObjectREFR::IsDead, TESObjectREFR::objectReference, TESForm::formType, FormType::Door: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESObjectREFR::Function6e6530, TESObjectREFR::Function301090, TESObjectREFR::Function300cf0, TESObjectREFR::Function301360, TESObjectREFR::Function301500, Function191c00, VSlot01, unk00, unk08: GUESS(low)
+// TESObjectREFR::IsDead, TESForm::formType, FormType::Door: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectREFR::Function6e6530, TESObjectREFR::Function301090, TESObjectREFR::Function300cf0, TESObjectREFR::Function301360, TESObjectREFR::Function301500, Function191c00, VSlot01, unk00, unk08, TESObjectREFR::objectReference: GUESS(low)
 #pragma once
 
 #include <cstddef>

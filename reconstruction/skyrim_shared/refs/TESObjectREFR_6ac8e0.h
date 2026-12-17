@@ -1,9 +1,10 @@
 // Source exposure: mixed (community declarations; the pinned image listing).
 // Code origin: original, from the pinned image listing; declarations as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESObjectREFR, TESObjectREFR::GetCurrentLocation, TESObjectREFR::GetWorldSpace, TESObjectREFR::parentCell, TESObjectREFR::data, OBJ_REFR, OBJ_REFR::angle, OBJ_REFR::location, NiPoint3, BGSLocation, BGSLocation::worldLocMarker, TESObjectCELL, TESWorldSpace, BSHandleRefObject, DeleteThis, DecRefCount, NiPointer, ObjectRefHandle, Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectREFR, TESObjectREFR::GetCurrentLocation, TESObjectREFR::parentCell, TESObjectREFR::data, OBJ_REFR, OBJ_REFR::angle, OBJ_REFR::location, NiPoint3, BGSLocation, BGSLocation::worldLocMarker, TESObjectCELL, TESWorldSpace, BSHandleRefObject, DeleteThis, DecRefCount, NiPointer, ObjectRefHandle, Actor, NiPointer::reset: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSLocation::worldLocMarker offset: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESObjectREFR::Function6ac8e0, Actor::Function677370, Actor::Function67fc60, LookupReferenceByHandle, AcquireReferenceByHandle, NiPointer::reset, RefPointer6ac8e0, unk*: GUESS(low) STANDIN
+// TESObjectREFR::GetWorldSpace: STANDIN COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
+// TESObjectREFR::Function6ac8e0, Actor::Function677370, Actor::Function67fc60, LookupReferenceByHandle, AcquireReferenceByHandle, RefPointer6ac8e0, unk*: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>

@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESForm, TESObjectREFR, TESObjectREFR::Get3D2, TESObjectREFR::parentCell, TESObjectCELL, NiAVObject, BSAnimationGraphEvent, BSAnimationGraphEvent::tag, BSFixedString, bhkWorld: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::sub_1401893D0: CRASHLOGGER_PDB(59818@2026.10.24)
-// TaskQueueInterface, TaskQueueInterface::Function6683f0, TESObjectCELL::GetbhkWorld: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
+// TaskQueueInterface, TESObjectCELL::GetbhkWorld: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
+// TaskQueueInterface::Function6683f0: GUESS(low)
 // g_taskQueue1d9d90, g_disableDoorCollisionUpdate1d9d90, IsHavokLocked1d9d90, bhkWorld::UpdateCollision, Unk_NN: GUESS(low) STANDIN
 #pragma once
 

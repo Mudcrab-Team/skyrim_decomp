@@ -1,8 +1,8 @@
 // Source exposure: mixed (community declarations; the pinned image listing).
 // Code origin: original; target observations with labelled declarations
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESForm, TESForm::formFlags, TESForm::formType, TESObjectREFR, TESObjectREFR::data, OBJ_REFR, NiRTTI, NiObject, NiObject::GetRTTI, NiObject::AsNode, NiAVObject, NiAVObject::UpdateDownwardPass, NiUpdateData, NiNode, NiNode::children, NiTObjectArray, NiSwitchNode, NiSwitchNode::ms_RTTI, NiPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESObjectREFR::Function1eeb10, SwitchUpdater1eeb10, g_switchUpdater1eeb10, SwitchUpdater1eeb10::Refresh, SetSwitchStateRecursive1eeb10, NiSwitchNode::index, Unk_NN: GUESS(low) STANDIN
+// TESForm, TESForm::formFlags, TESForm::formType, TESObjectREFR, TESObjectREFR::data, OBJ_REFR, NiRTTI, NiObject, NiObject::GetRTTI, NiObject::AsNode, NiAVObject, NiAVObject::UpdateDownwardPass, NiUpdateData, NiNode, NiNode::children, NiTObjectArray, NiSwitchNode, NiPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectREFR::Function1eeb10, SwitchUpdater1eeb10, g_switchUpdater1eeb10, SwitchUpdater1eeb10::Refresh, SetSwitchStateRecursive1eeb10, NiSwitchNode::index, Unk_NN, NiSwitchNode::ms_RTTI: GUESS(low) STANDIN
 #pragma once
 
 #include <cstdint>

@@ -1,7 +1,9 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB size; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESObjectREFR, TESForm, TESForm::formType, TESBoundObject, TESNPC, TESNPC::race, TESNPC::IsFemale, TESRace, TESRace::skeletonModels, TESModel, TESModel::model, BSFixedString, BSFixedString::HasValue, ExtraDataList, TESObjectREFR::objectReference, TESObjectREFR::extraList: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectREFR, TESForm, TESForm::formType, TESBoundObject, TESNPC, TESNPC::race, TESNPC::IsFemale, TESRace, TESRace::skeletonModels, TESModel, TESModel::model, BSFixedString, ExtraDataList, TESObjectREFR::extraList: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSFixedString::HasValue: STANDIN COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
+// TESObjectREFR::objectReference: STANDIN GUESS(low)
 // TESObjectREFR size and the function boundary: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESObjectREFR::Function2eebe0, TESObjectREFR::GetModelBase300440, ExtraDataList::GetModel16fbd0, ModelSource2eebe0, ModelSource2eebe0::Find1df590, ModelSource2eebe0::GetModel1df8d0, kNPC, formPad, formPad2, refPad, refPad2, modelPad, racePad, npcPad, data, source, base, modelBase, sex: GUESS(low)
 #pragma once

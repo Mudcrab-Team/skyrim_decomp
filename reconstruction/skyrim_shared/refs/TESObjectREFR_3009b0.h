@@ -1,9 +1,12 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB size; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESObjectREFR, TESForm, TESForm::AddChange, BSHandleRefObject, ExtraDataList, ExtraDataList::GetTeleportData, DoorTeleportData, TESObjectREFR::extraList, ObjectRefHandle, kNullHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectREFR, TESForm, TESForm::AddChange, BSHandleRefObject, ExtraDataList, DoorTeleportData, TESObjectREFR::extraList: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ExtraDataList::GetTeleportData: STANDIN COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
+// ObjectRefHandle, kNullHandle: STANDIN GUESS(low)
 // TESObjectREFR size and the function boundary: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESObjectREFR::Function3009b0, TESObjectREFR::ResetExtraState, Slot00 to Slot09, formPad, refPad, ExtraDataList::Function15fda0, ExtraDataList::Function15fed0, ExtraDataList::Function15ffd0, DoorTeleportData::GetLinkedDoor, DoorTeleportData::linkedDoor, ObjectRefPointer3009b0, door, a_handle: GUESS(low)
+// DoorTeleportData::linkedDoor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectREFR::Function3009b0, TESObjectREFR::ResetExtraState, Slot00 to Slot09, formPad, refPad, ExtraDataList::Function15fda0, ExtraDataList::Function15fed0, ExtraDataList::Function15ffd0, DoorTeleportData::GetLinkedDoor, ObjectRefPointer3009b0, door, a_handle: GUESS(low)
 #pragma once
 
 #include <cstdint>

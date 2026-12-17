@@ -5,9 +5,9 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:2513
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESObjectREFR, BSHandleRefObject, NiRefObject: EXE_RTTI
-// NiPointer, DeleteThis, DecRefCount, kRefCountMask, DoorTeleportData, linkedDoor, ObjectRefHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPointer, DeleteThis, DecRefCount, kRefCountMask, DoorTeleportData, linkedDoor, ObjectRefHandle, NiPointer::reset: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::GetTeleportData: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
-// TESObjectREFR::Function285360, TESObjectREFR::Function301030, RefFromHandle285360, TESBaseFormStandIn285360, LookupRefByHandle17ed00, AcquireRefByHandle, NiPointer::reset, counted, refCount, gap0C, held, unk*, Slot*: GUESS(low)
+// TESObjectREFR::Function285360, TESObjectREFR::Function301030, RefFromHandle285360, TESBaseFormStandIn285360, LookupRefByHandle17ed00, AcquireRefByHandle, counted, refCount, gap0C, held, unk*, Slot*: GUESS(low)
 #pragma once
 
 #include <intrin.h>

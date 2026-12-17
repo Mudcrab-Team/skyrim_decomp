@@ -1,10 +1,11 @@
 // Source exposure: mixed (community headers; the pinned image listing).
 // Code origin: original stand-in declarations for this unit; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESForm, TESObjectREFR, TESObjectCELL, BSHandleRefObject, NiPointer, ExtraDataList, BGSLoadFormBuffer, InventoryChanges: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESForm::formFlags, TESForm::formType, TESForm::InitLoadGame, TESObjectREFR::parentCell, TESObjectREFR::extraList, TESObjectREFR::GetSaveParentCell, BSHandleRefObject::DeleteThis, BSHandleRefObject::refCount, FormType::ActorCharacter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESForm, TESObjectREFR, TESObjectCELL, BSHandleRefObject, NiPointer, ExtraDataList, BGSLoadFormBuffer, InventoryChanges, TESObjectCELL::cellFlags: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESForm::formFlags, TESForm::formType, TESForm::InitLoadGame, TESObjectREFR::parentCell, TESObjectREFR::extraList, TESObjectREFR::GetSaveParentCell, BSHandleRefObject::DeleteThis, FormType::ActorCharacter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSHandleRefObject::refCount: GUESS(low)
 // TESObjectREFR::InitLoadGame: CRASHLOGGER_PDB(59818@2026.10.24) SYMBOLS(fo4-pdb)
-// TESObjectREFR::baseObject, TESObjectREFR::AsActor2e1020, TESObjectREFR::GetParentCell2e1020, TESForm::TestFlag2e1020, RefHandle2e1020, NiPointer2e1020, LookupReferenceByHandle2e1020, AcquireReferenceByHandle2e1020, RefPointer2e1020, NiPointer2e1020::reset, BGSLoadFormBuffer::changeFlags, TESObjectCELL::cellFlags, TESObjectCELL::ptr128, Object30db20, Function*, kChange*, kFormType*, SlotNN, unk*: GUESS(low) STANDIN
+// TESObjectREFR::baseObject, TESObjectREFR::AsActor2e1020, TESObjectREFR::GetParentCell2e1020, TESForm::TestFlag2e1020, RefHandle2e1020, NiPointer2e1020, LookupReferenceByHandle2e1020, AcquireReferenceByHandle2e1020, RefPointer2e1020, NiPointer2e1020::reset, BGSLoadFormBuffer::changeFlags, TESObjectCELL::ptr128, Object30db20, Function*, kChange*, kFormType*, SlotNN, unk*: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>

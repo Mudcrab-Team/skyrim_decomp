@@ -1,9 +1,10 @@
 // Source exposure: mixed (community declarations; the pinned image listing).
 // Code origin: original; target observations with labelled declarations
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESForm, TESForm::formFlags, TESForm::AddChange, TESObjectREFR, TESObjectREFR::GetSaveParentCell, TESObjectREFR::data, TESObjectREFR::parentCell, TESObjectREFR::loadedData, OBJ_REFR, NiPoint3, NiPoint3::operator==, NiPoint3::operator!=, TESObjectCELL, TESObjectCELL::worldSpace, TESObjectCELL::GetWorldSpace, TESWorldSpace: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESForm, TESForm::formFlags, TESForm::AddChange, TESObjectREFR, TESObjectREFR::GetSaveParentCell, TESObjectREFR::data, TESObjectREFR::parentCell, TESObjectREFR::loadedData, OBJ_REFR, NiPoint3, NiPoint3::operator==, NiPoint3::operator!=, TESObjectCELL, TESObjectCELL::worldSpace, TESWorldSpace, kMoved: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::SetPosition: CRASHLOGGER_PDB(59818@2026.10.24)
-// LoadedRefData2f0ef0, LoadedRefData2f0ef0::flags, LoadedRefData2f0ef0::HasMoveChange, TESObjectREFR::IsPersistentRef, TESObjectREFR::IsInPersistentList, TESObjectREFR::OnMove, TESObjectREFR::GetParentCell, TESObjectREFR::GetWorldSpace, TESWorldSpace::RemovePersistentReference, TESWorldSpace::AddPersistentReference, kPersistent, kMoved, kMoveChangeAdded, Unk_NN: GUESS(low) STANDIN
+// TESObjectREFR::GetWorldSpace: STANDIN COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
+// LoadedRefData2f0ef0, LoadedRefData2f0ef0::flags, LoadedRefData2f0ef0::HasMoveChange, TESObjectREFR::IsPersistentRef, TESObjectREFR::IsInPersistentList, TESObjectREFR::OnMove, TESObjectREFR::GetParentCell, TESWorldSpace::RemovePersistentReference, TESWorldSpace::AddPersistentReference, kPersistent, kMoveChangeAdded, Unk_NN, TESObjectCELL::GetWorldSpace: GUESS(low) STANDIN
 #pragma once
 
 #include <cstdint>

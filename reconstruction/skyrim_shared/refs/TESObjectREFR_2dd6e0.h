@@ -1,9 +1,9 @@
 // Source exposure: mixed (community declarations; the pinned image listing).
 // Code origin: original, from the pinned image listing; declarations as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESObjectREFR, TESForm, BSHandleRefObject, NiRefObject, BSTEventSink, BSAnimationGraphEvent, IAnimationGraphManagerHolder, ExtraDataList, TESBoundObject, TESFormDeleteEvent, ScriptEventSourceHolder, GetScriptEventSourceHolder, BSTEventSource, SendEvent, Predestroy, formFlags, formID, inGameFormFlags, refCount, kTemporary, kWantsDelete, objectReference, extraList: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectREFR, TESForm, BSHandleRefObject, NiRefObject, BSTEventSink, BSAnimationGraphEvent, IAnimationGraphManagerHolder, ExtraDataList, TESBoundObject, TESFormDeleteEvent, ScriptEventSourceHolder, BSTEventSource, SendEvent, Predestroy, formFlags, formID, inGameFormFlags, kTemporary, kWantsDelete, extraList, kRefCountMask: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::~TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); CrashLogger names the address sub_1402839F0
-// ms_totalObjects, IsTemporary, WantsDelete, SendFormDeleteEvent, Function2f65b0, unk9B, gap*, kRefCountMask: STANDIN GUESS(low)
+// ms_totalObjects, IsTemporary, WantsDelete, SendFormDeleteEvent, Function2f65b0, unk9B, gap*, GetScriptEventSourceHolder, refCount, objectReference: STANDIN GUESS(low)
 #pragma once
 
 #include <cstddef>

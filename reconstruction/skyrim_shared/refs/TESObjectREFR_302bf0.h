@@ -1,10 +1,11 @@
 // Source exposure: mixed (community declarations and the contributor-owned pack).
 // Code origin: original stand-in declarations for this unit; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESForm, TESObjectREFR, TESObjectCELL, ExtraDataList, BSHandleRefObject, DeleteThis, DecRefCount, NiPointer, ObjectRefHandle, BSSimpleList: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESForm, TESObjectREFR, TESObjectCELL, ExtraDataList, BSHandleRefObject, DeleteThis, DecRefCount, NiPointer, BSSimpleList: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::InitChildActivates: CRASHLOGGER_PDB(59818@2026.10.24) SYMBOLS(fo4-pdb)
-// TESObjectREFR::ActivateRef, GetHandle, parentCell, extraList, ExtraDataList::HasType, ActivateChild302bf0, LookupReferenceByHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ExtraDataList::GetActivateChildren302bf0, ExtraDataList::GetActivateDelay302bf0, TESObjectCELL::AddActivating302bf0, AcquireReference302bf0, RefPointer302bf0, ActivateChild302bf0::delay, kActivateParentType302bf0, unk*: GUESS(low) STANDIN
+// TESObjectREFR::ActivateRef, GetHandle, parentCell, extraList, ExtraDataList::HasType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ActivateChild302bf0, LookupReferenceByHandle: GUESS(low)
+// ExtraDataList::GetActivateChildren302bf0, ExtraDataList::GetActivateDelay302bf0, TESObjectCELL::AddActivating302bf0, AcquireReference302bf0, RefPointer302bf0, ActivateChild302bf0::delay, kActivateParentType302bf0, unk*, ObjectRefHandle: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>

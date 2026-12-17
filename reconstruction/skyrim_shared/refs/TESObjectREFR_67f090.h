@@ -2,9 +2,9 @@
 // Code origin: original stand-in declarations for this unit; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESForm, TESObjectREFR, BGSKeyword, TESWorldSpace, ExtraDataList, PlayerCharacter, BGSDefaultObjectManager: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESObjectREFR::HasKeywordHelper, TESObjectREFR::extraList, BGSDefaultObjectManager::GetSingleton, ::objects, ::objectInit, ObjectRefHandle, ObjectRefHandlePtr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectREFR::HasKeywordHelper, TESObjectREFR::extraList, BGSDefaultObjectManager::GetSingleton, ::objects, ::objectInit, ObjectRefHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::GetWorldSpace: CRASHLOGGER_PDB(59818@2026.10.24); the PDB name carries an address suffix, left out here
-// TESObjectREFR::Function67f090, TESObjectREFR::Function6abb90, TESObjectREFR::GetExtraList, ExtraDataList::Function1722a0, TESWorldSpace::Function310520, Query67f090, ResolveHandle67f090, g_player3230778, kKeyword155, LookupDefault, SlotNN, unk*: GUESS(low)
+// TESObjectREFR::Function67f090, TESObjectREFR::Function6abb90, TESObjectREFR::GetExtraList, ExtraDataList::Function1722a0, TESWorldSpace::Function310520, Query67f090, ResolveHandle67f090, g_player3230778, kKeyword155, LookupDefault, SlotNN, unk*, ObjectRefHandlePtr: GUESS(low)
 #pragma once
 
 #include <cstddef>

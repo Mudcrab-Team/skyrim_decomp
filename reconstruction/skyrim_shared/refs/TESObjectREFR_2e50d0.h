@@ -1,8 +1,8 @@
 // Source exposure: mixed (community declarations; the pinned image listing).
 // Code origin: original, from the pinned image listing; declarations as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESObjectREFR, TESBoundObject, ExtraDataList, formFlags, formID, formType, objectReference, extraList, kDeleted, kTemporary: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Function2e50d0, Function2f9fe0, Function3023a0, Function1680a0, Function1682c0, Function168590, Unk_00 to Unk_42, object22, kFormType22, kFormType26, kFormType27, gap*: STANDIN GUESS(low)
+// TESObjectREFR, TESBoundObject, ExtraDataList, formFlags, formID, formType, extraList, kDeleted, kTemporary: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Function2e50d0, Function2f9fe0, Function3023a0, Function1680a0, Function1682c0, Function168590, Unk_00 to Unk_42, object22, kFormType22, kFormType26, kFormType27, gap*, objectReference: STANDIN GUESS(low)
 #pragma once
 
 #include <cstddef>

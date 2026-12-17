@@ -1,7 +1,8 @@
 // Source exposure: mixed (community declarations; the pinned image listing).
 // Code origin: original, from the pinned image listing; declarations as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESObjectREFR, Get3D2, NiRefObject, DeleteThis, DecRefCount, refCount, NiPointer, BSTArray, BSTArrayHeapAllocator, data, capacity, size, clear, TESWorldSpace, NiAVObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectREFR, Get3D2, NiRefObject, DeleteThis, DecRefCount, NiPointer, BSTArray, BSTArrayHeapAllocator, data, capacity, size, clear, TESWorldSpace, NiAVObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// refCount: STANDIN GUESS(low)
 // TESObjectREFR::GetWorldSpace: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // NiAVObject::AddNavmeshObstaclesRecursive: CRASHLOGGER_PDB(59818@2026.10.24)
 // Function4d0a00, NavmeshObstacleSet, obstacles, unk00, Deallocate, a_set, a_inWorld: GUESS(low)

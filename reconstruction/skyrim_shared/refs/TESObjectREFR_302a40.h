@@ -2,8 +2,8 @@
 // Code origin: original; target observations with labelled declarations
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESForm, TESObjectREFR, TESObjectREFR::extraList, ExtraDataList, BSSimpleList, BSSimpleList::item, BSSimpleList::next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESObjectREFR::Function302a40, TESObjectREFR::Function302980, ExtraDataList::GetLinkedHandles, BSSimpleList::empty, ReferenceHold, LookupReference, AcquireReference, NiPointer::reset: GUESS(low) STANDIN
-// BSHandleRefObject, DecRefCount, DeleteThis, NiPointer, ObjectRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectREFR::Function302a40, TESObjectREFR::Function302980, ExtraDataList::GetLinkedHandles, ReferenceHold, LookupReference, AcquireReference: GUESS(low) STANDIN
+// BSHandleRefObject, DecRefCount, DeleteThis, NiPointer, ObjectRefHandle, NiPointer::reset, BSSimpleList::empty: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>

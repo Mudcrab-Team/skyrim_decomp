@@ -1,9 +1,13 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB size; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESObjectREFR, TESForm, TESForm::GetEnchantment, TESBoundObject, MagicItem, MagicItem::GetAVEffect, EnchantmentItem, EffectSetting, ExtraDataList, NiAVObject, TESObjectREFR::Get3D2, TESObjectREFR::objectReference, TESObjectREFR::extraList: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectREFR, TESForm, TESBoundObject, MagicItem, MagicItem::GetAVEffect, EnchantmentItem, EffectSetting, ExtraDataList, NiAVObject, TESObjectREFR::Get3D2, TESObjectREFR::extraList: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESForm::GetEnchantment: STANDIN COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
+// TESObjectREFR::objectReference: STANDIN GUESS(low)
 // TESObjectREFR size and the function boundary: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESObjectREFR::Function2f6180, TESObjectREFR::Function2f7420, Slot01 to Slot6F, MagicItem::Slot01 to Slot54, MagicItem::GetCastingType, ExtraDataList::GetCharge, EffectVisual, EffectVisualHolder, EffectSetting::visualHolder, EffectSetting::visual, EffectVisualHolder::visual, formPad, refPad, effectPad, holderPad: GUESS(low)
+// MagicItem::GetCastingType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ExtraDataList::GetCharge: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
+// TESObjectREFR::Function2f6180, TESObjectREFR::Function2f7420, Slot01 to Slot6F, MagicItem::Slot01 to Slot54, EffectVisual, EffectVisualHolder, EffectSetting::visualHolder, EffectSetting::visual, EffectVisualHolder::visual, formPad, refPad, effectPad, holderPad: GUESS(low)
 #pragma once
 
 #include <cstdint>

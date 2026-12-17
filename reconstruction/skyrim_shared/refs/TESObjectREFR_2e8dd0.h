@@ -1,9 +1,9 @@
 // Source exposure: mixed (community declarations; the pinned image listing).
 // Code origin: original; target observations with labelled declarations; heap declarations follow the BSSimpleList_240b70 unit
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESForm, TESBoundObject, TESObjectREFR, TESObjectREFR::AddChange, TESObjectREFR::data, TESObjectREFR::extraList, OBJ_REFR, OBJ_REFR::objectReference, BSExtraData, BSExtraData::next, BaseExtraList, BaseExtraList::GetByType, BaseExtraList::Add, ExtraDataList, ExtraDataList::_extraData, ExtraDataList::_lock, BSReadWriteLock, BSReadWriteLock::LockForWrite, BSReadWriteLock::UnlockForWrite, BSWriteLockGuard, MagicTarget, MagicTarget::postUpdateDispelList, MagicTarget::flags, NonActorMagicTarget, NonActorMagicTarget::ref, BSSimpleList, ActiveEffect, BaseFormComponent, TESMagicTargetForm: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESObjectREFR::Function2e8dd0, Unk_00 to Unk_09, TESObjectREFR::unk08, unk48, unk60, TESForm::unk08, BSReadWriteLock::unk00, SpellDispelData, NonActorMagicTarget::kExtraType, MemMgrGuard2e8dd0, MemMgrInst2e8dd0, MemMgrEnsure2e8dd0, MemMgrAlloc2e8dd0: STANDIN GUESS(low)
-// BaseFormComponent::CanBeMagicTarget: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); there a member of TESMagicTargetForm
+// TESForm, TESBoundObject, TESObjectREFR, TESObjectREFR::AddChange, TESObjectREFR::data, TESObjectREFR::extraList, OBJ_REFR, OBJ_REFR::objectReference, BSExtraData, BSExtraData::next, BaseExtraList, ExtraDataList, ExtraDataList::_extraData, ExtraDataList::_lock, BSReadWriteLock, BSReadWriteLock::LockForWrite, BSReadWriteLock::UnlockForWrite, BSWriteLockGuard, MagicTarget, MagicTarget::postUpdateDispelList, MagicTarget::flags, NonActorMagicTarget, BSSimpleList, ActiveEffect, BaseFormComponent, TESMagicTargetForm: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectREFR::Function2e8dd0, Unk_00 to Unk_09, TESObjectREFR::unk08, unk48, unk60, TESForm::unk08, BSReadWriteLock::unk00, SpellDispelData, NonActorMagicTarget::kExtraType, MemMgrGuard2e8dd0, MemMgrInst2e8dd0, MemMgrEnsure2e8dd0, MemMgrAlloc2e8dd0, BaseExtraList::GetByType, BaseExtraList::Add, NonActorMagicTarget::ref: STANDIN GUESS(low)
+// BaseFormComponent::CanBeMagicTarget: GUESS(low)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesobjectrefr.cpp:49044
 #pragma once
 

@@ -5,7 +5,8 @@
 // TESForm::formFlags, TESForm::formType, DoorTeleportData, kDeleted, kIgnored, formID, inGameFormFlags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::sub_14068DD70, MemoryManager, MemoryManager::EnsureInit, MemoryManager::Allocate: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSSimpleList, m_item, m_pkNext: SIBLING(fo4-private@1b765c70, author-permission)
-// TESObjectREFR::objectReference, TESObjectREFR::GetTeleportData, TESFlagBit734ab0, kDoor, g_doorRefs3244288, g_memoryManagerState369ac98, g_memoryManager369a810, BSSimpleList::AddHead, SlotNN, unk*: GUESS(low)
+// TESObjectREFR::GetTeleportData: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
+// TESObjectREFR::objectReference, TESFlagBit734ab0, kDoor, g_doorRefs3244288, g_memoryManagerState369ac98, g_memoryManager369a810, BSSimpleList::AddHead, SlotNN, unk*: GUESS(low)
 #pragma once
 
 #include <cstddef>

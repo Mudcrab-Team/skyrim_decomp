@@ -3,8 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESObjectREFR, BSExtraData, ExtraStartingPosition: EXE_RTTI
 // TESObjectREFR::sub_1402993E0, TESObjectREFR::SetPosition, ExtraDataList::GetExtraDataUnsafe: CRASHLOGGER_PDB(59818@2026.10.24)
-// ExtraDataList, ExtraDataList::GetByType, ExtraDataType, extraList, _lock, BSReadWriteLock, LockForRead, UnlockForRead, BSReadLockGuard, NiPoint3, ExtraStartingPosition::position, ExtraStartingPosition::rotation, TESObjectREFR::SetAngle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// kStartingPosition, held, writerOwner, readerCount, list, unkNN: GUESS(low)
+// ExtraDataList, ExtraDataList::GetByType, ExtraDataType, extraList, _lock, BSReadWriteLock, LockForRead, UnlockForRead, BSReadLockGuard, NiPoint3, kStartingPosition: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// held, writerOwner, readerCount, list, unkNN, ExtraStartingPosition::position, ExtraStartingPosition::rotation, TESObjectREFR::SetAngle: GUESS(low)
 #pragma once
 
 #include <cstddef>

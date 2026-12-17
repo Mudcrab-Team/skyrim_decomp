@@ -1,9 +1,9 @@
 // Source exposure: mixed (community declarations; the pinned image listing).
 // Code origin: original; target observations with labelled declarations
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESForm, TESForm::formType, TESObjectREFR, TESObjectREFR::OpenContainer, TESObjectREFR::CreateRefHandle, TESObjectREFR::As, Actor, PlayerCharacter, ObjectRefHandle, BSFixedString, InterfaceStrings, InterfaceStrings::containerMenu, UIMessageQueue, UIMessageQueue::AddMessage, UI_MESSAGE_TYPE, ContainerMenu, ContainerMenu::ContainerMode: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESForm, TESForm::formType, TESObjectREFR, TESObjectREFR::OpenContainer, TESObjectREFR::CreateRefHandle, TESObjectREFR::As, Actor, PlayerCharacter, BSFixedString, InterfaceStrings, InterfaceStrings::containerMenu, UIMessageQueue, UIMessageQueue::AddMessage, UI_MESSAGE_TYPE, ContainerMenu, ContainerMenu::ContainerMode, TESObjectREFR::IsAnOwner: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // AutoMemContext911fb0: STANDIN SYMBOLS(fo4-pdb)
-// g_memoryContext_tls_0x768, g_menuGate911fb0, MenuGate911fb0, MenuGate911fb0::IsBlocked, UIMessageQueue::HasPending, g_containerRef911fb0, g_containerMode911fb0, g_player911fb0, g_interfaceStrings911fb0, g_uiMessageQueue911fb0, TESObjectREFR::IsAnOwner, InterfaceStrings::unk00: GUESS(low) STANDIN
+// g_memoryContext_tls_0x768, g_menuGate911fb0, MenuGate911fb0, MenuGate911fb0::IsBlocked, UIMessageQueue::HasPending, g_containerRef911fb0, g_containerMode911fb0, g_player911fb0, g_interfaceStrings911fb0, g_uiMessageQueue911fb0, InterfaceStrings::unk00, ObjectRefHandle: GUESS(low) STANDIN
 #pragma once
 
 #include <cstdint>

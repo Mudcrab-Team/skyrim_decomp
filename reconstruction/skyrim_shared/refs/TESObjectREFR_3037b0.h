@@ -2,9 +2,9 @@
 // Code origin: original stand-in declarations for this unit; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESForm, TESObjectREFR, NiObject, NiAVObject, NiNode, ExtraDataList, BSFixedString, BSSimpleList, ObjectRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESObjectREFR::Get3D2, TESObjectREFR::extraList, NiObject::AsNode, BSSimpleList::Node, ::item, ::next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectREFR::Get3D2, TESObjectREFR::extraList, NiObject::AsNode, BSSimpleList::Node, ::item, ::next, NiAVObject::GetObjectByName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiAVObject::GetBoneFromName: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
-// TESObjectREFR::Function3037b0, NiAVObject::GetObjectByName, Function3044d0, ExtraDataList::Function165e20, BSSimpleList::first, BSSimpleList::HasNoEntries, g_nodeName207bcf8, SlotNN, unk*: GUESS(low)
+// TESObjectREFR::Function3037b0, Function3044d0, ExtraDataList::Function165e20, BSSimpleList::first, BSSimpleList::HasNoEntries, g_nodeName207bcf8, SlotNN, unk*: GUESS(low)
 #pragma once
 
 #include <cstddef>

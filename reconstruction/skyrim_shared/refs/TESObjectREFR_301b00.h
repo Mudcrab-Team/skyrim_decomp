@@ -2,7 +2,8 @@
 // Code origin: original; target observations with labelled declarations
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESForm, TESForm::formFlags, TESObjectREFR, TESObjectREFR::data, TESObjectREFR::extraList, OBJ_REFR, OBJ_REFR::objectReference, TESBoundObject, ExtraDataList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSHandleRefObject, BSHandleRefObject::DeleteThis, BSHandleRefObject::refCount, NiPointer, ObjectRefHandle, ObjectRefHandle::get: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSHandleRefObject, BSHandleRefObject::DeleteThis, NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSHandleRefObject::refCount, ObjectRefHandle, ObjectRefHandle::get: GUESS(low)
 // TESObjectREFR::Function301b00, HandleRecord, HandleRecord::Create, ExtraDataList::GetHandleRecord, ExtraDataList::AddHandleRecord, g_handleRecordBase3df240, g_handleRecordBase3df250, TestFlag, ReferencePointer301b00, ReferenceHold301b00, ReferenceHold301b00::Lookup, AcquireReference: GUESS(low) STANDIN
 #pragma once
 

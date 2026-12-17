@@ -1,9 +1,9 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
 // Code origin: original; declarations written from the listing and community names
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESForm, TESForm::GetFormDetailedString, TESForm::GetFormEditorID, TESForm::formID, TESForm::formType, TESObjectREFR, TESObjectREFR::GetSaveParentCell, TESObjectREFR::data, TESObjectREFR::parentCell, OBJ_REFR, OBJ_REFR::objectReference, TESObjectCELL, TESObjectCELL::cellFlags, TESObjectCELL::kInterior, TESObjectCELL::worldSpace, TESWorldSpace, TESBoundObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESForm, TESForm::GetFormDetailedString, TESForm::GetFormEditorID, TESForm::formID, TESForm::formType, TESObjectREFR, TESObjectREFR::GetSaveParentCell, TESObjectREFR::data, TESObjectREFR::parentCell, OBJ_REFR, OBJ_REFR::objectReference, TESObjectCELL, TESObjectCELL::cellFlags, TESObjectCELL::worldSpace, TESWorldSpace, TESBoundObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // FORM_ENUM_STRING, formType_raw, formString: CRASHLOGGER_PDB(59818@2026.10.24)
-// g_formEnumStrings, FormatString, SlotNN, unk*: GUESS(low)
+// g_formEnumStrings, FormatString, SlotNN, unk*, TESObjectCELL::kInterior: GUESS(low)
 #pragma once
 
 #include <cstddef>

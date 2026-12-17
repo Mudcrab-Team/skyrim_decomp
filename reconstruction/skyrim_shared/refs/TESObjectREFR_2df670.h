@@ -1,8 +1,8 @@
 // Source exposure: mixed (community declarations; the pinned image listing).
 // Code origin: original, from the pinned image listing; declarations as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESObjectREFR, TESObjectCELL, GetSaveParentCell, formFlags: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Unk_00 to Unk_96, Request2df670, Function2df670, Function1e6bb0, Function30, kind, owner, id, g_request2078250, kPersistentBit, IsPersistent: STANDIN GUESS(low)
+// TESObjectREFR, TESObjectCELL, GetSaveParentCell, formFlags, IsPersistent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Unk_00 to Unk_96, Request2df670, Function2df670, Function1e6bb0, Function30, kind, owner, id, g_request2078250, kPersistentBit: STANDIN GUESS(low)
 #pragma once
 
 #include <cstddef>

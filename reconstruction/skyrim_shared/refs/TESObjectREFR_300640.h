@@ -1,10 +1,10 @@
 // Source exposure: mixed (community declarations; the pinned image listing).
 // Code origin: original, from the pinned image listing; declarations follow the TESObjectREFR_300560 unit, as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESObjectREFR, TESForm, AddChange, ExtraDataList, extraList, parentCell, TESObjectCELL, BSHandleRefObject, DeleteThis, DecRefCount, NiPointer, ObjectRefHandle, DoorTeleportData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectREFR, TESForm, AddChange, ExtraDataList, extraList, parentCell, TESObjectCELL, BSHandleRefObject, DeleteThis, DecRefCount, NiPointer, ObjectRefHandle, DoorTeleportData, NiPointer::reset: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ExtraTeleport::GetLinkedDoor: CRASHLOGGER_PDB(59818@2026.10.24)
 // ExtraDataList::GetTeleportData: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
-// TESObjectREFR::Function300640, TESObjectREFR::Function300ab0, ExtraDataList::Function164600, TESObjectCELL::Function2be5e0, Value300ab0, unk30, g_value31a5728, gNullHandle, LookupReferenceByHandle, GetLinkedDoor as a free function, AcquireReferenceByHandle, AcquireLinkedDoor, NiPointer::reset, RefPointer300640: GUESS(low) STANDIN
+// TESObjectREFR::Function300640, TESObjectREFR::Function300ab0, ExtraDataList::Function164600, TESObjectCELL::Function2be5e0, Value300ab0, unk30, g_value31a5728, gNullHandle, LookupReferenceByHandle, GetLinkedDoor as a free function, AcquireReferenceByHandle, AcquireLinkedDoor, RefPointer300640: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>

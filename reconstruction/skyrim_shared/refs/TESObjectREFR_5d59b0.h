@@ -1,10 +1,10 @@
 // Source exposure: mixed (community declarations; the pinned image listing).
 // Code origin: original, from the pinned image listing; declarations follow the TESObjectREFR_5d5b30 unit and the community array header, as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESObjectREFR, InventoryChanges, InventoryEntryData, GetInventoryChanges, GetMagicCaster, MagicCaster, MagicSystem, CastingSource, kInstant, IItemChangeVisitor, Visit, BSTArrayBase, IAllocatorFunctor, Allocate, Reallocate, Deallocate, BSScrapArrayAllocator, BSScrapArray, _allocator, _data, _capacity, _size: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectREFR, InventoryChanges, InventoryEntryData, GetInventoryChanges, GetMagicCaster, MagicCaster, MagicSystem, CastingSource, kInstant, IItemChangeVisitor, Visit, BSTArrayBase, IAllocatorFunctor, Allocate, Reallocate, Deallocate, BSScrapArrayAllocator, _allocator, _data, _capacity, _size: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // InventoryChanges::IItemChangeVisitor: EXE_RTTI
 // TESObjectREFR::sub_140556E30: CRASHLOGGER_PDB(59818@2026.10.24)
-// Unk_00 to Unk_5B, Visit237300, InitialReserve, ScrapAllocatorFunctor, ScrapHeap, Visitor5d59b0, ref, caster, items, kInitialItems: STANDIN GUESS(low)
+// Unk_00 to Unk_5B, Visit237300, InitialReserve, ScrapAllocatorFunctor, ScrapHeap, Visitor5d59b0, ref, caster, items, kInitialItems, BSScrapArray: STANDIN GUESS(low)
 #pragma once
 
 #include <cstddef>

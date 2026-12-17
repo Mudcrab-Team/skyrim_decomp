@@ -1,7 +1,8 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB name and size; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESObjectREFR, TESForm, TESForm::formType, TESForm::AddChange, TESBoundObject, TESObjectCELL, TESObjectCELL::GetbhkWorld, bhkWorld, NiAVObject, BSFixedString, BSAnimationGraphEvent, BSAnimationGraphEvent::tag, BSAnimationGraphEvent::holder, BSAnimationGraphEvent::payload, TESObjectREFR::Get3D2, TESObjectREFR::objectReference, TESObjectREFR::parentCell: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectREFR, TESForm, TESForm::formType, TESForm::AddChange, TESBoundObject, TESObjectCELL, TESObjectCELL::GetbhkWorld, bhkWorld, NiAVObject, BSFixedString, BSAnimationGraphEvent, BSAnimationGraphEvent::tag, BSAnimationGraphEvent::holder, BSAnimationGraphEvent::payload, TESObjectREFR::Get3D2, TESObjectREFR::parentCell: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectREFR::objectReference: STANDIN GUESS(low)
 // TESObjectREFR::sub_140294DF0, TESObjectREFR size: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESObjectREFR::Function2ef4f0, Slot01 to Slot6F, NiAVObject::Function104cd50, NiAVObject::Function104cb90, Function6e49e0, PhysicsManager6684c0, PhysicsManager6684c0::Function6684c0, g_physicsManager6684c0, g_eventName209aaa8, manager, kActivator, kDoor, formPad, formPad2, refPad, refPad2, data: GUESS(low)
 #pragma once

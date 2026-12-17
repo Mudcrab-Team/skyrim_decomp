@@ -2,9 +2,9 @@
 // Code origin: original stand-in declarations for this unit; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESForm, TESObjectREFR, BSExtraData, ExtraMagicCaster, MagicCaster, BaseExtraList, ExtraDataList, BSReadWriteLock, BSReadLockGuard, BSWriteLockGuard, MagicSystem::CastingSource: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESForm::AddChange, TESObjectREFR::extraList, ExtraDataList::GetByType, ExtraDataList::Add, BaseExtraList::GetByType, BSReadWriteLock::LockForRead, ::LockForWrite, ::UnlockForRead, ::UnlockForWrite, ExtraDataList::_lock, ExtraMagicCaster::ExtraMagicCaster, kMagicCaster: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESForm::AddChange, TESObjectREFR::extraList, ExtraDataList::GetByType, ExtraDataList::Add, BSReadWriteLock::LockForRead, ::LockForWrite, ::UnlockForRead, ::UnlockForWrite, ExtraDataList::_lock, kMagicCaster, MemoryManager::Allocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::GetMagicCaster: CRASHLOGGER_PDB(59818@2026.10.24) SYMBOLS(fo4-pdb)
-// MemoryManager, MemoryManager::Allocate, g_memoryManager, g_memoryManagerGuard, InitMemoryManager, kMagicCasterChange, SlotNN, unk*: GUESS(low)
+// MemoryManager, g_memoryManager, g_memoryManagerGuard, InitMemoryManager, kMagicCasterChange, SlotNN, unk*, BaseExtraList::GetByType, ExtraMagicCaster::ExtraMagicCaster: GUESS(low)
 #pragma once
 
 #include <cstddef>

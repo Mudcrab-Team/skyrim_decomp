@@ -1,8 +1,8 @@
 // Source exposure: mixed (community headers; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESObjectREFR::data, OBJ_REFR::objectReference, TESForm::formType, TESObjectREFR::extraList, ExtraDataList, BSHandleRefObject, BSHandleRefObject::DeleteThis, BSHandleRefObject::DecRefCount, NiPointer, ObjectRefHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESObjectREFR::Function301e10, TESObjectREFR::Function2e8660, ExtraDataList::SetRefHandle169f70, FormTypeCheck1e0bf0, LookupRefrByHandle17ebe0, RefrPointer17ebe0, AcquireRefrByHandle, NiPointer::reset, g_invalidRefHandle219e55c, unk00, unk30, unk48: GUESS(low)
+// TESObjectREFR::data, OBJ_REFR::objectReference, TESForm::formType, TESObjectREFR::extraList, ExtraDataList, BSHandleRefObject, BSHandleRefObject::DeleteThis, BSHandleRefObject::DecRefCount, NiPointer, NiPointer::reset: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectREFR::Function301e10, TESObjectREFR::Function2e8660, ExtraDataList::SetRefHandle169f70, FormTypeCheck1e0bf0, LookupRefrByHandle17ebe0, RefrPointer17ebe0, AcquireRefrByHandle, g_invalidRefHandle219e55c, unk00, unk30, unk48, ObjectRefHandle: GUESS(low)
 #pragma once
 
 #include <cstddef>

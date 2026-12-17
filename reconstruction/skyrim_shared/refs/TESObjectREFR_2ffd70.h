@@ -1,8 +1,8 @@
 // Source exposure: mixed (community declarations; the pinned image listing).
 // Code origin: original, from the pinned image listing; declarations as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESForm, formFlags, formType, TESBoundObject, TESObjectREFR, objectReference, loadedData, LOADED_REF_DATA, ExtraDataList, extraList: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESObjectREFR::Function2ffd70, LoadedData2ffd70, cachedValue, linked, amount, GetValue16c300, IsNearZero2ffd70, gSpecialBase2ffd70, gNearZeroValue2ffd70, the form type values, kFlag13, HasFlag13: GUESS(low) STANDIN
+// TESForm, formFlags, formType, TESBoundObject, TESObjectREFR, loadedData, LOADED_REF_DATA, ExtraDataList, extraList: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectREFR::Function2ffd70, LoadedData2ffd70, cachedValue, linked, amount, GetValue16c300, IsNearZero2ffd70, gSpecialBase2ffd70, gNearZeroValue2ffd70, objectReference, the form type values, kFlag13, HasFlag13: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>

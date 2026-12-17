@@ -1,7 +1,8 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB size; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESObjectREFR, TESForm, NiAVObject, BGSDefaultObjectManager::GetDefaultObject, TESObjectREFR::Get3D2, BSISoundDescriptor, BGSSoundDescriptorForm, BSAudioManager, BSSoundHandle, BSResource::ID: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectREFR, TESForm, NiAVObject, TESObjectREFR::Get3D2, BSISoundDescriptor, BGSSoundDescriptorForm, BSAudioManager, BSSoundHandle, BSResource::ID: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BGSDefaultObjectManager::GetDefaultObject: STANDIN COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // TESObjectREFR size and the function boundary: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESObjectREFR::Function2f6700, Slot01 to Slot6F, FormatSoundPath, GenerateFromPath, BuildSoundDataFromFile, SetFlags, SetSoundDescriptor, SetObjectToFollow, Play, kSoundPathFormat, PathBuffer, text, result, formPad, idPart: GUESS(low)
 #pragma once

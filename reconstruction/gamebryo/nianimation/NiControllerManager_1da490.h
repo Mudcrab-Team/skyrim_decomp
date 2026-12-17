@@ -3,8 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiControllerManager, NiControllerSequence: EXE_RTTI
 // NiControllerManager::sub_140189B00, m_kStringMap: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSFixedString::BSFixedString, BSFixedString::~BSFixedString, SequenceName, HashKeyce25f0, SequenceEntry, key, sequence, next, capacity, sentinel, entries, name, unk*: GUESS(low)
+// BSFixedString, BSFixedString::BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSFixedString::~BSFixedString, SequenceName, HashKeyce25f0, SequenceEntry, key, sequence, next, capacity, sentinel, entries, name, unk*: GUESS(low)
 #pragma once
 
 #include <cstddef>

@@ -4,8 +4,8 @@
 // TESObjectREFR, NiAVObject, NiObject, NiCollisionObject, bhkNiCollisionObject, bhkWorldObject, bhkRigidBody: EXE_RTTI
 // TESObjectREFR::GetLinearVelocity_140296B50, NiAVObject::GetCollisionObject: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiAVObject::GetCollisionObject: SYMBOLS(tesv-2013-map)
-// TESObjectREFR::Get3D2, NiObject::GetRTTI, NiRTTI, NiRTTI::name, NiRTTI::baseRTTI, NiPoint3, NiPoint3::ZERO, NiPointer, bhkNiCollisionObject::body: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// IsKindOf, AsRigidBody, object, rigidBodyRtti3337678, GetRigidBodyVelocity2fa050, Slot*, gap*, _ptr, velocity, root, collision, body, rigidBody: GUESS(low)
+// TESObjectREFR::Get3D2, NiObject::GetRTTI, NiRTTI, NiRTTI::name, NiRTTI::baseRTTI, NiPoint3, NiPointer, bhkNiCollisionObject::body: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// IsKindOf, AsRigidBody, object, rigidBodyRtti3337678, GetRigidBodyVelocity2fa050, Slot*, gap*, _ptr, velocity, root, collision, body, rigidBody, NiPoint3::ZERO: GUESS(low)
 #pragma once
 
 #include <cstddef>

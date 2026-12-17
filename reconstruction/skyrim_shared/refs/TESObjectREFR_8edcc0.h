@@ -1,7 +1,8 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB size; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESObjectREFR, ObjectRefHandle, BSTSmartPointer, BSIntrusiveRefCounted: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectREFR, BSTSmartPointer, BSIntrusiveRefCounted: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ObjectRefHandle: STANDIN GUESS(low)
 // TESObjectREFR size and the function boundary: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESObjectREFR::Function8edcc0, TESObjectREFR::GetHandle2f60c0, MemMgrGuard8edcc0, MemMgrInst8edcc0, MemMgrEnsure8edcc0, MemMgrAlloc8edcc0, RefData8edcc0, RefKey8edcc0, Owner8edcc0, TaskBase8edcc0, TaskBase8edcc0::Start8da190, TaskBase8edcc0::SetMode8d95e0, Task8edcc0, KeyedTask8edcc0, held, refCount, handle, ptr, value, key, owner, ref, mode, task, basePad, a_size, a_rhs, a_handle, a_owner, a_key, self, state, align, alignReq: GUESS(low)
 #pragma once
