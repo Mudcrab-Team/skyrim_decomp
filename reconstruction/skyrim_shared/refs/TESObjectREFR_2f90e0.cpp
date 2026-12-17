@@ -8,12 +8,6 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b src/f3staging/f3blk_00540000_o2.cpp:42464 resembles TESObjectREFR::IsTemporary (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #include "TESObjectREFR_2f90e0.h"
 
-// Not compared: defined so that the compiler emits the vftable and, beside it, the
-// deleting destructor that is compared (cookbook rule 14).
-TESObjectREFR::TESObjectREFR()
-{
-}
-
 // NOTE: this unit's reading of the destructor body, which the compared deleting destructor expands
 // inline. 0x2dd6e0 compares a destructor-shaped function under its own reading; which of the two is
 // the complete destructor is still open.
