@@ -7,6 +7,9 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b src/f3staging/f3blk_00440000_o2.cpp:43159 resembles TESForm::IsTemporary (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #include "TESObjectREFR_2dd6e0.h"
 
+// NOTE: named as the complete destructor after the community name. CrashLogger leaves this address
+// unnamed, and 0x2f90e0 expands a destructor body with a different reading; which of the two is the
+// complete destructor is still open.
 TESObjectREFR::~TESObjectREFR()
 {
     if (!IsTemporary() && (inGameFormFlags & kWantsDelete)) {

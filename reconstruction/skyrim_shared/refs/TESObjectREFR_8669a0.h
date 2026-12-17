@@ -5,6 +5,7 @@
 // TESForm::formType, TESObjectREFR::GetBoundMax, NiPoint3, formFlags, formID, inGameFormFlags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::sub_1407BA9C0, TESObjectREFR::GetScale, Character, Character::GetCachedForwardLength: CRASHLOGGER_PDB(59818@2026.10.24)
 // SlotNN, unk*, kActorCharacter, AsCharacter8669a0, GetReachLength8669a0: GUESS(low)
+// TESObjectREFR size (0xA0): CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
 #include <cstddef>
@@ -162,9 +163,9 @@ public:
     float sub_1407BA9C0(TESObjectREFR* other);
 
     // 20
-    std::uint8_t unk20[0x78];
+    std::uint8_t unk20[0x80];
 };
-static_assert(sizeof(TESObjectREFR) == 0x98, "TESObjectREFR size");
+static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 
 enum : std::uint8_t
 {

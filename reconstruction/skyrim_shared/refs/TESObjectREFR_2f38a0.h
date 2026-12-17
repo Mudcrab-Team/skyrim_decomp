@@ -5,6 +5,7 @@
 // TESForm::SetDelete, TESForm::SetAltered, TESObjectREFR::extraList, BSWriteLockGuard, BSReadWriteLock::LockForWrite, BSReadWriteLock::UnlockForWrite: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::sub_140299220, TESObjectREFR::sub_1401337A0, ExtraDataList::RemoveExtraDataByTypeUnsafe: CRASHLOGGER_PDB(59818@2026.10.24)
 // ExtraDataList::lock, ExtraDataList::GetLinkedOwner1660c0, ExtraDataList::ClearLinkHandle1664d0, CreateRefHandle17e640, g_invalidRefHandle219e55c, TESObjectREFR::handleRefCount, kHandleRefCountMask, kExtraLinkType90, SlotNN, unk*: GUESS(low)
+// TESObjectREFR size (0xA0): CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
 #include <cstddef>
@@ -161,6 +162,6 @@ public:
     // 70
     ExtraDataList extraList;
     // 90
-    std::uint8_t unk90[0x8];
+    std::uint8_t unk90[0x10];
 };
-static_assert(sizeof(TESObjectREFR) == 0x98, "TESObjectREFR size");
+static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");

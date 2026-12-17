@@ -4,6 +4,7 @@
 // TESForm, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESObjectREFR, TESObjectREFR::~TESObjectREFR, TESObjectREFR::data, TESObjectREFR::extraList, OBJ_REFR, ExtraDataList, NiRefObject, BSHandleRefObject, BSAnimationGraphEvent, IAnimationGraphManagerHolder: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::dtor_deleting: CRASHLOGGER_PDB(59818@2026.10.24)
 // g_niRefObjectCount2f90e0, FormRegistry2f90e0, GetFormRegistry2f90e0, FormIDSet2f90e0, FormIDSet2f90e0::Remove, FormIDKey2f90e0, TESObjectREFR::IsTemporary, TESObjectREFR::ReleaseBaseObject, TESObjectREFR::ReleaseData, TESObjectREFR::unk9B, kRegistered, BSTEventSink: GUESS(low) STANDIN
+// TESObjectREFR size (0xA0): CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
 #include <cstddef>

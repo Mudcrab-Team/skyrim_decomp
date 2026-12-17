@@ -6,6 +6,7 @@
 // TESObjectREFR::SetRefPersists: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESObjectREFR::SetRefPersists: SYMBOLS(fo4-pdb)
 // TESForm::SetPersistentFlag1e6450, TESObjectCELL::IsAttached2bb140, TESObjectCELL::GetWorldSpaceOrNull, TESWorldSpace::AddPersistentRef3106f0, TESWorldSpace::RemovePersistentRef310800, kInterior, SlotNN, unk*: GUESS(low)
+// TESObjectREFR size (0xA0): CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
 #include <cstddef>
@@ -184,9 +185,9 @@ public:
     void SetRefPersists(bool persists);
 
     // 20
-    std::uint8_t unk20[0x78];
+    std::uint8_t unk20[0x80];
 };
-static_assert(sizeof(TESObjectREFR) == 0x98, "TESObjectREFR size");
+static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 
 class TESWorldSpace : public TESForm
 {

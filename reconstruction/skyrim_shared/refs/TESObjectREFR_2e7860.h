@@ -5,6 +5,7 @@
 // TESForm::formFlags, TESForm::formType, TESObjectREFR::extraList, TESObjectREFR::Get3D2, kDeleted, kDisabled: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ExtraDataList::GetMagicLightData, ExtraDataList::GetLight: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESObjectREFR::objectReference, TESObjectLIGH::GenDynamic, TESObjectREFR::RefreshLight2e7860, ExtraDataList::GetLightPair16cfd0, LightPair2e7860, LightHolder2e7860, g_player3230778, TESFlagBit2e7860, kLight, SlotNN, unk*: GUESS(low)
+// TESObjectREFR size (0xA0): CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
 #include <cstddef>
@@ -208,9 +209,9 @@ public:
     // 70
     ExtraDataList extraList;
     // 88
-    std::uint8_t unk88[0x10];
+    std::uint8_t unk88[0x18];
 };
-static_assert(sizeof(TESObjectREFR) == 0x98, "TESObjectREFR size");
+static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 
 enum : std::uint8_t
 {

@@ -5,6 +5,7 @@
 // TESForm::formFlags, TESForm::formType, TESForm::AddChange, TESObjectREFR::extraList, TESObjectREFR::GetContainer, kPersistent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::MakeInventoryChanges: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESObjectREFR::objectReference, TESObjectREFR::AddRefToInventory2e7b60, InventoryChanges::AddRefItem22b990, ExtraDataList::SetContainerHandle161750, CreateRefHandle17e640, g_invalidRefHandle219e55c, TESObjectREFR::handleRefCount, TESObjectREFR::GetHandle2e7b60, TESFlagBit2e7b60, kPersistentChange, kHandleRefCountMask, kContainer, kNPC, SlotNN, unk*: GUESS(low)
+// TESObjectREFR size (0xA0): CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
 #include <cstddef>
@@ -222,6 +223,6 @@ public:
     // 70
     ExtraDataList extraList;
     // 88
-    std::uint8_t unk88[0x10];
+    std::uint8_t unk88[0x18];
 };
-static_assert(sizeof(TESObjectREFR) == 0x98, "TESObjectREFR size");
+static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");

@@ -5,6 +5,7 @@
 // TESForm::formFlags, TESForm::formType, TESObjectREFR::loadedData, TESObjectREFR::extraList, Setting::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ExtraDataList::SetRadius: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESObjectREFR::objectReference, TESObjectLIGH::radius, TESObjectREFR::SetRadius2ffe90, LOADED_REF_DATA::radius, g_radiusStatic31df280, g_radiusSetting20a8580, RadiusNearlyEqual2ffe90, kRadiusEpsilon, kRadiusFlag, kLight, kStatic, TESFlagBit2ffe90, SlotNN, unk*: GUESS(low)
+// TESObjectREFR size (0xA0): CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
 #include <cstddef>
@@ -180,8 +181,8 @@ public:
     // 70
     ExtraDataList extraList;
     // 88
-    std::uint8_t unk88[0x10];
+    std::uint8_t unk88[0x18];
 };
-static_assert(sizeof(TESObjectREFR) == 0x98, "TESObjectREFR size");
+static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 
 extern TESBoundObject* g_radiusStatic31df280;

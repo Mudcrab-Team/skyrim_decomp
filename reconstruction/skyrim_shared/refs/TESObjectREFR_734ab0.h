@@ -7,6 +7,7 @@
 // BSSimpleList, m_item, m_pkNext: SIBLING(fo4-private@1b765c70, author-permission)
 // TESObjectREFR::GetTeleportData: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // TESObjectREFR::objectReference, TESFlagBit734ab0, kDoor, g_doorRefs3244288, g_memoryManagerState369ac98, g_memoryManager369a810, BSSimpleList::AddHead, SlotNN, unk*: GUESS(low)
+// TESObjectREFR size (0xA0): CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
 #include <cstddef>
@@ -165,8 +166,8 @@ public:
     // 40
     TESBoundObject* objectReference;
     // 48
-    std::uint8_t unk48[0x50];
+    std::uint8_t unk48[0x58];
 };
-static_assert(sizeof(TESObjectREFR) == 0x98, "TESObjectREFR size");
+static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 
 extern BSSimpleList<TESObjectREFR*> g_doorRefs3244288;

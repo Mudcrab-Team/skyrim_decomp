@@ -6,6 +6,7 @@
 // TESObjectREFR::GetWeightInContainer, ExtraDataList::GetInventoryChanges, InventoryChanges::GetInventoryWeight, TESContainer::GetItemWeight, Actor::GetTotalCarryWeight: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESObjectREFR::GetWeightInContainer: SYMBOLS(fo4-pdb)
 // TESObjectREFR::objectReference, g_player3230778, kContainer, kNPC, kActorCharacter, SlotNN, unk*: GUESS(low)
+// TESObjectREFR size (0xA0): CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
 #include <cstddef>
@@ -183,9 +184,9 @@ public:
     // 70
     ExtraDataList extraList;
     // 88
-    std::uint8_t unk88[0x10];
+    std::uint8_t unk88[0x18];
 };
-static_assert(sizeof(TESObjectREFR) == 0x98, "TESObjectREFR size");
+static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 
 class Actor : public TESObjectREFR
 {
