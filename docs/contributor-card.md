@@ -3,6 +3,8 @@
 Use `./sr` (Windows: `.\sr.cmd`) in your own clone: `go --drafted-by "<person>, assisted by
 <model>"`, edit the two source files it creates, `compare`, then `submit --dry-run` and `submit`.
 Open a PR that touches only `reconstruction/**`, `docs/cookbook-notes/**`, `data/giveups/**` and `drafts/**`; checks run; the bot reviews and merges.
+`go` is for your first function only; after it, work a family at a time with one claim and one PR
+([go.md](go.md), steps 5 to 9; [playbook](contributor-playbook.md)).
 
 Follow [Self-review before any review](../AGENTS.md#self-review-before-any-review) and use [the fresh-context brief](self-review.md).
 

@@ -1570,6 +1570,117 @@ class FollowUpTests(Base):
         self.assertTrue(data['resumed'])
         claim.assert_not_called()
 
+    def test_go_sends_a_returning_contributor_to_a_batch(self):
+        d = self.private / 'tasks' / 'contrib-a'
+        d.mkdir(parents=True)
+        (d / 'task.json').write_text(json.dumps({'task_id': 'contrib-a', 'compiled': 'reconstruction/forms/A.cpp',
+                                                 'contrib': {'practice': False, 'unit': ['x'],
+                                                             'submitted': 'contrib/a'}}))
+        args = contrib.parser().parse_args(['go'])
+        with unittest.mock.patch.object(contrib, 'cmd_setup', return_value=(0, {}, None)), \
+                unittest.mock.patch.object(contrib, 'cmd_next') as nxt, \
+                unittest.mock.patch.object(contrib, 'cmd_claim') as claim:
+            code, data, hint = contrib.cmd_go(self.ctx(), args)
+        self.assertEqual(code, contrib.OK)
+        self.assertTrue(data['batch'])
+        self.assertIn('claim --list', hint)
+        nxt.assert_not_called()
+        claim.assert_not_called()
+        # Naming a function still starts that one function.
+        with unittest.mock.patch.object(contrib, 'cmd_setup', return_value=(0, {}, None)), \
+                unittest.mock.patch.object(contrib, 'cmd_claim', return_value=(contrib.OK, {'claim': 'u'}, '')), \
+                unittest.mock.patch.object(contrib, 'start', return_value=(contrib.OK, {}, '')) as start:
+            contrib.cmd_go(self.ctx(), contrib.parser().parse_args(['go', f'0x{MAPPED:x}']))
+        start.assert_called_once()
+
+    def trim(self, raw, *argv):
+        class TrimGitHub(FakeGitHub):
+            def __init__(self, issue):
+                super().__init__()
+                self.issue, self.edited = issue, []
+
+            def api(self, path):
+                assert path == f'repos/{self.repo}/issues/{self.issue["number"]}', path
+                return self.issue
+
+            def edit_issue(self, number, title, body):
+                self.edited.append((number, title, body))
+                return True
+
+        gh = TrimGitHub(raw)
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            code = contrib.main(['--json', 'claim', '--trim', str(raw['number']), *argv], ctx=self.ctx(github=gh))
+        return code, json.loads(out.getvalue()), gh
+
+    def test_trim_shrinks_an_own_batch_claim_to_what_ships(self):
+        import claims
+        data = contrib.inventory(ROOT)
+        build = data['target_build_id']
+        other = next(f['rva'] for f in data['functions'] if f['status'] == 'mapped' and f['rva'] != MAPPED)
+        body = claims.body(build, sorted([(MAPPED, MAPPED + 1), (other, other + 1)]), {'functions': []}, 'me')
+        raw = {'number': 5, 'title': f'claim: {build} x (2 functions)', 'body': body, 'state': 'open',
+               'assignees': [{'login': 'me'}], 'user': {'login': 'me'}, 'html_url': 'https://github.com/x/y/issues/5',
+               'updated_at': datetime.now(timezone.utc).isoformat()}
+        keep = self.tmp / 'keep.txt'
+        keep.write_text(f'# shipped\n0x{MAPPED:x}\n')
+        code, out, gh = self.trim(raw, '--list', str(keep))
+        self.assertEqual(code, contrib.OK, out)
+        self.assertEqual((out['action'], out['kept'], out['released']), ('trimmed', 1, [f'0x{other:x}']))
+        (number, title, text), = gh.edited
+        self.assertEqual(number, 5)
+        self.assertIn('(1 functions)', title)
+        self.assertIn(f'0x{MAPPED:x}', text)
+        self.assertNotIn(f'0x{other:x}', text)
+        self.assertEqual(claims.parse_issue(dict(raw, body=text))['entries'], [(MAPPED, MAPPED + 1)])
+
+        code, out, gh = self.trim(raw, f'0x{MAPPED + 2:x}')
+        self.assertEqual(code, contrib.USAGE)
+        self.assertIn('does not hold', out['error'])
+        self.assertEqual(gh.edited, [])
+
+        code, out, gh = self.trim(raw)
+        self.assertEqual(code, contrib.USAGE)
+        self.assertEqual((gh.edited, gh.closed), ([], []))
+
+        foreign = dict(raw, assignees=[{'login': 'someone'}], user={'login': 'someone'})
+        code, out, gh = self.trim(foreign, '--list', str(keep))
+        self.assertEqual(code, contrib.USAGE)
+        self.assertIn('not your claim', out['error'])
+        self.assertEqual(gh.edited, [])
+
+        keep.write_text('')
+        code, out, gh = self.trim(raw, '--list', str(keep))
+        self.assertEqual((code, out['action'], gh.closed), (contrib.OK, 'closed', [5]))
+
+    def test_submit_opens_a_contributor_pr_as_a_draft(self):
+        for internal in (False, True):
+            with self.subTest(internal=internal):
+                calls = []
+
+                def runner(cmd, **kw):
+                    calls.append(cmd)
+                    out = 'https://github.com/x/y/pull/42\n' if cmd[1:3] == ['pr', 'create'] else ''
+                    return subprocess.CompletedProcess(cmd, 0, out, '')
+
+                ctx = self.ctx(github=FakeGitHub(), runner=runner)
+                data = dict(title='Reconstruct 2 synthetic functions', body_file='body.md', files=[], base='main',
+                            blockers=[], preflight={'internal': internal, 'fork_owner': 'me'}, dry_run=False,
+                            commit_message='synthetic')
+                fake_git = lambda _ctx, *a: '' if a[0] == 'diff' else 'contrib/synthetic'  # noqa: E731
+                with unittest.mock.patch.object(contrib, 'git', side_effect=fake_git), \
+                        unittest.mock.patch.object(contrib, 'intake_problems', return_value=[]):
+                    code, out, hint = contrib.publish_submission(ctx, data, 'fork', [], [])
+                self.assertEqual(code, contrib.OK)
+                create = next(c for c in calls if c[1:3] == ['pr', 'create'])
+                self.assertEqual('--draft' in create, not internal)
+                if internal:
+                    self.assertNotIn('draft', out)
+                else:
+                    self.assertTrue(out['draft'])
+                    self.assertIn('self-review 42', hint)
+                    self.assertIn('gh pr ready 42', hint)
+
     def test_release_closes_only_own_claim_issues(self):
         gh = FakeGitHub({MAPPED: [item('me', 1, 3), item('someone', 1, 4),
                                     dict(item('me', 1, 5), pull_request=True)]})
