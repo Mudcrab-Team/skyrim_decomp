@@ -73,8 +73,8 @@ Finding families:
 
 ```
 choose family -> claim all candidates (one issue) -> hand-match one per shape
-  -> generate the rest -> compare all -> drop what fails -> check -> one commit
-  -> submit -> self-review -> ready -> trim the claim to what shipped
+  -> generate the rest -> compare all -> drop what fails -> check, uncommitted
+  -> submit (one commit, draft PR) -> self-review (marks it ready) -> trim the claim to what shipped
 ```
 
 - **Claim before any probing.** Decoding, compiling a probe or a dry run of a generator all come
@@ -87,7 +87,14 @@ choose family -> claim all candidates (one issue) -> hand-match one per shape
 - **Referents per address.** The CI hash masks call and data targets, so a generated unit can pass
   it while calling the wrong function or naming the wrong element type. A generator that infers a
   callee or a type from the shape alone must check it for each member (the CrashLogger name, or the
-  callee's own size and shape). `compare` checks relocations; the CI hash does not.
+  callee's own size and shape). `compare` checks relocations; the CI hash does not. Even a local
+  pass can hide a wrong owner: check the immediate call target and the class that really implements
+  a virtual (its base call), not only a database alias.
+- **One helper name, one target.** A declared helper binds to one address. Two callees that look
+  alike but sit at different addresses need two names.
+- **Failure transfers too.** When the representative stops on a wall, a peer of the same shape
+  usually stops on the same one: confirm with one compare, then stop, rather than spending a second
+  budget on hypotheses that already failed.
 - **Duplicate instances.** The same template instance can sit at several addresses. Say so in each
   unit (list the copies) and mark the binding a guess.
 - **Stop rule.** 3 scored compares with no new best, or 5 minutes, then give it back with a
@@ -113,6 +120,10 @@ choose family -> claim all candidates (one issue) -> hand-match one per shape
 
 **Reading `compare`:**
 
+- Name the metric. Aligned matching bytes is the score; a candidate's size is not. A four-byte size
+  gap has hidden a larger encoding difference, so closeness in size proves nothing. Keep what the
+  tool measured, what you infer from it and what you will test next apart, in notes and give-ups.
+- Keep the best source of each function separately from the latest attempt, so a stop can restore it.
 - A compile, include or binding failure is not a score. Fix it before changing any code; an
   `UNBOUND` function needs a name or signature hint on its header line, not new code.
 - Read `first_mismatch` and `hint`, and change one thing per compare, so you know what moved the score.
@@ -173,7 +184,8 @@ batch, not once per function.
   is orientation it repeats if the brief does not provide it.
 - **Cheap self-reviews.** Run every mechanical check first. Split by whole units at about 150
   functions per reviewer. Name the template groups so the reviewer reads one member per group in full
-  and compares the others against it (91 generated units took about 84 thousand tokens this way). A
+  and compares the others against it (one batch of 91 generated units took about 84 thousand tokens
+  this way; measure it on your own family before budgeting around it). A
   fix round re-reviews only the shards whose files changed; a commit that only removes units needs no
   new review at all.
 - **Do not rerun what did not change.** Cache passing compares by the unit's code with comments
@@ -189,6 +201,13 @@ batch, not once per function.
   before acting have cost a fifth of a usage window.
 - **Give up early.** The stop rule exists for usage as much as for time: a wall costs as much on its
   tenth compare as on its first, and the next family is waiting.
+- **Measure the batch, not the activity.** For each family record time to the first local pass,
+  compares and tokens per accepted function, how often the person had to step in, and addresses left
+  claimed, counting the members you deferred or gave up. That is what tells you whether a route paid.
+- **Do not wait on review.** The bot and reviewers work on their own time. While a PR waits, start
+  the next family and check the PR at natural breaks (`./sr feedback`).
+- **A thin queue is not the end.** When `next` offers little, widen the search (another class,
+  name pattern, size band or shape) before concluding there is no work.
 
 ## What review rejects
 
@@ -243,10 +262,24 @@ explaining it away in a comment.
   `guess:` with the reason.
 - No model, tool or host names, paths or e-mail addresses in comments (R40).
 
+**Leftovers**
+
+- Inline definitions nothing calls (a constructor or flag helper kept from an earlier attempt).
+  Remove them.
+- A label that names a placeholder instead of a symbol really borrowed from the source it credits.
+
+**Run the intake checks early.** The compiler accepts includes and character escapes that intake
+refuses. Run `lint_reconstruction.py`, the code-rule list and `submit --dry-run` on the exact new
+files, new shared headers included, before the final compares, not after.
+
 **The self-review itself**
 
 - Advisory findings that name a plausibility ground (a stand-in, a steering construct, a guessed
   class binding) were rejected by the bot in practice. Fix them before opening.
+- `self-review --post` accepts only the exact format: the brief's `·` separator (U+00B7), each check
+  line as a bare count or `none found`, and Coverage lines exactly as the brief lists them. Shell
+  here-strings (PowerShell's in particular) can mangle the `·`; write the result file with your editor
+  tool, and trim a reviewer's extra prose before posting.
 
 The full rows are in [code-rules.md](code-rules.md) and [contributor-lessons.md](contributor-lessons.md).
 
@@ -274,7 +307,11 @@ The full rows are in [code-rules.md](code-rules.md) and [contributor-lessons.md]
 | Mistake | What it cost | Do instead |
 | --- | --- | --- |
 | One claim issue per function | hundreds of issues a week, a full PR cycle per function | one claim per family |
-| Probing before claiming | functions claimed by others meanwhile | claim first |
+| `claim ...; start ...` on one line | `start` ran after a failed claim | check the claim's exit code (`&&`), then start |
+| Working and submitting on `main` (`start --no-branch`) | local `main` diverged from upstream after the merge | a feature branch from current `main` first |
+| Pushing follow-ups to a PR under review | the PR merged mid-push; the follow-up needed its own PR | freeze the branch once it is in review |
+| Assuming merged PRs close their claims | claims left open after the merge | check, and close or trim them |
+| Probing before claiming | an hour of work on functions anyone could claim meanwhile | claim first |
 | Generating from the candidate list | another contributor's function in our PR | generate from the claim issue |
 | Pushing each fix round | a CI run and bot pass per round, reviews stale | one commit, push once |
 | Opening the PR before the self-review | the bot answered "self-review missing" at once | draft until the review is posted |

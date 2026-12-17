@@ -88,13 +88,15 @@ batch PR. Once you have submitted a function, `go` no longer claims one: it poin
 
 ## 5. Pick a family
 
-Look in this order and take the first that offers 20 or more open functions:
+This step only **chooses** from what is already written down; it compiles, generates and stamps
+nothing. That waits until step 7, after the claim. Look in this order and take the first that offers
+20 or more open functions:
 
 1. **A generator already covers it.** [docs/generators.md](generators.md) lists every family
-   generator with its command. Run it with `--compare`; drafting the leftovers is all that remains.
-2. **Twins of matched functions.** `tools/twins/twins.py` (index, plan, stamp) copies a matched
-   function's unit to the open functions with the same instructions. Strict twins that pass `compare`
-   have merged in batches of over a hundred with none rejected.
+   generator with the shape it emits. You run it in step 7, on the claimed members only.
+2. **Twins of matched functions.** `tools/twins/twins.py plan` lists open functions with the same
+   instructions as a matched one (planning only; `stamp` comes in step 7). Strict twins that pass
+   `compare` have merged in batches of over a hundred with none rejected.
 3. **One class.** `./sr --json next --class '^NiAVObject$' --count 200` (for a template name shown
    with `<>`, match the prefix only: `--class '^NiTMapBase'`).
 4. **One shape.** Functions with the same instruction outline and different offsets or callees
@@ -130,10 +132,15 @@ A claim lapses 24 hours after your last activity on it; a linked PR keeps it ali
 
 ## 7. Match one, then the rest
 
+Start from the claim issue's own list (`gh issue view <N>`), not your candidate list: an address
+`--skip-conflicts` left out belongs to someone else and must never reach a generator or a unit.
+
 1. **Hand-match one representative of each shape** in the batch with `start` and `compare`.
-2. **Produce the rest from it.** Use the generator, `twins.py stamp`, or a small script of your own
-   that writes each member's unit from the representative (own file, own placeholder names, the
-   offsets and callees that member uses). `./sr start` takes many RVAs at once.
+2. **Produce the rest from it.** Run the generator with `--compare` (pass it the claimed RVAs where
+   it takes a selection, `--only` or `--selection`; otherwise keep only the claimed members' output),
+   run `twins.py stamp` on the claimed twins, or write a small script of your own that writes each
+   member's unit from the representative (own file, own placeholder names, the offsets and callees
+   that member uses). `./sr start` takes many RVAs at once.
 3. **Compare every member.** A unit that passes is a candidate; one that does not is either fixed by
    a better template (fix the script, not the output) or left out.
 4. **Split the drafting across subagents** for a big batch: 10 to 15 functions each, cheaper models
@@ -155,15 +162,16 @@ Fix everything locally first. Every push re-runs CI and the bot, so push a finis
    masks exception data and relocation targets, which the bot's second host also compares.
 2. Read the playbook's [review grounds](contributor-playbook.md#what-review-rejects) and check the
    batch against each. Fix the template or script that produced a finding, then regenerate.
-3. `./sr --json submit --dry-run` (or `preflight` with the same task list) until it reports no
-   blocker.
-4. Put the whole batch, its lesson notes and any give-up records in **one commit** on current
-   `main`.
+3. Keep the work **uncommitted** on a feature branch based on current `main`: `submit --all-dirty`
+   selects tasks by their uncommitted changes and makes the one commit itself. Do not commit by hand
+   first, or it finds nothing to submit.
+4. `./sr --json submit --all-dirty --dry-run` (or `submit <task> <task>... --dry-run` for a
+   narrower set) until it reports no blocker. Preview and submit the same selection.
 
 ## 9. Submit, self-review, then let the bot in
 
 ```sh
-./sr --json submit --all-dirty            # or: submit <task> <task> ...; opens the PR as a draft
+./sr --json submit --all-dirty            # the same selection as the dry run; opens the PR as a draft
 ./sr --json self-review <N>               # the brief for a fresh-context subagent
 ./sr --json self-review <N> --post review.md --model <exact model id>
 ```
@@ -175,11 +183,12 @@ Give the brief to a **new** subagent with no drafting context; a cheaper model i
 than about 150 functions, split the reading across several fresh subagents by whole units and merge
 their Coverage lines into one result ([self-review](self-review.md)); tell each that the units come
 from one template, so it reads one per shape in full and compares the rest against it. If the
-result is `not-ready`, fix every finding locally, amend the one commit, review again, and push once.
-Treat an advisory that names a plausibility ground as blocking: the bot rejects those.
+result is `not-ready`, the PR stays a draft: fix every finding locally, push the fixes as one new
+commit (never force-push), and review the new head with a fresh subagent. Treat an advisory that
+names a plausibility ground as blocking: the bot rejects those.
 
-Title the PR with the count and the family in a few words ("Reconstruct 45 NiAVObject property
-getters"); addresses go in the body. Limits: 2000 functions per PR, and at most **256 functions
+`submit` titles the PR with the count and the class ("Reconstruct 45 NiAVObject functions"), or the
+count alone for a mixed batch; addresses go in the body. `--title "..."` sets your own short title. Limits: 2000 functions per PR, and at most **256 functions
 without a published target hash** per PR (the bot publishes at most 256 per run). Larger batches
 are fine within those; do not split for any other reason. One open batch PR at a time is easiest to
 keep up with.

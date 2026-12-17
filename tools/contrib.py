@@ -1383,9 +1383,9 @@ class GitHub:
     def close(self, number, body):
         gh = self.gh()
         if gh:
-            self.ctx.run([gh, 'issue', 'close', str(number), '--repo', self.repo, '--comment', body],
-                         capture_output=True, text=True)
-            return True
+            proc = self.ctx.run([gh, 'issue', 'close', str(number), '--repo', self.repo, '--comment', body],
+                                capture_output=True, text=True)
+            return proc.returncode == 0
         return False
 
 
@@ -2495,24 +2495,65 @@ def claim_trim(ctx, args):
     listed = {f['rva'] for f in inventory(ctx.repo)['functions'] if f['build_id'] == build and f['rva'] in held}
     listed |= {a for a, b in item['entries'] if b == a + 1}
     released = sorted(listed - keep)
+
+    def read_back():
+        try:
+            return gh.api(f'repos/{gh.repo}/issues/{number}')
+        except Offline:
+            return None
+
+    # The local ledger changes only after GitHub is read back and shows the intended result: a refused
+    # write, a lost response or someone else's edit in between leaves the ledger as it was. GitHub offers
+    # no conditional issue update, so the read-back is the check; a rerun repeats the same idempotent edit.
+    retry = f'gh issue view {number}, then {ctx.cli} claim --trim {number} again if needed'
     if not keep:
-        gh.close(number, f'Released: none of the {len(released)} claimed functions shipped.')
-        action, url = 'closed', item['url']
+        try:
+            gh.close(number, f'Released: none of the {len(released)} claimed functions shipped.')
+        except (OSError, subprocess.SubprocessError):
+            pass
+        after = read_back()
+        if after is None:
+            raise Stop(NETWORK, f'could not confirm whether #{number} closed; local claims kept', retry)
+        if after.get('state') != 'closed':
+            raise Stop(FAILED, f'#{number} is still open; closing it failed and local claims are kept', retry)
+        action = 'closed'
     else:
         plans = batch_claims.parts(build, [(a, a + 1) for a in sorted(keep)], batch_claims.git_json(ctx.repo), me)
         if len(plans) != 1:
             raise Stop(USAGE, 'the trimmed claim does not fit one issue')
         title, text, _chunk = plans[0]
-        gh.edit_issue(number, title, text)
-        action, url = 'trimmed', item['url']
+        failure = None
+        try:
+            gh.edit_issue(number, title, text)
+        except Stop as exc:
+            failure = exc
+        after = read_back()
+        if after is None:
+            raise Stop(NETWORK, f'could not confirm the trim of #{number}; local claims kept', retry)
+        now = batch_claims.parse_issue(after)
+        if sorted(now['entries']) != [(a, a + 1) for a in sorted(keep)] or after.get('state') != 'open':
+            if failure is not None:
+                raise failure
+            raise Stop(FAILED, f'#{number} does not list exactly the kept functions after the edit (changed '
+                       'elsewhere meanwhile?); local claims kept', retry)
+        action = 'trimmed'
     claims = local_claims(ctx)
+    foreign = []
     for a in released:
-        claims.pop(f'0x{a:x}', None)
+        row = claims.get(f'0x{a:x}')
+        if row is None:
+            continue
+        if issue_number(row.get('url')) == number:
+            del claims[f'0x{a:x}']
+        else:
+            foreign.append(f'0x{a:x}')
+    if foreign:
+        ctx.say(f'kept {len(foreign)} local claim row(s) that point to another issue: ' + ', '.join(foreign[:10]))
     if (ctx.private / 'claims.json').exists():
         (ctx.private / 'claims.json').write_text(json.dumps(claims, indent=2) + '\n')
     ctx.say(f'{action} #{number}: kept {len(keep)}, released {len(released)}')
-    return OK, {'claim': url, 'action': action, 'kept': len(keep), 'released': [f'0x{a:x}' for a in released]}, \
-        f'{ctx.cli} next'
+    return OK, {'claim': item['url'], 'action': action, 'kept': len(keep),
+                'released': [f'0x{a:x}' for a in released], 'local_rows_kept': foreign}, f'{ctx.cli} next'
 
 
 def cmd_claim(ctx, args):
@@ -4213,6 +4254,27 @@ def pr_body(ctx, task, summary, args, labels, origin):
     return template
 
 
+TITLE_LIMIT = 100
+
+
+def submission_title(functions, override=None):
+    """A short PR title: the count and the family, never the address list (that is in the body).
+    One function keeps its name and address; a batch of one class names the class; a mixed batch
+    says only the count. `--title` replaces it with a single line of the contributor's own."""
+    if override is not None:
+        text = ' '.join(override.split())
+        if not text or len(text) > TITLE_LIMIT or any(ch in override for ch in '\r\n'):
+            raise Stop(USAGE, f'--title must be one line of 1 to {TITLE_LIMIT} characters')
+        return text
+    if len(functions) == 1:
+        return f'Reconstruct {functions[0]["name"]} ({functions[0]["rva"]})'
+    owners = {(r.get('name') or '').rpartition('::')[0] for r in functions}
+    owner = owners.pop() if len(owners) == 1 else ''
+    if owner and re.fullmatch(r'[A-Za-z_][A-Za-z0-9_:<>, ]*', owner) and len(owner) <= 60:
+        return f'Reconstruct {len(functions)} {owner} functions'
+    return f'Reconstruct {len(functions)} functions'
+
+
 def select_tasks(ctx, args):
     """[(dir, task)] for the task names given, or every unsubmitted task whose unit has uncommitted
     changes with --all-dirty; one task when nothing is named, as before."""
@@ -4332,8 +4394,7 @@ def cmd_submit(ctx, args):
     except Offline as exc:
         warnings.append(f'GitHub claims not checked: {exc}')
     body = pr_body(ctx, task, summaries if len(picked) > 1 else summary, args, labels, origin)
-    names = ', '.join(r['name'] for r in summary['functions'])
-    title = f'Reconstruct {names} ({", ".join(r["rva"] for r in summary["functions"])})'
+    title = submission_title(summary['functions'], getattr(args, 'title', None))
     (tdir / 'pr-body.md').write_text(body)
     for w in warnings:
         ctx.say(f'warning: {w}')
@@ -4400,7 +4461,8 @@ def publish_submission(ctx, data, push, files, picked):
             plan += [f'git add {" ".join(unit)}', f'{ctx.cli} preflight --staged --base {base}',
                      f'git commit -m "{title}" -- {" ".join(unit)}']
         plan += [f'git push {push or "<your fork remote>"} {refspec}',
-                 f'gh pr create --repo {ctx.github().repo} --title "{title}" --body-file {body_file}']
+                 f'gh pr create --repo {ctx.github().repo} --title "{title}" --body-file {body_file}'
+                 + ('' if internal else ' --draft')]
         for p in plan:
             ctx.say(f'would run: {p}')
         return (OK if not blockers else FAILED), dict(data, plan=plan), \
@@ -4457,8 +4519,9 @@ def publish_submission(ctx, data, push, files, picked):
                 return OK, dict(data, pull_request=url), 'wait for the project to confirm; watch the pull request'
             number = issue_number(url)
             return OK, dict(data, pull_request=url, draft=True), (
-                f'{ctx.cli} self-review {number} for the fresh-context brief; give it to a new subagent, post its result '
-                f'with {ctx.cli} self-review {number} --post <file> --model <id>, then gh pr ready {number}')
+                f'{ctx.cli} self-review {number} for the fresh-context brief; give it to a new subagent and post its '
+                f'result with {ctx.cli} self-review {number} --post <file> --model <id> (a ready result marks the PR '
+                'ready for review)')
     head = urllib.parse.quote(head, safe=':')
     link = f'https://github.com/{ctx.github().repo}/compare/main...{head}?expand=1'
     ctx.say(f'open this link and paste {body_file} as the description: {link}')
@@ -4573,12 +4636,28 @@ def cmd_self_review(ctx, args):
     data = dict(data, verdict=result.verdict, model=result.model, url=url)
     # `submit` opens contributor PRs as drafts so the bot waits for this review; a ready result hands it over.
     if result.verdict == 'ready' and pull.get('draft'):
-        ready = ctx.run([reader.gh, 'pr', 'ready', str(args.pr), '--repo', reader.repo],
-                        capture_output=True, text=True, timeout=30)
-        data['ready_for_review'] = ready.returncode == 0
-        if ready.returncode:
-            return OK, data, f'gh pr ready {args.pr}'
-        ctx.say('marked ready for review; the bot picks it up on its next pass')
+        try:
+            ready = ctx.run([reader.gh, 'pr', 'ready', str(args.pr), '--repo', reader.repo],
+                            capture_output=True, text=True, timeout=30).returncode == 0
+        except (OSError, subprocess.SubprocessError):
+            ready = False
+        if not ready:
+            # The comment is posted; recover only the missing transition, and only for the reviewed head.
+            try:
+                now = reader.read(endpoint)
+            except (Unavailable, OSError, ValueError, KeyError, TypeError):
+                now = None
+            if now is not None and now['head']['sha'] != head:
+                data['ready_for_review'] = False
+                return OK, data, (f'the PR head moved after the review; review the new head with {ctx.cli} '
+                                  f'self-review {args.pr} before marking it ready')
+            ready = now is not None and not now.get('draft')
+            if not ready:
+                data['ready_for_review'] = False
+                return OK, data, (f'the review is posted but the PR is still a draft: check that its head is still '
+                                  f'{head[:12]}, then gh pr ready {args.pr}')
+        data['ready_for_review'] = True
+        ctx.say('ready for review; the bot picks it up on its next pass')
     elif result.verdict != 'ready':
         return OK, data, f'fix the blocking findings, push once, then {ctx.cli} self-review {args.pr} again'
     return OK, data, None
@@ -4811,6 +4890,8 @@ def parser():
     s.add_argument('--all-dirty', action='store_true',
                    help='every unsubmitted task whose unit has uncommitted changes, in one pull request')
     s.add_argument('--notes-only', action='store_true', help='submit drafts, give-ups or lessons without a matched unit')
+    s.add_argument('--title', help='the PR title, one short line (default: the count and the class, '
+                   'e.g. "Reconstruct 45 NiAVObject functions"; addresses stay in the body)')
     s.add_argument('--dry-run', action='store_true')
     s.add_argument('--base')
     s.add_argument('--drafted-by')

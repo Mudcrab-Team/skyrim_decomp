@@ -1593,18 +1593,33 @@ class FollowUpTests(Base):
             contrib.cmd_go(self.ctx(), contrib.parser().parse_args(['go', f'0x{MAPPED:x}']))
         start.assert_called_once()
 
-    def trim(self, raw, *argv):
+    def trim(self, raw, *argv, close='ok', edit='ok'):
+        """Run `claim --trim` against a fake issue. `close`/`edit`: ok, refused (exit 1, nothing changes),
+        lost (the change lands but the response is lost) or, for edit, clobbered (someone else's text lands)."""
         class TrimGitHub(FakeGitHub):
             def __init__(self, issue):
                 super().__init__()
-                self.issue, self.edited = issue, []
+                self.issue, self.edited = dict(issue), []
 
             def api(self, path):
                 assert path == f'repos/{self.repo}/issues/{self.issue["number"]}', path
-                return self.issue
+                return dict(self.issue)
+
+            def close(self, number, body):
+                self.closed.append(number)
+                if close != 'refused':
+                    self.issue['state'] = 'closed'
+                if close == 'lost':
+                    raise subprocess.TimeoutExpired('gh', 30)
+                return close == 'ok'
 
             def edit_issue(self, number, title, body):
                 self.edited.append((number, title, body))
+                if edit == 'refused':
+                    raise contrib.Stop(contrib.NETWORK, f'gh issue edit #{number} failed')
+                self.issue['body'] = body if edit != 'clobbered' else self.issue['body']
+                if edit == 'lost':
+                    raise contrib.Stop(contrib.NETWORK, f'gh issue edit #{number} failed')
                 return True
 
         gh = TrimGitHub(raw)
@@ -1613,7 +1628,7 @@ class FollowUpTests(Base):
             code = contrib.main(['--json', 'claim', '--trim', str(raw['number']), *argv], ctx=self.ctx(github=gh))
         return code, json.loads(out.getvalue()), gh
 
-    def test_trim_shrinks_an_own_batch_claim_to_what_ships(self):
+    def trim_fixture(self):
         import claims
         data = contrib.inventory(ROOT)
         build = data['target_build_id']
@@ -1622,8 +1637,19 @@ class FollowUpTests(Base):
         raw = {'number': 5, 'title': f'claim: {build} x (2 functions)', 'body': body, 'state': 'open',
                'assignees': [{'login': 'me'}], 'user': {'login': 'me'}, 'html_url': 'https://github.com/x/y/issues/5',
                'updated_at': datetime.now(timezone.utc).isoformat()}
+        return raw, other
+
+    def ledger(self, rows):
+        self.private.mkdir(parents=True, exist_ok=True)
+        (self.private / 'claims.json').write_text(json.dumps(
+            {f'0x{a:x}': {'status': 'published', 'url': f'https://github.com/x/y/issues/{n}'} for a, n in rows.items()}))
+
+    def test_trim_shrinks_an_own_batch_claim_to_what_ships(self):
+        import claims
+        raw, other = self.trim_fixture()
         keep = self.tmp / 'keep.txt'
         keep.write_text(f'# shipped\n0x{MAPPED:x}\n')
+        self.ledger({MAPPED: 5, other: 5})
         code, out, gh = self.trim(raw, '--list', str(keep))
         self.assertEqual(code, contrib.OK, out)
         self.assertEqual((out['action'], out['kept'], out['released']), ('trimmed', 1, [f'0x{other:x}']))
@@ -1633,6 +1659,7 @@ class FollowUpTests(Base):
         self.assertIn(f'0x{MAPPED:x}', text)
         self.assertNotIn(f'0x{other:x}', text)
         self.assertEqual(claims.parse_issue(dict(raw, body=text))['entries'], [(MAPPED, MAPPED + 1)])
+        self.assertEqual(set(contrib.local_claims(self.ctx())), {f'0x{MAPPED:x}'})
 
         code, out, gh = self.trim(raw, f'0x{MAPPED + 2:x}')
         self.assertEqual(code, contrib.USAGE)
@@ -1649,9 +1676,51 @@ class FollowUpTests(Base):
         self.assertIn('not your claim', out['error'])
         self.assertEqual(gh.edited, [])
 
-        keep.write_text('')
-        code, out, gh = self.trim(raw, '--list', str(keep))
-        self.assertEqual((code, out['action'], gh.closed), (contrib.OK, 'closed', [5]))
+    def test_trim_changes_the_ledger_only_after_github_confirms(self):
+        raw, other = self.trim_fixture()
+        keep, empty = self.tmp / 'keep.txt', self.tmp / 'empty.txt'
+        keep.write_text(f'0x{MAPPED:x}\n')
+        empty.write_text('')
+        both = {f'0x{MAPPED:x}', f'0x{other:x}'}
+        for args, kw, code, action in (
+                ((empty,), dict(close='ok'), contrib.OK, 'closed'),
+                ((empty,), dict(close='refused'), contrib.FAILED, None),   # review finding 1
+                ((empty,), dict(close='lost'), contrib.OK, 'closed'),      # landed; no blind repeat
+                ((keep,), dict(edit='refused'), contrib.NETWORK, None),
+                ((keep,), dict(edit='lost'), contrib.OK, 'trimmed'),
+                ((keep,), dict(edit='clobbered'), contrib.FAILED, None)):
+            with self.subTest(**kw, list=args[0].name):
+                self.ledger({MAPPED: 5, other: 5})
+                got, out, gh = self.trim(raw, '--list', str(args[0]), **kw)
+                self.assertEqual(got, code, out)
+                self.assertLessEqual(len(gh.closed) + len(gh.edited), 1)
+                if action is None:
+                    self.assertEqual(set(contrib.local_claims(self.ctx())), both)
+                else:
+                    self.assertEqual(out['action'], action)
+                    self.assertNotIn(f'0x{other:x}', contrib.local_claims(self.ctx()))
+
+    def test_trim_keeps_local_rows_of_another_issue(self):
+        # Review finding 4: a released address whose local row points to another claim stays for reconciliation.
+        raw, other = self.trim_fixture()
+        keep = self.tmp / 'keep.txt'
+        keep.write_text(f'0x{MAPPED:x}\n')
+        self.ledger({MAPPED: 5, other: 9})
+        code, out, _gh = self.trim(raw, '--list', str(keep))
+        self.assertEqual(code, contrib.OK, out)
+        self.assertEqual(out['local_rows_kept'], [f'0x{other:x}'])
+        self.assertIn('issues/9', contrib.local_claims(self.ctx())[f'0x{other:x}']['url'])
+
+    def test_submission_title_is_short(self):
+        rows = [{'name': f'NiAVObject::F{i}', 'rva': f'0x{0x1000 + i:x}'} for i in range(45)]
+        self.assertEqual(contrib.submission_title(rows), 'Reconstruct 45 NiAVObject functions')
+        mixed = rows[:2] + [{'name': 'Function1234', 'rva': '0x1234'}]
+        self.assertEqual(contrib.submission_title(mixed), 'Reconstruct 3 functions')
+        self.assertEqual(contrib.submission_title(rows[:1]), 'Reconstruct NiAVObject::F0 (0x1000)')
+        self.assertEqual(contrib.submission_title(rows, ' Reconstruct  45 getters '), 'Reconstruct 45 getters')
+        for bad in ('', 'two\nlines', 'x' * 101):
+            with self.assertRaises(contrib.Stop):
+                contrib.submission_title(rows, bad)
 
     def test_submit_opens_a_contributor_pr_as_a_draft(self):
         for internal in (False, True):
@@ -1679,7 +1748,12 @@ class FollowUpTests(Base):
                 else:
                     self.assertTrue(out['draft'])
                     self.assertIn('self-review 42', hint)
-                    self.assertIn('gh pr ready 42', hint)
+                    self.assertIn('marks the PR ready', hint)
+                # The dry-run plan shows the same draft flag.
+                with unittest.mock.patch.object(contrib, 'git', side_effect=fake_git):
+                    _code, preview, _hint = contrib.publish_submission(ctx, dict(data, dry_run=True), 'fork', [], [])
+                create = next(p for p in preview['plan'] if p.startswith('gh pr create'))
+                self.assertEqual(create.endswith('--draft'), not internal)
 
     def test_release_closes_only_own_claim_issues(self):
         gh = FakeGitHub({MAPPED: [item('me', 1, 3), item('someone', 1, 4),
