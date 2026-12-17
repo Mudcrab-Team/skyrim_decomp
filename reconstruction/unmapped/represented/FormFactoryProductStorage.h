@@ -27,8 +27,6 @@ class BGSRagdoll;
 class TESNPC;
 class TESQuest;
 class TESRace;
-class TESImageSpaceModifier;
-class TESObjectCELL;
 
 namespace FormFactoryLayout
 {
@@ -47,8 +45,6 @@ namespace FormFactoryLayout
 #include "../../generated/crashlogger_pdb/types/TESNPC.h"
 #include "../../generated/crashlogger_pdb/types/TESQuest_fe66f8e1.h"
 #include "../../generated/crashlogger_pdb/types/TESRace.h"
-#include "../../generated/crashlogger_pdb/types/TESImageSpaceModifier.h"
-#include "../../generated/crashlogger_pdb/types/TESObjectCELL_f81013b3.h"
 }
 
 class BGSFootstep;
@@ -103,8 +99,6 @@ template<> struct ProductLayout<::BGSRagdoll> { using Type = FormFactoryLayout::
 template<> struct ProductLayout<::TESNPC> { using Type = FormFactoryLayout::TESNPC; };
 template<> struct ProductLayout<::TESQuest> { using Type = FormFactoryLayout::TESQuest_fe66f8e1; };
 template<> struct ProductLayout<::TESRace> { using Type = FormFactoryLayout::TESRace; };
-template<> struct ProductLayout<::TESImageSpaceModifier> { using Type = FormFactoryLayout::TESImageSpaceModifier; };
-template<> struct ProductLayout<::TESObjectCELL> { using Type = FormFactoryLayout::TESObjectCELL_f81013b3; };
 
 // CrashLogger represents each primary base as a member. Walk the layout to the
 // TESForm subobject and check its offset against the product's RTTI.
@@ -154,6 +148,4 @@ static_assert(sizeof(FormFactoryProductStorage<::BGSRagdoll>) == 0x1b8, "BGSRagd
 static_assert(sizeof(FormFactoryProductStorage<::TESNPC>) == 0x268, "TESNPC allocation");
 static_assert(sizeof(FormFactoryProductStorage<::TESQuest>) == 0x268, "TESQuest allocation");
 static_assert(sizeof(FormFactoryProductStorage<::TESRace>) == 0x4b8, "TESRace allocation");
-static_assert(sizeof(FormFactoryProductStorage<::TESImageSpaceModifier>) == 0x2e0, "TESImageSpaceModifier allocation");
-static_assert(sizeof(FormFactoryProductStorage<::TESObjectCELL>) == 0x148, "TESObjectCELL allocation");
 }

@@ -6,7 +6,7 @@
 // Adapted bodies: none
 #include "BGSLocationRefType_29e460.h"
 
-// Creates a location reference type on the engine heap. Its constructor is a keyword's with another form type.
+// Creates a location reference type on the engine heap. It is a keyword with another form type.
 template <>
 TESForm* ConcreteFormFactory<BGSLocationRefType, 5>::CreateImpl()
 {
