@@ -1,9 +1,9 @@
 // Source exposure: mixed (community headers; the pinned image listing).
-// Code origin: original; handwritten from target observations with labelled declarations
+// Code origin: original, except the TryLock2ebb20 helper in the header, adapted from the community spin lock as the Adapted bodies line says; handwritten from target observations with labelled declarations
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x2ebb20 TESObjectREFR::Function2ebb20
-// Adapted bodies: none known; the sibling resemblances the origin check reports are listed below.
+// Adapted bodies: TryLock2ebb20 (header) follows the branches and fences of BSSpinLock::Lock from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp (MIT), without its wait loop, as the Character_739380 unit does. The other resemblances the origin check reports are listed below.
 // Sibling source: momusdigital/f3_decomp@f5bac1b src/bsshader/imagespaceshadermenuunpack.cpp:15 resembles NiRefObject::IncRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #include "TESObjectREFR_2ebb20.h"
 

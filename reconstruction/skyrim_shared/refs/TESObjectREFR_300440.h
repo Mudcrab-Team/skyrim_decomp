@@ -4,6 +4,7 @@
 // TESForm, TESForm::formType, TESObjectREFR, TESObjectREFR::data, TESObjectREFR::parentCell, TESObjectREFR::extraList, OBJ_REFR, BSHandleRefObject, DeleteThis, DecRefCount, NiPointer, ObjectRefHandle, DoorTeleportData, DoorTeleportData::linkedDoor, ExtraDataList, ExtraDataList::GetOwner, TESObjectCELL, TESObjectCELL::GetOwner, BGSEncounterZone, BGSEncounterZone::data, ENCOUNTER_ZONE_DATA, ENCOUNTER_ZONE_DATA::zoneOwner, Actor, TESObjectREFR::As: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::GetOwner, TESObjectREFR::GetEncounterZone, ExtraDataList::GetTeleportData: CRASHLOGGER_PDB(59818@2026.10.24)
 // AcquireReferenceByHandle300440, LookupReferenceByHandle300440, RefPointer300440, g_defaultEncounterZone300440, kFurniture, kDoor, kActivator: GUESS(low) STANDIN
+// TESObjectREFR::GetOwner body shape: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 #pragma once
 
 #include <cstddef>
