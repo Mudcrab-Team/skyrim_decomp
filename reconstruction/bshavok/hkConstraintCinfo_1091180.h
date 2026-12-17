@@ -4,6 +4,8 @@
 // hkConstraintCinfo, hkSerializableCinfo, NiStream, NiBinaryStream, NiObject, hkpEntity: EXE_RTTI
 // NiStream::SaveLinkID, NiStream::oStr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkConstraintCinfo::SaveBinary, hkConstraintCinfo::Unk01, Unk02, SaveConstraintData, entityA, entityB, savedValue, hkpEntity::owner, NiBinaryStream::position, NiBinaryStream::writer, WriteToStream, unk*: GUESS(low)
+// hkConstraintCinfo::~hkConstraintCinfo, SetConstraintData, hkpConstraintData: GUESS(low)
+// DestroyConstraintInfo7f51c0, DestroyConstraintInfo10550d0, DestroyConstraintInfo1080cb0, DestroyConstraintInfo10b8bd0, info, data: GUESS(low)
 // Adapted bodies: none
 // WriteToStream resembles the size and count write in CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/N/NiBinaryStream.h:86 to 89 (MIT) (found by the author's similarity scan after drafting; some inline body lines of that header were seen during a declaration search and were not used; nothing was adapted from them)
 // Writer: GUESS(low)
@@ -12,6 +14,7 @@
 
 #include <cstdint>
 
+class hkpConstraintData;
 class NiObject;
 
 class NiBinaryStream
@@ -88,6 +91,8 @@ public:
     virtual void Unk02();                         // 02
     virtual void SaveBinary(NiStream& stream);    // 03
     virtual void SaveConstraintData();            // 04
+
+    void SetConstraintData(hkpConstraintData* data);
 
     // 10
     std::uint32_t savedValue;
