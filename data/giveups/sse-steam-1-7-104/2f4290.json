@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x2f4290",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "fast-float recipe",
+        "swapped order of scaling and zeroing the two components",
+        "both operand orders of the squared-length sum"
+      ],
+      "still_differs": "only the two scratch registers for the x-squared and y-squared temporaries are swapped",
+      "suspected_cause": "a 2D point type with an inline length or normalise member probably fixes the evaluation order",
+      "best_similarity": 87.37,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

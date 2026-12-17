@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x2f3e70",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "a by-value bit helper taking a byte with a byte or 32-bit index",
+        "an 8-bit cast inside the helper",
+        "a bitfield for the cell water flag",
+        "if/else instead of a ternary for the water-height store"
+      ],
+      "still_differs": "the cell water-flag bit is tested straight from memory where the target loads the byte, shifts it and tests the low bit; the loaded-data pointer sits in a different register",
+      "suspected_cause": "the compiler folds every spelling of a one-byte flag test into a memory test; the register swap probably follows from that",
+      "best_similarity": 91.4,
+      "similarity_basis": "aligned matching bytes",
+      "model": "claude-opus-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/2f3e70.cpp"
+      }
+    }
+  ]
+}

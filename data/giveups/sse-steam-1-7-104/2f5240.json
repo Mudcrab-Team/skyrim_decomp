@@ -27,6 +27,26 @@
         "kind": "draft",
         "ref": "drafts/sse-steam-1-7-104/2f5240.cpp"
       }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "an 8-bit bitfield",
+        "a uint8 shift helper",
+        "a bool method on the state",
+        "a uint32 bit helper on a byte field",
+        "a uint32 flags field"
+      ],
+      "still_differs": "the target loads a byte and shifts it; a 32-bit field shifts a dword and byte fields fold into a single byte test",
+      "suspected_cause": "the field type or helper that keeps an 8-bit shift, not found",
+      "best_similarity": 87.1,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

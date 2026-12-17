@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x2dfa60",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the parent-cell world lookup written as a ternary, a world local, and if/else",
+        "a separate parent-cell and fallback branch with an inline world-or-cell helper",
+        "the point copied member-wise, by struct assignment, and with a user-defined assignment"
+      ],
+      "still_differs": "the control flow now matches, but the prologue saves differ (the target saves two registers only inside the branch), the world value is not held in its own saved register, the target duplicates the epilogue on each return path, and the output pointers sit in different registers",
+      "suspected_cause": "register allocation and tail duplication; perhaps a different form of the worldspace local or an inline helper for the editor-location fallback",
+      "best_similarity": 44.44,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

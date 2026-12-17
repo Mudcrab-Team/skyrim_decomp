@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x3000e0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "fast-float recipe",
+        "reading the light value into a local before the call",
+        "the result built as an assignment then +=",
+        "a ternary for the inner value",
+        "a bool range helper",
+        "a named zero constant"
+      ],
+      "still_differs": "the target zeroes and saves a vector register before the first form-type check, ours after it; the near-zero range check compares in the opposite operand order",
+      "suspected_cause": "register allocation and placement of the zero constant across the inlined switch; spelling of the range check unknown",
+      "best_similarity": 75.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

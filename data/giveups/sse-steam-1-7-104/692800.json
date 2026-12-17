@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x692800",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "a speed-table struct with a plain float array",
+        "an 8-byte pair element with a constructor",
+        "a result variable versus early returns",
+        "multiply order"
+      ],
+      "still_differs": "the target zeroes the speed table with a counted loop plus a trailing store; ours always unrolls it into vector stores",
+      "suspected_cause": "the real element type or its constructor is unknown",
+      "best_similarity": 78.72,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

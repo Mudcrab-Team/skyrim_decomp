@@ -28,6 +28,24 @@
         "kind": "draft",
         "ref": "drafts/sse-steam-1-7-104/2e9e40.cpp"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "published draft as base",
+        "an inline helper that sets the result through a bool reference",
+        "a separate inline IsLargeObject helper with its own false local"
+      ],
+      "still_differs": "the actor and marker exits return a false kept in a callee-saved register, where ours returns a constant; the vtable temporary uses a different register",
+      "suspected_cause": "register allocation and return duplication; no source shape found that keeps the false result alive in a register",
+      "best_similarity": 58.33,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

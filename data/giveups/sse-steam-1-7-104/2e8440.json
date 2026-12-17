@@ -27,6 +27,25 @@
         "kind": "draft",
         "ref": "drafts/sse-steam-1-7-104/2e8440.cpp"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "a switch assigning a container local",
+        "an if/else-if chain",
+        "real inheritance casts",
+        "two separate ifs in swapped order"
+      ],
+      "still_differs": "the target computes the address in each branch and keeps an untaken null test at the join; ours merges them or uses conditional moves",
+      "suspected_cause": "the source structure of the container selection, not found",
+      "best_similarity": 69.47,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

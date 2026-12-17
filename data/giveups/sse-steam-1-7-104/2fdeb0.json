@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x2fdeb0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "update-data struct built by a constructor setting all pointer fields to null",
+        "two of the null fields moved out of the constructor into plain assignments",
+        "biped loop as a plain index loop, an enum loop variable, and an inline for-each helper with a keep-going flag"
+      ],
+      "still_differs": "only the first stores that build the animation update data: the target stores the first and last null pointer fields from a zeroed register around a paired vector store of the middle two; ours pairs all four or stores the single fields after the flag bytes",
+      "suspected_cause": "the constructor's member set-up, or which members it initialises, differs, so the zero stores merge or order differently",
+      "best_similarity": 96.3,
+      "similarity_basis": "aligned matching bytes",
+      "model": "claude-opus-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/2fdeb0.cpp"
+      }
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x2e0870",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "early return when not starting",
+        "start branch first",
+        "the topic-info local hoisted to the top or kept in the branch",
+        "an extra speaker local"
+      ],
+      "still_differs": "this and the zero or info value swap callee-saved registers; with the local hoisted the prologue matches but a zeroing instruction lands before the flag test",
+      "suspected_cause": "the order the compiler assigns the shared zero constant, the info local and this to registers",
+      "best_similarity": 61.96,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

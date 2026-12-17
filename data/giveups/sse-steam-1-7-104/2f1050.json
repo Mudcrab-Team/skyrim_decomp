@@ -16,6 +16,25 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the member point by value",
+        "a three-float constructor",
+        "a user copy constructor",
+        "a local copy with the component overwritten, member store before or after the copy"
+      ],
+      "still_differs": "all instructions match but the store of the parameter into the member x is placed after the copy of y and z instead of first",
+      "suspected_cause": "store scheduling; the original statement order or point type was not found",
+      "best_similarity": 67.31,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

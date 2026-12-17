@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x2f6480",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "default-initialising new",
+        "an extra unused parameter",
+        "a sized operator delete",
+        "a static setup helper"
+      ],
+      "still_differs": "code bytes match but the two saved registers sit one slot higher in the target, changing the unwind info",
+      "suspected_cause": "something in the target's exception or new-expression setup claims a second stack slot",
+      "best_similarity": 93.3,
+      "similarity_basis": "aligned matching bytes",
+      "model": "claude-opus-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/2f6480.cpp"
+      }
+    }
+  ]
+}
