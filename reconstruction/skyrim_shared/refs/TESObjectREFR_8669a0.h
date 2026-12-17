@@ -4,7 +4,7 @@
 // TESForm, TESObjectREFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESForm::formType, TESObjectREFR::GetBoundMax, NiPoint3, formFlags, formID, inGameFormFlags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::sub_1407BA9C0, TESObjectREFR::GetScale, Character, Character::GetCachedForwardLength: CRASHLOGGER_PDB(59818@2026.10.24)
-// SlotNN, unk*, kActorCharacter, AsCharacter8669a0: GUESS(low)
+// SlotNN, unk*, kActorCharacter, AsCharacter8669a0, GetReachLength8669a0: GUESS(low)
 #pragma once
 
 #include <cstddef>

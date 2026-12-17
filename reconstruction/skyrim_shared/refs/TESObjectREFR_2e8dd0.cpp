@@ -1,5 +1,5 @@
 // Source exposure: mixed (community headers; the pinned image listing).
-// Code origin: original; handwritten from target observations with labelled declarations
+// Code origin: original, except the header's BaseFormComponent::CanBeMagicTarget body, adapted from the FNV sibling (CC0-1.0); handwritten from target observations with labelled declarations
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x2e8dd0 TESObjectREFR::Function2e8dd0

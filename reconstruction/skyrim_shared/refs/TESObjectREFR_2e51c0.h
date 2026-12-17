@@ -148,8 +148,7 @@ void CreateRefHandle(ObjectRefHandle2e51c0& a_handle, TESObjectREFR* a_ref);
 
 struct ObjectRefHandle2e51c0
 {
-    // forceinline: expanded inline at its call site in the original
-    __forceinline explicit ObjectRefHandle2e51c0(TESObjectREFR* a_ref);
+    explicit ObjectRefHandle2e51c0(TESObjectREFR* a_ref);
     explicit ObjectRefHandle2e51c0(std::uint32_t a_native) :
         native(a_native) {}
     ObjectRefHandle2e51c0(const ObjectRefHandle2e51c0& a_rhs) :
@@ -180,8 +179,7 @@ public:
 };
 static_assert(offsetof(TESObjectREFR, baseObject) == 0x40, "baseObject offset");
 
-// forceinline: the handle constructor is expanded inline at its call site in the original
-__forceinline ObjectRefHandle2e51c0::ObjectRefHandle2e51c0(TESObjectREFR* a_ref)
+inline ObjectRefHandle2e51c0::ObjectRefHandle2e51c0(TESObjectREFR* a_ref)
 {
     if (a_ref && (a_ref->refCount & BSHandleRefObject::kRefCountMask) == 0) {
         native = kNullHandle;

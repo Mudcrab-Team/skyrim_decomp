@@ -8,7 +8,8 @@
 
 namespace
 {
-    float GetReachLength8669a0(TESObjectREFR* ref)
+    // guess: the reach length of a reference, cached for characters, from the bounds otherwise
+    inline float GetReachLength8669a0(TESObjectREFR* ref)
     {
         if (Character* character = AsCharacter8669a0(ref)) {
             return character->GetCachedForwardLength();

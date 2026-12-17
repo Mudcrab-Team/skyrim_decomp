@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x8edcc0",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "the natural class hierarchy without layout attributes",
+        "a full match needs a no-table attribute on the intermediate task class"
+      ],
+      "still_differs": "without that attribute the constructor sequence stores an extra table pointer, so the function is longer",
+      "suspected_cause": "the intermediate class has no table of its own in the original; evidence beyond the byte match is still missing",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes",
+      "model": "claude-opus-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/8edcc0.cpp"
+      }
+    }
+  ]
+}

@@ -4,7 +4,7 @@
 // TESObjectREFR, TESForm, AddChange, ExtraDataList, extraList, BSHandleRefObject, DeleteThis, DecRefCount, NiPointer, ObjectRefHandle, DoorTeleportData, NiPointer::reset, ExtraDataList::SetOwner: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ExtraTeleport::GetLinkedDoor: CRASHLOGGER_PDB(59818@2026.10.24)
 // ExtraDataList::GetTeleportData: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
-// TESObjectREFR::SetOwner: CRASHLOGGER_PDB(59818@2026.10.24)
+// TESObjectREFR::Function300740: GUESS(low); CrashLogger gives this address and 0x300810 the same name and signature (SetOwner), and only one can carry it, so this one keeps a placeholder
 // a_owner: SYMBOLS(fo4-pdb); the TESForm* parameter type
 // kChangeOwnership, gNullHandle, LookupReferenceByHandle, GetLinkedDoor as a free function, AcquireReferenceByHandle, AcquireLinkedDoor, RefPointer300740: GUESS(low) STANDIN
 #pragma once
@@ -100,7 +100,7 @@ class TESObjectREFR :
 public:
     static constexpr std::uint32_t kChangeOwnership = 0x40;
 
-    void SetOwner(TESForm* a_owner);
+    void Function300740(TESForm* a_owner);
 
     std::uint8_t  unk30[0x40];  // 30
     ExtraDataList extraList;    // 70
