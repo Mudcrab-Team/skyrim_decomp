@@ -277,11 +277,50 @@ class DecompilerTests(unittest.TestCase):
                 contrib.cmd_go(self.ctx, args)
             claim.assert_not_called()
 
+    def test_executable_under_program_files_x86_is_staged_without_parentheses(self):
+        steam = self.root / 'Program Files (x86)' / 'Steam'
+        steam.mkdir(parents=True)
+        exe = steam / 'SkyrimSE.exe'
+        exe.write_bytes(b'synthetic image')
+        self.ctx.platform = 'linux'
+        self.assertEqual(d.ghidra_input(self.ctx, exe, self.project), exe)  # only cmd.exe misreads them
+        self.ctx.platform = 'win32'
+        staged = d.ghidra_input(self.ctx, exe, self.project)
+        self.assertEqual(staged.name, 'SkyrimSE.exe')
+        self.assertFalse(d.unsafe_for_batch(staged.relative_to(self.root)))
+        self.assertEqual(staged.read_bytes(), b'synthetic image')
+        plain = self.root / 'SkyrimSE.exe'
+        plain.write_bytes(b'synthetic image')
+        self.assertEqual(d.ghidra_input(self.ctx, plain, self.project), plain)
+
+    def test_checkout_with_parentheses_stops_before_any_download(self):
+        self.ctx.platform = 'win32'
+        with patch.object(d, 'install') as install:
+            with self.assertRaisesRegex(contrib.Stop, 'parentheses'):
+                d.setup_locked(self.ctx, 'synthetic.exe', self.root / 'copy (2)' / 'project', False)
+            install.assert_not_called()
+        with patch.object(d, 'identity', return_value=('synthetic.exe', self.project)), \
+                patch.object(d, 'resource_problem', return_value=None), \
+                patch.object(d, 'check_batch_paths', side_effect=contrib.Stop(contrib.USAGE, 'synthetic reason')):
+            self.assertIn('synthetic reason', d.recommended_setup(self.ctx)['reason'])
+
+    def test_analysis_failing_within_seconds_is_reported_by_setup(self):
+        started = {'state': 'starting', 'pid': 1234, 'project': str(self.project)}
+        d.write_json(self.project / 'state.json', dict(state='failed', phase='see-private-log', elapsed_seconds=0.3))
+        result = d.early_outcome(self.project, started)
+        self.assertEqual(result['state'], 'failed')
+        self.assertIn('0.3 s', result['reason'])
+        self.assertIn('analysis.log', result['reason'])
+        d.write_json(self.project / 'state.json', dict(state='running', phase='analysis', pid=1234, started=0))
+        with patch.object(d, 'process_alive', return_value=True):
+            self.assertEqual(d.early_outcome(self.project, started), started)
+
     def test_background_setup_is_idempotent(self):
         worker = Mock(pid=1234)
         with patch.object(d, 'identity', return_value=('synthetic.exe', self.project)), \
                 patch.object(d, 'install'), patch.object(contrib, 'public_names', return_value={}), \
                 patch.object(d.subprocess, 'Popen', return_value=worker) as start, \
+                patch.object(d, 'EARLY_FAILURE_SECONDS', 0), \
                 patch.object(d, 'process_alive', return_value=True):
             self.assertEqual(d.setup(self.ctx)['state'], 'starting')
             self.assertEqual(d.setup(self.ctx)['state'], 'starting')
