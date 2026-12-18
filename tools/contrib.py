@@ -1880,9 +1880,11 @@ def licence_url(vsman):
 
 
 # Windows Installer ignores LongPathsEnabled: `msiexec /a` fails (1603, Error 1304) once a file's full
-# path passes 259 characters (MAX_PATH less its terminator). The longest file path under an installed
-# toolchain root of the pinned toolset and SDK is 213 characters (a .winmd under Windows Kits\10\
-# References, measured on a Windows install), and vsdownload.py unpacks into <dest>\unpack first.
+# path passes 259 characters (MAX_PATH less its terminator). On Windows vsdownload.py runs msiexec into
+# <dest>\unpack with the same relative layout it keeps. The longest file there is 213 characters: a
+# localized CommunicationBlockingContract .xml under Windows Kits\10\References, measured on an installed
+# pinned toolchain. That count misses the folders vsdownload.py deletes after unpacking, so a full system
+# SDK 10.0.26100 install was measured as well: also 213 under Windows Kits\10, 119 under Microsoft SDKs.
 MSI_MAX_PATH = 259
 SDK_LONGEST_RELATIVE_PATH = 213
 
@@ -2125,7 +2127,8 @@ def cmd_setup(ctx, args):
     if getattr(args, 'decompiler', True):
         import contrib_decompiler
         decompiler = contrib_decompiler.recommended_setup(ctx, args.no_install)
-        detail = (decompiler['reason'] + f'; run {ctx.cli} --yes setup later to retry'
+        detail = (decompiler.get('reason', f'decompiler {decompiler["state"]}; see the private decompiler logs')
+                  + f'; run {ctx.cli} --yes setup later to retry'
                   if decompiler['state'] in ('skipped', 'failed') else
                   f'private background analysis; rerun {ctx.cli} setup --no-self-test for progress')
         step('decompiler', decompiler['state'], detail)

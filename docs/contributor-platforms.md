@@ -66,7 +66,9 @@ CPUs, Ghidra 12.2, Temurin 25.0.1) completed analysis in **688 seconds** with a 
 `peak_rss_bytes` of **17,920,671,744 (16.7 GiB)**: `java` sat at its 16 GiB heap cap with 1.5 GiB of
 system RAM left. The helper's 18 GiB available-RAM gate held for that run. Expect memory pressure
 near the cap, and do not close applications just to squeeze under the gate.
-Native Linux decompiler runs remain **unverified**.
+Native Linux decompiler runs remain **unverified**. Offline tests cover archive hashes, installation
+reuse, platform/native-build selection, checkpoints, OOM rejection, private pack layout and
+publication rejection; those tests do not establish another OS run.
 
 <a id="windows-setup-paths"></a>
 
@@ -84,6 +86,4 @@ Two path limits on native Windows, both checked by the helper before the slow st
   default Steam library (`C:\Program Files (x86)\...`) is imported from a hard link, or a copy if the
   link fails, kept under the private project only for the import. A checkout or `TEMP` folder with
   parentheses stops setup with a message. An analysis that fails within its first seconds is
-  reported by `setup` as `failed`, not `starting`. Offline tests cover
-archive hashes, installation reuse, platform/native-build selection, checkpoints, OOM rejection,
-private pack layout and publication rejection; those tests do not establish another OS run.
+  reported by `setup` as `failed`, not `starting`, with the private `analysis.log` and `worker.log`.

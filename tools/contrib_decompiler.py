@@ -483,7 +483,8 @@ def early_outcome(project, started):
         if state['state'] in ('failed', 'interrupted'):
             return dict(started, state='failed',
                         reason=f'the analysis stopped after {state.get("elapsed_seconds", 0)} s; '
-                               f'see the private log {project / "analysis.log"}')
+                               f'see the private logs {project / "analysis.log"} (Ghidra) and '
+                               f'{project / "worker.log"} (helper)')
         if state['state'] == 'ready' or state.get('phase') == 'analysis':
             break
         time.sleep(0.5)

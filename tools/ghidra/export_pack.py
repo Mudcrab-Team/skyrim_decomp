@@ -565,7 +565,7 @@ def project_locator(project_dir):
     (Windows) or symlink elsewhere. The project itself stays where it is."""
     resolved = Path(project_dir).resolve()
     if not any(part.startswith('.') for part in resolved.parts[1:]):
-        yield str(project_dir)
+        yield str(resolved)  # the path checked, so a relative or linked path cannot reintroduce a dot
         return
     with tempfile.TemporaryDirectory(prefix='sr-ghidra-') as temp:
         alias = Path(temp) / 'project'

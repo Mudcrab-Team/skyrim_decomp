@@ -304,16 +304,41 @@ class DecompilerTests(unittest.TestCase):
                 patch.object(d, 'check_batch_paths', side_effect=contrib.Stop(contrib.USAGE, 'synthetic reason')):
             self.assertIn('synthetic reason', d.recommended_setup(self.ctx)['reason'])
 
-    def test_analysis_failing_within_seconds_is_reported_by_setup(self):
+    def test_early_outcome_reports_failure_and_stops_waiting_once_analysis_runs(self):
         started = {'state': 'starting', 'pid': 1234, 'project': str(self.project)}
         d.write_json(self.project / 'state.json', dict(state='failed', phase='see-private-log', elapsed_seconds=0.3))
         result = d.early_outcome(self.project, started)
         self.assertEqual(result['state'], 'failed')
         self.assertIn('0.3 s', result['reason'])
         self.assertIn('analysis.log', result['reason'])
+        self.assertIn('worker.log', result['reason'])  # helper failures before Ghidra land there
         d.write_json(self.project / 'state.json', dict(state='running', phase='analysis', pid=1234, started=0))
         with patch.object(d, 'process_alive', return_value=True):
             self.assertEqual(d.early_outcome(self.project, started), started)
+
+    def test_setup_reports_a_worker_that_dies_at_once(self):
+        with patch.object(d, 'identity', return_value=('synthetic.exe', self.project)), \
+                patch.object(d, 'install'), patch.object(contrib, 'public_names', return_value={}), \
+                patch.object(d.subprocess, 'Popen', return_value=Mock(pid=1234)), \
+                patch.object(d, 'process_alive', return_value=False):
+            result = d.setup(self.ctx)
+        self.assertEqual(result['state'], 'failed')
+        self.assertIn('worker.log', result['reason'])
+
+    def test_ordinary_setup_shows_a_failed_decompiler_reason(self):
+        failed = {'state': 'failed', 'reason': 'the analysis stopped after 0.3 s'}
+        with patch.object(d, 'recommended_setup', return_value=failed):
+            code, data, _ = self.ordinary_setup()
+        self.assertEqual(code, contrib.OK)
+        detail = next(s['detail'] for s in data['steps'] if s['step'] == 'decompiler')
+        self.assertIn('stopped after 0.3 s', detail)
+        self.assertIn('setup later to retry', detail)
+        # A state read from state.json while another process holds the lock carries no reason.
+        with patch.object(d, 'recommended_setup', return_value={'state': 'failed'}):
+            code, data, _ = self.ordinary_setup()
+        self.assertEqual(code, contrib.OK)
+        self.assertIn('private decompiler logs', next(s['detail'] for s in data['steps']
+                                                      if s['step'] == 'decompiler'))
 
     def test_background_setup_is_idempotent(self):
         worker = Mock(pid=1234)
