@@ -160,8 +160,8 @@ which over-reports for functions that never touch the flagged declaration.
   `findings/sibling-symbol-files.md`. The maintainer permits units to take names from them
   (`docs/authorizations.md`, Notes; widened for some of them on 2026-11-22): such a name carries
   `SYMBOLS(<source-id>)`, as AGENTS.md "Keep private inputs private" lists. Names from meh321's
-  Address Library database are also permitted, cited as used with the author's permission
-  (`docs/authorizations.md`, 2026-11-12).
+  Address Library database are also permitted, cited as "used with the author's permission as
+  reported by the maintainer" (`docs/authorizations.md`, 2026-11-12).
 - **Line information.** Not established: no finding records whether the image embeds source
   line numbers. It does not matter for the process, because every edit is recompiled and
   compared; treat a layout change in a unit as [checked] all the same.
