@@ -2462,6 +2462,9 @@ def giveup_notice(ctx, rvas, cap=10):
 def claim_trim(ctx, args):
     """Shrink one of your own claim issues to the functions you keep; the rest go back to the pool."""
     number = args.trim
+    if getattr(args, 'classes', None) or getattr(args, 'ranges', None):
+        raise Stop(USAGE, '--trim keeps the RVAs you list; it does not take --class or --range',
+                   f'{ctx.cli} claim --trim {number} --list <rvas you ship>')
     if not getattr(args, 'rva', None) and not getattr(args, 'lists', None):
         raise Stop(USAGE, 'name the RVAs to keep (positional or --list FILE); an empty list file releases all of them',
                    f'{ctx.cli} claim --trim {number} --list <rvas you ship>')
@@ -2522,6 +2525,10 @@ def claim_trim(ctx, args):
         if len(plans) != 1:
             raise Stop(USAGE, 'the trimmed claim does not fit one issue')
         title, text, _chunk = plans[0]
+        # A trimmed part of a split claim stays a part, so its siblings still read as one batch.
+        part = re.search(r' \(part [0-9]+ of [0-9]+\)$', raw.get('title') or '')
+        if part:
+            title += part.group(0)
         failure = None
         try:
             gh.edit_issue(number, title, text)
@@ -2550,7 +2557,7 @@ def claim_trim(ctx, args):
     if foreign:
         ctx.say(f'kept {len(foreign)} local claim row(s) that point to another issue: ' + ', '.join(foreign[:10]))
     if (ctx.private / 'claims.json').exists():
-        (ctx.private / 'claims.json').write_text(json.dumps(claims, indent=2) + '\n')
+        (ctx.private / 'claims.json').write_text(json.dumps(claims, indent=2, sort_keys=True) + '\n')
     ctx.say(f'{action} #{number}: kept {len(keep)}, released {len(released)}')
     return OK, {'claim': item['url'], 'action': action, 'kept': len(keep),
                 'released': [f'0x{a:x}' for a in released], 'local_rows_kept': foreign}, f'{ctx.cli} next'
@@ -4697,8 +4704,18 @@ def cmd_go(ctx, args):
             task = json.loads(path.read_text())
             if not task.get('contrib', {}).get('practice') and not task['contrib'].get('submitted'):
                 ctx.say(f'resuming {task["task_id"]} ({task["compiled"]})')
-                return OK, {'task': task['task_id'], 'unit': task['contrib']['unit'], 'resumed': True}, \
-                    f'edit {task["compiled"]}, then {ctx.cli} compare {task["task_id"]}'
+                # A task whose last compare passed is ready to ship, not to edit (docs/go.md step 4);
+                # submit's dry run still refuses it if the unit changed since that compare.
+                try:
+                    last = json.loads((path.parent / 'last-compare.json').read_text())
+                    passed = bool(last['functions']) and all(r['result'] == 'pass' for r in last['functions'])
+                except (OSError, ValueError, KeyError, TypeError):
+                    passed = False
+                data = {'task': task['task_id'], 'unit': task['contrib']['unit'], 'resumed': True, 'passed': passed}
+                if passed:
+                    return OK, data, (f'{ctx.cli} submit {task["task_id"]} --dry-run, then submit it and post its '
+                                      'self-review (docs/go.md steps 8 and 9)')
+                return OK, data, f'edit {task["compiled"]}, then {ctx.cli} compare {task["task_id"]}'
         # `go` teaches the loop on one function; after a submitted function, work comes in families
         # (one claim issue and one pull request per batch, docs/go.md steps 5 to 9).
         submitted = sum(1 for path in task_files(ctx)

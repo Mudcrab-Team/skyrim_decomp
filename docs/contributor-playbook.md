@@ -290,8 +290,8 @@ The full rows are in [code-rules.md](code-rules.md) and [contributor-lessons.md]
   lock, not a verdict.
 - It skips draft PRs. `submit` opens yours as a draft and `self-review --post` marks it ready once
   the result is `ready`, so the bot never sees it without one. A PR you open by hand: open it as a
-  draft too. Each switch from draft to ready re-runs the PR checks on the same head (a few minutes
-  of CI), so mark it ready once, after the review is posted.
+  draft too. CI does not compile a draft: the CI hash runs when the PR is marked ready, so your
+  local `compare` is the only byte check until then. Mark it ready once, after the review is posted.
 - Its "merged and recorded" list also names functions it re-verified because your PR touched a
   header they include. Count your own functions from your units' address lines.
 - After you merge `main` into the branch, your self-review is stale until a ready one names the new

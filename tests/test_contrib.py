@@ -1568,7 +1568,26 @@ class FollowUpTests(Base):
                 unittest.mock.patch.object(contrib, 'cmd_claim') as claim:
             code, data, nxt = contrib.cmd_go(self.ctx(), args)
         self.assertTrue(data['resumed'])
+        self.assertFalse(data['passed'])
+        self.assertIn('compare contrib-a', nxt)
         claim.assert_not_called()
+
+    def test_go_sends_a_passed_first_function_to_submit(self):
+        # docs/go.md step 4: a first function that passes ships as its own PR, so `go` must not say "edit".
+        d = self.private / 'tasks' / 'contrib-a'
+        d.mkdir(parents=True)
+        (d / 'task.json').write_text(json.dumps({'task_id': 'contrib-a', 'compiled': 'reconstruction/forms/A.cpp',
+                                                 'contrib': {'practice': False, 'unit': ['x']}}))
+        args = contrib.parser().parse_args(['go'])
+        for results, passed in ((['pass'], True), (['pass', 'fail'], False), ([], False)):
+            with self.subTest(results=results):
+                (d / 'last-compare.json').write_text(json.dumps({'functions': [{'result': r} for r in results]}))
+                with unittest.mock.patch.object(contrib, 'cmd_setup', return_value=(0, {}, None)), \
+                        unittest.mock.patch.object(contrib, 'cmd_claim') as claim:
+                    code, data, nxt = contrib.cmd_go(self.ctx(), args)
+                self.assertEqual((code, data['resumed'], data['passed']), (contrib.OK, True, passed))
+                self.assertIn('submit contrib-a --dry-run' if passed else 'compare contrib-a', nxt)
+                claim.assert_not_called()
 
     def test_go_sends_a_returning_contributor_to_a_batch(self):
         d = self.private / 'tasks' / 'contrib-a'
@@ -1660,6 +1679,22 @@ class FollowUpTests(Base):
         self.assertNotIn(f'0x{other:x}', text)
         self.assertEqual(claims.parse_issue(dict(raw, body=text))['entries'], [(MAPPED, MAPPED + 1)])
         self.assertEqual(set(contrib.local_claims(self.ctx())), {f'0x{MAPPED:x}'})
+        saved = (self.private / 'claims.json').read_text()
+        self.assertEqual(saved, json.dumps(json.loads(saved), indent=2, sort_keys=True) + '\n')
+
+        # A part of a split claim keeps its "(part i of n)" suffix.
+        part = dict(raw, title=raw['title'] + ' (part 2 of 3)')
+        code, out, gh = self.trim(part, '--list', str(keep))
+        self.assertEqual(code, contrib.OK, out)
+        self.assertTrue(gh.edited[0][1].endswith(' (part 2 of 3)'), gh.edited[0][1])
+
+        # --trim keeps listed RVAs only; a class or range selector is refused before any GitHub call.
+        for selector in (['--class', 'NiAVObject'], ['--range', f'0x{MAPPED:x}-0x{MAPPED + 16:x}']):
+            with self.subTest(selector=selector[0]):
+                code, out, gh = self.trim(raw, '--list', str(keep), *selector)
+                self.assertEqual(code, contrib.USAGE)
+                self.assertIn('--class or --range', out['error'])
+                self.assertEqual((gh.edited, gh.closed), ([], []))
 
         code, out, gh = self.trim(raw, f'0x{MAPPED + 2:x}')
         self.assertEqual(code, contrib.USAGE)
