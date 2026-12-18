@@ -134,6 +134,11 @@ what you ship, so the rest goes back to the pool:
 A claim lapses 24 hours after your last activity on it. Once `submit` has opened the PR, the PR itself
 holds the functions it lists (its body carries a claim block) until it is merged or closed.
 
+`./sr next` hides functions that another person's live claim holds, but it reads the claims from a
+cache up to 10 minutes old, so a function claimed in the last few minutes can still be offered. Every
+contributor also sees the same ranking, so two agents can pick the same functions at the same time.
+Both are reasons to claim before you explore.
+
 ## 7. Match one, then the rest
 
 Start from the claim issue's own list (`gh issue view <N>`), not your candidate list: an address
@@ -211,6 +216,21 @@ keep up with.
   self-review for the new head.
 - Questions or findings for maintainers go in a **new issue** ([how](contributing-agent.md#getting-help)),
   not a PR comment.
+
+### When the bot is slow or down
+
+First check that your current head has a `ready` self-review: without one the PR stays a draft and
+the bot skips it. The bot and its second host run on maintainers' machines, so they can be down. It is
+down when the bot's comment on your PR has not changed for well over an hour while new heads wait,
+and other PRs show the same. Then:
+
+- Your PR waits and loses nothing. Credit arrives when it merges.
+- Do not compare or accept by hand.
+- Keep drafting the next batch instead of waiting. Release claims you will not use.
+- Mention it once under "Bottlenecks" with your wait time. Do not promise times.
+
+A maintainer's bot assigns itself to the PR it works on. That is the maintainer's review claim on the
+PR; it is separate from your function claims and changes nothing for you.
 
 ## 11. Keep going, or stop
 
