@@ -56,6 +56,31 @@ class DependentChecks(unittest.TestCase):
                 dict(source=dict(compiled=unit, translation_unit=closure),
                      runs=[{'report': dict(contract_version=2, function={'symbol': fx.FUNCTION})}]))
 
+    def commit_all(self):
+        self.git('init', '-q')
+        self.git('add', '.')
+        self.git('-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-qm', 'toy')
+
+    def test_a_clean_checkout_at_head_is_used_in_place_and_an_edited_one_is_copied(self):
+        self.commit_all()
+        self.assertTrue(dependents.checkout_is(self.ctx, 'HEAD'))
+        with tempfile.TemporaryDirectory() as work, dependents.source_tree(self.ctx, 'HEAD', Path(work)) as root:
+            self.assertEqual(root, self.repo)
+        self.write(self.other, 'int Unrelated = 2;\n')
+        self.assertFalse(dependents.checkout_is(self.ctx, 'HEAD'))
+        self.assertFalse(dependents.checkout_is(self.ctx, 'no-such-revision'))
+        with tempfile.TemporaryDirectory() as work, dependents.source_tree(self.ctx, 'HEAD', Path(work)) as root:
+            self.assertNotEqual(root, self.repo)
+            self.assertEqual((root / self.other).read_text(), 'int Unrelated = 1;\n')
+
+    def test_a_failed_archive_names_what_git_said(self):
+        self.commit_all()
+        self.write(self.other, 'int Unrelated = 2;\n')
+        with tempfile.TemporaryDirectory() as work, self.assertRaises(Exception) as caught:
+            with dependents.source_tree(self.ctx, 'HEAD~5', Path(work)):
+                pass
+        self.assertIn('HEAD~5', str(caught.exception))
+
     def test_staged_preflight_rechecks_transitive_includes_and_deduplicates_the_compile(self):
         self.git('init', '-q')
         self.git('add', '--', 'reconstruction')

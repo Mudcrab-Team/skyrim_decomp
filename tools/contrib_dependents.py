@@ -12,24 +12,51 @@ from check_source_digest import include_closure, source_digest_cache
 from contrib_validation import accepted_records
 
 
+def checkout_is(ctx, head):
+    """True when `head` is the checkout's own commit and its reconstruction/ has no edit or new file.
+
+    Then the checkout already holds exactly that tree, and copying it out (minutes for the whole
+    folder) is not needed.
+    """
+    def run(*argv):
+        done = subprocess.run(['git', *argv], cwd=ctx.repo, capture_output=True, text=True)
+        return done.stdout.strip() if done.returncode == 0 else None
+    wanted = run('rev-parse', '--verify', '--quiet', f'{head}^{{commit}}')
+    return (wanted is not None and wanted == run('rev-parse', '--verify', 'HEAD^{commit}')
+            and run('status', '--porcelain', '--untracked-files=all', '--', 'reconstruction') == '')
+
+
 @contextmanager
 def source_tree(ctx, head, work):
     from sparse_checkouts import active
     from contrib import git
 
-    if head is None and not active(ctx.repo):
+    if not active(ctx.repo) and (head is None or checkout_is(ctx, head)):
         yield ctx.repo
         return
     root = work / 'source'
     root.mkdir()
     # Read the immutable index tree, including files omitted by a sparse working checkout.
     revision = head or git(ctx, 'write-tree')
-    with subprocess.Popen(['git', 'archive', revision, 'reconstruction'], cwd=ctx.repo,
-                          stdout=subprocess.PIPE, stderr=subprocess.PIPE) as proc:
-        with tarfile.open(fileobj=proc.stdout, mode='r|') as archive:
-            archive.extractall(root, filter='data')
-        if proc.wait():
-            raise ValueError('could not read reconstruction from the index tree')
+    # stderr goes to a file: an undrained pipe can fill while stdout is still being read, and then
+    # neither git nor tarfile moves (#2123).
+    with tempfile.TemporaryFile() as errors:
+        with subprocess.Popen(['git', 'archive', revision, 'reconstruction'], cwd=ctx.repo,
+                              stdout=subprocess.PIPE, stderr=errors) as proc:
+            unreadable = None
+            try:
+                with tarfile.open(fileobj=proc.stdout, mode='r|') as archive:
+                    archive.extractall(root, filter='data')
+            except tarfile.ReadError as exc:
+                # Usually git printed no archive (a bad revision, say); its own message below says why.
+                unreadable = exc
+            failed = proc.wait()
+        if unreadable and not failed:
+            raise unreadable
+        if failed:
+            errors.seek(0)
+            tail = errors.read()[-400:].decode('utf-8', 'replace').strip()
+            raise ValueError('could not read reconstruction from the index tree' + (f': {tail}' if tail else ''))
     if head is None:
         # The index supplies omitted sparse files. The actual working edits take precedence.
         unstaged = git(ctx, 'diff', '--name-only', '--no-renames', '-z', '--', 'reconstruction/')
