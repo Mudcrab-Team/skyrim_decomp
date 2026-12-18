@@ -377,7 +377,13 @@ def stderr_tail(raw, limit=160):
     lines = [l.strip() for l in raw.decode(errors='replace').splitlines() if l.strip()]
     if not lines:
         return ''
-    text = re.sub(r'(?:[A-Za-z]:)?[\\/][^\s\'"]+', '<path>', lines[-1])
+    return safe_line(lines[-1], limit)
+
+
+def safe_line(text, limit=160):
+    """One line of the bot's own error text with host paths and long hex runs replaced, for a PR status."""
+    text = ' '.join(str(text).split())
+    text = re.sub(r'(?:[A-Za-z]:)?[\\/][^\s\'"]+', '<path>', text)
     text = re.sub(r'[0-9a-fA-F]{16,}', '<hex>', text)
     return text[:limit]
 
@@ -403,7 +409,15 @@ class HeadMoved(Waiting):
 
 
 class HostFailure(Stop):
-    """A verifier host did not complete a compare. Repeats of it on one head back off and are said once."""
+    """A verifier host did not complete a compare. Repeats of it on one head back off and are said on the PR.
+
+    `public` is the part a PR status may show: the bot's own wording (stage, exit code, task name). The full
+    message can carry a tool's last stderr line, which stays in the service log only.
+    """
+
+    def __init__(self, message, public=None):
+        super().__init__(message)
+        self.public = message if public is None else public
 
 
 class GhFailure(Stop):
@@ -698,6 +712,25 @@ BOT_ERROR_COMMENT = ('The bot hit an internal error while checking this head. Th
 HOST_FAILURE_COMMENT = ('A verifier host did not complete the comparison of this head several times in a row. '
                         'This is a fault of the bot\'s own machine, not a finding about the PR; nothing was merged. '
                         'The bot retries with a growing delay, and re-checks at once on a new push.')
+# The same host failure this many times in a row on one head and bot revision stops its retries until a push or a
+# deploy, like the bot-error breaker: retrying forever with the same result only held the PR and its claim (#3048).
+HOST_BREAKER_THRESHOLD = FAILURE_THRESHOLD + 4
+HOST_BREAKER_COMMENT = ('A verifier host failed the comparison of this head the same way several times in a row, so '
+                        'this bot has stopped retrying it and given the PR back. This is a fault of the bot\'s own '
+                        'machine, not a finding about the PR; nothing was merged. Another bot host may take it, a '
+                        'deploy of the bot retries it, and a new push is checked again at once.')
+
+
+def host_failure_text(comment, exc, record):
+    """A host-failure sticky that says why: the bot's own wording of the failure (`HostFailure.public`, host paths
+    and hashes removed, never a tool's stderr), how often it happened in a row and, while the bot still retries,
+    about when it tries next (#3048)."""
+    reason = safe_line(getattr(exc, 'public', None) or type(exc).__name__, 200).replace('`', "'")
+    lines = [comment, '', f'- Reason: `{reason}`', f'- Same failure {record["count"]} times in a row']
+    if comment is HOST_FAILURE_COMMENT:
+        at = time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime(record['next']))
+        lines.append(f'- Next try: about {at}')
+    return '\n'.join(lines)
 
 
 def conflict_cleared(state, pr):
@@ -4255,7 +4288,8 @@ class Bot:
                           'packs', listing, '--no-evidence-tables'], cwd=self.tree,
                          timeout=pack_export_timeout(len(lines)), own_group=True)
         except (Stop, subprocess.TimeoutExpired) as exc:
-            raise HostFailure(f'pack export did not complete ({type(exc).__name__}{": " + str(exc) if isinstance(exc, Stop) and str(exc) else ""})')
+            raise HostFailure(f'pack export did not complete ({type(exc).__name__}{": " + str(exc) if isinstance(exc, Stop) and str(exc) else ""})',
+                              public=f'pack export did not complete ({type(exc).__name__})')
         if before_attempts:
             before_attempts()
         out, why = {}, {}
@@ -4305,7 +4339,8 @@ class Bot:
                 # failure looks the same in the service log.
                 lines = [l for l in done.stderr.decode(errors='replace').splitlines() if l.strip()]
                 raise HostFailure(f'verifier host did not complete (exit {code}, {tid_of(task)}): '
-                           f'{(lines[-1] if lines else "no error text")[:200]}')
+                                  f'{(lines[-1] if lines else "no error text")[:200]}',
+                                  public=f'verifier host did not complete (exit {code}, {tid_of(task)})')
             info = json.loads((task / 'task.json').read_text())
             if code in (REFUSED_INCLUDE_EXIT, COMPILE_FAILED_EXIT):
                 # Include and compile failures are findings about the unit and have no comparator report.
@@ -4347,11 +4382,15 @@ class Bot:
                         continue
                     isolated = retry / 'attempts/001' / f'0x{rva:x}' / 'report.json'
                     try:
-                        passed = json.loads(isolated.read_text()).get('result') == 'pass'
+                        report = json.loads(isolated.read_text())
                     except (OSError, ValueError):
-                        passed = False
-                    if not passed:
-                        raise HostFailure(f'isolated verifier compare returned no pass ({retry.name})')
+                        raise HostFailure(f'isolated verifier compare wrote no report ({retry.name})') from None
+                    if report.get('result') != 'pass':
+                        # A finished comparison that did not pass is a result about the unit, not a host fault
+                        # (#3048): it stays this function's failure, with the isolated compare's own reason.
+                        why[rva] = host_category(report.get('reason') or 'differs')
+                        shutil.rmtree(retry, ignore_errors=True)
+                        continue
                     # The isolated task owns this function's evidence for review and record building.
                     info['functions'].remove(fn)
                     (task / 'task.json').write_text(json.dumps(info, indent=2) + '\n')
@@ -4941,13 +4980,35 @@ class Bot:
                 raise
             except Stop as exc:
                 state = State(directory, number, head)  # process may have rewritten it
-                record = failure_record(state.get('failure'), f'{type(exc).__name__}: {exc}',
+                # A head blocked under an older revision runs again after a deploy; its count starts afresh, so
+                # one more failure does not trip the host breaker at once.
+                previous = state.get('failure')
+                if state.get('blocked') == 'bot-error':
+                    previous = None
+                    state.drop('blocked')
+                    state.drop('bot_error')
+                record = failure_record(previous, f'{type(exc).__name__}: {exc}',
                                         now if now is not None else time.time())
-                if (isinstance(exc, HostFailure) and record['count'] >= FAILURE_THRESHOLD and not record['posted']
-                        and not self.dry_run):
+                if isinstance(exc, HostFailure) and record['count'] >= FAILURE_THRESHOLD and not self.dry_run:
                     meta = dict(head=head, kind='host-failure',
                                 code=(self.code_sha if self.code_sha != 'unknown' else None))
-                    self.say(number, sticky_body(head, HOST_FAILURE_COMMENT, meta=meta))
+                    if record['count'] >= HOST_BREAKER_THRESHOLD:
+                        # Stop retrying the same result; release_idle_claims then gives the PR back (#3048).
+                        state.set('failure', record)
+                        state.set('bot_error', dict(signature=error_signature(exc), count=record['count'],
+                                                    code=self.code_sha))
+                        state.set('blocked', 'bot-error')
+                        print(f'{stamp()} pr {number}: BLOCKED host-failure head {head[:8]} after {record["count"]} '
+                              f'identical failures, no more retries until a new head or a deploy: {exc}',
+                              file=sys.stderr, flush=True)
+                        try:
+                            self.say(number, sticky_body(head, host_failure_text(HOST_BREAKER_COMMENT, exc, record),
+                                                         meta=meta))
+                        except (Stop, subprocess.SubprocessError, OSError):
+                            pass  # the block stands; the comment is only a courtesy
+                        return None
+                    # Said on every retry past the threshold, so the count and the next try stay current.
+                    self.say(number, sticky_body(head, host_failure_text(HOST_FAILURE_COMMENT, exc, record), meta=meta))
                     record['posted'] = True
                 state.set('failure', record)
                 if not isinstance(exc, (HostFailure, Waiting)) and self.count_error(pr, state, exc):
@@ -7234,17 +7295,34 @@ def pollable(prs, maintainers):
             and pr['baseRefName'] == 'main' and not pr['isDraft']]
 
 
-def release_idle_claims(bot, prs, directory, inflight, leak_policy, gh):
-    """Give back the claim on every PR the bot has finished with and that now waits on its author.
+def idle_on_failure(bot, pr, state, now):
+    """True when the bot holds this head but is doing nothing with it: blocked by the breaker, or waiting out the
+    backoff after repeated identical failures (#3048).
+
+    Kept, such a claim only stops the other bot from trying a host that may work, and counts against this bot's
+    claim cap. The poll takes the claim again when the retry is due.
+    """
+    blocked = getattr(bot, 'bot_error_blocked', None)
+    if blocked is not None and blocked(pr):
+        return True
+    ledger = state.get('failure') or {}
+    return ledger.get('count', 0) >= FAILURE_THRESHOLD and ledger.get('next', 0) > now
+
+
+def release_idle_claims(bot, prs, directory, inflight, leak_policy, gh, now=None):
+    """Give back the claim on every PR the bot has finished with or is not working on.
 
     A head that is settled (a conflict, a failed precheck, a leak or a review finding all end there) needs
     nothing from the bot until the author pushes, so its claim only eats into the operator's cap and starves
     intake of PRs that do need work. The author's push makes the head unsettled and the normal path claims it
-    again. Returns the released PR numbers; a gh failure stops the pass and backs the bot off.
+    again. A head blocked by the breaker, or backing off after repeated identical failures (`idle_on_failure`),
+    is given back too, so another bot host can try it. Returns the released PR numbers; a gh failure stops the
+    pass and backs the bot off.
     """
     released = []
     if bot.dry_run or bot.pr_claims is None:
         return released
+    now = time.time() if now is None else now
     for pr in prs:
         number = pr['number']
         if number in inflight or not any(pr_claims.login(who) == bot.login for who in pr.get('assignees') or []):
@@ -7252,7 +7330,7 @@ def release_idle_claims(bot, prs, directory, inflight, leak_policy, gh):
         state = State(directory, number, pr['headRefOid'])
         is_newer = getattr(bot, 'code_is_newer', None)
         if state.get('merged') or not (settled(state, pr, bot.code_sha, leak_policy, is_newer=is_newer)
-                                       or bot.already_rejected(pr)):
+                                       or bot.already_rejected(pr) or idle_on_failure(bot, pr, state, now)):
             continue
         try:
             if bot.pr_claims.release(number, missing_ok=True):
@@ -7263,7 +7341,7 @@ def release_idle_claims(bot, prs, directory, inflight, leak_policy, gh):
                   f'for {delay:.0f}s', file=sys.stderr, flush=True)
             break
     if released:
-        print(f'{stamp()} poll: released {len(released)} claim(s) on PRs waiting for their author: '
+        print(f'{stamp()} poll: released {len(released)} claim(s) on PRs this bot is not working on: '
               + ', '.join(f'#{n}' for n in released), flush=True)
     return released
 
