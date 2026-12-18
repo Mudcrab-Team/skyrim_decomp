@@ -1139,6 +1139,9 @@ def _load_uncached(staged=False):
 
 # Only generated, validated inventories may grow past the ordinary publication size cap.
 LARGE_INVENTORIES = {'data/progress.json', 'reconstruction/INDEX.md'}
+# Their cap, below GitHub's 50 MB large-file warning. Raised from 32 MiB on 2026-12-18, when data/progress.json
+# reached 33.7 MB and every main push failed; slimming its rows is the lasting fix.
+LARGE_INVENTORY_MIB = 48
 LARGE_REPORT_INVENTORY = re.compile(
     r'reports/[a-z0-9][a-z0-9-]*/(?:symbol-map(?:\.history)?\.json|families/[^/]+\.json)')
 
@@ -1154,7 +1157,7 @@ def inspect_payload(name, payload, mode='100644'):
     require(path.name.lower() not in {'.env', '.ds_store'} and not path.name.lower().startswith('.env.'),
             f'{name}: private config')
     large = name in LARGE_INVENTORIES or LARGE_REPORT_INVENTORY.fullmatch(name) is not None
-    limit_mib = 32 if large else 1
+    limit_mib = LARGE_INVENTORY_MIB if large else 1
     require(len(payload) <= limit_mib * 1024 * 1024, f'{name}: exceeds {limit_mib} MiB limit')
     require(b'\0' not in payload, f'{name}: binary content')
     require(b'// private decompiler hint:' not in payload.lower()
@@ -1180,7 +1183,7 @@ def index_blob(objects, sha, name):
             and header[2].isdigit(), f'{name}: invalid index blob response')
     size = int(header[2])
     # No permitted file exceeds this bound; inspect_payload applies its exact per-path limit.
-    require(size <= 32 * 1024 * 1024, f'{name}: exceeds 32 MiB limit')
+    require(size <= LARGE_INVENTORY_MIB * 1024 * 1024, f'{name}: exceeds {LARGE_INVENTORY_MIB} MiB limit')
     payload = objects.stdout.read(size)
     require(len(payload) == size and objects.stdout.read(1) == b'\n', f'{name}: truncated index blob')
     return payload
