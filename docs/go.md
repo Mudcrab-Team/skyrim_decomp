@@ -82,9 +82,11 @@ says.** Exit codes: 0 ok, 1 a check failed, 2 usage, 3 compile failed, 4 unit or
 `go` finishes setup, picks one small unclaimed function, claims it and creates its source files.
 Read the [contributor card](contributor-card.md) once, run `./sr --json facts 0x<rva>` (names,
 prototype and layout hints with the label lines to paste), edit the unit under `reconstruction/`,
-and run `./sr --json compare` until it passes. This is the only single-function claim you make:
-it proves the toolchain works and teaches you `compare`'s output. Its function ships in your first
-batch PR. Once you have submitted a function, `go` no longer claims one: it points you to step 5.
+and run `./sr --json compare` until it passes. Then ship it on its own: follow `next` through
+`submit --dry-run`, `submit` and the self-review (steps 8 and 9 describe each). This is the only
+single-function claim and pull request you make. It proves the toolchain works and walks you through
+the whole cycle once, at the cost of one bot pass. Once it is submitted, `go` no longer claims a
+function; it points you to step 5. Do not wait for the bot: start step 5 while the PR is in review.
 
 ## 5. Pick a family
 
@@ -95,8 +97,8 @@ nothing. That waits until step 7, after the claim. Look in this order and take t
 1. **A generator already covers it.** [docs/generators.md](generators.md) lists every family
    generator with the shape it emits. You run it in step 7, on the claimed members only.
 2. **Twins of matched functions.** `tools/twins/twins.py plan` lists open functions with the same
-   instructions as a matched one (planning only; `stamp` comes in step 7). Strict twins that pass
-   `compare` have merged in batches of over a hundred with none rejected.
+   instructions as a matched one (planning only; `stamp` comes in step 7). One batch of 105 strict
+   twins that passed `compare` merged in December 2026 with none rejected.
 3. **One class.** `./sr --json next --class '^NiAVObject$' --count 200` (for a template name shown
    with `<>`, match the prefix only: `--class '^NiTMapBase'`).
 4. **One shape.** Functions with the same instruction outline and different offsets or callees
@@ -104,10 +106,11 @@ nothing. That waits until step 7, after the claim. Look in this order and take t
    "Where the volume is" says how to find them.
 
 Prefer families where every function lands in a **new unit file of its own** (`<Class>_<rva>.cpp`
-or a per-function placeholder name). They are the cheapest to review: about one review pass and
-2 to 3 thousand reviewer tokens per function, against 3 to 9 thousand and repeated passes for edits
-to units already on `main`. Leave out functions that need a shared header changed, unless you mean
-to pay for the dependents recheck ([guide](contributing-agent.md#extending-a-shared-header)).
+or a per-function placeholder name). They are the cheapest to review: in December 2026 batches,
+about one review pass and 2 to 3 thousand reviewer tokens per function, against 3 to 9 thousand and
+repeated passes for edits to units already on `main`. Leave out functions that need a shared
+header changed, unless you mean to pay for the dependents recheck
+([guide](contributing-agent.md#extending-a-shared-header)).
 
 ## 6. Claim the whole batch first
 
@@ -164,7 +167,9 @@ Fix everything locally first. Every push re-runs CI and the bot, so push a finis
    batch against each. Fix the template or script that produced a finding, then regenerate.
 3. Keep the work **uncommitted** on a feature branch based on current `main`: `submit --all-dirty`
    selects tasks by their uncommitted changes and makes the one commit itself. Do not commit by hand
-   first, or it finds nothing to submit.
+   first, or it finds nothing to submit. `start` makes its branch from whatever is checked out, so
+   switch to an up-to-date `main` before the batch's first `start`, never from the branch of an
+   earlier PR.
 4. `./sr --json submit --all-dirty --dry-run` (or `submit <task> <task>... --dry-run` for a
    narrower set) until it reports no blocker. Preview and submit the same selection.
 

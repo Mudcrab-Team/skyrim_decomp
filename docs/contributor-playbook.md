@@ -42,8 +42,8 @@ In rough order of functions landed per hour:
 
 1. **Existing generators** ([generators.md](generators.md)): run with `--compare`, ship what passes.
 2. **Strict twins** (`tools/twins/twins.py`): unmatched functions with the same instructions as a
-   matched one. The bot has accepted whole twin batches without a rejection; do not filter them more
-   strictly than the bot does. Ship what passes `compare`.
+   matched one. A batch of 105 strict twins merged in December 2026 with none rejected; do not
+   filter them more strictly than the bot does. Ship what passes `compare`.
 3. **Shape families you generate yourself.** Group open functions by instruction outline with
    addresses and immediates masked; a group of 10 or more is a family. Hand-match one member, turn
    it into a template, write each member's unit from it, compare all. One hand match plus a
@@ -290,7 +290,8 @@ The full rows are in [code-rules.md](code-rules.md) and [contributor-lessons.md]
   lock, not a verdict.
 - It skips draft PRs. `submit` opens yours as a draft and `self-review --post` marks it ready once
   the result is `ready`, so the bot never sees it without one. A PR you open by hand: open it as a
-  draft too.
+  draft too. Each switch from draft to ready re-runs the PR checks on the same head (a few minutes
+  of CI), so mark it ready once, after the review is posted.
 - Its "merged and recorded" list also names functions it re-verified because your PR touched a
   header they include. Count your own functions from your units' address lines.
 - After you merge `main` into the branch, your self-review is stale until a ready one names the new
@@ -310,7 +311,7 @@ The full rows are in [code-rules.md](code-rules.md) and [contributor-lessons.md]
 | `claim ...; start ...` on one line | `start` ran after a failed claim | check the claim's exit code (`&&`), then start |
 | Working and submitting on `main` (`start --no-branch`) | local `main` diverged from upstream after the merge | a feature branch from current `main` first |
 | Pushing follow-ups to a PR under review | the PR merged mid-push; the follow-up needed its own PR | freeze the branch once it is in review |
-| Assuming merged PRs close their claims | claims left open after the merge | check, and close or trim them |
+| Assuming merged PRs close their claims | claims left open after the merge | `./sr claim --trim <issue> --list shipped.txt` once the PR is open |
 | Probing before claiming | an hour of work on functions anyone could claim meanwhile | claim first |
 | Generating from the candidate list | another contributor's function in our PR | generate from the claim issue |
 | Pushing each fix round | a CI run and bot pass per round, reviews stale | one commit, push once |
