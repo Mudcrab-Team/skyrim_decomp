@@ -464,7 +464,7 @@ class GhTests(unittest.TestCase):
                 marked = []
 
                 def posting(argv, **kw):
-                    if argv[1:3] == ['pr', 'comment']:
+                    if argv[1:5] == ['api', '-X', 'POST', 'repos/example/project/issues/1/comments']:
                         return subprocess.CompletedProcess(argv, 0, URL + '\n', '')
                     if argv[1:3] == ['pr', 'ready']:
                         marked.append(argv[3])
@@ -498,7 +498,7 @@ class GhTests(unittest.TestCase):
                 reads, comments = [], []
 
                 def posting(argv, **kw):
-                    if argv[1:3] == ['pr', 'comment']:
+                    if argv[1:5] == ['api', '-X', 'POST', 'repos/example/project/issues/1/comments']:
                         comments.append(argv)
                         return subprocess.CompletedProcess(argv, 0, URL + '\n', '')
                     if argv[1:3] == ['pr', 'ready']:
