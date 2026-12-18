@@ -255,6 +255,22 @@ class SubmitGuardTests(unittest.TestCase):
                 self.submit('toy-1')
             self.assertFalse(any(c[0] == 'gh' for c in self.calls))
 
+    def test_recheck_waits_while_github_still_reports_the_pre_push_head(self):
+        before = dict(self.pr, head=dict(self.pr['head'], sha='stale'))  # the fake push makes HEAD 'old'
+        self.gh.api.side_effect = [[before], {'login': 'me'}, [before], {'login': 'me'}, [self.pr], {'login': 'me'}]
+        with patch('contrib.time.sleep') as sleep:
+            self.assertEqual(self.submit('toy-1')[0], contrib.OK)
+        sleep.assert_called_once_with(contrib.HEAD_SETTLE_SECONDS)
+        self.assertTrue(any(c[:3] == ['gh', 'pr', 'edit'] for c in self.calls))
+
+    def test_recheck_stops_when_the_head_never_moves(self):
+        before = dict(self.pr, head=dict(self.pr['head'], sha='stale'))
+        self.gh.api.side_effect = [[before], {'login': 'me'}] + [[before], {'login': 'me'}] * contrib.HEAD_SETTLE_ATTEMPTS
+        with patch('contrib.time.sleep') as sleep, self.assertRaisesRegex(contrib.Stop, 'branch pushed, but PR #42'):
+            self.submit('toy-1')
+        self.assertEqual(sleep.call_count, contrib.HEAD_SETTLE_ATTEMPTS - 1)
+        self.assertFalse(any(c[0] == 'gh' for c in self.calls))
+
     def test_branch_drift_stops_before_staging(self):
         with patch('contrib.submit_branch', side_effect=[self.branch, 'other']), \
                 self.assertRaisesRegex(contrib.Stop, 'branch changed'):

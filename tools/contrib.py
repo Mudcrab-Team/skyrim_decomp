@@ -4326,6 +4326,26 @@ def open_submission(ctx, branch, head_repo):
     return pr
 
 
+# GitHub moves a pull request's head a moment after it accepts the push; until then the PR still
+# reports the commit it had before. The recheck waits for that, briefly, and for nothing else.
+HEAD_SETTLE_ATTEMPTS = 5
+HEAD_SETTLE_SECONDS = 2
+
+
+def settled_submission(ctx, branch, head_repo, before, pushed):
+    """The open PR read again after the push; None when it cannot be read. While it still reports
+    the pre-push head `before`, read it again; any other state is returned at once for the caller to judge."""
+    for attempt in range(HEAD_SETTLE_ATTEMPTS):
+        try:
+            current = open_submission(ctx, branch, head_repo)
+        except Stop:
+            return None
+        sha = current and current['head'].get('sha')
+        if not current or sha == pushed or sha != before or attempt == HEAD_SETTLE_ATTEMPTS - 1:
+            return current
+        time.sleep(HEAD_SETTLE_SECONDS)
+
+
 def committed_submission(ctx, base, unit, picked):
     """Reuse a clean, already committed feature branch only if the selected tasks account for it."""
     from contrib_publication import auxiliary
@@ -4429,10 +4449,7 @@ def publish_submission(ctx, data, push, files, picked, branch, args):
     if gh:
         command = [gh, 'pr', *action, '--repo', repo, '--title', title, '--body-file']
         if pr:
-            try:
-                current = open_submission(ctx, branch, preflight['head_repo'])
-            except Stop:
-                current = None
+            current = settled_submission(ctx, branch, preflight['head_repo'], pr['head'].get('sha'), pushed)
             if (not current or current['head'].get('sha') != pushed
                     or any(current[k] != pr[k] for k in ('number', 'title', 'body'))
                     or current['user']['login'] != pr['user']['login']):
