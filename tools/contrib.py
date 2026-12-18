@@ -2483,20 +2483,47 @@ def claim_trim(ctx, args):
         raise Stop(NETWORK, f'cannot read claim #{number} ({exc})', f'{ctx.cli} claim --trim {number} when online') from None
     if 'pull_request' in raw or raw.get('state') != 'open':
         raise Stop(USAGE, f'#{number} is not an open claim issue')
-    item = batch_claims.parse_issue(raw)
-    if not item['build_id'] or not item['entries']:
+    listing = batch_claims.parse_issue(raw)  # what the issue text lists, before takeovers
+    if not listing['build_id'] or not listing['entries']:
         raise Stop(USAGE, f'#{number} holds no claim list')
-    if not me or me not in (item['assignees'] or [item['author']]):
+    if not me or me not in (listing['assignees'] or [listing['author']]):
         raise Stop(USAGE, f'#{number} is not your claim; only its claimant can trim it')
-    held = batch_claims.ClaimIntervals(item['entries'])
-    outside = sorted(a for a in keep if a not in held)
+
+    def spell(rvas):
+        return ', '.join(f'0x{a:x}' for a in rvas[:20]) + (f' and {len(rvas) - 20} more' if len(rvas) > 20 else '')
+
+    build = listing['build_id']
+    held_listed = batch_claims.ClaimIntervals(listing['entries'])
+    outside = sorted(a for a in keep if a not in held_listed)
     if outside:
-        raise Stop(USAGE, f'#{number} does not hold ' + ', '.join(f'0x{a:x}' for a in outside[:20])
-                   + (f' and {len(outside) - 20} more' if len(outside) > 20 else ''),
+        raise Stop(USAGE, f'#{number} does not hold ' + spell(outside),
                    f'keep only RVAs the claim lists: gh issue view {number}')
-    build = item['build_id']
-    listed = {f['rva'] for f in inventory(ctx.repo)['functions'] if f['build_id'] == build and f['rva'] in held}
-    listed |= {a for a, b in item['entries'] if b == a + 1}
+    # The rewritten body is a fresh claim: it renews the issue even if it had lapsed. So it may keep only
+    # what is still yours, as `claim` would grant it: nothing taken over on this issue's timeline, and
+    # nothing another fresh claim or open pull request names.
+    if keep:
+        try:
+            batch_claims.activity(gh.api, gh.repo, raw)
+            index = gh.open_items(refresh=True)
+        except (Offline, RuntimeError) as exc:
+            raise Stop(NETWORK, f'cannot check the claims on #{number} ({exc})',
+                       f'{ctx.cli} claim --trim {number} when online') from None
+        taken = sorted(a for a in keep if any(x <= a < y for x, y in raw.get('claim_takeovers', [])))
+        if taken:
+            raise Stop(CLAIMED, f'#{number} no longer holds {spell(taken)}: another contributor took it over',
+                       f'leave it out of the list: {ctx.cli} claim --trim {number} --list <rvas you ship>')
+        rivals = {}
+        for a in sorted(keep):
+            others = [i for i in index.get(a, []) if issue_number(i.get('url')) != number]
+            fresh = claim_state(others, me)[1]
+            if fresh:
+                rivals[a] = fresh
+        if rivals:
+            raise Stop(CLAIMED, f'kept functions are claimed elsewhere: {describe_conflicts(rivals)}',
+                       f'leave them out of the list, or talk to their claimant; {ctx.cli} claim --trim {number} '
+                       '--list <rvas you ship>', claims=[i for its in rivals.values() for i in its])
+    listed = {f['rva'] for f in inventory(ctx.repo)['functions'] if f['build_id'] == build and f['rva'] in held_listed}
+    listed |= {a for a, b in listing['entries'] if b == a + 1}
     released = sorted(listed - keep)
 
     def read_back():
@@ -2559,7 +2586,7 @@ def claim_trim(ctx, args):
     if (ctx.private / 'claims.json').exists():
         (ctx.private / 'claims.json').write_text(json.dumps(claims, indent=2, sort_keys=True) + '\n')
     ctx.say(f'{action} #{number}: kept {len(keep)}, released {len(released)}')
-    return OK, {'claim': item['url'], 'action': action, 'kept': len(keep),
+    return OK, {'claim': listing['url'], 'action': action, 'kept': len(keep),
                 'released': [f'0x{a:x}' for a in released], 'local_rows_kept': foreign}, f'{ctx.cli} next'
 
 

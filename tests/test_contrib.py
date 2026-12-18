@@ -1612,15 +1612,18 @@ class FollowUpTests(Base):
             contrib.cmd_go(self.ctx(), contrib.parser().parse_args(['go', f'0x{MAPPED:x}']))
         start.assert_called_once()
 
-    def trim(self, raw, *argv, close='ok', edit='ok'):
+    def trim(self, raw, *argv, close='ok', edit='ok', timeline=(), items=None):
         """Run `claim --trim` against a fake issue. `close`/`edit`: ok, refused (exit 1, nothing changes),
-        lost (the change lands but the response is lost) or, for edit, clobbered (someone else's text lands)."""
+        lost (the change lands but the response is lost) or, for edit, clobbered (someone else's text lands).
+        `timeline` is the issue's timeline events; `items` the open claims index (FakeGitHub.open_items)."""
         class TrimGitHub(FakeGitHub):
             def __init__(self, issue):
-                super().__init__()
+                super().__init__(items)
                 self.issue, self.edited = dict(issue), []
 
             def api(self, path):
+                if path.startswith(f'repos/{self.repo}/issues/{self.issue["number"]}/timeline?'):
+                    return list(timeline) if path.endswith('page=1') else []
                 assert path == f'repos/{self.repo}/issues/{self.issue["number"]}', path
                 return dict(self.issue)
 
@@ -1745,6 +1748,41 @@ class FollowUpTests(Base):
         self.assertEqual(code, contrib.OK, out)
         self.assertEqual(out['local_rows_kept'], [f'0x{other:x}'])
         self.assertIn('issues/9', contrib.local_claims(self.ctx())[f'0x{other:x}']['url'])
+
+    def test_trim_keeps_nothing_someone_else_now_holds(self):
+        # The rewritten body renews the issue, even a lapsed one, so it may not re-list what another
+        # contributor took over on its timeline or holds in a fresh claim or open pull request.
+        raw, other = self.trim_fixture()
+        raw = dict(raw, updated_at=(datetime.now(timezone.utc) - timedelta(days=3)).isoformat())
+        keep = self.tmp / 'keep.txt'
+        keep.write_text(f'0x{MAPPED:x}\n')
+        self.ledger({MAPPED: 5, other: 5})
+        takeover = {'event': 'commented', 'created_at': datetime.now(timezone.utc).isoformat(),
+                    'body': f'<!-- skyrim-claim-takeover-v1 0x{MAPPED:x}-0x{MAPPED + 1:x} -->'}
+        code, out, gh = self.trim(raw, '--list', str(keep), timeline=[takeover])
+        self.assertEqual(code, contrib.CLAIMED, out)
+        self.assertIn('took it over', out['error'])
+        self.assertEqual((gh.edited, gh.closed), ([], []))
+
+        for rival, blocked in ((item('someone', 0, 9), True), (dict(item('someone', 0, 9), pull_request=True), True),
+                               (item('someone', 3, 9), False), (item('me', 0, 9), False), (item('someone', 0, 5), False)):
+            with self.subTest(rival=rival):
+                code, out, gh = self.trim(raw, '--list', str(keep), items={MAPPED: [rival]})
+                if blocked:
+                    self.assertEqual(code, contrib.CLAIMED, out)
+                    self.assertIn('claimed elsewhere', out['error'])
+                    self.assertEqual(gh.edited, [])
+                    self.assertEqual(set(contrib.local_claims(self.ctx())), {f'0x{MAPPED:x}', f'0x{other:x}'})
+                else:
+                    self.assertEqual(code, contrib.OK, out)
+                    self.assertEqual(len(gh.edited), 1)
+                    self.ledger({MAPPED: 5, other: 5})
+
+        # Releasing everything checks nothing: closing gives functions back and claims none.
+        empty = self.tmp / 'empty.txt'
+        empty.write_text('')
+        code, out, gh = self.trim(raw, '--list', str(empty), timeline=[takeover], items={MAPPED: [item('someone', 0, 9)]})
+        self.assertEqual((code, out['action']), (contrib.OK, 'closed'))
 
     def test_submission_title_is_short(self):
         rows = [{'name': f'NiAVObject::F{i}', 'rva': f'0x{0x1000 + i:x}'} for i in range(45)]
