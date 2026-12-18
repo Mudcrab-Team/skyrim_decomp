@@ -4258,6 +4258,14 @@ def pr_body(ctx, task, summary, args, labels, origin):
     }
     for k, v in fields.items():
         template = template.replace('{{' + k + '}}', v)
+    # An open pull request holds its functions until it is merged or closed (claims.live). The title names only
+    # the count and the class (submission_title), so the addresses go in a claim block that claims.parse_issue
+    # reads; without it the PR would hold nothing and its claim issue would lapse under it.
+    rvas = sorted({parse_rva(r['rva']) for one in summaries for r in one['functions']})
+    if rvas:
+        build = inventory(ctx.repo)['target_build_id']
+        template = (template.rstrip('\n') + '\n\n## Functions this pull request holds\n\n'
+                    f'```text\n{batch_claims.MARKER} {build}\n' + '\n'.join(f'0x{a:x}' for a in rvas) + '\n```\n')
     return template
 
 

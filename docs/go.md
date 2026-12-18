@@ -131,7 +131,8 @@ what you ship, so the rest goes back to the pool:
 ./sr --json claim --trim <issue> --list shipped.txt   # an empty file releases the whole claim
 ```
 
-A claim lapses 24 hours after your last activity on it; a linked PR keeps it alive.
+A claim lapses 24 hours after your last activity on it. Once `submit` has opened the PR, the PR itself
+holds the functions it lists (its body carries a claim block) until it is merged or closed.
 
 ## 7. Match one, then the rest
 
