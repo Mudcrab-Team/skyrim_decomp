@@ -1139,11 +1139,35 @@ def _load_uncached(staged=False):
 
 # Only generated, validated inventories may grow past the ordinary publication size cap.
 LARGE_INVENTORIES = {'data/progress.json', 'reconstruction/INDEX.md'}
-# Their cap, below GitHub's 50 MB large-file warning. Raised from 32 MiB on 2026-12-18, when data/progress.json
-# reached 33.7 MB and every main push failed; slimming its rows is the lasting fix.
+# Their cap, below GitHub's 50 MiB large-file warning. Raised from 32 MiB on 2026-12-18, when
+# data/progress.json reached 32.2 MiB and every main push failed; slimming its rows (#3116) is the lasting fix.
 LARGE_INVENTORY_MIB = 48
+# Past this mark the check prints a warning, so the slimming starts before a merge breaks main again.
+LARGE_INVENTORY_WARN_MIB = 40
 LARGE_REPORT_INVENTORY = re.compile(
     r'reports/[a-z0-9][a-z0-9-]*/(?:symbol-map(?:\.history)?\.json|families/[^/]+\.json)')
+
+
+def large_inventory_warnings(root, names):
+    """One warning line per tracked large inventory past the warning mark; never fails the check."""
+    lines = []
+    for name in names:
+        if name not in LARGE_INVENTORIES and LARGE_REPORT_INVENTORY.fullmatch(name) is None:
+            continue
+        path = root / name
+        size = path.stat().st_size if path.is_file() else 0
+        if size > LARGE_INVENTORY_WARN_MIB * 1024 * 1024:
+            lines.append(f'{name} is {size / (1024 * 1024):.1f} MiB, past the {LARGE_INVENTORY_WARN_MIB} MiB '
+                         f'warning mark of its {LARGE_INVENTORY_MIB} MiB limit; slim it before it fails (#3116)')
+    return lines
+
+
+def warn_large_inventories(root=ROOT):
+    names = subprocess.check_output(['git', 'ls-files', '-z', '--', *sorted(LARGE_INVENTORIES), 'reports/'],
+                                    cwd=root).decode('utf-8').split('\0')
+    prefix = '::warning::' if os.environ.get('GITHUB_ACTIONS') == 'true' else 'WARNING: '
+    for line in large_inventory_warnings(root, filter(None, names)):
+        print(prefix + line, file=sys.stderr)
 
 
 def inspect_payload(name, payload, mode='100644'):
@@ -1469,6 +1493,7 @@ def run(staged=False, then=None, full=False):
         expanded = time.monotonic()
         content_revision = []
         count = check_git(staged=staged, content_revision=content_revision)
+        warn_large_inventories()
         scanned = time.monotonic()
         if staged:
             names = subprocess.check_output(['git', 'diff', '--cached', '--name-only', '--no-renames',

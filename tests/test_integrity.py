@@ -13,7 +13,8 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
-from check import LARGE_INVENTORY_MIB, ROOT, check_git, index_blob, inspect_payload, validate
+from check import (LARGE_INVENTORY_MIB, LARGE_INVENTORY_WARN_MIB, ROOT, check_git, index_blob, inspect_payload,
+                   large_inventory_warnings, validate)
 from check_source_digest import source_digest_cache
 from fingerprint import fingerprint
 from build_site import render
@@ -137,6 +138,24 @@ class IntegrityTests(unittest.TestCase):
                      'reports/build-1/symbol-map.extra.json', 'reports/BUILD/symbol-map.json'):
             with self.subTest(name=name), self.assertRaisesRegex(ValueError, 'exceeds 1 MiB'):
                 inspect_payload(name, large_text)
+
+    def test_large_inventory_cap_stays_below_github_warning_and_warns_first(self):
+        # GitHub warns on files over 50 MiB; the warning mark must come before the cap.
+        self.assertLess(LARGE_INVENTORY_MIB, 50)
+        self.assertLess(LARGE_INVENTORY_WARN_MIB, LARGE_INVENTORY_MIB)
+        mark = LARGE_INVENTORY_WARN_MIB * 1024 * 1024
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            sizes = {'data/progress.json': mark + 1, 'reconstruction/INDEX.md': mark,
+                     'reports/build-1/families/family.json': mark + 1, 'data/other.json': mark + 1}
+            for name, size in sizes.items():
+                (root / name).parent.mkdir(parents=True, exist_ok=True)
+                with open(root / name, 'wb') as handle:
+                    handle.truncate(size)
+            lines = large_inventory_warnings(root, [*sizes, 'data/missing.json'])
+        self.assertEqual([line.split(' ', 1)[0] for line in lines],
+                         ['data/progress.json', 'reports/build-1/families/family.json'])
+        self.assertIn(f'{LARGE_INVENTORY_MIB} MiB limit', lines[0])
 
     def test_staged_binary_detected_after_worktree_replacement(self):
         with tempfile.TemporaryDirectory() as folder:
