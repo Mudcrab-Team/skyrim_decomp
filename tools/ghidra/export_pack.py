@@ -808,13 +808,14 @@ def classify(img, addrlib, communities, rva, gmeta, grefs):
     # reference, so the slot is one of the computed targets: ExportPack.java counts `computed_jumps` per
     # instruction and `computed_targets` per distinct target, and two jumps through one slot add one target.
     # So take the distinct slots out of the targets and the instructions out of the jumps. When the analysis
-    # did not count them (more import jumps or slots than it reports), take nothing out: a switch must not
-    # lose its reason to counts that do not add up.
+    # did not count them (more import jumps or slots than it reports, or targets left with no computed jump
+    # to own them), take nothing out: a switch must not lose its reason to counts that do not add up.
     import_rows = [r for r in grefs if r['mnemonic'] == 'JMP' and r['ref_type'] == 'INDIRECTION'
                    and r['target'] in img.imports]
     import_jumps = len({r['offset'] for r in import_rows})
     import_slots = len({r['target'] for r in import_rows})
-    if import_jumps > gmeta['computed_jumps'] or import_slots > gmeta['computed_targets']:
+    if (import_jumps > gmeta['computed_jumps'] or import_slots > gmeta['computed_targets']
+            or (gmeta['computed_targets'] > import_slots and gmeta['computed_jumps'] == import_jumps)):
         import_jumps = import_slots = 0
     if gmeta['computed_targets'] - import_slots >= 2 and not tables:
         # Recovered switch targets but no table after the code or inside the range: a layout contract

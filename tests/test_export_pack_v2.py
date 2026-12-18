@@ -136,6 +136,14 @@ class ExportV2Tests(unittest.TestCase):
                               imports=slots, computed_jumps=1, computed_targets=3)
         self.assertIn('jump-table', fact['reasons'])
 
+    def test_targets_left_without_a_computed_jump_take_nothing_out(self):
+        # One computed jump and two targets, plus one import tail jump: if that jump were the counted one,
+        # the second target would have no jump. So the import jump was not counted, and the switch stays.
+        slots = {0x7000: ('synthetic.dll', 'Exit')}
+        fact, *_ = self.facts(fx.chain_unit(), fx.CHAIN_FUNCTION, grefs=self.slot_jumps((0x20, 0x7000)),
+                              imports=slots, computed_jumps=1, computed_targets=2)
+        self.assertIn('jump-table', fact['reasons'])
+
     def test_a_jump_through_a_slot_that_is_not_an_import_still_counts(self):
         fact, *_ = self.facts(fx.chain_unit(), fx.CHAIN_FUNCTION, grefs=self.slot_jumps((0x20, 0x7000), (0x26, 0x7008)),
                               computed_jumps=2, computed_targets=2)
