@@ -1572,6 +1572,45 @@ class FollowUpTests(Base):
         self.assertIn('compare contrib-a', nxt)
         claim.assert_not_called()
 
+    def test_go_resumes_a_batch_as_one_submit(self):
+        # A batch in progress must not get a per-task `submit <task>` hint: that opens a single-function PR.
+        for first_submitted in (True, False):
+            with self.subTest(first_submitted=first_submitted):
+                shutil.rmtree(self.private / 'tasks', ignore_errors=True)
+                names = (['contrib-0'] if first_submitted else []) + ['contrib-a', 'contrib-b']
+                for name in names:
+                    d = self.private / 'tasks' / name
+                    d.mkdir(parents=True)
+                    contrib_fields = {'practice': False, 'unit': ['x']}
+                    if name == 'contrib-0':
+                        contrib_fields['submitted'] = 'contrib/first'
+                    (d / 'task.json').write_text(json.dumps({'task_id': name, 'compiled': f'reconstruction/{name}.cpp',
+                                                             'contrib': contrib_fields}))
+                    (d / 'last-compare.json').write_text(json.dumps({'functions': [{'result': 'pass'}]}))
+                with unittest.mock.patch.object(contrib, 'cmd_setup', return_value=(0, {}, None)), \
+                        unittest.mock.patch.object(contrib, 'cmd_claim') as claim:
+                    code, data, nxt = contrib.cmd_go(self.ctx(), contrib.parser().parse_args(['go']))
+                self.assertEqual(code, contrib.OK)
+                self.assertEqual((data['resumed'], data['batch'], data['tasks']), (True, True, ['contrib-a', 'contrib-b']))
+                self.assertIn('submit --all-dirty --dry-run', nxt)
+                self.assertNotIn('submit contrib-', nxt)
+                claim.assert_not_called()
+
+        # One open task after a submitted first function is part of a batch too.
+        shutil.rmtree(self.private / 'tasks')
+        d = self.private / 'tasks' / 'contrib-0'
+        d.mkdir(parents=True)
+        (d / 'task.json').write_text(json.dumps({'task_id': 'contrib-0', 'compiled': 'reconstruction/0.cpp',
+                                                 'contrib': {'practice': False, 'unit': ['x'], 'submitted': 'b'}}))
+        d = self.private / 'tasks' / 'contrib-a'
+        d.mkdir(parents=True)
+        (d / 'task.json').write_text(json.dumps({'task_id': 'contrib-a', 'compiled': 'reconstruction/a.cpp',
+                                                 'contrib': {'practice': False, 'unit': ['x']}}))
+        with unittest.mock.patch.object(contrib, 'cmd_setup', return_value=(0, {}, None)):
+            _code, data, nxt = contrib.cmd_go(self.ctx(), contrib.parser().parse_args(['go']))
+        self.assertTrue(data['batch'])
+        self.assertIn('submit --all-dirty --dry-run', nxt)
+
     def test_go_sends_a_passed_first_function_to_submit(self):
         # docs/go.md step 4: a first function that passes ships as its own PR, so `go` must not say "edit".
         d = self.private / 'tasks' / 'contrib-a'

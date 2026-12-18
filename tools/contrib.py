@@ -4735,27 +4735,37 @@ def cmd_go(ctx, args):
             raise
     if not args.rva:
         # Resume unfinished work instead of claiming a second function.
-        for path in task_files(ctx):
-            task = json.loads(path.read_text())
-            if not task.get('contrib', {}).get('practice') and not task['contrib'].get('submitted'):
-                ctx.say(f'resuming {task["task_id"]} ({task["compiled"]})')
-                # A task whose last compare passed is ready to ship, not to edit (docs/go.md step 4);
-                # submit's dry run still refuses it if the unit changed since that compare.
-                try:
-                    last = json.loads((path.parent / 'last-compare.json').read_text())
-                    passed = bool(last['functions']) and all(r['result'] == 'pass' for r in last['functions'])
-                except (OSError, ValueError, KeyError, TypeError):
-                    passed = False
-                data = {'task': task['task_id'], 'unit': task['contrib']['unit'], 'resumed': True, 'passed': passed}
-                if passed:
-                    return OK, data, (f'{ctx.cli} submit {task["task_id"]} --dry-run, then submit it and post its '
-                                      'self-review (docs/go.md steps 8 and 9)')
-                return OK, data, f'edit {task["compiled"]}, then {ctx.cli} compare {task["task_id"]}'
+        tasks = [(path, json.loads(path.read_text())) for path in task_files(ctx)]
+        own = [(path, t) for path, t in tasks if not t.get('contrib', {}).get('practice')]
+        open_tasks = [(path, t) for path, t in own if not t['contrib'].get('submitted')]
+        submitted = sum(1 for _path, t in own if t['contrib'].get('submitted'))
+        if len(open_tasks) == 1 and not submitted:
+            # The first function (docs/go.md step 4) ships on its own.
+            path, task = open_tasks[0]
+            ctx.say(f'resuming {task["task_id"]} ({task["compiled"]})')
+            # A task whose last compare passed is ready to ship, not to edit;
+            # submit's dry run still refuses it if the unit changed since that compare.
+            try:
+                last = json.loads((path.parent / 'last-compare.json').read_text())
+                passed = bool(last['functions']) and all(r['result'] == 'pass' for r in last['functions'])
+            except (OSError, ValueError, KeyError, TypeError):
+                passed = False
+            data = {'task': task['task_id'], 'unit': task['contrib']['unit'], 'resumed': True, 'passed': passed}
+            if passed:
+                return OK, data, (f'{ctx.cli} submit {task["task_id"]} --dry-run, then submit it and post its '
+                                  'self-review (docs/go.md steps 8 and 9)')
+            return OK, data, f'edit {task["compiled"]}, then {ctx.cli} compare {task["task_id"]}'
+        if open_tasks:
+            # A batch in progress ships as one pull request: a per-task hint would lead to a
+            # single-function submit (docs/go.md steps 7 to 9).
+            ids = [t['task_id'] for _path, t in open_tasks]
+            ctx.say(f'resuming a batch of {len(ids)} unsubmitted tasks')
+            return OK, {'tasks': ids, 'resumed': True, 'batch': True}, (
+                f'{ctx.cli} compare each task until it passes (leave out what does not), then '
+                f'{ctx.cli} submit --all-dirty --dry-run and submit the same selection as one PR '
+                '(docs/go.md steps 7 to 9)')
         # `go` teaches the loop on one function; after a submitted function, work comes in families
         # (one claim issue and one pull request per batch, docs/go.md steps 5 to 9).
-        submitted = sum(1 for path in task_files(ctx)
-                        if (lambda t: not t.get('contrib', {}).get('practice')
-                            and t.get('contrib', {}).get('submitted'))(json.loads(path.read_text())))
         if submitted:
             ctx.say('go claims only your first function; now pick a family and claim it as one batch')
             return OK, {'batch': True, 'submitted_tasks': submitted}, (
