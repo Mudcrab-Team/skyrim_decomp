@@ -1,4 +1,5 @@
 // Source exposure: mixed (community declarations and the pinned image listing).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // Code origin: original; written from pinned-image observations, names from the cited sources
 // Adapted bodies: none known. The origin check reports BGSStoryEventManager::AddEvent as similar to CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BGSStoryEventManager.h:26 (MIT); those files were not opened while drafting and nothing was adapted from them.
