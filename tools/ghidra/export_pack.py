@@ -248,8 +248,9 @@ def is_padding(blob):
 
 
 # The fill MSVC puts between a switch's code and its 4-byte aligned table: int3, or one nop of the
-# gap's width (measured with 19.16: `66 90` before a table in a leaf function).
-TABLE_ALIGN_NOPS = {b'', b'\x90', b'\x66\x90', b'\x0f\x1f\x00'}
+# gap's width. Measured with 19.16: `66 90` before a table in a leaf function. `90` and `0f 1f 00` are
+# the one-instruction nops of the other two widths, assumed by analogy, not measured.
+TABLE_ALIGN_NOPS = {b'\x90', b'\x66\x90', b'\x0f\x1f\x00'}
 
 
 def is_table_alignment(blob):
@@ -306,18 +307,22 @@ def tables_in_range(img, rva, end, referenced):
     MSVC places a switch's tables after the code in the function's section; when the last .pdata
     entry (often a chained one) also covers them, the range from .pdata already holds them and
     `switch_tables` finds nothing after it. A table here is a run of two or more image-relative
-    entries into [rva, end) at a 4-byte aligned address the function references (`referenced`:
-    data reads the analysis saw). A byte index table after it needs nothing more: it is inside the
-    range and compared as bytes. Returns the number of dword entries found.
+    entries into [rva, end) at a 4-byte aligned address the function references (`referenced`: the
+    DATA and READ targets the analysis saw). A byte index table after it needs nothing more: it is inside the
+    range and compared as bytes. Returns the number of dword entries found; a reference into a table
+    already counted (its base and base+4, say) does not count that table again.
     """
-    total = 0
+    total, counted_to = 0, rva
     for t in sorted(x for x in referenced if rva <= x < end and not x & 3):
+        if t < counted_to:
+            continue
         pos, entries = t, 0
         while pos + 4 <= end and rva <= struct.unpack('<I', img.read(pos, 4))[0] < end:
             pos += 4
             entries += 1
         if entries >= 2:
             total += entries
+            counted_to = pos
     return total
 
 
@@ -798,11 +803,20 @@ def classify(img, addrlib, communities, rva, gmeta, grefs):
             reasons.append('unwind-version')
     if img.dir64_in(rva, rva + size):
         reasons.append('addr64')
-    # A tail jump through an import slot (`jmp [rip+__imp_X]`) is an indirect jump with one target
-    # to the analysis, but an ordinary import reference to the comparator, not a switch.
-    import_jumps = len({r['offset'] for r in grefs if r['mnemonic'] == 'JMP' and r['ref_type'] == 'INDIRECTION'
-                        and r['target'] in img.imports})
-    if gmeta['computed_targets'] - import_jumps >= 2 and not tables:
+    # A tail jump through an import slot (`jmp [rip+__imp_X]`) is an ordinary import reference to the
+    # comparator, not a switch. To the analysis it is a computed jump whose INDIRECTION reference is a flow
+    # reference, so the slot is one of the computed targets: ExportPack.java counts `computed_jumps` per
+    # instruction and `computed_targets` per distinct target, and two jumps through one slot add one target.
+    # So take the distinct slots out of the targets and the instructions out of the jumps. When the analysis
+    # did not count them (more import jumps or slots than it reports), take nothing out: a switch must not
+    # lose its reason to counts that do not add up.
+    import_rows = [r for r in grefs if r['mnemonic'] == 'JMP' and r['ref_type'] == 'INDIRECTION'
+                   and r['target'] in img.imports]
+    import_jumps = len({r['offset'] for r in import_rows})
+    import_slots = len({r['target'] for r in import_rows})
+    if import_jumps > gmeta['computed_jumps'] or import_slots > gmeta['computed_targets']:
+        import_jumps = import_slots = 0
+    if gmeta['computed_targets'] - import_slots >= 2 and not tables:
         # Recovered switch targets but no table after the code or inside the range: a layout contract
         # v2 does not compare.
         reasons.append('jump-table')

@@ -72,7 +72,8 @@ class ExportV2Tests(unittest.TestCase):
                          'pass')
 
     def test_switch_table_after_nop_alignment(self):
-        # MSVC 19.16 fills the gap before a leaf function's table with one nop (`66 90`, `0f 1f 00`).
+        # MSVC 19.16 fills the gap before a leaf function's table with one nop: `66 90` measured;
+        # this 3-byte `0f 1f 00` is the same rule at another width, assumed rather than measured.
         unit = fx.switch_unit(align=bytes.fromhex('0f1f00'))
         fact, image, rva, size = self.facts(unit, fx.SWITCH_FUNCTION, analysed_size=0x31,
                                             computed_jumps=1, computed_targets=3)
@@ -92,6 +93,15 @@ class ExportV2Tests(unittest.TestCase):
         self.assertNotIn('jump-table', fact['reasons'])
         self.assertEqual(self.comparator_with_exporter_map(unit, fx.SWITCH_FUNCTION, fact, image)['result'], 'pass')
 
+    def test_two_references_into_one_in_range_table_count_it_once(self):
+        unit = fx.switch_unit(pdata=True)
+        reads = [{'offset': off, 'ref_type': kind, 'target': lambda rva, d=delta: rva + fx.SWITCH_TABLE + d,
+                  'mnemonic': 'MOV', 'operand': 1, 'ghidra_names': '', 'target_entry': -1}
+                 for off, kind, delta in ((0x0f, 'READ', 0), (0x13, 'DATA', 4))]
+        fact, *_ = self.facts(unit, fx.SWITCH_FUNCTION, grefs=reads, computed_jumps=1, computed_targets=3)
+        self.assertEqual(fact['switch_table_entries'], 3)
+        self.assertNotIn('jump-table', fact['reasons'])
+
     def test_table_inside_the_range_needs_a_table_read(self):
         unit = fx.switch_unit(pdata=True)
         fact, *_ = self.facts(unit, fx.SWITCH_FUNCTION, computed_jumps=1, computed_targets=3)
@@ -105,6 +115,31 @@ class ExportV2Tests(unittest.TestCase):
                               computed_jumps=2, computed_targets=2)
         self.assertNotIn('jump-table', fact['reasons'])
         self.assertFalse(any(c.startswith('indirect jump') for c in fact['cautions']))
+
+    @staticmethod
+    def slot_jumps(*pairs):
+        return [{'offset': off, 'ref_type': 'INDIRECTION', 'target': slot, 'mnemonic': 'JMP', 'operand': 0,
+                 'ghidra_names': '', 'target_entry': -1} for off, slot in pairs]
+
+    def test_a_switch_next_to_import_tail_jumps_keeps_its_reason(self):
+        # Two jumps through one slot add one computed target: a 2-target switch plus them is
+        # 3 jumps and 3 targets, and only the one slot comes out of the targets.
+        slots = {0x7000: ('synthetic.dll', 'Exit')}
+        fact, *_ = self.facts(fx.chain_unit(), fx.CHAIN_FUNCTION, grefs=self.slot_jumps((0x20, 0x7000), (0x26, 0x7000)),
+                              imports=slots, computed_jumps=3, computed_targets=3)
+        self.assertIn('jump-table', fact['reasons'])
+
+    def test_import_jumps_the_analysis_did_not_count_take_nothing_out(self):
+        # More import tail jumps than computed jumps: the counts do not add up, so the switch keeps its reason.
+        slots = {0x7000: ('synthetic.dll', 'Exit'), 0x7008: ('synthetic.dll', 'Abort')}
+        fact, *_ = self.facts(fx.chain_unit(), fx.CHAIN_FUNCTION, grefs=self.slot_jumps((0x20, 0x7000), (0x26, 0x7008)),
+                              imports=slots, computed_jumps=1, computed_targets=3)
+        self.assertIn('jump-table', fact['reasons'])
+
+    def test_a_jump_through_a_slot_that_is_not_an_import_still_counts(self):
+        fact, *_ = self.facts(fx.chain_unit(), fx.CHAIN_FUNCTION, grefs=self.slot_jumps((0x20, 0x7000), (0x26, 0x7008)),
+                              computed_jumps=2, computed_targets=2)
+        self.assertIn('jump-table', fact['reasons'])
 
     def test_switch_without_table_after_code_stays_unsupported(self):
         unit = fx.chain_unit()
