@@ -1,12 +1,10 @@
-// Source exposure: mixed (pinned image listing; CrashLogger PDB names).
+// Source exposure: mixed (pinned image listing; CrashLogger PDB names; FO4 PDB names and layout and CommonLibSSE-NG declarations through NiTextKey_f98580.h).
 // Code origin: original, from the pinned image listing; names also from the CrashLogger PDB.
 // NiTextKey, RegisterStreamables: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiStream, Slot00, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08: GUESS(low)
-// unk00, unk08: GUESS(low)
 #pragma once
 
-#include <cstddef>
-#include <cstdint>
+#include "NiTextKey_f98580.h"
 
 class NiStream
 {
@@ -21,13 +19,3 @@ public:
     virtual void Slot07();  // slot 07
     virtual bool Slot08(void* a_field);  // slot 08 (offset 0x40)
 };
-
-class NiTextKey
-{
-public:
-    bool RegisterStreamables(NiStream* a_stream);
-
-    std::uint64_t unk00;  // 00
-    std::uint64_t unk08;  // 08
-};
-static_assert(offsetof(NiTextKey, unk08) == 0x08, "NiTextKey::unk08");

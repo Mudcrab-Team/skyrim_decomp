@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xfbdaa0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "array indexing through the trail pointer",
+        "pointer arithmetic plus arrow access"
+      ],
+      "still_differs": "the candidate is 118 bytes against 110; the image computes index*5 once and uses the 8x scale in each store, while the candidate materializes index*40 in a separate register before the first store",
+      "suspected_cause": "address-mode selection for the 0x28-byte stride; the field offsets and constants match",
+      "best_similarity": 57.3,
+      "similarity_basis": "aligned matching bytes 63 of 110",
+      "model": "deepseek-v4.1-flash",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

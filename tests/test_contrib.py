@@ -59,6 +59,8 @@ class FakeGitHub:
         return 'gh' if self.can_create else None
 
     def api(self, path):
+        if path.startswith(f'repos/{self.repo}/pulls?'):
+            return []
         assert path == f'repos/{self.repo}'
         return {'permissions': {'push': False}}
 
@@ -952,6 +954,29 @@ class TaskRoutingTests(Base):
         task = json.loads((self.private / 'tasks' / result['task'] / 'task.json').read_text())
         self.assertEqual(task['functions'][0]['community_name'], 'RunExample')
 
+    def test_start_refuses_a_fresh_claim_by_someone_else(self):
+        fn = {'id': 'toy-fn', 'rva': 0x22, 'size': 1, 'name': 'Owner::Large', 'status': 'mapped'}
+        report = self.repo / 'reports/toy/symbol-map.json'
+        report.parent.mkdir(parents=True)
+        report.write_text('{"symbols": {}}')
+        when = datetime.now(timezone.utc).isoformat().replace('+00:00', 'Z')
+        claim = {'number': 7, 'title': 'claim 0x22', 'url': 'https://github.com/x/y/issues/7',
+                 'author': 'someone', 'updated_at': when, 'pull_request': False}
+        before = (self.repo / self.large).read_text()
+        ctx = self.ctx(repo=self.repo, github=FakeGitHub({0x22: [claim]}))
+        args = contrib.parser().parse_args(['start', '0x22', '--no-branch'])
+        with unittest.mock.patch.object(contrib, 'inventory', return_value={'functions': [fn]}), \
+                unittest.mock.patch.object(contrib, 'target_manifest', return_value={'build_id': 'toy'}), \
+                unittest.mock.patch.object(contrib, 'require_exe', return_value={'path': self.tmp / 'image'}), \
+                unittest.mock.patch.object(contrib, 'write_pack', return_value=(self.tmp / 'pack', {})), \
+                unittest.mock.patch('x64_lookup.hints', return_value=({}, [])):
+            with self.assertRaises(contrib.Stop) as stopped:
+                contrib.start(ctx, args)
+        self.assertEqual(stopped.exception.code, contrib.CLAIMED)
+        self.assertIn('#7', stopped.exception.message)
+        self.assertFalse((self.private / 'tasks').exists())
+        self.assertEqual((self.repo / self.large).read_text(), before)
+
     def test_start_never_waits_for_input_on_a_terminal(self):
         # An agent harness on a pseudo-terminal looks interactive; a prompt there waited 14 hours.
         fn = {'id': 'toy-free', 'build_id': 'toy', 'rva': 0x1234, 'size': 1, 'name': 'RunExample',
@@ -1141,7 +1166,7 @@ class SubmitTests(Base):
                     '.github/PULL_REQUEST_TEMPLATE/function.md'):
             (self.repo / rel).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy(ROOT / rel, self.repo / rel)
-        self.git('init', '-q')
+        self.git('init', '-q', '-b', 'contrib/synthetic')
         self.git('config', 'user.name', 'Synthetic Contributor')
         self.git('config', 'user.email', 'contributor@example.invalid')
         self.git('remote', 'add', 'fork', 'https://github.com/contributor/skyrim-research.git')
@@ -1764,12 +1789,15 @@ class SubmitPreflightTests(SubmitTests):
             return self.runner(cmd, **kw)
 
         ctx = self.ctx(repo=self.repo, github=gh, runner=runner)
-        with unittest.mock.patch.object(gh, 'api', return_value={'permissions': {'push': True}}), \
-                contextlib.redirect_stdout(io.StringIO()):
+        def api(path):
+            return {'permissions': {'push': True}} if path == f'repos/{gh.repo}' else FakeGitHub.api(gh, path)
+
+        with unittest.mock.patch.object(gh, 'api', side_effect=api), contextlib.redirect_stdout(io.StringIO()):
             code = contrib.main(['--json', 'submit', '--base', 'HEAD'], ctx=ctx)
         self.assertEqual(code, contrib.OK)
         ref = 'HEAD:refs/heads/contrib/toy'
-        self.assertEqual(commands[:2], [['git', 'push', '--dry-run', 'origin', ref], ['git', 'push', 'origin', ref]])
+        pushed = self.git('rev-parse', 'HEAD').strip() + ':refs/heads/contrib/toy'
+        self.assertEqual(commands[:2], [['git', 'push', '--dry-run', 'origin', ref], ['git', 'push', 'origin', pushed]])
         self.assertEqual(commands[2][commands[2].index('--head') + 1], 'contrib/toy')
 
     def test_upstream_permission_cannot_select_a_fork_via_origin_pushurl(self):
@@ -1870,7 +1898,7 @@ class SubmitPreflightTests(SubmitTests):
     def test_manual_browser_link_names_fork_owner_and_encoded_branch(self):
         self.git('switch', '-q', '-c', 'contrib/test')
         def runner(cmd, **kw):
-            if cmd[:2] == ['git', 'push'] or cmd[:2] == ['git', 'commit']:
+            if cmd[:2] == ['git', 'push']:
                 return subprocess.CompletedProcess(cmd, 0, '', '')
             return self.runner(cmd, **kw)
         ctx = self.ctx(repo=self.repo, github=FakeGitHub(can_create=False), runner=runner,

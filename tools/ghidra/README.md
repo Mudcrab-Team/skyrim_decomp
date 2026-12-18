@@ -24,7 +24,7 @@ A private config, by default `.local/config/export_pack.json`, holds every machi
 | key | meaning |
 |---|---|
 | `analyze_headless`, `java_home`, `maxmem` | Ghidra 12.2 `support/analyzeHeadless`, a JDK it accepts, heap size |
-| `project_dir`, `project_name`, `program` | an analysed project of the pinned image, opened `-readOnly` |
+| `project_dir`, `project_name`, `program` | an analysed project of the pinned image, opened `-readOnly`. Ghidra rejects a project path with a dot-prefixed folder such as `.local`; the tools then open it through a temporary junction (Windows) or symlink, so no manual junction is needed |
 | `image` | the pinned executable; its SHA-256 must equal `builds/target.json` or the tool stops |
 | `addrlib` | Address Library database for the pinned version (format 5, as shipped for 1.7.x) |
 | `ng_root`, `ng_revision` | CommonLibSSE-NG checkout (MIT) and its commit |
@@ -101,6 +101,50 @@ attempted, budgeted and reported on its own (`attempt <group dir>` prints every 
 `budget=<n>` on a line sets that task's `max_attempts`. Briefs list existing repository headers of
 the class's bases and referenced classes (include them rather than declaring a stand-in), the
 cookbook rules the listings point to, and the FNV sibling pointers.
+
+### Missed functions and the byte reconciliation
+
+Every table build partitions `.text` into bytes of rows, padding (int3, nop and zero fill) and
+unexplained bytes, writes the counts to `table-meta.json` (`reconciliation`), prints one line and
+exits non-zero when more than `--max-unexplained` (default 0.001 of `.text`) is unexplained. Rows
+outside `.text` (the executable also has other code blocks) are counted apart and left out of the
+scope figures.
+
+Ghidra does not create a function for every start, mostly leaf functions without `.pdata`; for many
+of them no reference is found at all. To add them, work on a **private copy** of the analysed project
+(Ghidra refuses a project path with a directory starting with `.`, so the copy cannot live under
+`.local/`), point a copy of the private config at it, and:
+
+```sh
+python3 tools/ghidra/build_function_table.py --config <config> --out <dir> --rerun-ghidra \
+    --rerun-disasm --write-candidates <dir>/candidates.txt        # exits 1 while bytes are unexplained
+JAVA_HOME=<java_home> <analyze_headless> <copy> <project_name> -process <program> -noanalysis \
+    -scriptPath tools/ghidra -postScript CreateFunctions.java <dir>/candidates.txt <dir>/created-<n>.tsv
+python3 tools/ghidra/build_function_table.py --config <config> --out <dir> --rerun-ghidra --rerun-disasm
+```
+
+Give each pass its own result file (`created-1.tsv`, `created-2.tsv`, ...). With `--write-scope`, pass
+every one of them, one `--created <file>` each, so the method text counts all created functions.
+
+The candidates are `.pdata` begins, DIR64 relocation targets and, as byte heuristics, code on a
+16-byte boundary right after an int3 or right after a function that ends on that boundary. Ghidra's
+own body rules decide each extent. A function so created is an analysis result, not a proven
+boundary. A new function can expose the next one, so repeat the three commands until a
+`CreateFunctions.java` pass creates nothing (no `created` line in its result file). Neither the build's
+exit code 0 nor a candidate count that holds is the end: on the pinned build the table passes
+`--max-unexplained` after the second pass, and the fifth pass still creates one function while the
+count stays at three. A chained `.pdata` entry is never a candidate (it continues another function),
+and neither byte heuristic takes a start that looks like a switch table.
+
+`--write-scope data/scope.json` writes only when the reconciliation passes. Add
+`--created <dir>/created-<n>.tsv` (once per pass, for every result file) so that its method text says how many of the
+counted functions `CreateFunctions.java` added.
+
+Rows with no `.pdata` entry, no direct caller or code reference, no DIR64 relocated pointer, no
+measured class owner or non-placeholder name, and no Address Library ID are tagged `unreferenced`
+in `functions.jsonl`. `tools/target_hash_offers.py` skips `unreferenced` and `outside_text` rows
+during automatic offer-window refills so unreferenced heuristic leaves do not displace referenced
+functions; `unreferenced` rows remain claimable on demand.
 
 ### plan: class units from the survey
 

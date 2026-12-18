@@ -24,7 +24,7 @@ Under `claude-low`, `gpt-6.1-sol` is admitted for any review; `gpt-6.1-terra` is
 first Reviewer. Strong duties (sampling, non-Opus escalation confirmation, and rule or machinery
 reviews) are done by Sonnet, Sol or Opus, never Terra.
 
-The pr-bot's reviewer is codex; when codex fails for an account or capacity reason (out of credits, quota, rate limit, expired login, missing binary) it reruns the same review with the Claude CLI on Sonnet (read-only tools), skips codex for 30 minutes after an out-of-credits failure, and records `reviewer: codex|claude-sonnet-5-5` in the PR state and log. A reject verdict or malformed output never triggers the fallback.
+The pr-bot's reviewer is codex; when codex fails for an account or capacity reason (out of credits, quota, rate limit, expired login, missing binary) it reruns the same review with the Claude CLI on Sonnet (read-only tools), skips codex for 30 minutes after an out-of-credits failure, and records `reviewer: codex|claude-sonnet-5-5` in the PR state and log. A reject verdict or malformed output never triggers the fallback. A codex timeout also reruns that one review with Claude without pausing codex, and an account or capacity failure of Claude (or a missing `claude` binary) pauses Claude for 30 minutes.
 
 ## Limits
 
@@ -112,6 +112,10 @@ blocks; list what you find as `naming_findings` and still approve.
      everything else (`docs/authorizations.md`, Notes);
    - nothing that cannot be what it claims: an unreachable branch or impossible type use that
      signals a wrong binding or a wrong class.
+   - exception: a compiler-generated static initialiser or teardown (`??__E`/`??__F...@@YAXXZ`, static in the object) is an
+     admitted unit and has no body to read (`docs/verification.md`, tier 1). Check that its `// CI hash:` line names the helper of
+     the row's kind (the hash cannot tell an initialiser from a teardown of equal size) and that the namespace-scope global is a
+     real one: a type, constructor and destructor the code uses, not a stand-in made only to produce the helper.
 2. **Provenance.** No code from unlicensed projects other than the FNV decompilation
    `momusdigital/fnv_decomp@2b07cb3e` or `momusdigital/f3_decomp@f5bac1b5` (allowed by maintainer decision), no leaked or proprietary
    material. The source header states provenance and source exposure, and what it says about

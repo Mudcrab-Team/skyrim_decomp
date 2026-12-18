@@ -34,6 +34,30 @@ class HintTests(unittest.TestCase):
         self.assertEqual(pr_bot.ci_hash_hints(text, [0xeee380]), {'?Impl@A@@QEAAXXZ': '0xeee380'})
         self.assertEqual(pr_bot.ci_hash_hints(text, []), {})
 
+    def test_ci_hash_hints_read_the_same_window_as_the_binder_and_ci(self):
+        sys.path.insert(0, str(Path(pr_bot.__file__).resolve().parent / 'verifier'))
+        import bind
+        first = '// CI hash: 0x10 ?first@@YAXXZ\n'
+        pad = '//' + 'x' * (bind.HINT_WINDOW - len(first) - 10) + '\n'
+        cut = '// CI hash: 0x20 ?second_long_symbol@@YAXXZ\n'
+        text = first + pad + cut + 'int x;\n'
+        self.assertEqual(pr_bot.ci_hash_hints(text, [0x10, 0x20]), {'?first@@YAXXZ': '0x10'})
+        crlf = text.replace('\n', '\r\n')
+        self.assertEqual(pr_bot.ci_hash_hints(crlf, [0x10, 0x20]), pr_bot.ci_hash_hints(text, [0x10, 0x20]))
+
+    def test_ci_hash_hints_ignore_a_byte_order_mark_at_the_window_edge(self):
+        sys.path.insert(0, str(Path(pr_bot.__file__).resolve().parent / 'verifier'))
+        import bind
+        first = '// CI hash: 0x10 ?first@@YAXXZ\n'
+        last = '// CI hash: 0x20 ?second@@YAXXZ\n'
+        pad = '//' + 'x' * (bind.HINT_WINDOW - len(first) - len(last) - 3) + '\n'
+        text = first + pad + last + 'int x;\n'
+        self.assertEqual(len(first + pad + last), bind.HINT_WINDOW)
+        want = {'?first@@YAXXZ': '0x10', '?second@@YAXXZ': '0x20'}
+        self.assertEqual(pr_bot.ci_hash_hints(text, [0x10, 0x20]), want)
+        self.assertEqual(pr_bot.ci_hash_hints('\ufeff' + text, [0x10, 0x20]), want)
+        self.assertEqual(bind.hint_window('\ufeff' + text), bind.hint_window(text))
+
     def test_recorded_symbol_hints_pick_the_overload_by_record(self):
         task = {'export': {'unit_already_records': [
             {'rva': '0x1900a0', 'symbol': '?F@A@@QEAAXXZ'}, {'rva': '0x405a50', 'symbol': '?F@A@@QEBAXXZ'},
@@ -1034,18 +1058,27 @@ class CompanionProcessTests(unittest.TestCase):
 
     def test_companions_are_confirmed_on_both_hosts_reviewed_recorded_and_credited_apart(self):
         bot = self.bot()
-        out = bot.process(PR)
+        with mock.patch.object(bot, 'land_with_records', return_value=True) as land:
+            out = bot.process(PR)
         self.assertEqual(out['verdicts'], {'0x10': 'matched', '0x20': 'matched', '0x30': 'matched'})
         self.assertEqual(bot.seen('mac')[0][1], {'reconstruction/a/B.cpp': [0x10, 0x20, 0x30]})
         self.assertEqual(bot.seen('host1')[0][1], [0x10, 0x20, 0x30])
         self.assertEqual(bot.seen('review'), [['review', [0x10, 0x20, 0x30]]])
         self.assertEqual(bot.seen('build_records')[0][2], [0x10, 0x20, 0x30])
-        self.assertEqual(bot.seen('record'), [['record', [0x10, 0x20, 0x30]]])
-        merge = bot.seen('gh', 'pr', 'merge')[0]
-        subject = merge[merge.index('--subject') + 1]
+        rvas, subject, body = land.call_args.args[2:5]
+        self.assertEqual(rvas, [0x10, 0x20, 0x30])
         self.assertIn('Reconstruct 2 functions (0x10, 0x20)', subject)
-        self.assertIn('0x30', merge[merge.index('--body') + 1])
+        self.assertIn('0x30', body)
+        self.assertEqual(bot.seen('record'), [])
+        self.assertEqual(bot.seen('gh', 'pr', 'merge'), [])
         self.assertEqual(bot.seen('gh', 'pr', 'comment'), [])
+
+    def test_missing_evidence_for_a_companion_blocks_the_plain_squash(self):
+        bot = self.bot()  # FakeBot returns a nonexistent records directory
+        with self.assertRaisesRegex(pr_bot.Stop, 'could not land refreshed acceptance records'):
+            bot.process(PR)
+        self.assertEqual(bot.seen('gh', 'pr', 'merge'), [])
+        self.assertEqual(bot.seen('record'), [])
 
     def test_a_companion_that_stops_matching_blocks_the_merge_with_a_comment_naming_it(self):
         bot = self.bot(h2={0x10: 'pass', 0x20: 'pass', 0x30: 'fail'})
@@ -1091,7 +1124,9 @@ class CompanionProcessTests(unittest.TestCase):
         bot = FakeBot(self.work)
         bot.stale = [0x10]
         bot.refused = {0x20}
-        out = bot.process(PR)
+        with mock.patch.object(bot, 'land_with_records', return_value=True) as land:
+            out = bot.process(PR)
+        self.assertEqual(land.call_args.args[2], [0x10])
         self.assertEqual((out['blocked'], out['merge']), (None, True))
         self.assertEqual(out['verdicts'], {'0x10': 'matched', '0x20': 'fail:record'})
 
@@ -1116,7 +1151,8 @@ class CompanionProcessTests(unittest.TestCase):
         state.set('host2', {'16': 'pass', '32': 'pass'})
         state.set('host1', {'16': 'pass', '32': 'pass'})
         state.set('review_text', GOOD)
-        out = bot.process(PR)
+        with mock.patch.object(bot, 'land_with_records', return_value=True):
+            out = bot.process(PR)
         self.assertEqual(out['verdicts']['0x30'], 'matched')
         self.assertEqual(len(bot.seen('mac')), 1)
 

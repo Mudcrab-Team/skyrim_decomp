@@ -64,7 +64,9 @@ lands in, and name that PR. Two PRs on one unit usually conflict when the second
 the split with that author first. The open-PR file list is one GitHub call, kept for five minutes in your `.local`.
 `next` offers callee-ready functions first. The complete list is published in shards indexed by
 `data/ready-queue.json` and regenerated with `tools/ready_queue.py`. The 500 ready functions that
-unblock the most callers per byte (`unlock_rank`) come before the rest. The ordering is advisory.
+unblock the most callers per byte (`unlock_rank`) come before the rest. Next come the queue's `hubs`: functions
+that are not ready yet but unblock many callers per byte; their `missing` callees need stand-in declarations
+and bind hints. The ordering is advisory.
 `data/target-hashes/contributor-target-facts.json` (from `tools/target_facts.py`) lists the committed PDB name,
 prototype, size and alignment proposal per offered target, as hints only. The file is an index; the entries are in
 `contributor-target-facts-part-NNN.json` beside it (`tools/target_facts.py` reads them back together).
@@ -204,6 +206,17 @@ destructors and their adjustor thunks, and overrides named for their base class.
   `// 0x1900a0 NiAVObject::GetCollisionObject() const`, or paste the `// CI hash: 0x<rva> <symbol>`
   line `compare` prints. Both are read by every host; `bind-hints.json` stays on your machine.
 - A thread-local: name the variable `..._tls_0x<offset>` (or a local `tls:` hint).
+
+## Static initialisers and teardowns
+
+`./sr sheet <rva>` says when the table marks a function as a compiler-made static initialiser (`??__E<global>@@YAXXZ`)
+or teardown (`??__F<global>@@YAXXZ`). You do not write the helper: write the honest source, a namespace-scope static
+global of its real type in the unit (its constructor and destructor are what the compiler turns into the helper), the
+`// 0x<rva> <global>` header line, and a `// CI hash: 0x<rva> ??__F<global>@@YAXXZ` line with the helper's decorated name.
+`compare` and the bot compare the helper on its own through the internal comparator (the output says so); the unit's other
+functions are compared as before. The hash ignores relocation fields, so an initialiser and a teardown of equal size can
+hash alike: name the `??__E` helper for an initialiser row and the `??__F` one for a teardown row. Only these two
+spellings are admitted; any other static function stays refused.
 
 ## If you can't match it
 

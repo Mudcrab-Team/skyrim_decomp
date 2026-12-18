@@ -3,24 +3,42 @@
 // SPDX-License-Identifier: CC0-1.0
 // BSLookAtModifier: EXE_RTTI; the RTTI name of the vtable that holds this Clone
 // BSLookAtModifier::Clone: GUESS(low); the body copies the object
+// hkBool: CRASHLOGGER_PDB(59818@2026.10.24)
 // unk50, unk58, unk68, unk78, unk7C, unk80, unk84, unk88, unk8C, unk90, unkA0, unkA8, unkB0, unkB8, unkBC, unkC0, unkC4, unkC8, unkD0: GUESS(low); named by offset, typed by the width the copy constructor stores (hkRefPtr where it adds a reference, hkArray where it resets an array, hkVector4 for a 16-byte copy)
+// unkA0: GUESS(low); hkBool one-byte flag initialized through hkBool::operator=
 // unkA1: GUESS(low); ranges the copy constructor does not store member by member (copied as a block, built by a call, or left alone)
+// BSLookAtModifier::BSLookAtModifier (loaded-object constructor): GUESS(low); resets the runtime fields after the base constructor
 // BSLookAtModifier::BSLookAtModifier (copy constructor): GUESS(low); not reconstructed here
+// BSLookAtModifier::Bone, index, unk10, unk20, unk24, unk28, unk2C, unk30, BSLookAtCopyBoneVector: GUESS(low); the 0x40-byte array element and a helper that copies one 16-byte member
 #pragma once
 
 #include "hkbModifier.h"
 #include "hkArray.h"
+#include "hkBool.h"
 #include "hkRefPtr.h"
 #include "hkVector4.h"
 #include <cstddef>
+#include <intrin.h>
 
 class BSLookAtModifier : public hkbModifier
 {
 public:
+    explicit BSLookAtModifier(hkFinishLoadedObjectFlag a_flag);
     // Havok is built without exceptions, so nothing is undone when the constructor runs.
     BSLookAtModifier(const BSLookAtModifier& a_rhs) noexcept;
 
     BSLookAtModifier* Clone() const;
+
+    struct Bone
+    {
+        std::int16_t  index;  // 00
+        __m128        unk10;  // 10
+        std::uint32_t unk20;  // 20
+        std::uint32_t unk24;  // 24
+        std::uint32_t unk28;  // 28
+        std::uint8_t  unk2C;  // 2C
+        __m128        unk30;  // 30
+    };
 
     std::uint8_t                 unk50;       // 50
     hkArray<void>                unk58;       // 58
@@ -32,7 +50,7 @@ public:
     std::uint32_t                unk88;       // 88
     std::uint8_t                 unk8C;       // 8C
     hkVector4                    unk90;       // 90
-    std::uint8_t                 unkA0;       // A0
+    hkBool                       unkA0;       // A0
     std::uint8_t                 unkA1[0x7];  // A1
     std::uint32_t                unkA8;       // A8
     hkRefPtr<hkReferencedObject> unkB0;       // B0
@@ -43,6 +61,15 @@ public:
     std::uint32_t                unkC8;       // C8
     hkRefPtr<hkReferencedObject> unkD0;       // D0
 };
+void BSLookAtCopyBoneVector(BSLookAtModifier::Bone* a_bone);
+
+static_assert(sizeof(BSLookAtModifier::Bone) == 0x40, "BSLookAtModifier::Bone size");
+static_assert(offsetof(BSLookAtModifier::Bone, unk10) == 0x10, "BSLookAtModifier::Bone::unk10 offset");
+static_assert(offsetof(BSLookAtModifier::Bone, unk20) == 0x20, "BSLookAtModifier::Bone::unk20 offset");
+static_assert(offsetof(BSLookAtModifier::Bone, unk24) == 0x24, "BSLookAtModifier::Bone::unk24 offset");
+static_assert(offsetof(BSLookAtModifier::Bone, unk28) == 0x28, "BSLookAtModifier::Bone::unk28 offset");
+static_assert(offsetof(BSLookAtModifier::Bone, unk2C) == 0x2C, "BSLookAtModifier::Bone::unk2C offset");
+static_assert(offsetof(BSLookAtModifier::Bone, unk30) == 0x30, "BSLookAtModifier::Bone::unk30 offset");
 static_assert(sizeof(BSLookAtModifier) == 0xE0, "BSLookAtModifier size");
 static_assert(offsetof(BSLookAtModifier, unk50) == 0x50, "BSLookAtModifier::unk50 offset");
 static_assert(offsetof(BSLookAtModifier, unk58) == 0x58, "BSLookAtModifier::unk58 offset");
@@ -54,6 +81,7 @@ static_assert(offsetof(BSLookAtModifier, unk84) == 0x84, "BSLookAtModifier::unk8
 static_assert(offsetof(BSLookAtModifier, unk88) == 0x88, "BSLookAtModifier::unk88 offset");
 static_assert(offsetof(BSLookAtModifier, unk8C) == 0x8C, "BSLookAtModifier::unk8C offset");
 static_assert(offsetof(BSLookAtModifier, unk90) == 0x90, "BSLookAtModifier::unk90 offset");
+static_assert(sizeof(BSLookAtModifier::unkA0) == 1, "BSLookAtModifier::unkA0 size");
 static_assert(offsetof(BSLookAtModifier, unkA0) == 0xA0, "BSLookAtModifier::unkA0 offset");
 static_assert(offsetof(BSLookAtModifier, unkA8) == 0xA8, "BSLookAtModifier::unkA8 offset");
 static_assert(offsetof(BSLookAtModifier, unkB0) == 0xB0, "BSLookAtModifier::unkB0 offset");

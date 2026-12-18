@@ -273,6 +273,21 @@ def defined_functions(obj):
     return out
 
 
+def admitted_static_helper(obj, name):
+    """True when `name` is an admitted static initialiser or teardown of `obj` (verification.md, tier 1).
+
+    Such a helper is not an external definition, so this binder cannot bind it by name; it is compared on its
+    own through the internal boundary (tools/static_helper_task.py), and is neither unbound nor an ignored hint.
+    """
+    if not name.startswith('??__') or not name.endswith('@@YAXXZ'):
+        return False
+    from ci_target_hash_check import static_helper  # lazy: that module imports this one's callers
+    try:
+        return static_helper(obj, name) is not None
+    except Reject:
+        return False
+
+
 def outgoing(obj, section):
     """[(relocation, target symbol)] in `section` whose target lies outside it."""
     sec = obj.section(section)
@@ -1072,12 +1087,29 @@ def crt_defaults(repo, build_id):
 
 
 CI_HASH_LINE = re.compile(r'^// CI hash: (0x[0-9a-fA-F]+)[ \t]+(\S+)[ \t]*$', re.M)
+HINT_WINDOW = 8192
+
+
+def hint_window(text):
+    """The part of a unit that `// CI hash:` lines are read from: its first 8192 characters after dropping a
+    leading byte-order mark and turning CRLF and CR into LF, whole lines only.
+
+    A line cut by the limit is dropped, not read as a shorter one: its cut symbol named nothing in the object,
+    so it was ignored and blocked the binding of every function in the unit (PR 2120).
+    """
+    # Path.read_text turns CRLF into LF and a git blob does not; count the same characters either way.
+    # A leading byte-order mark is not part of the text: utf-8-sig drops it and a plain read keeps it.
+    text = text.removeprefix('\ufeff').replace('\r\n', '\n').replace('\r', '\n')
+    if len(text) <= HINT_WINDOW:
+        return text
+    head = text[:HINT_WINDOW]
+    return head if head.endswith('\n') else head[:head.rfind('\n') + 1]
 
 
 def unit_hints(repo, task):
     """{decorated symbol: rva} from the unit's `// CI hash:` lines for its compared RVAs.
 
-    The same lines the CI hash job and the PR bot read (first 8192 bytes), so one statement in the
+    The same lines the CI hash job reads (`hint_window`: first 8192 characters, whole lines), so one statement in the
     source names a definition on every host; a private bind-hints.json entry overrides it.
     """
     unit = task.get('compiled')
@@ -1085,7 +1117,7 @@ def unit_hints(repo, task):
     if not path or not path.is_file():
         return {}
     rvas = {parse_rva(f['rva']) for f in task['functions']}
-    text = path.read_text(encoding='utf-8-sig', errors='replace')[:8192]
+    text = hint_window(path.read_text(encoding='utf-8-sig', errors='replace'))
     return {sym: int(rva, 16) for rva, sym in CI_HASH_LINE.findall(text) if int(rva, 16) in rvas}
 
 
@@ -1447,6 +1479,10 @@ def bind(task_dir, obj_path, image_path=None, objdump=None, repo=REPO, *, source
         report['warnings'] += res['warnings']
         if res['choice']:
             report['destructor_choices'].append(res['choice'])
+        if new is None and any(r == rva and admitted_static_helper(obj, h) for h, r in hints.items()):
+            report.setdefault('static_helpers', []).append({'rva': hex(rva), 'symbol': next(
+                h for h, r in hints.items() if r == rva and admitted_static_helper(obj, h))})
+            continue
         if new is None:
             report['unbound_functions'].append({'rva': hex(rva), 'community_name': fn.get('community_name'),
                                                 'symbol': old, 'defined_in_object': remaining[:12],
@@ -1494,6 +1530,8 @@ def bind(task_dir, obj_path, image_path=None, objdump=None, repo=REPO, *, source
             continue
         got = bound_at.get(r)
         if got is not None and (got == h or names(got) == h):
+            continue
+        if got is None and admitted_static_helper(obj, h):
             continue
         hits = [d for d in defined if d == h or names(d) == h]
         reason = ('not defined in the compiled object' if not hits else
@@ -1738,6 +1776,8 @@ def describe(report, task_dir):
         lines.append(f'  {literal_content.REASON}: {m["kind"]} ({size}) at {m["rva"]} ({m["how"]}): the target holds '
                      'other data there; ' + ('the map entry cannot pass' if m['in_map'] else 'not bound')
                      + '. Fix the value in the source.')
+    for h in report.get('static_helpers', []):
+        lines.append(f'  {h["rva"]} is the static helper {h["symbol"][:60]}: compared on its own through the internal boundary')
     for h in report.get('ignored_hints', []):
         lines.append(f'  WARNING bind hint {h["hint"]} -> {h["rva"]} ignored: {h["reason"]}')
     for f in report['unbound_functions']:

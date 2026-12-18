@@ -3,6 +3,7 @@
 Synthetic tables and trees only: no image, no game bytes.
 """
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -55,6 +56,13 @@ class OnDemandSelectionTests(unittest.TestCase):
     def test_earlier_rows_stay_until_recorded_or_no_longer_valid(self):
         got, refused = offers.select_on_demand(self.TABLE, {0x2400}, [], retained=[0x2000, 0x2400, 0x2300, 0x9999])
         self.assertEqual((got, refused), ([0x2000], {}))
+
+    def test_on_demand_refuses_outside_text_but_allows_unreferenced_claims(self):
+        table = {0x2000: dict(row(), outside_text=True), 0x2100: dict(row(), unreferenced=True)}
+        got, refused = offers.select_on_demand(table, set(), [0x2000, 0x2100])
+        self.assertEqual(got, [0x2100])
+        self.assertEqual(refused, {0x2000: 'outside-text'})
+        self.assertEqual(offers.select_on_demand(table, set(), [], retained=[0x2000, 0x2100]), ([0x2100], {}))
 
     def test_a_run_publishes_a_bounded_number(self):
         table = {0x2000 + 0x10 * i: row() for i in range(offers.ON_DEMAND_MAX + 30)}
@@ -370,6 +378,17 @@ class OutsideFirstTests(unittest.TestCase):
         listed = [pr(582, 'first-maintainer'), pr(579, 'SECOND-MAINTAINER'), pr(574, 'aivv73'), pr(570, 'first-maintainer'),
                   pr(550, 'eclepso')]
         self.assertEqual([p['number'] for p in pr_bot.outside_first(listed, maintainers)], [574, 550, 570, 579, 582])
+
+
+    def test_oldest_order_puts_every_pr_in_number_order(self):
+        def pr(number, login):
+            return {'number': number, 'author': {'login': login}}
+        maintainers = frozenset({'first-maintainer'})
+        listed = [pr(582, 'first-maintainer'), pr(574, 'aivv73'), pr(570, 'first-maintainer'), pr(550, 'eclepso')]
+        with mock.patch.dict(os.environ, {'SR_PR_ORDER': 'oldest'}):
+            self.assertEqual([p['number'] for p in pr_bot.outside_first(listed, maintainers)], [550, 570, 574, 582])
+        with mock.patch.dict(os.environ, {'SR_PR_ORDER': ''}):
+            self.assertEqual([p['number'] for p in pr_bot.outside_first(listed, maintainers)], [574, 550, 570, 582])
 
 
 class RepublishRowsTests(unittest.TestCase):

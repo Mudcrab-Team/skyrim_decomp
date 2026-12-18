@@ -4,215 +4,150 @@
   {
    "count": 1500,
    "path": "data/target-hashes/contributor-target-facts-part-000.json",
-   "sha256": "f9631506336850b68f6a6931f463f4bf2cc5ce676a4cd0f03fb5d345f7a8d649"
+   "sha256": "5f4d42435340883c3c31a818344dd6305a7d47bcc7a32c195bb2008f657866bf"
   },
   {
    "count": 1500,
    "path": "data/target-hashes/contributor-target-facts-part-001.json",
-   "sha256": "5fa592e1c6189df48083679dea006c58ba5dec0b203e0eabcd510d6e54c391d2"
+   "sha256": "b885c6647688f8a37608d2763d2e5ff835d42187b94712c4fb63e6d199c39b6d"
   },
   {
    "count": 1500,
    "path": "data/target-hashes/contributor-target-facts-part-002.json",
-   "sha256": "8a88b51bd6442ab5ea42f7e9c5eecb4df880b1d6c64799f3257026a8d9146125"
+   "sha256": "e23e6e8623838a71a7a339e62297ea4bb43ef02bcfb89642d0ddfb85a68bde50"
   },
   {
    "count": 1500,
    "path": "data/target-hashes/contributor-target-facts-part-003.json",
-   "sha256": "7ad33298b5a2e44deda053fa78bfa94a45da7a604295a63c16a6358ce2addf55"
+   "sha256": "07134df8bff95e26e13044b9de82fcd8e23e4c7694b6bd3e3c9abd5467b0121c"
   },
   {
    "count": 1500,
    "path": "data/target-hashes/contributor-target-facts-part-004.json",
-   "sha256": "5cb19397b9bd562e080fef85a8d11258c2e447514eb473edd09ff5a6c92db92c"
+   "sha256": "415f2853009febded6ff2263696123d9af0be6ef1d28cb71ba9a78d5dbd8e3a1"
   },
   {
    "count": 1500,
    "path": "data/target-hashes/contributor-target-facts-part-005.json",
-   "sha256": "61f82121316a65d570aad06163d1c33d20cc6b555a347cf46cbd2647992ddc98"
+   "sha256": "535b3779c575c7c25bea45520dea783b170446a44445e49b527d74f0cbd7beb0"
   },
   {
    "count": 1500,
    "path": "data/target-hashes/contributor-target-facts-part-006.json",
-   "sha256": "d95a050ac1054358ca11d8458037edd10b3ca553a95ac3315faa1ea9973ec151"
+   "sha256": "b10dfe07c3f060ab2a28be71e6236aac61f7f5b94ac9452eae9625d1a68e619c"
   },
   {
    "count": 1500,
    "path": "data/target-hashes/contributor-target-facts-part-007.json",
-   "sha256": "9d526c6f34c7d71fdb0fd7d14c09da18445f84c26f1f0b415b2c3510cbd845c3"
+   "sha256": "7591f56a2bbdfc6f1411602a217db9e6e4bbefaa01144b74433155e94356ad06"
   },
   {
    "count": 1500,
    "path": "data/target-hashes/contributor-target-facts-part-008.json",
-   "sha256": "2872e56c34bf3b8fb75f01d7f587e337ba7bad00735a0eb18819dd4d5cc75690"
+   "sha256": "66bf508161f38742ed867ac86c970093b61a002f726938f87df4f8f914dfcdd4"
   },
   {
    "count": 1500,
    "path": "data/target-hashes/contributor-target-facts-part-009.json",
-   "sha256": "9a3097164073427e1d4b9e0095d53f667f9080d6720fa4d60dbe8bb683ba10e7"
+   "sha256": "7eb06caaadadfead4f13da2fa5fe0f171d242dd8f8d7858897fcef6120ad5d7c"
   },
   {
    "count": 1500,
    "path": "data/target-hashes/contributor-target-facts-part-010.json",
-   "sha256": "d809eccf7a0bb5c6df2f5f2be44d8457dce5629ddb4487fc696d3a1d8357af0a"
+   "sha256": "c2a1af7c9765699ea070e94c009a63344e82f3c2e214f6afb8b04e0fdb90d4b8"
   },
   {
    "count": 1500,
    "path": "data/target-hashes/contributor-target-facts-part-011.json",
-   "sha256": "c52f3327599d25ba90ad0d0b48f71b9eecc7e21e9f7501bc594a9376435fcead"
+   "sha256": "a791f56303cdc014a5bf06e6df1a735b5d26a18a918cb8bfe9cbffdd2fe72de5"
   },
   {
    "count": 1500,
    "path": "data/target-hashes/contributor-target-facts-part-012.json",
-   "sha256": "58538ae7fc70bed4ac00eecce42e3814af7fd4cf0e753699c33a20fed7326857"
+   "sha256": "fecc3660249b6cfd7d226cd06bc60adfa24da2565eb635eae8ddd6860e38fe7d"
   },
   {
    "count": 1500,
    "path": "data/target-hashes/contributor-target-facts-part-013.json",
-   "sha256": "0769c1a6117b214589bd0d52470343722bb1259a6b95bcf3f6d25af4c7a3ae32"
+   "sha256": "fadef42c5727fd42281b367c7e7708491d994b92d00997f51fde5c697f7d601e"
   },
   {
    "count": 1500,
    "path": "data/target-hashes/contributor-target-facts-part-014.json",
-   "sha256": "e4aff03fadbca90ed2bea5f9f34be95948627594a41a446be807bea5c1e20d10"
+   "sha256": "ee3423b66759a0c91f8d3f4205f90baab55a5cc54ea860b94605edf056c78877"
   },
   {
    "count": 1500,
    "path": "data/target-hashes/contributor-target-facts-part-015.json",
-   "sha256": "3d5125080804c9265042c40d1c5369698700f431839c1afe7159794e1b274f3f"
+   "sha256": "d210dc7e83df5cc3c73c2437baf942cb3ccae7e67d546bbfe215fd1a8142a470"
   },
   {
    "count": 1500,
    "path": "data/target-hashes/contributor-target-facts-part-016.json",
-   "sha256": "997519585b7c18329823a55166a34ab9903028b854ae6b8fb8a0015eb221ee42"
+   "sha256": "5f8faa30066ab6713f726d3ebe90051178ef68863dfbb6032838cf895187a58f"
   },
   {
    "count": 1500,
    "path": "data/target-hashes/contributor-target-facts-part-017.json",
-   "sha256": "872d2c53d0e239c6371702808cd8c448e9c954467c425abbb61a9309e26de8ab"
+   "sha256": "71521b2d5ae5a21dd2b7444113ed0baa98607e84e86a0cc0ceeda050bc5c8677"
   },
   {
    "count": 1500,
    "path": "data/target-hashes/contributor-target-facts-part-018.json",
-   "sha256": "726bb481b5852372cef00da9a3ef43ead7f2cbcdcc8d0ccfc32668098a2eb15f"
+   "sha256": "3d1841b1631242f49920141a1837a6485a8da2e708000a70fbbd81fec4d6c778"
   },
   {
    "count": 1500,
    "path": "data/target-hashes/contributor-target-facts-part-019.json",
-   "sha256": "c171d24f2e7b64a19c59c26c4ab868636976660fcaa59e42cde8fc5b7a1c4609"
+   "sha256": "e62bb0518a01d9a575703cd5cf11a520e75a8fcd9a647b756f496d1e7b421c66"
   },
   {
    "count": 1500,
    "path": "data/target-hashes/contributor-target-facts-part-020.json",
-   "sha256": "a51bfe46123f5e217c32e0ff49cd292e9a8a33a48438782b59516a2fbfb0238a"
+   "sha256": "cec81b860d418a36662120e7eb6bf3a7ab995391d0db4728914dedeb845e7016"
   },
   {
    "count": 1500,
    "path": "data/target-hashes/contributor-target-facts-part-021.json",
-   "sha256": "3e313342aef19e5f7efd46e43d6c90b0043923ae38ff3be6cbbb3d614a34b5ca"
+   "sha256": "0f6835ae4d0b2ef185b7c196745b851fec85e63705d04793e41b012c7e2f22e1"
   },
   {
    "count": 1500,
    "path": "data/target-hashes/contributor-target-facts-part-022.json",
-   "sha256": "12d77ac909f43f934df510e3b6c41c0d63ed242b3fc94742b54cb3e5c68cf9df"
+   "sha256": "cc73f02248e982279a1b3ebae83fdf3b3416bb5b8f66c12d855dde37c72c61ab"
   },
   {
    "count": 1500,
    "path": "data/target-hashes/contributor-target-facts-part-023.json",
-   "sha256": "0af4c32865b18bf959a89c0d4fa7342e203a1d847e8fed52f82dbda027a0e48e"
+   "sha256": "84c4fde873016a2eb781c064c4301316834e37d063a6be516354334164151ba1"
   },
   {
    "count": 1500,
    "path": "data/target-hashes/contributor-target-facts-part-024.json",
-   "sha256": "11f701660a3a8fd41a6515604e72e79b1c8789ba76d8cf53d3986a0570795c8d"
+   "sha256": "932d1f9f63d215f8d66f8246b7e55ca2f8d9baeec1410016cc3abadb732055f2"
   },
   {
    "count": 1500,
    "path": "data/target-hashes/contributor-target-facts-part-025.json",
-   "sha256": "e83f6a2a9618541abc75592ecb406764e9b5e9ea8c189cccadd8aa098e567577"
+   "sha256": "b394031cb4b6ef209f0581ae54c8136ec1f766cbafde0dd972efbec2b80d5ab7"
   },
   {
    "count": 1500,
    "path": "data/target-hashes/contributor-target-facts-part-026.json",
-   "sha256": "cca7da08181f8c514395f7a81f1aa73fdb53831a572f37ca247e09c1c3e5b3c0"
+   "sha256": "6d213d1bfb994bed695364bbe4fd185f7336c7becead9a3d2c80fd03250f88db"
   },
   {
    "count": 1500,
    "path": "data/target-hashes/contributor-target-facts-part-027.json",
-   "sha256": "6c9bd1d4f9dea6c1a0b7fbb2595f41326e21ab434e87e1ada54965f77f7db0c9"
+   "sha256": "7adf292afeebfa3f53c72a2491d8d47d0961a21269a1c9c09ee8642d92300756"
   },
   {
-   "count": 1500,
+   "count": 779,
    "path": "data/target-hashes/contributor-target-facts-part-028.json",
-   "sha256": "84c750803fc527048fcab1406ef5b071b628fefae3243ddd6243038cd276884a"
-  },
-  {
-   "count": 1500,
-   "path": "data/target-hashes/contributor-target-facts-part-029.json",
-   "sha256": "0fa968a5a1d5b9a3f0a880ba3fdebcd00e053364d079c8c5c61d6cc53e1284a8"
-  },
-  {
-   "count": 1500,
-   "path": "data/target-hashes/contributor-target-facts-part-030.json",
-   "sha256": "369bf8cd74181c978cc607e645143e6e1efbcb67338e195e2c2020e338460cd8"
-  },
-  {
-   "count": 1500,
-   "path": "data/target-hashes/contributor-target-facts-part-031.json",
-   "sha256": "693d6ce82c604176052a097c9744606dcc5094c303c86b99c48b0273a0ab010a"
-  },
-  {
-   "count": 1500,
-   "path": "data/target-hashes/contributor-target-facts-part-032.json",
-   "sha256": "b4a239c95a97312a9503e112c8a928cc8ebfb4247c15c168da42484159541984"
-  },
-  {
-   "count": 1500,
-   "path": "data/target-hashes/contributor-target-facts-part-033.json",
-   "sha256": "88b74df04744687a783457c0310b813f8d4c46f02c466a425ade986007af0dd2"
-  },
-  {
-   "count": 1500,
-   "path": "data/target-hashes/contributor-target-facts-part-034.json",
-   "sha256": "7c081641627e43c1df86069cbd27c3e3ea8bd352058f37c443d7fae2bef531fa"
-  },
-  {
-   "count": 1500,
-   "path": "data/target-hashes/contributor-target-facts-part-035.json",
-   "sha256": "4d7838d6086f118016fc3f4a11ff1d89b3a13cfc744ed7250a0fba928397d0a0"
-  },
-  {
-   "count": 1500,
-   "path": "data/target-hashes/contributor-target-facts-part-036.json",
-   "sha256": "c1c3bb55a9e6238cc336d93441cc8a88bbf3009ac383c0584e7393c66a91e0c9"
-  },
-  {
-   "count": 1500,
-   "path": "data/target-hashes/contributor-target-facts-part-037.json",
-   "sha256": "f1c2c8319d35b537c623297c8c41e9731e72b8e140e6b5693ba5ab6fcef0167b"
-  },
-  {
-   "count": 1500,
-   "path": "data/target-hashes/contributor-target-facts-part-038.json",
-   "sha256": "b6b399c639ae32fed09f3b2be7878d264c1c83c5822ada3a81057ddf5ffc3f9b"
-  },
-  {
-   "count": 1500,
-   "path": "data/target-hashes/contributor-target-facts-part-039.json",
-   "sha256": "f9f8336d0b0fc7055fe97e8ce50b88be8290ceb6a20e504dc2898d1917c4315e"
-  },
-  {
-   "count": 1500,
-   "path": "data/target-hashes/contributor-target-facts-part-040.json",
-   "sha256": "583a53877da1ea531b00065f93340ad0de52b162dfcbfb9efbfcc17c2f2792b2"
-  },
-  {
-   "count": 367,
-   "path": "data/target-hashes/contributor-target-facts-part-041.json",
-   "sha256": "f11c2f73e6bfcc899d7bde5bfe0e93ff26a16568af0249c9bc2e8bad6448a79c"
+   "sha256": "c73ab5cc31c9e41090ab10d0a2308b9818fde817d2bd7d54194278d9c39b1ca4"
   }
  ],
  "schema": 1,
- "targets": 64010,
- "with_facts": 61867
+ "targets": 57838,
+ "with_facts": 42779
 }

@@ -52,7 +52,6 @@ import collections
 from concurrent.futures import ThreadPoolExecutor
 import contextlib
 import copy
-import functools
 import hashlib
 import json
 import os
@@ -72,12 +71,14 @@ import traceback
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import file_lock as fcntl  # noqa: E402
+from claims import GIT_TIMEOUT, gh_timeout  # noqa: E402
 import cookbook_notes  # noqa: E402
 import findings_check  # noqa: E402
 import record_store  # noqa: E402
 import symbol_map  # noqa: E402
 import target_hash_store  # noqa: E402
 import drafter_claim  # noqa: E402
+import pr_bot_usage  # noqa: E402
 import duplicate_rva  # noqa: E402
 import digest_v2  # noqa: E402
 import header_check  # noqa: E402
@@ -91,6 +92,9 @@ import pr_claims  # noqa: E402
 import pr_autofix  # noqa: E402
 import pr_bot_deploy  # noqa: E402
 import rva_headers  # noqa: E402
+import source_digest  # noqa: E402
+import static_helper_task  # noqa: E402
+import pecoff  # noqa: E402
 import repo_slug  # noqa: E402
 import self_review  # noqa: E402
 
@@ -117,14 +121,42 @@ REVIEW_MODEL = 'gpt-6.1-terra'
 # Fallback reviewer when codex fails for an account or capacity reason; read-only tools only.
 CLAUDE_BIN = shutil.which('claude') or str(Path.home() / '.local/bin/claude')
 CLAUDE_REVIEW_MODEL = 'claude-sonnet-5-5'
+AGY_BIN = shutil.which('agy') or 'agy'
+AGY_REVIEW_MODEL = 'gemini-4-neon-high'
+AGY_EFFORT_SUFFIX = re.compile(r'-(?:low|medium|high|xhigh|max)$')
+REVIEW_BACKENDS = ('codex', 'claude', 'agy')
+# Session-only read-only permissions for headless `agy`: allow workspace + `.local/` reads, deny writes/shell/net/MCP.
+AGY_SETTINGS = json.dumps({
+    'toolPermission': 'request-review',
+    'permissions': {
+        'allow': ['read_file(*)'],
+        'deny': ['write_file(*)', 'command(*)', 'read_url(*)', 'execute_url(*)', 'download_url(*)', 'mcp(*)'],
+    },
+}, separators=(',', ':'))
 # One review call is bounded by the model's context and the call timeout, so a big PR is reviewed in
 # chunks of whole units; every function still gets exactly one verdict from exactly one chunk.
 REVIEW_CHUNK_FUNCTIONS = 40
 REVIEW_CHUNK_WORKERS = 6
-CODEX_PAUSE = 1800  # seconds codex is skipped after an out-of-credits style failure
+CODEX_PAUSE = 1800  # seconds either reviewer is skipped after an account failure or timeout
 ACCOUNT_FAILURE = re.compile(r'credit|quota|rate.?limit|usage limit|insufficient|billing|capacity|overloaded|'
-                             r'too many requests|\b429\b|unauthorized|\b401\b|log ?in|sign ?in|auth|token expired|'
-                             r'not authenticated', re.I)
+                             r'too many requests|\b429\b|unauthorized|\b401\b|log(?:ged)?[ -]?in|sign(?:ed)?[ -]?in|'
+                             r'\bauth\b|authentication|token expired|not authenticated|hit your limit', re.I)
+CODEX_STDERR_TAIL = 5  # closing stderr lines searched for an account failure when codex printed no ERROR line
+
+
+def codex_diagnostic(stderr, prompt):
+    """(ERROR lines, text to search for an account failure) from a failed codex run's stderr.
+
+    codex echoes the session, prompt included, to stderr, and the prompt carries contributor text: only its
+    ERROR lines, or else its closing lines, are read, and never a line that the prompt itself contains.
+    """
+    echoed = {line.strip() for line in prompt.splitlines()}
+    lines = [line for line in stderr.splitlines() if line.strip()]
+    errors = [line for line in lines if line.startswith('ERROR') and line.strip() not in echoed]
+    searched = errors or [line for line in lines[-CODEX_STDERR_TAIL:] if line.strip() not in echoed]
+    return errors, '\n'.join(searched)
+
+
 GROUNDS = ('plausibility', 'provenance', 'binding', 'claim', 'hygiene')
 # Fixed reason codes: a comment never carries compiler output, which can echo host paths.
 REASONS = {
@@ -184,6 +216,12 @@ PROBE_TITLE = re.compile(r'pr-check run for the head of #(\d+)')
 PROBE_SWEEP_EVERY = 120  # seconds between closings of finished probe PRs
 CLAIM_SWEEP_EVERY = 3600  # seconds between closings of claim issues that are fully matched or lapsed
 RECORD_RETRY_WINDOW = 3 * 86400  # a merged PR whose records are still missing is retried for this long
+DRAIN_MARGIN = 900  # seconds a restart drain allows beyond the longest single stage (see drain_cap)
+MERGE_TIMEOUT = 600  # seconds for `gh pr merge`; a squash of a large PR outlasts the usual gh limit
+# Git commands that write a whole tree. Killing one midway can leave `index.lock` behind, so they get far longer.
+GIT_TREE_COMMANDS = frozenset({'checkout', 'clone', 'merge', 'reset', 'worktree'})
+GIT_TREE_TIMEOUT = 1800
+PROGRESS_CACHE_MAX = 4  # keep parsed data/progress.json for at most this many committed revisions
 
 
 def is_generated(name):
@@ -261,6 +299,56 @@ EXPOSURE = ("Exposure authorization: docs/authorizations.md, Notes, profile `cla
             "to read reconstructed source, sanitized reports and function packs through the maintainer's own "
             "Codex subscription. Read the packs whenever the form of the source alone does not settle checklist "
             "item 1, and say nothing about their content beyond the verdict.")
+
+
+def review_backend_name(value=None):
+    name = (value or 'codex').strip().lower()
+    if name not in REVIEW_BACKENDS:
+        raise ValueError(f'unknown review backend {value!r}; expected one of {", ".join(REVIEW_BACKENDS)}')
+    return name
+
+
+def reviewer_model_id(reviewer):
+    if not reviewer or reviewer == 'codex':
+        return REVIEW_MODEL
+    return reviewer
+
+
+def exposure_notice(backend='codex'):
+    if review_backend_name(backend) == 'codex':
+        return EXPOSURE
+    return ("Exposure authorization: this review runs under the operator's local authorization and the model "
+            "rules in docs/authorizations.md and docs/verification.md. Read the packs whenever the form of "
+            "the source alone does not settle checklist item 1, and say nothing about their content beyond "
+            "the verdict.")
+
+
+def agy_prompt_payload(prompt):
+    return (json.dumps({'event': 'user', 'message': {'content': prompt}}, ensure_ascii=False) + '\n').encode('utf-8')
+
+
+def parse_agy_stream(raw):
+    """Extract (response, error, status) from `agy --output-format stream-json` (or `json`) stdout."""
+    text = raw.decode(errors='replace') if isinstance(raw, (bytes, bytearray)) else str(raw)
+    result = None
+    for line in text.splitlines():
+        line = line.strip()
+        if not line.startswith('{'):
+            continue
+        try:
+            obj = json.loads(line)
+        except ValueError:
+            continue
+        if obj.get('event') == 'result' and isinstance(obj.get('result'), dict):
+            result = obj['result']
+        elif 'status' in obj and ('response' in obj or 'error' in obj):
+            result = obj
+    if not isinstance(result, dict):
+        return None, '', ''
+    status = str(result.get('status') or '')
+    response = result.get('response')
+    error = str(result.get('error') or '')
+    return (response if isinstance(response, str) else None), error, status
 
 
 def runbook_checklist(root):
@@ -353,6 +441,12 @@ def ci_hash_hints(text, rvas):
     shared base header cannot express) never binds by name, so the header's own request line is the
     only statement of which symbol is the function.
     """
+    # The same window the binder and the CI hash job read (bind.hint_window), so all three see the same hints.
+    verifier = str(Path(__file__).resolve().parent / 'verifier')
+    if verifier not in sys.path:
+        sys.path.insert(0, verifier)
+    import bind
+    text = bind.hint_window(text)
     return {sym: rva.lower() for rva, sym in CI_HASH_LINE.findall(text) if int(rva, 16) in set(rvas)}
 
 
@@ -621,8 +715,8 @@ def conflict_cleared(state, pr):
 # fix to the bot can change them. A review rejection is a paid judgement and is never in this set.
 BOT_SIDE_VERDICTS = frozenset({'fail:record', 'fail:missing', 'fail:host1', 'fail:host2', 'fail:precheck'})
 # A retry preserves the review and the hash-run result. The scan has its own cache key.
-RETRY_DROPS = ('done', 'commented', 'summary', 'decision', 'host2', 'host2_why', 'host2_base', 'precheck', 'records',
-               'failure', 'bot_error', 'blocked', 'probe_blocked')
+RETRY_DROPS = ('done', 'commented', 'final_comment', 'summary', 'decision', 'host2', 'host2_why', 'host2_base',
+               'precheck', 'records', 'failure', 'bot_error', 'blocked', 'probe_blocked')
 # Re-run the rejected check after a deploy, leaving successful comparisons and reviews cached.
 REJECTED_STAGE = {'functions': 'units', 'rva-headers': 'units', 'header': 'header', 'lint': 'lint', 'notes': 'notes'}
 
@@ -633,7 +727,7 @@ def rejection_info(state):
     return cached if isinstance(cached, dict) else dict(reason=cached)
 
 
-def stale_bot_failure(state, code, leak_policy=None):
+def stale_bot_failure(state, code, leak_policy=None, *, is_newer=None):
     """True when a finished head was blocked by an older revision or scan policy.
 
     Such a head waited for a push forever, though the fix that made the failure wrong may have been deployed
@@ -642,19 +736,20 @@ def stale_bot_failure(state, code, leak_policy=None):
     """
     if not code or not state.get('done') or state.get('merged'):
         return False
+    newer = (lambda old: old != code) if is_newer is None else is_newer
     summary = state.get('summary') or {}
     decision = state.get('decision') or {}
     blocked = summary.get('blocked')
     if blocked == 'scan' or (blocked == 'leak' and decision.get('leak_source') == 'leakgrep'):
         scan = state.get('leakgrep')
-        return state.get('done_code') != code or (
+        return newer(state.get('done_code')) or (
             leak_policy is not None and (not isinstance(scan, dict) or scan.get('policy') != leak_policy))
-    if blocked == 'leak' or state.get('done_code') == code:
+    if blocked == 'leak' or not newer(state.get('done_code')):
         return False
     return summary.get('blocked') == 'record' or bool(BOT_SIDE_VERDICTS & set((summary.get('verdicts') or {}).values()))
 
 
-def settled(state, pr=None, code=None, leak_policy=None):
+def settled(state, pr=None, code=None, leak_policy=None, *, is_newer=None):
     """True when a head needs no further look from the poll.
 
     A head that ended blocked on `record` (the bot or its host could not write a record for an accepted
@@ -664,7 +759,7 @@ def settled(state, pr=None, code=None, leak_policy=None):
     """
     if not state.get('done'):
         return False
-    if conflict_cleared(state, pr) or stale_bot_failure(state, code, leak_policy):
+    if conflict_cleared(state, pr) or stale_bot_failure(state, code, leak_policy, is_newer=is_newer):
         return False
     return state.get('merged') or (state.get('summary') or {}).get('blocked') != 'record'
 
@@ -704,6 +799,17 @@ def error_signature(exc):
 OPEN_PR_LIMIT = '2000'
 GH_READ_VERBS = {'view', 'list', 'diff', 'checks', 'status', 'download', 'watch'}
 GH_STATEFUL = {'pr', 'issue', 'run', 'workflow', 'label', 'release', 'repo', 'secret', 'variable'}
+
+
+def git_timeout(argv):
+    """Default seconds for a `git` call, by its subcommand (the first word after `-c`/`-C` options)."""
+    words = iter([str(a) for a in argv[1:]])
+    for word in words:
+        if word in ('-c', '-C'):
+            next(words, None)
+        elif not word.startswith('-'):
+            return GIT_TREE_TIMEOUT if word in GIT_TREE_COMMANDS else GIT_TIMEOUT
+    return GIT_TIMEOUT
 
 
 def is_write(argv):
@@ -831,6 +937,7 @@ class GhMeter:
 
 
 METER = GhMeter()
+TOKENS = pr_bot_usage.TokenMeter()
 
 
 class GhBackoff:
@@ -1449,17 +1556,91 @@ def wants_batching(functions, sizes):
     return sum(sizes[r] for r in functions) < BATCH_BYTES
 
 
-def sticky_body(sha, text, batch=False):
+BOT_STATE_RE = re.compile(r'\n?<!-- pr-state ([a-zA-Z0-9_.,=:/ -]+) -->')
+STICKY_HEADER_RE = re.compile(
+    r'\A\s*<!-- pr-bot(?: sha=[0-9a-f]{7,40})? -->\s*\n'
+    r'Bot status for head [0-9a-f]{7,40} \(this comment is updated in place on each push\)\.\s*\n\n'
+)
+
+
+def format_bot_state(meta):
+    """Machine-readable sticky footer so separate maintainer bots share settled/held status on GitHub."""
+    if not meta:
+        return ''
+    parts = []
+    for key, value in sorted(meta.items()):
+        if value is None or value == '':
+            continue
+        clean = re.sub(r'[^a-zA-Z0-9_.:/-]+', '-', str(value)).strip('-')
+        if clean:
+            parts.append(f'{key}={clean}')
+    return f'<!-- pr-state {" ".join(parts)} -->' if parts else ''
+
+
+def parse_bot_state(body):
+    """Parse the last `<!-- pr-state ... -->` tag from a sticky body, or {} when absent."""
+    matches = BOT_STATE_RE.findall(body or '')
+    if not matches:
+        return {}
+    out = {}
+    for token in matches[-1].split():
+        if '=' in token:
+            key, value = token.split('=', 1)
+            out[key] = value
+    return out
+
+
+def visible_sticky(body):
+    """The human-visible sticky body without trailing claim-activity or peer-sync HTML tags."""
+    text = pr_claims.ACTIVITY.sub('', body or '')
+    text = BOT_STATE_RE.sub('', text)
+    return text.strip()
+
+
+def sticky_text(body):
+    """The body text after the sticky header, without claim-activity, lapse or peer-sync footers."""
+    text = visible_sticky(body)
+    suffix = '\n\n' + pr_claims.LAPSED_COMMENT
+    if text.endswith(suffix):
+        text = text[:-len(suffix)]
+    return STICKY_HEADER_RE.sub('', text).strip()
+
+
+def decision_meta(head, decision, code_sha=None, leak_policy=None):
+    """Peer-coordination metadata describing a finished decision for `head`."""
+    if decision.get('merge'):
+        meta = dict(head=head, kind='merged')
+    else:
+        blocked = decision.get('blocked')
+        if blocked == 'record':
+            meta = dict(head=head, kind='record-retry')
+        else:
+            is_scan = blocked == 'scan' or (blocked == 'leak' and decision.get('leak_source') == 'leakgrep')
+            is_bot_side = is_scan or bool(BOT_SIDE_VERDICTS & set((decision.get('verdicts') or {}).values()))
+            meta = dict(head=head, kind=('tooling' if blocked == 'tooling' else 'settled'),
+                        retry='1' if is_bot_side else '0')
+            if blocked:
+                meta['blocked'] = blocked
+            if is_scan and leak_policy:
+                meta['policy'] = leak_policy
+    if code_sha and code_sha != 'unknown':
+        meta['code'] = code_sha
+    return meta
+
+
+def sticky_body(sha, text, batch=False, *, meta=None):
     """The whole bot comment: current head and outcome only, since earlier heads no longer matter."""
     lines = [STICKY, f'Bot status for head {sha[:8]} (this comment is updated in place on each push).', '', text]
     if batch:
         lines += ['', BATCH_LINE]
     body = '\n'.join(lines)
-    if len(body) > GITHUB_COMMENT_LIMIT:
+    tag = format_bot_state(meta) if meta else ''
+    limit = GITHUB_COMMENT_LIMIT - (len(tag) + 1 if tag else 0)
+    if len(body) > limit:
         # The sticky marker stays at the top; only the tail is dropped, never a half-line of it.
         notice = '\n\n(comment cut at the GitHub size limit; the checks ran in full)'
-        body = body[:GITHUB_COMMENT_LIMIT - len(notice)].rsplit('\n', 1)[0] + notice
-    return body
+        body = body[:limit - len(notice)].rsplit('\n', 1)[0] + notice
+    return f'{body}\n{tag}' if tag else body
 
 
 def self_review_hold_text(number, status, notice=None):
@@ -1570,6 +1751,38 @@ def not_rereviewed_lines(decision):
         return []
     return [f'Accepted functions this PR leaves unchanged were byte-compared again but not re-reviewed: '
             + ', '.join(f'0x{r:x}' for r in sorted(kept)) + '.']
+
+
+INT_KEYED_DECISION_FIELDS = ('verdicts', 'notes', 'grounds', 'unit_files', 'host_why', 'pre', 'regressed_hosts')
+
+
+def int_keyed_decision(decision):
+    """Restore integer RVA keys on a `decision` dict after a JSON round-trip through state."""
+    out = dict(decision)
+    for key in INT_KEYED_DECISION_FIELDS:
+        mapping = out.get(key)
+        if isinstance(mapping, dict):
+            out[key] = {(int(r, 0) if isinstance(r, str) else int(r)): v for r, v in mapping.items()}
+    return out
+
+
+def finish_sticky(head, state, decision, comment=None, leak_codes=(), *, code_sha=None, leak_policy=None):
+    """(body, create) for `_finish` and post-merge comment retry, restoring integer RVA keys."""
+    fixed = int_keyed_decision(decision)
+    verdicts = fixed.get('verdicts') or {}
+    # A clean merge needs no new comment, but an existing one must not keep showing an old rejection.
+    create = bool(comment or fixed.get('blocked') or state.get('batch') or fixed.get('pdb_advisory')
+                  or any(v.startswith('fail:') for v in verdicts.values()))
+    text = comment or comment_body(head, fixed, leak_codes)
+    dropped = state.get('dropped_claims')
+    if dropped:
+        text = dropped_claims_text(dropped) if text == 'Nothing to report.' else f'{text}\n{dropped_claims_text(dropped)}'
+        create = True
+    if notice := state.get('self_review_notice'):
+        text = f'{text}\n\n{notice}'
+        create = True
+    meta = decision_meta(head, fixed, code_sha, leak_policy) if code_sha is not None else None
+    return sticky_body(head, text, state.get('batch'), meta=meta), create
 
 
 def comment_body(sha, decision, leak_codes=()):
@@ -2216,6 +2429,47 @@ def pin_git_credentials(env):
     env['GIT_TERMINAL_PROMPT'] = '0'
 
 
+def _git_head_sha(tree):
+    """Best-effort current HEAD commit SHA of `tree` by reading .git/HEAD directly; None when unavailable."""
+    dot_git = tree / '.git'
+    try:
+        if dot_git.is_file():
+            line = dot_git.read_text(encoding='utf-8', errors='replace').strip()
+            if not line.startswith('gitdir:'):
+                return None
+            git_dir = Path(line.split(':', 1)[1].strip())
+            if not git_dir.is_absolute():
+                git_dir = (tree / git_dir).resolve()
+        elif dot_git.is_dir():
+            git_dir = dot_git
+        else:
+            return None
+        head = (git_dir / 'HEAD').read_text(encoding='utf-8', errors='replace').strip()
+        if SHA.fullmatch(head):
+            return head
+        if head.startswith('ref:'):
+            ref = head.split(':', 1)[1].strip()
+            for base in (git_dir, git_dir / (git_dir / 'commondir').read_text(encoding='utf-8').strip()
+                         if (git_dir / 'commondir').is_file() else git_dir):
+                ref_path = base / ref
+                if ref_path.is_file():
+                    sha = ref_path.read_text(encoding='utf-8', errors='replace').strip()
+                    if SHA.fullmatch(sha):
+                        return sha
+    except OSError:
+        return None
+    return None
+
+
+def _progress_report_rows(inventory):
+    """Map RVA -> first inventory entry with a non-empty `report`, matching `next(...)` semantics."""
+    rows = {}
+    for fn in inventory.get('functions') or ():
+        if fn.get('report') and 'rva' in fn:
+            rows.setdefault(fn['rva'], fn)
+    return rows
+
+
 class Bot:
     def __init__(self, root=ROOT, work=None, dry_run=False, host1='check-run', config=None):
         self.root = Path(root)
@@ -2229,6 +2483,8 @@ class Bot:
         self.notice_audited = set()  # (PR, head) whose live sticky was compared with its saved state this run
         self.active_claim = None  # per scratch slot, also visible to its compare and CI threads
         self.config = {**dict(model_timeout=3000, review_effort='high', review_chunk=REVIEW_CHUNK_FUNCTIONS,
+                            review_backend=review_backend_name(os.environ.get('SR_REVIEW_BACKEND')),
+                            review_model=os.environ.get('SR_REVIEW_MODEL', '').strip(),
                             require_self_review=os.environ.get('SR_REQUIRE_SELF_REVIEW', '1') != '0',
                             allow_self_review_v1=os.environ.get('SR_ALLOW_SELF_REVIEW_V1', '1') != '0',
                             require_self_review_coverage=os.environ.get('SR_REQUIRE_SELF_REVIEW_COVERAGE', '1') != '0',
@@ -2240,12 +2496,14 @@ class Bot:
         self.progress_by_tag = {}  # tag -> Progress of the PR head being worked, shared by every slot
         self.used = threading.local()  # the reviewer of this thread's latest review
         self.codex_paused_until = [0.0]  # shared by every slot: one dead account is skipped by all of them
+        self.claude_paused_until = [0.0]
         self.carry_targets = {}  # revision -> RVAs with a published target hash there, for the comment-only carry
         self.demand = [0]  # shared by every slot: PRs the poll has ready to run but no free slot for
         self.host2_why = {}  # tag -> {rva: category} for the standing host's failures, kept for the comment
         # The bot's own tools, which may live apart from the checkout that holds .local and the git history.
         self.tools = Path(__file__).resolve().parent
         self.code_sha_cache = self.config.get('code_sha')
+        self._code_newer_cache = {}
         self.blocked_writes = []  # what a dry run refused to do, for its report
         # Shared by every slot of a pool (see for_slot): git in the shared checkout races on ref locks,
         # headless Ghidra takes an exclusive project lock, and every push to main must be one at a time.
@@ -2257,10 +2515,86 @@ class Bot:
         # worker that started in that tree meanwhile wiped the untracked records and unit maps the retry had written.
         self.tree_locks = {}
         self.tree_locks_guard = threading.Lock()
+        # Shared parsed data/progress.json cache across slots, keyed by committed git blob SHA (LRU).
+        self.progress_cache_lock = threading.Lock()
+        self.progress_cache = collections.OrderedDict()
+        self.progress_tree_cache = {}
 
     def tree_lock(self):
         with self.tree_locks_guard:
             return self.tree_locks.setdefault(str(self.tree), threading.RLock())
+
+    def _progress_entry(self, tree=None):
+        """Return (inventory_dict, report_rows_by_rva) for `tree/data/progress.json`, cached per git revision.
+
+        Real checkouts share the parsed inventory across slots and per-RVA checks whenever `data/progress.json`
+        matches its committed git blob at HEAD, avoiding re-parsing ~29 MB per RVA or per review chunk.
+        Uncommitted edits and non-git synthetic test trees are read fresh from disk.
+        """
+        tree = Path(tree) if tree is not None else self.tree
+        path = tree / 'data/progress.json'
+        st = path.stat()
+        if not (tree / '.git').exists():
+            inventory = json.loads(path.read_text())
+            return inventory, _progress_report_rows(inventory)
+
+        cache_lock = getattr(self, 'progress_cache_lock', None)
+        cache = getattr(self, 'progress_cache', None)
+        tree_cache = getattr(self, 'progress_tree_cache', None)
+        if cache_lock is None or cache is None or tree_cache is None:
+            inventory = json.loads(path.read_text())
+            return inventory, _progress_report_rows(inventory)
+
+        path_key = str(path)
+        head_sha = _git_head_sha(tree)
+        fast_key = (head_sha, st.st_dev, st.st_ino, st.st_mtime_ns, st.st_size) if head_sha else None
+        if fast_key is not None:
+            with cache_lock:
+                meta = tree_cache.get(path_key)
+                if meta is not None and meta[0] == fast_key:
+                    entry = cache.get(meta[1])
+                    if entry is not None:
+                        cache.move_to_end(meta[1])
+                        return entry
+
+        blob_key = None
+        try:
+            rev = subprocess.run(['git', '-C', str(tree), 'rev-parse', 'HEAD', 'HEAD:data/progress.json'],
+                                 capture_output=True, timeout=30)
+            out = rev.stdout.decode(errors='replace') if isinstance(rev.stdout, bytes) else (rev.stdout or '')
+            lines = out.strip().splitlines() if rev.returncode == 0 else []
+            if len(lines) == 2 and SHA.fullmatch(lines[0]) and SHA.fullmatch(lines[1]):
+                diff = subprocess.run(['git', '-C', str(tree), 'diff', '--quiet', 'HEAD', '--', 'data/progress.json'],
+                                      capture_output=True, timeout=30)
+                if diff.returncode == 0:
+                    head_sha = lines[0]
+                    blob_key = lines[1]
+                    fast_key = (head_sha, st.st_dev, st.st_ino, st.st_mtime_ns, st.st_size)
+        except (OSError, subprocess.SubprocessError):
+            blob_key = None
+
+        if blob_key is None:
+            inventory = json.loads(path.read_text())
+            return inventory, _progress_report_rows(inventory)
+
+        with cache_lock:
+            entry = cache.get(blob_key)
+            if entry is not None:
+                cache.move_to_end(blob_key)
+                tree_cache[path_key] = (fast_key, blob_key)
+                return entry
+            inventory = json.loads(path.read_text())
+            entry = (inventory, _progress_report_rows(inventory))
+            cache[blob_key] = entry
+            cache.move_to_end(blob_key)
+            while len(cache) > PROGRESS_CACHE_MAX:
+                cache.popitem(last=False)
+            tree_cache[path_key] = (fast_key, blob_key)
+            return entry
+
+    def progress_inventory(self, tree=None):
+        """Parsed `data/progress.json` for `tree` (default `self.tree`), cached per committed revision."""
+        return self._progress_entry(tree)[0]
 
     @property
     def code_sha(self):
@@ -2274,6 +2608,34 @@ class Bot:
                 self.code_sha_cache = ''
             self.code_sha_cache = self.code_sha_cache or 'unknown'
         return self.code_sha_cache
+
+    def code_is_newer(self, old_sha):
+        """True when this bot's code revision is strictly newer than `old_sha` (or `old_sha` is missing/unknown).
+
+        Uses git ancestry in `self.tools` when `self.code_sha` is a real commit so an older bot instance never
+        treats a newer peer's revision as stale and overwrites it.
+        """
+        cur = self.code_sha
+        if not cur or cur == 'unknown':
+            return False
+        if not old_sha or old_sha == 'unknown':
+            return True
+        if cur == old_sha or cur.startswith(old_sha) or old_sha.startswith(cur):
+            return False
+        key = (old_sha, cur)
+        if key not in self._code_newer_cache:
+            if not (re.fullmatch(r'[0-9a-f]{7,40}', old_sha) and re.fullmatch(r'[0-9a-f]{7,40}', cur)):
+                newer = True
+            else:
+                have_cur = self.run(['git', '-C', str(self.tools), 'cat-file', '-e', f'{cur}^{{commit}}'],
+                                    check=False).returncode == 0
+                if not have_cur:
+                    newer = True
+                else:
+                    newer = self.run(['git', '-C', str(self.tools), 'merge-base', '--is-ancestor', old_sha, cur],
+                                     check=False).returncode == 0
+            self._code_newer_cache[key] = newer
+        return self._code_newer_cache[key]
 
     def progress_of(self, tag):
         return getattr(self, 'progress_by_tag', {}).get(tag)
@@ -2373,11 +2735,16 @@ class Bot:
         active_claim = getattr(self, 'active_claim', None)
         if writes and not claim_control and (pr_number is not None or active_claim):
             self.require_claim(pr_number)
-        if os.name == 'nt' and name == 'codex':
+        if os.name == 'nt' and name in ('codex', 'agy'):
             argv = [shutil.which(name) or name, *argv[1:]]
         env = None
         if name == 'gh':
             METER.call(argv)
+        if timeout is None:
+            if name == 'gh':
+                timeout = gh_timeout(argv)
+            elif name == 'git':
+                timeout = git_timeout(argv)
         try:
             if own_group:
                 result = run_in_group([str(a) for a in argv], cwd or self.root, input, timeout)
@@ -2385,9 +2752,11 @@ class Bot:
                 env = getattr(self, 'github_env', None) if name in ('gh', 'git') or writes else None
                 result = subprocess.run([str(a) for a in argv], cwd=cwd or self.root, input=input,
                                         capture_output=True, timeout=timeout, env=env)
-        except subprocess.TimeoutExpired:
+        except subprocess.TimeoutExpired as exc:
             if name == 'gh':
-                raise GhFailure('gh timed out', 'timeout')
+                raise GhFailure('gh timed out', 'timeout') from exc
+            if name == 'git':
+                raise Stop(f'git timed out ({" ".join(map(str, argv[1:3]))})') from exc
             raise
         if check and result.returncode:
             # A bare "git failed" hid which command broke; keep the last stderr line and the subcommand.
@@ -2429,47 +2798,137 @@ class Bot:
                 retry = None
         return GhFailure(f'{kind}: {line}' if line else f'gh failed ({kind})', kind, retry)
 
-    def run_model(self, prompt, out, effort=None):
-        """One review: codex first, the Claude Code CLI on Sonnet when codex fails for an account or capacity reason.
+    def run_claude(self, prompt, out, model=CLAUDE_REVIEW_MODEL):
+        if self.clock() < self.claude_paused_until[0]:
+            raise Waiting('claude reviewer paused after a provider failure')
+        text = None
+        try:
+            result = self.model_call('claude', model, None, prompt, out, [
+                CLAUDE_BIN, '-p', '--model', model, '--tools', 'Read,Grep,Glob',
+                '--permission-mode', 'dontAsk', '--no-session-persistence', '--output-format', 'json'])
+        except FileNotFoundError:
+            why = 'claude binary missing'
+        except subprocess.TimeoutExpired:
+            # No pause. Waiting keeps the error breaker out; the head's failure ledger still backs it off.
+            print(f'{stamp()} claude timed out; this call only', file=sys.stderr, flush=True)
+            raise Waiting('claude reviewer timed out') from None
+        else:
+            reply, failure = pr_bot_usage.claude_reply(result.stdout)
+            if result.returncode == 0 and not failure:
+                text = reply
+                Path(out).write_text(text)
+            else:
+                combined = '\n'.join(filter(None, (failure or '', (result.stderr + b'\n' + result.stdout).decode(errors='replace'))))
+                if ACCOUNT_FAILURE.search(combined):
+                    why = 'account or capacity error'
+                else:
+                    if not failure:
+                        tail = (result.stderr or result.stdout).decode(errors='replace').strip().splitlines()
+                        failure = tail[-1][:200] if tail else result.returncode
+                    raise Stop(f'claude failed ({failure})')
+        if text is None:
+            self.claude_paused_until[0] = self.clock() + CODEX_PAUSE
+            print(f'{stamp()} claude unavailable ({why}); claude skipped for {CODEX_PAUSE // 60} min',
+                  file=sys.stderr, flush=True)
+            raise Waiting(f'claude reviewer paused after a provider failure ({why})')
+        return text, model
 
-        A review verdict or malformed output is never a failure here; only the invocation is judged."""
+    def run_agy(self, prompt, out, effort=None):
+        model = self.config.get('review_model') or AGY_REVIEW_MODEL
+        timeout = int(self.config['model_timeout'])
+        argv = [AGY_BIN, '--model', model]
+        chosen_effort = effort or self.config['review_effort']
+        if chosen_effort and not AGY_EFFORT_SUFFIX.search(model):
+            argv += ['--effort', chosen_effort]
+        argv += ['--sandbox', '--disable-slash-commands', '--settings', AGY_SETTINGS,
+                 '--input-format', 'stream-json', '--output-format', 'stream-json',
+                 '--print-timeout', f'{timeout}s']
+        try:
+            result = self.model_call('agy', model, chosen_effort, prompt, out, argv,
+                                     input_bytes=agy_prompt_payload(prompt), timeout=timeout)
+        except FileNotFoundError:
+            raise Stop('agy failed (agy binary missing)') from None
+        text, error, status = parse_agy_stream(result.stdout)
+        if result.returncode or status != 'SUCCESS' or text is None:
+            raw_why = error.splitlines()[0] if error else ''
+            if raw_why:
+                why = stderr_tail(raw_why.encode())
+            else:
+                why = stderr_tail(result.stderr or result.stdout) or status or str(result.returncode)
+            raise Stop(f'agy failed ({why})' if why else 'agy failed')
+        Path(out).write_text(text)
+        return text, model
+
+    def run_model(self, prompt, out, effort=None):
+        """One review via the configured backend (`codex` with Claude fallback, `claude`, or `agy`).
+
+        A review verdict or malformed output is never a failure here; only the invocation is judged. An account or
+        capacity failure (or a missing binary) pauses that reviewer for every slot; a timeout is a property of the
+        one request, so it only moves this call to the other reviewer."""
         if self.dry_run:
             raise WouldSpend('review')
-        text, reviewer = None, 'codex'
-        if self.clock() >= self.codex_paused_until[0]:
-            try:
-                result = self.run(['codex', 'exec', '--ignore-user-config', '--ignore-rules', '--ephemeral', '--model',
-                                   REVIEW_MODEL, '-c', f'model_reasoning_effort="{effort or self.config["review_effort"]}"',
-                                   '--sandbox', 'read-only',
-                                   '-c', 'approval_policy="never"', '--cd', self.tree, '--output-last-message', out,
-                                   '-'], cwd=self.tree, input=prompt.encode(), timeout=self.config['model_timeout'],
-                                  check=False)
-            except FileNotFoundError:
-                result, why = None, 'codex binary missing'
-            else:
-                errors = [l for l in result.stderr.decode(errors='replace').splitlines() if l.startswith('ERROR')]
-                why = errors[-1][:200] if errors else ''
-                if result.returncode == 0:
-                    text = Path(out).read_text()
-                elif not ACCOUNT_FAILURE.search(' '.join(errors)):
-                    raise Stop(f'codex failed ({why})' if why else 'codex failed')
+        backend = review_backend_name(self.config.get('review_backend'))
+        if backend == 'agy':
+            text, reviewer = self.run_agy(prompt, out, effort=effort)
+        elif backend == 'claude':
+            text, reviewer = self.run_claude(prompt, out, model=self.config.get('review_model') or CLAUDE_REVIEW_MODEL)
+        else:
+            codex_model = self.config.get('review_model') or REVIEW_MODEL
+            chosen_effort = effort or self.config['review_effort']
+            text, reviewer = None, ('codex' if codex_model == REVIEW_MODEL else codex_model)
+            if self.clock() >= self.codex_paused_until[0]:
+                pause = True
+                try:
+                    # --json puts the token counts on stdout, and the errors there too instead of on stderr.
+                    result = self.model_call('codex', codex_model, chosen_effort, prompt, out, [
+                        'codex', 'exec', '--ignore-user-config', '--ignore-rules', '--ephemeral', '--model',
+                        codex_model, '-c', f'model_reasoning_effort="{chosen_effort}"', '--sandbox', 'read-only',
+                        '-c', 'approval_policy="never"', '--cd', self.tree, '--output-last-message', out,
+                        '--json', '-'])
+                except FileNotFoundError:
+                    why = 'codex binary missing'
+                except subprocess.TimeoutExpired:
+                    why, pause = 'codex timed out', False
+                else:
+                    if result.returncode == 0:
+                        text = Path(out).read_text()
+                    else:
+                        stderr_errors, stderr_diag = codex_diagnostic(result.stderr.decode(errors='replace'), prompt)
+                        json_errors = pr_bot_usage.codex_errors(result.stdout, b'')
+                        errors = stderr_errors + json_errors
+                        diagnostic = '\n'.join(filter(None, ('\n'.join(json_errors), stderr_diag)))
+                        if not ACCOUNT_FAILURE.search(diagnostic):
+                            raise Stop(f'codex failed ({errors[-1][:200]})' if errors else 'codex failed')
+                        why = errors[-1][:200] if errors else 'account or capacity error'
+                if text is None:
+                    if pause:
+                        self.codex_paused_until[0] = self.clock() + CODEX_PAUSE
+                    skipped = f'codex skipped for {CODEX_PAUSE // 60} min' if pause else 'this call only'
+                    print(f'{stamp()} codex unavailable ({why}); {skipped}', file=sys.stderr, flush=True)
             if text is None:
-                self.codex_paused_until[0] = self.clock() + CODEX_PAUSE
-                print(f'{stamp()} codex unavailable ({why}); reviewing with {CLAUDE_REVIEW_MODEL}, '
-                      f'codex skipped for {CODEX_PAUSE // 60} min', file=sys.stderr, flush=True)
-        if text is None:
-            reviewer = CLAUDE_REVIEW_MODEL
-            result = self.run([CLAUDE_BIN, '-p', '--model', CLAUDE_REVIEW_MODEL, '--tools', 'Read,Grep,Glob',
-                               '--permission-mode', 'dontAsk', '--no-session-persistence'], cwd=self.tree,
-                              input=prompt.encode(), timeout=self.config['model_timeout'], check=False)
-            if result.returncode:
-                tail = (result.stderr or result.stdout).decode(errors='replace').strip().splitlines()
-                raise Stop(f'claude failed ({tail[-1][:200] if tail else result.returncode})')
-            text = result.stdout.decode(errors='replace')
-            Path(out).write_text(text)
+                text, reviewer = self.run_claude(prompt, out, model=CLAUDE_REVIEW_MODEL)
         print(f'{stamp()} reviewer: {reviewer}', file=sys.stderr, flush=True)
         self.used.reviewer = reviewer
         return text
+
+    def model_call(self, reviewer, model, effort, prompt, out, argv, *, input_bytes=None, timeout=None):
+        """Run one reviewer CLI and log its token use, also when the call times out."""
+        def log(result=None, why=None):
+            line = pr_bot_usage.record(TOKENS, self.work / pr_bot_usage.LOG_NAME, reviewer, model, effort, out,
+                                       time.monotonic() - started, result, why)
+            print(f'{stamp()} {line}', file=sys.stderr, flush=True)
+
+        started = time.monotonic()
+        try:
+            result = self.run(argv, cwd=self.tree,
+                              input=prompt.encode() if input_bytes is None else input_bytes,
+                              timeout=self.config['model_timeout'] if timeout is None else timeout,
+                              check=False, own_group=True)
+        except subprocess.TimeoutExpired:
+            log(why='timeout')
+            raise
+        log(result)
+        return result
 
     def reviewed(self, state, key, fn, pr=None):
         """state.once for a review text, also recording which reviewer produced it."""
@@ -2510,6 +2969,25 @@ class Bot:
                                     for ref in (head, base))
         return self_review.expected_functions(texts)
 
+    REVIEWED_PATHS = ('reconstruction/', 'drafts/')
+
+    def touched(self, before, after):
+        """Reviewed paths that differ between two commits (None when git fails, which counts as touched)."""
+        diff = self.run(['git', 'diff', '--name-only', '--no-renames', before, after, '--',
+                         *self.REVIEWED_PATHS], check=False)
+        return None if diff.returncode else set(diff.stdout.decode().split())
+
+    def merge_keeps_pr_files(self, merge, ours, theirs):
+        """True when `merge` brings in the base branch and leaves every reviewed file the PR side had.
+
+        Each reviewed path in the merge must equal one parent: a path that differs from both was edited in the
+        merge or changed on both sides, which a reviewer has not seen. The second parent must be on origin/main, so
+        merging another branch never carries a review over unreviewed files."""
+        if self.run(['git', 'merge-base', '--is-ancestor', theirs, 'origin/main'], check=False).returncode:
+            return False
+        from_ours, from_theirs = self.touched(ours, merge), self.touched(theirs, merge)
+        return from_ours is not None and from_theirs is not None and not (from_ours & from_theirs)
+
     def self_review_rows(self, pr):
         pages = self.gh_json('api', '--paginate', '--slurp',
                              f'repos/{REPOSITORY}/issues/{pr["number"]}/comments?per_page=100', timeout=30)
@@ -2534,11 +3012,27 @@ class Bot:
                     self.run(['git', 'fetch', '--quiet', 'origin', f'pull/{number}/head'])
                 if self.run(['git', 'merge-base', '--is-ancestor', older, head], check=False).returncode:
                     return False
-                # Inspect each commit, so a reconstruction edit followed by a revert is still stale.
-                history = self.run(['git', 'log', '--format=', '--name-only', '--no-renames',
-                                    '--full-history', '--diff-merges=first-parent',
-                                    f'{older}..{head}', '--', 'reconstruction/', 'drafts/'], check=False)
-                return history.returncode == 0 and not history.stdout.strip()
+                # Inspect each commit on the PR's own line, so a reconstruction edit followed by a revert is still
+                # stale. A merge of the base branch carries the review when it changes none of the PR's own files:
+                # the bots merge main into a PR after publishing its target rows, and main's other units are not
+                # part of what was reviewed.
+                listed = self.run(['git', 'rev-list', '--first-parent', '--parents', f'{older}..{head}'],
+                                  check=False)
+                if listed.returncode:
+                    return False
+                for line in listed.stdout.decode().splitlines():
+                    if not line.strip():
+                        continue
+                    commit, *parents = line.split()
+                    if len(parents) == 2 and self.merge_keeps_pr_files(commit, *parents):
+                        continue
+                    if len(parents) not in (1, 2):
+                        return False
+                    # otherwise the commit's own change against its first parent, as before
+                    changed = self.touched(parents[0], commit)
+                    if changed is None or changed:
+                        return False
+                return True
 
         expected = ((lambda: self.self_review_expected(pr)) if self.config.get('require_self_review_coverage', True)
                     else None)
@@ -2586,7 +3080,9 @@ class Bot:
         summary = dict(pr=number, head=head, blocked='self-review', self_review=status, merge=False, verdicts={})
         if not self.dry_run:
             text = self_review_hold_text(number, status, state.get('self_review_notice'))
-            self.say(number, sticky_body(head, text))
+            meta = dict(head=head, kind='self-review', status=status,
+                        code=(self.code_sha if self.code_sha != 'unknown' else None))
+            self.say(number, sticky_body(head, text, meta=meta))
             # Recorded only once the comment is out: a hold with no comment behind it would otherwise look told.
             state.set('self_review_said', text)
         state.set('summary', summary)
@@ -2663,7 +3159,24 @@ class Bot:
         red = self.main_watch.red_sha()
         if red:
             raise Waiting(f'main red at {red}; holding merges')
-        return self.run(merge_command(number, head, subject, body), check=check, pr_number=number)
+        argv = merge_command(number, head, subject, body)
+        try:
+            result = self.run(argv, check=check, pr_number=number, timeout=MERGE_TIMEOUT)
+        except GhFailure:
+            if not self.merged_at(number, head):
+                raise
+        else:
+            if not result.returncode or not self.merged_at(number, head):
+                return result
+        # GitHub finished the merge although the call did not: report success so the caller records it.
+        print(f'{stamp()} pr {number}: the merge call failed but GitHub merged {head[:8]}; recording it',
+              file=sys.stderr, flush=True)
+        return subprocess.CompletedProcess(argv, 0, b'', b'')
+
+    def merged_at(self, number, head):
+        """Whether GitHub shows the PR as merged with exactly this head."""
+        live = self.gh_json('pr', 'view', str(number), '-R', REPOSITORY, '--json', 'headRefOid,state')
+        return live.get('state') == 'MERGED' and live.get('headRefOid') == head
 
     def bot_comments(self, number):
         """Live, marked comments from maintainers, oldest first."""
@@ -2696,9 +3209,109 @@ class Bot:
         if lapsed and pr_claims.LAPSED_COMMENT not in body:
             body += '\n\n' + pr_claims.LAPSED_COMMENT
         body += f'\n<!-- pr-claim activity={time.time_ns()} -->'
-        self.write_sticky(number, comments, body, create=True)
+        self.write_sticky(number, comments, body, create=True, keep_peer=False)
 
-    def write_sticky(self, number, comments, body, create):
+    def peer_sticky_current(self, existing_body, new_body):
+        """True when another maintainer's live sticky does not need replacing for a newer state tag."""
+        cur = parse_bot_state(existing_body)
+        new = parse_bot_state(new_body)
+        if not new or not cur or cur == new:
+            return True
+        for field in ('head', 'kind', 'status', 'retry', 'policy', 'conflict_logic', 'blocked', 'reason'):
+            if cur.get(field) != new.get(field):
+                return False
+        return not self.code_is_newer(cur.get('code'))
+
+    def adopt_peer_sticky(self, pr, state):
+        """Adopt another maintainer bot's live sticky for `pr`'s current head when it already settled or held it.
+
+        Returns True when local state was updated so this bot skips claiming and re-running the PR.
+        """
+        if self.dry_run:
+            return False
+        number, head = pr['number'], pr['headRefOid']
+        comments = self.bot_comments(number)
+        if not comments:
+            return False
+        last = comments[-1]
+        who = (last.get('login') or '').casefold()
+        if not who or who == self.login:
+            return False
+        meta = parse_bot_state(last.get('body'))
+        if not meta or meta.get('head') != head:
+            return False
+        kind = meta.get('kind')
+        peer_code = meta.get('code') or ''
+        if kind == 'self-review':
+            status = meta.get('status') or 'missing'
+            text = sticky_text(last.get('body'))
+            if not text:
+                return False
+            state.set('summary', dict(pr=number, head=head, blocked='self-review', self_review=status,
+                                      merge=False, verdicts={}))
+            state.set('self_review_said', text)
+            print(f'{stamp()} pr {number}: adopting self-review hold ({status}) from {who} for head {head[:8]}',
+                  flush=True)
+            return True
+        if kind == 'conflict':
+            if pr.get('mergeable') != 'CONFLICTING':
+                return False
+            try:
+                peer_logic = int(meta.get('conflict_logic', '0'))
+            except ValueError:
+                peer_logic = 0
+            if peer_logic < CONFLICT_LOGIC:
+                return False
+            state.set('summary', dict(pr=number, head=head, blocked='conflict', merge=False, verdicts={}))
+            state.set('commented', True)
+            state.set('conflict_logic', peer_logic)
+            state.set('done_code', peer_code or self.code_sha)
+            state.set('done', True)
+            print(f'{stamp()} pr {number}: adopting conflict hold from {who} for head {head[:8]}', flush=True)
+            return True
+        if kind == 'rejected':
+            if self.code_is_newer(peer_code):
+                return False
+            reason = meta.get('reason') or 'rejected'
+            state.set('rejected', dict(reason=reason, code=peer_code or self.code_sha))
+            text = sticky_text(last.get('body'))
+            if text:
+                state.set('rejection', text)
+            print(f'{stamp()} pr {number}: adopting rejection ({reason}) from {who} for head {head[:8]}', flush=True)
+            return True
+        if kind == 'bot-error':
+            if self.code_is_newer(peer_code):
+                return False
+            state.set('bot_error', dict(signature='peer', count=BREAKER_THRESHOLD, code=peer_code or self.code_sha))
+            state.set('blocked', 'bot-error')
+            print(f'{stamp()} pr {number}: adopting bot-error block from {who} for head {head[:8]}', flush=True)
+            return True
+        if kind in ('tooling', 'settled', 'merged'):
+            retry = meta.get('retry') == '1'
+            blocked = meta.get('blocked') or ('tooling' if kind == 'tooling' else None)
+            peer_policy = meta.get('policy')
+            if retry:
+                if peer_policy and self.leak_policy and peer_policy != self.leak_policy:
+                    return False
+                if self.code_is_newer(peer_code):
+                    return False
+            verdicts = {'0x0': 'fail:host2'} if (retry and blocked not in ('scan', 'leak')) else {}
+            if kind == 'merged':
+                state.set('merged', True)
+            if blocked == 'scan' or (blocked == 'leak' and peer_policy):
+                state.set('decision', dict(blocked=blocked, leak_source='leakgrep', merge=False, verdicts={}))
+                if peer_policy:
+                    state.set('leakgrep', dict(policy=peer_policy))
+            state.set('summary', dict(pr=number, head=head, blocked=blocked, merge=(kind == 'merged'),
+                                      verdicts=verdicts))
+            state.set('commented', True)
+            state.set('done_code', peer_code or self.code_sha)
+            state.set('done', True)
+            print(f'{stamp()} pr {number}: adopting {kind} status from {who} for head {head[:8]}', flush=True)
+            return True
+        return False
+
+    def write_sticky(self, number, comments, body, create, *, keep_peer=True):
         current = comments[-1] if comments else None
         edited = False
         if current and (current.get('login') or '').casefold() == self.login:
@@ -2706,6 +3319,10 @@ class Bot:
                 self.run(['gh', 'api', '-X', 'PATCH', f'repos/{REPOSITORY}/issues/comments/{current["id"]}',
                           '-f', f'body={body}'], pr_number=number)
                 edited = True
+            obsolete = comments[:-1]
+        elif (current and keep_peer and visible_sticky(current.get('body')) == visible_sticky(body)
+              and self.peer_sticky_current(current.get('body'), body)):
+            # Another maintainer's live sticky already carries this exact status: do not duplicate or hide it.
             obsolete = comments[:-1]
         elif current or create:
             self.run(['gh', 'pr', 'comment', str(number), '-R', REPOSITORY, '--body', body], pr_number=number)
@@ -3091,7 +3708,7 @@ class Bot:
         from digest_v2 import tu_digest
         tree, evidence = self.tree, evidence or {}
         changed = set(changed) if changed is not None else None
-        data = json.loads((tree / 'data/progress.json').read_text())
+        data = self.progress_inventory(tree)
         target = json.loads((tree / 'builds/target.json').read_text())
         rows = {fn['rva']: fn for fn in data['functions'] if fn['build_id'] == target['build_id']}
         pins = (tree / 'tools/verifier/pinned.sha256').read_text().strip().splitlines()
@@ -3150,7 +3767,7 @@ class Bot:
                 *self.body_origin([f for f in sorted(files) if changed is None or f in changed], old_flags),
                 '', '## Private reading', f'Function packs: {", ".join(packs) or "none found"}.',
                 'For the provenance comparison read .local/analysis/fnv_index.jsonl and the pinned FNV source '
-                'files it identifies. ' + EXPOSURE,
+                'files it identifies. ' + exposure_notice(self.config.get('review_backend')),
                 '', 'Records under reports/ for these functions, if any, are older acceptances of earlier source; '
                 'the evidence for this PR is the comparator report and CI result listed above. Review the files this '
                 'PR changes in full; files marked unchanged from main were accepted with earlier functions, so read '
@@ -3280,7 +3897,7 @@ class Bot:
         tree = self.tree
         changed = {f['filename'] for f in files}
         target = json.loads((tree / 'builds/target.json').read_text())['build_id']
-        inventory = json.loads((tree / 'data/progress.json').read_text())
+        inventory = self.progress_inventory(tree)
         named, current, out = set(functions), {}, {}
         for fn in inventory['functions']:
             if fn['build_id'] != target or fn['status'] != 'matched' or fn['rva'] in named or not fn.get('report'):
@@ -3308,7 +3925,7 @@ class Bot:
         tree = self.tree
         changed = {f['filename'] for f in files}
         target = json.loads((tree / 'builds/target.json').read_text())['build_id']
-        inventory = json.loads((tree / 'data/progress.json').read_text())
+        inventory = self.progress_inventory(tree)
         present = set(named) | {r for rs in units.values() for r in rs}
         out = []
         for fn in inventory['functions']:
@@ -3359,7 +3976,7 @@ class Bot:
         tree = self.tree
         changed = {f['filename'] for f in files}
         target = json.loads((tree / 'builds/target.json').read_text())['build_id']
-        inventory = json.loads((tree / 'data/progress.json').read_text())
+        inventory = self.progress_inventory(tree)
         names = {fn['rva']: fn.get('name') for fn in inventory['functions']
                  if fn['build_id'] == target and fn['status'] == 'matched' and fn.get('report') and fn.get('name')}
         out = set()
@@ -3435,7 +4052,7 @@ class Bot:
         if not candidates:
             return {}
         published = None
-        inventory = json.loads((self.tree / 'data/progress.json').read_text())
+        inventory = self.progress_inventory()
         accepted = {fn['rva'] for fn in inventory['functions'] if fn['status'] == 'matched' and fn.get('report')}
         names = {fn['rva']: fn.get('name') for fn in inventory['functions']}
         changed = {f['filename'] for f in files}
@@ -3474,11 +4091,12 @@ class Bot:
                 print(f'{stamp()} 0x{rva:x}: {reason}', file=sys.stderr, flush=True)
         return out
 
-    def digest_equals_record(self, rva, unit, inventory):
+    def digest_equals_record(self, rva, unit, inventory, row=None):
         """True when the unit's current digest (v2) and translation unit equal those of the function's accepted record."""
         from digest_v2 import tu_digest
         from source_digest import include_closure
-        row = next((fn for fn in inventory['functions'] if fn['rva'] == rva and fn.get('report')), None)
+        if row is None:
+            row = next((fn for fn in inventory['functions'] if fn['rva'] == rva and fn.get('report')), None)
         try:
             source = json.loads(record_store.read_text((self.tree / row['report']))).get('source') or {}
             closure = sorted(include_closure(self.tree, unit))
@@ -3491,12 +4109,12 @@ class Bot:
     def record_is_current(self, rva):
         """True when the function's accepted record already binds the unit text now on main."""
         try:
-            inventory = json.loads((self.tree / 'data/progress.json').read_text())
-            row = next((fn for fn in inventory['functions'] if fn['rva'] == rva and fn.get('report')), None)
+            inventory, report_rows = self._progress_entry()
+            row = report_rows.get(rva)
             unit = json.loads(record_store.read_text((self.tree / row['report'])))['source']['compiled']
         except (OSError, ValueError, KeyError, TypeError):
             return False
-        return self.digest_equals_record(rva, unit, inventory)
+        return self.digest_equals_record(rva, unit, inventory, row=row)
 
     def carried_records(self, tag, rvas, build_id, reasons=None):
         """Records for carried functions, from the accepted record of each; {rva} that could not be carried."""
@@ -3581,6 +4199,33 @@ class Bot:
             shutil.copyfile(hints, retry / hints.name)
         return retry
 
+    def isolate_static_helper(self, task, info, fn):
+        """One-function internal task for `fn` when it is an admitted static initialiser or teardown, else None.
+
+        The task the pack export writes is external, and the legacy comparator refuses a static symbol, so
+        the helper is compared on its own through the internal boundary (tools/static_helper_task.py). The
+        unit's other functions stay in the task that binds them by name.
+        """
+        attempts = sorted((task / 'attempts').glob('[0-9]*'))
+        if not attempts or not (attempts[-1] / 'candidate.obj').is_file():
+            return None
+        blob = (attempts[-1] / 'candidate.obj').read_bytes()
+        rva = int(str(fn['rva']), 0)
+        try:
+            found = static_helper_task.find(self.tree, task, info, fn, blob)
+            if found is None:
+                return None
+            compiled = info['compiled']
+            revision = digest_v2.tu_digest(self.tree, source_digest.include_closure(self.tree, compiled))
+            retry = task.with_name(f'{task.name}-static-{rva:x}')
+            shutil.rmtree(retry, ignore_errors=True)
+            static_helper_task.build(self.tree, dict(info, task_id=retry.name), fn, found[0], blob, retry, revision,
+                                     static_helper_task.binding_config(self.tree, task), hints_from=task)
+        except (ValueError, OSError, KeyError, pecoff.Reject) as exc:
+            print(f'{stamp()} static helper 0x{rva:x} not isolated ({type(exc).__name__}: {str(exc)[:120]})', flush=True)
+            return None
+        return retry
+
     def compare_on_host(self, units, tag, before_attempts=None):
         build = json.loads((self.tree / 'builds/target.json').read_text())['build_id']
         lines, tasks = [], []
@@ -3597,7 +4242,7 @@ class Bot:
             # A task directory reused from an earlier compare keeps its attempt count, and the verifier
             # refuses a task whose attempt budget is spent (exit 5) however often it is asked again.
             shutil.rmtree(task, ignore_errors=True)
-            for retry in task.parent.glob(f'{task.name}-vftable-*'):
+            for retry in (*task.parent.glob(f'{task.name}-vftable-*'), *task.parent.glob(f'{task.name}-static-*')):
                 shutil.rmtree(retry, ignore_errors=True)
         progress = self.progress_of(tag)
         if progress:
@@ -3650,7 +4295,7 @@ class Bot:
                 for future in futures:
                     future.cancel()
                 raise
-        retries = []
+        retries, helpers = [], []
         for task, done in zip(tasks, finished):
             code = done.returncode
             if code not in COMPARE_EXITS:
@@ -3683,6 +4328,8 @@ class Bot:
                     retry = self.isolate_vftable_compare(task, info, fn, report)
                     if retry:
                         retries.append((task, info, fn, rva, report_path, retry))
+                    elif (helper := self.isolate_static_helper(task, info, fn)):
+                        helpers.append((task, info, fn, rva, report_path, helper))
         if retries:
             if before_attempts:
                 before_attempts()
@@ -3703,6 +4350,32 @@ class Bot:
                         passed = False
                     if not passed:
                         raise HostFailure(f'isolated verifier compare returned no pass ({retry.name})')
+                    # The isolated task owns this function's evidence for review and record building.
+                    info['functions'].remove(fn)
+                    (task / 'task.json').write_text(json.dumps(info, indent=2) + '\n')
+                    report_path.rename(report_path.with_name('grouped-report.json'))
+                    out[rva] = 'pass'
+                    del why[rva]
+        if helpers:
+            if before_attempts:
+                before_attempts()
+            if progress:
+                progress.begin('compare-static-helpers', len(helpers))
+            with ThreadPoolExecutor(max_workers=workers) as pool:
+                tried = pool.map(attempt, (retry for *_, retry in helpers))
+                for (task, info, fn, rva, report_path, retry), done in zip(helpers, tried):
+                    if done.returncode not in COMPARE_EXITS:
+                        raise HostFailure(f'static helper compare did not complete (exit {done.returncode}, {retry.name})')
+                    isolated = retry / 'attempts/001' / f'0x{rva:x}' / 'report.json'
+                    try:
+                        report = json.loads(isolated.read_text())
+                    except (OSError, ValueError):
+                        report = {}
+                    if report.get('result') != 'pass':
+                        # The helper's own reason replaces the external boundary's, which says nothing about it.
+                        why[rva] = host_category(report.get('reason') or 'differs')
+                        shutil.rmtree(retry, ignore_errors=True)
+                        continue
                     # The isolated task owns this function's evidence for review and record building.
                     info['functions'].remove(fn)
                     (task / 'task.json').write_text(json.dumps(info, indent=2) + '\n')
@@ -3956,7 +4629,8 @@ class Bot:
     def warm(self, pr):
         """Start the hash run for a head that will need one, so a queue of PRs waits in parallel, not in turn."""
         number, head = pr['number'], pr['headRefOid']
-        if (settled(State(self.work / 'state', number, head), pr, self.code_sha, self.leak_policy)
+        if (settled(State(self.work / 'state', number, head), pr, self.code_sha, self.leak_policy,
+                    is_newer=self.code_is_newer)
                 or pr.get('mergeable') == 'CONFLICTING'):
             return
         if self.latest_hash_run(head):
@@ -4016,6 +4690,13 @@ class Bot:
 
     def bind_unit_map(self, task, info, wanted):
         """The task's info with its unit symbol map on disk, binding it again when the map is gone; None if bind fails."""
+        if static_helper_task.is_internal(info):
+            # An isolated static helper binds no function by name; its private map was keyed when it was
+            # built, and only its immutable copy has to exist for the record.
+            try:
+                return static_helper_task.freeze_map(self.tree, task)
+            except (ValueError, OSError, KeyError):
+                return None
         symbols = str(info.get('symbols', ''))
         # A rebuilt tree drops untracked unit maps, so a task bound earlier must bind again.
         if symbols.startswith('reports/') and record_store.is_file(self.tree / symbols):
@@ -4180,7 +4861,7 @@ class Bot:
         except Rejected as exc:
             if not self.dry_run:
                 if exc.text:
-                    self.tell_rejection(pr, exc.text)
+                    self.tell_rejection(pr, exc.text, reason=str(exc))
                 state = State(self.work / 'state', pr['number'], pr['headRefOid'])
                 state.set('rejected', dict(reason=str(exc), code=self.code_sha))
             raise
@@ -4196,7 +4877,7 @@ class Bot:
         if self.dry_run:
             return False
         state = State(self.work / 'state', pr['number'], pr['headRefOid'])
-        return state.get('blocked') == 'bot-error' and (state.get('bot_error') or {}).get('code') == self.code_sha
+        return state.get('blocked') == 'bot-error' and not self.code_is_newer((state.get('bot_error') or {}).get('code'))
 
     def count_error(self, pr, state, exc):
         """Count one more occurrence of this error on the head; True when the breaker has just opened."""
@@ -4213,17 +4894,19 @@ class Bot:
         print(f'{stamp()} pr {pr["number"]}: BLOCKED bot-error head {pr["headRefOid"][:8]} after {count} identical '
               f'errors, no more retries until a new head or a deploy: {signature}', file=sys.stderr, flush=True)
         try:
-            self.say(pr['number'], sticky_body(pr['headRefOid'], BOT_ERROR_COMMENT))
+            meta = dict(head=pr['headRefOid'], kind='bot-error',
+                        code=(self.code_sha if self.code_sha != 'unknown' else None))
+            self.say(pr['number'], sticky_body(pr['headRefOid'], BOT_ERROR_COMMENT, meta=meta))
         except (Stop, subprocess.SubprocessError, OSError):
             pass  # the block stands; the comment is only a courtesy
         return True
 
     def already_rejected(self, pr):
-        """True when the running revision already rejected this head."""
+        """True when this revision (or a newer peer revision) already rejected this head."""
         if self.dry_run:
             return False
         cached = rejection_info(State(self.work / 'state', pr['number'], pr['headRefOid']))
-        return bool(cached['reason']) and cached.get('code') == self.code_sha
+        return bool(cached['reason']) and not self.code_is_newer(cached.get('code'))
 
     def attempt(self, pr, now=None):
         """`process` under the per-PR lock and the head's failure ledger; None when the PR is not due.
@@ -4252,7 +4935,9 @@ class Bot:
                                         now if now is not None else time.time())
                 if (isinstance(exc, HostFailure) and record['count'] >= FAILURE_THRESHOLD and not record['posted']
                         and not self.dry_run):
-                    self.say(number, sticky_body(head, HOST_FAILURE_COMMENT))
+                    meta = dict(head=head, kind='host-failure',
+                                code=(self.code_sha if self.code_sha != 'unknown' else None))
+                    self.say(number, sticky_body(head, HOST_FAILURE_COMMENT, meta=meta))
                     record['posted'] = True
                 state.set('failure', record)
                 if not isinstance(exc, (HostFailure, Waiting)) and self.count_error(pr, state, exc):
@@ -4270,13 +4955,15 @@ class Bot:
             state.drop('blocked')
             return result
 
-    def tell_rejection(self, pr, text):
+    def tell_rejection(self, pr, text, reason=None):
         """Show the contributor why the PR is stuck, in the sticky comment; once per head and wording."""
         number, head = pr['number'], pr['headRefOid']
         state = State(self.work / 'state', number, head)
         if state.get('rejection') == text:
             return
-        self.say(number, sticky_body(head, text))
+        meta = dict(head=head, kind='rejected', reason=reason,
+                    code=(self.code_sha if self.code_sha != 'unknown' else None))
+        self.say(number, sticky_body(head, text, meta=meta))
         state.set('rejection', text)
 
     def _process(self, pr, base=None):
@@ -4284,15 +4971,15 @@ class Bot:
         directory = self.work / ('dry' if self.dry_run else 'state')
         state = State(directory, number, head)
         leak_policy = self.leak_policy
-        if settled(state, pr, self.code_sha, leak_policy):
+        if settled(state, pr, self.code_sha, leak_policy, is_newer=self.code_is_newer):
             return state.data
         self.progress_by_tag[f'{number}-{head[:8]}'] = Progress(directory, number, head)
         rejected = rejection_info(state)
-        if rejected['reason'] and rejected.get('code') != self.code_sha:
+        if rejected['reason'] and self.code_is_newer(rejected.get('code')):
             if stage := REJECTED_STAGE.get(rejected['reason']):
                 state.drop(stage)
             state.drop('rejected')
-        if stale_bot_failure(state, self.code_sha, leak_policy):
+        if stale_bot_failure(state, self.code_sha, leak_policy, is_newer=self.code_is_newer):
             # Retry under the deployed code; the stored review stays, so nothing paid is repeated.
             for key in RETRY_DROPS:
                 state.drop(key)
@@ -4746,8 +5433,9 @@ class Bot:
         state.set('summary', summary)
         if self.dry_run:
             return summary
-        with self.land_lock:
-            if decision['merge'] and not state.get('merged'):
+        if decision['merge'] and not state.get('merged'):
+            refused = False
+            with self.land_lock:
                 if any(draft_bundle.owner(f['filename']) for f in files):
                     self.run(['git', 'fetch', '--quiet', 'origin', 'main'])
                     found = giveup.git_pair_problems(self.root, [f['filename'] for f in files], head, 'origin/main')
@@ -4764,12 +5452,15 @@ class Bot:
                         f'Co-authored-by: {login} <{uid}+{login}@users.noreply.github.com>')
                 merged = self.merge_pr(number, head, subject, body, check=False)
                 if merged.returncode:
-                    return self.merge_refused(pr, state, summary)
-                state.set('merged', True)
+                    refused = True
+                else:
+                    state.set('merged', True)
+            if refused:
+                return self.merge_refused(pr, state, summary)
         if not state.get('commented'):
             text = 'Merged: contributor notes added.' if decision['merge'] else notes_comment(decision)
-            self.say(number, sticky_body(head, text), create=not decision['merge'])
-            state.set('commented', True)
+            meta = decision_meta(head, decision, self.code_sha, self.leak_policy)
+            self.post_final_comment(state, number, sticky_body(head, text, meta=meta), create=not decision['merge'])
         self.drop_probe(number)
         self.mark_done(state)
         return summary
@@ -4850,8 +5541,9 @@ class Bot:
         state.set('summary', summary)
         if self.dry_run:
             return summary
-        with self.land_lock:
-            if decision['merge'] and not state.get('merged'):
+        if decision['merge'] and not state.get('merged'):
+            refused = False
+            with self.land_lock:
                 login = pr['author']['login']
                 uid = self.gh_json('api', f'users/{login}')['id']
                 plural = 's' if len(files) != 1 else ''
@@ -4861,13 +5553,16 @@ class Bot:
                         f'Co-authored-by: {login} <{uid}+{login}@users.noreply.github.com>')
                 merged = self.merge_pr(number, head, subject, body, check=False)
                 if merged.returncode:
-                    return self.merge_refused(pr, state, summary)
-                state.set('merged', True)
+                    refused = True
+                else:
+                    state.set('merged', True)
+            if refused:
+                return self.merge_refused(pr, state, summary)
         if not state.get('commented'):
             text = 'Merged: findings added.' if decision['merge'] else findings_comment(decision)
             text += '\n\nA red `scope` check is expected for findings PRs.'
-            self.say(number, sticky_body(head, text), create=not decision['merge'])
-            state.set('commented', True)
+            meta = decision_meta(head, decision, self.code_sha, self.leak_policy)
+            self.post_final_comment(state, number, sticky_body(head, text, meta=meta), create=not decision['merge'])
         self.drop_probe(number)
         self.mark_done(state)
         return summary
@@ -4961,20 +5656,24 @@ class Bot:
         state.set('summary', summary)
         if self.dry_run:
             return summary
-        with self.land_lock:
-            if decision['merge'] and not state.get('merged'):
+        if decision['merge'] and not state.get('merged'):
+            refused = False
+            with self.land_lock:
                 login = pr['author']['login']
                 uid = self.gh_json('api', f'users/{login}')['id']
                 merged = self.merge_pr(number, head, *deletion_squash_message(number, login, uid, len(names)),
                                   check=False)
                 if merged.returncode:
-                    return self.merge_refused(pr, state, summary)
-                state.set('merged', True)
+                    refused = True
+                else:
+                    state.set('merged', True)
+            if refused:
+                return self.merge_refused(pr, state, summary)
         if not state.get('commented'):
             text = ('Merged: unit files deleted. No function was matched by this change.' if decision['merge']
                     else deletion_comment(decision))
-            self.say(number, sticky_body(head, text), create=not decision['merge'])
-            state.set('commented', True)
+            meta = decision_meta(head, decision, self.code_sha, self.leak_policy)
+            self.post_final_comment(state, number, sticky_body(head, text, meta=meta), create=not decision['merge'])
         self.drop_probe(number)
         self.mark_done(state)
         return summary
@@ -5125,8 +5824,9 @@ class Bot:
         state.set('summary', summary)
         if self.dry_run:
             return summary
-        with self.land_lock:
-            if decision['merge'] and not state.get('merged'):
+        if decision['merge'] and not state.get('merged'):
+            refused = False
+            with self.land_lock:
                 login = pr['author']['login']
                 uid = self.gh_json('api', f'users/{login}')['id']
                 plural = 's' if len(files) != 1 else ''
@@ -5144,13 +5844,16 @@ class Bot:
                             f'Co-authored-by: {login} <{uid}+{login}@users.noreply.github.com>')
                 merged = self.merge_pr(number, head, subject, body, check=False)
                 if merged.returncode:
-                    return self.merge_refused(pr, state, summary)
-                state.set('merged', True)
+                    refused = True
+                else:
+                    state.set('merged', True)
+            if refused:
+                return self.merge_refused(pr, state, summary)
         if not state.get('commented'):
             merged_text = 'Merged: include respelling.' if lane == 'include' else 'Merged: comment-only change.'
             text = merged_text if decision['merge'] else carried_comment(decision)
-            self.say(number, sticky_body(head, text), create=not decision['merge'])
-            state.set('commented', True)
+            meta = decision_meta(head, decision, self.code_sha, self.leak_policy)
+            self.post_final_comment(state, number, sticky_body(head, text, meta=meta), create=not decision['merge'])
         self.drop_probe(number)
         self.mark_done(state)
         return summary
@@ -5178,22 +5881,27 @@ class Bot:
         state.set('summary', summary)
         if self.dry_run:
             return summary
-        with self.land_lock:
-            if decision['merge'] and not state.get('merged'):
-                login = pr['author']['login']
-                uid = self.gh_json('api', f'users/{login}')['id']
-                merged = self.merge_pr(number, head, *carried_squash_message(number, login, uid, rvas),
-                                  check=False)
-                if merged.returncode:
-                    return self.merge_refused(pr, state, summary)
-                state.set('merged', True)
-            if state.get('merged') and not state.get('compacted'):
-                self.compact_records(number)
-                state.set('compacted', True)
+        if (decision['merge'] and not state.get('merged')) or (state.get('merged') and not state.get('compacted')):
+            refused = False
+            with self.land_lock:
+                if decision['merge'] and not state.get('merged'):
+                    login = pr['author']['login']
+                    uid = self.gh_json('api', f'users/{login}')['id']
+                    merged = self.merge_pr(number, head, *carried_squash_message(number, login, uid, rvas),
+                                      check=False)
+                    if merged.returncode:
+                        refused = True
+                    else:
+                        state.set('merged', True)
+                if not refused and state.get('merged') and not state.get('compacted'):
+                    self.compact_records(number)
+                    state.set('compacted', True)
+            if refused:
+                return self.merge_refused(pr, state, summary)
         if not state.get('commented'):
             text = ('Merged: the carried records verified.' if decision['merge'] else carried_comment(decision))
-            self.say(number, sticky_body(head, text), create=not decision['merge'])
-            state.set('commented', True)
+            meta = decision_meta(head, decision, self.code_sha, self.leak_policy)
+            self.post_final_comment(state, number, sticky_body(head, text, meta=meta), create=not decision['merge'])
         self.drop_probe(number)
         self.mark_done(state)
         return summary
@@ -5255,25 +5963,30 @@ class Bot:
         state.set('summary', summary)
         if self.dry_run:
             return summary
-        with self.land_lock:
-            if decision['merge'] and not state.get('merged'):
-                login = pr['author']['login']
-                uid = self.gh_json('api', f'users/{login}')['id']
-                merged = self.merge_pr(number, head, *mapping_squash_message(number, login, uid, count),
-                                  check=False)
-                if merged.returncode:
-                    return self.merge_refused(pr, state, summary)
-                state.set('merged', True)
-            if state.get('merged') and not state.get('regenerated'):
-                self.regenerate(number)
-                state.set('regenerated', True)
+        if (decision['merge'] and not state.get('merged')) or (state.get('merged') and not state.get('regenerated')):
+            refused = False
+            with self.land_lock:
+                if decision['merge'] and not state.get('merged'):
+                    login = pr['author']['login']
+                    uid = self.gh_json('api', f'users/{login}')['id']
+                    merged = self.merge_pr(number, head, *mapping_squash_message(number, login, uid, count),
+                                      check=False)
+                    if merged.returncode:
+                        refused = True
+                    else:
+                        state.set('merged', True)
+                if not refused and state.get('merged') and not state.get('regenerated'):
+                    self.regenerate(number)
+                    state.set('regenerated', True)
+            if refused:
+                return self.merge_refused(pr, state, summary)
         if not state.get('commented'):
             if decision['merge']:
                 text = f'Merged: {count} mapped entries added. No function was matched by this change.'
             else:
                 text = mapping_comment(decision)
-            self.say(number, sticky_body(head, text), create=not decision['merge'])
-            state.set('commented', True)
+            meta = decision_meta(head, decision, self.code_sha, self.leak_policy)
+            self.post_final_comment(state, number, sticky_body(head, text, meta=meta), create=not decision['merge'])
         self.drop_probe(number)
         self.mark_done(state)
         return summary
@@ -5336,7 +6049,7 @@ class Bot:
         now = time.time() if now is None else now
         try:
             claimed = json.loads((self.tree / 'data/target-hashes/contributor-targets.json').read_text())['claim_function_count']
-            inventory = json.loads((self.tree / 'data/progress.json').read_text())
+            inventory = self.progress_inventory()
             reports = {fn['report'] for fn in inventory['functions'] if fn.get('owner') == 'claim-time' and fn.get('report')}
             added = self.run(['git', 'log', 'origin/main', '--since=7 days ago', '--diff-filter=A', '--name-only',
                               '--format=%ct', '--', 'reports'], cwd=self.tree).stdout.decode().split('\n')
@@ -5422,6 +6135,31 @@ class Bot:
             recorded.append(number)
         return recorded
 
+    def post_final_comment(self, state, number, body, create):
+        """Write the final sticky comment, saving its payload first when merged so a failure can retry."""
+        if state.get('merged'):
+            state.set('final_comment', {'body': body, 'create': bool(create)})
+        self.say(number, body, create=create)
+        state.set('commented', True)
+        state.drop('final_comment')
+
+    def retry_comments(self, directory):
+        """Post the final sticky comment for PRs that merged before their comment write succeeded."""
+        posted = []
+        for number, head, body, create in merged_uncommented(directory, time.time()):
+            state = State(directory, number, head)
+            try:
+                self.say(number, body, create=create)
+            except (Stop, subprocess.SubprocessError, OSError, ValueError) as exc:
+                print(f'{stamp()} pr {number}: comment retry: {type(exc).__name__}: {exc}', file=sys.stderr, flush=True)
+                continue
+            state.set('commented', True)
+            state.drop('final_comment')
+            self.drop_probe(number)
+            self.mark_done(state)
+            posted.append(number)
+        return posted
+
     def republish_rows(self, rvas):
         """Publish again the target rows a merged PR's record step needs and main no longer carries.
 
@@ -5434,7 +6172,7 @@ class Bot:
         with self.root_lock:
             self.run(['git', 'fetch', '--quiet', 'origin', 'main'], cwd=self.tree)
             self.run(['git', 'checkout', '--quiet', '--force', '-B', 'record', 'origin/main'], cwd=self.tree)
-        inventory = {f['rva'] for f in json.loads((self.tree / 'data/progress.json').read_text())['functions']}
+        inventory = {f['rva'] for f in self.progress_inventory()['functions']}
         missing = sorted(set(rvas) - self.target_rvas() - inventory)
         if not missing:
             return []
@@ -5453,7 +6191,14 @@ class Bot:
 
     def github_issues(self):
         import claims
-        return claims.GitHub(self.tree, runner=functools.partial(subprocess.run, env=self.github_env))
+
+        def run(argv, **kwargs):
+            try:
+                return subprocess.run(argv, env=self.github_env, **kwargs)
+            except subprocess.TimeoutExpired as exc:
+                raise GhFailure('gh timed out', 'timeout') from exc
+
+        return claims.GitHub(self.tree, runner=run)
 
     def close_done_claims(self):
         """Close claim issues that are fully matched on origin/main or have lapsed. Returns (matched, lapsed)."""
@@ -5520,13 +6265,13 @@ class Bot:
         The hash job compares a head row with the base compile of the same unit; a function new in
         this PR has nothing at base to have failed, so its failure is a plain failure.
         """
-        inventory = json.loads((self.tree / 'data/progress.json').read_text())
+        inventory = self.progress_inventory()
         matched = {fn['rva'] for fn in inventory['functions'] if fn['status'] == 'matched'}
         return {r: ('fail' if v == 'preexisting-fail' and r not in matched else v) for r, v in host1.items()}
 
     def classify_debt(self, host2, host1, base, units, state):
         """A head failure of a function matched on base is debt if it fails on base too, else a regression."""
-        inventory = json.loads((self.tree / 'data/progress.json').read_text())
+        inventory = self.progress_inventory()
         matched = {fn['rva'] for fn in inventory['functions'] if fn['status'] == 'matched'}
         suspects = {r for r, v in host2.items() if v == 'fail' and r in matched and host1.get(r) != 'preexisting-fail'}
         if not suspects:
@@ -5623,7 +6368,7 @@ class Bot:
             if table is None:
                 print(f'{stamp()} pr {number}: no function table here, so no rows are published', file=sys.stderr, flush=True)
                 return dict(published=[], asked=before)
-            known = {f['rva'] for f in json.loads((self.tree / 'data/progress.json').read_text())['functions']}
+            known = {f['rva'] for f in self.progress_inventory()['functions']}
             wanted, _refused = target_hash_offers.select_on_demand(table, known, missing)
             if not wanted:
                 return dict(published=[], asked=before)
@@ -5656,58 +6401,57 @@ class Bot:
         state.set('summary', summary)
         if self.dry_run:
             return summary
-        with self.land_lock:  # merges, the history merge and the record push to main take turns
-            return self._finish(pr, state, decision, summary, comment, leak_codes, land)
+        return self._finish(pr, state, decision, summary, comment, leak_codes, land)
 
     def _finish(self, pr, state, decision, summary, comment, leak_codes, land):
         number, head = pr['number'], pr['headRefOid']
         verdicts = decision['verdicts']
-        if decision['merge'] and not state.get('merged') and not self.still_open(number):
-            return self.closed(pr, state)
-        if decision['merge'] and not state.get('merged'):
-            again = {int(r) for r in decision.get('companions') or ()}
-            matched = [int(r) for r, v in verdicts.items() if v == 'matched' and int(r) not in again]
-            login = pr['author']['login']
-            uid = self.gh_json('api', f'users/{login}')['id']
-            subject, body = squash_message(number, login, uid, matched, again)
-            self.check_head(number, head, 'merge')
-            checked_main = self.refuse_repeats_from_main(number, head)
-            if self.land_with_records(pr, state, [int(r) for r, v in verdicts.items() if v == 'matched'],
-                                      subject, body, checked_main):
-                state.set('merged', True)
-                state.set('recorded', True)
-            else:
-                merged = self.merge_pr(number, head, subject, body, check=False)
-                if merged.returncode:
-                    return self.merge_refused(pr, state, summary)
-                state.set('merged', True)
-        if land and not state.get('merged'):
-            outcome = self.merge_landed(pr, land)
-            if outcome == 'head-changed':
-                state.data.clear()
-                raise Stop('the head moved; starting over on the next tick')
-            if outcome == 'merged':
-                state.set('merged', True)
-            else:
-                comment = ('Everything in this PR is already on main, but its commit history cannot be merged as it '
-                           'is, so the PR stays open for the maintainer.')
-        if state.get('merged') and not state.get('recorded') and decision['merge']:
-            self.record(pr, state, [int(r) for r, v in verdicts.items() if v == 'matched'])
+        needs_land = bool(
+            (decision['merge'] and not state.get('merged'))
+            or (land and not state.get('merged'))
+            or (state.get('merged') and not state.get('recorded') and decision['merge'])
+        )
+        if needs_land:
+            refused = False
+            with self.land_lock:  # merges, the history merge and the record push to main take turns
+                if decision['merge'] and not state.get('merged') and not self.still_open(number):
+                    return self.closed(pr, state)
+                if decision['merge'] and not state.get('merged'):
+                    again = {int(r) for r in decision.get('companions') or ()}
+                    matched = [int(r) for r, v in verdicts.items() if v == 'matched' and int(r) not in again]
+                    login = pr['author']['login']
+                    uid = self.gh_json('api', f'users/{login}')['id']
+                    subject, body = squash_message(number, login, uid, matched, again)
+                    self.check_head(number, head, 'merge')
+                    checked_main = self.refuse_repeats_from_main(number, head)
+                    if self.land_with_records(pr, state, [int(r) for r, v in verdicts.items() if v == 'matched'],
+                                              subject, body, checked_main):
+                        state.set('merged', True)
+                        state.set('recorded', True)
+                    else:
+                        merged = self.merge_pr(number, head, subject, body, check=False)
+                        if merged.returncode:
+                            refused = True
+                        else:
+                            state.set('merged', True)
+                if not refused and land and not state.get('merged'):
+                    outcome = self.merge_landed(pr, land)
+                    if outcome == 'head-changed':
+                        state.data.clear()
+                        raise Stop('the head moved; starting over on the next tick')
+                    if outcome == 'merged':
+                        state.set('merged', True)
+                    else:
+                        comment = ('Everything in this PR is already on main, but its commit history cannot be merged as it '
+                                   'is, so the PR stays open for the maintainer.')
+                if not refused and state.get('merged') and not state.get('recorded') and decision['merge']:
+                    self.record(pr, state, [int(r) for r, v in verdicts.items() if v == 'matched'])
+            if refused:
+                return self.merge_refused(pr, state, summary)
         if not state.get('commented'):
-            # A clean merge needs no new comment, but an existing one must not keep showing an old rejection.
-            create = bool(comment or decision['blocked'] or state.get('batch') or decision.get('pdb_advisory')
-                          or any(v.startswith('fail:') for v in verdicts.values()))
-            text = comment or comment_body(head, dict(decision, verdicts={int(r): v for r, v in verdicts.items()}),
-                                           leak_codes)
-            dropped = state.get('dropped_claims')
-            if dropped:
-                text = dropped_claims_text(dropped) if text == 'Nothing to report.' else f'{text}\n{dropped_claims_text(dropped)}'
-                create = True
-            if notice := state.get('self_review_notice'):
-                text = f'{text}\n\n{notice}'
-                create = True
-            self.say(number, sticky_body(head, text, state.get('batch')), create=create)
-            state.set('commented', True)
+            body, create = finish_sticky(head, state, decision, comment, leak_codes,
+                                         code_sha=self.code_sha, leak_policy=self.leak_policy)
+            self.post_final_comment(state, number, body, create)
         self.drop_probe(number)
         if decision['blocked'] == 'record' and not state.get('merged'):
             # Not done: the next tick runs the record step again. Raising makes `attempt` count the error, so
@@ -5743,7 +6487,7 @@ class Bot:
         named = [c['body'] for c in self.bot_comments(number) if f'Bot status for head {head[:8]} ' in c['body']]
         self.notice_audited.add((number, head))
         if blocked == 'conflict':
-            repair = not named or state.get('conflict_logic') != CONFLICT_LOGIC
+            repair = not named or (state.get('conflict_logic') or 0) < CONFLICT_LOGIC
             for key in ('done', 'commented', 'summary', 'conflict_logic') if repair else ():
                 state.drop(key)
         else:
@@ -5775,7 +6519,9 @@ class Bot:
             # An older comment would keep telling the author to merge; a PR with none gets no new one.
             self.say(pr['number'], sticky_body(pr['headRefOid'], MAIN_MERGED_COMMENT), create=False)
         else:
-            self.say(pr['number'], sticky_body(pr['headRefOid'], conflict_text(self.conflict_files(pr))))
+            meta = dict(head=pr['headRefOid'], kind='conflict', conflict_logic=CONFLICT_LOGIC,
+                        code=(self.code_sha if self.code_sha != 'unknown' else None))
+            self.say(pr['number'], sticky_body(pr['headRefOid'], conflict_text(self.conflict_files(pr)), meta=meta))
         state.set('summary', summary)
         state.set('commented', True)
         state.set('conflict_logic', CONFLICT_LOGIC)
@@ -6049,7 +6795,7 @@ class Bot:
             return False
         try:
             build = json.loads((self.tree / 'builds/target.json').read_text())['build_id']
-            inventory = json.loads((self.tree / 'data/progress.json').read_text())
+            inventory = self.progress_inventory()
         except (OSError, ValueError, KeyError):
             return False  # no inventory to tell what is accepted: repair nothing rather than guess
         accepted = {fn['rva']: fn['name'] for fn in inventory['functions']
@@ -6230,33 +6976,47 @@ class Bot:
         return ['--drafter', claim] if claim else []
 
     def land_with_records(self, pr, state, rvas, subject, body, checked_main=None):
-        """Squash the PR and write its records in one commit on main; False when the usual merge must be used.
+        """Squash the PR and write its records in one commit on main; return False if this did not land.
 
         GitHub's own squash can only carry the PR's tree, so a record written afterwards leaves main
         briefly holding units whose accepted records are stale (check.py is red for that window). Here the
         bot builds the same squash locally, applies the records on top of it and pushes one commit, then
         merges the PR head into main with `-s ours` (tree unchanged) so GitHub shows the PR as merged.
-        Nothing here is final until that push; every failure before it resets the scratch tree and returns
-        False, and the caller falls back to the plain squash plus the later record step.
+        If a record needs refreshing, a failed attempt must hold the PR for retry. When the contributor's
+        history cannot enter main, prove the records can be written on the scratch squash before letting
+        GitHub squash the final tree and the bot record it separately.
         """
+        # A PR can name an accepted function itself, so companions alone miss some stale records.
+        refresh = state.get('stale') or state.get('companions')
+
+        def fallback():
+            if refresh:
+                state.drop('done')
+                raise Stop('could not land refreshed acceptance records with the source, blocking merge for retry')
+            return False
+
         number, head = pr['number'], pr['headRefOid']
         records, review = state.get('records'), self.work / 'reviews' / f'pr{number}-{head[:12]}.txt'
         base = state.get('base_sha')
         if not records or not Path(records).is_dir() or not review.is_file() or not base:
-            return False
+            return fallback()
         live = self.gh_json('pr', 'view', str(number), '-R', REPOSITORY, '--json', 'headRefOid,state')
+        if live.get('headRefOid') != head or live.get('state') != 'OPEN':
+            return fallback()
         # The contributor's commits enter main's history with the merge, so they are vetted like a landed PR's.
-        if live.get('headRefOid') != head or live.get('state') != 'OPEN' or self.history_problem(base, head):
+        squash_only = self.history_problem(base, head)
+        if squash_only and not refresh:
             return False
         tree = self.tree
 
         def git(*args, check=True, pr_number=None):
             return self.run(['git', *args], cwd=tree, check=check, pr_number=pr_number)
 
-        def abandon():
+        def abandon(*, prepared=False):
             git('reset', '--quiet', '--hard', check=False)
             git('clean', '-fdq', *self.CLEAN_DIRS, check=False)
-            return False
+            return False if prepared else fallback()
+
         task_id = f'pr-bot-{number}-{head[:8]}'
         for _ in range(3):
             git('fetch', '--quiet', 'origin', 'main')
@@ -6271,15 +7031,15 @@ class Bot:
             if any(n and not in_scope(n) for n in names):
                 return abandon()
             build = json.loads((tree / 'builds/target.json').read_text())['build_id']
-            inventory = json.loads((tree / 'data/progress.json').read_text())
+            inventory = self.progress_inventory(tree)
             matched = {fn['rva'] for fn in inventory['functions'] if fn['build_id'] == build and fn['status'] == 'matched'}
             todo = [r for r in rvas if r not in matched or not self.settled(build, r, task_id)]
             files = []
             if todo:
-                # The clean above removed the untracked unit symbol maps the records name; without them every
-                # function is refused, this path gives up and the plain merge leaves main red until a retry.
+                # The clean above removed the untracked unit symbol maps the records need.
                 self.rebind_unit_maps(number, head, todo)
-                argv = [sys.executable, 'tools/record.py', '--build', build, '--review', review, '--task-id', task_id,
+                argv = [sys.executable, 'tools/record.py', '--build', build, '--review', review,
+                        '--model', reviewer_model_id(state.get('reviewer')), '--task-id', task_id,
                         '--author', pr['author']['login'], '--records', records, '--root', tree,
                         *self.drafter_args(number)]
                 for r in todo:
@@ -6297,6 +7057,9 @@ class Bot:
                     return abandon()
             if files:
                 git('add', '--', *files)
+            if squash_only:
+                # Discard the rehearsal. Never push the contributor's history on this path.
+                return abandon(prepared=True)
             self.collect_cookbook_hits(number, records)
             if git('commit', '--quiet', '-m', f'{subject}\n\n{body}', check=False).returncode:
                 return abandon()
@@ -6338,7 +7101,7 @@ class Bot:
         # A retry after a partial record must not offer what this PR already recorded on main. A function
         # matched by an earlier PR whose record this PR's unit text outdated is recorded again.
         task_id = f'pr-bot-{pr["number"]}-{pr["headRefOid"][:8]}'
-        inventory = json.loads((self.tree / 'data/progress.json').read_text())
+        inventory = self.progress_inventory()
         matched = {fn['rva'] for fn in inventory['functions'] if fn['build_id'] == build and fn['status'] == 'matched'}
         rvas = [r for r in rvas if r not in matched or not self.settled(build, r, task_id)]
         if not rvas:
@@ -6348,6 +7111,7 @@ class Bot:
         # The checkout above may have followed a tree clean that dropped the untracked symbol maps.
         self.rebind_unit_maps(pr['number'], pr['headRefOid'], rvas)
         argv = [sys.executable, 'tools/record.py', '--build', build, '--review', review, '--push',
+                '--model', reviewer_model_id(state.get('reviewer')),
                 '--task-id', task_id, '--author', pr['author']['login'],
                 '--records', state.get('records'), *self.drafter_args(pr['number'])]
         for r in rvas:
@@ -6410,6 +7174,45 @@ def merged_unrecorded(directory, now, max_age=RECORD_RETRY_WINDOW):
     return [row[1:] for row in sorted(found, reverse=True)]
 
 
+def merged_comment_payload(data):
+    """(body, create) for a merged state whose final sticky comment has not been written yet, or None."""
+    saved = data.get('final_comment')
+    if isinstance(saved, dict) and isinstance(saved.get('body'), str):
+        return saved['body'], bool(saved.get('create', True))
+    summary = data.get('summary') or {}
+    decision = data.get('decision')
+    head = summary.get('head')
+    if isinstance(decision, dict) and isinstance(decision.get('verdicts'), dict) and decision['verdicts'] and head:
+        return finish_sticky(head, data, decision)
+    return None
+
+
+def merged_uncommented(directory, now, max_age=RECORD_RETRY_WINDOW):
+    """State files of PRs that merged (and finished recording, if needed) without posting their final sticky.
+
+    Each is (number, head, body, create), newest first. A transient GitHub failure after the merge would
+    otherwise leave the closed PR with a stale claim notice forever, because the open-PR poll loop never
+    lists merged PRs again.
+    """
+    found = []
+    for path in Path(directory).glob('pr*-*.json'):
+        try:
+            if now - path.stat().st_mtime > max_age:
+                continue
+            data = json.loads(path.read_text())
+        except (OSError, ValueError):
+            continue
+        summary = data.get('summary') or {}
+        if not data.get('merged') or data.get('commented'):
+            continue
+        if summary.get('merge') and data.get('records') and not data.get('recorded'):
+            continue
+        payload = merged_comment_payload(data)
+        if payload and summary.get('head') and summary.get('pr'):
+            found.append((path.stat().st_mtime, summary['pr'], summary['head'], payload[0], payload[1]))
+    return [row[1:] for row in sorted(found, reverse=True)]
+
+
 def pollable(prs, maintainers):
     """The open PRs the poll loop processes: outside PRs, owner PRs that opted in with the label, and owner PRs
     whose head the poll found to change only reconstruction/, or reconstruction/ plus the records it carries (the
@@ -6437,7 +7240,9 @@ def release_idle_claims(bot, prs, directory, inflight, leak_policy, gh):
         if number in inflight or not any(pr_claims.login(who) == bot.login for who in pr.get('assignees') or []):
             continue
         state = State(directory, number, pr['headRefOid'])
-        if state.get('merged') or not (settled(state, pr, bot.code_sha, leak_policy) or bot.already_rejected(pr)):
+        is_newer = getattr(bot, 'code_is_newer', None)
+        if state.get('merged') or not (settled(state, pr, bot.code_sha, leak_policy, is_newer=is_newer)
+                                       or bot.already_rejected(pr)):
             continue
         try:
             if bot.pr_claims.release(number, missing_ok=True):
@@ -6469,6 +7274,12 @@ COMPARE_WORKERS = 4
 EXTRA_SLOT_LOAD_FACTOR = 2
 BASE_SLOTS = 2
 HASH_YIELD_AFTER = 120  # seconds a PR may hold a slot on the hash check while another PR is ready
+# Self-review rechecks are GitHub and Git reads on their own lane, never a compile slot; this bounds the lane's
+# threads and how many held heads it queues at once, so a long list of holds cannot flood it.
+RECHECK_WORKERS = 2
+RECHECK_QUEUE = 8
+# PR numbers named in the poll's claim-cap line; the count is always given in full.
+CAP_LINE_NUMBERS = 20
 
 
 def mark_owner_reconstruction(bot, prs, known):
@@ -6537,8 +7348,12 @@ def outside_first(prs, maintainers):
     The pool takes work in submission order, so a contributor's PR must not queue behind the owner's own
     long-running ones. GitHub lists newest first, and every tick refills the free slots from the front, so
     a newer owner PR that keeps coming back (a head waiting on CI, a new push) would starve an older one
-    for hours; the owner's PRs therefore run in number order.
+    for hours; the owner's PRs therefore run in number order. With SR_PR_ORDER=oldest the operator asks for
+    every PR in number order instead, outside and owner alike.
     """
+    if os.environ.get('SR_PR_ORDER', '').strip().lower() == 'oldest':
+        # Operator choice: every PR in number order, oldest first, so a backlog drains from the bottom.
+        return sorted(prs, key=lambda pr: pr['number'])
     return sorted(prs, key=lambda pr: (1, pr['number']) if is_maintainer(pr, maintainers) else (0, 0))
 
 
@@ -6583,6 +7398,21 @@ def awaiting_self_review(state):
     return ((state.get('summary') or {}).get('blocked') == 'self-review')
 
 
+def holds_claim(bot, pr):
+    """True when the listing shows the PR assigned to this bot's login."""
+    return any(pr_claims.login(who) == bot.login for who in pr.get('assignees') or [])
+
+
+def say_claim_cap(refusal, waiting):
+    """One line per tick at the operator's claim cap, naming the PRs that wait for a claim.
+
+    A PR left unclaimed gets no sticky (a write needs the claim), so this line is what shows the cap is the reason.
+    """
+    named = ', '.join(f'#{n}' for n in waiting[:CAP_LINE_NUMBERS]) + (' ...' if len(waiting) > CAP_LINE_NUMBERS else '')
+    print(f'{stamp()} poll: {refusal}; {len(waiting)} PR(s) wait for a claim{": " + named if waiting else ""}',
+          flush=True)
+
+
 def recheck_due(state, pr, now):
     """True when a held head's self-review needs another look.
 
@@ -6596,9 +7426,12 @@ def recheck_due(state, pr, now):
 
 
 def recheck_self_review(slots, gh, pr):
-    """A head held for its self-review is re-checked unclaimed.
+    """A head held for its self-review is re-checked on the recheck lane, with reads only and no compile.
 
-    A ready review, a changed verdict or notice, or a hold whose comment was never confirmed goes on to a claim.
+    A hold already said in the sticky ends here, unclaimed. A changed verdict or notice, or a hold whose comment
+    was never confirmed, is said under a claim that the hold gives back at once. A ready review has its hold
+    cleared, so the next tick admits the head like any other: on a compile slot, with a claim, and counted against
+    the pool.
     """
     slot = slots.get()
     try:
@@ -6607,15 +7440,31 @@ def recheck_self_review(slots, gh, pr):
             return
         verdict, _, notice = slot.self_review_view(pr)
         state = State(slot.work / ('dry' if slot.dry_run else 'state'), pr['number'], pr['headRefOid'])
-        said = state.get('self_review_said')
-        if verdict != 'ready' and said == self_review_hold_text(pr['number'], verdict, notice):
+        if verdict == 'ready':
+            state.drop('summary')
+            gh.succeeded()
+            print(f'{stamp()} pr {pr["number"]}: self-review ready; queued for review', flush=True)
+            return
+        expected = self_review_hold_text(pr['number'], verdict, notice)
+        if state.get('self_review_said') == expected or (
+                not slot.dry_run and slot.adopt_peer_sticky(pr, state) and state.get('self_review_said') == expected):
             if pr.get('updatedAt') and not slot.dry_run:
                 state.set('recheck_seen', dict(updated=pr['updatedAt'], at=time.time()))
             gh.succeeded()
             return
-        # A changed verdict goes through the claimed path: the sticky edit needs the claim, and a hold returns it.
-        acquired = slot.pr_claims.take(pr['number']) if slot.pr_claims is not None else None
+        # The sticky edit needs the claim, and the hold returns it.
+        with slot.claim_pr(pr):
+            try:
+                slot.check_self_review(pr, state)
+            except SelfReviewHold as exc:
+                slot.hold_for_self_review(pr, str(exc), release=True)
+            else:  # ready between the two reads
+                state.drop('summary')
+        gh.succeeded()
     except pr_claims.ClaimError as exc:
+        if pr is not None and pr.get('updatedAt') and not slot.dry_run:
+            state = State(slot.work / 'state', pr['number'], pr['headRefOid'])
+            state.set('recheck_seen', dict(updated=pr['updatedAt'], at=time.time()))
         print(f'{stamp()} poll: {exc}', flush=True)
         return
     except GhFailure as exc:
@@ -6629,7 +7478,6 @@ def recheck_self_review(slots, gh, pr):
         return
     finally:
         slots.put(slot)
-    work_one(slots, gh, pr, acquired=acquired)
 
 
 def work_one(slots, gh, pr, only_conflicting=False, acquired=None):
@@ -6724,6 +7572,12 @@ def _housekeeping(bot, directory, due):
                 print(f'{stamp()} pr {number}: records landed on retry', flush=True)
         except errors as exc:
             print(f'{stamp()} record retry: {type(exc).__name__}: {exc}', file=sys.stderr, flush=True)
+        if hasattr(slot, 'retry_comments'):
+            try:
+                for number in slot.retry_comments(directory):
+                    print(f'{stamp()} pr {number}: results comment posted on retry', flush=True)
+            except errors as exc:
+                print(f'{stamp()} comment retry: {type(exc).__name__}: {exc}', file=sys.stderr, flush=True)
     if 'claims' in due:
         try:
             matched, stale = slot.close_done_claims()
@@ -6753,12 +7607,28 @@ def marker_text(path):
         return None
 
 
-DRAIN_TICK = 10  # seconds between looks at the running PRs once a new revision is pinned
+def drain_cap(config):
+    """Seconds a restart drain waits before forcing exit: longer than any one stage the bot allows, so a long
+    but healthy compare, review or pack export is never cut off. It is only the backstop for a stuck worker."""
+    longest = max(config['compare_timeout'] + config['model_timeout'], pack_export_timeout(config['max_functions']))
+    return longest + DRAIN_MARGIN
+
+
+def force_restart_exit():
+    """Exit after a restart drain hits its cap so a stuck worker thread cannot block the restart."""
+    kill_live_groups()
+    sys.stdout.flush()
+    sys.stderr.flush()
+    os._exit(0)
+
+
+DRAIN_TICK = 10  # seconds between looks at the running PRs during a restart drain
 WATCH_MAIN_EVERY = 60  # seconds between looks at origin/main for a revision to pin
 
 
 def poll(bot, interval, restart_after=None, workers=POOL_SIZE, gh=None, sleep=time.sleep, rounds=None,
-         refill_every=None, await_housekeeping=None, restart_on=None, watcher=None, watch_every=WATCH_MAIN_EVERY):
+         refill_every=None, await_housekeeping=None, restart_on=None, watcher=None, watch_every=WATCH_MAIN_EVERY,
+         drain_timeout=None, force_exit=None, clock=None):
     """List the open PRs every `interval` seconds and work on up to `workers` at once, each on its own tree.
 
     A PR is never queued twice, and a finished head or one that is backing off costs no worker. After a
@@ -6767,8 +7637,10 @@ def poll(bot, interval, restart_after=None, workers=POOL_SIZE, gh=None, sleep=ti
     and the other housekeeping run beside the loop (`housekeeping`), never in it; `await_housekeeping`
     (default: when `rounds` is set) makes each tick wait for a pass it started, so a test counts exactly.
     `restart_on` names a deploy marker file: once its text differs from what it held at start the loop stops
-    taking new work, lets the running PRs finish and returns, so a busy queue (which is never idle at the
-    `restart_after` check) still moves onto the newly pinned revision when the supervisor restarts it.
+    taking new work, lets the running PRs finish up to `drain_timeout` seconds (default `drain_cap`) and exits,
+    so a busy queue (which is never idle at the `restart_after` check) still moves onto the newly pinned
+    revision when the supervisor restarts it. `restart_after` never drains: the loop keeps taking work and
+    returns only once that many seconds have passed and nothing is running.
     `watcher` (see pr_bot_deploy.MainWatcher) is looked at every `watch_every` seconds beside the loop and pins a
     new origin/main itself, so the pin watch above sees a merged fix within a tick instead of at the next restart.
     """
@@ -6779,7 +7651,13 @@ def poll(bot, interval, restart_after=None, workers=POOL_SIZE, gh=None, sleep=ti
             print('another pr_bot --poll holds the lock', file=sys.stderr)
             return 1
         return _poll(bot, interval, restart_after, workers, gh, sleep, rounds,
-                     refill_every, await_housekeeping, restart_on, watcher, watch_every)
+                     refill_every, await_housekeeping, restart_on, watcher, watch_every, drain_timeout,
+                     force_exit, clock)
+
+
+def watch_main_held(env):
+    """True when the operator holds the bot on its pinned revision (SR_BOT_WATCH_MAIN=0): no origin/main watch."""
+    return env.get('SR_BOT_WATCH_MAIN', '').strip() == '0'
 
 
 def watch_main(watcher):
@@ -6797,14 +7675,18 @@ def watch_main(watcher):
 
 
 def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every, await_housekeeping, restart_on,
-          watcher=None, watch_every=WATCH_MAIN_EVERY):
+          watcher=None, watch_every=WATCH_MAIN_EVERY, drain_timeout=None, force_exit=None, clock=None):
     if await_housekeeping is None:
         await_housekeeping = rounds is not None
-    started = time.time()
+    if drain_timeout is None:
+        drain_timeout = drain_cap(bot.config)
+    now_fn = (lambda: time.time()) if clock is None else clock
+    started = now_fn()
     marker_at_start = marker_text(restart_on) if restart_on else None
     print(f'{stamp()} poll: running revision {(bot.code_sha or "unknown")[:10]}; pin '
           f'{(marker_at_start or "none")[:10]}', flush=True)
     draining = False
+    drain_started = None
     watch_job, watched = None, None
     reported, listings = time.time(), 0
     gh = gh or GhBackoff()
@@ -6823,6 +7705,11 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
     # does not wait for a compile slot that outside PRs and long owner PRs keep busy.
     merge_slots = queue.Queue()
     merge_slots.put(bot.for_slot('merge'))
+    # A head held for its self-review is re-checked with reads only on its own lane, so neither busy compile slots
+    # nor the claim cap keep a newly posted self-review waiting.
+    recheck_slots = queue.Queue()
+    for index in range(RECHECK_WORKERS):
+        recheck_slots.put(bot.for_slot(f'recheck-{index}'))
     refilled = None
     retried = None
     swept = None
@@ -6830,9 +7717,17 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
     maint = None  # the running housekeeping pass, if any
     reconstruction_heads = {}  # (number, head) -> whether an owner PR changes only reconstruction/
     directory = bot.work / ('dry' if bot.dry_run else 'state')
-    with (ThreadPoolExecutor(max_workers=workers) as pool, ThreadPoolExecutor(max_workers=1) as conflict_pool,
-          ThreadPoolExecutor(max_workers=1) as merge_pool, ThreadPoolExecutor(max_workers=1) as maint_pool,
-          ThreadPoolExecutor(max_workers=1) as watch_pool):
+    executors = (
+        ThreadPoolExecutor(max_workers=workers),
+        ThreadPoolExecutor(max_workers=1),
+        ThreadPoolExecutor(max_workers=1),
+        ThreadPoolExecutor(max_workers=1),
+        ThreadPoolExecutor(max_workers=RECHECK_WORKERS),
+        ThreadPoolExecutor(max_workers=1),
+    )
+    pool, conflict_pool, merge_pool, maint_pool, recheck_pool, watch_pool = executors
+    forced_restart = False
+    try:
         turn = 0
         while rounds is None or turn < rounds:
             turn += 1
@@ -6843,18 +7738,28 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                 owner_on_pool.discard(number)
             if maint is not None and maint.done():
                 maint = None
+            tick_now = now_fn()
             if restart_on and not draining and marker_text(restart_on) != marker_at_start:
                 draining = True
+                drain_started = tick_now
                 print(f'{stamp()} poll: a new revision is pinned; taking no new work until {len(inflight)} '
                       'running PR(s) finish, then restarting', flush=True)
-            if (draining or restart_after and time.time() - started > restart_after) and not inflight and maint is None:
+            expired = restart_after and tick_now - started > restart_after
+            if (draining or expired) and not inflight and maint is None:
                 return 0  # between cycles only; the supervisor restarts it on freshly fetched tools
+            if draining and tick_now - drain_started >= drain_timeout:
+                waiting = sorted(inflight)
+                tail = ' and housekeeping' if maint is not None else ''
+                print(f'{stamp()} poll: drain cap ({drain_timeout}s) reached with {len(waiting)} PR(s) still '
+                      f'running ({waiting}){tail}; forcing restart', file=sys.stderr, flush=True)
+                forced_restart = True
+                break
             if (watcher is not None and not draining and (watch_job is None or watch_job.done())
                     and (watched is None or time.time() - watched >= watch_every)):
                 watched = time.time()
                 watch_job = watch_pool.submit(watch_main, watcher)
             if draining:
-                sleep(min(interval, DRAIN_TICK))
+                sleep(min(interval, DRAIN_TICK, max(0.0, drain_timeout - (tick_now - drain_started))))
                 continue
             wait = gh.remaining()
             if wait:
@@ -6895,64 +7800,95 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                 print(stamp(), f'poll: gh failed: {exc}; GitHub calls back off for {delay:.0f}s', file=sys.stderr,
                       flush=True)
                 continue
+            except Exception as exc:
+                print(f'{stamp()} poll: listing open PRs: {error_signature(exc)}', file=sys.stderr, flush=True)
+                sleep(interval)
+                continue
             try:
                 mark_owner_reconstruction(bot, prs, reconstruction_heads)
+                candidates = outside_first(pollable(prs, bot.maintainers), bot.maintainers)
+                leak_policy = bot.leak_policy
             except GhFailure as exc:
                 delay = gh.failed(exc)
                 print(f'{stamp()} poll: owner PR files: gh failed ({exc}); GitHub calls back off for {delay:.0f}s',
                       file=sys.stderr, flush=True)
                 continue
+            except Exception as exc:
+                print(f'{stamp()} poll: preparing intake: {error_signature(exc)}', file=sys.stderr, flush=True)
+                sleep(interval)
+                continue
             now = time.time()
             listings += 1
             if now - reported >= METER_EVERY:
-                print(f'{stamp()} poll: {METER.report(listings)}', flush=True)
+                print(f'{stamp()} poll: {METER.report(listings)}; {TOKENS.report()}', flush=True)
                 reported, listings = now, 0
             bot.demand[0] = 0
-            leak_policy = bot.leak_policy
-            at_claim_limit = False
-            release_idle_claims(bot, pollable(prs, bot.maintainers), directory, inflight, leak_policy, gh)
+            at_claim_limit = None  # the refusal, once a claim hits the operator's cap this tick
+            waiting_for_claim = []
+            rechecks = sum(executor is recheck_pool for executor in fast_lanes.values())
+            try:
+                release_idle_claims(bot, pollable(prs, bot.maintainers), directory, inflight, leak_policy, gh)
+            except Exception as exc:
+                print(f'{stamp()} poll: releasing idle claims: {error_signature(exc)}', file=sys.stderr, flush=True)
             audits = 0
-            for pr in outside_first(pollable(prs, bot.maintainers), bot.maintainers):
-                if at_claim_limit and not any(pr_claims.login(who) == bot.login for who in pr.get('assignees') or []):
-                    continue
-                state = State(directory, pr['number'], pr['headRefOid'])
-                if audits < NOTICE_AUDITS_PER_TICK:
-                    try:
-                        audits += bot.notice_repair(pr, state) is not None
-                    except GhFailure as exc:
-                        delay = gh.failed(exc)
-                        print(f'{stamp()} pr {pr["number"]}: sticky audit: gh failed ({exc}); GitHub calls back '
-                              f'off for {delay:.0f}s', file=sys.stderr, flush=True)
-                        break
-                ledger = state.get('failure') or {}
-                # Rejections by this revision skip warming and queueing to avoid redundant GitHub calls.
-                if (pr['number'] in inflight or settled(state, pr, bot.code_sha, leak_policy)
-                        or ledger.get('next', 0) > now
-                        or bot.already_rejected(pr) or bot.bot_error_blocked(pr)):
-                    continue
-                number = pr['number']
-                internal = is_maintainer(pr, bot.maintainers)
-                if pr.get('mergeable') == 'CONFLICTING':
-                    executor, lane = conflict_pool, conflict_slots
-                elif merge_ready(state, pr, bot.maintainers):
-                    executor, lane = merge_pool, merge_slots
-                elif (slot_free(len(on_pool), workers) and
-                      (not internal or len(owner_on_pool) < max(1, workers - 1))):
-                    executor, lane = pool, slots
-                else:
-                    bot.demand[0] += 1
-                    continue
-                if executor in fast_lanes.values():
-                    continue
-                if awaiting_self_review(state):
-                    if recheck_due(state, pr, now):
-                        inflight[number] = executor.submit(recheck_self_review, lane, gh, pr)
+            for pr in candidates:
+                try:
+                    state = State(directory, pr['number'], pr['headRefOid'])
+                    if audits < NOTICE_AUDITS_PER_TICK:
+                        try:
+                            audits += bot.notice_repair(pr, state) is not None
+                        except GhFailure as exc:
+                            delay = gh.failed(exc)
+                            print(f'{stamp()} pr {pr["number"]}: sticky audit: gh failed ({exc}); GitHub calls back '
+                                  f'off for {delay:.0f}s', file=sys.stderr, flush=True)
+                            break
+                    ledger = state.get('failure') or {}
+                    # Rejections by this revision skip warming and queueing to avoid redundant GitHub calls.
+                    is_newer = getattr(bot, 'code_is_newer', None)
+                    if (pr['number'] in inflight or settled(state, pr, bot.code_sha, leak_policy, is_newer=is_newer)
+                            or ledger.get('next', 0) > now
+                            or bot.already_rejected(pr) or bot.bot_error_blocked(pr)):
+                        continue
+                    number = pr['number']
+                    if awaiting_self_review(state):
+                        if rechecks < RECHECK_QUEUE and recheck_due(state, pr, now):
+                            inflight[number] = recheck_pool.submit(recheck_self_review, recheck_slots, gh, pr)
+                            fast_lanes[number] = recheck_pool
+                            rechecks += 1
+                        continue
+                    if at_claim_limit and not holds_claim(bot, pr):
+                        waiting_for_claim.append(number)
+                        continue
+                    internal = is_maintainer(pr, bot.maintainers)
+                    if pr.get('mergeable') == 'CONFLICTING':
+                        executor, lane = conflict_pool, conflict_slots
+                    elif merge_ready(state, pr, bot.maintainers):
+                        executor, lane = merge_pool, merge_slots
+                    elif (slot_free(len(on_pool), workers) and
+                          (not internal or len(owner_on_pool) < max(1, workers - 1))):
+                        executor, lane = pool, slots
+                    else:
+                        bot.demand[0] += 1
+                        continue
+                    if executor in fast_lanes.values():
+                        continue
+                except Exception as exc:
+                    print(f'{stamp()} poll: PR #{pr.get("number")}: {error_signature(exc)}', file=sys.stderr,
+                          flush=True)
                     continue
                 try:
+                    other_assignee = any(
+                        pr_claims.login(who) in bot.maintainers and pr_claims.login(who) != bot.login
+                        for who in pr.get('assignees') or []
+                    )
+                    if (not bot.dry_run and not holds_claim(bot, pr) and not other_assignee
+                            and bot.adopt_peer_sticky(pr, state)):
+                        continue
                     acquired = bot.pr_claims.take(number) if bot.pr_claims is not None else None
+                    inflight[number] = executor.submit(work_one, lane, gh, pr, executor == conflict_pool, acquired)
                 except pr_claims.ClaimLimit as exc:
-                    at_claim_limit = True
-                    print(f'{stamp()} poll: {exc}', flush=True)
+                    at_claim_limit = exc
+                    waiting_for_claim.append(number)
                     continue
                 except pr_claims.ClaimError as exc:
                     print(f'{stamp()} poll: {exc}', flush=True)
@@ -6962,21 +7898,45 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                     print(f'{stamp()} poll: PR #{number} claim lookup failed ({exc}); retry in {delay:.0f}s',
                           file=sys.stderr, flush=True)
                     break
-                inflight[number] = executor.submit(work_one, lane, gh, pr, executor == conflict_pool, acquired)
+                except Exception as exc:
+                    print(f'{stamp()} poll: PR #{number} dispatch: {error_signature(exc)}', file=sys.stderr,
+                          flush=True)
+                    continue
                 if executor == pool:
                     on_pool.add(number)
                     if internal:
                         owner_on_pool.add(number)
                 else:
                     fast_lanes[number] = executor
+            if at_claim_limit:
+                say_claim_cap(at_claim_limit, waiting_for_claim)
             sleep(interval)
-        for future in list(inflight.values()):
-            future.result()
+        if not forced_restart:
+            for future in list(inflight.values()):
+                future.result()
+    finally:
+        for ex in executors:
+            ex.shutdown(wait=not forced_restart, cancel_futures=forced_restart)
+    if forced_restart and force_exit is not None:
+        force_exit()
     return 0
 
 
-def dry_run_sample(bot, directory, limit):
-    """The most recently updated open PRs the bot would process, plus heads with a saved bot error."""
+# The GhFailure kinds that pass by themselves. `auth`, `client` and `other` (a bad flag or JSON field) do not.
+TRANSIENT_GH_KINDS = frozenset({'rate-limit', 'secondary', 'server', 'network', 'timeout'})
+
+
+def is_transient_gh_failure(exc):
+    """True when a GhFailure's cause is GitHub or the network, not the command the replayed code built."""
+    return isinstance(exc, GhFailure) and exc.kind in TRANSIENT_GH_KINDS
+
+
+def dry_run_sample(bot, directory, limit, skipped=None):
+    """The most recently updated open PRs the bot would process, plus heads with a saved bot error.
+
+    The number of a PR that should have been sampled but could not be is appended to `skipped`.
+    """
+    skipped = [] if skipped is None else skipped
     pages = bot.gh_json('api', '--paginate', '--slurp',
                         f'repos/{REPOSITORY}/pulls?state=open&sort=updated&direction=desc&per_page=100')
     selected, recent, known, seen = [], 0, {}, set()
@@ -6988,14 +7948,23 @@ def dry_run_sample(bot, directory, limit):
             continue
         pr = dict(number=number, headRefOid=head, author=row.get('user'), baseRefName=row['base']['ref'],
                   isDraft=row.get('draft'), labels=row.get('labels'))
-        mark_owner_reconstruction(bot, [pr], known)
-        eligible = bool(pollable([pr], bot.maintainers))
-        if not blocked and not eligible:
+        try:
+            mark_owner_reconstruction(bot, [pr], known)
+            eligible = bool(pollable([pr], bot.maintainers))
+            if not blocked and not eligible:
+                continue
+            # The paginated REST listing is ordered but omits mergeability.
+            live = bot.gh_json('pr', 'view', str(number), '-R', REPOSITORY, '--json',
+                               'number,headRefOid,author,baseRefName,isDraft,mergeable,labels,state')
+        except GhFailure as exc:
+            if not is_transient_gh_failure(exc):
+                raise
+            print(f'{stamp()} dry run sample pr {number}: skipped (transient GhFailure: {str(exc)[:200]})',
+                  flush=True)
+            skipped.append(number)
             continue
-        # The paginated REST listing is ordered but omits mergeability.
-        live = bot.gh_json('pr', 'view', str(number), '-R', REPOSITORY, '--json',
-                           'number,headRefOid,author,baseRefName,isDraft,mergeable,labels,state')
         if live.pop('state', None) != 'OPEN' or live['headRefOid'] != head:
+            skipped.append(number)
             continue
         selected.append({**pr, **live})
         seen.add(number)
@@ -7008,22 +7977,30 @@ def dry_run_open_prs(bot, seed=None, sample_limit=None):
 
     State goes to the bot's own scratch directory, optionally seeded with copies of the live per-head files so
     cached stages run the code paths a live tick would. A stage that would pay for a compile or a review ends that
-    PR's run ("stopped before spending"); a rejection is a finding about the PR. Any other exception is a fault.
+    PR's run ("stopped before spending"); a rejection is a finding about the PR; HeadMoved, Waiting and transient
+    GitHub blips on a replayed PR are skipped without failing the deploy. Any other exception is a fault, and so is
+    a replay in which every PR was skipped, because it ran none of the candidate. With no PR to sample it passes.
+    Every skip is temporary, so that last case also sets `bot.replay_ran_nothing`: the deploy tries again later.
     """
+    bot.replay_ran_nothing = False
     directory = bot.work / 'dry'
     directory.mkdir(parents=True, exist_ok=True)
     for path in Path(seed).glob('pr*-*.json') if seed else ():
-        shutil.copy2(path, directory / path.name)
+        try:
+            shutil.copy2(path, directory / path.name)
+        except FileNotFoundError:
+            continue
+    unsampled = []
     if sample_limit is None:
         prs = bot.gh_json('pr', 'list', '-R', REPOSITORY, '--state', 'open', '--limit', OPEN_PR_LIMIT,
                           '--json', 'number,headRefOid,author,baseRefName,isDraft,mergeable,labels')
         mark_owner_reconstruction(bot, prs, {})
         prs = pollable(prs, bot.maintainers)
     else:
-        prs = dry_run_sample(bot, directory, sample_limit)
+        prs = dry_run_sample(bot, directory, sample_limit, unsampled)
         print(f'{stamp()} dry run: selected {len(prs)} PR(s), up to {sample_limit} recent plus saved bot errors',
               flush=True)
-    failures = 0
+    failures, skipped, reasons = 0, len(unsampled), []
     for pr in outside_first(prs, bot.maintainers):
         try:
             result = bot.process(pr)
@@ -7032,13 +8009,35 @@ def dry_run_open_prs(bot, seed=None, sample_limit=None):
             verdict = f'ok, stopped before spending on: {exc}'
         except Rejected as exc:
             verdict = f'ok, rejected: {exc}'
+        except (HeadMoved, Waiting) as exc:
+            skipped += 1
+            verdict = f'ok, skipped ({type(exc).__name__}): {str(exc)[:200]}'
+        except GhFailure as exc:
+            if is_transient_gh_failure(exc):
+                skipped += 1
+                verdict = f'ok, skipped (transient GhFailure): {str(exc)[:200]}'
+            else:
+                failures += 1
+                frames = traceback.extract_tb(exc.__traceback__)
+                where = f'{Path(frames[-1].filename).name}:{frames[-1].lineno}' if frames else '?'
+                verdict = f'FAILED {type(exc).__name__}: {str(exc)[:200]} ({where})'
+                reasons.append(f'pr #{pr["number"]} ({pr["headRefOid"][:8]}): {type(exc).__name__}: {str(exc)[:160]}')
         except Exception as exc:
             failures += 1
             frames = traceback.extract_tb(exc.__traceback__)
             where = f'{Path(frames[-1].filename).name}:{frames[-1].lineno}' if frames else '?'
             verdict = f'FAILED {type(exc).__name__}: {str(exc)[:200]} ({where})'
+            reasons.append(f'pr #{pr["number"]} ({pr["headRefOid"][:8]}): {type(exc).__name__}: {str(exc)[:160]}')
         print(f'{stamp()} dry run pr {pr["number"]} {pr["headRefOid"][:8]}: {verdict}', flush=True)
-    print(f'{stamp()} dry run: {failures} failure(s); refused {len(bot.blocked_writes)} write(s)', flush=True)
+    if not failures and skipped == len(prs) + len(unsampled) and skipped:
+        failures = 1
+        bot.replay_ran_nothing = True
+        reasons.append(f'no sampled PR ran ({skipped} skipped)')
+    if failures:
+        print(f'{stamp()} dry run FAILED: {failures} failure(s): {"; ".join(reasons[:3])}',
+              file=sys.stderr, flush=True)
+    print(f'{stamp()} dry run: {failures} failure(s); {skipped} skipped; refused {len(bot.blocked_writes)} write(s)',
+          flush=True)
     return failures
 
 
@@ -7156,6 +8155,9 @@ def main(argv=None):
     p.add_argument('--restart-after', type=int, help='--poll: exit between cycles after this many seconds')
     p.add_argument('--restart-on', type=Path, help='--poll: marker file a deploy rewrites; when its text changes, '
                    'take no new work, let the running PRs finish, then exit for the supervisor to restart')
+    p.add_argument('--drain-timeout', type=int,
+                   help='--poll with --restart-on: maximum seconds to wait for running work after a new revision is '
+                        'pinned before forcing exit (default: longer than the longest single stage)')
     p.add_argument('--watch-main', type=int, metavar='SECONDS',
                    help='--poll with --restart-on: every SECONDS pin a new origin/main after the deploy replay, '
                         'so a merged fix reaches the bot without waiting for the supervisor restart (needs '
@@ -7181,32 +8183,56 @@ def main(argv=None):
         return 0
     if not a.poll and not (a.dry_run and a.command is None) and (a.command != 'pr' or not a.number):
         p.error('give `pr NUMBER` or --poll')
+    standalone_dry_run = a.dry_run and a.command is None
     bot = Bot(root=a.root, work=a.work, dry_run=a.dry_run, host1=a.host1)
     try:
         bot.authenticate()
+    except GhFailure as exc:
+        print(f'pr-bot: {exc}', file=sys.stderr)
+        return pr_bot_deploy.NOTHING_RAN_EXIT if standalone_dry_run and is_transient_gh_failure(exc) else 1
     except (Stop, OSError, subprocess.SubprocessError, ValueError) as exc:
         print(f'pr-bot: {exc}', file=sys.stderr)
         return 1
     bot.work.mkdir(parents=True, exist_ok=True)
     if a.poll:
         signal.signal(signal.SIGTERM, stop_on_sigterm)
+        if a.drain_timeout is not None and a.drain_timeout < 0:
+            p.error('--drain-timeout must not be negative')
         watcher = None
+        try:
+            replay_timeout = pr_bot_deploy.dry_run_timeout_from_env()
+        except ValueError as exc:
+            p.error(str(exc))
         if a.watch_main and (not a.restart_on or not os.environ.get('SR_BOT_SRC')):
             p.error('--watch-main needs --restart-on and SR_BOT_SRC')
         # The service wrapper that builds this command line lives in the operator's checkout and can be many
         # revisions older than the bot it starts, so the flag cannot be what turns the watch on: a bot with a
         # pin file and a source checkout watches origin/main on its own.
-        if a.restart_on and os.environ.get('SR_BOT_SRC') and not a.dry_run:
+        # An operator running a hand-deployed revision (one not yet on origin/main) sets SR_BOT_WATCH_MAIN=0 in the
+        # service's extra_env; otherwise the watch would pin the next origin/main and drop that revision.
+        held = watch_main_held(os.environ)
+        if held and a.restart_on and not a.dry_run:
+            print(f'{stamp()} poll: NOT watching origin/main for a new revision (SR_BOT_WATCH_MAIN=0); the pinned '
+                  'revision stays until the operator deploys another', flush=True)
+        elif a.restart_on and os.environ.get('SR_BOT_SRC') and not a.dry_run:
             watcher = pr_bot_deploy.MainWatcher(
                 bot.root, Path(os.environ['SR_BOT_SRC']), os.environ.get('SR_BOT_PYTHON') or sys.executable,
-                a.restart_on.resolve(), int(os.environ.get('SR_BOT_DRY_RUN_LIMIT', '10')), log=print)
+                a.restart_on.resolve(), int(os.environ.get('SR_BOT_DRY_RUN_LIMIT', '10')), log=print,
+                dry_run_timeout=replay_timeout)
         else:
             print(f'{stamp()} poll: NOT watching origin/main for a new revision (needs --restart-on and '
                   'SR_BOT_SRC); merged bot fixes reach this bot only at its next restart', flush=True)
         return poll(bot, a.interval, a.restart_after, refill_every=REFILL_EVERY,
-                    restart_on=a.restart_on, watcher=watcher, watch_every=a.watch_main or WATCH_MAIN_EVERY)
-    if a.dry_run and a.command is None:
-        return 1 if dry_run_open_prs(bot, a.seed_state, a.sample_limit) else 0
+                    restart_on=a.restart_on, watcher=watcher, watch_every=a.watch_main or WATCH_MAIN_EVERY,
+                    drain_timeout=a.drain_timeout, force_exit=force_restart_exit)
+    if standalone_dry_run:
+        try:
+            if not dry_run_open_prs(bot, a.seed_state, a.sample_limit):
+                return 0
+        except GhFailure as exc:
+            print(f'pr-bot: {exc}', file=sys.stderr)
+            return pr_bot_deploy.NOTHING_RAN_EXIT if is_transient_gh_failure(exc) else 1
+        return pr_bot_deploy.NOTHING_RAN_EXIT if bot.replay_ran_nothing else 1
     pr = bot.gh_json('pr', 'view', str(a.number), '-R', REPOSITORY, '--json', 'number,headRefOid,author')
     if a.head:
         pr['headRefOid'] = a.head

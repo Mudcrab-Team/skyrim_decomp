@@ -2,6 +2,7 @@
 
     python3 tools/ghidra/build_function_table.py [--config .local/config/export_pack.json]
             [--ghidra-dir DIR] [--rerun-ghidra] [--rerun-disasm] [--out .local/analysis]
+            [--max-unexplained 0.001] [--write-candidates FILE]
 
 Writes, all private (game-derived) under `.local/analysis/`:
 
@@ -13,7 +14,15 @@ Writes, all private (game-derived) under `.local/analysis/`:
   the deleting destructor, the community join with the per-class checks C1 to C4 of
   docs/resource-guidelines.md, and the slot names each source contributes where its checks pass.
 - `callsites.json`: per callee, what direct callers set up before the call (P5 evidence).
-- `table-meta.json`: inputs, their hashes and the time each stage took.
+- `function-bytes.csv`: one line per row (rva, size, ghidra_size, kind, group, name), largest first.
+- `table-meta.json`: inputs, their hashes, the time each stage took and the byte reconciliation of
+  `.text` (rows, padding, unexplained). The run exits non-zero when the unexplained bytes exceed
+  `--max-unexplained`, a fraction of `.text`.
+
+`--write-scope` writes only when that check passes.
+
+`--write-candidates FILE` also writes the start addresses of probably missed functions, the input of
+`CreateFunctions.java`.
 
 Inputs: one headless Ghidra run over every function (`ExportPack.java @all refs`, about 35 s,
 cached under `.local/analysis/cache/`), one llvm-objdump pass over the image (cached), the image's
@@ -23,6 +32,7 @@ checkouts and meh321's name list from the private config. Original code; no game
 import argparse
 import bisect
 from collections import Counter, defaultdict
+import csv
 import hashlib
 import json
 import os
@@ -693,6 +703,203 @@ def class_checks(decl, own, parent, asserted, image_size, rtti_match, header_bas
 
 
 # ---------------------------------------------------------------------------------------------
+# Byte reconciliation: does every byte of .text belong to a row or to padding?
+
+PADDING = b'\xcc\x90\x00'
+PADDING_RUN = re.compile(rb'\xcc+')
+MAX_UNEXPLAINED = 0.001
+SWITCH_REACH = 0x10000  # how far before a switch table its case labels are looked for
+
+
+def merge_ranges(ranges, lo, hi):
+    """Sorted, disjoint [start, end) pairs of `ranges` clipped to [lo, hi)."""
+    out = []
+    for a, b in sorted(ranges):
+        a, b = max(a, lo), min(b, hi)
+        if b <= a:
+            continue
+        if out and a <= out[-1][1]:
+            out[-1][1] = max(out[-1][1], b)
+        else:
+            out.append([a, b])
+    return out
+
+
+def gaps_of(covered, lo, hi):
+    pos = lo
+    for a, b in covered:
+        if a > pos:
+            yield pos, a
+        pos = b
+    if pos < hi:
+        yield pos, hi
+
+
+def funclet_size(rva, ghidra_size, ranges, entry):
+    """Size of an EH funclet. Its .pdata entry (`entry`: (end, unwind rva)) states where it ends, and
+    the analysis body of a one-range funclet can stop before that."""
+    if entry and len(ranges) == 1:
+        return max(ghidra_size, entry[0] - rva)
+    return ghidra_size
+
+
+# v2 reasons after which a row's size is the analysis byte count (the sum of its body ranges), not an
+# extent from its start.
+SIZE_IS_BYTE_COUNT = frozenset({'split-body', 'pdata-not-at-entry', 'multiple-pdata', 'not-a-function',
+                                'exporter-error'})
+
+
+def row_ranges(row, body):
+    """The bytes a row accounts for: its [rva, rva + size) extent and its analysis body ranges. When the
+    size is a byte count, not an extent (a v2 reason in SIZE_IS_BYTE_COUNT, or an EH funclet whose
+    body has more than one range), only the body ranges count: the extent could reach bytes outside
+    the body."""
+    out = list(body or ())
+    v2 = row.get('v2')
+    if v2 is None:
+        byte_count = row.get('kind') == 'eh-funclet' and len(out) > 1
+    else:
+        byte_count = bool(SIZE_IS_BYTE_COUNT & set(v2.get('reasons') or ()))
+    if not (byte_count and out):
+        out.append((row['rva'], row['rva'] + (row['size'] or 0)))
+    return out
+
+
+def padding_bytes(blob, start):
+    """Padding in one uncovered range starting at rva `start`. A range of only int3, nop and zero
+    bytes is all padding; otherwise only the int3 runs that open the range, close it or reach a
+    16-byte boundary count (alignment fill), so a 0xCC inside an instruction does not."""
+    if not blob.strip(PADDING):
+        return len(blob)
+    total = 0
+    for m in PADDING_RUN.finditer(blob):
+        if m.start() == 0 or m.end() == len(blob) or (start + m.end()) % 16 == 0:
+            total += m.end() - m.start()
+    return total
+
+
+def reconcile(rows, bodies, text_rva, text):
+    """(counts, gaps): the partition of .text (`text`, at rva `text_rva`) into bytes of rows,
+    padding and unexplained bytes. `bodies`: {rva: [(lo, hi)]} analysis body ranges. Rows that start
+    outside .text are counted apart and take no part."""
+    lo, hi = text_rva, text_rva + len(text)
+    inside = [r for r in rows if lo <= r['rva'] < hi]
+    outside = [r for r in rows if not lo <= r['rva'] < hi]
+    covered = merge_ranges((x for r in inside for x in row_ranges(r, bodies.get(r['rva']))), lo, hi)
+    gaps = list(gaps_of(covered, lo, hi))
+    row_bytes = sum(b - a for a, b in covered)
+    padding = sum(padding_bytes(text[a - lo:b - lo], a) for a, b in gaps)
+    unexplained = len(text) - row_bytes - padding
+    return {'text_bytes': len(text), 'rows': len(inside), 'row_bytes': row_bytes, 'padding_bytes': padding,
+            'unexplained_bytes': unexplained,
+            'unexplained_fraction': round(unexplained / len(text), 6) if text else 0.0,
+            'rows_outside_text': len(outside), 'rows_outside_text_bytes': sum(r['size'] or 0 for r in outside)}, gaps
+
+
+def reconcile_line(c):
+    return ('.text %d bytes = rows %d + padding %d + unexplained %d (%.3f%%); %d rows outside .text (%d bytes)'
+            % (c['text_bytes'], c['row_bytes'], c['padding_bytes'], c['unexplained_bytes'],
+               100 * c['unexplained_fraction'], c['rows_outside_text'], c['rows_outside_text_bytes']))
+
+
+def chained_begins(img):
+    """Begins of .pdata entries whose unwind info is chained: each continues another function, so a
+    function created there would split it."""
+    return {begin for begin, _, unwind in img.pdata if ep.chain_root(img, begin, unwind) != begin}
+
+
+def candidate_starts(gaps, text_rva, text, pdata_begins, pointer_targets, chained=()):
+    """[(rva, source)] of probably missed functions inside the uncovered ranges, strongest evidence
+    first: `pdata` (a .pdata begin), `reloc` (a DIR64 relocated pointer targets it), then two byte
+    heuristics for a non-padding byte on a 16-byte boundary: `island` (right after an int3) and
+    `adjacent` (right after a row that ends on the boundary, so no padding separates them). Both
+    heuristics skip a start that opens with two image-relative pointers to code shortly before it,
+    as a switch table does. No source lists an address in `chained` or one whose first byte is
+    padding. Each address is listed once."""
+    starts = [a for a, _ in gaps]
+
+    def uncovered(x):
+        i = bisect.bisect_right(starts, x) - 1
+        return i >= 0 and x < gaps[i][1]
+
+    def table(rva):
+        i = rva - text_rva
+        if i + 8 > len(text):
+            return False
+        lo = max(text_rva, rva - SWITCH_REACH)
+        return all(lo <= v < rva for v in struct.unpack_from('<II', text, i))
+
+    islands, adjacent = [], []
+    for a, b in gaps:
+        for rva in range((a + 15) & ~15, b, 16):
+            i = rva - text_rva
+            if i <= 0 or text[i] in PADDING or table(rva):
+                continue
+            if text[i - 1] == 0xCC:
+                islands.append(rva)
+            elif rva == a:
+                adjacent.append(rva)
+    out, seen = [], set(chained)
+    for source, found in (('pdata', pdata_begins), ('reloc', pointer_targets), ('island', islands),
+                          ('adjacent', adjacent)):
+        for rva in sorted(set(found)):
+            if rva not in seen and uncovered(rva) and text[rva - text_rva] not in PADDING:
+                seen.add(rva)
+                out.append((rva, source))
+    return out
+
+
+def text_section(img):
+    for s in img.pe.sections:
+        if s.name == '.text':
+            return s.vaddr, img.read(s.vaddr, s.vsize)
+    raise SystemExit('the image has no .text section')
+
+
+def pointer_targets(img, base):
+    for pos in img.dir64:
+        try:
+            (va,) = struct.unpack('<Q', img.read(pos, 8))
+        except Exception:
+            continue
+        yield va - base
+
+
+def is_unreferenced(row, reloc_targets=(), referenced=()):
+    """True when a row has no .pdata entry, no direct caller or code reference targeting it, no
+    DIR64 relocated pointer targeting it, no measured class owner or non-placeholder name, and no
+    Address Library ID.
+
+    Most rows added by the byte heuristics (`island`, `adjacent`) fit this description; tagging them
+    lets the automatic contributor offer window skip unreferenced leaves without removing them from
+    the table or blocking on-demand claims."""
+    rva = row['rva']
+    if (row.get('eh') or {}).get('has_pdata'):
+        return False
+    if row.get('callers'):
+        return False
+    if rva in reloc_targets or rva in referenced:
+        return False
+    owner = row.get('owner') or {}
+    if isinstance(owner, dict) and owner.get('how') in MEASURED_OWNER:
+        return False
+    if row.get('ae_ids'):
+        return False
+    if any(n.get('how') != 'placeholder' for n in row.get('names') or ()):
+        return False
+    return True
+
+
+def write_function_bytes(path, rows):
+    with open(path, 'w', newline='') as fh:
+        w = csv.writer(fh, lineterminator='\n')
+        w.writerow(('rva', 'size', 'ghidra_size', 'kind', 'group', 'name'))
+        for r in sorted(rows, key=lambda r: (-(r['size'] or 0), r['rva'])):
+            name = r['names'][0]['name'] if r.get('names') else ''
+            w.writerow((hex(r['rva']), r['size'], r['ghidra_size'], r['kind'], r['group'] or '', name))
+
+
+# ---------------------------------------------------------------------------------------------
 # Areas (reconstruction/README.md rule: owning system, then prefix).
 
 AREA_LABELS = {
@@ -778,7 +985,7 @@ def meh321_placeholder(name):
 
 # ---------------------------------------------------------------------------------------------
 
-def build(cfg, ghidra_dir, out_dir, rerun_ghidra=False, rerun_disasm=False):
+def build(cfg, ghidra_dir, out_dir, rerun_ghidra=False, rerun_disasm=False, candidates=None):
     timing = {}
     t = time.monotonic()
     target, img, addrlib, comms = ep.setup(cfg)
@@ -787,6 +994,7 @@ def build(cfg, ghidra_dir, out_dir, rerun_ghidra=False, rerun_disasm=False):
 
     t = time.monotonic()
     if rerun_ghidra or not (ghidra_dir / 'meta.tsv').is_file():
+        ghidra_dir.parent.mkdir(parents=True, exist_ok=True)
         ep.run_ghidra(cfg, '@all', ghidra_dir, 'refs', ghidra_dir.with_suffix('.log'))
         timing['ghidra_run_s'] = round(time.monotonic() - t, 1)
     meta = ep.load_meta(ghidra_dir)
@@ -1001,6 +1209,7 @@ def build(cfg, ghidra_dir, out_dir, rerun_ghidra=False, rerun_disasm=False):
     refs_iter = ep.iter_refs(ghidra_dir)
     pending = next(refs_iter, None)
     owned = defaultdict(list)
+    referenced = set()
     for rva in sorted(meta):
         m = meta[rva]
         grefs = []
@@ -1010,6 +1219,10 @@ def build(cfg, ghidra_dir, out_dir, rerun_ghidra=False, rerun_disasm=False):
             grefs = pending[1]
         if not m['found']:
             continue
+        for ref in grefs:
+            target_rva = ref['target']
+            if target_rva != rva and target_rva in funcs:
+                referenced.add(target_rva)
         name = m['ghidra_name']
         group = group_of(rva)
         first = dis['first'].get(rva)
@@ -1055,7 +1268,7 @@ def build(cfg, ghidra_dir, out_dir, rerun_ghidra=False, rerun_disasm=False):
             try:
                 fact = ep.classify(img, addrlib, comms, rva, m, grefs)
                 row['size'] = fact.get('size')
-                if set(fact['reasons']) & {'split-body', 'pdata-not-at-entry', 'multiple-pdata', 'not-a-function'}:
+                if SIZE_IS_BYTE_COUNT & set(fact['reasons']):
                     # The v2 extent of a refused body can reach a distant chunk; count what the analysis holds.
                     row['size'] = row['ghidra_size']
                 row['v2'] = {'verdict': fact['verdict'], 'reasons': fact['reasons'],
@@ -1065,7 +1278,7 @@ def build(cfg, ghidra_dir, out_dir, rerun_ghidra=False, rerun_disasm=False):
                 row['size'] = row['ghidra_size']
                 row['v2'] = {'verdict': 'unsupported', 'reasons': ['exporter-error'], 'cautions': [str(exc)[:80]]}
         else:
-            row['size'] = row['ghidra_size']
+            row['size'] = funclet_size(rva, row['ghidra_size'], m['ranges'], entry)
             row['v2'] = None
         # Names and owner.
         names = id_names(rva)
@@ -1179,7 +1392,24 @@ def build(cfg, ghidra_dir, out_dir, rerun_ghidra=False, rerun_disasm=False):
                     break
 
     t = time.monotonic()
+    text_rva, text = text_section(img)
+    counts, gaps = reconcile(rows, {r: m['ranges'] for r, m in funcs.items()}, text_rva, text)
+    reloc_targets = set(pointer_targets(img, base))
+    for r in rows:
+        if not text_rva <= r['rva'] < text_rva + len(text):
+            r['outside_text'] = True
+        if is_unreferenced(r, reloc_targets, referenced):
+            r['unreferenced'] = True
+    if candidates:
+        found = candidate_starts(gaps, text_rva, text, img.pdata_begins, reloc_targets,
+                                 chained_begins(img))
+        Path(candidates).parent.mkdir(parents=True, exist_ok=True)
+        Path(candidates).write_text(''.join(f'{rva:#x} {source}\n' for rva, source in found))
+    timing['reconcile_s'] = round(time.monotonic() - t, 1)
+
+    t = time.monotonic()
     out_dir.mkdir(parents=True, exist_ok=True)
+    write_function_bytes(out_dir / 'function-bytes.csv', rows)
     with open(out_dir / 'functions.jsonl', 'w') as fh:
         for r in rows:
             fh.write(json.dumps(r, sort_keys=True) + '\n')
@@ -1194,7 +1424,7 @@ def build(cfg, ghidra_dir, out_dir, rerun_ghidra=False, rerun_disasm=False):
               'delete_callees': len(deletes)}
     meta_out = {'schema': TABLE_SCHEMA, 'build_id': target['build_id'], 'inputs': inputs, 'timing': timing,
                 'harvest': {'script_table': table_stats, 'registrations': reg_stats},
-                'functions': len(rows), 'classes': len(classes)}
+                'functions': len(rows), 'classes': len(classes), 'reconciliation': counts}
     (out_dir / 'table-meta.json').write_text(json.dumps(meta_out, indent=2) + '\n')
     return rows, classes, meta_out
 
@@ -1222,7 +1452,7 @@ def scope_areas(rows, classes, top=30):
     per = defaultdict(lambda: defaultdict(lambda: [0, 0]))
     adjacent = [0, 0]
     for r in rows:
-        if r['kind'] != 'ordinary':
+        if r['kind'] != 'ordinary' or r.get('outside_text'):
             continue
         size = r['size'] or 0
         owner = r.get('owner') or {}
@@ -1266,10 +1496,81 @@ def scope_areas(rows, classes, top=30):
     return blocks
 
 
-def write_scope(path, rows, classes, meta):
+def created_starts(paths):
+    """RVAs that CreateFunctions.java result files report as `created`."""
+    out = set()
+    for path in paths:
+        for line in Path(path).read_text().splitlines():
+            fields = line.split('\t')
+            if len(fields) == 3 and fields[2] == 'created':
+                out.add(int(fields[0], 16))
+    return out
+
+
+def write_scope(path, rows, classes, meta, created=(), ghidra_functions=None):
     scope = json.loads(Path(path).read_text())
     blocks = scope_areas(rows, classes)
-    ordinary = [r for r in rows if r['kind'] == 'ordinary']
+    ordinary = [r for r in rows if r['kind'] == 'ordinary' and not r.get('outside_text')]
+    # The table-wide figures move with the areas, so a rebuilt table cannot leave a population larger than the
+    # denominator that contains it (the #2165 self-review's blocking point: 110,632 ordinary against 106,486).
+    inside = [r for r in rows if not r.get('outside_text')]
+    funclets = sum(1 for r in inside if r['kind'] == 'eh-funclet')
+    thunks = sum(1 for r in inside if r['kind'] == 'thunk')
+    counted = [r for r in inside if r['kind'] not in ('eh-funclet', 'thunk')]
+    scope.setdefault('image', {})
+    scope.setdefault('denominators', {})
+    scope['image']['exported_function_entries'] = {
+        'value': len(rows), 'basis': 'measured',
+        'method': 'Rows of the private function table (tools/ghidra/build_function_table.py), including rows outside '
+                  'the .text section.'}
+    if ghidra_functions:
+        scope['image']['ghidra_functions'] = {
+            'value': ghidra_functions, 'basis': 'measured',
+            'method': 'Ghidra headless import of the pinned image (findings/ghidra-import.md), then the passes of '
+                      'tools/ghidra/CreateFunctions.java; the count after the last pass.'}
+    scope['denominators']['functions_excluding_funclets_and_thunks'] = {
+        'functions': len(counted), 'bytes': sum(r['size'] or 0 for r in counted), 'basis': 'measured',
+        'method': (f'Rows of the function table inside .text minus {funclets:,} exception-handling cleanup funclets '
+                   f'and {thunks:,} thunks (docs/resource-guidelines.md). Includes middleware and generated '
+                   'initializers. On the table before CreateFunctions this formula gives 106,468, against the '
+                   'earlier hand count of 106,486.')}
+    # Categories: the measured groups are recounted from the table; the estimated splits of ordinary code (game,
+    # Havok, Scaleform, bnet, std) keep their values, since only a new estimate may change them; the functions
+    # CreateFunctions added get their own measured group until an estimate attributes them; `other` stays the
+    # remainder, so the groups still sum to the denominator (tests/test_progress_svg.py).
+    def group(rs):
+        return len(rs), sum(r['size'] or 0 for r in rs)
+    measured = {'init': group([r for r in inside if r['kind'] == 'static-initializer']),
+                'teardown': group([r for r in inside if r['kind'] == 'teardown']),
+                'funclets': group([r for r in inside if r['kind'] == 'eh-funclet']),
+                'thunks': group([r for r in inside if r['kind'] == 'thunk'])}
+    if created:
+        measured['created'] = group([r for r in ordinary if r['rva'] in created])
+    cats = scope.get('categories', [])
+    ids = [c['id'] for c in cats]
+    if 'created' in measured and 'created' not in ids:
+        cats.insert(ids.index('other') if 'other' in ids else len(cats), {
+            'id': 'created', 'label': 'Added missed functions, not yet attributed', 'basis': 'measured',
+            'treatment': 'separate',
+            'method': ('Ordinary functions that tools/ghidra/CreateFunctions.java added for starts the analysis had '
+                       'missed (.pdata begins, relocated code pointers, byte heuristics). Not yet split between game '
+                       'code and middleware; the estimated groups above predate them.')})
+    for c in cats:
+        if c['id'] in measured:
+            c['functions'], c['bytes'] = measured[c['id']]
+    other = next((c for c in cats if c['id'] == 'other'), None)
+    if other is not None:
+        den = scope['denominators']['functions_excluding_funclets_and_thunks']
+        rest = [c for c in cats if c['id'] not in ('funclets', 'thunks', 'other')]
+        other['functions'] = den['functions'] - sum(c['functions'] for c in rest)
+        other['bytes'] = den['bytes'] - sum(c['bytes'] for c in rest)
+        other['method'] = (f'Remainder of the {den["functions"]:,}-function denominator after the groups above (.text, '
+                           '.text$mn$00 and unclassified).')
+    added = sum(1 for r in ordinary if r['rva'] in created)
+    added_note = ('' if not added else
+                  f' The count includes {added:,} entries that tools/ghidra/CreateFunctions.java added for starts '
+                  'the analysis missed: .pdata begins, relocated code pointers and byte heuristics (code on a '
+                  '16-byte boundary after int3 padding or right after a function that ends on the boundary).')
     scope['areas'] = {
         'note': ('Sanitized aggregates of the private function table (tools/ghidra/build_function_table.py): area '
                  'and class names with function counts and byte totals; no addresses, bytes or disassembly. '
@@ -1279,7 +1580,8 @@ def write_scope(path, rows, classes, meta):
                        'method': ('Ghidra function entries that are not EH funclets, thunks, import thunks, static '
                                   'initializers or teardown functions (POGO .text$di, .text$yd). Size is the '
                                   'comparator v2 extent (.pdata with chained entries and switch tables), or the '
-                                  'analysis body where v2 refuses the range.')},
+                                  'analysis body where v2 refuses the range. Entries outside the .text section '
+                                  'are excluded.' + added_note)},
         'classes_with_primary_vftable': {'value': len(classes), 'basis': 'measured',
                                          'method': 'CompleteObjectLocators reached through relocated pointers.'},
         'classes_passing_checks': {'value': sum(1 for c in classes.values() if c['passes']), 'basis': 'measured',
@@ -1288,7 +1590,7 @@ def write_scope(path, rows, classes, meta):
         'blocks': blocks}
     if 'findings/fourth-batch-selection.md' not in scope.get('sources', []):
         scope.setdefault('sources', []).append('findings/fourth-batch-selection.md')
-    Path(path).write_text(json.dumps(scope, indent=2) + '\n')
+    Path(path).write_text(json.dumps(scope, indent=2) + '\n', newline='\n')  # LF on Windows too, as the repo stores it
 
 
 def main(argv=None):
@@ -1299,19 +1601,39 @@ def main(argv=None):
     p.add_argument('--rerun-ghidra', action='store_true')
     p.add_argument('--rerun-disasm', action='store_true')
     p.add_argument('--write-scope', default=None, metavar='data/scope.json',
-                   help='Also write the sanitized area and class breakdown into this scope file')
+                   help='Also write the sanitized area and class breakdown into this scope file; not written '
+                        'when the byte reconciliation fails')
+    p.add_argument('--created', action='append', default=[], metavar='FILE',
+                   help='A CreateFunctions.java result file (repeatable); --write-scope then says how many '
+                        'of its functions the count includes')
+    p.add_argument('--ghidra-functions', type=int, default=None, metavar='N',
+                   help="With --write-scope: Ghidra's function count after the last CreateFunctions.java pass "
+                        '(its "functions before .. after N" line), written as image.ghidra_functions')
+    p.add_argument('--max-unexplained', type=float, default=MAX_UNEXPLAINED, metavar='FRACTION',
+                   help='Exit non-zero when more than this fraction of .text is neither in a row nor padding '
+                        '(default %(default)s)')
+    p.add_argument('--write-candidates', default=None, metavar='FILE',
+                   help='Write the probably missed function starts for CreateFunctions.java (private)')
     a = p.parse_args(argv)
     cfg = ep.load_config(a.config)
     out = Path(a.out)
     gdir = Path(a.ghidra_dir) if a.ghidra_dir else out / 'cache' / 'ghidra-all'
     t0 = time.monotonic()
-    rows, classes, m = build(cfg, gdir, out, a.rerun_ghidra, a.rerun_disasm)
+    rows, classes, m = build(cfg, gdir, out, a.rerun_ghidra, a.rerun_disasm, a.write_candidates)
     m['timing']['total_s'] = round(time.monotonic() - t0, 1)
     (out / 'table-meta.json').write_text(json.dumps(m, indent=2) + '\n')
-    if a.write_scope:
-        write_scope(a.write_scope, rows, classes, m)
     kinds = Counter(r['kind'] for r in rows)
     print(json.dumps({'functions': len(rows), 'classes': len(classes), 'kinds': kinds, 'timing': m['timing']}))
+    check_reconciliation(m['reconciliation'], a.max_unexplained)
+    if a.write_scope:
+        write_scope(a.write_scope, rows, classes, m, created_starts(a.created), a.ghidra_functions)
+
+
+def check_reconciliation(counts, limit):
+    print(reconcile_line(counts))
+    if counts['unexplained_bytes'] > limit * counts['text_bytes']:
+        raise SystemExit('unexplained .text bytes exceed --max-unexplained %g; the table is written, but it '
+                         'does not account for every byte, and no scope file is written' % limit)
 
 
 if __name__ == '__main__':
