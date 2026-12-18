@@ -4010,8 +4010,11 @@ def check_dependents(ctx, changes, head, problems, warnings):
         return None
     try:
         result = recheck(ctx, changes, head)
-    except (OSError, ValueError, subprocess.SubprocessError):
-        problems.append('dependent recheck could not read the source snapshot or published target manifest')
+    except (OSError, ValueError, subprocess.SubprocessError) as exc:
+        # The reason (git's own message when the archive fails, #2123) is printed through ctx.scrub.
+        said = str(exc).strip()
+        problems.append('dependent recheck could not read the source snapshot or published target manifest'
+                        + (f': {said}' if said else ''))
         return None
     for row in result['functions']:
         if row['result'] == 'hash-match':

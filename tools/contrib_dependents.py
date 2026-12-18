@@ -13,17 +13,25 @@ from contrib_validation import accepted_records
 
 
 def checkout_is(ctx, head):
-    """True when `head` is the checkout's own commit and its reconstruction/ has no edit or new file.
+    """True when `head` is the checkout's own commit and its reconstruction/ holds exactly that tree.
 
-    Then the checkout already holds exactly that tree, and copying it out (minutes for the whole
-    folder) is not needed.
+    Then copying the tree out (minutes for the whole folder) is not needed. `git status` alone does not
+    prove it: an ignored file is not listed, and a tracked file marked assume-unchanged or skip-worktree
+    is not compared, yet include resolution would read either in place.
     """
     def run(*argv):
         done = subprocess.run(['git', *argv], cwd=ctx.repo, capture_output=True, text=True)
         return done.stdout.strip() if done.returncode == 0 else None
     wanted = run('rev-parse', '--verify', '--quiet', f'{head}^{{commit}}')
-    return (wanted is not None and wanted == run('rev-parse', '--verify', 'HEAD^{commit}')
-            and run('status', '--porcelain', '--untracked-files=all', '--', 'reconstruction') == '')
+    if wanted is None or wanted != run('rev-parse', '--verify', 'HEAD^{commit}'):
+        return False
+    if run('status', '--porcelain', '--untracked-files=all', '--', 'reconstruction') != '':
+        return False
+    if run('ls-files', '--others', '--ignored', '--exclude-standard', '--directory', '--', 'reconstruction') != '':
+        return False
+    # `ls-files -v` tags an assume-unchanged file in lower case and a skip-worktree one with S.
+    tags = run('ls-files', '-v', '--', 'reconstruction')
+    return tags is not None and not any(line[:1].islower() or line[:1] == 'S' for line in tags.splitlines())
 
 
 @contextmanager
