@@ -302,8 +302,8 @@ class MultiTaskSubmitTests(unittest.TestCase):
         (self.repo / '.github/PULL_REQUEST_TEMPLATE').mkdir(parents=True)
         (self.repo / '.github/PULL_REQUEST_TEMPLATE/function.md').write_text(
             '{{functions_table}}\n{{report_json}}\n{{drafted_by}}\n{{label_findings}}\n{{origin_findings}}\n{{tool_revision}}\n')
-        (self.repo / 'data').mkdir(exist_ok=True)
-        (self.repo / 'data/progress.json').write_text(json.dumps({'target_build_id': 'sse-test', 'functions': []}))
+        (self.repo / 'builds').mkdir(exist_ok=True)
+        (self.repo / 'builds/target.json').write_text(json.dumps({'build_id': 'sse-test'}))
 
         def summary(unit, rva):
             return {'unit': unit, 'source_revision': 's', 'recipe': 'r', 'recipe_sha256': 'h', 'compiler': 'pinned',

@@ -4263,7 +4263,7 @@ def pr_body(ctx, task, summary, args, labels, origin):
     # reads; without it the PR would hold nothing and its claim issue would lapse under it.
     rvas = sorted({parse_rva(r['rva']) for one in summaries for r in one['functions']})
     if rvas:
-        build = inventory(ctx.repo)['target_build_id']
+        build = target_manifest(ctx.repo)['build_id']  # the pinned build, as data/progress.json names it
         template = (template.rstrip('\n') + '\n\n## Functions this pull request holds\n\n'
                     f'```text\n{batch_claims.MARKER} {build}\n' + '\n'.join(f'0x{a:x}' for a in rvas) + '\n```\n')
     return template
