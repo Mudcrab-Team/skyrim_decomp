@@ -59,6 +59,8 @@ class FakeGitHub:
         return 'gh' if self.can_create else None
 
     def api(self, path):
+        if path.startswith(f'repos/{self.repo}/pulls?'):
+            return []
         assert path == f'repos/{self.repo}'
         return {'permissions': {'push': False}}
 
@@ -1164,7 +1166,7 @@ class SubmitTests(Base):
                     '.github/PULL_REQUEST_TEMPLATE/function.md'):
             (self.repo / rel).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy(ROOT / rel, self.repo / rel)
-        self.git('init', '-q')
+        self.git('init', '-q', '-b', 'contrib/synthetic')
         self.git('config', 'user.name', 'Synthetic Contributor')
         self.git('config', 'user.email', 'contributor@example.invalid')
         self.git('remote', 'add', 'fork', 'https://github.com/contributor/skyrim-research.git')
@@ -1846,12 +1848,18 @@ class FollowUpTests(Base):
 
                 ctx = self.ctx(github=FakeGitHub(), runner=runner)
                 data = dict(title='Reconstruct 2 synthetic functions', body_file='body.md', files=[], base='main',
-                            blockers=[], preflight={'internal': internal, 'fork_owner': 'me'}, dry_run=False,
-                            commit_message='synthetic')
-                fake_git = lambda _ctx, *a: '' if a[0] == 'diff' else 'contrib/synthetic'  # noqa: E731
+                            blockers=[], dry_run=False, commit_message='synthetic',
+                            preflight={'internal': internal, 'fork_owner': 'me', 'authenticated': False,
+                                       'head_repo': 'me/y'})
+
+                def fake_git(_ctx, *a, **_kw):
+                    if a[0] == 'diff':
+                        return ''
+                    return 'refs/heads/contrib/synthetic' if a[0] == 'symbolic-ref' else 'contrib/synthetic'
+                args = contrib.parser().parse_args(['submit'])
                 with unittest.mock.patch.object(contrib, 'git', side_effect=fake_git), \
                         unittest.mock.patch.object(contrib, 'intake_problems', return_value=[]):
-                    code, out, hint = contrib.publish_submission(ctx, data, 'fork', [], [])
+                    code, out, hint = contrib.publish_submission(ctx, data, 'fork', [], [], 'contrib/synthetic', args)
                 self.assertEqual(code, contrib.OK)
                 create = next(c for c in calls if c[1:3] == ['pr', 'create'])
                 self.assertEqual('--draft' in create, not internal)
@@ -1863,7 +1871,8 @@ class FollowUpTests(Base):
                     self.assertIn('marks the PR ready', hint)
                 # The dry-run plan shows the same draft flag.
                 with unittest.mock.patch.object(contrib, 'git', side_effect=fake_git):
-                    _code, preview, _hint = contrib.publish_submission(ctx, dict(data, dry_run=True), 'fork', [], [])
+                    _code, preview, _hint = contrib.publish_submission(ctx, dict(data, dry_run=True), 'fork', [], [],
+                                                                       'contrib/synthetic', args)
                 create = next(p for p in preview['plan'] if p.startswith('gh pr create'))
                 self.assertEqual(create.endswith('--draft'), not internal)
 
@@ -2084,12 +2093,15 @@ class SubmitPreflightTests(SubmitTests):
             return self.runner(cmd, **kw)
 
         ctx = self.ctx(repo=self.repo, github=gh, runner=runner)
-        with unittest.mock.patch.object(gh, 'api', return_value={'permissions': {'push': True}}), \
-                contextlib.redirect_stdout(io.StringIO()):
+        def api(path):
+            return {'permissions': {'push': True}} if path == f'repos/{gh.repo}' else FakeGitHub.api(gh, path)
+
+        with unittest.mock.patch.object(gh, 'api', side_effect=api), contextlib.redirect_stdout(io.StringIO()):
             code = contrib.main(['--json', 'submit', '--base', 'HEAD'], ctx=ctx)
         self.assertEqual(code, contrib.OK)
         ref = 'HEAD:refs/heads/contrib/toy'
-        self.assertEqual(commands[:2], [['git', 'push', '--dry-run', 'origin', ref], ['git', 'push', 'origin', ref]])
+        pushed = self.git('rev-parse', 'HEAD').strip() + ':refs/heads/contrib/toy'
+        self.assertEqual(commands[:2], [['git', 'push', '--dry-run', 'origin', ref], ['git', 'push', 'origin', pushed]])
         self.assertEqual(commands[2][commands[2].index('--head') + 1], 'contrib/toy')
 
     def test_upstream_permission_cannot_select_a_fork_via_origin_pushurl(self):
@@ -2190,7 +2202,7 @@ class SubmitPreflightTests(SubmitTests):
     def test_manual_browser_link_names_fork_owner_and_encoded_branch(self):
         self.git('switch', '-q', '-c', 'contrib/test')
         def runner(cmd, **kw):
-            if cmd[:2] == ['git', 'push'] or cmd[:2] == ['git', 'commit']:
+            if cmd[:2] == ['git', 'push']:
                 return subprocess.CompletedProcess(cmd, 0, '', '')
             return self.runner(cmd, **kw)
         ctx = self.ctx(repo=self.repo, github=FakeGitHub(can_create=False), runner=runner,
