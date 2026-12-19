@@ -145,7 +145,7 @@ def render(data, scope, root, version):
                       f'{st["named_in"]:,}/{st["matched_in"]:,}'))
     return ('<section class="screen skills" id="skills" aria-labelledby="skills-h"><h1 id="skills-h" class="sr">Find work: C++ classes by engine area</h1>'
             '<div class="topbar"><div class="plate"><div><span class="k">Name</span> <b>Skyrim SE</b></div>'
-            f'<div><span class="k">Matched</span> <b>{st["matched"]:,}</b>{bar("level", st["matched"], den["functions"])}</div>'
+            f'<div><span class="k">Matched</span> <b>{st["matched_in"]:,}</b>{bar("level", st["matched_in"], den["functions"])}</div>'
             f'<div><span class="k">Build</span> <b>{escape(version)}</b></div></div>'
             f'<p class="tray">Pick a star to find work</p><p class="how" data-tip="About this screen" data-at=".tray" data-after>Each star is a C++ class in the game’s code. A bright gold star is finished; any other star may still be open.</p></div>'
             f'<div class="views">{"".join(figures)}</div>'

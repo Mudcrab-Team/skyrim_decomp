@@ -39,11 +39,13 @@ MIN_MARK = 2.0  # a nonzero count is never drawn thinner than this
 # segment's accepted functions come from the same functions as its total (#1567 and its review): the areas of
 # data/scope.json by treatment, the static initializers and teardown, and the rest of the denominator. The
 # estimated game/middleware split covers other populations and is written out as text, never filled.
-SEGMENTS = (('game', 'Game code, class known', GREY),
-            ('unknown', 'Ordinary code, no class known', '#484f58'),
-            ('middleware', 'Middleware, class known', 'url(#hx)'),
-            ('generated', 'Static initializers and teardown', DARK),
-            ('rest', 'Import thunks and other', TRACK))
+# `rest` is the denominator's remainder: today exactly the import thunks (a test checks it, so a new kind there
+# must be named before it is drawn under this title).
+SEGMENTS = (('game', 'Game code, class known'),
+            ('unknown', 'Ordinary code, no class known'),
+            ('middleware', 'Middleware, class known'),
+            ('generated', 'Static initializers and teardown'),
+            ('rest', 'Import thunks'))
 
 # data/scope-map.json buckets: which segment an accepted function is drawn in, or none when it is outside the
 # denominator (named apart in the headline).
@@ -220,18 +222,34 @@ def segments(scope, st=None):
 
     def inside(counter, seg):
         return sum(n for b, n in (counter or {}).items() if segment_of(b, scope) == seg)
-    return [dict(id=seg, title=title, fill=fill, functions=sizes[seg][0], bytes=sizes[seg][1],
+    return [dict(id=seg, title=title, functions=sizes[seg][0], bytes=sizes[seg][1],
                  accepted=inside(st.get('by_bucket'), seg), accepted_bytes=inside(st.get('bytes_by_bucket'), seg),
                  mapped=inside(st.get('mapped_by_bucket'), seg), mapped_bytes=inside(st.get('mapped_bytes_by_bucket'), seg))
-            for seg, title, fill in SEGMENTS]
+            for seg, title in SEGMENTS]
 
 
 def estimate_line(scope):
     """The scope categories as text: the estimated game/middleware split covers other populations than the
     bar's measured segments, so it is named, not drawn."""
-    return 'Scope categories: ' + ' · '.join(
-        f'{c["label"]} {thousands(c["functions"])}{" est." if c["basis"] == "estimated" else ""}'
-        for c in sorted(scope['categories'], key=lambda c: -c['bytes']))
+    return 'Scope categories: ' + ' · '.join(estimate_items(scope))
+
+
+def estimate_items(scope):
+    return [f'{c["label"]} {thousands(c["functions"])}{" est." if c["basis"] == "estimated" else ""}'
+            for c in sorted(scope['categories'], key=lambda c: -c['bytes'])]
+
+
+def estimate_lines(scope, width):
+    """estimate_line wrapped between categories, never inside one, so a count stays beside its label."""
+    lines, line = [], 'Scope categories:'
+    for item in estimate_items(scope):
+        joined = f'{line} {item}' if line.endswith(':') else f'{line} · {item}'
+        if len(joined) > width and not line.endswith(':'):
+            lines.append(line + ' ·')
+            line = item
+        else:
+            line = joined
+    return lines + [line]
 
 
 def share(part, whole):
@@ -257,28 +275,33 @@ def progress_bar(x, y, w, h, whole, parts):
 
 # Columns of the per-row table: label, bar, percentage, counts.
 LABEL_X, BAR_X, BAR_W, PCT_X = 0, 290, 360, 700
+ROW_SHARE_NOTE = '% = accepted of that row’s measured functions'
 
 
 def work_rows(scope, st):
     """(label, accepted, mapped, functions, indented) per row of the "where" table: each segment of the measured
     partition, with the game code broken into its areas just under it."""
     rows = []
-    areas = {r[0]: r for r in area_rows(scope, st)}
-    named = [b['label'] for b in sorted((b for b in scope['areas']['blocks']
-                                         if b['treatment'] == 'in_scope' and b['id'] != 'unattributed'),
-                                        key=lambda b: (-b['functions'], b['id']))]
+    by_area, mapped_area = Counter(), Counter()
+    for counter, out in ((st.get('by_bucket') or {}, by_area), (st.get('mapped_by_bucket') or {}, mapped_area)):
+        for bucket, n in counter.items():
+            out[area_of(bucket)] += n
+    named = sorted((b for b in scope['areas']['blocks'] if b['treatment'] == 'in_scope' and b['id'] != 'unattributed'),
+                   key=lambda b: (-b['functions'], b['id']))
     for g in segments(scope, st):
         if not g['functions']:
             continue
         rows.append((g['title'], g['accepted'], g['mapped'], g['functions'], False))
         if g['id'] == 'game':
-            rows += [(label, areas[label][1], 0, areas[label][2], True) for label in named]
+            rows += [(b['label'], by_area[b['id']], mapped_area[b['id']], b['functions'], True) for b in named]
     return rows
 
 
 def where_table(rows, x, y, w):
+    # Each percentage is its own row's accepted share, so the heading says so: "of all measured" read as a share
+    # of the whole denominator.
     out = [f'<text x="{x}" y="{y}" class="st">Accepted, by kind of code</text>',
-           f'<text x="{x + w}" y="{y}" class="fn" text-anchor="end">accepted of all measured functions</text>']
+           f'<text x="{x + w}" y="{y}" class="fn" text-anchor="end">{ROW_SHARE_NOTE}</text>']
     ry = y + 22
     for label, accepted, mapped, functions, indented in rows:
         h = 10 if indented else 16
@@ -457,7 +480,7 @@ def area_rows(scope, st):
              for b in blocks if b['id'] == 'unattributed']
     middleware = [b for b in blocks if b['treatment'] == 'out_of_scope']
     if middleware:
-        rows.append((dict((s, t) for s, t, _ in SEGMENTS)['middleware'], sum(min(by.get(b['id'], 0), b['functions']) for b in middleware),
+        rows.append((dict(SEGMENTS)['middleware'], sum(min(by.get(b['id'], 0), b['functions']) for b in middleware),
                      sum(b['functions'] for b in middleware)))
     return rows
 
@@ -506,7 +529,7 @@ def render(root=ROOT):
     body.append(svg)
 
     fy = bottom + 36
-    notes = wrap(estimate_line(scope), int(inner / 6.4)) + [
+    notes = estimate_lines(scope, int(inner / 6.4)) + [
         'est. = heuristic estimate · measured = counted on the pinned image · '
         'from data/progress.json, scope.json, scope-map.json · no game data']
     for j, line in enumerate(notes):
@@ -517,8 +540,6 @@ def render(root=ROOT):
             f'aria-label="Progress of the Skyrim Special Edition byte-matching reconstruction, build {escape(build)}">',
             f'<title>Reconstruction progress, build {escape(build)}</title>',
             style(),
-            '<defs><pattern id="hx" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">'
-            f'<rect width="6" height="6" fill="{TRACK}"/><rect width="2" height="6" fill="#484f58"/></pattern></defs>',
             f'<rect width="{W}" height="{H}" rx="6" fill="{BG}"/>']
     return '\n'.join(head + body + ['</svg>']) + '\n'
 

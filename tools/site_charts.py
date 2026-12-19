@@ -116,17 +116,14 @@ def standing(data, scope, root):
     status = [(label, None, value, den['functions'], f'{value:,} of {den["functions"]:,}') for label, value in
               (('Accepted', st['matched_in']), ('Accepted, names checked', st['named_in']),
                ('Mapped, no match yet', st['mapped_in']), ('Neither yet', neither))]
-    areas = []
-    for area in progress_svg.map_areas(scope, st):
-        link = f'#sky-{area["id"]}' if area['id'] in site_sky.SKILLS else None
-        areas.append((area['label'], link, st['by_area'].get(area['id'], 0), area['functions'] or 1,
-                      f'{st["by_area"].get(area["id"], 0):,} of {area["functions"]:,}'))
-    left = [(label, None, accepted, functions or 1, f'{functions - accepted:,} left, {accepted:,} accepted')
+    # One panel per area: an area with a star chart links to it (the two panels it replaces showed the same counts).
+    ids = {b['label']: b['id'] for b in scope['areas']['blocks']}
+    left = [(label, f'#sky-{ids[label]}' if ids.get(label) in site_sky.SKILLS else None, accepted, functions or 1,
+             f'{functions - accepted:,} left, {accepted:,} accepted')
             for label, accepted, functions in progress_svg.area_rows(scope, st)]
     return (meters('Measured functions, by size', code,
                    'Every function in the image except EH funclets and thunks; each bar is its accepted bytes.')
             + meters('Measured functions, by status', status)
-            + meters('Accepted functions in classes with a known area', areas)
             + meters('Functions left, by area', left,
                      'Each bar is the accepted share of the whole area, measured on the pinned image.')
             + '<p class="full"><a href="progress-map.svg">Open the detailed class map</a></p>')

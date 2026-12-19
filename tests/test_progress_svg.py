@@ -2,6 +2,7 @@
 from collections import Counter
 from html import escape
 from pathlib import Path
+import json
 import re
 import sys
 import unittest
@@ -120,9 +121,24 @@ class ProgressSvgTests(unittest.TestCase):
         rows = gen.work_rows(self.scope, self.stats)
         groups = [g for g in gen.segments(self.scope, self.stats) if g['functions']]
         self.assertEqual([r[0] for r in rows if not r[4]], [g['title'] for g in groups])
-        for label, accepted, _, functions, _ in rows:
-            self.assertIn(escape(label), self.svg)
-            self.assertIn(f'{accepted:,} / {functions:,}', self.svg)
+        texts = [t for t in re.findall(r'<text[^>]*>([^<]*)</text>', self.svg)]
+        for label, accepted, mapped, functions, _ in rows:
+            # label, then its own share, then its own counts, in that order with nothing between.
+            i = texts.index(escape(label))
+            self.assertEqual(texts[i + 1:i + 3], [gen.share(accepted, functions), f'{accepted:,} / {functions:,}'],
+                             label)
+            self.assertLessEqual(accepted + mapped, functions, label)
+        # Area rows carry their own mapped functions; together they are the game segment's.
+        game = next(g for g in groups if g['id'] == 'game')
+        self.assertEqual(sum(r[2] for r in rows if r[4]), game['mapped'])
+        self.assertEqual(sum(r[1] for r in rows if r[4]), game['accepted'])
+
+    def test_the_remainder_row_is_only_import_thunks(self):
+        smap = self.scope['map']
+        thunks = sum(n for b, n in zip(smap['buckets'], smap['functions']) if b == 'import-thunk')
+        rest = next(g for g in gen.segments(self.scope) if g['id'] == 'rest')
+        self.assertEqual(rest['functions'], thunks)
+        self.assertEqual(dict(gen.SEGMENTS)['rest'], 'Import thunks')
 
     def test_without_a_map_the_class_map_falls_back_to_unit_names(self):
         scope = dict(areas=dict(blocks=[dict(id='forms', label='Forms', treatment='in_scope', functions=10,
@@ -185,6 +201,36 @@ class ProgressSvgTests(unittest.TestCase):
                 self.assertIn(f'{g["accepted"]:,} of {g["functions"]:,} functions accepted', standing)
         self.assertIn(f'{self.stats["matched_in"]:,}/{den["functions"]:,}', sky)
         self.assertNotIn(f'{self.stats["matched"]:,}/{den["functions"]:,}', sky)
+        # One area panel, each area with a star chart linked to it.
+        self.assertNotIn('Accepted functions in classes with a known area', standing)
+        for block in self.scope['areas']['blocks']:
+            if block['id'] in site_sky.SKILLS:
+                self.assertIn(f'<a href="#sky-{block["id"]}">{escape(block["label"])}</a>', standing)
+        # The plate's bar and number: accepted inside the denominator, over it.
+        plate = re.search(r'Matched</span> <b>([\d,]+)</b><span class="bar level" style="--v:([\d.]+)"', sky)
+        self.assertEqual(plate.groups(), (f'{self.stats["matched_in"]:,}',
+                                          f'{self.stats["matched_in"] / den["functions"]:.4f}'))
+
+    def test_stats_reads_the_tracked_map_unless_given_one(self):
+        # The site calls stats(data, root) and relies on it finding data/scope-map.json itself.
+        import tempfile
+        smap = dict(buckets=['forms/TESNPC', 'thunk', 'unattributed'], functions=[1, 1, 1],
+                    runs=[[0x1000, 0], [0x10, 1], [0x10, 2]])
+        progress = dict(functions=[dict(rva=0x1000, size=8, status='matched'),
+                                   dict(rva=0x1010, size=4, status='matched'),
+                                   dict(rva=0x1020, size=2, status='mapped')])
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / 'data').mkdir()
+            (root / gen.SCOPE_MAP).write_text(json.dumps(smap))
+            st = gen.stats(progress, root)
+            self.assertTrue(st['mapped_scope'])
+            self.assertEqual((st['by_bucket'], st['outside'], st['matched_in']),
+                             ({'forms/TESNPC': 1, 'thunk': 1}, {'thunk': 1}, 1))
+            self.assertEqual(st['mapped_by_bucket'], {'unattributed': 1})
+            bare = gen.stats(progress, root, None)
+            self.assertFalse(bare['mapped_scope'])
+            self.assertEqual((bare['by_bucket'], bare['matched_in']), ({'unattributed': 2}, 2))
 
     def test_check_requires_the_rendered_picture(self):
         import tempfile
@@ -243,10 +289,14 @@ class ProgressSvgTests(unittest.TestCase):
         texts = re.findall(r'<text[^>]*>([^<]*)</text>', self.svg)
         with_pct = [t for t in texts if '%' in t]
         self.assertTrue(with_pct)
-        # A bare row share is allowed only in the table whose heading names the measured areas as its whole.
-        self.assertIn('accepted of all measured functions', texts)
+        # A bare share is only a table row's, under a heading naming the row's measured functions as its whole, and
+        # each is drawn right before that row's own "accepted / functions" (checked by the row test below).
+        self.assertIn(escape(gen.ROW_SHARE_NOTE), texts)
+        rows = len(gen.work_rows(self.scope, self.stats))
+        bare = [t for t in with_pct if re.fullmatch(r'(<1|\d+)%', t)]
+        self.assertEqual(len(bare), rows)
         for t in with_pct:
-            if not re.fullmatch(r'(<1|\d+)%', t):
+            if t not in bare and t != escape(gen.ROW_SHARE_NOTE):
                 self.assertIn('(measured', t)
         self.assertIsNone(self.progress['scope']['functions'])
 
