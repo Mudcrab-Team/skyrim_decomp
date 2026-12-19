@@ -1,8 +1,8 @@
 // Source exposure: mixed (CrashLogger PDB names; compared functions from the pinned image).
 // Code origin: original reconstruction from pinned-image observations; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
-// BGSProcedureSandboxExecState::Func2: CRASHLOGGER_PDB(59818@2026.10.24)
-// BGSProcedureSandboxExecState, Sub47e090, Target47e090, Actor47e090, Context47e090: GUESS(low)
+// BGSProcedureSandboxExecState, BGSProcedureSandboxExecState::Func2: CRASHLOGGER_PDB(59818@2026.10.24)
+// Sub47e090, Target47e090, Actor47e090, Context47e090: GUESS(low)
 #pragma once
 
 #include <cstddef>

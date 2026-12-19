@@ -1,8 +1,8 @@
 // Source exposure: mixed (CrashLogger PDB names; compared functions from the pinned image).
 // Code origin: original reconstruction from pinned-image observations; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
-// PathingSpace::ctor: CRASHLOGGER_PDB(59818@2026.10.24)
-// PathingSpace, Base4e3890, Cell4e3890, Cell4e3890::flags, Cell4e3890::worldSpace, Base4e3890::refCount, PathingSpace::space, PathingSpace::spaceType: GUESS(low)
+// PathingSpace, PathingSpace::ctor: CRASHLOGGER_PDB(59818@2026.10.24)
+// Base4e3890, Cell4e3890, Cell4e3890::flags, Cell4e3890::worldSpace, Base4e3890::refCount, PathingSpace::space, PathingSpace::spaceType: GUESS(low)
 #pragma once
 
 #include <cstddef>

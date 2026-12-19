@@ -1,8 +1,8 @@
 // Source exposure: mixed (CrashLogger PDB names; compared functions from the pinned image).
 // Code origin: original reconstruction from pinned-image observations; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
-// BGSProcedureEscortExecState::ctor: CRASHLOGGER_PDB(59818@2026.10.24)
-// BGSProcedureEscortExecState, Base467130, SubA467130, SubB467130, Member10_467130: GUESS(low)
+// BGSProcedureEscortExecState, BGSProcedureEscortExecState::ctor: CRASHLOGGER_PDB(59818@2026.10.24)
+// Base467130, SubA467130, SubB467130, Member10_467130: GUESS(low)
 #pragma once
 
 #include <cstddef>

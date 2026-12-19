@@ -1,8 +1,8 @@
 // Source exposure: mixed (CrashLogger PDB names; compared functions from the pinned image).
 // Code origin: original reconstruction from pinned-image observations; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
-// WaterPathPathingNodeGenerator::ctor: CRASHLOGGER_PDB(59818@2026.10.24)
-// WaterPathPathingNodeGenerator, Base1241d30, Source1241d30, Vec3_1241d30: GUESS(low)
+// WaterPathPathingNodeGenerator, WaterPathPathingNodeGenerator::ctor: CRASHLOGGER_PDB(59818@2026.10.24)
+// Base1241d30, Source1241d30, Vec3_1241d30: GUESS(low)
 #pragma once
 
 #include <cstddef>

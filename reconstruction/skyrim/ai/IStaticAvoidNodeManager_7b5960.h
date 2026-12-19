@@ -1,8 +1,8 @@
 // Source exposure: mixed (CrashLogger PDB names; compared functions from the pinned image).
 // Code origin: original reconstruction from pinned-image observations; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
-// IStaticAvoidNodeManager::ctor: CRASHLOGGER_PDB(59818@2026.10.24)
-// IStaticAvoidNodeManager, EventSink7b5960, SingletonA7b5960, SingletonB7b5960, Base7b5960, g_singletonA_7b5960, g_singletonB7b5960, g_sentinel7b5960: GUESS(low)
+// IStaticAvoidNodeManager, IStaticAvoidNodeManager::ctor: CRASHLOGGER_PDB(59818@2026.10.24)
+// EventSink7b5960, SingletonA7b5960, SingletonB7b5960, Base7b5960, g_singletonA_7b5960, g_singletonB7b5960, g_sentinel7b5960: GUESS(low)
 #pragma once
 
 #include <cstddef>
