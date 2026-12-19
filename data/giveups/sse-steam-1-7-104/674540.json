@@ -26,6 +26,26 @@
         "kind": "draft",
         "ref": "drafts/sse-steam-1-7-104/674540.cpp"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the no combat in water test as a bool set to false, then to the complement of the bit inside a swims test (prologue and complement now match)",
+        "the same variable initialised from the swims bit",
+        "nested ifs for the active test",
+        "an early return false in the active test (worse)"
+      ],
+      "still_differs": "only the last active test: the target branches over the false store, ours uses a conditional move",
+      "suspected_cause": "the shape of the active test or what it returns",
+      "best_similarity": 94.33,
+      "similarity_basis": "aligned matching bytes",
+      "model": "claude-opus-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/674540.cpp"
+      }
     }
   ]
 }

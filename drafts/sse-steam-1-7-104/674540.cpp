@@ -1,4 +1,4 @@
-// Near miss: 83.4% | register-schedule
+// Near miss: 94.33% | register-schedule
 // Source exposure: mixed (community headers; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
@@ -19,8 +19,10 @@ bool Character::PrefersWater674540()
                                    currentProcess->GetPackage674540()->packData.packType == TESPackage::kAlarmPackage)) {
         if (watcher160) {
             const std::uint32_t flags = race->data.flags;
-            const bool waterOnly = TESBitTest674540(flags, RaceData674540::kSwims) &&
-                !TESBitTest674540(flags, RaceData674540::kNoCombatInWater);
+            bool waterOnly = false;
+            if (TESBitTest674540(flags, RaceData674540::kSwims)) {
+                waterOnly = !TESBitTest674540(flags, RaceData674540::kNoCombatInWater);
+            }
             if (!waterOnly && !watcher160->IsActive561300()) {
                 result = false;
             }
