@@ -7,7 +7,7 @@
 // IsValid: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // IsMagicItem: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // GetSpellType: CRASHLOGGER_PDB(59818@2026.10.24)
-// Unk_00..Unk_28, Unk_2A..Unk_52: GUESS(low); stand-in slots before the spell-type accessor
+// Unk_00..Unk_28, Unk_2A..Unk_52, Unk_54..Unk_64, MagicItem::Function5d5420: GUESS(low); stand-in slots before the spell-type accessor
 // member, padding: GUESS(low); storage names invented for the measured member offset
 // MagicTarget, GetActiveEffectList, ActiveEffect: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MagicTarget::sub_140552E80: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -103,8 +103,26 @@ public:
     virtual void Unk_51();  // 51
     virtual void Unk_52();  // 52
     virtual std::uint32_t GetSpellType() const;  // 53
+    virtual void Unk_54();  // 54
+    virtual std::uint32_t Unk_55() const;  // 55
+    virtual void Unk_56();  // 56
+    virtual void Unk_57();  // 57
+    virtual void Unk_58();  // 58
+    virtual void Unk_59();  // 59
+    virtual void Unk_5A();  // 5A
+    virtual void Unk_5B();  // 5B
+    virtual void Unk_5C();  // 5C
+    virtual void Unk_5D();  // 5D
+    virtual void Unk_5E();  // 5E
+    virtual void Unk_5F();  // 5F
+    virtual void Unk_60();  // 60
+    virtual void Unk_61();  // 61
+    virtual void Unk_62();  // 62
+    virtual void Unk_63();  // 63
+    virtual float Unk_64() const;  // 64
 
     bool IsValid() const;
+    static bool Function5d5420(MagicItem* a_item, std::uint32_t a_arg2);
 };
 
 class ActiveEffect;
@@ -145,3 +163,4 @@ public:
 
     bool sub_140552E80(void* a_target);
 };
+

@@ -6,7 +6,7 @@
 // GASObjectInterface::~GASObjectInterface, GASObjectInterface::GASObjectInterface_01, GASObjectInterface::GASObjectInterface_03, GASObjectInterface::GASObjectInterface_04, GASObjectInterface::GASObjectInterface_0B, GASObjectInterface::Set__proto__, GASObjectInterface::__proto__: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GRefCountBaseGC::Unk_00, GRefCountBaseGC::Unk_01, GRefCountBaseGC::~GRefCountBaseGC, GRefCountBaseGC::refCount, GASStringContext::globalContext, GASStringContext::version, GASEnvironment::sprite: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GNewOverrideBase, GRefCountBaseGC, GASRefCountBase, GFxSprite, GASGlobalContext: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GASObjectInterface::GetObjectType, GASObjectInterface::ToASCharacter, GASObjectInterface::ObjectType, GASObjectInterface::kObject_ASCharacter,GASEnvironment::stringContext, GASValue, a_env, a_name, a_value: GUESS(low)
+// GASObjectInterface::GetObjectType, GASObjectInterface::ToASCharacter, GASObjectInterface::ObjectType, GASObjectInterface::kObject_ASCharacter, GASEnvironment::stringContext, GASValue, a_env, a_name, a_value, GASObjectInterface::GASObjectInterface_09, GASObjectInterface::Functiond126f0: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -61,7 +61,7 @@ public:
     virtual void GASObjectInterface_06(void);  // 06
     virtual void GASObjectInterface_07(void);  // 07
     virtual void GASObjectInterface_08(void);  // 08
-    virtual void GASObjectInterface_09(void);  // 09
+    virtual bool GASObjectInterface_09(GASStringContext* a_stringContext, const GASString& a_name, bool a_arg3);  // 09
     virtual void GASObjectInterface_0A(void);  // 0A
     virtual void GASObjectInterface_0B(GASStringContext* a_stringContext, const GASString& a_name, GASValue* a_value);  // 0B
     virtual void GASObjectInterface_0C(void);  // 0C
@@ -75,6 +75,7 @@ public:
     virtual void GASObjectInterface_14(void);  // 14
 
     GFxASCharacter* ToASCharacter();
+    static GASObject* Functiond126f0(GASObjectInterface* a_obj, GASStringContext* a_stringContext, const GASString& a_name);
 
     std::uint64_t unk08;  // 08
     GASObject* __proto__;  // 10

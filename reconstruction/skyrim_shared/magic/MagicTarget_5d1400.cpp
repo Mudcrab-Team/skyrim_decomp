@@ -5,18 +5,14 @@
 // Adapted bodies: none
 #include "MagicTarget_5d1400.h"
 
-// The list walk takes the visitor by base reference, so each Accept stays a virtual call.
-static void VisitEffects(EffectNode* node, EffectVisitor& visitor)
-{
-    std::uint32_t result = node && node->item ? 1 : 0;
-    while (node && result == 1) {
-        result = visitor.Accept(node->item);
-        node = node->next;
-    }
-}
-
 void MagicTarget::DispelAllSpells_140552E10(bool now)
 {
     DispelVisitor visitor(now);
-    VisitEffects(GetActiveEffectList(), visitor);
+    auto* node = GetActiveEffectList();
+    std::uint32_t result = (node && node->item) ? 1 : 0;
+    while (node && result == 1) {
+        IEffectVisitor& base = visitor;
+        result = base.Accept(node->item);
+        node = node->next;
+    }
 }

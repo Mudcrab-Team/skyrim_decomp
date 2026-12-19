@@ -1,8 +1,8 @@
 // Source exposure: binary-analysis (a local listing of the contributor's own copy of the pinned image).
 // Code origin: original reconstruction from binary analysis by Taylor Turner; class and member names and the member layout come from CommonLibSSE-NG (MIT); no external implementation body is copied.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// 0x446e50 BGSSkillPerkTreeNode::~BGSSkillPerkTreeNode
 // 0x446920 BGSSkillPerkTreeNode::BGSSkillPerkTreeNode
+// 0x446e50 BGSSkillPerkTreeNode::~BGSSkillPerkTreeNode
 // CI hash: 0x446920 ??0BGSSkillPerkTreeNode@@QEAA@HPEAVActorValueInfo@@@Z
 // Adapted bodies: none
 #include "BGSSkillPerkTreeNode.h"
