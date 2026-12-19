@@ -1,7 +1,10 @@
 # Contributor drafting card
 
-Use `./sr` (Windows: `.\sr.cmd`) in your own clone: `go --drafted-by "<person>, assisted by
-<model>"`, edit the two source files it creates, `compare`, then `submit --dry-run` and `submit`.
+Use `./sr` (Windows: `.\sr.cmd`) in your own clone. Your first function: `go --drafted-by
+"<person>, assisted by <model>"`, edit the two source files it creates, `compare`, then
+`submit --dry-run`, `submit` and the self-review. That is your only single-function PR; after it,
+`go` claims nothing and you work a family at a time with one claim and one PR ([go.md](go.md),
+steps 5 to 9; [playbook](contributor-playbook.md)).
 Open a PR that touches only `reconstruction/**`, `docs/cookbook-notes/**`, `data/giveups/**` and `drafts/**`; checks run; the bot reviews and merges.
 
 Follow [Self-review before any review](../AGENTS.md#self-review-before-any-review) and use [the fresh-context brief](self-review.md).
@@ -206,6 +209,17 @@ destructors and their adjustor thunks, and overrides named for their base class.
   `// 0x1900a0 NiAVObject::GetCollisionObject() const`, or paste the `// CI hash: 0x<rva> <symbol>`
   line `compare` prints. Both are read by every host; `bind-hints.json` stays on your machine.
 - A thread-local: name the variable `..._tls_0x<offset>` (or a local `tls:` hint).
+
+## Static initialisers and teardowns
+
+`./sr sheet <rva>` says when the table marks a function as a compiler-made static initialiser (`??__E<global>@@YAXXZ`)
+or teardown (`??__F<global>@@YAXXZ`). You do not write the helper: write the honest source, a namespace-scope static
+global of its real type in the unit (its constructor and destructor are what the compiler turns into the helper), the
+`// 0x<rva> <global>` header line, and a `// CI hash: 0x<rva> ??__F<global>@@YAXXZ` line with the helper's decorated name.
+`compare` and the bot compare the helper on its own through the internal comparator (the output says so); the unit's other
+functions are compared as before. The hash ignores relocation fields, so an initialiser and a teardown of equal size can
+hash alike: name the `??__E` helper for an initialiser row and the `??__F` one for a teardown row. Only these two
+spellings are admitted; any other static function stays refused.
 
 ## If you can't match it
 
