@@ -141,9 +141,10 @@ claim is what stops someone else spending those hours on the same function. So t
   the PR — there is no waiting period. Multi-function PRs (2+ functions, or a hand-opened PR with no
   generated claim block) require the claim to be **at least 15 minutes old** when the PR is opened.
   Opening the claim and a multi-function PR together, or claiming after the PR, does not count.
-- A PR is not its own claim. The PR bot does not review a PR (number 3202 and later) without a
-  linked, open claim of its author that covers its functions (and is old enough for multi-function PRs).
-  It says so in its comment. If you opened the PR first, close it, claim, do the work and open a new PR;
+- A PR is not its own claim. The PR bot does not review a PR (opened after this rule, from #3214) without a
+  linked claim of its author that was open when the PR was opened and covers every function its changed
+  units define (and is old enough for multi-function PRs). A claim that closes after the PR opened, for
+  example when it lapses while the PR waits, still counts. It says so in its comment. If you opened the PR first, close it, claim, do the work and open a new PR;
   adding a claim afterwards does not help because it is younger than the PR.
 
 A claim lapses 24 hours after your last activity on it. Once `submit` has opened the PR, the PR itself

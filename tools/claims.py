@@ -29,9 +29,11 @@ TTL = 600
 CLAIM_LAPSE = timedelta(hours=24)
 # A pull request must link an open claim issue its author opened before the PR (claim first, then work, then PR).
 # Single-function PRs only need the claim to be older than the PR; multi-function PRs (and PRs with no generated
-# claim block, where function count is unknown) need at least CLAIM_MIN_AGE. Applies to PR numbers from CLAIM_FIRST_FROM_PR.
+# claim block, where function count is unknown) need at least CLAIM_MIN_AGE. Applies to PR numbers from CLAIM_FIRST_FROM_PR:
+# the first number after every PR that was already open when the rule was written (the newest was #3213), so no PR
+# opened before the rule existed is held by it. Raise it to the first number after the merge if PRs open meanwhile.
 CLAIM_MIN_AGE = timedelta(minutes=15)
-CLAIM_FIRST_FROM_PR = 3202
+CLAIM_FIRST_FROM_PR = 3214
 MAX_LINKED_CLAIMS = 20
 CLAIM_LINK = re.compile(r'(?im)^[ \t>*-]*claims?:[ \t]*((?:#\d+[ \t,]*(?:and[ \t]+)?)+)')
 GIT_TIMEOUT = 300
@@ -109,7 +111,8 @@ def prior_claim_problems(rvas, build, author, body, issues, opened_at=None, min_
     """Why a PR does not link a prior claim, as a list of sentences (empty when it does).
 
     `issues` maps an issue number to its GitHub issue JSON; a linked number missing from it is reported. Each
-    linked claim must be an open issue (not a PR) titled `claim:`, opened by (or assigned to) the PR author,
+    linked claim must be an issue (not a PR) titled `claim:` that was open when the PR was opened (it may have
+    closed since), opened by (or assigned to) the PR author,
     before `opened_at` (now by default) — and at least `min_age` before it for multi-function or unknown-count
     PRs. Together they must cover every RVA in `rvas` or half-open interval in `entries`.
     """
@@ -135,8 +138,9 @@ def prior_claim_problems(rvas, build, author, body, issues, opened_at=None, min_
         age = opened - stamp(item['created_at'])
         if item['pull_request'] or not item['title'].startswith('claim:'):
             problems.append(f'#{number} is not a claim issue (a claim issue is titled `claim: <build> ...`)')
-        elif raw.get('state') == 'closed':
-            problems.append(f'#{number} is closed; link an open claim issue')
+        elif raw.get('state') == 'closed' and (not raw.get('closed_at') or stamp(raw['closed_at']) <= opened):
+            # Closed after the PR opened (a lapse while the PR waits, a trim) still counts: the PR holds them now.
+            problems.append(f'#{number} is closed, and was closed before the PR was opened; link an open claim issue')
         elif not author_key or author_key not in who:
             problems.append(f'#{number} is not your claim (opened by {item["author"]})')
         elif age < timedelta(0):

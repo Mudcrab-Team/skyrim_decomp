@@ -465,6 +465,12 @@ def claim_first_hold_text(problems):
             'Otherwise close this PR, claim, do the work, and open a new one.')
 
 
+def state_functions(state):
+    """The head's functions from its saved unit read (`units`), or None before the units were read."""
+    units = state.get('units') if state is not None else None
+    return sorted({int(r) for rs in units.values() for r in rs}) if units else None
+
+
 class WouldSpend(Exception):
     """A dry run reached a stage that costs a compile or a review; it stops there instead of paying."""
 
@@ -3291,33 +3297,46 @@ class Bot:
                     notice, 'A self-review comment for this head was not counted: ' + '; '.join(skipped) + '.')))
         return verdict, review, notice
 
-    def claim_first_problems(self, pr):
-        """Why the PR did not claim first (empty when it did, is a maintainer's, or predates the rule)."""
+    def claim_first_problems(self, pr, functions=None):
+        """Why the PR did not claim first (empty when it did, is a maintainer's, or predates the rule).
+
+        `functions` is the head's function set as read from its changed units (`state_functions`). The author's
+        description cannot widen or shrink it: its claim block stands in only until the units have been read, and
+        the check runs again with the real set once they are.
+        """
         number = pr['number']
         if number < batch_claims.CLAIM_FIRST_FROM_PR or is_maintainer(pr, self.maintainers):
             return []
         raw = self.gh_json('api', f'repos/{REPOSITORY}/pulls/{number}')
-        held = batch_claims.parse_issue(dict(raw, number=number))
+        # No title fallback: RVAs in a PR title are not a list of its functions.
+        held = batch_claims.parse_issue(dict(raw, number=number, title=''))
         linked_numbers = batch_claims.linked_claims(held['body'])
         issues = {}
         if len(linked_numbers) <= batch_claims.MAX_LINKED_CLAIMS:
             for linked in linked_numbers:
                 try:
-                    issues[linked] = self.gh_json('api', f'repos/{REPOSITORY}/issues/{linked}')
-                except Stop:
-                    pass  # reported as unreadable by prior_claim_problems
+                    issue = self.gh_json('api', f'repos/{REPOSITORY}/issues/{linked}')
+                    # The timeline carries takeovers: a range someone else took over is no longer the author's.
+                    batch_claims.activity(lambda path: self.gh_json('api', path), REPOSITORY, issue)
+                except (Stop, RuntimeError):
+                    continue  # reported as unreadable by prior_claim_problems
+                issues[linked] = issue
         build = json.loads((self.tree / 'builds/target.json').read_text())['build_id']
+        if functions:
+            rvas, entries = sorted(functions), None
+        else:
+            rvas, entries = None, held['entries']
         return batch_claims.prior_claim_problems(
-            None, build, (raw.get('user') or {}).get('login'), held['body'], issues,
-            opened_at=raw.get('created_at'), entries=held['entries'])
+            rvas, build, (raw.get('user') or {}).get('login'), held['body'], issues,
+            opened_at=raw.get('created_at'), entries=entries)
 
-    def check_claim_first(self, pr):
-        problems = self.claim_first_problems(pr)
+    def check_claim_first(self, pr, state=None):
+        problems = self.claim_first_problems(pr, functions=state_functions(state))
         if problems:
             raise ClaimHold(claim_first_hold_text(problems))
 
     def check_self_review(self, pr, state):
-        self.check_claim_first(pr)
+        self.check_claim_first(pr, state)
         if self.config['require_self_review']:
             verdict, review, notice = self.self_review_view(pr)
             if state.get('self_review_notice') != notice:
@@ -5403,6 +5422,9 @@ class Bot:
         if not functions:
             raise Rejected('functions', 'No function headers were found in the changed units, so there is nothing '
                            'to compare. Each function needs its `// RVA 0x..., N bytes` header; fix that and push.')
+        # The earlier check had only the description's claim block; the linked claims must cover what the units
+        # actually define, and the 15-minute rule counts those functions.
+        self.check_claim_first(pr, state)
         new = len(self.new_functions(base, units))
         if new > self.config['max_functions']:
             raise Rejected('functions', f'This PR adds {new} functions, over the limit of '
@@ -7806,7 +7828,7 @@ def recheck_self_review(slots, gh, pr):
         if pr is None:
             return
         state = State(slot.work / ('dry' if slot.dry_run else 'state'), pr['number'], pr['headRefOid'])
-        problems = slot.claim_first_problems(pr)
+        problems = slot.claim_first_problems(pr, functions=state_functions(state))
         if problems:
             text = claim_first_hold_text(problems)
             if state.get('self_review_said') == text or (
@@ -7818,7 +7840,9 @@ def recheck_self_review(slots, gh, pr):
                     slot.hold_for_self_review(pr, 'claim-first', release=True, text=text)
             gh.succeeded()
             return
-        if not slot.config['require_self_review']:
+        # Only a claim-first hold ends here when self-reviews are not required; any other self-review hold is
+        # looked at below as before.
+        if not slot.config['require_self_review'] and (state.get('summary') or {}).get('self_review') == 'claim-first':
             state.drop('summary')
             gh.succeeded()
             print(f'{stamp()} pr {pr["number"]}: prior claim valid; queued for review', flush=True)

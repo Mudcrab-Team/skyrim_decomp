@@ -57,6 +57,12 @@ class ClaimFirstTests(unittest.TestCase):
         found = problems('Claim: #5', [issue(5, state='closed')])
         self.assertTrue(found and 'is closed' in found[0])
 
+    def test_claim_closed_after_the_pr_opened_still_counts(self):
+        lapsed = dict(issue(5, state='closed'), closed_at=(PR_AT + timedelta(hours=30)).isoformat())
+        self.assertEqual(problems('Claim: #5', [lapsed]), [])
+        early = dict(issue(5, state='closed'), closed_at=(PR_AT - timedelta(minutes=1)).isoformat())
+        self.assertIn('is closed', problems('Claim: #5', [early])[0])
+
     def test_empty_author_does_not_match_empty_login(self):
         found = problems('Claim: #5', [issue(5, login='')], author='')
         self.assertTrue(found and 'not your claim' in found[0])
@@ -98,27 +104,58 @@ class ClaimFirstTests(unittest.TestCase):
 class BotGateTests(unittest.TestCase):
     """Bot.claim_first_problems on a stub: the PR is read through the API, the claim issues one by one."""
 
-    def gate(self, number, body, issues, author='alice', maintainers=()):
+    def gate(self, number, body, issues, author='alice', maintainers=(), functions=None, timelines=None, title=None):
         import json
         import types
         import pr_bot
-        pr_raw = dict(number=number, title='Reconstruct 1 function', body=body, user=dict(login=author),
+        pr_raw = dict(number=number, title=title or 'Reconstruct 1 function', body=body, user=dict(login=author),
                       created_at=PR_AT.isoformat(), updated_at=PR_AT.isoformat())
 
         def gh_json(*args):
             path = args[1]
             if path.endswith(f'/pulls/{number}'):
                 return pr_raw
+            if '/timeline?' in path:
+                n = int(path.split('/issues/', 1)[1].split('/', 1)[0])
+                return (timelines or {}).get(n, []) if path.endswith('page=1') else []
             n = int(path.rsplit('/', 1)[1])
             if n not in issues:
                 raise pr_bot.Stop('not found')
-            return issues[n]
+            return dict(issues[n])
         root = Path(__file__).resolve().parents[1]
         bot = types.SimpleNamespace(gh_json=gh_json, maintainers=set(maintainers), tree=root)
         build = json.loads((root / 'builds/target.json').read_text())['build_id']
         body = body.replace('BUILD', build)
         pr_raw['body'] = body
-        return pr_bot.Bot.claim_first_problems(bot, dict(number=number, author=dict(login=author)))
+        return pr_bot.Bot.claim_first_problems(bot, dict(number=number, author=dict(login=author)),
+                                               functions=functions)
+
+    @staticmethod
+    def build():
+        import json
+        return json.loads((Path(__file__).resolve().parents[1] / 'builds/target.json').read_text())['build_id']
+
+    def test_units_not_the_description_decide_count_and_coverage(self):
+        # The description lists one function, the units define two: the 15-minute rule and coverage use the units.
+        claim = {5: issue(5, age_min=1, rvas=(0x1000,), build=self.build())}
+        self.assertEqual(self.gate(claims.CLAIM_FIRST_FROM_PR, self.BODY, claim), [])
+        found = self.gate(claims.CLAIM_FIRST_FROM_PR, self.BODY, claim, functions=[0x1000, 0x2000])
+        self.assertIn('claim must be at least', found[0])
+        old = {5: issue(5, rvas=(0x1000,), build=self.build())}
+        found = self.gate(claims.CLAIM_FIRST_FROM_PR, self.BODY, old, functions=[0x1000, 0x2000])
+        self.assertTrue(found and '0x2000' in found[0])
+
+    def test_title_rvas_are_not_the_pr_functions(self):
+        found = self.gate(claims.CLAIM_FIRST_FROM_PR, 'Claim: #5', {5: issue(5, age_min=1, build=self.build())},
+                          title='Reconstruct 0x1000')
+        self.assertIn('claim must be at least', found[0])
+
+    def test_taken_over_range_is_not_covered(self):
+        takeover = [dict(event='commented', created_at=PR_AT.isoformat(), updated_at=PR_AT.isoformat(),
+                         body='<!-- skyrim-claim-takeover-v1 0x1000-0x1001 -->')]
+        found = self.gate(claims.CLAIM_FIRST_FROM_PR, self.BODY, {5: issue(5, build=self.build())},
+                          timelines={5: takeover})
+        self.assertTrue(found and '0x1000' in found[0])
 
     BODY = 'Claim: #5\n\n```text\nskyrim-claim-v1 BUILD\n0x1000\n```\n'
 
@@ -144,26 +181,35 @@ class BotGateTests(unittest.TestCase):
         found = self.gate(claims.CLAIM_FIRST_FROM_PR, multi_body, {5: issue(5, age_min=1, rvas=(0x1000, 0x2000), build=build)})
         self.assertIn('claim must be at least', found[0])
 
-    def test_recheck_clears_claim_hold_when_self_review_not_required(self):
-        import json
+    def recheck(self, units=None):
+        """Run recheck_self_review on a claim-first hold; returns (summary left, holds said)."""
+        import contextlib
         import tempfile
         import types
         import pr_bot
+        build = self.build()
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(__file__).resolve().parents[1]
-            build = json.loads((root / 'builds/target.json').read_text())['build_id']
             pr = dict(number=claims.CLAIM_FIRST_FROM_PR, headRefOid='abc', updatedAt=PR_AT.isoformat(),
                       author=dict(login='alice'))
             state = pr_bot.State(Path(tmp) / 'state', pr['number'], pr['headRefOid'])
             state.set('summary', dict(blocked='self-review', self_review='claim-first'))
+            if units is not None:
+                state.set('units', units)
             raw = dict(number=pr['number'], body=self.BODY.replace('BUILD', build),
                        user=dict(login='alice'), created_at=PR_AT.isoformat())
+
             def gh_json(*args):
-                return raw if args[1].endswith(f'/pulls/{pr["number"]}') else issue(5, build=build)
+                if args[1].endswith(f'/pulls/{pr["number"]}'):
+                    return raw
+                return [] if '/timeline?' in args[1] else issue(5, build=build)
+            said = []
             slot = types.SimpleNamespace(
                 work=Path(tmp), dry_run=False, config={'require_self_review': False},
                 maintainers=set(), tree=root, gh_json=gh_json,
-                claim_first_problems=lambda p: pr_bot.Bot.claim_first_problems(slot, p),
+                claim_first_problems=lambda p, functions=None: pr_bot.Bot.claim_first_problems(slot, p, functions),
+                adopt_peer_sticky=lambda _p, _s: False, claim_pr=lambda _p: contextlib.nullcontext(),
+                hold_for_self_review=lambda _p, status, release=False, text=None: said.append(status),
                 self_review_view=lambda _p: self.fail('self_review_view should not run when require_self_review=False'))
             slots = types.SimpleNamespace(get=lambda: slot, put=lambda _s: None)
             gh = types.SimpleNamespace(succeeded=lambda: None)
@@ -173,7 +219,17 @@ class BotGateTests(unittest.TestCase):
                 pr_bot.recheck_self_review(slots, gh, pr)
             finally:
                 pr_bot.current = orig_current
-            self.assertIsNone(pr_bot.State(Path(tmp) / 'state', pr['number'], pr['headRefOid']).get('summary'))
+            return pr_bot.State(Path(tmp) / 'state', pr['number'], pr['headRefOid']).get('summary'), said
+
+    def test_recheck_clears_claim_hold_when_self_review_not_required(self):
+        summary, said = self.recheck()
+        self.assertIsNone(summary)
+        self.assertEqual(said, [])
+
+    def test_recheck_judges_the_saved_units_not_the_description(self):
+        summary, said = self.recheck(units={'reconstruction/a.cpp': [0x1000, 0x2000]})
+        self.assertEqual(said, ['claim-first'])
+        self.assertIsNotNone(summary)
 
 
 if __name__ == '__main__':
