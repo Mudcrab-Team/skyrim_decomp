@@ -8,7 +8,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0x1e6030 PlayerCharacter::Function1e6030
 // 0x75d390 PlayerCharacter::Function75d390
-// Code origin: Function75d390 original reconstruction from the pinned listing and community declarations (names only); no adapted body; original; Slot8 from template and Function1e6030 from the listing
+// Code origin: every body here is an original reconstruction from the pinned listing and community declarations (names only); no adapted body. Slot8 comes from the bounded leaf template; Function1e6030, Function75d390, Function756cb0, Function6972a0, Function758680 and FadeOut_1405ECB10 from the listing
 // 0x756cb0 PlayerCharacter::Function756cb0
 // 0x697450 PlayerCharacter::Function697450
 // Function697450, Node697450, g_collectedNodes, g_collectedNodeCount: GUESS(low)
@@ -38,7 +38,6 @@ void PlayerCharacter::Function75d390()
     Function5d2080(&magicTarget, 0.0f);
 }
 
-
 std::uint32_t* PlayerCharacter::Function756cb0(std::uint32_t* a_out) const
 {
     const std::uint32_t* src;
@@ -51,6 +50,14 @@ std::uint32_t* PlayerCharacter::Function756cb0(std::uint32_t* a_out) const
     return a_out;
 }
 
+// kRootEntryCount: GUESS(low); the number of process-root entries Function6972a0 scans.
+constexpr std::int32_t kRootEntryCount = 6;
+
+// Walks up from a_node to the actor's 3D root and returns the index of the matching entry, or -1.
+
+// Forwards the actor, a null fade trigger and the no-teleport flag to the process fade-out.
+
+// Checks whether the scaled value exceeds the relationship rank threshold against a_actor.
 void PlayerCharacter::Function697450(Node697450* a_node, bool a_flag)
 {
     if (!a_flag) {
