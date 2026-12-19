@@ -218,6 +218,77 @@ class Release(Repo):
         with mock.patch.object(contrib, 'load_config', lambda c: {}), self.assertRaises(contrib.Stop):
             contrib.file_giveup(ctx, 0x2000, args)
 
+    def release(self, rva, progress=None, **given):
+        """file_giveup for `rva` with one task whose last compare measured `progress`; the written record."""
+        import contrib
+        import types
+        from unittest import mock
+        private = self.root / 'private'
+        task = private / 'tasks' / f't{rva:x}'
+        task.mkdir(parents=True, exist_ok=True)
+        (task / 'last-compare.json').write_text(json.dumps(dict(
+            model='claude-sonnet-5-5', functions=[dict(rva=f'0x{rva:x}')],
+            progress={f'0x{rva:x}': progress} if progress else {})))
+        ctx = types.SimpleNamespace(repo=self.root, private=private, cli='./sr', say=lambda *a: None)
+        args = types.SimpleNamespace(category='control-flow', tried=['a short try'], still_differs='the loop exits elsewhere',
+                                     suspected_cause='a different loop shape', note=None, **given)
+        with mock.patch.object(contrib, 'load_config', lambda c: {}):
+            contrib.file_giveup(ctx, rva, args)
+        return giveup.load(self.root, f'0x{rva:x}')[-1]
+
+    def test_a_typed_aligned_score_must_agree_with_the_measured_one(self):
+        # #2163: the explicit 84 was written although the compare measured 21 of 100.
+        import contrib
+        aligned = dict(metric='aligned_matching_bytes', value=21, total=100, best=30)
+        with self.assertRaises(contrib.Stop) as caught:
+            self.release(0x1000, aligned, best_similarity=84.0)
+        self.assertIn('21 of 100 (21%)', str(caught.exception.args))
+        self.assertIn('30 of 100 (30%)', str(caught.exception.args))
+        with self.assertRaises(contrib.Stop):
+            self.release(0x1000, aligned, best_similarity=84.0, similarity_basis='aligned matching bytes')
+        self.assertEqual(giveup.load(self.root, '0x1000'), [])
+        # The measured value, the task's best or a one-decimal rounding of either is accepted and labelled.
+        rec = self.release(0x1000, aligned, best_similarity=30.0)
+        self.assertEqual((rec['best_similarity'], rec['similarity_basis']),
+                         (30.0, 'best aligned matching bytes over the task compares'))
+        rec = self.release(0x1100, dict(aligned, value=7, total=71, best=7), best_similarity=9.9)
+        self.assertEqual(rec['similarity_basis'], 'aligned matching bytes of the last compare')
+
+    def test_another_measure_is_kept_and_an_unmeasured_aligned_score_is_unverified(self):
+        aligned = dict(metric='aligned_matching_bytes', value=21, total=100)
+        rec = self.release(0x1000, aligned, best_similarity=84.0, similarity_basis='aligned shape similarity')
+        self.assertEqual((rec['best_similarity'], rec['similarity_basis']), (84.0, 'aligned shape similarity'))
+        rec = self.release(0x1200, None, best_similarity=84.0, similarity_basis='aligned matching bytes')
+        self.assertEqual(rec['similarity_basis'], 'aligned matching bytes (unverified)')
+        rec = self.release(0x1300, None, best_similarity=84.0)
+        self.assertEqual(rec['similarity_basis'], 'explicit value (unverified)')
+        # A score for a shared draft (--draft-from) is not this task's compare: no receipts, so unverified.
+        # The most common published draft basis still fits the 80-character cap with the mark.
+        import contrib
+        draft = 'aligned matching bytes of the shared draft, from a fresh compare'
+        self.assertEqual(contrib.explicit_basis(84.0, draft, {}), draft + ' (unverified)')
+        self.assertEqual(giveup.text_problems(draft + ' (unverified)', 80), [])
+        with self.assertRaises(contrib.Stop):
+            contrib.explicit_basis(84.0, 'aligned matching bytes ' + 'x' * 60, {})
+
+    def test_a_measured_score_is_labelled_by_the_metric_that_produced_it(self):
+        rec = self.release(0x1000, dict(metric='compared_code_bytes', value=50, total=100))
+        self.assertEqual((rec['best_similarity'], rec['similarity_basis']),
+                         (50.0, 'compared code bytes of the last compare'))
+
+    def test_stated_counts_must_give_the_score(self):
+        rec = dict(category='control-flow', tried=['a short try'], still_differs='the loop exits elsewhere',
+                   suspected_cause='a different loop shape', model='m', harness='sr', lane='contributor',
+                   best_code=dict(kind='none'), best_similarity=8.0, similarity_basis='aligned matching bytes 15 of 188')
+        self.assertEqual(giveup.record_problems(rec), [])
+        rec['best_similarity'] = 84.0
+        self.assertEqual(giveup.record_problems(rec), ['similarity-basis-counts'])
+        rec['similarity_basis'] = 'aligned_matching_bytes 54/80 alone, 70/80 in task'
+        rec['best_similarity'] = 87.5
+        self.assertEqual(giveup.record_problems(rec), [])
+        rec['similarity_basis'] = 'aligned shape similarity 3 of 4'
+        self.assertEqual(giveup.record_problems(rec), [])
+
     def test_the_documented_drafter_credit_becomes_a_model_id(self):
         import contrib
         import types

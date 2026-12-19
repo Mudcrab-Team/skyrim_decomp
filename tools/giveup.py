@@ -54,6 +54,12 @@ LABEL = re.compile(r'[A-Za-z0-9][A-Za-z0-9 ._:/@+-]{0,59}\Z')
 INSTRUCTION = re.compile(r'\b(?:mov|movzx|movss|movaps|lea|cmp|test|xor|call|jmp|push|pop|add|sub|imul)\s+'
                          r'(?:[re]?[abcd]x\b|r\d{1,2}\b|[re]?[sd]i\b|xmm\d|\[|(?:byte|word|dword|qword)\s+ptr)', re.I)
 HEX_RUN = re.compile(r'0x[0-9a-fA-F]{9,}|\b[0-9a-fA-F]{16,}\b')
+# A basis that says the score is the comparator's aligned matching bytes (#2163). Other bases
+# (shape similarity, exact byte coverage, an extent) are separate measures and are not checked against it.
+ALIGNED_BASIS = re.compile(r'aligned[ _]matching[ _]bytes', re.I)
+COUNT_PAIR = re.compile(r'(\d+)\s*(?:/|\bof)\s*(\d+)')
+# A score agrees with a count when it is the same percentage up to rounding to one decimal place.
+SCORE_SLACK = 0.06
 NOTE_REF = re.compile(r'docs/cookbook-notes/[0-9a-f]{3,8}-[a-z0-9][a-z0-9-]{0,60}\.md\Z')
 LOCAL_REF = re.compile(r'\.local/giveups/[A-Za-z0-9._/-]{1,200}\Z')
 
@@ -97,6 +103,14 @@ def text_problems(value, limit=MAX_TEXT):
     return codes
 
 
+def count_conflict(basis, score):
+    """True when an aligned-matching-bytes basis states counts (`45/52`, `54 of 62`) none of which is the score."""
+    if not isinstance(basis, str) or not ALIGNED_BASIS.search(basis):
+        return False
+    pairs = [(int(n), int(t)) for n, t in COUNT_PAIR.findall(basis) if 0 <= int(n) <= int(t) and int(t) > 0]
+    return bool(pairs) and not any(abs(100 * n / t - score) <= SCORE_SLACK for n, t in pairs)
+
+
 def record_problems(rec):
     """Fixed reason codes for one record (never the text); [] when it is acceptable."""
     if not isinstance(rec, dict):
@@ -124,6 +138,8 @@ def record_problems(rec):
         codes.append('best-distance')
     if rec.get('similarity_basis') is not None:
         codes += ['similarity-basis-' + c for c in text_problems(rec['similarity_basis'], 80)]
+        if 'best-similarity' not in codes and sim is not None and count_conflict(rec['similarity_basis'], sim):
+            codes.append('similarity-basis-counts')
     for key in ('model', 'harness'):
         if not isinstance(rec[key], str) or not LABEL.fullmatch(rec[key]):
             codes.append(key)
