@@ -100,6 +100,16 @@ class ReleaseIdleClaims(unittest.TestCase):
         state.set('failure', dict(signature='HostFailure: x', count=1, next=5000.0, posted=False))
         self.assertEqual(pr_bot.release_idle_claims(self.bot, [pr], self.dir, set(), None, self.gh, now=4000.0), [])
 
+    def test_a_head_backing_off_on_a_wait_keeps_its_claim(self):
+        # Another host would wait on the same hash run or red main, and would repeat the compare already run here.
+        pr = listing(17)
+        state = pr_bot.State(self.dir, 17, pr['headRefOid'])
+        for why in ('hash check has not finished; slot released for waiting PRs', 'main red at abc1234; holding merges'):
+            state.set('failure', dict(signature=f'Waiting: {why}', count=pr_bot.FAILURE_THRESHOLD + 2, next=5000.0,
+                                      posted=False))
+            self.assertEqual(pr_bot.release_idle_claims(self.bot, [pr], self.dir, set(), None, self.gh, now=4000.0),
+                             [])
+
     def test_a_head_the_breaker_blocked_gives_its_claim_back(self):
         pr = listing(15)
         pr_bot.State(self.dir, 15, pr['headRefOid'])

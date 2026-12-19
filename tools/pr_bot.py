@@ -4987,13 +4987,16 @@ class Bot:
                     previous = None
                     state.drop('blocked')
                     state.drop('bot_error')
-                record = failure_record(previous, f'{type(exc).__name__}: {exc}',
-                                        now if now is not None else time.time())
+                at = now if now is not None else time.time()
+                record = failure_record(previous, f'{type(exc).__name__}: {exc}', at)
                 if isinstance(exc, HostFailure) and record['count'] >= FAILURE_THRESHOLD and not self.dry_run:
                     meta = dict(head=head, kind='host-failure',
                                 code=(self.code_sha if self.code_sha != 'unknown' else None))
                     if record['count'] >= HOST_BREAKER_THRESHOLD:
-                        # Stop retrying the same result; release_idle_claims then gives the PR back (#3048).
+                        # Stop retrying the same result; release_idle_claims then gives the PR back (#3048). The
+                        # block alone holds the head on this revision, so the backoff is cleared: a deploy retries
+                        # it at once instead of after the last delay.
+                        record['next'] = at
                         state.set('failure', record)
                         state.set('bot_error', dict(signature=error_signature(exc), count=record['count'],
                                                     code=self.code_sha))
@@ -5007,7 +5010,9 @@ class Bot:
                         except (Stop, subprocess.SubprocessError, OSError):
                             pass  # the block stands; the comment is only a courtesy
                         return None
-                    # Said on every retry past the threshold, so the count and the next try stay current.
+                    # Said on every retry past the threshold, so the count and the next try stay current. The ledger
+                    # is saved first: a failed comment write must not lose the count, or the breaker never trips.
+                    state.set('failure', record)
                     self.say(number, sticky_body(head, host_failure_text(HOST_FAILURE_COMMENT, exc, record), meta=meta))
                     record['posted'] = True
                 state.set('failure', record)
@@ -7297,16 +7302,19 @@ def pollable(prs, maintainers):
 
 def idle_on_failure(bot, pr, state, now):
     """True when the bot holds this head but is doing nothing with it: blocked by the breaker, or waiting out the
-    backoff after repeated identical failures (#3048).
+    backoff after repeated identical host failures (#3048).
 
     Kept, such a claim only stops the other bot from trying a host that may work, and counts against this bot's
-    claim cap. The poll takes the claim again when the retry is due.
+    claim cap. The poll takes the claim again when the retry is due. A backoff on a `Waiting` (the hash run, a red
+    main, a paused reviewer) keeps its claim: another host would wait on the same thing, and taking the head over
+    would only repeat the compare this bot has already run.
     """
     blocked = getattr(bot, 'bot_error_blocked', None)
     if blocked is not None and blocked(pr):
         return True
     ledger = state.get('failure') or {}
-    return ledger.get('count', 0) >= FAILURE_THRESHOLD and ledger.get('next', 0) > now
+    return (str(ledger.get('signature', '')).startswith(f'{HostFailure.__name__}:')
+            and ledger.get('count', 0) >= FAILURE_THRESHOLD and ledger.get('next', 0) > now)
 
 
 def release_idle_claims(bot, prs, directory, inflight, leak_policy, gh, now=None):

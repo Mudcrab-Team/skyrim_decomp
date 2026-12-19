@@ -352,6 +352,7 @@ class AttemptTests(WorkDir):
         self.assertIn(f'Same failure {pr_bot.HOST_BREAKER_THRESHOLD} times in a row', body)
         self.assertNotIn('Next try', body)
         self.assertIn('kind=host-failure', body)  # a peer bot does not adopt it, so its host may try the head
+        self.assertEqual(pr_bot.State(self.work / 'state', 7, HEAD).get('failure')['next'], now)  # the block holds it
         self.assertIsNone(bot.attempt(PR, now=now + 10 ** 6))
         self.assertEqual(bot.runs, pr_bot.HOST_BREAKER_THRESHOLD)
         # A new head has its own ledger and runs at once.
@@ -365,13 +366,33 @@ class AttemptTests(WorkDir):
         now = self.fail_until_blocked(bot)
         bot.code_sha_cache = 'b' * 40  # a deploy
         self.assertFalse(bot.bot_error_blocked(PR))
+        # At once: the block cleared the last backoff, so the deploy does not wait out its delay.
         with self.assertRaises(pr_bot.HostFailure):
-            bot.attempt(PR, now=now + 10 ** 6)
+            bot.attempt(PR, now=now)
         state = pr_bot.State(self.work / 'state', 7, HEAD)
         self.assertEqual(state.get('failure')['count'], 1)
         self.assertIsNone(state.get('blocked'))
         self.fail_until_blocked(bot, now=state.get('failure')['next'] + 1, already=1)
         self.assertTrue(bot.bot_error_blocked(PR))
+
+    def test_a_failed_sticky_write_still_counts_the_failure(self):
+        # The count must survive a gh failure on the comment, or a head whose sticky cannot be written never
+        # reaches the breaker and its compare reruns at the same count.
+        bot = self.bot_failing_with(pr_bot.HostFailure('verifier host timed out (t-0)'))
+        now = 10_000.0
+        for _ in range(pr_bot.FAILURE_THRESHOLD - 1):
+            with self.assertRaises(pr_bot.HostFailure):
+                bot.attempt(PR, now=now)
+
+        def say(number, body, create=True):
+            raise pr_bot.GhFailure('HTTP 403: rate limited')
+        bot.say = say
+        with self.assertRaises(pr_bot.GhFailure):
+            bot.attempt(PR, now=now)
+        ledger = pr_bot.State(self.work / 'state', 7, HEAD).get('failure')
+        self.assertEqual(ledger['count'], pr_bot.FAILURE_THRESHOLD)
+        self.assertEqual(ledger['next'], now + pr_bot.FAILURE_BACKOFF_FIRST)
+        self.assertFalse(ledger['posted'])
 
     def test_other_infrastructure_failures_back_off_without_a_comment(self):
         bot = self.bot_failing_with(pr_bot.Waiting('hash check has not finished'))

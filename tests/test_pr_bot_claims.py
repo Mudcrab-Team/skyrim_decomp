@@ -262,7 +262,7 @@ class PrClaimTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as path:
             bot = self.claim_bot(path, rows)
             state = pr_bot.State(bot.work / 'state', 1, rows[0]['headRefOid'])
-            state.set('failure', dict(signature='x', count=9, next=2 ** 40, posted=True))  # backing off
+            state.set('failure', dict(signature='HostFailure: x', count=9, next=2 ** 40, posted=True))  # backing off
             bot.warm = lambda pr: None
             bot.attempt = lambda pr: seen.append(pr['number'])
             with contextlib.redirect_stdout(io.StringIO()):
