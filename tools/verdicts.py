@@ -111,7 +111,8 @@ def classify(decision, rva):
         category = host_category(decision, rva, code)
         if category in NOTHING_COMPARED:
             return 'compile_error'
-        if category == 'missing':
+        if category in ('missing', 'layout'):
+            # `layout`: the CI hash job could not compare the relocation shape; a gap on our side (#2778).
             return 'needs_review'
         return 'mismatch'
     return 'needs_review'
