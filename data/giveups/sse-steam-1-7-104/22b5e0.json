@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x22b5e0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "a static steal-value helper",
+        "owner chosen by actor test or the owner getter",
+        "the loop re-reading the item for each call",
+        "if/else on the owner with the null branch first",
+        "an outer guard on reference and entry"
+      ],
+      "still_differs": "owner, flag and value sit in a different set of callee-saved registers; the unowned-flag branch is inverted; 1 byte short",
+      "suspected_cause": "the original's condition spelling or local order, possibly a member function or an inline ownership helper",
+      "best_similarity": 60.54,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

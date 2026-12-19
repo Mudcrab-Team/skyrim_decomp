@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x8668e0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "ternary actor cast",
+        "explicit null-init then cast",
+        "separate reference ternaries for the two extent floats",
+        "merged extents-or-null form",
+        "nested ifs"
+      ],
+      "still_differs": "the actor register is zeroed after the null test, not before; the fallback actor helper is tail-jumped instead of called and returned",
+      "suspected_cause": "the original probably uses a null-tolerant cast helper, and the fallback call shape stops the tail call",
+      "best_similarity": 86.86,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

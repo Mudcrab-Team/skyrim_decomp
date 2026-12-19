@@ -26,6 +26,26 @@
         "kind": "draft",
         "ref": "drafts/sse-steam-1-7-104/2fd3f0.cpp"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the repository draft",
+        "the leaf callee given only this",
+        "a switch on the weapon type",
+        "the base reread from the member at each use",
+        "range check as two compares"
+      ],
+      "still_differs": "the target loads the base object into the second argument register and keeps the form type in the first, needing an extra move before the weapon-path call; ours puts the base in the return register",
+      "suspected_cause": "register choice is decided by how the base reaches the leaf callee",
+      "best_similarity": 74.24,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

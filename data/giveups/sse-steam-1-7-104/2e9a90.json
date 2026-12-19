@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x2e9a90",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "an inline handle-of helper returning the handle",
+        "the handle filled in an if/else with one call",
+        "one call in each branch",
+        "the helper result passed straight to the call",
+        "a handle class with a user copy constructor passed by value"
+      ],
+      "still_differs": "the target keeps two separate listener calls, one per handle branch, each with its own epilogue; the candidate merges them into one call site",
+      "suspected_cause": "the handle type or the callee's parameter form stops the two call sites from merging; probably a handle class with a non-trivial constructor or destructor",
+      "best_similarity": 58.2,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

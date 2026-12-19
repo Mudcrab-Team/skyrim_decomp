@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x7f6360",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "if/else with the manager call in the else branch",
+        "both operand orders with != in one condition",
+        "both operand orders with == in a bool local",
+        "nested ifs with the owner fields loaded into locals"
+      ],
+      "still_differs": "only the two pointer-equality tests: the target loads the owner field and compares it with the process-data field in memory; ours loads the data field instead",
+      "suspected_cause": "operand-order or evaluation-order spelling of the two comparisons, not found",
+      "best_similarity": 90.0,
+      "similarity_basis": "aligned matching bytes",
+      "model": "claude-opus-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/7f6360.cpp"
+      }
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x2dd3e0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "a single result variable with a nested if/else",
+        "a first-reference worldspace expression against the loaded cell",
+        "a second-reference inline helper rereading the parent cell",
+        "the true path placed last",
+        "the first-reference lookup as a default-null local",
+        "swapped comparison operands"
+      ],
+      "still_differs": "the best variant differs in how the first reference's interior-cell case is laid out; the default-null variant has the right shape and length but puts the two cell pointers in swapped callee-saved registers",
+      "suspected_cause": "register priority from how the two cell locals are declared and how long they live",
+      "best_similarity": 92.3,
+      "similarity_basis": "aligned matching bytes",
+      "model": "claude-opus-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/2dd3e0.cpp"
+      }
+    }
+  ]
+}

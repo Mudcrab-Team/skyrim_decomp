@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x8002d0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "phantom and filter as ternaries, as if/else, and as defaults plus if",
+        "a per-use layer mask",
+        "an actor cast member for the conditional-move shape",
+        "the collidable checks moved into an inline helper"
+      ],
+      "still_differs": "the null-collidable else block sits inline in the target but out of line in ours; the shared return-false block is placed differently; the result bool and actor pointer swap registers",
+      "suspected_cause": "block layout and register choice from an unknown source shape around the collidable owner and filter reads",
+      "best_similarity": 67.95,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x7e17b0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "projectile destructor with a reference-counted pointer member and an array member",
+        "array cleanup moved into a derived array destructor",
+        "a non-virtual predestroy",
+        "noexcept changes on the destructor chain"
+      ],
+      "still_differs": "the target saves a callee-saved register in the second parameter's home slot and the candidate in the first, changing the unwind info",
+      "suspected_cause": "something in the original keeps the first home slot reserved, probably a local optimised away",
+      "best_similarity": 95.0,
+      "similarity_basis": "aligned matching bytes",
+      "model": "claude-opus-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/7e17b0.cpp"
+      }
+    }
+  ]
+}

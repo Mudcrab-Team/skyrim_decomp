@@ -27,6 +27,24 @@
         "kind": "draft",
         "ref": "drafts/sse-steam-1-7-104/2e39d0.cpp"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "published draft",
+        "an 8-bit enum return type",
+        "a result variable with an if/else-if chain and a switch"
+      ],
+      "still_differs": "the target loads the default type before the null test and ends at one shared return; our forms place the default differently and add moves",
+      "suspected_cause": "the return-register choice for the default; the source form was not found",
+      "best_similarity": 5.03,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

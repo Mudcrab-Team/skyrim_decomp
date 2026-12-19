@@ -23,6 +23,26 @@
         "kind": "draft-history",
         "ref": "drafts/sse-steam-1-7-104/2e5ac0.cpp"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "real multiple inheritance with the container as a base",
+        "a free helper with a switch",
+        "a member AsContainer",
+        "a ternary container local",
+        "an inline GetContainer member"
+      ],
+      "still_differs": "the target copies this to another register at entry and puts the offset in a different register; the ternary form turns the cast into a conditional move",
+      "suspected_cause": "the exact container-lookup helper that frees the first argument register, not found",
+      "best_similarity": 62.79,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

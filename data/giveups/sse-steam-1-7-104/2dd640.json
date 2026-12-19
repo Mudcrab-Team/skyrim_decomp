@@ -27,6 +27,23 @@
         "kind": "draft",
         "ref": "drafts/sse-steam-1-7-104/2dd640.cpp"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "the draft's range-for",
+        "an explicit pointer loop with a precomputed last and a less-than test"
+      ],
+      "still_differs": "the compiler turns the pointer loop into a counted loop; the target keeps an uncounted pointer compare",
+      "suspected_cause": "cookbook rule 20, still open",
+      "best_similarity": 26.24,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

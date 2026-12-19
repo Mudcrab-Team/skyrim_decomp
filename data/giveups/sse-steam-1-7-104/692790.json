@@ -27,6 +27,26 @@
         "kind": "draft",
         "ref": "drafts/sse-steam-1-7-104/692790.cpp"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the earlier draft's shape",
+        "the move mode query inside the call's argument list",
+        "the query as a member of a separate actor-state flags struct",
+        "the query through a local actor-state base pointer"
+      ],
+      "still_differs": "same size; at the second call the constant argument and the this-pointer setup come in swapped order",
+      "suspected_cause": "how the move mode query's owner and argument are declared",
+      "best_similarity": 92.7,
+      "similarity_basis": "aligned matching bytes",
+      "model": "claude-opus-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/692790.cpp"
+      }
     }
   ]
 }

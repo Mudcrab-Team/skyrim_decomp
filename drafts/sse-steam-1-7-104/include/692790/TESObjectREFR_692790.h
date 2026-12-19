@@ -1,10 +1,10 @@
-// Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations).
-// Code origin: original reconstruction from the pinned image listing.
+// Source exposure: mixed (community declarations and the contributor-owned pack).
+// Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Actor, TESObjectREFR, ActorValueOwner, ActorState: EXE_RTTI; class names and base offsets from the image RTTI
-// ActorState::DoGetMoveModeBits: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESObjectREFR::GetScale: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Function692790, GetFloat6bdda0, ActorValueOwner::Function420ab0, TESObjectREFR::pad08, ActorValueOwner::pad08, Actor::GetFloat6bdda0: GUESS(low); the owner of Function692790 is Actor by its base subobject offsets, not TESObjectREFR as the unit file name says
+// TESObjectREFR, Actor, ActorValueOwner, ActorState, ActorState1, actorState1, actorState2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// DoGetMoveModeBits: CRASHLOGGER_PDB(59818@2026.10.24)
+// GetScale: SYMBOLS(tesv-2013-map)
+// Function692790, Function420ab0, GetFloat6bdda0, unknown08, bits: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -16,15 +16,20 @@ public:
 
     float GetScale() const;
 
-    std::uint8_t pad08[0xB0];
+    std::uint8_t unknown08[0xA8];  // 08
 };
 
 class ActorValueOwner
 {
 public:
     virtual ~ActorValueOwner();
+};
 
-    float Function420ab0(float a_amount, bool a_flagA, bool a_flagB);
+struct ActorState1
+{
+    bool DoGetMoveModeBits(std::uint32_t a_mask) const;
+
+    std::uint32_t bits;  // 00
 };
 
 class ActorState
@@ -32,7 +37,10 @@ class ActorState
 public:
     virtual ~ActorState();
 
-    bool DoGetMoveModeBits(std::uint32_t a_mask);
+    float Function420ab0(float a_amount, bool a_flagA, bool a_flagB);
+
+    ActorState1 actorState1;  // 08
+    std::uint32_t actorState2;  // 0C
 };
 
 class Actor : public TESObjectREFR, public ActorValueOwner, public ActorState

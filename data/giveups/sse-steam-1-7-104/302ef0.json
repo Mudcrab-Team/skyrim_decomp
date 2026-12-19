@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x302ef0",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "smart pointers as derived classes whose constructors do the lookup through the two lookup callees",
+        "the first handle as a named local",
+        "the second pointer as a plain smart pointer with an explicit lookup",
+        "the second pointer as a temporary inside the setter call",
+        "a user destructor on the handle"
+      ],
+      "still_differs": "after the second pointer is released our build has an extra exception-state nop and releases the first pointer from a volatile register where the target reloads it into a saved register; saved registers for the flag, handle and first pointer are swapped",
+      "suspected_cause": "the second smart pointer's lifetime or the unwind-state layout is not reproduced",
+      "best_similarity": 62.04,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

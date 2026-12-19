@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x2f3bf0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "cell null and interior checks as if/if",
+        "a ternary on the local and one re-reading the member",
+        "nested ifs",
+        "an exterior-cell helper with a nullable worldspace ternary"
+      ],
+      "still_differs": "after the null-or-exterior test the target re-tests the cell for null and the interior bit; ours threads straight on, 5 bytes shorter",
+      "suspected_cause": "the original's cell, interior and worldspace checks have a different shape that the compiler does not jump-thread",
+      "best_similarity": 95.4,
+      "similarity_basis": "aligned matching bytes",
+      "model": "claude-opus-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/2f3bf0.cpp"
+      }
+    }
+  ]
+}

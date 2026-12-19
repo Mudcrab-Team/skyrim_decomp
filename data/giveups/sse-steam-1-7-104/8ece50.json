@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x8ece50",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "a flat derived class",
+        "an abstract novtable middle class holding the points array",
+        "dropping the derived destructor",
+        "the points as a non-polymorphic second base"
+      ],
+      "still_differs": "one extra exception-state nop after the middle class finishes constructing, before the final vtable store",
+      "suspected_cause": "the real class shape between the base path and the final class is unknown",
+      "best_similarity": 97.7,
+      "similarity_basis": "aligned matching bytes",
+      "model": "claude-opus-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/8ece50.cpp"
+      }
+    }
+  ]
+}

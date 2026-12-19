@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x3d5680",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "a bool result kept for the two flag tails",
+        "returning the negated flag directly",
+        "four spellings of the final return and skip logic"
+      ],
+      "still_differs": "only block placement at the end: the target puts the return-result block right after the second flag test, before the fifth-argument check",
+      "suspected_cause": "unknown nesting of the last two checks, maybe a helper or a different return arrangement",
+      "best_similarity": 95.0,
+      "similarity_basis": "aligned matching bytes",
+      "model": "claude-opus-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/3d5680.cpp"
+      }
+    }
+  ]
+}

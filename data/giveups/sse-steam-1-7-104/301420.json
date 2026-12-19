@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x301420",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "lock lookup inlined as a helper",
+        "the linked door fetched through an inline function returning the counted pointer by value",
+        "a counted pointer type whose constructor does the handle lookup",
+        "moving the linked pointer into an outer counted pointer"
+      ],
+      "still_differs": "the target keeps the door pointer in a register and reuses it for the release check, ours reloads it from the stack slot; the null handle uses a different register; 5 bytes off",
+      "suspected_cause": "a counted handle type whose constructor does the lookup combined with a move into a pointer that stays in a register",
+      "best_similarity": 77.83,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "noinline stand-in bodies for the handle lookup and the linked-door call",
+        "a derived smart pointer whose constructor does the lookup",
+        "the lock getter folded into the lock-level getter",
+        "ternary return versus if/return"
+      ],
+      "still_differs": "the handle temporary uses a different scratch register, and the final level call is a call and return where the target uses a tail jump",
+      "suspected_cause": "the original's return path or exception-state layout keeps the tail call outside the unwind region; spelling unknown",
+      "best_similarity": 93.0,
+      "similarity_basis": "aligned matching bytes",
+      "model": "claude-opus-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/301420.cpp"
+      }
+    }
+  ]
+}

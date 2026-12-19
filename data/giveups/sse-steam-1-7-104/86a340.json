@@ -26,6 +26,25 @@
         "kind": "draft",
         "ref": "drafts/sse-steam-1-7-104/86a340.cpp"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the draft",
+        "the default precise recipe",
+        "reach as an if-assigned max",
+        "the half computed before the max"
+      ],
+      "still_differs": "the target copies the call result to another vector register and loads the one-half constant late; ours loads it early into a third register",
+      "suspected_cause": "vector register scheduling under the fast-float recipe",
+      "best_similarity": 44.72,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

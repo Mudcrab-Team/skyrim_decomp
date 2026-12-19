@@ -24,6 +24,25 @@
         "kind": "draft",
         "ref": "drafts/sse-steam-1-7-104/2fdd30.cpp"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "published draft",
+        "an iterator struct passed and returned by value to erase",
+        "erase with two explicit returns",
+        "erase taking a const reference iterator"
+      ],
+      "still_differs": "the target copies the delete tail into both erase return paths and saves registers from a different home slot",
+      "suspected_cause": "the original erase helper or iterator type, not found",
+      "best_similarity": 76.99,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

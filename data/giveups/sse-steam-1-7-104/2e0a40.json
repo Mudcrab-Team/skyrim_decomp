@@ -25,6 +25,23 @@
         "kind": "draft",
         "ref": "drafts/sse-steam-1-7-104/2e0a40.cpp"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "published draft",
+        "the packed field replaced by a byte array with a reference accessor"
+      ],
+      "still_differs": "same size; the prologue saves from the second home slot, two callee-saved registers are swapped, a bit test uses and instead of test",
+      "suspected_cause": "a named local that reserves the first home slot, not identified",
+      "best_similarity": 52.11,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

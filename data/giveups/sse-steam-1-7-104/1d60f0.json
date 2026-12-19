@@ -26,6 +26,28 @@
         "kind": "draft",
         "ref": "drafts/sse-steam-1-7-104/1d60f0.cpp"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "a by-value inline create helper in a ternary",
+        "an inline handle-table member taking the handle by value",
+        "a static free helper",
+        "parameter order swapped",
+        "a by-reference parameter",
+        "an if/else assignment"
+      ],
+      "still_differs": "only argument setup order before the two table calls differs",
+      "suspected_cause": "unknown spelling of the table call",
+      "best_similarity": 96.9,
+      "similarity_basis": "aligned matching bytes",
+      "model": "claude-opus-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/1d60f0.cpp"
+      }
     }
   ]
 }

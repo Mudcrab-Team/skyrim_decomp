@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x2f0c30",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "fast-float recipe",
+        "flipped comparison operand order",
+        "per-field copy instead of struct copy",
+        "normalising the heading through the actor pointer",
+        "a by-reference normalise helper"
+      ],
+      "still_differs": "the heading load and store use the actor pointer register; the target uses the saved this register, with no store-to-load forwarding of the copied z",
+      "suspected_cause": "the target reloads the angle through this after the copy; the spelling that blocks forwarding but keeps the this-based address was not found",
+      "best_similarity": 96.0,
+      "similarity_basis": "aligned matching bytes",
+      "model": "claude-opus-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/2f0c30.cpp"
+      }
+    }
+  ]
+}

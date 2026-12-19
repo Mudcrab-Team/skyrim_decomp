@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x300560",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "door-lookup stand-ins as in 0x300810",
+        "a not-form branch for the door then the cell fallback",
+        "early return of the form",
+        "constructor taking the handle by value"
+      ],
+      "still_differs": "only the first conditional jump target differs; the early-return spelling fixes it but moves the handle temporary to another register",
+      "suspected_cause": "register and branch-target choice tied to how the return value is merged",
+      "best_similarity": 97.0,
+      "similarity_basis": "aligned matching bytes",
+      "model": "claude-opus-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/300560.cpp"
+      }
+    }
+  ]
+}
