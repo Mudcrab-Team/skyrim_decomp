@@ -40,6 +40,24 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Boolean ternary with short-circuit: 46 bytes, 33 of 58 aligned, first branch matches",
+        "Early returns of literal true/false and of char zero/one locals: 36 bytes",
+        "Negated or-expressions, else-arms, temporaries for the difference: 36 bytes each",
+        "Pointer-valued limits, a nodiscard array index read, a loop form: no change"
+      ],
+      "still_differs": "The target keeps the result as a byte that is live before a flag test and copies it into the result register just before the last compare, which no single-expression boolean return produces",
+      "suspected_cause": "The original likely has a second statement after the compare that forces a byte copy, such as a repeated return of the same value or an element the unit cannot see; the 46-byte ternary chain differs only from that point on",
+      "best_distance": 25.0,
+      "model": "DeepSeek V4.1 Flash 1017",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
