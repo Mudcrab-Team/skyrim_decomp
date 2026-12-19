@@ -327,6 +327,40 @@ class ToolErrorTests(unittest.TestCase):
             self.assertEqual(text, 'attempt: task t-0 names <decompiler-ident> from <private-name> | Next: rebuild the task')
             self.assertEqual(pr_bot.Bot.publishable_error(bot, b''), 'the tool wrote no error text')
 
+    def test_each_line_is_censored_before_the_join_so_a_disassembly_line_is_caught(self):
+        # leakgrep's asm rule is line-anchored: scanned after the ` | ` join, this line came through unflagged.
+        err = b'attempt: compare failed\nmov eax, dword ptr [rcx+8]\nNext: rebuild the task\n'
+        self.assertEqual(pr_bot.tool_error_text(err), 'attempt: compare failed | <asm-mnemonic> | Next: rebuild the task')
+
+    def test_the_cut_comes_after_censoring_so_no_piece_of_a_private_name_is_left(self):
+        # Cut first, `zorblaxian` at the limit became `zorb`, which the name list no longer matches.
+        err = ('attempt: ' + 'x' * (pr_bot.TOOL_ERROR_LIMIT - 14) + ' zorblaxian').encode()
+        text = pr_bot.tool_error_text(err, private=('zorblaxian',))
+        self.assertNotIn('zorb', text)
+        self.assertLessEqual(len(text), pr_bot.TOOL_ERROR_LIMIT)
+
+
+class FailureSignatureTests(unittest.TestCase):
+    def failure(self, error):
+        return pr_bot.HostFailure(f'verifier host did not complete (exit 2, t-0): {error}',
+                                  public='verifier host did not complete (exit 2, t-0)', error=error)
+
+    def test_a_host_failure_that_differs_only_in_numbers_is_the_same_failure(self):
+        # Keyed on the raw message, a duration or count in the tool's error restarted the count on every run, so
+        # neither the backoff nor the host breaker tripped (#3048).
+        one = pr_bot.failure_signature(self.failure('attempt: runner gave up after 31 s (3 queued)'))
+        two = pr_bot.failure_signature(self.failure('attempt: runner gave up after 47 s (5 queued)'))
+        self.assertEqual(one, two)
+        self.assertTrue(one.startswith('HostFailure: verifier host did not complete (exit 2, t-0)'))
+
+    def test_a_different_error_or_stage_is_a_different_failure(self):
+        base = pr_bot.failure_signature(self.failure('attempt: reconstruction/a/B.cpp does not exist yet'))
+        self.assertNotEqual(base, pr_bot.failure_signature(self.failure('attempt: task.json has no rva')))
+        self.assertNotEqual(base, pr_bot.failure_signature(pr_bot.HostFailure('pack export did not complete (Stop)')))
+
+    def test_other_stops_keep_their_message(self):
+        self.assertEqual(pr_bot.failure_signature(pr_bot.Stop('git failed (fetch: x)')), 'Stop: git failed (fetch: x)')
+
 
 class AttemptTests(WorkDir):
     def bot_failing_with(self, exc):

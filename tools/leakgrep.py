@@ -92,11 +92,17 @@ def scan_line(line, private=(), path=None, digests_ok=False):
 def censor_line(line, private=(), passes=8):
     """`line` with every span a rule flags replaced by `<rule-code>`, the rest kept, for a status that must still say
     what went wrong (the PR bot quotes a failing tool's error this way). A line that still scans dirty after
-    `passes` rounds is replaced whole, so nothing a rule flags is ever returned."""
+    `passes` rounds is replaced whole, so nothing a rule flags is ever returned.
+
+    The rules are line-anchored (`asm-mnemonic`, `#include`), so give one source line at a time: a disassembly
+    line joined after other text no longer scans as one. An `asm-mnemonic` line is replaced whole, since replacing
+    the mnemonic alone would still show its operands."""
     for _ in range(passes):
         hits = scan_line(line, private)
         if not hits:
             return line
+        if 'asm-mnemonic' in hits:
+            return '<asm-mnemonic>'
         for code, rx in RULES:
             line = rx.sub(f'<{code}>', line)
         if 'include-outside-roots' in hits:

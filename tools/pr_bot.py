@@ -412,17 +412,24 @@ def tool_error_lines(stderr, stdout=b''):
     return lines[start:start + 4]
 
 
-def tool_error_text(stderr, stdout=b'', tree=None, limit=TOOL_ERROR_LIMIT):
-    """`tool_error_lines` as one line for a PR status, before its leak scan: paths under `tree` become
-    repo-relative (they name the unit or task at fault), any other absolute path and long hex runs are replaced,
-    and backticks are dropped so the text stays one code span."""
-    text = ' | '.join(tool_error_lines(stderr, stdout))
-    if tree is not None:
-        for root in {str(tree).rstrip('\\/'), Path(tree).as_posix().rstrip('/')}:
-            text = text.replace(root + '/', '').replace(root + '\\', '')
-    text = re.sub(r'(?:[A-Za-z]:[\\/]|~[\\/]|(?<![\w.~-])[\\/])[^\s\'"|]+', '<path>', text)
-    text = re.sub(r'[0-9a-fA-F]{16,}', '<hex>', text)
-    return text.replace('`', "'")[:limit]
+def tool_error_text(stderr, stdout=b'', tree=None, limit=TOOL_ERROR_LIMIT, private=()):
+    """`tool_error_lines` as one leak-censored line for a PR status: paths under `tree` become repo-relative (they
+    name the unit or task at fault), any other absolute path and long hex runs are replaced, backticks are dropped
+    so the text stays one code span, and what leakgrep (with the `private` names) flags is censored.
+
+    Each line is censored on its own before the join, because leakgrep's rules are line-anchored: a disassembly
+    line after ` | ` no longer scans as one. The joined text is cut only after that, since a cut through a private
+    name leaves a piece the name list no longer matches; the cut text is scanned once more, because a cut can also
+    end a token where a rule's boundary now matches (`FUN_00aabbccz` cut to `FUN_00aabbcc`)."""
+    roots = set() if tree is None else {str(tree).rstrip('\\/'), Path(tree).as_posix().rstrip('/')}
+    out = []
+    for line in tool_error_lines(stderr, stdout):
+        for root in roots:
+            line = line.replace(root + '/', '').replace(root + '\\', '')
+        line = re.sub(r'(?:[A-Za-z]:[\\/]|~[\\/]|(?<![\w.~-])[\\/])[^\s\'"|]+', '<path>', line)
+        line = re.sub(r'[0-9a-fA-F]{16,}', '<hex>', line)
+        out.append(leakgrep.censor_line(line.replace('`', "'"), private))
+    return leakgrep.censor_line(' | '.join(out)[:limit], private)
 
 
 class Stop(Exception):
@@ -872,6 +879,20 @@ def error_signature(exc):
         if frames:
             label += f' @ {Path(frames[-1].filename).name}:{frames[-1].name}'
     return label
+
+
+def failure_signature(exc):
+    """The failure ledger's label for `exc`: equal labels count as the same failure in a row.
+
+    A host failure's message quotes up to TOOL_ERROR_LIMIT characters of the tool's own error, which can name a
+    temporary directory, a duration or a count that differ per run. Keyed on that, every run would start the count
+    again, and neither the backoff nor the host breaker would ever trip (#3048). So a host failure is labelled by
+    its own wording (`public`: stage, exit code, task) and its published error with numbers and hashes removed.
+    """
+    if not isinstance(exc, HostFailure):
+        return f'{type(exc).__name__}: {exc}'
+    error = re.sub(r'0x[0-9a-fA-F]+|\b[0-9a-fA-F]{7,40}\b|\d+', '#', exc.error) if exc.error else ''
+    return f'{type(exc).__name__}: {exc.public}' + (f' | {error}' if error else '')
 
 
 # `gh` subcommands that only read; every other `gh pr`, `gh issue`, `gh run`, `gh workflow` or `gh label` verb
@@ -3634,10 +3655,9 @@ class Bot:
         shown. Every span a leakgrep rule or the private name list flags becomes `<rule-code>` and the rest of
         the line stays, so a hit never hides the whole error.
         """
-        text = tool_error_text(stderr, stdout, self.tree)
-        if not text:
-            return 'the tool wrote no error text'
-        return leakgrep.censor_line(text, leakgrep.load_private(self.root / '.local/leakgrep-private.txt'))
+        text = tool_error_text(stderr, stdout, self.tree,
+                               private=leakgrep.load_private(self.root / '.local/leakgrep-private.txt'))
+        return text or 'the tool wrote no error text'
 
     def header_problems(self, base, head):
         """The compact-header problems of the units the PR adds or changes (tools/header_check.py).
@@ -5085,7 +5105,7 @@ class Bot:
                 state = State(directory, number, head)  # process may have rewritten it
                 previous = state.get('failure')
                 at = now if now is not None else time.time()
-                record = failure_record(previous, f'{type(exc).__name__}: {exc}', at)
+                record = failure_record(previous, failure_signature(exc), at)
                 if isinstance(exc, HostFailure) and record['count'] >= FAILURE_THRESHOLD and not self.dry_run:
                     meta = dict(head=head, kind='host-failure',
                                 code=(self.code_sha if self.code_sha != 'unknown' else None))
