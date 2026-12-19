@@ -39,6 +39,35 @@ class T(unittest.TestCase):
             self.assertIn('Ran 3 tests', run.stdout)
             self.assertIn('discovered 3', run.stdout)
 
+    def test_only_runs_the_modules_with_the_prefix_and_keeps_the_full_report(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            ok = 'import unittest\nclass T(unittest.TestCase):\n def test_ok(self): pass\n'
+            self.fixture(root, 'test_bot_one', ok)
+            self.fixture(root, 'test_bot_two', ok)
+            self.fixture(root, 'test_other', 'import unittest\nclass T(unittest.TestCase):\n'
+                                             ' def test_bad(self): self.fail("not selected")\n')
+            listed = json.loads(self.run_suite(root, '--list', '--only', 'test_bot').stdout)
+            self.assertEqual(sorted(listed), ['test_bot_one', 'test_bot_two'])
+            run = self.run_suite(root, '--only', 'test_bot')
+            self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+            self.assertIn('Ran 2 tests', run.stdout)
+            self.assertIn('discovered 3; selected 2', run.stdout)
+            report = json.loads((root / '.local/test-suite-results-only.json').read_text())
+            self.assertEqual((report['only'], report['selected']), (['test_bot'], 2))
+            self.assertFalse((root / '.local/test-suite-results.json').exists())
+            both = self.run_suite(root, '--only', 'test_bot_one', '--only', 'test_other')
+            self.assertNotEqual(both.returncode, 0)
+            self.assertIn('Ran 2 tests', both.stdout)
+
+    def test_a_prefix_that_matches_nothing_is_refused(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.fixture(root, 'test_a', 'import unittest\nclass T(unittest.TestCase):\n def test_ok(self): pass\n')
+            run = self.run_suite(root, '--only', 'test_missing')
+            self.assertEqual(run.returncode, 2)
+            self.assertIn('no test module starts with test_missing', run.stderr)
+
     def test_failures_and_discovery_errors_never_go_green(self):
         for text in ('import unittest\nclass T(unittest.TestCase):\n def test_bad(self): self.fail("synthetic")\n',
                      'raise RuntimeError("synthetic import failure")\n'):

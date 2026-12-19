@@ -262,9 +262,27 @@ def shard_modules(modules, index, count):
     return shards[index]
 
 
-def run(root, jobs, listing=False, shard_index=0, shard_count=1):
+def select_modules(modules, prefixes):
+    """The test groups whose module name starts with one of `prefixes`; every group when there are none.
+
+    For a local run of one area (`--only test_pr_bot`). CI passes no prefix and runs the whole inventory.
+    """
+    if not prefixes:
+        return modules
+    chosen = {name: ids for name, ids in modules.items() if name.split('.', 1)[0].startswith(tuple(prefixes))}
+    if not chosen:
+        raise ValueError(f'no test module starts with {", ".join(prefixes)}')
+    return chosen
+
+
+def run(root, jobs, listing=False, shard_index=0, shard_count=1, only=()):
     modules = inventory(root)
     discovered = sum(map(len, modules.values()))
+    try:
+        modules = select_modules(modules, only)
+    except ValueError as exc:
+        print(f'test_suite: {exc}', file=sys.stderr)
+        return 2
     modules = shard_modules(modules, shard_index, shard_count)
     if listing:
         print(json.dumps(modules, indent=2))
@@ -295,11 +313,13 @@ def run(root, jobs, listing=False, shard_index=0, shard_count=1):
                 skipped += report['skipped']
     failed |= total != expected
     seconds = time.monotonic()-started
-    report = root / ('.local/test-suite-results.json' if shard_count == 1 else
+    # A filtered run never overwrites the full run's report.
+    report = root / ('.local/test-suite-results-only.json' if only else
+                     '.local/test-suite-results.json' if shard_count == 1 else
                      f'.local/test-suite-results-{shard_index}-of-{shard_count}.json')
     report.parent.mkdir(parents=True, exist_ok=True)
     report.write_text(json.dumps(dict(discovered=discovered, selected=expected, executed=total,
-                                      shard_index=shard_index, shard_count=shard_count,
+                                      shard_index=shard_index, shard_count=shard_count, only=list(only),
                                       skipped=skipped, failed=failed, failures=failures,
                                       jobs=jobs, seconds=seconds, python=sys.version.split()[0]), indent=2)+'\n')
     if annotate and len(failures) > ANNOTATED_FAILURES:
@@ -324,6 +344,8 @@ def main():
     p.add_argument('--list', action='store_true')
     p.add_argument('--shard-index', type=int, default=0, help='zero-based CI shard (whole modules)')
     p.add_argument('--shard-count', type=int, default=1)
+    p.add_argument('--only', action='append', default=[], metavar='PREFIX',
+                   help='local runs: only test modules whose name starts with PREFIX (repeatable)')
     p.add_argument('--worker', action='store_true', help=argparse.SUPPRESS)
     p.add_argument('--result', type=Path, help=argparse.SUPPRESS)
     a = p.parse_args()
@@ -344,7 +366,7 @@ def main():
         # import environment (including legacy path setup) in each isolated worker.
         inventory(root)
         return run_module(ids, a.result)
-    return run(root, a.jobs, a.list, a.shard_index, a.shard_count)
+    return run(root, a.jobs, a.list, a.shard_index, a.shard_count, a.only)
 
 
 if __name__ == '__main__':
