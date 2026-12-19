@@ -55,6 +55,9 @@ class T(unittest.TestCase):
                          ' def test_bad(self): self.assertEqual(1, 2, "50% off, really")\n'
                          ' def test_err(self): open("/home/jane doe/private/x.txt")\n'
                          ' def test_list(self): self.assertEqual([1, 2, 3], [1, 2, 4])\n'
+                         ' def test_group(self): raise ExceptionGroup("grp", [ValueError("v"), TypeError("t")])\n'
+                         ' def test_child(self): self.assertEqual(1, 0, "tool failed:\\nTraceback (most recent call'
+                         ' last):\\n  File \\"x.py\\", line 1\\nValueError: child boom\\n")\n'
                          ' def test_ok(self): pass\n')
             self.fixture(root, 'test_exit', 'import os, unittest\nclass T(unittest.TestCase):\n'
                          ' def test_exit(self): os._exit(3)\n')
@@ -73,12 +76,18 @@ class T(unittest.TestCase):
             # The list diff after the exception line is not what gets named.
             self.assertIn('::error title=test_fail::test_fail.T.test_list: AssertionError: Lists differ: '
                           '[1, 2, 3] != [1, 2, 4]', lines)
+            # Read from the exception object: a group is named as one, and a child's traceback quoted in an
+            # assertion message does not displace the assertion.
+            self.assertIn('::error title=test_fail::test_fail.T.test_group: ExceptionGroup: grp (2 sub-exceptions)',
+                          lines)
+            self.assertIn('::error title=test_fail::test_fail.T.test_child: AssertionError: 1 != 0 : tool failed:', lines)
             self.assertIn('::error title=test_exit::test_exit: worker exit 3; 0 of 1 tests reported', lines)
             report = json.loads((root / '.local/test-suite-results.json').read_text())
             self.assertEqual({(f['module'], f['id'], f['kind']) for f in report['failures']},
                              {('test_fail', 'test_fail.T.test_bad', 'fail'), ('test_fail', 'test_fail.T.test_err', 'error'),
-                              ('test_fail', 'test_fail.T.test_list', 'fail'), ('test_exit', 'test_exit', 'error')})
-            self.assertIn('4 failed or errored:', run.stdout)
+                              ('test_fail', 'test_fail.T.test_list', 'fail'), ('test_fail', 'test_fail.T.test_group', 'error'),
+                              ('test_fail', 'test_fail.T.test_child', 'fail'), ('test_exit', 'test_exit', 'error')})
+            self.assertIn('6 failed or errored:', run.stdout)
 
     def test_a_shard_stays_under_githubs_ten_error_annotations(self):
         # GitHub keeps 10 error annotations per step: eight are named, one counts the rest by id.
@@ -96,6 +105,7 @@ class T(unittest.TestCase):
 
     def test_annotation_text_is_escaped_so_one_failure_is_one_line(self):
         sys.path.insert(0, str(RUNNER.parent))
+        self.addCleanup(sys.path.remove, str(RUNNER.parent))
         import test_suite
         self.assertEqual(test_suite.annotation('m:a,b', 'x%\r\ny'), '::error title=m%3Aa%2Cb::x%25%0D%0Ay')
         trace = ('Traceback (most recent call last):\n  File "/a/b/c.py", line 1, in f\n    open(p)\n'
@@ -109,6 +119,16 @@ class T(unittest.TestCase):
         self.assertEqual(test_suite.failure_line("AssertionError: 'one\\ntwo\\n' != 'one\\nthree\\n'\n- one\n"),
                          "AssertionError: 'one\\ntwo\\n' != 'one\\nthree\\n'")
         self.assertEqual(len(test_suite.failure_line('E: ' + 'x' * 1000)), test_suite.LINE_LIMIT)
+        # Relative paths, URLs and dates are not absolute paths; colour codes are dropped.
+        self.assertEqual(test_suite.clean('E: tools/x/y.py at https://github.com/a/b on 12/19/2026'),
+                         'E: tools/x/y.py at https://github.com/a/b on 12/19/2026')
+        self.assertEqual(test_suite.clean('\x1b[1;35mAssertionError\x1b[0m: \x1b[35mx /home/u/y\x1b[0m'),
+                         'AssertionError: x <path>')
+        # A SyntaxError's location lines are indented; its own line is named.
+        try:
+            compile('x = (', 'f.py', 'exec')
+        except SyntaxError as exc:
+            self.assertTrue(test_suite.exception_line(exc).startswith('SyntaxError: '))
 
     def test_a_worker_exit_still_runs_the_other_modules(self):
         with tempfile.TemporaryDirectory() as tmp:
