@@ -4,6 +4,9 @@ You are helping an **external contributor** match functions of Skyrim Special Ed
 here runs on the contributor's computer. Do not use the project's internal runners, queues or
 verifier hosts.
 
+New here? Follow [go.md](go.md) first: it is the whole route, batch by batch. This guide is the
+reference for each step, and [the playbook](contributor-playbook.md) explains what works and why.
+
 Follow [Self-review before any review](../AGENTS.md#self-review-before-any-review) and use [the fresh-context brief](self-review.md).
 
 ## The flow
@@ -92,6 +95,12 @@ header names it by including the header; it does not repeat the class, even in a
 allocation or ordering differs, after checking types, store placement and callee bodies) and `wall-identifier` (a stalled function: classify the wall before
 giving up). They are adapted from lemiur's Game-Decompilation-Skill-For-Claude, CC-BY-4.0; see the
 `NOTICE.md` in each directory.
+
+Static initialisers and teardowns (`./sr sheet <rva>` shows a `static-initializer` or `teardown` kind): write the honest
+source, a namespace-scope static global of its real type, and name the compiler-made helper in a
+`// CI hash: 0x<rva> ??__F<global>@@YAXXZ` line (`??__E` for an initialiser). `compare`, the bot and the CI hash job compare
+the helper on its own through the internal comparator; do not hand-write the helper or add a global only to produce it.
+An initialiser and a teardown of equal size can hash alike, so the line must name the one of the row's kind.
 
 Read `docs/contributor-lessons.md` before your first PR: common Reviewer rejections. Optional
 advanced parallel work is in `docs/contributor-parallel.md`. Optional bulk sources for a contributor
@@ -258,7 +267,8 @@ The repository carries names and layouts generated from the community "CrashLogg
 A PR that only names functions touches `data/progress.json` and, optionally, new `findings/*.md`:
 
 - Append entries to `functions` only: status `mapped`, the existing entry fields, no `report` or `matched`; change
-  nothing else in the file and keep its layout. Add no RVA that is already present.
+  nothing else in the file and keep its layout (one compact entry per line; `python3 tools/progress_io.py`
+  rewrites the file in that layout). Add no RVA that is already present.
 - Each entry's `evidence` is a findings file that exists; a guessed name has `GUESS(` in `name_source`.
 - Leave out `docs/progress.svg` and `reconstruction/INDEX.md`; the bot regenerates them after the merge.
 - The `mapping` check and `tools/mapping_check.py` run these rules; one review checks names, evidence and that

@@ -1116,7 +1116,7 @@ def _load_uncached(staged=False):
         lint_args = (ROOT, sorted({n for n in names if n and (ROOT / n).is_file()}), set(untracked) - {''})
         # Lint and the picture check read only the tree, not the inventory result.
         with background([(lint, lint_args), (check_progress_svg, (ROOT,))]):
-            data = validate(json.loads(read_text(ROOT / 'data/progress.json')),
+            data = validate(inventory_document(read_text(ROOT / 'data/progress.json')),
                             json.loads(read_text(ROOT / 'builds/target.json')))
             check_index(ROOT, data)
             check_costs(ROOT, data)
@@ -1127,7 +1127,7 @@ def _load_uncached(staged=False):
     with staged_exports.directory(ROOT) as tmp:
         subprocess.check_call(['git', 'checkout-index', '--all', f'--prefix={tmp}/'], cwd=ROOT)
         root = Path(tmp)
-        data = validate(json.loads(read_text(root / 'data/progress.json')),
+        data = validate(inventory_document(read_text(root / 'data/progress.json')),
                         json.loads(read_text(root / 'builds/target.json')), root, staged=True)
         lint(root)
         check_index(root, data)
@@ -1137,10 +1137,51 @@ def _load_uncached(staged=False):
         return data
 
 
+def inventory_document(text):
+    """The parsed data/progress.json, refused unless it is in the one canonical form (tools/progress_io.py).
+
+    A tool that writes it with `json.dumps(indent=2)` adds about 6.6 MB, so the next writer would grow the file
+    back towards its size cap (#3116); this names the fix instead.
+    """
+    import progress_io
+    data = json.loads(text)
+    require(text == progress_io.dumps(data),
+            'data/progress.json is not in the canonical form; write it with progress_io.write() '
+            '(tools/progress_io.py), or rewrite it once with python3 tools/progress_io.py')
+    return data
+
+
 # Only generated, validated inventories may grow past the ordinary publication size cap.
 LARGE_INVENTORIES = {'data/progress.json', 'reconstruction/INDEX.md'}
+# Their cap, below GitHub's 50 MiB large-file warning. Raised from 32 MiB on 2026-12-18, when
+# data/progress.json reached 32.2 MiB and every main push failed; slimming its rows (#3116) is the lasting fix.
+LARGE_INVENTORY_MIB = 48
+# Past this mark the check prints a warning, so the slimming starts before a merge breaks main again.
+LARGE_INVENTORY_WARN_MIB = 40
 LARGE_REPORT_INVENTORY = re.compile(
     r'reports/[a-z0-9][a-z0-9-]*/(?:symbol-map(?:\.history)?\.json|families/[^/]+\.json)')
+
+
+def large_inventory_warnings(root, names):
+    """One warning line per tracked large inventory past the warning mark; never fails the check."""
+    lines = []
+    for name in names:
+        if name not in LARGE_INVENTORIES and LARGE_REPORT_INVENTORY.fullmatch(name) is None:
+            continue
+        path = root / name
+        size = path.stat().st_size if path.is_file() else 0
+        if size > LARGE_INVENTORY_WARN_MIB * 1024 * 1024:
+            lines.append(f'{name} is {size / (1024 * 1024):.1f} MiB, past the {LARGE_INVENTORY_WARN_MIB} MiB '
+                         f'warning mark of its {LARGE_INVENTORY_MIB} MiB limit; slim it before it fails (#3116)')
+    return lines
+
+
+def warn_large_inventories(root=ROOT):
+    names = subprocess.check_output(['git', 'ls-files', '-z', '--', *sorted(LARGE_INVENTORIES), 'reports/'],
+                                    cwd=root).decode('utf-8').split('\0')
+    prefix = '::warning::' if os.environ.get('GITHUB_ACTIONS') == 'true' else 'WARNING: '
+    for line in large_inventory_warnings(root, filter(None, names)):
+        print(prefix + line, file=sys.stderr)
 
 
 def inspect_payload(name, payload, mode='100644'):
@@ -1154,7 +1195,7 @@ def inspect_payload(name, payload, mode='100644'):
     require(path.name.lower() not in {'.env', '.ds_store'} and not path.name.lower().startswith('.env.'),
             f'{name}: private config')
     large = name in LARGE_INVENTORIES or LARGE_REPORT_INVENTORY.fullmatch(name) is not None
-    limit_mib = 32 if large else 1
+    limit_mib = LARGE_INVENTORY_MIB if large else 1
     require(len(payload) <= limit_mib * 1024 * 1024, f'{name}: exceeds {limit_mib} MiB limit')
     require(b'\0' not in payload, f'{name}: binary content')
     require(b'// private decompiler hint:' not in payload.lower()
@@ -1180,7 +1221,7 @@ def index_blob(objects, sha, name):
             and header[2].isdigit(), f'{name}: invalid index blob response')
     size = int(header[2])
     # No permitted file exceeds this bound; inspect_payload applies its exact per-path limit.
-    require(size <= 32 * 1024 * 1024, f'{name}: exceeds 32 MiB limit')
+    require(size <= LARGE_INVENTORY_MIB * 1024 * 1024, f'{name}: exceeds {LARGE_INVENTORY_MIB} MiB limit')
     payload = objects.stdout.read(size)
     require(len(payload) == size and objects.stdout.read(1) == b'\n', f'{name}: truncated index blob')
     return payload
@@ -1466,6 +1507,7 @@ def run(staged=False, then=None, full=False):
         expanded = time.monotonic()
         content_revision = []
         count = check_git(staged=staged, content_revision=content_revision)
+        warn_large_inventories()
         scanned = time.monotonic()
         if staged:
             names = subprocess.check_output(['git', 'diff', '--cached', '--name-only', '--no-renames',
