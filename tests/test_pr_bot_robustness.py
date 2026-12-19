@@ -291,6 +291,77 @@ class FailureLedgerTests(unittest.TestCase):
         self.assertEqual((other['count'], other['next'], other['posted']), (1, 0, False))
 
 
+class ToolErrorTests(unittest.TestCase):
+    def test_the_error_line_is_read_with_its_advice_not_the_advice_alone(self):
+        err = (b'compiling 3 functions\nattempt: reconstruction/a/B.cpp does not exist yet\n'
+               b'Next: run python3 tools/skeleton.py .local/tasks/t-0\n')
+        self.assertEqual(pr_bot.tool_error_lines(err), ['attempt: reconstruction/a/B.cpp does not exist yet',
+                                                        'Next: run python3 tools/skeleton.py .local/tasks/t-0'])
+
+    def test_a_traceback_gives_its_exception_line_and_stdout_is_the_fallback(self):
+        err = b'Traceback (most recent call last):\n  File "x.py", line 3, in <module>\nKeyError: \'rva\'\n'
+        self.assertEqual(pr_bot.tool_error_lines(err), ["KeyError: 'rva'"])
+        self.assertEqual(pr_bot.tool_error_lines(b'', b'group g\n  t-0 pending\n  t-1 done\n'), ['t-1 done'])
+
+    def test_tree_paths_become_repo_relative_and_other_host_paths_are_replaced(self):
+        tree = Path('C:/bot/work/tree') if sys.platform == 'win32' else Path('/bot/work/tree')
+        err = (f'attempt: {tree.as_posix()}/reconstruction/a/B.cpp not found; toolchain at /opt/msvc/bin/cl.exe or '
+               'C:\\Users\\op\\cl.exe, digest ' + 'ab' * 12 + ', `x`').encode()
+        text = pr_bot.tool_error_text(err, tree=tree)
+        self.assertIn('reconstruction/a/B.cpp not found', text)
+        self.assertNotIn('bot/work', text)
+        self.assertNotIn('/opt/msvc', text)
+        self.assertNotIn('Users', text)
+        self.assertIn('<path>', text)
+        self.assertIn('<hex>', text)
+        self.assertNotIn('`', text)
+
+    def test_publishable_error_censors_flagged_spans_and_keeps_the_rest(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / '.local').mkdir()
+            (root / '.local/leakgrep-private.txt').write_text('zorblax\n')
+            bot = mock.Mock(tree=root / 'tree', root=root)
+            err = b'attempt: task t-0 names FUN_00aabbcc from Zorblax\nNext: rebuild the task\n'
+            text = pr_bot.Bot.publishable_error(bot, err)
+            self.assertEqual(text, 'attempt: task t-0 names <decompiler-ident> from <private-name> | Next: rebuild the task')
+            self.assertEqual(pr_bot.Bot.publishable_error(bot, b''), 'the tool wrote no error text')
+
+    def test_each_line_is_censored_before_the_join_so_a_disassembly_line_is_caught(self):
+        # leakgrep's asm rule is line-anchored: scanned after the ` | ` join, this line came through unflagged.
+        err = b'attempt: compare failed\nmov eax, dword ptr [rcx+8]\nNext: rebuild the task\n'
+        self.assertEqual(pr_bot.tool_error_text(err), 'attempt: compare failed | <asm-mnemonic> | Next: rebuild the task')
+
+    def test_the_cut_comes_after_censoring_so_no_piece_of_a_private_name_is_left(self):
+        # Cut first, `zorblaxian` at the limit became `zorb`, which the name list no longer matches.
+        err = ('attempt: ' + 'x' * (pr_bot.TOOL_ERROR_LIMIT - 14) + ' zorblaxian').encode()
+        text = pr_bot.tool_error_text(err, private=('zorblaxian',))
+        self.assertNotIn('zorb', text)
+        self.assertLessEqual(len(text), pr_bot.TOOL_ERROR_LIMIT)
+
+
+class FailureSignatureTests(unittest.TestCase):
+    def failure(self, error):
+        return pr_bot.HostFailure(f'verifier host did not complete (exit 2, t-0): {error}',
+                                  public='verifier host did not complete (exit 2, t-0)', error=error)
+
+    def test_a_host_failure_that_differs_only_in_numbers_is_the_same_failure(self):
+        # Keyed on the raw message, a duration or count in the tool's error restarted the count on every run, so
+        # neither the backoff nor the host breaker tripped (#3048).
+        one = pr_bot.failure_signature(self.failure('attempt: runner gave up after 31 s (3 queued)'))
+        two = pr_bot.failure_signature(self.failure('attempt: runner gave up after 47 s (5 queued)'))
+        self.assertEqual(one, two)
+        self.assertTrue(one.startswith('HostFailure: verifier host did not complete (exit 2, t-0)'))
+
+    def test_a_different_error_or_stage_is_a_different_failure(self):
+        base = pr_bot.failure_signature(self.failure('attempt: reconstruction/a/B.cpp does not exist yet'))
+        self.assertNotEqual(base, pr_bot.failure_signature(self.failure('attempt: task.json has no rva')))
+        self.assertNotEqual(base, pr_bot.failure_signature(pr_bot.HostFailure('pack export did not complete (Stop)')))
+
+    def test_other_stops_keep_their_message(self):
+        self.assertEqual(pr_bot.failure_signature(pr_bot.Stop('git failed (fetch: x)')), 'Stop: git failed (fetch: x)')
+
+
 class AttemptTests(WorkDir):
     def bot_failing_with(self, exc):
         bot = FakeBot(self.work)
@@ -302,8 +373,10 @@ class AttemptTests(WorkDir):
         bot.process = process
         return bot
 
-    def test_identical_verifier_failures_back_off_and_are_said_once(self):
-        bot = self.bot_failing_with(pr_bot.HostFailure('verifier host did not complete (exit 5, t-0): no error text'))
+    def test_identical_verifier_failures_back_off_and_the_sticky_says_why(self):
+        bot = self.bot_failing_with(pr_bot.HostFailure(
+            'verifier host did not complete (exit 5, t-0): C:\\host\\path no error text',
+            public='verifier host did not complete (exit 5, t-0)'))
         now = 10_000.0
         for _ in range(2):
             with self.assertRaises(pr_bot.HostFailure):
@@ -312,8 +385,13 @@ class AttemptTests(WorkDir):
         with self.assertRaises(pr_bot.HostFailure):
             bot.attempt(PR, now=now)
         self.assertEqual(len(bot.comments), 1)
-        self.assertIn('verifier host did not complete', bot.comments[0]['body'])
-        self.assertNotIn('exit 5', bot.comments[0]['body'])
+        body = bot.comments[0]['body']
+        self.assertIn('verifier host did not complete (exit 5, t-0)', body)
+        self.assertIn('Same failure 3 times in a row', body)
+        self.assertIn('Next try: about ' + time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime(now + 300)), body)
+        # The tool's own stderr line and host paths stay in the service log.
+        self.assertNotIn('no error text', body)
+        self.assertNotIn('C:\\host', body)
         self.assertEqual(bot.runs, 3)
         # Backing off: the head is not due, so the failing stage is not run again.
         self.assertIsNone(bot.attempt(PR, now=now + 299))
@@ -322,7 +400,103 @@ class AttemptTests(WorkDir):
             bot.attempt(PR, now=now + 301)
         self.assertEqual(bot.runs, 4)
         self.assertIsNone(bot.attempt(PR, now=now + 301 + 599))
+        # The one sticky is edited in place, with the count kept current.
         self.assertEqual(len(bot.comments), 1)
+        self.assertIn('Same failure 4 times in a row', bot.comments[0]['body'])
+
+    def test_the_sticky_quotes_the_tools_own_error(self):
+        bot = self.bot_failing_with(pr_bot.HostFailure(
+            'verifier host did not complete (exit 2, t-0): attempt: x', public='verifier host did not complete (exit 2, t-0)',
+            error='attempt: reconstruction/a/B.cpp does not exist yet | Next: run tools/skeleton.py'))
+        for _ in range(pr_bot.FAILURE_THRESHOLD):
+            with self.assertRaises(pr_bot.HostFailure):
+                bot.attempt(PR, now=10_000.0)
+        body = bot.comments[0]['body']
+        self.assertIn('- Error: `attempt: reconstruction/a/B.cpp does not exist yet | Next: run tools/skeleton.py`', body)
+        self.assertIn('- Reason: `verifier host did not complete (exit 2, t-0)`', body)
+
+    def fail_until_blocked(self, bot, now=1000.0, already=0):
+        """Run the head each time it is due until the host breaker blocks it; the time of the last run."""
+        for _ in range(pr_bot.HOST_BREAKER_THRESHOLD - 1 - already):
+            with self.assertRaises(pr_bot.HostFailure):
+                bot.attempt(PR, now=now)
+            now = pr_bot.State(self.work / 'state', 7, HEAD).get('failure')['next'] + 1
+        self.assertIsNone(bot.attempt(PR, now=now))
+        return now
+
+    def test_the_same_host_failure_again_and_again_stops_the_retries_until_a_push_or_deploy(self):
+        bot = self.bot_failing_with(pr_bot.HostFailure('verifier host timed out (t-0)'))
+        now = self.fail_until_blocked(bot)
+        self.assertEqual(bot.runs, pr_bot.HOST_BREAKER_THRESHOLD)
+        self.assertTrue(bot.bot_error_blocked(PR))
+        body = bot.comments[0]['body']
+        self.assertIn('stopped retrying', body)
+        self.assertIn(f'Same failure {pr_bot.HOST_BREAKER_THRESHOLD} times in a row', body)
+        self.assertNotIn('Next try', body)
+        self.assertIn('kind=host-failure', body)  # a peer bot does not adopt it, so its host may try the head
+        self.assertEqual(pr_bot.State(self.work / 'state', 7, HEAD).get('failure')['next'], now)  # the block holds it
+        self.assertIsNone(bot.attempt(PR, now=now + 10 ** 6))
+        self.assertEqual(bot.runs, pr_bot.HOST_BREAKER_THRESHOLD)
+        # A new head has its own ledger and runs at once.
+        with self.assertRaises(pr_bot.HostFailure):
+            bot.attempt(dict(PR, headRefOid='b' * 40), now=now)
+
+    def test_after_a_deploy_a_blocked_head_runs_again_with_a_fresh_count(self):
+        bot = self.bot_failing_with(pr_bot.HostFailure('verifier host timed out (t-0)'))
+        bot.code_sha_cache = 'a' * 40
+        bot.code_is_newer = lambda old: bool(old) and old != bot.code_sha
+        now = self.fail_until_blocked(bot)
+        bot.code_sha_cache = 'b' * 40  # a deploy
+        self.assertFalse(bot.bot_error_blocked(PR))
+        # At once: the block cleared the last backoff, so the deploy does not wait out its delay.
+        with self.assertRaises(pr_bot.HostFailure):
+            bot.attempt(PR, now=now)
+        state = pr_bot.State(self.work / 'state', 7, HEAD)
+        self.assertEqual(state.get('failure')['count'], 1)
+        self.assertIsNone(state.get('blocked'))
+        self.fail_until_blocked(bot, now=state.get('failure')['next'] + 1, already=1)
+        self.assertTrue(bot.bot_error_blocked(PR))
+
+    def test_after_a_deploy_one_unexpected_error_does_not_block_the_head_again(self):
+        # The stale block is cleared before the run, not only on a Stop: left in place, count_error saving the new
+        # revision would make it hold again after one error, under the BREAKER_THRESHOLD count.
+        bot = self.bot_failing_with(pr_bot.HostFailure('verifier host timed out (t-0)'))
+        bot.code_sha_cache = 'a' * 40
+        bot.code_is_newer = lambda old: bool(old) and old != bot.code_sha
+        now = self.fail_until_blocked(bot)
+        bot.code_sha_cache = 'b' * 40  # a deploy
+
+        def process(pr, base=None):
+            bot.runs += 1
+            raise RuntimeError('a bug in the bot')
+        bot.process = process
+        with self.assertRaises(RuntimeError):
+            bot.attempt(PR, now=now)
+        self.assertFalse(bot.bot_error_blocked(PR))
+        state = pr_bot.State(self.work / 'state', 7, HEAD)
+        self.assertEqual(state.get('bot_error')['count'], 1)
+        self.assertIsNone(state.get('failure'))
+        with self.assertRaises(RuntimeError):
+            bot.attempt(PR, now=now)  # still run, not held by the old block
+
+    def test_a_failed_sticky_write_still_counts_the_failure(self):
+        # The count must survive a gh failure on the comment, or a head whose sticky cannot be written never
+        # reaches the breaker and its compare reruns at the same count.
+        bot = self.bot_failing_with(pr_bot.HostFailure('verifier host timed out (t-0)'))
+        now = 10_000.0
+        for _ in range(pr_bot.FAILURE_THRESHOLD - 1):
+            with self.assertRaises(pr_bot.HostFailure):
+                bot.attempt(PR, now=now)
+
+        def say(number, body, create=True):
+            raise pr_bot.GhFailure('HTTP 403: rate limited')
+        bot.say = say
+        with self.assertRaises(pr_bot.GhFailure):
+            bot.attempt(PR, now=now)
+        ledger = pr_bot.State(self.work / 'state', 7, HEAD).get('failure')
+        self.assertEqual(ledger['count'], pr_bot.FAILURE_THRESHOLD)
+        self.assertEqual(ledger['next'], now + pr_bot.FAILURE_BACKOFF_FIRST)
+        self.assertFalse(ledger['posted'])
 
     def test_other_infrastructure_failures_back_off_without_a_comment(self):
         bot = self.bot_failing_with(pr_bot.Waiting('hash check has not finished'))

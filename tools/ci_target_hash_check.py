@@ -26,7 +26,7 @@ import giveup
 import pdb_types
 import lint_reconstruction as lint
 import compare
-from pecoff import CoffObject, Reject
+from pecoff import SCN_CNT_CODE, SCN_MEM_EXECUTE, STORAGE_STATIC, CoffObject, Reject
 from rva_headers import claimed_rvas, compact_claims
 from source_digest import STRICT_INCLUDE, include_closure
 import digest_v2
@@ -47,6 +47,9 @@ MAX_CLAIMS_PER_UNIT = 2000
 # Same pattern as cookbook_notes.NOTE_FILE (a test keeps them equal); that module pulls in POSIX-only imports
 # that this job's Windows runner cannot load.
 NOTE_FILE = re.compile(r'docs/cookbook-notes/[0-9a-f]{3,8}-[a-z0-9][a-z0-9-]{0,60}\.md\Z')
+# A row's reason when the symbol bound but its relocation layout differs from the published target's;
+# pr_bot.LAYOUT_DIFFERS repeats it (a test keeps them equal; the bot does not import this module).
+LAYOUT_DIFFERS = 'target-layout-differs'
 CI_INPUTS = ('data/target-hashes/', 'tools/toolchain/', 'tools/ci_', 'tools/verifier/toolsets.py',
              'tools/verifier/vs2015', 'tools/verifier/pinned/',
              'tools/target_hashes.py', 'tools/contrib.py', 'tools/contributor_standing.py',
@@ -452,6 +455,48 @@ def requests(tree, changed, known, work=None):
     return result
 
 
+# The compiler-generated static initialisers and teardowns verification.md (tier 1, item 1) admits.
+STATIC_HELPER = re.compile(r'\?\?__[EF].+@@YAXXZ')
+
+
+def static_helper(obj, symbol):
+    """(symbol, section) of an admitted static helper, or None when `symbol` is not one.
+
+    A helper is a static COFF function at offset zero of its own initialized executable code section that no
+    other function, external or static alias shares: the boundary compare_internal requires. Kept here, not in
+    target_hashes.py, whose source hash the published target-hash manifest pins.
+    """
+    matches = [s for s in obj.symbols.values() if s.name == symbol and s.section > 0]
+    if len(matches) != 1 or matches[0].storage != STORAGE_STATIC or not STATIC_HELPER.fullmatch(symbol):
+        return None
+    sym = matches[0]
+    sec = obj.section(sym.section)
+    if not (sym.kind == 0x20 and sym.value == 0 and sec.flags & SCN_CNT_CODE and sec.flags & SCN_MEM_EXECUTE
+            and sec.data is not None):
+        raise Reject('candidate-boundary-unsupported', 'static helper does not start its own code section')
+    if any(s.section == sym.section and s is not sym
+           and (s.is_function or s.storage == compare.STORAGE_EXTERNAL
+                or s.storage == STORAGE_STATIC and s.name != sec.name)
+           for s in obj.symbols.values()):
+        raise Reject('candidate-boundary-unsupported', 'static helper section holds another function or alias')
+    return sym, sec
+
+
+def candidate(blob, symbol, target):
+    """hashes.candidate, extended to the admitted static helpers with the same size, layout and hash checks."""
+    obj = CoffObject(blob)
+    found = static_helper(obj, symbol)
+    if found is None or target.get('extraction') == 'unmasked-unsupported':
+        return hashes.candidate(blob, symbol, target)
+    sym, section = found
+    if len(section.data) != target['size']:
+        return 'mismatch'
+    got = hashes.section_hash(hashes.resolve_self_branches(obj, sym, section))
+    if got['layout_sha256'] != target['layout_sha256']:
+        return 'no-target'
+    return 'hash-match' if got['normalized_sha256'] == target['normalized_sha256'] else 'mismatch'
+
+
 def matching_symbols(blob, target, claim=None):
     """Names of the object's functions whose normalized hash and layout equal the published target.
 
@@ -461,7 +506,8 @@ def matching_symbols(blob, target, claim=None):
     obj = CoffObject(blob)
     names = set()
     for sym in obj.symbols.values():
-        if sym.section > 0 and sym.storage == compare.STORAGE_EXTERNAL:
+        # externals, and the admitted static initialisers and teardowns (candidate() checks their boundary)
+        if sym.section > 0 and (sym.storage == compare.STORAGE_EXTERNAL or STATIC_HELPER.fullmatch(sym.name)):
             sec = obj.section(sym.section)
             if sec.data is not None and len(sec.data) == target['size']:
                 names.add(sym.name)
@@ -473,7 +519,7 @@ def matching_symbols(blob, target, claim=None):
     found = []
     for name in sorted(names):
         try:
-            if hashes.candidate(blob, name, target) == 'hash-match':
+            if candidate(blob, name, target) == 'hash-match':
                 found.append(name)
         except (ValueError, Reject):
             continue
@@ -608,7 +654,7 @@ def compile_requests(root, tree, requests_, bindir, work, manifest):
                 symbol = ref['symbol']
                 if claim and (claim.startswith('?') or claim == symbol):
                     if defines(built[key], claim):
-                        row['result'] = hashes.candidate(built[key], claim, target)
+                        row['result'] = candidate(built[key], claim, target)
                         symbols = [claim]
                     else:
                         row['result'], row['reason'] = 'mismatch', 'no-matching-function'
@@ -620,10 +666,13 @@ def compile_requests(root, tree, requests_, bindir, work, manifest):
                     elif claim and len(symbols) > 1:
                         row['reason'] = 'ambiguous-function-claim'
                 else:
-                    row['result'] = hashes.candidate(built[key], symbol, target)
+                    row['result'] = candidate(built[key], symbol, target)
                     symbols = [symbol]
                 if row['result'] == 'hash-match':
                     row['symbols'] = symbols
+                elif row['result'] == 'no-target':
+                    # Bound, but the relocation layout differs from the published target's (#2778).
+                    row['reason'] = LAYOUT_DIFFERS
                 row['source_sha256'] = tu_digest(tree, include_closure(tree, ref['unit']))
                 row['recipe_sha256'] = hashes.digest((root / ref['recipe']).read_bytes())
                 if toolset != toolsets.DEFAULT:

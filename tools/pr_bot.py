@@ -86,12 +86,16 @@ import verdicts  # noqa: E402
 import draft_bundle
 import giveup  # noqa: E402
 from contrib_publication import MAX_FUNCTIONS  # noqa: E402
+import leakgrep  # noqa: E402
 import lint_reconstruction  # noqa: E402
 import mapping_check  # noqa: E402
 import pr_claims  # noqa: E402
 import pr_autofix  # noqa: E402
 import pr_bot_deploy  # noqa: E402
 import rva_headers  # noqa: E402
+import source_digest  # noqa: E402
+import static_helper_task  # noqa: E402
+import pecoff  # noqa: E402
 import repo_slug  # noqa: E402
 import self_review  # noqa: E402
 
@@ -374,9 +378,58 @@ def stderr_tail(raw, limit=160):
     lines = [l.strip() for l in raw.decode(errors='replace').splitlines() if l.strip()]
     if not lines:
         return ''
-    text = re.sub(r'(?:[A-Za-z]:)?[\\/][^\s\'"]+', '<path>', lines[-1])
+    return safe_line(lines[-1], limit)
+
+
+def safe_line(text, limit=160):
+    """One line of the bot's own error text with host paths and long hex runs replaced, for a PR status."""
+    text = ' '.join(str(text).split())
+    text = re.sub(r'(?:[A-Za-z]:)?[\\/][^\s\'"]+', '<path>', text)
     text = re.sub(r'[0-9a-fA-F]{16,}', '<hex>', text)
     return text[:limit]
+
+
+# A tool's error line: `attempt: ...`, `export_pack.py: error: ...`, or a traceback's `KeyError: ...`.
+TOOL_ERROR_LINE = re.compile(r'[\w.-]+: \S')
+TOOL_ERROR_LIMIT = 600
+
+
+def tool_error_lines(stderr, stdout=b''):
+    """The failing tool's own error lines, not just its last stderr line.
+
+    `agent_advice.explain` ends every tool error with a `Next:` advice line, so the last line alone is that advice
+    and never the error. The error is the last `tool: message` line, read with what follows it (the advice). A tool
+    that wrote nothing to stderr (attempt's group listing) gives its last stdout line.
+    """
+    def lines_of(raw):
+        text = raw.decode(errors='replace') if isinstance(raw, bytes) else str(raw or '')
+        return [line.strip() for line in text.splitlines() if line.strip()]
+    lines = lines_of(stderr)
+    if not lines:
+        return lines_of(stdout)[-1:]
+    starts = [i for i, line in enumerate(lines) if TOOL_ERROR_LINE.match(line) and not line.startswith('Next: ')]
+    start = starts[-1] if starts else max(0, len(lines) - 2)
+    return lines[start:start + 4]
+
+
+def tool_error_text(stderr, stdout=b'', tree=None, limit=TOOL_ERROR_LIMIT, private=()):
+    """`tool_error_lines` as one leak-censored line for a PR status: paths under `tree` become repo-relative (they
+    name the unit or task at fault), any other absolute path and long hex runs are replaced, backticks are dropped
+    so the text stays one code span, and what leakgrep (with the `private` names) flags is censored.
+
+    Each line is censored on its own before the join, because leakgrep's rules are line-anchored: a disassembly
+    line after ` | ` no longer scans as one. The joined text is cut only after that, since a cut through a private
+    name leaves a piece the name list no longer matches; the cut text is scanned once more, because a cut can also
+    end a token where a rule's boundary now matches (`FUN_00aabbccz` cut to `FUN_00aabbcc`)."""
+    roots = set() if tree is None else {str(tree).rstrip('\\/'), Path(tree).as_posix().rstrip('/')}
+    out = []
+    for line in tool_error_lines(stderr, stdout):
+        for root in roots:
+            line = line.replace(root + '/', '').replace(root + '\\', '')
+        line = re.sub(r'(?:[A-Za-z]:[\\/]|~[\\/]|(?<![\w.~-])[\\/])[^\s\'"|]+', '<path>', line)
+        line = re.sub(r'[0-9a-fA-F]{16,}', '<hex>', line)
+        out.append(leakgrep.censor_line(line.replace('`', "'"), private))
+    return leakgrep.censor_line(' | '.join(out)[:limit], private)
 
 
 class Stop(Exception):
@@ -400,7 +453,17 @@ class HeadMoved(Waiting):
 
 
 class HostFailure(Stop):
-    """A verifier host did not complete a compare. Repeats of it on one head back off and are said once."""
+    """A verifier host did not complete a compare. Repeats of it on one head back off and are said on the PR.
+
+    `public` is the bot's own wording (stage, exit code, task name). `error` is the failing tool's own error text
+    as `Bot.publishable_error` gives it, with only the spans leakgrep flags censored, so the author can act on the
+    actual cause. The full message stays in the service log.
+    """
+
+    def __init__(self, message, public=None, error=None):
+        super().__init__(message)
+        self.public = message if public is None else public
+        self.error = error
 
 
 class GhFailure(Stop):
@@ -692,9 +755,36 @@ BREAKER_THRESHOLD = 3
 BOT_ERROR_COMMENT = ('The bot hit an internal error while checking this head. This is a fault in the bot, not a '
                      'finding about your PR, and nothing was merged. A maintainer agent will look; there is nothing '
                      'to change on your side, and a new push is checked again at once.')
-HOST_FAILURE_COMMENT = ('A verifier host did not complete the comparison of this head several times in a row. '
-                        'This is a fault of the bot\'s own machine, not a finding about the PR; nothing was merged. '
-                        'The bot retries with a growing delay, and re-checks at once on a new push.')
+HOST_FAILURE_COMMENT = ('A verifier host did not complete the comparison of this head several times in a row; '
+                        'nothing was merged. The error below is the failing tool\'s own (anything the leak scan flags '
+                        'is censored): it says whether the bot\'s machine or the PR is at fault. The bot retries '
+                        'with a growing delay, and re-checks at once on a new push.')
+# The same host failure this many times in a row on one head and bot revision stops its retries until a push or a
+# deploy, like the bot-error breaker: retrying forever with the same result only held the PR and its claim (#3048).
+HOST_BREAKER_THRESHOLD = FAILURE_THRESHOLD + 4
+HOST_BREAKER_COMMENT = ('A verifier host failed the comparison of this head the same way several times in a row, so '
+                        'this bot has stopped retrying it and given the PR back; nothing was merged. The error below '
+                        'is the failing tool\'s own (anything the leak scan flags is censored): it says whether the '
+                        'bot\'s machine or the PR is at fault. Another bot host may take it, a deploy of the bot '
+                        'retries it, and a new push is checked again at once.')
+
+
+def host_failure_text(comment, exc, record):
+    """A host-failure sticky that says why: the bot's own wording of the failure (`HostFailure.public`, host paths
+    and hashes removed), the failing tool's own error with leak-scan hits censored (`HostFailure.error`), how often
+    it happened in a row and, while the bot still retries, about when it tries next (#3048)."""
+    reason = safe_line(getattr(exc, 'public', None) or type(exc).__name__, 200).replace('`', "'")
+    lines = [comment, '', f'- Reason: `{reason}`']
+    error = getattr(exc, 'error', None)
+    if error:
+        # The tool's own words, leak-censored (`Bot.publishable_error`): what a reader needs to fix the cause.
+        lines.append(f'- Error: `{error}`')
+    lines.append(f'- Same failure {record["count"]} times in a row')
+    if comment == HOST_FAILURE_COMMENT:
+        at = time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime(record['next']))
+        # The claim is given back while backing off, so another bot host may take the PR before then.
+        lines.append(f'- Next try: about {at}, unless another bot host takes the PR first')
+    return '\n'.join(lines)
 
 
 def conflict_cleared(state, pr):
@@ -766,7 +856,8 @@ def failure_record(previous, signature, now, post=False):
 
     Identical failures count; a different one starts again. Below FAILURE_THRESHOLD the next tick retries,
     after it the delay doubles from FAILURE_BACKOFF_FIRST up to FAILURE_BACKOFF_CAP. `posted` stays set once
-    the failure has been said on the PR, so it is said once per signature.
+    the failure has been said on the PR. It records that the sticky exists and limits nothing: a host failure's
+    sticky is edited on every retry past FAILURE_THRESHOLD, so its count and next try stay current.
     """
     same = bool(previous) and previous.get('signature') == signature
     count = previous['count'] + 1 if same else 1
@@ -788,6 +879,20 @@ def error_signature(exc):
         if frames:
             label += f' @ {Path(frames[-1].filename).name}:{frames[-1].name}'
     return label
+
+
+def failure_signature(exc):
+    """The failure ledger's label for `exc`: equal labels count as the same failure in a row.
+
+    A host failure's message quotes up to TOOL_ERROR_LIMIT characters of the tool's own error, which can name a
+    temporary directory, a duration or a count that differ per run. Keyed on that, every run would start the count
+    again, and neither the backoff nor the host breaker would ever trip (#3048). So a host failure is labelled by
+    its own wording (`public`: stage, exit code, task) and its published error with numbers and hashes removed.
+    """
+    if not isinstance(exc, HostFailure):
+        return f'{type(exc).__name__}: {exc}'
+    error = re.sub(r'0x[0-9a-fA-F]+|\b[0-9a-fA-F]{7,40}\b|\d+', '#', exc.error) if exc.error else ''
+    return f'{type(exc).__name__}: {exc.public}' + (f' | {error}' if error else '')
 
 
 # `gh` subcommands that only read; every other `gh pr`, `gh issue`, `gh run`, `gh workflow` or `gh label` verb
@@ -1375,8 +1480,22 @@ COMPILE_FIX = ('the unit did not compile on the compare host, by an error or a t
                'compile it locally with the unit\'s recipe to see the error')
 REFERENCE_FIX = ('a reference in the function resolves to a different address than the game encodes (the other '
                  'bytes may match); check the global or callee it names')
+# The CI hash job bound the symbol but its relocation layout differs from the published target's inference
+# (#2778, #1403). A differing layout alone does not say whose side is wrong: a reference the source adds,
+# drops or changes in kind differs the same way. Only when host 2 matched the bytes is it a gap in the
+# target extraction (`layout`); otherwise the text names both causes (`layout-or-source`).
+LAYOUT_FIX = ('the CI hash check bound the function but cannot compare this relocation shape with the published '
+              'target (nothing was compared); host 2 matched the bytes, so this is a tooling gap, not your source: '
+              'a maintainer extends the target extraction and the bot re-checks')
+LAYOUT_OR_SOURCE_FIX = ('the CI hash check bound the function but its relocation layout differs from the published '
+                        'target\'s (nothing was compared): either a reference in the source differs from the game\'s '
+                        '(a call or global the game does not have, or one of another kind or at another offset) or '
+                        'the target extraction lacks this shape; compare the unit locally with its recipe, and if '
+                        'it matches there, file a tooling issue naming the function')
 CATEGORY_FIX = {'unbound': UNBOUND_FIX, 'include': INCLUDE_FIX, 'compile': COMPILE_FIX,
-                'reference': REFERENCE_FIX}
+                'reference': REFERENCE_FIX, 'layout': LAYOUT_FIX, 'layout-or-source': LAYOUT_OR_SOURCE_FIX}
+# ci_target_hash_check.LAYOUT_DIFFERS: the CI row's reason for a bound function whose layout differs.
+LAYOUT_DIFFERS = 'target-layout-differs'
 HOST_NAMES = {'host1': 'host 1 (CI hash check)', 'host2': 'host 2 (compiled and compared locally)'}
 
 
@@ -2773,7 +2892,10 @@ class Bot:
                 suffix = f' ({script}: {tail})' if tail else ''
             if name == 'gh':
                 raise self.gh_failure(result, env)
-            raise Stop(f'{name} failed{suffix}')
+            failed = Stop(f'{name} failed{suffix}')
+            # A caller that reports the failure on a PR (the pack export) quotes the tool's own error from these.
+            failed.stdout, failed.stderr = result.stdout, result.stderr
+            raise failed
         return result
 
     def gh_failure(self, result, env=None):
@@ -2966,6 +3088,25 @@ class Bot:
                                     for ref in (head, base))
         return self_review.expected_functions(texts)
 
+    REVIEWED_PATHS = ('reconstruction/', 'drafts/')
+
+    def touched(self, before, after):
+        """Reviewed paths that differ between two commits (None when git fails, which counts as touched)."""
+        diff = self.run(['git', 'diff', '--name-only', '--no-renames', before, after, '--',
+                         *self.REVIEWED_PATHS], check=False)
+        return None if diff.returncode else set(diff.stdout.decode().split())
+
+    def merge_keeps_pr_files(self, merge, ours, theirs):
+        """True when `merge` brings in the base branch and leaves every reviewed file the PR side had.
+
+        Each reviewed path in the merge must equal one parent: a path that differs from both was edited in the
+        merge or changed on both sides, which a reviewer has not seen. The second parent must be on origin/main, so
+        merging another branch never carries a review over unreviewed files."""
+        if self.run(['git', 'merge-base', '--is-ancestor', theirs, 'origin/main'], check=False).returncode:
+            return False
+        from_ours, from_theirs = self.touched(ours, merge), self.touched(theirs, merge)
+        return from_ours is not None and from_theirs is not None and not (from_ours & from_theirs)
+
     def self_review_rows(self, pr):
         pages = self.gh_json('api', '--paginate', '--slurp',
                              f'repos/{REPOSITORY}/issues/{pr["number"]}/comments?per_page=100', timeout=30)
@@ -2990,11 +3131,27 @@ class Bot:
                     self.run(['git', 'fetch', '--quiet', 'origin', f'pull/{number}/head'])
                 if self.run(['git', 'merge-base', '--is-ancestor', older, head], check=False).returncode:
                     return False
-                # Inspect each commit, so a reconstruction edit followed by a revert is still stale.
-                history = self.run(['git', 'log', '--format=', '--name-only', '--no-renames',
-                                    '--full-history', '--diff-merges=first-parent',
-                                    f'{older}..{head}', '--', 'reconstruction/', 'drafts/'], check=False)
-                return history.returncode == 0 and not history.stdout.strip()
+                # Inspect each commit on the PR's own line, so a reconstruction edit followed by a revert is still
+                # stale. A merge of the base branch carries the review when it changes none of the PR's own files:
+                # the bots merge main into a PR after publishing its target rows, and main's other units are not
+                # part of what was reviewed.
+                listed = self.run(['git', 'rev-list', '--first-parent', '--parents', f'{older}..{head}'],
+                                  check=False)
+                if listed.returncode:
+                    return False
+                for line in listed.stdout.decode().splitlines():
+                    if not line.strip():
+                        continue
+                    commit, *parents = line.split()
+                    if len(parents) == 2 and self.merge_keeps_pr_files(commit, *parents):
+                        continue
+                    if len(parents) not in (1, 2):
+                        return False
+                    # otherwise the commit's own change against its first parent, as before
+                    changed = self.touched(parents[0], commit)
+                    if changed is None or changed:
+                        return False
+                return True
 
         expected = ((lambda: self.self_review_expected(pr)) if self.config.get('require_self_review_coverage', True)
                     else None)
@@ -3490,6 +3647,18 @@ class Bot:
             raise Stop('leakgrep did not complete')
         return result.returncode == 1
 
+    def publishable_error(self, stderr, stdout=b''):
+        """The failing tool's own error for a PR status, with only what leakgrep flags censored.
+
+        A host-failure sticky that names only the stage and exit code cannot be acted on: exit 2 of the verifier
+        covers a missing unit source, a bad task, a runner or queue error and more. So the tool's own words are
+        shown. Every span a leakgrep rule or the private name list flags becomes `<rule-code>` and the rest of
+        the line stays, so a hit never hides the whole error.
+        """
+        text = tool_error_text(stderr, stdout, self.tree,
+                               private=leakgrep.load_private(self.root / '.local/leakgrep-private.txt'))
+        return text or 'the tool wrote no error text'
+
     def header_problems(self, base, head):
         """The compact-header problems of the units the PR adds or changes (tools/header_check.py).
 
@@ -3508,8 +3677,10 @@ class Bot:
         """
         import lint_reconstruction
         build = json.loads((self.tree / 'builds/target.json').read_text())['build_id']
+        # A draft under drafts/ is not a unit: the drafts and leak checks read it, and the unit lint would
+        # refuse its path (#1966).
         names = sorted(f['filename'] for f in files if f.get('status') != 'removed'
-                       and f['filename'].endswith(('.h', '.cpp')))
+                       and f['filename'].endswith(('.h', '.cpp')) and not draft_bundle.owner(f['filename']))
         found = [line for name in names for line in lint_reconstruction.lint_file(self.tree, name, build)]
         # The hash job's contributor intake also refuses R38-R40 in the files the PR changes; saying it here
         # puts the rule in the comment instead of leaving a host that produced no result.
@@ -3918,7 +4089,13 @@ class Bot:
             if host1.get(r) not in (None, 'pass', 'preexisting-fail'):
                 ci = rows.get(str(r)) or {}
                 reason = str(ci.get('reason') or '').partition('\n')[0]
-                row['host1'] = 'compile' if reason == 'compile-failed' else host_category(ci.get('result'))
+                if reason == 'compile-failed':
+                    row['host1'] = 'compile'
+                elif ci.get('result') == 'no-target' and reason == LAYOUT_DIFFERS:
+                    # Only host 2's byte match makes the layout gap ours; without it the source may differ.
+                    row['host1'] = 'layout' if host2.get(r) == 'pass' else 'layout-or-source'
+                else:
+                    row['host1'] = host_category(ci.get('result'))
             if host2.get(r) not in (None, 'pass', 'preexisting-fail'):
                 row['host2'] = mac.get(str(r)) or 'bytes differ'
             if row:
@@ -4161,6 +4338,33 @@ class Bot:
             shutil.copyfile(hints, retry / hints.name)
         return retry
 
+    def isolate_static_helper(self, task, info, fn):
+        """One-function internal task for `fn` when it is an admitted static initialiser or teardown, else None.
+
+        The task the pack export writes is external, and the legacy comparator refuses a static symbol, so
+        the helper is compared on its own through the internal boundary (tools/static_helper_task.py). The
+        unit's other functions stay in the task that binds them by name.
+        """
+        attempts = sorted((task / 'attempts').glob('[0-9]*'))
+        if not attempts or not (attempts[-1] / 'candidate.obj').is_file():
+            return None
+        blob = (attempts[-1] / 'candidate.obj').read_bytes()
+        rva = int(str(fn['rva']), 0)
+        try:
+            found = static_helper_task.find(self.tree, task, info, fn, blob)
+            if found is None:
+                return None
+            compiled = info['compiled']
+            revision = digest_v2.tu_digest(self.tree, source_digest.include_closure(self.tree, compiled))
+            retry = task.with_name(f'{task.name}-static-{rva:x}')
+            shutil.rmtree(retry, ignore_errors=True)
+            static_helper_task.build(self.tree, dict(info, task_id=retry.name), fn, found[0], blob, retry, revision,
+                                     static_helper_task.binding_config(self.tree, task), hints_from=task)
+        except (ValueError, OSError, KeyError, pecoff.Reject) as exc:
+            print(f'{stamp()} static helper 0x{rva:x} not isolated ({type(exc).__name__}: {str(exc)[:120]})', flush=True)
+            return None
+        return retry
+
     def compare_on_host(self, units, tag, before_attempts=None):
         build = json.loads((self.tree / 'builds/target.json').read_text())['build_id']
         lines, tasks = [], []
@@ -4177,7 +4381,7 @@ class Bot:
             # A task directory reused from an earlier compare keeps its attempt count, and the verifier
             # refuses a task whose attempt budget is spent (exit 5) however often it is asked again.
             shutil.rmtree(task, ignore_errors=True)
-            for retry in task.parent.glob(f'{task.name}-vftable-*'):
+            for retry in (*task.parent.glob(f'{task.name}-vftable-*'), *task.parent.glob(f'{task.name}-static-*')):
                 shutil.rmtree(retry, ignore_errors=True)
         progress = self.progress_of(tag)
         if progress:
@@ -4188,7 +4392,14 @@ class Bot:
                           'packs', listing, '--no-evidence-tables'], cwd=self.tree,
                          timeout=pack_export_timeout(len(lines)), own_group=True)
         except (Stop, subprocess.TimeoutExpired) as exc:
-            raise HostFailure(f'pack export did not complete ({type(exc).__name__}{": " + str(exc) if isinstance(exc, Stop) and str(exc) else ""})')
+            if isinstance(exc, subprocess.TimeoutExpired):
+                error = f'timed out after {exc.timeout:.0f} s'
+            elif getattr(exc, 'stderr', None) is not None:
+                error = self.publishable_error(exc.stderr, exc.stdout)
+            else:
+                error = self.publishable_error(str(exc))
+            raise HostFailure(f'pack export did not complete ({type(exc).__name__}{": " + str(exc) if isinstance(exc, Stop) and str(exc) else ""})',
+                              public=f'pack export did not complete ({type(exc).__name__})', error=error)
         if before_attempts:
             before_attempts()
         out, why = {}, {}
@@ -4230,15 +4441,17 @@ class Bot:
                 for future in futures:
                     future.cancel()
                 raise
-        retries = []
+        retries, helpers = [], []
         for task, done in zip(tasks, finished):
             code = done.returncode
             if code not in COMPARE_EXITS:
                 # The tool's own last line says why (a bad task row, a missing toolchain); without it every
                 # failure looks the same in the service log.
-                lines = [l for l in done.stderr.decode(errors='replace').splitlines() if l.strip()]
+                lines = tool_error_lines(done.stderr, done.stdout)
                 raise HostFailure(f'verifier host did not complete (exit {code}, {tid_of(task)}): '
-                           f'{(lines[-1] if lines else "no error text")[:200]}')
+                                  f'{" | ".join(lines)[:TOOL_ERROR_LIMIT] if lines else "no error text"}',
+                                  public=f'verifier host did not complete (exit {code}, {tid_of(task)})',
+                                  error=self.publishable_error(done.stderr, done.stdout))
             info = json.loads((task / 'task.json').read_text())
             if code in (REFUSED_INCLUDE_EXIT, COMPILE_FAILED_EXIT):
                 # Include and compile failures are findings about the unit and have no comparator report.
@@ -4263,6 +4476,8 @@ class Bot:
                     retry = self.isolate_vftable_compare(task, info, fn, report)
                     if retry:
                         retries.append((task, info, fn, rva, report_path, retry))
+                    elif (helper := self.isolate_static_helper(task, info, fn)):
+                        helpers.append((task, info, fn, rva, report_path, helper))
         if retries:
             if before_attempts:
                 before_attempts()
@@ -4272,17 +4487,49 @@ class Bot:
                 tried = pool.map(attempt, (retry for *_, retry in retries))
                 for (task, info, fn, rva, report_path, retry), done in zip(retries, tried):
                     if done.returncode not in COMPARE_EXITS:
-                        raise HostFailure(f'isolated verifier compare did not complete (exit {done.returncode}, {retry.name})')
+                        raise HostFailure(f'isolated verifier compare did not complete (exit {done.returncode}, {retry.name})',
+                                          error=self.publishable_error(done.stderr, done.stdout))
                     if done.returncode:
                         shutil.rmtree(retry)
                         continue
                     isolated = retry / 'attempts/001' / f'0x{rva:x}' / 'report.json'
                     try:
-                        passed = json.loads(isolated.read_text()).get('result') == 'pass'
+                        report = json.loads(isolated.read_text())
                     except (OSError, ValueError):
-                        passed = False
-                    if not passed:
-                        raise HostFailure(f'isolated verifier compare returned no pass ({retry.name})')
+                        raise HostFailure(f'isolated verifier compare wrote no report ({retry.name})') from None
+                    if report.get('result') != 'pass':
+                        # A finished comparison that did not pass is a result about the unit, not a host fault
+                        # (#3048): it stays this function's failure, with the isolated compare's own reason.
+                        why[rva] = host_category(report.get('reason') or 'differs')
+                        shutil.rmtree(retry, ignore_errors=True)
+                        continue
+                    # The isolated task owns this function's evidence for review and record building.
+                    info['functions'].remove(fn)
+                    (task / 'task.json').write_text(json.dumps(info, indent=2) + '\n')
+                    report_path.rename(report_path.with_name('grouped-report.json'))
+                    out[rva] = 'pass'
+                    del why[rva]
+        if helpers:
+            if before_attempts:
+                before_attempts()
+            if progress:
+                progress.begin('compare-static-helpers', len(helpers))
+            with ThreadPoolExecutor(max_workers=workers) as pool:
+                tried = pool.map(attempt, (retry for *_, retry in helpers))
+                for (task, info, fn, rva, report_path, retry), done in zip(helpers, tried):
+                    if done.returncode not in COMPARE_EXITS:
+                        raise HostFailure(f'static helper compare did not complete (exit {done.returncode}, {retry.name})',
+                                          error=self.publishable_error(done.stderr, done.stdout))
+                    isolated = retry / 'attempts/001' / f'0x{rva:x}' / 'report.json'
+                    try:
+                        report = json.loads(isolated.read_text())
+                    except (OSError, ValueError):
+                        report = {}
+                    if report.get('result') != 'pass':
+                        # The helper's own reason replaces the external boundary's, which says nothing about it.
+                        why[rva] = host_category(report.get('reason') or 'differs')
+                        shutil.rmtree(retry, ignore_errors=True)
+                        continue
                     # The isolated task owns this function's evidence for review and record building.
                     info['functions'].remove(fn)
                     (task / 'task.json').write_text(json.dumps(info, indent=2) + '\n')
@@ -4449,7 +4696,15 @@ class Bot:
         return found
 
     def latest_hash_run(self, head, unusable=()):
-        return self.latest_check_run(head, HASH_CHECKS, unusable)
+        """The newest `hash` run on the head that ran. A job its `if:` skipped (the head was a draft, pr-check.yml)
+        compiled nothing and says nothing about the head: until the run that marking the PR ready starts is
+        listed, the head has no run yet, rather than a finished run without a result to probe or count as failed."""
+        unusable = set(unusable)
+        while True:
+            run = self.latest_check_run(head, HASH_CHECKS, unusable)
+            if not run or run.get('conclusion') != 'skipped':
+                return run
+            unusable.add(run.get('id', run.get('details_url')))
 
     def latest_check_run(self, head, names, unusable=()):
         """The newest check run of that name on the head, from every page: a head with many checks spills past page one."""
@@ -4597,6 +4852,13 @@ class Bot:
 
     def bind_unit_map(self, task, info, wanted):
         """The task's info with its unit symbol map on disk, binding it again when the map is gone; None if bind fails."""
+        if static_helper_task.is_internal(info):
+            # An isolated static helper binds no function by name; its private map was keyed when it was
+            # built, and only its immutable copy has to exist for the record.
+            try:
+                return static_helper_task.freeze_map(self.tree, task)
+            except (ValueError, OSError, KeyError):
+                return None
         symbols = str(info.get('symbols', ''))
         # A rebuilt tree drops untracked unit maps, so a task bound earlier must bind again.
         if symbols.startswith('reports/') and record_store.is_file(self.tree / symbols):
@@ -4813,7 +5075,9 @@ class Bot:
 
         A head whose infrastructure keeps failing the same way is not retried every tick: after
         FAILURE_THRESHOLD identical failures it backs off with a growing delay, and a verifier failure is
-        said once on the PR. A `gh` failure is raised unrecorded, since it belongs to the bot's backoff.
+        said on the PR in one sticky, edited on each retry. HOST_BREAKER_THRESHOLD identical verifier failures
+        block the head until a push or a deploy. A `gh` failure is raised unrecorded, since it belongs to the
+        bot's backoff.
         """
         number, head = pr['number'], pr['headRefOid']
         directory = self.work / ('dry' if self.dry_run else 'state')
@@ -4822,7 +5086,15 @@ class Bot:
                 return None
             if self.already_rejected(pr) or self.bot_error_blocked(pr):
                 return None
-            ledger = State(directory, number, head).get('failure')
+            state = State(directory, number, head)
+            if state.get('blocked') == 'bot-error':
+                # Blocked under an older revision: a deploy runs it again at once with fresh counts, so one more
+                # failure of any kind does not trip a breaker at once. Left in place, the block would hold again as
+                # soon as count_error saved the new revision.
+                state.drop('blocked')
+                state.drop('bot_error')
+                state.drop('failure')
+            ledger = state.get('failure')
             if ledger and ledger.get('next', 0) > (now if now is not None else time.time()):
                 return None
             try:
@@ -4831,13 +5103,34 @@ class Bot:
                 raise
             except Stop as exc:
                 state = State(directory, number, head)  # process may have rewritten it
-                record = failure_record(state.get('failure'), f'{type(exc).__name__}: {exc}',
-                                        now if now is not None else time.time())
-                if (isinstance(exc, HostFailure) and record['count'] >= FAILURE_THRESHOLD and not record['posted']
-                        and not self.dry_run):
+                previous = state.get('failure')
+                at = now if now is not None else time.time()
+                record = failure_record(previous, failure_signature(exc), at)
+                if isinstance(exc, HostFailure) and record['count'] >= FAILURE_THRESHOLD and not self.dry_run:
                     meta = dict(head=head, kind='host-failure',
                                 code=(self.code_sha if self.code_sha != 'unknown' else None))
-                    self.say(number, sticky_body(head, HOST_FAILURE_COMMENT, meta=meta))
+                    if record['count'] >= HOST_BREAKER_THRESHOLD:
+                        # Stop retrying the same result; release_idle_claims then gives the PR back (#3048). The
+                        # block alone holds the head on this revision, so the backoff is cleared: a deploy retries
+                        # it at once instead of after the last delay.
+                        record['next'] = at
+                        state.set('failure', record)
+                        state.set('bot_error', dict(signature=error_signature(exc), count=record['count'],
+                                                    code=self.code_sha))
+                        state.set('blocked', 'bot-error')
+                        print(f'{stamp()} pr {number}: BLOCKED host-failure head {head[:8]} after {record["count"]} '
+                              f'identical failures, no more retries until a new head or a deploy: {exc}',
+                              file=sys.stderr, flush=True)
+                        try:
+                            self.say(number, sticky_body(head, host_failure_text(HOST_BREAKER_COMMENT, exc, record),
+                                                         meta=meta))
+                        except (Stop, subprocess.SubprocessError, OSError):
+                            pass  # the block stands; the comment is only a courtesy
+                        return None
+                    # Said on every retry past the threshold, so the count and the next try stay current. The ledger
+                    # is saved first: a failed comment write must not lose the count, or the breaker never trips.
+                    state.set('failure', record)
+                    self.say(number, sticky_body(head, host_failure_text(HOST_FAILURE_COMMENT, exc, record), meta=meta))
                     record['posted'] = True
                 state.set('failure', record)
                 if not isinstance(exc, (HostFailure, Waiting)) and self.count_error(pr, state, exc):
@@ -5582,7 +5875,7 @@ class Bot:
         """([failed job names]) from the head's `check` and `hash` runs; a missing or running one is a retry."""
         failed = []
         for names in (CHECK_JOBS, HASH_CHECKS):
-            run = self.latest_check_run(head, names)
+            run = self.latest_hash_run(head) if names is HASH_CHECKS else self.latest_check_run(head, names)
             if run is None:
                 self.approve_pending(head)
                 raise Stop(f'{names[0]} check has no run on this head yet')
@@ -6212,7 +6505,7 @@ class Bot:
         """{unit .cpp: {rva}} the changed units' headers claim, before any is checked against the target rows."""
         units = {}
         for item in files:
-            if item.get('status') == 'removed':
+            if item.get('status') == 'removed' or draft_bundle.owner(item['filename']):
                 continue
             cpp = item['filename'].rsplit('.', 1)[0] + '.cpp'
             if not (self.tree / cpp).is_file():
@@ -7124,17 +7417,37 @@ def pollable(prs, maintainers):
             and pr['baseRefName'] == 'main' and not pr['isDraft']]
 
 
-def release_idle_claims(bot, prs, directory, inflight, leak_policy, gh):
-    """Give back the claim on every PR the bot has finished with and that now waits on its author.
+def idle_on_failure(bot, pr, state, now):
+    """True when the bot holds this head but is doing nothing with it: blocked by the breaker, or waiting out the
+    backoff after repeated identical host failures (#3048).
+
+    Kept, such a claim only stops the other bot from trying a host that may work, and counts against this bot's
+    claim cap. The poll takes the claim again when the retry is due. A backoff on a `Waiting` (the hash run, a red
+    main, a paused reviewer) keeps its claim: another host would wait on the same thing, and taking the head over
+    would only repeat the compare this bot has already run.
+    """
+    blocked = getattr(bot, 'bot_error_blocked', None)
+    if blocked is not None and blocked(pr):
+        return True
+    ledger = state.get('failure') or {}
+    return (str(ledger.get('signature', '')).startswith(f'{HostFailure.__name__}:')
+            and ledger.get('count', 0) >= FAILURE_THRESHOLD and ledger.get('next', 0) > now)
+
+
+def release_idle_claims(bot, prs, directory, inflight, leak_policy, gh, now=None):
+    """Give back the claim on every PR the bot has finished with or is not working on.
 
     A head that is settled (a conflict, a failed precheck, a leak or a review finding all end there) needs
     nothing from the bot until the author pushes, so its claim only eats into the operator's cap and starves
     intake of PRs that do need work. The author's push makes the head unsettled and the normal path claims it
-    again. Returns the released PR numbers; a gh failure stops the pass and backs the bot off.
+    again. A head blocked by the breaker, or backing off after repeated identical failures (`idle_on_failure`),
+    is given back too, so another bot host can try it. Returns the released PR numbers; a gh failure stops the
+    pass and backs the bot off.
     """
     released = []
     if bot.dry_run or bot.pr_claims is None:
         return released
+    now = time.time() if now is None else now
     for pr in prs:
         number = pr['number']
         if number in inflight or not any(pr_claims.login(who) == bot.login for who in pr.get('assignees') or []):
@@ -7142,7 +7455,7 @@ def release_idle_claims(bot, prs, directory, inflight, leak_policy, gh):
         state = State(directory, number, pr['headRefOid'])
         is_newer = getattr(bot, 'code_is_newer', None)
         if state.get('merged') or not (settled(state, pr, bot.code_sha, leak_policy, is_newer=is_newer)
-                                       or bot.already_rejected(pr)):
+                                       or bot.already_rejected(pr) or idle_on_failure(bot, pr, state, now)):
             continue
         try:
             if bot.pr_claims.release(number, missing_ok=True):
@@ -7153,7 +7466,7 @@ def release_idle_claims(bot, prs, directory, inflight, leak_policy, gh):
                   f'for {delay:.0f}s', file=sys.stderr, flush=True)
             break
     if released:
-        print(f'{stamp()} poll: released {len(released)} claim(s) on PRs waiting for their author: '
+        print(f'{stamp()} poll: released {len(released)} claim(s) on PRs this bot is not working on: '
               + ', '.join(f'#{n}' for n in released), flush=True)
     return released
 
