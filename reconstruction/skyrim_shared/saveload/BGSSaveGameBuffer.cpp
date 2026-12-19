@@ -1,10 +1,65 @@
 // Source exposure: mixed (names and declarations from community headers; the listing of the pinned
 // image).
+// Code origin: original reconstruction from the pinned image listing
 // Adapted bodies: none.
+// 0x639f80 BGSSaveGameBuffer::SaveBlock16
+// 0x63a250 BGSSaveGameBuffer::dtor_deleting
+// CI hash: 0x63a250 ??_GBGSSaveGameBuffer@@UEAAPEAXI@Z
 // 0x63a2e0 BGSSaveGameBuffer::GetActor
 // 0x63a2f0 BGSSaveGameBuffer::GetForm
 // 0x63a300 BGSSaveGameBuffer::GetReference
+// 0x5e9cd0 BGSSaveGameBuffer::Function5e9cd0
+// 0x63ffa0 BGSSaveGameBuffer::sub_1405A06B0
+// 0x5bc0d0 BGSSaveGameBuffer::Function5bc0d0
+// 0x738f60 BGSSaveGameBuffer::sub_1406926E0
+// 0x639cd0 BGSSaveGameBuffer::SaveVariable
+// 0x639b90 BGSSaveGameBuffer::Function639b90
+// 0x9a3a80 BGSSaveGameBuffer::sub_1408EB9B0
+// 0x854fa0 BGSSaveGameBuffer::sub_1407A9300
 #include "BGSSaveGameBuffer.h"
+
+#include <cstring>
+#include <intrin.h>
+
+// Returns one buffer's storage to the memory manager. noexcept: the inlined body keeps its own
+// terminate exception state, the shape the destructors below were built with.
+static void ReleaseMemory(void* a_memory) noexcept
+{
+    if (g_memoryManagerState != 2)
+    {
+        g_memoryManager.EnsureInit(&g_memoryManagerState);
+    }
+    MemoryFree(&g_memoryManager, a_memory, 0);
+}
+
+// Releases the save buffer's storage through the memory manager, then clears it.
+BGSSaveGameBuffer::~BGSSaveGameBuffer()
+{
+    void* memory = buffer;
+    ReleaseMemory(memory);
+    buffer = nullptr;
+}
+
+// Builds a sixteen-byte block, makes room for it past the current position, appends it unless the
+// save manager suppresses payload bytes, and advances the position past the block.
+void BGSSaveGameBuffer::SaveBlock16()
+{
+    Block16 block;
+    ProduceBlock16(&block);
+    const std::uint32_t position = bufferPosition;
+    ExpandBuffer(position + static_cast<std::uint32_t>(sizeof(block)));
+    if (!gSaveManager639f80->skipPayload)
+    {
+        // Unaligned SIMD load keeps the opaque sixteen-byte block as one value.
+        const __m128 value = _mm_loadu_ps(block.words);
+        // Unaligned SIMD store writes the block at the current position.
+        _mm_storeu_ps(reinterpret_cast<float*>(static_cast<std::uint8_t*>(buffer) + position), value);
+    }
+    if (position + static_cast<std::uint32_t>(sizeof(block)) > bufferPosition)
+    {
+        bufferPosition = position + static_cast<std::uint32_t>(sizeof(block));
+    }
+}
 
 // GetActor: the target returns a null pointer.
 Actor* BGSSaveGameBuffer::GetActor()
@@ -23,3 +78,146 @@ TESObjectREFR* BGSSaveGameBuffer::GetReference()
 {
     return nullptr;
 }
+
+// 0x5e9cd0: saves the first record, the global map's entries and the tail singleton's field.
+void BGSSaveGameBuffer::Function5e9cd0()
+{
+    SaveData3(gSaveFirstRecord, 0);
+
+    SaveEntryMap* map = gSaveEntryMap;
+    SaveEntryArray* entries = &map->entries;
+    std::uint32_t count = entries ? map->count : 0;
+    SaveVariable(count);
+
+    for (std::uint32_t i = 0; i < count; ++i)
+    {
+        SaveData3(entries->At(i), 0);
+    }
+
+    GetSaveTailSingleton()->Save(this);
+}
+
+// 0x63ffa0: saves one record, then every non-null element of the map it points to.
+void BGSSaveGameBuffer::sub_1405A06B0(SaveList* a_list)
+{
+    if (a_list->map)
+    {
+        SaveData3(a_list->map, 0);
+        SaveDataEndian(a_list->field8, 4, 4, 0);
+
+        std::uint32_t count = a_list->map->count;
+        SaveVariable(count);
+
+        for (std::uint32_t i = 0; i < count; ++i)
+        {
+            SaveElement* element = a_list->map->At(i);
+            if (element)
+            {
+                element->Save(this);
+            }
+        }
+    }
+}
+
+// 0x5bc0d0: saves a source record's header, a check flag, a nested value, then a size-patched block.
+void BGSSaveGameBuffer::Function5bc0d0(SaveSource* a_source)
+{
+    SaveData3(a_source->field40, 0);
+
+    bool hasSomething = HasSomething(a_source->field40, a_source->field48);
+    SaveDataEndian(&hasSomething, 1, 1, 0);
+
+    SaveVariable(a_source->field48->value->fieldC0);
+
+    std::uint32_t position = BeginBlock();
+    std::uint32_t start = bufferPosition;
+    a_source->SaveTo(this);
+    PatchVariable(bufferPosition - start, position);
+}
+
+// 0x738f60: saves an entry count, then for each entry a callback value and the entry itself.
+void BGSSaveGameBuffer::sub_1406926E0(SaveRecord* a_record, std::uint32_t (*a_callback)(std::uint32_t))
+{
+    std::uint32_t count = a_record->count;
+    SaveDataEndian(&count, 4, 4, 0);
+
+    for (std::uint32_t i = 0; i < count; ++i)
+    {
+        std::uint32_t value = a_callback(i);
+        SaveDataEndian(&value, 4, 4, 0);
+        SaveRecordEntry* entry = &a_record->entries[i];
+        SaveDataEndian(&entry->value, 4, 4, 0);
+        SaveDataEndian(&entry->flag, 1, 1, 0);
+    }
+}
+
+// 0x1907D18: message logged when a variable-length value does not fit the four-byte encoding.
+extern const char gSaveVariableError[];
+
+// 0x639cd0: writes a variable-length value; the low two bits select the payload width.
+void BGSSaveGameBuffer::SaveVariable(std::uint32_t a_value)
+{
+    if (a_value < 0x40)
+    {
+        std::uint8_t encoded = static_cast<std::uint8_t>(a_value << 2);
+        SaveBytes(&encoded, 1);
+    }
+    else if (a_value < 0x4000)
+    {
+        std::uint16_t encoded = static_cast<std::uint16_t>((a_value << 2) | 1);
+        SaveBytes(&encoded, 2);
+    }
+    else if (a_value < 0x40000000)
+    {
+        std::uint32_t encoded = (a_value << 2) | 2;
+        SaveBytes(&encoded, 4);
+    }
+    else
+    {
+        LogLoadGameError(gSaveVariableError);
+    }
+}
+
+// 0x639b90: saves a two-byte length followed by the string bytes.
+void BGSSaveGameBuffer::Function639b90(const char* a_string)
+{
+    const std::uint16_t length = a_string
+        ? static_cast<std::uint16_t>(std::strlen(a_string))
+        : 0;
+
+    SaveBytes(&length, sizeof(length));
+    if (length)
+    {
+        SaveBytes(a_string, length);
+    }
+}
+
+// 0x9a3a80: saves three global pointer arrays.
+void BGSSaveGameBuffer::sub_1408EB9B0()
+{
+    SaveArray(gSaveArrayA);
+    SaveArray(gSaveArrayB);
+    SaveArray(gSaveArrayC);
+}
+
+// 0x854fa0: saves a reference id, and for a first-time reference its value and registration.
+void BGSSaveGameBuffer::sub_1407A9300(SaveRefObject* a_ref)
+{
+    std::uint32_t id = static_cast<std::uint32_t>(reinterpret_cast<std::uintptr_t>(a_ref));
+    BSInlineHost855420 holder = {};
+    if (a_ref)
+    {
+        if (!FindSaveId(tSaveIdTable, a_ref))
+        {
+            id |= 1;
+            SaveDataEndian(&id, 4, 4, 0);
+            std::uint32_t value = a_ref->virt10();
+            SaveDataEndian(&value, 4, 4, 0);
+            RegisterSaveId(tSaveIdTable, id & ~1u, a_ref);
+            a_ref->virt18(this);
+            return;
+        }
+    }
+    SaveDataEndian(&id, 4, 4, 0);
+}
+
