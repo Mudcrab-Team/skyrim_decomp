@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0x5d0880 ActiveEffectFactory::AutoAERegistrar::AutoAERegistrar
 // Adapted bodies: none
-#include "FreeFunction_5d0880.h"
+#include "ActiveEffectFactory_5d0880.h"
 
 void* g_factoryTable0[48];
 void* g_factoryTable1[48];
