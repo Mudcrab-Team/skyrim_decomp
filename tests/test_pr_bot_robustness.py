@@ -375,6 +375,28 @@ class AttemptTests(WorkDir):
         self.fail_until_blocked(bot, now=state.get('failure')['next'] + 1, already=1)
         self.assertTrue(bot.bot_error_blocked(PR))
 
+    def test_after_a_deploy_one_unexpected_error_does_not_block_the_head_again(self):
+        # The stale block is cleared before the run, not only on a Stop: left in place, count_error saving the new
+        # revision would make it hold again after one error, under the BREAKER_THRESHOLD count.
+        bot = self.bot_failing_with(pr_bot.HostFailure('verifier host timed out (t-0)'))
+        bot.code_sha_cache = 'a' * 40
+        bot.code_is_newer = lambda old: bool(old) and old != bot.code_sha
+        now = self.fail_until_blocked(bot)
+        bot.code_sha_cache = 'b' * 40  # a deploy
+
+        def process(pr, base=None):
+            bot.runs += 1
+            raise RuntimeError('a bug in the bot')
+        bot.process = process
+        with self.assertRaises(RuntimeError):
+            bot.attempt(PR, now=now)
+        self.assertFalse(bot.bot_error_blocked(PR))
+        state = pr_bot.State(self.work / 'state', 7, HEAD)
+        self.assertEqual(state.get('bot_error')['count'], 1)
+        self.assertIsNone(state.get('failure'))
+        with self.assertRaises(RuntimeError):
+            bot.attempt(PR, now=now)  # still run, not held by the old block
+
     def test_a_failed_sticky_write_still_counts_the_failure(self):
         # The count must survive a gh failure on the comment, or a head whose sticky cannot be written never
         # reaches the breaker and its compare reruns at the same count.

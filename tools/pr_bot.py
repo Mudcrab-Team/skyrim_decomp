@@ -727,9 +727,10 @@ def host_failure_text(comment, exc, record):
     about when it tries next (#3048)."""
     reason = safe_line(getattr(exc, 'public', None) or type(exc).__name__, 200).replace('`', "'")
     lines = [comment, '', f'- Reason: `{reason}`', f'- Same failure {record["count"]} times in a row']
-    if comment is HOST_FAILURE_COMMENT:
+    if comment == HOST_FAILURE_COMMENT:
         at = time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime(record['next']))
-        lines.append(f'- Next try: about {at}')
+        # The claim is given back while backing off, so another bot host may take the PR before then.
+        lines.append(f'- Next try: about {at}, unless another bot host takes the PR first')
     return '\n'.join(lines)
 
 
@@ -802,7 +803,8 @@ def failure_record(previous, signature, now, post=False):
 
     Identical failures count; a different one starts again. Below FAILURE_THRESHOLD the next tick retries,
     after it the delay doubles from FAILURE_BACKOFF_FIRST up to FAILURE_BACKOFF_CAP. `posted` stays set once
-    the failure has been said on the PR, so it is said once per signature.
+    the failure has been said on the PR. It records that the sticky exists and limits nothing: a host failure's
+    sticky is edited on every retry past FAILURE_THRESHOLD, so its count and next try stay current.
     """
     same = bool(previous) and previous.get('signature') == signature
     count = previous['count'] + 1 if same else 1
@@ -4962,7 +4964,9 @@ class Bot:
 
         A head whose infrastructure keeps failing the same way is not retried every tick: after
         FAILURE_THRESHOLD identical failures it backs off with a growing delay, and a verifier failure is
-        said once on the PR. A `gh` failure is raised unrecorded, since it belongs to the bot's backoff.
+        said on the PR in one sticky, edited on each retry. HOST_BREAKER_THRESHOLD identical verifier failures
+        block the head until a push or a deploy. A `gh` failure is raised unrecorded, since it belongs to the
+        bot's backoff.
         """
         number, head = pr['number'], pr['headRefOid']
         directory = self.work / ('dry' if self.dry_run else 'state')
@@ -4971,7 +4975,15 @@ class Bot:
                 return None
             if self.already_rejected(pr) or self.bot_error_blocked(pr):
                 return None
-            ledger = State(directory, number, head).get('failure')
+            state = State(directory, number, head)
+            if state.get('blocked') == 'bot-error':
+                # Blocked under an older revision: a deploy runs it again at once with fresh counts, so one more
+                # failure of any kind does not trip a breaker at once. Left in place, the block would hold again as
+                # soon as count_error saved the new revision.
+                state.drop('blocked')
+                state.drop('bot_error')
+                state.drop('failure')
+            ledger = state.get('failure')
             if ledger and ledger.get('next', 0) > (now if now is not None else time.time()):
                 return None
             try:
@@ -4980,13 +4992,7 @@ class Bot:
                 raise
             except Stop as exc:
                 state = State(directory, number, head)  # process may have rewritten it
-                # A head blocked under an older revision runs again after a deploy; its count starts afresh, so
-                # one more failure does not trip the host breaker at once.
                 previous = state.get('failure')
-                if state.get('blocked') == 'bot-error':
-                    previous = None
-                    state.drop('blocked')
-                    state.drop('bot_error')
                 at = now if now is not None else time.time()
                 record = failure_record(previous, f'{type(exc).__name__}: {exc}', at)
                 if isinstance(exc, HostFailure) and record['count'] >= FAILURE_THRESHOLD and not self.dry_run:
