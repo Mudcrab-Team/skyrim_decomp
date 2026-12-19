@@ -1,4 +1,5 @@
 """The progress picture is deterministic, matches the tracked data and never shows an unnamed percentage."""
+from collections import Counter
 from html import escape
 from pathlib import Path
 import re
@@ -29,15 +30,27 @@ class ProgressSvgTests(unittest.TestCase):
             cls.svg = gen.render(ROOT)
             cls.map = gen.render_map(ROOT)
 
-    def test_the_tracked_map_covers_every_inventory_function(self):
-        self.assertIsNotNone(self.scope['map'], 'data/scope-map.json is missing')
-        self.assertEqual(self.scope['map']['build_id'], self.progress['target_build_id'])
-        find = gen.bucket_of(self.scope['map'])
-        self.assertTrue(all(find(fn['rva']) is not None for fn in self.progress['functions']))
-        # The map and the scope file describe one table: every area total is the map's count of that area.
-        areas = {gen.area_of(b) for b in self.scope['map']['buckets']}
+    def test_the_tracked_map_and_the_scope_file_describe_one_table(self):
+        smap = self.scope['map']
+        self.assertIsNotNone(smap, 'data/scope-map.json is missing')
+        self.assertEqual(smap['build_id'], self.progress['target_build_id'])
+        per_area = Counter()
+        for bucket, n in zip(smap['buckets'], smap['functions']):
+            per_area[gen.area_of(bucket)] += n
         for block in self.scope['areas']['blocks']:
-            self.assertIn(block['id'], areas)
+            self.assertEqual(per_area[block['id']], block['functions'], block['id'])
+        cats = {c['id']: c['functions'] for c in self.scope['categories']}
+        for kind, cat in (('static-initializer', 'init'), ('teardown', 'teardown'), ('eh-funclet', 'funclets'),
+                          ('thunk', 'thunks')):
+            self.assertEqual(per_area[kind], cats[cat], kind)
+        # Inside the denominator: the areas, the generated groups and the import thunks, nothing else.
+        den = self.scope['denominators']['functions_excluding_funclets_and_thunks']
+        inside = sum(n for b, n in per_area.items() if b not in gen.OUTSIDE_DENOMINATOR)
+        self.assertEqual(inside, den['functions'])
+        # Every inventory function falls in a run. A function the table lacks would take the previous run's
+        # bucket; the inventory is built from the same table, so that is not checked here.
+        find = gen.bucket_of(smap)
+        self.assertTrue(all(find(fn['rva']) is not None for fn in self.progress['functions']))
 
     def test_bucket_of_reads_the_runs(self):
         find = gen.bucket_of(dict(buckets=['a', 'static-initializer', 'forms/TESNPC'], runs=[[16, 0], [16, 1], [8, 2]]))
@@ -57,14 +70,70 @@ class ProgressSvgTests(unittest.TestCase):
         self.assertEqual((st['matched'], st['matched_in'], st['matched_in_bytes'], st['mapped_in']), (5, 4, 120, 1))
         self.assertEqual(st['outside'], {'thunk': 1})
         self.assertEqual(st['by_area'], {'other': 1, 'static-initializer': 1, 'thunk': 1, 'havok': 1, 'forms': 1})
-        scope = dict(categories=[
-            dict(treatment='in_scope', label='Game', functions=10, bytes=1000, basis='estimated'),
-            dict(treatment='out_of_scope', label='Havok', functions=10, bytes=1000, basis='estimated'),
-            dict(treatment='separate', label='Static initializers', functions=10, bytes=1000, basis='measured')])
-        groups = {g['treatment']: g for g in gen.scope_groups(scope, st)}
-        self.assertEqual({t: (g['accepted'], g['accepted_bytes']) for t, g in groups.items()},
-                         {'in_scope': (2, 60), 'out_of_scope': (2, 45), 'separate': (1, 20)})
-        self.assertEqual((groups['in_scope']['mapped'], groups['in_scope']['mapped_bytes']), (1, 7))
+        groups = {g['id']: g for g in gen.segments(self.small_scope(), st)}
+        self.assertEqual({k: (g['accepted'], g['accepted_bytes']) for k, g in groups.items()},
+                         {'game': (2, 60), 'unknown': (0, 0), 'middleware': (1, 40), 'generated': (1, 20), 'rest': (0, 0)})
+        self.assertEqual((groups['game']['mapped'], groups['game']['mapped_bytes']), (1, 7))
+        self.assertEqual(gen.outside_note(st), '; outside it: 1 accepted thunk')
+
+    @staticmethod
+    def small_scope():
+        blocks = [dict(id='forms', label='Forms', treatment='in_scope', functions=100, bytes=1000),
+                  dict(id='other', label='Other', treatment='in_scope', functions=50, bytes=500),
+                  dict(id='unattributed', label='No class known', treatment='in_scope', functions=300, bytes=3000),
+                  dict(id='havok', label='Havok', treatment='out_of_scope', functions=40, bytes=400)]
+        return dict(areas=dict(blocks=blocks),
+                    denominators=dict(functions_excluding_funclets_and_thunks=dict(functions=520, bytes=5205)),
+                    categories=[dict(id='init', label='Static initializers', functions=20, bytes=200, basis='measured'),
+                                dict(id='teardown', label='Static teardown', functions=5, bytes=100, basis='measured'),
+                                dict(id='game', label='Ordinary game code', functions=400, bytes=4000,
+                                     basis='estimated')])
+
+    def test_segments_partition_the_denominator_and_name_unknown_buckets_apart(self):
+        groups = gen.segments(self.small_scope())
+        self.assertEqual([(g['id'], g['functions'], g['bytes']) for g in groups],
+                         [('game', 150, 1500), ('unknown', 300, 3000), ('middleware', 40, 400),
+                          ('generated', 25, 300), ('rest', 5, 5)])
+        scope = self.small_scope()
+        for bucket, segment in (('forms/TESNPC', 'game'), ('unattributed', 'unknown'), ('havok', 'middleware'),
+                                ('teardown', 'generated'), ('import-thunk', 'rest'), ('a-new-kind', 'rest'),
+                                ('thunk', None), ('eh-funclet', None), ('outside-text', None)):
+            self.assertEqual(gen.segment_of(bucket, scope), segment, bucket)
+        st = dict(outside=Counter({'thunk': 2, 'eh-funclet': 1}))
+        self.assertEqual(gen.outside_note(st), '; outside it: 1 accepted EH funclet, 2 accepted thunks')
+        self.assertEqual(gen.outside_note(dict(outside=Counter())), '')
+
+    def test_a_fill_never_passes_its_track_even_at_the_minimum_width(self):
+        for whole, parts in ((1000, ((1, gen.GREEN), (1, gen.AMBER))), (10, ((9, gen.GREEN), (5, gen.AMBER))),
+                             (3, ((3, gen.GREEN), (1, gen.AMBER)))):
+            svg = gen.progress_bar(10, 0, 3, 8, whole, parts)
+            rects = [(float(x), float(w)) for x, w in re.findall(r'<rect x="([\d.]+)" y="0" width="([\d.]+)"', svg)]
+            track = rects[0]
+            for x, w in rects[1:]:
+                self.assertLessEqual(x + w, track[0] + track[1] + 1e-9, (whole, parts))
+
+    def test_shares_never_round_a_small_part_to_zero(self):
+        self.assertEqual([gen.share(0, 10), gen.share(1, 1000), gen.share(3, 4), gen.share(1, 0)],
+                         ['0%', '<1%', '75%', '–'])
+
+    def test_every_row_of_the_table_is_drawn_with_its_share(self):
+        rows = gen.work_rows(self.scope, self.stats)
+        groups = [g for g in gen.segments(self.scope, self.stats) if g['functions']]
+        self.assertEqual([r[0] for r in rows if not r[4]], [g['title'] for g in groups])
+        for label, accepted, _, functions, _ in rows:
+            self.assertIn(escape(label), self.svg)
+            self.assertIn(f'{accepted:,} / {functions:,}', self.svg)
+
+    def test_without_a_map_the_class_map_falls_back_to_unit_names(self):
+        scope = dict(areas=dict(blocks=[dict(id='forms', label='Forms', treatment='in_scope', functions=10,
+                                             classes=[dict(name='TESNPC', functions=4)],
+                                             other_classes=dict(classes=2, functions=6))]))
+        st = dict(classes=Counter({'TESNPC': 9}), by_bucket={'forms': 5}, mapped_scope=False)
+        (area,) = gen.map_areas(scope, st)
+        self.assertEqual((area['classes'][0]['done'], area['other']['done']), (4, 0))
+        st.update(mapped_scope=True, by_bucket={'forms/TESNPC': 3, 'forms': 9})
+        (area,) = gen.map_areas(scope, st)
+        self.assertEqual((area['classes'][0]['done'], area['other']['done']), (3, 6))
 
     def test_area_rows_are_the_whole_measured_area(self):
         blocks = [dict(id='forms', label='Forms', treatment='in_scope', functions=100),
@@ -74,17 +143,48 @@ class ProgressSvgTests(unittest.TestCase):
                   dict(id='std', label='CRT', treatment='out_of_scope', functions=50)]
         st = dict(by_area=dict(forms=40, magic=999, unattributed=10, havok=5, std=1))
         self.assertEqual(gen.area_rows(dict(areas=dict(blocks=blocks)), st),
-                         [('Magic', 300, 300), ('Forms', 40, 100), ('No class known', 10, 1000), ('Middleware', 6, 100)])
+                         [('Magic', 300, 300), ('Forms', 40, 100), ('No class known', 10, 1000),
+                          ('Middleware, class known', 6, 100)])
 
     def test_the_panels_agree_with_each_other(self):
         st = self.stats
+        den = self.scope['denominators']['functions_excluding_funclets_and_thunks']
+        groups = {g['id']: g for g in gen.segments(self.scope, st)}
+        # One partition of the denominator, and every accepted function inside it drawn in exactly one segment.
+        self.assertEqual(sum(g['functions'] for g in groups.values()), den['functions'])
+        self.assertEqual(sum(g['bytes'] for g in groups.values()), den['bytes'])
+        self.assertEqual(sum(g['accepted'] for g in groups.values()), st['matched_in'])
+        self.assertEqual(sum(g['accepted_bytes'] for g in groups.values()), st['matched_in_bytes'])
+        self.assertEqual(sum(g['mapped'] for g in groups.values()), st['mapped_in'])
+        for g in groups.values():
+            self.assertLessEqual(g['accepted'] + g['mapped'], g['functions'], g['id'])
+            self.assertLessEqual(g['accepted_bytes'] + g['mapped_bytes'], g['bytes'], g['id'])
+        # The area rows are the same populations as the ordinary-code segments.
         rows = gen.area_rows(self.scope, st)
-        game = next(g for g in gen.scope_groups(self.scope, st) if g['treatment'] == 'in_scope')
-        self.assertEqual(sum(r[1] for r in rows[:-1]), game['accepted'])
-        self.assertIn(f'{game["accepted"]:,} accepted (', self.svg)
-        self.assertIn('Accepted by area', self.svg)
+        self.assertEqual((sum(r[1] for r in rows[:-2]), sum(r[2] for r in rows[:-2])),
+                         (groups['game']['accepted'], groups['game']['functions']))
+        self.assertEqual(rows[-2][1:], (groups['unknown']['accepted'], groups['unknown']['functions']))
+        self.assertEqual(rows[-1], (groups['middleware']['title'], groups['middleware']['accepted'],
+                                    groups['middleware']['functions']))
+        self.assertIn(f'{groups["game"]["accepted"]:,} / {groups["game"]["functions"]:,}', self.svg)
+        self.assertIn('Accepted, by kind of code', self.svg)
         self.assertNotIn('Remaining by area', self.svg)
         self.assertNotIn('Compiler-generated code', self.svg)
+
+    def test_the_site_uses_the_same_counts_as_the_readme(self):
+        # review of #3185: the site called a removed function and read the old counts.
+        import site_charts
+        import site_sky
+        with mock.patch.object(gen, 'stats', return_value=self.stats):
+            standing = site_charts.standing(self.progress, self.scope, ROOT)
+            sky = site_sky.render(self.progress, self.scope, ROOT, 'v')
+        den = self.scope['denominators']['functions_excluding_funclets_and_thunks']
+        self.assertIn(f'{self.stats["matched_in"]:,} of {den["functions"]:,}', standing)
+        for g in gen.segments(self.scope, self.stats):
+            if g['bytes'] > 0:
+                self.assertIn(f'{g["accepted"]:,} of {g["functions"]:,} functions accepted', standing)
+        self.assertIn(f'{self.stats["matched_in"]:,}/{den["functions"]:,}', sky)
+        self.assertNotIn(f'{self.stats["matched"]:,}/{den["functions"]:,}', sky)
 
     def test_check_requires_the_rendered_picture(self):
         import tempfile
@@ -128,8 +228,7 @@ class ProgressSvgTests(unittest.TestCase):
         self.assertIn(f'{self.stats["matched_in_bytes"]:,} of {den["bytes"]:,} bytes', self.svg)
         outside = sum(self.stats['outside'].values())
         self.assertEqual(self.stats['matched_in'] + outside, len(matched))
-        if outside:
-            self.assertIn(f'{outside:,} accepted thunks are outside it', self.svg)
+        self.assertIn(escape(gen.outside_note(self.stats)), self.svg)
 
     def test_scope_categories_sum_to_denominator(self):
         den = self.scope['denominators']['functions_excluding_funclets_and_thunks']
@@ -144,22 +243,25 @@ class ProgressSvgTests(unittest.TestCase):
         texts = re.findall(r'<text[^>]*>([^<]*)</text>', self.svg)
         with_pct = [t for t in texts if '%' in t]
         self.assertTrue(with_pct)
+        # A bare row share is allowed only in the table whose heading names the measured areas as its whole.
+        self.assertIn('accepted of all measured functions', texts)
         for t in with_pct:
-            self.assertIn('(measured', t)
+            if not re.fullmatch(r'(<1|\d+)%', t):
+                self.assertIn('(measured', t)
         self.assertIsNone(self.progress['scope']['functions'])
 
-    def test_every_scope_category_is_drawn_and_named(self):
-        groups = gen.scope_groups(self.scope)
-        self.assertEqual(sum(g['functions'] for g in groups), sum(c['functions'] for c in self.scope['categories']))
-        self.assertEqual(sum(g['bytes'] for g in groups), sum(c['bytes'] for c in self.scope['categories']))
+    def test_every_scope_category_is_named_and_every_estimate_labelled(self):
         text = ' '.join(re.findall(r'<text[^>]*>([^<]*)</text>', self.svg))
         for c in self.scope['categories']:
-            self.assertIn(escape(c['label']), text)
+            est = ' est.' if c['basis'] == 'estimated' else ''
+            self.assertIn(escape(f'{c["label"]} {c["functions"]:,}{est}'), ' '.join(text.split()))
 
-    def test_estimates_are_labelled(self):
-        for g in gen.scope_groups(self.scope):
-            suffix = ' est.' if g['estimated'] else ' ·'
-            self.assertIn(f'{g["functions"]:,} functions{suffix}', self.svg)
+    def test_the_bar_draws_only_measured_segments(self):
+        for g in gen.segments(self.scope, self.stats):
+            if g['bytes'] > 0:
+                self.assertIn(escape(g['title']), self.svg)
+                self.assertIn(f'{g["accepted"]:,} / {g["functions"]:,}', self.svg)
+        self.assertTrue(all(b['basis'] == 'measured' for b in self.scope['areas']['blocks']))
 
     def test_no_text_is_clipped_or_small(self):
         for svg in (self.svg, self.map):

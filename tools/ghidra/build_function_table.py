@@ -1472,8 +1472,10 @@ def scope_map(rows, classes, build_id):
     """
     listed = {(b['id'], c['name']) for b in scope_areas(rows, classes) for c in b['classes']}
     buckets, runs, last, prev = [], [], None, 0
+    counts = Counter()
     for r in sorted(rows, key=lambda r: r['rva']):
         b = row_bucket(r, classes, listed)
+        counts[b] += 1
         if b == last:
             continue
         if b not in buckets:
@@ -1485,8 +1487,10 @@ def scope_map(rows, classes, build_id):
                      '(tools/ghidra/build_function_table.py), as runs over the RVA order: [start minus the previous '
                      'start, bucket index]. A function is in the bucket of the last run that starts at or before its '
                      'RVA. Buckets are the table kinds, and for ordinary code the area of its measured class '
-                     '(data/scope.json areas), as area/class for the classes data/scope.json names. No bytes.'),
-            'buckets': buckets, 'runs': runs}
+                     '(data/scope.json areas), as area/class for the classes data/scope.json names. `functions` '
+                     'counts the table rows of each bucket, so the map can be checked against data/scope.json. '
+                     'No bytes.'),
+            'buckets': buckets, 'functions': [counts[b] for b in buckets], 'runs': runs}
 
 
 def write_scope_map(path, rows, classes, build_id):

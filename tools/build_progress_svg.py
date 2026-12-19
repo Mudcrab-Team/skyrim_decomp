@@ -35,20 +35,23 @@ BG, TEXT, MUTED, TRACK = '#0d1117', '#e6edf3', '#9ba3ad', '#21262d'
 GREEN, AMBER, GREY, DARK = '#3fb950', '#d29922', '#6e7681', '#30363d'
 MIN_MARK = 2.0  # a nonzero count is never drawn thinner than this
 
-# Scope categories are drawn as one segment per treatment, in this order. The third segment also holds
-# the functions the analysis added late and has not split yet, so it is not called compiler-generated.
-GROUPS = (('in_scope', None, GREY),
-          ('out_of_scope', 'Middleware and runtime', 'url(#hx)'),
-          ('separate', 'Generated or not yet split', DARK))
-TREATMENT_NOTE = {'out_of_scope': 'Out of scope', 'separate': 'Tracked separately'}
+# The bar is one measured partition of the denominator (every function except EH funclets and thunks), so each
+# segment's accepted functions come from the same functions as its total (#1567 and its review): the areas of
+# data/scope.json by treatment, the static initializers and teardown, and the rest of the denominator. The
+# estimated game/middleware split covers other populations and is written out as text, never filled.
+SEGMENTS = (('game', 'Game code, class known', GREY),
+            ('unknown', 'Ordinary code, no class known', '#484f58'),
+            ('middleware', 'Middleware, class known', 'url(#hx)'),
+            ('generated', 'Static initializers and teardown', DARK),
+            ('rest', 'Import thunks and other', TRACK))
 
-# data/scope-map.json buckets (#1567): where an accepted function is drawn and whether it is counted.
+# data/scope-map.json buckets: which segment an accepted function is drawn in, or none when it is outside the
+# denominator (named apart in the headline).
 SCOPE_MAP = 'data/scope-map.json'
-OUTSIDE_DENOMINATOR = frozenset({'thunk', 'eh-funclet', 'outside-text'})
-BUCKET_TREATMENT = {'static-initializer': 'separate', 'teardown': 'separate', 'eh-funclet': 'separate',
-                    'havok': 'out_of_scope', 'scaleform': 'out_of_scope', 'bnet': 'out_of_scope',
-                    'std': 'out_of_scope', 'thunk': 'out_of_scope', 'import-thunk': 'out_of_scope'}
-MIDDLEWARE_AREAS = ('havok', 'scaleform', 'bnet', 'std')
+OUTSIDE_DENOMINATOR = {'thunk': ('thunk', 'thunks'), 'eh-funclet': ('EH funclet', 'EH funclets'),
+                       'outside-text': ('function outside .text', 'functions outside .text')}
+KIND_SEGMENT = {'unattributed': 'unknown', 'static-initializer': 'generated', 'teardown': 'generated',
+                'import-thunk': 'rest'}
 
 
 def bucket_of(scope_map):
@@ -134,10 +137,21 @@ def units_of(fns, root):
     return [found[fn.get('report')] for fn in fns]
 
 
-def stats(progress, root, scope_map=None):
-    """Counts the pictures draw. Each function is placed by its scope bucket (data/scope-map.json): `in` counts
-    only functions inside the measured denominator, and `by_bucket` / `bytes_by_bucket` split accepted ones and
-    `mapped_by_bucket` the mapped ones. Without a map every function counts as unattributed ordinary code."""
+TRACKED_MAP = object()
+
+
+def tracked_map(root):
+    path = Path(root) / SCOPE_MAP
+    return json.loads(path.read_text()) if path.is_file() else None
+
+
+def stats(progress, root, scope_map=TRACKED_MAP):
+    """Counts the pictures and the site draw. Each function is placed by its scope bucket (data/scope-map.json,
+    read from `root` unless given): `*_in` counts only functions inside the measured denominator, `by_bucket` /
+    `bytes_by_bucket` split accepted ones and `mapped_*` the others. Without a map every function counts as
+    ordinary code with no class known. Every caller gets the same counts, so the site and the README agree."""
+    if scope_map is TRACKED_MAP:
+        scope_map = tracked_map(root)
     fns = progress['functions']
     counts = Counter(fn['status'] for fn in fns)
     matched = [fn for fn in fns if fn['status'] == 'matched']
@@ -173,87 +187,109 @@ def area_of(bucket):
     return bucket.split('/', 1)[0]
 
 
-def treatment_of(bucket):
-    """The bar segment a bucket's functions are drawn in: in-scope areas and unattributed code are game code."""
-    return BUCKET_TREATMENT.get(area_of(bucket), 'in_scope')
+def segment_of(bucket, scope):
+    """The bar segment a bucket's functions are drawn in, or None outside the denominator.
+
+    Areas go by their data/scope.json treatment; a bucket the scope does not know is drawn in `rest`, the
+    denominator's remainder, so nothing is counted against a population it is not part of."""
+    area = area_of(bucket)
+    if area in OUTSIDE_DENOMINATOR:
+        return None
+    if area in KIND_SEGMENT:
+        return KIND_SEGMENT[area]
+    treatment = {b['id']: b['treatment'] for b in scope['areas']['blocks']}.get(area)
+    return {'in_scope': 'game', 'out_of_scope': 'middleware'}.get(treatment, 'rest')
 
 
-def scope_groups(scope, st=None):
-    """One dict per treatment that has code: title, fill, functions, bytes, estimated, member labels, and the
-    accepted and mapped functions and bytes whose bucket is drawn in it (zero without stats)."""
-    def inside(counter, treatment):
-        return sum(n for b, n in (counter or {}).items() if treatment_of(b) == treatment)
+def segments(scope, st=None):
+    """The bar's segments, in SEGMENTS order: id, title, fill, functions, bytes (one measured partition of the
+    denominator), and the accepted and mapped functions and bytes of the buckets drawn in it (zero without stats).
+    """
+    den = scope['denominators']['functions_excluding_funclets_and_thunks']
+    blocks = scope['areas']['blocks']
+    cats = {c['id']: c for c in scope['categories']}
+
+    def total(items):
+        return sum(i['functions'] for i in items), sum(i['bytes'] for i in items)
+    sizes = {'game': total([b for b in blocks if b['treatment'] == 'in_scope' and b['id'] != 'unattributed']),
+             'unknown': total([b for b in blocks if b['id'] == 'unattributed']),
+             'middleware': total([b for b in blocks if b['treatment'] == 'out_of_scope']),
+             'generated': total([cats[k] for k in ('init', 'teardown') if k in cats])}
+    sizes['rest'] = (den['functions'] - sum(f for f, _ in sizes.values()), den['bytes'] - sum(b for _, b in sizes.values()))
     st = st or {}
-    out = []
-    for treatment, title, fill in GROUPS:
-        cats = sorted((c for c in scope['categories'] if c['treatment'] == treatment), key=lambda c: -c['bytes'])
-        if not cats:
-            continue
-        out.append(dict(treatment=treatment, title=title or cats[0]['label'], fill=fill,
-                        functions=sum(c['functions'] for c in cats), bytes=sum(c['bytes'] for c in cats),
-                        estimated=any(c['basis'] == 'estimated' for c in cats),
-                        members=[c['label'] for c in cats] if title else [],
-                        accepted=inside(st.get('by_bucket'), treatment),
-                        accepted_bytes=inside(st.get('bytes_by_bucket'), treatment),
-                        mapped=inside(st.get('mapped_by_bucket'), treatment),
-                        mapped_bytes=inside(st.get('mapped_bytes_by_bucket'), treatment)))
-    return out
+
+    def inside(counter, seg):
+        return sum(n for b, n in (counter or {}).items() if segment_of(b, scope) == seg)
+    return [dict(id=seg, title=title, fill=fill, functions=sizes[seg][0], bytes=sizes[seg][1],
+                 accepted=inside(st.get('by_bucket'), seg), accepted_bytes=inside(st.get('bytes_by_bucket'), seg),
+                 mapped=inside(st.get('mapped_by_bucket'), seg), mapped_bytes=inside(st.get('mapped_bytes_by_bucket'), seg))
+            for seg, title, fill in SEGMENTS]
 
 
-def scope_bar(scope, st, x, y, w):
-    """One stacked bar of the executable's code by bytes, and under it a column of text per segment."""
-    groups = scope_groups(scope, st)
-    total = sum(g['bytes'] for g in groups)
-    gap, bar_h = 2, 30
-    out = [f'<text x="{x}" y="{y}" class="st">Code in the executable, by size</text>']
-    by = y + 12
-    sx = x
-    usable = w - gap * (len(groups) - 1)
-    for g in groups:
-        sw = usable * g['bytes'] / total
-        out.append(f'<rect x="{fmt(sx)}" y="{by}" width="{fmt(sw)}" height="{bar_h}" rx="3" fill="{g["fill"]}"/>')
-        # The bar is by size, so a segment fills by the accepted bytes of its own functions (#1567); a function
-        # count over the segment's bytes drew game code at 94% while 21% of the image's bytes were accepted.
-        mx = sx
-        for color, n in ((GREEN, g['accepted_bytes']), (AMBER, g['mapped_bytes'])):
-            if n:
-                mw = min(max(MIN_MARK, sw * n / g['bytes']), sx + sw - mx)
-                out.append(f'<rect x="{fmt(mx)}" y="{by}" width="{fmt(mw)}" height="{bar_h}" fill="{color}"/>')
+def estimate_line(scope):
+    """The scope categories as text: the estimated game/middleware split covers other populations than the
+    bar's measured segments, so it is named, not drawn."""
+    return 'Scope categories: ' + ' · '.join(
+        f'{c["label"]} {thousands(c["functions"])}{" est." if c["basis"] == "estimated" else ""}'
+        for c in sorted(scope['categories'], key=lambda c: -c['bytes']))
+
+
+def share(part, whole):
+    """A whole-number percentage for a row label; '<1%' rather than a misleading 0% for a small nonzero part."""
+    if not whole:
+        return '–'
+    p = 100 * part / whole
+    return '<1%' if 0 < p < 1 else f'{p:.0f}%'
+
+
+def progress_bar(x, y, w, h, whole, parts):
+    """A track of width w with coloured fills laid end to end; parts: (count, colour). Never longer than the track."""
+    out = [f'<rect x="{fmt(x)}" y="{y}" width="{fmt(w)}" height="{h}" rx="{h / 4:g}" fill="{TRACK}"/>']
+    mx = x
+    for n, colour in parts:
+        if n and whole:
+            mw = min(max(MIN_MARK, w * n / whole), x + w - mx)
+            if mw > 0:
+                out.append(f'<rect x="{fmt(mx)}" y="{y}" width="{fmt(mw)}" height="{h}" rx="{h / 4:g}" fill="{colour}"/>')
                 mx += mw
-        sx += sw + gap
-
-    col_w = w / len(groups)
-    ty = by + bar_h + 24
-    lines = 0
-    for i, g in enumerate(groups):
-        cx = x + i * col_w
-        est = ' est.' if g['estimated'] else ''
-        out.append(f'<rect x="{fmt(cx)}" y="{ty - 11}" width="12" height="12" rx="2" fill="{g["fill"]}"/>')
-        out.append(f'<text x="{fmt(cx + 19)}" y="{ty}" class="lb">{escape(g["title"])}</text>')
-        out.append(f'<text x="{fmt(cx)}" y="{ty + 20}" class="rl">{thousands(g["functions"])} functions{est} · '
-                   f'{megabytes(g["bytes"])}</text>')
-        detail = [f'{thousands(g["accepted"])} accepted ({megabytes(g["accepted_bytes"])})'
-                  + (f', {thousands(g["mapped"])} mapped' if g['mapped'] else '')]
-        if g['treatment'] != 'in_scope':
-            detail += wrap(f'{TREATMENT_NOTE[g["treatment"]]}: ' + ', '.join(g['members']), int((col_w - 16) / 6.4))
-        for j, line in enumerate(detail):
-            out.append(f'<text x="{fmt(cx)}" y="{ty + 38 + j * 16}" class="fn">{escape(line)}</text>')
-        lines = max(lines, len(detail))
-    return ''.join(out), ty + 38 + (lines - 1) * 16
+    return ''.join(out)
 
 
-def bars(title, rows, x, y, w, total):
-    """Horizontal bars: label, track with a coloured fill, count at the right edge. rows: (label, value, color)."""
-    out = [f'<text x="{x}" y="{y}" class="st">{escape(title)}</text>']
-    track_x, track_w = x + 170, w - 170 - 48
-    for i, (label, value, color) in enumerate(rows):
-        ry = y + 16 + i * 26
-        out.append(f'<text x="{x}" y="{ry + 11}" class="rl">{escape(label)}</text>')
-        out.append(f'<rect x="{track_x}" y="{ry}" width="{track_w}" height="12" rx="3" fill="{TRACK}"/>')
-        if value:
-            out.append(f'<rect x="{track_x}" y="{ry}" width="{fmt(max(MIN_MARK, track_w * value / total))}" height="12" rx="3" fill="{color}"/>')
-        out.append(f'<text x="{x + w}" y="{ry + 11}" class="rl" text-anchor="end">{thousands(value)}</text>')
-    return ''.join(out), y + 16 + len(rows) * 26 - 14
+# Columns of the per-row table: label, bar, percentage, counts.
+LABEL_X, BAR_X, BAR_W, PCT_X = 0, 290, 360, 700
+
+
+def work_rows(scope, st):
+    """(label, accepted, mapped, functions, indented) per row of the "where" table: each segment of the measured
+    partition, with the game code broken into its areas just under it."""
+    rows = []
+    areas = {r[0]: r for r in area_rows(scope, st)}
+    named = [b['label'] for b in sorted((b for b in scope['areas']['blocks']
+                                         if b['treatment'] == 'in_scope' and b['id'] != 'unattributed'),
+                                        key=lambda b: (-b['functions'], b['id']))]
+    for g in segments(scope, st):
+        if not g['functions']:
+            continue
+        rows.append((g['title'], g['accepted'], g['mapped'], g['functions'], False))
+        if g['id'] == 'game':
+            rows += [(label, areas[label][1], 0, areas[label][2], True) for label in named]
+    return rows
+
+
+def where_table(rows, x, y, w):
+    out = [f'<text x="{x}" y="{y}" class="st">Accepted, by kind of code</text>',
+           f'<text x="{x + w}" y="{y}" class="fn" text-anchor="end">accepted of all measured functions</text>']
+    ry = y + 22
+    for label, accepted, mapped, functions, indented in rows:
+        h = 10 if indented else 16
+        cls = 'rl mu' if indented else 'lb'
+        out.append(f'<text x="{x + LABEL_X + (18 if indented else 0)}" y="{ry + h - 2}" class="{cls}">{escape(label)}</text>')
+        out.append(progress_bar(x + BAR_X, ry, BAR_W, h, functions, ((accepted, GREEN), (mapped, AMBER))))
+        out.append(f'<text x="{x + PCT_X}" y="{ry + h - 2}" class="{cls}" text-anchor="end">{share(accepted, functions)}</text>')
+        out.append(f'<text x="{x + w}" y="{ry + h - 2}" class="fn" text-anchor="end">'
+                   f'{thousands(accepted)} / {thousands(functions)}</text>')
+        ry += (h + 12) if indented else (h + 14)
+    return ''.join(out), ry - 12
 
 
 CELL = 4          # smallest cell pitch; a tile is never so small that its cells would be finer
@@ -419,29 +455,18 @@ def area_rows(scope, st):
     rows = [(b['label'], min(by.get(b['id'], 0), b['functions']), b['functions']) for b in named]
     rows += [(b['label'], min(by.get(b['id'], 0), b['functions']), b['functions'])
              for b in blocks if b['id'] == 'unattributed']
-    middleware = [b for b in blocks if b['id'] in MIDDLEWARE_AREAS]
+    middleware = [b for b in blocks if b['treatment'] == 'out_of_scope']
     if middleware:
-        rows.append(('Middleware', sum(min(by.get(b['id'], 0), b['functions']) for b in middleware),
+        rows.append((dict((s, t) for s, t, _ in SEGMENTS)['middleware'], sum(min(by.get(b['id'], 0), b['functions']) for b in middleware),
                      sum(b['functions'] for b in middleware)))
     return rows
 
 
-def area_bars(rows, x, y, w):
-    """Each track is its area's measured function count; green is accepted; the text is accepted of all."""
-    out = [f'<text x="{x}" y="{y}" class="st">Accepted by area</text>',
-           f'<text x="{x}" y="{y + 18}" class="fn">Ordinary code by the class it belongs to · measured</text>']
-    label_w, count_w = 160, 112
-    track_x, track_w = x + label_w, w - label_w - count_w
-    for i, (label, accepted, functions) in enumerate(rows):
-        ry = y + 34 + i * 26
-        out.append(f'<text x="{x}" y="{ry + 11}" class="rl">{escape(label)}</text>')
-        out.append(f'<rect x="{track_x}" y="{ry}" width="{track_w}" height="12" rx="3" fill="{TRACK}"/>')
-        if accepted:
-            out.append(f'<rect x="{track_x}" y="{ry}" width="{fmt(max(MIN_MARK, track_w * accepted / functions))}" '
-                       f'height="12" rx="3" fill="{GREEN}"/>')
-        out.append(f'<text x="{x + w}" y="{ry + 11}" class="rl" text-anchor="end">'
-                   f'{thousands(accepted)} of {thousands(functions)}</text>')
-    return ''.join(out), y + 34 + len(rows) * 26 - 14
+def outside_note(st):
+    """'; outside it: N accepted thunks', naming each kind of accepted function the denominator leaves out."""
+    parts = [f'{thousands(n)} accepted {OUTSIDE_DENOMINATOR[kind][n != 1]}'
+             for kind, n in sorted(st['outside'].items()) if n]
+    return '; outside it: ' + ', '.join(parts) if parts else ''
 
 
 def render(root=ROOT):
@@ -457,33 +482,36 @@ def render(root=ROOT):
     # The denominator leaves thunks and funclets out, so the counts over it must too: accepted thunks were
     # counted against a total that excludes them.
     n_in, mb = st['matched_in'], st['matched_in_bytes']
-    outside = sum(st['outside'].values())
     body.append(f'<text x="{PAD}" y="68" class="rl mu">{thousands(n_in)} of {thousands(den["functions"])} functions = '
                 f'{pct(n_in, den["functions"])} (measured: every function in the image except EH funclets and thunks)</text>')
     body.append(f'<text x="{PAD}" y="88" class="rl mu">{thousands(mb)} of {thousands(den["bytes"])} bytes = '
-                f'{pct(mb, den["bytes"])} (measured, same denominator)'
-                + (f'; {thousands(outside)} accepted thunks are outside it' if outside else '') + '</text>')
+                f'{pct(mb, den["bytes"])} (measured, same denominator){outside_note(st)}</text>')
 
-    svg, bottom = scope_bar(scope, st, PAD, 128, inner)
-    body.append(svg)
-
-    sy = bottom + 44
-    col_w = (inner - 40) / 2
+    # One thick bar for the whole, then one bar per kind of code with its own percentage: readable at a glance,
+    # where a stacked bar by size made every small segment unreadable.
+    body.append(progress_bar(PAD, 106, inner, 22, den['functions'], ((n_in, GREEN), (st['mapped_in'], AMBER))))
     neither = max(0, den['functions'] - n_in - st['mapped_in'])
-    status_rows = [('Accepted', n_in, GREEN),
-                   ('of them, names checked', st['named_in'], GREEN),
-                   ('Mapped, no match yet', st['mapped_in'], AMBER),
-                   ('Neither yet', neither, GREY)]
-    svg, b1 = bars(f'Functions by status (of {thousands(den["functions"])} measured)', status_rows, PAD, sy, col_w,
-                   max(den['functions'], 1))
-    body.append(svg)
-    svg, b2 = area_bars(area_rows(scope, st), PAD + col_w + 40, sy, col_w)
+    legend = [(GREEN, f'accepted {thousands(n_in)}'),
+              (AMBER, f'mapped, no match yet {thousands(st["mapped_in"])}'),
+              (TRACK, f'neither yet {thousands(neither)}')]
+    lx = PAD
+    for colour, text in legend:
+        body.append(f'<rect x="{lx}" y="142" width="12" height="12" rx="2" fill="{colour}"/>'
+                    f'<text x="{lx + 18}" y="153" class="rl">{escape(text)}</text>')
+        lx += 18 + len(text) * 7 + 24
+    body.append(f'<text x="{W - PAD}" y="153" class="rl mu" text-anchor="end">'
+                f'(of {thousands(den["functions"])} measured) · names checked {thousands(st["named_in"])}</text>')
+
+    svg, bottom = where_table(work_rows(scope, st), PAD, 196, inner)
     body.append(svg)
 
-    fy = max(b1, b2) + 40
-    body.append(f'<text x="{PAD}" y="{fy}" class="fn">est. = heuristic estimate · measured = counted on the pinned image · '
-                'generated from data/progress.json, scope.json and scope-map.json · no game data</text>')
-    H = fy + PAD
+    fy = bottom + 36
+    notes = wrap(estimate_line(scope), int(inner / 6.4)) + [
+        'est. = heuristic estimate · measured = counted on the pinned image · '
+        'from data/progress.json, scope.json, scope-map.json · no game data']
+    for j, line in enumerate(notes):
+        body.append(f'<text x="{PAD}" y="{fy + j * 17}" class="fn">{escape(line)}</text>')
+    H = fy + (len(notes) - 1) * 17 + PAD
 
     head = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" '
             f'aria-label="Progress of the Skyrim Special Edition byte-matching reconstruction, build {escape(build)}">',
