@@ -7,6 +7,7 @@ import multiprocessing
 from multiprocessing.connection import wait
 import os
 from pathlib import Path
+import re
 import subprocess
 import sys
 import tempfile
@@ -78,11 +79,46 @@ def read_report(path):
         return None
 
 
+# A path in a failure line could name a contributor's home folder or a private input; it is replaced.
+PATH_TOKEN = re.compile(r'''(?:[A-Za-z]:)?[\\/][^\s'"<>|]*[\\/][^\s'"<>|]*''')
+LINE_LIMIT = 300
+
+
+def last_line(trace):
+    """The traceback's final line (`AssertionError: ...`), paths replaced and cut to one short line."""
+    lines = [line.strip() for line in (trace or '').splitlines() if line.strip()]
+    line = PATH_TOKEN.sub('<path>', lines[-1] if lines else 'no traceback')
+    return line if len(line) <= LINE_LIMIT else line[:LINE_LIMIT - 3] + '...'
+
+
+def failures_of(result):
+    """[{id, kind, line}] for each failed or errored test (an unexpected success counts as a failure)."""
+    out = [dict(id=test.id(), kind=kind, line=last_line(trace))
+           for kind, items in (('fail', result.failures), ('error', result.errors)) for test, trace in items]
+    out += [dict(id=test.id(), kind='fail', line='unexpected success') for test in result.unexpectedSuccesses]
+    return out
+
+
 def run_module(ids, result_path):
     suite = unittest.defaultTestLoader.loadTestsFromNames(ids)
     result = unittest.TextTestRunner(stream=sys.stdout, verbosity=2).run(suite)
-    result_path.write_text(json.dumps(dict(run=result.testsRun, skipped=len(result.skipped))))
+    result_path.write_text(json.dumps(dict(run=result.testsRun, skipped=len(result.skipped),
+                                           failures=failures_of(result))))
     return 0 if result.wasSuccessful() else 1
+
+
+def escape_data(text):
+    """A GitHub workflow-command message: `%`, CR and LF are encoded so one failure stays one annotation."""
+    return text.replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')
+
+
+def escape_property(text):
+    return escape_data(text).replace(':', '%3A').replace(',', '%2C')
+
+
+def annotation(module, message):
+    """One `::error` line, readable through the check-run annotations API while the run is still going."""
+    return f'::error title={escape_property(module)}::{escape_data(message)}'
 
 
 def inherited_worker(ids, result, log):
@@ -163,14 +199,25 @@ def run(root, jobs, listing=False, shard_index=0, shard_count=1):
         print(json.dumps(modules, indent=2))
         return 0
     expected = sum(map(len, modules.values()))
-    started, total, skipped, failed = time.monotonic(), 0, 0, False
+    started, total, skipped, failed, failures = time.monotonic(), 0, 0, False, []
+    annotate = os.environ.get('GITHUB_ACTIONS') == 'true'
     # Module fixtures, class fixtures and their ordering stay inside one normal unittest run.
     with tempfile.TemporaryDirectory(prefix='test-suite-') as tmp:
         for module, ids, (code, output, report) in module_results(modules, root, Path(tmp), jobs):
             print(output, end='', flush=True)
+            found = [dict(item, module=module) for item in (report or {}).get('failures') or ()]
             if report is None or code or report['run'] != len(ids):
                 failed = True
-                print(f'FAIL: {module}: worker exit {code}, expected {len(ids)} tests, report {report}', flush=True)
+                print(f'FAIL: {module}: worker exit {code}, expected {len(ids)} tests, '
+                      f'report {report and {k: report[k] for k in ("run", "skipped")}}', flush=True)
+                if not found:
+                    found = [dict(module=module, id=module, kind='error',
+                                  line=f'worker exit {code}; {report["run"] if report else 0} of {len(ids)} tests reported')]
+            failures += found
+            if annotate:
+                # Printed as each module finishes, so a failed shard says why before the whole run ends (#3128).
+                for item in found:
+                    print(annotation(module, f'{item["id"]}: {item["line"]}'), flush=True)
             if report:
                 total += report['run']
                 skipped += report['skipped']
@@ -181,8 +228,12 @@ def run(root, jobs, listing=False, shard_index=0, shard_count=1):
     report.parent.mkdir(parents=True, exist_ok=True)
     report.write_text(json.dumps(dict(discovered=discovered, selected=expected, executed=total,
                                       shard_index=shard_index, shard_count=shard_count,
-                                      skipped=skipped, failed=failed,
+                                      skipped=skipped, failed=failed, failures=failures,
                                       jobs=jobs, seconds=seconds, python=sys.version.split()[0]), indent=2)+'\n')
+    if failures:
+        print(f'\n{len(failures)} failed or errored:')
+        for item in failures:
+            print(f'- {item["id"]} ({item["kind"]}): {item["line"]}')
     print(f'\nRan {total} tests in {time.monotonic()-started:.3f}s; discovered {discovered}; '
           f'selected {expected}; shard {shard_index}/{shard_count}; module processes {jobs}')
     print('FAILED' if failed else f'OK (skipped={skipped}; existing unittest decorators only)')
