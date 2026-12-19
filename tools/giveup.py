@@ -60,6 +60,8 @@ ALIGNED_BASIS = re.compile(r'aligned[ _]matching[ _]bytes', re.I)
 COUNT_PAIR = re.compile(r'(\d+)\s*(?:/|\bof)\s*(\d+)')
 # A score agrees with a count when it is the same percentage up to rounding to one decimal place.
 SCORE_SLACK = 0.06
+# Appended by `release` to a score it had no compare to check against; the same measure without it.
+UNVERIFIED = ' (unverified)'
 NOTE_REF = re.compile(r'docs/cookbook-notes/[0-9a-f]{3,8}-[a-z0-9][a-z0-9-]{0,60}\.md\Z')
 LOCAL_REF = re.compile(r'\.local/giveups/[A-Za-z0-9._/-]{1,200}\Z')
 
@@ -461,6 +463,20 @@ def retire(root, build, rva):
     return [p.relative_to(root).as_posix() for p in (draft, record, *headers)]
 
 
+def same_measure(a, b):
+    """True when two similarity bases name the same measure: the unverified mark does not make another one."""
+    def strip(basis):
+        return basis[:-len(UNVERIFIED)] if isinstance(basis, str) and basis.endswith(UNVERIFIED) else basis
+    return strip(a) == strip(b)
+
+
+def same_record(a, b):
+    """True when two records are equal apart from the unverified mark on the basis."""
+    return (same_measure(a.get('similarity_basis'), b.get('similarity_basis'))
+            and {k: v for k, v in a.items() if k != 'similarity_basis'}
+            == {k: v for k, v in b.items() if k != 'similarity_basis'})
+
+
 def add(root, rva, rec, draft_from=None, draft_declarations=None):
     """Append `rec` to the function's file; returns (path, added) and refuses an invalid or repeated record."""
     root = Path(root)
@@ -512,13 +528,13 @@ def add(root, rva, rec, draft_from=None, draft_declarations=None):
             last = active[-1]
             if ('best_distance' in last and 'best_distance' in rec and last['best_distance'] < rec['best_distance']
                     or 'best_similarity' in last and 'best_similarity' in rec
-                    and last.get('similarity_basis') == rec.get('similarity_basis')
+                    and same_measure(last.get('similarity_basis'), rec.get('similarity_basis'))
                     and last['best_similarity'] > rec['best_similarity']):
                 raise ValueError('a higher-scoring public draft already exists')
-        if active and rec == active[-1] and all((root / p).is_file() and (root / p).read_bytes() == blob
-                                                for p, blob in bundle.items()):
+        if active and same_record(rec, active[-1]) and all((root / p).is_file() and (root / p).read_bytes() == blob
+                                                           for p, blob in bundle.items()):
             return path, False
-        records = [r for r in records if r != rec]
+        records = [r for r in records if not same_record(r, rec)]
     if len(records) >= MAX_RECORDS:
         raise ValueError(f'{norm_rva(rva)} already holds {MAX_RECORDS} give-ups; read them with `show` before adding more')
     doc = dict(schema=1, build_id=build, rva=norm_rva(rva), records=records + [rec])

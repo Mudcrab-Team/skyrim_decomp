@@ -153,6 +153,22 @@ class Tool(Repo):
             giveup.add(self.root, '0x1000', record(best_similarity=99), draft_from=source)
         self.assertEqual((draft.read_bytes(), path.read_bytes()), before)
 
+    def test_the_unverified_mark_does_not_hide_a_higher_scoring_draft(self):
+        # A published draft without the mark still guards against a lower score with it (#2163), and
+        # republishing the same draft with the mark is a repeat, not a second record.
+        (self.root / 'data').mkdir()
+        (self.root / 'data/progress.json').write_text('{"functions": []}')
+        source = self.root / 'Toy.cpp'
+        source.write_text('// Source exposure: black-box\n// 0x1000 Toy\n\nint Toy() { return 2; }\n')
+        basis = 'aligned matching bytes of the shared draft, from a fresh compare'
+        giveup.add(self.root, '0x1000', record(best_similarity=90, similarity_basis=basis), draft_from=source)
+        with self.assertRaisesRegex(ValueError, 'higher-scoring public draft'):
+            giveup.add(self.root, '0x1000', record(best_similarity=80, similarity_basis=basis + giveup.UNVERIFIED),
+                       draft_from=source)
+        marked = record(best_similarity=90, similarity_basis=basis + giveup.UNVERIFIED)
+        self.assertFalse(giveup.add(self.root, '0x1000', marked, draft_from=source)[1])
+        self.assertEqual(len(giveup.load(self.root, '0x1000')), 1)
+
     def test_header_only_changes_are_checked_with_the_draft(self):
         (self.root / 'data').mkdir()
         (self.root / 'data/progress.json').write_text('{"functions": []}')
@@ -253,6 +269,25 @@ class Release(Repo):
                          (30.0, 'best aligned matching bytes over the task compares'))
         rec = self.release(0x1100, dict(aligned, value=7, total=71, best=7), best_similarity=9.9)
         self.assertEqual(rec['similarity_basis'], 'aligned matching bytes of the last compare')
+
+    def test_every_task_that_measured_the_function_is_a_receipt(self):
+        # Two tasks measured the RVA; the task `release` adds (t1000, sorted last) lists it unmeasured.
+        # That one must not erase the others' measurements, and a score from either compare is accepted.
+        import contrib
+        private = self.root / 'private'
+        for name, value in (('contrib-a', 21), ('practice-a', 40)):
+            task = private / 'tasks' / name
+            task.mkdir(parents=True)
+            (task / 'last-compare.json').write_text(json.dumps(dict(
+                model='claude-sonnet-5-5', functions=[dict(rva='0x1000')],
+                progress={'0x1000': dict(metric='aligned_matching_bytes', value=value, total=100)})))
+        with self.assertRaises(contrib.Stop) as caught:
+            self.release(0x1000, None, best_similarity=84.0)
+        self.assertIn('21 of 100 (21%)', str(caught.exception.args))
+        self.assertIn('40 of 100 (40%)', str(caught.exception.args))
+        for score in (21.0, 40.0):
+            rec = self.release(0x1000, None, best_similarity=score)
+            self.assertEqual(rec['similarity_basis'], 'aligned matching bytes of the last compare')
 
     def test_another_measure_is_kept_and_an_unmeasured_aligned_score_is_unverified(self):
         aligned = dict(metric='aligned_matching_bytes', value=21, total=100)
