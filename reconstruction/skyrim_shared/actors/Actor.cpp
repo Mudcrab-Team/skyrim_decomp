@@ -17,6 +17,7 @@
 // 0x2e6710 Actor::GetMountInteraction
 // 0x681d60 Actor::Function681d60
 // 0x685a30 Actor::GetHeight
+// 0x6756b0 Actor::IsGhost
 #include "Actor.h"
 
 bool Actor::GetMountInteraction(MountInteraction*& a_out)
@@ -257,3 +258,21 @@ float Actor::GetHeight() const
     const float diff = GetBoundMax().z - GetBoundMin().z;
     return GetScale() * diff;
 }
+
+bool Actor::IsGhost() const
+{
+    const bool baseGhost = static_cast<const TESNPC*>(data.objectReference)->IsGhost();
+    bool       hasExtra;
+    {
+        const BSReadLockGuard locker(extraLock);
+        hasExtra = extraList.HasType(0x1f);
+    }
+    if (hasExtra) {
+        if (currentProcess) {
+            return currentProcess->unk50 ? static_cast<bool>(currentProcess->unk50->isGhost) : false;
+        }
+        return extraList.IsGhost();
+    }
+    return baseGhost;
+}
+

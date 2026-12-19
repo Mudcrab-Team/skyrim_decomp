@@ -2,11 +2,14 @@
 // the compared functions from the pinned image).
 // Code origin: original declarations with the labelled community layouts.
 // Declarations derived from powerof3/CommonLibSSE are GPL-3.0 (its licence).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSProceduralLightningController: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0) EXE_RTTI
 // NiInterpController: STANDIN EXE_RTTI
 // BSProceduralLightningController::GetInterpolator, BSProceduralLightningController::GetInterpolatorID, BSProceduralLightningController::TargetIsRequiredType, BSProceduralLightningController::LoadBinary, BSProceduralLightningController::InterpolatorIsCorrectType, BSProceduralLightningController::RegisterStreamables, BSProceduralLightningController::IsEqual: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // NiInterpolator, NiStream, NiRTTI: STANDIN COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // 0xffd860 BSProceduralLightningController::Functionffd860
+// LightningDataffe000, BSTArrayBase, BSTArrayHeapAllocator, BSTArray, g_lightningX, g_lightningY, g_lightningZ, LightningArraysffe140, Release: GUESS(low)
+// IAllocatorFunctor, BSTArrayAllocatorFunctor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstdint>
@@ -90,6 +93,10 @@ extern NiRTTI NiRTTI_NiFloatInterpolator;
 extern NiRTTI NiRTTI_NiBoolTimelineInterpolator;
 // g_procLightningIDNames: GUESS(low)
 extern const char* const g_procLightningIDNames[9];
+// g_lightningX, g_lightningY, g_lightningZ: GUESS(low); the three words the lightning-data constructor reads
+extern float g_lightningX;
+extern float g_lightningY;
+extern float g_lightningZ;
 
 class BSDynamicTriShape;
 
@@ -158,3 +165,107 @@ public:
     std::uint8_t subB[0x38];
 };
 static_assert(sizeof(BSProceduralLightningController) == 0x190, "BSProceduralLightningController size");
+
+class BSTArrayBase
+{
+public:
+    class IAllocatorFunctor
+    {
+    public:
+        virtual bool Allocate(std::uint32_t a_num, std::uint32_t a_elemSize) = 0;
+        virtual bool Reallocate(std::uint32_t a_minNewSizeInItems, std::uint32_t a_frontCopyCount, std::uint32_t a_shiftCount, std::uint32_t a_backCopyCount, std::uint32_t a_elemSize) = 0;
+        virtual void Deallocate() = 0;
+        virtual ~IAllocatorFunctor() {}
+    };
+
+    BSTArrayBase();
+    ~BSTArrayBase();
+
+    void InitialReserve(IAllocatorFunctor* a_allocator, std::uint32_t a_count, std::uint32_t a_elemSize);
+
+    std::uint32_t size;
+};
+
+class BSTArrayHeapAllocator
+{
+public:
+    BSTArrayHeapAllocator();
+    ~BSTArrayHeapAllocator();
+    void Release();
+
+    void* data;
+    std::uint32_t capacity;
+};
+
+template <class T, class A>
+class BSTArrayAllocatorFunctor : public BSTArrayBase::IAllocatorFunctor
+{
+public:
+    explicit BSTArrayAllocatorFunctor(A* a_allocator) : allocator(a_allocator) {}
+    bool Allocate(std::uint32_t a_num, std::uint32_t a_elemSize) override;
+    bool Reallocate(std::uint32_t a_minNewSizeInItems, std::uint32_t a_frontCopyCount, std::uint32_t a_shiftCount, std::uint32_t a_backCopyCount, std::uint32_t a_elemSize) override;
+    void Deallocate() override;
+
+    A* allocator;
+};
+
+template <class T, class A = BSTArrayHeapAllocator>
+class BSTArray : public A, public BSTArrayBase
+{
+public:
+    explicit BSTArray(std::uint32_t a_reserve)
+    {
+        BSTArrayAllocatorFunctor<T, A> functor(this);
+        InitialReserve(&functor, a_reserve, sizeof(T));
+    }
+
+    ~BSTArray()
+    {
+        if (this->data) {
+            this->Release();
+            this->size = 0;
+        }
+    }
+};
+
+struct LightningArraysffe140
+{
+    ~LightningArraysffe140();
+
+    BSTArray<std::uint8_t> arr00;
+    BSTArray<std::uint8_t> arr18;
+    BSTArray<std::uint8_t> arr30;
+};
+static_assert(sizeof(LightningArraysffe140) == 0x48, "LightningArraysffe140 size");
+
+struct LightningPointffe000
+{
+    float x;
+    float y;
+    float z;
+};
+
+struct RefPtrffe000
+{
+    RefPtrffe000() : ptr(nullptr) {}
+    ~RefPtrffe000();
+    void* ptr;
+};
+
+struct LightningDataffe000
+{
+    LightningDataffe000();
+
+    RefPtrffe000 unk00;
+    std::uint64_t unk08;
+    std::uint64_t unk10;
+    std::uint64_t unk18;
+    std::uint64_t unk20;
+    std::uint32_t unk28;
+    float unk2C;
+    float unk30;
+    float unk34;
+    std::uint32_t unk38;
+    BSTArray<LightningPointffe000> points;
+};
+static_assert(sizeof(LightningDataffe000) == 0x58, "LightningDataffe000 size");
