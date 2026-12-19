@@ -86,6 +86,26 @@ class RuleCases(unittest.TestCase):
         self.assertEqual(leakgrep.scan_line('// by Zorblax'), [])
 
 
+class Censor(unittest.TestCase):
+    def test_a_clean_line_is_returned_unchanged(self):
+        line = 'attempt: reconstruction/a/B.cpp does not exist yet | Next: run tools/skeleton.py'
+        self.assertEqual(leakgrep.censor_line(line), line)
+
+    def test_only_the_flagged_spans_are_replaced_and_the_rest_of_the_error_stays(self):
+        line = 'attempt: bad symbol FUN_00aabbcc in task t-0 (by Zorblax) | Next: fix the task row'
+        out = leakgrep.censor_line(line, ('zorblax',))
+        self.assertEqual(out, 'attempt: bad symbol <decompiler-ident> in task t-0 (by <private-name>) | Next: fix the task row')
+        self.assertEqual(leakgrep.scan_line(out, ('zorblax',)), [])
+
+    def test_every_positive_sample_comes_out_clean(self):
+        for code, lines in POSITIVE.items():
+            for line in lines:
+                with self.subTest(code=code, line=line):
+                    out = leakgrep.censor_line('runner: ' + line)
+                    self.assertEqual(leakgrep.scan_line(out), [])
+                    self.assertTrue(out.startswith('runner: ') or out.startswith('<'))
+
+
 class DiffHandling(unittest.TestCase):
     def test_only_added_lines_are_scanned_and_numbered(self):
         diff = ('--- a/reconstruction/a/B.cpp\n+++ b/reconstruction/a/B.cpp\n@@ -1,2 +5,3 @@\n'

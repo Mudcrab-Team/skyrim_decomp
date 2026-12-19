@@ -291,6 +291,43 @@ class FailureLedgerTests(unittest.TestCase):
         self.assertEqual((other['count'], other['next'], other['posted']), (1, 0, False))
 
 
+class ToolErrorTests(unittest.TestCase):
+    def test_the_error_line_is_read_with_its_advice_not_the_advice_alone(self):
+        err = (b'compiling 3 functions\nattempt: reconstruction/a/B.cpp does not exist yet\n'
+               b'Next: run python3 tools/skeleton.py .local/tasks/t-0\n')
+        self.assertEqual(pr_bot.tool_error_lines(err), ['attempt: reconstruction/a/B.cpp does not exist yet',
+                                                        'Next: run python3 tools/skeleton.py .local/tasks/t-0'])
+
+    def test_a_traceback_gives_its_exception_line_and_stdout_is_the_fallback(self):
+        err = b'Traceback (most recent call last):\n  File "x.py", line 3, in <module>\nKeyError: \'rva\'\n'
+        self.assertEqual(pr_bot.tool_error_lines(err), ["KeyError: 'rva'"])
+        self.assertEqual(pr_bot.tool_error_lines(b'', b'group g\n  t-0 pending\n  t-1 done\n'), ['t-1 done'])
+
+    def test_tree_paths_become_repo_relative_and_other_host_paths_are_replaced(self):
+        tree = Path('C:/bot/work/tree') if sys.platform == 'win32' else Path('/bot/work/tree')
+        err = (f'attempt: {tree.as_posix()}/reconstruction/a/B.cpp not found; toolchain at /opt/msvc/bin/cl.exe or '
+               'C:\\Users\\op\\cl.exe, digest ' + 'ab' * 12 + ', `x`').encode()
+        text = pr_bot.tool_error_text(err, tree=tree)
+        self.assertIn('reconstruction/a/B.cpp not found', text)
+        self.assertNotIn('bot/work', text)
+        self.assertNotIn('/opt/msvc', text)
+        self.assertNotIn('Users', text)
+        self.assertIn('<path>', text)
+        self.assertIn('<hex>', text)
+        self.assertNotIn('`', text)
+
+    def test_publishable_error_censors_flagged_spans_and_keeps_the_rest(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / '.local').mkdir()
+            (root / '.local/leakgrep-private.txt').write_text('zorblax\n')
+            bot = mock.Mock(tree=root / 'tree', root=root)
+            err = b'attempt: task t-0 names FUN_00aabbcc from Zorblax\nNext: rebuild the task\n'
+            text = pr_bot.Bot.publishable_error(bot, err)
+            self.assertEqual(text, 'attempt: task t-0 names <decompiler-ident> from <private-name> | Next: rebuild the task')
+            self.assertEqual(pr_bot.Bot.publishable_error(bot, b''), 'the tool wrote no error text')
+
+
 class AttemptTests(WorkDir):
     def bot_failing_with(self, exc):
         bot = FakeBot(self.work)
@@ -332,6 +369,17 @@ class AttemptTests(WorkDir):
         # The one sticky is edited in place, with the count kept current.
         self.assertEqual(len(bot.comments), 1)
         self.assertIn('Same failure 4 times in a row', bot.comments[0]['body'])
+
+    def test_the_sticky_quotes_the_tools_own_error(self):
+        bot = self.bot_failing_with(pr_bot.HostFailure(
+            'verifier host did not complete (exit 2, t-0): attempt: x', public='verifier host did not complete (exit 2, t-0)',
+            error='attempt: reconstruction/a/B.cpp does not exist yet | Next: run tools/skeleton.py'))
+        for _ in range(pr_bot.FAILURE_THRESHOLD):
+            with self.assertRaises(pr_bot.HostFailure):
+                bot.attempt(PR, now=10_000.0)
+        body = bot.comments[0]['body']
+        self.assertIn('- Error: `attempt: reconstruction/a/B.cpp does not exist yet | Next: run tools/skeleton.py`', body)
+        self.assertIn('- Reason: `verifier host did not complete (exit 2, t-0)`', body)
 
     def fail_until_blocked(self, bot, now=1000.0, already=0):
         """Run the head each time it is due until the host breaker blocks it; the time of the last run."""
