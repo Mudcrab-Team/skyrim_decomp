@@ -136,7 +136,7 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
 sys.path.insert(0, str(REPO / 'tools'))
 from pecoff import (CoffObject, PeImage, Reject, SCN_CNT_CODE, STORAGE_EXTERNAL, SYM_UNDEFINED,  # noqa: E402
-                    UNW_FLAG_EHANDLER, UNW_FLAG_UHANDLER, unwind_header)
+                    UNW_FLAG_CHAININFO, UNW_FLAG_EHANDLER, UNW_FLAG_UHANDLER, unwind_header)
 import literal_content  # noqa: E402
 import local_load  # noqa: E402
 import symbol_map as symbol_maps  # noqa: E402
@@ -416,6 +416,51 @@ def _handler_data_names(obj, section, target):
                 if rel.offset == field and (symbol.section, symbol.value + addend) == (target.section, target.value):
                     return True
     return False
+
+
+def image_unwind_places(image, fn_rva, fn_size=None):
+    """{state: funclet_rva} from the target image's own .pdata/UNWIND_INFO/FH3 FuncInfo for `fn_rva`.
+
+    Used when a pack's `object_lifetimes` omits a state's funclet address (for example, a member destructor
+    called only from an unwind funclet), so position-based binding can still inspect the target funclet.
+    """
+    places = {}
+    end_limit = fn_rva + fn_size if fn_size is not None else fn_rva + 1
+    seen = set()
+    queue = []
+    try:
+        entries = list(image.runtime_functions())
+    except Reject:
+        return places
+    for begin, _end, unwind in entries:
+        if fn_rva <= begin < end_limit:
+            queue.append(unwind)
+    while queue:
+        unwind_rva = queue.pop()
+        if not unwind_rva or unwind_rva in seen:
+            continue
+        seen.add(unwind_rva)
+        try:
+            flags, length = unwind_header(image.read(unwind_rva, 4, 'bind')[1], 'unwind info')
+            if flags & UNW_FLAG_CHAININFO:
+                parent = struct.unpack_from('<I', image.read(unwind_rva + length + 8, 4, 'bind')[1])[0]
+                queue.append(parent)
+                continue
+            if not flags & (UNW_FLAG_EHANDLER | UNW_FLAG_UHANDLER):
+                continue
+            funcinfo_rva = struct.unpack_from('<I', image.read(unwind_rva + length + 4, 4, 'bind')[1])[0]
+            if not funcinfo_rva:
+                continue
+            magic, max_state, umap_rva = struct.unpack_from('<III', image.read(funcinfo_rva, 12, 'bind')[1])
+            if magic not in (0x19930520, 0x19930521, 0x19930522) or not umap_rva or max_state > 4096:
+                continue
+            for state in range(max_state):
+                _to_state, action_rva = struct.unpack_from('<iI', image.read(umap_rva + 8 * state, 8, 'bind')[1])
+                if action_rva:
+                    places.setdefault(state, action_rva)
+        except (Reject, struct.error):
+            continue
+    return places
 
 
 def lifetime_calls(repo, fn):
@@ -1549,6 +1594,10 @@ def bind(task_dir, obj_path, image_path=None, objdump=None, repo=REPO, *, source
         refs = pack_references(repo, fn)
         known = {r for r, _ in refs}
         calls, places = lifetime_calls(repo, fn)
+        if image is not None:
+            fn_size = parse_rva(fn['size']) if fn.get('size') is not None else None
+            for st, action_rva in image_unwind_places(image, fn_rva, fn_size).items():
+                places.setdefault(st, action_rva)
         life_known = {r for entries in calls.values() for r, _ in entries}
         life_refs = [(r, [n]) for entries in calls.values() for r, n in entries if n]
         extra = funclets(obj, defined[name], defined_sections)
