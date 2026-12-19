@@ -269,10 +269,13 @@ def select_modules(modules, prefixes):
     """
     if not prefixes:
         return modules
-    chosen = {name: ids for name, ids in modules.items() if name.split('.', 1)[0].startswith(tuple(prefixes))}
-    if not chosen:
-        raise ValueError(f'no test module starts with {", ".join(prefixes)}')
-    return chosen
+    if any(not prefix.strip() for prefix in prefixes):
+        raise ValueError('--only prefix must not be empty')
+    unmatched = [prefix for prefix in prefixes
+                 if not any(name.split('.', 1)[0].startswith(prefix) for name in modules)]
+    if unmatched:
+        raise ValueError(f'no test module starts with {", ".join(unmatched)}')
+    return {name: ids for name, ids in modules.items() if name.split('.', 1)[0].startswith(tuple(prefixes))}
 
 
 def run(root, jobs, listing=False, shard_index=0, shard_count=1, only=()):
@@ -357,6 +360,8 @@ def main():
         p.error('--jobs must be positive')
     if a.shard_count < 1 or not 0 <= a.shard_index < a.shard_count:
         p.error('require --shard-count > 0 and 0 <= --shard-index < --shard-count')
+    if a.only and a.shard_count != 1:
+        p.error('--only cannot be combined with sharding')
     root = a.root.resolve()
     os.chdir(root)
     sys.path.insert(0, str(root / 'tests'))

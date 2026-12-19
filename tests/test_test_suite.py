@@ -67,6 +67,30 @@ class T(unittest.TestCase):
             run = self.run_suite(root, '--only', 'test_missing')
             self.assertEqual(run.returncode, 2)
             self.assertIn('no test module starts with test_missing', run.stderr)
+            mixed = self.run_suite(root, '--only', 'test_a', '--only', 'test_missing')
+            self.assertEqual(mixed.returncode, 2)
+            self.assertIn('no test module starts with test_missing', mixed.stderr)
+            empty = self.run_suite(root, '--only', '')
+            self.assertEqual(empty.returncode, 2)
+            self.assertIn('--only prefix must not be empty', empty.stderr)
+            sharded = self.run_suite(root, '--only', 'test_a', '--shard-count', '2')
+            self.assertEqual(sharded.returncode, 2)
+            self.assertIn('--only cannot be combined with sharding', sharded.stderr)
+
+    def test_only_matches_class_sharded_modules_by_module_prefix(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.fixture(root, 'test_bot_sharded',
+                         'import unittest\nSHARD_TEST_CLASSES = True\n'
+                         'class One(unittest.TestCase):\n def test_one(self): pass\n'
+                         'class Two(unittest.TestCase):\n def test_two(self): pass\n')
+            self.fixture(root, 'test_other', 'import unittest\nclass T(unittest.TestCase):\n'
+                                             ' def test_bad(self): self.fail("not selected")\n')
+            listed = json.loads(self.run_suite(root, '--list', '--only', 'test_bot').stdout)
+            self.assertEqual(sorted(listed), ['test_bot_sharded.One', 'test_bot_sharded.Two'])
+            run = self.run_suite(root, '--only', 'test_bot')
+            self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+            self.assertIn('Ran 2 tests', run.stdout)
 
     def test_failures_and_discovery_errors_never_go_green(self):
         for text in ('import unittest\nclass T(unittest.TestCase):\n def test_bad(self): self.fail("synthetic")\n',
