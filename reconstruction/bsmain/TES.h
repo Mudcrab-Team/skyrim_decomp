@@ -22,6 +22,7 @@
 // TES::exteriorBuffer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TES::LockHavokUpdateMT: SYMBOLS(tesv-2013-map); identification at this address is inferred
 // TES::Function1a1f10, TES::Function1a6070, TES::Function1a7fb0, TES::Function1a8150, unk12C, unknownD8: GUESS(low)
+// TES::Function1a18a0, TES::Function1aa300, unknown135: GUESS(low)
 #pragma once
 
 #include "../skyrim_shared/world/ExteriorCellLoader.h"
@@ -35,6 +36,9 @@ extern ExteriorCellLoader* loader;
 class GridCellArray;
 class TESObjectCELL;
 class TESObjectREFR;
+class GrassManager;
+class ShadowSceneNode;
+class BSSpinLock;
 // Function1a2200, Function1a2200Arg, kind, a_flag: GUESS(low); the receiver, the argument type and the byte at 0x44 are unidentified
 struct Function1a2200Arg { unsigned char unk00[0x44]; unsigned char kind; };
 class TES {
@@ -53,6 +57,8 @@ public:
     std::uint32_t PurgeInteriorBuffer(bool a_checkAttached);
     void PurgeBufferedCells();
     void UpdateFadeNodesForAttachedCells();
+    TESObjectCELL* Function1a18a0();
+    void Function1aa300();
     void LockHavokUpdateMT(bool a_lock);
     void Function1a1f10(TESWorldSpace* a_worldSpace);
     TESObjectCELL* GetLoadedCell(std::int32_t a_x, std::int32_t a_y);
@@ -90,6 +96,15 @@ static_assert(offsetof(TES, exteriorBuffer) == 0xD0, "TES exterior buffer offset
 static_assert(offsetof(TES, unk12C) == 0x12C, "TES unk12C offset");
 static_assert(offsetof(TES, unk134) == 0x134, "TES unk134 offset");
 extern TES* g_tes;
+// iTempInteriorBufferSize: GUESS(low); the interior buffer's declared size, read by Function1aa300's unit
+extern std::uint32_t iTempInteriorBufferSize;
+extern std::uint32_t   g_uGridsToLoad;
+extern std::uint32_t   iTempExteriorBufferSize;
+extern std::int32_t    g_grassGridRadius;
+extern GrassManager*   g_grassManager;
+extern ShadowSceneNode* g_shadowSceneNode;
+extern BSSpinLock      g_havokUpdateLock;
+extern bool            g_unk219e5f5;
 static_assert(offsetof(TES, worldSpace) == 0x148, "TES worldspace offset");
 
 void DestroyTES(TES* a_world);

@@ -18,6 +18,10 @@ public:
     {
     public:
         std::uint32_t GetArraySize(void* a_data) const;
+        void Functioncf6890(void* a_val, void* a_data);
+        bool Functioncf6930(void* a_ptr, void* a_other);
+        // SetText: CRASHLOGGER_PDB(59818@2026.10.24)
+        bool Functioncf8450(void* a_data, const char* a_text, bool a_isHtml);
 
         GFxMovieRoot* _movieRoot;  // 00
     };
@@ -31,4 +35,17 @@ public:
     std::uint64_t unk68;  // 68
     std::uint64_t unk70;  // 70
     std::uint32_t unk78;  // 78 - element count
+};
+
+// SegmentedArray, EnsureSegment, count, capacity, segments: GUESS(low); shape from the pinned image listing.
+class SegmentedArray
+{
+public:
+    bool Functioncf6b00(void* a_value); // compared: 0xcf6b00
+    bool EnsureSegment(std::uint64_t a_index);
+
+    std::uint64_t count;    // 00
+    std::uint64_t capacity; // 08
+    std::uint64_t unk10;    // 10
+    void**        segments; // 18
 };

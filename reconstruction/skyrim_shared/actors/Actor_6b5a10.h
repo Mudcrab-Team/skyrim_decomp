@@ -1,7 +1,9 @@
 // Source exposure: mixed (pinned image listing; CrashLogger PDB owner and size hint)
 // Code origin: original, from the pinned image listing; owner class from the CrashLogger PDB hint.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ActorState: CRASHLOGGER_PDB(59818@2026.10.24)
-// Function6b5a10, Actor, ActorPrefix, GetHeight, unk00: GUESS(low)
+// GetHeight: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Function6b5a10, Actor, ActorPrefix, unk00: GUESS(low)
 #pragma once
 
 #include <cstdint>

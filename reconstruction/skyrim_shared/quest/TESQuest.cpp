@@ -10,7 +10,71 @@
 // 0x3ce410 TESQuest::InitializeData
 // 0x3dedb0 TESQuest::~TESQuest
 // 0x3d1b00 TESQuest::FindStage
+// 0x3d0aa0 TESQuest::Function3d0aa0
+// 0x3d8590 TESQuest::Function3d8590
+// 0x3d8bd0 TESQuest::Function3d8bd0
+// 0x3d32d0 TESQuest::Function3d32d0
 #include "TESQuest.h"
+
+// Take the read lock, publish the null handle and ask the alias container for the reference.
+std::uint32_t* TESQuest::Function3d8590(std::uint32_t* a_out, std::uint32_t a_aliasID)
+{
+    BSReadLockGuard lock(readLock);
+    *a_out = g_nullHandle219e55c;
+    Function3df830(&unk70, &a_aliasID, a_out);
+    return a_out;
+}
+
+// Find the instance data entry for the current instance and forward the call to it.
+void TESQuest::Function3d8bd0(std::uint16_t a_index, bool a_flag)
+{
+    const std::uint32_t   instanceID = currentInstanceID;
+    BGSQuestInstanceText* instance  = nullptr;
+    for (std::uint32_t i = 0; i < instanceData.size && !instance; ++i) {
+        BGSQuestInstanceText* entry = instanceData.data[i];
+        if (entry && entry->id == instanceID) {
+            instance = entry;
+        }
+    }
+    if (instance) {
+        instance->Function399b60(a_index, a_flag);
+    }
+}
+
+// Find the executed stage whose helper result is the given state and return its index.
+std::uint16_t TESQuest::Function3d0aa0(LoadFormState* a_state)
+{
+    StageEntry* entry = &executedStages;
+    while (entry) {
+        if (!entry->next && !entry->stage) {
+            break;
+        }
+        TESQuestStage* stage = entry->stage;
+        if (a_state == Function3e1610(stage, a_state->unk15)) {
+            return stage->data.index;
+        }
+        entry = entry->next;
+    }
+    return 0;
+}
+
+// Find the alias with the given ID and keep it when its object is of the expected type.
+BGSBaseAlias* TESQuest::Function3d32d0(std::uint32_t a_aliasID)
+{
+    BGSBaseAlias* alias = nullptr;
+    for (std::uint32_t index = 0; index < aliases.size; ++index) {
+        BGSBaseAlias* candidate = aliases.data[index];
+        if (candidate && candidate->aliasID == a_aliasID) {
+            alias = candidate;
+            break;
+        }
+    }
+    BGSBaseAlias* result = nullptr;
+    if (alias) {
+        result = (*(const void**)alias->GetAliasObject() == g_aliasObjectType_31e0190) ? alias : nullptr;
+    }
+    return result;
+}
 
 // Find a stage by index in the quest's executed stage list.
 TESQuestStage* TESQuest::FindStage(std::uint16_t a_index) const
