@@ -6,6 +6,7 @@
 
 namespace {
 
+// Returns the start pointer of the range.
 inline FormArrayIter377fa0 ArrayBegin(const FormArray377fa0& arr)
 {
     FormArrayIter377fa0 it;
@@ -13,6 +14,7 @@ inline FormArrayIter377fa0 ArrayBegin(const FormArray377fa0& arr)
     return it;
 }
 
+// Returns the end pointer of the range.
 inline FormArrayIter377fa0 ArrayEnd(const FormArray377fa0& arr)
 {
     FormArrayIter377fa0 it;

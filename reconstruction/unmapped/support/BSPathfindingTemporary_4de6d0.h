@@ -9,6 +9,7 @@
 #include <cstddef>
 #include <cstdint>
 
+// noexcept: target exception data has a terminate state covering this call.
 void Helper4e3290(void* self) noexcept;
 
 class BSPathfindingTemporary {

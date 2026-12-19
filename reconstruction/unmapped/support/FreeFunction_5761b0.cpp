@@ -6,8 +6,8 @@
 
 namespace {
 
-// Calls the stored callback inside a noexcept boundary.
-void InvokeNoexcept(CallbackInvoker5761b0* invoker, void* const* arg1, const std::uint8_t* arg2, void* const* arg3, void* arg4) noexcept
+// noexcept: target exception data has a terminate state covering this call.
+inline void InvokeNoexcept(CallbackInvoker5761b0* invoker, void* const* arg1, const std::uint8_t* arg2, void* const* arg3, void* arg4) noexcept
 {
     invoker->callback(*arg1, *arg2, *arg3, arg4);
 }

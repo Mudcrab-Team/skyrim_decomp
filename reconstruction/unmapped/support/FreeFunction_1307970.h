@@ -2,6 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // Function1307970, CallbackHolder1307970: GUESS(low)
 // unk00, context, cleanupFn: GUESS(low)
+// InvokeCleanupNoexcept: GUESS(low)
 // Adapted bodies: none
 #pragma once
 

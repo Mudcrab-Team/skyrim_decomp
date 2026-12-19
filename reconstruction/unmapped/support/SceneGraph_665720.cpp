@@ -5,7 +5,7 @@
 // Adapted bodies: none
 #include "SceneGraph_665720.h"
 
-// Returns the cached float value when hasValue is set, otherwise delegates to HelperFF4BB0.
+// Returns the cached float value when useCustomNear is set, otherwise delegates to HelperFF4BB0.
 float SceneGraph::GetNearDistance() const
 {
     if (useCustomNear) {

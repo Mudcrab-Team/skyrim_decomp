@@ -3,6 +3,7 @@
 // _Do_call: EXE_RTTI; std::_Func_impl_no_alloc::_Do_call (vtable slot 2)
 // CallbackInvoker5761b0: GUESS(low)
 // unk00, callback: GUESS(low)
+// InvokeNoexcept: GUESS(low)
 // Adapted bodies: none
 #pragma once
 

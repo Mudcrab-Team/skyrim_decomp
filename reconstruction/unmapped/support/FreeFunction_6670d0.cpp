@@ -15,7 +15,7 @@ void Function6670d0(Function6670d0Holder* holder)
 {
     Function6670d0Inner* inner = holder->inner;
     if (WaitForSingleObject(inner->unk28, 0xFFFFFFFFu) == 0u) {
-        // Target performs a locked decrement of the counter at 0x30.
+        // Atomically decrement the shared wait count.
         _InterlockedDecrement(&inner->unk30);
     }
 }

@@ -4,7 +4,7 @@
 // Adapted bodies: none
 #include "FreeFunction_e247a0.h"
 
-// Zero-initializes all fields of Statee247a0 and returns state.
+// Zero-initializes the initialized fields of Statee247a0 and returns state.
 Statee247a0* Functione247a0(Statee247a0* state)
 {
     state->unk20 = 0;

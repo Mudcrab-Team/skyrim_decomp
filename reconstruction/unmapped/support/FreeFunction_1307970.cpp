@@ -6,8 +6,8 @@
 
 namespace {
 
-// Releases the context using the registered callback without allowing exceptions to escape.
-void InvokeCleanupNoexcept(CallbackHolder1307970* holder) noexcept
+// noexcept: target exception data has a terminate state covering this call.
+inline void InvokeCleanupNoexcept(CallbackHolder1307970* holder) noexcept
 {
     if (holder->cleanupFn != nullptr) {
         holder->cleanupFn(holder->context);
