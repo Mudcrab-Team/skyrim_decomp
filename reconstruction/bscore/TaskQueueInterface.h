@@ -15,11 +15,31 @@ class NiAVObject : public NiRefObject {};
 class BSHandleRefObject : public NiRefObject {};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 class Actor : public TESObjectREFR {};
-union PackedTaskData { std::uint32_t integer; void* pointer; };
+union PackedTaskData { std::uint32_t integer; void* pointer; float real; };
 struct BSPackedTask { PackedTaskData data[16]; };
+// x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+class NiPoint3 {
+public:
+    float x;
+    float y;
+    float z;
+};
+// TaskReferenceSource, flags: GUESS(low); the flags word at offset 0x28 is the only member read
+struct TaskReferenceSource {
+    unsigned char unknown[0x28];
+    std::uint32_t flags;  // 28
+};
+// CreateRefHandleId, kInvalidRefHandle: CRASHLOGGER_PDB(59818@2026.10.24); names taken from the pointer-handle unit,
+// laid out for this unit's own call site (out pointer first, then the source object).
+void CreateRefHandleId(std::uint32_t* a_out, TaskReferenceSource* a_target) noexcept;
+extern const std::uint32_t kInvalidRefHandle;
 class TaskQueueInterface {
 public:
     void QueueIfActive(BSPackedTask& task);
     void QueueNodeDetach(NiAVObject* object);
     void QueueActorKnockParalyze(Actor* actor);
+    // 0x668d10 name: CRASHLOGGER_PDB(59818@2026.10.24)
+    void QueueAddRipple(float a_scale, const NiPoint3& a_position);
+    // 0x669150 TaskQueueInterface::QueueReferenceTask, TaskReferenceSource, a_target: GUESS(low); no name for this slot
+    void QueueReferenceTask(TaskReferenceSource* a_target);
 };
