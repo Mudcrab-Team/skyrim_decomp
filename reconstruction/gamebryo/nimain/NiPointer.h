@@ -22,38 +22,8 @@
 #include <cstdint>
 #include <intrin.h>
 
-// An intrusively reference-counted engine object.
-class NiRefObject
-{
-public:
-    NiRefObject() : _refCount(0), unk0C(0) {}
-    virtual ~NiRefObject();     // 00
-    virtual void DeleteThis();  // 01
+#include "NiRefObject.h"
 
-    void IncRefCount() noexcept
-    {
-        // Reference counts are updated atomically across engine threads.
-        _InterlockedIncrement(reinterpret_cast<volatile long*>(&_refCount));
-    }
-
-    void DecRefCount()
-    {
-        // Reference counts are updated atomically across engine threads.
-        // count: GUESS(low); the count after this release.
-        long count = _InterlockedDecrement(reinterpret_cast<volatile long*>(&_refCount));
-        if (count == 0) {
-            DeleteThis();
-        }
-    }
-
-    // guess: a total of live objects.
-    static long ms_totalObjects;
-
-    // volatile: declared volatile in the community NiRefObject; changed by Interlocked intrinsics
-    volatile std::uint32_t _refCount;  // 08
-    std::uint32_t unk0C;               // 0C
-};
-static_assert(sizeof(NiRefObject) == 0x10, "NiRefObject size");
 
 // A smart pointer that holds one reference to its object.
 template <class T>
