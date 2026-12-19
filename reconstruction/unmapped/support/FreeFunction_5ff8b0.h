@@ -8,6 +8,8 @@
 #include <cstddef>
 #include <cstdint>
 
+extern "C" int __cdecl StrCmpCaseInsensitive(const char* a, const char* b);
+
 struct Function5ff8b0Key {
     std::uint8_t unk00[0x8];
     char name[1];

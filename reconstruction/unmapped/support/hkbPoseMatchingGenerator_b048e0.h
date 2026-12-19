@@ -17,7 +17,7 @@ struct hkbPoseMatchingGenerator {
     std::uint8_t unkD1[0x13];  // 0xD1
     bool flagE4;               // 0xE4
 
-    void Unk_06(void* a_context, const std::uint32_t* a_key);
+    void Unk_06(void* a_context, const std::uint32_t* a_key);  // compared: 0xb048e0
 };
 static_assert(sizeof(hkbPoseMatchingGenerator) == 0xE8, "hkbPoseMatchingGenerator size");
 

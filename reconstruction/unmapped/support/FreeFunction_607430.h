@@ -15,8 +15,7 @@ struct Invoker607430 {
     void*            unk00;
     CallbackFn607430 unk08;
 
-    // A non-throwing call of the stored callback; inlined into a throwing caller it leaves a
-    // terminate state around the call.
+    // noexcept: target exception data has a terminate state covering this call.
     void Invoke(const std::uint32_t& a, const std::uint32_t& b, const std::uint32_t& c) const noexcept
     {
         unk08(a, b, c);

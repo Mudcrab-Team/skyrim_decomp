@@ -1,7 +1,7 @@
 // Source exposure: mixed (executable RTTI; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
-// Adapted bodies: none
 // 0xb048e0 hkbPoseMatchingGenerator::Unk_06
+// Adapted bodies: none
 #include "hkbPoseMatchingGenerator_b048e0.h"
 
 // Selects the flag matching the key; the second id also clears the first flag.

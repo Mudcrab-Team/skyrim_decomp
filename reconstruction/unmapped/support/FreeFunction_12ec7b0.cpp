@@ -4,8 +4,6 @@
 // Adapted bodies: none
 #include "FreeFunction_12ec7b0.h"
 
-extern "C" int __cdecl StrCmpCaseInsensitive(const char* a, const char* b);
-
 // Returns a pointer to unk10 when the key name matches, otherwise null.
 void* _Get_deleter(Function12ec7b0State* self, const Function12ec7b0Key* key)
 {

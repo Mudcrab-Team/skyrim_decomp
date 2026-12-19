@@ -21,4 +21,4 @@ struct Table_e7d920 {
 };
 static_assert(sizeof(Table_e7d920) == 0xB8, "Table_e7d920 size");
 
-void Functione7d920(Table_e7d920* a_self, std::uint32_t a_index, std::uint16_t a_value);
+void Functione7d920(Table_e7d920* a_self, std::uint32_t a_index, std::uint16_t a_value);  // compared: 0xe7d920

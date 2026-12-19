@@ -9,5 +9,5 @@
 // Releases the request reference count and destroys the member and base state.
 BSPathfindingTemporary_PathingRequestSafeStraightLine_::~BSPathfindingTemporary_PathingRequestSafeStraightLine_()
 {
-    _InterlockedDecrement(&refCount);  // Atomic decrement matches target lock dec instruction.
+    _InterlockedDecrement(&refCount);  // Atomically decrement the shared intrusive reference count.
 }

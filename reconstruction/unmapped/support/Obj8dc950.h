@@ -1,6 +1,6 @@
 // Source exposure: mixed (CrashLogger PDB names and layouts; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
-// Function8dc950, SingletonBase8dc950, SpinLock8dc950, Table8dc950, Obj8dc950, g_singleton8dc950, g_sentinel8dc950, lock, table, sentinel, unk00, unk04, unk08, unk14, unk1C: GUESS(low)
+// SingletonBase8dc950, SpinLock8dc950, Table8dc950, Obj8dc950, g_singleton8dc950, g_sentinel8dc950, lock, table, sentinel, unk00, unk04, unk08, unk14, unk1C: GUESS(low)
 // Adapted bodies: none
 #pragma once
 
@@ -38,7 +38,7 @@ struct Table8dc950 {
 #pragma pack(pop)
 
 struct Obj8dc950 : SingletonBase8dc950 {
-    Obj8dc950();
+    Obj8dc950();  // compared: 0x8dc950
 
     SpinLock8dc950 lock;
     Table8dc950    table;
@@ -49,5 +49,3 @@ static_assert(offsetof(Obj8dc950, table) == 0x1C, "table sits at 0x1C");
 static_assert(offsetof(Table8dc950, sentinel) == 0xC, "sentinel sits at 0x28 in Obj8dc950");
 static_assert(offsetof(Table8dc950, unk1C) == 0x1C, "unk1C sits at 0x38 in Obj8dc950");
 
-// Declares a free-function entry for the unit header rule (compared: 0x8dc950).
-void Function8dc950();

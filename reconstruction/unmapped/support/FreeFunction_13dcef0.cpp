@@ -10,7 +10,7 @@
 void Function13dcef0(Target13dcef0* self)
 {
     if (self->Slot14()) {
-        if (_InterlockedExchange8(&self->flag11, 1) == 0) {  // Atomic exchange matches target xchg instruction.
+        if (_InterlockedExchange8(&self->flag11, 1) == 0) {  // Atomically claim the one-shot initialization flag.
             self->Slot04();
         }
     }

@@ -10,4 +10,4 @@
 
 extern int (*Function1417c91e8)(const char*, const char*);
 
-bool Function15e4c50(const std::string& a_lhs, const std::string& a_rhs);
+bool Function15e4c50(const std::string& a_lhs, const std::string& a_rhs);  // compared: 0x15e4c50

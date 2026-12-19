@@ -22,7 +22,7 @@ public:
 
     virtual void Slot00();
 
-    volatile long refCount;  // volatile: atomic refcount decremented via lock dec
+    volatile long refCount;  // volatile: shared intrusive reference count updated atomically across threads
     std::uint8_t  unk0C[0xF4];
 };
 static_assert(offsetof(Base4de720, refCount) == 0x08, "refCount sits at 0x08");

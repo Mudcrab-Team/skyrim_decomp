@@ -4,8 +4,6 @@
 // Adapted bodies: none
 #include "FreeFunction_1348c00.h"
 
-extern "C" int __cdecl StrCmpCaseInsensitive(const char* a, const char* b);
-
 // Returns a pointer to unk10 when the key name matches, otherwise null.
 void* Function1348c00(Function1348c00State* self, const Function1348c00Key* key)
 {

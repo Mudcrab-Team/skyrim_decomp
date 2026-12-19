@@ -9,7 +9,7 @@
 // Atomically decrements the reference count and invokes slot 14 when it reaches zero.
 long MonitorAPO::Release()
 {
-    // Matches the target atomic decrement instruction.
+    // Atomically decrement the COM object reference count.
     long count = _InterlockedDecrement(&refCount);
     if (count == 0 && this != nullptr)
     {

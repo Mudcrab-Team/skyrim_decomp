@@ -1,6 +1,6 @@
 // Source exposure: mixed (CrashLogger PDB names and layouts; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
-// Function864150, SpinLock864150, Table864150, Obj864150, g_sentinel864150, lock, table, sentinel, unk00, unk0C, unk10, unk14, unk20, unk28, unk38: GUESS(low)
+// SpinLock864150, Table864150, Obj864150, g_sentinel864150, lock, table, sentinel, unk00, unk0C, unk10, unk14, unk20, unk28, unk38: GUESS(low)
 // Adapted bodies: none
 #pragma once
 
@@ -29,7 +29,7 @@ struct Table864150 {
 };
 
 struct Obj864150 {
-    Obj864150();
+    Obj864150();  // compared: 0x864150
 
     Table864150    table;
     SpinLock864150 lock;
@@ -42,5 +42,3 @@ static_assert(offsetof(Table864150, unk28) == 0x28, "unk28 sits at 0x28");
 static_assert(offsetof(Obj864150, lock) == 0x30, "lock sits at 0x30");
 static_assert(offsetof(Obj864150, unk38) == 0x38, "unk38 sits at 0x38");
 
-// Declares a free-function entry for the unit header rule (compared: 0x864150).
-void Function864150();

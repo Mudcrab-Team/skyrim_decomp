@@ -8,6 +8,6 @@
 void Function15c6c70(Owner15c6c70* self)
 {
     Vec415c6c70 value;
-    _mm_storeu_ps(value.v, g_default15c6c70);  // Unaligned store matches target movups instruction.
+    _mm_storeu_ps(value.v, g_default15c6c70);  // Store the four-lane default vector into the unaligned field.
     self->unkD8->Slot08(&value);
 }

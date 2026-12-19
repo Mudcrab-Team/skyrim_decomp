@@ -10,9 +10,9 @@
 Vec4ef8ad0 Vec4ef8ad0::Functionef8ad0(const Vec4ef8ad0& rhs) const
 {
     Vec4ef8ad0 out;
-    const __m128 b = _mm_loadu_ps(&rhs.x);  // Unaligned load matches target movups instruction.
-    const __m128 a = _mm_loadu_ps(&x);      // Unaligned load matches target movups instruction.
-    const __m128 sum = _mm_add_ps(b, a);    // Packed add matches target addps instruction.
-    _mm_storeu_ps(&out.x, sum);             // Unaligned store matches target movups instruction.
+    const __m128 b = _mm_loadu_ps(&rhs.x);  // Load four packed single-precision components from unaligned storage.
+    const __m128 a = _mm_loadu_ps(&x);      // Load four packed single-precision components from unaligned storage.
+    const __m128 sum = _mm_add_ps(b, a);    // Add corresponding four-lane vector components.
+    _mm_storeu_ps(&out.x, sum);             // Store the four summed vector components to unaligned output.
     return out;
 }

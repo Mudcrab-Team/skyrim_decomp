@@ -13,7 +13,7 @@ void Function99fae0()
     g_flag99fae0 = 0;
     if (obj != nullptr) {
         g_ptr99fae0 = nullptr;
-        if (_InterlockedExchangeAdd(&obj->refCount, -1) == 1) {  // Atomic decrement matches target lock xadd instruction.
+        if (_InterlockedExchangeAdd(&obj->refCount, -1) == 1) {  // Atomically decrement the shared reference count and check for last owner.
             obj->Slot01();
         }
     }

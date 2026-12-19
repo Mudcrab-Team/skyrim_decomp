@@ -7,6 +7,8 @@
 #include <cstddef>
 #include <cstdint>
 
+extern "C" __declspec(dllimport) std::int32_t __stdcall GetFileSize(void* handle, unsigned long* high);
+
 struct Functioneaeed0State {
     std::uint8_t unk00[0x24];
     std::uint32_t unk24;

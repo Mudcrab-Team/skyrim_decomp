@@ -4,8 +4,6 @@
 // Adapted bodies: none
 #include "FreeFunction_eaeed0.h"
 
-extern "C" __declspec(dllimport) std::int32_t __stdcall GetFileSize(void* handle, unsigned long* high);
-
 // Calls the imported file-position query on handle and sets unk24 on success.
 std::int32_t Functioneaeed0(Functioneaeed0State* self, unsigned long* high)
 {
