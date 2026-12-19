@@ -67,3 +67,67 @@ void PlayerCharacter::Function697450(Node697450* a_node, bool a_flag)
         Function697450(a_node->children[i], true);
     }
 }
+
+// 0x739980 PlayerCharacter::GetDamage
+// Code origin: original reconstruction from the pinned image listing
+// Returns zero for a null entry or object; a weapon path folds the entry's temper value in,
+// the ammo path passes a fixed scale, and both tail-jump to the shared damage routine.
+float PlayerCharacter::GetDamage(InventoryEntryData* a_entry)
+{
+    float damage = 0.0f;
+    if (a_entry) {
+        TESBoundObjectPrefix* object = a_entry->object;
+        if (object) {
+            if (object->formType == FormType::Weapon) {
+                damage = GetWeaponDamage(this, object, nullptr, GetTemper(a_entry));
+            } else if (object->formType == FormType::Ammo) {
+                damage = GetWeaponDamage(this, nullptr, object, g_float_141B5BE28);
+            }
+        }
+    }
+    return damage;
+}
+
+// 0x764340 PlayerCharacter::sub_1406BBA50
+// Code origin: original reconstruction from the pinned image listing
+// A chain of guarded rejections: the receiver is compared against the caller's slot and a global,
+// then two vtable predicates, a free predicate and two flagged subobjects must all clear.
+// The vtable indices are addressed directly because the class declares only the measured slots.
+bool PlayerCharacter::sub_1406BBA50(PlayerCharacter** a_slot)
+{
+    if (!this) {
+        return false;
+    }
+    if (this == *a_slot) {
+        return false;
+    }
+    if (this == g_unk143230778) {
+        return false;
+    }
+    // Slot 153: GUESS(low); vtable byte offset 0x4c8, called with a zero argument.
+    if (reinterpret_cast<bool (*)(PlayerCharacter*, int)>(reinterpret_cast<void**>(*reinterpret_cast<void***>(this))[0x4c8 / 8])(this, 0)) {
+        return false;
+    }
+    // Slot 94: GUESS(low); vtable byte offset 0x2f0, called with the receiver only.
+    if (reinterpret_cast<bool (*)(PlayerCharacter*)>(reinterpret_cast<void**>(*reinterpret_cast<void***>(this))[0x2f0 / 8])(this)) {
+        return false;
+    }
+    if (Function679460(this, 0)) {
+        return false;
+    }
+    SubObject60* a = unk60;
+    if (!a) {
+        return false;
+    }
+    if (a->flag46 != 0) {
+        return false;
+    }
+    SubObjectF8* b = unkF8;
+    if (!b) {
+        return false;
+    }
+    if (b->flag137 != 0) {
+        return false;
+    }
+    return true;
+}

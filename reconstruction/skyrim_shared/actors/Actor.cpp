@@ -17,6 +17,9 @@
 // 0x2e6710 Actor::GetMountInteraction
 // 0x681d60 Actor::Function681d60
 // 0x685a30 Actor::GetHeight
+// 0x6d5890 Actor::Function6d5890
+// 0x6923d0 Actor::Function6923d0
+// Code origin: original reconstruction from the pinned image listing
 #include "Actor.h"
 
 bool Actor::GetMountInteraction(MountInteraction*& a_out)
@@ -256,4 +259,36 @@ float Actor::GetHeight() const
     }
     const float diff = GetBoundMax().z - GetBoundMin().z;
     return GetScale() * diff;
+}
+
+bool Actor::Function6d5890(TESBoundObject* a_item, ExtraDataList* a_extraList)
+{
+    if (a_item) {
+        MagicCaster* caster = GetMagicCaster(MagicSystem::CastingSource::kInstant);
+        Function5cab50(caster, a_item, 0, 0, false);
+        ObjectRefHandle handle;
+        RemoveItem(&handle, a_item, 1, ITEM_REMOVE_REASON::kNone, a_extraList, nullptr, nullptr, nullptr);
+        if (a_item->IsTemporaryFormID()) {
+            Function63f650(g_unk219e588, a_item);
+        }
+        return true;
+    }
+    return false;
+}
+
+float Actor::Function6923d0()
+{
+    if (!currentProcess || !currentProcess->unk50) {
+        return Unk_EC();
+    }
+    if (!TestBitZero(currentProcess->unk50->flags2C, 11)) {
+        return currentProcess->unk50->unk20;
+    }
+    const float value = Unk_EC();
+    AIProcess* process = currentProcess;
+    if (process && process->unk50) {
+        process->unk50->unk20 = value;
+        process->unk50->flags2C |= 0x800;
+    }
+    return value;
 }
