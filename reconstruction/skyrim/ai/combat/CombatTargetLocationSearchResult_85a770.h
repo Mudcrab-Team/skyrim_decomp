@@ -15,6 +15,7 @@ public:
     NiRefObject()
         : refCount(0)
     {
+        // Atomic increment of the global live-object counter on construction.
         _InterlockedIncrement(&ms_uiObjects);
     }
 
@@ -22,6 +23,7 @@ public:
 
     void IncRefCount()
     {
+        // Atomic reference-count increment for intrusive ownership.
         _InterlockedIncrement(&refCount);
     }
 

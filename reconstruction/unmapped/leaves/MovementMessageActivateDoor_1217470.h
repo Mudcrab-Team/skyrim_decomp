@@ -35,6 +35,7 @@ struct BSTSmartPointer
         ptr = a_rhs.ptr;
         if (a_rhs.ptr)
         {
+            // Atomic reference-count increment for intrusive smart-pointer copy.
             _InterlockedIncrement(&a_rhs.ptr->refCount);
         }
     }
