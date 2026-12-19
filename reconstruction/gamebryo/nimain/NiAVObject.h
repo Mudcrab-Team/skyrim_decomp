@@ -18,8 +18,7 @@
 // BSFixedString: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); one pointer
 // _data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Copy, HasValue: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); HasValue returns an int in the image
-// NiPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the pointer and assignment
-// pointer: GUESS(low); NG names the pointer differently
+// NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in NiPointer.h
 // NiPoint3, NiMatrix3, NiTransform, NiBound: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); layouts from the image
 // operator*: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); bound by hint to 0x3059a0
 // IsInvalid: GUESS; callee at 0xef5c60 that decides whether the previous world transform needs a refresh, bound by hint
@@ -60,6 +59,7 @@
 #pragma once
 
 #include "NiObject.h"
+#include "NiPointer.h"
 
 #include <intrin.h>
 #include <cstdint>
@@ -88,31 +88,6 @@ public:
 	std::int32_t HasValue() const;
 
 	const char* _data{ nullptr };  // 00
-};
-
-template <class T>
-class NiPointer {
-public:
-	NiPointer& operator=(T* a_object)
-	{
-		T* old = pointer;
-		if (old != a_object) {
-			if (a_object) {
-				// hot path: reference counts are bumped atomically
-				_InterlockedIncrement(reinterpret_cast<volatile long*>(&a_object->_refCount));
-			}
-			pointer = a_object;
-			if (old) {
-				// hot path: reference counts are dropped atomically
-				if (_InterlockedDecrement(reinterpret_cast<volatile long*>(&old->_refCount)) == 0) {
-					old->DeleteThis();
-				}
-			}
-		}
-		return *this;
-	}
-
-	T* pointer{ nullptr };  // 00
 };
 
 class NiPoint3 {
@@ -191,6 +166,9 @@ public:
 
 class NiAVObject : public NiObjectNET {
 public:
+	// NiAVObject::~NiAVObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); out of line (slot 0 target), so derived
+	// destructors call it instead of releasing the members themselves
+	~NiAVObject() override;  // 00
 	bool RegisterStreamables(NiStream& a_stream) override;  // 1A
 
 	virtual void UpdateControllers();                                   // 25
