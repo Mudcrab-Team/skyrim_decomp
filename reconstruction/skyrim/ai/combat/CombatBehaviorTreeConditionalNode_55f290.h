@@ -46,7 +46,8 @@ public:
     EXPRESSION expression;  // 28
 };
 
-// A node that calls a function until it changes the thread's position or is done.
+// A node that calls its function once and fails when the result is false. It then ascends, unless the call has
+// already moved the thread to another node.
 template <class EXPRESSION>
 class CombatBehaviorTreeNodeEvaluateFunction : public CombatBehaviorTreeNode
 {

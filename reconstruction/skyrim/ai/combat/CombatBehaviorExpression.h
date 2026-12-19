@@ -1,7 +1,9 @@
 // Source exposure: mixed (the image's run-time type information; the pinned image listing; CrashLogger PDB names; through CombatBehaviorThread.h, CombatBehaviorTreeNode.h and BGSSaveGameBuffer.h, GPL-3.0 CommonLibSSE fork declarations, CommonLibSSE-NG declarations and sibling decompilation code; community declarations).
 // Code origin: original; the class names and template arguments are from the image's run-time type information, the bodies from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESObjectREFR, IMovementState, ActorState, Actor, CombatGroup, CombatInventory, CombatState, FLY_STATE, GameSettingCollection, SettingT, CombatPath, MagicSystem, CastingType, CombatInventoryItem, TYPE, CombatBehaviorTree, CombatBehaviorAttacker, CombatBehaviorTarget, CombatBehaviorFunc, CombatBehaviorFunc1, CombatBehaviorFunc2, CombatBehaviorMemberFunc, CombatBehaviorMemberFunc1, OpNot, OpAnd, OpOr, OpEquals, OpNotEquals, OpLessThan, OpGreaterThan, CombatBehaviorUnaryExpression, CombatBehaviorBinaryExpression, CombatBehaviorExpression: EXE_RTTI; the names stand in the run-time type names of the image's node classes
+// FLY_STATE, GameSettingCollection, SettingT, CastingType, TYPE, CombatBehaviorTree, CombatBehaviorAttacker, CombatBehaviorTarget, CombatBehaviorFunc, CombatBehaviorFunc1, CombatBehaviorFunc2, CombatBehaviorMemberFunc, CombatBehaviorMemberFunc1, OpNot, OpAnd, OpOr, OpEquals, OpNotEquals, OpLessThan, OpGreaterThan, CombatBehaviorUnaryExpression, CombatBehaviorBinaryExpression, CombatBehaviorExpression: EXE_RTTI; the names stand in the run-time type names of the image's node classes
+// TESObjectREFR, IMovementState, ActorState, Actor, CombatGroup, CombatInventory, CombatState, CombatPath, MagicSystem, CombatInventoryItem: EXE_RTTI STANDIN; names from the run-time type names of the image's node classes, declared only as far as the bodies need
+// GetCurrentObject, EvaluateOperand: GUESS(low); helper templates
 // TESObjectREFR::~TESObjectREFR, TESObjectREFR::unk08, IMovementState::~IMovementState, ActorState::unk08, CombatBehaviorFunc::function, CombatBehaviorFunc1::function, CombatBehaviorFunc1::arg0, CombatBehaviorFunc2::function, CombatBehaviorFunc2::arg0, CombatBehaviorFunc2::arg1, CombatBehaviorMemberFunc::function, CombatBehaviorMemberFunc1::function, CombatBehaviorMemberFunc1::arg0, OpNot::Apply, OpAnd::Apply, OpOr::Apply, OpEquals::Apply, OpNotEquals::Apply, OpLessThan::Apply, OpGreaterThan::Apply, CombatBehaviorUnaryExpression::operand, CombatBehaviorBinaryExpression::left, CombatBehaviorBinaryExpression::right, CombatBehaviorExpression::Result, CombatBehaviorExpression::expression: GUESS(low); the offsets, sizes, order and constants are from the listing
 #pragma once
 
@@ -203,7 +205,7 @@ public:
 class OpLessThan
 {
 public:
-    // The image tests for not greater or equal, which differs from less only for unordered values.
+    // Written as not greater or equal, so an unordered pair counts as less.
     template <class A, class B>
     static bool Apply(const A& a_left, const B& a_right) { return !(EvaluateOperand(a_left, 0) >= EvaluateOperand(a_right, 0)); }
 };
