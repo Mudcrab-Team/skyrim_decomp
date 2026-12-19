@@ -5,7 +5,7 @@
 // Adapted bodies: none
 #include "CombatMagicCasterBoundItem_836be0.h"
 
-// Returns 5 when the fixed threshold is above the float at offset 0x38 of the linked data,
+// Returns 5 when a threshold held in a global float is above the float at offset 0x38 of the linked data,
 // otherwise 4.
 std::int32_t CombatMagicCasterBoundItem::Function836be0()
 {

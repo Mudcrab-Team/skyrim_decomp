@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: binary-analysis (the pinned image listing; the function's own float constant).
 // Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // 0xcfbd40 BSGamepadDevice::Functioncfbd40
@@ -6,8 +6,8 @@
 // Adapted bodies: none
 #include "BSGamepadDevice_cfbd40.h"
 
-// kMaxValue: GUESS(low); analog stick raw range
-static const float kMaxValue = 32767.0f;
+// kMaxValue: GUESS(low) OBSERVED; role not established
+static const float kMaxValue = 255.0f;
 
 float BSGamepadDevice::Functioncfbd40(int raw, float threshold)
 {

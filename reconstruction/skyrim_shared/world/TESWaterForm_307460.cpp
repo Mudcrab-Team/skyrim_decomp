@@ -1,4 +1,4 @@
-// Source exposure: mixed (binary-analysis of the pinned image, CrashLogger PDB names, community-headers).
+// Source exposure: mixed (binary-analysis of the pinned image, CrashLogger PDB names, community-headers, the function's own float constant).
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast.json
@@ -9,25 +9,28 @@ namespace
 {
     static constexpr float kRecip255 = 1.0f / 255.0f;
 
+    // kScale154: GUESS(low) OBSERVED; scale factor, role not established
+    static constexpr float kScale154 = 4.0f;
+
+}
+
+// Populate water shader material colors and parameters from the water form.
+void TESWaterForm::Function307460(BSWaterShaderMaterial* a_material)
+{
     // Unpack a packed 24-bit RGB color and separate alpha into normalized floats.
-    inline NiColorA UnpackRGBA(std::uint32_t a_packed, float a_alpha)
-    {
+    const auto unpackRGBA = [](std::uint32_t a_packed, float a_alpha) {
         return NiColorA{
             static_cast<float>(static_cast<std::uint8_t>(a_packed)) * kRecip255,
             static_cast<float>(static_cast<std::uint16_t>(a_packed) >> 8) * kRecip255,
             static_cast<float>(static_cast<std::uint8_t>(a_packed >> 16)) * kRecip255,
             a_alpha
         };
-    }
-}
+    };
 
-// Populate water shader material colors and parameters from the water form.
-void TESWaterForm::Function307460(BSWaterShaderMaterial* a_material)
-{
-    a_material->color60 = UnpackRGBA(color0, unk1B0);
+    a_material->color60 = unpackRGBA(color0, unk1B0);
 
-    a_material->color70 = UnpackRGBA(color1, unk19C);
-    a_material->color80 = UnpackRGBA(color2, 1.0f);
+    a_material->color70 = unpackRGBA(color1, unk19C);
+    a_material->color80 = unpackRGBA(color2, 1.0f);
 
     a_material->unk90 = unkE0;
     a_material->unk94 = unkE4;
@@ -75,7 +78,7 @@ void TESWaterForm::Function307460(BSWaterShaderMaterial* a_material)
     }
     a_material->unk15C = diff;
 
-    float f154 = unk154 * 100.0f;
+    float f154 = unk154 * kScale154;
     if (f154 < 1.0f)
     {
         f154 = 1.0f;

@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; the pinned image listing).
+// Source exposure: mixed (community headers; the pinned image listing; the function's own float constant).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // Code origin: original reconstruction from the pinned image listing
@@ -10,6 +10,9 @@
 #include "BSShadowLight_R5F2.h"
 
 // BSShadowFrustumLight: CRASHLOGGER_PDB(59818@2026.10.24)
+// kMinHalfAngle: GUESS(low) OBSERVED; smaller clamp bound, in radians
+static const float kMinHalfAngle = 0.017453292f;
+
 BSShadowFrustumLight::BSShadowFrustumLight(float a_fov, float a_arg2, float a_nearPlane, float a_farPlane)
 {
     // category 0x1D stays set for the allocations below and is restored when the constructor leaves
@@ -28,7 +31,7 @@ BSShadowFrustumLight::BSShadowFrustumLight(float a_fov, float a_arg2, float a_ne
     // the half angle is kept between one and one hundred sixty degrees, in radians
     float rawAngle = a_fov * 0.5f;
     float cappedAngle = rawAngle < 2.792527f ? rawAngle : 2.792527f;
-    unk560 = tanf(cappedAngle > 0.01745329f ? cappedAngle : 0.01745329f);
+    unk560 = tanf(cappedAngle > kMinHalfAngle ? cappedAngle : kMinHalfAngle);
     unk564 = unk560;
     NiCamera* camera = shadowmapDescriptors[0].camera;
     NiFrustum frustum(false);
