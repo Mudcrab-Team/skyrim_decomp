@@ -5,7 +5,6 @@
 // Adapted bodies: none
 #include "BSWin32TaskletData_ec3e00.h"
 
-#include <emmintrin.h>
 #include <intrin.h>
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
