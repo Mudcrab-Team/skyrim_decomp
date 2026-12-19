@@ -28,6 +28,10 @@ public:
     void Functionbc0fb0(void* a_arg);
     // BSAnimationGraphManager::Functionbc0e60: GUESS(low); forwards this+0x10 to the other tail target
     void Functionbc0e60(void* a_arg1, void* a_arg2);
+    // BSAnimationGraphManager::Functionbc0bf0: GUESS(low); locked lookup forwarding this+0x10
+    bool Functionbc0bf0(void* a_arg);
+    // BSAnimationGraphManager::Functionbc0e70: GUESS(low); builds a scrap array and forwards to Functionbc0c10
+    bool Functionbc0e70(void* a_arg2, void* a_arg3);
 
     // TODO members: replace part of the padding with the members the bodies read,
     // keeping every offset and the size check true.

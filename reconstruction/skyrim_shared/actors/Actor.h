@@ -190,6 +190,8 @@ class MountInteraction;
 class ExtraDataList {
 public:
     void GetMountInteraction(MountInteraction*& a_out);
+    // Function164010: GUESS(low)
+    void Function164010(bool a_enable, float a_refraction);
 
     std::uint8_t unk00[0x18];
 };
@@ -293,6 +295,8 @@ public:
     bhkCharacterController* GetCharController();
     float GetHeight() const;
     void  SetHeight(float a_height);
+    // Function7270F0: GUESS(low)
+    float Function7270F0();
 
     std::uint8_t           pad00[0x20];   // 00
     MiddleHighProcessData* middleHigh;    // 20
@@ -590,6 +594,8 @@ public:
     float         GetVoiceRecoveryTime();
     bool          IsInRagdollState() const;
     float         GetActorValueModifier(ACTOR_VALUE_MODIFIER a_modifier, ActorValue a_value) const;
+    // SetRefraction_14062F480: CRASHLOGGER_PDB(59818@2026.10.24); name hint, not evidence
+    void          SetRefraction_14062F480(bool a_enable, float a_refraction);
     // Actor::SetAvoidanceDisabled, Actor::UseSkill, Actor::AddPerk: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0); compared at RVA 0x675350, 0x6990e0, 0x69f8e0
     void SetAvoidanceDisabled(bool a_set);  // compared: 0x675350
     void UseSkill(ActorValue a_av, float a_points, TESForm* a_arg3);  // compared: 0x6990e0
