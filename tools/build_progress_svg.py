@@ -13,6 +13,7 @@ area and class, with every class name written out above its cells instead of fit
     python3 tools/build_progress_svg.py --check    fail if either picture is out of date
 """
 import argparse
+import bisect
 from collections import Counter
 from html import escape
 import json
@@ -34,11 +35,37 @@ BG, TEXT, MUTED, TRACK = '#0d1117', '#e6edf3', '#9ba3ad', '#21262d'
 GREEN, AMBER, GREY, DARK = '#3fb950', '#d29922', '#6e7681', '#30363d'
 MIN_MARK = 2.0  # a nonzero count is never drawn thinner than this
 
-# Scope categories are drawn as one segment per treatment, in this order.
+# Scope categories are drawn as one segment per treatment, in this order. The third segment also holds
+# the functions the analysis added late and has not split yet, so it is not called compiler-generated.
 GROUPS = (('in_scope', None, GREY),
           ('out_of_scope', 'Middleware and runtime', 'url(#hx)'),
-          ('separate', 'Compiler-generated code', DARK))
+          ('separate', 'Generated or not yet split', DARK))
 TREATMENT_NOTE = {'out_of_scope': 'Out of scope', 'separate': 'Tracked separately'}
+
+# data/scope-map.json buckets (#1567): where an accepted function is drawn and whether it is counted.
+SCOPE_MAP = 'data/scope-map.json'
+OUTSIDE_DENOMINATOR = frozenset({'thunk', 'eh-funclet', 'outside-text'})
+BUCKET_TREATMENT = {'static-initializer': 'separate', 'teardown': 'separate', 'eh-funclet': 'separate',
+                    'havok': 'out_of_scope', 'scaleform': 'out_of_scope', 'bnet': 'out_of_scope',
+                    'std': 'out_of_scope', 'thunk': 'out_of_scope', 'import-thunk': 'out_of_scope'}
+MIDDLEWARE_AREAS = ('havok', 'scaleform', 'bnet', 'std')
+
+
+def bucket_of(scope_map):
+    """rva -> bucket from the runs of data/scope-map.json, or None when the map is absent."""
+    if not scope_map:
+        return lambda rva: None
+    starts, ids, at = [], [], 0
+    for delta, index in scope_map['runs']:
+        at += delta
+        starts.append(at)
+        ids.append(index)
+    names = scope_map['buckets']
+
+    def find(rva):
+        i = bisect.bisect_right(starts, rva) - 1
+        return names[ids[i]] if i >= 0 else None
+    return find
 
 
 def fmt(v):
@@ -72,6 +99,8 @@ def wrap(text, width):
 def load(root):
     progress = json.loads((root / 'data/progress.json').read_text())
     scope = json.loads((root / 'data/scope.json').read_text())
+    path = root / SCOPE_MAP
+    scope['map'] = json.loads(path.read_text()) if path.is_file() else None
     return progress, scope
 
 
@@ -105,19 +134,56 @@ def units_of(fns, root):
     return [found[fn.get('report')] for fn in fns]
 
 
-def stats(progress, root):
+def stats(progress, root, scope_map=None):
+    """Counts the pictures draw. Each function is placed by its scope bucket (data/scope-map.json): `in` counts
+    only functions inside the measured denominator, and `by_bucket` / `bytes_by_bucket` split accepted ones and
+    `mapped_by_bucket` the mapped ones. Without a map every function counts as unattributed ordinary code."""
     fns = progress['functions']
     counts = Counter(fn['status'] for fn in fns)
     matched = [fn for fn in fns if fn['status'] == 'matched']
     units = units_of(matched, root)
-    named_classes = Counter(fn['name'].rsplit('::', 1)[0] for fn in matched if '::' in fn.get('name', ''))
+    find = bucket_of(scope_map)
+    bucket = {fn['rva']: find(fn['rva']) or 'unattributed' for fn in fns}
+    inside = [fn for fn in matched if bucket[fn['rva']] not in OUTSIDE_DENOMINATOR]
+    mapped = [fn for fn in fns if fn['status'] != 'matched']
     return dict(counts=counts, matched=len(matched), matched_bytes=sum(fn['size'] for fn in matched),
                 named=sum(1 for fn in matched if fn.get('named') is True),
-                tracked=len(fns), named_classes=named_classes, areas=Counter(a for a, _ in units), classes=Counter(c for _, c in units if c))
+                matched_in=len(inside), matched_in_bytes=sum(fn['size'] for fn in inside),
+                named_in=sum(1 for fn in inside if fn.get('named') is True),
+                mapped_in=sum(1 for fn in mapped if bucket[fn['rva']] not in OUTSIDE_DENOMINATOR),
+                outside=Counter(bucket[fn['rva']] for fn in matched if bucket[fn['rva']] in OUTSIDE_DENOMINATOR),
+                by_bucket=Counter(bucket[fn['rva']] for fn in matched),
+                by_area=Counter(area_of(bucket[fn['rva']]) for fn in matched),
+                mapped_scope=scope_map is not None,
+                bytes_by_bucket=_bytes_by(matched, bucket),
+                mapped_by_bucket=Counter(bucket[fn['rva']] for fn in mapped),
+                mapped_bytes_by_bucket=_bytes_by(mapped, bucket),
+                tracked=len(fns), areas=Counter(a for a, _ in units), classes=Counter(c for _, c in units if c))
 
 
-def scope_groups(scope):
-    """[(title, fill, functions, bytes, estimated, member labels)] for the treatments that have code."""
+def _bytes_by(fns, bucket):
+    out = Counter()
+    for fn in fns:
+        out[bucket[fn['rva']]] += fn['size']
+    return out
+
+
+def area_of(bucket):
+    """The area or kind of a bucket; a class the class map names is `<area>/<class>`."""
+    return bucket.split('/', 1)[0]
+
+
+def treatment_of(bucket):
+    """The bar segment a bucket's functions are drawn in: in-scope areas and unattributed code are game code."""
+    return BUCKET_TREATMENT.get(area_of(bucket), 'in_scope')
+
+
+def scope_groups(scope, st=None):
+    """One dict per treatment that has code: title, fill, functions, bytes, estimated, member labels, and the
+    accepted and mapped functions and bytes whose bucket is drawn in it (zero without stats)."""
+    def inside(counter, treatment):
+        return sum(n for b, n in (counter or {}).items() if treatment_of(b) == treatment)
+    st = st or {}
     out = []
     for treatment, title, fill in GROUPS:
         cats = sorted((c for c in scope['categories'] if c['treatment'] == treatment), key=lambda c: -c['bytes'])
@@ -126,13 +192,17 @@ def scope_groups(scope):
         out.append(dict(treatment=treatment, title=title or cats[0]['label'], fill=fill,
                         functions=sum(c['functions'] for c in cats), bytes=sum(c['bytes'] for c in cats),
                         estimated=any(c['basis'] == 'estimated' for c in cats),
-                        members=[c['label'] for c in cats] if title else []))
+                        members=[c['label'] for c in cats] if title else [],
+                        accepted=inside(st.get('by_bucket'), treatment),
+                        accepted_bytes=inside(st.get('bytes_by_bucket'), treatment),
+                        mapped=inside(st.get('mapped_by_bucket'), treatment),
+                        mapped_bytes=inside(st.get('mapped_bytes_by_bucket'), treatment)))
     return out
 
 
 def scope_bar(scope, st, x, y, w):
     """One stacked bar of the executable's code by bytes, and under it a column of text per segment."""
-    groups = scope_groups(scope)
+    groups = scope_groups(scope, st)
     total = sum(g['bytes'] for g in groups)
     gap, bar_h = 2, 30
     out = [f'<text x="{x}" y="{y}" class="st">Code in the executable, by size</text>']
@@ -142,14 +212,14 @@ def scope_bar(scope, st, x, y, w):
     for g in groups:
         sw = usable * g['bytes'] / total
         out.append(f'<rect x="{fmt(sx)}" y="{by}" width="{fmt(sw)}" height="{bar_h}" rx="3" fill="{g["fill"]}"/>')
-        if g['treatment'] == 'in_scope':
-            mx = sx
-            in_progress = st['counts']['mapped'] + st['counts']['analyzed'] + st['counts']['reconstructed']
-            for color, n in ((GREEN, st['counts']['matched']), (AMBER, in_progress)):
-                if n:
-                    mw = max(MIN_MARK, sw * n / g['functions'])
-                    out.append(f'<rect x="{fmt(mx)}" y="{by}" width="{fmt(mw)}" height="{bar_h}" fill="{color}"/>')
-                    mx += mw
+        # The bar is by size, so a segment fills by the accepted bytes of its own functions (#1567); a function
+        # count over the segment's bytes drew game code at 94% while 21% of the image's bytes were accepted.
+        mx = sx
+        for color, n in ((GREEN, g['accepted_bytes']), (AMBER, g['mapped_bytes'])):
+            if n:
+                mw = min(max(MIN_MARK, sw * n / g['bytes']), sx + sw - mx)
+                out.append(f'<rect x="{fmt(mx)}" y="{by}" width="{fmt(mw)}" height="{bar_h}" fill="{color}"/>')
+                mx += mw
         sx += sw + gap
 
     col_w = w / len(groups)
@@ -162,10 +232,10 @@ def scope_bar(scope, st, x, y, w):
         out.append(f'<text x="{fmt(cx + 19)}" y="{ty}" class="lb">{escape(g["title"])}</text>')
         out.append(f'<text x="{fmt(cx)}" y="{ty + 20}" class="rl">{thousands(g["functions"])} functions{est} · '
                    f'{megabytes(g["bytes"])}</text>')
-        if g['treatment'] == 'in_scope':
-            detail = [f'{thousands(st["counts"]["matched"])} accepted, {thousands(st["counts"]["mapped"])} mapped so far']
-        else:
-            detail = wrap(f'{TREATMENT_NOTE[g["treatment"]]}: ' + ', '.join(g['members']), int((col_w - 16) / 6.4))
+        detail = [f'{thousands(g["accepted"])} accepted ({megabytes(g["accepted_bytes"])})'
+                  + (f', {thousands(g["mapped"])} mapped' if g['mapped'] else '')]
+        if g['treatment'] != 'in_scope':
+            detail += wrap(f'{TREATMENT_NOTE[g["treatment"]]}: ' + ', '.join(g['members']), int((col_w - 16) / 6.4))
         for j, line in enumerate(detail):
             out.append(f'<text x="{fmt(cx)}" y="{ty + 38 + j * 16}" class="fn">{escape(line)}</text>')
         lines = max(lines, len(detail))
@@ -247,26 +317,36 @@ def flow(items, width):
 
 def map_areas(scope, st):
     """In-scope areas with a known class, largest first and the catch-all area last; each class
-    carries how many of its functions are accepted."""
+    carries how many of its functions are accepted.
+
+    With data/scope-map.json a function counts for the class its own entry belongs to, and the unnamed classes
+    of an area share one tile with their accepted count. Without the map a class is read from the unit file's
+    name, which misses most accepted functions, and the shared tile shows none."""
+    by = st.get('by_bucket') or {}
     out = []
     for b in scope['areas']['blocks']:
         if b['treatment'] != 'in_scope' or not b['classes']:
             continue
-        classes = [dict(name=c['name'], functions=c['functions'], done=min(st['classes'].get(c['name'], 0), c['functions']))
+        def done(c):
+            n = by.get(f'{b["id"]}/{c["name"]}', 0) if st.get('mapped_scope') else st['classes'].get(c['name'], 0)
+            return min(n, c['functions'])
+        classes = [dict(name=c['name'], functions=c['functions'], done=done(c))
                    for c in sorted(b['classes'], key=lambda c: (-c['functions'], c['name'])) if c['functions'] > 0]
-        out.append(dict(id=b['id'], label=b['label'], functions=b['functions'], classes=classes,
-                        other=b.get('other_classes')))
+        other = dict(b['other_classes']) if b.get('other_classes') else None
+        if other:
+            other['done'] = min(by.get(b['id'], 0), other['functions']) if st.get('mapped_scope') else 0
+        out.append(dict(id=b['id'], label=b['label'], functions=b['functions'], classes=classes, other=other))
     return sorted(out, key=lambda a: (a['id'] == 'other', -a['functions'], a['id']))
 
 
 def render_map(root=ROOT):
     progress, scope = load(root)
-    st = stats(progress, root)
+    st = stats(progress, root, scope['map'])
     build = progress['target_build_id']
     areas = map_areas(scope, st)
     pop = scope['areas']['population']
     drawn = sum(a['functions'] for a in areas)
-    shown = sum(c['done'] for a in areas for c in a['classes'])
+    shown = sum(c['done'] for a in areas for c in a['classes']) + sum((a['other'] or {}).get('done', 0) for a in areas)
     inner = W - 2 * PAD
     body = [f'<text x="{PAD}" y="42" class="h">Class map</text>',
             f'<text x="{W - PAD}" y="42" class="rl mu" text-anchor="end">Skyrim Special Edition · build {escape(build)}</text>',
@@ -274,7 +354,7 @@ def render_map(root=ROOT):
             f'{thousands(drawn)} of {thousands(pop["functions"])} functions (measured).</text>',
             f'<rect x="{PAD}" y="79" width="11" height="11" fill="{GREEN}"/>'
             f'<text x="{PAD + 18}" y="89" class="rl mu">accepted byte match; {thousands(shown)} of the {thousands(st["matched"])} accepted functions are in a '
-            f'class named here</text>']
+            f'class drawn here</text>']
     y = 128
     key = 0
     for a in areas:
@@ -294,8 +374,10 @@ def render_map(root=ROOT):
         other = a['other']
         if other and other['functions'] > 0:
             h = max(TILE_H, CELL * -(-other['functions'] // (inner // CELL)))
-            body.append(tile(key, PAD, y, inner, h, other['functions'], 0,
-                             f'{thousands(other["classes"])} other classes  {thousands(other["functions"])}'))
+            done = other.get('done', 0)
+            count = f'{thousands(done)}/{thousands(other["functions"])}' if done else thousands(other['functions'])
+            body.append(tile(key, PAD, y, inner, h, other['functions'], done,
+                             f'{thousands(other["classes"])} other classes  {count}'))
             key += 1
             y += h + TILE_GAP
         y += 34
@@ -322,73 +404,49 @@ def style():
             f'.rl{{font-size:13px}}.fn{{font-size:12px;fill:{MUTED}}}.mu{{fill:{MUTED}}}</style>')
 
 
-AREA_CAP = 8
+def area_rows(scope, st):
+    """(label, accepted, functions) per area of ordinary code: the in-scope areas by size, then the code with
+    no known class, then the middleware areas as one row.
 
-
-def accepted_area_rows(scope, st):
-    """Group accepted classes by the map's scope classification, preserving every match."""
-    class_areas = {c['name']: b['label'] for b in scope['areas']['blocks']
-                   if b['treatment'] == 'in_scope' for c in b['classes']}
-    counts = Counter()
-    for name, count in st['named_classes'].items():
-        counts[class_areas.get(name, 'Unattributed')] += count
-    counts['Unattributed'] += st['matched'] - sum(st['named_classes'].values())
-    rows = sorted(((label, count, GREEN) for label, count in counts.items() if count),
-                  key=lambda row: (-row[1], row[0]))
-    if len(rows) > AREA_CAP:
-        rest = rows[AREA_CAP:]
-        rows = rows[:AREA_CAP] + [(f'Other ({len(rest)} areas)', sum(r[1] for r in rest), GREEN)]
-    return rows
-
-
-def remaining_area_rows(scope, progress):
-    """Tracked work only: the scope aggregates have no RVA membership to subtract from.
-
-    Exact, non-guessed class names can identify a subsystem, but cannot establish an
-    untracked/not-started remainder. Never subtract the whole inventory (which also
-    includes generated statics) from the scope's ordinary-function population.
-    Rows are (label, remaining, accepted), including accepted work only for context.
+    The population is the measured area of data/scope.json and the accepted count comes from each accepted
+    function's own bucket (data/scope-map.json), so a row is the whole area, not only the functions someone
+    tracked. The earlier panel counted only the inventory's few hundred mapped functions as "remaining".
     """
-    owners = {}
-    for block in scope['areas']['blocks']:
-        if block['treatment'] == 'in_scope' and block['basis'] == 'measured':
-            for cls in block['classes']:
-                if cls['basis'] == 'measured':
-                    owners.setdefault(cls['name'], set()).add(block['label'])
-    counts = {}
-    for fn in progress['functions']:
-        name = fn.get('name', '')
-        areas = owners.get(name.rsplit('::', 1)[0], set()) if '::' in name else set()
-        known = fn.get('name_origin') in ('COMMUNITY', 'CRASHLOGGER_PDB', 'SYMBOLS', 'EXE_RTTI', 'OBSERVED')
-        label = next(iter(areas)) if known and len(areas) == 1 else 'Unattributed'
-        counts.setdefault(label, Counter())['accepted' if fn['status'] == 'matched' else 'remaining'] += 1
-    rows = sorted(((label, values['remaining'], values['accepted']) for label, values in counts.items() if values['remaining']),
-                  key=lambda row: (-row[1], row[0]))
-    if len(rows) > AREA_CAP:
-        rest = rows[AREA_CAP:]
-        rows = rows[:AREA_CAP] + [(f'Other ({len(rest)} areas)', sum(r[1] for r in rest), sum(r[2] for r in rest))]
+    by = st.get('by_area') or {}
+    blocks = scope['areas']['blocks']
+    named = sorted((b for b in blocks if b['treatment'] == 'in_scope' and b['id'] != 'unattributed'),
+                   key=lambda b: (-b['functions'], b['id']))
+    rows = [(b['label'], min(by.get(b['id'], 0), b['functions']), b['functions']) for b in named]
+    rows += [(b['label'], min(by.get(b['id'], 0), b['functions']), b['functions'])
+             for b in blocks if b['id'] == 'unattributed']
+    middleware = [b for b in blocks if b['id'] in MIDDLEWARE_AREAS]
+    if middleware:
+        rows.append(('Middleware', sum(min(by.get(b['id'], 0), b['functions']) for b in middleware),
+                     sum(b['functions'] for b in middleware)))
     return rows
 
 
-def remaining_bars(rows, x, y, w):
-    """Each track is its area's tracked population; green is accepted, count is remaining."""
-    out = [f'<text x="{x}" y="{y}" class="st">Remaining by area</text>',
-           f'<text x="{x}" y="{y + 18}" class="fn">Tracked only · green = accepted · untracked unknown</text>']
-    track_x, track_w = x + 170, w - 170 - 48
-    for i, (label, remaining, accepted) in enumerate(rows):
+def area_bars(rows, x, y, w):
+    """Each track is its area's measured function count; green is accepted; the text is accepted of all."""
+    out = [f'<text x="{x}" y="{y}" class="st">Accepted by area</text>',
+           f'<text x="{x}" y="{y + 18}" class="fn">Ordinary code by the class it belongs to · measured</text>']
+    label_w, count_w = 160, 112
+    track_x, track_w = x + label_w, w - label_w - count_w
+    for i, (label, accepted, functions) in enumerate(rows):
         ry = y + 34 + i * 26
         out.append(f'<text x="{x}" y="{ry + 11}" class="rl">{escape(label)}</text>')
         out.append(f'<rect x="{track_x}" y="{ry}" width="{track_w}" height="12" rx="3" fill="{TRACK}"/>')
         if accepted:
-            out.append(f'<rect x="{track_x}" y="{ry}" width="{fmt(track_w * accepted / (remaining + accepted))}" '
+            out.append(f'<rect x="{track_x}" y="{ry}" width="{fmt(max(MIN_MARK, track_w * accepted / functions))}" '
                        f'height="12" rx="3" fill="{GREEN}"/>')
-        out.append(f'<text x="{x + w}" y="{ry + 11}" class="rl" text-anchor="end">{thousands(remaining)}</text>')
+        out.append(f'<text x="{x + w}" y="{ry + 11}" class="rl" text-anchor="end">'
+                   f'{thousands(accepted)} of {thousands(functions)}</text>')
     return ''.join(out), y + 34 + len(rows) * 26 - 14
 
 
 def render(root=ROOT):
     progress, scope = load(root)
-    st = stats(progress, root)
+    st = stats(progress, root, scope['map'])
     den = scope['denominators']['functions_excluding_funclets_and_thunks']
     build = progress['target_build_id']
     inner = W - 2 * PAD
@@ -396,30 +454,35 @@ def render(root=ROOT):
 
     body.append(f'<text x="{PAD}" y="42" class="h">{thousands(st["matched"])} accepted byte-matches</text>')
     body.append(f'<text x="{W - PAD}" y="42" class="rl mu" text-anchor="end">Skyrim Special Edition · build {escape(build)}</text>')
-    mb = st['matched_bytes']
-    body.append(f'<text x="{PAD}" y="68" class="rl mu">{thousands(st["matched"])} of {thousands(den["functions"])} functions = '
-                f'{pct(st["matched"], den["functions"])} (measured: every function in the image except EH funclets and thunks)</text>')
+    # The denominator leaves thunks and funclets out, so the counts over it must too: accepted thunks were
+    # counted against a total that excludes them.
+    n_in, mb = st['matched_in'], st['matched_in_bytes']
+    outside = sum(st['outside'].values())
+    body.append(f'<text x="{PAD}" y="68" class="rl mu">{thousands(n_in)} of {thousands(den["functions"])} functions = '
+                f'{pct(n_in, den["functions"])} (measured: every function in the image except EH funclets and thunks)</text>')
     body.append(f'<text x="{PAD}" y="88" class="rl mu">{thousands(mb)} of {thousands(den["bytes"])} bytes = '
-                f'{pct(mb, den["bytes"])} (measured, same denominator)</text>')
+                f'{pct(mb, den["bytes"])} (measured, same denominator)'
+                + (f'; {thousands(outside)} accepted thunks are outside it' if outside else '') + '</text>')
 
     svg, bottom = scope_bar(scope, st, PAD, 128, inner)
     body.append(svg)
 
     sy = bottom + 44
     col_w = (inner - 40) / 2
-    counts = st['counts']
-    status_rows = [('Accepted', counts['matched'], GREEN),
-                   ('Accepted, names checked', st['named'], GREEN),
-                   ('Mapped, no match yet', counts['mapped'], AMBER)]
-    svg, b1 = bars(f'Functions by status ({thousands(st["tracked"])} tracked)', status_rows, PAD, sy, col_w, max(st['tracked'], 1))
+    neither = max(0, den['functions'] - n_in - st['mapped_in'])
+    status_rows = [('Accepted', n_in, GREEN),
+                   ('of them, names checked', st['named_in'], GREEN),
+                   ('Mapped, no match yet', st['mapped_in'], AMBER),
+                   ('Neither yet', neither, GREY)]
+    svg, b1 = bars(f'Functions by status (of {thousands(den["functions"])} measured)', status_rows, PAD, sy, col_w,
+                   max(den['functions'], 1))
     body.append(svg)
-    area_rows = remaining_area_rows(scope, progress)
-    svg, b2 = remaining_bars(area_rows, PAD + col_w + 40, sy, col_w)
+    svg, b2 = area_bars(area_rows(scope, st), PAD + col_w + 40, sy, col_w)
     body.append(svg)
 
     fy = max(b1, b2) + 40
     body.append(f'<text x="{PAD}" y="{fy}" class="fn">est. = heuristic estimate · measured = counted on the pinned image · '
-                'generated from data/progress.json and data/scope.json · no game data</text>')
+                'generated from data/progress.json, scope.json and scope-map.json · no game data</text>')
     H = fy + PAD
 
     head = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" '

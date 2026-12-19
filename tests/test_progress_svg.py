@@ -22,60 +22,69 @@ class ProgressSvgTests(unittest.TestCase):
         # the same blocks over and over. Reads still use record_store's ordinary checks.
         shards = sum(1 for _ in (ROOT / 'reports').glob('*/packs/match-*.xz'))
         with mock.patch.object(record_store, 'CACHE_SHARDS', max(record_store.CACHE_SHARDS, shards)):
-            cls.stats = gen.stats(cls.progress, ROOT)
+            cls.stats = gen.stats(cls.progress, ROOT, cls.scope['map'])
         # Both renderers use the same real inventory and record-derived statistics.
         with mock.patch.object(gen, 'load', return_value=(cls.progress, cls.scope)), \
                 mock.patch.object(gen, 'stats', return_value=cls.stats):
             cls.svg = gen.render(ROOT)
             cls.map = gen.render_map(ROOT)
 
-    def test_remaining_rows_cap_sums_the_tail_and_omits_completed_areas(self):
-        blocks, functions = [], []
-        for i in range(gen.AREA_CAP + 3):
-            blocks.append(dict(label=f'System {i}', treatment='in_scope', basis='measured',
-                               functions=1000, classes=[dict(name=f'Class{i}', basis='measured')]))
-            functions += [dict(name=f'Class{i}::Pending', name_origin='COMMUNITY', status='mapped') for _ in range(i + 1)]
-            functions.append(dict(name=f'Class{i}::Done', name_origin='COMMUNITY', status='matched'))
-        # This subsystem has no remaining tracked work, regardless of its aggregate scope.
-        blocks.append(dict(label='Completed', treatment='in_scope', basis='measured',
-                           functions=1000, classes=[dict(name='Done', basis='measured')]))
-        functions.append(dict(name='Done::Done', name_origin='COMMUNITY', status='matched'))
-        rows = gen.remaining_area_rows(dict(areas=dict(blocks=blocks)), dict(functions=functions))
-        self.assertLessEqual(gen.AREA_CAP, 10)
-        self.assertGreaterEqual(gen.AREA_CAP, 8)
-        self.assertEqual(len(rows), gen.AREA_CAP + 1)
-        expected = sorted(range(1, gen.AREA_CAP + 4), reverse=True)
-        self.assertEqual([r[1] for r in rows[:-1]], expected[:gen.AREA_CAP])
-        self.assertEqual(rows[-1], ('Other (3 areas)', sum(expected[gen.AREA_CAP:]), 3))
-        self.assertEqual(sum(r[1] for r in rows), sum(f['status'] != 'matched' for f in functions))
-        self.assertEqual(sum(r[2] for r in rows), len(blocks) - 1)
-        self.assertNotIn('Completed', [r[0] for r in rows])
+    def test_the_tracked_map_covers_every_inventory_function(self):
+        self.assertIsNotNone(self.scope['map'], 'data/scope-map.json is missing')
+        self.assertEqual(self.scope['map']['build_id'], self.progress['target_build_id'])
+        find = gen.bucket_of(self.scope['map'])
+        self.assertTrue(all(find(fn['rva']) is not None for fn in self.progress['functions']))
+        # The map and the scope file describe one table: every area total is the map's count of that area.
+        areas = {gen.area_of(b) for b in self.scope['map']['buckets']}
+        for block in self.scope['areas']['blocks']:
+            self.assertIn(block['id'], areas)
 
-    def test_remaining_uses_known_scope_classes_and_preserves_unknowns(self):
-        def block(label, name, basis='measured'):
-            return dict(label=label, treatment='in_scope', basis=basis,
-                        classes=[dict(name=name, basis='measured')])
-        scope = dict(areas=dict(blocks=[block('Scene graph', 'NiNode'), block('Estimated', 'Estimate', 'estimated'),
-                                      block('One', 'Ambiguous'), block('Two', 'Ambiguous')]))
-        functions = [dict(name='NiNode::Update', name_origin='COMMUNITY', status='mapped'),
-                     dict(name='NiNode::Done', name_origin='EXE_RTTI', status='matched')]
-        for name, origin in [('NiNode::Guess', 'GUESS'), ('Unknown::Update', 'COMMUNITY'),
-                             ('Estimate::Update', 'COMMUNITY'), ('Ambiguous::Update', 'COMMUNITY'),
-                             ('fo4fresh_8dfe66cd::Update', 'GUESS')]:
-            functions.append(dict(name=name, name_origin=origin, status='reconstructed'))
-        self.assertEqual(gen.remaining_area_rows(scope, dict(functions=functions)),
-                         [('Unattributed', 5, 0), ('Scene graph', 1, 1)])
+    def test_bucket_of_reads_the_runs(self):
+        find = gen.bucket_of(dict(buckets=['a', 'static-initializer', 'forms/TESNPC'], runs=[[16, 0], [16, 1], [8, 2]]))
+        self.assertEqual([find(r) for r in (0, 16, 31, 32, 39, 40, 10**6)],
+                         [None, 'a', 'a', 'static-initializer', 'static-initializer', 'forms/TESNPC', 'forms/TESNPC'])
+        self.assertIsNone(gen.bucket_of(None)(16))
 
-    def test_remaining_panel_matches_tracked_work_and_has_no_directory_labels(self):
-        rows = gen.remaining_area_rows(self.scope, self.progress)
-        self.assertEqual(sum(r[1] for r in rows), sum(f['status'] != 'matched' for f in self.progress['functions']))
-        self.assertTrue(all(r[1] > 0 for r in rows))
-        self.assertLessEqual(len(rows), gen.AREA_CAP + 1)
-        for label, _, _ in rows:
-            self.assertNotRegex(label, r'(?i)^fo4|_[0-9a-f]{8}$|^(layouts|wrappers)$')
-        self.assertIn('Remaining by area', self.svg)
-        self.assertIn('untracked unknown', self.svg)
-        self.assertNotIn('Accepted functions by area', self.svg)
+    def test_each_function_is_placed_and_counted_by_its_bucket(self):
+        # #1567: initializers are drawn as generated code, and thunks are outside the denominator.
+        scope_map = dict(buckets=['other', 'static-initializer', 'thunk', 'havok', 'forms/TESNPC'],
+                         runs=[[0x100, 0], [0x100, 1], [0x100, 2], [0x100, 3], [0x100, 4]])
+        fns = [dict(rva=r, size=s, status=st, name='X::f') for r, s, st in (
+            (0x100, 10, 'matched'), (0x200, 20, 'matched'), (0x300, 5, 'matched'), (0x400, 40, 'matched'),
+            (0x500, 50, 'matched'), (0x510, 7, 'mapped'))]
+        with mock.patch.object(gen, 'units_of', return_value=[('unknown', None)] * 5):
+            st = gen.stats(dict(functions=fns), ROOT, scope_map)
+        self.assertEqual((st['matched'], st['matched_in'], st['matched_in_bytes'], st['mapped_in']), (5, 4, 120, 1))
+        self.assertEqual(st['outside'], {'thunk': 1})
+        self.assertEqual(st['by_area'], {'other': 1, 'static-initializer': 1, 'thunk': 1, 'havok': 1, 'forms': 1})
+        scope = dict(categories=[
+            dict(treatment='in_scope', label='Game', functions=10, bytes=1000, basis='estimated'),
+            dict(treatment='out_of_scope', label='Havok', functions=10, bytes=1000, basis='estimated'),
+            dict(treatment='separate', label='Static initializers', functions=10, bytes=1000, basis='measured')])
+        groups = {g['treatment']: g for g in gen.scope_groups(scope, st)}
+        self.assertEqual({t: (g['accepted'], g['accepted_bytes']) for t, g in groups.items()},
+                         {'in_scope': (2, 60), 'out_of_scope': (2, 45), 'separate': (1, 20)})
+        self.assertEqual((groups['in_scope']['mapped'], groups['in_scope']['mapped_bytes']), (1, 7))
+
+    def test_area_rows_are_the_whole_measured_area(self):
+        blocks = [dict(id='forms', label='Forms', treatment='in_scope', functions=100),
+                  dict(id='magic', label='Magic', treatment='in_scope', functions=300),
+                  dict(id='unattributed', label='No class known', treatment='in_scope', functions=1000),
+                  dict(id='havok', label='Havok', treatment='out_of_scope', functions=50),
+                  dict(id='std', label='CRT', treatment='out_of_scope', functions=50)]
+        st = dict(by_area=dict(forms=40, magic=999, unattributed=10, havok=5, std=1))
+        self.assertEqual(gen.area_rows(dict(areas=dict(blocks=blocks)), st),
+                         [('Magic', 300, 300), ('Forms', 40, 100), ('No class known', 10, 1000), ('Middleware', 6, 100)])
+
+    def test_the_panels_agree_with_each_other(self):
+        st = self.stats
+        rows = gen.area_rows(self.scope, st)
+        game = next(g for g in gen.scope_groups(self.scope, st) if g['treatment'] == 'in_scope')
+        self.assertEqual(sum(r[1] for r in rows[:-1]), game['accepted'])
+        self.assertIn(f'{game["accepted"]:,} accepted (', self.svg)
+        self.assertIn('Accepted by area', self.svg)
+        self.assertNotIn('Remaining by area', self.svg)
+        self.assertNotIn('Compiler-generated code', self.svg)
 
     def test_check_requires_the_rendered_picture(self):
         import tempfile
@@ -111,9 +120,16 @@ class ProgressSvgTests(unittest.TestCase):
 
     def test_counts_match_data(self):
         matched = [f for f in self.progress['functions'] if f['status'] == 'matched']
+        den = self.scope['denominators']['functions_excluding_funclets_and_thunks']
         self.assertIn(f'{len(matched):,} accepted byte-matches', self.svg)
-        self.assertIn(f'({len(self.progress["functions"]):,} tracked)', self.svg)
-        self.assertIn(f'{sum(f["size"] for f in matched):,} of ', self.svg)
+        self.assertIn(f'(of {den["functions"]:,} measured)', self.svg)
+        # Over the denominator only what is inside it is counted; thunks are named apart.
+        self.assertIn(f'{self.stats["matched_in"]:,} of {den["functions"]:,} functions', self.svg)
+        self.assertIn(f'{self.stats["matched_in_bytes"]:,} of {den["bytes"]:,} bytes', self.svg)
+        outside = sum(self.stats['outside'].values())
+        self.assertEqual(self.stats['matched_in'] + outside, len(matched))
+        if outside:
+            self.assertIn(f'{outside:,} accepted thunks are outside it', self.svg)
 
     def test_scope_categories_sum_to_denominator(self):
         den = self.scope['denominators']['functions_excluding_funclets_and_thunks']
@@ -168,9 +184,15 @@ class ProgressSvgTests(unittest.TestCase):
             self.assertLessEqual(c['done'], c['functions'])
             expect = f'{c["name"]}  {c["done"]:,}/{c["functions"]:,}' if c['done'] else c['name']
             self.assertIn(escape(expect), labels)
-        shown = sum(c['done'] for c in classes)
+        for a in others:
+            self.assertLessEqual(a['other']['done'], a['other']['functions'])
+        shown = sum(c['done'] for c in classes) + sum(a['other']['done'] for a in others)
         self.assertIn(f'{shown:,} of the {st["matched"]:,} accepted functions', self.map)
         self.assertLessEqual(shown, st['matched'])
+        # A function counts for its own class: an area's tiles add up to the area's accepted functions.
+        for a in areas:
+            self.assertEqual(sum(c['done'] for c in a['classes']) + (a['other'] or {}).get('done', 0),
+                             st['by_area'].get(a['id'], 0))
 
 
 class UnitReadOrderTests(unittest.TestCase):
@@ -194,7 +216,8 @@ class UnitReadOrderTests(unittest.TestCase):
             area, cls = ('Alpha', f'Class{i % 4}') if i % 2 else ('Beta', f'Class{i % 4}_{rva:x}')
             record = json.dumps({'source': {'compiled': f'reconstruction/{area}/{cls}.cpp'}})
             shards.setdefault(record_store.shard_of(name), {})[name] = record
-            self.fns.append(dict(id=f'f{i}', status='matched', size=4, name=f'X{i}::f', report=f'reports/b1/{name}'))
+            self.fns.append(dict(id=f'f{i}', rva=rva, status='matched', size=4, name=f'X{i}::f',
+                                 report=f'reports/b1/{name}'))
         for (kind, shard), entries in shards.items():
             (build / 'packs' / f'{kind}-{shard}.xz').write_bytes(record_store.encode(entries))
 
