@@ -1,7 +1,10 @@
 // Source exposure: mixed (community headers; the pinned image listing).
 // Code origin: original; the listing and community declarations only
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// 0x146900 MagicItem::IsMagicItem
 // 0x150310 MagicItem::IsValid
+// 0x151b40 MagicItem::Function151b40
+// 0x151c60 MagicItem::Function151c60
 // 0x5d1470 MagicTarget::sub_140552E80
 // Adapted bodies: none
 // Source exposure: mixed (local binary analysis and public names).
@@ -24,6 +27,113 @@ bool MagicItem::IsValid() const
     return spellType == 1 || spellType == 4 || spellType == 10;
 }
 
+namespace
+{
+class MagicItemTraversalFunctor
+{
+public:
+    virtual ~MagicItemTraversalFunctor() {}
+    virtual std::int32_t Visit(void* effect) = 0;
+
+    union
+    {
+        std::uint64_t raw08 = 0;
+        struct
+        {
+            std::int32_t index;      // 08
+            std::uint32_t unknown0C; // 0C
+        };
+    };
+};
+
+class MagicItemFindFunctor : public MagicItemTraversalFunctor
+{
+public:
+    MagicItemFindFunctor()
+    {
+        index = -1;
+    }
+
+    std::uint32_t unk10 = 0; // 10
+};
+
+class LocalFindFunctor : public MagicItemFindFunctor
+{
+public:
+    explicit LocalFindFunctor(void* a_target) : target(a_target) {}
+
+    std::int32_t Visit(void* effect) override
+    {
+        return effect == target ? 0 : 1;
+    }
+
+    void* target; // 18
+};
+
+class MagicItemCountTraversalFunctor
+{
+public:
+    MagicItemCountTraversalFunctor() : index(0), unknown0C(0) {}
+    virtual ~MagicItemCountTraversalFunctor() {}
+    virtual std::int32_t Visit(void* effect) = 0;
+
+    std::int32_t index;      // 08
+    std::uint32_t unknown0C; // 0C
+};
+
+class LocalCountFunctor : public MagicItemCountTraversalFunctor
+{
+public:
+    std::int32_t Visit(void* effect) override
+    {
+        ++index;
+        return 1;
+    }
+};
+} // namespace
+
+static void VisitEffectsCountHelper(MagicItem* item, MagicItemCountTraversalFunctor* visitor)
+{
+    std::uint32_t count = item->effectCount;
+    if (count == 0) {
+        return;
+    }
+    void** end = item->effects + count;
+    for (void** it = item->effects; it != end; ++it) {
+        if (visitor->Visit(*it) != 1) {
+            break;
+        }
+    }
+}
+
+static void VisitEffectsHelper(MagicItem* item, MagicItemTraversalFunctor* visitor)
+{
+    std::uint32_t count = item->effectCount;
+    if (count == 0) {
+        return;
+    }
+    void** end = item->effects + count;
+    for (void** it = item->effects; it != end; ++it) {
+        if (visitor->Visit(*it) != 1) {
+            break;
+        }
+    }
+}
+
+std::int32_t MagicItem::Function151b40()
+{
+    LocalCountFunctor visitor;
+    VisitEffectsCountHelper(this, &visitor);
+    return visitor.index;
+}
+
+std::int32_t MagicItem::Function151c60(void* a_target)
+{
+    LocalFindFunctor visitor(a_target);
+    VisitEffectsHelper(this, &visitor);
+    return visitor.index;
+}
+
 static void VisitEffects(EffectNode* a_node, EffectVisitor& a_visitor)
 {
     std::uint32_t result = a_node && a_node->item ? 1 : 0;
@@ -37,5 +147,4 @@ bool MagicTarget::sub_140552E80(void* a_target)
 {
     HasTargetVisitor visitor(a_target);
     VisitEffects(GetActiveEffectList(), visitor);
-    return visitor.found;
-}
+    return visitor.found;}

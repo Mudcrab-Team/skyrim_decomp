@@ -7,6 +7,7 @@
 // ObjectBase157bdf0, unk10, a_size: GUESS(low) STANDIN; the direct base, whose constructor is out of line, standing for the leading unk00[0x50] storage of the stub
 // MemoryManager, Allocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Instance: SYMBOLS(fo4-pdb)
+// BSEffectShaderPropertyFloatController::InitSDM: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
 #include <cstddef>
