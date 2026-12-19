@@ -1,8 +1,8 @@
 // Source exposure: mixed (binary-analysis of the pinned image, community-headers).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction with the cited Fallout 3 sibling helpers.
-// Adapted bodies: TestBit, NiPoint3::operator=.
-// TestBit, NiPoint3::operator=: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
+// Adapted bodies: TestBit (local helper), NiPoint3::operator=.
+// NiPoint3::operator=: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380
 // bhkCollisionObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); opaque
@@ -56,7 +56,8 @@
 // NiNode::AttachChild, NiNode::InsertChildAt, NiNode::DetachChild1, NiNode::DetachChild2, NiNode::DetachChildAt1, NiNode::DetachChildAt2, NiNode::SetAt1, NiNode::SetAt2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiAVObject::UpdateObjectUpwards, NiAVObject::SetParent: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiAVObject::FindCollisionObjectRecursive: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiNode::children, NiNode::childrenSize, NiNode::unk110, NiNode::unk120: GUESS(low)
+// NiNode::children: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiAVObject::Function404ff0, NiNode::childrenSize, NiNode::unk110, NiNode::unk120: GUESS(low)
 #pragma once
 
 #include "NiObject.h"
@@ -180,7 +181,7 @@ static_assert(sizeof(NiObjectNET) == 0x30, "NiObjectNET size");
 
 class NiCollisionObject : public NiObject {
 public:
-	virtual void Unk_25();  // 25
+	virtual void Unk_25(NiAVObject* a_object);  // 25
 	virtual void Unk_26();  // 26
 	virtual void Unk_27();  // 27
 	virtual void Unk_28();  // 28
@@ -219,6 +220,7 @@ public:
 	void SetParent(NiNode* a_parent);
 	static NiAVObject* GetBoneFromName(NiAVObject* a_root, const BSFixedString& a_name, bool a_flag);
 	static NiCollisionObject* FindCollisionObjectRecursive(NiAVObject* a_object);
+	static void Function404ff0(NiAVObject* a_object);
 
 	void SetCollisionLayer(COL_LAYER a_collisionLayer);
 	void SetCollisionLayerAndGroup(COL_LAYER a_collisionLayer, std::uint32_t a_group);

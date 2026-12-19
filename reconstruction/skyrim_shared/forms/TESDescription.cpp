@@ -104,3 +104,4 @@ void TESDescription::GetDescription(BSString& a_out, TESForm* a_parent, std::uin
         }
     }
 }
+

@@ -33,11 +33,11 @@
 // 0x2e49c0 TESObjectREFR::Function2e49c0
 // Cookbook: 0x2e49c0 16
 // 0x2e4800 TESObjectREFR::Function2e4800
-// Drafted by v-macrev, assisted by claude-sonnet-5-5.
+// Function47c560, Function16d980, Function2ffa40, Function26e700, g_min47c560: GUESS(low)
+// Cookbook: 0x301630 34
 #include "TESObjectREFR.h"
 
 #include <limits>
-
 
 // Globals read by GetCalcLevel; the image keeps them at fixed addresses.
 // gDefaultEncounterZone: GUESS(low); RVA 0x31a5728, compared against the reference's zone. meh321 names
@@ -226,7 +226,6 @@ bool TESObjectREFR::GetAllowPromoteToPersistent() const
     return true;
 }
 
-
 void TESObjectREFR::ForwardExtraList()
 {
     extraList.Unk15eb00(this);
@@ -329,8 +328,6 @@ bool TESObjectREFR::Function2e4a90() const
     return worldLookup->Function1a2200(parentCell, true);
 }
 
-
-
 bool TESObjectREFR::Function2e49c0() const
 {
     return (formFlags & 0x8000) != 0 || (data.objectReference && TestBit(data.objectReference->formFlags, 15));
@@ -346,3 +343,6 @@ bool TESObjectREFR::Function2e4800() const
     }
     return result;
 }
+
+extern const float g_min47c560;
+

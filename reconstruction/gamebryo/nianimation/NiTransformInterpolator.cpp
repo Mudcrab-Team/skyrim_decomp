@@ -5,9 +5,23 @@
 // IsTransformValueSupported: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // member, padding: GUESS(low); storage names invented for the measured member offset
 // 0xf63a70 NiTransformInterpolator::IsTransformValueSupported
+// 0xf63730 NiTransformInterpolator::NiTransformInterpolator
 #include "NiTransformInterpolator.h"
 // IsTransformValueSupported: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 std::uint8_t NiTransformInterpolator::IsTransformValueSupported() const
 {
     return 0x1;
+}
+
+NiTransformInterpolator::NiTransformInterpolator(NiTransformData* a_data) :
+    NiInterpolator(),
+    transformValue(),
+    transformData(a_data)
+{
+    transformValue.translate.x = -FLT_MAX;
+    unk40 = 0;
+    unk44 = 0;
+    unk46 = 0;
+    transformValue.rotate.x = -FLT_MAX;
+    transformValue.scale = -FLT_MAX;
 }

@@ -69,7 +69,6 @@
 // 0x7270a0 ActorProcess::Function7270a0
 // 0x727eb0 ActorProcess::Function727eb0
 // 0x6ff530 ActorProcess::Function6ff530
-// Drafted by v-macrev, assisted by claude-sonnet-5-5.
 // 0x7206c0 ActorProcess::Function7206c0
 // 0x6fe650 ActorProcess::Function6fe650
 // 0x700140 ActorProcess::Function700140
@@ -631,7 +630,6 @@ ObjectRefHandle& ActorProcess::Function727eb0(ObjectRefHandle& a_handle) const
     return a_handle;
 }
 
-
 std::uint32_t ActorProcess::Function6ff530() const
 {
     if (high) {
@@ -639,9 +637,6 @@ std::uint32_t ActorProcess::Function6ff530() const
     }
     return 0;
 }
-
-
-
 
 void* ActorProcess::Function7206c0(bool a_flag) const
 {
@@ -700,3 +695,33 @@ void* ActorProcess::Function7220d0()
     void* second = data ? data->unk60 : nullptr;
     return second ? &data->unk58 : &fallbackRecord;
 }
+
+struct CachedValues
+{
+    std::uint8_t pad00[0x2C];
+    std::uint32_t flags;
+};
+
+struct ExtraDataList
+{
+    bool IsGhost();
+};
+
+class ActorValueOwner
+{
+public:
+    virtual ~ActorValueOwner();
+    virtual float GetActorValue(std::uint32_t a_akValue);
+    virtual float GetPermanentActorValue(std::uint32_t a_akValue);
+};
+
+class Actor
+{
+public:
+    std::uint8_t pad00[0x70];
+    ExtraDataList extraList;
+    std::uint8_t pad71[0x47];
+    ActorValueOwner actorValueOwner;
+};
+
+// Updates cached wounded and ghost flags from actor health and extra data.

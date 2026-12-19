@@ -1,9 +1,11 @@
 // Code origin: original; the listing and community declarations only
 // Source exposure: mixed (names and declarations from community headers; pinned image).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BSNavmesh, BSNavmesh::~BSNavmesh, BSNavmesh::doorPortals, BSNavmesh::meshGrid, BSNavmesh::unk110: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
+// BSNavmesh, BSNavmesh::~BSNavmesh, BSNavmesh::doorPortals, BSNavmesh::meshGrid, BSNavmesh::unk110, BSNavmesh::vertices: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // BSNavmeshTriangleDoorPortal, owningTriangleIndex, BSNavmeshGrid, gridSize, gridData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NavmeshCursor, NavmeshEdgeOut, BSNavmeshGridCell, BSNavmeshDoorPortalArray, unknown08, unknown70, unknownD0, ForwardMeshGrid, Function11deea0, Function11dfcc0, Function11e0100, Function11e01e0, Function11e02a0, Function11e02c0, Function11e70c0: GUESS(low)
+// BSNavmeshVertex: CRASHLOGGER_PDB(59818@2026.10.24)
+// NavmeshCursor, NavmeshEdgeOut, BSNavmeshGridCell, BSNavmeshDoorPortalArray, BSNavmeshVertexArray, g_memoryContext_tls_0x768, unknown08, unknown0C, unknown14, unknown28, unknown70, unknownD0, ForwardMeshGrid, Function11deea0, Function11dfcc0, Function11e0100, Function11e01e0, Function11e02a0, Function11e02c0, Function11e70c0: GUESS(low)
+// BSNavmesh::Function11df2c0: not declared here; it is BSNavmesh::AddVertex, reconstructed in BSNavmesh_11df2c0.cpp (0x11df2c0)
 // BSNavmesh::GetGridCellCount: CRASHLOGGER_PDB(59818@2026.10.24) SYMBOLS(tesv-2013-map)
 #pragma once
 
@@ -63,6 +65,34 @@ struct NavmeshEdgeOut
     std::uint64_t third;  // 10
 };
 
+struct BSNavmeshVertex
+{
+    BSNavmeshVertex& operator=(const BSNavmeshVertex& a_other)
+    {
+        x = a_other.x;
+        y = a_other.y;
+        z = a_other.z;
+        return *this;
+    }
+
+    float x;  // 00
+    float y;  // 04
+    float z;  // 08
+};
+static_assert(sizeof(BSNavmeshVertex) == 0x0C, "BSNavmeshVertex size");
+
+struct BSNavmeshVertexArray
+{
+    BSNavmeshVertex* data;  // 00
+    std::uint32_t capacity;  // 08
+    std::uint32_t unknown0C;  // 0C
+    std::uint32_t size;  // 10
+    std::uint32_t unknown14;  // 14
+};
+static_assert(sizeof(BSNavmeshVertexArray) == 0x18, "BSNavmeshVertexArray size");
+
+extern __declspec(thread) std::uint32_t g_memoryContext_tls_0x768;
+
 class BSNavmesh
 {
 public:
@@ -79,7 +109,9 @@ public:
     std::uint32_t GetGridCellCount() const;
     BSNavmeshGridCell* Function11e70c0(std::uint32_t a_cellIndex) const;
 
-    std::uint8_t unknown08[0x50];  // 08
+    std::uint8_t unknown08[0x8];  // 08
+    BSNavmeshVertexArray vertices;  // 10
+    std::uint8_t unknown28[0x30];  // 28
     BSNavmeshDoorPortalArray doorPortals;  // 58
     std::uint8_t unknown70[0x30];  // 70
     BSNavmeshGrid meshGrid;  // A0
