@@ -775,9 +775,10 @@ def _check_function(fn, target, root):
 # this process alike, and a shard is unpacked about once instead of once per run of 64 neighbours
 # in inventory order. Outcomes are still handed back in inventory order and an exception is raised
 # where that entry comes up, so the first failure reported is the one an in-order run would report.
-# Small inventories (tests, fresh checkouts) stay in-process. Without fork (Windows) workers are
-# spawned: each starts cold, importing the tools and refilling its own caches, so they are used
-# only for an inventory far past the fork threshold.
+# A failing run therefore stops only once every entry before the failure has been checked, which in
+# shard order can be most of the inventory. Small inventories (tests, fresh checkouts) stay
+# in-process. Without fork (Windows) workers are spawned: each starts cold, importing the tools and
+# refilling its own caches, so they are used only for an inventory far past the fork threshold.
 _PARALLEL_MIN = 512
 _SPAWN_MIN = 8192
 _CHUNK = 64
@@ -862,7 +863,10 @@ def _check_functions(entries, target, root, *, staged=False):
             yield from _in_process(len(entries), groups, target, root)
             return
         if method == 'spawn':
-            with multiprocessing.get_context('spawn').Pool(granted, _spawn_init, (target, root)) as pool:
+            # A spawned worker imports its own copy of this module, so it is given the tree this
+            # process resolved instead of working out ROOT again.
+            tree = ROOT if root is None else root
+            with multiprocessing.get_context('spawn').Pool(granted, _spawn_init, (target, tree)) as pool:
                 yield from _in_inventory_order(len(entries), pool.imap_unordered(_run_group, groups),
                                                _STALE_MEMO.get())
             return

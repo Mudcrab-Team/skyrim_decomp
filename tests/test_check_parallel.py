@@ -285,6 +285,27 @@ class SpawnPool(unittest.TestCase):
         self.assertEqual(serial, ([None] * 23, 'Function f23: named is set on an entry that is not matched', []))
         self.assertEqual(self.run_with('spawn', '2'), serial[:2] + ([('spawn',)],))
 
+    def test_spawned_workers_are_given_the_tree_this_process_resolved(self):
+        # A spawned worker imports its own check module, so a ROOT set here would not reach it.
+        real = multiprocessing.get_context('spawn')
+        given = []
+
+        class Context:
+            def Pool(self, processes, initializer, initargs):
+                given.append(initargs)
+                return real.Pool(processes, initializer, initargs)
+
+        with tempfile.TemporaryDirectory() as tmp, \
+                mock.patch.object(check, 'ROOT', Path(tmp)), \
+                mock.patch.object(check.multiprocessing, 'get_context', lambda method: Context()), \
+                mock.patch.object(check, '_start_method', lambda: 'spawn'), \
+                mock.patch.object(check, '_SPAWN_MIN', 1), \
+                mock.patch.object(check.local_load, 'limit', lambda: None), \
+                mock.patch.dict(os.environ, {'SR_CHECK_JOBS': '2'}):
+            entries = [fn for fn in self.entries() if 'named' not in fn]
+            self.assertEqual(list(check._check_functions(entries, {}, None)), [None] * len(entries))
+        self.assertEqual(given, [({}, Path(tmp))])
+
 
 class EvidenceLookups(unittest.TestCase):
     def test_answers_match_the_per_entry_lookup_and_unpack_each_shard_once(self):
