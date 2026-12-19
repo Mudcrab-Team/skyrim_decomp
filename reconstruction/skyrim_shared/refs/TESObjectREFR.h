@@ -2,13 +2,17 @@
 // Source exposure: mixed (binary-analysis of the pinned image, community-headers).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Names follow CharmedBaryon/CommonLibSSE-NG b93280e832f263dbef44e44cbe2936622a02f91a (MIT) and powerof3/CommonLibSSE 654e55f7979c1733033d5dbef176e43827bac944 (GPL-3.0), and callee names from meh321/AddressLibraryDatabase 0379cb6 (used with the author's permission as reported by the maintainer).
-// Adapted bodies: none declared; tools/check_origin.py reports none above its threshold (0.75)
+// Adapted bodies: TestBit matches momusdigital/f3_decomp@f5bac1b src/f3staging/f3blk_004e0000_o2.cpp:49422 (CC0-1.0); tools/check_origin.py reports none other above its threshold (0.75)
 // at CommonLibSSE-NG b93280e, powerof3/CommonLibSSE 654e55f and momusdigital/fnv_decomp 91e1b6e8.
+// Sibling source: momusdigital/f3_decomp@f5bac1b src/f3staging/f3blk_004e0000_o2.cpp:49422
 // Because it uses powerof3 names, this header is GPL-3.0. Every class other than TESObjectREFR is a minimal stand-in that declares only the members and virtual slots the compared code needs, so the layouts of the stand-ins are not claimed to match the game. Unk_NN placeholders only keep the compared virtual slots at the vtable offsets the image encodes (slot NN is the byte offset NN * 8).
-// TESObjectREFR, GetScale, GetCurrentLocation, GetCalcLevel, GetTransform, CanBeMoved, HasQuestObject, GetBaseObject, GetContainer, Get3D2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectREFR, GetScale, GetCurrentLocation, GetCalcLevel, GetTransform, CanBeMoved, HasQuestObject, GetBaseObject, GetContainer, Get3D2, BSReadWriteLock, BSReadLockGuard, BSTSmartPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// MountInteraction, GetMountInteraction: CRASHLOGGER_PDB(59818@2026.10.24)
+// Function1573e0, Function78d010, lock, unk0C, unk20: GUESS(low)
 #pragma once
 
 #include <cstdint>
+#include <intrin.h>
 
 class BGSLocation;
 class TESObjectREFR;
@@ -218,6 +222,23 @@ struct LoadedRefData {
     NiAVObject*  data3D;  // 68
 };
 
+// BSReadWriteLock, BSReadLockGuard: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+class BSReadWriteLock {
+public:
+    void LockForRead();
+    void UnlockForRead();
+    std::uint32_t writerThread;
+    std::uint32_t _lock;
+};
+
+class BSReadLockGuard {
+public:
+    explicit BSReadLockGuard(BSReadWriteLock& a_lock) : lock(&a_lock) { lock->LockForRead(); }
+    ~BSReadLockGuard() { if (lock) lock->UnlockForRead(); }
+private:
+    BSReadWriteLock* lock;
+};
+
 // ExtraDataList: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 class ExtraDataList {
 public:
@@ -237,8 +258,59 @@ public:
     // Function16c9f0, Function16cb90: GUESS(low); per-light extra data, the callees at RVA 0x16c9f0 and 0x16cb90.
     void Function16c9f0();
     bool Function16cb90() const;
+    bool Function1573e0(unsigned int a_type) const;
+    bool HasType(unsigned int a_type) const
+    {
+        BSReadLockGuard guard(lock);
+        return Function1573e0(a_type);
+    }
 
-    std::uint8_t unk00[0x28];
+    std::uint8_t unk00[0x18];
+    mutable BSReadWriteLock lock;  // 18
+    std::uint8_t unk20[0x8];
+};
+
+class MountInteraction {
+public:
+    virtual ~MountInteraction();  // 00
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09(void* a_arg1, void* a_arg2);  // 09 (0x48)
+
+    void DecRef()
+    {
+        // Atomic reference count decrement on intrusive smart pointer.
+        if (_InterlockedDecrement(&refCount) == 0) {
+            delete this;
+        }
+    }
+
+    volatile long refCount;  // 08
+    std::uint32_t unk0C;     // 0C
+};
+
+template <class T>
+class BSTSmartPointer {
+public:
+    BSTSmartPointer() : ptr(nullptr) {}
+    ~BSTSmartPointer()
+    {
+        T* target = ptr;
+        if (target != nullptr) {
+            // Atomic reference count decrement on intrusive smart pointer.
+            if (_InterlockedExchangeAdd(&target->refCount, -1) == 1) {
+                delete target;
+            }
+        }
+    }
+
+    T* ptr;  // 00
 };
 
 // BGSEncounterZone: STANDIN COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
@@ -487,6 +559,8 @@ public:
     bool Function2e4ae0() const;
     bool Function2e49c0() const;
     bool Function2e4800() const;
+    bool GetMountInteraction(BSTSmartPointer<MountInteraction>& a_out);
+    void Function78d010();
 };
 
 // Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the character reference type that GetTransform tests for.

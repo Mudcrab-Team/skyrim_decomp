@@ -95,9 +95,10 @@ static_assert(sizeof(OBJ_REFR) == 0x20, "OBJ_REFR prefix");
 struct BSFixedString { const char* data; };
 class TESFullName { public: virtual ~TESFullName(); BSFixedString fullName; };
 class BSSpinLock { public: volatile std::uint32_t owningThread; volatile std::uint32_t lockCount; };
-class BSReadWriteLock { public: volatile std::uint32_t writerThread; volatile std::uint32_t lock; };
-class BaseExtraList { public: virtual ~BaseExtraList(); BSExtraData* data; PresenceBitfield* presence; };
+class BSReadWriteLock { public: BSReadWriteLock(); volatile std::uint32_t writerThread; volatile std::uint32_t lock; };
+class BaseExtraList { public: BaseExtraList() : data(nullptr), presence(nullptr) {} virtual ~BaseExtraList(); BSExtraData* data; PresenceBitfield* presence; };
 class ExtraDataList { public:
+ExtraDataList();
 void ForceEditorLocation(BGSLocation*); BGSScene* GetCurrentScene() const; void SetCurrentScene(BGSScene*);
 TESGlobal* GetGlobal() const;
 unsigned int GetDetachTime() const;

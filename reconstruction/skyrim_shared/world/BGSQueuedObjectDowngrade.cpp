@@ -8,6 +8,7 @@
 // 0x51b2f0 BGSQueuedObjectDowngrade::Function51b2f0
 // 0x51b3b0 BGSQueuedObjectDowngrade::Function51b3b0
 // 0x51b320 BGSQueuedObjectDowngrade::Function51b320
+// 0x51c590 BGSQueuedObjectDowngrade::Function51c590
 #include "BGSQueuedObjectDowngrade.h"
 // Slot5: GUESS(low); method name inferred from vtable owner and slot
 std::uint32_t BGSQueuedObjectDowngrade::Slot5() const
@@ -61,4 +62,17 @@ void BGSQueuedObjectDowngrade::Function51b320()
     for (std::uint32_t i = 0; i < kNodeCount; ++i) {
         UnloadTerrainNodeData(owner->nodes ? &owner->nodes[i] : nullptr, kUnloadMode);
     }
+}
+
+// 0x51c590: report whether the owner's bit-6 flag is set and this request is not cancelled.
+// The typed local for the shifted flag keeps the shift out of a folded bit test (matches the
+// pinned image's SHR/TEST sequence).
+bool BGSQueuedObjectDowngrade::Function51c590() const
+{
+    const bool flagSet = (owner->flags >> 6) & 1;
+    if (!flagSet)
+        return false;
+    if (cancelled)
+        return false;
+    return true;
 }
