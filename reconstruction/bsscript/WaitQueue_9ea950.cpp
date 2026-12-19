@@ -1,0 +1,20 @@
+// Source exposure: mixed (pinned image listing and community declarations; 2013 map names).
+// Code origin: original reconstruction; declaration views and names as labelled.
+// 0x9ea950 WaitQueue::WriteSave
+// Adapted bodies: none
+#include "WaitQueue_9ea950.h"
+
+VisitResult WaitQueue::WriteSave(WaitSave& a_save) const
+{
+    VisitResult result = VisitResult::Continue;
+    if (size != 0) {
+        const ConstIterator end = End();
+        for (ConstIterator it = Begin(); it != end; ++it) {
+            result = a_save(*it);
+            if (result == VisitResult::Stop) {
+                break;
+            }
+        }
+    }
+    return result;
+}
