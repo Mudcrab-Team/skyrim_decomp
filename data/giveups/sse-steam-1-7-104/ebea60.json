@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xebea60",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "plain body with the null-store before the size store",
+        "early return when the size is zero",
+        "64-bit local copy of the size"
+      ],
+      "still_differs": "only the choice of the two saved registers holding this and the size, first at the move into them",
+      "suspected_cause": "allocator priority order between this and the size parameter, cookbook rule 12",
+      "best_similarity": 58.0,
+      "similarity_basis": "aligned matching bytes 66 of 113",
+      "model": "claude-sonnet-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
