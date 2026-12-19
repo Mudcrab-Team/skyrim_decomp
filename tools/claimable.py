@@ -166,10 +166,10 @@ def load_table(path, only=None):
     if not path.is_file():
         return None
     lines = path.read_text().splitlines()
-    if only is not None and lines and '"rva": ' in lines[0]:
+    wanted = None if only is None else set(only)  # a set, so neither filter below depends on the caller's type
+    if wanted is not None and lines and '"rva": ' in lines[0]:
         # One scan per line, not one per line and wanted RVA: the old needle loop was quadratic (#3128).
         # A line is kept when any `"rva": <n>` in it names a wanted RVA; the parsed row decides below.
-        wanted = set(only)
         lines = [line for line in lines if any(int(n) in wanted for n in RVA_FIELD.findall(line))]
     rows = (row for row in map(json.loads, lines) if row.get('rva') is not None)
-    return {row['rva']: row for row in rows if only is None or row['rva'] in only}
+    return {row['rva']: row for row in rows if wanted is None or row['rva'] in wanted}

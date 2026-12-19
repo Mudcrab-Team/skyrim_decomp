@@ -47,13 +47,14 @@ class T(unittest.TestCase):
                 self.fixture(root, 'test_failure', text)
                 self.assertNotEqual(self.run_suite(root).returncode, 0)
 
-    def test_each_failure_is_named_with_its_last_line_and_annotated_on_github(self):
+    def test_each_failure_is_named_with_its_exception_line_and_annotated_on_github(self):
         # #3128: a failed shard says which test failed and why without waiting for the run's log.
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             self.fixture(root, 'test_fail', 'import unittest\nclass T(unittest.TestCase):\n'
                          ' def test_bad(self): self.assertEqual(1, 2, "50% off, really")\n'
-                         ' def test_err(self): open("/home/someone/private/x.txt")\n'
+                         ' def test_err(self): open("/home/jane doe/private/x.txt")\n'
+                         ' def test_list(self): self.assertEqual([1, 2, 3], [1, 2, 4])\n'
                          ' def test_ok(self): pass\n')
             self.fixture(root, 'test_exit', 'import os, unittest\nclass T(unittest.TestCase):\n'
                          ' def test_exit(self): os._exit(3)\n')
@@ -66,22 +67,48 @@ class T(unittest.TestCase):
             self.assertIn('::error title=test_fail::test_fail.T.test_bad: AssertionError: 1 != 2 : 50%25 off, really',
                           lines)
             err = next(line for line in lines if 'test_err' in line)
-            self.assertIn('FileNotFoundError', err)
-            self.assertNotIn('someone', err)
+            self.assertIn("FileNotFoundError: [Errno 2] No such file or directory: '<path>'", err)
+            self.assertNotIn('jane', err)
+            self.assertNotIn('doe', err)
+            # The list diff after the exception line is not what gets named.
+            self.assertIn('::error title=test_fail::test_fail.T.test_list: AssertionError: Lists differ: '
+                          '[1, 2, 3] != [1, 2, 4]', lines)
             self.assertIn('::error title=test_exit::test_exit: worker exit 3; 0 of 1 tests reported', lines)
             report = json.loads((root / '.local/test-suite-results.json').read_text())
             self.assertEqual({(f['module'], f['id'], f['kind']) for f in report['failures']},
                              {('test_fail', 'test_fail.T.test_bad', 'fail'), ('test_fail', 'test_fail.T.test_err', 'error'),
-                              ('test_exit', 'test_exit', 'error')})
-            self.assertIn('3 failed or errored:', run.stdout)
+                              ('test_fail', 'test_fail.T.test_list', 'fail'), ('test_exit', 'test_exit', 'error')})
+            self.assertIn('4 failed or errored:', run.stdout)
+
+    def test_a_shard_stays_under_githubs_ten_error_annotations(self):
+        # GitHub keeps 10 error annotations per step: eight are named, one counts the rest by id.
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.fixture(root, 'test_many', 'import unittest\nclass T(unittest.TestCase):\n' +
+                         ''.join(f' def test_{i:02}(self): self.fail("no {i}")\n' for i in range(12)))
+            run = self.run_suite(root, env=dict(GITHUB_ACTIONS='true'))
+            lines = [line for line in run.stdout.splitlines() if line.startswith('::error')]
+            self.assertEqual(len(lines), 9)
+            self.assertTrue(all('title=test_many::' in line for line in lines[:8]))
+            self.assertTrue(lines[8].startswith('::error title=more failures::4 more failed or errored in this shard'))
+            self.assertIn('test_many.T.test_11', lines[8])
+            self.assertIn('12 failed or errored:', run.stdout)
 
     def test_annotation_text_is_escaped_so_one_failure_is_one_line(self):
         sys.path.insert(0, str(RUNNER.parent))
         import test_suite
         self.assertEqual(test_suite.annotation('m:a,b', 'x%\r\ny'), '::error title=m%3Aa%2Cb::x%25%0D%0Ay')
-        self.assertEqual(test_suite.last_line('Traceback\n  File "/a/b/c.py", line 1\nOSError: /home/u/x/y gone\n'),
-                         'OSError: <path> gone')
-        self.assertEqual(len(test_suite.last_line('E: ' + 'x' * 1000)), test_suite.LINE_LIMIT)
+        trace = ('Traceback (most recent call last):\n  File "/a/b/c.py", line 1, in f\n    open(p)\n'
+                 '    ~~~~^^^\nOSError: /home/u/x/y gone\n\nmore detail\n')
+        self.assertEqual(test_suite.failure_line(trace), 'OSError: <path> gone')
+        # A chained exception names the last one; a quoted path with a space goes whole.
+        chained = (trace + '\nDuring handling of the above exception, another exception occurred:\n\n' + trace
+                   .replace('OSError: /home/u/x/y gone', "KeyError: 'C:\\\\Users\\\\Jane Doe\\\\k'"))
+        self.assertEqual(test_suite.failure_line(chained), "KeyError: '<path>'")
+        # A repr's escapes are not a path.
+        self.assertEqual(test_suite.failure_line("AssertionError: 'one\\ntwo\\n' != 'one\\nthree\\n'\n- one\n"),
+                         "AssertionError: 'one\\ntwo\\n' != 'one\\nthree\\n'")
+        self.assertEqual(len(test_suite.failure_line('E: ' + 'x' * 1000)), test_suite.LINE_LIMIT)
 
     def test_a_worker_exit_still_runs_the_other_modules(self):
         with tempfile.TemporaryDirectory() as tmp:

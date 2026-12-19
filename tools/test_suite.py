@@ -80,20 +80,42 @@ def read_report(path):
 
 
 # A path in a failure line could name a contributor's home folder or a private input; it is replaced.
-PATH_TOKEN = re.compile(r'''(?:[A-Za-z]:)?[\\/][^\s'"<>|]*[\\/][^\s'"<>|]*''')
+# An absolute path in quotes, as an OSError or a repr prints it, goes whole, spaces and all; an unquoted
+# one goes up to the next space. An absolute path starts `/`, `C:\` or `\\`: a lone backslash is a repr's
+# escape (`'one\ntwo'`), not a path.
+PATH_START = r'(?:[A-Za-z]:[\\/]|/|\\\\)'
+QUOTED_PATH = re.compile(r'''(['"])''' + PATH_START + r'''(?:(?!\1)[^\n])*\1''')
+PATH_TOKEN = re.compile(PATH_START + r'''[^\s'"<>|]*[\\/][^\s'"<>|]*''')
+TRACEBACK_HEADER = 'Traceback (most recent call last):'
 LINE_LIMIT = 300
+# GitHub keeps 10 error annotations per step and drops the rest unannounced. A shard names its first
+# eight failures and then one line that counts the others, leaving room in case the runner's own
+# "Process completed with exit code 1" counts against the same limit.
+ANNOTATED_FAILURES = 8
 
 
-def last_line(trace):
-    """The traceback's final line (`AssertionError: ...`), paths replaced and cut to one short line."""
-    lines = [line.strip() for line in (trace or '').splitlines() if line.strip()]
-    line = PATH_TOKEN.sub('<path>', lines[-1] if lines else 'no traceback')
-    return line if len(line) <= LINE_LIMIT else line[:LINE_LIMIT - 3] + '...'
+def clip(text, limit=LINE_LIMIT):
+    return text if len(text) <= limit else text[:limit - 3] + '...'
+
+
+def failure_line(trace):
+    """The first line of the final exception (`AssertionError: Lists differ: ...`), paths replaced, cut short.
+
+    Not the traceback's last line: an assertEqual of lists, dicts or long strings ends in a diff, and an
+    exception note follows the exception, so the last line can be `?   ^` or `+ three`.
+    """
+    lines = (trace or '').splitlines()
+    starts = [i for i, line in enumerate(lines) if line.startswith(TRACEBACK_HEADER)]
+    # Frames and their source and caret lines are indented; the exception line is the first that is not.
+    tail = lines[starts[-1] + 1:] if starts else lines
+    line = next((line for line in tail if line.strip() and not line[0].isspace()), None)
+    line = line or next((line for line in reversed(lines) if line.strip()), 'no traceback')
+    return clip(PATH_TOKEN.sub('<path>', QUOTED_PATH.sub(r'\1<path>\1', line.strip())))
 
 
 def failures_of(result):
     """[{id, kind, line}] for each failed or errored test (an unexpected success counts as a failure)."""
-    out = [dict(id=test.id(), kind=kind, line=last_line(trace))
+    out = [dict(id=test.id(), kind=kind, line=failure_line(trace))
            for kind, items in (('fail', result.failures), ('error', result.errors)) for test, trace in items]
     out += [dict(id=test.id(), kind='fail', line='unexpected success') for test in result.unexpectedSuccesses]
     return out
@@ -213,10 +235,11 @@ def run(root, jobs, listing=False, shard_index=0, shard_count=1):
                 if not found:
                     found = [dict(module=module, id=module, kind='error',
                                   line=f'worker exit {code}; {report["run"] if report else 0} of {len(ids)} tests reported')]
+            room = max(0, ANNOTATED_FAILURES - len(failures))
             failures += found
             if annotate:
                 # Printed as each module finishes, so a failed shard says why before the whole run ends (#3128).
-                for item in found:
+                for item in found[:room]:
                     print(annotation(module, f'{item["id"]}: {item["line"]}'), flush=True)
             if report:
                 total += report['run']
@@ -230,6 +253,11 @@ def run(root, jobs, listing=False, shard_index=0, shard_count=1):
                                       shard_index=shard_index, shard_count=shard_count,
                                       skipped=skipped, failed=failed, failures=failures,
                                       jobs=jobs, seconds=seconds, python=sys.version.split()[0]), indent=2)+'\n')
+    if annotate and len(failures) > ANNOTATED_FAILURES:
+        rest = failures[ANNOTATED_FAILURES:]
+        print(annotation('more failures', clip(f'{len(rest)} more failed or errored in this shard, listed before '
+                                               f'the log\'s summary line: ' + ', '.join(item['id'] for item in rest),
+                                               1000)), flush=True)
     if failures:
         print(f'\n{len(failures)} failed or errored:')
         for item in failures:
