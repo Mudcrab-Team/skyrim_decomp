@@ -72,6 +72,7 @@ import traceback
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import file_lock as fcntl  # noqa: E402
 from claims import GIT_TIMEOUT, gh_timeout  # noqa: E402
+import claims as batch_claims  # noqa: E402
 import cookbook_notes  # noqa: E402
 import findings_check  # noqa: E402
 import record_store  # noqa: E402
@@ -442,6 +443,25 @@ class Waiting(Stop):
 
 class SelfReviewHold(Exception):
     """The author needs to post a ready self-review before review can start."""
+
+
+class ClaimHold(SelfReviewHold):
+    """The PR does not link a claim opened (and old enough) before it; `text` is the sticky that tells the author."""
+
+    def __init__(self, text):
+        super().__init__('claim-first')
+        self.text = text
+
+
+def claim_first_hold_text(problems):
+    """The sticky for a PR that did not claim first."""
+    lines = '\n'.join(f'- {p}' for p in problems)
+    return ('This PR does not link a prior claim, so it is not reviewed. The rule: claim the functions, '
+            f'wait at least {int(batch_claims.CLAIM_MIN_AGE.total_seconds() // 60)} minutes while you work, then '
+            'open the PR with a `Claim: #<issue>` line (`python3 tools/contrib.py submit` adds it). A PR is not its '
+            f'own claim, and a claim opened after the PR, or just before it, does not count.\n\n{lines}\n\n'
+            'If the claim exists and is old enough, add the `Claim:` line to the description and this re-checks. '
+            'Otherwise close this PR, claim, do the work, and open a new one.')
 
 
 class WouldSpend(Exception):
@@ -3270,7 +3290,31 @@ class Bot:
                     notice, 'A self-review comment for this head was not counted: ' + '; '.join(skipped) + '.')))
         return verdict, review, notice
 
+    def claim_first_problems(self, pr):
+        """Why the PR did not claim first (empty when it did, is a maintainer's, or predates the rule)."""
+        number = pr['number']
+        if number < batch_claims.CLAIM_FIRST_FROM_PR or is_maintainer(pr, self.maintainers):
+            return []
+        raw = self.gh_json('api', f'repos/{REPOSITORY}/pulls/{number}')
+        held = batch_claims.parse_issue(dict(raw, number=number))
+        issues = {}
+        for linked in batch_claims.linked_claims(held['body']):
+            try:
+                issues[linked] = self.gh_json('api', f'repos/{REPOSITORY}/issues/{linked}')
+            except Stop:
+                pass  # reported as unreadable by prior_claim_problems
+        build = json.loads((self.tree / 'builds/target.json').read_text())['build_id']
+        rvas = [a for start, end in held['entries'] for a in range(start, min(end, start + 5000))]
+        return batch_claims.prior_claim_problems(
+            rvas, build, (raw.get('user') or {}).get('login'), held['body'], issues, opened_at=raw.get('created_at'))
+
+    def check_claim_first(self, pr):
+        problems = self.claim_first_problems(pr)
+        if problems:
+            raise ClaimHold(claim_first_hold_text(problems))
+
     def check_self_review(self, pr, state):
+        self.check_claim_first(pr)
         if self.config['require_self_review']:
             verdict, review, notice = self.self_review_view(pr)
             if state.get('self_review_notice') != notice:
@@ -3278,12 +3322,13 @@ class Bot:
             if verdict != 'ready':
                 raise SelfReviewHold(verdict)
 
-    def hold_for_self_review(self, pr, status, release=False):
+    def hold_for_self_review(self, pr, status, release=False, text=None):
         number, head = pr['number'], pr['headRefOid']
         state = State(self.work / ('dry' if self.dry_run else 'state'), number, head)
+        # A claim-first hold shares the self-review hold's state, sticky and recheck lane; only its text differs.
         summary = dict(pr=number, head=head, blocked='self-review', self_review=status, merge=False, verdicts={})
         if not self.dry_run:
-            text = self_review_hold_text(number, status, state.get('self_review_notice'))
+            text = text or self_review_hold_text(number, status, state.get('self_review_notice'))
             meta = dict(head=head, kind='self-review', status=status,
                         code=(self.code_sha if self.code_sha != 'unknown' else None))
             self.say(number, sticky_body(head, text, meta=meta))
@@ -5134,7 +5179,7 @@ class Bot:
                 state.set('rejected', dict(reason=str(exc), code=self.code_sha))
             raise
         except SelfReviewHold as exc:
-            return self.hold_for_self_review(pr, str(exc), release=True)
+            return self.hold_for_self_review(pr, str(exc), release=True, text=getattr(exc, 'text', None))
 
     def bot_error_blocked(self, pr):
         """True when this head hit the same bot error BREAKER_THRESHOLD times on this revision of the code.
@@ -7757,8 +7802,18 @@ def recheck_self_review(slots, gh, pr):
         pr = current(slot, pr)
         if pr is None:
             return
-        verdict, _, notice = slot.self_review_view(pr)
         state = State(slot.work / ('dry' if slot.dry_run else 'state'), pr['number'], pr['headRefOid'])
+        problems = slot.claim_first_problems(pr)
+        if problems:
+            text = claim_first_hold_text(problems)
+            if state.get('self_review_said') != text:
+                with slot.claim_pr(pr):
+                    slot.hold_for_self_review(pr, 'claim-first', release=True, text=text)
+            elif pr.get('updatedAt') and not slot.dry_run:
+                state.set('recheck_seen', dict(updated=pr['updatedAt'], at=time.time()))
+            gh.succeeded()
+            return
+        verdict, _, notice = slot.self_review_view(pr)
         if verdict == 'ready':
             state.drop('summary')
             gh.succeeded()
@@ -7776,7 +7831,7 @@ def recheck_self_review(slots, gh, pr):
             try:
                 slot.check_self_review(pr, state)
             except SelfReviewHold as exc:
-                slot.hold_for_self_review(pr, str(exc), release=True)
+                slot.hold_for_self_review(pr, str(exc), release=True, text=getattr(exc, 'text', None))
             else:  # ready between the two reads
                 state.drop('summary')
         gh.succeeded()

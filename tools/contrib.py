@@ -4357,7 +4357,7 @@ def submit_preflight(ctx, push, internal=False):
                 blockers=blockers, actions=actions)
 
 
-def pr_body(ctx, task, summary, args, labels, origin):
+def pr_body(ctx, task, summary, args, labels, origin, claim_numbers=()):
     template = (ctx.repo / '.github/PULL_REQUEST_TEMPLATE/function.md').read_text()
     summaries = summary if isinstance(summary, list) else [summary]
     rows = '\n'.join(f'| `{r["rva"]}` | `{r["name"]}` | {r["result"]} | `{r["reason"]}` | {r["candidate_size"]}/'
@@ -4389,7 +4389,8 @@ def pr_body(ctx, task, summary, args, labels, origin):
     rvas = sorted({parse_rva(r['rva']) for one in summaries for r in one['functions']})
     if rvas:
         build = target_manifest(ctx.repo)['build_id']  # the pinned build, as data/progress.json names it
-        block = ('## Functions this pull request holds\n\n'
+        link = ('Claim: ' + ', '.join(f'#{n}' for n in claim_numbers) + '\n\n') if claim_numbers else ''
+        block = ('## Functions this pull request holds\n\n' + link +
                  f'```text\n{batch_claims.MARKER} {build}\n' + '\n'.join(f'0x{a:x}' for a in rvas) + '\n```\n')
         marker = '\n## Provenance and assistance'
         if marker in template:
@@ -4537,6 +4538,7 @@ def cmd_submit(ctx, args):
     reconfirmation = project_reconfirmation(ctx.repo, [n for _status, n in files])
     for item in reconfirmation:
         warnings.append(f'{item["file"]}:1: {item["rva"]}: {item["status"]}')
+    claim_numbers = set()
     try:
         open_items = ctx.github().open_items(refresh=True)
         me = ctx.github().user()
@@ -4548,9 +4550,27 @@ def cmd_submit(ctx, args):
                 blockers.append(f'another open claim or pull request names {fn["rva"]}: '
                                 + ', '.join(i['url'] for i in fresh) + ' (talk to them, or pass --ack-collision)'
                                 + ('' if me else '; if it is yours, give claim --github-user <your-login>'))
+        # Claim first: each function needs a claim issue of yours that is at least CLAIM_MIN_AGE old. A PR
+        # does not count as its own claim, and a claim opened just before the PR does not count either.
+        if not internal:
+            now = datetime.now(timezone.utc)
+            for fn in [f for _d, t_ in picked for f in t_['functions']]:
+                rva = parse_rva(fn['rva'])
+                prior = [i for i in open_items.get(rva, [])
+                         if not i.get('pull_request') and me and me in (i.get('assignees') or [i.get('author')])
+                         and now - batch_claims.stamp(i.get('created_at')) >= batch_claims.CLAIM_MIN_AGE]
+                if not prior:
+                    blockers.append(
+                        f'{fn["rva"]} has no claim issue of yours that is at least '
+                        f'{int(batch_claims.CLAIM_MIN_AGE.total_seconds() // 60)} min old. Claim before you work '
+                        f'({ctx.cli} claim {fn["rva"]}), do the work, then submit; opening the claim and the PR '
+                        'together is refused' + ('' if me else '; give claim --github-user <your-login>'))
+                else:
+                    claim_numbers.update(i['number'] for i in prior)
     except Offline as exc:
-        warnings.append(f'GitHub claims not checked: {exc}')
-    body = pr_body(ctx, task, summaries if len(picked) > 1 else summary, args, labels, origin)
+        warnings.append(f'GitHub claims not checked: {exc}; the PR bot still requires a prior claim')
+    body = pr_body(ctx, task, summaries if len(picked) > 1 else summary, args, labels, origin,
+                   claim_numbers=sorted(claim_numbers))
     title = submission_title(summary['functions'], getattr(args, 'title', None))
     (tdir / 'pr-body.md').write_text(submission_body(body), encoding='utf-8')
     for w in warnings:

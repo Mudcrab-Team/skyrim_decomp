@@ -27,6 +27,11 @@ MANAGED = '<!-- skyrim-project-claim -->'
 BODY_LIMIT = 60000
 TTL = 600
 CLAIM_LAPSE = timedelta(hours=24)
+# A pull request must link a claim issue its author opened at least this long before the PR (claim first, then
+# work, then PR). Opening the claim and the PR in one go does not count. Applies to PR numbers from CLAIM_FIRST_FROM_PR.
+CLAIM_MIN_AGE = timedelta(hours=1)
+CLAIM_FIRST_FROM_PR = 3202
+CLAIM_LINK = re.compile(r'(?im)^[ \t>*-]*claims?:[ \t]*((?:#\d+[ \t,]*(?:and[ \t]+)?)+)')
 GIT_TIMEOUT = 300
 RENEWAL = 'skyrim-claim-renewal-v1'
 DONE_COMMENT = 'All claimed functions are matched; closing.'
@@ -83,6 +88,54 @@ def parse_issue(issue):
                 url=issue.get('html_url'), pull_request='pull_request' in issue,
                 created_at=issue.get('created_at'), claim_base_updated_at=issue.get('claim_base_updated_at'),
                 claim_renewals=issue.get('claim_renewals', []))
+
+
+def linked_claims(body):
+    """Claim issue numbers a PR body links with a `Claim: #N, #M` line."""
+    found = []
+    for line in CLAIM_LINK.finditer((body or '').replace('\r\n', '\n')):
+        found += [int(n) for n in re.findall(r'#(\d+)', line[1])]
+    return sorted(set(found))
+
+
+def prior_claim_problems(rvas, build, author, body, issues, opened_at=None, min_age=CLAIM_MIN_AGE):
+    """Why a PR does not link a prior claim, as a list of sentences (empty when it does).
+
+    `issues` maps an issue number to its GitHub issue JSON; a linked number missing from it is reported. Each
+    linked claim must be an issue (not a PR) titled `claim:`, opened by the PR author, at least `min_age` before
+    `opened_at` (now by default), and together they must cover every RVA in `rvas`.
+    """
+    numbers = linked_claims(body)
+    if not numbers:
+        return ['the PR body has no `Claim: #<issue>` line linking the claim you opened before starting this work']
+    opened = stamp(opened_at) if opened_at else datetime.now(timezone.utc)
+    problems, covered = [], []
+    for number in numbers:
+        raw = issues.get(number)
+        if raw is None:
+            problems.append(f'#{number} could not be read as a claim issue')
+            continue
+        item = parse_issue(raw)
+        who = {a.casefold() for a in item['assignees'] + [((raw.get('user') or {}).get('login')) or '']}
+        if item['pull_request'] or not item['title'].startswith('claim:'):
+            problems.append(f'#{number} is not a claim issue (a claim issue is titled `claim: <build> ...`)')
+        elif (author or '').casefold() not in who:
+            problems.append(f'#{number} is not your claim (opened by {item["author"]})')
+        elif opened - stamp(item['created_at']) < min_age:
+            minutes = int((opened - stamp(item['created_at'])).total_seconds() // 60)
+            problems.append(f'#{number} was opened {minutes} min before the PR; a claim must be at least '
+                            f'{int(min_age.total_seconds() // 60)} min old, so claim before you start the work')
+        elif item['build_id'] not in (None, build):
+            problems.append(f'#{number} claims build {item["build_id"]}, not {build}')
+        else:
+            covered += item['entries']
+    if rvas and not problems:
+        have = ClaimIntervals(covered)
+        missing = sorted(r for r in rvas if r not in have)
+        if missing:
+            shown = ', '.join(f'0x{r:x}' for r in missing[:8]) + (f' and {len(missing) - 8} more' if len(missing) > 8 else '')
+            problems.append(f'{len(missing)} function(s) in the PR are not in the linked claim(s): {shown}')
+    return problems
 
 
 class ClaimIntervals:

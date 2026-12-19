@@ -7,6 +7,12 @@ Use `./sr` (Windows: `.\sr.cmd`) in your own clone. Your first function: `go --d
 steps 5 to 9; [playbook](contributor-playbook.md)).
 Open a PR that touches only `reconstruction/**`, `docs/cookbook-notes/**`, `data/giveups/**` and `drafts/**`; checks run; the bot reviews and merges.
 
+**Claim first.** Every function in a PR needs a claim issue of yours that is at least 60 minutes old
+when the PR opens, linked as `Claim: #<issue>` in the description (`submit` writes the line and refuses
+without such a claim). A PR is not its own claim, and a claim made together with or after the PR does not
+count; the bot holds such a PR unreviewed. This includes your first function: `go` files the claim, so wait
+until it is 60 minutes old before `submit`.
+
 Follow [Self-review before any review](../AGENTS.md#self-review-before-any-review) and use [the fresh-context brief](self-review.md).
 
 A PR that touches only `findings/*.md` (static research prose: settings, values and rules in words, no bytes,

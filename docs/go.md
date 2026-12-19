@@ -131,6 +131,19 @@ what you ship, so the rest goes back to the pool:
 ./sr --json claim --trim <issue> --list shipped.txt   # an empty file releases the whole claim
 ```
 
+**Claim before you work, and link the claim from the PR.** Matching a function can take hours; the
+claim is what stops someone else spending those hours on the same function. So the rule is:
+
+- Every function in a PR must be covered by a claim issue **you opened before the PR**, and the PR
+  description must link it with a `Claim: #<issue>` line. `submit` adds the line and refuses to open
+  a PR when a function has no claim of yours.
+- The claim must be **at least 60 minutes old** when the PR is opened. Opening the claim and the PR
+  together, or the claim just before the PR, does not count, and neither does claiming after the PR.
+- A PR is not its own claim. The PR bot does not review a PR (number 3202 and later) without a
+  linked, old enough claim of its author that covers its functions. It says so in its comment. If you
+  opened the PR first, close it, claim, do the work and open a new PR; adding a claim afterwards does
+  not help because it is younger than the PR.
+
 A claim lapses 24 hours after your last activity on it. Once `submit` has opened the PR, the PR itself
 holds the functions it lists (its body carries a claim block) until it is merged or closed.
 
