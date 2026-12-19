@@ -1,4 +1,4 @@
-// Source exposure: mixed. Drafted by claude-sonnet-5-5 from local instruction listings of the
+// Source exposure: mixed. Drafted from local instruction listings of the
 // pinned image, with the class layout from the header beside this file.
 // Code origin: reconstructed from local instruction listings of the pinned image; no adapted community bodies.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)

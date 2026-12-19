@@ -10,7 +10,7 @@
 // 0x5d3e00 ActiveEffect::Function5d3e00
 // Code origin: written for this reconstruction from the listing; names and layout from the unit header.
 // Adapted bodies: none
-// Drafted by v-macrev, assisted by claude-sonnet-5-5.
+// Drafted by v-macrev, with AI assistance.
 #include "ActiveEffect.h"
 void* ActiveEffect::GetVisualsTarget() { return target ? target->GetTargetStatsObject() : nullptr; }
 bool ActiveEffect::CanFinish() const { if (!(flags & 0x60) || (flags & 0x8000) || spell->IsPermanent()) return true; return false; }

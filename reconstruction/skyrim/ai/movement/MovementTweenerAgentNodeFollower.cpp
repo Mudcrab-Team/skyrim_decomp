@@ -9,7 +9,7 @@
 // Sibling source: fo4-private@1b765c70 src/Game/AI/Movement/MovementTweenerAgentNodeFollower.cpp:64
 // MovementTweenerAgentNodeFollower, QClassAgentType: SIBLING(fo4-private@1b765c70, author-permission)
 // 0x7ab640 MovementTweenerAgentNodeFollower::QClassAgentType
-// Drafted by v-macrev, assisted by claude-sonnet-5-5.
+// Drafted by v-macrev, with AI assistance.
 #include "MovementTweenerAgentNodeFollower.h"
 const BSFixedString &MovementTweenerAgentNodeFollower::QClassAgentType()
 {

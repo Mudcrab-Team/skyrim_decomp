@@ -4,7 +4,6 @@
  * Build: sse-steam-1-7-104. Compared: RVA 0x44e080 24 bytes.
  * Origin: original reconstruction.
  * Source exposure: binary-analysis, community-headers.
- * Drafted by: gpt-6.1-sol (Terra declaration draft adapted for secondary virtual interface).
  * Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
  * Evidence: findings/ghidra-import.md
  * Labels: v2
@@ -15,6 +14,7 @@
  * The method overrides the IPackageData secondary interface; this is not a complete-object constructor.
  * The target entry is the secondary virtual implementation, not an adjustor thunk.
  */
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 #include "BGSPackageDataLocation_44e080.h"
 
 /*

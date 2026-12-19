@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // Origin: original reconstruction; adapted declarations retain their cited source notices.
-// Source exposure: binary-analysis. Drafted by gpt-6.1-terra.
+// Source exposure: binary-analysis.
 // 0xa02b20 P2071::ScriptSetRestrained
 // 0xa02b60 P2071::ScriptSetDontMove
 #include "ScriptActor.h"

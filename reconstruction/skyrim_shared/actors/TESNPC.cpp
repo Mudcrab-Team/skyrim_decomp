@@ -1,4 +1,4 @@
-// Source exposure: mixed. Drafted by claude-sonnet-5-5 from local instruction listings of the
+// Source exposure: mixed. Reconstructed from local instruction listings of the
 // pinned image, with the class layout from the header beside this file. Names are from CharmedBaryon/CommonLibSSE-NG b93280e (MIT) and meh321's Address Library name list; the powerof3
 // fork (GPL-3.0) uses the same ones. A byte match shows that this source and recipe produce the checked code; it does not verify the community names or that the original source looked like this.
 // 0x3cd8d0 TESNPC::SetObjectVoiceType
@@ -16,10 +16,10 @@ void TESNPC::SetObjectVoiceType(BGSVoiceType* a_voiceType)
 	voiceType = a_voiceType;
 }
 
-// noinline: GetScale, defined later in this file, calls IsFemale in the image instead of inlining it.
+// GetScale, defined later in this file, calls IsFemale in the image instead of inlining it.
 // The two probably come from different original translation units (they lie about 0x16000 bytes
-// apart); grouping them in one unit here would let the compiler inline the call, so the attribute
-// stands in for that unit boundary.
+// apart); grouping them in one unit here would let the compiler inline the call.
+// noinline: the attribute stands in for that unit boundary, so GetScale keeps its call to IsFemale.
 __declspec(noinline) std::int32_t TESNPC::IsFemale()
 {
 	// form type 0x2b is the NPC form type; other forms report -1

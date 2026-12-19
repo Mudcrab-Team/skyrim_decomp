@@ -3,8 +3,6 @@
  * Build: sse-steam-1-7-104. Compared: RVA 0x163470 33 bytes; RVA 0x164390 33 bytes; RVA 0x1645d0 33 bytes; RVA 0x164790 33 bytes; RVA 0x164980 33 bytes; RVA 0x164c20 33 bytes; RVA 0x164c50 33 bytes; RVA 0x164cc0 33 bytes; RVA 0x164d50 33 bytes; RVA 0x164d80 33 bytes; RVA 0x164df0 33 bytes; RVA 0x165e20 33 bytes; RVA 0x166af0 33 bytes; RVA 0x166cf0 33 bytes; RVA 0x166e40 33 bytes; RVA 0x166f90 33 bytes; RVA 0x168070 33 bytes; RVA 0x168b00 33 bytes; RVA 0x169670 33 bytes; RVA 0x1696a0 33 bytes; RVA 0x169a60 33 bytes; RVA 0x169dc0 33 bytes; RVA 0x16e590 33 bytes; RVA 0x16f540 33 bytes; RVA 0x16f690 33 bytes; RVA 0x16f7e0 33 bytes; RVA 0x16f930 33 bytes; RVA 0x16fa80 33 bytes; RVA 0x16fbd0 33 bytes; RVA 0x1704d0 33 bytes; RVA 0x1708d0 33 bytes; RVA 0x170c20 33 bytes; RVA 0x172690 33 bytes; RVA 0x1732e0 33 bytes; RVA 0x173310 33 bytes.
  * Origin: original reconstruction.
  * Source exposure: mixed (binary-analysis and community-headers).
- * Drafted by: gpt-6.1-terra.
- * Two field accessors repaired by: gpt-6.1-sol.
  * Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
  * Evidence: findings/ghidra-import.md
  * Labels: v2

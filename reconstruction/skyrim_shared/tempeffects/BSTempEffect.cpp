@@ -1,4 +1,4 @@
-// Source exposure: mixed. Drafted by claude-sonnet-5-5 from local instruction listings of the
+// Source exposure: mixed. Drafted from local instruction listings of the
 // pinned image, with names from CommonLibSSE-NG b93280e (MIT).
 // Sibling source: momusdigital/fnv_decomp@91e1b6e8 src/fallout_shared/tempeffects/bstempeffect.cpp:70
 // (Initialize: the single statement setting the initialized flag, which coincides with the FNV body).

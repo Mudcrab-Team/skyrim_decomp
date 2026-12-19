@@ -4,7 +4,7 @@
 // Code origin: original; the pinned image listing only
 // 0x1535f80 BSParticleShaderCollisionEmitter::Function1535f80
 // Adapted bodies: none
-// Drafted by v-macrev, assisted by claude-haiku-5-5.
+// Drafted by v-macrev, with AI assistance.
 #include "BSParticleShaderCollisionEmitter.h"
 
 std::uint16_t BSParticleShaderCollisionEmitter::Function1535f80() const

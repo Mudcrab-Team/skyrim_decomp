@@ -4,7 +4,6 @@
  * Origin: original reconstruction.
  * Evidence: findings/ghidra-import.md
  * Source exposure: binary-analysis.
- * Drafted by: gpt-6.1-sol
  * Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
  * Only the three scaling wrappers are compared; all signatures and ownership remain guessed.
  * The factor is read after calculation; globals have ordinary non-volatile declarations because volatility is not established.

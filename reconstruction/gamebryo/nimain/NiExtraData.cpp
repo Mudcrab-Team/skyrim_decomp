@@ -1,4 +1,4 @@
-// Source exposure: mixed. Drafted by claude-sonnet-5-5 from local instruction listings of the
+// Source exposure: mixed. Reconstructed from local instruction listings of the
 // pinned image, with types from the header beside this file.
 // NiExtraData::NiExtraData: SIBLING(momusdigital/fnv_decomp@91e1b6e8, no-licence); name only, not compared
 // 0xef9880 NiExtraData::LoadBinary

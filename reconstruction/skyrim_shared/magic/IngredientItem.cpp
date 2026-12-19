@@ -7,7 +7,7 @@
 // 0x14fd00 IngredientItem::GetData2
 // 0x14f510 IngredientItem::GetIngredientSkillUseModifier
 // 0x14ef00 IngredientItem::Function14ef00
-// Drafted by v-macrev, assisted by claude-haiku-5-5.
+// Drafted by v-macrev, with AI assistance.
 #include "IngredientItem.h"
 
 std::uint32_t IngredientItem::GetAssociatedSkill() const

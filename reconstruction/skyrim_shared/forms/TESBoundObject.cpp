@@ -90,7 +90,6 @@ void* TESBoundObject::GetBipedObjectForm()
     return reinterpret_cast<std::uint8_t*>(this) + 0x1B0;
 }
 
-// Strong-tier additions drafted by gpt-6.1-sol; adapted bodies: none.
 // actor: GUESS(low); runtime-checked actor view
 bool TESBoundObject::Activate(TESObjectREFR* a_targetRef, TESObjectREFR* a_activatorRef, std::uint8_t a_arg3, TESBoundObject* a_object, std::int32_t a_targetCount)
 {

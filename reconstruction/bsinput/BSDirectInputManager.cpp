@@ -1,4 +1,4 @@
-// Source exposure: mixed. Drafted by claude-sonnet-5-5 from local instruction listings of the
+// Source exposure: mixed. Reconstructed from local instruction listings of the
 // pinned image, with types from the header beside this file.
 // 0xcfaeb0 BSDirectInputManager::ReleaseDevice
 // 0xcfae70 BSDirectInputManager::CreateDeviceWithGUID

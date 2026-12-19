@@ -1,5 +1,5 @@
 // Source exposure: mixed (assigned pinned-image pack; community callee name).
-// Code origin: original reconstruction by gpt-6.1-sol; no adapted bodies.
+// Code origin: original reconstruction; no adapted bodies.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESObjectCELL, TESObjectCELL::GetbhkWorld: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSAcousticSpaceListener::GetAcousticWorldData: GUESS(low); behavior-derived name, not identity evidence.

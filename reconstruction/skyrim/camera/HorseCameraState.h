@@ -1,5 +1,5 @@
 // Source exposure: mixed
-// Code origin: HorseCameraState::End was adapted from the anonymous fo4-private sibling as labelled (author permission); ~HorseCameraState and SetCameraHandle were written from the pinned image listing by Taylor Turner with Claude Sonnet 5.5 (first drafts by DeepSeek V4.1 Flash) with no adapted body; declarations from the pinned community headers.
+// Code origin: HorseCameraState::End was adapted from the anonymous fo4-private sibling as labelled (author permission); ~HorseCameraState and SetCameraHandle were written from the pinned image listing by Taylor Turner with AI assistance and no adapted body; declarations from the pinned community headers.
 // HorseCameraState, ThirdPersonState, TESCameraState, PlayerInputHandler: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declarations adapted from include/RE/H/HorseCameraState.h, include/RE/T/ThirdPersonState.h, include/RE/T/TESCameraState.h, include/RE/P/PlayerInputHandler.h.
 // HorseCameraState::~HorseCameraState, HorseCameraState::SetCameraHandle, ThirdPersonState::~ThirdPersonState: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)

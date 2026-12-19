@@ -1,4 +1,4 @@
-// Source exposure: mixed. Drafted by claude-sonnet-5-5 from local instruction listings of the
+// Source exposure: mixed. Reconstructed from local instruction listings of the
 // pinned image. Names are from CharmedBaryon/CommonLibSSE-NG b93280e (MIT).
 // 0x340be0 TESGlobal::GetFormEditorID
 // 0x340c00 TESGlobal::SetFormEditorID

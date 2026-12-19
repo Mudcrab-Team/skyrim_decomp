@@ -8,7 +8,7 @@
 // Code origin: written for this reconstruction from the listing; names from the header.
 // SPDX-License-Identifier: CC0-1.0
 // 0xec18f0 BSCounterStorage::Functionec18f0
-// Drafted by v-macrev, assisted by claude-haiku-5-5.
+// Drafted by v-macrev, with AI assistance.
 #include "BSCounterStorage.h"
 // ReadFile: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 std::uint32_t BSCounterStorage::ReadFile() const

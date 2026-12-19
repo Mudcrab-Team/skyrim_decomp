@@ -1,5 +1,5 @@
 // RegistryEntry: STANDIN GUESS(low); partial target view; original identities and ownership remain hypotheses.
-// Source exposure: mixed; Drafted by gpt-6.1-terra.
+// Source exposure: mixed.
 // Origin: original implementation informed by target observations and pinned community declarations where identified.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // RegistryEntry, FindEntry, fallbackValue, ReadIndexedValue, unknownPrefix: STANDIN GUESS(low); lookup result and float field are inferred, original identities unknown.

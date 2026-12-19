@@ -7,7 +7,7 @@
 // g_specialClass, StatBuf, GetStatFlag, CollectStat: GUESS(low)
 // Adapted bodies: none
 // 0xaa2b50 hkReferencedObject::Functionaa2b50
-// Drafted by v-macrev, assisted by claude-sonnet-5-5.
+// Drafted by v-macrev, with AI assistance.
 // 0xaa2ab0 hkReferencedObject::Functionaa2ab0
 // 0xaa2870 hkReferencedObject::Functionaa2870
 // 0xaa2890 hkReferencedObject::Functionaa2890

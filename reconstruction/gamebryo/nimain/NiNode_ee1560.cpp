@@ -1,6 +1,6 @@
 // Licence: uses some member names from powerof3/CommonLibSSE (see the header), so this file is GPL-3.0.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Source exposure: mixed. Drafted by claude-sonnet-5-5 from local instruction listings and
+// Source exposure: mixed. Reconstructed from local instruction listings and
 // decompiler output of the pinned image, with the class layout from the header beside this file.
 // NiNode::LoadBinary, NiNode::LinkObject, NiNode::RegisterStreamables, NiNode::SaveBinary, NiNode::IsEqual, NiNode::OnVisible: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // 0xee1560 NiNode::LoadBinary

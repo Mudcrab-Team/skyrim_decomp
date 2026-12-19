@@ -1,4 +1,4 @@
-// Source exposure: mixed. Drafted by claude-sonnet-5-5 from local instruction listings of the
+// Source exposure: mixed. Drafted from local instruction listings of the
 // pinned image, with names from CommonLibSSE-NG b93280e (MIT).
 // Bodies adapted from community sources are listed above; tools/check_origin.py reports none other above its threshold at the pinned checkouts.
 // 0xf01650 BSResourceNiBinaryStream::tell

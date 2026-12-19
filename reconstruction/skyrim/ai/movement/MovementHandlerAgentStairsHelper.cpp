@@ -9,7 +9,7 @@
 // Sibling source: fo4-private@1b765c70 src/Game/AI/Movement/MovementHandlerAgentStairsHelper.cpp:23
 // MovementHandlerAgentStairsHelper, QClassAgentType: SIBLING(fo4-private@1b765c70, author-permission)
 // 0x7a6680 MovementHandlerAgentStairsHelper::QClassAgentType
-// Drafted by v-macrev, assisted by claude-haiku-5-5.
+// Drafted by v-macrev, with AI assistance.
 #include "MovementHandlerAgentStairsHelper.h"
 
 void MovementHandlerAgentStairsHelper::Function7a6750()

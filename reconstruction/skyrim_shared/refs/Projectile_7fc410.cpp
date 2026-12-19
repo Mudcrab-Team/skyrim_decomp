@@ -3,7 +3,6 @@
  * Build: sse-steam-1-7-104. Compared: RVA 0x7fc410 29 bytes.
  * Origin: body adapted from Projectile::IsPermanent in CharmedBaryon/CommonLibSSE-NG include/RE/P/Projectile.h at b93280e832f263dbef44e44cbe2936622a02f91a (MIT).
  * Source exposure: mixed (binary analysis and public declarations).
- * Drafted by: gpt-6.1-terra.
  * Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
  * Evidence: findings/ghidra-import.md
  * Labels: v2
@@ -14,6 +13,7 @@
 // TESFileContainer, TESFileArray, array, sourceFiles, formFlags, formID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT)
 // TESDataHandler, IsTemporaryFormID: STANDIN COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // Function7fc410, singleton, Projectile::~Projectile: GUESS(low)
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 #include "Projectile_7fc410.h"
 
 bool Projectile::Function7fc410() const { return !TESDataHandler::singleton->IsTemporaryFormID(formID); }

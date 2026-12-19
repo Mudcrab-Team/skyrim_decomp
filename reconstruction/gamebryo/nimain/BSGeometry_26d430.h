@@ -5,7 +5,7 @@
 // Declaration sources: include/RE/B/BSGeometry.h and include/RE/N/NiRefObject.h; reduced accessed layout.
 // SetProperty, refCount, opaqueBase: GUESS(low); property ownership setter and inherited counter inferred from local observations.
 // Target: sse-steam-1-7-104, RVA 0x26d430; image hash is pinned in builds/target.json.
-// AI assistance: gpt-6.1-sol; 2026-11-25. Confidence: medium; independent acceptance pending.
+// AI-assisted draft, 2026-11-25. Confidence: medium; independent acceptance pending.
 // 0x26d430 BSGeometry::SetProperty
 #pragma once
 

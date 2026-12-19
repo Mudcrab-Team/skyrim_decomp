@@ -1,4 +1,4 @@
-// Source exposure: mixed. Drafted by claude-sonnet-5-5 from local instruction listings of the
+// Source exposure: mixed. Reconstructed from local instruction listings of the
 // pinned image and the class layout in the header beside this file. A byte match shows that this source and recipe produce the checked code; it does not verify the community names.
 // 0x637a90 BGSLoadGameBuffer::GetVersion
 // 0x637ab0 BGSLoadGameBuffer::ReadFormID

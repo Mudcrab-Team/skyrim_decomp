@@ -8,7 +8,7 @@
 // Code origin: written for this reconstruction from the listing; names from the public address library.
 // SPDX-License-Identifier: CC0-1.0
 // 0x186f70 ExtraSayToTopicInfo::Function186f70
-// Drafted by v-macrev, assisted by claude-haiku-5-5.
+// Drafted by v-macrev, with AI assistance.
 #include "ExtraSayToTopicInfo.h"
 // GetType: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 std::uint32_t ExtraSayToTopicInfo::GetType() const

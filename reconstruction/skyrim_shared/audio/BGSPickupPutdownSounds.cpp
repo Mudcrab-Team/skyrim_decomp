@@ -9,7 +9,7 @@
 // 0x1db840 BGSPickupPutdownSounds::GetPutdownSound
 // GetPickupSound, GetPutdownSound: GUESS(low)
 // 0x1db6b0 BGSPickupPutdownSounds::Function1db6b0
-// Drafted by v-macrev, assisted by claude-haiku-5-5.
+// Drafted by v-macrev, with AI assistance.
 #include "BGSPickupPutdownSounds.h"
 
 #include <new>

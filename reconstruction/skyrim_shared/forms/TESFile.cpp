@@ -4,8 +4,8 @@
 // 0x1cdf30 TESFile::Function1cdf30
 // Function1cdf30, Function1cdd10Stub: GUESS(low)
 // Adapted bodies: TESFile::OpenTES (Sibling source line below)
-// Source exposure: mixed. Drafted by claude-sonnet-5-5 from local instruction listings of the
-// pinned image, with the class layout from the header beside this file. SeekNextSubrecord, Duplicate and Seek were finished by claude-opus-5-5 from the Drafter's near-misses.
+// Source exposure: mixed. Drafted from local instruction listings of the
+// pinned image, with the class layout from the header beside this file. SeekNextSubrecord, Duplicate and Seek were finished from earlier near-misses.
 // TESFile::OpenTES: SIBLING(fo4-private@1b765c70, author-permission); adapted to target observations.
 // Sibling source: fo4-private@1b765c70 src/Shared/FileIO/TESFile.cpp:252
 // GetCurrentThreadId, GetLastError, FormatMessageA, LocalFree: STANDIN OBSERVED; Win32 imports of the image, declared locally

@@ -4,7 +4,7 @@
 // 0x1573b0 ExtraDataList::Function1573b0
 // 0x1573e0 ExtraDataList::Function1573e0
 // Adapted bodies: none
-// Drafted by v-macrev, assisted by claude-sonnet-5-5.
+// Drafted by v-macrev, with AI assistance.
 #include "ExtraDataList.h"
 
 namespace ResearchLayouts {

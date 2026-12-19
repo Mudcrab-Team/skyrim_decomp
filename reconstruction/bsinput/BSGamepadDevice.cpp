@@ -6,7 +6,7 @@
 // 0xcfbde0 Unk_0E
 // 0xcfc180 BSGamepadDevice::Unk_0C
 // 0xcfc1a0 ResetLEDColor
-// Drafted by v-macrev, assisted by claude-haiku-5-5.
+// Drafted by v-macrev, with AI assistance.
 #include "BSGamepadDevice.h"
 
 // RVA 0xcfc150, 24 bytes

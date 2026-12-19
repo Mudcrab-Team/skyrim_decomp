@@ -3,7 +3,7 @@
 // Adapted bodies: none.
 // 0x5e2320 ShaderReferenceEffect::Function5e2320
 // 0x5dfed0 ShaderReferenceEffect::GetStackable
-// Drafted by v-macrev, assisted by claude-sonnet-5-5.
+// Drafted by v-macrev, with AI assistance.
 #include "ShaderReferenceEffect.h"
 // GetStackable: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 std::uint8_t ShaderReferenceEffect::GetStackable() const

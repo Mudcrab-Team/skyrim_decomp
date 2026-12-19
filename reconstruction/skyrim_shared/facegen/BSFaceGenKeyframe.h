@@ -1,8 +1,8 @@
 // Source exposure: binary-analysis (a local listing of the contributor's own copy of the pinned image).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: original declarations written by v-macrev, assisted by claude-opus-5-5, from that
+// Code origin: original declarations written by v-macrev, with AI assistance, from that
 // listing; only the class and method names come from CommonLibSSE-NG (labels below). No community or sibling code is adapted.
-// ~BSFaceGenKeyframe and the two members at 08 and 0C were added from the same listing by Taylor Turner with Claude Sonnet 5.5 (first drafts by DeepSeek V4.1 Flash).
+// ~BSFaceGenKeyframe and the two members at 08 and 0C were added from the same listing by Taylor Turner with AI assistance.
 // BSFaceGenKeyframe: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Unk_0C: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Unk_0D: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

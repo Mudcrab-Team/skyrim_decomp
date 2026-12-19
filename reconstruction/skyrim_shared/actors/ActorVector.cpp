@@ -1,4 +1,4 @@
-// Source exposure: mixed; Drafted by gpt-6.1-sol.
+// Source exposure: mixed.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // Origin: original reconstruction; types adapted from pinned public MIT declarations.
 // ActorVector: STANDIN GUESS(medium); partial research declaration, not a recovered original name.

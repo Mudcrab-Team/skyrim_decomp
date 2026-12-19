@@ -9,7 +9,7 @@
 // 0x227280 GridCellArray::KillAll
 // 0x227970 GridCellArray::DetachAll
 // 0x227210 GridCellArray::Function227210
-// Drafted by v-macrev, assisted by claude-sonnet-5-5.
+// Drafted by v-macrev, with AI assistance.
 // a_arg1, context, slot, size: GUESS(low)
 // JobList, JobList::QueueJob, UpdateManagedNodesJob: CRASHLOGGER_PDB(59818@2026.10.24)
 // a_value, a_func, a_data, a_priority: GUESS(low)

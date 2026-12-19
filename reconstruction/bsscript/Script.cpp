@@ -8,7 +8,7 @@
 // 0x3463a0 Script::GetProcessScripts
 // 0x3466f0 ClearProfilerTimersFunctor
 // 0x346390 Script::SetProcessScripts
-// Drafted by v-macrev, assisted by claude-haiku-5-5.
+// Drafted by v-macrev, with AI assistance.
 #include "Script.h"
 
 // g_scriptProcessScripts: GUESS(low); a mutable global the compared GetProcessScripts reads at 0x207e511

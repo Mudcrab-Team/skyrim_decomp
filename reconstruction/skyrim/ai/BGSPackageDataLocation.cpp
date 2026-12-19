@@ -11,7 +11,7 @@
 // 0x44e0a0 BGSPackageDataLocation::Function44e0a0
 // 0x44e0b0 BGSPackageDataLocation::Function44e0b0
 // 0x44df30 BGSPackageDataLocation::Function44df30
-// Drafted by v-macrev, assisted by claude-sonnet-5-5 and claude-opus-5-5.
+// Drafted by v-macrev, with AI assistance.
 #include "BGSPackageDataLocation.h"
 const PackageLocation* BGSPackageDataLocation::GetAsPackageLocation() const { return pointer ? pointer->GetAsPackageLocation() : nullptr; }
 

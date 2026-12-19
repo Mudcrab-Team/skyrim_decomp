@@ -5,7 +5,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // 0x1555fd0 BSFadeNodeCuller::Process1
 // 0x1555fc0 BSFadeNodeCuller::Function1555fc0
-// Drafted by v-macrev, assisted by claude-haiku-5-5.
+// Drafted by v-macrev, with AI assistance.
 #include "BSFadeNodeCuller.h"
 
 // BSFadeNodeCuller::Function1555fc0: GUESS(low); name and role; stores the argument into the camera slot

@@ -1,6 +1,6 @@
 // PlayerCharacterCleanup: STANDIN GUESS(low); target-bound partial receiver and callee views; original names remain hypotheses.
 // Origin: original reconstruction; adapted declarations retain their cited source notices.
-// Source exposure: mixed; drafted by gpt-6.1-terra.
+// Source exposure: mixed.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // ImageSpaceModifierInstanceDOF, vatsDOFInstance, dynamicDOFInstance: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT); target identities inferred.
 // PlayerCharacterCleanup, ClearVats, ClearDynamic, Release, member windows: STANDIN GUESS(medium); partial view and inferred cleanup contract, no ownership claim.

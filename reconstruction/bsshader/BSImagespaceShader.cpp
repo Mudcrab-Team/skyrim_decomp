@@ -17,7 +17,7 @@
 // 0x1541630 ISShaderInitA::Initialize
 // 0x15410e0 BSImagespaceShader::Function15410e0
 // 0x150ac20 BSImagespaceShader::GetShaderMacros
-// Drafted by v-macrev, assisted by claude-sonnet-5-5.
+// Drafted by v-macrev, with AI assistance.
 #include "BSImagespaceShader.h"
 #include <cstring>
 

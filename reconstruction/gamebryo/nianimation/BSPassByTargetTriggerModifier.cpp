@@ -7,7 +7,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0xbbb3e0 BSPassByTargetTriggerModifier::Functionbbb3e0
 // 0xbbb380 BSPassByTargetTriggerModifier::Unk_0A
-// Drafted by v-macrev, assisted by claude-haiku-5-5.
+// Drafted by v-macrev, with AI assistance.
 #include "BSPassByTargetTriggerModifier.h"
 
 void BSPassByTargetTriggerModifier::Functionbbb3e0()

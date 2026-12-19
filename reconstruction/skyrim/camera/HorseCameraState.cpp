@@ -1,5 +1,5 @@
 // Source exposure: mixed
-// Code origin: HorseCameraState::End was adapted from the anonymous fo4-private sibling as labelled (author permission); ~HorseCameraState and SetCameraHandle were written from the pinned image listing by Taylor Turner with Claude Sonnet 5.5 (first drafts by DeepSeek V4.1 Flash) with no adapted body; declarations from the pinned community headers.
+// Code origin: HorseCameraState::End was adapted from the anonymous fo4-private sibling as labelled (author permission); ~HorseCameraState and SetCameraHandle were written from the pinned image listing by Taylor Turner with AI assistance and no adapted body; declarations from the pinned community headers.
 // HorseCameraState::End: SIBLING(fo4-private@1b765c70, author-permission); adapted to target call sequence.
 // Sibling source: fo4-private@1b765c70 src/Game/AI/Camera/HorseCameraState.cpp:36
 // names: GUESS(low); call identities and method names remain unverified.

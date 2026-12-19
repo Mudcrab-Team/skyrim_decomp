@@ -1,5 +1,5 @@
 // MagicTarget: STANDIN GUESS(low); partial target view; original identities and ownership remain hypotheses.
-// Source exposure: mixed; Drafted by gpt-6.1-terra.
+// Source exposure: mixed.
 // Origin: original implementation informed by pinned community declarations.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // MagicTarget: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT)

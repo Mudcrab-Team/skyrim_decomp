@@ -4,7 +4,6 @@
  * Build: sse-steam-1-7-104. Compared: RVA 0x6b1560 20 bytes; RVA 0x6c8a60 20 bytes; RVA 0xa0d530 20 bytes; RVA 0x6a6940 21 bytes; RVA 0x6a69a0 21 bytes; RVA 0x6a69e0 21 bytes; RVA 0x6a6bc0 21 bytes; RVA 0x6a5b30 30 bytes; RVA 0x6a5b60 30 bytes; RVA 0x6a5b90 30 bytes; RVA 0x6a6ff0 30 bytes; RVA 0x6d3d30 31 bytes.
  * Origin: original reconstruction.
  * Source exposure: binary-analysis, community-headers.
- * Drafted by: gpt-6.1-terra.
  * Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
  * Evidence: findings/ghidra-import.md
  * Labels: v2
@@ -12,6 +11,7 @@
  * Types adapted from CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a (MIT); unverified against this build.
  * No external body adapted. Stand-ins are unverified.
  */
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 #pragma once
 #include <cstdint>
 

@@ -9,7 +9,7 @@
 // ConditionCheckParams: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT); declaration adapted from include/RE/T/TESCondition.h.
 // names: GUESS(low); names and original signatures are tentative.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Drafted by v-macrev, assisted by claude-sonnet-5-5.
+// Drafted by v-macrev, with AI assistance.
 #include "TESCondition.h"
 bool TESCondition::IsTrue(TESObjectREFR* action, TESObjectREFR* target) const { ConditionCheckParams params{action, target, nullptr, nullptr, nullptr, false, nullptr}; ConditionItemIsTrue checker; return IsTrue(params, checker); }
 

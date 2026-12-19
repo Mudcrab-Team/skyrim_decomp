@@ -1,4 +1,4 @@
-// Source exposure: mixed. Drafted by claude-sonnet-5-5 from local instruction listings of the
+// Source exposure: mixed. Drafted from local instruction listings of the
 // pinned image, with names from CharmedBaryon/CommonLibSSE-NG b93280e (MIT) and the Address
 // Sibling source: momusdigital/fnv_decomp@91e1b6e8 src/fallout_shared/bgsdefaultobjectmanager.cpp:121 (the empty destructor, shape only)
 // Sibling source: momusdigital/fnv_decomp@91e1b6e8 src/fallout_shared/bgsdefaultobjectmanager.cpp:112 (the constructor: form type, form ID, reset of the object array; the memset spelling follows ResetFormData at line 15)

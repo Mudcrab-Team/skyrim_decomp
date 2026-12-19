@@ -33,7 +33,7 @@
 // 0x2e49c0 TESObjectREFR::Function2e49c0
 // Cookbook: 0x2e49c0 16
 // 0x2e4800 TESObjectREFR::Function2e4800
-// Drafted by v-macrev, assisted by claude-sonnet-5-5.
+// Drafted by v-macrev, with AI assistance.
 #include "TESObjectREFR.h"
 
 #include <limits>

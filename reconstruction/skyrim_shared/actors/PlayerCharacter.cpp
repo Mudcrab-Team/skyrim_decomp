@@ -12,7 +12,7 @@
 // 0x756cb0 PlayerCharacter::Function756cb0
 // 0x697450 PlayerCharacter::Function697450
 // Function697450, Node697450, g_collectedNodes, g_collectedNodeCount: GUESS(low)
-// Drafted by v-macrev, assisted by claude-sonnet-5-5.
+// Drafted by v-macrev, with AI assistance.
 #include "PlayerCharacter.h"
 // Slot8: GUESS(low); method name inferred from vtable owner and slot
 std::uint8_t PlayerCharacter::Slot8() const

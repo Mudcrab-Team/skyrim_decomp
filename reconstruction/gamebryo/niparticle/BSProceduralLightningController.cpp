@@ -13,7 +13,7 @@
 // 0xffdce0 BSProceduralLightningController::SendGeomEvent
 // SPDX-License-Identifier: CC0-1.0
 // 0xffd860 BSProceduralLightningController::Functionffd860
-// Drafted by v-macrev, assisted by claude-haiku-5-5.
+// Drafted by v-macrev, with AI assistance.
 #include "BSProceduralLightningController.h"
 
 // RVA 0xffd880, 12 bytes.

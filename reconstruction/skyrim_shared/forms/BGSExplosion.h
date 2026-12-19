@@ -1,5 +1,4 @@
 // Source exposure: mixed (community headers and pinned-image analysis).
-// Drafted by gpt-6.1-sol, Engineer p105 box3. Adapted bodies: none.
 // Code origin: original; the listing and community declarations only
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSExplosion: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI

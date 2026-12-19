@@ -1,4 +1,4 @@
-// Code origin: original reconstruction from binary analysis by Taylor Turner, assisted by claude-sonnet-5-5; class and member names come from CharmedBaryon/CommonLibSSE-NG (MIT); the member offsets, types and sizes follow that declaration; no external implementation body is copied.
+// Code origin: original reconstruction from binary analysis by Taylor Turner, with AI assistance; class and member names come from CharmedBaryon/CommonLibSSE-NG (MIT); the member offsets, types and sizes follow that declaration; no external implementation body is copied.
 // Source exposure: binary-analysis (a local listing of the contributor's own copy of the pinned image).
 // BSInstanceTriShape, BSInstanceTriShape::BSInstanceTriShape, BSInstanceTriShape::~BSInstanceTriShape: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // BSTriShape, BSTriShape::~BSTriShape, BSFixedString, NiPoint3, NiMatrix3, NiBound, NiTransform: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); names and sizes as declared there, stand-ins limited to the members below

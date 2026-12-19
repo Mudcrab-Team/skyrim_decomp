@@ -40,7 +40,7 @@ BSShaderMaterial::Feature BSLightingShaderMaterialEye::GetFeature() const
     return static_cast<Feature>(0x10);
 }
 
-// Additional bodies drafted by gpt-6.1-sol from the assigned pack.
+// Additional bodies drafted from the assigned pack.
 // envMask, cubemap: GUESS(low); candidate references to shared default textures.
 void BSLightingShaderMaterialEye::ReceiveValuesFromRootMaterial(bool a_skinned, bool a_rimLighting, bool a_softLighting, bool a_backLighting, bool a_MSN, std::uintptr_t a_extra1, std::uintptr_t a_extra2)
 {

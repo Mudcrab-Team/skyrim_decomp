@@ -1,5 +1,5 @@
-// Code origin: original reconstruction from binary analysis by Taylor Turner, assisted by claude-sonnet-5-5; class and member names come from CommonLibSSE-NG (MIT), and no external implementation body or layout is copied.
-// Source exposure: binary-analysis. Drafted by Taylor Turner, assisted by claude-sonnet-5-5.
+// Code origin: original reconstruction from binary analysis by Taylor Turner, with AI assistance; class and member names come from CommonLibSSE-NG (MIT), and no external implementation body or layout is copied.
+// Source exposure: binary-analysis. Drafted by Taylor Turner, with AI assistance.
 // 0x26d4d0 BSTriShape::AsTriShape
 // 0xef2120 BSTriShape::IsEqual
 #include "BSTriShape.h"

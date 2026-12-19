@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // Origin: original reconstruction; adapted declarations retain their cited source notices.
-// Source exposure: binary-analysis. Drafted by gpt-6.1-terra.
+// Source exposure: binary-analysis.
 #pragma once
 namespace P2071 {
 // ScriptActor: STANDIN GUESS(low); inferred actor receiver, no layout or ownership asserted.

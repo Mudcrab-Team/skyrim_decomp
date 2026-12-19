@@ -5,7 +5,7 @@
 // Declaration source: include/RE/B/BSFixedString.h; char specialization and global friend overload, reduced to accessed state.
 // CompareText: GUESS(low) STANDIN; for the observed imported two-string comparator; precise identity unknown.
 // Target: sse-steam-1-7-104, RVA 0xeb1340; image hash is pinned in builds/target.json.
-// AI assistance: gpt-6.1-sol; 2026-11-25. Confidence: medium; independent acceptance pending.
+// AI-assisted draft, 2026-11-25. Confidence: medium; independent acceptance pending.
 // CI hash: 0xeb1340 ??9@YA_NPEBDAEBVBSFixedString@@@Z
 // 0xeb1340 operator!=
 #include "BSFixedString_eb1340.h"

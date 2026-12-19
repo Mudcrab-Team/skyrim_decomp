@@ -4,7 +4,7 @@
 // Adapted bodies: none
 // 0xef3500 NiSourceTexture::Unk_25
 // 0xef3520 NiSourceTexture::Unk_26
-// Drafted by v-macrev, assisted by claude-opus-5-5.
+// Drafted by v-macrev, with AI assistance.
 #include "NiSourceTexture.h"
 // TextureLookupState, g_textureLookupState, LookupRendererTexture, UpdateRendererTexture: STANDIN GUESS(low); names invented
 struct TextureLookupState;

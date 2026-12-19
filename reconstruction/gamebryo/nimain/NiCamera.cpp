@@ -6,7 +6,7 @@
 // 0xef1770 NiCamera::UpdateWorldData
 // 0xef1950 NiCamera::UpdateWorldBound
 // 0xef1a10 NiCamera::~NiCamera
-// Drafted by v-macrev, assisted by claude-sonnet-5-5.
+// Drafted by v-macrev, with AI assistance.
 #include "NiCamera.h"
 
 NiCamera::NiCamera()

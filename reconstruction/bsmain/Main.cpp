@@ -7,7 +7,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0x65c460 Main::Function65c460
 // 0x65c8f0 Main::Function65c8f0
-// Drafted by v-macrev, assisted by claude-haiku-5-5.
+// Drafted by v-macrev, with AI assistance.
 // bhkWorld: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
 // ScopedStoreGuard, data, WorldHolder, world, Unknown219E5C8, Functioncdd4d0, g_unk21a0598, g_unk219e5c8, Function104df50, Function104e020, Function104df60, Function104e030, Function7d85a0, GetPhysicsWorld: GUESS(low)
 // 0x6594f0 Main::Function6594f0

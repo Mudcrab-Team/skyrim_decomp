@@ -2,7 +2,7 @@
 // Code origin: original forwarding methods inferred from the pinned image.
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none
-// Drafted by v-macrev, assisted by claude-haiku-5-5.
+// Drafted by v-macrev, with AI assistance.
 // 0x1582070 BSShaderResourceManager::Function1582070
 // 0x1582100 BSShaderResourceManager::Function1582100
 // 0x1582120 BSShaderResourceManager::Function1582120

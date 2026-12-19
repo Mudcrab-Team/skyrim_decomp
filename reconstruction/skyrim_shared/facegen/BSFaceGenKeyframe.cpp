@@ -1,7 +1,7 @@
-// Source exposure: binary-analysis. Drafted by v-macrev, assisted by claude-opus-5-5.
-// Code origin: original implementation written by v-macrev, assisted by claude-opus-5-5, from a local
+// Source exposure: binary-analysis. Drafted by v-macrev, with AI assistance.
+// Code origin: original implementation written by v-macrev, with AI assistance, from a local
 // listing of the contributor's own copy of the pinned image. No community or sibling body is adapted.
-// ~BSFaceGenKeyframe was added from the same listing by Taylor Turner with Claude Sonnet 5.5 (first drafts by DeepSeek V4.1 Flash).
+// ~BSFaceGenKeyframe was added from the same listing by Taylor Turner with AI assistance.
 // 0x432510 BSFaceGenKeyframe::Unk_0C
 // 0x432340 BSFaceGenKeyframe::~BSFaceGenKeyframe
 #include "BSFaceGenKeyframe.h"
