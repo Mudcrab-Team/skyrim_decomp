@@ -38,16 +38,16 @@ class ClaimFirstTests(unittest.TestCase):
     def test_old_claim_by_author_passes(self):
         self.assertEqual(problems('Claim: #5', [issue(5)]), [])
 
-    def test_single_function_pr_does_not_wait_60_minutes(self):
+    def test_single_function_pr_does_not_wait_15_minutes(self):
         self.assertEqual(problems('Claim: #5', [issue(5, age_min=1)], rvas=(0x1000,)), [])
 
     def test_claim_opened_just_before_multi_function_pr_is_refused(self):
         found = problems('Claim: #5', [issue(5, age_min=3, rvas=(0x1000, 0x2000))], rvas=(0x1000, 0x2000))
-        self.assertTrue(found and 'at least 60 min old' in found[0])
+        self.assertTrue(found and 'at least 15 min old' in found[0])
 
-    def test_unknown_coverage_pr_still_requires_60_minutes(self):
+    def test_unknown_coverage_pr_still_requires_15_minutes(self):
         found = problems('Claim: #5', [issue(5, age_min=3)], rvas=())
-        self.assertTrue(found and 'at least 60 min old' in found[0])
+        self.assertTrue(found and 'at least 15 min old' in found[0])
 
     def test_claim_opened_after_the_pr_is_refused(self):
         found = problems('Claim: #5', [issue(5, age_min=-30)])

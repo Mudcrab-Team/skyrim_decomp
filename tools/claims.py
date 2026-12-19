@@ -30,7 +30,7 @@ CLAIM_LAPSE = timedelta(hours=24)
 # A pull request must link an open claim issue its author opened before the PR (claim first, then work, then PR).
 # Single-function PRs only need the claim to be older than the PR; multi-function PRs (and PRs with no generated
 # claim block, where function count is unknown) need at least CLAIM_MIN_AGE. Applies to PR numbers from CLAIM_FIRST_FROM_PR.
-CLAIM_MIN_AGE = timedelta(hours=1)
+CLAIM_MIN_AGE = timedelta(minutes=15)
 CLAIM_FIRST_FROM_PR = 3202
 MAX_LINKED_CLAIMS = 20
 CLAIM_LINK = re.compile(r'(?im)^[ \t>*-]*claims?:[ \t]*((?:#\d+[ \t,]*(?:and[ \t]+)?)+)')

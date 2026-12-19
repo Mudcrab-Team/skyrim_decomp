@@ -138,8 +138,8 @@ claim is what stops someone else spending those hours on the same function. So t
   description must link it with a `Claim: #<issue>` line. `submit` adds the line and refuses to open
   a PR when a function has no claim of yours.
 - Single-function PRs (including the first-function walkthrough) only need the claim to be opened before
-  the PR — there is no 60-minute wait. Multi-function PRs (2+ functions, or a hand-opened PR with no
-  generated claim block) require the claim to be **at least 60 minutes old** when the PR is opened.
+  the PR — there is no waiting period. Multi-function PRs (2+ functions, or a hand-opened PR with no
+  generated claim block) require the claim to be **at least 15 minutes old** when the PR is opened.
   Opening the claim and a multi-function PR together, or claiming after the PR, does not count.
 - A PR is not its own claim. The PR bot does not review a PR (number 3202 and later) without a
   linked, open claim of its author that covers its functions (and is old enough for multi-function PRs).
