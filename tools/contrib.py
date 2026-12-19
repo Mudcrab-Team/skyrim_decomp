@@ -1521,6 +1521,18 @@ def load_task(ctx, ident=None, pick_current=False):
     if len(pick) > 1:
         if pick_current and not ident:
             return pick_current_task(ctx, pick)
+        if ident:
+            exact = [(d, t) for d, t in pick if d.name == ident]
+            if len(exact) == 1:
+                return exact[0]
+            if rva is not None:
+                by_rva = [(d, t) for d, t in pick if any(parse_rva(f['rva']) == rva for f in t['functions'])]
+                if len(by_rva) == 1:
+                    ctx.say(f'warning: multiple tasks matched {ident}; using {by_rva[0][0].name} ({by_rva[0][1]["compiled"]})')
+                    return by_rva[0]
+            names = ', '.join(f'{d.name} ({t["compiled"]})' for d, t in pick)
+            raise Stop(USAGE, f'several tasks match {ident} (no comparison run): {names}',
+                       f'{ctx.cli} compare --unit <unit> {ident}  (or pass a task id)')
         raise Stop(USAGE, 'several tasks: name one (' + ', '.join(d.name for d, _ in pick) + ')')
     return pick[0]
 
