@@ -6,6 +6,7 @@
 // TESBoundObject::boundData, TESBoundObject::pad2C, TESLeveledList::entries, TESLeveledList::chanceNone, TESLeveledList::llFlags, TESLeveledList::numEntries, TESLeveledList::unk13, TESLeveledList::pad14, TESLeveledList::unk18, TESLeveledList::chanceGlobal: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT)
 // TESLevSpell::SaveGame, TESLevSpell::LoadGame, TESLevSpell::Revert: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT)
 // TESLeveledList::SaveGame, TESLeveledList::LoadGame, TESLeveledList::Revert: STANDIN GUESS(low)
+// BSSimpleList, BSSimpleList::m_item, BSSimpleList::m_pkNext, BSSimpleList::RemoveAll, BSSimpleList::~BSSimpleList: SIBLING(fo4-private@1b765c70, author-permission)
 #pragma once
 
 #include <cstdint>
@@ -13,6 +14,33 @@
 #include "declarations/TESForm.h"
 
 class TESGlobal;
+
+template <class T>
+class BSSimpleList
+{
+public:
+    ~BSSimpleList() { RemoveAll(nullptr, nullptr); }
+    void RemoveAll(void (*a_delete)(BSSimpleList*, void*), void* a_data);
+
+    T m_item;                 // 00
+    BSSimpleList* m_pkNext;   // 08
+};
+
+template <class T>
+inline void BSSimpleList<T>::RemoveAll(void (*a_delete)(BSSimpleList*, void*), void* a_data)
+{
+    while (m_pkNext) {
+        BSSimpleList* next = m_pkNext->m_pkNext;
+        m_pkNext->m_pkNext = nullptr;
+        if (a_delete) {
+            a_delete(m_pkNext, a_data);
+        } else {
+            delete m_pkNext;
+        }
+        m_pkNext = next;
+    }
+    m_item = T();
+}
 
 template <class T>
 struct SimpleArray
@@ -56,6 +84,8 @@ public:
 
     BOUND_DATA boundData;  // 20
     std::uint32_t pad2C;  // 2C
+
+    ~TESBoundObject() override;
 };
 static_assert(sizeof(TESBoundObject) == 0x30, "TESBoundObject size");
 

@@ -5,14 +5,24 @@
 // MagicTarget::GetTargetStatsObject, MagicTarget::IsInvulnerable, MagicTarget::MagicTargetIsActor, MagicTarget::GetActiveEffectList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MagicTarget::sub_140552840: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESObjectREFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// MagicTarget::HasMagicEffect_1405530D0: CRASHLOGGER_PDB(59818@2026.10.24)
+// MagicTarget::Function5d14f0: GUESS(low)
 // ActiveEffect, EffectNode, EffectVisitor, Sub140552840Visitor, unknown08: GUESS(low)
 #pragma once
 
 #include <cstdint>
 #include <cstddef>
 
-class ActiveEffect;
+class EffectSetting;
+
+class ActiveEffect
+{
+public:
+    // ActiveEffect::GetBaseObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); bound at 0x5bb090
+    const EffectSetting* GetBaseObject() const noexcept;
+};
 class TESObjectREFR;
+class EffectSetting;
 
 struct EffectNode
 {
@@ -40,6 +50,8 @@ public:
     virtual EffectNode* GetActiveEffectList();
 
     void sub_140552840(void* arg1, const std::uint32_t& arg2, void* arg3, void* arg4, std::uint32_t arg5);
+    bool HasMagicEffect_1405530D0(EffectSetting* a_effect);
+    bool Function5d14f0(std::uint32_t a_unk);
 
     // TODO members: replace part of the padding with the members the bodies read,
     // keeping every offset and the size check true.
