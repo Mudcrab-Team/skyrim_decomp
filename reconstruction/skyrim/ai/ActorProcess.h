@@ -6,8 +6,9 @@
 // Code origin: project ActorProcess declaration with a partial layout adapted from CommonLibSSE-NG.
 // ProcessData, padding, member: STANDIN GUESS(low)
 // AIProcess::middleHigh, MagicSystem, MagicSystem::WardState, BSFaceGenAnimationData, BSFaceGenNiNode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiAVObject, NiNode, InventoryEntryData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// a_leftHand: GUESS(low)
+// NiAVObject, NiNode, TESForm, GetFormEditorID, InventoryEntryData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// sprintf_s: CRASHLOGGER_PDB(59818@2026.10.24)
+// Function721270, a_leftHand: GUESS(low)
 // Function7265a0, Function726fa0, Function726fc0, Function727020, Function727060: GUESS(low)
 // Function727080, Function7270d0, Function7270f0, Function727110, Function7271e0: GUESS(low)
 // Function727200, Function727220, Function727240, Function727260, Function727280: GUESS(low)
@@ -48,6 +49,19 @@ class BSFaceGenNiNode;
 class InventoryEntryData;
 class NiAVObject;
 class NiNode;
+
+class TESForm
+{
+public:
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
+    virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
+    virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47();
+    virtual void v48(); virtual void v49();
+    virtual const char* GetFormEditorID() const;  // 0x32
+};
 namespace MagicSystem
 {
     enum class WardState;
@@ -175,4 +189,5 @@ public:
     std::uint32_t unk114;  // 114
     void* Function6fe650(ActorProcessTarget* a_target);
     float Function700140(std::int32_t a_index) const;
+    void Function721270(TESForm* a_actor, void* a_extra);
 };

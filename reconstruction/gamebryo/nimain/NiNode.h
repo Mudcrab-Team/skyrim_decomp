@@ -3,6 +3,8 @@
 // Code origin: original reconstruction from the pinned image listing; declarations from CommonLibSSE-NG (MIT). No community body copied.
 // Origin: original reconstruction; types informed by CommonLibSSE-NG.
 // NiNode: EXE_RTTI
+// NiNode::FindAddonAttachPoint: CRASHLOGGER_PDB(59818@2026.10.24)
+// DetachChildAt, NiRTTILink, addonType: GUESS(low)
 // NiNode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT)
 // Function4182a0, UpdateFirst, UpdateSecond, Function152a290, Function14e7f80, Functionfde7a0, UpdateFloat, QueryFlag, UpdateNode, Function6e9a50, GetPackageThatIsRunning, GetSpecialPackage, GetRunningOverride, Function639890, ConvertPosition, CountPosition: GUESS(low)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
@@ -144,6 +146,25 @@ class NiAVObject : public NiObject
 public:
 	virtual void UpdateControllers(NiUpdateData& a_data);  // 25
 	virtual void PerformOp(PerformOpFunc& a_func);  // 26
+	virtual void Unk_27();
+	virtual void Unk_28();
+	virtual void Unk_29();
+	virtual void Unk_2A();
+	virtual void Unk_2B();
+	virtual void Unk_2C();
+	virtual void Unk_2D();
+	virtual void Unk_2E();
+	virtual void Unk_2F();
+	virtual void Unk_30();
+	virtual void Unk_31();
+	virtual void Unk_32();
+	virtual void Unk_33();
+	virtual void Unk_34();
+	virtual void Unk_35();
+	virtual void Unk_36();
+	virtual void Unk_37();
+	virtual void Unk_38();
+	virtual void Unk_39();
 
 	void*              name;                    // 10
 	NiTimeController*  controllers;             // 18
@@ -171,9 +192,12 @@ static_assert(sizeof(NiAVObject) == 0x110, "NiAVObject size");
 class NiNode : public NiAVObject
 {
 public:
+	virtual void DetachChildAt(std::uint32_t a_idx);  // 3A
+
 	bool Functionfde7a0();
 	void QueryFlag(bool* value);
 	void Functionee2310(PerformOpFunc& a_func);
+	static void FindAddonAttachPoint(NiNode* a_root);
 	void UpdateControllers(NiUpdateData& a_data) override;  // 25
 
 	NiTObjectArray<NiAVObject*> children;  // 110
