@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x9e6610",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "About 2800 body and helper form variants",
+        "Header structure, noexcept boundaries and out-of-line helper probes",
+        "Rebuild from the helper set of the 2013 map, about 450 single and combined spellings, probe calls, whole-program optimisation",
+        "About 24500 further variants: result spellings, loop forms, record chains, declaration order, helper shapes, struct locals",
+        "One parameterised source with 26 toggles, about 4800 single and pair variants, including accessor against member forms in every inlined helper",
+        "Toy model of the register ranking (use counts, range lengths, extra blocks) and other optimisation switches as diagnostics",
+        "Reduction grid, toy-to-unit morph, about 4400 helper layers, 172 smart-pointer holder shapes, outside context, about 30 more switches",
+        "Second compiler build 19.16.27045: identical code for this unit and for 457 other units",
+        "38 further compiler switches; upstream cookbook scan with 37 variants; sibling-to-unit morph with bisection; two outside idea rounds, 38 variants",
+        "Source permuter until its pool was exhausted: about 41600 candidates, about 2000 distinct objects, no gain",
+        "Switch-library search over natural rewrites, about 150000 candidates, two register states; allocator model from 2700 probe programs, 13 applied forms",
+        "Read fields bundled in a record struct, 40 forms (const& or by value, event member, Read method, enum widths): no role moved at equal instructions"
+      ],
+      "still_differs": "Only the choice of callee-saved registers: the target gives the two byte temporaries and the new object the first three registers and the storage pointer and the result flag later ones; ours gives the new object the first register in every variant and the byte temporaries later ones",
+      "suspected_cause": "Unknown. Reduced grids tie the new object's first register to its reference release after the last call; a holder without the release frees it. The target has the same release, and no holder shape or release form tried moves the register",
+      "best_similarity": 54.93,
+      "similarity_basis": "aligned matching bytes",
+      "model": "claude-opus-5-5 with gpt-6.2-sol in earlier rounds",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/9e6610.cpp"
+      }
+    }
+  ]
+}
