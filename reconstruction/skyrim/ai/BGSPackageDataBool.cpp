@@ -41,6 +41,18 @@ void BGSPackageDataBool::LoadPackage(TESFile* a_mod)
 
 // RVA 0x44d7e0, 87 bytes
 
+// Copies the boolean value of another package-data object into this one's packed flags, keeping the
+// other bits: the low bit pair is the value (bit one) and a tag (bit zero).
+void BGSPackageDataBool::Assign(IPackageData* a_other)
+{
+    auto* other = dynamic_cast<BGSPackageDataBool*>(a_other);
+    if (!other) {
+        return;
+    }
+    const bool value = ((other->flags08 >> 1) & 1) != 0;
+    flags08 = value ? (flags08 | 2) : (flags08 & ~std::uint64_t{2});
+}
+
 // RVA 0x44d840, 151 bytes
 bool BGSPackageDataBool::IsNotEqual(IPackageData* a_other) const
 {
