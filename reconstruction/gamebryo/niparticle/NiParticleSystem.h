@@ -8,6 +8,8 @@
 
 #include <cstdint>
 #include <cstddef>
+#include "../../bscore/MemoryManager.h"
+#include "../../bscore/AutoMemContext.h"
 
 class NiObject;
 class NiTimeController;
@@ -330,7 +332,9 @@ class NiParticleSystem : public NiParticles
 public:
     // Defined empty only to emit the vftable, not compared. The destructor is implicit; its scalar
     // deleting destructor is compared: 0xf9a140
-    NiParticleSystem();
+    // The target has a separate constructor entry that the factory calls, so it must stay out of line.
+    // noinline: keeping it out of line; inlined, the factory overshoots its 142-byte target (measured 171)
+    __declspec(noinline) NiParticleSystem();
     void LoadBinary(NiStream& a_stream) override;  // compared: 0xf98f50
     bool RegisterStreamables(NiStream& a_stream) override;  // compared: 0xf99260
     void SaveBinary(NiStream& a_stream) override;  // compared: 0xf992c0
@@ -341,6 +345,13 @@ public:
 
     // UpdateSystemForPass: GUESS(low); the helper both update passes call, declared only, bound by address
     void UpdateSystemForPass(NiUpdateData& a_data);
+    // Functionf99b20: GUESS(low); target 0xf99b20
+    void Functionf99b20(NiUpdateData& a_data, std::uint32_t a_arg2);
+    // Functionf99460: GUESS(low); target 0xf99460
+    static NiParticleSystem* Functionf99460();
+    // kParticleSystemMemoryContext: GUESS(low); the particle memory context the factory selects
+    static constexpr std::uint32_t kParticleSystemMemoryContext = 0x42;
+    static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
     // GetModifierByName: GUESS(low); the lookup IsEqual makes in the other system
     NiPSysModifier* GetModifierByName(const BSFixedString& a_name);
 

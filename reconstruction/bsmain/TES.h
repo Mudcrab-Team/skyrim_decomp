@@ -81,6 +81,8 @@ public:
     unsigned char unk134;             // 134
     unsigned char unknown135[0x13];
     TESWorldSpace* worldSpace;        // 148
+    // Function1a6ec0: GUESS(low); target 0x1a6ec0
+    void Function1a6ec0(TESObjectCELL* a_cell);
 };
 static_assert(offsetof(TES, gridCells) == 0x78, "TES grid cells offset");
 static_assert(offsetof(TES, interiorCell) == 0xC0, "TES interior cell offset");

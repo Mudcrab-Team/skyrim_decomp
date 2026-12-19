@@ -141,6 +141,8 @@ public:
     virtual void* unk49(void* a_arg);
     // Functionffd860: GUESS(low); RVA 0xffd860; forwards the value stored at a_ref to slot 0x188
     void* Functionffd860(void** a_ref);
+    // Functionffdb70: GUESS(low); target 0xffdb70
+    void Functionffdb70(float a_time);
 
     // unknown48: GUESS(low); padding up to the first member, apart from the offsets the bodies read
     void SendGeomEvent();

@@ -19,6 +19,7 @@
 // 0x1a4670 TES::CancelMasterFileLoads
 // 0x1a2200 TES::Function1a2200
 // 0x1b4660 TES::ScalarDeletingDestructor
+// 0x1a6ec0 TES::Function1a6ec0
 // CI hash: 0x1b4660 ?ScalarDeletingDestructor@TES@@QEAAPEAV1@I@Z
 // 0x1a2610 TES::GetWorldSpace
 // GrassManager::RemoveCellGrass, TES::GetLoadedCell, TESObjectLAND::GetGeometry, BGSTerrainManager::hasLOD: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -53,6 +54,7 @@
 // TESWorldSpace::GetSkyCell: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // g_uGridsToLoad, IsAttached: GUESS(low)
 // iTempInteriorBufferSize: SYMBOLS(fo4-pdb)
+// ReferenceListOwner, gReferenceListOwner, Function1bbc80: GUESS(low); invented names for unnamed slots
 // 0x1a18f0 TES::Function1a18f0
 // CI hash: 0x1a18f0 ?Function1a18f0@TES@@QEAAX_N0@Z
 // 0x1a1da0 TES::PurgeBufferedCells
@@ -299,6 +301,34 @@ __declspec(noinline) std::uint32_t TES::PurgeInteriorBuffer(bool a_checkAttached
     return purged;
 }
 
+// Owner of the callback run before a buffered cell is dropped.
+class ReferenceListOwner
+{
+public:
+    void Function1bbc80();
+};
+extern ReferenceListOwner* gReferenceListOwner;
+
+// 0x1a6ec0: removes a cell from the interior buffer. The callback runs only when the cell is
+// found; the compaction runs unconditionally from the last index tested, so a miss still clears
+// the final slot. Reproduced as compiled, not as intended.
+void TES::Function1a6ec0(TESObjectCELL* a_cell)
+{
+    std::uint32_t index = 0;
+    for (; index < iTempInteriorBufferSize; ++index) {
+        if (a_cell == interiorBuffer[index]) {
+            gReferenceListOwner->Function1bbc80();
+            interiorBuffer[index] = nullptr;
+            break;
+        }
+    }
+    while (index < iTempInteriorBufferSize - 1) {
+        interiorBuffer[index] = interiorBuffer[index + 1];
+        ++index;
+    }
+    interiorBuffer[iTempInteriorBufferSize - 1] = nullptr;
+}
+
 // Takes or releases the havok update lock.
 void TES::LockHavokUpdateMT(bool a_lock)
 {
@@ -534,4 +564,5 @@ void TES::UpdateLandLODBlendFlags()
             }
         }
     }
+
 }
