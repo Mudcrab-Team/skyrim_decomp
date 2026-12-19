@@ -1,5 +1,5 @@
-// Source exposure: mixed (community headers; compared functions from the pinned image).
-// Code origin: original; the listing and community declarations only
+// Source exposure: mixed (CrashLogger PDB declarations; compared functions from the pinned image).
+// Code origin: original; the listing and CrashLogger PDB declarations only
 // SPDX-License-Identifier: CC0-1.0
 // BSThread, BSThread::ctor, lock, thread, ownerThread, threadID, ownerThreadID, initialized: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSThreadCriticalSection, InitializeCriticalSection, pad49, pad4A, pad4C: GUESS(low)

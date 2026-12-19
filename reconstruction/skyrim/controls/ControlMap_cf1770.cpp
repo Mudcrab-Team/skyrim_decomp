@@ -1,5 +1,5 @@
-// Source exposure: mixed (community headers; the pinned image listing).
-// Code origin: original; the listing and community declarations only
+// Source exposure: mixed (community headers, CrashLogger PDB names; the pinned image listing).
+// Code origin: original; the listing, community declarations and CrashLogger PDB names
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0xcf1770 ControlMap::CompareEventMappingInputKey
 // Adapted bodies: none

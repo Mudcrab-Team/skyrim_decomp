@@ -1,5 +1,5 @@
-// Source exposure: mixed (community headers; the pinned image listing).
-// Code origin: original; the listing and community declarations only
+// Source exposure: mixed (CrashLogger PDB declarations; the pinned image listing).
+// Code origin: original; the listing and CrashLogger PDB declarations only
 // SPDX-License-Identifier: CC0-1.0
 // 0xce3fa0 BSThread::ctor
 // Adapted bodies: none

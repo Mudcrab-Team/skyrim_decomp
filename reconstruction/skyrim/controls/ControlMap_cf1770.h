@@ -1,5 +1,5 @@
-// Source exposure: mixed (community declarations and the contributor-owned pack).
-// Code origin: original; the listing and community declarations only
+// Source exposure: mixed (community declarations, CrashLogger PDB names and the contributor-owned pack).
+// Code origin: original; the listing, community declarations and CrashLogger PDB names
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ControlMap, UserEventMapping, eventID, inputKey: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ControlMap::CompareEventMappingInputKey: CRASHLOGGER_PDB(59818@2026.10.24)

@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; compared functions from the pinned image).
+// Source exposure: mixed (CrashLogger PDB declarations; compared functions from the pinned image).
 // Code origin: original; the listing and CrashLogger PDB declarations only
 // SPDX-License-Identifier: CC0-1.0
 // IntSeenData, IntSeenData::IntSeenData: CRASHLOGGER_PDB(59818@2026.10.24)

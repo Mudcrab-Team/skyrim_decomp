@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB declarations; the pinned image listing).
 // Code origin: original; the listing and CrashLogger PDB declarations only
 // SPDX-License-Identifier: CC0-1.0
 // 0x1217470 MovementMessageActivateDoor::MovementMessageActivateDoor

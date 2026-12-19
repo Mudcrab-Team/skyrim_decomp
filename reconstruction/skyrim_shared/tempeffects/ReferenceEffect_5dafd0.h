@@ -1,7 +1,7 @@
-// Source exposure: mixed (community declarations and the contributor-owned pack).
-// Code origin: original; the listing and community declarations only
+// Source exposure: mixed (community declarations, CrashLogger PDB declarations and the contributor-owned pack).
+// Code origin: original; the listing, community declarations and CrashLogger PDB declarations
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// ReferenceEffect, ReferenceEffect::ReferenceEffect, ReferenceEffect::~ReferenceEffect, ReferenceEffect::GetRTTI, ReferenceEffect::Detach, ReferenceEffect::Update, ReferenceEffect::GetManagerHandlesSaveLoad, ReferenceEffect::GetClearWhenCellIsUnloaded, ReferenceEffect::GetType, ReferenceEffect::SaveGame, ReferenceEffect::LoadGame, ReferenceEffect::FinishLoadGame, ReferenceEffect::Init, ReferenceEffect::Suspend, ReferenceEffect::Resume, ReferenceEffect::ClearTarget, ReferenceEffect::UpdateParentCell, ReferenceEffect::UpdatePosition, ReferenceEffect::GetAttachRoot, ReferenceEffect::GetAttached, ReferenceEffect::DetachImpl, BSPointerHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ReferenceEffect, ReferenceEffect::~ReferenceEffect, ReferenceEffect::GetRTTI, ReferenceEffect::Detach, ReferenceEffect::Update, ReferenceEffect::GetManagerHandlesSaveLoad, ReferenceEffect::GetClearWhenCellIsUnloaded, ReferenceEffect::GetType, ReferenceEffect::SaveGame, ReferenceEffect::LoadGame, ReferenceEffect::FinishLoadGame, ReferenceEffect::Init, ReferenceEffect::Suspend, ReferenceEffect::Resume, ReferenceEffect::ClearTarget, ReferenceEffect::UpdateParentCell, ReferenceEffect::UpdatePosition, ReferenceEffect::GetAttachRoot, ReferenceEffect::GetAttached, ReferenceEffect::DetachImpl, BSPointerHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ReferenceEffect::ReferenceEffect, ReferenceEffectController, controller, target, aimAtTarget, finished, ownController, pad42, pad44: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiRTTI: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // nativeHandle: GUESS(low)
