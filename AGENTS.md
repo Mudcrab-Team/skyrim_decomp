@@ -17,9 +17,9 @@ Read the common publication and evidence rules below. Internal runners, queues a
 are not prerequisites for drafting or submitting a function.
 
 **Claim first (external contributors):** claim your functions with `tools/contrib.py claim` before
-you start. The PR must link that claim (`Claim: #<issue>`), and the claim must be at least 60 minutes
-older than the PR. A PR is not its own claim; the bot does not review one without a prior claim
-([docs/go.md](docs/go.md), step 6).
+you start. The PR must link that open claim (`Claim: #<issue>`), opened before the PR (and at least
+60 minutes older than the PR for multi-function PRs). A PR is not its own claim; the bot does not
+review one without a prior claim ([docs/go.md](docs/go.md), step 6).
 
 **Flow for everyone:** open a PR touching only `reconstruction/**`, `docs/cookbook-notes/**`, `data/giveups/**` and `drafts/**`; checks run (scope and leak scan,
 Windows CI-hash compile); the bot compares on a second host, makes one review and squash-merges.

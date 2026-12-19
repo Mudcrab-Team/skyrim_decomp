@@ -11,9 +11,9 @@ BUILD = 'sse-steam-1-7-104'
 PR_AT = datetime(2026, 12, 20, 12, 0, tzinfo=timezone.utc)
 
 
-def issue(number, login='alice', age_min=120, rvas=(0x1000,), title=None, pull=False, build=BUILD):
+def issue(number, login='alice', age_min=120, rvas=(0x1000,), title=None, pull=False, build=BUILD, state='open'):
     body = '```text\nskyrim-claim-v1 ' + build + '\n' + '\n'.join(f'0x{r:x}' for r in rvas) + '\n```'
-    raw = dict(number=number, title=title or f'claim: {build} (1 functions)', body=body,
+    raw = dict(number=number, title=title or f'claim: {build} (1 functions)', body=body, state=state,
                user=dict(login=login), assignees=[], created_at=(PR_AT - timedelta(minutes=age_min)).isoformat(),
                updated_at=(PR_AT - timedelta(minutes=5)).isoformat(), html_url=f'https://x/{number}')
     if pull:
@@ -38,12 +38,41 @@ class ClaimFirstTests(unittest.TestCase):
     def test_old_claim_by_author_passes(self):
         self.assertEqual(problems('Claim: #5', [issue(5)]), [])
 
-    def test_claim_opened_just_before_the_pr_is_refused(self):
-        found = problems('Claim: #5', [issue(5, age_min=3)])
+    def test_single_function_pr_does_not_wait_60_minutes(self):
+        self.assertEqual(problems('Claim: #5', [issue(5, age_min=1)], rvas=(0x1000,)), [])
+
+    def test_claim_opened_just_before_multi_function_pr_is_refused(self):
+        found = problems('Claim: #5', [issue(5, age_min=3, rvas=(0x1000, 0x2000))], rvas=(0x1000, 0x2000))
+        self.assertTrue(found and 'at least 60 min old' in found[0])
+
+    def test_unknown_coverage_pr_still_requires_60_minutes(self):
+        found = problems('Claim: #5', [issue(5, age_min=3)], rvas=())
         self.assertTrue(found and 'at least 60 min old' in found[0])
 
     def test_claim_opened_after_the_pr_is_refused(self):
-        self.assertTrue(problems('Claim: #5', [issue(5, age_min=-30)]))
+        found = problems('Claim: #5', [issue(5, age_min=-30)])
+        self.assertTrue(found and 'opened after the PR' in found[0])
+
+    def test_closed_claim_is_refused(self):
+        found = problems('Claim: #5', [issue(5, state='closed')])
+        self.assertTrue(found and 'is closed' in found[0])
+
+    def test_empty_author_does_not_match_empty_login(self):
+        found = problems('Claim: #5', [issue(5, login='')], author='')
+        self.assertTrue(found and 'not your claim' in found[0])
+
+    def test_large_range_entry_is_checked_without_truncation(self):
+        raw = issue(5, age_min=120, rvas=(0x1000,))
+        raw['body'] = f'```text\nskyrim-claim-v1 {BUILD}\n0x1000-0x2000\n```'
+        found = claims.prior_claim_problems(
+            None, BUILD, 'alice', 'Claim: #5', {5: raw}, opened_at=PR_AT.isoformat(),
+            entries=[(0x1000, 0x3000)])
+        self.assertTrue(found and '0x1000-0x3000' in found[0])
+
+    def test_too_many_linked_claims_are_refused(self):
+        body = 'Claim: ' + ', '.join(f'#{n}' for n in range(1, claims.MAX_LINKED_CLAIMS + 2))
+        found = problems(body, [])
+        self.assertTrue(found and 'link at most' in found[0])
 
     def test_someone_elses_claim_is_refused(self):
         self.assertIn('not your claim', problems('Claim: #5', [issue(5, login='bob')])[0])
@@ -111,8 +140,40 @@ class BotGateTests(unittest.TestCase):
     def test_new_pr_with_a_claim_opened_with_it_is_held(self):
         import json
         build = json.loads((Path(__file__).resolve().parents[1] / 'builds/target.json').read_text())['build_id']
-        found = self.gate(claims.CLAIM_FIRST_FROM_PR, self.BODY, {5: issue(5, age_min=1, build=build)})
+        multi_body = 'Claim: #5\n\n```text\nskyrim-claim-v1 BUILD\n0x1000\n0x2000\n```\n'
+        found = self.gate(claims.CLAIM_FIRST_FROM_PR, multi_body, {5: issue(5, age_min=1, rvas=(0x1000, 0x2000), build=build)})
         self.assertIn('claim must be at least', found[0])
+
+    def test_recheck_clears_claim_hold_when_self_review_not_required(self):
+        import json
+        import tempfile
+        import types
+        import pr_bot
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(__file__).resolve().parents[1]
+            build = json.loads((root / 'builds/target.json').read_text())['build_id']
+            pr = dict(number=claims.CLAIM_FIRST_FROM_PR, headRefOid='abc', updatedAt=PR_AT.isoformat(),
+                      author=dict(login='alice'))
+            state = pr_bot.State(Path(tmp) / 'state', pr['number'], pr['headRefOid'])
+            state.set('summary', dict(blocked='self-review', self_review='claim-first'))
+            raw = dict(number=pr['number'], body=self.BODY.replace('BUILD', build),
+                       user=dict(login='alice'), created_at=PR_AT.isoformat())
+            def gh_json(*args):
+                return raw if args[1].endswith(f'/pulls/{pr["number"]}') else issue(5, build=build)
+            slot = types.SimpleNamespace(
+                work=Path(tmp), dry_run=False, config={'require_self_review': False},
+                maintainers=set(), tree=root, gh_json=gh_json,
+                claim_first_problems=lambda p: pr_bot.Bot.claim_first_problems(slot, p),
+                self_review_view=lambda _p: self.fail('self_review_view should not run when require_self_review=False'))
+            slots = types.SimpleNamespace(get=lambda: slot, put=lambda _s: None)
+            gh = types.SimpleNamespace(succeeded=lambda: None)
+            orig_current = pr_bot.current
+            pr_bot.current = lambda _slot, p: p
+            try:
+                pr_bot.recheck_self_review(slots, gh, pr)
+            finally:
+                pr_bot.current = orig_current
+            self.assertIsNone(pr_bot.State(Path(tmp) / 'state', pr['number'], pr['headRefOid']).get('summary'))
 
 
 if __name__ == '__main__':

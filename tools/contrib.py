@@ -4550,21 +4550,31 @@ def cmd_submit(ctx, args):
                 blockers.append(f'another open claim or pull request names {fn["rva"]}: '
                                 + ', '.join(i['url'] for i in fresh) + ' (talk to them, or pass --ack-collision)'
                                 + ('' if me else '; if it is yours, give claim --github-user <your-login>'))
-        # Claim first: each function needs a claim issue of yours that is at least CLAIM_MIN_AGE old. A PR
-        # does not count as its own claim, and a claim opened just before the PR does not count either.
+        # Claim first: each function needs an open claim issue of yours opened before the PR.
+        # Single-function submits only need the claim to exist first; multi-function submits need it
+        # at least CLAIM_MIN_AGE old so a claim and batch PR cannot be opened together.
         if not internal:
+            fns = [f for _d, t_ in picked for f in t_['functions']]
+            need_age = batch_claims.effective_min_age(len({parse_rva(fn['rva']) for fn in fns}))
+            need_min = int(need_age.total_seconds() // 60)
+            me_key = (me or '').casefold()
             now = datetime.now(timezone.utc)
-            for fn in [f for _d, t_ in picked for f in t_['functions']]:
+            for fn in fns:
                 rva = parse_rva(fn['rva'])
-                prior = [i for i in open_items.get(rva, [])
-                         if not i.get('pull_request') and me and me in (i.get('assignees') or [i.get('author')])
-                         and now - batch_claims.stamp(i.get('created_at')) >= batch_claims.CLAIM_MIN_AGE]
+                prior = []
+                for i in open_items.get(rva, []):
+                    if i.get('pull_request') or not (i.get('title') or '').startswith('claim:'):
+                        continue
+                    who = {a.casefold() for a in (i.get('assignees') or []) + ([i['author']] if i.get('author') else []) if a}
+                    if me_key and me_key in who and now - batch_claims.stamp(i.get('created_at')) >= need_age:
+                        prior.append(i)
                 if not prior:
+                    age_note = f' that is at least {need_min} min old' if need_min else ''
                     blockers.append(
-                        f'{fn["rva"]} has no claim issue of yours that is at least '
-                        f'{int(batch_claims.CLAIM_MIN_AGE.total_seconds() // 60)} min old. Claim before you work '
-                        f'({ctx.cli} claim {fn["rva"]}), do the work, then submit; opening the claim and the PR '
-                        'together is refused' + ('' if me else '; give claim --github-user <your-login>'))
+                        f'{fn["rva"]} has no claim issue of yours{age_note}. Claim before you work '
+                        f'({ctx.cli} claim {fn["rva"]}), do the work, then submit'
+                        + ('; opening the claim and the PR together is refused' if need_min else '')
+                        + ('' if me else '; give claim --github-user <your-login>'))
                 else:
                     claim_numbers.update(i['number'] for i in prior)
     except Offline as exc:

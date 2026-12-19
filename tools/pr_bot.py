@@ -456,11 +456,12 @@ class ClaimHold(SelfReviewHold):
 def claim_first_hold_text(problems):
     """The sticky for a PR that did not claim first."""
     lines = '\n'.join(f'- {p}' for p in problems)
-    return ('This PR does not link a prior claim, so it is not reviewed. The rule: claim the functions, '
-            f'wait at least {int(batch_claims.CLAIM_MIN_AGE.total_seconds() // 60)} minutes while you work, then '
+    return ('This PR does not link a prior claim, so it is not reviewed. The rule: claim the functions first '
+            '(for multi-function PRs, wait at least '
+            f'{int(batch_claims.CLAIM_MIN_AGE.total_seconds() // 60)} minutes while you work), then '
             'open the PR with a `Claim: #<issue>` line (`python3 tools/contrib.py submit` adds it). A PR is not its '
-            f'own claim, and a claim opened after the PR, or just before it, does not count.\n\n{lines}\n\n'
-            'If the claim exists and is old enough, add the `Claim:` line to the description and this re-checks. '
+            f'own claim, and a claim opened after the PR (or just before a multi-function PR) does not count.\n\n{lines}\n\n'
+            'If the claim exists and qualifies, add the `Claim:` line to the description and this re-checks. '
             'Otherwise close this PR, claim, do the work, and open a new one.')
 
 
@@ -3297,16 +3298,18 @@ class Bot:
             return []
         raw = self.gh_json('api', f'repos/{REPOSITORY}/pulls/{number}')
         held = batch_claims.parse_issue(dict(raw, number=number))
+        linked_numbers = batch_claims.linked_claims(held['body'])
         issues = {}
-        for linked in batch_claims.linked_claims(held['body']):
-            try:
-                issues[linked] = self.gh_json('api', f'repos/{REPOSITORY}/issues/{linked}')
-            except Stop:
-                pass  # reported as unreadable by prior_claim_problems
+        if len(linked_numbers) <= batch_claims.MAX_LINKED_CLAIMS:
+            for linked in linked_numbers:
+                try:
+                    issues[linked] = self.gh_json('api', f'repos/{REPOSITORY}/issues/{linked}')
+                except Stop:
+                    pass  # reported as unreadable by prior_claim_problems
         build = json.loads((self.tree / 'builds/target.json').read_text())['build_id']
-        rvas = [a for start, end in held['entries'] for a in range(start, min(end, start + 5000))]
         return batch_claims.prior_claim_problems(
-            rvas, build, (raw.get('user') or {}).get('login'), held['body'], issues, opened_at=raw.get('created_at'))
+            None, build, (raw.get('user') or {}).get('login'), held['body'], issues,
+            opened_at=raw.get('created_at'), entries=held['entries'])
 
     def check_claim_first(self, pr):
         problems = self.claim_first_problems(pr)
@@ -7806,12 +7809,19 @@ def recheck_self_review(slots, gh, pr):
         problems = slot.claim_first_problems(pr)
         if problems:
             text = claim_first_hold_text(problems)
-            if state.get('self_review_said') != text:
+            if state.get('self_review_said') == text or (
+                    not slot.dry_run and slot.adopt_peer_sticky(pr, state) and state.get('self_review_said') == text):
+                if pr.get('updatedAt') and not slot.dry_run:
+                    state.set('recheck_seen', dict(updated=pr['updatedAt'], at=time.time()))
+            else:
                 with slot.claim_pr(pr):
                     slot.hold_for_self_review(pr, 'claim-first', release=True, text=text)
-            elif pr.get('updatedAt') and not slot.dry_run:
-                state.set('recheck_seen', dict(updated=pr['updatedAt'], at=time.time()))
             gh.succeeded()
+            return
+        if not slot.config['require_self_review']:
+            state.drop('summary')
+            gh.succeeded()
+            print(f'{stamp()} pr {pr["number"]}: prior claim valid; queued for review', flush=True)
             return
         verdict, _, notice = slot.self_review_view(pr)
         if verdict == 'ready':

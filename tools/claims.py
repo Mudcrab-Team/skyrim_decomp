@@ -27,10 +27,12 @@ MANAGED = '<!-- skyrim-project-claim -->'
 BODY_LIMIT = 60000
 TTL = 600
 CLAIM_LAPSE = timedelta(hours=24)
-# A pull request must link a claim issue its author opened at least this long before the PR (claim first, then
-# work, then PR). Opening the claim and the PR in one go does not count. Applies to PR numbers from CLAIM_FIRST_FROM_PR.
+# A pull request must link an open claim issue its author opened before the PR (claim first, then work, then PR).
+# Single-function PRs only need the claim to be older than the PR; multi-function PRs (and PRs with no generated
+# claim block, where function count is unknown) need at least CLAIM_MIN_AGE. Applies to PR numbers from CLAIM_FIRST_FROM_PR.
 CLAIM_MIN_AGE = timedelta(hours=1)
 CLAIM_FIRST_FROM_PR = 3202
+MAX_LINKED_CLAIMS = 20
 CLAIM_LINK = re.compile(r'(?im)^[ \t>*-]*claims?:[ \t]*((?:#\d+[ \t,]*(?:and[ \t]+)?)+)')
 GIT_TIMEOUT = 300
 RENEWAL = 'skyrim-claim-renewal-v1'
@@ -98,17 +100,30 @@ def linked_claims(body):
     return sorted(set(found))
 
 
-def prior_claim_problems(rvas, build, author, body, issues, opened_at=None, min_age=CLAIM_MIN_AGE):
+def effective_min_age(function_count, min_age=CLAIM_MIN_AGE):
+    """Minimum claim age for a PR claiming `function_count` functions (0 means unknown count)."""
+    return timedelta(0) if function_count == 1 else min_age
+
+
+def prior_claim_problems(rvas, build, author, body, issues, opened_at=None, min_age=CLAIM_MIN_AGE, entries=None):
     """Why a PR does not link a prior claim, as a list of sentences (empty when it does).
 
     `issues` maps an issue number to its GitHub issue JSON; a linked number missing from it is reported. Each
-    linked claim must be an issue (not a PR) titled `claim:`, opened by the PR author, at least `min_age` before
-    `opened_at` (now by default), and together they must cover every RVA in `rvas`.
+    linked claim must be an open issue (not a PR) titled `claim:`, opened by (or assigned to) the PR author,
+    before `opened_at` (now by default) — and at least `min_age` before it for multi-function or unknown-count
+    PRs. Together they must cover every RVA in `rvas` or half-open interval in `entries`.
     """
     numbers = linked_claims(body)
     if not numbers:
         return ['the PR body has no `Claim: #<issue>` line linking the claim you opened before starting this work']
+    if len(numbers) > MAX_LINKED_CLAIMS:
+        return [f'the PR links {len(numbers)} claim issues; link at most {MAX_LINKED_CLAIMS}']
+    requested = entries if entries is not None else [(r, r + 1) for r in (rvas or ())]
+    requested_intervals = ClaimIntervals(requested)
+    count = sum(end - start for start, end in requested_intervals.entries)
+    need_age = effective_min_age(count, min_age)
     opened = stamp(opened_at) if opened_at else datetime.now(timezone.utc)
+    author_key = (author or '').casefold()
     problems, covered = [], []
     for number in numbers:
         raw = issues.get(number)
@@ -116,25 +131,31 @@ def prior_claim_problems(rvas, build, author, body, issues, opened_at=None, min_
             problems.append(f'#{number} could not be read as a claim issue')
             continue
         item = parse_issue(raw)
-        who = {a.casefold() for a in item['assignees'] + [((raw.get('user') or {}).get('login')) or '']}
+        who = {a.casefold() for a in item['assignees'] + [((raw.get('user') or {}).get('login')) or ''] if a}
+        age = opened - stamp(item['created_at'])
         if item['pull_request'] or not item['title'].startswith('claim:'):
             problems.append(f'#{number} is not a claim issue (a claim issue is titled `claim: <build> ...`)')
-        elif (author or '').casefold() not in who:
+        elif raw.get('state') == 'closed':
+            problems.append(f'#{number} is closed; link an open claim issue')
+        elif not author_key or author_key not in who:
             problems.append(f'#{number} is not your claim (opened by {item["author"]})')
-        elif opened - stamp(item['created_at']) < min_age:
-            minutes = int((opened - stamp(item['created_at'])).total_seconds() // 60)
+        elif age < timedelta(0):
+            problems.append(f'#{number} was opened after the PR; claim before you open the PR')
+        elif age < need_age:
+            minutes = int(age.total_seconds() // 60)
             problems.append(f'#{number} was opened {minutes} min before the PR; a claim must be at least '
-                            f'{int(min_age.total_seconds() // 60)} min old, so claim before you start the work')
+                            f'{int(need_age.total_seconds() // 60)} min old, so claim before you start the work')
         elif item['build_id'] not in (None, build):
             problems.append(f'#{number} claims build {item["build_id"]}, not {build}')
         else:
             covered += item['entries']
-    if rvas and not problems:
+    if requested_intervals.entries and not problems:
         have = ClaimIntervals(covered)
-        missing = sorted(r for r in rvas if r not in have)
+        missing = [f'0x{start:x}' if end == start + 1 else f'0x{start:x}-0x{end:x}'
+                   for start, end in requested_intervals.entries if not have.covers(start, end)]
         if missing:
-            shown = ', '.join(f'0x{r:x}' for r in missing[:8]) + (f' and {len(missing) - 8} more' if len(missing) > 8 else '')
-            problems.append(f'{len(missing)} function(s) in the PR are not in the linked claim(s): {shown}')
+            shown = ', '.join(missing[:8]) + (f' and {len(missing) - 8} more' if len(missing) > 8 else '')
+            problems.append(f'{len(missing)} function range(s) in the PR are not in the linked claim(s): {shown}')
     return problems
 
 
@@ -153,6 +174,10 @@ class ClaimIntervals:
     def overlaps(self, start, end):
         i = bisect_right(self.ends, start)
         return i < len(self.entries) and self.entries[i][0] < end
+
+    def covers(self, start, end):
+        i = bisect_right(self.ends, start)
+        return i < len(self.entries) and self.entries[i][0] <= start and self.entries[i][1] >= end
 
     def __contains__(self, address):
         return self.overlaps(address, address + 1)
