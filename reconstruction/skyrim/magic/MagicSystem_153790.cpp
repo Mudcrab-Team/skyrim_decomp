@@ -5,22 +5,19 @@
 // Adapted bodies: none.
 #include "MagicSystem_153790.h"
 
-namespace MagicSystem
+bool MagicSystem::CheckBoundItemEffects(const BoundEffectHolder* a_first, const BoundEffectHolder* a_second)
 {
-    bool CheckBoundItemEffects(const BoundEffectHolder* a_first, const BoundEffectHolder* a_second)
+    if (!a_first || !a_second)
     {
-        if (!a_first || !a_second)
-        {
-            return false;
-        }
-        if (!TestBit(a_first->effect->flags, 18))
-        {
-            return false;
-        }
-        if (!TestBit(a_second->effect->flags, 18))
-        {
-            return false;
-        }
-        return true;
+        return false;
     }
+    if (!TestBit(a_first->effect->flags, 18))
+    {
+        return false;
+    }
+    if (!TestBit(a_second->effect->flags, 18))
+    {
+        return false;
+    }
+    return true;
 }

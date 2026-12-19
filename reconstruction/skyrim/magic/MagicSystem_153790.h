@@ -24,7 +24,8 @@ inline bool TestBit(std::uint32_t a_flags, std::uint32_t a_bit)
     return ((a_flags >> a_bit) & 1) != 0;
 }
 
-namespace MagicSystem
+class MagicSystem
 {
-    bool CheckBoundItemEffects(const BoundEffectHolder* a_first, const BoundEffectHolder* a_second);
-}
+public:
+    static bool CheckBoundItemEffects(const BoundEffectHolder* a_first, const BoundEffectHolder* a_second);
+};
