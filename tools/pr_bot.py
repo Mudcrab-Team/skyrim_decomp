@@ -568,6 +568,45 @@ def fill_missing_sizes(task_json, sizes):
     return filled
 
 
+def binding_image_bytes(tree):
+    """The target image the attempt binds against (`.local/verifier/config.json` "image"), or None."""
+    path = Path(tree) / '.local/verifier/config.json'
+    try:
+        image = json.loads(path.read_text()).get('image') if path.is_file() else None
+        return Path(image).read_bytes() if image and Path(image).is_file() else None
+    except (OSError, ValueError):
+        return None
+
+
+def add_image_references(tree, task_json, rvas, image_bytes):
+    """List each function's references in its pack from the image, for `rvas` whose pack lists none; the RVAs written.
+
+    The export has no function at such an RVA, so its pack lists no references, and bind places a relocation
+    by position only at a listed target: a short leaf that tail-jumps to a destructor would leave that symbol
+    unbound. The decode is the contributor's local pack's (`contrib.build_pack`): every call, jump and
+    rip-relative target outside the function. The comparator still checks each binding.
+    """
+    import contrib
+    task = json.loads(Path(task_json).read_text())
+    written = []
+    for fn in task.get('functions', []):
+        rva = int(str(fn['rva']), 0)
+        if rva not in rvas or not fn.get('pack') or not fn.get('size'):
+            continue
+        path = Path(tree) / fn['pack'] / 'pack.json'
+        if not path.is_file():
+            continue
+        pack = json.loads(path.read_text())
+        if pack.get('references'):
+            continue
+        size = int(str(fn['size']), 0)
+        pack['references'] = contrib.build_pack(image_bytes, rva, size, {}, {})['references']
+        pack['size'] = size
+        path.write_text(json.dumps(pack, indent=2, default=hex) + '\n')
+        written.append(rva)
+    return written
+
+
 def publishable_finding(line):
     """The finding as a public comment may carry it, or None when nothing publishable is left.
 
@@ -4451,6 +4490,7 @@ class Bot:
         out, why = {}, {}
         def sizes(rvas):
             return published_sizes(self.tree, rvas)
+        image = []  # read once, and only when a function was sized from its published row
         for task, (cpp, rvas) in zip(tasks, sorted(units.items())):
             hints = ci_hash_hints((self.tree / cpp).read_text(), rvas)
             # A task the export did not write has no records to hint from.
@@ -4460,6 +4500,19 @@ class Bot:
                 if filled:
                     print(f'{stamp()} {tid_of(task)}: size from the published row for '
                           f'{", ".join(hex(r) for r in filled)} (the analysis has no function there)', flush=True)
+                    if not image:
+                        image.append(binding_image_bytes(self.tree))
+                    try:
+                        listed = add_image_references(self.tree, made, set(filled), image[0]) if image[0] else []
+                        why_not = None if image[0] else 'no binding image in .local/verifier/config.json'
+                    except Exception as exc:  # the attempt still runs; bind then names what it left unbound
+                        listed, why_not = [], f'{type(exc).__name__}: {exc}'
+                    if why_not:
+                        print(f'{stamp()} {tid_of(task)}: no references listed from the image ({why_not})',
+                              file=sys.stderr, flush=True)
+                    elif listed:
+                        print(f'{stamp()} {tid_of(task)}: references from the image for '
+                              f'{", ".join(hex(r) for r in listed)}', flush=True)
             hints = {**recorded_symbol_hints(json.loads(made.read_text()) if made.is_file() else {}, rvas), **hints}
             if hints:
                 (task / 'bind-hints.json').write_text(json.dumps(hints, indent=1) + '\n')
