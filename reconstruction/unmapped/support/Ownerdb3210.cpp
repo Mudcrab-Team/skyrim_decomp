@@ -1,0 +1,12 @@
+// Source exposure: binary-analysis (the pinned image listing: this-adjustment and jump target only).
+// Code origin: original; the compiler-generated destructor adjustor of the base at the observed offset, emitted with the vtables.
+// SPDX-License-Identifier: CC0-1.0
+// Adapted bodies: none
+// 0xdb3088 Ownerdb3210 secondary destructor adjustor
+// CI hash: 0xdb3088 ??_EOwnerdb3210@@WCA@EAAPEAXI@Z
+// 0xdb3094 Ownerdb3210 secondary destructor adjustor
+// CI hash: 0xdb3094 ??_EOwnerdb3210@@WHA@EAAPEAXI@Z
+#include "Ownerdb3210.h"
+
+// Constructor: emits the vtables; the destructor slot of the base at 0x20 is this adjustor. The same vtables carry the adjustors of the other secondary bases.
+Ownerdb3210::Ownerdb3210() = default;
