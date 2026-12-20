@@ -110,10 +110,6 @@ bool GFxValue::ObjectInterface::Functioncf8450(void* a_data, const char* a_text,
         return Function140cf8350(this, a_data, name, &v, true);
     }
 
-    std::uint32_t html = static_cast<std::uint8_t>(a_isHtml);
-    void** vtbl2 = *reinterpret_cast<void***>(obj);
-    reinterpret_cast<void (*)(void*, const char*, std::uint32_t)>(vtbl2[0x2E8 / 8])(obj, a_text, html);
-
     void** vtbl2 = *reinterpret_cast<void***>(obj);
     reinterpret_cast<void (*)(void*, const char*, bool)>(vtbl2[0x2E8 / 8])(obj, a_text, a_isHtml);
     return true;

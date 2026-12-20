@@ -392,20 +392,3 @@ bool Actor::Function6d5890(TESBoundObject* a_item, ExtraDataList* a_extraList)
     }
     return false;
 }
-
-float Actor::Function6923d0()
-{
-    if (!currentProcess || !currentProcess->unk50) {
-        return Unk_EC();
-    }
-    if (!TestBitZero(currentProcess->unk50->flags2C, 11)) {
-        return currentProcess->unk50->unk20;
-    }
-    const float value = Unk_EC();
-    AIProcess* process = currentProcess;
-    if (process && process->unk50) {
-        process->unk50->unk20 = value;
-        process->unk50->flags2C |= 0x800;
-    }
-    return value;
-}

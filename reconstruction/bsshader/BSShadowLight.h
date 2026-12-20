@@ -8,7 +8,6 @@
 #pragma once
 #include <cstdint>
 #include "../gamebryo/nimain/NiPointer.h"
-#include "../gamebryo/nimain/NiRefObject.h"
 // Unk_03: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // shadowLightDefault, shadowLightCurrent: GUESS(low); a read-only default at RVA 0x20d9008 copied into a global at RVA 0x34869c0
 // ShadowMapEntry, ShadowMapArray, BSTArrayHeap_Release_ce0ed0: GUESS(low) STANDIN
