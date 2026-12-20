@@ -282,19 +282,23 @@ def drop_bodyless_markers(text, rvas):
     return ''.join(kept)
 
 
-def fix_unit(name, text, main_text=None, accepted=None):
+def fix_unit(name, text, main_text=None, accepted=None, only_with_new=False):
     """(new text, [kinds]) for one unit file; the text is unchanged and kinds empty when nothing applies.
 
     `accepted` is {rva: qualified name} of the functions already accepted on main and `main_text` is
     main's copy of this file (None for a new file). Kinds are 'accepted', 'header' and 'spdx'.
+    When `only_with_new` is True, accepted functions are restored only if the file also claims at least
+    one non-accepted RVA, so an intentional fix to an accepted unit (e.g. #1663) is never reverted.
     """
     kinds, current = [], text
     if main_text is not None and accepted:
-        named = rva_headers.claimed_rvas([current]) & rva_headers.claimed_rvas([main_text]) & set(accepted)
-        repaired, restored = restore_functions(current, main_text, [accepted[r] for r in sorted(named)])
-        if restored and restoration_keeps_context(name, current, main_text, restored):
-            current = repaired
-            kinds.append('accepted')
+        claimed = rva_headers.claimed_rvas([current])
+        named = claimed & rva_headers.claimed_rvas([main_text]) & set(accepted)
+        if not only_with_new or (all_claims(current) - set(accepted)):
+            repaired, restored = restore_functions(current, main_text, [accepted[r] for r in sorted(named)])
+            if restored and restoration_keeps_context(name, current, main_text, restored):
+                current = repaired
+                kinds.append('accepted')
     header_fixed = current
     for kind, fix in (('header', lambda t: trim_header(t, name)), ('spdx', add_spdx)):
         changed = fix(header_fixed)

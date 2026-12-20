@@ -7154,7 +7154,7 @@ class Bot:
                 continue
             there = self.run(['git', 'show', f'origin/main:{name}'], check=False)
             main_text = there.stdout.decode('utf-8', 'replace') if there.returncode == 0 else None
-            new, kinds = pr_autofix.fix_unit(name, text, main_text, accepted)
+            new, kinds = pr_autofix.fix_unit(name, text, main_text, accepted, only_with_new=True)
             if new == text:
                 continue
 
