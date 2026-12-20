@@ -108,6 +108,29 @@ class CurrentTaskTests(unittest.TestCase):
         for name in ('contrib-a', 'contrib-b', 'contrib-c'):
             self.assertIn(name, stopped.exception.message)
 
+    def add_task(self, name, rvas):
+        tdir = self.tmp / 'private/tasks' / name
+        tdir.mkdir(parents=True)
+        (tdir / 'task.json').write_text(json.dumps({
+            'task_id': name, 'compiled': f'reconstruction/forms/{name}.cpp',
+            'functions': [{'rva': f'0x{r:x}'} for r in rvas], 'contrib': {'practice': False}}))
+
+    def test_an_rva_in_two_tasks_picks_the_task_named_for_it(self):
+        # #2160: a consolidation copied 0x5d5aa0 into another task; the RVA's own task is the one meant.
+        self.add_task('contrib-actor-5d5aa0', [0x5d5aa0])
+        self.add_task('contrib-actor-671af0', [0x671af0, 0x5d5aa0])
+        tdir, _task = contrib.load_task(self.ctx, '0x5d5aa0')
+        self.assertEqual(tdir.name, 'contrib-actor-5d5aa0')
+
+    def test_a_tie_says_nothing_ran_and_how_to_name_one(self):
+        self.add_task('contrib-x-100', [0x200])
+        self.add_task('contrib-y-300', [0x200])
+        with self.assertRaises(contrib.Stop) as stopped:
+            contrib.load_task(self.ctx, '0x200')
+        self.assertIn('nothing was run', stopped.exception.message)
+        self.assertIn('contrib-x-100', stopped.exception.message)
+        self.assertIn('rerun the same command with the task name', str(vars(stopped.exception)))
+
     def test_task_started_in_this_worktree_is_preferred(self):
         path = self.ctx.private / 'tasks/contrib-a/task.json'
         task = json.loads(path.read_text())

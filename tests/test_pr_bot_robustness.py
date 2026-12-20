@@ -201,8 +201,41 @@ class PrecheckTests(WorkDir):
 
     def test_text_the_publication_filter_refuses_is_counted_not_shown(self):
         found = self.run_precheck(self.evidence(), findings=[('reconstruction/a/B.cpp', 'reconstruction/a/B.cpp: ' + 'é' * 5)])
-        self.assertEqual(found, {0x10: ['1 more finding(s) withheld because they quote text a public comment may '
-                                        'not carry; run `python3 tools/prereview.py` locally']})
+        self.assertEqual(found, {0x10: ['1 more lint finding(s) withheld because they quote text a public comment '
+                                        'may not carry; run `python3 tools/prereview.py` locally to see them']})
+
+    def test_a_long_private_sibling_finding_is_shortened_not_withheld(self):
+        # #3193: a long class name pushed the file prefix and text past 300 characters, so the bot hid the finding
+        # and pointed at prereview.py, which cannot compute origin findings.
+        name = 'BGSMaterialObjectWithAVeryVeryLongClassNameIndeed'
+        hit = {'function': f'{name}::~{name}', 'file': 'reconstruction/a/B.cpp',
+               'repo': 'fo4-private@1b765c70', 'path': 'x.cpp', 'trivial': False, 'declared': False, 'fork_of': None}
+        self.assertGreater(len(f'reconstruction/a/B.cpp: {prereview.origin_problems([hit], {})[0][1]}'), 300)
+        found = self.run_precheck(self.evidence(), origin=[hit])
+        self.assertEqual(len(found[0x10]), 1, found)
+        line = found[0x10][0]
+        import check
+        self.assertLessEqual(len(line), check.MAX_NAMING_FINDING_LEN)
+        self.assertTrue(line.startswith(f'B.cpp: {name}::~{name} is close to a body'), line)
+        self.assertIn('fix: rewrite the body in your own words', line)
+        self.assertNotIn('withheld', line)
+
+    def test_a_withheld_origin_finding_names_who_can_read_it(self):
+        hint = pr_bot.withheld_hint(1, 0)
+        self.assertEqual(len(hint), 1)
+        self.assertIn('origin finding', hint[0])
+        self.assertIn("operator's log", hint[0])
+        self.assertNotIn('prereview.py', hint[0])
+        self.assertEqual(pr_bot.withheld_hint(0, 0), [])
+        self.assertEqual(len(pr_bot.withheld_hint(2, 3)), 2)
+
+    def test_fit_length_keeps_the_fix_half_and_the_function_name(self):
+        text = 'reconstruction/a/b/C.cpp: ' + 'A::f ' + 'word ' * 80 + '; fix: do the thing'
+        out = pr_bot.fit_length(text, 120)
+        self.assertLessEqual(len(out), 120)
+        self.assertTrue(out.startswith('C.cpp: A::f '), out)
+        self.assertTrue(out.endswith('; fix: do the thing'), out)
+        self.assertEqual(pr_bot.fit_length('short', 120), 'short')
 
     def test_long_private_sibling_origin_finding_is_published(self):
         unit = 'reconstruction/skyrim_shared/audio/BGSMaterialObject_320fc0.cpp'

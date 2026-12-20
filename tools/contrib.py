@@ -1518,10 +1518,18 @@ def load_task(ctx, ident=None, pick_current=False):
         pick = real or loaded
     if not pick:
         raise Stop(USAGE, 'no contributor task' + (f' for {ident}' if ident else ''), f'{ctx.cli} start 0x<rva>')
+    if len(pick) > 1 and ident and rva is not None:
+        # An RVA can sit in two tasks (a consolidation copied it into another unit); the task started for it is
+        # named after it, so that one is meant (#2160).
+        named = [(d, t) for d, t in pick if d.name.endswith(f'-{rva:x}')]
+        pick = named if len(named) == 1 else pick
     if len(pick) > 1:
         if pick_current and not ident:
             return pick_current_task(ctx, pick)
-        raise Stop(USAGE, 'several tasks: name one (' + ', '.join(d.name for d, _ in pick) + ')')
+        # Say that nothing ran: a verify loop read this exit as a failed compare of the RVA (#2160).
+        raise Stop(USAGE, 'nothing was run: several tasks fit' + (f' {ident}' if ident else '') + '; name one ('
+                   + ', '.join(d.name for d, _ in pick) + ')',
+                   f'rerun the same command with the task name, for example {pick[0][0].name}')
     return pick[0]
 
 
