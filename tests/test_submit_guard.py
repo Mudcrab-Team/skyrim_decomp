@@ -340,14 +340,14 @@ class SubmitGuardTests(unittest.TestCase):
         with self.assertRaisesRegex(contrib.Stop, r'1 blocker\(s\)'):
             self.submit('toy-1')
         self.assertFalse(self.writes())
-        self.assertIn('git merge FETCH_HEAD', '\n'.join(self.ctx.log))
+        self.assertIn('git merge upstream/main', '\n'.join(self.ctx.log))
 
     def test_local_tool_edits_block_submit(self):
         self.stale.side_effect = STALE_TOOLS
         self.tools_edited = True
         with self.assertRaisesRegex(contrib.Stop, r'1 blocker\(s\)'):
             self.submit('toy-1')
-        self.assertIn('local edits under tools/', '\n'.join(self.ctx.log))
+        self.assertIn('git restore --staged --worktree tools', '\n'.join(self.ctx.log))
 
     def test_current_tools_add_no_blocker(self):
         self.stale.side_effect = STALE_TOOLS

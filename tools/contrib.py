@@ -4524,7 +4524,7 @@ def submit_branch(ctx, allow_default=False):
     return ref.removeprefix('refs/heads/')
 
 
-def stale_tools(ctx):
+def stale_tools(ctx, up=None):
     """A blocker when this clone's tools/ is not upstream main's, else ''. Raises Offline.
 
     PR #3230 was opened from a clone 12 commits behind main, from before submit wrote the `Claim:` line
@@ -4533,15 +4533,19 @@ def stale_tools(ctx):
     """
     gh = ctx.github()
     remote = next((e.get('sha') for e in gh.api(f'repos/{gh.repo}/git/trees/main').get('tree') or []
-                   if e.get('path') == 'tools'), None)
-    local = git(ctx, 'rev-parse', 'HEAD:tools', check=False)
+                   if e.get('path') == 'tools' and e.get('type') == 'tree'), None)
+    local = git(ctx, 'rev-parse', '--verify', '--quiet', 'HEAD:tools', check=False)
     edited = ctx.run(['git', 'diff', '--quiet', 'HEAD', '--', 'tools'], cwd=ctx.repo,
-                     capture_output=True).returncode != 0
+                     capture_output=True).returncode == 1
     if remote and local == remote and not edited:
         return ''
+    if edited and remote and local == remote:
+        return ('tools/ has local edits, so this submit may miss rules the PR bot applies. '
+                'Revert or stash them, then run submit again: git restore --staged --worktree tools')
+    update = (f'git fetch {up} main && git merge {up}/main'
+              if up else f'git remote add upstream https://github.com/{gh.repo}.git && git fetch upstream main && git merge upstream/main')
     return (f'tools/ differs from {gh.repo} main' + (' (local edits under tools/)' if edited else '')
-            + ', so this submit may miss rules the PR bot applies. Update, then run submit again: '
-            f'git fetch https://github.com/{gh.repo}.git main && git merge FETCH_HEAD')
+            + f', so this submit may miss rules the PR bot applies. Update, then run submit again: {update}')
 
 
 def cmd_submit(ctx, args):
@@ -4587,6 +4591,14 @@ def cmd_submit(ctx, args):
     for item in reconfirmation:
         warnings.append(f'{item["file"]}:1: {item["rva"]}: {item["status"]}')
     claim_numbers = set()
+    if not internal:
+        try:
+            stale = stale_tools(ctx, up=up)
+            if stale:
+                blockers.append(stale)
+        except Offline as exc:
+            hint = '' if 'gh auth login' in str(exc) else ' (gh auth login gives more API quota than anonymous access)'
+            blockers.append(f'tools/ freshness not checked: {exc}; restore GitHub access{hint} and run submit again')
     try:
         open_items = ctx.github().open_items(refresh=True)
         me = ctx.github().user()
@@ -4635,9 +4647,6 @@ def cmd_submit(ctx, args):
                         + ('' if me else '; give claim --github-user <your-login>'))
                 else:
                     claim_numbers.update(i['number'] for i in prior)
-            stale = stale_tools(ctx)
-            if stale:
-                blockers.append(stale)
     except Offline as exc:
         if internal:
             warnings.append(f'GitHub claims not checked: {exc}')

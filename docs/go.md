@@ -139,7 +139,7 @@ claim is what stops someone else spending those hours on the same function. So t
   a PR when it cannot reach GitHub to look the claim up (without `gh auth login` the anonymous API quota
   can run out; sign in, then submit again; never open the PR by hand without the line), when a function
   has no claim of yours, and when your `tools/` is not the one on upstream `main` (an older copy may not
-  write the line at all). To update: `git fetch https://github.com/Mudcrab-Team/skyrim_decomp.git main && git merge FETCH_HEAD`.
+  write the line at all). To update: `git fetch origin main && git merge origin/main`.
 - Single-function PRs (including the first-function walkthrough) only need the claim to be opened before
   the PR — there is no waiting period. Multi-function PRs (2+ functions, or a hand-opened PR with no
   generated claim block) require the claim to be **at least 15 minutes old** when the PR is opened.
