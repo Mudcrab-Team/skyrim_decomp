@@ -119,8 +119,19 @@ class CurrentTaskTests(unittest.TestCase):
         # #2160: a consolidation copied 0x5d5aa0 into another task; the RVA's own task is the one meant.
         self.add_task('contrib-actor-5d5aa0', [0x5d5aa0])
         self.add_task('contrib-actor-671af0', [0x671af0, 0x5d5aa0])
+        (self.repo / 'reconstruction/forms/contrib-actor-5d5aa0.cpp').write_text('// 0x5d5aa0 void Actor::f()\n')
         tdir, _task = contrib.load_task(self.ctx, '0x5d5aa0')
         self.assertEqual(tdir.name, 'contrib-actor-5d5aa0')
+        self.assertIn('also in contrib-actor-671af0', self.ctx.log[-1])
+
+    def test_a_named_task_whose_unit_no_longer_claims_the_rva_is_a_tie(self):
+        # The consolidation moved the function: the task named for it is stale, so nothing is picked silently.
+        self.add_task('contrib-actor-5d5aa0', [0x5d5aa0])
+        self.add_task('contrib-actor-671af0', [0x671af0, 0x5d5aa0])
+        (self.repo / 'reconstruction/forms/contrib-actor-5d5aa0.cpp').write_text('// 0x5d5ab0 void Actor::g()\n')
+        with self.assertRaises(contrib.Stop) as stopped:
+            contrib.load_task(self.ctx, '0x5d5aa0')
+        self.assertIn('nothing was run', stopped.exception.message)
 
     def test_a_tie_says_nothing_ran_and_how_to_name_one(self):
         self.add_task('contrib-x-100', [0x200])

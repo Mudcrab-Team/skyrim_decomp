@@ -236,6 +236,21 @@ class PrecheckTests(WorkDir):
         self.assertTrue(out.startswith('C.cpp: A::f '), out)
         self.assertTrue(out.endswith('; fix: do the thing'), out)
         self.assertEqual(pr_bot.fit_length('short', 120), 'short')
+        # A fix half longer than half the limit still stays whole; one longer than the limit is cut at its end.
+        fix = '; fix: ' + 'remedy ' * 25
+        out = pr_bot.fit_length('C.cpp: A::f ' + 'word ' * 80 + fix.rstrip(), 300)
+        self.assertLessEqual(len(out), 300)
+        self.assertTrue(out.startswith('C.cpp: A::f ') and out.endswith(fix.rstrip()), out)
+        out = pr_bot.fit_length('C.cpp: A::f ' + 'word ' * 80 + '; fix: ' + 'remedy ' * 60, 300)
+        self.assertLessEqual(len(out), 300)
+        self.assertTrue(out.startswith('C.cpp: A::f ') and '; fix: remedy' in out, out)
+
+    def test_a_finding_over_600_characters_keeps_its_fix_half(self):
+        line = 'reconstruction/a/b/C.cpp: A::f ' + 'word ' * 120 + '{ ; fix: do the thing'
+        out = pr_bot.publishable_finding(line)
+        self.assertIsNotNone(out)
+        self.assertGreater(len(line), 600)
+        self.assertTrue(out.endswith('; fix: do the thing'), out)
 
     def test_long_private_sibling_origin_finding_is_published(self):
         unit = 'reconstruction/skyrim_shared/audio/BGSMaterialObject_320fc0.cpp'

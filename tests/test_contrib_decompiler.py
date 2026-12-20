@@ -541,6 +541,27 @@ class WindowsLockTests(unittest.TestCase):
                 waiter.seek(0)
                 msvcrt.locking(waiter.fileno(), msvcrt.LK_UNLCK, 1)
 
+    def test_a_blocking_wait_gives_up_after_its_deadline(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'decompile.lock'
+            with path.open('a+b') as holder, path.open('a+b') as waiter:
+                self.assertTrue(d.windows_lock(holder, False))
+                ticks = iter(range(0, 1000, 10))
+                self.assertFalse(d.windows_lock(waiter, True, sleep=lambda _s: None, wait=60,
+                                                clock=lambda: next(ticks)))
+                holder.seek(0)
+                import msvcrt
+                msvcrt.locking(holder.fileno(), msvcrt.LK_UNLCK, 1)
+
+    def test_an_error_that_is_not_a_held_lock_is_raised(self):
+        import errno
+        from unittest import mock
+        with tempfile.TemporaryDirectory() as tmp:
+            with (Path(tmp) / 'decompile.lock').open('a+b') as lock:
+                with mock.patch('msvcrt.locking', side_effect=OSError(errno.EBADF, 'bad handle')):
+                    with self.assertRaises(OSError):
+                        d.windows_lock(lock, True, sleep=lambda _s: self.fail('retried'))
+
 
 if __name__ == '__main__':
     unittest.main()
