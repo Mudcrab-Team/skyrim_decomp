@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: CC0-1.0
-// Source exposure: binary-analysis
+// Source exposure: mixed
 // Code origin: original reconstruction from the pinned image listing
 // 0xf64f40 NiPathInterpolator::NiPathInterpolator
 #include "NiPathInterpolator_f64f40.h"

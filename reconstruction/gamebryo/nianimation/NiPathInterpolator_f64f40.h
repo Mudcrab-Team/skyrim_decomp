@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: CC0-1.0
-// Source exposure: binary-analysis
+// Source exposure: mixed
 // Code origin: original reconstruction from the pinned image listing
 // NiPathInterpolator, NiPathInterpolator::NiPathInterpolator: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiRefObject, NiPosData, NiFloatData, NiPointer, NiPoint3, NiQuaternion, NiKeyBasedInterpolator, kInvalidPoint3, kInvalidQuaternion, FreePartialLength, ClearCVData, DeleteThis, IncRefCount, DecRefCount, m_uiRefCount, m_pObject, m_uFlags, m_uiLastPathIdx, m_uiLastPctIdx, m_spPathData, m_spPctData, m_pfPartialLength, m_fTotalLength, m_fMaxCurvature, m_fSmoothing, m_sFollowAxis, m_fMaxBankAngle, m_eBankDir, m_kRotation, m_kPosition, m_fLastTime, pad08: GUESS(low)
