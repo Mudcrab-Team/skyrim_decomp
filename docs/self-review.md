@@ -6,9 +6,18 @@ brand-new subagent with no drafting conversation or handoff. Save its result and
 visible author disclosure. Omit `--model` to use the exact ID reported in the file. If supplied,
 it must agree with the file.
 
+The brief lists every function the PR's changed units claim, by unit. The result must give each one a
+status in its Coverage section. `--post` refuses a result that misses a function, names one outside the PR
+or marks a new function `unchanged`. The bot treats a `ready` result that does not account for every
+function as `incomplete` and holds review. Results posted before the Coverage section existed still
+parse, but on a PR with functions they count as `incomplete`. For a large PR you may split the reading
+across several fresh subagents by whole units and merge their Coverage lines into one result. Each is still
+the author's own pre-filter.
+
 For `not-ready`, fix the blocking findings, push, start a new fresh-context subagent and post its
 new result. Reviewers wait for `ready` for the current head. An older result still applies if
-every subsequent commit stayed outside `reconstruction/` and `drafts/`.
+every subsequent commit stayed outside `reconstruction/` and `drafts/`, or merged `main` without changing any of
+the PR's own files (each reviewed file in the merge equals one parent).
 
 ## Brief
 
@@ -22,8 +31,24 @@ If you cannot identify your model, say so instead of inventing an ID.
 For each check below, replace the placeholder with a count or "none found". Add public file paths
 and function RVAs where relevant. Check for placeholder or copied target literals, attributes
 justified solely by a byte match (e.g. noinline or forced inlining), missing or conflicting
-SIBLING/SYMBOLS/CRASHLOGGER_PDB labels and original-vs-adapted headers. Check any target-instruction
+SIBLING/SYMBOLS/CRASHLOGGER_PDB labels and original-vs-adapted headers. An inline noexcept helper with a
+`// noexcept:` comment citing a terminate state in the target's exception data and a GUESS(low)
+helper name is evidence-backed, not byte-only (docs/code-rules.md, R38); do not count it. Check any target-instruction
 descriptions, game-derived names in drafts and unsupported claims against the allowed sources.
+
+Read every function listed under Coverage. Give each one a status: ok (read, no finding), advisory,
+blocking, or unchanged (allowed only where the list says so: the unit already had it on main and the
+diff does not touch it). Do not sample. Count the definitions in each unit against its `// 0x` lines.
+A definition with no `// 0x` line is a blocking finding, since nothing compares or attributes it. A helper that is
+`inline`, `constexpr` or a lambda and is used only by compared functions of the unit is not such a
+definition: each caller's compare covers its code, and a helper the compiler does not inline leaves a call
+the caller's compare must bind. Do not count it; a missing comment on it is advisory (docs/code-rules.md, R33). A definition the
+unit already has on main, which the diff does not change, is not this PR's finding: note it as advisory
+at most. A function that is a compiler-generated static initialiser or teardown (`??__E`/`??__F` on its `// CI hash:` line) has no hand-written
+body by design: do not count its missing definition. Check that the line names the helper, of the kind its row has, and that the
+global is real (its type, constructor and destructor are what the code uses), not a stand-in made to produce the helper.
+Keep the
+unit and RVA lists as given and only replace the placeholders.
 
 Use ready if there are no blockers, or not-ready if the author needs to fix something. List blocking
 findings first ("- Blocking: ..."), then advisory findings ("- Advisory: ..."). Only use "- None."
@@ -50,4 +75,8 @@ Checked
 Findings
 
 - <finding or None.>
+
+Coverage
+
+{coverage}
 ~~~

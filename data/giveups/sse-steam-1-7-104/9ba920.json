@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x9ba920",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Compared success path layouts and staged byte order conversions",
+        "Tried a cursor update without recovering the reloads",
+        "Discarded the earlier higher scoring version with unsupported storage wrappers and a hand shaped conversion path."
+      ],
+      "still_differs": "Scalar reads, category decisions and handle assembly still differ.",
+      "suspected_cause": "The target may expand byte order conversion and handle assembly in a different way. See the open question about reloads during byte order conversion in pull request 1956 of this repository.",
+      "best_similarity": 19.87,
+      "similarity_basis": "aligned matching bytes",
+      "model": "gpt-6.2-sol",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/9ba920.cpp"
+      }
+    }
+  ]
+}

@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
 // 0x156a510 ImageSpaceEffectWorldMap::UpdateParams
+// CI hash: 0x156a510 ?UpdateParams@ImageSpaceEffectWorldMap@@QEAA_NPEAVImageSpaceEffectParam@@@Z
 #include "ImageSpaceEffectWorldMap_156a510.h"
 
 bool ImageSpaceEffectWorldMap::UpdateParams(ImageSpaceEffectParam* /*a_param*/)

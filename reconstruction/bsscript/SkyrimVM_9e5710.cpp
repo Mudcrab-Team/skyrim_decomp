@@ -4,6 +4,7 @@
 // Adapted bodies: none
 #include "SkyrimVM_9e5710.h"
 
+// Saves the inventory event filter map under its lock: the number of filters, then each entry.
 bool SkyrimVM::SaveInventoryEventFilters(SavePatcher* a_patcher, BSStorage* a_storage)
 {
     BSSpinLockGuard guard(InventoryEventFilterMapLock);

@@ -6,6 +6,7 @@
 
 #include <intrin.h>
 
+// Loads a count and then that many callbacks, handing each to the receiver; stops at the first failed load.
 bool StackCallbackArchive::LoadCallbacks(VMStorage& a_storage, std::uint16_t a_version, CallbackReceiver& a_receiver)
 {
     std::uint32_t count = 0;

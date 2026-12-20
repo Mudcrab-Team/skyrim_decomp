@@ -15,6 +15,7 @@ from unittest import mock
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 import pr_bot  # noqa: E402
+import self_review  # noqa: E402
 
 LEGACY_LOGIN = next(iter(pr_bot.repo_slug.LEGACY_MAINTAINERS))
 MAINTAINERS = frozenset({LEGACY_LOGIN, 'second-maintainer'})
@@ -32,6 +33,30 @@ class HintTests(unittest.TestCase):
                 '// CI hash:0x10 ?Bad@A@@QEAAXXZ\nint x;\n// CI hash: 0x20 ?Late@A@@QEAAXXZ extra\n')
         self.assertEqual(pr_bot.ci_hash_hints(text, [0xeee380]), {'?Impl@A@@QEAAXXZ': '0xeee380'})
         self.assertEqual(pr_bot.ci_hash_hints(text, []), {})
+
+    def test_ci_hash_hints_read_the_same_window_as_the_binder_and_ci(self):
+        sys.path.insert(0, str(Path(pr_bot.__file__).resolve().parent / 'verifier'))
+        import bind
+        first = '// CI hash: 0x10 ?first@@YAXXZ\n'
+        pad = '//' + 'x' * (bind.HINT_WINDOW - len(first) - 10) + '\n'
+        cut = '// CI hash: 0x20 ?second_long_symbol@@YAXXZ\n'
+        text = first + pad + cut + 'int x;\n'
+        self.assertEqual(pr_bot.ci_hash_hints(text, [0x10, 0x20]), {'?first@@YAXXZ': '0x10'})
+        crlf = text.replace('\n', '\r\n')
+        self.assertEqual(pr_bot.ci_hash_hints(crlf, [0x10, 0x20]), pr_bot.ci_hash_hints(text, [0x10, 0x20]))
+
+    def test_ci_hash_hints_ignore_a_byte_order_mark_at_the_window_edge(self):
+        sys.path.insert(0, str(Path(pr_bot.__file__).resolve().parent / 'verifier'))
+        import bind
+        first = '// CI hash: 0x10 ?first@@YAXXZ\n'
+        last = '// CI hash: 0x20 ?second@@YAXXZ\n'
+        pad = '//' + 'x' * (bind.HINT_WINDOW - len(first) - len(last) - 3) + '\n'
+        text = first + pad + last + 'int x;\n'
+        self.assertEqual(len(first + pad + last), bind.HINT_WINDOW)
+        want = {'?first@@YAXXZ': '0x10', '?second@@YAXXZ': '0x20'}
+        self.assertEqual(pr_bot.ci_hash_hints(text, [0x10, 0x20]), want)
+        self.assertEqual(pr_bot.ci_hash_hints('\ufeff' + text, [0x10, 0x20]), want)
+        self.assertEqual(bind.hint_window('\ufeff' + text), bind.hint_window(text))
 
     def test_recorded_symbol_hints_pick_the_overload_by_record(self):
         task = {'export': {'unit_already_records': [
@@ -112,6 +137,49 @@ class DecisionTests(unittest.TestCase):
         backed = json.dumps({'leak': 'yes', 'leak_evidence': ['decompiler-artifact'], 'functions': rows})
         self.assertEqual(pr_bot.parse_review(backed, [0x10])[0], 'yes')
         self.assertEqual(pr_bot.review_leak_evidence(backed), ['decompiler-artifact'])
+
+    def test_leak_places_keep_only_the_prs_own_files_and_known_kinds(self):
+        text = json.dumps({'leak': 'yes', 'leak_evidence': ['copied-text'], 'leak_where': [
+            {'file': './drafts/a.h', 'line': 4, 'source': 'private-source'},
+            {'file': 'drafts/a.h', 'line': 4, 'source': 'private-source'},
+            {'file': 'drafts/b.cpp', 'line': True, 'source': 'made-up'},
+            {'file': 'not/in/pr.txt', 'line': 9, 'source': 'listing'}, 'junk']})
+        self.assertEqual(pr_bot.review_leak_places(text, ['drafts/a.h', 'drafts/b.cpp']), [
+            {'file': 'drafts/a.h', 'line': 4, 'source': 'private-source'},
+            {'file': 'drafts/b.cpp', 'line': None, 'source': 'other'},
+            {'file': None, 'line': None, 'source': 'listing'}])
+        self.assertEqual(pr_bot.review_leak_places('nonsense', ['drafts/a.h']), [])
+
+    def test_a_notes_leak_without_a_place_gives_a_private_review_reference(self):
+        decision = dict(blocked='leak', merge=False, verdicts={}, notes=[],
+                        **pr_bot.review_leak_fields(json.dumps({'leak': 'yes', 'leak_evidence': ['copied-text']}),
+                                                    'yes', ['drafts/a.h'], 1655, HEAD))
+        body = pr_bot.notes_comment(decision)
+        self.assertIn('evidence kind: copied-text', body)
+        self.assertIn(f'review reference `pr1655-{HEAD[:12]}`', body)
+        unreadable = dict(decision, leak_source='unreadable-review')
+        self.assertNotIn('review reference', pr_bot.notes_comment(unreadable))
+
+    def test_a_function_leak_comment_names_the_place(self):
+        args = ([0x10], {0x10: 'pass'}, {0x10: 'pass'}, {0x10: 'approve'})
+        review = pr_bot.decide(*args, leak='yes', leak_evidence=['copied-text'])
+        review['leak_places'] = [{'file': 'reconstruction/x.cpp', 'line': 12, 'source': 'sibling-file'}]
+        self.assertIn('- reconstruction/x.cpp:12 (source: sibling-file)', pr_bot.comment_body(HEAD, review))
+
+    def test_chunked_reviews_keep_every_leak_place(self):
+        one = json.dumps({'leak': 'yes', 'leak_evidence': ['copied-text'],
+                          'leak_where': [{'file': 'a.cpp', 'line': 1, 'source': 'listing'}], 'functions': {}})
+        two = json.dumps({'leak': 'no', 'leak_where': [{'file': 'b.cpp', 'line': 2, 'source': 'other'}],
+                          'functions': {}})
+        merged = pr_bot.merge_review_texts([one, two])
+        self.assertEqual([p['file'] for p in pr_bot.review_leak_places(merged, ['a.cpp', 'b.cpp'])],
+                         ['a.cpp', 'b.cpp'])
+
+    def test_every_review_prompt_asks_where_and_admits_documented_name_labels(self):
+        for text in (pr_bot.PREAMBLE, pr_bot.NOTES_PREAMBLE, pr_bot.MAPPING_PREAMBLE, pr_bot.FINDINGS_PREAMBLE,
+                     pr_bot.DELETION_PREAMBLE):
+            self.assertIn('"leak_where"', text)
+            self.assertIn('labelled EXE_RTTI is a\npermitted name', text)
 
     def test_justified_cast_note_approves_and_comment_states_the_real_reason(self):
         args = ([0x10], {0x10: 'pass'}, {0x10: 'pass'}, {0x10: 'approve'})
@@ -321,6 +389,7 @@ class FakeBot(pr_bot.Bot):
         self.history = None
         self.extra = {}
         self.stale = []
+        self.unchanged = set()  # accepted functions whose definition the PR leaves as it was
         self.removed = []
         self.comments = []  # the PR's issue comments as {id, login, body}
         self.sizes = {}
@@ -388,6 +457,12 @@ class FakeBot(pr_bot.Bot):
     def stale_accepted(self, units, files):
         return self.stale
 
+    def companion_symbol_changes(self, records_dir, companions):
+        return [], {}
+
+    def unchanged_accepted(self, base, files, units):
+        return set(self.unchanged)
+
     def removed_accepted(self, units, files, named):
         return list(self.removed)
 
@@ -406,7 +481,7 @@ class FakeBot(pr_bot.Bot):
     def classify_debt(self, host2, *a):
         return host2
 
-    def precheck(self, tag, files, units, functions, host1, host2, state):
+    def precheck(self, tag, files, units, functions, host1, host2, state, unchanged=frozenset()):
         self.calls.append(['precheck', sorted(functions)])
         return {r: list(v) for r, v in self.pre.items()}
 
@@ -986,18 +1061,27 @@ class CompanionProcessTests(unittest.TestCase):
 
     def test_companions_are_confirmed_on_both_hosts_reviewed_recorded_and_credited_apart(self):
         bot = self.bot()
-        out = bot.process(PR)
+        with mock.patch.object(bot, 'land_with_records', return_value=True) as land:
+            out = bot.process(PR)
         self.assertEqual(out['verdicts'], {'0x10': 'matched', '0x20': 'matched', '0x30': 'matched'})
         self.assertEqual(bot.seen('mac')[0][1], {'reconstruction/a/B.cpp': [0x10, 0x20, 0x30]})
         self.assertEqual(bot.seen('host1')[0][1], [0x10, 0x20, 0x30])
         self.assertEqual(bot.seen('review'), [['review', [0x10, 0x20, 0x30]]])
         self.assertEqual(bot.seen('build_records')[0][2], [0x10, 0x20, 0x30])
-        self.assertEqual(bot.seen('record'), [['record', [0x10, 0x20, 0x30]]])
-        merge = bot.seen('gh', 'pr', 'merge')[0]
-        subject = merge[merge.index('--subject') + 1]
+        rvas, subject, body = land.call_args.args[2:5]
+        self.assertEqual(rvas, [0x10, 0x20, 0x30])
         self.assertIn('Reconstruct 2 functions (0x10, 0x20)', subject)
-        self.assertIn('0x30', merge[merge.index('--body') + 1])
+        self.assertIn('0x30', body)
+        self.assertEqual(bot.seen('record'), [])
+        self.assertEqual(bot.seen('gh', 'pr', 'merge'), [])
         self.assertEqual(bot.seen('gh', 'pr', 'comment'), [])
+
+    def test_missing_evidence_for_a_companion_blocks_the_plain_squash(self):
+        bot = self.bot()  # FakeBot returns a nonexistent records directory
+        with self.assertRaisesRegex(pr_bot.Stop, 'could not land refreshed acceptance records'):
+            bot.process(PR)
+        self.assertEqual(bot.seen('gh', 'pr', 'merge'), [])
+        self.assertEqual(bot.seen('record'), [])
 
     def test_a_companion_that_stops_matching_blocks_the_merge_with_a_comment_naming_it(self):
         bot = self.bot(h2={0x10: 'pass', 0x20: 'pass', 0x30: 'fail'})
@@ -1043,7 +1127,9 @@ class CompanionProcessTests(unittest.TestCase):
         bot = FakeBot(self.work)
         bot.stale = [0x10]
         bot.refused = {0x20}
-        out = bot.process(PR)
+        with mock.patch.object(bot, 'land_with_records', return_value=True) as land:
+            out = bot.process(PR)
+        self.assertEqual(land.call_args.args[2], [0x10])
         self.assertEqual((out['blocked'], out['merge']), (None, True))
         self.assertEqual(out['verdicts'], {'0x10': 'matched', '0x20': 'fail:record'})
 
@@ -1068,7 +1154,8 @@ class CompanionProcessTests(unittest.TestCase):
         state.set('host2', {'16': 'pass', '32': 'pass'})
         state.set('host1', {'16': 'pass', '32': 'pass'})
         state.set('review_text', GOOD)
-        out = bot.process(PR)
+        with mock.patch.object(bot, 'land_with_records', return_value=True):
+            out = bot.process(PR)
         self.assertEqual(out['verdicts']['0x30'], 'matched')
         self.assertEqual(len(bot.seen('mac')), 1)
 
@@ -1283,7 +1370,7 @@ class StaleListingTests(unittest.TestCase):
         def succeeded(self):
             pass
 
-        def failed(self):
+        def failed(self, exc=None):
             return 0
 
     def pr(self, **kw):
@@ -1443,6 +1530,36 @@ class Host1Tests(unittest.TestCase):
         stored = pr_bot.State(self.work / 's', 7, HEAD)
         self.assertEqual(stored.get('ci')['rows']['32']['reason'], reason)
         self.assertEqual(self.bot.host_failures(state, '', [0x20], got, {}), {0x20: {'host1': 'compile'}})
+
+    def test_a_bound_function_whose_layout_differs_is_a_tooling_gap_only_when_host2_matched(self):
+        # #2778: the CI job bound the symbol but cannot compare its relocation shape with the target.
+        self.files['target-result.json']['functions'] += [
+            dict(rva='0x20', unit='reconstruction/a/B.cpp', status='fail', result='no-target',
+                 reason=pr_bot.LAYOUT_DIFFERS),
+            dict(rva='0x30', unit='reconstruction/a/C.cpp', status='fail', result='no-target',
+                 reason='published-target-or-binding-unavailable')]
+        got, state = self.host1()
+        host1 = dict(got) | {0x30: 'fail'}
+        self.assertEqual(self.bot.host_failures(state, '', [0x20, 0x30], host1, {0x20: 'pass'}),
+                         {0x20: {'host1': 'layout'}, 0x30: {'host1': 'unbound'}})
+        d = dict(pr_bot.decide([0x20], {0x20: 'fail'}, {0x20: 'pass'}, {0x20: 'approve'}),
+                 host_why={'32': {'host1': 'layout'}})
+        body = pr_bot.comment_body(HEAD, d)
+        self.assertIn('a tooling gap, not your source', body)
+        self.assertNotIn('no symbol the compare could bind', body)
+        # Without host 2's match the layout alone does not say whose side differs, so both causes are named.
+        for host2 in ({}, {0x20: 'fail'}):
+            self.assertEqual(self.bot.host_failures(state, '', [0x20], host1, host2)[0x20]['host1'],
+                             'layout-or-source')
+        d = dict(pr_bot.decide([0x20], {0x20: 'fail'}, {0x20: 'fail'}, {0x20: 'approve'}),
+                 host_why={'32': {'host1': 'layout-or-source', 'host2': 'bytes differ'}})
+        body = pr_bot.comment_body(HEAD, d)
+        self.assertIn('either a reference in the source differs', body)
+        self.assertNotIn('a tooling gap, not your source', body)
+
+    def test_the_layout_reason_is_the_ci_jobs_own_word(self):
+        import ci_target_hash_check
+        self.assertEqual(pr_bot.LAYOUT_DIFFERS, ci_target_hash_check.LAYOUT_DIFFERS)
 
     def test_a_run_that_skipped_its_compile_has_an_empty_map_instead_of_a_reprobe(self):
         self.files = {}
@@ -1656,6 +1773,23 @@ class Host1Tests(unittest.TestCase):
         pages = [{'check_runs': [dict(self.job, name='tests (0)')]}, {'check_runs': [self.job]}]
         self.bot.gh_json = lambda *a: pages
         self.assertEqual(self.bot.latest_hash_run(HEAD)['name'], 'hash')
+
+    def test_a_hash_job_skipped_on_a_draft_is_no_run(self):
+        # pr-check.yml skips the hash job while the PR is a draft; that run compiled nothing about the head.
+        skipped = dict(self.job, conclusion='skipped', started_at='2026-12-18T10:00:00Z',
+                       details_url='https://github.com/o/r/actions/runs/554/job/8')
+        older = dict(self.job, started_at='2026-12-18T09:00:00Z')
+        for runs, expected in (([skipped], None), ([older, skipped], older)):
+            with self.subTest(runs=len(runs)):
+                self.bot.gh_json = lambda *a, runs=runs: [{'check_runs': runs}]
+                self.assertEqual(self.bot.latest_hash_run(HEAD), expected)
+        # The carried-records lane waits for the ready run instead of counting the skipped one as failed.
+        self.bot.approve_pending = lambda head: None
+        self.bot.latest_check_run = lambda head, names, unusable=(): (
+            dict(self.job, name=names[0]) if names is not pr_bot.HASH_CHECKS
+            else (skipped if skipped.get('details_url') not in unusable else None))
+        with self.assertRaisesRegex(pr_bot.Stop, 'no run on this head yet'):
+            self.bot.carried_ci(HEAD)
 
 
 class NewFunctionRecordTests(unittest.TestCase):
@@ -1940,6 +2074,7 @@ class ReviewContextTests(unittest.TestCase):
         bot = pr_bot.Bot(root=ROOT, work=self.tree / '.w')
         bot.tree = self.tree
         bot.run = self.fake_run
+        bot.base_origin_flags = lambda units, base, tag: set()
         self.bot = bot
 
     def fake_run(self, argv, **kw):
@@ -1992,7 +2127,9 @@ class ReviewContextTests(unittest.TestCase):
                'similarity': 0.9, 'trivial': False, 'declared': False, 'fork_of': None}
         self.origin_out = b'check_origin: threshold 0.75; compared with x/ng@abc\n' + json.dumps(hit).encode() + b'\n'
         self.bot.review(7, HEAD, BASE, [0x10], (False, []), units, self.evidence())
-        self.assertIn('B::f ~ x/ng@abc src/B.cpp:3 similarity 0.90 (adapted; header does NOT name it', self.prompts[1])
+        self.assertIn('B::f ~ x/ng@abc src/B.cpp:3 similarity 0.90 (similar; header does NOT name it', self.prompts[1])
+        self.assertNotIn('(adapted', self.prompts[1])
+        self.assertIn('it is not a finding that the body was adapted', self.prompts[1])
 
     def test_the_sheet_marks_which_files_the_pr_changed_and_which_are_unchanged_context(self):
         self.bot.review(7, HEAD, BASE, [0x10], (False, []), {'reconstruction/a/B.cpp': [0x10]}, self.evidence(),
@@ -2286,6 +2423,16 @@ class MappingLaneTests(unittest.TestCase):
         text = pr_bot.MAPPING_PREAMBLE
         self.assertIn('read-only shell commands', text)
         self.assertNotIn('run nothing', text)
+
+    def test_reviewers_accept_an_evidenced_noexcept_helper_but_not_codegen_noinline(self):
+        # A terminate state in the target's exception data is evidence of a noexcept boundary; a reviewer or
+        # self-review that still treats the helper as byte steering would refuse every unit of those families.
+        self.assertIn('`// noexcept:` comment citing a terminate state', pr_bot.PREAMBLE)
+        self.assertIn('codegen-only noinline', pr_bot.PREAMBLE)
+        brief = self_review.brief('o/r', 1, HEAD)
+        self.assertIn('// noexcept:', brief)
+        self.assertIn('GUESS(low)', brief)
+        self.assertIn('noinline or forced inlining', brief)
 
     def test_review_answers_are_parsed_strictly(self):
         self.assertEqual(pr_bot.parse_mapping_review(MappingBot.APPROVE), ('no', 'approve', ['ok']))

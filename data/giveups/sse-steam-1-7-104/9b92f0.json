@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x9b92f0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Used checked handle accessors for the category fields",
+        "Made the inventory success branch explicit",
+        "Kept the call to the separate alias helper through the existing reconstruction declaration; an intermediate version with a local body inlined it.",
+        "Discarded the earlier higher scoring version with an invented form category helper, proxy and diagnostic symbol names."
+      ],
+      "still_differs": "The branch layout and dispatch for the resolved record still differ.",
+      "suspected_cause": "The original split between the historical form type predicate and the record subtype test is still open.",
+      "best_similarity": 39.27,
+      "similarity_basis": "aligned matching bytes",
+      "model": "gpt-6.2-sol",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/9b92f0.cpp"
+      }
+    }
+  ]
+}

@@ -1,8 +1,18 @@
 # Contributor drafting card
 
-Use `./sr` (Windows: `.\sr.cmd`) in your own clone: `go --drafted-by "<person>, assisted by
-<model>"`, edit the two source files it creates, `compare`, then `submit --dry-run` and `submit`.
+Use `./sr` (Windows: `.\sr.cmd`) in your own clone. Your first function: `go --drafted-by
+"<person>, assisted by <model>"`, edit the two source files it creates, `compare`, then
+`submit --dry-run`, `submit` and the self-review. That is your only single-function PR; after it,
+`go` claims nothing and you work a family at a time with one claim and one PR ([go.md](go.md),
+steps 5 to 9; [playbook](contributor-playbook.md)).
 Open a PR that touches only `reconstruction/**`, `docs/cookbook-notes/**`, `data/giveups/**` and `drafts/**`; checks run; the bot reviews and merges.
+
+**Claim first.** Every function in a PR needs an open claim issue of yours opened before the PR,
+linked as `Claim: #<issue>` in the description (`submit` writes the line and refuses without such a
+claim). Single-function PRs (including your first function via `go`) have no waiting period; multi-function
+PRs (2+ functions) require the claim to be at least 15 minutes old when the PR opens. A PR is not its own
+claim, and a claim made after the PR (or together with a multi-function PR) does not count; the bot holds
+such a PR unreviewed.
 
 Follow [Self-review before any review](../AGENTS.md#self-review-before-any-review) and use [the fresh-context brief](self-review.md).
 
@@ -40,15 +50,33 @@ includes affect each failed or unavailable comparison. A configured Windows PC c
 the compiles. Local compilation uses up to four jobs. `./sr compare --dependents` adds the
 working-tree recheck to a normal task comparison.
 
+`./sr start --unit reconstruction/<area>/<Class>.cpp` names the unit to use; when the file does not exist
+yet, `start` creates the header and source pair there (the file is named for the class, `<Class>_<hex>.cpp`
+for a split unit, or `FreeFunction_<rva>.cpp` for a free function, in an area from `tools/unit_paths.py`).
+`./sr compare` prints a `timing:` line and appends the same phase times (compile, bind, diff and the rest) to a
+private log, `<private store>/contrib/timings/compare.jsonl`; `python3 tools/phase_timer.py <log> compare`
+shows median and p90 per phase.
+
+`./sr next`, `claim` and `start` share one GitHub listing of open claims and open PRs per clone, in
+`<private store>/contrib/claims-cache.json` (about 175 KB) and `open-pr-files.json` (about 90 KB). A listing is
+reused for 10 and 5 minutes; past that a run refetches the list (about 3 s) and reads the comment timeline only
+for claims that changed or whose saved timeline is over an hour old. A cold run takes about 8 s (it was about
+50 s), a warm one under 2 s. Delete the two files to force a full refetch.
+
 `./sr start` keeps existing hand-written source as written. Add the declarations, bodies, function
 header lines and provenance for your new work. When it can tie a known name to the RVA, `start`
 records the name and its origin in the task.
 
 `next --class REGEX` ranks matching classes across all sizes. Add `--max-size` to limit the results.
 `claim ... --skip-conflicts` claims the functions nobody holds and names the others with their claim issues.
+`next`, `claim` and `start` also warn, without blocking, when another open PR already changes the unit the work
+lands in, and name that PR. Two PRs on one unit usually conflict when the second merges, so pick another unit or agree
+the split with that author first. The open-PR file list is one GitHub call, kept for five minutes in your `.local`.
 `next` offers callee-ready functions first. The complete list is published in shards indexed by
 `data/ready-queue.json` and regenerated with `tools/ready_queue.py`. The 500 ready functions that
-unblock the most callers per byte (`unlock_rank`) come before the rest. The ordering is advisory.
+unblock the most callers per byte (`unlock_rank`) come before the rest. Next come the queue's `hubs`: functions
+that are not ready yet but unblock many callers per byte; their `missing` callees need stand-in declarations
+and bind hints. The ordering is advisory.
 `data/target-hashes/contributor-target-facts.json` (from `tools/target_facts.py`) lists the committed PDB name,
 prototype, size and alignment proposal per offered target, as hints only. The file is an index; the entries are in
 `contributor-target-facts-part-NNN.json` beside it (`tools/target_facts.py` reads them back together).
@@ -82,7 +110,8 @@ equivalent). Cheaper models are fine for drafting.
 1. The lead agent picks one family or class and runs `start` for 50 to 150 functions.
 2. It splits them into batches of 10 to 15 and gives each subagent one batch.
 3. Each subagent works in its own worktree and its own new unit files, one unit per function. It
-   never edits a shared header or an already matched unit, since that makes matched functions stale.
+   never edits a shared header or an already matched unit, since parallel edits there conflict; it
+   reports the declarations it needs, and the lead adds them (see "Extending a shared header").
    Name each new unit `<Class>_<rva>.h` and `<Class>_<rva>.cpp` (RVA in lowercase hex, no `0x`).
 4. Each subagent loops `compare` on its tasks until PASS and gives up on a function after a few tries.
 5. The lead merges the passing branches into one, runs `submit --dry-run`, and opens one PR with
@@ -158,6 +187,21 @@ A local PASS is a candidate, not acceptance: the project confirms on two hosts a
 approves the source before a function counts as `matched`. Ask once before reading listings or
 pseudo-C; see [the guide](contributing-agent.md).
 
+## Extending a shared header
+
+A PR may add members or declarations to a shared header, or fold duplicate declarations into one,
+when its new units need them, instead of keeping private copies of those types (R1). The rule is the
+gate itself: every already matched function whose include closure the edit touches must still byte-match
+on both hosts against your version. The bot finds them, compares them with your functions, re-reviews
+only those whose own definition changed, writes their new records into the merge commit and blocks the
+merge if any one fails. `./sr preflight` lists them as `project re-confirmation needed (no action for
+you)`, and `./sr compare --dependents` (or `preflight --base <ref>`) rechecks them locally first.
+`tools/check.py` on your branch reports them as `Stale acceptance (unit changed)`; that is expected
+until the bot merges, and is not a contributor check. Keep the edit additive: a change that moves an
+existing member or alters a matched function's code fails the compare and blocks the PR. The header
+ships in the same PR as the units that use it. A unit header whose class is defined in that shared
+header names it by including the header; it does not repeat the class, even in a comment.
+
 ## When a function needs a hint
 
 `compare` and intake find each function's decorated symbol from its `// 0x<rva> Class::Method` header
@@ -172,6 +216,17 @@ destructors and their adjustor thunks, and overrides named for their base class.
   `// 0x1900a0 NiAVObject::GetCollisionObject() const`, or paste the `// CI hash: 0x<rva> <symbol>`
   line `compare` prints. Both are read by every host; `bind-hints.json` stays on your machine.
 - A thread-local: name the variable `..._tls_0x<offset>` (or a local `tls:` hint).
+
+## Static initialisers and teardowns
+
+`./sr sheet <rva>` says when the table marks a function as a compiler-made static initialiser (`??__E<global>@@YAXXZ`)
+or teardown (`??__F<global>@@YAXXZ`). You do not write the helper: write the honest source, a namespace-scope static
+global of its real type in the unit (its constructor and destructor are what the compiler turns into the helper), the
+`// 0x<rva> <global>` header line, and a `// CI hash: 0x<rva> ??__F<global>@@YAXXZ` line with the helper's decorated name.
+`compare` and the bot compare the helper on its own through the internal comparator (the output says so); the unit's other
+functions are compared as before. The hash ignores relocation fields, so an initialiser and a teardown of equal size can
+hash alike: name the `??__E` helper for an initialiser row and the `??__F` one for a teardown row. Only these two
+spellings are admitted; any other static function stays refused.
 
 ## If you can't match it
 
@@ -224,7 +279,7 @@ The table below is generated from `tools/verdicts.py`.
 | `matched` | Byte match on both hosts and one approved review. | none | Merged and recorded; nothing to do. |
 | `mismatch` | The compiled function differs from the game's bytes on a host that finished the comparison. | counts when an explicit claim is contradicted by the completed CI hash comparison | Run `./sr compare`, read the first mismatch and the hint, change the source and push. |
 | `compile_error` | Nothing was compared: the unit did not compile, an include did not resolve, or no symbol bound to the RVA. | contributor's fault, no ledger entry today (the strike ledger excludes compile and setup errors) | Compile it locally with the unit's recipe (`./sr compare`), fix the error, include or binding and push. |
-| `unfit` | Both hosts byte-matched the function on its own, but not as part of its unit file or the others in the PR: a mechanical check on the unit (lint, undeclared adapted body, or a binding that does not equal the unit as pushed) refused it before any review. | none | Keep the function in a unit of its own or fix the finding the comment names; merge main if the branch is behind. Left alone, it goes back to the pool unclaimed. |
+| `unfit` | Both hosts byte-matched the function on its own, but not as part of its unit file or the others in the PR: a mechanical check on the unit (lint, undeclared adapted body, or a binding that does not equal the unit as pushed) refused it before any review. An accepted function whose definition the PR leaves unchanged is not refused for the unit's other functions. | none | Keep the function in a unit of its own or fix the finding the comment names; merge main if the branch is behind. Left alone, it goes back to the pool unclaimed. |
 | `needs_review` | A failure on our side: toolchain, verifier host, CI hash infrastructure, or a record that could not be written. The function was not judged. | none | Nothing to do: the bot re-verifies the head automatically, and a maintainer looks if it repeats. |
 | `refused_rules` | The unit breaks a mechanical source rule (R38 codegen steering, R39 decompiler leftovers, R40 comment contents) and was refused before any compare. | counts only if the rule was in docs/code-rules.md at the PR's base; none for a newer rule | Fix the line the finding names and push. |
 | `review_rejected` | Both hosts byte-matched, but the review did not approve the source. | none | Read the notes under the function, fix the ground they name and push. |

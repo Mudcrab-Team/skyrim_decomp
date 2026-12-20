@@ -4,6 +4,8 @@
 // Adapted bodies: none
 #include "SkyrimVM_9e6290.h"
 
+// guess: loads a counted list of saved names under a lock and passes each to a restore step; a_resolvedAll is
+// cleared when any restore fails. What the names select is not established.
 bool SkyrimVM::LoadPersistentScriptNames(LoadStorage* a_storage, bool& a_resolvedAll)
 {
     SpinLockGuard guard(persistentNamesLock);

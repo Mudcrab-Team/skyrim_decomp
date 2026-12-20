@@ -113,9 +113,8 @@ struct SaveState
     BSStorage* storage;
 };
 
-class UserLogMap
+struct UserLogMap
 {
-public:
     void SaveEntries(SaveState& a_state);
 
     std::uint32_t unk00;     // 00

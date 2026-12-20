@@ -139,8 +139,9 @@ struct SaveUpdateState
     IVirtualMachine* vm;
 };
 
-struct WaitQueue
+class WaitQueue
 {
+public:
     void SaveEntries(SaveWaitState& a_state);
 
     std::uint8_t unk00[0x10]; // 00
@@ -148,8 +149,9 @@ struct WaitQueue
     std::uint32_t unk14;     // 14
 };
 
-struct UpdateQueue
+class UpdateQueue
 {
+public:
     UpdateDataEvent** entries; // 00
     std::uint8_t unk08[8];      // 08
     std::uint32_t count;       // 10

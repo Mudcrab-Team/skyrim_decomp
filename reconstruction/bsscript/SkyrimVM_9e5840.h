@@ -1,17 +1,51 @@
-// Source exposure: mixed (pinned image listing and CrashLogger PDB names; 2013 map names).
+// Source exposure: mixed (pinned image listing and CrashLogger PDB names; 2013 map names and CommonLibSSE-NG@b93280e declarations).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction using the pinned image and labelled names.
-// SkyrimVM, logger, objectBindPolicy, handlePolicy, saveLoadInterface, SaveFileHandleReaderWriter: CRASHLOGGER_PDB(59818@2026.10.24)
+// Adapted bodies: BSSpinLock::Unlock is similar to CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp (MIT);
+//   The origin check also reports AutoMemContext::~AutoMemContext as similar to the sibling bodies the unit cites (CC0-1.0); the unit was drafted from the pinned image listing, and no reuse of that body is known.
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00cc0000_o2.cpp:5936
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/staging/blk_00cc0000_o2.cpp:5821
+// BSSpinLock, Lock, Unlock, BSSpinLockGuard, _owningThread, _lockCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSSpinLockGuard::lock: GUESS(low)
+// SkyrimVM, logger, objectBindPolicy, handlePolicy, saveLoadInterface, SaveFileHandleReaderWriter, AutoMemContext: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSStorage, BSStorage::ErrorCode, BSStorage::Read, BSStorage::EndianSwap: SYMBOLS(tesv-2013-map)
 // BSTSetBase::AddElement, SetAtImpl, NoOpPreviousValueFunctor: SYMBOLS(tesv-2013-map)
-// LoadSavedState, stream and policy projections, registration storage and load helpers: GUESS(low)
+// g_memoryContext_tls_0x768, AutoMemContext::previous, gLoadingScriptState, gUnsupportedScriptVersion, gInvalidScriptSave, HandleReader, FragmentStateReader, RegistrationReader, BeginReadingRegistrations: GUESS(low)
+// gFragmentStateReader, gFirstRegistrationReader, gSecondRegistrationReader, gThirdRegistrationReader: GUESS(low)
+// LoadSavedState, ReadHandleSet, ReadWaitCalls, ReadUpdateEvents, ReadRegistrationState, ReadVersionFiveState, ReadCallQueue: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include <intrin.h>
 
 #include "../bscore/BSStorageWord.h"
 
-class SaveStream
+extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId() noexcept;
+// Declared directly, not through <cstdio>, whose C++ sprintf_s is an inline wrapper rather than the CRT export.
+extern "C" int sprintf_s(char*, std::size_t, const char*, ...);
+
+extern const char gLoadingScriptState[];
+extern const char gUnsupportedScriptVersion[];
+extern const char gInvalidScriptSave[];
+extern __declspec(thread) std::uint32_t g_memoryContext_tls_0x768;
+
+// Selects the allocation context for the current thread until the scope ends, then restores the previous one.
+class AutoMemContext
+{
+public:
+    explicit AutoMemContext(std::uint32_t a_context) : previous(g_memoryContext_tls_0x768)
+    {
+        g_memoryContext_tls_0x768 = a_context;
+    }
+
+    ~AutoMemContext() { g_memoryContext_tls_0x768 = previous; }
+
+private:
+    std::uint32_t previous;
+};
+
+class BSStorage
 {
 public:
     virtual void Slot00();
@@ -57,7 +91,7 @@ namespace SkyrimScript
         virtual ~HandleReaderWriter();
         virtual void Slot01();
         virtual void Slot02();
-        virtual bool ReadHandle(SaveStream& stream, std::uint64_t& handle);
+        virtual bool ReadHandle(BSStorage& stream, std::uint64_t& handle);
     };
 
     // HandleReaderWriter: GUESS(low)
@@ -65,7 +99,7 @@ namespace SkyrimScript
     {
     public:
         ~SaveFileHandleReaderWriter() override = default;
-        bool ReadHandle(SaveStream& stream, std::uint64_t& handle) override;
+        bool ReadHandle(BSStorage& stream, std::uint64_t& handle) override;
     };
 }
 
@@ -74,7 +108,7 @@ class SaveLoadInterface
 public:
     virtual void Slot00();
     virtual void Slot01();
-    virtual bool Load(SaveStream& stream, SkyrimScript::SaveFileHandleReaderWriter& handles,
+    virtual bool Load(BSStorage& stream, SkyrimScript::SaveFileHandleReaderWriter& handles,
         bool& hasScriptState, bool& invalidSave);
 };
 
@@ -105,12 +139,52 @@ public:
     virtual void RetainHandle(std::uint64_t handle);
 };
 
-struct BSSpinLock
+class BSSpinLock
 {
-    std::uint32_t owner;  // 00
-    long depth;           // 04
+public:
+    // noexcept: inferred from the caller's exception map. With a potentially throwing Lock,
+    // the second and fourth guard cleanup ranges start too early. The caller code is identical.
+    // This models the call contract, not a proven spelling of the original declaration.
+    void Lock(std::uint32_t a_pauseAttempts = 0) noexcept;
 
-    void Lock(std::uint32_t pauseAttempts) noexcept;
+    void Unlock() noexcept
+    {
+        // Order the ownership read before updating the lock.
+        _mm_lfence();
+        if (_owningThread == GetCurrentThreadId()) {
+            if (_lockCount == 1) {
+                _owningThread = 0;
+                // Publish the cleared owner before releasing the lock.
+                _mm_mfence();
+                // Release the final hold atomically.
+                _InterlockedCompareExchange(&_lockCount, 0, 1);
+            } else {
+                // Drop just one recursive hold.
+                _InterlockedDecrement(&_lockCount);
+            }
+        }
+    }
+
+private:
+    unsigned long _owningThread;  // 00
+    long _lockCount;             // 04
+};
+
+// Holds a spin lock for the enclosing scope.
+class BSSpinLockGuard
+{
+public:
+    explicit BSSpinLockGuard(BSSpinLock& a_lock) : lock(&a_lock) { lock->Lock(); }
+    ~BSSpinLockGuard()
+    {
+        BSSpinLock* heldLock = lock;
+        if (heldLock) {
+            heldLock->Unlock();
+        }
+    }
+
+private:
+    BSSpinLock* lock;
 };
 
 class HandleSet
@@ -131,17 +205,17 @@ private:
 class SkyrimVM
 {
 public:
-    bool LoadSavedState(SaveStream& stream, bool* rejected);
+    bool LoadSavedState(BSStorage& stream, bool* rejected);
 
 private:
     template <BSSpinLock SkyrimVM::* Lock, HandleSet SkyrimVM::* Section>
-    bool ReadHandleSet(SaveStream& stream, SkyrimScript::SaveFileHandleReaderWriter& handles);
+    bool ReadHandleSet(BSStorage& stream, SkyrimScript::SaveFileHandleReaderWriter& handles);
 
-    bool ReadWaitCalls(SkyrimScript::SaveFileHandleReaderWriter& handles, SaveStream& stream);
-    bool ReadUpdateEvents(SaveStream& stream, bool& hasScriptState);
-    bool ReadRegistrationState(SkyrimScript::SaveFileHandleReaderWriter& handles, SaveStream& stream);
-    bool ReadVersionFiveState(SkyrimScript::SaveFileHandleReaderWriter& handles, SaveStream& stream);
-    bool ReadCallQueue(SaveStream& stream, std::uint16_t version, void* queue);
+    bool ReadWaitCalls(SkyrimScript::SaveFileHandleReaderWriter& handles, BSStorage& stream);
+    bool ReadUpdateEvents(BSStorage& stream, bool& hasScriptState);
+    bool ReadRegistrationState(SkyrimScript::SaveFileHandleReaderWriter& handles, BSStorage& stream);
+    bool ReadVersionFiveState(SkyrimScript::SaveFileHandleReaderWriter& handles, BSStorage& stream);
+    bool ReadCallQueue(BSStorage& stream, std::uint16_t version, void* queue);
 
     std::uint8_t unk000[0x218];
     SaveLoadInterface* saveLoadInterface;       // 0218
@@ -167,3 +241,25 @@ private:
     void* secondReadQueue;                     // 88F8
     void* secondWriteQueue;                    // 8900
 };
+
+using HandleReader = SkyrimScript::SaveFileHandleReaderWriter;
+
+class FragmentStateReader
+{
+public:
+    bool Load(HandleReader& handles, BSStorage& stream, bool& hasScriptState);
+};
+
+template <int Section>
+class RegistrationReader
+{
+public:
+    bool Load(BSStorage& stream);
+};
+
+extern FragmentStateReader* gFragmentStateReader;
+extern RegistrationReader<0>* gFirstRegistrationReader;
+extern RegistrationReader<1>* gSecondRegistrationReader;
+extern RegistrationReader<2>* gThirdRegistrationReader;
+
+bool BeginReadingRegistrations(BSStorage& stream);

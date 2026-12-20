@@ -63,6 +63,15 @@ class LintTests(unittest.TestCase):
     def test_good_unit_passes(self):
         self.assertEqual(self.problems(), [])
 
+    def test_a_bhk_class_names_its_unit_like_an_hk_class(self):
+        (self.root / 'reconstruction/misc/Widget.h').unlink()
+        (self.root / 'reconstruction/misc/Widget.cpp').unlink()
+        (self.root / 'reconstruction/misc/bhkWidget.h').write_text(HEADER.replace('Widget', 'bhkWidget'))
+        (self.root / 'reconstruction/misc/bhkWidget.cpp').write_text(SOURCE.replace('Widget', 'bhkWidget'))
+        self.assertEqual(self.problems(), [])
+        self.assertTrue(lint.SOURCE.fullmatch('reconstruction/bshavok/bhkCharacterState.h'))
+        self.assertFalse(lint.SOURCE.fullmatch('reconstruction/bshavok/bkCharacterState.h'))
+
     def test_free_function_header_requires_a_labelled_declaration(self):
         path = 'reconstruction/misc/FreeFunction_1234.h'
         header = '// Source exposure: binary-analysis\n// RunExample: GUESS(low)\n#pragma once\n'
@@ -175,6 +184,23 @@ class LintTests(unittest.TestCase):
         self.assertFalse(any('header must declare' in p for p in lint.lint_file(self.root, name, BUILD)))
         path.write_text(header.replace('Widget, Widget::Get:', 'Widget::Get:'))
         self.assertTrue(any('explicitly SIBLING-labelled class' in p for p in lint.lint_file(self.root, name, BUILD)))
+
+    def test_a_split_unit_may_name_its_class_through_the_shared_header_it_includes(self):
+        (self.root / 'reconstruction/shared').mkdir()
+        shared = self.root / 'reconstruction/shared/Widget.h'
+        shared.write_text(HEADER)
+        name = 'reconstruction/misc/Widget_1234.h'
+        path = self.root / name
+        path.write_text('// Source exposure: binary-analysis\n// Widget::Get: GUESS(low)\n'
+                        '#pragma once\n#include "shared/Widget.h"\n')
+        self.assertFalse(any('header must declare' in p for p in lint.lint_file(self.root, name, BUILD)))
+        # A forward declaration or a mention in a comment is not the class's definition.
+        shared.write_text('#pragma once\n// class Widget {\nclass Widget;\n')
+        self.assertTrue(any('header must declare class Widget' in p for p in lint.lint_file(self.root, name, BUILD)))
+        # Only a header the unit includes counts, not one that merely exists.
+        shared.write_text(HEADER)
+        path.write_text('// Source exposure: binary-analysis\n// Widget::Get: GUESS(low)\n#pragma once\n')
+        self.assertTrue(any('header must declare class Widget' in p for p in lint.lint_file(self.root, name, BUILD)))
 
     def test_include_style(self):
         self.assert_problem('must be included as "misc/Widget.h"', source=SOURCE.replace('"Widget.h"', '<misc/Widget.h>'))

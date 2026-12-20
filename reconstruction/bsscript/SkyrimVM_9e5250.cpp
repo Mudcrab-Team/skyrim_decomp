@@ -4,6 +4,7 @@
 // Adapted bodies: none
 #include "SkyrimVM_9e5250.h"
 
+// Saves the queued line-of-sight checks under their lock: the count, then each entry.
 bool SkyrimVM::SaveQueuedLOSChecks(SavePatcher* a_patcher, BSStorage* a_storage)
 {
     BSSpinLockGuard guard(queuedLOSEventCheckLock);

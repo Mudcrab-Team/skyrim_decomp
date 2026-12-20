@@ -15,6 +15,7 @@ import revision_cache as cache
 import git_context
 import ci_target_hash_check as ci
 import check
+import progress_io
 import validation_reads
 
 
@@ -38,7 +39,7 @@ class RevisionTests(unittest.TestCase):
         self.write('reconstruction/a/A.h', '// synthetic header\n')
         self.write('reconstruction/b/B.cpp', '#include "B.h"\n')
         self.write('reconstruction/b/B.h', '// independent header\n')
-        self.write('tools/tool.py', '# synthetic tool\n')
+        self.write('tools/check.py', '# synthetic tool\n')
         self.git('add', '.')
         self.git('commit', '-qm', 'synthetic baseline')
 
@@ -64,8 +65,19 @@ class RevisionTests(unittest.TestCase):
         self.write('findings/new.md', 'new untracked evidence\n')
         self.assertNotEqual(staged, cache.snapshot(self.root))
         self.assertEqual(staged, cache.snapshot(self.root, staged=True))
-        self.write('tools/tool.py', '# changed checker\n')
+        self.write('tools/check.py', '# changed checker\n')
         self.assertNotEqual(staged, cache.snapshot(self.root, staged=True))
+
+    def test_tool_the_check_never_imports_leaves_the_snapshot_and_scan_memo_alone(self):
+        staged = cache.snapshot(self.root, staged=True)
+        with patch.object(check, 'inspect_payload', wraps=check.inspect_payload) as scan:
+            check.check_git(self.root, staged=True)
+            scan.reset_mock()
+            self.write('tools/contrib.py', '# contributor tooling\n')
+            self.assertEqual(staged, cache.snapshot(self.root, staged=True))
+            check.check_git(self.root, staged=True)
+            scan.assert_not_called()
+            self.assertNotEqual(staged, cache.snapshot(self.root, staged=True, roots=None))
 
     def test_ignored_public_header_changes_invalidate_working_snapshot(self):
         self.write('.git/info/exclude', '*.ignored.h\n')
@@ -173,7 +185,7 @@ class RevisionTests(unittest.TestCase):
             scan.reset_mock()
             check.check_git(self.root)
             self.assertEqual(scan.call_count, 1)
-            self.write('tools/tool.py', '# scanner dependency edit\n')
+            self.write('tools/check.py', '# scanner dependency edit\n')
             scan.reset_mock()
             check.check_git(self.root)
             self.assertEqual(scan.call_count, 7)  # six index blobs and changed tool on disk
@@ -310,7 +322,8 @@ class RevisionTests(unittest.TestCase):
             check.file_sha256(self.root, 'builds/target.json')
             self.assertIn(path.absolute(), validation_reads._READS.get())
             raise ValueError('synthetic validation refusal')
-        self.write('data/progress.json', '{}')
+        # The canonical spelling of {}: check.load refuses any other before validate runs.
+        self.write('data/progress.json', progress_io.dumps({}))
         self.write('builds/target.json', '{}')
         for _ in range(2):
             # This fixture checks the read scope, so it need not compete for the host's

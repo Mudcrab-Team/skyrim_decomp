@@ -4,6 +4,7 @@
 // Adapted bodies: none
 #include "SkyrimVM_9e4ff0.h"
 
+// Saves the user log map under its lock: the number of logs, then each entry.
 bool SkyrimVM::SaveUserLogMap(BSStorage* a_storage)
 {
     BSSpinLockGuard guard(userLogMapLock);

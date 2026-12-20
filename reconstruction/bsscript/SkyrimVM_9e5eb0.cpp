@@ -4,6 +4,8 @@
 // Adapted bodies: none
 #include "SkyrimVM_9e5eb0.h"
 
+// Loads the queued wait calls (real, menu-mode and game time) and the queued update events (real and game
+// time), each list as a count followed by its entries; stops at the first failed read.
 bool SkyrimVM::LoadQueuedCallbacks(HandleReader* a_handles, LoadStorage* a_storage)
 {
     constexpr std::uint32_t maxRealTimeOffset = 24 * 60 * 60 * 1000;

@@ -68,8 +68,9 @@ private:
 class SkyrimVM
 {
 public:
-    struct InventoryEventFilter
+    class InventoryEventFilter
     {
+    public:
         bool SaveFilter(VMStorage& a_storage);
 
         std::uint8_t unknown00[8];

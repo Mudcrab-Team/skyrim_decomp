@@ -19,7 +19,11 @@ the token cannot list collaborators and discovery falls back to the legacy maint
 Run one bot process per GitHub login. The bot self-assigns when it starts work on a PR.
 For manual work, self-assign in GitHub before writing to the PR.
 Only a maintainer assignment counts, and each bot skips PRs held by another maintainer.
-The default cap is 10 open claims per operator. Set `SR_PR_CLAIM_LIMIT` to change it.
+The default cap is 10 open claims per operator. Set `SR_PR_CLAIM_LIMIT` to change it. The bot returns the
+claim of a PR that only waits on its author, so the cap counts PRs that need work.
+PRs are processed oldest first by PR number so no backlog item starves behind newer pushes.
+A bot under the service pins each new `origin/main` by itself. To keep a hand-deployed revision that is not on
+`origin/main` yet, set `SR_BOT_WATCH_MAIN=0` in the service's `extra_env`; remove it to follow `main` again.
 The assignment lapses after 24 hours without activity from its holder. A sticky edit, a bot
 review run or a bot branch push renews it. GitHub reviews and visible push activity count too.
 GitHub can delay ordinary push events, so use `claim N` to renew immediately after a manual push.
@@ -32,6 +36,28 @@ let the current worker finish or stop it, then unassign yourself in GitHub or ru
 Keep one maintainer assignee per PR so the bot can verify ownership before it writes or merges.
 Use `release --mine` to hand over all open PR claims for your verified login. GitHub records
 the unassignment on each PR timeline.
+
+## Token use of the reviews
+
+The bot appends one JSON line per model call to `.local/pr-bot/usage.jsonl` under its `--root`
+checkout (`usage.jsonl` in the `--work` directory if you set one). A line holds the end time,
+reviewer (`codex`, `claude`, or `agy`), model, effort, PR, head, chunk, wall seconds, `ok`, the token
+counts, and `cost_usd` where the CLI gives a list-price figure. It holds no prompt or review text.
+`input_tokens` includes cached input, `total_tokens` is input plus output, and reasoning is part
+of output. A call whose usage cannot be read has null counts and a `reason`; the review goes on.
+A call that timed out is logged the same way, so its tokens are missing from the sums.
+
+The bot log has one `usage:` line per call. The 10-minute `poll:` report line ends with the model
+tokens of that window and since this bot process started; a restart resets the second figure.
+
+```sh
+python3 tools/pr_bot_usage.py --since 24h --root <the bot's checkout>
+```
+
+This reads the log only. It prints calls, tokens and tokens per hour by reviewer and model.
+`--since` takes `m`, `h` or `d`; without it the whole log is summed. `--root` defaults to
+`SR_BOT_ROOT`, then to the checkout the script is in. When the log is younger than the period,
+the hourly rate uses the age of the log, so a rate from a few minutes of data means little.
 
 ## Each tick (about every 30 minutes)
 
@@ -53,6 +79,10 @@ Follow [Self-review before any review](../AGENTS.md#self-review-before-any-revie
   again on the next tick and shows the reported model in the sticky. Existing v1 comments count by
   default, with a reminder to use v2 next time. Set `SR_ALLOW_SELF_REVIEW_V1=0` to require v2.
   `SR_REQUIRE_SELF_REVIEW=0` disables the bot check. The contributor and reviewer rule still applies.
+- **self-review incomplete**: the `ready` result's Coverage section does not give a status to every
+  function the changed units claim (or it has no Coverage section). The sticky names the missing RVAs.
+  The author reruns the current brief, which lists them. `SR_REQUIRE_SELF_REVIEW_COVERAGE=0` turns
+  the coverage check off.
 - **header**: a changed unit header breaks the compact-header budget; the comment names file, lines
   over and which lines count. Held before any compile. Small: fix it on the branch yourself.
 - **stale**: an already accepted function's record binds the unit text, and this PR's edit outdates it.
@@ -69,7 +99,11 @@ Follow [Self-review before any review](../AGENTS.md#self-review-before-any-revie
 - **leak**: leakgrep hit or a review that names concrete evidence (copied text, decompiler artifact,
   secret, host path, steering, origin similarity). Blocks the whole PR. For similarity to a private
   sibling the contributor cannot see the source: ask them to rewrite the body, never to "remove the
-  copy". A leak claim with no named evidence is a style opinion and does not count.
+  copy". A leak claim with no named evidence is a style opinion and does not count. The comment lists
+  each place the review named in the PR's own files (file, line, kind of source: game text, listing,
+  decompiler output, community, sibling or private source) and never the text. When it names none, it
+  gives a review reference `pr<N>-<head12>`: the operator reads that stored answer locally and tells
+  the author the file and kind, without quoting it.
 - **tooling**: no file under `reconstruction/`; not a function PR (see below).
 - **conflict**: PR conflicts with main. The bot merges main into the branch only when contributors
   allow maintainer edits and only header comment blocks conflict; anything else is the contributor's.
@@ -146,6 +180,11 @@ local compare results or acceptance. You can tell it is down when no sticky comm
 changed on open PRs for well over an hour although new heads or PRs exist. Report that to the
 maintainer once; do not try to compare or accept by hand. Host-specific restart steps live in the
 maintainer's private notes.
+
+A bot fix that has merged reaches an auto-deploying service within minutes (it pins `origin/main` itself and
+drains onto it; see [the service setup](pr-bot-service.md#updates-logs-and-handover)); do not restart it by hand
+to speed that up, and do not expect it to restart mid-PR. A `gh failed (<cause>: ...)` line in the log names why
+GitHub calls backed off; the `gh calls in N min` line shows the call rate.
 
 ## Permitted sources and labels
 

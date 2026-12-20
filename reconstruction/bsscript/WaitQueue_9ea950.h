@@ -5,7 +5,6 @@
 // WriteBuffer, start, capacity, cursor, buffer, buffered, ReserveWrite: GUESS(low)
 // BSStorage::Write<T> by value, BSTArray::ForEach, Begin, End: SYMBOLS(tesv-2013-map)
 // ConstIterator, current: GUESS(low)
-
 // WaitCall, timeToSendEvent, stackID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // WaitSave, WaitQueue, WriteSave, entries, size, ok, storage, clock, maxOffset, log, WaitLog, Log, FormatWarning, g_waitOffsetWarning: GUESS(low)
 // VisitResult: GUESS(low)

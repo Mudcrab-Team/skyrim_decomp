@@ -4,6 +4,8 @@
 // Adapted bodies: none
 #include "SkyrimVM_9e4c90.h"
 
+// Saves the queued wait calls (real, menu-mode and game time) and the queued update events, each list as a
+// count followed by its entries relative to the current time of its clock.
 bool SkyrimVM::SaveScheduledEvents(SaveFileHandleReaderWriter* a_handles, BSStorage* a_storage)
 {
     const auto now = GetCurrentVMTime();

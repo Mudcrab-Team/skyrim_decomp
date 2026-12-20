@@ -73,7 +73,8 @@ A function is accepted only when ALL of these hold:
    - Tracked files are limited to 1 MiB, except the generated `data/progress.json`,
      `reconstruction/INDEX.md`, `reports/<build id>/symbol-map.json`, its
      `symbol-map.history.json`, and `reports/<build id>/families/*.json`, which are limited to
-     32 MiB. The same text, content and existing metadata validation checks still apply.
+     48 MiB (`LARGE_INVENTORY_MIB` in `tools/check.py`); past 40 MiB the check prints a warning
+     but still passes. The same text, content and existing metadata validation checks still apply.
    - `tools/lint_reconstruction.py` reports nothing for any file under `reconstruction/` (run
      by `tools/check.py`): no inline assembly, `__emit`, raw byte arrays, `\x` byte strings,
      codegen-only pragmas or `__declspec`; header fields present; include style. `__forceinline`,
@@ -144,13 +145,24 @@ A function is accepted only when ALL of these hold:
    strong duties below, by maintainer decision WITHOUT a calibration (`docs/authorizations.md`,
    Notes). The alias `sonnet` is not admitted.
 
+   The Gemini 4 Neon class as a strong Reviewer is admitted as `gemini-4-neon-xhigh`,
+   `gemini-4-neon-high`, and `gemini-4-neon-medium`, under every profile, for any review
+   (ordinary, delta and full) and for the strong duties below, through an operator's Antigravity
+   CLI (`agy`) account and within the exposure in `docs/authorizations.md`, by maintainer
+   decision WITHOUT a calibration (`docs/authorizations.md`, Notes). The Gemini 4 Hydrogen class
+   as a Reviewer is admitted as `gemini-4-hydrogen-xhigh`, `gemini-4-hydrogen-high`, and
+   `gemini-4-hydrogen-medium`, under every profile, for ordinary, delta and full reviews (not
+   strong duties).
+
    The Sol class as the strong Reviewer is admitted only as `gpt-6.1-sol` under `claude-low`
    for any review. Terra is the default Reviewer. For the strong duties (confirmation of a
    non-Opus `escalate` before the maintainer, and reviews of comparator, validator, verifier or
-   acceptance-rule changes) the tools admit Sonnet, Sol or Opus, never Terra. Unlike Terra,
+   acceptance-rule changes) the tools admit Gemini 4 Neon, Sonnet, Sol or Opus, never Terra or
+   Gemini 4 Hydrogen. Unlike Terra,
    Sol was admitted by maintainer decision WITHOUT a calibration:
    "sol is goood enough dont waste time" (`docs/authorizations.md`, Notes). Sol may give a fresh
-   function review when confirming an escalation. Outside `claude-low`, Sonnet or Opus may do these strong review duties. Reviewer independence is per run: use fresh context, never the
+   function review when confirming an escalation. Outside `claude-low`, Gemini 4 Neon, Sonnet or
+   Opus may do these strong review duties. Reviewer independence is per run: use fresh context, never the
    run that drafted, engineered, triaged or first-reviewed the function, including machinery
    and rule changes. A non-Opus `reject` needs no confirmation.
    The acceptance tools refuse models not admitted for the profile in use.
@@ -508,6 +520,13 @@ during that window (no revoke), and `reconstruction/INDEX.md` shows `STALE`. Cle
    was current) equals the new one; then it replaces the Reviewer record with a schema 3 record
    binding both digests and both hashes.
 
+From a contributor PR the PR bot does all three: it takes every accepted function whose include
+closure the PR changes as a companion, compares it on both hosts against the PR's text, re-reviews
+it unless its own definition is unchanged, and writes the new records into the merge commit, or
+blocks the merge if any one does not match. A contributor may therefore extend a shared header
+(`docs/contributing-agent.md`, "Extending a shared header"); `tools/check.py` on the PR branch
+reports those functions stale until then, and that is not a gate on the branch.
+
 A delta review is not weaker evidence of a match (the reproduced comparator pass is the
 evidence and is re-run in step 1); it narrows what the Reviewer re-reads to what changed. Records
 written before comparator version 2 carry no code-section hash; a stale acceptance whose
@@ -735,8 +754,11 @@ and outcome criteria. Update `updated_at` when the data changes. Git history is 
 
 A failed compare is retried under the alternative flag sets `data/recipe-alternatives.json` lists for the unit's
 recipe (`tools/recipe_alternatives.py`; `./sr compare` and `tools/verifier/attempt`, `--no-retry` skips it). Each
-alternative is a recipe file of its own, the base recipe's flags with the declared change (today `-noeh`: no `/EHsc`),
-tried in order for a function the pinned image's unwind data gives no exception handler. A pass prints
+alternative is a recipe file of its own, the base recipe's flags with the declared change, tried in order for the
+functions its condition selects: `-noeh` (no `/EHsc`) for a function the pinned image's unwind data gives no exception
+handler, and `-gs` (`/GS` instead of `/GS-`) for one whose handler the committed CrashLogger PDB names map names a `/GS`
+handler (`__GSHandlerCheck`, `__GSHandlerCheck_EH`, `__GSHandlerCheck_SEH`), i.e. one that checks a security cookie.
+The name only picks which functions are retried; the comparator binds the handler by RVA and checks its data. A pass prints
 `MATCH (under <flags>)` and the `Recipe:` line to add. The retry is advisory and never a match: the verdict under the
 unit's recipe stands. The unit is accepted under the other flags only when its own `Recipe:` line names the alternative
 recipe, because the CI hash job and the second host compile with the recipe the unit names and the target-hash manifest

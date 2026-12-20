@@ -20,7 +20,7 @@ from source_digest import include_closure, _repo_file
 from digest_v2 import tu_digest
 from local_paths import local_path, no_sibling_names
 
-UNIT = re.compile(r'reconstruction/((?:[a-z][a-z0-9_]*/)*[a-z][a-z0-9_]*)/((?:hk[a-z]{0,2})?[A-Z][A-Za-z0-9_]*)\.(h|cpp)\Z')
+UNIT = re.compile(r'reconstruction/((?:[a-z][a-z0-9_]*/)*[a-z][a-z0-9_]*)/((?:b?hk[a-z]{0,2})?[A-Z][A-Za-z0-9_]*)\.(h|cpp)\Z')
 
 
 def publication_problems(ctx, base, rows, head=None, merge_method='squash', *, scope=False):
@@ -160,9 +160,6 @@ def source_problems(root, names, target, *, headers=contrib_screen.STANDARD_HEAD
                 problems += [diagnostic(f'{cpp}: deterministic screen: {code}') for code in codes]
         except (OSError, ValueError) as exc:
             problems.append(diagnostic(str(exc)))
-    own_headers = {PurePosixPath(c).with_suffix('.h').as_posix() for c in compiled}
-    # Shared declarations are only included, never compiled as a unit; a unit's own header is not.
-    included_only = {n for n in all_names if n.endswith('.h') and n not in own_headers}
     for name in sorted(all_names):
         path = root / name
         if _repo_file(root, name) != name:
@@ -178,12 +175,11 @@ def source_problems(root, names, target, *, headers=contrib_screen.STANDARD_HEAD
         problems += screen_diagnostics(blob, name, headers=headers, changed=name in all_names_changed)
         if name in all_names_changed:
             problems += leakgrep_diagnostics(blob, name)
-        try:
-            problems += [diagnostic(p) for p in lint_reconstruction.lint_file(root, name, target)]
-            problems += [diagnostic(p) for p in prereview.readiness_problems(root, name, blob.decode('utf-8'),
-                                                                            included_only)]
-        except (UnicodeError, ValueError) as exc:
-            problems.append(diagnostic(f'{name}: source lint failed ({type(exc).__name__})'))
+            try:
+                problems += [diagnostic(p) for p in lint_reconstruction.lint_file(root, name, target)]
+                problems += [diagnostic(p) for p in prereview.readiness_problems(root, name, blob.decode('utf-8'))]
+            except (UnicodeError, ValueError) as exc:
+                problems.append(diagnostic(f'{name}: source lint failed ({type(exc).__name__})'))
     # R38-R40 of docs/code-rules.md apply to the files this change touches, not to the include closure:
     # headers a unit merely includes may carry older debt that is not this contributor's to fix.
     for name in sorted(set(names)):
@@ -219,7 +215,8 @@ def provenance_findings(ctx, unit, root=None):
         if not hit['trivial'] and not hit['fork_of'] and not hit['declared']:
             problems.append(f'{hit.get("file", unit[-1])}:{hit.get("line", 1)}: '
                             'a body close to a community body is not declared in the unit header; '
-                            'fix: declare the adapted body and its source in the leading header '
+                            'fix: name it and its source in the leading header, as an adapted body or, '
+                            'if the upstream body was not opened, as a resemblance '
                             '(docs/drafter-card.md, "Declare adapted bodies")')
     missing = [r for r in missing if r != 'fo4-private']
     if missing:
@@ -303,7 +300,7 @@ def intake_problems(ctx, rows, head=None, details=None):
         wanted.update(n for n in entries if n.startswith('reconstruction/') and
                       (n.endswith('.h') or n.startswith('reconstruction/recipes/')))
         sources = blobs(ctx.repo, entries, wanted)
-        sources.update(blobs(ctx.repo, entries, lint_dependencies(sources)))
+        sources.update(blobs(ctx.repo, entries, lint_dependencies({n: sources[n] for n in names if n in sources})))
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             for name, blob in sources.items():

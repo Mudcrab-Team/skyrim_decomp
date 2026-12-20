@@ -4,6 +4,8 @@
 // Adapted bodies: none
 #include "SkyrimVM_9e7540.h"
 
+// Loads one saved update event (single-shot flag, time offset, interval and handle), clamps an offset beyond the
+// limit or before the current time with a warning, queues the event and keeps its handle alive.
 bool SkyrimVM::LoadUpdate(HandleReader* a_handles, LoadStorage* a_storage, std::uint32_t a_now, std::uint32_t a_limit, UpdateQueue& a_queue)
 {
     std::int32_t offset = 0;

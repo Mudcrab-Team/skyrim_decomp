@@ -6,6 +6,8 @@
 
 #include <cmath>
 
+// Loads one saved wait call (time offset and stack id), clamps an offset beyond the limit or before the current
+// time with a warning, and queues the call relative to a_now.
 bool SkyrimVM::LoadWait(const LoadStorage& a_storage, std::uint32_t a_now, std::uint32_t a_limit, WaitQueue& a_queue)
 {
     std::int32_t offset = 0;

@@ -1,5 +1,7 @@
-// Source exposure: mixed (pinned image listing; 2013 map names).
+// Source exposure: mixed (pinned image listing; 2013 map names; community declarations).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing.
+// Adapted bodies: CallbackList::Unlock's release is similar to BSSpinLock::Unlock in CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp (MIT).
 // BSStorage::Write<T>, BSContainer::ForEachResult, ForEach, ForEachCounter: SYMBOLS(tesv-2013-map)
 // VMStorage, Slot01, Slot02, Slot03, Read, Write, Reserve, ReadFormID, swapEndian, buffered, Buffer, buffer, cursor, destination: GUESS(low)
 // StackCallbackArchive, SaveCallbacks, StackCallback, Save, CallbackNode, CallbackList, TryLock, Lock, Unlock, locked, callback, next, head: GUESS(low)

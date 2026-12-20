@@ -6,6 +6,7 @@
 
 #include "../bscore/BSStorageWord.h"
 
+// Reads one 32-bit count in the stream's byte order; returns the stream status.
 // ReadWord: GUESS(low)
 static inline int ReadWord(VMStorage& a_storage, std::uint32_t& a_count)
 {
@@ -20,6 +21,7 @@ static inline int ReadWord(VMStorage& a_storage, std::uint32_t& a_count)
     return status;
 }
 
+// Loads the filter's two form-id sets: both counts first, then the item ids, then the list ids.
 bool SkyrimVM::InventoryEventFilter::Load(VMStorage& a_storage)
 {
     std::uint32_t itemCount = 0;

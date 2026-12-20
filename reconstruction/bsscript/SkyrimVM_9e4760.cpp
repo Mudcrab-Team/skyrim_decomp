@@ -4,14 +4,22 @@
 // Adapted bodies: none
 #include "SkyrimVM_9e4760.h"
 
+// g_text_19925a0: GUESS(low) STANDIN
+extern const char g_text_19925a0[];
+// g_text_19925c0: GUESS(low) STANDIN
+extern const char g_text_19925c0[];
+
+// Saves the script VM's state: posts a progress message, writes the handle table and the save version, then
+// each queue and registration section under its lock. Stops at the first failed section; in measure-only mode
+// the same writes measure the save size.
 bool SkyrimVM::SaveGame(BSStorage* a_storage, bool a_measureOnly)
 {
     constexpr auto kSaveVersion = 5u;
     constexpr auto kScriptMemoryContext = 20u;
     if (a_measureOnly) {
-        logger.PostMessage("Calculating save size...", 0);
+        logger.PostMessage(g_text_19925a0, 0);
     } else {
-        logger.PostMessage("Saving game...", 0);
+        logger.PostMessage(g_text_19925c0, 0);
     }
 
     SaveFileHandleReaderWriter handles;

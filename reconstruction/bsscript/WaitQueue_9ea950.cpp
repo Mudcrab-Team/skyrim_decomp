@@ -4,6 +4,7 @@
 // Adapted bodies: none
 #include "WaitQueue_9ea950.h"
 
+// Passes each queued wait call to the save functor until it asks to stop; returns the last result.
 VisitResult WaitQueue::WriteSave(WaitSave& a_save) const
 {
     VisitResult result = VisitResult::Continue;

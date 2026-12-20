@@ -6,7 +6,7 @@
 // impl, handlePolicy: CRASHLOGGER_PDB(59818@2026.10.24)
 // UpdateDataEvent and event members, array allocator virtual signatures: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MoveUp, Push, Add, AddUninitialized (array and binary-heap helper names): SYMBOLS(tesv-2013-map)
-// LoadUpdate, update queue and storage, allocator, VM and handle helpers and their declarations: GUESS(low)
+// LoadUpdate, UpdateQueue, ScriptLoadArrayAllocator, HeapArrayAllocator, ArrayLength, RegistrationArray: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -95,17 +95,17 @@ struct ScriptLoadHeap
 extern ScriptLoadHeap g_scriptLoadHeap;
 extern long g_scriptLoadHeapState;
 void FreeScriptLoadBlock(void* a_block, std::size_t a_size) noexcept;
-class ArrayAllocator
+class ScriptLoadArrayAllocator
 {
 public:
     virtual bool Allocate(std::uint32_t a_capacity, std::uint32_t a_elementSize) = 0;
     virtual bool Reallocate(std::uint32_t a_capacity, std::uint32_t a_front, std::uint32_t a_shift,
         std::uint32_t a_back, std::uint32_t a_elementSize) = 0;
     virtual void Deallocate() noexcept = 0;
-    virtual ~ArrayAllocator() {}
+    virtual ~ScriptLoadArrayAllocator() {}
 };
 
-class HeapArrayAllocator : public ArrayAllocator
+class HeapArrayAllocator : public ScriptLoadArrayAllocator
 {
 public:
     explicit HeapArrayAllocator(void* a_array) : array(a_array) {}
@@ -120,7 +120,7 @@ public:
 class ArrayLength
 {
 public:
-    std::uint32_t Append(ArrayAllocator& a_allocator, std::uint32_t a_capacity, std::uint32_t a_elementSize);
+    std::uint32_t Append(ScriptLoadArrayAllocator& a_allocator, std::uint32_t a_capacity, std::uint32_t a_elementSize);
 
     std::uint32_t count;  // 00
 };
@@ -221,8 +221,12 @@ struct UpdateDataEvent
     VMHandle handle;                // 10
 };
 
-struct UpdateQueue : RegistrationArray<UpdateDataEvent>
+class UpdateQueue : public RegistrationArray<UpdateDataEvent>
 {
+public:
+    // noexcept: the caller's exception map has no state transition at MoveUp while the
+    // registration is live. A potentially throwing declaration adds one with identical caller code.
+    // This models the call contract, not a proven spelling of the original declaration.
     std::uint32_t MoveUp(std::uint32_t a_index) noexcept;
 
     bool Push(const RegistrationPtr<UpdateDataEvent>& a_entry)

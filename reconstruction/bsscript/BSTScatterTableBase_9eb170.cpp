@@ -9,8 +9,8 @@
 
 namespace
 {
-    // Counts the characters of a string; a missing string counts as empty.
-    std::uint32_t Length(const char* a_text)
+    // Counts the characters of a string; a missing string counts as empty. Used only by WriteString below.
+    inline std::uint32_t Length(const char* a_text)
     {
         return a_text ? static_cast<std::uint32_t>(std::strlen(a_text)) : 0;
     }
@@ -59,6 +59,8 @@ public:
         return success ? BSContainer::ForEachResult::Continue : BSContainer::ForEachResult::Stop;
     }
 
+    // Reports whether every write so far succeeded. The 2013 map records this accessor for the functor;
+    // nothing in this unit calls it.
     bool QSuccess() const { return success; }
 
 private:
