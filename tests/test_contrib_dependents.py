@@ -204,6 +204,33 @@ class DependentChecks(unittest.TestCase):
         self.assertEqual([row['result'] for row in rows], ['hash-match'] * 2)
         compiled.assert_not_called()
 
+    def test_keyword_only_variant_detection(self):
+        # Issue #2266: U (struct) vs V (class) before `<TypeName>@@` is a mangling-only change.
+        old = '?Update@NiNode@@QEAAXPEAVNiUpdateData@@@Z'
+        new = '?Update@NiNode@@QEAAXPEAUNiUpdateData@@@Z'
+        self.assertTrue(dependents._is_keyword_only_variant(old, new))
+        self.assertTrue(dependents._is_keyword_only_variant(new, old))
+        # Different method name (not a type keyword tag before @@) must NOT match.
+        self.assertFalse(dependents._is_keyword_only_variant('?GetU@NiNode@@QEAAXXZ', '?GetV@NiNode@@QEAAXXZ'))
+        self.assertFalse(dependents._is_keyword_only_variant(old, old))
+        self.assertFalse(dependents._is_keyword_only_variant(old, old + 'X'))
+
+    def test_keyword_only_match_accepts_unique_hash_matching_symbol(self):
+        from types import SimpleNamespace
+        old = '?Update@NiNode@@QEAAXPEAVNiUpdateData@@@Z'
+        new = '?Update@NiNode@@QEAAXPEAUNiUpdateData@@@Z'
+        fake_obj = SimpleNamespace(
+            symbols={0: SimpleNamespace(name=new, section=1, storage=2)},
+            section=lambda _i: SimpleNamespace(flags=0x00000020),
+        )
+        with patch('pecoff.CoffObject', return_value=fake_obj), \
+                patch.object(hashes, 'candidate', return_value='hash-match') as cand:
+            self.assertEqual(dependents._keyword_only_match(b'obj', old, {}, hashes), new)
+            cand.assert_called_once_with(b'obj', new, {})
+        with patch('pecoff.CoffObject', return_value=fake_obj), \
+                patch.object(hashes, 'candidate', return_value='mismatch'):
+            self.assertIsNone(dependents._keyword_only_match(b'obj', old, {}, hashes))
+
 
 if __name__ == '__main__':
     unittest.main()

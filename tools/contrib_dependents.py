@@ -161,6 +161,46 @@ def prefetch_objects(ctx, root, jobs, work, build_id):
         return objects
 
 
+import re
+
+_TYPE_NAME_TAIL = re.compile(r'[A-Za-z_][A-Za-z0-9_]*@@')
+
+
+def _is_keyword_only_variant(old_symbol, new_symbol):
+    """True when two MSVC decorated names differ only in `class` (`V`) vs `struct` (`U`) type tags."""
+    if len(old_symbol) != len(new_symbol) or old_symbol == new_symbol:
+        return False
+    diffs = [i for i, (a, b) in enumerate(zip(old_symbol, new_symbol)) if a != b]
+    return all({old_symbol[i], new_symbol[i]} == {'U', 'V'}
+               and _TYPE_NAME_TAIL.match(old_symbol[i + 1:])
+               for i in diffs)
+
+
+def _keyword_only_match(blob, symbol, target, hashes):
+    """The unique code-section symbol differing only by `class`/`struct` mangling that still hash-matches, else None."""
+    from pecoff import CoffObject, Reject, SCN_CNT_CODE, STORAGE_EXTERNAL
+    try:
+        obj = CoffObject(blob)
+    except (ValueError, Reject):
+        return None
+    matches = []
+    for sym in obj.symbols.values():
+        if sym.section <= 0 or sym.storage != STORAGE_EXTERNAL:
+            continue
+        if not (obj.section(sym.section).flags & SCN_CNT_CODE):
+            continue
+        if _is_keyword_only_variant(symbol, sym.name):
+            matches.append(sym.name)
+    if len(matches) != 1:
+        return None
+    alt = matches[0]
+    try:
+        verdict = hashes.candidate(blob, alt, target)
+    except (ValueError, Reject):
+        return None
+    return alt if verdict == 'hash-match' else None
+
+
 def compare_units(ctx, root, work, units, manifest):
     from contrib import Stop, apply_wine_env, check_toolchain, compile_unit, DEFAULT_RECIPE, unit_recipe
     from pecoff import Reject
@@ -219,7 +259,12 @@ def compare_units(ctx, root, work, units, manifest):
                     try:
                         verdict = hashes.candidate(blob, symbol, target)
                     except (ValueError, Reject):
-                        row['reason'] = 'accepted symbol or object layout changed'
+                        alt = _keyword_only_match(blob, symbol, target, hashes)
+                        if alt is not None:
+                            row.update(result='hash-match', re_recorded=True, old_symbol=symbol, new_symbol=alt,
+                                       reason='symbol keyword changed (mangling only); bytes match')
+                        else:
+                            row['reason'] = 'accepted symbol or object layout changed'
                     else:
                         if verdict == 'hash-match':
                             row['result'] = verdict
