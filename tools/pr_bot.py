@@ -7870,18 +7870,17 @@ def should_reserve_for_owner(internal, on_pool_count, owner_on_pool_count, worke
 
 
 def outside_first(prs, maintainers):
-    """The PRs with outside contributors' first, in the order GitHub listed them, then the owner's oldest first.
+    """The PRs with outside contributors' first (oldest first), then the owner's oldest first.
 
     The pool takes work in submission order, so a contributor's PR must not queue behind the owner's own
     long-running ones. GitHub lists newest first, and every tick refills the free slots from the front, so
-    a newer owner PR that keeps coming back (a head waiting on CI, a new push) would starve an older one
-    for hours; the owner's PRs therefore run in number order. With SR_PR_ORDER=oldest the operator asks for
-    every PR in number order instead, outside and owner alike.
+    both outside and owner PRs run in ascending number order to keep newer pushes from starving older ones.
+    With SR_PR_ORDER=oldest the operator asks for every PR in number order instead, outside and owner alike.
     """
     if os.environ.get('SR_PR_ORDER', '').strip().lower() == 'oldest':
         # Operator choice: every PR in number order, oldest first, so a backlog drains from the bottom.
         return sorted(prs, key=lambda pr: pr['number'])
-    return sorted(prs, key=lambda pr: (1, pr['number']) if is_maintainer(pr, maintainers) else (0, 0))
+    return sorted(prs, key=lambda pr: (1, pr['number']) if is_maintainer(pr, maintainers) else (0, pr['number']))
 
 
 def outcome(result, pr):

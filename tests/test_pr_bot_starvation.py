@@ -71,6 +71,11 @@ class OwnerSlotReservationTests(unittest.TestCase):
         patcher = mock.patch.object(pr_bot, 'housekeeping', lambda *_a, **_kw: None)
         patcher.start()
         self.addCleanup(patcher.stop)
+    def test_outside_first_orders_outside_prs_oldest_first(self):
+        rows = [_pr(3223, 'alice'), _pr(3216, 'bob'), _pr(2889, 'carol'), _pr(100, 'owner')]
+        ordered = [pr['number'] for pr in pr_bot.outside_first(rows, {'owner'})]
+        self.assertEqual(ordered, [2889, 3216, 3223, 100])
+
     def test_reserves_last_slot_for_owner_when_none_running(self):
         self.assertFalse(pr_bot.should_reserve_for_owner(False, 0, 0, 2))
         self.assertTrue(pr_bot.should_reserve_for_owner(False, 1, 0, 2))
