@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image listing and labelled declarations).
+// Source exposure: mixed (pinned image listing and labelled declarations; CommonLibSSE-NG declarations; CrashLogger PDB names; community declarations).
 // Code origin: original reconstruction from the pinned listing and labelled declarations.
 // Adapted bodies: none.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
@@ -11,9 +11,11 @@
 // 0xffc920 BSProceduralLightningController::RegisterStreamables
 // 0xffca50 BSProceduralLightningController::IsEqual
 // 0xffdce0 BSProceduralLightningController::SendGeomEvent
+// 0xffdb70 BSProceduralLightningController::Functionffdb70
 // SPDX-License-Identifier: CC0-1.0
 // 0xffd860 BSProceduralLightningController::Functionffd860
-// Drafted by v-macrev, assisted by claude-haiku-5-5.
+// 0xffe000 LightningDataffe000::LightningDataffe000
+// Reconstructed from the pinned image listing.
 #include "BSProceduralLightningController.h"
 
 // RVA 0xffd880, 12 bytes.
@@ -114,4 +116,44 @@ void BSProceduralLightningController::SendGeomEvent()
 {
     BSProceduralGeomEvent event{geometry};
     geometryEvents.SendEvent(event);
+}
+
+LightningDataffe000::LightningDataffe000()
+    : unk00()
+    , unk08(0)
+    , unk10(0)
+    , unk18(0)
+    , unk20(0)
+    , unk28(0)
+    , unk2C(g_lightningX)
+    , unk30(g_lightningY)
+    , unk34(g_lightningZ)
+    , unk38(0)
+    , points(32)
+{
+}
+
+LightningArraysffe140::~LightningArraysffe140()
+{
+}
+
+// 0xffdb70 BSProceduralLightningController::Functionffdb70: GUESS(low)
+void BSProceduralLightningController::Functionffdb70(float a_time)
+{
+    using InterpFn = void (*)(NiInterpolator*, float, std::uint32_t, float*);
+    if (interpolators[2]) {
+        float out = 0.0f;
+        (*reinterpret_cast<InterpFn**>(interpolators[2]))[0x148 / 8](interpolators[2], a_time, 0, &out);
+        reinterpret_cast<std::int16_t*>(subA)[0] = static_cast<std::int16_t>(static_cast<std::int32_t>(out));
+    }
+    if (interpolators[3]) {
+        float out = 0.0f;
+        (*reinterpret_cast<InterpFn**>(interpolators[3]))[0x148 / 8](interpolators[3], a_time, 0, &out);
+        reinterpret_cast<std::int16_t*>(subA)[1] = static_cast<std::int16_t>(static_cast<std::int32_t>(out));
+    }
+    if (interpolators[4]) {
+        float out = 0.0f;
+        (*reinterpret_cast<InterpFn**>(interpolators[4]))[0x148 / 8](interpolators[4], a_time, 0, &out);
+        reinterpret_cast<std::int16_t*>(subA)[2] = static_cast<std::int16_t>(static_cast<std::int32_t>(out));
+    }
 }

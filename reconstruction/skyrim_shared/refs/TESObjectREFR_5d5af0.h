@@ -4,7 +4,7 @@
 // TESObjectREFR, InventoryChanges: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // InventoryChanges::IItemChangeVisitor: EXE_RTTI
 // InventoryEntryData, GetInventoryChanges, VisitWornItems, Visit: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// VisitWorn5d5af0: GUESS(low)
+// WornVisitorB, VisitWorn5d5af0: GUESS(low); the visitor subclass and its dtor order are read from the unwind data.
 #pragma once
 
 #include <cstdint>
@@ -22,6 +22,13 @@ public:
     };
 
     void VisitWornItems(IItemChangeVisitor& a_visitor);
+};
+
+class WornVisitorB : public InventoryChanges::IItemChangeVisitor
+{
+public:
+    ~WornVisitorB() override {}
+    std::uint32_t Visit(InventoryEntryData* a_entryData) override { return 1; }
 };
 
 class TESObjectREFR

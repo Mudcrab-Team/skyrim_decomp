@@ -1,5 +1,5 @@
 // Licence: uses the GetEncounterZone and BGSEncounterZone names from powerof3/CommonLibSSE (see the header), so this file is GPL-3.0.
-// Source exposure: mixed (local listings of the pinned image; the header beside this file; community declarations).
+// Source exposure: mixed (local listings of the pinned image; the header beside this file; community declarations; CrashLogger PDB names; sibling symbol-file names).
 // Bodies adapted from community sources are listed above; tools/check_origin.py reports none other above its threshold at CommonLibSSE-NG b93280e, powerof3/CommonLibSSE 654e55f and momusdigital/fnv_decomp 91e1b6e8.
 // 0x2e6f30 TESObjectREFR::GetScale
 // 0x2f3b70 TESObjectREFR::GetCurrentLocation
@@ -33,11 +33,12 @@
 // 0x2e49c0 TESObjectREFR::Function2e49c0
 // Cookbook: 0x2e49c0 16
 // 0x2e4800 TESObjectREFR::Function2e4800
-// Drafted by v-macrev, assisted by claude-sonnet-5-5.
+// Function47c560, Function16d980, Function2ffa40, Function26e700, g_min47c560: GUESS(low)
+// Cookbook: 0x301630 34
+// 0x78d010 TESObjectREFR::Function78d010
 #include "TESObjectREFR.h"
 
 #include <limits>
-
 
 // Globals read by GetCalcLevel; the image keeps them at fixed addresses.
 // gDefaultEncounterZone: GUESS(low); RVA 0x31a5728, compared against the reference's zone. meh321 names
@@ -226,7 +227,6 @@ bool TESObjectREFR::GetAllowPromoteToPersistent() const
     return true;
 }
 
-
 void TESObjectREFR::ForwardExtraList()
 {
     extraList.Unk15eb00(this);
@@ -329,8 +329,6 @@ bool TESObjectREFR::Function2e4a90() const
     return worldLookup->Function1a2200(parentCell, true);
 }
 
-
-
 bool TESObjectREFR::Function2e49c0() const
 {
     return (formFlags & 0x8000) != 0 || (data.objectReference && TestBit(data.objectReference->formFlags, 15));
@@ -345,4 +343,17 @@ bool TESObjectREFR::Function2e4800() const
         }
     }
     return result;
+}
+
+extern const float g_min47c560;
+
+// Clear mount interaction state when the reference carries the matching extra data type.
+void TESObjectREFR::Function78d010()
+{
+    if (extraList.HasType(0xA9)) {
+        BSTSmartPointer<MountInteraction> interaction;
+        if (GetMountInteraction(interaction)) {
+            interaction.ptr->Unk_09(nullptr, nullptr);
+        }
+    }
 }

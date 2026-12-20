@@ -1,4 +1,4 @@
-// Source exposure: mixed. Existing bodies were drafted from the pinned image.
+// Source exposure: mixed (existing bodies drafted from the pinned image; CommonLibSSE-NG declarations; CrashLogger PDB names; community declarations).
 // Code origin: original reconstruction from the pinned image and community declarations; GetMountInteraction from the listing and the CrashLogger PDB name.
 // Consulted (private, not in repo): decompiler control-flow hints.
 // Adapted bodies: none in this change.
@@ -10,14 +10,29 @@
 // 0x6cb920 Actor::IsAttacking
 // 0x6d7750 Actor::HasShout
 // 0x6af1b0 Actor::GetMoveDirectionRelativeToFacing
+// 0x6b0010 Actor::Func120_140609B20
 // 0x6d92b0 Actor::GetVoiceRecoveryTime
 // 0x687c20 Actor::IsInRagdollState
 // 0x6c5440 Actor::GetActorValueModifier
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x2e6710 Actor::GetMountInteraction
 // 0x681d60 Actor::Function681d60
+// 0x6756b0 Actor::IsGhost_1405D2520
 // 0x685a30 Actor::GetHeight
+// 0x6756b0 Actor::IsGhost
+// 0x675350 Actor::SetAvoidanceDisabled
+// 0x6990e0 Actor::UseSkill
+// 0x69f8e0 Actor::AddPerk
+// Cookbook: 0x6d9340 16
+// 0x6d3c80 Actor::SetRefraction_14062F480
+// 0x6d5890 Actor::Function6d5890
+// Code origin: original reconstruction from the pinned image listing
 #include "Actor.h"
+
+// kMountInteractionExtraDataType: GUESS(low); the extra-data type Function6d2f90 looks up.
+constexpr unsigned int kMountInteractionExtraDataType = 0xA9;
+
+// Returns true when the mount-interaction extra data is present and its slot-4 test passes.
 
 bool Actor::GetMountInteraction(MountInteraction*& a_out)
 {
@@ -243,6 +258,32 @@ bool Actor::Function681d60() const
     return false;
 }
 
+bool Actor::IsGhost_1405D2520() const
+{
+    const bool baseGhost = static_cast<const TESNPC*>(data.objectReference)->IsGhost();
+    bool       hasExtra;
+    {
+        const BSReadLockGuard locker(extraLock);
+        hasExtra = extraList.HasType(0x1f);
+    }
+    if (hasExtra) {
+        if (currentProcess) {
+            return currentProcess->unk50 ? static_cast<bool>(currentProcess->unk50->isGhost) : false;
+        }
+        return extraList.IsGhost();
+    }
+    return baseGhost;
+}
+
+namespace {
+class WarmthVisitor : public InventoryChanges::IItemChangeVisitor {
+public:
+    ~WarmthVisitor() override {}
+    std::uint32_t Visit(InventoryEntryData*) override { return 1; }
+
+    float warmth = 0.0f;
+};
+}  // namespace
 float Actor::GetHeight() const
 {
     if (currentProcess && currentProcess->processLevel == 0) {
@@ -256,4 +297,115 @@ float Actor::GetHeight() const
     }
     const float diff = GetBoundMax().z - GetBoundMin().z;
     return GetScale() * diff;
+}
+
+bool Actor::IsGhost() const
+{
+    const bool baseGhost = static_cast<const TESNPC*>(data.objectReference)->IsGhost();
+    bool       hasExtra;
+    {
+        const BSReadLockGuard locker(extraLock);
+        hasExtra = extraList.HasType(0x1f);
+    }
+    if (hasExtra) {
+        if (currentProcess) {
+            return currentProcess->unk50 ? static_cast<bool>(currentProcess->unk50->isGhost) : false;
+        }
+        return extraList.IsGhost();
+    }
+    return baseGhost;
+}
+
+// Actor::GetLineOfSightImplementation and Actor::Function8ae7d0 are matched in their own units
+// (Actor_6a2400.cpp, Actor_8ae7d0.cpp); this unit does not redefine them.
+
+
+// Actor::Function9ff820 and Actor::Function9ff880 are matched in their own units (Actor_9ff820.cpp,
+// Actor_9ff880.cpp); this unit does not redefine them.
+
+// Code origin: original reconstruction from the pinned image listing
+class AIProcess_6b0010 {
+public:
+    void* Function720660(std::uint8_t a_left);
+    void Function720740(void* a_item, std::uint8_t a_flag, std::uint32_t a_zero);
+};
+
+// Code origin: original reconstruction from the pinned image listing
+bool Actor::Func120_140609B20(void* a_arg2)
+{
+    Actor* self = this;
+    bool result = self->Function2FD3F0();
+    if (result) {
+        auto* proc = reinterpret_cast<AIProcess_6b0010*>(self->currentProcess);
+        void* weapon0 = proc->Function720660(0);
+        proc->Function720740(weapon0, 0, 0);
+        void* weapon1 = proc->Function720660(1);
+        proc->Function720740(weapon1, 1, 0);
+        Result6b0010* r = FunctionEEB7A0(a_arg2, &g_14331DDB8);
+        if (r) {
+            r->flags |= 0x40;
+        }
+    }
+    return result;
+}
+
+// Code origin: original reconstruction from the pinned image listing
+// SetRefraction_14062F480: CRASHLOGGER_PDB(59818@2026.10.24); name hint, not evidence
+// Function1519B70: GUESS(low)
+void Function1519B70(void* a_node, bool a_enable, float a_refraction, std::uint32_t a_arg4);
+
+void Actor::SetRefraction_14062F480(bool a_enable, float a_refraction)
+{
+    float adjusted = a_refraction;
+    if (a_enable && !(a_refraction > 0.0f)) {
+        if (currentProcess) {
+            adjusted = currentProcess->Function7270F0();
+        }
+    }
+
+    bool enable = a_enable;
+    if (enable && !(adjusted > 0.0f)) {
+        enable = false;
+    }
+
+    auto** vtbl = *reinterpret_cast<void***>(this);
+    void* node = reinterpret_cast<void* (*)(Actor*)>(vtbl[0x70])(this);
+    Function1519B70(node, enable, adjusted, 0);
+
+    ExtraDataList* extra = &extraList;
+    if (extra) {
+        extra->Function164010(enable, a_refraction);
+    }
+}
+
+bool Actor::Function6d5890(TESBoundObject* a_item, ExtraDataList* a_extraList)
+{
+    if (a_item) {
+        MagicCaster* caster = GetMagicCaster(MagicSystem::CastingSource::kInstant);
+        Function5cab50(caster, a_item, 0, 0, false);
+        ObjectRefHandle handle;
+        RemoveItem(&handle, a_item, 1, ITEM_REMOVE_REASON::kNone, a_extraList, nullptr, nullptr, nullptr);
+        if (a_item->IsTemporaryFormID()) {
+            Function63f650(g_unk219e588, a_item);
+        }
+        return true;
+    }
+    return false;
+}
+
+float Actor::Function6923d0()
+{
+    if (!currentProcess || !currentProcess->unk50) {
+        return Unk_EC();
+    }
+    if (!TestBitZero(currentProcess->unk50->flags2C, 11)) {
+        return currentProcess->unk50->unk20;
+    }
+    const float value = Unk_EC();
+    AIProcess* process = currentProcess;
+    if (process && process->unk50) {
+        process->unk50->unk20 = value;
+        process->unk50->flags2C |= 0x800;
+    }
+    return value;
 }

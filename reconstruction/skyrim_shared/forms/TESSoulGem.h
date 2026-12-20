@@ -1,5 +1,5 @@
 // Source exposure: mixed (community headers and pinned-image analysis).
-// Drafted by gpt-6.1-sol, Engineer p105 box3. Adapted bodies: none.
+// Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESSoulGem: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 #pragma once
@@ -258,7 +258,13 @@ class BGSMessageIcon : public BaseFormComponent { public: ~BGSMessageIcon() over
 class BGSPickupPutdownSounds : public BaseFormComponent { public: ~BGSPickupPutdownSounds() override ; void InitializeDataComponent() override; void ClearDataComponent() override; void CopyComponent(BaseFormComponent*) override; void* pickupSound; void* putdownSound; };
 class BGSKeywordForm : public BaseFormComponent { public: ~BGSKeywordForm() override ; void InitializeDataComponent() override; void ClearDataComponent() override; void CopyComponent(BaseFormComponent*) override; void** keywords; std::uint32_t numKeywords; };
 class TESObjectMISC : public TESBoundObject, public TESFullName, public TESModelTextureSwap, public TESIcon, public TESValueForm, public TESWeightForm, public BGSDestructibleObjectForm, public BGSMessageIcon, public BGSPickupPutdownSounds, public BGSKeywordForm { public: ~TESObjectMISC() override; }; static_assert(sizeof(TESObjectMISC)==0x100,"misc object size");
-class TESSoulGem : public TESObjectMISC { public: TESSoulGem(); ~TESSoulGem() override; virtual void InitImpl(); virtual void LoadImpl(TESFile*,std::uint32_t); TESSoulGem* linkedSoulGem; std::uint8_t currentSoul,soulCapacity; std::uint16_t unknown10A; std::uint32_t unknown10C; }; static_assert(sizeof(TESSoulGem)==0x110,"soul gem size");
+class TESSoulGem : public TESObjectMISC { public: TESSoulGem(); ~TESSoulGem() override; virtual void InitImpl(); virtual void LoadImpl(TESFile*,std::uint32_t); static const char* Function28ef00(std::int32_t a_level); TESSoulGem* linkedSoulGem; std::uint8_t currentSoul,soulCapacity; std::uint16_t unknown10A; std::uint32_t unknown10C; }; static_assert(sizeof(TESSoulGem)==0x110,"soul gem size");
+extern const char* gSoulLevelNameNone;
+extern const char* gSoulLevelNamePetty;
+extern const char* gSoulLevelNameLesser;
+extern const char* gSoulLevelNameCommon;
+extern const char* gSoulLevelNameGreater;
+extern const char* gSoulLevelNameGrand;
 void* SoulSourceFile(TESForm*,std::int32_t); void ResolveSoulID(std::uint32_t*,void*); TESForm* LookupSoulID(std::uint32_t);
 std::uint32_t SoulFileType(TESFile*); void ReadSoulFile(TESFile*,void*,std::uint32_t); std::uint32_t SoulFileChunkSize(TESFile*); bool SoulFileBigEndian(TESFile*);
 

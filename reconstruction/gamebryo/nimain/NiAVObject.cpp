@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image listing and labelled community declarations).
+// Source exposure: mixed (pinned image listing and labelled community declarations; CrashLogger PDB names; sibling decompilation code; sibling symbol-file names).
 // Code origin: original reconstruction from the pinned image listing and labelled declarations.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ApplyCollisionLayer, ApplyCollisionLayerAndGroup, FindCollisionObject: GUESS; unnamed callees, see the header
@@ -13,7 +13,12 @@
 // 0x1900a0 NiAVObject::GetCollisionObject
 // 0xfddac0 NiAVObject::GetBoneFromName
 // 0xeec1a0 NiAVObject::RecalculateWorldTransform
+// 0xee0680 NiAVObject::LinkObject
+// Cookbook: 0xee0680 29
 // 0xee0700 NiAVObject::RegisterStreamables
+// NiStream: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ReadLinkID: SYMBOLS(tesv-2013-map)
+// unk00, unk100: GUESS(low); only the uint32 at offset 0x100 is read here
 // Adapted bodies: none.
 // PerformOpFunc: GUESS(low); the visitor the image forwards the object to, slot 1 is its call operator
 // 0xee0ed0 NiAVObject::PostAttachUpdate
@@ -21,10 +26,14 @@
 // 0xee0930 NiAVObject::UpdateObjectUpwards
 // 0xee0970 NiAVObject::UpdateSelectedObjectUpwards
 // 0xee0ef0 NiAVObject::SetParent
+// 0xee0c90 NiAVObject::Functionee0c90
 // 0x1052030 NiAVObject::FindCollisionObjectRecursive
+// 0x404ff0 NiAVObject::Function404ff0
 // NiAVObject::UpdateObjectUpwards, NiAVObject::SetParent: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiAVObject::FindCollisionObjectRecursive: CRASHLOGGER_PDB(59818@2026.10.24)
+// NiAVObject::UpdateSelectedObjectUpwards, NiAVObject::Function404ff0: GUESS(low)
 // NiAVObject::UpdateSelectedObjectUpwards: GUESS(low)
+// NiAVObject::Functionee0c90, NiUpdateData, NiTimeController, Update, next: GUESS(low)
 #include "NiAVObject.h"
 
 // PerformOpFunc: GUESS(low); declared complete only here so the shared class keeps its vtable order.
@@ -72,6 +81,39 @@ void NiAVObject::SetName(const BSFixedString& a_name)
     name.Copy(a_name);
 }
 
+class NiStream
+{
+public:
+    NiObject* ReadLinkID();
+
+    std::uint8_t  unk00[0x100];  // 000
+    std::uint32_t unk100;        // 100
+};
+
+void NiAVObject::LinkObject(NiStream& a_stream)
+{
+    NiObjectNET::LinkObject(a_stream);
+    auto* nextCollision = static_cast<NiCollisionObject*>(a_stream.ReadLinkID());
+    NiCollisionObject* old = collisionObject.pointer;
+    if (old != nextCollision) {
+        if (nextCollision) {
+            // hot path: reference counts are bumped atomically
+            _InterlockedIncrement(reinterpret_cast<volatile long*>(&nextCollision->_refCount));
+        }
+        collisionObject.pointer = nextCollision;
+        if (old) {
+            // hot path: reference counts are dropped atomically
+            const long count = _InterlockedDecrement(reinterpret_cast<volatile long*>(&old->_refCount));
+            if (count == 0) {
+                old->DeleteThis();
+            }
+        }
+    }
+    if (collisionObject.pointer) {
+        collisionObject.pointer->Unk_29(a_stream.unk100, 0);
+    }
+}
+
 bool NiAVObject::RegisterStreamables(NiStream& a_stream)
 {
     if (!NiObjectNET::RegisterStreamables(a_stream)) {
@@ -101,14 +143,6 @@ bhkCollisionObject* NiAVObject::GetCollisionObject()
         return nullptr;
     }
     return IsKindOf(object, &NiRTTI_bhkCollisionObject) ? reinterpret_cast<bhkCollisionObject*>(object) : nullptr;
-}
-
-NiAVObject* NiAVObject::Clone()
-{
-    NiCloningProcess cloning;
-    NiObject* clone = CreateClone(cloning);
-    ProcessClone(cloning);
-    return static_cast<NiAVObject*>(clone);
 }
 
 NiAVObject* NiAVObject::GetBoneFromName(NiAVObject* a_root, const BSFixedString& a_name, bool a_flag)
@@ -185,6 +219,77 @@ void NiAVObject::SetParent(NiNode* a_parent)
     parent = a_parent;
 }
 
+class NiUpdateData
+{
+public:
+    float         time;   // 00
+    std::uint32_t flags;  // 04
+};
+
+class NiTimeController
+{
+public:
+    virtual ~NiTimeController();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual void Unk_0E();
+    virtual void Unk_0F();
+    virtual void Unk_10();
+    virtual void Unk_11();
+    virtual void Unk_12();
+    virtual void Unk_13();
+    virtual void Unk_14();
+    virtual void Unk_15();
+    virtual void Unk_16();
+    virtual void Unk_17();
+    virtual void Unk_18();
+    virtual void Unk_19();
+    virtual void Unk_1A();
+    virtual void Unk_1B();
+    virtual void Unk_1C();
+    virtual void Unk_1D();
+    virtual void Unk_1E();
+    virtual void Unk_1F();
+    virtual void Unk_20();
+    virtual void Unk_21();
+    virtual void Unk_22();
+    virtual void Unk_23();
+    virtual void Unk_24();
+    virtual void Unk_25();
+    virtual void Unk_26();
+    virtual void Update(NiUpdateData& a_data);  // 27
+
+    std::uint8_t      unk08[0x38];  // 08
+    NiTimeController* next;         // 40
+};
+
+void NiAVObject::Functionee0c90(NiUpdateData& a_data)
+{
+    bool savedUpdateControllers = (a_data.flags & 1u) != 0;
+    a_data.flags = TestBit(flags, 3) ? (a_data.flags | 1u) : (a_data.flags & ~1u);
+    if ((a_data.flags & 1u) != 0) {
+        for (NiTimeController* controller = controllers; controller; controller = controller->next) {
+            controller->Update(a_data);
+        }
+    }
+    a_data.flags = savedUpdateControllers ? (a_data.flags | 1u) : (a_data.flags & ~1u);
+    if (TestBit(flags, 2) && !TestBit(a_data.flags, 1)) {
+        UpdateWorldData(&a_data);
+        UpdateWorldBound();
+    }
+}
+
 NiCollisionObject* NiAVObject::FindCollisionObjectRecursive(NiAVObject* a_object)
 {
     NiCollisionObject* result;
@@ -203,4 +308,30 @@ NiCollisionObject* NiAVObject::FindCollisionObjectRecursive(NiAVObject* a_object
         result = nullptr;
     }
     return result;
+}
+
+// Detaches collision objects recursively down the scene graph.
+void NiAVObject::Function404ff0(NiAVObject* a_object)
+{
+    if (!a_object) {
+        return;
+    }
+
+    if (NiCollisionObject* coll = a_object->collisionObject.pointer) {
+        a_object->collisionObject.pointer = nullptr;
+        const auto count = _InterlockedDecrement(reinterpret_cast<volatile long*>(&coll->_refCount));  // atomic reference count decrement
+        if (count == 0) {
+            coll->DeleteThis();
+        }
+        if (a_object->collisionObject.pointer && a_object->collisionObject.pointer->sceneObject != a_object) {
+            a_object->collisionObject.pointer->Unk_25(a_object);
+        }
+    }
+
+    if (a_object->AsNode()) {
+        NiNode* node = static_cast<NiNode*>(a_object);
+        for (std::uint32_t i = 0; i < node->childrenSize; ++i) {
+            Function404ff0(node->children[i]);
+        }
+    }
 }

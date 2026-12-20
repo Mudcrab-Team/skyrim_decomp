@@ -616,6 +616,9 @@ public:
 	float GetScale();
 	// TESNPC::HasOverlays: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); target 0x3c8c00
 	bool HasOverlays();
+	// Function3c8700, Function3c87b0: GUESS(low); target 0x3c8700, 0x3c87b0
+	std::int32_t Function3c8700(std::uint16_t a_id);
+	float Function3c87b0(std::uint16_t a_id);
 
 	// unk150: GUESS(low); the TESRaceForm vftable pointer
 	std::uint8_t unk150[0x08];  // 150

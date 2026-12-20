@@ -1,4 +1,4 @@
-// Source exposure: mixed (local binary analysis and public names).
+// Source exposure: mixed (local binary analysis and public names; CommonLibSSE-NG declarations; CrashLogger PDB names).
 // Origin: {"generator_family":"const-return","generator_version":"2","name_source":{"confidence":"medium","kind":"public","repository":"CharmedBaryon/CommonLibSSE-NG","revision":"b93280e832f263dbef44e44cbe2936622a02f91a","source":"ng-slot"},"template_digest":"df32415c55896040a11705484c0f0da5801925ec042c4cc3a23c954179756459"}
 // Code origin: written for this reconstruction from the listing; names from the existing header and the public CommonLibSSE-NG layout.
 // Adapted bodies: none. QShader is synthesized from the bounded leaf template; the other bodies are written from the local listing.
@@ -16,7 +16,6 @@
 // 0x1519140 BSLightingShaderProperty::InitINISettings
 // CI hash: 0x1519140 ?InitINISettings@BSLightingShaderProperty@@QEAAXXZ
 // InitINISettings: CRASHLOGGER_PDB(59818@2026.10.24)
-// Drafted by v-macrev.
 #include "BSLightingShaderProperty.h"
 // QShader: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 std::uint32_t BSLightingShaderProperty::QShader() const

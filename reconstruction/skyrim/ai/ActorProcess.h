@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image listings, community declarations and CrashLogger PDB 59818@2026.10.24).
+// Source exposure: mixed (pinned image listings, community declarations and CrashLogger PDB 59818@2026.10.24; CrashLogger PDB names).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ActorProcess: EXE_RTTI
 // GetEquippedLeftHand: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
@@ -6,8 +6,9 @@
 // Code origin: project ActorProcess declaration with a partial layout adapted from CommonLibSSE-NG.
 // ProcessData, padding, member: STANDIN GUESS(low)
 // AIProcess::middleHigh, MagicSystem, MagicSystem::WardState, BSFaceGenAnimationData, BSFaceGenNiNode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiAVObject, NiNode, InventoryEntryData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// a_leftHand: GUESS(low)
+// NiAVObject, NiNode, TESForm, GetFormEditorID, InventoryEntryData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// sprintf_s: CRASHLOGGER_PDB(59818@2026.10.24)
+// Function721270, a_leftHand: GUESS(low)
 // Function7265a0, Function726fa0, Function726fc0, Function727020, Function727060: GUESS(low)
 // Function727080, Function7270d0, Function7270f0, Function727110, Function7271e0: GUESS(low)
 // Function727200, Function727220, Function727240, Function727260, Function727280: GUESS(low)
@@ -17,7 +18,9 @@
 // Function727e10, Function727e30, Function727e50, Function727e70, Function727e90: GUESS(low)
 // Function727ee0, Function727f00, Function727f20, Function727f40, Function727f60: GUESS(low)
 // Function7284e0, Function728500, Function728520, Function728540, Function728560: GUESS(low)
-// Function728580: GUESS(low)
+// Function728580, Function727b20, CachedValues: GUESS(low)
+// Actor, ActorValueOwner, ExtraDataList, IsGhost, GetActorValue, GetPermanentActorValue: CRASHLOGGER_PDB(59818@2026.10.24)
+// Function728580, Function7022e0, Function7272c0, BGSBodyPartData, Function727bf0, Function727130: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -48,6 +51,24 @@ class BSFaceGenNiNode;
 class InventoryEntryData;
 class NiAVObject;
 class NiNode;
+class Actor;
+struct CachedValues;
+
+class TESForm
+{
+public:
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
+    virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
+    virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47();
+    virtual void v48(); virtual void v49();
+    virtual const char* GetFormEditorID() const;  // 0x32
+};
+
+class BGSBodyPartData;
+struct SimpleListNode727130;
 namespace MagicSystem
 {
     enum class WardState;
@@ -88,6 +109,9 @@ public:
     virtual void* Function6fe650Target();
 };
 
+// g_tlsUnk768: GUESS(low); the thread-local the scoped-value body saves and restores
+extern thread_local std::uint32_t g_tlsUnk768;
+
 class ActorProcess
 {
 public:
@@ -113,6 +137,7 @@ public:
     NiAVObject* Function727440() const;
     NiAVObject* Function727460() const;
     void Function7274a0(bool a_value);
+    void Function7274c0(ActorProcessTarget* a_actor);
     BSFaceGenNiNode* Function727ae0() const;
     void Function727b00(BSFaceGenNiNode* a_value);
     bool Function727cf0() const;
@@ -169,10 +194,20 @@ public:
     HighProcessData* high;  // 10
     // fallbackRecord: STANDIN GUESS(low); same kind of record as ProcessData::unk58
     void* fallbackRecord;  // 18
-    std::uint8_t padding[0xd0];  // 20
+    std::uint8_t pad020[0x30];  // 20
+    CachedValues* cachedValues;  // 50
+    std::uint8_t pad058[0x98];  // 58
     void* member;  // F0
     std::uint8_t pad0F8[0x1c];  // F8
     std::uint32_t unk114;  // 114
     void* Function6fe650(ActorProcessTarget* a_target);
     float Function700140(std::int32_t a_index) const;
+    void Function727b20(Actor* a_actor);
+
+    void Function721270(TESForm* a_actor, void* a_extra);
+
+    void Function7022e0();
+    void Function7272c0(NiAVObject* a_root, BGSBodyPartData* a_bodyPartData);
+    bool Function727bf0(const std::uint32_t& a_value) const;
+    bool Function727130(SimpleListNode727130* a_list, std::uint32_t a_mask);
 };

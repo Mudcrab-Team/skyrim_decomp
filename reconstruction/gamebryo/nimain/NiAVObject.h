@@ -1,8 +1,8 @@
-// Source exposure: mixed (binary-analysis of the pinned image, community-headers).
+// Source exposure: mixed (binary-analysis of the pinned image, community-headers; CrashLogger PDB names; sibling decompilation code).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction with the cited Fallout 3 sibling helpers.
-// Adapted bodies: TestBit, NiPoint3::operator=.
-// TestBit, NiPoint3::operator=: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
+// Adapted bodies: TestBit (local helper), NiPoint3::operator=.
+// NiPoint3::operator=: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380
 // bhkCollisionObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); opaque
@@ -31,7 +31,7 @@
 // NiCollisionObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slots 25 to 29 and sceneObject
 // sceneObject, Unk_25, Unk_26, Unk_27, Unk_28, Unk_29: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiAVObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); 53 vftable slots in the image, sizeof 0x110
-// RegisterStreamables, GetObjectByName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// LinkObject, RegisterStreamables, GetObjectByName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Clone: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; signature restored from the listing
 // SetName, RecalculateWorldTransform, GetBoneFromName: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission) OBSERVED; signatures restored from the listings
 // UpdateControllers, PerformOp, AttachProperty, SetMaterialNeedsUpdate, SetDefaultMaterialNeedsUpdateFlag: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slot placeholders so GetObjectByName lands on slot 42
@@ -42,7 +42,7 @@
 // TestBit: GUESS(low); a flag-word bit test by bit index, taking the word by value
 // NiNode: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the base class, parent->world is all the unit reads
 // CloneHashMap: GUESS; the layout of NG's BSTHashMap, 0x30 bytes
-// _pad00, _pad08, _capacity, _free, _good, _sentinel, _pad20, _entries: GUESS(low); the first six follow NG's BSTScatterTable member names, the last two are unobserved by the compared code
+// unk00, unk08, _capacity, _free, _good, _sentinel, unk20, _entries: GUESS(low); the first six follow NG's BSTScatterTable member names, the last two are unobserved by the compared code
 // NiCloningProcess: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); layout and sizeof 0x78
 // cloneMap, processMap, copyType, appendChar, unk65, unk68: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // kDefaultCopyType, kDefaultAppendChar, kCloneMapSentinel, kProcessMapSentinel: GUESS; globals the constructor reads or points at, bound by address
@@ -55,8 +55,10 @@
 // SetSelectiveUpdateFlags, UpdateDownwardPass, UpdateSelectedDownwardPass, UpdateRigidDownwardPass, UpdateWorldBound, UpdateWorldData, UpdateTransformAndBounds, PreAttachUpdate, PostAttachUpdate, OnVisible: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiNode::AttachChild, NiNode::InsertChildAt, NiNode::DetachChild1, NiNode::DetachChild2, NiNode::DetachChildAt1, NiNode::DetachChildAt2, NiNode::SetAt1, NiNode::SetAt2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiAVObject::UpdateObjectUpwards, NiAVObject::SetParent: CRASHLOGGER_PDB(59818@2026.10.24)
+// Functionee0c90: GUESS(low)
 // NiAVObject::FindCollisionObjectRecursive: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiNode::children, NiNode::childrenSize, NiNode::unk110, NiNode::unk120: GUESS(low)
+// NiNode::children: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiAVObject::Function404ff0, NiNode::childrenSize, NiNode::unk110, NiNode::unk120: GUESS(low)
 #pragma once
 
 #include "NiObject.h"
@@ -166,6 +168,7 @@ extern const BSFixedString kBoneMapName;
 
 class NiObjectNET : public NiObject {
 public:
+	void LinkObject(NiStream& a_stream) override;                // 19
 	bool RegisterStreamables(NiStream& a_stream) override;       // 1A
 	NiExtraData* GetExtraData(const BSFixedString& a_key) const;
 
@@ -180,17 +183,18 @@ static_assert(sizeof(NiObjectNET) == 0x30, "NiObjectNET size");
 
 class NiCollisionObject : public NiObject {
 public:
-	virtual void Unk_25();  // 25
+	virtual void Unk_25(NiAVObject* a_object);  // 25
 	virtual void Unk_26();  // 26
 	virtual void Unk_27();  // 27
 	virtual void Unk_28();  // 28
-	virtual void Unk_29();  // 29
+	virtual void Unk_29(std::uint32_t a_arg1, std::uint32_t a_arg2);  // 29
 
 	NiAVObject* sceneObject;  // 10
 };
 
 class NiAVObject : public NiObjectNET {
 public:
+	void LinkObject(NiStream& a_stream) override;           // 19
 	bool RegisterStreamables(NiStream& a_stream) override;  // 1A
 
 	virtual void UpdateControllers();                                   // 25
@@ -216,9 +220,11 @@ public:
 	void RecalculateWorldTransform();
 	void UpdateObjectUpwards(NiUpdateData& a_data);
 	void UpdateSelectedObjectUpwards(NiUpdateData& a_data);
+	void Functionee0c90(NiUpdateData& a_data);
 	void SetParent(NiNode* a_parent);
 	static NiAVObject* GetBoneFromName(NiAVObject* a_root, const BSFixedString& a_name, bool a_flag);
 	static NiCollisionObject* FindCollisionObjectRecursive(NiAVObject* a_object);
+	static void Function404ff0(NiAVObject* a_object);
 
 	void SetCollisionLayer(COL_LAYER a_collisionLayer);
 	void SetCollisionLayerAndGroup(COL_LAYER a_collisionLayer, std::uint32_t a_group);
@@ -281,13 +287,13 @@ void DisableRigidConstraints(NiAVObject* a_object, const std::uint8_t& a_arg);
 // Clone helpers: the hash tables inside a cloning process.
 class CloneHashMap {
 public:
-	std::uint64_t        _pad00;      // 00
-	std::uint32_t        _pad08;      // 08
+	std::uint64_t        unk00;       // 00
+	std::uint32_t        unk08;       // 08
 	std::uint32_t        _capacity;   // 0C
 	std::uint32_t        _free;       // 10
 	std::uint32_t        _good;       // 14
 	const void*          _sentinel;   // 18
-	std::uint64_t        _pad20;      // 20
+	std::uint64_t        unk20;      // 20
 	void*                _entries;    // 28
 };
 static_assert(sizeof(CloneHashMap) == 0x30, "CloneHashMap size");
@@ -324,8 +330,8 @@ public:
 
 	~NiCloningProcess()
 	{
-		fUnk_CleanupCloneList1(&processMap._pad08);
-		fUnk_CleanupCloneList2(&cloneMap._pad08);
+		fUnk_CleanupCloneList1(&processMap.unk08);
+		fUnk_CleanupCloneList2(&cloneMap.unk08);
 	}
 
 	CloneHashMap  cloneMap;    // 00

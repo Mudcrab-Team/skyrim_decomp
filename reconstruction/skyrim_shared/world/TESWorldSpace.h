@@ -1,4 +1,5 @@
-// Source exposure: mixed (binary-analysis of the pinned image, community-headers).
+// Source exposure: mixed (binary-analysis of the pinned image, community-headers; CrashLogger PDB names).
+// Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none declared; tools/check_origin.py reports none above its threshold (0.75)
 // at CommonLibSSE-NG b93280e, powerof3/CommonLibSSE 654e55f and momusdigital/fnv_decomp 91e1b6e8.
@@ -16,9 +17,15 @@
 // kEmptyString: GUESS(low); global at RVA 0x1b58020, the empty text a BSString returns when it holds nothing.
 // FloorToCell: GUESS(low); the cell-grid coordinate of a world position, 4096 units per cell.
 // TESWorldSpace::IsParentForm, TESForm::IsParentForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slot 34 of TESForm
+// TESWorldSpace::ClearData: CRASHLOGGER_PDB(59818@2026.10.24); name and size from the PDB, body from the pinned listing
+// BSPortalGraph, portalGraph, NiPointer<BSPortalGraph>: CRASHLOGGER_PDB(59818@2026.10.24)
+// Function30fa00, unknown138, unknown140, g_heapGuard369ac98, g_heapState369a810, HeapEnsure_cde810, HeapFree_cde6a0: GUESS(low); callees and globals named by the addresses in the listing
+// maxHeightData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstdint>
+#include <cstddef>
+#include <intrin.h>
 
 class TESObjectCELL;
 
@@ -48,7 +55,7 @@ struct BSString {
     char*         data;      // 00
     std::uint16_t size;      // 08
     std::uint16_t capacity;  // 0A
-    std::uint32_t pad0C;     // 0C
+    std::uint32_t unknown0C;  // 0C
 };
 static_assert(sizeof(BSString) == 0x10, "layout");
 
@@ -142,7 +149,7 @@ public:
     std::uint32_t formID;            // 14
     std::uint16_t inGameFormFlags;   // 18
     std::uint8_t  formType;          // 1A
-    std::uint8_t  pad1B[5];          // 1B
+    std::uint8_t  unknown1B[5];      // 1B
 };
 static_assert(sizeof(TESForm) == 0x20, "layout");
 
@@ -152,6 +159,43 @@ inline std::int32_t FloorToCell(float a_pos)
     float whole = static_cast<float>(static_cast<std::int32_t>(a_pos));
     return static_cast<std::int32_t>(a_pos - whole >= 0.0f ? whole : whole - 1.0f) >> 12;
 }
+
+// BSPortalGraph: a reference-counted scene-graph object reached from slot 0x130.
+// Only the reference count is touched here; DeleteThis is vftable slot 1.
+class BSPortalGraph {
+public:
+    virtual ~BSPortalGraph();
+    virtual void DeleteThis();
+
+    void DecRefCount()
+    {
+        // the count is shared between threads, so it changes atomically
+        std::uint32_t count = _InterlockedDecrement(&useCount);
+        if (count == 0) {
+            DeleteThis();
+        }
+    }
+
+    // volatile: the counted object is destroyed when the count reaches zero, so the decrement must
+    // re-read the word rather than act on a cached copy; the bodies that build and release this
+    // object are the evidence, no other unit writes it
+    volatile long useCount;  // 08
+};
+static_assert(offsetof(BSPortalGraph, useCount) == 0x8, "reference count sits at 08");
+
+// Type of the two objects released from slots 0x138 and 0x140; only their
+// polymorphic deletion is observed.
+class BSPortalGraphPart {
+public:
+    virtual ~BSPortalGraphPart();
+};
+
+extern std::uint32_t g_heapGuard369ac98;
+extern std::uint8_t  g_heapState369a810[1];
+void HeapEnsure_cde810(void* a_heap, std::uint32_t* a_state);
+void HeapFree_cde6a0(void* a_heap, void* a_block, bool a_aligned);
+
+
 
 // TESWorldSpace: EXE_RTTI; class name and base from the image RTTI, 59 primary vftable slots
 // sizeof TESWorldSpace 0x358: OBSERVED; size argument of operator delete in the deleting destructor (slot 0)
@@ -171,9 +215,20 @@ public:
 
     OffsetData*    GetOffsetData() const;
     TESObjectCELL* CellAtCoordinates(std::int32_t a_x, std::int32_t a_y) const;
+    void           Function30fa00();
 
-    std::uint8_t unk20[0x1E0];  // 20
-    BSString     editorID;      // 200
-    std::uint8_t unk210[0x148];  // 210
+    std::uint8_t unk20[0x110];    // 20
+    BSPortalGraph*     portalGraph;   // 130
+    BSPortalGraphPart* unknown138;    // 138
+    BSPortalGraphPart* unknown140;    // 140
+    std::uint8_t unk148[0xB8];    // 148
+    BSString     editorID;        // 200
+    std::uint8_t unk210[0x140];   // 210
+    void*        maxHeightData;   // 350
 };
+static_assert(offsetof(TESWorldSpace, portalGraph) == 0x130, "layout");
+static_assert(offsetof(TESWorldSpace, unknown138) == 0x138, "layout");
+static_assert(offsetof(TESWorldSpace, unknown140) == 0x140, "layout");
+static_assert(offsetof(TESWorldSpace, editorID) == 0x200, "layout");
+static_assert(offsetof(TESWorldSpace, maxHeightData) == 0x350, "layout");
 static_assert(sizeof(TESWorldSpace) == 0x358, "layout");

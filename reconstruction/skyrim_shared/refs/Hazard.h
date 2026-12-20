@@ -1,4 +1,5 @@
-// Source exposure: mixed (names and declarations from community headers; base classes, sizes and
+// Source exposure: mixed (names and declarations from community headers).
+// Code origin: original reconstruction from the pinned image listing; declarations from cited headers.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Declarations derived from powerof3/CommonLibSSE are GPL-3.0 (its licence).
 // Hazard: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
@@ -24,4 +25,5 @@ public:
     void Unk_A3();  // compared: 0x7ee090
     virtual bool OnAddCellPerformQueueReference(TESObjectCELL& a_cell) const;  // compared: 0x7ee9c0
     bool IsPermanent() const;  // compared: 0x7ee8d0
+    void Function7ee870();  // compared: 0x7ee870
 };

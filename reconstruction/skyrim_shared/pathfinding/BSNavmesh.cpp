@@ -1,5 +1,5 @@
 // Code origin: original; the listing and community declarations only
-// Source exposure: mixed (names and declarations from community headers; pinned image).
+// Source exposure: mixed (names and declarations from community headers; pinned image; CrashLogger PDB names; sibling symbol-file names).
 // Adapted bodies: none.
 // 0x11e99f0 BSNavmesh::~BSNavmesh
 // 0x11e7580 BSNavmesh::ForwardMeshGrid
@@ -76,3 +76,5 @@ BSNavmeshGridCell* BSNavmesh::Function11e70c0(std::uint32_t a_cellIndex) const
     }
     return &meshGrid.gridData[a_cellIndex];
 }
+
+

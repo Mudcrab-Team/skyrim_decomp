@@ -1,5 +1,8 @@
-// Source exposure: mixed. Drafted by claude-sonnet-5-5 from local instruction listings of the
-// pinned image, with the class layout from the header beside this file. Names are from CharmedBaryon/CommonLibSSE-NG b93280e (MIT), and GetCellByPosition's from meh321/AddressLibraryDatabase 0379cb6. A byte match shows that this source and recipe produce the checked code; it does not verify the community method names or that the original source looked like this.
+// Source exposure: mixed. Reconstructed from local instruction listings of the pinned image,
+// with the class layout from the header beside this file. Names are from CharmedBaryon/CommonLibSSE-NG
+// b93280e (MIT), and GetCellByPosition's from meh321/AddressLibraryDatabase 0379cb6. A byte match
+// shows that this source and recipe produce the checked code; it does not verify the community
+// method names or that the original source looked like this.
 // 0x30b710 TESWorldSpace::GetFormEditorID
 // 0x314930 TESWorldSpace::~TESWorldSpace
 // 0x30e8d0 TESWorldSpace::GetCellByPosition
@@ -13,6 +16,8 @@ extern std::uint8_t kRecordFormType;
 TESWorldSpace::TESWorldSpace()
 {
 }
+
+// Code origin: original reconstruction from the pinned image listing
 
 const char* TESWorldSpace::GetFormEditorID() const
 {

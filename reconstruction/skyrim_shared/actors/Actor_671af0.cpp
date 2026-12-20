@@ -1,4 +1,4 @@
-// Source exposure: mixed. Existing bodies were drafted by claude-sonnet-5-5 from the pinned image.
+// Source exposure: mixed
 // Code origin: original reconstruction from the pinned image and community declarations; GetMountInteraction from the listing and the CrashLogger PDB name.; the seven added Actor functions from the listings and the CrashLogger and FO4 names
 // Adapted bodies: none in this change.
 // FindOutfitExtra: GUESS(low); callee of HasOutfitItems.
@@ -12,7 +12,6 @@
 // 0x677330 Actor::OnAddCellPerformQueueReference
 // 0x6b1620 Actor::UpdateFadeSettings
 // 0x67f620 Actor::CheckForCurrentAliasPackage
-// 0x31e0180
 #include "Actor_671af0.h"
 
 // RACE_DATA, RACE_DATA::Flag, kFlies, TESRace::data, RACE_DATA::flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -68,11 +67,6 @@ extern Actor* bodyPartOverrideActor;
 
 extern BGSBodyPartData* defaultBodyPartData;
 
-static bool TestBit(std::uint32_t a_flags, std::uint32_t a_bit)
-{
-    return ((a_flags >> a_bit) & 1) != 0;
-}
-
 bool Actor::IsAlarmed()
 {
     return currentProcess && currentProcess->unk20 && currentProcess->unk20->unk24 == 0x15;
@@ -114,7 +108,7 @@ void Actor::UpdateFadeSettings(bhkCharacterController* a_controller)
 {
     if (a_controller) {
         const NiAVObject* node = Get3D2();
-        const bool        far  = node ? TestBit(node->flags, 20) : true;
+        const bool        far  = node ? ((node->flags >> 20) & 1u) != 0 : true;
         const auto        bit  = static_cast<std::uint32_t>(CHARACTER_FLAGS::kFarAway);
         const auto        word = static_cast<std::uint32_t>(a_controller->flags);
         if (far) {

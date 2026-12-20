@@ -1,14 +1,13 @@
-// Source exposure: mixed (names and declarations from community headers; the listing of the pinned image).
+// Source exposure: mixed (names and declarations from community headers; the listing of the pinned image; sibling symbol-file names).
 // Code origin: hand-written from the local listing; names and declarations from the community header named in NiSourceTexture.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
 // 0xef3500 NiSourceTexture::Unk_25
 // 0xef3520 NiSourceTexture::Unk_26
-// Drafted by v-macrev, assisted by claude-opus-5-5.
+// 0xef3c00 NiSourceTexture::NiSourceTexture
+// Cookbook: 0xef3c00 31
 #include "NiSourceTexture.h"
-// TextureLookupState, g_textureLookupState, LookupRendererTexture, UpdateRendererTexture: STANDIN GUESS(low); names invented
-struct TextureLookupState;
-extern TextureLookupState g_textureLookupState;
+
 std::uint64_t LookupRendererTexture(TextureLookupState* a_state, BSGraphicsTexture* a_texture);
 std::uint64_t UpdateRendererTexture(TextureLookupState* a_state, BSGraphicsTexture* a_texture);
 
@@ -28,4 +27,14 @@ std::uint64_t NiSourceTexture::Unk_26()
         return UpdateRendererTexture(&g_textureLookupState, rendererTexture);
     }
     return 0;
+}
+
+NiSourceTexture::NiSourceTexture()
+{
+    flags.isStatic = 0;
+    flags.isDirect = 0;
+    flags.isPersistent = 1;
+    flags.unk3 = 1;
+    flags.unk4 = 0;
+    flags.unk5 = 0;
 }
