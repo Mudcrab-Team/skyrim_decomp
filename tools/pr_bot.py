@@ -7855,32 +7855,9 @@ def is_maintainer(pr, maintainers):
     return pr_claims.login(pr.get('author')) in maintainers
 
 
-def should_reserve_for_owner(internal, on_pool_count, owner_on_pool_count, workers, next_slot_free=None):
-    """Reserve the last open pool slot for a maintainer PR when none is running (prevents starvation).
-
-    Symmetric with the existing rule that reserves a slot for outside PRs (including under SR_PR_ORDER=oldest).
-    When `next_slot_free` is supplied (from `slot_free(on_pool_count + 1, workers)`), load-gated slots are
-    respected so a busy host capping POOL_SIZE=3 at BASE_SLOTS=2 still reserves slot 1 for a waiting owner PR.
-    """
-    if internal or workers < 2 or owner_on_pool_count != 0:
-        return False
-    if next_slot_free is not None:
-        return not next_slot_free
-    return on_pool_count >= workers - 1
-
-
 def outside_first(prs, maintainers):
-    """The PRs with outside contributors' first (oldest first), then the owner's oldest first.
-
-    The pool takes work in submission order, so a contributor's PR must not queue behind the owner's own
-    long-running ones. GitHub lists newest first, and every tick refills the free slots from the front, so
-    both outside and owner PRs run in ascending number order to keep newer pushes from starving older ones.
-    With SR_PR_ORDER=oldest the operator asks for every PR in number order instead, outside and owner alike.
-    """
-    if os.environ.get('SR_PR_ORDER', '').strip().lower() == 'oldest':
-        # Operator choice: every PR in number order, oldest first, so a backlog drains from the bottom.
-        return sorted(prs, key=lambda pr: pr['number'])
-    return sorted(prs, key=lambda pr: (1, pr['number']) if is_maintainer(pr, maintainers) else (0, pr['number']))
+    """Order PRs oldest first by PR number so no backlog item starves behind newer pushes."""
+    return sorted(prs, key=lambda pr: pr['number'])
 
 
 def outcome(result, pr):
@@ -8376,96 +8353,82 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
             except Exception as exc:
                 print(f'{stamp()} poll: releasing idle claims: {error_signature(exc)}', file=sys.stderr, flush=True)
             audits = 0
-            aborted = False
-            deferred_outside = []
-            for pass_items in (candidates, deferred_outside):
-                if aborted:
-                    break
-                for pr in pass_items:
-                    try:
-                        state = State(directory, pr['number'], pr['headRefOid'])
-                        if pass_items is candidates and audits < NOTICE_AUDITS_PER_TICK:
-                            try:
-                                audits += bot.notice_repair(pr, state) is not None
-                            except GhFailure as exc:
-                                delay = gh.failed(exc)
-                                print(f'{stamp()} pr {pr["number"]}: sticky audit: gh failed ({exc}); GitHub calls back '
-                                      f'off for {delay:.0f}s', file=sys.stderr, flush=True)
-                                aborted = True
-                                break
-                        ledger = state.get('failure') or {}
-                        # Rejections by this revision skip warming and queueing to avoid redundant GitHub calls.
-                        is_newer = getattr(bot, 'code_is_newer', None)
-                        if (pr['number'] in inflight or settled(state, pr, bot.code_sha, leak_policy, is_newer=is_newer)
-                                or ledger.get('next', 0) > now
-                                or bot.already_rejected(pr) or bot.bot_error_blocked(pr)):
-                            continue
-                        number = pr['number']
-                        if awaiting_self_review(state):
-                            if rechecks < RECHECK_QUEUE and recheck_due(state, pr, now):
-                                inflight[number] = recheck_pool.submit(recheck_self_review, recheck_slots, gh, pr)
-                                fast_lanes[number] = recheck_pool
-                                rechecks += 1
-                            continue
-                        if at_claim_limit and not holds_claim(bot, pr):
-                            waiting_for_claim.append(number)
-                            continue
-                        internal = is_maintainer(pr, bot.maintainers)
-                        if pr.get('mergeable') == 'CONFLICTING':
-                            executor, lane = conflict_pool, conflict_slots
-                        elif merge_ready(state, pr, bot.maintainers):
-                            executor, lane = merge_pool, merge_slots
-                        elif (slot_free(len(on_pool), workers) and
-                              (not internal or len(owner_on_pool) < max(1, workers - 1))):
-                            if (pass_items is candidates
-                                    and should_reserve_for_owner(
-                                        internal, len(on_pool), len(owner_on_pool), workers,
-                                        next_slot_free=slot_free(len(on_pool) + 1, workers))):
-                                deferred_outside.append(pr)
-                                continue
-                            executor, lane = pool, slots
-                        else:
-                            bot.demand[0] += 1
-                            continue
-                        if executor in fast_lanes.values():
-                            continue
-                    except Exception as exc:
-                        print(f'{stamp()} poll: PR #{pr.get("number")}: {error_signature(exc)}', file=sys.stderr,
-                              flush=True)
+            for pr in candidates:
+                try:
+                    state = State(directory, pr['number'], pr['headRefOid'])
+                    if audits < NOTICE_AUDITS_PER_TICK:
+                        try:
+                            audits += bot.notice_repair(pr, state) is not None
+                        except GhFailure as exc:
+                            delay = gh.failed(exc)
+                            print(f'{stamp()} pr {pr["number"]}: sticky audit: gh failed ({exc}); GitHub calls back '
+                                  f'off for {delay:.0f}s', file=sys.stderr, flush=True)
+                            break
+                    ledger = state.get('failure') or {}
+                    # Rejections by this revision skip warming and queueing to avoid redundant GitHub calls.
+                    is_newer = getattr(bot, 'code_is_newer', None)
+                    if (pr['number'] in inflight or settled(state, pr, bot.code_sha, leak_policy, is_newer=is_newer)
+                            or ledger.get('next', 0) > now
+                            or bot.already_rejected(pr) or bot.bot_error_blocked(pr)):
                         continue
-                    try:
-                        other_assignee = any(
-                            pr_claims.login(who) in bot.maintainers and pr_claims.login(who) != bot.login
-                            for who in pr.get('assignees') or []
-                        )
-                        if (not bot.dry_run and not holds_claim(bot, pr) and not other_assignee
-                                and bot.adopt_peer_sticky(pr, state)):
-                            continue
-                        acquired = bot.pr_claims.take(number) if bot.pr_claims is not None else None
-                        inflight[number] = executor.submit(work_one, lane, gh, pr, executor == conflict_pool, acquired)
-                    except pr_claims.ClaimLimit as exc:
-                        at_claim_limit = exc
+                    number = pr['number']
+                    if awaiting_self_review(state):
+                        if rechecks < RECHECK_QUEUE and recheck_due(state, pr, now):
+                            inflight[number] = recheck_pool.submit(recheck_self_review, recheck_slots, gh, pr)
+                            fast_lanes[number] = recheck_pool
+                            rechecks += 1
+                        continue
+                    if at_claim_limit and not holds_claim(bot, pr):
                         waiting_for_claim.append(number)
                         continue
-                    except pr_claims.ClaimError as exc:
-                        print(f'{stamp()} poll: {exc}', flush=True)
-                        continue
-                    except (Stop, subprocess.SubprocessError, OSError, ValueError, KeyError) as exc:
-                        delay = gh.failed(exc)
-                        print(f'{stamp()} poll: PR #{number} claim lookup failed ({exc}); retry in {delay:.0f}s',
-                              file=sys.stderr, flush=True)
-                        aborted = True
-                        break
-                    except Exception as exc:
-                        print(f'{stamp()} poll: PR #{number} dispatch: {error_signature(exc)}', file=sys.stderr,
-                              flush=True)
-                        continue
-                    if executor == pool:
-                        on_pool.add(number)
-                        if internal:
-                            owner_on_pool.add(number)
+                    internal = is_maintainer(pr, bot.maintainers)
+                    if pr.get('mergeable') == 'CONFLICTING':
+                        executor, lane = conflict_pool, conflict_slots
+                    elif merge_ready(state, pr, bot.maintainers):
+                        executor, lane = merge_pool, merge_slots
+                    elif slot_free(len(on_pool), workers):
+                        executor, lane = pool, slots
                     else:
-                        fast_lanes[number] = executor
+                        bot.demand[0] += 1
+                        continue
+                    if executor in fast_lanes.values():
+                        continue
+                except Exception as exc:
+                    print(f'{stamp()} poll: PR #{pr.get("number")}: {error_signature(exc)}', file=sys.stderr,
+                          flush=True)
+                    continue
+                try:
+                    other_assignee = any(
+                        pr_claims.login(who) in bot.maintainers and pr_claims.login(who) != bot.login
+                        for who in pr.get('assignees') or []
+                    )
+                    if (not bot.dry_run and not holds_claim(bot, pr) and not other_assignee
+                            and bot.adopt_peer_sticky(pr, state)):
+                        continue
+                    acquired = bot.pr_claims.take(number) if bot.pr_claims is not None else None
+                    inflight[number] = executor.submit(work_one, lane, gh, pr, executor == conflict_pool, acquired)
+                except pr_claims.ClaimLimit as exc:
+                    at_claim_limit = exc
+                    waiting_for_claim.append(number)
+                    continue
+                except pr_claims.ClaimError as exc:
+                    print(f'{stamp()} poll: {exc}', flush=True)
+                    continue
+                except (Stop, subprocess.SubprocessError, OSError, ValueError, KeyError) as exc:
+                    delay = gh.failed(exc)
+                    print(f'{stamp()} poll: PR #{number} claim lookup failed ({exc}); retry in {delay:.0f}s',
+                          file=sys.stderr, flush=True)
+                    break
+                except Exception as exc:
+                    print(f'{stamp()} poll: PR #{number} dispatch: {error_signature(exc)}', file=sys.stderr,
+                          flush=True)
+                    continue
+                if executor == pool:
+                    on_pool.add(number)
+                    if internal:
+                        owner_on_pool.add(number)
+                else:
+                    fast_lanes[number] = executor
             if at_claim_limit:
                 say_claim_cap(at_claim_limit, waiting_for_claim)
             sleep(interval)

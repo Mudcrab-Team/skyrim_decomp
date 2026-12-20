@@ -1174,8 +1174,8 @@ class PoolTests(WorkDir):
                                lambda bot, prs, known: [row.update(reconstruction_head=row['headRefOid'])
                                                         for row in prs if row['number'] in (1, 2)]):
             pr_bot.poll(bot, 0, workers=2, sleep=sleep, rounds=5)
-        self.assertEqual(calls[:2], [1, 3])
-        self.assertNotIn(2, calls[:2])
+        self.assertEqual(calls[:2], [1, 2])
+        self.assertNotIn(3, calls[:2])
 
     def test_free_slots_go_to_outside_prs_before_the_owners_even_when_listed_last(self):
         release, calls = threading.Event(), []
@@ -1200,8 +1200,8 @@ class PoolTests(WorkDir):
                                lambda bot, prs, known: [row.update(reconstruction_head=row['headRefOid'])
                                                         for row in prs if row['number'] in (1, 2)]):
             pr_bot.poll(bot, 0, workers=2, sleep=sleep, rounds=3)
-        self.assertEqual(calls[0], 3)
-        self.assertEqual(sorted(calls[:2]), [1, 3])
+        self.assertEqual(calls[0], 1)
+        self.assertEqual(sorted(calls[:2]), [1, 2])
 
     def test_the_third_slot_opens_only_while_the_machine_is_not_overloaded(self):
         self.assertEqual(pr_bot.POOL_SIZE, 3)

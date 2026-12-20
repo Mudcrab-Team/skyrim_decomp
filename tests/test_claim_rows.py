@@ -379,7 +379,7 @@ class OutsideFirstTests(unittest.TestCase):
         maintainers = frozenset({'first-maintainer', 'second-maintainer'})
         listed = [pr(582, 'first-maintainer'), pr(579, 'SECOND-MAINTAINER'), pr(574, 'aivv73'), pr(570, 'first-maintainer'),
                   pr(550, 'eclepso')]
-        self.assertEqual([p['number'] for p in pr_bot.outside_first(listed, maintainers)], [550, 574, 570, 579, 582])
+        self.assertEqual([p['number'] for p in pr_bot.outside_first(listed, maintainers)], [550, 570, 574, 579, 582])
 
 
     def test_oldest_order_puts_every_pr_in_number_order(self):
@@ -390,7 +390,7 @@ class OutsideFirstTests(unittest.TestCase):
         with mock.patch.dict(os.environ, {'SR_PR_ORDER': 'oldest'}):
             self.assertEqual([p['number'] for p in pr_bot.outside_first(listed, maintainers)], [550, 570, 574, 582])
         with mock.patch.dict(os.environ, {'SR_PR_ORDER': ''}):
-            self.assertEqual([p['number'] for p in pr_bot.outside_first(listed, maintainers)], [550, 574, 570, 582])
+            self.assertEqual([p['number'] for p in pr_bot.outside_first(listed, maintainers)], [550, 570, 574, 582])
 
 
 class RepublishRowsTests(unittest.TestCase):
