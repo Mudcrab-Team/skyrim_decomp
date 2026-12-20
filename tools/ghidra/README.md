@@ -108,9 +108,17 @@ cookbook rules the listings point to, and the FNV sibling pointers.
 
 ### Missed functions and the byte reconciliation
 
-Every table build partitions `.text` into bytes of rows, padding (int3, nop and zero fill) and
-unexplained bytes, writes the counts to `table-meta.json` (`reconciliation`), prints one line and
-exits non-zero when more than `--max-unexplained` (default 0.001 of `.text`) is unexplained. Rows
+Every table build partitions `.text` into bytes of rows, padding (int3, nop and zero fill, and the
+multi-byte alignment NOPs: `66`-prefixed `90`, and `0F 1F /0` with a zero displacement), switch
+tables and unexplained bytes, writes the counts to `table-meta.json` (`reconciliation`), prints one
+line and exits non-zero when more than `--max-unexplained` (default 0.001 of `.text`) is unexplained.
+A switch table counts only when the code of the row before it names the table's rva as a disp32, and
+a byte-index table after it only when that code names it too. Two hints split the unexplained bytes
+and stay inside them: `unexplained_rip_referenced_bytes` (a raw-byte rip-relative `lea`/`mov` points
+in) and `unexplained_no_reference_found_bytes` (the raw-byte scan for `.pdata`, DIR64, rel32 calls,
+jumps and conditional jumps, and those `lea`/`mov` found nothing). The scan is not a disassembly: it
+misses short jumps, SSE and 32-bit operand forms and computed addresses, so the second hint is not
+evidence that nothing uses those bytes. Rows
 outside `.text` (the executable also has other code blocks) are counted apart and left out of the
 scope figures.
 
@@ -130,7 +138,9 @@ python3 tools/ghidra/build_function_table.py --config <config> --out <dir> --rer
 Give each pass its own result file (`created-1.tsv`, `created-2.tsv`, ...). With `--write-scope`, pass
 every one of them, one `--created <file>` each, so the method text counts all created functions.
 
-The candidates are `.pdata` begins, DIR64 relocation targets and, as byte heuristics, code on a
+The candidates are `.pdata` begins, DIR64 relocation targets, runs of `FF 25` jumps through an import
+address table slot (the IAT directory or a delay-load IAT) that fill an uncovered range, and, as
+byte heuristics, code on a
 16-byte boundary right after an int3 or right after a function that ends on that boundary. Ghidra's
 own body rules decide each extent. A function so created is an analysis result, not a proven
 boundary. A new function can expose the next one, so repeat the three commands until a
