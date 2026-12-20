@@ -390,10 +390,11 @@ class SubmitGuardTests(unittest.TestCase):
         self.assertFalse(self.writes())
 
     def test_offline_claim_lookup_warns_when_all_functions_are_already_matched(self):
-        build = json.loads((self.repo / 'builds/target.json').read_text())['build_id']
+        (self.repo / 'builds').mkdir(parents=True, exist_ok=True)
+        (self.repo / 'builds/target.json').write_text(json.dumps({'build_id': 'toy'}))
         (self.repo / 'data').mkdir(parents=True, exist_ok=True)
         (self.repo / 'data/progress.json').write_text(json.dumps({
-            'functions': [{'build_id': build, 'status': 'matched', 'rva': 0x1000}],
+            'functions': [{'build_id': 'toy', 'status': 'matched', 'rva': 0x1}],
         }))
         self.gh.open_items.side_effect = contrib.Offline('unavailable')
         code, data, _ = self.submit('--dry-run', 'toy-1')
