@@ -1,5 +1,5 @@
 // Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original; written from the pinned image listing in the shape of matched 0xbfad60
+// Code origin: original; written from the pinned image listing following the same pattern as 0xbfad60 in this batch
 // SPDX-License-Identifier: CC0-1.0
 // 0xade290 Functionade290
 // CI hash: 0xade290 ?Functionade290@@YAXPEAVReturnLeafaa77c0@@@Z
