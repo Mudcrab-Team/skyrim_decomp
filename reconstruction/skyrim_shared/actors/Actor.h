@@ -273,9 +273,8 @@ public:
     void Function164010(bool a_enable, float a_refraction);
 
     std::uint8_t            unk00[0x18];
-    mutable BSReadWriteLock lock;  // 18
 };
-static_assert(sizeof(ExtraDataList) == 0x20, "ExtraDataList size");
+static_assert(sizeof(ExtraDataList) == 0x18, "ExtraDataList size");
 
 class MountInteraction {
 public:

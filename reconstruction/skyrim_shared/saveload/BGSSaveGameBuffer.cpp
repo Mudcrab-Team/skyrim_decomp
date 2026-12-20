@@ -151,22 +151,6 @@ void BGSSaveGameBuffer::sub_1406926E0(SaveRecord* a_record, std::uint32_t (*a_ca
     }
 }
 
-// Saves a raw run of bytes at the current position.
-void BGSSaveGameBuffer::SaveBytes(const void* a_data, std::uint32_t a_size)
-{
-    const std::uint32_t position = bufferPosition;
-    const std::uint32_t end = position + a_size;
-    ExpandBuffer(end);
-    if (!gSaveManager639f80->skipPayload)
-    {
-        std::memcpy(static_cast<std::uint8_t*>(buffer) + position, a_data, a_size);
-    }
-    if (end > bufferPosition)
-    {
-        bufferPosition = end;
-    }
-}
-
 // 0x1907D18: message logged when a variable-length value does not fit the four-byte encoding.
 extern const char gSaveVariableError[];
 

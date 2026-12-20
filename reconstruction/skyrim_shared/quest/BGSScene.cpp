@@ -101,8 +101,6 @@ bool BGSScene::Function3a7630(std::uint32_t a_arg, std::uint32_t a_bit)
 void BGSScene::Function3a7d20(HandledObject* a_object)
 {
     BSPointerHandle aliasHandle;
-    std::uint32_t resolvedHandle;
-
     BSPointerHandle resolvedHandle;
     if (actions.size == 0) {
         return;

@@ -27,7 +27,7 @@ NiTransformInterpolator::NiTransformInterpolator(NiTransformData* a_data) :
 
 void NiTransformInterpolator::CopyMembers(NiTransformInterpolator* a_dest) const
 {
-    NiKeyBasedInterpolator::CopyMembers(a_dest);
+    NiInterpolator::CopyMembers(a_dest);
     a_dest->value = value;
     a_dest->data.Reset(data);
     a_dest->lastTransIdx = lastTransIdx;

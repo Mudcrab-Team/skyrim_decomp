@@ -58,7 +58,7 @@ public:
     virtual void Slot09();
     virtual void Slot0A();
     virtual void* Realloc(void* a_oldPtr, std::size_t a_newSize);                              // 0B (0x58)
-    virtual void Slot0C();
+    virtual void Free(void* a_ptr);                                                            // 0C (0x60)
     virtual void Slot0D();
     virtual void* AllocAutoHeap(const void* a_thisPtr, std::size_t a_size, const GAllocInfo& a_info);  // 0E (0x70)
 };

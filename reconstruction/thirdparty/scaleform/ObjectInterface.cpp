@@ -12,24 +12,6 @@
 
 #include <cstdint>
 
-class GMemoryHeap
-{
-public:
-    virtual ~GMemoryHeap();
-    virtual void Unk_01();
-    virtual void Unk_02();
-    virtual void Unk_03();
-    virtual void Unk_04();
-    virtual void Unk_05();
-    virtual void Unk_06();
-    virtual void Unk_07();
-    virtual void Unk_08();
-    virtual void Unk_09();
-    virtual void Unk_0A();
-    virtual void Unk_0B();
-    virtual void Free(void* a_ptr);  // 60
-};
-
 class GMemory
 {
 public:

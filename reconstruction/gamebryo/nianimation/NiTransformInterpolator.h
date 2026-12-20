@@ -63,8 +63,16 @@ template <class T>
 class NiPointer
 {
 public:
+    NiPointer() : ptr(nullptr) {}
     NiPointer(T* a_ptr) : ptr(a_ptr)
     {
+        if (ptr) {
+            _InterlockedIncrement(&ptr->refCount);  // atomic reference count increment
+        }
+    }
+    void Reset(const NiPointer& a_other)
+    {
+        ptr = a_other.ptr;
         if (ptr) {
             _InterlockedIncrement(&ptr->refCount);  // atomic reference count increment
         }
@@ -78,6 +86,7 @@ class NiInterpolator
 public:
     NiInterpolator();
     virtual ~NiInterpolator();
+    void CopyMembers(NiInterpolator* a_dest) const;
 
     std::uint8_t unknown08[0x10];
 };
