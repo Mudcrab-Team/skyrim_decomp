@@ -156,12 +156,20 @@ claim is what stops someone else spending those hours on the same function. So t
 A claim lapses 24 hours after your last activity on it. Once `submit` has opened the PR, the PR itself
 holds the functions it lists (its body carries a claim block) until it is merged or closed.
 
-**Fix deadline.** When the bot's status comment leaves your PR waiting on you, you have 24 hours to push a fix.
-Waiting on you means a review finding, a rejected check, a missing self-review or claim link, or a conflict with
-main; such a status ends with a "Fix deadline" line. If nothing is pushed by then, the bot closes the PR and its
-functions are free for anyone to claim. Every push starts the 24 hours again. A status that says the bot is at fault
-(a host failure, the error breaker, a record it could not write, its own scan) never counts. After a close, claim the
-functions again and open a new PR; someone else may claim them first.
+**Fix deadline.** When the bot's status comment leaves your PR waiting on you, it ends with a "Fix deadline" line,
+and you have 24 hours from that line to do what the status asks. Waiting on you means:
+- a review finding, or a rejected check;
+- a missing self-review or claim link;
+- a conflict with main.
+
+The fix is a push, or for the self-review and claim link, the comment or PR-body line the status names. If you don't
+act by then, the bot closes the PR and its functions are free for anyone to claim. Every push starts the 24 hours
+again.
+
+A status that says the bot is at fault never counts: a host failure, the error breaker, a record it could not write,
+its own scan, a review answer it could not read, or a merge of main it failed to make. Neither does a status that
+leaves nothing for you to fix. After a close, claim the functions again and open a new PR; someone else may claim them
+first.
 
 `./sr next` hides functions that another person's live claim holds, but it reads the claims from a
 cache up to 10 minutes old, so a function claimed in the last few minutes can still be offered. Every

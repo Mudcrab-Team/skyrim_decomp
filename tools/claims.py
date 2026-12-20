@@ -45,9 +45,9 @@ LAPSED_COMMENT = ('Claim lapsed after 24 hours without activity, per the claims 
 CLAIM_RULES = ('This claim lapses after 24 hours without activity (a comment, an update or a linked pull request); '
                'anyone may then take it over. Functions in an open pull request stay claimed until it is merged or '
                'closed, with one limit: when the PR bot\'s status leaves the PR waiting on its author (a review '
-               'finding, a rejection, a missing self-review or claim link, a conflict), the author has 24 hours to '
-               'push a fix. Otherwise the bot closes the PR and its functions become free to claim again. A status '
-               'that says the bot is at fault never counts.')
+               'finding, a rejection, a missing self-review or claim link, a conflict) it ends with a "Fix deadline" '
+               'line, and the author has 24 hours to do what it asks. Otherwise the bot closes the PR and its '
+               'functions become free to claim again. A status that says the bot is at fault never counts.')
 TOKEN = re.compile(r'(?<![A-Za-z0-9])0x([0-9a-fA-F]+)\b')
 ENTRY = re.compile(r'0x([0-9a-fA-F]+)(?:-0x([0-9a-fA-F]+))?(?:\s+[^\r\n]+)?')
 

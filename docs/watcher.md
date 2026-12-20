@@ -21,12 +21,28 @@ For manual work, self-assign in GitHub before writing to the PR.
 Only a maintainer assignment counts, and each bot skips PRs held by another maintainer.
 The default cap is 10 open claims per operator. Set `SR_PR_CLAIM_LIMIT` to change it. The bot returns the
 claim of a PR that only waits on its author, so the cap counts PRs that need work.
-Fix deadline: each poll, `close_overdue_prs` starts a clock (`waiting_since` in the head's state) for every PR whose
-current head waits on its author, and closes the PR once that reaches 24 hours with no push. It takes the PR claim
-for the sticky edit and the close, then gives it back. A head the bot itself is stuck on (host failure backoff, the
-error breaker, a record, the scan, a bot-side verdict, a tooling hold) never starts the clock. Statuses that wait on the
-author end with the "Fix deadline" line, so the author is told before the clock runs out. The clock lives in this
-host's state, so it starts when this host first sees the head waiting (for heads already waiting at deploy, at deploy).
+Fix deadline: each poll, `close_overdue_prs` looks at every PR whose current head waits on its author with positive
+evidence of something to fix:
+- a rejected precheck;
+- a self-review or claim-link hold the author was told about;
+- a conflict the bot did not fail to resolve itself;
+- a finished decision with a non-bot-side `fail:` verdict, a review-found leak, or a `scope`, `review`,
+  `regression` or `rerecord` block.
+
+Anything else never counts. That includes every bot-side hold (host failure backoff, the error breaker, a record, the
+scan, an unreadable review, a bot-side verdict, a tooling hold) and a head with nothing to fix (only debt, all
+matched, "stays open for the maintainer").
+
+Its clock (`waiting` in the head's state) starts only once this host's own sticky for that head ends with the
+"Fix deadline" line. The sweep adds the line to an existing sticky that lacks it, so PRs already waiting at deploy get
+the notice and then a full 24 hours. A peer host's sticky is left to that peer.
+
+After 24 hours the sweep reads the PR again, and it must still be open on the same head. A self-review or claim-link
+hold must also have been rechecked since its last update. The sweep then closes the PR and says why in the sticky,
+keeping the status it waited on. It takes the PR claim for the writes and gives it back.
+
+A head that stops waiting pauses its clock, which resumes only with the same status text (a deploy that reruns a
+rejection). A head unseen for an hour (bot down, draft, other base) or a reopened PR starts again.
 PRs are processed oldest first by PR number so no backlog item starves behind newer pushes.
 A bot under the service pins each new `origin/main` by itself. To keep a hand-deployed revision that is not on
 `origin/main` yet, set `SR_BOT_WATCH_MAIN=0` in the service's `extra_env`; remove it to follow `main` again.
