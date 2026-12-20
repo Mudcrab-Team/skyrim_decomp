@@ -7,6 +7,6 @@
 #include "ClassTypeLeaf122bed0.h"
 const BSFixedString & ClassTypeLeaf122bed0::QClassType()
 {
-    static BSFixedString typeString("ClassTypeLeaf122bed0");
+    static BSFixedString typeString("Speed Pass Through");
     return typeString;
 }

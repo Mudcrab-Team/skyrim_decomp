@@ -7,6 +7,6 @@
 #include "ClassTypeLeaf1222350.h"
 const BSFixedString & ClassTypeLeaf1222350::QClassType()
 {
-    static BSFixedString typeString("ClassTypeLeaf1222350");
+    static BSFixedString typeString("Fixed Delta");
     return typeString;
 }

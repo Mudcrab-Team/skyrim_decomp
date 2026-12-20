@@ -7,6 +7,6 @@
 #include "ClassTypeLeaf11d34e0.h"
 const BSFixedString & ClassTypeLeaf11d34e0::QClassType()
 {
-    static BSFixedString typeString("ClassTypeLeaf11d34e0");
+    static BSFixedString typeString("Path Manager Arbiter");
     return typeString;
 }
