@@ -2,9 +2,9 @@
 // Code origin: original reconstruction from the pinned image listing.
 // Adapted bodies: none
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Note (CRASHLOGGER_PDB(59818@2026.10.24)): SkyrimVM and labelled members
+// Label note -- SkyrimVM and labelled members (CRASHLOGGER_PDB(59818@2026.10.24))
 // impl, handlePolicy: CRASHLOGGER_PDB(59818@2026.10.24)
-// Note (COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)): UpdateDataEvent and event members, array allocator virtual signatures
+// Label note -- UpdateDataEvent and event members, array allocator virtual signatures (COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT))
 // MoveUp, Push, Add: SYMBOLS(tesv-2013-map); AddUninitialized (array and binary-heap helper names)
 // LoadUpdate, UpdateQueue, ScriptLoadArrayAllocator, HeapArrayAllocator, ArrayLength, RegistrationArray: GUESS(low)
 #pragma once

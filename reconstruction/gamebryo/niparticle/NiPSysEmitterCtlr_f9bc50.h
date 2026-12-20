@@ -78,7 +78,7 @@ public:
 class NiParticleSystem : public NiObjectNET
 {
 public:
-    // Note (GUESS(low); the walk is read from the listing.): The modifier lookup the compared function inlines
+    // Label note -- The modifier lookup the compared function inlines (GUESS(low); the walk is read from the listing.)
     bool HasModifier(const BSFixedString& a_name) const;
     std::uint8_t unknown018[0x168 - 0x18];
     NiTListBase<NiPSysModifier*> modifierList;  // 168

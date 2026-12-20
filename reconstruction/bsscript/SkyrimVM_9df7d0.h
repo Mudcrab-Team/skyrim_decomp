@@ -5,7 +5,7 @@
 // SkyrimVM::impl, SkyrimVM::fragmentSystem, SkyrimVM::objectBindPolicy: CRASHLOGGER_PDB(59818@2026.10.24)
 // SkyrimVM, TESTopicInfoEvent, BSTEventSink, BSTEventSource, ProcessEvent, TESForm, formType, BSFixedString, SkyrimScript, FragmentSystem, ObjectBindPolicy, IStackCallbackFunctor, IFunctionArguments, IVirtualMachine, VMHandle, MemoryManager, Allocate, IObjectHandlePolicy, HandleIsType, IsHandleObjectAvailable, EmptyHandle, GetHandleForObject, GetObjectHandlePolicy1, DispatchUnboundMethodCall, TESObjectREFR, BSHandleRefObject, DeleteThis: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // EventCallbackAdapter, SingleObjectRefrHandleArgument: EXE_RTTI
-// Note (GUESS(low)): Event fields, helper names, remaining declaration names, padding and unlabelled virtual slots
+// Label note -- Event fields, helper names, remaining declaration names, padding and unlabelled virtual slots (GUESS(low))
 // BSHandleRefObject::ReleaseHandle: GUESS(low)
 #pragma once
 

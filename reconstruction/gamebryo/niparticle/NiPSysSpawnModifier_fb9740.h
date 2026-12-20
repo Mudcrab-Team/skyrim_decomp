@@ -5,7 +5,7 @@
 // 0xfb9740 NiPSysSpawnModifier::NiPSysSpawnModifier
 // NiRefObject, NiObject, BSFixedString, ORDER, NiPSysModifier: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiPSysSpawnModifier: EXE_RTTI
-// Note (GUESS(low); storage names follow the pinned accesses): members at their offsets
+// Label note -- members at their offsets (GUESS(low); storage names follow the pinned accesses)
 #pragma once
 
 #include <cstddef>

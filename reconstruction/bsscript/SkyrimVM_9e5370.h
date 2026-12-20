@@ -12,7 +12,7 @@
 // IHandleReaderWriter::ReadHandle, WriteHandle: SYMBOLS(tesv-2013-map); and their signatures
 // SaveFileHandleReaderWriter: CRASHLOGGER_PDB(59818@2026.10.24)
 // SleepEventSaveFunctor: SYMBOLS(tesv-2013-map)
-// Note (GUESS(low)): SleepEventSaveFunctor members
+// Label note -- SleepEventSaveFunctor members (GUESS(low))
 #pragma once
 
 #include <cstddef>

@@ -1,6 +1,6 @@
 // Source exposure: mixed (pinned image listing, community headers, symbol files, CrashLogger PDB names and layout, sibling decompilation).
 // Code origin: adapted in part. The declarations are original for TES.obj; SliceBSSimpleList::RemoveAll and SliceBSSimpleList::AddHead are adapted from the sibling bodies named under Adapted bodies.
-// Note (SYMBOLS(tesv-2013-map)): TES.obj
+// Label note -- TES.obj (SYMBOLS(tesv-2013-map))
 // The tesv-2013-map object-file name above is permitted by the 2026-11-22 decision recorded in docs/authorizations.md.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TES, gridCells, interiorCell, interiorBuffer, worldSpace, TES::GetLandHeight, TES::GetLandTexture: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
