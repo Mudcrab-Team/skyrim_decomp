@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: CC0-1.0
 // Source exposure: binary-analysis
-// Code origin: original clean-room reconstruction from the pinned image listing
+// Code origin: original original reconstruction from the pinned image listing
 // 0x151aa0 AlchemyItem::Function151aa0
 #include "AlchemyItem_151aa0.h"
 

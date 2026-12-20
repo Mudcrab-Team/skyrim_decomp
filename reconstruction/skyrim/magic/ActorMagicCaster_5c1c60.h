@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: CC0-1.0
 // Source exposure: binary-analysis
-// Code origin: original clean-room reconstruction from the pinned image listing
+// Code origin: original original reconstruction from the pinned image listing
 // ActorMagicCaster, Function5c1c60, GraphManager, GraphManagerPtr, GraphHolder, AnimGraphSource, TargetObject, all fields/methods/params: GUESS(low)
 #pragma once
 

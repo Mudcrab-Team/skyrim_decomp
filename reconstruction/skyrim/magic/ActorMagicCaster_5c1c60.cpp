@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: CC0-1.0
 // Source exposure: binary-analysis
-// Code origin: original clean-room reconstruction from the pinned image listing
+// Code origin: original original reconstruction from the pinned image listing
 // 0x5c1c60 ActorMagicCaster::Function5c1c60
 #include "ActorMagicCaster_5c1c60.h"
 

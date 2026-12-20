@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: CC0-1.0
 // Source exposure: binary-analysis
-// Code origin: original clean-room reconstruction from the pinned image listing
+// Code origin: original original reconstruction from the pinned image listing
 // 0x5d2bf0 MagicTarget::Function5d2bf0
 #include "MagicTarget_5d2bf0.h"
 

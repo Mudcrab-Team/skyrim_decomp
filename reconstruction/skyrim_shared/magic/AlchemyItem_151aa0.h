@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: CC0-1.0
 // Source exposure: binary-analysis
-// Code origin: original clean-room reconstruction from the pinned image listing
+// Code origin: original original reconstruction from the pinned image listing
 // AlchemyItem, Function151aa0, PreCheck, ForEachItem, EffectVisitorBase, EffectVisitor, all fields/methods/params: GUESS(low)
 #pragma once
 

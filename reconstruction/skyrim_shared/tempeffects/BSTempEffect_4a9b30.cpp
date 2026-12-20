@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: CC0-1.0
 // Source exposure: binary-analysis
-// Code origin: original clean-room reconstruction from the pinned image listing
+// Code origin: original original reconstruction from the pinned image listing
 // 0x4a9b30 BSTempEffect::Function4a9b30
 #include "BSTempEffect_4a9b30.h"
 

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: CC0-1.0
 // Source exposure: binary-analysis
-// Code origin: original clean-room reconstruction from the pinned image listing
+// Code origin: original original reconstruction from the pinned image listing
 // BSTempEffect, Function4a9b30, TempEffectPtr, g_tempEffectCountA, g_tempEffectCountB, g_tempEffects, all fields/methods/params: GUESS(low)
 #pragma once
 
