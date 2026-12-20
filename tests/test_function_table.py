@@ -712,6 +712,41 @@ class ResidualAccountingTests(unittest.TestCase):
         # an int3 run followed by an alignment NOP or a wholly padding range lists nothing
         self.assertEqual(bft.code_starts([(0x1004, 0x100a)], 0x1000, b'\x90' * 4 + b'\xcc\x66\x90\xcc\x00\x00'), [])
 
+    def test_after_transfer_looks_past_alignment_fill(self):
+        # ret, then `0F 1F 00` whose tail [0x1003, 0x1005) a row cut, then code at 0x1005
+        text = b'\x33\xc0\xc3\x0f\x1f\x00\x48\x8b\xc1\xc3'
+        self.assertEqual(bft.before_fill(text, 6), 3)
+        self.assertEqual(bft.before_fill(text, 3), 3)
+        self.assertEqual(bft.code_starts([(0x1006, 0x100a)], 0x1000, text), [(0x1006, 'after-transfer')])
+        # without the ret before the fill it is a fall-through
+        text2 = b'\x33\xc0\x90\x0f\x1f\x00\x48\x8b\xc1\xc3'
+        self.assertEqual(bft.code_starts([(0x1006, 0x100a)], 0x1000, text2), [(0x1006, 'fall-through')])
+        # a jmp rel32 whose displacement ends in 00 is a transfer at the boundary, not fill
+        text3 = b'\xe9\x10\x20\x30\x00' + b'\x48\x8b\xc1\xc3'
+        self.assertEqual(bft.code_starts([(0x1005, 0x1009)], 0x1000, text3), [(0x1005, 'after-transfer')])
+
+    def test_iat_ranges_reads_delay_load_iats_and_skips_bad_descriptors(self):
+        import struct
+
+        class Img:
+            size_of_image = 0x10000
+            mem = bytearray(0x10000)
+
+            def __init__(self, dirs):
+                self.dirs = dirs
+
+            def read(self, rva, size):
+                if rva + size > len(self.mem):
+                    raise ValueError('unmapped')
+                return bytes(self.mem[rva:rva + size])
+        img = Img([(0, 0)] * 12 + [(0x2000, 0x40), (0x3000, 96)] + [(0, 0)] * 2)
+        struct.pack_into('<IIIII', img.mem, 0x3000, 1, 0x3100, 0, 0x4000, 0)     # 2 slots at 0x4000
+        struct.pack_into('<IIIII', img.mem, 0x3020, 1, 0x3110, 0, 0, 0)          # no IAT rva: skipped
+        struct.pack_into('<QQ', img.mem, 0x4000, 0x5000, 0x5010)
+        self.assertEqual(bft.iat_ranges(img), [(0x2000, 0x2040), (0x4000, 0x4010)])
+        struct.pack_into('<IIIII', img.mem, 0x3020, 1, 0x3110, 0, 0x20000, 0)    # outside the image
+        self.assertEqual(bft.iat_ranges(img), [(0x2000, 0x2040), (0x4000, 0x4010)])
+
     def test_candidate_starts_takes_loose_starts_only_from_residual_ranges(self):
         text = b'\x33\xc0\x90\xc3' + b'\x48\x8b\xc1\xc3' + b'\xcc' * 8
         gaps = [(0x1004, 0x1010)]

@@ -112,8 +112,10 @@ Every table build partitions `.text` into bytes of rows, padding (int3, nop and 
 multi-byte alignment NOPs: `66`-prefixed `90`, and `0F 1F /0` with a zero displacement), switch
 tables and unexplained bytes, writes the counts to `table-meta.json` (`reconciliation`), prints one
 line and exits non-zero when more than `--max-unexplained` (default 0.001 of `.text`) is unexplained.
-A switch table counts only when the code of the row before it names the table's rva as a disp32, and
-a byte-index table after it only when that code names it too. Two hints split the unexplained bytes
+All of these are byte patterns, not decoded instructions. A switch table counts only when the table's
+rva occurs as 4 little-endian bytes in the row before it (where a switch's disp32 would hold it),
+and a byte-index table after it only when its rva occurs there too; the tail of an alignment NOP
+that a row's extent cuts is padding. Two hints split the unexplained bytes
 and stay inside them: `unexplained_rip_referenced_bytes` (a raw-byte rip-relative `lea`/`mov` points
 in) and `unexplained_no_reference_found_bytes` (the raw-byte scan for `.pdata`, DIR64, rel32 calls,
 jumps and conditional jumps, and those `lea`/`mov` found nothing). The scan is not a disassembly: it
@@ -143,22 +145,28 @@ address table slot (the IAT directory or a delay-load IAT) at the start of an un
 byte heuristics, code on a 16-byte boundary right after an int3 (`island`) or right after a function
 that ends on that boundary (`adjacent`). Inside the ranges that still hold unexplained bytes two more
 heuristics take any alignment: `after-int3` (the first code byte after an int3 run) and
-`after-transfer` (the range's first byte when the bytes before it end in a ret or an unconditional
-jump, or it opens `.text`). Ghidra's flow analysis did not reach those bytes from the function before
-them, so a start there splits no analysed function. Such a range that opens with code after
-anything else is listed as `fall-through`: `CreateFunctions.java` creates no function for it, and
-when the instruction before it falls through to exactly that byte and a function holds that
-instruction, it disassembles there and lets Ghidra recompute that function's body (`extended`).
+`after-transfer` (the range's first byte when the bytes before it, past any alignment fill, match a
+ret or an unconditional jump, or it opens `.text`). Ghidra's flow analysis did not reach those
+bytes from the function before them, so a start there splits no analysed function. Such a range
+that opens with code after anything else is listed as `fall-through`: `CreateFunctions.java`
+creates no function for it, and when the decoded instruction before it falls through to exactly
+that byte and a function holds that instruction, it disassembles there and lets Ghidra recompute
+that function's body (`extended`). The new body must keep all of the old one, or the old body is put
+back (`extend-failed`). An `after-transfer` start whose decoded preceding instruction falls through
+to it inside a function is handled the same way, since its transfer test is only a byte pattern.
 Ghidra's own body rules decide each extent. A function so created is an analysis result, not a
 proven boundary.
 
 When an earlier analysis decoded a run of instructions a few bytes after a candidate (inside the
-instruction that really starts there) and no function holds that run, `CreateFunctions.java` clears
-the run and its error bookmarks, disassembles at the candidate and reports `created-after-clear`
-(`extended-after-clear` for a `fall-through`).
+instruction that really starts there), no function holds that run, and a trial decode at the
+candidate overlaps it, `CreateFunctions.java` clears the run's code units, disassembles at the
+candidate, removes the error bookmarks over it and reports `created-after-clear`
+(`extended-after-clear` for a `fall-through`). If disassembly still fails, the run is disassembled
+again and the outcome is `no-disassembly`.
 
-A new function can expose the next one, so repeat the three commands until a
-`CreateFunctions.java` pass creates nothing (no `created` line in its result file). Neither the build's
+A new function can expose the next one, so repeat the three commands until the candidate list is
+empty or a `CreateFunctions.java` pass changes nothing (no `created`, `created-after-clear`,
+`extended` or `extended-after-clear` line in its result file). Neither the build's
 exit code 0 nor a candidate count that holds is the end: on the pinned build the table passes
 `--max-unexplained` after the second pass, and the fifth pass still creates one function while the
 count stays at three. A chained `.pdata` entry is never a candidate (it continues another function),

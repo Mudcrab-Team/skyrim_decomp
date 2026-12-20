@@ -834,10 +834,11 @@ def padding_bytes(blob, start):
 def switch_table_gap_bytes(blob, start, prev_rva, code=b''):
     """If `blob` (the uncovered range at rva `start`, after the row that starts at `prev_rva`) holds
     only switch tables and padding, the table byte count, else 0. A table is a run of at least two
-    dword RVAs into `[prev_rva, start)` whose own rva occurs as a little-endian disp32 in `code`
-    (the bytes of `[prev_rva, start)`), as the image-base-relative load of an x64 switch encodes it.
-    A byte-index table may follow it when its rva occurs in `code` the same way and every byte is
-    below the dword count. A table no code of that row names is not counted."""
+    dword RVAs into `[prev_rva, start)` whose own rva occurs as 4 little-endian bytes somewhere in
+    `code` (the bytes of `[prev_rva, start)`), where the disp32 of an x64 switch's
+    image-base-relative load would hold it. That is a byte match, not a decoded operand. A
+    byte-index table may follow it when its rva occurs in `code` the same way and every byte is
+    below the dword count. A table whose rva does not occur in that row's bytes is not counted."""
     if prev_rva is None or not code:
         return 0
 
@@ -909,19 +910,36 @@ def import_thunk_starts(gaps, text_rva, text, iat_ranges):
 
 
 def ends_in_transfer(text, i):
-    """True when the bytes just before offset `i` of `text` end in an unconditional transfer: ret,
-    ret imm16, jmp rel8/rel32, or a jmp through a rip-relative pointer (with or without REX.W)."""
+    """True when the bytes just before offset `i` of `text` match an unconditional transfer: ret,
+    ret imm16, jmp rel8/rel32, or a jmp through a rip-relative pointer (with or without REX.W). A
+    byte pattern, not a decode: the match can be the tail of another instruction's immediate."""
     def at(k, pat):
         return k >= 0 and text[k:k + len(pat)] == pat
     return (at(i - 1, b'\xc3') or at(i - 3, b'\xc2') or at(i - 2, b'\xeb') or at(i - 5, b'\xe9')
             or at(i - 6, b'\xff\x25') or at(i - 7, b'\x48\xff\x25'))
 
 
+def before_fill(text, i):
+    """Offset of `text` before the alignment fill that ends at offset `i`: walks back over
+    int3/nop/zero bytes and alignment NOPs (`intel_nop_len`) that end exactly where the walk is."""
+    while i > 0:
+        k = next((k for k in range(2, min(15, i) + 1) if intel_nop_len(text, i - k) == k), 0)
+        if k:
+            i -= k
+        elif text[i - 1] in PADDING:
+            i -= 1
+        else:
+            break
+    return i
+
+
 def code_starts(gaps, text_rva, text):
     """[(rva, source)] of possible function starts at any alignment inside uncovered ranges that are
     not wholly padding: `after-int3`, the first byte after a run of int3 (that is not itself padding
-    or an alignment NOP), and `after-transfer`, the range's first byte when the bytes before it end
-    in an unconditional transfer (`ends_in_transfer`) or it opens `.text`. Ghidra's flow analysis
+    or an alignment NOP), and `after-transfer`, the range's first byte when the bytes before it,
+    ignoring alignment fill (`before_fill`), end in an unconditional transfer by byte pattern
+    (`ends_in_transfer`; `CreateFunctions.java` checks the decoded instruction) or it opens `.text`.
+    Ghidra's flow analysis
     did not reach these bytes from the function before them (its body ends before the range), so a
     start there splits no analysed function; whether code begins there is Ghidra's decision. A
     range that opens with code after anything else is listed as `fall-through`: not a start but a
@@ -936,7 +954,10 @@ def code_starts(gaps, text_rva, text):
         def code(k):
             return blob[k] not in PADDING and not intel_nop_len(blob, k)
         if code(0):
-            if a == text_rva or ends_in_transfer(text, a - text_rva):
+            i = a - text_rva
+            # Test the boundary itself first: a jump's displacement can end in 00 or 90 bytes,
+            # which `before_fill` would otherwise walk back over as fill.
+            if a == text_rva or ends_in_transfer(text, i) or ends_in_transfer(text, before_fill(text, i)):
                 out.append((a, 'after-transfer'))
             else:
                 out.append((a, 'fall-through'))
@@ -948,7 +969,9 @@ def code_starts(gaps, text_rva, text):
 
 def nop_tail(text, i):
     """Bytes at offset `i` of `text` that finish an alignment NOP (`intel_nop_len`) begun before `i`:
-    a row whose extent ends inside such a NOP leaves its tail uncovered. 0 when there is none."""
+    a row whose extent ends inside such a NOP leaves its tail uncovered. 0 when there is none. It
+    tries every start up to 14 bytes back, so it is a byte pattern that does not know the
+    instruction boundaries; the zero-displacement `0F 1F /0` forms it needs are rare elsewhere."""
     for k in range(1, 15):
         if i - k < 0:
             break
@@ -1088,7 +1111,9 @@ def reconcile_line(c):
 
 def iat_ranges(img):
     """[(lo, hi)] rva ranges of the import address tables: the IAT data directory and, from the
-    delay-load descriptors, each delay-load IAT (8-byte slots up to its zero terminator)."""
+    delay-load descriptors, each delay-load IAT (8-byte slots up to its zero terminator). A
+    descriptor with no IAT rva, or one outside the image, is skipped; a table is read for at most
+    65536 slots and stops at the first unreadable one."""
     out = []
     rva, size = img.dirs[12]
     if rva and size:
@@ -1100,12 +1125,17 @@ def iat_ranges(img):
             attrs, name, _, iat, _int = struct.unpack('<IIIII', img.read(pos, 20))
             if not (attrs or name or iat):
                 break
+            pos += 32
+            if not iat or iat >= img.size_of_image:
+                continue
             slots = 0
-            while struct.unpack('<Q', img.read(iat + 8 * slots, 8))[0]:
-                slots += 1
+            try:
+                while slots < 65536 and struct.unpack('<Q', img.read(iat + 8 * slots, 8))[0]:
+                    slots += 1
+            except Exception:
+                pass
             if slots:
                 out.append((iat, iat + 8 * slots))
-            pos += 32
     return out
 
 
