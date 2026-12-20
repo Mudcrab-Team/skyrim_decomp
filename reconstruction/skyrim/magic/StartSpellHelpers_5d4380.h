@@ -1,5 +1,6 @@
 // Source exposure: mixed (pinned image listing; CrashLogger PDB names).
 // Code origin: original, from the pinned image listing; names also from the CrashLogger PDB.
+// SPDX-License-Identifier: CC0-1.0
 // StartSpellHelpers, DoneEffectGatherFunctor, Visit: CRASHLOGGER_PDB(59818@2026.10.24)
 // ActiveEffectEntry, AllocatorFunctorBase, ArrayAllocatorFunctor, EffectArray, GrowArray, PushBack, TestBit, unk00, flags, data, capacity, pad0C, size, array: GUESS(low)
 #pragma once

@@ -1,5 +1,6 @@
 // Source exposure: mixed (pinned image listing; CrashLogger PDB names).
 // Code origin: original, from the pinned image listing; names also from the CrashLogger PDB.
+// SPDX-License-Identifier: CC0-1.0
 // 0x5d4380 StartSpellHelpers::DoneEffectGatherFunctor::Visit
 // Adapted bodies: none
 #include "StartSpellHelpers_5d4380.h"

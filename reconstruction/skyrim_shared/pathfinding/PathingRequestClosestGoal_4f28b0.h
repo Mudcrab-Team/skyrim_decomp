@@ -1,5 +1,6 @@
 // Source exposure: mixed (pinned image listing; CrashLogger PDB names).
 // Code origin: original, from the pinned image listing; names also from the CrashLogger PDB.
+// SPDX-License-Identifier: CC0-1.0
 // PathingRequestClosestGoal: CRASHLOGGER_PDB(59818@2026.10.24)
 // PathingRequest, GoalAllocator, GoalArrayBase, GoalArray, unk08, allocatorData, baseData, allocator, base, goals, closestGoalIndex: GUESS(low)
 #pragma once

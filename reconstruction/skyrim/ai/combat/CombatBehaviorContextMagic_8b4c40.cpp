@@ -1,5 +1,6 @@
 // Source exposure: mixed (pinned image listing; CrashLogger PDB names).
 // Code origin: original, from the pinned image listing; names also from the CrashLogger PDB.
+// SPDX-License-Identifier: CC0-1.0
 // 0x8b4c40 CombatBehaviorContextMagic::CalcDualCastMagicChance
 // Adapted bodies: none
 #include "CombatBehaviorContextMagic_8b4c40.h"

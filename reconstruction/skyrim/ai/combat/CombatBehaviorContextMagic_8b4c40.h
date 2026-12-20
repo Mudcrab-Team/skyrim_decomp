@@ -1,5 +1,6 @@
 // Source exposure: mixed (pinned image listing; CrashLogger PDB names).
 // Code origin: original, from the pinned image listing; names also from the CrashLogger PDB.
+// SPDX-License-Identifier: CC0-1.0
 // CombatBehaviorContextMagic, CalcDualCastMagicChance: CRASHLOGGER_PDB(59818@2026.10.24)
 // CombatController, CombatMagicItem, CombatMagicCaster, CombatSceneRecord, CombatSceneContext, item, unk08, caster, record, controller, unk00, EvaluateCast, g_combatSceneContext, g_dualCastScale, Slot00, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot10, Slot11, Slot12, Slot13, Slot14, Slot15, Slot16, Slot17, Slot18, Slot19, Slot20, Slot21: GUESS(low)
 #pragma once
