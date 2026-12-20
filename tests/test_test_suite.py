@@ -297,9 +297,11 @@ class T(unittest.TestCase):
                          ' def test_mocked(self):\n'
                          '  with mock.patch("urllib.request.urlopen", return_value=b"ok"):\n'
                          '   self.assertEqual(urllib.request.urlopen("https://example.invalid/"), b"ok")\n')
-            run = self.run_suite(root)
+            run = self.run_suite(root, env={'HTTP_PROXY': '', 'HTTPS_PROXY': '', 'http_proxy': '', 'https_proxy': ''})
             self.assertNotEqual(run.returncode, 0)
             self.assertIn('unmocked HTTP connection in unit test: example.invalid:443', run.stdout)
             self.assertIn('unmocked HTTP connection in unit test: example.invalid:80', run.stdout)
-            self.assertIn('test_mocked', run.stdout)
-            self.assertIn('ok', run.stdout)
+            report = json.loads((root / '.local/test-suite-results.json').read_text())
+            self.assertEqual(report['executed'], 3)
+            self.assertEqual(sorted(f['id'] for f in report['failures']),
+                             ['test_net.T.test_live_http', 'test_net.T.test_live_https'])
