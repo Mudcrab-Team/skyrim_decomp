@@ -3,10 +3,10 @@
 // Code origin: original declaration view from the pinned image and labelled sources.
 // SkyrimVM, SkyrimVM::queuedLOSEventChecks: CRASHLOGGER_PDB(59818@2026.10.24)
 // LOSDataEvent, LOSEventType, PreviousLOS, handle, akViewerFormID, akTargetFormID, losEventType, lastLOSCheckResult, VMHandle, FormID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// LOSCheckArray and its members, LOSCheckPtr and its members, FreeLOSDataEvent, FindQueuedLOSCheckIntoEmpty, LOSDataEvent::Key, LOSDataEvent::key, refCount: GUESS(low)
+// FreeLOSDataEvent, FindQueuedLOSCheckIntoEmpty, LOSDataEvent::Key, LOSDataEvent::key, refCount: GUESS(low); LOSCheckArray and its members, LOSCheckPtr and its members
 // SkyrimVM::handlePolicy, MemoryManager::Allocate, MemoryManager::EnsureInit: CRASHLOGGER_PDB(59818@2026.10.24)
-// HandlePolicy virtual slot names and BSTArrayBase, BSTArrayAllocatorFunctor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// RegisterQueuedLOSCheck, ReserveNext, Grow, g_memoryManager, g_memoryManagerState, LOSDataEvent construction and allocation: GUESS(low)
+// BSTArrayAllocatorFunctor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); HandlePolicy virtual slot names and BSTArrayBase
+// RegisterQueuedLOSCheck, ReserveNext, Grow, g_memoryManager, g_memoryManagerState: GUESS(low); LOSDataEvent construction and allocation
 #pragma once
 
 

@@ -4,7 +4,7 @@
 // Adapted bodies: none
 // SkyrimVM: EXE_RTTI
 // BSSpinLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// SkyrimVM::ProcessScriptReloadQueue, SkyrimVM::ReloadScripts, ReloadEntries, ScriptReloadBatch, ScriptReloadQueue, ReloadListPolicy, ScriptReloadQueue::TakePending, g_reloadListPolicy, g_memoryContext_tls_0x768, kScriptMemoryContext, MemoryContext, UpdateLockGuard, owningThread, lockCount, ReloadEntries::SwapField, ReloadEntries::Count, writeIndex, readIndex, queue fields: GUESS(low)
+// SkyrimVM::ProcessScriptReloadQueue, SkyrimVM::ReloadScripts, ReloadEntries, ScriptReloadBatch, ScriptReloadQueue, ReloadListPolicy, ScriptReloadQueue::TakePending, g_reloadListPolicy, g_memoryContext_tls_0x768, kScriptMemoryContext, MemoryContext, UpdateLockGuard, owningThread, lockCount, ReloadEntries::SwapField, ReloadEntries::Count, writeIndex, readIndex: GUESS(low); queue fields
 #pragma once
 
 #include <cstdint>

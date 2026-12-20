@@ -1,9 +1,9 @@
 // Source exposure: mixed (pinned image listing and CrashLogger PDB names/layout).
 // Code origin: original reconstruction from the pinned image listing.
 // Adapted bodies: none
-// SkyrimVM and labelled members: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSSpinLock, Lock and Unlock: CRASHLOGGER_PDB(59818@2026.10.24)
-// Paired registration members and methods, RegistrationSet, LoadStorage, SpinLockGuard and their declarations: GUESS(low)
+// Note (CRASHLOGGER_PDB(59818@2026.10.24)): SkyrimVM and labelled members
+// BSSpinLock: CRASHLOGGER_PDB(59818@2026.10.24); Lock and Unlock
+// RegistrationSet, LoadStorage: GUESS(low); Paired registration members and methods, SpinLockGuard and their declarations
 #pragma once
 
 #include <cstdint>

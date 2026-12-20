@@ -4,7 +4,7 @@
 // Adapted bodies: none
 // SkyrimVM, queuedOnUpdateEventLock, queuedOnUpdateGameEvents: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSSpinLock, UpdateDataEvent, UpdateDataEvent::updateTime, UpdateDataEvent::handle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// SkyrimVM::GetGameTimeUpdateInterval, UpdateLockGuard, UpdateRegistrationRef, UpdateRegistrationList, FindIndex, Assign, entries, size, refCount, owningThread, lockCount, Release, Retain, unknown layout fields: GUESS(low)
+// SkyrimVM::GetGameTimeUpdateInterval, UpdateLockGuard, UpdateRegistrationRef, UpdateRegistrationList, FindIndex, Assign, entries, size, refCount, owningThread, lockCount, Release, Retain: GUESS(low); unknown layout fields
 #pragma once
 
 #include <cstddef>

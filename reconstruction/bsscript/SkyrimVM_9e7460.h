@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // Adapted bodies: none
-// UpdateLogVisitor, ScheduledUpdate, UpdateLog, UpdateHandlePolicy, HandleName, FormatSchedule and their declarations: GUESS(low)
+// UpdateLogVisitor, ScheduledUpdate, UpdateLog, UpdateHandlePolicy, HandleName: GUESS(low); FormatSchedule and their declarations
 #pragma once
 
 

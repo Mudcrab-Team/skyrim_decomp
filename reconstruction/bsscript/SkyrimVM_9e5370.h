@@ -8,11 +8,11 @@
 // SkyrimVM: CRASHLOGGER_PDB(59818@2026.10.24)
 // registeredSleepEventsLock, registeredSleepEvents: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTSetBase, BSTScatterTableBase, GetOccupied, BSTSetBase::ForEach, SetForEachShimFunctor, BSTScatterTableBase::ForEachImpl, BeginImpl, EndImpl, QKey, QValue, QSize, QSizeImpl, ConstIterator, BSContainer::ForEachResult: SYMBOLS(tesv-2013-map)
-// SaveSleepRegistrations, Entry and its members other than QKey and QValue, WriteCount, WriteBuffer, cursor, writeBuffer, bufferedWrites, ReserveWrite, capacity, freeCount, entries, ConstIterator members, ForEachResult enumerators: GUESS(low)
-// IHandleReaderWriter::ReadHandle, WriteHandle, and their signatures: SYMBOLS(tesv-2013-map)
+// SaveSleepRegistrations, WriteCount, WriteBuffer, cursor, writeBuffer, bufferedWrites, ReserveWrite, capacity, freeCount, entries: GUESS(low); Entry and its members other than QKey and QValue, ConstIterator members, ForEachResult enumerators
+// IHandleReaderWriter::ReadHandle, WriteHandle: SYMBOLS(tesv-2013-map); and their signatures
 // SaveFileHandleReaderWriter: CRASHLOGGER_PDB(59818@2026.10.24)
 // SleepEventSaveFunctor: SYMBOLS(tesv-2013-map)
-// SleepEventSaveFunctor members: GUESS(low)
+// Note (GUESS(low)): SleepEventSaveFunctor members
 #pragma once
 
 #include <cstddef>

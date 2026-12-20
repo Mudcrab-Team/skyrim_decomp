@@ -1,10 +1,10 @@
 // Source exposure: mixed (pinned image listing; 2013 map names; sibling symbol-file names).
 // Code origin: original reconstruction from the pinned image listing.
 // Adapted bodies: CallbackList::Unlock's release is similar to BSSpinLock::Unlock in CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp (MIT).
-// BSStorage::Write<T>, BSContainer::ForEachResult, ForEach, ForEachCounter: SYMBOLS(tesv-2013-map)
+// BSContainer::ForEachResult, ForEach, ForEachCounter: SYMBOLS(tesv-2013-map); BSStorage::Write<T>
 // VMStorage, Slot01, Slot02, Slot03, Read, Write, Reserve, ReadFormID, swapEndian, buffered, Buffer, buffer, cursor, destination: GUESS(low)
 // StackCallbackArchive, SaveCallbacks, StackCallback, Save, CallbackNode, CallbackList, TryLock, Lock, Unlock, locked, callback, next, head: GUESS(low)
-// SaveCallbacksFunctor, storage, success, count, kStop, kContinue, unknown fields: GUESS(low)
+// SaveCallbacksFunctor, storage, success, count, kStop, kContinue: GUESS(low); unknown fields
 #pragma once
 
 #include <cstddef>

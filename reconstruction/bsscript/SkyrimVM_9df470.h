@@ -4,9 +4,9 @@
 // SkyrimVM::impl, SkyrimVM::registeredSleepEventsLock: CRASHLOGGER_PDB(59818@2026.10.24)
 // SkyrimVM, TESSleepStopEvent, BSTEventSink, BSTEventSource, ProcessEvent, BSFixedString, IFunctionArguments, IVirtualMachine, VMHandle, SendEvent, BSSpinLock, BSSpinLockGuard, Lock, Unlock, registeredSleepEvents, interrupted: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SleepStopEventFunctor: EXE_RTTI
-// Spin-lock fields, registered handle view, argument members and remaining declaration names: GUESS(low)
+// Note (GUESS(low)): Spin-lock fields, registered handle view, argument members and remaining declaration names
 // ScriptEventName, ReportMissingEventName: GUESS(low)
-// Scatter-table iterator shape: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Note (COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)): Scatter-table iterator shape
 #pragma once
 
 #include <cstdint>

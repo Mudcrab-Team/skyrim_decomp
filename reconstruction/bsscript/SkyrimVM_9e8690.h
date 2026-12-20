@@ -5,12 +5,12 @@
 // SkyrimVM, SkyrimVM::InventoryEventFilter: EXE_RTTI
 // SkyrimVM::ISendEventFilter, VMHandle, TESForm, TESObjectREFR, SkyrimVM::InventoryEventFilterMapLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CRC32Calculator::SizeOf64: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSTScatterTable capacity, sentinel, entries: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// sentinel, entries: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); BSTScatterTable capacity
 // SkyrimVM::InventoryFilter, InventoryFilter::PassesFilter: SYMBOLS(tesv-2013-map)
-// BSTSmartPointer, its constructor, destructor, operator->, safe-bool conversion: SYMBOLS(tesv-2013-map)
+// BSTSmartPointer, destructor, operator->: SYMBOLS(tesv-2013-map); its constructor, safe-bool conversion
 // BSTSmartPointerIntrusiveRefCount, Acquire, Release: SYMBOLS(tesv-2013-map)
 // BSTHashMap, GetAt, BSTSet, BSTScatterTableBase, BSTScatterTableEntry: SYMBOLS(tesv-2013-map)
-// SkyrimVM::inventoryEventFilters, InventoryFilter::refCount, forms, formLists, BSTSetEntry, HashKey, UnspecifiedBool, SafeBoolTrue, base, reference, vm, unknown fields: GUESS(low)
+// SkyrimVM::inventoryEventFilters, InventoryFilter::refCount, forms, formLists, BSTSetEntry, HashKey, UnspecifiedBool, SafeBoolTrue, base, reference, vm: GUESS(low); unknown fields
 // Only SkyrimVM::InventoryEventFilter::matchesFilter is compared; the container bodies reconstruct the template code it calls.
 #pragma once
 

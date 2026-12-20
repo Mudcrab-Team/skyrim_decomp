@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // Adapted bodies: none
-// WaitSaveVisitor, WaitEntry, WaitSaveStorage, WaitSaveLog, FormatWaitDiagnostic, g_waitOffsetWarning and their declarations: GUESS(low)
+// WaitSaveVisitor, WaitEntry, WaitSaveStorage, WaitSaveLog, FormatWaitDiagnostic: GUESS(low); g_waitOffsetWarning and their declarations
 #pragma once
 
 

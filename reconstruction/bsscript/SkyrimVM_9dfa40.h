@@ -4,7 +4,7 @@
 // SkyrimVM::impl: CRASHLOGGER_PDB(59818@2026.10.24)
 // SkyrimVM, TESTrackedStatsEvent, BSTEventSink, BSTEventSource, ProcessEvent, BSFixedString, IFunctionArguments, IVirtualMachine, VMHandle, SendEvent, BSSpinLock, BSSpinLockGuard, Lock, Unlock, registeredStatsEventsLock, stat, value: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TrackedStatsEventFunctor: EXE_RTTI
-// Spin-lock fields, registered handle view, argument members and remaining declaration names: GUESS(low)
+// Note (GUESS(low)): Spin-lock fields, registered handle view, argument members and remaining declaration names
 // ScriptEventName, ReportMissingEventName: GUESS(low)
 #pragma once
 

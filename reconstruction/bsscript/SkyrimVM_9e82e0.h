@@ -1,10 +1,10 @@
 // Source exposure: mixed (pinned image listing; CrashLogger PDB names; 2013 map names; sibling symbol-file names).
 // Code origin: original reconstruction from the pinned image listing.
 // SkyrimVM, SkyrimVM::InventoryEventFilter: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSStorage::Write<T>, BSContainer::ForEachResult, BSTSet::ForEach, BSTScatterTableBase, QSize: SYMBOLS(tesv-2013-map)
-// WriteFormIDToSaveFunctor, its constructor, operator(), QSuccess: SYMBOLS(tesv-2013-map)
+// BSContainer::ForEachResult, BSTSet::ForEach, BSTScatterTableBase, QSize: SYMBOLS(tesv-2013-map); BSStorage::Write<T>
+// WriteFormIDToSaveFunctor, operator(), QSuccess: SYMBOLS(tesv-2013-map); its constructor
 // VMStorage, Slot01, Slot02, Slot03, Read, Write, Reserve, ReadFormID, swapEndian, buffered, Buffer, buffer, cursor, destination: GUESS(low)
-// Save, FilterSet, FilterTable, items, lists, capacity, freeCount, storage, success, kStop, kContinue, unknown fields: GUESS(low)
+// Save, FilterSet, FilterTable, items, lists, capacity, freeCount, storage, success, kStop, kContinue: GUESS(low); unknown fields
 #pragma once
 
 #include <cstdint>

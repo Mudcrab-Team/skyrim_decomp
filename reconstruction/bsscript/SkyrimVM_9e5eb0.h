@@ -3,7 +3,7 @@
 // Adapted bodies: BSSpinLock::Unlock is similar to CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp (MIT).
 // SkyrimVM: CRASHLOGGER_PDB(59818@2026.10.24)
 // queuedWaitEventLock, queuedWaitCalls, queuedWaitMenuModeCalls, queuedWaitGameCalls, queuedOnUpdateEventLock, queuedOnUpdateEvents, queuedOnUpdateGameEvents: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSSpinLock, Lock and Unlock: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSSpinLock: CRASHLOGGER_PDB(59818@2026.10.24); Lock and Unlock
 // LoadQueuedCallbacks, LoadWait, LoadUpdate, GetVMTime, GetVMMenuModeTime, GameClock, GetTime, g_gameClock, g_gameTimeScale: GUESS(low)
 // LoadStorage, Read, ReadWord, ReadFormID, swapBytes, HandleReader, WaitCall, WaitQueue, Push, UpdateQueue, SpinLockGuard, lock: GUESS(low)
 #pragma once

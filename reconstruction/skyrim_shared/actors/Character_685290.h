@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // TESObjectREFR, MagicTarget, ActorValueOwner, ActorState, Actor, Character: EXE_RTTI
-// Character::Function685290, ActorState::GetSpanRadius685290, ActorRow685290, ActorRow685290::members, ActorRow685290::capacity, ActorRow685290::count, unk*, Slot*: GUESS(low)
+// Character::Function685290, ActorState::GetSpanRadius685290, ActorRow685290, ActorRow685290::members, ActorRow685290::capacity, ActorRow685290::count: GUESS(low); unk*, Slot*
 #pragma once
 
 #include <cstdint>

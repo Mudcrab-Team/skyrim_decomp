@@ -8,11 +8,11 @@
 // SkyrimVM: CRASHLOGGER_PDB(59818@2026.10.24)
 // registeredStatsEventsLock, registeredStatsEvents: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTSetBase, BSTScatterTableBase, GetOccupied, BSTSetBase::ForEach, SetForEachShimFunctor, BSTScatterTableBase::ForEachImpl, BeginImpl, EndImpl, QKey, QValue, QSize, QSizeImpl, ConstIterator, BSContainer::ForEachResult: SYMBOLS(tesv-2013-map)
-// SaveStatsRegistrations, Entry and its members other than QKey and QValue, WriteCount, WriteBuffer, cursor, writeBuffer, bufferedWrites, ReserveWrite, capacity, freeCount, entries, ConstIterator members, ForEachResult enumerators: GUESS(low)
-// IHandleReaderWriter::ReadHandle, WriteHandle, and their signatures: SYMBOLS(tesv-2013-map)
+// SaveStatsRegistrations, WriteCount, WriteBuffer, cursor, writeBuffer, bufferedWrites, ReserveWrite, capacity, freeCount, entries: GUESS(low); Entry and its members other than QKey and QValue, ConstIterator members, ForEachResult enumerators
+// IHandleReaderWriter::ReadHandle, WriteHandle: SYMBOLS(tesv-2013-map); and their signatures
 // SaveFileHandleReaderWriter: CRASHLOGGER_PDB(59818@2026.10.24)
-// TrackedStatsEventSaveFunctor and QSuccess: SYMBOLS(tesv-2013-map)
-// TrackedStatsEventSaveFunctor data members: GUESS(low)
+// Note (SYMBOLS(tesv-2013-map)): TrackedStatsEventSaveFunctor and QSuccess
+// Note (GUESS(low)): TrackedStatsEventSaveFunctor data members
 #pragma once
 
 #include <cstddef>

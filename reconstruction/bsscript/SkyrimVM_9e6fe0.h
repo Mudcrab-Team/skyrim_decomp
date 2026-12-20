@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // Adapted bodies: none
 // SkyrimVM, impl: CRASHLOGGER_PDB(59818@2026.10.24)
-// LoadWait, LoadStorage, WaitQueue, WaitCall, ScriptVM, FormatDiagnostic, and other names: GUESS(low)
+// LoadWait, LoadStorage, WaitQueue, WaitCall, ScriptVM, FormatDiagnostic: GUESS(low); and other names
 #pragma once
 
 #include <cstddef>

@@ -3,7 +3,7 @@
 // Adapted bodies: none
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // IObjectHandlePolicy, ConvertHandleToString, GetObjectHandlePolicy: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// UpdateSaveVisitor, UpdateSchedule, BufferedWriteState, SaveStorage, SaveHandleWriter, ScriptVM, HandleName, FormatDiagnostic, g_updateOffsetWarning and their declarations: GUESS(low)
+// UpdateSaveVisitor, UpdateSchedule, BufferedWriteState, SaveStorage, SaveHandleWriter, ScriptVM, HandleName, FormatDiagnostic: GUESS(low); g_updateOffsetWarning and their declarations
 #pragma once
 
 #include <cstddef>

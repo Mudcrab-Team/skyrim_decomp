@@ -13,7 +13,7 @@
 // SkyrimVM, SkyrimVM::impl: CRASHLOGGER_PDB(59818@2026.10.24)
 // IVirtualMachine, ReturnFromLatent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SkyrimVM::DispatchFunctors, BSTCommonLLMessageQueue, BSTSmartPointer, SkyrimScript::DelayFunctor, QStackID, WantsRequeue, TryPush, TryPop, AutoMemContext: SYMBOLS(tesv-2013-map)
-// ReleasePayload, ScriptVariable, ScriptType, Tag, None, tag, raw, GetValue, CanResumeStack, type, value, refCount, stackID, result, TryAcquire, AcquireQueueLock, ReadPerformanceCounter, g_latentBudgetScale, unnamed slots: GUESS(low)
+// ReleasePayload, ScriptVariable, ScriptType, Tag, None, tag, raw, GetValue, CanResumeStack, type, value, refCount, stackID, result, TryAcquire, AcquireQueueLock, ReadPerformanceCounter, g_latentBudgetScale: GUESS(low); unnamed slots
 // DelayFunctorPtr, DelayFunctorQueue, SpinCounter, SpinCounter::Pause, SpinCounter::attempts, kYieldLimit: GUESS(low)
 #pragma once
 

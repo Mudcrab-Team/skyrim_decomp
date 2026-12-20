@@ -1,9 +1,9 @@
 // Source exposure: mixed (pinned image listing and community declarations).
 // Code origin: original reconstruction using the pinned image and labelled declarations.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// SkyrimVM, ScriptEventSourceHolder, GetSingleton, BSTEventSink, BSTEventSource, AddEventSink, IFreezeQuery, IStackCallbackSaveInterface, known TES event names: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// SkyrimVM, ScriptEventSourceHolder, GetSingleton, BSTEventSink, BSTEventSource, AddEventSink, IFreezeQuery, IStackCallbackSaveInterface: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); known TES event names
 // TESAmiiboTouchEvent, TESAmiiboForcedStopDetectionEvent: EXE_RTTI
-// RegisterEventSinks, MemoryContextScope, gMemoryContext_tls_0x768, source member names and opaque state: GUESS(low)
+// RegisterEventSinks, MemoryContextScope, gMemoryContext_tls_0x768: GUESS(low); source member names and opaque state
 #pragma once
 
 #include <cstdint>

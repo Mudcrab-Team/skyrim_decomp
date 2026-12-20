@@ -2,7 +2,7 @@
 // Code origin: original reconstruction written from the pinned image listing; the script type id from CommonLibSSE-NG.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSRefAlias: EXE_RTTI STANDIN; a per-unit stand-in holding only the script type id, chosen by its CommonLibSSE-NG type id
-// VMTYPEID and its value: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Note (COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)): VMTYPEID and its value
 // SkyrimVM: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; empty, see below
 #pragma once
 

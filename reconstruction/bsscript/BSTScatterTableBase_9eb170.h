@@ -5,7 +5,7 @@
 // BSStorage::Write, BSStorage::WriteString, BSStorage::ErrorCode, GetOccupied, ConstIterator, BeginImpl, EndImpl: SYMBOLS(tesv-2013-map)
 // BSTScatterTableBase, ForEachImpl, QKey, QValue, BSContainer::ForEachResult, BSFixedStringCI, BSScript::ErrorLogger, SaveUserLogFunctor, QSuccess: SYMBOLS(tesv-2013-map)
 // WriteBuffer, start, capacity, cursor, buffer, buffered, ReserveWrite, kSuccess: GUESS(low)
-// c_str, data, success, storage, CopyStringBytes, Length, ForEachResult enumerators, Entry, key, value, next, current, end, entries: GUESS(low)
+// c_str, data, success, storage, CopyStringBytes, Length, Entry, key, value, next, current, end, entries: GUESS(low); ForEachResult enumerators
 #pragma once
 
 #include <cstddef>

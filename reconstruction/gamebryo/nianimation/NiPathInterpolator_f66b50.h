@@ -18,7 +18,7 @@ static_assert(sizeof(SampleOut) == 0x0c, "sampled value is three floats");
 
 struct SampleArray
 {
-    unsigned char pad00[0x18];
+    unsigned char unk00[0x18];
     unsigned char* data;
     std::int32_t type;
     std::uint8_t stride;
@@ -34,7 +34,7 @@ class NiPathInterpolator
 public:
     float Functionf66b50(std::uint32_t a_first, std::uint32_t a_second, float a_t);
 
-    unsigned char pad000[0x28];
+    unsigned char unk000[0x28];
     SampleArray* unk28;
 
     static SampleFn s_sampleTable[];

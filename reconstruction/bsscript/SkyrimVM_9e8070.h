@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SkyrimVM: CRASHLOGGER_PDB(59818@2026.10.24)
 // SkyrimVM::InventoryFilter: SYMBOLS(tesv-2013-map)
-// FilterForm, FilterSet, FilterTable, FilterTable::Entry, FilterTable::Insert, AddForm, refCount, forms, formLists, table, formID, formType, kFormList, unknown fields: GUESS(low)
+// FilterForm, FilterSet, FilterTable, FilterTable::Entry, FilterTable::Insert, AddForm, refCount, forms, formLists, table, formID, formType, kFormList: GUESS(low); unknown fields
 #pragma once
 
 #include <cstdint>

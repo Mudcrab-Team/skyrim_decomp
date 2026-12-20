@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // Adapted bodies: none
-// SleepStartArguments, ScriptArgumentList, ScriptVariable, ScriptType and their declarations: GUESS(low)
+// SleepStartArguments, ScriptArgumentList, ScriptVariable: GUESS(low); ScriptType and their declarations
 #pragma once
 
 #include <cstdint>

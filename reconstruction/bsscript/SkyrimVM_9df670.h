@@ -5,7 +5,7 @@
 // SkyrimVM::impl, SkyrimVM::RelayEvent: CRASHLOGGER_PDB(59818@2026.10.24)
 // SkyrimVM, BSTEventSink, BSTEventSource, ProcessEvent, TESSpellCastEvent, IVirtualMachine, VMHandle, ISendEventFilter, SendAndRelayEvent, TESForm, formType, BSFixedString, IFunctionArguments, IObjectHandlePolicy, HandleIsType, IsHandleObjectAvailable, EmptyHandle, GetHandleForObject, SendEvent, GetObjectHandlePolicy1: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SpellCastArguments: EXE_RTTI
-// EarlierVMSinks, slot placeholders, padding and remaining stand-in declarations, ScriptEventName, ReportMissingEventName: GUESS(low)
+// EarlierVMSinks, ScriptEventName, ReportMissingEventName: GUESS(low); slot placeholders, padding and remaining stand-in declarations
 #pragma once
 
 #include <cstdint>

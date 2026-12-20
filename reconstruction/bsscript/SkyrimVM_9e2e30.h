@@ -10,7 +10,7 @@
 // TESSceneActionEvent, TESScenePhaseEvent, TESSellEvent, TESSleepStartEvent, TESSleepStopEvent, TESSpellCastEvent, TESTopicInfoEvent, TESTrackedStatsEvent: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESTrapHitEvent, TESTriggerEvent, TESTriggerEnterEvent, TESTriggerLeaveEvent, TESUniqueIDChangeEvent, TESSwitchRaceCompleteEvent, TESPlayerBowShotEvent, TESFastTravelEndEvent: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSTEventSource, ScriptEventSourceHolder, GetSingleton: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// SkyrimVM::UnregisterScriptEventSinks, SkyrimVM::UnregisterScriptEvent, BSTEventSource::DetachSink, UnmodelledSinkRegion, event source member names: GUESS(low)
+// SkyrimVM::UnregisterScriptEventSinks, SkyrimVM::UnregisterScriptEvent, BSTEventSource::DetachSink, UnmodelledSinkRegion: GUESS(low); event source member names
 #pragma once
 
 #include <cstdint>

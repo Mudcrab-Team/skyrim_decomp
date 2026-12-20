@@ -1,6 +1,6 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
-// ReleasePayload, ScriptVariable, ScriptType, Tag, Set, kBoolean, raw, tag, EventArguments, Resize, data, unknown fields, SleepStopArguments, Pack, interrupted, type, value: GUESS(low)
+// ReleasePayload, ScriptVariable, ScriptType, Tag, Set, kBoolean, raw, tag, EventArguments, Resize, data, SleepStopArguments, Pack, interrupted, type, value: GUESS(low); unknown fields
 #pragma once
 
 #include <cstdint>

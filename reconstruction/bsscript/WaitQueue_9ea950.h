@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSStorage, BSStorage::Write, BSStorage::swapBytes: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // WriteBuffer, start, capacity, cursor, buffer, buffered, ReserveWrite: GUESS(low)
-// BSStorage::Write<T> by value, BSTArray::ForEach, Begin, End: SYMBOLS(tesv-2013-map)
+// BSTArray::ForEach, Begin, End: SYMBOLS(tesv-2013-map); BSStorage::Write<T> by value
 // ConstIterator, current: GUESS(low)
 // WaitCall, timeToSendEvent, stackID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // WaitSave, WaitQueue, WriteSave, entries, size, ok, storage, clock, maxOffset, log, WaitLog, Log, FormatWarning, g_waitOffsetWarning: GUESS(low)

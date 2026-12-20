@@ -3,7 +3,7 @@
 // SkyrimVM: CRASHLOGGER_PDB(59818@2026.10.24)
 // SkyrimVM::InventoryFilter, PassesFilter, TESForm, TESObjectREFR, BGSListForm, GetItemIndex, BSContainer, ForEachResult, CheckListFilterFunctor, QFound: SYMBOLS(tesv-2013-map)
 // BSTSetBase, GetIsElement, ForEach, SetForEachShimFunctor, BSTScatterTableBase, GetAtImpl, HashToIndex, HashToEntry, QTerminatorAddr, GetOccupied, ConstIterator, BeginImpl, EndImpl, ForEachImpl, QKey, QValue: SYMBOLS(tesv-2013-map)
-// GetFormID, formID, formType, HashFormID, LookupForm, Entry members, current, end, capacity, sentinel, entries, table, items, lists, kFormList, functor members and enum values: GUESS(low)
+// GetFormID, formID, formType, HashFormID, LookupForm, current, end, capacity, sentinel, entries, table, items, lists, kFormList: GUESS(low); Entry members, functor members and enum values
 #pragma once
 
 #include <cstdint>

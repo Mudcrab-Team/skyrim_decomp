@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSStorage: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSStorage::Write, BSStorage::ErrorCode, BSTSmartPointer, BSContainer::ForEachResult, SkyrimVM::LOSEventData, SkyrimVM::LOSEventSaveFunctor, LOSEventSaveFunctor::QSuccess, BSScript::IHandleReaderWriter, SkyrimScript::WriteFormIDToSave: SYMBOLS(tesv-2013-map)
-// WriteHandle, success, storage, handles, pointer, kSuccess, kStop, kContinue, Slot names, unknown fields: GUESS(low)
+// WriteHandle, success, storage, handles, pointer, kSuccess, kStop, kContinue: GUESS(low); Slot names, unknown fields
 // handle, akViewerFormID, akTargetFormID, losEventType, lastLOSCheckResult: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 

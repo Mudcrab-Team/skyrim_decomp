@@ -4,7 +4,7 @@
 // NiPSysEmitterCtlr: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiRTTI, name, baseRTTI, NiRefObject, DeleteThis, NiObject, GetRTTI, NiObjectNET, BSFixedString, NiPSysModifier, NiTListItem, next, element, NiTListBase, head, NiParticleSystem, NiTimeController, NiSingleInterpController, NiPSysModifierCtlr: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); reduced to the members the compared function reads
 // NiRTTI_NiParticleSystem: OBSERVED; the type object the modifier's kind-of walk compares against
-// NiPSysEmitterCtlr::TargetIsRequiredType, target, modifierName, modifierList, unknown*: GUESS(low); measured member offsets, storage names invented
+// NiPSysEmitterCtlr::TargetIsRequiredType, target, modifierName, modifierList: GUESS(low); measured member offsets, storage names invented; unknown*
 #pragma once
 
 #include <cstddef>
@@ -78,7 +78,7 @@ public:
 class NiParticleSystem : public NiObjectNET
 {
 public:
-    // The modifier lookup the compared function inlines: GUESS(low); the walk is read from the listing.
+    // Note (GUESS(low); the walk is read from the listing.): The modifier lookup the compared function inlines
     bool HasModifier(const BSFixedString& a_name) const;
     std::uint8_t unknown018[0x168 - 0x18];
     NiTListBase<NiPSysModifier*> modifierList;  // 168

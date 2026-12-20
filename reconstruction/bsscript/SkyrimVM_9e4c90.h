@@ -7,7 +7,7 @@
 // BSStorage, GetSize, GetPosition, Seek, Read, Write, swapBytes, refCount, IVirtualMachine, WaitCall, UpdateDataEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SkyrimVM, impl, queuedWaitEventLock, queuedWaitCalls, queuedWaitMenuModeCalls, queuedWaitGameCalls, queuedOnUpdateEventLock, queuedOnUpdateEvents, queuedOnUpdateGameEvents: CRASHLOGGER_PDB(59818@2026.10.24)
 // SaveFileHandleReaderWriter: CRASHLOGGER_PDB(59818@2026.10.24)
-// SaveScheduledEvents, clock getter names, WaitQueue, UpdateQueue, save state types and members, SaveEntries, SaveEntry, count and entries, WriteUnsigned, WriteCount, WriteBuffer, cursor, writeBuffer, bufferedWrites, ReserveWrite: GUESS(low)
+// SaveScheduledEvents, WaitQueue, UpdateQueue, SaveEntries, SaveEntry, WriteUnsigned, WriteCount, WriteBuffer, cursor, writeBuffer, bufferedWrites, ReserveWrite: GUESS(low); clock getter names, save state types and members, count and entries
 #pragma once
 
 #include <cstddef>

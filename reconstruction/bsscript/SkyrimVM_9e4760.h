@@ -8,7 +8,7 @@
 // BSSpinLockGuard::lock: GUESS(low)
 // SkyrimVM, logger, saveLoadInterface, SaveFileHandleReaderWriter, IHandleReaderWriter, AutoMemContext, queuedLOSEventCheckLock, queuedLOSEventChecks: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSStorage, GetSize, GetPosition, Seek, Read, Write, swapBytes, refCount, renderSafeQueueLock, postRenderQueueLock, renderSafeQueueToReadFrom, renderSafeQueueToWriteTo, postRenderQueueToReadFrom, postRenderQueueToWriteTo, userLogMapLock, userLogMap, InventoryEventFilterMapLock, InventoryEventFilterMap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// SaveGame, kSaveVersion, kScriptMemoryContext, g_memoryContext_tls_0x768, AutoMemContext members, ScriptLogger, PostMessage, SaveLoadInterface and its members, SaveFileHandleReaderWriter slot names, SaveVersion, WriteCount, WriteBuffer, cursor, writeBuffer, bufferedWrites, ReserveWrite, saved section types and names, save helper names, container views, methods and fields: GUESS(low)
+// SaveGame, kSaveVersion, kScriptMemoryContext, g_memoryContext_tls_0x768, ScriptLogger, PostMessage, SaveVersion, WriteCount, WriteBuffer, cursor, writeBuffer, bufferedWrites, ReserveWrite: GUESS(low); AutoMemContext members, SaveLoadInterface and its members, SaveFileHandleReaderWriter slot names, saved section types and names, save helper names, container views, methods and fields
 #pragma once
 
 #include <cstddef>

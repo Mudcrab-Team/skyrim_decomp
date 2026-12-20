@@ -6,7 +6,7 @@
 // Adapted bodies: none
 #include "BGSPerk_396bf0.h"
 
-// Callees of the compared member below: GUESS(low); declared without bodies, bound by RVA in bind-hints.json.
+// Note (GUESS(low); declared without bodies, bound by RVA in bind-hints.json.): Callees of the compared member below
 // ConditionInitItem: GUESS(low); the condition head at +0x58 is initialised against this form, which is the
 // statement that opens this method in the sibling decompilation too; no body is copied from it.
 void        ConditionInitItem(void* a_condition, BGSPerk* a_owner);   // RVA 0x4a6940

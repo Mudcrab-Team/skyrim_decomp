@@ -2,9 +2,9 @@
 // Code origin: original reconstruction from the pinned image listing.
 // Adapted bodies: BSSpinLock::Unlock is similar to CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp (MIT).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// SkyrimVM, handlePolicy, BSSpinLock, Lock and Unlock: CRASHLOGGER_PDB(59818@2026.10.24)
+// SkyrimVM, handlePolicy, BSSpinLock: CRASHLOGGER_PDB(59818@2026.10.24); Lock and Unlock
 // registeredStatsEventsLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// LoadStatsRegistrations, trackedStatsHandles, other registration sets and declarations: GUESS(low)
+// LoadStatsRegistrations, trackedStatsHandles: GUESS(low); other registration sets and declarations
 #pragma once
 
 #include <cstdint>

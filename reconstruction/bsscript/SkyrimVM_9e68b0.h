@@ -1,8 +1,8 @@
 // Source exposure: mixed (pinned image listing and CrashLogger PDB names/layout).
 // Code origin: original reconstruction from the pinned image listing.
 // Adapted bodies: BSSpinLock::Unlock is similar to CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp (MIT).
-// SkyrimVM, handlePolicy, registeredSleepEventsLock, BSSpinLock, Lock and Unlock: CRASHLOGGER_PDB(59818@2026.10.24)
-// Load routine, registration sets and other declarations: GUESS(low)
+// SkyrimVM, handlePolicy, registeredSleepEventsLock, BSSpinLock: CRASHLOGGER_PDB(59818@2026.10.24); Lock and Unlock
+// Note (GUESS(low)): Load routine, registration sets and other declarations
 #pragma once
 
 #include <cstdint>

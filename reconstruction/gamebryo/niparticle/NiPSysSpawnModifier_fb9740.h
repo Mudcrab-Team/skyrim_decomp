@@ -5,7 +5,7 @@
 // 0xfb9740 NiPSysSpawnModifier::NiPSysSpawnModifier
 // NiRefObject, NiObject, BSFixedString, ORDER, NiPSysModifier: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiPSysSpawnModifier: EXE_RTTI
-// members at their offsets: GUESS(low); storage names follow the pinned accesses
+// Note (GUESS(low); storage names follow the pinned accesses): members at their offsets
 #pragma once
 
 #include <cstddef>
@@ -53,7 +53,7 @@ public:
     std::uint32_t     unk1C;
     NiParticleSystem* target;
     bool              active;
-    std::uint8_t      pad29[7];
+    std::uint8_t      unk29[7];
 };
 static_assert(sizeof(NiPSysModifier) == 0x30, "NiPSysModifier size");
 

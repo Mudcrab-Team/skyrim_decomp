@@ -3,7 +3,7 @@
 // Code origin: original declaration view from the pinned image and labelled sources.
 // SkyrimVM, SkyrimVM::queuedLOSEventChecks: CRASHLOGGER_PDB(59818@2026.10.24)
 // LOSDataEvent, LOSEventType, PreviousLOS, handle, akViewerFormID, akTargetFormID, losEventType, lastLOSCheckResult, VMHandle, FormID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// LOSCheckArray and its members, LOSCheckPtr and its members, FreeLOSDataEvent, FindQueuedLOSCheck, refCount: GUESS(low)
+// FreeLOSDataEvent, FindQueuedLOSCheck, refCount: GUESS(low); LOSCheckArray and its members, LOSCheckPtr and its members
 #pragma once
 
 #include <cstddef>

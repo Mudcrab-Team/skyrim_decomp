@@ -4,11 +4,11 @@
 // Adapted bodies: none known. The origin check reports AutoMemContext::AutoMemContext as similar to the sibling body cited below (CC0-1.0); the unit was drafted from the pinned image listing, and no reuse of that body is known.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_005e0000_o2.cpp:27019
 // SkyrimVM, impl, handlePolicy, queuedLOSEventChecks, currentLOSEventCheckIndex, TESForm::LookupFormById, GameScript::DetectionLOSToTarget, LOSEventArguments: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSTArray, BSTArrayBase, BSTArrayHeapAllocator, BSTArrayBase::MoveItems, BSTArrayBase::QSize, BSTArrayBase::QEmpty, BSTArray::RemoveFast, BSTArray::DestructItems, BSTArray::MoveItems and their parameter lists: SYMBOLS(tesv-2013-map)
-// TESForm, Actor, TESObjectREFR, formType, FormType, VMHandle, FormID, BSFixedString, BSScript::IFunctionArguments, IVirtualMachine, HandlePolicy, LOSDataEvent and event fields: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESForm, IVirtualMachine and HandlePolicy virtual slot names: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTArray, BSTArrayBase, BSTArrayHeapAllocator, BSTArrayBase::MoveItems, BSTArrayBase::QSize, BSTArrayBase::QEmpty, BSTArray::RemoveFast, BSTArray::DestructItems: SYMBOLS(tesv-2013-map); BSTArray::MoveItems and their parameter lists
+// TESForm, Actor, TESObjectREFR, formType, FormType, VMHandle, FormID, BSFixedString, BSScript::IFunctionArguments, IVirtualMachine, HandlePolicy: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); LOSDataEvent and event fields
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); IVirtualMachine and HandlePolicy virtual slot names
 // AutoMemContext: SYMBOLS(tesv-2013-map)
-// ProcessQueuedLOSChecks, LOSCheckPtr and its members, FreeLOSDataEvent, the members of AutoMemContext, g_memoryContext_tls_0x768, kScriptMemoryContext, LOSEventArguments::Pack, ScriptEventName, ReportMissingEventName, viewer, target, vm, BSTArray helper bodies, GetData, data, capacity, size: GUESS(low)
+// ProcessQueuedLOSChecks, FreeLOSDataEvent, g_memoryContext_tls_0x768, kScriptMemoryContext, LOSEventArguments::Pack, ScriptEventName, ReportMissingEventName, viewer, target, vm, GetData, data, capacity, size: GUESS(low); LOSCheckPtr and its members, the members of AutoMemContext, BSTArray helper bodies
 #pragma once
 
 #include <cstddef>

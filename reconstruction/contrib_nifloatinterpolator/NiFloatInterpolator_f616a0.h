@@ -7,7 +7,7 @@
 // NiObjectNET: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiFloatKeyInterpolate: GUESS(low); the key interpolation routine at 0xf6ecb0, named from its arguments only
 // g_invalidTime: GUESS(low); the -FLT_MAX "never" sentinel, read through a global so the compare is ordered after the store
-// pad1C, pad2C: GUESS(low); fields the listing does not read, kept so the read fields sit at their observed offsets
+// unk1C, unk2C: GUESS(low); fields the listing does not read, kept so the read fields sit at their observed offsets
 // NiRefObject: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
@@ -35,9 +35,9 @@ public:
     bool Update5(float a_time, NiObjectNET* a_interpTarget, float& a_value);  // compared: 0xf616a0
 
     float         floatValue;  // 18
-    std::uint32_t pad1C;       // 1C
+    std::uint32_t unk1C;       // 1C
     NiFloatData*  floatData;   // 20
     std::uint32_t lastIndex;   // 28
-    std::uint32_t pad2C;       // 2C
+    std::uint32_t unk2C;       // 2C
 };
 static_assert(sizeof(NiFloatInterpolator) == 0x30, "NiFloatInterpolator size");
