@@ -14,7 +14,8 @@ import time
 DRY_RUN_TIMEOUT = 3600  # seconds, as before this change; override with SR_BOT_DRY_RUN_TIMEOUT
 PIPE_DRAIN = 10  # seconds to read what is left after the replay exits; a surviving grandchild can hold a pipe open
 NOTHING_RAN_EXIT = 75  # the dry run's exit status when every sampled PR was skipped for a temporary reason
-REPLAY_RETRY_AFTER = 600  # seconds before such a revision is replayed again
+REPLAY_RETRY_AFTER = 600  # seconds before a skipped revision is replayed again
+REFUSED_RETRY_AFTER = 1800  # seconds before a failed/refused revision is replayed again
 
 
 class ReplaySkipped(ValueError):
@@ -240,23 +241,24 @@ class MainWatcher:
                 self.log(f'auto-deploy: {candidate[:10]} changes no bot/runtime files since {pinned[:10]}; keeping pin',
                          flush=True)
             return 'current'
-        if candidate == self.refused:
+        if self.refused and self.refused[0] == candidate and self.clock() < self.refused[1]:
             return 'failed'
         if self.deferred and self.deferred[0] == candidate and self.clock() < self.deferred[1]:
             return 'failed'
         began = self.clock()
         try:
             self.deploy_fn(candidate, self.root, self.source, self.python, self.pin, self.sample_limit,
-                           dry_run_timeout=self.dry_run_timeout)
+                           allow_stale=True, dry_run_timeout=self.dry_run_timeout)
         except ReplaySkipped as exc:
             self.deferred = (candidate, self.clock() + REPLAY_RETRY_AFTER)
             self.log(f'auto-deploy: {candidate[:10]} not pinned yet ({exc}); '
                      f'trying again in {REPLAY_RETRY_AFTER // 60} min', file=sys.stderr, flush=True)
             return 'failed'
         except (OSError, ValueError, subprocess.SubprocessError) as exc:
-            self.refused = candidate
+            self.refused = (candidate, self.clock() + REFUSED_RETRY_AFTER)
             self.log(f'auto-deploy: {candidate[:10]} not pinned ({type(exc).__name__}: {exc}); '
-                     'waiting for a newer origin/main', file=sys.stderr, flush=True)
+                     f'retrying in {REFUSED_RETRY_AFTER // 60} min or on a newer origin/main',
+                     file=sys.stderr, flush=True)
             return 'failed'
         self.refused = None
         self.skipped = None

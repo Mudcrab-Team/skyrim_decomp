@@ -45,7 +45,7 @@ class WatcherTests(unittest.TestCase):
         return git(self.origin, 'rev-parse', 'HEAD')
 
     def watcher(self, fail=False, **options):
-        def deploy(revision, root, source, python, pin, sample_limit, dry_run_timeout):
+        def deploy(revision, root, source, python, pin, sample_limit, allow_stale=False, dry_run_timeout=None):
             self.deployed.append(revision)
             self.timeouts.append(dry_run_timeout)
             if fail:
@@ -94,19 +94,24 @@ class WatcherTests(unittest.TestCase):
         self.assertEqual(watcher.call_args.kwargs['dry_run_timeout'], 7200)
 
     def test_a_failed_replay_is_not_repeated_until_origin_moves(self):
-        watcher = self.watcher(fail=True)
+        now = [1000.0]
+        watcher = self.watcher(fail=True, clock=lambda: now[0])
         second = self.commit('second')
         self.assertEqual([watcher.check() for _ in range(3)], ['failed'] * 3)
         self.assertEqual(self.deployed, [second])
         self.assertEqual(self.pin.read_text().strip(), self.first)
+        # After REFUSED_RETRY_AFTER, the same commit is retried rather than frozen forever.
+        now[0] += pr_bot_deploy.REFUSED_RETRY_AFTER
+        self.assertEqual(watcher.check(), 'failed')
+        self.assertEqual(self.deployed, [second, second])
         third = self.commit('third')
         self.assertEqual(watcher.check(), 'failed')
-        self.assertEqual(self.deployed, [second, third])
+        self.assertEqual(self.deployed, [second, second, third])
 
     def test_a_replay_that_ran_no_pr_is_tried_again_after_a_pause(self):
         now, replayed = [1000.0], []
 
-        def deploy(revision, root, source, python, pin, sample_limit, dry_run_timeout):
+        def deploy(revision, root, source, python, pin, sample_limit, allow_stale=False, dry_run_timeout=None):
             replayed.append(revision)
             if len(replayed) < 3:
                 raise pr_bot_deploy.ReplaySkipped('dry run ran no PR; candidate was not deployed')

@@ -961,7 +961,7 @@ class PoolTests(WorkDir):
         bot.work.mkdir(parents=True, exist_ok=True)
         pr_bot.poll(bot, 0, workers=1, sleep=lambda s: None, rounds=3, restart_on=marker)
 
-    def test_restart_after_keeps_taking_work_while_busy_and_exits_only_when_idle(self):
+    def test_restart_after_drains_and_stops_taking_new_work_when_expired(self):
         release, first, second = threading.Event(), threading.Event(), threading.Event()
         self.addCleanup(release.set)
         now, listing, ticks, forced = [0.0], [1], [], []
@@ -974,18 +974,17 @@ class PoolTests(WorkDir):
 
         def sleep(seconds):
             ticks.append(1)
-            self.assertLess(len(ticks), 500, 'the loop never took PR 2 or never exited')
+            self.assertLess(len(ticks), 500, 'the loop never drained and exited')
             if len(ticks) == 1:
                 first.wait(5)
-                now[0] = 100000.0  # far past restart_after and the drain timeout, PR 1 still running
+                now[0] = 3700.0  # past restart_after; loop must drain and NOT start PR 2
                 listing.append(2)
-            elif second.is_set():
-                listing.clear()
+            elif len(ticks) == 2:
                 release.set()
             time.sleep(0.01)
         self.assertEqual(pr_bot.poll(bot, 0, restart_after=3600, drain_timeout=120, workers=2, sleep=sleep,
                                      clock=lambda: now[0], force_exit=lambda: forced.append(1)), 0)
-        self.assertTrue(second.is_set())  # a free slot still took new work after restart_after
+        self.assertFalse(second.is_set())  # draining stopped new work after restart_after
         self.assertEqual(forced, [])
 
     def test_restart_after_exits_an_idle_bot_only_once_the_time_has_passed(self):

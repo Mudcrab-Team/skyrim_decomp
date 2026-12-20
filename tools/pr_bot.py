@@ -8287,6 +8287,11 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                 print(f'{stamp()} poll: a new revision is pinned; taking no new work until {len(inflight)} '
                       'running PR(s) finish, then restarting', flush=True)
             expired = restart_after and tick_now - started > restart_after
+            if expired and not draining:
+                draining = True
+                drain_started = tick_now
+                print(f'{stamp()} poll: restart_after ({restart_after}s) reached; taking no new work until '
+                      f'{len(inflight)} running PR(s) finish, then restarting', flush=True)
             if (draining or expired) and not inflight and maint is None:
                 return 0  # between cycles only; the supervisor restarts it on freshly fetched tools
             if draining and tick_now - drain_started >= drain_timeout:
