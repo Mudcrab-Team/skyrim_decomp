@@ -34,7 +34,7 @@ class WatcherTests(unittest.TestCase):
         git(self.dir, 'clone', '-q', str(self.origin), str(self.source))
         self.pin = self.dir / 'approved-revision'
         self.pin.write_text(self.first + '\n')
-        self.deployed, self.logged, self.timeouts = [], [], []
+        self.deployed, self.logged, self.timeouts, self.allow_stale = [], [], [], []
 
     def commit(self, name, relpath=None):
         target = self.origin / (relpath or name)
@@ -48,6 +48,7 @@ class WatcherTests(unittest.TestCase):
         def deploy(revision, root, source, python, pin, sample_limit, allow_stale=False, dry_run_timeout=None):
             self.deployed.append(revision)
             self.timeouts.append(dry_run_timeout)
+            self.allow_stale.append(allow_stale)
             if fail:
                 raise ValueError('dry run failed; candidate was not deployed')
             pr_bot_deploy.write_pin(pin, revision)
@@ -66,6 +67,7 @@ class WatcherTests(unittest.TestCase):
         self.assertEqual(self.pin.read_text().strip(), second)
         self.assertEqual(watcher.check(), 'current')
         self.assertEqual(self.deployed, [second])
+        self.assertEqual(self.allow_stale, [True])
         self.assertIn(second[:10], self.logged[0])
 
     def test_the_replay_gets_the_watchers_time_limit(self):
@@ -93,20 +95,37 @@ class WatcherTests(unittest.TestCase):
             self.assertEqual(pr_bot.main(['--poll', '--restart-on', str(self.pin)]), 0)
         self.assertEqual(watcher.call_args.kwargs['dry_run_timeout'], 7200)
 
-    def test_a_failed_replay_is_not_repeated_until_origin_moves(self):
-        now = [1000.0]
-        watcher = self.watcher(fail=True, clock=lambda: now[0])
+    def test_a_failed_replay_retries_after_backoff_or_when_origin_moves(self):
+        now, attempts = [1000.0], []
+
+        def deploy(revision, root, source, python, pin, sample_limit, allow_stale=False, dry_run_timeout=None):
+            attempts.append(revision)
+            if len(attempts) < 2:
+                raise ValueError('dry run failed; candidate was not deployed')
+            pr_bot_deploy.write_pin(pin, revision)
+        watcher = pr_bot_deploy.MainWatcher(self.dir, self.source, sys.executable, self.pin, 10, deploy_fn=deploy,
+                                            clock=lambda: now[0], log=lambda *a, **k: self.logged.append(a[0]))
         second = self.commit('second')
-        self.assertEqual([watcher.check() for _ in range(3)], ['failed'] * 3)
-        self.assertEqual(self.deployed, [second])
+        self.assertEqual([watcher.check() for _ in range(2)], ['failed', 'failed'])
+        self.assertEqual(attempts, [second])
         self.assertEqual(self.pin.read_text().strip(), self.first)
-        # After REFUSED_RETRY_AFTER, the same commit is retried rather than frozen forever.
-        now[0] += pr_bot_deploy.REFUSED_RETRY_AFTER
+        # Still inside backoff window: does not retry.
+        now[0] += pr_bot_deploy.REFUSED_RETRY_AFTER - 1
         self.assertEqual(watcher.check(), 'failed')
-        self.assertEqual(self.deployed, [second, second])
+        self.assertEqual(attempts, [second])
+        # After REFUSED_RETRY_AFTER, retries and clears self.refused on success.
+        now[0] += 1
+        self.assertEqual(watcher.check(), 'pinned')
+        self.assertEqual(attempts, [second, second])
+        self.assertIsNone(watcher.refused)
+        self.assertEqual(self.pin.read_text().strip(), second)
+        # A newer origin/main does not wait for the backoff window.
+        watcher_move = self.watcher(fail=True, clock=lambda: now[0])
         third = self.commit('third')
-        self.assertEqual(watcher.check(), 'failed')
-        self.assertEqual(self.deployed, [second, second, third])
+        self.assertEqual(watcher_move.check(), 'failed')
+        fourth = self.commit('fourth')
+        self.assertEqual(watcher_move.check(), 'failed')
+        self.assertEqual(self.deployed, [third, fourth])
 
     def test_a_replay_that_ran_no_pr_is_tried_again_after_a_pause(self):
         now, replayed = [1000.0], []
