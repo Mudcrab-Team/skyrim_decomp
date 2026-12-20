@@ -97,17 +97,27 @@ public class ExportPack extends GhidraScript {
         outDir.mkdirs();
         PrintWriter meta = new PrintWriter(new FileWriter(new File(outDir, "meta.tsv")));
         PrintWriter refs = new PrintWriter(new FileWriter(new File(outDir, "refs.tsv")));
+        Listing listing = currentProgram.getListing();
+        if (contributor) {
+            boolean created = false;
+            for (long rva : rvas) {
+                if (monitor.isCancelled()) break;
+                Address entry = toAddr(base + rva);
+                if (fm.getFunctionAt(entry) == null && createMissing(entry, fm, listing) != null) {
+                    created = true;
+                }
+            }
+            if (created) analyzeChanges(currentProgram);
+        }
         DecompInterface di = null;
         if (full) {
             di = new DecompInterface();
             di.openProgram(currentProgram);
         }
-        Listing listing = currentProgram.getListing();
         for (long rva : rvas) {
             if (monitor.isCancelled()) break;
             Address entry = toAddr(base + rva);
             Function f = fm.getFunctionAt(entry);
-            if (f == null && full) f = createMissing(entry, fm, listing);
             if (f == null) {
                 meta.printf("0x%x\t0\t%s\t0\t-\t0\t0\t0\t0\t0\t0\t0%n", rva, names(entry));
                 continue;
