@@ -32,7 +32,8 @@ public:
     std::uint32_t unk08[2];  // 08
 };
 
-// Only the bases matter here: the actor's states are a second base behind the reference.
+// Only the place of the actor's states matters here. The storage in front of them stands in for whatever precedes them
+// in the real class; which bases own it is not shown.
 class Actor : public TESObjectREFR, public ActorState
 {
 };

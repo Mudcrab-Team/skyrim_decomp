@@ -1,6 +1,7 @@
 // Source exposure: mixed (the image's run-time type information; the pinned image listing; CrashLogger PDB names; through CombatBehaviorThread.h, CombatBehaviorTreeNode.h and BGSSaveGameBuffer.h, GPL-3.0 CommonLibSSE fork declarations, CommonLibSSE-NG declarations and sibling decompilation code; community declarations).
 // Code origin: original; the instances are the ones the image holds, the bodies are the templates in the headers this unit includes
 // SPDX-License-Identifier: CC0-1.0
+// CrashLogger gives other names at 0x8b6de0 (hkbProxyModifier::Func1); the class here is the one whose table, named by the run-time type information, holds the address
 // CI hash: 0x55f3e0 ?Enter@?$CombatBehaviorTreeNodeObject1@VCombatBehaviorIdle@@M@@UEAAXPEAVCombatBehaviorThread@@@Z
 // CI hash: 0x55f420 ?Enter@?$CombatBehaviorTreeNodeObject@V?$CombatBehaviorFallbackSelector@VNextChildSelector@@@@@@UEAAXPEAVCombatBehaviorThread@@@Z
 // CI hash: 0x55f460 ?Enter@?$CombatBehaviorTreeNodeObject@VCombatBehaviorRangedAttack@@@@UEAAXPEAVCombatBehaviorThread@@@Z
