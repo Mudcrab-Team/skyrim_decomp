@@ -3,8 +3,8 @@
 // Adapted bodies: Obj3e06b0::Function3e06b0, treated as adapted: shaped like BSSimpleList<T>::RemoveAll and the same loop in BSSimpleList in the sibling source cited below (CC0-1.0).
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bscore/bssimplelist.inl:62
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:5561
-// body: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); adapted list-loop shape, names not taken from it
-// body: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); adapted list-loop shape, names not taken from it
+// Obj3e06b0::Function3e06b0: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); adapted list-loop shape only, names not taken from it
+// Obj3e06b0::Function3e06b0: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); adapted list-loop shape only, names not taken from it
 // SPDX-License-Identifier: CC0-1.0
 // 0x3e06b0 Obj3e06b0::Function3e06b0
 // CI hash: 0x3e06b0 ?Function3e06b0@Obj3e06b0@@QEAAXP6AXPEAV1@PEAX@Z1@Z

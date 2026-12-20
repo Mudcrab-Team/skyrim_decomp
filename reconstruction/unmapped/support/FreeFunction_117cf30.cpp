@@ -6,7 +6,7 @@
 // Adapted bodies: none
 #include "FreeFunction_117cf30.h"
 
-// guess: forwards to the heap root's arena destruction; any further arguments pass through unchanged.
+// guess: forwards to the heap root's arena destruction.
 void Function117cf30()
 {
     g_heapRoot333fdf0->DestroyArena();
