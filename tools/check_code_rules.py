@@ -13,6 +13,7 @@ It changes no gate. `matched` stays the two-host comparison plus one review
 
 - R1  one declaration per type: a type name defined in two files with different bodies; a type
       whose `class`/`struct` keyword differs between declarations (MSVC mangles the keyword);
+      identical definitions in two files (`type-duplicated`) are advisory;
 - R2  one declaration per global: an `extern` variable declared in a .cpp; one global declared
       with different types;
 - R4  typed members, not offsets: a constant added to a byte-pointer cast inside another pointer
@@ -51,8 +52,9 @@ compared function of the unit, which over-reports for functions that do not touc
 declaration.
 
     python3 tools/check_code_rules.py                    # whole tree: counts and the three totals
-    python3 tools/check_code_rules.py --list FILE...     # one line per finding in those files
-    python3 tools/check_code_rules.py --strict FILE...   # exit 1 on a [match] finding in them
+    python3 tools/check_code_rules.py --list FILE...     # one line per finding in those files and their quoted includes
+    python3 tools/check_code_rules.py --level match --list FILE...  # print only [match] findings for named files
+    python3 tools/check_code_rules.py --strict FILE...   # exit 1 on a [match] finding in them or their quoted includes
     python3 tools/check_code_rules.py --json OUT.json    # counts and per-unit status
 """
 import argparse
@@ -73,7 +75,7 @@ SKIPPED_ROOTS = ('reconstruction/generated/',)
 MATCH_RULES = ('R1', 'R2', 'R4', 'R13', 'R17', 'R18', 'R38', 'R39', 'R40')
 ADVISORY_RULES = ('R7', 'R25', 'R33', 'R35', 'R37', 'F')
 # Finding codes of a [match] rule that are only advisory.
-ADVISORY_CODES = frozenset((('R39', 'decompiler-name'),))
+ADVISORY_CODES = frozenset((('R1', 'type-duplicated'), ('R39', 'decompiler-name')))
 
 
 def is_match(rule, code):
@@ -786,9 +788,9 @@ def expand_includes(checkout, names):
     root = Path(checkout)
     ordered = []
     seen = set()
-    queue = list(names)
+    queue = collections.deque(names)
     while queue:
-        name = queue.pop(0)
+        name = queue.popleft()
         if name in seen or not is_source(root, name):
             continue
         seen.add(name)
@@ -800,8 +802,9 @@ def expand_includes(checkout, names):
         for target in INCLUDE.findall(text):
             for candidate in (posixpath.normpath(posixpath.join(posixpath.dirname(name), target)),
                               posixpath.normpath(target), posixpath.normpath(posixpath.join(SOURCE_ROOT, target))):
-                if candidate not in seen and is_source(root, candidate):
-                    queue.append(candidate)
+                if is_source(root, candidate):
+                    if candidate not in seen:
+                        queue.append(candidate)
                     break
     return ordered
 
@@ -844,7 +847,7 @@ def main(argv=None):
     parser.add_argument('--verbose', action='store_true', help='show every finding')
     parser.add_argument('--list', action='store_true', help='print one line per finding in the named files')
     parser.add_argument('--level', choices=('all', 'match'), default='all',
-                        help='which finding tiers to print (default: all)')
+                        help='which finding tiers to print for named files (default: all)')
     parser.add_argument('--strict', action='store_true', help='exit 1 when a named file has a [match] finding')
     parser.add_argument('--json', dest='json_path', help='write counts and per-unit status to this path')
     parser.add_argument('--root', default=str(ROOT), help=argparse.SUPPRESS)
@@ -875,13 +878,22 @@ def main(argv=None):
         units = found_in.get(here, {})
         status = {}
     else:
-        report_targets = located
         units = analyse(root)
         status = unit_status(units)
         found_in = {here: units}
         for checkout, _name in located:
-            if checkout != here:
+            if checkout != here and checkout not in found_in:
                 found_in[checkout] = analysed(checkout)
+        if named:
+            by_checkout = {}
+            for checkout, name in located:
+                by_checkout.setdefault(checkout, []).append(name)
+            report_targets = []
+            for c, names_ in by_checkout.items():
+                for n in expand_includes(c, sorted(set(names_))):
+                    report_targets.append((c, n))
+        else:
+            report_targets = located
     failed = False
     finding_lines = []
     for checkout, name in report_targets:

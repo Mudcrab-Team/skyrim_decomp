@@ -474,6 +474,21 @@ class NamedFilesOnlyTest(unittest.TestCase):
             self.assertIn('not a source file', err.getvalue())
 
 
+class IncludeClosureTest(unittest.TestCase):
+    def test_expand_includes_transitive_cyclic_and_shadowed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            write(root, 'reconstruction/Shared.h', '#pragma once\nstruct Shadowed {};\n')
+            write(root, 'reconstruction/a/Shared.h', '#pragma once\n#include "Other.h"\nstruct Local {};\n')
+            write(root, 'reconstruction/a/Other.h', '#pragma once\n#include "Shared.h"\nstruct Other {};\n')
+            write(root, 'reconstruction/a/Use.cpp', '#include "Shared.h"\n#include "Other.h"\n')
+            expanded = rules.expand_includes(root, ['reconstruction/a/Use.cpp'])
+            self.assertEqual(expanded, [
+                'reconstruction/a/Use.cpp',
+                'reconstruction/a/Shared.h',
+                'reconstruction/a/Other.h',
+            ])
+
     def test_list_checks_include_closure_strips_cr_and_filters_match(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -485,6 +500,29 @@ class NamedFilesOnlyTest(unittest.TestCase):
             self.assertEqual(done.returncode, 0, done.stderr)
             self.assertIn('reconstruction/a/Item.h:2: R17 padding-member [match]', done.stdout)
             self.assertNotIn('[advisory]', done.stdout)
+            all_done = subprocess.run([sys.executable, str(TOOL), '--root', str(root), '--list', '--verbose',
+                                       '--level', 'all', 'reconstruction/a/Use.cpp'],
+                                      capture_output=True, text=True)
+            self.assertEqual(all_done.returncode, 0, all_done.stderr)
+            self.assertIn('[advisory]', all_done.stdout)
+            strict = subprocess.run([sys.executable, str(TOOL), '--root', str(root), '--strict',
+                                     'reconstruction/a/Use.cpp'],
+                                    capture_output=True, text=True)
+            self.assertEqual(strict.returncode, 1, strict.stderr)
+            self.assertIn('reconstruction/a/Item.h:2: R17 padding-member [match]', strict.stdout)
+
+    def test_json_with_named_files_expands_include_closure(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            out_json = root / 'out.json'
+            write(root, 'data/progress.json', '{"functions": {}}\n')
+            write(root, 'reconstruction/a/Item.h', '#pragma once\nstruct Item { std::uint8_t pad[8]; };\n')
+            write(root, 'reconstruction/a/Use.cpp', '// 0x1000 Use::Run\n#include "Item.h"\nvoid Use::Run() {}\n')
+            done = subprocess.run([sys.executable, str(TOOL), '--root', str(root), '--json', str(out_json),
+                                   '--list', '--verbose', 'reconstruction/a/Use.cpp'],
+                                  capture_output=True, text=True)
+            self.assertEqual(done.returncode, 0, done.stderr)
+            self.assertIn('reconstruction/a/Item.h:2: R17 padding-member [match]', done.stdout)
 
 
 if __name__ == '__main__':

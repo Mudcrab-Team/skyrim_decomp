@@ -103,7 +103,7 @@ by intent: genuine code passes, and so can a determined fake, which stays the Re
 
 | rule | row |
 |---|---|
-| R1 | a type name defined in two files with different bodies (anonymous-namespace types excluded); a type declared both `class` and `struct` |
+| R1 | a type name defined in two files with different bodies (anonymous-namespace types excluded); a type declared both `class` and `struct` (advisory: `type-duplicated`, identical definition in two files) |
 | R2 | an `extern` variable declared in a `.cpp`; one global declared with different types |
 | R4 | a constant (a literal, or a constant named `...Offset`) added to a byte-pointer cast, the sum cast to another pointer; an offset macro outside `offsetof` |
 | R13 | a virtual named `pad...` or `dummy...` |
