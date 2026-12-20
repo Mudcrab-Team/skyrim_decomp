@@ -5555,9 +5555,9 @@ class Bot:
                     meta = dict(head=head, kind='host-failure',
                                 code=(self.code_sha if self.code_sha != 'unknown' else None))
                     if record['count'] >= HOST_BREAKER_THRESHOLD:
-                        # Stop retrying the same result; release_idle_claims then gives the PR back (#3048). The
-                        # block alone holds the head on this revision, so the backoff is cleared: a deploy retries
-                        # it at once instead of after the last delay.
+                        # Stop retrying the same result and give the PR back below; release_idle_claims retries a
+                        # failed release (#3048). The block alone holds the head on this revision, so the backoff is
+                        # cleared: a deploy retries it at once instead of after the last delay.
                         record['next'] = at
                         state.set('failure', record)
                         state.set('bot_error', dict(signature=error_signature(exc), count=record['count'],
@@ -5574,6 +5574,11 @@ class Bot:
                         if self.pr_claims is not None:
                             try:
                                 self.pr_claims.release(number, missing_ok=True)
+                            except GhFailure as rel_exc:
+                                # The block is saved; a gh failure still belongs to the bot's backoff.
+                                print(f'{stamp()} pr {number}: releasing the claim after host-failure block failed '
+                                      f'({rel_exc}); release_idle_claims will retry', file=sys.stderr, flush=True)
+                                raise
                             except (Stop, subprocess.SubprocessError, OSError, ValueError, KeyError,
                                     pr_claims.ClaimError) as rel_exc:
                                 print(f'{stamp()} pr {number}: releasing the claim after host-failure block failed '
