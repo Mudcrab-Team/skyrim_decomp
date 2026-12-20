@@ -288,7 +288,9 @@ def fix_unit(name, text, main_text=None, accepted=None, only_with_new=False):
     `accepted` is {rva: qualified name} of the functions already accepted on main and `main_text` is
     main's copy of this file (None for a new file). Kinds are 'accepted', 'header' and 'spdx'.
     When `only_with_new` is True, accepted functions are restored only if the file also claims at least
-    one non-accepted RVA, so an intentional fix to an accepted unit (e.g. #1663) is never reverted.
+    one non-accepted RVA. A file that edits only accepted functions (e.g. a #1663 literal fix) keeps its
+    edits, which the bot's stale gate re-checks on both hosts and re-reviews; an edit to an accepted
+    function in a file that also adds a new one is still restored.
     """
     kinds, current = [], text
     if main_text is not None and accepted:

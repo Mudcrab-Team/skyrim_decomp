@@ -7172,7 +7172,9 @@ class Bot:
         """Push the mechanical repairs of the PR's unit files to the contributor's branch; True when pushed.
 
         Over-budget unit headers are trimmed, a missing CommonLibSSE-NG SPDX line is added, and a function
-        already accepted on main goes back to main's copy. Anything else is left for the normal rejection.
+        already accepted on main goes back to main's copy when its file also adds a function not yet
+        accepted (a file that edits only accepted functions is left to the stale gate). Anything else is
+        left for the normal rejection.
         The branch needs maintainer edits enabled; without them nothing is pushed.
         """
         if self.dry_run or self.autofix_skipped(pr['number']):
