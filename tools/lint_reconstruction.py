@@ -301,29 +301,49 @@ def sibling_problems(where, repo, rev, licence=None, strict_pins=False):
 
 
 def source_exposure_problems(name, text, header):
-    """If the leading comment states `Source exposure:`, it must acknowledge SIBLING/SYMBOLS labels
-    actually used in the file (catches the recurring #2024 self-review mismatch mechanically)."""
+    """If the leading comment states `Source exposure:`, its line must name each kind of source the
+    file's SIBLING/SYMBOLS labels cite (catches the recurring #2024 self-review mismatch
+    mechanically). `mixed` alone does not count: it says several sources were seen, not which."""
     m = re.search(r'Source exposure:\s*(.*)', header)
     if not m:
         return []
     val = m.group(1).lower()
     problems = []
     uses_sibling = 'SIBLING(' in text or 'Sibling source:' in header
-    if uses_sibling and not re.search(r'\b(?:sibling|mixed|fnv|f3|fo4)\b', val):
-        problems.append(f'{name}: Source exposure omits sibling source cited by a SIBLING(...) label')
-    if 'SYMBOLS(' in text and not re.search(r'\b(?:symbol|symbols|mixed|map|pdb)\b', val):
-        problems.append(f'{name}: Source exposure omits symbol source cited by a SYMBOLS(...) label')
+    if uses_sibling and not re.search(r'\b(?:sibling|fnv|f3|fo4)\b', val):
+        problems.append(f'{name}: Source exposure omits the sibling source a SIBLING(...) label cites; '
+                        'name it, e.g. "Source exposure: mixed (FNV sibling; the pinned image listing)"')
+    if 'SYMBOLS(' in text and not re.search(r'\b(?:symbol|symbols|map|pdb)\b', val):
+        problems.append(f'{name}: Source exposure omits the symbol file a SYMBOLS(...) label cites; '
+                        'name it, e.g. "Source exposure: mixed (sibling symbol map; the pinned image listing)"')
     return problems
 
 
+def spdx_base(licence):
+    """An SPDX licence id without its `-only`/`-or-later`/`+` suffix, upper-cased: GPL-3.0."""
+    return re.sub(r'(?:-only|-or-later|\+)$', '', licence, flags=re.I).upper()
+
+
 def gpl_spdx_problems(name, text, header):
-    """A file citing a GPL-licensed COMMUNITY(...) label needs an SPDX-License-Identifier line that
-    actually names GPL (an MIT or CC0-1.0 SPDX line does not satisfy it)."""
-    gpl_hit = GPL_LABEL.search(text)
-    if gpl_hit and not re.search(r'^//[ \t]*SPDX-License-Identifier:[^\n]*GPL', header, re.M):
-        return [f'{name}:{line_of(text, gpl_hit.start())}: a GPL-licensed COMMUNITY label '
-                'needs a "// SPDX-License-Identifier: GPL-3.0-or-later" (or GPL-3.0-only) line']
-    return []
+    """A file citing a GPL-family COMMUNITY(...) label (GPL, LGPL, AGPL) needs an
+    SPDX-License-Identifier line in its leading comment that names that label's licence: for a
+    GPL-3.0 label an id of GPL-3.0, GPL-3.0-only or GPL-3.0-or-later. An MIT, LGPL or GPL-2.0 id
+    does not satisfy a GPL-3.0 label. A label without a version (GPL) takes any GPL-<version> id."""
+    ids = {spdx_base(t) for m in re.finditer(r'^//[ \t]*SPDX-License-Identifier:([^\n]*)', header, re.M)
+           for t in re.findall(r'[A-Za-z0-9.+-]+', m.group(1))}
+    problems, seen = [], set()
+    for m in COMMUNITY_LABEL.finditer(text):
+        licence = m.group(3)
+        base = spdx_base(licence)
+        if not re.fullmatch(r'(?:A|L)?GPL(?:-[0-9.]+)?', base) or base in seen:
+            continue
+        seen.add(base)
+        if base in ids or any(i.startswith(base + '-') for i in ids if '-' not in base):
+            continue
+        example = f'{base}-only' if '-' in base else f'{base}-3.0-only'
+        problems.append(f'{name}:{line_of(text, m.start())}: a {licence} COMMUNITY label needs a '
+                        f'"// SPDX-License-Identifier: {example}" (or -or-later) line naming that licence')
+    return problems
 
 
 def sibling_header_problems(name, header, strict_pins=False):

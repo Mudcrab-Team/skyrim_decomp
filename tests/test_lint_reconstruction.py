@@ -549,16 +549,22 @@ class CompactHeaderTests(LintTests):
     def test_compact_checks_source_exposure_against_labels(self):
         sib = '// Foo: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)\n'
         probs = self.compact(header=HEADER.replace('#pragma once', sib + '#pragma once'))
-        self.assertTrue(any('Source exposure omits sibling' in p for p in probs))
+        self.assertTrue(any('Source exposure omits the sibling' in p for p in probs))
         sym = '// Bar: SYMBOLS(tesv-2013-map)\n'
         probs2 = self.compact(header=HEADER.replace('#pragma once', sym + '#pragma once'))
-        self.assertTrue(any('Source exposure omits symbol' in p for p in probs2))
-        ok = self.compact(header=HEADER.replace('binary-analysis', 'mixed').replace('#pragma once', sib + sym + '#pragma once'))
+        self.assertTrue(any('Source exposure omits the symbol' in p for p in probs2))
+        # `mixed` alone says several sources were seen, not which: it does not acknowledge either label.
+        bare = self.compact(header=HEADER.replace('binary-analysis', 'mixed (community headers; the pinned image listing)')
+                            .replace('#pragma once', sib + sym + '#pragma once'))
+        self.assertTrue(any('Source exposure omits the sibling' in p for p in bare))
+        self.assertTrue(any('Source exposure omits the symbol' in p for p in bare))
+        ok = self.compact(header=HEADER.replace('binary-analysis', 'mixed (FNV sibling; sibling symbol map)')
+                          .replace('#pragma once', sib + sym + '#pragma once'))
         self.assertFalse(any('Source exposure omits' in p for p in ok))
         # Word-boundary check: "bitmap" must not satisfy "map" for SYMBOLS(...).
         probs3 = self.compact(header=HEADER.replace('binary-analysis', 'binary-analysis bitmap').replace(
             '#pragma once', sym + '#pragma once'))
-        self.assertTrue(any('Source exposure omits symbol' in p for p in probs3))
+        self.assertTrue(any('Source exposure omits the symbol' in p for p in probs3))
 
     def test_compact_requires_spdx_for_gpl_community_label(self):
         gpl = '// Widget, Get, value: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)\n'
@@ -571,3 +577,26 @@ class CompactHeaderTests(LintTests):
         ok = self.compact(header=HEADER.replace('// Widget, Get, value: GUESS(low)\n',
                                                 '// SPDX-License-Identifier: GPL-3.0-only\n' + gpl))
         self.assertFalse(any('SPDX-License-Identifier: GPL-3.0' in p for p in ok))
+
+    def test_gpl_spdx_line_must_name_the_labels_own_licence(self):
+        gpl = '// W: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)\n'
+
+        def check(label, spdx=''):
+            header = label + (f'// SPDX-License-Identifier: {spdx}\n' if spdx else '')
+            return lint.gpl_spdx_problems('a.h', header, header)
+        # Another GPL-family id is not the label's licence.
+        self.assertTrue(check(gpl, 'LGPL-2.1-only'))
+        self.assertTrue(check(gpl, 'GPL-2.0-only'))
+        self.assertEqual(check(gpl, 'GPL-3.0-or-later'), [])
+        self.assertEqual(check(gpl, 'MIT AND GPL-3.0-only'), [])
+        # An LGPL label asks for LGPL, not GPL-3.0; a GPL id does not satisfy it.
+        lgpl = '// W: COMMUNITY(owner/lib@1234567, LGPL-2.1)\n'
+        self.assertIn('LGPL-2.1-only', check(lgpl)[0])
+        self.assertTrue(check(lgpl, 'GPL-3.0-only'))
+        self.assertEqual(check(lgpl, 'LGPL-2.1-or-later'), [])
+        # A label without a version takes any GPL-<version> id, but not LGPL.
+        bare = '// W: COMMUNITY(owner/lib@1234567, GPL)\n'
+        self.assertEqual(check(bare, 'GPL-3.0-only'), [])
+        self.assertTrue(check(bare, 'LGPL-3.0-only'))
+        # MIT labels need no GPL line.
+        self.assertEqual(check('// W: COMMUNITY(owner/lib@1234567, MIT)\n'), [])
