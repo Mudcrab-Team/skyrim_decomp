@@ -7855,9 +7855,18 @@ def is_maintainer(pr, maintainers):
     return pr_claims.login(pr.get('author')) in maintainers
 
 
-def should_reserve_for_owner(internal, on_pool_count, owner_on_pool_count, workers):
-    """Reserve the last pool slot for a maintainer PR when none is running (prevents starvation)."""
-    return not internal and workers >= 2 and owner_on_pool_count == 0 and on_pool_count >= workers - 1
+def should_reserve_for_owner(internal, on_pool_count, owner_on_pool_count, workers, next_slot_free=None):
+    """Reserve the last open pool slot for a maintainer PR when none is running (prevents starvation).
+
+    Symmetric with the existing rule that reserves a slot for outside PRs (including under SR_PR_ORDER=oldest).
+    When `next_slot_free` is supplied (from `slot_free(on_pool_count + 1, workers)`), load-gated slots are
+    respected so a busy host capping POOL_SIZE=3 at BASE_SLOTS=2 still reserves slot 1 for a waiting owner PR.
+    """
+    if internal or workers < 2 or owner_on_pool_count != 0:
+        return False
+    if next_slot_free is not None:
+        return not next_slot_free
+    return on_pool_count >= workers - 1
 
 
 def outside_first(prs, maintainers):
@@ -8368,8 +8377,11 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
             except Exception as exc:
                 print(f'{stamp()} poll: releasing idle claims: {error_signature(exc)}', file=sys.stderr, flush=True)
             audits = 0
+            aborted = False
             deferred_outside = []
             for pass_items in (candidates, deferred_outside):
+                if aborted:
+                    break
                 for pr in pass_items:
                     try:
                         state = State(directory, pr['number'], pr['headRefOid'])
@@ -8380,6 +8392,7 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                                 delay = gh.failed(exc)
                                 print(f'{stamp()} pr {pr["number"]}: sticky audit: gh failed ({exc}); GitHub calls back '
                                       f'off for {delay:.0f}s', file=sys.stderr, flush=True)
+                                aborted = True
                                 break
                         ledger = state.get('failure') or {}
                         # Rejections by this revision skip warming and queueing to avoid redundant GitHub calls.
@@ -8406,9 +8419,10 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                         elif (slot_free(len(on_pool), workers) and
                               (not internal or len(owner_on_pool) < max(1, workers - 1))):
                             if (pass_items is candidates
-                                    and should_reserve_for_owner(internal, len(on_pool), len(owner_on_pool), workers)):
-                                if not deferred_outside:
-                                    deferred_outside.append(pr)
+                                    and should_reserve_for_owner(
+                                        internal, len(on_pool), len(owner_on_pool), workers,
+                                        next_slot_free=slot_free(len(on_pool) + 1, workers))):
+                                deferred_outside.append(pr)
                                 continue
                             executor, lane = pool, slots
                         else:
@@ -8441,6 +8455,7 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                         delay = gh.failed(exc)
                         print(f'{stamp()} poll: PR #{number} claim lookup failed ({exc}); retry in {delay:.0f}s',
                               file=sys.stderr, flush=True)
+                        aborted = True
                         break
                     except Exception as exc:
                         print(f'{stamp()} poll: PR #{number} dispatch: {error_signature(exc)}', file=sys.stderr,
