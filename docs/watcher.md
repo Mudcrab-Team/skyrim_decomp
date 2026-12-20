@@ -21,6 +21,12 @@ For manual work, self-assign in GitHub before writing to the PR.
 Only a maintainer assignment counts, and each bot skips PRs held by another maintainer.
 The default cap is 10 open claims per operator. Set `SR_PR_CLAIM_LIMIT` to change it. The bot returns the
 claim of a PR that only waits on its author, so the cap counts PRs that need work.
+Fix deadline: each poll, `close_overdue_prs` starts a clock (`waiting_since` in the head's state) for every PR whose
+current head waits on its author, and closes the PR once that reaches 24 hours with no push. It takes the PR claim
+for the sticky edit and the close, then gives it back. A head the bot itself is stuck on (host failure backoff, the
+error breaker, a record, the scan, a bot-side verdict, a tooling hold) never starts the clock. Statuses that wait on the
+author end with the "Fix deadline" line, so the author is told before the clock runs out. The clock lives in this
+host's state, so it starts when this host first sees the head waiting (for heads already waiting at deploy, at deploy).
 PRs are processed oldest first by PR number so no backlog item starves behind newer pushes.
 A bot under the service pins each new `origin/main` by itself. To keep a hand-deployed revision that is not on
 `origin/main` yet, set `SR_BOT_WATCH_MAIN=0` in the service's `extra_env`; remove it to follow `main` again.

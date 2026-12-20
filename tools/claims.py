@@ -41,6 +41,13 @@ RENEWAL = 'skyrim-claim-renewal-v1'
 DONE_COMMENT = 'All claimed functions are matched; closing.'
 LAPSED_COMMENT = ('Claim lapsed after 24 hours without activity, per the claims policy. '
                   'Reopen or claim again to continue.')
+# The claims policy as one text, for claim issues and the claim command (docs/go.md, "Claims").
+CLAIM_RULES = ('This claim lapses after 24 hours without activity (a comment, an update or a linked pull request); '
+               'anyone may then take it over. Functions in an open pull request stay claimed until it is merged or '
+               'closed, with one limit: when the PR bot\'s status leaves the PR waiting on its author (a review '
+               'finding, a rejection, a missing self-review or claim link, a conflict), the author has 24 hours to '
+               'push a fix. Otherwise the bot closes the PR and its functions become free to claim again. A status '
+               'that says the bot is at fault never counts.')
 TOKEN = re.compile(r'(?<![A-Za-z0-9])0x([0-9a-fA-F]+)\b')
 ENTRY = re.compile(r'0x([0-9a-fA-F]+)(?:-0x([0-9a-fA-F]+))?(?:\s+[^\r\n]+)?')
 
@@ -57,7 +64,8 @@ def stamp(value):
 
 
 def live(item, now=None):
-    # An open pull request is the work itself; it holds its functions until it is merged or closed.
+    # An open pull request is the work itself; it holds its functions until it is merged or closed. The PR bot
+    # closes one that waits on its author for 24 hours after its status (pr_bot.close_overdue_prs).
     if item.get('pull_request'):
         return True
     return (now or datetime.now(timezone.utc)) - stamp(item.get('updated_at')) < CLAIM_LAPSE
@@ -451,7 +459,7 @@ def body(build, entries, public, me, total=None, done=0, managed=False):
     claimant = f'@{me}' if me else '(issue author)'
     text = (f'Claimant: {claimant}\nBuild: {build}\nScope: {scope(entries, public, build)}\n'
             f'Functions: {total}\nAccepted on origin/main: {done} / {total}\n\n'
-            'This claim lapses after 24 hours without activity (a comment, an update or a linked pull request); anyone may then take it over. Functions in an open pull request stay claimed until it is merged or closed.\n'
+            + CLAIM_RULES + '\n' +
             'Only public metadata belongs in this issue.\n\n'
             + (MANAGED + '\n' if managed else '') + f'```text\n{MARKER} {build}\n' + '\n'.join(lines) + '\n```\n')
     if len(text) >= BODY_LIMIT:
