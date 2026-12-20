@@ -7,7 +7,7 @@
 // Adapted bodies: none.
 #include "PathingRequestFlyLand_4f6d00.h"
 
-// Starts with no landing data.
+// Starts at the shared point, with the other members clear.
 PathingRequestFlyLand::PathingRequestFlyLand() :
     unk128(0),
     unk12C(g_point331c458),

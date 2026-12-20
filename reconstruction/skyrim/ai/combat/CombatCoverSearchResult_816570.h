@@ -1,11 +1,11 @@
 // Source exposure: mixed (the pinned image listing; the image's run-time type information; the creator template from the sibling declarations; community declarations through the included headers).
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// CombatCoverSearchResult, CombatTargetLocation, CombatTargetLocationSearchResult, DiveBombSpeedController, CombatDisableActionController, CombatApproachTargetSpeedController, CombatPathSpeedController: EXE_RTTI; named by the type descriptors of the creators and of the tables the constructors store
+// CombatCoverSearchResult, CombatTargetLocation, CombatTargetLocationSearchResult, DiveBombSpeedController, CombatDisableActionController, CombatApproachTargetSpeedController, CombatPathSpeedController: EXE_RTTI; named by the type descriptors of the creators and of the classes' virtual tables
 // CombatObject: EXE_RTTI STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a partial view without the slots past the destructor
 // CombatTargetLocationSearch, search, ans, angle, V, NiPoint3: CRASHLOGGER_PDB(59818@2026.10.24); the members of the two location classes' layouts
 // x, y, z, Actor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiPointer, _ptr, BSPointerHandle, _handle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the empty start. The target type of the handles is a guess: the stores show a four-byte member with a constructor of its own
+// NiPointer, _ptr, BSPointerHandle, _handle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the empty start. That the four-byte members are handles, and to what, is a guess
 // unk10, unk14, unk18, unk20, unk24, unk28, a_size: GUESS(low)
 #pragma once
 

@@ -3,8 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpAngularDashpotAction, hkpDashpotAction, hkpMotorAction, hkpMouseSpringAction, hkpReorientAction, hkpSpringAction, hkpConstraintChainInstanceAction, hkpAction: EXE_RTTI
 // hkpWorld, hkpSimulationIsland, world, island, userData, name: CRASHLOGGER_PDB(59818@2026.10.24); members of hkpAction
-// GetVtable, VtableOf, rotation, points, impulse, axis, spinRate, gain, active, positionInLocal, positionInWorld, springValues, lastForce, positionInA, positionInB, restLength, onCompression, onExtension, constraintInstance, unk38, unk58, unk68, unk78, buffer, flag, a_flag: GUESS(low); only the class sizes matter to these functions
-// entity, entityA, entityB, strength, damping, applyCallbacks, rotationAxis, upAxis: GUESS(low)
+// GetVtable, VtableOf, unk30, unk38, unk40, unk50, unk54, unk58, unk60, unk64, unk68, unk70, unk74, unk78, unk7C, unk7D, unk80, buffer, flag, a_flag: GUESS(low); only the class sizes matter to these functions
 #pragma once
 
 #include "hkbNode.h"
@@ -37,11 +36,11 @@ public:
 
     static const void* GetVtable();
 
-    std::uint64_t entityA;       // 30
-    std::uint64_t entityB;       // 38
-    float         rotation[4];   // 40
-    float         strength;      // 50
-    float         damping;       // 54
+    std::uint64_t unk30;  // 30
+    std::uint64_t unk38;  // 38
+    float         unk40[4];  // 40
+    float         unk50;  // 50
+    float         unk54;  // 54
     std::uint64_t unk58;         // 58
 };
 static_assert(sizeof(hkpAngularDashpotAction) == 0x60, "hkpAngularDashpotAction size");
@@ -53,12 +52,12 @@ public:
 
     static const void* GetVtable();
 
-    std::uint64_t entityA;       // 30
-    std::uint64_t entityB;       // 38
-    float         points[2][4];  // 40
-    float         strength;      // 60
-    float         damping;       // 64
-    float         impulse[4];    // 68
+    std::uint64_t unk30;  // 30
+    std::uint64_t unk38;  // 38
+    float         unk40[2][4];  // 40
+    float         unk60;  // 60
+    float         unk64;  // 64
+    float         unk68[4];  // 68
     std::uint64_t unk78;         // 78
 };
 static_assert(sizeof(hkpDashpotAction) == 0x80, "hkpDashpotAction size");
@@ -70,12 +69,12 @@ public:
 
     static const void* GetVtable();
 
-    std::uint64_t entity;    // 30
+    std::uint64_t unk30;  // 30
     std::uint64_t unk38;     // 38
-    float         axis[4];   // 40
-    float         spinRate;  // 50
-    float         gain;      // 54
-    std::uint64_t active;    // 58
+    float         unk40[4];  // 40
+    float         unk50;  // 50
+    float         unk54;  // 54
+    std::uint64_t unk58;  // 58
 };
 static_assert(sizeof(hkpMotorAction) == 0x60, "hkpMotorAction size");
 
@@ -86,12 +85,12 @@ public:
 
     static const void* GetVtable();
 
-    std::uint64_t entity;               // 30
+    std::uint64_t unk30;  // 30
     std::uint64_t unk38;                // 38
-    float         positionInLocal[4];   // 40
-    float         positionInWorld[4];   // 50
-    float         springValues[8];      // 60
-    std::uint64_t applyCallbacks[2];    // 80
+    float         unk40[4];  // 40
+    float         unk50[4];  // 50
+    float         unk60[8];  // 60
+    std::uint64_t unk80[2];  // 80
 };
 static_assert(sizeof(hkpMouseSpringAction) == 0x90, "hkpMouseSpringAction size");
 
@@ -102,12 +101,12 @@ public:
 
     static const void* GetVtable();
 
-    std::uint64_t entity;           // 30
+    std::uint64_t unk30;  // 30
     std::uint64_t unk38;            // 38
-    float         rotationAxis[4];  // 40
-    float         upAxis[4];        // 50
-    float         strength;         // 60
-    float         damping;          // 64
+    float         unk40[4];  // 40
+    float         unk50[4];  // 50
+    float         unk60;  // 60
+    float         unk64;  // 64
     std::uint64_t unk68;            // 68
 };
 static_assert(sizeof(hkpReorientAction) == 0x70, "hkpReorientAction size");
@@ -119,16 +118,16 @@ public:
 
     static const void* GetVtable();
 
-    std::uint64_t entityA;            // 30
-    std::uint64_t entityB;            // 38
-    float         lastForce[4];       // 40
-    float         positionInA[4];     // 50
-    float         positionInB[4];     // 60
-    float         restLength;         // 70
-    float         strength;           // 74
-    float         damping;            // 78
-    bool          onCompression;      // 7C
-    bool          onExtension;        // 7D
+    std::uint64_t unk30;  // 30
+    std::uint64_t unk38;  // 38
+    float         unk40[4];  // 40
+    float         unk50[4];  // 50
+    float         unk60[4];  // 60
+    float         unk70;  // 70
+    float         unk74;  // 74
+    float         unk78;  // 78
+    bool          unk7C;  // 7C
+    bool          unk7D;  // 7D
 };
 static_assert(sizeof(hkpSpringAction) == 0x80, "hkpSpringAction size");
 
@@ -139,6 +138,6 @@ public:
 
     static const void* GetVtable();
 
-    std::uint64_t constraintInstance;  // 30
+    std::uint64_t unk30;  // 30
 };
 static_assert(sizeof(hkpConstraintChainInstanceAction) == 0x38, "hkpConstraintChainInstanceAction size");

@@ -9,8 +9,8 @@
 
 // Starts with no flags and the middle priority.
 TESRegionData::TESRegionData() :
-    unk08(false),
-    unk09(false),
+    flags(0),
+    unk09(0),
     priority(50)
 {
 }

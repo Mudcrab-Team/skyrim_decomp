@@ -21,6 +21,6 @@ CureEffect::CureEffect(Actor* a_caster, MagicItem* a_spell, Effect* a_effect, st
 CureEffect::CureEffect(Actor* a_caster, MagicItem* a_spell, Effect* a_effect, std::uint32_t a_unk94) :
     ActiveEffect(a_caster, a_spell, a_effect),
     unk90(0),
-    unk94(a_unk94)
+    unk94(static_cast<std::int32_t>(a_unk94))
 {
 }

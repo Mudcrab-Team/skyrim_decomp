@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; community headers).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// BSScaleformAllocatorPaged: EXE_RTTI; the function stands in its virtual table, in slot 6
+// BSScaleformAllocatorPaged: EXE_RTTI; the function stands in its virtual table, in slot 6; declared non-virtual here, because the other slots are not declared
 // Inner1172a90, inner, unk00, Function1172a90, Unk_00, Unk_01, Unk_02, Unk_03, Unk_04, Unk_05, Unk_06, a_unk1, a_unk2, a_unk3, a_unk4: STANDIN GUESS(low); the arguments are only passed on, their types are not known
 #pragma once
 

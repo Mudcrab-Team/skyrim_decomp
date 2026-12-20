@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // BGSProcedureSitSleepExecState: EXE_RTTI
 // unk08, unk10, unk18, unk20: GUESS(low)
-// SetFlag, value: STANDIN GUESS(low); its value is stored after the vtable pointer, which is what a member with its own constructor does in this compiler
+// SetFlag, value: STANDIN GUESS(low); a small member class with a constructor of its own; that it is a class and not a plain member is unproven
 #pragma once
 
 #include <cstddef>

@@ -4,6 +4,7 @@
 // BSDynamicLines, BSLines: EXE_RTTI
 // type: GUESS(low)
 // unk10, unk151, unk160, unk168, unk170: GUESS(low)
+// ClearedCount, value: STANDIN GUESS(low); a small member class with a constructor of its own; that it is a class and not a plain member is unproven
 // CreateObject, CreateStreamObject, a_size: GUESS(low); the image holds two equal factories, one of them registered with the stream loader
 #pragma once
 
@@ -12,6 +13,17 @@
 
 #include "bscore/MemoryManager.h"
 #include "gamebryo/nimain/NiObject.h"
+
+// A count that starts at zero.
+struct ClearedCount
+{
+    ClearedCount() :
+        value(0)
+    {
+    }
+
+    std::uint32_t value;  // 00
+};
 
 // The classes between this one and NiObject are left out: nothing here needs them.
 class BSLines : public NiObject
@@ -37,14 +49,7 @@ public:
         return MemoryManager::Instance().Allocate(a_size, 0, false);
     }
 
-    // Starts without a vertex buffer and records the geometry type.
-    BSDynamicLines() :
-        unk160(nullptr),
-        unk168(0),
-        unk170(0)
-    {
-        type = 13;
-    }
+    BSDynamicLines();
 
     // Builds an empty object.
     static NiObject* CreateObject();
@@ -53,7 +58,7 @@ public:
     static NiObject* CreateStreamObject();
 
     void*         unk160;  // 160
-    std::uint32_t unk168;  // 168
+    ClearedCount  unk168;  // 168
     std::uint64_t unk170;  // 170
 };
 static_assert(sizeof(BSDynamicLines) == 0x178, "the allocation size both factories request");

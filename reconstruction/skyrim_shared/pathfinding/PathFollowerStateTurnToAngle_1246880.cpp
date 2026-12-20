@@ -7,7 +7,7 @@
 // Adapted bodies: none.
 #include "PathFollowerStateTurnToAngle_1246880.h"
 
-// Starts with no angle to turn to.
+// Starts at the shared point, with the last member at the largest float.
 PathFollowerStateTurnToAngle::PathFollowerStateTurnToAngle() :
     unk08(0),
     unk0C(g_point20ced88),

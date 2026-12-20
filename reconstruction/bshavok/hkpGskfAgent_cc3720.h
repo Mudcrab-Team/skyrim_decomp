@@ -3,15 +3,15 @@
 // SPDX-License-Identifier: CC0-1.0
 // hkpGskfAgent, hkpGskBaseAgent: EXE_RTTI
 // unk08, unk40, a_bodyA, a_bodyB, a_manager: GUESS(low); the members are named by offset
-// hkpCdBody: GUESS(low)
-// ClearedCount, value: STANDIN GUESS(low); its value is stored after the vtable pointer, which is what a member with its own constructor does in this compiler
+// hkpCdBody: CRASHLOGGER_PDB(59818@2026.10.24)
+// ClearedCount, value: STANDIN GUESS(low); a small member class with a constructor of its own; that it is a class and not a plain member is unproven
 // hkpContactMgr: EXE_RTTI
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-struct hkpCdBody;
+class hkpCdBody;
 class hkpContactMgr;
 
 // A count that starts at zero.

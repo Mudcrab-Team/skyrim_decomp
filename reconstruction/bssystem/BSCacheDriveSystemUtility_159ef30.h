@@ -3,14 +3,14 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSCacheDriveSystemUtility: EXE_RTTI
 // unk08, unk10, unk18, unk19: GUESS(low)
-// BSSpinLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the member at 10 is a guess from its two separate stores
-// owningThread, lockCount: GUESS(low)
+// BSSpinLock, owningThread, lockCount: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); that the member at 10 is one is a guess
+// The shared bscore/BSSpinLock.h is not used: it leaves out the constructor and the volatile of the community class, and this constructor needs both.
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-// The engine's spin lock, unlocked. Other threads change both words, hence volatile.
+// The engine's spin lock, unlocked.
 struct BSSpinLock
 {
     BSSpinLock() :
@@ -19,8 +19,10 @@ struct BSSpinLock
     {
     }
 
+    // volatile: other threads change both words; the community class declares them so (include/RE/B/BSAtomic.h)
     volatile std::uint32_t owningThread;  // 00
-    volatile std::uint32_t lockCount;     // 04
+    // volatile: as above
+    volatile std::uint32_t lockCount;  // 04
 };
 
 

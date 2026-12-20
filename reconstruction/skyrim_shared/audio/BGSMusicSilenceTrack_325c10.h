@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; the image's run-time type information; the creator template from the sibling declarations; community declarations through the included headers).
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BGSMusicSilenceTrack, BGSMusicTrack, BSIMusicTrack: EXE_RTTI; named by the type descriptors of the creators and of the tables the constructors store
+// BGSMusicSilenceTrack, BGSMusicTrack, BSIMusicTrack: EXE_RTTI; named by the type descriptors of the creators and of the classes' virtual tables
 // trackStatus, duration, playTime, pauseTime: CRASHLOGGER_PDB(59818@2026.10.24); the layouts' members
 // unk10, a_size: GUESS(low)
 #pragma once

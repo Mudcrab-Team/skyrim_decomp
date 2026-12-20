@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; the image's run-time type information; the creator template from the sibling declarations; community declarations through the included headers).
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BGSProcedureTreeSequence, BGSProcedureTreeSimultaneous, BGSProcedureTreeStacked, IProcedureTreeItem: EXE_RTTI; named by the type descriptors of the creators and of the tables the constructors store
+// BGSProcedureTreeSequence, BGSProcedureTreeSimultaneous, BGSProcedureTreeStacked, IProcedureTreeItem: EXE_RTTI; named by the type descriptors of the creators and of the classes' virtual tables
 // BGSProcedureTreeBranch: EXE_RTTI STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the base whose constructor is called, with the 0x30-byte size of the community header
 // unk08, unk30, unk38, a_size: GUESS(low)
 #pragma once
@@ -33,7 +33,7 @@ public:
 };
 static_assert(sizeof(BGSProcedureTreeBranch) == 0x30, "BGSProcedureTreeBranch size");
 
-// Runs its children one after another.
+// A branch with no members of its own.
 class BGSProcedureTreeSequence : public BGSProcedureTreeBranch
 {
 public:
@@ -42,7 +42,7 @@ public:
 };
 static_assert(sizeof(BGSProcedureTreeSequence) == 0x30, "the allocation size the creator requests");
 
-// Runs its children at the same time.
+// A branch with two more fields.
 class BGSProcedureTreeSimultaneous : public BGSProcedureTreeBranch
 {
 public:
@@ -58,7 +58,7 @@ public:
 };
 static_assert(sizeof(BGSProcedureTreeSimultaneous) == 0x40, "the allocation size the creator requests");
 
-// Runs the first child that can run.
+// A branch with no members of its own.
 class BGSProcedureTreeStacked : public BGSProcedureTreeBranch
 {
 public:

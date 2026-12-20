@@ -10,7 +10,7 @@
 
 #include "bscore/BSReadWriteLock.h"
 
-// A path follower that another agent drives.
+// A path follower agent; what the state values mean is not known.
 class MovementAgentPathFollowerVirtual
 {
 public:

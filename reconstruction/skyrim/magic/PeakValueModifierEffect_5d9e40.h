@@ -26,7 +26,7 @@ public:
 };
 static_assert(sizeof(ValueModifierEffect) == 0x98, "ValueModifierEffect size");
 
-// A value modifier of which only the strongest counts.
+// A value modifier with one more member.
 class PeakValueModifierEffect : public ValueModifierEffect
 {
 public:

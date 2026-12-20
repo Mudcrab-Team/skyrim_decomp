@@ -27,7 +27,7 @@ struct NiPoint3
     float z;  // 08
 };
 
-// The point every request starts from.
+// The point this request starts from.
 extern const NiPoint3 g_point331c458;
 
 // The base; its own layout is not spelled out.
@@ -41,7 +41,7 @@ public:
 };
 static_assert(sizeof(PathingRequestFly) == 0x128, "PathingRequestFly size");
 
-// A path request that lands a flyer.
+// A flying path request with four more members.
 class PathingRequestFlyLand : public PathingRequestFly
 {
 public:

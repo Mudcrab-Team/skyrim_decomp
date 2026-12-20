@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; the release order follows the matched 0x453100 (reconstruction/unmapped/support/WarpDestinationArray453100_453100.cpp).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSTArray, BSTArrayHeapAllocator, BSTArrayBase, data, size, capacity: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSTSmartPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the release
+// CountedElement: STANDIN GUESS(low); an element that holds a counted pointer and one more word
 // BSIntrusiveRefCounted: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // object, held, refCount, unk08: GUESS(low)
 // Element585690, Element5fbfe0, Object11e9340, Object11e94a0: STANDIN GUESS(low); only the strides and the virtual destructors are known
@@ -89,12 +89,12 @@ struct Object11e94a0
     BSIntrusiveRefCounted counted;  // 08
 };
 
-// A pointer that owns one count of its object. The elements are 0x10 bytes wide.
+// An element of the other two arrays. It owns one count of its object.
 template <class T>
-struct BSTSmartPointer
+struct CountedElement
 {
     // Gives the count back and deletes the object when it was the last one.
-    ~BSTSmartPointer()
+    ~CountedElement()
     {
         T* held = object;
         // atomic: other threads release the same object

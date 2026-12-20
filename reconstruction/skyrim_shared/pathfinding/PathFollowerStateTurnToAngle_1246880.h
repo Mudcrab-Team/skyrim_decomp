@@ -28,7 +28,7 @@ struct NiPoint3
     float z;  // 08
 };
 
-// The point every state starts from.
+// The point this state starts from.
 extern const NiPoint3 g_point20ced88;
 
 // The base; its own layout is not spelled out.
@@ -41,7 +41,7 @@ public:
 };
 static_assert(sizeof(IPathFollowerState) == 0x8, "IPathFollowerState size");
 
-// A path follower that turns to an angle.
+// A state of a path follower.
 class PathFollowerStateTurnToAngle : public IPathFollowerState
 {
 public:

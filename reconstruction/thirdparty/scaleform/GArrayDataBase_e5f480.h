@@ -1,16 +1,16 @@
 // Source exposure: mixed (community headers and CommonLibSSE-NG src/RE/G/GMemory.cpp; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; Reserve follows the matched 0xcf7020 and 0xd36d40 (reconstruction/thirdparty/scaleform).
+// Code origin: adapted; GArrayDataBase::Reserve and the GArrayDefaultPolicy accessors are adapted from the community headers cited below and checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GMemoryHeap, GMemory, GArrayDefaultPolicy: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial copies holding only what Reserve uses
 // GMemoryHeap::Alloc, GMemoryHeap::Realloc, GMemoryHeap::Free, GMemoryHeap::AllocAutoHeap, UPInt: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GArrayDefaultPolicy::capacity, NeverShrinking, GetMinCapacity, GetGranularity, GetCapacity, SetCapacity, a_capacity: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GArrayDataBase, GArrayDataBase::Reserve, data, size, policy, a_heapAddr, a_newCapacity: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// AutoHeapAllocator, GlobalHeapAllocator: STANDIN GUESS(low); stand for the community's allocator base classes, with the statistics id the listing passes
+// AutoHeapAllocator, GlobalHeapAllocator: STANDIN GUESS(low); stand for the community's allocator base classes, with the statistics id as a parameter
 // AllocInfo, statId, a_statId, pGlobalHeap, Slot01 to Slot0D: GUESS(low)
 // Elemente5f480, Elemente679b0, Elemente67a50, Elemente67af0, Elementd6d580, Elemente2b370, unk00: STANDIN GUESS(low); only the element sizes are known
 // Allocator, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, info: GUESS(low); the slots are not known by name
 // a_info, a_newSize, a_oldPtr, a_ptr, a_size, a_this, gran, newCapacity: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Adapted bodies: the GArrayDefaultPolicy accessors NeverShrinking, GetMinCapacity, GetGranularity, GetCapacity and SetCapacity follow CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GArrayDefaultPolicy.h:16 to 21 (MIT). The same bodies also appear in powerof3/CommonLibSSE@654e55f (GPL-3.0). No code was adapted from the fork.
+// Adapted bodies: GArrayDataBase::Reserve is adapted from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GArrayDataBase.h:46 to 80 (GArrayDataBase::Reserve, MIT). The GArrayDefaultPolicy accessors NeverShrinking, GetMinCapacity, GetGranularity, GetCapacity and SetCapacity follow CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GArrayDefaultPolicy.h:16 to 21 (MIT). The same bodies also appear in powerof3/CommonLibSSE@654e55f (GPL-3.0). No code was adapted from the fork.
 #pragma once
 
 #include <cstdint>

@@ -5,7 +5,7 @@
 // unk08, unkA0, unkA4, unkA8, a_spell, a_effect: GUESS(low); the members are named by offset
 // a_caster: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor, MagicItem, Effect: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the three arguments pass through to the base
-// UnsetIndex, value: STANDIN GUESS(low); its value is stored after the vtable pointer, which is what a member with its own constructor does in this compiler
+// UnsetIndex, value: STANDIN GUESS(low); a small member class with a constructor of its own; that it is a class and not a plain member is unproven
 #pragma once
 
 #include <cstddef>

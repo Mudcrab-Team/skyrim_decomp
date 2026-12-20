@@ -1,5 +1,5 @@
 // Source exposure: mixed (community headers and CommonLibSSE-NG src/RE/G/GMemory.cpp; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; Reserve follows the matched 0xcf7020 and 0xd36d40 (reconstruction/thirdparty/scaleform).
+// Code origin: adapted; GArrayDataBase::Reserve and the GArrayDefaultPolicy accessors are adapted from the community headers cited below and checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0xd6d580 GArrayDataBase<Elementd6d580,GlobalHeapAllocator<2>>::Reserve
 // CI hash: 0xd6d580 ?Reserve@?$GArrayDataBase@UElementd6d580@@U?$GlobalHeapAllocator@$01@@@@QEAAXPEBX_K@Z
@@ -13,7 +13,7 @@
 // CI hash: 0xe67a50 ?Reserve@?$GArrayDataBase@UElemente67a50@@UAutoHeapAllocator@@@@QEAAXPEBX_K@Z
 // 0xe67af0 GArrayDataBase<Elemente67af0,AutoHeapAllocator>::Reserve
 // CI hash: 0xe67af0 ?Reserve@?$GArrayDataBase@UElemente67af0@@UAutoHeapAllocator@@@@QEAAXPEBX_K@Z
-// Adapted bodies: GArrayDataBase::Reserve is adapted from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GArrayDataBase.h:46 to 80 (GArrayDataBase::Reserve, MIT).
+// Adapted bodies: GArrayDataBase::Reserve is adapted from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GArrayDataBase.h:46 to 80 (GArrayDataBase::Reserve, MIT); the body stands in the header.
 #include "GArrayDataBase_e5f480.h"
 
 // The six arrays whose Reserve the image keeps out of line; the body is in the template.

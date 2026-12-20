@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CureEffect, ActiveEffect: EXE_RTTI
 // unk08, unk90, unk94, a_spell, a_effect, a_unk90, a_unk94: GUESS(low); the members are named by offset
+// a_unk90 and a_unk94 have the same size; their signedness is chosen only to tell the two constructors apart.
 // a_caster: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor, MagicItem, Effect: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the three arguments pass through to the base
 #pragma once

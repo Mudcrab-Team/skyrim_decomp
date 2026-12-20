@@ -8,10 +8,21 @@
 // CI hash: 0x1571190 ?CreateObject@BSDynamicLines@@SAPEAVNiObject@@XZ
 // 0x15717b0 BSDynamicLines::CreateStreamObject
 // CI hash: 0x15717b0 ?CreateStreamObject@BSDynamicLines@@SAPEAVNiObject@@XZ
+// 0x1571300 BSDynamicLines::BSDynamicLines
+// CI hash: 0x1571300 ??0BSDynamicLines@@QEAA@XZ
 // Adapted bodies: none.
 #include "BSDynamicLines_1571190.h"
 
 #include "bscore/AutoMemContext.h"
+
+// Starts empty, marked as its own geometry type.
+BSDynamicLines::BSDynamicLines() :
+    unk160(nullptr),
+    unk168(),
+    unk170(0)
+{
+    type = 13;
+}
 
 // Builds an empty object under its memory context.
 NiObject* BSDynamicLines::CreateObject()

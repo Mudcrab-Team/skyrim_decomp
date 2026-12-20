@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0xcc3720 hkpGskfAgent::hkpGskfAgent
-// CI hash: 0xcc3720 ??0hkpGskfAgent@@QEAA@AEBUhkpCdBody@@0PEAVhkpContactMgr@@@Z
+// CI hash: 0xcc3720 ??0hkpGskfAgent@@QEAA@AEBVhkpCdBody@@0PEAVhkpContactMgr@@@Z
 // Adapted bodies: none.
 #include "hkpGskfAgent_cc3720.h"
 

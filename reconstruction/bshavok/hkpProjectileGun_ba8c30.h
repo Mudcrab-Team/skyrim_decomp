@@ -3,8 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpProjectileGun, hkpFirstPersonGun: EXE_RTTI
 // unk08, unk48: GUESS(low); the members are named by offset
-// _data, _size, _capacityAndFlags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// hkArray: GUESS(low)
+// hkArray, _data, _size, _capacityAndFlags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// The shared bshavok/hkArray.h is not used: it has no constructor, and the compared body runs the empty start.
 #pragma once
 
 #include <cstddef>

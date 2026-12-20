@@ -7,13 +7,13 @@
 // Adapted bodies: none.
 #include "hkpSpringAction_ba3420.h"
 
-// Starts as a stiff spring that works both ways.
+// Sets the three numbers and the two flags to their defaults.
 hkpSpringAction::hkpSpringAction(hkpRigidBody* a_bodyA, hkpRigidBody* a_bodyB, std::uint64_t a_userData) :
     hkpBinaryAction(a_bodyA, a_bodyB, a_userData),
-    m_restLength(1.0F),
-    m_strength(1000.0F),
-    m_damping(0.1F),
-    m_onCompression(true),
-    m_onExtension(true)
+    unk70(1.0F),
+    unk74(1000.0F),
+    unk78(0.1F),
+    unk7C(true),
+    unk7D(true)
 {
 }

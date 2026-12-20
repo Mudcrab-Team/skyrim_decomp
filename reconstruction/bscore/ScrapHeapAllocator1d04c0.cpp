@@ -14,7 +14,7 @@
 #include "ScrapHeapAllocator1d04c0.h"
 
 // The scrap heap of the calling thread; sets the manager up first when that has not been done.
-static ScrapHeap* CurrentScrapHeap()
+inline ScrapHeap* CurrentScrapHeap()
 {
     if (g_memoryManagerState != 2) {
         g_memoryManager.SetUpOnce(&g_memoryManagerState);

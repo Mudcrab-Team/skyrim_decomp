@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; the image's run-time type information; the creator template from the sibling declarations; community declarations through the included headers).
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// CombatSearchLockData, PathingLockData, BSPathingLockData: EXE_RTTI; named by the type descriptors of the creators and of the tables the constructors store
+// CombatSearchLockData, PathingLockData, BSPathingLockData: EXE_RTTI; named by the type descriptors of the creators and of the classes' virtual tables
 // unk08, a_size: GUESS(low)
 #pragma once
 

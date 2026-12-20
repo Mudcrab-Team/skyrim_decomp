@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkbModifier, hkbReferencePoseGenerator: EXE_RTTI
-// GetVtable, enable, padModifier, skeleton, buffer, flag, a_flag: GUESS(low); only the class sizes matter to these functions
+// GetVtable, unk48, buffer, flag, a_flag: GUESS(low); only the class sizes matter to these functions
 #pragma once
 
 #include "hkbNode.h"
@@ -14,8 +14,7 @@ public:
 
     static const void* GetVtable();
 
-    bool          enable;       // 48
-    std::uint8_t  padModifier[7];  // 49
+    std::uint64_t unk48;  // 48
 };
 static_assert(sizeof(hkbModifier) == 0x50, "hkbModifier size");
 
@@ -27,6 +26,6 @@ public:
 
     static const void* GetVtable();
 
-    std::uint64_t skeleton;  // 48
+    std::uint64_t unk48;  // 48
 };
 static_assert(sizeof(hkbReferencePoseGenerator) == 0x50, "hkbReferencePoseGenerator size");

@@ -18,7 +18,7 @@ namespace
 {
 // The vtable of an object built in place on the stack; nothing is destroyed afterwards.
 template <class T>
-const void* VtableOf()
+inline const void* VtableOf()
 {
     alignas(16) std::uint8_t buffer[sizeof(T)];
     hkFinishLoadedObjectFlag flag;

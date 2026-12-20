@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // VectorGrowth1361d0, EmplaceReallocate, First, Last, End, first, last, end, a_where, a_value: STANDIN GUESS(low); a standard vector's three pointers and its grow-and-insert step
 // Function10ec50, Function10eda0, a_size: GUESS(low); named by address, the first allocates and the second reports a vector that is too long
-// Element1361d0, Element581e50, unk00: STANDIN GUESS(low); only the element sizes are known
+// Element1361d0, Element581e50: STANDIN GUESS(low); only the element sizes are known. Two enumerations stand for them, so that each vector has a type of its own
 // uninitialized_copy, allocator, deallocate: the C++ standard library
 // myFirst, myLast, myEnd, bytes, maxSize, newCapacity, newSize, newVec, oldCapacity, oldSize, whereOff: GUESS(low); after the names of the standard vector
 #pragma once

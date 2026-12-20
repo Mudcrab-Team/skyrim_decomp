@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; the release order follows the matched 0x7a4ce0 (reconstruction/skyrim/ai/movement/SmallArrayHolder7a4ce0_7a4ce0.cpp).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSTSmallArray, BSTSmallArrayHeapAllocator, BSTArrayBase, size, capacity, local, heap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Free, GetData, InlineBytes, unk00, unk04, array: GUESS(low)
+// Free, GetData, InlineBytes, unk00, unk04, unkA0, array: GUESS(low)
 // SmallArrayHoldercd27f0, SmallArrayHolder1246f40, SmallArrayHolder1247d70: STANDIN GUESS(low); the classes that own the arrays are not known
 #pragma once
 
@@ -75,4 +75,5 @@ public:
 
     std::uint8_t        unk00[0x18];  // 00
     BSTSmallArray<0x78> array;        // 18
+    std::uint64_t       unkA0;        // A0; not used here, the array of 0x1212bf0 holds these objects 0xA8 bytes apart
 };

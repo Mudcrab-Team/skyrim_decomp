@@ -60,7 +60,7 @@ public:
     void RegisterCollisionAgent(const AgentFuncs& a_funcs, hkpShapeType a_typeA, hkpShapeType a_typeB);  // callee at 0xb34770
 };
 
-// The queries every agent of a bounding volume tree answers alike; the Flipped ones take the two
+// The queries that the three bounding volume tree agents below share; the Flipped ones take the two
 // bodies in the other order.
 struct BVTreeAgentQueries
 {

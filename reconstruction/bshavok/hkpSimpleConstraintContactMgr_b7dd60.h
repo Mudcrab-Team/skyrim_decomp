@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; community headers).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// hkpSimpleConstraintContactMgr: EXE_RTTI; the function stands in its virtual table, in slot 14
+// hkpSimpleConstraintContactMgr: EXE_RTTI; the function stands in its virtual table, in slot 14; declared non-virtual here, because the other slots are not declared
 // Memberb7dd60, member, target, unk00, Functionb7dd60, a_unk1, a_unk2, a_unk3, a_unk4: STANDIN GUESS(low); the arguments are only passed on, their types are not known
 // Unk_00, Unk_01, Unk_02, Unk_03, Unk_04, Unk_05, Unk_06, Unk_07, Unk_08, Unk_09, Unk_0A, Unk_0B, Unk_0C, Unk_0D, Unk_0E, Unk_0F, Unk_10, Unk_11, Unk_12, Unk_13: GUESS(low); virtual table slots by number
 #pragma once

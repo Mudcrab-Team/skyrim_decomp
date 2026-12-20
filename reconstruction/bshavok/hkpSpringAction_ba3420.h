@@ -2,9 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // hkpSpringAction, hkpBinaryAction: EXE_RTTI
-// unk08, unk40, a_bodyA, a_bodyB, a_userData: GUESS(low); the members are named by offset
+// unk08, unk40, unk70, unk74, unk78, unk7C, unk7D, a_bodyA, a_bodyB, a_userData: GUESS(low); the members are named by offset
 // hkpRigidBody: EXE_RTTI
-// m_restLength, m_strength, m_damping, m_onCompression, m_onExtension: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -32,9 +31,9 @@ public:
     ~hkpSpringAction() override;
 
     std::uint8_t unk40[0x30];  // 40
-    float        m_restLength;  // 70
-    float        m_strength;  // 74
-    float        m_damping;  // 78
-    bool         m_onCompression;  // 7C
-    bool         m_onExtension;  // 7D
+    float        unk70;  // 70
+    float        unk74;  // 74
+    float        unk78;  // 78
+    bool         unk7C;  // 7C
+    bool         unk7D;  // 7D
 };

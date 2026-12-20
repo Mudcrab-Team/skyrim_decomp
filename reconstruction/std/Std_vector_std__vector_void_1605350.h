@@ -6,7 +6,7 @@
 
 #include <vector>
 
-// A vector of vectors of pointers; the pointer type is not known.
+// Names this unit only. The vector holds vectors of pointers; the pointer type is not known.
 struct Std_vector_std__vector_void_1605350
 {
 };

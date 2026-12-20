@@ -7,7 +7,7 @@
 #include <string>
 #include <vector>
 
-// A vector of strings; the element constructor is the callee at 0x10cbc0.
+// Names this unit only. The vector holds strings; their constructor is the callee at 0x10cbc0.
 struct Std_vector_std__string_10ca20
 {
 };
