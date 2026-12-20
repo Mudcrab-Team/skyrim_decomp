@@ -7,7 +7,9 @@
 
 namespace
 {
-    VMHandle ResolveEventHandle(const std::uint32_t& a_baseID, const std::uint16_t& a_uniqueID, bool& a_missing)
+    // Resolve one side of the change event to a handle; a zero unique ID falls back to the base form
+    // and reports a missing base.
+    inline VMHandle ResolveEventHandle(const std::uint32_t& a_baseID, const std::uint16_t& a_uniqueID, bool& a_missing)
     {
         if (a_uniqueID == 0) {
             const auto baseID = a_baseID;
@@ -18,6 +20,7 @@ namespace
     }
 }
 
+// Move script registrations, bindings and queued update events from the old handle to the new one.
 BSEventNotifyControl SkyrimVM::ProcessEvent(const TESUniqueIDChangeEvent* a_event,
     BSTEventSource<TESUniqueIDChangeEvent>*)
 {

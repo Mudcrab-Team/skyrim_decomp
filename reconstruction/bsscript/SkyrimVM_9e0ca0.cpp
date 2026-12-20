@@ -4,6 +4,11 @@
 // Adapted bodies: none
 #include "SkyrimVM_9e0ca0.h"
 
+// g_text_1992210: GUESS(low) STANDIN
+extern const char g_text_1992210[];
+// g_text_1992440: GUESS(low) STANDIN
+extern const char g_text_1992440[];
+
 inline void SkyrimVM::DumpOverstressedStacks()
 {
     if (debugInterface) {
@@ -19,7 +24,7 @@ inline void SkyrimVM::DumpOverstressedStacks()
             Update(0.0f);
             impl->UpdateTasklets(0.0f);
             if (ReadClockMilliseconds() - started > timeout) {
-                logger.PostMessage("error: VM timed out while waiting to freeze! Stacks will not be dumped.", 2);
+                logger.PostMessage(g_text_1992440, 2);
                 timedOut = true;
             }
         }
@@ -55,7 +60,7 @@ BSEventNotifyControl SkyrimVM::ProcessEvent(const BSScript::StatsEvent* a_event,
         }
 
         if (shouldDump) {
-            logger.PostMessage("Suspended stack count is over our warning threshold, dumping stacks:", 0);
+            logger.PostMessage(g_text_1992210, 0);
             DumpOverstressedStacks();
         }
     } else {

@@ -15,6 +15,7 @@ import time
 import tomllib
 import xml.etree.ElementTree as ET
 
+import pr_bot_deploy
 import repo_slug
 
 
@@ -22,6 +23,7 @@ SCRIPT = Path(__file__).resolve()
 ROOT = SCRIPT.parents[1]
 REPOSITORY = repo_slug.DEFAULT_SLUG
 DELAY = 30
+WATCH_MAIN_EVERY = 60  # seconds between looks at origin/main by an auto-deploying bot
 SHA = re.compile(r'[0-9a-f]{40}')
 LOGIN = re.compile(r'[a-zA-Z0-9][a-zA-Z0-9-]*')
 
@@ -189,8 +191,14 @@ def check(config, platform=sys.platform, run=subprocess.run, which=shutil.which)
         problems.append('the local Ghidra export configuration is missing')
     if not which('git', path=env.get('PATH')):
         problems.append('Git is missing from the service PATH')
-    if not any(which(cli, path=env.get('PATH')) for cli in ('codex', 'claude')):
-        problems.append('a reviewer CLI (codex or claude) is missing from the service PATH')
+    backend = env.get('SR_REVIEW_BACKEND', '').strip().lower() or 'codex'
+    if backend not in ('codex', 'claude', 'agy'):
+        problems.append(f'SR_REVIEW_BACKEND must be one of codex, claude, agy (got {backend!r})')
+    elif backend == 'codex':
+        if not any(which(cli, path=env.get('PATH')) for cli in ('codex', 'claude')):
+            problems.append('a reviewer CLI (codex or claude) is missing from the service PATH')
+    elif not which(backend, path=env.get('PATH')):
+        problems.append(f'reviewer CLI ({backend}) is missing from the service PATH')
     try:
         pin_identity(config.login, env, run)
     except ValueError as exc:
@@ -402,24 +410,38 @@ def start_command(config, env):
     if pin is not None and not SHA.fullmatch(pin):
         raise ValueError('the approved revision pin is invalid')
     if config.auto_deploy:
+        candidate = None
         try:
             git('fetch', '--quiet', 'origin', 'main')
             candidate = git('rev-parse', 'refs/remotes/origin/main')
             if candidate != pin:
-                subprocess.run([sys.executable, str(SCRIPT.with_name('pr_bot_deploy.py')), candidate],
-                               cwd=config.root, env=env, check=True, timeout=3900,
-                               stdout=sys.stdout, stderr=sys.stderr)
-                pin = config.pin.read_text(encoding='utf-8').strip()
-        except (OSError, subprocess.SubprocessError):
+                if pr_bot_deploy.needs_deploy(config.source, pin, candidate, git_bin=executable, env=env):
+                    timeout = pr_bot_deploy.dry_run_timeout_from_env(env) + 300
+                    subprocess.run([sys.executable, str(SCRIPT.with_name('pr_bot_deploy.py')),
+                                    '--allow-stale', candidate],
+                                   cwd=config.root, env=env, check=True, timeout=timeout,
+                                   stdout=sys.stdout, stderr=sys.stderr)
+                    pin = config.pin.read_text(encoding='utf-8').strip()
+                else:
+                    print(f'auto-deploy: {candidate[:10]} changes no bot/runtime files since {pin[:10]}; keeping pin',
+                          flush=True)
+        except (OSError, ValueError, subprocess.SubprocessError) as exc:
+            detail = f'{type(exc).__name__}: {exc}'
             if pin is None:
-                raise ValueError('auto-deploy failed before a revision could be approved') from None
-            print('auto-deploy failed; starting the previous approved revision', flush=True)
+                raise ValueError(f'auto-deploy failed before a revision could be approved ({detail})') from None
+            print(f'auto-deploy of {candidate or "origin/main"} failed ({detail}); '
+                  f'starting the previous approved revision {pin}', file=sys.stderr, flush=True)
     if pin is not None and not SHA.fullmatch(pin):
         raise ValueError('the approved revision pin is invalid')
     if pin is not None and pin != git('rev-parse', 'HEAD'):
         git('checkout', '--quiet', '--detach', pin)
-    return [sys.executable, str(config.source / 'tools/pr_bot.py'), '--poll', '--interval', '60',
+    argv = [sys.executable, str(config.source / 'tools/pr_bot.py'), '--poll', '--interval', '60',
             '--restart-after', '3600', '--restart-on', str(config.pin), '--root', str(config.root)]
+    if config.auto_deploy:
+        # The bot pins a new origin/main itself and drains onto it; the restart-time deploy above then finds the
+        # pin current instead of replaying before the first poll.
+        argv.extend(['--watch-main', str(WATCH_MAIN_EVERY)])
+    return argv
 
 
 def run_service(config, platform=sys.platform, sleep=time.sleep, run=subprocess.run, replace=os.execve):

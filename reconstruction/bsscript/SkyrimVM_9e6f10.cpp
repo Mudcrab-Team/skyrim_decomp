@@ -6,6 +6,7 @@
 
 #include <cmath>
 
+// Writes one wait's offset from the current time and its stack ID; an out-of-range offset is logged and replaced.
 std::uint32_t WaitSaveVisitor::WriteWait(const WaitEntry& a_entry)
 {
     std::uint8_t result = ok;
@@ -21,8 +22,9 @@ std::uint32_t WaitSaveVisitor::WriteWait(const WaitEntry& a_entry)
             offset = 1000;
         }
 
-        result = ok = (ok = storage->WriteOffset(offset) == 0) &&
-                       storage->WriteStackID(a_entry.stackID) == 0;
+        ok = storage->WriteOffset(offset) == 0;
+        ok = ok && storage->WriteStackID(a_entry.stackID) == 0;
+        result = ok;
     }
     return result != 0;
 }

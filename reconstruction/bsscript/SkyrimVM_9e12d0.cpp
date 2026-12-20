@@ -4,15 +4,20 @@
 // Adapted bodies: none
 #include "SkyrimVM_9e12d0.h"
 
+// g_text_1992270: GUESS(low) STANDIN
+extern const char g_text_1992270[];
+
 namespace
 {
-    const BSFixedString& GetAnimationEventName()
+    // The event name, built on first use.
+    inline const BSFixedString& GetAnimationEventName()
     {
-        static const ScriptEventName eventName("OnAnimationEventUnregistered");
+        static const ScriptEventName eventName(g_text_1992270);
         return eventName;
     }
 }
 
+// Send the unregistered-animation event to the handle's scripts when the form is a reference.
 void SkyrimVM::SendAnimationEventUnregistered(VMHandle a_handle, std::uint32_t a_formID, const BSFixedString& a_tag)
 {
     TESForm* form = LookupFormByID(a_formID);

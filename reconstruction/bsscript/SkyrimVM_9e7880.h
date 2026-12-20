@@ -80,8 +80,9 @@ public:
     virtual void QueueEvent(std::uint64_t a_handle, const BSFixedString& a_name, SleepStartDispatcher* a_arguments);
 };
 
-struct SkyrimVM
+class SkyrimVM
 {
+public:
     char unk000[0x210];  // 000
     ScriptVM* impl;      // 210
 };

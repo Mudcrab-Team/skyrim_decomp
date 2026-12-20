@@ -198,6 +198,8 @@ inline std::uint32_t BSTBinaryHeap<T, Compare, Allocator>::MoveDown(std::uint32_
             std::uint32_t child = left;
             if (left < array.QSize() - 1) {
                 // Take the right child when it should sit nearer the top than the left one.
+                // The two-element address array was found by experiment; no source-level reason
+                // for it is known (cookbook note 9eb820).
                 const std::uint32_t right = left + 1;
                 const T* const children[2] = { &array[left], &array[right] };
                 if (Compare()(*children[0], *children[1])) {

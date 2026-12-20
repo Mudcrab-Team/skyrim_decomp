@@ -225,11 +225,13 @@ def root_include_recipe(repo, recipe):
         raise SkeletonError(str(exc)) from None
 
 
-def contributor_files(repo, functions, cls, area, drafted_by, recipe, sources=None, code_origin=None):
+def contributor_files(repo, functions, cls, area, drafted_by, recipe, sources=None, code_origin=None, stem=None):
     """Adapt public declarations and contributor-owned packs to the ordinary unit renderer.
 
     Never consult internal queues, class exports or sibling indexes. Read community sources
     only at the approved immutable Git revisions. Existing reviewed headers remain untouched.
+    `stem` names the unit file when the caller chose a path (a new unit named with `--unit`); it defaults
+    to the class name, or the free-function name.
     """
     from declaration_kit import pinned_class, notice
     from header_index import advice
@@ -278,7 +280,7 @@ def contributor_files(repo, functions, cls, area, drafted_by, recipe, sources=No
             hints += advice(repo, cls, method, decl['slot'] if decl else None)
             if decl and facts.get(cls, {}).get('bases'):
                 hints += advice(repo, facts[cls]['bases'][0], method, decl['slot'])
-    stem = unit_stem(cls, functions[0]['rva'])
+    stem = stem or unit_stem(cls, functions[0]['rva'])
     unit = {'cls': cls, 'area': area, 'header': f'reconstruction/{area}/{stem}.h',
             'compiled': f'reconstruction/{area}/{stem}.cpp', 'brief': '', 'material': [],
             'task': {'task_id': f'contrib-{stem.lower()}', 'build_id': functions[0]['build_id'], 'recipe': recipe},
@@ -301,7 +303,7 @@ def load_unit(task_dir, repo=None):
         raise SkeletonError(f'{task_dir}: no readable task.json ({exc}); give a unit task directory, '
                             'not a group directory') from None
     compiled = task.get('compiled') or ''
-    m = re.fullmatch(r'reconstruction/((?:[a-z][a-z0-9_]*/)*[a-z][a-z0-9_]*)/((?:hk[a-z]{0,2})?[A-Z][A-Za-z0-9_]*)\.cpp', compiled)
+    m = re.fullmatch(r'reconstruction/((?:[a-z][a-z0-9_]*/)*[a-z][a-z0-9_]*)/((?:b?hk[a-z]{0,2})?[A-Z][A-Za-z0-9_]*)\.cpp', compiled)
     if not m:
         raise SkeletonError(f'{task_dir}/task.json: compiled must be reconstruction/<area>/<Class>.cpp')
     brief_path = task_dir / 'BRIEF.md'

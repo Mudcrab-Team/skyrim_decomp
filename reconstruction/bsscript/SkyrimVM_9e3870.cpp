@@ -4,12 +4,17 @@
 // Adapted bodies: none
 #include "SkyrimVM_9e3870.h"
 
+// g_text_1992580: GUESS(low) STANDIN
+extern const char g_text_1992580[];
+// g_text_1992590: GUESS(low) STANDIN
+extern const char g_text_1992590[];
+
 // Walks the queued line-of-sight checks round robin from the saved index, sends the gain or lost
 // event when the result changed, and removes one-shot checks after their event was sent.
 void SkyrimVM::ProcessQueuedLOSChecks()
 {
-    static ScriptEventName gainEvent("OnGainLOS");
-    static ScriptEventName lostEvent("OnLostLOS");
+    static ScriptEventName gainEvent(g_text_1992580);
+    static ScriptEventName lostEvent(g_text_1992590);
     constexpr std::uint32_t kScriptMemoryContext = 20;
     AutoMemContext context(kScriptMemoryContext);
 

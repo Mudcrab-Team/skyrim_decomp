@@ -8,6 +8,17 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00480000_o2.cpp:41883
 #include "include/9e21e0/SkyrimVM_9e21e0.h"
 
+// g_text_1992300: GUESS(low) STANDIN
+extern const char g_text_1992300[];
+// g_text_1992520: GUESS(low) STANDIN
+extern const char g_text_1992520[];
+// g_text_1992540: GUESS(low) STANDIN
+extern const char g_text_1992540[];
+// g_text_1992550: GUESS(low) STANDIN
+extern const char g_text_1992550[];
+// g_text_1992568: GUESS(low) STANDIN
+extern const char g_text_1992568[];
+
 namespace
 {
     constexpr std::uint32_t kScriptMemoryContext = 20;
@@ -42,7 +53,7 @@ void SkyrimVM::ReloadScripts(const ScriptReloadBatch& batch, bool preserveState)
 {
     MemoryContext context(kScriptMemoryContext);
     bool success = false;
-    logger.PostMessage("Starting script reload...", 0);
+    logger.PostMessage(g_text_1992520, 0);
 
     BSStorage* savedState = nullptr;
     if (preserveState) {
@@ -54,7 +65,7 @@ void SkyrimVM::ReloadScripts(const ScriptReloadBatch& batch, bool preserveState)
             Update(0.0f);
             impl->UpdateTasklets(0.0f);
             if (GetTickCount64Ms() - start > timeout) {
-                logger.PostMessage("error: VM timed out while waiting to freeze! Save will be bad.", 2);
+                logger.PostMessage(g_text_1992300, 2);
                 expired = true;
             }
         }
@@ -82,7 +93,7 @@ void SkyrimVM::ReloadScripts(const ScriptReloadBatch& batch, bool preserveState)
             machine->ReloadType(name);
             char message[1024];
             const auto* reloadedName = names.names[i].text;
-            FormatMessage(message, sizeof(message), "Reloaded %s", reloadedName);
+            FormatMessage(message, sizeof(message), g_text_1992540, reloadedName);
             impl->Trace(message, 0);
         }
         objectBindPolicy.RefreshBindings();
@@ -109,8 +120,8 @@ void SkyrimVM::ReloadScripts(const ScriptReloadBatch& batch, bool preserveState)
 
     delete savedState;
     if (!success) {
-        logger.PostMessage("Script reload FAILED", 2);
+        logger.PostMessage(g_text_1992550, 2);
     } else {
-        logger.PostMessage("Script reload SUCCESS", 0);
+        logger.PostMessage(g_text_1992568, 0);
     }
 }

@@ -1,6 +1,7 @@
 // Source exposure: mixed (pinned image listing; community declarations; 2013 map names).
 // Code origin: original reconstruction from the pinned image listing.
-// Adapted bodies: none known. The origin check reports AutoMemContext::AutoMemContext, AutoMemContext::~AutoMemContext as similar to the sibling bodies cited below (CC0-1.0); the unit was drafted from the pinned image listing, and no reuse of that body is known.
+// Adapted bodies: BSSpinLock::Unlock (CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp, MIT) inlined
+// The origin check reports AutoMemContext::AutoMemContext, AutoMemContext::~AutoMemContext as similar to the sibling bodies cited below (CC0-1.0); the unit was drafted from the pinned image listing, and no reuse of that body is known.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_005e0000_o2.cpp:27019
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00460000_o2.cpp:26311
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
@@ -19,9 +20,8 @@
 #include <cstdint>
 #include <intrin.h>
 
-class ScriptVariable
+struct ScriptVariable
 {
-public:
     ScriptVariable() : type(ScriptType::Tag::None), value(0) {}
     ~ScriptVariable() { ReleasePayload(); }
     void ReleasePayload();

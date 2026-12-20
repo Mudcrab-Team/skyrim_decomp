@@ -10,7 +10,7 @@
 
 #include <intrin.h>
 
-// Allocation and reset helpers, scope and release functions: GUESS(low)
+// Allocation and reset helpers, scope and release functions, FreeScriptMemory, ResetRegistrationDispatch, RegistrationService, gFragmentRegistrations, gFirstRegistrations, gSecondRegistrations, gThirdRegistrations, gAllocationContext_tls_0x768, AllocationContext: GUESS(low)
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 extern __declspec(thread) std::uint32_t gAllocationContext_tls_0x768;
 void FreeScriptMemory(void* object, std::size_t size) noexcept;

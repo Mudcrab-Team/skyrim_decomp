@@ -5,6 +5,13 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 #include "SkyrimVM_9dfc80.h"
 
+// g_text_19921d8: GUESS(low) STANDIN
+extern const char g_text_19921d8[];
+// g_text_19921e8: GUESS(low) STANDIN
+extern const char g_text_19921e8[];
+// g_text_19921f8: GUESS(low) STANDIN
+extern const char g_text_19921f8[];
+
 inline void SkyrimVM::SendAndRelayEvent(VMHandle a_handle, BSFixedString* a_event, BSScript::IFunctionArguments* a_args,
     ISendEventFilter* a_filter)
 {
@@ -22,9 +29,9 @@ BSEventNotifyControl SkyrimVM::ProcessEvent(const TESTrapHitEvent* a_event, BSTE
         return BSEventNotifyControl::kContinue;
     }
 
-    static ScriptEventName hit("OnTrapHit");
-    static ScriptEventName start("OnTrapHitStart");
-    static ScriptEventName stop("OnTrapHitStop");
+    static ScriptEventName hit(g_text_19921d8);
+    static ScriptEventName start(g_text_19921e8);
+    static ScriptEventName stop(g_text_19921f8);
 
     ScriptMemoryContext memoryContext;
     const auto* policy = impl->GetObjectHandlePolicy();

@@ -38,6 +38,7 @@ inline RegistrationGroup::~RegistrationGroup()
     freeSlots = {};
 }
 
+// Runs the teardown callback on every occupied entry, releases its payload, optionally frees the storage and resets the free counters.
 void NestedRegistrationTable::Clear(Teardown a_teardown, bool a_freeStorage)
 {
     auto entry = buckets;

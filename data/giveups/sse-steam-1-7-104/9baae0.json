@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x9baae0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Compared direct destination reads with staged reads",
+        "Tried alternate ordinary copy forms for staging",
+        "One permuter run found no behavior preserving improvement. The only distance gains narrowed the value being converted and were rejected.",
+        "Discarded the earlier higher scoring version with an unsupported conversion wrapper and an invented file member name."
+      ],
+      "still_differs": "The scalar read and subsequent form index update still differ.",
+      "suspected_cause": "The original read and conversion may need to be recovered together. See the open question about reloads during byte order conversion in pull request 1956 of this repository.",
+      "best_similarity": 75.37,
+      "similarity_basis": "aligned matching bytes",
+      "model": "gpt-6.2-sol",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/9baae0.cpp"
+      }
+    }
+  ]
+}

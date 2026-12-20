@@ -4,6 +4,9 @@
 // Adapted bodies: none
 #include "SkyrimVM_9e1ce0.h"
 
+// g_text_1992440: GUESS(low) STANDIN
+extern const char g_text_1992440[];
+
 // Dump running stacks only if the VM freezes before the timeout.
 void SkyrimVM::DumpRunningStacks()
 {
@@ -20,7 +23,7 @@ void SkyrimVM::DumpRunningStacks()
         Update(0.0f);
         impl->UpdateTasklets(0.0f);
         if (GetTickCount64Ms() - start > timeout) {
-            logger.PostMessage("error: VM timed out while waiting to freeze! Stacks will not be dumped.", 2);
+            logger.PostMessage(g_text_1992440, 2);
             expired = true;
         }
     }

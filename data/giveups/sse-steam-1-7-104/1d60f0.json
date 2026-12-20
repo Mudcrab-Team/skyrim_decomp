@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1d60f0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "a helper with early returns",
+        "a helper with one result variable",
+        "a created local copy",
+        "two returns",
+        "declare then assign",
+        "a trivially copyable handle",
+        "a by value create function in a ternary",
+        "a named return value form (one store per branch again)"
+      ],
+      "still_differs": "the target stores the handle once after the branches join, to one stack slot; ours stores it in each branch, 4 bytes shorter; forms with one store take two slots and a larger frame",
+      "suspected_cause": "an inline handle getter returning by value, then copied into the caller handle, sharing one slot; not found",
+      "best_similarity": 97.52,
+      "similarity_basis": "matched bytes of the best compare of the draft (first or second pass)",
+      "model": "claude-sonnet-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/1d60f0.cpp"
+      }
+    }
+  ]
+}

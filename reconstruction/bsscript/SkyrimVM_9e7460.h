@@ -65,5 +65,3 @@ public:
 int FormatSchedule(char* a_buffer, std::size_t a_size, const char* a_format, ...);
 extern const char g_hoursFormat[];
 extern const char g_secondsFormat[];
-extern const float g_hoursPerTick;
-extern const float g_secondsPerTick;

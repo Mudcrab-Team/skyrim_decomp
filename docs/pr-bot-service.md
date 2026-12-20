@@ -90,17 +90,61 @@ GitHub reports Maintain as `permission: write` with `role_name: maintain`, so
 Set `SR_BOT_SERVICE_CONFIG` or use `--config FILE` on every command to choose a
 different config file. The generated service captures the installation PATH. Set
 `extra_env.PATH` in the config to override it. Put any other environment settings
-in `[extra_env]`. An optional `low_disk_hook` runs before startup as a command
-and argument list.
+in `[extra_env]`, such as `SR_REVIEW_BACKEND` (`codex`, `claude`, or `agy`) and
+`SR_REVIEW_MODEL` (for example `gemini-4-neon-high` with `agy`; any model used
+for live acceptance must still be admitted in [verification.md](verification.md)).
+An optional `low_disk_hook` runs before startup as a command and argument list.
 
 To enable automatic deployment, use a clean separate source checkout and set
 `bot_source` to it and `auto_deploy = true`. For example, on any of the three OSes
 run `git clone https://github.com/Mudcrab-Team/skyrim_decomp.git .local/pr-bot/source`
-and set `bot_source = ".local/pr-bot/source"`. On startup the service tests a
-new revision in a disposable worktree, then updates its approved revision pin.
+and set `bot_source = ".local/pr-bot/source"`. On startup and while polling,
+the service checks `origin/main`, skips commits that change only reconstruction
+content, reports, charts or inventory data since the pinned revision, and tests
+any bot/tooling/policy change in a disposable worktree before updating its
+approved revision pin.
 The default replay selects ten recently updated PRs plus open heads with a
 saved bot error. Change `dry_run_sample` to adjust it. The replay refuses
-GitHub writes and paid work. A failed update keeps the previous approved revision.
+GitHub writes and paid work. It skips a PR whose head moved, that has to wait, or
+whose `gh` call hit a rate limit, 5xx, network error or timeout. Any other error
+fails it, as does a replay that skipped every PR. A failed update keeps the previous
+approved revision.
+
+One replay may take 3600 seconds. To change that limit, set `SR_BOT_DRY_RUN_TIMEOUT`
+to a positive number of seconds in `[extra_env]`. It applies to the replay at startup
+and to the replays the running bot makes.
+
+While it runs, a bot that has a pin file and a source checkout (`SR_BOT_SRC`, set by the service) also looks at
+`origin/main` every minute, whatever its command line says: the service wrapper runs from the operator's checkout
+and can be older than the bot it starts, so it cannot be what enables the watch. If the watch cannot run the
+log says `poll: NOT watching origin/main`, and an unreadable `origin/main` is logged once. A new
+head is replayed in the background and then pinned; the poll loop sees the pin change within a tick,
+takes no new PR, lets the running PRs finish and exits, and the service restarts it on the new revision.
+A merged bot fix therefore reaches the live bot in about two minutes when it is idle (one poll interval,
+the 30-second restart delay and startup), not at the next hourly restart. A head whose replay failed is not
+replayed again until `origin/main` moves, except that a head whose replay skipped every PR is replayed again
+after 10 minutes. The log says `auto-deploy: pinned ...`, `a new revision is pinned`
+and, after the restart, `running revision ...`; the time between the first and the last is the deploy latency.
+
+If a PR is still running after the drain timeout, the bot forces the exit. The default is the longest single
+stage plus 900 seconds (about 12 hours with the default settings). `pr_bot.py --poll --drain-timeout SECONDS`
+sets another limit when you start the bot yourself; the service does not pass it. The hourly
+`--restart-after` restart never drains: the bot keeps taking PRs and exits only when nothing is running.
+
+A PR the bot has finished with and that waits on its author (a conflict, a failed precheck, a leak or review
+finding, a missing self-review) gives its claim back, so the claim cap only counts PRs that need the bot; the log
+says `released N claim(s) on PRs waiting for their author`. The author's next push claims it again.
+
+Each bot sticky comment also carries a `<!-- pr-state ... -->` footer naming the head, outcome kind and bot
+revision. Before claiming an unassigned PR whose head is new to its local state, a running bot checks the live
+sticky from peer maintainer bots and adopts an already-settled or held status instead of claiming, re-running or
+replacing the comment. An older bot revision never overwrites a newer peer's sticky, and `write_sticky` leaves an
+identical peer sticky in place instead of posting a duplicate and minimizing the previous one.
+
+The bot also logs `gh calls in N min: ...` every ten minutes: GitHub calls by kind, per tick, and failures by
+cause. A failed call is classified from its own message (rate limit, secondary limit, 5xx, network, timeout, auth,
+client error) and the shared backoff follows the cause: seconds for a blip, minutes for an abuse limit, the reset
+time for an exhausted quota. A held self-review is looked at again only when its PR changes.
 
 The service logs to `.local/pr-bot/service.log`. The `status` command reports
 whether the service is loaded and running, the most recently recorded sticky

@@ -65,10 +65,11 @@ class WorktreeToolchainTests(unittest.TestCase):
         ctx.env['SR_MSVC'] = str(self.tmp / 'elsewhere')
         self.assertEqual(contrib.toolchain_root(ctx), self.tmp / 'elsewhere')
 
-    def test_nothing_anywhere_keeps_the_own_default(self):
+    def test_nothing_anywhere_installs_into_the_shared_store(self):
         shutil.rmtree(self.main / '.local/toolchains')
         ctx = self.ctx()
-        self.assertEqual(contrib.toolchain_root(ctx), ctx.private / 'msvc')
+        self.assertEqual(contrib.toolchain_root(ctx), (self.main / '.local/contrib/msvc').resolve())
+        self.assertEqual(contrib.private_wine_bin(ctx).parts[:len(ctx.shared.parts)], ctx.shared.parts)
         self.assertFalse(contrib.mac_wine_ready(ctx))
 
 
@@ -106,6 +107,40 @@ class CurrentTaskTests(unittest.TestCase):
             contrib.load_task(self.ctx, pick_current=True)
         for name in ('contrib-a', 'contrib-b', 'contrib-c'):
             self.assertIn(name, stopped.exception.message)
+
+    def add_task(self, name, rvas):
+        tdir = self.tmp / 'private/tasks' / name
+        tdir.mkdir(parents=True)
+        (tdir / 'task.json').write_text(json.dumps({
+            'task_id': name, 'compiled': f'reconstruction/forms/{name}.cpp',
+            'functions': [{'rva': f'0x{r:x}'} for r in rvas], 'contrib': {'practice': False}}))
+
+    def test_an_rva_in_two_tasks_picks_the_task_named_for_it(self):
+        # #2160: a consolidation copied 0x5d5aa0 into another task; the RVA's own task is the one meant.
+        self.add_task('contrib-actor-5d5aa0', [0x5d5aa0])
+        self.add_task('contrib-actor-671af0', [0x671af0, 0x5d5aa0])
+        (self.repo / 'reconstruction/forms/contrib-actor-5d5aa0.cpp').write_text('// 0x5d5aa0 void Actor::f()\n')
+        tdir, _task = contrib.load_task(self.ctx, '0x5d5aa0')
+        self.assertEqual(tdir.name, 'contrib-actor-5d5aa0')
+        self.assertIn('also in contrib-actor-671af0', self.ctx.log[-1])
+
+    def test_a_named_task_whose_unit_no_longer_claims_the_rva_is_a_tie(self):
+        # The consolidation moved the function: the task named for it is stale, so nothing is picked silently.
+        self.add_task('contrib-actor-5d5aa0', [0x5d5aa0])
+        self.add_task('contrib-actor-671af0', [0x671af0, 0x5d5aa0])
+        (self.repo / 'reconstruction/forms/contrib-actor-5d5aa0.cpp').write_text('// 0x5d5ab0 void Actor::g()\n')
+        with self.assertRaises(contrib.Stop) as stopped:
+            contrib.load_task(self.ctx, '0x5d5aa0')
+        self.assertIn('nothing was run', stopped.exception.message)
+
+    def test_a_tie_says_nothing_ran_and_how_to_name_one(self):
+        self.add_task('contrib-x-100', [0x200])
+        self.add_task('contrib-y-300', [0x200])
+        with self.assertRaises(contrib.Stop) as stopped:
+            contrib.load_task(self.ctx, '0x200')
+        self.assertIn('nothing was run', stopped.exception.message)
+        self.assertIn('contrib-x-100', stopped.exception.message)
+        self.assertIn('rerun the same command with the task name', str(vars(stopped.exception)))
 
     def test_task_started_in_this_worktree_is_preferred(self):
         path = self.ctx.private / 'tasks/contrib-a/task.json'

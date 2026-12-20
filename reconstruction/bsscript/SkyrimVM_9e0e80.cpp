@@ -5,6 +5,9 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 #include "SkyrimVM_9e0e80.h"
 
+// g_text_19920a0: GUESS(low) STANDIN
+extern const char g_text_19920a0[];
+
 inline void SkyrimVM::SendAndRelayEvent(VMHandle a_handle, BSFixedString* a_event, BSScript::IFunctionArguments* a_args,
     ISendEventFilter* a_filter)
 {
@@ -14,7 +17,7 @@ inline void SkyrimVM::SendAndRelayEvent(VMHandle a_handle, BSFixedString* a_even
 
 BSEventNotifyControl SkyrimVM::ProcessEvent(const TESPlayerBowShotEvent* a_event, BSTEventSource<TESPlayerBowShotEvent>*)
 {
-    static ScriptEventName eventName("OnPlayerBowShot");
+    static ScriptEventName eventName(g_text_19920a0);
     ScriptMemoryContext memoryContext;
     const auto* handlePolicy = impl->GetObjectHandlePolicy();
     const auto* object = g_player;

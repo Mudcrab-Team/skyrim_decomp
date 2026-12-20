@@ -11,6 +11,9 @@
 #include <cstdint>
 #include <intrin.h>
 
+// g_text_19929b8: GUESS(low) STANDIN
+extern const char g_text_19929b8[];
+
 using VMHandle = std::uint64_t;
 
 class BSFixedString
@@ -285,7 +288,7 @@ public:
 
     void Send(VMHandle a_handle)
     {
-        static ScriptEventName eventName("OnTrackedStatsEvent");
+        static ScriptEventName eventName(g_text_19929b8);
         ScriptMemoryScope memory(kScriptMemoryContext);
         vm->SendEvent(a_handle, eventName, this);
     }

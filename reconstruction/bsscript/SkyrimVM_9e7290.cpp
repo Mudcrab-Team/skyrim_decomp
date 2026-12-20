@@ -4,15 +4,11 @@
 // Adapted bodies: none
 #include "SkyrimVM_9e7290.h"
 
+// Writes one scheduled update: run-once flag, offset from the current time, interval and handle.
 std::uint32_t UpdateSaveVisitor::WriteUpdate(UpdateSchedule* const& a_update)
 {
-    std::uint8_t written;
-    if (!ok || !a_update) {
-        ok = false;
-        written = false;
-    } else {
-        ok = true;
-
+    ok = ok && a_update;
+    if (ok) {
         ok = storage->WriteFlag(a_update->single != 0);
         auto offset = static_cast<std::int32_t>(a_update->deadline - currentTime);
         if (maximumOffset && static_cast<std::uint32_t>(std::abs(offset)) > maximumOffset) {
@@ -27,15 +23,13 @@ std::uint32_t UpdateSaveVisitor::WriteUpdate(UpdateSchedule* const& a_update)
             offset = 1000;
         }
 
+        ok = ok && storage->WriteOffset(offset) == 0;
+        ok = ok && storage->WriteInterval(a_update->interval) == 0;
         const auto writeHandle = [&] {
-            ok = true;
             const auto* update = a_update;
             return handles->WriteHandle(storage, update->handle);
         };
-        written = ok && storage->WriteOffset(offset) == 0 &&
-            (ok = true, storage->WriteInterval(a_update->interval) == 0) &&
-            writeHandle();
-        ok = written;
+        ok = ok && writeHandle();
     }
-    return written;
+    return ok;
 }

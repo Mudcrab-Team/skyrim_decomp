@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x301580",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "a by value getter on the smart pointer",
+        "a raw handle copy with an out parameter",
+        "a derived smart pointer whose constructor does the lookup (exception layout matches)",
+        "an inline getter with a named return value (adds a guard flag)",
+        "a raw local copy of the pointer",
+        "a reference local for the extra data list"
+      ],
+      "still_differs": "the target keeps the looked up pointer in one callee saved register across a later call; ours reloads it from its stack slot two or three times, and the exception data differs",
+      "suspected_cause": "the original compiler knew the lookup does not keep the slot address (possibly whole program information), which a single unit cannot reproduce",
+      "best_similarity": 61.64,
+      "similarity_basis": "matched bytes of the best compare of the draft (first or second pass)",
+      "model": "claude-sonnet-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/301580.cpp"
+      }
+    }
+  ]
+}

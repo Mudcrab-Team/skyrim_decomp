@@ -1,11 +1,11 @@
 // Source exposure: mixed (pinned image listing and labelled declarations).
 // Code origin: original reconstruction; names and declarations as labelled.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: none
+// Adapted bodies: none in this header. The .cpp identifies PrintIntervals.
 // SkyrimVM, impl, queuedOnUpdateEventLock, queuedOnUpdateEvents, queuedOnUpdateGameEvents: CRASHLOGGER_PDB(59818@2026.10.24)
 // IVirtualMachine, IObjectHandlePolicy, GetObjectHandlePolicy, BSSpinLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// SkyrimVM::LogUpdateRegistrations, Trace, VirtualMachineRef, Acquire, machine, UpdateLogVisitor, UpdateLockGuard, owningThread, lockCount, refCount, gameTime, policy: GUESS(low)
-// UpdateRegistrationList, Visit, UpdateRegistration, entries, size, interval, handle, FormatHandle, FixedString, text, FormatInterval, g_hoursFormat, g_secondsFormat: GUESS(low)
+// SkyrimVM::LogUpdateRegistrations, Trace, VirtualMachineRef, Acquire, machine, IntervalReport, UpdateLockGuard, owningThread, lockCount, refCount, gameTime, policy: GUESS(low)
+// UpdateRegistrationList, PrintIntervals, UpdateRegistration, entries, size, interval, handle, FormatHandle, FixedString, text, FormatInterval, g_hoursFormat, g_secondsFormat: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -162,9 +162,9 @@ private:
     IVirtualMachine* machine; // 00
 };
 
-struct UpdateLogVisitor
+struct IntervalReport
 {
-    UpdateLogVisitor(const VirtualMachineRef& vm, bool gameTime) :
+    IntervalReport(const VirtualMachineRef& vm, bool gameTime) :
         vm(vm), gameTime(gameTime), policy(vm->GetObjectHandlePolicy())
     {}
 
@@ -187,7 +187,7 @@ extern const char g_secondsFormat[];
 class UpdateRegistrationList
 {
 public:
-    void Visit(const UpdateLogVisitor& visitor) const;
+    void PrintIntervals(const IntervalReport& visitor) const;
 
 private:
     UpdateRegistration** entries;

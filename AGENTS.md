@@ -1,12 +1,25 @@
 # Agent entry point
 
+This repository reconstructs functions of The Elder Scrolls V: Skyrim Special Edition 1.7.104
+(the build pinned in `builds/target.json`) as readable C++ that compiles to the same bytes. A
+function is done when it is `matched` under the rule in "Flow for everyone" below; everything
+else here protects that claim or keeps private inputs private.
+
 **Told only "go"** (or "start", "contribute", "help out"), with no internal role brief? You are an
 external contributor: follow [docs/go.md](docs/go.md) now.
 
-**External contributor:** follow [docs/contributing-agent.md](docs/contributing-agent.md) and
-[the contributor card](docs/contributor-card.md). Use `tools/contrib.py` on your own machine.
+**External contributor:** start with [docs/go.md](docs/go.md), the whole route (work in families:
+one claim, one PR per batch), and [the contributor playbook](docs/contributor-playbook.md), what
+earlier contributors learned. [docs/contributing-agent.md](docs/contributing-agent.md) and
+[the contributor card](docs/contributor-card.md) hold each tool's detail. Use `tools/contrib.py`
+on your own machine.
 Read the common publication and evidence rules below. Internal runners, queues and role briefs
 are not prerequisites for drafting or submitting a function.
+
+**Claim first (external contributors):** claim your functions with `tools/contrib.py claim` before
+you start. The PR must link that open claim (`Claim: #<issue>`), opened before the PR (and at least
+15 minutes older than the PR for multi-function PRs). A PR is not its own claim; the bot does not
+review one without a prior claim ([docs/go.md](docs/go.md), step 6).
 
 **Flow for everyone:** open a PR touching only `reconstruction/**`, `docs/cookbook-notes/**`, `data/giveups/**` and `drafts/**`; checks run (scope and leak scan,
 Windows CI-hash compile); the bot compares on a second host, makes one review and squash-merges.
@@ -22,7 +35,9 @@ Intake operators: [watcher runbook](docs/watcher.md) and [service setup](docs/pr
 
 Read `LEGAL.md`, `PROVENANCE.md` and `docs/clean-room.md` before research or publication.
 [The full acceptance specification](docs/verification.md) remains authoritative; the contributor
-card explains the local-pass boundary. Follow `docs/anti-eu-bureaucracy.md`. This repository is
+card explains the local-pass boundary. Follow `docs/anti-eu-bureaucracy.md`: process exists only
+where it prevents a false match or a leak, so when instructions are silent, take the cheapest
+option that keeps that floor, note it in one line and continue. This repository is
 independent of Mudcrab; never apply another checkout's build/cache instructions here.
 
 ## Keep private inputs private
@@ -35,8 +50,9 @@ independent of Mudcrab; never apply another checkout's build/cache instructions 
   (CC0 1.0 for the contributors' own work since `42baf49a`) may be reused in reconstructions, labelled
   `SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)`. The earlier pin `91e1b6e8` (label word `no-licence`)
   stays valid for merged units and is not rewritten. Upstream's Xbox 360 PDB-derived names and
-  Havok/Gamebryo material are not covered by CC0 and stay excluded (`docs/authorizations.md`, Notes;
-  `LEGAL.md`). The x64 ports of both siblings are described in `docs/sibling-x64.md`. The Fallout 3 decompilation
+  original Havok/Gamebryo SDK material are not covered by CC0 and stay excluded (`docs/authorizations.md`, Notes;
+  `LEGAL.md`). The siblings' own reconstructions in their Havok and Gamebryo folders are their contributors'
+  work and may be transplanted like any other sibling code, with the same `SIBLING(...)` label. The x64 ports of both siblings are described in `docs/sibling-x64.md`. The Fallout 3 decompilation
   `momusdigital/f3_decomp@f5bac1b5` (CC0-1.0) is handled the same way, labelled
   `SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)`. The anonymous private Fallout 4 sibling
   `fo4-private@1b765c70` is also permitted for game-code folders only, with author permission conditional on anonymity, labelled
@@ -87,7 +103,8 @@ The model ID can come from the result file alone.
 
 The PR bot, Reviewer subagents, maintainers, operators, their agents and manual reviewers all
 wait for a `ready` self-review for the current head. An older result counts only if every later
-commit stayed outside `reconstruction/` and `drafts/`. If the result is missing, stale or
+commit stayed outside `reconstruction/` and `drafts/`, or merged `main` without changing the PR's own files.
+If the result is missing, stale or
 `not-ready`, point the author to the command once and move on. Internal drafting agents follow
 the same rule before requesting review. Tooling- and docs-only PRs are exempt. Self-review is an
 author-run filter. Acceptance still requires a two-host byte match plus one admitted review.
@@ -122,7 +139,7 @@ measure on the single PR instead.
 - Mark a function `matched` only under the implemented matching gate and acceptance rule in
   `docs/verification.md`: byte match on two hosts plus one Reviewer
   approval, integration. Bootstrap CI checks only publication hygiene, metadata and site
-  generation; it does NOT compare against the game. The separate CI-hash job (docs/verification.md, "CI hash check as the second host") does compare compiled functions against published target hashes and counts as the second verifier host.
+  generation; it does not compare against the game. The separate CI-hash job (docs/verification.md, "CI hash check as the second host") does compare compiled functions against published target hashes and counts as the second verifier host.
 - A byte match is not yet readable source. [docs/code-rules.md](docs/code-rules.md) holds the code rules and
   the project profile; `python3 tools/check_code_rules.py --list <files>` reports a unit's findings. It is
   advisory and changes no gate.

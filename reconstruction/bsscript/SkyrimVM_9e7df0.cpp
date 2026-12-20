@@ -5,6 +5,7 @@
 // Adapted bodies: BSSpinLock::Lock and BSSpinLock::Unlock (CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp, MIT) inlined
 #include "SkyrimVM_9e7df0.h"
 
+// Takes the lock word when it is free.
 static inline bool TryAcquire(long& a_count)
 {
     // Atomic compare-exchange takes the free lock word.
@@ -31,6 +32,7 @@ private:
     unsigned attempts;
 };
 
+// Takes the queue lock: re-entry by the owner, otherwise spin with pauses, then yield until free.
 static inline void AcquireQueueLock(BSSpinLock& a_lock, std::uint32_t a_pauseAttempts = 0)
 {
     const auto thread = GetCurrentThreadId();
@@ -66,6 +68,7 @@ static inline void AcquireQueueLock(BSSpinLock& a_lock, std::uint32_t a_pauseAtt
     }
 }
 
+// Runs queued delay functors until the queue is empty or the time budget is spent.
 void SkyrimVM::DispatchFunctors(DelayFunctorQueue*& a_pending, DelayFunctorQueue*& a_deferred,
     BSSpinLock& a_lock, float a_budget)
 {

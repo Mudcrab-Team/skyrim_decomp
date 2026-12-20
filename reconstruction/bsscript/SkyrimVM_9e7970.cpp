@@ -4,6 +4,7 @@
 // Adapted bodies: none
 #include "SkyrimVM_9e7970.h"
 
+// Packs the sleep start and end times as the event's two float arguments.
 bool SleepStartArguments::CopyTo(ScriptArgumentList& a_arguments) const
 {
     a_arguments.Resize(2);

@@ -12,7 +12,7 @@ compare locally and open a pull request. Python 3.11+ standard library only; Lin
     ./sr compare            # compile with the pinned MSVC and run the comparator
     ./sr bind               # resolve bindings for the most recent compiled candidate
     ./sr preflight          # shared deterministic intake checks, before or after compare
-    ./sr submit [--dry-run] # checks, commit, push, pull request
+    ./sr submit [--dry-run] # feature branch only; check, commit, push, open or update a pull request
     ./sr feedback          # review feedback and failing checks on your open PRs
     ./sr release 0x<rva>    # give a claim back
     ./sr intake --base REF  # contributor-scope checks of a diff (CI, maintainers)
@@ -51,6 +51,7 @@ import struct
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 import urllib.error
 import urllib.parse
@@ -64,6 +65,7 @@ import repo_slug
 import attempt_progress
 import ready_queue
 import crashlogger_pdb
+import wine_env
 import cookbook_notes
 import giveup
 from local_paths import local_dir, local_path, main_checkout_local, main_worktree_local, no_sibling_names
@@ -84,8 +86,8 @@ MAX_UNIT_FILE_BYTES = 64 * 1024
 DEFAULT_RECIPE = 'reconstruction/recipes/msvc-19.16.27054-o2.json'
 # A matched function with a two-file unit, used by `setup` to prove the whole local chain works.
 SELF_TEST_RVA = 0xef8900
-UNIT_PATH = re.compile(r'reconstruction/((?:[a-z][a-z0-9_]*/)*[a-z][a-z0-9_]*)/((?:hk[a-z]{0,2})?[A-Z][A-Za-z0-9_]*)\.(h|cpp)')
-PLAIN_NAME = re.compile(r'((?:hk[a-z]{0,2})?[A-Z][A-Za-z0-9_]*)::(~?[A-Za-z_][A-Za-z0-9_]*)')
+UNIT_PATH = re.compile(r'reconstruction/((?:[a-z][a-z0-9_]*/)*[a-z][a-z0-9_]*)/((?:b?hk[a-z]{0,2})?[A-Z][A-Za-z0-9_]*)\.(h|cpp)')
+PLAIN_NAME = re.compile(r'((?:b?hk[a-z]{0,2})?[A-Z][A-Za-z0-9_]*)::(~?[A-Za-z_][A-Za-z0-9_]*)')
 FREE_NAME = re.compile(r'[A-Za-z_][A-Za-z0-9_]*')
 # A claim-time entry with no class: the bare RVA placeholder (tools/claimable.py).
 BARE_PLACEHOLDER = re.compile(r'Function[0-9a-f]+')
@@ -135,6 +137,9 @@ class Stop(Exception):
 
 # ------------------------------------------------------------------ context and output
 
+_UNSET = object()
+
+
 class Ctx:
     """Everything a command reads from its surroundings, so tests can substitute any of it."""
 
@@ -152,6 +157,7 @@ class Ctx:
         self.interactive = bool(interactive) and not as_json
         self.as_json, self.assume_yes = as_json, assume_yes
         self._private = Path(private) if private else None
+        self._main_local = _UNSET
         self.runner = runner or subprocess.run
         self._github = github
         self.log = []
@@ -169,6 +175,32 @@ class Ctx:
     @property
     def private(self):
         return self._private if self._private is not None else self.local / 'contrib'
+
+    @property
+    def shared_local(self):
+        """The private root that every checkout of this clone reuses.
+
+        Toolchains, the Wine prefix and the decompiler are large and identical across a clone's
+        linked worktrees, so a worktree resolves them to the main checkout's `.local` (found through
+        the git common directory) instead of building its own copy. SR_SHARED_DIR names another
+        root; SR_LOCAL_DIR already names the one store to use, so it wins over the main checkout.
+        """
+        override = self.env.get('SR_SHARED_DIR')
+        if override:
+            path = Path(override).expanduser()
+            return path if path.is_absolute() else self.repo / path
+        if self._private is not None or self.env.get('SR_LOCAL_DIR'):
+            return self.local
+        if self._main_local is _UNSET:
+            self._main_local = main_checkout_local(self.repo)
+        return self._main_local or self.local
+
+    @property
+    def shared(self):
+        """`contrib/` under `shared_local`: Wine prefix, compiler work, x64 index, decompiler."""
+        if self.env.get('SR_SHARED_DIR') or self._private is None:
+            return self.shared_local / 'contrib'
+        return self._private
 
     @property
     def windows(self):
@@ -215,6 +247,11 @@ class Ctx:
         paths = [(str(self.repo), '<repo>'), (home, '~')]
         if self._private is not None:
             paths.append((str(self._private), '<local>'))
+        try:
+            if self.shared_local != self.local:
+                paths.append((str(self.shared_local), '<local>'))
+        except Stop:
+            pass
         try:
             cfg = load_config(self)
         except Stop:
@@ -349,11 +386,14 @@ def find_function(data, rva):
     return None
 
 
-def function_table_rows(ctx):
-    """The private function table by RVA when this machine has one (SR_FUNCTION_TABLE or the analysis export)."""
+def function_table_rows(ctx, only=None):
+    """The private function table by RVA when this machine has one (SR_FUNCTION_TABLE or the analysis export).
+
+    `only` limits it to those RVAs, which is much cheaper to read.
+    """
     import claimable
     path = ctx.env.get('SR_FUNCTION_TABLE') or str(Path(ctx.repo) / '.local/analysis/functions.jsonl')
-    return claimable.load_table(path)
+    return claimable.load_table(path, only)
 
 
 def resolve_function(ctx, data, rva):
@@ -369,7 +409,7 @@ def resolve_function(ctx, data, rva):
     if rva not in sizes:
         return None
     return claimable.resolve_many(ctx.repo, data['target_build_id'], [rva],
-                                  function_table_rows(ctx), sizes=sizes).get(rva)
+                                  function_table_rows(ctx, {rva}), sizes=sizes).get(rva)
 
 
 def community_label(name_source):
@@ -417,10 +457,14 @@ def unit_files(repo, cls, area=None, index=None):
 
 
 def candidates(repo, data, claimed=(), max_size=None, readiness_facts=None, published=False, class_filter=None,
-               ready=None, symbol_map=None):
+               ready=None, symbol_map=None, hubs=None):
     """Unclaimed targets ordered by callee readiness, binding cautions, unlock rank (the ready queue's
     functions that unblock the most callers per byte first), size band, existing layout,
     advisory declaration readiness, blocked callers, size and RVA.
+
+    The ready queue's hubs (`hubs`, not ready but unblocking many callers per byte) come after the
+    unlock-ranked ready functions and before the other ready ones, in hub rank order; `hub_missing`
+    says how many of a hub's callees still need stand-in declarations.
 
     With `published`, functions of the target-hash list that have no inventory entry are included when
     their offered row names a class; they are made `mapped` when recorded (tools/claimable.py).
@@ -434,7 +478,7 @@ def candidates(repo, data, claimed=(), max_size=None, readiness_facts=None, publ
             if 'rva' in entry:
                 mapped.setdefault(entry['rva'], set()).add(name)
     folds = [set(group) for group in (symbol_map or {}).get('folds', [])]
-    ready = ready or {}
+    ready, hubs = ready or {}, hubs or {}
     units = unit_index(repo)
     pool = list(data['functions'])
     if published:
@@ -463,14 +507,17 @@ def candidates(repo, data, claimed=(), max_size=None, readiness_facts=None, publ
         rank, reason, cautions = readiness(fn, cls, method, headers[header],
                                           (readiness_facts or {}).get(fn['rva']), caution)
         callee_ready = fn['rva'] in ready and not caution
+        unlock_rank = (ready.get(fn['rva']) or {}).get('unlock_rank')
+        hub = None if callee_ready else hubs.get(fn['rva'])
+        tier = 0 if callee_ready and unlock_rank else 1 if hub and not caution else 2 if callee_ready else 3
         out.append({'rva': f'0x{fn["rva"]:x}', 'size': fn['size'], 'name': fn.get('name'),
                     'name_origin': fn.get('name_origin'), 'unit': cpp, 'unit_exists': has_unit,
                     'startable': bool(m and area), 'readiness_rank': rank, 'reason': reason,
                     'cautions': cautions, 'in_inventory': fn.get('owner') != 'claim-time',
                     'size_band': claimable.band(fn['size']), 'has_layout': bool(headers[header]),
-                    'callee_ready': callee_ready,
-                    '_key': (not m or area is None, not callee_ready, bool(caution),
-                             (ready.get(fn['rva']) or {}).get('unlock_rank', float('inf')),
+                    'callee_ready': callee_ready, 'hub_missing': len(hub.get('missing') or []) if hub else None,
+                    '_key': (not m or area is None, tier, bool(caution),
+                             unlock_rank or (hub or {}).get('hub_rank') or float('inf'),
                              claimable.band(fn['size']), not headers[header], rank,
                              -ready.get(fn['rva'], {}).get('blocks', 0), fn['size'], fn['rva'])})
     out.sort(key=lambda c: c.pop('_key'))
@@ -643,37 +690,42 @@ def pinned_hashes(repo, recipe=None):
 
 
 def toolchain_dirs(ctx, kind):
-    """Places a toolchain may live, in order: this checkout's private store (`contrib/<kind>`, then
-    `toolchains/<kind>*`), then the same two under the main checkout's .local when this is a linked
-    worktree, whose own ignored .local lacks what was set up once in the main one."""
+    """Places a toolchain may live, in order: this checkout's private store (`contrib/<kind>`), the
+    shared store every checkout of the clone reuses (`ctx.shared`), then `contrib/<kind>` and
+    `toolchains/<kind>*` under this `.local` and the main checkout's, whose own ignored `.local`
+    a linked worktree lacks."""
     bases = []
     try:
         bases.append(ctx.local)
     except Stop:
         pass
-    main = main_checkout_local(ctx.repo)
-    if main is not None and main not in bases:
-        bases.append(main)
-    out = [ctx.private / kind]
+    for extra in (ctx.shared_local, main_checkout_local(ctx.repo)):
+        if extra is not None and extra not in bases:
+            bases.append(extra)
+    out = [ctx.private / kind, ctx.shared / kind]
     for base in bases:
         for cand in [base / 'contrib' / kind, *sorted((base / 'toolchains').glob(kind + '*'))]:
             if cand not in out:
                 out.append(cand)
-    return out
+    return list(dict.fromkeys(out))
+
+
+def explicit_msvc(ctx):
+    return ctx.env.get('SR_MSVC') or load_config(ctx).get('msvc')
 
 
 def toolchain_candidates(ctx):
-    cfg = load_config(ctx)
-    explicit = ctx.env.get('SR_MSVC') or cfg.get('msvc')
+    explicit = explicit_msvc(ctx)
     return [Path(explicit)] if explicit else toolchain_dirs(ctx, 'msvc')
 
 
 def toolchain_root(ctx):
+    """The first candidate holding a compiler; else where one would be installed (the shared store)."""
     candidates = toolchain_candidates(ctx)
     for cand in candidates:
         if toolchain_bins(cand):
             return cand
-    return candidates[0]
+    return candidates[0] if explicit_msvc(ctx) else ctx.shared / 'msvc'
 
 
 def toolchain_bins(root):
@@ -778,6 +830,8 @@ def compile_unit(ctx, root, compiled, recipe_rel, out_dir, tool):
         raise Stop(UNIT, f'recipe flags: {problem}')
     env = unit_build.clean_env(ctx.env)
     env.update(VSLANG='1033', WINEDEBUG='-all')  # English /showIncludes notes; quiet Wine
+    if not ctx.windows:
+        wine_env.noninteractive(env)
     obj = out_dir / 'candidate.obj'
     if obj.exists():
         obj.unlink()
@@ -788,6 +842,8 @@ def compile_unit(ctx, root, compiled, recipe_rel, out_dir, tool):
         raise Stop(MISSING, f'compiler toolchain is {status}', f'{ctx.cli} setup')
     elif tool['flavour'] == 'wine':
         msvc = Path(tool['root'])
+        wine_env.harden_wrapper(msvc)
+        ensure_wine_prefix(ctx, env)
         wrapper = unit_build.wrapper_settings(msvc, env)
         if not same_file(wrapper['BINDIR'], tool['bin']):
             raise Stop(MISSING, 'the compiler wrapper selects a different toolset from the recipe pin',
@@ -1070,6 +1126,10 @@ class Offline(Exception):
     pass
 
 
+# The signed-in login only decides which open PRs count as "someone else's" in an advisory warning.
+USER_CACHE_SECONDS = 6 * 3600
+
+
 class GitHub:
     """Open issues and pull requests of the upstream repository, through `gh` when it is signed in,
     else the public REST API (read only); creating a claim without `gh` gives a prefilled link."""
@@ -1078,14 +1138,17 @@ class GitHub:
         self.ctx = ctx
         self.repo = ctx.env.get('SR_UPSTREAM') or UPSTREAM
         self._gh = None
+        self._gh_lock = threading.Lock()
 
     def gh(self):
-        if self._gh is None:
-            exe = self.ctx.which('gh')
-            ok = bool(exe) and self.ctx.run([exe, 'auth', 'status'], capture_output=True, text=True, timeout=20).returncode == 0
-            self._gh = exe if ok else False
-            if not ok:
-                self.ctx.say('GitHub: run gh auth login for automatic claims and higher API quota; browser/manual submission remains available.')
+        with self._gh_lock:
+            if self._gh is None:
+                exe = self.ctx.which('gh')
+                ok = bool(exe) and self.ctx.run([exe, 'auth', 'status'], capture_output=True, text=True,
+                                                timeout=20).returncode == 0
+                self._gh = exe if ok else False
+                if not ok:
+                    self.ctx.say('GitHub: run gh auth login for automatic claims and higher API quota; without it the claim checks use the small anonymous quota.')
         return self._gh or None
 
     def api(self, path):
@@ -1116,21 +1179,38 @@ class GitHub:
     # rather than silently treated as complete.
     MAX_PAGES = 100
 
+    # Timeline reads are independent calls of about a second each; this many run at once.
+    TIMELINE_WORKERS = 8
+    # A saved timeline result is reused while the issue's listed update time is unchanged and the result is
+    # younger than this. Comments and edits move the listed time; the one thing that does not is activity on a
+    # linked pull request, which only matters against the 24 h claim lapse.
+    TIMELINE_REUSE_SECONDS = 3600
+    TIMELINE_FIELDS = ('updated_at', 'claim_takeovers', 'claim_base_updated_at', 'claim_renewals')
+
     def open_items(self, refresh=False, *, build=None, entries=None):
         """Open issues and pull requests naming RVAs, optionally scoped to a pending claim."""
         wanted = batch_claims.ClaimIntervals(entries) if entries is not None else None
-        cache = self.ctx.private / 'claims-cache.json'
+        cache = self.ctx.shared / 'claims-cache.json'
+        saved = {}
+        if not self.ctx.env.get('SR_CONTRIB_OFFLINE'):
+            try:
+                saved = json.loads(cache.read_text())
+                if saved['repo'] != self.repo:
+                    saved = {}
+            except (OSError, ValueError, KeyError, TypeError):
+                saved = {}
         if wanted is None and not refresh and not self.ctx.env.get('SR_CONTRIB_OFFLINE'):
             if getattr(self, '_items', None) is not None:
                 return self._items
             try:
-                saved = json.loads(cache.read_text())
-                if saved['repo'] == self.repo and 0 <= time.time() - saved['fetched'] < batch_claims.TTL:
+                if 0 <= time.time() - saved['fetched'] < batch_claims.TTL:
                     self._items = batch_claims.ClaimIndex(saved['items'])
                     return self._items
-            except (OSError, ValueError, KeyError, TypeError):
+            except (KeyError, TypeError):
                 pass
-        items = []
+        reusable = saved.get('timelines') if wanted is None and isinstance(saved.get('timelines'), dict) else {}
+        now = time.time()
+        pending = []
         for page in range(1, self.MAX_PAGES + 1):
             batch = self.api(f'repos/{self.repo}/issues?state=open&per_page=100&page={page}')
             if page == self.MAX_PAGES and len(batch) == 100:
@@ -1142,29 +1222,121 @@ class GitHub:
                 if wanted is not None and (parsed['build_id'] not in (None, build)
                                            or not any(wanted.overlaps(a, b) for a, b in parsed['entries'])):
                     continue
-                it['updated_at'] = batch_claims.activity(self.api, self.repo, it)
-                items.append(batch_claims.parse_issue(it))
+                pending.append(it)
             if len(batch) < 100:
                 break
+        listed = {str(it['number']): it.get('updated_at') for it in pending}
+        todo = []
+        for it in pending:
+            old = reusable.get(str(it['number']))
+            if (isinstance(old, dict) and old.get('listed') == it.get('updated_at')
+                    and 0 <= now - old.get('at', 0) < self.TIMELINE_REUSE_SECONDS):
+                it.update(old['fields'])
+            else:
+                todo.append(it)
+        fresh = {}
+
+        def timeline(it):
+            had = set(it)
+            it['updated_at'] = batch_claims.activity(self.api, self.repo, it)
+            return {k: it[k] for k in self.TIMELINE_FIELDS if k == 'updated_at' or (k in it and k not in had)}
+
+        if len(todo) > 1:
+            from concurrent.futures import ThreadPoolExecutor
+            with ThreadPoolExecutor(max_workers=min(self.TIMELINE_WORKERS, len(todo))) as pool:
+                results = list(pool.map(timeline, todo))
+        else:
+            results = [timeline(it) for it in todo]
+        for it, fields in zip(todo, results):
+            fresh[str(it['number'])] = {'listed': listed[str(it['number'])], 'at': now, 'fields': fields}
+        items = [batch_claims.parse_issue(it) for it in pending]
         out = batch_claims.ClaimIndex(items)
         if wanted is not None:
             return out
         self._items = out
+        timelines = {n: v for n, v in {**reusable, **fresh}.items() if n in listed}
         try:
             cache.parent.mkdir(parents=True, exist_ok=True)
-            cache.write_text(json.dumps(dict(repo=self.repo, fetched=time.time(), items=items)))
+            tmp = cache.with_name(f'{cache.name}.{os.getpid()}.tmp')
+            tmp.write_text(json.dumps(dict(repo=self.repo, fetched=time.time(), items=items, timelines=timelines)))
+            os.replace(tmp, cache)
         except OSError:
             pass
         return out
+
+    def open_pr_files(self):
+        """Open PRs with the files they change, for the unit overlap warning.
+
+        One GraphQL call per 100 PRs; a PR with more files than one page is completed from the REST listing.
+        The result is kept for unit_overlap.TTL seconds on disk, so `next`, `claim` and `start` in a row share it.
+        """
+        import unit_overlap
+        if self.ctx.env.get('SR_CONTRIB_OFFLINE'):
+            raise Offline('offline mode (SR_CONTRIB_OFFLINE)')
+        if getattr(self, '_pr_files', None) is not None:
+            return self._pr_files
+        cache = self.ctx.shared / 'open-pr-files.json'
+        saved = unit_overlap.load_cache(cache, self.repo)
+        if saved is not None:
+            self._pr_files = saved
+            return saved
+        gh = self.gh()
+        if not gh:
+            raise Offline('gh is not signed in')
+        owner, name = self.repo.split('/', 1)
+        prs, after = [], None
+        for _ in range(self.MAX_PAGES):
+            argv = [gh, 'api', 'graphql', '-f', f'query={unit_overlap.QUERY}', '-f', f'owner={owner}',
+                    '-f', f'name={name}'] + (['-f', f'after={after}'] if after else [])
+            proc = self.ctx.run(argv, capture_output=True, text=True)
+            if proc.returncode != 0:
+                raise Offline(proc.stderr.strip()[:200] or 'GitHub did not answer')
+            rows, after = unit_overlap.parse_listing(json.loads(proc.stdout))
+            prs += rows
+            if after is None:
+                break
+        def complete(pr):
+            pr['files'], page = [], 1
+            while page <= 30:
+                rows = self.api(f'repos/{self.repo}/pulls/{pr["number"]}/files?per_page=100&page={page}')
+                pr['files'] += [row['filename'] for row in rows]
+                if len(rows) < 100:
+                    break
+                page += 1
+            pr['complete'] = True
+
+        partial = [pr for pr in prs if not pr['complete']]
+        if len(partial) > 1:
+            from concurrent.futures import ThreadPoolExecutor
+            with ThreadPoolExecutor(max_workers=min(self.TIMELINE_WORKERS, len(partial))) as pool:
+                list(pool.map(complete, partial))
+        else:
+            for pr in partial:
+                complete(pr)
+        self._pr_files = prs
+        unit_overlap.save_cache(cache, self.repo, prs)
+        return prs
 
     def user(self):
         cfg = load_config(self.ctx)
         if self.ctx.env.get('SR_GITHUB_USER') or cfg.get('github_user'):
             return self.ctx.env.get('SR_GITHUB_USER') or cfg['github_user']
+        saved = self.ctx.shared / 'github-user.json'
+        try:
+            known = json.loads(saved.read_text())
+            if known['login'] and 0 <= time.time() - known['at'] < USER_CACHE_SECONDS:
+                return known['login']
+        except (OSError, ValueError, KeyError, TypeError):
+            pass
         gh = self.gh()
         if gh:
             proc = self.ctx.run([gh, 'api', 'user', '-q', '.login'], capture_output=True, text=True)
             if proc.returncode == 0 and proc.stdout.strip():
+                try:
+                    saved.parent.mkdir(parents=True, exist_ok=True)
+                    saved.write_text(json.dumps({'login': proc.stdout.strip(), 'at': time.time()}))
+                except OSError:
+                    pass
                 return proc.stdout.strip()
         return None
 
@@ -1184,6 +1356,18 @@ class GitHub:
             return proc.stdout.strip().splitlines()[-1]
         raise Stop(NETWORK, 'gh issue create failed')
 
+    def edit_issue(self, number, title, body):
+        gh = self.gh()
+        if not gh:
+            raise Stop(NETWORK, 'editing an issue needs gh signed in', 'gh auth login')
+        if len(body) >= batch_claims.BODY_LIMIT:
+            raise Stop(USAGE, 'refusing issue body at or above 60,000 characters')
+        proc = self.ctx.run([gh, 'issue', 'edit', str(number), '--repo', self.repo, '--title', title,
+                             '--body-file', '-'], input=body, capture_output=True, text=True)
+        if proc.returncode != 0:
+            raise Stop(NETWORK, f'gh issue edit #{number} failed')
+        return True
+
     def new_issue_link(self, title, body):
         q = urllib.parse.urlencode({'template': 'claim.yml', 'title': title, 'body': body})
         return f'https://github.com/{self.repo}/issues/new?{q}'
@@ -1199,9 +1383,9 @@ class GitHub:
     def close(self, number, body):
         gh = self.gh()
         if gh:
-            self.ctx.run([gh, 'issue', 'close', str(number), '--repo', self.repo, '--comment', body],
-                         capture_output=True, text=True)
-            return True
+            proc = self.ctx.run([gh, 'issue', 'close', str(number), '--repo', self.repo, '--comment', body],
+                                capture_output=True, text=True)
+            return proc.returncode == 0
         return False
 
 
@@ -1217,6 +1401,9 @@ def claim_state(items, me, now=None):
     for it in items:
         if me and me in (it.get('assignees') or [it.get('author')]):
             mine.append(it)
+            continue
+        if it.get('pull_request'):
+            fresh.append(it)
             continue
         try:
             updated = datetime.fromisoformat(str(it.get('updated_at')).replace('Z', '+00:00'))
@@ -1314,6 +1501,16 @@ def task_files(ctx):
     return out
 
 
+def task_unit_claims(ctx, task, rva):
+    """Whether the task's compiled unit (with its header) exists here and still claims `rva`."""
+    unit = ctx.repo / task['compiled']
+    if not unit.is_file():
+        return False
+    header = unit.with_suffix('.h')
+    texts = [p.read_text(encoding='utf-8-sig', errors='replace') for p in (unit, header) if p.is_file()]
+    return rva in rva_headers.claimed_rvas(texts)
+
+
 def load_task(ctx, ident=None, pick_current=False):
     """The contributor task named by id, RVA or unit; the only one when none is named (with
     `pick_current`, the current one when several exist)."""
@@ -1331,10 +1528,22 @@ def load_task(ctx, ident=None, pick_current=False):
         pick = real or loaded
     if not pick:
         raise Stop(USAGE, 'no contributor task' + (f' for {ident}' if ident else ''), f'{ctx.cli} start 0x<rva>')
+    if len(pick) > 1 and ident and rva is not None:
+        # An RVA can sit in two tasks (a consolidation copied it into another unit); the task started for it is
+        # named after it, so that one is meant (#2160) while its unit still claims the RVA. A consolidation that
+        # moved the function leaves that task stale, so then it stays a tie; the choice is always said.
+        named = [(d, t) for d, t in pick if d.name.endswith(f'-{rva:x}') and task_unit_claims(ctx, t, rva)]
+        if len(named) == 1:
+            others = ', '.join(d.name for d, _ in pick if d != named[0][0])
+            ctx.say(f'using task {named[0][0].name} for 0x{rva:x}; also in {others} (name a task to use another)')
+            pick = named
     if len(pick) > 1:
         if pick_current and not ident:
             return pick_current_task(ctx, pick)
-        raise Stop(USAGE, 'several tasks: name one (' + ', '.join(d.name for d, _ in pick) + ')')
+        # Say that nothing ran: a verify loop read this exit as a failed compare of the RVA (#2160).
+        raise Stop(USAGE, 'nothing was run: several tasks fit' + (f' {ident}' if ident else '') + '; name one ('
+                   + ', '.join(d.name for d, _ in pick) + ')',
+                   f'rerun the same command with the task name, for example {pick[0][0].name}')
     return pick[0]
 
 
@@ -1514,12 +1723,21 @@ def private_wine_bin(ctx):
     for cand in toolchain_dirs(ctx, 'wine'):
         if (cand / tail / 'wine').is_file():
             return cand / tail
-    return ctx.private / 'wine' / tail
+    return ctx.shared / 'wine' / tail
+
+
+def wine_executable(ctx):
+    """The wine program this process will run, or None: the project's own on macOS, else PATH's."""
+    if ctx.platform == 'darwin':
+        b = Path(ctx.env.get('SR_WINE_BIN') or private_wine_bin(ctx))
+        return str(b / 'wine') if (b / 'wine').is_file() else None
+    return ctx.which('wine64') or ctx.which('wine')
 
 
 def apply_wine_env(ctx):
-    """Put this project's Wine first on PATH (macOS) and keep its prefix under .local/, so the
-    contributor's own ~/.wine is never touched."""
+    """Put this project's Wine first on PATH (macOS) and keep its prefix under the shared `.local/`
+    store, so the contributor's own ~/.wine is never touched and every worktree of one clone reuses
+    one prefix. WINEPREFIX in the environment wins; launches never open a Mono/Gecko installer."""
     if ctx.windows:
         return
     if ctx.platform == 'darwin':
@@ -1527,8 +1745,21 @@ def apply_wine_env(ctx):
         path = ctx.env.get('PATH', '')
         if (b / 'wine').is_file() and not path.startswith(str(b)):
             ctx.env['PATH'] = f'{b}{os.pathsep}{path}'
-    ctx.env.setdefault('WINEPREFIX', str(ctx.private / 'wineprefix'))
-    ctx.env.setdefault('WINEDEBUG', '-all')
+    ctx.env.setdefault('WINEPREFIX', str(ctx.shared / 'wineprefix'))
+    wine_env.noninteractive(ctx.env)
+
+
+def ensure_wine_prefix(ctx, env):
+    """Create the Wine prefix named by `env` once, before the first compile uses it (see tools/wine_env.py)."""
+    prefix = env.get('WINEPREFIX')
+    wine = wine_executable(ctx)
+    if not prefix or not wine or wine_env.prefix_ready(prefix):
+        return
+    ctx.say(f'creating the Wine prefix {prefix} (once, shared by every worktree of this clone; about 30 s)')
+    try:
+        wine_env.ensure_prefix(wine, prefix, env)
+    except (RuntimeError, TimeoutError) as exc:
+        raise Stop(MISSING, f'cannot create the Wine prefix: {exc}', f'{ctx.cli} doctor') from None
 
 
 def mac_wine_ready(ctx):
@@ -1541,7 +1772,7 @@ def install_mac_wine(ctx):
     SHA-256 and unpacked under .local/. Downloaded by this tool rather than by a browser or a cask,
     so it carries no quarantine flag and Gatekeeper never asks; nothing goes to /Applications."""
     import tarfile
-    dest = ctx.private / 'wine'
+    dest = ctx.shared / 'wine'
     dest.mkdir(parents=True, exist_ok=True)
     archive = dest / 'wine.tar.xz'
     if not archive.is_file() or sha256_file(archive) != MAC_WINE['sha256']:
@@ -1580,11 +1811,24 @@ def wanted_packages(ctx, tool):
     return want
 
 
+def source_clone_dir(ctx, rel):
+    """Where the clone at `rel` (a `.local/...` path) lives or should be made.
+
+    An existing clone, this worktree's or the main checkout's, is used as is. A first fetch lands in
+    the shared store, so it happens once per clone and every worktree finds it afterwards.
+    """
+    found = local_path(ctx.repo, rel, ctx.env)
+    parts = Path(rel).parts
+    if found.exists() or Path(rel).is_absolute() or parts[:1] != ('.local',) or ctx.env.get('SR_LOCAL_DIR'):
+        return found
+    return ctx.shared_local.joinpath(*parts[1:])
+
+
 def fetch_sources(ctx, sources=None):
     """Shallow clones of the pinned community naming sources, for the label and origin checks."""
     done = []
     for repo, (rel, rev, _lic) in (COMMUNITY_SOURCES if sources is None else sources).items():
-        dest = local_path(ctx.repo, rel, ctx.env)
+        dest = source_clone_dir(ctx, rel)
         if (dest / '.git').is_dir():
             head = git(ctx, 'rev-parse', 'HEAD', check=False, cwd=dest)
             if head == rev:
@@ -1606,7 +1850,7 @@ def fetch_x64_index(ctx):
     import x64_index
     try:
         pins = x64_index.load_pins(ctx.repo / 'data/x64-index.json')
-        dest = ctx.private / 'x64-index'
+        dest = ctx.shared / 'x64-index'
         got = []
         for game in sorted(pins['assets']):
             _path, fresh = x64_index.fetch(game, dest, pins)
@@ -1669,12 +1913,35 @@ def licence_url(vsman):
     return None
 
 
+# Windows Installer ignores LongPathsEnabled: `msiexec /a` fails (1603, Error 1304) once a file's full
+# path passes 259 characters (MAX_PATH less its terminator). On Windows vsdownload.py runs msiexec into
+# <dest>\unpack with the same relative layout it keeps. The longest file there is 213 characters: a
+# localized CommunicationBlockingContract .xml under Windows Kits\10\References, measured on an installed
+# pinned toolchain. That count misses the folders vsdownload.py deletes after unpacking, so a full system
+# SDK 10.0.26100 install was measured as well: also 213 under Windows Kits\10, 119 under Microsoft SDKs.
+MSI_MAX_PATH = 259
+SDK_LONGEST_RELATIVE_PATH = 213
+
+
+def check_unpack_path(ctx, dest):
+    """Stop before the 0.75 GB download when the SDK cannot unpack under `dest` on Windows (#1351)."""
+    unpack = os.path.abspath(Path(dest) / 'unpack')
+    longest = len(unpack) + 1 + SDK_LONGEST_RELATIVE_PATH
+    if ctx.windows and longest > MSI_MAX_PATH:
+        limit = MSI_MAX_PATH - 1 - SDK_LONGEST_RELATIVE_PATH - len(r'\unpack')
+        raise Stop(USAGE, f'the Windows SDK cannot unpack under {dest}: its longest file would have a '
+                   f'{longest}-character path, and Windows Installer stops at {MSI_MAX_PATH} even with long '
+                   f'paths enabled; nothing was downloaded',
+                   f'$env:SR_MSVC = "C:\\sr-msvc"; {ctx.cli} setup --accept-microsoft-license   '
+                   f'(any empty folder path of at most {limit} characters; setup records it)')
+
+
 def install_toolchain(ctx, accept):
     """The verifier recipe (see tools/verifier/recipe_pins.py) on this machine: msvc-wine at its
     pinned commit, the pinned VS 2017 15.9 manifest, toolset and SDK from Microsoft's servers, then
     the binaries checked against pinned.sha256. Resumable: finished steps are skipped."""
     pins = recipe_constants(ctx.repo)
-    work = ctx.private / 'toolchain-work'
+    work = ctx.shared / 'toolchain-work'
     work.mkdir(parents=True, exist_ok=True)
     src = work / 'msvc-wine'
     at_pin = (src / '.git').is_dir() and git(ctx, 'rev-parse', 'HEAD', check=False, cwd=src) == pins['MSVC_WINE_COMMIT']
@@ -1696,6 +1963,9 @@ def install_toolchain(ctx, accept):
             vsman.unlink()
             raise Stop(FAILED, 'the installer manifest does not match its pinned SHA-256; the recipe stops here '
                        '(tools/verifier/README.md, "Known limits of the recipe")')
+    dest = toolchain_root(ctx)
+    if not toolchain_bins(dest):
+        check_unpack_path(ctx, dest)  # before the licence and the 0.75 GB download
     url = licence_url(vsman)
     if not url:
         # Acceptance needs a licence a person can read; without a concrete link nothing is accepted.
@@ -1712,7 +1982,6 @@ def install_toolchain(ctx, accept):
                        licence=url)
         if input('Do you accept this licence? Type "yes": ').strip().lower() != 'yes':
             raise Stop(CONSENT, 'licence not accepted; no compiler installed')
-    dest = toolchain_root(ctx)
     common = [sys.executable, '-I', str(src / 'vsdownload.py'), '--manifest', str(vsman), '--major', '15',
               '--host-arch', 'x64', '--architecture', 'x64', '--with-default', 'no', '--with-msvc', 'yes',
               '--with-sdk', 'yes', '--sdk-version', pins['SDK_VERSION'], '--accept-license']
@@ -1732,6 +2001,7 @@ def install_toolchain(ctx, accept):
         proc = ctx.run(['bash', str(src / 'install.sh'), str(dest)], cwd=work)
         if proc.returncode != 0:
             raise Stop(FAILED, 'msvc-wine install.sh failed (see its output above)', f'{ctx.cli} doctor')
+    wine_env.harden_wrapper(dest)
     save_config(ctx, msvc=str(dest), microsoft_licence_accepted=True)
     return check_toolchain(ctx)
 
@@ -1781,17 +2051,17 @@ def install_second_toolchain(ctx, toolset, accept):
     if not ctx.windows and not ctx.which('msiextract'):
         raise Stop(MISSING, 'msiextract (msitools) is needed to unpack the compiler packages',
                    'install msitools (brew install msitools, or apt install msitools) and rerun')
-    dest = ctx.local / 'toolchains' / f'msvc-{toolset}'
+    dest = ctx.shared_local / 'toolchains' / f'msvc-{toolset}'
     if dest.exists():
         shutil.rmtree(dest)
     dest.parent.mkdir(parents=True, exist_ok=True)
     cmd = [sys.executable, '-I', str(ctx.repo / 'tools/verifier/vs2015_u2.py'), 'install', '--accept-license',
-           '--root', str(dest), '--sdk-from', pinned['root'], '--work', str(ctx.private / 'u2-work')]
+           '--root', str(dest), '--sdk-from', pinned['root'], '--work', str(ctx.shared / 'u2-work')]
     if not ctx.windows:
         cmd.append('--wrapper')
     ctx.say(f'reading the compiler packages from Microsoft into {dest} (about 16 MB read, about 1.5 GB on disk)')
     proc = ctx.run(cmd, capture_output=True, text=True)
-    shutil.rmtree(ctx.private / 'u2-work', ignore_errors=True)
+    shutil.rmtree(ctx.shared / 'u2-work', ignore_errors=True)
     if proc.returncode != 0:
         raise Stop(FAILED, 'the compiler install failed: ' + (proc.stderr or proc.stdout).strip()[-200:],
                    f'{ctx.cli} setup --toolchain {info["alias"]} --accept-vs2015-license   (resumes)')
@@ -1861,7 +2131,7 @@ def cmd_setup(ctx, args):
             step('wine', 'present', str(Path(ctx.env.get('SR_WINE_BIN') or private_wine_bin(ctx))))
         elif args.no_install:
             step('wine', 'skipped', f'would download {MAC_WINE["url"]}')
-        elif ctx.ask(f'Download Wine {MAC_WINE["version"]} (WineHQ build, about 185 MB) into {ctx.private / "wine"}?',
+        elif ctx.ask(f'Download Wine {MAC_WINE["version"]} (WineHQ build, about 185 MB) into {ctx.shared / "wine"}?',
                      '--yes'):
             install_mac_wine(ctx)
             step('wine', 'installed', str(private_wine_bin(ctx)))
@@ -1891,8 +2161,9 @@ def cmd_setup(ctx, args):
     if getattr(args, 'decompiler', True):
         import contrib_decompiler
         decompiler = contrib_decompiler.recommended_setup(ctx, args.no_install)
-        detail = (decompiler['reason'] + f'; run {ctx.cli} --yes setup later to retry'
-                  if decompiler['state'] == 'skipped' else
+        detail = (decompiler.get('reason', f'decompiler {decompiler["state"]}; see the private decompiler logs')
+                  + f'; run {ctx.cli} --yes setup later to retry'
+                  if decompiler['state'] in ('skipped', 'failed') else
                   f'private background analysis; rerun {ctx.cli} setup --no-self-test for progress')
         step('decompiler', decompiler['state'], detail)
     # 3. Community sources for the label and origin checks.
@@ -1988,7 +2259,85 @@ def run_self_test(ctx):
     return run_compare(ctx, task_id_for(PLAIN_NAME.fullmatch(fn['name']).group(1), practice=True), quiet=ctx.redact)
 
 
+def overlap_items(ctx, units):
+    """The open PRs by someone else that already change one of `units`; [] when none, or when GitHub cannot say.
+
+    Advice only, so a failed lookup is a short note, never an error.
+    """
+    import unit_overlap
+    units = sorted({u for u in units if u})
+    gh = ctx.github()
+    fetch = getattr(gh, 'open_pr_files', None)
+    if not units or fetch is None:
+        return []
+    try:
+        return unit_overlap.overlaps(fetch(), units, gh.user())
+    except (Offline, OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as exc:
+        if 'offline mode' not in str(exc):
+            ctx.say(f'unit overlap check skipped: {str(exc)[:120]}')
+        return []
+
+
+def background(fn, *args):
+    """Start `fn(*args)` on a thread; the returned callable waits for it and returns its value (or raises)."""
+    box = {}
+
+    def work():
+        try:
+            box['value'] = fn(*args)
+        except BaseException as exc:  # noqa: BLE001 - re-raised in the waiting thread
+            box['error'] = exc
+
+    thread = threading.Thread(target=work, daemon=True)
+    thread.start()
+
+    def wait():
+        thread.join()
+        if 'error' in box:
+            raise box['error']
+        return box['value']
+    return wait
+
+
+def prefetch_overlap_inputs(ctx):
+    """Warm the open-PR file list and the signed-in login that overlap_items reads; failures surface there."""
+    gh = ctx.github()
+    fetch = getattr(gh, 'open_pr_files', None)
+    try:
+        if fetch is not None:
+            fetch()
+        gh.user()
+    except (Offline, OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError):
+        pass
+
+
+def warn_unit_overlap(ctx, units):
+    """Say which open PRs already edit these units (see overlap_items); the items, for the JSON result."""
+    import unit_overlap
+    found = overlap_items(ctx, units)
+    for line in unit_overlap.warning_lines(found, ctx.cli):
+        ctx.say(line)
+    return found
+
+
+def claim_units(ctx, functions):
+    """The unit .cpp paths a claim's functions will be drafted in: the units that already claim them, else the
+    class's unit by name. Free functions without an existing unit have none."""
+    rvas = {f['rva'] for f in functions}
+    units = set().union(*unit_claims(ctx.repo, rvas).values()) if rvas else set()
+    index = None
+    for fn in functions:
+        owner, sep, _ = (fn.get('name') or '').rpartition('::')
+        if sep and PLAIN_NAME.fullmatch(f'{owner}::x'):
+            index = unit_index(ctx.repo) if index is None else index
+            cpp = unit_files(ctx.repo, owner, index=index)[2]
+            if cpp:
+                units.add(cpp)
+    return units
+
+
 def cmd_next(ctx, args):
+    prefetch = background(prefetch_overlap_inputs, ctx)  # the open-PR fetch overlaps the claims fetch below
     data = inventory(ctx.repo)
     claimed, online = set(), True
     try:
@@ -2021,14 +2370,25 @@ def cmd_next(ctx, args):
     symbols = readiness_symbol_map(ctx, data['target_build_id'])
     max_size = 64 if args.max_size is None and class_filter is None else args.max_size
     ready = [c for c in candidates(ctx.repo, data, claimed, max_size, facts, published=True,
-                                   class_filter=class_filter, ready=ready_queue.load_queue(ctx.repo), symbol_map=symbols)
+                                   class_filter=class_filter, ready=ready_queue.load_queue(ctx.repo), symbol_map=symbols,
+                                   hubs=ready_queue.load_hubs(ctx.repo))
              if c['startable']]
+    ready = exclude_source_claims(ctx.repo, ready)
     counts = {'claimable': len(ready), 'without_inventory_entry': sum(not c['in_inventory'] for c in ready),
               'under_64_bytes': sum(c['size_band'] == 0 for c in ready),
               '64_to_255_bytes': sum(c['size_band'] == 1 for c in ready),
               'with_existing_layout': sum(c['has_layout'] for c in ready),
-              'callee_ready': sum(c['callee_ready'] for c in ready)}
+              'callee_ready': sum(c['callee_ready'] for c in ready),
+              'hubs': sum(c['hub_missing'] is not None for c in ready)}
     rows = ready[:args.count]
+    shared = {}
+    prefetch()
+    for item in overlap_items(ctx, [c['unit'] for c in rows]):
+        for unit in item['units']:
+            shared.setdefault(unit, []).append(item)
+    for c in rows:
+        if c['unit'] in shared:
+            c['unit_overlap'] = [{'pr': i['pr'], 'url': i['url'], 'author': i['author']} for i in shared[c['unit']]]
     pdb = pdb_names(ctx)
     import pdb_facts
     ctx.say('claimable now: ' + ', '.join(f'{v} {k.replace("_", " ")}' for k, v in counts.items()))
@@ -2036,6 +2396,9 @@ def cmd_next(ctx, args):
         ctx.say(f'{c["rva"]:>10}  {c["size"]:>5} B  {c["name"]}  -> {c["unit"]}' + ('' if not c['unit_exists']
                                                                                    else '  (existing unit)')
                 + f'  — {c["reason"]}'
+                + (f'  [hub: not callee-ready, {c["hub_missing"]} unmatched callees need stand-ins]'
+                   if c['hub_missing'] is not None else '')
+                + ''.join(f'  [open PR #{i["pr"]} also edits this unit]' for i in c.get('unit_overlap', []))
                 + (f'  [pdb: {hint.name[:80]}]' if (hint := pdb and pdb.suggest(parse_rva(c['rva']))) else '')
                 + (f'  [{brief}]' if (brief := pdb_facts.brief(ctx.repo, parse_rva(c['rva']), c.get('name'))) else '')
                 + (f'  [{earlier}; `{ctx.cli} facts {c["rva"]}`]' if (earlier := giveup.brief(ctx.repo, c['rva'])) else ''))
@@ -2093,7 +2456,7 @@ def claim_selection(ctx, args, data):
         sizes = claimable.published_sizes(ctx.repo)
         if offered := missing.intersection(sizes):
             by_rva.update(claimable.resolve_many(ctx.repo, data['target_build_id'], offered,
-                                                function_table_rows(ctx), sizes=sizes))
+                                                function_table_rows(ctx, set(offered)), sizes=sizes))
     ordered = sorted(addresses)
     functions = []
     for address in ordered:
@@ -2144,7 +2507,140 @@ def giveup_notice(ctx, rvas, cap=10):
     return lines
 
 
+def claim_trim(ctx, args):
+    """Shrink one of your own claim issues to the functions you keep; the rest go back to the pool."""
+    number = args.trim
+    if getattr(args, 'classes', None) or getattr(args, 'ranges', None):
+        raise Stop(USAGE, '--trim keeps the RVAs you list; it does not take --class or --range',
+                   f'{ctx.cli} claim --trim {number} --list <rvas you ship>')
+    if not getattr(args, 'rva', None) and not getattr(args, 'lists', None):
+        raise Stop(USAGE, 'name the RVAs to keep (positional or --list FILE); an empty list file releases all of them',
+                   f'{ctx.cli} claim --trim {number} --list <rvas you ship>')
+    keep = {parse_rva(v) for v in (getattr(args, 'rva', None) or [])}
+    for file in getattr(args, 'lists', []) or []:
+        for line in Path(file).read_text().splitlines():
+            if line.strip() and not line.lstrip().startswith('#'):
+                keep.add(parse_rva(line.split()[0]))
+    gh = ctx.github()
+    if not gh.gh():
+        raise Stop(NETWORK, 'trimming a claim edits the issue and needs gh signed in', 'gh auth login')
+    try:
+        raw = gh.api(f'repos/{gh.repo}/issues/{number}')
+        me = gh.user()
+    except Offline as exc:
+        raise Stop(NETWORK, f'cannot read claim #{number} ({exc})', f'{ctx.cli} claim --trim {number} when online') from None
+    if 'pull_request' in raw or raw.get('state') != 'open':
+        raise Stop(USAGE, f'#{number} is not an open claim issue')
+    listing = batch_claims.parse_issue(raw)  # what the issue text lists, before takeovers
+    if not listing['build_id'] or not listing['entries']:
+        raise Stop(USAGE, f'#{number} holds no claim list')
+    if not me or me not in (listing['assignees'] or [listing['author']]):
+        raise Stop(USAGE, f'#{number} is not your claim; only its claimant can trim it')
+
+    def spell(rvas):
+        return ', '.join(f'0x{a:x}' for a in rvas[:20]) + (f' and {len(rvas) - 20} more' if len(rvas) > 20 else '')
+
+    build = listing['build_id']
+    held_listed = batch_claims.ClaimIntervals(listing['entries'])
+    outside = sorted(a for a in keep if a not in held_listed)
+    if outside:
+        raise Stop(USAGE, f'#{number} does not hold ' + spell(outside),
+                   f'keep only RVAs the claim lists: gh issue view {number}')
+    # The rewritten body is a fresh claim: it renews the issue even if it had lapsed. So it may keep only
+    # what is still yours, as `claim` would grant it: nothing taken over on this issue's timeline, and
+    # nothing another fresh claim or open pull request names.
+    if keep:
+        try:
+            batch_claims.activity(gh.api, gh.repo, raw)
+            index = gh.open_items(refresh=True)
+        except (Offline, RuntimeError) as exc:
+            raise Stop(NETWORK, f'cannot check the claims on #{number} ({exc})',
+                       f'{ctx.cli} claim --trim {number} when online') from None
+        taken = sorted(a for a in keep if any(x <= a < y for x, y in raw.get('claim_takeovers', [])))
+        if taken:
+            raise Stop(CLAIMED, f'#{number} no longer holds {spell(taken)}: another contributor took it over',
+                       f'leave it out of the list: {ctx.cli} claim --trim {number} --list <rvas you ship>')
+        rivals = {}
+        for a in sorted(keep):
+            others = [i for i in index.get(a, []) if issue_number(i.get('url')) != number]
+            fresh = claim_state(others, me)[1]
+            if fresh:
+                rivals[a] = fresh
+        if rivals:
+            raise Stop(CLAIMED, f'kept functions are claimed elsewhere: {describe_conflicts(rivals)}',
+                       f'leave them out of the list, or talk to their claimant; {ctx.cli} claim --trim {number} '
+                       '--list <rvas you ship>', claims=[i for its in rivals.values() for i in its])
+    listed = {f['rva'] for f in inventory(ctx.repo)['functions'] if f['build_id'] == build and f['rva'] in held_listed}
+    listed |= {a for a, b in listing['entries'] if b == a + 1}
+    released = sorted(listed - keep)
+
+    def read_back():
+        try:
+            return gh.api(f'repos/{gh.repo}/issues/{number}')
+        except Offline:
+            return None
+
+    # The local ledger changes only after GitHub is read back and shows the intended result: a refused
+    # write, a lost response or someone else's edit in between leaves the ledger as it was. GitHub offers
+    # no conditional issue update, so the read-back is the check; a rerun repeats the same idempotent edit.
+    retry = f'gh issue view {number}, then {ctx.cli} claim --trim {number} again if needed'
+    if not keep:
+        try:
+            gh.close(number, f'Released: none of the {len(released)} claimed functions shipped.')
+        except (OSError, subprocess.SubprocessError):
+            pass
+        after = read_back()
+        if after is None:
+            raise Stop(NETWORK, f'could not confirm whether #{number} closed; local claims kept', retry)
+        if after.get('state') != 'closed':
+            raise Stop(FAILED, f'#{number} is still open; closing it failed and local claims are kept', retry)
+        action = 'closed'
+    else:
+        plans = batch_claims.parts(build, [(a, a + 1) for a in sorted(keep)], batch_claims.git_json(ctx.repo), me)
+        if len(plans) != 1:
+            raise Stop(USAGE, 'the trimmed claim does not fit one issue')
+        title, text, _chunk = plans[0]
+        # A trimmed part of a split claim stays a part, so its siblings still read as one batch.
+        part = re.search(r' \(part [0-9]+ of [0-9]+\)$', raw.get('title') or '')
+        if part:
+            title += part.group(0)
+        failure = None
+        try:
+            gh.edit_issue(number, title, text)
+        except Stop as exc:
+            failure = exc
+        after = read_back()
+        if after is None:
+            raise Stop(NETWORK, f'could not confirm the trim of #{number}; local claims kept', retry)
+        now = batch_claims.parse_issue(after)
+        if sorted(now['entries']) != [(a, a + 1) for a in sorted(keep)] or after.get('state') != 'open':
+            if failure is not None:
+                raise failure
+            raise Stop(FAILED, f'#{number} does not list exactly the kept functions after the edit (changed '
+                       'elsewhere meanwhile?); local claims kept', retry)
+        action = 'trimmed'
+    claims = local_claims(ctx)
+    foreign = []
+    for a in released:
+        row = claims.get(f'0x{a:x}')
+        if row is None:
+            continue
+        if issue_number(row.get('url')) == number:
+            del claims[f'0x{a:x}']
+        else:
+            foreign.append(f'0x{a:x}')
+    if foreign:
+        ctx.say(f'kept {len(foreign)} local claim row(s) that point to another issue: ' + ', '.join(foreign[:10]))
+    if (ctx.private / 'claims.json').exists():
+        (ctx.private / 'claims.json').write_text(json.dumps(claims, indent=2, sort_keys=True) + '\n')
+    ctx.say(f'{action} #{number}: kept {len(keep)}, released {len(released)}')
+    return OK, {'claim': listing['url'], 'action': action, 'kept': len(keep),
+                'released': [f'0x{a:x}' for a in released], 'local_rows_kept': foreign}, f'{ctx.cli} next'
+
+
 def cmd_claim(ctx, args):
+    if getattr(args, 'trim', None) is not None:
+        return claim_trim(ctx, args)
     config = load_config(ctx)
     try:
         model = agent_identity.resolve(getattr(args, 'model', None) or config.get('model'),
@@ -2158,6 +2654,9 @@ def cmd_claim(ctx, args):
         save_local_claims(ctx, addresses, dict(record, model=model))
     data = inventory(ctx.repo)
     functions, entries = claim_selection(ctx, args, data)
+    shared = warn_unit_overlap(ctx, claim_units(ctx, functions))
+    extra = {'unit_overlap': [{'pr': i['pr'], 'url': i['url'], 'author': i['author'], 'units': i['units']}
+                              for i in shared]} if shared else {}
     build = functions[0]['build_id']
     addresses = [f['rva'] for f in functions]
     first = addresses[0]
@@ -2170,7 +2669,7 @@ def cmd_claim(ctx, args):
                        f'{ctx.cli} claim 0x{first:x} when online, or --offline-ok to start unclaimed')
         save_claim(addresses, {'status': 'unpublished', 'url': None})
         ctx.say('WARNING: claim recorded locally only; others cannot see it. Run claim again when online.')
-        return OK, {'rva': f'0x{first:x}', 'claim': 'unpublished'}, f'{ctx.cli} start 0x{first:x}'
+        return OK, {**{'rva': f'0x{first:x}', 'claim': 'unpublished'}, **extra}, f'{ctx.cli} start 0x{first:x}'
     if getattr(args, 'github_user', None):
         save_config(ctx, github_user=args.github_user)
     me = gh.user()
@@ -2213,7 +2712,7 @@ def cmd_claim(ctx, args):
     if mine and ranges_covered and all(any(it in mine for it in index.get(address, [])) for address in addresses):
         save_claim(addresses, {'status': 'published', 'url': mine[0]['url']})
         ctx.say(f'already yours: {mine[0]["url"]}')
-        return OK, {'rva': f'0x{first:x}', 'claim': mine[0]['url']}, f'{ctx.cli} start 0x{first:x}'
+        return OK, {**{'rva': f'0x{first:x}', 'claim': mine[0]['url']}, **extra}, f'{ctx.cli} start 0x{first:x}'
     public = batch_claims.git_json(ctx.repo)
     # Offered functions are not in the inventory yet, so the claimed addresses count as well.
     known = sorted({f['rva'] for f in data['functions'] if f['build_id'] == build} | set(addresses))
@@ -2249,14 +2748,14 @@ def cmd_claim(ctx, args):
         ctx.say('gh is not signed in; file these issues, then run claim again:')
         for link in links:
             ctx.say(link)
-        return OK, {'rva': f'0x{first:x}', 'claim': 'link-only', 'link': links[0], 'links': links}, 'file the issues and run claim again'
+        return OK, {**{'rva': f'0x{first:x}', 'claim': 'link-only', 'link': links[0], 'links': links}, **extra}, 'file the issues and run claim again'
     for it in stale:
         for offset in range(0, len(entries), 500):
             markers = '\n'.join(f'<!-- skyrim-claim-takeover-v1 0x{a:x}-0x{b:x} -->'
                                 for a, b in entries[offset:offset + 500])
             gh.comment(it['number'], f'Taking over overlapping functions after 24 hours without activity. '
                        f'New claim: #{issue_number(urls[0])}.\n' + markers)
-    return OK, {'rva': f'0x{first:x}', 'claim': urls[0], 'claims': urls}, f'{ctx.cli} start 0x{first:x}'
+    return OK, {**{'rva': f'0x{first:x}', 'claim': urls[0], 'claims': urls}, **extra}, f'{ctx.cli} start 0x{first:x}'
 
 
 def cmd_release(ctx, args):
@@ -2271,7 +2770,8 @@ def cmd_release(ctx, args):
         me = gh.user()
         for it in gh.open_items().get(rva, []):
             if len(it.get('entries', [])) > 1 or any(b > a + 1 for a, b in it.get('entries', [])):
-                ctx.say(f'batch #{it["number"]}: edit its scope on GitHub or close the whole issue to release it')
+                ctx.say(f'batch #{it["number"]}: release functions from it with '
+                        f'{ctx.cli} claim --trim {it["number"]} --list <rvas to keep>')
                 continue
             if it['author'] == me and not it['pull_request'] and gh.close(it['number'], f'Released: {reason}'):
                 closed.append(it['url'])
@@ -2289,9 +2789,70 @@ def cmd_release(ctx, args):
         (f'{ctx.cli} submit --notes-only --dry-run' if filed else f'{ctx.cli} next')
 
 
+def giveup_model(credit):
+    """The model ids of a `--drafted-by "<person>, assisted by <model>"` credit, joined with `+`.
+
+    A give-up record's `model` holds ids only (giveup.LABEL refuses the comma of the credit), so the
+    person is dropped; a credit without "assisted by" is kept whole, as before.
+    """
+    import drafter_claim
+    text = str(credit or '').strip()
+    if assisted := drafter_claim.ASSISTED.search(text):
+        text = assisted.group(1)
+    text = re.sub(r'\.(\s+\S.*)?$', '', text).strip()
+    parts = [p for p in re.split(r'\s*(?:,|\+|\band\b)\s*', text) if p]
+    return '+'.join(parts)[:60] or 'unknown'
+
+
+# The basis a measured score is recorded under, by the progress metric that produced it (#2163): only an
+# alignment is "aligned matching bytes"; the fallback counts exact and by-reference bytes, a different measure.
+MEASURED_BASIS = {'aligned_matching_bytes': 'aligned matching bytes of the last compare',
+                  'compared_code_bytes': 'compared code bytes of the last compare'}
+UNVERIFIED = giveup.UNVERIFIED
+
+
+def aligned_receipts(measured):
+    """[(basis, matching, total, percent)] for the last compare's aligned matching bytes and the task's best."""
+    if measured.get('metric') != 'aligned_matching_bytes' or not measured.get('total'):
+        return []
+    total = measured['total']
+    out = [(MEASURED_BASIS['aligned_matching_bytes'], measured['value'], total,
+            round(100 * measured['value'] / total, 2))]
+    if isinstance(measured.get('best'), int) and measured['best'] != measured['value']:
+        out.append(('best aligned matching bytes over the task compares', measured['best'], total,
+                    round(100 * measured['best'] / total, 2)))
+    return out
+
+
+def explicit_basis(score, basis, receipts):
+    """The basis to record for a typed `--best-similarity`, or a Stop when it contradicts the measurement.
+
+    A basis naming another measure (shape similarity, byte coverage) is kept as given. A basis that claims
+    aligned matching bytes, or none at all, must agree with a measured aligned score of this RVA when there is
+    one (any of the measurements in `receipts`); with no measurement it is recorded as unverified.
+    """
+    if basis is not None and not giveup.ALIGNED_BASIS.search(basis):
+        return basis
+    if receipts:
+        for label, _value, _total, percent in receipts:
+            if abs(percent - score) <= giveup.SCORE_SLACK:
+                return basis or label
+        measured = '; '.join(dict.fromkeys(f'{label}: {value} of {total} ({percent:g}%)'
+                                           for label, value, total, percent in receipts))
+        raise Stop(USAGE, f'--best-similarity {score:g} contradicts the measured score ({measured}); drop '
+                   '--best-similarity to record the measured value, or name the other measure with --similarity-basis')
+    if basis is not None and basis.endswith(UNVERIFIED):
+        basis = basis[:-len(UNVERIFIED)]
+    given = (basis or 'explicit value') + UNVERIFIED
+    if len(given) > 80:
+        raise Stop(USAGE, f'--similarity-basis is too long to be marked unverified; keep it under '
+                   f'{80 - len(UNVERIFIED)} characters')
+    return given
+
+
 def file_giveup(ctx, rva, args):
     """Write the give-up record for a released function from the arguments and the task's last compare."""
-    similarity, model = None, None
+    similarity, model, basis, receipts = None, None, None, []
     source = getattr(args, 'draft_from', None)
     explicit_score = getattr(args, 'best_similarity', None)
     distance = getattr(args, 'best_distance', None)
@@ -2304,21 +2865,26 @@ def file_giveup(ctx, rva, args):
                 measured = (last.get('progress') or {}).get(f'0x{rva:x}') or {}
                 if measured.get('total'):
                     similarity = round(100 * measured['value'] / measured['total'], 2)
+                    basis = MEASURED_BASIS.get(measured.get('metric'), 'compared bytes of the last compare')
+                # Every task that measured this RVA is a receipt: one without a measurement must not
+                # erase another's, and a score from either task's compare agrees with the measurement.
+                receipts += aligned_receipts(measured)
                 model = last.get('model')
     config = load_config(ctx)
     model = model or config.get('model') or config.get('drafted_by') or 'unknown'
     rec = dict(category=args.category, tried=args.tried or [], still_differs=args.still_differs or '',
-               suspected_cause=args.suspected_cause or '', model=str(model)[:59], harness=harness_label(ctx.cli),
+               suspected_cause=args.suspected_cause or '', model=giveup_model(model), harness=harness_label(ctx.cli),
                lane='contributor', best_code=dict(kind='note', ref=args.note) if args.note else dict(kind='none'))
     if distance is not None:
         rec['best_distance'] = distance
     elif explicit_score is not None:
         rec['best_similarity'] = explicit_score
-        if basis := getattr(args, 'similarity_basis', None):
-            rec['similarity_basis'] = basis
+        if given := explicit_basis(explicit_score, getattr(args, 'similarity_basis', None),
+                                   [] if source else receipts):
+            rec['similarity_basis'] = given
     elif similarity is not None:
         rec['best_similarity'] = similarity
-        rec['similarity_basis'] = 'aligned matching bytes of the last compare'
+        rec['similarity_basis'] = basis
     try:
         path, added = giveup.add(ctx.repo, f'0x{rva:x}', {k: rec[k] for k in giveup.KEYS if k in rec},
                                  draft_from=source, draft_declarations=getattr(args, 'draft_declarations', None))
@@ -2480,32 +3046,58 @@ def pdb_warnings(ctx, task, root):
 
 def unit_claims(root, rvas):
     """Find source units that claim any of the requested RVAs."""
+    import claim_index
     import pdb_types
     paths = None
     if rvas and (root / '.git').exists():
-        addresses = '|'.join(f'{rva:x}' for rva in sorted(rvas))
-        scan = subprocess.run(['git', 'grep', '-ilz', '--untracked', '-E',
-                               rf'0x0*({addresses})([^[:xdigit:]]|$)',
-                               '--', ':(glob)reconstruction/**/*.cpp', ':(glob)reconstruction/**/*.h',
-                               ':(exclude)reconstruction/generated/crashlogger_pdb/**'],
-                              cwd=root, capture_output=True)
-        if scan.returncode in (0, 1):
-            paths = [root / path for path in scan.stdout.decode('utf-8').split('\0') if path]
+        try:
+            paths = claim_index.search(root, rvas)
+        except (OSError, subprocess.SubprocessError):
+            paths = None
     if paths is None:
-        paths = (root / 'reconstruction').rglob('*')
+        paths = {p: None for p in (root / 'reconstruction').rglob('*')}
     found = {}
-    for path in paths:
+    for path, hit in paths.items():
+        path = Path(path)
         if path.suffix not in ('.cpp', '.h'):
             continue
+        path = root / path if not path.is_absolute() else path
         unit = path.with_suffix('.cpp').relative_to(root).as_posix()
         if pdb_types.is_generated(unit) or not UNIT_PATH.fullmatch(unit):
             continue
         if path.suffix == '.h' and not (root / unit).is_file():
             continue
-        source = path.read_text(encoding='utf-8-sig', errors='replace')
-        for rva in rva_headers.claimed_rvas([source]) & rvas:
+        if hit is None:
+            hit = rva_headers.claimed_rvas([path.read_text(encoding='utf-8-sig', errors='replace')]) & rvas
+        for rva in hit:
             found.setdefault(rva, set()).add(unit)
     return found
+
+
+def exclude_source_claims(root, rows):
+    """Rows whose RVA no source unit claims yet; an accepted unit can lag progress.json (#2064)."""
+    if not rows:
+        return rows
+    claimed = unit_claims(root, {parse_rva(row['rva']) for row in rows})
+    return [row for row in rows if parse_rva(row['rva']) not in claimed]
+
+
+def start_claim_conflicts(ctx, fns, build):
+    """{rva: fresh claim items} for claims by other people, or None when GitHub cannot be asked."""
+    addresses = [fn['rva'] for fn in fns]
+    gh = ctx.github()
+    try:
+        index = gh.open_items(build=build, entries=[(address, address + 1) for address in addresses])
+        me = gh.user()
+    except Offline:
+        return None
+    items = []
+    for address in addresses:
+        for it in index.get(address, []):
+            if it not in items:
+                items.append(it)
+    _mine, fresh, _stale = claim_state(items, me)
+    return claim_conflicts(index, fresh, addresses)
 
 
 def practice_unit(root, rvas):
@@ -2524,10 +3116,29 @@ def practice_unit(root, rvas):
 def start_unit(ctx, stem, rvas, args, claimed_unit):
     import pdb_types
 
+    from lint_reconstruction import FREE_FUNCTION_PREFIX
+    import unit_paths
+
     requested = getattr(args, 'unit', None)
     if requested and (not UNIT_PATH.fullmatch(requested) or not requested.endswith('.cpp')
-                      or pdb_types.is_generated(requested) or not (ctx.repo / requested).is_file()):
-        raise Stop(USAGE, '--unit must be an existing reconstruction .cpp path')
+                      or pdb_types.is_generated(requested)):
+        raise Stop(USAGE, '--unit must be a reconstruction .cpp path (an existing unit, or a new one '
+                   'under an area from tools/unit_paths.py)')
+    if requested and not (ctx.repo / requested).is_file():
+        # A new unit: start writes it (header and source), so its folder must be one a unit may live in.
+        if args.practice:
+            raise Stop(USAGE, f'{requested} does not exist; practice works on accepted units only')
+        folder = Path(requested).parent.relative_to('reconstruction').as_posix()
+        if not unit_paths.area_accepted(folder):
+            raise Stop(USAGE, f'--unit {requested} would create a unit in {folder!r}, which is not an area in '
+                       'tools/unit_paths.py (for example skyrim/ai)')
+        # The lint rules read a unit's class from its file name: <Class>.cpp, <Class>_<hex>.cpp for a split
+        # unit, FreeFunction_<hex>.cpp for free functions.
+        named = Path(requested).stem
+        free = stem.startswith(FREE_FUNCTION_PREFIX)
+        if not re.fullmatch(rf'{FREE_FUNCTION_PREFIX}[0-9a-f]+' if free else rf'{re.escape(stem)}(?:_[0-9a-f]{{3,8}})?', named):
+            raise Stop(USAGE, f'a new unit for {stem} must be named {FREE_FUNCTION_PREFIX + "<rva>" if free else stem}.cpp'
+                       + ('' if free else f' (or {stem}_<hex>.cpp)') + f', not {named}.cpp')
     claims = unit_claims(ctx.repo, rvas) if not args.practice else {}
     claimants = set().union(*claims.values())
     if claims and not set.intersection(*claims.values()):
@@ -2610,6 +3221,8 @@ def start(ctx, args, quiet=False):
 
     data = inventory(ctx.repo)
     target = target_manifest(ctx.repo)
+    # The GitHub lookups for the overlap advice do not depend on the unit, so they start now.
+    prefetch = background(prefetch_overlap_inputs, ctx) if not args.practice and not quiet else (lambda: None)
     fns = []
     for text in args.rva:
         fn = resolve_function(ctx, data, parse_rva(text))
@@ -2639,6 +3252,12 @@ def start(ctx, args, quiet=False):
     member_names = [PLAIN_NAME.fullmatch(fn.get('name') or '') for fn in fns]
     free = all(FREE_NAME.fullmatch(fn.get('name') or '') for fn in fns)
     rvas = {fn['rva'] for fn in fns}
+    if not args.practice and not quiet and not getattr(args, 'force', False):
+        fresh = start_claim_conflicts(ctx, fns, target['build_id'])
+        if fresh:
+            first = min(fresh)
+            raise Stop(CLAIMED, 'scope is claimed: ' + describe_conflicts(fresh),
+                       f'{ctx.cli} claim 0x{first:x} after the claim lapses, or --force to start anyway')
     claimed_unit = practice_unit(ctx.repo, rvas) if args.practice else None
     if not claimed_unit:
         if free and len(fns) != 1:
@@ -2659,6 +3278,11 @@ def start(ctx, args, quiet=False):
         raise Stop(USAGE, f'--area must be one of the areas in tools/unit_paths.py (for example skyrim/ai), '
                    f'not {args.area!r}')
     cpp = start_unit(ctx, stem, rvas, args, claimed_unit)
+    # The open-PR lookup is network latency with no dependency on the rest of start: overlap it with the
+    # local work and report it once that is done.
+    overlap_job = None
+    if cpp and not args.practice and not quiet:
+        overlap_job = background(lambda: (prefetch(), overlap_items(ctx, [cpp]))[1])
     if cpp:
         header = Path(cpp).with_suffix('.h').as_posix()
         area = Path(cpp).parent.relative_to('reconstruction').as_posix()
@@ -2724,7 +3348,7 @@ def start(ctx, args, quiet=False):
         try:
             _h, h_text, _cpp, cpp_text, declaration_advice, recipe = contributor_files(
                 ctx.repo, inputs, cls, area, drafted, recipe, sources=ctx.local / 'sources',
-                code_origin=getattr(args, 'code_origin', None))
+                code_origin=getattr(args, 'code_origin', None), stem=Path(cpp).stem)
         except SkeletonError as exc:
             raise Stop(USAGE, str(exc)) from None
         if not (ctx.repo / header).exists():
@@ -2781,9 +3405,14 @@ def start(ctx, args, quiet=False):
         if found:
             suggestions[f'0x{fn["rva"]:x}'] = {'name': found.name, 'label': found.label, 'source': found.source}
     import x64_lookup
-    x64_record, x64_lines = x64_lookup.hints(ctx.private / 'x64-index', ctx.repo / 'data/x64-index.json',
+    x64_record, x64_lines = x64_lookup.hints(ctx.shared / 'x64-index', ctx.repo / 'data/x64-index.json',
                                              ctx.local / 'sources', find_objdump(ctx), exe, fns)
     x64_lookup.write_record(tdir, x64_record)
+    fact_lines = pdb_fact_lines(ctx, fns)
+    if overlap_job:
+        import unit_overlap
+        for line in unit_overlap.warning_lines(overlap_job(), ctx.cli):
+            ctx.say(line)
     if not quiet:
         giveup_notice(ctx, [parse_rva(fn['rva']) for fn in fns])
         for line in x64_lines:
@@ -2802,7 +3431,7 @@ def start(ctx, args, quiet=False):
         if cls:
             for line in symbol_name_hints(ctx.repo, cls, fns):
                 ctx.say(line)
-        for line in pdb_fact_lines(ctx, fns):
+        for line in fact_lines:
             ctx.say(line)
         ctx.say(f'unit: {header} and {cpp}' + (' (skeleton created)' if created else ''))
         ctx.say(f'profile {prof["name"]}: read {"; ".join(prof["contrib_docs"])}; '
@@ -2812,7 +3441,7 @@ def start(ctx, args, quiet=False):
                 'practice': bool(args.practice), 'declarations': declaration_advice,
                 'sibling': str(tdir / 'sibling.md') if sibling else None, 'sibling_x64': str(tdir / 'sibling_x64.json'),
                  'pdb': pdb_hints(ctx.repo, fns),
-                'pdb_facts': pdb_fact_lines(ctx, fns),
+                'pdb_facts': fact_lines,
                 'profile': prof['name'], 'read': prof['contrib_docs'], 'max_tries': prof['contrib_max_tries'],
                 'cost': prof['cost'], **({'pdb_names': suggestions} if suggestions else {})}, \
         f'edit {cpp}, then {ctx.cli} compare'
@@ -2842,12 +3471,15 @@ def cmd_start(ctx, args):
     return start(ctx, args)
 
 
-def candidate_size(obj_path, symbol):
+def candidate_size(obj_path, symbol, internal=False):
     from bind import defined_functions
     from pecoff import CoffObject
     try:
         obj = CoffObject(Path(obj_path).read_bytes())
         sec = defined_functions(obj).get(symbol)
+        if sec is None and internal:
+            # A static helper is not an external definition; its own section is the function.
+            sec = next((s.section for s in obj.symbols.values() if s.name == symbol and s.section > 0), None)
         return obj.section(sec).raw_size if sec else None
     except Exception:  # noqa: BLE001 - a size for display only
         return None
@@ -2859,6 +3491,7 @@ def compare_with_local_dir(ctx, task_file, built, exe, report_path, diagnostics)
     The verifier CLI fixes that argument to its own checkout's .local. Keep its default path
     unchanged; contributors with an override use the same engine and report validator here.
     """
+    import compare_internal
     import compare_runtime
     import literal_content
     import verify_function
@@ -2873,7 +3506,9 @@ def compare_with_local_dir(ctx, task_file, built, exe, report_path, diagnostics)
             stale.unlink()
     try:
         object_blob, image_blob, symbols_blob = built['object'].read_bytes(), Path(exe).read_bytes(), symbols.read_bytes()
-        report = compare_runtime.compare(
+        # The internal comparator has compare_runtime's signature; it is the one that accepts a static helper.
+        engine = compare_internal if 'internal_identity' in task else compare_runtime
+        report = engine.compare(
             task, json.loads(manifest.read_text()), recipe.read_bytes(),
             json.loads(built['build_record'].read_text()), object_blob,
             image_blob, symbols_blob, diagnostics=diagnostics, private_root=ctx.local)
@@ -2905,6 +3540,56 @@ def unit_recipe(root, compiled, fallback):
     return found.group(0)
 
 
+DIAGNOSTICS_KEEP_SECONDS = 24 * 3600
+
+
+def invocation_diagnostics(private_root, function_id):
+    """A diagnostics path no other comparison can touch.
+
+    The verifier writes a flat task beside its diagnostics and a subprocess then reads it back, so two
+    comparisons of the same function (a second terminal, a shared storage directory, the parallel test
+    classes that reuse one synthetic task) must never meet at one path: one would replace the other's
+    task between the write and the read. Each call gets its own freshly created directory under the
+    function's folder. Directories of earlier calls are pruned once a day old, long after any
+    comparison could still be running.
+    """
+    folder = Path(private_root) / 'contrib' / 'diagnostics' / function_id
+    folder.mkdir(parents=True, exist_ok=True)
+    cutoff = time.time() - DIAGNOSTICS_KEEP_SECONDS
+    for old in folder.iterdir():
+        try:
+            if old.is_dir() and old.stat().st_mtime < cutoff:
+                shutil.rmtree(old, ignore_errors=True)
+        except OSError:
+            pass
+    return Path(tempfile.mkdtemp(prefix='run-', dir=folder)) / 'diagnostics.json'
+
+
+def static_helper_inputs(ctx, root, tdir, task, fn, built, exe, fdir):
+    """{symbol, selector, map} when `fn` is an admitted static initialiser or teardown of the compiled unit.
+
+    The map is bound in a directory of its own beside the report; None for every other function, including a
+    static symbol that is not one of the admitted helpers, which keeps the external boundary's refusal.
+    """
+    import static_helper_task
+    from pecoff import Reject
+    blob = Path(built['object']).read_bytes()
+    try:
+        found = static_helper_task.find(root, tdir, task, fn, blob)
+        if found is None:
+            return None
+        work = fdir / 'static-helper'
+        config = dict(static_helper_task.binding_config(root, tdir), image=str(exe))
+        objdump = find_objdump(ctx)
+        if objdump:
+            config['objdump'] = objdump
+        static_helper_task.build(root, dict(task, task_id=f'{task["task_id"]}-helper'), fn, found[0], blob, work,
+                                 built['digest'], config, hints_from=tdir)
+    except (ValueError, OSError, Reject):
+        return None
+    return {'symbol': found[0], 'selector': found[1], 'map': work / 'symbols.json'}
+
+
 def compare_function(ctx, root, tdir, task, fn, built, recipe_rel, exe, target, fdir):
     """Compare one function of a compiled unit with the comparator; the report is written to `fdir`."""
     import verify_function
@@ -2913,11 +3598,20 @@ def compare_function(ctx, root, tdir, task, fn, built, recipe_rel, exe, target, 
              'target_image_sha256': target['image_sha256'], 'rva': rva, 'size': fn['size'],
              'symbol': fn['symbol'], 'source_revision': built['digest'], 'source_path': task['compiled'],
              'recipe_sha256': built['recipe_sha256']}
+    schema, symbols = 1, tdir / 'symbols.json'
+    helper = static_helper_inputs(ctx, root, tdir, task, fn, built, exe, fdir)
+    if helper:
+        # An admitted static initialiser or teardown is compared through the internal boundary with the
+        # scoped map built for it; the unit's external functions keep the ordinary path.
+        import compare_internal
+        vtask.update(symbol=helper['symbol'], task_schema=2, internal_identity=compare_internal.make_identity(
+            Path(built['object']).read_bytes(), helper['symbol'], helper['selector'], built['digest'], task['compiled']))
+        schema, symbols = 2, helper['map']
     (fdir / 'task-file.json').write_text(json.dumps({
-        'verify_task_schema': 1, 'task': vtask, 'recipe': str(root / recipe_rel),
-        'symbols': str(tdir / 'symbols.json'), 'manifest': str(root / 'builds/target.json')}, indent=2))
+        'verify_task_schema': schema, 'task': vtask, 'recipe': str(root / recipe_rel),
+        'symbols': str(symbols), 'manifest': str(root / 'builds/target.json')}, indent=2))
     diag_root = ctx.local if ctx.env.get('SR_LOCAL_DIR') else verify_function.PRIVATE_ROOT
-    diag = diag_root / 'contrib' / 'diagnostics' / f'{task["task_id"]}-{rva:x}.json'
+    diag = invocation_diagnostics(diag_root, f'{task["task_id"]}-{rva:x}')
     if ctx.env.get('SR_LOCAL_DIR'):
         compare_with_local_dir(ctx, fdir / 'task-file.json', built, exe, fdir / 'report.json', diag)
     else:
@@ -2945,7 +3639,7 @@ def retry_under_alternatives(ctx, root, tdir, task, recipe, results, exe, target
         return notes
     try:
         frames = alts.EhFrames.from_bytes(Path(exe).read_bytes()) if any(
-            a['requires'] == 'target-no-eh-frame' for a in alts.alternatives(root, recipe)) else None
+            a['requires'] in alts.REQUIRES for a in alts.alternatives(root, recipe)) else None
     except (OSError, ValueError, Reject):
         frames = None
     for alt in alts.alternatives(root, recipe):
@@ -3092,8 +3786,29 @@ def count_attempts(root, task, results, history, digest):
     return counted
 
 
+def compare_log(ctx):
+    """Where `compare` records its phase timings: one private log shared by every checkout of the clone."""
+    return ctx.shared / 'timings' / 'compare.jsonl'
+
+
 def run_compare(ctx, ident=None, root=None, retry=True, quiet=False, draft_rva=None):
-    """Compile the task's unit and compare each function; returns (code, data, next)."""
+    """Compile the task's unit and compare each function; returns (code, data, next).
+
+    Wall time per phase (setup, compile, bind, diff, alignment, retry, finish) goes to a private log,
+    `compare_log(ctx)`, and to the result's `timing`; see `python3 tools/phase_timer.py <log>`.
+    """
+    import phase_timer
+    timer = phase_timer.PhaseTimer('compare')
+    outcome = 'stopped'
+    try:
+        code, summary, nxt = _run_compare(ctx, ident, root, retry, quiet, draft_rva, timer)
+        outcome = 'pass' if code == OK else 'fail'
+        return code, summary, nxt
+    finally:
+        timer.record(compare_log(ctx), ctx.repo, outcome)
+
+
+def _run_compare(ctx, ident, root, retry, quiet, draft_rva, timer):
     import verify_function
     say = (lambda _line: None) if quiet else ctx.say
     root = Path(root or ctx.repo)
@@ -3111,6 +3826,8 @@ def run_compare(ctx, ident=None, root=None, retry=True, quiet=False, draft_rva=N
     else:
         target = target_manifest(root)
         tdir, task = prepare_draft_compare(ctx, root, target, draft_rva, ident)
+    timer.meta.update(task=task.get('task_id'), unit=task.get('compiled'), functions=len(task.get('functions', ())))
+    timer.lap('task')
     config = load_config(ctx)
     model = task.get('drafter_model') or config.get('model') or config.get('drafted_by')
     # Legacy comparison-only tasks may predate claims; new claims require attribution up front.
@@ -3133,9 +3850,12 @@ def run_compare(ctx, ident=None, root=None, retry=True, quiet=False, draft_rva=N
         alias = SECOND_TOOLCHAINS[recipe_toolset(root, recipe)]['alias']
         raise Stop(MISSING, f'the unit\'s recipe {recipe} names a compiler that is not installed here',
                    f'{ctx.cli} setup --toolchain {alias} --accept-vs2015-license   (a person accepts the licence first)')
+    timer.lap('setup')
     built = compile_unit(ctx, root, task['compiled'], recipe, out, tool)
+    timer.lap('compile')
     objdump = find_objdump(ctx)
     _, bind_lines = bind_attempt(root, tdir, out, exe, objdump)
+    timer.lap('bind')
     task = json.loads((tdir / 'task.json').read_text())
     task['recipe'] = recipe
     results, current = [], {}
@@ -3143,31 +3863,37 @@ def run_compare(ctx, ident=None, root=None, retry=True, quiet=False, draft_rva=N
         rva = parse_rva(fn['rva'])
         fdir = out / f'0x{rva:x}'
         fdir.mkdir(parents=True, exist_ok=True)
-        report = compare_function(ctx, root, tdir, task, fn, built, recipe, exe, target, fdir)
+        with timer.phase('diff'):
+            report = compare_function(ctx, root, tdir, task, fn, built, recipe, exe, target, fdir)
         m = re.search(r'at \+0x([0-9a-f]+)', report.get('detail') or '')
         cov = report.get('coverage') or {}
+        internal = 'internal_identity' in (report.get('function') or {})
+        symbol = (report.get('function') or {}).get('symbol') if internal else fn['symbol']
         results.append({'rva': f'0x{rva:x}', 'name': fn.get('community_name'), 'result': report.get('result'),
                         'reason': report.get('reason'), 'detail': verify_function.mask(str(report.get('detail'))),
                         'hint': verify_function.HINTS.get(report.get('reason') or '', ''),
                         'first_mismatch': f'+0x{m.group(1)}' if m else None,
-                        'candidate_size': candidate_size(built['object'], fn['symbol']), 'target_size': fn['size'],
+                        'candidate_size': candidate_size(built['object'], symbol, internal), 'target_size': fn['size'],
                         'coverage': {k: cov.get(k) for k in ('code_bytes_total', 'code_bytes_exact',
                                                              'code_bytes_by_reference', 'unwind')},
                         'code_section_sha256': (report.get('candidate') or {}).get('code_section_sha256')})
         alignment = None
-        if report.get('result') == 'pass':
-            alignment = dict(matching_bytes=fn['size'], target_bytes=fn['size'], matching_regions=1)
-        elif objdump:
-            import align
-            align.attempt_summary(fdir, objdump, exe, built['object'],
-                                  dict(fn, rva=rva), tdir / 'symbols.json')
-            alignment = attempt_progress.read_json(fdir / 'align.json')
-        current[f'0x{rva:x}'] = attempt_progress.measure(report, alignment)
-        if objdump:
-            import disasm
-            disasm.write_side_by_side(fdir / 'side-by-side.txt', objdump, exe, built['object'], fn['symbol'],
-                                      rva, fn['size'])
-    retry_notes = retry_under_alternatives(ctx, root, tdir, task, recipe, results, exe, target, tool, out) if retry else []
+        with timer.phase('align'):
+            if report.get('result') == 'pass':
+                alignment = dict(matching_bytes=fn['size'], target_bytes=fn['size'], matching_regions=1)
+            elif objdump and not internal:
+                import align
+                align.attempt_summary(fdir, objdump, exe, built['object'],
+                                      dict(fn, rva=rva), tdir / 'symbols.json')
+                alignment = attempt_progress.read_json(fdir / 'align.json')
+            current[f'0x{rva:x}'] = attempt_progress.measure(report, alignment)
+            if objdump and not internal:
+                import disasm
+                disasm.write_side_by_side(fdir / 'side-by-side.txt', objdump, exe, built['object'], fn['symbol'],
+                                          rva, fn['size'])
+    timer.lap('results')
+    with timer.phase('retry'):
+        retry_notes = retry_under_alternatives(ctx, root, tdir, task, recipe, results, exe, target, tool, out) if retry else []
     first = json.loads((out / f'0x{parse_rva(task["functions"][0]["rva"]):x}' / 'report.json').read_text())
     prof = contrib_profile(ctx, task.get('contrib', {}).get('profile'))
     history = [attempt_progress.read_json(path / 'summary.json') for path in sorted(runs.glob('[0-9][0-9][0-9]')) if path != out]
@@ -3183,7 +3909,10 @@ def run_compare(ctx, ident=None, root=None, retry=True, quiet=False, draft_rva=N
                'bind': [line.strip() for line in bind_lines], 'retry': retry_notes, 'practice': task.get('contrib', {}).get('practice', False),
                'private_dir': str(out)}
     passed = sum(r['result'] == 'pass' for r in results)
+    timer.lap('finish')
+    summary['timing'] = {'seconds': round(timer.total(), 2), 'phases': timer.summary()}
     say(f'run {number}: {passed}/{len(results)} pass ({summary["compiler"]} compiler)')
+    say(timer.line())
     for r in results:
         size = f'{r["candidate_size"]}/{r["target_size"]} B'
         say(f'  {r["rva"]} {r["name"]}: {r["result"].upper()} {r["reason"]} {r["first_mismatch"] or ""} '
@@ -3196,6 +3925,8 @@ def run_compare(ctx, ident=None, root=None, retry=True, quiet=False, draft_rva=N
         say(line)
     if objdump:
         for r in results:
+            if not (out / r['rva'] / 'side-by-side.txt').is_file():
+                continue
             say(f'private side-by-side: {out / r["rva"] / "side-by-side.txt"} (read locally; never paste it anywhere)')
     nxt = f'{ctx.cli} submit --dry-run' if passed == len(results) else f'revise the source, then {ctx.cli} compare'
     summary['profile'], summary['max_tries'] = prof['name'], prof['contrib_max_tries']
@@ -3498,11 +4229,19 @@ def check_dependents(ctx, changes, head, problems, warnings):
         return None
     try:
         result = recheck(ctx, changes, head)
-    except (OSError, ValueError, subprocess.SubprocessError):
-        problems.append('dependent recheck could not read the source snapshot or published target manifest')
+    except (OSError, ValueError, subprocess.SubprocessError) as exc:
+        # The reason (git's own message when the archive fails, #2123) is printed through ctx.scrub.
+        said = str(exc).strip()
+        problems.append('dependent recheck could not read the source snapshot or published target manifest'
+                        + (f': {said}' if said else ''))
         return None
     for row in result['functions']:
         if row['result'] == 'hash-match':
+            if row.get('re_recorded'):
+                warnings.append(
+                    f'dependent recheck {row["rva"]} {row["name"] or ""} in {row["unit"]}: '
+                    f'symbol re-recorded ({row["old_symbol"]} -> {row["new_symbol"]}); '
+                    'name this function in the PR description (#2266)')
             continue
         line = (f'dependent recheck {row["rva"]} {row["name"] or ""} in {row["unit"]}: '
                 f'{row["reason"]} after editing {", ".join(row["includes"])}')
@@ -3609,8 +4348,7 @@ def submit_remote(ctx, fork):
             raise Stop(NETWORK, 'upstream push permission probe did not complete; retry submit') from None
         if probe.returncode:
             return fork, False
-    if git(ctx, 'symbolic-ref', '--quiet', '--short', 'HEAD', check=False) in ('', 'main'):
-        raise Stop(USAGE, 'switch to a contribution branch before submitting to origin/main')
+    submit_branch(ctx)  # The internal override never enables direct pushes to upstream's default branch.
     return 'origin', True
 
 
@@ -3620,12 +4358,13 @@ GITHUB_REMOTE = re.compile(r'(?:https://github\.com/|git@github\.com:|ssh://git@
 
 def submit_preflight(ctx, push, internal=False):
     blockers, actions = [], []
-    owner = None
+    owner = head_repo = None
     if push:
         url = git(ctx, 'remote', 'get-url', '--push', push, check=False)
         match = GITHUB_REMOTE.fullmatch(url)
         if match:
             owner = match.group(1)
+            head_repo = '/'.join(match.groups())
         else:
             blockers.append('fork push remote must name a GitHub repository')
     else:
@@ -3637,14 +4376,16 @@ def submit_preflight(ctx, push, internal=False):
             actions.append('git config user.' + field + ' <your-' + field + '>')
     authenticated = bool(ctx.github().gh())
     if not authenticated:
-        actions.append('gh auth login (recommended for claims, API quota and automatic PR creation); '
-                       'or configure Git push credentials and use the browser PR link')
+        actions.append('gh auth login (recommended for claims, API quota and automatic PR creation). Without it, '
+                       'submit reads the claim list anonymously and refuses if that quota runs out; the PR itself '
+                       'can still be opened from the browser PR link after a Git push')
     return dict(fork_remote=None if internal else push, fork_owner=None if internal else owner,
+                head_repo=head_repo,
                 push_remote=push, internal=internal, authenticated=authenticated, git_push_auth='not-checked',
                 blockers=blockers, actions=actions)
 
 
-def pr_body(ctx, task, summary, args, labels, origin):
+def pr_body(ctx, task, summary, args, labels, origin, claim_numbers=()):
     template = (ctx.repo / '.github/PULL_REQUEST_TEMPLATE/function.md').read_text()
     summaries = summary if isinstance(summary, list) else [summary]
     rows = '\n'.join(f'| `{r["rva"]}` | `{r["name"]}` | {r["result"]} | `{r["reason"]}` | {r["candidate_size"]}/'
@@ -3668,7 +4409,45 @@ def pr_body(ctx, task, summary, args, labels, origin):
     }
     for k, v in fields.items():
         template = template.replace('{{' + k + '}}', v)
+    # An open pull request holds its functions until it is merged or closed (claims.live). The title names only
+    # the count and the class (submission_title), so the addresses go in a claim block that claims.parse_issue
+    # reads; without it the PR would hold nothing and its claim issue would lapse under it.
+    # It goes before the provenance section, inside the part submission_body marks as generated, so
+    # updating an open PR (updated_body) rewrites the list along with the table.
+    rvas = sorted({parse_rva(r['rva']) for one in summaries for r in one['functions']})
+    if rvas:
+        build = target_manifest(ctx.repo)['build_id']  # the pinned build, as data/progress.json names it
+        link = ('Claim: ' + ', '.join(f'#{n}' for n in claim_numbers) + '\n\n') if claim_numbers else ''
+        block = ('## Functions this pull request holds\n\n' + link +
+                 f'```text\n{batch_claims.MARKER} {build}\n' + '\n'.join(f'0x{a:x}' for a in rvas) + '\n```\n')
+        marker = '\n## Provenance and assistance'
+        if marker in template:
+            head, _, tail = template.partition(marker)
+            template = head.rstrip('\n') + '\n\n' + block + marker + tail
+        else:
+            template = template.rstrip('\n') + '\n\n' + block
     return template
+
+
+TITLE_LIMIT = 100
+
+
+def submission_title(functions, override=None):
+    """A short PR title: the count and the family, never the address list (that is in the body).
+    One function keeps its name and address; a batch of one class names the class; a mixed batch
+    says only the count. `--title` replaces it with a single line of the contributor's own."""
+    if override is not None:
+        text = ' '.join(override.split())
+        if not text or len(text) > TITLE_LIMIT or any(ch in override for ch in '\r\n'):
+            raise Stop(USAGE, f'--title must be one line of 1 to {TITLE_LIMIT} characters')
+        return text
+    if len(functions) == 1:
+        return f'Reconstruct {functions[0]["name"]} ({functions[0]["rva"]})'
+    owners = {(r.get('name') or '').rpartition('::')[0] for r in functions}
+    owner = owners.pop() if len(owners) == 1 else ''
+    if owner and re.fullmatch(r'[A-Za-z_][A-Za-z0-9_:<>, ]*', owner) and len(owner) <= 60:
+        return f'Reconstruct {len(functions)} {owner} functions'
+    return f'Reconstruct {len(functions)} functions'
 
 
 def select_tasks(ctx, args):
@@ -3676,6 +4455,7 @@ def select_tasks(ctx, args):
     changes with --all-dirty; one task when nothing is named, as before."""
     names = getattr(args, 'task', None) or []
     names = [names] if isinstance(names, str) else list(names)
+    names.extend(getattr(args, 'named_tasks', ()))
     if getattr(args, 'all_dirty', False):
         if names:
             raise Stop(USAGE, 'name tasks or pass --all-dirty, not both')
@@ -3735,9 +4515,43 @@ def submit_task_blockers(ctx, tdir, task):
     return blockers, summary
 
 
+def submit_branch(ctx, allow_default=False):
+    ref = git(ctx, 'symbolic-ref', '--quiet', 'HEAD', check=False)
+    default = ref.casefold() in ('refs/heads/main', 'refs/heads/master')
+    if not ref.startswith('refs/heads/') or (default and not allow_default):
+        raise Stop(USAGE, 'submit requires a feature branch; main, master and detached HEAD are not submission branches',
+                   'create a feature branch with git switch -c contrib/<topic> and retry')
+    return ref.removeprefix('refs/heads/')
+
+
+def stale_tools(ctx, up=None):
+    """A blocker when this clone's tools/ is not upstream main's, else ''. Raises Offline.
+
+    PR #3230 was opened from a clone 12 commits behind main, from before submit wrote the `Claim:` line
+    (#3213), so its PR had no line and the bot held it. One API call compares the committed tools/ tree,
+    and local edits under tools/ count as a difference too.
+    """
+    gh = ctx.github()
+    remote = next((e.get('sha') for e in gh.api(f'repos/{gh.repo}/git/trees/main').get('tree') or []
+                   if e.get('path') == 'tools' and e.get('type') == 'tree'), None)
+    local = git(ctx, 'rev-parse', '--verify', '--quiet', 'HEAD:tools', check=False)
+    edited = ctx.run(['git', 'diff', '--quiet', 'HEAD', '--', 'tools'], cwd=ctx.repo,
+                     capture_output=True).returncode == 1
+    if remote and local == remote and not edited:
+        return ''
+    if edited and remote and local == remote:
+        return ('tools/ has local edits, so this submit may miss rules the PR bot applies. '
+                'Revert or stash them, then run submit again: git restore --staged --worktree tools')
+    update = (f'git fetch {up} main && git merge {up}/main'
+              if up else f'git remote add upstream https://github.com/{gh.repo}.git && git fetch upstream main && git merge upstream/main')
+    return (f'tools/ differs from {gh.repo} main' + (' (local edits under tools/)' if edited else '')
+            + f', so this submit may miss rules the PR bot applies. Update, then run submit again: {update}')
+
+
 def cmd_submit(ctx, args):
+    branch = submit_branch(ctx, getattr(args, 'internal_allow_default_branch', False))
     if getattr(args, 'notes_only', False):
-        return submit_notes(ctx, args)
+        return submit_notes(ctx, args, branch)
     picked = select_tasks(ctx, args)
     tdir, task = picked[0]
     blockers, warnings = [], []
@@ -3776,6 +4590,28 @@ def cmd_submit(ctx, args):
     reconfirmation = project_reconfirmation(ctx.repo, [n for _status, n in files])
     for item in reconfirmation:
         warnings.append(f'{item["file"]}:1: {item["rva"]}: {item["status"]}')
+    claim_numbers = set()
+    if not internal:
+        try:
+            stale = stale_tools(ctx, up=up)
+            if stale:
+                blockers.append(stale)
+        except Offline as exc:
+            hint = '' if 'gh auth login' in str(exc) else ' (gh auth login gives more API quota than anonymous access)'
+            blockers.append(f'tools/ freshness not checked: {exc}; restore GitHub access{hint} and run submit again')
+    unmatched_fns = []
+    if not internal:
+        fns = [f for _d, t_ in picked for f in t_['functions']]
+        matched_rvas = set()
+        try:
+            target_build = json.loads((ctx.repo / 'builds/target.json').read_text())['build_id']
+            progress = json.loads((ctx.repo / 'data/progress.json').read_text())
+            matched_rvas = {fn['rva'] for fn in progress.get('functions') or ()
+                            if fn.get('build_id') == target_build and fn.get('status') == 'matched'
+                            and isinstance(fn.get('rva'), int)}
+        except (OSError, ValueError, KeyError):
+            matched_rvas = set()
+        unmatched_fns = [f for f in fns if parse_rva(f['rva']) not in matched_rvas]
     try:
         open_items = ctx.github().open_items(refresh=True)
         me = ctx.github().user()
@@ -3787,12 +4623,45 @@ def cmd_submit(ctx, args):
                 blockers.append(f'another open claim or pull request names {fn["rva"]}: '
                                 + ', '.join(i['url'] for i in fresh) + ' (talk to them, or pass --ack-collision)'
                                 + ('' if me else '; if it is yours, give claim --github-user <your-login>'))
+        # Claim first: each function needs an open claim issue of yours opened before the PR.
+        # Single-function submits only need the claim to exist first; multi-function submits need it
+        # at least CLAIM_MIN_AGE old so a claim and batch PR cannot be opened together.
+        if not internal:
+            need_age = batch_claims.effective_min_age(len({parse_rva(fn['rva']) for fn in unmatched_fns}))
+            need_min = int(need_age.total_seconds() // 60)
+            me_key = (me or '').casefold()
+            now = datetime.now(timezone.utc)
+            for fn in unmatched_fns:
+                rva = parse_rva(fn['rva'])
+                prior = []
+                for i in open_items.get(rva, []):
+                    if i.get('pull_request') or not (i.get('title') or '').startswith('claim:'):
+                        continue
+                    who = {a.casefold() for a in (i.get('assignees') or []) + ([i['author']] if i.get('author') else []) if a}
+                    if me_key and me_key in who and now - batch_claims.stamp(i.get('created_at')) >= need_age:
+                        prior.append(i)
+                if not prior:
+                    age_note = f' that is at least {need_min} min old' if need_min else ''
+                    blockers.append(
+                        f'{fn["rva"]} has no claim issue of yours{age_note}. Claim before you work '
+                        f'({ctx.cli} claim {fn["rva"]}), do the work, then submit'
+                        + ('; opening the claim and the PR together is refused' if need_min else '')
+                        + ('' if me else '; give claim --github-user <your-login>'))
+                else:
+                    claim_numbers.update(i['number'] for i in prior)
     except Offline as exc:
-        warnings.append(f'GitHub claims not checked: {exc}')
-    body = pr_body(ctx, task, summaries if len(picked) > 1 else summary, args, labels, origin)
-    names = ', '.join(r['name'] for r in summary['functions'])
-    title = f'Reconstruct {names} ({", ".join(r["rva"] for r in summary["functions"])})'
-    (tdir / 'pr-body.md').write_text(body)
+        if internal or not unmatched_fns:
+            warnings.append(f'GitHub claims not checked: {exc}')
+        else:
+            # Without the lookup the body would carry no `Claim: #<issue>` line, and the bot holds such a PR
+            # unreviewed. Refuse rather than open it.
+            hint = '' if 'gh auth login' in str(exc) else ' (gh auth login gives more API quota than anonymous access)'
+            blockers.append(f'GitHub claims not checked: {exc}. The PR needs a `Claim: #<issue>` line, which '
+                            f'cannot be written without that check; restore GitHub access{hint} and run submit again')
+    body = pr_body(ctx, task, summaries if len(picked) > 1 else summary, args, labels, origin,
+                   claim_numbers=sorted(claim_numbers))
+    title = submission_title(summary['functions'], getattr(args, 'title', None))
+    (tdir / 'pr-body.md').write_text(submission_body(body), encoding='utf-8')
     for w in warnings:
         ctx.say(f'warning: {w}')
     for b in blockers:
@@ -3815,13 +4684,13 @@ def cmd_submit(ctx, args):
         ctx.say(f'Hint: this PR has {count} function(s). Bigger is welcome: 50 to 200 per PR, one PR per family. '
                 "Don't do it all in one go: split a family into batches of 10-15 and give each to a subagent "
                 '(recipe in docs/contributor-card.md), then submit them together with `--all-dirty`.')
-    return publish_submission(ctx, data, push, files, picked)
+    return publish_submission(ctx, data, push, files, picked, branch, args)
 
 
-def submit_notes(ctx, args):
+def submit_notes(ctx, args, branch):
     from contrib_publication import auxiliary
 
-    if args.task or args.all_dirty:
+    if args.task or getattr(args, 'named_tasks', ()) or args.all_dirty:
         raise Stop(USAGE, '--notes-only takes no tasks')
     unit = pending_notes(ctx)
     up, push = upstream_remote(ctx)
@@ -3839,30 +4708,167 @@ def submit_notes(ctx, args):
     title = 'Share contributor near-miss drafts and notes'
     body_file = ctx.private / 'notes-pr-body.md'
     body_file.parent.mkdir(parents=True, exist_ok=True)
-    body_file.write_text('Contributor drafts and notes for future attempts.\n\n## Files\n\n'
-                         + ''.join(f'- `{name}`\n' for _, name in files), encoding='utf-8')
+    body = 'Contributor drafts and notes for future attempts.\n\n## Files\n\n'
+    body_file.write_text(submission_body(body + ''.join(f'- `{name}`\n' for _, name in files)), encoding='utf-8')
     return publish_submission(ctx, dict(title=title, body_file=str(body_file), files=unit,
                                         blockers=blockers, dry_run=args.dry_run, base=base,
-                                        preflight=preflight, commit_message=title), push, files, [])
+                                        preflight=preflight, commit_message=title), push, files, [], branch, args)
 
 
-def publish_submission(ctx, data, push, files, picked):
+def submission_body(text):
+    """Only sr owns the generated block. Keep the checklist and author notes outside it."""
+    generated, separator, manual = text.partition('\n## Checklist')
+    digest = hashlib.sha256(generated.encode()).hexdigest()
+    return f'<!-- sr:begin {digest} -->\n{generated}\n<!-- sr:end -->\n{separator}{manual}'
+
+
+def updated_body(ctx, previous, draft):
+    """Keep edits outside the generated block, including claims, code fences and checked boxes."""
+    previous = previous.replace('\r\n', '\n')
+    replacement = draft.split('<!-- sr:end -->', 1)[0] + '<!-- sr:end -->'
+    managed = re.compile(r'^<!-- sr:begin ([a-f0-9]{64}) -->\n(.*?)\n<!-- sr:end -->$', re.M | re.S)
+    matches = list(managed.finditer(previous))
+    if '<!-- sr:' in previous:
+        if len(matches) != 1 or previous.count('<!-- sr:') != 2:
+            raise Stop(USAGE, 'ambiguous generated PR section; check the description manually')
+        section = matches[0]
+        if hashlib.sha256(section[2].encode()).hexdigest() != section[1]:
+            raise Stop(USAGE, 'generated PR section was edited manually; reconcile it before submitting')
+    else:
+        # Legacy function template: allow the table, revision and JSON to differ, but never guess
+        # where a hand-edited description ends. The provenance and surrounding prose must still agree.
+        template = (ctx.repo / '.github/PULL_REQUEST_TEMPLATE/function.md').read_text(encoding='utf-8')
+        marker = '\n## Provenance and assistance'
+        layout = template.partition(marker)[0]
+        fields = re.split(r'{{(?:functions_table|tool_revision|report_json)}}', layout)
+        if len(fields) != 4 or marker not in draft:
+            raise Stop(USAGE, 'cannot identify the generated PR section; check the description manually')
+        start, middle, code, end = map(re.escape, fields)
+        provenance = marker + replacement.split(marker, 1)[1].removesuffix('\n<!-- sr:end -->')
+        legacy = (r'^' + start + r'\| `0x[0-9a-fA-F]+` \| [^\n]+(?:\n\| `0x[0-9a-fA-F]+` \| [^\n]+)*'
+                  + middle + r'(?:[a-f0-9]{12,40}|unknown)' + code + r'([^\x60]+)' + end + re.escape(provenance) + '$')
+        matches = list(re.finditer(legacy, previous, re.M))
+        if len(matches) != 1:
+            raise Stop(USAGE, 'unrecognized or edited PR description; reconcile the generated section manually')
+        section = matches[0]
+        json.loads(section[1])
+    row = re.compile(r'^\|\s*`(0x[0-9a-fA-F]+)`\s*\|', re.M)
+    if set(row.findall(section[0])) - set(row.findall(replacement)):
+        raise Stop(USAGE, 'this update omits functions already in the PR; repeat --task for every unit on this branch')
+    return previous[:section.start()] + replacement + previous[section.end():]
+
+
+def submit_again(ctx, args):
+    words = [flag for flag in ('--json', '--redact') if getattr(args, flag[2:], False)] + ['submit']
+    words.extend(args.task)
+    for name in args.named_tasks:
+        words.extend(['--task', name])
+    for key in ('all_dirty', 'notes_only', 'ack_collision', 'internal_allow_default_branch', 'base', 'drafted_by'):
+        value = getattr(args, key)
+        if value:
+            words.append('--' + key.replace('_', '-'))
+            if isinstance(value, str):
+                words.append(value)
+    rendered = shlex.join(words) if not ctx.windows else ' '.join(
+        word if re.fullmatch(r'[-./\w:=]+', word) else "'" + word.replace("'", "''") + "'" for word in words)
+    return f'{ctx.cli} {rendered}'
+
+
+def open_submission(ctx, branch, head_repo):
+    """Only update the authenticated author's exact open head in this project, targeting main."""
+    gh = ctx.github()
+    query = urllib.parse.urlencode({'state': 'open', 'head': f'{head_repo.split("/")[0]}:{branch}', 'per_page': 2})
+    try:
+        rows = gh.api(f'repos/{gh.repo}/pulls?{query}')
+        if rows == []:
+            return None
+        if not isinstance(rows, list) or len(rows) != 1:
+            raise Stop(USAGE, 'ambiguous open pull request for this branch; inspect it before submitting')
+        pr = rows[0]
+        head, base = pr['head'], pr['base']
+        author, login = pr['user']['login'], gh.api('user')['login']
+        if not (pr['state'] == 'open' and type(pr['number']) is int and pr['number'] > 0
+                and isinstance(pr['title'], str) and isinstance(pr['body'], str)
+                and head['ref'] == branch and repo_slug.same_repo(head['repo']['full_name'], head_repo)
+                and base['ref'] == 'main' and repo_slug.same_repo(base['repo']['full_name'], gh.repo)
+                and login and author.casefold() == login.casefold()):
+            raise Stop(USAGE, 'open pull request author, head or base differs; use a separate feature branch')
+    except (Offline, OSError, ValueError, TypeError, AttributeError, KeyError, subprocess.TimeoutExpired):
+        raise Stop(NETWORK, 'could not verify the open pull request; check GitHub access and retry') from None
+    return pr
+
+
+# GitHub moves a pull request's head a moment after it accepts the push; until then the PR still
+# reports the commit it had before. The recheck waits for that, briefly, and for nothing else.
+HEAD_SETTLE_ATTEMPTS = 5
+HEAD_SETTLE_SECONDS = 2
+
+
+def settled_submission(ctx, branch, head_repo, before, pushed):
+    """The open PR read again after the push; None when it cannot be read. While it still reports
+    the pre-push head `before`, read it again; any other state is returned at once for the caller to judge."""
+    for attempt in range(HEAD_SETTLE_ATTEMPTS):
+        try:
+            current = open_submission(ctx, branch, head_repo)
+        except Stop:
+            return None
+        sha = current and current['head'].get('sha')
+        if not current or sha == pushed or sha != before or attempt == HEAD_SETTLE_ATTEMPTS - 1:
+            return current
+        time.sleep(HEAD_SETTLE_SECONDS)
+
+
+def committed_submission(ctx, base, unit, picked):
+    """Reuse a clean, already committed feature branch only if the selected tasks account for it."""
+    from contrib_publication import auxiliary
+
+    if not picked or git(ctx, 'status', '--porcelain', '--untracked-files=all', '--', *unit):
+        return None  # The normal path stages the selected changes and makes a commit.
+    if base == 'HEAD':
+        raise Stop(USAGE, 'already committed tasks need a valid PR base; fetch it or specify --base')
+    if git(ctx, 'status', '--porcelain', '--untracked-files=all'):
+        raise Stop(USAGE, 'already committed tasks need a clean working tree')
+    head = git(ctx, 'rev-parse', 'HEAD')
+    rows = changed_files(ctx, base, head)
+    changed = {path for status, path in rows if status in ('A', 'M')}
+    if any(changed.isdisjoint(task['contrib']['unit']) for _, task in picked):
+        raise Stop(USAGE, 'each selected task must have committed changes relative to the PR base')
+    if any(path not in unit and not auxiliary(path) for _, path in rows):
+        raise Stop(USAGE, 'unrelated committed changes; repeat --task for every unit on this branch')
+    return head
+
+
+def publish_submission(ctx, data, push, files, picked, branch, args):
     title, body_file = data['title'], data['body_file']
     unit, base, blockers, preflight = (data[k] for k in ('files', 'base', 'blockers', 'preflight'))
     internal = preflight['internal']
-    branch = git(ctx, 'rev-parse', '--abbrev-ref', 'HEAD') if internal else None
-    refspec = f'HEAD:refs/heads/{branch}' if internal else 'HEAD'
+    refspec = f'HEAD:refs/heads/{branch}'
+    head = branch if internal else f"{preflight['fork_owner']}:{branch}"
+    repo = ctx.github().repo
+    committed = None if blockers else committed_submission(ctx, base, unit, picked)
+    pr = None
+    if not blockers and preflight['authenticated']:
+        pr = open_submission(ctx, branch, preflight['head_repo'])
+    action = ['edit', str(pr['number'])] if pr else ['create', '--head', head]
+    data['pr_action'] = action[0]
+    if pr:
+        data['pr_number'] = pr['number']
+        merged = updated_body(ctx, pr['body'], Path(body_file).read_text(encoding='utf-8'))
+        ctx.say(f"PR #{pr['number']}: replace the title and generated section; keep surrounding notes and checklist.")
     if data['dry_run']:
         plan = [f'git push --dry-run {push or "<your fork remote>"} {refspec}']
-        if unit:
+        if committed:
+            plan.append(f'{ctx.cli} preflight --staged --base {base}')
+        elif unit:
             plan += [f'git add {" ".join(unit)}', f'{ctx.cli} preflight --staged --base {base}',
                      f'git commit -m "{title}" -- {" ".join(unit)}']
         plan += [f'git push {push or "<your fork remote>"} {refspec}',
-                 f'gh pr create --repo {ctx.github().repo} --title "{title}" --body-file {body_file}']
+                 f'gh pr {" ".join(action)} --repo {repo} --title "{title}" --body-file {"-" if pr else body_file}'
+                 + ('' if internal or pr else ' --draft')]  # an existing PR keeps its draft state
         for p in plan:
             ctx.say(f'would run: {p}')
         return (OK if not blockers else FAILED), dict(data, plan=plan), \
-            ('fix the blockers listed' if blockers else f'{ctx.cli} submit' + ('' if picked else ' --notes-only'))
+            ('fix the blockers listed' if blockers else submit_again(ctx, args))
     if blockers:
         raise Stop(FAILED, f'{len(blockers)} blocker(s); nothing committed or pushed', 'fix the blockers listed', **data)
     other = [n for n in git(ctx, 'diff', '--cached', '--name-only').splitlines() if n and n not in unit]
@@ -3881,7 +4887,9 @@ def publish_submission(ctx, data, push, files, picked):
         raise Stop(NETWORK, f'{destination} push authentication/permission preflight failed; nothing committed',
                    f'configure Git push credentials for the {destination}, then rerun submit', **data)
     preflight['git_push_auth'] = 'passed'
-    if unit:
+    if submit_branch(ctx, allow_default=not internal) != branch:
+        raise Stop(USAGE, 'branch changed during submission; retry from the original feature branch')
+    if unit and not committed:
         git(ctx, 'add', '--', *unit)
     # Validate the immutable index that will be committed, without requiring project acceptance.
     index_tree = git(ctx, 'write-tree')
@@ -3889,29 +4897,64 @@ def publish_submission(ctx, data, push, files, picked):
     if staged_problems:
         raise Stop(FAILED, 'staged submission preflight failed', 'fix the listed findings',
                    blockers=staged_problems)
-    if unit:
+    if submit_branch(ctx, allow_default=not internal) != branch:
+        raise Stop(USAGE, 'branch changed during submission; check the staged files and retry')
+    if committed:
+        if (git(ctx, 'rev-parse', 'HEAD') != committed or index_tree != git(ctx, 'rev-parse', 'HEAD^{tree}')
+                or git(ctx, 'status', '--porcelain', '--untracked-files=all')):
+            raise Stop(USAGE, 'committed submission changed during preflight; check the branch and retry')
+    elif unit:
         git(ctx, 'commit', '-m', data['commit_message'], '--', *unit)
     if not push:
         raise Stop(USAGE, 'no fork remote to push to', 'fork the repository on GitHub, then '
                    f'git remote add fork https://github.com/<you>/{UPSTREAM.split("/")[-1]}.git and run submit again', **data)
-    branch = branch or git(ctx, 'rev-parse', '--abbrev-ref', 'HEAD')
-    git(ctx, 'push', push, refspec if internal else branch)
+    # A path-limited commit can pick up worktree edits after write-tree. Push only the
+    # commit whose tree passed preflight, even if HEAD moves while Git starts the push.
+    pushed = git(ctx, 'rev-parse', 'HEAD')
+    if (submit_branch(ctx, allow_default=not internal) != branch
+            or git(ctx, 'rev-parse', pushed + '^{tree}') != index_tree):
+        raise Stop(USAGE, 'branch or committed tree changed after preflight; inspect the commit before retrying')
+    git(ctx, 'push', push, f'{pushed}:refs/heads/{branch}')
     for tdir_i, task_i in picked:
         task_i['contrib']['submitted'] = branch
         (tdir_i / 'task.json').write_text(json.dumps(task_i, indent=2) + '\n')
-    head = branch if internal else f"{preflight['fork_owner']}:{branch}"
     gh = ctx.github().gh()
+    # A contributor PR opens as a draft: the bot skips drafts, so it never sees the PR before the
+    # self-review is posted (docs/self-review.md). `gh pr ready` hands it over afterwards.
+    draft = not internal
     if gh:
-        proc = ctx.run([gh, 'pr', 'create', '--repo', ctx.github().repo, '--head', head,
-                        '--title', title, '--body-file', body_file], capture_output=True, text=True)
+        command = [gh, 'pr', *action, '--repo', repo, '--title', title, '--body-file']
+        if pr:
+            current = settled_submission(ctx, branch, preflight['head_repo'], pr['head'].get('sha'), pushed)
+            if (not current or current['head'].get('sha') != pushed
+                    or any(current[k] != pr[k] for k in ('number', 'title', 'body'))
+                    or current['user']['login'] != pr['user']['login']):
+                raise Stop(NETWORK, f"branch pushed, but PR #{pr['number']} changed or could not be verified",
+                           'check the PR head and description before retrying', **data)
+            proc = ctx.run(command + ['-'], capture_output=True, input=merged.encode('utf-8'))
+        else:  # only a new PR opens as a draft; an updated one keeps its state
+            proc = ctx.run(command + [body_file] + (['--draft'] if draft else []), capture_output=True, text=True)
         if proc.returncode == 0:
-            url = proc.stdout.strip().splitlines()[-1]
-            ctx.say(f'pull request: {url}')
-            return OK, dict(data, pull_request=url), 'wait for the project to confirm; watch the pull request'
+            url = f"https://github.com/{repo}/pull/{pr['number']}" if pr else proc.stdout.strip().splitlines()[-1]
+            opened_draft = draft and not pr
+            ctx.say(f'pull request: {url}' + (' (draft until the self-review is posted)' if opened_draft else ''))
+            if not draft:
+                return OK, dict(data, pull_request=url), 'check feedback at the next work boundary'
+            # A new head needs a ready self-review of its own, whether the PR is new or updated.
+            number = pr['number'] if pr else issue_number(url)
+            return OK, dict(data, pull_request=url, draft=opened_draft or bool(pr and pr.get('draft'))), (
+                f'{ctx.cli} self-review {number} for the fresh-context brief; give it to a new subagent and post its '
+                f'result with {ctx.cli} self-review {number} --post <file> --model <id> (a ready result marks the PR '
+                'ready for review)')
+    if pr:
+        raise Stop(NETWORK, f"branch pushed, but updating PR #{pr['number']} failed",
+                   'check the existing PR and retry its title and body update', **data)
     head = urllib.parse.quote(head, safe=':')
     link = f'https://github.com/{ctx.github().repo}/compare/main...{head}?expand=1'
     ctx.say(f'open this link and paste {body_file} as the description: {link}')
-    return OK, dict(data, link=link), 'open the link and create the pull request'
+    return OK, dict(data, link=link), ('open the link and choose "Create draft pull request"; post the self-review '
+                                       '(docs/self-review.md), then mark it ready for review' if draft
+                                       else 'open the link and create the pull request')
 
 
 # ------------------------------------------------------------------ go
@@ -3937,6 +4980,41 @@ def cmd_feedback(ctx, args):
         if count else None)
 
 
+SELF_REVIEW_BLOBS = 100  # objects per GraphQL query; keeps one query well under GitHub's node limit
+
+
+def self_review_expected(reader, number, pull, head):
+    """{unit: {rva: claimed on base}} for the PR's changed units, read from GitHub at head and merge base."""
+    import self_review
+
+    units = self_review.changed_units(reader.pages(f'repos/{reader.repo}/pulls/{number}/files'))
+    if not units:
+        return {}
+    base = reader.read(f'repos/{reader.repo}/compare/{pull["base"]["sha"]}...{head}')['merge_base_commit']['sha']
+    if not re.fullmatch(r'[0-9a-f]{40}', base):
+        raise ValueError('invalid merge base')
+    wanted = [(unit, ref, unit[:-4] + suffix) for unit in units for ref in (head, base)
+              for suffix in self_review.UNIT_SUFFIXES]
+    if any(not re.fullmatch(r'[A-Za-z0-9_./+-]+', path) for _, _, path in wanted):
+        raise ValueError('unit path cannot be queried')
+    owner, name = reader.repo.split('/')
+    texts = {unit: ([], []) for unit in units}
+    for start in range(0, len(wanted), SELF_REVIEW_BLOBS):
+        chunk = wanted[start:start + SELF_REVIEW_BLOBS]
+        fields = ' '.join(f'b{i}: object(expression: "{ref}:{path}") {{ ... on Blob {{ text isTruncated isBinary }} }}'
+                          for i, (_, ref, path) in enumerate(chunk))
+        repo = reader.graphql(f'query($owner: String!, $name: String!) {{ repository(owner: $owner, name: $name) '
+                              f'{{ {fields} }} }}', owner=owner, name=name)['repository']
+        for i, (unit, ref, _) in enumerate(chunk):
+            blob = repo.get(f'b{i}')
+            if blob is None:
+                continue  # the unit has no such file at that revision
+            if blob.get('isTruncated') or blob.get('isBinary') or blob.get('text') is None:
+                raise ValueError('unit text unavailable')
+            texts[unit][0 if ref == head else 1].append(blob['text'])
+    return self_review.expected_functions(texts)
+
+
 def cmd_self_review(ctx, args):
     from contrib_feedback import Reader, Unavailable
     import self_review
@@ -3948,13 +5026,15 @@ def cmd_self_review(ctx, args):
     try:
         reader = Reader(ctx.github())
         endpoint = f'repos/{reader.repo}/pulls/{args.pr}'
-        head = reader.read(endpoint)['head']['sha']
+        pull = reader.read(endpoint)
+        head = pull['head']['sha']
         if not re.fullmatch(r'[0-9a-f]{40}', head):
             raise ValueError('invalid head')
+        expected = self_review_expected(reader, args.pr, pull, head)
         if args.post is None:
-            brief = self_review.brief(reader.repo, args.pr, head)
+            brief = self_review.brief(reader.repo, args.pr, head, expected)
         else:
-            body, result = self_review.build_comment(args.post.read_text(encoding='utf-8'), args.model)
+            body, result = self_review.build_comment(args.post.read_text(encoding='utf-8'), args.model, expected)
             if result.head != head:
                 raise Stop(FAILED, 'self-review head differs from the current PR head; start a new self-review')
             hits = self_review.leak_hits(body, head, ctx.local / 'leakgrep-private.txt')
@@ -3962,25 +5042,56 @@ def cmd_self_review(ctx, args):
                 raise Stop(FAILED, 'self-review comment refused by leakgrep: ' + ', '.join(hits))
             if reader.read(endpoint)['head']['sha'] != head:
                 raise Stop(FAILED, 'PR head moved; start a new self-review')
-            posted = ctx.run([reader.gh, 'pr', 'comment', str(args.pr), '--repo', reader.repo,
-                              '--body-file', '-'], input=body, capture_output=True, text=True,
-                             encoding='utf-8', timeout=20)
+            # REST, not `gh pr comment`: that one speaks GraphQL, which an organisation restricting
+            # OAuth apps refuses whatever the token's scopes (#2161).
+            posted = ctx.run([reader.gh, 'api', '-X', 'POST', f'repos/{reader.repo}/issues/{args.pr}/comments',
+                              '--input', '-', '--jq', '.html_url'], input=json.dumps({'body': body}),
+                             capture_output=True, text=True, encoding='utf-8', timeout=20)
             if posted.returncode:
-                raise Stop(NETWORK, 'could not post the self-review; check GitHub access')
+                said = next((line.strip() for line in (posted.stderr or '').splitlines() if line.strip()), '')
+                raise Stop(NETWORK, 'could not post the self-review through the GitHub REST API'
+                           + (f' ({said[:200]})' if said else ''))
     except Unavailable as exc:
         raise Stop(NETWORK, str(exc)) from None
     except self_review.FormatError as exc:
         raise Stop(USAGE, str(exc)) from None
     except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError):
         raise Stop(FAILED, 'could not read the self-review file or confirm GitHub PR details') from None
-    data = dict(pr=args.pr, head=head)
+    data = dict(pr=args.pr, head=head, functions=sum(len(rvas) for rvas in expected.values()))
     if args.post is None:
         if not ctx.as_json:
             ctx.say(brief)
         return OK, dict(data, brief=brief), None
     url = posted.stdout.strip()
     ctx.say(f'self-review posted: {url}')
-    return OK, dict(data, verdict=result.verdict, model=result.model, url=url), None
+    data = dict(data, verdict=result.verdict, model=result.model, url=url)
+    # `submit` opens contributor PRs as drafts so the bot waits for this review; a ready result hands it over.
+    if result.verdict == 'ready' and pull.get('draft'):
+        try:
+            ready = ctx.run([reader.gh, 'pr', 'ready', str(args.pr), '--repo', reader.repo],
+                            capture_output=True, text=True, timeout=30).returncode == 0
+        except (OSError, subprocess.SubprocessError):
+            ready = False
+        if not ready:
+            # The comment is posted; recover only the missing transition, and only for the reviewed head.
+            try:
+                now = reader.read(endpoint)
+            except (Unavailable, OSError, ValueError, KeyError, TypeError):
+                now = None
+            if now is not None and now['head']['sha'] != head:
+                data['ready_for_review'] = False
+                return OK, data, (f'the PR head moved after the review; review the new head with {ctx.cli} '
+                                  f'self-review {args.pr} before marking it ready')
+            ready = now is not None and not now.get('draft')
+            if not ready:
+                data['ready_for_review'] = False
+                return OK, data, (f'the review is posted but the PR is still a draft: check that its head is still '
+                                  f'{head[:12]}, then gh pr ready {args.pr}')
+        data['ready_for_review'] = True
+        ctx.say('ready for review; the bot picks it up on its next pass')
+    elif result.verdict != 'ready':
+        return OK, data, f'fix the blocking findings, push once, then {ctx.cli} self-review {args.pr} again'
+    return OK, data, None
 
 
 def feedback_hint(ctx):
@@ -4013,12 +5124,43 @@ def cmd_go(ctx, args):
             raise
     if not args.rva:
         # Resume unfinished work instead of claiming a second function.
-        for path in task_files(ctx):
-            task = json.loads(path.read_text())
-            if not task.get('contrib', {}).get('practice') and not task['contrib'].get('submitted'):
-                ctx.say(f'resuming {task["task_id"]} ({task["compiled"]})')
-                return OK, {'task': task['task_id'], 'unit': task['contrib']['unit'], 'resumed': True}, \
-                    f'edit {task["compiled"]}, then {ctx.cli} compare {task["task_id"]}'
+        tasks = [(path, json.loads(path.read_text())) for path in task_files(ctx)]
+        own = [(path, t) for path, t in tasks if not t.get('contrib', {}).get('practice')]
+        open_tasks = [(path, t) for path, t in own if not t['contrib'].get('submitted')]
+        submitted = sum(1 for _path, t in own if t['contrib'].get('submitted'))
+        if len(open_tasks) == 1 and not submitted:
+            # The first function (docs/go.md step 4) ships on its own.
+            path, task = open_tasks[0]
+            ctx.say(f'resuming {task["task_id"]} ({task["compiled"]})')
+            # A task whose last compare passed is ready to ship, not to edit;
+            # submit's dry run still refuses it if the unit changed since that compare.
+            try:
+                last = json.loads((path.parent / 'last-compare.json').read_text())
+                passed = bool(last['functions']) and all(r['result'] == 'pass' for r in last['functions'])
+            except (OSError, ValueError, KeyError, TypeError):
+                passed = False
+            data = {'task': task['task_id'], 'unit': task['contrib']['unit'], 'resumed': True, 'passed': passed}
+            if passed:
+                return OK, data, (f'{ctx.cli} submit {task["task_id"]} --dry-run, then submit it and post its '
+                                  'self-review (docs/go.md steps 8 and 9)')
+            return OK, data, f'edit {task["compiled"]}, then {ctx.cli} compare {task["task_id"]}'
+        if open_tasks:
+            # A batch in progress ships as one pull request: a per-task hint would lead to a
+            # single-function submit (docs/go.md steps 7 to 9).
+            ids = [t['task_id'] for _path, t in open_tasks]
+            ctx.say(f'resuming a batch of {len(ids)} unsubmitted tasks')
+            return OK, {'tasks': ids, 'resumed': True, 'batch': True}, (
+                f'{ctx.cli} compare each task until it passes (leave out what does not), then '
+                f'{ctx.cli} submit --all-dirty --dry-run and submit the same selection as one PR '
+                '(docs/go.md steps 7 to 9)')
+        # `go` teaches the loop on one function; after a submitted function, work comes in families
+        # (one claim issue and one pull request per batch, docs/go.md steps 5 to 9).
+        if submitted:
+            ctx.say('go claims only your first function; now pick a family and claim it as one batch')
+            return OK, {'batch': True, 'submitted_tasks': submitted}, (
+                f'pick a family (docs/generators.md, tools/twins/twins.py, or {ctx.cli} next --class REGEX '
+                f'--count 200), then {ctx.cli} claim --list <rvas.txt> --skip-conflicts and '
+                f'{ctx.cli} start <rva>...; docs/go.md steps 5 to 9')
     if args.rva:
         rva = args.rva
     else:
@@ -4054,7 +5196,11 @@ def cmd_sheet(ctx, args):
     import drafter_lessons
     fn = resolve_function(ctx, inventory(ctx.repo), rva)
     tags = drafter_lessons.tags_for(ctx.repo, ctx.local, rva, fn, matches[0])
-    result = drafter_sheet.render(ctx.repo, matches[0], rva) + 'Lesson tags: ' + (', '.join(sorted(tags)) or 'none known') + '\n'
+    try:
+        kind = ((function_table_rows(ctx, {rva}) or {}).get(rva) or {}).get('kind')
+    except (OSError, ValueError):
+        kind = None
+    result = drafter_sheet.render(ctx.repo, matches[0], rva, kind=kind) + 'Lesson tags: ' + (', '.join(sorted(tags)) or 'none known') + '\n'
     ctx.say(result.rstrip())
     return OK, {'sheet': result}, None
 
@@ -4134,6 +5280,8 @@ def parser():
                    help='claim unmatched members of a class or an exact function name; repeat to batch')
     s.add_argument('--list', dest='lists', action='append', default=[])
     s.add_argument('--range', dest='ranges', action='append', default=[])
+    s.add_argument('--trim', type=int, metavar='ISSUE',
+                   help='shrink your own claim issue to the RVAs given (positional or --list); the rest are released')
     s.add_argument('--take-over', action='store_true')
     s.add_argument('--skip-conflicts', action='store_true',
                    help='claim the functions nobody else holds and name the ones skipped')
@@ -4151,7 +5299,7 @@ def parser():
     s.add_argument('rva', nargs='+')
     s.add_argument('--drafted-by')
     s.add_argument('--area')
-    s.add_argument('--unit', metavar='PATH', help='choose an existing reconstruction .cpp when several units fit')
+    s.add_argument('--unit', metavar='PATH', help='the unit .cpp to use: choose one when several fit, or name a new one to create it')
     s.add_argument('--class', dest='class_name', metavar='CLASS',
                    help='use this owner for members or Function<rva> placeholders (label inferred names GUESS)')
     s.add_argument('--recipe')
@@ -4188,11 +5336,16 @@ def parser():
     s.add_argument('--attempts', type=int, default=0, help='attempt count for the template when there is no task')
     s.add_argument('--slug', help='short file-name slug (default: the function name)')
     s.add_argument('--force', action='store_true', help='replace an existing note')
-    s = sub.add_parser('submit')
+    s = sub.add_parser('submit', allow_abbrev=False)
     s.add_argument('task', nargs='*', help='one or more task names; several make one pull request')
+    s.add_argument('--task', dest='named_tasks', metavar='TASK', action='append', default=[],
+                   help='repeat for every task in the PR; updates replace the title and generated section')
+    s.add_argument('--internal-allow-default-branch', action='store_true', help=argparse.SUPPRESS)
     s.add_argument('--all-dirty', action='store_true',
                    help='every unsubmitted task whose unit has uncommitted changes, in one pull request')
     s.add_argument('--notes-only', action='store_true', help='submit drafts, give-ups or lessons without a matched unit')
+    s.add_argument('--title', help='the PR title, one short line (default: the count and the class, '
+                   'e.g. "Reconstruct 45 NiAVObject functions"; addresses stay in the body)')
     s.add_argument('--dry-run', action='store_true')
     s.add_argument('--base')
     s.add_argument('--drafted-by')

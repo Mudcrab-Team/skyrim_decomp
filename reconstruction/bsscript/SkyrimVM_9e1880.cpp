@@ -7,6 +7,9 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00480000_o2.cpp:41883
 #include "SkyrimVM_9e1880.h"
 
+// g_text_19922e0: GUESS(low) STANDIN
+extern const char g_text_19922e0[];
+
 namespace
 {
     constexpr std::uint32_t kScriptMemoryContext = 20;
@@ -31,7 +34,7 @@ namespace
 
 void SkyrimVM::SendLycanthropyStateChanged(const TESForm* subject, bool active)
 {
-    static ScriptEventName eventName("OnLycanthropyStateChanged");
+    static ScriptEventName eventName(g_text_19922e0);
     MemoryContext context(kScriptMemoryContext);
     const std::uint32_t formType = subject->formType;
     const auto handle = handlePolicy.GetHandleForObject(formType, subject);

@@ -1,8 +1,9 @@
-// Source exposure: binary-analysis (pinned image listing).
+// Source exposure: mixed (pinned image listing; community and 2013 map names).
 // Code origin: original reconstruction; names and declaration views as labelled.
-// FormIDSet, VisitResult, WriteEntries, Entry, BucketIterator, capacity, buckets, formID, next, current, limit, Begin, End, FormIDWriter, storage, ok, SaveStorage: GUESS(low)
-// GameScript::WriteFormIDToSave: GUESS(low); name from the project's original form-ID writer
-// SkipEmpty: GUESS(low)
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// FormIDSet, VisitResult, WriteEntries, Entry, BucketIterator, capacity, buckets, formID, next, current, limit, Begin, End, FormIDWriter, storage, ok, SkipEmpty: GUESS(low)
+// BSStorage: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// SkyrimScript::WriteFormIDToSave: SYMBOLS(tesv-2013-map)
 #pragma once
 
 #include <cstdint>
@@ -13,15 +14,15 @@ class SkyrimVM
 {
 };
 
-class SaveStorage;
-namespace GameScript
+class BSStorage;
+namespace SkyrimScript
 {
-    bool WriteFormIDToSave(SaveStorage& a_storage, std::uint32_t a_formID);
+    bool WriteFormIDToSave(BSStorage& a_storage, std::uint32_t a_formID);
 }
 
 struct FormIDWriter
 {
-    SaveStorage* storage;  // 00
+    BSStorage* storage;  // 00
     bool ok;                // 08
 };
 

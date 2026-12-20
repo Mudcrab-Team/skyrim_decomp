@@ -1,5 +1,6 @@
 // Source exposure: mixed (pinned image listing and labelled declarations; 2013 map names).
 // Code origin: original declaration view.
+// Adapted bodies: BSSpinLock::Unlock (CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp, MIT) inlined
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SkyrimVM, SkyrimVM::InventoryEventFilter: EXE_RTTI
 // SkyrimVM::ISendEventFilter, VMHandle, TESForm, TESObjectREFR, SkyrimVM::InventoryEventFilterMapLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -186,10 +187,29 @@ class BSTHashMap
 public:
     using Entry = BSTScatterTableEntry<Key, Value>;
 
-    // The image keeps GetAt out of line, shared by several SkyrimVM members of the original
-    // translation unit; this unit holds only one of those callers.
-    // noinline: out-of-line calls to this member in the pinned image
-    __declspec(noinline) bool GetAt(const Key& key, Value& value) const;
+    // Look up a key and retain its value on success. A miss leaves the output untouched.
+    // noinline: matchesFilter calls a separate GetAt body at 0x9f1430 (translation-unit boundary, rule 27).
+    __declspec(noinline) bool GetAt(const Key& key, Value& value) const
+    {
+        const std::uint32_t hash = HashKey(key);
+        if (!table.entries) {
+            return false;
+        }
+
+        const Entry* entry = &table.entries[hash & (table.capacity - 1)];
+        if (!entry->next) {
+            return false;
+        }
+
+        while (entry->key != key) {
+            entry = entry->next;
+            if (entry == table.sentinel) {
+                return false;
+            }
+        }
+        value = entry->value;
+        return true;
+    }
 
 private:
     std::uint64_t unknown00;           // 00
@@ -206,29 +226,6 @@ private:
     std::uint64_t unknown00;           // 00
     BSTScatterTableBase<Entry> table;  // 08
 };
-
-template <class Key, class Value>
-bool BSTHashMap<Key, Value>::GetAt(const Key& key, Value& value) const
-{
-    const std::uint32_t hash = HashKey(key);
-    if (!table.entries) {
-        return false;
-    }
-
-    const Entry* entry = &table.entries[hash & (table.capacity - 1)];
-    if (!entry->next) {
-        return false;
-    }
-
-    while (entry->key != key) {
-        entry = entry->next;
-        if (entry == table.sentinel) {
-            return false;
-        }
-    }
-    value = entry->value;
-    return true;
-}
 
 class SkyrimVM
 {

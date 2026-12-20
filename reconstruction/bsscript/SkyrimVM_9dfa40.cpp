@@ -1,6 +1,7 @@
 // Source exposure: mixed (pinned image listing, CrashLogger PDB names and community declarations).
 // Code origin: original reconstruction; names as labelled in the header.
 // 0x9dfa40 SkyrimVM::ProcessEvent
+// CI hash: 0x9dfa40 ?ProcessEvent@SkyrimVM@@UEAAIPEBUTESTrackedStatsEvent@@PEAV?$BSTEventSource@UTESTrackedStatsEvent@@@@@Z
 // Adapted bodies: none
 #include "SkyrimVM_9dfa40.h"
 

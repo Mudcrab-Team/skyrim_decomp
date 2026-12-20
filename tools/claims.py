@@ -27,6 +27,16 @@ MANAGED = '<!-- skyrim-project-claim -->'
 BODY_LIMIT = 60000
 TTL = 600
 CLAIM_LAPSE = timedelta(hours=24)
+# A pull request must link an open claim issue its author opened before the PR (claim first, then work, then PR).
+# Single-function PRs only need the claim to be older than the PR; multi-function PRs (and PRs with no generated
+# claim block, where function count is unknown) need at least CLAIM_MIN_AGE. Applies to PR numbers from CLAIM_FIRST_FROM_PR:
+# the first number after every PR that was already open when the rule was written (the newest was #3213), so no PR
+# opened before the rule existed is held by it. Raise it to the first number after the merge if PRs open meanwhile.
+CLAIM_MIN_AGE = timedelta(minutes=15)
+CLAIM_FIRST_FROM_PR = 3214
+MAX_LINKED_CLAIMS = 20
+CLAIM_LINK = re.compile(r'(?im)^[ \t>*-]*claims?:[ \t]*((?:#\d+[ \t,]*(?:and[ \t]+)?)+)')
+GIT_TIMEOUT = 300
 RENEWAL = 'skyrim-claim-renewal-v1'
 DONE_COMMENT = 'All claimed functions are matched; closing.'
 LAPSED_COMMENT = ('Claim lapsed after 24 hours without activity, per the claims policy. '
@@ -47,6 +57,9 @@ def stamp(value):
 
 
 def live(item, now=None):
+    # An open pull request is the work itself; it holds its functions until it is merged or closed.
+    if item.get('pull_request'):
+        return True
     return (now or datetime.now(timezone.utc)) - stamp(item.get('updated_at')) < CLAIM_LAPSE
 
 
@@ -81,6 +94,75 @@ def parse_issue(issue):
                 claim_renewals=issue.get('claim_renewals', []))
 
 
+def linked_claims(body):
+    """Claim issue numbers a PR body links with a `Claim: #N, #M` line."""
+    found = []
+    for line in CLAIM_LINK.finditer((body or '').replace('\r\n', '\n')):
+        found += [int(n) for n in re.findall(r'#(\d+)', line[1])]
+    return sorted(set(found))
+
+
+def effective_min_age(function_count, min_age=CLAIM_MIN_AGE):
+    """Minimum claim age for a PR claiming `function_count` functions (0 means unknown count)."""
+    return timedelta(0) if function_count == 1 else min_age
+
+
+def prior_claim_problems(rvas, build, author, body, issues, opened_at=None, min_age=CLAIM_MIN_AGE, entries=None):
+    """Why a PR does not link a prior claim, as a list of sentences (empty when it does).
+
+    `issues` maps an issue number to its GitHub issue JSON; a linked number missing from it is reported. Each
+    linked claim must be an issue (not a PR) titled `claim:` that was open when the PR was opened (it may have
+    closed since), opened by (or assigned to) the PR author,
+    before `opened_at` (now by default) — and at least `min_age` before it for multi-function or unknown-count
+    PRs. Together they must cover every RVA in `rvas` or half-open interval in `entries`.
+    """
+    numbers = linked_claims(body)
+    if not numbers:
+        return ['the PR body has no `Claim: #<issue>` line linking the claim you opened before starting this work']
+    if len(numbers) > MAX_LINKED_CLAIMS:
+        return [f'the PR links {len(numbers)} claim issues; link at most {MAX_LINKED_CLAIMS}']
+    requested = entries if entries is not None else [(r, r + 1) for r in (rvas or ())]
+    requested_intervals = ClaimIntervals(requested)
+    count = sum(end - start for start, end in requested_intervals.entries)
+    need_age = effective_min_age(count, min_age)
+    opened = stamp(opened_at) if opened_at else datetime.now(timezone.utc)
+    author_key = (author or '').casefold()
+    problems, covered = [], []
+    for number in numbers:
+        raw = issues.get(number)
+        if raw is None:
+            problems.append(f'#{number} could not be read as a claim issue')
+            continue
+        item = parse_issue(raw)
+        who = {a.casefold() for a in item['assignees'] + [((raw.get('user') or {}).get('login')) or ''] if a}
+        age = opened - stamp(item['created_at'])
+        if item['pull_request'] or not item['title'].startswith('claim:'):
+            problems.append(f'#{number} is not a claim issue (a claim issue is titled `claim: <build> ...`)')
+        elif raw.get('state') == 'closed' and (not raw.get('closed_at') or stamp(raw['closed_at']) <= opened):
+            # Closed after the PR opened (a lapse while the PR waits, a trim) still counts: the PR holds them now.
+            problems.append(f'#{number} is closed, and was closed before the PR was opened; link an open claim issue')
+        elif not author_key or author_key not in who:
+            problems.append(f'#{number} is not your claim (opened by {item["author"]})')
+        elif age < timedelta(0):
+            problems.append(f'#{number} was opened after the PR; claim before you open the PR')
+        elif age < need_age:
+            minutes = int(age.total_seconds() // 60)
+            problems.append(f'#{number} was opened {minutes} min before the PR; a claim must be at least '
+                            f'{int(need_age.total_seconds() // 60)} min old, so claim before you start the work')
+        elif item['build_id'] not in (None, build):
+            problems.append(f'#{number} claims build {item["build_id"]}, not {build}')
+        else:
+            covered += item['entries']
+    if requested_intervals.entries and not problems:
+        have = ClaimIntervals(covered)
+        missing = [f'0x{start:x}' if end == start + 1 else f'0x{start:x}-0x{end:x}'
+                   for start, end in requested_intervals.entries if not have.covers(start, end)]
+        if missing:
+            shown = ', '.join(missing[:8]) + (f' and {len(missing) - 8} more' if len(missing) > 8 else '')
+            problems.append(f'{len(missing)} function range(s) in the PR are not in the linked claim(s): {shown}')
+    return problems
+
+
 class ClaimIntervals:
     """A union of half-open claim ranges, indexed without expanding them into addresses."""
     def __init__(self, entries):
@@ -96,6 +178,10 @@ class ClaimIntervals:
     def overlaps(self, start, end):
         i = bisect_right(self.ends, start)
         return i < len(self.entries) and self.entries[i][0] < end
+
+    def covers(self, start, end):
+        i = bisect_right(self.ends, start)
+        return i < len(self.entries) and self.entries[i][0] <= start and self.entries[i][1] >= end
 
     def __contains__(self, address):
         return self.overlaps(address, address + 1)
@@ -137,6 +223,8 @@ def claimed(index, address, me=None):
 
 def live_entries(item, now=None):
     """Scoped machine renewals never refresh untouched members of a mixed batch."""
+    if item.get('pull_request'):
+        return item['entries']
     now = now or datetime.now(timezone.utc)
     base = item.get('claim_base_updated_at') or item.get('updated_at')
     if now - stamp(base) < CLAIM_LAPSE:
@@ -154,7 +242,11 @@ def load_json(path, default=None):
 
 
 def git_json(root, ref='HEAD'):
-    p = subprocess.run(['git', 'show', f'{ref}:data/progress.json'], cwd=root, capture_output=True, text=True)
+    try:
+        p = subprocess.run(['git', 'show', f'{ref}:data/progress.json'], cwd=root, capture_output=True, text=True,
+                           timeout=GIT_TIMEOUT)
+    except subprocess.TimeoutExpired as exc:
+        raise ValueError(f'git timed out reading tracked inventory at {ref}') from exc
     if p.returncode:
         raise ValueError(f'cannot read tracked inventory at {ref}')
     return json.loads(p.stdout)
@@ -207,6 +299,10 @@ def activity(api, repo, raw):
     raise RuntimeError('claim timeline pagination limit reached')
 
 
+def gh_timeout(args):
+    return 120 if '--paginate' in args else 60
+
+
 class GitHub:
     def __init__(self, root=ROOT, runner=None):
         self.root, self.runner = Path(root), runner or subprocess.run
@@ -219,7 +315,11 @@ class GitHub:
                 raise ValueError('refusing issue body at or above 60,000 characters')
             cmd += ['--body-file', '-']
         for attempt in range(2):
-            p = self.runner(cmd, cwd=self.root, input=body, capture_output=True, text=True)
+            try:
+                p = self.runner(cmd, cwd=self.root, input=body, capture_output=True, text=True,
+                                timeout=gh_timeout(cmd))
+            except subprocess.TimeoutExpired as exc:
+                raise RuntimeError('gh command timed out: ' + ' '.join(map(str, args[:2]))) from exc
             if p.returncode == 0:
                 return p.stdout.strip()
             if attempt == 0 and 'rate limit' in p.stderr.lower():
@@ -351,7 +451,7 @@ def body(build, entries, public, me, total=None, done=0, managed=False):
     claimant = f'@{me}' if me else '(issue author)'
     text = (f'Claimant: {claimant}\nBuild: {build}\nScope: {scope(entries, public, build)}\n'
             f'Functions: {total}\nAccepted on origin/main: {done} / {total}\n\n'
-            'This claim lapses after 24 hours without activity (a comment, an update or a linked pull request); anyone may then take it over.\n'
+            'This claim lapses after 24 hours without activity (a comment, an update or a linked pull request); anyone may then take it over. Functions in an open pull request stay claimed until it is merged or closed.\n'
             'Only public metadata belongs in this issue.\n\n'
             + (MANAGED + '\n' if managed else '') + f'```text\n{MARKER} {build}\n' + '\n'.join(lines) + '\n```\n')
     if len(text) >= BODY_LIMIT:

@@ -7,11 +7,12 @@
 #include <intrin.h>
 
 // The script storage converts serialized words to and from the destination's byte order in place.
-// docs/cookbook-notes/9e7d00-byte-order-count-reloads.md, submitted with the units that use this helper (#1956), records the
-// experiments behind these declarations.
+// The experiments behind these declarations are recorded in a cookbook note for 0x9e7d00 that is
+// part of a separate, not yet merged submission (#1956); it is not in this change.
 
 // Swaps a serialized word in place.
-// volatile: the binary loads, swaps, stores and reloads the word in memory; none of the non-volatile spellings tried in the note above gives that.
+// volatile: the swapped word is kept in memory between the swap and its next use, which no
+// non-volatile spelling tried reproduced; the evidence is the separate note named above.
 inline void BSStorageSwapBytes(volatile std::uint32_t& a_value)
 {
     // Reverse the four bytes of the word.

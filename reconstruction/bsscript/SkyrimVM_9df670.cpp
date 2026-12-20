@@ -4,9 +4,12 @@
 // Adapted bodies: none
 #include "SkyrimVM_9df670.h"
 
+// g_text_19921c8: GUESS(low) STANDIN
+extern const char g_text_19921c8[];
+
 std::uint32_t SkyrimVM::ProcessEvent(const TESSpellCastEvent* a_event, BSTEventSource<TESSpellCastEvent>*)
 {
-    static ScriptEventName eventName("OnSpellCast");
+    static ScriptEventName eventName(g_text_19921c8);
     ScriptMemoryScope memory(kScriptMemoryContext);
     auto* policy = impl->GetObjectHandlePolicy1();
     auto* caster = a_event->caster;

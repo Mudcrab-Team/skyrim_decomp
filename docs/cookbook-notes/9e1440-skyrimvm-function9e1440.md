@@ -51,7 +51,7 @@ public:
     }
 };
 
-static ScriptEventName eventName("OnCellLoad");
+static ScriptEventName eventName("OnX");
 ```
 
 A delegating constructor with an option flag that is false at this call site, whose body makes a call
@@ -59,3 +59,9 @@ only when the flag is set, gives the same tables. The original spelling is unkno
 a throwing call after the constructed base folds away at this call site gives these tables. Bind the
 funclets' destructors to the addresses the target funclets call: one earlier hint bound the
 memory-context guard's destructor to the string destructor and failed only on a funclet relocation.
+
+The null-name diagnostic is a hypothesis about a general constructor. Every event name used
+here is non-null, so these callers provide no evidence for the diagnostic itself or its name.
+The unused cleanup state supports a potentially throwing operation after base construction.
+It cannot distinguish a null check from another operation eliminated at these call sites.
+As with the unused option discussed for 0x9e3fb0, the spelling deserves review before reuse.

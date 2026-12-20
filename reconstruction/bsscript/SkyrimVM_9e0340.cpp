@@ -5,6 +5,9 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 #include "SkyrimVM_9e0340.h"
 
+// g_text_1845c48: GUESS(low) STANDIN
+extern const char g_text_1845c48[];
+
 inline void SkyrimVM::SendAndRelayEvent(VMHandle a_handle, BSFixedString* a_event, BSScript::IFunctionArguments* a_args,
     ISendEventFilter* a_filter)
 {
@@ -14,7 +17,7 @@ inline void SkyrimVM::SendAndRelayEvent(VMHandle a_handle, BSFixedString* a_even
 
 BSEventNotifyControl SkyrimVM::ProcessEvent(const TESTriggerLeaveEvent* a_event, BSTEventSource<TESTriggerLeaveEvent>*)
 {
-    static ScriptEventName eventName("OnTriggerLeave");
+    static ScriptEventName eventName(g_text_1845c48);
     ScriptMemoryContext memoryContext;
     const auto* handlePolicy = impl->GetObjectHandlePolicy();
     const auto* object = a_event->target;

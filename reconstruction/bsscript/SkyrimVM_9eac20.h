@@ -1,10 +1,11 @@
-// Source exposure: mixed (pinned image listing and community declarations and names).
+// Source exposure: mixed (pinned image listing, CrashLogger PDB and community names).
 // Code origin: original reconstruction; declaration views and names as labelled.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SkyrimVM::RelayEvent: CRASHLOGGER_PDB(59818@2026.10.24)
 // SkyrimVM, SkyrimVM::impl, BSFixedString, BSScript, IVirtualMachine, VMHandle, VMTypeID, IObjectHandlePolicy, HandleIsType, EmptyHandle, GetHandleForObject, SendEvent, GetObjectHandlePolicy1, ZeroFunctionArguments, IFunctionArguments, ISendEventFilter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CellLoadSubscribers, Notify, CellLoadListener, CellLoadDispatch, SkyrimVMRef, vm, owner, Entry, BucketIterator, key, next, current, limit, buckets, Begin, End, capacity, flags, VisitResult, refCount, MemoryContextScope, g_memoryContext_tls_0x768, ScriptEventName, ReportMissingEventName, entry: GUESS(low)
-// Assign, Retain, Release, SkipEmpty: GUESS(low)
+// Assign, Retain, Release, SkipEmpty, kScriptMemoryContext: GUESS(low)
+// kDeletedBit: GUESS(low); bit index for TESForm::RecordFlags::kDeleted in the cited community declarations.
 #pragma once
 
 #include <cstddef>
@@ -181,7 +182,7 @@ struct CellLoadDispatch
     SkyrimVM** owner;  // 00
 };
 
-extern thread_local std::uint32_t g_memoryContext_tls_0x768;
+extern __declspec(thread) std::uint32_t g_memoryContext_tls_0x768;
 
 class MemoryContextScope
 {

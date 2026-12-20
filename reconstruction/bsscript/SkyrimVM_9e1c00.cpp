@@ -4,6 +4,9 @@
 // Adapted bodies: none
 #include "SkyrimVM_9e1c00.h"
 
+// g_text_19923e8: GUESS(low) STANDIN
+extern const char g_text_19923e8[];
+
 // Restore VM state and show the corrupt-save message when the reader requests it.
 void SkyrimVM::LoadPapyrus(LoadStorage* storage)
 {
@@ -11,7 +14,7 @@ void SkyrimVM::LoadPapyrus(LoadStorage* storage)
         {
             bool corrupt = false;
             if (!ReadPapyrusData(storage, corrupt)) {
-                logger.PostMessage("Errors occurred while loading the Papyrus save game data", 3);
+                logger.PostMessage(g_text_19923e8, 3);
             }
 
             if (corrupt) {

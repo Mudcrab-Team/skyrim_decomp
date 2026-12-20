@@ -4,9 +4,12 @@
 // Adapted bodies: none
 #include "SkyrimVM_9e1440.h"
 
+// g_text_1992290: GUESS(low) STANDIN
+extern const char g_text_1992290[];
+
 void SkyrimVM::SendCellLoadEvent(VMHandle a_handle)
 {
-    static ScriptEventName eventName("OnCellLoad");
+    static ScriptEventName eventName(g_text_1992290);
     ScriptMemoryContext memoryContext;
     BSScript::ZeroFunctionArguments args;
     impl->SendEvent(a_handle, eventName, &args);

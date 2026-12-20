@@ -7,6 +7,7 @@ inventory grows only with accepted work. Counts and RVAs only; nothing here read
 import hashlib
 import json
 from pathlib import Path
+import re
 import struct
 
 import target_hash_store
@@ -16,6 +17,7 @@ OFFERED = 'data/target-hashes/contributor-targets.json'
 OFFERED_ROWS = 3000  # rows per offered part: the tracked-file cap is 1 MiB and a row is about 140 bytes
 EVIDENCE = 'findings/claim-time-mapping.md'
 BANDS = ((64, 0), (256, 1))
+RVA_FIELD = re.compile(r'"rva": (\d+)')  # the exporter's spelling, which load_table's filter relies on
 
 
 def band(size):
@@ -72,7 +74,10 @@ def write_sharded(root, path, data, key, size):
         written.append(rel)
     index = {k: v for k, v in data.items() if k != key}
     index['parts'] = parts
-    target.write_text(json.dumps(index, indent=2 if ordered else 1, sort_keys=not ordered) + '\n')
+    # Compact and LF on every platform: the index of the offered list carries every open claim's scope,
+    # which pretty-printed passed the 1 MiB tracked-file cap (1.11 MB on 2026-12-18), and the target-hash
+    # manifest pins the index's exact bytes, so a CRLF write on Windows would not match the committed file.
+    target.write_bytes((json.dumps(index, separators=(',', ':'), sort_keys=not ordered) + '\n').encode())
     return written
 
 
@@ -150,9 +155,21 @@ def resolve_many(root, build_id, rvas, table=None, *, sizes=None):
     return {rva: entry(build_id, rva, size, classes.get(rva)) for rva, size in selected.items()}
 
 
-def load_table(path):
-    """The private function table by RVA, or None when it is not on this machine."""
+def load_table(path, only=None):
+    """The private function table by RVA, or None when it is not on this machine.
+
+    `only` (a set of RVAs) keeps just those rows and parses just their lines: the table has hundreds of
+    thousands of rows and a caller asking about a few should not pay for all of them. A table that is not
+    written with the exporter's `"rva": <n>` spelling is parsed in full, so the answer never differs.
+    """
     path = Path(path)
     if not path.is_file():
         return None
-    return {row['rva']: row for row in map(json.loads, path.read_text().splitlines()) if row.get('rva') is not None}
+    lines = path.read_text().splitlines()
+    wanted = None if only is None else set(only)  # a set, so neither filter below depends on the caller's type
+    if wanted is not None and lines and '"rva": ' in lines[0]:
+        # One scan per line, not one per line and wanted RVA: the old needle loop was quadratic (#3128).
+        # A line is kept when any `"rva": <n>` in it names a wanted RVA; the parsed row decides below.
+        lines = [line for line in lines if any(int(n) in wanted for n in RVA_FIELD.findall(line))]
+    rows = (row for row in map(json.loads, lines) if row.get('rva') is not None)
+    return {row['rva']: row for row in rows if wanted is None or row['rva'] in wanted}

@@ -12,6 +12,9 @@
 #include <cstdint>
 #include <intrin.h>
 
+// g_text_19929a8: GUESS(low) STANDIN
+extern const char g_text_19929a8[];
+
 using VMHandle = std::uint64_t;
 
 class BSFixedString
@@ -286,7 +289,7 @@ private:
 
         void Send(VMHandle a_handle)
         {
-            static ScriptEventName eventName("OnSleepStop");
+            static ScriptEventName eventName(g_text_19929a8);
             ScriptMemoryScope memory(kScriptMemoryContext);
             vm->impl->SendEvent(a_handle, eventName, this);
         }

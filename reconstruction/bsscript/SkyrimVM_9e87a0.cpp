@@ -15,6 +15,7 @@ inline ScriptArgumentValue MakeStatName(ScriptType& a_type, const BSFixedString&
     return value;
 }
 
+// Packs the stat name and value as the event's two arguments.
 bool TrackedStatArguments::Pack(EventArguments& a_args) const
 {
     ScriptType type;

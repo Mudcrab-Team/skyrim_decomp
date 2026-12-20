@@ -4,6 +4,11 @@
 // Adapted bodies: none
 #include "SkyrimVM_9e1b20.h"
 
+// g_text_1992340: GUESS(low) STANDIN
+extern const char g_text_1992340[];
+// g_text_1992380: GUESS(low) STANDIN
+extern const char g_text_1992380[];
+
 // Save frozen VM state, or mark the save invalid if scripts are still running.
 void SkyrimVM::SavePapyrusVM(SaveStorage* storage)
 {
@@ -11,14 +16,14 @@ void SkyrimVM::SavePapyrusVM(SaveStorage* storage)
         if (saveLoadInterface) {
             const bool deferCleanup = g_saveSettings->deferCleanup;
             if (!WritePapyrusData(storage, deferCleanup)) {
-                logger.PostMessage("Errors occurred while saving the Papyrus save game data", 2);
+                logger.PostMessage(g_text_1992340, 2);
             }
             if (!deferCleanup) {
                 return saveLoadInterface->CleanupSave();
             }
         }
     } else {
-        logger.PostMessage("Someone tried to save without freezing the Papyrus VM first. Script save will be flagged as invalid!", 2);
+        logger.PostMessage(g_text_1992380, 2);
         if (saveLoadInterface) {
             saveLoadInterface->MarkSaveInvalid(storage);
             storage->WriteInvalidMarker(0xFFFF);

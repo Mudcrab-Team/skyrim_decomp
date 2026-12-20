@@ -4,9 +4,12 @@
 // Adapted bodies: none
 #include "SkyrimVM_9e1560.h"
 
+// g_text_19922a0: GUESS(low) STANDIN
+extern const char g_text_19922a0[];
+
 void SkyrimVM::SendVampireFeedEvent(TESObjectREFR* a_source, Actor* a_target)
 {
-    static ScriptEventName eventName("OnVampireFeed");
+    static ScriptEventName eventName(g_text_19922a0);
     ScriptMemoryContext memoryContext;
     const std::uint32_t sourceType = a_source->formType;
     const auto* policy = &handlePolicy;

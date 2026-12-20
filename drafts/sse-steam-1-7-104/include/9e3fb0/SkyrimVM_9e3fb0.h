@@ -5,6 +5,8 @@
 // registered sleep and stats event fields, render-safe and post-render queue fields, userLogMap, inventoryEventFilterMap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ClearRuntimeState, storage projections, slot names and callback names: GUESS(low)
 // WaitCall, UpdateDataEvent, LOSDataEvent, InventoryEventFilterLists: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSSpinLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ScriptReference, ArrayStorage, EventArray, Queue, SaveLoadInterface, HandleSetEntry, UserLogEntry, FormFilterTable, InventoryFilterEntry, RegistrationTable, ObjectBindPolicy, HandlePolicy, Profiler, Reset, owner, depth: GUESS(low)
 #pragma once
 
 #include <cstddef>

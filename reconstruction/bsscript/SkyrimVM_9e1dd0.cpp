@@ -1,24 +1,29 @@
 // Source exposure: mixed (pinned image listing and labelled declarations).
 // Code origin: original reconstruction; names and declarations as labelled.
 // 0x9e1dd0 SkyrimVM::LogUpdateRegistrations
-// Adapted bodies: Visit from the project's UpdateRegistrationList::PrintIntervals unit (SkyrimVM_9ea820.cpp).
+// Adapted bodies: PrintIntervals from the project's SkyrimVM_9ea820.cpp, adapted to this unit's declarations.
 #include "SkyrimVM_9e1dd0.h"
+
+// g_text_1992488: GUESS(low) STANDIN
+extern const char g_text_1992488[];
+// g_text_19924b8: GUESS(low) STANDIN
+extern const char g_text_19924b8[];
 
 // Report the real-time and game-time update queues under their shared lock.
 void SkyrimVM::LogUpdateRegistrations()
 {
-    UpdateLogVisitor realTime(impl, false);
-    UpdateLogVisitor gameTime(impl, true);
+    IntervalReport realTime(impl, false);
+    IntervalReport gameTime(impl, true);
     UpdateLockGuard lock(queuedOnUpdateEventLock);
 
-    impl->Trace("Objects registered for real-time updates:", 0);
-    queuedOnUpdateEvents.Visit(realTime);
-    impl->Trace("Objects registered for game-time updates:", 0);
-    queuedOnUpdateGameEvents.Visit(gameTime);
+    impl->Trace(g_text_1992488, 0);
+    queuedOnUpdateEvents.PrintIntervals(realTime);
+    impl->Trace(g_text_19924b8, 0);
+    queuedOnUpdateGameEvents.PrintIntervals(gameTime);
 }
 
 // Print the interval and handle description for each registration.
-void UpdateRegistrationList::Visit(const UpdateLogVisitor& report) const
+inline void UpdateRegistrationList::PrintIntervals(const IntervalReport& report) const
 {
     if (size == 0) {
         return;

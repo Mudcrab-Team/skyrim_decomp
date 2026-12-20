@@ -30,9 +30,8 @@ private:
     };
 };
 
-class ScriptVariable
+struct ScriptVariable
 {
-public:
     // Builds a variable of the given type from a flag byte, stored as 0 or 1.
     ScriptVariable(ScriptType a_type, std::uint8_t a_flag) : type(a_type), value(a_flag != 0) {}
     ~ScriptVariable() { ReleasePayload(); }

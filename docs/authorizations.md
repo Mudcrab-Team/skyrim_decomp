@@ -314,6 +314,16 @@ Maintainer decision by awarebayes, 2026-12-03: all six items of part 4 of issue 
 
 Items 4.2 to 4.5 are machinery changes and land with tests like other tooling changes.
 
+### Terminate state as evidence for `noexcept` (#2018, 2026-12-08)
+
+Maintainer decision by awarebayes, 2026-12-08: a terminate state in the target's C++ exception data (an unwind
+state whose action is `__std_terminate`; the comparator reports its absence as `eh-data-mismatch` on
+`FuncInfo.max_state`) is evidence that the original source had a `noexcept` boundary around the covered call. A unit
+may wrap that call in a small inline `noexcept` helper when the helper carries a `// noexcept: <evidence>` comment
+saying why, for example `// noexcept: the target's exception data has a terminate state covering this call`, and its
+name is labelled `GUESS(low)`. The rule text is `docs/code-rules.md`, R38. Codegen-only `noinline` (#1886) is not
+covered and stays steering. The match floor is unchanged.
+
 ## Primary host and internal sampling directive (2026-11-17)
 
 awarebayes directs the internal primary host to be the native Windows PC, with Mac Wine as
@@ -382,3 +392,8 @@ Third-party skills import (PR #572, recorded by an Engineer). lemiur, author of 
 - The Visual Studio 2015 Community licence (Update 2, `cl` 19.00.23918) is accepted for the Havok toolchain, on the same basis as the already accepted Visual Studio 2017 Build Tools licence (Q1 of the external-contributor decisions above).
 - Context: Skyrim's Havok code was built with Visual Studio 2015 Update 2, and the per-unit `Recipe:` lines of the `msvc-19.00.23918` recipes (PR #1284) use it. Setup is `./sr setup --toolchain havok --accept-vs2015-license`; the compiler is fetched from Microsoft's official image by `tools/verifier/vs2015_u2.py` and never redistributed. A person still passes the licence flag themselves; this note records that the project accepts the licence, it does not accept it on anyone's behalf.
 - No exposure scope changes: nothing game-derived is published.
+
+**Google Gemini 4 Reviewer decision (maintainer decision by awarebayes, 2026-12-07, given to maintainer aivv73 when onboarding as a PR-bot reviewer; verbatim):** Q: "can i use google models?" A: "ofc". Scope: through the operator's Antigravity CLI (`agy`) account, under every profile (reading reconstructed source, sanitized reports and local function packs under the operator's own account and service terms):
+- **Gemini 4 Neon** (`gemini-4-neon-xhigh`, `gemini-4-neon-high`, `gemini-4-neon-medium`): admitted for any review (ordinary, delta and full) and for the strong duties (confirmation of non-Opus escalations, and reviews of comparator, validator, verifier and acceptance-rule changes).
+- **Gemini 4 Hydrogen** (`gemini-4-hydrogen-xhigh`, `gemini-4-hydrogen-high`, `gemini-4-hydrogen-medium`): admitted for ordinary, delta and full reviews (strong duties remain with Gemini 4 Neon, Sonnet, Sol or Opus).
+Admitted by maintainer decision WITHOUT a calibration, as Sol and Sonnet were; no calibration pass or parity claim is made. Limits: Reviewer independence is per run; nothing game-derived is published; and the deterministic two-host comparator evidence, validator, lint and definition of a match are unchanged.

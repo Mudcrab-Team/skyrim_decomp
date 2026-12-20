@@ -4,6 +4,7 @@
 // Adapted bodies: none
 #include "SkyrimVM_9e5110.h"
 
+// Saves both render-safe queues under their lock, then both post-render queues under theirs.
 bool SkyrimVM::SaveDeferredQueues(SavePatcher* a_patcher)
 {
     bool saved;

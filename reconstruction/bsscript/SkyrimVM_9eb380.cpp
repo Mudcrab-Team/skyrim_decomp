@@ -7,7 +7,7 @@
 #include <intrin.h>
 
 // Drops one reference to a registration name and frees it with the last one.
-static void ReleaseName(RegistrationName* a_name)
+static inline void ReleaseName(RegistrationName* a_name)
 {
     if (a_name && _InterlockedExchangeAdd(&a_name->refs, -1) == 1) {  // atomic release of one shared reference
         a_name->state.~NameReference();

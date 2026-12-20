@@ -4,6 +4,9 @@
 // Adapted bodies: none
 #include "SkyrimVM_9e19e0.h"
 
+// g_text_1992300: GUESS(low) STANDIN
+extern const char g_text_1992300[];
+
 // Wait for scripts to freeze before preparing saved bindings and detaching event sinks.
 void SkyrimVM::Freeze()
 {
@@ -16,7 +19,7 @@ void SkyrimVM::Freeze()
         Update(0.0f);
         impl->UpdateTasklets(0.0f);
         if (GetTickCount64Ms() - start > timeout) {
-            logger.PostMessage("error: VM timed out while waiting to freeze! Save will be bad.", 2);
+            logger.PostMessage(g_text_1992300, 2);
             expired = true;
         }
     }

@@ -121,7 +121,7 @@ also lints other Drafters' unfinished files; a Reviewer rejects the rest):
   `docs/sibling-x64.md`. Compiled output is a lead, not evidence.
 - **Sibling source (FNV).** `.local/sources/fnv_decomp` (momusdigital/fnv_decomp at `2b07cb3e`)
   may be read and reused by maintainer decision (`docs/authorizations.md`); it is CC0 1.0 apart from the
-  Xbox 360 PDB-derived names and Havok/Gamebryo material, which stay excluded, so label everything you take. Before drafting, open the file and line your pack's
+  Xbox 360 PDB-derived names and original Havok/Gamebryo SDK material, which stay excluded, so label everything you take. Its own reconstructions in `src/gamebryo2.2/` and `src/havok/` are its contributors' work and may be reused like any other unit. Before drafting, open the file and line your pack's
   "Sibling source" section gives for the same-named method and for the class's accessors and
   helpers. Adapt, do not assume: it is a 32-bit build of an older engine, most game units there
   are `/Od`, and its layouts, offsets and vtable slots do not carry over, so take shapes and
@@ -185,7 +185,15 @@ also lints other Drafters' unfinished files; a Reviewer rejects the rest):
   running it. `python3 tools/check_origin.py reconstruction/<area>/<Class>.h
   reconstruction/<area>/<Class>.cpp` (also printed by `attempt` as `origin:` lines, with an
   `origin advice:` line while one is undeclared) lists every body close to a same-named community
-  or sibling body; each `adapted` line it marks as not declared needs a header statement. `trivial`
+  or sibling body; each `similar` line it marks as not declared needs a header statement. `similar`
+  is a token measure, not a finding of copying: if you adapted the body, declare it as above; if you
+  never opened the upstream body (common for short helpers such as a spin lock unlock or a vector
+  operator, which the tool marks `short helper`), name the resemblance instead, for example
+  `// Adapted bodies: none known. The origin check reports <Class::method> as similar to
+  <repo>@<pin> <path>:<line> (<licence>); that file was not opened while drafting and nothing was
+  adapted from it.` A sibling resemblance also needs its `// Sibling source: <repo>@<pin>
+  <path>:<line> resembles <Class::method> (not opened while drafting; nothing was adapted from it;
+  <licence>)` line. The tool then prints `declares it not opened`. `trivial`
   lines (an empty body or one `return` of a constant, a member, `this` or a comparison of those) need nothing per body. It cannot see a body renamed or moved to another class,
   so declare those yourself.
 - Before you draft, read `docs/matching-cookbook.md` once. A flag bit the target tests as a load,

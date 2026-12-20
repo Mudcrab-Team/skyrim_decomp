@@ -26,9 +26,8 @@ struct ScriptType
     };
 };
 
-class ScriptVariable
+struct ScriptVariable
 {
-public:
     ScriptVariable(ScriptType a_type, float a_number) : type(a_type), payload(FloatPayload(a_number)) {}
     ~ScriptVariable() { ReleasePayload(); }
     void ReleasePayload();

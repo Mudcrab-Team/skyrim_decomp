@@ -4,6 +4,7 @@
 // Adapted bodies: none
 #include "SkyrimVM_9e64c0.h"
 
+// Loads four registration sets, two under each lock, and stops at the first failed load.
 bool SkyrimVM::LoadPairedRegistrations(LoadStorage* a_storage, std::uint16_t a_version)
 {
     bool ok;
