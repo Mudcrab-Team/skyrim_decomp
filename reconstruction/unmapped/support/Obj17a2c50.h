@@ -1,15 +1,16 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: binary-analysis (the pinned image listing; target RTTI).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Obj17a2c50, Base, g_unk3255938: GUESS(low) STANDIN; owner class and vtable type are unknown
+// IPathBuilderFactoryBase: EXE_RTTI
+// Obj17a2c50, g_unk3255938: GUESS(low) STANDIN; concrete subclass layout is unknown
 #pragma once
 
 class Obj17a2c50
 {
 public:
-    struct Base
+    struct IPathBuilderFactoryBase
     {
-        virtual ~Base() {}
+        virtual ~IPathBuilderFactoryBase() {}
     };
-    static Base g_unk3255938;
+    static IPathBuilderFactoryBase g_unk3255938;
 };

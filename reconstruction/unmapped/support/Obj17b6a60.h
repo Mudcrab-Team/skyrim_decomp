@@ -1,15 +1,16 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: binary-analysis (the pinned image listing; target RTTI).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Obj17b6a60, Base, g_unk3350a48: GUESS(low) STANDIN; owner class and vtable type are unknown
+// IMovementControllerDataTracker: EXE_RTTI
+// Obj17b6a60, g_unk3350a48: GUESS(low) STANDIN; concrete subclass layout is unknown
 #pragma once
 
 class Obj17b6a60
 {
 public:
-    struct Base
+    struct IMovementControllerDataTracker
     {
-        virtual ~Base() {}
+        virtual ~IMovementControllerDataTracker() {}
     };
-    static Base g_unk3350a48;
+    static IMovementControllerDataTracker g_unk3350a48;
 };

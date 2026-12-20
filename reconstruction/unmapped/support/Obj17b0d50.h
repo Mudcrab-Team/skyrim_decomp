@@ -1,15 +1,16 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: binary-analysis (the pinned image listing; target RTTI).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Obj17b0d50, Base, g_unk32738e8: GUESS(low) STANDIN; owner class and vtable type are unknown
+// hkBaseObject: EXE_RTTI
+// Obj17b0d50, g_unk32738e8: GUESS(low) STANDIN; concrete subclass layout is unknown
 #pragma once
 
 class Obj17b0d50
 {
 public:
-    struct Base
+    struct hkBaseObject
     {
-        virtual ~Base() {}
+        virtual ~hkBaseObject() {}
     };
-    static Base g_unk32738e8;
+    static hkBaseObject g_unk32738e8;
 };

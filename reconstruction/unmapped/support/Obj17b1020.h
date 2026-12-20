@@ -1,15 +1,16 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: binary-analysis (the pinned image listing; target RTTI).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Obj17b1020, Base, g_unk20ccac0: GUESS(low) STANDIN; owner class and vtable type are unknown
+// BSCoreMessage: EXE_RTTI
+// Obj17b1020, g_unk20ccac0: GUESS(low) STANDIN; concrete subclass layout is unknown
 #pragma once
 
 class Obj17b1020
 {
 public:
-    struct Base
+    struct BSCoreMessage
     {
-        virtual ~Base() {}
+        virtual ~BSCoreMessage() {}
     };
-    static Base g_unk20ccac0;
+    static BSCoreMessage g_unk20ccac0;
 };

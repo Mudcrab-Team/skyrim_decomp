@@ -1,15 +1,16 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: binary-analysis (the pinned image listing; target RTTI).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Obj17ac030, Base, g_unk20bc368: GUESS(low) STANDIN; owner class and vtable type are unknown
+// IMapCameraCallbacks: EXE_RTTI
+// Obj17ac030, g_unk20bc368: GUESS(low) STANDIN; concrete subclass layout is unknown
 #pragma once
 
 class Obj17ac030
 {
 public:
-    struct Base
+    struct IMapCameraCallbacks
     {
-        virtual ~Base() {}
+        virtual ~IMapCameraCallbacks() {}
     };
-    static Base g_unk20bc368;
+    static IMapCameraCallbacks g_unk20bc368;
 };
