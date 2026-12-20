@@ -1,0 +1,13 @@
+// Source exposure: binary-analysis (the pinned image listing).
+// Code origin: original reconstruction written from the pinned image listing, following the form of matched 0xb146c0 (unmapped/support/Objb146c0).
+// SPDX-License-Identifier: CC0-1.0
+// Obja451e0, Functiona451e0, Handlea451e0: GUESS(low) STANDIN; original owner and handler identity are unknown
+#pragma once
+
+void Handlea451e0(void* a_value);
+
+class Obja451e0
+{
+public:
+    void Functiona451e0(void* a_unused, void* a_value);
+};
