@@ -284,14 +284,16 @@ def sibling_problems(where, repo, rev, licence=None, strict_pins=False):
     pin, word = allowed
     out = []
     pins = [allowed, *SIBLING_LEGACY_PINS.get(repo, ())]
-    if strict_pins:
-        match = next((p for p in pins if rev.startswith(p[0])), None)
-    else:
-        match = next((p for p in pins if rev.startswith(p[0]) or p[0].startswith(rev)), None)
+    match = next((p for p in pins if rev.startswith(p[0]) or p[0].startswith(rev)), None)
+    truncated = strict_pins and match is not None and not rev.startswith(match[0])
     if repo == 'fo4-private':
         from fo4_private import REVISION
         match = allowed if rev in (pin, REVISION) else None
-    if match is None:
+        truncated = False
+    if truncated:
+        out.append(f'{where}: write the {repo} pin in full as {match[0]}, not {rev}')
+        word = match[1]
+    elif match is None:
         out.append(f'{where}: {repo} is pinned at {pin}, the citation gives {rev}')
     else:
         word = match[1]
@@ -300,20 +302,46 @@ def sibling_problems(where, repo, rev, licence=None, strict_pins=False):
     return out
 
 
-def source_exposure_problems(name, text, header):
-    """If the leading comment states `Source exposure:`, its line must name each kind of source the
-    file's SIBLING/SYMBOLS labels cite (catches the recurring #2024 self-review mismatch
-    mechanically). `mixed` alone does not count: it says several sources were seen, not which."""
+SYMBOLS_LABEL = re.compile(r'SYMBOLS\((?:tesv-2013-map|fo4-pdb|fnv-x360-pdb)\)')
+# Words that name a sibling or a symbol file in a `Source exposure:` statement. Letters and digits
+# bound them, not `\b`, so `fnv_decomp`, `siblings` and `PDBs` count while `0xf3` and `bitmap` do not.
+EXPOSURE_SIBLING_WORD = re.compile(r'(?<![a-z0-9])(?:siblings?|fnv|f3|fo4)(?![a-z0-9])')
+EXPOSURE_SYMBOL_WORD = re.compile(r'(?<![a-z0-9])(?:symbols?|maps?|pdbs?)(?![a-z0-9])')
+
+
+def exposure_statement(header):
+    """The text of the `Source exposure:` statement, lower-cased, or None. A statement whose
+    parenthesis is still open at the end of its line continues on the following comment lines."""
     m = re.search(r'Source exposure:\s*(.*)', header)
     if not m:
+        return None
+    parts = [m.group(1)]
+    depth = m.group(1).count('(') - m.group(1).count(')')
+    for line in header[m.end():].split('\n')[1:6]:
+        if depth <= 0:
+            break
+        text = line.lstrip('/*').strip()
+        if not text:
+            break
+        parts.append(text)
+        depth += text.count('(') - text.count(')')
+    return ' '.join(parts).lower()
+
+
+def source_exposure_problems(name, text, header):
+    """If the leading comment states `Source exposure:`, the statement must name each kind of source
+    the file's SIBLING/SYMBOLS labels cite (catches the recurring #2024 self-review mismatch
+    mechanically). `mixed` alone does not count: it says several sources were seen, not which.
+    Only well-formed labels count, so prose that mentions `SIBLING(...)` asks for nothing."""
+    val = exposure_statement(header)
+    if val is None:
         return []
-    val = m.group(1).lower()
     problems = []
-    uses_sibling = 'SIBLING(' in text or 'Sibling source:' in header
-    if uses_sibling and not re.search(r'\b(?:sibling|fnv|f3|fo4)\b', val):
+    uses_sibling = SIBLING_LABEL.search(text) or 'Sibling source:' in header
+    if uses_sibling and not EXPOSURE_SIBLING_WORD.search(val):
         problems.append(f'{name}: Source exposure omits the sibling source a SIBLING(...) label cites; '
                         'name it, e.g. "Source exposure: mixed (FNV sibling; the pinned image listing)"')
-    if 'SYMBOLS(' in text and not re.search(r'\b(?:symbol|symbols|map|pdb)\b', val):
+    if SYMBOLS_LABEL.search(text) and not EXPOSURE_SYMBOL_WORD.search(val):
         problems.append(f'{name}: Source exposure omits the symbol file a SYMBOLS(...) label cites; '
                         'name it, e.g. "Source exposure: mixed (sibling symbol map; the pinned image listing)"')
     return problems
@@ -328,19 +356,27 @@ def gpl_spdx_problems(name, text, header):
     """A file citing a GPL-family COMMUNITY(...) label (GPL, LGPL, AGPL) needs an
     SPDX-License-Identifier line in its leading comment that names that label's licence: for a
     GPL-3.0 label an id of GPL-3.0, GPL-3.0-only or GPL-3.0-or-later. An MIT, LGPL or GPL-2.0 id
-    does not satisfy a GPL-3.0 label. A label without a version (GPL) takes any GPL-<version> id."""
-    ids = {spdx_base(t) for m in re.finditer(r'^//[ \t]*SPDX-License-Identifier:([^\n]*)', header, re.M)
+    does not satisfy a GPL-3.0 label. A label without an SPDX version (GPL, or a spelling such as
+    GPLv3 that GPL_LABEL also reads as GPL) takes any id of its family: GPL-<version> for GPL."""
+    ids = {spdx_base(t) for m in re.finditer(r'^(?://|/?\*)[ \t]*SPDX-License-Identifier:([^\n]*)', header, re.M)
            for t in re.findall(r'[A-Za-z0-9.+-]+', m.group(1))}
     problems, seen = [], set()
     for m in COMMUNITY_LABEL.finditer(text):
         licence = m.group(3)
         base = spdx_base(licence)
-        if not re.fullmatch(r'(?:A|L)?GPL(?:-[0-9.]+)?', base) or base in seen:
+        family = re.match(r'(?:A|L)?GPL', base)
+        if not family or base in seen:
             continue
         seen.add(base)
-        if base in ids or any(i.startswith(base + '-') for i in ids if '-' not in base):
-            continue
-        example = f'{base}-only' if '-' in base else f'{base}-3.0-only'
+        family = family.group(0)
+        if re.fullmatch(r'(?:A|L)?GPL-[0-9.]+', base):
+            if base in ids:
+                continue
+            example = f'{base}-only'
+        else:
+            if any(i.startswith(family + '-') for i in ids):
+                continue
+            example = f'{family}-3.0-only'
         problems.append(f'{name}:{line_of(text, m.start())}: a {licence} COMMUNITY label needs a '
                         f'"// SPDX-License-Identifier: {example}" (or -or-later) line naming that licence')
     return problems
@@ -619,6 +655,18 @@ def leading_comment(text):
         else:
             break
     return '\n'.join(lines)
+
+
+def edited_header_problems(name, text, header):
+    """The provenance rules a new or changed unit header must meet beyond the general lint: the
+    Source exposure statement names the label sources, a GPL-family label has its SPDX line, and a
+    SIBLING pin is not a truncated prefix. tools/header_check.py (the CI `scope` job) and
+    tools/compact_headers.py call this for headers that change; `lint_file(compact=True)` applies
+    the same rules."""
+    strict = sibling_label_problems(name, text, strict_pins=True) + sibling_header_problems(name, header, strict_pins=True)
+    lax = set(sibling_label_problems(name, text) + sibling_header_problems(name, header))
+    return (source_exposure_problems(name, text, header) + gpl_spdx_problems(name, text, header)
+            + [p for p in strict if p not in lax])
 
 
 def include_layout_problems(name, text):

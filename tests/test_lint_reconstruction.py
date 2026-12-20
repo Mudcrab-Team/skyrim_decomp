@@ -600,3 +600,40 @@ class CompactHeaderTests(LintTests):
         self.assertTrue(check(bare, 'LGPL-3.0-only'))
         # MIT labels need no GPL line.
         self.assertEqual(check('// W: COMMUNITY(owner/lib@1234567, MIT)\n'), [])
+        # A GPL-family word without an SPDX version (GPLv3) is still a GPL label, as GPL_LABEL reads it.
+        self.assertIn('GPL-3.0-only', check('// W: COMMUNITY(owner/lib@1234567, GPLv3)\n', 'MIT')[0])
+        self.assertEqual(check('// W: COMMUNITY(owner/lib@1234567, GPLv3)\n', 'GPL-3.0-only'), [])
+        # An SPDX line in a block comment counts.
+        block = '/* SPDX-License-Identifier: GPL-3.0-only */\n' + gpl
+        self.assertEqual(lint.gpl_spdx_problems('a.h', block, lint.leading_comment(block)), [])
+
+    def test_source_exposure_reads_word_forms_wrapped_lines_and_real_labels(self):
+        sib = '// Foo: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)\n'
+        sym = '// Bar: SYMBOLS(fo4-pdb)\n'
+
+        def check(exposure, labels):
+            text = f'// Source exposure: {exposure}\n{labels}int x;\n'
+            return lint.source_exposure_problems('a.h', text, lint.leading_comment(text))
+        for named in ('mixed (siblings; listing)', 'mixed (momusdigital/fnv_decomp@2b07cb3e; listing)',
+                      'mixed (f3_decomp; listing)', 'mixed (FO4-private; listing)'):
+            self.assertEqual(check(named, sib), [], named)
+        for named in ('mixed (FO4 PDBs; listing)', 'mixed (2013 linker maps; listing)', 'mixed (fo4-pdb names)'):
+            self.assertEqual(check(named, sym), [], named)
+        # Letters bound the words: 0xf3 is not f3, and bitmap is not map.
+        self.assertTrue(check('mixed (listing at 0xf3)', sib))
+        self.assertTrue(check('mixed (a bitmap)', sym))
+        # A statement whose parenthesis is open at the end of its line continues on the next comment line.
+        self.assertEqual(check('mixed (the pinned listing;\n//   FNV sibling body)', sib), [])
+        self.assertTrue(check('mixed (the pinned listing).\n// FNV sibling body notes', sib))
+        # Prose that mentions a label is not a label.
+        self.assertEqual(check('binary-analysis', '// No SIBLING(...) label is needed here; no SYMBOLS( either.\n'), [])
+        text = '// Source exposure: binary-analysis\nint x; // unlike the SIBLING( version\n'
+        self.assertEqual(lint.source_exposure_problems('a.h', text, lint.leading_comment(text)), [])
+
+    def test_edited_header_problems_reports_only_what_strict_pins_add(self):
+        short = '// Source exposure: mixed (FNV sibling)\n// Foo: SIBLING(momusdigital/fnv_decomp@2b07cb3, CC0-1.0)\nint x;\n'
+        problems = lint.edited_header_problems('a.h', short, lint.leading_comment(short))
+        self.assertEqual(len(problems), 1)
+        self.assertIn('2b07cb3', problems[0])
+        full = short.replace('@2b07cb3,', '@2b07cb3e,')
+        self.assertEqual(lint.edited_header_problems('a.h', full, lint.leading_comment(full)), [])
