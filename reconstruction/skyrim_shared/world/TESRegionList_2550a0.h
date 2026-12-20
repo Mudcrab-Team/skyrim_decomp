@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: CC0-1.0
+// Source exposure: binary-analysis
 // Original reconstruction for 0x2550a0 from the pinned image listing.
 // TESRegionList: CRASHLOGGER_PDB(59818@2026.10.24)
 // RegionCacheEntry, RegionCachePair, RegionListBase, first, second, item, next, ownsMemory, g_regionCache, g_regionListCount: GUESS(low)

@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: CC0-1.0
+// Source exposure: binary-analysis
 // Original reconstruction for 0x409f20 from the pinned image listing.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x409f20 CrossHairPickData::~CrossHairPickData

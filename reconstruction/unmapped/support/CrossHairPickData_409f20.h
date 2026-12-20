@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: CC0-1.0
+// Source exposure: binary-analysis
 // Original reconstruction for 0x409f20 from the pinned image listing.
 // CrossHairPickData: CRASHLOGGER_PDB(59818@2026.10.24)
 // PickRefObject, PickSmartPtr, SingletonBase, ScopedMemContext, g_tlsMemContext, g_singleton, DeleteThis, IncRef, DecRef, refCount, ptr, unk00, pickObject, savedContext: GUESS(low)

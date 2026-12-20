@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: CC0-1.0
+// Source exposure: binary-analysis
 // Original reconstruction for 0x2ad0e0 from the pinned image listing.
 // TESObjectLAND, TESObjectLAND::GetWorldCellXY: CRASHLOGGER_PDB(59818@2026.10.24)
 // LandParentCell, LandLoadedData, GetCoordinates, GetCellXY, cellX, cellY, parentCell, loadedData, unk00, unk38, outX, outY: GUESS(low)
@@ -23,6 +24,7 @@ class TESObjectLAND
 public:
     void GetWorldCellXY(float& outX, float& outY) const;
 
+    // Force inlining so MSVC preserves the single-frame branch layout of GetWorldCellXY
     __forceinline void GetCellXY(std::int32_t& outX, std::int32_t& outY) const
     {
         if (loadedData)

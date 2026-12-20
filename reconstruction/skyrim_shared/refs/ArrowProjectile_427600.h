@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: CC0-1.0
+// Source exposure: binary-analysis
 // Original reconstruction for 0x427600 from the pinned image listing.
 // ArrowProjectile, ArrowProjectile::GetStartingAngle: CRASHLOGGER_PDB(59818@2026.10.24)
 // StreamObject, StreamTransferFn, Read, position, transfer, stream, unk00, buffer, elemSize, count: GUESS(low)
