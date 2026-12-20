@@ -13,7 +13,7 @@
 // Function1a2200, Function1ab430, Function1ab720, Function1ab460, Function1bab60, Function1bbc80, Function30d0e0, Function2c52d0, Function2bd4b0, Function2bcbf0, Function2bee00, Function2bf910, Function5210d0: GUESS(low)
 #pragma once
 
-#include "../../unmapped/support/TESObjectLAND.h"
+#include "../../unmapped/support/TESObjectLAND_19edb0.h"
 #include "../../bscore/AutoMemContext.h"
 #include "../../bscore/BSReadWriteLock.h"
 #include "../../bscore/MemoryManager.h"

@@ -13,7 +13,7 @@
 
 
 #include "TESGlobals.h"
-#include "../unmapped/support/NiPoint3.h"
+#include "../unmapped/support/NiPoint3_1a18a0.h"
 #include <cstddef>
 #include <cstdint>
 

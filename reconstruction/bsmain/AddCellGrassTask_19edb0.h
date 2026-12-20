@@ -10,7 +10,7 @@
 // BSTSmartPointer: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
-#include "../unmapped/support/TESObjectLAND.h"
+#include "../unmapped/support/TESObjectLAND_19edb0.h"
 #include <cstddef>
 #include <cstdint>
 

@@ -7,7 +7,7 @@
 // gTES, kNullHandle, unk31df300, Function1a2200, Function1a5c50, LookupByHandle, SmartPointer194050, IOManager194050, gModelLoader194050, EntryPair194050, Process194880, Finish19c490, Enqueue19c3a0, Function194050, handle, refHandle, smallCount, smallBuf, smallPtr, unk88: GUESS(low) STANDIN
 #pragma once
 
-#include "../unmapped/support/BSHandleRefObject.h"
+#include "../unmapped/support/BSHandleRefObject_194050.h"
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
