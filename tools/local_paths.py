@@ -65,6 +65,9 @@ def main_checkout_local(root):
     to this directory per resource.
     """
     root = Path(root)
+    dotgit = root / '.git'
+    if dotgit.is_dir() and not (dotgit / 'commondir').exists():
+        return None
     try:
         proc = subprocess.run(['git', 'rev-parse', '--path-format=absolute', '--git-common-dir', '--git-dir'],
                               cwd=root, capture_output=True, text=True, timeout=20)
