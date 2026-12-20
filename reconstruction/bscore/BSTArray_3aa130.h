@@ -1,0 +1,115 @@
+// Source exposure: mixed (the pinned image listing and its run-time type information; community headers).
+// Code origin: original reconstruction from the pinned image listing; the form follows the matched 0x1512410 (reconstruction/bscore/BSTArray_RE__NiPointer_RE__BSLight.cpp).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// BSTArray, BSTArrayBase, BSTArrayHeapAllocator, BSTArrayAllocatorFunctor: EXE_RTTI; the functor's type information spells all of them
+// AddUninitialized, Add, QBuffer, QAllocSize, pBuffer, iAllocSize, iSize, pAllocator: GUESS(low); the names are those of reconstruction/bsshader/ShadowSceneNode.h
+// IAllocatorFunctor, Allocate, Reallocate, Deallocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Element3aa130, Element4322e0, Object4322e0, value, object, a_value, a_object, a_arg: STANDIN GUESS(low); only the element sizes are known
+// A, U, a_allocSize, a_allocator, a_copyCount, a_copyFrom, a_count, a_itemSize, a_newCount, a_oldCount, index, item: GUESS(low)
+#pragma once
+
+#include <cstdint>
+#include <new>
+
+// The element count of an engine array and the growth step all arrays share.
+class BSTArrayBase
+{
+public:
+    // How the growth step reaches the storage of the array it works for.
+    class IAllocatorFunctor
+    {
+    public:
+        virtual bool Allocate(std::uint32_t a_count, std::uint32_t a_itemSize) const = 0;
+        virtual bool Reallocate(std::uint32_t a_newCount, std::uint32_t a_oldCount, std::uint32_t a_copyFrom, std::uint32_t a_copyCount, std::uint32_t a_itemSize) const = 0;
+        virtual void Deallocate() const = 0;
+        virtual ~IAllocatorFunctor() {}
+    };
+
+    std::uint32_t AddUninitialized(const IAllocatorFunctor& a_allocator, std::uint32_t a_allocSize, std::uint32_t a_itemSize);  // callee at 0xce0a20
+
+    std::uint32_t iSize;  // 00
+};
+
+// The heap block of an engine array.
+class BSTArrayHeapAllocator
+{
+public:
+    bool Allocate(std::uint32_t a_count, std::uint32_t a_itemSize);
+    bool Reallocate(std::uint32_t a_newCount, std::uint32_t a_oldCount, std::uint32_t a_copyFrom, std::uint32_t a_copyCount, std::uint32_t a_itemSize);
+    void Deallocate();
+
+    // The elements.
+    void* QBuffer() { return pBuffer; }
+
+    // How many elements fit.
+    std::uint32_t QAllocSize() const { return iAllocSize; }
+
+    void*         pBuffer;     // 00
+    std::uint32_t iAllocSize;  // 08
+};
+
+// Forwards the growth step's calls to one allocator.
+template <class A>
+struct BSTArrayAllocatorFunctor : public BSTArrayBase::IAllocatorFunctor
+{
+    BSTArrayAllocatorFunctor(A* a_allocator) :
+        pAllocator(a_allocator)
+    {
+    }
+
+    ~BSTArrayAllocatorFunctor() override {}
+
+    bool Allocate(std::uint32_t a_count, std::uint32_t a_itemSize) const override
+    {
+        return pAllocator->Allocate(a_count, a_itemSize);
+    }
+
+    bool Reallocate(std::uint32_t a_newCount, std::uint32_t a_oldCount, std::uint32_t a_copyFrom, std::uint32_t a_copyCount, std::uint32_t a_itemSize) const override
+    {
+        return pAllocator->Reallocate(a_newCount, a_oldCount, a_copyFrom, a_copyCount, a_itemSize);
+    }
+
+    void Deallocate() const override { pAllocator->Deallocate(); }
+
+    A* pAllocator;  // 08
+};
+
+template <class T, class A>
+class BSTArray : public A, public BSTArrayBase
+{
+public:
+    // Appends an element built from a_arg; returns its index, or 0xFFFFFFFF when there is no room.
+    template <class U>
+    std::uint32_t Add(U a_arg)
+    {
+        std::uint32_t index = BSTArrayBase::AddUninitialized(BSTArrayAllocatorFunctor<A>(this), A::QAllocSize(), sizeof(T));
+        if (index != 0xFFFFFFFF) {
+            T* item = static_cast<T*>(A::QBuffer()) + index;
+            new (item) T(a_arg);
+        }
+        return index;
+    }
+};
+
+// The elements of the two arrays.
+struct Element3aa130
+{
+    explicit Element3aa130(std::uint32_t a_value) :
+        value(a_value)
+    {
+    }
+
+    std::uint32_t value;  // 00
+};
+
+class Object4322e0;
+
+struct Element4322e0
+{
+    explicit Element4322e0(Object4322e0* a_object) :
+        object(a_object)
+    {
+    }
+
+    Object4322e0* object;  // 00
+};
