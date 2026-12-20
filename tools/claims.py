@@ -48,6 +48,9 @@ CLAIM_RULES = ('This claim lapses after 24 hours without activity (a comment, an
                'finding, a rejection, a missing self-review or claim link, a conflict) it ends with a "Fix deadline" '
                'line, and the author has 24 hours to do what it asks. Otherwise the bot closes the PR and its '
                'functions become free to claim again. A status that says the bot is at fault never counts.')
+# A linked claim issue the bot could not read (perhaps a GitHub failure on its side): the PR bot's fix deadline
+# never runs on a hold that names one.
+UNREAD_CLAIM = 'could not be read as a claim issue'
 TOKEN = re.compile(r'(?<![A-Za-z0-9])0x([0-9a-fA-F]+)\b')
 ENTRY = re.compile(r'0x([0-9a-fA-F]+)(?:-0x([0-9a-fA-F]+))?(?:\s+[^\r\n]+)?')
 
@@ -139,7 +142,7 @@ def prior_claim_problems(rvas, build, author, body, issues, opened_at=None, min_
     for number in numbers:
         raw = issues.get(number)
         if raw is None:
-            problems.append(f'#{number} could not be read as a claim issue')
+            problems.append(f'#{number} {UNREAD_CLAIM}')
             continue
         item = parse_issue(raw)
         who = {a.casefold() for a in item['assignees'] + [((raw.get('user') or {}).get('login')) or ''] if a}

@@ -23,26 +23,34 @@ The default cap is 10 open claims per operator. Set `SR_PR_CLAIM_LIMIT` to chang
 claim of a PR that only waits on its author, so the cap counts PRs that need work.
 Fix deadline: each poll, `close_overdue_prs` looks at every PR whose current head waits on its author with positive
 evidence of something to fix:
-- a rejected precheck;
-- a self-review or claim-link hold the author was told about;
-- a conflict the bot did not fail to resolve itself;
-- a finished decision with a non-bot-side `fail:` verdict, a review-found leak, or a `scope`, `review`,
-  `regression` or `rerecord` block.
+- a rejected check (header, lint, notes or duplicate-RVA rejection);
+- a self-review or claim-link hold the author was told about, unless it names a claim issue the bot could not read;
+- a conflict the bot recorded (`CONFLICT_LOGIC` 3) as not being its own failure to merge main or push the merge;
+- a finished decision with no bot-side verdict at all and with a review finding (`fail:review`), a review-found leak,
+  or a `scope`, `review`, `regression` or `rerecord` block.
 
 Anything else never counts. That includes every bot-side hold (host failure backoff, the error breaker, a record, the
-scan, an unreadable review, a bot-side verdict, a tooling hold) and a head with nothing to fix (only debt, all
-matched, "stays open for the maintainer").
+scan, an unreadable review, any decision with a bot-side verdict such as a host byte mismatch, a tooling hold) and a
+head with nothing to fix (only debt, all matched, "stays open for the maintainer").
 
 Its clock (`waiting` in the head's state) starts only once this host's own sticky for that head ends with the
 "Fix deadline" line. The sweep adds the line to an existing sticky that lacks it, so PRs already waiting at deploy get
 the notice and then a full 24 hours. A peer host's sticky is left to that peer.
 
-After 24 hours the sweep reads the PR again, and it must still be open on the same head. A self-review or claim-link
-hold must also have been rechecked since its last update. The sweep then closes the PR and says why in the sticky,
-keeping the status it waited on. It takes the PR claim for the writes and gives it back.
+After 24 hours the sweep checks three things before it closes:
+- the sticky must still be this host's, for this head, with the line and the status text the clock started on. A
+  peer's status (perhaps a bot fault) pauses the clock; a changed status starts the 24 hours again;
+- the PR must still be open on the same head;
+- a self-review or claim-link hold must have been rechecked since the PR's last update.
 
-A head that stops waiting pauses its clock, which resumes only with the same status text (a deploy that reruns a
-rejection). A head unseen for an hour (bot down, draft, other base) or a reopened PR starts again.
+It then closes the PR and says why in the sticky, keeping the status it waited on. Every sticky write takes the PR
+claim and gives it back at once, so waiting PRs never hold the operator's claim cap.
+
+A head that stops waiting pauses its clock. It resumes with its old start only with the same status text and within
+an hour of last being seen waiting (a deploy that reruns a rejection). A head unseen for longer (bot down, draft, other
+base, a long bot-side hold) starts again. A PR reopened after a deadline close gets the status it waited on back in
+its sticky and starts again. The sweep reads the comments of every waiting PR whose clock has not started yet, one call
+per PR per tick.
 PRs are processed oldest first by PR number so no backlog item starves behind newer pushes.
 A bot under the service pins each new `origin/main` by itself. To keep a hand-deployed revision that is not on
 `origin/main` yet, set `SR_BOT_WATCH_MAIN=0` in the service's `extra_env`; remove it to follow `main` again.

@@ -30,10 +30,17 @@ class FakeGh:
 class FakeBot:
     def __init__(self):
         self.dry_run, self.code_sha, self.login = False, 'c' * 40, LOGIN
+        # Like the real one: claim_pr takes the PR claim and keeps it; only release gives it back.
+        self.held = set()
         self.pr_claims = types.SimpleNamespace(released=[])
-        self.pr_claims.release = lambda n, missing_ok=False: self.pr_claims.released.append(n) or True
+        self.pr_claims.release = self.release
         self.comments, self.live, self.ran, self.said = {}, {}, [], []
-        self.rejected, self.claim_taken, self.close_fails = set(), False, False
+        self.rejected, self.claim_taken, self.close_fails, self.say_fails = set(), False, False, False
+
+    def release(self, number, missing_ok=False):
+        self.pr_claims.released.append(number)
+        self.held.discard(number)
+        return True
 
     def already_rejected(self, pr):
         return pr['number'] in self.rejected
@@ -42,12 +49,15 @@ class FakeBot:
     def claim_pr(self, pr):
         if self.claim_taken:
             raise pr_claims.ClaimError('claimed by another operator')
+        self.held.add(pr['number'])
         yield
 
     def bot_comments(self, number):
         return self.comments.get(number, [])
 
     def say(self, number, body):
+        if self.say_fails:
+            raise pr_claims.ClaimError(f'PR #{number} assignees changed before write')
         self.said.append((number, body))
         self.comments[number] = [{'login': LOGIN, 'body': body}]
 
@@ -141,7 +151,7 @@ class FixDeadline(Base):
 
     def test_author_side_holds_all_count(self):
         prs = [listing(n) for n in range(10, 20)]
-        self.finish(prs[0], {'blocked': 'conflict', 'merge': False, 'verdicts': {}})
+        self.finish(prs[0], {'blocked': 'conflict', 'merge': False, 'verdicts': {}}, conflict_merge_error=False)
         prs[0]['mergeable'] = 'CONFLICTING'
         self.state(prs[1])
         self.bot.rejected.add(11)
@@ -154,7 +164,7 @@ class FixDeadline(Base):
         for pr, blocked in zip(prs[4:8], ('scope', 'review', 'regression', 'rerecord')):
             self.finish(pr, {'blocked': blocked, 'merge': False, 'verdicts': {}})
         self.finish(prs[8], {'blocked': 'companion', 'merge': False, 'verdicts': {'0x10': 'fail:review'}})
-        self.finish(prs[9], {'blocked': None, 'merge': False, 'verdicts': {'0x10': 'fail:', '0x20': 'matched'}})
+        self.finish(prs[9], {'blocked': None, 'merge': False, 'verdicts': {'0x10': 'fail:review', '0x20': 'matched'}})
         for pr in prs:
             self.tell(pr)
         self.sweep(prs, now=0.0)
@@ -172,6 +182,12 @@ class FixDeadline(Base):
             ({'blocked': None, 'merge': False, 'verdicts': {'0x10': 'debt'}}, None),  # only debt
             ({'blocked': None, 'merge': False, 'verdicts': {'0x10': 'matched'}}, None),  # stays open for the maintainer
             ({'blocked': 'ci', 'merge': False, 'verdicts': {}}, None),  # not on the author list
+            # One bot-side verdict makes the whole status the bot's (as `decision_meta` says, with no notice).
+            ({'blocked': None, 'merge': False, 'verdicts': {'0x10': 'fail:review', '0x20': 'fail:host1'}}, None),
+            ({'blocked': 'companion', 'merge': False, 'verdicts': {'0x10': 'fail:review', '0x20': 'fail:record'}},
+             None),
+            # A conflict head from before CONFLICT_LOGIC 3 does not say whether the bot's merge failed.
+            ({'blocked': 'conflict', 'merge': False, 'verdicts': {}}, None),
         ]
         prs = []
         for index, (summary, decision) in enumerate(cases):
@@ -186,7 +202,10 @@ class FixDeadline(Base):
                                                 next=10 * DAY, posted=True))
         unsaid = listing(52)
         self.state(unsaid).set('summary', {'blocked': 'self-review', 'merge': False, 'verdicts': {}})
-        prs += [conflict, failing, unsaid]
+        unread = listing(53)
+        self.state(unread).set('summary', {'blocked': 'self-review', 'merge': False, 'verdicts': {}})
+        self.state(unread).set('self_review_said', pr_bot.claim_first_hold_text([f'#9 {pr_bot.batch_claims.UNREAD_CLAIM}']))
+        prs += [conflict, failing, unsaid, unread]
         for pr in prs:
             self.tell(pr)
         self.sweep(prs, now=0.0)
@@ -286,6 +305,105 @@ class FixDeadline(Base):
         self.bot.claim_taken, self.bot.dry_run = False, True
         self.assertEqual(self.sweep(prs, now=DAY), [])
         self.assertEqual(self.bot.ran, [])
+
+
+class SecondReview(Base):
+    """Cases from the second fresh-context review of PR 3275."""
+
+    def test_adding_the_notice_gives_the_claim_back(self):
+        prs = [listing(n) for n in (90, 91)]
+        held = self.state(prs[0])
+        held.set('summary', {'blocked': 'self-review', 'merge': False, 'verdicts': {}})
+        held.set('self_review_said', 'post a self-review')
+        self.finish(prs[1], FINDING)
+        for pr in prs:
+            self.tell(pr, notice=False)
+        self.sweep(prs, now=0.0)
+        self.assertIn(pr_bot.FIX_DEADLINE_NOTICE, self.bot.comments[90][0]['body'])
+        self.assertEqual(self.bot.held, set())
+        self.assertEqual(sorted(self.bot.pr_claims.released), [90, 91])
+
+    def test_a_peer_status_after_the_clock_started_stops_the_close(self):
+        pr = listing(92)
+        self.finish(pr, FINDING)
+        self.tell(pr, 'finding A')
+        self.sweep([pr], now=0.0)
+        # Another host reruns the head with newer code and says it failed on its side.
+        self.tell(pr, 'host failure: retrying', meta=dict(head=pr['headRefOid'], kind='host-failure'), login='peer')
+        self.assertEqual(self.sweep([pr], now=DAY), [])
+        self.assertEqual(self.sweep([pr], now=3 * DAY), [])
+        self.assertEqual(self.bot.ran, [])
+
+    def test_a_changed_status_starts_the_24_hours_again(self):
+        pr = listing(93)
+        self.finish(pr, FINDING)
+        self.tell(pr, 'self-review missing')
+        self.sweep([pr], now=0.0)
+        self.tell(pr, 'self-review incomplete')
+        self.assertEqual(self.sweep([pr], now=DAY), [])
+        self.assertEqual(self.state(pr).get('waiting')['since'], DAY)
+        closed = self.sweep([pr], now=2 * DAY)
+        self.assertEqual(closed, [93])
+        self.assertIn('self-review incomplete', self.bot.said[-1][1])
+
+    def test_a_long_bot_side_pause_starts_the_clock_again(self):
+        pr = listing(94)
+        self.finish(pr, FINDING)
+        self.tell(pr)
+        self.sweep([pr], now=0.0)
+        self.state(pr).drop('done')  # a long host-failure hold: the head does not wait on its author
+        self.sweep([pr], now=DAY - 3600)
+        self.state(pr).set('done', True)
+        self.last = None  # the hold lasted three days with no passes that count
+        self.sweep([pr], now=4 * DAY)
+        self.assertEqual(self.state(pr).get('waiting')['since'], 4 * DAY)
+        self.assertEqual(self.sweep([pr], now=4 * DAY + 1), [])
+
+    def test_a_claim_error_after_the_close_still_gives_the_claim_back(self):
+        pr = listing(95)
+        self.finish(pr, FINDING)
+        self.tell(pr)
+        self.sweep([pr], now=0.0)
+        self.bot.say_fails = True
+        self.assertEqual(self.sweep([pr], now=DAY), [95])
+        self.assertEqual(self.bot.held, set())
+
+    def test_a_reopened_pr_gets_its_status_back_and_a_lagging_listing_does_nothing(self):
+        pr = listing(96)
+        self.finish(pr, FINDING)
+        self.tell(pr, 'finding A')
+        self.sweep([pr], now=0.0)
+        self.assertEqual(self.sweep([pr], now=DAY), [96])
+        self.bot.live[96] = {'state': 'CLOSED', 'headRefOid': pr['headRefOid']}
+        said = len(self.bot.said)
+        self.sweep([pr], now=DAY + 60)  # the listing still shows it open
+        self.assertEqual(len(self.bot.said), said)
+        self.assertIsNotNone(self.state(pr).get('closed_overdue'))
+        self.bot.live[96] = {'state': 'OPEN', 'headRefOid': pr['headRefOid']}
+        self.sweep([pr], now=DAY + 120)
+        body = self.bot.comments[96][0]['body']
+        self.assertNotIn(pr_bot.OVERDUE_CLOSE_COMMENT, body)
+        self.assertIn('finding A', body)
+        self.assertIn(pr_bot.FIX_DEADLINE_NOTICE, body)
+        self.assertEqual(self.state(pr).get('waiting')['since'], DAY + 120)
+
+    def test_the_notice_and_the_sweep_agree_for_every_decision(self):
+        decisions = [
+            dict(FINDING),
+            {'blocked': None, 'merge': False, 'verdicts': {'0x10': 'fail:review', '0x20': 'fail:host1'}},
+            {'blocked': 'companion', 'merge': False, 'verdicts': {'0x10': 'fail:review'}},
+            {'blocked': 'stale', 'merge': False, 'verdicts': {'0x10': 'fail:review', '0x20': 'fail:missing'}},
+            {'blocked': None, 'merge': False, 'verdicts': {'0x10': 'debt'}},
+            {'blocked': 'leak', 'leak_source': 'unreadable-review', 'merge': False, 'verdicts': {'0x10': 'blocked'}},
+            {'blocked': 'leak', 'leak_source': 'review', 'merge': False, 'verdicts': {'0x10': 'blocked'}},
+            {'blocked': 'scope', 'merge': False, 'verdicts': {}},
+            {'blocked': 'record', 'merge': False, 'verdicts': {}},
+            {'blocked': 'tooling', 'merge': False, 'verdicts': {}},
+        ]
+        for decision in decisions:
+            with self.subTest(decision=decision):
+                meta = pr_bot.decision_meta('a' * 40, decision)
+                self.assertEqual(pr_bot.waits_on_author_meta(meta), pr_bot.decision_waits_on_author(decision))
 
 
 class DeadlineNotice(unittest.TestCase):

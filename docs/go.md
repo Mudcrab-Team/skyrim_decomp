@@ -167,8 +167,9 @@ act by then, the bot closes the PR and its functions are free for anyone to clai
 again.
 
 A status that says the bot is at fault never counts: a host failure, the error breaker, a record it could not write,
-its own scan, a review answer it could not read, or a merge of main it failed to make. Neither does a status that
-leaves nothing for you to fix. After a close, claim the functions again and open a new PR; someone else may claim them
+its own scan, a review answer it could not read, a claim issue it could not read, a merge of main it failed to make,
+or a byte mismatch on one of its hosts. Neither does a status that leaves nothing for you to fix. A status that
+changes starts the 24 hours again. After a close, claim the functions again and open a new PR; someone else may claim them
 first.
 
 `./sr next` hides functions that another person's live claim holds, but it reads the claims from a

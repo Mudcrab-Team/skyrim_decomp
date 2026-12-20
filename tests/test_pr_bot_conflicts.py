@@ -369,7 +369,7 @@ class AfterTheBotsMergeTests(unittest.TestCase):
     def test_the_new_head_is_reviewed_and_its_stale_companion_is_recorded_again(self):
         bot = shared.FakeBot(self.work, review=shared.WITH_COMPANION,
                              h1={0x10: 'pass', 0x20: 'pass', 0x30: 'pass'}, h2={0x10: 'pass', 0x20: 'pass', 0x30: 'pass'})
-        bot.merge_main_into_branch = lambda pr: 'd' * 40
+        bot.merge_main_into_branch = lambda pr, **_: 'd' * 40
         out = bot.process(dict(shared.PR, mergeable='CONFLICTING'))
         self.assertEqual((out['blocked'], out['main_merged']), (None, 'd' * 40))
         self.assertEqual((bot.seen('review'), bot.seen('record'), bot.seen('gh', 'pr', 'comment')), ([], [], []))
