@@ -7,6 +7,6 @@
 #include "ClassTypeLeaf122b5e0.h"
 const BSFixedString & ClassTypeLeaf122b5e0::QClassType()
 {
-    static BSFixedString typeString("ClassTypeLeaf122b5e0");
+    static BSFixedString typeString("Angle Gain");
     return typeString;
 }
