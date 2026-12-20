@@ -5571,6 +5571,13 @@ class Bot:
                                                          meta=meta))
                         except (Stop, subprocess.SubprocessError, OSError):
                             pass  # the block stands; the comment is only a courtesy
+                        if self.pr_claims is not None:
+                            try:
+                                self.pr_claims.release(number, missing_ok=True)
+                            except (Stop, subprocess.SubprocessError, OSError, ValueError, KeyError,
+                                    pr_claims.ClaimError) as rel_exc:
+                                print(f'{stamp()} pr {number}: releasing the claim after host-failure block failed '
+                                      f'({rel_exc}); release_idle_claims will retry', file=sys.stderr, flush=True)
                         return None
                     # Said on every retry past the threshold, so the count and the next try stay current. The ledger
                     # is saved first: a failed comment write must not lose the count, or the breaker never trips.

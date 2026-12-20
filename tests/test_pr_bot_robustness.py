@@ -451,9 +451,16 @@ class AttemptTests(WorkDir):
 
     def test_the_same_host_failure_again_and_again_stops_the_retries_until_a_push_or_deploy(self):
         bot = self.bot_failing_with(pr_bot.HostFailure('verifier host timed out (t-0)'))
+        released = []
+        class _Claims:
+            def release(self, number, missing_ok=False):
+                released.append((number, missing_ok))
+                return True
+        bot.pr_claims = _Claims()
         now = self.fail_until_blocked(bot)
         self.assertEqual(bot.runs, pr_bot.HOST_BREAKER_THRESHOLD)
         self.assertTrue(bot.bot_error_blocked(PR))
+        self.assertEqual(released, [(7, True)])
         body = bot.comments[0]['body']
         self.assertIn('stopped retrying', body)
         self.assertIn(f'Same failure {pr_bot.HOST_BREAKER_THRESHOLD} times in a row', body)
