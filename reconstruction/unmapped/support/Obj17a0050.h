@@ -1,15 +1,23 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; through BSTDerivedCreator.h, permitted sibling declarations; target RTTI).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Obj17a0050, Base, g_unk3252308: GUESS(low) STANDIN; owner class and vtable type are unknown
+// IBSTCreator: SIBLING(fo4-private@1b765c70, author-permission)
+// Actor, BSFixedStringCI, IHandlerFunctor: EXE_RTTI
+// Obj17a0050, Creator, g_unk3252308: GUESS(low) STANDIN; concrete derived creator type is unknown
 #pragma once
+#include "../../bssystem/BSTDerivedCreator.h"
+
+class Actor;
+class BSFixedStringCI;
+template <class, class> class IHandlerFunctor;
 
 class Obj17a0050
 {
 public:
-    struct Base
+    struct Creator : public IBSTCreator<IHandlerFunctor<Actor, BSFixedStringCI>>
     {
-        virtual ~Base() {}
+        IHandlerFunctor<Actor, BSFixedStringCI>* Create() const override { return nullptr; }
+        void Destroy(const IHandlerFunctor<Actor, BSFixedStringCI>*) const override {}
     };
-    static Base g_unk3252308;
+    static Creator g_unk3252308;
 };

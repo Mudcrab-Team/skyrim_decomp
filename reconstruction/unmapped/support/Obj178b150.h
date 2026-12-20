@@ -1,15 +1,21 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; through BSTDerivedCreator.h, permitted sibling declarations; target RTTI).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Obj178b150, Base, g_unk20b0f70: GUESS(low) STANDIN; owner class and vtable type are unknown
+// IBSTCreator: SIBLING(fo4-private@1b765c70, author-permission)
+// IAIWorldLocation: EXE_RTTI
+// Obj178b150, Creator, g_unk20b0f70: GUESS(low) STANDIN; concrete derived creator type is unknown
 #pragma once
+#include "../../bssystem/BSTDerivedCreator.h"
+
+class IAIWorldLocation;
 
 class Obj178b150
 {
 public:
-    struct Base
+    struct Creator : public IBSTCreator<IAIWorldLocation>
     {
-        virtual ~Base() {}
+        IAIWorldLocation* Create() const override { return nullptr; }
+        void Destroy(const IAIWorldLocation*) const override {}
     };
-    static Base g_unk20b0f70;
+    static Creator g_unk20b0f70;
 };

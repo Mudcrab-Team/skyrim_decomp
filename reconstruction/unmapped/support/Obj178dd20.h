@@ -1,15 +1,21 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; through BSTDerivedCreator.h, permitted sibling declarations; target RTTI).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Obj178dd20, Base, g_unk31edf70: GUESS(low) STANDIN; owner class and vtable type are unknown
+// IBSTCreator: SIBLING(fo4-private@1b765c70, author-permission)
+// BSPathingLockData: EXE_RTTI
+// Obj178dd20, Creator, g_unk31edf70: GUESS(low) STANDIN; concrete derived creator type is unknown
 #pragma once
+#include "../../bssystem/BSTDerivedCreator.h"
+
+class BSPathingLockData;
 
 class Obj178dd20
 {
 public:
-    struct Base
+    struct Creator : public IBSTCreator<BSPathingLockData>
     {
-        virtual ~Base() {}
+        BSPathingLockData* Create() const override { return nullptr; }
+        void Destroy(const BSPathingLockData*) const override {}
     };
-    static Base g_unk31edf70;
+    static Creator g_unk31edf70;
 };

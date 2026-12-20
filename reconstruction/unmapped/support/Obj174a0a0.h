@@ -1,15 +1,21 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; through BSTDerivedCreator.h, permitted sibling declarations; target RTTI).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Obj174a0a0, Base, g_unk31df738: GUESS(low) STANDIN; owner class and vtable type are unknown
+// IBSTCreator: SIBLING(fo4-private@1b765c70, author-permission)
+// BSIMusicTrack: EXE_RTTI
+// Obj174a0a0, Creator, g_unk31df738: GUESS(low) STANDIN; concrete derived creator type is unknown
 #pragma once
+#include "../../bssystem/BSTDerivedCreator.h"
+
+class BSIMusicTrack;
 
 class Obj174a0a0
 {
 public:
-    struct Base
+    struct Creator : public IBSTCreator<BSIMusicTrack>
     {
-        virtual ~Base() {}
+        BSIMusicTrack* Create() const override { return nullptr; }
+        void Destroy(const BSIMusicTrack*) const override {}
     };
-    static Base g_unk31df738;
+    static Creator g_unk31df738;
 };

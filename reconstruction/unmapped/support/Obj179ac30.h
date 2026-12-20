@@ -1,15 +1,21 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; through BSTDerivedCreator.h, permitted sibling declarations; target RTTI).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Obj179ac30, Base, g_unk20b7158: GUESS(low) STANDIN; owner class and vtable type are unknown
+// IBSTCreator: SIBLING(fo4-private@1b765c70, author-permission)
+// RefrInteraction: EXE_RTTI
+// Obj179ac30, Creator, g_unk20b7158: GUESS(low) STANDIN; concrete derived creator type is unknown
 #pragma once
+#include "../../bssystem/BSTDerivedCreator.h"
+
+class RefrInteraction;
 
 class Obj179ac30
 {
 public:
-    struct Base
+    struct Creator : public IBSTCreator<RefrInteraction>
     {
-        virtual ~Base() {}
+        RefrInteraction* Create() const override { return nullptr; }
+        void Destroy(const RefrInteraction*) const override {}
     };
-    static Base g_unk20b7158;
+    static Creator g_unk20b7158;
 };

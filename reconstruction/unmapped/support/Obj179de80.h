@@ -1,15 +1,21 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; through BSTDerivedCreator.h, permitted sibling declarations; target RTTI).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Obj179de80, Base, g_unk324fdd8: GUESS(low) STANDIN; owner class and vtable type are unknown
+// IBSTCreator: SIBLING(fo4-private@1b765c70, author-permission)
+// MovementAgent: EXE_RTTI
+// Obj179de80, Creator, g_unk324fdd8: GUESS(low) STANDIN; concrete derived creator type is unknown
 #pragma once
+#include "../../bssystem/BSTDerivedCreator.h"
+
+class MovementAgent;
 
 class Obj179de80
 {
 public:
-    struct Base
+    struct Creator : public IBSTCreator<MovementAgent>
     {
-        virtual ~Base() {}
+        MovementAgent* Create() const override { return nullptr; }
+        void Destroy(const MovementAgent*) const override {}
     };
-    static Base g_unk324fdd8;
+    static Creator g_unk324fdd8;
 };

@@ -1,15 +1,21 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; through BSTDerivedCreator.h, permitted sibling declarations; target RTTI).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Obj178b330, Base, g_unk20b0f98: GUESS(low) STANDIN; owner class and vtable type are unknown
+// IBSTCreator: SIBLING(fo4-private@1b765c70, author-permission)
+// IProcedureTreeItem: EXE_RTTI
+// Obj178b330, Creator, g_unk20b0f98: GUESS(low) STANDIN; concrete derived creator type is unknown
 #pragma once
+#include "../../bssystem/BSTDerivedCreator.h"
+
+class IProcedureTreeItem;
 
 class Obj178b330
 {
 public:
-    struct Base
+    struct Creator : public IBSTCreator<IProcedureTreeItem>
     {
-        virtual ~Base() {}
+        IProcedureTreeItem* Create() const override { return nullptr; }
+        void Destroy(const IProcedureTreeItem*) const override {}
     };
-    static Base g_unk20b0f98;
+    static Creator g_unk20b0f98;
 };

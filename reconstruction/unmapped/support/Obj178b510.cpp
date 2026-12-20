@@ -1,9 +1,10 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; through BSTDerivedCreator.h, permitted sibling declarations; target RTTI).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
+// IBSTCreator: SIBLING(fo4-private@1b765c70, author-permission)
 // 0x178b510 Obj178b510::g_unk20b1248 (teardown)
-// CI hash: 0x178b510 ??__F?g_unk20b1248@Obj178b510@@2UBase@1@A@@YAXXZ
+// CI hash: 0x178b510 ??__F?g_unk20b1248@Obj178b510@@2UCreator@1@A@@YAXXZ
 // Adapted bodies: none.
 #include "Obj178b510.h"
 
-Obj178b510::Base Obj178b510::g_unk20b1248;
+Obj178b510::Creator Obj178b510::g_unk20b1248;
