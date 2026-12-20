@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Source exposure: mixed (pinned image listing; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
-// MovementAvoidanceManager, MovementAvoidanceManager::ctor: CRASHLOGGER_PDB(59818@2026.10.24)
+// MovementAvoidanceManager: CRASHLOGGER_PDB(59818@2026.10.24)
 // SingletonBase, InterfaceBase, StoragePartA, StoragePartB, AvoidanceStorage, Clear, instance, data, unk08, count, unk04, unk0C, unk10, storage, partA, partB: GUESS(low)
 #pragma once
 

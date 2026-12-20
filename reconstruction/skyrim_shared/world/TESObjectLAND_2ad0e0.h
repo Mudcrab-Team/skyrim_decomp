@@ -24,8 +24,7 @@ class TESObjectLAND
 public:
     void GetWorldCellXY(float& outX, float& outY) const;
 
-    // Force inlining so MSVC preserves the single-frame branch layout of GetWorldCellXY
-    __forceinline void GetCellXY(std::int32_t& outX, std::int32_t& outY) const
+    inline void GetCellXY(std::int32_t& outX, std::int32_t& outY) const
     {
         if (loadedData)
         {
