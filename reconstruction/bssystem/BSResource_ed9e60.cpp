@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0xed9e60 BSResource::CacheDrive::DoDelete
 // Adapted bodies: none
-#include "FreeFunction_ed9e60.h"
+#include "BSResource_ed9e60.h"
 
 std::uint32_t BSResource::CacheDrive::DoDelete(const char* a_name)
 {
