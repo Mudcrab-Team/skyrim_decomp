@@ -1,75 +1,84 @@
-// SPDX-License-Identifier: CC0-1.0
-// Source exposure: mixed (pinned image listing; CrashLogger PDB names).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below.
-// MovementAvoidanceManager: CRASHLOGGER_PDB(59818@2026.10.24)
-// SingletonBase, InterfaceBase, StoragePartA, StoragePartB, AvoidanceStorage, Clear, instance, data, unk08, count, unk04, unk0C, unk10, storage, partA, partB: GUESS(low)
+// Source exposure: mixed (community headers; compared functions from the pinned image).
+// Code origin: original reconstruction from the pinned image listing
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// MovementAvoidanceManager, MovementAvoidanceManager::~MovementAvoidanceManager: GUESS(low); the body at 0x793560 is a destructor, CrashLogger labels it MovementAvoidanceManager::ctor
+// MovementAvoidanceManager::ctor: CRASHLOGGER_PDB(59818@2026.10.24); contradicted by the body, which tears the object down
+// BSTArrayHeapAllocator, BSTArrayBase: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSTArray: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// MovementAvoidanceBase, MovementAvoidanceHolder, avoidanceArray, g_avoidanceSingleton, g_avoidanceBaseSingleton, FreeArray: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-template <class T>
-struct SingletonBase
-{
-    SingletonBase() { instance = static_cast<T*>(this); }
-    ~SingletonBase() { instance = nullptr; }
+class MovementAvoidanceBase;
+class MovementAvoidanceManager;
 
-    static T* instance;
-};
+extern MovementAvoidanceManager* g_avoidanceSingleton;
+extern MovementAvoidanceBase*    g_avoidanceBaseSingleton;
 
-class InterfaceBase : public SingletonBase<InterfaceBase>
+class BSTArrayHeapAllocator
 {
 public:
-    InterfaceBase() = default;
-    virtual ~InterfaceBase() {}
+    ~BSTArrayHeapAllocator();  // external
+
+    void*         _data;      // 00
+    std::uint32_t _capacity;  // 08
+    std::uint32_t pad0C;      // 0C
 };
 
-struct StoragePartA
+class BSTArrayBase
 {
-    StoragePartA();
-    ~StoragePartA();
-    void Clear();
+public:
+    ~BSTArrayBase();  // external
 
-    void*         data;   // 00
-    std::uint64_t unk08;  // 08
-};
-static_assert(sizeof(StoragePartA) == 0x10, "StoragePartA size");
-
-struct StoragePartB
-{
-    StoragePartB();
-    ~StoragePartB();
-
-    std::uint32_t count;  // 00
-    std::uint32_t unk04;  // 04
-    std::uint64_t unk08;  // 08
+    std::uint32_t _size;  // 00
+    std::uint32_t pad04;  // 04
 };
 
-struct AvoidanceStorage
+template <class T>
+class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
 {
-    AvoidanceStorage() : partA(), partB() {}
-    ~AvoidanceStorage()
+public:
+    void FreeArray();  // external
+
+    ~BSTArray()
     {
-        if (partA.data) {
-            partA.Clear();
-            partB.count = 0;
+        if (_data) {
+            FreeArray();
+            _size = 0;
         }
     }
-
-    StoragePartA partA;  // 00
-    StoragePartB partB;  // 10
 };
 
-class MovementAvoidanceManager
-    : public InterfaceBase,
-      public SingletonBase<MovementAvoidanceManager>
+class MovementAvoidanceBase
 {
 public:
-    ~MovementAvoidanceManager() override;
+    virtual ~MovementAvoidanceBase()
+    {
+        g_avoidanceBaseSingleton = nullptr;
+    }
 
-    std::uint32_t    unk0C;    // 0C
-    std::uint32_t    unk10;    // 10
-    AvoidanceStorage storage;  // 18
+    std::uint64_t unk08;  // 08
 };
-static_assert(offsetof(MovementAvoidanceManager, unk0C) == 0x0C, "MovementAvoidanceManager::unk0C offset");
-static_assert(offsetof(MovementAvoidanceManager, storage) == 0x18, "MovementAvoidanceManager::storage offset");
+
+class MovementAvoidanceHolder
+{
+public:
+    ~MovementAvoidanceHolder()
+    {
+        g_avoidanceSingleton = nullptr;
+    }
+
+    std::uint8_t pad00;  // 00
+};
+
+class MovementAvoidanceManager : public MovementAvoidanceBase
+{
+public:
+    ~MovementAvoidanceManager() override;  // compared: 0x793560
+
+    MovementAvoidanceHolder holder;          // 10
+    BSTArray<void*>         avoidanceArray;  // 18
+};
+static_assert(offsetof(MovementAvoidanceManager, avoidanceArray) == 0x18, "avoidanceArray offset");
