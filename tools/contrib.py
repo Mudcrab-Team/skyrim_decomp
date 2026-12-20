@@ -4985,18 +4985,27 @@ def cmd_feedback(ctx, args):
 SELF_REVIEW_BLOBS = 100  # objects per GraphQL query; keeps one query well under GitHub's node limit
 
 
-def _local_unit_texts(root, head, base, units, wanted):
+def _local_unit_texts(root, head, base, units, wanted, run=subprocess.run):
     """Read unit texts from local git objects via one `cat-file --batch` call, or None if unavailable."""
     if root is None:
         return None
-    for ref in (head, base):
-        check = subprocess.run(['git', '-C', str(root), 'cat-file', '-e', f'{ref}^{{commit}}'],
-                               capture_output=True, timeout=10)
-        if check.returncode:
-            return None
+    try:
+        check = run(['git', 'cat-file', '--batch-check'], cwd=root,
+                    input=f'{head}^{{commit}}\n{base}^{{commit}}\n'.encode('ascii'),
+                    capture_output=True, timeout=10)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    if check.returncode:
+        return None
+    found = check.stdout.splitlines()
+    if len(found) != 2 or not all(len(line.split()) == 3 and line.split()[1] == b'commit' for line in found):
+        return None
     spec = ''.join(f'{ref}:{path}\n' for _, ref, path in wanted).encode('utf-8')
-    proc = subprocess.run(['git', '-C', str(root), 'cat-file', '--batch'],
-                          input=spec, capture_output=True, timeout=30)
+    try:
+        proc = run(['git', 'cat-file', '--batch'], cwd=root,
+                   input=spec, capture_output=True, timeout=30)
+    except (OSError, subprocess.SubprocessError):
+        return None
     if proc.returncode:
         return None
     data = proc.stdout
@@ -5006,23 +5015,37 @@ def _local_unit_texts(root, head, base, units, wanted):
         nl = data.find(b'\n', pos)
         if nl < 0:
             return None
-        header = data[pos:nl].decode('ascii', errors='strict')
+        header = data[pos:nl]
         pos = nl + 1
-        parts = header.split()
-        if len(parts) >= 2 and parts[1] == 'missing':
+        if header.endswith(b' missing'):
             continue
-        if len(parts) != 3 or parts[1] != 'blob':
+        parts = header.split()
+        if len(parts) != 3:
+            return None
+        if parts[1] != b'blob':
             raise ValueError('unit text unavailable')
-        size = int(parts[2])
-        raw = data[pos:pos + size]
-        pos += size + 1  # skip trailing LF
+        try:
+            size = int(parts[2])
+        except ValueError:
+            return None
+        end = pos + size
+        if size < 0 or end + 1 > len(data) or data[end:end + 1] != b'\n':
+            return None
+        raw = data[pos:end]
+        pos = end + 1
         if b'\x00' in raw:
             raise ValueError('unit text unavailable')
-        texts[unit][0 if ref == head else 1].append(raw.decode('utf-8'))
+        try:
+            text = raw.decode('utf-8')
+        except UnicodeDecodeError:
+            raise ValueError('unit text unavailable') from None
+        texts[unit][0 if ref == head else 1].append(text)
+    if pos != len(data):
+        return None
     return texts
 
 
-def self_review_expected(reader, number, pull, head, root=None):
+def self_review_expected(reader, number, pull, head, root=None, run=subprocess.run):
     """{unit: {rva: claimed on base}} for the PR's changed units, read locally when possible or from GitHub."""
     import self_review
 
@@ -5036,7 +5059,7 @@ def self_review_expected(reader, number, pull, head, root=None):
               for suffix in self_review.UNIT_SUFFIXES]
     if any(not re.fullmatch(r'[A-Za-z0-9_./+-]+', path) for _, _, path in wanted):
         raise ValueError('unit path cannot be queried')
-    texts = _local_unit_texts(root, head, base, units, wanted)
+    texts = _local_unit_texts(root, head, base, units, wanted, run=run)
     if texts is None:
         owner, name = reader.repo.split('/')
         texts = {unit: ([], []) for unit in units}
@@ -5065,32 +5088,27 @@ def cmd_self_review(ctx, args):
     if args.model is not None and args.post is None:
         raise Stop(USAGE, '--model is only used with --post')
     try:
-        post_text = None
+        body = result = None
         if args.post is not None:
             post_text = args.post.read_text(encoding='utf-8')
-            # Validate format/model/syntax locally before making any GitHub API call.
-            pre_body, pre_result = self_review.build_comment(post_text, args.model)
-            pre_hits = self_review.leak_hits(pre_body, pre_result.head, ctx.local / 'leakgrep-private.txt')
-            if pre_hits:
-                raise Stop(FAILED, 'self-review comment refused by leakgrep: ' + ', '.join(pre_hits))
+            # Validate format/model/syntax and scan locally before making any GitHub API call.
+            body, result = self_review.build_comment(post_text, args.model)
+            hits = self_review.leak_hits(body, result.head, ctx.local / 'leakgrep-private.txt')
+            if hits:
+                raise Stop(FAILED, 'self-review comment refused by leakgrep: ' + ', '.join(hits))
         reader = Reader(ctx.github())
         endpoint = f'repos/{reader.repo}/pulls/{args.pr}'
         pull = reader.read(endpoint)
         head = pull['head']['sha']
         if not re.fullmatch(r'[0-9a-f]{40}', head):
             raise ValueError('invalid head')
-        if args.post is not None and pre_result.head != head:
+        if result is not None and result.head != head:
             raise Stop(FAILED, 'self-review head differs from the current PR head; start a new self-review')
-        expected = self_review_expected(reader, args.pr, pull, head, root=ctx.root)
+        expected = self_review_expected(reader, args.pr, pull, head, root=ctx.repo, run=ctx.run)
         if args.post is None:
             brief = self_review.brief(reader.repo, args.pr, head, expected)
         else:
-            body, result = self_review.build_comment(post_text, args.model, expected)
-            if result.head != head:
-                raise Stop(FAILED, 'self-review head differs from the current PR head; start a new self-review')
-            hits = self_review.leak_hits(body, head, ctx.local / 'leakgrep-private.txt')
-            if hits:
-                raise Stop(FAILED, 'self-review comment refused by leakgrep: ' + ', '.join(hits))
+            self_review.check_coverage(body, expected)
             if reader.read(endpoint)['head']['sha'] != head:
                 raise Stop(FAILED, 'PR head moved; start a new self-review')
             # REST, not `gh pr comment`: that one speaks GraphQL, which an organisation restricting
