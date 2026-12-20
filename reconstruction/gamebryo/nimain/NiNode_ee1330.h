@@ -44,7 +44,6 @@
 // _data, _capacity, _freeIdx, _size, _growthSize, NiBound::center, NiBound::radius, time, next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // FlagByte, GetFlagBit, CloneNode, HasClone, cloneMapCapacity, cloneMapEnd, cloneMapEntries, lodMode: GUESS(low)
 // NiAVObject::CopyMembers, NiNode::CopyMembers: SYMBOLS(fo4-pdb); names permitted by the 2026-11-22 decision in docs/authorizations.md
-// NiNode::dtor_deleting: CRASHLOGGER_PDB(59818@2026.10.24)
 // unk10: GUESS(low)
 // Transpose, Invert: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiPoint3::operator+, NiPoint3::operator-, NiPoint3::operator+=, NiPoint3::operator-=, NiPoint3::operator*, NiPoint3::operator==, NiPoint3::Dot, NiPoint3::SqrLength, NiPoint3::Length, NiMatrix3::Transpose, NiMatrix3::operator*, NiMatrix3::operator==, NiTransform::operator*, NiTArray::~NiTArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -56,6 +55,7 @@
 // NiTArray::InsertAt: SYMBOLS(tesv-2013-map); names permitted by the 2026-11-22 decision in docs/authorizations.md
 // NiAVObject::Cull: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // NiNode::Functionee2d60, GetCenter, GetFlag, SetFlag, SetParent: GUESS(low)
+// NiAlphaProperty, NiCullingProcess, NiExtraData, NiLines, TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cmath>
