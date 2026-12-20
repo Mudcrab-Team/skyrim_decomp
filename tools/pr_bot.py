@@ -716,6 +716,36 @@ SCOPE_COMMENT = ('This PR changes files outside reconstruction/, docs/cookbook-n
                  'a PR with no reconstruction/ files at all is reviewed as tooling.')
 
 
+def symbol_rerecord_problems(changes, pr_body, names=None):
+    """Problems when companion accepted functions change recorded symbols (#2266 / #3221).
+
+    `changes` is an iterable of `(rva, old_symbol, new_symbol)`. Only mangling-only
+    `class`/`struct` keyword changes (`_is_keyword_only_variant`) are permitted, and each
+    re-recorded function must be explicitly named in `pr_body` (by `0x<rva>`, function name,
+    or new symbol).
+    """
+    from contrib_dependents import _is_keyword_only_variant
+
+    body = pr_body or ''
+    body_lower = body.lower()
+    names = names or {}
+    problems = []
+    for rva, old_symbol, new_symbol in changes:
+        if not old_symbol or not new_symbol or old_symbol == new_symbol:
+            continue
+        if not _is_keyword_only_variant(old_symbol, new_symbol):
+            problems.append(dict(rva=rva, kind='non-mangling-change',
+                                 old_symbol=old_symbol, new_symbol=new_symbol))
+            continue
+        rva_pat = re.compile(rf'(?<![0-9a-fA-F])0x{rva:x}(?![0-9a-fA-F])', re.IGNORECASE)
+        fn_name = (names.get(rva) or '').strip()
+        named = bool(rva_pat.search(body)) or (bool(fn_name) and fn_name.lower() in body_lower) or (new_symbol in body)
+        if not named:
+            problems.append(dict(rva=rva, kind='unnamed-rerecord',
+                                 old_symbol=old_symbol, new_symbol=new_symbol))
+    return problems
+
+
 def decide(functions, host1, host2, review, leak_hits=(), leak='no', companions=(), leak_evidence=(), stale=(),
            refused=()):
     """Per-function verdicts. Each host maps rva to pass|fail|regressed|preexisting-fail.
@@ -2097,6 +2127,20 @@ def outcome_body(sha, decision, leak_codes=()):
         lines += precheck_finding_lines(decision)
         lines.append('Please keep those functions compiling to the same code, or leave their unit alone, and push '
                      'again; the bot re-checks the new head.')
+        return '\n'.join(lines)
+    if decision['blocked'] == 'rerecord':
+        lines = ['This PR changes the recorded symbol of already accepted companion function(s) '
+                 '(#2266 / #3221), so nothing was merged:']
+        for item in decision.get('rerecord_problems', []):
+            rva = item['rva']
+            if item['kind'] == 'non-mangling-change':
+                lines.append(f'- 0x{rva:x}: non-mangling-only symbol change '
+                             f'({item["old_symbol"]} -> {item["new_symbol"]})')
+            else:
+                lines.append(f'- 0x{rva:x}: mangling-only symbol re-record not named in the PR description '
+                             f'({item["old_symbol"]} -> {item["new_symbol"]})')
+        lines.append('Only mangling-only `class`/`struct` keyword changes are allowed for accepted symbols, '
+                     'and each re-recorded function must be explicitly named in the PR description.')
         return '\n'.join(lines)
     lines = []
     if decision.get('origin_permitted'):
@@ -5104,6 +5148,41 @@ class Bot:
             for future in [pool.submit(confirm, dest) for dest in dests]:
                 future.result()
 
+    def companion_symbol_changes(self, records_dir, companions):
+        """Return `(changes, names)` comparing accepted vs newly built symbols for `companions`."""
+        tree = self.tree
+        target = json.loads((tree / 'builds/target.json').read_text())['build_id']
+        inventory = self.progress_inventory(tree)
+        wanted = set(companions)
+        changes, names = [], {}
+        for fn in inventory['functions']:
+            rva = fn.get('rva')
+            if fn.get('build_id') != target or fn.get('status') != 'matched' or rva not in wanted:
+                continue
+            if fn.get('name'):
+                names[rva] = fn['name']
+            report_path = fn.get('report')
+            if not report_path:
+                continue
+            try:
+                old_data = json.loads(record_store.read_text(tree / report_path))
+            except (OSError, ValueError):
+                continue
+            old_runs = old_data.get('runs') or []
+            old_sym = (old_runs[0].get('report') or {}).get('function', {}).get('symbol') if old_runs else None
+            new_path = Path(records_dir) / target / f'0x{rva:x}.json'
+            if not new_path.is_file():
+                continue
+            try:
+                new_data = json.loads(new_path.read_text())
+            except (OSError, ValueError):
+                continue
+            new_runs = new_data.get('runs') or []
+            new_sym = (new_runs[0].get('report') or {}).get('function', {}).get('symbol') if new_runs else None
+            if old_sym and new_sym and old_sym != new_sym:
+                changes.append((rva, old_sym, new_sym))
+        return changes, names
+
     def build_records(self, tag, units, rvas, state):
         """Match records for the accepted functions: the Mac's fresh comparator output plus the CI map.
 
@@ -5592,6 +5671,12 @@ class Bot:
                           file=sys.stderr, flush=True)
                 state.set('decision', decision)
             state.set('records', str(records))
+            if decision['merge'] and extra:
+                sym_changes, sym_names = self.companion_symbol_changes(records, extra)
+                rerecord_problems = symbol_rerecord_problems(sym_changes, pr.get('body') or '', names=sym_names)
+                if rerecord_problems:
+                    decision.update(blocked='rerecord', merge=False, rerecord_problems=rerecord_problems)
+                    state.set('decision', decision)
         return self.finish(pr, state, decision, started)
 
     def precheck(self, tag, files, units, functions, host1, host2, state, unchanged=frozenset()):
