@@ -7,6 +7,6 @@
 #include "ClassTypeLeaf4653a0.h"
 const BSFixedString & ClassTypeLeaf4653a0::QClassType()
 {
-    static BSFixedString typeString("Target");
+    static BSFixedString typeString("ClassTypeLeaf4653a0");
     return typeString;
 }

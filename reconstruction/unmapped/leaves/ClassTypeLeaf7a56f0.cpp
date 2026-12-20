@@ -7,6 +7,6 @@
 #include "ClassTypeLeaf7a56f0.h"
 const BSFixedString & ClassTypeLeaf7a56f0::QClassType()
 {
-    static BSFixedString typeString("Player Controls Actions Trigger");
+    static BSFixedString typeString("ClassTypeLeaf7a56f0");
     return typeString;
 }

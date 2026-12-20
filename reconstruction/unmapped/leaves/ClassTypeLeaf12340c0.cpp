@@ -7,6 +7,6 @@
 #include "ClassTypeLeaf12340c0.h"
 const BSFixedString & ClassTypeLeaf12340c0::QClassType()
 {
-    static BSFixedString typeString("Path Following Movement State");
+    static BSFixedString typeString("ClassTypeLeaf12340c0");
     return typeString;
 }

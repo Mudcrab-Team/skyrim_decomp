@@ -7,6 +7,6 @@
 #include "ClassTypeLeaf7aad00.h"
 const BSFixedString & ClassTypeLeaf7aad00::QClassType()
 {
-    static BSFixedString typeString("Animation Driven");
+    static BSFixedString typeString("ClassTypeLeaf7aad00");
     return typeString;
 }

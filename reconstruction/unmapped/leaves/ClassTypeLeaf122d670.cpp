@@ -7,6 +7,6 @@
 #include "ClassTypeLeaf122d670.h"
 const BSFixedString & ClassTypeLeaf122d670::QClassType()
 {
-    static BSFixedString typeString("NavMesh Bounds");
+    static BSFixedString typeString("ClassTypeLeaf122d670");
     return typeString;
 }

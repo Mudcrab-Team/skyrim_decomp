@@ -7,6 +7,6 @@
 #include "ClassTypeLeaf11ca860.h"
 const BSFixedString & ClassTypeLeaf11ca860::QClassType()
 {
-    static BSFixedString typeString("Actor State");
+    static BSFixedString typeString("ClassTypeLeaf11ca860");
     return typeString;
 }

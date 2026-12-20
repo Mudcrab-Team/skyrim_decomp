@@ -7,6 +7,6 @@
 #include "ClassTypeLeaf8cfe60.h"
 const BSFixedString & ClassTypeLeaf8cfe60::QClassType()
 {
-    static BSFixedString typeString("CombatBehaviorTreeNodeObject");
+    static BSFixedString typeString("ClassTypeLeaf8cfe60");
     return typeString;
 }

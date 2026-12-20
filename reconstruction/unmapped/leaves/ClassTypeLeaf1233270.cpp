@@ -7,6 +7,6 @@
 #include "ClassTypeLeaf1233270.h"
 const BSFixedString & ClassTypeLeaf1233270::QClassType()
 {
-    static BSFixedString typeString("Untweened Movement State");
+    static BSFixedString typeString("ClassTypeLeaf1233270");
     return typeString;
 }
