@@ -727,19 +727,22 @@ def symbol_rerecord_problems(changes, pr_body, names=None):
     from contrib_dependents import _is_keyword_only_variant
 
     body = pr_body or ''
-    body_lower = body.lower()
     names = names or {}
     problems = []
+    seen = set()
     for rva, old_symbol, new_symbol in changes:
-        if not old_symbol or not new_symbol or old_symbol == new_symbol:
+        if rva in seen or not old_symbol or not new_symbol or old_symbol == new_symbol:
             continue
+        seen.add(rva)
         if not _is_keyword_only_variant(old_symbol, new_symbol):
             problems.append(dict(rva=rva, kind='non-mangling-change',
                                  old_symbol=old_symbol, new_symbol=new_symbol))
             continue
-        rva_pat = re.compile(rf'(?<![0-9a-fA-F])0x{rva:x}(?![0-9a-fA-F])', re.IGNORECASE)
+        rva_pat = re.compile(rf'(?<![0-9a-zA-Z_])0x0*{rva:x}(?![0-9a-fA-F])', re.IGNORECASE)
         fn_name = (names.get(rva) or '').strip()
-        named = bool(rva_pat.search(body)) or (bool(fn_name) and fn_name.lower() in body_lower) or (new_symbol in body)
+        name_named = bool(fn_name and re.search(
+            rf'(?<![A-Za-z0-9_]){re.escape(fn_name)}(?![A-Za-z0-9_])', body, re.IGNORECASE))
+        named = bool(rva_pat.search(body)) or name_named or (new_symbol in body)
         if not named:
             problems.append(dict(rva=rva, kind='unnamed-rerecord',
                                  old_symbol=old_symbol, new_symbol=new_symbol))
@@ -2129,7 +2132,7 @@ def outcome_body(sha, decision, leak_codes=()):
                      'again; the bot re-checks the new head.')
         return '\n'.join(lines)
     if decision['blocked'] == 'rerecord':
-        lines = ['This PR changes the recorded symbol of already accepted companion function(s) '
+        lines = ['This PR changes the recorded symbol of already accepted function(s) '
                  '(#2266 / #3221), so nothing was merged:']
         for item in decision.get('rerecord_problems', []):
             rva = item['rva']
@@ -2140,7 +2143,9 @@ def outcome_body(sha, decision, leak_codes=()):
                 lines.append(f'- 0x{rva:x}: mangling-only symbol re-record not named in the PR description '
                              f'({item["old_symbol"]} -> {item["new_symbol"]})')
         lines.append('Only mangling-only `class`/`struct` keyword changes are allowed for accepted symbols, '
-                     'and each re-recorded function must be explicitly named in the PR description.')
+                     'and each re-recorded function must be explicitly named in the PR description. '
+                     'If you only need to add names to the description, edit the PR description and push '
+                     'a new commit (or ask a maintainer to re-run); otherwise revert the symbol change.')
         return '\n'.join(lines)
     lines = []
     if decision.get('origin_permitted'):
@@ -5150,8 +5155,17 @@ class Bot:
 
     def companion_symbol_changes(self, records_dir, companions):
         """Return `(changes, names)` comparing accepted vs newly built symbols for `companions`."""
+        def record_symbol(data):
+            runs = data.get('runs') or []
+            if not runs or not isinstance(runs[0], dict):
+                return None
+            return ((runs[0].get('report') or {}).get('function') or {}).get('symbol')
+
         tree = self.tree
-        target = json.loads((tree / 'builds/target.json').read_text())['build_id']
+        target_path = tree / 'builds/target.json'
+        if not companions or not target_path.is_file():
+            return [], {}
+        target = json.loads(target_path.read_text())['build_id']
         inventory = self.progress_inventory(tree)
         wanted = set(companions)
         changes, names = [], {}
@@ -5168,8 +5182,7 @@ class Bot:
                 old_data = json.loads(record_store.read_text(tree / report_path))
             except (OSError, ValueError):
                 continue
-            old_runs = old_data.get('runs') or []
-            old_sym = (old_runs[0].get('report') or {}).get('function', {}).get('symbol') if old_runs else None
+            old_sym = record_symbol(old_data)
             new_path = Path(records_dir) / target / f'0x{rva:x}.json'
             if not new_path.is_file():
                 continue
@@ -5177,11 +5190,17 @@ class Bot:
                 new_data = json.loads(new_path.read_text())
             except (OSError, ValueError):
                 continue
-            new_runs = new_data.get('runs') or []
-            new_sym = (new_runs[0].get('report') or {}).get('function', {}).get('symbol') if new_runs else None
+            new_sym = record_symbol(new_data)
             if old_sym and new_sym and old_sym != new_sym:
                 changes.append((rva, old_sym, new_sym))
         return changes, names
+
+    def pr_body_text(self, number, pr):
+        """Fetch live PR description for re-record checks; raise Stop if GitHub fails."""
+        try:
+            return self.gh_json('pr', 'view', str(number), '-R', REPOSITORY, '--json', 'body').get('body') or ''
+        except (GhFailure, OSError, ValueError, subprocess.SubprocessError) as exc:
+            raise Stop(f'could not read PR #{number} body to verify re-recorded symbols') from exc
 
     def build_records(self, tag, units, rvas, state):
         """Match records for the accepted functions: the Mac's fresh comparator output plus the CI map.
@@ -5671,12 +5690,15 @@ class Bot:
                           file=sys.stderr, flush=True)
                 state.set('decision', decision)
             state.set('records', str(records))
-            if decision['merge'] and extra:
-                sym_changes, sym_names = self.companion_symbol_changes(records, extra)
-                rerecord_problems = symbol_rerecord_problems(sym_changes, pr.get('body') or '', names=sym_names)
-                if rerecord_problems:
-                    decision.update(blocked='rerecord', merge=False, rerecord_problems=rerecord_problems)
-                    state.set('decision', decision)
+            accepted_rerecord = sorted((set(extra) | set(stale)) & set(matched))
+            if decision['merge'] and accepted_rerecord:
+                sym_changes, sym_names = self.companion_symbol_changes(records, accepted_rerecord)
+                if sym_changes:
+                    body_text = self.pr_body_text(number, pr)
+                    rerecord_problems = symbol_rerecord_problems(sym_changes, body_text, names=sym_names)
+                    if rerecord_problems:
+                        decision.update(blocked='rerecord', merge=False, rerecord_problems=rerecord_problems)
+                        state.set('decision', decision)
         return self.finish(pr, state, decision, started)
 
     def precheck(self, tag, files, units, functions, host1, host2, state, unchanged=frozenset()):
