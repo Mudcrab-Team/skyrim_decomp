@@ -389,6 +389,18 @@ class SubmitGuardTests(unittest.TestCase):
         self.assertTrue(any('GitHub claims not checked' in b for b in data['blockers']))
         self.assertFalse(self.writes())
 
+    def test_offline_claim_lookup_warns_when_all_functions_are_already_matched(self):
+        build = json.loads((self.repo / 'builds/target.json').read_text())['build_id']
+        (self.repo / 'data').mkdir(parents=True, exist_ok=True)
+        (self.repo / 'data/progress.json').write_text(json.dumps({
+            'functions': [{'build_id': build, 'status': 'matched', 'rva': 0x1000}],
+        }))
+        self.gh.open_items.side_effect = contrib.Offline('unavailable')
+        code, data, _ = self.submit('--dry-run', 'toy-1')
+        self.assertEqual(code, contrib.OK)
+        self.assertFalse(data['blockers'])
+        self.assertTrue(any('GitHub claims not checked' in w for w in data['warnings']))
+
     def test_update_failure_does_not_open_another_pr(self):
         self.failure = True
         with self.assertRaisesRegex(contrib.Stop, 'branch pushed, but updating PR #42 failed'):
