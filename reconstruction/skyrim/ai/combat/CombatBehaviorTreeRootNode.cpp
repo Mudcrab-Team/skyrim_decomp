@@ -4,4 +4,4 @@
 // BSFixedString: GUESS(low); representation and type name inferred; string literal from the pinned image.
 // 0x8757a0 CombatBehaviorTreeRootNode::GetType
 #include "CombatBehaviorTreeRootNode.h"
-const BSFixedString& CombatBehaviorTreeRootNode::GetType() const { static BSFixedString type("CombatBehaviorTreeRootNode"); return type; }
+const BSFixedString& CombatBehaviorTreeRootNode::GetType() const { static BSFixedString type("Root"); return type; }

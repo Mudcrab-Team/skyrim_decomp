@@ -7,6 +7,6 @@
 #include "ClassTypeLeaf1227ff0.h"
 const BSFixedString & ClassTypeLeaf1227ff0::QClassType()
 {
-    static BSFixedString typeString("Path Follower Flight");
+    static BSFixedString typeString("ClassTypeLeaf1227ff0");
     return typeString;
 }

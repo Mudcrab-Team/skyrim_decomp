@@ -7,6 +7,6 @@
 #include "ClassTypeLeaf1223840.h"
 const BSFixedString & ClassTypeLeaf1223840::QClassType()
 {
-    static BSFixedString typeString("Handler Arbiter");
+    static BSFixedString typeString("ClassTypeLeaf1223840");
     return typeString;
 }

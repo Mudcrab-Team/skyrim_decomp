@@ -7,6 +7,6 @@
 #include "ClassTypeLeaf121c660.h"
 const BSFixedString & ClassTypeLeaf121c660::QClassType()
 {
-    static BSFixedString typeString("Static Avoider");
+    static BSFixedString typeString("ClassTypeLeaf121c660");
     return typeString;
 }

@@ -7,6 +7,6 @@
 #include "ClassTypeLeaf7a78d0.h"
 const BSFixedString & ClassTypeLeaf7a78d0::QClassType()
 {
-    static BSFixedString typeString("Planner Direct Control");
+    static BSFixedString typeString("ClassTypeLeaf7a78d0");
     return typeString;
 }
