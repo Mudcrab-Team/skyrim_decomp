@@ -72,6 +72,7 @@ import traceback
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import file_lock as fcntl  # noqa: E402
 from claims import GIT_TIMEOUT, gh_timeout  # noqa: E402
+import claims as batch_claims  # noqa: E402
 import cookbook_notes  # noqa: E402
 import findings_check  # noqa: E402
 import record_store  # noqa: E402
@@ -444,6 +445,32 @@ class SelfReviewHold(Exception):
     """The author needs to post a ready self-review before review can start."""
 
 
+class ClaimHold(SelfReviewHold):
+    """The PR does not link a claim opened (and old enough) before it; `text` is the sticky that tells the author."""
+
+    def __init__(self, text):
+        super().__init__('claim-first')
+        self.text = text
+
+
+def claim_first_hold_text(problems):
+    """The sticky for a PR that did not claim first."""
+    lines = '\n'.join(f'- {p}' for p in problems)
+    return ('This PR does not link a prior claim, so it is not reviewed. The rule: claim the functions first '
+            '(for multi-function PRs, wait at least '
+            f'{int(batch_claims.CLAIM_MIN_AGE.total_seconds() // 60)} minutes while you work), then '
+            'open the PR with a `Claim: #<issue>` line (`python3 tools/contrib.py submit` adds it). A PR is not its '
+            f'own claim, and a claim opened after the PR (or just before a multi-function PR) does not count.\n\n{lines}\n\n'
+            'If the claim exists and qualifies, add the `Claim:` line to the description and this re-checks. '
+            'Otherwise close this PR, claim, do the work, and open a new one.')
+
+
+def state_functions(state):
+    """The head's functions from its saved unit read (`units`), or None before the units were read."""
+    units = state.get('units') if state is not None else None
+    return sorted({int(r) for rs in units.values() for r in rs}) if units else None
+
+
 class WouldSpend(Exception):
     """A dry run reached a stage that costs a compile or a review; it stops there instead of paying."""
 
@@ -687,6 +714,39 @@ TOOLING_COMMENT = ('This is a tooling PR: it changes no file under reconstructio
 SCOPE_COMMENT = ('This PR changes files outside reconstruction/, docs/cookbook-notes/, data/giveups/ and drafts/. '
                  'Move tooling and other out-of-scope files into a separate PR; '
                  'a PR with no reconstruction/ files at all is reviewed as tooling.')
+
+
+def symbol_rerecord_problems(changes, pr_body, names=None):
+    """Problems when companion accepted functions change recorded symbols (#2266 / #3221).
+
+    `changes` is an iterable of `(rva, old_symbol, new_symbol)`. Only mangling-only
+    `class`/`struct` keyword changes (`_is_keyword_only_variant`) are permitted, and each
+    re-recorded function must be explicitly named in `pr_body` (by `0x<rva>`, function name,
+    or new symbol).
+    """
+    from contrib_dependents import _is_keyword_only_variant
+
+    body = pr_body or ''
+    names = names or {}
+    problems = []
+    seen = set()
+    for rva, old_symbol, new_symbol in changes:
+        if rva in seen or not old_symbol or not new_symbol or old_symbol == new_symbol:
+            continue
+        seen.add(rva)
+        if not _is_keyword_only_variant(old_symbol, new_symbol):
+            problems.append(dict(rva=rva, kind='non-mangling-change',
+                                 old_symbol=old_symbol, new_symbol=new_symbol))
+            continue
+        rva_pat = re.compile(rf'(?<![0-9a-zA-Z_])0x0*{rva:x}(?![0-9a-fA-F])', re.IGNORECASE)
+        fn_name = (names.get(rva) or '').strip()
+        name_named = bool(fn_name and re.search(
+            rf'(?<![A-Za-z0-9_]){re.escape(fn_name)}(?![A-Za-z0-9_])', body, re.IGNORECASE))
+        named = bool(rva_pat.search(body)) or name_named or (new_symbol in body)
+        if not named:
+            problems.append(dict(rva=rva, kind='unnamed-rerecord',
+                                 old_symbol=old_symbol, new_symbol=new_symbol))
+    return problems
 
 
 def decide(functions, host1, host2, review, leak_hits=(), leak='no', companions=(), leak_evidence=(), stale=(),
@@ -2071,6 +2131,22 @@ def outcome_body(sha, decision, leak_codes=()):
         lines.append('Please keep those functions compiling to the same code, or leave their unit alone, and push '
                      'again; the bot re-checks the new head.')
         return '\n'.join(lines)
+    if decision['blocked'] == 'rerecord':
+        lines = ['This PR changes the recorded symbol of already accepted function(s) '
+                 '(#2266 / #3221), so nothing was merged:']
+        for item in decision.get('rerecord_problems', []):
+            rva = item['rva']
+            if item['kind'] == 'non-mangling-change':
+                lines.append(f'- 0x{rva:x}: non-mangling-only symbol change '
+                             f'({item["old_symbol"]} -> {item["new_symbol"]})')
+            else:
+                lines.append(f'- 0x{rva:x}: mangling-only symbol re-record not named in the PR description '
+                             f'({item["old_symbol"]} -> {item["new_symbol"]})')
+        lines.append('Only mangling-only `class`/`struct` keyword changes are allowed for accepted symbols, '
+                     'and each re-recorded function must be explicitly named in the PR description. '
+                     'If you only need to add names to the description, edit the PR description and push '
+                     'a new commit (or ask a maintainer to re-run); otherwise revert the symbol change.')
+        return '\n'.join(lines)
     lines = []
     if decision.get('origin_permitted'):
         lines.append('Note, not a block: origin similarity to an admitted sibling body, correctly labelled, in '
@@ -3270,20 +3346,234 @@ class Bot:
                     notice, 'A self-review comment for this head was not counted: ' + '; '.join(skipped) + '.')))
         return verdict, review, notice
 
-    def check_self_review(self, pr, state):
+    def claim_first_problems(self, pr, functions=None):
+        """Why the PR did not claim first (empty when it did, is a maintainer's, predates the rule, or only touches matched functions).
+
+        `functions` is the head's function set as read from its changed units (`state_functions`). When not
+        yet cached in `state['units']`, resolve the real changed-unit RVAs from git via `self_review_expected`
+        so initial intake and `recheck_self_review` apply the same already-matched exemption without trusting
+        the PR description. Only non-matched RVAs are checked against prior claims and `effective_min_age`.
+        """
+        number = pr['number']
+        if number < batch_claims.CLAIM_FIRST_FROM_PR or is_maintainer(pr, self.maintainers):
+            return []
+        tree_target = self.tree / 'builds/target.json'
+        target_path = tree_target if tree_target.is_file() else self.root / 'builds/target.json'
+        build = json.loads(target_path.read_text())['build_id']
+        effective_functions = functions
+        if not effective_functions and hasattr(self, 'self_review_expected'):
+            expected = self.self_review_expected(pr)
+            resolved = {rva for mapping in (expected or {}).values() for rva in mapping}
+            if resolved:
+                effective_functions = resolved
+        if effective_functions:
+            # Already-accepted (matched) functions being corrected/updated do not require a new claim.
+            # Prefer self.tree when populated, falling back to self.root for recheck/fresh slots.
+            inv_root = self.tree if (self.tree / 'data/progress.json').is_file() else self.root
+            try:
+                inventory = self.progress_inventory(inv_root)
+                matched = {fn['rva'] for fn in inventory.get('functions') or ()
+                           if fn.get('build_id') == build and fn.get('status') == 'matched'
+                           and isinstance(fn.get('rva'), int)}
+            except (OSError, ValueError, KeyError):
+                matched = set()
+            rvas = sorted(set(effective_functions) - matched)
+            if not rvas:
+                return []
+        else:
+            rvas = None
+        raw = self.gh_json('api', f'repos/{REPOSITORY}/pulls/{number}')
+        # No title fallback: RVAs in a PR title are not a list of its functions.
+        held = batch_claims.parse_issue(dict(raw, number=number, title=''))
+        linked_numbers = batch_claims.linked_claims(held['body'])
+        issues = {}
+        if len(linked_numbers) <= batch_claims.MAX_LINKED_CLAIMS:
+            for linked in linked_numbers:
+                try:
+                    issue = self.gh_json('api', f'repos/{REPOSITORY}/issues/{linked}')
+                    # The timeline carries takeovers: a range someone else took over is no longer the author's.
+                    batch_claims.activity(lambda path: self.gh_json('api', path), REPOSITORY, issue)
+                except (Stop, RuntimeError):
+                    continue  # reported as unreadable by prior_claim_problems
+                issues[linked] = issue
+        entries = None if effective_functions else held['entries']
+        return batch_claims.prior_claim_problems(
+            rvas, build, (raw.get('user') or {}).get('login'), held['body'], issues,
+            opened_at=raw.get('created_at'), entries=entries)
+
+    def check_claim_first(self, pr, state=None):
+        problems = self.claim_first_problems(pr, functions=state_functions(state))
+        if problems:
+            raise ClaimHold(claim_first_hold_text(problems))
+
+    @staticmethod
+    def _cat_file_batch(run, specs):
+        """Read git blob objects in one `git cat-file --batch` call; None on error, missing entries mapped to None."""
+        if not specs:
+            return {}
+        payload = ('\n'.join(specs) + '\n').encode('utf-8')
+        res = run(['git', 'cat-file', '--batch'], input=payload, check=False)
+        if res.returncode != 0:
+            return None
+        data = res.stdout
+        pos = 0
+        out = {}
+        for spec in specs:
+            nl = data.find(b'\n', pos)
+            if nl < 0:
+                return None
+            header = data[pos:nl]
+            pos = nl + 1
+            if header.endswith(b' missing'):
+                out[spec] = None
+                continue
+            parts = header.split()
+            if len(parts) != 3 or parts[1] != b'blob':
+                return None
+            try:
+                size = int(parts[2])
+            except ValueError:
+                return None
+            end = pos + size
+            if end + 1 > len(data) or data[end:end + 1] != b'\n':
+                return None
+            out[spec] = data[pos:end]
+            pos = end + 1
+        return out
+
+    def is_comment_only_pr(self, pr, files=None):
+        """True when a PR only edits comments in existing reconstruction/ .h/.cpp files with unchanged claims.
+
+        Matches #3237: every changed file satisfies digest_v2.same_code(base, head, name), every changed unit
+        claims the same RVAs at head as at the merge base (rva_headers.claimed_rvas), no file is added or
+        deleted, and nothing outside reconstruction/ is touched. Uses `git diff --raw --no-renames -z` against a
+        freshly fetched `origin/main` as the authoritative file list and reads blobs in one `git cat-file --batch`.
+        Only the author's self-review is skipped; the bot still compares every function on its host, re-records
+        stale records, and makes its one review.
+        """
+        from digest_v2 import same_code
+        number, head = pr['number'], pr['headRefOid']
+        if files is not None:
+            if not files:
+                return False
+            for item in files:
+                name = item.get('filename', '')
+                if (item.get('status') != 'modified' or item.get('previous_filename')
+                        or '..' in Path(name).parts or not name.startswith(SCOPE_PREFIX)
+                        or not name.endswith(self_review.UNIT_SUFFIXES)):
+                    return False
+        with self.root_lock:
+            self.run(['git', 'fetch', '--quiet', 'origin', 'main', f'pull/{number}/head'], check=False)
+            if self.run(['git', 'cat-file', '-e', head], check=False).returncode:
+                if self.run(['git', 'fetch', '--quiet', 'origin', head], check=False).returncode:
+                    return False
+            merged = self.run(['git', 'merge-base', 'origin/main', head], check=False)
+            base = merged.stdout.decode().strip() if merged.returncode == 0 else ''
+            if not base:
+                return False
+            diff = self.run(['git', 'diff', '--raw', '--no-renames', '-z', base, head], check=False)
+            if diff.returncode != 0 or not diff.stdout:
+                return False
+            tokens = diff.stdout.split(b'\0')
+            if tokens and tokens[-1] == b'':
+                tokens.pop()
+            if not tokens or len(tokens) % 2 != 0:
+                return False
+            entries = []
+            modified = {}
+            for i in range(0, len(tokens), 2):
+                meta = tokens[i].decode('utf-8', 'strict')
+                path = tokens[i + 1].decode('utf-8', 'strict')
+                if not meta.startswith(':'):
+                    return False
+                parts = meta[1:].split()
+                if len(parts) != 5:
+                    return False
+                old_mode, new_mode, old_sha, new_sha, status = parts
+                if (status != 'M' or old_mode not in ('100644', '100755')
+                        or new_mode not in ('100644', '100755') or '..' in Path(path).parts
+                        or not path.startswith(SCOPE_PREFIX) or not path.endswith(self_review.UNIT_SUFFIXES)):
+                    return False
+                entries.append((path, old_sha, new_sha))
+                modified[path] = (old_sha, new_sha)
+            stems = sorted({path.rsplit('.', 1)[0] for path, _, _ in entries})
+            specs = []
+            seen_specs = set()
+
+            def add_spec(spec):
+                if spec not in seen_specs:
+                    seen_specs.add(spec)
+                    specs.append(spec)
+
+            for _, old_sha, new_sha in entries:
+                add_spec(old_sha)
+                add_spec(new_sha)
+            for stem in stems:
+                for suffix in self_review.UNIT_SUFFIXES:
+                    companion = f'{stem}{suffix}'
+                    if companion not in modified:
+                        add_spec(f'{base}:{companion}')
+            blobs = self._cat_file_batch(self.run, specs)
+        if blobs is None:
+            return False
+        for path, old_sha, new_sha in entries:
+            old_bytes = blobs.get(old_sha)
+            new_bytes = blobs.get(new_sha)
+            if old_bytes is None or new_bytes is None:
+                return False
+            try:
+                old_bytes.decode('utf-8', 'strict')
+                new_bytes.decode('utf-8', 'strict')
+            except UnicodeDecodeError:
+                return False
+            if not same_code(old_bytes, new_bytes, path):
+                return False
+        for stem in stems:
+            before = []
+            after = []
+            for suffix in self_review.UNIT_SUFFIXES:
+                companion = f'{stem}{suffix}'
+                if companion in modified:
+                    old_sha, new_sha = modified[companion]
+                    before.append(blobs[old_sha].decode('utf-8', 'strict'))
+                    after.append(blobs[new_sha].decode('utf-8', 'strict'))
+                else:
+                    raw = blobs.get(f'{base}:{companion}')
+                    if raw is not None:
+                        try:
+                            text = raw.decode('utf-8', 'strict')
+                        except UnicodeDecodeError:
+                            return False
+                        before.append(text)
+                        after.append(text)
+            if rva_headers.claimed_rvas(before) != rva_headers.claimed_rvas(after):
+                return False
+        return True
+
+    def check_self_review(self, pr, state, files=None):
+        self.check_claim_first(pr, state)
         if self.config['require_self_review']:
+            cached = state.get('comment_only_pr')
+            if cached is None:
+                eff_files = state.get('scope') if files is None else files
+                cached = self.is_comment_only_pr(pr, files=eff_files)
+                if cached:
+                    state.set('comment_only_pr', True)
+            if cached:
+                return
             verdict, review, notice = self.self_review_view(pr)
             if state.get('self_review_notice') != notice:
                 state.set('self_review_notice', notice)
             if verdict != 'ready':
                 raise SelfReviewHold(verdict)
 
-    def hold_for_self_review(self, pr, status, release=False):
+    def hold_for_self_review(self, pr, status, release=False, text=None):
         number, head = pr['number'], pr['headRefOid']
         state = State(self.work / ('dry' if self.dry_run else 'state'), number, head)
+        # A claim-first hold shares the self-review hold's state, sticky and recheck lane; only its text differs.
         summary = dict(pr=number, head=head, blocked='self-review', self_review=status, merge=False, verdicts={})
         if not self.dry_run:
-            text = self_review_hold_text(number, status, state.get('self_review_notice'))
+            text = text or self_review_hold_text(number, status, state.get('self_review_notice'))
             meta = dict(head=head, kind='self-review', status=status,
                         code=(self.code_sha if self.code_sha != 'unknown' else None))
             self.say(number, sticky_body(head, text, meta=meta))
@@ -5037,6 +5327,55 @@ class Bot:
             for future in [pool.submit(confirm, dest) for dest in dests]:
                 future.result()
 
+    def companion_symbol_changes(self, records_dir, companions):
+        """Return `(changes, names)` comparing accepted vs newly built symbols for `companions`."""
+        def record_symbol(data):
+            runs = data.get('runs') or []
+            if not runs or not isinstance(runs[0], dict):
+                return None
+            return ((runs[0].get('report') or {}).get('function') or {}).get('symbol')
+
+        tree = self.tree
+        target_path = tree / 'builds/target.json'
+        if not companions or not target_path.is_file():
+            return [], {}
+        target = json.loads(target_path.read_text())['build_id']
+        inventory = self.progress_inventory(tree)
+        wanted = set(companions)
+        changes, names = [], {}
+        for fn in inventory['functions']:
+            rva = fn.get('rva')
+            if fn.get('build_id') != target or fn.get('status') != 'matched' or rva not in wanted:
+                continue
+            if fn.get('name'):
+                names[rva] = fn['name']
+            report_path = fn.get('report')
+            if not report_path:
+                continue
+            try:
+                old_data = json.loads(record_store.read_text(tree / report_path))
+            except (OSError, ValueError):
+                continue
+            old_sym = record_symbol(old_data)
+            new_path = Path(records_dir) / target / f'0x{rva:x}.json'
+            if not new_path.is_file():
+                continue
+            try:
+                new_data = json.loads(new_path.read_text())
+            except (OSError, ValueError):
+                continue
+            new_sym = record_symbol(new_data)
+            if old_sym and new_sym and old_sym != new_sym:
+                changes.append((rva, old_sym, new_sym))
+        return changes, names
+
+    def pr_body_text(self, number, pr):
+        """Fetch live PR description for re-record checks; raise Stop if GitHub fails."""
+        try:
+            return self.gh_json('pr', 'view', str(number), '-R', REPOSITORY, '--json', 'body').get('body') or ''
+        except (GhFailure, OSError, ValueError, subprocess.SubprocessError) as exc:
+            raise Stop(f'could not read PR #{number} body to verify re-recorded symbols') from exc
+
     def build_records(self, tag, units, rvas, state):
         """Match records for the accepted functions: the Mac's fresh comparator output plus the CI map.
 
@@ -5134,7 +5473,7 @@ class Bot:
                 state.set('rejected', dict(reason=str(exc), code=self.code_sha))
             raise
         except SelfReviewHold as exc:
-            return self.hold_for_self_review(pr, str(exc), release=True)
+            return self.hold_for_self_review(pr, str(exc), release=True, text=getattr(exc, 'text', None))
 
     def bot_error_blocked(self, pr):
         """True when this head hit the same bot error BREAKER_THRESHOLD times on this revision of the code.
@@ -5298,7 +5637,7 @@ class Bot:
         files = state.once('scope', lambda: self.changed_files(number))
         if any((f.get(field) or '').startswith(SCOPE_PREFIX)
                for f in files for field in ('filename', 'previous_filename')):
-            self.check_self_review(pr, state)
+            self.check_self_review(pr, state, files=files)
         if mapping_lane(files):
             return self.process_mapping(pr, state, files, started)
         if notes_lane(files):
@@ -5355,6 +5694,9 @@ class Bot:
         if not functions:
             raise Rejected('functions', 'No function headers were found in the changed units, so there is nothing '
                            'to compare. Each function needs its `// RVA 0x..., N bytes` header; fix that and push.')
+        # The earlier check had only the description's claim block; the linked claims must cover what the units
+        # actually define, and the 15-minute rule counts those functions.
+        self.check_claim_first(pr, state)
         new = len(self.new_functions(base, units))
         if new > self.config['max_functions']:
             raise Rejected('functions', f'This PR adds {new} functions, over the limit of '
@@ -5522,6 +5864,15 @@ class Bot:
                           file=sys.stderr, flush=True)
                 state.set('decision', decision)
             state.set('records', str(records))
+            accepted_rerecord = sorted((set(extra) | set(stale)) & set(matched))
+            if decision['merge'] and accepted_rerecord:
+                sym_changes, sym_names = self.companion_symbol_changes(records, accepted_rerecord)
+                if sym_changes:
+                    body_text = self.pr_body_text(number, pr)
+                    rerecord_problems = symbol_rerecord_problems(sym_changes, body_text, names=sym_names)
+                    if rerecord_problems:
+                        decision.update(blocked='rerecord', merge=False, rerecord_problems=rerecord_problems)
+                        state.set('decision', decision)
         return self.finish(pr, state, decision, started)
 
     def precheck(self, tag, files, units, functions, host1, host2, state, unchanged=frozenset()):
@@ -5550,7 +5901,9 @@ class Bot:
         hits, headers, _unverified = self.origin_hits(paths)
         old_flags = self.base_origin_flags(paths, state.get('base_sha'), tag)
         hits = [h for h in hits if not inherited_origin(h, old_flags)]
-        findings += [(file, f'{file}: {text}') for file, text in prereview.origin_problems(hits, headers)]
+        origin_lines = [(file, f'{file}: {text}') for file, text in prereview.origin_problems(hits, headers)]
+        origin_text = {line for _file, line in origin_lines}
+        findings += origin_lines
         evidence = self.review_evidence(tag, sorted(passed), host1, host2, state)
         out, bot_side = {}, []
         for cpp, rvas in sorted(units.items()):
@@ -5574,15 +5927,28 @@ class Bot:
         for rva, lines in out.items():
             # 220 cut the "fix:" half of a finding off, leaving the contributor the problem without the remedy.
             unique = list(dict.fromkeys(lines))
-            shown = [t for t in map(publishable_finding, unique) if t is not None]
-            hidden = len(unique) - len(shown)
+            shown, hidden_lint, hidden_origin = [], 0, 0
             for line in unique:
-                if publishable_finding(line) is None:
-                    # The comment can only count it; the bot's own log keeps the words for the operator.
-                    print(f'{stamp()} {tag}: precheck finding for 0x{rva:x} withheld from the comment: {line[:600]}',
-                          file=sys.stderr, flush=True)
-            safe[rva] = shown + ([f'{hidden} more finding(s) withheld because they quote text a public comment may '
-                                  'not carry; run `python3 tools/prereview.py` locally'] if hidden else [])
+                published = publishable_finding(line)
+                if published is not None:
+                    shown.append(published)
+                    continue
+                if line in origin_text:
+                    hidden_origin += 1
+                else:
+                    hidden_lint += 1
+                # The comment can only count it; the bot's own log keeps the words for the operator.
+                print(f'{stamp()} {tag}: precheck finding for 0x{rva:x} withheld from the comment: {line[:600]}',
+                      file=sys.stderr, flush=True)
+            notes = []
+            if hidden_lint:
+                notes.append(f'{hidden_lint} more finding(s) withheld because they quote text a public comment may '
+                             'not carry; run `python3 tools/prereview.py` locally')
+            if hidden_origin:
+                notes.append(f'{hidden_origin} more origin finding(s) withheld because they cannot be shown in a '
+                             "public comment; only the operator's bot log has them (`prereview.py` does not run "
+                             'the origin check)')
+            safe[rva] = shown + notes
         return safe
 
     def base_origin_flags(self, units, base, tag):
@@ -7069,7 +7435,7 @@ class Bot:
                 continue
             there = self.run(['git', 'show', f'origin/main:{name}'], check=False)
             main_text = there.stdout.decode('utf-8', 'replace') if there.returncode == 0 else None
-            new, kinds = pr_autofix.fix_unit(name, text, main_text, accepted)
+            new, kinds = pr_autofix.fix_unit(name, text, main_text, accepted, only_with_new=True)
             if new == text:
                 continue
 
@@ -7087,7 +7453,9 @@ class Bot:
         """Push the mechanical repairs of the PR's unit files to the contributor's branch; True when pushed.
 
         Over-budget unit headers are trimmed, a missing CommonLibSSE-NG SPDX line is added, and a function
-        already accepted on main goes back to main's copy. Anything else is left for the normal rejection.
+        already accepted on main goes back to main's copy when its file also adds a function not yet
+        accepted (a file that edits only accepted functions is left to the stale gate). Anything else is
+        left for the normal rejection.
         The branch needs maintainer edits enabled; without them nothing is pushed.
         """
         if self.dry_run or self.autofix_skipped(pr['number']):
@@ -7662,18 +8030,8 @@ def is_maintainer(pr, maintainers):
 
 
 def outside_first(prs, maintainers):
-    """The PRs with outside contributors' first, in the order GitHub listed them, then the owner's oldest first.
-
-    The pool takes work in submission order, so a contributor's PR must not queue behind the owner's own
-    long-running ones. GitHub lists newest first, and every tick refills the free slots from the front, so
-    a newer owner PR that keeps coming back (a head waiting on CI, a new push) would starve an older one
-    for hours; the owner's PRs therefore run in number order. With SR_PR_ORDER=oldest the operator asks for
-    every PR in number order instead, outside and owner alike.
-    """
-    if os.environ.get('SR_PR_ORDER', '').strip().lower() == 'oldest':
-        # Operator choice: every PR in number order, oldest first, so a backlog drains from the bottom.
-        return sorted(prs, key=lambda pr: pr['number'])
-    return sorted(prs, key=lambda pr: (1, pr['number']) if is_maintainer(pr, maintainers) else (0, 0))
+    """Order PRs oldest first by PR number so no backlog item starves behind newer pushes."""
+    return sorted(prs, key=lambda pr: pr['number'])
 
 
 def outcome(result, pr):
@@ -7757,8 +8115,38 @@ def recheck_self_review(slots, gh, pr):
         pr = current(slot, pr)
         if pr is None:
             return
-        verdict, _, notice = slot.self_review_view(pr)
         state = State(slot.work / ('dry' if slot.dry_run else 'state'), pr['number'], pr['headRefOid'])
+        problems = slot.claim_first_problems(pr, functions=state_functions(state))
+        if problems:
+            text = claim_first_hold_text(problems)
+            if state.get('self_review_said') == text or (
+                    not slot.dry_run and slot.adopt_peer_sticky(pr, state) and state.get('self_review_said') == text):
+                if pr.get('updatedAt') and not slot.dry_run:
+                    state.set('recheck_seen', dict(updated=pr['updatedAt'], at=time.time()))
+            else:
+                with slot.claim_pr(pr):
+                    slot.hold_for_self_review(pr, 'claim-first', release=True, text=text)
+            gh.succeeded()
+            return
+        # Only a claim-first hold ends here when self-reviews are not required; any other self-review hold is
+        # looked at below as before.
+        if not slot.config['require_self_review'] and (state.get('summary') or {}).get('self_review') == 'claim-first':
+            state.drop('summary')
+            gh.succeeded()
+            print(f'{stamp()} pr {pr["number"]}: prior claim valid; queued for review', flush=True)
+            return
+        if slot.config['require_self_review']:
+            cached = state.get('comment_only_pr')
+            if cached is None:
+                cached = slot.is_comment_only_pr(pr, files=state.get('scope'))
+                if cached:
+                    state.set('comment_only_pr', True)
+            if cached:
+                state.drop('summary')
+                gh.succeeded()
+                print(f'{stamp()} pr {pr["number"]}: comment-only PR; self-review skipped, queued for review', flush=True)
+                return
+        verdict, _, notice = slot.self_review_view(pr)
         if verdict == 'ready':
             state.drop('summary')
             gh.succeeded()
@@ -7776,7 +8164,7 @@ def recheck_self_review(slots, gh, pr):
             try:
                 slot.check_self_review(pr, state)
             except SelfReviewHold as exc:
-                slot.hold_for_self_review(pr, str(exc), release=True)
+                slot.hold_for_self_review(pr, str(exc), release=True, text=getattr(exc, 'text', None))
             else:  # ready between the two reads
                 state.drop('summary')
         gh.succeeded()
@@ -7958,8 +8346,9 @@ def poll(bot, interval, restart_after=None, workers=POOL_SIZE, gh=None, sleep=ti
     `restart_on` names a deploy marker file: once its text differs from what it held at start the loop stops
     taking new work, lets the running PRs finish up to `drain_timeout` seconds (default `drain_cap`) and exits,
     so a busy queue (which is never idle at the `restart_after` check) still moves onto the newly pinned
-    revision when the supervisor restarts it. `restart_after` never drains: the loop keeps taking work and
-    returns only once that many seconds have passed and nothing is running.
+    revision when the supervisor restarts it. With `restart_on` unset (for example `pr_bot_run.sh`),
+    `restart_after` stops taking new work and drains running work without forcing exit; with `restart_on` set,
+    `restart_after` exits only when idle and only a new pin drains.
     `watcher` (see pr_bot_deploy.MainWatcher) is looked at every `watch_every` seconds beside the loop and pins a
     new origin/main itself, so the pin watch above sees a merged fix within a tick instead of at the next restart.
     """
@@ -8005,6 +8394,7 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
     print(f'{stamp()} poll: running revision {(bot.code_sha or "unknown")[:10]}; pin '
           f'{(marker_at_start or "none")[:10]}', flush=True)
     draining = False
+    timer_draining = False
     drain_started = None
     watch_job, watched = None, None
     reported, listings = time.time(), 0
@@ -8015,7 +8405,6 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
     inflight = {}  # PR number -> future
     fast_lanes = {}  # PR number -> executor for the single-slot conflict and merge lanes
     on_pool = set()  # the inflight PRs that hold one of the `workers` slots (the conflict lane has its own)
-    owner_on_pool = set()  # those of them that are the owner's
     # A conflicting PR is answered from a scratch worktree without touching a slot's tree; its own lane keeps
     # that quick answer from waiting behind compiles that hold every slot.
     conflict_slots = queue.Queue()
@@ -8054,7 +8443,6 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                 del inflight[number]
                 fast_lanes.pop(number, None)
                 on_pool.discard(number)
-                owner_on_pool.discard(number)
             if maint is not None and maint.done():
                 maint = None
             tick_now = now_fn()
@@ -8066,6 +8454,11 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
             expired = restart_after and tick_now - started > restart_after
             if (draining or expired) and not inflight and maint is None:
                 return 0  # between cycles only; the supervisor restarts it on freshly fetched tools
+            if expired and not restart_on and not draining and not timer_draining:
+                timer_draining = True
+                tail = ' and housekeeping' if maint is not None else ''
+                print(f'{stamp()} poll: restart_after ({restart_after}s) reached; taking no new work until '
+                      f'{len(inflight)} running PR(s){tail} finish, then restarting', flush=True)
             if draining and tick_now - drain_started >= drain_timeout:
                 waiting = sorted(inflight)
                 tail = ' and housekeeping' if maint is not None else ''
@@ -8079,6 +8472,9 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                 watch_job = watch_pool.submit(watch_main, watcher)
             if draining:
                 sleep(min(interval, DRAIN_TICK, max(0.0, drain_timeout - (tick_now - drain_started))))
+                continue
+            if timer_draining:
+                sleep(min(interval, DRAIN_TICK))
                 continue
             wait = gh.remaining()
             if wait:
@@ -8178,13 +8574,11 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                     if at_claim_limit and not holds_claim(bot, pr):
                         waiting_for_claim.append(number)
                         continue
-                    internal = is_maintainer(pr, bot.maintainers)
                     if pr.get('mergeable') == 'CONFLICTING':
                         executor, lane = conflict_pool, conflict_slots
                     elif merge_ready(state, pr, bot.maintainers):
                         executor, lane = merge_pool, merge_slots
-                    elif (slot_free(len(on_pool), workers) and
-                          (not internal or len(owner_on_pool) < max(1, workers - 1))):
+                    elif slot_free(len(on_pool), workers):
                         executor, lane = pool, slots
                     else:
                         bot.demand[0] += 1
@@ -8223,8 +8617,6 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                     continue
                 if executor == pool:
                     on_pool.add(number)
-                    if internal:
-                        owner_on_pool.add(number)
                 else:
                     fast_lanes[number] = executor
             if at_claim_limit:

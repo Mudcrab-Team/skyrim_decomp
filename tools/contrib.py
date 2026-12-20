@@ -1148,7 +1148,7 @@ class GitHub:
                                                 timeout=20).returncode == 0
                 self._gh = exe if ok else False
                 if not ok:
-                    self.ctx.say('GitHub: run gh auth login for automatic claims and higher API quota; browser/manual submission remains available.')
+                    self.ctx.say('GitHub: run gh auth login for automatic claims and higher API quota; without it the claim checks use the small anonymous quota.')
         return self._gh or None
 
     def api(self, path):
@@ -1501,6 +1501,16 @@ def task_files(ctx):
     return out
 
 
+def task_unit_claims(ctx, task, rva):
+    """Whether the task's compiled unit (with its header) exists here and still claims `rva`."""
+    unit = ctx.repo / task['compiled']
+    if not unit.is_file():
+        return False
+    header = unit.with_suffix('.h')
+    texts = [p.read_text(encoding='utf-8-sig', errors='replace') for p in (unit, header) if p.is_file()]
+    return rva in rva_headers.claimed_rvas(texts)
+
+
 def load_task(ctx, ident=None, pick_current=False):
     """The contributor task named by id, RVA or unit; the only one when none is named (with
     `pick_current`, the current one when several exist)."""
@@ -1518,10 +1528,22 @@ def load_task(ctx, ident=None, pick_current=False):
         pick = real or loaded
     if not pick:
         raise Stop(USAGE, 'no contributor task' + (f' for {ident}' if ident else ''), f'{ctx.cli} start 0x<rva>')
+    if len(pick) > 1 and ident and rva is not None:
+        # An RVA can sit in two tasks (a consolidation copied it into another unit); the task started for it is
+        # named after it, so that one is meant (#2160) while its unit still claims the RVA. A consolidation that
+        # moved the function leaves that task stale, so then it stays a tie; the choice is always said.
+        named = [(d, t) for d, t in pick if d.name.endswith(f'-{rva:x}') and task_unit_claims(ctx, t, rva)]
+        if len(named) == 1:
+            others = ', '.join(d.name for d, _ in pick if d != named[0][0])
+            ctx.say(f'using task {named[0][0].name} for 0x{rva:x}; also in {others} (name a task to use another)')
+            pick = named
     if len(pick) > 1:
         if pick_current and not ident:
             return pick_current_task(ctx, pick)
-        raise Stop(USAGE, 'several tasks: name one (' + ', '.join(d.name for d, _ in pick) + ')')
+        # Say that nothing ran: a verify loop read this exit as a failed compare of the RVA (#2160).
+        raise Stop(USAGE, 'nothing was run: several tasks fit' + (f' {ident}' if ident else '') + '; name one ('
+                   + ', '.join(d.name for d, _ in pick) + ')',
+                   f'rerun the same command with the task name, for example {pick[0][0].name}')
     return pick[0]
 
 
@@ -4215,6 +4237,11 @@ def check_dependents(ctx, changes, head, problems, warnings):
         return None
     for row in result['functions']:
         if row['result'] == 'hash-match':
+            if row.get('re_recorded'):
+                warnings.append(
+                    f'dependent recheck {row["rva"]} {row["name"] or ""} in {row["unit"]}: '
+                    f'symbol re-recorded ({row["old_symbol"]} -> {row["new_symbol"]}); '
+                    'name this function in the PR description (#2266)')
             continue
         line = (f'dependent recheck {row["rva"]} {row["name"] or ""} in {row["unit"]}: '
                 f'{row["reason"]} after editing {", ".join(row["includes"])}')
@@ -4349,15 +4376,16 @@ def submit_preflight(ctx, push, internal=False):
             actions.append('git config user.' + field + ' <your-' + field + '>')
     authenticated = bool(ctx.github().gh())
     if not authenticated:
-        actions.append('gh auth login (recommended for claims, API quota and automatic PR creation); '
-                       'or configure Git push credentials and use the browser PR link')
+        actions.append('gh auth login (recommended for claims, API quota and automatic PR creation). Without it, '
+                       'submit reads the claim list anonymously and refuses if that quota runs out; the PR itself '
+                       'can still be opened from the browser PR link after a Git push')
     return dict(fork_remote=None if internal else push, fork_owner=None if internal else owner,
                 head_repo=head_repo,
                 push_remote=push, internal=internal, authenticated=authenticated, git_push_auth='not-checked',
                 blockers=blockers, actions=actions)
 
 
-def pr_body(ctx, task, summary, args, labels, origin):
+def pr_body(ctx, task, summary, args, labels, origin, claim_numbers=()):
     template = (ctx.repo / '.github/PULL_REQUEST_TEMPLATE/function.md').read_text()
     summaries = summary if isinstance(summary, list) else [summary]
     rows = '\n'.join(f'| `{r["rva"]}` | `{r["name"]}` | {r["result"]} | `{r["reason"]}` | {r["candidate_size"]}/'
@@ -4389,7 +4417,8 @@ def pr_body(ctx, task, summary, args, labels, origin):
     rvas = sorted({parse_rva(r['rva']) for one in summaries for r in one['functions']})
     if rvas:
         build = target_manifest(ctx.repo)['build_id']  # the pinned build, as data/progress.json names it
-        block = ('## Functions this pull request holds\n\n'
+        link = ('Claim: ' + ', '.join(f'#{n}' for n in claim_numbers) + '\n\n') if claim_numbers else ''
+        block = ('## Functions this pull request holds\n\n' + link +
                  f'```text\n{batch_claims.MARKER} {build}\n' + '\n'.join(f'0x{a:x}' for a in rvas) + '\n```\n')
         marker = '\n## Provenance and assistance'
         if marker in template:
@@ -4495,6 +4524,30 @@ def submit_branch(ctx, allow_default=False):
     return ref.removeprefix('refs/heads/')
 
 
+def stale_tools(ctx, up=None):
+    """A blocker when this clone's tools/ is not upstream main's, else ''. Raises Offline.
+
+    PR #3230 was opened from a clone 12 commits behind main, from before submit wrote the `Claim:` line
+    (#3213), so its PR had no line and the bot held it. One API call compares the committed tools/ tree,
+    and local edits under tools/ count as a difference too.
+    """
+    gh = ctx.github()
+    remote = next((e.get('sha') for e in gh.api(f'repos/{gh.repo}/git/trees/main').get('tree') or []
+                   if e.get('path') == 'tools' and e.get('type') == 'tree'), None)
+    local = git(ctx, 'rev-parse', '--verify', '--quiet', 'HEAD:tools', check=False)
+    edited = ctx.run(['git', 'diff', '--quiet', 'HEAD', '--', 'tools'], cwd=ctx.repo,
+                     capture_output=True).returncode == 1
+    if remote and local == remote and not edited:
+        return ''
+    if edited and remote and local == remote:
+        return ('tools/ has local edits, so this submit may miss rules the PR bot applies. '
+                'Revert or stash them, then run submit again: git restore --staged --worktree tools')
+    update = (f'git fetch {up} main && git merge {up}/main'
+              if up else f'git remote add upstream https://github.com/{gh.repo}.git && git fetch upstream main && git merge upstream/main')
+    return (f'tools/ differs from {gh.repo} main' + (' (local edits under tools/)' if edited else '')
+            + f', so this submit may miss rules the PR bot applies. Update, then run submit again: {update}')
+
+
 def cmd_submit(ctx, args):
     branch = submit_branch(ctx, getattr(args, 'internal_allow_default_branch', False))
     if getattr(args, 'notes_only', False):
@@ -4537,6 +4590,28 @@ def cmd_submit(ctx, args):
     reconfirmation = project_reconfirmation(ctx.repo, [n for _status, n in files])
     for item in reconfirmation:
         warnings.append(f'{item["file"]}:1: {item["rva"]}: {item["status"]}')
+    claim_numbers = set()
+    if not internal:
+        try:
+            stale = stale_tools(ctx, up=up)
+            if stale:
+                blockers.append(stale)
+        except Offline as exc:
+            hint = '' if 'gh auth login' in str(exc) else ' (gh auth login gives more API quota than anonymous access)'
+            blockers.append(f'tools/ freshness not checked: {exc}; restore GitHub access{hint} and run submit again')
+    unmatched_fns = []
+    if not internal:
+        fns = [f for _d, t_ in picked for f in t_['functions']]
+        matched_rvas = set()
+        try:
+            target_build = json.loads((ctx.repo / 'builds/target.json').read_text())['build_id']
+            progress = json.loads((ctx.repo / 'data/progress.json').read_text())
+            matched_rvas = {fn['rva'] for fn in progress.get('functions') or ()
+                            if fn.get('build_id') == target_build and fn.get('status') == 'matched'
+                            and isinstance(fn.get('rva'), int)}
+        except (OSError, ValueError, KeyError):
+            matched_rvas = set()
+        unmatched_fns = [f for f in fns if parse_rva(f['rva']) not in matched_rvas]
     try:
         open_items = ctx.github().open_items(refresh=True)
         me = ctx.github().user()
@@ -4548,9 +4623,43 @@ def cmd_submit(ctx, args):
                 blockers.append(f'another open claim or pull request names {fn["rva"]}: '
                                 + ', '.join(i['url'] for i in fresh) + ' (talk to them, or pass --ack-collision)'
                                 + ('' if me else '; if it is yours, give claim --github-user <your-login>'))
+        # Claim first: each function needs an open claim issue of yours opened before the PR.
+        # Single-function submits only need the claim to exist first; multi-function submits need it
+        # at least CLAIM_MIN_AGE old so a claim and batch PR cannot be opened together.
+        if not internal:
+            need_age = batch_claims.effective_min_age(len({parse_rva(fn['rva']) for fn in unmatched_fns}))
+            need_min = int(need_age.total_seconds() // 60)
+            me_key = (me or '').casefold()
+            now = datetime.now(timezone.utc)
+            for fn in unmatched_fns:
+                rva = parse_rva(fn['rva'])
+                prior = []
+                for i in open_items.get(rva, []):
+                    if i.get('pull_request') or not (i.get('title') or '').startswith('claim:'):
+                        continue
+                    who = {a.casefold() for a in (i.get('assignees') or []) + ([i['author']] if i.get('author') else []) if a}
+                    if me_key and me_key in who and now - batch_claims.stamp(i.get('created_at')) >= need_age:
+                        prior.append(i)
+                if not prior:
+                    age_note = f' that is at least {need_min} min old' if need_min else ''
+                    blockers.append(
+                        f'{fn["rva"]} has no claim issue of yours{age_note}. Claim before you work '
+                        f'({ctx.cli} claim {fn["rva"]}), do the work, then submit'
+                        + ('; opening the claim and the PR together is refused' if need_min else '')
+                        + ('' if me else '; give claim --github-user <your-login>'))
+                else:
+                    claim_numbers.update(i['number'] for i in prior)
     except Offline as exc:
-        warnings.append(f'GitHub claims not checked: {exc}')
-    body = pr_body(ctx, task, summaries if len(picked) > 1 else summary, args, labels, origin)
+        if internal or not unmatched_fns:
+            warnings.append(f'GitHub claims not checked: {exc}')
+        else:
+            # Without the lookup the body would carry no `Claim: #<issue>` line, and the bot holds such a PR
+            # unreviewed. Refuse rather than open it.
+            hint = '' if 'gh auth login' in str(exc) else ' (gh auth login gives more API quota than anonymous access)'
+            blockers.append(f'GitHub claims not checked: {exc}. The PR needs a `Claim: #<issue>` line, which '
+                            f'cannot be written without that check; restore GitHub access{hint} and run submit again')
+    body = pr_body(ctx, task, summaries if len(picked) > 1 else summary, args, labels, origin,
+                   claim_numbers=sorted(claim_numbers))
     title = submission_title(summary['functions'], getattr(args, 'title', None))
     (tdir / 'pr-body.md').write_text(submission_body(body), encoding='utf-8')
     for w in warnings:

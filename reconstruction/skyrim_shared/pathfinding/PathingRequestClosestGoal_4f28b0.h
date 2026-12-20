@@ -1,9 +1,8 @@
-// Source exposure: mixed (community declarations and the contributor-owned pack).
-// Code origin: original reconstruction from the local instruction listing.
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// PathingRequest, PathingRequestClosestGoal, PathingRequestClosestGoal::PathingRequestClosestGoal: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// PathingRequestClosestGoal::PathingRequestClosestGoal: CRASHLOGGER_PDB(59818@2026.10.24)
-// GoalSubA, GoalSubB, GoalData, unk118: GUESS(low)
+// Source exposure: mixed (pinned image listing; CrashLogger PDB names).
+// Code origin: original, from the pinned image listing; names also from the CrashLogger PDB.
+// SPDX-License-Identifier: CC0-1.0
+// PathingRequestClosestGoal: CRASHLOGGER_PDB(59818@2026.10.24)
+// PathingRequest, GoalAllocator, GoalArrayBase, GoalArray, unk08, allocatorData, baseData, allocator, base, goals, closestGoalIndex: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -12,44 +11,46 @@
 class PathingRequest
 {
 public:
-    PathingRequest();           // external
-    virtual ~PathingRequest();  // 00
+    PathingRequest();
+    virtual ~PathingRequest();
 
-    std::uint8_t pad08[0xF8];  // 008
+    std::uint8_t unk08[0xF8];  // 08
 };
 static_assert(sizeof(PathingRequest) == 0x100, "PathingRequest size");
 
-class GoalSubA
+struct GoalAllocator
 {
-public:
-    GoalSubA();            // external
-    virtual ~GoalSubA();   // external
+    GoalAllocator();
+    ~GoalAllocator();
 
-    std::uint8_t pad08[0x08];  // 08
+    std::uint8_t allocatorData[0x10];  // 00
 };
-static_assert(sizeof(GoalSubA) == 0x10, "GoalSubA size");
+static_assert(sizeof(GoalAllocator) == 0x10, "GoalAllocator size");
 
-class GoalSubB
+struct GoalArrayBase
 {
-public:
-    GoalSubB();            // external
-    virtual ~GoalSubB();   // external
-};
+    GoalArrayBase();
+    ~GoalArrayBase();
 
-struct GoalData
-{
-    GoalSubA subA;  // 00
-    GoalSubB subB;  // 10
+    std::uint8_t baseData[0x08];  // 00
 };
+static_assert(sizeof(GoalArrayBase) == 0x08, "GoalArrayBase size");
+
+struct GoalArray
+{
+    GoalAllocator allocator;  // 00
+    GoalArrayBase base;       // 10
+};
+static_assert(offsetof(GoalArray, base) == 0x10, "GoalArray::base offset");
+static_assert(sizeof(GoalArray) == 0x18, "GoalArray size");
 
 class PathingRequestClosestGoal : public PathingRequest
 {
 public:
-    PathingRequestClosestGoal();  // compared: 0x4f28b0
+    PathingRequestClosestGoal();
 
-    GoalData goalData;    // 100
-    std::int32_t unk118;  // 118
-    std::uint32_t pad11C; // 11C
+    GoalArray goals;                 // 100
+    std::uint32_t closestGoalIndex;  // 118
 };
-static_assert(offsetof(PathingRequestClosestGoal, goalData) == 0x100, "goalData offset");
-static_assert(offsetof(PathingRequestClosestGoal, unk118) == 0x118, "unk118 offset");
+static_assert(offsetof(PathingRequestClosestGoal, goals) == 0x100, "PathingRequestClosestGoal::goals offset");
+static_assert(offsetof(PathingRequestClosestGoal, closestGoalIndex) == 0x118, "PathingRequestClosestGoal::closestGoalIndex offset");

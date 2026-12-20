@@ -1,63 +1,59 @@
-// Source exposure: mixed (community headers; compared functions from the pinned image).
-// Code origin: original reconstruction from the pinned image listing
+// Source exposure: mixed (pinned image listing; CrashLogger PDB names).
+// Code origin: original, from the pinned image listing; names also from the CrashLogger PDB.
 // SPDX-License-Identifier: CC0-1.0
-// MessageHandler, MessageHandler::ctor: CRASHLOGGER_PDB(59818@2026.10.24)
-// MessageHandlerBase, MessageQueue, QueueBuffer, flag, g_messageHandler: GUESS(low)
+// MessageHandler, MessageHandler::MessageHandler: CRASHLOGGER_PDB(59818@2026.10.24)
+// MessageHandlerBase, MessageHandlerSubA, MessageHandlerSubB, MessageHandlerMember, unk08, unk20, s_instance: GUESS(low)
 #pragma once
 
-#include <cstdint>
 #include <cstddef>
-
-class MessageQueueBuffer
-{
-public:
-    MessageQueueBuffer();   // external
-    ~MessageQueueBuffer();  // external
-
-    std::uint8_t data[0x08];  // 00
-};
-
-class MessageQueueBase
-{
-public:
-    MessageQueueBase();   // external
-    ~MessageQueueBase();  // external
-
-    std::uint8_t pad00[0x10];  // 00
-};
-
-class MessageQueue : public MessageQueueBase
-{
-public:
-    MessageQueue()
-        : MessageQueueBase()
-        , buffer()
-    {
-    }
-
-    MessageQueueBuffer buffer;  // 10
-};
-static_assert(offsetof(MessageQueue, buffer) == 0x10, "buffer offset");
-static_assert(sizeof(MessageQueue) == 0x18, "MessageQueue size");
+#include <cstdint>
 
 class MessageHandlerBase
 {
 public:
+    MessageHandlerBase();
     virtual ~MessageHandlerBase();
-    MessageHandlerBase();  // external
 };
-static_assert(sizeof(MessageHandlerBase) == 0x08, "MessageHandlerBase size");
 
-class MessageHandler;
-extern MessageHandler* g_messageHandler;  // external
+class MessageHandlerSubA
+{
+public:
+    MessageHandlerSubA();
+    ~MessageHandlerSubA();
+
+    std::uint64_t unk00; // 00
+    std::uint64_t unk08; // 08
+};
+
+class MessageHandlerSubB
+{
+public:
+    MessageHandlerSubB();
+    ~MessageHandlerSubB();
+
+    std::uint64_t unk00; // 00
+};
+
+struct MessageHandlerMember
+{
+    MessageHandlerMember()
+    {
+    }
+
+    MessageHandlerSubA subA; // 00
+    MessageHandlerSubB subB; // 10
+};
 
 class MessageHandler : public MessageHandlerBase
 {
 public:
-    explicit MessageHandler(bool flag);  // compared: 0xfdc660
+    explicit MessageHandler(bool a_flag);
+    ~MessageHandler() override;
 
-    MessageQueue queue;  // 08
-    bool flag;           // 20
+    static MessageHandler* s_instance;
+
+    MessageHandlerMember unk08; // 08
+    bool unk20;                 // 20
 };
-static_assert(offsetof(MessageHandler, queue) == 0x08, "queue offset");
-static_assert(offsetof(MessageHandler, flag) == 0x20, "flag offset");
+static_assert(offsetof(MessageHandler, unk08) == 0x08, "MessageHandler::unk08 offset");
+static_assert(offsetof(MessageHandler, unk20) == 0x20, "MessageHandler::unk20 offset");

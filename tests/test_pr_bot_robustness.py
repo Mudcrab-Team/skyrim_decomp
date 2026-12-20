@@ -134,6 +134,7 @@ class PrecheckTests(WorkDir):
 
     def test_base_flags_come_from_the_units_text_at_base_and_skip_trivial_hits(self):
         import check_origin
+        del self.bot.base_origin_flags  # the shared setUp stubs it; this test exercises the real method
         shown = {'base:reconstruction/a/B.cpp': b'int B::f() { return 1; }\n'}
 
         def run(argv, **kw):
@@ -203,6 +204,30 @@ class PrecheckTests(WorkDir):
         found = self.run_precheck(self.evidence(), findings=[('reconstruction/a/B.cpp', 'reconstruction/a/B.cpp: ' + 'é' * 5)])
         self.assertEqual(found, {0x10: ['1 more finding(s) withheld because they quote text a public comment may '
                                         'not carry; run `python3 tools/prereview.py` locally']})
+
+    def test_long_private_sibling_origin_finding_is_published(self):
+        unit = 'reconstruction/skyrim_shared/audio/BGSMaterialObject_320fc0.cpp'
+        fn = 'BGSMaterialObject::~BGSMaterialObject'
+        hit = {'function': fn, 'file': unit, 'repo': 'fo4-private@1b765c70',
+               'path': 'src/Secret/Path.cpp', 'trivial': False, 'declared': None, 'fork_of': None}
+        [(_, text)] = prereview.origin_problems([hit], {})
+        line = f'{unit}: {text}'
+        published = pr_bot.publishable_finding(line)
+        self.assertIsNotNone(published)
+        self.assertIn(fn, published)
+        self.assertIn('fix:', published)
+        self.assertNotIn('fo4-private', published)
+        self.assertNotIn('src/Secret', published)
+
+    def test_withheld_origin_finding_points_to_operator_log_not_prereview(self):
+        hit = {'function': 'B::f' + 'é', 'file': 'reconstruction/a/B.cpp', 'repo': 'fo4-private@1b765c70',
+               'path': 'src/Secret/Path.cpp', 'trivial': False, 'declared': None, 'fork_of': None}
+        found = self.run_precheck(self.evidence(), origin=[hit])
+        self.assertEqual(len(found[0x10]), 1)
+        self.assertIn('origin finding(s) withheld', found[0x10][0])
+        self.assertIn("operator's bot log", found[0x10][0])
+        self.assertIn('does not run the origin check', found[0x10][0])
+        self.assertNotIn('run `python3 tools/prereview.py` locally', found[0x10][0])
 
 
 class PrereviewUnitTests(unittest.TestCase):
@@ -936,7 +961,7 @@ class PoolTests(WorkDir):
         bot.work.mkdir(parents=True, exist_ok=True)
         pr_bot.poll(bot, 0, workers=1, sleep=lambda s: None, rounds=3, restart_on=marker)
 
-    def test_restart_after_keeps_taking_work_while_busy_and_exits_only_when_idle(self):
+    def test_restart_after_drains_without_force_exit_when_restart_on_is_unset(self):
         release, first, second = threading.Event(), threading.Event(), threading.Event()
         self.addCleanup(release.set)
         now, listing, ticks, forced = [0.0], [1], [], []
@@ -949,18 +974,46 @@ class PoolTests(WorkDir):
 
         def sleep(seconds):
             ticks.append(1)
+            self.assertLess(len(ticks), 500, 'the loop never drained and exited')
+            if len(ticks) == 1:
+                first.wait(5)
+                now[0] = 100000.0  # past both restart_after and drain_timeout; must drain, NOT start PR 2 or force-exit
+                listing.append(2)
+            elif len(ticks) == 2:
+                release.set()
+            time.sleep(0.01)
+        self.assertEqual(pr_bot.poll(bot, 0, restart_after=3600, drain_timeout=120, workers=2, sleep=sleep,
+                                     clock=lambda: now[0], force_exit=lambda: forced.append(1)), 0)
+        self.assertFalse(second.is_set())
+        self.assertEqual(forced, [])
+
+    def test_restart_after_keeps_taking_work_when_restart_on_is_set(self):
+        release, first, second = threading.Event(), threading.Event(), threading.Event()
+        self.addCleanup(release.set)
+        now, listing, ticks, forced = [0.0], [1], [], []
+
+        def arrived(pr, tree):
+            (first if pr['number'] == 1 else second).set()
+            release.wait(10)
+        bot = self.pool_bot(lambda *a: self.prs(*listing), arrived)
+        bot.work.mkdir(parents=True, exist_ok=True)
+        pin = bot.work / 'approved-revision'
+        pin.write_text('same\n')
+
+        def sleep(seconds):
+            ticks.append(1)
             self.assertLess(len(ticks), 500, 'the loop never took PR 2 or never exited')
             if len(ticks) == 1:
                 first.wait(5)
-                now[0] = 100000.0  # far past restart_after and the drain timeout, PR 1 still running
+                now[0] = 100000.0
                 listing.append(2)
             elif second.is_set():
                 listing.clear()
                 release.set()
             time.sleep(0.01)
-        self.assertEqual(pr_bot.poll(bot, 0, restart_after=3600, drain_timeout=120, workers=2, sleep=sleep,
-                                     clock=lambda: now[0], force_exit=lambda: forced.append(1)), 0)
-        self.assertTrue(second.is_set())  # a free slot still took new work after restart_after
+        self.assertEqual(pr_bot.poll(bot, 0, restart_after=3600, restart_on=pin, drain_timeout=120, workers=2,
+                                     sleep=sleep, clock=lambda: now[0], force_exit=lambda: forced.append(1)), 0)
+        self.assertTrue(second.is_set())
         self.assertEqual(forced, [])
 
     def test_restart_after_exits_an_idle_bot_only_once_the_time_has_passed(self):
@@ -1125,7 +1178,7 @@ class PoolTests(WorkDir):
         self.assertEqual(calls.count(1), 1)
         self.assertEqual(calls.count(2), 1)
 
-    def test_the_owners_prs_leave_one_slot_for_an_outside_pr_that_arrives_later(self):
+    def test_oldest_prs_fill_all_slots_without_reserving_for_later_outside_pr(self):
         release, calls, listing = threading.Event(), [], []
 
         def arrived(pr, tree):
@@ -1149,10 +1202,10 @@ class PoolTests(WorkDir):
                                lambda bot, prs, known: [row.update(reconstruction_head=row['headRefOid'])
                                                         for row in prs if row['number'] in (1, 2)]):
             pr_bot.poll(bot, 0, workers=2, sleep=sleep, rounds=5)
-        self.assertEqual(calls[:2], [1, 3])
-        self.assertNotIn(2, calls[:2])
+        self.assertEqual(sorted(calls[:2]), [1, 2])
+        self.assertNotIn(3, calls[:2])
 
-    def test_free_slots_go_to_outside_prs_before_the_owners_even_when_listed_last(self):
+    def test_free_slots_go_to_oldest_prs_regardless_of_author(self):
         release, calls = threading.Event(), []
 
         def arrived(pr, tree):
@@ -1175,8 +1228,7 @@ class PoolTests(WorkDir):
                                lambda bot, prs, known: [row.update(reconstruction_head=row['headRefOid'])
                                                         for row in prs if row['number'] in (1, 2)]):
             pr_bot.poll(bot, 0, workers=2, sleep=sleep, rounds=3)
-        self.assertEqual(calls[0], 3)
-        self.assertEqual(sorted(calls[:2]), [1, 3])
+        self.assertEqual(sorted(calls[:2]), [1, 2])
 
     def test_the_third_slot_opens_only_while_the_machine_is_not_overloaded(self):
         self.assertEqual(pr_bot.POOL_SIZE, 3)

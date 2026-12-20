@@ -457,6 +457,9 @@ class FakeBot(pr_bot.Bot):
     def stale_accepted(self, units, files):
         return self.stale
 
+    def companion_symbol_changes(self, records_dir, companions):
+        return [], {}
+
     def unchanged_accepted(self, base, files, units):
         return set(self.unchanged)
 
@@ -2071,6 +2074,7 @@ class ReviewContextTests(unittest.TestCase):
         bot = pr_bot.Bot(root=ROOT, work=self.tree / '.w')
         bot.tree = self.tree
         bot.run = self.fake_run
+        bot.base_origin_flags = lambda units, base, tag: set()
         self.bot = bot
 
     def fake_run(self, argv, **kw):
