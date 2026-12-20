@@ -612,30 +612,32 @@ class SkeletonTests(Base):
 class IntakeTests(Base):
     _template_root = None
     _template_repo = None
-    _fn = None
     _skeleton = None
 
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        cls._template_root = tempfile.TemporaryDirectory()
-        cls._template_repo = Path(cls._template_root.name) / 'repo'
+        temp_root = tempfile.TemporaryDirectory(ignore_cleanup_errors=True)
+        cls._template_root = temp_root
+        cls._template_repo = Path(temp_root.name) / 'repo'
+
+        def cleanup():
+            temp_root.cleanup()
+            cls._template_root = None
+            cls._template_repo = None
+        cls.addClassCleanup(cleanup)
+
         for rel in ('builds/target.json', contrib.DEFAULT_RECIPE, 'findings/fifth-batch-selection.md', 'licenses/CommonLibSSE-NG.txt'):
             (cls._template_repo / rel).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy(ROOT / rel, cls._template_repo / rel)
         for args in (('init', '-q'),
+                     ('config', 'core.fsmonitor', 'false'),
                      ('-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-q', '--allow-empty', '-m', 'empty'),
                      ('add', '.'),
                      ('-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-q', '-m', 'base')):
             subprocess.run(['git', *args], cwd=cls._template_repo, check=True, capture_output=True)
-        cls._fn = next(f for f in contrib.inventory(ROOT)['functions'] if f['rva'] == 0x1de5e0)
-        cls._skeleton = filled_skeleton(cls._fn, 'TESActorBaseData', 'Unk_07', 'forms', 'tester', contrib.DEFAULT_RECIPE)
-
-    @classmethod
-    def tearDownClass(cls):
-        if cls._template_root is not None:
-            cls._template_root.cleanup()
-        super().tearDownClass()
+        fn = next(f for f in contrib.inventory(ROOT)['functions'] if f['rva'] == 0x1de5e0)
+        cls._skeleton = filled_skeleton(fn, 'TESActorBaseData', 'Unk_07', 'forms', 'tester', contrib.DEFAULT_RECIPE)
 
     def git(self, *args):
         subprocess.run(['git', *args], cwd=self.repo, check=True, capture_output=True)
@@ -1186,13 +1188,22 @@ class SubmitTests(Base):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        cls._template_root = tempfile.TemporaryDirectory()
-        cls._template_repo = Path(cls._template_root.name) / 'repo'
+        temp_root = tempfile.TemporaryDirectory(ignore_cleanup_errors=True)
+        cls._template_root = temp_root
+        cls._template_repo = Path(temp_root.name) / 'repo'
+
+        def cleanup():
+            temp_root.cleanup()
+            cls._template_root = None
+            cls._template_repo = None
+        cls.addClassCleanup(cleanup)
+
         for rel in ('builds/target.json', contrib.DEFAULT_RECIPE, 'findings/fifth-batch-selection.md',
                     '.github/PULL_REQUEST_TEMPLATE/function.md'):
             (cls._template_repo / rel).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy(ROOT / rel, cls._template_repo / rel)
         for args in (('init', '-q', '-b', 'contrib/synthetic'),
+                     ('config', 'core.fsmonitor', 'false'),
                      ('config', 'user.name', 'Synthetic Contributor'),
                      ('config', 'user.email', 'contributor@example.invalid'),
                      ('remote', 'add', 'fork', 'https://github.com/contributor/skyrim-research.git'),
@@ -1202,7 +1213,7 @@ class SubmitTests(Base):
         cls._fn = next(f for f in contrib.inventory(ROOT)['functions'] if f['rva'] == cls.RVA)
         cls._skeleton = filled_skeleton(cls._fn, 'TESActorBaseData', 'Unk_07', 'forms', 'tester', contrib.DEFAULT_RECIPE)
         unit_cpp = 'reconstruction/forms/TESActorBaseData.cpp'
-        stage = Path(cls._template_root.name) / 'digest'
+        stage = Path(temp_root.name) / 'digest'
         (stage / 'reconstruction/forms').mkdir(parents=True)
         (stage / 'reconstruction/forms/TESActorBaseData.h').write_text(cls._skeleton[0])
         (stage / unit_cpp).write_text(cls._skeleton[1])
@@ -1210,12 +1221,6 @@ class SubmitTests(Base):
         from digest_v2 import tu_digest
         cls._digest = tu_digest(stage, include_closure(stage, unit_cpp))
         cls._recipe_sha256 = hashlib.sha256((cls._template_repo / contrib.DEFAULT_RECIPE).read_bytes()).hexdigest()
-
-    @classmethod
-    def tearDownClass(cls):
-        if cls._template_root is not None:
-            cls._template_root.cleanup()
-        super().tearDownClass()
 
     def git(self, *args):
         return subprocess.run(['git', *args], cwd=self.repo, check=True, capture_output=True, text=True).stdout
@@ -1226,7 +1231,7 @@ class SubmitTests(Base):
         self.enterContext(unittest.mock.patch('contrib.stale_tools', return_value=''))
         self.repo = self.tmp / 'repo'
         shutil.copytree(self._template_repo, self.repo)
-        fn = self._fn
+        fn = dict(self._fn)
         h, cpp = self._skeleton
         self.unit = ['reconstruction/forms/TESActorBaseData.h', 'reconstruction/forms/TESActorBaseData.cpp']
         (self.repo / 'reconstruction/forms').mkdir(parents=True)
