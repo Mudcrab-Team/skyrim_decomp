@@ -33,7 +33,7 @@ SHARD_WEIGHTS = {
     'test_family_review': 230,
     'test_progress_svg': 150,
     'test_draft_worktrees': 125,
-    'test_contrib_preflight': 60,
+    'test_contrib_preflight': 95,
     'test_runners': 85,
     'test_target_hashes': 75,
 }
