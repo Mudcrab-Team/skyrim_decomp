@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // IBSTCreator: SIBLING(fo4-private@1b765c70, author-permission)
 // IPackageData: EXE_RTTI
-// Obj178afd0, Creator, g_unk20b0f40: GUESS(low) STANDIN; concrete derived creator type is unknown
+// Obj178afd0, Creator, g_unk20b0f40: GUESS(low) STANDIN; concrete derived creator layout is outside this teardown unit
+// Derived global type (EXE_RTTI): AutoRegisterFactory<struct BSTDerivedCreator<class BGSPackageDataBool,class IPackageData>,class BSTCreateFactoryManager<class BSFixedString,class IPackageData,256> >
 #pragma once
 #include "../../bssystem/BSTDerivedCreator.h"
 

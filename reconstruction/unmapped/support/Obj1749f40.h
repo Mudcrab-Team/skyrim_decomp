@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // IBSTCreator: SIBLING(fo4-private@1b765c70, author-permission)
 // BSIMusicTrack: EXE_RTTI
-// Obj1749f40, Creator, g_unk31df620: GUESS(low) STANDIN; concrete derived creator type is unknown
+// Obj1749f40, Creator, g_unk31df620: GUESS(low) STANDIN; concrete derived creator layout is outside this teardown unit
+// Derived global type (EXE_RTTI): AutoRegisterFactory<struct BSTDerivedCreator<class BGSMusicPaletteTrack,class BSIMusicTrack>,class BSTCreateFactoryManager<unsigned int,class BSIMusicTrack,8> >
 #pragma once
 #include "../../bssystem/BSTDerivedCreator.h"
 

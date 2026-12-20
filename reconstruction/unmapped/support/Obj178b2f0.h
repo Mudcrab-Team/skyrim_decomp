@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // IBSTCreator: SIBLING(fo4-private@1b765c70, author-permission)
 // IProcedureTreeItem: EXE_RTTI
-// Obj178b2f0, Creator, g_unk20b0fa0: GUESS(low) STANDIN; concrete derived creator type is unknown
+// Obj178b2f0, Creator, g_unk20b0fa0: GUESS(low) STANDIN; concrete derived creator layout is outside this teardown unit
+// Derived global type (EXE_RTTI): AutoRegisterFactory<struct BSTDerivedCreator<class BGSProcedureTreeRandom,class IProcedureTreeItem>,class BSTCreateFactoryManager<class BSFixedString,class IProcedureTreeItem,32> >
 #pragma once
 #include "../../bssystem/BSTDerivedCreator.h"
 

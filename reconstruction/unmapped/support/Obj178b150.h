@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // IBSTCreator: SIBLING(fo4-private@1b765c70, author-permission)
 // IAIWorldLocation: EXE_RTTI
-// Obj178b150, Creator, g_unk20b0f70: GUESS(low) STANDIN; concrete derived creator type is unknown
+// Obj178b150, Creator, g_unk20b0f70: GUESS(low) STANDIN; concrete derived creator layout is outside this teardown unit
+// Derived global type (EXE_RTTI): AutoRegisterFactory<struct BSTDerivedCreator<class BGSAIWorldLocationPointRadius,class IAIWorldLocation>,class BGSAIWorldLocationFactory>
 #pragma once
 #include "../../bssystem/BSTDerivedCreator.h"
 
