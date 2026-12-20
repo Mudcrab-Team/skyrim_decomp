@@ -178,12 +178,12 @@ def source_problems(root, names, target, *, headers=contrib_screen.STANDARD_HEAD
         problems += screen_diagnostics(blob, name, headers=headers, changed=name in all_names_changed)
         if name in all_names_changed:
             problems += leakgrep_diagnostics(blob, name)
-        try:
-            problems += [diagnostic(p) for p in lint_reconstruction.lint_file(root, name, target)]
-            problems += [diagnostic(p) for p in prereview.readiness_problems(root, name, blob.decode('utf-8'),
-                                                                            included_only)]
-        except (UnicodeError, ValueError) as exc:
-            problems.append(diagnostic(f'{name}: source lint failed ({type(exc).__name__})'))
+            try:
+                problems += [diagnostic(p) for p in lint_reconstruction.lint_file(root, name, target)]
+                problems += [diagnostic(p) for p in prereview.readiness_problems(root, name, blob.decode('utf-8'),
+                                                                                included_only)]
+            except (UnicodeError, ValueError) as exc:
+                problems.append(diagnostic(f'{name}: source lint failed ({type(exc).__name__})'))
     # R38-R40 of docs/code-rules.md apply to the files this change touches, not to the include closure:
     # headers a unit merely includes may carry older debt that is not this contributor's to fix.
     for name in sorted(set(names)):
