@@ -282,7 +282,7 @@ def sibling_problems(where, repo, rev, licence=None):
     pin, word = allowed
     out = []
     pins = [allowed, *SIBLING_LEGACY_PINS.get(repo, ())]
-    match = next((p for p in pins if rev.startswith(p[0]) or p[0].startswith(rev)), None)
+    match = next((p for p in pins if rev.startswith(p[0])), None)
     if repo == 'fo4-private':
         from fo4_private import REVISION
         match = allowed if rev in (pin, REVISION) else None
@@ -293,6 +293,21 @@ def sibling_problems(where, repo, rev, licence=None):
     if licence is not None and licence != word:
         out.append(f'{where}: a {repo} label carries the recorded permission/licence word "{word}", not "{licence}"')
     return out
+
+
+def source_exposure_problems(name, text, header):
+    """If the leading comment states `Source exposure:`, it must acknowledge SIBLING/SYMBOLS labels
+    actually used in the file (catches the recurring #2024 self-review mismatch mechanically)."""
+    m = re.search(r'Source exposure:\s*(.*)', header)
+    if not m:
+        return []
+    val = m.group(1).lower()
+    problems = []
+    if 'SIBLING(' in text and not any(k in val for k in ('sibling', 'mixed', 'fnv', 'f3', 'fo4')):
+        problems.append(f'{name}: Source exposure omits sibling source cited by a SIBLING(...) label')
+    if 'SYMBOLS(' in text and not any(k in val for k in ('symbol', 'mixed', 'map', 'pdb')):
+        problems.append(f'{name}: Source exposure omits symbol source cited by a SYMBOLS(...) label')
+    return problems
 
 
 def sibling_header_problems(name, header):
@@ -698,6 +713,11 @@ def lint_file(root, name, target_build, skeleton_ok=False, compact=False, spdx_f
         spdx_files.add(name)
     if compact:
         problems += header_budget_problems(name, header)
+        problems += source_exposure_problems(name, spliced, header)
+        gpl_hit = GPL_LABEL.search(spliced)
+        if gpl_hit and 'SPDX-License-Identifier:' not in header:
+            problems.append(f'{name}:{line_of(spliced, gpl_hit.start())}: a GPL-licensed COMMUNITY label '
+                            'needs a "// SPDX-License-Identifier: GPL-3.0-or-later" (or GPL-3.0-only) line')
     problems += sibling_label_problems(name, spliced)
     problems += sibling_header_problems(name, header)
     if 'Sibling source:' in spliced and spliced.count('Sibling source:') != header.count('Sibling source:'):

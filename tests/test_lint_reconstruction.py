@@ -537,3 +537,26 @@ class CompactHeaderTests(LintTests):
         many = ''.join(f'// 0x{0x2000 + i:x} Widget::F{i}\n' for i in range(30))
         labels = ''.join(f'// N{i}: GUESS(low)\n' for i in range(30))
         self.assertEqual(self.compact(HEADER.replace('#pragma once', labels + '#pragma once'), SOURCE + many), [])
+
+    def test_sibling_pin_rejects_short_prefix(self):
+        self.assertTrue(lint.sibling_problems('a.h:1', 'momusdigital/fnv_decomp', '2b07cb3', 'CC0-1.0'))
+        self.assertEqual(lint.sibling_problems('a.h:1', 'momusdigital/fnv_decomp', '2b07cb3e', 'CC0-1.0'), [])
+
+    def test_compact_checks_source_exposure_against_labels(self):
+        sib = '// Foo: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)\n'
+        hdr = HEADER.replace('Source exposure: binary-analysis', 'Source exposure: binary-analysis')
+        probs = self.compact(header=hdr.replace('#pragma once', sib + '#pragma once'))
+        self.assertTrue(any('Source exposure omits sibling' in p for p in probs))
+        sym = '// Bar: SYMBOLS(tesv-2013-map)\n'
+        probs2 = self.compact(header=hdr.replace('#pragma once', sym + '#pragma once'))
+        self.assertTrue(any('Source exposure omits symbol' in p for p in probs2))
+        ok = self.compact(header=hdr.replace('binary-analysis', 'mixed').replace('#pragma once', sib + sym + '#pragma once'))
+        self.assertFalse(any('Source exposure omits' in p for p in ok))
+
+    def test_compact_requires_spdx_for_gpl_community_label(self):
+        gpl = '// Widget, Get, value: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)\n'
+        probs = self.compact(header=HEADER.replace('// Widget, Get, value: GUESS(low)\n', gpl))
+        self.assertTrue(any('SPDX-License-Identifier: GPL-3.0' in p for p in probs))
+        ok = self.compact(header=HEADER.replace('// Widget, Get, value: GUESS(low)\n',
+                                                '// SPDX-License-Identifier: GPL-3.0-only\n' + gpl))
+        self.assertFalse(any('SPDX-License-Identifier: GPL-3.0' in p for p in ok))
