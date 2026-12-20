@@ -9,5 +9,5 @@
 // (taken as 30.0f, a guess: the constant is not read), otherwise 4.
 std::int32_t CombatMagicCasterCloak::Function8362a0()
 {
-    return static_cast<std::int32_t>(0.5f > target10->value38) + 4;
+    return static_cast<std::int32_t>(30.0f > target10->value38) + 4;
 }
