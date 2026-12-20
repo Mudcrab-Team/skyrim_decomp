@@ -1,9 +1,14 @@
-// Source exposure: clean-room declaration header (shared externs moved from changed unit headers in this batch).
+// Source exposure: mixed (pinned image listing; community headers).
 // Code origin: original declaration header; names as labelled in the including units.
 // SPDX-License-Identifier: CC0-1.0
+// TESObjectREFR, g_freezeTimeoutScale, g_freezeTimeoutMs, g_hoursFormat, g_secondsFormat, g_player, g_waitOffsetWarning: GUESS(low)
 #pragma once
 
 class TESObjectREFR;
+
+class SkyrimVMGlobals
+{
+};
 
 extern float g_freezeTimeoutScale;
 extern const float g_freezeTimeoutMs;
