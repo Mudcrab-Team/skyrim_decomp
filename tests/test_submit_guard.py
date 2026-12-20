@@ -317,6 +317,13 @@ class SubmitGuardTests(unittest.TestCase):
             self.submit('toy-1')
         self.assertFalse(self.writes())
 
+    def test_offline_claim_lookup_blocks_instead_of_dropping_the_claim_line(self):
+        # PR #3230 went out with the holds block but no `Claim: #<issue>` line because this lookup only warned.
+        self.gh.open_items.side_effect = contrib.Offline('unavailable')
+        with self.assertRaisesRegex(contrib.Stop, r'1 blocker\(s\)'):
+            self.submit('toy-1')
+        self.assertFalse(self.writes())
+
     def test_update_failure_does_not_open_another_pr(self):
         self.failure = True
         with self.assertRaisesRegex(contrib.Stop, 'branch pushed, but updating PR #42 failed'):

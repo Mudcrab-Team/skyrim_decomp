@@ -136,6 +136,8 @@ claim is what stops someone else spending those hours on the same function. So t
 
 - Every function in a PR must be covered by an open claim issue **you opened before the PR**, and the PR
   description must link it with a `Claim: #<issue>` line. `submit` adds the line and refuses to open
+  a PR when it cannot reach GitHub to look the claim up (run `gh auth login`, then submit again; never
+  open the PR by hand without the line). It also refuses to open
   a PR when a function has no claim of yours.
 - Single-function PRs (including the first-function walkthrough) only need the claim to be opened before
   the PR — there is no waiting period. Multi-function PRs (2+ functions, or a hand-opened PR with no

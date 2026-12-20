@@ -4615,7 +4615,14 @@ def cmd_submit(ctx, args):
                 else:
                     claim_numbers.update(i['number'] for i in prior)
     except Offline as exc:
-        warnings.append(f'GitHub claims not checked: {exc}; the PR bot still requires a prior claim')
+        if internal:
+            warnings.append(f'GitHub claims not checked: {exc}')
+        else:
+            # Without the lookup the body would carry no `Claim: #<issue>` line (PR #3230), and the bot
+            # holds such a PR unreviewed. Refuse rather than open it.
+            blockers.append(f'GitHub claims not checked: {exc}. The PR needs a `Claim: #<issue>` line, which '
+                            'cannot be written without that check; fix the connection (gh auth login) and '
+                            'run submit again')
     body = pr_body(ctx, task, summaries if len(picked) > 1 else summary, args, labels, origin,
                    claim_numbers=sorted(claim_numbers))
     title = submission_title(summary['functions'], getattr(args, 'title', None))
