@@ -3,7 +3,7 @@
 // 0x312ed0 TESWorldSpace::IsFormTypeChild
 // CI hash: 0x312ed0 ?IsFormTypeChild@TESWorldSpace@@UEAA_NE@Z
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Recipe: reconstruction/recipes/msvc-19.11.25548-o2-root-includes.json
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // Adapted bodies: none
 #include "TESWorldSpace_312ed0.h"
 
