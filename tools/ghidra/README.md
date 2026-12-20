@@ -139,16 +139,30 @@ Give each pass its own result file (`created-1.tsv`, `created-2.tsv`, ...). With
 every one of them, one `--created <file>` each, so the method text counts all created functions.
 
 The candidates are `.pdata` begins, DIR64 relocation targets, runs of `FF 25` jumps through an import
-address table slot (the IAT directory or a delay-load IAT) that fill an uncovered range, and, as
-byte heuristics, code on a
-16-byte boundary right after an int3 or right after a function that ends on that boundary. Ghidra's
-own body rules decide each extent. A function so created is an analysis result, not a proven
-boundary. A new function can expose the next one, so repeat the three commands until a
+address table slot (the IAT directory or a delay-load IAT) at the start of an uncovered range, and, as
+byte heuristics, code on a 16-byte boundary right after an int3 (`island`) or right after a function
+that ends on that boundary (`adjacent`). Inside the ranges that still hold unexplained bytes two more
+heuristics take any alignment: `after-int3` (the first code byte after an int3 run) and
+`after-transfer` (the range's first byte when the bytes before it end in a ret or an unconditional
+jump, or it opens `.text`). Ghidra's flow analysis did not reach those bytes from the function before
+them, so a start there splits no analysed function. Such a range that opens with code after
+anything else is listed as `fall-through`: `CreateFunctions.java` creates no function for it, and
+when the instruction before it falls through to exactly that byte and a function holds that
+instruction, it disassembles there and lets Ghidra recompute that function's body (`extended`).
+Ghidra's own body rules decide each extent. A function so created is an analysis result, not a
+proven boundary.
+
+When an earlier analysis decoded a run of instructions a few bytes after a candidate (inside the
+instruction that really starts there) and no function holds that run, `CreateFunctions.java` clears
+the run and its error bookmarks, disassembles at the candidate and reports `created-after-clear`
+(`extended-after-clear` for a `fall-through`).
+
+A new function can expose the next one, so repeat the three commands until a
 `CreateFunctions.java` pass creates nothing (no `created` line in its result file). Neither the build's
 exit code 0 nor a candidate count that holds is the end: on the pinned build the table passes
 `--max-unexplained` after the second pass, and the fifth pass still creates one function while the
 count stays at three. A chained `.pdata` entry is never a candidate (it continues another function),
-and neither byte heuristic takes a start that looks like a switch table.
+and no byte heuristic takes a start that looks like a switch table.
 
 `--write-scope data/scope.json` writes only when the reconciliation passes. Add
 `--created <dir>/created-<n>.tsv` (once per pass, for every result file) so that its method text says how many of the

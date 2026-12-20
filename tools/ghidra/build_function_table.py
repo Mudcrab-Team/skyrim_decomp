@@ -881,9 +881,10 @@ def switch_table_gap_bytes(blob, start, prev_rva, code=b''):
 
 def import_thunk_starts(gaps, text_rva, text, iat_ranges):
     """RVAs of consecutive 6-byte `FF 25 [rip+disp32]` jumps through an import address table slot
-    (`iat_ranges`: the IAT directory and the delay-load IATs, see `iat_ranges`) inside uncovered
-    ranges. Only runs that fill their range apart from padding are listed, so Ghidra can create the
-    `import-thunk` rows; a jump through any other pointer is not an import thunk and is left alone."""
+    (`iat_ranges`: the IAT directory and the delay-load IATs, see `iat_ranges`) at the start of an
+    uncovered range (after any padding), so Ghidra can create the `import-thunk` rows. Each jump
+    ends its thunk, so what follows the run does not matter: `code_starts` lists it. A jump through
+    any other pointer is not an import thunk and is left alone."""
     if not iat_ranges:
         return []
 
@@ -903,9 +904,58 @@ def import_thunk_starts(gaps, text_rva, text, iat_ranges):
                 break
             found.append(text_rva + i)
             i += 6
-        if found and not text[i:end].strip(PADDING):
-            out.extend(found)
+        out.extend(found)
     return out
+
+
+def ends_in_transfer(text, i):
+    """True when the bytes just before offset `i` of `text` end in an unconditional transfer: ret,
+    ret imm16, jmp rel8/rel32, or a jmp through a rip-relative pointer (with or without REX.W)."""
+    def at(k, pat):
+        return k >= 0 and text[k:k + len(pat)] == pat
+    return (at(i - 1, b'\xc3') or at(i - 3, b'\xc2') or at(i - 2, b'\xeb') or at(i - 5, b'\xe9')
+            or at(i - 6, b'\xff\x25') or at(i - 7, b'\x48\xff\x25'))
+
+
+def code_starts(gaps, text_rva, text):
+    """[(rva, source)] of possible function starts at any alignment inside uncovered ranges that are
+    not wholly padding: `after-int3`, the first byte after a run of int3 (that is not itself padding
+    or an alignment NOP), and `after-transfer`, the range's first byte when the bytes before it end
+    in an unconditional transfer (`ends_in_transfer`) or it opens `.text`. Ghidra's flow analysis
+    did not reach these bytes from the function before them (its body ends before the range), so a
+    start there splits no analysed function; whether code begins there is Ghidra's decision. A
+    range that opens with code after anything else is listed as `fall-through`: not a start but a
+    continuation of the function before it, which `CreateFunctions.java` extends only when that
+    function's last instruction falls through to exactly that byte."""
+    out = []
+    for a, b in gaps:
+        blob = text[a - text_rva:b - text_rva]
+        if is_intel_nop_padding(blob):
+            continue
+
+        def code(k):
+            return blob[k] not in PADDING and not intel_nop_len(blob, k)
+        if code(0):
+            if a == text_rva or ends_in_transfer(text, a - text_rva):
+                out.append((a, 'after-transfer'))
+            else:
+                out.append((a, 'fall-through'))
+        for m in PADDING_RUN.finditer(blob):
+            if m.end() < len(blob) and code(m.end()):
+                out.append((a + m.end(), 'after-int3'))
+    return out
+
+
+def nop_tail(text, i):
+    """Bytes at offset `i` of `text` that finish an alignment NOP (`intel_nop_len`) begun before `i`:
+    a row whose extent ends inside such a NOP leaves its tail uncovered. 0 when there is none."""
+    for k in range(1, 15):
+        if i - k < 0:
+            break
+        ln = intel_nop_len(text, i - k)
+        if ln > k:
+            return min(ln - k, len(text) - i)
+    return 0
 
 
 def classify_residual_gaps(unexp_gaps, text_rva, text, pdata_begins=(), reloc_targets=()):
@@ -973,13 +1023,14 @@ def classify_residual_gaps(unexp_gaps, text_rva, text, pdata_begins=(), reloc_ta
     return rip_bytes, none_bytes
 
 
-def reconcile(rows, bodies, text_rva, text, pdata_begins=(), reloc_targets=()):
+def reconcile(rows, bodies, text_rva, text, pdata_begins=(), reloc_targets=(), residual_out=None):
     """(counts, gaps): the partition of .text (`text`, at rva `text_rva`) into bytes of rows,
     padding, switch tables that the preceding row's code names, and unexplained bytes.
     `unexplained_rip_referenced_bytes` and `unexplained_no_reference_found_bytes` are parts of
     `unexplained_bytes` (hints from `classify_residual_gaps`), not further explained bytes.
     `bodies`: {rva: [(lo, hi)]} analysis body ranges. Rows that start outside .text are counted
-    apart and take no part."""
+    apart and take no part. The tail of an alignment NOP that a row's extent cuts is padding.
+    `residual_out`, a list, receives the `(lo, hi)` uncovered ranges that hold unexplained bytes."""
     lo, hi = text_rva, text_rva + len(text)
     inside = sorted((r for r in rows if lo <= r['rva'] < hi), key=lambda r: r['rva'])
     outside = [r for r in rows if not lo <= r['rva'] < hi]
@@ -991,6 +1042,12 @@ def reconcile(rows, bodies, text_rva, text, pdata_begins=(), reloc_targets=()):
     switch_bytes = 0
     residual = []
     for a, b in gaps:
+        # The tail of an alignment NOP that a row's extent cut is padding.
+        tail = nop_tail(text, a - lo) if a > lo else 0
+        padding += min(tail, b - a)
+        a += min(tail, b - a)
+        if a >= b:
+            continue
         blob = text[a - lo:b - lo]
         idx = bisect.bisect_right(rvas_sorted, a) - 1
         prev_rva = rvas_sorted[idx] if idx >= 0 else None
@@ -1007,6 +1064,8 @@ def reconcile(rows, bodies, text_rva, text, pdata_begins=(), reloc_targets=()):
         rem = (b - a) - pad
         if rem > 0:
             residual.append((a, b, rem))
+    if residual_out is not None:
+        residual_out.extend((a, b) for a, b, _ in residual)
     rip_ref, no_ref = classify_residual_gaps(residual, text_rva, text, pdata_begins, reloc_targets)
     unexplained = len(text) - row_bytes - padding - switch_bytes
     return {'text_bytes': len(text), 'rows': len(inside), 'row_bytes': row_bytes, 'padding_bytes': padding,
@@ -1056,15 +1115,18 @@ def chained_begins(img):
     return {begin for begin, _, unwind in img.pdata if ep.chain_root(img, begin, unwind) != begin}
 
 
-def candidate_starts(gaps, text_rva, text, pdata_begins, pointer_targets, chained=(), iat=()):
+def candidate_starts(gaps, text_rva, text, pdata_begins, pointer_targets, chained=(), iat=(), residual=()):
     """[(rva, source)] of probably missed functions inside the uncovered ranges, strongest evidence
     first: `pdata` (a .pdata begin), `reloc` (a DIR64 relocated pointer targets it), `import-thunk`
-    (runs of 6-byte `FF 25 [rip+disp32]` jumps through a slot of the `iat` ranges), then two byte
-    heuristics for a non-padding byte on a 16-byte boundary: `island` (right after an int3) and
-    `adjacent` (right after a row that ends on the boundary, so no padding separates them). Both
-    heuristics skip a start that opens with two image-relative pointers to code shortly before it,
-    as a switch table does. No source lists an address in `chained` or one whose first byte is
-    padding. Each address is listed once."""
+    (runs of 6-byte `FF 25 [rip+disp32]` jumps through a slot of the `iat` ranges), then byte
+    heuristics: for a non-padding byte on a 16-byte boundary `island` (right after an int3) and
+    `adjacent` (right after a row that ends on the boundary, so no padding separates them), and at
+    any alignment, only inside the `residual` ranges (`(lo, hi)` that are neither padding nor
+    counted switch tables, from `reconcile(..., residual_out=...)`), `after-transfer` and
+    `after-int3` (`code_starts`), and last `fall-through`, a continuation of the function before
+    it rather than a start. Every heuristic skips a start that opens with two image-relative
+    pointers to code shortly before it, as a switch table does. No source lists an address in
+    `chained` or one whose first byte is padding. Each address is listed once."""
     starts = [a for a, _ in gaps]
 
     def uncovered(x):
@@ -1079,6 +1141,7 @@ def candidate_starts(gaps, text_rva, text, pdata_begins, pointer_targets, chaine
         return all(lo <= v < rva for v in struct.unpack_from('<II', text, i))
 
     thunks = import_thunk_starts(gaps, text_rva, text, iat)
+    loose = [(rva, src) for rva, src in code_starts(residual, text_rva, text) if not table(rva)]
     islands, adjacent = [], []
     for a, b in gaps:
         for rva in range((a + 15) & ~15, b, 16):
@@ -1091,7 +1154,10 @@ def candidate_starts(gaps, text_rva, text, pdata_begins, pointer_targets, chaine
                 adjacent.append(rva)
     out, seen = [], set(chained)
     for source, found in (('pdata', pdata_begins), ('reloc', pointer_targets), ('import-thunk', thunks),
-                          ('island', islands), ('adjacent', adjacent)):
+                          ('island', islands), ('adjacent', adjacent),
+                          ('after-transfer', [r for r, s in loose if s == 'after-transfer']),
+                          ('after-int3', [r for r, s in loose if s == 'after-int3']),
+                          ('fall-through', [r for r, s in loose if s == 'fall-through'])):
         for rva in sorted(set(found)):
             if rva not in seen and uncovered(rva) and text[rva - text_rva] not in PADDING:
                 seen.add(rva)
@@ -1644,8 +1710,9 @@ def build(cfg, ghidra_dir, out_dir, rerun_ghidra=False, rerun_disasm=False, cand
     t = time.monotonic()
     text_rva, text = text_section(img)
     reloc_targets = set(pointer_targets(img, base))
+    residual = []
     counts, gaps = reconcile(rows, {r: m['ranges'] for r, m in funcs.items()}, text_rva, text,
-                             pdata_begins=img.pdata_begins, reloc_targets=reloc_targets)
+                             pdata_begins=img.pdata_begins, reloc_targets=reloc_targets, residual_out=residual)
     for r in rows:
         if not text_rva <= r['rva'] < text_rva + len(text):
             r['outside_text'] = True
@@ -1653,7 +1720,7 @@ def build(cfg, ghidra_dir, out_dir, rerun_ghidra=False, rerun_disasm=False, cand
             r['unreferenced'] = True
     if candidates:
         found = candidate_starts(gaps, text_rva, text, img.pdata_begins, reloc_targets,
-                                 chained_begins(img), iat=iat_ranges(img))
+                                 chained_begins(img), iat=iat_ranges(img), residual=residual)
         Path(candidates).parent.mkdir(parents=True, exist_ok=True)
         Path(candidates).write_text(''.join(f'{rva:#x} {source}\n' for rva, source in found))
     timing['reconcile_s'] = round(time.monotonic() - t, 1)
@@ -1807,12 +1874,13 @@ def scope_areas(rows, classes, top=30):
 
 
 def created_starts(paths):
-    """RVAs that CreateFunctions.java result files report as `created`."""
+    """RVAs that CreateFunctions.java result files report as `created` or `created-after-clear`
+    (a `fall-through` line's `extended` creates no function and is not counted)."""
     out = set()
     for path in paths:
         for line in Path(path).read_text().splitlines():
             fields = line.split('\t')
-            if len(fields) == 3 and fields[2] == 'created':
+            if len(fields) == 3 and fields[2] in ('created', 'created-after-clear'):
                 out.add(int(fields[0], 16))
     return out
 

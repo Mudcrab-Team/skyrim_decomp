@@ -684,6 +684,50 @@ class ResidualAccountingTests(unittest.TestCase):
         data_b, unref_b = bft.classify_residual_gaps(gaps, 0x1000, bytes(text))
         self.assertEqual((data_b, unref_b), (8, 8))
 
+    def test_import_thunk_run_may_be_followed_by_code(self):
+        import struct
+        text = b'\xff\x25' + struct.pack('<i', 0x20000 - 0x1006) + b'\x33\xc0\xc3'
+        self.assertEqual(bft.import_thunk_starts([(0x1000, 0x1009)], 0x1000, text, [(0x20000, 0x21000)]),
+                         [0x1000])
+
+    def test_ends_in_transfer(self):
+        self.assertTrue(bft.ends_in_transfer(b'\x90\xc3', 2))
+        self.assertTrue(bft.ends_in_transfer(b'\xc2\x08\x00', 3))
+        self.assertTrue(bft.ends_in_transfer(b'\xeb\x05', 2))
+        self.assertTrue(bft.ends_in_transfer(b'\xe9\x00\x00\x00\x00', 5))
+        self.assertTrue(bft.ends_in_transfer(b'\x48\xff\x25\x00\x00\x00\x00', 7))
+        self.assertFalse(bft.ends_in_transfer(b'\x48\x8b\xc1', 3))
+        self.assertFalse(bft.ends_in_transfer(b'', 0))
+
+    def test_code_starts_lists_starts_after_int3_and_after_a_transfer(self):
+        # row [0x1000, 0x1004) ends in ret; uncovered [0x1004, 0x1010): code, int3, code, int3
+        text = b'\x33\xc0\x90\xc3' + b'\x48\x8b\xc1\xc3' + b'\xcc\xcc' + b'\x33\xc0\xc3' + b'\xcc\xcc\xcc'
+        self.assertEqual(bft.code_starts([(0x1004, 0x1011)], 0x1000, text),
+                         [(0x1004, 'after-transfer'), (0x100a, 'after-int3')])
+        # the range start after a non-transfer is a fall-through, not a start; .text's first byte is a start
+        self.assertEqual(bft.code_starts([(0x1001, 0x1004)], 0x1000, b'\x48\x33\xc0\xc3'),
+                         [(0x1001, 'fall-through')])
+        self.assertEqual(bft.code_starts([(0x1000, 0x1004)], 0x1000, b'\x48\x33\xc0\xc3'),
+                         [(0x1000, 'after-transfer')])
+        # an int3 run followed by an alignment NOP or a wholly padding range lists nothing
+        self.assertEqual(bft.code_starts([(0x1004, 0x100a)], 0x1000, b'\x90' * 4 + b'\xcc\x66\x90\xcc\x00\x00'), [])
+
+    def test_candidate_starts_takes_loose_starts_only_from_residual_ranges(self):
+        text = b'\x33\xc0\x90\xc3' + b'\x48\x8b\xc1\xc3' + b'\xcc' * 8
+        gaps = [(0x1004, 0x1010)]
+        self.assertEqual(bft.candidate_starts(gaps, 0x1000, text, [], []), [])
+        self.assertEqual(bft.candidate_starts(gaps, 0x1000, text, [], [], residual=[(0x1004, 0x1010)]),
+                         [(0x1004, 'after-transfer')])
+
+    def test_nop_tail_cut_by_a_row_is_padding(self):
+        # row [0x1000, 0x1004) ends one byte into `0F 1F 00`; its tail and the int3 after it are padding
+        text = b'\x33\xc0\xc3\x0f\x1f\x00\xcc\xcc'
+        self.assertEqual(bft.nop_tail(text, 4), 2)
+        self.assertEqual(bft.nop_tail(text, 6), 0)
+        rows = [{'rva': 0x1000, 'size': 4, 'kind': 'ordinary'}]
+        counts, _ = bft.reconcile(rows, {0x1000: [(0x1000, 0x1004)]}, 0x1000, text)
+        self.assertEqual((counts['padding_bytes'], counts['unexplained_bytes']), (4, 0))
+
     def test_classify_residual_gaps_counts_jcc_rel32_as_code(self):
         import struct
         text = bytearray(0x50)
