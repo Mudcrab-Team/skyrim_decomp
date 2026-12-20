@@ -8218,7 +8218,6 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
     inflight = {}  # PR number -> future
     fast_lanes = {}  # PR number -> executor for the single-slot conflict and merge lanes
     on_pool = set()  # the inflight PRs that hold one of the `workers` slots (the conflict lane has its own)
-    owner_on_pool = set()  # those of them that are the owner's
     # A conflicting PR is answered from a scratch worktree without touching a slot's tree; its own lane keeps
     # that quick answer from waiting behind compiles that hold every slot.
     conflict_slots = queue.Queue()
@@ -8257,7 +8256,6 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                 del inflight[number]
                 fast_lanes.pop(number, None)
                 on_pool.discard(number)
-                owner_on_pool.discard(number)
             if maint is not None and maint.done():
                 maint = None
             tick_now = now_fn()
@@ -8381,7 +8379,6 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                     if at_claim_limit and not holds_claim(bot, pr):
                         waiting_for_claim.append(number)
                         continue
-                    internal = is_maintainer(pr, bot.maintainers)
                     if pr.get('mergeable') == 'CONFLICTING':
                         executor, lane = conflict_pool, conflict_slots
                     elif merge_ready(state, pr, bot.maintainers):
@@ -8425,8 +8422,6 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                     continue
                 if executor == pool:
                     on_pool.add(number)
-                    if internal:
-                        owner_on_pool.add(number)
                 else:
                     fast_lanes[number] = executor
             if at_claim_limit:

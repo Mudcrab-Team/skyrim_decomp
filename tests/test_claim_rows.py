@@ -373,7 +373,7 @@ class BlockCommentFindingsTests(unittest.TestCase):
 
 
 class OutsideFirstTests(unittest.TestCase):
-    def test_outside_prs_are_submitted_before_maintainers_and_maintainers_oldest_first(self):
+    def test_all_prs_are_submitted_oldest_first_regardless_of_author(self):
         def pr(number, login):
             return {'number': number, 'author': {'login': login}}
         maintainers = frozenset({'first-maintainer', 'second-maintainer'})
@@ -382,7 +382,7 @@ class OutsideFirstTests(unittest.TestCase):
         self.assertEqual([p['number'] for p in pr_bot.outside_first(listed, maintainers)], [550, 570, 574, 579, 582])
 
 
-    def test_oldest_order_puts_every_pr_in_number_order(self):
+    def test_sr_pr_order_env_var_does_not_change_oldest_first_order(self):
         def pr(number, login):
             return {'number': number, 'author': {'login': login}}
         maintainers = frozenset({'first-maintainer'})
