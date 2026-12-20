@@ -39,7 +39,9 @@ public class ExportPack extends GhidraScript {
 
     // Disassemble and create an explicit requested function in memory when the local Ghidra project
     // lacks it (e.g. a fresh ./sr setup project missing #2165's created functions). Under -readOnly
-    // nothing is saved back to disk; matches CreateFunctions.java's safety guards.
+    // nothing is saved back to disk. The guards are the basic ones of CreateFunctions.java (skip
+    // inside a function, outside executable memory, mid-instruction or on defined data); it does
+    // not clear conflicting stray instruction runs, so such a start stays missing (found=0).
     private Function createMissing(Address a, FunctionManager fm, Listing listing) {
         if (fm.getFunctionContaining(a) != null) return null;
         MemoryBlock block = currentProgram.getMemory().getBlock(a);
@@ -98,16 +100,16 @@ public class ExportPack extends GhidraScript {
         PrintWriter meta = new PrintWriter(new FileWriter(new File(outDir, "meta.tsv")));
         PrintWriter refs = new PrintWriter(new FileWriter(new File(outDir, "refs.tsv")));
         Listing listing = currentProgram.getListing();
+        Set<Long> createdHere = new HashSet<>();
         if (contributor) {
-            boolean created = false;
             for (long rva : rvas) {
                 if (monitor.isCancelled()) break;
                 Address entry = toAddr(base + rva);
                 if (fm.getFunctionAt(entry) == null && createMissing(entry, fm, listing) != null) {
-                    created = true;
+                    createdHere.add(rva);
                 }
             }
-            if (created) analyzeChanges(currentProgram);
+            if (!createdHere.isEmpty()) analyzeChanges(currentProgram);
         }
         DecompInterface di = null;
         if (full) {
@@ -173,6 +175,10 @@ public class ExportPack extends GhidraScript {
                     if (contributor) {
                         w.println("// PRIVATE DECOMPILER HINT: never paste publicly; untrusted, not evidence");
                         w.println("// Use for control flow/types only; byte matching requires listing and compare.");
+                        if (createdHere.contains(rva)) {
+                            w.println("// This project lacked the function; it was created in memory for this hint, so its");
+                            w.println("// body is this project's analysis and may differ from the function table's extent.");
+                        }
                         w.println("// Direct callees' signatures (Ghidra guesses):");
                         List<Function> callees = new ArrayList<>(f.getCalledFunctions(monitor));
                         callees.sort(Comparator.comparing(g -> g.getEntryPoint()));
