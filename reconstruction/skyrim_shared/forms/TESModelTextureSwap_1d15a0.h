@@ -52,6 +52,7 @@ public:
 
     // TODO members: replace part of the padding with the members the bodies read,
     // keeping every offset and the size check true.
-    std::uint8_t unknown28[0x10];  // 28
+    std::uint64_t unk28;  // 28
+    std::uint64_t unk30;  // 30
 };
 static_assert(sizeof(TESModelTextureSwap) == 0x38, "TESModelTextureSwap size");

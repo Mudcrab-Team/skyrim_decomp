@@ -35,6 +35,6 @@ public:
     virtual bool IsParentForm() ;  // 34
     virtual bool IsFormTypeChild(std::uint8_t a_type);  // compared: 0x312ed0  // slot 36
 
-    std::uint8_t unknown20[0x338];  // 20
+    std::uint64_t unk20[0x67];  // 20
 };
 static_assert(sizeof(TESWorldSpace) == 0x358, "TESWorldSpace size");

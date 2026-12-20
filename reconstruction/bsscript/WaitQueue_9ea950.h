@@ -10,6 +10,8 @@
 // VisitResult: GUESS(low)
 #pragma once
 
+
+#include "SkyrimVMGlobals.h"
 #include <cstddef>
 #include <cstdint>
 #include <cmath>
@@ -82,7 +84,6 @@ public:
 enum class VisitResult : unsigned int { Stop, Continue };
 
 int FormatWarning(char* a_buffer, std::size_t a_size, const char* a_format, ...);
-extern const char g_waitOffsetWarning[];
 
 struct WaitSave
 {

@@ -11,6 +11,8 @@
 // kAttachRangeFirst, IsAttachingOrAttached: GUESS(low); first state of the attach range and the range test
 #pragma once
 
+
+#include "TESGlobals.h"
 #include "../unmapped/support/NiPoint3.h"
 #include <cstddef>
 #include <cstdint>
@@ -85,8 +87,6 @@ public:
 
     static TESDataHandler* singleton;
 };
-
-extern std::uint32_t g_uGridsToLoad;
 extern std::uint32_t iTempExteriorBufferSize;
 
 class TES

@@ -214,11 +214,6 @@ public:
     bool Function1ab720(TESObjectCELL* a_cell);
     void Function1ab460(TESObjectCELL* a_cell);
 
-    bool IsCellLoadedOrReady(TESObjectCELL* a_cell)
-    {
-        return (a_cell->cellFlags.rawFlags & 1) ? Function1ab430(a_cell) : Function1ab720(a_cell);
-    }
-
     std::uint8_t unknown00[0x12C];  // 00
     std::uint32_t unk12C;           // 12C
 };

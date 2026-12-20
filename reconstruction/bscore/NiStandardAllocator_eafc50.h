@@ -7,6 +7,8 @@
 // The heap guard and the pool pointer are the ones the matched 0xeafcd0 twin names
 #pragma once
 
+
+#include "MemoryManagerExterns.h"
 #include <cstddef>
 #include <cstdint>
 
@@ -17,9 +19,6 @@ public:
     void EnsureInit(std::uint32_t* a_state);
     void* Allocate(std::size_t a_size, std::int32_t a_alignment, bool a_alignmentRequired);
 };
-
-extern MemoryManager g_memoryManager;
-extern std::uint32_t g_memoryManagerState;
 
 struct NiStandardAllocatorBlock
 {

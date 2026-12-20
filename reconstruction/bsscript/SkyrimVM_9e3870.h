@@ -238,7 +238,9 @@ public:
     virtual void AsReference1(); // 2B
     virtual const TESObjectREFR* AsReference2() const; // 2C
 
-    std::uint8_t unk08[0x12]; // 08
+    std::uint64_t unk08;  // 08
+    std::uint64_t unk10;  // 10
+    std::uint16_t unk18;  // 18
     FormType formType;       // 1A
 };
 

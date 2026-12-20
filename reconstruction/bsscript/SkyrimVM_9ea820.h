@@ -4,6 +4,8 @@
 // IntervalLog, Log, ReportHandlePolicy, FormatHandle, FixedString, text, FormatInterval, g_hoursFormat, g_secondsFormat: GUESS(low)
 #pragma once
 
+
+#include "SkyrimVMGlobals.h"
 #include <cstddef>
 #include <cstdint>
 
@@ -60,8 +62,6 @@ struct UpdateRegistration
 };
 
 int FormatInterval(char* a_buffer, std::size_t a_size, const char* a_format, ...);
-extern const char g_hoursFormat[];
-extern const char g_secondsFormat[];
 
 class UpdateRegistrationList
 {

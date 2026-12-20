@@ -8,6 +8,8 @@
 // TESObjectREFR::Function2e7a40, ExtraDataList::Function170940, ExtraDataList::SetFlags170a50, gBGSSaveLoadGame, a_flags, unk20: GUESS(low); provisional names and shapes
 #pragma once
 
+
+#include "SaveLoadGlobals.h"
 #include <cstddef>
 #include <cstdint>
 
@@ -39,7 +41,6 @@ class BGSSaveLoadGame
 public:
     bool GetChange(TESForm* a_form, std::uint32_t a_flags) const;
 };
-extern BGSSaveLoadGame* gBGSSaveLoadGame;
 
 class ExtraDataList
 {

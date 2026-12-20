@@ -231,12 +231,6 @@ struct BGSSaveLoadGame64e400
 {
     std::uint8_t        unk00[0x340];  // 00
     SaveLoadFlags64e400 flags340;      // 340
-
-    bool IsInLoading() const
-    {
-        const SaveLoadFlags64e400 f = flags340;
-        return f.inLoading != 0;
-    }
 };
 static_assert(sizeof(BGSSaveLoadGame64e400) == 0x344, "BGSSaveLoadGame64e400 size");
 

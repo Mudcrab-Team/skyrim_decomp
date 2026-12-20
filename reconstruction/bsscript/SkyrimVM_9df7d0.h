@@ -47,7 +47,9 @@ class TESForm
 public:
     virtual ~TESForm();
 
-    std::uint8_t unk008[0x12];
+    std::uint64_t unk08;  // 08
+    std::uint64_t unk10;  // 10
+    std::uint16_t unk18;  // 18
     std::uint8_t formType;  // 1A
     std::uint8_t unk01B[5];
 };

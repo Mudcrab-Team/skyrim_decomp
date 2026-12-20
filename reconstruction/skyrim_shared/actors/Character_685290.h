@@ -22,7 +22,8 @@ public:
     virtual ~MagicTarget();
 
     // 08
-    std::uint8_t unk08[0x10];
+    std::uint64_t unk08;  // 08
+    std::uint64_t unk10;  // 10
 };
 
 class ActorValueOwner

@@ -10,7 +10,8 @@
 
 struct UnkEAFA60Lock
 {
-    std::uint8_t unk00[0x10];
+    std::uint64_t unk00;  // 00
+    std::uint64_t unk08;  // 08
 };
 
 extern UnkEAFA60Lock g_lockObj;

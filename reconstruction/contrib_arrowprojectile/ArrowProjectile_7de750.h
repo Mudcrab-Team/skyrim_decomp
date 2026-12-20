@@ -9,6 +9,8 @@
 // TESObjectREFR: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
+
+#include "../skyrim_shared/refs/SaveLoadGlobals.h"
 #include <cstdint>
 #include <cstddef>
 
@@ -56,8 +58,6 @@ public:
     std::uint8_t  unk000[0x340];  // 000
     volatile std::uint32_t state340;  // 340
 };
-
-extern BGSSaveLoadGame* gBGSSaveLoadGame;  // data at 0x3223e18
 
 void NotifySaveLoad(void* a_manager, void* a_poison);
 

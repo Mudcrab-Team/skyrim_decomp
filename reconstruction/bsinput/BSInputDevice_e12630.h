@@ -21,7 +21,12 @@ class ButtonTable
 public:
     ~ButtonTable();
 
-    std::uint8_t storage[0x30];
+    std::uint64_t unk00;  // 00
+    std::uint64_t unk08;  // 08
+    std::uint64_t unk10;  // 10
+    std::uint64_t unk18;  // 18
+    std::uint64_t unk20;  // 20
+    std::uint64_t unk28;  // 28
 };
 
 class NameTable
@@ -29,7 +34,11 @@ class NameTable
 public:
     ~NameTable();
 
-    std::uint8_t storage[0x28];
+    std::uint64_t unk00;  // 00
+    std::uint64_t unk08;  // 08
+    std::uint64_t unk10;  // 10
+    std::uint64_t unk18;  // 18
+    std::uint64_t unk20;  // 20
 };
 
 class BSInputDevice : public BSIInputDevice

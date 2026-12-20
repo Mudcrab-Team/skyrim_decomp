@@ -67,7 +67,7 @@ struct ReloadEntries
 {
     ~ReloadEntries();
 
-    std::uint8_t unk00[0x4];
+    std::uint32_t unk00;  // 00
     std::uint32_t writeIndex; // 04
     std::uint32_t readIndex; // 08
     std::uint32_t capacity; // 0C

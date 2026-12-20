@@ -9,7 +9,7 @@
 #include <cstdint>
 
 using VMHandle = std::uint64_t;
-struct BSFixedString { const char* data; };
+class BSFixedString;
 class IFunctionArguments;
 
 class IVirtualMachine

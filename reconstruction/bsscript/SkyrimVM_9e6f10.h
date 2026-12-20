@@ -4,6 +4,8 @@
 // WaitSaveVisitor, WaitEntry, WaitSaveStorage, WaitSaveLog, FormatWaitDiagnostic, g_waitOffsetWarning and their declarations: GUESS(low)
 #pragma once
 
+
+#include "SkyrimVMGlobals.h"
 #include <cstddef>
 #include <cstdint>
 
@@ -48,4 +50,3 @@ public:
 };
 
 int FormatWaitDiagnostic(char* a_buffer, std::size_t a_size, const char* a_format, ...);
-extern const char g_waitOffsetWarning[];

@@ -273,7 +273,9 @@ public:
     virtual void Slot98() = 0;  // 98
     virtual bool IsInvalidTrapTarget(bool a_includeDisabled) const = 0;  // 99
 
-    std::uint8_t unk008[0x12];   // 08
+    std::uint64_t unk08;  // 08
+    std::uint64_t unk10;  // 10
+    std::uint16_t unk18;  // 18
     std::uint8_t formType;  // 1A
     std::uint8_t unk01B[5]; // 1B
     BSHandleRefObject handleRef;  // 20

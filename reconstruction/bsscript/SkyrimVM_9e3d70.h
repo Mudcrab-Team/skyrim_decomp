@@ -9,6 +9,8 @@
 // RegisterQueuedLOSCheck, ReserveNext, Grow, g_memoryManager, g_memoryManagerState, LOSDataEvent construction and allocation: GUESS(low)
 #pragma once
 
+
+#include "../bscore/MemoryManagerExterns.h"
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
@@ -154,9 +156,6 @@ public:
     void EnsureInit(unsigned int* a_state);
     void* Allocate(std::size_t a_size, std::int32_t a_alignment, bool a_aligned);
 };
-
-extern MemoryManager g_memoryManager;
-extern unsigned int g_memoryManagerState;
 
 inline void* LOSDataEvent::operator new(std::size_t a_size) throw()
 {

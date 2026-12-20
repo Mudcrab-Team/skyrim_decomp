@@ -7,6 +7,8 @@
 // SkyrimVM: GUESS(low)
 #pragma once
 
+
+#include "../bscore/MemoryManagerExterns.h"
 #include <cstddef>
 #include <cstdint>
 
@@ -22,9 +24,6 @@ public:
     void EnsureInit(unsigned int* a_state);
     void Free(void* a_memory, bool a_aligned);
 };
-
-extern MemoryManager g_memoryManager;
-extern unsigned int g_memoryManagerState;
 // noexcept: non-throwing operation matching the target signature
 void FreeSized(void* a_memory, std::size_t a_size) noexcept;
 

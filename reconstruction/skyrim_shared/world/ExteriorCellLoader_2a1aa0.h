@@ -14,6 +14,8 @@
 // Function2a2d60, SkipFreeRange, FindEntry, ContainsEntry: GUESS(low) STANDIN
 #pragma once
 
+
+#include "WorldGlobals.h"
 #include "../../bscore/BSTScatterTableKernel_12b7770.h"
 #include "CellLoaderTask_2a12e0.h"
 #include <cstddef>
@@ -27,19 +29,12 @@ class IOManager
 public:
     void Functionfc2e10(BSTask* a_task, void* a_arg);
 };
-
-extern IOManager* g_ioManager;
 extern ExteriorCellLoader* g_exteriorCellLoader;
 extern BSReadWriteLock g_worldCellMapLock;
 extern __declspec(thread) bool g_tls_0x5d8;
 
 struct ExteriorCellEntry
 {
-    ExteriorCellEntry(const std::uint32_t& a_key, const NiPointer<CellLoaderTask>& a_value, ExteriorCellEntry* a_next)
-        : Key(a_key), Value(a_value), pNext(a_next)
-    {
-    }
-
     std::uint32_t Key;                // 00
     NiPointer<CellLoaderTask> Value;  // 08
     ExteriorCellEntry* pNext;         // 10
@@ -198,21 +193,6 @@ public:
 
     template <class F>
     bool SetAtImpl(const std::uint32_t& a_key, const NiPointer<CellLoaderTask>& a_val, F& a_prev);  // 0x2a2a20
-
-    static void SkipFreeRange(ExteriorCellEntry*& a_cur, ExteriorCellEntry* a_end)
-    {
-        bool found = false;
-        do {
-            if (a_cur >= a_end) {
-                break;
-            }
-            if (a_cur->pNext) {
-                found = true;
-            } else {
-                ++a_cur;
-            }
-        } while (!found);
-    }
 
     void Grow();  // 0x2a2ec0
     Iterator RemoveAtImpl(const Iterator& a_it);  // 0x2a3290

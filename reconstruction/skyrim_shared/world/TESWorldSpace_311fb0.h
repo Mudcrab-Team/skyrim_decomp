@@ -7,6 +7,8 @@
 // TESForm: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
+
+#include "WorldGlobals.h"
 #include <cstddef>
 #include <cstdint>
 
@@ -25,7 +27,6 @@ public:
     std::uint32_t ownerThreadID; // D8
 };
 static_assert(offsetof(IOManager, ownerThreadID) == 0xD8, "layout");
-extern IOManager* g_ioManager;
 
 // TESFile: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.

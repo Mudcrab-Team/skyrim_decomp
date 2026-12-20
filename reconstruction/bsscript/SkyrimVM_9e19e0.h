@@ -7,6 +7,8 @@
 // VirtualMachine, ScriptLogger, PostMessage, FreezeScripts, IsFrozen, Update, GetTickCount64Ms, g_freezeTimeoutScale, g_freezeTimeoutMs, ObjectBindPolicy, PrepareForSave, UnregisterScriptEventSinks: GUESS(low)
 #pragma once
 
+
+#include "SkyrimVMGlobals.h"
 #include <cstdint>
 
 class VirtualMachine
@@ -27,8 +29,6 @@ public:
 };
 
 std::int64_t GetTickCount64Ms();
-extern float g_freezeTimeoutScale;
-extern const float g_freezeTimeoutMs;
 
 class ObjectBindPolicy
 {

@@ -62,7 +62,7 @@ public:
     virtual void* TryAllocateImpl(std::size_t a_size, std::uint32_t a_alignment);  // 06
     void sub_140C0CEE0(FunctionCea9a0Arg* a_arg, std::uint32_t a_count);  // compared: 0xcea9a0
 
-    std::uint8_t unknown08[0x11f8];  // 10, after the vptr and the base subobject
+    std::uint64_t unk08[0x23f];              // 10, after the vptr and the base subobject
     std::uint8_t criticalSection1208[0x60];  // 1208
 };
 static_assert(sizeof(BSSmallBlockAllocator) == 0x1268, "BSSmallBlockAllocator size");

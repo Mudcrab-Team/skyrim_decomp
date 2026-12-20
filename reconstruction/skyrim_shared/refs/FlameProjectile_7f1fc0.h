@@ -31,7 +31,7 @@ class BSHandleRefObject
 public:
     virtual ~BSHandleRefObject();
 
-    std::uint8_t unk08[8];
+    std::uint64_t unk08;  // 08
 };
 
 template <class Event>

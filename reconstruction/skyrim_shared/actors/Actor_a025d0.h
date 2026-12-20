@@ -1,9 +1,8 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// papyrus::Actor::SetForcedLandingMarker: CRASHLOGGER_PDB(59818@2026.10.24)
 // CreateRefHandle, extraList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ObjectRefHandle, TESObjectREFR::MakeHandle, kNullHandle, refCount, VM, Actor: GUESS(low)
+// papyrus::Actor::SetForcedLandingMarker, ObjectRefHandle, TESObjectREFR::MakeHandle, kNullRefHandle, refCount, VM, Actor: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -24,7 +23,7 @@ public:
 };
 
 // The handle value that names no reference.
-extern std::uint32_t kNullHandle;
+extern std::uint32_t kNullRefHandle;
 
 // Fills the handle for the reference, making one when it has none yet.
 void CreateRefHandle(ObjectRefHandle& a_out, TESObjectREFR* a_ref);

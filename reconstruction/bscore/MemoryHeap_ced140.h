@@ -44,6 +44,6 @@ public:
     void        DecommitPages(HeapBlock* a_block);              // 13
     void sub_140C0F5B0(HeapBlock* a_block);  // compared: 0xced140
 
-    std::uint8_t unknown2A8[0x8];  // 2A8
+    std::uint64_t unk2A8;  // 2A8
 };
 static_assert(sizeof(MemoryHeap) == 0x2B0, "MemoryHeap size");

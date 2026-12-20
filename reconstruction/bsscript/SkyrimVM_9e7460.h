@@ -4,6 +4,8 @@
 // UpdateLogVisitor, ScheduledUpdate, UpdateLog, UpdateHandlePolicy, HandleName, FormatSchedule and their declarations: GUESS(low)
 #pragma once
 
+
+#include "SkyrimVMGlobals.h"
 #include <cstddef>
 #include <cstdint>
 
@@ -63,5 +65,3 @@ public:
 };
 
 int FormatSchedule(char* a_buffer, std::size_t a_size, const char* a_format, ...);
-extern const char g_hoursFormat[];
-extern const char g_secondsFormat[];

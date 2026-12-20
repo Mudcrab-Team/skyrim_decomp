@@ -11,7 +11,7 @@ void papyrus::Actor::SetForcedLandingMarker(VM*, std::uint32_t, ::Actor* a_self,
     ExtraDataList* list = &a_self->extraList;
     if (list) {
         ObjectRefHandle handle = (a_marker && (a_marker->refCount & 0x3FF) == 0)
-                               ? ObjectRefHandle(kNullHandle)
+                               ? ObjectRefHandle(kNullRefHandle)
                                : TESObjectREFR::MakeHandle(a_marker);
         list->SetForcedLandingMarker(handle);
         a_self->AddChange(0x80000000);

@@ -51,8 +51,6 @@ inline BSStorage::ErrorCode BSStorage::WriteString(const char* a_string, bool)
 class SaveUserLogFunctor
 {
 public:
-    explicit SaveUserLogFunctor(BSStorage& a_storage) : success(true), storage(a_storage) {}
-
     BSContainer::ForEachResult operator()(const BSFixedStringCI& a_name, const BSScript::ErrorLogger*)
     {
         success = success && storage.WriteString(a_name.c_str()) == BSStorage::ErrorCode::kSuccess;

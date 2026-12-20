@@ -24,7 +24,7 @@ class TESFullName
 public:
     virtual ~TESFullName();  // 00
 
-    std::uint8_t unk08[0x8];  // 08
+    std::uint64_t unk08;  // 08
 };
 static_assert(sizeof(TESFullName) == 0x10, "TESFullName size");
 

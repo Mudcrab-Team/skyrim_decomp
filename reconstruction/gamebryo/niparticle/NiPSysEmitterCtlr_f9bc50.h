@@ -1,10 +1,10 @@
 // Source exposure: mixed (community declarations; the pinned image listing; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing; names and layouts as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// NiPSysEmitterCtlr, NiPSysEmitterCtlr::TargetIsRequiredType: CRASHLOGGER_PDB(59818@2026.10.24)
+// NiPSysEmitterCtlr: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiRTTI, name, baseRTTI, NiRefObject, DeleteThis, NiObject, GetRTTI, NiObjectNET, BSFixedString, NiPSysModifier, NiTListItem, next, element, NiTListBase, head, NiParticleSystem, NiTimeController, NiSingleInterpController, NiPSysModifierCtlr: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); reduced to the members the compared function reads
 // NiRTTI_NiParticleSystem: OBSERVED; the type object the modifier's kind-of walk compares against
-// target, modifierName, modifierList, unknown*: GUESS(low); measured member offsets, storage names invented
+// NiPSysEmitterCtlr::TargetIsRequiredType, target, modifierName, modifierList, unknown*: GUESS(low); measured member offsets, storage names invented
 #pragma once
 
 #include <cstddef>

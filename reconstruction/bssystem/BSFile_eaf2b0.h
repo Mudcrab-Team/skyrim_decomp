@@ -53,6 +53,6 @@ public:
 
     // TODO members: replace part of the padding with the members the bodies read,
     // keeping every offset and the size check true.
-    std::uint8_t unknown48[0x138];  // 48
+    std::uint64_t unk48[0x27];  // 48
 };
 static_assert(sizeof(BSFile) == 0x180, "BSFile size");

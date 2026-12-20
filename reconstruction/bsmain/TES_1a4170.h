@@ -20,6 +20,8 @@
 // NiControllerManager: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
+
+#include "TESGlobals.h"
 #include "../bscore/MemoryManager.h"
 #include "../bscore/AutoMemContext.h"
 #include "../gamebryo/nimain/NiPointer.h"
@@ -271,8 +273,6 @@ public:
 
     static TESDataHandler* singleton;
 };
-
-extern std::uint32_t g_uGridsToLoad;
 extern std::uint32_t g_unk2077750;
 extern std::uint32_t g_unk2077768;
 extern std::int32_t g_landTexCacheX;

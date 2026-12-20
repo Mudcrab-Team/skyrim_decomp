@@ -95,6 +95,6 @@ class BGSMoviePlayer : public MoviePlayer, public BSTEventSource<BSMusicEvent>, 
 public:
     ~BGSMoviePlayer();  // compared: 0x644780
 
-    std::uint8_t unknownB8[0x8];  // B8
+    std::uint64_t unkB8;  // B8
 };
 static_assert(sizeof(BGSMoviePlayer) == 0xC0, "BGSMoviePlayer size");

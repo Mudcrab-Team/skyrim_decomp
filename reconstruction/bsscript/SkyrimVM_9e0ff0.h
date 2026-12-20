@@ -8,6 +8,8 @@
 // ScriptArgumentArray, ScriptMemoryContext, g_memoryContext_tls_0x768, SlotNN, VMInterfacePrefix, prefixInterfaces, formType, g_player, FastTravelEndArguments, hours, vm, entry, previous, ScriptEventName, ReportMissingEventName: GUESS(low)
 #pragma once
 
+
+#include "SkyrimVMGlobals.h"
 #include <cstdint>
 
 using VMHandle = std::uint64_t;
@@ -61,8 +63,6 @@ public:
     std::uint8_t unk000[0x1A];   // 00
     std::uint8_t formType;  // 1A
 };
-
-extern TESObjectREFR* g_player;
 
 struct TESFastTravelEndEvent
 {
