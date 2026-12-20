@@ -1,7 +1,8 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
-// UI_Text, UI_Text::MoveCenterTo, unk00, unk08, left, top, right, bottom, centerX, centerY, shiftX, shiftY: GUESS(low)
+// UI_Text: CRASHLOGGER_PDB(59818@2026.10.24)
+// UI_Text::MoveCenterTo, unk00, unk08, left, top, right, bottom, centerX, centerY, shiftX, shiftY: GUESS(low)
 // Adapted bodies: none
 #pragma once
 

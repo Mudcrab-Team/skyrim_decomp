@@ -1,7 +1,8 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: binary-analysis (the pinned image listing and its RTTI).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
-// UI_Text2, UI_Text2::MoveCenterTo, unk00, unk08, left, top, right, bottom, centerX, centerY, shiftX, shiftY: GUESS(low)
+// UI_Text2: EXE_RTTI
+// UI_Text2::MoveCenterTo, unk00, unk08, left, top, right, bottom, centerX, centerY, shiftX, shiftY: GUESS(low)
 // Adapted bodies: none
 #pragma once
 
