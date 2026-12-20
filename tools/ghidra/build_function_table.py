@@ -782,12 +782,18 @@ def intel_nop_len(blob, i):
             mod, rm = (modrm >> 6) & 3, modrm & 7
             ln = (j - i) + 3
             if mod == 0:
-                ln += 1 if rm == 4 else (4 if rm == 5 else 0)
+                if rm == 4:
+                    if i + ln >= n:
+                        return 0
+                    sib = blob[i + ln]
+                    ln += 5 if (sib & 7) == 5 else 1
+                elif rm == 5:
+                    ln += 4
             elif mod == 1:
                 ln += 2 if rm == 4 else 1
             elif mod == 2:
                 ln += 5 if rm == 4 else 4
-            if i + ln <= n:
+            if ln <= 15 and i + ln <= n:
                 return ln
     return 0
 
@@ -846,12 +852,16 @@ def switch_table_gap_bytes(blob, start, prev_rva):
         tables += 1
         i += d * 4
         accounted += d * 4
-        # Optional byte-index table (values < d)
-        ib = 0
-        while i + ib < n and blob[i + ib] < d:
-            ib += 1
-        i += ib
-        accounted += ib
+        # Optional byte-index table (a byte index can only address < 256 targets)
+        if d <= 255:
+            ib = 0
+            while i + ib < n and blob[i + ib] < d:
+                ib += 1
+            # Do not absorb trailing 0x00 alignment fill into the index table.
+            while ib > 0 and blob[i + ib - 1] == 0x00 and not blob[i + ib:].strip(PADDING):
+                ib -= 1
+            i += ib
+            accounted += ib
         # Skip padding between consecutive tables
         j = i
         while j < n and blob[j] in PADDING:
@@ -898,8 +908,12 @@ def classify_residual_gaps(unexp_gaps, text_rva, text, pdata_begins=(), reloc_ta
     """
     if not unexp_gaps or len(unexp_gaps) > 512:
         return 0, 0
-    pdata = set(pdata_begins)
-    relocs = set(reloc_targets)
+    pdata = sorted(set(pdata_begins))
+    relocs = sorted(set(reloc_targets))
+
+    def has_in_range(sorted_vals, a, b):
+        i = bisect.bisect_left(sorted_vals, a)
+        return i < len(sorted_vals) and sorted_vals[i] < b
     pages = {}
     for a, b, rem in unexp_gaps:
         for pg in range(a >> 12, ((b - 1) >> 12) + 1):
@@ -937,7 +951,7 @@ def classify_residual_gaps(unexp_gaps, text_rva, text, pdata_begins=(), reloc_ta
     data_bytes = 0
     unref_bytes = 0
     for a, b, rem in unexp_gaps:
-        if any(a <= p < b for p in pdata) or any(a <= r < b for r in relocs) or (a, b) in code_refs:
+        if has_in_range(pdata, a, b) or has_in_range(relocs, a, b) or (a, b) in code_refs:
             continue
         if (a, b) in data_refs:
             data_bytes += rem
@@ -963,20 +977,20 @@ def reconcile(rows, bodies, text_rva, text, pdata_begins=(), reloc_targets=()):
     residual = []
     for a, b in gaps:
         blob = text[a - lo:b - lo]
+        idx = bisect.bisect_right(rvas_sorted, a) - 1
+        prev_rva = rvas_sorted[idx] if idx >= 0 else None
+        sw = switch_table_gap_bytes(blob, a, prev_rva)
+        if sw:
+            # switch_table_gap_bytes() only succeeds when every other byte in `blob` is in PADDING,
+            # so partition the gap directly without double-counting 0xCC or leaking 0x00/0x90.
+            switch_bytes += sw
+            padding += (b - a) - sw
+            continue
         pad = padding_bytes(blob, a)
         padding += pad
         rem = (b - a) - pad
         if rem > 0:
-            idx = bisect.bisect_right(rvas_sorted, a) - 1
-            prev_rva = rvas_sorted[idx] if idx >= 0 else None
-            sw = switch_table_gap_bytes(blob, a, prev_rva)
-            if sw:
-                switch_bytes += sw
-                rem -= sw
-                if rem > 0:
-                    residual.append((a, b, rem))
-            else:
-                residual.append((a, b, rem))
+            residual.append((a, b, rem))
     data_in_text, unref_bytes = (
         classify_residual_gaps(residual, text_rva, text, pdata_begins, reloc_targets)
         if (pdata_begins or reloc_targets) else (0, 0)

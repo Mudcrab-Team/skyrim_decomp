@@ -606,5 +606,60 @@ class HarvestHandlersTests(unittest.TestCase):
         self.assertEqual(bft.community_label('exe-reg', {}), 'OBSERVED')
 
 
+class ResidualAccountingTests(unittest.TestCase):
+    def test_intel_nop_len_handles_sib_disp32_and_max_length(self):
+        self.assertEqual(bft.intel_nop_len(b'\x66\x90', 0), 2)
+        self.assertEqual(bft.intel_nop_len(b'\x0f\x1f\x40\x00', 0), 4)
+        # mod=0, rm=4, sib=(base=5 -> disp32): 0F 1F 04 25 00 00 00 00 is 8 bytes
+        self.assertEqual(bft.intel_nop_len(b'\x0f\x1f\x04\x25\x00\x00\x00\x00', 0), 8)
+        self.assertTrue(bft.is_intel_nop_padding(b'\xcc\x0f\x1f\x04\x25\x00\x00\x00\x00\x66\x90'))
+        # x86-64 max instruction length is 15 bytes
+        too_long = b'\x66' * 12 + b'\x0f\x1f\x40\x00'
+        self.assertEqual(bft.intel_nop_len(too_long, 0), 0)
+        self.assertFalse(bft.is_intel_nop_padding(too_long))
+
+    def test_import_thunk_starts_finds_ff25_runs_targeting_data(self):
+        import struct
+        # Two consecutive FF 25 [rip+disp32] targeting 0x20000 and 0x20008, plus trailing 0xCC pad.
+        text_rva = 0x1000
+        disp0 = 0x20000 - (0x1000 + 6)
+        disp1 = 0x20008 - (0x1006 + 6)
+        text = b'\xff\x25' + struct.pack('<i', disp0) + b'\xff\x25' + struct.pack('<i', disp1) + b'\xcc\xcc\xcc\xcc'
+        gaps = [(0x1000, 0x1010)]
+        self.assertEqual(bft.import_thunk_starts(gaps, text_rva, text, [(0x20000, 0x21000)]), [0x1000, 0x1006])
+        self.assertEqual(bft.import_thunk_starts(gaps, text_rva, text, [(0x30000, 0x31000)]), [])
+
+    def test_switch_table_gap_bytes_no_double_count_and_respects_256_limit(self):
+        import struct
+        # 2 dword entries pointing into [0x1000, 0x1020) followed by 2-byte index table and 0x00/0xCC pad.
+        tbl = struct.pack('<II', 0x1004, 0x1008) + bytes([0, 1]) + b'\x00\x00\xcc\xcc'
+        self.assertEqual(bft.switch_table_gap_bytes(tbl, 0x1020, 0x1000), 10)
+        # Reconcile must not double-count or leak padding.
+        text = b'\x90' * 0x20 + tbl
+        rows = [{'rva': 0x1000, 'size': 0x20, 'kind': 'ordinary'}]
+        counts, _ = bft.reconcile(rows, {0x1000: [(0x1000, 0x1020)]}, 0x1000, text)
+        self.assertEqual(counts['row_bytes'], 0x20)
+        self.assertEqual(counts['switch_table_bytes'], 10)
+        self.assertEqual(counts['padding_bytes'], 4)
+        self.assertEqual(counts['unexplained_bytes'], 0)
+        # A 256-entry table must NOT treat arbitrary trailing bytes as a byte-index table.
+        big_tbl = b''.join(struct.pack('<I', 0x1004) for _ in range(256)) + b'\x41\x42\x43\x44'
+        self.assertEqual(bft.switch_table_gap_bytes(big_tbl, 0x1100, 0x1000), 0)
+
+    def test_classify_residual_gaps_separates_data_unref_and_code(self):
+        import struct
+        # Gap 0x1020..0x1028 referenced by lea [rip+disp32] at 0x1000
+        # Gap 0x1030..0x1038 referenced by call rel32 at 0x1007
+        # Gap 0x1040..0x1048 unreferenced
+        lea_disp = 0x1020 - (0x1000 + 7)
+        call_disp = 0x1030 - (0x1007 + 5)
+        text = bytearray(0x50)
+        text[0:7] = b'\x48\x8d\x05' + struct.pack('<i', lea_disp)
+        text[7:12] = b'\xe8' + struct.pack('<i', call_disp)
+        gaps = [(0x1020, 0x1028, 8), (0x1030, 0x1038, 8), (0x1040, 0x1048, 8)]
+        data_b, unref_b = bft.classify_residual_gaps(gaps, 0x1000, bytes(text))
+        self.assertEqual((data_b, unref_b), (8, 8))
+
+
 if __name__ == '__main__':
     unittest.main()
