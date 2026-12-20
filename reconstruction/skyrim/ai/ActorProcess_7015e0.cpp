@@ -12,7 +12,6 @@ Actor* ActorProcess::GetReanimator()
         const ActorHandle& handle = high->reanimateCaster;
         NiPointer<Actor> caster;
         BSPointerHandleManagerInterface<Actor>::GetSmartPointer(handle, caster);
-        __nop();  // NOP: matches post-call EH state boundary
         result = caster.get();
     }
     return result;

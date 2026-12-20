@@ -17,8 +17,7 @@ class BSAnimationGraphManager
 public:
     virtual ~BSAnimationGraphManager();  // 00
 
-    // The image returns a 32-bit value here: the caller tests the whole register and normalises it,
-    // which a bool result in AL would not need.
+    // Returns a 32-bit status code rather than a bool.
     std::uint32_t NotifyAnimationGraph(const BSFixedString& a_eventName);
 
     // 08

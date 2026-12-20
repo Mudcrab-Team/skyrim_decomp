@@ -7,10 +7,13 @@
 // TESObjectCELL::Function2c1230, NiNode::Slot3A, unknown20, unknown138: GUESS(low)
 // NiTObjectArray::usedSlots, NiTObjectArray::liveSize: GUESS(low); the same two slots NG names _freeIdx and _size, after the live object count
 // NiTObjectArray::GetAt: GUESS(low); a checked read the engine's loops inline, where NG spells an unchecked operator[]
+// kCellLocationMarkerName: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+
+extern const char kCellLocationMarkerName[];
 
 #include "declarations/TESForm.h"
 

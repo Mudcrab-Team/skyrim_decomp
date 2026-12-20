@@ -6,8 +6,7 @@
 // Adapted bodies: none
 #include "BSInputDevice_e12630.h"
 
-// Stores the class vftable, releases the device buttons and lets the two member tables destruct
-// before the base vftable is stored again.
+// Releases the device buttons before member tables and the base class are destroyed.
 BSInputDevice::~BSInputDevice()
 {
     ReleaseButtons();

@@ -1,5 +1,5 @@
 // Source exposure: mixed (pinned image listing, community headers, symbol files, CrashLogger PDB names and layout, sibling decompilation).
-// Code origin: adapted in part. The function bodies are original reconstructions of TES.obj; the ".hkx" suffix text in TES::Function1a4b80 is sibling text, named under Sibling source.
+// Code origin: original reconstruction of TES.obj.
 // TES: SYMBOLS(tesv-2013-map); TES.obj
 // The tesv-2013-map object-file name above is permitted by the 2026-11-22 decision recorded in docs/authorizations.md.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
@@ -7,11 +7,9 @@
 // TES::GetLandHeight, TES::GetLandTexture: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TES::GetLandNormal, TES::GetLandColor, TES::CreateTextureImage: CRASHLOGGER_PDB(59818@2026.10.24)
 // Functionfd39a0: GUESS(low)
-// TES::Function1a45c0, TES::Function1a4900, TES::Function1a4a30, TES::Function1a4b80, TES::Function1a5760, TES::Function1a5cd0, TES::Function1a6980, TES::Function1a6af0, TES::Function1a6dd0, TES::Function1a6ec0, TES::Function1a71c0: GUESS(low)
+// TES::Function1a45c0, TES::Function1a4900, TES::Function1a4a30, TES::Function1a5760, TES::Function1a6980, TES::Function1a6af0, TES::Function1a6dd0, TES::Function1a6ec0, TES::Function1a71c0: GUESS(low)
 // Sibling pins: permitted by AGENTS.md ('Keep private inputs private'): momusdigital/fnv_decomp@2b07cb3e and momusdigital/f3_decomp@f5bac1b5, both CC0-1.0.
-// Adapted bodies: TES::Function1a4b80 (the file suffix text only, from the Sibling source line below)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00420000_o2.cpp:747 (the file suffix in TES::Function1a4b80; text only, the body is not adapted)
-// TES::Function1a4b80: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); the file suffix text only
+// Adapted bodies: none
 // 0x1a44d0 TES::CreateTextureImage
 // CI hash: 0x1a44d0 ?CreateTextureImage@TES@@QEAAXPEBDAEAV?$NiPointer@VNiSourceTexture@@@@_N2@Z
 // 0x1a45c0 TES::Function1a45c0
@@ -95,8 +93,6 @@ void TES::Function1a4a30(TESActorBase* a_actor, std::int16_t a_count)
     entry->count = a_count;
     deadCount.AddHead(entry, nullptr, nullptr);
 }
-
-// Appends ".hkx" to a_filename and passes the path to Function104dea0 of the interior bhkWorld, or of the exterior bhkWorld when there is no interior cell.
 
 // Queries terrain height at a world coordinate when its exterior cell and landscape are loaded.
 bool TES::GetLandHeight(const NiPoint3& a_pos, float& a_height)

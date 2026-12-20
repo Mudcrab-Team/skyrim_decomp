@@ -11,7 +11,7 @@
 #include <cstddef>
 #include "NiInterpolator.h"
 
-// KeyContent: GUESS(low); a 4-byte enum, so GetKeyContent returns it in EAX
+// KeyContent: GUESS(low); 4-byte enum
 enum class KeyContent : std::int32_t { kFloat = 0, kPos = 1, kRot = 2, kTotal = 6 };
 // KeyType: GUESS(low); a 4-byte enum by analogy with KeyContent
 enum class KeyType : std::int32_t { kNoInterp = 0 };

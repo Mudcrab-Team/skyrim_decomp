@@ -8,7 +8,7 @@
 
 // The modifier lookup the compared function carries inline: the first modifier whose name matches decides,
 // whether or not its own type chain reaches NiParticleSystem.
-bool NiParticleSystem::HasModifier(const BSFixedString& a_name) const
+inline bool NiParticleSystem::HasModifier(const BSFixedString& a_name) const
 {
     for (auto* item = modifierList.head; item;) {
         NiPSysModifier* const& modifier = item->element;

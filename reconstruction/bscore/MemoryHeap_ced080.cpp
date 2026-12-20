@@ -46,7 +46,7 @@ void MemoryHeap::sub_140C0F4F0(HeapBlock* a_block)
         return;
     }
     unsigned long pos = 0;
-    // _BitScanReverse64 matches the bsr instruction in the listing
+    // Find the index of the highest set bit of the rounded block size.
     _BitScanReverse64(&pos, (size + 1023) >> 10);
     std::uint64_t slot = static_cast<std::uint64_t>(pos) + 0x35;
     Func_140CED2F0(reinterpret_cast<char*>(this) + slot * 8);

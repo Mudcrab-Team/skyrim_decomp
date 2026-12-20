@@ -22,5 +22,5 @@ void BleedoutCameraState::End()
         ResetCameraMotion(gCameraMotionState, 0.0f, 0.0f);
     }
     activeSound.Stop();
-    NotifyVatsPlayback("VATSPlayback");
+    NotifyVatsPlayback(kVatsPlaybackName);
 }

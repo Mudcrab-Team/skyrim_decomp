@@ -1,5 +1,6 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing
+// BSShaderProperty: CRASHLOGGER_PDB(59818@2026.10.24)
 // Function14e8420, g_fadeOne: GUESS(low); names and signature read from image decompilation
 #pragma once
 

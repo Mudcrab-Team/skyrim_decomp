@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Base form: NiFile as the CrashLogger PDB records it, declared locally because the generated
 // header chain reaches an ambiguous "NiBinaryStream.h" include from this directory.
-// BSFile, BSFile::sub_140C267B0, BSFile::~BSFile, BSFile::seek, BSFile::set_endian_swap, BSFile::size, BSFile::Unk_08, BSFile::Unk_09, BSFile::Unk_0A, BSFile::Unk_0B, BSFile::Unk_0C, BSFile::Unk_0D, BSFile::Unk_0E, BSFile::Unk_0F, BSFile::Unk_10, BSFile::Unk_11, BSFile::Unk_12: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSFile, BSFile::~BSFile, BSFile::seek, BSFile::set_endian_swap, BSFile::size, BSFile::Unk_08, BSFile::Unk_09, BSFile::Unk_0A, BSFile::Unk_0B, BSFile::Unk_0C, BSFile::Unk_0D, BSFile::Unk_0E, BSFile::Unk_0F, BSFile::Unk_10, BSFile::Unk_11, BSFile::Unk_12: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSFile::sub_140C267B0: CRASHLOGGER_PDB(59818@2026.10.24)
 // unknown48: GUESS(low)
 #pragma once

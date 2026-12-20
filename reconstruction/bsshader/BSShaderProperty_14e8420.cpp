@@ -11,8 +11,7 @@
 bool BSShaderProperty::Function14e8420(float a_value, float a_near, float a_far, float* a_fade)
 {
 	if (a_value > a_far) {
-		// intrinsic: force xorps zero register store form
-		_mm_store_ss(a_fade, _mm_setzero_ps());
+		*a_fade = 0.0f;
 		return false;
 	}
 

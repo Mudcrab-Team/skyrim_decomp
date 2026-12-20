@@ -7,9 +7,7 @@
 #include "BGSSoundCategory_329980.h"
 
 // Adds the parent category's attenuation to this category's, capped at 10000; when either of the
-// two low bits of categoryStateFlags is set, the fixed 4000 value is returned instead. The wide
-// return type is what the listing shows: the cap is materialised in the return register and the
-// total is zero-extended into it on the way out.
+// two low bits of categoryStateFlags is set, the fixed 4000 value is returned instead.
 std::uint32_t BGSSoundCategory::GetCategoryAttenuation() const
 {
     if ((categoryStateFlags & 3) == 0) {

@@ -24,9 +24,8 @@ struct SampleArray
     std::uint8_t stride;
 };
 
-// The path sample callback the table slots point at: the interpolation time in XMM0, the two
-// key addresses already advanced by the caller's stride, and the slot the sample lands in. The
-// target passes no stride register, so the callee reads it from the channel it belongs to.
+// The path sample callback the table slots point at: the interpolation time, the two key addresses
+// already advanced by the caller's stride, and the output slot the sample lands in.
 typedef void (*SampleFn)(float a_t, const void* a_first, const void* a_second, SampleOut* a_out);
 
 class NiPathInterpolator

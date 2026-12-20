@@ -5,7 +5,7 @@
 // MagicMenu953660_Item, unk30: GUESS(low)
 // MagicMenu953660_Result, unk18: GUESS(low)
 // MagicMenu953660_Target, unk1A: GUESS(low)
-// Callee956c10, Callee1537e0, Callee991a30, g_playerSingleton_3230778, g_unk20bb238, g_string1b58f80: GUESS(low)
+// Callee956c10, g_unk20bb238, g_string1b58f80: GUESS(low)
 // Callee1537e0: CRASHLOGGER_PDB(59818@2026.10.24); name MagicSystem::GetCannotCastString
 // Callee991a30: CRASHLOGGER_PDB(59818@2026.10.24); name ShowNotification
 // g_playerSingleton_3230778: CRASHLOGGER_PDB(59818@2026.10.24); name PlayerCharacter::singleton

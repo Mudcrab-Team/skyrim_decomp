@@ -90,8 +90,7 @@ static_assert(offsetof(ProcedureBaseLayout, options) == 0x30, "options offset");
 
 }  // namespace
 
-// Frees the option block first, then destroys the array and restores the interface vftable, which
-// is the order the image shows.
+// Deletes the option block first, then destroys the array before base-class destruction.
 BGSProcedureBase::~BGSProcedureBase()
 {
     auto* self = reinterpret_cast<ProcedureBaseLayout*>(this);

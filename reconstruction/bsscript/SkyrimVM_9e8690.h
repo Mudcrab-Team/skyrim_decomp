@@ -189,8 +189,7 @@ public:
     using Entry = BSTScatterTableEntry<Key, Value>;
 
     // Look up a key and retain its value on success. A miss leaves the output untouched.
-    // noinline: matchesFilter calls a separate GetAt body at 0x9f1430 (translation-unit boundary, rule 27).
-    __declspec(noinline) bool GetAt(const Key& key, Value& value) const
+    bool GetAt(const Key& key, Value& value) const
     {
         const std::uint32_t hash = HashKey(key);
         if (!table.entries) {

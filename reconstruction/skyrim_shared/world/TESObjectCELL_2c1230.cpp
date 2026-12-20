@@ -8,8 +8,8 @@
 #include <cstring>
 
 // Guess: walks the children of the cell scene node's second child, the node that holds the
-// location markers, and drops every child named for one, in the allocation context cells use.
-// The name literal is the engine's own location-marker node name, compared byte for byte.
+// location markers, and drops every child whose name matches kCellLocationMarkerName, in the
+// allocation context cells use.
 void TESObjectCELL::Function2c1230()
 {
     AutoMemContext context(0x6A);
@@ -40,7 +40,7 @@ void TESObjectCELL::Function2c1230()
             continue;
         }
 
-        if (std::strcmp(name, "CellLocationMarker") == 0) {
+        if (std::strcmp(name, kCellLocationMarkerName) == 0) {
             holder->Slot3A(index);
         }
     }
