@@ -3356,6 +3356,22 @@ class Bot:
         number = pr['number']
         if number < batch_claims.CLAIM_FIRST_FROM_PR or is_maintainer(pr, self.maintainers):
             return []
+        build = json.loads((self.tree / 'builds/target.json').read_text())['build_id']
+        if functions:
+            # Already-accepted (matched) functions being corrected/updated do not require a new claim.
+            # Only non-matched RVAs from the PR's actual changed units are checked against prior claims.
+            try:
+                inventory = self.progress_inventory(self.tree)
+                matched = {fn['rva'] for fn in inventory.get('functions') or ()
+                           if fn.get('build_id') == build and fn.get('status') == 'matched'}
+            except (OSError, ValueError, KeyError, AttributeError):
+                matched = set()
+            rvas = sorted(set(functions) - matched)
+            if not rvas:
+                return []
+            entries = None
+        else:
+            rvas, entries = None, None
         raw = self.gh_json('api', f'repos/{REPOSITORY}/pulls/{number}')
         # No title fallback: RVAs in a PR title are not a list of its functions.
         held = batch_claims.parse_issue(dict(raw, number=number, title=''))
@@ -3370,11 +3386,8 @@ class Bot:
                 except (Stop, RuntimeError):
                     continue  # reported as unreadable by prior_claim_problems
                 issues[linked] = issue
-        build = json.loads((self.tree / 'builds/target.json').read_text())['build_id']
-        if functions:
-            rvas, entries = sorted(functions), None
-        else:
-            rvas, entries = None, held['entries']
+        if not functions:
+            entries = held['entries']
         return batch_claims.prior_claim_problems(
             rvas, build, (raw.get('user') or {}).get('login'), held['body'], issues,
             opened_at=raw.get('created_at'), entries=entries)
