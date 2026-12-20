@@ -37,6 +37,23 @@ public class ExportPack extends GhidraScript {
         return out.isEmpty() ? "-" : String.join(" | ", out);
     }
 
+    // Disassemble and create an explicit requested function in memory when the local Ghidra project
+    // lacks it (e.g. a fresh ./sr setup project missing #2165's created functions). Under -readOnly
+    // nothing is saved back to disk; matches CreateFunctions.java's safety guards.
+    private Function createMissing(Address a, FunctionManager fm, Listing listing) {
+        if (fm.getFunctionContaining(a) != null) return null;
+        MemoryBlock block = currentProgram.getMemory().getBlock(a);
+        if (block == null || !block.isExecute()) return null;
+        if (listing.getInstructionAt(a) == null) {
+            if (listing.getInstructionContaining(a) != null) return null;
+            if (listing.getDefinedDataContaining(a) != null) return null;
+            disassemble(a);
+            if (listing.getInstructionAt(a) == null) return null;
+        }
+        Function f = createFunction(a, null);
+        return (f != null && fm.getFunctionAt(a) != null) ? f : null;
+    }
+
     private List<Long> selectRvas(String spec, FunctionManager fm) throws IOException {
         List<Long> rvas = new ArrayList<>();
         if (spec.equals("@all")) {
@@ -90,6 +107,7 @@ public class ExportPack extends GhidraScript {
             if (monitor.isCancelled()) break;
             Address entry = toAddr(base + rva);
             Function f = fm.getFunctionAt(entry);
+            if (f == null && full) f = createMissing(entry, fm, listing);
             if (f == null) {
                 meta.printf("0x%x\t0\t%s\t0\t-\t0\t0\t0\t0\t0\t0\t0%n", rva, names(entry));
                 continue;
