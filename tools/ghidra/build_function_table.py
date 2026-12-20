@@ -765,11 +765,53 @@ def row_ranges(row, body):
     return out
 
 
+def intel_nop_len(blob, i):
+    """Length of a canonical Intel multi-byte NOP starting at `blob[i]`, or 0."""
+    n = len(blob)
+    if i >= n:
+        return 0
+    c = blob[i]
+    if c == 0x66 and i + 1 < n and blob[i + 1] == 0x90:
+        return 2
+    if c in (0x0F, 0x66):
+        j = i
+        while j < n and blob[j] == 0x66:
+            j += 1
+        if j + 2 < n and blob[j] == 0x0F and blob[j + 1] == 0x1F:
+            modrm = blob[j + 2]
+            mod, rm = (modrm >> 6) & 3, modrm & 7
+            ln = (j - i) + 3
+            if mod == 0:
+                ln += 1 if rm == 4 else (4 if rm == 5 else 0)
+            elif mod == 1:
+                ln += 2 if rm == 4 else 1
+            elif mod == 2:
+                ln += 5 if rm == 4 else 4
+            if i + ln <= n:
+                return ln
+    return 0
+
+
+def is_intel_nop_padding(blob):
+    """True when `blob` contains only int3, nop, zero, and canonical Intel multi-byte NOPs."""
+    i, n = 0, len(blob)
+    while i < n:
+        if blob[i] in PADDING:
+            i += 1
+            continue
+        ln = intel_nop_len(blob, i)
+        if not ln:
+            return False
+        i += ln
+    return True
+
+
 def padding_bytes(blob, start):
-    """Padding in one uncovered range starting at rva `start`. A range of only int3, nop and zero
-    bytes is all padding; otherwise only the int3 runs that open the range, close it or reach a
-    16-byte boundary count (alignment fill), so a 0xCC inside an instruction does not."""
-    if not blob.strip(PADDING):
+    """Padding in one uncovered range starting at rva `start`. A range of only int3, nop, zero,
+    or canonical Intel multi-byte NOP bytes is all padding; otherwise only the int3 runs that open
+    the range, close it or reach a 16-byte boundary count (alignment fill), so a 0xCC inside an
+    instruction does not."""
+    if is_intel_nop_padding(blob):
         return len(blob)
     total = 0
     for m in PADDING_RUN.finditer(blob):
@@ -778,27 +820,182 @@ def padding_bytes(blob, start):
     return total
 
 
-def reconcile(rows, bodies, text_rva, text):
+def switch_table_gap_bytes(blob, start, prev_rva):
+    """If `blob` (starting at `start`, immediately after a row starting at `prev_rva`) consists of
+    one or more consecutive dword RVA jump tables pointing into `[prev_rva, table_rva)` (each
+    optionally followed by a byte-index table and padding), return the non-padding byte count."""
+    if prev_rva is None:
+        return 0
+    n = len(blob)
+    i = 0
+    while i < n and blob[i] in PADDING:
+        i += 1
+    tables = 0
+    accounted = 0
+    while i + 8 <= n:
+        # Check for a run of >= 2 dwords pointing into [prev_rva, start + i)
+        d = 0
+        while i + (d + 1) * 4 <= n:
+            val = struct.unpack_from('<I', blob, i + d * 4)[0]
+            if prev_rva <= val < start + i:
+                d += 1
+            else:
+                break
+        if d < 2:
+            break
+        tables += 1
+        i += d * 4
+        accounted += d * 4
+        # Optional byte-index table (values < d)
+        ib = 0
+        while i + ib < n and blob[i + ib] < d:
+            ib += 1
+        i += ib
+        accounted += ib
+        # Skip padding between consecutive tables
+        j = i
+        while j < n and blob[j] in PADDING:
+            j += 1
+        i = j
+    if tables and not blob[i:].strip(PADDING):
+        return accounted
+    return 0
+
+
+def import_thunk_starts(gaps, text_rva, text, data_ranges):
+    """RVAs of consecutive 6-byte `FF 25 [rip+disp32]` import thunks targeting `data_ranges`
+    (`.rdata`/`_RDATA`/`.data`) inside uncovered ranges. Runs that fill the gap (apart from
+    padding bytes) are emitted so Ghidra can create proper `import-thunk` rows for them."""
+    if not data_ranges:
+        return []
+
+    def in_data(rva):
+        return any(lo <= rva < hi for lo, hi in data_ranges)
+
+    out = []
+    for a, b in gaps:
+        i = a - text_rva
+        end = b - text_rva
+        while i < end and text[i] in PADDING:
+            i += 1
+        found = []
+        while i + 6 <= end and text[i] == 0xFF and text[i + 1] == 0x25:
+            disp = struct.unpack_from('<i', text, i + 2)[0]
+            if not in_data(text_rva + i + 6 + disp):
+                break
+            found.append(text_rva + i)
+            i += 6
+        if found and not text[i:end].strip(PADDING):
+            out.extend(found)
+    return out
+
+
+def classify_residual_gaps(unexp_gaps, text_rva, text, pdata_begins=(), reloc_targets=()):
+    """Classify small residual non-padding, non-switch-table gaps into:
+    - `data_in_text`: referenced via RIP-relative `lea`/`mov`, no `.pdata`/DIR64/direct `E8`/`E9`
+    - `unreferenced`: zero `.pdata`, zero DIR64, zero direct `E8`/`E9`, zero RIP-relative refs
+    - `unexplained`: anything with code/pdata/reloc references or too many gaps to scan quickly
+    """
+    if not unexp_gaps or len(unexp_gaps) > 512:
+        return 0, 0
+    pdata = set(pdata_begins)
+    relocs = set(reloc_targets)
+    pages = {}
+    for a, b, rem in unexp_gaps:
+        for pg in range(a >> 12, ((b - 1) >> 12) + 1):
+            pages.setdefault(pg, []).append((a, b))
+
+    code_refs = set()
+    data_refs = set()
+    tlen = len(text)
+    for op in (b'\xe8', b'\xe9'):
+        pos = 0
+        while True:
+            idx = text.find(op, pos)
+            if idx < 0 or idx + 5 > tlen:
+                break
+            pos = idx + 1
+            tgt = text_rva + idx + 5 + struct.unpack_from('<i', text, idx + 1)[0]
+            for a, b in pages.get(tgt >> 12, ()):
+                if a <= tgt < b:
+                    code_refs.add((a, b))
+
+    for pat in (b'\x48\x8d', b'\x4c\x8d', b'\x48\x8b', b'\x4c\x8b'):
+        pos = 0
+        while True:
+            idx = text.find(pat, pos)
+            if idx < 0 or idx + 7 > tlen:
+                break
+            pos = idx + 1
+            if (text[idx + 2] & 0xC7) != 0x05:
+                continue
+            tgt = text_rva + idx + 7 + struct.unpack_from('<i', text, idx + 3)[0]
+            for a, b in pages.get(tgt >> 12, ()):
+                if a <= tgt < b:
+                    data_refs.add((a, b))
+
+    data_bytes = 0
+    unref_bytes = 0
+    for a, b, rem in unexp_gaps:
+        if any(a <= p < b for p in pdata) or any(a <= r < b for r in relocs) or (a, b) in code_refs:
+            continue
+        if (a, b) in data_refs:
+            data_bytes += rem
+        else:
+            unref_bytes += rem
+    return data_bytes, unref_bytes
+
+
+def reconcile(rows, bodies, text_rva, text, pdata_begins=(), reloc_targets=()):
     """(counts, gaps): the partition of .text (`text`, at rva `text_rva`) into bytes of rows,
-    padding and unexplained bytes. `bodies`: {rva: [(lo, hi)]} analysis body ranges. Rows that start
-    outside .text are counted apart and take no part."""
+    padding, verified switch tables, data-in-text, unreferenced bytes, and unexplained bytes.
+    `bodies`: {rva: [(lo, hi)]} analysis body ranges. Rows that start outside .text are counted
+    apart and take no part."""
     lo, hi = text_rva, text_rva + len(text)
-    inside = [r for r in rows if lo <= r['rva'] < hi]
+    inside = sorted((r for r in rows if lo <= r['rva'] < hi), key=lambda r: r['rva'])
     outside = [r for r in rows if not lo <= r['rva'] < hi]
+    rvas_sorted = [r['rva'] for r in inside]
     covered = merge_ranges((x for r in inside for x in row_ranges(r, bodies.get(r['rva']))), lo, hi)
     gaps = list(gaps_of(covered, lo, hi))
     row_bytes = sum(b - a for a, b in covered)
-    padding = sum(padding_bytes(text[a - lo:b - lo], a) for a, b in gaps)
-    unexplained = len(text) - row_bytes - padding
+    padding = 0
+    switch_bytes = 0
+    residual = []
+    for a, b in gaps:
+        blob = text[a - lo:b - lo]
+        pad = padding_bytes(blob, a)
+        padding += pad
+        rem = (b - a) - pad
+        if rem > 0:
+            idx = bisect.bisect_right(rvas_sorted, a) - 1
+            prev_rva = rvas_sorted[idx] if idx >= 0 else None
+            sw = switch_table_gap_bytes(blob, a, prev_rva)
+            if sw:
+                switch_bytes += sw
+                rem -= sw
+                if rem > 0:
+                    residual.append((a, b, rem))
+            else:
+                residual.append((a, b, rem))
+    data_in_text, unref_bytes = (
+        classify_residual_gaps(residual, text_rva, text, pdata_begins, reloc_targets)
+        if (pdata_begins or reloc_targets) else (0, 0)
+    )
+    unexplained = len(text) - row_bytes - padding - switch_bytes - data_in_text - unref_bytes
     return {'text_bytes': len(text), 'rows': len(inside), 'row_bytes': row_bytes, 'padding_bytes': padding,
-            'unexplained_bytes': unexplained,
+            'switch_table_bytes': switch_bytes, 'data_in_text_bytes': data_in_text,
+            'unreferenced_bytes': unref_bytes, 'unexplained_bytes': unexplained,
             'unexplained_fraction': round(unexplained / len(text), 6) if text else 0.0,
             'rows_outside_text': len(outside), 'rows_outside_text_bytes': sum(r['size'] or 0 for r in outside)}, gaps
 
 
 def reconcile_line(c):
-    return ('.text %d bytes = rows %d + padding %d + unexplained %d (%.3f%%); %d rows outside .text (%d bytes)'
-            % (c['text_bytes'], c['row_bytes'], c['padding_bytes'], c['unexplained_bytes'],
+    extra = ''
+    if c.get('switch_table_bytes') or c.get('data_in_text_bytes') or c.get('unreferenced_bytes'):
+        extra = (' + switch %d + data %d + unref %d'
+                 % (c.get('switch_table_bytes', 0), c.get('data_in_text_bytes', 0), c.get('unreferenced_bytes', 0)))
+    return ('.text %d bytes = rows %d + padding %d%s + unexplained %d (%.3f%%); %d rows outside .text (%d bytes)'
+            % (c['text_bytes'], c['row_bytes'], c['padding_bytes'], extra, c['unexplained_bytes'],
                100 * c['unexplained_fraction'], c['rows_outside_text'], c['rows_outside_text_bytes']))
 
 
@@ -808,9 +1005,10 @@ def chained_begins(img):
     return {begin for begin, _, unwind in img.pdata if ep.chain_root(img, begin, unwind) != begin}
 
 
-def candidate_starts(gaps, text_rva, text, pdata_begins, pointer_targets, chained=()):
+def candidate_starts(gaps, text_rva, text, pdata_begins, pointer_targets, chained=(), data_ranges=()):
     """[(rva, source)] of probably missed functions inside the uncovered ranges, strongest evidence
-    first: `pdata` (a .pdata begin), `reloc` (a DIR64 relocated pointer targets it), then two byte
+    first: `pdata` (a .pdata begin), `reloc` (a DIR64 relocated pointer targets it), `import-thunk`
+    (consecutive 6-byte `FF 25 [rip+disp32]` jumps targeting `data_ranges`), then two byte
     heuristics for a non-padding byte on a 16-byte boundary: `island` (right after an int3) and
     `adjacent` (right after a row that ends on the boundary, so no padding separates them). Both
     heuristics skip a start that opens with two image-relative pointers to code shortly before it,
@@ -829,6 +1027,7 @@ def candidate_starts(gaps, text_rva, text, pdata_begins, pointer_targets, chaine
         lo = max(text_rva, rva - SWITCH_REACH)
         return all(lo <= v < rva for v in struct.unpack_from('<II', text, i))
 
+    thunks = import_thunk_starts(gaps, text_rva, text, data_ranges)
     islands, adjacent = [], []
     for a, b in gaps:
         for rva in range((a + 15) & ~15, b, 16):
@@ -840,8 +1039,8 @@ def candidate_starts(gaps, text_rva, text, pdata_begins, pointer_targets, chaine
             elif rva == a:
                 adjacent.append(rva)
     out, seen = [], set(chained)
-    for source, found in (('pdata', pdata_begins), ('reloc', pointer_targets), ('island', islands),
-                          ('adjacent', adjacent)):
+    for source, found in (('pdata', pdata_begins), ('reloc', pointer_targets), ('import-thunk', thunks),
+                          ('island', islands), ('adjacent', adjacent)):
         for rva in sorted(set(found)):
             if rva not in seen and uncovered(rva) and text[rva - text_rva] not in PADDING:
                 seen.add(rva)
@@ -1393,16 +1592,19 @@ def build(cfg, ghidra_dir, out_dir, rerun_ghidra=False, rerun_disasm=False, cand
 
     t = time.monotonic()
     text_rva, text = text_section(img)
-    counts, gaps = reconcile(rows, {r: m['ranges'] for r, m in funcs.items()}, text_rva, text)
     reloc_targets = set(pointer_targets(img, base))
+    counts, gaps = reconcile(rows, {r: m['ranges'] for r, m in funcs.items()}, text_rva, text,
+                             pdata_begins=img.pdata_begins, reloc_targets=reloc_targets)
     for r in rows:
         if not text_rva <= r['rva'] < text_rva + len(text):
             r['outside_text'] = True
         if is_unreferenced(r, reloc_targets, referenced):
             r['unreferenced'] = True
     if candidates:
+        data_ranges = [(s.vaddr, s.vaddr + s.vsize)
+                       for s in img.pe.sections if s.name in ('.rdata', '_RDATA', '.data')]
         found = candidate_starts(gaps, text_rva, text, img.pdata_begins, reloc_targets,
-                                 chained_begins(img))
+                                 chained_begins(img), data_ranges=data_ranges)
         Path(candidates).parent.mkdir(parents=True, exist_ok=True)
         Path(candidates).write_text(''.join(f'{rva:#x} {source}\n' for rva, source in found))
     timing['reconcile_s'] = round(time.monotonic() - t, 1)
