@@ -70,7 +70,7 @@ public class ExportPack extends GhidraScript {
     // function, outside executable memory, mid-instruction or on defined data; when disassembly
     // conflicts with a stray run (`strayRun`), clear only that run's code units and retry, and
     // disassemble the run again if the retry fails too.
-    private Function createMissing(Address a, FunctionManager fm, Listing listing) throws Exception {
+    private Function createMissing(Address a, FunctionManager fm, Listing listing) {
         if (fm.getFunctionContaining(a) != null) return null;
         MemoryBlock block = currentProgram.getMemory().getBlock(a);
         if (block == null || !block.isExecute()) return null;
