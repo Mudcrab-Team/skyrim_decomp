@@ -355,6 +355,40 @@ class SubmitGuardTests(unittest.TestCase):
         self.assertEqual(code, contrib.OK)
         self.assertFalse(data['blockers'])
 
+    def test_stale_tools_offline_reports_tools_freshness_not_claim_lookup(self):
+        self.stale.side_effect = contrib.Offline('network down')
+        with self.assertRaisesRegex(contrib.Stop, r'1 blocker\(s\)'):
+            self.submit('toy-1')
+        log = '\n'.join(self.ctx.log)
+        self.assertIn('tools/ freshness not checked', log)
+        self.assertNotIn('GitHub claims not checked', log)
+        self.assertFalse(self.writes())
+
+    def test_offline_claim_lookup_deduplicates_gh_auth_login_hint(self):
+        self.gh.open_items.side_effect = contrib.Offline('run gh auth login first')
+        with self.assertRaisesRegex(contrib.Stop, r'1 blocker\(s\)'):
+            self.submit('toy-1')
+        log = '\n'.join(self.ctx.log)
+        self.assertEqual(log.count('gh auth login'), 1)
+
+    def test_stale_tools_remote_missing_or_local_empty_fails_closed(self):
+        self.stale.side_effect = STALE_TOOLS
+        self.upstream_tools = None
+        with self.assertRaisesRegex(contrib.Stop, r'1 blocker\(s\)'):
+            self.submit('toy-1')
+        self.ctx.log.clear()
+        self.upstream_tools = 'same'
+        self.local_tools = ''
+        with self.assertRaisesRegex(contrib.Stop, r'1 blocker\(s\)'):
+            self.submit('toy-1')
+
+    def test_offline_claim_lookup_with_dry_run_blocks_without_writing(self):
+        self.gh.open_items.side_effect = contrib.Offline('unavailable')
+        code, data, _ = self.submit('--dry-run', 'toy-1')
+        self.assertEqual(code, contrib.FAILED)
+        self.assertTrue(any('GitHub claims not checked' in b for b in data['blockers']))
+        self.assertFalse(self.writes())
+
     def test_update_failure_does_not_open_another_pr(self):
         self.failure = True
         with self.assertRaisesRegex(contrib.Stop, 'branch pushed, but updating PR #42 failed'):
