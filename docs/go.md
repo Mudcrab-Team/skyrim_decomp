@@ -131,6 +131,28 @@ what you ship, so the rest goes back to the pool:
 ./sr --json claim --trim <issue> --list shipped.txt   # an empty file releases the whole claim
 ```
 
+**Claim before you work, and link the claim from the PR.** Matching a function can take hours; the
+claim is what stops someone else spending those hours on the same function. So the rule is:
+
+- Every function in a PR must be covered by an open claim issue **you opened before the PR**, and the PR
+  description must link it with a `Claim: #<issue>` line. `submit` adds the line. It refuses to open
+  a PR when it cannot reach GitHub to look the claim up (without `gh auth login` the anonymous API quota
+  can run out; sign in, then submit again; never open the PR by hand without the line), when a function
+  has no claim of yours, and when your `tools/` is not the one on upstream `main` (an older copy may not
+  write the line at all). To update: `git fetch origin main && git merge origin/main`.
+- Single-function PRs (including the first-function walkthrough) only need the claim to be opened before
+  the PR — there is no waiting period. Multi-function PRs (2+ functions, or a hand-opened PR with no
+  generated claim block) require the claim to be **at least 15 minutes old** when the PR is opened.
+  Opening the claim and a multi-function PR together, or claiming after the PR, does not count.
+- A PR is not its own claim. The PR bot does not review a PR (opened after this rule, from #3214) without a
+  linked claim of its author that was open when the PR was opened and covers every function its changed
+  units define (and is old enough for multi-function PRs). A claim that closes after the PR opened, for
+  example when it lapses while the PR waits, still counts. It says so in its comment. If you opened the PR first, close it, claim, do the work and open a new PR;
+  adding a claim afterwards does not help because it is younger than the PR.
+- Already-accepted (`matched`) functions being corrected or updated do not need a claim (and `claim`
+  refuses them). In a mixed PR, only the non-matched functions count toward claim coverage and the
+  15-minute wait.
+
 A claim lapses 24 hours after your last activity on it. Once `submit` has opened the PR, the PR itself
 holds the functions it lists (its body carries a claim block) until it is merged or closed.
 
