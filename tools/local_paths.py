@@ -66,11 +66,34 @@ def main_checkout_local(root):
     """
     root = Path(root)
     try:
-        dotgit = root / '.git'
         if (not os.environ.get('GIT_DIR') and not os.environ.get('GIT_COMMON_DIR')
-                and dotgit.is_dir() and (dotgit / 'HEAD').is_file()
-                and not (dotgit / 'commondir').exists()):
-            return None
+                and not os.environ.get('GIT_CEILING_DIRECTORIES')):
+            resolved = root.resolve()
+            dotgit = None
+            for directory in (resolved, *resolved.parents):
+                candidate = directory / '.git'
+                if candidate.exists():
+                    dotgit = candidate
+                    break
+            if dotgit is None:
+                return None
+            if dotgit.is_dir() and (dotgit / 'HEAD').is_file() and not (dotgit / 'commondir').exists():
+                return None
+            if dotgit.is_file():
+                line = dotgit.read_text(encoding='utf-8').strip()
+                if line.startswith('gitdir:'):
+                    gitdir = Path(line[len('gitdir:'):].strip())
+                    if not gitdir.is_absolute():
+                        gitdir = (dotgit.parent / gitdir).resolve()
+                    common_file = gitdir / 'commondir'
+                    if common_file.is_file():
+                        common = Path(common_file.read_text(encoding='utf-8').strip())
+                        if not common.is_absolute():
+                            common = (gitdir / common).resolve()
+                        if common != gitdir:
+                            main = common.parent / '.local'
+                            return main.resolve() if main.is_dir() else None
+                        return None
         proc = subprocess.run(['git', 'rev-parse', '--path-format=absolute', '--git-common-dir', '--git-dir'],
                               cwd=root, capture_output=True, text=True, timeout=20)
     except (OSError, subprocess.SubprocessError):

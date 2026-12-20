@@ -123,6 +123,40 @@ class WorktreeFallbackTests(unittest.TestCase):
             with patch.object(Path, 'is_dir', side_effect=PermissionError('denied')):
                 self.assertIsNone(local_paths.main_checkout_local(repo))
 
+    def test_nongit_and_linked_worktree_file_skip_subprocess(self):
+        import local_paths
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            env = {'GIT_DIR': '', 'GIT_COMMON_DIR': '', 'GIT_CEILING_DIRECTORIES': ''}
+            with patch.dict('os.environ', env, clear=False):
+                # Non-git directory (no .git up to filesystem root) returns None without spawning git
+                nongit = root / 'plain'
+                nongit.mkdir()
+                with patch.object(local_paths.subprocess, 'run', side_effect=AssertionError('should not spawn git')):
+                    self.assertIsNone(local_paths.main_checkout_local(nongit))
+                # Linked worktree with `.git` file + `commondir` resolves main/.local without spawning git
+                main_git = root / 'main' / '.git'
+                wt_git = main_git / 'worktrees' / 'wt'
+                wt_git.mkdir(parents=True)
+                (main_git / 'HEAD').write_text('ref: refs/heads/main\n')
+                (wt_git / 'commondir').write_text('../..\n')
+                (root / 'main' / '.local').mkdir()
+                linked = root / 'wt'
+                linked.mkdir()
+                (linked / '.git').write_text(f'gitdir: {wt_git}\n')
+                with patch.object(local_paths.subprocess, 'run', side_effect=AssertionError('should not spawn git')):
+                    self.assertEqual(local_paths.main_checkout_local(linked), (root / 'main' / '.local').resolve())
+                    sub = linked / 'nested' / 'dir'
+                    sub.mkdir(parents=True)
+                    self.assertEqual(local_paths.main_checkout_local(sub), (root / 'main' / '.local').resolve())
+            # GIT_CEILING_DIRECTORIES bypasses fast path
+            with patch.dict('os.environ', {**env, 'GIT_CEILING_DIRECTORIES': str(root)}, clear=False):
+                with patch.object(local_paths.subprocess, 'run') as run:
+                    run.return_value.returncode = 1
+                    run.return_value.stdout = ''
+                    self.assertIsNone(local_paths.main_checkout_local(linked))
+                    run.assert_called_once()
+
 
 if __name__ == '__main__':
     unittest.main()
