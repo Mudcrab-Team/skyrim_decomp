@@ -16,7 +16,7 @@ import subprocess
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from lint_reconstruction import header_budget_problems, leading_comment  # noqa: E402
+from lint_reconstruction import gpl_spdx_problems, header_budget_problems, leading_comment, source_exposure_problems  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 SAFE = re.compile(r'reconstruction/[A-Za-z0-9_./+-]+')
@@ -46,7 +46,9 @@ def file_problems(name, new, old):
     if header == old_header:
         return []
     shown = name if SAFE.fullmatch(name) else 'reconstruction/<unprintable path>'
-    return header_budget_problems(shown, header, old_header)
+    return (header_budget_problems(shown, header, old_header)
+            + source_exposure_problems(shown, new, header)
+            + gpl_spdx_problems(shown, new, header))
 
 
 def check(root, base, head):

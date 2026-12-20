@@ -539,24 +539,35 @@ class CompactHeaderTests(LintTests):
         self.assertEqual(self.compact(HEADER.replace('#pragma once', labels + '#pragma once'), SOURCE + many), [])
 
     def test_sibling_pin_rejects_short_prefix(self):
-        self.assertTrue(lint.sibling_problems('a.h:1', 'momusdigital/fnv_decomp', '2b07cb3', 'CC0-1.0'))
-        self.assertEqual(lint.sibling_problems('a.h:1', 'momusdigital/fnv_decomp', '2b07cb3e', 'CC0-1.0'), [])
+        # Legacy mode keeps existing 7-char merged citations valid; strict mode rejects them.
+        self.assertEqual(lint.sibling_problems('a.h:1', 'momusdigital/fnv_decomp', '2b07cb3', 'CC0-1.0'), [])
+        self.assertTrue(lint.sibling_problems('a.h:1', 'momusdigital/fnv_decomp', '2b07cb3', 'CC0-1.0',
+                                              strict_pins=True))
+        self.assertEqual(lint.sibling_problems('a.h:1', 'momusdigital/fnv_decomp', '2b07cb3e', 'CC0-1.0',
+                                               strict_pins=True), [])
 
     def test_compact_checks_source_exposure_against_labels(self):
         sib = '// Foo: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)\n'
-        hdr = HEADER.replace('Source exposure: binary-analysis', 'Source exposure: binary-analysis')
-        probs = self.compact(header=hdr.replace('#pragma once', sib + '#pragma once'))
+        probs = self.compact(header=HEADER.replace('#pragma once', sib + '#pragma once'))
         self.assertTrue(any('Source exposure omits sibling' in p for p in probs))
         sym = '// Bar: SYMBOLS(tesv-2013-map)\n'
-        probs2 = self.compact(header=hdr.replace('#pragma once', sym + '#pragma once'))
+        probs2 = self.compact(header=HEADER.replace('#pragma once', sym + '#pragma once'))
         self.assertTrue(any('Source exposure omits symbol' in p for p in probs2))
-        ok = self.compact(header=hdr.replace('binary-analysis', 'mixed').replace('#pragma once', sib + sym + '#pragma once'))
+        ok = self.compact(header=HEADER.replace('binary-analysis', 'mixed').replace('#pragma once', sib + sym + '#pragma once'))
         self.assertFalse(any('Source exposure omits' in p for p in ok))
+        # Word-boundary check: "bitmap" must not satisfy "map" for SYMBOLS(...).
+        probs3 = self.compact(header=HEADER.replace('binary-analysis', 'binary-analysis bitmap').replace(
+            '#pragma once', sym + '#pragma once'))
+        self.assertTrue(any('Source exposure omits symbol' in p for p in probs3))
 
     def test_compact_requires_spdx_for_gpl_community_label(self):
         gpl = '// Widget, Get, value: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)\n'
         probs = self.compact(header=HEADER.replace('// Widget, Get, value: GUESS(low)\n', gpl))
         self.assertTrue(any('SPDX-License-Identifier: GPL-3.0' in p for p in probs))
+        # An MIT SPDX line must NOT satisfy a GPL-3.0 label.
+        mit_only = self.compact(header=HEADER.replace('// Widget, Get, value: GUESS(low)\n',
+                                                      f'// {lint.SPDX_MIT}\n' + gpl))
+        self.assertTrue(any('SPDX-License-Identifier: GPL-3.0' in p for p in mit_only))
         ok = self.compact(header=HEADER.replace('// Widget, Get, value: GUESS(low)\n',
                                                 '// SPDX-License-Identifier: GPL-3.0-only\n' + gpl))
         self.assertFalse(any('SPDX-License-Identifier: GPL-3.0' in p for p in ok))
