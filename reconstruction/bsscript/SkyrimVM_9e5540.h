@@ -11,8 +11,8 @@
 // SaveStatsRegistrations, WriteCount, WriteBuffer, cursor, writeBuffer, bufferedWrites, ReserveWrite, capacity, freeCount, entries: GUESS(low); Entry and its members other than QKey and QValue, ConstIterator members, ForEachResult enumerators
 // IHandleReaderWriter::ReadHandle, WriteHandle: SYMBOLS(tesv-2013-map); and their signatures
 // SaveFileHandleReaderWriter: CRASHLOGGER_PDB(59818@2026.10.24)
-// Label note -- TrackedStatsEventSaveFunctor and QSuccess (SYMBOLS(tesv-2013-map))
-// Label note -- TrackedStatsEventSaveFunctor data members (GUESS(low))
+// SkyrimVM: SYMBOLS(tesv-2013-map); TrackedStatsEventSaveFunctor and QSuccess
+// SkyrimVM: GUESS(low); TrackedStatsEventSaveFunctor data members
 #pragma once
 
 #include <cstddef>

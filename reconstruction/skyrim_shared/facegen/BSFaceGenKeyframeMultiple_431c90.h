@@ -7,7 +7,7 @@
 // values, count, isUpdated: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // timer: CRASHLOGGER_PDB(59818@2026.10.24); BSFaceGenKeyframe member at 0x0C
 // type: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); BSFaceGenKeyframe member at 0x08
-// Label note -- Unk_01 to Unk_0D (COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); placeholders that keep the vtable index of the call at 0x60)
+// BSFaceGenKeyframeMultiple: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); placeholders that keep the vtable index of the call at 0x60; Unk_01 to Unk_0D
 // Function431c90: GUESS(low); placeholder name, signature inferred from the listing
 #pragma once
 
