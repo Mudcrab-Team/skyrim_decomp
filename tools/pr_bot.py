@@ -3406,9 +3406,67 @@ class Bot:
         if problems:
             raise ClaimHold(claim_first_hold_text(problems))
 
-    def check_self_review(self, pr, state):
+    def is_comment_only_pr(self, pr, files=None):
+        """True when a PR only edits comments in existing reconstruction/ .h/.cpp files with unchanged claims.
+
+        Matches #3237: every changed file satisfies digest_v2.same_code(base, head, name), every changed unit
+        claims the same RVAs at head as at the merge base (rva_headers.claimed_rvas), no file is added or
+        deleted, and nothing outside reconstruction/ is touched. Only the author's self-review is skipped; the
+        bot still compares every function on its host, re-records stale records, and makes its one review.
+        """
+        from digest_v2 import same_code
+        number, head = pr['number'], pr['headRefOid']
+        files = self.changed_files(number) if files is None else files
+        if not files:
+            return False
+        for item in files:
+            name = item.get('filename', '')
+            if (item.get('status') != 'modified' or item.get('previous_filename')
+                    or '..' in Path(name).parts or not name.startswith(SCOPE_PREFIX)
+                    or not name.endswith(self_review.UNIT_SUFFIXES)):
+                return False
+        shown_cache = {}
+        with self.root_lock:
+            if self.run(['git', 'cat-file', '-e', head], check=False).returncode:
+                self.run(['git', 'fetch', '--quiet', 'origin', f'pull/{number}/head'])
+            merged = self.run(['git', 'merge-base', 'origin/main', head], check=False)
+            base = merged.stdout.decode().strip() if merged.returncode == 0 else ''
+            if not base:
+                return False
+            for item in files:
+                name = item['filename']
+                old = self.run(['git', 'show', f'{base}:{name}'], check=False)
+                new = self.run(['git', 'show', f'{head}:{name}'], check=False)
+                if old.returncode or new.returncode:
+                    return False
+                if not same_code(old.stdout, new.stdout, name):
+                    return False
+                shown_cache[(base, name)] = old.stdout
+                shown_cache[(head, name)] = new.stdout
+            for unit in self_review.changed_units(files):
+                stem = unit[:-4]
+                pair = []
+                for ref in (base, head):
+                    texts = []
+                    for suffix in self_review.UNIT_SUFFIXES:
+                        path = f'{stem}{suffix}'
+                        if (ref, path) in shown_cache:
+                            texts.append(shown_cache[(ref, path)].decode('utf-8', 'replace'))
+                        else:
+                            shown = self.run(['git', 'show', f'{ref}:{path}'], check=False)
+                            if shown.returncode == 0:
+                                shown_cache[(ref, path)] = shown.stdout
+                                texts.append(shown.stdout.decode('utf-8', 'replace'))
+                    pair.append(texts)
+                if rva_headers.claimed_rvas(pair[0]) != rva_headers.claimed_rvas(pair[1]):
+                    return False
+        return True
+
+    def check_self_review(self, pr, state, files=None):
         self.check_claim_first(pr, state)
         if self.config['require_self_review']:
+            if self.is_comment_only_pr(pr, files=files):
+                return
             verdict, review, notice = self.self_review_view(pr)
             if state.get('self_review_notice') != notice:
                 state.set('self_review_notice', notice)
@@ -5485,7 +5543,7 @@ class Bot:
         files = state.once('scope', lambda: self.changed_files(number))
         if any((f.get(field) or '').startswith(SCOPE_PREFIX)
                for f in files for field in ('filename', 'previous_filename')):
-            self.check_self_review(pr, state)
+            self.check_self_review(pr, state, files=files)
         if mapping_lane(files):
             return self.process_mapping(pr, state, files, started)
         if notes_lane(files):
@@ -7982,6 +8040,11 @@ def recheck_self_review(slots, gh, pr):
             state.drop('summary')
             gh.succeeded()
             print(f'{stamp()} pr {pr["number"]}: prior claim valid; queued for review', flush=True)
+            return
+        if slot.config['require_self_review'] and slot.is_comment_only_pr(pr):
+            state.drop('summary')
+            gh.succeeded()
+            print(f'{stamp()} pr {pr["number"]}: comment-only PR; self-review skipped, queued for review', flush=True)
             return
         verdict, _, notice = slot.self_review_view(pr)
         if verdict == 'ready':

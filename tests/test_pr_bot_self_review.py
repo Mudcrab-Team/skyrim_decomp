@@ -502,5 +502,102 @@ class RecheckLaneTests(unittest.TestCase):
         self.assertEqual(len(bot.comments), 1)
 
 
+class CommentOnlySelfReviewTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.work = Path(self.tmp.name)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def make_bot(self, files, blobs, rows=None):
+        bot = ReviewBot(self.work, rows or [], files=files)
+
+        def run(argv, **kwargs):
+            if argv[:3] == ['git', 'cat-file', '-e']:
+                return subprocess.CompletedProcess(argv, 0, b'', b'')
+            if argv[:3] == ['git', 'merge-base', 'origin/main']:
+                return subprocess.CompletedProcess(argv, 0, (BASE + '\n').encode(), b'')
+            if argv[:2] == ['git', 'show']:
+                spec = argv[2]
+                if spec in blobs:
+                    return subprocess.CompletedProcess(argv, 0, blobs[spec], b'')
+                return subprocess.CompletedProcess(argv, 128, b'', b'missing')
+            return ReviewBot.run(bot, argv, **kwargs)
+
+        bot.run = run
+        return bot
+
+    def test_comment_only_modified_reconstruction_skips_self_review(self):
+        name = 'reconstruction/a/B.cpp'
+        hdr = 'reconstruction/a/B.h'
+        files = [{'filename': name, 'status': 'modified'}]
+        blobs = {
+            f'{BASE}:{name}': b'// 0x1000 Foo\n// Source exposure: old\nint Foo() { return 1; }\n',
+            f'{HEAD}:{name}': b'// 0x1000 Foo\n// Source exposure: clean\nint Foo() { return 1; }\n',
+            f'{BASE}:{hdr}': b'#pragma once\nint Foo();\n',
+            f'{HEAD}:{hdr}': b'#pragma once\nint Foo();\n',
+        }
+        bot = self.make_bot(files, blobs)
+        self.assertTrue(bot.is_comment_only_pr(PR, files=files))
+        self.assertTrue(bot.attempt(PR)['merge'])
+        self.assertEqual(bot.lookups, 0)
+
+    def test_code_change_still_requires_self_review(self):
+        name = 'reconstruction/a/B.cpp'
+        files = [{'filename': name, 'status': 'modified'}]
+        blobs = {
+            f'{BASE}:{name}': b'// 0x1000 Foo\nint Foo() { return 1; }\n',
+            f'{HEAD}:{name}': b'// 0x1000 Foo\nint Foo() { return 2; }\n',
+        }
+        bot = self.make_bot(files, blobs)
+        self.assertFalse(bot.is_comment_only_pr(PR, files=files))
+        self.assertEqual(bot.attempt(PR)['blocked'], 'self-review')
+
+    def test_changed_rva_claim_in_comment_still_requires_self_review(self):
+        name = 'reconstruction/a/B.cpp'
+        files = [{'filename': name, 'status': 'modified'}]
+        blobs = {
+            f'{BASE}:{name}': b'// 0x1000 Foo\nint Foo() { return 1; }\n',
+            f'{HEAD}:{name}': b'// 0x2000 Foo\nint Foo() { return 1; }\n',
+        }
+        bot = self.make_bot(files, blobs)
+        self.assertFalse(bot.is_comment_only_pr(PR, files=files))
+        self.assertEqual(bot.attempt(PR)['blocked'], 'self-review')
+
+    def test_added_deleted_and_out_of_scope_files_do_not_skip(self):
+        name = 'reconstruction/a/B.cpp'
+        blobs = {
+            f'{BASE}:{name}': b'// old\nint Foo() { return 1; }\n',
+            f'{HEAD}:{name}': b'// new\nint Foo() { return 1; }\n',
+        }
+        for files in (
+            [{'filename': name, 'status': 'added'}],
+            [{'filename': name, 'status': 'removed'}],
+            [{'filename': name, 'status': 'modified'}, {'filename': 'docs/note.md', 'status': 'modified'}],
+            [{'filename': 'reconstruction/a/data.txt', 'status': 'modified'}],
+        ):
+            with self.subTest(files=files):
+                bot = self.make_bot(files, blobs)
+                self.assertFalse(bot.is_comment_only_pr(PR, files=files))
+
+    def test_recheck_clears_hold_for_comment_only_pr(self):
+        name = 'reconstruction/a/B.cpp'
+        files = [{'filename': name, 'status': 'modified'}]
+        blobs = {
+            f'{BASE}:{name}': b'// 0x1000 Foo\n// old\nint Foo() { return 1; }\n',
+            f'{HEAD}:{name}': b'// 0x1000 Foo\n// new\nint Foo() { return 1; }\n',
+        }
+        bot = self.make_bot(files, blobs)
+        state = pr_bot.State(bot.work / 'state', PR['number'], HEAD)
+        state.set('summary', dict(pr=PR['number'], head=HEAD, blocked='self-review', self_review='missing',
+                                  merge=False, verdicts={}))
+        slots = queue.Queue()
+        slots.put(bot)
+        pr_bot.recheck_self_review(slots, pr_bot.GhBackoff(),
+                                   dict(PR, baseRefName='main', isDraft=False, updatedAt='2026-12-20T00:00:00Z'))
+        self.assertFalse(pr_bot.awaiting_self_review(pr_bot.State(bot.work / 'state', PR['number'], HEAD)))
+
+
 if __name__ == '__main__':
     unittest.main()
