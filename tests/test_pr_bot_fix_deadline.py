@@ -292,6 +292,16 @@ class FixDeadline(Base):
         self.assertEqual(self.sweep(prs, now=DAY), [])
         self.assertEqual(len(self.gh.failures), 1)
         self.assertEqual(len(self.bot.said), said)
+        self.assertEqual(self.bot.held, set())  # the claim taken for the close is given back
+
+    def test_a_failed_notice_write_gives_the_claim_back(self):
+        pr = listing(72)
+        self.finish(pr, FINDING)
+        self.tell(pr, notice=False)
+        self.bot.say_fails = True
+        self.sweep([pr], now=0.0)
+        self.assertEqual(self.bot.held, set())
+        self.assertIsNone(self.state(pr).get('waiting'))
 
     def test_in_flight_claimed_and_dry_run_prs_are_left_alone(self):
         prs = [listing(n) for n in (80, 81)]

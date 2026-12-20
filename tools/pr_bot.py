@@ -8065,11 +8065,14 @@ def told_status(bot, pr):
 
 def deadline_write(bot, pr, body):
     """Write the sticky under this bot's claim on the PR, then give the claim back: the head only waits on its
-    author, so the claim would only hold the operator's cap (`release_idle_claims` does the same)."""
+    author, so the claim would only hold the operator's cap (`release_idle_claims` does the same). A failed write
+    gives it back too."""
     with bot.claim_pr(pr):
-        bot.say(pr['number'], body)
-    if bot.pr_claims is not None:
-        bot.pr_claims.release(pr['number'], missing_ok=True)
+        try:
+            bot.say(pr['number'], body)
+        finally:
+            if bot.pr_claims is not None:
+                bot.pr_claims.release(pr['number'], missing_ok=True)
 
 
 def start_deadline_clock(bot, pr, state, record, now):
@@ -8159,17 +8162,20 @@ def close_overdue_prs(bot, prs, directory, inflight, leak_policy, gh, now=None):
                 continue
             meta = dict(head=head, kind='closed-overdue', code=(bot.code_sha if bot.code_sha != 'unknown' else None))
             with bot.claim_pr(pr):
-                bot.run(['gh', 'pr', 'close', str(number), '-R', REPOSITORY], pr_number=number)
-                state.set('closed_overdue', now)
-                closed.append(number)
                 try:
-                    bot.say(number, sticky_body(head, OVERDUE_CLOSE_COMMENT + '\n\nThe status it waited on:\n\n'
-                                                + record['text'], meta=meta))
-                except (Stop, subprocess.SubprocessError, OSError, pr_claims.ClaimError) as exc:
-                    print(f'{stamp()} poll: PR #{number} closed past the fix deadline, but its sticky could not say '
-                          f'so ({exc})', file=sys.stderr, flush=True)
-            if bot.pr_claims is not None:
-                bot.pr_claims.release(number, missing_ok=True)
+                    bot.run(['gh', 'pr', 'close', str(number), '-R', REPOSITORY], pr_number=number)
+                    state.set('closed_overdue', now)
+                    closed.append(number)
+                    try:
+                        bot.say(number, sticky_body(head, OVERDUE_CLOSE_COMMENT + '\n\nThe status it waited on:\n\n'
+                                                    + record['text'], meta=meta))
+                    except (Stop, subprocess.SubprocessError, OSError, pr_claims.ClaimError) as exc:
+                        print(f'{stamp()} poll: PR #{number} closed past the fix deadline, but its sticky could not '
+                              f'say so ({exc})', file=sys.stderr, flush=True)
+                finally:
+                    # Given back whether or not the close went through; a failed close is tried again next tick.
+                    if bot.pr_claims is not None:
+                        bot.pr_claims.release(number, missing_ok=True)
         except pr_claims.ClaimError as exc:
             # Another bot host holds the PR (or this one is at its cap): it, or a later tick, writes or closes it.
             print(f'{stamp()} poll: PR #{number} waits on its author, but its claim is taken ({exc}); '

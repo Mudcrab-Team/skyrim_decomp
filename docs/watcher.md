@@ -23,7 +23,7 @@ The default cap is 10 open claims per operator. Set `SR_PR_CLAIM_LIMIT` to chang
 claim of a PR that only waits on its author, so the cap counts PRs that need work.
 Fix deadline: each poll, `close_overdue_prs` looks at every PR whose current head waits on its author with positive
 evidence of something to fix:
-- a rejected check (header, lint, notes or duplicate-RVA rejection);
+- a rejected check (a header, lint, notes, duplicate-RVA, RVA-header or function-count rejection);
 - a self-review or claim-link hold the author was told about, unless it names a claim issue the bot could not read;
 - a conflict the bot recorded (`CONFLICT_LOGIC` 3) as not being its own failure to merge main or push the merge;
 - a finished decision with no bot-side verdict at all and with a review finding (`fail:review`), a review-found leak,
