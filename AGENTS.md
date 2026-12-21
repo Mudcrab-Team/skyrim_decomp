@@ -117,8 +117,9 @@ or odd tool output it notices. Report each as one line with an estimated time co
 request in every subagent brief, and reads these lines first when results come back. If one step
 costs more than about 5 minutes per function, stop the batch and get it fixed. Contributors put the
 list under a "Bottlenecks" heading in the PR description, or file it as a `tooling.yml` issue
-(see [docs/contributing-agent.md](docs/contributing-agent.md), "Getting help"). Name problems by
-tool and step only, never with game bytes or disassembly.
+(see [docs/contributing-agent.md](docs/contributing-agent.md), "Getting help"). If the problem is in a
+project tool, check or doc and you can fix it, send a separate tooling PR: these are welcome from everyone
+(same guide, "Fix a tool"). Name problems by tool and step only, never with game bytes or disassembly.
 
 ## Ship bulk work in one go
 
