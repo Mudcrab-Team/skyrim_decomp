@@ -8,10 +8,16 @@
 // 0xee4350 NiStream::Save1
 // 0xee5ed0 NiStream::SaveHeader
 // 0xee9550 NiStream::~NiStream
-// 0xf55880 NiStream::Functionf55880
 #include "NiStream.h"
 
 #include <cstring>
+
+// Not compared: defined so that the compiler emits the vftable and, beside it, the
+// deleting destructor that is compared.
+NiStream::NiStream()
+{
+}
+
 // Unk_07: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 void NiStream::Unk_07()
 {
@@ -75,21 +81,6 @@ bool NiStream::Functionee4280(void** a_buffer, std::uint32_t* a_size)
     return saved;
 }
 
-// Functionf55880: GUESS(low)
-// Code origin: original reconstruction from the pinned image listing
-bool NiStream::Functionf55880(NiBinaryStream* a_out)
-{
-    NiStream stream;
-
-    // LoadFile argument: OBSERVED; the target forwards this pointer as the path argument, so the
-    // cast reproduces the image. It is not a real file path.
-    if (!stream.LoadFile(reinterpret_cast<const char*>(this))) {
-        return false;
-    }
-
-    return stream.Functionf55900(a_out);
-}
-
 // LoadObjectSizeTable: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Reads one size word per object in the object list into the size table and keeps the table's used
 // entry count in step with entries that become zero or leave zero.
@@ -122,11 +113,3 @@ bool NiStream::LoadObjectSizeTable()
 
     return true;
 }
-
-// Not compared: this constructor body exists so that the compiler emits the vftable and, beside
-// it, the deleting destructor that is compared in this unit. The default constructor is left to
-// its own translation unit (0xee3980), so compared callers reach it by a call.
-NiStream::NiStream(const NiStream&)
-{
-}
-

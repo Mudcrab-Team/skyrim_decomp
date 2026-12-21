@@ -226,9 +226,6 @@ class NiStream
 {
 public:
     NiStream();
-    // Not compared: the constructor whose body emits the vftable in this unit; the default
-    // constructor itself is left to its own translation unit (its body is at 0xee3980).
-    NiStream(const NiStream& a_other);
     virtual ~NiStream();  // compared: 0xee9550 (scalar deleting destructor; the listing calls the complete destructor)
 
     // unk01..unk0F: GUESS(low); placeholder slots, only their order matters
@@ -257,17 +254,6 @@ public:
 
     // Save3: GUESS(low); saves this stream to the file named by a_path.
     bool Save3(const char* a_path);  // compared: 0xee4140
-
-    // LoadFile: GUESS(low); the file-load entry at 0xee4030. It reads its argument as a
-    // NUL-terminated path.
-    // noinline: 0xf55880 calls it across an object-file boundary, so the image does not inline it
-    __declspec(noinline) bool LoadFile(const char* a_path);
-    // Functionf55900: GUESS(low); the stream-write entry at 0xf55900.
-    bool Functionf55900(NiBinaryStream* a_out);
-
-    // Functionf55880: GUESS(low); writes this stream out through a temporary copy, so the save
-    // does not disturb the state of the stream it was called on.
-    bool Functionf55880(NiBinaryStream* a_out);  // compared: 0xf55880
 
     // FreeLoadData: SYMBOLS(fnv-x360-pdb) SYMBOLS(fo4-pdb) SYMBOLS(tesv-2013-map)
     // FreeLoadData shape: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); reset the stream's
