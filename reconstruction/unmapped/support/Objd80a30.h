@@ -15,7 +15,7 @@ struct PtrAd80a30
     std::uint64_t unk18;  // 18
 };
 
-// Only what the code uses is declared.
+// Placeholder layout; the owner is not identified.
 class Objd80a30
 {
 public:

@@ -6,7 +6,7 @@
     {
       "category": "other",
       "tried": [
-        "the spellings recorded for 0x1107f0, whose code is the same"
+        "the spellings recorded for 0x1107f0"
       ],
       "still_differs": "None of the spellings tried compiles to the function in the image.",
       "suspected_cause": "Link-time code generation is suspected; a compile of one object file does not reproduce it.",

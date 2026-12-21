@@ -9,7 +9,7 @@ struct Member0_e297f0
 {
 };
 
-// The global is declared only here; it is defined in another unit of the game.
+// The global is declared only; its definition is not part of this unit.
 extern float g_unke297f0_0;
 
 void Calleee22ec0(Member0_e297f0*, std::uint64_t, std::uint64_t, float);

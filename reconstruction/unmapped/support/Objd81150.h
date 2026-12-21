@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: Stamped as a twin of matched 0x12175b0 (unmapped/support/Obj12175b0): source copied, names replaced by placeholders, and the values that differ set to this function's.
 // Objd81150, Firstd81150, Secondd81150, Functiond81150, a_object: GUESS(low) STANDIN; the original owner is not identified
+// unk00: GUESS(low) STANDIN; placeholder names
 #pragma once
 #include <cstddef>
 #include <cstdint>

@@ -1,6 +1,6 @@
 // Source exposure: mixed (community headers and CommonLibSSE-NG src/RE/G/GMemory.cpp, also in the included GFxSprite_d65440.h; the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: Stamped as a twin of matched 0xd65440 (thirdparty/scaleform/GFxSprite_d65440): source copied, names replaced by placeholders; the declarations that the included header of that unit provides are left out.
+// Code origin: Stamped as a twin of matched 0xd65440 (thirdparty/scaleform/GFxSprite_d65440): source copied, names replaced by placeholders; parts it does not use are left out.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // Adapted bodies: Ownerd501a0::Functiond501a0 is adapted from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GArrayDataBase.h:46 to 80 (GArrayDataBase::Reserve, MIT); GMemory::AllocAutoHeap, GMemory::Realloc and GMemory::Free follow src/RE/G/GMemory.cpp:47 to 74 there, and the GArrayDefaultPolicy accessors include/RE/G/GArrayDefaultPolicy.h:16 to 21 (MIT).
 // 0xd501a0 Ownerd501a0::Functiond501a0

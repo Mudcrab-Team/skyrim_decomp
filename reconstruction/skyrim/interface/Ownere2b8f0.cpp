@@ -6,9 +6,7 @@
 // CI hash: 0xe2b8f0 ?Functione2b8f0@Ownere2b8f0@@QEAAXPEBUUI_image3Source@@@Z
 #include "Ownere2b8f0.h"
 
-// Copies a 16-byte source record into this object: the first word goes to 64 and
-// the three floats go to 68, 6C and 70. Owner kept as the file's class: no vtable
-// store and no callee in the listing point to another owner.
+// Copies the tag and the three floats of the source record into this object.
 void Ownere2b8f0::Functione2b8f0(const UI_image3Source* a_src)
 {
     const float z = a_src->z0C;

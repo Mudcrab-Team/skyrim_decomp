@@ -6,6 +6,7 @@
 // unk00, unk08, tag64, x68, y6C, z70: GUESS(low) STANDIN
 // tag00, x04, y08, z0C: GUESS(low); declared in the included header
 #pragma once
+#include <cstddef>
 #include <cstdint>
 #include "UI_image3_15e7b50.h"
 

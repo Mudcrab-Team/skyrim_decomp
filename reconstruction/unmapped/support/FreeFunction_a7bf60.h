@@ -1,7 +1,8 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: Stamped as a twin of matched 0xa7bf80 (unmapped/support/FreeFunction_a7bf80): source copied, names replaced by placeholders, and the values that differ set to this function's.
+// Code origin: Stamped as a twin of matched 0xa7bf80 (unmapped/support/FreeFunction_a7bf80): source copied, names replaced by placeholders.
 // Nodea7bf60, Functiona7bf60: GUESS(low) STANDIN
+// a_self, unk00, unk0C, unk10, unk18, unk20: GUESS(low) STANDIN; placeholder names
 #pragma once
 #include <cstdint>
 

@@ -1,7 +1,8 @@
-// Source exposure: mixed (community headers; compared functions from the pinned image).
+// Source exposure: binary-analysis (the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: Stamped as a twin of matched 0x14ccb40 (unmapped/support/Function_14ccb40): source copied, names replaced by placeholders, and the values that differ set to this function's.
 // Function_59eb40, Function59eb40, Elem_59eb40, Alloc_59eb40, RemoveElements_ce0980: GUESS(low)
+// allocator, data, size, unk08: GUESS(low) STANDIN; placeholder names
 #pragma once
 #include <cstddef>
 #include <cstdint>

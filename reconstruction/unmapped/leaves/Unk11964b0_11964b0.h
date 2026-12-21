@@ -4,6 +4,7 @@
 // Unk11964b0: STANDIN GUESS(low)
 // Unk11964b0::Function11964b0: GUESS(low)
 // DispatchView11964b0, gDispatcher: GUESS(low)
+// Run, Unknown0, Unknown1, Unknown10, Unknown11, Unknown2, Unknown3, Unknown4, Unknown5, Unknown6, Unknown7, Unknown8, Unknown9: GUESS(low) STANDIN; placeholder names
 #pragma once
 #include <cstdint>
 #include <cstddef>
@@ -22,7 +23,7 @@ virtual void Unknown10();
 virtual void Unknown11();
 virtual void Run(); };
 
-// The global is declared only here; it is defined in another unit of the game.
+// The global is declared only; its definition is not part of this unit.
 extern DispatchView11964b0* gDispatcher;
 
 class Unk11964b0

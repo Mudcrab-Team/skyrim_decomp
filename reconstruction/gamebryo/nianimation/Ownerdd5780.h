@@ -1,11 +1,12 @@
 // Source exposure: mixed (pinned image and cited public declarations; community declarations).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: Stamped as a twin of matched 0xf659a0 (gamebryo/nianimation/NiPathInterpolator_f657d0): source copied, names replaced by placeholders; the declarations that the included header of that unit provides are left out.
+// Code origin: Stamped as a twin of matched 0xf659a0 (gamebryo/nianimation/NiPathInterpolator_f657d0): source copied, names replaced by placeholders, and the values that differ set to this function's; parts it does not use are left out.
 // NiCloningProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Functiondd5780, GuaranteeFloatTimeRange_dd5780, Ownerdd5780: GUESS(low) STANDIN
 // NiKeyBasedInterpolator, GetKeyCount, GetKeyType, GetKeyContent, GetKeyArray, GetKeyStride, ProcessClone, positionData, percentData: GUESS(low) STANDIN
 // KeyContent, KeyType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the included header
 // TrackKeyData: STANDIN GUESS(low); declared in the included header
+// unk18: GUESS(low) STANDIN; placeholder names
 #pragma once
 #include <cstdint>
 #include "NiPathInterpolator_f657d0.h"

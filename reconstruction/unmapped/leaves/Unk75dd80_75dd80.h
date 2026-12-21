@@ -8,7 +8,7 @@
 #include <cstdint>
 #include <cstddef>
 
-// The global is declared only here; it is defined in another unit of the game.
+// The global is declared only; its definition is not part of this unit.
 extern std::uint8_t gFlag75dd80;
 
 class Unk75dd80

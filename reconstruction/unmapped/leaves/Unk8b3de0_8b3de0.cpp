@@ -4,6 +4,7 @@
 // Unk8b3de0: GUESS(low)
 // Unk8b3de0::Function8b3de0: GUESS(low)
 // Unk8b3de0::unkD8: GUESS(low)
+// Adapted bodies: none.
 // 0x8b3de0 Unk8b3de0::Function8b3de0
 // CI hash: 0x8b3de0 ?Function8b3de0@Unk8b3de0@@QEAA_NXZ
 #include "Unk8b3de0_8b3de0.h"

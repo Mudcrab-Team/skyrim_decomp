@@ -1,6 +1,7 @@
 // Source exposure: mixed (pinned image and cited public declarations; community declarations).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: Stamped as a twin of matched 0xf659a0 (gamebryo/nianimation/NiPathInterpolator_f657d0): source copied, names replaced by placeholders; the declarations that the included header of that unit provides are left out.
+// Code origin: Stamped as a twin of matched 0xf659a0 (gamebryo/nianimation/NiPathInterpolator_f657d0): source copied, names replaced by placeholders, and the values that differ set to this function's; parts it does not use are left out.
+// Adapted bodies: none.
 // 0xdd5780 Ownerdd5780::Functiondd5780
 // CI hash: 0xdd5780 ?Functiondd5780@Ownerdd5780@@QEAAXMM@Z
 #include "Ownerdd5780.h"

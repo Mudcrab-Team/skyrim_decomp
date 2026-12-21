@@ -5,7 +5,7 @@
 #pragma once
 #include <cstdint>
 
-// The global is declared only here; it is defined in another unit of the game.
+// The global is declared only; its definition is not part of this unit.
 extern std::uint64_t g_unka25460_0;
 
 void Callee15a743c(std::uint64_t, std::uint32_t);

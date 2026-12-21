@@ -1,6 +1,6 @@
 // Source exposure: mixed (community headers and CommonLibSSE-NG src/RE/G/GMemory.cpp, also in the included GFxSprite_d65440.h; the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: Stamped as a twin of matched 0xd65440 (thirdparty/scaleform/GFxSprite_d65440): source copied, names replaced by placeholders; the declarations that the included header of that unit provides are left out.
+// Code origin: Stamped as a twin of matched 0xd65440 (thirdparty/scaleform/GFxSprite_d65440): source copied, names replaced by placeholders; parts it does not use are left out.
 // GArrayDefaultPolicy: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial copy holding only the capacity member and accessors, no constructors
 // UPInt: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GArrayDataBase::data, GArrayDataBase::size, GArrayDataBase::policy, GArrayDataBase::a_heapAddr, GArrayDataBase::a_newCapacity: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the NG names, used here for the same method, members and parameters

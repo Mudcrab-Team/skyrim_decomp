@@ -6,7 +6,7 @@
 // CI hash: 0x7419f0 ?Function7419f0@Obj7419f0@@QEAAXE@Z
 #include "Obj7419f0.h"
 
-// Replaces a flag bit of unkBEC with the corresponding bit taken from a_arg1.
+// Clears a flag bit of unkBEC, then ORs in a_arg1 shifted to that bit.
 void Obj7419f0::Function7419f0(std::uint8_t a_arg1)
 {
     unkBEC &= ~4;

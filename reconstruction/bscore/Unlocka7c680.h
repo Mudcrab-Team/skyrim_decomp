@@ -3,6 +3,8 @@
 // Code origin: Stamped as a twin of matched 0x5f2120 (bscore/Unlock5f2120): source copied, names replaced by placeholders.
 // Unlocka7c680: GUESS(low) STANDIN; original owner is unknown
 // Functiona7c680: GUESS(low); provisional entry name
+// section: GUESS(low) STANDIN; placeholder names
+// LeaveCriticalSection: OBSERVED; a Win32 import of the image
 #pragma once
 #include <cstdint>
 #include <cstddef>

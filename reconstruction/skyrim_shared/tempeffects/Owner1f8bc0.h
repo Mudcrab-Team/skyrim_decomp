@@ -5,6 +5,7 @@
 // Function1f8bc0, Owner1f8bc0: GUESS(low) STANDIN
 // attachRoot, unk08: GUESS(low) STANDIN
 #pragma once
+#include <cstddef>
 #include "RefAttachTechniqueInput_5c3130.h"
 
 struct Owner1f8bc0 {

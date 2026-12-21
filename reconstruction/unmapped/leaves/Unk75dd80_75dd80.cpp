@@ -4,11 +4,12 @@
 // Unk75dd80: STANDIN GUESS(low)
 // Unk75dd80::Function75dd80: GUESS(low)
 // gFlag75dd80: GUESS(low)
+// Adapted bodies: none.
 // 0x75dd80 Unk75dd80::Function75dd80
 // CI hash: 0x75dd80 ?Function75dd80@Unk75dd80@@QEAAXE@Z
 #include "Unk75dd80_75dd80.h"
 
-// Read or update the stored values.
+// Stores value in gFlag75dd80.
 void Unk75dd80::Function75dd80(std::uint8_t value)
 {
     gFlag75dd80 = value;

@@ -12,5 +12,5 @@ class Owner117d890
 public:
     virtual void* Slot2() const;
     std::uint8_t unk08[344];
-    void* member;
+    void* member;  // 160
 };

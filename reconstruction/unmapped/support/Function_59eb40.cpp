@@ -1,11 +1,12 @@
-// Source exposure: mixed (community headers; compared functions from the pinned image).
+// Source exposure: binary-analysis (the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: Stamped as a twin of matched 0x14ccb40 (unmapped/support/Function_14ccb40): source copied, names replaced by placeholders, and the values that differ set to this function's.
+// Adapted bodies: none.
 // 0x59eb40 Function_59eb40::Function59eb40
 // CI hash: 0x59eb40 ?Function59eb40@Function_59eb40@@QEAAXII@Z
 #include "Function_59eb40.h"
 
-// guess: same compiled code as exemplar 0x14ccb40 apart from relocated fields; its role here is not established.
+// Destroys a_count elements from a_index and closes the gap, or destroys them all and clears size when a_count equals size.
 void Function_59eb40::Function59eb40(std::uint32_t a_index, std::uint32_t a_count)
 {
     const std::uint32_t curSize = size;

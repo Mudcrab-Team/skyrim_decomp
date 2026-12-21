@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: Stamped as a twin of matched 0xed5450 (unmapped/support/Objed5450): source copied, names replaced by placeholders; declarations added where its code needs them; parts it does not use are left out.
 // Objd17930, Objd17930::Functiond17930, Objd17930::unk00, Objd17930::unk08, Objd17930::unk10, Objd17930::unk18, Objd17930::unk20, Objd17930::unk28, Objd17930::unk30, Objd17930::unk38, Objd17930::unk40, Objd17930::unk48, Objd17930::unk50, Objd17930::unk58, Objd17930::unk60, PtrAd17930, PtrAd17930::unk00, PtrAd17930::unk08, PtrAd17930::unk10, PtrAd17930::unk18, Member0_d17930, PtrAd17930::unk20: GUESS(low) STANDIN; the owner class and the fields are not identified, only the moves the function makes
+// Vfunc00, Vfunc01, Vfunc02, Vfunc03, Vfunc04, Vfunc05, Vfunc06, Vfunc07: GUESS(low) STANDIN; placeholder names
 #pragma once
 #include <cstdint>
 

@@ -4,6 +4,7 @@
 // Unk11964b0: STANDIN GUESS(low)
 // Unk11964b0::Function11964b0: GUESS(low)
 // gDispatcher: GUESS(low)
+// Adapted bodies: none.
 // 0x11964b0 Unk11964b0::Function11964b0
 // CI hash: 0x11964b0 ?Function11964b0@Unk11964b0@@SAXXZ
 #include "Unk11964b0_11964b0.h"

@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: Stamped as a twin of matched 0xe81210 (unmapped/support/Function_e81210): source copied, names replaced by placeholders, and the values that differ set to this function's.
 // Function_e813c0, Functione813c0, Alloc_e813c0, g_alloc_e813c0, unk00, size, cap, data: GUESS(low)
+// Allocate, Reallocate, Slot00, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09: GUESS(low) STANDIN; placeholder names
 #pragma once
 #include <cstdint>
 #include <cstddef>
@@ -22,7 +23,7 @@ struct Alloc_e813c0
     virtual void* Reallocate(void* a_ptr, std::size_t a_size);
 };
 
-// The global is declared only here; it is defined in another unit of the game.
+// The global is declared only; its definition is not part of this unit.
 extern Alloc_e813c0* g_alloc_e813c0;
 
 class Function_e813c0

@@ -6,8 +6,7 @@
 // CI hash: 0x1418630 ?Function1418630@Owner1418630@@QEBAPEAVTESFile1e2bb0@@XZ
 #include "Owner1418630.h"
 
-// Owned by Owner1418630 rather than BGSLocation: forwards Owner1418630::sourceFiles at offset 0x10
-// to TESFileContainer::GetMaster(false) to return the form's master file.
+// Returns the master file that GetMaster(false) gives for sourceFiles.
 TESFile1e2bb0* Owner1418630::Function1418630() const
 {
     return sourceFiles.GetMaster(false);

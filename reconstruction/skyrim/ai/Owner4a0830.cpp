@@ -1,6 +1,6 @@
 // Source exposure: mixed (community headers; the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: Stamped as a twin of matched 0x49eb10 (skyrim/ai/TESAmbushPackageData_49eb10): source copied, names replaced by placeholders; the declarations that the included header of that unit provides are left out.
+// Code origin: Stamped as a twin of matched 0x49eb10 (skyrim/ai/TESAmbushPackageData_49eb10): source copied, names replaced by placeholders; parts it does not use are left out.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // Adapted bodies: none
 // 0x4a0830 Owner4a0830::Function4a0830

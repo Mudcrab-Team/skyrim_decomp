@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: Stamped as a twin of matched 0x1048940 (unmapped/support/Obj1048940): source copied, names replaced by placeholders, and the values that differ set to this function's.
 // Obj109aa00, Target109aa00, Function109aa00, Callee109aa00, target, a_target: GUESS(low) STANDIN; the original owner is not identified
+// unk00: GUESS(low) STANDIN; placeholder names
 #pragma once
 #include <cstddef>
 #include <cstdint>

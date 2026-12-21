@@ -6,7 +6,7 @@
 // CI hash: 0xe813c0 ?Functione813c0@Function_e813c0@@QEAAX_K@Z
 #include "Function_e813c0.h"
 
-// guess: same compiled code as exemplar 0xe81210 apart from relocated fields; its role here is not established.
+// Grows the pointer array by a fixed step when a_index reaches the capacity, allocates a new block into data[a_index] and increments size.
 void Function_e813c0::Functione813c0(std::uint64_t a_index)
 {
     std::uint32_t tag;

@@ -1,15 +1,16 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: Stamped as a twin of matched 0xd360f0 (thirdparty/scaleform/GFxASCharacter_d360f0): source copied, names replaced by placeholders, and the values that differ set to this function's; parts it does not use are left out.
+// Code origin: Stamped as a twin of matched 0xd360f0 (thirdparty/scaleform/GFxASCharacter_d360f0): source copied, names replaced by placeholders, and the values that differ set to this function's.
 // Functiond33950, Ownerd33950: GUESS(low) STANDIN
 #pragma once
+#include <cstddef>
 #include <cstdint>
 #include "GFxASCharacter_d360f0.h"
 
 class Ownerd33950
 {
 public:
-    std::uint8_t Functiond33950() const;  // 0xd360f0
+    std::uint8_t Functiond33950() const;  // 0xd33950
 
     // Members below are laid out only as far as this function needs.
     std::uint64_t unk00;

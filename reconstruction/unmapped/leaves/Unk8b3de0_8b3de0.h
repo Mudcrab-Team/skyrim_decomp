@@ -4,6 +4,7 @@
 // Unk8b3de0: GUESS(low)
 // Unk8b3de0::Function8b3de0: GUESS(low)
 // Unk8b3de0::unkD8: GUESS(low)
+// unknown00: GUESS(low) STANDIN; placeholder names
 #pragma once
 #include <cstdint>
 #include <cstddef>

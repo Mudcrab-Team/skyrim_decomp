@@ -7,6 +7,7 @@
 // variables, unk00: GUESS(low) STANDIN
 // BSSimpleList::DropHead, BSSimpleList::HoldsNothing, Script::VariableList, value: GUESS(low); declared in the included header
 #pragma once
+#include <cstddef>
 #include <cstdint>
 #include "Script_346630.h"
 

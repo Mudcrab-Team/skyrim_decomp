@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: Stamped as a twin of matched 0xd990a0 (thirdparty/scaleform/GFxEditTextCharacter_d990a0): source copied, names replaced by placeholders; declarations added where its code needs them; parts it does not use are left out.
 // UPInt: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GArrayDefaultPolicy: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial copy holding only the capacity member and accessors
+// GArrayDefaultPolicy: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the included header
 // a_heapAddr, a_newCapacity: GUESS(low)
 // Elementddb0f0: STANDIN GUESS(low); placeholder layouts holding only what Reserve touches
 // Functionddb0f0, Ownerddb0f0: GUESS(low) STANDIN

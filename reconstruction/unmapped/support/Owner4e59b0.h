@@ -1,11 +1,12 @@
 // Source exposure: mixed (executable RTTI; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: Stamped as a twin of matched 0x4de6d0 (unmapped/support/BSPathfindingTemporary_4de6d0): source copied, names replaced by placeholders.
+// Code origin: Stamped as a twin of matched 0x4de6d0 (unmapped/support/BSPathfindingTemporary_4de6d0): source copied, names replaced by placeholders; parts it does not use are left out.
 // Adapted bodies: none
 // Owner4e59b0: GUESS(low) STANDIN
 // refCount: GUESS(low) STANDIN
 // Helper4e3290: GUESS(low); declared in the included header
 #pragma once
+#include <cstddef>
 #include <cstdint>
 #include "BSPathfindingTemporary_4de6d0.h"
 #include <intrin.h>

@@ -7,6 +7,7 @@
 // TESFile1e2bb0: GUESS(low); declared in an included header
 // GetMaster: GUESS(low); declared in the included header
 #pragma once
+#include <cstddef>
 #include <cstdint>
 #include "BGSLocation_1e5b10.h"
 
