@@ -5,6 +5,7 @@
 // 0x3aa560 BGSScene::~BGSScene
 
 // 0x3a9420 BGSScene::Function3a9420
+// CI hash: 0x3a9420 ?Function3a9420@BGSScene@@QEAAXXZ
 // 0x3a93c0 BGSScene::Function3a93c0
 // CI hash: 0x3a93c0 ?Function3a93c0@BGSScene@@QEAAX_N@Z
 // 0x3a7630 BGSScene::Function3a7630

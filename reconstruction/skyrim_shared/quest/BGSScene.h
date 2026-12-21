@@ -28,8 +28,6 @@ public:
     virtual void unk08();       // 08
     virtual void unk09();       // 09
     virtual void unk0A();       // 0A
-    virtual void unk0B();       // 0B
-
     virtual void unk0B(BGSLoadFormBuffer* a_buf);  // 0B
     virtual void unk0C();       // 0C
     virtual void unk0D();       // 0D
