@@ -1148,7 +1148,7 @@ class GitHub:
                                                 timeout=20).returncode == 0
                 self._gh = exe if ok else False
                 if not ok:
-                    self.ctx.say('GitHub: run gh auth login for automatic claims and higher API quota; browser/manual submission remains available.')
+                    self.ctx.say('GitHub: run gh auth login for automatic claims and higher API quota; without it the claim checks use the small anonymous quota.')
         return self._gh or None
 
     def api(self, path):
@@ -1501,6 +1501,16 @@ def task_files(ctx):
     return out
 
 
+def task_unit_claims(ctx, task, rva):
+    """Whether the task's compiled unit (with its header) exists here and still claims `rva`."""
+    unit = ctx.repo / task['compiled']
+    if not unit.is_file():
+        return False
+    header = unit.with_suffix('.h')
+    texts = [p.read_text(encoding='utf-8-sig', errors='replace') for p in (unit, header) if p.is_file()]
+    return rva in rva_headers.claimed_rvas(texts)
+
+
 def load_task(ctx, ident=None, pick_current=False):
     """The contributor task named by id, RVA or unit; the only one when none is named (with
     `pick_current`, the current one when several exist)."""
@@ -1518,10 +1528,22 @@ def load_task(ctx, ident=None, pick_current=False):
         pick = real or loaded
     if not pick:
         raise Stop(USAGE, 'no contributor task' + (f' for {ident}' if ident else ''), f'{ctx.cli} start 0x<rva>')
+    if len(pick) > 1 and ident and rva is not None:
+        # An RVA can sit in two tasks (a consolidation copied it into another unit); the task started for it is
+        # named after it, so that one is meant (#2160) while its unit still claims the RVA. A consolidation that
+        # moved the function leaves that task stale, so then it stays a tie; the choice is always said.
+        named = [(d, t) for d, t in pick if d.name.endswith(f'-{rva:x}') and task_unit_claims(ctx, t, rva)]
+        if len(named) == 1:
+            others = ', '.join(d.name for d, _ in pick if d != named[0][0])
+            ctx.say(f'using task {named[0][0].name} for 0x{rva:x}; also in {others} (name a task to use another)')
+            pick = named
     if len(pick) > 1:
         if pick_current and not ident:
             return pick_current_task(ctx, pick)
-        raise Stop(USAGE, 'several tasks: name one (' + ', '.join(d.name for d, _ in pick) + ')')
+        # Say that nothing ran: a verify loop read this exit as a failed compare of the RVA (#2160).
+        raise Stop(USAGE, 'nothing was run: several tasks fit' + (f' {ident}' if ident else '') + '; name one ('
+                   + ', '.join(d.name for d, _ in pick) + ')',
+                   f'rerun the same command with the task name, for example {pick[0][0].name}')
     return pick[0]
 
 
@@ -2733,6 +2755,7 @@ def cmd_claim(ctx, args):
                                 for a, b in entries[offset:offset + 500])
             gh.comment(it['number'], f'Taking over overlapping functions after 24 hours without activity. '
                        f'New claim: #{issue_number(urls[0])}.\n' + markers)
+    ctx.say('claims policy: ' + batch_claims.CLAIM_RULES)
     return OK, {**{'rva': f'0x{first:x}', 'claim': urls[0], 'claims': urls}, **extra}, f'{ctx.cli} start 0x{first:x}'
 
 
@@ -4215,6 +4238,11 @@ def check_dependents(ctx, changes, head, problems, warnings):
         return None
     for row in result['functions']:
         if row['result'] == 'hash-match':
+            if row.get('re_recorded'):
+                warnings.append(
+                    f'dependent recheck {row["rva"]} {row["name"] or ""} in {row["unit"]}: '
+                    f'symbol re-recorded ({row["old_symbol"]} -> {row["new_symbol"]}); '
+                    'name this function in the PR description (#2266)')
             continue
         line = (f'dependent recheck {row["rva"]} {row["name"] or ""} in {row["unit"]}: '
                 f'{row["reason"]} after editing {", ".join(row["includes"])}')
@@ -4349,8 +4377,9 @@ def submit_preflight(ctx, push, internal=False):
             actions.append('git config user.' + field + ' <your-' + field + '>')
     authenticated = bool(ctx.github().gh())
     if not authenticated:
-        actions.append('gh auth login (recommended for claims, API quota and automatic PR creation); '
-                       'or configure Git push credentials and use the browser PR link')
+        actions.append('gh auth login (recommended for claims, API quota and automatic PR creation). Without it, '
+                       'submit reads the claim list anonymously and refuses if that quota runs out; the PR itself '
+                       'can still be opened from the browser PR link after a Git push')
     return dict(fork_remote=None if internal else push, fork_owner=None if internal else owner,
                 head_repo=head_repo,
                 push_remote=push, internal=internal, authenticated=authenticated, git_push_auth='not-checked',
@@ -4381,7 +4410,8 @@ def pr_body(ctx, task, summary, args, labels, origin, claim_numbers=()):
     }
     for k, v in fields.items():
         template = template.replace('{{' + k + '}}', v)
-    # An open pull request holds its functions until it is merged or closed (claims.live). The title names only
+    # An open pull request holds its functions until it is merged or closed (claims.live; the bot closes one left
+    # waiting on its author for 24 hours, claims.CLAIM_RULES). The title names only
     # the count and the class (submission_title), so the addresses go in a claim block that claims.parse_issue
     # reads; without it the PR would hold nothing and its claim issue would lapse under it.
     # It goes before the provenance section, inside the part submission_body marks as generated, so
@@ -4496,6 +4526,30 @@ def submit_branch(ctx, allow_default=False):
     return ref.removeprefix('refs/heads/')
 
 
+def stale_tools(ctx, up=None):
+    """A blocker when this clone's tools/ is not upstream main's, else ''. Raises Offline.
+
+    PR #3230 was opened from a clone 12 commits behind main, from before submit wrote the `Claim:` line
+    (#3213), so its PR had no line and the bot held it. One API call compares the committed tools/ tree,
+    and local edits under tools/ count as a difference too.
+    """
+    gh = ctx.github()
+    remote = next((e.get('sha') for e in gh.api(f'repos/{gh.repo}/git/trees/main').get('tree') or []
+                   if e.get('path') == 'tools' and e.get('type') == 'tree'), None)
+    local = git(ctx, 'rev-parse', '--verify', '--quiet', 'HEAD:tools', check=False)
+    edited = ctx.run(['git', 'diff', '--quiet', 'HEAD', '--', 'tools'], cwd=ctx.repo,
+                     capture_output=True).returncode == 1
+    if remote and local == remote and not edited:
+        return ''
+    if edited and remote and local == remote:
+        return ('tools/ has local edits, so this submit may miss rules the PR bot applies. '
+                'Revert or stash them, then run submit again: git restore --staged --worktree tools')
+    update = (f'git fetch {up} main && git merge {up}/main'
+              if up else f'git remote add upstream https://github.com/{gh.repo}.git && git fetch upstream main && git merge upstream/main')
+    return (f'tools/ differs from {gh.repo} main' + (' (local edits under tools/)' if edited else '')
+            + f', so this submit may miss rules the PR bot applies. Update, then run submit again: {update}')
+
+
 def cmd_submit(ctx, args):
     branch = submit_branch(ctx, getattr(args, 'internal_allow_default_branch', False))
     if getattr(args, 'notes_only', False):
@@ -4539,6 +4593,27 @@ def cmd_submit(ctx, args):
     for item in reconfirmation:
         warnings.append(f'{item["file"]}:1: {item["rva"]}: {item["status"]}')
     claim_numbers = set()
+    if not internal:
+        try:
+            stale = stale_tools(ctx, up=up)
+            if stale:
+                blockers.append(stale)
+        except Offline as exc:
+            hint = '' if 'gh auth login' in str(exc) else ' (gh auth login gives more API quota than anonymous access)'
+            blockers.append(f'tools/ freshness not checked: {exc}; restore GitHub access{hint} and run submit again')
+    unmatched_fns = []
+    if not internal:
+        fns = [f for _d, t_ in picked for f in t_['functions']]
+        matched_rvas = set()
+        try:
+            target_build = json.loads((ctx.repo / 'builds/target.json').read_text())['build_id']
+            progress = json.loads((ctx.repo / 'data/progress.json').read_text())
+            matched_rvas = {fn['rva'] for fn in progress.get('functions') or ()
+                            if fn.get('build_id') == target_build and fn.get('status') == 'matched'
+                            and isinstance(fn.get('rva'), int)}
+        except (OSError, ValueError, KeyError):
+            matched_rvas = set()
+        unmatched_fns = [f for f in fns if parse_rva(f['rva']) not in matched_rvas]
     try:
         open_items = ctx.github().open_items(refresh=True)
         me = ctx.github().user()
@@ -4554,12 +4629,11 @@ def cmd_submit(ctx, args):
         # Single-function submits only need the claim to exist first; multi-function submits need it
         # at least CLAIM_MIN_AGE old so a claim and batch PR cannot be opened together.
         if not internal:
-            fns = [f for _d, t_ in picked for f in t_['functions']]
-            need_age = batch_claims.effective_min_age(len({parse_rva(fn['rva']) for fn in fns}))
+            need_age = batch_claims.effective_min_age(len({parse_rva(fn['rva']) for fn in unmatched_fns}))
             need_min = int(need_age.total_seconds() // 60)
             me_key = (me or '').casefold()
             now = datetime.now(timezone.utc)
-            for fn in fns:
+            for fn in unmatched_fns:
                 rva = parse_rva(fn['rva'])
                 prior = []
                 for i in open_items.get(rva, []):
@@ -4578,7 +4652,14 @@ def cmd_submit(ctx, args):
                 else:
                     claim_numbers.update(i['number'] for i in prior)
     except Offline as exc:
-        warnings.append(f'GitHub claims not checked: {exc}; the PR bot still requires a prior claim')
+        if internal or not unmatched_fns:
+            warnings.append(f'GitHub claims not checked: {exc}')
+        else:
+            # Without the lookup the body would carry no `Claim: #<issue>` line, and the bot holds such a PR
+            # unreviewed. Refuse rather than open it.
+            hint = '' if 'gh auth login' in str(exc) else ' (gh auth login gives more API quota than anonymous access)'
+            blockers.append(f'GitHub claims not checked: {exc}. The PR needs a `Claim: #<issue>` line, which '
+                            f'cannot be written without that check; restore GitHub access{hint} and run submit again')
     body = pr_body(ctx, task, summaries if len(picked) > 1 else summary, args, labels, origin,
                    claim_numbers=sorted(claim_numbers))
     title = submission_title(summary['functions'], getattr(args, 'title', None))
@@ -4904,8 +4985,68 @@ def cmd_feedback(ctx, args):
 SELF_REVIEW_BLOBS = 100  # objects per GraphQL query; keeps one query well under GitHub's node limit
 
 
-def self_review_expected(reader, number, pull, head):
-    """{unit: {rva: claimed on base}} for the PR's changed units, read from GitHub at head and merge base."""
+def _local_unit_texts(root, head, base, units, wanted, run=subprocess.run):
+    """Read unit texts from local git objects via one `cat-file --batch` call, or None if unavailable."""
+    if root is None:
+        return None
+    try:
+        check = run(['git', 'cat-file', '--batch-check'], cwd=root,
+                    input=f'{head}^{{commit}}\n{base}^{{commit}}\n'.encode('ascii'),
+                    capture_output=True, timeout=10)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    if check.returncode:
+        return None
+    found = check.stdout.splitlines()
+    if len(found) != 2 or not all(len(line.split()) == 3 and line.split()[1] == b'commit' for line in found):
+        return None
+    spec = ''.join(f'{ref}:{path}\n' for _, ref, path in wanted).encode('utf-8')
+    try:
+        proc = run(['git', 'cat-file', '--batch'], cwd=root,
+                   input=spec, capture_output=True, timeout=30)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    if proc.returncode:
+        return None
+    data = proc.stdout
+    pos = 0
+    texts = {unit: ([], []) for unit in units}
+    for unit, ref, _ in wanted:
+        nl = data.find(b'\n', pos)
+        if nl < 0:
+            return None
+        header = data[pos:nl]
+        pos = nl + 1
+        if header.endswith(b' missing'):
+            continue
+        parts = header.split()
+        if len(parts) != 3:
+            return None
+        if parts[1] != b'blob':
+            raise ValueError('unit text unavailable')
+        try:
+            size = int(parts[2])
+        except ValueError:
+            return None
+        end = pos + size
+        if size < 0 or end + 1 > len(data) or data[end:end + 1] != b'\n':
+            return None
+        raw = data[pos:end]
+        pos = end + 1
+        if b'\x00' in raw:
+            raise ValueError('unit text unavailable')
+        try:
+            text = raw.decode('utf-8')
+        except UnicodeDecodeError:
+            raise ValueError('unit text unavailable') from None
+        texts[unit][0 if ref == head else 1].append(text)
+    if pos != len(data):
+        return None
+    return texts
+
+
+def self_review_expected(reader, number, pull, head, root=None, run=subprocess.run):
+    """{unit: {rva: claimed on base}} for the PR's changed units, read locally when possible or from GitHub."""
     import self_review
 
     units = self_review.changed_units(reader.pages(f'repos/{reader.repo}/pulls/{number}/files'))
@@ -4918,21 +5059,23 @@ def self_review_expected(reader, number, pull, head):
               for suffix in self_review.UNIT_SUFFIXES]
     if any(not re.fullmatch(r'[A-Za-z0-9_./+-]+', path) for _, _, path in wanted):
         raise ValueError('unit path cannot be queried')
-    owner, name = reader.repo.split('/')
-    texts = {unit: ([], []) for unit in units}
-    for start in range(0, len(wanted), SELF_REVIEW_BLOBS):
-        chunk = wanted[start:start + SELF_REVIEW_BLOBS]
-        fields = ' '.join(f'b{i}: object(expression: "{ref}:{path}") {{ ... on Blob {{ text isTruncated isBinary }} }}'
-                          for i, (_, ref, path) in enumerate(chunk))
-        repo = reader.graphql(f'query($owner: String!, $name: String!) {{ repository(owner: $owner, name: $name) '
-                              f'{{ {fields} }} }}', owner=owner, name=name)['repository']
-        for i, (unit, ref, _) in enumerate(chunk):
-            blob = repo.get(f'b{i}')
-            if blob is None:
-                continue  # the unit has no such file at that revision
-            if blob.get('isTruncated') or blob.get('isBinary') or blob.get('text') is None:
-                raise ValueError('unit text unavailable')
-            texts[unit][0 if ref == head else 1].append(blob['text'])
+    texts = _local_unit_texts(root, head, base, units, wanted, run=run)
+    if texts is None:
+        owner, name = reader.repo.split('/')
+        texts = {unit: ([], []) for unit in units}
+        for start in range(0, len(wanted), SELF_REVIEW_BLOBS):
+            chunk = wanted[start:start + SELF_REVIEW_BLOBS]
+            fields = ' '.join(f'b{i}: object(expression: "{ref}:{path}") {{ ... on Blob {{ text isTruncated isBinary }} }}'
+                              for i, (_, ref, path) in enumerate(chunk))
+            repo = reader.graphql(f'query($owner: String!, $name: String!) {{ repository(owner: $owner, name: $name) '
+                                  f'{{ {fields} }} }}', owner=owner, name=name)['repository']
+            for i, (unit, ref, _) in enumerate(chunk):
+                blob = repo.get(f'b{i}')
+                if blob is None:
+                    continue  # the unit has no such file at that revision
+                if blob.get('isTruncated') or blob.get('isBinary') or blob.get('text') is None:
+                    raise ValueError('unit text unavailable')
+                texts[unit][0 if ref == head else 1].append(blob['text'])
     return self_review.expected_functions(texts)
 
 
@@ -4945,22 +5088,27 @@ def cmd_self_review(ctx, args):
     if args.model is not None and args.post is None:
         raise Stop(USAGE, '--model is only used with --post')
     try:
+        body = result = None
+        if args.post is not None:
+            post_text = args.post.read_text(encoding='utf-8')
+            # Validate format/model/syntax and scan locally before making any GitHub API call.
+            body, result = self_review.build_comment(post_text, args.model)
+            hits = self_review.leak_hits(body, result.head, ctx.local / 'leakgrep-private.txt')
+            if hits:
+                raise Stop(FAILED, 'self-review comment refused by leakgrep: ' + ', '.join(hits))
         reader = Reader(ctx.github())
         endpoint = f'repos/{reader.repo}/pulls/{args.pr}'
         pull = reader.read(endpoint)
         head = pull['head']['sha']
         if not re.fullmatch(r'[0-9a-f]{40}', head):
             raise ValueError('invalid head')
-        expected = self_review_expected(reader, args.pr, pull, head)
+        if result is not None and result.head != head:
+            raise Stop(FAILED, 'self-review head differs from the current PR head; start a new self-review')
+        expected = self_review_expected(reader, args.pr, pull, head, root=ctx.repo, run=ctx.run)
         if args.post is None:
             brief = self_review.brief(reader.repo, args.pr, head, expected)
         else:
-            body, result = self_review.build_comment(args.post.read_text(encoding='utf-8'), args.model, expected)
-            if result.head != head:
-                raise Stop(FAILED, 'self-review head differs from the current PR head; start a new self-review')
-            hits = self_review.leak_hits(body, head, ctx.local / 'leakgrep-private.txt')
-            if hits:
-                raise Stop(FAILED, 'self-review comment refused by leakgrep: ' + ', '.join(hits))
+            self_review.check_coverage(body, expected)
             if reader.read(endpoint)['head']['sha'] != head:
                 raise Stop(FAILED, 'PR head moved; start a new self-review')
             # REST, not `gh pr comment`: that one speaks GraphQL, which an organisation restricting

@@ -134,6 +134,7 @@ class PrecheckTests(WorkDir):
 
     def test_base_flags_come_from_the_units_text_at_base_and_skip_trivial_hits(self):
         import check_origin
+        del self.bot.base_origin_flags  # the shared setUp stubs it; this test exercises the real method
         shown = {'base:reconstruction/a/B.cpp': b'int B::f() { return 1; }\n'}
 
         def run(argv, **kw):
@@ -450,9 +451,16 @@ class AttemptTests(WorkDir):
 
     def test_the_same_host_failure_again_and_again_stops_the_retries_until_a_push_or_deploy(self):
         bot = self.bot_failing_with(pr_bot.HostFailure('verifier host timed out (t-0)'))
+        released = []
+        class _Claims:
+            def release(self, number, missing_ok=False):
+                released.append((number, missing_ok))
+                return True
+        bot.pr_claims = _Claims()
         now = self.fail_until_blocked(bot)
         self.assertEqual(bot.runs, pr_bot.HOST_BREAKER_THRESHOLD)
         self.assertTrue(bot.bot_error_blocked(PR))
+        self.assertEqual(released, [(7, True)])
         body = bot.comments[0]['body']
         self.assertIn('stopped retrying', body)
         self.assertIn(f'Same failure {pr_bot.HOST_BREAKER_THRESHOLD} times in a row', body)
@@ -464,6 +472,43 @@ class AttemptTests(WorkDir):
         # A new head has its own ledger and runs at once.
         with self.assertRaises(pr_bot.HostFailure):
             bot.attempt(dict(PR, headRefOid='b' * 40), now=now)
+
+    def bot_whose_release_fails_with(self, exc):
+        bot = self.bot_failing_with(pr_bot.HostFailure('verifier host timed out (t-0)'))
+        tries = []
+
+        class _Claims:
+            def release(self, number, missing_ok=False):
+                tries.append(number)
+                raise exc
+        bot.pr_claims = _Claims()
+        return bot, tries
+
+    def test_a_failed_claim_release_at_the_breaker_leaves_the_block_and_the_retry_to_the_idle_sweep(self):
+        bot, tries = self.bot_whose_release_fails_with(pr_bot.pr_claims.ClaimError('PR #7 is an issue, not a PR'))
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err):
+            self.fail_until_blocked(bot)
+        self.assertEqual(tries, [7])
+        self.assertTrue(bot.bot_error_blocked(PR))
+        self.assertIn('stopped retrying', bot.comments[0]['body'])
+        self.assertIn('release_idle_claims will retry', err.getvalue())
+
+    def test_a_gh_failure_releasing_the_claim_at_the_breaker_is_raised_for_the_backoff_and_the_block_stands(self):
+        bot, tries = self.bot_whose_release_fails_with(pr_bot.GhFailure('HTTP 503', 'server'))
+        now = 1000.0
+        with contextlib.redirect_stderr(io.StringIO()):
+            for _ in range(pr_bot.HOST_BREAKER_THRESHOLD - 1):
+                with self.assertRaises(pr_bot.HostFailure):
+                    bot.attempt(PR, now=now)
+                now = pr_bot.State(self.work / 'state', 7, HEAD).get('failure')['next'] + 1
+            with self.assertRaises(pr_bot.GhFailure):
+                bot.attempt(PR, now=now)
+        self.assertEqual(tries, [7])
+        self.assertTrue(bot.bot_error_blocked(PR))
+        self.assertIn('stopped retrying', bot.comments[0]['body'])
+        self.assertIsNone(bot.attempt(PR, now=now + 10 ** 6))  # blocked: no run and no second release
+        self.assertEqual((bot.runs, tries), (pr_bot.HOST_BREAKER_THRESHOLD, [7]))
 
     def test_after_a_deploy_a_blocked_head_runs_again_with_a_fresh_count(self):
         bot = self.bot_failing_with(pr_bot.HostFailure('verifier host timed out (t-0)'))
@@ -960,7 +1005,7 @@ class PoolTests(WorkDir):
         bot.work.mkdir(parents=True, exist_ok=True)
         pr_bot.poll(bot, 0, workers=1, sleep=lambda s: None, rounds=3, restart_on=marker)
 
-    def test_restart_after_keeps_taking_work_while_busy_and_exits_only_when_idle(self):
+    def test_restart_after_drains_without_force_exit_when_restart_on_is_unset(self):
         release, first, second = threading.Event(), threading.Event(), threading.Event()
         self.addCleanup(release.set)
         now, listing, ticks, forced = [0.0], [1], [], []
@@ -973,18 +1018,46 @@ class PoolTests(WorkDir):
 
         def sleep(seconds):
             ticks.append(1)
+            self.assertLess(len(ticks), 500, 'the loop never drained and exited')
+            if len(ticks) == 1:
+                first.wait(5)
+                now[0] = 100000.0  # past both restart_after and drain_timeout; must drain, NOT start PR 2 or force-exit
+                listing.append(2)
+            elif len(ticks) == 2:
+                release.set()
+            time.sleep(0.01)
+        self.assertEqual(pr_bot.poll(bot, 0, restart_after=3600, drain_timeout=120, workers=2, sleep=sleep,
+                                     clock=lambda: now[0], force_exit=lambda: forced.append(1)), 0)
+        self.assertFalse(second.is_set())
+        self.assertEqual(forced, [])
+
+    def test_restart_after_keeps_taking_work_when_restart_on_is_set(self):
+        release, first, second = threading.Event(), threading.Event(), threading.Event()
+        self.addCleanup(release.set)
+        now, listing, ticks, forced = [0.0], [1], [], []
+
+        def arrived(pr, tree):
+            (first if pr['number'] == 1 else second).set()
+            release.wait(10)
+        bot = self.pool_bot(lambda *a: self.prs(*listing), arrived)
+        bot.work.mkdir(parents=True, exist_ok=True)
+        pin = bot.work / 'approved-revision'
+        pin.write_text('same\n')
+
+        def sleep(seconds):
+            ticks.append(1)
             self.assertLess(len(ticks), 500, 'the loop never took PR 2 or never exited')
             if len(ticks) == 1:
                 first.wait(5)
-                now[0] = 100000.0  # far past restart_after and the drain timeout, PR 1 still running
+                now[0] = 100000.0
                 listing.append(2)
             elif second.is_set():
                 listing.clear()
                 release.set()
             time.sleep(0.01)
-        self.assertEqual(pr_bot.poll(bot, 0, restart_after=3600, drain_timeout=120, workers=2, sleep=sleep,
-                                     clock=lambda: now[0], force_exit=lambda: forced.append(1)), 0)
-        self.assertTrue(second.is_set())  # a free slot still took new work after restart_after
+        self.assertEqual(pr_bot.poll(bot, 0, restart_after=3600, restart_on=pin, drain_timeout=120, workers=2,
+                                     sleep=sleep, clock=lambda: now[0], force_exit=lambda: forced.append(1)), 0)
+        self.assertTrue(second.is_set())
         self.assertEqual(forced, [])
 
     def test_restart_after_exits_an_idle_bot_only_once_the_time_has_passed(self):
@@ -1149,7 +1222,7 @@ class PoolTests(WorkDir):
         self.assertEqual(calls.count(1), 1)
         self.assertEqual(calls.count(2), 1)
 
-    def test_the_owners_prs_leave_one_slot_for_an_outside_pr_that_arrives_later(self):
+    def test_oldest_prs_fill_all_slots_without_reserving_for_later_outside_pr(self):
         release, calls, listing = threading.Event(), [], []
 
         def arrived(pr, tree):
@@ -1173,10 +1246,10 @@ class PoolTests(WorkDir):
                                lambda bot, prs, known: [row.update(reconstruction_head=row['headRefOid'])
                                                         for row in prs if row['number'] in (1, 2)]):
             pr_bot.poll(bot, 0, workers=2, sleep=sleep, rounds=5)
-        self.assertEqual(calls[:2], [1, 3])
-        self.assertNotIn(2, calls[:2])
+        self.assertEqual(sorted(calls[:2]), [1, 2])
+        self.assertNotIn(3, calls[:2])
 
-    def test_free_slots_go_to_outside_prs_before_the_owners_even_when_listed_last(self):
+    def test_free_slots_go_to_oldest_prs_regardless_of_author(self):
         release, calls = threading.Event(), []
 
         def arrived(pr, tree):
@@ -1199,8 +1272,7 @@ class PoolTests(WorkDir):
                                lambda bot, prs, known: [row.update(reconstruction_head=row['headRefOid'])
                                                         for row in prs if row['number'] in (1, 2)]):
             pr_bot.poll(bot, 0, workers=2, sleep=sleep, rounds=3)
-        self.assertEqual(calls[0], 3)
-        self.assertEqual(sorted(calls[:2]), [1, 3])
+        self.assertEqual(sorted(calls[:2]), [1, 2])
 
     def test_the_third_slot_opens_only_while_the_machine_is_not_overloaded(self):
         self.assertEqual(pr_bot.POOL_SIZE, 3)

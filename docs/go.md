@@ -135,8 +135,11 @@ what you ship, so the rest goes back to the pool:
 claim is what stops someone else spending those hours on the same function. So the rule is:
 
 - Every function in a PR must be covered by an open claim issue **you opened before the PR**, and the PR
-  description must link it with a `Claim: #<issue>` line. `submit` adds the line and refuses to open
-  a PR when a function has no claim of yours.
+  description must link it with a `Claim: #<issue>` line. `submit` adds the line. It refuses to open
+  a PR when it cannot reach GitHub to look the claim up (without `gh auth login` the anonymous API quota
+  can run out; sign in, then submit again; never open the PR by hand without the line), when a function
+  has no claim of yours, and when your `tools/` is not the one on upstream `main` (an older copy may not
+  write the line at all). To update: `git fetch origin main && git merge origin/main`.
 - Single-function PRs (including the first-function walkthrough) only need the claim to be opened before
   the PR — there is no waiting period. Multi-function PRs (2+ functions, or a hand-opened PR with no
   generated claim block) require the claim to be **at least 15 minutes old** when the PR is opened.
@@ -146,9 +149,28 @@ claim is what stops someone else spending those hours on the same function. So t
   units define (and is old enough for multi-function PRs). A claim that closes after the PR opened, for
   example when it lapses while the PR waits, still counts. It says so in its comment. If you opened the PR first, close it, claim, do the work and open a new PR;
   adding a claim afterwards does not help because it is younger than the PR.
+- Already-accepted (`matched`) functions being corrected or updated do not need a claim (and `claim`
+  refuses them). In a mixed PR, only the non-matched functions count toward claim coverage and the
+  15-minute wait.
 
 A claim lapses 24 hours after your last activity on it. Once `submit` has opened the PR, the PR itself
 holds the functions it lists (its body carries a claim block) until it is merged or closed.
+
+**Fix deadline.** When the bot's status comment leaves your PR waiting on you, it ends with a "Fix deadline" line,
+and you have 24 hours from that line to do what the status asks. Waiting on you means:
+- a review finding, or a rejected check;
+- a missing self-review or claim link;
+- a conflict with main.
+
+The fix is a push, or for the self-review and claim link, the comment or PR-body line the status names. If you don't
+act by then, the bot closes the PR and its functions are free for anyone to claim. Every push starts the 24 hours
+again.
+
+A status that says the bot is at fault never counts: a host failure, the error breaker, a record it could not write,
+its own scan, a review answer it could not read, a claim issue it could not read, a merge of main it failed to make,
+or a byte mismatch on one of its hosts. Neither does a status that leaves nothing for you to fix. A status that
+changes starts the 24 hours again. After a close, claim the functions again and open a new PR; someone else may claim them
+first.
 
 `./sr next` hides functions that another person's live claim holds, but it reads the claims from a
 cache up to 10 minutes old, so a function claimed in the last few minutes can still be offered. Every
