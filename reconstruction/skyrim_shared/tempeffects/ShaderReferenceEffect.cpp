@@ -1,7 +1,7 @@
-// Source exposure: mixed (community headers; the pinned image listing).
+// Source exposure: mixed (community headers; the pinned image listing; the Fallout 3 sibling).
 // Code origin: written for this reconstruction from the listing; bit test on a flags member.
-// Adapted bodies: ShaderReferenceEffect::NiPointer::~NiPointer parallels momusdigital/f3_decomp@f5bac1b (CC0-1.0), src/gamebryo2.2/corelibs/nimain/nipersistentsrctexturerendererdata.cpp:906.
-// Sibling source: momusdigital/f3_decomp@f5bac1b src/gamebryo2.2/corelibs/nimain/nipersistentsrctexturerendererdata.cpp:906
+// Adapted bodies: ShaderReferenceEffect::NiPointer::~NiPointer parallels momusdigital/f3_decomp@f5bac1b5 (CC0-1.0), src/gamebryo2.2/corelibs/nimain/nipersistentsrctexturerendererdata.cpp:906.
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/nimain/nipersistentsrctexturerendererdata.cpp:906
 // 0x5e2250 ShaderReferenceEffect::Function5e2250
 // Cookbook: 0x5e2250 29
 // 0x5e2320 ShaderReferenceEffect::Function5e2320

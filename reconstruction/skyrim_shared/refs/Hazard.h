@@ -1,6 +1,7 @@
 // Source exposure: mixed (names and declarations from community headers).
 // Code origin: original reconstruction from the pinned image listing; declarations from cited headers.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Declarations derived from powerof3/CommonLibSSE are GPL-3.0 (its licence).
 // Hazard: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // TESObjectREFR: STANDIN EXE_RTTI

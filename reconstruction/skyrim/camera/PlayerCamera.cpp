@@ -3,7 +3,7 @@
 // 0x8f8de0 PlayerCamera::ForceFirstPerson
 // 0x8f8f40 PlayerCamera::ForceThirdPerson
 // CreateRefHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT); output parameter declaration adapted from include/RE/M/Misc.h; target callee identity remains inferred.
-// Source exposure: mixed
+// Source exposure: mixed (the pinned image; anonymous sibling; community declarations).
 // Origin: independently decoded target, anonymous sibling and public declarations.
 // PlayerCamera::SetCameraTarget: SIBLING(fo4-private@1b765c70, author-permission); adapted to target observations.
 // Sibling source: fo4-private@1b765c70 src/Game/AI/Camera/PlayerCamera.cpp:272

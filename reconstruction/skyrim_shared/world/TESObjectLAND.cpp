@@ -1,4 +1,4 @@
-// Source exposure: mixed. Drafted from local instruction listings of the
+// Source exposure: mixed (the listing; community names; the FNV sibling). Drafted from local instruction listings of the
 // pinned image. Names are from CharmedBaryon/CommonLibSSE-NG b93280e (MIT).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: written from the pinned image listing; see Adapted bodies.

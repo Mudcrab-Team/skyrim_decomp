@@ -1,4 +1,4 @@
-// Source exposure: mixed
+// Source exposure: mixed (the pinned image; anonymous sibling; community declarations).
 // Origin: independently decoded target, anonymous sibling hint, and public declarations.
 // ActiveEffect::GetVisualsTarget, ActiveEffect::CanFinish: SIBLING(fo4-private@1b765c70, author-permission); adapted to target observations.
 // Sibling source: fo4-private@1b765c70 src/Game/Magic/ActiveEffect.cpp:12

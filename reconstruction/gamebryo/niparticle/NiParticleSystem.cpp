@@ -1,12 +1,12 @@
 // Code origin: bodies written for this unit from the listings of the pinned image; names and
 // declarations from CommonLibSSE-NG. No community or sibling body is adapted.
 // Source exposure: mixed (names and declarations from community headers; the listing of the pinned
-// image).
+// image; a resemblance to a Fallout 3 sibling body that was not opened).
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 (resemblance only; the upstream body was not opened and TestBit is a canonical bit test)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // Adapted bodies: StreamWrite resembles, same shape, NiBinaryStream write helper in CharmedBaryon/CommonLibSSE-NG@b93280e (MIT); that body was not opened while drafting, and nothing was adapted from it. StreamRead resembles, same shape, NiBinaryStream read helper in CharmedBaryon/CommonLibSSE-NG@b93280e (MIT); that body was not opened while drafting, and nothing was adapted from it. TestBit resembles, same shape, small flag helpers in CharmedBaryon/CommonLibSSE-NG@b93280e (MIT); that body was not opened while drafting, and nothing was adapted from it. SetBit resembles, same shape, small flag helpers in CharmedBaryon/CommonLibSSE-NG@b93280e (MIT); that body was not opened while drafting, and nothing was adapted from it. GetModifierByName resembles, same shape, NiParticleSystem::GetModifierByName in CharmedBaryon/CommonLibSSE-NG@b93280e (MIT); that body was not opened while drafting, and nothing was adapted from it.
-// Sibling source: momusdigital/f3_decomp@f5bac1b src/f3staging/f3blk_004e0000_o2.cpp:49422 resembles TestBit (not opened while drafting; nothing was adapted from it; CC0-1.0).
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 resembles TestBit (not opened while drafting; nothing was adapted from it; CC0-1.0).
 // 0xf98f50 NiParticleSystem::LoadBinary
 // 0xf99260 NiParticleSystem::RegisterStreamables
 // 0xf992c0 NiParticleSystem::SaveBinary

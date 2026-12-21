@@ -1,10 +1,10 @@
 // Code origin: names and declarations from CharmedBaryon/CommonLibSSE-NG b93280e (MIT); bodies written from the listing of the pinned image
 // Source exposure: mixed (names and declarations from community headers; the listing of the pinned
-// image).
+// image; the Fallout 3 sibling).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
-// Adapted bodies: TestBit matches momusdigital/f3_decomp@f5bac1b src/f3staging/f3blk_004e0000_o2.cpp:49422 (CC0-1.0).
-// Sibling source: momusdigital/f3_decomp@f5bac1b src/f3staging/f3blk_004e0000_o2.cpp:49422
+// Adapted bodies: TestBit matches momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 (CC0-1.0).
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422
 // 0x106b550 BSFadeNode::UpdateCollisionObject
 // 0x14e5a20 BSFadeNode::ctor
 // 0x14e6a10 BSFadeNode::Function14e6a10

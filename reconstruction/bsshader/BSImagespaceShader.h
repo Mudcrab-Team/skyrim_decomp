@@ -2,6 +2,7 @@
 // the compared functions from the pinned image).
 // Code origin: Written for this reconstruction from the listing; ImageSpaceRange layout is a guess from the stores, and the range pair is written as one 64-bit store.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Declarations derived from powerof3/CommonLibSSE are GPL-3.0 (its licence).
 // BSImagespaceShader: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // NiRefObject, BSShader: STANDIN EXE_RTTI

@@ -1,5 +1,6 @@
 // Source exposure: mixed (community declarations; the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Code origin: original bodies; class layout and virtual slot order follow the community declarations and the pinned listing.
 // Declarations informed by powerof3/CommonLibSSE, GPL-3.0.
 // BSMultiBoundNode, BSNiNode, BSMultiBound, BSMultiBoundShape, NiPoint3, QPointWithin, QWithinPoint, Unk_26, multiBound, cullingMode, lastAccumTime, unk10, pad14, data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

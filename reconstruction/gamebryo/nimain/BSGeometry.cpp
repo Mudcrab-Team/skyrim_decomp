@@ -1,5 +1,5 @@
 // Source exposure: mixed (names and declarations from community headers; the listing of the pinned
-// image).
+// image; the Fallout 3 sibling).
 // Code origin: community declarations; bodies written from the pinned listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast.json

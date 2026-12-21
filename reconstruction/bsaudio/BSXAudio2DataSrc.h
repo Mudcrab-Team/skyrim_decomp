@@ -1,5 +1,6 @@
 // Source exposure: mixed (community headers and pinned image; CrashLogger PDB names; sibling symbol-file names).
 // Code origin: existing unit plus original reconstruction of format and rate helpers.
+// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Declarations derived from powerof3/CommonLibSSE are GPL-3.0 (its licence).
 // BSXAudio2DataSrc, BSXAudio2DataSrc::~BSXAudio2DataSrc: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0) EXE_RTTI
 // BSAudioDataSrc_VBSXAudio2DataSrc: STANDIN EXE_RTTI
