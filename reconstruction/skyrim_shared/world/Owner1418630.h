@@ -3,8 +3,8 @@
 // Code origin: Stamped as a twin of matched 0x1e5b10 (skyrim_shared/world/BGSLocation_1e5b10): source copied, names replaced by placeholders, and the values that differ set to this function's; declarations added where its code needs them; parts it does not use are left out.
 // Function1418630, Owner1418630: GUESS(low) STANDIN
 // sourceFiles, unk00, unk08: GUESS(low) STANDIN
-// TESFileContainer: CRASHLOGGER_PDB(59818@2026.10.24); declared in an included header
-// TESFile1e2bb0: GUESS(low); declared in an included header
+// TESFileContainer: CRASHLOGGER_PDB(59818@2026.10.24); declared in the included header
+// TESFile1e2bb0: GUESS(low); declared in the included header
 // GetMaster: GUESS(low); declared in the included header
 #pragma once
 #include <cstddef>
