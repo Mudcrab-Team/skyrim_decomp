@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: Stamped as a twin of matched 0xc60fa0 (unmapped/support/Objc60fa0): source copied, names replaced by placeholders; declarations added where its code needs them.
-// Objd80370, Objd80370::Functiond80370, Objd80370::unk00, Objd80370::unk08, Objd80370::unk10, PtrAd80370, PtrAd80370::unk00, PtrAd80370::unk08, PtrAd80370::unk10, PtrAd80370::unk18, PtrAd80370::unk20, PtrAd80370::unk28, PtrAd80370::unk30, PtrAd80370::unk38, PtrAd80370::unk40, PtrAd80370::unk48, PtrAd80370::unk50, PtrAd80370::unk58, PtrAd80370::unk60, PtrAd80370::unk68, PtrAd80370::unk6C, Objd80370::unk18, Objd80370::unk20, Objd80370::unk28, Objd80370::unk30, Objd80370::unk38, Objd80370::unk40: GUESS(low) STANDIN; the owner class and the fields are not identified, only the moves the function makes
+// Objd80370, Objd80370::Functiond80370, Objd80370::unk00, Objd80370::unk08, Objd80370::unk10, PtrAd80370, PtrAd80370::unk00, PtrAd80370::unk08, PtrAd80370::unk10, PtrAd80370::unk18, PtrAd80370::unk20, PtrAd80370::unk28, PtrAd80370::unk30, PtrAd80370::unk38, PtrAd80370::unk40, PtrAd80370::unk48, PtrAd80370::unk50, PtrAd80370::unk58, PtrAd80370::unk60, PtrAd80370::unk68, PtrAd80370::unk6C, Objd80370::unk18, Objd80370::unk20, Objd80370::unk28, Objd80370::unk30, Objd80370::unk38, Objd80370::unk40: GUESS(low) STANDIN; the owner class and the fields are not identified, only how the function uses them
 #pragma once
 #include <cstdint>
 

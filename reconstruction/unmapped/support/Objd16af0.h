@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: Stamped as a twin of matched 0xed5450 (unmapped/support/Objed5450): source copied, names replaced by placeholders; declarations added where its code needs them; parts it does not use are left out.
-// Objd16af0, Objd16af0::Functiond16af0, Objd16af0::unk00, Objd16af0::unk08, Objd16af0::unk10, Objd16af0::unk18, Objd16af0::unk20, Objd16af0::unk28, Objd16af0::unk30, Objd16af0::unk38, Objd16af0::unk40, Objd16af0::unk48, Objd16af0::unk50, Objd16af0::unk58, Objd16af0::unk60, PtrAd16af0, PtrAd16af0::unk00, PtrAd16af0::unk08, PtrAd16af0::unk10, PtrAd16af0::unk18, Member0_d16af0, PtrAd16af0::unk20: GUESS(low) STANDIN; the owner class and the fields are not identified, only the moves the function makes
+// Objd16af0, Objd16af0::Functiond16af0, Objd16af0::unk00, Objd16af0::unk08, Objd16af0::unk10, Objd16af0::unk18, Objd16af0::unk20, Objd16af0::unk28, Objd16af0::unk30, Objd16af0::unk38, Objd16af0::unk40, Objd16af0::unk48, Objd16af0::unk50, Objd16af0::unk58, Objd16af0::unk60, PtrAd16af0, PtrAd16af0::unk00, PtrAd16af0::unk08, PtrAd16af0::unk10, PtrAd16af0::unk18, Member0_d16af0, PtrAd16af0::unk20: GUESS(low) STANDIN; the owner class and the fields are not identified, only how the function uses them
 // Vfunc00, Vfunc01, Vfunc02, Vfunc03, Vfunc04, Vfunc05, Vfunc06: GUESS(low) STANDIN; placeholder names
 #pragma once
 #include <cstdint>

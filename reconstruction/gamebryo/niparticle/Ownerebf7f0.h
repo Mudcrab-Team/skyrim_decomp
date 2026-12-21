@@ -4,7 +4,6 @@
 // Functionebf7f0, Ownerebf7f0: GUESS(low) STANDIN
 // Vfunc00, Vfunc01, Vfunc02, Vfunc03, Vfunc04, Vfunc05, Vfunc06, Vfunc07, Vfunc08, Vfunc09, Vfunc0A, Vfunc0B, Vfunc0C, Vfunc0D, Vfunc0E, Vfunc0F, Vfunc10, Vfunc11, Vfunc12: GUESS(low) STANDIN; placeholder names
 #pragma once
-#include "NiParticleSystem_f99500.h"
 
 class Ownerebf7f0
 {

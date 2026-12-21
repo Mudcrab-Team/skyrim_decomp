@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: Stamped as a twin of matched 0x8b3f60 (unmapped/support/Obj8b3f60): source copied, names replaced by placeholders; declarations added where its code needs them; parts it does not use are left out.
-// Objf92770, Objf92770::Functionf92770, Objf92770::unk00, Objf92770::unk04, Objf92770::unk0C: GUESS(low) STANDIN; the owner class and the fields are not identified, only the moves the function makes
+// Objf92770, Objf92770::Functionf92770, Objf92770::unk00, Objf92770::unk04, Objf92770::unk0C: GUESS(low) STANDIN; the owner class and the fields are not identified, only how the function uses them
 #pragma once
 #include <cstddef>
 #include <cstdint>

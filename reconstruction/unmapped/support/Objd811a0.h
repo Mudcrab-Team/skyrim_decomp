@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: Stamped as a twin of matched 0xc604b0 (unmapped/support/Objc604b0): source copied, names replaced by placeholders; declarations added where its code needs them.
-// Objd811a0, Objd811a0::Functiond811a0, Objd811a0::unk00, Objd811a0::unk08, Objd811a0::unk10, Objd811a0::unk38, PtrAd811a0, PtrAd811a0::unk00, PtrAd811a0::unk08, PtrAd811a0::unk10, PtrAd811a0::unk18, PtrBd811a0, PtrBd811a0::Vfunc00 through PtrBd811a0::Vfunc0F: GUESS(low) STANDIN; the owner class and the fields are not identified, only the moves the function makes
+// Objd811a0, Objd811a0::Functiond811a0, Objd811a0::unk00, Objd811a0::unk08, Objd811a0::unk10, Objd811a0::unk38, PtrAd811a0, PtrAd811a0::unk00, PtrAd811a0::unk08, PtrAd811a0::unk10, PtrAd811a0::unk18, PtrBd811a0, PtrBd811a0::Vfunc00 through PtrBd811a0::Vfunc0F: GUESS(low) STANDIN; the owner class and the fields are not identified, only how the function uses them
 // Functiond811a0, Objd811a0, PtrAd811a0, PtrBd811a0, Vfunc00, Vfunc01, Vfunc02, Vfunc03, Vfunc04, Vfunc05, Vfunc06, Vfunc07, Vfunc08, Vfunc09, Vfunc0A, Vfunc0B, Vfunc0C, Vfunc0D, Vfunc0E, Vfunc0F, unk00, unk08, unk10, unk18, unk38: GUESS(low) STANDIN; placeholder names
 #pragma once
 #include <cstdint>

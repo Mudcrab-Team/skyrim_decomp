@@ -6,7 +6,6 @@
 #pragma once
 #include <cstddef>
 #include <cstdint>
-#include "GFxASCharacter_d360f0.h"
 
 class Ownerd33600
 {

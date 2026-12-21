@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: Stamped as a twin of matched 0xf1c2c0 (unmapped/support/Objf1c2c0): source copied, names replaced by placeholders; declarations added where its code needs them.
-// Obje28370, Obje28370::Functione28370, a_arg1, Obje28370::unk00, Obje28370::unk08, Obje28370::unk10, Obje28370::unk18, Obje28370::unk20, Obje28370::unk50, Obje28370::unk58, Obje28370::unk5c, DataAe28370, DataAe28370::unk00: GUESS(low) STANDIN; the owner class and the fields are not identified, only the moves the function makes
+// Obje28370, Obje28370::Functione28370, a_arg1, Obje28370::unk00, Obje28370::unk08, Obje28370::unk10, Obje28370::unk18, Obje28370::unk20, Obje28370::unk50, Obje28370::unk58, Obje28370::unk5c, DataAe28370, DataAe28370::unk00: GUESS(low) STANDIN; the owner class and the fields are not identified, only how the function uses them
 #pragma once
 #include <cstdint>
 

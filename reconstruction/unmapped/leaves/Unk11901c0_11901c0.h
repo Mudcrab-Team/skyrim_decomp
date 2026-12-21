@@ -4,6 +4,7 @@
 // Unk11901c0, Unk11901c0::Function11901c0: GUESS(low)
 // Unk11901c0::unk618: OBSERVED
 // Unk11901c0::unknown00: GUESS(low)
+// value: GUESS(low) STANDIN; placeholder names
 #pragma once
 #include <cstdint>
 #include <cstddef>

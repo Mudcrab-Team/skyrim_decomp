@@ -4,6 +4,7 @@
 // Unk75dd80: STANDIN GUESS(low)
 // Unk75dd80::Function75dd80: GUESS(low)
 // gFlag75dd80: GUESS(low)
+// value: GUESS(low) STANDIN; placeholder names
 #pragma once
 #include <cstdint>
 #include <cstddef>

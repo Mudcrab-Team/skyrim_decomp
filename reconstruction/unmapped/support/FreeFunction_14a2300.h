@@ -3,6 +3,7 @@
 // Code origin: Stamped as a twin of matched 0x14a2360 (unmapped/support/FreeFunction_14a2360): source copied, names replaced by placeholders.
 // Entry14a2300, Function14a2300: GUESS(low) STANDIN
 // a_entry, unk00, unk04, unk04lo: GUESS(low) STANDIN; placeholder names
+// a_value: GUESS(low) STANDIN; placeholder names
 #pragma once
 #include <cstddef>
 #include <cstdint>

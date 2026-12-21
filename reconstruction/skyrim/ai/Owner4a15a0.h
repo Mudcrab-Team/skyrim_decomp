@@ -4,10 +4,11 @@
 // BGSLoadGameBuffer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // AmbushPayload49eb10: GUESS(low); read from the listing, target type names unverified
 // Function4a15a0, Owner4a15a0: GUESS(low) STANDIN
-// TESPackageData: GUESS(low) STANDIN
+// TESPackageData: GUESS(low) STANDIN; declared in the included header
 // BGSLoadGameBuffer::LoadDataEndian: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the included header
 // AmbushPayload49eb10::Function4a5460: GUESS(low); declared in the included header
 // payload: GUESS(low) STANDIN; placeholder names
+// buffer: GUESS(low) STANDIN; placeholder names
 #pragma once
 #include <cstddef>
 #include "TESAmbushPackageData_49eb10.h"

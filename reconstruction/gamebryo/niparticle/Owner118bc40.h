@@ -5,7 +5,6 @@
 // Slot2, member, unk08: GUESS(low) STANDIN
 #pragma once
 #include <cstdint>
-#include "BSParticleShaderObjectEmitter.h"
 
 class Owner118bc40
 {

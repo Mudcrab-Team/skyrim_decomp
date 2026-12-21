@@ -1,10 +1,11 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: Stamped as a twin of matched 0x15e7b50 (skyrim/interface/UI_image3_15e7b50): source copied, names replaced by placeholders, and the values that differ set to this function's; declarations added where its code needs them; parts it does not use are left out.
-// UI_image3Source: GUESS(low)
+// UI_image3Source: GUESS(low); declared in the included header
 // Functione2b8f0, Ownere2b8f0: GUESS(low) STANDIN
 // unk00, unk08, tag64, x68, y6C, z70: GUESS(low) STANDIN
 // tag00, x04, y08, z0C: GUESS(low); declared in the included header
+// a_src: GUESS(low) STANDIN; placeholder names
 #pragma once
 #include <cstddef>
 #include <cstdint>

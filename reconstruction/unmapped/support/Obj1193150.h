@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: Stamped as a twin of matched 0x15851e0 (unmapped/support/Obj15851e0): source copied, names replaced by placeholders; declarations added where its code needs them; parts it does not use are left out.
-// Obj1193150, Obj1193150::Function1193150, Obj1193150::unk00, Obj1193150::unk08, Obj1193150::unk10, Obj1193150::unk18, PtrA1193150, PtrA1193150::unk00, PtrB1193150, PtrB1193150::Vfunc00, PtrB1193150::Vfunc01, PtrB1193150::Vfunc02, PtrB1193150::Vfunc03, PtrB1193150::Vfunc04, PtrB1193150::Vfunc05, PtrB1193150::Vfunc06, PtrB1193150::Vfunc07, PtrB1193150::Vfunc08, PtrB1193150::Vfunc09: GUESS(low) STANDIN; the owner class and the fields are not identified, only the moves the function makes
+// Obj1193150, Obj1193150::Function1193150, Obj1193150::unk00, Obj1193150::unk08, Obj1193150::unk10, Obj1193150::unk18, PtrA1193150, PtrA1193150::unk00, PtrB1193150, PtrB1193150::Vfunc00, PtrB1193150::Vfunc01, PtrB1193150::Vfunc02, PtrB1193150::Vfunc03, PtrB1193150::Vfunc04, PtrB1193150::Vfunc05, PtrB1193150::Vfunc06, PtrB1193150::Vfunc07, PtrB1193150::Vfunc08, PtrB1193150::Vfunc09: GUESS(low) STANDIN; the owner class and the fields are not identified, only how the function uses them
 #pragma once
 #include <cstdint>
 
