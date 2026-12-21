@@ -33,7 +33,7 @@ public:
     virtual void Unk15();
     virtual void Unk16();
     virtual void Unk17();
-    virtual void Run();  // slot 24
+    virtual void Run();  // slot 0x18
 };
 
 class Objd346c0

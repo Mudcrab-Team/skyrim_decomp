@@ -22,7 +22,7 @@ public:
     virtual void Unk0A();
     virtual void Unk0B();
     virtual void Unk0C();
-    virtual void Run();  // slot 13
+    virtual void Run();  // slot 0x0D
 };
 
 class Obj117dd90
