@@ -6,8 +6,7 @@
 // Adapted bodies: none
 #include "BSEffectShaderMaterial_1556450.h"
 
-#include <cstring>
-
+// Computes a checksum over the material's color, float, string, and flag fields.
 std::uint32_t BSEffectShaderMaterial::ComputeCRC32_1412FE8C0(std::uint32_t a_flags)
 {
     struct MaterialChecksum

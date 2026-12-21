@@ -55,7 +55,11 @@ public:
 class TESRegionDataGrass : public TESRegionData
 {
 public:
-    TESRegionDataGrass(const TESRegionDataGrass& a_other);
+    TESRegionDataGrass(const TESRegionDataGrass& a_other)
+        : TESRegionData(a_other)
+        , pObjects(a_other.pObjects->Unk_05(0))
+    {
+    }
     ~TESRegionDataGrass() override;
 
     TESRegionDataGrass* ConstructSelf();
