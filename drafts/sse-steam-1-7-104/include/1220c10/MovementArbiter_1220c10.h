@@ -31,7 +31,7 @@ struct ArbiterNameEntry
 static_assert(sizeof(ArbiterNameEntry) == 0x18, "ArbiterNameEntry size");
 
 // Hook the table runs on an entry before the entry's value is released.
-// noexcept: the target's exception data has no ip-to-state entry, so no call in the compared function can throw.
+// Left without noexcept: declared noexcept, the compared function loses its exception frame; left throwing, it gets one ip-to-state entry the target lacks (see the give-up record).
 void Function1220cf0(ArbiterNameEntry* a_entry, BSFixedString* a_value);
 
 // The bookkeeping part of a scatter table whose entry storage sits inside the object.

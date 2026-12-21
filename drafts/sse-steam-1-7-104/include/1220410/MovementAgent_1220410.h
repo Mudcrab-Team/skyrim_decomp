@@ -31,7 +31,7 @@ struct AgentNameEntry
 static_assert(sizeof(AgentNameEntry) == 0x18, "AgentNameEntry size");
 
 // Hook the table runs on an entry before the entry's value is released.
-// noexcept: the target's exception data has no ip-to-state entry, so no call in the compared function can throw.
+// Left without noexcept: declared noexcept, the compared function loses its exception frame; left throwing, it gets one ip-to-state entry the target lacks (see the give-up record).
 void Function12204f0(AgentNameEntry* a_entry, BSFixedString* a_value);
 
 // The bookkeeping part of a scatter table whose entry storage sits inside the object.
