@@ -149,6 +149,19 @@ class Derive(unittest.TestCase):
         self.assertEqual(written[auto_hints.DERIVED_NOTE], 'g_b, old')
         self.assertEqual(written['old'], '0x1')
 
+    def test_forget_drops_applied_hints_and_keeps_the_others(self):
+        hints = {'g_a': '0x5000', 't_a': 'tls:0x768', 'edited': '0x7000', 'unapplied': '0x6000', 'own': '0x1',
+                 auto_hints.DERIVED_NOTE: 'edited, g_a, t_a, unapplied'}
+        _repo, tdir, _dest = make_task(self.tmp.name, [], hints=hints)
+        (tdir / 'symbols.json').write_text(json.dumps({'symbols': {
+            'g_a': {'rva': 0x5000, 'size': None}, 't_a': {'kind': 'thread-local', 'tls_offset': 0x768, 'size': None},
+            'edited': {'rva': 0x5000, 'size': None}, 'own': {'rva': 0x1, 'size': None}}}))
+        self.assertEqual(auto_hints.forget(tdir), ['g_a', 't_a'])
+        self.assertEqual(json.loads((tdir / 'bind-hints.json').read_text()),
+                         {'edited': '0x7000', 'unapplied': '0x6000', 'own': '0x1', auto_hints.DERIVED_NOTE: 'unapplied'})
+        self.assertEqual(sorted(json.loads((tdir / 'symbols.json').read_text())['symbols']), ['edited', 'own'])
+        self.assertEqual(auto_hints.forget(tdir), [])
+
     def test_disagreeing_votes_write_nothing(self):
         pairs = {'references': {'g_a': {'0x5000': 1, '0x6000': 1}}, 'thread_locals': {}}
         repo, tdir, dest = make_task(self.tmp.name, [0x5000, 0x6000], with_pairs=pairs)

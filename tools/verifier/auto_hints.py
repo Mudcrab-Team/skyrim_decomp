@@ -222,6 +222,44 @@ def write(task_dir, added):
     return fresh
 
 
+def forget(task_dir):
+    """Drop what was derived for an earlier candidate: its hints and the private map entries that hold them.
+
+    A derived hint is a reading of one candidate's alignment. Kept, it would override the evidence of the
+    next candidate, because bind takes a hint before a position. A name whose hint and map entry differ was
+    changed since by a person: that hint stays and is no longer listed as derived. Returns the names dropped.
+    """
+    task_dir = Path(task_dir)
+    path, map_path = task_dir / bind.HINTS, task_dir / 'symbols.json'
+    try:
+        raw, smap = json.loads(path.read_text()), json.loads(map_path.read_text())
+    except (OSError, ValueError):
+        return []
+    symbols = smap.get('symbols') if isinstance(smap, dict) else None
+    if not isinstance(raw, dict) or not isinstance(symbols, dict):
+        return []
+    names = [n for n in str(raw.pop(DERIVED_NOTE, None) or '').split(', ') if n]
+    dropped, unapplied = [], []
+    for name in names:
+        if name not in raw:
+            continue
+        if not isinstance(symbols.get(name), dict):
+            unapplied.append(name)
+            continue
+        rvas, offsets = bind.split_hints({name: raw[name]})
+        entry = symbols[name]
+        if rvas.get(name, offsets.get(name)) == entry.get('rva', entry.get('tls_offset')):
+            del raw[name], symbols[name]
+            dropped.append(name)
+    if unapplied:
+        raw[DERIVED_NOTE] = ', '.join(unapplied)
+    if names:
+        path.write_text(json.dumps(raw, indent=1) + '\n')
+    if dropped:
+        map_path.write_text(json.dumps(smap, indent=2) + '\n')
+    return dropped
+
+
 def describe(added, skipped, notes=()):
     """Lines for the attempt output."""
     lines = []
