@@ -14,7 +14,9 @@
 // 0x5cdb80 ActorMagicCaster::Cast
 // 0x5c15e0 ActorMagicCaster::Function5c15e0
 // 0x5c12a0 ActorMagicCaster::Function5c12a0
+// CI hash: 0x5c12a0 ?Function5c12a0@ActorMagicCaster@@QEAAPEAVSoundName5c15e0@@XZ
 // 0x5ca5e0 ActorMagicCaster::sub_14054C6B0
+// CI hash: 0x5ca5e0 ?sub_14054C6B0@ActorMagicCaster@@QEAAXPEAVMagicItem@@PEAX_N@Z
 #include "ActorMagicCaster.h"
 
 class SoundName5c15e0
