@@ -3,6 +3,7 @@ import multiprocessing
 import os
 import sys
 import tempfile
+import time
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -21,6 +22,11 @@ def refuse(message):
 
 def die():
     os._exit(3)
+
+
+def leave_pid(path):
+    Path(path + '.tmp').write_text(str(os.getpid()))
+    os.replace(path + '.tmp', path)
 
 
 class BackgroundChecks(unittest.TestCase):
@@ -42,6 +48,34 @@ class BackgroundChecks(unittest.TestCase):
 
     def test_passing_children_pass(self):
         self.run_with('2', [(ok, ()), (ok, ())])
+
+    def test_without_fork_spawned_children_run_beside_the_body_and_report(self):
+        with mock.patch.object(check, '_start_method', return_value='spawn'), \
+                mock.patch.dict(os.environ, {'SR_CHECK_JOBS': '3', 'SR_LOCAL_MAX_HEAVY': 'off'}), \
+                tempfile.TemporaryDirectory() as tmp:
+            seen = Path(tmp) / 'pid'
+            with check.background([(leave_pid, (str(seen),)), (ok, ())], spawn=True):
+                # The body sees the child's file, so the child ran beside it and not after it.
+                deadline = time.monotonic() + 60
+                while not seen.exists() and time.monotonic() < deadline:
+                    time.sleep(0.05)
+                self.assertTrue(seen.exists())
+            self.assertNotEqual(seen.read_text(), str(os.getpid()))
+            with self.assertRaisesRegex(ValueError, 'first'):
+                with check.background([(ok, ()), (refuse, ('first',)), (refuse, ('second',))], spawn=True):
+                    pass
+            with self.assertRaisesRegex(ValueError, 'without a result'):
+                with check.background([(die, ())], spawn=True):
+                    pass
+
+    def test_without_fork_the_calls_stay_in_this_process_unless_spawning_is_allowed(self):
+        seen = []
+        with mock.patch.object(check, '_start_method', return_value='spawn'), \
+                mock.patch.dict(os.environ, {'SR_CHECK_JOBS': '3'}), \
+                mock.patch.object(check.multiprocessing, 'get_context', side_effect=AssertionError('process')):
+            with check.background([(seen.append, ('call',))]):
+                seen.append('body')
+        self.assertEqual(seen, ['body', 'call'])
 
 
 class InventoryPool(unittest.TestCase):
@@ -81,6 +115,11 @@ _REFERENCE = None
 def reference_check_functions(entries, target, root, jobs):
     global _REFERENCE
     _REFERENCE = (target, root)
+    if 'fork' not in multiprocessing.get_all_start_methods():
+        # Windows: the replaced dispatch ran the entries here, one after another in inventory order.
+        for entry in entries:
+            yield _reference_work(entry)[0]
+        return
     with multiprocessing.get_context('fork').Pool(jobs) as pool:
         memo = check._STALE_MEMO.get()
         for outcome, learned in pool.imap(_reference_work, entries, chunksize=check._CHUNK):
@@ -184,7 +223,8 @@ class ShardOrder(unittest.TestCase):
         self.assertTrue(all(len(pids) == 1 for pids in visits.values()), visits)
 
     def test_shard_key_follows_the_record_the_entry_names(self):
-        self.assertEqual(check._shard_key({'report': 'reports/b/0x1f0000.json'}), 'reports/b/packs/match-01f.xz')
+        self.assertEqual(check._shard_key({'report': 'reports/b/0x1f0000.json'}),
+                         str(Path('reports/b/packs/match-01f.xz')))
         self.assertEqual(check._shard_key({'report': None}), '')
         self.assertEqual(check._shard_key({}), '')
         self.assertEqual(check._shard_key({'report': 'elsewhere/0x10.json'}), '')
