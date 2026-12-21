@@ -31,7 +31,7 @@ public:
         unk08(0)
     {
     }
-    ~RenderPassArray();  // callee at 0x14e8530
+    ~RenderPassArray();  // 0x14e8530, defined in BSEffectShaderProperty_1529a00.cpp
 
     BSRenderPass* head;   // 00
     std::uint64_t unk08;  // 08
