@@ -8,6 +8,7 @@
 // 0xeaf5b0 NiFile::good
 // 0xeadd20 NiFile::size
 // 0xeadc50 NiFile::seek
+// CI hash: 0xeadc50 ?seek@NiFile@@UEAAXHH@Z
 #include "NiFile.h"
 #include <cstddef>
 

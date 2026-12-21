@@ -9,6 +9,7 @@
 // 0x155dbd0 BSShadowLight::Unk_03
 // 0x155c650 BSShadowLight::Function155c650
 // 0x155d970 BSShadowLight::Function155d970
+// CI hash: 0x155d970 ?Function155d970@BSShadowLight@@SAXPEAUShadowMapArray@@_N@Z
 #include "BSShadowLight.h"
 // Unk_03: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 std::uint8_t BSShadowLight::Unk_03() const

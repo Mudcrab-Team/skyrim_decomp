@@ -3,18 +3,25 @@
 // Code origin: original reconstruction from the pinned image listing.
 // Adapted bodies: none.
 // 0x639f80 BGSSaveGameBuffer::SaveBlock16
+// CI hash: 0x639f80 ?SaveBlock16@BGSSaveGameBuffer@@QEAAXXZ
 // 0x63a250 BGSSaveGameBuffer::dtor_deleting
 // CI hash: 0x63a250 ??_GBGSSaveGameBuffer@@UEAAPEAXI@Z
 // 0x63a2e0 BGSSaveGameBuffer::GetActor
 // 0x63a2f0 BGSSaveGameBuffer::GetForm
 // 0x63a300 BGSSaveGameBuffer::GetReference
 // 0x5e9cd0 BGSSaveGameBuffer::Function5e9cd0
+// CI hash: 0x5e9cd0 ?Function5e9cd0@BGSSaveGameBuffer@@QEAAXXZ
 // 0x5bc0d0 BGSSaveGameBuffer::Function5bc0d0
+// CI hash: 0x5bc0d0 ?Function5bc0d0@BGSSaveGameBuffer@@QEAAXPEAVSaveSource@@@Z
 // 0x639b90 BGSSaveGameBuffer::Function639b90
 // 0x63ffa0 BGSSaveGameBuffer::sub_1405A06B0
+// CI hash: 0x63ffa0 ?sub_1405A06B0@BGSSaveGameBuffer@@QEAAXPEAUSaveList@@@Z
 // 0x738f60 BGSSaveGameBuffer::sub_1406926E0
+// CI hash: 0x738f60 ?sub_1406926E0@BGSSaveGameBuffer@@QEAAXPEAUSaveRecord@@P6AII@Z@Z
 // 0x639cd0 BGSSaveGameBuffer::SaveVariable
+// CI hash: 0x639cd0 ?SaveVariable@BGSSaveGameBuffer@@QEAAXI@Z
 // 0x9a3a80 BGSSaveGameBuffer::sub_1408EB9B0
+// CI hash: 0x9a3a80 ?sub_1408EB9B0@BGSSaveGameBuffer@@QEAAXXZ
 // 0x854fa0 BGSSaveGameBuffer::sub_1407A9300
 #include "BGSSaveGameBuffer.h"
 

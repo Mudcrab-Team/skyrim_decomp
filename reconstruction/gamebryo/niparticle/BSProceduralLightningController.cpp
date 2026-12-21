@@ -12,9 +12,11 @@
 // 0xffca50 BSProceduralLightningController::IsEqual
 // 0xffdce0 BSProceduralLightningController::SendGeomEvent
 // 0xffdb70 BSProceduralLightningController::Functionffdb70
+// CI hash: 0xffdb70 ?Functionffdb70@BSProceduralLightningController@@QEAAXM@Z
 // SPDX-License-Identifier: CC0-1.0
 // 0xffd860 BSProceduralLightningController::Functionffd860
 // 0xffe000 LightningDataffe000::LightningDataffe000
+// CI hash: 0xffe000 ??0LightningDataffe000@@QEAA@XZ
 // Reconstructed from the pinned image listing.
 #include "BSProceduralLightningController.h"
 

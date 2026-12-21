@@ -7,6 +7,7 @@
 // 0x448e90 BGSAIWorldLocationPointRadius::Function448e90
 // 0x448ed0 BGSAIWorldLocationPointRadius::Function448ed0
 // 0x448ee0 BGSAIWorldLocationPointRadius::Function448ee0
+// CI hash: 0x448ee0 ?Function448ee0@BGSAIWorldLocationPointRadius@@SAPEAV1@AEBUPointLocationVec3@@PEAUPointLocationCell@@PEAXMM@Z
 // 0x449810 BGSAIWorldLocationPointRadius::Function449810
 #include "BGSAIWorldLocationPointRadius.h"
 

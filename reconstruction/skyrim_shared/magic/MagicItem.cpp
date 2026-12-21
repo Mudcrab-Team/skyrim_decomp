@@ -2,6 +2,7 @@
 // Code origin: original; the listing and community declarations only
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x146900 MagicItem::IsMagicItem
+// CI hash: 0x146900 ?IsMagicItem@MagicItem@@UEBAEXZ
 // 0x150310 MagicItem::IsValid
 // 0x5d1470 MagicTarget::sub_140552E80
 // Recipe: reconstruction/recipes/o2-fpfast.json

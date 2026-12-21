@@ -10,6 +10,7 @@
 // Sibling source: fo4-private@1b765c70 src/Shared/Sky/Sky.cpp:129
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x4115b0 Sky::Function4115b0
+// CI hash: 0x4115b0 ?Function4115b0@Sky@@QEAA_NXZ
 // 0x4155f0 Sky::ReleaseWeatherOverride
 // 0x418580 Sky::ClearReferenceEffects
 // Cookbook: 0x418580 29, 30

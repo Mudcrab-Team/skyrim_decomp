@@ -8,6 +8,7 @@
 // 0x7eb510 FlameProjectile::~FlameProjectile
 
 // 0x7ec670 FlameProjectile::sub_14073F8F0
+// CI hash: 0x7ec670 ?sub_14073F8F0@FlameProjectile@@QEAAXXZ
 #include "FlameProjectile.h"
 FlameProjectile::FlameProjectile() { formType=static_cast<FormType>(0x43); timers.expirationTimer=0; timers.coneAngle=0; }
 void FlameProjectile::LoadGame(BGSLoadFormBuffer* a_buf) { Projectile::LoadGame(a_buf); BGSLoadGameBuffer_LoadDataEndian(a_buf,&timers.expirationTimer,4,4); return BGSLoadGameBuffer_LoadDataEndian(a_buf,&timers.coneAngle,4,4); }

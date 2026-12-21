@@ -17,6 +17,7 @@
 // 0x1541630 ISShaderInitA::Initialize
 // 0x15410e0 BSImagespaceShader::Function15410e0
 // 0x1541d90 BSImagespaceShader::Function1541d90
+// CI hash: 0x1541d90 ?Function1541d90@BSImagespaceShader@@QEAAXAEBURefPtr1541d90@@@Z
 // 0x150ac20 BSImagespaceShader::GetShaderMacros
 // IAllocatorFunctor1541d90, ArrayAllocatorFunctor1541d90, AppendIndex1541d90: GUESS(low) STANDIN
 #include "BSImagespaceShader.h"

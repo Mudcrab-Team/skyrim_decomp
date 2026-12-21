@@ -6,10 +6,14 @@
 
 // 0x3a9420 BGSScene::Function3a9420
 // 0x3a93c0 BGSScene::Function3a93c0
+// CI hash: 0x3a93c0 ?Function3a93c0@BGSScene@@QEAAX_N@Z
 // 0x3a7630 BGSScene::Function3a7630
+// CI hash: 0x3a7630 ?Function3a7630@BGSScene@@QEAA_NII@Z
 // 0x3a92b0 BGSScene::Function3a92b0
+// CI hash: 0x3a92b0 ?Function3a92b0@BGSScene@@QEAAXXZ
 // 0x3a7d20 BGSScene::Function3a7d20
 // 0x3a9170 BGSScene::Revert
+// CI hash: 0x3a9170 ?Revert@BGSScene@@UEAAXPEAVBGSLoadFormBuffer@@@Z
 #include "BGSScene.h"
 
 // Not compared: defined so that the compiler emits the vftable and, beside it, the

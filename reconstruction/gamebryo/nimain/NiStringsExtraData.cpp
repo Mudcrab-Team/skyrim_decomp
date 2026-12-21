@@ -6,6 +6,7 @@
 // NiStringsExtraData::CopyMembers: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nimain/nistringsextradata.cpp:74
 // 0xeee690 NiStringsExtraData::CopyMembers
+// CI hash: 0xeee690 ?CopyMembers@NiStringsExtraData@@QEAAXPEAV1@@Z
 // 0xeeeec0 NiStringsExtraData::GetRTTI
 #include "NiStringsExtraData.h"
 

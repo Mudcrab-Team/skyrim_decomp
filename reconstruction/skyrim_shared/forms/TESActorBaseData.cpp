@@ -8,6 +8,7 @@
 // 0x1dc630 TESActorBaseData::ClearDataComponent
 // 0x1dc5e0 TESActorBaseData::InitializeDataComponent
 // 0x1dd650 TESActorBaseData::Function1dd650
+// CI hash: 0x1dd650 ?Function1dd650@TESActorBaseData@@QEBACPEBVTESFaction@@_N@Z
 #include "TESActorBaseData.h"
 
 // gDefaultBaseDisposition: GUESS(low); a byte global at 0x20780f8 copied into baseDisposition

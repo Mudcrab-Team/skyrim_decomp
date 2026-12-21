@@ -6,6 +6,7 @@
 // 0xee4710 Leafee4710::Invoke
 // 0xee4350 NiStream::Save1
 // 0xee5ed0 NiStream::SaveHeader
+// CI hash: 0xee5ed0 ?SaveHeader@NiStream@@UEAAXXZ
 // 0xee9550 NiStream::~NiStream
 #include "NiStream.h"
 

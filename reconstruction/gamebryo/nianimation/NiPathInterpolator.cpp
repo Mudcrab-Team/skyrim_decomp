@@ -6,6 +6,7 @@
 // GetActiveTimeRange_140CD4AB0, SaveBinary_140CD3E40: CRASHLOGGER_PDB(59818@2026.10.24); the address inside each name is the one that database records, not this build's RVA (the // 0x lines below give the RVA)
 // member, padding: GUESS(low); the m_ member style follows the Gamebryo sibling, storage names invented for the measured offsets
 // 0xf64b30 NiPathInterpolator::SaveBinary_140CD3E40
+// CI hash: 0xf64b30 ?SaveBinary_140CD3E40@NiPathInterpolator@@QEAAXAEAVNiPathStream@@@Z
 // 0xf65420 NiPathInterpolator::IsTransformValueSupported
 // 0xf66bf0 NiPathInterpolator::Functionf66bf0
 #include "NiPathInterpolator.h"

@@ -7,6 +7,7 @@
 // CI hash: 0xf57cb0 ?Functionf57cb0@NiControllerSequence@@QEAAXXZ
 // 0xf5a030 NiControllerSequence::Functionf5a030
 // 0xf56d70 NiControllerSequence::Functionf56d70
+// CI hash: 0xf56d70 ?Functionf56d70@NiControllerSequence@@QEAAMPEAUNiKeySyncTarget@@@Z
 // 0xf57cb0 NiControllerSequence::Functionf57cb0
 // Cookbook: 0xf57cb0 29
 #include "NiControllerSequence.h"

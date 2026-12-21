@@ -16,6 +16,7 @@
 // 0xf99ba0 NiParticleSystem::SetSelectiveUpdateFlags
 // 0xf9a140 NiParticleSystem::~NiParticleSystem
 // 0xf9a0b0 NiTPointerList::~NiTPointerList
+// CI hash: 0xf9a0b0 ??1NiTPointerList@@QEAA@XZ
 #include "NiParticleSystem.h"
 #include <intrin.h>
 #include "../../bscore/AutoMemContext.h"

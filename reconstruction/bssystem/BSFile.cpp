@@ -6,6 +6,7 @@
 // WriteBytes: CRASHLOGGER_PDB(59818@2026.10.24)
 // 0xebeb10 BSFile::~BSFile
 // 0xeadff0 NiFile_eadff0::WriteBytes
+// CI hash: 0xeadff0 ?WriteBytes@NiFile_eadff0@@QEAAIPEBXI@Z
 #include <cstddef>
 #include <cstdint>
 #include <cstring>

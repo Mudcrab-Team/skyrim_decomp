@@ -8,6 +8,7 @@
 // 0xcdc280 BSXAudio2DataSrc::MillisecondsToSamples
 // 0xcdc2b0 BSXAudio2DataSrc::Functioncdc2b0
 // 0xcdc0f0 BSXAudio2DataSrc::Functioncdc0f0
+// CI hash: 0xcdc0f0 ?Functioncdc0f0@BSXAudio2DataSrc@@QEBAXPEAI0@Z
 // Cookbook: 0xcdc0f0 16
 #include "BSXAudio2DataSrc.h"
 

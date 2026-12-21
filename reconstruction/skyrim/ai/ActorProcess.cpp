@@ -75,6 +75,7 @@
 // 0x6e97b0 ActorProcess::Function6e97b0
 // 0x7220d0 ActorProcess::Function7220d0
 // 0x7272c0 ActorProcess::Function7272c0
+// CI hash: 0x7272c0 ?Function7272c0@ActorProcess@@QEAAXPEAVNiAVObject@@PEAVBGSBodyPartData@@@Z
 #include "ActorProcess.h"
 #include <intrin.h>
 

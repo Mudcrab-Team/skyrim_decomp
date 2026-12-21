@@ -9,6 +9,7 @@
 // 0x14e5a20 BSFadeNode::ctor
 // 0x14e6a10 BSFadeNode::Function14e6a10
 // 0x14e68f0 BSFadeNode::Function14e68f0
+// CI hash: 0x14e68f0 ?Function14e68f0@BSFadeNode@@QEBA_NPEBUNiCameraView@@M@Z
 #include "BSFadeNode.h"
 #include <cmath>
 

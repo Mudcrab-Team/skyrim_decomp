@@ -6,8 +6,11 @@
 // 0x17eea0 MagicTarget::MagicTargetIsActor
 // 0x5d0e30 MagicTarget::sub_140552840
 // 0x5d0db0 MagicTarget::Function5d0db0
+// CI hash: 0x5d0db0 ?Function5d0db0@MagicTarget@@QEAAXPEAX_N@Z
 // 0x5d1930 MagicTarget::Function5d1930
+// CI hash: 0x5d1930 ?Function5d1930@MagicTarget@@QEAAMPEAX@Z
 // 0x5d1630 MagicTarget::Function5d1630
+// CI hash: 0x5d1630 ?Function5d1630@MagicTarget@@QEAA_NPEAVTESForm@@PEAVExtraDataList@@@Z
 #include "MagicTarget.h"
 #include "../forms/TESForm.h"
 

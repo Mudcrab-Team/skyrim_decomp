@@ -8,6 +8,7 @@
 // 0x15237e0 BSLightingShaderMaterialBase::CopyMembers
 // 0x1523e50 BSLightingShaderMaterialBase::ClearTextures
 // 0x1523680 BSLightingShaderMaterialBase::~BSLightingShaderMaterialBase
+// CI hash: 0x1523680 ??1BSLightingShaderMaterialBase@@UEAA@XZ
 // Code origin: bodies written from local listings of the pinned image; names and declarations follow CommonLibSSE-NG; the reference-count release spelling follows cookbook rule 29.
 #include "BSLightingShaderMaterialBase.h"
 

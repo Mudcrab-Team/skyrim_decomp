@@ -5,6 +5,7 @@
 // 0xef3500 NiSourceTexture::Unk_25
 // 0xef3520 NiSourceTexture::Unk_26
 // 0xef3c00 NiSourceTexture::NiSourceTexture
+// CI hash: 0xef3c00 ??0NiSourceTexture@@QEAA@XZ
 // Cookbook: 0xef3c00 31
 #include "NiSourceTexture.h"
 
