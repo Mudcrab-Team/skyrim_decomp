@@ -2,7 +2,7 @@
 // Code origin: adapted in part (see Adapted bodies in .cpp).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSStaticCollection, BGSStaticCollection::InitItemImpl: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESForm, TESForm::formFlags, kInitialized: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESForm, TESForm::formFlags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // AutoMemContext, AutoMemContext::AutoMemContext, AutoMemContext::~AutoMemContext: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
 // g_memoryContext_tls_0x768: SYMBOLS(fo4-pdb)
 // InitModelComponent, SetInitialized, TESModel, model: GUESS(low); callees declared without bodies, the compare binds each call by position

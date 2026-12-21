@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESForm, formType, TESBipedModelForm, TESModelTextureSwap, TESIcon, TESTexture, BSFixedString, worldModels, inventoryIcons, textureName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR, GetOwner, TESNPC, IsFemale, HasValue: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESMessageIcon, messageIcons: GUESS(low); the compared body indexes messageIcons at 0xA8 with a 0x18 stride
+// TESMessageIcon, messageIcons: GUESS(low); the compared body reads messageIcons[i].textureName at 0xA8 (array at 0x98, textureName at +0x10) with a 0x18 stride
 // TESBoundObject: GUESS(low)
 #pragma once
 

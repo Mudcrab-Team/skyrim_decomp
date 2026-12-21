@@ -4,7 +4,7 @@
 // Base form: shared header declarations/TESForm.h for TESForm.
 // BGSSoundDescriptorForm, BGSSoundDescriptorForm::~BGSSoundDescriptorForm, BGSSoundDescriptorForm::ClearData, BGSSoundDescriptorForm::Load, BGSSoundDescriptorForm::InitItemImpl, BGSSoundDescriptorForm::SetFormEditorID, BGSSoundDescriptorForm::GetDescriptorType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSSoundDescriptorForm::Function559ad0: GUESS(low)
-// unknown20, HashTable1e73b0: GUESS(low)
+// unknown20, HashTable1e73b0, g_table1e73b0, Function0ce2240: GUESS(low)
 // Adapted bodies: none
 #pragma once
 
@@ -17,6 +17,12 @@ struct HashTable1e73b0
 {
     bool Function1e73b0(const std::uint32_t& a_key, const std::uint64_t& a_value, bool* a_replaced);
 };
+
+// g_table1e73b0: GUESS(low); global hash table object at the referenced address
+extern HashTable1e73b0 g_table1e73b0;
+
+// Function0ce2240: GUESS(low); helper, writes a 32-bit value through its first argument
+void Function0ce2240(std::uint32_t* a_out, std::uint64_t a_value, std::uint32_t a_seed);
 
 class BGSSoundDescriptorForm : public TESForm
 {
