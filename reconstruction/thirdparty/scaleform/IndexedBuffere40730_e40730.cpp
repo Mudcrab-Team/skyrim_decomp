@@ -3,7 +3,7 @@
 // Code origin: Stamped as a twin of matched 0xd928b0 (thirdparty/scaleform/IndexedBufferd928b0_d928b0): source copied, names replaced by placeholders.
 // Adapted bodies: none
 // 0xe40730 IndexedBuffere40730::FindClamped
-// CI hash: 0xe40730 ?FindClamped@IndexedBuffere40730@@QEAA?AUBufferCursore40730@@_J@Z
+// CI hash: 0xe40730 ?FindClamped@IndexedBuffere40730@@QEAA?AUBufferCursore40730@
 #include "IndexedBuffere40730_e40730.h"
 
 // Finds the key and returns a cursor on this buffer, with the index clamped to the valid range.

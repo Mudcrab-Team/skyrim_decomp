@@ -3,7 +3,7 @@
 // Code origin: Stamped as a twin of matched 0xb39410 (unmapped/support/Objb39410): source copied, names replaced by placeholders; declarations added where its code needs them.
 // Adapted bodies: none.
 // 0x111f770 Obj111f770::Function111f770
-// CI hash: 0x111f770 ?Function111f770@Obj111f770@@QEAAAEAV1@PEAUDataA111f770@@PEAUDataB111f770@@@Z
+// CI hash: 0x111f770 ?Function111f770@Obj111f770@@QEAAAEAV1@PEAUDataA111f770@@PEA
 #include "Obj111f770.h"
 
 // Sets unk00 to true when unk1c of a_arg1 is less than unk1c of a_arg2, otherwise false, and returns a reference to this object.

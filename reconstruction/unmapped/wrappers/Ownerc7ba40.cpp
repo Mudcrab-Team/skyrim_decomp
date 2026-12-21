@@ -3,7 +3,7 @@
 // Code origin: Stamped as a twin of matched 0xc7b9e0 (unmapped/wrappers/RouterFixedTableDeallocators): source copied, names replaced by placeholders; parts it does not use are left out.
 // Adapted bodies: none
 // 0xc7ba40 Ownerc7ba40::Functionc7ba40
-// CI hash: 0xc7ba40 ?Functionc7ba40@Ownerc7ba40@@SAPEAXPEAURouterFixedTableDeallocatorsTableObject@@I@Z
+// CI hash: 0xc7ba40 ?Functionc7ba40@Ownerc7ba40@@SAPEAXPEAURouterFixedTableDeall
 #include "Ownerc7ba40.h"
 
 // Resets the table of object, then when flag bit one is set frees it through the router heap or the global deallocator, and returns object.

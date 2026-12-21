@@ -12,7 +12,7 @@
 // Sibling source: fo4-private@1b765c70 src/Shared/TESForms/Gameplay/BGSMusicTrackFormWrapper.cpp:218
 // Sibling source: fo4-private@1b765c70 src/Shared/TESForms/Gameplay/BGSMusicTrackFormWrapper.cpp:208
 // 0xd62950 Ownerd62950::Functiond62950
-// CI hash: 0xd62950 ?Functiond62950@Ownerd62950@@QEAA?AW4MusicStatus@BSIMusicTrack@@XZ
+// CI hash: 0xd62950 ?Functiond62950@Ownerd62950@@QEAA?AW4MusicStatus@BSIMusicTra
 #include "Ownerd62950.h"
 
 // Returns the result of calling GetMusicStatus on track.
