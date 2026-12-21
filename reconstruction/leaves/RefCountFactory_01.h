@@ -3,7 +3,7 @@
 // Adapted bodies: SmartPtr::SmartPtr and SmartPtr::~SmartPtr follow the sibling sources cited below (CC0-1.0).
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00420000_o2.cpp:3069
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00460000_o2.cpp:31576
-// SmartPtr4258e0 (reconstructed here as SmartPtr; SmartPtr::SmartPtr and SmartPtr::~SmartPtr adapted): SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
+// SmartPtr: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); adapted body provenance only: SmartPtr::SmartPtr and SmartPtr::~SmartPtr follow the cited sibling sources
 // RefCountFactory_01: GUESS(low) STANDIN; stand-in refcounted-object EH factory shard
 // MemMgr, GameAlloc, RefBase, BaseRef_8608e0, DerRef, Base, Der, Create: GUESS(low) STANDIN; partial stand-in factory helper types and templates
 #pragma once
