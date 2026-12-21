@@ -1,5 +1,5 @@
 // Source exposure: mixed (binary-analysis shape; sibling-derived accessor pattern).
-// Code origin: adapted from the cited sibling body; string literal from the pinned image.
+// Code origin: adapted from the cited sibling body; the type name is an external constant whose text is not reproduced.
 // Sibling source: fo4-private@1b765c70 src/Game/AI/Movement/MovementHandlerAgentSprintActionTrigger.h:5
 // QClassType, typeString: SIBLING(fo4-private@1b765c70, author-permission)
 // 0x462720 ClassTypeLeaf462720::QClassType
@@ -7,6 +7,6 @@
 #include "ClassTypeLeaf462720.h"
 const BSFixedString & ClassTypeLeaf462720::QClassType()
 {
-    static BSFixedString typeString("Location");
+    static BSFixedString typeString(kTypeName462720);
     return typeString;
 }

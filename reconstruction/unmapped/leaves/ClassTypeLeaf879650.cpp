@@ -1,5 +1,5 @@
 // Source exposure: mixed (binary-analysis shape; sibling-derived accessor pattern).
-// Code origin: adapted from the cited sibling body; string literal from the pinned image.
+// Code origin: adapted from the cited sibling body; the type name is an external constant whose text is not reproduced.
 // Sibling source: fo4-private@1b765c70 src/Game/AI/Movement/MovementHandlerAgentSprintActionTrigger.h:5
 // QClassType, typeString: SIBLING(fo4-private@1b765c70, author-permission)
 // 0x879650 ClassTypeLeaf879650::QClassType
@@ -7,6 +7,6 @@
 #include "ClassTypeLeaf879650.h"
 const BSFixedString & ClassTypeLeaf879650::QClassType()
 {
-    static BSFixedString typeString("CombatBehaviorTreeConditionalNode");
+    static BSFixedString typeString(kTypeName879650);
     return typeString;
 }
