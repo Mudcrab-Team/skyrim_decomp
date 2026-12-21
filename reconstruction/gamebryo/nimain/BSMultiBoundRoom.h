@@ -6,7 +6,7 @@
 // member, padding: GUESS(low); storage names invented for the measured member offset
 #pragma once
 #include <cstdint>
-// Functionfce6e0: GUESS(low); the list-clearing callee at RVA 0xfce6e0
+// Functionfce6e0, ClearListNoexcept, Functionfce4e0: GUESS(low); list-clearing callee, wrapper and compared placeholder
 void Functionfce6e0(void* a_list);
 // ClearListNoexcept: GUESS(low); noexcept wrapper around the clearing call
 // noexcept: the target's exception data has a terminate state covering this call

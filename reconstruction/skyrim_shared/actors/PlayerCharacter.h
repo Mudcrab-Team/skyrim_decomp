@@ -33,7 +33,7 @@ static_assert(offsetof(PlayerCharacterManager, unknown160) == 0x160, "manager wo
 // g_playerCharacterManager: GUESS(low); the global at RVA 0x219e5c0.
 extern PlayerCharacterManager* g_playerCharacterManager;
 
-// BGSSaveLoadManager, Function624de0: GUESS(low); partial view of the save manager and the method at RVA 0x624de0.
+// Function7544b0, BGSSaveLoadManager, Function624de0: GUESS(low); placeholder function, partial save manager view and the method at RVA 0x624de0.
 class BGSSaveLoadManager
 {
 public:

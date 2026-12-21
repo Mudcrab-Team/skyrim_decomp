@@ -1,5 +1,5 @@
 // Source exposure: mixed (local binary analysis and public names).
-// Origin: original reconstruction of Functionfce4e0 from the pinned image listing; older const-return bodies retained from the bounded leaf template.
+// Code origin: original reconstruction of Functionfce4e0 from the pinned image listing; older const-return bodies retained from the bounded leaf template.
 // Adapted bodies: none.
 // BSMultiBoundRoom: EXE_RTTI
 // RegisterStreamables: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)

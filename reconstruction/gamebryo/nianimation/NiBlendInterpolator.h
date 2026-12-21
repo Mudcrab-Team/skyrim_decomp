@@ -5,48 +5,16 @@
 // NiInterpolator, NiObject, NiStream, NiBinaryStream: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiInterpolator::IsBoolValueSupported, ::IsFloatValueSupported, ::IsQuaternionValueSupported, ::IsPoint3ValueSupported, ::IsColorAValueSupported: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // LoadBinary, SaveBinary, IsEqual: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
-// CopyMembers, padding, BlendValueSupport, BlendSlot: GUESS(low)
+// CopyMembers, padding, BlendValueSupport: GUESS(low)
 #pragma once
 
 #include "NiInterpolator.h"
-
-// BlendSourceRef, RetainNiRef: GUESS(low); owning-pointer member with a nullable constructor.
-void RetainNiRef(NiRefObject* a_object);
-struct BlendSourceRef
-{
-    // Nullable-pointer constructor: retains a non-null reference.
-    BlendSourceRef(NiRefObject* a_reference = nullptr) : reference(a_reference)
-    {
-        if (reference) {
-            RetainNiRef(reference);
-        }
-    }
-    ~BlendSourceRef();
-
-    NiRefObject* reference;  // 00
-};
-
-// InitBlendSlotExtra: STANDIN GUESS(low); the target's exception data keeps one cleanup state for the source member,
-// so this nullable helper's non-null retaining path stays visible while its null call folds away.
-inline void InitBlendSlotExtra(void* a_value)
-{
-    if (a_value != nullptr) {
-        RetainNiRef(static_cast<NiRefObject*>(a_value));
-    }
-}
 
 class NiBlendInterpolator : public NiInterpolator
 {
 public:
     NiBlendInterpolator();
     ~NiBlendInterpolator() override;
-
-    struct BlendSlot
-    {
-        BlendSlot();
-
-        BlendSourceRef source;  // 00
-    };
 
     void CopyMembers(NiBlendInterpolator* dest, NiCloningProcess& cloning);
     void LoadBinary(NiStream& stream) override;
