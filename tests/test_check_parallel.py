@@ -1,6 +1,7 @@
 import json
 import multiprocessing
 import os
+import subprocess
 import sys
 import tempfile
 import time
@@ -22,6 +23,11 @@ def refuse(message):
 
 def die():
     os._exit(3)
+
+
+def needs_scope():
+    if check._STALE_MEMO.get() is None:
+        raise ValueError('no staleness scope')
 
 
 def leave_pid(path):
@@ -68,14 +74,48 @@ class BackgroundChecks(unittest.TestCase):
                 with check.background([(die, ())], spawn=True):
                     pass
 
-    def test_without_fork_the_calls_stay_in_this_process_unless_spawning_is_allowed(self):
-        seen = []
+    def test_a_spawned_child_that_dies_while_starting_fails_the_load_instead_of_hanging_it(self):
+        # A separate process with a time limit, so that a hang fails this test and does not stop the suite.
+        # Its children import the script as __mp_main__ and die there, before they take over their pipe.
+        with tempfile.TemporaryDirectory() as tmp:
+            script = Path(tmp) / 'dies.py'
+            script.write_text(
+                'import os, sys\n'
+                "if __name__ == '__mp_main__':\n"
+                '    os._exit(7)\n'
+                f'sys.path.insert(0, {str(Path(check.__file__).parent)!r})\n'
+                'import check\n'
+                'def ok():\n'
+                '    return None\n'
+                "if __name__ == '__main__':\n"
+                "    check._start_method = lambda: 'spawn'\n"
+                '    with check.background([(ok, ())], spawn=True):\n'
+                '        pass\n', encoding='utf-8')
+            env = dict(os.environ, SR_CHECK_JOBS='3', SR_LOCAL_MAX_HEAVY='off')
+            run = subprocess.run([sys.executable, str(script)], env=env, capture_output=True, text=True, timeout=120)
+        self.assertNotEqual(run.returncode, 0)
+        self.assertIn('ended without a result', run.stderr)
+
+    def test_a_spawned_child_opens_the_scopes_a_forked_one_inherits(self):
         with mock.patch.object(check, '_start_method', return_value='spawn'), \
-                mock.patch.dict(os.environ, {'SR_CHECK_JOBS': '3'}), \
-                mock.patch.object(check.multiprocessing, 'get_context', side_effect=AssertionError('process')):
-            with check.background([(seen.append, ('call',))]):
-                seen.append('body')
-        self.assertEqual(seen, ['body', 'call'])
+                mock.patch.dict(os.environ, {'SR_CHECK_JOBS': '3', 'SR_LOCAL_MAX_HEAVY': 'off'}):
+            with check.background([(needs_scope, ())], spawn=True):
+                pass
+
+    def test_without_fork_the_calls_stay_in_this_process_unless_spawning_is_allowed(self):
+        # Neither by default, nor on a capped machine, where they would take the validation pool's slots.
+        with tempfile.TemporaryDirectory() as tmp:
+            for spawn, cap in ((False, 'off'), (True, '8')):
+                seen = []
+                env = {'SR_CHECK_JOBS': '24', 'SR_LOCAL_MAX_HEAVY': cap, 'SR_VERIFIER_STATE': tmp}
+                with self.subTest(spawn=spawn, cap=cap), mock.patch.dict(os.environ, env), \
+                        mock.patch.object(check, '_start_method', return_value='spawn'), \
+                        mock.patch.object(check.multiprocessing, 'get_context', side_effect=AssertionError('process')):
+                    with check.background([(seen.append, ('call',))], spawn=spawn):
+                        with check.local_load.heavy('check', want=24, foreground=False) as granted:
+                            self.assertEqual(granted, 24 if cap == 'off' else 8)
+                        seen.append('body')
+                    self.assertEqual(seen, ['body', 'call'])
 
 
 class InventoryPool(unittest.TestCase):

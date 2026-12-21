@@ -7,6 +7,7 @@ import functools
 import hashlib
 import json
 import multiprocessing
+import multiprocessing.connection
 import os
 from pathlib import Path, PurePosixPath
 import pickle
@@ -1088,6 +1089,12 @@ def _child(send, call, args):
         send.close()
 
 
+def _spawned_child(send, call, args):
+    """`_child` with the per-load read, staleness and digest scopes a forked child inherits (see `_spawn_init`)."""
+    with read_once(), staleness_scope(), source_digest_cache():
+        _child(send, call, args)
+
+
 @contextmanager
 def background(calls, spawn=False):
     """Run independent read-only checks beside the body, in child processes.
@@ -1095,11 +1102,13 @@ def background(calls, spawn=False):
     A child that fails, or dies without reporting, fails the whole load: the first failure in
     call order is raised once the body has finished. With SR_CHECK_JOBS=1 the calls simply run in
     order after the body, so nothing is ever skipped; so do they without fork (Windows), unless the
-    caller says with `spawn` that they are module-level functions with enough work to pay for a cold start.
+    caller says with `spawn` that they are module-level functions with enough work to pay for a cold start
+    and the machine has no heavy-job cap.
     """
     jobs = int(os.environ.get('SR_CHECK_JOBS') or os.cpu_count() or 1)
     method = _start_method()
-    if jobs < 2 or (method == 'spawn' and not spawn):
+    # On a capped machine the slots go to the validation pool, which without fork is the longer step by far.
+    if jobs < 2 or (method == 'spawn' and (not spawn or local_load.limit() is not None)):
         yield
         for call, args in calls:
             call(*args)
@@ -1118,7 +1127,7 @@ def background(calls, spawn=False):
             # Started before the validation pool starts any thread, so no child inherits a held lock.
             for call, args in calls:
                 receive, send = ctx.Pipe(duplex=False)
-                process = ctx.Process(target=_child, args=(send, call, args))
+                process = ctx.Process(target=_spawned_child if method == 'spawn' else _child, args=(send, call, args))
                 process.start()
                 send.close()
                 started.append((process, receive))
@@ -1126,10 +1135,15 @@ def background(calls, spawn=False):
                 yield
             failure = None
             for process, receive in started:
+                kind, value = 'err', ValueError('a parallel check ended without a result')
+                # Without fork this process holds a copy of the write end until the child has started, so a child
+                # that dies before that leaves no end of file to read. Its exit is waited for as well.
+                multiprocessing.connection.wait([receive, process.sentinel])
                 try:
-                    kind, value = receive.recv()
-                except EOFError:
-                    kind, value = 'err', ValueError('a parallel check ended without a result')
+                    if receive.poll():
+                        kind, value = receive.recv()
+                except (EOFError, OSError):
+                    pass
                 process.join()
                 if kind == 'err' and failure is None:
                     failure = value
