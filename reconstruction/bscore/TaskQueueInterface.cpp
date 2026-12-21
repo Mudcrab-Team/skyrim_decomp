@@ -11,8 +11,6 @@
 // 0x668270 TaskQueueInterface::QueueActorKnockParalyze
 // 0x6682b0 TaskQueueInterface::Function6682b0
 // CI hash: 0x6682b0 ?Function6682b0@TaskQueueInterface@@QEAAXPEAVTESObjectREFR@@MMMM@Z
-// 0x6686c0 TaskQueueInterface::Function6686c0
-// CI hash: 0x6686c0 ?Function6686c0@TaskQueueInterface@@QEAAXPEAVTESObjectREFR@@@Z
 // 0x668bd0 TaskQueueInterface::Function668bd0
 // CI hash: 0x668bd0 ?Function668bd0@TaskQueueInterface@@QEAAXPEAVTESObjectREFR@@PEAVNiPoint3@@ME@Z
 // 0x669150 TaskQueueInterface::QueueReferenceTask
@@ -57,7 +55,6 @@ void TaskQueueInterface::Function6682b0(TESObjectREFR* ref, float a2, float a3, 
     }
 }
 
-// 0x6686c0 TaskQueueInterface::Function6686c0
 void TaskQueueInterface::Function6686c0(TESObjectREFR* ref) {
     NiRefObject* result;
     if (ref) {

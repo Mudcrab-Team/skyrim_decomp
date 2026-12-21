@@ -19,7 +19,6 @@
 // 0x1a4670 TES::CancelMasterFileLoads
 // 0x1a2200 TES::Function1a2200
 // 0x1b4660 TES::ScalarDeletingDestructor
-// 0x1aa300 TES::Function1aa300
 // CI hash: 0x1b4660 ?ScalarDeletingDestructor@TES@@QEAAPEAV1@I@Z
 // 0x1a2610 TES::GetWorldSpace
 // GrassManager::RemoveCellGrass, TES::GetLoadedCell, TESObjectLAND::GetGeometry, BGSTerrainManager::hasLOD: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -54,7 +53,6 @@
 // TESWorldSpace::GetSkyCell: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // g_uGridsToLoad, IsAttached: GUESS(low)
 // iTempInteriorBufferSize: SYMBOLS(fo4-pdb)
-// ReferenceListOwner, gReferenceListOwner, Function1bbc80: GUESS(low); invented names for unnamed slots
 // 0x1a18f0 TES::Function1a18f0
 // CI hash: 0x1a18f0 ?Function1a18f0@TES@@QEAAX_N0@Z
 // 0x1a1da0 TES::PurgeBufferedCells
@@ -140,6 +138,14 @@ void Function5267c0(void* a_arg);
 void Function1b3290(TES** a_tes);
 void Functioncdd6d0(MemoryManager& a_manager, void* a_ptr) noexcept;
 
+extern std::uint32_t   iTempInteriorBufferSize;
+extern std::uint32_t   g_uGridsToLoad;
+extern std::uint32_t   iTempExteriorBufferSize;
+extern std::int32_t    g_grassGridRadius;
+extern GrassManager*   g_grassManager;
+extern ShadowSceneNode* g_shadowSceneNode;
+extern BSSpinLock      g_havokUpdateLock;
+extern bool            g_unk219e5f5;
 
 // Return the worldspace containing the current exterior grid.
 TESWorldSpace* TES::GetWorldSpace() const
@@ -292,18 +298,6 @@ __declspec(noinline) std::uint32_t TES::PurgeInteriorBuffer(bool a_checkAttached
     }
     return purged;
 }
-
-// Owner of the callback run before a buffered cell is dropped.
-class ReferenceListOwner
-{
-public:
-    void Function1bbc80();
-};
-extern ReferenceListOwner* gReferenceListOwner;
-
-// 0x1a6ec0: removes a cell from the interior buffer. The callback runs only when the cell is
-// found; the compaction runs unconditionally from the last index tested, so a miss still clears
-// the final slot. Reproduced as compiled, not as intended.
 
 // Takes or releases the havok update lock.
 void TES::LockHavokUpdateMT(bool a_lock)
@@ -540,38 +534,4 @@ void TES::UpdateLandLODBlendFlags()
             }
         }
     }
-
-}
-
-float g_1aa300_6640;
-float g_1aa300_6644;
-float g_1aa300_6648;
-float g_1aa300_664c;
-float g_1aa300_6650;
-float g_1aa300_6654;
-float g_1aa300_6660;
-float g_1aa300_6668;
-void* g_1aa300_ptr;
-float g_1aa300_k30 = 3.25f;
-
-// Function227810, Function311640, Function2ba5d0, Function208c60: GUESS(low)
-TESObjectCELL* Function227810(GridCellArray* a_gridCells);
-TESObjectCELL* Function311640(TESWorldSpace* a_worldSpace);
-TESObjectCELL* Function2ba5d0(TESObjectCELL* a_cell);
-void Function208c60(void* a_arg);
-
-
-void TES::Function1aa300()
-{
-    g_1aa300_6648 = 1.25f;
-    float a = 2.25f;
-    float v = g_1aa300_k30;
-    g_1aa300_6640 = v;
-    g_1aa300_6644 = v;
-    g_1aa300_6650 = v;
-    g_1aa300_6654 = v;
-    g_1aa300_6660 = v;
-    g_1aa300_6668 = 4.25f;
-    g_1aa300_664c = a;
-    Function208c60(g_1aa300_ptr);
 }
