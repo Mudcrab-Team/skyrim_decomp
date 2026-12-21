@@ -6,7 +6,7 @@
 // CombatTargetLocationSearch, search, ans, angle, V, NiPoint3: CRASHLOGGER_PDB(59818@2026.10.24); the members of the two location classes' layouts
 // x, y, z, Actor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiPointer, _ptr, BSPointerHandle, _handle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the empty start. That the four-byte members are handles, and to what, is a guess
-// unk10, unk14, unk18, unk20, unk24, unk28, a_size: GUESS(low)
+// unk10, unk14, unk18, unk24, unk28, a_size: GUESS(low)
 #pragma once
 
 #include <cstddef>

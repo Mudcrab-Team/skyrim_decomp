@@ -5,7 +5,7 @@
 // unk08, unk128, unk12C, unk138, unk140: GUESS(low); the members are named by offset
 // NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // g_point331c458: GUESS(low)
-// a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// a_rhs: GUESS(low); the community class leaves this copy to the compiler
 #pragma once
 
 #include <cstddef>

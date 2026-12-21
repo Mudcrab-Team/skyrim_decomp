@@ -1,11 +1,12 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB layouts; CommonLibSSE-NG declarations).
-// Code origin: original reconstruction from the pinned image listing.
+// Code origin: adapted (hkReferencedObject::hkReferencedObject); the rest is an original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkbAnimationBindingWithTriggers, hkbHandIkDriver, hkpPhysicsData, hkpSimulation, hkReferencedObject: EXE_RTTI
 // memSizeAndFlags, referenceCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // determinismCheckFrameCounter, world, lastProcessingStep, currentTime, currentPsiTime, physicsDeltaTime, simulateUntilTime, frameMarkerPsiSnap, previousStepResult, hkpWorld, hkpWorldCinfo: CRASHLOGGER_PDB(59818@2026.10.24)
 // hkaAnimationBinding, hkpPhysicsSystem: EXE_RTTI
 // hkbClipTrigger, EmptyArray, binding, triggers, unk10, unk20, worldCinfo, systems, unk0C, a_world: GUESS(low)
+// Adapted bodies: hkReferencedObject::hkReferencedObject from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/H/hkReferencedObject.cpp:5 (MIT); the size it stores is 0xFFFF here.
 #pragma once
 
 #include <cstdint>

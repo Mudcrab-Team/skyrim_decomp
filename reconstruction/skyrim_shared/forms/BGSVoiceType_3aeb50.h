@@ -5,7 +5,7 @@
 // unk08: GUESS(low); the members are named by offset
 // data, formEditorID: CRASHLOGGER_PDB(59818@2026.10.24)
 // formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSString, _data, _size, _capacity: GUESS(low)
+// BSString, _data, _size, _capacity: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // unk1B: GUESS(low)
 #pragma once
 

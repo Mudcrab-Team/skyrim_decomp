@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB layouts; CommonLibSSE-NG declarations).
 // Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkHeapArray, ClearAndDeallocate, allocator: GUESS(low)
 // Elementc478b0, Elementc50a60, PointerListHolder1150de0, Holderb96a60, unk00, unk08, unk38: STANDIN GUESS(low); the owners and the element types are not known
 #pragma once

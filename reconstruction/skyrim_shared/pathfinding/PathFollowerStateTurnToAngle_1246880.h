@@ -5,7 +5,7 @@
 // unk08, unk0C, unk18, unk1C: GUESS(low); the members are named by offset
 // NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // g_point20ced88: GUESS(low)
-// a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// a_rhs: GUESS(low); the community class leaves this copy to the compiler
 // FLT_MAX: the C standard library
 #pragma once
 

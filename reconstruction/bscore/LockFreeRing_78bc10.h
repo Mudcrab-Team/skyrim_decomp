@@ -75,9 +75,12 @@ public:
     }
 
     T* slots[Count];  // 0000
-    // volatile: other threads move the four counters.
+    // volatile: other threads move this counter.
     volatile long readClaim;      // after the slots
+    // volatile: other threads move this counter.
     volatile long readComplete;   // + 4
+    // volatile: other threads move this counter.
     volatile long writeComplete;  // + 8
+    // volatile: other threads move this counter.
     volatile long writeClaim;     // + C
 };
