@@ -12,7 +12,8 @@ public:
     virtual void Slot01() = 0;
 };
 
-// The constructor adds the object to the path builder factories under Request's type; it is only declared here.
+// Read from the listing and not compared by any unit here: the constructor adds the object to the path builder
+// factories under Request's type. It is only declared.
 template <class Request, class Builder>
 class AutoRegisterPathBuilderFactory : public Builder
 {

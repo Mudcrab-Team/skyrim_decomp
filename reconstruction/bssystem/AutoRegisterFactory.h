@@ -42,8 +42,8 @@ public:
     typedef I InterfaceType;
 };
 
-// The constructor adds the object to Manager under a key of the product. It is only declared here; no unit
-// that includes this header compares it.
+// Read from the listing and not compared by any unit here: the constructor adds the object to Manager under a
+// key of the product. It is only declared.
 template <class Parent, class Manager>
 class AutoRegisterFactory : public Parent
 {

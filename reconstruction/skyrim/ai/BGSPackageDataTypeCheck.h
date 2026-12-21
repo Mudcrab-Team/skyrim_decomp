@@ -5,7 +5,8 @@
 // Slot01, Slot02, Value, Data: GUESS(low)
 #pragma once
 
-// Neither class has data members or a user-written constructor: the image only stores the vftable pointer.
+// No data member or constructor is declared: the image stores only the vftable pointer, from which it is
+// inferred that there are no members and that any constructor is empty.
 class IPackageDataTypeCheck
 {
 public:
