@@ -1,4 +1,4 @@
-// Source exposure: mixed (names and declarations from community headers; the pinned image listing; sibling decompilation code; sibling symbol-file names).
+// Source exposure: mixed (names and declarations from community headers; the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiStream: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // NiStream::Unk_07, NiStream::Save1, NiStream::~NiStream: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -251,14 +251,6 @@ public:
 
     // Save1: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
     void Save1(NiBinaryStream* a_stream);  // compared: 0xee4350
-
-    // Save3: GUESS(low); saves this stream to the file named by a_path.
-    bool Save3(const char* a_path);  // compared: 0xee4140
-
-    // FreeLoadData: SYMBOLS(fnv-x360-pdb) SYMBOLS(fo4-pdb) SYMBOLS(tesv-2013-map)
-    // FreeLoadData shape: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); reset the stream's
-    // load state under the critical section. Body at 0xee3f50.
-    void FreeLoadData();  // compared: 0xee3f50
 
     // Functionee4280: GUESS(low); streams this stream's contents through slot 4 into a memory
     // stream and hands the released buffer and length back through the two out-parameters.
