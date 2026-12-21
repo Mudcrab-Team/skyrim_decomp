@@ -68,8 +68,8 @@ void PlayerCharacter::Function697450(Node697450* a_node, bool a_flag)
     }
 }
 
-// Handles a pending save-reload confirmation: mode 1 loads the latest save and mode 2
-// marks the main menu as quitting; the pending flag is cleared first.
+// guess: handles a pending confirmation; clears the pending flag first, mode 1 calls the
+// guess-labelled save-manager helper, and mode 2 sets Main's byte at offset 0x11.
 void PlayerCharacter::Function7544b0(std::uint8_t a_mode)
 {
     g_saveReloadRequested = 0;

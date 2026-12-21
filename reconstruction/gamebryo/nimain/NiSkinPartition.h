@@ -32,7 +32,7 @@ public:
     };
     static_assert(sizeof(BoneInfluence) == 0x08, "BoneInfluence size");
 
-    // Orders two bone influences by descending weight for the standard library's sort.
+    // Orders two bone influences by descending weight, heavier first.
     static int __cdecl Functionf08d00(const void* a_lhs, const void* a_rhs);  // compared: 0xf08d00
 
     std::uint8_t unknown10[0x18];  // 10

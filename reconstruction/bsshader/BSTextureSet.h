@@ -118,7 +118,7 @@ public:
 };
 static_assert(sizeof(BSTextureSet) == 0x10, "BSTextureSet size");
 
-// TESBoundObject, BGSTextureSet: GUESS(low) STANDIN; BGSTextureSet has TESBoundObject at 0x0 (size 0x30)
+// TESBoundObject, BGSTextureSet: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; BGSTextureSet has TESBoundObject at 0x0 (size 0x30)
 // and BSTextureSet as its second base at 0x30.
 class TESBoundObject
 {

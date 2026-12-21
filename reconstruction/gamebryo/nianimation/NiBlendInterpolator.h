@@ -14,6 +14,7 @@
 void RetainNiRef(NiRefObject* a_object);
 struct BlendSourceRef
 {
+    // Nullable-pointer constructor: retains a non-null reference.
     BlendSourceRef(NiRefObject* a_reference = nullptr) : reference(a_reference)
     {
         if (reference) {
@@ -33,6 +34,7 @@ public:
 
     struct ThrowInit
     {
+        // Nullable-pointer constructor: retains a non-null object.
         ThrowInit(void* a_value)
         {
             if (a_value) {

@@ -2,7 +2,8 @@
 // image).
 // Code origin: original reconstruction from the pinned image listing; existing BSTextureSet bodies retained.
 // Adapted bodies: none
-// 0x32dde4 BGSTextureSet::dtor
+// 0x32dde4 BGSTextureSet::~BGSTextureSet
+// BGSTextureSet: CRASHLOGGER_PDB(59818@2026.10.24)
 // CI hash: 0x32dde4 ??_EBGSTextureSet@@WDA@EAAPEAXI@Z
 // 0x32dfe0 BSTextureSet::GetRTTI
 // 0x32df90 BSTextureSet::~BSTextureSet
@@ -27,12 +28,10 @@ BSTextureSet::~BSTextureSet()
 {
 }
 
-// Not compared: emits the primary and secondary vtables and their destructor thunks.
-BGSTextureSet::BGSTextureSet()
-{
-}
+// Defaulted constructor: emits the primary and secondary vtables and their destructor thunks.
+BGSTextureSet::BGSTextureSet() = default;
 
-// Destroys the texture set's secondary base subobject after the primary TESBoundObject base.
+// Destroys the texture set's secondary base subobject; bases are destroyed in reverse declaration order.
 BGSTextureSet::~BGSTextureSet()
 {
 }
