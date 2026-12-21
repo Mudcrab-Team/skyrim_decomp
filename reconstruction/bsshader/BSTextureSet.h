@@ -117,24 +117,3 @@ public:
     virtual ~BSTextureSet();  // compared: 0x32df90 (scalar deleting destructor)
 };
 static_assert(sizeof(BSTextureSet) == 0x10, "BSTextureSet size");
-
-// TESBoundObject, BGSTextureSet: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; BGSTextureSet has TESBoundObject at 0x0 (size 0x30)
-// and BSTextureSet as its second base at 0x30.
-class TESBoundObject
-{
-public:
-    virtual ~TESBoundObject();
-
-    std::uint8_t unk08[0x28];
-};
-static_assert(sizeof(TESBoundObject) == 0x30, "TESBoundObject size");
-
-class BGSTextureSet : public TESBoundObject, public BSTextureSet
-{
-public:
-    BGSTextureSet();
-    ~BGSTextureSet() override;
-
-    std::uint8_t unk40[0xF0];
-};
-static_assert(sizeof(BGSTextureSet) == 0x130, "BGSTextureSet size");

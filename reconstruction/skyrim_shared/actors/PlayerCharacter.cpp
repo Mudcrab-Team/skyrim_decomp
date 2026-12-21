@@ -8,7 +8,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0x1e6030 PlayerCharacter::Function1e6030
 // 0x75d390 PlayerCharacter::Function75d390
-// Code origin: Function75d390 original reconstruction from the pinned listing and community declarations (names only); no adapted body; original; Slot8 from template and Function1e6030 from the listing
+// Code origin: Function75d390 and Function7544b0 original reconstructions from the pinned listing; Slot8 from template and Function1e6030 from the listing
 // 0x7544b0 PlayerCharacter::Function7544b0
 // 0x756cb0 PlayerCharacter::Function756cb0
 // 0x697450 PlayerCharacter::Function697450

@@ -15,14 +15,18 @@
 
 class TESObjectCELL;
 
+// IExplosionFactory::InvokeFactory: GUESS(low); pure virtual factory slot, method name guessed
 class IExplosionFactory
 {
 public:
+    // Destroys the factory interface shell; the registry is cleared by the caller below.
     virtual ~IExplosionFactory() {}
-    virtual void Create() = 0;
+    virtual void InvokeFactory() = 0;
 };
 extern bool g_explosionFactoriesInitialized;
 extern IExplosionFactory* g_explosionFactories[2];
+// Function7e9aa0: GUESS(low); clears the factory registry and resets the interface vftable
+void Function7e9aa0(IExplosionFactory* a_factory);
 
 class Explosion
 {
@@ -172,5 +176,4 @@ public:
     virtual Explosion* AsExplosion();  // 8E
     virtual void Slot8F();
     virtual bool OnAddCellPerformQueueReference(TESObjectCELL& a_cell) const;  // 90
-    void Function7e9aa0();  // compared: 0x7e9aa0
 };

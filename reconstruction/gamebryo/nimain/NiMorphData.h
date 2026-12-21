@@ -21,7 +21,6 @@ public:
         void*         m_aTargetVerts;           // 00
         BSFixedString m_kName;                  // 08
         float         m_fLegacyWeight;          // 10
-        std::uint32_t m_pad14;                  // 14
         void*         m_spLegacyInterpolator;   // 18
     };
     static_assert(sizeof(MorphTarget) == 0x20, "morph target layout");

@@ -3,7 +3,7 @@
 // Labels: v2
 // SPDX-License-Identifier: CC0-1.0
 // hkConstraintCinfo, hkSerializableCinfo: EXE_RTTI
-// hkSerializableCinfo: STANDIN EXE_RTTI; only the members and destructors the function needs
+// hkSerializableCinfo: STANDIN EXE_RTTI; only the base members the function needs
 // hkConstraintCinfo::SetConstraintData, hkpConstraintData: GUESS(low); releases the constraint data the info holds
 #pragma once
 

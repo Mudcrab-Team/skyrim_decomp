@@ -8,7 +8,7 @@
 // Adapted bodies: none
 #include "BSCullingProcess.h"
 
-// Forwards one queued culling object to the currently active job culling process.
+// Forwards one object to the currently active job culling process.
 void CullObjectJob(void* a_object)
 {
     g_activeJobCullingProcess->methods->ProcessSingle(
