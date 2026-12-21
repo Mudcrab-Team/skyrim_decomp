@@ -1,0 +1,16 @@
+// Source exposure: mixed.
+// SPDX-License-Identifier: CC0-1.0
+// Code origin: Stamped as a twin of matched 0x7bc510 (unmapped/leaves/PatrolActorPackageData_7bc510): source copied, names replaced by placeholders, and the values that differ set to this function's; parts it does not use are left out.
+// Functione1b2e0, Ownere1b2e0: GUESS(low) STANDIN
+#pragma once
+#include <cstdint>
+#include "PatrolActorPackageData_7bc510.h"
+
+class Ownere1b2e0
+{
+public:
+    bool Functione1b2e0();
+    std::uint8_t unknown00[88];
+    std::uint32_t unk58;
+};
+static_assert(offsetof(Ownere1b2e0, unk58) == 88, "field offset");
