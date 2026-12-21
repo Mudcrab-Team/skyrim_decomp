@@ -35,7 +35,10 @@ For a scalar deleting destructor identified in your own local evidence, `start` 
 `--deleting-cleanup inline` or `--deleting-cleanup out-of-line`. The former generates the ordinary
 empty complete-destructor definition plus a constructor to emit the deleting wrapper; add any
 observed member cleanup. The latter generates only the destructor declaration plus the emission
-constructor, so comparison can bind the call to the separate complete destructor. Without this
+constructor, so comparison can bind the call to the separate complete destructor. Keep the
+constructor's body empty and keep its `not compared` comment (the one `start` writes, or the short form below):
+the self-review brief (docs/self-review.md) accepts it only in that form and only next to the compared deleting
+destructor. Without this
 choice the body stays unfilled. Neither option guesses cleanup from object size.
 
 For example, with an out-of-line base destructor:
