@@ -1,10 +1,11 @@
 // Source exposure: mixed (the pinned image listing; community headers; sibling sources through the included shared header).
-// Code origin: original reconstruction from the pinned image listing.
+// Code origin: adapted (BSHandleRefObject::DecRefCount); the rest is an original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSHandleRefObject, DecRefCount, DeleteThis, TESForm, TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // refCount: GUESS(low)
 // PointerPair5dd9e0, PointerPair6bace0, unk00, unk08, unk0C, first, second: STANDIN GUESS(low); two classes that are not known by name
 // _InterlockedDecrement: compiler intrinsic
+// Adapted bodies: BSHandleRefObject::DecRefCount from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSHandleRefObject.cpp:12 (MIT); the atomic step is written with the compiler intrinsic.
 #pragma once
 
 #include <cstdint>

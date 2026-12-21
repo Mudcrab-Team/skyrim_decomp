@@ -8,7 +8,7 @@
 // CI hash: 0xf81790 ?CreateObject@NiMorphData@@SAPEAVNiObject@@XZ
 // 0xf81e50 NiMorphData::CreateStreamObject
 // CI hash: 0xf81e50 ?CreateStreamObject@NiMorphData@@SAPEAVNiObject@@XZ
-// Adapted bodies: none.
+// Adapted bodies: none written here; AutoMemContext::AutoMemContext comes from the shared header, which cites its source.
 #include "NiMorphData_f81790.h"
 
 #include "bscore/AutoMemContext.h"

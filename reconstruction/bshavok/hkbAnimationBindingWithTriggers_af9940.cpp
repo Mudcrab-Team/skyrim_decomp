@@ -19,7 +19,7 @@ hkbAnimationBindingWithTriggers::hkbAnimationBindingWithTriggers() :
 {
 }
 
-// Starts with no unk10 and the driver enabled.
+// Starts with the array empty and the flag clear.
 hkbHandIkDriver::hkbHandIkDriver() :
     unk20(false)
 {

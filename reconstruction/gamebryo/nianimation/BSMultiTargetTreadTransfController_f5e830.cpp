@@ -8,7 +8,7 @@
 // CI hash: 0xf5e830 ?CreateObject@BSMultiTargetTreadTransfController@@SAPEAVNiObject@@XZ
 // 0xf5f590 BSMultiTargetTreadTransfController::CreateStreamObject
 // CI hash: 0xf5f590 ?CreateStreamObject@BSMultiTargetTreadTransfController@@SAPEAVNiObject@@XZ
-// Adapted bodies: none.
+// Adapted bodies: none written here; AutoMemContext::AutoMemContext comes from the shared header, which cites its source.
 #include "BSMultiTargetTreadTransfController_f5e830.h"
 
 #include "bscore/AutoMemContext.h"

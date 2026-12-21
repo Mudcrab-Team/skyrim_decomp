@@ -8,7 +8,7 @@
 // CI hash: 0xef2130 ?CreateObject@BSTriShape@@SAPEAVNiObject@@XZ
 // 0xef2390 BSTriShape::CreateStreamObject
 // CI hash: 0xef2390 ?CreateStreamObject@BSTriShape@@SAPEAVNiObject@@XZ
-// Adapted bodies: none.
+// Adapted bodies: none written here; AutoMemContext::AutoMemContext comes from the shared header, which cites its source.
 #include "BSTriShape_ef2130.h"
 
 #include "bscore/AutoMemContext.h"

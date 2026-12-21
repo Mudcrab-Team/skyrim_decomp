@@ -10,7 +10,7 @@
 // CI hash: 0x15717b0 ?CreateStreamObject@BSDynamicLines@@SAPEAVNiObject@@XZ
 // 0x1571300 BSDynamicLines::BSDynamicLines
 // CI hash: 0x1571300 ??0BSDynamicLines@@QEAA@XZ
-// Adapted bodies: none.
+// Adapted bodies: none written here; AutoMemContext::AutoMemContext comes from the shared header, which cites its source.
 #include "BSDynamicLines_1571190.h"
 
 #include "bscore/AutoMemContext.h"

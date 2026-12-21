@@ -5,7 +5,7 @@
 // type, triangleCount, vertexCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // unk10, unk151: GUESS(low)
 // CreateObject, CreateStreamObject: GUESS(low); the image holds two equal factories, one of them registered with the stream loader
-// a_size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// a_size: GUESS(low)
 #pragma once
 
 #include <cstddef>

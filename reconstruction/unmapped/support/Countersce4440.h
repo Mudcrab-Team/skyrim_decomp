@@ -9,11 +9,11 @@
 class Countersce4440
 {
 public:
-    // Sets the two counters, then goes on with the rest of the reset.
+    // Sets the first and the last word, then goes on with the rest of the reset.
     void Reset();
     void Functionce4460();  // callee at 0xce4460
 
-    std::uint32_t unk000;         // 000
-    std::uint8_t  unk004[0x9C0];  // 004
-    std::uint32_t unk9C4;         // 9C4
+    std::uint32_t unk000;       // 000
+    std::uint32_t unk004[624];  // 004
+    std::uint32_t unk9C4;       // 9C4
 };

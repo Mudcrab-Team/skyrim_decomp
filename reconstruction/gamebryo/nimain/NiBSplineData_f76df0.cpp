@@ -8,7 +8,7 @@
 // CI hash: 0xf76df0 ?CreateObject@NiBSplineData@@SAPEAVNiObject@@XZ
 // 0xf776d0 NiBSplineData::CreateStreamObject
 // CI hash: 0xf776d0 ?CreateStreamObject@NiBSplineData@@SAPEAVNiObject@@XZ
-// Adapted bodies: none.
+// Adapted bodies: none written here; AutoMemContext::AutoMemContext comes from the shared header, which cites its source.
 #include "NiBSplineData_f76df0.h"
 
 #include "bscore/AutoMemContext.h"

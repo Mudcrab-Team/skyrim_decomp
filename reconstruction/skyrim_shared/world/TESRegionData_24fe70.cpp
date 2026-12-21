@@ -7,7 +7,7 @@
 // Adapted bodies: none.
 #include "TESRegionData_24fe70.h"
 
-// Starts with no flags and the middle priority.
+// Starts with no flags and a priority of 50.
 TESRegionData::TESRegionData() :
     flags(0),
     unk09(0),

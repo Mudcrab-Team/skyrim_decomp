@@ -8,7 +8,7 @@
 // CI hash: 0xf8aab0 ?CreateObject@BSAnimNotes@@SAPEAVNiObject@@XZ
 // 0xf8acb0 BSAnimNotes::CreateStreamObject
 // CI hash: 0xf8acb0 ?CreateStreamObject@BSAnimNotes@@SAPEAVNiObject@@XZ
-// Adapted bodies: none.
+// Adapted bodies: none written here; AutoMemContext::AutoMemContext comes from the shared header, which cites its source.
 #include "BSAnimNotes_f8aab0.h"
 
 #include "bscore/AutoMemContext.h"

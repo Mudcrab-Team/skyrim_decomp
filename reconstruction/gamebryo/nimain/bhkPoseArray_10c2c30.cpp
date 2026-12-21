@@ -8,7 +8,7 @@
 // CI hash: 0x10c2c30 ?CreateObject@bhkPoseArray@@SAPEAVNiObject@@XZ
 // 0x10c3310 bhkPoseArray::CreateStreamObject
 // CI hash: 0x10c3310 ?CreateStreamObject@bhkPoseArray@@SAPEAVNiObject@@XZ
-// Adapted bodies: none.
+// Adapted bodies: none written here; AutoMemContext::AutoMemContext comes from the shared header, which cites its source.
 #include "bhkPoseArray_10c2c30.h"
 
 #include "bscore/AutoMemContext.h"

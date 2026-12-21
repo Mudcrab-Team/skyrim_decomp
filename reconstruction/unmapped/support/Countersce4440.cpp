@@ -6,7 +6,7 @@
 // Adapted bodies: none.
 #include "Countersce4440.h"
 
-// Sets the two counters, then goes on with the rest of the reset.
+// Sets the first and the last word, then goes on with the rest of the reset.
 void Countersce4440::Reset()
 {
     unk000 = 0;

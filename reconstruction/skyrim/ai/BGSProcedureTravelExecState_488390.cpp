@@ -7,7 +7,7 @@
 // Adapted bodies: none.
 #include "BGSProcedureTravelExecState_488390.h"
 
-// Starts empty, in state one.
+// Starts empty, with the last member at one.
 BGSProcedureTravelExecState::BGSProcedureTravelExecState() :
     unk08(0),
     unk10(0),

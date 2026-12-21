@@ -8,7 +8,7 @@
 // CI hash: 0xef2a20 ?CreateObject@NiAlphaProperty@@SAPEAVNiObject@@XZ
 // 0xef2be0 NiAlphaProperty::CreateStreamObject
 // CI hash: 0xef2be0 ?CreateStreamObject@NiAlphaProperty@@SAPEAVNiObject@@XZ
-// Adapted bodies: none.
+// Adapted bodies: none written here; AutoMemContext::AutoMemContext comes from the shared header, which cites its source.
 #include "NiAlphaProperty_ef2a20.h"
 
 #include "bscore/AutoMemContext.h"

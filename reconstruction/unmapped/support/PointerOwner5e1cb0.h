@@ -1,12 +1,11 @@
 // Source exposure: mixed (the pinned image listing; community headers; sibling sources through the included shared header).
-// Code origin: original reconstruction from the pinned image listing.
+// Code origin: adapted (NiRefObject::DecRefCount); the rest is an original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiRefObject, DecRefCount, DeleteThis: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // refCount: GUESS(low)
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsshader/boltshader.cpp:31 resembles NiRefObject::DecRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/distantlodshader_decls.h:25 resembles NiRefObject::DecRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // PointerOwner5e1cb0, PointerOwner1069120, Base15355b0, Base1068dc0, pointer, unk00: STANDIN GUESS(low); two classes that are not known by name
 // _InterlockedDecrement: compiler intrinsic
+// Adapted bodies: NiRefObject::DecRefCount from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiRefObject.cpp:28 (MIT); the atomic step is written with the compiler intrinsic.
 #pragma once
 
 #include <cstdint>
