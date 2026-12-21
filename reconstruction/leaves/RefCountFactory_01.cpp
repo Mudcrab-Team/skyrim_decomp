@@ -52,94 +52,117 @@
 
 namespace RefCountFactory_01_ns {
 
+// Allocates and constructs a Der_85f800 from a reference-counted base and argument.
 Der_85f800* Create_85f800(DerRef_8608b0* a, void* b) {
     return new Der_85f800(SmartPtr<DerRef_8608b0>(a), b);
 }
 
+// Allocates and constructs a Der_8873a0 from a reference-counted base and argument.
 Der_8873a0* Create_8873a0(DerRef_887cc0* a, void* b) {
     return new Der_8873a0(SmartPtr<DerRef_887cc0>(a), b);
 }
 
+// Allocates and constructs a Der_8874b0 from a reference-counted base and argument.
 Der_8874b0* Create_8874b0(DerRef_887cc0* a, void* b) {
     return new Der_8874b0(SmartPtr<DerRef_887cc0>(a), b);
 }
 
+// Allocates and constructs a Der_891150 from a reference-counted base and argument.
 Der_891150* Create_891150(DerRef_891d90* a, void* b) {
     return new Der_891150(SmartPtr<DerRef_891d90>(a), b);
 }
 
+// Allocates and constructs a Der_891260 from a reference-counted base and argument.
 Der_891260* Create_891260(DerRef_891d90* a, void* b) {
     return new Der_891260(SmartPtr<DerRef_891d90>(a), b);
 }
 
+// Allocates and constructs a Der_89b9a0 from a reference-counted base and argument.
 Der_89b9a0* Create_89b9a0(DerRef_89c770* a, void* b) {
     return new Der_89b9a0(SmartPtr<DerRef_89c770>(a), b);
 }
 
+// Allocates and constructs a Der_89bac0 from a reference-counted base and argument.
 Der_89bac0* Create_89bac0(DerRef_89c7a0* a, void* b) {
     return new Der_89bac0(SmartPtr<DerRef_89c7a0>(a), b);
 }
 
+// Allocates and constructs a Der_8a5580 from a reference-counted base and argument.
 Der_8a5580* Create_8a5580(DerRef_8a6650* a, void* b) {
     return new Der_8a5580(SmartPtr<DerRef_8a6650>(a), b);
 }
 
+// Allocates and constructs a Der_8a5690 from a reference-counted base and argument.
 Der_8a5690* Create_8a5690(DerRef_8a6650* a, void* b) {
     return new Der_8a5690(SmartPtr<DerRef_8a6650>(a), b);
 }
 
+// Allocates and constructs a Der_8a59a0 from a reference-counted base and argument.
 Der_8a59a0* Create_8a59a0(DerRef_8a6680* a, void* b) {
     return new Der_8a59a0(SmartPtr<DerRef_8a6680>(a), b);
 }
 
+// Allocates and constructs a Der_8a5ab0 from a reference-counted base and argument.
 Der_8a5ab0* Create_8a5ab0(DerRef_8a6680* a, void* b) {
     return new Der_8a5ab0(SmartPtr<DerRef_8a6680>(a), b);
 }
 
+// Allocates and constructs a Der_8c0e50 from a reference-counted base and argument.
 Der_8c0e50* Create_8c0e50(DerRef_8c17c0* a, void* b) {
     return new Der_8c0e50(SmartPtr<DerRef_8c17c0>(a), b);
 }
 
+// Allocates and constructs a Der_8c0f60 from a reference-counted base and argument.
 Der_8c0f60* Create_8c0f60(DerRef_8c17c0* a, void* b) {
     return new Der_8c0f60(SmartPtr<DerRef_8c17c0>(a), b);
 }
 
+// Allocates and constructs a Der_8c1080 from a reference-counted base and argument.
 Der_8c1080* Create_8c1080(DerRef_8c17f0* a, void* b) {
     return new Der_8c1080(SmartPtr<DerRef_8c17f0>(a), b);
 }
 
+// Allocates and constructs a Der_8cd840 from a reference-counted base and argument.
 Der_8cd840* Create_8cd840(DerRef_8ce6c0* a, void* b) {
     return new Der_8cd840(SmartPtr<DerRef_8ce6c0>(a), b);
 }
 
+// Allocates and constructs a Der_8cd950 from a reference-counted base and argument.
 Der_8cd950* Create_8cd950(DerRef_8ce6c0* a, void* b) {
     return new Der_8cd950(SmartPtr<DerRef_8ce6c0>(a), b);
 }
 
+// Allocates and constructs a Der_8cdc60 from a reference-counted base and argument.
 Der_8cdc60* Create_8cdc60(DerRef_8ce6f0* a, void* b) {
     return new Der_8cdc60(SmartPtr<DerRef_8ce6f0>(a), b);
 }
 
+// Allocates and constructs a Der_8cdd70 from a reference-counted base and argument.
 Der_8cdd70* Create_8cdd70(DerRef_8ce6f0* a, void* b) {
     return new Der_8cdd70(SmartPtr<DerRef_8ce6f0>(a), b);
 }
 
+// Allocates and constructs a Der_8d5ff0 from a reference-counted base and argument.
 Der_8d5ff0* Create_8d5ff0(DerRef_8d66e0* a, void* b) {
     return new Der_8d5ff0(SmartPtr<DerRef_8d66e0>(a), b);
 }
 
+// Allocates and constructs a Der_8d6100 from a reference-counted base and argument.
 Der_8d6100* Create_8d6100(DerRef_8d66e0* a, void* b) {
     return new Der_8d6100(SmartPtr<DerRef_8d66e0>(a), b);
 }
 
+// Allocates and constructs a Der_8e6e60 from a reference-counted base and argument.
 Der_8e6e60* Create_8e6e60(DerRef_8e7490* a, void* b) {
     return new Der_8e6e60(SmartPtr<DerRef_8e7490>(a), b);
 }
 
+// Allocates and constructs a Der_8e6f70 from a reference-counted base and argument.
 Der_8e6f70* Create_8e6f70(DerRef_8e7490* a, void* b) {
     return new Der_8e6f70(SmartPtr<DerRef_8e7490>(a), b);
 }
 
+// Allocates and constructs a Der_8e7090 from a reference-counted base and argument.
 Der_8e7090* Create_8e7090(DerRef_8e74c0* a, void* b) {
     return new Der_8e7090(SmartPtr<DerRef_8e74c0>(a), b);
 }

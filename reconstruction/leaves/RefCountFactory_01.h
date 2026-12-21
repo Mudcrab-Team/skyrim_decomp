@@ -1,7 +1,11 @@
-// Source exposure: binary-analysis
-// Code origin: original reconstruction from the pinned image listing
+// Source exposure: mixed (binary-analysis of the pinned image listing; sibling sources).
+// Code origin: SmartPtr helper bodies follow the cited sibling sources; remaining declarations and bodies reconstructed from the pinned image listing.
+// Adapted bodies: SmartPtr::SmartPtr and SmartPtr::~SmartPtr follow the sibling sources cited below (CC0-1.0).
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00420000_o2.cpp:3069
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00460000_o2.cpp:31576
+// SmartPtr4258e0 (reconstructed here as SmartPtr; SmartPtr::SmartPtr and SmartPtr::~SmartPtr adapted): SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
 // RefCountFactory_01: GUESS(low) STANDIN; stand-in refcounted-object EH factory shard
-// MemMgr, GameAlloc, RefBase, SmartPtr, BaseRef_8608e0, DerRef, Base, Der, Create: GUESS(low) STANDIN; partial stand-in factory helper types and templates
+// MemMgr, GameAlloc, RefBase, BaseRef_8608e0, DerRef, Base, Der, Create: GUESS(low) STANDIN; partial stand-in factory helper types and templates
 #pragma once
 
 #include <cstddef>
