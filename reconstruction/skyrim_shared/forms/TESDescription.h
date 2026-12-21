@@ -1,5 +1,4 @@
-// Source exposure: mixed (binary-analysis of the pinned image, community-headers; sibling decompilation code).
-// Code origin: original reconstruction from the pinned image listing.
+// Source exposure: mixed (binary-analysis of the pinned image, community-headers).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original declarations from the pinned image listing and RTTI, with community names
 // BaseFormComponent: STANDIN EXE_RTTI COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only class names, base chain,

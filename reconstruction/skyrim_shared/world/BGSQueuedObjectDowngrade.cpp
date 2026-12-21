@@ -62,5 +62,3 @@ void BGSQueuedObjectDowngrade::Function51b320()
         UnloadTerrainNodeData(owner->nodes ? &owner->nodes[i] : nullptr, kUnloadMode);
     }
 }
-
-// Returns true when bit 6 of the owner flags is set and this request is not cancelled.

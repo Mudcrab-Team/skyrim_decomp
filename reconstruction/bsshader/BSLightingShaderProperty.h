@@ -1,14 +1,13 @@
-// Source exposure: mixed (local binary analysis and public names; CommonLibSSE-NG declarations; CrashLogger PDB names).
+// Source exposure: mixed (local binary analysis and public names).
 // Code origin: Written for this reconstruction from the listing; names from the existing header and the public CommonLibSSE-NG layout.
 // Origin: {"generator_family":"const-return","generator_version":"2","name_source":{"confidence":"medium","kind":"public","repository":"CharmedBaryon/CommonLibSSE-NG","revision":"b93280e832f263dbef44e44cbe2936622a02f91a","source":"ng-slot"},"template_digest":"df32415c55896040a11705484c0f0da5801925ec042c4cc3a23c954179756459"}
 // Adapted bodies: none. Body synthesized from the bounded leaf template.
 // BSLightingShaderProperty: EXE_RTTI
 // QShader: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; offset measured
-// unk08, unk40: GUESS(low); storage names invented for the measured member offsets
+// pad08, pad40: GUESS(low); storage names invented for the measured member offsets
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // QMaterialAlpha, material, unk80, materialAlpha: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// InitINISettings: CRASHLOGGER_PDB(59818@2026.10.24)
 // baseTexture: GUESS(low); offset 0x48 measured from the getter listing
 #pragma once
 #include <cstdint>
@@ -24,9 +23,9 @@ struct PropertyFlagHolder
 class BSLightingShaderMaterialBase
 {
 public:
-    std::uint8_t unk00[0x48];  // 00
+    std::uint8_t pad00[0x48];  // 00
     void* baseTexture;         // 48
-    std::uint8_t unk50[0x30];  // 50
+    std::uint8_t pad50[0x30];  // 50
     float materialAlpha;       // 80
 };
 
@@ -40,9 +39,9 @@ public:
     bool Function14e8350(const PropertyFlagHolder* a_other) const;
     virtual float QMaterialAlpha();  // NG slot 32
 
-    std::uint8_t    unk08[0x30];  // 08
+    std::uint8_t    pad08[0x30];  // 08
     std::uint64_t   flags;        // 38
-    std::uint8_t    unk40[0x38];  // 40
+    std::uint8_t    pad40[0x38];  // 40
     BSLightingShaderMaterialBase* material;  // 78
     std::uint64_t   unk80;        // 80
 public:

@@ -1,17 +1,15 @@
 // Source exposure: mixed (community declarations; the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Code origin: original bodies; class layout and virtual slot order follow the community declarations and the pinned listing.
 // Declarations informed by powerof3/CommonLibSSE, GPL-3.0.
 // BSMultiBoundNode, BSNiNode, BSMultiBound, BSMultiBoundShape, NiPoint3, QPointWithin, QWithinPoint, Unk_26, multiBound, cullingMode, lastAccumTime, unk10, pad14, data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSMultiBoundNode::CheckBound1, BSMultiBoundNode::CheckBound2, BSMultiBoundShape::CheckBound, NiBound: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // GetMultiBoundRoom, IsEqual, ~BSMultiBoundNode, GetRTTI, AsMultiBoundNode, CreateClone, LoadBinary, LinkObject, RegisterStreamables, SaveBinary, UpdateDownwardPass, UpdateWorldBound, OnVisible, UpdateUpwardPass: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSMultiBoundShape::unknown10, NiPointer::ptr, NiRefCountView, NiRefCountView::vtable, NiRefCountView::refCount: GUESS(low)
+// BSMultiBoundShape::unknown10: GUESS(low)
 #pragma once
 
 #include <cstdint>
 #include <cstddef>
-#include <intrin.h>
 #include "declarations/NiNode.h"
 
 class BSMultiBoundRoom;
@@ -19,49 +17,6 @@ class NiPoint3;
 class NiBound;
 class BSMultiBound;
 class BSMultiBoundShape;
-
-struct NiRefCountView
-{
-    void* vtable;
-    // volatile: atomic intrusive reference count required by _InterlockedDecrement
-    volatile long refCount;
-};
-
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : ptr(nullptr) {}
-    ~NiPointer() { DecRef(ptr); }
-
-    NiPointer& operator=(T* a_ptr)
-    {
-        if (ptr != a_ptr) {
-            T* oldPtr = ptr;
-            ptr = a_ptr;
-            DecRef(oldPtr);
-        }
-        return *this;
-    }
-
-    T* operator->() const { return ptr; }
-    bool operator==(const NiPointer& a_rhs) const { return ptr == a_rhs.ptr; }
-
-private:
-    static void DecRef(T* a_obj)
-    {
-        if (a_obj) {
-            auto* view = reinterpret_cast<NiRefCountView*>(a_obj);
-            // Shared scene objects release ownership atomically across threads.
-            const long count = _InterlockedDecrement(&view->refCount);
-            if (count == 0) {
-                a_obj->DeleteThis();
-            }
-        }
-    }
-
-    T* ptr;
-};
 
 class BSNiNode : public NiNode
 {
@@ -123,7 +78,7 @@ public:
     virtual bool CheckBound1(const BSMultiBound& a_targetBound);  // 40
     virtual bool CheckBound2(const NiBound& a_targetBound);  // 41
 
-    NiPointer<BSMultiBound> multiBound;  // 128, NG: NiPointer<BSMultiBound>
+    BSMultiBound* multiBound;  // 128, NG: NiPointer<BSMultiBound>
     std::uint32_t cullingMode;  // 130, NG: BSCullingProcess::BSCPCullingType
     float lastAccumTime;  // 134
 };

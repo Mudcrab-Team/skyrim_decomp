@@ -1,4 +1,4 @@
-// Source exposure: mixed (local binary analysis and public names; CommonLibSSE-NG declarations; CrashLogger PDB function boundaries).
+// Source exposure: mixed (local binary analysis and public names).
 // Code origin: existing unit plus original reconstruction of archive stream helpers.
 // Adapted bodies: none.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
@@ -9,7 +9,6 @@
 // 0xeb9f10 CompressedArchiveFile::Functioneb9f10
 // 0xeb9f40 CompressedArchiveFile::Functioneb9f40
 #include "CompressedArchiveFile.h"
-#include "../unmapped/wrappers/MemoryAllocDynamic.h"
 
 void CompressedReadFn();
 void CompressedWriteFn();

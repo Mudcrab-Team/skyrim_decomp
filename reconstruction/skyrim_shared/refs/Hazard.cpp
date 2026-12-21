@@ -7,12 +7,6 @@
 // 0x7ee8d0 Hazard::IsPermanent
 #include "Hazard.h"
 
-#include <intrin.h>
-
-// Function150cff0, g_unk_1420D68B0: GUESS(low)
-extern void* g_unk_1420D68B0;
-void Function150cff0(void* a_mgr, void* a_ptr);
-
 void Hazard::Unk_A3()
 {
 }

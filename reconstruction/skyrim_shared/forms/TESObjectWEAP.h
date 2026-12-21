@@ -42,13 +42,6 @@ public:
     // Function241120, Function28baf0: GUESS(low); both read the 19C/19D/19E bytes
     bool Function241120() const;  // compared: 0x241120
     std::uint32_t Function28baf0() const;  // compared: 0x28baf0
-    // Function28bc20: GUESS(low)
-    void Function28bc20(std::uint8_t a_value);
-    // Function28c2c0: GUESS(low)
-    void* Function28c2c0(void* a_arg);
-    // Function28da90: GUESS(low)
-    bool Function28da90(void* a_arg);
-    void Function28e6a0();
 
     // RangedData, RangedData::numProjectiles, rangedData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
     struct RangedData
@@ -81,12 +74,3 @@ TESFile* ResolveOwnerFile(const TESForm* a_form, std::uint32_t a_index);
 
 // ImpactDataSetFunction31e710: GUESS(low); the callee at 0x31e710 takes the impact data set and returns a pointer
 void* ImpactDataSetFunction31e710(BGSImpactDataSet* a_set);
-
-// Function1CDD10, FunctionCDE250, FunctionCDE810, g_unk14369AC98, g_unk14369A810,
-// g_unk207b170: GUESS(low); the callees and globals of the ranged-data bodies, known only by position.
-bool  Function1CDD10(void* a_this, void* a_arg, std::uint32_t a_value);
-void* FunctionCDE250(void* a_mgr, std::uint32_t a_size, std::uint32_t a_arg2, std::uint32_t a_arg3);
-void  FunctionCDE810(void* a_mgr, std::uint32_t* a_flag);
-extern std::uint32_t      g_unk14369AC98;
-extern std::uint8_t      g_unk14369A810;
-extern const std::uint8_t g_unk207b170;

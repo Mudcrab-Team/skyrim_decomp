@@ -1,4 +1,4 @@
-// Source exposure: mixed (class layout and the table name are observed from the listing; CommonLibSSE-NG declarations, community declarations, sibling symbol-file names labelled below; through MemoryManager.h, NiObject.h, CommonLibSSE-NG declarations, community declarations, sibling symbol-file names; CrashLogger PDB names).
+// Source exposure: mixed (class layout and the table name are observed from the listing; CommonLibSSE-NG declarations, community declarations, sibling symbol-file names labelled below; through MemoryManager.h, NiObject.h, CommonLibSSE-NG declarations, community declarations, sibling symbol-file names).
 // Code origin: original body written from the local listing; the CommonLibSSE-NG declarations and symbol-file names labelled below come with the factories (#2022).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSEffectShaderPropertyFloatController: EXE_RTTI
@@ -7,7 +7,6 @@
 // ObjectBase157bdf0, unk10, a_size: GUESS(low) STANDIN; the direct base, whose constructor is out of line, standing for the leading unk00[0x50] storage of the stub
 // MemoryManager, Allocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Instance: SYMBOLS(fo4-pdb)
-// BSEffectShaderPropertyFloatController::InitSDM: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
 #include <cstddef>
