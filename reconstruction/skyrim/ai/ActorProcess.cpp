@@ -75,11 +75,7 @@
 // 0x6e97b0 ActorProcess::Function6e97b0
 // 0x7220d0 ActorProcess::Function7220d0
 // 0x721270 ActorProcess::Function721270
-// 0x7274c0 ActorProcess::Function7274c0
-// 0x7022e0 ActorProcess::Function7022e0
 // 0x7272c0 ActorProcess::Function7272c0
-// 0x727bf0 ActorProcess::Function727bf0
-// 0x727130 ActorProcess::Function727130
 #include "ActorProcess.h"
 #include <intrin.h>
 
@@ -865,35 +861,7 @@ namespace
     };
 }
 
-void ActorProcess::Function7274c0(ActorProcessTarget* a_actor)
-{
-    if (!middleHigh) {
-        return;
-    }
-    InventoryChanges* changes = GetInventoryChanges(a_actor);
-    if (changes) {
-        WornItemVisitor7274c0 visitor;
-        changes->VisitWornItems(visitor);
-        middleHigh->unk319 = visitor.found;
-    } else {
-        middleHigh->unk319 = false;
-    }
-}
 
-void ActorProcess::Function7022e0()
-{
-    if (high && high->unk1E8) {
-        ScopedTlsValue guard(0x34);
-        RefCountedTarget* old = high->unk1E8;
-        if (old) {
-            high->unk1E8 = nullptr;
-            // reference count must be decremented atomically across threads
-            if (_InterlockedDecrement(reinterpret_cast<volatile long*>(&old->refCount)) == 0) {
-                old->DeleteThis();
-            }
-        }
-    }
-}
 
 void ActorProcess::Function7272c0(NiAVObject* a_root, BGSBodyPartData* a_bodyPartData)
 {
@@ -923,40 +891,4 @@ void ActorProcess::Function7272c0(NiAVObject* a_root, BGSBodyPartData* a_bodyPar
             middleHigh->torsoNode = GetBoneFromName(a_root, torso->name, true);
         }
     }
-}
-
-bool ActorProcess::Function727bf0(const std::uint32_t& a_value) const
-{
-    if (middleHigh) {
-        const std::uint32_t count = middleHigh->unk98;
-        std::int32_t found = -1;
-        for (std::uint32_t i = 0; i < count && found == -1; ++i) {
-            if (middleHigh->unk88[i] == a_value) {
-                found = static_cast<std::int32_t>(i);
-            }
-        }
-        if (found != -1) {
-            return true;
-        }
-    }
-    return false;
-}
-
-bool ActorProcess::Function727130(SimpleListNode727130* a_list, std::uint32_t a_mask)
-{
-    if (middleHigh) {
-        std::uint32_t flags = middleHigh->unk2FC;
-        if (middleHigh->unk31A) {
-            for (SimpleListNode727130* node = a_list; node; node = node->next) {
-                if (!node->next && !node->item) {
-                    break;
-                }
-                flags |= Function1539e0(Function5bb090(node->item));
-            }
-            middleHigh->unk31A = false;
-        }
-        middleHigh->unk2FC = flags;
-        return (flags & a_mask) > 0;
-    }
-    return false;
 }

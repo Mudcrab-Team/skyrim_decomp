@@ -3,7 +3,6 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0xd14810 GASObjectInterface::ToASCharacter
 // 0xd12890 GASObject::GASObjectInterface_04
-// 0xd126f0 GASObjectInterface::Functiond126f0
 // 0xd13570 GASObject::Functiond13570
 // 0xd14290 GASObject::Functiond14290
 // Adapted bodies: none
@@ -23,16 +22,6 @@ void GASObject::GASObjectInterface_04(GASEnvironment* a_env, const GASString& a_
     GASObjectInterface_0B(&a_env->stringContext, a_name, a_value);
 }
 
-GASObject* GASObjectInterface::Functiond126f0(GASObjectInterface* a_obj, GASStringContext* a_stringContext, const GASString& a_name)
-{
-    while (a_obj) {
-        if (a_obj->GASObjectInterface_09(a_stringContext, a_name, false)) {
-            return static_cast<GASObject*>(a_obj);
-        }
-        a_obj = a_obj->__proto__;
-    }
-    return nullptr;
-}
 
 // Walks the prototype chain from the embedded object; with the flag each node is asked,
 // without it the chain is searched for the given object.

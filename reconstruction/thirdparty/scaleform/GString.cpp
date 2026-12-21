@@ -1,7 +1,6 @@
 // Source exposure: mixed (community headers; the pinned image listing; CrashLogger PDB names).
 // Code origin: original implementations based on the pinned game build, with the cited declarations.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// 0xcfc900 GString::GString
 // 0xcfc9d0 GString::GString
 // 0xcfe210 GString::BernsteinHashFunction
 // 0xcfe240 GString::BernsteinHashFunctionCIS
@@ -10,13 +9,6 @@
 #include <cstring>
 
 // The CrashLogger PDB names this class by its later Scaleform namespace name; this unit keeps the GFx 3 / CommonLib name.
-GString::GString()
-{
-    // A default string shares the empty descriptor.
-    pData = &NullData;
-    NullData.AddRef();
-}
-
 GString::GString(const char* a_data, std::size_t a_size)
 {
     DataDesc* desc;

@@ -9,7 +9,6 @@
 // 0x796460 MovementControllerNPC::Function796460
 // 0x7964d0 MovementControllerNPC::Function7964d0
 // 0x796ac0 MovementControllerNPC::Unk_0F
-// 0x796ad0 MovementControllerNPC::Unk_10
 // 0x798770 MovementControllerNPC::Function798770
 // 0x798880 MovementControllerNPC::Function798880
 // 0x798900 MovementControllerNPC::Function798900
@@ -108,14 +107,6 @@ private:
     std::uint32_t _saved;
 };
 
-void MovementControllerNPC::Unk_10()
-{
-    AutoMemContext context(0x50);
-
-    if (Function1214580(this, movementContextB)) {
-        unknown1C0 = 0x6;
-    }
-}
 
 void MovementControllerNPC::Function798770()
 {

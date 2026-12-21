@@ -17,9 +17,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x2e6710 Actor::GetMountInteraction
 // 0x681d60 Actor::Function681d60
-// 0x6756b0 Actor::IsGhost_1405D2520
 // 0x685a30 Actor::GetHeight
-// 0x6756b0 Actor::IsGhost
 // 0x675350 Actor::SetAvoidanceDisabled
 // 0x6990e0 Actor::UseSkill
 // 0x69f8e0 Actor::AddPerk
@@ -258,23 +256,6 @@ bool Actor::Function681d60() const
     return false;
 }
 
-bool Actor::IsGhost_1405D2520() const
-{
-    const bool baseGhost = static_cast<const TESNPC*>(data.objectReference)->IsGhost();
-    bool       hasExtra;
-    {
-        const BSReadLockGuard locker(extraLock);
-        hasExtra = extraList.HasType(0x1f);
-    }
-    if (hasExtra) {
-        if (currentProcess) {
-            return currentProcess->unk50 ? static_cast<bool>(currentProcess->unk50->isGhost) : false;
-        }
-        return extraList.IsGhost();
-    }
-    return baseGhost;
-}
-
 namespace {
 class WarmthVisitor : public InventoryChanges::IItemChangeVisitor {
 public:
@@ -297,23 +278,6 @@ float Actor::GetHeight() const
     }
     const float diff = GetBoundMax().z - GetBoundMin().z;
     return GetScale() * diff;
-}
-
-bool Actor::IsGhost() const
-{
-    const bool baseGhost = static_cast<const TESNPC*>(data.objectReference)->IsGhost();
-    bool       hasExtra;
-    {
-        const BSReadLockGuard locker(extraLock);
-        hasExtra = extraList.HasType(0x1f);
-    }
-    if (hasExtra) {
-        if (currentProcess) {
-            return currentProcess->unk50 ? static_cast<bool>(currentProcess->unk50->isGhost) : false;
-        }
-        return extraList.IsGhost();
-    }
-    return baseGhost;
 }
 
 // Actor::GetLineOfSightImplementation and Actor::Function8ae7d0 are matched in their own units

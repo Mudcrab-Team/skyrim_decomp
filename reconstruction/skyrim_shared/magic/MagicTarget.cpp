@@ -7,7 +7,6 @@
 // 0x5d0e30 MagicTarget::sub_140552840
 // 0x5d16d0 MagicTarget::HasMagicEffect
 // 0x5d16d0 MagicTarget::HasMagicEffect_1405530D0
-// 0x5d14f0 MagicTarget::Function5d14f0
 // 0x5d2f30 MagicTarget::Function5d2f30
 // 0x5d0db0 MagicTarget::Function5d0db0
 // 0x5d1930 MagicTarget::Function5d1930
@@ -78,20 +77,6 @@ public:
     std::uint32_t unk;
     bool found;
 };
-
-// 0x5d14f0 MagicTarget::Function5d14f0
-bool MagicTarget::Function5d14f0(std::uint32_t a_unk)
-{
-    ArchetypeEffectVisitor5d14f0 visitor(a_unk);
-    EffectNode* node = GetActiveEffectList();
-    std::uint32_t result = (node && node->item) ? 1 : 0;
-    while (node && result == 1) {
-        EffectVisitor& base = visitor;
-        result = base.Accept(node->item);
-        node = node->next;
-    }
-    return visitor.found;
-}
 
 ActiveEffect* MagicTarget::Function5d2f30(std::uint16_t a_word)
 {

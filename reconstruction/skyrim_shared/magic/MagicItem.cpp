@@ -3,10 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x146900 MagicItem::IsMagicItem
 // 0x150310 MagicItem::IsValid
-// 0x151b40 MagicItem::Function151b40
-// 0x151c60 MagicItem::Function151c60
 // 0x5d1470 MagicTarget::sub_140552E80
-// 0x5d5420 MagicItem::Function5d5420
 // Recipe: reconstruction/recipes/o2-fpfast.json
 // Cookbook: 0x5d5420 48
 // Adapted bodies: none. Function5d5420's body is synthesized from the bounded leaf template;
@@ -121,19 +118,7 @@ static void VisitEffectsHelper(MagicItem* item, MagicItemTraversalFunctor* visit
     }
 }
 
-std::int32_t MagicItem::Function151b40()
-{
-    LocalCountFunctor visitor;
-    VisitEffectsCountHelper(this, &visitor);
-    return visitor.index;
-}
 
-std::int32_t MagicItem::Function151c60(void* a_target)
-{
-    LocalFindFunctor visitor(a_target);
-    VisitEffectsHelper(this, &visitor);
-    return visitor.index;
-}
 
 static void VisitEffects(EffectNode* a_node, EffectVisitor& a_visitor)
 {
@@ -149,32 +134,4 @@ bool MagicTarget::sub_140552E80(void* a_target)
     HasTargetVisitor visitor(a_target);
     VisitEffects(GetActiveEffectList(), visitor);
     return visitor.found;
-}
-
-bool MagicItem::Function5d5420(MagicItem* a_item, std::uint32_t a_arg2)
-{
-    if (!a_item) {
-        return false;
-    }
-    switch (a_item->GetSpellType()) {
-    case 0:
-    case 3:
-    case 5:
-        break;
-    case 6:
-    case 12:
-        if (a_item->Unk_55() == 0 || a_arg2 == 3) {
-            return false;
-        }
-        break;
-    default:
-        return false;
-    }
-    if (a_item->Unk_64() != 0.0f) {
-        return false;
-    }
-    if (a_item->Unk_55() != 1) {
-        return false;
-    }
-    return true;
 }

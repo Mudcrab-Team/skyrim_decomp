@@ -11,12 +11,10 @@
 // Code origin: every body here is an original reconstruction from the pinned listing and community declarations (names only); no adapted body. Slot8 comes from the bounded leaf template; Function1e6030, Function75d390, Function756cb0, Function6972a0, Function758680 and FadeOut_1405ECB10 from the listing
 // 0x756cb0 PlayerCharacter::Function756cb0
 // 0x697450 PlayerCharacter::Function697450
-// 0x7490c0 PlayerCharacter::Func180_1406A1BF0
 // Function697450, Node697450, g_collectedNodes, g_collectedNodeCount: GUESS(low)
 
 // 0x6cba30 PlayerCharacter::Function6cba30
 // 0x7568c0 PlayerCharacter::Function7568c0
-// 0x7583e0 PlayerCharacter::AddShout_1406B0D80
 // 0x778bb0 PlayerCharacter::AttachArrow_1406D1A90
 #include "PlayerCharacter.h"
 // Slot8: GUESS(low); method name inferred from vtable owner and slot
@@ -165,18 +163,6 @@ void PlayerCharacter::Function7568c0(bool a_flag)
 }
 
 // Code origin: original reconstruction from the pinned image listing
-bool PlayerCharacter::AddShout_1406B0D80(void* a_arg)
-{
-    bool ok = Function6d4200(a_arg);
-    if (ok) {
-        std::uint8_t local[0x10];
-        Function530880(local, this, a_arg);
-        void* r = Function36dc90();
-        Function5339b0(r, g_unk1420B3A94, local);
-        FunctionA66fc0(g_unk1432113E8);
-    }
-    return ok;
-}
 
 // Code origin: original reconstruction from the pinned image listing
 
@@ -207,18 +193,6 @@ void PlayerCharacter::AttachArrow_1406D1A90()
 
 // IsTaskPoolRequired: CRASHLOGGER_PDB(59818@2026.10.24)
 // g_taskQueue3242650, TaskQueueInterface7490c0, Function668a00, Function6b2330: GUESS(low)
-void PlayerCharacter::Func180_1406A1BF0(void* a_object, std::uint8_t a_argument, std::uint8_t a_extra)
-{
-    if (IsTaskPoolRequired(this)) {
-        g_taskQueue3242650->Function668a00(reinterpret_cast<TaskReference*>(this), a_object, a_argument, a_extra);
-        return;
-    }
-
-    void* result = (*reinterpret_cast<void* (**)(PlayerCharacter*, std::uint8_t)>(*reinterpret_cast<void***>(this) + (0x378 / 8)))(this, 0);
-    Function6b2330(this, a_object, a_argument, result, a_extra);
-    result = (*reinterpret_cast<void* (**)(PlayerCharacter*, std::uint8_t)>(*reinterpret_cast<void***>(this) + (0x378 / 8)))(this, 1);
-    Function6b2330(this, a_object, a_argument, result, a_extra);
-}
 
 // 0x739980 PlayerCharacter::GetDamage
 // Code origin: original reconstruction from the pinned image listing

@@ -19,9 +19,7 @@
 // 0x1a4670 TES::CancelMasterFileLoads
 // 0x1a2200 TES::Function1a2200
 // 0x1b4660 TES::ScalarDeletingDestructor
-// 0x1a18a0 TES::Function1a18a0
 // 0x1aa300 TES::Function1aa300
-// 0x1a6ec0 TES::Function1a6ec0
 // CI hash: 0x1b4660 ?ScalarDeletingDestructor@TES@@QEAAPEAV1@I@Z
 // 0x1a2610 TES::GetWorldSpace
 // GrassManager::RemoveCellGrass, TES::GetLoadedCell, TESObjectLAND::GetGeometry, BGSTerrainManager::hasLOD: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -306,22 +304,6 @@ extern ReferenceListOwner* gReferenceListOwner;
 // 0x1a6ec0: removes a cell from the interior buffer. The callback runs only when the cell is
 // found; the compaction runs unconditionally from the last index tested, so a miss still clears
 // the final slot. Reproduced as compiled, not as intended.
-void TES::Function1a6ec0(TESObjectCELL* a_cell)
-{
-    std::uint32_t index = 0;
-    for (; index < iTempInteriorBufferSize; ++index) {
-        if (a_cell == interiorBuffer[index]) {
-            gReferenceListOwner->Function1bbc80();
-            interiorBuffer[index] = nullptr;
-            break;
-        }
-    }
-    while (index < iTempInteriorBufferSize - 1) {
-        interiorBuffer[index] = interiorBuffer[index + 1];
-        ++index;
-    }
-    interiorBuffer[iTempInteriorBufferSize - 1] = nullptr;
-}
 
 // Takes or releases the havok update lock.
 void TES::LockHavokUpdateMT(bool a_lock)
@@ -578,20 +560,6 @@ TESObjectCELL* Function311640(TESWorldSpace* a_worldSpace);
 TESObjectCELL* Function2ba5d0(TESObjectCELL* a_cell);
 void Function208c60(void* a_arg);
 
-TESObjectCELL* TES::Function1a18a0()
-{
-    if (interiorCell) {
-        return Function2ba5d0(interiorCell);
-    }
-    TESObjectCELL* cell = Function227810(gridCells);
-    if (worldSpace) {
-        cell = Function311640(worldSpace);
-        if (cell) {
-            return Function2ba5d0(cell);
-        }
-    }
-    return cell;
-}
 
 void TES::Function1aa300()
 {

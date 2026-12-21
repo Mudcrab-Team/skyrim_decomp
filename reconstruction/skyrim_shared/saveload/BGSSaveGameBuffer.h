@@ -1,6 +1,6 @@
 // Source exposure: mixed (CommonLibSSE-NG names and declarations; base classes and sizes from the image's run-time type information and the pinned image listing; CrashLogger PDB names).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: original reconstruction from the pinned image listing
+// Code origin: original reconstruction from the pinned image listing; the class and its three slots are declared as in the community headers
 // BGSSaveGameBuffer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // BGSSaveGameBuffer::GetActor, BGSSaveGameBuffer::GetForm, BGSSaveGameBuffer::GetReference: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor, TESForm, TESObjectREFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -8,6 +8,8 @@
 // MemoryManager, MemoryManager::EnsureInit, g_memoryManager, g_memoryManagerState: CRASHLOGGER_PDB(59818@2026.10.24); names from the pinned image's memory helpers
 // MemoryFree: GUESS(low) STANDIN
 // SaveBlock16, ExpandBuffer, Block16, ProduceBlock16, SaveManager639f80, gSaveManager639f80: GUESS(low)
+// SaveForm, SaveDataEndian: CRASHLOGGER_PDB(59818@2026.10.24); the parameters are from the calls in the combat behaviors' saves
+// SaveValue: GUESS(low)
 // SaveData: GUESS(low); a non-virtual write taking one pointer, as the combat behaviors' saves call it
 #pragma once
 
@@ -234,11 +236,17 @@ public:
     // 0x639cd0 saves a variable-length value.
     void SaveVariable(std::uint32_t a_value);
     // 0x639f00 BGSSaveGameBuffer::SaveDataEndian
-    void SaveDataEndian(const void* a_data, std::uint32_t a_size, std::uint32_t a_arg3, std::uint32_t a_arg4);
-    // Declared by main for the combat behaviors' saves; no body exists in the tree, so it stays a
-    // declaration here and the subclasses that need it supply their own form.
-    // Declared by main for the combat behaviors' saves; no definition exists in the tree.
+    void SaveDataEndian(const void* a_data, std::uint32_t a_size, std::uint32_t a_swapSize, std::uint32_t a_flags);
     void SaveData(const void* a_data);
+    void SaveForm(TESForm* a_form, std::uint32_t a_flags);  // callee at 0x639b00
+
+    // Writes one plain value in the save's byte order.
+    template <class T>
+    void SaveValue(const T& a_value)
+    {
+        SaveDataEndian(&a_value, sizeof(T), sizeof(T), 0);
+    }
+
     // 0x63ffa0 BGSSaveGameBuffer::sub_1405A06B0
     void sub_1405A06B0(SaveList* a_list);
     // 0x5bc0d0 BGSSaveGameBuffer::Function5bc0d0
