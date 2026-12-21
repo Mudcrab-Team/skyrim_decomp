@@ -7,8 +7,6 @@
 // CI hash: 0x64d900 ??0GarbageCollector@@QEAA@XZ
 // 0x64da50 GarbageCollector::~GarbageCollector
 // CI hash: 0x64da50 ??1GarbageCollector@@UEAA@XZ
-// 0x64f270 GarbageCollector::CanRunGarbageCollector
-// CI hash: 0x64f270 ?CanRunGarbageCollector@GarbageCollector@@QEAAX_N@Z
 // 0x6505c0 GarbageCollector::dtor_deleting
 // CI hash: 0x6505c0 ??_GGarbageCollector@@UEAAPEAXI@Z
 #include "GarbageCollector.h"
@@ -35,7 +33,3 @@ GarbageCollector::~GarbageCollector()
 }
 
 // Sets the thread-local flag that lets this thread queue garbage.
-void GarbageCollector::CanRunGarbageCollector(bool a_enable)
-{
-    g_canRunGC_tls_0x678 = a_enable;
-}
