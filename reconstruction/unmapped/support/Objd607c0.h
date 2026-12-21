@@ -9,7 +9,7 @@ struct Member0_d607c0
 {
 };
 
-// A partial view of the class that owns the function.
+// The class that owns the function is not identified; this one has a placeholder name.
 class Objd607c0
 {
 public:

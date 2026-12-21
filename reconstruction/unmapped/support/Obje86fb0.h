@@ -11,7 +11,7 @@ struct DataAe86fb0
     std::uint32_t unk08;  // 08
 };
 
-// A partial view of the class that owns the function.
+// The class that owns the function is not identified; this one has a placeholder name.
 class Obje86fb0
 {
 public:

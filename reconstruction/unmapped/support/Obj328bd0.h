@@ -20,7 +20,7 @@ extern Member1_328bd0 g_unk328bd0_1;
 
 void Callee1e3350();
 
-// A partial view of the class that owns the function.
+// The class that owns the function is not identified; this one has a placeholder name.
 class Obj328bd0
 {
 public:

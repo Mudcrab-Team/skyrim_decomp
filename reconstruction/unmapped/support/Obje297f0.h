@@ -14,7 +14,7 @@ extern float g_unke297f0_0;
 
 void Calleee22ec0(Member0_e297f0*, std::uint64_t, std::uint64_t, float);
 
-// A partial view of the class that owns the function.
+// The class that owns the function is not identified; this one has a placeholder name.
 class Obje297f0
 {
 public:

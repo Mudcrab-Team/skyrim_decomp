@@ -30,7 +30,7 @@ struct PtrAd17930
     Member0_d17930 unk20;  // 20
 };
 
-// A partial view of the class that owns the function.
+// The class that owns the function is not identified; this one has a placeholder name.
 class Objd17930
 {
 public:

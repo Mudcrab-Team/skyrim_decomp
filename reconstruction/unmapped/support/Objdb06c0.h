@@ -7,7 +7,7 @@
 
 void Callee12cc830();
 
-// A partial view of the class that owns the function.
+// The class that owns the function is not identified; this one has a placeholder name.
 class Objdb06c0
 {
 public:

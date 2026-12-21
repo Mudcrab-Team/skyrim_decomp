@@ -10,7 +10,7 @@ struct DataAe28330
     std::uint32_t unk00;  // 00
 };
 
-// A partial view of the class that owns the function.
+// The class that owns the function is not identified; this one has a placeholder name.
 class Obje28330
 {
 public:

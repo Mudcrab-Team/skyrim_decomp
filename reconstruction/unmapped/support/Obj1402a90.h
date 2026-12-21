@@ -21,7 +21,7 @@ struct DataA1402a90
 void Callee134fe40(void*);  // declared only
 void Callee126eab0(void*);  // declared only
 
-// A partial view of the class that owns the function.
+// The class that owns the function is not identified; this one has a placeholder name.
 class Obj1402a90
 {
 public:

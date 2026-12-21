@@ -10,7 +10,7 @@ extern std::uint64_t g_unka25460_0;
 
 void Callee15a743c(std::uint64_t, std::uint32_t);
 
-// A partial view of the class that owns the function.
+// The class that owns the function is not identified; this one has a placeholder name.
 class Obja25460
 {
 public:

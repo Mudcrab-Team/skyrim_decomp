@@ -24,7 +24,7 @@ struct PtrAe14d60
     Member0_e14d60 unk18;  // 18
 };
 
-// A partial view of the class that owns the function.
+// The class that owns the function is not identified; this one has a placeholder name.
 class Obje14d60
 {
 public:

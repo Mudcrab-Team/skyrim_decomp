@@ -34,7 +34,7 @@ struct PtrAd16cc0
     Member0_d16cc0 unk20;  // 20
 };
 
-// A partial view of the class that owns the function.
+// The class that owns the function is not identified; this one has a placeholder name.
 class Objd16cc0
 {
 public:

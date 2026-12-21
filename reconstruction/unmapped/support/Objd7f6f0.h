@@ -14,7 +14,7 @@ struct PtrAd7f6f0
     std::uint64_t unk10;  // 10
 };
 
-// A partial view of the class that owns the function.
+// The class that owns the function is not identified; this one has a placeholder name.
 class Objd7f6f0
 {
 public:

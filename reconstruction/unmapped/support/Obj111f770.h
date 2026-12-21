@@ -23,7 +23,7 @@ struct DataB111f770
     float unk1c;  // 1C
 };
 
-// A partial view of the class that owns the function.
+// The class that owns the function is not identified; this one has a placeholder name.
 class Obj111f770
 {
 public:

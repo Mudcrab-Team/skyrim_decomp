@@ -33,7 +33,7 @@ struct PtrBd80380
 
 };
 
-// A partial view of the class that owns the function.
+// The class that owns the function is not identified; this one has a placeholder name.
 class Objd80380
 {
 public:

@@ -160,7 +160,7 @@ void Callee1361130(void*);
 // Called but not reconstructed here.
 void Callee12f9f40(void*);
 
-// A partial view of the class that owns the function.
+// The class that owns the function is not identified; this one has a placeholder name.
 class Obj13e4fb0
 {
 public:

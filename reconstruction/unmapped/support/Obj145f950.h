@@ -38,7 +38,7 @@ void Callee130c6e0(Obj145f950*, DataA145f950*);
 
 void Callee14524f0(Member0_145f950*, Member1_145f950*);
 
-// A partial view of the class that owns the function.
+// The class that owns the function is not identified; this one has a placeholder name.
 class Obj145f950
 {
 public:

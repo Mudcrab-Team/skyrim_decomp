@@ -26,7 +26,7 @@ struct PtrAd81190
     std::uint32_t unk70;  // 70
 };
 
-// A partial view of the class that owns the function.
+// The class that owns the function is not identified; this one has a placeholder name.
 class Objd81190
 {
 public:
