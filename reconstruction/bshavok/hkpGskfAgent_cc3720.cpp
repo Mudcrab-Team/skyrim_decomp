@@ -7,7 +7,7 @@
 // Adapted bodies: none.
 #include "hkpGskfAgent_cc3720.h"
 
-// Starts with no contact points.
+// Passes the arguments to the base and clears the member.
 hkpGskfAgent::hkpGskfAgent(const hkpCdBody& a_bodyA, const hkpCdBody& a_bodyB, hkpContactMgr* a_manager) :
     hkpGskBaseAgent(a_bodyA, a_bodyB, a_manager),
     unk40()

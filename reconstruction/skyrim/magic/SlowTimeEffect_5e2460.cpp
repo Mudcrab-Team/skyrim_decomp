@@ -7,7 +7,7 @@
 // Adapted bodies: none.
 #include "SlowTimeEffect_5e2460.h"
 
-// Starts with no slowdown applied.
+// Passes the arguments to the base and sets the members to their defaults.
 SlowTimeEffect::SlowTimeEffect(Actor* a_caster, MagicItem* a_spell, Effect* a_effect) :
     ScriptEffect(a_caster, a_spell, a_effect),
     unkA0(),

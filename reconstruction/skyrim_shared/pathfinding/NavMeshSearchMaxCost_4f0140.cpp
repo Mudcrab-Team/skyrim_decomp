@@ -7,7 +7,7 @@
 // Adapted bodies: none.
 #include "NavMeshSearchMaxCost_4f0140.h"
 
-// Keeps the three arguments and starts with no cost.
+// Keeps the three arguments and clears the rest.
 NavMeshSearchMaxCost::NavMeshSearchMaxCost(std::uint64_t a_unk1B0, std::uint64_t a_unk1C0, std::uint64_t a_unk1B8) :
     unk1B0(a_unk1B0),
     unk1B8(a_unk1B8),

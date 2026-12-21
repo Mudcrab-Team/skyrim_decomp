@@ -5,6 +5,7 @@
 // Free, GetData, InlineBytes, Count, unk04: GUESS(low)
 // Element19aa30, Element7a18b0, Element1212bf0, Element1216810, unk00: STANDIN GUESS(low); only the sizes and the destructors' addresses are known
 // i, item: GUESS(low)
+// Adapted bodies: BSTSmallArrayHeapAllocator::GetData, from the inline accessor CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h:190 (MIT), as in the matched 0x7a4ce0; the name GetData is a guess and not taken from it.
 #pragma once
 
 #include <cstddef>

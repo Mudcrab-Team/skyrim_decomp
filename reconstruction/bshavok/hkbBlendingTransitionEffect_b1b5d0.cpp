@@ -7,7 +7,7 @@
 // Adapted bodies: none.
 #include "hkbBlendingTransitionEffect_b1b5d0.h"
 
-// Starts with no transition under way.
+// Starts with every member clear and the array empty.
 hkbBlendingTransitionEffect::hkbBlendingTransitionEffect() :
     unk50(0),
     unk54(0),

@@ -63,7 +63,7 @@ public:
     using Key = typename Storage::Key;
 
     // Returns the index of a_key, or the place where it would go, and reports which through a_found.
-    // Nothing reads the third argument.
+    // The second parameter is not read.
     std::uint32_t FindIndex(const Key& a_key, const void* a_unused, bool& a_found) const
     {
         constexpr std::uint32_t notFound = ~0u;

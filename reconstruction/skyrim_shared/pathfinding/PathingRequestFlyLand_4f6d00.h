@@ -9,7 +9,6 @@
 #pragma once
 
 #include <cstddef>
-#include <cfloat>
 #include <cstdint>
 
 // A point, copied as three floats; it has a constructor of its own.

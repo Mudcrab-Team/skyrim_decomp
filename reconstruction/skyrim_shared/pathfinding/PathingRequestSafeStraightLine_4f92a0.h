@@ -3,7 +3,6 @@
 // SPDX-License-Identifier: CC0-1.0
 // PathingRequestSafeStraightLine, PathingRequestClosePoint: EXE_RTTI
 // unk08, unk140, a_rhs: GUESS(low); the members are named by offset
-// a_rhs: GUESS(low)
 #pragma once
 
 #include <cstddef>

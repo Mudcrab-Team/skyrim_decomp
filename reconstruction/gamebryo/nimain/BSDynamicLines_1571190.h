@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; the factory form follows the matched pair 0xf5d9a0 / 0xf5e670 (reconstruction/gamebryo/nianimation/NiMultiTargetTransformController_f5d9a0.cpp).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSDynamicLines, BSLines: EXE_RTTI
-// type: GUESS(low)
+// type: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // unk10, unk151, unk160, unk168, unk170: GUESS(low)
 // ClearedCount, value: STANDIN GUESS(low); a small member class with a constructor of its own; that it is a class and not a plain member is unproven
 // CreateObject, CreateStreamObject, a_size: GUESS(low); the image holds two equal factories, one of them registered with the stream loader

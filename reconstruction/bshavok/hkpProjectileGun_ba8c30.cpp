@@ -7,7 +7,7 @@
 // Adapted bodies: none.
 #include "hkpProjectileGun_ba8c30.h"
 
-// Starts with no projectiles.
+// Starts with the array empty.
 hkpProjectileGun::hkpProjectileGun()
 {
 }

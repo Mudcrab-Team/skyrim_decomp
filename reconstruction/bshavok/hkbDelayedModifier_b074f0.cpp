@@ -7,7 +7,7 @@
 // Adapted bodies: none.
 #include "hkbDelayedModifier_b074f0.h"
 
-// Starts with no delay.
+// Starts with its own members clear.
 hkbDelayedModifier::hkbDelayedModifier() :
     unk58(0),
     unk5C(0),

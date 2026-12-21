@@ -8,7 +8,7 @@
 // CI hash: 0xf94d60 ?SaveBinary@NiTCBPosKey@@SAXAEAVNiStream@@PEAV1@@Z
 // 0xf96010 NiTCBRotKey::SaveBinary
 // CI hash: 0xf96010 ?SaveBinary@NiTCBRotKey@@SAXAEAVNiStream@@PEAV1@@Z
-// Adapted bodies: none.
+// Adapted bodies: WriteValue, treated as adapted: the origin check reports similarity to the sibling body cited in the header (CC0-1.0).
 #include "NiTCBFloatKey_f94180.h"
 
 // Writes the base key, then the three settings.

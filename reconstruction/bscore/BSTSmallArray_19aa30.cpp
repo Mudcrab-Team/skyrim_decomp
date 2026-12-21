@@ -10,7 +10,7 @@
 // CI hash: 0x1212bf0 ??1?$BSTSmallArray@UElement1212bf0@@$03@@QEAA@XZ
 // 0x1216810 BSTSmallArray<Element1216810,11>::~BSTSmallArray<Element1216810,11>
 // CI hash: 0x1216810 ??1?$BSTSmallArray@UElement1216810@@$0L@@@QEAA@XZ
-// Adapted bodies: none.
+// Adapted bodies: BSTSmallArrayHeapAllocator::GetData, from the inline accessor CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h:190 (MIT), as in the matched 0x7a4ce0; the name GetData is a guess and not taken from it.
 #include "BSTSmallArray_19aa30.h"
 
 // The four arrays whose destructor the image keeps out of line; the body is in the template.

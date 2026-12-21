@@ -21,7 +21,7 @@ struct TravelState
 };
 
 
-// The running state of a travel procedure. The two bases it has in the type information hold no members.
+// The running state of a travel procedure. The two bases it has in the type information are left out; members at 08 to 18 may belong to one.
 class BGSProcedureTravelExecState
 {
 public:

@@ -74,8 +74,8 @@ public:
         return nullptr;
     }
 
+    T* slots[Count];  // 0000
     // volatile: other threads move the four counters.
-    T*            slots[Count];   // 0000
     volatile long readClaim;      // after the slots
     volatile long readComplete;   // + 4
     volatile long writeComplete;  // + 8

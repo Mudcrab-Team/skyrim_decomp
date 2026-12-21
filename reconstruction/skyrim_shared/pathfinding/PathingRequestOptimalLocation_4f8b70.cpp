@@ -7,7 +7,7 @@
 // Adapted bodies: none.
 #include "PathingRequestOptimalLocation_4f8b70.h"
 
-// Starts with the default distances.
+// Sets the members to their defaults.
 PathingRequestOptimalLocation::PathingRequestOptimalLocation() :
     unk100(128.0F),
     unk104(2048.0F),

@@ -1,11 +1,14 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; community headers).
-// Code origin: original reconstruction from the pinned image listing; the form follows the matched 0x1512410 (reconstruction/bscore/BSTArray_RE__NiPointer_RE__BSLight.cpp).
+// Source exposure: mixed (sibling game-code names and body, through a matched unit; the pinned image listing and its run-time type information; community headers).
+// Code origin: adapted from the sibling BSTArray::Add body, through the matched 0x1512410 (reconstruction/bscore/BSTArray_RE__NiPointer_RE__BSLight.cpp); checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSTArray, BSTArrayBase, BSTArrayHeapAllocator, BSTArrayAllocatorFunctor: EXE_RTTI; the functor's type information spells all of them
-// AddUninitialized, Add, QBuffer, QAllocSize, pBuffer, iAllocSize, iSize, pAllocator: GUESS(low); the names are those of reconstruction/bsshader/ShadowSceneNode.h
+// Add, AddUninitialized, QBuffer, QAllocSize: SIBLING(fo4-private@1b765c70, author-permission)
+// pBuffer, iAllocSize, iSize, pAllocator: GUESS(low); the names are those of reconstruction/bsshader/ShadowSceneNode.h
 // IAllocatorFunctor, Allocate, Reallocate, Deallocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Element3aa130, Element4322e0, Object4322e0, value, object, a_value, a_object, a_arg: STANDIN GUESS(low); only the element sizes are known
 // A, U, a_allocSize, a_allocator, a_copyCount, a_copyFrom, a_count, a_itemSize, a_newCount, a_oldCount, index, item: GUESS(low)
+// Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:332
+// Adapted bodies: BSTArray::Add from fo4-private@1b765c70 src/BSCore/BSTArray.h:332 (author-permission)
 #pragma once
 
 #include <cstdint>

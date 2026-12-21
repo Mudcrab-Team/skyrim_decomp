@@ -8,7 +8,7 @@
 // CI hash: 0x1246f40 ??1SmallArrayHolder1246f40@@QEAA@XZ
 // 0x1247d70 SmallArrayHolder1247d70::~SmallArrayHolder1247d70
 // CI hash: 0x1247d70 ??1SmallArrayHolder1247d70@@QEAA@XZ
-// Adapted bodies: none.
+// Adapted bodies: BSTSmallArrayHeapAllocator::GetData, from the inline accessor CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h:190 (MIT), as in the matched 0x7a4ce0; the name GetData is a guess and not taken from it.
 #include "BSTSmallArray_cd27f0.h"
 
 // Only the array member needs releasing.

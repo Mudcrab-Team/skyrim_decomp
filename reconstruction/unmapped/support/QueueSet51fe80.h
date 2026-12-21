@@ -32,7 +32,8 @@ class QueueSet51fe80
 public:
     struct Queue
     {
-        volatile long lock;   // 00; volatile: 1 while a thread holds it
+        // volatile: other threads take and release it; 1 while one holds it
+        volatile long lock;   // 00
         std::uint32_t unk04;  // 04
         T*            head;   // 08
         T**           tail;   // 10; where the next node is linked

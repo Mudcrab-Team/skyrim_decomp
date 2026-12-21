@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x1103930 hkPointToPathConstraintCinfo::SaveBinary
 // CI hash: 0x1103930 ?SaveBinary@hkPointToPathConstraintCinfo@@QEAAXAEAVNiStream@@@Z
-// Adapted bodies: none.
+// Adapted bodies: WriteValue, treated as adapted: the origin check reports similarity to the sibling body cited in the header (CC0-1.0).
 #include "hkPointToPathConstraintCinfo_1103930.h"
 
 // Writes the base, then the members that belong to the path.

@@ -4,7 +4,10 @@
 // NiStream, NiBinaryStream, WriteFn, _absoluteCurrentPos, _readFn, _writeFn, oStr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // WriteValue, unk000, size, written, a_output, a_value, a_stream: GUESS(low)
 // a_this, a_buffer, a_bytes, a_componentSizes, a_numComponents: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiTCBFloatKey, NiTCBPosKey, NiTCBRotKey, NiFloatKey, NiPosKey, NiRotKey, SaveBinary, m_fTension, m_fContinuity, m_fBias, unk00, a_key: GUESS(low); the three settings sit at 8, 10 and 14, which fits a time with one, three and four floats
+// NiTCBFloatKey, NiTCBPosKey, NiTCBRotKey, SaveBinary, m_fTension, m_fContinuity, m_fBias: SYMBOLS(fo4-pdb); as in NiAnimationKey.h. The three settings sit at 8, 10 and 14, which fits a time with one, three and four floats
+// NiFloatKey, NiPosKey, NiRotKey: SYMBOLS(fo4-pdb); as in NiAnimationKey.h
+// unk00, a_key: GUESS(low)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nianimation/nibsplinefloatinterpolator.cpp:197 (WriteValue, CC0-1.0; through the matched 0xf1a0e0)
 #pragma once
 
 #include <cstdint>
@@ -42,7 +45,7 @@ inline void WriteValue(NiBinaryStream* a_output, const T& a_value)
 class NiFloatKey
 {
 public:
-    // Writes the time and the value.
+    // Writes the base key; not compared here.
     static void SaveBinary(NiStream& a_stream, NiFloatKey* a_key);  // callee at 0xf6ebf0
 
     float unk00[2];  // 00
@@ -63,7 +66,7 @@ public:
 class NiPosKey
 {
 public:
-    // Writes the time and the value.
+    // Writes the base key; not compared here.
     static void SaveBinary(NiStream& a_stream, NiPosKey* a_key);  // callee at 0xf6fd10
 
     float unk00[4];  // 00
@@ -84,7 +87,7 @@ public:
 class NiRotKey
 {
 public:
-    // Writes the time and the value.
+    // Writes the base key; not compared here.
     static void SaveBinary(NiStream& a_stream, NiRotKey* a_key);  // callee at 0xf6f580
 
     float unk00[5];  // 00
