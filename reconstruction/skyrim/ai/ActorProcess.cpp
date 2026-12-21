@@ -156,6 +156,7 @@ struct RefCountedTarget
     std::uint32_t refCount;  // 08
 };
 
+// A partial view of the record; the 0x140 bytes CrashLogger gives are the size of ActorProcess itself.
 struct ActorProcess::ProcessData
 {
     std::uint8_t unk000[0x58];

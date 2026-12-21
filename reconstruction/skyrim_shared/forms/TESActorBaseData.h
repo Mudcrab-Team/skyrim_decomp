@@ -29,6 +29,7 @@ class BGSVoiceType;
 class TESLevItem;
 
 // TESFaction: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); minimal layout for flag check at 0x58
+// A partial view of TESFaction; CrashLogger gives 0x100 bytes.
 class TESFaction
 {
 public:

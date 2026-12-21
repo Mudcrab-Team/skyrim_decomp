@@ -156,6 +156,7 @@ struct SaveHeaderWords
 };
 static_assert(sizeof(SaveHeaderWords) == 0xC8, "SaveHeaderWords size");
 
+// A partial view of NiStream; CrashLogger gives 0x620 bytes.
 class NiStream
 {
 public:

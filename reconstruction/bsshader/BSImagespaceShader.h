@@ -73,6 +73,7 @@ struct RefArray1541d90
 };
 static_assert(sizeof(RefArray1541d90) == 0x18, "RefArray1541d90 size");
 
+// A partial view of BSShader; CrashLogger gives 0x90 bytes.
 class BSShader : public NiRefObject
 {
 public:

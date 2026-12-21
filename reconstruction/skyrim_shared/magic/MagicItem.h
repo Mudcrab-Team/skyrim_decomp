@@ -17,6 +17,7 @@
 #include <cstdint>
 // IsValid: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // IsMagicItem: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
+// A partial view of MagicItem; CrashLogger gives 0x90 bytes.
 class MagicItem
 {
 public:

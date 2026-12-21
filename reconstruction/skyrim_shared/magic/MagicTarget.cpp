@@ -1,4 +1,4 @@
-// Source exposure: mixed (the listing of the pinned image; CrashLogger PDB names; through TESForm.h, names and declarations from community headers).
+// Source exposure: mixed (the listing of the pinned image; CrashLogger PDB names; names and declarations from community headers).
 // Code origin: original; target observations and labelled declarations. GetTargetStatsObject, IsInvulnerable, MagicTargetIsActor from community declarations.
 // Adapted bodies: none
 // 0x17ee10 MagicTarget::GetTargetStatsObject
@@ -9,10 +9,7 @@
 // CI hash: 0x5d0db0 ?Function5d0db0@MagicTarget@@QEAAXPEAX_N@Z
 // 0x5d1930 MagicTarget::Function5d1930
 // CI hash: 0x5d1930 ?Function5d1930@MagicTarget@@QEAAMPEAX@Z
-// 0x5d1630 MagicTarget::Function5d1630
-// CI hash: 0x5d1630 ?Function5d1630@MagicTarget@@QEAA_NPEAVTESForm@@PEAVExtraDataList@@@Z
 #include "MagicTarget.h"
-#include "../forms/TESForm.h"
 
 static inline void VisitEffects(TargetEffectNode* node, EffectVisitor& visitor)
 {
@@ -81,25 +78,4 @@ float MagicTarget::Function5d1930(void* a_item)
             return effect->Function5bb0a0();
     }
     return 0.0f;
-}
-
-bool MagicTarget::Function5d1630(TESForm* a_form, ExtraDataList* a_extraList)
-{
-    if (!a_form)
-        return false;
-
-    EnchantmentItem* enchantment = a_form->GetEnchantment(a_extraList);
-    if (!enchantment)
-        return false;
-
-    TargetEffectNode* node = GetActiveEffectList();
-    bool found = false;
-    while (node && !found)
-    {
-        TargetEffect* effect = node->item;
-        if (effect && effect->field40 == enchantment && effect->field58 == a_form)
-            found = true;
-        node = node->next;
-    }
-    return found;
 }

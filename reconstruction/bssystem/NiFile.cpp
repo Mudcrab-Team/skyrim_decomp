@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; sibling decompilation code from the FNV sibling; CrashLogger PDB names; through NiFile.h, community declarations).
 // Code origin: original except NiFile::seek, whose body is adapted from the sibling reconstruction named below.
 // Adapted bodies: NiFile::seek adapted from the sibling reconstruction momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nisystem/console/nifile_console.cpp:172, a contributor reconstruction inside the sibling's Gamebryo tree (docs/authorizations.md), not upstream Gamebryo SDK source; that sibling work is CC0-1.0.
-// NiFile_Seek: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// NiFile::seek, NiFile_Seek: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // NiFile::seek: CRASHLOGGER_PDB(59818@2026.10.24); body from the sibling file above, name from the Skyrim PDB
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nisystem/console/nifile_console.cpp:172
 // 0xeaf5b0 NiFile::good

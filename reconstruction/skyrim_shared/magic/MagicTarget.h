@@ -75,7 +75,6 @@ public:
     bool Function5d14f0(std::uint32_t a_unk);
     void Function5d0db0(void* a_item, bool a_flag);
     float Function5d1930(void* a_item);
-    bool Function5d1630(TESForm* a_form, ExtraDataList* a_extraList);
 
     // TODO members: replace part of the padding with the members the bodies read,
     // keeping every offset and the size check true.

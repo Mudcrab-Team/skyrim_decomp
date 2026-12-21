@@ -11,6 +11,12 @@
 // 0xffc920 BSProceduralLightningController::RegisterStreamables
 // 0xffca50 BSProceduralLightningController::IsEqual
 // 0xffdce0 BSProceduralLightningController::SendGeomEvent
+// 0xffd8f0 BSProceduralLightningController::CreatePoseInterpolator
+// CI hash: 0xffd8f0 ?CreatePoseInterpolator@BSProceduralLightningController@@UEAAPEAVNiInterpolator@@G@Z
+// 0xffd900 BSProceduralLightningController::SynchronizePoseInterpolator
+// CI hash: 0xffd900 ?SynchronizePoseInterpolator@BSProceduralLightningController@@UEAAXPEAVNiInterpolator@@G@Z
+// 0xffd9e0 BSProceduralLightningController::GuaranteeTimeRange
+// CI hash: 0xffd9e0 ?GuaranteeTimeRange@BSProceduralLightningController@@UEAAXMM@Z
 // 0xffdb70 BSProceduralLightningController::Functionffdb70
 // CI hash: 0xffdb70 ?Functionffdb70@BSProceduralLightningController@@QEAAXM@Z
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
