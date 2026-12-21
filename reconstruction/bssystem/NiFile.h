@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; the pinned image listing; CrashLogger PDB names).
+// Source exposure: mixed (CommonLibSSE-NG declarations; the pinned image listing; CrashLogger PDB names).
 // Code origin: original; the listing and community declarations only
 // NiFile::size, file: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG types file as std::FILE*, kept as an untyped handle here
 // unknown40: GUESS(low); the mode word at 0x40 the compared seek tests, at its measured offset (the PDB types this member OpenMode)

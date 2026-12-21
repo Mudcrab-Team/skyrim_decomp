@@ -57,7 +57,7 @@ extern CriticalSection g_streamLock;
 // declaration is open header work. Only the members the compared body reads are declared here.
 // BufferInfo: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the
 // get_info slot is declared here, its body is left to another unit.
-struct BufferInfo;
+class BufferInfo;
 
 class NiBinaryStream
 {

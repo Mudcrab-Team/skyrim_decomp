@@ -5,7 +5,9 @@
 // TaskQueueInterface::QueueActorKnockParalyze: SIBLING(fo4-private@1b765c70, author-permission); adapted task construction.
 // Sibling source: fo4-private@1b765c70 src/Game/Misc/TaskQueueInterface.cpp:213
 // Sibling source: fo4-private@1b765c70 src/Game/Misc/TaskQueueInterface.cpp:432
-// NiRefObject and BSHandleRefObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); adapted reference-count declarations.
+// NiAVObject, TESObjectREFR, Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the reference count is used
+// BSPackedTask, PackedTaskData: GUESS(low) STANDIN
+// NiRefObject, BSHandleRefObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); adapted reference-count declarations.
 // RipplePoint: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward declaration here, the minimal stand-in body is in this unit's .cpp
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 #pragma once

@@ -6,6 +6,7 @@
 // NiRefObject, NiObject (self-contained stand-ins of the community classes): STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiTexture, FormatPrefs, BSFixedString and all data members: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiSourceTexture::NiSourceTexture, NiTexture::NiTexture, AddTextureToList: SYMBOLS(tesv-2013-map)
+// NiTextureFormatPrefs: GUESS(low) STANDIN
 // TextureFlags: GUESS(low); the flags bitfield at 0x50, bit positions observed in the pinned image listing.
 #pragma once
 
