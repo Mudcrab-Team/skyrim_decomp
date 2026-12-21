@@ -3,6 +3,7 @@
 // Code origin: Stamped as a twin of matched 0x7bc510 (unmapped/leaves/PatrolActorPackageData_7bc510): source copied, names replaced by placeholders, and the values that differ set to this function's.
 // Functione1b2e0, Ownere1b2e0: GUESS(low) STANDIN
 // unk58: GUESS(low) STANDIN; placeholder names
+// unknown00: GUESS(low) STANDIN; placeholder names
 #pragma once
 #include <cstddef>
 #include <cstdint>

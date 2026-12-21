@@ -18,8 +18,8 @@ struct DataA14558b0
     std::uint8_t unk1599[927];  // 1599
 };
 
-void Callee14532d0(void*);  // callee at 0x14532d0, declared only
-void Callee1441dd0(void*);  // callee at 0x1441dd0, declared only
+void Callee14532d0(void*);  // declared only
+void Callee1441dd0(void*);  // declared only
 
 // A partial view of the class that owns the function.
 class Obj14558b0

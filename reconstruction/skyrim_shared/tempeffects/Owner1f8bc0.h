@@ -4,6 +4,7 @@
 // NiAVObject, AttachRootPointer: GUESS(low)
 // Function1f8bc0, Owner1f8bc0: GUESS(low) STANDIN
 // attachRoot, unk08: GUESS(low) STANDIN
+// root, vtable: GUESS(low) STANDIN; placeholder names
 #pragma once
 #include <cstddef>
 #include "RefAttachTechniqueInput_5c3130.h"

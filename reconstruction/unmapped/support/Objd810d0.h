@@ -15,7 +15,7 @@ struct PtrAd810d0
     std::uint64_t unk38;  // 38
 };
 
-// Only what the code uses is declared.
+// Placeholder layout; the owner is not identified.
 class Objd810d0
 {
 public:

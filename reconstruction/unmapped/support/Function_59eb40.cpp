@@ -6,7 +6,7 @@
 // CI hash: 0x59eb40 ?Function59eb40@Function_59eb40@@QEAAXII@Z
 #include "Function_59eb40.h"
 
-// Destroys a_count elements from a_index and closes the gap, or destroys them all and clears size when a_count equals size.
+// Destroys a_count elements from a_index and closes the gap; when a_count equals size and there is storage, destroys them all and clears size.
 void Function_59eb40::Function59eb40(std::uint32_t a_index, std::uint32_t a_count)
 {
     const std::uint32_t curSize = size;

@@ -31,7 +31,7 @@ struct PtrBd81230
     virtual void Vfunc08();  // 08
 };
 
-// Only what the code uses is declared.
+// Placeholder layout; the owner is not identified.
 class Objd81230
 {
 public:

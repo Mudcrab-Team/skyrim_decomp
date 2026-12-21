@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: Stamped as a twin of matched 0xf99500 (gamebryo/niparticle/NiParticleSystem_f99500): source copied, names replaced by placeholders; parts it does not use are left out.
 // Functionebf7f0, Ownerebf7f0: GUESS(low) STANDIN
+// Vfunc00, Vfunc01, Vfunc02, Vfunc03, Vfunc04, Vfunc05, Vfunc06, Vfunc07, Vfunc08, Vfunc09, Vfunc0A, Vfunc0B, Vfunc0C, Vfunc0D, Vfunc0E, Vfunc0F, Vfunc10, Vfunc11, Vfunc12: GUESS(low) STANDIN; placeholder names
 #pragma once
 #include "NiParticleSystem_f99500.h"
 
