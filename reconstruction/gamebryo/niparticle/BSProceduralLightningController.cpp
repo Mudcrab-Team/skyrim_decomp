@@ -13,9 +13,7 @@
 // 0xffdce0 BSProceduralLightningController::SendGeomEvent
 // 0xffd8f0 BSProceduralLightningController::CreatePoseInterpolator
 // CI hash: 0xffd8f0 ?CreatePoseInterpolator@BSProceduralLightningController@@UEAAPEAVNiInterpolator@@G@Z
-// 0xffd900 BSProceduralLightningController::SynchronizePoseInterpolator
 // CI hash: 0xffd900 ?SynchronizePoseInterpolator@BSProceduralLightningController@@UEAAXPEAVNiInterpolator@@G@Z
-// 0xffd9e0 BSProceduralLightningController::GuaranteeTimeRange
 // CI hash: 0xffd9e0 ?GuaranteeTimeRange@BSProceduralLightningController@@UEAAXMM@Z
 // 0xffdb70 BSProceduralLightningController::Functionffdb70
 // CI hash: 0xffdb70 ?Functionffdb70@BSProceduralLightningController@@QEAAXM@Z
