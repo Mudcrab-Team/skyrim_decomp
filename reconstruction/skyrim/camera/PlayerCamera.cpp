@@ -77,7 +77,7 @@ void PlayerCamera::sub_14084BE40(TESObjectREFR** a_ref)
     Function8fc920(this, idx);
     Function935090(&g_unk14196DC30);
 }
-__declspec(noinline) void PlayerCamera::SetCameraTarget(Actor* actor) { // noinline: 0x8f9aa0 emits direct call to 0x8fb250; inlining changes codegen
+void PlayerCamera::SetCameraTarget(Actor* actor) {
     if (actor) { if (!(actor->refCount & 0x3ff)) cameraTarget = nullHandle; else { unsigned bits; CreateRefHandle(bits, actor); cameraTarget = bits; } }
 }
 

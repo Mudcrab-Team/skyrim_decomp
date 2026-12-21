@@ -256,15 +256,6 @@ bool Actor::Function681d60() const
     return false;
 }
 
-namespace {
-class WarmthVisitor : public InventoryChanges::IItemChangeVisitor {
-public:
-    ~WarmthVisitor() override {}
-    std::uint32_t Visit(InventoryEntryData*) override { return 1; }
-
-    float warmth = 0.0f;
-};
-}  // namespace
 float Actor::GetHeight() const
 {
     if (currentProcess && currentProcess->processLevel == 0) {

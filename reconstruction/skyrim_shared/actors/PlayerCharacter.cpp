@@ -109,33 +109,6 @@ bool PlayerCharacter::Function6cba30()
 }
 
 // Code origin: original reconstruction from the pinned image listing
-void PlayerCharacter::Function748fe0(std::int32_t a_arg)
-{
-    if (Function2ebce0(this) == 0) {
-        return;
-    }
-    if (a_arg == -1) {
-        return;
-    }
-
-    auto** vtbl = *reinterpret_cast<void***>(this);
-    using Fn3F0 = void* (*)(PlayerCharacter*, bool);
-    void* result = reinterpret_cast<Fn3F0>(vtbl[0x7e])(this, true);
-
-    auto* g = g_unk1431A5720;
-    if (g != 0) {
-        if (*reinterpret_cast<std::uint32_t*>(reinterpret_cast<std::uint8_t*>(g) + 0x20) == 4) {
-            Function806b40(g, 0, 1, 0);
-        }
-    }
-
-    void* obj = *reinterpret_cast<void**>(result);
-    if (obj != 0) {
-        Function21a960(obj, a_arg);
-    }
-    Function6771e0(this, a_arg);
-}
-
 // Code origin: original reconstruction from the pinned image listing
 void PlayerCharacter::Function7568c0(bool a_flag)
 {

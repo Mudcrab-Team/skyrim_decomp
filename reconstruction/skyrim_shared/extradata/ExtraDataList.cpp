@@ -13,10 +13,6 @@ namespace ResearchLayouts {
 class BSExtraData { public: virtual ~BSExtraData(); BSExtraData* next; };
 struct PresenceBitfield { std::uint8_t bits[0x17]; };
 
-ExtraDataList::ExtraDataList() : list(), lock()
-{
-}
-
 // Code origin: original reconstruction from the pinned image listing
 // LinkedRef, LinkedRefArray, ExtraLinkedRef: GUESS(low) STANDIN; layouts read from the pinned listing.
 struct LinkedRef {

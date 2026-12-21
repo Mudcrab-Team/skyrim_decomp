@@ -1,11 +1,11 @@
-// Source exposure: mixed (pinned-image observations; CrashLogger PDB names).
+// Source exposure: mixed (community declarations; pinned-image observations).
 // Code origin: original; target observations and labelled naming sources
 // SPDX-License-Identifier: CC0-1.0
 // 0x5d18b0 MagicTarget::HasMagicEffectThatCausesDamage
 // Adapted bodies: none
 #include "MagicTarget_5d18b0.h"
 
-void MagicTarget::VisitActiveEffects(ActiveEffectVisitor& visitor)
+void MagicTarget::VisitEffects(DamageVisitor& visitor)
 {
     EffectNode* node = GetActiveEffectList();
     // A non-empty list starts the walk; Accept returns 1 to keep going.
@@ -19,6 +19,6 @@ void MagicTarget::VisitActiveEffects(ActiveEffectVisitor& visitor)
 bool MagicTarget::HasMagicEffectThatCausesDamage()
 {
     DamageVisitor visitor;
-    VisitActiveEffects(visitor);
+    VisitEffects(visitor);
     return visitor.found;
 }

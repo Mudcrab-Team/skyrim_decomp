@@ -28,20 +28,7 @@
 
 class NiObject;
 
-// BSFixedString: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Only the members this unit calls are declared; bscore/Unlockeb1250 holds a different partial view.
-// BSFixedString ctor, BSFixedString::~BSFixedString, BSFixedString::operator=: GUESS(low); each has
-// its own out-of-line body in the image (0xeb0f90, 0xeb1100, 0xeb1250) and is declared only here.
-class BSFixedString
-{
-public:
-    BSFixedString(const char* a_string);
-    ~BSFixedString();
-    BSFixedString& operator=(BSFixedString&& a_other);
-
-    const char* data;  // 00
-};
-static_assert(sizeof(BSFixedString) == 8, "BSFixedString size");
+class BSFixedString;
 
 // CriticalSection: GUESS(low) STANDIN; the Windows critical section the compared body locks.
 // EnterCriticalSection, LeaveCriticalSection: Windows API names.
@@ -137,58 +124,6 @@ public:
 };
 static_assert(sizeof(NiBinaryStream) == 0x20, "NiBinaryStream size");
 
-// NiMemStream: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// A minimal stand-in for the memory-backed binary stream that 0xee4280 builds on the stack;
-// bssystem/NiMemStream_156a9e0 holds the full class. It derives from the unit's partial
-// NiBinaryStream so the stream-save slot accepts it, and keeps every member the compared body
-// reads at the offsets the listing shows (the length word at 0x2C).
-class NiMemStream : public NiBinaryStream
-{
-public:
-    NiMemStream();           // declared only; its body is at 0x156a970 in the image
-    virtual ~NiMemStream();  // 0x156a9e0
-    void* ReleaseBuffer();   // 0x156aa90
-
-    // unknown20, position, capacity, externalBuffer, released: GUESS(low);
-    // the unrecovered stream words, named or typed by offset only.
-    void* unknown20;          // 20
-    std::uint32_t position;   // 28
-    std::uint32_t length;     // 2C
-    std::uint32_t capacity;   // 30
-    bool externalBuffer;      // 34
-    bool released;            // 35
-};
-static_assert(sizeof(NiMemStream) == 0x38, "NiMemStream size");
-
-// NiFile: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Only the base and the open test this unit calls are declared; bssystem/NiFile.h holds the
-// full class with a different partial NiBinaryStream, so it cannot be included here.
-class NiFile : public NiBinaryStream
-{
-public:
-    virtual bool good() const;  // 08, slot 1
-};
-
-// NiFilePtr: GUESS(low); the owning local the load entry keeps the opened file stream in. Its
-// destructor deletes the stream (the listing inlines `if (ptr) delete ptr` at both exits). The
-// original owner type is unrecovered.
-class NiFilePtr
-{
-public:
-    explicit NiFilePtr(NiFile* a_file) : file(a_file) {}
-    ~NiFilePtr() { delete file; }
-    NiFile* operator->() const { return file; }
-    explicit operator bool() const { return file != nullptr; }
-    NiFile* get() const { return file; }
-
-    NiFile* file;
-};
-
-// Functioneaf3c0: GUESS(low); the file-stream factory at 0xeaf3c0 (path, mode, flags).
-NiFile* Functioneaf3c0(const char* a_path, int a_mode, unsigned int a_flags);
-// Functionead760: GUESS(low); the path hook at 0xead760, an empty leaf in this build.
-int Functionead760(char* a_path);
-
 // NiTLargeArray: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // The four element arrays of NiStream share this layout; each differs only in its element type.
 template <class T>
@@ -251,10 +186,6 @@ public:
 
     // Save1: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
     void Save1(NiBinaryStream* a_stream);  // compared: 0xee4350
-
-    // Functionee4280: GUESS(low); streams this stream's contents through slot 4 into a memory
-    // stream and hands the released buffer and length back through the two out-parameters.
-    bool Functionee4280(void** a_buffer, std::uint32_t* a_size);  // compared: 0xee4280
 
     // LoadObjectSizeTable: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
     bool LoadObjectSizeTable();  // compared: 0xee6f60

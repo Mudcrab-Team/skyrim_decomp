@@ -133,10 +133,6 @@ LightningDataffe000::LightningDataffe000()
 {
 }
 
-LightningArraysffe140::~LightningArraysffe140()
-{
-}
-
 // 0xffdb70 BSProceduralLightningController::Functionffdb70: GUESS(low)
 void BSProceduralLightningController::Functionffdb70(float a_time)
 {

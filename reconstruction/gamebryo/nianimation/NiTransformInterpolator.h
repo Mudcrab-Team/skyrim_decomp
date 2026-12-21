@@ -7,7 +7,7 @@
 // IsTransformValueSupported: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // member, padding: GUESS(low); storage names invented for the measured member offset
 // NiPoint3, NiQuaternion, NiTransformData: GUESS(low) STANDIN
-// NiInterpolator, NiQuatTransform: SIBLING(momusdigital/fnv_decomp@2b07cb3, CC0-1.0) STANDIN
+// NiInterpolator, NiQuatTransform: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0) STANDIN
 // NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // gInvalidPoint3, gInvalidQuat, gInvalidScale, transformValue, transformData, unk40, unk44, unk46, unknown08: GUESS(low)
 // Adapted bodies: NiPoint3::operator= matches momusdigital/f3_decomp@f5bac1b src/f3staging/f3blk_008e0000_o2.cpp:22380 (CC0-1.0); other bodies synthesized from the bounded leaf template.

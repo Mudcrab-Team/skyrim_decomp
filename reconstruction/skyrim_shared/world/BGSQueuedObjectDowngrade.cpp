@@ -64,12 +64,3 @@ void BGSQueuedObjectDowngrade::Function51b320()
 }
 
 // Returns true when bit 6 of the owner flags is set and this request is not cancelled.
-bool BGSQueuedObjectDowngrade::Function51c590() const
-{
-    const bool flagSet = (owner->flags >> 6) & 1;
-    if (!flagSet)
-        return false;
-    if (cancelled)
-        return false;
-    return true;
-}

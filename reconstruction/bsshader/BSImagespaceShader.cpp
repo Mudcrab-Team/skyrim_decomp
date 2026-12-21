@@ -207,7 +207,7 @@ public:
 std::uint32_t AppendIndex1541d90(std::uint32_t* a_size, IAllocatorFunctor1541d90& a_allocator,
                                 std::uint32_t a_capacity, std::uint32_t a_elementSize);
 
-static void AddRefPtr1541d90(RefArray1541d90* a_array, const RefPtr1541d90& a_ptr)
+static inline void AddRefPtr1541d90(RefArray1541d90* a_array, const RefPtr1541d90& a_ptr)
 {
     std::uint32_t idx;
     {

@@ -16,9 +16,8 @@ bool BSTriShape::IsEqual(NiObject*)
 }
 
 // One translation vector, copied component by component.
-// RULE-EXCEPTION: R16, the target copies the three floats of a translation as three separate
-// dword moves, which a whole-struct assignment of the twelve-byte vector does not reproduce.
-static void CopyTranslate(NiPoint3& a_dst, const NiPoint3& a_src)
+// Copies the translation coordinates component by component.
+static inline void CopyTranslate(NiPoint3& a_dst, const NiPoint3& a_src)
 {
     a_dst.x = a_src.x;
     a_dst.y = a_src.y;

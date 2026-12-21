@@ -34,4 +34,3 @@ inline PortalRefPtr::~PortalRefPtr()
         ptr->DecRefCount();
     }
 }
-

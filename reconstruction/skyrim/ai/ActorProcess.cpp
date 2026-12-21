@@ -74,7 +74,6 @@
 // 0x700140 ActorProcess::Function700140
 // 0x6e97b0 ActorProcess::Function6e97b0
 // 0x7220d0 ActorProcess::Function7220d0
-// 0x721270 ActorProcess::Function721270
 // 0x7272c0 ActorProcess::Function7272c0
 #include "ActorProcess.h"
 #include <intrin.h>
@@ -812,25 +811,6 @@ public:
     virtual void v48(); virtual void v49();
     virtual const char* GetFormEditorID() const;  // 0x32
 };
-
-void ActorProcess::Function721270(TESForm* a_actor, void* a_extra)
-{
-    if (!middleHigh || !a_actor) {
-        return;
-    }
-    for (QueuedEquipItem* item = middleHigh->unk188; item; item = item->next) {
-        if (item->extra == a_extra) {
-            item->extra = nullptr;
-            char buffer[260];
-            sprintf_s(
-                buffer,
-                sizeof(buffer),
-                "Deleting an extra that is currently queued to be equipped!  Actor: %s, Item: %s",
-                a_actor->GetFormEditorID(),
-                item->object->GetFormEditorID());
-        }
-    }
-}
 
 class InventoryEntryData;
 

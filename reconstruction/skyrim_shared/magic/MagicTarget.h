@@ -5,12 +5,10 @@
 // MagicTarget::GetTargetStatsObject, MagicTarget::IsInvulnerable, MagicTarget::MagicTargetIsActor, MagicTarget::GetActiveEffectList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MagicTarget::sub_140552840: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESObjectREFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// MagicTarget::HasMagicEffect_1405530D0: CRASHLOGGER_PDB(59818@2026.10.24)
 // MagicTarget::Function5d14f0: GUESS(low)
 // ActiveEffect, EffectNode, EffectVisitor, Sub140552840Visitor, unknown08: GUESS(low)
 // ActiveEffect::GetBaseObject: GUESS(low); the active-effect node carries the effect base pointer the compared loop reads
-// ActiveEffect, EffectNode, EffectVisitor, Sub140552840Visitor, Sub5d2f30Visitor, unknown08: GUESS(low)
-// Sub5d2f30Visitor::Accept: OBSERVED; the visitor's vtable slot the 0x5d2f30 body builds
+// ActiveEffect, EffectNode, EffectVisitor, Sub140552840Visitor, unknown08: GUESS(low)
 // ActiveEffect::Function5bb3b0: GUESS(low); the 0x5d0db0 body calls the effect's own slot with one flag
 // ActiveEffect::Function5bb090, ActiveEffect::Function5bb0a0: GUESS(low); the two callees the 0x5d1930 body reaches
 // ActiveEffect::field7C, Function5d0db0: GUESS(low); placeholder name for the flag word the body tests
@@ -73,11 +71,9 @@ public:
     virtual EffectNode* GetActiveEffectList();
 
     void sub_140552840(void* arg1, const std::uint32_t& arg2, void* arg3, void* arg4, std::uint32_t arg5);
-    bool HasMagicEffect(EffectSetting* a_effect);  // compared: 0x5d16d0
+    bool HasMagicEffect(EffectSetting* a_effect);
 
-    bool HasMagicEffect_1405530D0(EffectSetting* a_effect);
     bool Function5d14f0(std::uint32_t a_unk);
-    ActiveEffect* Function5d2f30(std::uint16_t a_word);
     void Function5d0db0(void* a_item, bool a_flag);
     float Function5d1930(void* a_item);
     bool Function5d1630(TESForm* a_form, ExtraDataList* a_extraList);

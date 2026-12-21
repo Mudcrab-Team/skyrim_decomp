@@ -106,7 +106,7 @@ void ShowQuestMessage(std::uint32_t a_messageType, void* a_text, TESQuest* a_que
 
 namespace {
 // Test one bit of the 16-bit quest flag word.
-bool QuestFlagBit(std::uint16_t a_flags, std::uint32_t a_bit)
+inline bool QuestFlagBit(std::uint16_t a_flags, std::uint32_t a_bit)
 {
     return ((a_flags >> a_bit) & 1) != 0;
 }
@@ -200,23 +200,6 @@ std::uint16_t TESQuest::Function3d0aa0(LoadFormState* a_state)
 }
 
 // Find the alias with the given ID and keep it when its object is of the expected type.
-BGSBaseAlias* TESQuest::Function3d32d0(std::uint32_t a_aliasID)
-{
-    BGSBaseAlias* alias = nullptr;
-    for (std::uint32_t index = 0; index < aliases.size; ++index) {
-        BGSBaseAlias* candidate = aliases.data[index];
-        if (candidate && candidate->aliasID == a_aliasID) {
-            alias = candidate;
-            break;
-        }
-    }
-    BGSBaseAlias* result = nullptr;
-    if (alias) {
-        result = (*(const void**)alias->GetAliasObject() == g_aliasObjectType_31e0190) ? alias : nullptr;
-    }
-    return result;
-}
-
 // Flag bit the alias pass maintains for an alias whose id another alias also resolves to.
 namespace {
 constexpr std::uint32_t kAliasDuplicateFlag = 0x800;
@@ -380,91 +363,22 @@ extern std::uint32_t g_questHandle31e05b4;
 extern tesquest_3d8900::CountedPointer<tesquest_3d8900::CountedTarget> g_ref31e0778;
 
 // Withdraw the published quest, drop its handle, then release the owned reference pointer.
-void TESQuest::Function3d8900()
-{
-    if (g_quest31e05a0) {
-        g_quest31e05a0 = nullptr;
-        tesquest_3d8900::ResetGlobalHandle(&g_questHandle31e05b4);
-        g_questHandle31e05b4 = g_nullHandle219e55c;
-    }
-    if (g_ref31e0778._ptr) {
-        tesquest_3d8900::Handle handle;
-        tesquest_3d8900::FreeHandle(tesquest_3d8900::CreateHandle(g_ref31e0778._ptr, &handle));
-    }
-    g_ref31e0778 = nullptr;
-}
-
 // Function3e19b0, Function39b500: GUESS(low) STANDIN; the two stage walkers called by RVA
 // with a kind)
 void Function3e19b0(TESQuestStage* a_stage, TESQuest* a_quest, bool a_flag);
 void Function39b500(TESQuestStage* a_stage, std::uint32_t a_kind);
 
 // Visit every executed stage and both later stage lists of the quest.
-std::int32_t TESQuest::Function382a60()
-{
-    for (StageEntry* entry = &executedStages; entry && (entry->next || entry->stage);
-         entry = entry->next) {
-        Function3e19b0(entry->stage, this, true);
-    }
-    for (StageEntry* entry = reinterpret_cast<StageEntry*>(&unkF8[0]);
-         entry && (entry->next || entry->stage); entry = entry->next) {
-        TESQuestStage* stage = entry->stage;
-        Function39b500(stage, 1);
-        Function39b500(stage, 3);
-    }
-    return 1;
-}
-
 // Hash producer used by the alias-table lookup at RVA 0x3d8610: GUESS(low) STANDIN; the listing
 // only fixes the call shape (an out pointer and the alias id).
 void Function_ce2570(std::uint32_t* a_out, std::uint32_t a_key);
 
 // Look up the alias data pointer for the given id in the table beside the alias lock.
-void* TESQuest::Function3d8610(std::uint32_t a_aliasID)
-{
-    BSReadLockGuard lock(readLock);
-    void* result = nullptr;
-    std::uint32_t hash;
-    Function_ce2570(&hash, a_aliasID);
-    if (aliasTable.entries) {
-        QuestScatterEntry* entry = &aliasTable.entries[hash & (aliasTable.capacity - 1)];
-        if (entry->next) {
-            do {
-                if (entry->key == a_aliasID) {
-                    result = entry->value;
-                    break;
-                }
-                entry = entry->next;
-            } while (entry != aliasTable.sentinel);
-        }
-    }
-    return result;
-}
-
 // Stage-text producer used by RVA 0x3d8d30: GUESS(low) STANDIN; the listing only fixes the shape
 // (a form state and the quest, returning the text stored on the caller's string).
 const char* Function3e1cd0(LoadFormState* a_state, TESQuest* a_quest);
 
 // Find the executed stage with the given index and publish the text selected by the flag.
-void TESQuest::Function3d8d30(BSString* a_out, std::uint16_t a_index, bool a_flag)
-{
-    a_out->Set(nullptr, 0);
-    for (StageEntry* entry = &executedStages; entry; entry = entry->next) {
-        TESQuestStage* stage = entry->stage;
-        if (stage && stage->data.index == a_index) {
-            LoadFormState* state = Function3e1610(stage, a_flag);
-            if (!state) {
-                return;
-            }
-            if (state->unk16 == 0) {
-                return;
-            }
-            a_out->Set(Function3e1cd0(state, this), 0);
-            return;
-        }
-    }
-}
-
 // Instance teardown helpers behind RVA 0x398e80 and the memory free behind RVA 0x15a743c.
 // Function_398e80, Function_15a743c: GUESS(low) STANDIN
 void Function_398e80(BGSQuestInstanceText* a_instance);

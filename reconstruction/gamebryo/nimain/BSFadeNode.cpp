@@ -30,7 +30,7 @@ void BSFadeNode::Function14e6a10(std::uint8_t a_value)
     unk153 |= a_value & 0x0f;
 }
 
-static bool TestBit(std::uint32_t a_flags, std::uint32_t a_bit)
+static inline bool TestBit(std::uint32_t a_flags, std::uint32_t a_bit)
 {
     return ((a_flags >> a_bit) & 1) != 0;
 }

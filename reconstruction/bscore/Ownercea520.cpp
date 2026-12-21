@@ -1,4 +1,4 @@
-// Code origin: original drafting by Hinkiii from a local listing of the pinned image; names and declarations adapted from CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a (MIT). Stamped as a twin of matched 0xcea710 (bscore/BSSmallBlockAllocator): the body is copied from that reconstruction, names replaced by placeholders.
+// Code origin: original drafting from a local listing of the pinned image; names and declarations adapted from CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a (MIT). Stamped as a twin of matched 0xcea710 (bscore/BSSmallBlockAllocator): the body is copied from that reconstruction, names replaced by placeholders.
 // Source exposure: mixed (names and declarations from community headers; the listing of the pinned
 // image).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)

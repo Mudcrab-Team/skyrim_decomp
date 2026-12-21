@@ -7,7 +7,6 @@
 // member, padding: GUESS(low); the m_ member style follows the Gamebryo sibling, storage names invented for the measured offsets
 // 0xf64b30 NiPathInterpolator::SaveBinary_140CD3E40
 // 0xf65420 NiPathInterpolator::IsTransformValueSupported
-// 0xf658c0 NiPathInterpolator::GetActiveTimeRange_140CD4AB0
 // 0xf66bf0 NiPathInterpolator::Functionf66bf0
 #include "NiPathInterpolator.h"
 
@@ -18,31 +17,6 @@
 std::uint8_t NiPathInterpolator::IsTransformValueSupported() const
 {
     return 0x1;
-}
-
-// Time range spanned by the position keys of channel 1; zero when the channel has no keys.
-void NiPathInterpolator::GetActiveTimeRange_140CD4AB0(float& a_begin, float& a_end) const
-{
-    a_begin = FLT_MAX;
-    a_end = -FLT_MAX;
-
-    if (GetKeyCount(1)) {
-        const float* first = GetKeyAt(0, 1);
-        const float* last = GetKeyAt(GetKeyCount(1) - 1, 1);
-        if (first && last) {
-            if (*first < a_begin) {
-                a_begin = *first;
-            }
-            if (*last > a_end) {
-                a_end = *last;
-            }
-        }
-    }
-
-    if (a_begin == FLT_MAX && a_end == -FLT_MAX) {
-        a_begin = 0.0f;
-        a_end = 0.0f;
-    }
 }
 
 // Path length between two keys, integrated with a five-point Gauss rule over the derivative.

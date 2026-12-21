@@ -15,4 +15,3 @@ std::uint32_t ExtraAliasInstanceArray::GetType() const
 {
     return 0x88;
 }
-

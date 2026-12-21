@@ -20,7 +20,6 @@ public:
     public:
         std::uint32_t GetArraySize(void* a_data) const;
         void Functioncf6890(void* a_val, void* a_data);
-        bool Functioncf6930(void* a_ptr, void* a_other);
         // SetText: CRASHLOGGER_PDB(59818@2026.10.24)
         bool Functioncf8450(void* a_data, const char* a_text, bool a_isHtml);
 

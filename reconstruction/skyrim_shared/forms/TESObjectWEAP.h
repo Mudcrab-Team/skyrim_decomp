@@ -48,7 +48,7 @@ public:
     void* Function28c2c0(void* a_arg);
     // Function28da90: GUESS(low)
     bool Function28da90(void* a_arg);
-    void Function28e6a0();  // compared: 0x28e6a0
+    void Function28e6a0();
 
     // RangedData, RangedData::numProjectiles, rangedData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
     struct RangedData

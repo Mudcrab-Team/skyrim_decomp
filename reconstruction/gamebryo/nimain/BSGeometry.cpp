@@ -3,14 +3,14 @@
 // Code origin: community declarations; bodies written from the pinned listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast.json
-// Adapted bodies: AutoMemContext::AutoMemContext parallels momusdigital/f3_decomp@f5bac1b (CC0-1.0), src/f3staging/f3blk_005e0000_o2.cpp:27019.
+// Adapted bodies: AutoMemContext::AutoMemContext parallels momusdigital/f3_decomp@f5bac1b5 (CC0-1.0), src/f3staging/f3blk_005e0000_o2.cpp:27019.
 // 0xefc6e0 BSGeometry::UpdateDownwardPass
 // 0xefc720 BSGeometry::UpdateSelectedDownwardPass
 // 0xefc680 BSGeometry::SetSelectiveUpdateFlags
 // 0xefc380 BSGeometry::RegisterStreamables
 // g_memoryContext_tls_0x768, NiCullingProcess: GUESS(low)
-// AutoMemContext: SIBLING(momusdigital/f3_decomp@f5bac1b, CC0-1.0)
-// Sibling source: momusdigital/f3_decomp@f5bac1b src/f3staging/f3blk_005e0000_o2.cpp:27019
+// AutoMemContext: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_005e0000_o2.cpp:27019
 // NiCullingProcess::AppendVirtual: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #include "BSGeometry.h"
 
@@ -104,4 +104,3 @@ public:
 };
 
 // Sets the active memory context and appends this geometry if it has a shader property.
-

@@ -3,7 +3,6 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
 // 0xee6f60 NiStream::LoadObjectSizeTable
-// 0xee4280 NiStream::Functionee4280
 // 0xee4710 Leafee4710::Invoke
 // 0xee4350 NiStream::Save1
 // 0xee5ed0 NiStream::SaveHeader
@@ -66,19 +65,6 @@ void NiStream::SaveHeader()
     }
 
     oStr->set_endian_swap(saveLittleEndian ^ true);
-}
-
-// Functionee4280: GUESS(low)
-// Code origin: original reconstruction from the pinned image listing
-bool NiStream::Functionee4280(void** a_buffer, std::uint32_t* a_size)
-{
-    NiMemStream stream;
-    const bool saved = unk04(stream);
-
-    *a_size = stream.length;
-    *a_buffer = stream.ReleaseBuffer();
-
-    return saved;
 }
 
 // LoadObjectSizeTable: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

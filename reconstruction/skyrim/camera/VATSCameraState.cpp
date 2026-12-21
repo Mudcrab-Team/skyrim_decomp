@@ -4,6 +4,4 @@
 // VATSCameraState, Begin: GUESS(low)
 // 0x8ffaa0 VATSCameraState::Begin
 #include "VATSCameraState.h"
-
 void VATSCameraState::Begin() { player->Show1stPerson(false); }
-

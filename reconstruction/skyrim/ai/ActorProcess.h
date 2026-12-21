@@ -8,7 +8,7 @@
 // AIProcess::middleHigh, MagicSystem, MagicSystem::WardState, BSFaceGenAnimationData, BSFaceGenNiNode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiAVObject, NiNode, TESForm, GetFormEditorID, InventoryEntryData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // sprintf_s: CRASHLOGGER_PDB(59818@2026.10.24)
-// Function721270, a_leftHand: GUESS(low)
+// a_leftHand: GUESS(low)
 // Function7265a0, Function726fa0, Function726fc0, Function727020, Function727060: GUESS(low)
 // Function727080, Function7270d0, Function7270f0, Function727110, Function7271e0: GUESS(low)
 // Function727200, Function727220, Function727240, Function727260, Function727280: GUESS(low)
@@ -192,7 +192,6 @@ public:
     float Function700140(std::int32_t a_index) const;
     void Function727b20(Actor* a_actor);
 
-    void Function721270(TESForm* a_actor, void* a_extra);
 
     void Function7022e0();
     void Function7272c0(NiAVObject* a_root, BGSBodyPartData* a_bodyPartData);
