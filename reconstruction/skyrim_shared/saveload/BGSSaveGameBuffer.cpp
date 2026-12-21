@@ -32,9 +32,9 @@ static inline void ReleaseMemory(void* a_memory) noexcept
 {
     if (g_memoryManagerState != 2)
     {
-        g_memoryManager.EnsureInit(&g_memoryManagerState);
+        gSaveMemoryManager.EnsureInit(&g_memoryManagerState);
     }
-    MemoryFree(&g_memoryManager, a_memory, 0);
+    MemoryFree(&gSaveMemoryManager, a_memory, 0);
 }
 
 // Releases the save buffer's storage through the memory manager, then clears it.

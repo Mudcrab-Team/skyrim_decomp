@@ -6,7 +6,7 @@
 // SceneAction3a92b0: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the slots the
 // listing calls (0x38 and 0x80) and the two flag bits at 0x14 are represented
 // SceneActionArray: GUESS(low); stand-in for the action array (data at 0x80, size at 0x90)
-// BGSScene::Revert: CRASHLOGGER_PDB(59818@2026.10.24); recorded there with an address suffix, left out here
+// BGSScene::Revert: GUESS(low); the override of TESForm::Revert, which CrashLogger records with an address suffix
 #pragma once
 
 #include <cstdint>

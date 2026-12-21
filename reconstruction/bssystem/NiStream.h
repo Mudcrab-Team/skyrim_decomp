@@ -14,8 +14,7 @@
 // g_unk1420CEDE4, g_unk1420CEDE8, g_acNifHeaderLine: GUESS(low); the version words and header line SaveHeader
 // references, bound by address (the text of the header line is not recovered)
 // unk01..unk0F, Unk_10: GUESS(low); placeholder vtable slots that put Unk_10 at slot 16 (offset 0x80), the slot Save1 calls
-// streamPtr2A0, unknown0C, unknown008..unknown100, unknown20C..unknown210, unknown2A8..unknown408, unknown61C: GUESS(low); the pointer at 0x2A0 that Save1 sets and clears; the 0x0C word and the unrecovered ranges otherwise
-// unknown0C, unknown0D0..unknown100, unknown210, unknown2A8..unknown408, unknown61C: GUESS(low); the 0x0C word and the unrecovered ranges otherwise
+// streamPtr2A0, unknown0C, unknown008, unknown100, unknown20C, unknown210, unknown2A8, unknown408, unknown61C: GUESS(low); the pointer at 0x2A0 that Save1 sets and clears; the 0x0C word and the unrecovered ranges otherwise
 // acFileName, acFilePath: GUESS(low); the two 0x104-byte save path buffers
 // loadError, acErrorText: GUESS(low); the error code and message a failed file open records
 // NiTLargeArray, NiTLargeArray::_data, NiTLargeArray::_capacity, NiTLargeArray::_freeIdx, NiTLargeArray::_size, NiTLargeArray::_growthSize: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -194,7 +193,7 @@ public:
     // member below is one typed slot at its observed offset: the word size follows from the
     // offset column, and the header itself is bound by the offsets SaveHeader reads.
     SaveHeaderWords header;  // 008
-    // unknown0D0..unknown100: GUESS(low); unrecovered stream header words, named by offset only.
+    // unknown0D0, unknown100: GUESS(low); unknown0D0 to unknown100 are unrecovered stream header words, named by offset only.
     std::uint64_t unknown0D0;  // 0D0
     std::uint64_t unknown0D8;  // 0D8
     std::uint64_t unknown0E0;  // 0E0
@@ -221,7 +220,7 @@ public:
     // oStr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the output stream Save1 sets
     // for the duration of the save
     NiBinaryStream* oStr;  // 2A0
-    // unknown2A8..unknown408, unknown61C: GUESS(low); the tail from 0x2A8 to the 0x620 size is not recovered,
+    // unknown2A8, unknown408, unknown61C: GUESS(low); the tail from 0x2A8 to the 0x620 size is not recovered,
     // so each remaining slot is a typed unrecovered word at its observed offset.
     std::uint64_t unknown2A8;  // 2A8
     std::uint64_t unknown2B0;  // 2B0

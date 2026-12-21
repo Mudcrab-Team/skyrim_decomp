@@ -1,5 +1,4 @@
-// Source exposure: mixed (names and declarations from community headers; the listing of the pinned
-// image).
+// Source exposure: mixed (the pinned image listing; through BGSScene.h, community declarations).
 // Code origin: original reconstruction from the pinned image listing
 // Adapted bodies: none
 // 0x3aa560 BGSScene::~BGSScene

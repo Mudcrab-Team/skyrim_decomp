@@ -1,5 +1,4 @@
-// Source exposure: mixed (names and declarations from community headers; the listing of the pinned
-// image).
+// Source exposure: mixed (the pinned image listing; through NiFile.h, community declarations and CrashLogger PDB names).
 // Code origin: original; the listing and community declarations only
 // Adapted bodies: none
 // NiFile_eadff0: GUESS(low)

@@ -31,7 +31,7 @@
 #include <cstddef>
 
 class MagicItem;
-class BSFixedString;
+class SoundName5c15e0;
 
 namespace MagicSystem { enum class SoundID : int; }
 
@@ -152,7 +152,7 @@ public:
     virtual void vslot_A0(MagicItem* a_spell);
     void Cast();  // compared: 0x5cdb80
     void Function5c15e0();  // compared: 0x5c15e0
-    BSFixedString* Function5c12a0();  // compared: 0x5c12a0
+    SoundName5c15e0* Function5c12a0();  // compared: 0x5c12a0
     void sub_14054C6B0(MagicItem* a_spell, void* a_arg3, bool a_arg4);  // compared: 0x5ca5e0
     void Function5caca0(float a_arg1, std::uint32_t* a_arg2, void* a_arg3, bool a_arg4, bool a_arg5);
     void PlaySpellSound(MagicSystem::SoundID a_sound, MagicItem* a_spell);

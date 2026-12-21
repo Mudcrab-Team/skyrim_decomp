@@ -1,4 +1,4 @@
-// Source exposure: mixed (local binary analysis; public declarations; CommonLibSSE-NG declarations).
+// Source exposure: mixed (local binary analysis; public declarations; CommonLibSSE-NG declarations; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image, with the class layout from the header beside this file.
 // 0x4b4ad0 BSLightingShaderMaterialBase::GetType
 // 0x1523d10 BSLightingShaderMaterialBase::GetDefault

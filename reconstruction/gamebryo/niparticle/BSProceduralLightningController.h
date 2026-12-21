@@ -10,6 +10,7 @@
 // NiInterpolator, NiStream, NiRTTI: STANDIN COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // 0xffd860 BSProceduralLightningController::Functionffd860
 // LightningDataffe000, LightningArrayBase, LightningArrayStorage, LightningArray, g_lightningX, g_lightningY, g_lightningZ, LightningArraysffe140, Release: GUESS(low)
+// GeometryEventSource, BSProceduralGeomEvent: GUESS(low) STANDIN; the event the generated source type names
 // IAllocatorFunctor, LightningArrayFunctor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 

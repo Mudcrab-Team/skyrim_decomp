@@ -74,6 +74,7 @@ public:
     T* operator->() const noexcept { return ptr; }
 };
 
+// A partial view of Sky; CrashLogger gives 0x2c8 bytes and only the members read here are declared.
 class Sky {
 public:
     void ReleaseWeatherOverride();

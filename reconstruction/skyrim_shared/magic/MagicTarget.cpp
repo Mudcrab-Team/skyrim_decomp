@@ -14,7 +14,7 @@
 #include "MagicTarget.h"
 #include "../forms/TESForm.h"
 
-static inline void VisitEffects(EffectNode* node, EffectVisitor& visitor)
+static inline void VisitEffects(TargetEffectNode* node, EffectVisitor& visitor)
 {
     std::uint32_t result = node && node->item ? 1 : 0;
     while (node && result == 1) {
@@ -50,7 +50,7 @@ void MagicTarget::Function5d0db0(void* a_item, bool a_flag)
         return;
 
     // A lone node without an item is the empty-list form, so the walk stops there.
-    EffectNode* node = GetActiveEffectList();
+    TargetEffectNode* node = GetActiveEffectList();
     while (node && (node->next || node->item))
     {
         TargetEffect* effect = node->item;
@@ -70,7 +70,7 @@ void MagicTarget::Function5d0db0(void* a_item, bool a_flag)
 
 float MagicTarget::Function5d1930(void* a_item)
 {
-    for (EffectNode* node = GetActiveEffectList(); node; node = node->next)
+    for (TargetEffectNode* node = GetActiveEffectList(); node; node = node->next)
     {
         // A lone node without an item is the empty-list form, so the walk stops there.
         if (!node->next && !node->item)
@@ -92,7 +92,7 @@ bool MagicTarget::Function5d1630(TESForm* a_form, ExtraDataList* a_extraList)
     if (!enchantment)
         return false;
 
-    EffectNode* node = GetActiveEffectList();
+    TargetEffectNode* node = GetActiveEffectList();
     bool found = false;
     while (node && !found)
     {

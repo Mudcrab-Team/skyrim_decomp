@@ -45,6 +45,6 @@ public:
 
     // QueueAddRipple: CRASHLOGGER_PDB(59818@2026.10.24)
     void QueueAddRipple(float a_scale, const RipplePoint& a_position);
-    // 0x669150 TaskQueueInterface::QueueReferenceTask, TaskReferenceSource, a_target: GUESS(low); no name for this slot
+    // QueueReferenceTask, TaskReferenceSource, a_target: GUESS(low); no name for this slot
     void QueueReferenceTask(TaskReferenceSource* a_target);
 };

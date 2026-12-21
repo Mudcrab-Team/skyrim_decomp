@@ -6,9 +6,8 @@
 // MagicTarget::sub_140552840: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESObjectREFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MagicTarget::Function5d14f0: GUESS(low)
-// TargetEffect, EffectNode, EffectVisitor, Sub140552840Visitor, unknown08: GUESS(low)
+// TargetEffect, TargetEffectNode, EffectVisitor, Sub140552840Visitor, unknown08: GUESS(low)
 // TargetEffect::GetBaseObject: GUESS(low); the active-effect node carries the effect base pointer the compared loop reads
-// TargetEffect, EffectNode, EffectVisitor, Sub140552840Visitor, unknown08: GUESS(low)
 // TargetEffect::Function5bb3b0: GUESS(low); the 0x5d0db0 body calls the effect's own slot with one flag
 // TargetEffect::Function5bb090, TargetEffect::Function5bb0a0: GUESS(low); the two callees the 0x5d1930 body reaches
 // TargetEffect::field7C, Function5d0db0: GUESS(low); placeholder name for the flag word the body tests
@@ -45,10 +44,10 @@ public:
 static_assert(offsetof(TargetEffect, field7C) == 0x7C, "TargetEffect flags offset");
 static_assert(offsetof(TargetEffect, field84) == 0x84, "TargetEffect match word offset");
 
-struct EffectNode
+struct TargetEffectNode
 {
     TargetEffect* item;
-    EffectNode* next;
+    TargetEffectNode* next;
 };
 
 class EffectVisitor
@@ -68,7 +67,7 @@ public:
     virtual bool IsInvulnerable();  // compared: 0x17ee30
     virtual void InvalidateCommandedActorEffect(void*);
     virtual bool CanAddActiveEffect();
-    virtual EffectNode* GetActiveEffectList();
+    virtual TargetEffectNode* GetActiveEffectList();
 
     void sub_140552840(void* arg1, const std::uint32_t& arg2, void* arg3, void* arg4, std::uint32_t arg5);
     bool HasMagicEffect(EffectSetting* a_effect);
@@ -98,4 +97,3 @@ public:
     MagicTarget* target; // 28
     std::uint32_t arg5;  // 30
 };
-

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Source exposure: mixed (community declarations; the pinned image listing; anonymous sibling decompilation code, reported as close).
+// Source exposure: mixed (community declarations; the pinned image listing; anonymous sibling decompilation code, reported as close; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing; class prefixes, member names
 // and virtual-slot order follow the cited community declarations.
 // Adapted bodies: none declared; ActorMagicCaster::ClearMagicNode is reported close to the sibling body named below.

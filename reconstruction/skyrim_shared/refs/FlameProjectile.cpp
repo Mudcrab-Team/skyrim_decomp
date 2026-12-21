@@ -25,5 +25,3 @@ void FlameProjectile::sub_14073F8F0()
         sub_140801510();
     }
 }
-
-

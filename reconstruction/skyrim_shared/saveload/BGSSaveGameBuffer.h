@@ -5,7 +5,7 @@
 // BGSSaveGameBuffer::GetActor, BGSSaveGameBuffer::GetForm, BGSSaveGameBuffer::GetReference: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor, TESForm, TESObjectREFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // buffer, size, bufferPosition: CRASHLOGGER_PDB(59818@2026.10.24)
-// SaveMemoryManager, SaveMemoryManager::EnsureInit, g_memoryManager, g_memoryManagerState: CRASHLOGGER_PDB(59818@2026.10.24); names from the pinned image's memory helpers
+// SaveMemoryManager, SaveMemoryManager::EnsureInit, gSaveMemoryManager, g_memoryManagerState: CRASHLOGGER_PDB(59818@2026.10.24); names from the pinned image's memory helpers
 // MemoryFree: GUESS(low) STANDIN
 // SaveBlock16, ExpandBuffer, Block16, ProduceBlock16, SaveManager639f80, gSaveManager639f80: GUESS(low)
 // SaveForm, SaveDataEndian: CRASHLOGGER_PDB(59818@2026.10.24); the parameters are from the calls in the combat behaviors' saves
@@ -60,7 +60,7 @@ public:
     // 0x140cde810 SaveMemoryManager::EnsureInit
     void EnsureInit(std::uint32_t* a_state);
 };
-extern SaveMemoryManager g_memoryManager;
+extern SaveMemoryManager gSaveMemoryManager;
 extern std::uint32_t g_memoryManagerState;
 
 
