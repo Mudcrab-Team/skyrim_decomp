@@ -8,7 +8,6 @@
 // 0x1433f0 StorageFreeReturnLeaves::Return1433f0
 // 0xd2b650 StorageFreeReturnLeaves::Returnd2b650
 // 0xd333e0 StorageFreeReturnLeaves::Returnd333e0
-// CI hash: 0xd333e0 ?Returnd333e0@StorageFreeReturnLeaves@@QEAAIXZ
 #include "StorageFreeReturnLeaves.h"
 
 void* StorageFreeReturnLeaves::Return1b4d10() { return this; }
