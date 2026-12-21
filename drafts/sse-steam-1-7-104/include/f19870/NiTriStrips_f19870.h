@@ -5,7 +5,8 @@
 // NiObject, MemoryManager, Allocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Instance: SYMBOLS(fo4-pdb)
 // NiTriBasedGeom::NiTriBasedGeom: CRASHLOGGER_PDB(59818@2026.10.24)
-// unk10, unk70, unk72, unk78, unk80, allocSize, vertexCount, vertexArray, secondArray, thirdArray, geomFlags, countA, countB, arrayA, arrayB, geomData: GUESS(low)
+// unk10, unk70, unk72, unk78, unk80, allocSize, vertexCount, vertexArray, secondArray, countA, countB, arrayA, arrayB, geomData: GUESS(low)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/nimain/nitristrips.cpp:5 (opened during the second pass after this draft was written; it holds only the default constructor, not this one; nothing was adapted from it; CC0-1.0)
 // Partial declarations for this unit: other units of these classes still keep their own (open R1 work).
 #pragma once
 
