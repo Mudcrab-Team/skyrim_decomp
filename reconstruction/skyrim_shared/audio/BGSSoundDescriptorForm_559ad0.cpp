@@ -6,10 +6,17 @@
 // Adapted bodies: none
 #include "BGSSoundDescriptorForm_559ad0.h"
 
-// Does nothing for a zero a_value. Otherwise derives a 32-bit key from this
-// form's address and inserts (key, a_value) into the global table.
+// Function0ce2240: GUESS(low); helper, writes a 32-bit value through its first argument
+void Function0ce2240(std::uint32_t* a_out, std::uint64_t a_value, std::uint32_t a_seed);
+
+// g_table1e73b0: GUESS(low); global hash table object at the referenced address
+extern HashTable1e73b0 g_table1e73b0;
+
 void BGSSoundDescriptorForm::Function559ad0(std::uint64_t a_value)
 {
+    if (!this) {
+        return;
+    }
     std::uint32_t key = 0;
     if (!a_value) {
         return;

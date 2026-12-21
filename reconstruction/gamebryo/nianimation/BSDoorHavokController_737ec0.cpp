@@ -6,11 +6,8 @@
 // Adapted bodies: none
 #include "BSDoorHavokController_737ec0.h"
 
-// The door havok controller accepts only a node target.
+// The door havok controller requires a node target: a null target keeps the null pointer result.
 bool BSDoorHavokController::TargetIsRequiredType() const
 {
-    if (target == nullptr) {
-        return false;
-    }
-    return target->AsNode() != nullptr;
+    return target ? target->AsNode() != nullptr : false;
 }

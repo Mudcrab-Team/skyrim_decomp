@@ -26,6 +26,9 @@ void Inventory3DManager::Function93ec80(TESForm* a_form, ExtraDataList* a_extra)
         }
         tempRef->UpdateItem3D(model, a_form, a_extra ? a_extra : &originalExtra);
         originalExtra.SetOriginal(true);
-        tempRef->extraList.SetCount(100);
+        ExtraDataList* extraList = &tempRef->extraList;
+        if (extraList) {
+            extraList->SetCount(100);
+        }
     }
 }
