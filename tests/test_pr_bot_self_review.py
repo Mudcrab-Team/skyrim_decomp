@@ -420,6 +420,7 @@ class SelfReviewGateTests(unittest.TestCase):
         for name in ('keep', 'drop'):
             write(f'reconstruction/{name}.cpp', f'int {name};')
             write(f'reconstruction/{name}.h', f'extern int {name};')
+        write('reconstruction/shared.h', 'extern int shared;')
         old = commit()
         keep, drop = 'reconstruction/keep.cpp', 'reconstruction/drop.cpp'
         drop_unit = (drop, 'reconstruction/drop.h')
@@ -431,6 +432,7 @@ class SelfReviewGateTests(unittest.TestCase):
             'with a new unit': (drop_unit, {'reconstruction/new.cpp': 'int n;'}, 'stale'),
             'source without its header': ((drop,), {}, 'stale'),
             'header without its source': ((drop_unit[1],), {}, 'stale'),
+            'a header with no source of its own': (('reconstruction/shared.h',), {}, 'stale'),
             'a unit main has': (('reconstruction/accepted.cpp',), {}, 'stale'),
         }
         for label, (gone, written, wanted) in cases.items():
@@ -451,10 +453,27 @@ class SelfReviewGateTests(unittest.TestCase):
         both = f'- {drop}: 0x20 ok\n- {keep}: 0x10 ok'
         self.assertEqual(status(both, {keep: {0x10: False}}), 'ready')  # the removed unit stays in its Coverage
         self.assertEqual(status(both, {keep: {0x10: False, 0x30: False}}), 'incomplete')
+        removed = git('rev-parse', 'HEAD')
         write(keep, 'int edited;')
         commit()
         self.assertEqual(status(), 'stale')
         git('revert', '--no-edit', 'HEAD')
+        self.assertEqual(status(), 'stale')
+
+        # The fixed version of the removed unit lands on main through another PR: before or after main is merged
+        # here, and also when main had it before this PR dropped its own copy, the review still applies.
+        git('checkout', '-q', 'main')
+        write(drop, 'int drop_fixed;')
+        commit()
+        git('update-ref', 'refs/remotes/origin/main', 'main')
+        git('checkout', '-q', 'feature')
+        git('reset', '-q', '--hard', removed)
+        self.assertEqual(status(), 'ready')
+        git('merge', '-q', '--no-ff', '-m', 'Merge main', 'main')
+        self.assertEqual(status(), 'ready')
+        # From here on the unit is main's, so dropping it is a change nobody reviewed.
+        (self.work / drop).unlink()
+        commit()
         self.assertEqual(status(), 'stale')
 
     def test_coverage_of_a_unit_outside_the_pr_is_refused_when_the_review_is_not_carried(self):

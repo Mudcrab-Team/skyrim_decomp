@@ -1514,6 +1514,8 @@ class FollowUpTests(Base):
         self.assertIn('P2061::Example::GetValue has a namespace', stop.message)
         self.assertIn('start 0x2c5ce0 --class Example', stop.next_action)
         self.assertNotIn('named', seen)
+        stop, seen = self._bare_entry_start(name='Example::handler::GetValue')  # --class would refuse `handler`
+        self.assertIn('--class <ClassName>', stop.next_action)
         stop, seen = self._bare_entry_start('--class', 'Example', name='P2061::Example::GetValue')
         self.assertTrue(seen.get('named'), stop.message)
         self.assertEqual(seen['class'], 'Example')

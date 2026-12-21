@@ -3285,7 +3285,8 @@ def start(ctx, args, quiet=False):
         nested = [fn for fn, match in zip(fns, member_names) if not match and (fn.get('name') or '').count('::') > 1]
         if nested:
             owners = {(fn.get('name') or '').split('::')[-2] for fn in fns if '::' in (fn.get('name') or '')}
-            owner = owners.pop() if len(owners) == 1 else '<ClassName>'
+            owner = owners.pop() if len(owners) == 1 else ''
+            owner = owner if PLAIN_NAME.fullmatch(f'{owner}::Function') else '<ClassName>'
             raise Stop(USAGE, f'{nested[0]["name"]} has a namespace or outer class in front of Class::Method; '
                        'start needs --class with the plain class name',
                        f'{ctx.cli} start {" ".join(f"{fn["rva"]:#x}" for fn in fns)} --class {owner}')
