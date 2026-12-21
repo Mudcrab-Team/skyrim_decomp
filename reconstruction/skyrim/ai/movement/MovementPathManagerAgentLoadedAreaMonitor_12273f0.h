@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the image's run-time type information; the creator template from the sibling declarations; community declarations through the included headers).
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing; the image's run-time type information; the creator template from the sibling declarations; community declarations through the included headers).
 // Code origin: adapted (BSTDerivedCreator::Create, through BSTDerivedCreator.h); the class declarations are original, from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // MovementPathManagerAgentLoadedAreaMonitor, MovementPathManagerAgent, IMovementPathManagerAgent, MovementHandlerAgentLargeDeltaIdle, MovementHandlerAgent, IMovementHandlerAgent, BSIntrusiveRefCounted: EXE_RTTI; named by the type descriptors of the creators and of the classes' virtual tables

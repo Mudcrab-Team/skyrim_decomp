@@ -9,12 +9,10 @@
 
 #include "hkbNode.h"
 
-// The end points of a contact that a packfile keeps beside its agent entry.
+// A member with a constructor of its own; its layout is not known.
 struct hkpSerializedAtom
 {
-    // noexcept: the GetVtable functions that inline this call have no exception data in the target; a constructor
-    // that could throw would call for some, to destroy the base.
-    hkpSerializedAtom(hkFinishLoadedObjectFlag a_flag) noexcept;  // callee at 0xb70380
+    hkpSerializedAtom(hkFinishLoadedObjectFlag a_flag);  // callee at 0xb70380
 
     std::uint8_t unk00[0x130];  // 00
 };
@@ -36,9 +34,7 @@ static_assert(sizeof(hkpSerializedAgentNnEntry) == 0x170, "hkpSerializedAgentNnE
 
 struct hkaSkeletonMapperData
 {
-    // noexcept: the GetVtable functions that inline this call have no exception data in the target; a constructor
-    // that could throw would call for some, to destroy the base.
-    hkaSkeletonMapperData(hkFinishLoadedObjectFlag a_flag) noexcept;  // callee at 0xc45080
+    hkaSkeletonMapperData(hkFinishLoadedObjectFlag a_flag);  // callee at 0xc45080
 
     std::uint8_t unk00[0x80];  // 00
 };

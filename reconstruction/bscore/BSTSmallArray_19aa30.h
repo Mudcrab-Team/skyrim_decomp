@@ -1,5 +1,5 @@
 // Source exposure: mixed (community headers; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; the release order follows the matched 0x63c660 (reconstruction/unmapped/support/Function_63c660.cpp).
+// Code origin: adapted (BSTSmallArrayHeapAllocator::GetData); the rest is an original reconstruction from the pinned image listing; the release order follows the matched 0x63c660 (reconstruction/unmapped/support/Function_63c660.cpp).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSTSmallArray, BSTSmallArrayHeapAllocator, BSTArrayBase, size, capacity, local, heap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Free, GetData, InlineBytes, Count, unk04: GUESS(low)

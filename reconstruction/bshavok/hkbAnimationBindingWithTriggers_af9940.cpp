@@ -19,9 +19,9 @@ hkbAnimationBindingWithTriggers::hkbAnimationBindingWithTriggers() :
 {
 }
 
-// Starts with no results and the driver enabled.
+// Starts with no unk10 and the driver enabled.
 hkbHandIkDriver::hkbHandIkDriver() :
-    disableHandIk(false)
+    unk20(false)
 {
 }
 

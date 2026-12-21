@@ -1,5 +1,5 @@
 // Source exposure: mixed (community headers; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; the release order follows the matched 0x7a4ce0 (reconstruction/skyrim/ai/movement/SmallArrayHolder7a4ce0_7a4ce0.cpp).
+// Code origin: adapted (BSTSmallArrayHeapAllocator::GetData); the rest is an original reconstruction from the pinned image listing; the release order follows the matched 0x7a4ce0 (reconstruction/skyrim/ai/movement/SmallArrayHolder7a4ce0_7a4ce0.cpp).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0xcd27f0 SmallArrayHoldercd27f0::~SmallArrayHoldercd27f0

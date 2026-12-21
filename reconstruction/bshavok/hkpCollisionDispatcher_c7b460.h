@@ -2,8 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // hkpCollisionDispatcher, AgentFuncs, createFunc, getPenetrationsFunc, getClosestPointFunc, linearCastFunc, isFlipped, isPredictive, hkpCdBody, hkpCollisionAgent, hkpContactMgr, hkpCdBodyPairCollector, hkpCdPointCollector, hkpCollisionInput, hkpLinearCastCollisionInput, hkpShapeType and its values: CRASHLOGGER_PDB(59818@2026.10.24)
-// GetClosestPointFunc: GUESS(low); aliases for the four function types in that layout
-// CreateFunc, GetPenetrationsFunc, LinearCastFunc: GUESS(low)
+// CreateFunc, GetPenetrationsFunc, GetClosestPointFunc, LinearCastFunc: GUESS(low); aliases for the four function types in that layout
 // RegisterCollisionAgent, funcs, a_funcs, a_typeA, a_typeB: GUESS(low)
 // ListBvAgent, BVTreeConvexAgent, BVTreeConvexListAgent, BVTreeMultiRayAgent, CapsuleSphereAgent, TriangleMultiSphereAgent, ConvexMultiRayAgent, HeightFieldSphereRepAgent, BVTreeAgentQueries: STANDIN GUESS(low); named by the two shape types each one registers
 // Register, Create, CreateFlipped, GetPenetrations, GetPenetrationsFlipped, GetClosestPoints, GetClosestPointsFlipped, LinearCast, LinearCastFlipped, a_dispatcher, a_bodyA, a_bodyB, a_input, a_manager, a_collector, a_startCollector: GUESS(low); named by the AgentFuncs member each one fills

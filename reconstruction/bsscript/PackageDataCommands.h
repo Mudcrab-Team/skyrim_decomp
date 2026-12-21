@@ -1,8 +1,10 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
+// Source exposure: mixed (community headers; the pinned image listing; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing; the form follows the matched 0x362250 (reconstruction/leaves/CommandEval_01.cpp).
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // IsNullPackageData, GetNumericPackageData, GetWithinPackageLocation: CRASHLOGGER_PDB(59818@2026.10.24); its names for the three evaluators, used for the commands that call them too
-// PackageDataCommands, PackageDataEvaluators, ParseParameters, SCRIPT_PARAMETER, ScriptData, TESObjectREFR, Script, ScriptLocals, a_paramInfo, a_scriptData, a_thisObj, a_containingObj, a_script, a_locals, a_result, a_opcodeOffset, a_index, a_unused: GUESS(low); the argument roles follow the engine's script commands
+// SCRIPT_PARAMETER, ScriptData, TESObjectREFR, Script, ScriptLocals, a_paramInfo, a_scriptData, a_thisObj, a_containingObj, a_locals, a_result: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the prototypes are those of SCRIPT_FUNCTION::Execute_t and SCRIPT_FUNCTION::Condition_t
+// a_script, a_opcodeOffset: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); shortened from a_scriptObj and a_opcodeOffsetPtr
+// PackageDataCommands, PackageDataEvaluators, ParseParameters, a_index, a_unused: GUESS(low)
 #pragma once
 
 #include <cstdint>

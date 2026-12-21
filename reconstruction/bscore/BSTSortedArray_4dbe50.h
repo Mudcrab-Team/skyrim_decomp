@@ -5,7 +5,7 @@
 // BSTSortedArray, data, capacity, size: GUESS(low)
 // FindIndex, ScrapStorage, HeapStorage, Key, allocator, unk0C, unk14, a_key, a_unused, a_found: GUESS(low)
 // Key4dbe50, Key85f910, Key8e3140, Key917750, value: STANDIN GUESS(low); only the key sizes and their unsigned order are known
-// Storage, count, high, keys, mid, notFound, position: GUESS(low)
+// Storage, count, high, keys, low, mid, order, notFound, position: GUESS(low)
 #pragma once
 
 #include <cstdint>

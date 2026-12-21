@@ -5,7 +5,7 @@
 // memSizeAndFlags, referenceCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // determinismCheckFrameCounter, world, lastProcessingStep, currentTime, currentPsiTime, physicsDeltaTime, simulateUntilTime, frameMarkerPsiSnap, previousStepResult, hkpWorld, hkpWorldCinfo: CRASHLOGGER_PDB(59818@2026.10.24)
 // hkaAnimationBinding, hkpPhysicsSystem: EXE_RTTI
-// hkbClipTrigger, EmptyArray, binding, triggers, results, disableHandIk, worldCinfo, systems, unk0C, a_world: GUESS(low)
+// hkbClipTrigger, EmptyArray, binding, triggers, unk10, unk20, worldCinfo, systems, unk0C, a_world: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -60,8 +60,8 @@ class hkbHandIkDriver : public hkReferencedObject
 public:
     hkbHandIkDriver();
 
-    EmptyArray<std::uint64_t> results;                // 10
-    bool                      disableHandIk;          // 20
+    EmptyArray<std::uint64_t> unk10;                // 10
+    bool                      unk20;          // 20
 };
 static_assert(sizeof(hkbHandIkDriver) == 0x28, "hkbHandIkDriver size");
 

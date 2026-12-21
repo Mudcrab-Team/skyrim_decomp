@@ -7,7 +7,7 @@
 // Adapted bodies: none.
 #include "CloakEffect_5c4030.h"
 
-// Looks for targets at once: the next check is due at time zero.
+// Passes the arguments to the base and clears the time of the next check.
 CloakEffect::CloakEffect(Actor* a_caster, MagicItem* a_spell, Effect* a_effect) :
     ActiveEffect(a_caster, a_spell, a_effect),
     nextTargetCheck(0)

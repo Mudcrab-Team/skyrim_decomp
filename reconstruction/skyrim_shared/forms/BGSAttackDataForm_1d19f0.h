@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names; community declarations).
+// Source exposure: mixed (sibling symbol-file names; the pinned image listing and its run-time type information; CrashLogger PDB names; community declarations).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // BGSAttackDataForm: EXE_RTTI

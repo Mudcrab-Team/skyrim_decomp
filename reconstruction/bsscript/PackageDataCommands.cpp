@@ -1,6 +1,6 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
+// Source exposure: mixed (community headers; the pinned image listing; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing; the form follows the matched 0x362250 (reconstruction/leaves/CommandEval_01.cpp).
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x36beb0 PackageDataCommands::IsNullPackageData
 // CI hash: 0x36beb0 ?IsNullPackageData@PackageDataCommands@@SA_NPEBUSCRIPT_PARAMETER@@PEAUScriptData@@PEAVTESObjectREFR@@2PEAUScript@@PEAUScriptLocals@@AEANAEAI@Z
 // 0x36bf30 PackageDataCommands::GetNumericPackageData

@@ -1,5 +1,5 @@
 // Source exposure: mixed (community headers; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; the release order follows the matched 0x7a4ce0 (reconstruction/skyrim/ai/movement/SmallArrayHolder7a4ce0_7a4ce0.cpp).
+// Code origin: adapted (BSTSmallArrayHeapAllocator::GetData); the rest is an original reconstruction from the pinned image listing; the release order follows the matched 0x7a4ce0 (reconstruction/skyrim/ai/movement/SmallArrayHolder7a4ce0_7a4ce0.cpp).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSTSmallArray, BSTSmallArrayHeapAllocator, BSTArrayBase, size, capacity, local, heap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Free, GetData, InlineBytes, unk00, unk04, unkA0, array: GUESS(low)

@@ -4,7 +4,7 @@
 // BSTArray, BSTArrayHeapAllocator, BSTArrayBase, data, size, capacity: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CountedElement: STANDIN GUESS(low); an element that holds a counted pointer and one more word
 // BSIntrusiveRefCounted: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// object, held, refCount, unk08: GUESS(low)
+// object, held, counted, refCount, unk08: GUESS(low)
 // Element585690, Element5fbfe0, Object11e9340, Object11e94a0: STANDIN GUESS(low); only the strides and the virtual destructors are known
 // item: GUESS(low)
 // Free, i: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
