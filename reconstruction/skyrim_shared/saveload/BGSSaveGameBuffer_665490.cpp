@@ -12,19 +12,19 @@ struct StaticDataReaders
 
 namespace
 {
-// SaveScope: GUESS(low); local polymorphic helper wrapping the active save buffer.
+// SaveScope: GUESS(low); local helper shape inferred from the stack layout.
 struct SaveScope
 {
-	explicit SaveScope(BGSSaveGameBuffer* a_buffer) : buffer(a_buffer) {}
-	virtual ~SaveScope() = default;
-
+	const void* vtbl;
 	BGSSaveGameBuffer* buffer;
 };
 }
 
-// Function24a510: GUESS(low)
+// Function24a510, g_data1914aa8: GUESS(low)
 // no public name, RVA 0x24a510 (size 0x85)
 extern "C" void Function24a510(void* a_scope);
+// no public name, data RVA 0x1914aa8
+extern "C" char g_data1914aa8[];
 
 // Reads a static uint32, saves it, then runs a scoped save helper.
 void BGSSaveGameBuffer::Function665490()
@@ -32,6 +32,8 @@ void BGSSaveGameBuffer::Function665490()
 	std::uint32_t value = StaticDataReaders::ReadStatic24a670();
 	SaveDataEndian(&value, 4, 4, 0);
 
-	SaveScope scope(this);
+	SaveScope scope;
+	scope.vtbl = g_data1914aa8;
+	scope.buffer = this;
 	Function24a510(&scope);
 }
