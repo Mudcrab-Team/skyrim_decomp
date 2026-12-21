@@ -307,12 +307,17 @@ SYMBOLS_LABEL = re.compile(r'SYMBOLS\((?:tesv-2013-map|fo4-pdb|fnv-x360-pdb)\)')
 # bound them, not `\b`, so `fnv_decomp`, `siblings` and `PDBs` count while `0xf3` and `bitmap` do not.
 EXPOSURE_SIBLING_WORD = re.compile(r'(?<![a-z0-9])(?:siblings?|fnv|f3|fo4)(?![a-z0-9])')
 EXPOSURE_SYMBOL_WORD = re.compile(r'(?<![a-z0-9])(?:symbols?|maps?|pdbs?)(?![a-z0-9])')
+# The CrashLogger PDB has its own label (CRASHLOGGER_PDB) and is not a SYMBOLS file, and a sibling
+# build's symbol file is not the sibling's source: neither phrase names the other kind of source.
+EXPOSURE_CRASHLOGGER = re.compile(r"(?<![a-z0-9])crash[ -]?logger(?:'s)?[ -]+(?:symbols?|maps?|pdbs?)(?![a-z0-9])")
+EXPOSURE_SYMBOL_FILE = re.compile(r'(?<![a-z0-9])(?:(?:siblings?|fnv|f3|fo4|x360)[ -]+)+(?:builds?[ -]+)?(?:linker[ -]+)?'
+                                  r'(?:symbols?|maps?|pdbs?)(?![a-z0-9])')
 
 
 def exposure_statement(header):
     """The text of the `Source exposure:` statement, lower-cased, or None. A statement whose
     parenthesis is still open at the end of its line continues on the following comment lines."""
-    m = re.search(r'Source exposure:\s*(.*)', header)
+    m = re.search(r'Source exposure:[ \t]*(.*)', header)
     if not m:
         return None
     parts = [m.group(1)]
@@ -332,16 +337,17 @@ def source_exposure_problems(name, text, header):
     """If the leading comment states `Source exposure:`, the statement must name each kind of source
     the file's SIBLING/SYMBOLS labels cite (catches the recurring #2024 self-review mismatch
     mechanically). `mixed` alone does not count: it says several sources were seen, not which.
+    "CrashLogger PDB" does not name a SYMBOLS file, nor "FO4 PDB" or "sibling symbol map" a sibling body.
     Only well-formed labels count, so prose that mentions `SIBLING(...)` asks for nothing."""
     val = exposure_statement(header)
     if val is None:
         return []
     problems = []
     uses_sibling = SIBLING_LABEL.search(text) or 'Sibling source:' in header
-    if uses_sibling and not EXPOSURE_SIBLING_WORD.search(val):
+    if uses_sibling and not EXPOSURE_SIBLING_WORD.search(EXPOSURE_SYMBOL_FILE.sub(' ', val)):
         problems.append(f'{name}: Source exposure omits the sibling source a SIBLING(...) label cites; '
                         'name it, e.g. "Source exposure: mixed (FNV sibling; the pinned image listing)"')
-    if SYMBOLS_LABEL.search(text) and not EXPOSURE_SYMBOL_WORD.search(val):
+    if SYMBOLS_LABEL.search(text) and not EXPOSURE_SYMBOL_WORD.search(EXPOSURE_CRASHLOGGER.sub(' ', val)):
         problems.append(f'{name}: Source exposure omits the symbol file a SYMBOLS(...) label cites; '
                         'name it, e.g. "Source exposure: mixed (sibling symbol map; the pinned image listing)"')
     return problems
@@ -508,6 +514,8 @@ def notice_problems(name, text, sources=None):
 # The one-line form of the CommonLibSSE-NG notice; the full text lives once in LICENCE_TEXT.
 SPDX_MIT = ('SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; '
             'full text: licenses/CommonLibSSE-NG.txt)')
+SPDX_GPL_PO3 = ('SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: '
+                'licenses/CommonLibSSE-GPL-3.0.txt)')
 # The dedication for project-authored units with no third-party licence obligation. Units whose
 # header carries another SPDX line (NG MIT, powerof3 GPL) keep that licence and take no CC0 line.
 SPDX_CC0 = 'SPDX-License-Identifier: CC0-1.0'

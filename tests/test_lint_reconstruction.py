@@ -622,6 +622,17 @@ class CompactHeaderTests(LintTests):
         # Letters bound the words: 0xf3 is not f3, and bitmap is not map.
         self.assertTrue(check('mixed (listing at 0xf3)', sib))
         self.assertTrue(check('mixed (a bitmap)', sym))
+        # The CrashLogger PDB is not a SYMBOLS file, and a sibling build's symbol file is not the sibling's source.
+        self.assertTrue(check('mixed (CrashLogger PDB names; listing)', sym))
+        self.assertEqual(check('mixed (CrashLogger PDB names; FO4 PDB names)', sym), [])
+        self.assertEqual(check('mixed (CrashLogger and FO4 PDB names)', sym), [])
+        for symbols_only in ('mixed (FO4 PDB names)', 'mixed (sibling symbol map)', 'mixed (FNV x360 PDBs; listing)',
+                             'mixed (sibling-build symbol files)'):
+            self.assertTrue(check(symbols_only, sib), symbols_only)
+            self.assertEqual(check(symbols_only, sym), [], symbols_only)
+        self.assertEqual(check('mixed (FNV sibling body; FO4 PDB names)', sib + sym), [])
+        # An empty statement does not borrow the next comment line.
+        self.assertTrue(check('\n// Code origin: adapted from the FNV sibling', sib))
         # A statement whose parenthesis is open at the end of its line continues on the next comment line.
         self.assertEqual(check('mixed (the pinned listing;\n//   FNV sibling body)', sib), [])
         self.assertTrue(check('mixed (the pinned listing).\n// FNV sibling body notes', sib))
