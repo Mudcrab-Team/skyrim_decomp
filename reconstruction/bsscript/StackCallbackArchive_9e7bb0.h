@@ -1,5 +1,7 @@
-// Source exposure: mixed (pinned image listing; 2013 map names; sibling symbol-file names).
-// Code origin: original reconstruction from the pinned image listing.
+// Source exposure: mixed (pinned image listing; 2013 map names; sibling symbol-file names; CommonLibSSE-NG lock release).
+// Code origin: The compared method was reconstructed from the pinned image listing; the callback-list release follows the reference below.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// CallbackList::Unlock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Adapted bodies: CallbackList::Unlock's release is similar to BSSpinLock::Unlock in CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp (MIT).
 // BSContainer::ForEachResult, ForEach, ForEachCounter: SYMBOLS(tesv-2013-map); BSStorage::Write<T>
 // VMStorage, Slot01, Slot02, Slot03, Read, Write, Reserve, ReadFormID, swapEndian, buffered, Buffer, buffer, cursor, destination: GUESS(low)

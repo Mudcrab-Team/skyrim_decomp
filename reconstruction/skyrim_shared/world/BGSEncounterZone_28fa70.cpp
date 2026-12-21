@@ -12,7 +12,7 @@ inline bool IsBitSet(std::uint32_t a_flags, std::uint32_t a_bit)
     return ((a_flags >> a_bit) & 1) != 0;
 }
 
-// 0x28fa70 BGSEncounterZone::Function28fa70
+// Sets the encounter level from the player's level and the zone limits.
 void BGSEncounterZone::Function28fa70()
 {
     if (gameData.zoneLevel != 0) {

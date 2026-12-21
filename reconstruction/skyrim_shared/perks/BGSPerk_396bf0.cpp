@@ -31,7 +31,7 @@ public:
 };
 
 // TestBit: GUESS(low); tests one bit of a word by value.
-static bool TestBit(std::uint32_t a_word, std::uint32_t a_bit)
+static inline bool TestBit(std::uint32_t a_word, std::uint32_t a_bit)
 {
     const std::uint32_t shifted = a_word >> a_bit;
     return (shifted & 1u) != 0u;

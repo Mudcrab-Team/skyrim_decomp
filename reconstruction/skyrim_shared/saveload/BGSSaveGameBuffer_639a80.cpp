@@ -1,9 +1,10 @@
-// Source exposure: mixed (community headers; sibling-build symbols; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; the shape follows the cited sibling body
+// Source exposure: mixed (community headers; sibling-build symbols; the pinned image listing; Fallout: New Vegas sibling code).
+// Code origin: SaveFormID adapts the cited Fallout: New Vegas body to the pinned Skyrim behaviour.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout/misc/saveload/bgssavegamebuffer.cpp:277
 // Adapted bodies: BGSSaveGameBuffer::SaveFormID (momusdigital/fnv_decomp@2b07cb3e src/fallout/misc/saveload/bgssavegamebuffer.cpp:277, CC0-1.0).
+// BGSSaveGameBuffer::SaveFormID: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // 0x639a80 BGSSaveGameBuffer::SaveFormID
 #include "BGSSaveGameBuffer_639a80.h"
 

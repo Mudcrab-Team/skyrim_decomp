@@ -8,7 +8,7 @@
 
 // One typed read through the stream's function table; the width starts at the element size.
 template <class T>
-static void ReadValue(NiBinaryStream* binary, T* value)
+static inline void ReadValue(NiBinaryStream* binary, T* value)
 {
     std::uint32_t size = sizeof(T);
     binary->_absoluteCurrentPos += binary->_readFn(binary, value, sizeof(T), &size, 1);

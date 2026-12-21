@@ -1,5 +1,7 @@
-// Source exposure: mixed (pinned image listing and CrashLogger PDB names/layout).
-// Code origin: original reconstruction from the pinned image listing.
+// Source exposure: mixed (pinned image listing and CrashLogger PDB names/layout; CommonLibSSE-NG lock release).
+// Code origin: The compared method was reconstructed from the pinned image listing; the lock release helper is credited below.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// BSSpinLock::Unlock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Adapted bodies: BSSpinLock::Unlock is similar to CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp (MIT).
 // SkyrimVM, handlePolicy, registeredSleepEventsLock, BSSpinLock: CRASHLOGGER_PDB(59818@2026.10.24); Lock and Unlock
 // SkyrimVM: GUESS(low); Load routine, registration sets and other declarations

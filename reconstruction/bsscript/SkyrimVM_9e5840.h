@@ -1,6 +1,7 @@
-// Source exposure: mixed (pinned image listing and CrashLogger PDB names; 2013 map names and CommonLibSSE-NG@b93280e declarations; sibling symbol-file names).
+// Source exposure: mixed (pinned image listing and CrashLogger PDB names; 2013 map names and CommonLibSSE-NG@b93280e declarations; sibling symbol-file names; CommonLibSSE-NG lock release).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: original reconstruction using the pinned image and labelled names.
+// Code origin: The compared method was reconstructed from the pinned image listing; the lock release helper is credited below.
+// BSSpinLock::Unlock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Adapted bodies: BSSpinLock::Unlock is similar to CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp (MIT);
 //   The origin check also reports AutoMemContext::AutoMemContext and AutoMemContext::~AutoMemContext as similar to the sibling bodies the unit cites (CC0-1.0); the unit was drafted from the pinned image listing, and no reuse of those bodies is known.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_005e0000_o2.cpp:27019

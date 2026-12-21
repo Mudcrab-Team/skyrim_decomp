@@ -30,7 +30,7 @@ void TES::Function1a18a0()
 }
 
 namespace {
-std::int32_t WorldToCellCoord(float a_pos)
+inline std::int32_t WorldToCellCoord(float a_pos)
 {
     float truncated = static_cast<float>(static_cast<std::int32_t>(a_pos));
     float floored = (a_pos - truncated >= 0.0f) ? truncated : (truncated - 1.0f);

@@ -57,10 +57,6 @@ public:
         return success ? BSContainer::ForEachResult::Continue : BSContainer::ForEachResult::Stop;
     }
 
-    // Reports whether every write so far succeeded. The 2013 map records this accessor for the functor;
-    // nothing in this unit calls it.
-    bool QSuccess() const { return success; }
-
 private:
     bool success;        // 00
     BSStorage& storage;  // 08

@@ -1,5 +1,6 @@
-// Source exposure: mixed (pinned image listing; community declarations; 2013 map names; CrashLogger PDB names; sibling symbol-file names).
-// Code origin: original reconstruction from the pinned image listing.
+// Source exposure: mixed (pinned image listing; community declarations; 2013 map names; CrashLogger PDB names; sibling symbol-file names; CommonLibSSE-NG lock release).
+// Code origin: The compared method was reconstructed from the pinned image listing; the lock release helper is credited below.
+// BSSpinLock::Unlock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Adapted bodies: BSSpinLock::Unlock (CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp, MIT) inlined
 // The origin check reports AutoMemContext::AutoMemContext, AutoMemContext::~AutoMemContext as similar to the sibling bodies cited below (CC0-1.0); the unit was drafted from the pinned image listing, and no reuse of that body is known.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_005e0000_o2.cpp:27019

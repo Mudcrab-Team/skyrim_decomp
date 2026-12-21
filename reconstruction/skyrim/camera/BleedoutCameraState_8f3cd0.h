@@ -1,10 +1,10 @@
-// Source exposure: mixed (community headers; the pinned image listing).
+// Source exposure: mixed (community headers; the pinned image listing; CommonLibSSE-NG smart-pointer and reference-release bodies).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: original; the listing and community declarations only
-// Adapted bodies: NiPointer::~NiPointer (momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/nimain/nipersistentsrctexturerendererdata.cpp:906, CC0-1.0).
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/nimain/nipersistentsrctexturerendererdata.cpp:906 (reference release).
+// Code origin: layout reconstructed from the pinned image and community declarations; the smart-pointer destructor follows the licensed implementation below.
+// Adapted bodies: NiPointer::~NiPointer follows CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/N/NiSmartPointer.h and src/RE/N/NiRefObject.cpp (MIT).
 // BleedoutCameraState, BleedoutCameraState::End, ThirdPersonState, ThirdPersonState::~ThirdPersonState, ThirdPersonState::Begin, ThirdPersonState::CanProcess, ThirdPersonState::End, ThirdPersonState::Update, ThirdPersonState::GetRotation, ThirdPersonState::ProcessButton, ThirdPersonState::GetTranslation, ThirdPersonState::SaveGame, ThirdPersonState::LoadGame, ThirdPersonState::Revert, ThirdPersonState::SetCameraHandle, ThirdPersonState::Unk_0A, ThirdPersonState::ProcessWeaponDrawnChange, ThirdPersonState::GetFreeRotationMode, ThirdPersonState::SetFreeRotationMode, ThirdPersonState::UpdateRotation, ThirdPersonState::HandleLookInput, PlayerInputHandler, PlayerInputHandler::~PlayerInputHandler, PlayerInputHandler::CanProcess, PlayerInputHandler::ProcessThumbstick, PlayerInputHandler::ProcessMouseMove, PlayerInputHandler::ProcessButton, NiRefObject, NiRefObject::~NiRefObject, NiRefObject::_refCount, NiRefObject::DeleteThis, NiAVObject, NiPointer, NiMatrix3, NiMatrix3::entry, BSSoundHandle, BSSoundHandle::soundID, BSSoundHandle::assumeSuccess, BSSoundHandle::state: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the same source names every ThirdPersonState and BleedoutCameraState member below
-// NiPointer::pointer, NiPointer::~NiPointer: GUESS(low); the inline release is reconstructed from the compared image (one interlocked decrement, then a virtual DeleteThis at count zero)
+// NiPointer::pointer: GUESS(low); the stored raw pointer.
+// NiPointer::~NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); follows the reference-release flow.
 // kVatsPlaybackName: GUESS(low) STANDIN
 // unknown05, unknown06, unknown09, unknown0A, unknown0C, unknown11C, unknown135, unknown136, unknown8C, unknownDE, unknownE2, unknownE4: GUESS(low); typed fields at their observed offsets whose meaning the pinned community headers do not name
 #pragma once
@@ -38,6 +38,7 @@ public:
 
     // _refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared long because
     // the pinned intrinsic set supplies only the volatile long overload at this width.
+    // volatile: reference counts are updated atomically across threads.
     volatile long _refCount;  // 08
     std::uint32_t unknown0C;           // 0C
 };
@@ -51,20 +52,17 @@ public:
 };
 
 // NiPointer::pointer: GUESS(low); the community type keeps the raw pointer as its only member.
-// The destructor is the inlined release the compared image shows.
+// The destructor releases the held reference when the pointer is destroyed.
 template <class T>
 class NiPointer
 {
 public:
     ~NiPointer()
     {
-        // The release keeps the loaded target in a register; the compared listing loads the
-        // member once and calls slot 1 through that same value.
-        T* const object = pointer;
-        if (object) {
-            if (_InterlockedExchangeAdd(&object->_refCount, -1) == 1) {  // 4-byte interlocked decrement
-                object->DeleteThis();
-            }
+        T* const held = pointer;
+        // Reference counts are shared across threads.
+        if (held && _InterlockedDecrement(&held->_refCount) == 0) {
+            held->DeleteThis();
         }
     }
 

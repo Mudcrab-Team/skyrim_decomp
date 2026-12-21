@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image listing; 2013 map names; sibling symbol-file names).
+// Source exposure: mixed (pinned image listing; 2013 map names; sibling symbol-file names; CommonLibSSE-NG declarations and lock release).
 // Code origin: original reconstruction from the pinned image listing.
 // 0x9e7bb0 StackCallbackArchive::SaveCallbacks
 // Adapted bodies: none in this file; the header's CallbackList::Unlock is an adapted body (see the header).

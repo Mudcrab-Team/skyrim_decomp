@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image listing and CrashLogger PDB names/layout).
+// Source exposure: mixed (pinned image listing and CrashLogger PDB names/layout; CommonLibSSE-NG declarations and lock release).
 // Code origin: original reconstruction from the pinned image listing.
 // 0x9e68b0 SkyrimVM::LoadSleepRegistrations
 // Adapted bodies: none
