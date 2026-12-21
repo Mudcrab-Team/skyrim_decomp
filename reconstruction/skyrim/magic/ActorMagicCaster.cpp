@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Source exposure: mixed (names and declarations from community headers; base classes, sizes and
-// the compared functions from the pinned image; an anonymous sibling body reported as close).
+// Source exposure: mixed (community declarations; the pinned image listing; anonymous sibling decompilation code, reported as close).
 // Code origin: original reconstruction from the pinned image listing; class prefixes, member names
 // and virtual-slot order follow the cited community declarations.
 // Adapted bodies: none declared; ActorMagicCaster::ClearMagicNode is reported close to the sibling body named below.
@@ -20,18 +19,18 @@
 // CI hash: 0x5ca5e0 ?sub_14054C6B0@ActorMagicCaster@@QEAAXPEAVMagicItem@@PEAX_N@Z
 #include "ActorMagicCaster.h"
 
-class BSFixedString
+class SoundName5c15e0
 {
 public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
+    SoundName5c15e0(const SoundName5c15e0& other);
+    ~SoundName5c15e0();
     const char* entry;
 };
 
-class ClassTypeLeaf17eed0
+class SoundNameSource5c15e0
 {
 public:
-    static const BSFixedString& QClassType();
+    static const SoundName5c15e0& QClassType();
 };
 
 class Singleton1544f0
@@ -39,9 +38,9 @@ class Singleton1544f0
 public:
     static Singleton1544f0* Function1544f0();
     std::uint8_t unknown[0x430];
-    BSFixedString slot0;
-    BSFixedString slot1;
-    BSFixedString slot2;
+    SoundName5c15e0 slot0;
+    SoundName5c15e0 slot1;
+    SoundName5c15e0 slot2;
 };
 
 // RVA 0x5c1260, 8 bytes, ActorMagicCaster::SetSkipCheckCast.
@@ -114,7 +113,7 @@ void ActorMagicCaster::Function5c15e0()
 
 // RVA 0x5c12a0, 208 bytes, ActorMagicCaster::Function5c12a0.
 // Returns the slot's name string; slots 0-2 use the singleton's stored strings and other slots use a process-static default.
-BSFixedString* ActorMagicCaster::Function5c12a0()
+SoundName5c15e0* ActorMagicCaster::Function5c12a0()
 {
     switch (slotIndex) {
     case 0:
@@ -124,14 +123,14 @@ BSFixedString* ActorMagicCaster::Function5c12a0()
     case 2:
         return &Singleton1544f0::Function1544f0()->slot2;
     default: {
-        static BSFixedString defaultString(ClassTypeLeaf17eed0::QClassType());
+        static SoundName5c15e0 defaultString(SoundNameSource5c15e0::QClassType());
         return &defaultString;
     }
     }
 }
 
 // RVA 0x5ca5e0, 131 bytes, ActorMagicCaster::sub_14054C6B0.
-// ActorMagicCaster::sub_14054C6B0: GUESS(low); the name map's only entry at RVA 0x5ca5e0 is itself a decompiler placeholder, so the identifier stays unnamed.
+// ActorMagicCaster::sub_14054C6B0: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger's only entry at RVA 0x5ca5e0 is itself a decompiler placeholder, so the identifier stays unnamed.
 // Code origin: original reconstruction from the pinned image listing
 void ActorMagicCaster::sub_14054C6B0(MagicItem* a_spell, void* a_arg3, bool a_arg4)
 {

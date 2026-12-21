@@ -8,45 +8,12 @@
 // 0xf64b30 NiPathInterpolator::SaveBinary_140CD3E40
 // CI hash: 0xf64b30 ?SaveBinary_140CD3E40@NiPathInterpolator@@QEAAXAEAVNiPathStream@@@Z
 // 0xf65420 NiPathInterpolator::IsTransformValueSupported
-// 0xf66bf0 NiPathInterpolator::Functionf66bf0
 #include "NiPathInterpolator.h"
-
-#include <cfloat>
-#include <cmath>
 
 // IsTransformValueSupported: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 std::uint8_t NiPathInterpolator::IsTransformValueSupported() const
 {
     return 0x1;
-}
-
-// Path length between two keys, integrated with a five-point Gauss rule over the derivative.
-float NiPathInterpolator::Functionf66bf0(std::uint32_t a_key1, std::uint32_t a_key2, float a_dt) const
-{
-    float total = 0.0f;
-    for (int i = 0; i < 5; ++i) {
-        std::int32_t type;
-        std::uint8_t stride;
-        const std::uint8_t* keys = nullptr;
-        float t = a_dt * g_gaussPoints[i];
-        if (m_spPathData) {
-            type = m_spPathData->type;
-            stride = m_spPathData->stride;
-            keys = m_spPathData->keys;
-        } else {
-            type = 0;
-            stride = 0;
-        }
-        NiPathVec3 deriv = { 0.0f, 0.0f, 0.0f };
-        g_interpD1Funcs[type](
-            t,
-            keys + static_cast<std::uint32_t>(stride) * a_key1,
-            keys + static_cast<std::uint32_t>(stride) * a_key2,
-            &deriv);
-        float len = std::sqrtf(deriv.x * deriv.x + deriv.y * deriv.y + deriv.z * deriv.z);
-        total += len * g_gaussWeights[i];
-    }
-    return total * a_dt;
 }
 
 // Write the base interpolator state, then this class's flags, bank angles and key links.

@@ -3,21 +3,22 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSScene: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // BGSScene::~BGSScene: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BGSSceneAction: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the slots the
+// SceneAction3a92b0: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the slots the
 // listing calls (0x38 and 0x80) and the two flag bits at 0x14 are represented
 // SceneActionArray: GUESS(low); stand-in for the action array (data at 0x80, size at 0x90)
+// BGSScene::Revert: CRASHLOGGER_PDB(59818@2026.10.24); recorded there with an address suffix, left out here
 #pragma once
 
 #include <cstdint>
-#include "../../bscore/BSPointerHandleManagerInterface_2f60c0.h"
 #include "../forms/TESForm.h"
 
 class BGSScene;
+class TESQuest;
 
-class BGSSceneAction
+class SceneAction3a92b0
 {
 public:
-    virtual ~BGSSceneAction();  // 00
+    virtual ~SceneAction3a92b0();  // 00
     virtual void unk01();       // 01
     virtual void unk02();       // 02
     virtual void unk03();       // 03
@@ -41,24 +42,13 @@ public:
     std::uint8_t  unk14b : 1;      // 14, bit 1
 };
 
-// TESQuest::CreateRefHandleByAliasID: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-class TESQuest
-{
-public:
-    BSPointerHandle& CreateRefHandleByAliasID(BSPointerHandle& a_handle, std::uint32_t a_aliasID);  // 0x3d8590
-    std::uint32_t* Function3d8590(std::uint32_t* a_out, std::uint32_t a_aliasID);  // 0x3d8590
-};
-
-// Function3ac6e0: GUESS(low); the direct callee at 0x3ac6e0
-void Function3ac6e0(BGSSceneAction* a_action, BGSScene* a_scene, HandledObject* a_object);
-
 struct SceneActionArray
 {
-    BGSSceneAction** data;      // 00
+    SceneAction3a92b0** data;      // 00
     std::uint32_t    capacity;  // 08
-    std::uint32_t    pad0C;     // 0C
+    std::uint32_t    unk0C;     // 0C
     std::uint32_t    size;      // 10
-    std::uint32_t    pad14;     // 14
+    std::uint32_t    unk14;     // 14
 };
 
 struct SceneUint32Array
@@ -80,12 +70,15 @@ struct SceneActorVisitor
     bool      flag;   // 08
 };
 
+// g_sceneFloat: GUESS(low); the global float at 0x1431E0310, which the scene code resets and recomputes
+extern float g_sceneFloat;
+
 // SceneActionVisitor, VisitAction: GUESS(low); VisitAction is the direct callee at 0x3a97a0,
 // and the listing at 0x3a92b0 writes 0x10 bytes for the aggregate (scene at 0x00, a scene
 // dword at 0x08, flag at 0x0C)
 struct SceneActionVisitor
 {
-    std::uint32_t VisitAction(BGSSceneAction* a_action);  // compared elsewhere: 0x3a97a0
+    std::uint32_t VisitAction(SceneAction3a92b0* a_action);  // compared elsewhere: 0x3a97a0
 
     BGSScene*     scene;  // 00
     std::uint32_t unk08;  // 08
@@ -104,7 +97,6 @@ public:
     void Function3a92b0();               // compared: 0x3a92b0
     bool Function3a7630(std::uint32_t a_arg, std::uint32_t a_bit);  // compared: 0x3a7630
     std::uint32_t Function3a9f60();      // compared elsewhere: 0x3a9f60
-    void Function3a7d20(HandledObject* a_object);  // compared: 0x3a7d20
 
     SceneActionArray  unk20;           // 20
     SceneUint32Array  actors;           // 38

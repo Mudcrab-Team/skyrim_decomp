@@ -7,9 +7,8 @@
 // IsValid: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // IsMagicItem: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // GetSpellType: CRASHLOGGER_PDB(59818@2026.10.24)
-// Unk_00..Unk_28, Unk_2A..Unk_52, Unk_54..Unk_64, MagicItem::Function5d5420: GUESS(low); stand-in slots before the spell-type accessor
+// MagicItem::Function5d5420, Unk_00, Unk_64: GUESS(low); Unk_00 to Unk_64 are stand-in slots before the spell-type accessor
 // member, padding: GUESS(low); storage names invented for the measured member offset
-// Unk_00..Unk_28, Unk_2A..Unk_52: GUESS(low); stand-in slots before the spell-type accessor
 // member, padding, Effect, MagicItemTraversalFunctor, MagicItemCountTraversalFunctor, MagicItemFindFunctor, LocalFindFunctor, LocalCountFunctor, VisitEffectsCountHelper, Function151b40, Function151c60, VisitEffects, effects, effectCapacity, effectCount: GUESS(low); storage names invented for the measured member offset
 // MagicTarget, GetActiveEffectList, ActiveEffect: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MagicTarget::sub_140552E80: CRASHLOGGER_PDB(59818@2026.10.24)

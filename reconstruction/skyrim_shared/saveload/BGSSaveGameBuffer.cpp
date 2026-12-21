@@ -13,7 +13,6 @@
 // CI hash: 0x5e9cd0 ?Function5e9cd0@BGSSaveGameBuffer@@QEAAXXZ
 // 0x5bc0d0 BGSSaveGameBuffer::Function5bc0d0
 // CI hash: 0x5bc0d0 ?Function5bc0d0@BGSSaveGameBuffer@@QEAAXPEAVSaveSource@@@Z
-// 0x639b90 BGSSaveGameBuffer::Function639b90
 // 0x63ffa0 BGSSaveGameBuffer::sub_1405A06B0
 // CI hash: 0x63ffa0 ?sub_1405A06B0@BGSSaveGameBuffer@@QEAAXPEAUSaveList@@@Z
 // 0x738f60 BGSSaveGameBuffer::sub_1406926E0
@@ -22,7 +21,6 @@
 // CI hash: 0x639cd0 ?SaveVariable@BGSSaveGameBuffer@@QEAAXI@Z
 // 0x9a3a80 BGSSaveGameBuffer::sub_1408EB9B0
 // CI hash: 0x9a3a80 ?sub_1408EB9B0@BGSSaveGameBuffer@@QEAAXXZ
-// 0x854fa0 BGSSaveGameBuffer::sub_1407A9300
 #include "BGSSaveGameBuffer.h"
 
 #include <cstring>
@@ -30,7 +28,7 @@
 
 // Returns one buffer's storage to the memory manager. noexcept: the inlined body keeps its own
 // terminate exception state, the shape the destructors below were built with.
-static void ReleaseMemory(void* a_memory) noexcept
+static inline void ReleaseMemory(void* a_memory) noexcept
 {
     if (g_memoryManagerState != 2)
     {
@@ -58,7 +56,7 @@ void BGSSaveGameBuffer::SaveBlock16()
     if (!gSaveManager639f80->skipPayload)
     {
         // Unaligned SIMD load keeps the opaque sixteen-byte block as one value.
-        const __m128 value = _mm_loadu_ps(block.words);
+        const __m128 value = _mm_loadu_ps(&block.unk00);
         // Unaligned SIMD store writes the block at the current position.
         _mm_storeu_ps(reinterpret_cast<float*>(static_cast<std::uint8_t*>(buffer) + position), value);
     }
@@ -158,9 +156,6 @@ void BGSSaveGameBuffer::sub_1406926E0(SaveRecord* a_record, std::uint32_t (*a_ca
     }
 }
 
-// 0x1907D18: message logged when a variable-length value does not fit the four-byte encoding.
-extern const char gSaveVariableError[];
-
 // 0x639cd0: writes a variable-length value; the low two bits select the payload width.
 void BGSSaveGameBuffer::SaveVariable(std::uint32_t a_value)
 {
@@ -185,45 +180,10 @@ void BGSSaveGameBuffer::SaveVariable(std::uint32_t a_value)
     }
 }
 
-// 0x639b90: saves a two-byte length followed by the string bytes.
-void BGSSaveGameBuffer::Function639b90(const char* a_string)
-{
-    const std::uint16_t length = a_string
-        ? static_cast<std::uint16_t>(std::strlen(a_string))
-        : 0;
-
-    SaveBytes(&length, sizeof(length));
-    if (length)
-    {
-        SaveBytes(a_string, length);
-    }
-}
-
 // 0x9a3a80: saves three global pointer arrays.
 void BGSSaveGameBuffer::sub_1408EB9B0()
 {
     SaveArray(gSaveArrayA);
     SaveArray(gSaveArrayB);
     SaveArray(gSaveArrayC);
-}
-
-// 0x854fa0: saves a reference id, and for a first-time reference its value and registration.
-void BGSSaveGameBuffer::sub_1407A9300(SaveRefObject* a_ref)
-{
-    std::uint32_t id = static_cast<std::uint32_t>(reinterpret_cast<std::uintptr_t>(a_ref));
-    BSInlineHost855420 holder = {};
-    if (a_ref)
-    {
-        if (!FindSaveId(tSaveIdTable, a_ref))
-        {
-            id |= 1;
-            SaveDataEndian(&id, 4, 4, 0);
-            std::uint32_t value = a_ref->virt10();
-            SaveDataEndian(&value, 4, 4, 0);
-            RegisterSaveId(tSaveIdTable, id & ~1u, a_ref);
-            a_ref->virt18(this);
-            return;
-        }
-    }
-    SaveDataEndian(&id, 4, 4, 0);
 }

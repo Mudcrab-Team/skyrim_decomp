@@ -1,5 +1,4 @@
-// Source exposure: mixed (the listing; community names; the FNV sibling). Drafted from local instruction listings of the
-// pinned image. Names are from CharmedBaryon/CommonLibSSE-NG b93280e (MIT).
+// Source exposure: mixed (the pinned image listing; sibling decompilation code from the FNV sibling; sibling symbol-file names; through TESObjectLAND.h, community declarations).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: written from the pinned image listing; see Adapted bodies.
 // Adapted bodies: TESObjectLAND::Function2ab550 follows the sibling body at the sibling source line below (CC0-1.0). GetTexturePercent is inline in TESObjectLAND.h, which claims its own adapted body.

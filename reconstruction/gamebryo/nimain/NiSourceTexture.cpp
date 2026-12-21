@@ -4,6 +4,7 @@
 // Adapted bodies: none
 // 0xef3500 NiSourceTexture::Unk_25
 // 0xef3520 NiSourceTexture::Unk_26
+// CrashLogger names 0xef3c00 for the base NiTexture constructor, which is inlined into this one.
 // 0xef3c00 NiSourceTexture::NiSourceTexture
 // CI hash: 0xef3c00 ??0NiSourceTexture@@QEAA@XZ
 // Cookbook: 0xef3c00 31

@@ -7,7 +7,7 @@
 // ClearReferenceEffects: SYMBOLS(fo4-pdb)
 // currentReferenceEffect, lastReferenceEffect, ReferenceEffect, ReferenceEffectController: CRASHLOGGER_PDB(59818@2026.10.24)
 // Padding and incomplete declarations: STANDIN GUESS(low); no complete-layout or behaviour claim.
-// TESClimate, TESClimate::sunriseBegin, TESClimate::sunsetEnd, Sky::currentClimate, Sky::currentGameHour, Sky::Function4115b0: GUESS(low); resolved from 0x4115b0 listing
+// SkyClimate4115b0, SkyClimate4115b0::sunriseBegin, SkyClimate4115b0::sunsetEnd, Sky::currentClimate, Sky::currentGameHour, Sky::Function4115b0: GUESS(low); resolved from 0x4115b0 listing
 // Sibling source: fo4-private@1b765c70 src/Shared/Sky/Sky.cpp:129
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 #pragma once
@@ -19,7 +19,7 @@
 class TESWeather;
 class ReferenceEffectController;
 
-class TESClimate {
+class SkyClimate4115b0 {
 public:
     std::uint8_t unknown00[0x78];  // 00
     std::uint8_t sunriseBegin;     // 78
@@ -79,7 +79,7 @@ public:
     void ReleaseWeatherOverride();
     void ClearReferenceEffects();
     bool Function4115b0();
-    std::uint8_t unknown00[0x40]; TESClimate* currentClimate;
+    std::uint8_t unknown00[0x40]; SkyClimate4115b0* currentClimate;
     std::uint8_t unknown48[0x18]; TESWeather* pOverrideWeather;
     std::uint8_t unknown68[0x1b0 - 0x68]; float currentGameHour;
     std::uint8_t unknown1B4[0x1dc - 0x1b4]; unsigned int uiFlags;

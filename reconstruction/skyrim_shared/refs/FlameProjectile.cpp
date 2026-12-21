@@ -27,5 +27,3 @@ void FlameProjectile::sub_14073F8F0()
 }
 
 
-// MissileProjectile's constructor is defined and matched at 0x7f2020 in its own unit.
-

@@ -2,9 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; adapted bodies: none.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // FlameProjectile: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
-// MissileProjectile: EXE_RTTI; its constructor is matched at RVA 0x7f2020 in the unit that owns it
-// and is only declared here, because this unit instantiates the class.
-// NiAVObject::Function404e40, NiAVObject::Get3D slot, g_zeroPoint331c458, sub_14073F8F0, sub_140801510, unk3B to unk6F: GUESS(low)
+// ProjectileNode7ec670::Function404e40, g_zeroPoint331c458, sub_14073F8F0, sub_140801510: GUESS(low)
 #pragma once
 #include <cstdint>
 #include <cstddef>
@@ -20,7 +18,7 @@ struct NiPoint3 { float x,y,z; };
 struct NiTransform { float rotate[3][3]; NiPoint3 translate; float scale; };
 // The origin point, read by the list at 0x7ec670.
 extern const NiPoint3 g_zeroPoint331c458;
-class NiAVObject { public: void Function404e40(const NiPoint3& a_velocity, bool a_arg2); };
+class ProjectileNode7ec670 { public: void Function404e40(const NiPoint3& a_velocity, bool a_arg2); };
 struct OBJ_REFR { TESBoundObject* objectReference; NiPoint3 angle,location; };
 class BSExtraData;
 class BaseExtraList { public: virtual ~BaseExtraList(); BSExtraData* data; void* presence; };
@@ -28,7 +26,7 @@ struct ReferenceExtraDataList { BaseExtraList data; std::uint32_t threadID,lock;
 class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventSink<BSAnimationGraphEvent>, public IAnimationGraphManagerHolder {
 public:
  virtual ~TESObjectREFR();
- // TESObjectREFR::unk3B to unk6F: GUESS(low); placeholder virtual slots so that Get3D sits at
+ // unk3B, unk6F: GUESS(low); unk3B to unk6F are placeholder virtual slots so that Get3D sits at
  // vtable offset 0x380, which the listing at 0x7ec670 calls through with only this.
  virtual void unk3B();
  virtual void unk3C();
@@ -83,7 +81,7 @@ public:
  virtual void unk6D();
  virtual void unk6E();
  virtual void unk6F();
- virtual NiAVObject* Get3D();  // slot 0x70
+ virtual ProjectileNode7ec670* Get3D();  // slot 0x70
  OBJ_REFR data; void* parentCell; void* loadedData; ReferenceExtraDataList extraList;
  std::uint64_t unk90; std::uint16_t refScale; std::int8_t modelState; bool preDestroyed;
 };
@@ -109,15 +107,6 @@ public:
  bool unk1D8,unk1D9;
 };
 static_assert(sizeof(Projectile)==0x1E0,"AE projectile size");
-// MissileProjectile: EXE_RTTI; its constructor is matched at 0x7f2020 in the unit that owns it, and
-// is declared here only because this unit instantiates the class.
-class MissileProjectile : public Projectile {
-public:
- MissileProjectile();
- std::uint32_t impactResult;
- std::uint8_t unk1E4;
-};
-static_assert(sizeof(MissileProjectile)==0x1E8,"AE missile projectile size");
 class FlameProjectile : public Projectile {
 public:
  FlameProjectile(); virtual ~FlameProjectile(); virtual std::uint8_t Slot164() const;

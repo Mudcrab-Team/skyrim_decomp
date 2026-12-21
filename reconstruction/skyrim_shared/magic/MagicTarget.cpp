@@ -53,7 +53,7 @@ void MagicTarget::Function5d0db0(void* a_item, bool a_flag)
     EffectNode* node = GetActiveEffectList();
     while (node && (node->next || node->item))
     {
-        ActiveEffect* effect = node->item;
+        TargetEffect* effect = node->item;
         node = node->next;
         if (!effect)
             continue;
@@ -76,7 +76,7 @@ float MagicTarget::Function5d1930(void* a_item)
         if (!node->next && !node->item)
             return 0.0f;
 
-        ActiveEffect* effect = node->item;
+        TargetEffect* effect = node->item;
         if (effect && effect->Function5bb090() == a_item)
             return effect->Function5bb0a0();
     }
@@ -96,7 +96,7 @@ bool MagicTarget::Function5d1630(TESForm* a_form, ExtraDataList* a_extraList)
     bool found = false;
     while (node && !found)
     {
-        ActiveEffect* effect = node->item;
+        TargetEffect* effect = node->item;
         if (effect && effect->field40 == enchantment && effect->field58 == a_form)
             found = true;
         node = node->next;

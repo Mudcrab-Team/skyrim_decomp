@@ -4,7 +4,7 @@
 // NiPathInterpolator: EXE_RTTI
 // IsTransformValueSupported: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // GetActiveTimeRange_140CD4AB0, SaveBinary_140CD3E40: CRASHLOGGER_PDB(59818@2026.10.24); the address inside each name is the one that database records, not this build's RVA (the // 0x lines below give the RVA)
-// Slot00..Slot3F, Functionf66bf0, NiPathVec3, NiPathPosData, g_gaussPoints, g_gaussWeights, g_interpD1Funcs, NiPathBinaryStream, NiPathBinaryStream::Write, NiPathBinaryStream::m_uiAbsoluteCurrentPos, NiPathStream, NiPathStream::SaveLinkID, NiPathStream::m_pkOStream, NiKeyBasedInterpolator_SaveBinary: GUESS(low)
+// Slot00, Slot3F, NiPathPosData, NiPathBinaryStream, NiPathBinaryStream::Write, NiPathBinaryStream::m_uiAbsoluteCurrentPos, NiPathStream, NiPathStream::SaveLinkID, NiPathStream::m_pkOStream, NiKeyBasedInterpolator_SaveBinary: GUESS(low)
 // GetKeyCount: SYMBOLS(tesv-2013-map); listed for this class by the symbol files, and the image's slot 0x3A holds it
 
 // member, padding: GUESS(low); the m_ member style follows the Gamebryo sibling, storage names invented for the measured offsets
@@ -27,6 +27,8 @@ struct NiPathBinaryStream
     }
 };
 
+struct NiPathPosData;
+
 class NiPathStream
 {
 public:
@@ -35,30 +37,12 @@ public:
     virtual void Slot08(); virtual void Slot09(); virtual void Slot0A(); virtual void Slot0B();
     virtual void SaveLinkID(const void* a_object);  // 0C (0x60)
 
-    std::uint8_t unk08[0x298];
+    void* unk08;
+    void* unk10;
+    std::uint8_t unk18[0x288];
     NiPathBinaryStream* m_pkOStream;  // 2A0
 };
 
-struct NiPathVec3
-{
-    float x;
-    float y;
-    float z;
-};
-
-struct NiPathPosData
-{
-    std::uint8_t unk00[0x18];
-    const std::uint8_t* keys;  // 18
-    std::int32_t type;         // 20
-    std::uint8_t stride;       // 24
-};
-
-using NiPathInterpD1Fn = void (*)(float, const void*, const void*, NiPathVec3*);
-
-extern const float g_gaussPoints[5];
-extern const float g_gaussWeights[5];
-extern NiPathInterpD1Fn g_interpD1Funcs[];
 
 // IsTransformValueSupported: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // vtable: EXE_RTTI; the image's NiPathInterpolator vtable at 0x1a54380 has 0x40 slots, with
@@ -87,7 +71,6 @@ public:
     virtual void Slot3B(); virtual void Slot3C(); virtual void Slot3D(); virtual void Slot3E();
     virtual void Slot3F();
 
-    float Functionf66bf0(std::uint32_t a_key1, std::uint32_t a_key2, float a_dt) const;
     void SaveBinary_140CD3E40(NiPathStream& a_stream);
 
     std::uint8_t unk08[0x10];       // 08..18

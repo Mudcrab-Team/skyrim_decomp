@@ -9,8 +9,8 @@
 // BSProceduralLightningController::GetInterpolator, BSProceduralLightningController::GetInterpolatorID, BSProceduralLightningController::TargetIsRequiredType, BSProceduralLightningController::LoadBinary, BSProceduralLightningController::InterpolatorIsCorrectType, BSProceduralLightningController::RegisterStreamables, BSProceduralLightningController::IsEqual: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // NiInterpolator, NiStream, NiRTTI: STANDIN COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // 0xffd860 BSProceduralLightningController::Functionffd860
-// LightningDataffe000, BSTArrayBase, BSTArrayHeapAllocator, BSTArray, g_lightningX, g_lightningY, g_lightningZ, LightningArraysffe140, Release: GUESS(low)
-// IAllocatorFunctor, BSTArrayAllocatorFunctor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// LightningDataffe000, LightningArrayBase, LightningArrayStorage, LightningArray, g_lightningX, g_lightningY, g_lightningZ, LightningArraysffe140, Release: GUESS(low)
+// IAllocatorFunctor, LightningArrayFunctor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstdint>
@@ -169,7 +169,7 @@ public:
 };
 static_assert(sizeof(BSProceduralLightningController) == 0x190, "BSProceduralLightningController size");
 
-class BSTArrayBase
+class LightningArrayBase
 {
 public:
     class IAllocatorFunctor
@@ -181,19 +181,19 @@ public:
         virtual ~IAllocatorFunctor() {}
     };
 
-    BSTArrayBase();
-    ~BSTArrayBase();
+    LightningArrayBase();
+    ~LightningArrayBase();
 
     void InitialReserve(IAllocatorFunctor* a_allocator, std::uint32_t a_count, std::uint32_t a_elemSize);
 
     std::uint32_t size;
 };
 
-class BSTArrayHeapAllocator
+class LightningArrayStorage
 {
 public:
-    BSTArrayHeapAllocator();
-    ~BSTArrayHeapAllocator();
+    LightningArrayStorage();
+    ~LightningArrayStorage();
     void Release();
 
     void* data;
@@ -201,10 +201,10 @@ public:
 };
 
 template <class T, class A>
-class BSTArrayAllocatorFunctor : public BSTArrayBase::IAllocatorFunctor
+class LightningArrayFunctor : public LightningArrayBase::IAllocatorFunctor
 {
 public:
-    explicit BSTArrayAllocatorFunctor(A* a_allocator) : allocator(a_allocator) {}
+    explicit LightningArrayFunctor(A* a_allocator) : allocator(a_allocator) {}
     bool Allocate(std::uint32_t a_num, std::uint32_t a_elemSize) override;
     bool Reallocate(std::uint32_t a_minNewSizeInItems, std::uint32_t a_frontCopyCount, std::uint32_t a_shiftCount, std::uint32_t a_backCopyCount, std::uint32_t a_elemSize) override;
     void Deallocate() override;
@@ -212,17 +212,17 @@ public:
     A* allocator;
 };
 
-template <class T, class A = BSTArrayHeapAllocator>
-class BSTArray : public A, public BSTArrayBase
+template <class T, class A = LightningArrayStorage>
+class LightningArray : public A, public LightningArrayBase
 {
 public:
-    explicit BSTArray(std::uint32_t a_reserve)
+    explicit LightningArray(std::uint32_t a_reserve)
     {
-        BSTArrayAllocatorFunctor<T, A> functor(this);
+        LightningArrayFunctor<T, A> functor(this);
         InitialReserve(&functor, a_reserve, sizeof(T));
     }
 
-    ~BSTArray()
+    ~LightningArray()
     {
         if (this->data) {
             this->Release();
@@ -235,9 +235,9 @@ struct LightningArraysffe140
 {
     ~LightningArraysffe140();
 
-    BSTArray<std::uint8_t> arr00;
-    BSTArray<std::uint8_t> arr18;
-    BSTArray<std::uint8_t> arr30;
+    LightningArray<std::uint8_t> arr00;
+    LightningArray<std::uint8_t> arr18;
+    LightningArray<std::uint8_t> arr30;
 };
 static_assert(sizeof(LightningArraysffe140) == 0x48, "LightningArraysffe140 size");
 
@@ -269,6 +269,6 @@ struct LightningDataffe000
     float unk30;
     float unk34;
     std::uint32_t unk38;
-    BSTArray<LightningPointffe000> points;
+    LightningArray<LightningPointffe000> points;
 };
 static_assert(sizeof(LightningDataffe000) == 0x58, "LightningDataffe000 size");

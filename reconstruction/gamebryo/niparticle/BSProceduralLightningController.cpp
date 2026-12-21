@@ -13,7 +13,7 @@
 // 0xffdce0 BSProceduralLightningController::SendGeomEvent
 // 0xffdb70 BSProceduralLightningController::Functionffdb70
 // CI hash: 0xffdb70 ?Functionffdb70@BSProceduralLightningController@@QEAAXM@Z
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // 0xffd860 BSProceduralLightningController::Functionffd860
 // 0xffe000 LightningDataffe000::LightningDataffe000
 // CI hash: 0xffe000 ??0LightningDataffe000@@QEAA@XZ
@@ -135,7 +135,7 @@ LightningDataffe000::LightningDataffe000()
 {
 }
 
-// 0xffdb70 BSProceduralLightningController::Functionffdb70: GUESS(low)
+// Functionffdb70: GUESS(low); its role is not established
 void BSProceduralLightningController::Functionffdb70(float a_time)
 {
     using InterpFn = void (*)(NiInterpolator*, float, std::uint32_t, float*);

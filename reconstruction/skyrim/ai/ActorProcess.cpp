@@ -127,9 +127,8 @@ struct FormHolder
 // pad188, pad240, pad250, pad2BC, pad2D0: STANDIN GUESS(low)
 // pad31B, pad320, pad322, pad326, pad32B: STANDIN GUESS(low)
 // Function733f00, Function736230, Function736a30, Function736c00: GUESS(low)
-// Function7022e0, RefCountedTarget, ScopedTlsValue, g_tlsUnk768, unk1E8, unknown1F0: GUESS(low)
+// Function7022e0, RefCountedTarget, unk1E8, unknown1F0: GUESS(low)
 // Function7272c0, BodyPartEntry, BodyPartSub, GetBodyPartArray, GetBodyPartByIndex, GetBoneFromName, bodyPart, name, partIndex: GUESS(low)
-// Function7274c0, InventoryChanges, IItemChangeVisitor, VisitWornItems, InventoryEntryData, GetInventoryChanges, WornItemVisitor7274c0: GUESS(low); stand-in types and names for the unnamed inventory visitor the body drives
 // Function727130, SimpleListNode727130, Function5bb090, Function1539e0, unk2FC: GUESS(low)
 
 struct BodyPartEntry
@@ -157,30 +156,6 @@ struct RefCountedTarget
     std::uint32_t refCount;  // 08
 };
 
-struct SimpleListNode727130
-{
-    void* item;
-    SimpleListNode727130* next;
-};
-
-void* Function5bb090(void* a_item);
-std::uint32_t Function1539e0(void* a_arg);
-
-struct ScopedTlsValue
-{
-    std::uint32_t saved;
-
-    explicit ScopedTlsValue(std::uint32_t a_value)
-        : saved(g_tlsUnk768)
-    {
-        g_tlsUnk768 = a_value;
-    }
-
-    ~ScopedTlsValue()
-    {
-        g_tlsUnk768 = saved;
-    }
-};
 struct ActorProcess::ProcessData
 {
     std::uint8_t unk000[0x58];
@@ -777,71 +752,6 @@ struct CachedValues
     std::uint8_t unk00[0x2C];
     std::uint32_t flags;
 };
-
-struct ExtraDataList
-{
-    bool IsGhost();
-};
-
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-    virtual float GetActorValue(std::uint32_t a_akValue);
-    virtual float GetPermanentActorValue(std::uint32_t a_akValue);
-};
-
-class Actor
-{
-public:
-    std::uint8_t unk00[0x70];
-    ExtraDataList extraList;
-    std::uint8_t unk71[0x47];
-    ActorValueOwner actorValueOwner;
-};
-
-class TESForm
-{
-public:
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
-    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
-    virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
-    virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47();
-    virtual void v48(); virtual void v49();
-    virtual const char* GetFormEditorID() const;  // 0x32
-};
-
-class InventoryEntryData;
-
-class InventoryChanges
-{
-public:
-    class IItemChangeVisitor
-    {
-    public:
-        virtual ~IItemChangeVisitor() {}
-        virtual std::uint32_t Visit(InventoryEntryData* a_entryData) = 0;
-    };
-
-    void VisitWornItems(IItemChangeVisitor& a_visitor);
-};
-
-InventoryChanges* GetInventoryChanges(ActorProcessTarget* a_actor);
-
-namespace
-{
-    class WornItemVisitor7274c0 : public InventoryChanges::IItemChangeVisitor
-    {
-    public:
-        WornItemVisitor7274c0() { found = false; }
-        ~WornItemVisitor7274c0() override {}
-        std::uint32_t Visit(InventoryEntryData*) override { return 1; }
-        bool found;
-    };
-}
-
 
 
 void ActorProcess::Function7272c0(NiAVObject* a_root, BGSBodyPartData* a_bodyPartData)

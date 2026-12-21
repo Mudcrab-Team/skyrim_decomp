@@ -10,7 +10,8 @@
 #include "../gamebryo/nimain/NiPointer.h"
 // Unk_03: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // shadowLightDefault, shadowLightCurrent: GUESS(low); a read-only default at RVA 0x20d9008 copied into a global at RVA 0x34869c0
-// ShadowMapEntry, ShadowMapArray, BSTArrayHeap_Release_ce0ed0: GUESS(low) STANDIN
+// ShadowMapEntry: GUESS(low) STANDIN
+// ShadowMapArray, BSTArrayHeap_Release_ce0ed0: GUESS(low) STANDIN
 // ShadowMapEntry: GUESS(low); holds two owned references at 0x40 and 0x48, whose release order is the
 // declaration order below. The destructor itself is not defined in this unit.
 extern const std::uint32_t shadowLightDefault;

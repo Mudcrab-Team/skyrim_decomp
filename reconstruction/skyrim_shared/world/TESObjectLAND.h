@@ -5,14 +5,14 @@
 // Sibling source: momusdigital/fnv_decomp@91e1b6e8 src/fallout_shared/tesland_od_variant.cpp:928
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesland_od_variant.cpp:1968
 // GetTexturePercent: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// TESObjectLAND, TESObjectLAND::CreateDuplicateForm, ::SetAltered, ::parentCell, ::data, ::queuedTextureCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectLAND, TESObjectLAND::CreateDuplicateForm, TESObjectLAND::SetAltered, TESObjectLAND::parentCell, TESObjectLAND::data, TESObjectLAND::queuedTextureCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectLAND::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; a 4-byte block here, NG declares OBJ_LAND
 // TESObjectLAND::unk38: GUESS(low); community declares a queuedTextures pointer here
 // TESObjectLAND::loadedData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); measured at 0x40 as the community header places it
 // TESObjectLAND::GetTexturePercent: SYMBOLS(tesv-2013-map); listed for this class in the 2013 map, helper for 0x2ab550
 // TESLandTexture: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward declaration only
-// TESObjectLAND::LoadedLandData, ::percents, ::defQuadTextures, ::quadTextures: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); names only, the offsets are measured
-// TESObjectLAND::LoadedLandData::unk00, ::unk2D48, ::unk4970: GUESS(low); unknown ranges by offset
+// TESObjectLAND::LoadedLandData, LoadedLandData, percents, defQuadTextures, quadTextures: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); names only, the offsets are measured
+// unk00, unk2D48, unk4970: GUESS(low); unknown ranges by offset
 // TESChildCell, TESChildCell::GetSaveParentCell: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectCELL: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the TESForm base is needed
 #pragma once
@@ -34,6 +34,7 @@ public:
 
 class TESObjectLAND : public TESForm, public TESChildCell {
 public:
+    // A partial view of LoadedLandData; CrashLogger gives the same size, 0x49d0.
     struct LoadedLandData {
         std::uint8_t    unk00[0x1230];
         std::uint8_t    percents[4][289][6];        // 1230; six slots per vertex, the compared bodies use the first five

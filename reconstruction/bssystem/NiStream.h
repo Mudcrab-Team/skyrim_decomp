@@ -8,7 +8,7 @@
 // NiBinaryStream, NiBinaryStream::ReadFn, NiBinaryStream::read, NiBinaryStream::_absoluteCurrentPos, NiBinaryStream::_readFn: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiBinaryStream::WriteFn, NiBinaryStream::_writeFn, NiBinaryStream::binary_write, NiBinaryStream::write: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiBinaryStream::AdvanceChars: GUESS(low); the out-of-line C-string writer at 0xeae250
-// BSStreamHeader, NiStream::header: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// SaveHeaderWords, NiStream::header: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiStream::saveLittleEndian: GUESS(low); the one-byte endian flag at 0x20C
 // NiStream::oStr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // g_unk1420CEDE4, g_unk1420CEDE8, g_acNifHeaderLine: GUESS(low); the version words and header line SaveHeader
@@ -145,9 +145,9 @@ public:
 };
 static_assert(sizeof(NiTLargeArray<std::uint32_t>) == 0x20, "NiTLargeArray size");
 
-// BSStreamHeader: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// SaveHeaderWords: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // The NIF header words SaveHeader writes: a version word and the three 64-byte strings.
-struct BSStreamHeader
+struct SaveHeaderWords
 {
     std::uint32_t version;      // 00
     char author[0x40];          // 04
@@ -155,7 +155,7 @@ struct BSStreamHeader
     char exportScript[0x40];    // 84
     std::uint32_t unkC4;        // C4
 };
-static_assert(sizeof(BSStreamHeader) == 0xC8, "BSStreamHeader size");
+static_assert(sizeof(SaveHeaderWords) == 0xC8, "SaveHeaderWords size");
 
 class NiStream
 {
@@ -193,7 +193,7 @@ public:
     // The stream header fields between the vftable and 0x218 are only partly recovered. Each
     // member below is one typed slot at its observed offset: the word size follows from the
     // offset column, and the header itself is bound by the offsets SaveHeader reads.
-    BSStreamHeader header;  // 008
+    SaveHeaderWords header;  // 008
     // unknown0D0..unknown100: GUESS(low); unrecovered stream header words, named by offset only.
     std::uint64_t unknown0D0;  // 0D0
     std::uint64_t unknown0D8;  // 0D8

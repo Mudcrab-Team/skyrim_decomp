@@ -6,12 +6,12 @@
 // MagicTarget::sub_140552840: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESObjectREFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MagicTarget::Function5d14f0: GUESS(low)
-// ActiveEffect, EffectNode, EffectVisitor, Sub140552840Visitor, unknown08: GUESS(low)
-// ActiveEffect::GetBaseObject: GUESS(low); the active-effect node carries the effect base pointer the compared loop reads
-// ActiveEffect, EffectNode, EffectVisitor, Sub140552840Visitor, unknown08: GUESS(low)
-// ActiveEffect::Function5bb3b0: GUESS(low); the 0x5d0db0 body calls the effect's own slot with one flag
-// ActiveEffect::Function5bb090, ActiveEffect::Function5bb0a0: GUESS(low); the two callees the 0x5d1930 body reaches
-// ActiveEffect::field7C, Function5d0db0: GUESS(low); placeholder name for the flag word the body tests
+// TargetEffect, EffectNode, EffectVisitor, Sub140552840Visitor, unknown08: GUESS(low)
+// TargetEffect::GetBaseObject: GUESS(low); the active-effect node carries the effect base pointer the compared loop reads
+// TargetEffect, EffectNode, EffectVisitor, Sub140552840Visitor, unknown08: GUESS(low)
+// TargetEffect::Function5bb3b0: GUESS(low); the 0x5d0db0 body calls the effect's own slot with one flag
+// TargetEffect::Function5bb090, TargetEffect::Function5bb0a0: GUESS(low); the two callees the 0x5d1930 body reaches
+// TargetEffect::field7C, Function5d0db0: GUESS(low); placeholder name for the flag word the body tests
 #pragma once
 
 #include <cstdint>
@@ -24,10 +24,10 @@ class ExtraDataList;
 class EnchantmentItem;
 
 // Partial layout: only the pointer members the reconstructed bodies read.
-class ActiveEffect
+class TargetEffect
 {
 public:
-    // ActiveEffect::GetBaseObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); bound at 0x5bb090
+    // TargetEffect::GetBaseObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); bound at 0x5bb090
     const EffectSetting* GetBaseObject() const noexcept;
     void Function5bb3b0(bool a_flag);
     void* Function5bb090();
@@ -42,12 +42,12 @@ public:
     std::uint32_t unknown80;     // 80
     std::uint16_t field84;       // 84
 };
-static_assert(offsetof(ActiveEffect, field7C) == 0x7C, "ActiveEffect flags offset");
-static_assert(offsetof(ActiveEffect, field84) == 0x84, "ActiveEffect match word offset");
+static_assert(offsetof(TargetEffect, field7C) == 0x7C, "TargetEffect flags offset");
+static_assert(offsetof(TargetEffect, field84) == 0x84, "TargetEffect match word offset");
 
 struct EffectNode
 {
-    ActiveEffect* item;
+    TargetEffect* item;
     EffectNode* next;
 };
 
@@ -55,7 +55,7 @@ class EffectVisitor
 {
 public:
     virtual ~EffectVisitor() {}
-    virtual std::uint32_t Accept(ActiveEffect* effect) = 0;
+    virtual std::uint32_t Accept(TargetEffect* effect) = 0;
 };
 
 class MagicTarget
@@ -89,7 +89,7 @@ class Sub140552840Visitor : public EffectVisitor
 public:
     Sub140552840Visitor(void* a_arg1, std::uint32_t a_arg2, void* a_arg3, void* a_arg4, MagicTarget* a_target, std::uint32_t a_arg5)
         : arg1(a_arg1), arg2(a_arg2), arg3(a_arg3), arg4(a_arg4), target(a_target), arg5(a_arg5) {}
-    std::uint32_t Accept(ActiveEffect* effect) override;
+    std::uint32_t Accept(TargetEffect* effect) override;
 
     void* arg1;          // 08
     std::uint32_t arg2;  // 10
@@ -99,15 +99,3 @@ public:
     std::uint32_t arg5;  // 30
 };
 
-// Finds one active effect through the target's effect list.
-class Sub5d2f30Visitor : public EffectVisitor
-{
-public:
-    explicit Sub5d2f30Visitor(std::uint16_t a_word) : word(a_word), result(nullptr) {}
-
-    std::uint32_t Accept(ActiveEffect* effect) override;
-
-    std::uint16_t word;   // 08
-    ActiveEffect* result; // 10
-};
-static_assert(sizeof(Sub5d2f30Visitor) == 0x18, "Sub5d2f30Visitor size");

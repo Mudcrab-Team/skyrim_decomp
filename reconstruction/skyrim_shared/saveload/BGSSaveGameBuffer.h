@@ -5,19 +5,18 @@
 // BGSSaveGameBuffer::GetActor, BGSSaveGameBuffer::GetForm, BGSSaveGameBuffer::GetReference: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor, TESForm, TESObjectREFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // buffer, size, bufferPosition: CRASHLOGGER_PDB(59818@2026.10.24)
-// MemoryManager, MemoryManager::EnsureInit, g_memoryManager, g_memoryManagerState: CRASHLOGGER_PDB(59818@2026.10.24); names from the pinned image's memory helpers
+// SaveMemoryManager, SaveMemoryManager::EnsureInit, g_memoryManager, g_memoryManagerState: CRASHLOGGER_PDB(59818@2026.10.24); names from the pinned image's memory helpers
 // MemoryFree: GUESS(low) STANDIN
 // SaveBlock16, ExpandBuffer, Block16, ProduceBlock16, SaveManager639f80, gSaveManager639f80: GUESS(low)
 // SaveForm, SaveDataEndian: CRASHLOGGER_PDB(59818@2026.10.24); the parameters are from the calls in the combat behaviors' saves
 // SaveValue: GUESS(low)
+// SaveEntryArray, SaveEntryMap, gSaveEntryMap, gSaveFirstRecord, SaveTailSingleton, GetSaveTailSingleton, SaveElement, SaveMap, SaveList, SourceValue, SourceInner, SaveSource, HasSomething, SaveArrayGlobal, gSaveArrayA, gSaveArrayB, gSaveArrayC, SaveRecordEntry, SaveRecord: GUESS(low) STANDIN; partial views with invented names
 // SaveData: GUESS(low); a non-virtual write taking one pointer, as the combat behaviors' saves call it
 #pragma once
 
 #include <cstdint>
 #include <cstddef>
 #include <cstring>
-
-#include "../../unmapped/wrappers/BSInlineHost855420.h"
 
 class Actor;
 class TESForm;
@@ -27,10 +26,15 @@ class TESObjectREFR;
 // ?LogLoadGameError@@YAXPEBD@Z (the unit's symbols.json lists it there), so this unit declares
 // that overload instead of carrying a prototype inside its .cpp.
 void LogLoadGameError(const char* a_message);
+// gSaveVariableError: GUESS(low) STANDIN; the message at 0x1907D18 for a value too large to encode, text not recovered
+extern const char gSaveVariableError[];
 // Sixteen-byte value handed to the save buffer as one block.
 struct Block16
 {
-    float words[4];
+    float unk00;
+    float unk04;
+    float unk08;
+    float unk0C;
 };
 static_assert(sizeof(Block16) == 0x10, "Block16 size");
 
@@ -40,7 +44,9 @@ extern void ProduceBlock16(Block16* a_block);
 // Save manager singleton read for its payload-suppression flag.
 struct SaveManager639f80
 {
-    std::uint8_t unk00[0x120];
+    void* unk00;
+    void* unk08;
+    std::uint8_t unk10[0x110];
     bool skipPayload;
 };
 static_assert(offsetof(SaveManager639f80, skipPayload) == 0x120, "skipPayload offset");
@@ -48,18 +54,18 @@ static_assert(offsetof(SaveManager639f80, skipPayload) == 0x120, "skipPayload of
 extern SaveManager639f80* gSaveManager639f80;
 
 // Memory manager that owns the save buffer's storage.
-class MemoryManager
+class SaveMemoryManager
 {
 public:
-    // 0x140cde810 MemoryManager::EnsureInit
+    // 0x140cde810 SaveMemoryManager::EnsureInit
     void EnsureInit(std::uint32_t* a_state);
 };
-extern MemoryManager g_memoryManager;
+extern SaveMemoryManager g_memoryManager;
 extern std::uint32_t g_memoryManagerState;
 
 
 // Releases storage owned by the memory manager.
-extern void MemoryFree(MemoryManager* a_manager, void* a_memory, std::uint32_t a_alignment);
+extern void MemoryFree(SaveMemoryManager* a_manager, void* a_memory, std::uint32_t a_alignment);
 
 // Element storage of the global map iterated by Function5e9cd0: the array lives inline when the
 // discriminator is negative, otherwise at the pointer stored beside it.
@@ -186,36 +192,6 @@ struct SaveRecord
 };
 
 
-// Thread-local scatter table of saved references, used by sub_1407A9300.
-struct SaveIdTable;
-extern thread_local SaveIdTable* tSaveIdTable;
-
-
-
-
-// Ref-counted entry returned by the scatter-table lookup.
-struct SaveIdEntry
-{
-    std::uint32_t id;        // 00
-    std::uint32_t unk04;     // 04
-    std::uint32_t refCount;  // 08
-    std::uint32_t unk0c;     // 0c
-    SaveIdEntry* next;      // 10
-    SaveIdEntry* prev;      // 18
-};
-// 0x855450: looks one reference up; 0x855790: registers it.
-SaveIdEntry* FindSaveId(SaveIdTable* a_table, const void* a_ref);
-void RegisterSaveId(SaveIdTable* a_table, std::uint32_t a_id, void* a_ref);
-
-// Polymorphic object whose reference is saved.
-class SaveRefObject
-{
-public:
-    virtual void unk00();
-    virtual void unk08();
-    virtual std::uint32_t virt10();                     // 10
-    virtual void virt18(BGSSaveGameBuffer* a_buffer);  // 18
-};
 class BGSSaveGameBuffer
 {
 public:
@@ -257,8 +233,6 @@ public:
     void PatchVariable(std::uint32_t a_value, std::uint32_t a_position);
     // 0x738f60 BGSSaveGameBuffer::sub_1406926E0
     void sub_1406926E0(SaveRecord* a_record, std::uint32_t (*a_callback)(std::uint32_t));
-    // 0x639b90 saves a length-prefixed string.
-    void Function639b90(const char* a_string);
     // Saves a raw run of bytes at the current position.
     inline void SaveBytes(const void* a_data, std::uint32_t a_size)
     {
@@ -276,8 +250,6 @@ public:
     }
     // 0x9a3a80 BGSSaveGameBuffer::sub_1408EB9B0
     void sub_1408EB9B0();
-    // 0x854fa0 BGSSaveGameBuffer::sub_1407A9300
-    void sub_1407A9300(SaveRefObject* a_ref);
     // Saves one global pointer array: its count, then every element.
     inline void SaveArray(SaveArrayGlobal& a_array)
     {

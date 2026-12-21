@@ -39,7 +39,7 @@ void TaskQueueInterface::QueueActorKnockParalyze(Actor* actor) {
     }
 }
 
-// 0x6682b0 TaskQueueInterface::Function6682b0
+// Function6682b0: GUESS(low); queues one packed task for the reference
 void TaskQueueInterface::Function6682b0(TESObjectREFR* ref, float a2, float a3, float a4, float a5) {
     if (ref) {
         BSPackedTask task;
@@ -55,31 +55,8 @@ void TaskQueueInterface::Function6682b0(TESObjectREFR* ref, float a2, float a3, 
     }
 }
 
-void TaskQueueInterface::Function6686c0(TESObjectREFR* ref) {
-    NiRefObject* result;
-    if (ref) {
-        result = (*reinterpret_cast<NiRefObject* (**)(TESObjectREFR*)>(
-            *reinterpret_cast<char**>(ref) + 0x380))(ref);
-    } else {
-        result = nullptr;
-    }
-    BSPackedTask task;
-    task.data[0].integer = 0x32;
-    task.data[1].pointer = ref;
-    task.data[2].pointer = result;
-    if (ref) {
-        // Atomically retain the object while the queued task owns it.
-        _InterlockedIncrement(&ref->refCount);
-    }
-    if (result) {
-        // Atomically retain the object while the queued task owns it.
-        _InterlockedIncrement(&result->refCount);
-    }
-    QueueIfActive(task);
-}
-
-// 0x668bd0 TaskQueueInterface::Function668bd0
-void TaskQueueInterface::Function668bd0(TESObjectREFR* ref, NiPoint3* pos, float a4, std::uint8_t a5) {
+// Function668bd0: GUESS(low); queues one packed task for the reference
+void TaskQueueInterface::Function668bd0(TESObjectREFR* ref, RipplePoint* pos, float a4, std::uint8_t a5) {
     BSPackedTask task;
     task.data[2].f32 = pos->x;
     task.data[3].f32 = pos->y;

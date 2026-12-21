@@ -6,7 +6,7 @@
 // NiRefObject, NiObject (self-contained stand-ins of the community classes): STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiTexture, FormatPrefs, BSFixedString and all data members: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiSourceTexture::NiSourceTexture, NiTexture::NiTexture, AddTextureToList: SYMBOLS(tesv-2013-map)
-// Flags bitfield at 0x50: GUESS(low); bit positions observed in the pinned image listing.
+// TextureFlags: GUESS(low); the flags bitfield at 0x50, bit positions observed in the pinned image listing.
 #pragma once
 
 #include <cstdint>
@@ -119,7 +119,7 @@ extern TextureListCriticalSection g_textureListLock;
 extern NiTexture* g_textureListHead;
 extern NiTexture* g_textureListTail;
 
-// TextureLookupState and g_textureLookupState: STANDIN GUESS(low); names invented.
+// TextureLookupState, g_textureLookupState: STANDIN GUESS(low); names invented.
 struct TextureLookupState;
 extern TextureLookupState g_textureLookupState;
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(TextureListCriticalSection* a_cs);
@@ -166,10 +166,10 @@ public:
 static_assert(sizeof(NiTexture) == 0x40, "NiTexture size");
 
 template <class T>
-class NiPointer
+class TexturePointer
 {
 public:
-    NiPointer() : ptr(nullptr) {}
+    TexturePointer() : ptr(nullptr) {}
 
     T* ptr;
 };
@@ -198,7 +198,7 @@ public:
     void Unk_29(void) override;  // 29
     void Unk_2A(void) override;  // 2A
 
-    NiPointer<BSResourceStream> unk40;  // 40
+    TexturePointer<BSResourceStream> unk40;  // 40
     BSGraphicsTexture* rendererTexture;  // 48
     TextureFlags flags;  // 50
     std::uint8_t unknown51;  // 51

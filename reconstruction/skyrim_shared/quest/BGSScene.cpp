@@ -12,7 +12,6 @@
 // CI hash: 0x3a7630 ?Function3a7630@BGSScene@@QEAA_NII@Z
 // 0x3a92b0 BGSScene::Function3a92b0
 // CI hash: 0x3a92b0 ?Function3a92b0@BGSScene@@QEAAXXZ
-// 0x3a7d20 BGSScene::Function3a7d20
 // 0x3a9170 BGSScene::Revert
 // CI hash: 0x3a9170 ?Revert@BGSScene@@UEAAXPEAVBGSLoadFormBuffer@@@Z
 #include "BGSScene.h"
@@ -30,8 +29,8 @@ void BGSScene::Function3a92b0()
     visitor.scene = this;
     visitor.flag = true;
     if (actions.size != 0) {
-        BGSSceneAction** end = actions.data + actions.size;
-        for (BGSSceneAction** it = actions.data; it != end; ++it) {
+        SceneAction3a92b0** end = actions.data + actions.size;
+        for (SceneAction3a92b0** it = actions.data; it != end; ++it) {
             if (visitor.VisitAction(*it) != 1) {
                 break;
             }
@@ -52,15 +51,15 @@ void BGSScene::Function3a9420()
     // pointer walk instead of being rewritten as a counted loop (cookbook rule 20).
     struct Cursor
     {
-        BGSSceneAction** p;
+        SceneAction3a92b0** p;
 
-        bool done(BGSSceneAction** a_end) const { return p == a_end; }
+        bool done(SceneAction3a92b0** a_end) const { return p == a_end; }
     };
 
     Cursor it{actions.data};
-    BGSSceneAction** end = actions.data + actions.size;
+    SceneAction3a92b0** end = actions.data + actions.size;
     while (!it.done(end)) {
-        BGSSceneAction* action = it.p[0];
+        SceneAction3a92b0* action = it.p[0];
         if (action) {
             if (action->unk14 && !action->unk14b && action->GetType()) {
                 action->Activate(this);
@@ -102,44 +101,6 @@ bool BGSScene::Function3a7630(std::uint32_t a_arg, std::uint32_t a_bit)
     }
     return true;
 }
-
-void BGSScene::Function3a7d20(HandledObject* a_object)
-{
-    BSPointerHandle aliasHandle;
-    BSPointerHandle resolvedHandle;
-    if (actions.size == 0) {
-        return;
-    }
-    struct Cursor
-    {
-        BGSSceneAction** p;
-
-        bool done(BGSSceneAction** a_end) const { return p == a_end; }
-    };
-
-    Cursor it{actions.data};
-    BGSSceneAction** end = actions.data + actions.size;
-    while (!it.done(end)) {
-        BGSSceneAction* action = it.p[0];
-        if (action) {
-            if (action->unk14 & 1) {
-                parentQuest->Function3d8590(&aliasHandle.value, action->actorID);
-                BSPointerHandle* resolved =
-                    BSPointerHandleManagerInterface::Function2f60c0(a_object, &resolvedHandle);
-                if (aliasHandle.value == resolved->value) {
-                    if (action->GetType() == 1) {
-                        Function3ac6e0(action, this, a_object);
-                        break;
-                    }
-                }
-            }
-        }
-        ++it.p;
-    }
-}
-
-// g_sceneFloat (0x1431E0310): GUESS(low); a global float the scene code resets and recomputes.
-extern float g_sceneFloat;
 
 // Function3ae110: GUESS(low); called for every element of the scene's second pointer array.
 void Function3ae110(void* a_element, BGSLoadFormBuffer* a_buf);  // 0x3ae110
