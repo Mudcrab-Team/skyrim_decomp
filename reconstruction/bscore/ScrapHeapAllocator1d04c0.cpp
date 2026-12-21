@@ -6,8 +6,8 @@
 // CI hash: 0x1d04c0 ?Free@ScrapHeapAllocator1d04c0@@QEAAXPEAX@Z
 // 0xec9600 ScrapHeapAllocatorec9600::Free
 // CI hash: 0xec9600 ?Free@ScrapHeapAllocatorec9600@@QEAAXPEAX@Z
-// 0x10a0c10 ScrapHeapAllocator10a0c10::Free
-// CI hash: 0x10a0c10 ?Free@ScrapHeapAllocator10a0c10@@QEAAXPEAX@Z
+// 0x10a0c10 bhkLifoAllocator::BlockFree
+// CI hash: 0x10a0c10 ?BlockFree@bhkLifoAllocator@@UEAAXPEAXH@Z
 // 0x1562640 ScrapHeapAllocator1562640::Free
 // CI hash: 0x1562640 ?Free@ScrapHeapAllocator1562640@@QEAAXPEAX@Z
 // Adapted bodies: none.
@@ -35,9 +35,9 @@ void ScrapHeapAllocatorec9600::Free(void* a_block)
 }
 
 // Gives a block back to the calling thread's scrap heap.
-void ScrapHeapAllocator10a0c10::Free(void* a_block)
+void bhkLifoAllocator::BlockFree(void* a_ptr, std::int32_t)
 {
-    CurrentScrapHeap()->Deallocate(a_block);
+    CurrentScrapHeap()->Deallocate(a_ptr);
 }
 
 // Gives a block back to the calling thread's scrap heap.

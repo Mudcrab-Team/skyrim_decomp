@@ -9,7 +9,7 @@
 // NiFloatKey, NiPosKey, NiRotKey: SYMBOLS(fo4-pdb); as in NiAnimationKey.h
 // unk00, a_key: GUESS(low)
 // Adapted bodies: WriteValue, from the sibling body cited below (CC0-1.0).
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nianimation/nibsplinefloatinterpolator.cpp:197 (WriteValue, CC0-1.0; through the matched 0xf1a0e0)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nianimation/nibsplinefloatinterpolator.cpp:196 (WriteValue, CC0-1.0; through the matched 0xf1a0e0)
 #pragma once
 
 #include <cstdint>

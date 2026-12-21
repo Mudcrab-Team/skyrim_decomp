@@ -5,6 +5,8 @@
 // refCount: GUESS(low)
 // PointerOwner5e1cb0, PointerOwner1069120, Base15355b0, Base1068dc0, pointer, unk00: STANDIN GUESS(low); two classes that are not known by name
 // _InterlockedDecrement: compiler intrinsic
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsshader/boltshader.cpp:31 resembles NiRefObject::DecRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/distantlodshader_decls.h:25 resembles NiRefObject::DecRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Adapted bodies: NiRefObject::DecRefCount from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiRefObject.cpp:28 (MIT); the atomic step is written with the compiler intrinsic.
 #pragma once
 

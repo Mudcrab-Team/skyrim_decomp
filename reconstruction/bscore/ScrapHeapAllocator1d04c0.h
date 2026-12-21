@@ -4,7 +4,10 @@
 // MemoryManager, GetThreadScrapHeap, ScrapHeap, Deallocate: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only what the four functions use is declared, and the image passes GetThreadScrapHeap a zero argument the community header does not have
 // SetUpOnce, g_memoryManager, g_memoryManagerState, a_state, a_unk, CurrentScrapHeap: GUESS(low)
 // a_block: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ScrapHeapAllocator1d04c0, ScrapHeapAllocatorec9600, ScrapHeapAllocator10a0c10, ScrapHeapAllocator1562640, Free: STANDIN GUESS(low); the owners are not known, the functions leave their first argument unread
+// ScrapHeapAllocator1d04c0, ScrapHeapAllocatorec9600, ScrapHeapAllocator1562640, Free: STANDIN GUESS(low); these three owners are not known, the functions leave their first argument unread
+// bhkLifoAllocator: EXE_RTTI; the function stands in slot 2 of its virtual table
+// BlockAlloc, BlockFree, a_numBytes, a_ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from hkMemoryAllocator
+// The shared bscore/MemoryManager.h is not used: it does not declare GetThreadScrapHeap.
 #pragma once
 
 #include <cstdint>
@@ -40,10 +43,13 @@ public:
     void Free(void* a_block);
 };
 
-class ScrapHeapAllocator10a0c10
+// The Havok allocator among them. The image keeps the class in an unnamed namespace; its base hkMemoryAllocator is left out.
+class bhkLifoAllocator
 {
 public:
-    void Free(void* a_block);
+    virtual ~bhkLifoAllocator();                                    // 00
+    virtual void* BlockAlloc(std::int32_t a_numBytes);              // 01
+    virtual void  BlockFree(void* a_ptr, std::int32_t a_numBytes);  // 02
 };
 
 class ScrapHeapAllocator1562640

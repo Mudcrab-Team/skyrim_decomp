@@ -1,5 +1,5 @@
 // Source exposure: mixed (community headers; the pinned image listing).
-// Code origin: adapted (GHashsetEntry::IsEmpty and GHashsetEntry::Clear); the rest is an original reconstruction from the pinned image listing; the set's Clear follows the matched 0xd07a40 (reconstruction/thirdparty/scaleform/GFxResourceWeakLib_d07a40.h).
+// Code origin: adapted (GHashSetBase::Clear, GetEntry, GHashsetEntry::IsEmpty and GHashsetEntry::Clear) and checked against the pinned image listing; the set's Clear also follows the matched 0xd07a40 (reconstruction/thirdparty/scaleform/GFxResourceWeakLib_d07a40.h).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GHashSetBase, TableType, entryCount, sizeMask, table, GHashsetEntry, nextInChain, value, GMemoryHeap, Free, Clear, IsEmpty, SPInt, UPInt: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GMemory: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the global heap pointer is declared
@@ -7,7 +7,7 @@
 // Valuede8370, Valuedfb0c0, Valuee2c8a0, Valuee6e8c0, Valuee6e920, Valuee6e980, Valuee7db30, Valuee9ebb0, unk00: STANDIN GUESS(low); what each set stores is not known, only the size of an entry
 // C, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot0A, lastIndex: GUESS(low); the slots are not known by name
 // Entry, a_index, a_ptr, i: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Adapted bodies: GHashsetEntry::IsEmpty and GHashsetEntry::Clear follow CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GHashsetEntry.h:24 and :42 (MIT). The same bodies also appear in powerof3/CommonLibSSE@654e55f (GPL-3.0). No code was adapted from the fork.
+// Adapted bodies: GHashSetBase::Clear and GetEntry (E there) from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GHashSetBase.h:220 and :570 (MIT); GHashsetEntry::IsEmpty and GHashsetEntry::Clear from include/RE/G/GHashsetEntry.h:23 and :41 (MIT). The same bodies also appear in powerof3/CommonLibSSE@654e55f (GPL-3.0). No code was adapted from the fork.
 #pragma once
 
 #include <cstdint>

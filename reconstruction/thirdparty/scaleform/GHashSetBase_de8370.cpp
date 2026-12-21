@@ -1,5 +1,5 @@
 // Source exposure: mixed (community headers; the pinned image listing).
-// Code origin: adapted (GHashsetEntry::IsEmpty and GHashsetEntry::Clear); the rest is an original reconstruction from the pinned image listing; the set's Clear follows the matched 0xd07a40 (reconstruction/thirdparty/scaleform/GFxResourceWeakLib_d07a40.h).
+// Code origin: adapted (GHashSetBase::Clear, GetEntry, GHashsetEntry::IsEmpty and GHashsetEntry::Clear) and checked against the pinned image listing; the set's Clear also follows the matched 0xd07a40 (reconstruction/thirdparty/scaleform/GFxResourceWeakLib_d07a40.h).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0xde8370 GHashSetBase<Valuede8370>::Clear
 // CI hash: 0xde8370 ?Clear@?$GHashSetBase@UValuede8370@@@@QEAAXXZ
@@ -17,7 +17,7 @@
 // CI hash: 0xe7db30 ?Clear@?$GHashSetBase@UValuee7db30@@@@QEAAXXZ
 // 0xe9ebb0 GHashSetBase<Valuee9ebb0>::Clear
 // CI hash: 0xe9ebb0 ?Clear@?$GHashSetBase@UValuee9ebb0@@@@QEAAXXZ
-// Adapted bodies: GHashsetEntry::IsEmpty and GHashsetEntry::Clear in the header; see there.
+// Adapted bodies: GHashSetBase::Clear, GetEntry, GHashsetEntry::IsEmpty and GHashsetEntry::Clear from CharmedBaryon/CommonLibSSE-NG@b93280e (MIT); the header names the files and lines.
 #include "GHashSetBase_de8370.h"
 
 // The eight sets whose Clear the image keeps out of line; the body is in the template.
