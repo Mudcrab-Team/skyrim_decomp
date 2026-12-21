@@ -18,7 +18,7 @@ struct BufferCursore406c0
 class IndexedBuffere406c0
 {
 public:
-    // Looks the key up and returns a cursor; a missing key gives slot 0, a key past the end gives the last slot.
+    // Looks the key up and returns a cursor; a missing key gives slot 0, a slot past the end gives the last slot.
     BufferCursore406c0 FindClamped(std::int64_t key);
 
     // Maps a key to a slot number, negative when there is none.

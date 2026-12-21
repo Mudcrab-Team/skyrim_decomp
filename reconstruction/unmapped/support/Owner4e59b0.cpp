@@ -10,7 +10,7 @@
 // Destroys the object: decrements its reference count, then calls Helper4e3290 on it.
 Owner4e59b0::~Owner4e59b0()
 {
-    // The interlocked intrinsics take a volatile long pointer; this decrements the reference count.
+    // volatile: the interlocked intrinsics take a volatile long pointer; this decrements the reference count.
     _InterlockedDecrement(reinterpret_cast<volatile long*>(&refCount));
     Helper4e3290(this);
 }

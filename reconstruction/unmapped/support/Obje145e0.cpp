@@ -6,7 +6,7 @@
 // CI hash: 0xe145e0 ?Functione145e0@Obje145e0@@QEBAEXZ
 #include "Obje145e0.h"
 
-// Returns the flag bit of unk30 that holds the given state, as zero or one.
+// Returns one flag bit of unk30, as zero or one.
 std::uint8_t Obje145e0::Functione145e0() const
 {
     return (unk30 >> 1) & 1;

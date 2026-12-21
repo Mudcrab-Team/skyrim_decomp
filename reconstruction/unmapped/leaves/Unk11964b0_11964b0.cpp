@@ -9,7 +9,7 @@
 // CI hash: 0x11964b0 ?Function11964b0@Unk11964b0@@SAXXZ
 #include "Unk11964b0_11964b0.h"
 
-// Forward to the installed dispatcher.
+// Calls Run on the dispatcher that gDispatcher points to.
 void Unk11964b0::Function11964b0()
 {
     gDispatcher->Run();

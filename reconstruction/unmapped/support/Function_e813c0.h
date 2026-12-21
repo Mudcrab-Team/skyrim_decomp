@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; compared functions from the pinned image).
+// Source exposure: binary-analysis (the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: Stamped as a twin of matched 0xe81210 (unmapped/support/Function_e81210): source copied, names replaced by placeholders, and the values that differ set to this function's.
 // Function_e813c0, Functione813c0, Alloc_e813c0, g_alloc_e813c0, unk00, size, cap, data: GUESS(low)
