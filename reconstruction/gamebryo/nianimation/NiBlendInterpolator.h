@@ -5,16 +5,48 @@
 // NiInterpolator, NiObject, NiStream, NiBinaryStream: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiInterpolator::IsBoolValueSupported, ::IsFloatValueSupported, ::IsQuaternionValueSupported, ::IsPoint3ValueSupported, ::IsColorAValueSupported: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // LoadBinary, SaveBinary, IsEqual: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
-// CopyMembers, padding, BlendValueSupport: GUESS(low)
+// CopyMembers, padding, BlendValueSupport, ThrowInit, BlendSlot: GUESS(low)
 #pragma once
 
 #include "NiInterpolator.h"
+
+// BlendSourceRef, RetainNiRef: GUESS(low); owning-pointer member with a nullable constructor.
+void RetainNiRef(NiRefObject* a_object);
+struct BlendSourceRef
+{
+    BlendSourceRef(NiRefObject* a_reference = nullptr) : reference(a_reference)
+    {
+        if (reference) {
+            RetainNiRef(reference);
+        }
+    }
+    ~BlendSourceRef();
+
+    NiRefObject* reference;  // 00
+};
 
 class NiBlendInterpolator : public NiInterpolator
 {
 public:
     NiBlendInterpolator();
     ~NiBlendInterpolator() override;
+
+    struct ThrowInit
+    {
+        ThrowInit(void* a_value)
+        {
+            if (a_value) {
+                RetainNiRef(static_cast<NiRefObject*>(a_value));
+            }
+        }
+    };
+    struct BlendSlot
+    {
+        BlendSlot();
+
+        BlendSourceRef source;  // 00
+        ThrowInit other;            // 08
+    };
 
     void CopyMembers(NiBlendInterpolator* dest, NiCloningProcess& cloning);
     void LoadBinary(NiStream& stream) override;

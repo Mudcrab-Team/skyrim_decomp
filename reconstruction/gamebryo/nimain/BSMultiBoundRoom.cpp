@@ -4,6 +4,7 @@
 // BSMultiBoundRoom: EXE_RTTI
 // RegisterStreamables: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // member, padding: GUESS(low); storage names invented for the measured member offset
+// 0xfce4e0 BSMultiBoundRoom::Functionfce4e0
 // 0xfcdb40 BSMultiBoundRoom::RegisterStreamables
 // 0xfcdb10 BSMultiBoundRoom::CreateClone
 #include "BSMultiBoundRoom.h"
@@ -25,4 +26,11 @@ void BSMultiBoundRoom::LoadBinary(void* a_stream)
 
 void BSMultiBoundRoom::LinkObject(void* a_stream)
 {
+}
+
+// Clears the list owned at this object's start; the call may throw, so a noexcept
+// boundary terminates instead.
+void BSMultiBoundRoom::Functionfce4e0() noexcept
+{
+    ClearListNoexcept(this);
 }

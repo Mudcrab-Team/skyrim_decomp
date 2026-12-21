@@ -6,6 +6,11 @@
 // member, padding: GUESS(low); storage names invented for the measured member offset
 #pragma once
 #include <cstdint>
+// Functionfce6e0: GUESS(low); the list-clearing callee at RVA 0xfce6e0
+void Functionfce6e0(void* a_list);
+// ClearListNoexcept: GUESS(low); noexcept wrapper around the clearing call
+// noexcept: the target's exception data has a terminate state covering this call
+inline void ClearListNoexcept(void* a_list) noexcept { Functionfce6e0(a_list); }
 // RegisterStreamables: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 class BSMultiBoundRoom
 {
@@ -15,4 +20,5 @@ public:
     virtual void* CreateClone(void* a_cloning);
     virtual void LoadBinary(void* a_stream);
     virtual void LinkObject(void* a_stream);
+    void Functionfce4e0() noexcept;  // compared: 0xfce4e0
 };

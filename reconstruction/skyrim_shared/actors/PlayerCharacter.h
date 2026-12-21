@@ -32,6 +32,26 @@ static_assert(offsetof(PlayerCharacterManager, unknown160) == 0x160, "manager wo
 
 // g_playerCharacterManager: GUESS(low); the global at RVA 0x219e5c0.
 extern PlayerCharacterManager* g_playerCharacterManager;
+
+// BGSSaveLoadManager, Function624de0: GUESS(low); partial view of the save manager and the method at RVA 0x624de0.
+class BGSSaveLoadManager
+{
+public:
+    void Function624de0();
+};
+// g_saveLoadManager3223e60: GUESS(low); global pointer at RVA 0x3223e60.
+extern BGSSaveLoadManager* g_saveLoadManager3223e60;
+// Main, Main::singleton, unk11: GUESS(low); global pointer at RVA 0x3230530 and its byte at offset 0x11.
+class Main
+{
+public:
+    static Main* singleton;
+
+    std::uint8_t unk00[0x11];  // 00
+    std::uint8_t unk11;        // 11
+};
+// g_saveReloadRequested: GUESS(low); global byte at RVA 0x3244d00.
+extern std::uint8_t g_saveReloadRequested;
 // g_scaleA, g_scaleB, g_offsetA, g_offsetB, g_defaultWord: GUESS(low); invented names for data words.
 extern const float g_scaleA;
 extern const float g_scaleB;
@@ -70,6 +90,7 @@ class PlayerCharacter
 {
 public:
     virtual std::uint8_t Slot8() const;
+    static void Function7544b0(std::uint8_t a_mode);
     void Function1e6030(bool a_set);
 
     std::uint32_t pad08;    // 08

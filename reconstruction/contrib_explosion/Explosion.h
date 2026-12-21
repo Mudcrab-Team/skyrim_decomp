@@ -7,9 +7,22 @@
 // Explosion::AsExplosion, Explosion::OnAddCellPerformQueueReference: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectCELL: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward declaration only
 // Slot00 through Slot8D, Slot8F: GUESS(low); placeholder virtual slots that keep the named slots at slots 0x8E and 0x90
+// IExplosionFactory: EXE_RTTI; interface with a virtual destructor and one pure virtual slot
+// g_explosionFactoriesInitialized, g_explosionFactories: GUESS(low); registry at RVAs 0x3252940 and 0x3252948
 #pragma once
 
+#include <cstdint>
+
 class TESObjectCELL;
+
+class IExplosionFactory
+{
+public:
+    virtual ~IExplosionFactory() {}
+    virtual void Create() = 0;
+};
+extern bool g_explosionFactoriesInitialized;
+extern IExplosionFactory* g_explosionFactories[2];
 
 class Explosion
 {
@@ -159,4 +172,5 @@ public:
     virtual Explosion* AsExplosion();  // 8E
     virtual void Slot8F();
     virtual bool OnAddCellPerformQueueReference(TESObjectCELL& a_cell) const;  // 90
+    void Function7e9aa0();  // compared: 0x7e9aa0
 };

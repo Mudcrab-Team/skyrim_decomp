@@ -9,10 +9,10 @@
 // 0x1e6030 PlayerCharacter::Function1e6030
 // 0x75d390 PlayerCharacter::Function75d390
 // Code origin: Function75d390 original reconstruction from the pinned listing and community declarations (names only); no adapted body; original; Slot8 from template and Function1e6030 from the listing
+// 0x7544b0 PlayerCharacter::Function7544b0
 // 0x756cb0 PlayerCharacter::Function756cb0
 // 0x697450 PlayerCharacter::Function697450
 // Function697450, Node697450, g_collectedNodes, g_collectedNodeCount: GUESS(low)
-// Drafted by v-macrev, assisted by claude-sonnet-5-5.
 #include "PlayerCharacter.h"
 // Slot8: GUESS(low); method name inferred from vtable owner and slot
 std::uint8_t PlayerCharacter::Slot8() const
@@ -65,5 +65,19 @@ void PlayerCharacter::Function697450(Node697450* a_node, bool a_flag)
     }
     for (std::uint32_t i = 0; i < a_node->childCount; ++i) {
         Function697450(a_node->children[i], true);
+    }
+}
+
+// Handles a pending save-reload confirmation: mode 1 loads the latest save and mode 2
+// marks the main menu as quitting; the pending flag is cleared first.
+void PlayerCharacter::Function7544b0(std::uint8_t a_mode)
+{
+    g_saveReloadRequested = 0;
+    if (a_mode == 1) {
+        g_saveLoadManager3223e60->Function624de0();
+        return;
+    }
+    if (a_mode == 2) {
+        Main::singleton->unk11 = 1;
     }
 }

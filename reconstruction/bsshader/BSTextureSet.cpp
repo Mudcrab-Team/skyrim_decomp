@@ -1,6 +1,9 @@
 // Source exposure: mixed (names and declarations from community headers; the listing of the pinned
 // image).
+// Code origin: original reconstruction from the pinned image listing; existing BSTextureSet bodies retained.
 // Adapted bodies: none
+// 0x32dde4 BGSTextureSet::dtor
+// CI hash: 0x32dde4 ??_EBGSTextureSet@@WDA@EAAPEAXI@Z
 // 0x32dfe0 BSTextureSet::GetRTTI
 // 0x32df90 BSTextureSet::~BSTextureSet
 #include "BSTextureSet.h"
@@ -21,5 +24,15 @@ const NiRTTI* BSTextureSet::GetRTTI() const
 // destructor. The target does the NiRefObject cleanup itself, so keep this empty definition and the
 // constructor: the inline base destructors in the header make the compiler produce the same body.
 BSTextureSet::~BSTextureSet()
+{
+}
+
+// Not compared: emits the primary and secondary vtables and their destructor thunks.
+BGSTextureSet::BGSTextureSet()
+{
+}
+
+// Destroys the texture set's secondary base subobject after the primary TESBoundObject base.
+BGSTextureSet::~BGSTextureSet()
 {
 }
