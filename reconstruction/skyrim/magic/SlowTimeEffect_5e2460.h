@@ -2,10 +2,11 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SlowTimeEffect, ScriptEffect: EXE_RTTI
-// unk08, unkA0, unkA4, unkA8, a_spell, a_effect: GUESS(low); the members are named by offset
+// BSSoundHandle, soundID, assumeSuccess, state, activeSound: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// unk08, a_spell, a_effect: GUESS(low); the members are named by offset
 // a_caster: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor, MagicItem, Effect: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the three arguments pass through to the base
-// UnsetIndex, value: STANDIN GUESS(low); a small member class with a constructor of its own; that it is a class and not a plain member is unproven
+// Adapted bodies: BSSoundHandle::BSSoundHandle from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSSoundHandle.cpp:7 (MIT); the padding members are left out.
 #pragma once
 
 #include <cstddef>
@@ -15,17 +16,21 @@ class Actor;
 class MagicItem;
 class Effect;
 
-// An index that starts unset.
-struct UnsetIndex
+// A handle to a playing sound; it starts without one.
+struct BSSoundHandle
 {
-    UnsetIndex() :
-        value(-1)
+    BSSoundHandle() :
+        soundID(static_cast<std::uint32_t>(-1)),
+        assumeSuccess(false),
+        state(0)
     {
     }
 
-    std::int32_t value;  // 00
+    std::uint32_t soundID;        // 00
+    bool          assumeSuccess;  // 04
+    std::uint32_t state;          // 08
 };
-
+static_assert(sizeof(BSSoundHandle) == 0xC, "BSSoundHandle size");
 
 // The base; its own layout is not spelled out.
 class ScriptEffect
@@ -45,7 +50,5 @@ public:
     SlowTimeEffect(Actor* a_caster, MagicItem* a_spell, Effect* a_effect);
     ~SlowTimeEffect() override;
 
-    UnsetIndex    unkA0;  // A0
-    bool          unkA4;  // A4
-    std::uint32_t unkA8;  // A8
+    BSSoundHandle activeSound;  // A0
 };

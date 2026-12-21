@@ -18,8 +18,8 @@
 // Starts empty, marked as its own geometry type.
 BSDynamicLines::BSDynamicLines() :
     unk160(nullptr),
-    unk168(),
-    unk170(0)
+    unk168(0),
+    unk170()
 {
     type = 13;
 }

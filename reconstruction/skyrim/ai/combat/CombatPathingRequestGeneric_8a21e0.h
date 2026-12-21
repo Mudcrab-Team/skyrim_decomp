@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; the image's run-time type information; the creator template from the sibling declarations; community declarations through the included headers).
-// Code origin: original reconstruction from the pinned image listing; names as labelled in the header.
+// Code origin: adapted (BSTDerivedCreator::Create, through BSTDerivedCreator.h); the class declarations are original, from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CombatPathingRequestGeneric, CombatPathingGoalPolicyFindHideCover, CombatPathingGoalPolicyFindCover, CombatPathingSearchPolicyStandard, CombatPathingRequest, BSPathingRequest: EXE_RTTI; named by the type descriptors of the creators and of the classes' virtual tables
 // unk08, unk118, unk120, unk128, unk12A, unk12B, a_size: GUESS(low)

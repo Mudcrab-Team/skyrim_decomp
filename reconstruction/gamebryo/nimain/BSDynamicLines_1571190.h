@@ -4,7 +4,7 @@
 // BSDynamicLines, BSLines: EXE_RTTI
 // type: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // unk10, unk151, unk160, unk168, unk170: GUESS(low)
-// ClearedCount, value: STANDIN GUESS(low); a small member class with a constructor of its own; that it is a class and not a plain member is unproven
+// OwnedBlock, block: STANDIN GUESS(low); the class destructor frees this member through 0xeaca30 when it is set, so it owns what it points to
 // CreateObject, CreateStreamObject, a_size: GUESS(low); the image holds two equal factories, one of them registered with the stream loader
 #pragma once
 
@@ -14,15 +14,15 @@
 #include "bscore/MemoryManager.h"
 #include "gamebryo/nimain/NiObject.h"
 
-// A count that starts at zero.
-struct ClearedCount
+// A pointer to a block that its owner frees. Only the empty start is declared.
+struct OwnedBlock
 {
-    ClearedCount() :
-        value(0)
+    OwnedBlock() :
+        block(nullptr)
     {
     }
 
-    std::uint32_t value;  // 00
+    void* block;  // 00
 };
 
 // The classes between this one and NiObject are left out: nothing here needs them.
@@ -58,7 +58,7 @@ public:
     static NiObject* CreateStreamObject();
 
     void*         unk160;  // 160
-    ClearedCount  unk168;  // 168
-    std::uint64_t unk170;  // 170
+    std::uint32_t unk168;  // 168
+    OwnedBlock    unk170;  // 170
 };
 static_assert(sizeof(BSDynamicLines) == 0x178, "the allocation size both factories request");

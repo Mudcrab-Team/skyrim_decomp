@@ -8,7 +8,7 @@
 
 void Function128c360(std::uint32_t a_first, std::uint32_t a_second);
 
-// The stored word that is the first argument of every such call.
+// The stored word that is the first argument of the call below.
 class Global20d5024
 {
 public:

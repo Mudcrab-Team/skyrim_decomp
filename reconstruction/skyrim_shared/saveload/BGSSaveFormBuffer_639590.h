@@ -28,7 +28,7 @@ struct PackedId
 };
 
 #pragma pack(push, 1)
-// What is written in front of a form's data.
+// The bytes this buffer starts with.
 struct FormHeader
 {
     FormHeader() :
