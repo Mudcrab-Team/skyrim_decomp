@@ -4,7 +4,7 @@
 // IBSTCreator: SIBLING(fo4-private@1b765c70, author-permission)
 // MovementAgent: EXE_RTTI
 // Obj179e190, Creator, g_unk324fe80: GUESS(low) STANDIN; concrete derived creator layout is outside this teardown unit
-// Derived global type (EXE_RTTI): AutoRegisterFactory<struct BSTDerivedCreator<class MovementTweenerAgentAnimationDriven,class MovementAgent>,class BSTCreateFactoryManager<class BSFixedString,class MovementAgent,32> >
+// AutoRegisterFactory<struct BSTDerivedCreator<class MovementTweenerAgentAnimationDriven,class MovementAgent>,class BSTCreateFactoryManager<class BSFixedString,class MovementAgent,32> >: EXE_RTTI; derived global type
 #pragma once
 #include "../../bssystem/BSTDerivedCreator.h"
 

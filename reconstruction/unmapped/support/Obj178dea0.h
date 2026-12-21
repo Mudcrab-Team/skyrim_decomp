@@ -4,7 +4,7 @@
 // IBSTCreator: SIBLING(fo4-private@1b765c70, author-permission)
 // BSPathingRequest: EXE_RTTI
 // Obj178dea0, Creator, g_unk31ee9e0: GUESS(low) STANDIN; concrete derived creator layout is outside this teardown unit
-// Derived global type (EXE_RTTI): AutoRegisterFactory<struct BSTDerivedCreator<class PathingRequestRotate,class BSPathingRequest>,class BSTSmartPointerPathingFactoryManager<class BSPathingRequest,64> >
+// AutoRegisterFactory<struct BSTDerivedCreator<class PathingRequestRotate,class BSPathingRequest>,class BSTSmartPointerPathingFactoryManager<class BSPathingRequest,64> >: EXE_RTTI; derived global type
 #pragma once
 #include "../../bssystem/BSTDerivedCreator.h"
 

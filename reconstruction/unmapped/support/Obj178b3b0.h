@@ -4,7 +4,7 @@
 // IBSTCreator: SIBLING(fo4-private@1b765c70, author-permission)
 // IProcedureTreeExecState: EXE_RTTI
 // Obj178b3b0, Creator, g_unk20b10a0: GUESS(low) STANDIN; concrete derived creator layout is outside this teardown unit
-// Derived global type (EXE_RTTI): AutoRegisterFactory<struct BSTDerivedCreator<class BGSProcedureWanderExecState,class IProcedureTreeExecState>,class BGSProcedureTreeExecStateFactory>
+// AutoRegisterFactory<struct BSTDerivedCreator<class BGSProcedureWanderExecState,class IProcedureTreeExecState>,class BGSProcedureTreeExecStateFactory>: EXE_RTTI; derived global type
 #pragma once
 #include "../../bssystem/BSTDerivedCreator.h"
 

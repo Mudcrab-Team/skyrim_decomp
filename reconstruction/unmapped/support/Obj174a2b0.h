@@ -4,7 +4,7 @@
 // IBSTCreator: SIBLING(fo4-private@1b765c70, author-permission)
 // BGSSoundDescriptor: EXE_RTTI
 // Obj174a2b0, Creator, g_unk31dfae8: GUESS(low) STANDIN; concrete derived creator layout is outside this teardown unit
-// Derived global type (EXE_RTTI): AutoRegisterFactory<struct BSTDerivedCreator<class BGSStandardSoundDef,class BGSSoundDescriptor>,class BSTCreateFactoryManager<unsigned int,class BGSSoundDescriptor,8> >
+// AutoRegisterFactory<struct BSTDerivedCreator<class BGSStandardSoundDef,class BGSSoundDescriptor>,class BSTCreateFactoryManager<unsigned int,class BGSSoundDescriptor,8> >: EXE_RTTI; derived global type
 #pragma once
 #include "../../bssystem/BSTDerivedCreator.h"
 

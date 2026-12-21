@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // IPackageDataTypeCheck: EXE_RTTI
 // Obj178b420, g_unk31ec650: GUESS(low) STANDIN; concrete subclass layout is outside this teardown unit
-// Derived global type (EXE_RTTI): BGSPackageDataTypeCheck<class BGSPackageDataBool,class BGSPackageDataBool>
+// BGSPackageDataTypeCheck<class BGSPackageDataBool,class BGSPackageDataBool>: EXE_RTTI; derived global type
 #pragma once
 
 class Obj178b420

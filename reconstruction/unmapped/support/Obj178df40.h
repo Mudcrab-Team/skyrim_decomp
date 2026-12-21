@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // IPathBuilderFactoryBase: EXE_RTTI
 // Obj178df40, g_unk31eea58: GUESS(low) STANDIN; concrete subclass layout is outside this teardown unit
-// Derived global type (EXE_RTTI): AutoRegisterPathBuilderFactory<class PathingRequestFlyLand,class PathBuilderFlight::PathBuilderFlyLandPath>
+// AutoRegisterPathBuilderFactory<class PathingRequestFlyLand,class PathBuilderFlight::PathBuilderFlyLandPath>: EXE_RTTI; derived global type
 #pragma once
 
 class Obj178df40

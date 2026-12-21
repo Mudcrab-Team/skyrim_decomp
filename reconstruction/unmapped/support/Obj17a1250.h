@@ -4,7 +4,7 @@
 // IBSTCreator: SIBLING(fo4-private@1b765c70, author-permission)
 // CombatObject: EXE_RTTI
 // Obj17a1250, Creator, g_unk32542d8: GUESS(low) STANDIN; concrete derived creator layout is outside this teardown unit
-// Derived global type (EXE_RTTI): AutoRegisterFactory<struct BSTDerivedCreator<class CombatAimController,class CombatObject>,class BSTCreateFactoryManager<unsigned int,class CombatObject,256> >
+// AutoRegisterFactory<struct BSTDerivedCreator<class CombatAimController,class CombatObject>,class BSTCreateFactoryManager<unsigned int,class CombatObject,256> >: EXE_RTTI; derived global type
 #pragma once
 #include "../../bssystem/BSTDerivedCreator.h"
 

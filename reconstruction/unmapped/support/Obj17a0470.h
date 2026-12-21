@@ -4,7 +4,7 @@
 // IBSTCreator: SIBLING(fo4-private@1b765c70, author-permission)
 // BShkNonTransformController: EXE_RTTI
 // Obj17a0470, Creator, g_unk32528e0: GUESS(low) STANDIN; concrete derived creator layout is outside this teardown unit
-// Derived global type (EXE_RTTI): AutoRegisterFactory<struct BSTDerivedCreator<class BGShkMatFadeController,class BShkNonTransformController>,class BSTCreateFactoryManager<class BSFixedString,class BShkNonTransformController,32> >
+// AutoRegisterFactory<struct BSTDerivedCreator<class BGShkMatFadeController,class BShkNonTransformController>,class BSTCreateFactoryManager<class BSFixedString,class BShkNonTransformController,32> >: EXE_RTTI; derived global type
 #pragma once
 #include "../../bssystem/BSTDerivedCreator.h"
 

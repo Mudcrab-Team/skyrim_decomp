@@ -4,7 +4,7 @@
 // IBSTCreator: SIBLING(fo4-private@1b765c70, author-permission)
 // IPackageData: EXE_RTTI
 // Obj178b010, Creator, g_unk31e91c8: GUESS(low) STANDIN; concrete derived creator layout is outside this teardown unit
-// Derived global type (EXE_RTTI): AutoRegisterFactory<struct BSTDerivedCreator<class BGSPackageDataLocation,class IPackageData>,class BSTCreateFactoryManager<class BSFixedString,class IPackageData,256> >
+// AutoRegisterFactory<struct BSTDerivedCreator<class BGSPackageDataLocation,class IPackageData>,class BSTCreateFactoryManager<class BSFixedString,class IPackageData,256> >: EXE_RTTI; derived global type
 #pragma once
 #include "../../bssystem/BSTDerivedCreator.h"
 
