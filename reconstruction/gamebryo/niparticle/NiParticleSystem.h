@@ -37,8 +37,8 @@ public:
 
     // _absoluteCurrentPos, _readFn, _writeFn: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
     std::uint32_t _absoluteCurrentPos;  // 08
-    // pad0C: GUESS(low)
-    std::uint32_t pad0C;  // 0C
+    // unk0C: GUESS(low)
+    std::uint32_t unk0C;  // 0C
     ReadFn* _readFn;  // 10
     WriteFn* _writeFn;  // 18
 };
@@ -47,12 +47,12 @@ static_assert(sizeof(NiBinaryStream) == 0x20, "NiBinaryStream size");
 // BSStreamHeader: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 struct BSStreamHeader
 {
-    // version, author, processScript, exportScript, padC4: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+    // version, author, processScript, exportScript, unkC4: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
     std::uint32_t version;  // 00
     char author[64];  // 04
     char processScript[64];  // 44
     char exportScript[64];  // 84
-    std::uint32_t padC4;  // C4
+    std::uint32_t unkC4;  // C4
 };
 static_assert(sizeof(BSStreamHeader) == 0xC8, "BSStreamHeader size");
 
@@ -162,7 +162,7 @@ public:
 
     // unk08: GUESS(low); the reference count, not used here
     std::uint32_t unk08;  // 08
-    std::uint32_t pad0C;  // 0C
+    std::uint32_t unk0C;  // 0C
 };
 static_assert(sizeof(NiObject) == 0x10, "NiObject size");
 
@@ -272,15 +272,15 @@ public:
     virtual void UpdateDownwardPass(NiUpdateData& a_data, std::uint32_t a_arg2);
     virtual void UpdateSelectedDownwardPass(NiUpdateData& a_data, std::uint32_t a_arg2);
 
-    // name, controllers, extra, extraDataSize, maxSize, pad2C: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NiObjectNET members flattened into this class
+    // name, controllers, extra, extraDataSize, maxSize, unk2C: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NiObjectNET members flattened into this class
     BSFixedString name;  // 010
     NiTimeController* controllers;  // 018
     NiExtraData** extra;  // 020
     std::uint16_t extraDataSize;  // 028
     std::uint16_t maxSize;  // 02A
-    std::uint32_t pad2C;  // 02C
+    std::uint32_t unk2C;  // 02C
     // parent, parentIndex, unk03C, collisionObject, local, world, previousWorld, worldBound, flags,
-    // userData, fadeAmount, lastUpdatedFrameCounter, unk108, flags02, unk10A, pad10C: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NiAVObject members flattened into this class
+    // userData, fadeAmount, lastUpdatedFrameCounter, unk108, flags02, unk10A, unk10C: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NiAVObject members flattened into this class
     NiNode* parent;  // 030
     std::uint32_t parentIndex;  // 038
     std::uint32_t unk03C;  // 03C
@@ -296,8 +296,8 @@ public:
     std::uint8_t unk108;  // 108
     std::uint8_t flags02;  // 109
     std::uint16_t unk10A;  // 10A
-    std::uint32_t pad10C;  // 10C
-    // modelBound, properties, skinInstance, rendererData, unk20, vertexDesc (a plain word here), type, pad31, pad32, pad34: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+    std::uint32_t unk10C;  // 10C
+    // modelBound, properties, skinInstance, rendererData, unk20, vertexDesc (a plain word here), type, unk31, unk32, unk34: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
     NiBound modelBound;  // 110
     NiProperty* properties[2];  // 120
     NiSkinInstance* skinInstance;  // 130
@@ -305,9 +305,9 @@ public:
     void* unk20;  // 140
     std::uint64_t vertexDesc;  // 148
     std::uint8_t type;  // 150
-    std::uint8_t pad31;  // 151
-    std::uint16_t pad32;  // 152
-    std::uint32_t pad34;  // 154
+    std::uint8_t unk31;  // 151
+    std::uint16_t unk32;  // 152
+    std::uint32_t unk34;  // 154
 };
 static_assert(sizeof(BSGeometry) == 0x158, "BSGeometry size");
 
@@ -360,8 +360,8 @@ public:
     bool resetSystem;  // 190
     bool dynamicBounds;  // 191
     bool isWorldspace;  // 192
-    // pad193, pad194: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-    std::uint8_t pad193;  // 193
+    // unk193, pad194: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+    std::uint8_t unk193;  // 193
     std::uint32_t pad194;  // 194
 };
 static_assert(sizeof(NiParticleSystem) == 0x198, "NiParticleSystem size");

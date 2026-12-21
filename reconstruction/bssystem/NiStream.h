@@ -153,7 +153,7 @@ struct BSStreamHeader
     char author[0x40];          // 04
     char processScript[0x40];   // 44
     char exportScript[0x40];    // 84
-    std::uint32_t padC4;        // C4
+    std::uint32_t unkC4;        // C4
 };
 static_assert(sizeof(BSStreamHeader) == 0xC8, "BSStreamHeader size");
 
@@ -208,7 +208,7 @@ public:
     // saveLittleEndian: GUESS(low); the one-byte endian flag at 0x20C that SaveHeader writes and
     // hands back to the stream. The remaining bytes to 0x210 are unrecovered.
     bool saveLittleEndian;  // 20C
-    char pad20D[3];         // 20D
+    char unk20D[3];         // 20D
     std::uint64_t unknown210;  // 210
     // objects, objectSizes, topObjects, fixedStrings: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
     NiTLargeArray<NiObject*> objects;          // 218

@@ -1,4 +1,4 @@
-// Source exposure: mixed (names and declarations from community headers; pinned image analysis).
+// Source exposure: mixed (pinned image analysis; through TESForm.h, names and declarations from community headers).
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSScene: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI

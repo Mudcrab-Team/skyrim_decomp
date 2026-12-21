@@ -1,4 +1,4 @@
-// Source exposure: mixed (local binary analysis and public names).
+// Source exposure: binary-analysis (the pinned image listing).
 // Code origin: existing leaf plus original reconstruction of point-radius accessors.
 // Adapted bodies: none.
 // 0x448e30 BGSAIWorldLocationPointRadius::Slot8

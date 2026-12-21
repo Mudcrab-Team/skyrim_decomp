@@ -228,8 +228,8 @@ extern NiPointer<NiSourceTexture> g_defaultBackLightingTexture;
 // BSLightingShaderMaterialBase: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; class name and base from the image RTTI, 14 primary vftable slots
 // sizeof BSLightingShaderMaterialBase 0xA0: OBSERVED; size argument of operator delete in the deleting destructor (slot 0)
 // Create, CopyMembers, DoIsCopy, ComputeCRC32, GetDefault, GetFeature, GetType, OnLoadTextureSet, ClearTextures, ReceiveValuesFromRootMaterial, GetTextures, SaveBinary, LoadBinary: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slots 01 to 0D
-// specularColor, pad44, diffuseTexture, diffuseRenderTargetSourceIndex, pad54, normalTexture, rimSoftLightingTexture, specularBackLightingTexture: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG's members at the same offsets
-// textureClampMode, pad74, textureSet, materialAlpha, refractionPower, specularPower, specularColorScale, subSurfaceLightRolloff, rimLightPower, unk98: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG's members at the same offsets
+// specularColor, unk44, diffuseTexture, diffuseRenderTargetSourceIndex, unk54, normalTexture, rimSoftLightingTexture, specularBackLightingTexture: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG's members at the same offsets
+// textureClampMode, unk74, textureSet, materialAlpha, refractionPower, specularPower, specularColorScale, subSurfaceLightRolloff, rimLightPower, unk98: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG's members at the same offsets
 class BSLightingShaderMaterialBase : public BSShaderMaterial
 {
 public:
@@ -251,15 +251,15 @@ public:
 	virtual void LoadBinary(NiStream& a_stream);  // 0D
 
 	NiColor                    specularColor;                   // 38
-	std::uint32_t              pad44;                           // 44
+	std::uint32_t              unk44;                           // 44
 	NiPointer<NiSourceTexture> diffuseTexture;                  // 48
 	std::int32_t               diffuseRenderTargetSourceIndex;  // 50
-	std::uint32_t              pad54;                           // 54
+	std::uint32_t              unk54;                           // 54
 	NiPointer<NiSourceTexture> normalTexture;                   // 58
 	NiPointer<NiSourceTexture> rimSoftLightingTexture;          // 60
 	NiPointer<NiSourceTexture> specularBackLightingTexture;     // 68
 	std::int32_t               textureClampMode;                // 70
-	std::int32_t               pad74;                           // 74
+	std::int32_t               unk74;                           // 74
 	NiPointer<BSTextureSet>    textureSet;                      // 78
 	float                      materialAlpha;                   // 80
 	float                      refractionPower;                 // 84

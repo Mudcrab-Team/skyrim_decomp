@@ -182,11 +182,11 @@ public:
     HighProcessData* high;  // 10
     // fallbackRecord: STANDIN GUESS(low); same kind of record as ProcessData::unk58
     void* fallbackRecord;  // 18
-    std::uint8_t pad020[0x30];  // 20
+    std::uint8_t unk020[0x30];  // 20
     CachedValues* cachedValues;  // 50
-    std::uint8_t pad058[0x98];  // 58
+    std::uint8_t unk058[0x98];  // 58
     void* member;  // F0
-    std::uint8_t pad0F8[0x1c];  // F8
+    std::uint8_t unk0F8[0x1c];  // F8
     std::uint32_t unk114;  // 114
     void* Function6fe650(ActorProcessTarget* a_target);
     float Function700140(std::int32_t a_index) const;

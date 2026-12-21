@@ -65,9 +65,9 @@ struct RefArray1541d90
 {
     RefObject1541d90** data;    // 00
     std::uint32_t capacity;     // 08
-    std::uint32_t pad0C;        // 0c
+    std::uint32_t unk0C;        // 0c
     std::uint32_t size;         // 10
-    std::uint32_t pad14;        // 14
+    std::uint32_t unk14;        // 14
 
     std::uint32_t AppendIndex(IAllocatorFunctor1541d90& a_allocator, std::uint32_t a_capacity, std::uint32_t a_elementSize);
 };

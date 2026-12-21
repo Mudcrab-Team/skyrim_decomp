@@ -94,13 +94,13 @@ std::uint32_t Function71d100(ActorProcess::HighProcessData* a_data);
 
 struct HighForm
 {
-    std::uint8_t pad000[0xc];
+    std::uint8_t unk000[0xc];
     std::uint32_t flags;
 };
 
 struct FormStub
 {
-    std::uint8_t pad000[0x1a];
+    std::uint8_t unk000[0x1a];
     std::uint8_t formType;
 };
 
@@ -115,7 +115,7 @@ struct FormHolder
 // MiddleHighProcessData::alwaysHit, MiddleHighProcessData::doNoDamage, MiddleHighProcessData::preventCombat, MiddleHighProcessData::faceAnimationData, MiddleHighProcessData::bleedoutRate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MiddleHighProcessData::unk2B0, MiddleHighProcessData::unk2B8, MiddleHighProcessData::bleedoutAttacker, MiddleHighProcessData::unk32A, MiddleHighProcessData::killQueued: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MiddleHighProcessData::wardState, MiddleHighProcessData::soulTrapped: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// pad000, pad0F4, pad148, pad168, pad178: STANDIN GUESS(low)
+// unk000, pad0F4, pad148, pad168, pad178: STANDIN GUESS(low)
 // pad068, pad190, pad21C, unknown000, unknown0DC, unknown134, unknown13C, unk319: STANDIN GUESS(low)
 // ProcessData::unk60, ProcessData::unk88, ProcessData::unk98, ProcessData::unk188, ProcessData::commandedActor: GUESS(low); the pointer members read by the compared bodies
 // HighProcessData::lastExtDoorActivated, HighProcessData::fadeState, HighProcessData::fadeAlpha, HighProcessData::headTrackTarget, HighProcessData::headTracked: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -182,7 +182,7 @@ struct ScopedTlsValue
 };
 struct ActorProcess::ProcessData
 {
-    std::uint8_t pad000[0x58];
+    std::uint8_t unk000[0x58];
     void* unk58;
     void* unk60;
     std::uint8_t pad068[0x20];
@@ -773,7 +773,7 @@ void* ActorProcess::Function7220d0()
 
 struct CachedValues
 {
-    std::uint8_t pad00[0x2C];
+    std::uint8_t unk00[0x2C];
     std::uint32_t flags;
 };
 
@@ -793,9 +793,9 @@ public:
 class Actor
 {
 public:
-    std::uint8_t pad00[0x70];
+    std::uint8_t unk00[0x70];
     ExtraDataList extraList;
-    std::uint8_t pad71[0x47];
+    std::uint8_t unk71[0x47];
     ActorValueOwner actorValueOwner;
 };
 

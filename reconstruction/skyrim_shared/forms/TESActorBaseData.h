@@ -32,7 +32,7 @@ class TESLevItem;
 class TESFaction
 {
 public:
-	std::uint8_t pad00[0x58];  // 00
+	std::uint8_t unk00[0x58];  // 00
 	std::uint32_t flags;       // 58
 };
 
@@ -41,7 +41,7 @@ struct FACTION_RANK
 {
 	TESFaction* faction;    // 00
 	std::int8_t rank;       // 08
-	std::uint8_t pad09[7];  // 09
+	std::uint8_t unk09[7];  // 09
 };
 static_assert(sizeof(FACTION_RANK) == 0x10, "layout");
 
@@ -100,9 +100,9 @@ struct FactionRankArray
 
 	void* _data;  // 00
 	std::uint32_t _capacity;  // 08
-	std::uint32_t _pad0C;  // 0C
+	std::uint32_t unk0C;  // 0C
 	std::uint32_t _size;  // 10
-	std::uint32_t _pad14;  // 14
+	std::uint32_t unk14;  // 14
 };
 static_assert(sizeof(FactionRankArray) == 0x18, "layout");
 
