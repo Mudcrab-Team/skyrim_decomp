@@ -679,6 +679,19 @@ class IntakeTests(Base):
         ctx = self.ctx(repo=self.repo)
         self.assertEqual(contrib.intake_problems(ctx, 'HEAD~1', 'HEAD'), [])
         self.assertTrue(any('R40' in p for p in contrib.intake_problems(ctx, 'HEAD~2', 'HEAD')))
+        # Main drops the comment after the branch left it: the branch still did not add it.
+        self.git('branch', '-q', 'work')
+        self.git('switch', '-q', '-c', 'upstream', 'HEAD~1')
+        cpp.write_text(cpp.read_text().replace('// Drafted by claude-x.\n', ''))
+        self.commit()
+        self.git('switch', '-q', 'work')
+        self.assertEqual(contrib.intake_problems(ctx, 'upstream', 'HEAD'), [])
+        rows = [('M', 'reconstruction/forms/TESActorBaseData.cpp')]
+        tree = subprocess.run(['git', 'rev-parse', 'HEAD^{tree}'], cwd=self.repo, check=True, capture_output=True,
+                              text=True).stdout.strip()
+        for head in (None, tree):
+            problems = contrib.intake_problems(ctx, 'upstream', head, files=rows)
+            self.assertFalse([p for p in problems if 'R40' in p], head)
 
     def test_sibling_material_is_allowed_on_the_drafters_terms(self):
         cpp = self.repo / 'reconstruction/forms/TESActorBaseData.cpp'

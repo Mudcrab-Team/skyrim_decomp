@@ -4206,10 +4206,13 @@ class Bot:
         before = {f['filename']: f.get('previous_filename') or f['filename'] for f in files}
         for name in names:
             if name.startswith('reconstruction/') and (self.tree / name).is_file():
-                shown = self.run(['git', 'show', f'{base}:{before[name]}'], check=False, cwd=self.root) if base else None
-                old = None if shown is None or shown.returncode else shown.stdout.decode('utf-8', 'replace')
-                found += check_code_rules.refusals(
-                    name, (self.tree / name).read_text(encoding='utf-8', errors='replace'), old)
+                text = (self.tree / name).read_text(encoding='utf-8', errors='replace')
+                refused = check_code_rules.refusals(name, text)
+                if refused and base:
+                    shown = self.run(['git', 'show', f'{base}:{before[name]}'], check=False, cwd=self.root)
+                    if shown.returncode == 0:
+                        refused = check_code_rules.refusals(name, text, shown.stdout.decode('utf-8', 'replace'))
+                found += refused
         return found
 
     def base_rules(self, base):
