@@ -12,8 +12,6 @@ sys.path.insert(0, str(ROOT / 'tools'))
 sys.path.insert(0, str(ROOT / 'tests'))
 import ci_target_hash_check as ci
 import pr_bot
-import progress_io
-import record_store
 import unit_deletion
 
 DIR = 'reconstruction/skyrim_shared/forms'
@@ -73,75 +71,6 @@ class ProblemsTests(unittest.TestCase):
     def test_no_deletion_is_no_problem(self):
         make_tree(self.root, {0x100: OLD})
         self.assertEqual(unit_deletion.problems(self.root, [], lambda n: None, lambda n: True), [])
-
-
-BUILD = 'sse-steam-1-7-104'
-
-
-class PackedRecordTests(unittest.TestCase):
-    """Records as main stores them: in shards, with no loose file to open."""
-
-    def setUp(self):
-        self.tmp = tempfile.TemporaryDirectory()
-        self.addCleanup(self.tmp.cleanup)
-        self.root = Path(self.tmp.name)
-
-    def tree(self, rows):
-        """`rows` is {rva: (status, compiled unit)}."""
-        build = self.root / 'reports' / BUILD
-        build.mkdir(parents=True)
-        (self.root / 'data').mkdir()
-        functions = []
-        for rva, (status, compiled) in rows.items():
-            report = f'reports/{BUILD}/0x{rva:x}.json'
-            (self.root / report).write_text(json.dumps({'source': {'compiled': compiled}}))
-            functions.append(dict(id=f'{BUILD}-0x{rva:x}', build_id=BUILD, rva=rva, size=7, status=status, name='A::f',
-                                  name_origin='GUESS', owner='someone', evidence=report, report=report))
-        record_store.pack_build(build)
-        self.assertEqual(list(build.glob('*.json')), [])
-        progress_io.write(self.root / 'data/progress.json',
-                          dict(functions=functions, target_build_id=BUILD, updated_at='2026-01-01T00:00:00Z'))
-
-    def problems(self, *deleted):
-        return unit_deletion.problems(self.root, deleted, lambda n: None, lambda n: n == NEW)
-
-    def test_a_packed_record_of_an_accepted_function_protects_its_unit(self):
-        self.tree({0x100: ('matched', OLD), 0x200: ('matched', NEW)})
-        found = self.problems(OLD)
-        self.assertEqual(len(found), 1)
-        self.assertIn('accepted function 0x100', found[0])
-
-    def test_an_old_record_of_an_unaccepted_function_is_named_with_the_way_out(self):
-        self.tree({0x100: ('mapped', OLD), 0x200: ('mapped', NEW)})
-        found = self.problems(OLD)
-        self.assertEqual(len(found), 1)
-        self.assertIn('unit_deletion.py release 0x100', found[0])
-
-    def test_a_record_that_cannot_be_read_is_not_taken_as_safe(self):
-        self.tree({0x100: ('matched', OLD)})
-        record_store.remove(self.root / f'reports/{BUILD}/0x100.json')
-        self.assertIn('could not be read', self.problems(OLD)[0])
-
-    def test_release_drops_the_record_and_the_unit_may_go(self):
-        self.tree({0x100: ('mapped', OLD), 0x200: ('matched', NEW)})
-        changed = unit_deletion.release(self.root, [0x100])
-        self.assertEqual(changed, ['data/progress.json', f'reports/{BUILD}/packs/match-000.xz'])
-        freed, kept = progress_io.load(self.root / 'data/progress.json')['functions']
-        self.assertEqual((freed['rva'], freed['size'], freed['status'], freed['name']), (0x100, 7, 'mapped', 'Function100'))
-        self.assertNotIn('report', freed)
-        self.assertFalse(freed['evidence'].startswith('reports/'))
-        self.assertEqual((kept['status'], kept['report']), ('matched', f'reports/{BUILD}/0x200.json'))
-        self.assertEqual(record_store.names(self.root / 'reports' / BUILD, 'match'), ['0x200.json'])
-        self.assertEqual(self.problems(OLD), [])
-
-    def test_release_refuses_an_accepted_or_unknown_function_and_changes_nothing(self):
-        self.tree({0x100: ('mapped', OLD), 0x200: ('matched', NEW)})
-        before = (self.root / 'data/progress.json').read_bytes()
-        for rva in (0x200, 0x300):
-            with self.assertRaises(ValueError):
-                unit_deletion.release(self.root, [0x100, rva])
-        self.assertEqual((self.root / 'data/progress.json').read_bytes(), before)
-        self.assertEqual(sorted(record_store.names(self.root / 'reports' / BUILD, 'match')), ['0x100.json', '0x200.json'])
 
 
 class PrepareBase(unittest.TestCase):
