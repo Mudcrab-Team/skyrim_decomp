@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; through the included request header, function boundaries from CrashLogger's PDB).
 // Code origin: adapted from our 0x13ae790 (unmapped/support/Obj13ae220_13ae790), whose text it follows.
 // SPDX-License-Identifier: CC0-1.0
 // Obj1424790_1424bb0, gText1b13a68, a_status, a_unk04: GUESS(low) STANDIN; the name of the class is unknown, gText1b13a68 is not yet defined in this repository

@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; shared headers).
+// Source exposure: mixed (the pinned image listing; shared headers; through AutoMemContext.h, sibling decompilation code and sibling symbol-file names).
 // Code origin: reconstruction from the pinned image listing; a twin of 0xa08fb0 (unmapped/support/FreeFunction_a08fb0.cpp, pull request 3682)
 // SPDX-License-Identifier: CC0-1.0
 // 0xa61140 Functiona61140

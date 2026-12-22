@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; through the included request header, function boundaries from CrashLogger's PDB).
 // Code origin: original, from the pinned image listing; the base class is the merged ServiceRequest.h.
 // SPDX-License-Identifier: CC0-1.0
 // Obj13ae220_13ae790, gText1b04100, a_status, a_unk04: GUESS(low) STANDIN; the name of the class is unknown, gText1b04100 is not yet defined in this repository

@@ -15,7 +15,7 @@ constexpr double kLeftHandPick = 1.0;
 
 }  // namespace
 
-// Pick the equip slot named by the first numeric argument when the handler flag is set, else pass no slot.
+// Pick the equip slot named by the first numeric argument when the handler flag is set; without a flag or a number, pass no slot. A number other than zero or one does nothing.
 void Function943f20(const FxDelegateArgs& a_callArgs)
 {
     EquipMenu943f20* const menu = static_cast<EquipMenu943f20*>(a_callArgs._handler);

@@ -21,5 +21,5 @@ public:
 };
 static_assert(offsetof(EquipMenu943f20, unk80) == 0x80, "EquipMenu943f20::unk80 offset");
 
-// Script callback: picks the equip slot named by the first argument; with no usable argument, no slot.
+// Script callback: picks the equip slot named by the first argument; without a number, no slot; a number other than zero or one does nothing.
 void Function943f20(const FxDelegateArgs& a_callArgs);  // compared: 0x943f20
