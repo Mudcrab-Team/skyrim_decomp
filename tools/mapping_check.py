@@ -151,6 +151,21 @@ def load(repo, ref):
     return doc, progress_io.form_of(raw) if canonical else None
 
 
+def loses_a_text(repo, base, head, main):
+    """Whether an added row names a `name_sources` entry that would not be in the file after the merge.
+
+    The writer drops an entry when no row uses it any more. If `main` did that since the PR was cut, git still merges
+    the PR's `@code` row without a conflict, and then nothing can read the file.
+    """
+    raw = {ref: progress_io.stored(git(repo, 'show', f'{ref}:{PROGRESS}').stdout) for ref in {base, head, main}}
+    tables = {ref: set(doc.get(progress_io.SOURCES_KEY) or ()) for ref, doc in raw.items()}
+    merged = tables[main] | (tables[head] - tables[base])
+    known = {fn['rva'] for fn in raw[base]['functions']}
+    sources = [fn.get('name_source') for fn in raw[head]['functions'] if fn['rva'] not in known]
+    return any(isinstance(text, str) and text.startswith('@') and not text.startswith('@@') and text[1:] not in merged
+               for text in sources)
+
+
 def run_leakgrep(repo, base, head):
     script = Path(__file__).resolve().parent / 'leakgrep.py'
     private = Path(repo) / '.local/leakgrep-private.txt'
@@ -173,7 +188,7 @@ def check(repo, base, head, main=None, scan=True):
     if old is None or new is None or form is None or form != (old_form or form):
         return ['json']
     current = load(repo, main)[0] if main else None
-    if main and current is None:
+    if main and (current is None or (form != progress_io.FULL and loses_a_text(repo, base, head, main))):
         return ['json']
     target = json.loads(git(repo, 'show', f'{base}:builds/target.json').stdout)['build_id']
 

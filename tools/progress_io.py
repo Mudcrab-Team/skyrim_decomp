@@ -192,6 +192,11 @@ def loads(text):
     return unpack(json.loads(text))
 
 
+def stored(text):
+    """The document as it is on disk, with coded rows and the table: only for a tool that judges the coding itself."""
+    return json.loads(text)
+
+
 def load(path):
     return loads(Path(path).read_text(encoding='utf-8'))
 

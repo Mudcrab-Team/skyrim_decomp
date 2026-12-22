@@ -159,6 +159,13 @@ class PackedForms(unittest.TestCase):
         self.assertEqual(doc['name_sources'], {})
         self.assertEqual(doc['functions'][0]['name_source'], PLACEHOLDER_NAME.format(0x10))
 
+    def test_the_table_is_in_code_order_whatever_the_row_order(self):
+        rows = [dict(id=f'b-0x{n:x}', rva=n, name_source=f'Community name number {n} of a header') for n in range(1, 9)]
+        first, second = (progress_io.pack({'functions': order}, 2)['name_sources'] for order in (rows, rows[::-1]))
+        self.assertEqual(len(first), 8)
+        self.assertEqual(list(first), sorted(first))
+        self.assertEqual(list(first), list(second))
+
     def test_adding_a_row_changes_no_other_line(self):
         for form in progress_io.FORMS:
             before = progress_io.dumps(document(row(0x10), row(0x20)), form).splitlines()
@@ -314,9 +321,13 @@ class EveryReaderUsesTheLoader(unittest.TestCase):
                                capture_output=True, text=True, check=True).stdout.splitlines()
         found = []
         for name in names:
-            if not name.endswith('.py') or OWN_PARSER.fullmatch(name) or not (ROOT / name).is_file():
+            path = ROOT / name
+            if path.suffix not in ('', '.py') or OWN_PARSER.fullmatch(name) or not path.is_file():
                 continue
-            for number, line in enumerate((ROOT / name).read_text(encoding='utf-8').splitlines(), 1):
+            text = path.read_text(encoding='utf-8', errors='replace')
+            if not path.suffix and 'python' not in text.partition('\n')[0]:
+                continue  # commands such as tools/verifier/confirm have no .py
+            for number, line in enumerate(text.splitlines(), 1):
                 if self.DIRECT.search(line) and 'progress_io.' not in line:
                     found.append(f'{name}:{number}')
         self.assertEqual(found, [], 'read data/progress.json with progress_io.load or loads, write it with write')

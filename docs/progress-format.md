@@ -34,6 +34,9 @@ an `id`, and `pr_bot.py` takes a matched function without a `report` for one wit
 python3 tools/bot_revisions.py --contains <merge commit of step 1> --hours 36
 ```
 
+Before that PR, also run the tools that read the file on a form 3 copy: the test that looks for direct readers is a
+text search and misses, for example, a `json.loads(path.read_text())`.
+
 It only reads public bot comments and their edit history. It cannot tell two bots on one account apart, and a bot
 that wrote nothing in the window is not listed. Run it when step 1 is older than the window, or it still lists the
 revisions from before. If a host never updates, leave step 2 out: at about 313 bytes a row, form 2 reaches the 40 MiB warning at
@@ -50,8 +53,10 @@ about 132,000 rows and the 48 MiB cap at about 159,000.
 - **Never resolve a conflict in this file by taking one side.** Start from `main`'s file, add your rows again
   (full rows are fine) and run `python3 tools/progress_io.py`.
 - **Function PRs** do not touch the file and need nothing. **Mapping PRs** conflict once when the form changes and
-  are redone as above. The mapping check refuses a PR that changes the form. A bot on older code cannot read the
-  label of a row a mapping PR adds in form 2, and refuses it with `guess-label` until it updates.
+  are redone as above. The mapping check refuses a PR that changes the form, and one whose
+  row uses a text that `main` has dropped from the table since (`json`: merge `main` and run the tool). A bot on older
+  code cannot read the label of a row a mapping PR adds in form 2 and takes a new text for a change outside the rows:
+  it refuses with `guess-label` or `top-level` until it updates.
 
 By hand, `python3 tools/progress_io.py --form <n>` rewrites the file in one form. It gives the same bytes every time
 and changes nothing on a file that is already there. To go back a form, move `WRITE_FORM` back and commit the
