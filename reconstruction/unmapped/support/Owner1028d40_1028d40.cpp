@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // 0x1028d40 Owner1028d40::Function1028d40
-// CI hash: 0x1028d40 ?Function1028d40@Owner1028d40@@SAIH@Z
 // Adapted bodies: none.
+// CI hash: 0x1028d40 ?Function1028d40@Owner1028d40@@SAIH@Z
 #include "Owner1028d40_1028d40.h"
 
 // Static member function: maps a number from 70 to 99 to one of the values 0x1c, 0x1d, 0x3d, 0x3f, 0x31, 0x33 or 2;

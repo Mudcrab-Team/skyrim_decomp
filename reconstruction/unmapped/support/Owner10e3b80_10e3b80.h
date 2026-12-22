@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // Owner10e3b80, Owner10e3b80::Function, Owner10e3b80::Functionced2f0, Owner10e3b80::unk00, Owner10e3b80::smallBuckets, Owner10e3b80::largeBuckets, Owner10e3b80::unk60, Owner10e3b80::count, Bucket10e3b80, Bucket10e3b80::unk00, Bucket10e3b80::prev, Bucket10e3b80::next, kSmallClassLimit10e3b80, kSmallClassShift10e3b80, kLargeClassShift10e3b80, kSmallRound10e3b80, kLargeRound10e3b80: GUESS(low); partial views, only what the code uses is declared
-// bucket, chunk, front, size, sizeClass: GUESS(low) STANDIN; placeholder names
+// bucket, chunk, front, largeClass, size, sizeClass: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cstdint>

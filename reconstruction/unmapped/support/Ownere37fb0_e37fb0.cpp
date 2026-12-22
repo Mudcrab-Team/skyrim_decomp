@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // 0xe37fb0 Ownere37fb0::Functione37fb0
-// CI hash: 0xe37fb0 ?Functione37fb0@Ownere37fb0@@QEAA_J_J0PEB_KP6AHPEAX_K@Z@Z
 // Adapted bodies: none.
+// CI hash: 0xe37fb0 ?Functione37fb0@Ownere37fb0@@QEAA_J_J0PEB_KP6AHPEAX_K@Z@Z
 #include "Ownere37fb0_e37fb0.h"
 
 // Halves the range of element pointers from index a_first up to but not including a_last: when the comparison for the

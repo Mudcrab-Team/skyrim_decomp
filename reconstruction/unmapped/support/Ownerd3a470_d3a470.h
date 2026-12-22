@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // Ownerd3a470, Ownerd3a470::Function, Ownerd3a470::items, Ownerd3a470::count: GUESS(low); partial view, only what the code uses is declared
-// first, half, remaining: GUESS(low) STANDIN; placeholder names
+// compare, first, half, key, remaining: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cstdint>
