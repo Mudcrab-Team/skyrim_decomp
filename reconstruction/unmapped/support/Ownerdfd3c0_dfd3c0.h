@@ -20,13 +20,10 @@ struct Refdfd3c0
     // guess: copies the pointer and adds a reference when it is set.
     Refdfd3c0(const Refdfd3c0& a_other)
     {
-        Counteddfd3c0* held = a_other.object;
-        if (held) {
-            held->refCount += 1;
-            // NOTE: original reads the other's pointer again after adding the reference.
-            held = a_other.object;
+        if (a_other.object) {
+            a_other.object->refCount += 1;
         }
-        object = held;
+        object = a_other.object;
     }
 
     // Not reconstructed here; guess: assigns another counted pointer to this one.
