@@ -1,9 +1,9 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB function boundaries through NullCheckedLogForwarders.h).
 // Code origin: original reconstruction from the pinned image listing; the declaration is that of the merged InlineText1379400.h.
 // SPDX-License-Identifier: CC0-1.0
-// Check128bf80: GUESS(low); from the merged header unmapped/buffers/InlineText1379400.h
-// gLogLevels_20d4ff0: GUESS(low)
-// LogFilter_1258690, LogSinkEn_12584b0, a_level: GUESS(low)
+// Check128bf80, a_owner, a_ok, a_message: GUESS(low); from the merged header unmapped/buffers/InlineText1379400.h
+// gLogLevels_20d4ff0, kWarningLevel: GUESS(low)
+// LogFilter_1258690, LogSinkEn_12584b0, a_level: GUESS(low) STANDIN
 // gLogChannel_20d5024, Text_1acd380, gUnk3351380, Obj12586a0, Obj12586e0: declared and labelled in the included headers
 #pragma once
 
@@ -12,6 +12,9 @@
 #include "FreeFunction_128c380.h"
 #include "Obj12586a0.h"
 #include "Obj12586e0.h"
+
+// The level that the messages of these checks are logged at. guess: that it is the level of warnings.
+constexpr int kWarningLevel = 3;
 
 // The lowest level each log channel lets through.
 extern "C" int gLogLevels_20d4ff0[];

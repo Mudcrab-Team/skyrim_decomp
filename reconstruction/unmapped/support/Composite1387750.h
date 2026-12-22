@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; the merged header FreeFunction_13052c0.h, which states its own sources; CrashLogger PDB names).
-// Code origin: twin of 0x12fc1a0 (unmapped/support/Composite12fc1a0): source copied, the class replaced after a check against the pinned image listing.
+// Code origin: twin of 0x12fc1a0 (unmapped/support/Composite12fc1a0): source copied, the class replaced.
 // SPDX-License-Identifier: CC0-1.0
 // Composite1387750: GUESS(low); the class has no run-time type information
 // Slot06, Owner1386b48LockedComposite, flag11: GUESS(low) STANDIN; declared in the included header

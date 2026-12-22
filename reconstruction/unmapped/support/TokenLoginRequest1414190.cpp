@@ -8,7 +8,7 @@
 
 // Passes the path and the response on to the base class, then writes the request's JSON text, which holds the token.
 TokenLoginRequest1414190::TokenLoginRequest1414190(const char* a_token, ResponseHolder& a_response) :
-    JsonServiceRequest(Text_1b111d8, false, a_response, 0x10)
+    JsonServiceRequest(Text_1b111d8, false, a_response, kPathPrefixId)
 {
     AddQuotedName(Text_1afaa60);
     BeginJsonObject(&body);

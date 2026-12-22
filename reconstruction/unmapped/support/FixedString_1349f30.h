@@ -2,7 +2,8 @@
 // Code origin: original reconstruction written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // bnet::impl::FixedString: EXE_RTTI; the type information names the narrow string
-// Unknown1, Unknown2, heap, length, local, append, clear, data, size: GUESS(low); so is the character type
+// WideString1349f30: GUESS(low)
+// Char, Unknown1, Unknown2, heap, length, local, append, clear, data, size: GUESS(low); so is the character type
 #pragma once
 
 #include <cstddef>
@@ -15,7 +16,7 @@ namespace bnet
 {
 namespace impl
 {
-// String with room for N characters in place; longer text lives in the vector. Merged InlineText (ServiceRequest.h) has the
+// String with room for N characters in place, the terminator included; longer text lives in the vector. Merged InlineText (ServiceRequest.h) has the
 // same layout but no move, and keeps the longer text in a block of its own.
 template <std::size_t N, int Unknown1, int Unknown2, class Allocator>
 class FixedString

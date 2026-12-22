@@ -1,5 +1,5 @@
 // Source exposure: mixed (the executable's run-time type information; community declarations through shared headers; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; the class is in bshavok/hkAabbTreeQueryUtils.h. Stamped as a twin of 0x1138f90.
+// Code origin: twin of 0x1138f90 (unmapped/support/AllHitsCollector_1138f90): the same class template with other arguments; the class is in bshavok/hkAabbTreeQueryUtils.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // AllHitsCollector: EXE_RTTI
 #pragma once

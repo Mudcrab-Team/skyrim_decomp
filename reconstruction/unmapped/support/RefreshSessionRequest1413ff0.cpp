@@ -8,7 +8,7 @@
 
 // Passes the path and the response on to the base class, then writes the request's JSON text, which holds the session token.
 RefreshSessionRequest1413ff0::RefreshSessionRequest1413ff0(const char* a_sessionToken, ResponseHolder& a_response) :
-    JsonServiceRequest(Text_1b11110, false, a_response, 0x10)
+    JsonServiceRequest(Text_1b11110, false, a_response, kPathPrefixId)
 {
     AddQuotedName(Text_1b06fb0);
     BeginJsonObject(&body);

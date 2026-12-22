@@ -15,7 +15,7 @@ namespace bnet {
 namespace _impl {
 namespace _detail {
 
-// A value converted to text, with room for 1800 characters inside the object.
+// A value converted to text, with room for 1799 characters and the terminator inside the object.
 // The merged InlineText13008e0 is a flat view of this text for its Append. The merged Owner12fff60, Owner12fffb0, Buffer1300100
 // and Buffer1300420 declare one constructor each and stop after the first character of the text. None of them defines
 // the destructor, which gives the heap block back, or a way to read the text; InlineText has both.
@@ -38,7 +38,7 @@ static_assert(sizeof(ToValue) == 0x728, "ToValue size");
 }  // namespace _impl
 }  // namespace bnet
 
-// A text with room for 4096 characters inside the object, which can take the text form of a value.
+// A text with room for 4095 characters and the terminator inside the object, which can take the text form of a value.
 class TextBuffer1407990 : public InlineText<char, 0x1000>
 {
 public:

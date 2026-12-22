@@ -7,15 +7,15 @@
 // Adapted bodies: none.
 #include "Account_12a3ca0.h"
 
-// Asks for an external authentication and waits for the request. Returns the result its callback got, or 2 if the
-// callback was not called; without a ready state it sends nothing and returns 3.
+// Asks for an external authentication and waits for the request. Returns the result its callback got, or kNoAnswer if the
+// callback was not called; without a ready state it sends nothing and returns kNotReady.
 BSPlatform::BNetResult bnet::Account::Function12a3ca0()
 {
-    auto result = static_cast<BSPlatform::BNetResult>(2);
+    auto result = kNoAnswer;
     if (state && state->unk0A) {
         // The image names this lambda only by a hash, which starts with 815893ff.
         Wait_12b2be0(ExternalAuthenticate([&result](BSPlatform::BNetResult a_result, std::uint64_t) { result = a_result; }));
         return result;
     }
-    return static_cast<BSPlatform::BNetResult>(3);
+    return kNotReady;
 }

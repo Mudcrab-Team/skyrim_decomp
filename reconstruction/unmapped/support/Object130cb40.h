@@ -1,7 +1,7 @@
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: twin of 0x130a390 (unmapped/support/Object130a390) in the same batch: source copied with the class name replaced; callees, tables, members and the size checked against the pinned image listing.
+// Source exposure: mixed (type names in the pinned image; the pinned image listing; through Object130a390.h, CrashLogger PDB names).
+// Code origin: twin of 0x130a390 (unmapped/support/Object130a390): source copied, the class name replaced; its tables, slots, members and size are from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Adapted bodies: none
+// Adapted bodies: Object130cb40::~Object130cb40 from reconstruction/unmapped/support/Object130a390.cpp
 // Object130cb40, callback, unk158, unk160, unk164, unk168: GUESS(low) STANDIN
 // BufferedComposite130a390, Node130a390, Detach: GUESS(low) STANDIN; declared in the included header
 // bnet::BaseCallback: EXE_RTTI; declared in the included header

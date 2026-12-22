@@ -1,5 +1,5 @@
 // Source exposure: mixed (type names in the pinned image; the pinned image listing).
-// Code origin: stamped as a twin of 0x1390830 (unmapped/support/Operation1390830), which has the class; the type of the owned object replaced.
+// Code origin: twin of 0x1390830 (unmapped/support/Operation1390830), which has the class; the type of the owned object replaced.
 // SPDX-License-Identifier: CC0-1.0
 // 0x1481630 Operation1390830<Target1481630>::~Operation1390830
 // CI hash: 0x1481630 ??1?$Operation1390830@UTarget1481630@@@@UEAA@XZ

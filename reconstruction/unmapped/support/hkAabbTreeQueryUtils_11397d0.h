@@ -1,5 +1,5 @@
 // Source exposure: mixed (the executable's run-time type information; CrashLogger PDB names; through hkArray.h and hkArrayUtil.h, CommonLibSSE-NG declarations; sibling-build symbol names; the pinned image listing).
-// Code origin: written from the pinned image listing; the class and the body are the templates in bshavok/hkAabbTreeQueryUtils.h, instantiated here. The append reads almost like the one in the merged unit unmapped/support/Owner1104ec0_1104ec0 (0x1104ec0); no record says it was taken from there.
+// Code origin: written from the pinned image listing; the class and the body are the templates in bshavok/hkAabbTreeQueryUtils.h, instantiated here. The append has the same statements as the one in the merged unit unmapped/support/Owner1104ec0_1104ec0 (0x1104ec0), for other types.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // AllHitsNodeCollector: EXE_RTTI CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once

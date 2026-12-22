@@ -1,7 +1,7 @@
 // Source exposure: mixed (the executable's run-time type information; CrashLogger PDB names; through hkArray.h and hkArrayUtil.h, CommonLibSSE-NG declarations; sibling-build symbol names; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; class names and bases from the image's type descriptors. The append in AllHitsNodeCollector::Slot01 reads almost like the one in the merged unit unmapped/support/Owner1104ec0_1104ec0 (0x1104ec0); no record says it was taken from there.
+// Code origin: original reconstruction from the pinned image listing; class names and bases from the image's type descriptors. The append in AllHitsNodeCollector::Slot01 has the same statements as the one in the merged unit unmapped/support/Owner1104ec0_1104ec0 (0x1104ec0), for other types.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: the destructor of hkInplaceArray_1138f90 follows hkInplaceArray in reconstruction/bshavok/hkpWorld_b5a190.h.
+// Adapted bodies: the destructor of hkInplaceArray_1138f90 follows hkInplaceArray in reconstruction/bshavok/hkpWorld_b5a190.h; the append has the same statements as the one in reconstruction/unmapped/support/Owner1104ec0_1104ec0.cpp (CC0-1.0).
 // hkAabbTreeData::hkAabbTreeAabb, hkAabbTreeData::hkAabbTreeAabb16, hkAabbTreeQueryUtils, Collector, AllHitsCollector, TreeTreeCollector, TreeTreeNodePairCollector: EXE_RTTI
 // AllHitsNodeCollector: EXE_RTTI CRASHLOGGER_PDB(59818@2026.10.24); the PDB spells the whole class name flat, in its names for the deleting destructors
 // hkInplaceArray_1138f90, kDontDeallocate, storage: GUESS(low) STANDIN

@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; the included NullCheckedLogForwarders.h took function boundaries from CrashLogger's PDB).
-// Code origin: twin of 0x133e780 (unmapped/support/InlineText_133e780): source copied, the room for text and the append callee replaced after a check against the pinned image listing. That unit adapts merged units, which its header names.
+// Code origin: twin of 0x133e780 (unmapped/support/InlineText_133e780): source copied, the room for text and the append callee replaced. That unit adapts merged units, which its header names.
 // SPDX-License-Identifier: CC0-1.0
 // InlineText, HeapBlock, Append: GUESS(low) STANDIN; declared in the included header
 // Adapted bodies: reconstruction/unmapped/support/InlineText_133e780.cpp, reconstruction/unmapped/support/ServiceRequest.h, reconstruction/unmapped/wrappers/NullCheckedLogForwarders.cpp

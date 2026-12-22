@@ -5,7 +5,7 @@
 // ExternalAuthenticate, ResumeLogin, IsAccountLinkable: CRASHLOGGER_PDB(59818@2026.10.24)
 // Function12a3ca0, Function12a3fa0, Function12a4c20, Function12a4e40, Send12a4eb0: GUESS(low)
 // AccountState12a3ca0: STANDIN GUESS(low); partial view
-// state, unk00, unk08, unk09, unk0A, Wait_12b2be0, a_callback, a_requestId: GUESS(low)
+// state, unk00, unk08, unk09, unk0A, Wait_12b2be0, a_callback, a_requestId, kNoAnswer, kNotReady: GUESS(low)
 // BSPlatform::BNetResult: EXE_RTTI; from the type name in the std::function tables
 #pragma once
 
@@ -41,6 +41,10 @@ namespace bnet
     {
     public:
         using Callback = std::function<void(BSPlatform::BNetResult, std::uint64_t)>;
+
+        // The two results that the functions below give themselves. The names of the enumerators are not known.
+        static constexpr BSPlatform::BNetResult kNoAnswer = static_cast<BSPlatform::BNetResult>(2);  // the callback was not called
+        static constexpr BSPlatform::BNetResult kNotReady = static_cast<BSPlatform::BNetResult>(3);  // nothing was sent
 
         // Each sends one request, waits for it and returns the result its callback received.
         BSPlatform::BNetResult Function12a3ca0();  // compared: 0x12a3ca0

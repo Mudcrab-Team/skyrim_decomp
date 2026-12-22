@@ -16,6 +16,6 @@
 
 TESForm* LookupFormByID(std::uint32_t a_formID);                         // external: 0x1e5860
 void CreateRefHandle64c930(std::uint32_t& a_out, Projectile* a_refr);  // external: 0x64c930
-extern std::uint32_t kNullHandle;
+extern std::uint32_t kNullHandle;  // data at 0x219e55c
 
 bool Function64c530(BGSLoadGameBuffer* a_buffer, std::uint32_t* a_out);  // compared: 0x64c530

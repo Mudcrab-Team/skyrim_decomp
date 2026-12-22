@@ -8,6 +8,7 @@
 // CI hash: 0x138856c ?Slot00@Owner1386b48@@WBGA@EAAXV?$UniquePtr@VPrimaryBase130a390@@@bnet@@@Z
 #include "Owner1386b48.h"
 
-// Out-of-line destructor; with it the compiler emits the tables and the two entries compared here: the destructor
-// entry for the base at 0x198 and the Slot00 entry for the base at 0x178.
+// Out-of-line destructor, with which the compiler emits the tables of the class. Its own body is not compared. The two
+// compared symbols are entries that the compiler makes for second bases: they correct the object pointer and go on to
+// the deleting destructor, for the base at 0x198, and to Slot00, for the base at 0x178.
 Owner1386b48::~Owner1386b48() {}

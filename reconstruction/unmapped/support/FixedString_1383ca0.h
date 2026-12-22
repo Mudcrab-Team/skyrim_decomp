@@ -1,5 +1,5 @@
 // Source exposure: mixed (type names in the pinned image; the pinned image listing).
-// Code origin: stamped as a twin of 0x1349f30 (unmapped/support/FixedString_1349f30), which has the class; the room for text replaced.
+// Code origin: twin of 0x1349f30 (unmapped/support/FixedString_1349f30), which has the class; the room for text replaced.
 // SPDX-License-Identifier: CC0-1.0
 // WideString1383ca0: GUESS(low)
 // bnet::impl::FixedString: EXE_RTTI; defined in the included header

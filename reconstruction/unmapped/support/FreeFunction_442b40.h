@@ -14,7 +14,7 @@
 #include "../../bsscript/TESForm.h"
 #include "../../skyrim_shared/saveload/BGSLoadGameBuffer_3d2c90.h"
 
-void CreateRefHandle(std::uint32_t& a_out, Actor* a_refr);
-extern std::uint32_t kNullHandle;
+void CreateRefHandle(std::uint32_t& a_out, Actor* a_refr);  // external: 0x17e4b0
+extern std::uint32_t kNullHandle;  // data at 0x219e55c
 
 bool Function442b40(BGSLoadGameBuffer* a_buffer, std::uint32_t* a_out);  // compared: 0x442b40

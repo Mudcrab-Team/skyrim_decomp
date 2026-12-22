@@ -8,7 +8,7 @@
 
 // Passes the path and the response on to the base class, then writes the request's JSON text, which holds the code.
 GameAccountCodeLoginRequest1437f00::GameAccountCodeLoginRequest1437f00(const char* a_code, ResponseHolder& a_response) :
-    JsonServiceRequest(Text_1b16e58, false, a_response, 0x10)
+    JsonServiceRequest(Text_1b16e58, false, a_response, kPathPrefixId)
 {
     AddQuotedName(Text_1b0cb74);
     BeginJsonObject(&body);

@@ -7,15 +7,15 @@
 // Adapted bodies: bnet::Account::Function12a3ca0, reconstruction/unmapped/support/Account_12a3ca0.cpp, same change, CC0-1.0.
 #include "Account_12a3fa0.h"
 
-// Asks to resume an earlier login and waits for the request. Returns the result its callback got, or 2 if the
-// callback was not called; without a ready state it sends nothing and returns 3.
+// Asks to resume an earlier login and waits for the request. Returns the result its callback got, or kNoAnswer if the
+// callback was not called; without a ready state it sends nothing and returns kNotReady.
 BSPlatform::BNetResult bnet::Account::Function12a3fa0()
 {
-    auto result = static_cast<BSPlatform::BNetResult>(2);
+    auto result = kNoAnswer;
     if (state && state->unk0A) {
         // The image names this lambda only by a hash, which starts with b348a33b.
         Wait_12b2be0(ResumeLogin([&result](BSPlatform::BNetResult a_result, std::uint64_t) { result = a_result; }));
         return result;
     }
-    return static_cast<BSPlatform::BNetResult>(3);
+    return kNotReady;
 }

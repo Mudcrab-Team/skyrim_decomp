@@ -10,4 +10,5 @@
 
 using Iterator129bf0 = std::map<const char*, Value129bf0>::const_iterator;
 
+// Moves the iterator back to the element before it in key order.
 template Iterator129bf0& Iterator129bf0::operator--();

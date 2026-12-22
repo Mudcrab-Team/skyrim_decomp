@@ -1,5 +1,5 @@
 // Source exposure: mixed (type names in the pinned image; the pinned image listing).
-// Code origin: twin of 0x12ff390 (unmapped/support/UniquePtr_12ff390) in the same batch: the same function of the toolchain's vector over another element type; checked against the pinned image listing.
+// Code origin: twin of 0x12ff390 (unmapped/support/UniquePtr_12ff390): the same function of the toolchain's vector over another element type.
 // SPDX-License-Identifier: CC0-1.0
 // 0x142b150 std::vector<bnet::UniquePtr<Object142b150>>::_Destroy
 // Adapted bodies: reconstruction/unmapped/support/UniquePtr_12ff390.cpp

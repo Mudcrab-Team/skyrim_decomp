@@ -4,7 +4,7 @@
 // RefreshSessionRequest1413ff0: GUESS(low); named after the path that it requests
 // ResponseHolder, response, release, JsonServiceRequest, AddQuotedName, unk23040, unk23041, BeginJsonObject, AddJsonText, EndJsonObject: GUESS(low) STANDIN
 // ServiceRequest, Response13b0ab0, Unk_03: GUESS(low) STANDIN; as labelled in the included headers
-// Text_1b11110, Text_1b06fb0: GUESS(low)
+// Text_1b11110, Text_1b06fb0, kPathPrefixId, a_prefixId: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -23,8 +23,11 @@ struct ResponseHolder
 class JsonServiceRequest : public ServiceRequest<Response13b0ab0>
 {
 public:
+    // The base class looks up, by this number, the text that it puts in front of the path.
+    static constexpr std::int32_t kPathPrefixId = 0x10;
+
     // Takes the response out of a_response.
-    JsonServiceRequest(const char* a_path, bool a_unk23041, ResponseHolder& a_response, std::int32_t a_unk4);  // 0x145a330
+    JsonServiceRequest(const char* a_path, bool a_unk23041, ResponseHolder& a_response, std::int32_t a_prefixId);  // 0x145a330
     ~JsonServiceRequest() override;  // 00
     void Unk_03() override;          // 03, 0x145a7b0
 

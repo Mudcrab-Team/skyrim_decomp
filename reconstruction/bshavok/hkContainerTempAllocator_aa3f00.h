@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (FNV sibling; community declarations; CrashLogger PDB names; the pinned image listing).
 // Code origin: adapted from the merged unit bshavok/hkMemoryAllocator_aa3680 (0xaa3680): the deleting destructor of a derived allocator.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkContainerTempAllocator::Allocator, hkContainerTempAllocator::Allocator::~Allocator: CRASHLOGGER_PDB(59818@2026.10.24)

@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; the merged header FreeFunction_13052c0.h, which states its own sources; CrashLogger PDB names).
-// Code origin: twin of 0x12fc1a0 (unmapped/support/Composite12fc1a0): source copied, the class replaced after a check against the pinned image listing.
+// Code origin: twin of 0x12fc1a0 (unmapped/support/Composite12fc1a0): source copied, the class replaced.
 // SPDX-License-Identifier: CC0-1.0
-// Owner13e40d0: GUESS(low); the class has no run-time type information
+// Owner13e40d0: GUESS(low) STANDIN; partial view, and the class has no run-time type information
 // Slot06, Owner1386b48LockedComposite, flag11, Owner13470b0: GUESS(low) STANDIN; declared in the included headers
 // bnet___detail__Composite::Func5_1411864D0, bnet::Composite<bnet::ta::ThreadSafe>: CRASHLOGGER_PDB(59818@2026.10.24); its names for the base function at 0x1382d00 and for the locked composite, for which the shared headers keep neutral names
 // Adapted bodies: reconstruction/unmapped/support/Composite12fc1a0.cpp

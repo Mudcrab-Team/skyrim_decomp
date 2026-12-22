@@ -1,10 +1,11 @@
 // Source exposure: mixed (the pinned image listing; the image's run-time type information; CrashLogger PDB names and layouts; through hkArray.h and hkContainerHeapAllocator.h, CommonLibSSE-NG declarations).
-// Code origin: written from the pinned image listing; the array's destructor takes the same steps as the merged twin 0x202480 (unmapped/support/FreeFunction_202480) and is treated as adapted from it. The array and its allocator come from the shared headers.
+// Code origin: written from the pinned image listing; the array's destructor follows the merged unit unmapped/support/FreeFunction_202480 (0x202480). The array and its allocator come from the shared headers.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpAllRayHitCollector, hkpRayHitCollector: EXE_RTTI CRASHLOGGER_PDB(59818@2026.10.24)
 // hkpAllRayHitCollector::hits, hkpRayHitCollector::earlyOutHitFraction, hkpWorldRayCastOutput: CRASHLOGGER_PDB(59818@2026.10.24)
 // AddRayHit, hkpCdBody, hkpShapeRayCastCollectorOutput: CRASHLOGGER_PDB(59818@2026.10.24); as in skyrim_shared/inventory/SpecificItemCollector_4042f0.h, which leaves the destructor out
 // hkpAllRayHitCollector::~hkpAllRayHitCollector, hkpRayHitCollector::~hkpRayHitCollector, HitArray1061760, storage: GUESS(low)
+// kDontDeallocate: GUESS(low); the name it has in the merged header bshavok/hkpWorld_b5a190.h
 // The merged Obj1061bd0.h has 0x1061760 as Base1061bd0::~Base1061bd0, a placeholder for this class
 #pragma once
 
@@ -23,6 +24,8 @@ struct hkpCdBody;
 // destructor does not reset the pointer and the capacity afterwards, as this one does.
 struct HitArray1061760 : hkArray<hkpWorldRayCastOutput>
 {
+    static constexpr std::int32_t kDontDeallocate = static_cast<std::int32_t>(0x80000000);
+
     ~HitArray1061760()
     {
         _size = 0;
@@ -30,7 +33,7 @@ struct HitArray1061760 : hkArray<hkpWorldRayCastOutput>
             hkContainerHeapAllocator::getAllocator().BufFree(_data, (_capacityAndFlags & hkArrayUtil::kCapacityMask) * static_cast<int>(sizeof(hkpWorldRayCastOutput)));
         }
         _data = nullptr;
-        _capacityAndFlags = static_cast<std::int32_t>(0x80000000);
+        _capacityAndFlags = kDontDeallocate;
     }
 
     hkpWorldRayCastOutput storage[8];  // 10

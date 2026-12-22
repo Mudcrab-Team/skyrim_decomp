@@ -67,7 +67,7 @@ public:
     }
 
     // Releases the object.
-    void Reset() noexcept
+    void Reset()
     {
         if (release)
         {

@@ -10,12 +10,12 @@
 void Check128c100(void*, bool a_ok, const char* a_message)
 {
     if (!a_ok) {
-        if (!LogFilter_1258690(3)) {
-            if (gUnk3351380 && gLogLevels_20d4ff0[static_cast<int>(gLogChannel_20d5024)] <= 3) {
-                Obj12586a0::Function12586a0(3, Text_1acd380, a_message);
+        if (!LogFilter_1258690(kWarningLevel)) {
+            if (gUnk3351380 && gLogLevels_20d4ff0[static_cast<int>(gLogChannel_20d5024)] <= kWarningLevel) {
+                Obj12586a0::Function12586a0(kWarningLevel, Text_1acd380, a_message);
             }
-            if (LogSinkEn_12584b0(3)) {
-                Obj12586e0::Function12586e0(3, Text_1acd380, a_message);
+            if (LogSinkEn_12584b0(kWarningLevel)) {
+                Obj12586e0::Function12586e0(kWarningLevel, Text_1acd380, a_message);
             }
         }
     }

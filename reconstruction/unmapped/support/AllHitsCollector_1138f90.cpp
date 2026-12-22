@@ -7,4 +7,5 @@
 // Adapted bodies: the destructor's array part, as stated in bshavok/hkAabbTreeQueryUtils.h.
 #include "AllHitsCollector_1138f90.h"
 
+// The collector and its destructor, which gives back the memory of the hit array when that has grown out of its own storage.
 template struct hkAabbTreeQueryUtils<hkAabbTreeData::hkAabbTreeAabb16, std::uint16_t>::AllHitsCollector;
