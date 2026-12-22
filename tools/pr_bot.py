@@ -3336,7 +3336,9 @@ class Bot:
         for unit, (head, base) in self.changed_unit_texts(pr).items():
             names, before = ({rva: text.split('(')[0].strip() for part in side
                               for rva, text in rva_headers.compact_claims(part)} for side in (head, base))
-            now, then = ([(unit, part.encode('utf-8')) for part in side] for side in (head, base))
+            # Without its #include lines, which would otherwise count as part of the first definition below them.
+            now, then = ([(unit, re.sub(r'(?m)^[ \t]*#[ \t]*include\b.*$', '', part).encode('utf-8'))
+                          for part in side] for side in (head, base))
             for rva in rva_headers.claimed_rvas(head):
                 name = names.get(rva)
                 same = (name and name == before.get(rva)

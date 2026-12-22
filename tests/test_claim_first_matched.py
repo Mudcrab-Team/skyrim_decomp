@@ -135,6 +135,13 @@ class ClaimFirstMatchedExemptionTests(unittest.TestCase):
         self.assertEqual(self._gate([0x1000, 0x2000], ['0x2000'],
                                     {'a.cpp': ([self.HEADER, head], [self.HEADER, self.BASE])}), [])
 
+    def test_an_include_or_declaration_above_the_first_function_does_not_either(self):
+        for line in ('#include "B.h"\n', '#include <cfloat>\n', 'class B;\n'):
+            with self.subTest(line.strip()):
+                head = self.ADDED.replace('#include "A.h"\n', '#include "A.h"\n' + line)
+                self.assertEqual(self._gate([0x1000, 0x2000], ['0x2000'],
+                                            {'a.cpp': ([self.HEADER, head], [self.HEADER, self.BASE])}), [])
+
     def test_only_inherited_functions_need_no_claim_at_all(self):
         texts = {'a.cpp': ([self.HEADER + '// note\n', self.BASE], [self.HEADER, self.BASE])}
         self.assertEqual(self._gate([0x1000], [], texts, body=''), [])
