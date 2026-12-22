@@ -36,7 +36,6 @@ struct ListenerRegistryf13070
 };
 static_assert(offsetof(ListenerRegistryf13070, count0A) == 0x0A, "ListenerRegistryf13070 count0A offset");
 
-// The global is declared only here; it is defined in another unit of the game.
 extern ListenerRegistryf13070 g_registry20cf188;      // rva: 0x20cf188
 extern CRITICAL_SECTION g_lock331db00;        // rva: 0x331db00
 

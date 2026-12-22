@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; reconstruction/unmapped/wrappers/AllocTailConstruct2Wrappers1.h).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: Stamped as a twin of 0x12ee4e0 (unmapped/support/Owner12ee4e0_12ee4e0): source copied, names replaced by placeholders, and the values that differ set to this function's.
+// Code origin: Stamped as a twin of 0x12ee4e0 (unmapped/support/Owner12ee4e0_12ee4e0): source copied (the representative's body is adapted from repository unit 0x12ee290, as the Adapted bodies line says), names replaced by placeholders, and the values that differ set to this function's.
 // Owner12ee550, Function12ee550, DataA12ee550, DataB12ee550, Callee1378520, unk00, a_arg1, a_arg2, a_arg3, a_arg4, a_flag: GUESS(low) STANDIN; only the moves the function makes are declared, the owner class and the fields are not identified
 // gAllocFn_3356368: from reconstruction/unmapped/wrappers/AllocTailConstruct2Wrappers1.h, labelled there
 // a_first, a_memory, a_owner, a_second: GUESS(low) STANDIN; placeholder names

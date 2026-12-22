@@ -3,7 +3,7 @@
 // Code origin: Stamped as a twin of 0x1018ae0 (unmapped/support/Owner1018ae0_1018ae0): source copied, names replaced by placeholders, and the values that differ set to this function's; declarations added where its code needs them.
 // 0x1018c00 Owner1018c00::Function1018c00
 // Adapted bodies: none.
-// CI hash: 0x1018c00 ?Function1018c00@Owner1018c00@@QEBAXPEAII@Z
+// CI hash: 0x1018c00 ?Function1018c00@Owner1018c00@@QEBAXPEAGI@Z
 #include "Owner1018c00_1018c00.h"
 
 namespace {

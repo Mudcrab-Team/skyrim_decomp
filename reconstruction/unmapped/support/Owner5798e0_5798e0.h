@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // Owner5798e0, Owner5798e0::Function5798e0: GUESS(low); placeholder names, no source for them
-// a, abs, b, c: GUESS(low) STANDIN; placeholder names
+// a, b, c: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 // guess: a holder for one free function, which picks one of three integers.

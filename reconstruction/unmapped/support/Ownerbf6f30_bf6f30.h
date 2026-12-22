@@ -12,7 +12,7 @@
 class Ownerbf6f30
 {
 public:
-    // guess: calls the first callee with the given object and key unless the given object is this, then returns the second callee's result for the key.
+    // guess: calls the first callee with the given object and key unless the given object is this, then passes the key on to the second callee.
     void Functionbf6f30(Ownerbf6f30* a_other, std::uint64_t a_key);  // compared: 0xbf6f30
 
     // Calleebf83f0: GUESS(low); called here, not reconstructed in this repository yet.

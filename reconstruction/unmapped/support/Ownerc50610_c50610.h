@@ -11,7 +11,7 @@ class Ownerc50610
 {
 public:
     // guess: when the flag is set, asks the first helper for a value, passes it with the flag and the
-    // argument to the second helper, then advances the cursor to the next multiple of 4.
+    // argument to the second helper, then rounds the cursor up to a multiple of 4.
     static void Function(std::uint8_t a_flag, std::uint32_t a_arg, std::uint64_t* a_cursor);
 
     // Not reconstructed here: the first helper, at 0xc506d0, answers a value for the flag and cursor.

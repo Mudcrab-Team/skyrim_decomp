@@ -18,6 +18,6 @@ public:
     // and returns the number of values the helper produced.
     std::int32_t Function(void* a_arg);
 
-    // Not reconstructed here: fills the array for the argument; the third argument is zero in this caller.
+    // Not reconstructed here: fills the array for the argument; the second argument is zero in this caller.
     void Callee11351a0(void* a_arg, std::int32_t a_zero, hkHeapArray<std::uint32_t>* a_array);  // external: 0x11351a0
 };

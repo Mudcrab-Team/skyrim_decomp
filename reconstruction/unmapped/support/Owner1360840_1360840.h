@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; the shared GuardedCallbacks header, which carries its own credit; names from the included leaves/GuardedCallbacks.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: Stamped as a twin of 0x13607d0 (unmapped/support/Owner13607d0_13607d0): source copied, names replaced by placeholders.
-// CallbackGuard3356368, CallbackSlot3356370, GuardedCallbacks: from leaves/GuardedCallbacks.h, labelled there
+// CallbackGuard3356368, CallbackSlot3356370: from leaves/GuardedCallbacks.h, labelled there
 // Owner1360840, Owner1360840::Function, Object1360840, Object1360840::ReleaseMemory, Buffer1360840, Part1360840, data, unk00, unk08, unk10, unk18, buffer, part, a_object, a_memory: GUESS(low); placeholder names
 #pragma once
 

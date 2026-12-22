@@ -1,6 +1,6 @@
 // Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
+// Code origin: original, from the pinned image listing.
 // Ownerac2af0, Ownerac2af0::Functionac2af0: GUESS(low)
 // Calleeac3330: GUESS(low); called here, not reconstructed in this repository yet.
 // a_key, a_result, a_value: GUESS(low) STANDIN; placeholder names

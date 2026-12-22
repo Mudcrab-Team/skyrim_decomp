@@ -3,7 +3,7 @@
 // Code origin: original, from the pinned image listing.
 // 0x12f7940 Owner12f7940::Function12f7940
 // Adapted bodies: none.
-// CI hash: 0x12f7940 ?Function12f7940@Owner12f7940@@SA?AUResult12f7940@@PEAX000H0@Z
+// CI hash: 0x12f7940 ?Function12f7940@Owner12f7940@@SA?AUResult12f7940@@PEAX00H0@Z
 #include "Owner12f7940_12f7940.h"
 
 #include <new>

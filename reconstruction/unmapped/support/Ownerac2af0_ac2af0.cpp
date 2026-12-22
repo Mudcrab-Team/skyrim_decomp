@@ -1,6 +1,6 @@
 // Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
+// Code origin: original, from the pinned image listing.
 // 0xac2af0 Ownerac2af0::Functionac2af0
 // Adapted bodies: none.
 // CI hash: 0xac2af0 ?Functionac2af0@Ownerac2af0@@QEAAPEA_NPEA_N_K@Z

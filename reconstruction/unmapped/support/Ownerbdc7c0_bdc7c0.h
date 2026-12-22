@@ -1,7 +1,8 @@
 // Source exposure: mixed (the pinned image listing; the shared hkPackfileData header, which carries its own credit; names from the included bshavok/hkPackfileData_cbfaf0.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: Stamped as a twin of 0xad18d0 (unmapped/support/Ownerad18d0_ad18d0): source copied, names replaced by placeholders.
-// RouterTlsSlot325a844, TlsGetValueSlot17c8418, hkThreadMemory, hkThreadMemory::allocator: from bshavok/hkPackfileData_cbfaf0.h, labelled there
+// hkThreadMemory, hkThreadMemory::allocator: from bshavok/hkPackfileData_cbfaf0.h, labelled there
+// RouterTlsSlot325a844, TlsGetValueSlot17c8418: GUESS(low); placeholders named by their addresses (bshavok/hkPackfileData_cbfaf0.h declares them without a label)
 // Ownerbdc7c0, Ownerbdc7c0::Function, BlockHeapbdc7c0, BlockHeapbdc7c0::Unk_00, BlockHeapbdc7c0::Unk_01, BlockHeapbdc7c0::BlockFree, data, count, a_block, a_size: GUESS(low); placeholder names
 // kElementSize: GUESS(low) STANDIN; placeholder names
 #pragma once

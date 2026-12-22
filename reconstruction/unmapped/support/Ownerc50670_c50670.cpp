@@ -13,7 +13,7 @@ namespace
 }
 
 // guess: when the flag is set, asks the first helper for a value, passes it with the flag and the
-// argument to the second helper, then advances the cursor to the next multiple of 4.
+// argument to the second helper, then rounds the cursor up to a multiple of 4.
 void Ownerc50670::Function(std::uint8_t a_flag, std::uint32_t a_arg, std::uint64_t* a_cursor)
 {
     if (a_flag) {

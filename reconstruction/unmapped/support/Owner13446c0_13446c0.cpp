@@ -3,7 +3,7 @@
 // Code origin: Stamped as a twin of 0x12f7940 (unmapped/support/Owner12f7940_12f7940): source copied, names replaced by placeholders.
 // 0x13446c0 Owner13446c0::Function13446c0
 // Adapted bodies: none.
-// CI hash: 0x13446c0 ?Function13446c0@Owner13446c0@@SA?AUResult13446c0@@PEAX000H0@Z
+// CI hash: 0x13446c0 ?Function13446c0@Owner13446c0@@SA?AUResult13446c0@@PEAX00H0@Z
 #include "Owner13446c0_13446c0.h"
 
 #include <new>

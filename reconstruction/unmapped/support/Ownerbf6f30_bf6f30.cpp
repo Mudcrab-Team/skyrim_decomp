@@ -6,7 +6,7 @@
 // CI hash: 0xbf6f30 ?Functionbf6f30@Ownerbf6f30@@QEAAXPEAV1@_K@Z
 #include "Ownerbf6f30_bf6f30.h"
 
-// guess: calls the first callee with the given object and key unless the given object is this, then returns the second callee's result for the key.
+// guess: calls the first callee with the given object and key unless the given object is this, then passes the key on to the second callee.
 void Ownerbf6f30::Functionbf6f30(Ownerbf6f30* a_other, std::uint64_t a_key)
 {
     if (this != a_other)
