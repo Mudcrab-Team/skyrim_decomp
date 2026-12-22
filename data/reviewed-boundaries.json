@@ -17,7 +17,6 @@
   {"rva": "0x6af1d0", "size": 20, "basis": "decode"},
   {"rva": "0x6af1f0", "size": 20, "basis": "decode"},
   {"rva": "0x6af210", "size": 20, "basis": "decode"},
-  {"rva": "0x6b4a30", "size": 1149, "basis": "unwind"},
   {"rva": "0x6b5500", "size": 17, "basis": "decode"},
   {"rva": "0x6ca4a0", "size": 17, "basis": "decode"},
   {"rva": "0x6cb820", "size": 19, "basis": "decode"},

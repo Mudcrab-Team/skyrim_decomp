@@ -9309,12 +9309,6 @@
     "size": 648
    }
   },
-  "0x6b4a30": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 1093
-   }
-  },
   "0x6b4ec0": {
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
@@ -9362,6 +9356,11 @@
     "name": "ActorState::Func13_14060EBF0",
     "prototype": "void (ActorState*)",
     "size": 29
+   }
+  },
+  "0x6b5b00": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)"
    }
   }
  }

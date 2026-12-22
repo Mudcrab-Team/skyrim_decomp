@@ -284,6 +284,8 @@ def reviewed_boundaries(root):
         data = json.loads((Path(root) / REVIEWED).read_text(encoding='utf-8'))
     except FileNotFoundError:
         return {}
+    if data['build_id'] != contrib.target_manifest(root)['build_id']:
+        raise ValueError(f'{REVIEWED} is for another build')
     return {int(row['rva'], 16): row['size'] for row in data['functions']}
 
 

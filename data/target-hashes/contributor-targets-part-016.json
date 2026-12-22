@@ -1,12 +1,6 @@
 {
   "functions": [
     {
-      "rva": 22033936,
-      "size": 1166,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
       "rva": 22035104,
       "size": 536,
       "extent_source": "local-function-table",
@@ -18234,6 +18228,12 @@
     },
     {
       "rva": 24753184,
+      "size": 189,
+      "extent_source": "local-function-table",
+      "on_demand": true
+    },
+    {
+      "rva": 24753376,
       "size": 189,
       "extent_source": "local-function-table",
       "on_demand": true

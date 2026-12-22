@@ -1,13 +1,6 @@
 {
   "functions": [
     {
-      "rva": 8258656,
-      "size": 321,
-      "extent_source": "local-function-table",
-      "class": "BeamProjectile",
-      "window": true
-    },
-    {
       "rva": 8259328,
       "size": 223,
       "extent_source": "local-function-table",
@@ -18485,6 +18478,12 @@
     {
       "rva": 9920416,
       "size": 27,
+      "extent_source": "local-function-table",
+      "on_demand": true
+    },
+    {
+      "rva": 9920448,
+      "size": 35,
       "extent_source": "local-function-table",
       "on_demand": true
     }

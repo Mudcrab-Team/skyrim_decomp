@@ -1,11 +1,5 @@
 {
  "facts": {
-  "0x92c660": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 441
-   }
-  },
   "0x92c820": {
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
@@ -9466,6 +9460,13 @@
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
     "name": "BSScript__NativeFunction1_BSScript__StaticFunctionTag_void_float_::MarshallAndDispatch",
     "size": 338
+   }
+  },
+  "0xa2c240": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "BSScript__NativeFunction1_BSScript__StaticFunctionTag_void_Actor__::MarshallAndDispatch",
+    "size": 492
    }
   }
  }

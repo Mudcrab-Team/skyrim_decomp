@@ -5677,12 +5677,6 @@
       "window": true
     },
     {
-      "rva": 7031344,
-      "size": 1149,
-      "extent_source": "reviewed-boundary",
-      "on_demand": true
-    },
-    {
       "rva": 7032512,
       "size": 542,
       "extent_source": "local-function-table",
@@ -18610,6 +18604,13 @@
     {
       "rva": 8257504,
       "size": 816,
+      "extent_source": "local-function-table",
+      "class": "BeamProjectile",
+      "window": true
+    },
+    {
+      "rva": 8258656,
+      "size": 321,
       "extent_source": "local-function-table",
       "class": "BeamProjectile",
       "window": true
