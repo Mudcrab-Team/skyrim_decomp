@@ -263,11 +263,12 @@ class EarlierDraftBindTests(unittest.TestCase):
     tearDown = BindTests.tearDown
     write_task = BindTests.write_task
 
-    def compare_drafts(self, person_hint=None):
+    def compare_drafts(self, person_hint=None, rebind=False):
         """Bind a shifted first draft, then the right one, the way `compare` does; the second bind's map.
 
         In the first draft the alignment pairs the counter's name with the base's address, so that
-        address is derived for it. `person_hint` is written over the derived hint between the two.
+        address is derived for it. `person_hint` is written over the derived hint between the two,
+        and with `rebind` applied to the first draft at once, as `contrib.py bind` does.
         """
         import contrib
         pack = self.root / 'packs' / 'p' / 'pack.json'
@@ -291,6 +292,8 @@ class EarlierDraftBindTests(unittest.TestCase):
                 if person_hint is not None:
                     path = self.task_dir / bind.HINTS
                     path.write_text(json.dumps(dict(json.loads(path.read_text()), **{fx.COUNTER: person_hint})))
+                    if rebind:
+                        contrib.bind_attempt(self.root, self.task_dir, out, self.root / 'image', 'unused')
         return json.loads((self.task_dir / 'symbols.json').read_text())['symbols']
 
     def test_an_address_derived_for_an_earlier_draft_does_not_bind_a_later_one(self):
@@ -303,8 +306,12 @@ class EarlierDraftBindTests(unittest.TestCase):
 
     def test_a_hint_a_person_wrote_over_a_derived_one_is_kept(self):
         # Wrong on purpose: a person's statement is applied and shown, never replaced.
-        symbols = self.compare_drafts(person_hint=hex(fx.LAYOUT[fx.CALLEE]))
-        self.assertEqual(symbols[fx.COUNTER]['rva'], fx.LAYOUT[fx.CALLEE])
+        for rebind in (False, True):
+            with self.subTest(rebind=rebind):
+                self.tearDown()
+                self.setUp()
+                symbols = self.compare_drafts(person_hint=hex(fx.LAYOUT[fx.CALLEE]), rebind=rebind)
+                self.assertEqual(symbols[fx.COUNTER]['rva'], fx.LAYOUT[fx.CALLEE])
 
 
 # Listings in the pack format, written by hand for these tests (no tool or game output).
