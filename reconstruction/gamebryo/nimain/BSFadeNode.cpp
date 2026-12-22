@@ -4,6 +4,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // Adapted bodies: TestBit matches momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 (CC0-1.0).
+// TestBit: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422
 // 0x106b550 BSFadeNode::UpdateCollisionObject
 // 0x14e5a20 BSFadeNode::ctor
@@ -31,6 +32,7 @@ void BSFadeNode::Function14e6a10(std::uint8_t a_value)
     unk153 |= a_value & 0x0f;
 }
 
+// Test one bit of a flags word.
 static inline bool TestBit(std::uint32_t a_flags, std::uint32_t a_bit)
 {
     return ((a_flags >> a_bit) & 1) != 0;

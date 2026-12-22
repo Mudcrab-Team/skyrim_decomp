@@ -113,6 +113,7 @@ struct BSFixedString
     const char* data;  // 00
 };
 
+// TextureListCriticalSection, g_textureListLock, g_textureListHead, g_textureListTail, TexturePointer, isStatic, isDirect, isPersistent: GUESS(low)
 // Texture list globals (shared by every unit that links textures); declared here, defined by the image.
 class NiTexture;
 struct TextureListCriticalSection;

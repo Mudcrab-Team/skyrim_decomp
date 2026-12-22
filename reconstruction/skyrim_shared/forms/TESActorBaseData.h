@@ -79,6 +79,7 @@ struct FactionRankArray
 		}
 	}
 
+	// iterator, begin, end: GUESS(low); a checked array iterator, null for an empty array
 	struct iterator
 	{
 		FACTION_RANK* ptr;

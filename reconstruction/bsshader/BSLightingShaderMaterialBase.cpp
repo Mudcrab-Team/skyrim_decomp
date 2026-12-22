@@ -77,6 +77,7 @@ void BSLightingShaderMaterialBase::LoadBinary(NiStream& a_stream)
 // constructor: GUESS(low)
 BSLightingShaderMaterialBase::BSLightingShaderMaterialBase() {}
 
+// Drop the textures; the members then release their own references.
 BSLightingShaderMaterialBase::~BSLightingShaderMaterialBase()
 {
 	ClearTextures();

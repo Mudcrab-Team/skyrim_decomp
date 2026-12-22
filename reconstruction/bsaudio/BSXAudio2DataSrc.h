@@ -4,7 +4,7 @@
 // Declarations derived from powerof3/CommonLibSSE are GPL-3.0 (its licence).
 // BSXAudio2DataSrc, BSXAudio2DataSrc::~BSXAudio2DataSrc: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0) EXE_RTTI
 // BSAudioDataSrc_VBSXAudio2DataSrc: STANDIN EXE_RTTI
-// BSAudioDataSrc_VBSXAudio2DataSrc::~BSAudioDataSrc_VBSXAudio2DataSrc, unknown08, unknown18, formatTag, pad22, sampleRate, unknown28, blockAlign, bitsPerSample, unknown30, field38, unknown3C, field40, unknown44, field48, field4C, unknown50, field64, unknown68, field6C, field70, field74, flags78, unknown7C, packetSizes, unknownB0, TestBitcdc0f0, Functioncdc0f0, Functioncdc210, Functioncdc240, Functioncdc2b0: GUESS(low)
+// BSAudioDataSrc_VBSXAudio2DataSrc::~BSAudioDataSrc_VBSXAudio2DataSrc, unknown08, unknown18, formatTag, channels, sampleRate, unknown28, blockAlign, bitsPerSample, unknown30, field38, unknown3C, field40, unknown44, field48, field4C, unknown50, field64, unknown68, field6C, field70, field74, flags78, unknown7C, packetSizes, unknownB0, TestBitcdc0f0, Functioncdc0f0, Functioncdc210, Functioncdc240, Functioncdc2b0: GUESS(low)
 // BSXAudio2DataSrc::MillisecondsToSamples: CRASHLOGGER_PDB(59818@2026.10.24) SYMBOLS(tesv-2013-map)
 #pragma once
 
@@ -38,7 +38,7 @@ public:
 
     std::uint8_t unknown18[0x8];  // 18
     std::uint16_t formatTag;  // 20
-    std::uint16_t pad22;  // 22
+    std::uint16_t channels;  // 22
     std::uint32_t sampleRate;  // 24
     std::uint32_t unknown28;  // 28
     std::uint16_t blockAlign;  // 2C

@@ -8,8 +8,11 @@
 // 0xeadd20 NiFile::size
 // 0xeadc50 NiFile::seek
 // CI hash: 0xeadc50 ?seek@NiFile@@UEAAXHH@Z
+// 0xeadff0 NiFile::WriteBytes
+// CI hash: 0xeadff0 ?WriteBytes@NiFile@@QEAAIPEBXI@Z
 #include "NiFile.h"
 #include <cstddef>
+#include <cstring>
 
 // ftell, fseek, fwrite: GUESS(low); C runtime calls the listing makes, declared here without the C library header;
 // the compare binds each call by position.
@@ -79,4 +82,36 @@ void NiFile::seek(std::int32_t a_offset, std::int32_t a_whence)
         total = static_cast<std::uint32_t>(ftell(file));
         unknown08 = total;
     }
+}
+
+// Copy into the write buffer, flushing it when full; a remainder larger than the buffer goes straight to the file.
+std::uint32_t NiFile::WriteBytes(const void* a_buffer, std::uint32_t a_bytes)
+{
+    if (!good44) {
+        return 0;
+    }
+
+    std::uint32_t written = 0;
+    const std::uint32_t space = bufferAllocSize - pos;
+    if (a_bytes > space) {
+        if (space != 0) {
+            std::memcpy(buffer + pos, a_buffer, space);
+            a_buffer = static_cast<const char*>(a_buffer) + space;
+            a_bytes -= space;
+            pos = bufferAllocSize;
+            written = space;
+        }
+
+        if (!FlushBuffer()) {
+            return 0;
+        }
+
+        if (a_bytes >= bufferAllocSize) {
+            return written + static_cast<std::uint32_t>(fwrite(a_buffer, 1, a_bytes, file));
+        }
+    }
+
+    std::memcpy(buffer + pos, a_buffer, a_bytes);
+    pos += a_bytes;
+    return written + a_bytes;
 }

@@ -62,6 +62,7 @@ void BSXAudio2DataSrc::Functioncdc2b0(std::uint32_t* a_samples) const
     }
 }
 
+// Return the start and end sample of the play region for the source's format.
 void BSXAudio2DataSrc::Functioncdc0f0(std::uint32_t* a_outStart, std::uint32_t* a_outEnd) const
 {
     switch (formatTag) {
@@ -79,7 +80,7 @@ void BSXAudio2DataSrc::Functioncdc0f0(std::uint32_t* a_outStart, std::uint32_t* 
                 end = field64 / blockAlign;
                 break;
             case 0x0161:
-                end = (packetSizes[field6C - 1] << 3) / (bitsPerSample * pad22);
+                end = (packetSizes[field6C - 1] << 3) / (bitsPerSample * channels);
                 break;
             case 0x0166:
                 end = field38;

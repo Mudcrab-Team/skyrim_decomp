@@ -10,7 +10,7 @@
 // BSFadeNode::SetCollisionState (address 0x106b870): STANDIN GUESS(low); a non-virtual helper taking the value by reference
 // BSFadeNode::Function14e6a10: GUESS(low); placeholder name for the compared setter of the low nibble of unk153
 // BSFadeNode::InitRuntimeData (address 0x14e5eb0): STANDIN GUESS(low); a non-virtual helper called at the end of the constructor
-// BSFadeNode::Function14e68f0, NiAVObjectState, NiCameraView, TestBit, g_lodMultipliers, g_fadeMult, lodAdjust, worldTranslate, flags: GUESS(low)
+// BSFadeNode::Function14e68f0, NiAVObjectState, NiCameraView, g_lodMultipliers, g_fadeMult, lodAdjust, worldTranslate, flags: GUESS(low)
 #pragma once
 
 #include <cstdint>

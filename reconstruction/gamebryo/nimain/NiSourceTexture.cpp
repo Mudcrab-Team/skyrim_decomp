@@ -4,12 +4,13 @@
 // Adapted bodies: none
 // 0xef3500 NiSourceTexture::Unk_25
 // 0xef3520 NiSourceTexture::Unk_26
-// CrashLogger names 0xef3c00 for the base NiTexture constructor, which is inlined into this one.
+// NiTexture::NiTexture: CRASHLOGGER_PDB(59818@2026.10.24); recorded at 0xef3c00, because the base constructor is inlined into this one
 // 0xef3c00 NiSourceTexture::NiSourceTexture
 // CI hash: 0xef3c00 ??0NiSourceTexture@@QEAA@XZ
 // Cookbook: 0xef3c00 31
 #include "NiSourceTexture.h"
 
+// LookupRendererTexture, UpdateRendererTexture: STANDIN GUESS(low); names invented
 std::uint64_t LookupRendererTexture(TextureLookupState* a_state, BSGraphicsTexture* a_texture);
 std::uint64_t UpdateRendererTexture(TextureLookupState* a_state, BSGraphicsTexture* a_texture);
 
@@ -31,6 +32,7 @@ std::uint64_t NiSourceTexture::Unk_26()
     return 0;
 }
 
+// Start as a persistent texture that is neither static nor direct.
 NiSourceTexture::NiSourceTexture()
 {
     flags.isStatic = 0;

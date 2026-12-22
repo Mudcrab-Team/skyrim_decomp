@@ -2,7 +2,9 @@
 // Code origin: original reconstruction from the pinned image listing; adapted bodies: none.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // FlameProjectile: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
-// ProjectileNode7ec670::Function404e40, g_zeroPoint331c458, sub_14073F8F0, sub_140801510: GUESS(low)
+// ProjectileNode7ec670, ProjectileNode7ec670::Function404e40, g_zeroPoint331c458: GUESS(low)
+// FlameProjectile::sub_14073F8F0, FlameProjectile::sub_140752D40: CRASHLOGGER_PDB(59818@2026.10.24); database placeholder names
+// Get3D2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 #include <cstdint>
 #include <cstddef>
@@ -16,7 +18,7 @@ template<class T> class BSTEventSink { public: virtual ~BSTEventSink(); virtual 
 class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder(); virtual void Unk01(); };
 struct NiPoint3 { float x,y,z; };
 struct NiTransform { float rotate[3][3]; NiPoint3 translate; float scale; };
-// The origin point, read by the list at 0x7ec670.
+// The origin point.
 extern const NiPoint3 g_zeroPoint331c458;
 class ProjectileNode7ec670 { public: void Function404e40(const NiPoint3& a_velocity, bool a_arg2); };
 struct OBJ_REFR { TESBoundObject* objectReference; NiPoint3 angle,location; };
@@ -26,8 +28,7 @@ struct ReferenceExtraDataList { BaseExtraList data; std::uint32_t threadID,lock;
 class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventSink<BSAnimationGraphEvent>, public IAnimationGraphManagerHolder {
 public:
  virtual ~TESObjectREFR();
- // unk3B, unk6F: GUESS(low); unk3B to unk6F are placeholder virtual slots so that Get3D sits at
- // vtable offset 0x380, which the listing at 0x7ec670 calls through with only this.
+ // unk3B, unk6F: GUESS(low); unk3B to unk6F are placeholder virtual slots that put Get3D2 at slot 0x70
  virtual void unk3B();
  virtual void unk3C();
  virtual void unk3D();
@@ -81,7 +82,7 @@ public:
  virtual void unk6D();
  virtual void unk6E();
  virtual void unk6F();
- virtual ProjectileNode7ec670* Get3D();  // slot 0x70
+ virtual ProjectileNode7ec670* Get3D2();  // slot 0x70
  OBJ_REFR data; void* parentCell; void* loadedData; ReferenceExtraDataList extraList;
  std::uint64_t unk90; std::uint16_t refScale; std::int8_t modelState; bool preDestroyed;
 };
@@ -111,10 +112,8 @@ class FlameProjectile : public Projectile {
 public:
  FlameProjectile(); virtual ~FlameProjectile(); virtual std::uint8_t Slot164() const;
  void LoadGame(BGSLoadFormBuffer*); void SaveGame(BGSSaveFormBuffer*);
- // FlameProjectile::sub_14073F8F0: GUESS(low); the body at RVA 0x7ec670
- // FlameProjectile::sub_140801510: GUESS(low); the tail-callee at RVA 0x801510
  void sub_14073F8F0();
- void sub_140801510();
+ void sub_140752D40();  // callee at 0x801510
  union { void* runtimeTimers; struct { std::uint32_t expirationTimer,coneAngle; } timers; };
 };
 static_assert(sizeof(FlameProjectile)==0x1E8,"AE flame projectile size");

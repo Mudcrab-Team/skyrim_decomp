@@ -58,7 +58,7 @@ void BSProceduralLightningController::LoadBinary(NiStream& a_stream)
     for (std::size_t i = 9; i != 0; --i) {
         StreamReadSlot(a_stream);
     }
-    ReadStreamSubA(subA, a_stream);
+    ReadStreamSubA(&subA, a_stream);
     ReadStreamSubB(subB, a_stream);
     StreamReadSlot(a_stream);
 }
@@ -123,6 +123,7 @@ void BSProceduralLightningController::SendGeomEvent()
     geometryEvents.SendEvent(event);
 }
 
+// Set up empty lightning data with the default start point and room for 32 points.
 LightningDataffe000::LightningDataffe000()
     : unk00()
     , unk08(0)
@@ -138,23 +139,22 @@ LightningDataffe000::LightningDataffe000()
 {
 }
 
-// Functionffdb70: GUESS(low); its role is not established
+// Functionffdb70: GUESS(low); evaluates interpolators 2 to 4 at a_time into the three 16-bit values of subA
 void BSProceduralLightningController::Functionffdb70(float a_time)
 {
-    using InterpFn = void (*)(NiInterpolator*, float, std::uint32_t, float*);
     if (interpolators[2]) {
-        float out = 0.0f;
-        (*reinterpret_cast<InterpFn**>(interpolators[2]))[0x148 / 8](interpolators[2], a_time, 0, &out);
-        reinterpret_cast<std::int16_t*>(subA)[0] = static_cast<std::int16_t>(static_cast<std::int32_t>(out));
+        float value = 0.0f;
+        interpolators[2]->Update5(a_time, nullptr, value);
+        subA.unk00 = static_cast<std::int16_t>(static_cast<std::int32_t>(value));
     }
     if (interpolators[3]) {
-        float out = 0.0f;
-        (*reinterpret_cast<InterpFn**>(interpolators[3]))[0x148 / 8](interpolators[3], a_time, 0, &out);
-        reinterpret_cast<std::int16_t*>(subA)[1] = static_cast<std::int16_t>(static_cast<std::int32_t>(out));
+        float value = 0.0f;
+        interpolators[3]->Update5(a_time, nullptr, value);
+        subA.unk02 = static_cast<std::int16_t>(static_cast<std::int32_t>(value));
     }
     if (interpolators[4]) {
-        float out = 0.0f;
-        (*reinterpret_cast<InterpFn**>(interpolators[4]))[0x148 / 8](interpolators[4], a_time, 0, &out);
-        reinterpret_cast<std::int16_t*>(subA)[2] = static_cast<std::int16_t>(static_cast<std::int32_t>(out));
+        float value = 0.0f;
+        interpolators[4]->Update5(a_time, nullptr, value);
+        subA.unk04 = static_cast<std::int16_t>(static_cast<std::int32_t>(value));
     }
 }

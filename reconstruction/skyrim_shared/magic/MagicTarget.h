@@ -1,48 +1,34 @@
 // Source exposure: mixed (names and declarations from community headers; pinned-image observations; CrashLogger PDB names).
-// Code origin: original; target observations and community/PDB declarations. GetTargetStatsObject, IsInvulnerable, MagicTargetIsActor from community declarations; HasMagicEffect reconstructed from the pinned image listing.
+// Code origin: original; target observations and community/PDB declarations.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // MagicTarget: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // MagicTarget::GetTargetStatsObject, MagicTarget::IsInvulnerable, MagicTarget::MagicTargetIsActor, MagicTarget::GetActiveEffectList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MagicTarget::sub_140552840: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESObjectREFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// MagicTarget::Function5d14f0: GUESS(low)
-// TargetEffect, TargetEffectNode, EffectVisitor, Sub140552840Visitor, unknown08: GUESS(low)
-// TargetEffect::GetBaseObject: GUESS(low); the active-effect node carries the effect base pointer the compared loop reads
-// TargetEffect::Function5bb3b0: GUESS(low); the 0x5d0db0 body calls the effect's own slot with one flag
-// TargetEffect::Function5bb090, TargetEffect::Function5bb0a0: GUESS(low); the two callees the 0x5d1930 body reaches
-// TargetEffect::field7C, Function5d0db0: GUESS(low); placeholder name for the flag word the body tests
+// MagicTarget::DispelEffectsFromItem, TargetEffect::Dispel: CRASHLOGGER_PDB(59818@2026.10.24); the database adds an address suffix to the first
+// TargetEffect, TargetEffectNode, EffectVisitor, Sub140552840Visitor, unknown08, field58, field7C: GUESS(low); TargetEffect is a partial view of ActiveEffect
+// MagicTarget::Function5d1930, TargetEffect::Function5bb090, TargetEffect::Function5bb0a0: GUESS(low)
 #pragma once
 
 #include <cstdint>
 #include <cstddef>
 
-class EffectSetting;
 class TESObjectREFR;
-class TESForm;
-class ExtraDataList;
-class EnchantmentItem;
 
 // Partial layout: only the pointer members the reconstructed bodies read.
 class TargetEffect
 {
 public:
-    // TargetEffect::GetBaseObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); bound at 0x5bb090
-    const EffectSetting* GetBaseObject() const noexcept;
-    void Function5bb3b0(bool a_flag);
+    void Dispel(bool a_flag);
     void* Function5bb090();
     float Function5bb0a0();
 
-    std::uint8_t unknown00[0x40]; // 00
-    void* field40;               // 40
-    std::uint8_t unknown48[0x10]; // 48
+    std::uint8_t unknown00[0x58]; // 00
     void* field58;               // 58
     std::uint8_t unknown60[0x1C]; // 60
     std::uint32_t field7C;       // 7C
-    std::uint32_t unknown80;     // 80
-    std::uint16_t field84;       // 84
 };
 static_assert(offsetof(TargetEffect, field7C) == 0x7C, "TargetEffect flags offset");
-static_assert(offsetof(TargetEffect, field84) == 0x84, "TargetEffect match word offset");
 
 struct TargetEffectNode
 {
@@ -70,10 +56,7 @@ public:
     virtual TargetEffectNode* GetActiveEffectList();
 
     void sub_140552840(void* arg1, const std::uint32_t& arg2, void* arg3, void* arg4, std::uint32_t arg5);
-    bool HasMagicEffect(EffectSetting* a_effect);
-
-    bool Function5d14f0(std::uint32_t a_unk);
-    void Function5d0db0(void* a_item, bool a_flag);
+    void DispelEffectsFromItem(void* a_item, bool a_flag);
     float Function5d1930(void* a_item);
 
     // TODO members: replace part of the padding with the members the bodies read,

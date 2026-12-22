@@ -9,7 +9,7 @@
 // BSProceduralLightningController::GetInterpolator, BSProceduralLightningController::GetInterpolatorID, BSProceduralLightningController::TargetIsRequiredType, BSProceduralLightningController::LoadBinary, BSProceduralLightningController::InterpolatorIsCorrectType, BSProceduralLightningController::RegisterStreamables, BSProceduralLightningController::IsEqual: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // NiInterpolator, NiStream, NiRTTI: STANDIN COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // 0xffd860 BSProceduralLightningController::Functionffd860
-// LightningDataffe000, LightningArrayBase, LightningArrayStorage, LightningArray, g_lightningX, g_lightningY, g_lightningZ, LightningArraysffe140, Release: GUESS(low)
+// LightningDataffe000, LightningArrayBase, LightningArrayStorage, LightningArray, g_lightningX, g_lightningY, g_lightningZ, LightningPointffe000, RefPtrffe000, Release: GUESS(low)
 // GeometryEventSource, BSProceduralGeomEvent: GUESS(low) STANDIN; the event the generated source type names
 // IAllocatorFunctor, LightningArrayFunctor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
@@ -31,6 +31,9 @@ public:
     // parent: OBSERVED
     const NiRTTI* parent;
 };
+
+// NiObjectNET: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+class NiObjectNET;
 
 // NiInterpolator: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Only the vtable slots the compared code calls are named: slot 0x10 is GetRTTI, slot 0x18 is the
@@ -74,6 +77,21 @@ public:
     virtual void unk1B();
     // IsEqual: OBSERVED
     virtual bool IsEqual(NiInterpolator* a_object);
+    // unk1D through unk24: GUESS(low)
+    virtual void unk1D();
+    virtual void unk1E();
+    virtual void unk1F();
+    virtual void unk20();
+    virtual void unk21();
+    virtual void unk22();
+    virtual void unk23();
+    virtual void unk24();
+    // Update1 through Update5: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slots 0x25 to 0x29, one per value type. Only the float one is called here.
+    virtual void Update1();
+    virtual void Update2();
+    virtual void Update3();
+    virtual void Update4();
+    virtual bool Update5(float a_time, NiObjectNET* a_interpTarget, float& a_value);
 };
 
 // Helpers the compared code calls directly. Each takes the object pointer as its first argument,
@@ -101,6 +119,15 @@ extern float g_lightningY;
 extern float g_lightningZ;
 
 class BSDynamicTriShape;
+
+// LightningCounts, unk00, unk02, unk04, unk06: GUESS(low); three 16-bit values Functionffdb70 sets from interpolators 2 to 4
+struct LightningCounts
+{
+    std::int16_t unk00;
+    std::int16_t unk02;
+    std::int16_t unk04;
+    std::int16_t unk06;
+};
 
 struct BSProceduralGeomEvent {
     BSDynamicTriShape* geometry;
@@ -164,7 +191,7 @@ public:
     // interpolators: GUESS(low); nine entries read by index and compared one by one
     NiInterpolator* interpolators[9];
     // subA: GUESS(low); sub-object passed by address
-    std::uint8_t subA[0x8];
+    LightningCounts subA;
     // subB: GUESS(low); sub-object passed by address
     std::uint8_t subB[0x38];
 };
@@ -231,16 +258,6 @@ public:
         }
     }
 };
-
-struct LightningArraysffe140
-{
-    ~LightningArraysffe140();
-
-    LightningArray<std::uint8_t> arr00;
-    LightningArray<std::uint8_t> arr18;
-    LightningArray<std::uint8_t> arr30;
-};
-static_assert(sizeof(LightningArraysffe140) == 0x48, "LightningArraysffe140 size");
 
 struct LightningPointffe000
 {

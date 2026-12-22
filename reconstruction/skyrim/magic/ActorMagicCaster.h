@@ -25,6 +25,8 @@
 // ActorCastFlags, ActorCastFlags::all, ActorCastFlags::low: GUESS(low); the flags dword at +0xF8, read as a dword in three functions and as its low byte in GetIsDualCasting
 // ActorMagicCaster::PlaySpellSound: GUESS(low); the callee at RVA 0x5cd990 that PrepareSound tail-calls with the resolved spell
 // ActorMagicCaster::StartCast: GUESS(low); the callee at RVA 0x5cda50 that Cast tail-calls with true
+// SoundName5c15e0, Function5c12a0, Function5caca0: GUESS(low); names invented for this unit
+// vslot_60, vslot_68, vslot_70, vslot_78, vslot_80, vslot_88, vslot_90, vslot_98, vslot_A0: GUESS(low); virtual slots named by their vtable offset
 #pragma once
 
 #include <cstdint>

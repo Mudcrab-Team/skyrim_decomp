@@ -1,5 +1,5 @@
 // Source exposure: mixed (Skyrim binary analysis, community declarations, fo4-private reconstruction; CrashLogger PDB names; sibling decompilation code; sibling symbol-file names).
-// Code origin: original local binary analysis and sibling declarations for this branch's additions; ReleaseWeatherOverride adapted from fo4-private; ClearReferenceEffects original reconstruction from the pinned image listing.
+// Code origin: Function4115b0 original reconstruction from the pinned image listing; ReleaseWeatherOverride adapted from fo4-private; ClearReferenceEffects original reconstruction from the pinned image listing.
 // Licence: fo4-private reused with author permission conditional on anonymity (awarebayes, 2026-11-14).
 // Sky: SIBLING(fo4-private@1b765c70, author-permission)
 // ReleaseWeatherOverride: SIBLING(fo4-private@1b765c70, author-permission)
@@ -7,7 +7,8 @@
 // ClearReferenceEffects: SYMBOLS(fo4-pdb)
 // currentReferenceEffect, lastReferenceEffect, ReferenceEffect, ReferenceEffectController: CRASHLOGGER_PDB(59818@2026.10.24)
 // Padding and incomplete declarations: STANDIN GUESS(low); no complete-layout or behaviour claim.
-// SkyClimate4115b0, SkyClimate4115b0::sunriseBegin, SkyClimate4115b0::sunsetEnd, Sky::currentClimate, Sky::currentGameHour, Sky::Function4115b0: GUESS(low); resolved from 0x4115b0 listing
+// SkyClimate4115b0, SkyClimate4115b0::sunriseBegin, SkyClimate4115b0::sunsetEnd, Sky::Function4115b0: GUESS(low)
+// Sky::currentClimate, Sky::currentGameHour: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Sibling source: fo4-private@1b765c70 src/Shared/Sky/Sky.cpp:129
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 #pragma once

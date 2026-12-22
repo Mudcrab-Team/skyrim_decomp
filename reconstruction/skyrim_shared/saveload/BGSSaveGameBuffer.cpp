@@ -26,8 +26,8 @@
 #include <cstring>
 #include <intrin.h>
 
-// Returns one buffer's storage to the memory manager. noexcept: the inlined body keeps its own
-// terminate exception state, the shape the destructors below were built with.
+// ReleaseMemory: GUESS(low); returns one buffer's storage to the memory manager.
+// noexcept: the exception data of 0x63a250 has one state, whose action is terminate, over this helper's calls.
 static inline void ReleaseMemory(void* a_memory) noexcept
 {
     if (g_memoryManagerState != 2)
@@ -55,9 +55,9 @@ void BGSSaveGameBuffer::SaveBlock16()
     ExpandBuffer(position + static_cast<std::uint32_t>(sizeof(block)));
     if (!gSaveManager639f80->skipPayload)
     {
-        // Unaligned SIMD load keeps the opaque sixteen-byte block as one value.
+        // The block is copied as one sixteen-byte value; the buffer position need not be aligned.
         const __m128 value = _mm_loadu_ps(&block.unk00);
-        // Unaligned SIMD store writes the block at the current position.
+        // Store it at the current position, which need not be aligned.
         _mm_storeu_ps(reinterpret_cast<float*>(static_cast<std::uint8_t*>(buffer) + position), value);
     }
     if (position + static_cast<std::uint32_t>(sizeof(block)) > bufferPosition)

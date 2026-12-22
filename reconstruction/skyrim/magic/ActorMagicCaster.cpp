@@ -19,6 +19,7 @@
 // CI hash: 0x5ca5e0 ?sub_14054C6B0@ActorMagicCaster@@QEAAXPEAVMagicItem@@PEAX_N@Z
 #include "ActorMagicCaster.h"
 
+// SoundName5c15e0, SoundNameSource5c15e0, QClassType, Singleton1544f0, Function1544f0, entry, slot0, slot1, slot2: STANDIN GUESS(low); names invented
 class SoundName5c15e0
 {
 public:

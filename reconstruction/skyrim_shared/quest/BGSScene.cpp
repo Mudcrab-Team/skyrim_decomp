@@ -3,8 +3,6 @@
 // Adapted bodies: none
 // 0x3aa560 BGSScene::~BGSScene
 
-// 0x3a9420 BGSScene::Function3a9420
-// CI hash: 0x3a9420 ?Function3a9420@BGSScene@@QEAAXXZ
 // 0x3a93c0 BGSScene::Function3a93c0
 // CI hash: 0x3a93c0 ?Function3a93c0@BGSScene@@QEAAX_N@Z
 // 0x3a7630 BGSScene::Function3a7630
@@ -21,6 +19,7 @@ BGSScene::BGSScene()
 {
 }
 
+// Visit the scene's actions until the visitor stops, and record that all were accepted.
 void BGSScene::Function3a92b0()
 {
     SceneActionVisitor visitor;
@@ -40,34 +39,7 @@ void BGSScene::Function3a92b0()
     }
 }
 
-void BGSScene::Function3a9420()
-{
-    if (actions.size == 0) {
-        return;
-    }
-
-    // The cursor keeps the end bound in a method argument, so the loop stays a plain
-    // pointer walk instead of being rewritten as a counted loop (cookbook rule 20).
-    struct Cursor
-    {
-        SceneAction3a92b0** p;
-
-        bool done(SceneAction3a92b0** a_end) const { return p == a_end; }
-    };
-
-    Cursor it{actions.data};
-    SceneAction3a92b0** end = actions.data + actions.size;
-    while (!it.done(end)) {
-        SceneAction3a92b0* action = it.p[0];
-        if (action) {
-            if (action->unk14 && !action->unk14b && action->GetType()) {
-                action->Activate(this);
-            }
-        }
-        ++it.p;
-    }
-}
-
+// Visit the scene's actors until the visitor stops.
 void BGSScene::Function3a93c0(bool a_flag)
 {
     SceneActorVisitor visitor;
@@ -83,6 +55,7 @@ void BGSScene::Function3a93c0(bool a_flag)
     }
 }
 
+// Report whether the flag a_bit is set for the actor Function3a9f60 returns.
 bool BGSScene::Function3a7630(std::uint32_t a_arg, std::uint32_t a_bit)
 {
     std::uint32_t value = Function3a9f60();
@@ -101,21 +74,19 @@ bool BGSScene::Function3a7630(std::uint32_t a_arg, std::uint32_t a_bit)
     return true;
 }
 
-// Function3ae110: GUESS(low); called for every element of the scene's second pointer array.
-void Function3ae110(void* a_element, BGSLoadFormBuffer* a_buf);  // 0x3ae110
-
+// Clear the running state of the scene, its actions and its phases.
 void BGSScene::Revert(BGSLoadFormBuffer* a_buf)
 {
     TESForm::Revert(a_buf);
-    unkB0 = 0;
+    isPlaying = 0;
     unkB1 = 0;
     unkBC = 0xFFFFFFFF;
     unkB2 = 0;
     for (std::uint32_t i = 0; i < actions.size; ++i) {
         actions.data[i]->unk0B(a_buf);
     }
-    for (std::uint32_t i = 0; i < unk20.size; ++i) {
-        Function3ae110(unk20.data[i], a_buf);
+    for (std::uint32_t i = 0; i < phases.size; ++i) {
+        phases.data[i]->Revert(a_buf);
     }
     unkB3 = 0;
     unkB4 = 0;

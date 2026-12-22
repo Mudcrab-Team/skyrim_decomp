@@ -5,7 +5,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiFile: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // NiFile::good: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiFile::seek, bufferAllocSize, bufferReadSize, pos, total, buffer: CRASHLOGGER_PDB(59818@2026.10.24)
+// NiFile::seek, NiFile::WriteBytes, NiFile::FlushBuffer, bufferAllocSize, bufferReadSize, pos, total, buffer: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
 #include <cstdint>
@@ -16,8 +16,11 @@ class NiFile : public NiBinaryStream
 public:
     virtual bool good() const;  // compared: 0xeaf5b0
     virtual std::uint32_t size() const;  // compared: 0xeadd20
-    // compared: 0xeadc50; vtable slot 2, which the target's NiBinaryStream vtable declares, so no override here: the stand-in base above declares only get_info
+    // compared: 0xeadc50. The real slot is 2, declared by NiBinaryStream; the stand-in base here lacks it, so this declaration does not claim a slot.
     virtual void seek(std::int32_t a_offset, std::int32_t a_whence);
+
+    bool FlushBuffer();  // callee at 0xeade30
+    std::uint32_t WriteBytes(const void* a_buffer, std::uint32_t a_bytes);  // compared: 0xeadff0
 
     std::uint32_t bufferAllocSize;  // 20
     std::uint32_t bufferReadSize;  // 24

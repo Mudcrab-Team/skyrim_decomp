@@ -11,12 +11,11 @@
 // SaveHeaderWords, NiStream::header: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiStream::saveLittleEndian: GUESS(low); the one-byte endian flag at 0x20C
 // NiStream::oStr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// g_unk1420CEDE4, g_unk1420CEDE8, g_acNifHeaderLine: GUESS(low); the version words and header line SaveHeader
-// references, bound by address (the text of the header line is not recovered)
+// g_acNifHeaderLine: STANDIN GUESS(low); the header line, whose text is not recovered
+// g_unk1420CEDE4, g_unk1420CEDE8: GUESS(low); the version words and header line SaveHeader
+// references, bound by address
 // unk01..unk0F, Unk_10: GUESS(low); placeholder vtable slots that put Unk_10 at slot 16 (offset 0x80), the slot Save1 calls
-// streamPtr2A0, unknown0C, unknown008, unknown100, unknown20C, unknown210, unknown2A8, unknown408, unknown61C: GUESS(low); the pointer at 0x2A0 that Save1 sets and clears; the 0x0C word and the unrecovered ranges otherwise
-// acFileName, acFilePath: GUESS(low); the two 0x104-byte save path buffers
-// loadError, acErrorText: GUESS(low); the error code and message a failed file open records
+// unknown0C, unkC4, unknown0D0, unknown100, unknown108, unk20D, unknown210, unknown2A8, unknown408, unknown410: GUESS(low); the unrecovered words and ranges
 // NiTLargeArray, NiTLargeArray::_data, NiTLargeArray::_capacity, NiTLargeArray::_freeIdx, NiTLargeArray::_size, NiTLargeArray::_growthSize: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiTLargeArray::SetEntryCount: GUESS(low); the out-of-line call that gives the table room for a count of entries
 // the complete destructor ??1NiStream: GUESS(low); declared only, bound by address through bind-hints.json
@@ -28,29 +27,6 @@
 class NiObject;
 
 class BSFixedString;
-
-// CriticalSection: GUESS(low) STANDIN; the Windows critical section the compared body locks.
-// EnterCriticalSection, LeaveCriticalSection: Windows API names.
-struct CriticalSection
-{
-    void* debugInfo;              // 00
-    std::int32_t lockCount;       // 08
-    std::int32_t recursionCount;  // 0C
-    void* owningThread;           // 10
-    void* lockSemaphore;          // 18
-    std::uint64_t spinCount;      // 20
-};
-static_assert(sizeof(CriticalSection) == 0x28, "CriticalSection size");
-
-extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CriticalSection* a_section);
-extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CriticalSection* a_section);
-
-// strcpy_s, strncpy_s: Windows CRT imports (api-ms-win-crt-string-l1-1-0.dll)
-extern "C" __declspec(dllimport) int strcpy_s(char* a_dest, std::size_t a_size, const char* a_src);
-extern "C" __declspec(dllimport) int strncpy_s(char* a_dest, std::size_t a_size, const char* a_src, std::size_t a_count);
-
-// g_streamLock: GUESS(low); the process-wide critical section the stream's load data is cleared under
-extern CriticalSection g_streamLock;
 
 // NiBinaryStream: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Another unit (bssystem/NiBinaryStream.h) holds a different partial view of this class; one shared
@@ -131,10 +107,8 @@ class NiTLargeArray
 public:
     virtual ~NiTLargeArray();  // 00
 
-    // SetEntryCount, RemoveAll: GUESS(low); the resize and clear calls the compared bodies make,
-    // both out of line in the image
+    // SetEntryCount: GUESS(low); the resize the compared body calls, out of line in the image
     void SetEntryCount(std::uint32_t a_count);
-    void RemoveAll();
 
     T* _data;                    // 08
     std::uint32_t _capacity;     // 10
@@ -164,12 +138,10 @@ public:
     virtual ~NiStream();  // compared: 0xee9550 (scalar deleting destructor; the listing calls the complete destructor)
 
     // unk01..unk0F: GUESS(low); placeholder slots, only their order matters
-    // unk01: slot 1 (offset 0x08), the load-from-a-stream slot 0xee4030 calls
-    virtual bool unk01(NiBinaryStream* a_stream);
+    virtual void unk01();
     virtual void unk02();
     virtual void unk03();
-    // unk04: GUESS(low); slot 4 (offset 0x20), the serialize-into-a-stream slot 0xee4280 calls
-    virtual bool unk04(NiBinaryStream& a_stream);
+    virtual void unk04();
     virtual void unk05();
     virtual void unk06();
     virtual void Unk_07();  // compared: 0xee4710
@@ -202,8 +174,7 @@ public:
     std::uint64_t unknown0F0;  // 0F0
     std::uint64_t unknown0F8;  // 0F8
     std::uint64_t unknown100;  // 100
-    // acFileName: GUESS(low); the 0x104-byte path buffer a save copies the requested name into.
-    char acFileName[0x104];  // 108
+    std::uint8_t unknown108[0x104];  // 108
 
     // saveLittleEndian: GUESS(low); the one-byte endian flag at 0x20C that SaveHeader writes and
     // hands back to the stream. The remaining bytes to 0x210 are unrecovered.
@@ -221,7 +192,7 @@ public:
     // oStr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the output stream Save1 sets
     // for the duration of the save
     NiBinaryStream* oStr;  // 2A0
-    // unknown2A8, unknown408, unknown61C: GUESS(low); the tail from 0x2A8 to the 0x620 size is not recovered,
+    // unknown2A8, unknown408, unknown410: GUESS(low); the tail from 0x2A8 to the 0x620 size is not recovered,
     // so each remaining slot is a typed unrecovered word at its observed offset.
     std::uint64_t unknown2A8;  // 2A8
     std::uint64_t unknown2B0;  // 2B0
@@ -268,11 +239,7 @@ public:
     std::uint64_t unknown3F8;  // 3F8
     std::uint64_t unknown400;  // 400
     std::uint64_t unknown408;  // 408
-    std::uint32_t loadError;  // 410
-    char acErrorText[0x104];  // 414
-    // acFilePath: GUESS(low); the 0x104-byte path buffer the save hands to the file factory.
-    char acFilePath[0x104];  // 518
-    std::uint32_t unknown61C;  // 61C
+    std::uint8_t unknown410[0x210];  // 410
 };
 static_assert(sizeof(NiStream) == 0x620, "NiStream size");
 
@@ -281,6 +248,6 @@ static_assert(sizeof(NiStream) == 0x620, "NiStream size");
 extern std::uint32_t g_unk1420CEDE4;
 extern std::uint32_t g_unk1420CEDE8;
 
-// g_acNifHeaderLine: GUESS(low); the NUL-terminated header line SaveHeader sends through
+// g_acNifHeaderLine: STANDIN GUESS(low); the NUL-terminated header line SaveHeader sends through
 // AdvanceChars, at 0x1a474e8. Its text is not recovered from the image.
 extern const char g_acNifHeaderLine[];

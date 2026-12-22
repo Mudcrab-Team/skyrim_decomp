@@ -3,9 +3,10 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSScene: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // BGSScene::~BGSScene: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// SceneAction3a92b0: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the slots the
-// listing calls (0x38 and 0x80) and the two flag bits at 0x14 are represented
-// SceneActionArray: GUESS(low); stand-in for the action array (data at 0x80, size at 0x90)
+// SceneAction3a92b0, GetType, actorID: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a partial view of BGSSceneAction
+// unk01, unk0B, unknown0C: GUESS(low); unk01 to unk0B are placeholder slots
+// phases, actors, actorFlags, actorProgressionFlags, actions, parentQuest, isPlaying: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Function3a93c0, Function3a92b0, Function3a7630, Function3a9f60, unknownA0, unkB1, unkBC, unknownC0: GUESS(low); placeholders named by address or offset
 // BGSScene::Revert: GUESS(low); the override of TESForm::Revert, which CrashLogger records with an address suffix
 #pragma once
 
@@ -30,38 +31,32 @@ public:
     virtual void unk09();       // 09
     virtual void unk0A();       // 0A
     virtual void unk0B(BGSLoadFormBuffer* a_buf);  // 0B
-    virtual void unk0C();       // 0C
-    virtual void unk0D();       // 0D
-    virtual void unk0E();       // 0E
-    virtual void unk0F();       // 0F
-    virtual void Activate(BGSScene* a_scene);  // 10 (offset 0x80)
 
     std::uint32_t actorID;         // 08
-    std::uint8_t  unknown0C[0x08]; // 0C
-    std::uint8_t  unk14 : 1;       // 14
-    std::uint8_t  unk14b : 1;      // 14, bit 1
+    std::uint8_t  unknown0C[0x0C]; // 0C
 };
 
-struct SceneActionArray
+// SceneArray: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a minimal BSTArray
+template <class T>
+struct SceneArray
 {
-    SceneAction3a92b0** data;      // 00
-    std::uint32_t    capacity;  // 08
-    std::uint32_t    unk0C;     // 0C
-    std::uint32_t    size;      // 10
-    std::uint32_t    unk14;     // 14
+    T*            data;       // 00
+    std::uint32_t capacity;   // 08
+    std::uint32_t unknown0C;  // 0C
+    std::uint32_t size;       // 10
+    std::uint32_t unknown14;  // 14
 };
+static_assert(sizeof(SceneArray<std::uint32_t>) == 0x18, "SceneArray size");
 
-struct SceneUint32Array
+// BGSScenePhase: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BGSScenePhase::Revert: CRASHLOGGER_PDB(59818@2026.10.24)
+class BGSScenePhase
 {
-    std::uint32_t* data;       // 00
-    std::uint32_t  capacity;   // 08
-    std::uint32_t  unknown0C;  // 0C
-    std::uint32_t  size;       // 10
-    std::uint32_t  unknown14;  // 14
+public:
+    void Revert(BGSLoadFormBuffer* a_buf);  // callee at 0x3ae110
 };
 
-// SceneActorVisitor, Visit: GUESS(low); Visit is the direct callee at 0x3a9630, and the
-// listing writes 0x10 bytes for the aggregate (scene at 0x00, flag at 0x08)
+// SceneActorVisitor, Visit: GUESS(low); handles one actor of the scene (callee at 0x3a9630)
 struct SceneActorVisitor
 {
     int Visit(std::uint32_t a_actorID);  // compared elsewhere: 0x3a9630
@@ -73,9 +68,7 @@ struct SceneActorVisitor
 // g_sceneFloat: GUESS(low); the global float at 0x1431E0310, which the scene code resets and recomputes
 extern float g_sceneFloat;
 
-// SceneActionVisitor, VisitAction: GUESS(low); VisitAction is the direct callee at 0x3a97a0,
-// and the listing at 0x3a92b0 writes 0x10 bytes for the aggregate (scene at 0x00, a scene
-// dword at 0x08, flag at 0x0C)
+// SceneActionVisitor, VisitAction: GUESS(low); handles one action of the scene (callee at 0x3a97a0)
 struct SceneActionVisitor
 {
     std::uint32_t VisitAction(SceneAction3a92b0* a_action);  // compared elsewhere: 0x3a97a0
@@ -92,20 +85,19 @@ public:
     virtual ~BGSScene();  // compared: 0x3aa560 (scalar deleting destructor); declared only, rule 18
     virtual void Revert(BGSLoadFormBuffer* a_buf) override;  // compared: 0x3a9170
 
-    void Function3a9420();               // compared: 0x3a9420
     void Function3a93c0(bool a_flag);    // compared: 0x3a93c0
     void Function3a92b0();               // compared: 0x3a92b0
     bool Function3a7630(std::uint32_t a_arg, std::uint32_t a_bit);  // compared: 0x3a7630
     std::uint32_t Function3a9f60();      // compared elsewhere: 0x3a9f60
 
-    SceneActionArray  unk20;           // 20
-    SceneUint32Array  actors;           // 38
-    SceneUint32Array  actorFlags;       // 50
-    std::uint8_t      unknown68[0x18];  // 68
-    SceneActionArray  actions;          // 80
+    SceneArray<BGSScenePhase*>     phases;                 // 20
+    SceneArray<std::uint32_t>      actors;                 // 38
+    SceneArray<std::uint32_t>      actorFlags;             // 50
+    SceneArray<std::uint32_t>      actorProgressionFlags;  // 68
+    SceneArray<SceneAction3a92b0*> actions;                // 80
     TESQuest*         parentQuest;      // 98
     std::uint8_t      unknownA0[0x10];  // A0
-    std::uint8_t      unkB0;            // B0
+    std::uint8_t      isPlaying;        // B0
     std::uint8_t      unkB1;            // B1
     std::uint8_t      unkB2;            // B2
     std::uint8_t      unkB3;            // B3

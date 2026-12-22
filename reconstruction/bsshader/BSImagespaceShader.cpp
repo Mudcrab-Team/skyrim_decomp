@@ -13,13 +13,14 @@
 // 0x15411e0 BSImagespaceShader::ResetSubRegionTarget
 // ResetSubRegionTarget: GUESS(low)
 // ISShaderInitA, ISShaderInitA::Initialize: STANDIN GUESS(low); the compared initialiser writes a tiny object that is not a BSImagespaceShader
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x1541630 ISShaderInitA::Initialize
 // 0x15410e0 BSImagespaceShader::Function15410e0
 // 0x1541d90 BSImagespaceShader::Function1541d90
 // CI hash: 0x1541d90 ?Function1541d90@BSImagespaceShader@@QEAAXAEBURefPtr1541d90@@@Z
 // 0x150ac20 BSImagespaceShader::GetShaderMacros
-// IAllocatorFunctor1541d90, ArrayAllocatorFunctor1541d90, AppendIndex1541d90: GUESS(low) STANDIN
+// IAllocatorFunctor1541d90, ArrayAllocatorFunctor1541d90: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); BSTArrayBase::IAllocatorFunctor and its array functor
+// AppendIndex1541d90, AddRefPtr1541d90: GUESS(low) STANDIN
 #include "BSImagespaceShader.h"
 #include <cstring>
 #include <intrin.h>
@@ -208,6 +209,7 @@ public:
 std::uint32_t AppendIndex1541d90(std::uint32_t* a_size, IAllocatorFunctor1541d90& a_allocator,
                                 std::uint32_t a_capacity, std::uint32_t a_elementSize);
 
+// Append one counted reference to the array.
 static inline void AddRefPtr1541d90(RefArray1541d90* a_array, const RefPtr1541d90& a_ptr)
 {
     std::uint32_t idx;
@@ -226,6 +228,7 @@ static inline void AddRefPtr1541d90(RefArray1541d90* a_array, const RefPtr1541d9
     }
 }
 
+// Add the object to the shader's array while it holds fewer than eight.
 void BSImagespaceShader::Function1541d90(const RefPtr1541d90& a_ptr)
 {
     if (array18.size < 8) {

@@ -1,4 +1,4 @@
-// Source exposure: mixed (local binary analysis and public names; CommonLibSSE-NG declarations; CrashLogger PDB names; community declarations).
+// Source exposure: mixed (local binary analysis and public names).
 // 0x150310 compared function
 // Origin: {"generator_family":"const-return","generator_version":"2","name_source":{"confidence":"medium","kind":"public","repository":"meh321/AddressLibraryDatabase","revision":"0379cb6fdaa0d68e69ef9ad1a2d39caa6611ac91","source":"meh321"},"template_digest":"df32415c55896040a11705484c0f0da5801925ec042c4cc3a23c954179756459"}
 // Adapted bodies: none. Body synthesized from the bounded leaf template.
@@ -7,9 +7,8 @@
 // IsValid: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // IsMagicItem: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // GetSpellType: CRASHLOGGER_PDB(59818@2026.10.24)
-// MagicItem::Function5d5420, Unk_00, Unk_64: GUESS(low); Unk_00 to Unk_64 are stand-in slots before the spell-type accessor
+// Unk_00..Unk_28, Unk_2A..Unk_52: GUESS(low); stand-in slots before the spell-type accessor
 // member, padding: GUESS(low); storage names invented for the measured member offset
-// member, padding, Effect, MagicItemTraversalFunctor, MagicItemCountTraversalFunctor, MagicItemFindFunctor, LocalFindFunctor, LocalCountFunctor, VisitEffectsCountHelper, Function151b40, Function151c60, VisitEffects, effects, effectCapacity, effectCount: GUESS(low); storage names invented for the measured member offset
 // MagicTarget, GetActiveEffectList, ActiveEffect: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MagicTarget::sub_140552E80: CRASHLOGGER_PDB(59818@2026.10.24)
 // EffectNode, EffectVisitor, HasTargetVisitor, Accept, target, found: GUESS(low)
@@ -17,7 +16,6 @@
 #include <cstdint>
 // IsValid: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // IsMagicItem: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
-// A partial view of MagicItem; CrashLogger gives 0x90 bytes.
 class MagicItem
 {
 public:
@@ -105,35 +103,8 @@ public:
     virtual void Unk_51();  // 51
     virtual void Unk_52();  // 52
     virtual std::uint32_t GetSpellType() const;  // 53
-    virtual void Unk_54();  // 54
-    virtual std::uint32_t Unk_55() const;  // 55
-    virtual void Unk_56();  // 56
-    virtual void Unk_57();  // 57
-    virtual void Unk_58();  // 58
-    virtual void Unk_59();  // 59
-    virtual void Unk_5A();  // 5A
-    virtual void Unk_5B();  // 5B
-    virtual void Unk_5C();  // 5C
-    virtual void Unk_5D();  // 5D
-    virtual void Unk_5E();  // 5E
-    virtual void Unk_5F();  // 5F
-    virtual void Unk_60();  // 60
-    virtual void Unk_61();  // 61
-    virtual void Unk_62();  // 62
-    virtual void Unk_63();  // 63
-    virtual float Unk_64() const;  // 64
 
     bool IsValid() const;
-    static bool Function5d5420(MagicItem* a_item, std::uint32_t a_arg2);
-
-    std::int32_t Function151b40();
-    std::int32_t Function151c60(void* a_target);
-
-    std::uint8_t unknown08[0x50];  // 08
-    void** effects;                // 58
-    std::uint32_t effectCapacity;  // 60
-    std::uint32_t effectUnknown64; // 64
-    std::uint32_t effectCount;     // 68
 };
 
 class ActiveEffect;

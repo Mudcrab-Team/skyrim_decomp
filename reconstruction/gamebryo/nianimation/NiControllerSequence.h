@@ -8,7 +8,7 @@
 // link: GUESS(low); offset 0x80 and pointer type inferred from the listing
 // Functionf5a030, Functionf57cb0: GUESS(low); name is an address placeholder, signature inferred from the listing
 // Functionf56d70: GUESS(low); name is an address placeholder, signature inferred from the listing
-// NiTextKeyEntry, NiTextKeyData, NiKeySyncTarget, textKeyData: GUESS(low); member offsets and element stride inferred from the listing
+// NiTextKeyEntry, NiTextKeyData, NiKeySyncTarget, MatchKey, textKeyData: GUESS(low); member offsets and element stride inferred from the listing
 #pragma once
 
 #include <cstdint>

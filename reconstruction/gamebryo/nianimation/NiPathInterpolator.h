@@ -1,6 +1,7 @@
 // Source exposure: mixed (local binary analysis and public names; CrashLogger PDB names; community declarations; sibling symbol-file names).
-// Code origin: original reconstruction from the pinned image listing
-// Adapted bodies: none; the compared bodies are written from the pinned image listing.
+// Origin: {"generator_family":"const-return","generator_version":"2","name_source":{"confidence":"medium","kind":"public","repository":"meh321/AddressLibraryDatabase","revision":"0379cb6fdaa0d68e69ef9ad1a2d39caa6611ac91","source":"meh321"},"template_digest":"df32415c55896040a11705484c0f0da5801925ec042c4cc3a23c954179756459"}
+// Code origin: original; SaveBinary_140CD3E40 is written from the pinned image listing, IsTransformValueSupported is the generated leaf the Origin line records.
+// Adapted bodies: none.
 // NiPathInterpolator: EXE_RTTI
 // IsTransformValueSupported: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // GetActiveTimeRange_140CD4AB0, SaveBinary_140CD3E40: CRASHLOGGER_PDB(59818@2026.10.24); the address inside each name is the one that database records, not this build's RVA (the // 0x lines below give the RVA)

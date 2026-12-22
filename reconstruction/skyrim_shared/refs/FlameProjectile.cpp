@@ -14,14 +14,11 @@ FlameProjectile::FlameProjectile() { formType=static_cast<FormType>(0x43); timer
 void FlameProjectile::LoadGame(BGSLoadFormBuffer* a_buf) { Projectile::LoadGame(a_buf); BGSLoadGameBuffer_LoadDataEndian(a_buf,&timers.expirationTimer,4,4); return BGSLoadGameBuffer_LoadDataEndian(a_buf,&timers.coneAngle,4,4); }
 void FlameProjectile::SaveGame(BGSSaveFormBuffer* a_buf) { Projectile::SaveGame(a_buf); BGSSaveGameBuffer_SaveDataEndian(a_buf,&timers.expirationTimer,4,4,0); BGSSaveGameBuffer_SaveDataEndian(a_buf,&timers.coneAngle,4,4,0); }
 std::uint8_t FlameProjectile::Slot164() const { return 1; }
-// FlameProjectile::sub_14073F8F0: CRASHLOGGER_PDB(59818@2026.10.24); name hint
-// Code origin: original reconstruction from the pinned image listing
-// The dword at 0x128 gates the work; only a loaded 3D path is zeroed and then handed to the
-// tail-called helper.
+// Stop the projectile's node when it has a shooter and loaded 3D, then run the follow-up helper.
 void FlameProjectile::sub_14073F8F0()
 {
-    if (shooter != 0 && Get3D() != nullptr) {
-        Get3D()->Function404e40(g_zeroPoint331c458, true);
-        sub_140801510();
+    if (shooter != 0 && Get3D2() != nullptr) {
+        Get3D2()->Function404e40(g_zeroPoint331c458, true);
+        sub_140752D40();
     }
 }

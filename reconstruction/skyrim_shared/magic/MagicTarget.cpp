@@ -5,11 +5,17 @@
 // 0x17ee30 MagicTarget::IsInvulnerable
 // 0x17eea0 MagicTarget::MagicTargetIsActor
 // 0x5d0e30 MagicTarget::sub_140552840
-// 0x5d0db0 MagicTarget::Function5d0db0
-// CI hash: 0x5d0db0 ?Function5d0db0@MagicTarget@@QEAAXPEAX_N@Z
+// 0x5d0db0 MagicTarget::DispelEffectsFromItem
+// CI hash: 0x5d0db0 ?DispelEffectsFromItem@MagicTarget@@QEAAXPEAX_N@Z
 // 0x5d1930 MagicTarget::Function5d1930
 // CI hash: 0x5d1930 ?Function5d1930@MagicTarget@@QEAAMPEAX@Z
 #include "MagicTarget.h"
+
+// Test one bit of a flags word.
+static inline bool TestBit(std::uint32_t a_flags, std::uint32_t a_bit)
+{
+    return ((a_flags >> a_bit) & 1) != 0;
+}
 
 static inline void VisitEffects(TargetEffectNode* node, EffectVisitor& visitor)
 {
@@ -41,7 +47,8 @@ void MagicTarget::sub_140552840(void* arg1, const std::uint32_t& arg2, void* arg
     VisitEffects(GetActiveEffectList(), visitor);
 }
 
-void MagicTarget::Function5d0db0(void* a_item, bool a_flag)
+// Dispel every listed effect that came from a_item, unless its bit 18 excludes it.
+void MagicTarget::DispelEffectsFromItem(void* a_item, bool a_flag)
 {
     if (!a_item)
         return;
@@ -54,17 +61,15 @@ void MagicTarget::Function5d0db0(void* a_item, bool a_flag)
         node = node->next;
         if (!effect)
             continue;
-        // Bit 18 marks an effect already excluded from this dispel pass; the
-        // byte-wide read keeps the shift and the mask as two separate steps.
-        std::uint8_t excluded = static_cast<std::uint8_t>(effect->field7C >> 18);
-        if (excluded & 1)
+        if (TestBit(effect->field7C, 18))
             continue;
         if (effect->field58 != a_item)
             continue;
-        effect->Function5bb3b0(a_flag);
+        effect->Dispel(a_flag);
     }
 }
 
+// Return the value of the first listed effect whose Function5bb090 is a_item, or 0.
 float MagicTarget::Function5d1930(void* a_item)
 {
     for (TargetEffectNode* node = GetActiveEffectList(); node; node = node->next)

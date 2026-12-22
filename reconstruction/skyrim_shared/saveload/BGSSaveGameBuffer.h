@@ -7,10 +7,12 @@
 // buffer, size, bufferPosition: CRASHLOGGER_PDB(59818@2026.10.24)
 // SaveMemoryManager, SaveMemoryManager::EnsureInit, gSaveMemoryManager, g_memoryManagerState: CRASHLOGGER_PDB(59818@2026.10.24); names from the pinned image's memory helpers
 // MemoryFree: GUESS(low) STANDIN
+// sub_1405A06B0, sub_1406926E0, sub_1408EB9B0: CRASHLOGGER_PDB(59818@2026.10.24); database placeholder names
+// SaveVariable, SaveData3, BeginBlock, PatchVariable, SaveBytes, SaveArray, Function5e9cd0, Function5bc0d0, ReleaseMemory, gSaveFirstRecord: GUESS(low)
 // SaveBlock16, ExpandBuffer, Block16, ProduceBlock16, SaveManager639f80, gSaveManager639f80: GUESS(low)
 // SaveForm, SaveDataEndian: CRASHLOGGER_PDB(59818@2026.10.24); the parameters are from the calls in the combat behaviors' saves
 // SaveValue: GUESS(low)
-// SaveEntryArray, SaveEntryMap, gSaveEntryMap, gSaveFirstRecord, SaveTailSingleton, GetSaveTailSingleton, SaveElement, SaveMap, SaveList, SourceValue, SourceInner, SaveSource, HasSomething, SaveArrayGlobal, gSaveArrayA, gSaveArrayB, gSaveArrayC, SaveRecordEntry, SaveRecord: GUESS(low) STANDIN; partial views with invented names
+// SaveEntryArray, SaveEntryMap, gSaveEntryMap, SaveTailSingleton, GetSaveTailSingleton, SaveElement, SaveMap, SaveList, SourceValue, SourceInner, SaveSource, HasSomething, SaveArrayGlobal, gSaveArrayA, gSaveArrayB, gSaveArrayC, SaveRecordEntry, SaveRecord: GUESS(low) STANDIN; partial views with invented names
 // SaveData: GUESS(low); a non-virtual write taking one pointer, as the combat behaviors' saves call it
 #pragma once
 

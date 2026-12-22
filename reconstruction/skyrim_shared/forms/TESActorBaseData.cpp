@@ -1,6 +1,6 @@
 // Source exposure: mixed (local binary analysis; public declarations; CommonLibSSE-NG declarations).
-// Code origin: original reconstruction from the pinned image listing.
-// pinned image, with the class layout from the header beside this file. Names are from CharmedBaryon/CommonLibSSE-NG b93280e (MIT) unless labelled in the header.
+// Code origin: original reconstruction from the pinned image listing,
+// with the class layout from the header beside this file. Names are from CharmedBaryon/CommonLibSSE-NG b93280e (MIT) unless labelled in the header.
 // 0x1de5e0 TESActorBaseData::Unk_07
 // 0x1de5f0 TESActorBaseData::GetVoiceType
 // 0x1de5c0 TESActorBaseData::GetInvulnerable
@@ -72,6 +72,7 @@ void TESActorBaseData::CopyFromTemplateForms()
 {
 }
 
+// Return the rank held in a_faction, or -2 when it is absent or a_flag excludes it.
 std::int8_t TESActorBaseData::Function1dd650(const TESFaction* a_faction, bool a_flag) const
 {
     std::int8_t rank = -2;

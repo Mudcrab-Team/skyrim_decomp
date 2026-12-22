@@ -8,7 +8,7 @@
 // NiAVObject, TESObjectREFR, Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the reference count is used
 // BSPackedTask, PackedTaskData: GUESS(low) STANDIN
 // NiRefObject, BSHandleRefObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); adapted reference-count declarations.
-// RipplePoint: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward declaration here, the minimal stand-in body is in this unit's .cpp
+// RipplePoint: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a minimal stand-in
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 #pragma once
 #include "../skyrim_shared/forms/TESForm_667ad0.h"
@@ -18,7 +18,7 @@ class NiAVObject : public NiRefObject {};
 class BSHandleRefObject : public NiRefObject {};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 class Actor : public TESObjectREFR {};
-union PackedTaskData { std::uint32_t integer; void* pointer; float f32; };
+union PackedTaskData { std::uint32_t integer; void* pointer; float f32; std::uint8_t byte; };
 struct BSPackedTask { PackedTaskData data[16]; };
 // x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 class RipplePoint {
@@ -43,10 +43,6 @@ public:
     void QueueActorKnockParalyze(Actor* actor);
     void Function6682b0(TESObjectREFR* ref, float a2, float a3, float a4, float a5);
     void Function668bd0(TESObjectREFR* ref, RipplePoint* pos, float a4, std::uint8_t a5);
-    void Function6690a0(TESObjectREFR* ref);
-
-    // QueueAddRipple: CRASHLOGGER_PDB(59818@2026.10.24)
-    void QueueAddRipple(float a_scale, const RipplePoint& a_position);
     // QueueReferenceTask, TaskReferenceSource, a_target: GUESS(low); no name for this slot
     void QueueReferenceTask(TaskReferenceSource* a_target);
 };

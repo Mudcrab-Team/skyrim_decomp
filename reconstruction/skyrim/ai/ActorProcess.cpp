@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image listings and community declarations; CrashLogger PDB names).
+// Source exposure: mixed (pinned image listings and community declarations).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ActorProcess: EXE_RTTI
 // GetEquippedLeftHand: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
@@ -69,6 +69,7 @@
 // 0x7270a0 ActorProcess::Function7270a0
 // 0x727eb0 ActorProcess::Function727eb0
 // 0x6ff530 ActorProcess::Function6ff530
+// Drafted by v-macrev, assisted by claude-sonnet-5-5.
 // 0x7206c0 ActorProcess::Function7206c0
 // 0x6fe650 ActorProcess::Function6fe650
 // 0x700140 ActorProcess::Function700140
@@ -77,31 +78,19 @@
 // 0x7272c0 ActorProcess::Function7272c0
 // CI hash: 0x7272c0 ?Function7272c0@ActorProcess@@QEAAXPEAVNiAVObject@@PEAVBGSBodyPartData@@@Z
 #include "ActorProcess.h"
-#include <intrin.h>
-
-#include <cstddef>
-
-extern "C" int sprintf_s(char* buffer, std::size_t size, const char* format, ...);
-
-struct QueuedEquipItem
-{
-    QueuedEquipItem* next;    // 00
-    TESForm*         object;  // 08
-    void*            extra;   // 10
-};
 
 extern std::uint32_t defaultUnk114;
 std::uint32_t Function71d100(ActorProcess::HighProcessData* a_data);
 
 struct HighForm
 {
-    std::uint8_t unk000[0xc];
+    std::uint8_t pad000[0xc];
     std::uint32_t flags;
 };
 
 struct FormStub
 {
-    std::uint8_t unk000[0x1a];
+    std::uint8_t pad000[0x1a];
     std::uint8_t formType;
 };
 
@@ -116,9 +105,9 @@ struct FormHolder
 // MiddleHighProcessData::alwaysHit, MiddleHighProcessData::doNoDamage, MiddleHighProcessData::preventCombat, MiddleHighProcessData::faceAnimationData, MiddleHighProcessData::bleedoutRate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MiddleHighProcessData::unk2B0, MiddleHighProcessData::unk2B8, MiddleHighProcessData::bleedoutAttacker, MiddleHighProcessData::unk32A, MiddleHighProcessData::killQueued: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MiddleHighProcessData::wardState, MiddleHighProcessData::soulTrapped: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// unk000, pad0F4, pad148, pad168, pad178: STANDIN GUESS(low)
-// pad068, pad190, pad21C, unknown000, unknown0DC, unknown134, unknown13C, unk319: STANDIN GUESS(low)
-// ProcessData::unk60, ProcessData::unk88, ProcessData::unk98, ProcessData::unk188, ProcessData::commandedActor: GUESS(low); the pointer members read by the compared bodies
+// pad000, pad0F4, pad148, pad168, pad178: STANDIN GUESS(low)
+// pad068, pad190, pad21C, pad319, unknown000, unknown0DC, unknown134, unknown13C: STANDIN GUESS(low)
+// ProcessData::unk60, ProcessData::unk188, ProcessData::commandedActor: GUESS(low); the pointer members read by the compared bodies
 // HighProcessData::lastExtDoorActivated, HighProcessData::fadeState, HighProcessData::fadeAlpha, HighProcessData::headTrackTarget, HighProcessData::headTracked: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // HighProcessData::pathLookAtTarget, HighProcessData::unk2D0, HighProcessData::animAction, HighProcessData::breathTimer, HighProcessData::detectionModifier: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // HighProcessData::detectionModifierTimer, HighProcessData::doorActivated, HighProcessData::unk3F8, MiddleHighProcessData::unk317, MiddleHighProcessData::unk318, ObjectRefHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -127,10 +116,7 @@ struct FormHolder
 // pad188, pad240, pad250, pad2BC, pad2D0: STANDIN GUESS(low)
 // pad31B, pad320, pad322, pad326, pad32B: STANDIN GUESS(low)
 // Function733f00, Function736230, Function736a30, Function736c00: GUESS(low)
-// Function7022e0, RefCountedTarget, unk1E8, unknown1F0: GUESS(low)
-// Function7272c0, BodyPartEntry, BodyPartSub, GetBodyPartArray, GetBodyPartByIndex, GetBoneFromName, bodyPart, name, partIndex: GUESS(low)
-// Function727130, SimpleListNode727130, Function5bb090, Function1539e0, unk2FC: GUESS(low)
-
+// BodyPartEntry, BodyPartSub, GetBodyPartArray, GetBodyPartByIndex, GetBoneFromName, name, partIndex: GUESS(low)
 struct BodyPartEntry
 {
     const char*  name;           // 00
@@ -148,25 +134,12 @@ BodyPartEntry** GetBodyPartArray(BGSBodyPartData* a_data);
 BodyPartSub* GetBodyPartByIndex(BGSBodyPartData* a_data, std::int32_t a_index);
 NiAVObject* GetBoneFromName(NiAVObject* a_root, const char* const& a_name, bool a_flag);
 
-struct RefCountedTarget
-{
-    virtual ~RefCountedTarget() = default;
-    virtual void DeleteThis();
-
-    std::uint32_t refCount;  // 08
-};
-
-// A partial view of the record; the 0x140 bytes CrashLogger gives are the size of ActorProcess itself.
 struct ActorProcess::ProcessData
 {
-    std::uint8_t unk000[0x58];
+    std::uint8_t pad000[0x58];
     void* unk58;
     void* unk60;
-    std::uint8_t pad068[0x20];
-    std::uint32_t* unk88;
-    std::uint8_t pad090[0x8];
-    std::uint32_t unk98;
-    std::uint8_t pad09C[0x50];
+    std::uint8_t pad068[0x84];
     std::uint32_t bleedoutAttacker;
     MagicSystem::WardState wardState;
     std::uint8_t pad0F4[0x24];
@@ -178,7 +151,7 @@ struct ActorProcess::ProcessData
     BSFaceGenNiNode* faceNodeSkinned;
     std::uint8_t pad178[0x8];
     std::uint64_t unk180;
-    QueuedEquipItem* unk188;
+    void* unk188;
     std::uint8_t pad190[0x88];
     ObjectRefHandle commandedActor;
     std::uint8_t pad21C[0x4];
@@ -196,12 +169,10 @@ struct ActorProcess::ProcessData
     std::uint8_t pad2BC[0xc];
     float alphaMult;
     float scriptRefractPower;
-    std::uint8_t pad2D0[0x2c];
-    std::uint32_t unk2FC;
-    std::uint8_t pad300[0x17];
+    std::uint8_t pad2D0[0x47];
     bool unk317;
     bool unk318;
-    bool unk319;
+    std::uint8_t pad319[0x1];
     bool unk31A;
     std::uint8_t pad31B[0x1];
     bool summonedCreature;
@@ -243,9 +214,7 @@ struct ActorProcess::HighProcessData
     bool headTracked[6];
     std::uint8_t unknown15E[0x1e];
     ObjectRefHandle pathLookAtTarget;
-    std::uint8_t unknown180[0x68];
-    RefCountedTarget* unk1E8;
-    std::uint8_t unknown1F0[0xe0];
+    std::uint8_t unknown180[0x150];
     std::uint64_t unk2D0;
     std::uint16_t animAction;
     std::uint8_t unknown2DA[0x4a];
@@ -682,6 +651,7 @@ ObjectRefHandle& ActorProcess::Function727eb0(ObjectRefHandle& a_handle) const
     return a_handle;
 }
 
+
 std::uint32_t ActorProcess::Function6ff530() const
 {
     if (high) {
@@ -689,6 +659,9 @@ std::uint32_t ActorProcess::Function6ff530() const
     }
     return 0;
 }
+
+
+
 
 void* ActorProcess::Function7206c0(bool a_flag) const
 {
@@ -748,13 +721,7 @@ void* ActorProcess::Function7220d0()
     return second ? &data->unk58 : &fallbackRecord;
 }
 
-struct CachedValues
-{
-    std::uint8_t unk00[0x2C];
-    std::uint32_t flags;
-};
-
-
+// Cache the bones a_root has for the six body-part entries, then the head and torso nodes.
 void ActorProcess::Function7272c0(NiAVObject* a_root, BGSBodyPartData* a_bodyPartData)
 {
     if (!middleHigh) {

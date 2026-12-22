@@ -1,5 +1,5 @@
 // Source exposure: mixed (Skyrim binary analysis, community declarations, fo4-private reconstruction; CrashLogger PDB names; sibling decompilation code; sibling symbol-file names).
-// Code origin: original local binary analysis and sibling declarations for this branch's additions; ReleaseWeatherOverride adapted from fo4-private; ClearReferenceEffects original reconstruction from the pinned image listing.
+// Code origin: Function4115b0 original reconstruction from the pinned image listing; ReleaseWeatherOverride adapted from fo4-private; ClearReferenceEffects original reconstruction from the pinned image listing.
 // Licence: fo4-private reused with author permission conditional on anonymity (awarebayes, 2026-11-14).
 // Sky: SIBLING(fo4-private@1b765c70, author-permission)
 // ReleaseWeatherOverride: SIBLING(fo4-private@1b765c70, author-permission)
@@ -26,9 +26,11 @@ void Sky::ReleaseWeatherOverride()
 
 }
 
+// g_sunriseBegin, g_sunsetEnd: GUESS(low); cached climate hours
 float g_sunriseBegin;
 float g_sunsetEnd;
 
+// Report whether the current hour lies between sunrise and sunset, refreshing the cached hours when flagged.
 bool Sky::Function4115b0()
 {
     constexpr float kIntervalToHours = 10.0f / 60.0f;

@@ -64,7 +64,7 @@ void TaskQueueInterface::Function668bd0(TESObjectREFR* ref, RipplePoint* pos, fl
     task.data[5].f32 = a4;
     task.data[0].integer = 0x20;
     task.data[1].pointer = ref;
-    *reinterpret_cast<std::uint8_t*>(&task.data[6]) = a5;
+    task.data[6].byte = a5;
     if (ref) {
         // Atomically retain the object while the queued task owns it.
         _InterlockedIncrement(&ref->refCount);
@@ -72,6 +72,7 @@ void TaskQueueInterface::Function668bd0(TESObjectREFR* ref, RipplePoint* pos, fl
     QueueIfActive(task);
 }
 
+// Queue one packed task holding the reference's handle, or the invalid handle when it has none.
 void TaskQueueInterface::QueueReferenceTask(TaskReferenceSource* a_target) {
     BSPackedTask task;
     task.data[0].integer = 65;
