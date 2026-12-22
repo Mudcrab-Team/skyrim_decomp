@@ -44,7 +44,7 @@ class FakeGitHub:
         def api(method, path, payload):
             self.calls.append((method, path))
             if self.down:
-                raise RuntimeError('HTTP 502 from /home/someone/x with ghp_abcdef123')
+                raise RuntimeError('HTTP 502 from /srv/someone/x with ghp_abcdef123')
             if path.startswith('collaborators/'):
                 return {'permission': self.access.get(path.split('/')[1], 'none')}
             if path.startswith('commits?'):
@@ -141,12 +141,12 @@ class PostTests(BoardCase):
     def test_a_failed_update_shows_its_error_without_paths_tokens_or_table_breaks(self):
         watcher = Watcher()
         watcher.last_result = 'failed'
-        watcher.last_error = (r'ValueError: dry run failed (KeyError: build_id | C:\Users\someone\bot\x.py /home/me/y '
+        watcher.last_error = (r'ValueError: dry run failed (KeyError: build_id | D:\bots\someone\x.py /srv/me/y '
                               'ghp_secret123 me@example.com --> `x`)')
         self.board(watcher=watcher).tick()
         body = self.status()
         self.assertIn('KeyError: build_id / <path>', body)
-        for hidden in ('someone', '/home/me', 'secret123', 'example.com'):
+        for hidden in ('someone', '/srv/me', 'secret123', 'example.com'):
             self.assertNotIn(hidden, body)
         self.assertEqual(body.count('-->'), 1)
         self.assertIsNotNone(bot_status.parse(body))

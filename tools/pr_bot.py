@@ -9255,9 +9255,9 @@ def main(argv=None):
         board = None
         issue = bot_status.board_issue(os.environ)
         if issue and not a.dry_run:
-            running = bot.code_sha if bot_status.SHA.fullmatch(bot.code_sha or '') else None
-            mode = 'held' if held else 'auto' if watcher else 'manual' if a.restart_on else 'restart'
             try:
+                running = bot.code_sha if bot_status.SHA.fullmatch(bot.code_sha or '') else None
+                mode = 'held' if held else 'auto' if watcher else 'manual' if a.restart_on else 'restart'
                 board = bot_status.Board(bot_status.gh_api(bot.run), issue, bot.login, bot.work, running, watcher, mode,
                                          name=os.environ.get('SR_BOT_NAME', '').strip() or None)
             except Exception as exc:  # the board is an extra; the bot must start without it
