@@ -1855,7 +1855,7 @@ class PoolTests(WorkDir):
 
         def frees(pr, st, rvas):
             record(pr, st, rvas)
-            release.set()
+            threading.Timer(0.3, release.set).start()  # the retry is waiting for the tree by then
         bot.record = frees
         self.assertEqual(bot.retry_records(state), [8, 7])
         thread.join()
@@ -1867,8 +1867,10 @@ class PoolTests(WorkDir):
         _, final = self.approved(22, 'b', merged=True, recorded=True, final_comment=dict(body='final', create=True))
         bot = FakeBot(self.work)
         bot.gh_json = lambda *a: dict(number=21, headRefOid='z', author=dict(login='x'))
-        bot.record = lambda *a: self.fail('recorded beside the worker')
-        bot.say = lambda *a, **k: self.fail('commented beside the worker')
+        bot.republish_rows = lambda rvas: []
+        beside = []  # a raised failure would be swallowed: one PR must not stop the others
+        bot.record = lambda *a: beside.append('record')
+        bot.say = lambda *a, **k: beside.append('comment')
         with bot.pr_lock(21), bot.pr_lock(22):
             self.assertEqual(bot.retry_records(self.work / 'state'), [])
             self.assertEqual(bot.retry_comments(self.work / 'state'), [])
@@ -1876,6 +1878,7 @@ class PoolTests(WorkDir):
         with mock.patch.object(pr_bot, 'merged_unrecorded', return_value=[(21, head, [0x10])]):
             state.set('recorded', True)
             self.assertEqual(bot.retry_records(self.work / 'state'), [])
+        self.assertEqual(beside, [])
 
     def test_a_retry_binds_a_dropped_unit_map_again_in_the_tree_that_holds_the_tasks(self):
         bot = FakeBot(self.work)
