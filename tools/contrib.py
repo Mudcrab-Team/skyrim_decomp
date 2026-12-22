@@ -1605,6 +1605,8 @@ def refresh_symbols(ctx, tdir, build_id):
     extra = {k: v for k, v in (private.get('symbols') or {}).items() if k not in public['symbols']}
     merged = dict(public)
     merged['symbols'] = dict(public['symbols'], **extra)
+    if private.get('_bound'):  # `forget` did not run here: a later compare that can derive again still needs it
+        merged['_bound'] = private['_bound']
     path.write_text(json.dumps(merged, indent=2) + '\n')
     return extra
 
@@ -3788,6 +3790,7 @@ def bind_attempt(root, tdir, out, exe, objdump):
         if added:
             second = bind.bind(tdir, candidate, exe, objdump, repo=root)
             report = auto_hints.merge_reports(report, second)
+    auto_hints.note_bound(tdir, report)
     return report, lines + bind.describe(report, tdir)
 
 
