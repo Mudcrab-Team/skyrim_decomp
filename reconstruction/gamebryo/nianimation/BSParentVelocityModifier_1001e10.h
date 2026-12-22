@@ -1,4 +1,4 @@
-// Source exposure: mixed (CrashLogger PDB names and sizes; the pinned image listing; the FNV and F3 sibling sources that the similarity scan found after drafting, which the Sibling source lines name).
+// Source exposure: mixed (CrashLogger PDB names and sizes; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSParentVelocityModifier, NiPSysData: EXE_RTTI
@@ -66,7 +66,8 @@ static_assert(offsetof(NiParticleInfo, unk18) == 0x18, "NiParticleInfo::unk18 of
 static_assert(offsetof(NiParticleInfo, unk1A) == 0x1A, "NiParticleInfo::unk1A offset");
 static_assert(offsetof(NiParticleInfo, unk1C) == 0x1C, "NiParticleInfo::unk1C (pad1C in the layout) offset");
 
-// In the CrashLogger layout, sizes and numVertices belong to the base NiParticlesData.
+// A partial view without its base: the CrashLogger layout puts sizes and numVertices in NiParticlesData, the base of
+// NiPSysData, and this view, which declares no base, gives them here at their offsets in the whole object.
 class NiPSysData
 {
 public:
