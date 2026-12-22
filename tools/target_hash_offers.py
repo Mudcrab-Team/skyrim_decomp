@@ -275,6 +275,23 @@ def published_sizes(root):
     return {row['rva']: row.get('size') or 0 for row in rows}
 
 
+def row_extent(rva, fn, published, pdata, resize=()):
+    """(size, source) of an offered row; (0, None) when nothing knows the function's extent.
+
+    A published size stays, whatever this host's table says: hosts build their tables at different times, and an older
+    one would put back a size another host has corrected. `resize` names the RVAs whose size the table does replace.
+    """
+    table = (fn or {}).get('size') or 0
+    kept = 0 if rva in resize else published.get(rva) or 0
+    if table > 0 and kept in (0, table):
+        return table, 'local-function-table'
+    if kept > 0:
+        return kept, 'published-row'
+    if rva in resize and published.get(rva):
+        return published[rva], 'published-row'
+    return (pdata[rva], 'single-pdata-entry') if rva in pdata else (0, None)
+
+
 def retained_on_demand(root):
     """RVAs of earlier on-demand rows in the published offered list, kept until they are recorded."""
     try:
@@ -285,7 +302,7 @@ def retained_on_demand(root):
 
 
 def collect(root, image_bytes, function_table, claims, low_water=LOW_WATER, slice_size=SLICE, reserved=(), extra=(),
-            rva_range=None):
+            rva_range=None, resize=(), withdraw=()):
     target=contrib.target_manifest(root)
     if hashes.digest(image_bytes)!=target['image_sha256']:
         raise ValueError('image differs from pinned build')
@@ -303,16 +320,17 @@ def collect(root, image_bytes, function_table, claims, low_water=LOW_WATER, slic
     next_|=set(classes)
     claimed=len(wanted)
     on_demand,refused=select_on_demand(metadata,known,extra,retained_on_demand(root))
-    on_demand=set(on_demand)-wanted-set(classes)
+    # a claimed row keeps the mark: without it the row, and its hash, would go when the claim lapses
+    on_demand=set(on_demand)-set(classes)
     wanted|=on_demand
+    # after every source of rows: a withdrawn RVA is no function start, so nothing may bring it back in this run
+    for gone in withdraw:wanted.discard(gone);next_.discard(gone);classes.pop(gone,None);on_demand.discard(gone)
     rows=[];unresolved=[]
-    published=published_sizes(root)  # a kept row this host's table lacks keeps the size another host published
+    published=published_sizes(root)
     for rva in sorted((wanted|next_)-known.keys()):
         fn=metadata.get(rva)
-        if fn and fn.get('size',0)>0:size,source=fn['size'],'local-function-table'
-        elif published.get(rva,0)>0:size,source=published[rva],'published-row'
-        elif rva in pdata:size,source=pdata[rva],'single-pdata-entry'
-        else:unresolved.append(rva);continue
+        size,source=row_extent(rva,fn,published,pdata,resize)
+        if not size:unresolved.append(rva);continue
         image.read(rva,size,'offered target boundary')
         rows.append(dict(rva=rva,size=size,extent_source=source,**({'class':classes[rva]} if classes.get(rva) else {}),
                          **({'window':True} if rva in classes else {}),
@@ -342,11 +360,15 @@ def main(argv=None):
                    help='LOW-HIGH: offer every qualifying function with LOW <= RVA < HIGH, ignoring the low-water mark')
     p.add_argument('--extra-rva',action='append',default=[],type=lambda v:int(v,0),
                    help='RVA an open PR claims that has no row yet; published when it is a real function start (repeatable)')
+    p.add_argument('--resize',action='append',default=[],type=lambda v:int(v,0),
+                   help='published RVA whose size the function table replaces; otherwise a published size stays (repeatable)')
+    p.add_argument('--withdraw',action='append',default=[],type=lambda v:int(v,0),
+                   help='offered RVA to take off the list because it is not a function start (repeatable)')
     a=p.parse_args(argv)
     ctx=contrib.Ctx(repo=ROOT,interactive=False)
     index=ctx.github().open_items(refresh=True)
     reserved=reserved_rvas(a.reserved_dir,a.plan_idle_hours or None)
-    output,window=collect(ROOT,a.image.read_bytes(),a.function_table,index.records,a.low_water,a.slice_size,reserved,a.extra_rva,a.rva_range)
+    output,window=collect(ROOT,a.image.read_bytes(),a.function_table,index.records,a.low_water,a.slice_size,reserved,a.extra_rva,a.rva_range,a.resize,a.withdraw)
     claimable.write_sharded(ROOT,hashes.OFFERED,output,'functions',claimable.OFFERED_ROWS)
     import target_facts  # the sidecar must follow the list it describes
     target_facts.write(ROOT,target_facts.build(ROOT))

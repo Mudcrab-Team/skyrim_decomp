@@ -78,6 +78,18 @@ class OnDemandSelectionTests(unittest.TestCase):
         self.assertTrue(set(retained) <= set(got))
         self.assertEqual(len(got), 50)
 
+    def test_a_published_size_stays_unless_the_run_names_the_function(self):
+        published, pdata = {0x2000: 81, 0x2100: 40, 0x2200: 50}, {0x2300: 60, 0x2100: 99}
+        extent = lambda rva, size=0, resize=(): offers.row_extent(rva, {'size': size} if size else None, published, pdata, resize)
+        self.assertEqual(extent(0x2000, 81), (81, 'local-function-table'))
+        self.assertEqual(extent(0x2000, 15), (81, 'published-row'))  # an older table does not undo a correction
+        self.assertEqual(extent(0x2000, 15, {0x2000}), (15, 'local-function-table'))
+        self.assertEqual(extent(0x2100), (40, 'published-row'))
+        self.assertEqual(extent(0x2100, resize={0x2100}), (40, 'published-row'))
+        self.assertEqual(extent(0x2400, 24), (24, 'local-function-table'))
+        self.assertEqual(extent(0x2300), (60, 'single-pdata-entry'))
+        self.assertEqual(extent(0x2500), (0, None))
+
     def test_retained_rows_come_from_the_published_list(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / offers.hashes.OFFERED
