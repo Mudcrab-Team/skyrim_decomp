@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing.).
+// Source exposure: binary-analysis (the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: Stamped as a twin of 0xb50a00 (unmapped/support/Ownerb50a00_b50a00): source copied, names replaced by placeholders, and the values that differ set to this function's.
 // 0xb50cc0 Ownerb50cc0::Functionb50cc0
@@ -8,7 +8,7 @@
 
 #include <new>
 
-// guess: does nothing for a null object; otherwise rebuilds the object in place, and when both the argument and the stored flag are set, passes the object on to the callee with the flag set
+// guess: does nothing for a null object; otherwise rebuilds the object in place, and when both the argument and the flag member are set (the rebuild leaves that member as it was), passes the object on to the callee with the flag set
 void Ownerb50cc0::Functionb50cc0(Ownerb50cc0* a_object, std::int32_t a_flag)
 {
     if (a_object == nullptr) {

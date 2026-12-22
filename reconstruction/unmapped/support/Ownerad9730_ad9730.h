@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // Ownerad9730, Ownerad9730::Functionad9730, Ownerad9730::items20, Ownerad9730::count28, Ownerad9730::unk00: GUESS(low); an object that holds a list of item pointers
-// Itemad9730, Itemad9730::Visitad7a00: STANDIN GUESS(low); only what the code uses is declared; the visited items are characters (the image names the function hkbCharacter::sub_1409FBA60), kept as a placeholder because main declares several different hkbCharacter classes
+// Itemad9730, Itemad9730::Visitad7a00: STANDIN GUESS(low); only what the code uses is declared; the class of the visited items is not known
 // count: GUESS(low) STANDIN; placeholder names
 #pragma once
 
@@ -26,4 +26,3 @@ public:
     Itemad9730** items20;  // 20
     std::int32_t count28;  // 28
 };
-static_assert(sizeof(Ownerad9730) == 0x30, "the count is the last member seen, followed by padding");

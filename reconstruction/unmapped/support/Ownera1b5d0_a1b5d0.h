@@ -22,7 +22,6 @@ struct Aliasa1b5d0
 static_assert(offsetof(Aliasa1b5d0, owner) == 0x10, "owner offset");
 static_assert(offsetof(Aliasa1b5d0, flags) == 0x1C, "flags offset");
 
-// The global is declared only here; it is defined in another unit of the game.
 extern const char kText199a868[];  // not yet defined in this repository
 
 // guess: placeholder for the script native that clears an alias.

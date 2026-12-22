@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing.).
+// Source exposure: binary-analysis (the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: Stamped as a twin of 0xc5fc30 (unmapped/support/Ownerc5fc30_c5fc30): source copied, names replaced by placeholders, and the values that differ set to this function's; parts it does not use are left out.
 // Ownerc5feb0, Ownerc5feb0::Forward, Ownerc5feb0::Lookup, Targetc5feb0, Targetc5feb0::Dispatch, Slotc5feb0, Storec5feb0, unk00, unk08, obj, slots, store, value: GUESS(low); no header declares these; the slots before Forward and Dispatch are placeholders

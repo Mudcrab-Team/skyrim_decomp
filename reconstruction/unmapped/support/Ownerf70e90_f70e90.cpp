@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing.).
+// Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // 0xf70e90 Ownerf70e90::Functionf70e90

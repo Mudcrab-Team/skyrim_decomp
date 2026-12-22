@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing.).
+// Source exposure: binary-analysis (the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: Stamped as a twin of 0xf70e90 (unmapped/support/Ownerf70e90_f70e90): source copied, names replaced by placeholders, and the values that differ set to this function's.
 // Ownerf70f70, Ownerf70f70::Functionf70f70: GUESS(low); placeholder class named by its address

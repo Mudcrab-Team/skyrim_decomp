@@ -22,6 +22,8 @@ void Ownera85b50::CountLines(const char* a_end, std::int32_t* a_lines, std::int3
         }
         char c = *pos++;
         if (c == '\r') {
+            // NOTE: original reads the character after a carriage return even when the carriage return is the
+            // last character before the limit.
             pos = (*pos != '\n') ? start : pos;
             ++pos;
             ++*a_lines;

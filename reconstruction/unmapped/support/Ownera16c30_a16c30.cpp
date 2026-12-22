@@ -9,12 +9,12 @@
 
 namespace
 {
-    // The severity of the log line for a refused clear.
+    // guess: the severity of the log line for a refused clear.
     constexpr std::uint32_t kSeverity = 2;
 }
 
-// Clears the alias through its owner when it has one and the alias is optional; otherwise writes an error
-// text to the script log (an alias without an owner is left alone).
+// guess: clears the alias through its owner when it has one and the alias is optional; otherwise writes an
+// error text to the script log (an alias without an owner is left alone).
 void Ownera16c30::ClearAlias(Hosta16c30* a_host, std::uint32_t a_stackId, Aliasa16c30* a_alias)
 {
     if (a_alias->owner) {

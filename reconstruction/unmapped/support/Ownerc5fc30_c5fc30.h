@@ -1,6 +1,6 @@
-// Source exposure: binary-analysis (the pinned image listing.).
+// Source exposure: binary-analysis (the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: original, from the pinned image listing; the shape follows the matched unit 0xc5fd70 (unmapped/support/Ownerc5fd70_c5fd70), whose code is the same apart from the slots and the argument width.
+// Code origin: adapted from the matched unit 0xc5fd70 (unmapped/support/Ownerc5fd70_c5fd70), whose code is the same apart from the slots and the argument width; checked against the pinned image listing.
 // Ownerc5fc30, Ownerc5fc30::Forward, Ownerc5fc30::Lookup, Targetc5fc30, Targetc5fc30::Dispatch, Slotc5fc30, Storec5fc30, unk00, unk08, obj, slots, store, value: GUESS(low); no header declares these; the slots before Forward and Dispatch are placeholders
 // Unk_00, Unk_01, Unk_02, Unk_03, Unk_04, Unk_05, Unk_06, Unk_07, Unk_08, Unk_09, Unk_0A, Unk_0B, Unk_0C, Unk_0D, Unk_0E, Unk_0F, Unk_10, Unk_11, Unk_12, Unk_13, Unk_14, a_arg, a_key, a_store, a_value: GUESS(low) STANDIN; placeholder names
 #pragma once

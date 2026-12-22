@@ -1,8 +1,8 @@
-// Source exposure: binary-analysis (the pinned image listing.).
+// Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Owner20b1b0, Owner20b1b0::~Owner20b1b0: GUESS(low); placeholder class named by its address; the function pointer is not yet defined in this repository
-// unk08: GUESS(low) STANDIN; placeholder names
+// a_self, unk08: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cstdint>
