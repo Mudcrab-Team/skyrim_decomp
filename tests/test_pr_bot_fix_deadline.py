@@ -288,8 +288,14 @@ class FixDeadline(Base):
         for pr in (draft, other_base):
             self.finish(pr, FINDING)
             self.tell(pr)
-        self.sweep([draft, other_base], now=0.0)
-        paused = [dict(draft, isDraft=True), dict(other_base, baseRefName='dev')]
+        draft.update(author={'login': LOGIN}, reconstruction_head=draft['headRefOid'])
+        maintainers = {LOGIN}
+        self.sweep(pr_bot.pollable([draft, other_base], maintainers), now=0.0)
+        draft_listing = dict(draft, isDraft=True)
+        draft_listing.pop('reconstruction_head')  # the shape check skips inactive PRs
+        paused = [draft_listing, dict(other_base, baseRefName='dev')]
+        self.assertEqual(pr_bot.pollable(paused, maintainers), [])
+        self.assertEqual(pr_bot.pollable(paused, maintainers, include_inactive=True), paused)
         self.assertEqual(self.sweep(paused, now=1.0), [])
         for pr in (draft, other_base):
             self.assertTrue(self.state(pr).get('waiting')['paused'])

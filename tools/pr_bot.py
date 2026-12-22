@@ -8167,11 +8167,14 @@ def pollable(prs, maintainers, *, include_inactive=False):
     same gate applies, or the carried-records checks). The deadline sweep includes drafts and other bases
     so it can record observed pauses. Other callers skip them.
     """
-    def opted_in(pr):
-        return (any(label.get('name') == OPT_IN_LABEL for label in pr.get('labels') or [])
+    def eligible(pr):
+        if pr['isDraft'] or pr['baseRefName'] != 'main':
+            return include_inactive
+        return (not is_maintainer(pr, maintainers)
+                or any(label.get('name') == OPT_IN_LABEL for label in pr.get('labels') or [])
                 or (bool(pr.get('reconstruction_head')) and pr['reconstruction_head'] == pr.get('headRefOid')))
-    return [pr for pr in prs if (not is_maintainer(pr, maintainers) or opted_in(pr))
-            and (include_inactive or (pr['baseRefName'] == 'main' and not pr['isDraft']))]
+
+    return [pr for pr in prs if eligible(pr)]
 
 
 def idle_on_failure(bot, pr, state, now):
