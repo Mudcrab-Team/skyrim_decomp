@@ -105,7 +105,11 @@ class OnDemandSelectionTests(unittest.TestCase):
                                     retained_on_demand=mock.Mock(return_value={0x2000, false_start})):
             path = Path(tmp) / 'table.jsonl'
             path.write_text('\n'.join(map(json.dumps, table)), encoding='utf-8')
+            (Path(tmp) / 'data').mkdir()
+            (Path(tmp) / offers.REVIEWED).write_text(json.dumps({'functions': [{'rva': '0x2200', 'size': 9}]}), encoding='utf-8')
             rows = offers.collect(tmp, b'x', path, [claim])[0]['functions']
+            # a reviewed boundary is offered although the table does not have the function
+            self.assertEqual(rows.pop(), dict(rva=0x2200, size=9, extent_source='reviewed-boundary', on_demand=True))
             self.assertEqual([(r['rva'], r.get('on_demand')) for r in rows], [(0x2000, True), (0x2100, None)])
             with self.assertRaisesRegex(ValueError, 'no offered function: 0x9000'):
                 offers.collect(tmp, b'x', path, [claim], resize=[0x9000])
