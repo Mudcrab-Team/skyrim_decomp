@@ -18,12 +18,10 @@
 // 0xd64780 GFxSprite::Functiond64780
 // 0xd64890 GFxSprite::Functiond64890
 // 0xd656a0 GFxArray::Functiond656a0
-// 0xd658f0 GFxSprite::Functiond658f0
 // 0xd66180 GFxSprite::Functiond66180
 // 0xd66970 GFxSprite::Functiond66970
 // 0xd66a20 GFxSprite::Functiond66a20
 // 0xd66b00 GFxSprite::Functiond66b00
-// 0xd67200 GFxSprite::Functiond67200
 // Adapted bodies: none
 #include "GFxSprite.h"
 
@@ -510,20 +508,6 @@ void GFxSprite::Functiond64890()
     }
 }
 
-void GFxSprite::Functiond658f0()
-{
-    Functiond3aec0(&children, 0);
-    std::uint8_t bits = flags348;
-    bits = static_cast<std::uint8_t>((bits & 0xFDu) | 1u);
-    unk148 = 0;
-    currentFrame = 0;
-    unk0F1 = 0;
-    flags348 = bits;
-    Functiond5dff0(this, 0);
-    Functiond3bd30(&children);
-    movie->flags25E0 |= 0x400u;
-}
-
 bool GFxSprite::Functiond62c30(const void* name, int frameOffset)
 {
     int frame = -1;
@@ -537,30 +521,6 @@ bool GFxSprite::Functiond62c30(const void* name, int frameOffset)
     }
     Functiond634e0(unk18, "Error: %s, MovieImpl::GotoLabeledFrame('%s') unknown label\n", *log->field18, name);
     return false;
-}
-
-void GFxSprite::Functiond67200(bool b)
-{
-    std::uint32_t flags = flagsE8;
-    flags = b ? (flags | 1u) : (flags & ~1u);
-    flagsE8 = flags;
-    std::uint8_t want = 0;
-    if (b != false || static_cast<std::uint8_t>((movie->flags25E0 >> 0xB) & 1u) == 0) {
-        want = 0;
-    } else {
-        want = 1;
-    }
-    std::uint8_t cur = static_cast<std::uint8_t>((flags >> 3) & 1u);
-    if (want != cur) {
-        flags = want ? (flags | 8u) : (flags & ~8u);
-        flagsE8 = flags;
-        Functiond599d0(this, movie);
-        GFxAux* aux = aux30;
-        if (aux != nullptr && static_cast<std::uint8_t>((aux->flagsE8 >> 3) & 1u) == 0) {
-            Slot4A();
-        }
-    }
-    movie->flags25E0 |= 0x400u;
 }
 
 // 0xd66700 GFxSprite::GASObjectInterface_Func10
@@ -577,26 +537,4 @@ bool GFxSprite::GASObjectInterface_Func10(GASObjectInterface* a_self, void* a_ar
         return false;
     }
     return (reinterpret_cast<GFxSprite*>(reinterpret_cast<std::uint8_t*>(a_self) - 0x98))->movieClip318->objectInterface.Slot0A(a_arg2, a_arg3, a_arg4, a_arg5);
-}
-
-// 0xd651f0 GFxSprite::Functiond651f0
-void GFxSprite::Functiond651f0(GFxDisplayObject* a_display, void* a_extra)
-{
-    std::uint32_t cid = a_display->cid58;
-    GFxFactoryResult result;
-    Functiond7f720(unkC8, &result, &cid);
-    if (result.factory == nullptr) {
-        std::uint32_t maskedCid = a_display->cid58 & 0xffff;
-        LogContext* log = logD0;
-        if (log == nullptr) {
-            log = Functiond31c90(this);
-        }
-        Functiond63420(unk18, "%s, Sprite::ReplaceDisplayObject(): unknown cid = %d\n", *log->field18, maskedCid);
-    } else {
-        cid = a_display->cid58;
-        GFxReplacementObject* replacement = result.factory->Slot09(this, &cid, result.extra);
-        Functiond652c0(this, a_display, replacement, a_extra);
-        replacement->field28 = currentFrame;
-        Functioncf3270(replacement);
-    }
 }

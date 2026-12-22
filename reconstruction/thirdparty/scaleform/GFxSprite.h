@@ -4,7 +4,7 @@
 // GFxSprite: EXE_RTTI
 // GFxSprite::OnGettingKeyboardFocus, GFxSprite::OnLosingKeyboardFocus: CRASHLOGGER_PDB(59818@2026.10.24)
 // GFxSprite::Functiond5d550, GFxSprite::Functiond5d6d0, GFxSprite::Functiond5de50, GFxSprite::Functiond5f910, GFxSprite::Functiond5f9b0, GFxSprite::Functiond60f20, GFxSprite::Functiond623e0, GFxSprite::Functiond62e30, GFxSprite::Functiond63c50, GFxSprite::Functiond64690, GFxSprite::Functiond64780, GFxSprite::Functiond64890, GFxSprite::Functiond66180, GFxSprite::Functiond66970, GFxSprite::Functiond66a20, GFxSprite::Functiond66b00, GFxArray::Functiond656a0, GFxSprite::Functiond62d50, GFxMovieRoot, GFxSpriteDef, GFxLayerEntry, GFxFontSize, GFxAux, LogContext, GFxMovieClipData, GFxRefCounted, GFxAllocator, GFxChild, GFxAuxObj, GFxReplacementObject, GFxArray, GFxDisplayObject, GFxObjectContainer, GFxStringNode, GFxLocalRef, GFxLocalFrame, GFxQueryObject, GFxDisplayFactory, GFxFactoryResult, GFxEventState, GFxMovieClipObject, GFxSource, GASEvent, GASValue, GASObject, Functiond09c80: GUESS(low)
-// GFxSprite::Functiond62c30, GFxSprite::Functiond63150, GFxSprite::Functiond651f0, GFxSprite::Functiond652c0, GFxSprite::Functiond658f0, GFxSprite::Functiond67200: GUESS(low) community placeholder names; x64 index carries shape signatures only
+// GFxSprite::Functiond62c30: GUESS(low); community placeholder name, x64 index carries shape signatures only
 // GFxSprite::GASObjectInterface_Func10: CRASHLOGGER_PDB(59818@2026.10.24)
 // GASObjectInterface, GASEnvironment, GASStringContext, GASGlobalContext, GASString: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GRefCountImplCore::_refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -605,9 +605,6 @@ public:
     void          Functiond66b00(GFxRefCounted** source);
     void          Functiond64780();
     void          Functiond64890();
-    void          Functiond651f0(GFxDisplayObject* a_display, void* a_extra);
-    void          Functiond658f0();
-    void          Functiond67200(bool b);
     static bool   GASObjectInterface_Func10(GASObjectInterface* a_self, void* a_arg2, void* a_arg3, void* a_arg4, void* a_arg5);
     void          OnGettingKeyboardFocus(std::uint32_t key);
     bool          OnLosingKeyboardFocus(void* event, std::uint32_t key);
