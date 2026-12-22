@@ -2,9 +2,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: Stamped as a twin of 0x13ced80 (unmapped/support/Owner13ced80_13ced80): source copied, names replaced by placeholders, and the values that differ set to this function's.
 // Owner13f9600, Owner13f9600::Function13f9600, Owner13f9600::unk00, Owner13f9600::last, Owner13f9600::end, Element13f9600, Callee134ddb0, Callee13f6940, a_owner, a_element, a_where: GUESS(low) STANDIN; the owner looks like a vector of large elements, neither class is identified, only what the code uses is declared
-// Element13f9600::unkNN (unk00, unk08, unk10, unk18, unk20, unk28, unk48, unk50, unk58, unk60, unk68, unk70, unk78, unk80, unkB8, unkC0, unkC8, unkD0, unkD8, unkE0, unk4D8, unk4E0, unk4E8, unk4F0, unk4F8, unk500, unk560, unk568, unk570, unk578, unk580, unk588, unk590, unk598, unk5A0): GUESS(low); members typed from the stores of the setup callee, named by offset
+// Element13f9600::unk00, Element13f9600::unk08, Element13f9600::unk10, Element13f9600::unk18, Element13f9600::unk20, Element13f9600::unk28, Element13f9600::unk48, Element13f9600::unk50, Element13f9600::unk58, Element13f9600::unk60, Element13f9600::unk68, Element13f9600::unk70, Element13f9600::unk78, Element13f9600::unk80, Element13f9600::unkB8, Element13f9600::unkC0, Element13f9600::unkC8, Element13f9600::unkD0, Element13f9600::unkD8, Element13f9600::unkE0, Element13f9600::unk4D8, Element13f9600::unk4E0, Element13f9600::unk4E8, Element13f9600::unk4F0, Element13f9600::unk4F8, Element13f9600::unk500, Element13f9600::unk560, Element13f9600::unk568, Element13f9600::unk570, Element13f9600::unk578, Element13f9600::unk580, Element13f9600::unk588, Element13f9600::unk590, Element13f9600::unk598, Element13f9600::unk5A0: GUESS(low); members typed from the stores of the setup callee, named by offset
 // where: GUESS(low) STANDIN; placeholder names
-// unk5A0: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cstdint>

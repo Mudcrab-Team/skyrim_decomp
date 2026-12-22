@@ -1,13 +1,13 @@
-// Source exposure: mixed (the pinned image listing; unmapped/support/Inner1410540.h for the part of the element its constructor sets up).
+// Source exposure: mixed (the pinned image listing; unmapped/support/Owner1410480_1410480.h for the part of the element its constructor sets up).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: Stamped as a twin of 0x13ced80 (unmapped/support/Owner13ced80_13ced80): source copied, names replaced by placeholders, and the values that differ set to this function's.
 // Owner14104e0, Owner14104e0::Function14104e0, Owner14104e0::unk00, Owner14104e0::last, Owner14104e0::end, Element14104e0, Callee140fb10, a_owner, a_where: GUESS(low) STANDIN; the owner looks like a vector of large elements, neither class is identified, only what the code uses is declared
-// Inner1410540, Callee1410540: from unmapped/support/Inner1410540.h, labelled there
+// Inner1410540, Callee1410540: from unmapped/support/Owner1410480_1410480.h, labelled there
 // Element14104e0::inner, Element14104e0::unk928: GUESS(low); placeholder names, by offset
 // where: GUESS(low) STANDIN; placeholder names
 #pragma once
 
-#include "Inner1410540.h"
+#include "Owner1410480_1410480.h"
 
 #include <cstdint>
 
