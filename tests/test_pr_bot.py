@@ -448,7 +448,7 @@ class FakeBot(pr_bot.Bot):
     def header_sizes(self, units):
         return dict(self.sizes)
 
-    def lint_problems(self, files):
+    def lint_problems(self, files, base=None):
         return list(self.lint)
 
     def companions(self, units, files, functions):

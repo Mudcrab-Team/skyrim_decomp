@@ -119,9 +119,10 @@ reconstructed units, and are not scored.
 R38-R40 differ from the other [match] rows in one way: contributor intake also refuses them
 (`tools/contrib_validation.py`, through `check_code_rules.refusals`) in every file the change
 touches, with a message that names the rule, file, line, offending text and the fix. Headers that
-a changed unit only includes are not checked, so existing debt blocks no unrelated PR. A PR that
-touches a file with debt fixes that debt in the same change; a comment-only fix keeps the code
-digest. `tools/lint_reconstruction.py` already refuses `#pragma` words other than `once`, `pack`
+a changed unit only includes are not checked, so existing debt blocks no unrelated PR. A comment
+that the changed file already had at the PR's base is not refused either (R40): it is not that PR's
+to fix. For R38 and R39 a PR that touches a file with debt fixes that debt in the same change.
+`tools/lint_reconstruction.py` already refuses `#pragma` words other than `once`, `pack`
 and `warning` for the whole tree, so R38's pragma row has no debt; its `noinline` row is stricter
 than that lint (a named `noinline:` note instead of any three-word comment), and
 `_ReadWriteBarrier` is refused outright instead of justified. `tools/lint_review_readiness.py`

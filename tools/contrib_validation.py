@@ -137,8 +137,10 @@ def leakgrep_diagnostics(blob, name):
 
 
 def source_problems(root, names, target, *, headers=contrib_screen.STANDARD_HEADERS, guard=None,
-                    companions=()):
-    """Screen exactly the changed files and their complete compiler input closures."""
+                    companions=(), base_text=None):
+    """Screen exactly the changed files and their complete compiler input closures.
+
+    `base_text(name)` returns the file at the change's base, or None when it is new."""
     root = Path(root)
     problems, all_names = [], set(names)
     all_names_changed = set(names)
@@ -182,11 +184,13 @@ def source_problems(root, names, target, *, headers=contrib_screen.STANDARD_HEAD
             except (UnicodeError, ValueError) as exc:
                 problems.append(diagnostic(f'{name}: source lint failed ({type(exc).__name__})'))
     # R38-R40 of docs/code-rules.md apply to the files this change touches, not to the include closure:
-    # headers a unit merely includes may carry older debt that is not this contributor's to fix.
+    # headers a unit merely includes may carry older debt that is not this contributor's to fix. The same
+    # holds for a comment a changed file already had at the base.
     for name in sorted(set(names)):
         path = root / name
         if name.startswith('reconstruction/') and path.suffix in ('.h', '.cpp') and path.is_file():
-            problems += check_code_rules.refusals(name, path.read_text(encoding='utf-8', errors='replace'))
+            problems += check_code_rules.refusals(name, path.read_text(encoding='utf-8', errors='replace'),
+                                                  base_text(name) if base_text else None)
     return sorted(set(problems))
 
 
@@ -243,7 +247,7 @@ def note_problems(ctx, name, head):
             for _ in [0] if codes]
 
 
-def intake_problems(ctx, rows, head=None, details=None):
+def intake_problems(ctx, rows, head=None, details=None, base_text=None):
     """Same intake scope, publication, source lint, readiness and screen for Git or local input."""
     problems = []
     names = []
@@ -279,7 +283,8 @@ def intake_problems(ctx, rows, head=None, details=None):
         check.inspect_payload(name, blob)
 
     def validate(root):
-        problems.extend(source_problems(root, names, target, guard=guard, companions=companions))
+        problems.extend(source_problems(root, names, target, guard=guard, companions=companions,
+                                        base_text=base_text))
         # Do not let optional clone diagnostics quote material refused by publication guards.
         if not problems:
             labels, origin, origin_problems, warnings = provenance_findings(ctx, names, root)

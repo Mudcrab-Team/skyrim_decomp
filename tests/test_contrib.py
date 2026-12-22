@@ -670,6 +670,16 @@ class IntakeTests(Base):
         self.assertIn('tools/x.py:1: outside contributor scope', text)
         self.assertIn('file-size-cap', text)
 
+    def test_a_refused_comment_already_at_the_base_does_not_block(self):
+        cpp = self.repo / 'reconstruction/forms/TESActorBaseData.cpp'
+        cpp.write_text(cpp.read_text() + '// Drafted by claude-x.\n')
+        self.commit()
+        cpp.write_text(cpp.read_text() + '// Reads the flag.\n')
+        self.commit()
+        ctx = self.ctx(repo=self.repo)
+        self.assertEqual(contrib.intake_problems(ctx, 'HEAD~1', 'HEAD'), [])
+        self.assertTrue(any('R40' in p for p in contrib.intake_problems(ctx, 'HEAD~2', 'HEAD')))
+
     def test_sibling_material_is_allowed_on_the_drafters_terms(self):
         cpp = self.repo / 'reconstruction/forms/TESActorBaseData.cpp'
         cpp.write_text(cpp.read_text().replace(
