@@ -8161,15 +8161,17 @@ def merged_uncommented(directory, now, max_age=COMMENT_RETRY_WINDOW):
     return [row[1:] for row in sorted(found, reverse=True)]
 
 
-def pollable(prs, maintainers):
+def pollable(prs, maintainers, *, include_inactive=False):
     """The open PRs the poll loop processes: outside PRs, owner PRs that opted in with the label, and owner PRs
     whose head the poll found to change only reconstruction/, or reconstruction/ plus the records it carries (the
-    same gate applies, or the carried-records checks)."""
+    same gate applies, or the carried-records checks). The deadline sweep includes drafts and other bases
+    so it can record observed pauses. Other callers skip them.
+    """
     def opted_in(pr):
         return (any(label.get('name') == OPT_IN_LABEL for label in pr.get('labels') or [])
                 or (bool(pr.get('reconstruction_head')) and pr['reconstruction_head'] == pr.get('headRefOid')))
     return [pr for pr in prs if (not is_maintainer(pr, maintainers) or opted_in(pr))
-            and pr['baseRefName'] == 'main' and not pr['isDraft']]
+            and (include_inactive or (pr['baseRefName'] == 'main' and not pr['isDraft']))]
 
 
 def idle_on_failure(bot, pr, state, now):
@@ -8356,6 +8358,10 @@ def close_overdue_prs(bot, prs, directory, inflight, leak_policy, gh, now=None):
         state = State(directory, number, head)
         record = state.get('waiting')
         try:
+            if pr['isDraft'] or pr['baseRefName'] != 'main':
+                if record and not record.get('paused'):
+                    state.set('waiting', dict(record, paused=True))
+                continue
             if state.get('closed_overdue') is not None:
                 if not reopened_overdue(bot, pr, state, record):
                     continue
@@ -9054,8 +9060,8 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
             except Exception as exc:
                 print(f'{stamp()} poll: releasing idle claims: {error_signature(exc)}', file=sys.stderr, flush=True)
             try:
-                for number in close_overdue_prs(bot, pollable(prs, bot.maintainers), directory, inflight,
-                                                leak_policy, gh):
+                deadline_prs = pollable(prs, bot.maintainers, include_inactive=True)
+                for number in close_overdue_prs(bot, deadline_prs, directory, inflight, leak_policy, gh):
                     candidates = [pr for pr in candidates if pr['number'] != number]
             except Exception as exc:
                 print(f'{stamp()} poll: closing overdue PRs: {error_signature(exc)}', file=sys.stderr, flush=True)

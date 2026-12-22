@@ -71,7 +71,8 @@ class FakeBot:
 
 
 def listing(number, head=None, updated='2026-12-20T00:00:00Z'):
-    return {'number': number, 'headRefOid': head or f'{number:040x}', 'mergeable': 'MERGEABLE', 'updatedAt': updated}
+    return {'number': number, 'headRefOid': head or f'{number:040x}', 'mergeable': 'MERGEABLE',
+            'updatedAt': updated, 'isDraft': False, 'baseRefName': 'main'}
 
 
 class Base(unittest.TestCase):
@@ -281,6 +282,21 @@ class FixDeadline(Base):
         self.assertEqual(self.state(gone).get('waiting')['since'], 0.0)
         self.assertEqual(self.state(reopened).get('waiting')['since'], pr_bot.FIX_DEADLINE_RESUME_GAP + 1)
         self.assertIsNone(self.state(reopened).get('closed_overdue'))
+
+    def test_an_observed_draft_or_base_move_pauses_its_clock(self):
+        draft, other_base = listing(79), listing(80)
+        for pr in (draft, other_base):
+            self.finish(pr, FINDING)
+            self.tell(pr)
+        self.sweep([draft, other_base], now=0.0)
+        paused = [dict(draft, isDraft=True), dict(other_base, baseRefName='dev')]
+        self.assertEqual(self.sweep(paused, now=1.0), [])
+        for pr in (draft, other_base):
+            self.assertTrue(self.state(pr).get('waiting')['paused'])
+        self.sweep(paused, now=DAY - 1)
+        self.assertEqual(self.sweep([draft, other_base], now=DAY), [])
+        for pr in (draft, other_base):
+            self.assertEqual(self.state(pr).get('waiting')['since'], DAY)
 
     def test_missing_deadline_state_recovers_from_the_current_notice(self):
         pr = listing(68, updated='2026-12-20T19:21:00Z')
