@@ -33,7 +33,7 @@ public:
     std::uint8_t unk2D;      // 2D
 };
 
-// The middle base of the chain: it sets the shape type that the most derived class may replace.
+// The middle base of the chain: it sets the default shape type, which the third base replaces.
 class Shapeb3f190Mid : public Shapeb3f190Root
 {
 public:
