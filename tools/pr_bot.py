@@ -7049,9 +7049,8 @@ class Bot:
     def retry_records(self, directory):
         """Run the record step again for PRs that merged but were not recorded. Returns the PR numbers recorded."""
         self.adopt_lost_merges(directory)
-        recorded = []
-        due = [row for row in merged_unrecorded(directory, time.time())
-               if self.record_waits.get(row[:2], (0, 0))[0] <= time.time()]
+        recorded, now = [], time.time()
+        due = [row for row in merged_unrecorded(directory, now) if self.record_waits.get(row[:2], (0, 0))[0] <= now]
         # The free trees first. Then wait for the busy ones: with a queue of PRs a tree is free only for a moment
         # between two of them, so a retry that just looks again later finds it busy every time.
         for longest in (0, RECORD_TREE_WAIT):
@@ -7072,7 +7071,8 @@ class Bot:
                         # the running PRs. Kept in memory: a restart, which may bring the fix, tries at once.
                         delay = min(2 * self.record_waits.get((number, head), (0, RECORD_RETRY_EVERY / 2))[1],
                                     RECORD_RETRY_MAX)
-                        self.record_waits[number, head] = (time.time() + delay, delay)
+                        # Half a round early: the round that is due then must not miss it by a moment.
+                        self.record_waits[number, head] = (now + delay - RECORD_RETRY_EVERY / 2, delay)
                     self.say_unrecorded(State(directory, number, head), number, head, len(rvas), exc)
             due = busy
         return recorded
@@ -7240,10 +7240,13 @@ class Bot:
         return next(iter(self.task_slots(number, head)), self)
 
     def task_slots(self, number, head):
-        """Every slot whose tree holds the PR's confirm tasks: another tree may have copied them to land the PR."""
-        slots = [self.for_slot(index) for index in (*range(POOL_SIZE), 'merge')]
-        return [slot for slot in slots
-                if next((slot.tree / '.local/tasks').glob(f'prbot-{number}-{head[:8]}-*'), None)]
+        """Every slot whose tree holds the PR's confirm tasks: another tree may have copied them to land the PR. A copy
+        that broke off has fewer of them and is left out."""
+        found = {}
+        for index in (*range(POOL_SIZE), 'merge'):
+            slot = self.for_slot(index)
+            found[slot] = len(list((slot.tree / '.local/tasks').glob(f'prbot-{number}-{head[:8]}-*')))
+        return [slot for slot, count in found.items() if count and count == max(found.values())]
 
     def rebind_unit_maps(self, number, head, rvas):
         """Recreate the unit symbol maps of a merged PR's tasks that a later PR's tree clean removed.

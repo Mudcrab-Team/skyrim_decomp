@@ -1897,12 +1897,17 @@ class PoolTests(WorkDir):
 
         def record(*_):
             tried.append(clock[0])
-            raise pr_bot.Stop('no')
-        bot.record = record
+            clock[0] += 90  # the step takes a while before it fails
+            raise error
+        bot.record, start, error = record, clock[0], pr_bot.GhFailure('gh failed', 'timeout')
         with mock.patch.object(pr_bot.time, 'time', lambda: clock[0]):
-            for _ in range(12 * 6):  # twelve hours of passes, one every ten minutes
+            bot.retry_records(self.work / 'state')
+            self.assertEqual(bot.record_waits, {}, 'GitHub being down is no reason to pause')
+            tried.clear()
+            error = pr_bot.Stop('no')
+            for turn in range(12 * 6):  # twelve hours of passes, one every ten minutes
+                clock[0] = start + turn * pr_bot.RECORD_RETRY_EVERY
                 bot.for_slot(1).retry_records(self.work / 'state')
-                clock[0] += pr_bot.RECORD_RETRY_EVERY
             pauses = [round((b - a) / 60) for a, b in zip(tried, tried[1:])]
             self.assertEqual(pauses, [10, 20, 40, 80, 160, 240])
             clock[0] += pr_bot.RECORD_RETRY_MAX
@@ -1910,10 +1915,25 @@ class PoolTests(WorkDir):
             self.assertEqual(bot.for_slot(2).retry_records(self.work / 'state'), [21])
         self.assertEqual(bot.record_waits, {})
 
+    def test_a_pass_of_retries_waits_for_busy_trees_only_so_long_in_all(self):
+        self.approved(21, 'a', merged=True)
+        self.approved(22, 'b', merged=True)
+        bot, clock, waits = FakeBot(self.work), [0.0], []
+
+        def busy(_directory, _number, _head, _rvas, wait):
+            waits.append(wait)
+            clock[0] += 1000
+        bot.retry_record = busy
+        with mock.patch.object(pr_bot.time, 'monotonic', lambda: clock[0]):
+            self.assertEqual(bot.retry_records(self.work / 'state'), [])
+        self.assertEqual(waits, [0, 0, pr_bot.RECORD_TREE_WAIT, pr_bot.RECORD_TREE_WAIT - 1000])
+
     def test_a_retry_uses_a_free_tree_that_has_the_tasks_too(self):
         _, head = self.approved(21, 'a', merged=True)
         for tree in ('tree-1', 'tree-merge'):
-            (self.work / tree / '.local/tasks/prbot-21-aaaaaaaa-0').mkdir(parents=True)
+            for part in (0, 1):
+                (self.work / tree / f'.local/tasks/prbot-21-aaaaaaaa-{part}').mkdir(parents=True)
+        (self.work / 'tree/.local/tasks/prbot-21-aaaaaaaa-0').mkdir(parents=True)  # a copy that broke off
         bot, used = FakeBot(self.work), []
         bot.gh_json = lambda *a: dict(number=21, headRefOid='z', author=dict(login='x'))
         bot.republish_rows = lambda rvas: []
