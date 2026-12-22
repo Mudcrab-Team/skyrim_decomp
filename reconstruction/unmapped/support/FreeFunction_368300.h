@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Function368300: GUESS(low); neutral name for the console command wrapper
 // GetCrimeGoldNonviolent: declared and labelled in the included merged header
-// Script::ParseParameters, SCRIPT_PARAMETER, ScriptData, ScriptLocals: community declarations
+// SCRIPT_PARAMETER, ScriptData, ScriptLocals, TESObjectREFR, Script: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter types of SCRIPT_FUNCTION::Execute_t (RE/S/SCRIPT_FUNCTION.h)
+// Script::ParseParameters: declared and labelled in the included merged header
 #pragma once
 
 #include <cstdint>

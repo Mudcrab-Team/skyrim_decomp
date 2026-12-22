@@ -6,6 +6,8 @@
 // ResourceEntry42eb70, EntryList42eb70, ReleaseQueue42eb70: GUESS(low)
 // CASCtrl, LoadEntry_42e7c0: SYMBOLS(tesv-2013-map); BSResource::EntryDBBase members with this role and these parameters
 // LipSynchAnimDB::ProcessStatus: CRASHLOGGER_PDB(59818@2026.10.24); the name of the twin at 0x246c20, not of this function
+// kRefCountMask, kUpdating, kStateMask, kQueued, kReloading, kLoaded, kReleasing, kFailed, kCancelled, kLocked: GUESS(low); the values are in the code, the names say what it does in each state
+// ctrl, args, next, lock, head, tail, lists, flushIndex, releaseQueue, argsPool, Push, Push_42ee60, unk*: GUESS(low)
 #pragma once
 
 #include "FreeFunction_42c8e0.h"

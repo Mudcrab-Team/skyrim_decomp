@@ -23,8 +23,9 @@ namespace WeaponAttack
     };
 }
 
-// The array of recent items. The merged BSTArray removes only without keeping the order, and
-// its Add indexes the new slot, while the target works out the address of the slot before it constructs, so both are written here.
+// The array of recent items. The merged BSTArray removes items only without keeping the order, and its ConstructItems
+// indexes every slot from the start of the array, while here a pointer to the first new slot is made before the loop.
+// Both steps are therefore written here.
 template <class T>
 class RecentItems9a33e0 : public BSTArray<T>
 {

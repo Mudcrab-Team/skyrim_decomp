@@ -1,7 +1,8 @@
-// Source exposure: mixed (CrashLogger PDB name; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB name; the 2013 symbol map; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // BSTArray::RemoveElements: CRASHLOGGER_PDB(59818@2026.10.24); the callee at 0xce0980, which the included merged header declares as Unlockce0980::Functionce0980
+// Iterator2d6000::~Iterator2d6000: SYMBOLS(tesv-2013-map) GUESS(medium); the map has destructors for the game's array iterators (BSTArrayConstIterator); that this class is one is inferred
 // Array2d6000, Iterator2d6000, Erase_2d6000, IndexOf, RemoveRange, data, capacity, unk0C, size, item: GUESS(low) STANDIN
 #pragma once
 
@@ -15,7 +16,8 @@ struct Iterator2d6000
     Iterator2d6000() : item(nullptr) {}
     explicit Iterator2d6000(std::uint32_t* a_item) : item(a_item) {}
     Iterator2d6000(const Iterator2d6000& a_rhs) : item(a_rhs.item) {}
-    // guess: a destructor with nothing to do; the only sign of it is the room the function keeps for a by-value copy.
+    // guess: a destructor with nothing to do, as the 2013 map has one for the game's array iterators. The compared function
+    // also keeps room for a by-value copy, which it does not do without a destructor here.
     ~Iterator2d6000() {}
 
     std::uint32_t* item;  // 00

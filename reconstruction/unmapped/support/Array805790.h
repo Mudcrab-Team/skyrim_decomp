@@ -1,4 +1,4 @@
-// Source exposure: mixed (CrashLogger PDB name; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB name; the 2013 symbol map, through Array2d6000.h; the pinned image listing).
 // Code origin: stamped as a twin of 0x2d6000 (unmapped/support/Array2d6000.h).
 // SPDX-License-Identifier: CC0-1.0
 // BSTArray::RemoveElements: CRASHLOGGER_PDB(59818@2026.10.24); the callee at 0xce0980, which the merged bscore/Unlockce0980.h declares as Unlockce0980::Functionce0980

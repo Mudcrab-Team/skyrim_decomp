@@ -1,4 +1,4 @@
-// Source exposure: mixed (CrashLogger PDB name; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB name; the 2013 symbol map; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // 0x2d6000 Array2d6000::Erase_2d6000

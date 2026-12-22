@@ -16,6 +16,8 @@
 class Result_12d1760
 {
 public:
+    // noexcept: the address map in the exception data of the compared caller has no entry for this call; without the
+    // specifier the compiler adds one there (FuncInfo.n_ip_map).
     Result_12d1760(Result_12d1760&& a_other) noexcept;  // callee at 0x12d1760
 
     std::uint64_t         unk000;    // 000

@@ -1,13 +1,13 @@
 // Source exposure: mixed (run-time type information of the image; community declarations; declarations of the included merged headers; the pinned image listing).
-// Code origin: reconstruction written from the pinned image listing, on the project dispatcher headers; EffectSetting form type value from CommonLibSSE-NG.
+// Code origin: reconstruction written from the pinned image listing, on the project dispatcher headers; the dispatcher comes from the header of its twin 0xa105d0 (bsscript/NativeFunction1_a105d0.h); EffectSetting form type value from CommonLibSSE-NG.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NativeFunction1: EXE_RTTI
 // FORMTYPE: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ResolveEffectSetting, UnpackArgument, PackObject, Stub, stub: GUESS(low)
+// ResolveEffectSetting, UnpackArgument: GUESS(low)
+// NativeFunction1 for functions that return a bool, PackObject, Stub, stub: declared and labelled in the included NativeFunction1_a105d0.h
 #pragma once
 
-#include "bsscript/NativeFunction1.h"
-#include "bsscript/Actor_a0d920.h"
+#include "NativeFunction1_a105d0.h"
 #include "EffectSetting_9fd810.h"
 
 namespace BSScript
@@ -42,44 +42,6 @@ namespace BSScript
         }
         return nullptr;
     }
-
-    // Packs a bool into a script value.
-    inline Variable PackObject(bool a_src, IVirtualMachine&)
-    {
-        TypeInfo type(TypeInfo::kBool);
-        Variable result(type);
-        result.value = a_src ? 1u : 0u;
-        return result;
-    }
-
-    // The dispatcher for functions that return a bool: one success flag, as in the void dispatcher of the shared header.
-    template <class Base, class A0>
-    class NativeFunction1<Base, bool, A0> : public NativeFunctionBase
-    {
-    public:
-        using Stub = bool (*)(IVirtualMachine* a_vm, std::uint32_t a_stackID, Base* a_base, A0 a_arg0);
-
-        bool MarshallAndDispatch(Variable& a_baseValue, IVirtualMachine& a_vm, std::uint32_t a_stackID,
-                                         Variable& a_resultValue, const StackFrame& a_frame) const override  // 16
-        {
-            const Stack* stack = a_frame.parent;
-            std::uint32_t page = stack->GetPageForFrame(&a_frame);
-            A0 arg0 = UnpackArgument<A0>(a_frame, 0, page, a_vm);
-            Stub callback = stub;
-            bool success = true;
-            Base* base = UnpackObject<Base>(a_baseValue, a_vm);
-            if (base) {
-                bool value = callback(&a_vm, a_stackID, base, arg0);
-                Variable result = PackObject(value, a_vm);
-                a_resultValue = result;
-            } else {
-                success = false;
-            }
-            return success;
-        }
-
-        Stub stub;  // 50
-    };
 
     // Instantiated in the matching .cpp.
     extern template class NativeFunction1<Actor, bool, EffectSetting*>;

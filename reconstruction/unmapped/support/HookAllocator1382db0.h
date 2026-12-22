@@ -16,7 +16,7 @@ struct Object1382db0;
 class OwningPointer1382db0
 {
 public:
-    OwningPointer1382db0(OwningPointer1382db0&& a_other) noexcept :
+    OwningPointer1382db0(OwningPointer1382db0&& a_other) :
         ptr(a_other.ptr),
         release(a_other.release)
     {

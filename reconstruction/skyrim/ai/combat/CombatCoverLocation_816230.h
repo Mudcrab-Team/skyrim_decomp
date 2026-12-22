@@ -5,7 +5,7 @@
 // CombatCoverLocation::dtor_deleting: CRASHLOGGER_PDB(59818@2026.10.24)
 // CombatCoverReservation, CombatCoverReservation::UnreserveCover: SYMBOLS(tesv-2013-map) GUESS(medium); the map has the name and signature, the match to this callee is inferred
 // CombatManager, CombatManager::unk30: declared and labelled in the included merged CombatManager_852b90.h
-// CombatPlace_814900, CombatCover_814900, place, cover, g_combatManager3254a78, flags, unk*: GUESS(low) STANDIN; the global is named as in the merged unit CalmEffect_5e57c0; the merged CombatTargetLocation_85d260 calls it g_combatWorld3254a78
+// CombatPlace_814900, CombatSpot_814900, CombatCover_814900, place, spot, cover, g_combatManager3254a78, flags, unk*: GUESS(low) STANDIN; the global is named as in the merged unit CalmEffect_5e57c0; the merged CombatTargetLocation_85d260 calls it g_combatWorld3254a78
 #pragma once
 
 #include <cstddef>
@@ -35,20 +35,28 @@ struct CombatPlace_814900
     std::uint16_t unk08;  // 08
 };
 
+// guess: that spot with a value of its own. The constructor at 0x814900 copies nothing at 14, so it is taken as padding.
+struct CombatSpot_814900
+{
+    CombatPlace_814900 place;  // 00
+    std::uint32_t      unk10;  // 10
+};
+static_assert(offsetof(CombatSpot_814900, unk10) == 0x10, "CombatSpot_814900::unk10 offset");
+
 // The cover that a location stands for; the constructor copies it whole.
 struct CombatCover_814900
 {
-    std::uint8_t       unk00[4];  // 00
-    CombatPlace_814900 place;     // 08
-    std::uint32_t      unk18;     // 18
-    std::uint32_t      unk20;     // 20, the reservation is looked up by it
-    NiPoint3           unk24;     // 24
-    NiPoint3           unk30;     // 30
-    NiPoint3           unk3C;     // 3C
-    NiPoint3           unk48;     // 48
-    float              unk54;     // 54
+    std::uint8_t      unk00[4]; // 00
+    CombatSpot_814900 spot;     // 08
+    std::uint32_t     unk20;    // 20, the reservation is looked up by it
+    NiPoint3          unk24;    // 24
+    NiPoint3          unk30;    // 30
+    NiPoint3          unk3C;    // 3C
+    NiPoint3          unk48;    // 48
+    float             unk54;    // 54
 };
-static_assert(offsetof(CombatCover_814900, unk18) == 0x18, "CombatCover_814900::unk18 offset");
+static_assert(offsetof(CombatCover_814900, unk20) == 0x20, "CombatCover_814900::unk20 offset");
+static_assert(offsetof(CombatCover_814900, unk54) == 0x54, "CombatCover_814900::unk54 offset");
 static_assert(sizeof(CombatCover_814900) == 0x58, "CombatCover_814900 size");
 
 // A place to take cover. The member types follow the constructor at 0x814900 and the functions that save and load the object.

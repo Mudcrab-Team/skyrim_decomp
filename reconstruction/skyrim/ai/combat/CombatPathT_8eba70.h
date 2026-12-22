@@ -1,7 +1,7 @@
 // Source exposure: mixed (the image's run-time type information; CrashLogger PDB names; community declarations through the included merged headers; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// CombatPathT_8eba70, CombatPathRequestAdapter_8eba70, CombatPathingRequestAdapter_8eba70, PathingRequestFlyOrbit_8eba70: EXE_RTTI STANDIN; the classes named before the suffix
+// CombatPathT_8eba70, CombatPathingRequestAdapter_8eba70, PathingRequestFlyOrbit_8eba70: EXE_RTTI STANDIN; the classes named before the suffix
 // CombatPathingRequestAdapter_8eba70::CombatPathingRequestAdapter_8eba70: CRASHLOGGER_PDB(59818@2026.10.24); the parameter type is guessed
 // CreateRequest, HoldNewRequest, a_held, a_request, a_size, created, old, sharedData, wrappedRequest: GUESS(low)
 // unk10, unk128, unk12C, unk130, unk134, unk138: GUESS(low)
@@ -54,14 +54,6 @@ CombatPathingRequestAdapter* HoldNewRequest(BSTSmartPointer<CombatPathingRequest
     }
     return a_held.ptr;
 }
-
-// The request half of a path that flies. The merged class declares the step of slot 11 without the result it returns.
-template <class T>
-class CombatPathRequestAdapter_8eba70 : public CombatPathRequestAdapter<T>
-{
-public:
-    CombatPathingRequestAdapter* CreateRequest() { return HoldNewRequest<T>(this->pathingRequest); }
-};
 
 // A combat path. Its slot 11 creates the request and returns it; the merged CombatPathT declares that slot without a
 // result, so an override cannot return one and the step is a member of its own here.

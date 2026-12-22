@@ -14,7 +14,8 @@
 class CallbackState130e150
 {
 public:
-    // noexcept: the target's exception data has no entry for this call; the copy only takes references (FreeFunction_130c790)
+    // noexcept: the address map in the exception data of the compared caller has no entry for this call; without the
+    // specifier the compiler adds one there (FuncInfo.n_ip_map). The copy only takes references (FreeFunction_130c790).
     CallbackState130e150(const CallbackState130e150& a_other) noexcept;  // 0x130c790
     ~CallbackState130e150();                                             // 0x1303f90
 

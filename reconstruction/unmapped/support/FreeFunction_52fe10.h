@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; compared functions from the pinned image).
+// Source exposure: mixed (community headers; the Fallout 3 sibling and the Fallout 4 symbol file, through the shared header bscore/AutoMemContext.h; compared functions from the pinned image).
 // Code origin: original reconstruction from pinned image analysis and project declarations.
 // Adapted bodies: none
 // SPDX-License-Identifier: CC0-1.0
@@ -7,6 +7,7 @@
 // Append, RegisterEvent_5330a0, g_fields_32040b8, g_id_20b3a64: GUESS(low)
 // g_text_18e5f80, g_text_18455ac, g_text_18e5f84, g_text_182d068: GUESS(low)
 // g_text_18e5f90, g_text_181cae8, g_text_18e5f94, g_text_18e5fdc: GUESS(low)
+// AutoMemContext: declared and labelled in the included bscore/AutoMemContext.h
 #pragma once
 
 #include <cstdint>
@@ -19,7 +20,10 @@
 #include "FreeFunction_533d10.h"
 
 namespace ResearchLayouts {
+// The merged header only declares these two destructors. They are defined here, empty, because the functor that Append
+// makes on its stack runs both of them.
 inline IAllocatorFunctor::~IAllocatorFunctor() {}
+// The functor owns nothing: it only points at the array.
 template<class Allocator>
 inline ArrayAllocatorFunctorLayout<Allocator>::~ArrayAllocatorFunctorLayout() {}
 }
