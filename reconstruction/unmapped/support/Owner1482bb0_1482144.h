@@ -1,8 +1,8 @@
 // Source exposure: mixed (the pinned image listing; the merged header FreeFunction_13052c0.h, reached through Owner1386b48.h, which states its own sources).
-// Code origin: adapted from the merged unit unmapped/support/Owner1482114_1482114 (0x1482114): the same way to emit an entry of a second base; bases, offsets and slots read from the pinned image listing.
+// Code origin: from the pinned image listing: bases, offsets and slots. The empty constructor that makes the compiler emit the entries is taken from the merged unit unmapped/support/Owner13b088c_13b088c (0x13b088c).
 // SPDX-License-Identifier: CC0-1.0
 // Owner1482bb0_1482144, Object1240_1482144, Object1258_1482144, unk1A0, unk1B0, unk1C0, unk1240, unk1250, unk1258, unk1268: GUESS(low) STANDIN; partial view, the size, the base offsets and the destructor slots are observed
-// Owner1386b48LockedComposite, Node130a390, Detach: GUESS(low) STANDIN; declared in the included header
+// Owner1386b48LockedComposite, Node130a390: GUESS(low) STANDIN; declared in the included header
 #pragma once
 
 #include <cstddef>
@@ -22,6 +22,7 @@ class Object1258_1482144;
 class Owner1482bb0_1482144 : public Owner1386b48LockedComposite, public Node130a390
 {
 public:
+    Owner1482bb0_1482144();
     ~Owner1482bb0_1482144() override;  // deleting destructor at 0x1482bb0; entry for the base at 0x178, compared: 0x1482144
 
     // The members as the destructor at 0x1481dc0 releases them; the filler covers members that are not worked out.

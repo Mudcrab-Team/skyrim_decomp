@@ -1,5 +1,5 @@
 // Source exposure: mixed (type names in the pinned image; CrashLogger PDB names; the pinned image listing; the merged header FreeFunction_13052c0.h, which states its own sources).
-// Code origin: adapted from the merged unit unmapped/support/Owner1482114_1482114 (0x1482114): the same way to emit an entry of a second base; bases, offsets and slots read from the pinned image listing.
+// Code origin: from the pinned image listing: bases, offsets and slots. The empty constructor that makes the compiler emit the entries is taken from the merged unit unmapped/support/Owner13b088c_13b088c (0x13b088c).
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none
 // Owner1386b48, LockedChildList1386b48, LockedDoubleBuffer1386b48, Owner1386b48LockedComposite, Owner1386b48Base178, Owner1386b48State, their members: GUESS(low) STANDIN; partial views. The base offsets and slots are observed; the members come from the constructor at 0x1386490 and the destructor at 0x1386d80
@@ -115,6 +115,7 @@ static_assert(sizeof(Owner1386b48State) == 0x78, "Owner1386b48State size");
 class Owner1386b48 : public Owner1386b48LockedComposite, public Owner1386b48Base178, public Owner1386cc0
 {
 public:
+    Owner1386b48();
     ~Owner1386b48() override;  // deleting destructor at 0x1386d80; entry for the base at 0x198, compared: 0x1386b48
     // For the base at 0x18; the entry for the base at 0x178 is compared: 0x138856c
     void Slot00(bnet::UniquePtr<PrimaryBase130a390> a_child) override;  // 0x1388510
