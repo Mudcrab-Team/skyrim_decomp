@@ -101,9 +101,9 @@ public:
     virtual ~ServiceRequestBase_13d41d0();  // 00
 
     void HideRequestList(const char* a_field);    // compared: 0x13d41d0
-    void HideRequestValue(const char* a_field);   // compared: 0x13d4330
-    void HideResponseList(const char* a_field);   // compared: 0x13d4490
-    void HideResponseValue(const char* a_field);  // compared: 0x13d45f0
+    void HideRequestValue(const char* a_field);   // at 0x13d4330, declared only
+    void HideResponseList(const char* a_field);   // at 0x13d4490, declared only
+    void HideResponseValue(const char* a_field);  // at 0x13d45f0, declared only
 
     std::uint8_t      unk00008[0x217F0];     // 00008
     FieldNameList<10> hiddenRequestValues;   // 217F8

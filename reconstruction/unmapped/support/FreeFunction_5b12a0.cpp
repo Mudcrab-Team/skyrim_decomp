@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x5b12a0 Function5b12a0
 // CI hash: 0x5b12a0 ?Function5b12a0@@YAXPEAVModManagerMenu_5b12a0@@PEBDHAEAVGFxValue@@@Z
-// Adapted bodies: none
+// Adapted bodies: Function57fd40 (unmapped/support/FreeFunction_57fd40.cpp)
 #include "FreeFunction_5b12a0.h"
 
 // Makes a script function that calls the menu back with an identifier, and stores it as a named member of the target object.

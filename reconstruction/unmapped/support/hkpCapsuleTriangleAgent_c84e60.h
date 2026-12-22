@@ -20,5 +20,5 @@ public:
     static void initAgentFuncInverse(hkpCollisionDispatcher_c83130::AgentFuncs& a_funcs) { Functionc84e20(reinterpret_cast<Tablec84e20*>(&a_funcs)); }
 
     static void registerAgent(hkpCollisionDispatcher_c83130* a_dispatcher);   // compared: 0xc84e60
-    static void registerAgent2(hkpCollisionDispatcher_c83130* a_dispatcher);  // compared: 0xc84ed0
+    static void registerAgent2(hkpCollisionDispatcher_c83130* a_dispatcher);  // at 0xc84ed0, declared only
 };

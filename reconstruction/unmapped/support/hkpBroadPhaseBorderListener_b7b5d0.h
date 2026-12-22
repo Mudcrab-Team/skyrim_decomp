@@ -71,7 +71,7 @@ class hkpBroadPhaseBorderListener : public hkReferencedObject, public hkpBroadPh
 public:
     ~hkpBroadPhaseBorderListener() override;
     void addCollisionPair(hkpTypedBroadPhaseHandlePair_b7b5d0& a_pair) override;     // compared: 0xb7b5d0
-    void removeCollisionPair(hkpTypedBroadPhaseHandlePair_b7b5d0& a_pair) override;  // compared: 0xb7b660
+    void removeCollisionPair(hkpTypedBroadPhaseHandlePair_b7b5d0& a_pair) override;  // at 0xb7b660, declared only
 };
 static_assert(sizeof(hkpBroadPhaseBorderListener) == 0x18, "hkpBroadPhaseBorderListener size");
 static_assert(offsetof(hkpLinkedCollidable, m_ownerOffset) == 0x20, "hkpLinkedCollidable m_ownerOffset offset");

@@ -15,6 +15,6 @@ class hkpPhantomBroadPhaseListener : public hkReferencedObject, public hkpBroadP
 {
 public:
     void addCollisionPair(hkpTypedBroadPhaseHandlePair_b7b5d0& a_pair) override;     // compared: 0xb7b360
-    void removeCollisionPair(hkpTypedBroadPhaseHandlePair_b7b5d0& a_pair) override;  // compared: 0xb7b3e0
+    void removeCollisionPair(hkpTypedBroadPhaseHandlePair_b7b5d0& a_pair) override;  // at 0xb7b3e0, declared only
 };
 static_assert(sizeof(hkpPhantomBroadPhaseListener) == 0x18, "hkpPhantomBroadPhaseListener size");

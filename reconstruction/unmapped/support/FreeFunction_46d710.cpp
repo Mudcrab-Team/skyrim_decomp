@@ -16,6 +16,7 @@ inline AutoRegisterFactory<BSTDerivedCreator<BGSProcedureFlightGrab, IProcedure>
     manager.table.SetAtImpl_45c9f0(Obj178b670::g_unk31ec7c8, this, previousValue);
 }
 
+// Adds nothing to the base constructor, which registers the creator.
 template <>
 inline AutoRegisterCreator<BGSProcedureFlightGrab, ProcedureFactoryManager>::AutoRegisterCreator()
 {

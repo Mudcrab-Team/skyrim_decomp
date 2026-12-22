@@ -21,5 +21,5 @@ static_assert(offsetof(Owner1294480, second) == 0x80, "Owner1294480::second offs
 static_assert(sizeof(Owner1294480) == 0x2040, "Owner1294480 size");
 
 // Runs the object destructor and optionally frees its storage when bit 0 of a_flags is set.
-// noexcept: the target's exception data has a terminate state covering this call.
+// noexcept: the target's exception data marks the function as noexcept and has a terminate state covering the two release calls.
 Owner1294480* Function1294480(Owner1294480* a_self, std::uint32_t a_flags) noexcept;  // compared: 0x1294480

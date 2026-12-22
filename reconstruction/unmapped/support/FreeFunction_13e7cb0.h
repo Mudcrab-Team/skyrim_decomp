@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; function boundaries from CrashLogger's PDB through the included headers).
 // Boundary source: CRASHLOGGER_PDB(59818@2026.10.24)
-// Code origin: written from the pinned image listing; the function body is adapted from the project's own sibling reconstruction unmapped/support/FreeFunction_13e8e70, itself written from the pinned image listing.
-// Adapted bodies: none from outside this repository
+// Code origin: written from the pinned image listing; the function body is adapted from this project's own reconstruction of 0x13e8e70 (unmapped/support/FreeFunction_13e8e70), which was not merged when this was written.
+// Adapted bodies: the function body, from unmapped/support/FreeFunction_13e8e70.cpp (this project, CC0-1.0)
 // SPDX-License-Identifier: CC0-1.0
 // Function13e7cb0, Text13e7cb0, Items13e7cb0, Texts13e7cb0, Convert13e7cb0, heap, size, local, begin, end, Capacity: GUESS(low)
 // JsonReadArray_13f1260, Append_1404890, Back_1404360: GUESS(low)
@@ -28,8 +28,9 @@ struct Items13e7cb0
     // Forgets the items; the heap block gives its memory back afterwards.
     ~Items13e7cb0()
     {
-        if (heap.begin != heap.end)
+        if (heap.begin != heap.end) {
             heap.Clear();
+        }
         size = 0;
     }
 

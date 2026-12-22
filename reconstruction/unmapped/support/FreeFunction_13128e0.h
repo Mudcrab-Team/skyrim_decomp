@@ -123,7 +123,7 @@ inline WalletResponsePtr MakeWalletResponse(WalletResponseFactory* a_factory, st
     return response;
 }
 
-struct Session;
+class Session;
 extern std::shared_ptr<Session> g_noSession_3358030;  // 0x3358030
 
 bool IsServiceReady_12fce70();                                     // 0x12fce70, declared only
@@ -155,11 +155,11 @@ WalletServiceRoot* GetWalletServiceRoot_12fc5f0();  // 0x12fc5f0, declared only
 class CreditByExternalIdRequest_13a2730 : public ServiceRequest<WalletResponse>
 {
 public:
-    CreditByExternalIdRequest_13a2730(std::shared_ptr<Session> a_session, std::int64_t a_amount, const char* a_externalId, OptionalFlag a_globalWallet, WalletResponsePtr&& a_response);  // 0x13a2730, declared only
+    CreditByExternalIdRequest_13a2730(std::shared_ptr<Session> a_session, std::uint64_t a_amount, const char* a_externalId, OptionalFlag a_globalWallet, WalletResponsePtr&& a_response);  // 0x13a2730, declared only
 
     void Unk_03() override;  // 03
     void Unk_04() override;  // 04
 };
 static_assert(sizeof(CreditByExternalIdRequest_13a2730) == 0x23040, "CreditByExternalIdRequest_13a2730 size");
 
-Obj13109a0 CreditByExternalId13128e0(std::uint64_t a_sessionId, std::int64_t a_amount, const char* a_externalId, bool a_globalWallet, WalletResponseFactory* a_factory);  // compared: 0x13128e0
+Obj13109a0 CreditByExternalId13128e0(std::uint64_t a_sessionId, std::uint64_t a_amount, const char* a_externalId, bool a_globalWallet, WalletResponseFactory* a_factory);  // compared: 0x13128e0

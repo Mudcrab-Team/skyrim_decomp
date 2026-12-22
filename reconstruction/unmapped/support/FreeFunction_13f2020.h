@@ -1,5 +1,5 @@
 // Source exposure: mixed (CrashLogger PDB names; the pinned image listing; the included wrapper header took function boundaries from CrashLogger's PDB).
-// Code origin: adapted from the draft reconstruction of 0x139e5c0 (unmapped/support/FreeFunction_139e5c0), which reads the same kind of list with a smaller element.
+// Code origin: adapted from this project's own reconstruction of 0x139e5c0 (unmapped/support/FreeFunction_139e5c0), which was not merged when this was written; it reads the same kind of list with a smaller element.
 // SPDX-License-Identifier: CC0-1.0
 // FixedVector: CRASHLOGGER_PDB(59818@2026.10.24); bnet::_impl::FixedVector there
 // FixedVector::heap, FixedVector::count, FixedVector::storage and the names of its functions: GUESS(low)

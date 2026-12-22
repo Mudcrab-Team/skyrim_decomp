@@ -14,11 +14,11 @@ void ReleaseRequest_130f9c0(void* a_request);  // 0x130f9c0, declared only
 class DebitByIdRequest_13a38e0 : public ServiceRequest<WalletResponse>
 {
 public:
-    DebitByIdRequest_13a38e0(std::shared_ptr<Session> a_session, std::int64_t a_amount, std::uint64_t a_currencyId, OptionalFlag a_globalWallet, WalletResponsePtr&& a_response);  // 0x13a38e0, declared only
+    DebitByIdRequest_13a38e0(std::shared_ptr<Session> a_session, std::uint64_t a_amount, std::uint64_t a_currencyId, OptionalFlag a_globalWallet, WalletResponsePtr&& a_response);  // 0x13a38e0, declared only
 
     void Unk_03() override;  // 03
     void Unk_04() override;  // 04
 };
 static_assert(sizeof(DebitByIdRequest_13a38e0) == 0x23040, "DebitByIdRequest_13a38e0 size");
 
-Obj13109a0 DebitById1313540(std::uint64_t a_sessionId, std::int64_t a_amount, std::uint64_t a_currencyId, bool a_globalWallet, WalletResponseFactory* a_factory);  // compared: 0x1313540
+Obj13109a0 DebitById1313540(std::uint64_t a_sessionId, std::uint64_t a_amount, std::uint64_t a_currencyId, bool a_globalWallet, WalletResponseFactory* a_factory);  // compared: 0x1313540

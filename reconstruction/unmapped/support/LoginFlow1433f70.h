@@ -13,7 +13,7 @@ class LoginFlow1433f70
 {
 public:
     void OnConnectReply(const ConnectReply13abc50& a_reply);  // compared: 0x1433f70
-    void OnSystemsReply(const SystemsReply13abc50& a_reply);  // compared: 0x1434000
+    void OnSystemsReply(const SystemsReply13abc50& a_reply);  // at 0x1434000, declared only
 
     std::uint8_t       unk000[0x148];  // 000
     float              progress;       // 148

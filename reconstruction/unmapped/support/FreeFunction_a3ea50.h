@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing and its RTTI; community declarations).
-// Code origin: original reconstruction from the pinned image listing, on the community declarations named below. Stamped as a twin of 0xa135b0 (unmapped/support/FreeFunction_a135b0), whose header it shares.
+// Code origin: reconstruction from the pinned image listing, on the community declarations named below. Stamped as a twin of 0xa135b0 (unmapped/support/FreeFunction_a135b0), whose header it shares.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESObjectARMO: EXE_RTTI; the template argument in the table name of the registered function
 // BSScript::IVirtualMachine, BSTSmartPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the included headers

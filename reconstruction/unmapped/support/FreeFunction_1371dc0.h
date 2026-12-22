@@ -1,8 +1,8 @@
 // Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction written from the pinned image listing, stamped as a twin of 0x133de30 (unmapped/support/FreeFunction_133de30); the text type comes from the included InlineText137d7c0.h.
+// Code origin: reconstruction written from the pinned image listing, stamped as a twin of 0x133de30 (unmapped/support/FreeFunction_133de30); the text type comes from the included InlineText137d7c0.h.
 // SPDX-License-Identifier: CC0-1.0
 // Function1371dc0, EncodeBase64_13da400, a_data, a_size, a_text, a_out, a_breakLines: GUESS(low)
-// Adapted bodies: none.
+// Adapted bodies: the compared body, from its twin 0x133de30 (unmapped/support/FreeFunction_133de30)
 #pragma once
 
 #include "../buffers/InlineText137d7c0.h"

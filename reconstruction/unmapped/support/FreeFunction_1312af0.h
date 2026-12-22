@@ -1,9 +1,10 @@
-// Source exposure: mixed (pinned image RTTI and listing; class names through the sibling reconstruction).
-// Code origin: written from the pinned image listing; the request hand-over is adapted from the project's own sibling reconstruction unmapped/support/FreeFunction_12f1960, itself written from the pinned image listing.
-// Adapted bodies: none from outside this repository
+// Source exposure: mixed (the pinned image listing, its strings and its RTTI).
+// Code origin: written from the pinned image listing; the request hand-over is adapted from this project's own reconstruction of 0x12f1960 (unmapped/support/FreeFunction_12f1960), which was not merged when this was written. The body is that of 0x13126d0 (unmapped/support/FreeFunction_13126d0) for another request.
+// Adapted bodies: the compared body, from unmapped/support/FreeFunction_13126d0.cpp (this project, CC0-1.0)
 // SPDX-License-Identifier: CC0-1.0
 // bnet::UniquePtr, bnet::Callback: EXE_RTTI; class names only
-// Function1312af0, UniquePtr1312af0, Response1312af0, Callback1312af0, Session, FirstParams1312af0, SecondParams1312af0: GUESS(low) STANDIN
+// Function1312af0, UniquePtr1312af0, Response1312af0, Callback1312af0, Session: GUESS(low) STANDIN
+// a_amount, a_currencyId: GUESS(low); after the field names that the constructor at 0x13a2990 writes them under
 // NoOption1312af0, Request_13a2990, Client1312af0, Context1312af0, New1312af0, CloneForSession1312af0: GUESS(low) STANDIN
 // Slot1, Slot2, Clone, Unk_03, Unk_04, Submit_13485b0, IsReady_12fce70, FindSession_13050d0, GetContext_12fc5f0, Fail_13109a0, DeleteRequest_130f980, g_noSession_3358030: GUESS(low)
 // data, release, session, client, value, engaged, unk000, unk078, unk080, text, unk0000, unk1A53, unk1A55, started, stopped: GUESS(low)
@@ -53,8 +54,9 @@ public:
 
     ~UniquePtr1312af0()
     {
-        if (release)
+        if (release) {
             release(data);
+        }
         data = nullptr;
     }
 
@@ -85,8 +87,6 @@ public:
 };
 
 class Session;
-struct FirstParams1312af0;
-struct SecondParams1312af0;
 
 // guess: an optional one-byte setting; this function always leaves it out.
 struct NoOption1312af0
@@ -106,8 +106,9 @@ struct NoOption1312af0
 
     ~NoOption1312af0()
     {
-        if (engaged)
+        if (engaged) {
             engaged = false;
+        }
     }
 
     std::uint8_t value;    // 00
@@ -118,7 +119,7 @@ struct NoOption1312af0
 class Request_13a2990 : public ServiceRequest<Response1312af0>
 {
 public:
-    Request_13a2990(std::shared_ptr<Session> a_session, const FirstParams1312af0* a_first, const SecondParams1312af0* a_second, NoOption1312af0 a_option, UniquePtr1312af0<Response1312af0>&& a_callback);  // 0x13a2990
+    Request_13a2990(std::shared_ptr<Session> a_session, std::uint64_t a_amount, std::uint64_t a_currencyId, NoOption1312af0 a_option, UniquePtr1312af0<Response1312af0>&& a_callback);  // 0x13a2990, declared only
     ~Request_13a2990() override;  // 00
     void Unk_03() override;      // 03
     void Unk_04() override;      // 04
@@ -173,4 +174,4 @@ inline UniquePtr1312af0<Response1312af0> CloneForSession1312af0(const Callback13
     return result;
 }
 
-Obj13109a0 Function1312af0(std::uint64_t a_session, const FirstParams1312af0* a_first, const SecondParams1312af0* a_second, const Callback1312af0& a_callback);  // compared: 0x1312af0
+Obj13109a0 Function1312af0(std::uint64_t a_session, std::uint64_t a_amount, std::uint64_t a_currencyId, const Callback1312af0& a_callback);  // compared: 0x1312af0

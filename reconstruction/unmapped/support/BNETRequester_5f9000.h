@@ -12,8 +12,8 @@
 // The response to a request for a list of entitlements.
 struct BNETRequester::EntitlementListRequestResponse : BNETRequester::RequestResponse
 {
-    EntitlementListRequestResponse(std::uint32_t a_unk00, const char* a_name, std::uint32_t a_id, const BSTArray_5f8e60<Entitlement_5fbbc0>& a_items)
-        : RequestResponse(a_unk00, a_name, a_id), items(a_items)
+    EntitlementListRequestResponse(std::uint32_t a_unk00, const char* a_name, std::uint32_t a_result, const BSTArray_5f8e60<Entitlement_5fbbc0>& a_items)
+        : RequestResponse(a_unk00, a_name, a_result), items(a_items)
     {}
 
     BSTArray_5f8e60<Entitlement_5fbbc0> items;  // 38

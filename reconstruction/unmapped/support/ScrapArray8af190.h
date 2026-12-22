@@ -1,5 +1,5 @@
 // Source exposure: mixed (community headers; compared functions from the pinned image).
-// Code origin: original reconstruction from the pinned image listing; the merged leaves/BSScrapArrayDtor has destructors of the same pattern.
+// Code origin: reconstruction from the pinned image listing, stamped as a twin of 0x79a000 (unmapped/support/ScrapArray79a000); the merged leaves/BSScrapArrayDtor has destructors of the same pattern.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSScrapArrayAllocator, BSTArrayBase: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Element8af190: GUESS(low) STANDIN; the element type is unknown

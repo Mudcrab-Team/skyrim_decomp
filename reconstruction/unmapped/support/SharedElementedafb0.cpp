@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0xedafb0 SharedPointerArray<SharedElementedafb0>::RemoveRange
 // CI hash: 0xedafb0 ?RemoveRange@?$SharedPointerArray@VSharedElementedafb0@@@@QEAAXII@Z
-// Adapted bodies: none
+// Adapted bodies: none in this file; SharedPointerArray::RemoveRange is in the included FreeFunction_4c2780.h, which names its source
 #include "SharedElementedafb0.h"
 
 // Removes a_count shared objects starting at a_first, releasing the array's reference to each, and closes the gap.

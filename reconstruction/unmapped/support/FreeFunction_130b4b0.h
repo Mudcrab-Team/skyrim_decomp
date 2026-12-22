@@ -38,7 +38,7 @@ public:
 
     ~Holder130cc70() { Reset(); }
 
-    // noexcept: declared as on the matched body of this function (unmapped/support/Obj130cc70.h).
+    // noexcept: the exception data of the function at 0x130cc70 marks it as noexcept; the merged Obj130cc70.h declares it the same way.
     Holder130cc70& operator=(Holder130cc70&& a_other) noexcept;  // callee at 0x130cc70
 
     // noexcept: the target's exception data has a terminate state covering the release call.
@@ -61,8 +61,7 @@ class Result130b4b0
 public:
     using Release = void (*)(void*);
 
-    // noexcept: the target's exception data has no unwind state for the callable while this runs.
-    Result130b4b0(Result130b4b0&& a_other) noexcept :
+    Result130b4b0(Result130b4b0&& a_other) :
         data(a_other.data),
         release(a_other.release)
     {
@@ -86,7 +85,7 @@ public:
 class Status12eea70
 {
 public:
-    // noexcept: the target's exception data has no unwind state for the callable while this runs.
+    // noexcept: the exception data of the function at 0x12eea70 marks it as noexcept and has a terminate state covering its two text copies.
     Status12eea70(Status12eea70&& a_other) noexcept;  // callee at 0x12eea70
 
     std::int32_t       unk000;  // 000
@@ -122,12 +121,11 @@ public:
 class Callable130b4b0
 {
 public:
-    // noexcept: the target's exception data has no unwind state for the holder while this runs.
+    // noexcept: the target's exception data has a terminate state covering the virtual move and the
+    // holder assignment that this makes, and none that destroys the holder.
     Callable130b4b0(Callable130b4b0&& a_other) noexcept { *this = std::move(a_other); }
 
-    // noexcept: the target's exception data has a terminate state covering the virtual move and the
-    // holder assignment.
-    Callable130b4b0& operator=(Callable130b4b0&& a_other) noexcept
+    Callable130b4b0& operator=(Callable130b4b0&& a_other)
     {
         if (this != &a_other) {
             if (a_other.holder.data != nullptr && a_other.holder.data == a_other.buffer) {

@@ -25,7 +25,7 @@ struct Traits4de970
 
 // Called for each entry before it goes away. The body at 0x4df900 is empty, but its caller passes the key and the value;
 // the merged Leaf4df900::Invoke declares no parameters.
-// noexcept: the exception data of the function at 0x4de970 has no entry for this call; its first one is the allocator setup.
+// noexcept: the body at 0x4df900 is empty and cannot throw; the target's exception data opens no entry at this call, its first one is the later allocator setup.
 void Discard_4df900(std::uint64_t* a_key, BSTSmartPointer<CountedObject>* a_value) noexcept;
 
 // The block of entries a table owns.

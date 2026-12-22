@@ -3,6 +3,7 @@
 // Adapted bodies: reconstruction/unmapped/support/FreeFunction_130a840.cpp (merged in this repository, CC0-1.0; the lock and release shape is taken from it).
 // SPDX-License-Identifier: CC0-1.0
 // 0x13875b0 Function13875b0
+// CI hash: 0x13875b0 ?Function13875b0@@YAXPEAUOuterNode13875b0@@@Z
 #include "FreeFunction_13875b0.h"
 
 // Detaches an outer node from its inner node under both mutexes and releases the outer mutex reference.

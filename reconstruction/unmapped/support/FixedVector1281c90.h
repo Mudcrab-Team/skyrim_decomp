@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB names; declarations from the included ServiceRequest.h).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: original reconstruction written from the pinned image listing; the allocator and the container follow this project's units for 0x1382db0 and 0x144ae60.
+// Code origin: original reconstruction written from the pinned image listing; the allocator and the container follow this project's own reconstructions of 0x1382db0 and 0x144ae60, which were not merged when this was written.
 // FixedVector1281c90: CRASHLOGGER_PDB(59818@2026.10.24); bnet::_impl::FixedVector there, seen at 0x14043f0
 // HookAllocator1281c90: CRASHLOGGER_PDB(59818@2026.10.24); bnet::_impl::StdAllocator there
 // heap, count, storage, clear, local, HooksAreSet1281c90, rebind, destroy, deallocate, Texts1281c90: GUESS(low)

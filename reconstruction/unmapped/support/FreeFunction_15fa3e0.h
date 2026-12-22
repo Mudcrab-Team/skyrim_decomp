@@ -3,6 +3,7 @@
 // Adapted bodies: reconstruction/unmapped/support/FreeFunction_15fa350.cpp (merged in this repository, CC0-1.0; the metric shape is taken from it).
 // SPDX-License-Identifier: CC0-1.0
 // Function15fa3e0, MetricSource15fa3e0, MetricContext15fa3e0, GetBaseMetric, gEdgeInsetScale_1b5be44, source, flags, edgeInset, minValue, maxValue, Slot00, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot0A: GUESS(low)
+// HasBothEdges, HasLeadingEdge, HasTrailingEdge, unk0C, unk18, ctx: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -13,18 +14,18 @@ extern const float gEdgeInsetScale_1b5be44;
 class MetricSource15fa3e0
 {
 public:
-    virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot0A();
-    virtual float GetBaseMetric();  // 0x58
+    virtual void Slot00();          // 00
+    virtual void Slot01();          // 01
+    virtual void Slot02();          // 02
+    virtual void Slot03();          // 03
+    virtual void Slot04();          // 04
+    virtual void Slot05();          // 05
+    virtual void Slot06();          // 06
+    virtual void Slot07();          // 07
+    virtual void Slot08();          // 08
+    virtual void Slot09();          // 09
+    virtual void Slot0A();          // 0A
+    virtual float GetBaseMetric();  // 0B
 };
 
 struct MetricContext15fa3e0

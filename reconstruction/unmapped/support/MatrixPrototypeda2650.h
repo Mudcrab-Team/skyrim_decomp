@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; names from the included thirdparty/scaleform/GASObject.h, labelled there).
-// Code origin: the callee views and the empty function references are adapted from the merged Ownerdb0180_db0180.h and thirdparty/scaleform/GASObjectProto_d11370.h; the split into an object and its prototype link follows the draft of 0xde0410; the rest is written from the pinned image listing.
+// Code origin: the callee views and the empty function references are adapted from the merged Ownerdb0180_db0180.h and thirdparty/scaleform/GASObjectProto_d11370.h; the split into an object and its prototype link follows this project's own reconstruction of 0xde0410, which was not merged when this was written; the rest is written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // MemberFlagsda2650, ScriptObjectda2650, FunctionReferenceda2650, PrototypeLinkda2650, ScriptPrototypeda2650, GASNameFunction, SetPrototype, Connect_d13210, AddFunctions_d13360, bits, function, flags, unk08, unk20, unk38: GUESS(low) STANDIN; the classes have no names in the image
 // MatrixObjectda2650, MatrixPrototypeda2650, g_functions_1a30c90: GUESS(low) STANDIN; the names in its function table are those of a transformation matrix

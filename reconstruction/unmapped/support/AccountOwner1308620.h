@@ -54,9 +54,9 @@ class AccountOwner1308620
 {
 public:
     Time1308620 GetCreated();        // compared: 0x1308620
-    Time1308620 GetUpdated();        // compared: 0x13086b0
-    Time1308620 GetTimeToExpire();   // compared: 0x1308820
-    Time1308620 GetTimeToRefresh();  // compared: 0x1308a60
+    Time1308620 GetUpdated();        // at 0x13086b0, declared only
+    Time1308620 GetTimeToExpire();   // at 0x1308820, declared only
+    Time1308620 GetTimeToRefresh();  // at 0x1308a60, declared only
 
     std::uint8_t                           unk00[0x18];  // 00
     SRWLock1308e90                         lock;         // 18

@@ -172,8 +172,6 @@ static_assert(offsetof(Callback12e1aa0, result) == 0x90, "Callback::result offse
 
 // The request object. It keeps the callback in the members that ServiceRequest.h calls response and release.
 // Response1355b70 is another partial view of the callback, with what the request itself reads.
-// Response1355b70 is another partial view of the callback, with what the request itself reads.
-// Response1355b70 is another partial view of the callback, with what the request itself reads.
 class Request12e1aa0 : public ServiceRequest<Response1355b70>
 {
 public:

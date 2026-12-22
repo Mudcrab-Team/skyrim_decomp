@@ -1,9 +1,9 @@
 // Source exposure: mixed (the pinned image listing and its type names; community headers through BNETRequester_5f8e60.h and BSTArrayReserve.h).
-// Code origin: original reconstruction written from the pinned image listing, stamped as a twin of 0x5fa200 (unmapped/support/FreeFunction_5fa200); the shared types come from its header.
+// Code origin: reconstruction written from the pinned image listing, stamped as a twin of 0x5fa200 (unmapped/support/FreeFunction_5fa200); the shared types come from its header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x5fa500 Function5fa500
 // CI hash: 0x5fa500 ?Function5fa500@@YAXIPEAVForm32049c0@@AEBV?$CopiedList_5fa200@VBSLegalDocument@BSPlatform@@@@@Z
-// Adapted bodies: none.
+// Adapted bodies: the compared body, from its twin 0x5fa200 (unmapped/support/FreeFunction_5fa200)
 #include "FreeFunction_5fa500.h"
 
 namespace {

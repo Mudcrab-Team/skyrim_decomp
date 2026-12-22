@@ -1,9 +1,9 @@
 // Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original; an explicit instantiation of the compiler's standard header template.
+// Code origin: stamped as a twin of 0x134b170 (unmapped/support/Entry134b170); an explicit instantiation of the compiler's standard header template.
 // SPDX-License-Identifier: CC0-1.0
 // 0x14575e0 std::vector<Entry14575e0>::push_back
 // CI hash: 0x14575e0 ?push_back@?$vector@UEntry14575e0@@V?$allocator@UEntry14575e0@@@std@@@std@@QEAAX$$QEAUEntry14575e0@@@Z
-// Adapted bodies: none; stamped as a twin of 0x134b170 (unmapped/support/Entry134b170)
+// Adapted bodies: the compared body, from its twin 0x134b170 (unmapped/support/Entry134b170)
 #include "Entry14575e0.h"
 
 // Moves a record onto the end of the list, growing the list when it is full.

@@ -7,9 +7,9 @@
 #include "BNETRequester_5f9780.h"
 
 // Builds the response to a request for a list of creations and puts it in the queue of waiting responses.
-void BNETRequester::QueueCreationList(std::uint32_t a_id, const Request& a_request, const BSTArray_5f8e60<Content_5fbd30>& a_items)
+void BNETRequester::QueueCreationList(std::uint32_t a_result, const Request& a_request, const BSTArray_5f8e60<Content_5fbd30>& a_items)
 {
-    auto response = std::make_shared<CreationListRequestResponse>(a_request.unk00, a_request.name.c_str(), a_id, a_items);
+    auto response = std::make_shared<CreationListRequestResponse>(a_request.unk00, a_request.name.c_str(), a_result, a_items);
     response->details = a_request.details;
     responses.Push(response);
 }

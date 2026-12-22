@@ -3,6 +3,7 @@
 // Adapted bodies: reconstruction/skyrim/interface/Ownere2b8f0.cpp (merged in this repository; its copy routine is the shape taken here, and its source record comes from UI_image3_15e7b50.h).
 // SPDX-License-Identifier: CC0-1.0
 // 0xe2b920 Functione2b920
+// CI hash: 0xe2b920 ?Functione2b920@@YAXPEAUOwnerE2b920@@PEBUUI_image3Source@@@Z
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 #include "FreeFunction_e2b920.h"
 

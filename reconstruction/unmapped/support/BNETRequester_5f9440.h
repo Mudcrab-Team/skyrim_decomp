@@ -12,8 +12,8 @@
 // The response to a request for a list of mods.
 struct BNETRequester::ModListRequestResponse : BNETRequester::RequestResponse
 {
-    ModListRequestResponse(std::uint32_t a_unk00, const char* a_name, std::uint32_t a_id, const BSTArray_5f8e60<Content_5fbd30>& a_items)
-        : RequestResponse(a_unk00, a_name, a_id), items(a_items)
+    ModListRequestResponse(std::uint32_t a_unk00, const char* a_name, std::uint32_t a_result, const BSTArray_5f8e60<Content_5fbd30>& a_items)
+        : RequestResponse(a_unk00, a_name, a_result), items(a_items)
     {}
 
     BSTArray_5f8e60<Content_5fbd30> items;  // 38

@@ -1,7 +1,7 @@
 // Source exposure: mixed (CrashLogger PDB names; the pinned image listing; community declarations through the included headers).
 // Code origin: adapted from reconstruction/unmapped/support/MovieClipLoaderPrototype_d855b0 (the same kind of class pair)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: none
+// Adapted bodies: none; the compared destructor has an empty body
 // GASObject, GASObjectInterface, GMemoryHeap, GMemoryHeap::Free: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the included headers
 // GASPrototypeBase: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; declared in the included header
 // StyleTable_e34760, StyleTable_e34760::table, unk08, unk10, unk18: GUESS(low) STANDIN

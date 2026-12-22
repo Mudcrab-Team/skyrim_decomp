@@ -14,11 +14,11 @@ void ReleaseRequest_130f9c0(void* a_request);  // 0x130f9c0, declared only
 class DebitByExternalIdRequest_13a3680 : public ServiceRequest<WalletResponse>
 {
 public:
-    DebitByExternalIdRequest_13a3680(std::shared_ptr<Session> a_session, std::int64_t a_amount, const char* a_externalId, OptionalFlag a_globalWallet, WalletResponsePtr&& a_response);  // 0x13a3680, declared only
+    DebitByExternalIdRequest_13a3680(std::shared_ptr<Session> a_session, std::uint64_t a_amount, const char* a_externalId, OptionalFlag a_globalWallet, WalletResponsePtr&& a_response);  // 0x13a3680, declared only
 
     void Unk_03() override;  // 03
     void Unk_04() override;  // 04
 };
 static_assert(sizeof(DebitByExternalIdRequest_13a3680) == 0x23040, "DebitByExternalIdRequest_13a3680 size");
 
-Obj13109a0 DebitByExternalId1313120(std::uint64_t a_sessionId, std::int64_t a_amount, const char* a_externalId, bool a_globalWallet, WalletResponseFactory* a_factory);  // compared: 0x1313120
+Obj13109a0 DebitByExternalId1313120(std::uint64_t a_sessionId, std::uint64_t a_amount, const char* a_externalId, bool a_globalWallet, WalletResponseFactory* a_factory);  // compared: 0x1313120

@@ -1,5 +1,5 @@
 // Source exposure: mixed (CrashLogger PDB names; the pinned image listing; the included wrapper header took function boundaries from CrashLogger's PDB).
-// Code origin: adapted from the draft reconstruction of 0x139e5c0 (unmapped/support/FreeFunction_139e5c0), which reads the same kind of list with a smaller element.
+// Code origin: adapted from this project's own reconstruction of 0x139e5c0 (unmapped/support/FreeFunction_139e5c0), which was not merged when this was written; it reads the same kind of list with a smaller element.
 // SPDX-License-Identifier: CC0-1.0
 // 0x13f2020 Function13f2020
 // CI hash: 0x13f2020 ?Function13f2020@@YAHPEBUConfigNode@@PEBDAEAV?$FixedVector@UConfigText@@$05@@@Z

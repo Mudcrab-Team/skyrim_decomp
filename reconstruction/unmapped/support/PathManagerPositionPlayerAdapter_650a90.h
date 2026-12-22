@@ -38,8 +38,8 @@ public:
 
     BSEventNotifyControl ProcessEvent(const PositionPlayerEvent* a_event, BSTEventSource<PositionPlayerEvent>* a_eventSource) override;  // declared only
     BSEventNotifyControl ProcessEvent(const TESSleepStartEvent* a_event, BSTEventSource<TESSleepStartEvent>* a_eventSource) override;    // compared: 0x650a90
-    BSEventNotifyControl ProcessEvent(const TESSleepStopEvent* a_event, BSTEventSource<TESSleepStopEvent>* a_eventSource) override;      // compared: 0x650af0
-    BSEventNotifyControl ProcessEvent(const TESWaitStartEvent* a_event, BSTEventSource<TESWaitStartEvent>* a_eventSource) override;      // compared: 0x650b50
-    BSEventNotifyControl ProcessEvent(const TESWaitStopEvent* a_event, BSTEventSource<TESWaitStopEvent>* a_eventSource) override;        // compared: 0x650bb0
+    BSEventNotifyControl ProcessEvent(const TESSleepStopEvent* a_event, BSTEventSource<TESSleepStopEvent>* a_eventSource) override;      // at 0x650af0, declared only
+    BSEventNotifyControl ProcessEvent(const TESWaitStartEvent* a_event, BSTEventSource<TESWaitStartEvent>* a_eventSource) override;      // at 0x650b50, declared only
+    BSEventNotifyControl ProcessEvent(const TESWaitStopEvent* a_event, BSTEventSource<TESWaitStopEvent>* a_eventSource) override;        // at 0x650bb0, declared only
 };
 static_assert(sizeof(PathManagerPositionPlayerAdapter_650a90) == 0x28, "PathManagerPositionPlayerAdapter_650a90 size");

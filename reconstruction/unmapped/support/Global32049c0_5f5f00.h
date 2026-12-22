@@ -13,7 +13,7 @@ class Global32049c0_5f5f00
 {
 public:
     void Function5f5f00(std::uint64_t a_handle, std::uint32_t a_value);  // compared: 0x5f5f00
-    void Function5f5f70(std::uint64_t a_handle, std::uint32_t a_value);  // compared: 0x5f5f70
+    void Function5f5f70(std::uint64_t a_handle, std::uint32_t a_value);  // at 0x5f5f70, declared only
 
     std::uint64_t unk00;     // 00
     Map5f7950_5f7370 unk08;  // 08

@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; community headers; names from the 2013 linker map; through BSTScatterTableKernel_12b7770.h, sibling game-code names).
-// Code origin: original reconstruction from the pinned image listing; it follows 0x4de970 (FreeFunction_4de970.cpp).
+// Code origin: reconstruction from the pinned image listing; it follows 0x4de970 (FreeFunction_4de970.cpp).
 // Names from the 2013 map are permitted by the 2026-11-22 decision in docs/authorizations.md.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ~BSTScatterTableBase: SYMBOLS(tesv-2013-map); the map has destructors of that class, and ScatterTable11f7740 stands for one instance
@@ -45,7 +45,7 @@ struct Traits11f7740
 
 // Called for each entry before it goes away. The body at 0x11f7ea0 is empty, but its caller passes the key and the value;
 // the merged Leaf11f7ea0::Invoke declares no parameters.
-// noexcept: the exception data of the function at 0x11f7740 has no entry for this call; its first one is the allocator setup.
+// noexcept: the body at 0x11f7ea0 is empty and cannot throw; the target's exception data opens no entry at this call, its first one is the later allocator setup.
 void Discard_11f7ea0(std::uint64_t* a_key, BSTSmartPointer<CountedObject11f7740>* a_value) noexcept;
 
 // The block of entries a table owns.

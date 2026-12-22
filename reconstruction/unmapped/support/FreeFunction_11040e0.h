@@ -1,12 +1,16 @@
-// Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing).
-// Code origin: adapted from the sibling decompilation named in the .cpp (the twin unit Globals_1104050.cpp); offsets and names from the pinned image listing, inferred names are guesses.
+// Source exposure: mixed (names, declarations and bodies from the sibling decompilations momusdigital/f3_decomp and momusdigital/fnv_decomp; the pinned image listing).
+// Code origin: adapted from the sibling sources cited below and from the merged twin unmapped/support/Globals_1104050; the names come from the siblings as labelled in the header, the offsets from the pinned image listing.
 // Adapted bodies: Func00d86100 (twin, Globals_1104050.cpp), with BinaryWrite and NiStreamSaveBinaryD861 from the sibling source cited in the .cpp.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/staging/blk_00d80000_o2.cpp:2414
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/staging/blk_00d80000_o2.cpp:2387
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00d80000_o2.cpp:2153
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/staging/blk_00d80000_o2.cpp:2401
 // SPDX-License-Identifier: CC0-1.0
-// Function11040e0, NiBinaryStream11040e0, NiStream11040e0, Data11040e0, NiStreamSave11040e0: GUESS(low)
+// NiBinaryStream11040e0, NiStream11040e0, Data11040e0: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); NiBinaryStreamD861, NiStreamD861 and DataD861 there, renamed after this function's address
+// NiStreamSave11040e0: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0) SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); NiStreamSaveBinaryD861 in both
+// NiBinaryStream11040e0::BinaryWrite, NiStream11040e0::m_pBackingStream: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
+// vtbl, streamFlags, pfnWrite: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); m_vtbl, m_uiStreamFlags and m_pfnWrite there
+// Function11040e0, WriteFn, unk00, unk0C, a, b: GUESS(low)
 #pragma once
 
 #include <cstddef>

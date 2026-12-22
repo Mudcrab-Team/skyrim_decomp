@@ -71,9 +71,9 @@ class GASDateProto
 {
 public:
     static void DateSetMinutes(const Calldbaa00& a_call);     // compared: 0xdbaa00
-    static void DateSetSeconds(const Calldbaa00& a_call);     // compared: 0xdbac50
-    static void DateSetUTCMinutes(const Calldbaa00& a_call);  // compared: 0xdbba30
-    static void DateSetUTCSeconds(const Calldbaa00& a_call);  // compared: 0xdbbce0
+    static void DateSetSeconds(const Calldbaa00& a_call);     // at 0xdbac50, declared only
+    static void DateSetUTCMinutes(const Calldbaa00& a_call);  // at 0xdbba30, declared only
+    static void DateSetUTCSeconds(const Calldbaa00& a_call);  // at 0xdbbce0, declared only
 
     static constexpr std::uint32_t kDateObjectType = 0x23;
     static constexpr std::int32_t kMsPerSecond = 1000;

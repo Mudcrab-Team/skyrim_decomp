@@ -11,11 +11,11 @@
 class CreditByIdRequest_13a2990 : public ServiceRequest<WalletResponse>
 {
 public:
-    CreditByIdRequest_13a2990(std::shared_ptr<Session> a_session, std::int64_t a_amount, std::uint64_t a_currencyId, OptionalFlag a_globalWallet, WalletResponsePtr&& a_response);  // 0x13a2990, declared only
+    CreditByIdRequest_13a2990(std::shared_ptr<Session> a_session, std::uint64_t a_amount, std::uint64_t a_currencyId, OptionalFlag a_globalWallet, WalletResponsePtr&& a_response);  // 0x13a2990, declared only
 
     void Unk_03() override;  // 03
     void Unk_04() override;  // 04
 };
 static_assert(sizeof(CreditByIdRequest_13a2990) == 0x23040, "CreditByIdRequest_13a2990 size");
 
-Obj13109a0 CreditById1312d00(std::uint64_t a_sessionId, std::int64_t a_amount, std::uint64_t a_currencyId, bool a_globalWallet, WalletResponseFactory* a_factory);  // compared: 0x1312d00
+Obj13109a0 CreditById1312d00(std::uint64_t a_sessionId, std::uint64_t a_amount, std::uint64_t a_currencyId, bool a_globalWallet, WalletResponseFactory* a_factory);  // compared: 0x1312d00

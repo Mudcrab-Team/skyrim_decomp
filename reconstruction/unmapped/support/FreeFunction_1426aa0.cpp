@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; the declarations of the included header).
 // Code origin: adapted from 0x13f2020 (unmapped/support/FreeFunction_13f2020), the same function for a list with other room; that unit was in turn
-// adapted from the draft reconstruction of 0x139e5c0 (unmapped/support/FreeFunction_139e5c0).
+// adapted from this project's own reconstruction of 0x139e5c0 (unmapped/support/FreeFunction_139e5c0), which was not merged when this was written.
 // SPDX-License-Identifier: CC0-1.0
 // 0x1426aa0 Function1426aa0
 // CI hash: 0x1426aa0 ?Function1426aa0@@YAHPEBUConfigNode@@PEBDAEAV?$FixedVector@UConfigText@@$07@@@Z

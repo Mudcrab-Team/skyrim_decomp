@@ -59,5 +59,6 @@ bool ScatterTable_62b560::SetAtImpl(const BSFixedString& arKey, const BSFixedStr
     return true;
 }
 
+// The instance whose functor ignores the replaced value.
 template bool ScatterTable_62b560::SetAtImpl<NoOpPreviousValueFunctor_62b560>(
     const BSFixedString&, const BSFixedString&, NoOpPreviousValueFunctor_62b560&);

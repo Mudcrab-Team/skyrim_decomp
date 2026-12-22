@@ -38,7 +38,7 @@ public:
 
     ~Holder13a8a40() { Reset(); }
 
-    // noexcept: declared as on the matched body of this function (unmapped/support/Obj13a8a40.h).
+    // noexcept: the exception data of the function at 0x13a8a40 marks it as noexcept; the merged Obj13a8a40.h declares it the same way.
     Holder13a8a40& operator=(Holder13a8a40&& a_other) noexcept;  // callee at 0x13a8a40
 
     // noexcept: the target's exception data has a terminate state covering the release call.
@@ -61,8 +61,7 @@ class Result13a6490
 public:
     using Release = void (*)(void*);
 
-    // noexcept: the target's exception data has no unwind state for the callable while this runs.
-    Result13a6490(Result13a6490&& a_other) noexcept :
+    Result13a6490(Result13a6490&& a_other) :
         data(a_other.data),
         release(a_other.release)
     {
@@ -109,12 +108,11 @@ public:
 class Callable13a6490
 {
 public:
-    // noexcept: the target's exception data has no unwind state for the holder while this runs.
+    // noexcept: the target's exception data has a terminate state covering the virtual move and the
+    // holder assignment that this makes, and none that destroys the holder.
     Callable13a6490(Callable13a6490&& a_other) noexcept { *this = std::move(a_other); }
 
-    // noexcept: the target's exception data has a terminate state covering the virtual move and the
-    // holder assignment.
-    Callable13a6490& operator=(Callable13a6490&& a_other) noexcept
+    Callable13a6490& operator=(Callable13a6490&& a_other)
     {
         if (this != &a_other) {
             if (a_other.holder.data != nullptr && a_other.holder.data == a_other.buffer) {

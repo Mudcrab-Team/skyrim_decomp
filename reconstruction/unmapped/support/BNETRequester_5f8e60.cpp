@@ -7,9 +7,9 @@
 #include "BNETRequester_5f8e60.h"
 
 // Builds the response to a request for a list of texts and puts it in the queue of waiting responses.
-void BNETRequester::QueueStringList(std::uint32_t a_id, const Request& a_request, const BSTArray_5f8e60<BSStringT_5f8e60>& a_items)
+void BNETRequester::QueueStringList(std::uint32_t a_result, const Request& a_request, const BSTArray_5f8e60<BSStringT_5f8e60>& a_items)
 {
-    auto response = std::make_shared<StringListRequestResponse>(a_request.unk00, a_request.name.c_str(), a_id, a_items);
+    auto response = std::make_shared<StringListRequestResponse>(a_request.unk00, a_request.name.c_str(), a_result, a_items);
     response->details = a_request.details;
     responses.Push(response);
 }

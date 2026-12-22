@@ -44,7 +44,7 @@ public:
     }
 
     void Function5f7370(std::uint64_t a_handle, std::uint32_t a_value);  // compared: 0x5f7370
-    void Function5f73e0(std::uint64_t a_handle, std::uint32_t a_value);  // compared: 0x5f73e0
+    void Function5f73e0(std::uint64_t a_handle, std::uint32_t a_value);  // at 0x5f73e0, declared only
 
     Entry5f7370* entries;      // 00
     void* unk08;               // 08

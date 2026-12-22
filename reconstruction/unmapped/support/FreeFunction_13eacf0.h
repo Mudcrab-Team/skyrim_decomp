@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; function boundaries from CrashLogger's PDB through the included headers).
 // Boundary source: CRASHLOGGER_PDB(59818@2026.10.24)
-// Code origin: written from the pinned image listing; the error reporting is adapted from the project's own sibling reconstruction unmapped/support/FreeFunction_13e8e70, itself written from the pinned image listing.
-// Adapted bodies: none from outside this repository
+// Code origin: written from the pinned image listing; the error reporting is adapted from this project's own reconstruction of 0x13e8e70 (unmapped/support/FreeFunction_13e8e70), which was not merged when this was written.
+// Adapted bodies: the error reporting, from unmapped/support/FreeFunction_13e8e70.cpp (this project, CC0-1.0)
 // SPDX-License-Identifier: CC0-1.0
 // Function13eacf0, Records13eacf0, Items13eacf0, HookAllocator13eacf0, Convert13eacf0, heap, Reserve, EmplaceBack, Back, kMaxCount: GUESS(low)
 // Record13eacf0: GUESS(low) STANDIN; layout from the constructor that fills it
@@ -58,8 +58,9 @@ struct Records13eacf0
     void Reserve(std::size_t a_count)
     {
         if (a_count > heap.Size()) {
-            if (a_count > kMaxCount)
+            if (a_count > kMaxCount) {
                 LengthError_1404260();
+            }
             Reallocate_14035c0(this, a_count);
         }
     }
@@ -95,13 +96,14 @@ struct HookAllocator13eacf0 : std::allocator<T>
     HookAllocator13eacf0() = default;
 
     template <class U>
-    HookAllocator13eacf0(const HookAllocator13eacf0<U>&) noexcept
+    HookAllocator13eacf0(const HookAllocator13eacf0<U>&)
     {}
 
     void deallocate(T* a_memory, std::size_t)
     {
-        if (gGlobalAllocFn && gGlobalFreeFn)
+        if (gGlobalAllocFn && gGlobalFreeFn) {
             gGlobalFreeFn(a_memory);
+        }
     }
 };
 

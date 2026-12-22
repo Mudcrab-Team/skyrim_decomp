@@ -1,10 +1,10 @@
 // Source exposure: mixed (the pinned image listing and its RTTI; community declarations).
-// Code origin: original reconstruction from the pinned image listing, on the community declarations named in the header. Stamped as a twin of 0xa135b0 (unmapped/support/FreeFunction_a135b0), whose header it shares.
+// Code origin: reconstruction from the pinned image listing, on the community declarations named in the header. Stamped as a twin of 0xa135b0 (unmapped/support/FreeFunction_a135b0), whose header it shares.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Data_17e18f8: GUESS(low); placeholder name from the included header, here the name of the script class
 // 0xa22dc0 RegisterEnchantmentNatives
 // CI hash: 0xa22dc0 ?RegisterEnchantmentNatives@@YAXAEAV?$BSTSmartPointer@VIVirtualMachine@BSScript@@@@@Z
-// Adapted bodies: none
+// Adapted bodies: the compared body, from its twin 0xa135b0 (unmapped/support/FreeFunction_a135b0)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 #include "FreeFunction_a22dc0.h"
 

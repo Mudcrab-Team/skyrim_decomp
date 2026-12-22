@@ -2,12 +2,12 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from 0x13128e0 (unmapped/support/FreeFunction_13128e0), the same function for another request; that unit is an original reconstruction written from the pinned image listing.
 // 0x1313120 DebitByExternalId1313120
-// CI hash: 0x1313120 ?DebitByExternalId1313120@@YA?AVObj13109a0@@_K_JPEBD_NPEAVWalletResponseFactory@@@Z
+// CI hash: 0x1313120 ?DebitByExternalId1313120@@YA?AVObj13109a0@@_K0PEBD_NPEAVWalletResponseFactory@@@Z
 // Adapted bodies: unmapped/support/FreeFunction_13128e0.cpp (this project, CC0-1.0): the whole body.
 #include "FreeFunction_1313120.h"
 
 // Takes from the wallet of a session's user, or ends at once with a code when the service is not ready or the session is unknown.
-Obj13109a0 DebitByExternalId1313120(std::uint64_t a_sessionId, std::int64_t a_amount, const char* a_externalId, bool a_globalWallet, WalletResponseFactory* a_factory)
+Obj13109a0 DebitByExternalId1313120(std::uint64_t a_sessionId, std::uint64_t a_amount, const char* a_externalId, bool a_globalWallet, WalletResponseFactory* a_factory)
 {
     if (!IsServiceReady_12fce70()) {
         return FinishWithCode_13109a0(0x1000000000006, a_factory->MakeResponse());

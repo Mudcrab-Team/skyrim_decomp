@@ -122,10 +122,10 @@ public:
         BSCriticalSection lock;   // 10
     };
 
-    void QueueStringList(std::uint32_t a_id, const Request& a_request, const BSTArray_5f8e60<BSStringT_5f8e60>& a_items);         // compared: 0x5f8e60
-    void QueueEntitlementList(std::uint32_t a_id, const Request& a_request, const BSTArray_5f8e60<Entitlement_5fbbc0>& a_items);  // compared: 0x5f9000
-    void QueueModList(std::uint32_t a_id, const Request& a_request, const BSTArray_5f8e60<Content_5fbd30>& a_items);              // compared: 0x5f9440
-    void QueueCreationList(std::uint32_t a_id, const Request& a_request, const BSTArray_5f8e60<Content_5fbd30>& a_items);         // compared: 0x5f9780
+    void QueueStringList(std::uint32_t a_result, const Request& a_request, const BSTArray_5f8e60<BSStringT_5f8e60>& a_items);         // compared: 0x5f8e60
+    void QueueEntitlementList(std::uint32_t a_result, const Request& a_request, const BSTArray_5f8e60<Entitlement_5fbbc0>& a_items);  // compared: 0x5f9000
+    void QueueModList(std::uint32_t a_result, const Request& a_request, const BSTArray_5f8e60<Content_5fbd30>& a_items);              // compared: 0x5f9440
+    void QueueCreationList(std::uint32_t a_result, const Request& a_request, const BSTArray_5f8e60<Content_5fbd30>& a_items);         // compared: 0x5f9780
     void QueueModResponse(BSPlatform::BNetResult a_result, const Request& a_request, const BSPlatform::BSUserContent& a_content);                        // compared: 0x5f92a0
     void QueueCreationResponse(BSPlatform::BNetResult a_result, const Request& a_request, const BSPlatform::BSUserContent& a_content);                   // compared: 0x5f95e0
     void QueueCollectionResponse(BSPlatform::BNetResult a_result, const Request& a_request, const BSPlatform::BSUserContentCollection& a_content);       // compared: 0x5f9920
@@ -151,8 +151,8 @@ static_assert(offsetof(BNETRequester, unk80) == 0x80, "BNETRequester::unk80 offs
 // The response to a request for a list of texts.
 struct BNETRequester::StringListRequestResponse : BNETRequester::RequestResponse
 {
-    StringListRequestResponse(std::uint32_t a_unk00, const char* a_name, std::uint32_t a_id, const BSTArray_5f8e60<BSStringT_5f8e60>& a_items)
-        : RequestResponse(a_unk00, a_name, a_id), items(a_items)
+    StringListRequestResponse(std::uint32_t a_unk00, const char* a_name, std::uint32_t a_result, const BSTArray_5f8e60<BSStringT_5f8e60>& a_items)
+        : RequestResponse(a_unk00, a_name, a_result), items(a_items)
     {}
 
     BSTArray_5f8e60<BSStringT_5f8e60> items;  // 38

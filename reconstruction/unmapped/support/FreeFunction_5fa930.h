@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BNETRequester::CollectionListRequestResponse: OBSERVED; type names in the program's own type information
 // values, a_index, a_count, a_value, Function5fa930, a_unk00, a_name, a_result, a_status, a_form, a_values: GUESS(low)
-// Adapted bodies: none.
+// Adapted bodies: the compared body, from its twin 0x5fa200 (unmapped/support/FreeFunction_5fa200)
 #pragma once
 
 #include "BSUserContent.h"

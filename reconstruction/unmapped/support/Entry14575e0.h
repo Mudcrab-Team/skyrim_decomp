@@ -1,5 +1,5 @@
 // Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original; an explicit instantiation of the compiler's standard header template.
+// Code origin: stamped as a twin of 0x134b170 (unmapped/support/Entry134b170); an explicit instantiation of the compiler's standard header template.
 // SPDX-License-Identifier: CC0-1.0
 // Entry14575e0, shortText, longText, FixedString_130c6e0, FixedString_14524f0, first, last, end, length, text, a_other: GUESS(low) STANDIN
 // std::vector, std::vector::push_back: the standard library's own names

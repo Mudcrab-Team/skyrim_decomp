@@ -59,5 +59,6 @@ bool ScatterTable_11965d0::SetAtImpl(const FixedString_11965d0& arKey, const Fix
     return true;
 }
 
+// The instance whose functor ignores the replaced value.
 template bool ScatterTable_11965d0::SetAtImpl<NoOpPreviousValueFunctor_11965d0>(
     const FixedString_11965d0&, const FixedString_11965d0&, NoOpPreviousValueFunctor_11965d0&);

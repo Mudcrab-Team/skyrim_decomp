@@ -55,10 +55,10 @@ public:
     void Slot07() override;
     void Slot08() override;
     bool HasRequestInState0() override;  // compared: 0x11d4470
-    bool HasRequestInState3() override;  // compared: 0x11d44d0
+    bool HasRequestInState3() override;  // at 0x11d44d0, declared only
     void Slot0B() override;
-    bool HasRequestInState2() override;  // compared: 0x11d4590
-    bool HasRequestInState1() override;  // compared: 0x11d45f0
+    bool HasRequestInState2() override;  // at 0x11d4590, declared only
+    bool HasRequestInState1() override;  // at 0x11d45f0, declared only
 
     std::uint64_t unk28;                     // 28
     std::uint64_t unk30;                     // 30

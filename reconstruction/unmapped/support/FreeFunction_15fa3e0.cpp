@@ -4,6 +4,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x15fa3e0 Function15fa3e0
+// CI hash: 0x15fa3e0 ?Function15fa3e0@@YAMPEAUMetricContext15fa3e0@@@Z
 #include "FreeFunction_15fa3e0.h"
 
 // Computes the metric span from the active source with flag-controlled inset adjustments, or falls back to max minus min.

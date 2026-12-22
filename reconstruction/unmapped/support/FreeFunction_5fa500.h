@@ -1,9 +1,9 @@
 // Source exposure: mixed (the pinned image listing and its type names; community headers through BNETRequester_5f8e60.h and BSTArrayReserve.h).
-// Code origin: original reconstruction written from the pinned image listing, stamped as a twin of 0x5fa200 (unmapped/support/FreeFunction_5fa200); the shared types come from its header.
+// Code origin: reconstruction written from the pinned image listing, stamped as a twin of 0x5fa200 (unmapped/support/FreeFunction_5fa200); the shared types come from its header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BNETRequester::LegalDocumentListRequestResponse, BSPlatform::BSLegalDocument: OBSERVED; type names in the program's own type information
 // values, a_place, a_value, Function5fa500, a_unk00, a_name, a_result, a_status, a_form, a_values: GUESS(low)
-// Adapted bodies: none.
+// Adapted bodies: the compared body, from its twin 0x5fa200 (unmapped/support/FreeFunction_5fa200)
 #pragma once
 
 #include "BSLegalDocument_125c280.h"
