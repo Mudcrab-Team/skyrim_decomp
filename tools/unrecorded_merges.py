@@ -7,8 +7,9 @@ runs every few hours on GitHub (.github/workflows/unrecorded-merges.yml), not on
 about it on the bots' board issue (tools/bot_status.py).
 
 A function is listed when a unit on main claims it (tools/rva_headers.py), it has a published target row, it is not
-`matched`, and the PR that added it was merged more than SETTLE_AFTER ago. It is left out when the bot's status for the
-merged head of a PR that touched the unit names it with a reason: that function was refused, not lost.
+`matched`, and it was merged more than SETTLE_AFTER ago. The bot's squash commit names the functions it accepted, so one
+of those lost its record. A function no squash names is listed too, unless the bot's status for the merged head of a PR
+that touched the unit refuses it. A refusal from before the function was accepted explains nothing.
 
     python3 tools/unrecorded_merges.py          # print the report
     python3 tools/unrecorded_merges.py --post   # and write it to the board issue
@@ -37,10 +38,14 @@ ADDRESS = re.compile(r'0x([0-9a-fA-F]+)\b')
 ADDED_CLAIM = re.compile(r'\+\s*//.*?0x[0-9a-fA-F]+')
 PR_NUMBER = re.compile(r'\(#(\d+)\)\s*$')
 STATUS_HEAD = re.compile(r'Bot status for head ([0-9a-f]{8})\b')
-REFUSED = re.compile(r'^- (0x[0-9a-f]+(?:, 0x[0-9a-f]+)*):', re.M)
+ACCEPTED = re.compile(r'Reconstruct \d+ functions? \((0x[0-9a-f]+(?:, 0x[0-9a-f]+)*)\) \(#\d+\)')  # pr_bot.squash_message
+REFUSED = re.compile(r'^- (0x[0-9a-f]+(?:, 0x[0-9a-f]+)*):(.*)', re.M)
+# Lines of the same form that report a fault on the bot's side (pr_bot.REASONS): the function was lost, not refused.
+BOT_FAULTS = ('its record could not be written', 'a host or the review gave no result', '(missing)')
 CUT = '(comment cut at the GitHub size limit'
 TRUSTED = ('OWNER', 'MEMBER', 'COLLABORATOR')
-Commit = collections.namedtuple('Commit', 'sha time pr')
+Commit = collections.namedtuple('Commit', 'sha time pr subject')
+Lost = collections.namedtuple('Lost', 'pr author time rvas accepted')
 
 
 def git(root, *args, input=None, ok=(0,)):
@@ -93,7 +98,7 @@ def commits(root, *args):
                 yield current, lines
             sha, when, subject = line[1:].split('\t', 2)
             number = PR_NUMBER.search(subject)
-            current, lines = Commit(sha, int(when), int(number[1]) if number else None), []
+            current, lines = Commit(sha, int(when), int(number[1]) if number else None, subject), []
         elif line:
             lines.append(line)
     if current:
@@ -101,8 +106,9 @@ def commits(root, *args):
 
 
 def origins(root, functions):
-    """({rva: the newest commit that added its claim}, {unit: the PRs that touched it})."""
-    added, touched = {}, collections.defaultdict(set)
+    """({rva: the newest commit that added its claim}, {rva: the newest squash that accepted it},
+    {unit: {PR: the newest commit of it that touched the unit}}, {commit sha: its place in the log, newest first})."""
+    added, accepted, touched, place = {}, {}, collections.defaultdict(dict), {}
     for commit, lines in commits(root, '-p', '-U0', '-G' + r'//.*0x[0-9a-fA-F]+'):
         for line in lines:
             if ADDED_CLAIM.match(line):
@@ -113,11 +119,15 @@ def origins(root, functions):
                         added[rva] = commit
     units = set(functions.values())
     for commit, lines in commits(root, '--name-only'):
+        place[commit.sha] = len(place)
+        if named := ACCEPTED.fullmatch(commit.subject):
+            for address in ADDRESS.findall(named[1]):
+                accepted.setdefault(int(address, 16), commit)
         if commit.pr:
             for name in lines:
                 if name.rsplit('.', 1)[0] in units:
-                    touched[name.rsplit('.', 1)[0]].add(commit.pr)
-    return added, touched
+                    touched[name.rsplit('.', 1)[0]].setdefault(commit.pr, commit)
+    return added, accepted, touched, place
 
 
 def pull_requests(numbers, run=subprocess.run):
@@ -134,8 +144,12 @@ def pull_requests(numbers, run=subprocess.run):
             rows = json.loads(done.stdout)['data']['repository']
         except (ValueError, KeyError, TypeError):
             raise RuntimeError(f'reading pull requests failed: {done.stderr.decode(errors="replace").strip()[-200:]}')
-        for row in rows.values():
-            if row:  # an issue's number, or a deleted PR
+        gone = {error['path'][-1] for error in json.loads(done.stdout).get('errors', ())
+                if error.get('type') == 'NOT_FOUND' and error.get('path')}
+        for key, row in rows.items():
+            if row is None and key not in gone:
+                raise RuntimeError(f'GitHub gave no answer for PR #{key[1:]}')
+            if row:  # None: an issue's number, or a deleted PR
                 out[row['number']] = dict(author=(row['author'] or {}).get('login') or 'ghost', head=row['headRefOid'],
                                           comments=row['comments']['nodes'])
     return out
@@ -151,47 +165,56 @@ def refused(pull):
             continue  # a status for an earlier head says nothing about what was merged
         if CUT in comment['body']:
             return None
-        out |= {int(a, 16) for names in REFUSED.findall(comment['body']) for a in ADDRESS.findall(names)}
+        out |= {int(a, 16) for names, reason in REFUSED.findall(comment['body'])
+                if not any(fault in reason for fault in BOT_FAULTS) for a in ADDRESS.findall(names)}
     return out
 
 
 def find(root, now, fetch=pull_requests):
-    """[(PR number or None, author, merge time, [rva])], newest first."""
+    """[Lost], newest first. `accepted` counts the functions of the row that the bot had accepted."""
     matched = {f['rva'] for f in progress_io.load(Path(root) / 'data/progress.json')['functions']
                if f.get('status') == 'matched'}
     published = claimable.published_sizes(root)
+    if not published:  # published_sizes also returns nothing when it cannot read the table
+        raise RuntimeError('no published target sizes could be read')
     functions = unmatched_claims(root, lambda rva: rva in published and rva not in matched)
-    added, touched = origins(root, functions)
-    late = {rva: unit for rva, unit in functions.items() if rva in added and now - added[rva].time >= SETTLE_AFTER}
-    asked = {added[rva].pr for rva in late} | {pr for unit in late.values() for pr in touched[unit]}
-    pulls = fetch(asked - {None})
+    added, accepted, touched, place = origins(root, functions)
+    # The merge that should have recorded it: the last one that accepted it, or else the one that added it.
+    merge = {rva: accepted.get(rva) or added[rva] for rva in functions if rva in accepted or rva in added}
+    late = {rva: commit for rva, commit in merge.items() if now - commit.time >= SETTLE_AFTER}
+    # Only a merge after the last acceptance can have refused the function since.
+    later = {rva: {pr for pr, commit in touched[functions[rva]].items()
+                   if rva not in accepted or place[commit.sha] < place[accepted[rva].sha]} for rva in late}
+    pulls = fetch({commit.pr for commit in late.values()}.union(*later.values()) - {None})
     said = {number: refused(pull) for number, pull in pulls.items()}
     lost = collections.defaultdict(list)
-    for rva, unit in late.items():
-        reasons = [said[pr] for pr in touched[unit] | {added[rva].pr} if pr in said]
-        if not any(names is None or rva in names for names in reasons):
-            lost[added[rva].pr].append(rva)
-    rows = [(pr, pulls[pr]['author'] if pr in pulls else None, max(added[rva].time for rva in rvas), sorted(rvas))
-            for pr, rvas in lost.items()]
-    return sorted(rows, key=lambda row: row[2], reverse=True)
+    for rva, commit in late.items():
+        if not any(said[pr] is None or rva in said[pr] for pr in later[rva] if pr in said):
+            lost[commit.pr].append(rva)
+    rows = [Lost(pr, pulls[pr]['author'] if pr in pulls else None, max(merge[rva].time for rva in rvas), sorted(rvas),
+                 sum(rva in accepted for rva in rvas)) for pr, rvas in lost.items()]
+    return sorted(rows, key=lambda row: row.time, reverse=True)
 
 
 def render(rows, now):
-    mark = f'<!-- unrecorded-merges v1 {json.dumps({"prs": sorted(row[0] or 0 for row in rows)})} -->'
+    mark = f'<!-- unrecorded-merges v1 {json.dumps({"prs": sorted(row.pr or 0 for row in rows)})} -->'
     if not rows:
         return f'Every merged function is recorded or was refused with a reason (checked {bot_status.utc(now)}).\n\n{mark}'
-    total = sum(len(row[3]) for row in rows)
+    total = sum(len(row.rvas) for row in rows)
     lines = [f'**{total} merged function(s) have no match record**', '',
-             'Their units are on `main`, but `data/progress.json` does not count them, and no bot result says why. '
+             'Their units are on `main`, but `data/progress.json` does not count them. The bot accepted '
+             f'{sum(row.accepted for row in rows)} of them, so their records were lost; the others were merged without '
+             'a result from the bot. '
              f'Merges of the last {SETTLE_AFTER // 3600} hours are left out.', '',
-             '| PR | Author | Merged | Functions |', '|---|---|---|---|']
-    for number, author, when, rvas in rows[:SHOWN]:
+             '| PR | Author | Merged | Accepted | Functions |', '|---|---|---|---|---|']
+    for number, author, when, rvas, accepted in rows[:SHOWN]:
         shown = ', '.join(f'`0x{rva:x}`' for rva in rvas[:3]) + (', ...' if len(rvas) > 3 else '')
         # No @ before the login: this is a list to look at, not a call to each author.
         lines.append(f'| {f"#{number}" if number else "none"} | {f"`{author}`" if author else "unknown"} | '
-                     f'{bot_status.utc(when)} | {len(rvas)}: {shown} |')
+                     f'{bot_status.utc(when)} | {accepted} | {len(rvas)}: {shown} |')
     if len(rows) > SHOWN:
-        lines.append(f'| {len(rows) - SHOWN} more | | | {sum(len(row[3]) for row in rows[SHOWN:])} |')
+        lines.append(f'| {len(rows) - SHOWN} more | | | {sum(row.accepted for row in rows[SHOWN:])} | '
+                     f'{sum(len(row.rvas) for row in rows[SHOWN:])} |')
     lines += ['', 'What to do: docs/pr-bot-service.md, "Merged functions without a record".', '',
               f'Checked {bot_status.utc(now)}.', '', mark]
     return '\n'.join(lines)
@@ -204,7 +227,7 @@ def publish(api, issue, rows, now):
                 if bot_status.author(row) == 'github-actions[bot]']
     previous = [(number, json.loads(mark[1])['prs']) for number, mark in previous if mark]
     told = set(previous[-1][1]) if previous else set()
-    if {row[0] or 0 for row in rows} - told:
+    if {row.pr or 0 for row in rows} - told:
         api('POST', f'issues/{issue}/comments', {'body': text})
         for number, _ in previous:
             api('DELETE', f'issues/comments/{number}', None)

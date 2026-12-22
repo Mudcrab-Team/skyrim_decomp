@@ -60,7 +60,8 @@ class FindTests(unittest.TestCase):
             self.asked = set(numbers)
             return {n: p for n, p in pulls.items() if n in numbers}
         with mock.patch.object(merges.claimable, 'published_sizes', return_value={rva: 16 for rva in published}):
-            return [(pr, author, rvas) for pr, author, _when, rvas in merges.find(self.root, now, fetch)]
+            self.rows = merges.find(self.root, now, fetch)
+        return [(row.pr, row.author, row.rvas) for row in self.rows]
 
     def test_a_function_without_a_record_is_listed_under_the_pr_that_added_it(self):
         self.record([0x1000])
@@ -78,7 +79,7 @@ class FindTests(unittest.TestCase):
 
     def test_only_a_refusal_at_the_merged_head_explains_a_missing_record(self):
         self.land('Three (#5)', {'a/A.cpp': '// 0x1000 A::F\n', 'a/B.cpp': '// 0x2000 B::F\n', 'a/C.cpp': '// 0x3000 C::F\n'})
-        text = 'Merged and recorded: 0x3000.\nNot accepted yet:\n- 0x1000: the review did not approve it\n  - 0x2000 is a note'
+        text = 'Merged and recorded: 0x3000.\nNot accepted yet:\n- 0x1000: the review did not approve it\n  - 0x2000: a note'
         self.assertEqual(self.find({5: pull(comments=[status(text)])}), [(5, 'someone', [0x2000, 0x3000])])
         for other in (status(text, head='b' * 40), status(text, association='NONE'), status(text, minimized=True),
                       dict(status(text), body='I say:\n' + status(text)['body'])):
@@ -89,6 +90,47 @@ class FindTests(unittest.TestCase):
         decision = dict(blocked=None, merge=True, verdicts={0x1000: 'fail:review', 0x2000: 'matched'})
         self.assertEqual(self.find({5: pull(comments=[status(pr_bot.comment_body('a' * 40, decision))])}),
                          [(5, 'someone', [0x2000])])
+
+    def test_a_refusal_from_before_the_acceptance_explains_nothing(self):
+        refusal = pull(comments=[status('- 0x1000: the review did not approve it')])
+        self.land('One (#5)', {'a/A.cpp': '// 0x1000 A::F\n// old\n'})
+        self.land(pr_bot.squash_message(6, 'fixer', 1, [0x1000, 0x2000])[0], {'a/A.cpp': '// 0x1000 A::F\n'})
+        self.assertEqual(self.find({5: refusal, 6: pull('fixer')}), [(6, 'fixer', [0x1000])])
+        self.assertEqual(self.rows[0].accepted, 1)
+        # The six hours count from the merge that accepted it.
+        self.assertEqual(self.find({5: refusal, 6: pull()}, now=self.now + 60), [])
+        # Neither does a cut status of the merge that accepted it, but a later refusal does.
+        cut = pull('fixer', comments=[status('x\n' * pr_bot.GITHUB_COMMENT_LIMIT)])
+        self.assertEqual(self.find({5: refusal, 6: cut}), [(6, 'fixer', [0x1000])])
+        self.land('Later (#7)', {'a/A.cpp': '// 0x1000 A::F\n// new\n'})
+        self.assertEqual(self.find({5: pull(), 6: pull(), 7: refusal}), [])
+        self.assertEqual(self.find({5: refusal, 6: pull('fixer'), 7: pull()}), [(6, 'fixer', [0x1000])])
+
+    def test_a_fault_on_the_bots_side_is_not_a_refusal(self):
+        self.land('Four (#5)', {f'a/F{n}.cpp': f'// 0x{n}000 F{n}\n' for n in (1, 2, 3, 4)})
+        decision = dict(blocked=None, merge=True, host_why={0x3000: {'host1': 'missing'}}, verdicts={
+            0x1000: 'fail:record', 0x2000: 'fail:missing', 0x3000: 'fail:host1', 0x4000: 'fail:host2'})
+        self.assertEqual(self.find({5: pull(comments=[status(pr_bot.comment_body('a' * 40, decision))])}),
+                         [(5, 'someone', [0x1000, 0x2000, 0x3000])])
+
+    def test_one_line_can_refuse_several_functions(self):
+        self.land('Two (#5)', {'a/A.cpp': '// 0x1000 A::F\n', 'a/B.cpp': '// 0x2000 B::F\n'})
+        self.assertEqual(self.find({5: pull(comments=[status('- 0x1000, 0x2000: refused')])}), [])
+
+    def test_no_published_targets_is_an_error_and_not_all_clear(self):
+        self.land('One (#5)', {'a/A.cpp': '// 0x1000 A::F\n'})
+        with self.assertRaisesRegex(RuntimeError, 'published'):
+            self.find({5: pull()}, published=())
+
+    def test_the_newest_commit_that_added_the_claim_counts_and_the_newest_merge_is_first(self):
+        self.land('One (#5)', {'a/A.cpp': '// 0x1000 A::F\n', 'a/B.cpp': '// 0x2000 B::F\n'})
+        self.land('Moved (#6)', {'a/A.cpp': '// 0x1000 A::Better\n'})
+        self.assertEqual(self.find({5: pull('old'), 6: pull('new')}), [(6, 'new', [0x1000]), (5, 'old', [0x2000])])
+
+    def test_the_pr_is_named_although_its_merge_commit_adds_the_claim_again(self):
+        self.land('One (#5)', {'a/A.cpp': '// 0x1000 A::F\n'})
+        self.land('Merge contributor PR #5 from someone', {'a/A.cpp': '// 0x1000 A::F()\n'})
+        self.assertEqual(self.find({5: pull()}), [(5, 'someone', [0x1000])])
 
     def test_a_status_cut_at_the_size_limit_explains_everything(self):
         self.land('One (#5)', {'a/A.cpp': '// 0x1000 A::F\n'})
@@ -108,7 +150,7 @@ class FindTests(unittest.TestCase):
         self.land('Straight to main', {'a/A.cpp': '// 0x1000 A::F\n'})
         rows = self.find({})
         self.assertEqual(rows, [(None, None, [0x1000])])
-        self.assertIn('| none | unknown |', merges.render([(None, None, START, [0x1000])], LATER))
+        self.assertIn('| none | unknown |', merges.render(self.rows, LATER))
 
 
 class ReportTests(unittest.TestCase):
@@ -130,7 +172,7 @@ class ReportTests(unittest.TestCase):
 
     def publish(self, *numbers):
         self.calls.clear()
-        merges.publish(self.api, 1, [(n, 'someone', START, [0x1000]) for n in numbers], LATER)
+        merges.publish(self.api, 1, [merges.Lost(n, 'someone', START, [0x1000], 1) for n in numbers], LATER)
         return [call for call in self.calls if call != 'GET']
 
     def test_one_comment_is_kept_and_only_a_new_pr_posts_again(self):
@@ -147,10 +189,10 @@ class ReportTests(unittest.TestCase):
         self.assertIn('Every merged function is recorded', self.comments[-1]['body'])
 
     def test_a_long_report_is_shortened_but_counts_everything(self):
-        rows = [(n, 'someone', START, list(range(0x1000, 0x1000 + 300))) for n in range(1, 101)]
+        rows = [merges.Lost(n, 'someone', START, list(range(0x1000, 0x1000 + 300)), 2) for n in range(1, 101)]
         text = merges.render(rows, LATER)
         self.assertIn('**30000 merged function(s)', text)
-        self.assertIn('| 60 more | | | 18000 |', text)
+        self.assertIn('| 60 more | | | 120 | 18000 |', text)
         self.assertLess(len(text), 10000)
         self.assertNotIn('@', text)
 
@@ -163,9 +205,15 @@ class ReportTests(unittest.TestCase):
             asked.append(len(numbers))
             rows = {f'p{n}': dict(number=n, headRefOid='a' * 40, author=None, comments=dict(nodes=[])) for n in numbers}
             rows['p1'] = None
-            return subprocess.CompletedProcess(argv, 1, json.dumps(dict(data=dict(repository=rows))).encode(), b'')
+            errors = [dict(type=kind, path=['repository', 'p1'])]
+            return subprocess.CompletedProcess(
+                argv, 1, json.dumps(dict(data=dict(repository=rows), errors=errors)).encode(), b'')
+        kind = 'NOT_FOUND'
         got = merges.pull_requests(range(1, 13), run)
         self.assertEqual((asked, sorted(got), got[2]['author']), ([10, 2], list(range(2, 13)), 'ghost'))
+        kind = 'INTERNAL'
+        with self.assertRaisesRegex(RuntimeError, 'no answer for PR #1'):
+            merges.pull_requests([1], run)
         with self.assertRaisesRegex(RuntimeError, 'no access'):
             merges.pull_requests([1], lambda argv, **_: subprocess.CompletedProcess(argv, 1, b'', b'no access'))
 
