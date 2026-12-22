@@ -1,0 +1,23 @@
+// Source exposure: mixed (the pinned image listing; names from the included bshavok/hkHeapArray_b96a60.h, labelled there).
+// SPDX-License-Identifier: CC0-1.0
+// Code origin: original, from the pinned image listing.
+// hkHeapArray, hkHeapArray::ClearAndDeallocate, hkHeapArray::_size: from bshavok/hkHeapArray_b96a60.h, labelled there
+// Owner11357f0, Owner11357f0::Function, Owner11357f0::Callee11351a0, a_arg, a_array, result: GUESS(low); placeholder names
+// a_zero: GUESS(low) STANDIN; placeholder names
+#pragma once
+
+#include <cstdint>
+
+#include "../../bshavok/hkHeapArray_b96a60.h"
+
+// guess: an owner whose function fills a temporary array of 32-bit values through a helper.
+class Owner11357f0
+{
+public:
+    // guess: has the helper fill a temporary heap array of 32-bit values, gives the array's storage back
+    // and returns the number of values the helper produced.
+    std::int32_t Function(void* a_arg);
+
+    // Not reconstructed here: fills the array for the argument; the third argument is zero in this caller.
+    void Callee11351a0(void* a_arg, std::int32_t a_zero, hkHeapArray<std::uint32_t>* a_array);  // external: 0x11351a0
+};
