@@ -3,10 +3,10 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x8bad30 CombatBehaviorTreeNodeObjectBase_8bad30<CombatBehaviorAttack_8bad30>::Slot04
 // CI hash: 0x8bad30 ?Slot04@?$CombatBehaviorTreeNodeObjectBase_8bad30@VCombatBehaviorAttack_8bad30@@@@UEAAXPEAVCombatBehaviorThread@@@Z
-// Adapted bodies: CombatBehaviorAttack_8b9770::Update, reconstruction/skyrim/ai/combat/CombatBehaviorAttack_8b9770.cpp, same change, MIT; CombatBehaviorTreeNodeObjectBase::Slot04, reconstruction/skyrim/ai/combat/CombatBehaviorTreeNodeObjectBase_879640.h.
+// Adapted bodies: CombatBehaviorAttack_8b9770::Update, reconstruction/skyrim/ai/combat/CombatBehaviorAttack_8b9770.cpp, same change, MIT; CombatBehaviorTreeNodeObjectBase::Slot04, reconstruction/skyrim/ai/combat/CombatBehaviorTreeNodeObjectBase_879640.h, CC0-1.0.
 #include "CombatBehaviorTreeNodeObjectBase_8bad30.h"
 
-// Unless the attacker is in one of the masked attack states, updates the context and returns to the parent node.
+// Unless the attacker is in one of the masked states, calls the context's function and returns to the parent node.
 inline void CombatBehaviorAttack_8bad30::Update()
 {
     const CombatActorLock attacker(g_currentThread_tls_0x6a0->controller->combatController->GetAttackerRef());

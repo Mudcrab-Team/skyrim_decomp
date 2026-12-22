@@ -6,7 +6,7 @@
 // Adapted bodies: CombatBehaviorAttack_8b9770::Update, reconstruction/skyrim/ai/combat/CombatBehaviorAttack_8b9770.cpp, same change, MIT.
 #include "CombatBehaviorSpecialAttack_8b9a90.h"
 
-// Unless the attacker is in one of the masked states, updates the context and returns to the parent node.
+// Unless the attacker is in one of the masked states, calls the context's function and returns to the parent node.
 void CombatBehaviorSpecialAttack_8b9a90::Update()
 {
     const CombatActorLock attacker(g_currentThread_tls_0x6a0->controller->combatController->GetAttackerRef());

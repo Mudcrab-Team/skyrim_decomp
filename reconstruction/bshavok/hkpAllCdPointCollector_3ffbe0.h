@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing and its type information; CrashLogger PDB names and layouts; through hkArray.h and hkContainerHeapAllocator.h, CommonLibSSE-NG declarations).
-// Code origin: original reconstruction from the pinned image listing; the array and its allocator come from the shared headers.
+// Code origin: original reconstruction from the pinned image listing; the array base and its allocator come from the shared headers, the in-place array is written here.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpAllCdPointCollector: EXE_RTTI; the type descriptor of its virtual table
 // hkpCdPointCollector_3ffbe0: EXE_RTTI STANDIN; the image's name is the same without the address, see the comment at the class

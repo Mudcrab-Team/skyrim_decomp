@@ -1,5 +1,5 @@
 // Source exposure: mixed (symbol names of the 2013 map; the image's run-time type information; the pinned image listing; through CombatPathT_8ea590.h, CommonLibSSE-NG declarations).
-// Code origin: original, from the pinned image listing; names as labelled in the header
+// Code origin: source copied from the sibling function 0x8f0e30 (reconstruction/skyrim/ai/combat/CombatPathRequest_8f0e30.cpp), with the request type changed; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x8f0eb0 CombatPathRequest_8f0eb0::SaveGame
 // CI hash: 0x8f0eb0 ?SaveGame@CombatPathRequest_8f0eb0@@QEBAXPEAVBGSSaveGameBuffer@@@Z

@@ -38,8 +38,8 @@ public:
 class PathingStreamSaveGame_8f0e30 : public BSPathingStreamWrite_8f0e30
 {
 public:
-    explicit PathingStreamSaveGame_8f0e30(BGSSaveGameBuffer* a_buffer);  // compared callee: 0x7ac290
-    ~PathingStreamSaveGame_8f0e30() override;                            // compared callee: 0x7ac2b0
+    explicit PathingStreamSaveGame_8f0e30(BGSSaveGameBuffer* a_buffer);  // callee at 0x7ac290, declared only
+    ~PathingStreamSaveGame_8f0e30() override;                            // callee at 0x7ac2b0, declared only
 
     bool Slot00() override;  // 00
     bool Slot01() override;  // 01
