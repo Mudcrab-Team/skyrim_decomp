@@ -18,7 +18,9 @@ STANDARD_HEADERS = frozenset(('cstddef', 'cstdint', 'cstring', 'climits', 'cfloa
                               'math.h',
                               'algorithm', 'memory', 'vector', 'deque', 'list', 'forward_list', 'set', 'map', 'unordered_map', 'unordered_set',
                               'array', 'queue', 'functional', 'bitset', 'string', 'string.h', 'tuple',
-                              'random', 'istream', 'ostream', 'sstream', 'fstream'))
+                              'random', 'istream', 'ostream', 'sstream', 'fstream',
+                              # Windows SDK, pinned with the compiler: inline vector maths a unit may instantiate.
+                              'DirectXMath.h'))
 PRAGMAS = re.compile(r'(?:once|pack\s*\([^\n]*\)|warning\s*\([^\n]*\))\s*\Z')
 TOKEN = re.compile(r'[A-Za-z_]\w*|[^\s]')
 MAX_MESSAGE_BYTES = 4096

@@ -3528,7 +3528,7 @@ def compare_with_local_dir(ctx, task_file, built, exe, report_path, diagnostics)
     unchanged; contributors with an override use the same engine and report validator here.
     """
     import compare_internal
-    import compare_runtime
+    import compare_signed
     import literal_content
     import verify_function
     from pecoff import Reject
@@ -3542,8 +3542,8 @@ def compare_with_local_dir(ctx, task_file, built, exe, report_path, diagnostics)
             stale.unlink()
     try:
         object_blob, image_blob, symbols_blob = built['object'].read_bytes(), Path(exe).read_bytes(), symbols.read_bytes()
-        # The internal comparator has compare_runtime's signature; it is the one that accepts a static helper.
-        engine = compare_internal if 'internal_identity' in task else compare_runtime
+        # The internal comparator has the ordinary engines' signature; it is the one that accepts a static helper.
+        engine = compare_internal if 'internal_identity' in task else compare_signed.select(task, object_blob)
         report = engine.compare(
             task, json.loads(manifest.read_text()), recipe.read_bytes(),
             json.loads(built['build_record'].read_text()), object_blob,
@@ -4175,7 +4175,17 @@ def intake_problems(ctx, base, head='HEAD', files=None, details=None, *, scope=F
     """Shared deterministic submission checks; acceptance remains the project's separate gate."""
     from contrib_validation import intake_problems as validate, publication_problems
     rows = files if files is not None else changed_files(ctx, base, head)
-    problems = validate(ctx, rows, head, details)
+
+    def base_text(name):
+        # Where the branch left `base`, as the bot reads it: a comment removed from main since is not the branch's.
+        # `head` may be an index tree, which has no merge base; its commit is HEAD.
+        for tip in (head, 'HEAD'):
+            fork = git(ctx, 'merge-base', base, tip, check=False) if tip else ''
+            if fork:
+                break
+        blob = git_blob(ctx, fork or base, name)
+        return None if blob is None else blob.decode('utf-8', 'replace')
+    problems = validate(ctx, rows, head, details, base_text)
     if not problems:
         problems += publication_problems(ctx, base, rows, head, scope=scope)
     return problems
