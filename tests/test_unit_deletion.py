@@ -6,12 +6,15 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 sys.path.insert(0, str(ROOT / 'tests'))
 import ci_target_hash_check as ci
 import pr_bot
+import progress_io
+import record_store
 import unit_deletion
 
 DIR = 'reconstruction/skyrim_shared/forms'
@@ -73,6 +76,90 @@ class ProblemsTests(unittest.TestCase):
         self.assertEqual(unit_deletion.problems(self.root, [], lambda n: None, lambda n: True), [])
 
 
+BUILD = 'sse-steam-1-7-104'
+
+
+def store_packed(root, rows):
+    """An inventory and records for `rows`, {rva: (status, compiled unit)}, with every record in a shard."""
+    build = root / 'reports' / BUILD
+    build.mkdir(parents=True, exist_ok=True)
+    (root / 'data').mkdir(exist_ok=True)
+    functions = []
+    for rva, (status, compiled) in rows.items():
+        report = f'reports/{BUILD}/0x{rva:x}.json'
+        (root / report).write_text(json.dumps({'source': {'compiled': compiled}}))
+        functions.append(dict(id=f'{BUILD}-0x{rva:x}', build_id=BUILD, rva=rva, size=7, status=status, name='A::f',
+                              name_origin='GUESS', owner='someone', evidence=report, report=report))
+    record_store.pack_build(build)
+    assert not list(build.glob('*.json'))
+    progress_io.write(root / 'data/progress.json',
+                      dict(functions=functions, target_build_id=BUILD, updated_at='2026-01-01T00:00:00Z'))
+
+
+class PackedRecordTests(unittest.TestCase):
+    """Records as main stores them: in shards, with no loose file to open."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root = Path(self.tmp.name)
+
+    def tree(self, rows):
+        """`rows` is {rva: (status, compiled unit)}."""
+        store_packed(self.root, rows)
+
+    def problems(self, *deleted):
+        return unit_deletion.problems(self.root, deleted, lambda n: None, lambda n: n == NEW)
+
+    def test_a_packed_record_of_an_accepted_function_protects_its_unit(self):
+        self.tree({0x100: ('matched', OLD), 0x200: ('matched', NEW)})
+        found = self.problems(OLD)
+        self.assertEqual(len(found), 1)
+        self.assertIn('accepted function 0x100', found[0])
+
+    def test_an_old_record_of_an_unaccepted_function_is_named_with_the_way_out(self):
+        self.tree({0x100: ('mapped', OLD), 0x200: ('mapped', NEW)})
+        found = self.problems(OLD)
+        self.assertEqual(len(found), 1)
+        self.assertIn('unit_deletion.py release 0x100', found[0])
+
+    def test_a_record_that_cannot_be_read_is_not_taken_as_safe(self):
+        self.tree({0x100: ('matched', OLD)})
+        record_store.remove(self.root / f'reports/{BUILD}/0x100.json')
+        self.assertIn('could not be read', self.problems(OLD)[0])
+
+    def test_release_drops_the_record_and_the_unit_may_go(self):
+        self.tree({0x100: ('mapped', OLD), 0x200: ('matched', NEW)})
+        changed = unit_deletion.release(self.root, [0x100])
+        self.assertEqual(changed, ['data/progress.json', f'reports/{BUILD}/packs/match-000.xz'])
+        freed, kept = progress_io.load(self.root / 'data/progress.json')['functions']
+        self.assertEqual((freed['rva'], freed['size'], freed['status'], freed['name']), (0x100, 7, 'mapped', 'Function100'))
+        self.assertNotIn('report', freed)
+        self.assertFalse(freed['evidence'].startswith('reports/'))
+        self.assertEqual((kept['status'], kept['report']), ('matched', f'reports/{BUILD}/0x200.json'))
+        self.assertEqual(record_store.names(self.root / 'reports' / BUILD, 'match'), ['0x200.json'])
+        self.assertEqual(self.problems(OLD), [])
+
+    def test_release_checks_the_index_before_it_changes_anything(self):
+        self.tree({0x100: ('mapped', OLD)})
+        (self.root / 'reconstruction').mkdir()
+        (self.root / 'reconstruction/INDEX.md').write_text('no such line\n')
+        before = (self.root / 'data/progress.json').read_bytes()
+        with self.assertRaisesRegex(ValueError, 'nothing was changed'):
+            unit_deletion.release(self.root, [0x100])
+        self.assertEqual((self.root / 'data/progress.json').read_bytes(), before)
+        self.assertEqual(record_store.names(self.root / 'reports' / BUILD, 'match'), ['0x100.json'])
+
+    def test_release_refuses_an_accepted_or_unknown_function_and_changes_nothing(self):
+        self.tree({0x100: ('mapped', OLD), 0x200: ('matched', NEW)})
+        before = (self.root / 'data/progress.json').read_bytes()
+        for rva in (0x200, 0x300):
+            with self.assertRaises(ValueError):
+                unit_deletion.release(self.root, [0x100, rva])
+        self.assertEqual((self.root / 'data/progress.json').read_bytes(), before)
+        self.assertEqual(sorted(record_store.names(self.root / 'reports' / BUILD, 'match')), ['0x100.json', '0x200.json'])
+
+
 class PrepareBase(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
@@ -110,6 +197,65 @@ class PrepareTests(PrepareBase):
             self.prepare({0x100: NEW, 0x200: OLD})
         self.assertIn('would orphan an accepted function', str(caught.exception))
         self.assertIn('0x200', str(caught.exception))
+
+
+class PackedPrepareTests(PrepareBase):
+    """The CI job on records stored as main stores them."""
+
+    def start(self, rows):
+        """`rows` is {rva: (status, compiled unit)}; leaves the repo on branch `pr`."""
+        make_tree(self.root, {})
+        store_packed(self.root, rows)
+        self.git('init', '-q', '-b', 'main')
+        self.commit('base')
+        self.git('checkout', '-q', '-b', 'pr')
+
+    def commit(self, message):
+        self.git('add', '-A')
+        self.git('commit', '-qm', message)
+        return self.git('rev-parse', 'HEAD')
+
+    def prepare(self, base=None):
+        head = self.commit('pr')
+        base = base or self.git('rev-parse', 'main')
+        self.git('checkout', '-q', base)
+        with mock.patch.object(ci.lint, 'lint_file', lambda *args: []):
+            return ci.prepare(self.root, base, head, Path(self.tmp.name) / 'work')[1]
+
+    def remove_old(self):
+        for name in (OLD, OLD.replace('.cpp', '.h')):
+            (self.root / name).unlink()
+
+    def test_the_refusal_names_the_function_and_is_reported(self):
+        self.start({0x200: ('matched', OLD)})
+        self.remove_old()
+        with self.assertRaises(ci.DeletionRefused) as caught:
+            self.prepare()
+        self.assertIn('0x200', str(caught.exception))
+
+    def test_a_function_the_pr_moves_to_another_unit_may_leave_the_old_one(self):
+        for status in ('matched', 'mapped'):
+            with self.subTest(status):
+                self.setUp()
+                self.start({0x100: ('matched', NEW), 0x200: (status, OLD)})
+                self.remove_old()
+                moved = f'{DIR}/Moved_1.cpp'
+                (self.root / moved).write_text(HEADER.format(rva=0x200) + 'void g();\n')
+                self.assertEqual(self.prepare(), [moved])
+
+    def test_a_replacement_that_main_gained_after_the_branch_was_cut_counts(self):
+        self.start({0x100: ('matched', NEW), 0x200: ('matched', f'{DIR}/Late_1.cpp')})
+        self.git('checkout', '-q', 'main')
+        (self.root / f'{DIR}/Late_1.cpp').write_text(HEADER.format(rva=0x200) + 'void g();\n')
+        base = self.commit('late')
+        self.git('checkout', '-q', 'pr')
+        self.remove_old()
+        self.assertEqual(self.prepare(base), [])
+
+    def test_deleting_only_the_header_leaves_the_compiled_file_the_record_names(self):
+        self.start({0x200: ('matched', OLD)})
+        (self.root / OLD.replace('.cpp', '.h')).unlink()
+        self.assertEqual(self.prepare(), [])
 
 
 class CarriedRecordsPrepareTests(PrepareBase):
@@ -175,7 +321,6 @@ class ReboundRecordsTests(PrepareBase):
 
 class IncludeResolutionTests(unittest.TestCase):
     def problems(self, files, deleted):
-        from unittest import mock
         with tempfile.TemporaryDirectory() as tmp:
             tree = Path(tmp)
             for name, text in files.items():

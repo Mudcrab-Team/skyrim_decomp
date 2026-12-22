@@ -317,6 +317,41 @@ class LandWithRecordsTests(WorkDir):
         self.assertTrue(git(self.origin, 'log', '-1', '--format=%s', squash).startswith('Reconstruct 1 function'))
         self.assertIn('Co-authored-by: a', git(self.origin, 'log', '-1', '--format=%B', squash))
 
+    def test_a_revert_that_only_shows_once_the_other_pr_landed_is_refused(self):
+        """#3590 held #3588's commit and a revert of it, and merged seconds after #3588 landed."""
+        unit = self.root / 'reconstruction/V.cpp'
+        def commit(text, message):
+            unit.write_text(text, newline='\n')
+            git(self.root, 'add', '-A')
+            git(self.root, 'commit', '-q', '-m', message)
+            return git(self.root, 'rev-parse', 'HEAD')
+        commit('// old\n' + BODY, 'V')
+        git(self.root, 'push', '-q', 'origin', 'HEAD:main')
+        git(self.root, 'checkout', '-q', '-b', 'other')
+        other = commit('// better\n' + BODY, 'other PR')
+        git(self.root, 'checkout', '-q', '-b', 'mine')
+        commit('// old\n' + BODY, 'revert')
+        (self.root / 'reconstruction/U.cpp').write_text('// changed\n' + BODY, newline='\n')
+        git(self.root, 'commit', '-qam', 'my work')
+        self.head = git(self.root, 'rev-parse', 'HEAD')
+        self.state.set('delta', [{'filename': 'reconstruction/U.cpp', 'status': 'modified'}])
+        self.bot.refuse_unreviewed(7, self.head, self.state)  # the revert cancels out: only U.cpp changes
+        git(self.root, 'checkout', '-q', 'main')
+        git(self.root, 'merge', '-q', '--no-ff', '-m', 'land the other PR', other)
+        git(self.root, 'push', '-q', 'origin', 'HEAD:main')
+        with self.assertRaises(pr_bot.Rejected) as caught:
+            self.bot.refuse_unreviewed(7, self.head, self.state)
+        self.assertIn('reconstruction/V.cpp', caught.exception.text)
+        self.assertNotIn('reconstruction/U.cpp', caught.exception.text)
+
+    def test_a_file_main_changed_that_the_pr_does_not_touch_is_no_reason_to_refuse(self):
+        self.state.set('delta', [{'filename': 'reconstruction/U.cpp', 'status': 'modified'}])
+        (self.root / 'reconstruction/W.cpp').write_text('// new on main\n' + BODY, newline='\n')
+        git(self.root, 'add', '-A')
+        git(self.root, 'commit', '-q', '-m', 'W')
+        git(self.root, 'push', '-q', 'origin', 'HEAD:main')
+        self.bot.refuse_unreviewed(7, self.head, self.state)
+
     def stub_cookbook(self, body):
         (self.root / 'docs').mkdir(exist_ok=True)
         (self.root / 'docs/cookbook-hits.json').write_text('{}\n')

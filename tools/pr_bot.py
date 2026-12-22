@@ -1504,9 +1504,9 @@ def deletion_squash_message(number, login, user_id, count):
 def deletion_comment(decision):
     kind = decision['blocked']
     if kind == 'deletion':
-        return '\n'.join(['This PR only deletes unit files, but deleting them would orphan accepted functions, so '
+        return '\n'.join(['This PR only deletes unit files, but match records or other files still need them, so '
                           'nothing was merged:'] + [f'- {p}' for p in decision['problems']]
-                         + ['Re-bind or keep those units and push; the bot re-checks the new head.'])
+                         + ['Do what each line says, or keep those units, and push; the bot re-checks the new head.'])
     if kind == 'leak':
         if decision.get('leak_source') == 'unreadable-review':
             return ('The review answer could not be read, so nothing was merged. This is a bot fault, not a '
@@ -3756,6 +3756,37 @@ class Bot:
         out = self.run(['gh', 'api', f'repos/{REPOSITORY}/actions/workflows/{MAIN_CHECK_WORKFLOW}/runs'
                         '?branch=main&event=push&status=completed&per_page=5']).stdout
         return red_run((json.loads(out) if out.strip() else {}).get('workflow_runs') or [])
+
+    def refuse_unreviewed(self, number, head, state, main=None):
+        """Refuse a head whose merge would now change a unit file that it did not change when it was judged.
+
+        A PR can hold another PR's commit and a revert of it. The two cancel out until that other PR lands. From then
+        on its commit is part of main, only the revert is left, and the merge would undo accepted work unreviewed.
+        GitHub's file list can keep hiding this until the branch gets a new head, so judging again would not help.
+        """
+        judged = state.get('delta')
+        if not judged:
+            return
+        with self.root_lock:
+            self.run(['git', 'fetch', '--quiet', 'origin', 'main', f'pull/{number}/head'], cwd=self.root,
+                     check=False)
+            main = main or self.run(['git', 'rev-parse', 'origin/main'], cwd=self.root).stdout.decode().strip()
+            base = self.run(['git', 'merge-base', main, head], cwd=self.root).stdout.decode().strip()
+
+            def differing(ref):
+                shown = self.run(['git', 'diff', '--name-only', '--no-renames', '-z', ref, head, '--',
+                                  *self.REVIEWED_PATHS], cwd=self.root)
+                return set(shown.stdout.decode(errors='replace').split('\0')) - {''}
+            # What the PR changes since it left main, without what main already holds in the same form.
+            names = differing(base) & differing(main)
+        known = {name for item in judged for name in (item.get('filename'), item.get('previous_filename')) if name}
+        extra = sorted(names - known)
+        if extra:
+            shown = ', '.join(f'`{name}`' for name in extra[:5]) + (f', and {len(extra) - 5} more' if len(extra) > 5 else '')
+            raise Rejected('undoes-main', 'Since this PR was checked, main gained other versions of files that merging it '
+                           f'would now change back: {shown}. This happens when a branch holds another PR\'s commit and a '
+                           'revert of it. Merge main into your branch, keep main\'s version of these files, then push. '
+                           'The next check will run on the updated branch.')
 
     def refuse_repeats_from_main(self, number, head, main=None):
         """Repair cross-unit duplicates or stop the old head with instructions for its author.
@@ -6499,6 +6530,7 @@ class Bot:
             with self.land_lock:
                 login = pr['author']['login']
                 uid = self.gh_json('api', f'users/{login}')['id']
+                self.refuse_unreviewed(number, head, state)
                 merged = self.merge_pr(number, head, *deletion_squash_message(number, login, uid, len(names)),
                                   check=False)
                 if merged.returncode:
@@ -6680,6 +6712,7 @@ class Bot:
                             'differ and no function is claimed by them; the leak scan and the check and hash jobs on '
                             'the head passed.\n\n'
                             f'Co-authored-by: {login} <{uid}+{login}@users.noreply.github.com>')
+                self.refuse_unreviewed(number, head, state)
                 merged = self.merge_pr(number, head, subject, body, check=False)
                 if merged.returncode:
                     refused = True
@@ -7333,11 +7366,13 @@ class Bot:
                     subject, body = squash_message(number, login, uid, matched, again)
                     self.check_head(number, head, 'merge')
                     checked_main = self.refuse_repeats_from_main(number, head)
+                    self.refuse_unreviewed(number, head, state)
                     if self.land_with_records(pr, state, [int(r) for r, v in verdicts.items() if v == 'matched'],
                                               subject, body, checked_main):
                         state.set('merged', True)
                         state.set('recorded', True)
                     else:
+                        self.refuse_unreviewed(number, head, state)  # main may have moved during the attempt
                         merged = self.merge_pr(number, head, subject, body, check=False)
                         if merged.returncode:
                             refused = True
@@ -7969,6 +8004,7 @@ class Bot:
             main = git('rev-parse', 'origin/main').stdout.decode().strip()
             if main != checked_main:
                 checked_main = self.refuse_repeats_from_main(number, head, main)
+                self.refuse_unreviewed(number, head, state, main)
             git('checkout', '--quiet', '--force', '-B', 'land', main)
             git('clean', '-fdq', *self.CLEAN_DIRS, check=False)
             if git('merge', '--squash', head, check=False).returncode:

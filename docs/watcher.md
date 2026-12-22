@@ -137,6 +137,9 @@ Follow [Self-review before any review](../AGENTS.md#self-review-before-any-revie
 - **tooling**: no file under `reconstruction/`; not a function PR (see below).
 - **conflict**: PR conflicts with main. The bot merges main into the branch only when contributors
   allow maintainer edits and only header comment blocks conflict; anything else is the contributor's.
+- **undoes-main**: merging would now change a unit file that the PR did not change when it was checked, usually
+  because the branch holds another PR's commit and a revert of it, and that PR has landed since. The author merges
+  main, keeps main's version of the named files and pushes.
 - **duplicate-rva**: main already marks an RVA in another unit. Where branch permissions and source
   allow a mechanical repair, the bot merges main, drops the duplicate, credits the contributor,
   and checks the new head. Otherwise the sticky comment lists the RVAs and cleanup steps.
