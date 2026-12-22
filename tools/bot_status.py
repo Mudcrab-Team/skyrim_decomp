@@ -12,7 +12,8 @@ bot answers in its own comment, after the restart, with the revision it then run
 
 The posts come from the poll loop (tools/pr_bot.py), so a hung or stopped bot goes quiet. It cannot read `/update`
 either. `python3 tools/bot_status.py check --post` runs hourly on GitHub (.github/workflows/bot-status.yml), not on
-a bot host, and says on the same issue which bots are quiet or behind.
+a bot host, and says on the same issue which bots are quiet or behind. It also deletes `/update` comments that are a
+day old, so the board does not fill up with them.
 """
 import argparse
 import datetime
@@ -35,6 +36,7 @@ HURRIED_DRAIN = 3600  # seconds a restart asked for with /update waits for runni
 QUIET_AFTER = 3 * 3600  # a bot that has not posted for this long is reported
 BEHIND_AFTER = 12 * 3600  # so is one that lacks a tools/ change that has been on main for this long
 RETIRED_AFTER = 7 * 86400  # a bot quiet for this long is taken for retired and no longer reported
+COMMAND_KEPT = 86400  # a /update comment is deleted after this long; a running bot reads it within minutes
 SHA = re.compile(r'[0-9a-f]{40}')
 NAME = re.compile(r'[A-Za-z0-9][A-Za-z0-9_-]{0,31}')
 COMMAND = re.compile(r'/update(?:[ \t]+([A-Za-z0-9][A-Za-z0-9_-]{0,31}))?[ \t]*')
@@ -364,8 +366,20 @@ def warning(found, now):
     return '\n'.join(lines)
 
 
+def drop_old_commands(api, comments, now):
+    """Delete the `/update` comments that every running bot has long read. Each bot keeps the request it took in its
+    own state file and names it in its own comment, so nothing depends on them. Any other comment stays."""
+    for row in comments:
+        if COMMAND.fullmatch((row.get('body') or '').strip()) and now - parse_time(row['created_at']) > COMMAND_KEPT:
+            try:
+                api('DELETE', f'issues/comments/{row["id"]}', None)
+            except LookupError:  # someone else deleted it
+                pass
+
+
 def check(api, issue, now, post=False, out=print):
-    """Report quiet and outdated bots. A newly affected bot gets a new comment, so watchers of the issue are told."""
+    """Report quiet and outdated bots. A newly affected bot gets a new comment, so watchers of the issue are told.
+    With `post`, old `/update` comments are deleted too."""
     comments = board_comments(api, issue)
     until = datetime.datetime.fromtimestamp(now - BEHIND_AFTER, datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
     due = api('GET', f'commits?sha=main&path=tools&per_page=1&until={until}', None)
@@ -395,6 +409,7 @@ def check(api, issue, now, post=False, out=print):
             api('DELETE', f'issues/comments/{row["id"]}', None)
     elif last and (found or told):
         api('PATCH', f'issues/comments/{last["id"]}', {'body': text})
+    drop_old_commands(api, comments, now)  # last, so that a failure here costs no warning
     return found
 
 
