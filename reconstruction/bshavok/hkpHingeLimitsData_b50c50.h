@@ -1,11 +1,11 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations; CrashLogger PDB names; the FNV sibling, which declares the same name Atoms, not a source of this unit).
+// Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations; CrashLogger PDB names).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: Stamped as a twin of matched 0xaddc20 (bshavok/hkbAttributeModifier_addc20) and of 0xb87b20 (bshavok/hkpBallAndSocketConstraintData_b50660): source copied, class, base and sizes replaced.
 // hkpHingeLimitsData: EXE_RTTI STANDIN; the class of the table that its constructor stores, partial view straight on hkReferencedObject, without hkpConstraintData between them; only what the code uses is declared
 // hkpHingeLimitsData::FinishLoadedObject: GUESS(low); named for what the body does
 // Clone, unk10, unkA4: GUESS(low); named for what the code does and by offset
 // Owneraa5f70, Owneraa5f70::Functionaa5f70: from bshavok/Owneraa5f70.h, labelled there (included by the .cpp); the copy helper that the Clone functions share
-// Atoms: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); the same name, not taken from it
+// Atoms: GUESS(medium); the atoms Clone copies, named for their role, the sizes add up to the copied size
 // atoms: GUESS(medium) CRASHLOGGER_PDB(59818@2026.10.24); the name comes from the type of hkpRagdollConstraintData there, its use for this class is a guess
 // rotations: GUESS(medium); named for their role
 // angLimit, twoDAng: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the same role in a sibling class there
