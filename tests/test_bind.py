@@ -345,6 +345,18 @@ class EarlierDraftBindTests(unittest.TestCase):
             else:  # without objdump nothing is dropped, and the note must survive for a run that has it
                 self.assertNotEqual(right, {fx.COUNTER: True, fx.BASE: True})
 
+    def test_what_bind_bound_is_noted_before_the_hints_are_derived(self):
+        import auto_hints
+        import contrib
+        out = self.root / 'run'
+        out.mkdir()
+        (out / 'candidate.obj').write_bytes(fx.coff_object())
+        with mock.patch.object(auto_hints, 'write', side_effect=KeyboardInterrupt), \
+                mock.patch.object(auto_hints, 'derive', side_effect=KeyboardInterrupt), \
+                self.assertRaises(KeyboardInterrupt):
+            contrib.bind_attempt(self.root, self.task_dir, out, self.root / 'image', 'unused')
+        self.assertTrue(json.loads((self.task_dir / 'symbols.json').read_text()).get(auto_hints.BOUND_NOTE))
+
     def test_a_hint_a_person_wrote_over_a_derived_one_is_kept(self):
         # Wrong on purpose: a person's statement is applied and shown, never replaced.
         for rebind in (False, True):

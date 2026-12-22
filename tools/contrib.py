@@ -1588,10 +1588,10 @@ def readiness_symbol_map(ctx, build_id):
 
 
 def refresh_symbols(ctx, tdir, build_id):
-    """symbols.json = the public map plus the entries bind added for this task earlier.
+    """symbols.json = the public map plus the task's own entries.
 
-    Entries derived from an earlier candidate's alignment are dropped first, when the tool that derives them
-    again is there: the next candidate is bound from its own evidence.
+    What was derived from an earlier candidate's alignment, or bound by `bind` for it, is dropped first, when
+    the tool that derives it again is there: the next candidate is bound from its own evidence.
     """
     if find_objdump(ctx):
         import auto_hints
@@ -3759,6 +3759,7 @@ def bind_attempt(root, tdir, out, exe, objdump):
     task = json.loads((tdir / 'task.json').read_text())
     if task.get('symbols', 'symbols.json').startswith('reports/'):
         return report, bind.describe(report, tdir)
+    auto_hints.note_bound(tdir, report)  # now too: the steps below can fail or be stopped
     default_rvas, default_tls = bind.split_hints(bind.crt_defaults(root, task.get('build_id')))
     definitions = {parse_rva(fn['rva']) for fn in task['functions']}
     resolved = {}
