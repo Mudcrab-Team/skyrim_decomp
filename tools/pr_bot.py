@@ -6951,8 +6951,9 @@ class Bot:
         """Mark as merged the approved heads that GitHub merged without this bot noticing (#3580).
 
         A merge call can fail or time out, or the process can stop, although GitHub completes the merge. The poll
-        lists open PRs only, so nothing would record such a PR. One with any function recorded was handled by
-        another host, and is left alone; so is a recent merge, which its own host may still be recording.
+        lists open PRs only, so nothing would record such a PR. One that any host recorded, even in part, is left
+        alone (the task id in the records is the same on every host); so is a recent merge, which its own host may
+        still be recording. A function another PR recorded says nothing: a unit's older functions are listed too.
         """
         for number, head, rvas in approved_unmerged(directory, time.time()):
             try:
@@ -6964,19 +6965,23 @@ class Bot:
                                         'headRefOid,state,mergedAt')
                     if live.get('state') == 'OPEN':
                         continue
-                    if live.get('state') == 'MERGED' and live.get('headRefOid') == head:
+                    if live.get('state') != 'MERGED':
+                        continue  # closed; it can be opened again
+                    if live.get('headRefOid') == head:
                         if time.time() - merged_seconds(live) < LOST_MERGE_AGE:
                             continue
                         with self.root_lock:
                             self.run(['git', 'fetch', '--quiet', 'origin', 'main'], cwd=self.tree)
                             self.run(['git', 'checkout', '--quiet', '--force', '-B', 'record', 'origin/main'],
                                      cwd=self.tree)
-                        matched = {f['rva'] for f in self.progress_inventory()['functions'] if f['status'] == 'matched'}
-                        if not matched & set(rvas):
+                        build = json.loads((self.tree / 'builds/target.json').read_text())['build_id']
+                        if not any(self.recorded_by(build, r, f'pr-bot-{number}-{head[:8]}') for r in rvas):
                             print(f'{stamp()} pr {number}: merged on GitHub without this bot noticing; recording it',
                                   file=sys.stderr, flush=True)
                             state.set('merged', True)
                             continue
+                    print(f'{stamp()} pr {number}: merged and already recorded, or merged at another head than '
+                          f'{head[:8]}', flush=True)
                     state.set('merge_checked', True)
             except Exception as exc:  # one PR must not stop the others
                 print(f'{stamp()} pr {number}: lost merge check: {type(exc).__name__}: {exc}', file=sys.stderr, flush=True)

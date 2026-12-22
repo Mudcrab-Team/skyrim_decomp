@@ -1661,19 +1661,21 @@ class PoolTests(WorkDir):
                 3: dict(state='MERGED', headRefOid='f' * 40, mergedAt=old),  # another head was merged
                 4: dict(state='CLOSED', headRefOid='d' * 40),
                 5: dict(state='MERGED', headRefOid='e' * 40, mergedAt=new)}  # its host may still be recording
-        bot, asked, inventory = FakeBot(self.work), [], [dict(rva=0x99, status='matched')]
+        bot, asked, recorded = FakeBot(self.work), [], {0x99: 'pr-bot-1-aaaaaaaa', 0x10: 'pr-bot-900-aaaaaaaa'}
         bot.gh_json = lambda *a, **k: (asked.append(int(a[2])), live[int(a[2])])[1]
-        bot.progress_inventory = lambda *a: dict(functions=inventory)
+        bot.recorded_by = lambda build, rva, task: recorded.get(rva) == task
+        (bot.tree / 'builds').mkdir(parents=True, exist_ok=True)
+        (bot.tree / 'builds/target.json').write_text(json.dumps(dict(build_id='b')))
         directory = self.work / 'state'
         bot.adopt_lost_merges(directory)
         self.assertEqual(pr_bot.merged_unrecorded(directory, time.time()), [(1, 'a' * 40, [0x10])])
         asked.clear()
         bot.adopt_lost_merges(directory)
-        self.assertEqual(asked, [2, 5], 'a settled head is not asked about again')
+        self.assertEqual(asked, [2, 4, 5], 'a settled head is not asked about again')
         # A PR another host recorded, even in part, is that host's.
         self.approved(6, '6')
         live[6] = dict(state='MERGED', headRefOid='6' * 40, mergedAt=old)
-        inventory.append(dict(rva=0x10, status='matched'))
+        recorded[0x10] = 'pr-bot-6-66666666'
         bot.adopt_lost_merges(directory)
         self.assertFalse(pr_bot.State(directory, 6, '6' * 40).get('merged'))
 
