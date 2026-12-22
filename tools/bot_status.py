@@ -367,14 +367,21 @@ def warning(found, now):
 
 
 def drop_old_commands(api, comments, now):
-    """Delete the `/update` comments that every running bot has long read. Each bot keeps the request it took in its
-    own state file and names it in its own comment, so nothing depends on them. Any other comment stays."""
+    """Delete `/update` comments older than COMMAND_KEPT; any other comment stays. A bot keeps the request it took in
+    its own state file, so it still answers after the comment is gone. One that was down the whole time misses the
+    command, but it starts on the newest approved revision anyway. A comment that cannot be deleted does not keep the
+    others; the error is raised at the end."""
+    failed = []
     for row in comments:
         if COMMAND.fullmatch((row.get('body') or '').strip()) and now - parse_time(row['created_at']) > COMMAND_KEPT:
             try:
                 api('DELETE', f'issues/comments/{row["id"]}', None)
             except LookupError:  # someone else deleted it
                 pass
+            except (RuntimeError, subprocess.SubprocessError) as exc:
+                failed.append(f'comment {row["id"]}: {exc}')
+    if failed:
+        raise RuntimeError(f'{len(failed)} old /update comment(s) could not be deleted; first: {failed[0]}')
 
 
 def check(api, issue, now, post=False, out=print):

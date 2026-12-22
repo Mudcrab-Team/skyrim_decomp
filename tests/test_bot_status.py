@@ -592,6 +592,24 @@ class OutsideCheckTests(BoardCase):
         bot_status.drop_old_commands(self.api, [gone, rows[1]], self.hub.now)
         self.assertEqual(self.hub.rows, [])
 
+    def test_a_comment_that_cannot_be_deleted_keeps_neither_the_warning_nor_the_others(self):
+        self.board(running=OLD, watcher=Watcher()).tick()
+        stuck, other = (self.hub.say('boss', '/update')['id'] for _ in range(2))
+        self.hub.now += bot_status.COMMAND_KEPT + 60
+        api = self.api
+
+        def refusing(method, path, payload):
+            if (method, path) == ('DELETE', f'issues/comments/{stuck}'):
+                raise RuntimeError('DELETE failed: HTTP 403')
+            return api(method, path, payload)
+        self.api = refusing
+        with self.assertRaisesRegex(RuntimeError, f'^1 old .*comment {stuck}: .*HTTP 403'):
+            self.check(post=True)
+        self.assertEqual(len(self.warnings()), 1)
+        left = {r['id'] for r in self.hub.rows}
+        self.assertIn(stuck, left)
+        self.assertNotIn(other, left)
+
     def test_a_deleted_command_that_a_bot_took_is_still_answered(self):
         watcher = Watcher()
         self.board(watcher=watcher).tick()
