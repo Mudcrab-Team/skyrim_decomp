@@ -3,6 +3,7 @@
 // Code origin: Stamped as a twin of 0x1018ae0 (unmapped/support/Owner1018ae0_1018ae0): source copied, names replaced by placeholders, and the values that differ set to this function's; declarations added where its code needs them.
 // Owner1018c00, Owner1018c00::Function1018c00, Owner1018c00::Callee101bd20, first, unk02, second, unk06, third: GUESS(low); placeholder names, no source for them
 // a_count, a_dest, a_destSize, a_src, a_srcSize: GUESS(low) STANDIN; placeholder names
+// kDestSize, kSrcSize: GUESS(low); named constants of the values the code uses
 #pragma once
 
 #include <cstddef>

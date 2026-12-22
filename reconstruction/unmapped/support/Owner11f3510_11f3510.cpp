@@ -12,7 +12,7 @@ namespace
     constexpr std::uint32_t kCallContext = 7;
 }
 
-// guess: switches the allocation context for the call, then runs the second slot, passing the argument on, of the first or the
+// guess: switches the allocation context for the call, then calls Unk_01 (the part's second virtual function, called directly on the member), passing the argument on, of the first or the
 // second polymorphic part of the inner object, depending on the flag; always returns true.
 bool Owner11f3510::Function11f3510(std::uint32_t a_arg, bool useFirst)
 {

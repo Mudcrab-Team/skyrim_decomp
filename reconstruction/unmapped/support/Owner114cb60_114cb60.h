@@ -25,7 +25,7 @@ public:
     // Passes every node of the list whose key equals a_key to the callee, then clears flag109.
     void Function114cb60(std::int32_t a_key);
 
-    // Callee at 0x1147d10, not reconstructed here: takes the node to remove.
+    // Callee at 0x1147d10, not reconstructed here: takes the node.
     void Function1147d10(Node114cb60* a_node);
 
     std::uint8_t unk00[48];  // 0x00

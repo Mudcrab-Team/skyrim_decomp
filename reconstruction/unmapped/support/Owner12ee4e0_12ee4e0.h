@@ -25,7 +25,7 @@ struct DataB12ee4e0
     void* unk00;  // 00
 };
 
-// Callee at 0x1378420, declared only: it builds the new object in the block it is given.
+// Callee at 0x1378420, declared only; guess: it builds the new object in the block it is given.
 void Callee1378420(void* a_memory, Owner12ee4e0* a_owner, void* a_first, void* a_second, std::uint64_t a_arg3, std::uint64_t a_arg4, std::uint8_t a_flag);
 
 // A partial view of the class that owns the function.

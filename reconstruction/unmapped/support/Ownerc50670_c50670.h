@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: Stamped as a twin of 0xc50610 (unmapped/support/Ownerc50610_c50610): source copied, names replaced by placeholders, and the values that differ set to this function's.
 // Ownerc50670, Ownerc50670::Function, Ownerc50670::Calleec506d0, Ownerc50670::Calleec50820, a_flag, a_arg, a_cursor, a_value: GUESS(low); placeholder names
+// kCursorAlignment: GUESS(low); a named constant of a value the code uses
 #pragma once
 
 #include <cstdint>

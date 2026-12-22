@@ -8,6 +8,7 @@
 
 namespace {
 // guess: a per-thread pointer that the owner clears when it is destroyed.
+// guess: one value per thread (the code reaches it through the thread's own storage).
 __declspec(thread) void* g_threadValue6bae20;
 }
 

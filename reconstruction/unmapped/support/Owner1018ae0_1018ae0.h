@@ -3,6 +3,7 @@
 // Code origin: original, from the pinned image listing.
 // Owner1018ae0, Owner1018ae0::Function1018ae0, Owner1018ae0::Callee101c0e0, first, second, third: GUESS(low); placeholder names, no source for them
 // a_count, a_dest, a_destSize, a_src, a_srcSize: GUESS(low) STANDIN; placeholder names
+// kDestSize, kSrcSize: GUESS(low); named constants of the values the code uses
 #pragma once
 
 #include <cstddef>

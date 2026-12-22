@@ -2,8 +2,9 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // Owner1319590, Owner1319590::Function1319590, Object1319590, Object1319590::Object1319590, unk00: GUESS(low); placeholder names, no source for them
-// g_allocator3356368, acquire, release, Allocator3356368: from unmapped/support/Allocator3356368.h (included by the .cpp), labelled there (included by the .cpp)
+// g_allocator3356368, acquire, release, Allocator3356368: from unmapped/support/Allocator3356368.h (included by the .cpp), labelled there
 // a_fifth, a_first, a_fourth, a_second, a_sixth, a_third: GUESS(low) STANDIN; placeholder names
+// kObjectSize: GUESS(low); a named constant of a value the code uses
 #pragma once
 
 #include <cstddef>

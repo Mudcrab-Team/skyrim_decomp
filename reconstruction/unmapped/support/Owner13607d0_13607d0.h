@@ -12,7 +12,7 @@
 // guess: a part of an object that has its own teardown; only its address is used.
 struct Part13607d0
 {
-    // Not reconstructed here: tears the part down.
+    // Not reconstructed here; guess: tears the part down.
     ~Part13607d0();  // external: 0x1361000
 
     std::uint64_t unk00;  // 00

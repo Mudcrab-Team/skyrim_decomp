@@ -29,8 +29,8 @@ struct Entryc8f680
 };
 static_assert(sizeof(Entryc8f680) == 0x10, "Entryc8f680 size");
 
-// guess: an owner with a list of children and a virtual destructor; the function sits at the
-// eighth table slot of several unrelated classes.
+// guess: an owner with a list of children and a virtual destructor; the function sits at its
+// eighth table slot.
 class Ownerc8f680
 {
 public:

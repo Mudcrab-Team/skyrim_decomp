@@ -22,5 +22,5 @@ public:
     std::uint32_t count;    // 10
 };
 
-// Not reconstructed here: checks one element against an argument; the callee at 0x3deaf0, parameters guessed.
+// Not reconstructed here; guess: checks one element against an argument; the callee at 0x3deaf0, parameters guessed.
 int Callee3deaf0(void* a_arg, Element3dbb10* a_element);
