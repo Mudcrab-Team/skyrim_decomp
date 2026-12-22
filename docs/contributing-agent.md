@@ -300,14 +300,18 @@ A PR that only names functions touches `data/progress.json` and, optionally, new
 ## Deletion-only PRs
 
 An old unit on `main` can stand in the way of a better one, for example one with a placeholder class name.
-`submit` does not delete unit files. Remove the unit first, in a pull request that does nothing else:
+`submit` does not delete unit files, and `intake` and `preflight` report every deletion, also on a correct
+deletion-only branch. Remove the unit first, in a pull request that does nothing else:
 
 - It only deletes `.h` and `.cpp` unit files. No other unit may include a deleted header. Any other change in
   the same pull request takes it out of this route.
 - No `matched` function may lose its unit: each function the files name is not `matched`, or its record names
   another unit that stays.
-- Claim the functions first, open the pull request with `gh pr create`, and give it the `Claim: #<issue>` line,
-  the reason and a self-review.
+- Claim the functions that are not `matched` first, and wait until the claim is at least 15 minutes old, also for
+  a single function. Then open the pull request with `gh pr create`, with the `Claim: #<issue>` line and the
+  reason in its description, and post a self-review (`python3 tools/contrib.py self-review <PR>`,
+  [self-review.md](self-review.md)). If every function is already `matched` in another unit, `claim` refuses
+  them: open an issue instead.
 - One review checks the removal and the bot merges it. No host runs, and no function becomes `matched` this way.
   Then update your branch from `main` and submit the replacement.
 

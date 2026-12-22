@@ -93,6 +93,8 @@ def diagnostic(problem):
         fix = ('add a truthful Code origin: declaration to the leading comment of the .cpp, one line of the form '
                '"// Code origin: <original reconstruction from the pinned listing, or the sibling/community body adapted>"; '
                'disclose any adaptation')
+    elif '"Deletion-only PRs"' in problem:
+        fix = 'restore the file here and follow that section'
     elif 'include' in problem.lower():
         fix = 'use the own-header name or a reconstruction-root header path; never a host/private path'
     elif 'decompiler identifier' in problem:

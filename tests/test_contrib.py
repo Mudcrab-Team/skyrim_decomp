@@ -680,6 +680,7 @@ class IntakeTests(Base):
             self.assertRegex(problem, r'^reconstruction/forms/TESActorBaseData\.(h|cpp):1: delete a unit file in a pull '
                                       r'request of its own')
             self.assertIn('"Deletion-only PRs"', problem)
+            self.assertTrue(problem.endswith('; fix: restore the file here and follow that section'), problem)
         self.assertIn('\n## Deletion-only PRs\n', (ROOT / 'docs/contributing-agent.md').read_text(encoding='utf-8'))
 
     def test_sibling_material_is_allowed_on_the_drafters_terms(self):
