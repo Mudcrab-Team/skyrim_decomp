@@ -1,0 +1,20 @@
+// Source exposure: binary-analysis (the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing.
+// SPDX-License-Identifier: CC0-1.0
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
+// 0xc6bf10 PairMapc6bf10::Functionc6bf10
+// CI hash: 0xc6bf10 ?Functionc6bf10@PairMapc6bf10@@QEBAIUKey@1@I@Z
+// Adapted bodies: none.
+#include "PairMapc6bf10.h"
+
+std::uint32_t PairMapc6bf10::Functionc6bf10(Key a_key, std::uint32_t a_default) const
+{
+    if (hashMod > 0) {
+        for (std::uint32_t slot = Hash(a_key, hashMod); IsValid(entries[slot].key); slot = (slot + 1) & hashMod) {
+            if (IsEqual(entries[slot].key, a_key)) {
+                return entries[slot].value;
+            }
+        }
+    }
+    return a_default;
+}
