@@ -1537,7 +1537,8 @@ class PoolTests(WorkDir):
         unmerged = pr_bot.State(state, 9, 'e' * 40)
         unmerged.set('summary', dict(summary, pr=9, head='e' * 40))
         self.assertEqual(pr_bot.merged_unrecorded(state, time.time()), [(7, head, [0x10])])
-        self.assertEqual(pr_bot.merged_unrecorded(state, time.time() + 10 * 86400), [])
+        self.assertEqual(pr_bot.merged_unrecorded(state, time.time() + 10 * 86400), [(7, head, [0x10])])
+        self.assertEqual(pr_bot.merged_unrecorded(state, time.time() + 15 * 86400), [])
         bot = FakeBot(self.work)
         bot.gh_json = lambda *a: dict(number=7, headRefOid='z', author=dict(login='x'))
         bot.republish_rows = lambda rvas: []
@@ -1551,9 +1552,36 @@ class PoolTests(WorkDir):
         failing.set('merged', True)
         failing.set('records', '/r')
         failing.set('summary', dict(summary, pr=11, head='f' * 40))
-        bot.record = lambda pr, st, rvas: (_ for _ in ()).throw(pr_bot.Stop('again'))
+        said, bot.say = [], lambda number, body, create=True: said.append((number, body))
+        why = ['again']
+
+        def refuse(*_):
+            self.assertTrue(bot.land_lock.locked())
+            raise pr_bot.Stop(why[0])
+        bot.record = refuse
+        self.assertEqual(bot.retry_records(state), [])
         self.assertEqual(bot.retry_records(state), [])
         self.assertFalse(pr_bot.State(state, 11, 'f' * 40).get('recorded'))
+        self.assertEqual([number for number, _ in said], [11], 'the same error is said once')
+        self.assertIn('1 accepted function(s) are not recorded', said[0][1])
+        self.assertIn('- Error: `Stop: again`', said[0][1])
+        self.assertNotIn(pr_bot.FIX_DEADLINE_NOTICE, said[0][1])
+        why[0] = 'another reason'
+        self.assertEqual(bot.retry_records(state), [])
+        self.assertEqual(len(said), 2)
+        # A row that cannot be published again is said too, and a comment that fails is tried again.
+        def no_rows(*_args, **_options):
+            raise pr_bot.Stop('no function table here')
+        bot.republish_rows = no_rows
+        bot.say = no_rows
+        self.assertEqual(bot.retry_records(state), [])
+        bot.say = lambda number, body, create=True: said.append((number, body))
+        self.assertEqual(bot.retry_records(state), [])
+        self.assertIn('no function table here', said[-1][1])
+        bot.republish_rows = lambda rvas: []
+        bot.record = lambda pr, st, rvas: st.set('recorded', True)
+        self.assertEqual(bot.retry_records(state), [11])
+        self.assertEqual(len(said), 3)
 
     def test_a_merged_pr_without_results_comment_is_retried_with_int_keyed_grounds(self):
         state_dir = self.work / 'state'
@@ -1593,7 +1621,7 @@ class PoolTests(WorkDir):
 
         pending = pr_bot.merged_uncommented(state_dir, time.time())
         self.assertEqual({row[0] for row in pending}, {21, 22})
-        self.assertEqual(pr_bot.merged_uncommented(state_dir, time.time() + 10 * 86400), [])
+        self.assertEqual(pr_bot.merged_uncommented(state_dir, time.time() + 15 * 86400), [])
         by_pr = {row[0]: row for row in pending}
         self.assertTrue(by_pr[21][3])
         self.assertIn('reconstruction/unmapped/Obj20.cpp; plausibility', by_pr[21][2])

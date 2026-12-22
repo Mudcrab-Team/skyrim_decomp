@@ -224,7 +224,7 @@ ROWS_RERUN_LIMIT = 3  # runs asked for one head because main published rows its 
 PROBE_TITLE = re.compile(r'pr-check run for the head of #(\d+)')
 PROBE_SWEEP_EVERY = 120  # seconds between closings of finished probe PRs
 CLAIM_SWEEP_EVERY = 3600  # seconds between closings of claim issues that are fully matched or lapsed
-RECORD_RETRY_WINDOW = 3 * 86400  # a merged PR whose records are still missing is retried for this long
+RECORD_RETRY_WINDOW = 14 * 86400  # a merged PR whose records are still missing is retried for this long (#3580)
 DRAIN_MARGIN = 900  # seconds a restart drain allows beyond the longest single stage (see drain_cap)
 MERGE_TIMEOUT = 600  # seconds for `gh pr merge`; a squash of a large PR outlasts the usual gh limit
 # Git commands that write a whole tree. Killing one midway can leave `index.lock` behind, so they get far longer.
@@ -6949,18 +6949,43 @@ class Bot:
                     self.republish_rows(rvas)
                 except (Stop, subprocess.SubprocessError, OSError, ValueError) as exc:
                     print(f'{stamp()} pr {number}: row republish: {type(exc).__name__}: {exc}', file=sys.stderr, flush=True)
+                    self.say_unrecorded(State(directory, number, head), number, head, len(rvas), exc)
                     continue
+                failed = None
                 with self.land_lock:
                     try:
                         slot.rebind_unit_maps(number, head, rvas)
                         slot.record(pr, State(directory, number, head), rvas)
                     except (Stop, subprocess.SubprocessError, OSError, ValueError) as exc:
                         print(f'{stamp()} pr {number}: record retry: {type(exc).__name__}: {exc}', file=sys.stderr, flush=True)
-                        continue
+                        failed = exc
+                if failed is not None:  # said outside the push turn
+                    self.say_unrecorded(State(directory, number, head), number, head, len(rvas), failed)
+                    continue
             finally:
                 lock.release()
             recorded.append(number)
         return recorded
+
+    def say_unrecorded(self, state, number, head, count, exc):
+        """Say on a merged PR why its functions are still not recorded, once per different error.
+
+        The error used to reach only this host's log, so nobody else could see that anything was wrong (#3580).
+        The final status replaces this one once the records land. Never raises: the retry matters more.
+        """
+        try:
+            error = self.publishable_error(f'{type(exc).__name__}: {exc}')
+            if state.get('record_error') == error:
+                return
+            self.say(number, sticky_body(head, '\n'.join([
+                f'This PR is merged, but its {count} accepted function(s) are not recorded as `matched` yet: the step '
+                'that writes the records fails. This is a fault of the bot, not a finding about the PR. The bot keeps '
+                f'retrying for {RECORD_RETRY_WINDOW // 86400} days after the merge; please do not submit the functions '
+                'again.', '', f'- Error: `{error}`'])))
+            state.set('record_error', error)
+        except (Stop, GhFailure, subprocess.SubprocessError, OSError, ValueError) as failure:
+            print(f'{stamp()} pr {number}: record error not posted: {type(failure).__name__}: {failure}',
+                  file=sys.stderr, flush=True)
 
     def post_final_comment(self, state, number, body, create):
         """Write the final sticky comment, saving its payload first when merged so a failure can retry."""
