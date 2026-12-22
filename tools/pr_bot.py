@@ -8664,6 +8664,16 @@ def watch_main_held(env):
     return env.get('SR_BOT_WATCH_MAIN', '').strip() == '0'
 
 
+def board_mode(restart_on, restart_after, held, watcher):
+    """How this bot gets new code, for bot_status.Board. Only one that already exits every `restart_after` seconds to
+    be started on fresh tools (pr_bot_run.sh) may exit for an /update; a bare --poll would stay down."""
+    if watcher is not None:
+        return 'auto'
+    if restart_on:
+        return 'held' if held else 'manual'
+    return 'restart' if restart_after else 'manual'
+
+
 def watch_main(watcher):
     """One look at origin/main; every outcome other than "nothing new" is logged, a repeated one once."""
     try:
@@ -8677,7 +8687,7 @@ def watch_main(watcher):
         print(f'{stamp()} auto-deploy: could not read origin/main in the bot source checkout; a merged bot fix '
               'will not be pinned until it can', file=sys.stderr, flush=True)
     watcher.last_result = result
-    if result != 'failed':
+    if result in ('current', 'pinned'):
         watcher.last_error = None
     watcher.looks = getattr(watcher, 'looks', 0) + 1
     return result
@@ -8769,8 +8779,9 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                       f'{len(inflight)} running PR(s){tail} finish, then restarting', flush=True)
             cap = min(drain_timeout, bot_status.HURRIED_DRAIN) if board is not None and board.hurry else drain_timeout
             drained = tick_now - drain_started if draining else 0
-            # An /update shortens the wait, but never cuts a merge or a push of records to main.
-            if draining and drained >= cap and (drained >= drain_timeout or not bot.land_lock.locked()):
+            # An /update shortens the wait, but never cuts a merge or a push of records to main: the lock those take is
+            # held from here to the exit, so none can start either. The full cap is for a stuck worker and goes anyway.
+            if draining and drained >= cap and (bot.land_lock.acquire(blocking=False) or drained >= drain_timeout):
                 waiting = sorted(inflight)
                 tail = ' and housekeeping' if maint is not None else ''
                 print(f'{stamp()} poll: drain cap ({cap}s) reached with {len(waiting)} PR(s) still '
@@ -9257,8 +9268,8 @@ def main(argv=None):
         if issue and not a.dry_run:
             try:
                 running = bot.code_sha if bot_status.SHA.fullmatch(bot.code_sha or '') else None
-                mode = 'held' if held else 'auto' if watcher else 'manual' if a.restart_on else 'restart'
-                board = bot_status.Board(bot_status.gh_api(bot.run), issue, bot.login, bot.work, running, watcher, mode,
+                board = bot_status.Board(bot_status.gh_api(bot.run), issue, bot.login, bot.work, running, watcher,
+                                         board_mode(a.restart_on, a.restart_after, held, watcher),
                                          name=os.environ.get('SR_BOT_NAME', '').strip() or None)
             except Exception as exc:  # the board is an extra; the bot must start without it
                 print(f'{stamp()} board: off for this run: {type(exc).__name__}: {exc}', file=sys.stderr, flush=True)

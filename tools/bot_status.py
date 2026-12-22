@@ -55,12 +55,18 @@ def parse_time(text):
     return datetime.datetime.fromisoformat(text.replace('Z', '+00:00')).timestamp()
 
 
-def censor(text, limit=200):
-    """One line of an error for a public comment: the error itself, without host paths, tokens or long hex runs."""
+def censor(text, roots=(), limit=200):
+    """One line of an error for a public comment: the error itself, without host paths, tokens, addresses or long hex
+    runs. `roots` are this host's own folders; they go first, whole, because their names may contain spaces."""
     text = ' '.join(str(text).split())
+    for root in sorted({str(r) for r in (*roots, Path.home()) if len(str(r)) > 3}, key=len, reverse=True):
+        for spelled in (root, root.replace('\\', '\\\\'), root.replace('\\', '/')):
+            text = re.sub(re.escape(spelled) + r'(?=[\\/\s\'",;:)]|$)', '~/_', text, flags=re.I)
+    text = re.sub(r'(?:\b[A-Za-z]:)?[\\/]+(?:Users|home)[\\/]+[^\\/\'",;:<>|]+(?=[\\/])', '~', text)
     text = re.sub(r'\b(?:gh[a-z]_|github_pat_|sk-)[A-Za-z0-9_-]+', '<token>', text)
     text = re.sub(r'(?:\b[A-Za-z]:|~)?[\\/][^\s\'",;)]+', '<path>', text)
-    text = re.sub(r'[^\s@]+@[^\s@]+', '<address>', text)
+    text = re.sub(r'[^\s@]+@[^\s@]+|\b\d{1,3}(?:\.\d{1,3}){3}\b|(?<![\w:])(?:[0-9A-Fa-f]{0,4}:){3,7}[0-9A-Fa-f]{1,4}\b',
+                  '<address>', text)
     text = re.sub(r'\b[0-9a-fA-F]{16,}\b', lambda m: m[0][:10], text)
     text = re.sub(r'[`<>|]', lambda m: {'`': "'", '|': '/'}.get(m[0], m[0]), text)
     return text[:limit].replace('-->', '')
@@ -107,17 +113,23 @@ def board_issue(env):
     return int(value) if value.isdigit() else BOARD_ISSUE
 
 
+def author(comment):
+    return (comment.get('user') or {}).get('login') or ''
+
+
 class Board:
     """One bot's side of the board. `tick` runs on its own thread; the poll loop reads `hurry` and `restart`.
 
     `api(method, path, payload)` returns parsed JSON. `watcher` is the MainWatcher, or None when nothing updates this
-    bot while it runs; `mode` then says why ('held', 'manual' or 'restart': a restart alone fetches new tools).
+    bot while it runs; `mode` then says why ('held', 'manual' or 'restart': a restart alone fetches new tools). Only
+    'restart' may exit to update, so it is for a bot whose supervisor starts it again.
     """
 
     def __init__(self, api, issue, login, work, running, watcher=None, mode='auto', name=None, clock=time.time,
                  log=print):
         self.api, self.issue, self.login, self.running = api, issue, login, running
         self.watcher, self.mode, self.clock, self.log = watcher, mode, clock, log
+        self.roots = [work, *(getattr(watcher, name, work) for name in ('root', 'source'))]
         self.path = Path(work) / 'bot-status.json'
         try:
             saved = json.loads(self.path.read_text(encoding='utf-8'))
@@ -126,36 +138,43 @@ class Board:
             self.saved = {}
         if not is_name(self.saved.get('id')):
             self.saved = {'id': secrets.token_hex(3)}
+        if self.saved.get('issue') != issue:  # the board moved: its comment and commands are on the new issue
+            self.saved = {'id': self.saved['id'], 'issue': issue}
         self.name = name if is_name(name) else f'bot-{self.saved["id"]}'
         self.started = clock()
         self.hurry = False  # a /update is open: the next drain is short
         self.restart = False  # the poll loop should drain and exit, since only a restart updates this bot
+        self.opened = False  # whether this process has acted on the saved request
         self.looks_wanted = None
         self.since = None
         self.ticked = None
         self.posted, self.posted_key, self.trouble = None, None, None
-        request = self.saved.get('request')
-        if isinstance(request, dict):
-            if self.running and self.running != request.get('from'):
-                self.close(f'updated from {link(request.get("from"))} to {link(self.running)}, running since '
-                           f'{utc(self.started)}')
-            elif request.get('restarted'):
-                self.close(f'restarted {utc(self.started)}, but still runs {link(self.running)}')
-            else:
-                self.open_request()
 
-    def save(self):
+    def save(self, **changes):
+        """Write the state with `changes` (None removes a key). Memory changes only once the file has: a failed save
+        leaves everything for the next tick."""
+        saved = {key: value for key, value in {**self.saved, **changes}.items() if value is not None}
         temporary = self.path.with_suffix('.tmp')
         temporary.parent.mkdir(parents=True, exist_ok=True)
-        temporary.write_text(json.dumps(self.saved, indent=1), encoding='utf-8')
+        temporary.write_text(json.dumps(saved, indent=1), encoding='utf-8')
         temporary.replace(self.path)
+        self.saved = saved
 
     def due(self):
         return self.ticked is None or self.clock() - self.ticked >= TICK_EVERY
 
-    def open_request(self):
-        """Look at main again at once; one look may already be under way, so only the second one counts."""
-        if self.watcher is not None:
+    def act(self):
+        """Act once on the saved request: a new one, or one an earlier process left when it exited."""
+        request = self.saved.get('request')
+        if self.opened or not isinstance(request, dict):
+            return
+        if self.running and self.running != request.get('from'):
+            self.close(f'updated from {link(request.get("from"))} to {link(self.running)}, running since '
+                       f'{utc(self.started)}')
+        elif request.get('restarted'):
+            self.close(f'restarted {utc(self.started)}, but still runs {link(self.running)}')
+        elif self.watcher is not None:
+            # Look at main again at once; one look may already be under way, so only the second one counts.
             self.watcher.retry_now()
             self.looks_wanted = self.watcher.looks + 2
             self.hurry = True
@@ -163,28 +182,26 @@ class Board:
             self.ask_restart()
         else:
             self.close('not possible: ' + self.state(False))
+        self.opened = True
 
     def ask_restart(self):
         """Restart once for this request: it is noted first, so a restart that changes nothing cannot repeat."""
-        self.saved['request']['restarted'] = True
-        self.save()
+        self.save(request={**self.saved['request'], 'restarted': True})
         self.hurry = self.restart = True
 
     def close(self, outcome):
-        request = self.saved.pop('request', None) or {}
-        self.saved['answer'] = f'by `{request.get("by")}`, {request.get("at")}: {outcome}'
+        request = self.saved['request']
+        self.save(request=None, answer=f'by `{request.get("by")}`, {request.get("at")}: {outcome}')
         self.looks_wanted = None
-        self.save()
 
     def read_commands(self):
         """Take the newest unhandled `/update` for this bot from an account with write access."""
         since = self.since or datetime.datetime.fromtimestamp(
             self.clock() - RETIRED_AFTER, datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
-        rows = self.api('GET', f'issues/{self.issue}/comments?per_page=100&since={since}', None)
+        rows = board_comments(self.api, self.issue, since)
         if self.saved.get('handled') is None:
             # A first start (or a lost state file): what was asked before it is answered by having started.
-            self.saved['handled'] = max([row['id'] for row in rows], default=0)
-            self.save()
+            self.save(handled=max([row['id'] for row in rows], default=0))
         accepted, handled = None, self.saved['handled']
         for row in sorted(rows, key=lambda row: row['id']):
             command = COMMAND.fullmatch((row.get('body') or '').strip())
@@ -194,23 +211,24 @@ class Board:
             # An edited comment may be someone else's words under this login, so it is not a command.
             if (row['created_at'] == row['updated_at'] and not row.get('performed_via_github_app')
                     and wanted in ('', self.name.casefold(), self.saved['id'])):
-                by = row['user']['login']
-                access = self.api('GET', f'collaborators/{by}/permission', None)
-                if access.get('permission') in WRITERS:
+                by = author(row)
+                try:
+                    access = self.api('GET', f'collaborators/{by}/permission', None).get('permission') if by else None
+                except LookupError:  # no such account any more
+                    access = None
+                if access in WRITERS:
                     accepted = dict(id=row['id'], by=by, at=utc(parse_time(row['created_at'])))
             handled = row['id']
-        # Only now: a permission lookup that failed above leaves every command for the next look.
+        # Only now: a permission lookup that failed above leaves every command for the next look. The request and the
+        # mark that it was read go in one save, before anything is done: it is neither lost nor acted on twice.
+        if accepted:
+            self.save(handled=handled, request={**accepted, 'from': self.running})
+            self.opened = False
+            self.log(f'board: /update from {accepted["by"]}', flush=True)
+        elif handled != self.saved['handled']:
+            self.save(handled=handled)
         if rows:
             self.since = max(row['updated_at'] for row in rows)
-        if handled != self.saved['handled']:
-            self.saved['handled'] = handled
-            self.save()
-        if accepted:
-            # Saved before anything is done, so a restart can never act on one command twice.
-            self.saved['request'] = {**accepted, 'from': self.running}
-            self.save()
-            self.log(f'board: /update from {accepted["by"]}', flush=True)
-            self.open_request()
 
     def state(self, draining):
         watcher = self.watcher
@@ -241,17 +259,16 @@ class Board:
     def tick(self, draining=False):
         """Read commands and post when something changed or the last post is old. Never raises."""
         self.ticked = self.clock()
-        try:
-            self.read_commands()
-            self.settle(draining)
-            self.post(draining)
-        except Exception as exc:  # the board is an extra; the poll must not die of it
-            trouble = censor(f'{type(exc).__name__}: {exc}')
-            if trouble != self.trouble:
-                self.log(f'board: {trouble}', file=sys.stderr, flush=True)
-            self.trouble = trouble
-        else:
-            self.trouble = None
+        trouble = None
+        # Each step on its own: a bot that cannot read commands still says that it is alive.
+        for step in (self.read_commands, self.act, lambda: self.settle(draining), lambda: self.post(draining)):
+            try:
+                step()
+            except Exception as exc:  # the board is an extra; the poll must not die of it
+                trouble = trouble or censor(f'{type(exc).__name__}: {exc}', self.roots)
+        if trouble and trouble != self.trouble:
+            self.log(f'board: {trouble}', file=sys.stderr, flush=True)
+        self.trouble = trouble
 
     def row(self, draining):
         request = self.saved.get('request')
@@ -260,7 +277,7 @@ class Board:
         error = self.watcher.last_error if self.watcher is not None else None
         return dict(id=self.saved['id'], name=self.name, login=self.login, running=self.running,
                     started=int(self.started), pinned=self.watcher.pinned() if self.watcher is not None else None,
-                    state=self.state(draining), error=censor(error) if error else None, answer=answer)
+                    state=self.state(draining), error=censor(error, self.roots) if error else None, answer=answer)
 
     def post(self, draining):
         row = self.row(draining)
@@ -277,23 +294,22 @@ class Board:
         if not comment:
             comment = self.api('POST', f'issues/{self.issue}/comments', payload)['id']
         if comment != self.saved.get('comment'):
-            self.saved['comment'] = comment
-            self.save()
+            self.save(comment=comment)
         self.posted, self.posted_key = now, row
 
     def find_comment(self):
         """This bot's comment when only the state file's comment number was lost."""
         for row in board_comments(self.api, self.issue):
             status = parse(row.get('body'))
-            if status and status['id'] == self.saved['id'] and row['user']['login'].casefold() == self.login.casefold():
+            if status and status['id'] == self.saved['id'] and author(row).casefold() == self.login.casefold():
                 return row['id']
         return None
 
 
-def board_comments(api, issue):
+def board_comments(api, issue, since=None):
     rows, page = [], 1
     while True:
-        got = api('GET', f'issues/{issue}/comments?per_page=100&page={page}', None)
+        got = api('GET', f'issues/{issue}/comments?per_page=100&page={page}' + (f'&since={since}' if since else ''), None)
         rows += got
         if len(got) < 100:
             return rows
@@ -322,7 +338,7 @@ def problems(rows, contains, now):
     found = []
     for comment in rows:
         row = parse(comment.get('body'))
-        login = comment['user']['login']
+        login = author(comment)
         if (not row or comment.get('author_association') not in ('OWNER', 'MEMBER', 'COLLABORATOR')
                 or str(row.get('login')).casefold() != login.casefold()):
             continue
@@ -370,7 +386,7 @@ def check(api, issue, now, post=False, out=print):
     if not post:
         return found
     previous = [row for row in comments if WARNING_MARK.search(row.get('body') or '')
-                and row['user']['login'] == 'github-actions[bot]']
+                and author(row) == 'github-actions[bot]']
     last = previous[-1] if previous else None
     told = set(json.loads(WARNING_MARK.search(last['body'])[1])['ids']) if last else set()
     if {row[0] for row in found} - told:

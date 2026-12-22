@@ -157,7 +157,8 @@ It posts when something changes and at least every 15 minutes. Give each bot a n
 An account with write access can comment `/update`, or `/update NAME` for one bot. The bot drops the retry delay of a
 failed update, replays the newest `origin/main` as usual, waits at most an hour for running PRs (never cutting a merge
 or a push to main), restarts, and then writes the revision it runs in its comment. The command cannot name a revision
-or skip the replay. A bot held with `SR_BOT_WATCH_MAIN=0` or without automatic updates answers that it cannot.
+or skip the replay. A bot held with `SR_BOT_WATCH_MAIN=0`, or one that neither watches `main` nor restarts by itself (a
+bare `--poll`), answers that it cannot, and keeps running.
 
 The posts come from the poll loop, so a hung or stopped bot goes quiet and cannot read `/update`: restart it on its
 host with `pr_bot_service.py stop` and `start`. An hourly GitHub job (`.github/workflows/bot-status.yml`) names bots

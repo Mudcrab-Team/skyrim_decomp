@@ -1,12 +1,15 @@
 """The PR bots' status board (tools/bot_status.py): what a bot posts, which `/update` it obeys, and the outside check."""
 import json
+import os
 from pathlib import Path
+import re
 import subprocess
 import sys
 import tempfile
 import threading
 import time
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
@@ -46,9 +49,12 @@ class FakeGitHub:
             if self.down:
                 raise RuntimeError('HTTP 502 from /srv/someone/x with ghp_abcdef123')
             if path.startswith('collaborators/'):
+                if path.split('/')[1] == 'gone':
+                    raise LookupError(path)
                 return {'permission': self.access.get(path.split('/')[1], 'none')}
             if path.startswith('commits?'):
-                return self.main
+                until = re.search(r'&until=([^&]+)', path)
+                return [r for r in self.main if not until or r['date'] <= until[1]][:1]
             if path.startswith('compare/'):
                 sha = path.split('...')[1].split('?')[0]
                 if sha not in self.compare:
@@ -65,7 +71,9 @@ class FakeGitHub:
                     return None
                 row.update(body=payload['body'], updated_at=iso(self.now))
                 return row
-            return list(self.rows) if 'page=1' in path or 'since=' in path else []
+            page, since = int(re.search(r'[?&]page=(\d+)', path)[1]), re.search(r'&since=([^&]+)', path)
+            rows = [dict(r) for r in self.rows if not since or r['updated_at'] >= since[1]]
+            return rows[(page - 1) * 100:page * 100]
         return api
 
 
@@ -232,6 +240,7 @@ class CommandTests(BoardCase):
         self.assertIn('dry run failed', self.status())
         watcher = Watcher()
         again = self.board(watcher=watcher)
+        again.tick()
         self.assertEqual((again.hurry, watcher.retried), (True, 1))
 
     def test_one_command_never_restarts_a_bot_twice(self):
@@ -280,7 +289,134 @@ class CommandTests(BoardCase):
         self.assertTrue(board.hurry)
 
 
+    def test_a_command_from_an_account_that_is_gone_stops_nothing(self):
+        board = self.ready()
+        self.hub.say('gone', '/update')
+        self.hub.say('boss', '/update').update(user=None)
+        board.tick()
+        self.assertFalse(board.hurry)
+        self.hub.say('boss', '/update')
+        board.tick()
+        self.assertTrue(board.hurry)
+        self.assertEqual(self.logged, ['board: /update from boss'])
+
+    def test_a_bot_that_cannot_read_commands_still_checks_in(self):
+        board = self.ready()
+        board.read_commands = lambda: 1 / 0
+        self.hub.now += bot_status.POST_EVERY
+        board.tick()
+        self.assertIn(f'Checked in | {bot_status.utc(self.hub.now)}', self.status())
+
+    def test_a_failed_save_loses_no_command(self):
+        board = self.ready()
+        self.hub.say('boss', '/update')
+        with patch.object(Path, 'replace', side_effect=PermissionError('in use')):
+            board.tick()
+        self.assertFalse(board.hurry)
+        board.tick()
+        self.assertTrue(board.hurry)
+        self.assertEqual(self.watcher.retried, 1)
+
+    def test_a_command_behind_a_hundred_other_comments_is_read_and_old_ones_are_not_fetched_again(self):
+        board = self.ready()
+        for _ in range(130):
+            self.hub.say('stranger', 'hello')
+        self.hub.say('boss', '/update')
+        board.tick()
+        self.assertTrue(board.hurry)
+        self.hub.now += 60
+        self.hub.say('stranger', 'hello')
+        board.tick()
+        self.hub.calls.clear()
+        board.tick()
+        self.assertEqual(len([c for c in self.hub.calls if '/comments?' in c[1]]), 1)
+
+    def test_after_the_board_moved_the_bot_writes_and_listens_on_the_new_issue(self):
+        self.ready()
+        old, self.hub = self.hub, FakeGitHub()
+        self.hub.next = 500
+        self.hub.say('boss', '/update')
+        moved = bot_status.Board(self.hub.as_login('boss'), 10, 'boss', self.work, OLD, Watcher(), name='alpha',
+                                 clock=lambda: self.hub.now, log=lambda *a, **k: self.logged.append(a[0]))
+        moved.tick()
+        self.status()
+        self.assertFalse(moved.hurry)  # asked before this bot looked at that issue
+        self.assertEqual({path.split('/')[1] for method, path in self.hub.calls if method == 'POST'}, {'10'})
+        self.assertEqual(len(old.rows), 1)
+
+
+class WiringTests(unittest.TestCase):
+    """pr_bot.main hands the poll loop a board that knows how this bot is started."""
+
+    def board(self, *argv, **env):
+        with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, env), patch.object(pr_bot, 'Bot') as bot, \
+                patch.object(pr_bot, 'poll', return_value=0) as poll, patch.object(pr_bot.signal, 'signal'), \
+                patch.object(pr_bot_deploy, 'MainWatcher'):
+            for name in ('SR_BOT_SRC', 'SR_BOT_WATCH_MAIN', 'SR_BOT_BOARD', 'SR_BOT_NAME'):
+                if name not in env:
+                    os.environ.pop(name, None)
+            bot.return_value.work, bot.return_value.root = Path(tmp) / 'work', Path(tmp)
+            bot.return_value.code_sha, bot.return_value.login = OLD, 'boss'
+            self.assertEqual(pr_bot.main(['--poll', *argv]), 0)
+            return poll.call_args.kwargs['board']
+
+    def test_only_a_bot_that_is_restarted_anyway_may_exit_for_an_update(self):
+        for argv, env, mode in (
+                ([], {}, 'manual'),
+                (['--restart-after', '3600'], {}, 'restart'),
+                (['--restart-after', '3600'], {'SR_BOT_WATCH_MAIN': '0'}, 'restart'),
+                (['--restart-on', 'pin'], {}, 'manual'),
+                (['--restart-on', 'pin'], {'SR_BOT_SRC': 'src', 'SR_BOT_WATCH_MAIN': '0'}, 'held'),
+                (['--restart-on', 'pin'], {'SR_BOT_SRC': 'src'}, 'auto')):
+            with self.subTest(argv=argv, env=env):
+                board = self.board(*argv, **env)
+                self.assertEqual((board.mode, board.watcher is not None, board.running), (mode, mode == 'auto', OLD))
+
+    def test_a_dry_run_or_a_bot_that_opted_out_has_no_board(self):
+        self.assertIsNone(self.board('--dry-run'))
+        self.assertIsNone(self.board(SR_BOT_BOARD='0'))
+        self.assertEqual(self.board(SR_BOT_NAME='mini').name, 'mini')
+
+
+class CensorTests(unittest.TestCase):
+    def test_names_with_spaces_and_network_addresses_do_not_leak(self):
+        text = bot_status.censor(r"ValueError: C:\Users\John Smith\bot\x.py and D:\My Bots\work\y.py, "
+                                 r"/home/jo/z.py; 10.1.2.3:22 fe80::1:2:3:4 at 12:30:05", roots=[r'D:\My Bots\work'])
+        for hidden in ('John', 'Smith', 'My', 'Bots', 'jo/', '10.1', 'fe80'):
+            self.assertNotIn(hidden, text)
+        self.assertIn('12:30:05', text)
+        self.assertIn('ValueError: <path>', text)
+
+
 class WatcherTests(unittest.TestCase):
+    def test_a_retry_asked_for_during_a_replay_that_then_fails_is_not_held_back(self):
+        seen = []
+
+        def deploy(revision, *args, **options):
+            seen.append(revision)
+            if len(seen) == 1:
+                watcher.retry_now()
+            raise ValueError('dry run failed')
+
+        def run(argv, **options):
+            fetch_fails = 'fetch' in argv and down
+            text = NEW if 'rev-parse' in argv else 'tools/pr_bot.py\0' if 'diff' in argv else ''
+            return subprocess.CompletedProcess(argv, int(bool(fetch_fails)), text, '')
+        with tempfile.TemporaryDirectory() as tmp:
+            pin = Path(tmp) / 'pin'
+            pin.write_text(OLD)
+            down = []
+            watcher = pr_bot_deploy.MainWatcher(tmp, tmp, sys.executable, pin, deploy_fn=deploy, run=run,
+                                                log=lambda *a, **k: None)
+            for _ in range(3):
+                pr_bot.watch_main(watcher)
+            self.assertEqual(len(seen), 2, 'one retry at once, then the delay holds again')
+            down.append(1)
+            self.assertEqual(pr_bot.watch_main(watcher), 'unreachable')
+            down.clear()
+            self.assertEqual(pr_bot.watch_main(watcher), 'failed')
+            self.assertIn('dry run failed', watcher.last_error)
+
     def test_retry_now_replays_a_refused_head_and_the_error_is_kept_until_it_passes(self):
         seen, broken, head = [], [True], [NEW]
 
@@ -352,7 +488,9 @@ class LoopTests(PoolTests):
             self.assertLess(len(ticks), 500)
             time.sleep(0.01)
         self.assertEqual(pr_bot.poll(bot, 0, restart_on=marker, drain_timeout=40000, workers=1, sleep=sleep,
-                                     clock=lambda: now[0], force_exit=lambda: forced.append(1), board=board), 0)
+                                     clock=lambda: now[0], board=board,
+                                     force_exit=lambda: forced.append(bot.land_lock.locked())), 0)
+        self.assertTrue(all(forced), 'nothing can start to land between the cut and the exit')
         return bool(forced)
 
     def test_a_drain_is_cut_short_only_after_an_update_and_never_during_a_landing(self):
@@ -377,7 +515,7 @@ class OutsideCheckTests(BoardCase):
     def setUp(self):
         super().setUp()
         self.api = self.hub.as_login('github-actions[bot]', 'NONE')
-        self.hub.main = [{'sha': 'c' * 40}]
+        self.hub.main = [{'sha': 'e' * 40, 'date': iso(T0 - 3600)}, {'sha': 'c' * 40, 'date': iso(T0 - 2 * 86400)}]
         self.hub.compare = {OLD: 'behind', NEW: 'ahead'}
 
     def check(self, **options):
@@ -404,6 +542,14 @@ class OutsideCheckTests(BoardCase):
         self.hub.now += bot_status.RETIRED_AFTER
         self.assertEqual(self.check(post=True), {})
         self.assertIn('checking in and up to date', self.warnings()[0])
+
+    def test_only_a_change_older_than_the_limit_counts_and_a_missing_author_stops_nothing(self):
+        self.board(running=OLD, watcher=Watcher()).tick()
+        self.hub.say('boss', 'x').update(user=None)
+        self.assertEqual(set(self.check()), {'alpha'})
+        self.assertIn(('GET', f'compare/{"c" * 40}...{OLD}?per_page=1'), self.hub.calls)
+        self.hub.main.pop()
+        self.assertEqual(self.check(), {})
 
     def test_a_revision_nobody_can_look_up_is_not_called_behind(self):
         self.board(running='d' * 40, watcher=Watcher()).tick()
@@ -441,6 +587,10 @@ class ApiAndWorkflowTests(unittest.TestCase):
         self.assertEqual(json.loads(seen[1][1]), {'body': 'x'})
         with self.assertRaises(LookupError):
             api('GET', 'issues/404', None)
+        broken = bot_status.gh_api(lambda argv, **options: subprocess.CompletedProcess(
+            argv, 1, b'', b'gh: Server Error for issues/404 (HTTP 502)'))
+        with self.assertRaisesRegex(RuntimeError, 'HTTP 502'):
+            broken('GET', 'issues/404', None)
 
     def test_the_board_can_be_moved_or_turned_off(self):
         self.assertGreater(bot_status.board_issue({}), 0)
