@@ -174,8 +174,8 @@ A merge and its records are two steps when the bot could not write both in one c
 Every six hours a GitHub job (`.github/workflows/unrecorded-merges.yml`, `python3 tools/unrecorded_merges.py`) lists on
 the board issue the functions that were merged more than six hours ago, have a published target, are not `matched`, and
 were not refused with a reason. "Accepted" counts those that the bot's merge commit names as accepted; the others were
-merged without a result, so they may still fail the compare or the review. A new comment is written only when a PR is
-listed for the first time; anything else edits the comment. The bot retries a failed record step for 14 days and writes the error on the PR, so
+merged without an accepted result, so they may still fail the compare or the review. A PR that was not listed before
+gets a new comment; anything else edits the comment. The bot retries a failed record step for 14 days and writes the error on the PR, so
 look there first. If nothing happens, the author of the functions offers them again:
 
 1. Open a PR that changes only a comment in each unit's `.cpp`, for example a line that no longer follows the contributor

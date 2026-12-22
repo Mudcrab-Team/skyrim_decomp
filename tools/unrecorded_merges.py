@@ -110,12 +110,15 @@ def origins(root, functions):
     {unit: {PR: the newest commit of it that touched the unit}}, {commit sha: its place in the log, newest first})."""
     added, accepted, touched, place = {}, {}, collections.defaultdict(dict), {}
     for commit, lines in commits(root, '-p', '-U0', '-G' + r'//.*0x[0-9a-fA-F]+'):
+        unit = None
         for line in lines:
-            if ADDED_CLAIM.match(line):
+            if line.startswith('+++ '):
+                unit = line.removeprefix('+++ b/').rsplit('.', 1)[0]
+            elif ADDED_CLAIM.match(line):
                 for address in ADDRESS.findall(line):
                     rva = int(address, 16)
-                    # A squash names its PR; the merge commit that follows it does not.
-                    if rva in functions and (rva not in added or added[rva].pr is None and commit.pr):
+                    # Another unit may mention the address. A squash names its PR; the merge commit after it does not.
+                    if functions.get(rva) == unit and (rva not in added or added[rva].pr is None and commit.pr):
                         added[rva] = commit
     units = set(functions.values())
     for commit, lines in commits(root, '--name-only'):
@@ -204,7 +207,7 @@ def render(rows, now):
     lines = [f'**{total} merged function(s) have no match record**', '',
              'Their units are on `main`, but `data/progress.json` does not count them. The bot accepted '
              f'{sum(row.accepted for row in rows)} of them, so their records were lost; the others were merged without '
-             'a result from the bot. '
+             'an accepted result. '
              f'Merges of the last {SETTLE_AFTER // 3600} hours are left out.', '',
              '| PR | Author | Merged | Accepted | Functions |', '|---|---|---|---|---|']
     for number, author, when, rvas, accepted in rows[:SHOWN]:

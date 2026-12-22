@@ -106,6 +106,27 @@ class FindTests(unittest.TestCase):
         self.assertEqual(self.find({5: pull(), 6: pull(), 7: refusal}), [])
         self.assertEqual(self.find({5: refusal, 6: pull('fixer'), 7: pull()}), [(6, 'fixer', [0x1000])])
 
+    def test_the_newest_acceptance_counts_when_a_function_was_accepted_twice(self):
+        refusal = pull(comments=[status('- 0x1000: the review did not approve it')])
+        self.land(pr_bot.squash_message(5, 'first', 1, [0x1000])[0], {'a/A.cpp': '// 0x1000 A::F\n'})
+        self.land('Refused (#6)', {'a/A.cpp': '// 0x1000 A::F\n// 6\n'})
+        self.land(pr_bot.squash_message(7, 'again', 2, [0x1000])[0], {'a/A.cpp': '// 0x1000 A::F\n// 7\n'})
+        self.assertEqual(self.find({5: pull('first'), 6: refusal, 7: pull('again')}), [(7, 'again', [0x1000])])
+
+    def test_the_newest_commit_of_a_pr_is_compared_with_the_acceptance(self):
+        refusal = pull(comments=[status('- 0x1000: the review did not approve it')])
+        self.land('Part one (#6)', {'a/A.cpp': '// 0x1000 A::F\n'})
+        self.land(pr_bot.squash_message(5, 'first', 1, [0x1000])[0], {'a/A.cpp': '// 0x1000 A::F\n// 5\n'})
+        self.land('Part two (#6)', {'a/A.cpp': '// 0x1000 A::F\n// 6\n'})
+        self.assertEqual(self.find({5: pull('first'), 6: refusal}), [])
+
+    def test_a_mention_in_another_unit_is_not_the_claim(self):
+        self.land('One (#5)', {'a/A.cpp': '// 0x1000 A::F\n'})
+        self.land('Another (#6)', {'a/B.cpp': '// 0x2000 B::F\n// calls A::F at 0x1000\n'})
+        self.assertEqual(self.find({5: pull('writer'), 6: pull('other')}), [(6, 'other', [0x2000]), (5, 'writer', [0x1000])])
+        # Nor does it start the six hours again.
+        self.assertEqual(self.find({5: pull('writer')}, now=self.now + merges.SETTLE_AFTER - 60), [(5, 'writer', [0x1000])])
+
     def test_a_fault_on_the_bots_side_is_not_a_refusal(self):
         self.land('Four (#5)', {f'a/F{n}.cpp': f'// 0x{n}000 F{n}\n' for n in (1, 2, 3, 4)})
         decision = dict(blocked=None, merge=True, host_why={0x3000: {'host1': 'missing'}}, verdicts={
