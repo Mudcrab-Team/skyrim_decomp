@@ -21,8 +21,8 @@ public:
     NiPSysGrowFadeModifier();
     ~NiPSysGrowFadeModifier() override = default;
 
-    // Sets each particle's size: a grow factor (age over growTime) while it is younger than growTime and of
-    // growGeneration, a fade factor (life left over fadeTime) while less than fadeTime is left and it is of
+    // Sets each particle's size: a grow factor (age over growTime) while growTime is not zero, it is younger than growTime and of
+    // growGeneration, a fade factor (life left over fadeTime) while fadeTime is not zero, less than that is left and it is of
     // fadeGeneration, otherwise 1; the smaller factor is mapped from baseScale up to 1, and the size is never
     // below the minimum size. Returns true.
     bool Update(float a_time, NiPSysData* a_particleData, NiPoint3* a_position, NiPoint3* a_radii, NiColorA* a_rotation) override;  // 25
