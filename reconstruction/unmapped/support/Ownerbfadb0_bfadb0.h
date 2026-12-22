@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // hkArray, hkArray::_data, hkArray::_size, hkArray::_capacityAndFlags: from bshavok/hkArray.h, labelled there
-// Ownerbfadb0, Ownerbfadb0::ClearAndFree, Ownerbfadb0::items, Ownerbfadb0::kNotOwned: GUESS(low); Ownerbfadb0 is STANDIN, only what the code uses is declared
+// Ownerbfadb0, Ownerbfadb0::ClearAndFree, Ownerbfadb0::items, Ownerbfadb0::kNotOwned: GUESS(low) STANDIN; Ownerbfadb0 is a partial view, only what the code uses is declared
 // capacity: GUESS(low) STANDIN; placeholder names
 #pragma once
 
