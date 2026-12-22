@@ -1,12 +1,13 @@
 // Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
+// Code origin: reconstruction from the pinned image listing; a twin of 0xc670b0 (unmapped/support/PairMapc670b0.cpp)
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
 // 0xc6bf10 PairMapc6bf10::Functionc6bf10
 // CI hash: 0xc6bf10 ?Functionc6bf10@PairMapc6bf10@@QEBAIUKey@1@I@Z
-// Adapted bodies: none.
+// Adapted bodies: the compared body, the same as that of its twin 0xc670b0 (unmapped/support/PairMapc670b0.cpp)
 #include "PairMapc6bf10.h"
 
+// Reads the value stored for a key, or a_default when the key is missing.
 std::uint32_t PairMapc6bf10::Functionc6bf10(Key a_key, std::uint32_t a_default) const
 {
     if (hashMod > 0) {

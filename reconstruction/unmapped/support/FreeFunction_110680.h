@@ -30,4 +30,5 @@ public:
 
 extern Tree_110680 g_tree_369ad10;
 
+// noexcept: the target's exception data marks this function itself as noexcept (the flag in its record)
 void Function110680(NodeAllocator_110a30* a_allocator) noexcept;  // compared: 0x110680

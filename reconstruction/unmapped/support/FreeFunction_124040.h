@@ -1,5 +1,5 @@
 // Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
+// Code origin: reconstruction from the pinned image listing; a twin of 0x110680 (unmapped/support/FreeFunction_110680.cpp)
 // SPDX-License-Identifier: CC0-1.0
 // Function124040, TreeNode_124040, Tree_124040, NodeAllocator_1243b0, their members and g_tree_369ae40: GUESS(low)
 #pragma once
@@ -30,4 +30,5 @@ public:
 
 extern Tree_124040 g_tree_369ae40;
 
+// noexcept: the target's exception data marks this function itself as noexcept (the flag in its record)
 void Function124040(NodeAllocator_1243b0* a_allocator) noexcept;  // compared: 0x124040

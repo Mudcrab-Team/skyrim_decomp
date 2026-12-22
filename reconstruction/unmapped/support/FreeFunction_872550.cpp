@@ -40,5 +40,6 @@ std::uint32_t FindFirstGreaterEqualSorted(const BSTArray<T>& a_array, const Key&
     return index;
 }
 
+// The compared instance of the search above.
 template std::uint32_t FindFirstGreaterEqualSorted<SortedEntry872550, SortedEntryCompare872550, std::uint32_t>(
     const BSTArray<SortedEntry872550>& a_array, const std::uint32_t& a_key, const SortedEntryCompare872550& a_compare, bool& a_found);

@@ -47,9 +47,10 @@ struct EventFields
     void Add(unsigned type, const char* name, const char* key)
     {
         const auto index = Append();
-        if (index != ~0u)
+        if (index != ~0u) {
             // The merged constructor reads the two characters as signed.
             new (&data[index]) EventField(type, name, reinterpret_cast<const signed char*>(key));
+        }
     }
 };
 static_assert(offsetof(EventFields, data) == 0, "storage");

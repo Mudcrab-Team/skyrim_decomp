@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "PointerMapac5000.h"
 
+// Reads the value stored for a key; leaves a_value alone when the key is missing.
 Resultac5000 PointerMapac5000::Functionac5000(std::uint64_t a_key, std::uint64_t* a_value) const
 {
     const int slot = FindKey_ac4c00(a_key);

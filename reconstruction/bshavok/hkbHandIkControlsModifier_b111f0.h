@@ -16,8 +16,7 @@
 class hkbHandIkControlsModifier_b111f0 : public hkbModifier
 {
 public:
-    // Havok is built without exceptions, so nothing is undone when the constructor runs.
-    hkbHandIkControlsModifier_b111f0(const hkbHandIkControlsModifier_b111f0& a_source) noexcept;  // callee at 0xb10890, declared only
+    hkbHandIkControlsModifier_b111f0(const hkbHandIkControlsModifier_b111f0& a_source);  // callee at 0xb10890, declared only
 
     // Returns a copy of the modifier, or the modifier itself when it has no variable bindings.
     hkbHandIkControlsModifier_b111f0* Clone();  // compared: 0xb111f0

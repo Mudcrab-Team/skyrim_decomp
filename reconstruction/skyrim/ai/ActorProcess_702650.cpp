@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; sibling game code; the pinned image listing).
+// Source exposure: mixed (run-time type information of the image; community declarations; sibling game code; the pinned image listing).
 // Code origin: the body follows the merged unit TESObjectCELL_2c7200; the owner and its layout are from the declarations labelled below and the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535

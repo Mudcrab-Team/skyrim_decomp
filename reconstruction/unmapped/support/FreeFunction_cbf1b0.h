@@ -1,7 +1,7 @@
 // Source exposure: mixed (community headers; pinned image listing and merged declarations).
-// Code origin: original reconstruction from the pinned image; names informed by merged declarations.
+// Code origin: reconstruction from the pinned image; names informed by merged declarations; a twin of 0xc6bdb0 (unmapped/support/FreeFunction_c6bdb0.cpp)
 // SPDX-License-Identifier: CC0-1.0
-// Functioncbf1b0, all local types, members, parameters, globals and helpers unless noted: GUESS(low)
+// Functioncbf1b0, Keycbf1b0, Entrycbf1b0, Tablecbf1b0, Find_c669b0, words, key, value, unk14, entries, size, mask, table, result: GUESS(low)
 #pragma once
 
 #include <cstddef>

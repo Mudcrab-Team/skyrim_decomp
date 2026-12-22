@@ -1,9 +1,9 @@
 // Source exposure: binary-analysis (pinned image listing and standard headers only).
-// Code origin: reconstruction from the pinned image listing; same instruction shape as the matched twin at 0x27b300, with its own table layout
+// Code origin: reconstruction from the pinned image listing; a twin of 0x27b300 (unmapped/support/Function_27b300.cpp), with its own table layout
 // SPDX-License-Identifier: CC0-1.0
-// Labels: v2
 // 0x6c24d0 Function6c24d0
-// Adapted bodies: none
+// CI hash: 0x6c24d0 ?Function6c24d0@@YA_NPEAVTable6c24d0@@AEBIPEA_K@Z
+// Adapted bodies: the compared body, the same as that of its twin 0x27b300 (unmapped/support/Function_27b300.cpp)
 #include "FreeFunction_6c24d0.h"
 
 // Finds a key in the chained table, returns its value and removes the entry.

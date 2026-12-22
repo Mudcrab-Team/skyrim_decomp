@@ -7,6 +7,7 @@
 #include "FreeFunction_110680.h"
 
 // Erases every node of the global tree and resets the head links and the count.
+// noexcept: the target's exception data marks this function itself as noexcept (the flag in its record)
 void Function110680(NodeAllocator_110a30* a_allocator) noexcept
 {
     TreeNode_110680* head = g_tree_369ad10.head;

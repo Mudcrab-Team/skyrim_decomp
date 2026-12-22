@@ -4,7 +4,7 @@
 // TESFaction, PlayerCharacter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; forward declarations only
 // Script_tls_0x600: STANDIN GUESS(low); spelling of skyrim_shared/conditions/Script.h
 // TESObjectREFR, Actor, Actor::Function67ea40: declared and labelled in the included merged FreeFunction_33cbb0.h, the same callback for another total
-// Function33e100, Function_759490, g_31dfb70, g_player3230778, k_1839718, a_actor, a_player, a_faction, a_thisObj, a_param1, a_param2, a_result: GUESS(low)
+// Function33e100, Function_759490, g_31dfb70, g_player3230778, k_1839718, a_player, a_faction, a_thisObj, a_param1, a_param2, a_result: GUESS(low)
 #pragma once
 
 #include <cstdint>

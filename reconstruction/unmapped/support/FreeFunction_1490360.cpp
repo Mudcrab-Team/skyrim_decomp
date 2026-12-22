@@ -9,6 +9,7 @@
 
 #include <cstring>
 
+// Moves the entries from a_begin up to a_end one slot further in both arrays of a node.
 void Function1490360(Node1490360* a_node, std::uint32_t a_begin, std::uint32_t a_end)
 {
     const std::uint32_t count = a_end - a_begin;

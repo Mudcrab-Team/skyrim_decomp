@@ -16,8 +16,7 @@
 class hkbModifierList_b13750 : public hkbModifier
 {
 public:
-    // Havok is built without exceptions, so nothing is undone when the constructor runs.
-    hkbModifierList_b13750(const hkbModifierList_b13750& a_source) noexcept;  // callee at 0xb13400, declared only
+    hkbModifierList_b13750(const hkbModifierList_b13750& a_source);  // callee at 0xb13400, declared only
 
     // Returns a copy of the modifier, or the modifier itself when it has no variable bindings.
     hkbModifierList_b13750* Clone();  // compared: 0xb13750

@@ -6,4 +6,5 @@
 // Adapted bodies: none.
 #include "NativeFunction0_a2b320.h"
 
+// Calls a static native function without arguments and stores the packed result.
 template class BSScript::NativeFunction0<BSScript::StaticFunctionTag, Actor*>;

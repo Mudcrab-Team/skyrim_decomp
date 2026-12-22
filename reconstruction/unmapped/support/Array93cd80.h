@@ -1,5 +1,5 @@
 // Source exposure: mixed (CrashLogger PDB name; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
+// Code origin: reconstruction from the pinned image listing; a twin of 0x2d6000 (unmapped/support/Array2d6000.cpp)
 // SPDX-License-Identifier: CC0-1.0
 // RemoveElements_ce0980: CRASHLOGGER_PDB(59818@2026.10.24); the name there is BSTArray::RemoveElements; declared in the included merged Function_12728d0.h
 // Array93cd80, Iterator93cd80, Erase_93cd80, IndexOf, RemoveRange, data, capacity, unk0C, size, item: GUESS(low) STANDIN
@@ -15,7 +15,7 @@ struct Iterator93cd80
     Iterator93cd80() : item(nullptr) {}
     explicit Iterator93cd80(std::uint32_t* a_item) : item(a_item) {}
     Iterator93cd80(const Iterator93cd80& a_rhs) : item(a_rhs.item) {}
-    // Inferred from the compiled frame, which keeps room for a by-value copy; no work of its own is visible.
+    // guess: a destructor with nothing to do; the only sign of it is the room the function keeps for a by-value copy.
     ~Iterator93cd80() {}
 
     std::uint32_t* item;  // 00

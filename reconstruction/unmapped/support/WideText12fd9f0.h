@@ -1,7 +1,7 @@
 // Source exposure: mixed (declarations of the included merged headers; the pinned image listing).
 // Code origin: original reconstruction written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// WideText12fd9f0, AssignMultibyte, NarrowText12fd9f0, HeapBlock_126e430: GUESS(low) STANDIN; the original owners are unknown
+// WideText12fd9f0, AssignMultibyte, Append_12fb060, Text_12ff970, NarrowText12fd9f0, HeapBlock_126e430: GUESS(low) STANDIN; the original owners are unknown
 // ConvertToWide, ReserveWide_12dbe30, g_textFormat_1ad2778: GUESS(low)
 #pragma once
 

@@ -13,6 +13,7 @@ namespace
     constexpr std::uint32_t kInstanceMemoryContext = 25;
 }
 
+// Destroys the one instance, if there is one, under its own memory context and clears the pointer to it.
 void Functiona08fb0()
 {
     AutoMemContext context(kInstanceMemoryContext);

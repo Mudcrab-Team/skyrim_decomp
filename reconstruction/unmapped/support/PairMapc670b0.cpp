@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "PairMapc670b0.h"
 
+// Reads the value stored for a key, or a_default when the key is missing.
 std::uint32_t PairMapc670b0::Functionc670b0(Key a_key, std::uint32_t a_default) const
 {
     if (hashMod > 0) {

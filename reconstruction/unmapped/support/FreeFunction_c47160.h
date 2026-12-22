@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the compared function.
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none
-// FinishPairc47160: GUESS(low)
+// FinishPairc47160, Pairc47160, first, second, Finish_aa77c0: GUESS(low)
 #pragma once
 
 #include <cstddef>

@@ -1,5 +1,5 @@
 // Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; the vector is the compiler's standard header template
+// Code origin: reconstruction from the pinned image listing; the vector is the compiler's standard header template; a twin of 0x1382db0 (unmapped/support/HookAllocator1382db0.cpp)
 // SPDX-License-Identifier: CC0-1.0
 // OwningPointer142b090, ptr, release, HooksAreSet142b090, HookAllocator142b090, destroy, deallocate, rebind, Object142b090: GUESS(low) STANDIN; what the elements point to is unknown
 #pragma once

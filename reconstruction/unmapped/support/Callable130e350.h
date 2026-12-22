@@ -1,5 +1,5 @@
 // Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction written from the pinned image listing.
+// Code origin: reconstruction written from the pinned image listing; a twin of 0x130e150 (unmapped/support/Callable130e150.cpp)
 // SPDX-License-Identifier: CC0-1.0
 // Handler130e350, Callable130e350, Item130e350, CopyTo, MakeItem_130bf80, functor, owner, state: GUESS(low) STANDIN; original owner is unknown
 #pragma once

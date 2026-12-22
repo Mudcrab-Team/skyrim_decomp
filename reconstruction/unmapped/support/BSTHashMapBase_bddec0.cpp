@@ -1,4 +1,4 @@
-// Source exposure: mixed (names from the 2013 linker map; the pinned image listing).
+// Source exposure: mixed (community declarations; names from the 2013 linker map; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0xbddec0 BSTHashMapBase<BSFixedString, BSTSmartPointer<BSSpeedSampleData>>::GetAt

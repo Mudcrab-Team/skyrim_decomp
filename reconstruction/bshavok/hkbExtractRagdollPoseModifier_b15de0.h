@@ -15,8 +15,7 @@
 class hkbExtractRagdollPoseModifier_b15de0 : public hkbModifier
 {
 public:
-    // Havok is built without exceptions, so nothing is undone when the constructor runs.
-    hkbExtractRagdollPoseModifier_b15de0(const hkbExtractRagdollPoseModifier_b15de0& a_source) noexcept;  // callee at 0xb15bf0, declared only
+    hkbExtractRagdollPoseModifier_b15de0(const hkbExtractRagdollPoseModifier_b15de0& a_source);  // callee at 0xb15bf0, declared only
 
     // Returns a copy of the modifier, or the modifier itself when it has no variable bindings.
     hkbExtractRagdollPoseModifier_b15de0* Clone();  // compared: 0xb15de0

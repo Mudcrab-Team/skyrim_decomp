@@ -1,10 +1,10 @@
 // Source exposure: mixed (community headers; pinned image listing and merged declarations).
-// Code origin: original reconstruction from the pinned image; names informed by merged declarations.
+// Code origin: reconstruction from the pinned image; names informed by merged declarations; a twin of 0xc6bdb0 (unmapped/support/FreeFunction_c6bdb0.cpp)
 // SPDX-License-Identifier: CC0-1.0
 // 0xcbf1b0 Functioncbf1b0
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh.json
 // CI hash: 0xcbf1b0 ?Functioncbf1b0@@YAHPEBUTablecbf1b0@@AEBUKeycbf1b0@@PEAH@Z
-// Adapted bodies: none
+// Adapted bodies: the compared body, the same as that of its twin 0xc6bdb0 (unmapped/support/FreeFunction_c6bdb0.cpp)
 #include "FreeFunction_cbf1b0.h"
 
 // Looks the key up; stores the value that belongs to it and returns 0, or returns 1 when the key is absent.

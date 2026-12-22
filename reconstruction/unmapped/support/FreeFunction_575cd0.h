@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Array575cd0, Release_ce0ed0, Clear_575cd0 and fields: GUESS(low) STANDIN
+// Array575cd0, Release_ce0ed0, Clear_575cd0, data, unk08, size: GUESS(low) STANDIN
 #pragma once
 #include <cstddef>
 #include <memory>

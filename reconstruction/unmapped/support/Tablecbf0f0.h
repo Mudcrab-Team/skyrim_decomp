@@ -1,5 +1,5 @@
 // Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
+// Code origin: reconstruction from the pinned image listing; a twin of 0xc6bba0 (unmapped/support/Tablec6bba0.cpp)
 // SPDX-License-Identifier: CC0-1.0
 // Keycbf0f0, Slotcbf0f0, Tablecbf0f0, FindOrInsert_cbf0f0, Grow_c67ce0, first, second, key, value, slots, size, mask, IsEqual, IsEmpty, Hash: GUESS(low) STANDIN
 #pragma once

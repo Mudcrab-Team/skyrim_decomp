@@ -2,11 +2,12 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // 0xc6c130 PairMapc6c130::IsOk
-// CI hash: 0xc6c130 ?IsOk@PairMapc6c130@@QEBA?AUHavokBool@@XZ
+// CI hash: 0xc6c130 ?IsOk@PairMapc6c130@@QEBA?AUhkBool@@XZ
 // Adapted bodies: none
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh.json
 #include "PairMapc6c130.h"
 
+// Probes for every stored key from the position of its hash; the answer is always true.
 hkBool PairMapc6c130::IsOk() const
 {
     // Every stored key must be reachable by probing from its hash position.

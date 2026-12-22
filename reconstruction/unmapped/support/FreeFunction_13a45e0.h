@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
+// Code origin: reconstruction from the pinned image listing; a twin of 0x13763c0 (unmapped/support/FreeFunction_13763c0.cpp)
 // SPDX-License-Identifier: CC0-1.0
-// Function13a45e0, Owner13a45e0, Handle13a45e0, object, deleter, handle, changed, unk00, unk90: GUESS(low) STANDIN; the owner is not identified
+// Function13a45e0, Owner13a45e0, Handle13a45e0, Reset, object, deleter, handle, changed, unk00, unk90: GUESS(low) STANDIN; the owner is not identified
 #pragma once
 
 #include <cstddef>
@@ -18,7 +18,7 @@ public:
     }
 
     // Takes the other handle's object and disposes of the one held before.
-    Handle13a45e0& operator=(Handle13a45e0&& a_other) noexcept
+    Handle13a45e0& operator=(Handle13a45e0&& a_other)
     {
         std::swap(deleter, a_other.deleter);
         std::swap(object, a_other.object);
@@ -26,6 +26,7 @@ public:
         return *this;
     }
 
+    // noexcept: the target's exception data has a terminate state covering this call
     void Reset() noexcept
     {
         if (deleter) {

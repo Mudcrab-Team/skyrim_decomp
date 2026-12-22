@@ -7,6 +7,7 @@
 // Adapted bodies: none
 #include "Obje6c4d0.h"
 
+// Lets go of the counted object it holds; the deleting form gives the memory back to the global heap.
 Obje6c4d0::~Obje6c4d0()
 {
 }

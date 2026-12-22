@@ -14,6 +14,7 @@
 class CallbackState130e150
 {
 public:
+    // noexcept: the target's exception data has no entry for this call; the copy only takes references (FreeFunction_130c790)
     CallbackState130e150(const CallbackState130e150& a_other) noexcept;  // 0x130c790
     ~CallbackState130e150();                                             // 0x1303f90
 

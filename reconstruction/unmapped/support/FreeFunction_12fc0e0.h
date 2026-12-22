@@ -1,5 +1,5 @@
 // Source exposure: mixed (function names from the CrashLogger PDB table; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
+// Code origin: reconstruction from the pinned image listing; a twin of 0x12fb5d0 (unmapped/support/FreeFunction_12fb5d0.cpp)
 // SPDX-License-Identifier: CC0-1.0
 // AcquireSRWLockExclusive_13821f0, ReleaseSRWLockExclusive_1382250: CRASHLOGGER_PDB(59818@2026.10.24); declared in the included header
 // ClaimableObject, Entry12fc3a0, LockGuard_12f9b10, Lock13821d0: GUESS(low) STANDIN; declared in the included headers

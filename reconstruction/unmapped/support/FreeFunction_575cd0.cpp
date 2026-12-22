@@ -6,6 +6,7 @@
 // CI hash: 0x575cd0 ?Clear_575cd0@@YAXPEAUArray575cd0@@_N@Z
 #include "FreeFunction_575cd0.h"
 
+// Destroys the shared pointers of an array that has storage, releases the storage when asked, and sets the size to zero.
 void Clear_575cd0(Array575cd0* array, bool release)
 {
     auto* data = array->data;

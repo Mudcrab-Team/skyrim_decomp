@@ -1,8 +1,8 @@
 // Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the compared function.
+// Code origin: reconstruction from the compared function; a twin of 0xc47160 (unmapped/support/FreeFunction_c47160.cpp)
 // SPDX-License-Identifier: CC0-1.0
-// Adapted bodies: none
-// FinishPair10d0fd0: GUESS(low)
+// Adapted bodies: the compared body, the same as that of its twin 0xc47160 (unmapped/support/FreeFunction_c47160.cpp)
+// FinishPair10d0fd0, Pair10d0fd0, first, second, Finish_aa77c0: GUESS(low)
 #pragma once
 
 #include <cstddef>

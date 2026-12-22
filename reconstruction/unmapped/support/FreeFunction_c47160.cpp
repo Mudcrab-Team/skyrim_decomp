@@ -7,6 +7,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
 #include "FreeFunction_c47160.h"
 
+// Runs the finishing step on both pointers of a pair, when there is one.
 void FinishPairc47160(Pairc47160* pair, int flag)
 {
     if (pair) {

@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original; written from the pinned image listing; the shape follows the merged unit FixedBuffer13a06d0.
 // SPDX-License-Identifier: CC0-1.0
-// FixedBuffer128d9f0, FormatVsnprintf_128f180: GUESS(low) STANDIN
+// FixedBuffer128d9f0, Format, FormatV, FormatVsnprintf_128f180: GUESS(low) STANDIN
 // Buffer size 0x64 and the clamp 0x63: from the pinned image listing
 #pragma once
 

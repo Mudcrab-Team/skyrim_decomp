@@ -1,4 +1,4 @@
-// Source exposure: mixed (declarations of the included merged headers; the pinned image listing).
+// Source exposure: mixed (run-time type information of the image; community declarations; declarations of the included merged headers; the pinned image listing).
 // Code origin: explicit instantiation of the dispatcher template in the header, written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json

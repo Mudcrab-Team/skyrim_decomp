@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // BSTArray::RemoveElements: CRASHLOGGER_PDB(59818@2026.10.24); the callee at 0xce0980, which the included merged header declares as Unlockce0980::Functionce0980
-// Array2d6000, Iterator2d6000, Erase_2d6000, IndexOf, RemoveRange, data, capacity, unk0C, size, count, item: GUESS(low) STANDIN
+// Array2d6000, Iterator2d6000, Erase_2d6000, IndexOf, RemoveRange, data, capacity, unk0C, size, item: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>
@@ -15,7 +15,7 @@ struct Iterator2d6000
     Iterator2d6000() : item(nullptr) {}
     explicit Iterator2d6000(std::uint32_t* a_item) : item(a_item) {}
     Iterator2d6000(const Iterator2d6000& a_rhs) : item(a_rhs.item) {}
-    // Inferred from the compiled frame, which keeps room for a by-value copy; no work of its own is visible.
+    // guess: a destructor with nothing to do; the only sign of it is the room the function keeps for a by-value copy.
     ~Iterator2d6000() {}
 
     std::uint32_t* item;  // 00

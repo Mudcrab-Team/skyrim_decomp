@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; through hkArray.h, hkArrayUtil.h and hkContainerHeapAllocator.h, CommonLibSSE-NG declarations; names from the 2013 linker map).
-// Code origin: original reconstruction from the pinned image listing.
+// Code origin: reconstruction from the pinned image listing; a twin of 0xc50b60 (unmapped/support/Ownerc50b60.cpp)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Owner1137340, unk00, unk08, values, Function1137340, a_value: GUESS(low) STANDIN; the owner class is not identified
 #pragma once

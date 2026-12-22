@@ -1,9 +1,8 @@
 // Source exposure: binary-analysis (pinned image listing and standard headers only).
-// Code origin: reconstruction from the pinned image listing; same instruction shape as the matched twin at 0x27b300, with its own table layout
-// Adapted bodies: none
+// Code origin: reconstruction from the pinned image listing; a twin of 0x27b300 (unmapped/support/Function_27b300.cpp), with its own table layout
+// Adapted bodies: the compared body, the same as that of its twin 0x27b300 (unmapped/support/Function_27b300.cpp)
 // SPDX-License-Identifier: CC0-1.0
-// Labels: v2
-// Function6c24d0, Table6c24d0, Entry6c24d0, HashKeyce2570: GUESS(low)
+// Function6c24d0, Table6c24d0, Entry6c24d0, HashKeyce2570, key, val, next, capacity, freeCount, sentinel, entries, unk00, unk04, unk14, unk20: GUESS(low)
 #pragma once
 
 #include <cstddef>

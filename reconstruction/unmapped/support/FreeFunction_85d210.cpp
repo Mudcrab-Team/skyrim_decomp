@@ -1,5 +1,5 @@
 // Source exposure: mixed (community declarations, through the included header; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below
+// Code origin: original reconstruction from the pinned image listing; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x85d210 Function85d210
 // CI hash: 0x85d210 ?Function85d210@@YAXPEAVHolder85d210@@AEAVNiStream@@@Z

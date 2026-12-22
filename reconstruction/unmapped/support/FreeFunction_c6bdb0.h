@@ -1,7 +1,7 @@
 // Source exposure: mixed (community headers; pinned image listing and merged declarations).
 // Code origin: original reconstruction from the pinned image; names informed by merged declarations.
 // SPDX-License-Identifier: CC0-1.0
-// Functionc6bdb0, all local types, members, parameters, globals and helpers unless noted: GUESS(low)
+// Functionc6bdb0, Keyc6bdb0, Entryc6bdb0, Tablec6bdb0, Find_c6baf0, words, key, value, unk14, entries, size, mask, table, result: GUESS(low)
 #pragma once
 
 #include <cstddef>

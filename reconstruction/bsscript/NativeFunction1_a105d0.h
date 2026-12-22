@@ -1,4 +1,4 @@
-// Source exposure: mixed (declarations of the included merged headers; the pinned image listing).
+// Source exposure: mixed (run-time type information of the image; community declarations; declarations of the included merged headers; the pinned image listing).
 // Code origin: reconstruction written from the pinned image listing, on the project dispatcher headers; BGSKeyword form type value from CommonLibSSE-NG.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NativeFunction1: EXE_RTTI

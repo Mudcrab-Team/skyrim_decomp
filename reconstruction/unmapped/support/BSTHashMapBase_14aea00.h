@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSScript::Internal::ReadableTypeTable, SaveTypeInfo: SYMBOLS(tesv-2013-map) STANDIN; partial declarations
 // BSFixedStringCI_14aea00: SYMBOLS(tesv-2013-map) STANDIN; the key class of this table there is BSFixedStringCI
-// ReleaseReference, Hash, IsEqual, refCount: GUESS(low)
+// ReleaseReference, refCount: GUESS(low)
 #pragma once
 
 #include <cstdint>

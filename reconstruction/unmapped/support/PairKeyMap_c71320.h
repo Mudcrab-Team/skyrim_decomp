@@ -1,9 +1,9 @@
 // Source exposure: binary-analysis (the pinned image listing) and public symbol names.
-// Code origin: original; written from the pinned image listing
+// Code origin: written from the pinned image listing; a twin of 0xc67280 (unmapped/support/PairKeyMap_c67280.cpp)
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh.json
 // hkMemoryAllocator: SYMBOLS(tesv-2013-map)
-// PairKeyMap_c71320, Key, Element, Insert, Hash, IsValid, Equal, ResizeTable, elements, numElements, hashMod, first, second, value, unk00: GUESS(low); a Havok hash map keyed by a pair, the numeric suffix is the address of the callee
+// PairKeyMap_c71320, Key, Element, Insert, Hash, IsValid, Equal, ResizeTable_c717b0, elements, numElements, hashMod, first, second, value: GUESS(low); a Havok hash map keyed by a pair, the numeric suffix is the address of the callee
 #pragma once
 
 #include <cstddef>

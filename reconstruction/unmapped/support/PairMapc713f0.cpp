@@ -1,12 +1,13 @@
 // Source exposure: mixed (declarations of the included merged headers; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
+// Code origin: reconstruction from the pinned image listing; a twin of 0xc6c130 (unmapped/support/PairMapc6c130.cpp)
 // SPDX-License-Identifier: CC0-1.0
 // 0xc713f0 PairMapc713f0::IsOk
-// CI hash: 0xc713f0 ?IsOk@PairMapc713f0@@QEBA?AUHavokBool@@XZ
-// Adapted bodies: none
+// CI hash: 0xc713f0 ?IsOk@PairMapc713f0@@QEBA?AUhkBool@@XZ
+// Adapted bodies: the compared body, the same as that of its twin 0xc6c130 (unmapped/support/PairMapc6c130.cpp)
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh.json
 #include "PairMapc713f0.h"
 
+// Probes for every stored key from the position of its hash; the answer is always true.
 hkBool PairMapc713f0::IsOk() const
 {
     // Every stored key must be reachable by probing from its hash position.

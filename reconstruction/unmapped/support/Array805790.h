@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // BSTArray::RemoveElements: CRASHLOGGER_PDB(59818@2026.10.24); the callee at 0xce0980, which the merged bscore/Unlockce0980.h declares as Unlockce0980::Functionce0980
 // Iterator2d6000: declared and labelled in the included Array2d6000.h
-// Array805790, Erase_805790, IndexOf, RemoveRange, data, capacity, unk0C, size, count: GUESS(low) STANDIN
+// Array805790, Erase_805790, IndexOf, RemoveRange, data, capacity, unk0C, size: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>

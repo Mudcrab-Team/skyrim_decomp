@@ -6,6 +6,7 @@
 // Adapted bodies: none
 #include "FreeFunction_13763c0.h"
 
+// Moves a new handle into the owner, disposes of the one held before and marks the owner as changed.
 void Function13763c0(Owner13763c0* a_self, Handle13763c0&& a_handle)
 {
     a_self->handle = std::move(a_handle);

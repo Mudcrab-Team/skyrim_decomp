@@ -1,10 +1,10 @@
 // Source exposure: mixed (the pinned image listing; through hkArray.h, hkArrayUtil.h and hkContainerHeapAllocator.h, CommonLibSSE-NG declarations; names from the 2013 linker map).
-// Code origin: original reconstruction from the pinned image listing.
+// Code origin: reconstruction from the pinned image listing; a twin of 0xc50b60 (unmapped/support/Ownerc50b60.cpp)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2.json
 // 0x1137340 Owner1137340::Function1137340
 // CI hash: 0x1137340 ?Function1137340@Owner1137340@@QEAAXH@Z
-// Adapted bodies: none.
+// Adapted bodies: the compared body, the same as that of its twin 0xc50b60 (unmapped/support/Ownerc50b60.cpp)
 #include "Owner1137340.h"
 
 #include "../../bshavok/hkArrayUtil.h"

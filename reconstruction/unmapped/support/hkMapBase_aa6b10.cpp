@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2.json
 // 0xaa6b10 hkMapBase_aa6b10::isOk
-// CI hash: 0xaa6b10 ?isOk@hkMapBase_aa6b10@@QEBA?AVhkBool@@XZ
+// CI hash: 0xaa6b10 ?isOk@hkMapBase_aa6b10@@QEBA?AUhkBool@@XZ
 // Adapted bodies: none.
 #include "hkMapBase_aa6b10.h"
 

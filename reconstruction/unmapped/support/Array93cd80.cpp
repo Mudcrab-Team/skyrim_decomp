@@ -1,8 +1,8 @@
 // Source exposure: mixed (CrashLogger PDB name; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
+// Code origin: reconstruction from the pinned image listing; a twin of 0x2d6000 (unmapped/support/Array2d6000.cpp)
 // SPDX-License-Identifier: CC0-1.0
 // 0x93cd80 Array93cd80::Erase_93cd80
-// Adapted bodies: none
+// Adapted bodies: the compared body, the same as that of its twin 0x2d6000 (unmapped/support/Array2d6000.cpp)
 // CI hash: 0x93cd80 ?Erase_93cd80@Array93cd80@@QEAA?AUIterator93cd80@@AEBU2@@Z
 #include "Array93cd80.h"
 

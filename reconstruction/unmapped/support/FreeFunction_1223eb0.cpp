@@ -2,7 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing, following reconstruction/unmapped/support/MovementHandlerArbiter_1223b80.cpp; the payload is read from the argument itself.
 // SPDX-License-Identifier: CC0-1.0
 // 0x1223eb0 NotifyHandlers_1223eb0
-// Adapted bodies: none
+// CI hash: 0x1223eb0 ?NotifyHandlers_1223eb0@@YAXPEAVMovementHandlerArbiter@@PEBUPayload_1223b80@@@Z
+// Adapted bodies: NotifyHandlers_1223eb0 follows MovementHandlerArbiter::Func9_14110EC40 (unmapped/support/MovementHandlerArbiter_1223b80.cpp)
 #include "FreeFunction_1223eb0.h"
 
 // Copies a 16-byte payload to the stack and notifies each handler entry with a reference wrapper.

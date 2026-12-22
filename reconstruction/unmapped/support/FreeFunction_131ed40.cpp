@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // 0x131ed40 Function131ed40
-// CI hash: 0x131ed40 ?Function131ed40@@YAPEAVRequest_13bd280@@AEBV?$shared_ptr13bdb80RequestContext131ed40@@@std@@$$QEAVResponseOwner131ed40@@@Z
+// CI hash: 0x131ed40 ?Function131ed40@@YAPEAVRequest_13bd280@@AEBV?$shared_ptr@VRequestContext131ed40@@@std@@$$QEAVResponseOwner131ed40@@@Z
 // NullCheckedLogForwarders: CRASHLOGGER_PDB(59818@2026.10.24); function boundaries only, reached through the included header
 // Adapted bodies: none
 #include "FreeFunction_131ed40.h"

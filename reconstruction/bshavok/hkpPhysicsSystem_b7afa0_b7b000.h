@@ -1,4 +1,4 @@
-// Source exposure: mixed (FNV and Fallout 3 siblings, for a resemblance only; the 2013 symbol map; the pinned image listing; through hkpPhysicsSystem_b7afa0.h, the sources that header names).
+// Source exposure: mixed (FNV and Fallout 3 siblings, for a resemblance only; the 2013 symbol map; run-time type information of the image; the pinned image listing; through hkpPhysicsSystem_b7afa0.h, the sources that header names).
 // Code origin: written as a twin of 0xb7afa0 (bshavok/hkpPhysicsSystem_b7afa0); only the array differs
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none beyond the twin named above

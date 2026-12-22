@@ -1,7 +1,7 @@
 // Source exposure: mixed (declarations of the included merged headers; the pinned image listing).
 // Code origin: adapted from unmapped/support/WideText12fd9f0.h, which has the same text with another length.
 // SPDX-License-Identifier: CC0-1.0
-// WideText134ab00, AssignMultibyte, NarrowText134ab00: GUESS(low) STANDIN; the original owners are unknown
+// WideText134ab00, AssignMultibyte, Append_134a640, Text_134b160, NarrowText134ab00: GUESS(low) STANDIN; the original owners are unknown
 // HeapBlock_126e430, ConvertToWide, ReserveWide_12dbe30, g_textFormat_1ad2778: declared and labelled in the included WideText12fd9f0.h
 #pragma once
 

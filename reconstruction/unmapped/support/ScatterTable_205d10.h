@@ -13,6 +13,7 @@
 // One slot of the table. A slot is in use while pNext is set.
 struct BSTScatterTableEntry_205d10
 {
+    // noexcept: the target's exception data has no entry for this call; the callee is an empty function (unmapped/leaves/Leaf206290)
     void DestroyValue_206290(std::uint32_t* a_val) noexcept;  // callee at 0x206290
 
     std::uint32_t Key;               // 00

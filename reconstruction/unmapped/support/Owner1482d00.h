@@ -1,5 +1,5 @@
 // Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original, from the pinned image listing. Stamped as a twin of matched 0x147a520: the same body reached through a base at offset 0x40, so the target is the adjusting entry.
+// Code origin: reconstruction from the pinned image listing; a twin of 0x147a520 (unmapped/support/Owner147a520_147a520.cpp), here with a first base of 0x40 bytes
 // SPDX-License-Identifier: CC0-1.0
 // Owner1482d00, Head1482d00, Tail1482d00, Function1482d00, Unk_00, Unk_01, Unk_02, Unk_03, Unk_04, Unk_05, unk08, kValue1482d00, a_value: GUESS(low) STANDIN; only what the code uses is declared
 #pragma once

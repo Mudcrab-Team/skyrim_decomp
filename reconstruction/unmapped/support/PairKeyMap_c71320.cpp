@@ -1,10 +1,10 @@
 // Source exposure: binary-analysis (the pinned image listing) and public symbol names.
-// Code origin: original; written from the pinned image listing
+// Code origin: written from the pinned image listing; a twin of 0xc67280 (unmapped/support/PairKeyMap_c67280.cpp)
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh.json
 // 0xc71320 PairKeyMap_c71320::Insert
 // CI hash: 0xc71320 ?Insert@PairKeyMap_c71320@@QEAAHAEAVhkMemoryAllocator@@UKey@1@I@Z
-// Adapted bodies: none
+// Adapted bodies: the compared body, the same as that of its twin 0xc67280 (unmapped/support/PairKeyMap_c67280.cpp)
 #include "PairKeyMap_c71320.h"
 
 // Adds or replaces the value of a key, growing the table once it is half full.

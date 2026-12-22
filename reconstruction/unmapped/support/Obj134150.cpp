@@ -1,9 +1,9 @@
 // Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction written from the pinned image listing.
+// Code origin: reconstruction written from the pinned image listing; a twin of 0x12c470 (unmapped/support/Obj12c470.cpp)
 // SPDX-License-Identifier: CC0-1.0
 // 0x134150 Obj134150::Function134150
 // CI hash: 0x134150 ?Function134150@Obj134150@@QEAA?AUIterator134150@@U2@AEBQEAX@Z
-// Adapted bodies: none.
+// Adapted bodies: the compared body, the same as that of its twin 0x12c470 (unmapped/support/Obj12c470.cpp)
 #include "Obj134150.h"
 
 #include <algorithm>
