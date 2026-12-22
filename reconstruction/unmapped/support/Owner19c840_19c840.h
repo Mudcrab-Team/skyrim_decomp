@@ -4,7 +4,7 @@
 // GRefCountImplCore: CRASHLOGGER_PDB(59818@2026.10.24); from bscore/MemoryContextImpl_d7d810.h, labelled there
 // GRefCountImplCore::refCount: from bscore/MemoryContextImpl_d7d810.h, labelled there
 // Owner19c840, Owner19c840::Function19c840, Owner19c840::parent, Owner19c840::unk08, Owner19c840::unk10, Owner19c840::count, Owner19c840::head, Owner19c840::Callee19e980, Parent19c840, Parent19c840::unk00, Parent19c840::limit, Node19c840, Node19c840::unk00, Node19c840::element, Node19c840::next, Element19c840, Element19c840::Release: GUESS(low) STANDIN; classes unknown, only what the code uses is declared
-// a_node: GUESS(low) STANDIN; placeholder names
+// a_node, old, remaining: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cstdint>

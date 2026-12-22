@@ -3,7 +3,7 @@
 // Code origin: Stamped as a twin of 0x114caf0 (unmapped/support/Owner114caf0_114caf0): source copied, names replaced by placeholders, and the values that differ set to this function's.
 // Owner114cb60, Node114cb60, Owner114cb60::Function114cb60, Owner114cb60::Function1147d10: GUESS(low); owner of a list of nodes keyed by an integer
 // Node114cb60::next, Node114cb60::unk08, Node114cb60::key54, Owner114cb60::unk00, Owner114cb60::head30, Owner114cb60::unk38, Owner114cb60::flag109: GUESS(low)
-// a_key, a_node: GUESS(low) STANDIN; placeholder names
+// a_key, a_node, node: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cstddef>

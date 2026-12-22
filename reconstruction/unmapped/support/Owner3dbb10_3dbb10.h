@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: Stamped as a twin of 0x3ca1b0 (unmapped/support/Owner3ca1b0_3ca1b0): source copied, names replaced by placeholders, and the values that differ set to this function's.
 // Owner3dbb10, Owner3dbb10::Function3dbb10, Owner3dbb10::data, Owner3dbb10::unk08, Owner3dbb10::count, Element3dbb10, Callee3deaf0: GUESS(low) STANDIN; only what the code uses is declared
-// a_arg, a_element: GUESS(low) STANDIN; placeholder names
+// a_arg, a_element, end, it, result: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cstdint>

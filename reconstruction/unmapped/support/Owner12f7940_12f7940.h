@@ -3,7 +3,7 @@
 // Code origin: original, from the pinned image listing.
 // Owner12f7940, Owner12f7940::Function12f7940, Object12f7940, Object12f7940::Object12f7940, Object12f7940::Unk_00, Result12f7940, Result12f7940::Callee1385700, object, unk08, unk10, unk18, first, second: GUESS(low); placeholder names, no source for them
 // g_allocator3356368, acquire, release, Allocator3356368: from unmapped/support/Allocator3356368.h (included by the .cpp), labelled there (included by the .cpp)
-// a_arg1, a_arg2, a_arg3, a_fifth, a_first, a_fourth, a_second, a_third: GUESS(low) STANDIN; placeholder names
+// a_arg1, a_arg2, a_arg3, a_fifth, a_first, a_fourth, a_second, a_third, memory, result: GUESS(low) STANDIN; placeholder names
 // kObjectSize: GUESS(low); a named constant of a value the code uses
 #pragma once
 

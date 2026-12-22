@@ -3,7 +3,7 @@
 // Code origin: adapted from the matched unit 0x12ee290 (unmapped/support/Obj12ee290), checked against the pinned image listing.
 // Owner12ee4e0, Function12ee4e0, DataA12ee4e0, DataB12ee4e0, Callee1378420, unk00, a_arg1, a_arg2, a_arg3, a_arg4, a_flag: GUESS(low) STANDIN; only the moves the function makes are declared, the owner class and the fields are not identified
 // gAllocFn_3356368: from reconstruction/unmapped/wrappers/AllocTailConstruct2Wrappers1.h, labelled there
-// a_first, a_memory, a_owner, a_second: GUESS(low) STANDIN; placeholder names
+// a_first, a_memory, a_owner, a_second, memory: GUESS(low) STANDIN; placeholder names
 // AllocTailConstruct2Wrappers1: from unmapped/wrappers/AllocTailConstruct2Wrappers1.h, labelled there
 #pragma once
 

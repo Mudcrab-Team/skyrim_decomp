@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: Stamped as a twin of 0xc8e090 (unmapped/support/Ownerc8e090_c8e090): source copied, names replaced by placeholders.
 // Ownerc8f680, Ownerc8f680::Function, Ownerc8f680::Unk_01..Unk_06, Typec8f680, Typec8f680::Unk_01..Unk_07, Entryc8f680, unk00, unk08, entries, count, object, a_arg: GUESS(low); placeholder names
-// Unk_01, Unk_02, Unk_03, Unk_04, Unk_05, Unk_06, Unk_07: GUESS(low) STANDIN; placeholder names
+// Unk_01, Unk_02, Unk_03, Unk_04, Unk_05, Unk_06, Unk_07, i: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cstdint>

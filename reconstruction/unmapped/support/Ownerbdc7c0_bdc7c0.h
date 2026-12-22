@@ -4,7 +4,7 @@
 // hkThreadMemory, hkThreadMemory::allocator: from bshavok/hkPackfileData_cbfaf0.h, labelled there
 // RouterTlsSlot325a844, TlsGetValueSlot17c8418: GUESS(low); placeholders named by their addresses (bshavok/hkPackfileData_cbfaf0.h declares them without a label)
 // Ownerbdc7c0, Ownerbdc7c0::Function, BlockHeapbdc7c0, BlockHeapbdc7c0::Unk_00, BlockHeapbdc7c0::Unk_01, BlockHeapbdc7c0::BlockFree, data, count, a_block, a_size: GUESS(low); placeholder names
-// kElementSize: GUESS(low) STANDIN; placeholder names
+// buffer, elementCount, kElementSize, memory: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cstdint>

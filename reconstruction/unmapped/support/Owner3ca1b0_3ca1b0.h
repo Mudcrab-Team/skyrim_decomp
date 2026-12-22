@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // Owner3ca1b0, Owner3ca1b0::Function3ca1b0, Owner3ca1b0::data, Owner3ca1b0::unk08, Owner3ca1b0::count, Element3ca1b0, Callee3cb8b0: GUESS(low) STANDIN; only what the code uses is declared
-// a_arg, a_element: GUESS(low) STANDIN; placeholder names
+// a_arg, a_element, end, it, result: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cstdint>

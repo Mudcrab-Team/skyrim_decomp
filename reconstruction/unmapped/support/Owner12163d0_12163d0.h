@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // Owner12163d0, Owner12163d0::Function12163d0, Owner12163d0::unk00, Owner12163d0::capacityAndFlags, Owner12163d0::storage, Owner12163d0::heap, Owner12163d0::inlineItems, List12163d0, List12163d0::unk00, List12163d0::items, List12163d0::unk10, List12163d0::count: GUESS(low) STANDIN; classes unknown, only what the code uses is declared
-// a_apply, a_getIndex, unk34: GUESS(low) STANDIN; placeholder names
+// a_apply, a_getIndex, entries, i, index, result, unk34: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cstdint>

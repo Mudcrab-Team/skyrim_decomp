@@ -3,7 +3,7 @@
 // Code origin: Stamped as a twin of 0xac2af0 (unmapped/support/Ownerac2af0_ac2af0): source copied, names replaced by placeholders, and the values that differ set to this function's.
 // Ownercc0ed0, Ownercc0ed0::Functioncc0ed0: GUESS(low)
 // Calleecc0d80: GUESS(low); called here, not reconstructed in this repository yet.
-// a_key, a_result, a_value: GUESS(low) STANDIN; placeholder names
+// a_key, a_result, a_value, value: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cstdint>

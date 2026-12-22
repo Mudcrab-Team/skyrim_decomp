@@ -3,7 +3,7 @@
 // Code origin: original, from the pinned image listing.
 // Ownerf13000, Listenerf13000, ListenerRegistryf13000, Ownerf13000::Functionf13000, Listenerf13000::Unk_00, Listenerf13000::Unk_01, Listenerf13000::Unk_02, Listenerf13000::Notifyf13000, ListenerRegistryf13000::data, ListenerRegistryf13000::unk08, ListenerRegistryf13000::count0A, g_registry20cf188, g_lock331db00: GUESS(low); a lock-guarded registry of listeners that are all notified with one argument
 // CRITICAL_SECTION, EnterCriticalSection, LeaveCriticalSection: OBSERVED; the two Windows imports this function calls
-// a_argument, a_section: GUESS(low) STANDIN; placeholder names
+// a_argument, a_section, i: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cstddef>

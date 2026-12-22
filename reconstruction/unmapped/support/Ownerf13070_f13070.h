@@ -3,7 +3,7 @@
 // Code origin: Stamped as a twin of 0xf13000 (unmapped/support/Ownerf13000_f13000): source copied, names replaced by placeholders; declarations added where its code needs them.
 // Ownerf13070, Listenerf13070, ListenerRegistryf13070, Ownerf13070::Functionf13070, Listenerf13070::Unk_00, Listenerf13070::Unk_01, Listenerf13070::Unk_02, Listenerf13070::Unk_03, Listenerf13070::Notifyf13070, ListenerRegistryf13070::data, ListenerRegistryf13070::unk08, ListenerRegistryf13070::count0A, g_registry20cf188, g_lock331db00: GUESS(low); a lock-guarded registry of listeners that are all notified with one argument
 // CRITICAL_SECTION, EnterCriticalSection, LeaveCriticalSection: OBSERVED; the two Windows imports this function calls
-// a_argument, a_section: GUESS(low) STANDIN; placeholder names
+// a_argument, a_section, i: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cstddef>

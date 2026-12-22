@@ -4,7 +4,7 @@
 // hkHeapArray, hkHeapArray::ClearAndDeallocate: from bshavok/hkHeapArray_b96a60.h, labelled there
 // hkArray::_size: from bshavok/hkArray.h (included by bshavok/hkHeapArray_b96a60.h), labelled there
 // Owner11357f0, Owner11357f0::Function, Owner11357f0::Callee11351a0, a_arg, a_array, result: GUESS(low); placeholder names
-// a_zero: GUESS(low) STANDIN; placeholder names
+// a_zero, array: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cstdint>

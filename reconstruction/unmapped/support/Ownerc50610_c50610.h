@@ -3,6 +3,7 @@
 // Code origin: original, from the pinned image listing.
 // Ownerc50610, Ownerc50610::Function, Ownerc50610::Calleec506d0, Ownerc50610::Calleec50720, a_flag, a_arg, a_cursor, a_value: GUESS(low); placeholder names
 // kCursorAlignment: GUESS(low); a named constant of a value the code uses
+// value: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cstdint>

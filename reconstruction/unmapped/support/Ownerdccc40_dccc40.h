@@ -28,7 +28,7 @@ struct SharedNodedccc40
 };
 static_assert(offsetof(SharedNodedccc40, refCount) == 0x08, "SharedNodedccc40 refCount offset");
 
-// The two low bits of a tagged pointer carry flags; the rest is the node's address.
+// guess: the two low bits of a tagged pointer carry flags; the rest is the node's address.
 constexpr std::uintptr_t kTagMaskdccc40 = 3;
 
 // guess: an owner of two counted nodes held as tagged pointers; only those members and the table are used here.
