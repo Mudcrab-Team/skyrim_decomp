@@ -13,6 +13,7 @@ main would fail once the unit is gone. A maintainer first puts such a function b
 import argparse
 from datetime import datetime, timezone
 import json
+import lzma
 from pathlib import Path
 import sys
 
@@ -34,8 +35,8 @@ def problems(root, deleted, read_base, exists, read_file=None, moved=()):
     base text of a unit file or None; `exists(path)` says whether a path is still present after the PR.
     `read_file(path)` returns the text of the inventory or a record, or None to read it from `root`; a PR that
     carries its own records passes its head's, so records rebound to a unit that stays are not orphans.
-    `moved` holds the RVAs that a unit the PR adds or changes defines: the bot compares and records those anew, or
-    refuses the PR, so their old record is not left behind.
+    `moved` holds RVAs to leave out because their record is about to be rewritten for another unit. The CI job passes
+    what the PR's other units define, since nothing is judged yet; the bot passes what it accepted (`refuse_orphans`).
     """
     root = Path(root)
     stems = sorted({stem_of(n) for n in deleted})
@@ -50,7 +51,7 @@ def problems(root, deleted, read_base, exists, read_file=None, moved=()):
     for fn in sorted((fn for fn in inventory if fn.get('report')), key=lambda fn: fn['rva']):
         try:
             source = json.loads(load(fn['report'])).get('source') or {}
-        except (OSError, ValueError):
+        except (OSError, ValueError, lzma.LZMAError):
             unread.append(fn['rva'])
             continue
         (accepted if fn.get('status') == 'matched' else unaccepted)[fn['rva']] = source.get('compiled')
@@ -58,7 +59,7 @@ def problems(root, deleted, read_base, exists, read_file=None, moved=()):
     if unread:
         # A record that cannot be read may bind a deleted unit, so silence here would let its deletion through.
         out.append(f'{len(unread)} match record(s) could not be read, for example of 0x{unread[0]:x}; '
-                   'update your branch from main first')
+                   'if your branch is up to date with main, ask a maintainer')
     for stem in stems:
         cpp = stem + '.cpp'
         texts = [t for t in (read_base(stem + e) for e in ('.h', '.cpp')) if t is not None]

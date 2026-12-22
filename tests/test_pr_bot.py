@@ -652,8 +652,7 @@ class OriginProcessTests(unittest.TestCase):
         bot.review_text = review
         run = bot.run
         bot.run = lambda argv, **kw: (subprocess.CompletedProcess(argv, 0, moved.encode(), b'')
-                                      if [str(a) for a in argv][:2] == ['git', 'diff'] and '--name-only' not in argv
-                                      else run(argv, **kw))
+                                      if [str(a) for a in argv][:2] == ['git', 'diff'] else run(argv, **kw))
         self.assertIsNone(bot.process(PR)['blocked'])
 
     def test_copied_text_claim_with_a_new_string_literal_still_blocks(self):

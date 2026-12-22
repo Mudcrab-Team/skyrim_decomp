@@ -16,6 +16,7 @@ import pr_bot
 import progress_io
 import record_store
 import unit_deletion
+from test_pr_bot import FakeBot, PR
 
 DIR = 'reconstruction/skyrim_shared/forms'
 OLD, NEW = f'{DIR}/Old_1.cpp', f'{DIR}/New_1.cpp'
@@ -128,6 +129,11 @@ class PackedRecordTests(unittest.TestCase):
         record_store.remove(self.root / f'reports/{BUILD}/0x100.json')
         self.assertIn('could not be read', self.problems(OLD)[0])
 
+    def test_a_damaged_shard_counts_as_unreadable(self):
+        self.tree({0x100: ('matched', OLD)})
+        (self.root / f'reports/{BUILD}/packs/match-000.xz').write_bytes(b'not xz')
+        self.assertIn('could not be read', self.problems(OLD)[0])
+
     def test_release_drops_the_record_and_the_unit_may_go(self):
         self.tree({0x100: ('mapped', OLD), 0x200: ('matched', NEW)})
         changed = unit_deletion.release(self.root, [0x100])
@@ -233,6 +239,26 @@ class PackedPrepareTests(PrepareBase):
             self.prepare()
         self.assertIn('0x200', str(caught.exception))
 
+    def test_the_job_prints_the_reason(self):
+        self.start({0x200: ('mapped', OLD)})
+        self.remove_old()
+        head, base = self.commit('pr'), self.git('rev-parse', 'main')
+        out = Path(self.tmp.name) / 'intake.json'
+        with mock.patch.object(ci, 'ROOT', self.root), mock.patch('builtins.print'), \
+                mock.patch.dict('os.environ', {'GITHUB_STEP_SUMMARY': '', 'GITHUB_OUTPUT': ''}):
+            code = ci.main(['prepare', '--base', base, '--head', head, '--work', str(Path(self.tmp.name) / 'work'),
+                            '--out', str(out)])
+        self.assertEqual(code, 1)
+        self.assertIn('unit_deletion.py release 0x200', json.loads(out.read_text())['error'])
+
+    def test_a_pr_that_carries_records_gets_no_exception_for_a_moved_function(self):
+        self.start({0x200: ('matched', OLD)})
+        self.remove_old()
+        (self.root / f'{DIR}/Moved_1.cpp').write_text(HEADER.format(rva=0x200) + 'void g();\n')
+        (self.root / 'reconstruction/INDEX.md').write_text('index\n')
+        with self.assertRaises(ci.DeletionRefused):
+            self.prepare()
+
     def test_a_function_the_pr_moves_to_another_unit_may_leave_the_old_one(self):
         for status in ('matched', 'mapped'):
             with self.subTest(status):
@@ -256,6 +282,54 @@ class PackedPrepareTests(PrepareBase):
         self.start({0x200: ('matched', OLD)})
         (self.root / OLD.replace('.cpp', '.h')).unlink()
         self.assertEqual(self.prepare(), [])
+
+
+class LandingTests(unittest.TestCase):
+    """What the bot does right before it merges."""
+
+    def bot(self, status, review):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        bot = FakeBot(Path(tmp.name), files=[{'filename': 'reconstruction/a/B.cpp', 'status': 'added'},
+                                             {'filename': OLD, 'status': 'removed'}],
+                      review=json.dumps({'leak': 'no', 'functions': {
+                          '0x10': {'verdict': 'approve'},
+                          '0x20': {'verdict': review, 'ground': 'plausibility', 'why': 'no'}}}))
+        bot.tree = Path(tmp.name) / 'tree'
+        store_packed(bot.tree, {0x20: (status, OLD)})
+        return bot
+
+    def test_a_moved_function_that_was_turned_down_keeps_the_pr_from_deleting_its_unit(self):
+        for status in ('matched', 'mapped'):
+            with self.subTest(status):
+                bot = self.bot(status, 'reject')
+                with mock.patch.object(bot, 'land_with_records', return_value=True) as land, \
+                        self.assertRaisesRegex(pr_bot.Rejected, 'orphan-record'):
+                    bot.process(PR)
+                land.assert_not_called()
+                self.assertEqual(bot.seen('gh', 'pr', 'merge'), [])
+                self.assertIn('0x20', bot.comments[-1]['body'])
+                self.assertIn('nothing was merged', bot.comments[-1]['body'])
+
+    def test_a_moved_function_that_was_accepted_may_leave_its_old_unit(self):
+        bot = self.bot('matched', 'approve')
+        with mock.patch.object(bot, 'land_with_records', return_value=True) as land:
+            bot.process(PR)
+        land.assert_called_once()
+
+    def test_both_ways_to_merge_ask_whether_the_merge_changes_unreviewed_files(self):
+        stop = pr_bot.Rejected('undoes-main', 'would undo V.cpp')
+        for answers, attempts in (([stop], 0), ([None, stop], 1)):
+            with self.subTest(attempts=attempts):
+                bot = self.bot('matched', 'approve')
+                with mock.patch.object(bot, 'land_with_records', return_value=False) as land, \
+                        mock.patch.object(bot, 'refuse_unreviewed', side_effect=list(answers)) as asked, \
+                        self.assertRaisesRegex(pr_bot.Rejected, 'undoes-main'):
+                    bot.process(PR)
+                self.assertEqual(land.call_count, attempts)
+                self.assertEqual([call.args[2] for call in asked.call_args_list], [bot.files] * (attempts + 1))
+                self.assertEqual(bot.seen('gh', 'pr', 'merge'), [])
+                self.assertIn('would undo V.cpp', bot.comments[-1]['body'])
 
 
 class CarriedRecordsPrepareTests(PrepareBase):
