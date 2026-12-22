@@ -54,6 +54,7 @@ CRT_CALLEES = {
         0x15a7e5c: '??_M@YAXPEAX_K1P6AX0@Z@Z',  # `eh vector destructor iterator'
         0x15a7f70: '__chkstk',
         0x15a7fc4: '??_L@YAXPEAX_K1P6AX0@Z2@Z',  # `eh vector constructor iterator'
+        0x15a981c: '_CxxThrowException',
     },
 }
 
