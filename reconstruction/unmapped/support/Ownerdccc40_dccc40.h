@@ -17,7 +17,7 @@ struct SharedNodedccc40
     // Drops one count; the one that takes it from 1 to 0 frees the node.
     void Release()
     {
-        // The count is dropped and read back in one interlocked step.
+        // The count is dropped in one interlocked step, which returns its old value.
         if (_InterlockedExchangeAdd(&refCount, -1) == 1) {
             g_globalHeap->Free(this);
         }

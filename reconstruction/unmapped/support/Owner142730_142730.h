@@ -8,7 +8,7 @@
 
 #include "std/VectorElement11cb40.h"
 
-// Callee at 0x15bd0a0, declared only: it overwrites a_dest with a copy of a_source.
+// Callee at 0x15bd0a0, declared only; guess: it overwrites a_dest with a copy of a_source.
 void Callee15bd0a0(VectorElement11cb40* a_dest, const VectorElement11cb40* a_source);
 
 // Holds the free function that the unit compares.

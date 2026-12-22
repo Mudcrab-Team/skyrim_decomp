@@ -22,7 +22,7 @@ static_assert(offsetof(Node114caf0, key50) == 0x50, "Node114caf0 key50 offset");
 class Owner114caf0
 {
 public:
-    // Removes every node of the list whose key equals a_key, then clears flag109.
+    // Passes every node of the list whose key equals a_key to the callee, then clears flag109.
     void Function114caf0(std::int32_t a_key);
 
     // Callee at 0x1147d10, not reconstructed here: takes the node to remove.

@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; names from the included bshavok/hkHeapArray_b96a60.h, labelled there).
+// Source exposure: mixed (the pinned image listing; names from the included bshavok/hkHeapArray_b96a60.h and bshavok/hkArray.h, labelled there, CommonLibSSE-NG declarations among them).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: Stamped as a twin of 0x11357f0 (unmapped/support/Owner11357f0_11357f0): source copied, names replaced by placeholders, and the values that differ set to this function's.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json

@@ -6,7 +6,7 @@
 // Adapted bodies: Owner12ee550::Function12ee550, from repository unit 0x12ee290
 #include "Owner12ee550_12ee550.h"
 
-// Gets a block from the game allocator and hands it, this object and the arguments on to the callee that builds the object in it.
+// Gets a block from the allocator and hands it, this object and the arguments on to the callee that builds the object in it.
 void Owner12ee550::Function12ee550(DataA12ee550* a_arg1, DataB12ee550* a_arg2, std::uint64_t a_arg3, std::uint64_t a_arg4)
 {
     void* memory = gAllocFn_3356368(0x21FF0ull);

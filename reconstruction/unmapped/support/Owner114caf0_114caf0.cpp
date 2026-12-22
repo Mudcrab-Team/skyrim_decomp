@@ -6,7 +6,7 @@
 // CI hash: 0x114caf0 ?Function114caf0@Owner114caf0@@QEAAXH@Z
 #include "Owner114caf0_114caf0.h"
 
-// Removes every node of the list whose key equals a_key, then clears flag109.
+// Passes every node of the list whose key equals a_key to the callee, then clears flag109.
 void Owner114caf0::Function114caf0(std::int32_t a_key)
 {
     Node114caf0* node = head30;
