@@ -19,6 +19,8 @@ bool Function105a590(Local1066970* a_local);  // callee at 0x105a590, declared o
 // name are not identified — only that the mass comparison reads it.
 extern float unkFloat;
 
+// Whether this body counts as hurtful; only the moves below are established — the callee at
+// 0x105a590 and the float global are unidentified, so the semantics beyond them are not claimed.
 bool hkpRigidBody::IsHurtfulBody()
 {
     Local1066970 local;

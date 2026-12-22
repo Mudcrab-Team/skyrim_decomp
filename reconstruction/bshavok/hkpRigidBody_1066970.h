@@ -9,8 +9,8 @@
 #include <cstddef>
 
 // The motion object at 0x150 is hkpMotion::GetMass's argument per the CrashLogger PDB names;
-// this unit carves only the fields the compared function reads. See also the existing
-// reconstruction/bshavok/hkpMotion.h and reconstruction/bshavok/hkpRigidBody.h.
+// this unit names the fields the compared function reads and keeps the PDB layout sizes for the
+// rest. See also the existing reconstruction/bshavok/hkpMotion.h and reconstruction/bshavok/hkpRigidBody.h.
 class hkpMotion
 {
 public:
