@@ -259,7 +259,8 @@ def intake_problems(ctx, rows, head=None, details=None):
         elif not UNIT.fullmatch(name):
             problems.append(diagnostic(f'{name}: outside contributor scope'))
         elif status == 'D':
-            problems.append(diagnostic(f'{name}: deleting a unit file is for maintainers'))
+            problems.append(diagnostic(f'{name}: delete a unit file in a pull request of its own, opened with '
+                                       '`gh pr create` (docs/contributing-agent.md, "Deletion-only PRs")'))
         elif status == 'A' and not unit_paths.area_accepted(UNIT.fullmatch(name).group(1)):
             problems.append(diagnostic(f'{name}: area is not one of the unit areas in tools/unit_paths.py'))
         else:
