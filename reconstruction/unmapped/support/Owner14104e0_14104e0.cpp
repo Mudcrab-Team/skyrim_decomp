@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; unmapped/support/Owner1410480_1410480.h for the part of the element that the callee at 0x1410540 sets up).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: Stamped as a twin of 0x13ced80 (unmapped/support/Owner13ced80_13ced80): source copied, names replaced by placeholders, and the values that differ set to this function's.
+// Code origin: Stamped as a twin of 0x13ced80 (unmapped/support/Owner13ced80_13ced80): source copied, names replaced by placeholders, and the values that differ set to this function's; its element holds the part that its twin 0x1410480 declares.
 // 0x14104e0 Owner14104e0::Function14104e0
 // CI hash: 0x14104e0 ?Function14104e0@Owner14104e0@@QEAAXXZ
 // Adapted bodies: none.

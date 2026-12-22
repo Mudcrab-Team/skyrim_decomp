@@ -5,7 +5,7 @@
 // Inner1410540, Callee1410540, a_inner: GUESS(low) STANDIN; placeholder names, the part of the element that the callee at 0x1410540 sets up
 // Element1410480::inner, Element1410480::unk928: GUESS(low); placeholder names, by offset
 // where: GUESS(low) STANDIN; placeholder names
-// Inner1410540::unk00, Inner1410540::unk08, Inner1410540::unk10, Inner1410540::unk18, Inner1410540::unk20, Inner1410540::unk28, Inner1410540::unk820, Inner1410540::unk828, Inner1410540::unk830, Inner1410540::unk838, Inner1410540::unk840, Inner1410540::unk848, Inner1410540::unk860, Inner1410540::unk868, Inner1410540::unk870, Inner1410540::unk878, Inner1410540::unk880, Inner1410540::unk888, Inner1410540::unk900, Inner1410540::unk908, Inner1410540::unk910, Inner1410540::unk918, Inner1410540::unk920: GUESS(low) STANDIN; members typed from the stores of the callee, named by offset
+// Inner1410540::unk00, Inner1410540::unk08, Inner1410540::unk10, Inner1410540::unk18, Inner1410540::unk20, Inner1410540::unk28, Inner1410540::unk820, Inner1410540::unk828, Inner1410540::unk830, Inner1410540::unk838, Inner1410540::unk840, Inner1410540::unk848, Inner1410540::unk860, Inner1410540::unk868, Inner1410540::unk870, Inner1410540::unk878, Inner1410540::unk880, Inner1410540::unk888, Inner1410540::unk900, Inner1410540::unk908, Inner1410540::unk910, Inner1410540::unk918, Inner1410540::unk920: GUESS(low) STANDIN; members typed by what the callee writes to them, named by offset
 #pragma once
 
 #include <cstdint>

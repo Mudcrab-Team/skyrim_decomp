@@ -44,7 +44,7 @@ public:
     // Releases every reference, frees the heap block when there is one and clears the count.
     ~Owner11eaf20();
 
-    Object11eaf20* inlineRefs[30];  // 18; the elements that continue the inline storage while the array is inline
+    Object11eaf20* inlineRefs[30];  // 18; the elements that continue the inline storage while the array is inline: each is one counted reference, held here as the object pointer it wraps
     BSTArrayBase count;       // 108
 };
 static_assert(sizeof(Owner11eaf20) == 0x110, "Owner11eaf20 size");
