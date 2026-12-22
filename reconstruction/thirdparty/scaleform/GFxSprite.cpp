@@ -520,7 +520,7 @@ bool GFxSprite::Functiond62c30(const void* name, int frameOffset)
     if (log == nullptr) {
         log = Functiond31c90(this);
     }
-    Functiond634e0(unk18, "Error: %s, MovieImpl::GotoLabeledFrame('%s') unknown label\n", *log->field18, name);
+    Functiond634e0(unk18, gLogGotoLabelErrorFmt, *log->field18, name);
     return false;
 }
 

@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GFxSprite: EXE_RTTI
 // GFxSprite::OnGettingKeyboardFocus, GFxSprite::OnLosingKeyboardFocus: CRASHLOGGER_PDB(59818@2026.10.24)
-// GFxSprite::Functiond5d550, GFxSprite::Functiond5d6d0, GFxSprite::Functiond5de50, GFxSprite::Functiond5f910, GFxSprite::Functiond5f9b0, GFxSprite::Functiond60f20, GFxSprite::Functiond623e0, GFxSprite::Functiond62e30, GFxSprite::Functiond63c50, GFxSprite::Functiond64690, GFxSprite::Functiond64780, GFxSprite::Functiond64890, GFxSprite::Functiond66180, GFxSprite::Functiond66970, GFxSprite::Functiond66a20, GFxSprite::Functiond66b00, GFxArray::Functiond656a0, GFxSprite::Functiond62d50, GFxMovieRoot, GFxSpriteDef, GFxLayerEntry, GFxFontSize, GFxAux, LogContext, GFxMovieClipData, GFxRefCounted, GFxAllocator, GFxChild, GFxAuxObj, GFxReplacementObject, GFxArray, GFxDisplayObject, GFxObjectContainer, GFxStringNode, GFxLocalRef, GFxLocalFrame, GFxQueryObject, GFxDisplayFactory, GFxFactoryResult, GFxEventState, GFxMovieClipObject, GFxSource, GASEvent, GASValue, GASObject, Functiond09c80: GUESS(low)
+// GFxSprite::Functiond5d550, GFxSprite::Functiond5d6d0, GFxSprite::Functiond5de50, GFxSprite::Functiond5f910, GFxSprite::Functiond5f9b0, GFxSprite::Functiond60f20, GFxSprite::Functiond623e0, GFxSprite::Functiond62e30, GFxSprite::Functiond63c50, GFxSprite::Functiond64690, GFxSprite::Functiond64780, GFxSprite::Functiond64890, GFxSprite::Functiond66180, GFxSprite::Functiond66970, GFxSprite::Functiond66a20, GFxSprite::Functiond66b00, GFxArray::Functiond656a0, GFxSprite::Functiond62d50, GFxMovieRoot, GFxSpriteDef, GFxLayerEntry, GFxFontSize, GFxAux, LogContext, GFxMovieClipData, GFxRefCounted, GFxAllocator, GFxChild, GFxAuxObj, GFxReplacementObject, GFxArray, GFxDisplayObject, GFxObjectContainer, GFxStringNode, GFxLocalRef, GFxLocalFrame, GFxQueryObject, GFxDisplayFactory, GFxFactoryResult, GFxEventState, GFxMovieClipObject, GFxSource, GASEvent, GASValue, GASObject, Functiond09c80, gLogGotoLabelErrorFmt: GUESS(low)
 // GFxSprite::Functiond62c30: GUESS(low); community placeholder name, x64 index carries shape signatures only
 // GFxSprite::GASObjectInterface_Func10: CRASHLOGGER_PDB(59818@2026.10.24)
 // GASObjectInterface, GASEnvironment, GASStringContext, GASGlobalContext, GASString: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -15,6 +15,7 @@
 
 extern const std::uint8_t Vtable_d5b570[];
 extern const std::uint8_t Vtable_cf3620[];
+extern const char gLogGotoLabelErrorFmt[];
 
 class GFxSprite;
 struct GFxAux;
