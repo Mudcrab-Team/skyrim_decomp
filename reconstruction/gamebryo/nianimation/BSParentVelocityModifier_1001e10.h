@@ -1,4 +1,4 @@
-// Source exposure: mixed (CrashLogger PDB names and sizes; the pinned image listing; the FNV and F3 sibling sources the Sibling source lines name).
+// Source exposure: mixed (CrashLogger PDB names and sizes; the pinned image listing; the FNV and F3 sibling sources that the similarity scan found after drafting, which the Sibling source lines name).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSParentVelocityModifier, NiPSysData: EXE_RTTI

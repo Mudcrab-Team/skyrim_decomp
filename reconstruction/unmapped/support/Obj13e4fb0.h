@@ -162,7 +162,7 @@ struct DataA13e4fb0
     Member1_13e4fb0 unk448;  // 448
     // guess: constructing an element builds the member first, then runs the second callee on the element.
     DataA13e4fb0() { Callee12f9f40(this); }
-    // guess: placement form that may report failure by returning null, as a plain allocation function does.
+    // guess: the element's own placement form of new; it returns the address it is given, and the construction of an element tests that address before it runs the constructor.
     static void* operator new(std::size_t, void* a_where) { return a_where; }
     std::uint8_t unk449[567];  // 449
 };

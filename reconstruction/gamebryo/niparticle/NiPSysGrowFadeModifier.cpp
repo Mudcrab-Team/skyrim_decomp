@@ -13,8 +13,10 @@
 // Emit the virtual deleting destructor with the class constructor.
 NiPSysGrowFadeModifier::NiPSysGrowFadeModifier() = default;
 
-// Sets each live particle's size from its age and remaining life: it grows in over growTime and fades out
-// over fadeTime, within its own generation, then scales by baseScale and keeps a lower bound.
+// Sets each particle's size: a grow factor (age over growTime) while it is younger than growTime and of
+// growGeneration, a fade factor (life left over fadeTime) while less than fadeTime is left and it is of
+// fadeGeneration, otherwise 1; the smaller factor is mapped from baseScale up to 1, and the size is never
+// below the minimum size. Returns true.
 bool NiPSysGrowFadeModifier::Update(float a_time, NiPSysData* a_particleData, NiPoint3* a_position, NiPoint3* a_radii, NiColorA* a_rotation)
 {
     float range = 1.0f - baseScale;

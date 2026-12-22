@@ -5,7 +5,7 @@
 // Class spelling follows the qualified Address Library names.
 // NiPSysGrowFadeModifier::~NiPSysGrowFadeModifier: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // NiPSysModifier: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiPSysGrowFadeModifier::Update, a_time, a_particleData, a_position, a_radii, a_rotation: GUESS(medium); the override of the base's slot 25, with the name and parameters that CommonLibSSE-NG gives NiPSysModifier::Update
+// NiPSysGrowFadeModifier::Update, a_time, a_particleData, a_position, a_radii, a_rotation: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the override of the base pure virtual at slot 25, with the parameters CommonLibSSE-NG declares for it
 // growTime, growGeneration, fadeTime, fadeGeneration, baseScale, unk36, unk3E, unk44: GUESS(low); named for what Update does with them, or by offset
 // fade, grow, i, info, range, remaining, scale, size: GUESS(low); placeholder names
 // g_minParticleSize1a60758: GUESS(low); lower bound for a particle size, read from the image and not defined in this repository
@@ -21,7 +21,10 @@ public:
     NiPSysGrowFadeModifier();
     ~NiPSysGrowFadeModifier() override = default;
 
-    // Sets each live particle's size from its age and remaining life: it grows in over growTime and fades out over fadeTime, within its own generation, then scales by baseScale.
+    // Sets each particle's size: a grow factor (age over growTime) while it is younger than growTime and of
+    // growGeneration, a fade factor (life left over fadeTime) while less than fadeTime is left and it is of
+    // fadeGeneration, otherwise 1; the smaller factor is mapped from baseScale up to 1, and the size is never
+    // below the minimum size. Returns true.
     bool Update(float a_time, NiPSysData* a_particleData, NiPoint3* a_position, NiPoint3* a_radii, NiColorA* a_rotation) override;  // 25
 
 private:
