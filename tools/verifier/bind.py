@@ -229,7 +229,7 @@ class Names:
         if todo and self.tool:
             # On standard input: a unit with many long names exceeds the Windows command-line limit.
             out = subprocess.run([self.tool], input='\n'.join(todo) + '\n', capture_output=True, text=True,
-                                 timeout=60).stdout
+                                 encoding='utf-8', errors='replace', timeout=60).stdout
             blocks = [b.split('\n') for b in out.strip().split('\n\n')]
             for block in blocks:
                 if len(block) >= 2 and not block[1].startswith('error'):
