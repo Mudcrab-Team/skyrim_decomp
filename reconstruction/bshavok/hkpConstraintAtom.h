@@ -195,11 +195,11 @@ struct hkpRagdollMotorConstraintAtom : public hkpConstraintAtom
 static_assert(sizeof(hkpRagdollMotorConstraintAtom) == 0x60, "hkpRagdollMotorConstraintAtom size");
 
 // The atom types below are not in the community headers; they are named for their role.
-// Vectors and matrices here and above are plain floats, not hkVector4: that type is 16-byte aligned, which
+// Vectors and matrices in these atoms are plain floats, not hkVector4 (the pulley atom below excepted): that type is 16-byte aligned, which
 // a pack directive does not lower, and most of the blocks that the Clone functions copy have sizes that are not
 // multiples of sixteen. Only the pulley atom, whose block is, holds hkVector4.
 
-// Two pivot points, one in each body.
+// guess: two pivot points, one in each body.
 struct LocalTranslationsAtom : public hkpConstraintAtom
 {
     std::uint32_t unk04[3];  // 04
@@ -208,7 +208,7 @@ struct LocalTranslationsAtom : public hkpConstraintAtom
 };
 static_assert(sizeof(LocalTranslationsAtom) == 0x30, "the pivots atom");
 
-// Two orientations, one in each body: three columns each.
+// guess: two orientations, one in each body: three columns each.
 struct LocalRotationsAtom : public hkpConstraintAtom
 {
     std::uint32_t unk04[3];  // 04
@@ -217,14 +217,14 @@ struct LocalRotationsAtom : public hkpConstraintAtom
 };
 static_assert(sizeof(LocalRotationsAtom) == 0x70, "the orientations atom");
 
-// Removes one linear axis.
+// guess: removes one linear axis.
 struct LinearAtom : public hkpConstraintAtom
 {
     std::uint8_t axisIndex;  // 02
 };
 static_assert(sizeof(LinearAtom) == 4, "the linear atom");
 
-// Limits the distance along one linear axis.
+// guess: limits the distance along one linear axis.
 struct LinearLimitAtom : public hkpConstraintAtom
 {
     std::uint8_t axisIndex;  // 02
@@ -233,7 +233,7 @@ struct LinearLimitAtom : public hkpConstraintAtom
 };
 static_assert(sizeof(LinearLimitAtom) == 12, "the linear limit atom");
 
-// Softens one linear axis.
+// guess: softens one linear axis.
 struct LinearSoftAtom : public hkpConstraintAtom
 {
     std::uint8_t axisIndex;  // 02
@@ -242,7 +242,7 @@ struct LinearSoftAtom : public hkpConstraintAtom
 };
 static_assert(sizeof(LinearSoftAtom) == 12, "the linear soft atom");
 
-// Drives one linear axis with a motor.
+// guess: drives one linear axis with a motor.
 struct LinearMotorAtom : public hkpConstraintAtom
 {
     bool                isEnabled;                    // 02
@@ -254,7 +254,7 @@ struct LinearMotorAtom : public hkpConstraintAtom
 };
 static_assert(sizeof(LinearMotorAtom) == 24, "the linear motor atom");
 
-// Friction along one linear axis.
+// guess: friction along one linear axis.
 struct LinearFrictionAtom : public hkpConstraintAtom
 {
     bool         isEnabled;         // 02
@@ -263,7 +263,7 @@ struct LinearFrictionAtom : public hkpConstraintAtom
 };
 static_assert(sizeof(LinearFrictionAtom) == 8, "the linear friction atom");
 
-// Removes some angular axes.
+// guess: removes some angular axes.
 struct AngularAtom : public hkpConstraintAtom
 {
     std::uint8_t firstConstrainedAxis;  // 02
@@ -271,14 +271,14 @@ struct AngularAtom : public hkpConstraintAtom
 };
 static_assert(sizeof(AngularAtom) == 4, "the angular atom");
 
-// Holds the two pivots at a fixed distance.
+// guess: holds the two pivots at a fixed distance.
 struct SpringAtom : public hkpConstraintAtom
 {
     float length;  // 04
 };
 static_assert(sizeof(SpringAtom) == 8, "the spring atom");
 
-// Ties two fixed points to the bodies with a rope.
+// guess: ties two fixed points to the bodies with a rope.
 struct PulleyAtom : public hkpConstraintAtom
 {
     hkVector4 fixedPivotAinWorld;  // 10
@@ -288,7 +288,7 @@ struct PulleyAtom : public hkpConstraintAtom
 };
 static_assert(sizeof(PulleyAtom) == 0x40, "the pulley atom");
 
-// Hands the solving of the constraint to a function of the constraint data.
+// guess: hands the solving of the constraint to a function of the constraint data.
 struct BridgeAtom : public hkpConstraintAtom
 {
     const void* buildJacobianFunc;  // 08
