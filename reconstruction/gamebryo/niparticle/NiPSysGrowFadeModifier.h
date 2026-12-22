@@ -7,7 +7,7 @@
 // NiPSysModifier: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiPSysGrowFadeModifier::Update, a_time, a_particleData, a_position, a_radii, a_rotation: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the override of the base pure virtual at slot 25, with the parameters CommonLibSSE-NG declares for it
 // growTime, growGeneration, fadeTime, fadeGeneration, baseScale, unk36, unk3E, unk44: GUESS(low); named for what Update does with them, or by offset
-// NiPSysData, NiPoint3, NiColorA: from gamebryo/niparticle/NiPSysModifier.h, labelled there
+// NiPSysData, NiPoint3, NiColorA: from gamebryo/niparticle/NiPSysModifier.h, labelled there (declarations without members; the .cpp uses the members that gamebryo/nianimation/BSParentVelocityModifier_1001e10.h gives the first two)
 // fade, grow, i, info, range, remaining, scale, size: GUESS(low); placeholder names
 // g_minParticleSize1a60758: GUESS(low); lower bound for a particle size, read from the image and not defined in this repository
 #pragma once

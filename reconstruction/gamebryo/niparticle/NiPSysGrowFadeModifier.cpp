@@ -4,7 +4,7 @@
 // 0xfb1b90 NiPSysGrowFadeModifier::dtor
 // 0xfb19b0 NiPSysGrowFadeModifier::Update
 // Adapted bodies: none
-// NiPoint3, NiParticleInfo, NiParticleInfo::age, NiParticleInfo::lifespan, NiParticleInfo::unk18, NiPSysData, NiPSysData::sizes, NiPSysData::numVertices, NiPSysData::particleInfo: from gamebryo/nianimation/BSParentVelocityModifier_1001e10.h, labelled there
+// NiPoint3, NiParticleInfo, NiParticleInfo::age, NiParticleInfo::lifespan, NiParticleInfo::unk18, NiPSysData, NiPSysData::sizes, NiPSysData::numVertices, NiPSysData::particleInfo: from gamebryo/nianimation/BSParentVelocityModifier_1001e10.h, labelled there (the definitions of NiPoint3 and NiPSysData, which the header declares through gamebryo/niparticle/NiPSysModifier.h)
 // Recipe: reconstruction/recipes/o2-fpfast.json
 #include "../nianimation/BSParentVelocityModifier_1001e10.h"
 #include "NiPSysGrowFadeModifier.h"

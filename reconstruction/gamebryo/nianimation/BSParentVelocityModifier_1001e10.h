@@ -66,8 +66,8 @@ static_assert(offsetof(NiParticleInfo, unk18) == 0x18, "NiParticleInfo::unk18 of
 static_assert(offsetof(NiParticleInfo, unk1A) == 0x1A, "NiParticleInfo::unk1A offset");
 static_assert(offsetof(NiParticleInfo, unk1C) == 0x1C, "NiParticleInfo::unk1C (pad1C in the layout) offset");
 
-// A partial view without its base: the CrashLogger layout puts sizes and numVertices in NiParticlesData, the base of
-// NiPSysData, and this view, which declares no base, gives them here at their offsets in the whole object.
+// This declaration has no base class: the CrashLogger layout puts sizes and numVertices in the base class of
+// NiPSysData, and they stand here at their offsets in the whole object.
 class NiPSysData
 {
 public:
