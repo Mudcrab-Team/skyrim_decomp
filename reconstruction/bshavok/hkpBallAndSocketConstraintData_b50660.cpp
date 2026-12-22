@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its RTTI; through hkbNode.h, CommonLibSSE-NG declarations and CrashLogger PDB layouts).
+// Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations; CrashLogger PDB names).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: Stamped as a twin of matched 0xaddc20 (bshavok/hkbAttributeModifier_addc20): source copied, class and base replaced; Clone is written from the pinned image listing.
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh.json
