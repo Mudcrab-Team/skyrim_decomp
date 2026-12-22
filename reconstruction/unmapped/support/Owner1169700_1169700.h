@@ -1,10 +1,10 @@
 // Source exposure: mixed (the pinned image listing; names from the included bscore/BSSpinLock.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: adapted; the lock acquire body follows the community BSSpinLock::Lock, inlined.
-// BSSpinLock, owningThread, lockCount, GetCurrentThreadId: from bscore/BSSpinLock.h, labelled there
+// BSSpinLock, BSSpinLock::Unlock, owningThread, lockCount, GetCurrentThreadId: from bscore/BSSpinLock.h, labelled there
 // Owner1169700, Owner1169700::Function1169700, unk00, unk120, unk124, unk16c, g_spinLock333b050: GUESS(low) STANDIN; only what the code uses is declared
 // Sleep, AcquireSpinLock1169700, kFastSleepLimit1169700: GUESS(low); Sleep is the Win32 import, the acquire helper is the inlined community Lock body
-// a_lock, a_pauseAttempts, Unlock, acquired, attempts, equal, sleeps, threadID: GUESS(low) STANDIN; placeholder names
+// a_lock, a_pauseAttempts, acquired, attempts, equal, sleeps, threadID: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cstdint>
