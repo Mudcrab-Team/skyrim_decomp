@@ -7,6 +7,6 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 #include "BSTHashMapBase_bddec0.h"
 
-// Finds the speed samples loaded for a project name.
+// Finds the speed samples stored under a text key.
 template bool BSTHashMapBase<BSFixedString, BSTSmartPointer<BSSpeedSampleData>>::GetAt(
     const BSFixedString&, BSTSmartPointer<BSSpeedSampleData>&) const;

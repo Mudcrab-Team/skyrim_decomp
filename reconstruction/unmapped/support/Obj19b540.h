@@ -15,7 +15,7 @@
 class EntryHolder19b540
 {
 public:
-    // Drops the reference; the last one marks the entry as queued and hands it to its manager.
+    // Drops the reference; the last one marks the entry as being released and puts it in its manager's queue.
     ~EntryHolder19b540()
     {
         Entry19adc0* const held = entry;
