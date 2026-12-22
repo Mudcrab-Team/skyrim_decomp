@@ -66,8 +66,9 @@ state's funclet RVA when the decoded value is one of them, by community name, or
 lists exactly one call and the funclet leaves exactly one name unbound, that call. A destructor the
 compiler generates for a local is often not in the pack at all; a call from an unwind funclet whose
 decoded target is a function start of the private function table (`SR_FUNCTION_TABLE`, else
-`.local/analysis/functions.jsonl` of the checkout or of the main checkout) binds by position too. A call
-from a catch handler binds the same way: the handler's place in the try-block map ties it to the target's.
+`.local/analysis/functions.jsonl` of the checkout or of the main checkout) binds by position too. A reference
+from a catch handler binds by position only to a target the pack lists: the handler's place in the try-block
+map gives its address in the target. A callee the pack does not list stays unbound there.
 
 5. a compiler-made literal whose name spells its value (`__real@<hex>`, `__xmm@<hex>`, or a narrow
    string `??_C@_0...`): the address the target's own field holds when the image holds exactly those

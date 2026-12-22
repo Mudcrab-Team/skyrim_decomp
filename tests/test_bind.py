@@ -789,6 +789,19 @@ class FuncletTests(unittest.TestCase):
         self.assertEqual((got[fx.BASE]['how'], got[fx.BASE]['from']), ('position', 'funclet'))
         self.assertEqual(symbols[fx.BASE]['rva'], self.externals[fx.BASE])
 
+    def test_unlisted_callee_of_a_catch_handler_stays_unbound(self):
+        # A drafter writes the handler's calls, so a known function start at the position is no evidence for one.
+        self.setup_task([])
+        path = self.root / 'packs' / 'c' / 'pack.json'
+        pack = json.loads(path.read_text())
+        pack['object_lifetimes']['states'] = []
+        path.write_text(json.dumps(pack))
+        with mock.patch.object(bind, 'unwind_actions', return_value=[]), \
+                mock.patch.object(bind, 'function_starts', return_value={DTOR_RVA}):
+            report, symbols = self.run_bind()
+        self.assertIn(DTOR, report['unbound_references'])
+        self.assertNotIn(DTOR, symbols)
+
     def test_lifetime_callee_bound_by_funclet_position(self):
         self.setup_task([hex(DTOR_RVA)], hints={fx.BASE: hex(self.externals[fx.BASE])})
         report, symbols = self.run_bind()
