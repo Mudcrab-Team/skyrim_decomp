@@ -9,6 +9,7 @@
 // 0xd5f9b0 GFxSprite::Functiond5f9b0
 // 0xd60f20 GFxSprite::Functiond60f20
 // 0xd623e0 GFxSprite::Functiond623e0
+// 0xd62c30 GFxSprite::Functiond62c30
 // 0xd62e30 GFxSprite::Functiond62e30
 // 0xd63c50 GFxSprite::Functiond63c50
 // 0xd63cf0 GFxSprite::OnGettingKeyboardFocus
@@ -17,10 +18,12 @@
 // 0xd64780 GFxSprite::Functiond64780
 // 0xd64890 GFxSprite::Functiond64890
 // 0xd656a0 GFxArray::Functiond656a0
+// 0xd658f0 GFxSprite::Functiond658f0
 // 0xd66180 GFxSprite::Functiond66180
 // 0xd66970 GFxSprite::Functiond66970
 // 0xd66a20 GFxSprite::Functiond66a20
 // 0xd66b00 GFxSprite::Functiond66b00
+// 0xd67200 GFxSprite::Functiond67200
 // Adapted bodies: none
 #include "GFxSprite.h"
 
@@ -46,6 +49,10 @@ void Functiond0a7e0(void* a_object);
 void Functiond3b160(void* a_children, void* a_first, void* a_second);
 void Functiond7f720(void* a_context, GFxFactoryResult* a_result, std::uint32_t* a_cid);
 void Functiond63420(void* a_log, const char* a_format, const char* a_name, int a_cid);
+void Functiond634e0(void* a_log, const char* a_format, const char* a_name, const void* a_extra);
+LogContext* Functiond31c90(GFxSprite* a_sprite);
+bool Functiond36040(void* a_self, int a_zero);
+int Functiond35390(GFxSprite* a_sprite, void* a_arg);
 void Functiond652c0(GFxSprite* a_sprite, GFxDisplayObject* a_display, GFxReplacementObject* a_object, void* a_extra);
 void Functiond659a0(GFxSprite* a_sprite, int a_zero);
 void Functiond3a740(void* a_children);
@@ -501,4 +508,73 @@ void GFxSprite::Functiond64890()
             ++i;
         } while (i < count);
     }
+}
+
+void GFxSprite::Functiond658f0()
+{
+    Functiond3aec0(&children, 0);
+    std::uint8_t bits = flags348;
+    bits = static_cast<std::uint8_t>((bits & 0xFDu) | 1u);
+    unk148 = 0;
+    currentFrame = 0;
+    unk0F1 = 0;
+    flags348 = bits;
+    Functiond5dff0(this, 0);
+    Functiond3bd30(&children);
+    movie->flags25E0 |= 0x400u;
+}
+
+bool GFxSprite::Functiond62c30(const void* name, int frameOffset)
+{
+    int frame = -1;
+    if (spriteDef->Slot0D(name, &frame, 0)) {
+        Slot51(frame + frameOffset);
+        return true;
+    }
+    LogContext* log = logD0;
+    if (log == nullptr) {
+        log = Functiond31c90(this);
+    }
+    Functiond634e0(unk18, "Error: %s, MovieImpl::GotoLabeledFrame('%s') unknown label\n", *log->field18, name);
+    return false;
+}
+
+void GFxSprite::Functiond67200(bool b)
+{
+    std::uint32_t flags = flagsE8;
+    flags = b ? (flags | 1u) : (flags & ~1u);
+    flagsE8 = flags;
+    std::uint8_t want = 0;
+    if (b != false || static_cast<std::uint8_t>((movie->flags25E0 >> 0xB) & 1u) == 0) {
+        want = 0;
+    } else {
+        want = 1;
+    }
+    std::uint8_t cur = static_cast<std::uint8_t>((flags >> 3) & 1u);
+    if (want != cur) {
+        flags = want ? (flags | 8u) : (flags & ~8u);
+        flagsE8 = flags;
+        Functiond599d0(this, movie);
+        GFxAux* aux = aux30;
+        if (aux != nullptr && static_cast<std::uint8_t>((aux->flagsE8 >> 3) & 1u) == 0) {
+            Slot4A();
+        }
+    }
+    movie->flags25E0 |= 0x400u;
+}
+
+// 0xd66700 GFxSprite::GASObjectInterface_Func10
+bool GFxSprite::GASObjectInterface_Func10(GASObjectInterface* a_self, void* a_arg2, void* a_arg3, void* a_arg4, void* a_arg5)
+{
+    if (Functiond36040(a_arg3, 0)) {
+        int code = Functiond35390(reinterpret_cast<GFxSprite*>(reinterpret_cast<std::uint8_t*>(a_self) - 0x98), a_arg3);
+        if ((reinterpret_cast<GFxSprite*>(reinterpret_cast<std::uint8_t*>(a_self) - 0x98))->Slot47(code, a_arg4, 0)) {
+            return true;
+        }
+    }
+    if ((reinterpret_cast<GFxSprite*>(reinterpret_cast<std::uint8_t*>(a_self) - 0x98))->movieClip318 == nullptr
+        && Functiond61be0(reinterpret_cast<GFxSprite*>(reinterpret_cast<std::uint8_t*>(a_self) - 0x98)) == nullptr) {
+        return false;
+    }
+    return (reinterpret_cast<GFxSprite*>(reinterpret_cast<std::uint8_t*>(a_self) - 0x98))->movieClip318->objectInterface.Slot0A(a_arg2, a_arg3, a_arg4, a_arg5);
 }
