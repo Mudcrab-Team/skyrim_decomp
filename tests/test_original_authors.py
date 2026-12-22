@@ -22,7 +22,7 @@ class OriginalAuthorsTests(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
-        self.root = Path(tmp.name)
+        self.root, self.next = Path(tmp.name), 0x1000
         self.git(['git', 'init', '-q'])
 
     def git(self, argv):
@@ -32,7 +32,7 @@ class OriginalAuthorsTests(unittest.TestCase):
 
     def land(self, subject, body='', **files):
         for name, text in files.items():
-            path = self.root / dict(a=A, b=B)[name]
+            path = self.root / dict(a=A, b=B, h=A[:-3] + 'h')[name]
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(text, newline='\n')
         self.git(['git', 'add', '-A'])
@@ -55,9 +55,24 @@ class OriginalAuthorsTests(unittest.TestCase):
 
     def test_only_github_accounts_are_named(self):
         for line in ('Co-authored-by: Claude <noreply@anthropic.com>', 'Co-authored-by: someone <someone@example.invalid>',
-                     'Co-authored-by: someone <1+other@users.noreply.github.com>'):
-            self.land('Unit (#5)', line, a=f'// 0x1000 A::F\n// {line}\n')
-        self.assertEqual(self.find(x1000=A), {})
+                     'Co-authored-by: someone <1+other@users.noreply.github.com>', by('real')):
+            self.land('Unit (#5)', line, a=(self.root / A).read_text() + f'// 0x{self.next:x} A::F\n'
+                      if (self.root / A).exists() else f'// 0x{self.next:x} A::F\n')
+            self.next += 1
+        self.assertEqual(self.find(x1000=A, x1001=A, x1002=A, x1003=A), {0x1003: ['real']})
+
+    def test_a_contributors_own_commit_cannot_name_an_author(self):
+        self.land(*pr_bot.squash_message(5, 'real', 1, [0x1000]), a='// 0x1000 A::F\n')
+        main = self.git(['git', 'branch', '--show-current']).strip()
+        self.git(['git', 'checkout', '-q', '-b', 'pr'])
+        self.land(*pr_bot.squash_message(1, 'mallory', 1, [0x1000]))
+        self.git(['git', 'checkout', '-q', main])
+        self.git(['git', 'merge', '-q', '-s', 'ours', '--no-ff', '-m', 'Merge contributor PR #6 from mallory', 'pr'])
+        self.assertEqual(self.find(x1000=A), {0x1000: ['real']})
+
+    def test_an_address_line_in_the_header_counts(self):
+        self.land('Unit (#5)', by('first'), a='#include "A.h"\n', h='// 0x1000 A::F\n')
+        self.assertEqual(self.find(x1000=A), {0x1000: ['first']})
 
 
 if __name__ == '__main__':

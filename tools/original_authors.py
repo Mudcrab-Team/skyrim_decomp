@@ -18,7 +18,8 @@ def find(run, revision, units):
 
     `run(argv)` returns the output of a git command."""
     out = {}
-    for entry in run(['git', 'log', '--reverse', '--format=%s%x00%b%x01', revision]).split('\x01'):
+    # First parents only: a landed PR's own commits are in the history too, and their messages are the contributor's.
+    for entry in run(['git', 'log', '--first-parent', '--reverse', '--format=%s%x00%b%x01', revision]).split('\x01'):
         subject, _, body = entry.strip('\n').partition('\0')
         if named := ACCEPTED.fullmatch(subject):
             names = CO_AUTHOR.findall(body)
@@ -29,17 +30,17 @@ def find(run, revision, units):
     left = {}
     for rva, name in units.items():
         if name and not out.get(rva):
-            left.setdefault(name, set()).add(rva)
-    names = sorted(left)
+            left.setdefault(name.rsplit('.', 1)[0], set()).add(rva)
+    names = [unit + suffix for unit in sorted(left) for suffix in ('.h', '.cpp')]
     for start in range(0, len(names), 200):  # a command line has a size limit
-        added = run(['git', 'log', '--reverse', '-p', '-U0', '--no-renames', '--format=%x01%b%x00', revision,
+        added = run(['git', 'log', '--first-parent', '--reverse', '-p', '-U0', '--no-renames', '--format=%x01%b%x00', revision,
                      '--', *names[start:start + 200]])
         for entry in added.split('\x01')[1:]:
             body, _, patch = entry.partition('\0')
             wanted = ()
             for line in patch.splitlines():
                 if line.startswith('+++ '):
-                    wanted = left.get(line.removeprefix('+++ b/'), ())
+                    wanted = left.get(line.removeprefix('+++ b/').rsplit('.', 1)[0], ())
                 elif wanted and line.startswith('+') and '0x' in line:
                     for rva in wanted & rva_headers.claimed_rvas([line[1:]]):
                         wanted.remove(rva)  # later commits only edit the line

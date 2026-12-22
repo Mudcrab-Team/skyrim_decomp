@@ -7963,6 +7963,7 @@ class Bot:
             return False if prepared else fallback()
 
         task_id = f'pr-bot-{number}-{head[:8]}'
+        credits = None
         for _ in range(3):
             git('fetch', '--quiet', 'origin', 'main')
             main = git('rev-parse', 'origin/main').stdout.decode().strip()
@@ -7983,10 +7984,12 @@ class Bot:
             if todo:
                 # The clean above removed the untracked unit symbol maps the records need.
                 self.rebind_unit_maps(number, head, todo)
+                if credits is None:  # once: a lost race does not change who wrote them
+                    credits = self.credit_args(pr, state, rvas)
                 argv = [sys.executable, 'tools/record.py', '--build', build, '--review', review,
                         '--model', reviewer_model_id(state.get('reviewer')), '--task-id', task_id,
                         '--author', pr['author']['login'], '--records', records, '--root', tree,
-                        *self.drafter_args(number), *self.credit_args(pr, state, todo)]
+                        *self.drafter_args(number), *credits]
                 for r in todo:
                     argv += ['--rva', hex(r)]
                 done = self.run(argv, cwd=tree, timeout=1800, check=False)
