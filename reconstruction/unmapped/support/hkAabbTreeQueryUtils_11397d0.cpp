@@ -1,0 +1,12 @@
+// Source exposure: mixed (the executable's run-time type information; CrashLogger PDB names; through hkArray.h and hkArrayUtil.h, CommonLibSSE-NG declarations; sibling-build symbol names; the pinned image listing).
+// Code origin: written from the pinned image listing; the class and the body are the templates in bshavok/hkAabbTreeQueryUtils.h, instantiated here. The append reads almost like the one in the merged unit unmapped/support/Owner1104ec0_1104ec0 (0x1104ec0); no record says it was taken from there.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Recipe: reconstruction/recipes/msvc-19.00.23918-o2.json
+// 0x11397d0 hkAabbTreeQueryUtils<hkAabbTreeData::hkAabbTreeAabb16, unsigned short>::AllHitsNodeCollector::Slot01
+// CI hash: 0x11397d0 ?Slot01@AllHitsNodeCollector@?$hkAabbTreeQueryUtils@UhkAabbTreeAabb16@hkAabbTreeData@@G@@UEAAMPEBUNode@2@@Z
+// Adapted bodies: none
+#include "hkAabbTreeQueryUtils_11397d0.h"
+
+// Appends the node to the caller's array, growing it first when it is full. Always returns 1.
+template float hkAabbTreeQueryUtils<hkAabbTreeData::hkAabbTreeAabb16, std::uint16_t>::AllHitsNodeCollector::Slot01(
+    const hkAabbTreeQueryUtils<hkAabbTreeData::hkAabbTreeAabb16, std::uint16_t>::Node* a_node);
