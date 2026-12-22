@@ -1,11 +1,13 @@
-// Source exposure: mixed (names and declarations from community headers; pinned-image observations).
+// Source exposure: mixed (names and declarations from community headers; pinned-image observations; CrashLogger PDB names).
 // Code origin: original; target observations and community/PDB declarations
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // MagicTarget: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // MagicTarget::GetTargetStatsObject, MagicTarget::IsInvulnerable, MagicTarget::MagicTargetIsActor, MagicTarget::GetActiveEffectList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MagicTarget::sub_140552840: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESObjectREFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ActiveEffect, EffectNode, EffectVisitor, Sub140552840Visitor, unknown08: GUESS(low)
+// ActiveEffect, EffectNode, EffectVisitor, Sub140552840Visitor, MagicTarget::unk08, MagicTarget::unk10: GUESS(low)
+// MagicTarget::ForEachActiveEffectVisitor: EXE_RTTI
+// MagicTarget::ForEachActiveEffectVisitor::Accept: CRASHLOGGER_PDB(59818@2026.10.24); the return type is a guess
 #pragma once
 
 #include <cstdint>
@@ -30,6 +32,14 @@ public:
 class MagicTarget
 {
 public:
+    // Base of the functors that walk the active effects.
+    class ForEachActiveEffectVisitor
+    {
+    public:
+        virtual ~ForEachActiveEffectVisitor() {}                   // 00
+        virtual std::uint32_t Accept(ActiveEffect* a_effect) = 0;  // 01
+    };
+
     virtual ~MagicTarget();
     virtual bool AddTarget(void*);
     virtual TESObjectREFR* GetTargetStatsObject();  // compared: 0x17ee10
@@ -41,9 +51,8 @@ public:
 
     void sub_140552840(void* arg1, const std::uint32_t& arg2, void* arg3, void* arg4, std::uint32_t arg5);
 
-    // TODO members: replace part of the padding with the members the bodies read,
-    // keeping every offset and the size check true.
-    std::uint8_t unknown08[0x10];  // 08
+    std::uint64_t unk08;  // 08
+    std::uint64_t unk10;  // 10
 };
 static_assert(sizeof(MagicTarget) == 0x18, "MagicTarget size");
 
