@@ -24,7 +24,7 @@ extern "C" __declspec(dllimport) std::int32_t __stdcall SetThreadPriority(void* 
 class Ownereaedf0
 {
 public:
-    // When the level differs from the current one, maps the level 0 to 6 to a thread priority and passes it to the thread; the level is stored only when that call succeeds. Returns false for a level outside 0 to 6 or when the call fails, otherwise true (also when the level is unchanged).
+    // Returns true at once when the level equals the current one, whatever its value. Otherwise maps the level 0 to 6 to a thread priority and passes it to the thread, storing the level only when that call succeeds; returns false for a level outside 0 to 6 or when the call fails, otherwise true.
     bool Functioneaedf0(std::int32_t a_level);
 
     std::uint64_t unk00[4];

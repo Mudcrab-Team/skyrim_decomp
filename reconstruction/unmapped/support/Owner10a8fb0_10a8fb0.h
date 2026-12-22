@@ -16,18 +16,18 @@ public:
     // Not reconstructed here; guess: sets the block from the given data pointer and count. Called at 0x10aa420.
     void Callee10aa420(void* a_data, std::int32_t a_count);
 
-    void*         data00;
-    std::int32_t  count08;
-    std::int32_t  unk0C;
-    std::uint64_t unk10[2];
+    void*         data00;  // 00
+    std::int32_t  count08;  // 08
+    std::int32_t  unk0C;  // 0C
+    std::uint64_t unk10[2];  // 10
 };
 
 // guess: one element of an array; only what the code uses is declared.
 class Slot10a8fb0
 {
 public:
-    std::uint64_t unk00[8];
-    Block10a8fb0  block40;
+    std::uint64_t unk00[8];  // 00
+    Block10a8fb0  block40;  // 40
 };
 
 class Owner10a8fb0
@@ -37,9 +37,9 @@ public:
     // with the data pointer and count of the slot at the same index of the source.
     void Function10a8fb0(const Owner10a8fb0* a_source);  // compared: 0x10a8fb0
 
-    std::uint64_t unk00[21];
-    Slot10a8fb0*  slotsA8;
-    std::uint64_t unkB0[4];
-    Slot10a8fb0*  slotsD0;
-    std::int32_t  slotCountD8;
+    std::uint64_t unk00[21];  // 00
+    Slot10a8fb0*  slotsA8;  // A8
+    std::uint64_t unkB0[4];  // B0
+    Slot10a8fb0*  slotsD0;  // D0
+    std::int32_t  slotCountD8;  // D8
 };
