@@ -7045,7 +7045,7 @@
     },
     {
       "rva": 10661360,
-      "size": 15,
+      "size": 81,
       "extent_source": "local-function-table",
       "window": true
     },

@@ -7,7 +7,7 @@
   "comparator_sha256": "a9bc14136d2f69195e5062cf3a2652b8caf1b948b2cf9ae57d94502978828b55",
   "normalizer_sha256": "6552c9b81d09ab60bf2d4e744023cdb299f3beffb4c9044f8f51b2aa8b5d9975",
   "inventory_sha256": "7b44c3a6c03230674a97640447371c3aaa389e22d0c6b6a590a9eeba8520ae2c",
-  "offered_inventory_sha256": "ef85eb68caf9a70e1bade839f056057368db4620e51f38e866d3e9665396220c",
+  "offered_inventory_sha256": "c164478f993b55e6259a935109be9650a22e8da1ee8b1646e39275e0b7ea6df5",
   "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
   "recipe_sha256": {
     "reconstruction/recipes/msvc-19.00.23918-o2-fpfast-gs-reconstruction.json": "a54815c479a9400c976315a1499c808bc0cf77c3e3b01deaa537f2ccc0bc5996",
@@ -134,7 +134,7 @@
     },
     {
       "path": "data/target-hashes/sse-steam-1-7-104-part-010.thb",
-      "sha256": "571065ccff4ca23aab775fd7f9852595fbfad1e2a38893d71b70a8c8a2612406",
+      "sha256": "eadd106233ea0d8cc7eff68421b2dfb40bda85e8b4b922460f176aa1795a0e8c",
       "count": 5361
     },
     {
