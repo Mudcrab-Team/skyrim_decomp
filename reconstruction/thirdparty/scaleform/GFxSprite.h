@@ -605,6 +605,7 @@ public:
     void          Functiond66b00(GFxRefCounted** source);
     void          Functiond64780();
     void          Functiond64890();
+    void          Functiond651f0(GFxDisplayObject* a_display, void* a_extra);
     void          Functiond658f0();
     void          Functiond67200(bool b);
     static bool   GASObjectInterface_Func10(GASObjectInterface* a_self, void* a_arg2, void* a_arg3, void* a_arg4, void* a_arg5);

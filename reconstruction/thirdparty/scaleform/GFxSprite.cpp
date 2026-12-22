@@ -578,3 +578,25 @@ bool GFxSprite::GASObjectInterface_Func10(GASObjectInterface* a_self, void* a_ar
     }
     return (reinterpret_cast<GFxSprite*>(reinterpret_cast<std::uint8_t*>(a_self) - 0x98))->movieClip318->objectInterface.Slot0A(a_arg2, a_arg3, a_arg4, a_arg5);
 }
+
+// 0xd651f0 GFxSprite::Functiond651f0
+void GFxSprite::Functiond651f0(GFxDisplayObject* a_display, void* a_extra)
+{
+    std::uint32_t cid = a_display->cid58;
+    GFxFactoryResult result;
+    Functiond7f720(unkC8, &result, &cid);
+    if (result.factory == nullptr) {
+        std::uint32_t maskedCid = a_display->cid58 & 0xffff;
+        LogContext* log = logD0;
+        if (log == nullptr) {
+            log = Functiond31c90(this);
+        }
+        Functiond63420(unk18, "%s, Sprite::ReplaceDisplayObject(): unknown cid = %d\n", *log->field18, maskedCid);
+    } else {
+        cid = a_display->cid58;
+        GFxReplacementObject* replacement = result.factory->Slot09(this, &cid, result.extra);
+        Functiond652c0(this, a_display, replacement, a_extra);
+        replacement->field28 = currentFrame;
+        Functioncf3270(replacement);
+    }
+}
