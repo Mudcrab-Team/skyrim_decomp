@@ -19,6 +19,7 @@
 // 0xd64890 GFxSprite::Functiond64890
 // 0xd656a0 GFxArray::Functiond656a0
 // 0xd66180 GFxSprite::Functiond66180
+// 0xd66700 GFxSprite::GASObjectInterface_Func10
 // 0xd66970 GFxSprite::Functiond66970
 // 0xd66a20 GFxSprite::Functiond66a20
 // 0xd66b00 GFxSprite::Functiond66b00
@@ -523,7 +524,6 @@ bool GFxSprite::Functiond62c30(const void* name, int frameOffset)
     return false;
 }
 
-// 0xd66700 GFxSprite::GASObjectInterface_Func10
 bool GFxSprite::GASObjectInterface_Func10(GASObjectInterface* a_self, void* a_arg2, void* a_arg3, void* a_arg4, void* a_arg5)
 {
     if (Functiond36040(a_arg3, 0)) {
