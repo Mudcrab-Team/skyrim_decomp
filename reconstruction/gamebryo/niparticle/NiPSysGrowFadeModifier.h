@@ -1,10 +1,14 @@
-// Source exposure: mixed (pinned image and cited public declarations).
+// Source exposure: mixed (pinned image; CommonLibSSE-NG and Address Library declarations as cited; CrashLogger PDB layouts).
 // Code origin: original reconstruction using the cited names and partial base declarations.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiPSysGrowFadeModifier: GUESS(low)
 // Class spelling follows the qualified Address Library names.
 // NiPSysGrowFadeModifier::~NiPSysGrowFadeModifier: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // NiPSysModifier: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPSysGrowFadeModifier::Update, a_time, a_particleData, a_position, a_radii, a_rotation: GUESS(medium); the override of the base's slot 25, with the name and parameters that CommonLibSSE-NG gives NiPSysModifier::Update
+// growTime, growGeneration, fadeTime, fadeGeneration, baseScale, unk36, unk3E, unk44: GUESS(low); named for what Update does with them, or by offset
+// fade, grow, i, info, range, remaining, scale, size: GUESS(low); placeholder names
+// g_minParticleSize1a60758: GUESS(low); lower bound for a particle size, read from the image and not defined in this repository
 #pragma once
 
 #include <cstdint>
@@ -17,7 +21,20 @@ public:
     NiPSysGrowFadeModifier();
     ~NiPSysGrowFadeModifier() override = default;
 
+    // Sets each live particle's size from its age and remaining life: it grows in over growTime and fades out over fadeTime, within its own generation, then scales by baseScale.
+    bool Update(float a_time, NiPSysData* a_particleData, NiPoint3* a_position, NiPoint3* a_radii, NiColorA* a_rotation) override;  // 25
+
 private:
-    std::uint8_t padding30[0x18];
+    float growTime;                 // 30
+    std::uint16_t growGeneration;   // 34
+    std::uint16_t unk36;            // 36
+    float fadeTime;                 // 38
+    std::uint16_t fadeGeneration;   // 3C
+    std::uint16_t unk3E;            // 3E
+    float baseScale;                // 40
+    std::uint32_t unk44;            // 44
 };
 static_assert(sizeof(NiPSysGrowFadeModifier) == 0x48, "measured allocation size");
+
+// guess: the smallest size Update gives a particle; a constant of the image that no unit defines yet.
+extern const float g_minParticleSize1a60758;

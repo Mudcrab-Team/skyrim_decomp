@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; unmapped/support/Inner1410540.h for the part of the element its constructor sets up).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: Stamped as a twin of 0x13ced80 (unmapped/support/Owner13ced80_13ced80): source copied, names replaced by placeholders, and the values that differ set to this function's.
 // 0x14104e0 Owner14104e0::Function14104e0
@@ -14,7 +14,7 @@ void Owner14104e0::Function14104e0()
     Element14104e0* const where = last;
     if (end != where) {
         std::memset(where, 0, sizeof(Element14104e0));
-        Callee1410540(where);
+        Callee1410540(&where->inner);
         ++last;
         return;
     }

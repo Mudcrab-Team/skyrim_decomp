@@ -1,9 +1,38 @@
-// Source exposure: mixed (pinned image and cited public declarations).
+// Source exposure: mixed (pinned image; CommonLibSSE-NG and Address Library declarations as cited; CrashLogger PDB layouts).
 // Code origin: original reconstruction using the cited names and partial base declarations.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0xfb1b90 NiPSysGrowFadeModifier::dtor
+// 0xfb19b0 NiPSysGrowFadeModifier::Update
 // Adapted bodies: none
+// Recipe: reconstruction/recipes/o2-fpfast.json
+#include <cstddef>
+
+#include "../nianimation/BSParentVelocityModifier_1001e10.h"
 #include "NiPSysGrowFadeModifier.h"
 
 // Emit the virtual deleting destructor with the class constructor.
 NiPSysGrowFadeModifier::NiPSysGrowFadeModifier() = default;
+
+// Sets each live particle's size from its age and remaining life: it grows in over growTime and fades out
+// over fadeTime, within its own generation, then scales by baseScale and keeps a lower bound.
+bool NiPSysGrowFadeModifier::Update(float a_time, NiPSysData* a_particleData, NiPoint3* a_position, NiPoint3* a_radii, NiColorA* a_rotation)
+{
+    float range = 1.0f - baseScale;
+    for (std::uint16_t i = 0; i < a_particleData->numVertices; ++i) {
+        // guess: unk18 is the particle's generation
+        NiParticleInfo& info = a_particleData->particleInfo[i];
+        float grow = 1.0f;
+        if (info.unk18 == growGeneration && info.age < growTime && growTime != 0.0f) {
+            grow = info.age / growTime;
+        }
+        float remaining = info.lifespan - info.age;
+        float fade = 1.0f;
+        if (info.unk18 == fadeGeneration && remaining < fadeTime && fadeTime != 0.0f) {
+            fade = remaining / fadeTime;
+        }
+        float scale = fade < grow ? fade : grow;
+        float size = scale * range + baseScale;
+        a_particleData->sizes[i] = size > g_minParticleSize1a60758 ? size : g_minParticleSize1a60758;
+    }
+    return true;
+}

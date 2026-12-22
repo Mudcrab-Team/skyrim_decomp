@@ -1,8 +1,8 @@
-// Source exposure: mixed (CrashLogger PDB names and sizes; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names and sizes; the pinned image listing; the FNV and F3 sibling sources the Sibling source lines name).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSParentVelocityModifier, NiPSysData: EXE_RTTI
-// NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z, NiParticleInfo, NiParticleInfo::velocity, NiPSysData::particleInfo: CRASHLOGGER_PDB(59818@2026.10.24)
+// NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z, NiParticleInfo, NiParticleInfo::velocity, NiParticleInfo::age, NiParticleInfo::lifespan, NiParticleInfo::lastUpdate, NiParticleInfo::unk18, NiParticleInfo::unk1A, NiParticleInfo::unk1C, NiPSysData::particleInfo, NiPSysData::sizes, NiPSysData::numVertices: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSParentVelocityModifier::ApplyParentVelocity, parentVelocity, positionScale, NiPoint3::operator-=, NiPoint3::operator*, unk*: GUESS(low)
 // NiParticleInfo size: CRASHLOGGER_PDB(59818@2026.10.24); 0x20 bytes, as in the generated layout
 // Adapted bodies: none known. The origin check reports NiPoint3::operator* as similar to CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiPoint3.cpp:43 (MIT) and momusdigital/fnv_decomp@2b07cb3e src/bsshader/bsshaderlightingproperty.cpp:48 (CC0-1.0) and momusdigital/f3_decomp@f5bac1b5 src/bsshader/bsshaderlightingproperty.cpp:417 (CC0-1.0), and NiPoint3::operator-= as similar to CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiPoint3.cpp:66 (MIT) and momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nicollision/nihalfspacebv.cpp:176 (CC0-1.0) and momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_005c0000_o2.cpp:25372 (CC0-1.0); those files were not opened while drafting, nothing was adapted from them, and the bodies were written from the pinned image listing.
@@ -13,6 +13,7 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/bsshaderlightingproperty.cpp:417 resembles NiPoint3::operator-= and NiPoint3::operator* (found by the author's similarity scan after drafting; the body was not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
+#include <cstddef>
 #include <cstdint>
 
 class NiPoint3
@@ -45,18 +46,46 @@ struct NiParticleInfo
     // 00
     NiPoint3 velocity;
     // 0C
-    std::uint8_t unk0C[0x14];
+    float age;
+    // 10
+    float lifespan;
+    // 14
+    float lastUpdate;
+    // 18
+    std::uint16_t unk18;
+    // 1A
+    std::uint16_t unk1A;
+    // 1C
+    std::uint32_t unk1C;
 };
 static_assert(sizeof(NiParticleInfo) == 0x20, "particle record size per the CrashLogger layout");
+static_assert(offsetof(NiParticleInfo, age) == 0x0C, "NiParticleInfo::age offset");
+static_assert(offsetof(NiParticleInfo, lifespan) == 0x10, "NiParticleInfo::lifespan offset");
+static_assert(offsetof(NiParticleInfo, lastUpdate) == 0x14, "NiParticleInfo::lastUpdate offset");
+static_assert(offsetof(NiParticleInfo, unk18) == 0x18, "NiParticleInfo::unk18 offset");
+static_assert(offsetof(NiParticleInfo, unk1A) == 0x1A, "NiParticleInfo::unk1A offset");
+static_assert(offsetof(NiParticleInfo, unk1C) == 0x1C, "NiParticleInfo::unk1C offset");
 
+// In the CrashLogger layout, sizes and numVertices belong to the base NiParticlesData.
 class NiPSysData
 {
 public:
     // 00
-    std::uint8_t unk00[0x90];
+    std::uint8_t unk00[0x48];
+    // 48
+    float* sizes;
+    // 50
+    std::uint8_t unk50[0x2C];
+    // 7C
+    std::uint16_t numVertices;
+    // 7E
+    std::uint8_t unk7E[0x12];
     // 90
     NiParticleInfo* particleInfo;
 };
+static_assert(offsetof(NiPSysData, sizes) == 0x48, "NiPSysData::sizes offset");
+static_assert(offsetof(NiPSysData, numVertices) == 0x7C, "NiPSysData::numVertices offset");
+static_assert(offsetof(NiPSysData, particleInfo) == 0x90, "NiPSysData::particleInfo offset");
 
 class BSParentVelocityModifier
 {

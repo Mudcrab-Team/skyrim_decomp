@@ -1,15 +1,21 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; unmapped/support/Inner1410540.h for the part of the element its constructor sets up).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: Stamped as a twin of 0x13ced80 (unmapped/support/Owner13ced80_13ced80): source copied, names replaced by placeholders, and the values that differ set to this function's.
-// Owner1410480, Owner1410480::Function1410480, Owner1410480::unk00, Owner1410480::last, Owner1410480::end, Element1410480, Element1410480::unk00, Callee1410540, Callee140f910, a_owner, a_element, a_where: GUESS(low) STANDIN; the owner looks like a vector of large elements, neither class is identified, only what the code uses is declared
+// Owner1410480, Owner1410480::Function1410480, Owner1410480::unk00, Owner1410480::last, Owner1410480::end, Element1410480, Callee140f910, a_owner, a_where: GUESS(low) STANDIN; the owner looks like a vector of large elements, neither class is identified, only what the code uses is declared
+// Inner1410540, Callee1410540: from unmapped/support/Inner1410540.h, labelled there
+// Element1410480::inner, Element1410480::unk928: GUESS(low); placeholder names, by offset
+// where: GUESS(low) STANDIN; placeholder names
 #pragma once
+
+#include "Inner1410540.h"
 
 #include <cstdint>
 
-// One element of the vector; only its size is known.
+// One element of the vector; the shared part that the setup callee writes comes first, then the tail that differs between the two elements.
 struct Element1410480
 {
-    std::uint64_t unk00[301];  // 00
+    Inner1410540 inner;  // 00
+    std::uint64_t unk928[8];  // 928
 };
 static_assert(sizeof(Element1410480) == 2408, "element size");
 
@@ -25,5 +31,4 @@ public:
     Element1410480* end;    // 10
 };
 
-void Callee1410540(Element1410480* a_element);                    // callee at 0x1410540, not reconstructed here
 void Callee140f910(Owner1410480* a_owner, Element1410480* a_where);  // callee at 0x140f910, not reconstructed here
