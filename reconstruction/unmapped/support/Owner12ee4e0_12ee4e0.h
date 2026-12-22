@@ -32,6 +32,6 @@ void Callee1378420(void* a_memory, Owner12ee4e0* a_owner, void* a_first, void* a
 class Owner12ee4e0
 {
 public:
-    // Gets a block from the allocator and hands it, this object and the arguments on to the callee that builds the object in it.
+    // Gets a block from the allocator and hands it, this object, the first word of each data argument and the other arguments on to the callee that builds the object in it.
     void Function12ee4e0(DataA12ee4e0* a_arg1, DataB12ee4e0* a_arg2, std::uint64_t a_arg3, std::uint64_t a_arg4);  // compared: 0x12ee4e0
 };

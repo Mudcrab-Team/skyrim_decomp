@@ -16,11 +16,11 @@ bool Owner12165e0::Function12165e0(std::uint32_t (*a_getIndex)(std::uint64_t* a_
         }
         std::uint64_t* entries = a_list->items;
         const std::uint32_t index = a_getIndex(&entries[i]);
-        std::uint64_t* items = storage.inlineItems;
+        std::uint64_t* slots = storage.inlineItems;
         if (capacityAndFlags >= 0) {
-            items = storage.heap;
+            slots = storage.heap;
         }
-        result = a_apply(items + index);
+        result = a_apply(slots + index);
     }
     return result == 1;
 }

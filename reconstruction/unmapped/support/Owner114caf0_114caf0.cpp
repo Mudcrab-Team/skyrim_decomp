@@ -15,11 +15,11 @@ void Owner114caf0::Function114caf0(std::int32_t a_key)
         return;
     }
     do {
-        Node114caf0* next = node->next;
+        Node114caf0* following = node->next;
         if (node->key50 == a_key) {
             Function1147d10(node);
         }
-        node = next;
+        node = following;
     } while (node);
     flag109 = 0;
 }

@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: Stamped as a twin of 0x12163d0 (unmapped/support/Owner12163d0_12163d0): source copied, names replaced by placeholders, and the values that differ set to this function's.
 // Owner12165e0, Owner12165e0::Function12165e0, Owner12165e0::unk00, Owner12165e0::unk14, Owner12165e0::capacityAndFlags, Owner12165e0::storage, Owner12165e0::heap, Owner12165e0::inlineItems, List12165e0, List12165e0::unk00, List12165e0::items, List12165e0::unk10, List12165e0::count: GUESS(low) STANDIN; classes unknown, only what the code uses is declared
-// a_apply, a_getIndex, entries, i, index, result: GUESS(low) STANDIN; placeholder names
+// a_apply, a_entry, a_getIndex, a_item, a_list, entries, i, index, result, slots: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cstdint>

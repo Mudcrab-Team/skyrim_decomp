@@ -3,7 +3,7 @@
 // Code origin: original, from the pinned image listing.
 // Owner114caf0, Node114caf0, Owner114caf0::Function114caf0, Owner114caf0::Function1147d10: GUESS(low); owner of a list of nodes keyed by an integer
 // Node114caf0::next, Node114caf0::unk08, Node114caf0::key50, Owner114caf0::unk00, Owner114caf0::head30, Owner114caf0::unk38, Owner114caf0::flag109: GUESS(low)
-// a_key, a_node, node: GUESS(low) STANDIN; placeholder names
+// a_key, a_node, following, node: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cstddef>
