@@ -15,7 +15,7 @@
 
 class TESObjectREFR;
 
-// Partial layout: only the pointer members the reconstructed bodies read.
+// Partial layout: only the members the reconstructed bodies read.
 class TargetEffect
 {
 public:

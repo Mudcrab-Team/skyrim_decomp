@@ -14,7 +14,7 @@ FlameProjectile::FlameProjectile() { formType=static_cast<FormType>(0x43); timer
 void FlameProjectile::LoadGame(BGSLoadFormBuffer* a_buf) { Projectile::LoadGame(a_buf); BGSLoadGameBuffer_LoadDataEndian(a_buf,&timers.expirationTimer,4,4); return BGSLoadGameBuffer_LoadDataEndian(a_buf,&timers.coneAngle,4,4); }
 void FlameProjectile::SaveGame(BGSSaveFormBuffer* a_buf) { Projectile::SaveGame(a_buf); BGSSaveGameBuffer_SaveDataEndian(a_buf,&timers.expirationTimer,4,4,0); BGSSaveGameBuffer_SaveDataEndian(a_buf,&timers.coneAngle,4,4,0); }
 std::uint8_t FlameProjectile::Slot164() const { return 1; }
-// Stop the projectile's node when it has a shooter and loaded 3D, then run the follow-up helper.
+// With a shooter and loaded 3D, pass a zero vector to the node (guess: to stop it), then run the follow-up helper.
 void FlameProjectile::sub_14073F8F0()
 {
     if (shooter != 0 && Get3D2() != nullptr) {

@@ -34,7 +34,7 @@ public:
 
 class TESObjectLAND : public TESForm, public TESChildCell {
 public:
-    // A partial view of LoadedLandData; CrashLogger gives the same size, 0x49d0.
+    // A partial view of LoadedLandData; CrashLogger has two types of this name, of 0x49d0 and 0x49b0 bytes.
     struct LoadedLandData {
         std::uint8_t    unk00[0x1230];
         std::uint8_t    percents[4][289][6];        // 1230; six slots per vertex, the compared bodies use the first five

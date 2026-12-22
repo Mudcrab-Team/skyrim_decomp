@@ -1,6 +1,6 @@
 // Source exposure: mixed (CommonLibSSE-NG names and declarations; base classes and sizes from the image's run-time type information and the pinned image listing; CrashLogger PDB names).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: original reconstruction from the pinned image listing; the class and its three slots are declared as in the community headers
+// Code origin: original reconstruction from the pinned image listing; the class and its four virtual slots are declared as in the community headers
 // BGSSaveGameBuffer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // BGSSaveGameBuffer::GetActor, BGSSaveGameBuffer::GetForm, BGSSaveGameBuffer::GetReference: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor, TESForm, TESObjectREFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -198,12 +198,11 @@ struct SaveRecord
 class BGSSaveGameBuffer
 {
 public:
-    virtual Actor* GetActor();  // compared: 0x63a2e0
+    virtual ~BGSSaveGameBuffer();  // compared: 0x63a250 (scalar deleting destructor)
     virtual TESForm* GetForm();  // compared: 0x63a2f0
     virtual TESObjectREFR* GetReference();  // compared: 0x63a300
+    virtual Actor* GetActor();  // compared: 0x63a2e0
 
-    // 0x63a250 BGSSaveGameBuffer::dtor_deleting
-    virtual ~BGSSaveGameBuffer();
     // 0x639f80 BGSSaveGameBuffer::SaveBlock16
     void SaveBlock16();
     // callee at 0x63a070
