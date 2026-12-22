@@ -6,7 +6,7 @@
 // CI hash: 0x5798e0 ?Function5798e0@Owner5798e0@@SAHHHH@Z
 #include "Owner5798e0_5798e0.h"
 
-#include <cstdlib>
+#include <cmath>
 
 // guess: compares three absolute differences built from the arguments and returns the first
 // argument when its difference is the smallest, otherwise the second or third one.
