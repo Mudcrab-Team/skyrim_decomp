@@ -2,6 +2,7 @@
 import contextlib
 import io
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -1583,6 +1584,9 @@ class PoolTests(WorkDir):
         self.assertEqual(bot.retry_records(state), [7])
         self.assertEqual(seen, [(head, [0x10], True)])
         self.assertEqual(bot.retry_records(state), [])
+        pauses = mock.patch.object(pr_bot, 'RECORD_RETRY_EVERY', 0)  # no pause between the retries below
+        pauses.start()
+        self.addCleanup(pauses.stop)
         failing = pr_bot.State(state, 11, 'f' * 40)
         failing.set('merged', True)
         failing.set('records', '/r')
@@ -1851,6 +1855,7 @@ class PoolTests(WorkDir):
                                                                        verdicts={'0x20': 'matched'})).items():
             second.set(key, value)
         (self.work / 'tree-2/.local/tasks/prbot-8-dddddddd-0').mkdir(parents=True)
+        os.utime(second.path, (time.time() - 60,) * 2)  # the newest is looked at first, and that is the busy one
         record = bot.record
 
         def frees(pr, st, rvas):
@@ -1878,7 +1883,58 @@ class PoolTests(WorkDir):
         with mock.patch.object(pr_bot, 'merged_unrecorded', return_value=[(21, head, [0x10])]):
             state.set('recorded', True)
             self.assertEqual(bot.retry_records(self.work / 'state'), [])
+        with mock.patch.object(pr_bot, 'merged_uncommented', return_value=[(22, 'b' * 40, 'final', True)]):
+            pr_bot.State(self.work / 'state', 22, 'b' * 40).set('commented', True)
+            self.assertEqual(bot.retry_comments(self.work / 'state'), [])
         self.assertEqual(beside, [])
+
+    def test_a_retry_that_keeps_failing_pauses_longer_each_time(self):
+        self.approved(21, 'a', merged=True)
+        bot, clock, tried = FakeBot(self.work), [time.time()], []
+        bot.gh_json = lambda *a: dict(number=21, headRefOid='z', author=dict(login='x'))
+        bot.republish_rows = lambda rvas: []
+        bot.say = lambda *a, **k: None
+
+        def record(*_):
+            tried.append(clock[0])
+            raise pr_bot.Stop('no')
+        bot.record = record
+        with mock.patch.object(pr_bot.time, 'time', lambda: clock[0]):
+            for _ in range(12 * 6):  # twelve hours of passes, one every ten minutes
+                bot.for_slot(1).retry_records(self.work / 'state')
+                clock[0] += pr_bot.RECORD_RETRY_EVERY
+            pauses = [round((b - a) / 60) for a, b in zip(tried, tried[1:])]
+            self.assertEqual(pauses, [10, 20, 40, 80, 160, 240])
+            clock[0] += pr_bot.RECORD_RETRY_MAX
+            bot.record = lambda pr, st, rvas: st.set('recorded', True)
+            self.assertEqual(bot.for_slot(2).retry_records(self.work / 'state'), [21])
+        self.assertEqual(bot.record_waits, {})
+
+    def test_a_retry_uses_a_free_tree_that_has_the_tasks_too(self):
+        _, head = self.approved(21, 'a', merged=True)
+        for tree in ('tree-1', 'tree-merge'):
+            (self.work / tree / '.local/tasks/prbot-21-aaaaaaaa-0').mkdir(parents=True)
+        bot, used = FakeBot(self.work), []
+        bot.gh_json = lambda *a: dict(number=21, headRefOid='z', author=dict(login='x'))
+        bot.republish_rows = lambda rvas: []
+        bot.rebind_unit_maps = lambda *a: None
+        bot.record = lambda pr, st, rvas: (used.append(bot.for_slot('merge').tree_lock()._is_owned()),
+                                           st.set('recorded', True))
+        held, release = threading.Event(), threading.Event()
+
+        def worker():
+            with bot.for_slot(1).tree_lock():
+                held.set()
+                release.wait(10)
+        thread = threading.Thread(target=worker)
+        thread.start()
+        held.wait(5)
+        try:
+            self.assertEqual(bot.retry_records(self.work / 'state'), [21])
+        finally:
+            release.set()
+            thread.join()
+        self.assertEqual(used, [True])
 
     def test_a_retry_binds_a_dropped_unit_map_again_in_the_tree_that_holds_the_tasks(self):
         bot = FakeBot(self.work)
