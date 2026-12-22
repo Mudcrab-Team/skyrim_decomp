@@ -11,6 +11,6 @@
 #include "FixedVector_139e5c0.h"
 
 // The merged FreeFunction_14043f0.h calls the heap pointers of this class data and inlinePtr.
-// Returns the last element, wherever the vector keeps its elements. The function that adds an element (0x13e9750)
+// Returns the last element, wherever the vector keeps its elements. The function that fills the vector (0x13e9750)
 // goes to the heap after 18 of them.
 std::uint32_t* FixedVector_Back_14044e0(FixedVector<std::uint32_t, 18>* a_vector);  // compared: 0x14044e0

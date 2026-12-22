@@ -1,4 +1,4 @@
-// Source exposure: mixed (CrashLogger PDB names; community declarations, through the included header; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; run-time type information of the image; community declarations, through the included header; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing, following the merged unit bsscript/FreeFunction_7a6960
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x121abd0 AutoRegisterPathing_121abd0::Create

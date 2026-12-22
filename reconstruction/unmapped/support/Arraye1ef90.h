@@ -1,5 +1,5 @@
 // Source exposure: mixed (community names and declarations, partly through the included merged headers; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; the array, its reserve and its policy come from the merged header of 0xe1ee70.
+// Code origin: reconstruction from the pinned image listing; a twin of 0xd3b7b0 (unmapped/support/Arrayd3b7b0.cpp); the array, its reserve and its policy come from the merged header of 0xe1ee70.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Arraye1ef90, Slote1ef90, Arraye1ef90::Resize, Arraye1ef90::ResizeNoConstruct, DestructArray, ConstructArray, object: STANDIN GUESS(low); the element's class is not known
 // heapAddr, newSize, oldSize: GUESS(low)

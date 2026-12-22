@@ -1,5 +1,5 @@
 // Source exposure: mixed (sibling game-code names of the included merged header; the pinned image listing).
-// Code origin: reconstruction from the pinned image listing; a twin of 0x29e060 (unmapped/support/FreeFunction_29e060.cpp)
+// Code origin: reconstruction from the pinned image listing; a twin of 0x29e060 (unmapped/support/FreeFunction_29e060.cpp, pull request 3682)
 // SPDX-License-Identifier: CC0-1.0
 // BSTArray, BSTArrayHeapAllocator, ReferenceCountedPerk, ConstructDefaultItems, ArrayAlloc_ce0cd0, ArrayRealloc_ce0d50: declared and labelled in the included merged headers
 // Resize_39ab20, Array39ab20, size: GUESS(low)

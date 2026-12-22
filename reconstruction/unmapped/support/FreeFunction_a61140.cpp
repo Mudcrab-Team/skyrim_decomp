@@ -1,9 +1,9 @@
 // Source exposure: mixed (the pinned image listing; shared headers).
-// Code origin: reconstruction from the pinned image listing; a twin of 0xa08fb0 (unmapped/support/FreeFunction_a08fb0.cpp)
+// Code origin: reconstruction from the pinned image listing; a twin of 0xa08fb0 (unmapped/support/FreeFunction_a08fb0.cpp, pull request 3682)
 // SPDX-License-Identifier: CC0-1.0
 // 0xa61140 Functiona61140
 // CI hash: 0xa61140 ?Functiona61140@@YAXXZ
-// Adapted bodies: the compared body, the same as that of its twin 0xa08fb0 (unmapped/support/FreeFunction_a08fb0.cpp)
+// Adapted bodies: the compared body, the same as that of its twin 0xa08fb0 (unmapped/support/FreeFunction_a08fb0.cpp, pull request 3682)
 #include "FreeFunction_a61140.h"
 #include "../../bscore/AutoMemContext.h"
 

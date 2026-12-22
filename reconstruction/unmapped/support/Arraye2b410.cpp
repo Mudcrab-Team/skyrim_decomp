@@ -4,6 +4,8 @@
 // 0xe2b410 Arraye2b410::Reserve
 // CI hash: 0xe2b410 ?Reserve@Arraye2b410@@QEAAXPEBX_K@Z
 // Adapted bodies: Arraye2b410::Reserve is adapted from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GArrayDataBase.h:46 to 80 (GArrayDataBase::Reserve, MIT), by way of the matched twin reconstruction/thirdparty/scaleform/Arrayd99140.cpp (the same body; the size and the descriptor id differ). The allocation calls use the heap declaration in reconstruction/unmapped/support/FreeFunction_cff340.h and the descriptor type in reconstruction/unmapped/support/FreeFunction_e81170.h.
+// gran, newCapacity: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// desc: GUESS(low)
 #include "Arraye2b410.h"
 
 #include <cstdint>

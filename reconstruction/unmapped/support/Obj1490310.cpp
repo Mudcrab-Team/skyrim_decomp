@@ -1,9 +1,9 @@
 // Source exposure: binary-analysis (the pinned image listing).
-// Code origin: reconstruction from the pinned image listing; a twin of 0x1499b90 (unmapped/support/Obj1499b90.cpp)
+// Code origin: reconstruction from the pinned image listing; a twin of 0x1499b90 (unmapped/support/Obj1499b90.cpp, pull request 3682)
 // SPDX-License-Identifier: CC0-1.0
 // 0x1490310 Obj1490310::Function1490310
 // CI hash: 0x1490310 ?Function1490310@Obj1490310@@QEAAPEAUNode1490310@@XZ
-// Adapted bodies: the compared body, the same as that of its twin 0x1499b90 (unmapped/support/Obj1499b90.cpp)
+// Adapted bodies: the compared body, the same as that of its twin 0x1499b90 (unmapped/support/Obj1499b90.cpp, pull request 3682)
 #include "Obj1490310.h"
 
 // Takes a node from the free list, or asks for a new one and raises a counter; then clears the link and one more member.

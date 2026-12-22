@@ -17,7 +17,7 @@ class Obj1424790_1424bb0 : public ServiceRequest<Response1424b90>
 {
 public:
     // This is slot 05 of the table. The merged base class declares that slot without arguments, but the caller at
-    // 0x13ae8e0 passes two 32-bit codes of the failed reply, so it cannot be marked as an override here.
+    // 0x1424d00 passes two 32-bit codes of the failed reply, so it cannot be marked as an override here.
     const char* GetResponseText(std::int32_t a_status, std::int32_t a_unk04) const;  // compared: 0x1424bb0
 
     // Slot 05 of ServiceRequestBase, at 0x13d67b0. It is declared here because it is also passed the two codes,

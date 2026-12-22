@@ -1,5 +1,5 @@
 // Source exposure: mixed (community headers; the pinned image listing).
-// Code origin: reconstruction from the pinned image listing; a twin of 0x33e100 (unmapped/support/FreeFunction_33e100.cpp)
+// Code origin: reconstruction from the pinned image listing; a twin of 0x33e100 (unmapped/support/FreeFunction_33e100.cpp, pull request 3682)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESFaction, PlayerCharacter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; forward declarations only
 // Script_tls_0x600: STANDIN GUESS(low); spelling of skyrim_shared/conditions/Script.h

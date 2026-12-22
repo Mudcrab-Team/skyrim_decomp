@@ -1,5 +1,5 @@
 // Source exposure: binary-analysis (the pinned image listing).
-// Code origin: reconstruction from the pinned image listing; a twin of 0x1490360 (unmapped/support/FreeFunction_1490360.cpp)
+// Code origin: reconstruction from the pinned image listing; a twin of 0x1490360 (unmapped/support/FreeFunction_1490360.cpp, pull request 3682)
 // SPDX-License-Identifier: CC0-1.0
 // Function1499be0, Node1499be0, keys, values, a_begin, a_end: GUESS(low) STANDIN; the owner is not identified, and which array holds keys is an assumption
 #pragma once

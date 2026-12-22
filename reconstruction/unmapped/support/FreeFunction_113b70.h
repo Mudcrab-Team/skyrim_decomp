@@ -1,5 +1,5 @@
 // Source exposure: binary-analysis (the pinned image listing).
-// Code origin: reconstruction from the pinned image listing; a twin of 0x110680 (unmapped/support/FreeFunction_110680.cpp)
+// Code origin: reconstruction from the pinned image listing; a twin of 0x110680 (unmapped/support/FreeFunction_110680.cpp, pull request 3682)
 // SPDX-License-Identifier: CC0-1.0
 // Function113b70, TreeNode_113b70, Tree_113b70, NodeAllocator_114110, their members and g_tree_369ad38: GUESS(low)
 #pragma once

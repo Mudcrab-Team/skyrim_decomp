@@ -1,5 +1,5 @@
 // Source exposure: binary-analysis (the pinned image listing).
-// Code origin: reconstruction from the pinned image listing; a twin of 0x13051c0 (unmapped/support/FreeFunction_13051c0.cpp)
+// Code origin: reconstruction from the pinned image listing; a twin of 0x13051c0 (unmapped/support/FreeFunction_13051c0.cpp, pull request 3682)
 // SPDX-License-Identifier: CC0-1.0
 // Function1305590, Owner1305590, Source1305590, GetText_1308c10, lock, source, unk00: GUESS(low) STANDIN; the owner is not identified
 // gEmptyName125e450: declared in the included merged header; the empty text at 0x1b58020

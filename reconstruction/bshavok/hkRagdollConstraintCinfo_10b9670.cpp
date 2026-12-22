@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/o2-fpfast.json
 // 0x10b9670 hkRagdollConstraintCinfo_10b9670::ApplyScale
 // CI hash: 0x10b9670 ?ApplyScale@hkRagdollConstraintCinfo_10b9670@@SAXMPEAVhkpConstraintData@@@Z
-// Adapted bodies: none beyond the twin named above
+// Adapted bodies: ApplyScale, from its twin 0x109fe20 (bshavok/hkHingeConstraintCinfo_109fe20)
 #include "hkRagdollConstraintCinfo_10b9670.h"
 
 // Moves both pivot points by the scale; there is nothing to do without data or at scale 1.

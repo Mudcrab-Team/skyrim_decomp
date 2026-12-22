@@ -6,8 +6,7 @@
 // Adapted bodies: ReleaseArgs from this project's unmapped/support/FreeFunction_245d60.cpp (CC0-1.0).
 #include "LipSynchAnimDB_246c20.h"
 
-// Returns a load request to the pool: the body of Function245d60, which is expanded in place where a
-// cancelled entry is dropped and called out of line after a load.
+// Returns a load request to the pool. It does the same as Function245d60 and serves an entry whose load is cancelled.
 inline void ReleaseArgs(Pool245d60* a_pool, Entry245d60* a_args)
 {
     if (a_args == nullptr) {

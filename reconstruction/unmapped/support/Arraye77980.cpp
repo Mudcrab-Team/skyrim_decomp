@@ -1,9 +1,11 @@
 // Source exposure: mixed (published project source with community adaptations, local automated binary analysis).
-// Code origin: adapted from the matched sibling Arrayd99140::Reserve body; the element size is this address's own.
+// Code origin: adapted from the matched sibling Arrayd99140::Reserve body; the element size and allocation descriptor id are this address's own.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0xe77980 Arraye77980::Reserve
 // CI hash: 0xe77980 ?Reserve@Arraye77980@@QEAAXPEBX_K@Z
 // Adapted bodies: Arraye77980::Reserve is adapted from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GArrayDataBase.h:46 to 80 (GArrayDataBase::Reserve, MIT), by way of the matched twin reconstruction/thirdparty/scaleform/Arrayd99140.cpp (the same body; the size and the descriptor id differ). The allocation calls use the heap declaration in reconstruction/unmapped/support/FreeFunction_cff340.h and the descriptor type in reconstruction/unmapped/support/FreeFunction_e81170.h.
+// gran, newCapacity: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// desc: GUESS(low)
 #include "Arraye77980.h"
 
 #include <cstdint>

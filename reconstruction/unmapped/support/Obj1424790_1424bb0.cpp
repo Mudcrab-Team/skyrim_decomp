@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0x1424bb0 Obj1424790_1424bb0::GetResponseText
 // CI hash: 0x1424bb0 ?GetResponseText@Obj1424790_1424bb0@@QEBAPEBDHH@Z
-// Adapted bodies: Obj13ae220_13ae790::GetResponseText
+// Adapted bodies: Obj13ae220_13ae790::GetResponseText, from unmapped/support/Obj13ae220_13ae790.cpp
 #include "Obj1424790_1424bb0.h"
 
 #include "EmptyText1b58020.h"

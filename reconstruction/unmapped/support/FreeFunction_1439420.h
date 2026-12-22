@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; the included headers took names and function boundaries from CrashLogger's PDB).
-// Code origin: original reconstruction from the pinned image listing.
+// Code origin: reconstruction from the pinned image listing; a twin of 0x139e5c0 (unmapped/support/FreeFunction_139e5c0.cpp), for a vector with another in-place count
 // SPDX-License-Identifier: CC0-1.0
 // Function1439420: GUESS(low)
 // FixedVector: CRASHLOGGER_PDB(59818@2026.10.24)

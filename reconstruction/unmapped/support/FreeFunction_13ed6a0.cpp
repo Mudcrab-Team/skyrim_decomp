@@ -17,7 +17,7 @@ bool Function13ed6a0(JsonFieldExtractors1JsonReader* a_reader, const char* a_key
 
     OptionalValue13ecab0 converted(a_convert(text.CStr()));
     if (!converted.hasValue) {
-        a_reader->errState->code = 0x1000000010002;
+        a_reader->errState->code = kFieldLookupError;
         // The merged reader names a type of its own for the message, without the function that formats it.
         reinterpret_cast<FixedBuffer13a06d0*>(a_reader->errBuf)->Format(Text_1b0fd80, a_reader->name, a_key, text.CStr());
         if (!LogFilter_128c360(gLogChannel_20d5040, 1)) {

@@ -9,6 +9,8 @@
 
 namespace
 {
+    // ReadByte: GUESS(low)
+    // Reads the next byte of the file.
     inline std::uint8_t ReadByte(hkIArchive& a_archive)
     {
         std::uint8_t value;

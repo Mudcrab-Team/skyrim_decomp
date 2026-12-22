@@ -1,7 +1,7 @@
 // Source exposure: mixed (the 2013 symbol map; run-time type information of the image; the pinned image listing; through hkHingeConstraintCinfo_109fe20.h, the sources that header names).
 // Code origin: written as a twin of 0x109fe20 (bshavok/hkHingeConstraintCinfo_109fe20); only the constraint classes differ
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: none beyond the twin named above
+// Adapted bodies: ApplyScale, from its twin 0x109fe20 (bshavok/hkHingeConstraintCinfo_109fe20)
 // ApplyScale: SYMBOLS(tesv-2013-map)
 // hkLimitedHingeConstraintCinfo_108f800, hkpLimitedHingeConstraintData_108f800: EXE_RTTI STANDIN; partial views, only what the function reads
 // unk18, pivotFrameA, pivotFrameB, unkB0, a_scale, a_data: GUESS(low)

@@ -1,8 +1,8 @@
 // Source exposure: mixed (sibling game-code names of the included merged header; the pinned image listing).
-// Code origin: reconstruction from the pinned image listing; a twin of 0x29e060 (unmapped/support/FreeFunction_29e060.cpp)
+// Code origin: reconstruction from the pinned image listing; a twin of 0x29e060 (unmapped/support/FreeFunction_29e060.cpp, pull request 3682)
 // SPDX-License-Identifier: CC0-1.0
 // 0x39ab20 Resize_39ab20
-// Adapted bodies: the compared body, the same as that of its twin 0x29e060 (unmapped/support/FreeFunction_29e060.cpp)
+// Adapted bodies: the compared body, the same as that of its twin 0x29e060 (unmapped/support/FreeFunction_29e060.cpp, pull request 3682)
 // CI hash: 0x39ab20 ?Resize_39ab20@@YA_NPEAUArray39ab20@@I@Z
 #include "FreeFunction_39ab20.h"
 

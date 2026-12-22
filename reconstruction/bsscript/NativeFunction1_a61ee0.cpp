@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0xa61ee0 BSScript::NativeFunction1<TESQuest, bool, TESGlobal*>::MarshallAndDispatch
 // CI hash: 0xa61ee0 ?MarshallAndDispatch@?$NativeFunction1@VTESQuest@@_NPEAVTESGlobal@@@BSScript@@UEBA_NAEAVVariable@2@AEAVIVirtualMachine@2@I0AEBVStackFrame@2@@Z
-// Adapted bodies: the dispatcher template in the header, the same as that of its twin 0xa105d0 (bsscript/NativeFunction1_a105d0.h). Shared headers retain their own origin labels.
+// Adapted bodies: the dispatcher template in the header, the same as that of its twin 0xa105d0 (bsscript/NativeFunction1_a105d0.h, pull request 3682). Shared headers retain their own origin labels.
 #include "NativeFunction1_a61ee0.h"
 
 // Marshal the TESGlobal argument and TESQuest receiver, call the native callback, and store the bool result.

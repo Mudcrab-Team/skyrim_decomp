@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; the included NullCheckedLogForwarders.h took function boundaries from CrashLogger's PDB, no name or layout here comes from it).
-// Code origin: reconstruction from the pinned image listing; a twin of 0x131ed40 (unmapped/support/FreeFunction_131ed40.cpp)
+// Code origin: reconstruction from the pinned image listing; a twin of 0x131ed40 (unmapped/support/FreeFunction_131ed40.cpp, pull request 3682)
 // SPDX-License-Identifier: CC0-1.0
 // NullCheckedLogForwarders: CRASHLOGGER_PDB(59818@2026.10.24); function boundaries only, reached through the included header
 // ServiceRequest, ServiceRequestBase, Response1414a40, gGlobalAllocFn: GUESS(low) STANDIN; declared in the included headers

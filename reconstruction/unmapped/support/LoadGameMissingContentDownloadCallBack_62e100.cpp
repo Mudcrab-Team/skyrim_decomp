@@ -8,6 +8,8 @@
 #include "LoadGameMissingContentDownloadCallBack_62e100.h"
 
 // Nothing of its own to do; the members clean up after themselves.
+// The destructor itself is compared at 0x62c2d0, in LoadGameMissingContentDownloadCallBack_62c2d0.cpp. It is written here a second time so that the
+// compiler also makes the deleting destructor, the function that this file is compared for.
 LoadGameMissingContentDownloadCallBack::~LoadGameMissingContentDownloadCallBack()
 {
 }

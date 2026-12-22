@@ -1,13 +1,12 @@
 // Source exposure: mixed (binary-analysis of the pinned image listing; CrashLogger PDB names; TESV 2013 symbol map names).
-// Code origin: original reconstruction written from the pinned image listing.
+// Code origin: reconstruction written from the pinned image listing; a twin of 0x246c20 (unmapped/support/LipSynchAnimDB_246c20.cpp), for another resource database
 // SPDX-License-Identifier: CC0-1.0
 // 0x50ee90 Function50ee90
 // CI hash: 0x50ee90 ?Function50ee90@@YAXPEAUEntryDB50ee90@@PEAUResourceEntry50ee90@@@Z
-// Adapted bodies: ReleaseArgs from this project's unmapped/support/FreeFunction_50e210.cpp (CC0-1.0).
+// Adapted bodies: the compared body, the same as that of its twin 0x246c20 (unmapped/support/LipSynchAnimDB_246c20.cpp); ReleaseArgs from this project's unmapped/support/FreeFunction_50e210.cpp (CC0-1.0).
 #include "FreeFunction_50ee90.h"
 
-// Returns a load request to the pool: the body of Function50e210, which is expanded in place where a
-// cancelled entry is dropped and called out of line after a load.
+// Returns a load request to the pool. It does the same as Function50e210 and serves an entry whose load is cancelled.
 inline void ReleaseArgs(Pool50e210* a_pool, Entry50e210* a_args)
 {
     if (a_args == nullptr) {

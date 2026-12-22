@@ -1,5 +1,5 @@
 // Source exposure: mixed (community headers; compared functions from the pinned image).
-// Code origin: original reconstruction from the pinned image listing. Stamped as a twin of matched 0x14a80e0 (bsscript/CompiledScriptLoader_14a80e0): source copied, names replaced by placeholders.
+// Code origin: reconstruction from the pinned image listing. Stamped as a twin of matched 0x14a80e0 (bsscript/CompiledScriptLoader_14a80e0): source copied, names replaced by placeholders.
 // SPDX-License-Identifier: CC0-1.0
 // Tablebd8370, Allocator, Entry, DestroyValue, Deallocate, unk00, capacity, freeCount, lastFree, unk10, allocator, entries: GUESS(low)
 // Key, Key::unk00: GUESS(low) STANDIN; a one-pointer key with a destructor
@@ -25,8 +25,9 @@ public:
 
     struct Entry
     {
-        // noexcept: the target's exception data has no state covering this call; its first entry comes later.
-        void DestroyValue(std::uint64_t* a_value) noexcept;
+        // noexcept: the callee is an empty function (unmapped/leaves/Leafbda3d0), so it cannot throw, and the target's
+        // exception data has no state for this call.
+        void DestroyValue(std::uint64_t* a_value) noexcept;  // callee at 0xbda3d0, declared only
 
         Key key;       // 00
         std::uint64_t value[19];  // 08

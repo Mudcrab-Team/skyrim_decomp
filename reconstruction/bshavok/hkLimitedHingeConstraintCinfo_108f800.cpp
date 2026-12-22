@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/o2-fpfast.json
 // 0x108f800 hkLimitedHingeConstraintCinfo_108f800::ApplyScale
 // CI hash: 0x108f800 ?ApplyScale@hkLimitedHingeConstraintCinfo_108f800@@SAXMPEAVhkpConstraintData@@@Z
-// Adapted bodies: none beyond the twin named above
+// Adapted bodies: ApplyScale, from its twin 0x109fe20 (bshavok/hkHingeConstraintCinfo_109fe20)
 #include "hkLimitedHingeConstraintCinfo_108f800.h"
 
 // Moves both pivot points by the scale; there is nothing to do without data or at scale 1.

@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
-// Code origin: reconstruction from the compared function; a twin of 0xc47160 (unmapped/support/FreeFunction_c47160.cpp)
+// Code origin: reconstruction from the compared function; a twin of 0xc47160 (unmapped/support/FreeFunction_c47160.cpp, pull request 3682)
 // SPDX-License-Identifier: CC0-1.0
-// Adapted bodies: the compared body, the same as that of its twin 0xc47160 (unmapped/support/FreeFunction_c47160.cpp)
+// Adapted bodies: the compared body, the same as that of its twin 0xc47160 (unmapped/support/FreeFunction_c47160.cpp, pull request 3682)
 // 0xb2f1a0 FinishPairb2f1a0
 // CI hash: 0xb2f1a0 ?FinishPairb2f1a0@@YAXPEAUPairb2f1a0@@H@Z
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json

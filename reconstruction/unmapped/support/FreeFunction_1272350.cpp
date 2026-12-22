@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
-// Code origin: reconstruction from the pinned image listing; a twin of 0x575cd0 (unmapped/support/FreeFunction_575cd0.cpp)
+// Code origin: reconstruction from the pinned image listing; a twin of 0x575cd0 (unmapped/support/FreeFunction_575cd0.cpp, pull request 3682)
 // SPDX-License-Identifier: CC0-1.0
-// Adapted bodies: the compared body, the same as that of its twin 0x575cd0 (unmapped/support/FreeFunction_575cd0.cpp)
+// Adapted bodies: the compared body, the same as that of its twin 0x575cd0 (unmapped/support/FreeFunction_575cd0.cpp, pull request 3682)
 // 0x1272350 Clear_1272350
 // CI hash: 0x1272350 ?Clear_1272350@@YAXPEAUArray1272350@@_N@Z
 #include "FreeFunction_1272350.h"

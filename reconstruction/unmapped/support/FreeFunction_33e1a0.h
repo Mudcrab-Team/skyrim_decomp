@@ -1,5 +1,5 @@
 // Source exposure: mixed (community headers; the pinned image listing).
-// Code origin: stamped as a twin of 0x33e100 (unmapped/support/FreeFunction_33e100.cpp); it reports another total.
+// Code origin: stamped as a twin of 0x33e100 (unmapped/support/FreeFunction_33e100.cpp, pull request 3682); it reports another total.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Script_tls_0x600: STANDIN GUESS(low); spelling of skyrim_shared/conditions/Script.h
 // TESObjectREFR, Actor, Actor::Function67ea40, TESFaction, PlayerCharacter, PlayerCharacter::GetCrimeGoldThirdValue759540: declared and labelled in the included merged headers

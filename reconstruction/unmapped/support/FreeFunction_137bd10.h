@@ -1,5 +1,5 @@
 // Source exposure: binary-analysis (the pinned image listing).
-// Code origin: reconstruction from the pinned image listing; a twin of 0x13763c0 (unmapped/support/FreeFunction_13763c0.cpp)
+// Code origin: reconstruction from the pinned image listing; a twin of 0x13763c0 (unmapped/support/FreeFunction_13763c0.cpp, pull request 3682)
 // SPDX-License-Identifier: CC0-1.0
 // Function137bd10, Owner137bd10, Handle137bd10, Reset, object, deleter, handle, changed, unk00, unk90: GUESS(low) STANDIN; the owner is not identified
 #pragma once

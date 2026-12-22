@@ -1,10 +1,10 @@
 // Source exposure: mixed (CrashLogger PDB names in the included header; the pinned image listing).
-// Code origin: original reconstruction written from the pinned image listing.
+// Code origin: reconstruction written from the pinned image listing; a twin of 0x128ab20 (unmapped/support/FreeFunction_128ab20.cpp), for another kind of value
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-gs.json
 // 0x12f4df0 Function12f4df0
 // CI hash: 0x12f4df0 ?Function12f4df0@@YAXPEAVJsonBuilder@_impl@bnet@@PEBD_J@Z
-// Adapted bodies: none
+// Adapted bodies: the compared body, the same as that of its twin 0x128ab20 (unmapped/support/FreeFunction_128ab20.cpp) except for the function that writes the value
 #include "FreeFunction_12f4df0.h"
 
 // Starts a new entry, then appends the name and the value.

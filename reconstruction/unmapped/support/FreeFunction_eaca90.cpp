@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0xeaca90 Functioneaca90
 // CI hash: 0xeaca90 ?Functioneaca90@@YAPEAX_K@Z
-// Adapted bodies: Functioneaca90 from momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nisystem/nimemorydefines.cpp:151 (CC0-1.0)
+// Adapted bodies: Functioneaca90 from momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nisystem/nimemorydefines.cpp:151 (CC0-1.0), by way of the merged bscore/Unlockeac790.cpp
 #include "FreeFunction_eaca90.h"
 
 // guess: the kind of the request; the merged unit Unlockeac790 asks for kind 5

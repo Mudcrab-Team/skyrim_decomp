@@ -1,5 +1,5 @@
 // Source exposure: binary-analysis (the pinned image listing).
-// Code origin: reconstruction from the pinned image listing; close to 0x1499b90 (unmapped/support/Obj1499b90.cpp)
+// Code origin: reconstruction from the pinned image listing; close to 0x1499b90 (unmapped/support/Obj1499b90.cpp, pull request 3682)
 // SPDX-License-Identifier: CC0-1.0
 // Obj14ca840, Obj14ca840::Function14ca840, Node14ca840, Allocate_ce3f70 and the field names: GUESS(low) STANDIN; a pool that reuses freed nodes, the owner class is not identified
 #pragma once

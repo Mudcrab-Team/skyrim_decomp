@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
-// Code origin: reconstruction from the pinned image listing; a twin of 0xc61680 (unmapped/support/hkSerializeMultiMap_c61680.cpp)
+// Code origin: reconstruction from the pinned image listing; a twin of 0xc61680 (unmapped/support/hkSerializeMultiMap_c61680.cpp, pull request 3682)
 // SPDX-License-Identifier: CC0-1.0
 // hkSerializeMultiMap, hkPointerMap, hkContainerHeapAllocator: CRASHLOGGER_PDB(59818@2026.10.24); the names of a neighbouring instantiation
 // hkSerializeMultiMap_c61600, hkPointerMap_c61600, Element, insert, m_valueChain, m_numElems, m_capacityAndFlags, m_indexMap, value, next, unk00, element, a_key, a_value, a_default, a_allocator: GUESS(low)

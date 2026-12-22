@@ -1,9 +1,9 @@
 // Source exposure: mixed (the pinned image listing; shared headers).
-// Code origin: original reconstruction from the pinned image listing.
+// Code origin: reconstruction from the pinned image listing; follows 0xa61140 (unmapped/support/FreeFunction_a61140.cpp), for an instance whose class is declared in a merged header
 // SPDX-License-Identifier: CC0-1.0
 // 0xa62dd0 Functiona62dd0
 // CI hash: 0xa62dd0 ?Functiona62dd0@@YAXXZ
-// Adapted bodies: none.
+// Adapted bodies: the compared body, nearly the same as that of 0xa61140 (unmapped/support/FreeFunction_a61140.cpp)
 #include "FreeFunction_a62dd0.h"
 #include "../../bscore/AutoMemContext.h"
 

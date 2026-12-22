@@ -1,5 +1,5 @@
 // Source exposure: binary-analysis (the pinned image listing).
-// Code origin: reconstruction from the pinned image listing; a twin of 0xac5000 (unmapped/support/PointerMapac5000.cpp)
+// Code origin: reconstruction from the pinned image listing; a twin of 0xac5000 (unmapped/support/PointerMapac5000.cpp, pull request 3682)
 // SPDX-License-Identifier: CC0-1.0
 // PointerMapac5050, PointerMapac5050::Functionac5050, PointerMapac5050::FindKey_ac4c50, PointerMapac5050::Entry, key, value, entries, numEntries, hashMod, a_key, a_value, Resultac5050, kSuccessac5050, kFailureac5050: GUESS(low)
 #pragma once

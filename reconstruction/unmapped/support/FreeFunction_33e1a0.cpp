@@ -1,8 +1,8 @@
 // Source exposure: mixed (community headers; the pinned image listing).
-// Code origin: stamped as a twin of 0x33e100 (unmapped/support/FreeFunction_33e100.cpp); it reports another total.
+// Code origin: stamped as a twin of 0x33e100 (unmapped/support/FreeFunction_33e100.cpp, pull request 3682); it reports another total.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x33e1a0 Function33e1a0
-// Adapted bodies: Function33e100, from unmapped/support/FreeFunction_33e100.cpp
+// Adapted bodies: Function33e100, from unmapped/support/FreeFunction_33e100.cpp, pull request 3682
 // CI hash: 0x33e1a0 ?Function33e1a0@@YA_NPEAVTESObjectREFR@@PEAX1AEAN@Z
 #include "FreeFunction_33e1a0.h"
 

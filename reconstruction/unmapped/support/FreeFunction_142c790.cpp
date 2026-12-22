@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image listing, CrashLogger boundaries and reconstructed sibling declarations).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB function boundaries; declarations of this project's included headers).
 // Code origin: stamped as a twin of 0x142c980 (unmapped/support/FreeFunction_142c980.cpp).
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: ParseField142c980, from unmapped/support/FreeFunction_142c980.cpp.
@@ -17,7 +17,7 @@ bool ParseField142c790(JsonFieldExtractors1JsonReader* reader, const char* key, 
     }
     ParsedValue142c980 result(static_cast<ParsedValue142c980&&>(parse(text.CStr())));
     if (!result.valid) {
-        reader->errState->code = 0x1000000010002ULL;
+        reader->errState->code = kFieldLookupError;
         // The merged reader names a type of its own for the message, without the function that formats it.
         reinterpret_cast<FixedBuffer13a06d0*>(reader->errBuf)->Format(Text_1b0fd80, reader->name, key, text.CStr());
         if (!LogFilter_128c360(gLogChannel_20d5040, 1)) {

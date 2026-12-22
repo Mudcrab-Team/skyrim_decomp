@@ -1,9 +1,9 @@
 // Source exposure: mixed (the pinned image listing; the included headers took names and function boundaries from CrashLogger's PDB).
-// Code origin: original reconstruction from the pinned image listing.
+// Code origin: reconstruction from the pinned image listing; a twin of 0x139e5c0 (unmapped/support/FreeFunction_139e5c0.cpp), for a vector with another in-place count
 // SPDX-License-Identifier: CC0-1.0
 // 0x13bfe30 Function13bfe30
 // CI hash: 0x13bfe30 ?Function13bfe30@@YAHPEBUConfigNode@@PEBDAEAV?$FixedVector@PEBUConfigNode@@$0CA@@@@Z
-// Adapted bodies: none
+// Adapted bodies: the compared body, the same as that of its twin 0x139e5c0 (unmapped/support/FreeFunction_139e5c0.cpp)
 #include "FreeFunction_13bfe30.h"
 
 // Collects the children of the list node at a path.

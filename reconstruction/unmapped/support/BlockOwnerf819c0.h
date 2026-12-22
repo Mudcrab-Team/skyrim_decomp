@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below
+// Code origin: reconstruction from the pinned image listing; a twin of the merged 0xf14ca0 (gamebryo/niparticle/NiPSysData_f14ca0.cpp); names as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // BlockOwnerf819c0::ReplaceBlockf819c0, BlockOwnerf819c0, BlockOwnerf819c0::block00, g_memoryManagerState369ac98, MemoryManager, g_memoryManager369a810, EnsurePoolReadycde810, FreeToPoolcde6a0, ReleaseBlockToPool: GUESS(low); the pool state flag and pool object are globals, the two callees initialise the pool once and release a block to it
 #pragma once

@@ -1,7 +1,7 @@
 // Source exposure: mixed (run-time type information of the image; the 2013 symbol map; the pinned image listing; through hkbNode.h, CommonLibSSE-NG declarations and CrashLogger PDB layouts).
-// Code origin: original reconstruction from the pinned image listing; names as labelled in the header
+// Code origin: reconstruction from the pinned image listing; follows 0xb05e80 (bshavok/hkbAttributeModifier_b05e80.cpp), the same function of another class; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: none
+// Adapted bodies: cloneNode, nearly the same as hkbAttributeModifier_b05e80::Clone of 0xb05e80 (bshavok/hkbAttributeModifier_b05e80.cpp)
 // hkbFootIkControlsModifier: EXE_RTTI STANDIN; the function is entry 0C of this class's table
 // cloneNode, hkbBehaviorGraph: SYMBOLS(tesv-2013-map)
 // AddReference_aa26b0, a_behavior, a_rhs, kCloneNotNeeded: GUESS(low); AddReference is the merged unit hkReferencedObject_aa26b0.h

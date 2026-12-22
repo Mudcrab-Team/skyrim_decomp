@@ -1,9 +1,9 @@
 // Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction written from the pinned image listing.
+// Code origin: reconstruction written from the pinned image listing; a twin of 0x4ecd40 (unmapped/support/FreeFunction_4ecd40.cpp), with other blocks and another heap function
 // SPDX-License-Identifier: CC0-1.0
 // 0x419f10 Function419f10
 // CI hash: 0x419f10 ?Function419f10@@YAPEAUItem419f10@@PEAUQueue419f10@@@Z
-// Adapted bodies: none.
+// Adapted bodies: the compared body, the same as that of its twin 0x4ecd40 (unmapped/support/FreeFunction_4ecd40.cpp)
 #include "FreeFunction_419f10.h"
 
 // guess: reserves the next item at the back of the queue, adding a block when the last one is full

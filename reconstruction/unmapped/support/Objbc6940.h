@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; community declarations through the included BSFixedString.h).
-// Code origin: the release loop is that of the merged unit unmapped/support/Handlebc62a0.cpp; the rest follows unmapped/support/Obj19b540.h, the same class for another manager.
+// Code origin: the release loop is that of the merged unit unmapped/support/Handlebc62a0.cpp; the rest follows unmapped/support/Obj19b540.h of pull request 3682, the same class for another manager.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Objbc6940, EntryHolderbc6940, entry, name: GUESS(low) STANDIN; a reference to a shared entry together with a text; classes unknown
 // Entrybc62a0, Managerbc62a0, Global32045f0: GUESS(low) STANDIN; declared in the merged headers

@@ -1,5 +1,5 @@
 // Source exposure: mixed (community names and declarations, partly through the included merged headers; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; the array, its reserve and its policy come from the merged header of 0xd3b710.
+// Code origin: reconstruction from the pinned image listing; a twin of 0xd50ec0 (unmapped/support/Arrayd50ec0.cpp, pull request 3682); the array, its reserve and its policy come from the merged header of 0xd3b710.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Arrayd3b7b0, Slotd3b7b0, Arrayd3b7b0::Resize, Arrayd3b7b0::ResizeNoConstruct, DestructArray, ConstructArray, object: STANDIN GUESS(low); the element's class is not known
 // heapAddr, newSize, oldSize: GUESS(low)

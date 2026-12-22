@@ -1,9 +1,9 @@
 // Source exposure: mixed (community declarations, through the included merged header; CrashLogger PDB names; the pinned image listing).
-// Code origin: original reconstruction written from the pinned image listing.
+// Code origin: reconstruction written from the pinned image listing; a twin of 0x355270 (unmapped/support/FreeFunction_355270.cpp), for another condition
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x3553e0 Function3553e0
 // CI hash: 0x3553e0 ?Function3553e0@@YA_NPEBUSCRIPT_PARAMETER@@PEAVScriptData@@PEAVTESObjectREFR@@2PEAVScript@@PEAVScriptLocals@@AEANAEAI@Z
-// Adapted bodies: none.
+// Adapted bodies: the compared body, the same as that of its twin 0x355270 (unmapped/support/FreeFunction_355270.cpp)
 #include "FreeFunction_3553e0.h"
 
 // Parses one form argument and evaluates the condition for the player with it, writing into a_result.

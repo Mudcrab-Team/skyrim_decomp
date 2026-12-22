@@ -1,5 +1,5 @@
 // Source exposure: binary-analysis (the pinned image listing) and public symbol names.
-// Code origin: written from the pinned image listing; a twin of 0xc67280 (unmapped/support/PairKeyMap_c67280.cpp)
+// Code origin: written from the pinned image listing; a twin of 0xc67280 (unmapped/support/PairKeyMap_c67280.cpp, pull request 3682)
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh.json
 // hkMemoryAllocator: SYMBOLS(tesv-2013-map)

@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; the included ServiceRequest.h names the other sources its own includes took).
-// Code origin: original reconstruction from the pinned image listing
+// Code origin: reconstruction from the pinned image listing; follows 0x131b290 (unmapped/support/EpicAuthInfo131b290.cpp, pull request 3682), the same function of another class
 // SPDX-License-Identifier: CC0-1.0
 // SteamAuthInfo131b370: GUESS(low) STANDIN; the store name Steam is inferred from text that the constructor of this class logs
 // AuthInfo131b370, Clone, unk08, text, unk430: GUESS(low) STANDIN; guess: the sign-in data of one store, inferred from the same text

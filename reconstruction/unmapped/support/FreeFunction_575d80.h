@@ -1,5 +1,5 @@
 // Source exposure: binary-analysis (the pinned image listing).
-// Code origin: reconstruction from the pinned image listing; a twin of 0x575cd0 (unmapped/support/FreeFunction_575cd0.cpp)
+// Code origin: reconstruction from the pinned image listing; a twin of 0x575cd0 (unmapped/support/FreeFunction_575cd0.cpp, pull request 3682)
 // SPDX-License-Identifier: CC0-1.0
 // Array575d80, Release_ce0ed0, Clear_575d80, data, unk08, size: GUESS(low) STANDIN
 #pragma once

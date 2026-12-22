@@ -46,7 +46,7 @@ namespace BSResource
     {
     public:
         LooseFileAsyncStream();
-        ~LooseFileAsyncStream() override;  // compared: 0xed5580, and 0xed57d0, its scalar deleting destructor
+        ~LooseFileAsyncStream() override;  // compared: 0xed5580; LooseFileAsyncStream_ed57d0.cpp is compared for its scalar deleting destructor
 
         ErrorCode DoOpen() override;  // 01 of the AsyncStream table, at 0xed5df0
         void DoClose() override;      // 02 of the AsyncStream table, at 0xed5c80

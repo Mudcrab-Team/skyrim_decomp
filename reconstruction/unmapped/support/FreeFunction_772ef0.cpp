@@ -1,8 +1,8 @@
 // Source exposure: mixed (sibling game-code names of the included merged header; the pinned image listing).
-// Code origin: stamped as a twin of 0x29e060 (unmapped/support/FreeFunction_29e060.cpp); it resizes another array of the same items.
+// Code origin: stamped as a twin of 0x29e060 (unmapped/support/FreeFunction_29e060.cpp, pull request 3682); it resizes another array of the same items.
 // SPDX-License-Identifier: CC0-1.0
 // 0x772ef0 Resize_772ef0
-// Adapted bodies: Resize_29e060, from unmapped/support/FreeFunction_29e060.cpp
+// Adapted bodies: Resize_29e060, from unmapped/support/FreeFunction_29e060.cpp, pull request 3682
 // CI hash: 0x772ef0 ?Resize_772ef0@@YA_NPEAUArray772ef0@@I@Z
 #include "FreeFunction_772ef0.h"
 

@@ -1,5 +1,5 @@
 // Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction written from the pinned image listing.
+// Code origin: reconstruction written from the pinned image listing; a twin of 0x4ecd40 (unmapped/support/FreeFunction_4ecd40.cpp), with other blocks and another heap function
 // SPDX-License-Identifier: CC0-1.0
 // Function419f10, Queue419f10, Block419f10, Item419f10, BlockList419f10, BlockList419f10::Append, Allocator419f10, Allocate_ce3f70 and all field names: GUESS(low) STANDIN;
 // a queue stored in linked blocks of 32 items; the owner and the item type are not identified

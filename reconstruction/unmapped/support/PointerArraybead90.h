@@ -1,5 +1,5 @@
 // Source exposure: mixed (CrashLogger PDB names, through the included header; the pinned image listing).
-// Code origin: adapted from unmapped/support/PointerArray222890.h and .cpp, the same function for another element type.
+// Code origin: adapted from unmapped/support/PointerArray222890.h and .cpp of pull request 3682, the same function for another element type.
 // SPDX-License-Identifier: CC0-1.0
 // PointerArraybead90, PointerArraybead90::PointerArraybead90, Itembead90: GUESS(low) STANDIN; an engine array (BSTArray) whose element type is unknown; its elements have the size of a pointer
 // BSTArrayBase::InitialReserve: CRASHLOGGER_PDB(59818@2026.10.24); declared in the included merged BGSProcedureFleeExecState_469ee0.h

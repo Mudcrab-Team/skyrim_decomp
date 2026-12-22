@@ -1,5 +1,5 @@
 // Source exposure: mixed (CrashLogger PDB name; the pinned image listing).
-// Code origin: reconstruction written from the pinned image listing; a twin of 0x1347620 (unmapped/support/FixedVector1347620.cpp)
+// Code origin: reconstruction written from the pinned image listing; a twin of 0x1347620 (unmapped/support/FixedVector1347620.cpp, pull request 3682)
 // SPDX-License-Identifier: CC0-1.0
 // FixedVector12724c0: CRASHLOGGER_PDB(59818@2026.10.24); an instance of bnet::_impl::FixedVector there
 // moveToHeap, local, heap, count, storage, Item12724c0, a_capacity: GUESS(low); the item type is unknown

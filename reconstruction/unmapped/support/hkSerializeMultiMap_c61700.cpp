@@ -1,10 +1,10 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
-// Code origin: reconstruction from the pinned image listing; a twin of 0xc61680 (unmapped/support/hkSerializeMultiMap_c61680.cpp)
+// Code origin: reconstruction from the pinned image listing; a twin of 0xc61680 (unmapped/support/hkSerializeMultiMap_c61680.cpp, pull request 3682)
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2.json
 // 0xc61700 hkSerializeMultiMap_c61700::insert
 // CI hash: 0xc61700 ?insert@hkSerializeMultiMap_c61700@@QEAAX_KAEB_K@Z
-// Adapted bodies: the compared body, the same as that of its twin 0xc61680 (unmapped/support/hkSerializeMultiMap_c61680.cpp)
+// Adapted bodies: the compared body, the same as that of its twin 0xc61680 (unmapped/support/hkSerializeMultiMap_c61680.cpp, pull request 3682)
 #include "hkSerializeMultiMap_c61700.h"
 
 // Puts a value at the front of the chain that belongs to its key.

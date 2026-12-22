@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
-// Code origin: reconstruction from the pinned image listing; a twin of 0xc6bba0 (unmapped/support/Tablec6bba0.cpp)
+// Code origin: reconstruction from the pinned image listing; a twin of 0xc6bba0 (unmapped/support/Tablec6bba0.cpp, pull request 3682)
 // SPDX-License-Identifier: CC0-1.0
-// Adapted bodies: the compared body, the same as that of its twin 0xc6bba0 (unmapped/support/Tablec6bba0.cpp)
+// Adapted bodies: the compared body, the same as that of its twin 0xc6bba0 (unmapped/support/Tablec6bba0.cpp, pull request 3682)
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh.json
 // 0xc70f70 Tablec70f70::FindOrInsert_c70f70
 // CI hash: 0xc70f70 ?FindOrInsert_c70f70@Tablec70f70@@QEAA_KPEAXAEBUKeyc70f70@@H@Z

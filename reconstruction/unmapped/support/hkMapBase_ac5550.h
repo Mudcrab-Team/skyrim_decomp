@@ -1,5 +1,5 @@
 // Source exposure: mixed (declarations of the included merged headers; the pinned image listing).
-// Code origin: reconstruction from the pinned image listing; a twin of 0xaa6b10 (unmapped/support/hkMapBase_aa6b10.cpp)
+// Code origin: reconstruction from the pinned image listing; a twin of 0xaa6b10 (unmapped/support/hkMapBase_aa6b10.cpp, pull request 3682)
 // SPDX-License-Identifier: CC0-1.0
 // hkMapBase_ac5550, Pair, isOk, m_elem, m_numElems, m_hashMod, key, value, hash: GUESS(low)
 #pragma once

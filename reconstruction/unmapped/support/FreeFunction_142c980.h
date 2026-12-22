@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image listing, CrashLogger boundaries and reconstructed sibling declarations).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB function boundaries; declarations of this project's included headers).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none.
@@ -20,7 +20,12 @@ struct ParsedValue142c980
     bool valid;      // 04
 
     unsigned& value() { return *reinterpret_cast<unsigned*>(&storage); }
-    void reset() { if (valid) valid = false; }
+    void reset()
+    {
+        if (valid) {
+            valid = false;
+        }
+    }
     ~ParsedValue142c980() { reset(); }
     ParsedValue142c980(ParsedValue142c980&& other)
     {

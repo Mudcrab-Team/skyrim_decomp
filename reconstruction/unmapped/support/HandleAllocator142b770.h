@@ -1,5 +1,5 @@
 // Source exposure: binary-analysis (the pinned image listing).
-// Code origin: reconstruction written from the pinned image listing; the vector itself is the compiler's standard header template; a twin of 0x142b6d0 (unmapped/support/HandleAllocator142b6d0.cpp)
+// Code origin: reconstruction written from the pinned image listing; the vector itself is the compiler's standard header template; a twin of 0x142b6d0 (unmapped/support/HandleAllocator142b6d0.cpp, pull request 3682)
 // SPDX-License-Identifier: CC0-1.0
 // HandleAllocator142b770, deallocate, destroy, rebind, IsAllocatorReady142b770, a_block, a_element: GUESS(low) STANDIN; the original element and allocator types are unknown
 // Handle1461580, g_allocator3356368: GUESS(low) STANDIN; declared in the included headers

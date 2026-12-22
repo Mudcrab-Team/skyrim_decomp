@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image listing, CrashLogger boundaries and reconstructed sibling declarations).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB function boundaries; declarations of this project's included headers).
 // Code origin: stamped as a twin of 0x142c980 (unmapped/support/FreeFunction_142c980.cpp).
 // SPDX-License-Identifier: CC0-1.0
 // Boundary source: CRASHLOGGER_PDB(59818@2026.10.24)

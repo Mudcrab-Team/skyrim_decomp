@@ -1,5 +1,5 @@
 // Source exposure: binary-analysis (the pinned image listing).
-// Code origin: reconstruction from the pinned image listing; a twin of 0xc670b0 (unmapped/support/PairMapc670b0.cpp)
+// Code origin: reconstruction from the pinned image listing; a twin of 0xc670b0 (unmapped/support/PairMapc670b0.cpp, pull request 3682)
 // SPDX-License-Identifier: CC0-1.0
 // PairMapc711d0, PairMapc711d0::Functionc711d0, PairMapc711d0::Key, PairMapc711d0::Entry, first, second, key, value, entries, numEntries, hashMod, Hash, IsValid, IsEqual, a_key, a_default, a_hashMod, a_left, a_right: GUESS(low)
 #pragma once

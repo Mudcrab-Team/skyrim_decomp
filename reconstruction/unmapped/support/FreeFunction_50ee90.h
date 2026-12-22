@@ -1,9 +1,9 @@
 // Source exposure: mixed (binary-analysis of the pinned image listing; CrashLogger PDB names; TESV 2013 symbol map names).
-// Code origin: original reconstruction written from the pinned image listing.
+// Code origin: reconstruction written from the pinned image listing; a twin of 0x246c20 (unmapped/support/LipSynchAnimDB_246c20.cpp), for another resource database
 // SPDX-License-Identifier: CC0-1.0
 // EntryDB50ee90: GUESS(low)
 // Function50ee90: GUESS(low); the same code as LipSynchAnimDB::ProcessStatus at 0x246c20, for a resource database that is not identified
-// ResourceEntry50ee90, EntryList50ee90, ReleaseQueue50ee90: GUESS(low)
+// ResourceEntry50ee90, EntryList50ee90, ReleaseQueue50ee90, ReleaseArgs, state and field names: GUESS(low)
 // CASCtrl, LoadEntry_50ebe0: SYMBOLS(tesv-2013-map); BSResource::EntryDBBase members with this role and these parameters
 // LipSynchAnimDB::ProcessStatus: CRASHLOGGER_PDB(59818@2026.10.24); the name of the twin at 0x246c20, not of this function
 #pragma once

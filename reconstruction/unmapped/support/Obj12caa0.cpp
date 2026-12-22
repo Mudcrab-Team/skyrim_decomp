@@ -1,9 +1,9 @@
 // Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction written from the pinned image listing.
+// Code origin: reconstruction written from the pinned image listing; follows 0x12c470 (unmapped/support/Obj12c470.cpp), and differs in how the result is returned
 // SPDX-License-Identifier: CC0-1.0
 // 0x12caa0 Obj12caa0::Function12caa0
 // CI hash: 0x12caa0 ?Function12caa0@Obj12caa0@@QEAA?AUIterator12caa0@@U2@AEBQEAX@Z
-// Adapted bodies: none.
+// Adapted bodies: the compared body, nearly the same as that of 0x12c470 (unmapped/support/Obj12c470.cpp)
 #include "Obj12caa0.h"
 
 #include <algorithm>

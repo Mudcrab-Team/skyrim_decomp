@@ -4,6 +4,7 @@
 // Function13ecab0, HookAllocator13ecab0, InlineText13ecab0, OptionalValue13ecab0, ConvertText13ecab0: GUESS(low) STANDIN; original names are unknown
 // JsonFieldExtractors1JsonReader, FixedBuffer13a06d0, gGlobalAllocFn, gGlobalFreeFn: declared and labelled in the included headers
 // JsonReader13ecab0, ReadNewText13ecab0, Text_1b0fd70, Text_1b0fd80: GUESS(low); named by role
+// kFieldLookupError: GUESS(low); the name is that of the same value in the merged JsonFieldExtractors1.cpp
 #pragma once
 
 #include <cstddef>
@@ -106,6 +107,9 @@ inline bool ReadNewText13ecab0(JsonReader13ecab0&& a_reader, const char* a_key, 
     new (a_out) InlineText13ecab0;
     return JsonFieldExtractors1::Wrap13ee180(&a_reader, a_key, a_out, a_quietError, false);
 }
+
+// The error code for a text that names no known value. The merged JsonFieldExtractors1.cpp reports a failed lookup with it.
+constexpr std::uint64_t kFieldLookupError = 0x1000000010002;
 
 extern const char Text_1b0fd70[];
 extern const char Text_1b0fd80[];

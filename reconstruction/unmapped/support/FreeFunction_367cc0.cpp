@@ -1,9 +1,9 @@
 // Source exposure: mixed (community declarations, through the included merged header; CrashLogger PDB names; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled in the header
+// Code origin: reconstruction from the pinned image listing; a twin of 0x368280 (unmapped/support/FreeFunction_368280.cpp, pull request 3682), for another kind of bounty; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x367cc0 Function367cc0
 // CI hash: 0x367cc0 ?Function367cc0@@YA_NPEBUSCRIPT_PARAMETER@@PEAVScriptData@@PEAVTESObjectREFR@@2PEAVScript@@PEAVScriptLocals@@AEANAEAI@Z
-// Adapted bodies: none
+// Adapted bodies: the compared body, the same as that of its twin 0x368280 (unmapped/support/FreeFunction_368280.cpp, pull request 3682)
 #include "FreeFunction_367cc0.h"
 
 // Reads an optional faction argument and reports the reference's bounty for it. Does nothing without a reference.

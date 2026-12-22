@@ -9,6 +9,8 @@
 #include "../bscore/Unlockeaca30.h"
 
 // Releases the dynamic data, then the geometry buffer that the renderer holds.
+// The destructor itself is compared at 0x1571350, in BSDynamicLines_1571350.cpp. It is written here a second time so that the
+// compiler also makes the deleting destructor, the function that this file is compared for.
 BSDynamicLines_1571350::~BSDynamicLines_1571350()
 {
     if (dynamicData) {

@@ -1,10 +1,10 @@
 // Source exposure: mixed (declarations of the included merged headers; the pinned image listing).
-// Code origin: reconstruction from the pinned image listing; a twin of 0xaa6b10 (unmapped/support/hkMapBase_aa6b10.cpp)
+// Code origin: reconstruction from the pinned image listing; a twin of 0xaa6b10 (unmapped/support/hkMapBase_aa6b10.cpp, pull request 3682)
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2.json
 // 0xac5550 hkMapBase_ac5550::isOk
 // CI hash: 0xac5550 ?isOk@hkMapBase_ac5550@@QEBA?AUhkBool@@XZ
-// Adapted bodies: the compared body, the same as that of its twin 0xaa6b10 (unmapped/support/hkMapBase_aa6b10.cpp)
+// Adapted bodies: the compared body, the same as that of its twin 0xaa6b10 (unmapped/support/hkMapBase_aa6b10.cpp, pull request 3682)
 #include "hkMapBase_ac5550.h"
 
 // Checks that each stored key can be reached by probing from its hash slot.
