@@ -5,17 +5,17 @@
 // NiPathInterpolator: EXE_RTTI
 // IsTransformValueSupported: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // GetActiveTimeRange_140CD4AB0, SaveBinary_140CD3E40: CRASHLOGGER_PDB(59818@2026.10.24); the address inside each name is the one that database records, not this build's RVA (the // 0x lines below give the RVA)
-// Slot00, Slot3F, NiPathPosData, NiPathBinaryStream, NiPathBinaryStream::Write, NiPathBinaryStream::m_uiAbsoluteCurrentPos, NiPathStream, NiPathStream::SaveLinkID, NiPathStream::m_pkOStream, NiKeyBasedInterpolator_SaveBinary: GUESS(low)
+// Slot00, Slot3F, NiPathPosData, NiPathBinaryStream, NiPathBinaryStream::Write, NiPathBinaryStream::position, NiPathStream, NiPathStream::SaveLinkID, NiPathStream::output, NiKeyBasedInterpolator_SaveBinary: GUESS(low)
 // GetKeyCount: SYMBOLS(tesv-2013-map); listed for this class by the symbol files, and the image's slot 0x3A holds it
 
-// member, padding: GUESS(low); the m_ member style follows the Gamebryo sibling, storage names invented for the measured offsets
+// flags, bankDirection, maxBankAngle, smoothing, followAxis, pathData, percentData: GUESS(low); names invented from how the values are written
 #pragma once
 #include <cstdint>
 
 struct NiPathBinaryStream
 {
     std::uint8_t unk00[0x08];
-    std::uint32_t m_uiAbsoluteCurrentPos;  // 08
+    std::uint32_t position;  // 08
     std::uint8_t unk0C[0x0C];
     std::uint32_t (*Write)(NiPathBinaryStream* a_stream, const void* a_buffer, std::uint32_t a_bytes,
         std::uint32_t* a_componentSizes, std::uint32_t a_numComponents);  // 18
@@ -24,7 +24,7 @@ struct NiPathBinaryStream
     void WriteValue(const T& a_value)
     {
         std::uint32_t size = sizeof(T);
-        m_uiAbsoluteCurrentPos += Write(this, &a_value, sizeof(T), &size, 1);
+        position += Write(this, &a_value, sizeof(T), &size, 1);
     }
 };
 
@@ -41,7 +41,7 @@ public:
     void* unk08;
     void* unk10;
     std::uint8_t unk18[0x288];
-    NiPathBinaryStream* m_pkOStream;  // 2A0
+    NiPathBinaryStream* output;  // 2A0
 };
 
 
@@ -75,16 +75,16 @@ public:
     void SaveBinary_140CD3E40(NiPathStream& a_stream);
 
     std::uint8_t unk08[0x10];       // 08..18
-    std::uint16_t m_uFlags;         // 18
+    std::uint16_t flags;         // 18
     std::uint8_t unk1A[0x0E];       // 1A..28
-    NiPathPosData* m_spPathData;    // 28
-    void* m_spPctData;              // 30
+    NiPathPosData* pathData;    // 28
+    void* percentData;              // 30
     std::uint8_t unk38[0x0C];       // 38..44
-    float m_fMaxBankAngle;          // 44
-    float m_fSmoothing;             // 48
-    std::uint16_t m_usFollowAxis;   // 4C
+    float maxBankAngle;          // 44
+    float smoothing;             // 48
+    std::uint16_t followAxis;   // 4C
     std::uint8_t unk4E[0x06];       // 4E..54
-    std::int32_t m_eBankDir;        // 54
+    std::int32_t bankDirection;        // 54
 };
 
 void NiKeyBasedInterpolator_SaveBinary(const NiPathInterpolator* a_this, NiPathStream& a_stream);

@@ -77,7 +77,7 @@ public:
     virtual void unk1B();
     // IsEqual: OBSERVED
     virtual bool IsEqual(NiInterpolator* a_object);
-    // unk1D through unk24: GUESS(low)
+    // unk1D, unk24: GUESS(low); unk1D to unk24 are placeholder slots
     virtual void unk1D();
     virtual void unk1E();
     virtual void unk1F();
@@ -86,7 +86,7 @@ public:
     virtual void unk22();
     virtual void unk23();
     virtual void unk24();
-    // Update1 through Update5: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slots 0x25 to 0x29, one per value type. Only the float one is called here.
+    // Update1, Update2, Update3, Update4, Update5: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slots 0x25 to 0x29, one per value type. Only the float one is called here.
     virtual void Update1();
     virtual void Update2();
     virtual void Update3();

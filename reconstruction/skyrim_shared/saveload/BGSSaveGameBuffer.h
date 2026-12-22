@@ -5,7 +5,8 @@
 // BGSSaveGameBuffer::GetActor, BGSSaveGameBuffer::GetForm, BGSSaveGameBuffer::GetReference: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor, TESForm, TESObjectREFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // buffer, size, bufferPosition: CRASHLOGGER_PDB(59818@2026.10.24)
-// SaveMemoryManager, SaveMemoryManager::EnsureInit, gSaveMemoryManager, g_memoryManagerState: CRASHLOGGER_PDB(59818@2026.10.24); names from the pinned image's memory helpers
+// SaveMemoryManager::EnsureInit: CRASHLOGGER_PDB(59818@2026.10.24); MemoryManager::EnsureInit in the database
+// SaveMemoryManager, gSaveMemoryManager, g_memoryManagerState: GUESS(low) STANDIN; a partial view of MemoryManager and two invented global names
 // MemoryFree: GUESS(low) STANDIN
 // sub_1405A06B0, sub_1406926E0, sub_1408EB9B0: CRASHLOGGER_PDB(59818@2026.10.24); database placeholder names
 // SaveVariable, SaveData3, BeginBlock, PatchVariable, SaveBytes, SaveArray, Function5e9cd0, Function5bc0d0, ReleaseMemory, gSaveFirstRecord: GUESS(low)
@@ -59,7 +60,7 @@ extern SaveManager639f80* gSaveManager639f80;
 class SaveMemoryManager
 {
 public:
-    // 0x140cde810 SaveMemoryManager::EnsureInit
+    // callee at 0xcde810
     void EnsureInit(std::uint32_t* a_state);
 };
 extern SaveMemoryManager gSaveMemoryManager;
@@ -205,15 +206,15 @@ public:
     virtual ~BGSSaveGameBuffer();
     // 0x639f80 BGSSaveGameBuffer::SaveBlock16
     void SaveBlock16();
-    // 0x63a070 BGSSaveGameBuffer::ExpandBuffer
+    // callee at 0x63a070
     void ExpandBuffer(std::uint32_t a_size);
     // 0x5e9cd0 BGSSaveGameBuffer::Function5e9cd0
     void Function5e9cd0();
-    // 0x639b00 saves a three-byte record.
+    // Saves a form reference; callee at 0x639b00, the function SaveForm names, seen here with untyped arguments.
     void SaveData3(void* a_data, std::uint32_t a_arg);
     // 0x639cd0 saves a variable-length value.
     void SaveVariable(std::uint32_t a_value);
-    // 0x639f00 BGSSaveGameBuffer::SaveDataEndian
+    // callee at 0x639f00
     void SaveDataEndian(const void* a_data, std::uint32_t a_size, std::uint32_t a_swapSize, std::uint32_t a_flags);
     void SaveData(const void* a_data);
     void SaveForm(TESForm* a_form, std::uint32_t a_flags);  // callee at 0x639b00
@@ -229,9 +230,9 @@ public:
     void sub_1405A06B0(SaveList* a_list);
     // 0x5bc0d0 BGSSaveGameBuffer::Function5bc0d0
     void Function5bc0d0(SaveSource* a_source);
-    // 0x639c70 reserves one byte and returns its position.
+    // Callee at 0x639c70: reserves one byte and returns its position.
     std::uint32_t BeginBlock();
-    // 0x639de0 patches a variable-length value at a reserved position.
+    // Callee at 0x639de0: patches a variable-length value at a reserved position.
     void PatchVariable(std::uint32_t a_value, std::uint32_t a_position);
     // 0x738f60 BGSSaveGameBuffer::sub_1406926E0
     void sub_1406926E0(SaveRecord* a_record, std::uint32_t (*a_callback)(std::uint32_t));

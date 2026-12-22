@@ -1,4 +1,4 @@
-// Source exposure: mixed (through TESForm.h, community headers and pinned-image analysis).
+// Source exposure: mixed (CrashLogger PDB names; through TESForm.h, community headers and pinned-image analysis).
 // Code origin: original reconstruction from the pinned image listing; adapted bodies: none.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // FlameProjectile: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI

@@ -1,4 +1,4 @@
-// Source exposure: mixed (names and declarations from community headers; the listing of the pinned image; sibling symbol-file names).
+// Source exposure: mixed (names and declarations from community headers; the listing of the pinned image; CrashLogger PDB names; sibling symbol-file names).
 // Code origin: hand-written from the local listing; names and declarations from the community header named in NiSourceTexture.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none

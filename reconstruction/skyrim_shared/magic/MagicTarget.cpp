@@ -1,6 +1,8 @@
-// Source exposure: mixed (the listing of the pinned image; CrashLogger PDB names; names and declarations from community headers).
+// Source exposure: mixed (the listing of the pinned image; CrashLogger PDB names; names and declarations from community headers; sibling decompilation code from the Fallout 3 sibling).
 // Code origin: original; target observations and labelled declarations. GetTargetStatsObject, IsInvulnerable, MagicTargetIsActor from community declarations.
-// Adapted bodies: none
+// Adapted bodies: none; TestBit resembles momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 (CC0-1.0).
+// TestBit: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422
 // 0x17ee10 MagicTarget::GetTargetStatsObject
 // 0x17ee30 MagicTarget::IsInvulnerable
 // 0x17eea0 MagicTarget::MagicTargetIsActor

@@ -1,6 +1,5 @@
 // Code origin: names and declarations from CharmedBaryon/CommonLibSSE-NG b93280e (MIT); bodies written from the listing of the pinned image
-// Source exposure: mixed (names and declarations from community headers; the listing of the pinned
-// image; the Fallout 3 sibling).
+// Source exposure: mixed (names and declarations from community headers; the listing of the pinned image; sibling decompilation code from the Fallout 3 sibling).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // Adapted bodies: TestBit matches momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 (CC0-1.0).

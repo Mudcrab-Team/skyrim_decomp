@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image analysis; through TESForm.h, names and declarations from community headers).
+// Source exposure: mixed (pinned image analysis; CrashLogger PDB names; through TESForm.h, names and declarations from community headers).
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSScene: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
@@ -48,18 +48,20 @@ struct SceneArray
 };
 static_assert(sizeof(SceneArray<std::uint32_t>) == 0x18, "SceneArray size");
 
-// BGSScenePhase: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BGSScenePhase::Revert: CRASHLOGGER_PDB(59818@2026.10.24)
-class BGSScenePhase
+// BGSScenePhase3ae110: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a partial view of BGSScenePhase, which this unit only reverts
+// BGSScenePhase3ae110::Revert: CRASHLOGGER_PDB(59818@2026.10.24)
+class BGSScenePhase3ae110
 {
 public:
     void Revert(BGSLoadFormBuffer* a_buf);  // callee at 0x3ae110
+
+    std::uint8_t unknown00[0x18];  // 00
 };
 
 // SceneActorVisitor, Visit: GUESS(low); handles one actor of the scene (callee at 0x3a9630)
 struct SceneActorVisitor
 {
-    int Visit(std::uint32_t a_actorID);  // compared elsewhere: 0x3a9630
+    int Visit(std::uint32_t a_actorID);  // callee at 0x3a9630
 
     BGSScene* scene;  // 00
     bool      flag;   // 08
@@ -71,7 +73,7 @@ extern float g_sceneFloat;
 // SceneActionVisitor, VisitAction: GUESS(low); handles one action of the scene (callee at 0x3a97a0)
 struct SceneActionVisitor
 {
-    std::uint32_t VisitAction(SceneAction3a92b0* a_action);  // compared elsewhere: 0x3a97a0
+    std::uint32_t VisitAction(SceneAction3a92b0* a_action);  // callee at 0x3a97a0
 
     BGSScene*     scene;  // 00
     std::uint32_t unk08;  // 08
@@ -88,9 +90,9 @@ public:
     void Function3a93c0(bool a_flag);    // compared: 0x3a93c0
     void Function3a92b0();               // compared: 0x3a92b0
     bool Function3a7630(std::uint32_t a_arg, std::uint32_t a_bit);  // compared: 0x3a7630
-    std::uint32_t Function3a9f60();      // compared elsewhere: 0x3a9f60
+    std::uint32_t Function3a9f60();      // callee at 0x3a9f60
 
-    SceneArray<BGSScenePhase*>     phases;                 // 20
+    SceneArray<BGSScenePhase3ae110*> phases;               // 20
     SceneArray<std::uint32_t>      actors;                 // 38
     SceneArray<std::uint32_t>      actorFlags;             // 50
     SceneArray<std::uint32_t>      actorProgressionFlags;  // 68

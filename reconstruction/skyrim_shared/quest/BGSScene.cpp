@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; through BGSScene.h, community declarations).
+// Source exposure: mixed (the pinned image listing; through BGSScene.h, community declarations and CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing
 // Adapted bodies: none
 // 0x3aa560 BGSScene::~BGSScene

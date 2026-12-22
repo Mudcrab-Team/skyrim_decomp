@@ -1,5 +1,4 @@
-// Source exposure: mixed (names and declarations from community headers; the listing of the pinned
-// image).
+// Source exposure: mixed (names and declarations from community headers; the listing of the pinned image; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing.
 // Adapted bodies: none.
 // 0x639f80 BGSSaveGameBuffer::SaveBlock16

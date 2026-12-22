@@ -32,9 +32,9 @@ struct TaskReferenceSource {
     unsigned char unknown[0x28];
     std::uint32_t flags;  // 28
 };
-// CreateRefHandleId, kInvalidRefHandle: CRASHLOGGER_PDB(59818@2026.10.24); names taken from the pointer-handle unit,
-// laid out for this unit's own call site (out pointer first, then the source object).
-void CreateRefHandleId(std::uint32_t* a_out, TaskReferenceSource* a_target) noexcept;
+// CreateRefHandleId: CRASHLOGGER_PDB(59818@2026.10.24); the parameters are from this unit's call
+// kInvalidRefHandle: GUESS(low); the name the pointer-handle unit uses
+void CreateRefHandleId(std::uint32_t* a_out, TaskReferenceSource* a_target);
 extern const std::uint32_t kInvalidRefHandle;
 class TaskQueueInterface {
 public:

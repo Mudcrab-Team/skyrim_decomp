@@ -69,7 +69,6 @@ struct RefArray1541d90
     std::uint32_t size;         // 10
     std::uint32_t unk14;        // 14
 
-    std::uint32_t AppendIndex(IAllocatorFunctor1541d90& a_allocator, std::uint32_t a_capacity, std::uint32_t a_elementSize);
 };
 static_assert(sizeof(RefArray1541d90) == 0x18, "RefArray1541d90 size");
 
