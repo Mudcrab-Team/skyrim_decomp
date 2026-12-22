@@ -141,7 +141,7 @@ Follow [Self-review before any review](../AGENTS.md#self-review-before-any-revie
   not accepted in another unit. Nothing is merged, also when other functions were accepted.
 - **undoes-main**: merging would now change a unit file that the PR did not change when it was checked, usually
   because the branch holds another PR's commit and a revert of it, and that PR has landed since. The author merges
-  main, keeps main's version of the named files and pushes.
+  main, makes sure the named files hold main's version plus only the intended changes, and pushes.
 - **duplicate-rva**: main already marks an RVA in another unit. Where branch permissions and source
   allow a mechanical repair, the bot merges main, drops the duplicate, credits the contributor,
   and checks the new head. Otherwise the sticky comment lists the RVAs and cleanup steps.

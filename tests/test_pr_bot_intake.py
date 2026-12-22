@@ -359,6 +359,15 @@ class LandWithRecordsTests(WorkDir):
         git(self.root, 'push', '-q', 'origin', 'HEAD:main')
         self.bot.refuse_unreviewed(7, self.head, judged)
 
+    def test_a_conflict_is_left_to_the_merge_itself_and_a_failed_try_is_retried(self):
+        (self.root / 'reconstruction/U.cpp').write_text('// main\n' + BODY, newline='\n')
+        git(self.root, 'commit', '-qam', 'main edits U')
+        git(self.root, 'push', '-q', 'origin', 'HEAD:main')
+        judged = [{'filename': 'reconstruction/Other.cpp', 'status': 'modified'}]
+        self.bot.refuse_unreviewed(7, self.head, judged)  # U.cpp conflicts
+        with self.assertRaisesRegex(pr_bot.Stop, 'could not be tried'):
+            self.bot.refuse_unreviewed(7, 'f' * 40, judged)
+
     def test_a_landed_file_of_a_lower_pr_that_main_changed_again_is_no_reason_to_refuse(self):
         """A stacked PR holds the lower PR's header; the merge keeps main's newer version of it."""
         shared = self.root / 'reconstruction/S.h'

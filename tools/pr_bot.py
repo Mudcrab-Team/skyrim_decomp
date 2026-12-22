@@ -3771,9 +3771,9 @@ class Bot:
             self.run(['git', 'fetch', '--quiet', 'origin', 'main'], cwd=self.root)
             main = main or self.run(['git', 'rev-parse', 'origin/main'], cwd=self.root).stdout.decode().strip()
             merged = self.run(['git', 'merge-tree', '--write-tree', '--no-messages', main, head], cwd=self.root, check=False)
-            if merged.returncode > 1:
-                raise Stop(f'pr{number}: the merge with main could not be tried')
             tree = merged.stdout.decode().split('\n')[0].strip()
+            if merged.returncode and not tree:  # a conflict still names a tree; a missing commit does not
+                raise Stop(f'pr{number}: the merge with main could not be tried')
             if merged.returncode or not tree:
                 return  # a conflict: the merge itself fails and is handled there
             shown = self.run(['git', 'diff', '--name-only', '--no-renames', '-z', main, tree, '--', *self.REVIEWED_PATHS],
@@ -3783,11 +3783,12 @@ class Bot:
         if extra:
             named = ', '.join(f'`{name}`' for name in extra[:5]) + (f', and {len(extra) - 5} more' if len(extra) > 5 else '')
             raise Rejected('undoes-main', 'Merging this PR would now also change files that it did not change when it was '
-                           f'checked: {named}. This happens when a branch holds another PR\'s commit and a revert of it, '
-                           'and that PR has landed since. Merge main into your branch, keep main\'s version of these '
-                           'files, then push. The next check will run on the updated branch.')
+                           f'checked: {named}. Usually the branch holds another PR\'s commit and a revert of it, and that '
+                           'PR has landed since; or main moved a file that you edit. Merge main into your branch, make '
+                           'sure these files hold main\'s version plus only the changes you intend, then push. The next '
+                           'check will run on the updated branch.')
 
-    def refuse_orphans(self, files, verdicts):
+    def refuse_orphans(self, files, decision):
         """Refuse a merge that deletes a unit which the record of a function not accepted here still names.
 
         A function may move: its new unit is compared and the record rewritten. When that function is turned down while
@@ -3797,13 +3798,16 @@ class Bot:
         if not gone:
             return
         import unit_deletion
-        accepted = {int(rva) for rva, verdict in verdicts.items() if verdict == 'matched'}
+        decision = int_keyed_decision(decision)
+        accepted = {rva for rva, verdict in decision['verdicts'].items() if verdict == 'matched'}
         found = unit_deletion.problems(self.tree, gone, lambda name: None, lambda name: (self.tree / name).is_file(),
                                        moved=accepted)
         if found:
             raise Rejected('orphan-record', '\n'.join([
                 'This PR deletes unit files that match records still name, and these functions were not accepted in '
                 'another unit, so nothing was merged:', *(f'- {line}' for line in found),
+                # This replaces the usual status comment, so it has to say why each function was turned down.
+                'What was not accepted in this PR:', *other_failure_lines(decision, set()),
                 'Fix the functions in their new unit, or keep the old unit files, then push.']))
 
     def refuse_repeats_from_main(self, number, head, main=None):
@@ -7386,7 +7390,7 @@ class Bot:
                     self.check_head(number, head, 'merge')
                     checked_main = self.refuse_repeats_from_main(number, head)
                     self.refuse_unreviewed(number, head, state.get('delta'))
-                    self.refuse_orphans(state.get('delta'), verdicts)
+                    self.refuse_orphans(state.get('delta'), decision)
                     if self.land_with_records(pr, state, [int(r) for r, v in verdicts.items() if v == 'matched'],
                                               subject, body, checked_main):
                         state.set('merged', True)

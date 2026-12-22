@@ -310,6 +310,7 @@ class LandingTests(unittest.TestCase):
                 self.assertEqual(bot.seen('gh', 'pr', 'merge'), [])
                 self.assertIn('0x20', bot.comments[-1]['body'])
                 self.assertIn('nothing was merged', bot.comments[-1]['body'])
+                self.assertIn('the review did not approve it', bot.comments[-1]['body'])
 
     def test_a_moved_function_that_was_accepted_may_leave_its_old_unit(self):
         bot = self.bot('matched', 'approve')
