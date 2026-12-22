@@ -5,7 +5,7 @@
 // hkpSetupStabilizationAtom, enabled, maxAngle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // unk02_0F, unk04, unk08, unk58: GUESS(low); parts of the atoms that nothing here reads, named by offset (the community headers call some of them padding)
 // hkpBallSocketConstraintAtom, solvingMethod, bodiesToNotify, velocityStabilizationFactor, maxImpulse, inertiaStabilizationFactor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the stabilisation factor is the byte that the community header's hkUFloat8 holds
-// hkpSetLocalTransformsConstraintAtom, transformA, transformB: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); each hkTransform is declared as the four hkVector4 it holds: three rotation columns, then the translation
+// hkpSetLocalTransformsConstraintAtom, transformA, transformB: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); CommonLibSSE-NG types each as an hkTransform (four hkVector4: three rotation columns, then the translation); here each is the same 64 bytes as float[4][4], for the reason the comment above the role-named atoms gives
 // hkp2dAngConstraintAtom, freeRotationAxis: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkpAngLimitConstraintAtom, limitAxis: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkpTwistLimitConstraintAtom, twistAxis, refAxis: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -13,7 +13,7 @@
 // minAngle, maxAngle, angularLimitsTauFactor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkpAngFrictionConstraintAtom, firstFrictionAxis, numFrictionAxes, maxFrictionTorque: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkpAngMotorConstraintAtom, motorAxis, initializedOffset, previousTargetAngleOffset, correspondingAngLimitSolverResultOffset, targetAngle, motor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// hkpRagdollMotorConstraintAtom, previousTargetAnglesOffset, target_bRca, motors: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the matrix is declared as the three hkVector4 columns it holds
+// hkpRagdollMotorConstraintAtom, previousTargetAnglesOffset, target_bRca, motors: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); CommonLibSSE-NG types the matrix as three hkVector4 columns; here it is the same 48 bytes as float[3][4], for the reason the comment above the role-named atoms gives
 // hkpConstraintMotor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward declaration only
 // LocalTranslationsAtom, LocalRotationsAtom, LinearAtom, LinearLimitAtom, LinearSoftAtom, LinearMotorAtom, LinearFrictionAtom, AngularAtom, SpringAtom, PulleyAtom, BridgeAtom: GUESS(medium); named for the role of each atom in the constraint; the sizes add up to the sizes that the Clone functions copy
 // translationA, translationB, rotationA, rotationB, axisIndex, min, max, tau, damping, isEnabled, initializedFlagOffset, previousTargetPositionOffset, targetPosition, constraintMotor, frictionAxis, maxFrictionForce, firstConstrainedAxis, numConstrainedAxes, length, fixedPivotAinWorld, fixedPivotBinWorld, ropeLength, leverageOnBodyB, buildJacobianFunc, constraintData: GUESS(medium); named for the role of the member in its atom

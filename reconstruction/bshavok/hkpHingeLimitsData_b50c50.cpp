@@ -1,5 +1,5 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations; CrashLogger PDB names; FNV sibling, for the name Atoms only).
-// SPDX-License-Identifier: CC0-1.0
+// Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations; CrashLogger PDB names; the FNV sibling, which declares the same name Atoms, not a source of this unit).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: Stamped as a twin of matched 0xaddc20 (bshavok/hkbAttributeModifier_addc20) and of 0xb87b20 (bshavok/hkpBallAndSocketConstraintData_b50660): source copied, class, base and sizes replaced.
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh.json
 // Adapted bodies: none.
