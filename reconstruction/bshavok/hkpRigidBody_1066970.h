@@ -27,7 +27,7 @@ static_assert(sizeof(hkpMotion) == 0x140, "hkpMotion size");
 class hkpRigidBody
 {
 public:
-    bool IsHurtfulBody();  // compared: 0x1066970
+    static bool IsHurtfulBody(hkpRigidBody* pBody);  // compared: 0x1066970
 
     std::uint8_t unknown00[0x4C];   // 00
     std::uint32_t unk04C;           // 4C
