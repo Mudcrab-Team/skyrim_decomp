@@ -9,7 +9,6 @@
 // 0xffc810 BSProceduralLightningController::LoadBinary
 // 0xffe540 BSProceduralLightningController::InterpolatorIsCorrectType
 // 0xffc920 BSProceduralLightningController::RegisterStreamables
-// 0xffca50 BSProceduralLightningController::IsEqual
 // 0xffdce0 BSProceduralLightningController::SendGeomEvent
 // 0xffd8f0 BSProceduralLightningController::CreatePoseInterpolator
 // CI hash: 0xffd8f0 ?CreatePoseInterpolator@BSProceduralLightningController@@UEAAPEAVNiInterpolator@@G@Z
