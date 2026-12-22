@@ -1,5 +1,5 @@
 // Source exposure: mixed (the 2013 linker map; the pinned image listing; fnv_decomp, read as said below; further sources as the included header states).
-// Code origin: names as labelled in the header. Stamped as a twin of 0x4385b0 (skyrim_shared/facegen/BSFaceGenMorphDataHead_4385b0, same change); the table and its length differ.
+// Code origin: names as labelled in the header. Stamped as a twin of 0x4385b0 (skyrim_shared/facegen/BSFaceGenMorphDataHead_4385b0, same change); the table differs; it has as many entries.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/facegen/bsfacegenmorphdata.cpp:485 has the same function of an older engine (CC0-1.0); it was read while drafting, and no code was taken from it
 // 0x438610 BSFaceGenMorphDataHead_438610::GetModifierMorph

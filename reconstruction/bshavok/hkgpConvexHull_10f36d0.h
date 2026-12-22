@@ -52,7 +52,7 @@ class hkgpConvexHullImpl
 {
 public:
     // Reports an error, and stops in a debugger when the reporter asks for it, unless the indices were built.
-    // hot path: every getter that needs indices (also 0x10f34f0 and 0x10f35d0) carries its own copy of this check
+    // The getters 0x10f36d0, 0x10f3840 and 0x10f3930 each carry a copy of this check and report the same source line, 359, so it is one shared function.
     __forceinline void CheckIndices() const
     {
         if (!hasIndices) {
