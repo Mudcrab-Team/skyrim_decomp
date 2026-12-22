@@ -190,6 +190,31 @@ class MappingCheckTests(unittest.TestCase):
         self.assertNotEqual(self.repo.rev(), head)
         self.assertEqual(mapping_check.check(self.repo.root, self.repo.base_sha, self.repo.rev(), None, False), ['json'])
 
+    def test_a_mapping_in_a_packed_form_is_judged_like_the_full_one_and_may_not_switch_forms(self):
+        base = dict(self.repo.base, target_build_id=BUILD)
+
+        def commit(doc, form):
+            self.repo.write('data/progress.json', progress_io.dumps(doc, form))
+            self.repo.git('add', '-A')
+            self.repo.commit('step')
+            return self.repo.rev()
+
+        added = dict(base, functions=base['functions'] + [entry(0x3000)])
+        bad = dict(base, functions=base['functions'] + [dict(entry(0x3000), status='matched')])
+        full, packed = commit(base, 1), commit(base, 2)
+        for start, doc, form, expected in ((packed, added, 2, []), (packed, bad, 2, ['status']),
+                                           (packed, added, 1, ['json']), (full, added, 2, ['json'])):
+            with self.subTest(expected=expected, form=form):
+                self.repo.git('checkout', '-q', '-B', 'pr', start)
+                head = commit(doc, form)
+                self.assertEqual(mapping_check.check(self.repo.root, start, head, None, False), expected)
+        # A damaged packed file is a refusal, not a crash.
+        self.repo.git('checkout', '-q', '-B', 'pr', packed)
+        self.repo.write('data/progress.json', '{"row_format": 2, "functions": [{"rva": 1, "name_source": "@0"}]}')
+        self.repo.git('add', '-A')
+        self.repo.commit('damaged')
+        self.assertEqual(mapping_check.check(self.repo.root, packed, self.repo.rev(), None, False), ['json'])
+
     @unittest.skipIf(sys.platform == 'win32', 'the workflow filter is awk, which a Windows host does not have')
     def test_workflow_shape_filter_agrees_with_the_python_shape(self):
         """The awk that picks the lane in both workflows must accept exactly what shape() accepts."""

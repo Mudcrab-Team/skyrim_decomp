@@ -26,7 +26,8 @@ ENTRY_KEYS = frozenset(('build_id', 'evidence', 'id', 'name', 'name_origin', 'na
 NAME_ORIGINS = frozenset(('EXE_RTTI', 'COMMUNITY', 'CRASHLOGGER_PDB', 'SYMBOLS', 'OBSERVED', 'GUESS'))
 CODES = {
     'shape': 'the PR must change data/progress.json and may only add new findings/*.md besides',
-    'json': 'data/progress.json is not valid JSON in the canonical layout',
+    'json': 'data/progress.json is not valid JSON in the canonical layout and form of the base '
+            '(merge main, then run python3 tools/progress_io.py)',
     'top-level': 'something other than the `functions` list changed',
     'removed': 'an existing entry was removed',
     'modified': 'an existing entry was modified or moved',
@@ -132,16 +133,22 @@ def changes(repo, base, head):
 
 
 def load(repo, ref):
-    """(document, canonical?) of data/progress.json at ref; (None, False) when it does not parse."""
+    """(document with full rows, form) of data/progress.json at ref.
+
+    The form is progress_io's number when the text is what tools/progress_io.py writes (the layout tools/check.py
+    requires), else None. (None, None) when the file does not parse as an inventory.
+    """
     text = git(repo, 'show', f'{ref}:{PROGRESS}').stdout.decode()
     try:
-        doc = json.loads(text)
-        ok = isinstance(doc, dict) and isinstance(doc.get('functions'), list) and all(
-            isinstance(f, dict) and isinstance(f.get('rva'), int) for f in doc['functions'])
-    except ValueError:
-        return None, False
-    # The canonical layout is the one tools/check.py requires: progress_io's one row per line.
-    return (doc if ok else None), ok and text == progress_io.dumps(doc)
+        raw = json.loads(text)
+        ok = isinstance(raw, dict) and isinstance(raw.get('functions'), list) and all(
+            isinstance(f, dict) and isinstance(f.get('rva'), int) for f in raw['functions'])
+        if not ok:
+            return None, None
+        doc, canonical = progress_io.document(text)
+    except (AttributeError, KeyError, TypeError, ValueError):
+        return None, None
+    return doc, progress_io.form_of(raw) if canonical else None
 
 
 def run_leakgrep(repo, base, head):
@@ -160,9 +167,10 @@ def check(repo, base, head, main=None, scan=True):
     """Reason codes (empty list: valid)."""
     if not shape(changes(repo, base, head)):
         return ['shape']
-    old, _ = load(repo, base)
-    new, canonical = load(repo, head)
-    if old is None or new is None or not canonical:
+    old, old_form = load(repo, base)
+    new, form = load(repo, head)
+    # Switching the form rewrites every line, which is a maintainer's change and not a mapping.
+    if old is None or new is None or form is None or form != (old_form or form):
         return ['json']
     current = load(repo, main)[0] if main else None
     if main and current is None:
