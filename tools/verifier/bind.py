@@ -117,7 +117,7 @@ the Drafter wrote them (`BSTimer::QGlobalTimeMultiplier`, `GetArmorKind`), value
 
 Keys may start with `_` (the CRT's `_Init_thread_epoch`); only a `_` key whose value is neither an
 RVA nor a `tls:` value is skipped, as a note. `data/crt-bind-defaults.json` ({build id: {name: value}})
-supplies the CRT thread-safe-static symbols of a build as hints of lowest priority, used only when the
+supplies the CRT thread-safe-static symbols and the throw helper of a build as hints of lowest priority, used only when the
 object references them; a unit's `// CI hash:` line and a private hint override it.
 
 A hint whose RVA is a compared function's RVA names that function's decorated or qualified name.
@@ -1173,7 +1173,7 @@ def load_tls_hints(task_dir):
 
 
 def crt_defaults(repo, build_id):
-    """Hints for the CRT's thread-safe-static support symbols in this build, from data/crt-bind-defaults.json.
+    """Hints for the CRT's thread-safe-static support symbols and its throw helper in this build, from data/crt-bind-defaults.json.
 
     Their addresses are properties of the image (the CRT is linked in), not of any unit, and none has
     a community name, so without defaults every unit with a function-local static would need the
@@ -1751,11 +1751,13 @@ def bind(task_dir, obj_path, image_path=None, objdump=None, repo=REPO, *, source
                         label = 'object lifetime position' if shown in life_known and shown not in known else 'position'
                         if not contradicts(target, pos - addend, label):
                             how, value = label, pos - addend
-                    elif (pos is not None and is_funclet and state is not None and rel.kind in REL32_TAIL
+                    elif (pos is not None and is_funclet and isinstance(state, int) and rel.kind in REL32_TAIL
                           and starts is not None and pos in starts):
                         # The compiler's own destructor of a local is a function of the image the pack
                         # need not list; the relocated target being a known function start is the evidence.
-                        how, value = ('catch handler position' if isinstance(state, tuple) else 'unwind funclet position'), pos
+                        # Not for a catch handler (a tuple state): the Drafter writes its calls, so only a
+                        # target the pack lists is evidence for those.
+                        how, value = 'unwind funclet position', pos
                     contradicted = value is None and pos is not None and pos not in accept and pos - addend not in accept
                 want = pool_constant_bytes(ref) or (string_literal_bytes(ref) or (None,))[0]
                 if value is None and want is not None and image is not None:
