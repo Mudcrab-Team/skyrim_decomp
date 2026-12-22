@@ -90,6 +90,26 @@ class OnDemandSelectionTests(unittest.TestCase):
         self.assertEqual(extent(0x2300), (60, 'single-pdata-entry'))
         self.assertEqual(extent(0x2500), (0, None))
 
+    def test_a_claimed_row_keeps_its_mark_and_a_false_start_is_never_offered(self):
+        false_start = min(offers.NOT_A_START)
+        table = [dict(rva=r, size=20) for r in (0x2000, 0x2100, false_start)]
+        claim = dict(number=1, url='u', build_id='b', entries=[[r, r + 1] for r in (0x2000, 0x2100, false_start)])
+        select = lambda metadata, known, extra, kept: (set(kept) & set(metadata), {})
+        with tempfile.TemporaryDirectory() as tmp, \
+                mock.patch.multiple(offers.contrib, candidates=mock.Mock(return_value=[]),
+                                    inventory=mock.Mock(return_value={'functions': []}),
+                                    target_manifest=mock.Mock(return_value=dict(build_id='b', image_sha256=offers.hashes.digest(b'x')))), \
+                mock.patch.multiple(offers, PeImage=mock.Mock(return_value=mock.Mock(runtime_functions=lambda: [])),
+                                    plan_window=mock.Mock(return_value=({}, [], 0)), select_on_demand=select,
+                                    published_sizes=mock.Mock(return_value={0x2000: 20, false_start: 20}),
+                                    retained_on_demand=mock.Mock(return_value={0x2000, false_start})):
+            path = Path(tmp) / 'table.jsonl'
+            path.write_text('\n'.join(map(json.dumps, table)), encoding='utf-8')
+            rows = offers.collect(tmp, b'x', path, [claim])[0]['functions']
+            self.assertEqual([(r['rva'], r.get('on_demand')) for r in rows], [(0x2000, True), (0x2100, None)])
+            with self.assertRaisesRegex(ValueError, 'no offered function: 0x9000'):
+                offers.collect(tmp, b'x', path, [claim], resize=[0x9000])
+
     def test_retained_rows_come_from_the_published_list(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / offers.hashes.OFFERED

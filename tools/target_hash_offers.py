@@ -30,6 +30,8 @@ ON_DEMAND_MAX = 256  # PR-claimed functions published per run; at least one PR's
 # Static initializers and teardowns can be claimed on demand outside the ordinary-only window.
 ON_DEMAND_KINDS = claimable.ON_DEMAND_KINDS
 PLAN_IDLE_HOURS = 12  # a plan directory untouched this long is treated as abandoned and stops reserving
+# Rows a function table lists that start inside another function. Never offered, so no refill or PR header brings them back.
+NOT_A_START = frozenset({0x3e71c0, 0x15a6f2b, 0x15a6f51, 0x15a6f71, 0x15a6f93})
 MIN_RVA = 0x1000  # nothing below the first section holds a function; keeps sizes in plan files from reading as RVAs
 PDB_DIR = 'reconstruction/generated/crashlogger_pdb'  # generated layout headers, label CRASHLOGGER_PDB(59818@version)
 
@@ -302,13 +304,13 @@ def retained_on_demand(root):
 
 
 def collect(root, image_bytes, function_table, claims, low_water=LOW_WATER, slice_size=SLICE, reserved=(), extra=(),
-            rva_range=None, resize=(), withdraw=()):
+            rva_range=None, resize=()):
     target=contrib.target_manifest(root)
     if hashes.digest(image_bytes)!=target['image_sha256']:
         raise ValueError('image differs from pinned build')
     progress=contrib.inventory(root)
     known={f['rva']:f for f in progress['functions']}
-    metadata={f['rva']:f for f in map(json.loads,function_table.read_text().splitlines())}
+    metadata={f['rva']:f for f in map(json.loads,function_table.read_text().splitlines()) if f['rva'] not in NOT_A_START}
     image=PeImage(image_bytes);pdata={a:b-a for a,b,_ in image.runtime_functions()}
     selected=[c for c in claims if not c.get('pull_request') and c.get('build_id')==target['build_id']]
     wanted=set()
@@ -323,11 +325,12 @@ def collect(root, image_bytes, function_table, claims, low_water=LOW_WATER, slic
     # a claimed row keeps the mark: without it the row, and its hash, would go when the claim lapses
     on_demand=set(on_demand)-set(classes)
     wanted|=on_demand
-    # after every source of rows: a withdrawn RVA is no function start, so nothing may bring it back in this run
-    for gone in withdraw:wanted.discard(gone);next_.discard(gone);classes.pop(gone,None);on_demand.discard(gone)
     rows=[];unresolved=[]
     published=published_sizes(root)
-    for rva in sorted((wanted|next_)-known.keys()):
+    offered=(wanted|next_)-known.keys()-NOT_A_START  # a claim or the published list may still name one
+    if set(resize)-offered:
+        raise ValueError('--resize names no offered function: '+', '.join(hex(r) for r in sorted(set(resize)-offered)))
+    for rva in sorted(offered):
         fn=metadata.get(rva)
         size,source=row_extent(rva,fn,published,pdata,resize)
         if not size:unresolved.append(rva);continue
@@ -362,13 +365,11 @@ def main(argv=None):
                    help='RVA an open PR claims that has no row yet; published when it is a real function start (repeatable)')
     p.add_argument('--resize',action='append',default=[],type=lambda v:int(v,0),
                    help='published RVA whose size the function table replaces; otherwise a published size stays (repeatable)')
-    p.add_argument('--withdraw',action='append',default=[],type=lambda v:int(v,0),
-                   help='offered RVA to take off the list because it is not a function start (repeatable)')
     a=p.parse_args(argv)
     ctx=contrib.Ctx(repo=ROOT,interactive=False)
     index=ctx.github().open_items(refresh=True)
     reserved=reserved_rvas(a.reserved_dir,a.plan_idle_hours or None)
-    output,window=collect(ROOT,a.image.read_bytes(),a.function_table,index.records,a.low_water,a.slice_size,reserved,a.extra_rva,a.rva_range,a.resize,a.withdraw)
+    output,window=collect(ROOT,a.image.read_bytes(),a.function_table,index.records,a.low_water,a.slice_size,reserved,a.extra_rva,a.rva_range,a.resize)
     claimable.write_sharded(ROOT,hashes.OFFERED,output,'functions',claimable.OFFERED_ROWS)
     import target_facts  # the sidecar must follow the list it describes
     target_facts.write(ROOT,target_facts.build(ROOT))
