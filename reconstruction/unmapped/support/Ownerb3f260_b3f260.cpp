@@ -7,6 +7,8 @@
 // CI hash: 0xb3f260 ?FinishLoadedObject@Ownerb3f260@@SAXPEAXH@Z
 #include "Ownerb3f260_b3f260.h"
 
+#include <new>
+
 // Runs the loaded-object constructor on an object in place.
 void Ownerb3f260::FinishLoadedObject(void* a_object, std::int32_t a_finishing)
 {

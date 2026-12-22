@@ -23,6 +23,7 @@ struct Refdfd240
         Counteddfd240* held = a_other.object;
         if (held) {
             held->refCount += 1;
+            // NOTE: original reads the other's pointer again after adding the reference.
             held = a_other.object;
         }
         object = held;
@@ -58,9 +59,10 @@ struct Bucketsdfd240
 class Ownerdfd240
 {
 public:
-    // guess: adds a value to the chained table under the given hash. It grows the table first when it is full,
-    // puts the value in its main bucket when that is free, and otherwise moves the main bucket's current entry to a free
-    // slot (or keeps it there when it already belongs) before taking the main bucket.
+    // guess: adds a value to the chained table under the given hash. It grows the table first when its count
+    // passes about four fifths of its size, and puts the value in its main bucket when that is free. Otherwise it copies
+    // the main bucket's current entry to a free slot and puts the new value in the main bucket: an entry of this bucket
+    // is linked after the new value, and the chain of an entry that belongs elsewhere is relinked to the copy.
     void Functiondfd240(std::uint64_t a_second, const Refdfd240* a_value, std::uint64_t a_hash);  // compared: 0xdfd240
 
     // Not reconstructed here; guess: grows the table to the given number of slots.

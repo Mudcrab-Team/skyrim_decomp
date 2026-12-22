@@ -6,9 +6,10 @@
 // Adapted bodies: none.
 #include "Ownerdfd3c0_dfd3c0.h"
 
-// guess: adds a value to the chained table under the given hash. It grows the table first when it is full,
-// puts the value in its main bucket when that is free, and otherwise moves the main bucket's current entry to a free
-// slot (or keeps it there when it already belongs) before taking the main bucket.
+// guess: adds a value to the chained table under the given hash. It grows the table first when its count
+// passes about four fifths of its size, and puts the value in its main bucket when that is free. Otherwise it copies
+// the main bucket's current entry to a free slot and puts the new value in the main bucket: an entry of this bucket
+// is linked after the new value, and the chain of an entry that belongs elsewhere is relinked to the copy.
 void Ownerdfd3c0::Functiondfd3c0(std::uint64_t a_second, const Refdfd3c0* a_value, std::uint64_t a_hash)
 {
     Bucketsdfd3c0* table = storage;

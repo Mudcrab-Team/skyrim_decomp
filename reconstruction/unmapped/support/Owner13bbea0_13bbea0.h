@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: Stamped as a twin of 0x13bbd80 (unmapped/support/Owner13bbd80_13bbd80): source copied, names replaced by placeholders.
 // Array1264e70, first, last, end, Element1264e70: from unmapped/support/Element1264e70.h, labelled there
-// g_allocator3356368, acquire, release: GUESS(low) STANDIN; from unmapped/support/Allocator3356368.h, labelled there (included by Element1264e70.h)
+// g_allocator3356368, acquire, release: from unmapped/support/Allocator3356368.h (included by Element1264e70.h), labelled there
 // Owner13bbea0, Part13bbea0, first, second, third, fourth, tail, unk18, unk60, unka8, unk108, Destroy13bbea0, ReleaseBlock13bbea0: GUESS(low) STANDIN; owner and part types are unknown, only what the code uses is declared
 // a_block, a_object: GUESS(low) STANDIN; placeholder names
 #pragma once
