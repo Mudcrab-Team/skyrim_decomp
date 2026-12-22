@@ -49,14 +49,22 @@ struct SceneArray
 static_assert(sizeof(SceneArray<std::uint32_t>) == 0x18, "SceneArray size");
 
 // BGSScenePhase3ae110: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a partial view of BGSScenePhase, which this unit only reverts
+// unk00, unk08, unk10, unk11, unk12, unk13, unk14: GUESS(low); fields named by offset
 // BGSScenePhase3ae110::Revert: CRASHLOGGER_PDB(59818@2026.10.24)
 class BGSScenePhase3ae110
 {
 public:
     void Revert(BGSLoadFormBuffer* a_buf);  // callee at 0x3ae110
 
-    std::uint8_t unknown00[0x18];  // 00
+    void*         unk00;  // 00
+    void*         unk08;  // 08
+    std::uint8_t  unk10;  // 10
+    std::uint8_t  unk11;  // 11
+    std::uint8_t  unk12;  // 12
+    std::uint8_t  unk13;  // 13
+    std::uint32_t unk14;  // 14
 };
+static_assert(sizeof(BGSScenePhase3ae110) == 0x18, "BGSScenePhase3ae110 size");
 
 // SceneActorVisitor, Visit: GUESS(low); handles one actor of the scene (callee at 0x3a9630)
 struct SceneActorVisitor

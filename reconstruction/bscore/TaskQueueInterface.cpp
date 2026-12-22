@@ -1,4 +1,4 @@
-// Source exposure: mixed (local target analysis, public declarations and permitted sibling; CommonLibSSE-NG declarations; CrashLogger PDB names; through TESForm_667ad0.h, community declarations).
+// Source exposure: mixed (local target analysis, public declarations and permitted sibling; CommonLibSSE-NG declarations; through TESForm_667ad0.h, community declarations).
 // Origin: reconstructed from target and sibling hints.
 // names: GUESS(low); signatures and type names are hypotheses.
 // TaskQueueInterface::QueueNodeDetach: SIBLING(fo4-private@1b765c70, author-permission); adapted task construction.
@@ -13,8 +13,6 @@
 // CI hash: 0x6682b0 ?Function6682b0@TaskQueueInterface@@QEAAXPEAVTESObjectREFR@@MMMM@Z
 // 0x668bd0 TaskQueueInterface::Function668bd0
 // CI hash: 0x668bd0 ?Function668bd0@TaskQueueInterface@@QEAAXPEAVTESObjectREFR@@PEAVRipplePoint@@ME@Z
-// 0x669150 TaskQueueInterface::QueueReferenceTask
-// CI hash: 0x669150 ?QueueReferenceTask@TaskQueueInterface@@QEAAXPEAUTaskReferenceSource@@@Z
 #include "TaskQueueInterface.h"
 #include <intrin.h>
 
@@ -68,20 +66,6 @@ void TaskQueueInterface::Function668bd0(TESObjectREFR* ref, RipplePoint* pos, fl
     if (ref) {
         // Atomically retain the object while the queued task owns it.
         _InterlockedIncrement(&ref->refCount);
-    }
-    QueueIfActive(task);
-}
-
-// Queue one packed task holding the reference's handle, or the invalid handle when it has none.
-void TaskQueueInterface::QueueReferenceTask(TaskReferenceSource* a_target) {
-    BSPackedTask task;
-    task.data[0].integer = 65;
-    std::uint32_t handle;
-    if (a_target && (a_target->flags & 0x3FF) == 0) {
-        task.data[1].integer = kInvalidRefHandle;
-    } else {
-        CreateRefHandleId(&handle, a_target);
-        task.data[1].integer = handle;
     }
     QueueIfActive(task);
 }

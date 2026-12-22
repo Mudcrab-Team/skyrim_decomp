@@ -5,8 +5,7 @@
 // MagicTarget::GetTargetStatsObject, MagicTarget::IsInvulnerable, MagicTarget::MagicTargetIsActor, MagicTarget::GetActiveEffectList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MagicTarget::sub_140552840: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESObjectREFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TargetEffect::Dispel: CRASHLOGGER_PDB(59818@2026.10.24)
-// MagicTarget::DispelEffectsFromItem: GUESS(low); CrashLogger records this name with an address suffix
+// TargetEffect::Dispel, MagicTarget::DispelEffectsFromItem_1405527C0: CRASHLOGGER_PDB(59818@2026.10.24); the suffix is part of the recorded name, not an address in this build
 // TargetEffect, TargetEffectNode, EffectVisitor, Sub140552840Visitor, unknown08, field58, field7C: GUESS(low); TargetEffect is a partial view of ActiveEffect
 // MagicTarget::Function5d1930, TargetEffect::Function5bb090, TargetEffect::Function5bb0a0: GUESS(low)
 #pragma once
@@ -57,7 +56,7 @@ public:
     virtual TargetEffectNode* GetActiveEffectList();
 
     void sub_140552840(void* arg1, const std::uint32_t& arg2, void* arg3, void* arg4, std::uint32_t arg5);
-    void DispelEffectsFromItem(void* a_item, bool a_flag);
+    void DispelEffectsFromItem_1405527C0(void* a_item, bool a_flag);
     float Function5d1930(void* a_item);
 
     // TODO members: replace part of the padding with the members the bodies read,

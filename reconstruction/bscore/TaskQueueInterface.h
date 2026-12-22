@@ -1,4 +1,4 @@
-// Source exposure: mixed (local target analysis, public declarations and permitted sibling; CommonLibSSE-NG declarations; CrashLogger PDB names; through TESForm_667ad0.h, community declarations).
+// Source exposure: mixed (local target analysis, public declarations and permitted sibling; CommonLibSSE-NG declarations; through TESForm_667ad0.h, community declarations).
 // Origin: reconstructed from target and sibling hints.
 // names: GUESS(low); signatures and type names are hypotheses.
 // TaskQueueInterface::QueueNodeDetach: SIBLING(fo4-private@1b765c70, author-permission); adapted task construction.
@@ -27,15 +27,6 @@ public:
     float y;
     float z;
 };
-// TaskReferenceSource, flags: GUESS(low); the flags word at offset 0x28 is the only member read
-struct TaskReferenceSource {
-    unsigned char unknown[0x28];
-    std::uint32_t flags;  // 28
-};
-// CreateRefHandleId: CRASHLOGGER_PDB(59818@2026.10.24); the parameters are from this unit's call
-// kInvalidRefHandle: GUESS(low); the name the pointer-handle unit uses
-void CreateRefHandleId(std::uint32_t* a_out, TaskReferenceSource* a_target);
-extern const std::uint32_t kInvalidRefHandle;
 class TaskQueueInterface {
 public:
     void QueueIfActive(BSPackedTask& task);
@@ -43,6 +34,4 @@ public:
     void QueueActorKnockParalyze(Actor* actor);
     void Function6682b0(TESObjectREFR* ref, float a2, float a3, float a4, float a5);
     void Function668bd0(TESObjectREFR* ref, RipplePoint* pos, float a4, std::uint8_t a5);
-    // QueueReferenceTask, TaskReferenceSource, a_target: GUESS(low); no name for this slot
-    void QueueReferenceTask(TaskReferenceSource* a_target);
 };

@@ -23,7 +23,6 @@
 #include "BGSSaveGameBuffer.h"
 
 #include <cstring>
-#include <intrin.h>
 
 // ReleaseMemory: GUESS(low); returns one buffer's storage to the memory manager.
 // noexcept: the exception data of 0x63a250 has one state, whose action is terminate, over this helper's calls.
@@ -50,19 +49,7 @@ void BGSSaveGameBuffer::SaveBlock16()
 {
     Block16 block;
     ProduceBlock16(&block);
-    const std::uint32_t position = bufferPosition;
-    ExpandBuffer(position + static_cast<std::uint32_t>(sizeof(block)));
-    if (!gSaveManager639f80->skipPayload)
-    {
-        // The block is copied as one sixteen-byte value; the buffer position need not be aligned.
-        const __m128 value = _mm_loadu_ps(&block.unk00);
-        // Store it at the current position, which need not be aligned.
-        _mm_storeu_ps(reinterpret_cast<float*>(static_cast<std::uint8_t*>(buffer) + position), value);
-    }
-    if (position + static_cast<std::uint32_t>(sizeof(block)) > bufferPosition)
-    {
-        bufferPosition = position + static_cast<std::uint32_t>(sizeof(block));
-    }
+    SaveBytes(&block, sizeof(block));
 }
 
 // GetActor: the target returns a null pointer.

@@ -7,8 +7,8 @@
 // 0x17ee30 MagicTarget::IsInvulnerable
 // 0x17eea0 MagicTarget::MagicTargetIsActor
 // 0x5d0e30 MagicTarget::sub_140552840
-// 0x5d0db0 MagicTarget::DispelEffectsFromItem
-// CI hash: 0x5d0db0 ?DispelEffectsFromItem@MagicTarget@@QEAAXPEAX_N@Z
+// 0x5d0db0 MagicTarget::DispelEffectsFromItem_1405527C0
+// CI hash: 0x5d0db0 ?DispelEffectsFromItem_1405527C0@MagicTarget@@QEAAXPEAX_N@Z
 // 0x5d1930 MagicTarget::Function5d1930
 // CI hash: 0x5d1930 ?Function5d1930@MagicTarget@@QEAAMPEAX@Z
 #include "MagicTarget.h"
@@ -50,7 +50,7 @@ void MagicTarget::sub_140552840(void* arg1, const std::uint32_t& arg2, void* arg
 }
 
 // Dispel every listed effect that came from a_item, unless its bit 18 excludes it.
-void MagicTarget::DispelEffectsFromItem(void* a_item, bool a_flag)
+void MagicTarget::DispelEffectsFromItem_1405527C0(void* a_item, bool a_flag)
 {
     if (!a_item)
         return;

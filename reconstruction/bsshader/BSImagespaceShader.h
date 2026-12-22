@@ -2,7 +2,6 @@
 // the compared functions from the pinned image).
 // Code origin: Written for this reconstruction from the listing; ImageSpaceRange layout is a guess from the stores, and the range pair is written as one 64-bit store.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Declarations derived from powerof3/CommonLibSSE are GPL-3.0 (its licence).
 // BSImagespaceShader: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // NiRefObject, BSShader: STANDIN EXE_RTTI
@@ -17,7 +16,6 @@
 // Renderer, g_renderer, Renderer::SetFlagA, Renderer::SetFlagB, Renderer::SetFlagC, Renderer::SetFlagD, Renderer::SetFlagE, Renderer::SetFlagF, Renderer::CopyBytes: GUESS(low)
 // g_shadowFlags, g_shadowModeA, g_shadowModeB, g_shadowSlotB, g_shadowDirtyB: GUESS(low); the globals are bound by the unit's bind-hints.json
 // ImageSpaceRange: GUESS(low); layout inferred from the stores of Function15410e0
-// Function1541d90, RefArray1541d90, RefObject1541d90, RefPtr1541d90: GUESS(low) STANDIN
 #pragma once
 
 #include <cstdint>
@@ -48,37 +46,10 @@ public:
 };
 static_assert(sizeof(NiRefObject) == 0x10, "NiRefObject size");
 
-struct RefObject1541d90
-{
-    std::uint8_t unknown00[0x8];
-    long refCount;
-};
-
-struct RefPtr1541d90
-{
-    RefObject1541d90* ptr;
-};
-
-class IAllocatorFunctor1541d90;
-
-struct RefArray1541d90
-{
-    RefObject1541d90** data;    // 00
-    std::uint32_t capacity;     // 08
-    std::uint32_t unk0C;        // 0c
-    std::uint32_t size;         // 10
-    std::uint32_t unk14;        // 14
-
-};
-static_assert(sizeof(RefArray1541d90) == 0x18, "RefArray1541d90 size");
-
-// A partial view of BSShader; CrashLogger gives 0x90 bytes.
 class BSShader : public NiRefObject
 {
 public:
-    std::uint8_t unknown10[0x8];   // 10
-    RefArray1541d90 array18;       // 18
-    std::uint8_t unknown30[0x60];  // 30
+    std::uint8_t unknown10[0x80];  // 10
 };
 static_assert(sizeof(BSShader) == 0x90, "BSShader size");
 
@@ -184,7 +155,6 @@ public:
     std::uint64_t* GetShaderMacros(std::uint64_t* a_out);
 public:
     static ImageSpaceRange* Function15410e0(ImageSpaceRange* a_result, void* a_value);
-    void Function1541d90(const RefPtr1541d90& a_ptr);
 };
 static_assert(sizeof(BSImagespaceShader) == 0x1A8, "BSImagespaceShader size");
 
