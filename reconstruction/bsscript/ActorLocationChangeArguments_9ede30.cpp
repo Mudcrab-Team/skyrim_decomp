@@ -1,8 +1,8 @@
 // Source exposure: mixed (the pinned image listing and its RTTI; community declarations, also through SkyrimVM_9dbac0.h, NativeFunctionBase.h and BSTArray.h).
-// Code origin: written from the pinned image listing, on the project's script headers, as a twin of ActorEquipArguments::operator() (the unit for 0x9edd50, by the same author and not in the project yet): source copied, the class and its members replaced.
+// Code origin: written from the pinned image listing, on the project's script headers, as a twin of ActorEquipArguments::operator() (this author's own unit for 0x9edd50, not published yet): source copied, the class and its members replaced.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x9ede30 ActorLocationChangeArguments::operator()
-// Adapted bodies: ActorEquipArguments::operator(), from the unit for 0x9edd50, by the same author and not in the project yet; same change, MIT.
+// Adapted bodies: ActorEquipArguments::operator(), from this author's own unit for 0x9edd50, which is not published yet; MIT.
 // CI hash: 0x9ede30 ??RActorLocationChangeArguments@@UEBA_NAEAV?$BSScrapArray@VVariable@BSScript@@@@@Z
 // kScriptEventContext: GUESS(low); the name and value it has in the merged header SkyrimVM_9dc4a0.h
 #include "ActorLocationChangeArguments_9ede30.h"
