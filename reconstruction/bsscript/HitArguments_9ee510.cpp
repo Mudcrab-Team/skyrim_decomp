@@ -11,6 +11,7 @@
 bool HitArguments::operator()(BSScrapArray<BSScript::Variable>& a_dst) const
 {
     const AutoMemContext context(kScriptEventContext);
+    // NOTE: here and below, an ID that finds no form is not handled; the null result is read.
     TESForm* source = nullptr;
     if (event->source) {
         source = TESForm::LookupByID(event->source);

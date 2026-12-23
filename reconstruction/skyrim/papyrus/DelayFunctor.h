@@ -31,8 +31,6 @@
 // Actor::currentProcess, ActorProcess: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; at the offset the merged header bsscript/Actor_6acb90.h gives it
 // Actor::Function6867d0, a_arg: STANDIN GUESS(low); the merged unit gamebryo/nimain/Owner6867d0.cpp has the function under a guessed class
 // a_rhs, a_formID, a_objectHealth, a_arg3, a_item, a_count, a_reason, a_extraList, a_moveToRef, a_dropLoc, a_rotate, a_resetInventory, a_attach3D, a_faction, a_removeInventory, a_realJail: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// What the units of the delayed script functors share: the functor base, the saved-data stream they load from
-// and save to, and partial views of the engine types they act on.
 #pragma once
 
 #include <cstddef>
@@ -42,6 +40,9 @@
 
 #include "../../bsscript/NativeFunctionBase.h"
 #include "../../skyrim_shared/refs/BSPointerHandleLookup.h"
+
+// What the units of the delayed script functors share: the functor base, the saved-data stream they load from
+// and save to, and partial views of the engine types they act on.
 
 class Actor;
 class ActorProcess;

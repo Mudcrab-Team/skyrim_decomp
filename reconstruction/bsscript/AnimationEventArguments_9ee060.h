@@ -10,7 +10,8 @@
 
 #include "IFunctionArguments.h"
 
-// Packs a text into a script value.
+// Packs a text into a script value, from a copy of the text. The helper of this name in StoryEventArguments.h packs
+// the text itself; the listing has the copy only here, so the two are kept apart.
 inline BSScript::Variable PackValue(const BSFixedString& a_text, BSScript::IVirtualMachine&)
 {
     const BSFixedString text(a_text);

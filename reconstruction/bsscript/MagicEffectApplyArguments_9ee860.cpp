@@ -11,6 +11,7 @@
 bool MagicEffectApplyArguments::operator()(BSScrapArray<BSScript::Variable>& a_dst) const
 {
     const AutoMemContext context(kScriptEventContext);
+    // NOTE: an ID that finds no form is not handled; the null result is read.
     EffectSetting* magicEffect = nullptr;
     if (event->magicEffect) {
         magicEffect = AsMagicEffect(TESForm::LookupByID(event->magicEffect));

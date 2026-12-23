@@ -11,9 +11,9 @@
 
 namespace SkyrimScript
 {
-    // Calls Function6867d0 on the actor. The error branch is only reached when the actor is gone and its process, read
-    // through the null pointer, is set; the image tests both in this order, so a missing actor is not caught. Returns
-    // no value.
+    // Calls Function6867d0 on the actor. Returns no value.
+    // NOTE: the null check is inverted in the original. The error branch is only reached when the actor is gone and
+    // its process, read through the null pointer, is set, so a missing actor is not caught.
     BSScript::Variable MoveToPackLocFunctor::operator()()
     {
         const ActorPointer18ff80 ref(actor);

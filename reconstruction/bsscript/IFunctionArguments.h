@@ -13,9 +13,6 @@
 // PackValue, ScriptValues, AsActor, GetFloatBits, bits, result: GUESS(low)
 // a_dst: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_src, a_object, a_vm, a_value, a_values, a_text, a_size, a_reference, a_number: GUESS(low)
-// What the argument packs of script events share: the interface they implement, the memory context they run
-// under, and the conversions of plain values and objects to script values. The merged SkyrimVM_9dbac0.h declares
-// the interface too, but on a string class without the members these packs need, so it is not included here.
 #pragma once
 
 #include <cstddef>
@@ -27,6 +24,10 @@
 #include "../bscore/BSTArray.h"
 #include "NativeFunctionBase.h"
 #include "TESForm.h"
+
+// What the argument packs of script events share: the interface they implement, the memory context they run
+// under, and the conversions of plain values and objects to script values. The merged SkyrimVM_9dbac0.h declares
+// the interface too, but on a string class without the members these packs need, so it is not included here.
 
 namespace BSScript
 {

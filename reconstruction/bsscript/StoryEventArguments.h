@@ -14,13 +14,14 @@
 // GetStoryEventMemberIndex, memberIndex, converter0, converter1, converter2, converter3, converter4, converter5, event, vm, count: GUESS(low)
 // actorValue, name, text, result: GUESS(low)
 // a_index, a_eventIndex, a_memberCode, a_code, a_code0, a_code1, a_code2, a_code3, a_event, a_vm, a_dst, a_text: GUESS(low)
+#pragma once
+
+#include "IFunctionArguments.h"
+
 // The arguments of the script call a story manager event starts. Each of up to six converters reads one member of
 // the event and packs it into its argument. The empty converters have no storage of their own beyond the byte an
 // empty class takes. PackObject<TESForm> exists twice in the image: the story converters call the copy at
 // 0x9d2180, the merged unit SkyrimVM_9e9ba0 is the other one.
-#pragma once
-
-#include "IFunctionArguments.h"
 
 class BGSKeyword;
 class BGSLocation;
