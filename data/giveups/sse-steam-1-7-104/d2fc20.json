@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd2fc20",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "explicit instantiation of the container's Add, alone and with Clear and the destructor",
+        "explicit instantiation of the base members in several combinations",
+        "nine ways to write the key's hash (branch, conditional expression, early return)",
+        "the value type with declared members and with inline array members"
+      ],
+      "still_differs": "The insert with a known hash is merged into the insert that computes the hash; the image keeps them apart and calls the first one from the grow function",
+      "suspected_cause": "Not known; possibly another function of the original file also calls the insert with a known hash, or the key's hash is written in a longer way",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
