@@ -12,6 +12,6 @@
 Turn_ef8e30 Turn_ef8e30::Intermediate(const Turn_ef8e30& a_previous, const Turn_ef8e30& a_current, const Turn_ef8e30& a_next)
 {
     const Turn_ef8e30 inverse = UnitInverse(a_current);
-    const Turn_ef8e30 middle = Exp(-0.25f * (Log(inverse * a_previous) + Log(inverse * a_next)));
+    const Turn_ef8e30 middle = Exp(Scaled(-0.25f, Log(inverse * a_previous) + Log(inverse * a_next)));
     return a_current * middle;
 }

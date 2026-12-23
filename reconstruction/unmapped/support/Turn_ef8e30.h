@@ -2,7 +2,7 @@
 // Code origin: adapted from the sibling decompilation; adapted bodies are named in the .cpp.
 // SPDX-License-Identifier: CC0-1.0
 // Turn_ef8e30::Intermediate, Turn_ef8e30: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp; where the sibling only has an address, the name is chosen here
-// w, x, y, z, UnitInverse, Log, Exp, a_other, a_turn, a_previous, a_current, a_next, inverse, middle: GUESS(low); computes the inner control rotation between two neighbours
+// w, x, y, z, UnitInverse, Log, Exp, Scaled, a_scale, a_other, a_turn, a_previous, a_current, a_next, inverse, middle: GUESS(low); computes the inner control rotation between two neighbours
 #pragma once
 
 // A rotation.
@@ -15,6 +15,10 @@ struct Turn_ef8e30
     static Turn_ef8e30 UnitInverse(const Turn_ef8e30& a_turn) { return Turn_ef8e30(a_turn.w, -a_turn.x, -a_turn.y, -a_turn.z); }
     static Turn_ef8e30 Log(const Turn_ef8e30& a_turn);  // callee at 0xef8d70
     static Turn_ef8e30 Exp(const Turn_ef8e30& a_turn);  // callee at 0xf0a820
+    static Turn_ef8e30 Scaled(float a_scale, const Turn_ef8e30& a_turn)
+    {
+        return Turn_ef8e30(a_scale * a_turn.w, a_scale * a_turn.x, a_scale * a_turn.y, a_scale * a_turn.z);
+    }
     static Turn_ef8e30 Intermediate(const Turn_ef8e30& a_previous, const Turn_ef8e30& a_current, const Turn_ef8e30& a_next);
 
     float w;  // 00
@@ -22,9 +26,3 @@ struct Turn_ef8e30
     float y;  // 08
     float z;  // 0C
 };
-
-// Each component scaled.
-inline Turn_ef8e30 operator*(float a_scale, const Turn_ef8e30& a_turn)
-{
-    return Turn_ef8e30(a_scale * a_turn.w, a_scale * a_turn.x, a_scale * a_turn.y, a_scale * a_turn.z);
-}
