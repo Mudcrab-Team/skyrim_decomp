@@ -88,7 +88,7 @@ that such an MIT library defines in its published source, under four conditions.
 The lint checks the values: it refuses a list of 8 or more byte-sized numbers unless the whole table matches a digest
 in `LIBRARY_TABLES` (`tools/lint_reconstruction.py`). For another table, open an issue that names the library, revision,
 file and table; do not post the values. A table of the game's own data stays forbidden (`LEGAL.md`), and a match is
-no evidence for a table's values: the comparison checks its address, not its contents.
+no evidence for the values of a `static` table: only its address is checked (`docs/comparator-contract.md`).
 
 If a source is questionable, stop using it for publication and ask the maintainer to review;
 do not paste questionable material into the issue used to discuss it.
