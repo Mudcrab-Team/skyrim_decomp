@@ -2839,7 +2839,7 @@ class Bot:
         self.maintainers = repo_slug.fallback_maintainers(REPOSITORY)
         self.pr_claims = None
         self.notice_audited = set()  # (PR, head) whose live sticky was compared with its saved state this run
-        self.notice_retry = {}  # (PR, head) -> when a status that could not be put back is tried again
+        self.notice_retry = {}  # (PR, head) -> when a sticky that could not be read or put back is tried again
         self.active_claim = None  # per scratch slot, also visible to its compare and CI threads
         self.config = {**dict(model_timeout=3000, review_effort='high', review_chunk=REVIEW_CHUNK_FUNCTIONS,
                             review_backend=review_backend_name(os.environ.get('SR_REVIEW_BACKEND')),
@@ -7501,9 +7501,11 @@ class Bot:
 
     def saved_status(self, pr, state):
         """The comment that told the author the bot is done with this head, from its saved state; None when the bot
-        still works on the head, merged it, or saved no text for it."""
+        still works on the head or will run it again, merged it, or saved no text for it. A head the bot pushed a
+        commit on top of has none: that text would be untrue once the author has gone back."""
         head = pr['headRefOid']
-        if state.get('merged'):
+        if state.get('merged') or stale_bot_failure(state, self.code_sha, self.leak_policy,
+                                                    is_newer=self.code_is_newer):
             return None
         if self.bot_error_blocked(pr):
             return state.get('blocked_told')
@@ -7532,7 +7534,8 @@ class Bot:
         number, head = pr['number'], pr['headRefOid']
         self.notice_retry[(number, head)] = time.time() + NOTICE_RETRY
         try:
-            if self.pushed_since(number, head):
+            live = self.gh_json('pr', 'view', str(number), '-R', REPOSITORY, '--json', 'headRefOid')
+            if live.get('headRefOid') != head:
                 return False  # the listing was old: the comment may already be about the new head
             # The author could not see the status, so the old clock must not close the PR as soon as it is back.
             state.drop('waiting')
@@ -7566,7 +7569,9 @@ class Bot:
         saved = None if held else self.saved_status(pr, state)
         if not held and saved is None:
             return None
+        self.notice_retry[(number, head)] = time.time() + NOTICE_RETRY  # stays when the read fails
         named = [c['body'] for c in self.bot_comments(number) if f'Bot status for head {head[:8]} ' in c['body']]
+        self.notice_retry.pop((number, head), None)
         if saved is not None and not named and not self.restore_status(pr, state, saved):
             return False
         self.notice_audited.add((number, head))
@@ -8647,7 +8652,7 @@ LISTING_FRESH = 20
 # label), or after this long in case a change does not move the PR's update time (a deleted comment).
 RECHECK_MAX_AGE = 600
 METER_EVERY = 600  # seconds between the GitHub call report lines
-NOTICE_RETRY = 600  # seconds before a status that could not be put back is tried again
+NOTICE_RETRY = 600  # seconds before a sticky that could not be read or put back is tried again
 NOTICE_AUDITS_PER_TICK = 6  # sticky comments read per poll to confirm a held head's author was told
 # Parallel verifier attempts inside one PR's compare; the pool already runs PRs side by side, so this stays small.
 COMPARE_WORKERS = 4

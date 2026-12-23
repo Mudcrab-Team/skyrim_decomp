@@ -327,6 +327,36 @@ class ReturnedHeadTests(unittest.TestCase):
         self.assertEqual(self.live(), note)
         self.assertEqual(self.state.get('waiting'), dict(since=1.0))
 
+    def test_nothing_is_written_when_github_does_not_say_which_head_is_live(self):
+        self.reject()
+        self.push_other()
+        note = self.live()
+        self.bot.forget_other_heads([PR])
+        self.bot.gh_json = mock.Mock(side_effect=pr_bot.GhFailure('HTTP 502', 'server'))
+        with self.assertRaises(pr_bot.GhFailure):
+            self.bot.notice_repair(PR, self.state)
+        self.assertEqual(self.live(), note)
+
+    def test_a_bot_side_failure_that_a_deploy_will_run_again_is_not_said_again(self):
+        self.finish('a host failed')
+        self.state.set('summary', dict(pr=7, head=HEAD, blocked=None, merge=False, verdicts={'0x10': 'fail:host2'}))
+        self.push_other()
+        self.go_back()
+        note = self.live()
+        with mock.patch.object(self.bot, 'code_is_newer', return_value=True):
+            self.assertIsNone(self.bot.notice_repair(PR, self.state))
+        self.assertEqual(self.live(), note)
+        self.assertTrue(self.bot.notice_repair(PR, self.state))  # the same revision will not run it again
+
+    def test_a_returned_conflict_gets_a_new_24_hours_too(self):
+        for key, value in dict(summary=dict(pr=7, head=HEAD, blocked='conflict', merge=False, verdicts={}), done=True,
+                               commented=True, conflict_logic=pr_bot.CONFLICT_LOGIC,
+                               waiting=dict(since=0.0)).items():
+            self.state.set(key, value)
+        self.bot.say(7, pr_bot.sticky_body(self.OTHER, 'text'))
+        self.assertTrue(self.bot.notice_repair(PR, self.state))
+        self.assertIsNone(self.state.get('waiting'))
+
     def test_a_retry_forgets_the_saved_text(self):
         self.assertLessEqual({'told', 'blocked_told'}, set(pr_bot.RETRY_DROPS))
 
