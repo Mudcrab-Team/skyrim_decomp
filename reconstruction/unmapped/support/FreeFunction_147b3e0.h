@@ -4,17 +4,19 @@
 // Owner147b3e0, Target147b3e0, Entry147b3e0, Function147b3e0: GUESS(low) STANDIN
 #pragma once
 
+#include <atomic>
+#include <cstddef>
 #include <cstdint>
 
 struct Entry147b3e0
 {
     std::uint8_t unk00[464];          // 00
-    // volatile: the target loads this shared flag before testing it; a plain member folds into a memory compare
-    volatile std::uint8_t unk1D0;  // 1D0
+    std::atomic<bool> unk1D0;      // 1D0
     std::uint8_t unk1D1;              // 1D1
-    // volatile: the target loads this shared flag before testing it; a plain member folds into a memory compare
-    volatile std::uint8_t unk1D2;  // 1D2
+    std::atomic<bool> unk1D2;      // 1D2
 };
+static_assert(offsetof(Entry147b3e0, unk1D0) == 0x1D0, "Entry147b3e0::unk1D0 offset");
+static_assert(offsetof(Entry147b3e0, unk1D2) == 0x1D2, "Entry147b3e0::unk1D2 offset");
 
 struct Target147b3e0
 {

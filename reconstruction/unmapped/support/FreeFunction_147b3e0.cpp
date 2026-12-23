@@ -9,5 +9,5 @@
 bool Function147b3e0(const Owner147b3e0* a_self)
 {
     const Entry147b3e0* entry = a_self->unk00->unk00;
-    return entry == nullptr || entry->unk1D2 != 0 || entry->unk1D0 != 0;
+    return entry == nullptr || entry->unk1D2 || entry->unk1D0;
 }

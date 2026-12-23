@@ -4,15 +4,17 @@
 // Owner1396780, Function1396780: GUESS(low) STANDIN
 #pragma once
 
+#include <atomic>
+#include <cstddef>
 #include <cstdint>
 
 struct Owner1396780
 {
     std::uint8_t unk00[72];         // 00
-    // volatile: the target loads this shared flag before testing it; a plain member folds into a memory compare
-    volatile std::uint8_t unk48;  // 48
-    // volatile: the target loads this shared flag before testing it; a plain member folds into a memory compare
-    volatile std::uint8_t unk49;  // 49
+    std::atomic<bool> unk48;      // 48
+    std::atomic<bool> unk49;      // 49
 };
+static_assert(offsetof(Owner1396780, unk48) == 0x48, "Owner1396780::unk48 offset");
+static_assert(offsetof(Owner1396780, unk49) == 0x49, "Owner1396780::unk49 offset");
 
 bool Function1396780(const Owner1396780* a_self);  // compared: 0x1396780

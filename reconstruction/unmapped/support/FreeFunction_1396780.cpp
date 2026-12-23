@@ -8,5 +8,5 @@
 // guess: reports true when the flag at 0x49 is set and the flag at 0x48 is clear.
 bool Function1396780(const Owner1396780* a_self)
 {
-    return a_self->unk49 != 0 && a_self->unk48 == 0;
+    return a_self->unk49 && !a_self->unk48;
 }
