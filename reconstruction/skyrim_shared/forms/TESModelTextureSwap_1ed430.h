@@ -19,7 +19,7 @@ class TESModelTextureSwap
 public:
     struct AlternateTexture
     {
-        ~AlternateTexture();  // callee at 0x1edd70
+        ~AlternateTexture() = default;  // callee at 0x1edd70; only the name has to be released
 
         BGSTextureSet* textureSet;  // 00
         std::uint32_t  index3D;     // 08

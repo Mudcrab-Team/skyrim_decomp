@@ -11,7 +11,7 @@
 PerkRankVisitor::Result InitItemPerkRankDataVisitor::Visit(PerkRankData* a_rank)
 {
     if (a_rank) {
-        a_rank->ResolvePerk(a_rank->formID, file);
+        a_rank->ResolvePerk(a_rank->formID, owner);
     }
     return kContinue;
 }

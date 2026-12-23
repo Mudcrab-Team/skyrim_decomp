@@ -15,6 +15,7 @@ namespace
 {
 // ReclaimIdleStorage: GUESS(low)
 // Gives the pointer array back to the engine's heap, setting the heap up first when needed.
+// noexcept: the target's exception data has a terminate state covering both of these calls
 inline void ReclaimIdleStorage(void* idleArray) noexcept
 {
     if (g_memoryManagerGuard != 2) {

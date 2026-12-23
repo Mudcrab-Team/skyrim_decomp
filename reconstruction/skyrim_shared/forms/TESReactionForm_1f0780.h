@@ -4,7 +4,9 @@
 // TESReactionForm, TESReactionForm::reactions: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESReactionForm::RemoveReaction, a_reaction, TESReactionForm::unk00: GUESS(low)
 // GROUP_REACTION, GROUP_REACTION::form, GROUP_REACTION::reaction, GROUP_REACTION::fightReaction, TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GroupReactionList::RemoveAll, GroupReactionList::RemoveHead, GroupReactionList, GroupReactionList::item, GroupReactionList::next, a_delete, a_data: GUESS(low); the community headers have a BSSimpleList here
+// GroupReactionList::RemoveAll, GroupReactionList, GroupReactionList::item, GroupReactionList::next, a_delete, a_data: GUESS(low); the community headers have a BSSimpleList here
+// GroupReactionList::RemoveHead: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); adapted body, shaped like BSSimpleList<T>::RemoveHead, which has no parameters
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bscore/bssimplelist.inl
 #pragma once
 
 #include <cstddef>
@@ -30,7 +32,8 @@ public:
     void RemoveAll(void (*a_delete)(GroupReactionList*, void*), void* a_data);  // callee at 0x1f0920
 
     // Takes the next node's place, or leaves an empty list when there is none.
-    // The two parameters are inferred from RemoveAll; no known caller passes them.
+    // guess: the two parameters. The sibling function has none, but RemoveAll takes the same pair, as does the list node
+    // of TESRegionList_255150.h, and the compared function does not match without them. Its call passes neither.
     void RemoveHead(void (*a_delete)(GroupReactionList*, void*) = nullptr, void* a_data = nullptr)
     {
         GroupReactionList* node = next;

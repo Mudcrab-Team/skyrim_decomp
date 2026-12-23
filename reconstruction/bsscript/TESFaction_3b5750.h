@@ -3,7 +3,9 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESFaction, TESFaction::rankData, RANK_DATA, RANK_DATA::maleRankTitle, RANK_DATA::femaleRankTitle, RANK_DATA::textureInsignia, TESTexture: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESFaction::ClearRankData, TESFaction::unk00, TESTexture::~TESTexture, TESTexture::unk00: GUESS(low)
-// RankDataList, RankDataList::RemoveAll, RankDataList::RemoveHead, RankDataList::IsEmpty, RankDataList::item, RankDataList::next, a_delete, a_data: GUESS(low); the community headers have a BSSimpleList here
+// RankDataList, RankDataList::RemoveAll, RankDataList::IsEmpty, RankDataList::item, RankDataList::next, a_delete, a_data: GUESS(low); the community headers have a BSSimpleList here
+// RankDataList::RemoveHead: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); adapted body, shaped like BSSimpleList<T>::RemoveHead
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bscore/bssimplelist.inl
 #pragma once
 
 #include <cstddef>

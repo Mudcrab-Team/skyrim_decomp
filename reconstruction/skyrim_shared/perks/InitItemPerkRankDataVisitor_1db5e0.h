@@ -3,8 +3,9 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // InitItemPerkRankDataVisitor, PerkRankVisitor, BGSPerk: EXE_RTTI; the image keeps the first in an unnamed namespace, which would hide it from the compare here
 // PerkRankData, PerkRankData::perk, PerkRankData::currentRank: CRASHLOGGER_PDB(59818@2026.10.24)
-// PerkRankVisitor::Visit, InitItemPerkRankDataVisitor::InitItemPerkRankDataVisitor, InitItemPerkRankDataVisitor::file, PerkRankData::formID, PerkRankData::ResolvePerk, a_formID, kContinue, a_rank, a_file: GUESS(low); the PDB calls the compared function a destructor, but it is the only virtual and does the visit
-// GetCompileIndexForOwner38e540, AddCompileIndex38e540, LookupFormByID38e540: GUESS(low); as the twin declares them
+// PerkRankVisitor::Visit, InitItemPerkRankDataVisitor::InitItemPerkRankDataVisitor, InitItemPerkRankDataVisitor::owner, PerkRankData::formID, PerkRankData::ResolvePerk, a_formID, kContinue, a_rank, a_owner, a_index, a_compileIndex: GUESS(low); the PDB calls the compared function a destructor, but it is the only virtual and does the visit
+// AddCompileIndex38e540, LookupFormByID38e540: GUESS(low); as the twin declares them
+// GetOwnerFile1db5e0: GUESS(low); free spelling of TESForm::GetFile (skyrim_shared/forms/TESForm_1e5ae0.h). The twin passes a file here, but the callee takes a form
 // TESForm, TESFile: from the merged header of the twin
 #pragma once
 
@@ -12,7 +13,7 @@
 
 #include "skyrim_shared/perks/BGSEntryPointFunctionDataSpellItem_38e540.h"
 
-void*    GetCompileIndexForOwner38e540(TESFile* a_file, std::int32_t a_index);  // callee at 0x1e5ae0
+TESFile* GetOwnerFile1db5e0(const TESForm* a_owner, std::int32_t a_index);      // callee at 0x1e5ae0
 void     AddCompileIndex38e540(std::uint32_t& a_formID, void* a_compileIndex);  // callee at 0x1e6d00
 TESForm* LookupFormByID38e540(std::uint32_t a_formID);                          // callee at 0x1e5860
 
@@ -30,11 +31,11 @@ struct PerkRankData
     };
     std::uint8_t currentRank;  // 08
 
-    // Replaces a stored form ID with the perk it refers to, when an ID and a file are given.
-    void ResolvePerk(std::uint32_t a_formID, TESFile* a_file)
+    // Replaces a stored form ID with the perk it refers to, when there is an ID and an owner.
+    void ResolvePerk(std::uint32_t a_formID, TESForm* a_owner)
     {
-        if (a_formID != 0 && a_file != nullptr) {
-            AddCompileIndex38e540(a_formID, GetCompileIndexForOwner38e540(a_file, -1));
+        if (a_formID != 0 && a_owner != nullptr) {
+            AddCompileIndex38e540(a_formID, GetOwnerFile1db5e0(a_owner, -1));
             perk = dynamic_cast<BGSPerk*>(LookupFormByID38e540(a_formID));
         }
     }
@@ -58,10 +59,10 @@ public:
 class InitItemPerkRankDataVisitor : public PerkRankVisitor
 {
 public:
-    explicit InitItemPerkRankDataVisitor(TESFile* a_file);
+    explicit InitItemPerkRankDataVisitor(TESForm* a_owner);
 
     Result Visit(PerkRankData* a_rank) override;  // compared: 0x1db5e0
 
-    TESFile* file;  // 08
+    TESForm* owner;  // 08, guess: the form that owns the list
 };
 static_assert(sizeof(InitItemPerkRankDataVisitor) == 0x10, "visitor size");

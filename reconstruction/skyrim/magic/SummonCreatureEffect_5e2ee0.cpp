@@ -5,7 +5,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x5e2ee0 SummonCreatureEffect_5e2ee0::SummonCreatureEffect_5e2ee0
 // CI hash: 0x5e2ee0 ??0SummonCreatureEffect_5e2ee0@@QEAA@PEAVMagicCaster@@PEAVMagicItem@@PEAVEffect@@@Z
-// Adapted bodies: NiPoint3::operator=, treated as adapted: the origin check finds the same three assignments in momusdigital/f3_decomp@f5bac1b src/f3staging/f3blk_008e0000_o2.cpp:22380 (CC0-1.0)
+// Adapted bodies: NiPoint3::operator=, treated as adapted: the origin check finds the same three assignments in momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 (CC0-1.0)
 #include "SummonCreatureEffect_5e2ee0.h"
 
 // Starts the effect without a summoned actor.

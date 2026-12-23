@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpBoxShape_b36fe0::hkpBoxShape_b36fe0: CRASHLOGGER_PDB(59818@2026.10.24)
 // hkpBoxShape_b36fe0, halfExtents: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the class is hkpBoxShape there
-// kBoxShape, Smaller, a_halfExtents, a_radius: GUESS(low)
+// kBoxShape, a_halfExtents, a_radius: GUESS(low)
 #pragma once
 
 #include <cstddef>

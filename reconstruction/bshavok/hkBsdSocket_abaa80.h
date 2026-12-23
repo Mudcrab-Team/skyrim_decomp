@@ -4,7 +4,7 @@
 // hkBsdSocket_abaa80: EXE_RTTI; the class is hkBsdSocket, seen here with its base, its virtual functions and its member
 // hkBsdSocket_abaa80::hkBsdSocket_abaa80, hkBsdSocket_abaa80::Func4_1409DEB90: CRASHLOGGER_PDB(59818@2026.10.24)
 // hkBsdSocket_abaa80::m_socket: SYMBOLS(fo4-pdb); the offset is the one the constructor writes
-// Slot01, Slot02, Slot03, Slot05, Slot06, Slot07, Slot08, kNoSocket, a_socket: GUESS(low); slots named by number
+// Slot01, Slot02, Slot03, Slot05, Slot06, Slot07, kNoSocket, a_socket: GUESS(low); slots named by number
 #pragma once
 
 #include <cstddef>

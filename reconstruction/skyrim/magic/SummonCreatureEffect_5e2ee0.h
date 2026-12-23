@@ -5,8 +5,9 @@
 // SummonCreatureEffect_5e2ee0: EXE_RTTI; the class is SummonCreatureEffect
 // ActiveEffect, ActiveEffect::ActiveEffect, MagicCaster, MagicItem, Effect, commandedActor, summonPlacementEffect: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiPoint3: CRASHLOGGER_PDB(59818@2026.10.24)
+// NiPoint3::operator=: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); treated as adapted body
 // NiPoint3::ZERO, position, rotation, ActorHandle, unk08, unkB8, unkB9, unkBA: GUESS(low)
-// Adapted bodies: NiPoint3::operator=, treated as adapted: the origin check finds the same three assignments in momusdigital/f3_decomp@f5bac1b src/f3staging/f3blk_008e0000_o2.cpp:22380 (CC0-1.0)
+// Adapted bodies: NiPoint3::operator=, treated as adapted: the origin check finds the same three assignments in momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 (CC0-1.0)
 #pragma once
 
 #include <cstddef>
