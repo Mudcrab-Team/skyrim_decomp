@@ -2,9 +2,9 @@
 // Code origin: original reconstruction from binary analysis; names from CommonLibSSE-NG (MIT) and powerof3/CommonLibSSE (GPL-3.0); no external implementation body is copied
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // The names CreateDuplicateForm and IsParentForm come from powerof3/CommonLibSSE 654e55f, which is GPL-3.0; that licence applies to those declarations.
-// Adapted bodies: none known. The origin check reports TESObjectCELL::TestBit as similar to
-// momusdigital/f3_decomp@f5bac1b src/f3staging/f3blk_004e0000_o2.cpp:49422 (short helper);
-// that file was not opened while drafting and nothing was adapted from it.
+// Adapted bodies: none known. The origin check reports TESObjectCELL::TestBit as similar to a
+// sibling body; that file was not opened while drafting and nothing was adapted from it.
+// Sibling source: momusdigital/f3_decomp@f5bac1b src/f3staging/f3blk_004e0000_o2.cpp:49422 resembles TESObjectCELL::TestBit (not opened while drafting; nothing was adapted from it)
 // No other bodies above threshold at CommonLibSSE-NG b93280e, powerof3/CommonLibSSE 654e55f
 // or momusdigital/fnv_decomp 91e1b6e8.
 // TESObjectCELL, GetbhkWorld, GetCoordinates, GetLocation, GetOwner: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

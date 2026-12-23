@@ -1,5 +1,6 @@
 // Source exposure: mixed (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // SPDX-License-Identifier: CC0-1.0
 // 0x4c07c0 NavMesh::Function4c07c0
 // Adapted bodies: none
