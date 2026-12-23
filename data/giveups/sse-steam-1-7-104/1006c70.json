@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1006c70",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the members of reconstruction/bscore/BSTArray_ce0a20.h, which match 80 other functions",
+        "a plain item pointer in the second loop, which matches this function only"
+      ],
+      "still_differs": "the second loop of the copy keeps its place in another register",
+      "suspected_cause": "the original loop walks with a plain pointer here; the same change breaks other copies that match",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
