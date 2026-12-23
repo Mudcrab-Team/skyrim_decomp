@@ -14,7 +14,7 @@ class Ownerd0af60
 public:
     // Writes the decimal digits of the value into the end of the buffer, ending with a terminating zero at
     // index a_size - 1, and returns the address of the first character written. Stops when the buffer is
-    // full. A leading minus sign is written for a negative value when digits are written and the buffer
-    // still has room.
+    // full. A leading minus sign is written for a negative value unless the digits stopped because the
+    // buffer was full.
     static char* Functiond0af60(std::int32_t a_value, char* a_buffer, std::uint64_t a_size);  // compared: 0xd0af60
 };

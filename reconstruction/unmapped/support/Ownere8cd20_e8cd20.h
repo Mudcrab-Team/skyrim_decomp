@@ -33,7 +33,7 @@ constexpr std::uint32_t kPageShifte8cd20 = 6;
 // Mask that keeps those low bits.
 constexpr std::uint32_t kPageMaske8cd20 = 0x3F;
 
-// guess: an object that keeps the largest end number it has been given.
+// guess: an object that keeps the largest begin or end number it has been given.
 class Ownere8cd20
 {
 public:

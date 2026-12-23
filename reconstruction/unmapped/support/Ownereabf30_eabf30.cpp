@@ -8,9 +8,9 @@
 
 namespace
 {
-    constexpr std::uint32_t kRunsPerBlock = 0x10;
-    constexpr std::uint32_t kCellsPerBlock = 0x40;
-    constexpr std::uint32_t kMinimumLength = 0x2;
+    constexpr std::uint32_t kRunsPerBlock = 16;
+    constexpr std::uint32_t kCellsPerBlock = 64;
+    constexpr std::uint32_t kMinimumLength = 2;
 }
 
 // For each run whose length is more than 2, compares its first and last cell; when both values of the
