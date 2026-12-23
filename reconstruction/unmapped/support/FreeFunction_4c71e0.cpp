@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0x4c71e0 FindOrAppend4c71e0
 // CI hash: 0x4c71e0 ?FindOrAppend4c71e0@@YAIPEAUList3ea580@@PEBQEAX@Z
+// kNotFound, found: GUESS(low)
 // Adapted bodies: none.
 #include "FreeFunction_4c71e0.h"
 

@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; through GASObject.h, CommonLibSSE-NG declarations; CrashLogger PDB names).
-// Code origin: original reconstruction from the pinned image listing. Stamped as a twin of matched 0xdcf9d0 (thirdparty/scaleform/ASGCReleasedcf9d0): source copied, names replaced by placeholders.
+// Code origin: original reconstruction from the pinned image listing. Stamped as a twin of matched 0xdcf9d0 (thirdparty/scaleform/ASGCReleasedcf9d0): source copied, names replaced by placeholders, then given its own base class.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ASGCReleaseda9ce0, ASGCReleaseda9ce0::ReleaseChildren, ASGCReleaseda9ce0::Walk1Children, ASGCReleaseda9ce0::unk90, GASObjectda9bc0, GASObjectda9bc0::ReleaseChildren, GASObjectda9bc0::Walk1Children, GASObjectda9bc0::unk68, GASObjectda9bc0::unk70, GASObjectda9bc0::child78, GASObjectda9bc0::child80, GASObjectda9bc0::child88, ASGCReleaseda9ce0::tableA, ASGCReleaseda9ce0::tableB, ASGCReleaseda9ce0::children, a_collector: GUESS(low) STANDIN; the class is not identified, only that it derives from a class with three children of its own and holds two member tables and a child list
 #pragma once

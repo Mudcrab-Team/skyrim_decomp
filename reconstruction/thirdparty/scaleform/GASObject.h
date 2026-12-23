@@ -6,6 +6,7 @@
 // GASObjectInterface::~GASObjectInterface, GASObjectInterface::GASObjectInterface_01, GASObjectInterface::GASObjectInterface_03, GASObjectInterface::GASObjectInterface_04, GASObjectInterface::GASObjectInterface_0B, GASObjectInterface::Set__proto__, GASObjectInterface::__proto__: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GRefCountBaseGC::Unk_00, GRefCountBaseGC::Unk_01, GRefCountBaseGC::~GRefCountBaseGC, GRefCountBaseGC::refCount, GASStringContext::globalContext, GASStringContext::version, GASEnvironment::sprite: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GNewOverrideBase, GRefCountBaseGC, GASRefCountBase, GFxSprite, GASGlobalContext: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GASObject::Walk1Children, a_collector: GUESS(low)
 // GASObjectInterface::GetObjectType, GASObjectInterface::ToASCharacter, GASObjectInterface::ObjectType, GASObjectInterface::kObject_ASCharacter,GASEnvironment::stringContext, GASValue, a_env, a_name, a_value: GUESS(low)
 #pragma once
 

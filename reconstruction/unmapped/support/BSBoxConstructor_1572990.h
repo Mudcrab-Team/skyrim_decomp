@@ -2,7 +2,7 @@
 // Code origin: original reconstruction written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSBoxConstructor, BSShapeConstructor: EXE_RTTI
-// width, height, depth, BuildShape1572990, CreateBox1572990: GUESS(low) STANDIN; the owner of the functions is unknown
+// width, height, depth, BuildShape1572e80, CreateBox1572990, a_size, a_target, a_constructor, a_arg2, a_arg3, a_arg4: GUESS(low) STANDIN; the owner of the functions is unknown
 // NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the included header
 #pragma once
 
@@ -25,6 +25,6 @@ public:
     float depth;   // 10
 };
 
-void BuildShape1572990(void* a_target, BSShapeConstructor* a_constructor, void* a_arg2, void* a_arg3, void* a_arg4);  // callee at 0x1572e80
+void BuildShape1572e80(void* a_target, BSShapeConstructor* a_constructor, void* a_arg2, void* a_arg3, void* a_arg4);  // callee at 0x1572e80
 
 void CreateBox1572990(void* a_target, const NiPoint3& a_size, void* a_arg2, void* a_arg3, void* a_arg4);

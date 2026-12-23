@@ -9,7 +9,7 @@
 
 namespace
 {
-    // A callback that does nothing.
+    // Guess from the name alone: a callback that does nothing.
     struct EmptyCallbackFunctor : public IAnimationSetCallbackFunctor
     {
         void Slot01() override;

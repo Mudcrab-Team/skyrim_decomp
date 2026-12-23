@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; through the included headers, community declarations, CrashLogger PDB function boundaries, sibling symbol data and sibling game-code body).
 // Code origin: original reconstruction from the pinned image listing; the declarations come from the included headers.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// CreatedObject, FindCreator45c9f0, CreateByName45c9f0, g_str_31ec9d0, g_str_31ec9e8, g_str_31eca00, g_str_31eca18, g_str_31eca30, a_key, field, table, entries, entry, hash, creator: GUESS(low) STANDIN; how the registered creators are found by name
+// CreatedObject, FindCreator, CreateByName, g_str_31ec9d0, g_str_31ec9e8, g_str_31eca00, g_str_31eca18, g_str_31eca30, a_key, field, table, entries, entry, hash, creator: GUESS(low) STANDIN; how the registered creators are found by name
 // IBSTCreator, RegKeyString, GetMgr_45d250, ScatterTable_45c9f0, Entry_45c9f0, GenerateCRC_45c9f0: declared in the included headers
 #pragma once
 
@@ -26,7 +26,7 @@ public:
 };
 
 // Finds the creator that is registered under a name; null when there is none.
-inline const IBSTCreator<CreatedObject>* FindCreator45c9f0(const RegKeyString& a_key)
+inline const IBSTCreator<CreatedObject>* FindCreator(const RegKeyString& a_key)
 {
     // The registration calls take the address of this field as the start of the table.
     const void* const field = &GetMgr_45d250()->mapField;
@@ -48,8 +48,8 @@ inline const IBSTCreator<CreatedObject>* FindCreator45c9f0(const RegKeyString& a
 }
 
 // Makes an object by its registered name; null when no creator has that name.
-inline CreatedObject* CreateByName45c9f0(const RegKeyString& a_key)
+inline CreatedObject* CreateByName(const RegKeyString& a_key)
 {
-    const IBSTCreator<CreatedObject>* const creator = FindCreator45c9f0(a_key);
+    const IBSTCreator<CreatedObject>* const creator = FindCreator(a_key);
     return creator ? creator->Create() : nullptr;
 }

@@ -9,5 +9,5 @@
 // Makes one object of the registered name and deletes it again.
 void MakeAndDelete462430()
 {
-    delete CreateByName45c9f0(g_str_31ec6c0);
+    delete CreateByName(g_str_31ec6c0);
 }

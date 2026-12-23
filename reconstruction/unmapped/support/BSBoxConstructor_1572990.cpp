@@ -10,5 +10,5 @@
 void CreateBox1572990(void* a_target, const NiPoint3& a_size, void* a_arg2, void* a_arg3, void* a_arg4)
 {
     BSBoxConstructor box(a_size);
-    BuildShape1572990(a_target, &box, a_arg2, a_arg3, a_arg4);
+    BuildShape1572e80(a_target, &box, a_arg2, a_arg3, a_arg4);
 }

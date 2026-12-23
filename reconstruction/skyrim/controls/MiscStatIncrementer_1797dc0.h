@@ -18,6 +18,7 @@
 // PoisonedWeapon::Event, QuestStatus::Event, ShoutMastered::Event, SkillIncrease::Event: EXE_RTTI
 // SoulGemsUsed::Event, SoulsTrapped::Event, TESHarvestEvent::ItemHarvested, TimesBartered::Event: EXE_RTTI
 // TimesTrained::Event, Trespass::Event, WordLearned::Event: EXE_RTTI
+// Guess: the scopes of the events are namespaces; the type names do not tell a namespace from a class.
 #pragma once
 
 #include "declarations/BSTEventSink_1797dc0.h"
@@ -175,7 +176,7 @@ namespace WordLearned
 // are not declared, and the overrides are defined elsewhere.
 namespace
 {
-    // Adds to one named statistic each time its event arrives.
+    // Guess from the name alone: adds to one named statistic each time its event arrives.
     template <class Event>
     class MiscStatIncrementer : public BSTEventSink<Event>
     {
