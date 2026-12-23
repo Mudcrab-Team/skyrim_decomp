@@ -166,7 +166,7 @@ public:
 
     ScriptFunctionHandle constructor;  // 08
     ScriptFunctionHandle unk20;        // 20
-    void*                unkA0;        // 38
+    void*                unkA0;        // 38, at A0 of the complete object
 };
 
 // Makes a prototype object out of a script class.

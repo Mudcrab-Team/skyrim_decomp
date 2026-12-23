@@ -1,5 +1,5 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names, none taken; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
+// Code origin: original reconstruction from the pinned image listing, except the bodies listed under Adapted bodies.
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
@@ -25,7 +25,7 @@
 // CI hash: 0xfd50a0 ?Rehash@?$REntryCache@UTraitsfd4430@@@BSResource@@QEAAXXZ
 // 0x1177540 BSResource::REntryCache<Traits11758a0>::Rehash
 // CI hash: 0x1177540 ?Rehash@?$REntryCache@UTraits11758a0@@@BSResource@@QEAAXXZ
-// Adapted bodies: none.
+// Adapted bodies: the members of BSTObjectArena, in the header; none in this file.
 #include "REntryCache_20c710.h"
 
 // The entry table of each database.

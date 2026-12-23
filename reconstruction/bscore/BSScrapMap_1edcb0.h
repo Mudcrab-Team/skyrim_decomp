@@ -1,11 +1,12 @@
 // Source exposure: mixed (the pinned image listing and its RTTI names; community declarations; CrashLogger PDB names).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below.
+// Code origin: original reconstruction from the pinned image listing, except BSMapBase::clear, see Adapted bodies; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSScrapMap, BSMapBase, TEX_SWAP, TESObjectREFR, BGSImpactData, BGSTextureSet, TESGlobal, CombatBehaviorThread, BSPointerHandle, BSUntypedPointerHandle: EXE_RTTI
 // NiTMapItem, next, first, second, NiTMapBase::clear, NiTMapBase::hash_function, NiTMapBase::key_eq, NiTMapBase::assign_value, NiTMapBase::clear_value, NiTMapBase::malloc_value, NiTMapBase::free_value, NiTMapBase::_capacity, NiTMapBase::_data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Adapted bodies: BSMapBase::clear, treated as adapted: shaped like NiTMapBase::clear (CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/N/NiTMapBase.h:268, MIT). Changes: the buckets keep their old heads and the size is a member of the map.
 // ScrapHeap, a_mem: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ScrapHeap::Deallocate: CRASHLOGGER_PDB(59818@2026.10.24)
-// Key, T, a_key, a_lhs, a_rhs, a_value, a_mapped, item, old, i: GUESS(low)
+// IndexBits, AgeBits, Handle, Key, T, a_key, a_lhs, a_rhs, a_value, a_mapped, item, old, i: GUESS(low)
 // BSUntypedPointerHandle::value, NiTMapBucket, head, _size, _heap: GUESS(low)
 #pragma once
 

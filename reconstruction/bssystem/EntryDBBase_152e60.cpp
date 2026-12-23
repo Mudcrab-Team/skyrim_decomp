@@ -19,7 +19,7 @@
 // CI hash: 0x5144f0 ?OpenStream@?$EntryDBBase@UTraits5144f0@@@BSResource@@QEAA?AW4ErrorCode@2@PEAV?$Entry@UTraits5144f0@@@2@PEBDPEAVLocation@2@AEAV?$BSTSmartPointer@VStream@BSResource@@@@@Z
 // 0x5471e0 BSResource::EntryDBBase<Traits5471e0>::OpenStream
 // CI hash: 0x5471e0 ?OpenStream@?$EntryDBBase@UTraits5471e0@@@BSResource@@QEAA?AW4ErrorCode@2@PEAV?$Entry@UTraits5471e0@@@2@PEBDPEAVLocation@2@AEAV?$BSTSmartPointer@VStream@BSResource@@@@@Z
-// Adapted bodies: none.
+// Adapted bodies: none in this file; see EntryDBBase_20bd20.h.
 #include "EntryDBBase_152e60.h"
 
 // The databases that open a stream this way.

@@ -1,10 +1,11 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names, none taken; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
+// Code origin: original reconstruction from the pinned image listing, except the bodies listed under Adapted bodies.
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSResource: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // REntryCache, table, tableSize, tombstoneCount: STANDIN COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0); see EntryDBBase_20bd20.h for the shared names
 // BSTObjectArena, BSTObjectArenaScrapAlloc, allocate_bytes, deallocate_bytes, scrapHeap, Page, next, iterator, clear, begin, end, empty, push_back, Allocator, N, T, a_bytes, a_page, a_value: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
+// Adapted bodies: BSTObjectArena::~BSTObjectArena, clear, begin, end, push_back, AddPage, FreeHead and iterator::operator++, treated as adapted: shaped like the BSTObjectArena members of powerof3/CommonLibSSE@654e55f include/RE/B/BSTObjectArena.h:138 to 310 (GPL-3.0). Changes: elements in place of bytes, emptied pages go back to the heap at once, and the append is one function for plain values.
 // Rehash, End, AddPage, FreeHead, Entries, entries, entry, moved, slot, items, page, item, head, nextLink, tail, freePages, last, first, count: GUESS(low) STANDIN
 // a_memory, a_item, a_other: GUESS(low) STANDIN
 #pragma once

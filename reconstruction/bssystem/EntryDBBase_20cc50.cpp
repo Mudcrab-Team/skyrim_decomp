@@ -15,7 +15,7 @@
 // CI hash: 0x50ff90 ?BeginLoad@?$EntryDBBase@UTraits50ff90@@@BSResource@@QEAA?AW4ErrorCode@2@PEAV?$Entry@UTraits50ff90@@@2@AEAI@Z
 // 0x515680 BSResource::EntryDBBase<Traits515680>::BeginLoad
 // CI hash: 0x515680 ?BeginLoad@?$EntryDBBase@UTraits515680@@@BSResource@@QEAA?AW4ErrorCode@2@PEAV?$Entry@UTraits515680@@@2@AEAI@Z
-// Adapted bodies: none.
+// Adapted bodies: none in this file; see EntryDBBase_20bd20.h.
 #include "EntryDBBase_20cc50.h"
 
 // The databases that begin a load this way.

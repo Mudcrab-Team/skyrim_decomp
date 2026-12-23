@@ -93,7 +93,7 @@ public:
     static std::uint32_t GetClassType();  // callee at 0x861130
 };
 
-// The request for a path. The image hashes the hover request's name for it, whatever the policies.
+// The request for a path. The image hashes the hover request's name for it in all seven instances here.
 template <class GoalPolicy, class SearchPolicy>
 class CombatPathRequestGeneric
 {

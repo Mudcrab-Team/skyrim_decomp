@@ -20,7 +20,7 @@
 // CI hash: 0x86f060 ??1?$BSScrapMap@IPEAVCombatBehaviorThread@@@@UEAA@XZ
 // 0x995a50 BSScrapMap::~BSScrapMap
 // CI hash: 0x995a50 ??1?$BSScrapMap@II@@UEAA@XZ
-// Adapted bodies: none.
+// Adapted bodies: BSMapBase::clear, in the header; none in this file.
 #include "BSScrapMap_1edcb0.h"
 
 // One destructor per key and value type the game uses.

@@ -25,7 +25,7 @@
 // CI hash: 0xfd4430 ?FindOrCreate@?$REntryCache@UTraitsfd4430@@@BSResource@@QEAAPEAV?$Entry@UTraitsfd4430@@@2@AEBUID@2@@Z
 // 0x11758a0 BSResource::REntryCache<Traits11758a0>::FindOrCreate
 // CI hash: 0x11758a0 ?FindOrCreate@?$REntryCache@UTraits11758a0@@@BSResource@@QEAAPEAV?$Entry@UTraits11758a0@@@2@AEBUID@2@@Z
-// Adapted bodies: none.
+// Adapted bodies: none in this file; see EntryDBBase_20bd20.h.
 #include "REntryCache_20b450.h"
 
 // The entry table of each database.

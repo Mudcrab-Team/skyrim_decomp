@@ -21,7 +21,7 @@
 // CI hash: 0xbc80a0 ?Acquire@?$EntryDBBase@UTraitsbc70d0@@@BSResource@@QEAA_NAEBUID@2@AEAPEAV?$Entry@UTraitsbc70d0@@@2@_N@Z
 // 0xfd4b60 BSResource::EntryDBBase<Traitsfd4430>::Acquire
 // CI hash: 0xfd4b60 ?Acquire@?$EntryDBBase@UTraitsfd4430@@@BSResource@@QEAA_NAEBUID@2@AEAPEAV?$Entry@UTraitsfd4430@@@2@_N@Z
-// Adapted bodies: none.
+// Adapted bodies: none in this file; see EntryDBBase_20bd20.h.
 #include "EntryDBBase_20bd20.h"
 
 // The databases that find or make an entry this way.
