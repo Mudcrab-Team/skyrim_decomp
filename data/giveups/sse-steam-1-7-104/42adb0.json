@@ -6,7 +6,7 @@
     {
       "category": "register-schedule",
       "tried": [
-        "one member tried: the queue ring addressed through a reference",
+        "only 0x42adb0 was measured: the queue ring addressed through a reference",
         "a named pointer to the queue array: the addressing agrees but a prefetch leaves the loop"
       ],
       "still_differs": "the first loop addresses the load queues directly from the object; the candidate keeps their address in a register",

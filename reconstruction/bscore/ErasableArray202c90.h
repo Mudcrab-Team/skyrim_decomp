@@ -1,10 +1,11 @@
-// Source exposure: mixed (the pinned image listing; the sibling-derived iterator declaration of a merged unit).
-// Code origin: original reconstruction from the pinned image listing; the iterator follows a merged declaration, see its label line; names as labelled below.
+// Source exposure: mixed (the pinned image listing; the sibling-derived array declarations of a merged unit).
+// Code origin: original reconstruction from the pinned image listing; the iterator follows a merged declaration, see its label line; Erase is adapted, see Adapted bodies; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
 // ErasableArray202c90, IndexOf, Erase, Move, items, capacity, sizeInfo, count, unk0C, item, index, tail, moved: GUESS(low) STANDIN; the engine's growable array
 // ArraySize202c90, a_items, a_to, a_from, a_count, a_itemSize, a_item, a_where, a_other: GUESS(low) STANDIN
 // ErasableArray202c90::Iterator: SIBLING(fo4-private@1b765c70, author-permission) STANDIN; follows BSTArrayIterator as declared in reconstruction/bsshader/ShadowSceneNode_R5A.h, a copy constructor and an empty destructor of its own
 // Element202c90, Element2860f0, Element3258d0, Element3bb490, Element4d51c0, Element772980, Elementebe460, Element1569c30, unk00: GUESS(low) STANDIN; only the element sizes are known
+// Adapted bodies: ErasableArray202c90::Erase, treated as adapted: shaped like BSTArray::erase in reconstruction/bsshader/ShadowSceneNode_R5A.h, whose array declarations come from fo4-private@1b765c70 (author-permission). Changes: the removal is written out here, and the last element moves into the gap.
 #pragma once
 
 #include <cstddef>

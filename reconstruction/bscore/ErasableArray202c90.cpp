@@ -1,5 +1,5 @@
-// Source exposure: mixed (the pinned image listing; the sibling-derived iterator declaration of a merged unit).
-// Code origin: original reconstruction from the pinned image listing; the iterator follows a merged declaration, see its label line; names as labelled in the header.
+// Source exposure: mixed (the pinned image listing; the sibling-derived array declarations of a merged unit).
+// Code origin: original reconstruction from the pinned image listing; the iterator and Erase follow a merged declaration, see the header; names as labelled in the header.
 // SPDX-License-Identifier: CC0-1.0
 // 0x202c90 ErasableArray202c90::Erase
 // CI hash: 0x202c90 ?Erase@?$ErasableArray202c90@UElement202c90@@@@QEAA?AVIterator@1@AEBV21@@Z

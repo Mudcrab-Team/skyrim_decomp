@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community declarations).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community declarations and one community function body).
 // Code origin: original reconstruction from the pinned image listing; no Scaleform SDK source was used; names as labelled below. The array growth is adapted, see Adapted bodies.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GASFnCall, GFxIMEManager, GFxMovieRoot, GFxMovieRoot::timeline, GASValue, GASEnvironment, GASEnvironment::globalContext, GASGlobalContext, GASStringManager, GASStringBuiltinManager::stringManager, GASStringNode, GASStringNode::ReleaseNode, GRefCountNTSImpl::Release: CRASHLOGGER_PDB(59818@2026.10.24)
