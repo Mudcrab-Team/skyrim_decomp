@@ -35,7 +35,7 @@ public:
         }
         const std::size_t newCount = count + 1;
         if (newCount > Capacity) {
-            WarningLog12586a0::Write(text1acf9f0, text1acf9a0);
+            WRITE_WARNING_LOG(text1acf9f0, text1acf9a0);
             heap.reserve(newCount);
             for (std::size_t i = 0; i < count; ++i) {
                 heap.insert(heap.end(), items[i]);
@@ -51,7 +51,7 @@ public:
     // Moves the elements held in place to a heap block for a_size elements and ends their lives.
     void MoveToHeap(std::size_t a_size)
     {
-        WarningLog12586a0::Write(text1acf9f0, text1acf9a0);
+        WRITE_WARNING_LOG(text1acf9f0, text1acf9a0);
         heap.reserve(a_size);
         for (std::size_t i = 0; i < count; ++i) {
             heap.push_back(std::move(items[i]));
@@ -91,7 +91,7 @@ public:
         }
         if (a_size > count) {
             if (a_size > Capacity) {
-                WarningLog12586a0::Write(text1acf9f0, text1acf9a0);
+                WRITE_WARNING_LOG(text1acf9f0, text1acf9a0);
                 heap.reserve(a_size);
                 for (std::size_t i = 0; i < count; ++i) {
                     heap.insert(heap.end(), items[i]);

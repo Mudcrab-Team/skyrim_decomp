@@ -44,7 +44,7 @@ public:
 
             heap.resize(newLength + 1);
             if (heapSize == 0) {
-                WarningLog12586a0::Write(Text_1acd380, InlineTextShared::text1acfa70);
+                WRITE_WARNING_LOG(Text_1acd380, InlineTextShared::text1acfa70);
                 Parts::Copier::Copy(heap.data(), heap.capacity() * sizeof(wchar_t), inlineText, oldLength * sizeof(wchar_t));
                 inlineText[0] = 0;
             }
@@ -52,7 +52,7 @@ public:
             heap[newLength] = 0;
             length = newLength;
         } else if (a_count) {
-            WarningLog12586a0::Write(Text_1acd380, Text_1acd328);
+            WRITE_WARNING_LOG(Text_1acd380, Text_1acd328);
         }
     }
 

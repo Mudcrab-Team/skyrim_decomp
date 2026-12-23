@@ -73,8 +73,8 @@ public:
     void Reserve(std::size_t a_size)
     {
         if (a_size > kSize) {
-            WarningLog12586a0::Write(Text_1acd380, InlineTextShared::text1acfa70);
-            WarningLog12586a0::Write(Text_1acd380, text1ae7c10);
+            WRITE_WARNING_LOG(Text_1acd380, InlineTextShared::text1acfa70);
+            WRITE_WARNING_LOG(Text_1acd380, text1ae7c10);
         }
     }
 
@@ -91,7 +91,7 @@ void FixedText1259ff0<Capacity, Parts>::Append(const char* a_text, std::size_t a
         return;
     }
     if (a_count) {
-        WarningLog12586a0::Write(Text_1acd380, Text_1acd328);
+        WRITE_WARNING_LOG(Text_1acd380, Text_1acd328);
     }
 }
 

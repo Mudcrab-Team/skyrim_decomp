@@ -45,7 +45,7 @@ public:
     }
 
     // True when the text lives in the heap block.
-    // noexcept: without it the compiler keeps unwind state in the move constructor that the target does not have.
+    // noexcept: the target's move constructor has no exception state for this test.
     bool HasHeap() const noexcept { return heap.capacity() > 0; }
 
     // Empties the text and keeps the heap block.
@@ -66,7 +66,7 @@ public:
     void Reserve(std::size_t a_size)
     {
         if (a_size > Capacity + 1) {
-            WarningLog12586a0::Write(Text_1acd380, InlineTextShared::text1acfa70);
+            WRITE_WARNING_LOG(Text_1acd380, InlineTextShared::text1acfa70);
             heap.reserve(a_size);
         }
     }
