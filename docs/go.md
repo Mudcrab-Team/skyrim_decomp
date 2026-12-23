@@ -43,9 +43,6 @@ Send **one** message with all of these, and wait. Do not assume any answer.
 4. **Credit.** What name should be credited? You add your model id.
 5. **How far.** One batch (one family, usually 30 to 250 functions), or keep going batch after batch
    until you tell me to stop or my budget runs out?
-6. **Legal box.** Every pull request carries a checklist, and its first box says that you read `LEGAL.md`,
-   `PROVENANCE.md` and the licensing scope and can contribute the material. Have you, and may I tick it on
-   each pull request? Without a yes, leave that box empty and say so in the report.
 
 Say also that setup installs tools and a Microsoft compiler (the measured macOS setup uses about
 5.1 GiB), and that Microsoft's licence needs their acceptance in a moment.
@@ -233,10 +230,6 @@ Fix everything locally first. Every push re-runs CI and the bot, so push a finis
 
 `submit` opens the PR as a draft, which the bot skips, so it never sees your PR without a
 self-review. Posting a `ready` result marks the PR ready for review and the bot takes it from there.
-
-`submit` leaves the checklist at the end of the PR description unticked. Once the PR is open, tick each
-box you have checked (`gh pr edit <N> --body-file`); the first one only with the person's yes from
-step 2. Change nothing inside the generated `sr:begin`/`sr:end` section.
 
 Give the brief to a **new** subagent with no drafting context; a cheaper model is fine. For more
 than about 150 functions, split the reading across several fresh subagents by whole units and merge
