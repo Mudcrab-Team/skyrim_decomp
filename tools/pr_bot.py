@@ -8566,8 +8566,8 @@ def pollable(prs, maintainers, *, include_inactive=False):
 
 
 def own_pr(bot, pr):
-    """True for a PR its own operator opened: another maintainer's bot takes it, so that nobody's bot accepts its
-    operator's work. SR_BOT_OWN_PRS=1 turns this off, for a repository with a single bot."""
+    """True for a PR opened by the account the bot runs under. The poll ignores it, so that nobody's bot accepts its
+    operator's own work; SR_BOT_OWN_PRS=1 turns this off."""
     return (bool(bot.login) and os.environ.get('SR_BOT_OWN_PRS', '').strip() != '1'
             and pr_claims.login(pr.get('author')) == bot.login.casefold())
 
@@ -8598,42 +8598,28 @@ def release_idle_claims(bot, prs, directory, inflight, leak_policy, gh, now=None
     again. A head blocked by the breaker, or backing off after repeated identical failures (`idle_on_failure`),
     is given back too, so another bot host can try it. Returns the released PR numbers; a gh failure stops the
     pass and backs the bot off.
-
-    The operator's own PRs (`own_pr`) are given back once, by the first pass that leaves them to other bots. Later
-    the poll never claims one, so a claim on one is the operator's: a hold, or a run started by hand.
     """
     released = []
     if bot.dry_run or bot.pr_claims is None:
         return released
     now = time.time() if now is None else now
-    given_back = Path(directory) / 'own-prs-given-back'
-    if os.environ.get('SR_BOT_OWN_PRS', '').strip() == '1':
-        given_back.unlink(missing_ok=True)
-    handing_over = not given_back.exists()
     for pr in prs:
         number = pr['number']
         if number in inflight or not any(pr_claims.login(who) == bot.login for who in pr.get('assignees') or []):
             continue
         state = State(directory, number, pr['headRefOid'])
         is_newer = getattr(bot, 'code_is_newer', None)
-        own = handing_over and own_pr(bot, pr)
-        if state.get('merged') or not (own or settled(state, pr, bot.code_sha, leak_policy, is_newer=is_newer)
+        if state.get('merged') or not (settled(state, pr, bot.code_sha, leak_policy, is_newer=is_newer)
                                        or bot.already_rejected(pr) or idle_on_failure(bot, pr, state, now)):
             continue
         try:
-            # An unfinished PR of the operator's may be in work in another process (`pr_bot.py pr N`).
-            with bot.pr_lock(number) if own else contextlib.nullcontext(True) as mine:
-                if mine and bot.pr_claims.release(number, missing_ok=True):
-                    released.append(number)
+            if bot.pr_claims.release(number, missing_ok=True):
+                released.append(number)
         except (Stop, subprocess.SubprocessError, OSError, ValueError, KeyError, pr_claims.ClaimError) as exc:
             delay = gh.failed(exc)
             print(f'{stamp()} poll: releasing the claim on PR #{number} failed ({exc}); GitHub calls back off '
                   f'for {delay:.0f}s', file=sys.stderr, flush=True)
             break
-    else:
-        if handing_over and os.environ.get('SR_BOT_OWN_PRS', '').strip() != '1':
-            given_back.parent.mkdir(parents=True, exist_ok=True)
-            given_back.touch()
     if released:
         print(f'{stamp()} poll: released {len(released)} claim(s) on PRs this bot is not working on: '
               + ', '.join(f'#{n}' for n in released), flush=True)
@@ -9313,7 +9299,6 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
     watch_job, watched = None, None
     board_job = None
     reported, listings = time.time(), 0
-    own_said = []  # the operator's own PRs already named in the log
     gh = gh or GhBackoff()
     slots = queue.Queue()
     for index in range(workers):
@@ -9452,11 +9437,7 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
             try:
                 mark_owner_reconstruction(bot, prs, reconstruction_heads)
                 candidates = outside_first(pollable(prs, bot.maintainers), bot.maintainers)
-                own = [pr['number'] for pr in candidates if own_pr(bot, pr)]
-                candidates = [pr for pr in candidates if pr['number'] not in own]
-                if own != own_said:
-                    own_said = own
-                    print(f'{stamp()} poll: left to another bot: {len(own)} PR(s) by {bot.login}', flush=True)
+                candidates = [pr for pr in candidates if not own_pr(bot, pr)]
                 leak_policy = bot.leak_policy
             except GhFailure as exc:
                 delay = gh.failed(exc)
