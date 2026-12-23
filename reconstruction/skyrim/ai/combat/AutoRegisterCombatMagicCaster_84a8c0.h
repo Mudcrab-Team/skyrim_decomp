@@ -43,7 +43,9 @@ template <>
 class BSTCreateFactoryManager<unsigned int, CombatObject, 256>
 {
 public:
-    // noexcept: guess; the registrations' exception data has no state of its own for this call, as for a function known not to throw.
+    // The one manager, made at the first call.
+    // noexcept: the callee only fills in its static object and registers the cleanup, so nothing in it throws. The
+    // registrations' exception data agrees: it has no state for this call. guess: the original has the body in view instead.
     static BSTCreateFactoryManager* GetSingleton() noexcept;  // callee at 0x80dc90
 
     // Files a creator under its type id, taking the place of an earlier one.

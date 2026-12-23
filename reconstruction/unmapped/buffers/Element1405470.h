@@ -17,6 +17,7 @@ struct Text1405470;
 // The element of the vectors in the functions at 0x1405470 and 0x14056e0. Its constructor is the function at 0x134ddb0.
 // All text members share one tag, because their text types are unknown. A capacity is the largest that fits.
 // The move constructor and the destructor are only declared: both functions call them.
+// guess: the move constructor is not marked noexcept, unlike those of its text members.
 struct Element1405470
 {
     Element1405470() = default;

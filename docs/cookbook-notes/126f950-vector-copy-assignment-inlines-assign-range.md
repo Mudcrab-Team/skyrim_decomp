@@ -33,7 +33,7 @@ template Vector& Vector::operator=(const Vector&);
 ```
 
 The copy constructor is a second caller of `_Buy`. It is not a helper: it exists in the pinned image, and its instantiation
-gives the same bytes there. Claim and submit both functions together, so that every emitted function has its own address:
+gives the same code bytes there. Claim and submit both functions together, so that every emitted function has its own address:
 
 | copy assignment | copy constructor |
 | --- | --- |
@@ -43,13 +43,14 @@ gives the same bytes there. Claim and submit both functions together, so that ev
 | 0x1337760 | 0x1335270 |
 | 0x13378f0 | 0x1335350 |
 
-The ten passed a local comparison with the allocator of `reconstruction/std/HookAllocator12655f0.h`. They are not in that
+With the allocator of `reconstruction/std/HookAllocator12655f0.h` the five assignments passed `./sr compare`. For the five
+constructors only the code bytes were compared, not the exception tables. None of the ten is in that
 unit, because the five copy constructors were claimed by someone else.
 
 ## The same cause elsewhere
 
 - 0x1410180 (`_Emplace_reallocate` for a copied element of four bytes): `_Change_array` stays a call when the unit also
-  instantiates `_Reallocate_exactly`, which is 0x14120f0. Both passed a local comparison.
+  instantiates `_Reallocate_exactly`, which is 0x14120f0. The code bytes of both agreed.
 - 0x13f7f70 is the same shape. Its partner is probably 0x13f7060, which looks like `_Emplace_reallocate` without an
   argument; that one still differed.
 - 0x1405470 (a method that appends a new element to a vector with in-place room): the helper that moves the elements to

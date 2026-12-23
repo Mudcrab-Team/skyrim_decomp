@@ -7,7 +7,7 @@
       "category": "inline-set",
       "tried": [
         "_Emplace_reallocate for a copied element alone",
-        "the same next to _Emplace_reallocate without an argument for 0x13f7060: this one passed, 0x13f7060 did not"
+        "the same next to _Emplace_reallocate without an argument for 0x13f7060: the code bytes of this one agreed, those of 0x13f7060 did not"
       ],
       "still_differs": "nothing when the unit also holds another caller of _Change_array; alone, _Change_array is inlined",
       "suspected_cause": "the other caller is 0x13f7060, which builds an element from nothing and tests its place for null first",

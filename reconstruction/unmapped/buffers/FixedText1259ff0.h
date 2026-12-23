@@ -2,7 +2,7 @@
 // Code origin: original reconstruction written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // FixedText1259ff0, Append, AppendText, Format, Reserve, a_text, a_count, a_size, a_format, a_arguments, unk00, length, text, Capacity, Parts, kSize: GUESS(low) STANDIN; the text classes are not identified
-// CheckRoom, Copier: GUESS(low) STANDIN
+// CheckRoom, Copier, text1ae7c10: GUESS(low) STANDIN
 // Adapted bodies: Append and AppendText follow the merged unmapped/buffers/FixedText1259ee0.cpp (this project, CC0-1.0).
 #pragma once
 
@@ -16,7 +16,7 @@
 extern const char text1ae7c10[];  // message text in the program's read-only data
 
 // Text with room for Capacity characters; what does not fit is cut off.
-// Parts names the two helpers that each text type has at its own addresses: CheckRoom and Copier.
+// Parts names the two helpers a text type calls: CheckRoom, and Copier, which some types share.
 template <std::size_t Capacity, class Parts>
 class FixedText1259ff0
 {

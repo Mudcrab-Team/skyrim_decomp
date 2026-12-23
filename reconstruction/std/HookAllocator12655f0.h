@@ -58,7 +58,8 @@ bool operator!=(const HookAllocator12655f0<T>&, const HookAllocator12655f0<U>&)
     return false;
 }
 
-// One element type per vector.
+// One element type per vector. Two insertions that call the same out-of-line vector members share one.
+// guess: which insertion a _Reallocate_exactly belongs to; nothing they share shows it.
 struct Element1273a30
 {
     void* unk00;  // 00

@@ -2,7 +2,8 @@
 // Code origin: original reconstruction written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // InlineVector127af60, Add, AddNew, MoveToHeap, Resize, item, a_item, a_size, newCount, heap, count, items, T, Capacity, Item: GUESS(low) STANDIN; the container classes are not identified
-// Element13e2410, Element1420ac0, TwoFields127af60, a_other, unk00, unk08, unk10: GUESS(low) STANDIN; only the element size is known
+// text1acf9f0, text1acf9a0: GUESS(low) STANDIN; named after addresses
+// Element13e2410, Element1420ac0, TwoFields127af60, a_other, unk00, unk08, unk10: GUESS(low) STANDIN; the element size is known, the split into fields is inferred from how elements are copied
 // Adapted bodies: none.
 #pragma once
 
@@ -26,6 +27,7 @@ class InlineVector127af60
 {
 public:
     // Appends one element, copied or moved like a_item.
+    // NOTE: an element that stays in place is always copied, also when a_item could be moved.
     template <class Item>
     void Add(Item&& a_item)
     {

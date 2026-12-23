@@ -2,6 +2,7 @@
 // Code origin: original reconstruction written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // UnescapedText13710a0, AppendTo, Text, a_text, a_count, a_out, end, digits, character, encoded, kBackslash: GUESS(low) STANDIN; the class is not identified
+// InlineText1270130, InlineText14107c0: GUESS(low) STANDIN; named after the address of their append method
 // Adapted bodies: none.
 #pragma once
 
@@ -9,6 +10,19 @@
 #include <cstdint>
 
 #include "../support/Obj128edf0.h"
+
+// Text types whose append method is known only by its address.
+class InlineText1270130
+{
+public:
+    void Append(const char* a_text, unsigned __int64 a_count);  // callee at 0x1270130, declared only
+};
+
+class InlineText14107c0
+{
+public:
+    void Append(const char* a_text, unsigned __int64 a_count);  // callee at 0x14107c0, declared only
+};
 
 // Adds text with four-digit character escapes to a text object.
 class UnescapedText13710a0

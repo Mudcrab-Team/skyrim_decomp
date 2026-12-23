@@ -66,7 +66,6 @@
 // CI hash: 0x14501a0 ??$AppendTo@VInlineText1453820@@@UnescapedText13710a0@@SA_KPEBD_KPEAVInlineText1453820@@@Z
 // 0x1478000 UnescapedText13710a0::AppendTo
 // CI hash: 0x1478000 ??$AppendTo@VInlineText13d4d20@@@UnescapedText13710a0@@SA_KPEBD_KPEAVInlineText13d4d20@@@Z
-// InlineText1270130, InlineText14107c0: GUESS(low) STANDIN; named after the address of their append method
 // Adapted bodies: none.
 #include "UnescapedText13710a0.h"
 
@@ -100,19 +99,6 @@
 #include "InlineText1453400.h"
 #include "InlineText1453610.h"
 #include "InlineText1453820.h"
-
-// Text types whose append method is known only by its address.
-class InlineText1270130
-{
-public:
-    void Append(const char* a_text, unsigned __int64 a_count);  // callee at 0x1270130, declared only
-};
-
-class InlineText14107c0
-{
-public:
-    void Append(const char* a_text, unsigned __int64 a_count);  // callee at 0x14107c0, declared only
-};
 
 // One copy for every text type.
 template std::size_t UnescapedText13710a0::AppendTo(const char*, std::size_t, InlineText12fb060*);

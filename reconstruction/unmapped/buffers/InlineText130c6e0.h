@@ -45,7 +45,8 @@ public:
     }
 
     // True when the text lives in the heap block.
-    // noexcept: guess; it only reads the block's size, and the move constructor has no exception state of its own for it.
+    // noexcept: guess; it only reads the block's size. The move constructor's exception data has the terminate states of the
+    // constructor and of TakeFrom and none for this test.
     bool HasHeap() const noexcept { return heap.capacity() > 0; }
 
     // Empties the text and keeps the heap block.
@@ -75,7 +76,8 @@ public:
     char* Data() { return HasHeap() ? heap.data() : inlineText; }
     std::size_t BufferSize() const { return HasHeap() ? heap.capacity() : Capacity + 1; }
 
-    // Replaces the text with formatted text. Returns its length, or a negative number when formatting failed.
+    // Replaces the text with formatted text. Returns its length, or a negative number when formatting
+    // failed or the text was cut off.
     int Format(const char* a_format, std::va_list a_arguments)
     {
         const int needed = TextFormat128f170::Write(nullptr, 0, a_format, a_arguments);

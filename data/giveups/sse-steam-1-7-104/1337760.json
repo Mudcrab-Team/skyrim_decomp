@@ -8,7 +8,7 @@
       "tried": [
         "operator= alone",
         "operator= next to an explicit instantiation of _Buy",
-        "operator= next to the copy constructor of the same vector, 0x1335270: both passed a local comparison"
+        "operator= next to the copy constructor of the same vector, 0x1335270: the code bytes of both agreed"
       ],
       "still_differs": "nothing when the unit also holds the copy constructor 0x1335270; alone, _Buy is inlined and _Assign_range stays a call",
       "suspected_cause": "the original unit also used the copy constructor 0x1335270, which is in another open claim; claim the two together",

@@ -14,7 +14,7 @@
 #include "InlineTextShared.h"
 
 // Text of 16-bit characters with room for Capacity of them in place; longer text lives in a heap block.
-// Parts names the two helpers that each text type has at its own addresses: CheckRoom and Copier.
+// Parts names the two helpers a text type calls: CheckRoom, and Copier, which some types share.
 template <std::size_t Capacity, class Parts>
 class InlineWideText12ddcc0
 {

@@ -15,18 +15,21 @@
 // Adapted bodies: none.
 #include "JsonFieldReader_1447b10.h"
 
+// The level that JSON_LOG_ERROR logs at.
+constexpr int kJsonLogLevel = 1;
+
 // guess: a logging macro; the target repeats this sequence at each use instead of calling a function.
 // Logs one error line through the console and the log sink, unless the channel filters it out.
-#define JSON_LOG_ERROR(...)                                                                 \
-    do {                                                                                    \
-        if (!LogFilter_128c360(gLogChannel_20d5040, 1)) {                                   \
-            if (LogConsoleEn_128c380() && LogVerbosity_128c340(gLogChannel_20d5040) <= 1) { \
-                Obj12d7c70::Function12d7c70(1, __VA_ARGS__);                                \
-            }                                                                               \
-            if (LogSinkEn_128c1a0(1, gLogChannel_20d5040)) {                                \
-                Obj12d7cb0::Function12d7cb0(1, __VA_ARGS__);                                \
-            }                                                                               \
-        }                                                                                   \
+#define JSON_LOG_ERROR(...)                                                                             \
+    do {                                                                                                \
+        if (!LogFilter_128c360(gLogChannel_20d5040, kJsonLogLevel)) {                                   \
+            if (LogConsoleEn_128c380() && LogVerbosity_128c340(gLogChannel_20d5040) <= kJsonLogLevel) { \
+                Obj12d7c70::Function12d7c70(kJsonLogLevel, __VA_ARGS__);                                \
+            }                                                                                           \
+            if (LogSinkEn_128c1a0(kJsonLogLevel, gLogChannel_20d5040)) {                                \
+                Obj12d7cb0::Function12d7cb0(kJsonLogLevel, __VA_ARGS__);                                \
+            }                                                                                           \
+        }                                                                                               \
     } while (0)
 
 // Reads one field; a problem is reported unless the caller marked the field optional or lets it be null.

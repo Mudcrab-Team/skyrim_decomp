@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // JsonFieldReader, Read, owner, document, error, message, JsonDocument, JsonStatus, ReadJsonValue: GUESS(low) STANDIN; the owner class is not identified, the names follow what the messages report
-// kJsonOk, kJsonMissing, kJsonNull, kResponseFieldMissing, kResponseFieldInvalid: GUESS(low) STANDIN
+// kJsonLogLevel, kJsonOk, kJsonMissing, kJsonNull, kResponseFieldMissing, kResponseFieldInvalid: GUESS(low) STANDIN
 // gLogChannel_20d5040, Text_1b01720, Text_1b01740, Text_1b01760, Text_1b01780, Text_1b0fdc8: GUESS(low) STANDIN
 #pragma once
 
