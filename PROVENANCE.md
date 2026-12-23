@@ -77,13 +77,14 @@ label. Each file that holds it carries that library's exact one-line SPDX notice
 
 ### Library lookup tables
 
-Byte arrays are not allowed in a unit, with one exception (maintainer decision, issue #4224): a constant lookup table
+Byte arrays are not allowed in a unit, with one exception (maintainer decision in `docs/authorizations.md`, issue #4224): a constant lookup table
 that such an MIT library defines in its published source, under four conditions.
 
 1. The library is in the table above, and the file carries its `COMMUNITY` label and exact notice.
 2. The values are copied from that source, never from the image, and the label names the file and revision.
 3. The table is written as the library writes it, with the same name, and compared code of a unit uses it.
-4. It is defined once, in a header the units share, not copied into each unit.
+4. It is defined once, in the header of the class that uses it, and other units include that header. A header that
+   holds only tables does not pass the lint.
 
 The lint checks the values: it refuses a list of 8 or more byte-sized numbers unless the whole table matches a digest
 in `LIBRARY_TABLES` (`tools/lint_reconstruction.py`). For another table, open an issue that names the library, revision,

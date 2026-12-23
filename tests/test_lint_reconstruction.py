@@ -529,11 +529,20 @@ class LibraryTableTests(unittest.TestCase):
         self.assertEqual(self.hits(self.ROWS, tail=f'static const unsigned char g_other[8] = {extra};\n'), 1)
         self.assertEqual(self.hits(f'{self.ROWS} /* {extra} */'), 1)
 
-    def test_many_open_braces_stay_fast(self):
+    def test_the_digest_ignores_comments_and_layout_only(self):
+        self.assertEqual(lint.table_digest('{ 1, /* a */ 2, // b\n }'), lint.table_digest('{1,2}'))
+        self.assertNotEqual(lint.table_digest('{ 1, 2 }'), lint.table_digest('{ 2, 1 }'))
+
+    def test_a_recorded_table_inside_another_initializer_is_refused(self):
+        text = f'{self.LABEL}Outer g_outer = {{ .rows = {{\n    {self.ROWS}\n}} }};\n'
+        self.assertEqual(lint.library_table_braces(text), set())
+
+    def test_a_hostile_file_stays_fast(self):
         started = time.monotonic()
+        lint.library_table_braces('/*' * 30000)
         lint.library_table_braces('={' * 30000)
         lint.library_table_braces('={' * 15000 + '}' * 15000)
-        self.assertLess(time.monotonic() - started, 5)
+        self.assertLess(time.monotonic() - started, 2)
 
 
 class LibraryTableRecordTests(unittest.TestCase):

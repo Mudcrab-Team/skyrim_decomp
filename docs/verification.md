@@ -664,7 +664,7 @@ before the run may stay stale; the selected ones, and every other entry, must va
 
 Source lint: `tools/check.py` also runs `tools/lint_reconstruction.py` on every file under
 `reconstruction/` (tracked or new; the index tree with `--staged`). It checks the mechanical part
-of the Reviewer's list: no inline assembly, `__emit`, raw byte arrays or `\x` byte strings,
+of the Reviewer's list: no inline assembly, `__emit`, raw byte arrays (except a recorded library table) or `\x` byte strings,
 universal character names (`\u`, `\U`) anywhere, pragma operators, codegen-only `#pragma` or
 `__declspec`; a justification comment beside `__forceinline`, `noinline`, `[[msvc::...]]` and
 codegen intrinsics; GPL (any case) named in the leading comment of a file with a GPL-licensed

@@ -67,7 +67,8 @@ rule item 2), so a Reviewer pass is not spent on them and a Drafter learns them 
 
 The byte-data rules (`\\x` strings, byte lists) are heuristics: they catch the obvious ways of
 smuggling code or data bytes into source, not every way. The Reviewer remains responsible for
-rejecting source whose content is raw bytes in any spelling (docs/verification.md).
+rejecting source whose content is raw bytes in any spelling (docs/verification.md). The one exception is a
+recorded lookup table of an MIT library (LIBRARY_TABLES).
 
     python3 tools/lint_reconstruction.py [files...]   # default: every file under reconstruction/
     python3 tools/lint_reconstruction.py --skeleton-ok [files...]   # a fresh skeleton: all else must pass
@@ -321,7 +322,7 @@ LIBRARY_TABLES = {
     '8f7287d73745a625219f56e159c8a253af4cbceddb23418b108485404b940ae6':
         ('microsoft/DirectXTex', 'DirectXTex/BC6HBC7.cpp at 8fe9c87d, D3DX_BC7::ms_aInfo'),
 }
-C_COMMENT = re.compile(r'/\*.*?\*/|//[^\n]*', re.S)
+C_COMMENT = re.compile(r'/\*.*?(?:\*/|\Z)|//[^\n]*', re.S)  # an unclosed one runs to the end, which keeps this linear
 TABLE_START = re.compile(r'=\s*\{')
 
 
