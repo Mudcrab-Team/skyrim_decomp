@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // adler32_combine_: CRASHLOGGER_PDB(59818@2026.10.24)
 // adler32_combine: GUESS(low); the public function of zlib that only calls that one
+// a_first, a_second, a_length: GUESS(low)
 #pragma once
 
 extern "C" unsigned long adler32_combine_(unsigned long a_first, unsigned long a_second, long long a_length);  // external: 0xa9abb0

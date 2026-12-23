@@ -1,7 +1,8 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; the public function names of zlib).
+// Source exposure: mixed (the pinned image listing; the public function names of zlib).
 // Code origin: original reconstruction written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// crc32_combine, crc32_combine_: GUESS(low); named after the public functions of zlib, the constant in the function called is the CRC-32 polynomial
+// crc32_combine, crc32_combine_: GUESS(low); named after the public functions of zlib
+// a_first, a_second, a_length: GUESS(low)
 #pragma once
 
 extern "C" unsigned long crc32_combine_(unsigned long a_first, unsigned long a_second, long long a_length);  // external: 0xa9acb0

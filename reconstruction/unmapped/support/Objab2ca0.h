@@ -1,18 +1,9 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names and sibling declarations through hkBool.h).
 // Code origin: original reconstruction written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Objab2ca0, Functionab2ca0, unk00, unk08, unk10, unk18: GUESS(low) STANDIN; original owner is unknown
-// hkBool, hkBool::m_bool: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
-
-// One-byte truth value of the physics library.
-class hkBool
-{
-public:
-    hkBool(bool a_value) : m_bool(a_value) {}
-
-    char m_bool;  // 00
-};
+#include "../../bshavok/hkBool.h"
 #include <cstdint>
 
 class Objab2ca0

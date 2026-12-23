@@ -6,7 +6,7 @@
 // Adapted bodies: none.
 #include "Obj12ccc80.h"
 
-// Clears the stored index and calls the function that follows.
+// Sets the stored index to -1 and calls another function of the object.
 void Obj12ccc80::Function12ccc80()
 {
     unk18 = -1;

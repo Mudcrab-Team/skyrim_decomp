@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Obj3ae620, Function3ae620, a_value, unk00, unk04, unk08: GUESS(low) STANDIN; original owner is unknown
+// Obj3ae620, Function3ae620, a_value, unk00, unk04, unk08: GUESS(low) STANDIN; original owner is unknown; the unit Unk3ae600_3ae600 stores a pointer at the same place, so the member may be a union
 #pragma once
 #include <cstdint>
 

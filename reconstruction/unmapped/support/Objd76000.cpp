@@ -6,9 +6,10 @@
 // Adapted bodies: none.
 #include "Objd76000.h"
 
-// Returns the difference of two counters that other threads may change.
+// Returns the difference of two atomic counters.
 std::int32_t Objd76000::Functiond76000() const
 {
+    // The second counter is read first.
     std::int32_t second = unk24;
     return unk20 - second;
 }

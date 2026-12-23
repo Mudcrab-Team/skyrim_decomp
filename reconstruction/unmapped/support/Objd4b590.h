@@ -1,7 +1,8 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
 // Code origin: original reconstruction written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Objd4b590, Functiond4b590, Functiond4b5a0, Functiond4b5b0, unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk3C, unk40, unk48: GUESS(low) STANDIN; original owner is unknown
+// Objd4b590, Functiond4b590, Functiond4b5a0, Functiond4b5b0, unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk3C, unk40, unk48: GUESS(low) STANDIN; original owner is unknown; the functions around these belong to GFxMovieRoot, whose headers here show no such members
+// GFxMovieRoot: CRASHLOGGER_PDB(59818@2026.10.24); named in the note above only
 #pragma once
 #include <atomic>
 #include <cstdint>

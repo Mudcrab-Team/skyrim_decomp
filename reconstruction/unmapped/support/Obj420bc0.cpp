@@ -6,7 +6,7 @@
 // Adapted bodies: none.
 #include "Obj420bc0.h"
 
-// Multiplies a count by the whole part of a setting; the first argument is not used.
+// Multiplies a count by the whole part of a global value; the first argument is not used.
 std::int32_t Obj420bc0::Function420bc0(void* a_unused, std::int32_t a_count)
 {
     return static_cast<std::int32_t>(g_unk20a8f48) * a_count;

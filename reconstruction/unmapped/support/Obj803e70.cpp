@@ -6,8 +6,8 @@
 // Adapted bodies: none.
 #include "Obj803e70.h"
 
-// Whether the count is above zero.
+// Whether the global table has an entry.
 bool Obj803e70::Function803e70()
 {
-    return g_unk32529c0 > 0;
+    return g_count_803d60 > 0;
 }

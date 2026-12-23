@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; the public function names of zlib).
+// Source exposure: mixed (the pinned image listing; the public function names of zlib).
 // Code origin: original reconstruction written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // 0xa9ac90 crc32_combine

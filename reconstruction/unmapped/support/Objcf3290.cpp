@@ -12,25 +12,25 @@
 // Adapted bodies: none.
 #include "Objcf3290.h"
 
-// Multiplies a value by 20, the number of twips in a pixel.
+// Multiplies a value by 20.
 float Objcf3290::Functioncf3290(float a_value)
 {
     return a_value * 20.0f;
 }
 
-// Multiplies a value by 20, the number of twips in a pixel.
+// Multiplies a value by 20.
 double Objcf3290::Functioncf32a0(double a_value)
 {
     return a_value * 20.0;
 }
 
-// Divides a value by 20, the number of twips in a pixel.
+// Divides a value by 20.
 float Objcf3290::Functioncf32b0(float a_value)
 {
     return a_value / 20.0f;
 }
 
-// Divides a value by 20, the number of twips in a pixel.
+// Divides a value by 20.
 double Objcf3290::Functioncf32c0(double a_value)
 {
     return a_value / 20.0;

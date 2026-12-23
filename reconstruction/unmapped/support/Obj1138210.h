@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Obj1138210, Function1138210, a_data, Function1138230, unk00, unk08, unk10, unk18, unk1C, unk20, unk28: GUESS(low) STANDIN; original owner is unknown
+// Obj1138210, Function1138210, a_data, Function1138230, unk00, unk08, unk10, unk18, unk1C, unk20, unk28: GUESS(low) STANDIN; original owner is unknown; not the class of Obj1135da0, which has arrays at these offsets
 #pragma once
 #include <cstdint>
 
