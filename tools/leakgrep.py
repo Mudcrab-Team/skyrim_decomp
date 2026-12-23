@@ -56,6 +56,12 @@ MAX_FINDING_DIGESTS = 16
 RECIPE_FILE = re.compile(r'reconstruction/recipes/[A-Za-z0-9._-]+\.json\Z')
 RECIPE_DIGEST_LINE = re.compile(r'\s*"[A-Za-z0-9_]*(?:sha256|digest|hash)[A-Za-z0-9_]*"\s*:\s*"[0-9a-fA-F]{64}"\s*,?\s*\Z', re.I)
 MAX_RECIPE_DIGESTS = 4
+# MSVC names a lambda by 32 hex digits, and a template instantiated over one has that name in its symbol. It is
+# allowed on a unit's `// CI hash:` line only, whose symbol the CI hash job looks up in the compiled object.
+UNIT_FILE = re.compile(r'reconstruction/[A-Za-z0-9_./-]+\.(?:cpp|h)\Z')
+CI_HASH_LINE = re.compile(r'//[ \t]*CI hash:[ \t]*0x[0-9a-fA-F]+[ \t]+\S+\s*\Z')
+LAMBDA_NAME = re.compile(r'(?<=<lambda_)[0-9a-f]{32}(?=>)')
+MAX_LINE_LAMBDAS = 4
 INCLUDE = re.compile(r'^\s*#\s*include\s*([<"])([^>"]*)[>"]')
 
 
@@ -82,6 +88,9 @@ def scan_line(line, private=(), path=None, digests_ok=False):
     scanned = PINNED_REVISION.sub('', line) if COMMENT.match(line) else line
     if digests_ok:
         scanned = DIGEST.sub('', scanned)
+    if path and UNIT_FILE.fullmatch(path) and CI_HASH_LINE.fullmatch(line) \
+            and len(set(LAMBDA_NAME.findall(line))) <= MAX_LINE_LAMBDAS:
+        scanned = LAMBDA_NAME.sub('', scanned)
     hits = [code for code, rx in RULES if rx.search(scanned)]
     if include_problem(line, path):
         hits.append('include-outside-roots')

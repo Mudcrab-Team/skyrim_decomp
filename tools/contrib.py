@@ -3656,7 +3656,7 @@ def compare_with_local_dir(ctx, task_file, built, exe, report_path, diagnostics)
     unchanged; contributors with an override use the same engine and report validator here.
     """
     import compare_internal
-    import compare_signed
+    import compare_lambda
     import literal_content
     import verify_function
     from pecoff import Reject
@@ -3671,7 +3671,7 @@ def compare_with_local_dir(ctx, task_file, built, exe, report_path, diagnostics)
     try:
         object_blob, image_blob, symbols_blob = built['object'].read_bytes(), Path(exe).read_bytes(), symbols.read_bytes()
         # The internal comparator has the ordinary engines' signature; it is the one that accepts a static helper.
-        engine = compare_internal if 'internal_identity' in task else compare_signed.select(task, object_blob)
+        engine = compare_internal if 'internal_identity' in task else compare_lambda.select(task, object_blob)
         report = engine.compare(
             task, json.loads(manifest.read_text()), recipe.read_bytes(),
             json.loads(built['build_record'].read_text()), object_blob,
