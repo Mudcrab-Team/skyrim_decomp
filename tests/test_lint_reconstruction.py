@@ -672,8 +672,9 @@ class CompactHeaderTests(LintTests):
     def test_a_library_name_inside_another_word_is_not_that_library(self):
         for line in ('// SPDX-License-Identifier: MIT (ListBox)', '// PostBegin'):
             self.assertEqual(lint.expected_mit_line(line), lint.SPDX_MIT)
-        for line in ('// SPDX-License-Identifier: MIT (stb)', '// nothings/stb@2186693', '// full text: licenses/stb.txt'):
+        for line in ('// SPDX-License-Identifier: MIT (stb)', '// nothings/stb@2186693', '// full text: licenses/stb.txt', '// stbi_load'):
             self.assertEqual(lint.expected_mit_line(line), lint.MIT_LIBRARIES['nothings/stb'][0])
+        self.assertEqual(lint.expected_mit_line('// DirectXMathMatrix.inl'), lint.MIT_LIBRARIES['microsoft/DirectXMath'][0])
 
     def test_missing_or_incomplete_mit_library_text_is_reported(self):
         for repo, (_line, path, copyright_line) in lint.MIT_LIBRARIES.items():
