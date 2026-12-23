@@ -20,8 +20,6 @@ Read https://mudcrab-team.github.io/skyrim_decomp/agents.md and go.
 You need your own copy of the game from Steam. The agent asks you for the few decisions that are yours and does the
 rest. [CONTRIBUTING.md](CONTRIBUTING.md) explains what it does and what you agree to.
 
-Questions are welcome on [Discord](https://discord.gg/tbXD8gwgjJ).
-
 ## Progress
 
 ![Reconstruction progress: functions and bytes matched, still to do and matched today](docs/summary.svg)
