@@ -1,5 +1,6 @@
 // Source exposure: mixed (community declarations; sibling decompilation code; CrashLogger PDB names).
 // Origin: authorized sibling and public declarations
+// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // GPL-3.0: declarations adapted from powerof3/CommonLibSSE at 654e55f7979c1733033d5dbef176e43827bac944, include/RE/C/CombatBehaviorThread.h, CombatBehaviorStack.h, CombatBehaviorTreeNode.h and include/RE/B/BSTArray.h.
 // CombatBehaviorThread, CombatBehaviorStack: COMMUNITY(powerof3/CommonLibSSE@654e55f7979c1733033d5dbef176e43827bac944, GPL-3.0); declarations adapted
 // names: GUESS(low); method signatures and auxiliary names remain provisional
@@ -10,9 +11,15 @@
 // unk168, g_currentThread_tls_0x6a0: GUESS(low); storage for the rest of the PDB's layout, and the running thread, kept in thread-local storage
 // CombatBehaviorThread::Ascend: SIBLING(fo4-private@1b765c70, author-permission); adapted using target evidence
 // Sibling source: fo4-private@1b765c70 src/Game/AI/Combat/CombatBehaviorThread.cpp:108
+// CombatBehaviorThread::SetCurrentNode, CombatBehaviorThread::Load, CombatBehaviorThread::operator new: GUESS(low); the first two are declared only, for their callers
+// BGSLoadGameBuffer: COMMUNITY(powerof3/CommonLibSSE@654e55f7979c1733033d5dbef176e43827bac944, GPL-3.0)
+// CombatBehaviorThread::CombatBehaviorThread: GUESS(low); called on new storage of the thread's size with the controller and the parent
 #pragma once
+#include "../../../bscore/MemoryManager.h"
+#include <cstddef>
 #include <cstdint>
 #include <new>
+class BGSLoadGameBuffer;
 class CombatBehaviorTreeNode;
 struct CombatBehaviorStack {
     struct ObjectPtr { const CombatBehaviorStack* stack; std::uint32_t pos; };
@@ -44,6 +51,7 @@ struct SmallStackFrames {
 class CombatBehaviorController;
 class CombatBehaviorThread {
 public:
+    CombatBehaviorThread(CombatBehaviorController* a_controller, CombatBehaviorThread* a_parent);  // callee at 0x872ae0
     ~CombatBehaviorThread();  // callee at 0x872c20; its caller frees 0x198 bytes after it
     CombatBehaviorStack stack;
     SmallStackFrames stackFrame;
@@ -62,6 +70,9 @@ public:
     void Push(const CombatBehaviorTreeNode* const* node);
     void Descend(unsigned int index);
     void SetFailed(bool a_failed);  // callee at 0x8732d0
+    void SetCurrentNode(const CombatBehaviorTreeNode* a_node);  // callee at 0x873020
+    static void Load(BGSLoadGameBuffer* a_buffer, CombatBehaviorThread* a_thread);  // callee at 0x8734d0
+    static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
     // The object of the behavior at the current frame. The stack is raw storage the behaviors are built in, so the
     // object is found by its offset in the buffer.
     template <class T> T& GetObject() { return *reinterpret_cast<T*>(stack.buffer + stackPos); }
