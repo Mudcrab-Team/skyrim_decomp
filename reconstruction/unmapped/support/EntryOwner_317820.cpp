@@ -17,8 +17,8 @@ void EntryOwner_317820::InsertAfter(Entry_317820* a_item, Entry_317820* a_after)
     if (!a_after) {
         EntryLink_317820* const head = &entries;
         if (head->item) {
-            if (g_memoryMgrState121b160 != 2U) {
-                g_memoryMgr121b160.EnsureInit(&g_memoryMgrState121b160);
+            if (g_listHeapState_317820 != 2U) {
+                g_listHeap_317820.EnsureInit(&g_listHeapState_317820);
             }
             EntryLink_317820* const displaced = new EntryLink_317820(head->item);
             displaced->next = head->next;
@@ -36,8 +36,8 @@ void EntryOwner_317820::InsertAfter(Entry_317820* a_item, Entry_317820* a_after)
             found = true;
             if (EntryLink_317820* const following = node->next) {
                 if (following->item) {
-                    if (g_memoryMgrState121b160 != 2U) {
-                        g_memoryMgr121b160.EnsureInit(&g_memoryMgrState121b160);
+                    if (g_listHeapState_317820 != 2U) {
+                        g_listHeap_317820.EnsureInit(&g_listHeapState_317820);
                     }
                     EntryLink_317820* const displaced = new EntryLink_317820(following->item);
                     displaced->next = following->next;
@@ -52,8 +52,8 @@ void EntryOwner_317820::InsertAfter(Entry_317820* a_item, Entry_317820* a_after)
                     tail = tail->next;
                 }
                 if (tail->item) {
-                    if (g_memoryMgrState121b160 != 2U) {
-                        g_memoryMgr121b160.EnsureInit(&g_memoryMgrState121b160);
+                    if (g_listHeapState_317820 != 2U) {
+                        g_listHeap_317820.EnsureInit(&g_listHeapState_317820);
                     }
                     EntryLink_317820* const added = new EntryLink_317820(a_item);
                     tail->next = added;
@@ -65,8 +65,8 @@ void EntryOwner_317820::InsertAfter(Entry_317820* a_item, Entry_317820* a_after)
     }
     if (!found) {
         if (first->item) {
-            if (g_memoryMgrState121b160 != 2U) {
-                g_memoryMgr121b160.EnsureInit(&g_memoryMgrState121b160);
+            if (g_listHeapState_317820 != 2U) {
+                g_listHeap_317820.EnsureInit(&g_listHeapState_317820);
             }
             EntryLink_317820* const displaced = new EntryLink_317820(first->item);
             displaced->next = first->next;

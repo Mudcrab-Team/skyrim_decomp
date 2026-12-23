@@ -12,12 +12,14 @@
 // The heap the links come from; neither call throws.
 struct LinkHeap_317820
 {
+    // noexcept: without it the allocation function gets a terminate frame.
     void EnsureInit(std::uint32_t* a_state) noexcept;                                    // callee at 0xcde810
+    // noexcept: see above.
     void* GetBlock(std::size_t a_bytes, std::uint32_t a_align, bool a_aligned) noexcept;  // callee at 0xcde250
 };
 
-extern LinkHeap_317820 g_memoryMgr121b160;    // 0x369a810
-extern std::uint32_t   g_memoryMgrState121b160;  // 0x369ac98
+extern LinkHeap_317820 g_listHeap_317820;    // 0x369a810
+extern std::uint32_t   g_listHeapState_317820;  // 0x369ac98
 
 // No data members: partial view of Entry_317820.
 struct Entry_317820;
@@ -27,8 +29,8 @@ struct EntryLink_317820
 {
     explicit EntryLink_317820(Entry_317820* a_item) : item(a_item), next(nullptr) {}
 
-    // The manager is made ready by the caller.
-    static void* operator new(std::size_t a_size) noexcept { return g_memoryMgr121b160.GetBlock(a_size, 0U, false); }
+    // The manager is made ready by the caller; noexcept makes the new expression test for null.
+    static void* operator new(std::size_t a_size) noexcept { return g_listHeap_317820.GetBlock(a_size, 0U, false); }
 
     bool AtEnd() const { return !next && !item; }
 
