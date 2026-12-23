@@ -400,7 +400,7 @@ html[data-motion=off] *,html[data-motion=off] *::before,html[data-motion=off] *:
 .full a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px}
 .notice.ask{pointer-events:auto;background:rgba(0,0,0,.9);border:1px solid var(--line);padding:10px 14px}
 .notice button{min-height:44px;margin-left:10px;padding:0 14px;text-transform:uppercase;color:var(--white);border:1px solid var(--line)}
-@media(forced-colors:active){.menu a.lit{text-decoration:underline}.bar{border:1px solid CanvasText}.star .core{fill:CanvasText}.plot .area,.legend i{forced-color-adjust:none}
+@media(forced-colors:active){.menu a.lit{text-decoration:underline}.bar{border:1px solid CanvasText}.bar.level{border-image:none}.star .core{fill:CanvasText}.plot .area,.legend i{forced-color-adjust:none}
 .sizes .meters .bar{border-width:1px}.ranking th button::after,.more::before{forced-color-adjust:none}.more::before{border-left-color:currentColor}}
 
 @media(max-width:820px){

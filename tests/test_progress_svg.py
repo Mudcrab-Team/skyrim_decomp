@@ -114,6 +114,8 @@ class ProgressSvgTests(unittest.TestCase):
         require_site(ROOT)
         css = (ROOT / 'site/style.css').read_text(encoding='utf-8')
         self.assertIn(','.join(f'{colour} {at * 100:g}%' for at, colour in look.LEVEL), css)
+        # High contrast: the level bar's own frame picture must go too, or the plain outline is not drawn.
+        self.assertRegex(css, r'@media\(forced-colors:active\)\{[^@]*\.bar\{border:1px solid CanvasText\}\.bar\.level\{border-image:none\}')
 
     def test_the_picture_letters_are_the_sites(self):
         from site_checkout import require_site
