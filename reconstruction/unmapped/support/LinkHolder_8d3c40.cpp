@@ -14,5 +14,5 @@ void LinkHolder_8d3c40::LoadLinks(NiStream& a_stream)
     links[0] = ReadLink_855090(a_stream);
     links[1] = ReadLink_855090(a_stream);
     links[2] = ReadLink_855090(a_stream);
-    tail.Load(a_stream);
+    tail.LoadGame(a_stream);
 }
