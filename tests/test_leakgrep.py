@@ -143,6 +143,16 @@ class DiffHandling(unittest.TestCase):
         diff = diff_of('int a;', '++ /dev/null', name='docs/a.md') + diff_of('__emit 1', name='docs/b.md')
         self.assertEqual(leakgrep.scan_diff(diff), [('docs/b.md', 1, 'asm-directive')])
 
+    def test_empty_context_line_without_its_space_counts(self):
+        diff = ('--- a/docs/a.md\n+++ b/docs/a.md\n@@ -1,2 +1,3 @@\n+int a;\n\n keep\n' + diff_of('__emit 1', name='docs/b.md'))
+        self.assertEqual(leakgrep.scan_diff(diff), [('docs/b.md', 1, 'asm-directive')])
+
+    def test_a_rule_met_across_an_odd_line_break_hits(self):
+        for mark in ('\f', '\v'):
+            for line, code in ((f'__declspec({mark}naked) void F();', 'asm-directive'),
+                               (f'mov{mark}eax, dword ptr [rcx+8]', 'asm-mnemonic')):
+                self.assertEqual(leakgrep.scan_diff(diff_of(line)), [('reconstruction/a/B.cpp', 1, code)], repr(line))
+
     def test_text_after_an_odd_line_break_is_scanned(self):
         for mark in ('\f', '\v', '\r', '\x1c', '\x85', '\u2028'):
             line = f'int a;{mark}mov eax, dword ptr [rcx+8]'

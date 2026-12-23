@@ -124,8 +124,8 @@ def added_lines(diff):
     An added line `++ x` reads `+++ x` in the diff. It must not pass for a file header, which would rename or hide
     the rest of the file. A header stands outside a hunk, by the counts of its `@@` line, and right after a `--- `
     line; only the first one may stand alone. Callers that give one file's lines under a smaller count stay correct,
-    since they hold no `--- ` line. A form feed or another odd line break does not end a diff line, so what follows
-    it is scanned too.
+    since they hold no `--- ` line. A form feed or another odd line break does not end a diff line: a line that
+    holds one is given in its parts and whole, since a rule may be met by either.
     """
     name, number, old, new, previous = None, 0, 0, 0, ''
     for raw in diff.split('\n'):
@@ -136,12 +136,13 @@ def added_lines(diff):
             old, new = (int(m[i]) if m[i] else 1 for i in (1, 3))
             number = int(m[2])
         elif raw.startswith('+') and name and name != '/dev/null':
-            for text in raw[1:].splitlines() or ['']:
+            parts = raw[1:].splitlines() or ['']
+            for text in parts if len(parts) == 1 else [*parts, raw[1:]]:
                 yield name, number, text
             number, new = number + 1, new - 1
         elif raw.startswith('-'):
             old -= 1
-        elif raw.startswith(' '):
+        elif raw.startswith(' ') or raw in ('', '\r'):  # git can write an empty context line without its space
             number, old, new = number + 1, old - 1, new - 1
         previous = raw if outside else ''
 
