@@ -18,7 +18,7 @@
 // 0x2bf5c0 TESObjectCELL::Function2bf5c0
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none
-// Similarities: TestBit (inline flag-test helper in TESObjectCELL.h) resembles a CommonLibSSE bit-test utility; upstream body not opened
+// Adapted bodies: none known. The origin check reports TESObjectCELL::TestBit as similar to momusdigital/f3_decomp@f5bac1b src/f3staging/f3blk_004e0000_o2.cpp:49422; that file was not opened while drafting and nothing was adapted from it.
 // 0x2c5ca0 TESObjectCELL::Function2c5ca0
 // 0x2c5ce0 TESObjectCELL::QCanHideLOD
 // 0x2c1210 TESObjectCELL::Function2c1210
