@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Entry17934a0, unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38, g_unk3220c70: GUESS(low) STANDIN; what the entries hold is unknown, and how they are constructed is not shown
+// Entry17934a0, unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38, g_unk3220c70, g_unk3220d70, g_unk3220b70: GUESS(low) STANDIN; what the entries hold is unknown, and how they are constructed is not shown
 #pragma once
 #include <cstdint>
 

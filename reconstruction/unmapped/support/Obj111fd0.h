@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Obj111fd0, Pair111fd0, Function111fd0, unk00, unk08, g_unk369ad10: GUESS(low) STANDIN; original owner is unknown
+// Obj111fd0, Pair111fd0, Function111fd0, unk00, unk08, g_unk369ad10, Function1125f0, Function1126d0: GUESS(low) STANDIN; original owner is unknown
 #pragma once
 #include <new>
 

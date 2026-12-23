@@ -6,7 +6,7 @@
 // Adapted bodies: none.
 #include "Obj12c700.h"
 
-// Adds two values to two values.
+// Adds two values to two values. guess: they are passed on by value, through a member that adds them.
 Obj12c700& Obj12c700::operator+=(const Obj12c700& a_other)
 {
     Add(a_other.unk00, a_other.unk04);

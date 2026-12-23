@@ -6,7 +6,7 @@
 // Adapted bodies: none.
 #include "Obj11c630.h"
 
-// Compares the stored count with a value.
+// Compares a stored value with an argument.
 bool Obj11c630::Function11c630(std::uint64_t a_value) const
 {
     return unk50 == a_value;

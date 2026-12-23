@@ -9,5 +9,5 @@
 // Starts with one reference.
 GRefCountImplCore::GRefCountImplCore()
 {
-    refCount = 1;
+    _refCount = 1;
 }

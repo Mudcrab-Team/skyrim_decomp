@@ -6,7 +6,7 @@
 // Adapted bodies: none.
 #include "Obj12c1a0.h"
 
-// Copies both values.
+// Copies both values. guess: they are passed on by value, through a setter.
 void Obj12c1a0::Function12c1a0(const Obj12c1a0& a_other)
 {
     Set(a_other.unk00, a_other.unk04);

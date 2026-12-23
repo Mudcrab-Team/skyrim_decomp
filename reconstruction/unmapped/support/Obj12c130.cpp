@@ -6,7 +6,7 @@
 // Adapted bodies: none.
 #include "Obj12c130.h"
 
-// Copies both values.
+// Copies both values. guess: they are passed on by value, through the constructor that takes them.
 Obj12c130::Obj12c130(const Obj12c130& a_other) :
     Obj12c130(a_other.unk00, a_other.unk04)
 {

@@ -6,7 +6,7 @@
 // Adapted bodies: none.
 #include "Obj13e470.h"
 
-// Destroys an object in place; the allocator itself is not used.
+// Destroys an object in place; the object this is called on is not used.
 void Obj13e470::Function13e470(Object13e470* a_object)
 {
     a_object->~Object13e470();
