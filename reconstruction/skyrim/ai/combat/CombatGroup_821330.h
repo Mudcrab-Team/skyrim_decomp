@@ -1,29 +1,28 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names and layout; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below
+// Code origin: the search in FindTarget adapted from the merged twin unmapped/support/FreeFunction_819870.cpp; the rest original, from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CombatGroup, CombatGroup::groupID, CombatGroup::groupIndex, CombatGroup::targets, CombatTarget, CombatTarget::targetHandle, CombatTarget::detectLevel, CombatTarget::stealthPoints, CombatTarget::unk8C, CombatTarget::attackedMember, CombatTarget::attackerCount, CombatTarget::flags: CRASHLOGGER_PDB(59818@2026.10.24); the layout follows reconstruction/generated/crashlogger_pdb/types/CombatGroup.h and CombatTarget.h
 // CombatTarget::Flags, CombatTarget::kTargetKnown, CombatTarget::kTargetLost, BSTArray, data, capacity, size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor, ActorHandle, AITimeStamp: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CombatGroup::GetTarget, CombatGroup::FindTarget, CombatGroup::AddAttacker, CombatGroup::GetDetectLevel, CombatGroup::IsTargetLost, CombatGroup::GetTimeStamp8C, kNoDetectLevel, a_handle, a_actor: GUESS(low)
-// Actor::CreateHandle687400, ActorHandle::handle, AITimeStamp::timeStamp, BSTArray::unk0C, BSTArray::unk14, CombatTarget::unk0C, CombatTarget::unk90, CombatTarget::IsLost, CombatTarget::GetDetectLevel: GUESS(low); 0x687400 returns the handle through its second argument
+// Actor::CreateHandle687400, AITimeStamp::timeStamp, BSTArray::unk0C, BSTArray::unk14, CombatTarget::unk0C, CombatTarget::unk90, CombatTarget::IsLost, CombatTarget::GetDetectLevel: GUESS(low); 0x687400 returns the handle through its second argument
+// BSPointerHandle, BSPointerHandle::_handle: from skyrim_shared/refs/BSPointerHandleSmartPointer.h, labelled there
 #pragma once
 
 #include <cfloat>
 #include <cstddef>
 #include <cstdint>
 
-class ActorHandle
-{
-public:
-    ActorHandle(const ActorHandle& a_rhs);  // not called here; it makes the handle come back through memory, as the image does
+#include "../../../skyrim_shared/refs/BSPointerHandleSmartPointer.h"
 
-    std::uint32_t handle;  // 00
-};
+class Actor;
+using ActorHandle = BSPointerHandle<Actor>;
 
 class Actor
 {
 public:
-    ActorHandle CreateHandle687400();  // compared callee: 0x687400
+    // Returns the handle that names this actor.
+    ActorHandle CreateHandle687400();  // callee at 0x687400, declared only
 };
 
 // A point in the combat AI's time; the default one is before every other.
@@ -100,7 +99,7 @@ public:
         CombatTarget* found = nullptr;
         for (std::uint32_t i = 0; i < targets.size; ++i) {
             CombatTarget& target = targets.data[i];
-            if (target.targetHandle.handle == a_handle.handle) {
+            if (target.targetHandle._handle == a_handle._handle) {
                 found = &target;
                 break;
             }

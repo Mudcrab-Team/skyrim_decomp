@@ -1,5 +1,5 @@
 // Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled in the header
+// Code origin: adapted from the merged twin leaves/ArrayInsert_01.cpp and checked against the pinned image listing; names as labelled in the header
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x923bd0 ValueArray923bd0::Insert

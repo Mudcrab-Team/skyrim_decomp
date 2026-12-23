@@ -1,5 +1,5 @@
 // Source exposure: mixed (image RTTI; CrashLogger PDB names; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled in the header
+// Code origin: adapted from the merged twin skyrim_shared/actors/ActorKnowledge_7c4030.cpp and checked against the pinned image listing; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x7c3fc0 ActorKnowledge_7c3fc0::FinishDetection
 // CI hash: 0x7c3fc0 ?FinishDetection@ActorKnowledge_7c3fc0@@QEAAXPEAVDetectionState@@@Z

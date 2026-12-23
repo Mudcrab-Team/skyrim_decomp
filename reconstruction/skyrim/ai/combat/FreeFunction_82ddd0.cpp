@@ -1,5 +1,5 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB declarations through the included header; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled in the header
+// Code origin: adapted from the merged twin skyrim/ai/combat/CombatInventoryItemShield_82df60.cpp and checked against the pinned image listing; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x82ddd0 CalculateShieldScore82ddd0
 // CI hash: 0x82ddd0 ?CalculateShieldScore82ddd0@@YAMPEAVCombatController@@PEBVTESObjectARMO@@@Z

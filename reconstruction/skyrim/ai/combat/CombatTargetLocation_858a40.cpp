@@ -1,5 +1,5 @@
 // Source exposure: mixed (the image's run-time type information; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled in the included header
+// Code origin: adapted from the merged twin skyrim/ai/combat/CombatTargetLocation_85d260.cpp and checked against the pinned image listing; names as labelled in the included header
 // SPDX-License-Identifier: CC0-1.0
 // 0x858a40 CombatTargetLocation::~CombatTargetLocation
 // CI hash: 0x858a40 ??1CombatTargetLocation@@UEAA@XZ

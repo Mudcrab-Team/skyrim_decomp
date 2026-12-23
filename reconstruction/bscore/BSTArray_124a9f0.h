@@ -21,7 +21,7 @@ struct Element124a9f0
     {
     }
 
-    float         unk00;  // 00  guess: a float; the fields differ in type, as two of one type give other code
+    float         unk00;  // 00  guess: a float; only the width is certain
     std::uint32_t unk04;  // 04
 };
 static_assert(sizeof(Element124a9f0) == 0x08, "Element124a9f0 size");

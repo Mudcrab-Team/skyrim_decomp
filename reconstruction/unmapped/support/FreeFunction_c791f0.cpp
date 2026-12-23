@@ -8,6 +8,7 @@
 #include "FreeFunction_c791f0.h"
 
 // Returns the one object of its kind; it is made on first use.
+// guess: an inline function of its header; extern makes this unit emit it.
 extern inline hkSerializeDeprecated* GetSerializeDeprecated_c791f0()
 {
     static hkSerializeDeprecated instance;

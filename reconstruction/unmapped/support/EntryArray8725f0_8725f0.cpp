@@ -1,5 +1,5 @@
 // Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled in the header
+// Code origin: adapted from the merged twin unmapped/wrappers/BSTArrayFindEraseOrdered.cpp and checked against the pinned image listing; names as labelled in the header
 // SPDX-License-Identifier: CC0-1.0
 // 0x8725f0 EntryArray8725f0::FindErase
 // CI hash: 0x8725f0 ?FindErase@EntryArray8725f0@@QEAA_NAEB_K@Z

@@ -1,5 +1,5 @@
 // Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled in the header
+// Code origin: the member copies adapted from the merged twin unmapped/support/Obj1530940.cpp; the rest original, from the pinned image listing; names as labelled in the header
 // SPDX-License-Identifier: CC0-1.0
 // 0x8653e0 Message8653e0::ctor
 // CI hash: 0x8653e0 ??0Message8653e0@@QEAA@AEBUData8653e0@@AEBUPoint8653e0@@@Z

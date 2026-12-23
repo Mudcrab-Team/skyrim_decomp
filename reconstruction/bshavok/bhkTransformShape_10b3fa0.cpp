@@ -19,10 +19,11 @@ void bhkTransformShape::CopyMembers(bhkShape* a_clone, NiCloningProcess& a_cloni
         const __m128 scales = _mm_set1_ps(scale);
         const bool isScaled = scale != 1.0f;
         if (isScaled) {
-            // All lanes are scaled at once, as the image does.
+            // All four lanes of the translation are scaled.
             info->translation = _mm_mul_ps(info->translation, scales);
         }
         if (isScaled || (child && !child->Unk_35(a_cloning))) {
+            // NOTE: with a scale other than one the child is used without a test for null.
             info->child = static_cast<HavokChildShape_10b3fa0*>(static_cast<bhkRefObject*>(child->CreateClone(a_cloning))->referencedObject);
         }
     }

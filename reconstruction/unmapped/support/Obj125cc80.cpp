@@ -7,7 +7,7 @@
 #include "Obj125cc80.h"
 
 // Takes over a_block and frees the block held before.
-// noexcept: see the declaration; the exception data has one terminate state around both calls
+// noexcept: see the declaration; the exception data has one terminate state, which covers the call to Free
 void Obj125cc80::Reset(void* a_block) noexcept
 {
     void* old = block;

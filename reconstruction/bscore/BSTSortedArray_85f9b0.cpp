@@ -1,5 +1,5 @@
 // Source exposure: mixed (community headers; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled in the header
+// Code origin: adapted from the merged twin bscore/BSTSortedArray_4dbe50.h and checked against the pinned image listing; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x85f9b0 BSTSortedArray_85f9b0::FindIndex
 // CI hash: 0x85f9b0 ?FindIndex@BSTSortedArray_85f9b0@@QEBAIAEBUKey85f9b0@@PEBXAEA_N@Z

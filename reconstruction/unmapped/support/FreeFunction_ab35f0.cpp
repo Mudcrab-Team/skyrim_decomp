@@ -9,7 +9,8 @@
 
 #include <cstdio>
 
-// Formats its arguments into a buffer of a_count characters and returns the length, or -1 on an error.
+// Formats its arguments into a buffer of a_count characters and returns the length, or a negative value
+// when the text does not fit or an error occurs.
 int Functionab35f0(char* a_buffer, std::size_t a_count, const char* a_format, ...)
 {
     std::va_list args;

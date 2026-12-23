@@ -7,6 +7,7 @@
 #include "FreeFunction_9f1e30.h"
 
 // Returns the one object of its kind; it is made on first use.
+// guess: an inline function of its header; extern makes this unit emit it.
 extern inline Object9f1e30* GetObject_9f1e30()
 {
     static Object9f1e30 instance;

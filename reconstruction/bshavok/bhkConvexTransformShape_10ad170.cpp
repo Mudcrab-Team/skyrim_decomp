@@ -16,10 +16,11 @@ void bhkConvexTransformShape_10ad170::CopyMembers(bhkShape* a_clone, NiCloningPr
         bhkChildShape_10b3fa0* const child = info->child ? info->child->wrapper : nullptr;
         const float scale = a_cloning.scaleX;
         if (scale != 1.0f) {
-            // All lanes are scaled at once, as the image does.
+            // All four lanes of the translation are scaled.
             info->translation = _mm_mul_ps(info->translation, _mm_set1_ps(scale));
         }
         if (scale != 1.0f || (child && !child->Unk_35(a_cloning))) {
+            // NOTE: with a scale other than one the child is used without a test for null.
             info->child = static_cast<HavokChildShape_10b3fa0*>(static_cast<bhkRefObject*>(child->CreateClone(a_cloning))->referencedObject);
         }
     }

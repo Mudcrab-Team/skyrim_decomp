@@ -11,6 +11,6 @@
 class Obj125cc80 : public Obj125ccd0
 {
 public:
-    // noexcept: the exception data has one terminate state around both calls
+    // noexcept: the exception data has one terminate state, which covers the call to Free
     void Reset(void* a_block) noexcept;  // compared: 0x125cc80
 };

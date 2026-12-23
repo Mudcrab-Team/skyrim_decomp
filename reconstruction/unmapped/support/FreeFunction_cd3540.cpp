@@ -7,6 +7,7 @@
 #include "FreeFunction_cd3540.h"
 
 // Returns the one object of its kind; it is made on first use.
+// guess: an inline function of its header; extern makes this unit emit it.
 extern inline Factory_cd3540* GetFactory_cd3540()
 {
     static Factory_cd3540 instance;
