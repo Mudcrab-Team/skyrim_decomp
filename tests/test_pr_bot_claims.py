@@ -420,12 +420,12 @@ class OperatorTests(unittest.TestCase):
         status = pr_bot.sticky_body(old, 'Nothing was merged.\n- 0x1000:\n  - wrong', meta=dict(head=old, kind='settled'))
         failure = pr_bot.GhFailure('gh failed', 'network')
         for owner in sorted(MAINTAINERS):  # another bot's comment, and this bot's own
-            for live, kept in ((new, False), (old, True), (failure, True)):
+            for live, kept in ((new, False), (old, True), (failure, True), (ValueError('bad JSON'), True)):
                 with self.subTest(owner=owner, live=live), tempfile.TemporaryDirectory() as path:
                     bot = FakeBot(Path(path))
                     bot.maintainers = MAINTAINERS
                     bot.comments = [dict(id=1, node_id='old', login=owner, body=status)]
-                    bot.gh_json = Mock(side_effect=[failure] if live is failure else [dict(headRefOid=live)] * 2)
+                    bot.gh_json = Mock(side_effect=[live] if isinstance(live, Exception) else [dict(headRefOid=live)] * 2)
                     bot.note_claim_activity(1)
                     body = bot.bot_comments(1)[-1]['body']
                     self.assertRegex(body, pr_claims.ACTIVITY)

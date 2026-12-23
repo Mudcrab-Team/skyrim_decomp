@@ -3913,7 +3913,7 @@ class Bot:
         """Whether the PR's head is another one than `head` (a prefix). False when GitHub does not answer."""
         try:
             live = self.gh_json('pr', 'view', str(number), '-R', REPOSITORY, '--json', 'headRefOid').get('headRefOid')
-        except GhFailure:
+        except (GhFailure, OSError, ValueError):
             return False
         return bool(live) and not live.startswith(head)
 
@@ -3926,8 +3926,8 @@ class Bot:
         old = STICKY_HEAD_RE.match(body)
         if old and self.pushed_since(number, old[1]):
             # Without the "Bot status for head" line, which contrib_feedback.py reads as a result for that head.
-            body = (f'{STICKY}\n\nThe bot is checking the latest version of this PR. Its last status was about an '
-                    f'earlier version ({old[1][:8]}).')
+            body = (f'{STICKY}\n\nPR claim active. Bot results for the latest version of this PR are pending. The last '
+                    f'status was about an earlier version ({old[1][:8]}).')
         if lapsed and pr_claims.LAPSED_COMMENT not in body:
             body += '\n\n' + pr_claims.LAPSED_COMMENT
         body += f'\n<!-- pr-claim activity={time.time_ns()} -->'
