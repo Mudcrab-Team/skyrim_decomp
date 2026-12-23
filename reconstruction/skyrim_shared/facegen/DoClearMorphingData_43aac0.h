@@ -5,8 +5,8 @@
 // BSVisit, BSVisitControl, kContinue, kStop, TraverseScenegraphGeometries, DoClearMorphingData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // NiAVObject, NiNode, BSGeometry, RemoveExtraData: declared in gamebryo/nimain/NiAVObject_f23b90.h
 // BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in bscore/BSFixedString.h
-// g_morphDataName31e76a8, g_morphDataName31e7650, a_key, a_geometry, a_object, a_visitor: GUESS(low) STANDIN
-// Adapted bodies: operator(), TraverseScenegraphGeometries are treated as adapted; the sources below have bodies of the same shape.
+// g_morphDataName31e76a8, g_morphDataName31e7650, a_geometry, a_object, a_visitor: GUESS(low) STANDIN
+// Adapted bodies: operator(), TraverseScenegraphGeometries are treated as adapted; the sibling sources cited in this header have bodies of the same shape.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140160000_3_o2.cpp:437
 #pragma once
 #include <cstdint>

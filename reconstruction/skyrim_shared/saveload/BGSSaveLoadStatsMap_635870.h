@@ -6,7 +6,7 @@
 // ENUM_FORM_ID, BGSSaveFormBuffer, BGSSaveLoadInitialData, SaveInitialData, INITIAL_DATA_TYPE: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // g_saveLoadManager3223e60, changeFlags, position, header, unk21, kNoInitialData, kNoFormID: GUESS(low) STANDIN
 // buffer, form, size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Adapted bodies: SetForm is treated as adapted; the sources below have a body of the same shape.
+// Adapted bodies: SetForm is treated as adapted; the sibling sources cited in this header have a body of the same shape.
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesfile.cpp:754
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_006c0000_o2.cpp:23867
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14009bfa0.cpp:312

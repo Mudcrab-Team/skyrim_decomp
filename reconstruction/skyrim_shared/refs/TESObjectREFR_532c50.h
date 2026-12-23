@@ -14,7 +14,7 @@
 // GetHandleBits: GUESS(low) STANDIN
 // BSHandleRefObject, DeleteThis, IncRefCount, DecRefCount, kRefCountMask, refCount, unk0C: declared alike in skyrim_shared/refs/BSPointerHandleLookup.h
 // GetWaterHeight, DeleteThis, IncRefCount, DecRefCount, kRefCountMask: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Adapted bodies: QRefCount, IncRefCount, DecRefCount, IsDeleted, IsDisabled are treated as adapted; the sources below have bodies of the same shape.
+// Adapted bodies: QRefCount, IncRefCount, DecRefCount, IsDeleted, IsDisabled are treated as adapted; the sibling sources cited in this header have bodies of the same shape.
 // CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSHandleRefObject.cpp:32 (MIT): QRefCount
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400c0000_4_o2.cpp:504
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403754a0.cpp:53

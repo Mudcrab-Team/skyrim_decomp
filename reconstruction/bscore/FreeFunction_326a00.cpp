@@ -6,7 +6,7 @@
 // 0x326a00 ArrayPartitionRecursive
 // CI hash: 0x326a00 ?ArrayPartitionRecursive@@YAIAEAV?$BSTArray@MVBSTArrayHeapAllocator@@@@AEBUArrayQuickSortFunctor@@II@Z
 // Adapted bodies: ArrayPartitionRecursive and ArrayQuickSortFunctor follow the cited segment of momusdigital/f4_decomp@ac7151ed (CC0-1.0).
-// Adapted bodies: ItemAt is treated as adapted; the sources below have a body of the same shape.
+// Adapted bodies: ItemAt is treated as adapted; the sibling sources cited in this header have a body of the same shape.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140e70000_1_o2_mbstarrayheap.cpp:69
 #include "FreeFunction_326a00.h"
 #include <cstring>

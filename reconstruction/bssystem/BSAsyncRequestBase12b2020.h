@@ -14,7 +14,7 @@
 struct RequestResult12b3440
 {
     // Takes over the contents of the other result.
-    // noexcept: inferred; the exception data of the caller opens no state for this call, so the compiler knew it cannot throw.
+    // noexcept: the exception data of this constructor itself (0x12b3440) marks it as a function that lets no exception out.
     RequestResult12b3440(RequestResult12b3440&& a_other) noexcept;  // callee at 0x12b3440
     ~RequestResult12b3440();
 

@@ -8,7 +8,7 @@
 // NiPoint3, Unitize: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // g_pointOrigin331c458: GUESS(low) STANDIN
 // Dot, Cross, SqrLength: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Adapted bodies: operator=, operator!=, operator-, operator+, operator+=, operator-=, operator*=, operator*, Dot, Cross, SqrLength, Unitize are treated as adapted; the sources below have bodies of the same shape.
+// Adapted bodies: operator=, operator!=, operator-, operator+, operator+=, operator-=, operator*=, operator*, Dot, Cross, SqrLength, Unitize are treated as adapted; the sibling sources cited in this header have bodies of the same shape.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_007c0000_o2.cpp:25992

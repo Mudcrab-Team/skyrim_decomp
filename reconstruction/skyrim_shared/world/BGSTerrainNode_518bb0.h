@@ -7,7 +7,7 @@
 // NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in gamebryo/nimain/NiPoint3_f23b90.h
 // TreeBlockHandle518bb0, unkNN: GUESS(low) STANDIN; NN is the offset
 // kStateMask, kStateLoaded, kStateReady, kChildCount, a_point, a_index: GUESS(low) STANDIN
-// Adapted bodies: GetLevel, GetChild are treated as adapted; the sources below have bodies of the same shape.
+// Adapted bodies: GetLevel, GetChild are treated as adapted; the sibling sources cited in this header have bodies of the same shape.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1407c0000_5_f4.cpp:174
 #pragma once
 #include <cstddef>

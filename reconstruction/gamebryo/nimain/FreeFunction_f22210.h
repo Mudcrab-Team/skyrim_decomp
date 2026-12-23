@@ -45,7 +45,7 @@ int TriToBndVolFindIntersect(float a_time, NiAVObject* a_triangles, NiAVObject* 
 int Find_OBBvsOBBf22210(float a_deltaTime, NiAVObject* a_object0, NiAVObject* a_object1, NiCollisionGroup::Record& a_record0,
     NiCollisionGroup::Record& a_record1, bool& a_collision);
 
-// Finds the contacts of an object with a box tree and one with triangles, which gets a tree on the way.
+// Finds the contacts of an object with a box tree and one with triangles.
 int Find_OBBvsTRI(float a_deltaTime, NiAVObject* a_object0, NiAVObject* a_object1, NiCollisionGroup::Record& a_record0,
     NiCollisionGroup::Record& a_record1, bool& a_collision);
 

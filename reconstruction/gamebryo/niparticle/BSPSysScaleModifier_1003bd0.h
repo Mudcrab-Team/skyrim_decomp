@@ -7,7 +7,7 @@
 // BSPSysScaleModifier, scales: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Update: GUESS(low) STANDIN; the name the cited sibling gives this function
 // BSTableCurve, Function1007700: CRASHLOGGER_PDB(59818@2026.10.24); declared in the included header
-// unk00, unk08, unk10, unk14, unk25, unk26, unk27, unk50, unk7E, a_time, a_data: GUESS(low) STANDIN
+// unk00, unk10, unk14, unk25, unk26, unk27, unk50, unk7E, a_time, a_data: GUESS(low) STANDIN
 #pragma once
 
 #include "bscore/BSTableCurve_1007700.h"

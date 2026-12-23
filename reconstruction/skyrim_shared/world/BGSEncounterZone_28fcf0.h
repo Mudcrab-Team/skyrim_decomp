@@ -10,7 +10,7 @@
 // MemoryManager, Allocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in bscore/MemoryManager.h
 // gDefaultEncounterZone: GUESS(low) STANDIN; the name an accepted unit gives the pointer at this address
 // kEncounterZoneForm, kNoZoneFormID, g_noZoneEditorID181bac0: GUESS(low) STANDIN
-// Adapted bodies: operator new (operatornew) is treated as adapted; the sources below have a body of the same shape.
+// Adapted bodies: operator new (operatornew in the origin check) is treated as adapted; the sibling sources cited in this header have a body of the same shape.
 #pragma once
 #include <cstddef>
 #include <cstdint>

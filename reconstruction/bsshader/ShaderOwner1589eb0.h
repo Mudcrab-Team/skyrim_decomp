@@ -4,7 +4,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140cc0000_0_f4.cpp:6
 // Adapted bodies: Clear follows the cited sibling.
 // ShaderOwner1589eb0, ReleaseShaders, unk00, shaders: GUESS(low) STANDIN
-// ShaderTable1589eb0, Clear, unk04, capacity, freeCount, lastFree, sentinel, allocator, entries: GUESS(low) STANDIN; a view of the engine's scatter table
+// ShaderTable1589eb0, Clear, capacity, freeCount, lastFree, sentinel, allocator, entries: GUESS(low) STANDIN; a view of the engine's scatter table
 // ShaderEntry1589eb0, key, shader, next, HeldShader1589eb0: GUESS(low) STANDIN
 // ShaderReleaser1589eb0, Release, a_shader, g_shaderReleaser3331f40: GUESS(low) STANDIN
 #pragma once

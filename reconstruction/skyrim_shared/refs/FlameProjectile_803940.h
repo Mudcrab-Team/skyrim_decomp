@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; community headers).
+// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; community headers; the public Fallout 3 sibling decompilation).
 // Code origin: declarations follow the cited sibling; offsets come from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422
@@ -7,7 +7,7 @@
 // FlameProjectile, Function803940, ProjectileBase803940, ProjectileModel803940, base, model, flameNode, node, state, flags, modelName, unkNN: GUESS(low) STANDIN; NN is the offset
 // kStateMask, kLoaded, kLoadedShared: GUESS(low) STANDIN
 // NiAVObject, Clone: declared in gamebryo/nimain/NiAVObject_f23b90.h
-// Adapted bodies: TestBit is treated as adapted; the sources below have a body of the same shape.
+// Adapted bodies: TestBit is treated as adapted; the sibling sources cited in this header have a body of the same shape.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d95240.cpp:1117
 #pragma once
 

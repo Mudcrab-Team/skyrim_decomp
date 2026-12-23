@@ -14,7 +14,7 @@
 // 0x56afd0 CombatMathUtilities::CalculateSupport
 // CI hash: 0x56afd0 ??$CalculateSupport@VCone@CombatMathUtilities@@VSphere@2@@CombatMathUtilities@@YA?AVNiPoint3@@AEBVCone@0@AEBVSphere@0@AEBV1@@Z
 // Adapted bodies: all four follow the cited functions of momusdigital/f4_decomp@ac7151ed (CC0-1.0).
-// Adapted bodies: CalculateSupport is treated as adapted; the sources below have a body of the same shape.
+// Adapted bodies: CalculateSupport is treated as adapted; the sibling sources cited in this header have a body of the same shape.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140940000_0_f2.cpp:74
 #include "Sphere_566800.h"
 

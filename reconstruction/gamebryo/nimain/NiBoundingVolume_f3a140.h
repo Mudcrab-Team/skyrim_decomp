@@ -11,7 +11,7 @@
 // LoadBinary, SaveBinary, Type, WhichObjectIntersect, UpdateWorldData, Create, Clone, Copy: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // m_kNormal, m_fConstant, m_kCenter, m_fRadius, m_kOrigin, m_kDirection, m_kSegment: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // m_kEdge0, m_kEdge1, m_kBox, m_kAxis, m_fExtent, m_kCapsule: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// Adapted bodies: Distance, GetAxis are treated as adapted; the sources below have bodies of the same shape.
+// Adapted bodies: Distance, GetAxis are treated as adapted; the sibling sources cited in this header have bodies of the same shape.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00460000_o2.cpp:16019
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141be0000_5_f2.cpp:134
 #pragma once

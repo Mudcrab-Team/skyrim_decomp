@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142520000_7_f2.cpp:7
 // Adapted bodies: none.
-// CheckEndLocationAgainstHighLevelPath, CHECK_END_LOCATION_RESULT, BSPathingRequest: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// CheckEndLocationAgainstHighLevelPath, CHECK_END_LOCATION_RESULT: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // CELR_NOT_ON_NODE, CELR_WITHIN_ADDITIONAL_RADIUS, CELR_WITHIN_GOAL_RADIUS: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // goalRadius: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSPathingSolution, BSVirtualPathingNode, NiPoint3: declared in BSPathingSolution_11d7c10.h

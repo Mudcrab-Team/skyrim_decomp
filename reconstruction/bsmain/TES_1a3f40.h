@@ -37,8 +37,8 @@ public:
     };
 
     bool IsInterior() const { return (cellFlags & kIsInteriorCell) != 0; }
-    bool ShowsSky() const { return ((cellFlags >> 7) & 1) != 0; }
-    bool UsesSkyLighting() const { return ((cellFlags >> 8) & 1) != 0; }
+    bool ShowsSky() const { return (cellFlags & kShowSky) != 0; }
+    bool UsesSkyLighting() const { return (cellFlags & kUseSkyLighting) != 0; }
 
     std::uint8_t  unk000[0x40];  // 00
     std::uint16_t cellFlags;     // 40

@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; community headers).
+// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; community headers; the public New Vegas sibling decompilation).
 // Code origin: declarations follow the cited siblings; offsets come from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d90000_a_o2.cpp:6
@@ -16,7 +16,7 @@
 // UnkNN, unkNN: GUESS(low) STANDIN; NN is the number of the virtual slot or the offset
 // gActor31df300: GUESS(low) STANDIN; the name an accepted unit gives the player actor pointer at this address
 // GetPackType: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// Adapted bodies: AsActor is treated as adapted; the sources below have a body of the same shape.
+// Adapted bodies: AsActor is treated as adapted; the sibling sources cited in this header have a body of the same shape.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140b30000_f_f4.cpp:298
 #pragma once
 

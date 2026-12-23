@@ -19,7 +19,7 @@
 // a_firstStart, a_firstEnd, a_secondStart, a_secondEnd, a_firstPercent, a_firstPoint, a_secondPercent, a_secondPoint: GUESS(low) STANDIN
 // a_lineStart, a_lineEnd, a_segmentStart, a_segmentEnd, a_intersection, a_normal, a_area: GUESS(low) STANDIN
 // a_rayStart, a_rayDelta, a_sphereCenter, a_sphereRadius, a_enter, a_exit, a_other, a_factor, a_beyondEnd, a_closest: GUESS(low) STANDIN
-// Adapted bodies: operator+=, operator-=, operator-, operator*, Dot3, UnitCross are treated as adapted; the sources below have bodies of the same shape.
+// Adapted bodies: operator+=, operator-=, operator-, operator*, Dot3, UnitCross are treated as adapted; the sibling sources cited in this header have bodies of the same shape.
 // CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiPoint2.cpp:58 (MIT): operator+=, operator-=
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_005c0000_o2.cpp:14297
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405b0000_a_f2.cpp:112

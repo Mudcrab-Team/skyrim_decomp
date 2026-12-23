@@ -5,7 +5,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141bb0000_2_f2.cpp:6
 // NiBound, Merge, TestIntersect, GetCenter, GetRadius, m_kCenter, m_fRadius: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // g_boundTolerance20cf074, Difference: GUESS(low) STANDIN
-// Adapted bodies: Difference is treated as adapted; the sources below have a body of the same shape.
+// Adapted bodies: Difference is treated as adapted; the sibling sources cited in this header have a body of the same shape.
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nicollision/nicapsulesphereintersector.cpp:95
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/nicollision/nicapsulesphereintersector.cpp:109
 #pragma once

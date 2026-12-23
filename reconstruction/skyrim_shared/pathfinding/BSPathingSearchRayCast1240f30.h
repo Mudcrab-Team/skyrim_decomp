@@ -7,7 +7,7 @@
 // BSPathingSearchRayCast1240f30, ComputeBounds, startLocation, goalLocation, unk68, unk70, boundsMin, boundsMax, unk8C: GUESS(low) STANDIN; a partial view of BSPathingSearchRayCast
 // BSTArray, BSPathingLocation, NiPoint3: declared in BSPathingLocation_11b81e0.h
 // Smaller, Larger, EdgeAt, unk0A, unk14, unk24, a_a, a_b, a_edges, a_index: GUESS(low) STANDIN
-// Adapted bodies: Smaller, Larger are treated as adapted; the sources below have bodies of the same shape.
+// Adapted bodies: Smaller, Larger are treated as adapted; the sibling sources cited in this header have bodies of the same shape.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00480000_o2.cpp:25431
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140660000_8_f2.cpp:16
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsshader/debugshader.cpp:959

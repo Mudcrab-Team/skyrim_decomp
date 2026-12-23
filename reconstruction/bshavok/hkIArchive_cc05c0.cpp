@@ -6,7 +6,7 @@
 // 0xcc05c0 hkIArchive::readArrayGeneric
 // CI hash: 0xcc05c0 ?readArrayGeneric@hkIArchive@@QEAAXPEAXHH@Z
 // Adapted bodies: readArrayGeneric follows the cited function of momusdigital/f4_decomp@ac7151ed (CC0-1.0).
-// Adapted bodies: SwapBytes is treated as adapted; the sources below have a body of the same shape.
+// Adapted bodies: SwapBytes is treated as adapted; the sibling sources cited in this header have a body of the same shape.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142920000_a_o2.cpp:456
 #include "hkIArchive_cc05c0.h"
 

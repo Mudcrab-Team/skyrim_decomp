@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation).
+// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; the public New Vegas sibling decompilation).
 // Code origin: declarations follow the cited sibling; offsets come from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c20000_b_f2.cpp:163
@@ -10,7 +10,7 @@
 // MemoryManager, Instance, Allocate: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); declared in bscore/MemoryManager.h
 // m_pkSingleInterpolator: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // unk38, a_bytes, a_destination, a_cloning: GUESS(low) STANDIN
-// Adapted bodies: GetManagerControlled is treated as adapted; the sources below have a body of the same shape.
+// Adapted bodies: GetManagerControlled is treated as adapted; the sibling sources cited in this header have a body of the same shape.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c20000_4_f2.cpp:133
 #pragma once
 

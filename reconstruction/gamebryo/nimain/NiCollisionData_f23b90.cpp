@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation).
+// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; the public New Vegas sibling decompilation through the included header).
 // Code origin: adapted from the cited sibling bodies and checked against the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
@@ -45,14 +45,14 @@ inline void RunFirstCallback(CollisionPair* a_pair, int& a_result)
 }
 
 // Runs the callbacks of both sides of a contact, the second one with the sides exchanged. The result is 0 when both
-// return 0, 1 when either returns 1 and otherwise 2.
-int NiCollisionData::RunCallbacks(CollisionPair* a_pair, std::uint32_t a_count0, std::uint32_t a_count1)
+// return 0, 1 when either returns 1 and otherwise 2. The modes are the propagation modes of the two objects.
+int NiCollisionData::RunCallbacks(CollisionPair* a_pair, std::uint32_t a_mode0, std::uint32_t a_mode1)
 {
     int  result0 = 0;
     int  result1 = 0;
     bool run = true;
 
-    if (!m_bAuxCallbacks && (a_count0 <= 1 || a_count1 <= 1))
+    if (!m_bAuxCallbacks && (a_mode0 <= 1 || a_mode1 <= 1))
     {
         run = false;
     }

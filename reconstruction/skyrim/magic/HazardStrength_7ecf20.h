@@ -4,8 +4,9 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140fb0000_a_o2.cpp:693
 // BGSHazard, BGSHazardData, limit, radius, lifetime, imageSpaceRadius, targetInterval, flags, kInheritDuration, kInheritRadius: CRASHLOGGER_PDB(59818@2026.10.24)
 // Function261fb0: GUESS(low) STANDIN; named as in the merged unit that holds it
-// HazardStrength, SetFromSpell7ecf20, TestBit, hazard, unk08, magnitude: GUESS(low) STANDIN
-// Adapted bodies: TestBit is treated as adapted; the sources below have a body of the same shape.
+// TestBit: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
+// HazardStrength, SetFromSpell7ecf20, hazard, unk08, magnitude: GUESS(low) STANDIN
+// Adapted bodies: TestBit is treated as adapted; the sibling sources cited in this header have a body of the same shape.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d95240.cpp:1117
 #pragma once

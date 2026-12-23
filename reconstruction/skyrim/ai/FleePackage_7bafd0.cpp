@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation).
+// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; CrashLogger names through the included header).
 // Code origin: adapted from the cited sibling body and checked against the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
@@ -10,8 +10,6 @@
 
 namespace
 {
-constexpr std::uint8_t kActorCharacter = 0x3E;  // form type of an actor
-
 // Guards carry their own bit in the actor's flags.
 inline bool IsGuard7bafd0(const Actor* a_actor)
 {
@@ -31,7 +29,7 @@ bool FleePackage::EvaluateReferenceforGuardorFriend(TESObjectREFR* a_ref, std::i
         return false;
     }
 
-    Actor* actor = a_ref->cFormType == kActorCharacter ? static_cast<Actor*>(a_ref) : nullptr;
+    Actor* actor = a_ref->AsActor();
     bool   hostile = false;
     if (!actor) {
         return false;
@@ -44,7 +42,7 @@ bool FleePackage::EvaluateReferenceforGuardorFriend(TESObjectREFR* a_ref, std::i
         }
     }
 
-    if (actor == fleeing || fleeing == g_player31df300 || hostile || actor->IsDisabled() || actor->IsDead(false) ||
+    if (actor == fleeing || fleeing == gActor31df300 || hostile || actor->IsDisabled() || actor->IsDead(false) ||
         actor->IsDeleted() || !IsGuard7bafd0(actor)) {
         return false;
     }

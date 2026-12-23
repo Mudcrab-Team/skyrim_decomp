@@ -49,7 +49,7 @@ public:
     std::uint8_t unk000[0x2E0];  // 000
 };
 
-// The load task of an actor. The player's task has the same members and shares this destructor in the image.
+// The load task of an actor. The class has type information in the image, so it is polymorphic; this view has the offsets of its members only.
 class QueuedCharacter
 {
 public:

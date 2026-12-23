@@ -4,8 +4,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f50000_5_o2.cpp:11
 // FleePackage, EvaluateReferenceforGuardorFriend, CombatController: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // SwimsOnly: CRASHLOGGER_PDB(59818@2026.10.24)
-// Function5610d0, Function673b00, g_player31df300: GUESS(low) STANDIN; named as in the merged units that hold them
-// SwimActor7bafd0, Function674540, kActorCharacter, IsGuard7bafd0, g_guardOrFriend3250798: GUESS(low) STANDIN
+// Function5610d0, Function673b00: GUESS(low) STANDIN; named as in the merged units that hold them
+// SwimActor7bafd0, Function674540, IsGuard7bafd0, g_guardOrFriend3250798: GUESS(low) STANDIN
 #pragma once
 
 #include "skyrim_shared/actors/Actor_694720.h"
@@ -32,5 +32,4 @@ public:
     static bool EvaluateReferenceforGuardorFriend(TESObjectREFR* a_ref, std::int64_t a_filterData);
 };
 
-extern Actor*         g_player31df300;          // data at 0x31df300
 extern TESObjectREFR* g_guardOrFriend3250798;  // data at 0x3250798, the last one found

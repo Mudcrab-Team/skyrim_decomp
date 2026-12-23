@@ -6,7 +6,7 @@
 // AutoMemContext: SYMBOLS(fo4-pdb); declared in bscore/AutoMemContext.h
 // BSTArrayBase, BSTArrayHeapAllocator, BSTArrayAllocatorFunctor: declared in bscore/BSTArray_3aa130.h
 // NiRefObject: declared in gamebryo/nimain/NiPointer.h
-// TreeTypeArray50af30, TreeTypePointer50af30, TreeTypeList50af30, g_treeTypes31f4e10, Assign, object, Add, Last, kNoRoom, kTreeTypeContext: GUESS(low) STANDIN
+// TreeTypePointer50af30, TreeTypeList50af30, g_treeTypes31f4e10, Assign, object, Add, Last, kNoRoom, kTreeTypeContext: GUESS(low) STANDIN
 // unkNN, a_type, a_other, a_object, a_item: GUESS(low) STANDIN; NN is the offset
 #pragma once
 #include <cstddef>

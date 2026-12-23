@@ -4,7 +4,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f10000_f_f4.cpp:6
 // BSIntrusiveRefCounted, IncRef, DecRef, iRefCount, BSTSmartPointerIntrusiveRefCount, Acquire, Release, BSTSmartPointer, pPtr: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Adapted bodies: IncRef, DecRef, Acquire, Release and the pointer follow the cited sibling; CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTSmartPointer.h:9 (MIT) has the same Acquire and Release.
-// Adapted bodies: IncRef, DecRef, Acquire, Release, BSTSmartPointer, ~BSTSmartPointer are treated as adapted; the sources below have bodies of the same shape.
+// Adapted bodies: IncRef, DecRef, Acquire, Release, BSTSmartPointer, ~BSTSmartPointer are treated as adapted; the sibling sources cited in this header have bodies of the same shape.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140dbf900.cpp:45
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1405fb0b0.cpp:234
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14011fa60.cpp:48

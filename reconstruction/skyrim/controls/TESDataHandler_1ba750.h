@@ -17,7 +17,7 @@
 // GetEditorID, location, parentCell, cellFlags, kIsInteriorCell, GetWorldSpace: GUESS(low) STANDIN; the community headers use these names for the same members of the full class
 // TESFile: declared in skyrim_shared/forms/TESFile_1cbfe0.h
 // BSSimpleList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in bscore/BSSimpleList_197260.h
-// Adapted bodies: GetAt, SetAt are treated as adapted; the sources below have bodies of the same shape.
+// Adapted bodies: GetAt, SetAt are treated as adapted; the sibling sources cited in this header have bodies of the same shape.
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e include/NiSwitchNode.h:18
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceeffect.cpp:263
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403c4ce0.cpp:529

@@ -13,7 +13,8 @@
 // Adapted bodies: all three follow the cited functions of momusdigital/f4_decomp@ac7151ed (CC0-1.0).
 #include "FreeFunction_f22210.h"
 
-// Brings both box trees up to date and lets the data of the first object do the search.
+// Lets the data of the first object do the search. The calls before it, which would prepare the vertices
+// and the box trees, do nothing in this build.
 int Find_OBBvsOBBf22210(float a_deltaTime, NiAVObject* a_object0, NiAVObject* a_object1, NiCollisionGroup::Record& a_record0,
     NiCollisionGroup::Record& a_record1, bool& a_collision)
 {

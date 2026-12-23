@@ -9,7 +9,7 @@
 // 0x316d50 BGSCameraPath::CheckParents
 // CI hash: 0x316d50 ?CheckParents@BGSCameraPath@@QEAA_NPEAVNiFormArray@@@Z
 // Adapted bodies: FixNextPaths follows the first cited function, CheckParents the second of momusdigital/f4_decomp@ac7151ed (CC0-1.0).
-// Adapted bodies: CheckParents is treated as adapted; the sources below have a body of the same shape.
+// Adapted bodies: CheckParents is treated as adapted; the sibling sources cited in this header have a body of the same shape.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1404a0000_0_o2.cpp:62
 #include "BGSCameraPath_316b90.h"
 namespace

@@ -30,7 +30,6 @@
     {
       "category": "eh-frame",
       "tried": [
-        "measured on its sibling 0x1220410 only",
         "the plain destructor: all code bytes agree",
         "the called per-entry function marked as not throwing",
         "an empty body for that function in the same unit, not inlined",
