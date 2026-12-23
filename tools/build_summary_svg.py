@@ -47,7 +47,7 @@ def render(now, earlier, denominator, day):
     all_functions, all_code = denominator['functions'], denominator['bytes']
     new = [n for rva, n in now.items() if rva not in earlier] if earlier is not None else None
     tiles = (('Functions matched', f'{functions:,}', f'of {all_functions:,}'),
-             ('Code matched', size(code), f'of {size(all_code)}'),
+             ('Bytes matched', size(code), f'of {size(all_code)}'),
              ('Still to do', f'{max(0, all_functions - functions):,}', f'functions · {size(max(0, all_code - code))}'),
              ('Matched today', '–' if new is None else f'+{len(new):,}',
               f'{day:%b} {day.day} UTC' if new is None else f'{size(sum(new))} · {day:%b} {day.day} UTC'))
@@ -58,7 +58,7 @@ def render(now, earlier, denominator, day):
             body.append(f'<path d="M{x - 98} 92V182" stroke="{look.FAINT}"/>')
         body.append(f'<text class="h m" x="{x}" y="104">{label.upper()}</text><text class="v m" x="{x}" y="147">{value}</text>'
                     f'<text class="h m" x="{x}" y="175">{note}</text>')
-    for y, label, part, whole in ((204, 'Functions', functions, all_functions), (240, 'Code by size', code, all_code)):
+    for y, label, part, whole in ((204, 'Functions', functions, all_functions), (240, 'Bytes', code, all_code)):
         body.append(f'<text x="48" y="{y + 18}">{label}</text>' + look.bar(150, y, 560, 24, part, whole)
                     + f'<text class="n e" x="792" y="{y + 18}">{progress_svg.pct(part, whole)}</text>')
     return look.framed(290, 'Reconstruction progress', 'Reconstruction progress', body)

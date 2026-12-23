@@ -21,7 +21,7 @@ Special Edition 1.7.104.0 from Steam. What it follows: [docs/go.md](docs/go.md).
 
 ## Progress
 
-![Reconstruction progress: functions and code matched, still to do and matched today](docs/summary.svg)
+![Reconstruction progress: functions and bytes matched, still to do and matched today](docs/summary.svg)
 
 Tiny jump stubs and exception-handling pieces are not counted.
 **[Open the class overview](docs/class-overview.md)** to see progress by kind of code and class by class, or the
