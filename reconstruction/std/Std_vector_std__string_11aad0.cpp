@@ -1,5 +1,6 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
+// Template from the compiler's standard headers; the source is our own instantiation.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x11aad0 std::vector<std::string>::_Ucopy<const std::string*>

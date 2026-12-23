@@ -12,8 +12,8 @@
 
 struct FACTION_RANK
 {
-    void*         faction;  // 00
-    std::uint32_t rank;     // 08
+    void*       faction;  // 00
+    std::int8_t rank;     // 08
 };
 static_assert(sizeof(FACTION_RANK) == 0x10, "FACTION_RANK size");
 

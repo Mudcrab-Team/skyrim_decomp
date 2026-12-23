@@ -14,7 +14,7 @@ void RemoveNodesOfType_2e6190(NiNode_2e6190* a_node)
 {
     if (a_node) {
         for (std::uint32_t i = 0; i < a_node->childCount; ++i) {
-            NiNode_2e6190* const child = a_node->children[i];
+            NiAVObject_2e6190* const child = a_node->children[i];
             if (child) {
                 NiNode_2e6190* const node = child->AsNode();
                 if (node) {

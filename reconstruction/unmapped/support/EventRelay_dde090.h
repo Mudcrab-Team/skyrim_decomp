@@ -4,7 +4,7 @@
 // EventRelay_dde090, EventValue_dde090, EventObject_dde090, EventPtr_dde090, EventInfo_dde090, EventManager_dde090: GUESS(low)
 // EventSink_dde090, SourceFront_dde090, SourceChild_dde090, EventSource_dde090, Assign, ReleaseInternal, Release: GUESS(low)
 // Create, Send, Unk00, HasChildType, Fail, Relay, kType, kSlot, kName, refCount, value, event: GUESS(low)
-// unk00, unk08, unk14, unk68, unk000, unk168, unk18, unk20, slots, domain, info, sink, child, manager: GUESS(low)
+// unk00, unk08, unk14, unk68, unk000, unk168, unk18, unk10, unk28, slots, domain, info, sink, child, manager: GUESS(low)
 // g_name_dde090, g_name_ddfff0, g_name_de19b0, g_name_de2cd0, g_name_de4cb0: GUESS(low) STANDIN; the text is not recovered
 #pragma once
 
@@ -106,7 +106,7 @@ public:
     virtual void Unk00();
 
     std::uint64_t unk08;     // 08
-    std::uint64_t unk18[2];  // 10
+    std::uint64_t unk10[2];  // 10
 };
 
 // Partial view of SourceChild_dde090: the base the relay keeps a pointer to.
@@ -121,7 +121,7 @@ public:
 class EventSource_dde090 : public SourceFront_dde090, public SourceChild_dde090
 {
 public:
-    std::uint64_t     unk20[8];  // 28
+    std::uint64_t     unk28[8];  // 28
     EventValue_dde090 value;     // 68
 };
 static_assert(offsetof(EventSource_dde090, value) == 0x68, "EventSource_dde090::value offset");

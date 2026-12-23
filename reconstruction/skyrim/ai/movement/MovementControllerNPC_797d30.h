@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // MovementControllerNPC_797d30, MovementControllerAI_797d30, IMovementDirectControl_797d30: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); local views of the classes without the suffix
-// MovementPlanner_797d30, MovementPlannerPtr_797d30, PlannerKey_797d30, FindPlanner, Destroy, DecRef, ptr, refCount, Get: GUESS(low)
+// MovementPlanner_797d30, MovementPlannerPtr_797d30, PlannerKey_797d30, FindPlanner, object, DecRef, ptr, refCount, Get: GUESS(low)
 // Function797d00, Function797d30, Function797ee0, Function797f80, Apply, unk08, state, unk9C, unkA0, unk120, unk128, unk130: GUESS(low)
 // _InterlockedDecrement: OBSERVED; compiler intrinsic of the reference count drop
 #pragma once
@@ -14,15 +14,13 @@
 class MovementPlanner_797d30
 {
 public:
-    virtual void Destroy(int a_free);
+    virtual ~MovementPlanner_797d30();
 
-    // Drops one reference and releases the object with the last one.
-    void DecRef()
+    // Drops one reference and returns how many are left.
+    long DecRef()
     {
         // intrinsic: the count is shared between threads, so it changes atomically
-        if (_InterlockedDecrement(&refCount) == 0) {
-            Destroy(1);
-        }
+        return _InterlockedDecrement(&refCount);
     }
 
     void Apply(void* a_target);                 // callee at 0x7a2ec0
@@ -36,11 +34,12 @@ public:
 // An owning pointer to the planner.
 struct MovementPlannerPtr_797d30
 {
-    // noexcept(false): the pointer makes no promise for the object it releases, as in bsscript/SkyrimVM_9d7080.h
-    ~MovementPlannerPtr_797d30() noexcept(false)
+    // Drops the reference and deletes the object with the last one.
+    ~MovementPlannerPtr_797d30()
     {
-        if (ptr) {
-            ptr->DecRef();
+        MovementPlanner_797d30* const object = ptr;
+        if (object && object->DecRef() == 0) {
+            delete object;
         }
     }
 

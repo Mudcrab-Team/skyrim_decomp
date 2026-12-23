@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // IAnimationGraphManagerHolder_6b7b30, BSAnimationGraphManager_6b7b30, GetAnimationGraphManagerImpl: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); local views of the classes without the suffix
 // BSSpinLock: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in bscore/BSSpinLock.h
-// SpinGuard_6b7b30, lock, graph, GraphPtr_6b7b30, GraphArray_6b7b30, Data, capacity, heap, local, size, Destroy, DecRef, refCount: GUESS(low)
+// SpinGuard_6b7b30, lock, graph, GraphPtr_6b7b30, GraphArray_6b7b30, Data, capacity, heap, local, size, object, DecRef, refCount: GUESS(low)
 // unk04, unk10, unk18, unk20, unk28, unk30, unk38, unk58, unk60, unk68, unk70, unk78, unk80, unk88, unk90, unk98, graphs: GUESS(low)
 // GraphManagerPtr_6b7b30, ptr, GraphVisit_6b7b30, kStop_6b7b30, kContinue_6b7b30, Visit, VisitGraphs, Unk00, Unk01: GUESS(low)
 // GraphVisitor_6b7b30, GraphVisitor_6b7c40, GraphVisitor_6b7d50, GraphVisitor_6b7e60, GraphVisitor_6b7f70, GraphVisitor_6b8080, GraphVisitor_6b8190: GUESS(low)
@@ -60,16 +60,13 @@ struct GraphArray_6b7b30
 class BSAnimationGraphManager_6b7b30
 {
 public:
-    // noexcept: destroying the manager must not fail; the specification is a guess
-    virtual void Destroy(int a_free) noexcept;
+    virtual ~BSAnimationGraphManager_6b7b30();
 
-    // Drops one reference and releases the manager with the last one.
-    void DecRef()
+    // Drops one reference and returns how many are left.
+    long DecRef()
     {
         // intrinsic: the count is shared between threads, so it changes atomically
-        if (_InterlockedDecrement(&refCount) == 0) {
-            Destroy(1);
-        }
+        return _InterlockedDecrement(&refCount);
     }
 
     // volatile: the interlocked intrinsic takes a pointer to volatile long
@@ -96,11 +93,12 @@ public:
 // An owning pointer to the manager.
 struct GraphManagerPtr_6b7b30
 {
-    // noexcept(false): the pointer makes no promise for the object it releases, as in bsscript/SkyrimVM_9d7080.h
-    ~GraphManagerPtr_6b7b30() noexcept(false)
+    // Drops the reference and deletes the object with the last one.
+    ~GraphManagerPtr_6b7b30()
     {
-        if (ptr) {
-            ptr->DecRef();
+        BSAnimationGraphManager_6b7b30* const object = ptr;
+        if (object && object->DecRef() == 0) {
+            delete object;
         }
     }
 
