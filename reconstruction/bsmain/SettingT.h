@@ -14,7 +14,6 @@
 
 // A named value that a settings file can change. The merged headers that define Setting have neither its virtual
 // functions nor its value.
-// SettingT_9a4e0.h has the same two classes with a constructor that takes and stores a float; the settings here store a bool.
 class Setting
 {
 public:
@@ -30,6 +29,11 @@ public:
     Setting(const char* a_name, bool a_value) : name(a_name)
     {
         data.b = a_value;
+    }
+
+    Setting(const char* a_name, float a_value) : name(a_name)
+    {
+        data.f = a_value;
     }
 
     virtual ~Setting();     // 00; body at 0xfc2320, declared only
@@ -48,11 +52,19 @@ class SettingT : public Setting
 {
 public:
     SettingT(const char* a_name, bool a_value);
+    SettingT(const char* a_name, float a_value);
     ~SettingT() override;  // declared only
 };
 
 template <>
 inline SettingT<INIPrefSettingCollection>::SettingT(const char* a_name, bool a_value) : Setting(a_name, a_value)
+{
+    AutoMemContext context(kSettingsMemoryContext);
+    CreateINIPrefSettingCollection()->InsertSetting(this);
+}
+
+template <>
+inline SettingT<INIPrefSettingCollection>::SettingT(const char* a_name, float a_value) : Setting(a_name, a_value)
 {
     AutoMemContext context(kSettingsMemoryContext);
     CreateINIPrefSettingCollection()->InsertSetting(this);

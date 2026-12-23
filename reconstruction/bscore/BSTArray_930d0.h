@@ -2,9 +2,9 @@
 // Code origin: original reconstruction from the pinned image listing; the storage, count and allocator functor classes are those of the included headers.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSTArrayBase_930d0::InitialReserve: CRASHLOGGER_PDB(59818@2026.10.24); there a member of BSTArrayBase
-// BSTArray_930d0, BSTArrayBase_930d0, BSTArrayBase_930d0::BSTArrayBase_930d0, a_functor, a_capacity, a_elementSize: GUESS(low)
+// BSTArray_930d0, BSTArray_930d0::~BSTArray_930d0, BSTArrayBase_930d0, BSTArrayBase_930d0::BSTArrayBase_930d0, a_functor, a_capacity, a_elementSize: GUESS(low)
 // Element930d0, Element930d0::unk00, Element930d0::unk04, Element930d0::unk08, Element930d0::unk0C, Element930d0::unk10: GUESS(low)
-// Adapted bodies: BSTArray_930d0::~BSTArray_930d0, from the merged BSTArray::Clear in bscore/BSTArray.h, with the elements destroyed first.
+// Adapted bodies: none.
 #pragma once
 
 #include "../unmapped/represented/BSTArrayReserve.h"
@@ -34,17 +34,7 @@ public:
         InitialReserve(functor, a_capacity, sizeof(T));
     }
 
-    ~BSTArray_930d0()
-    {
-        if (data) {
-            T* elements = static_cast<T*>(data);
-            for (std::uint32_t i = 0; i < size; ++i) {
-                elements[i].~T();
-            }
-            Free();
-            size = 0;
-        }
-    }
+    ~BSTArray_930d0();  // declared only
 };
 static_assert(sizeof(BSTArray_930d0<void*>) == 0x18, "BSTArray_930d0 size");
 

@@ -8,4 +8,5 @@
 #include "Elementb4690.h"
 
 // Makes the array at start-up; the teardown at 0x17a4d30 destroys it.
+// The merged unmapped/support/Owner90d470_90d470.h declares its data pointer and its count as two globals.
 static BSTArray_ce0cb0<Elementb4690> g_array_3256050;

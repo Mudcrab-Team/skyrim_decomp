@@ -1,5 +1,5 @@
 // Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; the unit has the form of its twin 0x97f40 (unmapped/support/IdTextPair_97f40, not published yet), with this table's own numbers and address.
+// Code origin: original reconstruction from the pinned image listing; the unit has the form of its twin 0x97f40 (unmapped/support/IdTextPair_97f40, same change), with this table's own numbers and address.
 // SPDX-License-Identifier: CC0-1.0
 // g_idTexts_3220d70: GUESS(low)
 // 0x97ff0 g_idTexts_3220d70 (initialiser)

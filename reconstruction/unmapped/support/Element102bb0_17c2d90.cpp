@@ -8,4 +8,4 @@
 #include "Element102bb0_17c2d90.h"
 
 // At exit, destroys the elements of the array that 0x102bb0 makes, then releases its storage.
-static BSTArray_173bde0<Element102bb0> g_array_3436270;
+static BSTArray_ce0cb0<Element102bb0> g_array_3436270;

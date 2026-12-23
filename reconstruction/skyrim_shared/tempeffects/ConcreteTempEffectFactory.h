@@ -32,6 +32,6 @@ class ConcreteTempEffectFactory : public ITempEffectFactory
 {
 public:
     ConcreteTempEffectFactory() { RegisterFactory(Type, this); }
-    ~ConcreteTempEffectFactory() override { UnregisterFactory(Type); }  // 00
-    BSTempEffect* Create() override;                                    // 01
+    ~ConcreteTempEffectFactory() override;  // 00, declared only
+    BSTempEffect* Create() override;        // 01, declared only
 };

@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; community declarations and CrashLogger PDB names through the included headers).
-// Code origin: original reconstruction from the pinned image listing; the array class is that of BSTArray_930d0.h, an own header not published yet.
+// Code origin: original reconstruction from the pinned image listing; the array class is that of BSTArray_930d0.h, same change.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Elementa78c0, Elementa78c0::unk00, Elementa78c0::unk04, Elementa78c0::unk08: GUESS(low)
 // Adapted bodies: none.

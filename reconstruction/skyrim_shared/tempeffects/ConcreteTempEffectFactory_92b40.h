@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; the unit has the form of its twin 0x87710 (skyrim_shared/tempeffects/ConcreteTempEffectFactory_87710), with this factory's own class, number and name.
 // SPDX-License-Identifier: CC0-1.0
 // ReferenceEffect: EXE_RTTI
-// Adapted bodies: the definition of the static factory, from its twin 0x87710 (skyrim_shared/tempeffects/ConcreteTempEffectFactory_87710).
+// Adapted bodies: only in the .cpp (the definition of the static factory, from its twin 0x87710); this header defines no function.
 #pragma once
 
 #include "ConcreteTempEffectFactory.h"

@@ -30,6 +30,6 @@ class ConcreteExplosionFactory : public IExplosionFactory
 {
 public:
     ConcreteExplosionFactory() { RegisterFactory(Type, this); }
-    ~ConcreteExplosionFactory() override { UnregisterFactory(Type); }  // 00
-    Explosion* Create(SpawnExplosionData& a_data) override;            // 01
+    ~ConcreteExplosionFactory() override;                    // 00, declared only
+    Explosion* Create(SpawnExplosionData& a_data) override;  // 01, declared only
 };

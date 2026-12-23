@@ -8,4 +8,4 @@
 #include "Elementa7a80_179d500.h"
 
 // At exit, destroys the elements of the array that 0xa7a80 makes, then releases its storage.
-static BSTArray_173bde0<Elementa7a80> g_array_3245568;
+static BSTArray_ce0cb0<Elementa7a80> g_array_3245568;

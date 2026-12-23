@@ -1,9 +1,9 @@
 // Source exposure: mixed (the pinned image listing; community headers; CrashLogger PDB names).
-// Code origin: original, on top of the merged storage and count classes of bscore/BSTArray.h; the destructor's release step follows that header.
+// Code origin: original, on top of the merged storage and count classes of bscore/BSTArray.h; the destructor's element loop follows the merged bscore/BSTSmallArray_19aa30.h and its release step bscore/BSTArray.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSTArrayHeapAllocator_ce0cb0, BSTArrayHeapAllocator_ce0cb0::BSTArrayHeapAllocator_ce0cb0: CRASHLOGGER_PDB(59818@2026.10.24); the names there have no suffix
-// BSTArrayBase_ce0970, BSTArrayBase_ce0970::BSTArrayBase_ce0970, BSTArray_ce0cb0, BSTArray_ce0cb0::~BSTArray_ce0cb0: GUESS(low); CrashLogger calls the callee at 0xce0970 Zero4Bytes
-// Adapted bodies: BSTArray_ce0cb0::~BSTArray_ce0cb0, from the merged BSTArray::Clear in bscore/BSTArray.h, with the elements destroyed first.
+// BSTArrayBase_ce0970, BSTArrayBase_ce0970::BSTArrayBase_ce0970, BSTArray_ce0cb0, BSTArray_ce0cb0::~BSTArray_ce0cb0, item, count, i: GUESS(low); CrashLogger calls the callee at 0xce0970 Zero4Bytes
+// Adapted bodies: BSTArray_ce0cb0::~BSTArray_ce0cb0, from the merged BSTSmallArray::~BSTSmallArray in bscore/BSTSmallArray_19aa30.h (the element loop) and BSTArray::Clear in bscore/BSTArray.h (the release).
 #pragma once
 
 #include "BSTArray.h"
@@ -30,9 +30,11 @@ public:
     ~BSTArray_ce0cb0()
     {
         if (data) {
-            T* elements = static_cast<T*>(data);
-            for (std::uint32_t i = 0; i < size; ++i) {
-                elements[i].~T();
+            const std::uint32_t count = size;
+            T* item = static_cast<T*>(data);
+            for (std::uint32_t i = 0; i < count; ++i) {
+                item->~T();
+                ++item;
             }
             Free();
             size = 0;

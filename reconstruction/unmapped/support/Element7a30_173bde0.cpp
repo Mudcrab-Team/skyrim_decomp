@@ -8,4 +8,4 @@
 #include "Element7a30_173bde0.h"
 
 // At exit, destroys the elements of the array that 0x7a30 makes, then releases its storage.
-static BSTArray_173bde0<Element7a30> g_array_369ade8;
+static BSTArray_ce0cb0<Element7a30> g_array_369ade8;

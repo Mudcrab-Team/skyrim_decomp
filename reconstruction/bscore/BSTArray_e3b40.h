@@ -1,8 +1,8 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; community declarations and CrashLogger PDB names through the included headers).
-// Code origin: original reconstruction from the pinned image listing; the array class is that of BSTArray_930d0.h, an own header not published yet.
+// Code origin: original reconstruction from the pinned image listing; the array class is that of BSTArray_930d0.h, same change.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// SmallArrayStoragee3b40, SmallArrayStoragee3b40::Free, SmallArrayStoragee3b40::GetData, SmallArrayStoragee3b40::capacity, SmallArrayStoragee3b40::heap, SmallArrayStoragee3b40::local, SmallArraye3b40, Elemente3b40, Elemente3b40::unk00, Elemente3b40::unk08, Elemente3b40::unk10: GUESS(low)
-// Adapted bodies: SmallArraye3b40::~SmallArraye3b40 and SmallArrayStoragee3b40::GetData, from BSTSmallArray in the merged bscore/BSTArray.h.
+// SmallArrayStoragee3b40, SmallArrayStoragee3b40::capacity, SmallArrayStoragee3b40::heap, SmallArrayStoragee3b40::local, SmallArraye3b40, SmallArraye3b40::~SmallArraye3b40, Elemente3b40, Elemente3b40::unk00, Elemente3b40::unk08, Elemente3b40::unk10: GUESS(low)
+// Adapted bodies: none.
 #pragma once
 
 #include "BSTArray.h"
@@ -15,13 +15,6 @@
 class SmallArrayStoragee3b40
 {
 public:
-    void Free();  // callee at 0xce2900, declared only
-
-    void* GetData()
-    {
-        return capacity < 0 ? local : heap;
-    }
-
     std::int32_t capacity;  // 00; negative while the elements are stored in place
     union
     {
@@ -35,13 +28,7 @@ static_assert(sizeof(SmallArrayStoragee3b40) == 0x28, "SmallArrayStoragee3b40 si
 class SmallArraye3b40 : public SmallArrayStoragee3b40, public BSTArrayBase
 {
 public:
-    ~SmallArraye3b40()
-    {
-        if (GetData()) {
-            Free();
-            size = 0;
-        }
-    }
+    ~SmallArraye3b40();  // declared only
 };
 static_assert(sizeof(SmallArraye3b40) == 0x30, "SmallArraye3b40 size");
 

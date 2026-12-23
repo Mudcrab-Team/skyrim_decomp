@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; community declarations and CrashLogger PDB names through the included headers).
-// Code origin: original reconstruction from the pinned image listing; the setting class is that of SettingT_9a4e0.h, an own header not published yet.
+// Code origin: original reconstruction from the pinned image listing; the setting class is that of SettingT.h, same change.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SettingT, INISettingCollection: EXE_RTTI
 // fLightLODDefaultStartFade_20d6aa0: GUESS(low); named after the text of the setting's name
@@ -7,7 +7,7 @@
 // Adapted bodies: none.
 #pragma once
 
-#include "SettingT_9a4e0.h"
+#include "SettingT.h"
 
 // The neighbouring setting that holds the default value.
 extern SettingT<INISettingCollection> fLightLODDefaultStartFade_20d6aa0;

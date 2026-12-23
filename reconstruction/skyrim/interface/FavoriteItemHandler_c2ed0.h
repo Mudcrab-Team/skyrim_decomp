@@ -2,9 +2,9 @@
 // Code origin: original reconstruction from the pinned image listing; the storage, count and allocator functor classes are those of the included headers
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // FavoriteItemHandler_c2ed0: EXE_RTTI; the name without the suffix
-// BSTArrayBase_c2ed0, BSTArray_c2ed0, Reserve, items, a_allocator, a_capacity, a_minimum, a_elementSize, a_count, functor, g_favoriteItemCapacity_20bc688: GUESS(low)
+// BSTArrayBase_c2ed0, BSTArray_c2ed0, BSTArray_c2ed0::~BSTArray_c2ed0, Reserve, items, a_allocator, a_capacity, a_minimum, a_elementSize, a_count, functor, g_favoriteItemCapacity_20bc688: GUESS(low)
 // BSTArrayBase_c2ed0::SetCapacity, FavoriteShoutBase_c2ed0: GUESS(low); SetCapacity is named as in the merged BSTArrayReserve.h
-// Adapted bodies: BSTArray_c2ed0::~BSTArray_c2ed0, from the merged BSTArray::Clear in bscore/BSTArray.h.
+// Adapted bodies: none.
 #pragma once
 
 #include "FavoriteItemHandler_9a34a0.h"
@@ -30,13 +30,7 @@ template <class T>
 class BSTArray_c2ed0 : public BSTArrayHeapAllocator_ce0cb0, public BSTArrayBase_c2ed0
 {
 public:
-    ~BSTArray_c2ed0()
-    {
-        if (data) {
-            Free();
-            size = 0;
-        }
-    }
+    ~BSTArray_c2ed0();  // declared only
 
     void Reserve(std::uint32_t a_count)
     {
