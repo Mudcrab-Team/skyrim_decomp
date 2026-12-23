@@ -208,6 +208,9 @@ class Board:
         if self.saved.get('issue') != issue:  # the board moved: its comment and commands are on the new issue
             self.saved = {'id': self.saved['id'], 'issue': issue}
         self.name = name if is_name(name) else f'bot-{self.saved["id"]}'
+        kept = self.saved.get('work'), self.saved.get('work_at')  # the summary the process before this one left
+        if isinstance(kept[0], list) and all(isinstance(line, str) for line in kept[0]) and isinstance(kept[1], str):
+            self.work = dict(work=kept[0], work_at=kept[1])
         self.started = clock()
         self.hurry = False  # a /update is open: the next drain is short
         self.restart = False  # the poll loop should drain and exit, since only a restart updates this bot
@@ -343,8 +346,20 @@ class Board:
         now = self.clock()
         if self.summary is None or now - self.summed < WORK_EVERY:
             return
+        self.sum_up(now)
+
+    def sum_up(self, now):
         self.summed = now
         self.work = dict(work=[censor(line, self.roots, limit=1000) for line in self.summary()], work_at=utc(now))
+        self.save(**self.work)
+
+    def keep_work(self):
+        """Leave a last summary for the next process, which posts it at its first check-in. Never raises."""
+        try:
+            if self.summary is not None:
+                self.sum_up(self.clock())
+        except Exception as exc:  # noqa: BLE001 - the board is an extra; the restart must go on
+            self.log(f'board: {censor(f"{type(exc).__name__}: {exc}", self.roots)}', file=sys.stderr, flush=True)
 
     def row(self, draining):
         request = self.saved.get('request')

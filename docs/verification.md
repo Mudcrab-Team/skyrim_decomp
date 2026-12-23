@@ -808,9 +808,10 @@ record without both hosts is refused as before.
 The bot does not repeat first-host work for units a new push of the same PR leaves alone. A confirmation is reused
 only when it passed on the registered first host and its inputs hash the same now: sources, comparator, recipe,
 compiler pins, symbol map and function (`tools/verifier/reuse_confirms.py`). Its toolchain check is the fresh one that
-run made. The compare before the review is reused under the same conditions, with everything under `tools/` in place of
-the comparator alone and without the symbol map, which the record's own binding and confirmation cover. The record is
-built and validated for the new head as before, and the CI hash run is always the new head's own.
+run made, on an earlier head of the PR. The compare before the review is reused when it passed and its inputs hash the
+same: the new head's own export of the task (functions, symbols, hints), the sources, the recipe, the target, every
+file under `tools/` and the runner config. It decides only what is reviewed. The record is then bound from the new
+head's export, confirmed, built and validated as before, and the CI hash run is always the new head's own.
 
 For repeated local `ci_target_hash_check.py prepare` runs, reuse the same private `--work` directory
 for each sequential verifier slot. The source worktree retains its trusted base checkout and include
