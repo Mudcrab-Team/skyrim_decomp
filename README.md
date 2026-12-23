@@ -4,7 +4,8 @@ A matching decompilation of The Elder Scrolls V: Skyrim Special Edition (Steam, 
 original Microsoft compiler turns into exactly the bytes of the game.
 
 The goal is a byte match of the whole executable. That covers the game's own code and the libraries built into it,
-such as Havok and Scaleform. The repository holds source code only: no game files, and nothing you can play.
+such as Havok and Scaleform. The repository holds the source, the tools that check it and the project's research. It
+has no game files and nothing you can play.
 
 <a href="https://discord.gg/tbXD8gwgjJ"><img src="docs/discord-banner.svg" alt="Join our Discord" width="100%"></a>
 
@@ -30,8 +31,8 @@ table of everything accepted, and which models and tools wrote it.
 ## Contribute
 
 You need git, Python 3.11 or newer, a GitHub account and your own copy of Skyrim Special Edition 1.7.104.0 from
-Steam. Setup installs the rest, including the compiler, on Windows, macOS or Linux
-([tested platforms](docs/contributor-platforms.md)).
+Steam. Setup installs the rest on Windows, macOS or Linux, and asks you to accept Microsoft's licence for the
+compiler. Linux is untested so far; the [platform record](docs/contributor-platforms.md) has test results and disk use.
 
 ### With a coding agent
 
@@ -43,6 +44,8 @@ Read https://mudcrab-team.github.io/skyrim_decomp/agents.md and go.
 
 Inside a clone of this repository, just say **go**. The agent asks you once for the decisions that are yours, then
 sets up, claims functions, matches them and opens pull requests. It follows [docs/go.md](docs/go.md).
+To match a function, the agent reads listings made from your copy of the game, which sends parts of them to your AI
+provider. It asks you about this first.
 
 ### By hand
 
@@ -51,14 +54,18 @@ sets up, claims functions, matches them and opens pull requests. It follows [doc
 ./sr compare           # compile and compare locally; repeat until PASS
 ./sr submit            # open the pull request (source and a sanitized summary only)
 ./sr self-review <PR>  # print the brief for the required self-review
+./sr self-review <PR> --post review.md --model <model>  # post its result
 ```
+
+The pull request stays a draft, and the bot skips it, until a `ready` self-review is posted.
 
 On Windows, use `.\sr.cmd` in place of `./sr`. [CONTRIBUTING.md](CONTRIBUTING.md) explains each step.
 
 - **Claim first.** `./sr go` and `./sr claim` open an issue that reserves your functions. The bot does not review a
-  pull request without one.
-- **Work in families.** After your first function, claim and submit related functions together, up to 2,000 in one
-  pull request.
+  pull request without one. For several functions, the claim must be at least 15 minutes older than the pull request.
+  A claim lapses after 24 hours without activity.
+- **Work in families.** After your first function, claim and submit related functions together: up to 2,000 in one
+  pull request, of which at most 256 may lack a published target hash.
 - **Self-review.** Every pull request with reconstructed code needs one, made by a fresh AI agent that did not write
   the code. [docs/self-review.md](docs/self-review.md) is the brief.
 - **Fixes to tools and docs** are welcome as separate pull requests and need no claim.
@@ -83,7 +90,7 @@ weak points are in the [threat model](docs/threat-model.md).
 ## Questions
 
 **Is the code readable?**
-Not all of it. Matching bytes prove what the code does, not that it is good source, and many names are still
+Not all of it. Matching bytes show that the source compiles to the same code, not that it is good source, and many names are still
 placeholders or marked as guesses. The plan is to match first, then add tests, then have people who know the code
 refactor it with those tests in place. [docs/code-rules.md](docs/code-rules.md) describes the target.
 
@@ -93,7 +100,7 @@ functions are and how its classes are laid out. Source code shows what the funct
 writing mods that replace engine code and, later, larger work such as a new renderer.
 
 **Can I build the game from it?**
-Not yet. [exelink](docs/exelink.md) puts the matched functions back into a copy of your own executable and checks that
+No. [exelink](docs/exelink.md) puts the matched functions back into a copy of your own executable and checks that
 the result is identical. It is a local test, not a way to get the game.
 
 **Has this been done before?**
@@ -104,7 +111,7 @@ same approach on older versions of this engine.
 
 | Topic | Where |
 |---|---|
-| Contributing | [Contribution guide](CONTRIBUTING.md), [agent route](docs/go.md), [lessons from earlier contributors](docs/contributor-playbook.md) |
+| Contributing | [Contribution guide](CONTRIBUTING.md), [agent route](docs/go.md), [agent guide](docs/contributing-agent.md), [short card](docs/contributor-card.md), [lessons from earlier contributors](docs/contributor-playbook.md) |
 | Getting a function to match | [Matching cookbook](docs/matching-cookbook.md) |
 | Reconstructed source | [Index](reconstruction/INDEX.md), [layout](reconstruction/README.md) |
 | Larger goals | [Rendering](docs/milestones/rendering.md), [DevTools](docs/milestones/devtools.md), [history](docs/milestones.md) |
@@ -112,7 +119,7 @@ same approach on older versions of this engine.
 
 ## Related projects
 
-Some units reuse names or code from these projects. Each such unit is labelled with its source and licence.
+Units may reuse names or code from these projects. Each unit that does is labelled with its source and licence.
 
 - [fnv_decomp](https://github.com/momusdigital/fnv_decomp), [f3_decomp](https://github.com/momusdigital/f3_decomp) and
   [f4_decomp](https://github.com/momusdigital/f4_decomp): decompilations of Fallout: New Vegas, Fallout 3 and
@@ -126,10 +133,12 @@ Some units reuse names or code from these projects. Each such unit is labelled w
 Independent fan research, not affiliated with Bethesda or its affiliates. Trademarks belong to their owners.
 
 - Use your own legally obtained copy of the game.
-- Never commit or publish game files, bytes, disassembly, assets, dumps, saves, or proprietary SDKs or symbols.
+- Never commit or publish game files, game-derived bytes, disassembly, decompiler output, assets, dumps, saves, or
+  proprietary SDKs or symbols.
 - Do not submit leaked or unlawfully obtained material. The project provides no copy-protection removal tools.
 - Contributors must comply with applicable law and agreements.
 
 Reconstructions, docs and research are dedicated under CC0 1.0, and the infrastructure is under MIT. Some units keep a
-third-party licence or are not CC0; see [LICENSE](LICENSE). See also [LEGAL.md](LEGAL.md),
+third-party licence, and some use a private source with its author's permission and are not CC0; see
+[LICENSE](LICENSE). See also [LEGAL.md](LEGAL.md),
 [PROVENANCE.md](PROVENANCE.md) and the [clean-room boundary](docs/clean-room.md).
