@@ -9,7 +9,7 @@
 // CI hash: 0xd8c630 ??0?$GHashsetCachedEntry@U?$GHashNode@VLocalHeapString@@V?$GPtr@VCountedObject@@@@UNoCaseHashFunctor@HeapString@@@@UNodeHashF@1@@@QEAA@AEBV0@@Z
 // 0xd9ed70 GHashSetBase::SetRawCapacity, HashTypes_d9ed70::Table
 // CI hash: 0xd9ed70 ?SetRawCapacity@?$GHashSetBase@U?$GHashNode@VLocalHeapString@@V?$GPtr@VCountedObject@@@@UNoCaseHashFunctor@HeapString@@@@UNodeHashF@1@U?$AutoHashAllocator@$01@@V?$GHashsetCachedEntry@U?$GHashNode@VLocalHeapString@@V?$GPtr@VCountedObject@@@@UNoCaseHashFunctor@HeapString@@@@UNodeHashF@1@@@@@QEAAXPEAX_K@Z
-// Adapted bodies: the members of GHashSetBase, its entries and GHashNode from CharmedBaryon/CommonLibSSE-NG@b93280e (MIT); GHashSetBase.h names the files and lines.
+// Adapted bodies: the members of GHashSetBase, its entries and GHashNode from CharmedBaryon/CommonLibSSE-NG@b93280e (MIT); GHashSetBase.h names the files and lines. The string hash is adapted in HeapString.h.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
 #include "HashTypes_d9ed70.h"
 

@@ -7,7 +7,6 @@
 // a_key, a_next, a_entry, a_src, a_first, a_second, a_data, a_dataIn, a_size, a_seed, a_memAddr, a_hashValue, a_newSize, a_value, a_maskValue, blankIndex, blankEntry, naturalEntry, collidedIndex, bits, newHash, index, a_index: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GlobalHashAllocator, AutoHashAllocator, HeapHashAllocator: STANDIN GUESS(low); stand for the community's allocator bases, with the statistics id as a parameter
 // GHashUncached: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a class there, an alias here
-// GHashSet::Clear: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the community set inherits it from GHashSetBase
 // GHashSetBase::ValueType, a_ptr, GetEntry, PointerHash, IdentityHash, kUnusedEntry, kEndOfChain, kMinSize, kNaturalLog2, lastIndex, Alloc, Free, GHashSetUncached: GUESS(low)
 // Entry, HashNode, HashF, Allocator, Container, BaseType, C, U, T, K: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Ref, StatID, a_heap: GUESS(low); template and helper parameters
@@ -22,7 +21,7 @@
 
 // The library's hash table: one block of entries behind a small header. A new key goes to the place
 // its hash names. A key already there moves to a free place: it stays linked behind the new one when both share the hash,
-// otherwise it keeps its own chain. Only the members that the image shows for these tables are written out.
+// otherwise it keeps its own chain. Only the members that these tables use are written out.
 //
 // Differences from the cited bodies: the byte hash runs from the last byte to the first, a cached entry leaves its hash
 // unset until the insert is done, the loop that marks new entries as unused counts with a signed index, and a node has a
@@ -419,11 +418,6 @@ public:
 
     // Frees the table with the base below it.
     ~GHashSet() {}
-
-    // Removes every key. The community set only inherits this from its base. The forward is added here, as the map has it,
-    // because three set tables (0xd085d0, 0xd559e0 and 0xe73250) match only with it; whether the original has it is not
-    // known.
-    void Clear() { BaseType::Clear(); }
 
     // Adds a key.
     template <class Ref>

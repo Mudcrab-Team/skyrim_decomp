@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0xd7abd0 GHashSetBase::Add, with a known hash, HashTypes_d7abd0::Table
 // CI hash: 0xd7abd0 ??$Add@VHeapString@@@?$GHashSetBase@VHeapString@@UNoCaseHashFunctor@1@U?$GlobalHashAllocator@$01@@V?$GHashsetCachedEntry@VHeapString@@UNoCaseHashFunctor@1@@@@@QEAAXPEAXAEBVHeapString@@_K@Z
-// Adapted bodies: the members of GHashSetBase and its entries from CharmedBaryon/CommonLibSSE-NG@b93280e (MIT); GHashSetBase.h names the files and lines.
+// Adapted bodies: the members of GHashSetBase and its entries from CharmedBaryon/CommonLibSSE-NG@b93280e (MIT); GHashSetBase.h names the files and lines. The string hash is adapted in HeapString.h.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
 #include "HashTypes_d7abd0.h"
 

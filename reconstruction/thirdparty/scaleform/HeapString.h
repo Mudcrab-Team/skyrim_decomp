@@ -1,9 +1,10 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names through GString.h; the pinned image listing).
-// Code origin: original implementation from the pinned image listing; the copied string's layout comes from GString.h.
+// Code origin: mixed; written from the pinned image listing, with the string hash after the community source below. The copied string's layout comes from GString.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NoCaseHashFunctor, a_data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a member of GString there
 // HeapString, LocalHeapString: STANDIN GUESS(low); GString with the copying members that the shared GString.h leaves out
 // GetDesc, kHeapTypeMask, kSizeMask, a_src, desc: GUESS(low)
+// Adapted bodies: NoCaseHashFunctor::operator() from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GString.h:22 (MIT). The destructor and GetDesc do what src/RE/G/GString.cpp:84 and :272 do there, spelled from the listing.
 #pragma once
 
 #include <intrin.h>
