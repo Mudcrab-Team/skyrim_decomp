@@ -337,7 +337,7 @@ def check_match(fn, target, root=None):
         report = run.get('report')
         require(isinstance(report, dict), 'Match record: run without a comparator report')
         checked = without_code_section(report)
-        sanitized(compare_lambda.without_names(checked) if lambdas else checked)
+        sanitized(compare_lambda.without_names(checked, compare_lambda.report_names(checked)) if lambdas else checked)
         require(report.get('report_schema') == engine.REPORT_SCHEMA and report.get('contract_version') == engine.CONTRACT_VERSION,
                 'Match record: report schema or contract version differs from this comparator')
         comparator = report.get('comparator') or {}

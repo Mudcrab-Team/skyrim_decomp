@@ -44,6 +44,15 @@ def without_names(value, allowed=None):
     return value
 
 
+def report_names(report):
+    """The lambda names a stored report may hold, for a check that has no object: those of the compared function's
+    symbol and its declared aliases, and in a failed report also those the detail names, such as an unbound callee."""
+    texts = [(report.get('function') or {}).get('symbol'), *((report.get('coverage') or {}).get('aliases_declared') or [])]
+    if report.get('result') != 'pass':
+        texts.append(report.get('detail'))
+    return {name for text in texts if isinstance(text, str) for name in LAMBDA_NAME.findall(text)}
+
+
 def names_used(task, object_bytes):
     """The lambda names in the function's own symbol and in the symbols its code refers to."""
     try:

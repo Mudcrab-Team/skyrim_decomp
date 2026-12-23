@@ -15,6 +15,7 @@ import compare as legacy
 import compare_lambda as lambdas
 import compare_runtime as runtime
 import compare_signed as signed
+import contrib_validation
 import leakgrep
 import pipeline
 import rebuild_audit
@@ -129,7 +130,8 @@ class LambdaNames(unittest.TestCase):
     def test_report_check_allows_the_name_for_this_engine_only(self):
         report = lambdas.compare(**inputs())
         self.assertEqual(verify_function.LAMBDA_ENGINE, lambdas.COMPARATOR_VERSION)
-        for change in ({'comparator': {'version': runtime.COMPARATOR_VERSION}}, {'detail': 'ab' * 16}):
+        for change in ({'comparator': {'version': runtime.COMPARATOR_VERSION}}, {'detail': 'ab' * 16}, {'detail': OTHER},
+                       {'coverage': dict(report['coverage'], unwind=OTHER)}):
             with self.assertRaisesRegex(ValueError, 'long hex run'):
                 verify_function.check_report(dict(report, **change))
 
@@ -169,9 +171,10 @@ class LambdaGate(GateFixture, unittest.TestCase):
         self.check()
 
     def test_other_hex_in_the_record_is_refused(self):
-        self.record['runs'][0]['report']['detail'] = 'ab' * 16
-        self.save_record()
-        self.assertGateRejects('long hex run')
+        for text in ('ab' * 16, OTHER):
+            self.record['runs'][0]['report']['detail'] = text
+            self.save_record()
+            self.assertGateRejects('long hex run')
 
     def test_record_without_a_lambda_name_is_refused(self):
         self.name_function(SYMBOL, fx.FUNCTION)
@@ -188,16 +191,27 @@ class LambdaGate(GateFixture, unittest.TestCase):
 class LeakScreen(unittest.TestCase):
     UNIT = 'reconstruction/a/B.cpp'
 
-    def hits(self, line, path=UNIT):
-        return leakgrep.scan_line(line, path=path)
+    def hits(self, lines, path=UNIT):
+        """The codes of a diff that adds `lines`; the submit screen must agree."""
+        lines = [lines] if isinstance(lines, str) else lines
+        diff = f'+++ b/{path}\n@@ -0,0 +1,{len(lines)} @@\n' + ''.join(f'+{line}\n' for line in lines)
+        found = [code for _name, _line, code in leakgrep.scan_diff(diff)]
+        submit = contrib_validation.leakgrep_diagnostics('\n'.join(lines).encode(), path)
+        self.assertEqual(len(submit), len(found))
+        return found
 
     def test_ci_hash_line_may_hold_a_lambda_name(self):
         line = f'// CI hash: 0x1000 {SYMBOL}'
         self.assertEqual(self.hits(line), [])
-        for other in (self.hits(line, 'docs/a.md'), self.hits(line, None), self.hits(line, 'reconstruction/a/B.h'), self.hits(f'// see {SYMBOL}'),
-                      self.hits(line + ' ' + 'ab' * 16), self.hits(line.replace(NAME, '_' + 'ab' * 16)),
-                      self.hits('// CI hash: 0x1000 ' + ''.join(f'<lambda_{n:032x}>' for n in range(5)))):
-            self.assertIn('hex-run', other)
+        self.assertIn('hex-run', leakgrep.scan_line(line, path=self.UNIT))  # alone, without the file's budget
+        for lines, path in ((line, 'docs/a.md'), (line, 'reconstruction/a/B.h'), (f'// see {SYMBOL}', self.UNIT),
+                            (line + ' ' + 'ab' * 16, self.UNIT), (line.replace(NAME, '_' + 'ab' * 16), self.UNIT)):
+            self.assertEqual(self.hits(lines, path), ['hex-run'])
+
+    def test_lambda_names_have_a_budget_per_file(self):
+        lines = [f'// CI hash: 0x{n:x} <lambda_{n:032x}>' for n in range(leakgrep.MAX_FILE_LAMBDAS + 2)]
+        self.assertEqual(self.hits(lines), ['hex-run'] * 2)
+        self.assertEqual(self.hits(lines[:3] * 20), [])  # the same names again cost nothing
 
 
 if __name__ == '__main__':

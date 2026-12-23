@@ -149,8 +149,12 @@ def check_report(report):
         raise ValueError('report result is neither pass nor fail')
     if (report['result'] == 'pass') != (report.get('reason') == 'all-checks-passed'):
         raise ValueError('report result and reason disagree')
-    # That engine allows a lambda name only when the candidate object holds it (tools/compare_lambda.py).
-    lambda_names = (report.get('comparator') or {}).get('version') == LAMBDA_ENGINE
+    scanned = report
+    if (report.get('comparator') or {}).get('version') == LAMBDA_ENGINE:
+        if str(COMPARE.parent) not in sys.path:
+            sys.path.insert(0, str(COMPARE.parent))
+        import compare_lambda
+        scanned = compare_lambda.without_names(report, compare_lambda.report_names(report))
 
     def walk(value, key=''):
         if isinstance(value, dict):
@@ -159,10 +163,9 @@ def check_report(report):
         elif isinstance(value, list):
             for v in value:
                 walk(v, key)
-        elif isinstance(value, str) and key not in HASH_KEYS \
-                and HEX_RUN.search(LAMBDA_NAME.sub('', value) if lambda_names else value):
+        elif isinstance(value, str) and key not in HASH_KEYS and HEX_RUN.search(value):
             raise ValueError(f'report field {key!r} holds a long hex run')
-    walk(report)
+    walk(scanned)
     return report
 
 

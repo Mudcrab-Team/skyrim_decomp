@@ -649,5 +649,9 @@ holds it, so it comes from the compiler, never from the target image. Every othe
 a name. The report counts the names in `coverage.lambda_names`, and the match gate refuses a report of this
 engine that counts none. The older engines and their source hashes are unchanged.
 
-Three cases still stop with the old "long hex run" error: an internal function with such a name, an unresolved
-reference to one that only a funclet makes, and a declared alias whose lambda name the object does not hold.
+A check that has only the stored report, the match gate for example, allows the names in the function's symbol
+and its declared aliases, and nothing else of that form in a passing report.
+
+Some cases still stop with the old "long hex run" error: an internal function with such a name or with an
+unresolved reference to one, an unresolved reference that only a funclet makes, and a declared alias whose
+lambda name the object does not hold.
