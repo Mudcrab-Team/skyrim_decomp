@@ -1,8 +1,8 @@
 // Source exposure: mixed (the pinned image listing; the list of the included List6b7650.h and bscore/BSTArray_3aa130.h, which draw on sibling game code, run-time type information and community headers; the pointer of the included Reference6b7650.h and the heap of the included bscore/MemoryManager.h, from community headers; NiRefObject of the included gamebryo/nimain/NiPointer.h, from community headers and sibling source).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: original, from the pinned image listing.
+// Code origin: the append step (Add and ConstructItems in List6b7650.h) adapted from repository unit 0x27e540 (skyrim_shared/forms/TESObjectARMO_27e540); the rest original, from the pinned image listing.
 // 0x1ff7e0 NodeInstanceOwner_1ff7e0::CreateNodeInstance
-// Adapted bodies: none
+// Adapted bodies: Add and ConstructItems in List6b7650.h, from repository unit 0x27e540
 // CI hash: 0x1ff7e0 ?CreateNodeInstance@NodeInstanceOwner_1ff7e0@@QEAAPEAVBGSDecalNode_1ff7e0@@PEAVNiNode@@_N@Z
 #include "NodeInstanceOwner_1ff7e0.h"
 

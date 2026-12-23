@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; the list of the included List6b7650.h, whose array and pointer draw on sibling game code, type information and community headers; also the included unmapped/support/Reference6b7650.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: original, from the pinned image listing; the list and its members are used as unmapped/support/List6b7650.h defines them.
+// Code origin: the append step (Add and ConstructItems in List6b7650.h) adapted from repository unit 0x27e540 (skyrim_shared/forms/TESObjectARMO_27e540); the rest original, from the pinned image listing.
 // Owner14c8c10, Shared14c8c10, unk00, unk08, unk10: GUESS(low) STANDIN; an element of the list and an object it points to, whose meaning is not known
 // List6b7650, Add, a_value: from unmapped/support/List6b7650.h, labelled there
 // Reference6b7650: from unmapped/support/Reference6b7650.h, labelled there

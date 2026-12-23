@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; the list of the included List6b7650.h, whose array draws on sibling game code, type information and community headers; the pointer of the included Reference6b7650.h, from community headers).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: original, from the pinned image listing.
+// Code origin: the append step (Add and ConstructItems in List6b7650.h) adapted from repository unit 0x27e540 (skyrim_shared/forms/TESObjectARMO_27e540); the rest original, from the pinned image listing.
 // WaitQueue_9f1c30, WaitCall_9f1c30: STANDIN GUESS(low); partial views of WaitQueue and WaitCall (bsscript/SkyrimVM_9d8e40.h), which declare no list and no copy, and this function without its result
 // Push: GUESS(low); the name that header gives the function
 // MoveUp, timeToSendEvent, stackID, vm, calls, a_call, a_index, added, index, at, parent, storage, item: GUESS(low)

@@ -3,7 +3,8 @@
 // Code origin: original, from the pinned image listing.
 // Reference6b7650, ObjectPointer6b7650: GUESS(low) STANDIN; counted pointers with the constructors that the ones on main lack, not types of the engine
 // Retain, ObjectPointer6b7650::ptr, T, a_object, a_other, object, held: GUESS(low)
-// BSTSmartPointer, BSTSmartPointer::ptr, BSIntrusiveRefCounted, refCount: from bscore/BSTSmartPointer.h, labelled there
+// BSTSmartPointer, BSTSmartPointer::ptr, BSIntrusiveRefCounted, refCount, DecRef: from bscore/BSTSmartPointer.h, labelled there
+// IncRefCount, DecRefCount: from gamebryo/nimain/NiPointer.h, labelled there (included by the units whose objects have them)
 #pragma once
 
 #include <intrin.h>

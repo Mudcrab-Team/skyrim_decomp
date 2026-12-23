@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; the lists of the included List6b7650.h, bscore/BSTArray_3aa130.h and bscore/BSTArray_4e9760.h, which draw on sibling game code, run-time type information and community headers; the pointer of the included Reference6b7650.h and the heap of the included bscore/MemoryManager.h, from community headers; the map of the included Function_293160.h).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: original, from the pinned image listing.
+// Code origin: the append step (Add and ConstructItems in List6b7650.h) adapted from repository unit 0x27e540 (skyrim_shared/forms/TESObjectARMO_27e540); the rest original, from the pinned image listing.
 // Owner1202cb0, Object1202cb0, Function1202cb0, Slot01, NewBytes1202cb0, kUnset1202cb0: GUESS(low) STANDIN; only what the function uses is declared
 // unk00, unk10, unk38, starts, bytes, objects, total, a_objects, a_size, replaced, i: GUESS(low)
 // List6b7650, Add: from unmapped/support/List6b7650.h, labelled there

@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: Add and ConstructItems adapted from repository unit 0x27e540 (skyrim_shared/forms/TESObjectARMO_27e540); the rest original, from the pinned image listing.
 // List6b7650, SmallStorage6b7650, kNoIndex6b7650: GUESS(low) STANDIN; what the included array lacks for the units of this family, not types of the engine
-// Find, AddUnique, Append, Emplace, AddSlot, ConstructItem, capacity, heap, local, Bytes, T, U, Storage, Arg, Args: GUESS(low)
+// Find, AddUnique, Append, Emplace, AddSlot, ConstructItem, kCountMask, capacity, heap, local, Bytes, T, U, Storage, Arg, Args: GUESS(low)
 // a_index, a_value, a_values, a_source, a_start, a_count, a_item, a_itemSize, a_newCount, a_oldCount, a_copyFrom, a_copyCount, found, count, index, item, i: GUESS(low)
 // Add, ConstructItems: SYMBOLS(tesv-2013-map)
 // BSTArray, BSTArrayBase, BSTArrayAllocatorFunctor, AddUninitialized, QBuffer, QAllocSize, iSize, Allocate, Reallocate, Deallocate: from bscore/BSTArray_3aa130.h, labelled there
@@ -28,11 +28,14 @@ public:
     void* QBuffer() { return capacity < 0 ? static_cast<void*>(local) : heap; }
 
     // How many elements fit.
-    std::uint32_t QAllocSize() const { return capacity & 0x7FFFFFFF; }
+    std::uint32_t QAllocSize() const { return capacity & kCountMask; }
 
     bool Allocate(std::uint32_t a_count, std::uint32_t a_itemSize);
     bool Reallocate(std::uint32_t a_newCount, std::uint32_t a_oldCount, std::uint32_t a_copyFrom, std::uint32_t a_copyCount, std::uint32_t a_itemSize);
     void Deallocate();
+
+    // The bits of capacity that hold the count; the sign bit is set while the elements are kept in place.
+    static constexpr std::uint32_t kCountMask = 0x7FFFFFFF;
 
     std::int32_t capacity;  // 00; negative while the elements are kept in place
     union

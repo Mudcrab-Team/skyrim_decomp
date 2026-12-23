@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; the list of the included List6b7650.h and the pointer of the included Reference6b7650.h, which draw on sibling game code, type information and community headers).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: original, from the pinned image listing.
+// Code origin: the append step (Add and ConstructItems in List6b7650.h) adapted from repository unit 0x27e540 (skyrim_shared/forms/TESObjectARMO_27e540); the rest original, from the pinned image listing.
 // ReturnStateArray_8fc730: STANDIN GUESS(low); partial view of ReturnStateArray (skyrim/camera/TESCamera_8f9e40.h), which holds its list as unknown bytes and declares this function without its result
 // StateList8fc730, unk78, kInPlaceBytes8fc730: GUESS(low); the function is the append of the list, which that header names Push8fc730
 // List6b7650, SmallStorage6b7650, Add, a_value: from unmapped/support/List6b7650.h, labelled there

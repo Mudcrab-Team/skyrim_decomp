@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; the list of the included List6b7650.h, whose array draws on sibling game code, type information and community headers; the manager class of the included bsscript/BSTScatterTableBase_9bad10.h, from community declarations and the 2013 linker map; the spin lock of the included gamebryo/nianimation/AnimationFileManagerSingleton_be7920.h and the task classes of the included bsmain/AddCellGrassTask_19edb0.h, from community headers, CrashLogger names and sibling source).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: original, from the pinned image listing.
+// Code origin: the append step (Add and ConstructItems in List6b7650.h) adapted from repository unit 0x27e540 (skyrim_shared/forms/TESObjectARMO_27e540); the rest original, from the pinned image listing.
 // BGSDynamicPersistenceManager_204f00: STANDIN GUESS(low); partial view of BGSDynamicPersistenceManager (bsscript/BSTScatterTableBase_9bad10.h), which declares none of these members and not this function; that the function is one of its members is a guess
 // TaskPointer204f00, Function204f00, tasks, lock, pauseCount, unk24, task, a_task: GUESS(low)
 // List6b7650, Append: GUESS(low); from unmapped/support/List6b7650.h, labelled there

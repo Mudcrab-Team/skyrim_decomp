@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; the list of the included CopyList205860.h and the pointer of the included Reference6b7650.h, which draw on type information and community headers; NiRefObject of the included gamebryo/nimain/NiPointer.h, from community headers and sibling source).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: original, from the pinned image listing.
+// Code origin: the copy steps (in CopyList205860.h) adapted from repository unit 0x5fa200 (unmapped/support/FreeFunction_5fa200); the rest original, from the pinned image listing.
 // CombatCoverSearch_816a00: STANDIN GUESS(low); a part of CombatCoverSearch (skyrim/ai/combat), which declares neither this part nor its copy; that it belongs there is a guess
 // Entry816a00, unk00, unk04, unk08, unk0C, unk10, unk11, unk14, unk18, unk1C, unk20, unk24, unk28, unk2C, unk30, list, object, a_other: GUESS(low)
 // CopyList205860: from unmapped/support/CopyList205860.h, labelled there

@@ -1,8 +1,8 @@
 // Source exposure: mixed (the pinned image listing; the list of the included List6b7650.h, bscore/BSTArray_3aa130.h and bscore/BSTArray_4e9760.h, which draw on sibling game code, run-time type information and community headers; the pointer of the included Reference6b7650.h, from community headers; the room step of the included FreeFunction_125c000.h, from names of the 2013 linker map; NiRefObject of the included gamebryo/nimain/NiPointer.h, from community headers and sibling source).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: original, from the pinned image listing.
+// Code origin: the append step (Add and ConstructItems in List6b7650.h) adapted from repository unit 0x27e540 (skyrim_shared/forms/TESObjectARMO_27e540); the rest original, from the pinned image listing.
 // 0x761050 PlayerCharacter_761050::PopulateGraphNodesToTarget
-// Adapted bodies: none
+// Adapted bodies: Add and ConstructItems in List6b7650.h, from repository unit 0x27e540
 // CI hash: 0x761050 ?PopulateGraphNodesToTarget@PlayerCharacter_761050@@QEAA_NAEAV?$List6b7650@PEAVNode761050@@VBSScrapArrayAllocator@@@@@Z
 #include "PlayerCharacter_761050.h"
 

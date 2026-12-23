@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; the copy step of the included CopyList205860.h and the heap list of the included FreeFunction_5fa200.h, which draw on type information and community headers; NiRefObject of the included gamebryo/nimain/NiPointer.h, from community headers and sibling source; also the included unmapped/support/Reference6b7650.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: original, from the pinned image listing; the copy step is used as unmapped/support/CopyList205860.h defines it.
+// Code origin: the copy steps (in CopyList205860.h) adapted from repository unit 0x5fa200 (unmapped/support/FreeFunction_5fa200); the rest original, from the pinned image listing.
 // Owner205860, Object205860, a_other: GUESS(low) STANDIN; a scratch array and the objects it points to, whose meaning is not known
 // CopyList205860, EmptyBlock205860: from unmapped/support/CopyList205860.h, labelled there
 // CopiedList_5fa200: from unmapped/support/FreeFunction_5fa200.h, labelled there

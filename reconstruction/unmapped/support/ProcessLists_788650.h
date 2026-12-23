@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; the list of the included List6b7650.h and bscore/BSTArray_3aa130.h, which draw on sibling game code, run-time type information and community headers; the pointer of the included Reference6b7650.h, from community headers; the memory context of the included bscore/AutoMemContext.h, from sibling source and FO4 symbol names; the spin lock of the included gamebryo/nianimation/AnimationFileManagerSingleton_be7920.h, from community headers).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: original, from the pinned image listing.
+// Code origin: the append step (Add and ConstructItems in List6b7650.h) adapted from repository unit 0x27e540 (skyrim_shared/forms/TESObjectARMO_27e540); the rest original, from the pinned image listing.
 // ProcessLists_788650: STANDIN GUESS(low); partial view of ProcessLists (skyrim/ai/ProcessLists_77c280.h), which lacks this function and declares its own array type; that the function is one of its members is a guess
 // Function788650, kQueueContext788650, unk000, lock, unk1A0, queue, a_object, guard, context: GUESS(low)
 // List6b7650, AddUnique: from unmapped/support/List6b7650.h, labelled there
