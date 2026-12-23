@@ -3,7 +3,6 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/havok/physics/utilities/charactercontrol/characterproxy/hkpcharacterproxy.cpp:136
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // AhkpCharacterProxy_ba0a00: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); ahkpCharacterProxy, whose merged declarations (Globals_ba0930.h, Globals_ba08d0.h) end the listener table at another slot
-// NotifyObjectInteraction, NotifyCharacterInteraction: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); adapted bodies, the names are guesses
 // hkpCharacterProxyListener_ba0a00: STANDIN EXE_RTTI; hkpCharacterProxyListener, whose merged declarations do not reach the last two slots
 // hkpCharacterProxy, hkpContactPoint, hkpCharacterObjectInteractionEvent, hkpCharacterObjectInteractionResult, listeners: CRASHLOGGER_PDB(59818@2026.10.24)
 // CharacterInteractionCallback, ObjectInteractionCallback: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

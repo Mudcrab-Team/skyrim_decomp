@@ -4,8 +4,9 @@
 // NiObject, GetRTTI, AsNode, AsParticlesGeom, NiRTTI, name, baseRTTI: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiNode: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the children array is modelled
 // BSParticleSystemManager: GUESS(low); the owner is the one of the matched neighbour
-// IsReadyff0530, ParticleModifier, ParticleSystem, IsKindOf, g_particlesType331f120, g_modifierType332e418, g_objectType331f510: GUESS(low)
+// IsReadyff0530, ParticleModifier, ParticleSystem, g_particlesType331f120, g_modifierType332e418, g_objectType331f510: GUESS(low)
 // Children, children, data, size, first, next, attached, target, isActive, unk10, unk20, unk48, unk60, a_type, a_object, a_target: GUESS(low); offsets and the call sequence come from the listing
+// IsKindOf: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00560000_o2.cpp:19104 (similar body: IsKindOf)
 // Partial declarations for this unit: other units of these classes still keep their own (open R1 work).
 #pragma once

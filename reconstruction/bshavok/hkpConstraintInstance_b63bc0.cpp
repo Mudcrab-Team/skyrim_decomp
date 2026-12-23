@@ -12,7 +12,7 @@
 namespace
 {
     // Position of a_listener in a_listeners, or -1 when it is not registered.
-    int FindListener(const hkpConstraintInstance::ListenerArray& a_listeners, hkpConstraintListener* a_listener)
+    inline int FindListener(const hkpConstraintInstance::ListenerArray& a_listeners, hkpConstraintListener* a_listener)
     {
         for (int i = 0; i < a_listeners.size; ++i) {
             if (a_listeners.data[i] == a_listener) {

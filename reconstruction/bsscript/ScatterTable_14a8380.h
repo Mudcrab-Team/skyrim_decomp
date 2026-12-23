@@ -20,7 +20,9 @@ public:
 
 struct Entry_14a8380
 {
-    // noexcept: the image's exception data opens no entry at this call.
+    // Called for the pair of each used slot; declared only.
+    // noexcept: the callee at 0x14a8770 is an empty function (unmapped/leaves/Leaf14a8770), so it cannot throw. There is
+    // no terminate state here: the target's exception data has its first entry at the later heap call.
     void DestroyPair(BSFixedString& a_value) noexcept;
 
     BSFixedString        key;    // 00

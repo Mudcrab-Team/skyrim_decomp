@@ -4,7 +4,8 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nianimation/nibsplinefloatinterpolator.cpp:197
 // BSInvMarker, zoom, rotationX, rotationY, rotationZ: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiStream, NiBinaryStream, iStr, oStr, _absoluteCurrentPos, _readFn, _writeFn: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
-// Values, Load, Save, ReadValue, WriteValue, ReadFn, WriteFn, componentSize, unk08, unk0C, a_stream, a_value, a_buffer, a_totalBytes, a_componentSizes, a_numComponents: GUESS(low)
+// ReadValue, WriteValue: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// Values, Load, Save, ReadFn, WriteFn, componentSize, unk08, unk0C, a_stream, a_value, a_buffer, a_totalBytes, a_componentSizes, a_numComponents: GUESS(low)
 // Partial declarations for this unit: other units of these classes still keep their own (open R1 work).
 #pragma once
 

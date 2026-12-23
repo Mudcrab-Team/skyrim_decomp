@@ -15,8 +15,9 @@ struct Entry_fca440
 };
 static_assert(sizeof(Entry_fca440) == 0x18, "Entry_fca440 size");
 
-// Called for the contents of each used slot.
-// noexcept: the image's exception data opens no entry at this call; its first entry is the later memory manager call.
+// Called for the contents of each used slot; declared only.
+// noexcept: the callee at 0x19cf40 is an empty function (unmapped/leaves/Leaf19cf40), so it cannot throw. There is
+// no terminate state here: the target's exception data has its first entry at the later memory manager call.
 void DestroyPair_fca440(std::uint64_t& a_second, std::uint64_t& a_first) noexcept;
 
 // A chained hash table that owns its slots.

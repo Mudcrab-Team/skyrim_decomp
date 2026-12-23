@@ -14,7 +14,8 @@ namespace
     constexpr std::uint32_t kCapacityMask = 0x3FFFFFFF;
     constexpr std::uint32_t kDontFree = 0x80000000;
 
-    // Gives the storage of a_capacity elements back. noexcept: the compared function's exception data covers this call.
+    // Gives the storage of a_capacity elements back.
+    // noexcept: the target's exception data has a terminate state covering this call.
     inline void FreeElements(hkMemoryAllocator& a_allocator, void** a_elements, int a_capacity) noexcept
     {
         a_allocator.BufFree(a_elements, static_cast<int>(a_capacity * sizeof(void*)));
