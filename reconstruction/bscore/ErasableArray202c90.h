@@ -1,8 +1,9 @@
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below.
+// Source exposure: mixed (the pinned image listing; the sibling-derived iterator declaration of a merged unit).
+// Code origin: original reconstruction from the pinned image listing; the iterator follows a merged declaration, see its label line; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
-// ErasableArray202c90, Iterator, IndexOf, Erase, Move, items, capacity, sizeInfo, count, unk0C, item, index, tail, moved: GUESS(low) STANDIN; the engine's growable array
-// ArraySize202c90, a_items, a_to, a_from, a_count, a_itemSize, a_item, a_where, a_other: GUESS(low) STANDIN; the iterator has the shape of BSTArrayIterator in reconstruction/bsshader/ShadowSceneNode_R5A.h, a copy constructor and an empty destructor of its own
+// ErasableArray202c90, IndexOf, Erase, Move, items, capacity, sizeInfo, count, unk0C, item, index, tail, moved: GUESS(low) STANDIN; the engine's growable array
+// ArraySize202c90, a_items, a_to, a_from, a_count, a_itemSize, a_item, a_where, a_other: GUESS(low) STANDIN
+// ErasableArray202c90::Iterator: SIBLING(fo4-private@1b765c70, author-permission) STANDIN; follows BSTArrayIterator as declared in reconstruction/bsshader/ShadowSceneNode_R5A.h, a copy constructor and an empty destructor of its own
 // Element202c90, Element2860f0, Element3258d0, Element3bb490, Element4d51c0, Element772980, Elementebe460, Element1569c30, unk00: GUESS(low) STANDIN; only the element sizes are known
 #pragma once
 
@@ -32,7 +33,8 @@ public:
         {
         }
 
-        // The copy constructor and the destructor are a guess: they explain the room kept for a copy passed by value.
+        // The copy constructor and the destructor are a guess: they explain the room kept for a copy passed by value, and
+        // the merged BSTArrayIterator named above declares both as well.
         Iterator(const Iterator& a_other) :
             item(a_other.item)
         {
@@ -46,7 +48,8 @@ public:
     std::uint32_t IndexOf(Iterator a_where) const { return static_cast<std::uint32_t>(a_where.item - items); }
 
     // Removes the element at a_where by moving the last element into its place. Returns the
-    // position of the element now there, or a null position when the array became empty.
+    // position of the element now there (the end position after removing the last element), or a
+    // null position when the array became empty.
     Iterator Erase(const Iterator& a_where)
     {
         const std::uint32_t index = IndexOf(a_where);

@@ -1,5 +1,5 @@
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled in the header.
+// Source exposure: mixed (the pinned image listing; the sibling-derived iterator declaration of a merged unit).
+// Code origin: original reconstruction from the pinned image listing; the iterator follows a merged declaration, see its label line; names as labelled in the header.
 // SPDX-License-Identifier: CC0-1.0
 // 0x190370 ErasableArray190370::Erase
 // CI hash: 0x190370 ?Erase@?$ErasableArray190370@UElement190370@@@@QEAA?AVIterator@1@AEBV21@@Z
@@ -35,7 +35,7 @@
 // CI hash: 0x1272f10 ?Erase@?$ErasableArray190370@UElement1272f10@@@@QEAA?AVIterator@1@AEBV21@@Z
 // 0x1569b90 ErasableArray190370::Erase
 // CI hash: 0x1569b90 ?Erase@?$ErasableArray190370@UElement1569b90@@@@QEAA?AVIterator@1@AEBV21@@Z
-// Adapted bodies: none
+// Adapted bodies: none in this file; the copy constructor and the empty destructor of the iterator follow a sibling declaration, see its label in the header.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 #include "ErasableArray190370.h"
 

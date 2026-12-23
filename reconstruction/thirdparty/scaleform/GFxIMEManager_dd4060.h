@@ -209,7 +209,7 @@ private:
     }
 
     GASValue*    data;      // 00
-    std::int64_t size;      // 08, signed: a guess
+    std::int64_t size;      // 08, signed: a guess from the shape of the code that clears it
     std::size_t  capacity;  // 10
 };
 

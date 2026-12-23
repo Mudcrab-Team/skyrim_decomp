@@ -225,7 +225,7 @@ namespace BSResource
         EntryQueueRing<EntryType, Traits::DBTraits::kReleaseQueues> releaseQueues;  // 128
     };
 
-    // The interface of all databases.
+    // The interface of all databases. A partial view: only the destructor slot is declared.
     class IEntryDB
     {
     public:

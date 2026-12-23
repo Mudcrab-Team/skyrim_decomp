@@ -1,5 +1,5 @@
-// Source exposure: mixed (sibling game-code names, through a matched unit; the pinned image listing and its run-time type information; community headers).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below.
+// Source exposure: mixed (sibling game-code names and body, through a matched unit; the pinned image listing and its run-time type information; community headers).
+// Code origin: original reconstruction from the pinned image listing, except Append, which is adapted (see Adapted bodies); names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSTArrayAllocatorFunctor, BSTArrayHeapAllocator, BSScrapArrayAllocator: EXE_RTTI; the functors' type information spells them
 // QBuffer, QAllocSize: SIBLING(fo4-private@1b765c70, author-permission); through reconstruction/bscore/BSTArray_3aa130.h
@@ -7,6 +7,8 @@
 // pHeap, pBuffer, iAllocSize, a_count, a_itemSize, a_newCount, a_oldCount, a_copyFrom, a_copyCount: GUESS(low)
 // UniqueArray179ef0, AddUnique, Find, Append, kNotFound, functor, a_value, a_index, found, index, slot, item, total, T, A: GUESS(low) STANDIN
 // Object179ef0, Object3c9860, Object4d15e0, Object58e060, Objectfdd1a0, Object1ac0d0, Object2b5e20, Object3db500, Object4c86d0, Object764d10, Objectbe1ff0, Object11f0000: GUESS(low) STANDIN; the element types are not known, only that they are 8 bytes wide
+// Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:332 (through bscore/BSTArray_3aa130)
+// Adapted bodies: UniqueArray179ef0::Append from fo4-private@1b765c70 src/BSCore/BSTArray.h:332 (author-permission), through BSTArray::Add in reconstruction/bscore/BSTArray_3aa130.h; it stores an existing value in place of building one
 // The arrays, their growth step and the functor come from reconstruction/bscore/BSTArray_3aa130.h, which labels them.
 #pragma once
 

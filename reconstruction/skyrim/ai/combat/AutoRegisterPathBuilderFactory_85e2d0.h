@@ -39,7 +39,7 @@ private:
     PathingSolution11d7300* object;  // 00
 };
 
-// What an actor asks of the path builders.
+// What an actor asks of the path builders. A partial view: only the first two slots are declared.
 class PathingRequest
 {
 public:

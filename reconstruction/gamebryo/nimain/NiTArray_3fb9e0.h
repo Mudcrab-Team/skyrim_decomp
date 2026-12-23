@@ -99,7 +99,7 @@ template <class T>
 class NiTNewInterface
 {
 public:
-    static T*   NewArray(unsigned int count);
+    static T*   NewArray(unsigned int count);  // each allocator has its own
     static void Deallocate(T* pArray) { delete[] pArray; }
 };
 

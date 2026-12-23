@@ -1,8 +1,9 @@
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below.
+// Source exposure: mixed (the pinned image listing; the sibling-derived iterator declaration of a merged unit).
+// Code origin: original reconstruction from the pinned image listing; the iterator follows a merged declaration, see its label line; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
-// ErasableArray190370, Iterator, IndexOf, Erase, Move, Clear, items, capacity, sizeInfo, count, unk0C, item, index: GUESS(low) STANDIN; the engine's growable array
-// ArraySize190370, a_items, a_to, a_from, a_count, a_itemSize, a_item, a_where, a_other: GUESS(low) STANDIN; the iterator has the shape of BSTArrayIterator in reconstruction/bsshader/ShadowSceneNode_R5A.h, a copy constructor and an empty destructor of its own
+// ErasableArray190370, IndexOf, Erase, Move, Clear, items, capacity, sizeInfo, count, unk0C, item, index: GUESS(low) STANDIN; the engine's growable array
+// ArraySize190370, a_items, a_to, a_from, a_count, a_itemSize, a_item, a_where, a_other: GUESS(low) STANDIN
+// ErasableArray190370::Iterator: SIBLING(fo4-private@1b765c70, author-permission) STANDIN; follows BSTArrayIterator as declared in reconstruction/bsshader/ShadowSceneNode_R5A.h, a copy constructor and an empty destructor of its own
 // Element190370, Element30a040, Element320c80, Element325830, Element3288b0, Element468130, Element46d470, Element805690, Element809610, Element871560, Element905b70, Element98c7c0, Elementcf2f50, Elementebe3c0, Element1272e70, Element1272f10, Element1569b90, unk00: GUESS(low) STANDIN; only the element sizes are known
 #pragma once
 
@@ -55,7 +56,8 @@ public:
     }
 
     // Removes the element at a_where and closes the gap. Returns the position of the element
-    // that followed it, or a null position when the array became empty.
+    // that followed it (the end position after removing the last element), or a null position when
+    // the array became empty.
     Iterator Erase(const Iterator& a_where)
     {
         const std::uint32_t index = IndexOf(a_where);

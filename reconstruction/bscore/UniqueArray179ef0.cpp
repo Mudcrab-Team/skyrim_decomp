@@ -1,5 +1,5 @@
-// Source exposure: mixed (sibling game-code names, through a matched unit; the pinned image listing and its run-time type information; community headers).
-// Code origin: original reconstruction from the pinned image listing; names as labelled in the header.
+// Source exposure: mixed (sibling game-code names and body, through a matched unit; the pinned image listing and its run-time type information; community headers).
+// Code origin: original reconstruction from the pinned image listing, except Append, which is adapted (see Adapted bodies); names as labelled in the header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x179ef0 UniqueArray179ef0::AddUnique
 // CI hash: 0x179ef0 ?AddUnique@?$UniqueArray179ef0@PEAVObject179ef0@@VBSTArrayHeapAllocator@@@@QEAAIAEBQEAVObject179ef0@@@Z
@@ -25,7 +25,8 @@
 // CI hash: 0xbe1ff0 ?AddUnique@?$UniqueArray179ef0@PEAVObjectbe1ff0@@VBSScrapArrayAllocator@@@@QEAAIAEBQEAVObjectbe1ff0@@@Z
 // 0x11f0000 UniqueArray179ef0::AddUnique
 // CI hash: 0x11f0000 ?AddUnique@?$UniqueArray179ef0@PEAVObject11f0000@@VBSScrapArrayAllocator@@@@QEAAIAEBQEAVObject11f0000@@@Z
-// Adapted bodies: none
+// Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:332 (through bscore/BSTArray_3aa130)
+// Adapted bodies: UniqueArray179ef0::Append, in the header; none in this file
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 #include "UniqueArray179ef0.h"
 

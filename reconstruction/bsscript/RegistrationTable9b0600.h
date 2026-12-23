@@ -10,7 +10,7 @@
 #include <intrin.h>
 #include "../bscore/MemoryManager.h"
 
-// The lists a registration can hold; only their destructor is known.
+// The lists a registration can hold; only their destructor is known, and the size from the size of the freed registration.
 struct RegistrationListeb1100
 {
     ~RegistrationListeb1100();  // callee at 0xeb1100
