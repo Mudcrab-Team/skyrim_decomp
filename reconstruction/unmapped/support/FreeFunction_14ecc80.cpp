@@ -9,7 +9,7 @@
 
 #include <cmath>
 
-// Stores the tangent of half the angle, which is 1 at the default field of view.
+// Stores the tangent of half the angle over that of half the default field of view.
 void Function14ecc80(float a_fov)
 {
     const float halfAngle = a_fov * kHalfDegree;

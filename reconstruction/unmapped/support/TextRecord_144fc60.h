@@ -1,7 +1,7 @@
 // Source exposure: mixed (type names in the pinned image; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
-// TextRecord_144fc60, OptionalValue144fc60, Construct, unk00, text, value, unk50, first, second, present, a_memory: GUESS(low) STANDIN; what the values stand for is not known
+// TextRecord_144fc60, OptionalValue144fc60, Construct, unk00, text, value, first, second, present, a_memory: GUESS(low) STANDIN; what the values stand for is not known
 // EmptyText139e8f0: GUESS(low) STANDIN; declared in the included header
 #pragma once
 

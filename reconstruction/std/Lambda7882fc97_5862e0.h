@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; run-time type names of the image).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
 // std::_Func_impl_no_alloc, _Do_call: the toolchain's own <functional>

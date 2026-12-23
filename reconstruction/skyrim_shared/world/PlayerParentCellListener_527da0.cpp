@@ -14,6 +14,7 @@ BSEventNotifyControl PlayerParentCellListener::ProcessEvent(const BGSActorCellEv
         Player527da0* const player = g_player527da0;
         BSTEventSource<BGSActorCellEvent>* const playerSource = player ? static_cast<BSTEventSource<BGSActorCellEvent>*>(player) : nullptr;
         if (a_eventSource == playerSource) {
+            // NOTE: original quirk: the form is used without a test whether it was found.
             Form527da0* const form = LookupForm1e5860(a_event->cellID);
             Cell527da0* const cell = form->formType == kCellForm ? static_cast<Cell527da0*>(form) : nullptr;
             if (cell) {

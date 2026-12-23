@@ -2,6 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // DisplayState_1186ab0, Flags_1186ab0, unk00, unk04, unk08, unk0C, unk14, unk18, unk20, colorTransform, enabled: GUESS(low) STANDIN
+// Cxformd6dcf0: from the included header, labelled there
 #pragma once
 
 #include <cstddef>

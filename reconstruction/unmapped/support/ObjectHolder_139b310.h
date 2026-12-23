@@ -20,7 +20,7 @@ public:
 class ObjectHolder_139b310
 {
 public:
-    // noexcept: an exception on the way ends the program.
+    // noexcept: the target's exception data marks this function as one that lets no exception out.
     void Release() noexcept;
 
     std::uint64_t      unk00[2];  // 00

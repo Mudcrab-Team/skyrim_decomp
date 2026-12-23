@@ -7,7 +7,7 @@
 // Adapted bodies: none.
 #include "UIBlurManager_98c910.h"
 
-// Starts without any blur and registers for the events.
+// Registers for the events.
 UIBlurManager::UIBlurManager() : unk18(0)
 {
     Function31b7d0(this);

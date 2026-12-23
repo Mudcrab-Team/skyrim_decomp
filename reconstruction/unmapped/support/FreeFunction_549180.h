@@ -21,7 +21,7 @@ struct Path549180
         }
     }
 
-    // noexcept: neither the callee nor anything it calls has exception data.
+    // noexcept: the caller's exception data has no change of state after this call, and the callee has no exception data.
     void Append3bacf0(const char* a_text) noexcept;  // callee at 0x3bacf0
 
     char          buffer[0x104];  // 000

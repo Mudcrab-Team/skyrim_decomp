@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; CrashLogger function boundaries through StaticSingleton.h).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
 // RandomBetween526f60, NextBelowce44e0, a_generator, a_limit, a_range, generator, value, kStep: GUESS(low) STANDIN; the generator type comes from the included header

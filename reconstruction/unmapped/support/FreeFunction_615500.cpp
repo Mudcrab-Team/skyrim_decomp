@@ -1,6 +1,6 @@
-// Source exposure: mixed (the pinned image listing; community declarations through MemoryManager.h).
+// Source exposure: mixed (the pinned image listing; community declarations and a sibling symbol name through MemoryManager.h).
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x615500 Create615500
 // CI hash: 0x615500 ?Create615500@@YAXXZ

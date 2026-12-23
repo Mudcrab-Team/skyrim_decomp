@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; the sibling-labelled headers bscore/Unlockeaca30.h and gamebryo/nimain/NiStringBuffer156b540_156b540.h).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
-// Adapted bodies: TextBuffer_156b590::TextBuffer_156b590 follows the merged gamebryo/nimain/NiStringBuffer156b540_156b540.cpp.
+// Adapted bodies: TextBuffer_156b590::TextBuffer_156b590 follows the merged gamebryo/nimain/NiStringBuffer156b540_156b540.cpp; no sibling body was used.
 // TextBuffer_156b590, TextHeader_156b590, ReleaseText, GetHeader, allocation, references, length, text, header, a_size: GUESS(low) STANDIN
 #pragma once
 

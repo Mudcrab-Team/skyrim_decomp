@@ -10,7 +10,7 @@
 // Loads a node with its three usual parts, and one more on request, and waits for the subsystems to finish.
 void TerrainNodeLoader_517420::LoadNode(TerrainNode517420* a_node, void* a_first, void* a_second, bool a_extra)
 {
-    StartLoad517aa0(a_node, a_first, a_second, (a_extra ? 0x20 : 0) + 7);
+    StartLoad517aa0(a_node, a_first, a_second, (a_extra ? kExtraPart : 0) + kUsualParts);
     g_subsystemA31fd0e8->Slot02();
     g_subsystemC31f4e38->Slot02();
     g_subsystemB31eeb80->Slot02();

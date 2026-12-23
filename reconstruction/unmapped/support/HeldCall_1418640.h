@@ -13,14 +13,14 @@
 // An object with its own clean-up; unmapped/wrappers/FreeFunction_1418630.h forwards to the same function.
 struct Object_1418640;
 
-// noexcept: the exception data of the callee marks it so.
+// noexcept: the callee's own exception data marks it as one that lets no exception out.
 void Callee1417f10(Object_1418640* a_object, std::uint32_t a_zero) noexcept;  // callee at 0x1417f10
 
 // Holds an object in memory from the program's global hook.
 class HeldCall_1418640
 {
 public:
-    // noexcept: an exception on the way ends the program.
+    // noexcept: the target's exception data marks this function as one that lets no exception out.
     void Release() noexcept;
 
     std::uint64_t   unk00[2];  // 00

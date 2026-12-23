@@ -7,7 +7,7 @@
 // Adapted bodies: none.
 #include "DisplayState_1186ab0.h"
 
-// Starts with the default sizes and an unchanged colour transform.
+// Sets the numbers to their first values; the colour transform starts by itself.
 DisplayState_1186ab0::DisplayState_1186ab0() :
     unk00(0),
     unk04(5.0f),

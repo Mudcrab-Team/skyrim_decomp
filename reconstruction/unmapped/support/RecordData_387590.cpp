@@ -9,12 +9,13 @@
 
 #include <cstdlib>
 
-// Reads the block when the file is at it and puts the numbers into this machine's byte order.
+// Reads the block when the file is at it and puts the first two numbers into this machine's byte order.
 void RecordData_387590::Load387590(TESFile* a_file)
 {
     if (a_file && a_file->GetCurrentSubRecordType() == kDataTag) {
         a_file->ReadData(this, sizeof(RecordData_387590));
         if (a_file->bigEndian) {
+            // NOTE: original quirk: the third number stays as it is.
             // The file holds the numbers in the other byte order.
             first = _byteswap_ulong(first);
             second = _byteswap_uint64(second);  // the same for the longer number

@@ -24,7 +24,7 @@ public:
     }
 
     // Takes the value of a_other over when it has one.
-    // noexcept: an exception from the check ends the program.
+    // noexcept: the target's exception data has a terminate state covering the check.
     Optional1277fb0(Optional1277fb0&& a_other) noexcept :
         hasValue(a_other.hasValue)
     {
@@ -48,7 +48,7 @@ public:
     const T& Get() const { return const_cast<Optional1277fb0*>(this)->Get(); }
 
     // Ends the life of the value and marks it as absent.
-    // noexcept: an exception from the check or the value ends the program.
+    // noexcept: the target's exception data has a terminate state covering the check and the value.
     void Reset() noexcept
     {
         if (hasValue) {

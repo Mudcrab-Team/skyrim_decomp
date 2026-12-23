@@ -27,6 +27,6 @@ using Tree12b2ff0 = Map12b2ff0::_Mybase::_Mybase;
 using Node12b2ff0 = Tree12b2ff0::_Node;
 static_assert(sizeof(Node12b2ff0) == 0x30, "Node12b2ff0 size");
 
-// The memory for the nodes comes from the game's own allocator.
+// The function that returns room for the nodes is not part of this unit; where it gets the memory is not known.
 template <>
 Node12b2ff0* std::allocator<Node12b2ff0>::allocate(std::size_t a_count);  // callee at 0x12b4140

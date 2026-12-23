@@ -15,7 +15,7 @@ class MovableText1268db0 : public FixedText1271270
 {
 public:
     // Copies the characters of a_other and leaves it empty.
-    // noexcept: an exception from the copy ends the program.
+    // noexcept: the target's exception data has a terminate state covering the copy.
     MovableText1268db0(MovableText1268db0&& a_other) noexcept
     {
         length = 0;

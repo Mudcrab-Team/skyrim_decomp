@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; run-time type names of the image; community declarations).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // LooseAudioRegistrar, NameFoundEvent: EXE_RTTI STANDIN; the namespaces of the event and the registrar are left out
 // BSTEventSink, ProcessEvent, a_event, a_eventSource, BSTEventSource, BSEventNotifyControl: from the included header, labelled there
 // SingletonPart559660, instance, Create, Functionecf790, g_registrar559660: GUESS(low) STANDIN

@@ -20,7 +20,7 @@ struct Queue_ecd2c0
 };
 
 // Appends a chain of nodes to a queue.
-// noexcept: the merged body only takes the lock and links the nodes.
+// noexcept: the caller's exception data starts at the call after this one, and the merged body only takes the lock and links the nodes.
 void Functionecde40(Queue_ecd2c0* a_queue, Node_ecd2c0* a_first, Node_ecd2c0* a_last) noexcept;  // callee at 0xecde40
 
 // Eight locked queues that are filled in turn.

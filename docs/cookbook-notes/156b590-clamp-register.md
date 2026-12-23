@@ -1,15 +1,16 @@
-# 0x156b590 StringCtorLeaf156b590::StringCtorLeaf156b590
+# 0x156b590 TextBuffer_156b590::TextBuffer_156b590
 
-<!-- tags: method/sibling, sibling/fo4, wall/register-schedule -->
+<!-- tags: wall/register-schedule -->
 
-- Function: 0x156b590 StringCtorLeaf156b590::StringCtorLeaf156b590
-- Label: SIBLING(fo4-private@1b765c70, author-permission)
+- Function: 0x156b590 TextBuffer_156b590::TextBuffer_156b590
+- Label: GUESS(low) STANDIN
 - Outcome: fixed
 - Cause: register-allocation
 - Best score: 70/70, compare pass
-- Attempts: 2
+- Attempts: 3
 
 ## What differed
+The first two attempts started from a name lead in SIBLING(fo4-private@1b765c70, author-permission); the matched unit does not use it.
 The target chooses the clamp result into a different register before extending it for allocation.
 
 ## Spellings tried that did not help

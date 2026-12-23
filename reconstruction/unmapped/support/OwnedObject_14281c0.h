@@ -11,7 +11,7 @@ public:
     OwnedObject_14281c0(OwnedObject_14281c0&& a_other);
 
     // Releases the object, if there is a function for it, and forgets it.
-    // noexcept: an exception on the way ends the program.
+    // noexcept: the target's exception data has a terminate state covering this call.
     void Reset() noexcept
     {
         if (release) {

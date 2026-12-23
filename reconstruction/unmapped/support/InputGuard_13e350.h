@@ -6,7 +6,8 @@
 
 #include <istream>
 
-// Keeps an input stream ready for unformatted reading as long as it exists.
+// Keeps an input stream ready for unformatted reading as long as it exists. The library's own sentry does the same, but its
+// constructor takes one more argument, which this one does not have.
 class InputGuard_13e350 : public std::istream::_Sentry_base
 {
 public:

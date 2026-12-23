@@ -7,7 +7,7 @@
 // Adapted bodies: none.
 #include "TextRecord_13c3c60.h"
 
-// Makes a record with zeros and an empty text in memory from the program's global hook.
+// Makes a record with an empty text in memory from the program's global hook.
 TextRecord_13c3c60* TextRecord_13c3c60::Create()
 {
     return new (gGlobalAllocFn(sizeof(TextRecord_13c3c60))) TextRecord_13c3c60();

@@ -33,7 +33,7 @@ class ItemList137a2a0
 public:
     ~ItemList137a2a0() { Clear137a2a0(); }
 
-    // noexcept: the callee has no exception data, and the destructor only guards the call after this one.
+    // noexcept: the terminate state in the target's exception data starts at the call after this one, and the callee has no exception data.
     void Clear137a2a0() noexcept;  // callee at 0x137a2a0
 
     ItemBlock137a220 heap;   // 00

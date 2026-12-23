@@ -1,6 +1,6 @@
-// Source exposure: mixed (the pinned image listing; community declarations through MemoryManager.h).
+// Source exposure: mixed (the pinned image listing; community declarations and a sibling symbol name through MemoryManager.h).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Create615500, Object615500, unk000, g_object615500, Function632e10, a_size, a_memory: GUESS(low) STANDIN
 // MemoryManager, Instance, Allocate: from the included header, labelled there
 #pragma once

@@ -1,8 +1,10 @@
-// Source exposure: mixed (CrashLogger names; the pinned image listing).
+// Source exposure: mixed (CrashLogger names; a community type name; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Inventory3DManager, Inventory3DManager::LoadInventoryItem, Inventory3DManager::UnloadInventoryItem: CRASHLOGGER_PDB(59818@2026.10.24)
-// InventoryEntryData: GUESS(medium); the type LoadInventoryItem takes, as the merged Inventory3DManager.h declares it
+// InventoryEntryData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); that LoadInventoryItem takes it is a guess, as in the merged Inventory3DManager.h
+// Function905370: from unmapped/wrappers/FreeFunction_905370.h, labelled there
+// a_item: GUESS(low) STANDIN
 // ItemPreview_92f9b0, Update, ItemList_92f9b0, PreviewState_92f9b0, g_inventory3DManager32309f8, unk00, unk48, unk10, unk18, unk20, unk28, list, item: GUESS(low) STANDIN
 #pragma once
 

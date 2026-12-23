@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
 // TextRecord_13c3c60, Create, text: GUESS(low) STANDIN; what the record is for is not known
-// EmptyText139e8f0, NumberPair139e8f0, gGlobalAllocFn: GUESS(low) STANDIN; declared in the included headers
+// EmptyText139e8f0, gGlobalAllocFn: GUESS(low) STANDIN; declared in the included headers
 #pragma once
 
 #include <new>

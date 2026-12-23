@@ -2,6 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
 // EntryArray_8e71a0, Reverse, Entry_8e71a0, Swap, unk00, entries, unk10, count, a_first, a_second, first, last, temp: GUESS(low) STANDIN
+// Unlockce0f40, Functionce0f40: from bscore/Unlockce0f40.h, labelled there
 #pragma once
 
 #include <cstddef>

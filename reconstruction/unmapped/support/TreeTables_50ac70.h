@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
 // TreeTables_50ac70, TreeArray50ac70, KeyTable50ac70, NameTable50ac70, entries, count, firstTable, secondTable: GUESS(low) STANDIN
-// KillTable50d310, KillTable50d250, bytes, unk18: GUESS(low) STANDIN
+// unk00, unk18: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>
