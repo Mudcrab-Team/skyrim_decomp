@@ -7,6 +7,8 @@
 // Adapted bodies: none.
 #include "hkbBindable_adf4e0.h"
 
+#include <new>
+
 // Builds a loaded hkbBindable in place, unless a_object is null.
 void hkbBindable_adf4e0::FinishLoadedObject(void* a_object, std::int32_t a_finishing)
 {
