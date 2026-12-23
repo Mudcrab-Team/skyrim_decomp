@@ -4,7 +4,8 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00d40000_o2.cpp:146 resembles Ownerc2fb50::InitCallbacks (opened after the draft for comparison; nothing was adapted from it; CC0-1.0)
 // Ownerc2fb50, InitCallbacks, a_callbacks, Callbackc2f390, Callbackc2f410, Callbackc2f850, Callbackc2f990: GUESS(low) STANDIN; the agent is not identified, and the callbacks are not yet defined in this repository
 // AgentCallbacksc2fb50: GUESS(low) STANDIN; the same table for another agent
-// AgentCallback, callback00, callback08, callback10, callback18, callback20, callback28, callback30, callback38, callback40, callback48, callback50, callback58, callback60, callback68, enabled: from unmapped/support/FreeFunction_c31090.h, labelled there
+// AgentCallback: from unmapped/support/FreeFunction_c31090.h, labelled there
+// callback00, callback08, callback10, callback18, callback20, callback28, callback30, callback38, callback40, callback48, callback50, callback58, callback60, callback68, enabled: GUESS(low); as repository unit 0xc31090 names the members of its table
 // hkBool, hkBool::operator=: from bshavok/hkBool.h, labelled there
 // Calleec2fa00, Calleec2fa40, Calleec2fa90, Calleec2fac0: from FreeFunction_c317d0.h, FreeFunction_c317f0.h, FreeFunction_c31810.h and FreeFunction_c31830.h of unmapped/wrappers, labelled there
 #pragma once

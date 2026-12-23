@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing, the image's run-time type information and its own class descriptions; the included headers bshavok/hkbModifier.h and bshavok/hkBool.h, which draw on CommonLibSSE-NG declarations, CrashLogger PDB layouts and sibling declarations, labelled there).
+// Source exposure: mixed (the pinned image listing, the image's run-time type information and its own class descriptions; the included headers bshavok/hkbModifier.h, bshavok/hkbNode.h and bshavok/hkBool.h, which draw on CommonLibSSE-NG declarations, CrashLogger PDB layouts and sibling declarations, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // hkbEventDrivenModifier_b09a60: STANDIN EXE_RTTI; partial view of hkbEventDrivenModifier (bshavok/hkbEventDrivenModifier_ae61f0.h), which declares this constructor too but lacks the base class that it calls: there the class derives straight from hkbNode
@@ -15,6 +15,7 @@
 
 #include "bshavok/hkBool.h"
 #include "bshavok/hkbModifier.h"
+#include "bshavok/hkbNode.h"
 
 // A modifier that holds another one.
 class hkbModifierWrapper_b09a60 : public hkbModifier

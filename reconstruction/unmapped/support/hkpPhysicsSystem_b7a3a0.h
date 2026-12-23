@@ -6,7 +6,7 @@
 // hkpRigidBody, hkpConstraintInstance, hkpAction, hkpPhantom: EXE_RTTI; only pointed to here
 // hkpPhysicsSystem_b7a3a0: STANDIN EXE_RTTI; partial view of hkpPhysicsSystem (bshavok/hkpPhysicsSystem_b9c990.h), which lacks a constructor of an empty system
 // hkpPhysicsSystem_b7a3a0::hkpPhysicsSystem_b7a3a0, hkpPhysicsSystem_b7a3a0::~hkpPhysicsSystem_b7a3a0, hkpPhysicsSystem_b7a3a0::name, hkpPhysicsSystem_b7a3a0::unk58, hkpPhysicsSystem_b7a3a0::unk60: GUESS(low)
-// rigidBodies, constraints, actions, phantoms: from bshavok/hkpPhysicsSystem_b7afa0.h, labelled there
+// rigidBodies, constraints, actions, phantoms: GUESS(low); as repository unit 0xb7afa0 names the four arrays
 // hkStringPtr, ctor_1409cb860: from bshavok/hkStringPtr_aa77f0.h, labelled there
 #pragma once
 

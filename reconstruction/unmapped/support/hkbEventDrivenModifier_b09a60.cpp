@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing, the image's run-time type information and its own class descriptions; the included headers bshavok/hkbModifier.h and bshavok/hkBool.h, which draw on CommonLibSSE-NG declarations, CrashLogger PDB layouts and sibling declarations, labelled there).
+// Source exposure: mixed (the pinned image listing, the image's run-time type information and its own class descriptions; the included headers bshavok/hkbModifier.h, bshavok/hkbNode.h and bshavok/hkBool.h, which draw on CommonLibSSE-NG declarations, CrashLogger PDB layouts and sibling declarations, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
