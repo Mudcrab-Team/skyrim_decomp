@@ -539,10 +539,13 @@ class LibraryTableTests(unittest.TestCase):
 
     def test_a_hostile_file_stays_fast(self):
         started = time.monotonic()
-        lint.library_table_braces('={' + '/* ' * 20000 + '}')
-        lint.library_table_braces('={' * 30000)
-        lint.library_table_braces('={' * 15000 + '}' * 15000)
-        self.assertLess(time.monotonic() - started, 2)
+        copies = 10000  # of an accepted table, beside as many other braces, with the label at the end
+        text = f'a = {{ {self.ROWS} }};\n' * copies + '{}' * copies * 5 + '\n'
+        self.assertEqual(len(lint.library_table_braces(text + self.LABEL)), 3 * copies)
+        lint.library_table_braces(self.LABEL + '={' + '/* ' * 20000 + '}')
+        lint.library_table_braces(self.LABEL + '={' * 30000)
+        lint.library_table_braces(self.LABEL + '={' * 15000 + '}' * 15000)
+        self.assertLess(time.monotonic() - started, 5)
 
 
 class LibraryTableRecordTests(unittest.TestCase):

@@ -324,6 +324,7 @@ LIBRARY_TABLES = {
 }
 C_COMMENT = re.compile(r'/\*.*?(?:\*/|\Z)|//[^\n]*', re.S)  # an unclosed one runs to the end, which keeps this linear
 TABLE_START = re.compile(r'=\s*\{')
+OPEN_BRACE = re.compile(r'\{')
 
 
 def table_digest(initializer):
@@ -332,7 +333,13 @@ def table_digest(initializer):
 
 
 def library_table_braces(text):
-    """The positions of every `{` in `text` that belongs to a table of LIBRARY_TABLES whose library the file labels."""
+    """The positions of every `{` in `text` that belongs to a table of LIBRARY_TABLES whose library the file labels.
+
+    Untrusted files of any size come here, so each part of the text is read a fixed number of times.
+    """
+    tables = {digest for digest, (repository, _) in LIBRARY_TABLES.items() if f'COMMUNITY({repository}@' in text}
+    if not tables:
+        return set()
     code = C_COMMENT.sub(lambda m: re.sub(r'[^\n]', ' ', m.group(0)), text)
     ends, opened = {}, []
     for brace in re.finditer(r'[{}]', code):
@@ -346,9 +353,8 @@ def library_table_braces(text):
         if first < done or first not in ends:  # inside the last initializer, or never closed
             continue
         done = ends[first]
-        known = LIBRARY_TABLES.get(table_digest(code[first:done]))
-        if known and f'COMMUNITY({known[0]}@' in text:
-            out |= {at for at in ends if first <= at < done}
+        if table_digest(code[first:done]) in tables:
+            out.update(m.start() for m in OPEN_BRACE.finditer(code, first, done))
     return out
 
 
