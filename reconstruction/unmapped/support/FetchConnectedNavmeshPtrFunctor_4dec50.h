@@ -9,7 +9,7 @@
 
 #include "FetchConnectedNavmeshPtrFunctor_4deb40.h"
 
-// The functor view with a heap list; it adds nothing.
+// Gives the unit its name: the functor view with a heap list, to which it adds nothing.
 struct FetchConnectedNavmeshPtrFunctor_4dec50 : FetchConnectedNavmeshPtrFunctor_4deb40<BSTArrayHeapAllocator>
 {
 };

@@ -13,13 +13,14 @@
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
+#include <type_traits>
 
 #include "../../bsmain/AddCellGrassTask_19edb0.h"
 #include "../../bsscript/BSTScatterTableBase_9bad10.h"
 #include "../../gamebryo/nianimation/AnimationFileManagerSingleton_be7920.h"
 #include "List6b7650.h"
 
-// A counted pointer to a task.
+// A pointer to a task that counts itself in when it is made. Giving the reference back is not part of this function and not declared.
 class TaskPointer204f00
 {
 public:
@@ -48,5 +49,7 @@ public:
     volatile long pauseCount;  // 20; guess: how many callers hold the tasks back
     std::uint32_t unk24;       // 24
 };
+static_assert(std::is_empty<BGSDynamicPersistenceManager>::value, "main's class declares no member, so the members above start at 00");
+static_assert(offsetof(BGSDynamicPersistenceManager_204f00, tasks) == 0x0, "BGSDynamicPersistenceManager_204f00::tasks offset");
 static_assert(offsetof(BGSDynamicPersistenceManager_204f00, lock) == 0x18, "BGSDynamicPersistenceManager_204f00::lock offset");
 static_assert(offsetof(BGSDynamicPersistenceManager_204f00, pauseCount) == 0x20, "BGSDynamicPersistenceManager_204f00::pauseCount offset");

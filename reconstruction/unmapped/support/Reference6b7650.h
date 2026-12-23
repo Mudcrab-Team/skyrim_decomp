@@ -77,6 +77,7 @@ public:
     // Refers to the object of a_other and adds a reference to it, if there is one.
     ObjectPointer6b7650(const ObjectPointer6b7650& a_other) : ptr(a_other.ptr)
     {
+        // NOTE: original stores the pointer again after counting.
         ptr = Retain(a_other.ptr);
     }
 

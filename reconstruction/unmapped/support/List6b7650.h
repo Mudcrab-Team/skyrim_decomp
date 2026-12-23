@@ -30,6 +30,7 @@ public:
     // How many elements fit.
     std::uint32_t QAllocSize() const { return capacity & kCountMask; }
 
+    // The three steps the allocator functor calls; not reconstructed here.
     bool Allocate(std::uint32_t a_count, std::uint32_t a_itemSize);
     bool Reallocate(std::uint32_t a_newCount, std::uint32_t a_oldCount, std::uint32_t a_copyFrom, std::uint32_t a_copyCount, std::uint32_t a_itemSize);
     void Deallocate();
