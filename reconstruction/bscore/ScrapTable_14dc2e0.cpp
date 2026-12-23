@@ -15,6 +15,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 #include "ScrapTable_14dc2e0.h"
 
+// One constructor per table; they differ only in the sentinel each table points to.
 template ScrapTableOwner<Tag14dc2e0>::ScrapTableOwner();
 template ScrapTableOwner<Tag14e2a80>::ScrapTableOwner();
 template ScrapTableOwner<Tag14e2b00>::ScrapTableOwner();

@@ -4,6 +4,7 @@
 // CombatPathT, CombatPathRequestGeneric, CombatPathDestinationNone, CombatPathDestinationRef, CombatPathDestinationLocation, CombatPathingSearchPolicyStandard: EXE_RTTI
 // CombatPathingGoalPolicyFindTargetLocation, CombatPathingGoalPolicyRetreat, CombatPathingGoalPolicyFindAttackLocation, CombatPathingGoalPolicyFlankDistant, CombatPathingGoalPolicyExitWater, CombatPathingGoalPolicyReturnToCombatArea, CombatPathingGoalPolicyFindCover: EXE_RTTI
 // ClassTypeFromName, GetClassType, Unk01, type, a_name, GoalPolicy, SearchPolicy, Request, Destination: GUESS(low) STANDIN
+// The names given to ClassTypeFromName, CombatPathRequestHover among them, are the texts the image passes.
 #pragma once
 
 #include <cstdint>

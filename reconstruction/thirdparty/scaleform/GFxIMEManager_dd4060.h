@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community declarations).
-// Code origin: original reconstruction from the pinned image listing; no Scaleform SDK source was used; names as labelled below.
+// Code origin: original reconstruction from the pinned image listing; no Scaleform SDK source was used; names as labelled below. The array growth is adapted, see Adapted bodies.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GFxIMEManager, GFxMovieRoot, GFxMovieRoot::timeline, GASValue, GASEnvironment, GASEnvironment::globalContext, GASGlobalContext, GASStringManager, GASStringBuiltinManager::stringManager, GASStringNode, GASStringNode::ReleaseNode, GRefCountNTSImpl::Release: CRASHLOGGER_PDB(59818@2026.10.24)
 // GRefCountImplCore, GRefCountNTSImpl, GRefCountNTSImpl::AddRef, _refCount, GFxSprite, GFxSprite::GetEnvironment: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -9,6 +9,7 @@
 // GFxActionQueue, InsertEntry, a_priority, GFxActionEntry, SetCFunction, CFunction, GASFnCall, kCFunction, kIMEPriority, actionQueue, character, actionBuffer, function, arguments, a_character, a_function, a_arguments: GUESS(low) STANDIN
 // GPtr, Set, object, a_object, ActiveMovieHolder, m_activeMovieHolder, movie, refObj, QueueCall, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot0A, Slot0B, Slot0C, Slot0D, Slot0E, Slot0F, Slot10, Slot11, Slot12, Slot13, Slot14, Slot15, Slot16, Slot17, Slot18, Slot19, Slot1A, Slot1B, unk00, unk08, unk10, unk20, unk60, entry, holder, a_call: GUESS(low)
 // Adapted bodies: GASValueArray::Reserve follows the project's Arrayd50560::Reserve (thirdparty/scaleform/Arrayd50560.cpp), itself adapted from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GArrayDataBase.h:46 to 80 (GArrayDataBase::Reserve, MIT); GASValueArray::Resize and DestructBackward follow the project's ValueArrayd65850 (thirdparty/scaleform/ValueArrayd65850_d65850.h, CC0-1.0).
+// GASValue and GASGlobalContext are partial views; GASPrototype_db89d0.h has others, and no unit uses both.
 #pragma once
 
 #include <cstddef>
@@ -113,7 +114,7 @@ private:
 };
 static_assert(sizeof(GASValue) == 0x20, "GASValue size");
 
-// Growable array of script values.
+// Growable array of script values. Its noinline methods are not compared in this unit.
 class GASValueArray
 {
 public:
@@ -206,7 +207,7 @@ private:
     }
 
     GASValue*    data;      // 00
-    std::int64_t size;      // 08, signed: inferred from the signed compare in the callers
+    std::int64_t size;      // 08, signed: a guess
     std::size_t  capacity;  // 10
 };
 

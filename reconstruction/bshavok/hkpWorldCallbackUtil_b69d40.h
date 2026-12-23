@@ -9,7 +9,8 @@
 // hkTimerCommand, name, time, hkMonitorStream, start, current, capacity, end, g_hkMonitorStreamTlsIndex, hkTimerWrite, unk000: GUESS(low) STANDIN; the names follow the merged bshavok/hkpWorld_b5a190.h
 // hkpWorldCallbackUtil, removeAtAndCopy: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); names only, the bodies are original; there the class name is the prefix of its free functions
 // removeNullListeners, copyWords, offset: GUESS(low) STANDIN
-// fireActionAdded, fireActionRemoved, fireEntityAdded, fireEntityRemoved, fireEntityShapeSet, fireEntitySetMotionType, firePhantomAdded, firePhantomRemoved, firePhantomShapeSet, fireConstraintAdded, fireConstraintRemoved, fireConstraintViolated, fireContactCollisionAdded, fireContactCollisionRemoved, fireInactiveEntityMoved: GUESS(medium); named after the listener slot that each function calls and its timer text
+// fireActionAdded, fireActionRemoved, fireEntityAdded, fireEntityRemoved, fireEntityShapeSet, fireEntitySetMotionType, firePhantomAdded, firePhantomRemoved, firePhantomShapeSet, fireConstraintAdded, fireConstraintRemoved, fireConstraintViolated, fireInactiveEntityMoved: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); names only, free functions there with the class name as prefix
+// fireContactCollisionAdded, fireContactCollisionRemoved: GUESS(medium); named after the listener slot that each function calls and its timer text
 #pragma once
 
 #include <cstddef>
@@ -162,8 +163,8 @@ public:
 };
 static_assert(offsetof(hkpWorld, contactListeners) == 0x258, "contactListeners offset");
 
-// Tells the world's listeners about an event. A listener may take itself out of its array during the call by
-// writing a null there; the nulls are removed afterwards.
+// Tells the world's listeners about an event. Nulls in the listener array are skipped, and removed afterwards;
+// a listener that takes itself out during the call probably leaves one (a guess).
 class hkpWorldCallbackUtil
 {
 public:

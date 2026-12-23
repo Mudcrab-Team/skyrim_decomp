@@ -124,7 +124,7 @@ namespace BSResource
 
                 while (uiLeft != 0 || (uiRight != 0 && pRight)) {
                     E* pTaken;
-                    if (uiLeft <= 0) {  // inferred from the test in the image; the count is unsigned
+                    if (uiLeft <= 0) {  // the count is unsigned, so this means zero
                         pTaken = pRight;
                         pRight = pRight->pNext;
                         --uiRight;
@@ -168,6 +168,7 @@ namespace BSResource
             do {
                 uiQueue = uiTurn;
                 uiFollowing = (uiQueue + 1) & (Count - 1);
+                // volatile: operand of _InterlockedCompareExchange, the turn is shared between threads.
             } while (static_cast<std::uint32_t>(_InterlockedCompareExchange(  // several threads pick queues at once
                          reinterpret_cast<volatile long*>(&uiTurn),
                          static_cast<long>(uiFollowing),
@@ -243,7 +244,8 @@ namespace BSResource
     };
 }
 
-// The databases and the resource each one keeps.
+// The databases and the resource each one keeps. kReleaseQueues is only checked by a compared function for the eight
+// databases of EntryDB_246390.cpp; for the others it is unverified, and their compared functions do not use it.
 class LipSynchAnim;
 namespace LipSynchAnimDB
 {
