@@ -17,6 +17,7 @@ struct Record_fcc930
     std::uint32_t Length() const
     {
         std::int32_t kind;
+        // The shuffle brings the last lane down.
         _mm_store_ss(reinterpret_cast<float*>(&kind), _mm_shuffle_ps(parameters, parameters, 0xff));
         return g_lengths_20cf6a8[kind];
     }

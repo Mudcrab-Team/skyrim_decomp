@@ -12,7 +12,8 @@ struct Slots_f3d650
 {
     void Resize(std::uint32_t a_size);  // callee at 0xf3e360
 
-    void Set(std::uint32_t a_index, void* const& a_value)  // by reference: read again after a resize
+    // Stores one slot and keeps the counts; the value is passed by reference because it is read again after a resize.
+    void Set(std::uint32_t a_index, void* const& a_value)
     {
         if (a_index >= end) {
             end = static_cast<std::uint16_t>(a_index + 1);
@@ -29,7 +30,8 @@ struct Slots_f3d650
         data[a_index] = a_value;
     }
 
-    std::uint32_t Add(void* const& a_value)  // by reference: the same slot feeds Set
+    // Takes an empty slot or grows; the value is passed by reference because the same slot feeds Set.
+    std::uint32_t Add(void* const& a_value)
     {
         void* const element = a_value;
         if (!element) {
