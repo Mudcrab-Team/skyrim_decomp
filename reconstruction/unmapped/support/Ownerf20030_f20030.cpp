@@ -6,8 +6,9 @@
 // CI hash: 0xf20030 ?Functionf20030@Ownerf20030@@QEAAXXZ
 #include "Ownerf20030_f20030.h"
 
-// Adds a reference to the held object to the global list, unless there is no object or the list already holds one.
-// Nothing is added when the list cannot take another element.
+// Adds a reference to the held object to the global list, unless there is no object or the list already
+// holds one. The reference is copied into the slot whose index the array's add step returns, and nowhere when
+// that step returns none; guess: that is when the list cannot grow.
 void Ownerf20030::Functionf20030()
 {
     if (object.ptr && g_list331dc98.Find(object) == Listf20030::kNotFound) {

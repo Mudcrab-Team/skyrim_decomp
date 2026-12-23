@@ -31,7 +31,8 @@ extern const NiPoint3 g_zeroPoint331c458;
 float Calleef484d0(const Segmentf46c30& a_segment, const Parallelogramf38ca0& a_surface, float& a_s, float& a_t,
     float& a_u);
 
-// guess: the capsule's unk24 and unk30 read together as the segment it lies around.
+// guess: the capsule's unk24 and unk30 are the start and the step of one segment, the one the capsule lies around;
+// the two members are read together as that segment.
 inline const Segmentf46c30& SegmentOf(const NiCapsuleBV& a_capsule)
 {
     return reinterpret_cast<const Segmentf46c30&>(a_capsule.unk24);

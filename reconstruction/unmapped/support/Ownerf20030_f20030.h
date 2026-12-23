@@ -73,7 +73,8 @@ class Ownerf20030
 {
 public:
     // Adds a reference to the held object to the global list, unless there is no object or the list already
-    // holds one. Nothing is added when the list cannot take another element.
+    // holds one. The reference is copied into the slot whose index the array's add step returns, and nowhere when
+    // that step returns none; guess: that is when the list cannot grow.
     void Functionf20030();  // compared: 0xf20030
 
     // Removes the first reference to the held object from the global list; the last reference of the list takes
