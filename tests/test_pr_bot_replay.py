@@ -2253,7 +2253,7 @@ class DryRunTests(Replay):
         spend, moved = pr_bot.WouldSpend('review'), pr_bot.HeadMoved('head changed')
         failures, ran, out = self.timed_replay({n: spend for n in range(1, 11)}, 8)
         self.assertEqual((failures, ran), (0, [1, 2, 3, 4]))
-        self.assertIn('stopping after 4 of 10 PR(s), 4 tested, 0 failed', out)
+        self.assertIn('stopping after 4 of 10 PR(s), 4 tested, 0 failed, 0 with a saved bot error left out', out)
         # Fast enough: every PR is run.
         self.assertEqual(self.timed_replay({n: spend for n in range(1, 11)}, 2)[1], list(range(1, 11)))
         # Three PRs must have run; a skipped one says nothing.
@@ -2268,9 +2268,15 @@ class DryRunTests(Replay):
         # A failure is never cut short into a pass, and is reported before the deploy's limit drops it.
         failures, ran, _ = self.timed_replay({1: spend, 2: AttributeError('broken'), 3: spend, 4: spend, 5: spend}, 20)
         self.assertEqual((failures, ran), (1, [1, 2]))
-        # Heads on which a bot failed before come first, and all of them are run.
-        failures, ran, _ = self.timed_replay({n: spend for n in range(1, 10)}, 20, errors=(4, 6, 8, 9))
+        # Heads on which a bot failed before come first, and run past the half.
+        failures, ran, _ = self.timed_replay({n: spend for n in range(1, 10)}, 20, errors=(4, 6))
+        self.assertEqual((failures, ran), (0, [4, 6, 1]))
+        failures, ran, _ = self.timed_replay({n: spend for n in range(1, 10)}, 11, errors=(4, 6, 8, 9))
         self.assertEqual((failures, ran), (0, [4, 6, 8, 9]))
+        # Many of them must not bring the timeout back.
+        failures, ran, out = self.timed_replay({n: spend for n in range(1, 13)}, 7, errors=range(1, 13))
+        self.assertEqual((failures, ran), (0, [1, 2, 3, 4, 5, 6, 7]))
+        self.assertIn('5 with a saved bot error left out', out)
         # A full dry run by hand has no limit.
         self.assertEqual(self.timed_replay({n: spend for n in range(1, 6)}, 20, sample_limit=None)[1], [1, 2, 3, 4, 5])
 

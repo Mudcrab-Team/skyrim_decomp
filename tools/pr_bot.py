@@ -9344,7 +9344,8 @@ def dry_run_open_prs(bot, seed=None, sample_limit=None):
     Every skip is temporary, so that last case also sets `bot.replay_ran_nothing`: the deploy tries again later.
 
     A sampled replay runs the heads with a saved bot error first. Once half of the deploy's time limit is gone it
-    starts no further PR if those are done and the candidate did real work on REPLAY_MIN_PRS, or if one already failed.
+    starts no further PR if the candidate did real work on REPLAY_MIN_PRS, or if one already failed; saved-error heads
+    still run until three quarters.
     The deploy kills a replay at the limit and drops all its results, so a slow host with large PRs open could never
     take an update.
     """
@@ -9372,10 +9373,12 @@ def dry_run_open_prs(bot, seed=None, sample_limit=None):
     tested = 0  # PRs that say something about the candidate: not skipped, and more than a look at saved state
     ordered = sorted(outside_first(prs, bot.maintainers), key=lambda pr: not pr.get('saved_error'))
     for done, pr in enumerate(ordered):
-        enough = failures or (tested >= REPLAY_MIN_PRS and not pr.get('saved_error'))
-        if budget is not None and enough and time.monotonic() - began >= budget:
-            print(f'{stamp()} dry run: half of the time limit is gone; stopping after {done} of {len(prs)} PR(s), '
-                  f'{tested} tested, {failures} failed', flush=True)
+        spent = time.monotonic() - began
+        if budget is not None and spent >= budget and (failures or tested >= REPLAY_MIN_PRS and (
+                not pr.get('saved_error') or spent >= 1.5 * budget)):
+            left = sum(bool(pr.get('saved_error')) for pr in ordered[done:])
+            print(f'{stamp()} dry run: {spent / 60:.0f} min gone; stopping after {done} of {len(prs)} PR(s), '
+                  f'{tested} tested, {failures} failed, {left} with a saved bot error left out', flush=True)
             break
         try:
             result = bot.process(pr)
