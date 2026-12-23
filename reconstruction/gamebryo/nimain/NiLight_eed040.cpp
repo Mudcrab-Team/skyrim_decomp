@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast.json
-// The fast floating-point recipe follows the matched twin: each compare has one jump and no parity check for NaN.
+// The recipe is the one of the matched twin 0xeef7f0.
 // 0xeed040 NiLight_eed040::IsEqual
 // CI hash: 0xeed040 ?IsEqual@NiLight_eed040@@UEAA_NPEAVNiObject@@@Z
 // Adapted bodies: the compared body, from its twin 0xeef7f0 (reconstruction/gamebryo/nimain/NiCamera_eef7f0.cpp)

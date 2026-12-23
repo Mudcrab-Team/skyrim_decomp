@@ -1,7 +1,7 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; sibling-build symbol names; the pinned image listing; through AutoMemContext.h and the audio headers, sibling decompilation code and run-time type information).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BSNullImplAudio_cd6180, BSNullImplGameSound_cd6180, BSNullImplGameSound_cd6180::BSNullImplGameSound_cd6180, SoundInit, kSoundContext, a_init, a_size, unk0C8: GUESS(low) STANDIN
+// BSNullImplAudio_cd6180, BSNullImplGameSound_cd6180, BSNullImplGameSound_cd6180::BSNullImplGameSound_cd6180, SoundInit, kSoundContext, a_init, a_size: GUESS(low) STANDIN
 // BSNullImplAudio_cd6180::GetGameSound: SYMBOLS(tesv-2013-map)
 // BSNullImplAudio: from BSNullImplAudio_cd6310.h, labelled there
 // BSNullImplGameSound, BSGameSound: from BSNullImplGameSound_cd6a20.h, labelled there

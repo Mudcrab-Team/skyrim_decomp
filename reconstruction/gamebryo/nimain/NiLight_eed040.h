@@ -1,7 +1,7 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; sibling-build symbol names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// NiLight_eed040, unk0F8, unk13C, light: GUESS(low) STANDIN
+// NiLight_eed040, unk0F8, light: GUESS(low) STANDIN
 // NiLight_eed040::IsEqual: SYMBOLS(tesv-2013-map)
 // ambient, diffuse, radius, fade, NiColor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiAVObject, NiObject: from NiAVObject_ee0810.h, labelled there

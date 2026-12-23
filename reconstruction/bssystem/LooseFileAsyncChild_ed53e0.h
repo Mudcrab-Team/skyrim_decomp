@@ -1,10 +1,10 @@
 // Source exposure: mixed (community declarations; the executable's run-time type information; CrashLogger PDB names, through the included header; sibling-build symbol names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// LooseFileAsyncChild_ed53e0, ToStreamError: GUESS(low) STANDIN
+// LooseFileAsyncChild_ed53e0: GUESS(low) STANDIN
 // LooseFileAsyncChild_ed53e0::DoTruncate: SYMBOLS(tesv-2013-map)
 // LooseFileAsyncChild_ed5730: from LooseFileAsyncChild_ed5730.h, labelled there
-// a_size, a_result: GUESS(low)
+// a_size: GUESS(low)
 #pragma once
 
 #include <cstdint>
