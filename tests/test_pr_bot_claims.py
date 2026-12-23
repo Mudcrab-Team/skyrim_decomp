@@ -294,8 +294,8 @@ class PrClaimTests(unittest.TestCase):
 
     def test_a_head_the_author_goes_back_to_gets_its_status_once_the_worker_is_done(self):
         rejected, other = 'a' * 40, 'b' * 40
-        row = dict(self.row(1), headRefOid=other)
-        ticks, during, started, release = [], [], threading.Event(), threading.Event()
+        row = dict(self.row(1), headRefOid=rejected)
+        ticks, during, audited, started, release = [], [], [], threading.Event(), threading.Event()
         with tempfile.TemporaryDirectory() as path:
             bot = self.claim_bot(path, [row])
             state = pr_bot.State(bot.work / 'state', 1, rejected)
@@ -312,17 +312,43 @@ class PrClaimTests(unittest.TestCase):
 
             def sleep(_):
                 ticks.append(1)
+                if len(ticks) == 1:  # the status was read once and is right; now the author pushes
+                    audited.extend(bot.notice_audited)
+                    row['headRefOid'] = other
+                    return
                 started.wait(5)
                 row['headRefOid'] = rejected
-                if len(ticks) == 3:
+                if len(ticks) == 4:
                     during.append(bot.comments[-1]['body'])
                     release.set()
                 time.sleep(0.05)
             with contextlib.redirect_stdout(io.StringIO()):
-                pr_bot.poll(bot, 0, workers=1, sleep=sleep, rounds=8)
+                pr_bot.poll(bot, 0, workers=1, sleep=sleep, rounds=9)
+        self.assertEqual(audited, [(1, rejected)])
         self.assertIn('earlier version (aaaaaaaa)', during[0])  # not written under the worker's claim
         self.assertIn('Bot status for head aaaaaaaa', bot.comments[-1]['body'])
         self.assertIn('wrong header', bot.comments[-1]['body'])
+        self.assertEqual(self.api.assignees[1], set())
+
+    def test_a_status_that_cannot_be_written_does_not_hold_up_the_other_prs(self):
+        rows = [self.row(1), self.row(2)]
+        seen, tries = [], []
+        with tempfile.TemporaryDirectory() as path:
+            bot = self.claim_bot(path, rows)
+            state = pr_bot.State(bot.work / 'state', 1, rows[0]['headRefOid'])
+            state.set('rejection', 'wrong header')
+            state.set('rejected', dict(reason='header', code=bot.code_sha))
+            bot.warm = lambda pr: None
+            bot.attempt = lambda pr: seen.append(pr['number'])
+
+            def say(number, body, create=True):
+                tries.append(number)
+                raise pr_bot.GhFailure('gh failed: HTTP 422', 'client')
+            bot.say = say
+            with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+                pr_bot.poll(bot, 0, workers=1, sleep=lambda _: time.sleep(0.02), rounds=4)
+        self.assertIn(2, seen)
+        self.assertEqual(tries, [1])
         self.assertEqual(self.api.assignees[1], set())
 
 
