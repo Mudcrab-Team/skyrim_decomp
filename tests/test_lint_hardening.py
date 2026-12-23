@@ -147,7 +147,9 @@ class LintSiblingTests(unittest.TestCase):
 
     def test_f4_library_folders_cannot_be_cited_as_cc0(self):
         for path, refused in (('src/vs2010/a.cpp', True), ('src/vs2008/a.cpp', True),
-                              ('src/third_party/zlib-1.2.7/zlib.h', True), ('src/f4staging/a.cpp', False)):
+                              ('src/third_party/zlib-1.2.7/zlib.h', True), ('src//vs2010/a.c', True),
+                              ('src/./vs2010/a.c', True), ('src/VS2010/a.c', True), ('src/vs2010./a.c', True),
+                              ('src/f4staging/a.cpp', False), ('src/f4global/vs2010/a.cpp', False)):
             with self.subTest(path=path):
                 header = f'// Sibling source: momusdigital/f4_decomp@ac7151ed {path}:3\n'
                 problems = self.lint(header + HEAD + 'struct Thing {};\n')

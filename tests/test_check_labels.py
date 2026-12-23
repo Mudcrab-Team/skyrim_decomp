@@ -320,6 +320,13 @@ public:
         findings = self.run_sibling(header.replace('91e1b6e8', 'abcdef12'), cite.replace('91e1b6e8', 'abcdef12'))
         self.assertTrue(any('moved.cpp' in f or 'checkout of' in f for f in findings), findings)
 
+    def test_a_guess_label_does_not_skip_the_evidence_check(self):
+        c = self.root / 'reconstruction/area/Gadget.cpp'
+        c.write_text('// Labels: v2\n// RVA 0x5000, 12 bytes (Run).\n// Evidence: findings/gone.md.\n'
+                     '// Zork::blah: GUESS\nint Run() { return 1; }\n')
+        findings = check_labels.check([c], self.checkouts, root=self.root, siblings={})
+        self.assertTrue(any('findings/gone.md' in f for f in findings), findings)
+
     def test_build_list_split_over_a_folder_is_read(self):
         siblings, _rev = self.sibling()
         fnv = Path(siblings['momusdigital/fnv_decomp'])
