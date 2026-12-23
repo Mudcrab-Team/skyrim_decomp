@@ -6,7 +6,7 @@
 // BGSBtrDB, BGSTerrainChunk, BGSTerrainVisibilityDataDB, BGSTerrainVisibilityData, BShkbHkxDB, DBData, BSModelDB, BSTextureDB, ScaleformFile, FileData: EXE_RTTI
 // NiPointer, NiNode, NiTexture, BSTSmartPointer, BSTSmartPointerIntrusiveRefCount: EXE_RTTI
 // StreamBase, DoOpen, DoClose, DoGetKey: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// EntryQueue, PopFront, SortByStreamKey, StreamKey, CompareStreams, EntryOf, EntryType, Resource, EntryQueueRing, NextQueue, ReleaseEntry, ReleaseFromOneQueue, ReleaseEntries: GUESS(low) STANDIN
+// EntryQueue, PopFront, SortByStreamKey, StreamKey, CompareStreams, EntryOf, EntryType, Resource, EntryQueueRing, NextQueue, ReleaseEntry, ReleaseFromOneQueue, ReleaseEntries, queue: GUESS(low) STANDIN
 // uiLock, pHead, ppTail, pNext, pStream, queues, uiTurn, loadQueues, releaseQueues, kReleaseQueues, unk00, unk08, unk28, unk40: GUESS(low) STANDIN
 // a_all, a_arg, a_entry, a_index, a_list, a_other, a_queue, bPopped, pEntry, pFirst, pLeft, pRight, pSorted, pTaken, ppLast, uiAhead, uiFollowing, uiKey, uiLeft, uiMerges, uiOtherKey, uiQueue, uiRight, uiRun, E, T, Args, Count, Traits, DB: GUESS(low) STANDIN
 #pragma once
@@ -124,7 +124,7 @@ namespace BSResource
 
                 while (uiLeft != 0 || (uiRight != 0 && pRight)) {
                     E* pTaken;
-                    // NOTE: original probably tests this unsigned count with <= 0, which means zero: inferred, since the compared sort differs with == 0.
+                    // guess: the count is unsigned, so <= 0 means zero here; == 0 and other spellings of the test give another code shape.
                     if (uiLeft <= 0) {
                         pTaken = pRight;
                         pRight = pRight->pNext;
@@ -192,7 +192,7 @@ namespace BSResource
         // What a load needs besides the file.
         struct CArgs;
         using EntryType = Entry<typename Traits::Resource, CArgs>;
-        static constexpr std::uint32_t kReleaseQueues = Traits::kReleaseQueues;
+        using DBTraits = Traits;
 
         std::uint8_t unk00[0x40];  // 00
     };
@@ -220,9 +220,9 @@ namespace BSResource
             }
         }
 
-        std::uint8_t                                      unk40[0x20];    // 040
-        EntryQueueRing<EntryType, 8>                      loadQueues;     // 060
-        EntryQueueRing<EntryType, Traits::kReleaseQueues> releaseQueues;  // 128
+        std::uint8_t                                                unk40[0x20];    // 040
+        EntryQueueRing<EntryType, 8>                                loadQueues;     // 060
+        EntryQueueRing<EntryType, Traits::DBTraits::kReleaseQueues> releaseQueues;  // 128
     };
 
     // The interface of all databases.
@@ -245,8 +245,7 @@ namespace BSResource
     };
 }
 
-// The databases and the resource each one keeps. kReleaseQueues is only checked by a compared function for the eight
-// databases of EntryDB_246390.cpp; for the others it is unverified, and their compared functions do not use it.
+// The databases and the resource each one keeps. A database without kReleaseQueues has no compared function that needs it.
 class LipSynchAnim;
 namespace LipSynchAnimDB
 {
@@ -265,7 +264,6 @@ namespace BSFaceGenDB
         struct DBTraits
         {
             using Resource = BSTSmartPointer<CoordData, BSTSmartPointerIntrusiveRefCount>;
-            static constexpr std::uint32_t kReleaseQueues = 2;
         };
     }
 
@@ -316,7 +314,6 @@ namespace BGSTerrainVisibilityDataDB
     struct DBTraits
     {
         using Resource = BGSTerrainVisibilityData*;
-        static constexpr std::uint32_t kReleaseQueues = 16;
     };
 }
 
@@ -346,7 +343,6 @@ namespace BSTextureDB
     struct DBTraits
     {
         using Resource = NiPointer<NiTexture>;
-        static constexpr std::uint32_t kReleaseQueues = 32;
     };
 }
 

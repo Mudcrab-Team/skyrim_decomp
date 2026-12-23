@@ -1,5 +1,5 @@
 // Source exposure: mixed (community headers; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below.
+// Code origin: original reconstruction from the pinned image listing; names as labelled in the header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x14dc2e0 ScrapTableOwner::ScrapTableOwner
 // CI hash: 0x14dc2e0 ??0?$ScrapTableOwner@UTag14dc2e0@@@@QEAA@XZ

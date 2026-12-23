@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below.
+// Code origin: original reconstruction from the pinned image listing; names as labelled in the header.
 // SPDX-License-Identifier: CC0-1.0
 // 0x85e2d0 AutoRegisterPathBuilderFactory::Build
 // CI hash: 0x85e2d0 ?Build@?$AutoRegisterPathBuilderFactory@V?$CombatPathingRequestGeneric@VCombatPathingGoalPolicyFindTargetLocation@@VCombatPathingSearchPolicyStandard@@@@VCombatPathingRequestBuilder@@@@UEAA_NAEBV?$RequestPtr@VPathingRequest@@@@VPathingSolutionPtr@@@Z

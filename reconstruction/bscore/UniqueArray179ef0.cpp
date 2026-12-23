@@ -1,5 +1,5 @@
 // Source exposure: mixed (sibling game-code names, through a matched unit; the pinned image listing and its run-time type information; community headers).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below.
+// Code origin: original reconstruction from the pinned image listing; names as labelled in the header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x179ef0 UniqueArray179ef0::AddUnique
 // CI hash: 0x179ef0 ?AddUnique@?$UniqueArray179ef0@PEAVObject179ef0@@VBSTArrayHeapAllocator@@@@QEAAIAEBQEAVObject179ef0@@@Z

@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; community declarations; CrashLogger PDB names).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below.
+// Code origin: original reconstruction from the pinned image listing; names as labelled in the header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0xdb89d0 GASAsBroadcasterProto::GASAsBroadcasterProto
 // CI hash: 0xdb89d0 ??0GASAsBroadcasterProto@@QEAA@PEAVGASStringContext@@PEAVGASObject@@AEBVGASFunctionRef@@@Z

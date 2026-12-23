@@ -7,6 +7,7 @@
 
 #include "hkpBreakableConstraintData_b76750.h"
 
+// Partial view: only the members up to the atoms are declared; later ones may exist.
 class hkpPoweredChainData : public hkpConstraintData
 {
 public:

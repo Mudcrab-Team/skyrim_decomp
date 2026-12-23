@@ -1,5 +1,5 @@
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below.
+// Source exposure: mixed (the pinned image listing; the shared MemoryManager header with its community declarations).
+// Code origin: original reconstruction from the pinned image listing; names as labelled in the header.
 // SPDX-License-Identifier: CC0-1.0
 // 0x9b0600 RegistrationTable9b0600::Clear
 // CI hash: 0x9b0600 ?Clear@?$RegistrationTable9b0600@URegistration9b0600@@@@QEAAXP6AXAEA_KAEAPEAURegistration9b0600@@@Z_N@Z

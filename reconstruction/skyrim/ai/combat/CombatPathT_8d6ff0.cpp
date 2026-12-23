@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below.
+// Code origin: original reconstruction from the pinned image listing; names as labelled in the header.
 // SPDX-License-Identifier: CC0-1.0
 // 0x8d6ff0 CombatPathT::GetClassType
 // CI hash: 0x8d6ff0 ?GetClassType@?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyFindCover@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationNone@@@@UEBAIXZ

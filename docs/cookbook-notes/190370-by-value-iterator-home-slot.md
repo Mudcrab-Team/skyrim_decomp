@@ -26,4 +26,4 @@ std::uint32_t IndexOf(Iterator a_where) const;   // inlined, by value
 Iterator Erase(const Iterator& a_where) { const std::uint32_t index = IndexOf(a_where); ... }
 ```
 
-The temporary for the by-value copy is optimised away but keeps its slot. The copy constructor and the destructor are inferred from that slot only; they do nothing the compiler would not do. Note 320c80 names 0x391170 as another function with this prologue.
+The temporary for the by-value copy is optimised away but keeps its slot. The copy constructor and the destructor are inferred from that slot; `BSTArrayIterator` in the merged `ShadowSceneNode_R5A.h` declares both as well. They do nothing the compiler would not do. Note 320c80 names 0x391170 as another function with this prologue.

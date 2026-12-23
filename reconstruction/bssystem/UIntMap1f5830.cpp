@@ -1,5 +1,5 @@
 // Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below.
+// Code origin: original reconstruction from the pinned image listing; names as labelled in the header.
 // SPDX-License-Identifier: CC0-1.0
 // 0x1f5830 UIntMap1f5830::Find
 // CI hash: 0x1f5830 ?Find@?$UIntMap1f5830@UTag1f5830@@@@QEBA_NAEB_KPEA_K@Z

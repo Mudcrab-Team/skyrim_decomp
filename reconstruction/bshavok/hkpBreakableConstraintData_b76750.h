@@ -46,6 +46,7 @@ public:
     std::uint64_t userData;  // 10
 };
 
+// Partial view: only the members up to the atoms are declared; later ones may exist.
 class hkpBreakableConstraintData : public hkpConstraintData
 {
 public:

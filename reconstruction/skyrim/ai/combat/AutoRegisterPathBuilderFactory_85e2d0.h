@@ -113,7 +113,7 @@ template <class GoalPolicy, class SearchPolicy>
 class CombatPathingRequestGeneric : public PathingRequest
 {
 public:
-    static std::uint32_t TypeId();
+    static std::uint32_t TypeId();  // each request class has its own
 };
 
 // Builds the path for every kind of combat request.

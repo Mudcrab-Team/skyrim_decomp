@@ -34,7 +34,7 @@ void BSResource::EntryDB<Traits>::ReleaseEntries(bool a_all)
     }
 }
 
-// The eight databases with two release queues; the body is in the template.
+// The compared databases, each with two release queues; the body is in the template.
 template void BSResource::EntryDB<LipSynchAnimDB::DBTraits>::ReleaseEntries(bool);
 template void BSResource::EntryDB<BSFaceGenDB::TRI::DBTraits>::ReleaseEntries(bool);
 template void BSResource::EntryDB<BGSBtoDB::DBTraits>::ReleaseEntries(bool);

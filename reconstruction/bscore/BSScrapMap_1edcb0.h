@@ -5,6 +5,7 @@
 // NiTMapItem, next, first, second, NiTMapBase::clear, NiTMapBase::hash_function, NiTMapBase::key_eq, NiTMapBase::assign_value, NiTMapBase::clear_value, NiTMapBase::malloc_value, NiTMapBase::free_value, NiTMapBase::_capacity, NiTMapBase::_data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ScrapHeap, a_mem: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ScrapHeap::Deallocate: CRASHLOGGER_PDB(59818@2026.10.24)
+// Key, T, a_key, a_lhs, a_rhs, a_value, a_mapped, item, old, i: GUESS(low)
 // BSUntypedPointerHandle::value, NiTMapBucket, head, _size, _heap: GUESS(low)
 #pragma once
 
@@ -43,7 +44,7 @@ struct NiTMapItem
 {
     NiTMapItem* next;  // 00
     Key         first;  // 08
-    T           second;  // 10
+    T           second;  // 10, or 0C when the key and the value are 4 bytes wide or less
 };
 
 // The head of one bucket's list. Bucket arrays of plain maps live on the game heap.

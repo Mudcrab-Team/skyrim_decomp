@@ -7,7 +7,7 @@
 // Entry, EntryDBBase: STANDIN EXE_RTTI
 // name, ctrl, userData, next, stream, data: STANDIN COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // REntryCache, table, tableSize, tombstoneCount, active, misses, cache, rootLocation: STANDIN COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0); the two templates take a tag instead of the engine's traits
-// StreamPtr, TryExchange, FileKey, SpinBackoff, Pause, tries, AllocateTable, FreeTable, EntryT, Find, FindOrCreate, FindSlot, Tombstone, tombstone, Insert, Rehash: GUESS(low) STANDIN
+// StreamPtr, TryExchange, FileKey, SpinBackoff, Pause, tries, AllocateTable, FreeTable, EntryT, Find, FindOrCreate, FindSlot, Tombstone, tombstone, Insert, Rehash, backoff: GUESS(low) STANDIN
 // UnlockForWrite, UnlockForRead, hits, kReaderMask, kWriter, LocationCursor, LockedLocationCursor, OpenStream, cursor, lock, BeginLoad, Acquire: GUESS(low) STANDIN
 // kStateNew, kStateOpening, kStateLoading, kStateLoaded, kStateFailed, kStateReleased, kStateChanging, kStateMask, kUseCountMask: GUESS(low) STANDIN; the meaning of each state is inferred from its use
 // ptr, held, old, object, stored, previous, expected, desired, current, found, searched, slot, entry, mask, index, remaining: GUESS(low) STANDIN
@@ -16,7 +16,7 @@
 // StreamBase::unk0C, EntryDBBase::unk00: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // LocationCursor::unk00, EntryDBBase::unk60: GUESS(low)
 // entry, locations, location, state: GUESS(low) STANDIN; the locals of Acquire
-// The queue side of Entry, EntryDBBase and StreamBase is in EntryDB_246390.h; both are partial views that no unit uses together.
+// The queue side of Entry, EntryDBBase and StreamBase is in EntryDB_246390.h, which also declares BSTSmartPointer with two parameters, as the run-time type information spells it; both are partial views that no unit uses together.
 #pragma once
 
 #include <cstddef>
@@ -317,6 +317,7 @@ namespace BSResource
         EntryT* FindOrCreate(const ID& a_name);
 
         // The slot of a_name, or the one a new entry of that name would take.
+        // Each instance has its own.
         EntryT** FindSlot(const ID& a_name, EntryT* a_tombstone);
 
         // Marks the slot of an entry that was removed.
@@ -363,6 +364,7 @@ namespace BSResource
         std::uint32_t   misses;          // 18
         long            ctrl;            // 1C, the lock word
 
+        // Each instance has its own.
         static std::uint32_t tombstone;
     };
 

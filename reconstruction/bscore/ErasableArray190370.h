@@ -32,7 +32,8 @@ public:
         {
         }
 
-        // The copy constructor and the destructor are a guess: they explain the room kept for a copy passed by value.
+        // The copy constructor and the destructor are a guess: they explain the room kept for a copy passed by value, and
+        // the merged BSTArrayIterator named above declares both as well.
         Iterator(const Iterator& a_other) :
             item(a_other.item)
         {
