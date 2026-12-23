@@ -10,7 +10,7 @@
 
 #include "OwnedOperation_1422230.h"
 
-// guess: an operation with a part that is told the owner before the operation itself takes it. Its table is at 0x1b1e0f0.
+// guess: an operation with a part that is told the owner before the operation itself takes it.
 class Owner1470d30 : public Operation
 {
 public:

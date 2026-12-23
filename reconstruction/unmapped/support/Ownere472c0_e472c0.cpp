@@ -3,8 +3,8 @@
 // Code origin: original, from the pinned image listing.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0xe472c0 Ownere472c0::Ownere472c0
-// CI hash: 0xe472c0 ??0Ownere472c0@@QEAA@XZ
 // Adapted bodies: none.
+// CI hash: 0xe472c0 ??0Ownere472c0@@QEAA@XZ
 #include "Ownere472c0_e472c0.h"
 
 // Starts with every member zero or null, apart from unk30 and the run index in the iterator, which are -1, and unk100,

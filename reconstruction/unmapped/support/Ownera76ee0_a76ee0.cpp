@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // 0xa76ee0 Ownera76ee0::Finda76ee0
-// CI hash: 0xa76ee0 ?Finda76ee0@Ownera76ee0@@SAPEAUEntrya76ee0@@PEBDAEBUEntriesa76ee0@@@Z
 // Adapted bodies: none.
+// CI hash: 0xa76ee0 ?Finda76ee0@Ownera76ee0@@SAPEAUEntrya76ee0@@PEBDAEBUEntriesa76ee0@@@Z
 #include "Ownera76ee0_a76ee0.h"
 
 #include <cstring>

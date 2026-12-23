@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; through bshavok/hkBool.h, CrashLogger PDB layouts and sibling declarations of fnv_decomp and f3_decomp).
+// Source exposure: mixed (the pinned image listing; the name hkBool from the included bshavok/hkBool.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // hkBool: from bshavok/hkBool.h, labelled there

@@ -1,9 +1,9 @@
-// Source exposure: mixed (the pinned image listing; through bshavok/hkBool.h, CrashLogger PDB layouts and sibling declarations of fnv_decomp and f3_decomp).
+// Source exposure: mixed (the pinned image listing; the name hkBool from the included bshavok/hkBool.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // 0x10a20d0 Owner10a20d0::Initialise
-// CI hash: 0x10a20d0 ?Initialise@Owner10a20d0@@QEAAXH@Z
 // Adapted bodies: none.
+// CI hash: 0x10a20d0 ?Initialise@Owner10a20d0@@QEAAXH@Z
 #include "Owner10a20d0_10a20d0.h"
 
 // Sets every member to its default, then changes some of them when the preset is 1, 2 or 3; any other preset leaves

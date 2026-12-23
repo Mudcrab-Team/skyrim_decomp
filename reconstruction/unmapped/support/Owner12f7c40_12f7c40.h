@@ -23,8 +23,7 @@
 class Callable12f7c40;
 class Object12f7c40;
 
-// guess: a function object of the library, which keeps a callable in place when it is small enough. The merged
-// Callback.h has it as FunctionImpl, a template over the call's parameters, which are not known here.
+// guess: a function object of the library, which keeps a callable in place when it is small enough.
 struct Function12f7c40
 {
     bnet::UniquePtr<Callable12f7c40> callable;   // 00
@@ -47,12 +46,11 @@ using Map12f7c40 = std::map<std::uint64_t, std::shared_ptr<void>, std::less<std:
     bnet::impl::StdAllocator<std::pair<const std::uint64_t, std::shared_ptr<void>>>>;
 static_assert(sizeof(Map12f7c40) == 0x10, "Map12f7c40 size");
 
-// guess: an object that a bnet::UniquePtr owns, with Delete as the function that releases it. The function at 0x12f7fc0
-// does the same, and the merged Obj12f7ac0 keeps that one beside a pointer.
+// guess: an object that a bnet::UniquePtr owns, with Delete as the function that releases it.
 class Owner12f7c40
 {
 public:
-    // Destroys the object and gives its memory back when the program has set both hooks. Does nothing for null.
+    // Destroys the object, then gives its memory back if the program has set both hooks. Does nothing for null.
     static void Delete(Owner12f7c40* a_object);  // compared: 0x12f7c40
 
     Function12f7c40 function00;                 // 0000
