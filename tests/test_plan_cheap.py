@@ -66,9 +66,13 @@ class PlanTests(unittest.TestCase):
         self.assertEqual(ep.area_for('NiCullingProcess', classes), 'netimmerse')
 
     def test_library_classes_are_planned_like_the_games_own(self):
-        classes = {'hkpWorld': cls([], area='havok'), 'GFxLoader': cls([], area='scaleform')}
-        for name in classes:
-            self.assertIsNone(ep.table_eligibility(row(1, name), classes, set()), name)
+        folders = {'hkpWorld': 'bshavok', 'hkbNode': 'bshavok', 'hkaiPath': 'bshavok', 'hkArray': 'bshavok',
+                   'GFxLoader': 'thirdparty/scaleform', 'GASObject': 'thirdparty/scaleform'}
+        for name, folder in folders.items():
+            area = 'havok' if name.startswith('hk') else 'scaleform'
+            self.assertEqual(ep.area_for(name), area, name)
+            self.assertIsNone(ep.table_eligibility(row(1, name), {name: cls([], area=area)}, set()), name)
+            self.assertEqual(ep.unit_paths.unit_dir(name), folder, name)
 
     def test_long_names_remain_distinct_through_planning(self):
         names = ['TES' + 'LongClassName' * 5 + suffix for suffix in ('Alpha', 'Beta')]

@@ -217,8 +217,8 @@ no model effort; none of them shortens the large functions, where only technique
    members are accepted under the existing rule, with the Reviewer pass taken per batch on the
    pattern plus a random sample, as `docs/verification.md` already permits.
 4. **Scope accounting:** progress in bytes; one unit is a function with its funclets; separate
-   denominators for ordinary game code, generated initializer and teardown code, and excluded
-   middleware; import the 1,446 initializers missing from the inventory source; no percentage
+   denominators for ordinary game code, generated initializer and teardown code, and library
+   code; import the 1,446 initializers missing from the inventory source; no percentage
    until middleware is classified better than by neighbourhood.
 5. **Cost accounting:** report tokens per accepted byte and per stage; charge a pattern's cost to
    all members of its cluster; record stamped members as a separate profile so projections do not

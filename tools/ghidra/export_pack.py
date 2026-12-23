@@ -1757,6 +1757,8 @@ def regression_symbols(shared, build_id, root=None):
 
 
 AREA_PREFIXES = (('Ni', 'netimmerse'), ('BS', 'bsengine'), ('TES', 'forms'), ('BGS', 'forms'))
+# hk, hkp, hkb, hkai, hknp and so on; the unit's folder comes from unit_paths.unit_dir.
+LIBRARY_PREFIXES = ((re.compile(r'hk[a-z]{0,3}[A-Z]'), 'havok'), (re.compile(r'(?:GFx|GAS)[A-Z]'), 'scaleform'))
 ACTOR_CLASSES = {'Actor', 'Character', 'PlayerCharacter'}
 
 
@@ -1767,10 +1769,13 @@ def area_for(cls, classes=None):
     for prefix, area in AREA_PREFIXES:
         if cls.startswith(prefix) and cls[len(prefix):len(prefix) + 1].isupper():
             return area
+    for pattern, area in LIBRARY_PREFIXES:
+        if pattern.match(cls):
+            return area
     if cls.endswith('Process'):
         return 'actors'
     area = (classes or {}).get(cls, {}).get('area')
-    if area in ('magic', 'forms', 'actors', 'havok', 'scaleform'):
+    if area in ('magic', 'forms', 'actors'):
         return area
     return None
 
