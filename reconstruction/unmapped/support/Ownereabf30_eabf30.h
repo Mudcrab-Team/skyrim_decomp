@@ -15,7 +15,7 @@ struct RunEabf30
     std::uint32_t start;   // 00
     std::uint32_t length;  // 04
 };
-static_assert(sizeof(RunEabf30) == 0x08, "RunEabf30 size");
+static_assert(sizeof(RunEabf30) == 8, "RunEabf30 size");
 
 // One cell: two 16-bit values.
 struct CellEabf30
@@ -23,7 +23,7 @@ struct CellEabf30
     std::uint16_t first;   // 00
     std::uint16_t second;  // 02
 };
-static_assert(sizeof(CellEabf30) == 0x04, "CellEabf30 size");
+static_assert(sizeof(CellEabf30) == 4, "CellEabf30 size");
 
 class Ownereabf30
 {

@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; bscore/BSSmallBlockAllocator.h, which draws on CommonLibSSE-NG).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
-// Ownerce9270, Ownerce9270::AddBlockPage, Ownerce9270::kBlockAreaSize, Ownerce9270::kBlockAreaHeaders, Ownerce9270::kPageBytes, a_pool, a_page, chain, count, blockSize, remaining, cursor, block: GUESS(low); a static member stands in for the unknown owner, the constants are named for their use
+// Ownerce9270, Ownerce9270::AddBlockPage, Ownerce9270::kBlockAreaSize, Ownerce9270::kBlockAreaHeaders, Ownerce9270::kPageBytes, a_pool, a_page, chain, count, blockSize, remaining, cursor, block: GUESS(low) STANDIN; a static member stands in for the unknown owner, the constants are named for their use
 // BSSmallBlockAllocatorUtil::Pool, BSSmallBlockAllocatorUtil::BlockPage, BSSmallBlockAllocatorUtil::FreeBlock, pageList, currAlloc, totalFreeBlocks, totalAllocatedBlocks, totalBytes, elementSize, left, right, blocks, totalElem, freeElem, next: from bscore/BSSmallBlockAllocator.h, labelled there
 #pragma once
 
@@ -14,11 +14,11 @@ class Ownerce9270
 {
 public:
     // Size of the block area that ends where a page header begins.
-    static constexpr std::uint32_t kBlockAreaSize = 0x1FE0;
+    static constexpr std::uint32_t kBlockAreaSize = 8160;
     // The block area measured in page headers (one BlockPage each).
-    static constexpr std::ptrdiff_t kBlockAreaHeaders = 0xFF;
+    static constexpr std::ptrdiff_t kBlockAreaHeaders = 255;
     // Amount added to the pool's byte total for one page.
-    static constexpr std::uint32_t kPageBytes = 0x2000;
+    static constexpr std::uint32_t kPageBytes = 8192;
     static_assert(kBlockAreaHeaders * sizeof(BSSmallBlockAllocatorUtil::BlockPage) == kBlockAreaSize, "block area size");
 
     // Sets the page's links to null, then cuts the block area in front of the page header into blocks of the
