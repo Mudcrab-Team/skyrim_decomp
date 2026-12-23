@@ -1887,8 +1887,22 @@ def source_clone_dir(ctx, rel):
     return ctx.shared_local.joinpath(*parts[1:])
 
 
+def remove_clone(path):
+    """Delete a clone; git marks its object files read-only, which Windows refuses to delete as they are."""
+    def writable(function, name, _error):
+        try:
+            os.chmod(name, 0o700)
+            function(name)
+        except OSError:
+            pass  # what is left is a `.partial-` folder that no tool reads
+    shutil.rmtree(path, onerror=writable)
+
+
 def fetch_sources(ctx, sources=None):
-    """Shallow clones of the pinned community naming sources, for the label and origin checks."""
+    """Shallow clones of the pinned community naming sources, for the label and origin checks.
+
+    A first clone is made beside its place and moved there when it is complete: the checks take any folder
+    at that place for a clone, so a failed download must not leave an empty one."""
     done = []
     for repo, (rel, rev, _lic) in (COMMUNITY_SOURCES if sources is None else sources).items():
         dest = source_clone_dir(ctx, rel)
@@ -1896,13 +1910,25 @@ def fetch_sources(ctx, sources=None):
             head = git(ctx, 'rev-parse', 'HEAD', check=False, cwd=dest)
             if head == rev:
                 continue
-        dest.mkdir(parents=True, exist_ok=True)
-        for args in (['init', '-q'], ['fetch', '-q', '--depth', '1', f'https://github.com/{repo}.git', rev],
-                     ['-c', 'advice.detachedHead=false', 'checkout', '-q', 'FETCH_HEAD']):
-            proc = ctx.run(['git', *args], cwd=dest, capture_output=True, text=True)
-            if proc.returncode != 0:
-                raise Stop(NETWORK, f'cannot fetch {repo}@{rev[:7]}: {proc.stderr.strip()[:200]}',
-                           f'{ctx.cli} setup --yes   (retry when online)')
+        first = not dest.exists()
+        work = dest.with_name(f'{dest.name}.partial-{os.getpid()}') if first else dest
+        work.mkdir(parents=True, exist_ok=True)
+        try:
+            for args in (['init', '-q'], ['fetch', '-q', '--depth', '1', f'https://github.com/{repo}.git', rev],
+                         ['-c', 'advice.detachedHead=false', 'checkout', '-q', 'FETCH_HEAD']):
+                proc = ctx.run(['git', *args], cwd=work, capture_output=True, text=True)
+                if proc.returncode != 0:
+                    raise Stop(NETWORK, f'cannot fetch {repo}@{rev[:7]}: {proc.stderr.strip()[:200]}',
+                               f'{ctx.cli} setup --yes   (retry when online)')
+            if first:
+                try:
+                    work.rename(dest)
+                except OSError as exc:
+                    if not dest.is_dir():  # otherwise another run finished the same clone first
+                        raise Stop(FAILED, f'cannot move the clone of {repo} into place: {exc}') from None
+        finally:
+            if first and work.exists():
+                remove_clone(work)
         done.append(repo)
     return done
 
