@@ -306,6 +306,51 @@ def recipe_macro_problems(name, blob):
             for _ in [0] if any(re.match(r'\s*[/-](?:[DU]|u\s*\Z)', f) for f in flags)]
 
 
+# Lookup tables of an MIT library that a unit may define although they are lists of bytes (PROVENANCE.md, "Library
+# lookup tables"): SHA-256 of the initializer (`table_digest`) -> (repository, where its published source has it).
+# Computed from that source, never from the image. Add one in a tooling PR that a reviewer checks against the source.
+LIBRARY_TABLES = {
+    '3db0fcfa50fed17af480e607ed6acc48728c41d4bc6789cefe3afe550a3c00db':
+        ('microsoft/DirectXTex', 'DirectXTex/BC6HBC7.cpp at 8fe9c87d, g_aWeights3'),
+    'ab2a4d08c30d35ff8865ed7eb10300337cbef3a09f374024983321fae6373760':
+        ('microsoft/DirectXTex', 'DirectXTex/BC6HBC7.cpp at 8fe9c87d, g_aWeights4'),
+    '015315aaac86e2550e7c78482e0b771c3ca370bbad6105410bf39068422277c0':
+        ('microsoft/DirectXTex', 'DirectXTex/BC6HBC7.cpp at 8fe9c87d, g_aPartitionTable'),
+    '389cbffbc2f2d44105a74e8b7587b1f958fe572d2965989e1e5ffde739a0e281':
+        ('microsoft/DirectXTex', 'DirectXTex/BC6HBC7.cpp at 8fe9c87d, D3DX_BC6H::ms_aInfo'),
+    '8f7287d73745a625219f56e159c8a253af4cbceddb23418b108485404b940ae6':
+        ('microsoft/DirectXTex', 'DirectXTex/BC6HBC7.cpp at 8fe9c87d, D3DX_BC7::ms_aInfo'),
+}
+C_COMMENT = re.compile(r'/\*.*?\*/|//[^\n]*', re.S)
+TABLE_START = re.compile(r'=\s*\{')
+
+
+def table_digest(initializer):
+    """SHA-256 of a braced initializer without comments, white space and trailing commas."""
+    return hashlib.sha256(re.sub(r',(?=\})', '', re.sub(r'\s+', '', C_COMMENT.sub('', initializer))).encode()).hexdigest()
+
+
+def library_table_braces(text):
+    """The positions of every `{` in `text` that belongs to a table of LIBRARY_TABLES whose library the file labels."""
+    code = C_COMMENT.sub(lambda m: re.sub(r'[^\n]', ' ', m.group(0)), text)
+    ends, opened = {}, []
+    for brace in re.finditer(r'[{}]', code):
+        if brace.group(0) == '{':
+            opened.append(brace.start())
+        elif opened:
+            ends[opened.pop()] = brace.end()
+    out, done = set(), 0
+    for start in TABLE_START.finditer(code):
+        first = start.end() - 1
+        if first < done or first not in ends:  # inside the last initializer, or never closed
+            continue
+        done = ends[first]
+        known = LIBRARY_TABLES.get(table_digest(code[first:done]))
+        if known and f'COMMUNITY({known[0]}@' in text:
+            out |= {at for at in ends if first <= at < done}
+    return out
+
+
 def construct_problems(name, text):
     """Banned-construct findings for one file's spliced text."""
     problems = []
@@ -333,10 +378,15 @@ def construct_problems(name, text):
         if DEFINE_BANNED.search(m.group(1)):
             problems.append(f'{name}:{line_of(text, m.start())}: #define naming __declspec, a pragma operator, '
                             'assembly, __emit or a codegen-only __declspec argument is not allowed')
+    library_tables = None
     for m in BRACED.finditer(text):
         values = [literal_value(x.strip()) for x in m.group(1).split(',') if x.strip()]
         values = [v for v in values if v is not None]
         if len(values) >= 8 and all(v <= 0xFF for v in values):
+            if library_tables is None:
+                library_tables = library_table_braces(text)
+            if m.start() in library_tables:
+                continue
             problems.append(f'{name}:{line_of(text, m.start())}: braced list of 8+ byte-sized integer or '
                             'character literals (raw bytes?)')
     for m in PRAGMA_LINE.finditer(text):

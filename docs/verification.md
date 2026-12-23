@@ -76,7 +76,8 @@ A function is accepted only when ALL of these hold:
      48 MiB (`LARGE_INVENTORY_MIB` in `tools/check.py`); past 40 MiB the check prints a warning
      but still passes. The same text, content and existing metadata validation checks still apply.
    - `tools/lint_reconstruction.py` reports nothing for any file under `reconstruction/` (run
-     by `tools/check.py`): no inline assembly, `__emit`, raw byte arrays, `\x` byte strings,
+     by `tools/check.py`): no inline assembly, `__emit`, raw byte arrays (except a recorded library table,
+     `PROVENANCE.md`, "Library lookup tables"), `\x` byte strings,
      codegen-only pragmas or `__declspec`; header fields present; include style. `__forceinline`,
      `noinline`, `[[msvc::...]]` attributes and codegen intrinsics (`INTRINSICS` there) each
      carry a justification comment on the same or the previous line. A file holding a
