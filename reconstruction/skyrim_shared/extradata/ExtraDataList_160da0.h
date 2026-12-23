@@ -58,6 +58,7 @@ enum class ExtraDataType
     kActivateLoopSound = 0x83,
 };
 
+// Partial view: only the virtual destructor is declared; other slots are left out.
 class BSExtraData
 {
 public:

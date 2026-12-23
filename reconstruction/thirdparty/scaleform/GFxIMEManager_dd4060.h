@@ -9,7 +9,7 @@
 // GFxActionQueue, InsertEntry, a_priority, GFxActionEntry, SetCFunction, CFunction, GASFnCall, kCFunction, kIMEPriority, actionQueue, character, actionBuffer, function, arguments, a_character, a_function, a_arguments: GUESS(low) STANDIN
 // GPtr, Set, object, a_object, ActiveMovieHolder, m_activeMovieHolder, movie, refObj, QueueCall, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot0A, Slot0B, Slot0C, Slot0D, Slot0E, Slot0F, Slot10, Slot11, Slot12, Slot13, Slot14, Slot15, Slot16, Slot17, Slot18, Slot19, Slot1A, Slot1B, unk00, unk08, unk10, unk20, unk60, entry, holder, a_call: GUESS(low)
 // Adapted bodies: GASValueArray::Reserve follows the project's Arrayd50560::Reserve (thirdparty/scaleform/Arrayd50560.cpp), itself adapted from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GArrayDataBase.h:46 to 80 (GArrayDataBase::Reserve, MIT); GASValueArray::Resize and DestructBackward follow the project's ValueArrayd65850 (thirdparty/scaleform/ValueArrayd65850_d65850.h, CC0-1.0).
-// GASValue and GASGlobalContext are partial views; GASPrototype_db89d0.h has others, and no unit uses both.
+// GASValue and GASGlobalContext are partial views; GASPrototype_db89d0.h has others, and no unit uses both. The class name GASGlobalContext is in both sources that the two headers name.
 #pragma once
 
 #include <cstddef>
@@ -114,7 +114,9 @@ private:
 };
 static_assert(sizeof(GASValue) == 0x20, "GASValue size");
 
-// Growable array of script values. Its noinline methods are not compared in this unit.
+// Growable array of script values. Its noinline methods are not compared in this unit: the image keeps each at its own
+// address, and 0xd50560 (Reserve) and 0xd65850 (Resize) are matched in units of their own. The bodies stand here because
+// the callers depend on them: with Reserve only declared, none of the six functions of this unit matches.
 class GASValueArray
 {
 public:
@@ -169,7 +171,7 @@ private:
     }
 
     // Sets the element count, destroying removed values and adjusting the storage.
-    // noinline: own body at its own RVA 0xd65850; the image calls it from OnSetConversionStatus
+    // noinline: own body at its own RVA 0xd65850, matched in ValueArrayd65850_d65850.cpp; the image calls it from OnSetConversionStatus
     __declspec(noinline) void Resize(const void* a_heapOwner, std::size_t a_newSize)
     {
         const std::size_t oldSize = size;
@@ -185,7 +187,7 @@ private:
     }
 
     // Frees the storage for a zero capacity; otherwise rounds up to four elements and allocates.
-    // noinline: own body at its own RVA 0xd50560; the image calls it from Resize
+    // noinline: own body at its own RVA 0xd50560, matched in Arrayd50560.cpp; the image calls it out of line from Resize
     __declspec(noinline) void Reserve(const void* a_heapOwner, std::size_t a_newCapacity)
     {
         if (a_newCapacity == 0) {

@@ -27,7 +27,7 @@ class BSTSmartPointer;
 
 namespace BSResource
 {
-    // The file a resource is read from.
+    // The file a resource is read from. A partial view: only the slots up to DoGetKey are declared.
     class StreamBase
     {
     public:
@@ -37,7 +37,7 @@ namespace BSResource
         virtual std::uint64_t DoGetKey() const;  // 03
     };
 
-    // One resource of a database, from its request until it is loaded and released.
+    // One resource of a database, from its request until it is loaded and released. A partial view: the fields are guesses.
     template <class T, class Args>
     class Entry
     {
@@ -124,7 +124,7 @@ namespace BSResource
 
                 while (uiLeft != 0 || (uiRight != 0 && pRight)) {
                     E* pTaken;
-                    // NOTE: original tests this unsigned count with <= 0, which means zero; with == 0 the compared sort differs.
+                    // NOTE: original probably tests this unsigned count with <= 0, which means zero: inferred, since the compared sort differs with == 0.
                     if (uiLeft <= 0) {
                         pTaken = pRight;
                         pRight = pRight->pNext;
@@ -201,7 +201,7 @@ namespace BSResource
     template <class Traits>
     using EntryOf = typename EntryDBTraits<Traits, EntryDB<Traits>>::EntryType;
 
-    // The queues of a database.
+    // The queues of a database. A partial view: only the queues are known here.
     template <class Traits>
     struct EntryDBBase : Traits
     {

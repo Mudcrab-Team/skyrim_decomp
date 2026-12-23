@@ -10,6 +10,7 @@
 // hkTimerCommand, name, time, hkMonitorStream, start, current, capacity, end, g_hkMonitorStreamTlsIndex, hkTimerWrite, unk000: GUESS(low) STANDIN; the names follow the merged bshavok/hkpWorld_b5a190.h
 // hkpWorldCallbackUtil, removeAtAndCopy: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); names only, the bodies are original; there the class name is the prefix of its free functions
 // removeNullListeners, copyWords, offset: GUESS(low) STANDIN
+// a_action, a_constraint, a_entity, a_event, a_from, a_index, a_listeners, a_name, a_numBytes, a_phantom, a_to, a_world: GUESS(low)
 // fireActionAdded, fireActionRemoved, fireEntityAdded, fireEntityRemoved, fireEntityShapeSet, fireEntitySetMotionType, firePhantomAdded, firePhantomRemoved, firePhantomShapeSet, fireConstraintAdded, fireConstraintRemoved, fireConstraintViolated, fireInactiveEntityMoved: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); names only, free functions there with the class name as prefix
 // fireContactCollisionAdded, fireContactCollisionRemoved: GUESS(medium); named after the listener slot that each function calls and its timer text
 #pragma once
@@ -129,6 +130,7 @@ public:
     virtual void inactiveEntityMovedCallback(hkpEntity* a_entity);  // 02
 };
 
+// Partial view: only the first three slots are declared.
 class hkpContactListener
 {
 public:

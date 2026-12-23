@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; the shared MemoryManager header with its community declarations).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
 // RegistrationTable9b0600, SlotCounts, SetFree, counts, storage, a_capacity, Entry, Teardown, Clear, handle, registration, next, list, refCount, capacity, freeCount, lastFree, entries, entry, remaining, a_teardown, a_freeEntries, T: GUESS(low) STANDIN; the shape follows the matched 0x9eb710 (reconstruction/bsscript/SkyrimVM_9eb710.h)
