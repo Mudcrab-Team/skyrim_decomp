@@ -186,6 +186,7 @@ LABEL = (r'(?:COMMUNITY\([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+@[0-9a-f]{7,40}, [A-Za-z
 # citing anything else is refused, so a new sibling needs a recorded decision and an entry here.
 SIBLING_SOURCES = {'momusdigital/fnv_decomp': ('2b07cb3e', 'CC0-1.0'),
                    'momusdigital/f3_decomp': ('f5bac1b5', 'CC0-1.0'),
+                   'momusdigital/f4_decomp': ('ac7151ed', 'CC0-1.0'),
                    'fo4-private': ('1b765c70', 'author-permission')}
 # Earlier pins whose labels stay valid: merged units are never rewritten when a pin moves, and each
 # pin carries the licence word it was recorded with.
@@ -367,12 +368,12 @@ def sibling_problems(where, repo, rev, licence=None, strict_pins=False):
 SYMBOLS_LABEL = re.compile(r'SYMBOLS\((?:tesv-2013-map|fo4-pdb|fnv-x360-pdb)\)')
 # Words that name a sibling or a symbol file in a `Source exposure:` statement. Letters and digits
 # bound them, not `\b`, so `fnv_decomp`, `siblings` and `PDBs` count while `0xf3` and `bitmap` do not.
-EXPOSURE_SIBLING_WORD = re.compile(r'(?<![a-z0-9])(?:siblings?|fnv|f3|fo4)(?![a-z0-9])')
+EXPOSURE_SIBLING_WORD = re.compile(r'(?<![a-z0-9])(?:siblings?|fnv|f3|fo4|f4)(?![a-z0-9])')
 EXPOSURE_SYMBOL_WORD = re.compile(r'(?<![a-z0-9])(?:symbols?|maps?|pdbs?)(?![a-z0-9])')
 # The CrashLogger PDB has its own label (CRASHLOGGER_PDB) and is not a SYMBOLS file, and a sibling
 # build's symbol file is not the sibling's source: neither phrase names the other kind of source.
 EXPOSURE_CRASHLOGGER = re.compile(r"(?<![a-z0-9])crash[ -]?logger(?:'s)?[ -]+(?:symbols?|maps?|pdbs?)(?![a-z0-9])")
-EXPOSURE_SYMBOL_FILE = re.compile(r'(?<![a-z0-9])(?:(?:siblings?|fnv|f3|fo4|x360)[ -]+)+(?:builds?[ -]+)?(?:linker[ -]+)?'
+EXPOSURE_SYMBOL_FILE = re.compile(r'(?<![a-z0-9])(?:(?:siblings?|fnv|f3|fo4|f4|x360)[ -]+)+(?:builds?[ -]+)?(?:linker[ -]+)?'
                                   r'(?:symbols?|maps?|pdbs?)(?![a-z0-9])')
 
 
