@@ -37,6 +37,7 @@ class Owneradc060
 public:
     // Stores a_object in the slot that indices[a_index] selects, taking a reference on it and dropping
     // the one on the object held before. Nothing happens when the slot holds a_object already.
+    // NOTE: original tests for the same object twice, here and in the slot's own assignment.
     void Functionadc060(std::int32_t a_index, hkReferencedObject* a_object);  // compared: 0xadc060
 
     std::uint64_t  unk00[2];  // 00

@@ -9,6 +9,7 @@
 
 // Stores a_object in the slot that indices[a_index] selects, taking a reference on it and dropping
 // the one on the object held before. Nothing happens when the slot holds a_object already.
+// NOTE: original tests for the same object twice, here and in the slot's own assignment.
 void Owneradc060::Functionadc060(std::int32_t a_index, hkReferencedObject* a_object)
 {
     if (slots[indices[a_index]].ptr != a_object) {
