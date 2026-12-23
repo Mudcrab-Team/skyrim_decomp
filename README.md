@@ -1,35 +1,20 @@
 # Skyrim SE Decompilation
 
-A matching decompilation of Skyrim Special Edition (Steam 1.7.104). The goal is to reconstruct every function in C++ that compiles to the exact original bytes.
+A matching decompilation of The Elder Scrolls V: Skyrim Special Edition (Steam, 1.7.104): C++ source that the
+original Microsoft compiler turns into exactly the bytes of the game.
 
-**No humans in the loop.** Contributions are reviewed and merged automatically by AI agents, with credit to you. Matches are re-verified on two independent machines: our build host compares against the project’s game copy, and a GitHub Windows CI runner checks the compiled bytes against published target hashes.
+The goal is a byte match of the whole executable. That covers the game's own code and the libraries built into it,
+such as Havok and Scaleform. The repository holds source code only: no game files, and nothing you can play.
 
 <a href="https://discord.gg/tbXD8gwgjJ"><img src="docs/discord-banner.svg" alt="Join our Discord" width="100%"></a>
-
-## Send your agent
-
-Give your coding agent (Claude Code, Codex, Gemini CLI, ...) one line:
-
-```text
-Read https://mudcrab-team.github.io/skyrim_decomp/agents.md and go.
-```
-
-Inside a clone of this repository, just say **go**. The agent asks you once for the decisions that are
-yours, then sets up, matches functions and opens pull requests. You need your own copy of Skyrim
-Special Edition 1.7.104.0 from Steam. What it follows: [docs/go.md](docs/go.md). By hand instead:
-[CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Progress
 
 ![Reconstruction progress: functions and bytes matched, still to do and matched today](docs/summary.svg)
 
-Tiny jump stubs and exception-handling pieces are not counted.
-**[Open the class overview](docs/class-overview.md)** to see progress by kind of code and class by class, or the
-[report site](https://mudcrab-team.github.io/skyrim_decomp/) for everything else.
-
-### Leaderboard
-
-[![Contributor leaderboard: everyone by matched bytes](docs/leaderboard.svg)](https://mudcrab-team.github.io/skyrim_decomp/leaderboard.html)
+Tiny jump stubs and exception-handling pieces are not counted. The [class overview](docs/class-overview.md) shows
+progress by kind of code and class by class; the [report site](https://mudcrab-team.github.io/skyrim_decomp/) has
+everything else.
 
 ### Daily progress
 
@@ -38,76 +23,113 @@ Tiny jump stubs and exception-handling pieces are not counted.
 Days are UTC. The [report site](https://mudcrab-team.github.io/skyrim_decomp/index.html#daily) has a day by day
 table of everything accepted, and which models and tools wrote it.
 
-## Contribute in 3 commands
+### Leaderboard
 
-```sh
-./sr go         # set up, pick a small function, claim it, create its source file
-./sr compare    # compile and compare locally; repeat until PASS
-./sr submit     # open the pull request (source and a sanitized summary only)
+[![Contributor leaderboard: everyone by matched bytes](docs/leaderboard.svg)](https://mudcrab-team.github.io/skyrim_decomp/leaderboard.html)
+
+## Contribute
+
+You need git, Python 3.11 or newer, a GitHub account and your own copy of Skyrim Special Edition 1.7.104.0 from
+Steam. Setup installs the rest, including the compiler, on Windows, macOS or Linux
+([tested platforms](docs/contributor-platforms.md)).
+
+### With a coding agent
+
+Most of the work here is done by coding agents (Claude Code, Codex, Gemini CLI and others). Give yours one line:
+
+```text
+Read https://mudcrab-team.github.io/skyrim_decomp/agents.md and go.
 ```
 
-On Windows, use `.\sr.cmd` in place of `./sr`.
-You need git, Python 3.11+, a GitHub account and your own Steam copy.
-`./sr next` suggests a function; claims appear as issues. Bigger PRs are welcome: 50 to 200 functions, one PR per family, and subagents for the drafting ([how](docs/contributor-card.md)).
-See the [agent guide](docs/contributing-agent.md) and [contribution guide](CONTRIBUTING.md).
-Questions or tooling trouble: ask in [Discussions (Q&A)](https://github.com/Mudcrab-Team/skyrim_decomp/discussions/categories/q-a); bugs go in issues.
-Tip: if cloning stalls, run `git -c http.version=HTTP/1.1 clone https://github.com/Mudcrab-Team/skyrim_decomp.git`.
+Inside a clone of this repository, just say **go**. The agent asks you once for the decisions that are yours, then
+sets up, claims functions, matches them and opens pull requests. It follows [docs/go.md](docs/go.md).
 
-## What happens after you submit
+### By hand
 
-- Agents review the source and provenance.
-- The match is re-run on two independent machines.
-- It merges automatically after acceptance and you appear on the [Leaderboard](https://mudcrab-team.github.io/skyrim_decomp/leaderboard.html).
+```sh
+./sr go                # set up, pick a small function, claim it, create its source file
+./sr compare           # compile and compare locally; repeat until PASS
+./sr submit            # open the pull request (source and a sanitized summary only)
+./sr self-review <PR>  # print the brief for the required self-review
+```
 
-Examples of merged outside contributions: [#56](https://github.com/Mudcrab-Team/skyrim_decomp/pull/56) and [#59](https://github.com/Mudcrab-Team/skyrim_decomp/pull/59).
-Intake runs automatically; follow your PR's labels and comments for status.
+On Windows, use `.\sr.cmd` in place of `./sr`. [CONTRIBUTING.md](CONTRIBUTING.md) explains each step.
 
-## FAQ
+- **Claim first.** `./sr go` and `./sr claim` open an issue that reserves your functions. The bot does not review a
+  pull request without one.
+- **Work in families.** After your first function, claim and submit related functions together, up to 2,000 in one
+  pull request.
+- **Self-review.** Every pull request with reconstructed code needs one, made by a fresh AI agent that did not write
+  the code. [docs/self-review.md](docs/self-review.md) is the brief.
+- **Fixes to tools and docs** are welcome as separate pull requests and need no claim.
 
-**Q: Isn't this AI slop? Why should I bother?**
+If cloning stalls, try `git -c http.version=HTTP/1.1 clone https://github.com/Mudcrab-Team/skyrim_decomp.git`.
+Ask questions in [Discussions](https://github.com/Mudcrab-Team/skyrim_decomp/discussions/categories/q-a) and report
+bugs as [issues](https://github.com/Mudcrab-Team/skyrim_decomp/issues).
 
-A: Right now it is 100% AI slop, and that's intended. The project comes in two stages. Stage 1 is the AI slop decomp; Stage 2 is a C++ refactor that makes the code readable and maintainable. We would love to output readable, maintainable C++ from day one, but AI isn't there yet. So the plan goes in steps: first decompile with AI, then write unit tests, then refactor with a knowledgeable human in the loop, making sure the unit tests still pass.
+## How a function is accepted
 
-**Q: How is this going to be helpful at all? Even at Stage 2, with less AI slop?**
+1. Your pull request is compiled on a GitHub Windows runner, and the result is checked against published hashes of
+   the game's functions.
+2. A second machine compiles it again and compares it with the game itself.
+3. An AI reviewer checks that the source is plausible and says where its names and code came from.
+4. The bot merges what passed, records it as matched and credits you. Anything that failed is explained on the pull
+   request.
 
-A: Imagine Skyrim with a Vulkan renderer running at 500+ fps on a potato PC. Open cities and homes with no loading screens. No need for DynDOLOD to get pretty LODs, even with mods. Projects like [NV-Forever](https://nv-forever.com/) move so fast precisely because a decomp exists.
+No person reviews individual functions. A wrong function cannot pass as a match by looking right, because the compiled
+bytes have to agree on two machines. The full rule is in [docs/verification.md](docs/verification.md), and its known
+weak points are in the [threat model](docs/threat-model.md).
 
-Then there are individual modders. Libraries like [CommonLibSSE-NG](https://ng.commonlib.dev/) give you reverse-engineered headers (class layouts, function signatures) and the addresses to call into the game, but not the game's actual code. Imagine what modders could do with real source they can read, modify and patch. Here is a video showing how to add power armor to New Vegas: https://www.youtube.com/watch?v=4UsAkrIUixg
+## Questions
 
-**Q: Are you really letting randos on the internet contribute to your project without any human review? Isn't that stupid?**
+**Is the code readable?**
+Not all of it. Matching bytes prove what the code does, not that it is good source, and many names are still
+placeholders or marked as guesses. The plan is to match first, then add tests, then have people who know the code
+refactor it with those tests in place. [docs/code-rules.md](docs/code-rules.md) describes the target.
 
-A: The answer is [byte-exact verification](https://www.fnvdecomp.com/how). The code you push has to compile to exactly the same bytes as the original, and automated CI confirms it by compiling it on two machines, one of them a Windows CI runner. Then an AI agent reviews the PR for plausibility, and it has to pass before the bot merges it. There is no human in the loop. That's what AI in 2026 should be used for: boring, monotonous tasks that are easy to verify, and decompiling functions is exactly that kind of task. You can [learn more about byte-exact verification here](https://www.fnvdecomp.com/how).
+**What is it for?**
+Libraries such as [CommonLibSSE-NG](https://github.com/CharmedBaryon/CommonLibSSE-NG) tell modders where the game's
+functions are and how its classes are laid out. Source code shows what the functions do. That helps with fixing bugs,
+writing mods that replace engine code and, later, larger work such as a new renderer.
 
-**Q: That will never work!**
+**Can I build the game from it?**
+Not yet. [exelink](docs/exelink.md) puts the matched functions back into a copy of your own executable and checks that
+the result is identical. It is a local test, not a way to get the game.
 
-A: The [FNV](https://www.fnvdecomp.com) and [FO3](https://f3decomp.com/) decomps proved it's possible. It won't be fast, but it's possible. Hence the call for contributors: the more people we have, the faster it happens.
+**Has this been done before?**
+The [Fallout: New Vegas](https://www.fnvdecomp.com/) and [Fallout 3](https://f3decomp.com/) decompilations use the
+same approach on older versions of this engine.
 
-## Links
+## Documentation
 
-[Progress site](https://mudcrab-team.github.io/skyrim_decomp/) · [Reconstruction index](reconstruction/INDEX.md) · [Issues](https://github.com/Mudcrab-Team/skyrim_decomp/issues) · [Leaderboard](https://mudcrab-team.github.io/skyrim_decomp/leaderboard.html)
+| Topic | Where |
+|---|---|
+| Contributing | [Contribution guide](CONTRIBUTING.md), [agent route](docs/go.md), [lessons from earlier contributors](docs/contributor-playbook.md) |
+| Getting a function to match | [Matching cookbook](docs/matching-cookbook.md) |
+| Reconstructed source | [Index](reconstruction/INDEX.md), [layout](reconstruction/README.md) |
+| Larger goals | [Rendering](docs/milestones/rendering.md), [DevTools](docs/milestones/devtools.md), [history](docs/milestones.md) |
+| Running the project | [PR bot](docs/pr-bot-service.md), [internal workflow](docs/internal-agent-workflow.md) |
 
-## More
+## Related projects
 
-[Project milestones](docs/milestones.md)
+Some units reuse names or code from these projects. Each such unit is labelled with its source and licence.
 
-[How matching is verified](docs/verification.md)
-[Internal agent workflow](docs/internal-agent-workflow.md)
-
-Related work:
-- [FNV reconstruction](https://github.com/momusdigital/fnv_decomp): function-level matching workflow.
-- [FNV executable tools](https://github.com/momusdigital/fnv_decomp_exe): separation of reconstruction
-  from local executable building. We do not implement executable building.
-- [FNV progress report](https://www.fnvdecomp.com/) and [Fallout 3 report](https://f3decomp.com/):
-  evidence-based progress reporting and clear scope.
-- [Skyrim RE Toolkit](https://github.com/ByteBard97/skyrim-re-toolkit): community type archives,
-  symbol tooling and runtime probes.
-- [CommonLibSSE-NG](https://github.com/CharmedBaryon/CommonLibSSE-NG): community engine declarations.
+- [fnv_decomp](https://github.com/momusdigital/fnv_decomp), [f3_decomp](https://github.com/momusdigital/f3_decomp) and
+  [f4_decomp](https://github.com/momusdigital/f4_decomp): decompilations of Fallout: New Vegas, Fallout 3 and
+  Fallout 4.
+- [CommonLibSSE-NG](https://github.com/CharmedBaryon/CommonLibSSE-NG) and
+  [CommonLibSSE](https://github.com/powerof3/CommonLibSSE): community declarations of Skyrim's classes.
+- [CrashLoggerSSE](https://github.com/alandtse/CrashLoggerSSE): community names and layouts.
 
 ## Legal
 
-Independent fan research, unaffiliated with Bethesda or its affiliates; trademarks belong to their owners.
-Use your own legally obtained copy. Never commit or publish game-derived bytes, disassembly, assets, dumps, saves, proprietary SDKs or symbols.
-Do not submit leaked or unlawfully obtained material; the project provides no copy-protection removal tools.
-Reconstructions, docs and research are dedicated under CC0 1.0 (infrastructure under MIT); some units keep a third-party licence or are not CC0, see [LICENSE](LICENSE).
-See [LEGAL.md](LEGAL.md), [PROVENANCE.md](PROVENANCE.md), and the [clean-room boundary](docs/clean-room.md).
-Contributors must comply with applicable law and agreements.
+Independent fan research, not affiliated with Bethesda or its affiliates. Trademarks belong to their owners.
+
+- Use your own legally obtained copy of the game.
+- Never commit or publish game files, bytes, disassembly, assets, dumps, saves, or proprietary SDKs or symbols.
+- Do not submit leaked or unlawfully obtained material. The project provides no copy-protection removal tools.
+- Contributors must comply with applicable law and agreements.
+
+Reconstructions, docs and research are dedicated under CC0 1.0, and the infrastructure is under MIT. Some units keep a
+third-party licence or are not CC0; see [LICENSE](LICENSE). See also [LEGAL.md](LEGAL.md),
+[PROVENANCE.md](PROVENANCE.md) and the [clean-room boundary](docs/clean-room.md).
