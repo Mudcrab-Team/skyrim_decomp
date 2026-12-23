@@ -2,9 +2,13 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0xdde220 ASGCReleasedde220::ReleaseChildren
+// 0xdde160 ASGCReleasedde220::Walk1Children
 // CI hash: 0xdde220 ?ReleaseChildren@ASGCReleasedde220@@QEAAXPEAUGASRefCountCollector@@@Z
+// CI hash: 0xdde160 ?Walk1Children@ASGCReleasedde220@@QEAAXPEAUGASRefCountCollector@@@Z
 // Adapted bodies: none.
 #include "ASGCReleasedde220.h"
+
+#include "GCChildWalk.h"
 
 void ASGCReleasedde220::ReleaseChildren(GASRefCountCollector* a_collector)
 {
@@ -29,6 +33,23 @@ void ASGCReleasedde220::ReleaseChildren(GASRefCountCollector* a_collector)
                 } else {
                     child->Releasecf6c80();
                 }
+            }
+        }
+    }
+}
+
+// Drops this object's references to its children and collects them for the walk.
+void ASGCReleasedde220::Walk1Children(GASRefCountCollector* a_collector)
+{
+    GCChildWalk::Walk1Objectd0fbb0(this, a_collector);
+    GCChildWalk::Walk1Tabled15850(&tableA, a_collector);
+    GCChildWalk::Walk1Tabled15850(&tableB, a_collector);
+    if (children) {
+        const std::size_t count = children->count;
+        for (std::size_t i = 0; i < count; ++i) {
+            GCNode* child = children->data[i];
+            if (child) {
+                GCChildWalk::CollectChild(child, a_collector);
             }
         }
     }
