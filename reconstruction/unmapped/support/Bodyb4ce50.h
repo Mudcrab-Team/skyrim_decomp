@@ -1,7 +1,8 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
-// Motionb4ce50, SetCenterb4ce50, Bodyb4ce50, Updateb4ce50, unk00, shape, unk28, motion: GUESS(low) STANDIN
+// SetCenterb4ce50: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; after hkpEntity::setCenterOfMassInLocal
+// Motionb4ce50, Bodyb4ce50, Updateb4ce50, unk00, shape, unk28, motion: GUESS(low) STANDIN
 #pragma once
 
 #include <cstdint>

@@ -7,7 +7,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 #include "FreeFunction_eafdd0.h"
 
-// Runs the pending shutdown once.
+// Runs both steps once when they are pending.
 void Functioneafdd0()
 {
     if (g_pendingeafdd0) {

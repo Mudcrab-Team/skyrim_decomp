@@ -11,7 +11,7 @@
 void Function7fc290(Host7fc290* a_host)
 {
     if (a_host->IsPending7fc290()) {
-        a_host->flags &= ~0x10u;
+        a_host->flags &= ~(1u << kPendingBit7fc290);
         a_host->Handle7fc290();
     }
 }

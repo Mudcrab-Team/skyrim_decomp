@@ -1,7 +1,8 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
-// Flag10f2f40, IsSet10f2f40, Hull10f2f40, Build10f2f40, Host10f2f40, Rebuild10f2f40, value, unk00, tolerance, unk08, built, hull: GUESS(low) STANDIN
+// Hull10f2f40, Build10f2f40, Rebuild10f2f40: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; after hkgpConvexHull::buildIndices
+// Flag10f2f40, IsSet10f2f40, Host10f2f40, value, unk00, tolerance, unk08, built, hull: GUESS(low) STANDIN
 #pragma once
 
 #include <cstdint>

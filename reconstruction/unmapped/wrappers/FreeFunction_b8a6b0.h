@@ -1,13 +1,14 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
-// Boolb8a6b0, Bufferb8a6b0, Functionb8a6b0, value, unk00, limit, size, unk24, used: GUESS(low) STANDIN
+// Boolb8a6b0, Bufferb8a6b0, Functionb8a6b0, value, unk00, limit, end, used: GUESS(low) STANDIN
 #pragma once
 
 #include <cstdint>
 
 struct Boolb8a6b0
 {
+    // Wraps a plain result.
     Boolb8a6b0(bool a_value) :
         value(a_value)
     {
@@ -20,8 +21,7 @@ struct Bufferb8a6b0
 {
     std::uint8_t unk00[0x18];  // 00
     const char* limit;         // 18
-    std::int32_t size;         // 20
-    std::int32_t unk24;        // 24
+    const char* end;           // 20
     const char* used;          // 28
 };
 

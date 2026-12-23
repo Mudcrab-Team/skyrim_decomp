@@ -12,7 +12,7 @@
 ## What differed
 
 This constructor published itself in a global after its members, while the target publishes first. It was one of
-a family of 243 unrelated functions of at most 47 bytes. In functions this small nearly every near-miss was a
+a batch of unrelated functions of at most 47 bytes. In functions this small nearly every near-miss was a
 missing layer in the source, not a scheduling wall, so the notes below cover the shapes that closed several.
 
 ## Spellings tried that did not help
@@ -30,8 +30,8 @@ layer the flat version lost, closed these:
 - An array walked through an inline accessor of its own struct (`array.At(i)`) stays a plain loop, where the bare
   pointer version becomes a block fill.
 - A vector copied by an operator that assigns x, y and z separately copies one coordinate at a time.
-- A chain of `kind == a || kind == b` tests becomes one membership test, while the equivalent `switch` becomes
-  a list of comparisons or a jump table.
+- A long chain of `kind == a || kind == b` tests can become one membership test where the equivalent `switch`
+  becomes a list of comparisons or a jump table. For two or three kinds both can give the same code.
 - A `switch` with one case plus `default` and an `if` with an early return are not interchangeable: they
   allocate the saved argument differently.
 - A small struct argument passed by value keeps the caller's frame, so a call that ought to be the last
@@ -41,5 +41,5 @@ layer the flat version lost, closed these:
   ahead of the call.
 - A float comparison without the unordered path means the fast floating-point recipe, also outside Havok.
 - Havok's largest float is `3.40282e+38f`, slightly below the standard limit.
-- A destructor whose code already agrees but whose exception data starts at another place was built by the other
-  compiler: try the default recipe for a function inside the Havok address range before changing the source.
+- A destructor whose code already agrees but whose exception data starts at another place may come from the other
+  compiler: one such function inside the Havok address range passed with the default recipe, source unchanged.

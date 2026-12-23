@@ -11,7 +11,7 @@
 std::int32_t Streamd79400::ReadSignedd79400(std::uint32_t a_count)
 {
     std::uint32_t value = ReadBitsd79400(a_count);
-    if (value & (1u << static_cast<std::uint8_t>(a_count - 1))) {
+    if (value & (1u << (a_count - 1))) {
         value |= 0xFFFFFFFFu << a_count;
     }
     return static_cast<std::int32_t>(value);

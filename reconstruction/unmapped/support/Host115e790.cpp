@@ -10,12 +10,12 @@
 // Clears all eight vectors.
 void Host115e790::Clear115e790()
 {
-    unk00 = _mm_setzero_ps();  // the vector type has no operators
-    unk10 = _mm_setzero_ps();  // the vector type has no operators
-    unk20 = _mm_setzero_ps();  // the vector type has no operators
-    unk30 = _mm_setzero_ps();  // the vector type has no operators
-    unk40 = _mm_setzero_ps();  // the vector type has no operators
-    unk50 = _mm_setzero_ps();  // the vector type has no operators
-    unk60 = _mm_setzero_ps();  // the vector type has no operators
-    unk70 = _mm_setzero_ps();  // the vector type has no operators
+    unk00.SetZero115e790();
+    unk10.SetZero115e790();
+    unk20.SetZero115e790();
+    unk30.SetZero115e790();
+    unk40.SetZero115e790();
+    unk50.SetZero115e790();
+    unk60.SetZero115e790();
+    unk70.SetZero115e790();
 }

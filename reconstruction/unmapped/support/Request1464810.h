@@ -1,14 +1,15 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
-// Operation1464810, Task1464810, Finish1464810, Callback1464810, Cancel1464810, Request1464810, unk00, unk08, operation: GUESS(low) STANDIN
+// Operation1464810, operation: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; after the AsyncOperationProxy destructor
+// Release1464810, Task1464810, Finish1464810, Callback1464810, Cancel1464810, Request1464810, unk00, unk08, kEndCode1464810: GUESS(low) STANDIN
 #pragma once
 
 #include <cstdint>
 
 struct Operation1464810
 {
-    ~Operation1464810();
+    void Release1464810();
 
     void* unk00;  // 00
 };

@@ -10,7 +10,7 @@
 // Reports whether the buffer still holds the requested number of blocks.
 Boolb8a6b0 Functionb8a6b0(const Bufferb8a6b0& a_buffer, void* a_unused, std::int32_t a_count)
 {
-    const std::int32_t left = a_buffer.size - static_cast<std::int32_t>(reinterpret_cast<std::int64_t>(a_buffer.used));
+    const std::int32_t left = static_cast<std::int32_t>(a_buffer.end - a_buffer.used);
     if (a_buffer.used == a_buffer.limit) {
         ++a_count;
     }

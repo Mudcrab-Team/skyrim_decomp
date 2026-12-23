@@ -1,7 +1,8 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
-// Boxb4ef10, Copyb4ef10, Phantomb4ef10, Updateb4ef10, SetBoxb4ef10, min, max, unk00, box: GUESS(low) STANDIN
+// Phantomb4ef10, Boxb4ef10, SetBoxb4ef10, box: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; after hkpAabbPhantom::setAabb
+// Copyb4ef10, Updateb4ef10, min, max, unk00: GUESS(low) STANDIN
 #pragma once
 
 #include <cstdint>

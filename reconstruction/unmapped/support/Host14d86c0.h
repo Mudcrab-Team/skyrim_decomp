@@ -7,11 +7,13 @@
 class Visitor14d86c0
 {
 public:
+    // Keeps the target for the visit.
     explicit Visitor14d86c0(void* a_target) :
         target(a_target)
     {
     }
 
+    // Owns nothing.
     virtual ~Visitor14d86c0() {}
 
     void* target;  // 08

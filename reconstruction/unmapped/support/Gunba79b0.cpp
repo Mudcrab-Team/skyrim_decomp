@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
 // 0xba79b0 Gunba79b0::ReleaseAllba79b0
@@ -10,7 +10,7 @@
 // Releases every held body.
 void Gunba79b0::ReleaseAllba79b0()
 {
-    while (numHeld) {
+    while (count) {
         Releaseba79b0(0);
     }
 }

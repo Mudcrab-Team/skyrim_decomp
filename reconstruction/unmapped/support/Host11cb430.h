@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
-// Point11cb430, Host11cb430, Set11cb430, this, x, y, z, point, weight, unk10, unk3B0, isDefault, isSet, unk3B4: GUESS(low) STANDIN
+// Point11cb430, Host11cb430, Set11cb430, x, y, z, point, weight, unk10, unk3B0, isDefault, isSet, unk3B4: GUESS(low) STANDIN
 #pragma once
 
 #include <cstdint>

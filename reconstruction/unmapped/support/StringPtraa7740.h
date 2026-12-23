@@ -1,7 +1,8 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
-// StringPtraa7740, Assignaa7740, GetTextaa7740, text: GUESS(low) STANDIN
+// StringPtraa7740: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; after hkStringPtr
+// Assignaa7740, GetTextaa7740, text: GUESS(low) STANDIN
 #pragma once
 
 #include <cstdint>

@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
 // 0x1140120 Mesh1140120::Clear1140120
@@ -7,7 +7,7 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-reconstruction.json
 #include "Mesh1140120.h"
 
-// Clears the mesh, its lists and its state.
+// Clears the lists and the other members.
 void Mesh1140120::Clear1140120()
 {
     ClearCache1140120();

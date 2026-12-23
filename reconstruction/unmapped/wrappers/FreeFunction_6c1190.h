@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
-// Generator6c1190, Next6c1190, Draw6c1190, GetGenerator6c1190, Function6c1190: GUESS(low) STANDIN
+// Generator6c1190, Next6c1190, Draw6c1190, GetGenerator6c1190, Function6c1190, kRadiansPerStep6c1190: GUESS(low) STANDIN
 #pragma once
 
 #include <cstdint>

@@ -1,10 +1,12 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
-// Host7fc290, Handle7fc290, IsPending7fc290, Function7fc290, unk008, flags: GUESS(low) STANDIN
+// kPendingBit7fc290, Host7fc290, Handle7fc290, IsPending7fc290, Function7fc290, unk008, flags: GUESS(low) STANDIN
 #pragma once
 
 #include <cstdint>
+
+constexpr std::uint32_t kPendingBit7fc290 = 4;
 
 class Host7fc290
 {
@@ -181,7 +183,7 @@ public:
     virtual void Handle7fc290();
 
     // Tests the pending flag.
-    bool IsPending7fc290() const { return (flags >> 4) & 1; }
+    bool IsPending7fc290() const { return (flags >> kPendingBit7fc290) & 1; }
 
     std::uint8_t unk008[0x1CC];  // 008
     std::uint32_t flags;         // 1D4

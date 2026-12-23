@@ -1,7 +1,8 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
-// Player757eb0, Manager757eb0, Notify757eb0, g_manager757eb0, Function757eb0, unk000, teammateCount: GUESS(low) STANDIN
+// Player757eb0, teammateCount: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; after PlayerCharacter::IncreaseTeammatesCount
+// Manager757eb0, Notify757eb0, g_manager757eb0, Function757eb0, unk000: GUESS(low) STANDIN
 #pragma once
 
 #include <cstdint>

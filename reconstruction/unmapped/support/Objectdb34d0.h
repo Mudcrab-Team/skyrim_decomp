@@ -1,7 +1,8 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
-// Nodedb34d0, Releasedb34d0, Freedb34d0, Objectdb34d0, Destroydb34d0, Closedb34d0, unk00, references, name: GUESS(low) STANDIN
+// Nodedb34d0, Releasedb34d0, Freedb34d0: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; after GASStringNode::ReleaseNode
+// Objectdb34d0, Destroydb34d0, Closedb34d0, unk00, references, name: GUESS(low) STANDIN
 #pragma once
 
 #include <cstdint>

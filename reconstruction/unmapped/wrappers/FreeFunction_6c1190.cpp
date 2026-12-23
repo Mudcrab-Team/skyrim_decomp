@@ -7,8 +7,11 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 #include "FreeFunction_6c1190.h"
 
-// Returns a random fraction between zero and one.
+// A full turn in radians, divided over the range of the generator.
+constexpr float kRadiansPerStep6c1190 = 1.46291812e-9f;
+
+// Returns a random angle from zero to a full turn.
 float Function6c1190()
 {
-    return GetGenerator6c1190()->Next6c1190() * 1.46291812e-9f;
+    return GetGenerator6c1190()->Next6c1190() * kRadiansPerStep6c1190;
 }

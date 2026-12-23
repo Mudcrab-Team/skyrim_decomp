@@ -7,7 +7,7 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-reconstruction.json
 #include "Datac4ab30.h"
 
-// Returns the number of solver blocks for the constraint.
+// Counts one, plus one for each of two positive members.
 std::int32_t Datac4ab30::GetCountc4ab30() const
 {
     std::int32_t count = 1;

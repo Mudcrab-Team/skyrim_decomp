@@ -8,6 +8,7 @@
 
 struct Boolc39850
 {
+    // Wraps a plain result.
     Boolc39850(bool a_value) :
         value(a_value)
     {

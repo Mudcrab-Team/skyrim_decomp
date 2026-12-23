@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
-// Matrixb698f0, SetZerob698f0, Setb698f0, Motionb698f0, GetInertiab698f0, quad, values, unk00, inverseInertia: GUESS(low) STANDIN
+// Matrixb698f0, SetZerob698f0, Setb698f0, Motionb698f0, GetInertiab698f0, quad, values, unk00, inverseInertia, columns: GUESS(low) STANDIN
 #pragma once
 
 #include <cstdint>

@@ -7,5 +7,5 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 #include "FreeFunction_fc0b0.h"
 
-// Caches what the text helper returns for the separator.
-std::uint64_t g_lengthfc0b0 = Measurefc0b0(g_separatorfc0b0);
+// Caches what the text helper returns for a constant text.
+std::uint64_t g_lengthfc0b0 = Measurefc0b0(g_textfc0b0);

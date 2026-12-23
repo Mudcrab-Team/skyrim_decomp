@@ -7,10 +7,13 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-fpfast-reconstruction.json
 #include "Datab65d50.h"
 
-// Returns the solver sizes: none for an unlimited constraint without impulses.
-void Datab65d50::GetInfob65d50(bool a_impulses, Infob65d50& a_info) const
+// The largest float as Havok writes it; slightly below FLT_MAX.
+constexpr float kUnlimitedb65d50 = 3.40282e+38f;
+
+// Returns two sizes: zero for an unlimited constraint that is not forced.
+void Datab65d50::GetInfob65d50(bool a_force, Infob65d50& a_info) const
 {
-    if (a_impulses || limit != 3.40282e+38f) {
+    if (a_force || limit != kUnlimitedb65d50) {
         a_info.second = 3;
         a_info.first = 0x18;
     } else {

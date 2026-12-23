@@ -7,9 +7,9 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 #include "FreeFunction_1305ae0.h"
 
-// Reports whether the client is idle; without a client it is.
+// Reports one flag of the client; without a client it counts as set.
 bool Function1305ae0()
 {
     Client1305ae0*& client = GetService1305ae0()->GetClient1305ae0();
-    return client ? client->idle.load() : true;
+    return client ? client->unkDA20.load() : true;
 }

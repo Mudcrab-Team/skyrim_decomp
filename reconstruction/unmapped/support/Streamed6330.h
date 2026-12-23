@@ -1,7 +1,8 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
-// Firsted6330, Seconded6330, Readed6330, Queueed6330, Added6330, Streamed6330, unk08, unk00, unk18, unk20, priority, queue: GUESS(low) STANDIN
+// Streamed6330: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; after BSResource::LooseFileAsyncStream
+// Firsted6330, Seconded6330, Readed6330, Queueed6330, Added6330, unk08, unk00, unk18, unk20, priority, queue: GUESS(low) STANDIN
 #pragma once
 
 #include <cstdint>

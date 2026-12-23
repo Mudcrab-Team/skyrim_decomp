@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
-// Client1305ab0, Service1305ab0, GetClient1305ab0, GetService1305ab0, Function1305ab0, unk00, idle, client: GUESS(low) STANDIN
+// Client1305ab0, Service1305ab0, GetClient1305ab0, GetService1305ab0, Function1305ab0, unk00, unkDA21, client: GUESS(low) STANDIN
 #pragma once
 
 #include <atomic>
@@ -10,7 +10,7 @@
 struct Client1305ab0
 {
     std::uint8_t unk00[0xDA21];  // 0000
-    std::atomic<bool> idle;      // DA21
+    std::atomic<bool> unkDA21;   // DA21
 };
 
 struct Service1305ab0

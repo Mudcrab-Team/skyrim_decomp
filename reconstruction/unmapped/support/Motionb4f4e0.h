@@ -1,7 +1,8 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
-// Motionb4f4e0, SetInverseMassb4f4e0, SetMassb4f4e0: GUESS(low) STANDIN
+// Motionb4f4e0: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; after hkpMotion
+// SetInverseMassb4f4e0, SetMassb4f4e0: GUESS(low) STANDIN
 #pragma once
 
 class Motionb4f4e0

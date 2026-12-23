@@ -1,13 +1,15 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
-// Bool107c570, Object107c570, First107c570, Second107c570, IsEnabled107c570, Filter107c570, AreEnabled107c570, value, unk00, unk24, unk28, unk2C, unk08: GUESS(low) STANDIN
+// Filter107c570, IsEnabled107c570: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; after hkpCollidableCollidableFilter::isCollisionEnabled
+// Bool107c570, Object107c570, First107c570, Second107c570, AreEnabled107c570, value, unk00, unk24, unk28, unk2C, unk08: GUESS(low) STANDIN
 #pragma once
 
 #include <cstdint>
 
 struct Bool107c570
 {
+    // Wraps a plain result.
     Bool107c570(bool a_value) :
         value(a_value)
     {

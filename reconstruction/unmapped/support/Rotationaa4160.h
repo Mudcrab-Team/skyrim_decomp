@@ -1,12 +1,14 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
-// Quaternionaa4160, Rotationaa4160, Setaa4160, Renormalizeaa4160, values: GUESS(low) STANDIN
+// Rotationaa4160, Quaternionaa4160, Setaa4160, Renormalizeaa4160, values: GUESS(low) STANDIN
 #pragma once
+
+struct Rotationaa4160;
 
 struct alignas(16) Quaternionaa4160
 {
-    explicit Quaternionaa4160(const void* a_rotation);
+    explicit Quaternionaa4160(const Rotationaa4160& a_rotation);
 
     float values[4];  // 00
 };

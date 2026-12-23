@@ -7,12 +7,12 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 #include "Loaderdf97a0.h"
 
-// Reads the tag through the active stream, in the format of the version.
+// Reads through the active stream, with one of two readers picked by the tag.
 void Loaderdf97a0::Readdf97a0(void* a_target, std::int32_t a_tag)
 {
     if (a_tag <= 22) {
-        GetStreamdf97a0()->ReadOlddf97a0(a_target, a_tag);
+        GetStreamdf97a0()->ReadLowdf97a0(a_target, a_tag);
     } else {
-        GetStreamdf97a0()->ReadNewdf97a0(a_target, a_tag);
+        GetStreamdf97a0()->ReadHighdf97a0(a_target, a_tag);
     }
 }

@@ -7,12 +7,16 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 #include "FreeFunction_60fc70.h"
 
-// Runs the update with a cleared result, then refreshes the shared state.
+// Runs the update and drops its result.
+inline void RunUpdate60fc70(Host60fc70* a_host)
+{
+    bool result = false;
+    Update60fc70(a_host, &result, 0);
+}
+
+// Runs the update, then the second step.
 void Function60fc70(Host60fc70* a_host)
 {
-    {
-        bool result = false;
-        Update60fc70(a_host, &result, 0);
-    }
+    RunUpdate60fc70(a_host);
     Refresh60fc70();
 }

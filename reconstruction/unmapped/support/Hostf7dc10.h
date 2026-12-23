@@ -17,6 +17,7 @@ struct Taskf7dc10
 
 struct TaskPointerf7dc10
 {
+    // Takes one more reference.
     explicit TaskPointerf7dc10(Taskf7dc10* a_task) :
         task(a_task)
     {

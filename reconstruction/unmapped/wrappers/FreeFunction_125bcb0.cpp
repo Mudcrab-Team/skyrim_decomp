@@ -7,7 +7,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 #include "FreeFunction_125bcb0.h"
 
-// Copies the default name for the first index.
+// Copies the name for index 1 and reports whether there was one.
 bool Function125bcb0(std::int32_t a_index, Text125bcb0* a_target)
 {
     switch (a_index) {

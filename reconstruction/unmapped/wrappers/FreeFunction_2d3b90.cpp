@@ -11,10 +11,9 @@
 void* Function2d3b90(const Host2d3b90* a_host)
 {
     const Holder2d3b90* holder = a_host->holder;
-    const std::uint16_t index = 0;
     void* result = nullptr;
-    if (holder && holder->list && index < holder->list->count) {
-        result = holder->list->elements[index];
+    if (holder && holder->list) {
+        result = holder->list->Get2d3b90(0);
     }
     return result;
 }

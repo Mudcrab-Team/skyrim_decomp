@@ -7,5 +7,5 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 #include "Color901d0.h"
 
-// Builds the default color with full alpha.
+// Builds a black color with full alpha.
 Color901d0 g_color901d0(0.0f, 0.0f, 0.0f, 1.0f);

@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
 // Rotationaa8260, Setaa8260, Transformaa8260, QuatTransformaa8260, CopyToaa8260, columns, rotation, translation: GUESS(low) STANDIN

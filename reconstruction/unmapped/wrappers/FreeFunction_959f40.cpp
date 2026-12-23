@@ -7,7 +7,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 #include "FreeFunction_959f40.h"
 
-// Requests the logo resource at the origin.
+// Loads the named resource with a zero vector.
 void Function959f40()
 {
     Load959f40(g_path959f40, Request959f40(0.0f, 0.0f, 0.0f));

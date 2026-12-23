@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
 // 0xb4ef10 Phantomb4ef10::SetBoxb4ef10
@@ -7,7 +7,7 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-reconstruction.json
 #include "Phantomb4ef10.h"
 
-// Stores the bounding box and updates the broad phase.
+// Stores the box and updates the phantom.
 void Phantomb4ef10::SetBoxb4ef10(const Boxb4ef10& a_box)
 {
     box.Copyb4ef10(a_box);

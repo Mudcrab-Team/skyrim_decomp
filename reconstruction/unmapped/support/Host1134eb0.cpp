@@ -7,7 +7,7 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-reconstruction.json
 #include "Host1134eb0.h"
 
-// Empties the table and resets the search state.
+// Empties the table and resets the other members.
 void Host1134eb0::Reset1134eb0()
 {
     table.Clear1134eb0();

@@ -1,7 +1,8 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
-// Listc40e50, Actionc40e50, Startc40e50, Restorec40e50, data, size, unk0C, unk00, duration, elapsed, constraints, originals: GUESS(low) STANDIN
+// Actionc40e50, duration, constraints: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; after hkpSafeEaseConstraintsAction
+// Listc40e50, Startc40e50, Restorec40e50, data, size, unk0C, unk00, elapsed, originals: GUESS(low) STANDIN
 #pragma once
 
 #include <cstdint>

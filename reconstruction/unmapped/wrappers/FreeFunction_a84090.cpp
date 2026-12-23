@@ -7,16 +7,14 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 #include "FreeFunction_a84090.h"
 
-// Reports whether the value is of an empty kind or holds nothing.
+// Reports whether a value of kind 0, 6 or 7 has a count of zero; other kinds report false.
 bool Functiona84090(const Valuea84090* a_value)
 {
-    switch (a_value->kind) {
-    case 0:
+    if (a_value->kind == 0) {
         return Counta84090(a_value) == 0;
-    case 6:
-    case 7:
-        return Counta84090(a_value) == 0;
-    default:
-        return false;
     }
+    if (a_value->kind == 6 || a_value->kind == 7) {
+        return Counta84090(a_value) == 0;
+    }
+    return false;
 }

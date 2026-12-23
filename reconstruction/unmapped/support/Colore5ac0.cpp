@@ -7,5 +7,5 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 #include "Colore5ac0.h"
 
-// Builds the unset color, with every channel at the lowest float.
+// Builds a color with every channel at the lowest float.
 Colore5ac0 g_colore5ac0(-FLT_MAX, -FLT_MAX, -FLT_MAX, -FLT_MAX);

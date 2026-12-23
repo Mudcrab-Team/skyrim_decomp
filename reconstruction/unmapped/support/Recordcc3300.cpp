@@ -7,7 +7,7 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-fpfast-reconstruction.json
 #include "Recordcc3300.h"
 
-// Records the impulse for the expected time, or resets the record.
+// Replaces the time when it is the expected one, or resets the time and the vector.
 void Recordcc3300::Updatecc3300(float a_expected, float a_time)
 {
     if (a_expected == time) {

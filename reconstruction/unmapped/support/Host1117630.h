@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
-// Settings1117630, Host1117630, Set1117630, unk00, unk04, unk08, unk0C, unk10, unk20, unk24, settings: GUESS(low) STANDIN
+// Settings1117630, Host1117630, Set1117630, unk00, unk04, unk08, unk10, unk20, unk24, settings: GUESS(low) STANDIN
 #pragma once
 
 #include <cstdint>
@@ -12,7 +12,6 @@ struct Settings1117630
     std::uint32_t unk00;  // 00
     std::uint32_t unk04;  // 04
     std::uint32_t unk08;  // 08
-    std::uint32_t unk0C;  // 0C
     __m128 unk10;         // 10
     std::uint32_t unk20;  // 20
     bool unk24;           // 24

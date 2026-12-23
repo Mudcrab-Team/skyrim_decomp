@@ -10,7 +10,7 @@
 class Counted130a360
 {
 public:
-    // The last count is read for a check that release builds drop.
+    // The count is read and dropped; guess: what is left of a debug check.
     virtual ~Counted130a360() { references.load(); }
 
     std::atomic<std::int32_t> references;  // 08

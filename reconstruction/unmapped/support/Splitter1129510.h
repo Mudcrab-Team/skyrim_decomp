@@ -1,7 +1,8 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
-// Array1129510, Object1129510, Splitter1129510, data, size, unk0C, memSizeAndRefCount, unk10, unk18, unk20, unk30: GUESS(low) STANDIN
+// Splitter1129510: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; after hkpMoppDefaultSplitter
+// Array1129510, Object1129510, data, size, unk0C, unk08, unk10, unk18, unk20, unk30: GUESS(low) STANDIN
 #pragma once
 
 #include <cstdint>
@@ -23,13 +24,13 @@ class Object1129510
 {
 public:
     Object1129510() :
-        memSizeAndRefCount(0x1FFFF)
+        unk08(0x1FFFF)
     {
     }
 
     virtual ~Object1129510();
 
-    std::uint32_t memSizeAndRefCount;  // 08
+    std::uint32_t unk08;  // 08
 };
 
 class Splitter1129510 : public Object1129510

@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
-// Info866220, World866220, Holder866220, GetWorld866220, GetInfo866220, g_holder866220, g_value866220, Function866220, unk00, value, world: GUESS(low) STANDIN
+// Info866220, World866220, Holder866220, GetWorld866220, GetInfo866220, g_holder866220, g_value866220, Function866220, unk00, value, world, kScale866220: GUESS(low) STANDIN
 #pragma once
 
 #include <cstdint>

@@ -1,7 +1,8 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
-// Shape10e5f50, Container10e5f50, GetFilter10e5f50, Mesh10e5f50, FindFilter10e5f50, GetFilterOrDefault10e5f50, unk08, unk28, defaultFilter: GUESS(low) STANDIN
+// Container10e5f50, GetFilter10e5f50, Mesh10e5f50: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; after hkpShapeContainer::getCollisionFilterInfo and hkpCompressedMeshShapeShared
+// Shape10e5f50, FindFilter10e5f50, GetFilterOrDefault10e5f50, unk08, unk28, defaultFilter: GUESS(low) STANDIN
 #pragma once
 
 #include <cstdint>

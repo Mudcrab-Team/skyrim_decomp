@@ -1,7 +1,8 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
-// Childb42540, GetFirstVertexb42540, Translateb42540, unk00, child, unk38, translation: GUESS(low) STANDIN
+// Translateb42540, translation: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; after hkpConvexTranslateShape
+// Childb42540, GetFirstVertexb42540, unk00, child, unk38: GUESS(low) STANDIN
 #pragma once
 
 #include <cstdint>

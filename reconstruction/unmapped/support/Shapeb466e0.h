@@ -1,7 +1,8 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
-// Transformb466e0, Copyb466e0, Quaternionb466e0, Setb466e0, Shapeb466e0, SetTransformb466e0, columns, values, unk00, rotation, transform: GUESS(low) STANDIN
+// Shapeb466e0, Transformb466e0, SetTransformb466e0, transform: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; after hkpTransformShape
+// Copyb466e0, Quaternionb466e0, Setb466e0, columns, values, unk00, rotation: GUESS(low) STANDIN
 #pragma once
 
 #include <cstdint>
