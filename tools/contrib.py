@@ -107,10 +107,11 @@ COMMUNITY_SOURCES = {
 # for a reused body, never evidence about the Skyrim binary. Optional: setup skips it with
 # --no-sibling, and nothing else depends on it.
 SIBLING_SOURCE = ('momusdigital/fnv_decomp', '.local/sources/fnv_decomp', '2b07cb3ec4b7aa11be96c7567914e11731aebeaf')
-# The Fallout 3 decompilation (CC0-1.0), fetched with the FNV one on the same terms; the origin
-# check reads it, but no name index is built from it.
+# The Fallout 3 and Fallout 4 decompilations (CC0-1.0), fetched with the FNV one on the same terms; the
+# label and origin checks read them, but no name index is built from them.
 SIBLING_EXTRA_SOURCES = {
     'momusdigital/f3_decomp': ('.local/sources/f3_decomp', 'f5bac1b54fc8fde16294c1d6779f27407d0a117b', 'CC0-1.0'),
+    'momusdigital/f4_decomp': ('.local/sources/f4_decomp', 'ac7151ed0bb37ac342190af869627c2e9fe00e5a', 'CC0-1.0'),
 }
 # Steam ids. The app and build ids come from findings/target-pin.md; the depot and manifest of the
 # executable are recorded from the maintainer's own install (its appmanifest lists them, and its
@@ -866,8 +867,10 @@ def compile_unit(ctx, root, compiled, recipe_rel, out_dir, tool):
         ensure_wine_prefix(ctx, env)
         wrapper = unit_build.wrapper_settings(msvc, env)
         if not same_file(wrapper['BINDIR'], tool['bin']):
+            second = SECOND_TOOLCHAINS.get(recipe_toolset(root, recipe_rel))
             raise Stop(MISSING, 'the compiler wrapper selects a different toolset from the recipe pin',
-                       f'{ctx.cli} doctor')
+                       f'{ctx.cli} setup --toolchain {second["alias"]} --accept-vs2015-license   '
+                       '(reinstalls it; a person accepts the licence first)' if second else f'{ctx.cli} doctor')
         problem = unit_build.include_problem(wrapper['INCLUDE'], wrapper['BASE'])
         if problem:
             raise Stop(UNIT, problem)
@@ -1886,8 +1889,72 @@ def source_clone_dir(ctx, rel):
     return ctx.shared_local.joinpath(*parts[1:])
 
 
+def remove_clone(path):
+    """Delete a clone; git marks its object files read-only, which Windows refuses to delete as they are."""
+    def writable(function, name, _error):
+        try:
+            os.chmod(name, 0o700)
+            function(name)
+        except (OSError, TypeError):  # rmtree may also name os.open, which takes more arguments
+            pass  # a file that cannot go stays; the next clean-up tries again
+    shutil.rmtree(path, onerror=writable)
+
+
+ABANDONED = 86400  # seconds; a slow download, or a commit whose editor is open, can take hours
+# The folder a first clone is made in. Short, because Windows limits a path to 260 characters by default and
+# the clones hold long ones: this must not be longer than the names the clones end up with.
+UNFINISHED_CLONE = re.compile(r'\.p[0-9]+')
+
+
+def never_fetched(dest):
+    """Whether `dest` is what a killed first fetch leaves: empty, or a new `.git` without a single commit.
+
+    Anything else may be someone's work: a clone or worktree without checked-out files, or one with
+    staged files, branches, tags, stashes or a detached commit."""
+    git_dir = dest / '.git'
+    if dest.is_symlink() or not dest.is_dir() or {p.name for p in dest.iterdir()} - {'.git'}:
+        return False
+    if not git_dir.exists() and not git_dir.is_symlink():
+        return True
+    if git_dir.is_symlink() or not git_dir.is_dir():
+        return False
+    if any((git_dir / name).exists() for name in ('index', 'packed-refs', 'worktrees', 'logs', 'reftable')):
+        return False
+    if any(p.is_file() for p in (git_dir / 'refs').rglob('*')):
+        return False
+    head = git_dir / 'HEAD'
+    return not head.exists() or head.read_text(errors='replace').startswith('ref: ')
+
+
+def clear_abandoned(dest):
+    """Remove what a killed fetch of the clone at `dest` left behind, once it is old enough not to be in use.
+
+    That is an unfinished clone beside it, a git lock in it (git would refuse every later update), and
+    `dest` itself when nothing was ever fetched into it, which the checks would take for a clone."""
+    def abandoned(path):
+        try:
+            return time.time() - path.stat().st_mtime > ABANDONED
+        except OSError:
+            return False
+    for path in dest.parent.glob('.p*'):
+        if UNFINISHED_CLONE.fullmatch(path.name) and not path.is_symlink() and path.is_dir() and abandoned(path):
+            remove_clone(path)
+    if dest.is_symlink() or not dest.is_dir():
+        return
+    for path in (dest / '.git').glob('*.lock'):
+        if abandoned(path):
+            path.unlink(missing_ok=True)
+    newest = dest / '.git' if (dest / '.git').exists() else dest
+    if abandoned(newest) and never_fetched(dest):
+        remove_clone(dest)
+
+
 def fetch_sources(ctx, sources=None):
-    """Shallow clones of the pinned community naming sources, for the label and origin checks."""
+    """Shallow clones of the pinned community naming sources, for the label and origin checks.
+
+    A first clone is made beside its place and moved there when it is complete: the checks take any folder
+    at that place for a clone, so a failed download must not leave an empty one. An existing clone is
+    updated where it is, so git keeps refusing to overwrite someone's own edits in it."""
     done = []
     for repo, (rel, rev, _lic) in (COMMUNITY_SOURCES if sources is None else sources).items():
         dest = source_clone_dir(ctx, rel)
@@ -1895,13 +1962,29 @@ def fetch_sources(ctx, sources=None):
             head = git(ctx, 'rev-parse', 'HEAD', check=False, cwd=dest)
             if head == rev:
                 continue
-        dest.mkdir(parents=True, exist_ok=True)
-        for args in (['init', '-q'], ['fetch', '-q', '--depth', '1', f'https://github.com/{repo}.git', rev],
-                     ['-c', 'advice.detachedHead=false', 'checkout', '-q', 'FETCH_HEAD']):
-            proc = ctx.run(['git', *args], cwd=dest, capture_output=True, text=True)
-            if proc.returncode != 0:
-                raise Stop(NETWORK, f'cannot fetch {repo}@{rev[:7]}: {proc.stderr.strip()[:200]}',
-                           f'{ctx.cli} setup --yes   (retry when online)')
+        try:
+            clear_abandoned(dest)
+        except OSError as exc:
+            raise Stop(FAILED, f'cannot clean up the clone of {repo}: {exc}') from None
+        first = not dest.exists()
+        work = dest.with_name(f'.p{os.getpid()}') if first else dest
+        work.mkdir(parents=True, exist_ok=True)
+        try:
+            for args in (['init', '-q'], ['fetch', '-q', '--depth', '1', f'https://github.com/{repo}.git', rev],
+                         ['-c', 'advice.detachedHead=false', 'checkout', '-q', 'FETCH_HEAD']):
+                proc = ctx.run(['git', *args], cwd=work, capture_output=True, text=True)
+                if proc.returncode != 0:
+                    raise Stop(NETWORK, f'cannot fetch {repo}@{rev[:7]}: {proc.stderr.strip()[:200]}',
+                               f'{ctx.cli} setup --yes   (retry when online)')
+            if first:
+                try:
+                    work.rename(dest)
+                except OSError as exc:
+                    if not dest.is_dir():  # otherwise another run finished the same clone first
+                        raise Stop(FAILED, f'cannot move the clone of {repo} into place: {exc}') from None
+        finally:
+            if first and work.exists():
+                remove_clone(work)
         done.append(repo)
     return done
 
@@ -3922,6 +4005,26 @@ def run_compare(ctx, ident=None, root=None, retry=True, quiet=False, draft_rva=N
         timer.record(compare_log(ctx), ctx.repo, outcome)
 
 
+def refused_headers(root, names):
+    """A line per angle include in `names` that `submit` refuses (contrib_screen.screen_tree), so that a
+    contributor sees it at the first compare and not after the whole batch passed."""
+    from contrib_screen import STANDARD_HEADERS, quoted_includes
+    out = []
+    for name in names:
+        path = Path(root) / name
+        if not path.is_file():
+            continue
+        try:
+            includes = quoted_includes(path.read_bytes(), name)
+        except ValueError:
+            continue  # the compile and the submit screen report the spelling
+        for kind, target in includes:
+            if kind == '<' and target not in STANDARD_HEADERS and not (Path(root) / 'reconstruction' / target).is_file():
+                fix = 'include <intrin.h> instead' if target.endswith('mmintrin.h') else 'use an allowed header'
+                out.append(f'{name}: <{target}> is not an allowed header, so submit refuses it; fix: {fix}')
+    return out
+
+
 def _run_compare(ctx, ident, root, retry, quiet, draft_rva, timer):
     import verify_function
     say = (lambda _line: None) if quiet else ctx.say
@@ -3954,6 +4057,9 @@ def _run_compare(ctx, ident, root, retry, quiet, draft_rva, timer):
     warnings = pdb_warnings(ctx, task, root)
     for w in warnings:
         say(f'PDB warning (advisory; a byte match decides): {w}')
+    refused = refused_headers(root, sorted({task['compiled'], *task.get('contrib', {}).get('unit', ())}))
+    for line in refused:
+        say('warning: ' + line)
     recipe = unit_recipe(root, task['compiled'], task['recipe'])
     if recipe != task['recipe']:
         say(f'recipe: {recipe} (named by the unit; the task had {task["recipe"]})')
@@ -4021,6 +4127,7 @@ def _run_compare(ctx, ident, root, retry, quiet, draft_rva, timer):
                'compiler': 'pinned' if built['compiler'] in ('wine', 'native') else 'override',
                'image_sha256_pinned': True, 'comparator': first.get('comparator'),
                'contract_version': first.get('contract_version'), 'functions': results,
+               'refused_headers': refused,
                'bind': [line.strip() for line in bind_lines], 'retry': retry_notes, 'practice': task.get('contrib', {}).get('practice', False),
                'private_dir': str(out)}
     passed = sum(r['result'] == 'pass' for r in results)
@@ -5495,7 +5602,8 @@ def parser():
                    help='a person has read and accepted the Visual Studio 2015 Community licence (for --toolchain havok)')
     s.add_argument('--no-install', action='store_true', help='print package commands instead of running them')
     s.add_argument('--no-sources', action='store_true')
-    s.add_argument('--no-sibling', action='store_true', help='skip the optional FNV decompilation clone (about 175 MB)')
+    s.add_argument('--no-sibling', action='store_true', help='skip the optional FNV, Fallout 3 and Fallout 4 decompilation clones '
+                   '(Fallout 4 alone is about 100 MB to download and 700 MB on disk)')
     s.add_argument('--no-self-test', action='store_true')
     s.add_argument('--steamcmd', action='store_true', help="also install Valve's SteamCMD")
     s.add_argument('--accept-winget-source-agreements', action='store_true',
