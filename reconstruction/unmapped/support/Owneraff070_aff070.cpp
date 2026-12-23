@@ -12,7 +12,7 @@ void Owneraff070::Functionaff070(Itemaff070** a_items, std::int32_t a_count, flo
 {
     for (std::int32_t i = 0; i < a_count; ++i) {
         if (a_items[i]) {
-            a_items[i]->Vfunc03(this, a_time);
+            a_items[i]->Unk_03(this, a_time);
         }
     }
 }

@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; through hkArray.h, hkArrayUtil.h and hkContainerHeapAllocator.h, CommonLibSSE-NG declarations and CrashLogger PDB names; names from the 2013 linker map).
+// Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations through bshavok/hkArray.h, bshavok/hkArrayUtil.h and bshavok/hkContainerHeapAllocator.h).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // Ownerab6050, Functionab6050, Calleeab60b0, unk00, unk08, items, kNotOwnedFlag: GUESS(low) STANDIN; only what the code uses is declared

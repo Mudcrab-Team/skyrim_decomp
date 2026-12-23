@@ -19,6 +19,6 @@ std::uint32_t Ownerab7620::Functionab7620()
 {
     MaskGathererab7620 gatherer;
     Calleeab7660(gatherer);
-    // InvertedMask_ab2590 reads only the value, which is at the same offset in both types
+    // guess: the cast is sound because InvertedMask_ab2590 reads nothing but value, at the same offset in both types
     return TableQueries::InvertedMask_ab2590(reinterpret_cast<const QueryData::InvertedMaskData*>(&gatherer));
 }

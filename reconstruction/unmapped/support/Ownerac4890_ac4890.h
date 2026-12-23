@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; declarations from Objac4ba0.h; through hkContainerHeapAllocator.h, CommonLibSSE-NG declarations and CrashLogger PDB names).
+// Source exposure: mixed (the pinned image listing; unmapped/support/Objac4ba0.h; CommonLibSSE-NG declarations through bshavok/hkContainerHeapAllocator.h).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // Ownerac4890, kCapacity: GUESS(low) STANDIN; only what the code uses is declared
@@ -11,7 +11,7 @@
 
 #include "Objac4ba0.h"
 
-// The table with its constructor; guess: the same class as Objac4ba0.
+// Derived from Objac4ba0 only to add the constructor; guess: the two are one class.
 class Ownerac4890 : public Objac4ba0
 {
 public:

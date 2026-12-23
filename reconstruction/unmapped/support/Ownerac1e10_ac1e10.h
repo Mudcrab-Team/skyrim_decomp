@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; through hkBool.h, sibling declarations and CrashLogger PDB layout; the twin unit reconstruction/unmapped/support/Ownerab9670_ab9670.cpp).
+// Source exposure: mixed (the pinned image listing; bshavok/hkBool.h; the twin unit reconstruction/unmapped/support/Ownerab9670_ab9670.cpp).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: Stamped as a twin of 0xab9670 (unmapped/support/Ownerab9670_ab9670.cpp): source copied, names replaced by placeholders, no other change.
 // Ownerac1e10, Keyac1e10, Functionac1e10, unk00, unk08, unk10, a_left, a_right: GUESS(low) STANDIN; only what the code uses is declared

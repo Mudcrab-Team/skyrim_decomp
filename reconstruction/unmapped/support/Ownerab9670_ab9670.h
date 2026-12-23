@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; through hkBool.h, sibling declarations and CrashLogger PDB layout).
+// Source exposure: mixed (the pinned image listing; bshavok/hkBool.h).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // Ownerab9670, Keyab9670, Functionab9670, unk00, unk08, unk10, a_left, a_right: GUESS(low) STANDIN; only what the code uses is declared

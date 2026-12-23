@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; declarations from Objac4bd0.h; through hkContainerHeapAllocator.h, CommonLibSSE-NG declarations and CrashLogger PDB names; the twin unit reconstruction/unmapped/support/Ownerac47e0_ac47e0.cpp).
+// Source exposure: mixed (the pinned image listing; unmapped/support/Objac4bd0.h; CommonLibSSE-NG declarations through bshavok/hkContainerHeapAllocator.h; the twin unit reconstruction/unmapped/support/Ownerac47e0_ac47e0.cpp).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: Stamped as a twin of 0xac47e0 (unmapped/support/Ownerac47e0_ac47e0.cpp): source copied, names replaced by placeholders, the table type changed to Objac4bd0.
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2.json

@@ -8,7 +8,7 @@
 #include "unmapped/support/FreeFunction_b2aae0.h"
 
 // Not reconstructed here; guess: acts on the child.
-void Functionb2bdf0(Childb2aae0* a_child);
+void Functionb2bdf0(Childb2aae0* a_child);  // callee at 0xb2bdf0
 
 // An empty class: the function uses nothing of its object.
 class Ownerada4a0

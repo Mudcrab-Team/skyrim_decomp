@@ -16,7 +16,7 @@ public:
 
     // Sets the two words to their starting values.
     MaskGathererab7620() : unk08(kInitial08), value(kInitialValue) {}
-    virtual void Unk_00();  // 00
+    virtual void Unk_00();  // 00  // not reconstructed here
 
     std::uint32_t unk08;  // 08
     std::uint32_t unk0c;  // 0C
@@ -27,7 +27,7 @@ class Ownerab7620
 {
 public:
     // Not reconstructed here; guess: visits its contents with a_gatherer.
-    void Calleeab7660(MaskGathererab7620& a_gatherer);
+    void Calleeab7660(MaskGathererab7620& a_gatherer);  // callee at 0xab7660
     // guess: hands a new gatherer to Calleeab7660, then returns what InvertedMask_ab2590 makes of its
     // value.
     std::uint32_t Functionab7620();  // compared: 0xab7620

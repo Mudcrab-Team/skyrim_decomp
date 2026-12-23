@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; through hkBool.h, sibling declarations and CrashLogger PDB layout).
+// Source exposure: mixed (the pinned image listing; bshavok/hkBool.h).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2.json

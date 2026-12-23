@@ -2,10 +2,9 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // hkContainerDebugAllocator, Allocator: EXE_RTTI; the base is the one main names at its destructor
+// operator delete, p: GUESS(low)
 // TableStoreLeafaaa700: from unmapped/leaves/TableStoreLeafaaa700.h, labelled there
 #pragma once
-
-#include <cstddef>
 
 #include "../leaves/TableStoreLeafaaa700.h"
 
@@ -20,8 +19,8 @@ public:
         // Sets nothing of its own. Not compared: defined for the vftable and the deleting destructor.
         Allocator();
 
-        // Releases nothing: the class-level delete leaves the memory alone.
-        static void operator delete(void*, std::size_t) {}
+        // Releases nothing: the class-level delete leaves the memory to whoever placed the object.
+        void operator delete(void* p) {}
     };
 };
-static_assert(sizeof(hkContainerDebugAllocator::Allocator) == 8, "the size passed to the delete");
+static_assert(sizeof(hkContainerDebugAllocator::Allocator) == 8, "hkContainerDebugAllocator::Allocator size");

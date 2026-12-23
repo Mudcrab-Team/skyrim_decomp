@@ -13,6 +13,7 @@ struct Elementab59e0
     std::uint64_t key;       // 00
     std::uint64_t unk08[2];  // 08
 };
+static_assert(sizeof(Elementab59e0) == 0x18, "Elementab59e0 size");
 
 class Ownerab59e0
 {

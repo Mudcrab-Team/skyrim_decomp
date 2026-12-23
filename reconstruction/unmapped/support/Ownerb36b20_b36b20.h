@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; community declarations through hkReferencedObject_aa26b0.h).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
-// Ownerb36b20, Baseb36b20, RefHolderb36b20, kTypeb36b20, kUntaggedb36b20, unk08, unk10, unk18, unk20, unk28, a_arg1, a_arg2: GUESS(low); owner and roles unknown
+// Ownerb36b20, Baseb36b20, RefHolderb36b20, kTypeb36b20, kUntaggedb36b20, unk08, unk10, unk18, unk20, unk28, a_arg1, a_arg2: GUESS(low) STANDIN; owner and roles unknown, only what the code uses is declared
 // hkReferencedObject, AddReference, memSizeAndFlags, referenceCount: from bshavok/hkReferencedObject_aa26b0.h, labelled there
 #pragma once
 

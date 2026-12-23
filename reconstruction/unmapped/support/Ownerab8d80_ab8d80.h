@@ -7,7 +7,7 @@
 #include <cstddef>
 #include <cstdint>
 
-// A map from a 64-bit key to a 64-bit value; only its lookup is used here.
+// guess: a map from a 64-bit key to a 64-bit value; only its lookup is used here.
 struct Mapaa6960
 {
     // Not reconstructed here; guess: returns the value stored for a_key, or a_default.

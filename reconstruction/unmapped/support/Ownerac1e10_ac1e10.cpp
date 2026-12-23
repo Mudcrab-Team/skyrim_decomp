@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; through hkBool.h, sibling declarations and CrashLogger PDB layout; the twin unit reconstruction/unmapped/support/Ownerab9670_ab9670.cpp).
+// Source exposure: mixed (the pinned image listing; bshavok/hkBool.h; the twin unit reconstruction/unmapped/support/Ownerab9670_ab9670.cpp).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: Stamped as a twin of 0xab9670 (unmapped/support/Ownerab9670_ab9670.cpp): source copied, names replaced by placeholders, no other change.
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2.json
