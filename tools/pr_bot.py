@@ -4052,6 +4052,10 @@ class Bot:
             obsolete = comments
         else:
             return
+        if edited:
+            # The comment now says something else, so `notice_repair` must read it again for whichever head is live.
+            for audited in [a for a in tuple(self.notice_audited) if a[0] == number]:
+                self.notice_audited.discard(audited)
         if edited and not self.dry_run and self.github_env is not None:
             try:
                 write_json_atomic(self.work / 'last-sticky-edit.json', {'pr': number, 'time': stamp()})
@@ -7148,6 +7152,8 @@ class Bot:
         """Write the final sticky comment, saving its payload first when merged so a failure can retry."""
         if state.get('merged'):
             state.set('final_comment', {'body': body, 'create': bool(create)})
+        else:
+            state.set('told', body)  # `notice_repair` puts it back when the author returns to this head
         self.say(number, body, create=create)
         state.set('commented', True)
         state.drop('final_comment')
@@ -7491,20 +7497,55 @@ class Bot:
         ask = family_lines(dict(family_note=family_note_present(files), generator=generator_changed(files)))
         return self.finish(pr, state, decision, started, comment='\n\n'.join([TOOLING_COMMENT, *ask]))
 
+    def saved_status(self, pr, state):
+        """The comment that told the author the bot is done with this head, from its saved state; None when the bot
+        still works on the head, merged it, or saved no text for it."""
+        head = pr['headRefOid']
+
+        def body(text, kind, code, **extra):
+            return sticky_body(head, text, meta=dict(head=head, kind=kind, code=(code if code != 'unknown' else None),
+                                                     **extra))
+        if state.get('merged'):
+            return None
+        if self.bot_error_blocked(pr):
+            return body(BOT_ERROR_COMMENT, 'bot-error', (state.get('bot_error') or {}).get('code'))
+        if self.already_rejected(pr):
+            rejected, text = rejection_info(state), state.get('rejection')
+            return body(text, 'rejected', rejected.get('code'), reason=rejected['reason']) if text else None
+        return state.get('told') if state.get('done') and state.get('commented') else None
+
     def notice_repair(self, pr, state):
-        """None when nothing was read, else whether the head was sent back through its hold.
+        """None when nothing was read, else whether the head was sent back through its hold or told again.
 
         The saved state says the author was told; the bot's own comment for the head must agree. It can be gone
         (hidden by another operator's bot, deleted) or never have been written because the write failed after the
-        state was saved. The head then goes through its hold again, once per run. A conflict also goes again when
-        `conflicting` has since learned to resolve or say more.
+        state was saved. Or the author pushed another head, whose status or claim note replaced it, and then went
+        back to this one. A held head then goes through its hold again; any other gets its saved status back, with
+        nothing run again. A head is read once per run and again after this bot wrote on the PR (`write_sticky`).
+        A conflict also goes again when `conflicting` has since learned to resolve or say more.
         """
         number, head = pr['number'], pr['headRefOid']
+        if self.dry_run or (number, head) in self.notice_audited:
+            return None
         blocked = (state.get('summary') or {}).get('blocked')
-        if self.dry_run or blocked not in ('conflict', 'self-review') or (number, head) in self.notice_audited:
+        held = blocked in ('conflict', 'self-review')
+        saved = None if held else self.saved_status(pr, state)
+        if not held and saved is None:
             return None
         named = [c['body'] for c in self.bot_comments(number) if f'Bot status for head {head[:8]} ' in c['body']]
+        if not named:
+            # The author could not see the status, so the old clock must not close the PR as soon as it is back.
+            state.drop('waiting')
+            if saved is not None:
+                try:
+                    deadline_write(self, pr, saved)
+                except pr_claims.ClaimError as exc:
+                    print(f'{stamp()} pr {number}: status for head {head[:8]} not restored yet: {exc}', flush=True)
+                    return False
+                print(f'{stamp()} pr {number}: restored the status for head {head[:8]}', flush=True)
         self.notice_audited.add((number, head))
+        if saved is not None:
+            return not named
         if blocked == 'conflict':
             repair = not named or (state.get('conflict_logic') or 0) < CONFLICT_LOGIC
             for key in ('done', 'commented', 'summary', 'conflict_logic') if repair else ():
@@ -9212,7 +9253,8 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
             for pr in candidates:
                 try:
                     state = State(directory, pr['number'], pr['headRefOid'])
-                    if audits < NOTICE_AUDITS_PER_TICK:
+                    # Not while a worker has the PR, perhaps on an earlier head: it would write over the repair.
+                    if audits < NOTICE_AUDITS_PER_TICK and pr['number'] not in inflight:
                         try:
                             audits += bot.notice_repair(pr, state) is not None
                         except GhFailure as exc:

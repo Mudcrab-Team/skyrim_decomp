@@ -11,6 +11,7 @@ import re
 import subprocess
 import tempfile
 import threading
+import time
 import unittest
 from unittest.mock import Mock, patch
 
@@ -290,6 +291,39 @@ class PrClaimTests(unittest.TestCase):
                 pr_bot.poll(bot, 0, workers=1, sleep=sleep, rounds=1)
         self.assertEqual(checked, [1])
         self.assertEqual(self.api.assignees[1], set())  # an unchanged verdict takes no claim
+
+    def test_a_head_the_author_goes_back_to_gets_its_status_once_the_worker_is_done(self):
+        rejected, other = 'a' * 40, 'b' * 40
+        row = dict(self.row(1), headRefOid=other)
+        ticks, during, started, release = [], [], threading.Event(), threading.Event()
+        with tempfile.TemporaryDirectory() as path:
+            bot = self.claim_bot(path, [row])
+            state = pr_bot.State(bot.work / 'state', 1, rejected)
+            state.set('rejection', 'wrong header')
+            state.set('rejected', dict(reason='header', code=bot.code_sha))
+            bot.comments = [dict(id=1, login='first', body=pr_bot.sticky_body(rejected, 'wrong header'))]
+            bot.warm = lambda pr: None
+
+            def attempt(pr):  # the bot takes the other head and is slow
+                bot.note_claim_activity(1)
+                started.set()
+                release.wait(5)
+            bot.attempt = attempt
+
+            def sleep(_):
+                ticks.append(1)
+                started.wait(5)
+                row['headRefOid'] = rejected
+                if len(ticks) == 3:
+                    during.append(bot.comments[-1]['body'])
+                    release.set()
+                time.sleep(0.05)
+            with contextlib.redirect_stdout(io.StringIO()):
+                pr_bot.poll(bot, 0, workers=1, sleep=sleep, rounds=8)
+        self.assertIn('earlier version (aaaaaaaa)', during[0])  # not written under the worker's claim
+        self.assertIn('Bot status for head aaaaaaaa', bot.comments[-1]['body'])
+        self.assertIn('wrong header', bot.comments[-1]['body'])
+        self.assertEqual(self.api.assignees[1], set())
 
 
 class OperatorTests(unittest.TestCase):
