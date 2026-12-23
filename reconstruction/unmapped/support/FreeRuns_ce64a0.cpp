@@ -13,18 +13,62 @@ std::size_t FreeRuns_ce64a0::MergeFrom(Run_ce64a0* a_run)
 {
     std::size_t size = a_run->size;
     Run_ce64a0* tail = a_run;
-    Run_ce64a0* adjacent = a_run->Advance(size);
+    Run_ce64a0* adjacent = RunAfter_ce64a0(a_run, size);
     std::size_t length;
     if (adjacent < end && !((length = adjacent->size) & 1)) {
-        Remove(a_run, size);
+        {
+            Run_ce64a0*& head = ListFor(size);
+            if (a_run->next == a_run) {
+                head = nullptr;
+            } else {
+                a_run->next->previous = a_run->previous;
+                a_run->previous->next = a_run->next;
+                if (head == a_run) {
+                    head = a_run->next;
+                }
+                a_run->previous = a_run->next = reinterpret_cast<Run_ce64a0*>(0xdecafbadU);
+            }
+            if (a_run == mergeCursor) {
+                mergeCursor = current;
+            }
+            --freeBlocks;
+        }
         do {
             tail = adjacent;
-            Remove(adjacent, length);
+            {
+                Run_ce64a0*& head = ListFor(length);
+                if (adjacent->next == adjacent) {
+                    head = nullptr;
+                } else {
+                    adjacent->next->previous = adjacent->previous;
+                    adjacent->previous->next = adjacent->next;
+                    if (head == adjacent) {
+                        head = adjacent->next;
+                    }
+                    adjacent->previous = adjacent->next = reinterpret_cast<Run_ce64a0*>(0xdecafbadU);
+                }
+                if (adjacent == mergeCursor) {
+                    mergeCursor = current;
+                }
+                --freeBlocks;
+            }
             size += length;
-            adjacent = adjacent->Advance(length);
+            adjacent = RunAfter_ce64a0(adjacent, length);
         } while (adjacent < end && !((length = adjacent->size) & 1));
         a_run->size = size;
-        Add(a_run, size);
+        {
+            Run_ce64a0*& head = ListFor(size);
+            if (head) {
+                a_run->next = head;
+                a_run->previous = head->previous;
+                head->previous->next = a_run;
+                head->previous = a_run;
+            } else {
+                a_run->next = a_run->previous = a_run;
+            }
+            head = a_run;
+            ++freeBlocks;
+        }
     }
     if (tail == last) {
         last = a_run;
