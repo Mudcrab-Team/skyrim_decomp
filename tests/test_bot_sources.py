@@ -5,6 +5,7 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 from unittest import mock
 
@@ -89,6 +90,52 @@ class RefreshTests(unittest.TestCase):
         self.assertEqual(self.refresh(self.spec('a', 'f' * 40)), ([], ['o/a']))
         self.assertEqual(git(self.clone('a'), 'rev-parse', 'HEAD'), rev)
 
+    def age(self, path, seconds):
+        then = time.time() - seconds
+        os.utime(path, (then, then))
+
+    def test_an_old_lock_of_a_killed_update_is_cleared_and_a_fresh_one_is_respected(self):
+        old, new = self.upstream('o/a', 'one', 'two')
+        self.refresh(self.spec('a', old))
+        lock = self.clone('a') / '.git/index.lock'
+        lock.write_text('')
+        self.assertEqual(self.refresh(self.spec('a', new)), ([], ['o/a']))
+        self.age(lock, contrib.ABANDONED_AFTER + 60)
+        self.assertEqual(self.refresh(self.spec('a', new)), (['o/a'], []))
+        self.assertEqual((self.clone('a') / 'a.h').read_text(), 'two')
+
+    def test_leftovers_of_killed_first_clones_are_removed(self):
+        (rev,) = self.upstream('o/a', 'one')
+        sources = self.root / '.local/sources'
+        git_folder = sources / 'a/.git'
+        git_folder.mkdir(parents=True)  # what a failed setup used to leave
+        for name, seconds in (('a.partial-1', contrib.ABANDONED_AFTER + 60), ('a.partial-2', 0)):
+            (sources / name).mkdir()
+            self.age(sources / name, seconds)
+        self.assertEqual(self.refresh(self.spec('gone', 'f' * 40)), ([], ['o/gone']))
+        self.assertEqual(self.refresh({'o/a': ('.local/sources/a', 'f' * 40, 'MIT')}), ([], ['o/a']))
+        self.assertEqual([p.name for p in sources.iterdir()], ['a.partial-2'])  # another run may still use this one
+        self.assertEqual(self.refresh(self.spec('a', rev)), (['o/a'], []))
+
+    def test_an_operators_edits_are_not_overwritten_or_removed(self):
+        old, new = self.upstream('o/a', 'one', 'two')
+        self.refresh(self.spec('a', old))
+        (self.clone('a') / 'a.h').write_text('mine')
+        self.assertEqual(self.refresh(self.spec('a', new)), ([], ['o/a']))
+        self.assertEqual((self.clone('a') / 'a.h').read_text(), 'mine')
+
+    def test_the_bots_runner_ends_a_child_that_holds_the_pipes(self):
+        import pr_bot
+        child = 'import time; time.sleep(30)'
+        parent = f'import subprocess, sys; subprocess.Popen([sys.executable, "-c", {child!r}]).wait()'
+        began = time.monotonic()
+        with self.assertRaises(subprocess.TimeoutExpired):
+            pr_bot.run_git_in_group([sys.executable, '-c', parent], cwd=self.dir, timeout=2, env=self.env)
+        self.assertLess(time.monotonic() - began, 15)
+        done = pr_bot.run_git_in_group([sys.executable, '-c', 'import os; print(os.environ["X"])'], cwd=self.dir,
+                                       timeout=20, env={**self.env, 'X': 'seen'}, capture_output=True, text=True)
+        self.assertEqual((done.returncode, done.stdout.strip()), (0, 'seen'))
+
     def test_the_budget_covers_all_sources_and_git_never_prompts(self):
         ticks = iter(range(0, 1000, 40))
         done = self.refresh({**self.spec('a', 'a' * 40), **self.spec('b', 'b' * 40)}, budget=100,
@@ -110,6 +157,10 @@ class RefreshTests(unittest.TestCase):
         config.write_text(json.dumps({'sibling_checkouts': {'momusdigital/fnv_decomp': '/mine/fnv'}}))
         sources = {'momusdigital/fnv_decomp': ('.local/sources/fnv_decomp', 'a' * 40, 'CC0-1.0')}
         self.assertEqual(self.refresh(sources), ([], []))
+        self.assertIn('not refreshed', self.lines[-1])
+        # The default folder spelled in full is still the default folder.
+        config.write_text(json.dumps({'sibling_checkouts': {'momusdigital/fnv_decomp': str(self.clone('fnv_decomp'))}}))
+        self.assertEqual(bot_sources.elsewhere(self.root, self.env), set())
         self.env['SR_BOT_FETCH_SOURCES'] = '0'
         self.assertEqual(self.refresh(self.spec('a', 'a' * 40)), ([], []))
         self.assertEqual(self.commands, [])

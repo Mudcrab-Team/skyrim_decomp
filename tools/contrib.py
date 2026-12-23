@@ -1893,16 +1893,42 @@ def remove_clone(path):
         try:
             os.chmod(name, 0o700)
             function(name)
-        except OSError:
+        except (OSError, TypeError):  # rmtree may also name os.open, which takes more arguments
             pass  # what is left is a `.partial-` folder that no tool reads
     shutil.rmtree(path, onerror=writable)
+
+
+ABANDONED_AFTER = 3600  # seconds; no single fetch of a source takes this long
+
+
+def clear_abandoned(dest):
+    """Remove what a killed fetch of the clone at `dest` left behind.
+
+    That is an old `.partial-` folder beside it, an old git lock in it (git would refuse every later
+    update), and `dest` itself when it holds no files, which the checks would take for a clone."""
+    def abandoned(path):
+        try:
+            return time.time() - path.stat().st_mtime > ABANDONED_AFTER
+        except OSError:
+            return False
+    for path in dest.parent.glob(f'{dest.name}.partial-*'):
+        if abandoned(path):
+            remove_clone(path)
+    if dest.is_symlink() or not dest.is_dir():
+        return
+    for path in (dest / '.git').glob('*.lock'):
+        if abandoned(path):
+            path.unlink(missing_ok=True)
+    if {p.name for p in dest.iterdir()} <= {'.git'} and not (dest / '.git/index').exists():
+        remove_clone(dest)
 
 
 def fetch_sources(ctx, sources=None):
     """Shallow clones of the pinned community naming sources, for the label and origin checks.
 
     A first clone is made beside its place and moved there when it is complete: the checks take any folder
-    at that place for a clone, so a failed download must not leave an empty one."""
+    at that place for a clone, so a failed download must not leave an empty one. An existing clone is
+    updated where it is, so git keeps refusing to overwrite someone's own edits in it."""
     done = []
     for repo, (rel, rev, _lic) in (COMMUNITY_SOURCES if sources is None else sources).items():
         dest = source_clone_dir(ctx, rel)
@@ -1910,6 +1936,10 @@ def fetch_sources(ctx, sources=None):
             head = git(ctx, 'rev-parse', 'HEAD', check=False, cwd=dest)
             if head == rev:
                 continue
+        try:
+            clear_abandoned(dest)
+        except OSError as exc:
+            raise Stop(FAILED, f'cannot clean up the clone of {repo}: {exc}') from None
         first = not dest.exists()
         work = dest.with_name(f'{dest.name}.partial-{os.getpid()}') if first else dest
         work.mkdir(parents=True, exist_ok=True)

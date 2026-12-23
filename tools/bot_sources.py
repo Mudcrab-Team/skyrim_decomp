@@ -6,7 +6,8 @@ source or a moved pin used to wait for someone at the host. The bot calls `refre
 deploy restarts it, so the pins are those of the code that is running, and no pull request is being checked yet.
 
 A failure is logged and the bot starts anyway: the origin check already reports a cited source it cannot read as
-unverified, and the next restart tries again. `SR_BOT_FETCH_SOURCES=0` turns this off. The anonymous sibling is not
+unverified, and a later restart tries again (git's lock from a killed update is cleared once it is an hour old).
+`SR_BOT_FETCH_SOURCES=0` turns this off. The anonymous sibling is not
 public and is never fetched here.
 """
 import os
@@ -27,9 +28,13 @@ def public_sources():
 def elsewhere(root, env):
     """Repositories this host's config reads from a folder of the operator's own; those are left alone."""
     import check_labels
+    from local_paths import local_path
+
+    def place(path):
+        return os.path.normcase(local_path(root, path, env).resolve())
     checkouts = {**check_labels.configured_checkouts(root, env), **check_labels.configured_siblings(root, env)}
     defaults = {**check_labels.DEFAULT_CHECKOUTS, **check_labels.DEFAULT_SIBLINGS}
-    return {repo for repo, path in checkouts.items() if str(path) != defaults.get(repo)}
+    return {repo for repo, path in checkouts.items() if repo in defaults and place(path) != place(defaults[repo])}
 
 
 def refresh(root, env=None, sources=None, runner=subprocess.run, clock=time.monotonic, log=print, budget=BUDGET):
@@ -56,6 +61,7 @@ def refresh(root, env=None, sources=None, runner=subprocess.run, clock=time.mono
 
     for repo, spec in wanted.items():
         if repo in skipped:
+            log(f'sources: {repo} is read from a folder this host configured; not refreshed', flush=True)
             continue
         try:
             # One at a time, so a source that cannot be fetched does not keep back the others.
@@ -66,5 +72,5 @@ def refresh(root, env=None, sources=None, runner=subprocess.run, clock=time.mono
         except Exception as exc:
             failed.append(repo)
             log(f'sources: NOT refreshed {repo}@{spec[1][:8]} ({type(exc).__name__}: {exc}); pull requests that cite '
-                'it may be reported as unverified; the next restart tries again', file=sys.stderr, flush=True)
+                'it may be reported as unverified; a later restart tries again', file=sys.stderr, flush=True)
     return fetched, failed
