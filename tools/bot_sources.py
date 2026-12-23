@@ -2,20 +2,20 @@
 
 The origin check compares a pull request with the public decompilations and community headers cloned under
 `.local/sources`. `contrib.py setup` makes those clones, but a bot that deploys itself never runs it, so a new
-source or a moved pin used to wait for someone at the host. The bot calls `refresh` when it starts polling: every
-deploy restarts it, so the pins are those of the code that is running, and no pull request is being checked yet.
+source or a moved pin used to wait for someone at the host. The bot calls `refresh` when it starts polling, which is
+after every deploy and about hourly: the pins are those of the code that is running, and no pull request is being
+checked yet. With every clone at its pin this only asks git for each HEAD.
 
 A failure is logged and the bot starts anyway: the origin check already reports a cited source it cannot read as
-unverified, and a later restart tries again (git's lock from a killed update is cleared once it is an hour old).
-`SR_BOT_FETCH_SOURCES=0` turns this off. The anonymous sibling is not
-public and is never fetched here.
+unverified, and a later restart tries again (what a killed fetch left is cleared once it is a day old).
+`SR_BOT_FETCH_SOURCES=0` turns this off. The anonymous sibling is not public and is never fetched here.
 """
 import os
 import subprocess
 import sys
 import time
 
-BUDGET = 900  # seconds for all sources together; a first clone of the largest takes about half a minute
+BUDGET = 300  # seconds for all sources together, since a stalled download holds up every start; the largest took 25
 
 
 def public_sources():

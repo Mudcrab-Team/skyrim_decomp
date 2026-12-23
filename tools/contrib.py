@@ -1898,8 +1898,10 @@ def remove_clone(path):
     shutil.rmtree(path, onerror=writable)
 
 
-ABANDONED_LOCK = 3600  # seconds; git holds a lock only while it writes one file or one checkout
-ABANDONED_CLONE = 86400  # seconds; `setup` sets no time limit, and a slow download can take hours
+ABANDONED = 86400  # seconds; a slow download, or a commit whose editor is open, can take hours
+# The folder a first clone is made in. Short, because Windows limits a path to 260 characters by default and
+# the clones hold long ones: this must not be longer than the names the clones end up with.
+UNFINISHED_CLONE = re.compile(r'\.p[0-9]+')
 
 
 def never_fetched(dest):
@@ -1925,23 +1927,23 @@ def never_fetched(dest):
 def clear_abandoned(dest):
     """Remove what a killed fetch of the clone at `dest` left behind, once it is old enough not to be in use.
 
-    That is a `.partial-` folder beside it, a git lock in it (git would refuse every later update), and
+    That is an unfinished clone beside it, a git lock in it (git would refuse every later update), and
     `dest` itself when nothing was ever fetched into it, which the checks would take for a clone."""
-    def older(path, seconds):
+    def abandoned(path):
         try:
-            return time.time() - path.stat().st_mtime > seconds
+            return time.time() - path.stat().st_mtime > ABANDONED
         except OSError:
             return False
-    for path in dest.parent.glob(f'{dest.name}.partial-*'):
-        if older(path, ABANDONED_CLONE):
+    for path in dest.parent.glob('.p*'):
+        if UNFINISHED_CLONE.fullmatch(path.name) and not path.is_symlink() and path.is_dir() and abandoned(path):
             remove_clone(path)
     if dest.is_symlink() or not dest.is_dir():
         return
     for path in (dest / '.git').glob('*.lock'):
-        if older(path, ABANDONED_LOCK):
+        if abandoned(path):
             path.unlink(missing_ok=True)
     newest = dest / '.git' if (dest / '.git').exists() else dest
-    if older(newest, ABANDONED_CLONE) and never_fetched(dest):
+    if abandoned(newest) and never_fetched(dest):
         remove_clone(dest)
 
 
@@ -1963,7 +1965,7 @@ def fetch_sources(ctx, sources=None):
         except OSError as exc:
             raise Stop(FAILED, f'cannot clean up the clone of {repo}: {exc}') from None
         first = not dest.exists()
-        work = dest.with_name(f'{dest.name}.partial-{os.getpid()}') if first else dest
+        work = dest.with_name(f'.p{os.getpid()}') if first else dest
         work.mkdir(parents=True, exist_ok=True)
         try:
             for args in (['init', '-q'], ['fetch', '-q', '--depth', '1', f'https://github.com/{repo}.git', rev],

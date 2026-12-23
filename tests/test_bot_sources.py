@@ -100,7 +100,7 @@ class RefreshTests(unittest.TestCase):
         lock = self.clone('a') / '.git/index.lock'
         lock.write_text('')
         self.assertEqual(self.refresh(self.spec('a', new)), ([], ['o/a']))
-        self.age(lock, contrib.ABANDONED_LOCK + 60)
+        self.age(lock, contrib.ABANDONED + 60)
         self.assertEqual(self.refresh(self.spec('a', new)), (['o/a'], []))
         self.assertEqual((self.clone('a') / 'a.h').read_text(), 'two')
 
@@ -109,15 +109,15 @@ class RefreshTests(unittest.TestCase):
         sources = self.root / '.local/sources'
         (sources / 'a').mkdir(parents=True)
         git(sources / 'a', 'init', '-q')  # what a failed setup used to leave
-        for name, seconds in (('a.partial-1', contrib.ABANDONED_CLONE + 60), ('a.partial-2', 7200)):
+        # A recent one may be another run's download, and any other name is not ours to remove.
+        for name, seconds in (('.p1', contrib.ABANDONED + 60), ('.p2', 7200), ('.p1-mine', contrib.ABANDONED + 60)):
             (sources / name).mkdir()
             self.age(sources / name, seconds)
         self.assertEqual(self.refresh(self.spec('a', 'f' * 40)), ([], ['o/a']))
-        # A recent one may be another run's download, so it stays.
-        self.assertEqual(sorted(p.name for p in sources.iterdir()), ['a', 'a.partial-2'])
-        self.age(sources / 'a/.git', contrib.ABANDONED_CLONE + 60)
+        self.assertEqual(sorted(p.name for p in sources.iterdir()), ['.p1-mine', '.p2', 'a'])
+        self.age(sources / 'a/.git', contrib.ABANDONED + 60)
         self.assertEqual(self.refresh(self.spec('a', 'f' * 40)), ([], ['o/a']))
-        self.assertEqual([p.name for p in sources.iterdir()], ['a.partial-2'])
+        self.assertEqual(sorted(p.name for p in sources.iterdir()), ['.p1-mine', '.p2'])
         self.assertEqual(self.refresh(self.spec('a', rev)), (['o/a'], []))
 
     def test_an_old_clone_that_may_hold_work_is_never_removed(self):
@@ -126,8 +126,8 @@ class RefreshTests(unittest.TestCase):
         base.mkdir()
         git(base, 'clone', '-q', '--no-checkout', str(origin), 'no-files')
         git(origin, 'worktree', 'add', '-q', '--no-checkout', '--detach', str(base / 'worktree'))
-        git(base, 'clone', '-q', '--no-checkout', str(origin), 'detached')
-        git(base / 'detached', 'update-ref', '--no-deref', 'HEAD', git(origin, 'rev-parse', 'HEAD'))
+        git(base, 'init', '-q', 'detached')  # nothing but HEAD names the commit
+        (base / 'detached/.git/HEAD').write_text(git(origin, 'rev-parse', 'HEAD') + '\n')
         git(base, 'init', '-q', 'staged')
         (base / 'staged/a.h').write_text('mine')
         git(base / 'staged', 'add', '.')
@@ -139,9 +139,9 @@ class RefreshTests(unittest.TestCase):
         (base / 'notes/mine.txt').write_text('mine')
         git(base, 'init', '-q', 'unused')
         for folder in base.iterdir():
-            self.age(folder, contrib.ABANDONED_CLONE * 2)
+            self.age(folder, contrib.ABANDONED * 2)
             if (folder / '.git').exists():
-                self.age(folder / '.git', contrib.ABANDONED_CLONE * 2)
+                self.age(folder / '.git', contrib.ABANDONED * 2)
             with self.subTest(folder=folder.name):
                 contrib.clear_abandoned(folder)
                 self.assertEqual(folder.exists(), folder.name != 'unused')
