@@ -40,7 +40,7 @@ void PagePool_10e4660::FreeItem(PagePool_10e4660* a_pool, PageItem_10e4660* a_it
             }
             following->previous = a_page->previous;
             a_page->previous->next = following;
-            a_pool->decommit = reinterpret_cast<ItemSheet_10e4660*>(reinterpret_cast<std::uint8_t*>(a_pool->decommit) + 0x200000);
+            ++a_pool->decommit;
             VirtualFree(a_page, 0x200000, 0x4000);
             a_pool->freeTotal -= 0xFF;
             a_pool->committed -= 0x200000;
