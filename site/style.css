@@ -302,7 +302,11 @@ tbody tr:hover{background:rgba(255,255,255,.1);color:var(--white)}
 .more:hover::before{border-left-color:var(--white)}
 .more[aria-expanded=true]::before{transform:rotate(90deg)}
 .ranking .sizes:hover{background:none}
-.sizes .meters{max-width:620px;margin:0 auto;padding:2px 0 12px}
+.sizes .meters{max-width:440px;margin:0 auto;padding:0 0 8px}
+.sizes .meters li{padding:2px 0;line-height:1.3}
+.sizes .meters .what{font-size:14px}.sizes .meters .much{font-size:13px}
+.sizes .meters .bar{height:12px;border-width:0 13px;border-image-width:0 13px}
+.sizes .meters .bar>i{top:3.5px;bottom:3.5px;left:-5px;width:calc((100% + 10px)*var(--v))}
 html:not(.js) .more,html:not(.js) .ranking th button::after{display:none}
 html:not(.js) .ranking th button{pointer-events:none}
 
