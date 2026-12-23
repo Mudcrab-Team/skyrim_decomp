@@ -159,9 +159,11 @@ time for an exhausted quota. A held self-review is looked at again only when its
 
 ### Your own PRs
 
-A bot leaves the PRs its own operator opened (the account it runs under) to another maintainer's bot, and gives back a
-claim it already holds on one. They therefore wait while no other bot runs. Set `SR_BOT_OWN_PRS=1` in `[extra_env]` to
-let the bot take them, for example in a repository with one bot. Naming a PR by number on the command line still works.
+A bot leaves the PRs its own operator opened (the account it runs under) to another maintainer's bot. The first time it
+runs that way it gives back the claims it holds on them; later it leaves alone a claim you make on your own PR. Your PRs
+therefore wait while no other bot runs. A fix deadline this bot has already posted on one still counts. Set
+`SR_BOT_OWN_PRS=1` in `[extra_env]` (only `1` counts) to let the bot take them, for example in a repository with one bot.
+Naming a PR by number on the command line still works.
 
 ### Status board
 

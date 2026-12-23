@@ -4021,9 +4021,9 @@ class Bot:
             activity = pr_claims.ACTIVITY.search(previous)
             if activity:
                 body += activity[0]
-        self.write_sticky(number, comments, body, create)
+        written = self.write_sticky(number, comments, body, create)
         if live:
-            live.said = True
+            live.said = written
 
     def pushed_since(self, number, head):
         """Whether the PR's head is another one than `head` (a prefix). False when GitHub does not answer."""
@@ -4187,6 +4187,7 @@ class Bot:
         return False
 
     def write_sticky(self, number, comments, body, create, *, keep_peer=True):
+        """Make `body` the PR's one live status comment; True when it was written, not when it was there already."""
         current = comments[-1] if comments else None
         edited = False
         if current and (current.get('login') or '').casefold() == self.login:
@@ -4204,7 +4205,7 @@ class Bot:
             edited = True
             obsolete = comments
         else:
-            return
+            return False
         if edited and not self.dry_run and self.github_env is not None:
             try:
                 write_json_atomic(self.work / 'last-sticky-edit.json', {'pr': number, 'time': stamp()})
@@ -4220,6 +4221,7 @@ class Bot:
                            pr_number=number, check=False)
             if out.returncode:
                 print(f'{stamp()} pr {number}: could not hide or delete an older bot sticky', file=sys.stderr, flush=True)
+        return edited
 
     def header_sizes(self, units):
         """{rva: bytes} from the `// RVA 0x..., N bytes` unit headers in the prepared tree."""
@@ -8211,6 +8213,8 @@ class Bot:
                     path.unlink()
             except (OSError, ValueError):
                 pass
+        for path in (self.work / 'state').glob(f'pr{number}-*.step'):
+            path.unlink(missing_ok=True)
         print(f'{stamp()} pr {number}: no longer open; skipped and forgotten', file=sys.stderr, flush=True)
         return dict(pr=number, head=pr['headRefOid'], blocked='closed', merge=False)
 
@@ -8592,31 +8596,44 @@ def release_idle_claims(bot, prs, directory, inflight, leak_policy, gh, now=None
     nothing from the bot until the author pushes, so its claim only eats into the operator's cap and starves
     intake of PRs that do need work. The author's push makes the head unsettled and the normal path claims it
     again. A head blocked by the breaker, or backing off after repeated identical failures (`idle_on_failure`),
-    is given back too, so another bot host can try it, and so is the operator's own PR (`own_pr`). Returns the released PR numbers; a gh failure stops the
+    is given back too, so another bot host can try it. Returns the released PR numbers; a gh failure stops the
     pass and backs the bot off.
+
+    The operator's own PRs (`own_pr`) are given back once, by the first pass that leaves them to other bots. Later
+    the poll never claims one, so a claim on one is the operator's: a hold, or a run started by hand.
     """
     released = []
     if bot.dry_run or bot.pr_claims is None:
         return released
     now = time.time() if now is None else now
+    given_back = Path(directory) / 'own-prs-given-back'
+    if os.environ.get('SR_BOT_OWN_PRS', '').strip() == '1':
+        given_back.unlink(missing_ok=True)
+    handing_over = not given_back.exists()
     for pr in prs:
         number = pr['number']
         if number in inflight or not any(pr_claims.login(who) == bot.login for who in pr.get('assignees') or []):
             continue
         state = State(directory, number, pr['headRefOid'])
         is_newer = getattr(bot, 'code_is_newer', None)
-        if state.get('merged') or not (own_pr(bot, pr)
-                                       or settled(state, pr, bot.code_sha, leak_policy, is_newer=is_newer)
+        own = handing_over and own_pr(bot, pr)
+        if state.get('merged') or not (own or settled(state, pr, bot.code_sha, leak_policy, is_newer=is_newer)
                                        or bot.already_rejected(pr) or idle_on_failure(bot, pr, state, now)):
             continue
         try:
-            if bot.pr_claims.release(number, missing_ok=True):
-                released.append(number)
+            # An unfinished PR of the operator's may be in work in another process (`pr_bot.py pr N`).
+            with bot.pr_lock(number) if own else contextlib.nullcontext(True) as mine:
+                if mine and bot.pr_claims.release(number, missing_ok=True):
+                    released.append(number)
         except (Stop, subprocess.SubprocessError, OSError, ValueError, KeyError, pr_claims.ClaimError) as exc:
             delay = gh.failed(exc)
             print(f'{stamp()} poll: releasing the claim on PR #{number} failed ({exc}); GitHub calls back off '
                   f'for {delay:.0f}s', file=sys.stderr, flush=True)
             break
+    else:
+        if handing_over and os.environ.get('SR_BOT_OWN_PRS', '').strip() != '1':
+            given_back.parent.mkdir(parents=True, exist_ok=True)
+            given_back.touch()
     if released:
         print(f'{stamp()} poll: released {len(released)} claim(s) on PRs this bot is not working on: '
               + ', '.join(f'#{n}' for n in released), flush=True)

@@ -1,4 +1,5 @@
 """A PR that waits on its author gives its claim back, so the operator's claim cap stays free for PRs that need work."""
+import contextlib
 import os
 from pathlib import Path
 import sys
@@ -46,7 +47,9 @@ class ReleaseIdleClaims(unittest.TestCase):
         self.dir = Path(tmp.name)
         self.claims = FakeClaims()
         self.bot = types.SimpleNamespace(dry_run=False, pr_claims=self.claims, login=LOGIN, code_sha='c' * 40,
-                                         already_rejected=lambda pr: False)
+                                         already_rejected=lambda pr: False,
+                                         pr_lock=lambda number: contextlib.nullcontext(number not in self.locked))
+        self.locked = set()  # PRs another process works on
         self.gh = FakeGh()
 
     def finish(self, pr, **keys):
@@ -68,15 +71,28 @@ class ReleaseIdleClaims(unittest.TestCase):
         self.assertEqual(self.run_pass(prs), [1, 2, 3])
         self.assertEqual(self.claims.released, [1, 2, 3])
 
-    def test_the_operators_own_pr_is_given_back_unless_the_bot_may_take_it(self):
+    def test_the_operators_own_prs_are_given_back_once_when_the_bot_starts_to_leave_them(self):
         pr = dict(listing(21), author={'login': LOGIN.upper()})
         merged = dict(listing(22), author={'login': LOGIN})
         pr_bot.State(self.dir, 22, merged['headRefOid']).set('merged', True)
         other = dict(listing(23), author={'login': 'someone'})
-        self.assertEqual(self.run_pass([pr], inflight=[21]), [])
         with mock.patch.dict(os.environ, {'SR_BOT_OWN_PRS': '1'}):
             self.assertEqual(self.run_pass([pr]), [])
+        self.claims.fail = pr_bot.GhFailure('gh failed', 'network')
+        self.assertEqual(self.run_pass([pr]), [])  # tried again by the next pass
+        self.claims.fail = None
         self.assertEqual(self.run_pass([pr, merged, other]), [21])
+        self.assertEqual(self.run_pass([pr]), [])  # assigned again: the operator's own hold
+        with mock.patch.dict(os.environ, {'SR_BOT_OWN_PRS': '1'}):
+            self.assertEqual(self.run_pass([pr]), [])
+        self.assertEqual(self.run_pass([pr]), [21])  # the bot could take it meanwhile, so it hands over again
+
+    def test_an_own_pr_in_work_in_another_process_keeps_its_claim(self):
+        pr = dict(listing(24), author={'login': LOGIN})
+        self.locked.add(24)
+        self.assertEqual(self.run_pass([pr]), [])
+        self.locked.clear()
+        self.assertEqual(self.run_pass([pr]), [])
 
     def test_a_pr_the_bot_is_working_on_keeps_its_claim(self):
         pr = listing(7, mergeable='CONFLICTING')
