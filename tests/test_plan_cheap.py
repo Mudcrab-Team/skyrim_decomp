@@ -65,6 +65,11 @@ class PlanTests(unittest.TestCase):
         self.assertIn('no area rule', ep.table_eligibility(row(2, 'Unknown'), classes, set()))
         self.assertEqual(ep.area_for('NiCullingProcess', classes), 'netimmerse')
 
+    def test_library_classes_are_planned_like_the_games_own(self):
+        classes = {'hkpWorld': cls([], area='havok'), 'GFxLoader': cls([], area='scaleform')}
+        for name in classes:
+            self.assertIsNone(ep.table_eligibility(row(1, name), classes, set()), name)
+
     def test_long_names_remain_distinct_through_planning(self):
         names = ['TES' + 'LongClassName' * 5 + suffix for suffix in ('Alpha', 'Beta')]
         classes = {name: cls(['TESForm']) for name in names}
