@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; repository unit 0xaaa150; bshavok/hkbNode.h, labelled there).
+// Source exposure: mixed (the pinned image listing and its run-time type information; repository unit 0xaaa150; names from bshavok/hkbNode.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from repository unit 0xaaa150 (bshavok/hkSimpleLocalFrame_aaa150): class and bases replaced, the added member left out.
 // hkpRemoveTerminalsMoppModifier, hkpMoppModifier: EXE_RTTI STANDIN; partial views, with the bases that the type information gives the first
@@ -14,7 +14,7 @@
 class hkpMoppModifier
 {
 public:
-    virtual ~hkpMoppModifier();  // 00
+    virtual ~hkpMoppModifier();  // 00, not reconstructed here
     virtual void Unk_01();       // 01
     virtual void Unk_02();       // 02
 };
@@ -22,10 +22,10 @@ public:
 class hkpRemoveTerminalsMoppModifier : public hkReferencedObject, public hkpMoppModifier
 {
 public:
-    // Used on an object that was loaded from a file; it leaves the loaded data as it is.
+    // For an object that was loaded from a file; passes the flag on to the base.
     hkpRemoveTerminalsMoppModifier(hkFinishLoadedObjectFlag a_flag) : hkReferencedObject(a_flag) {}
 
-    // Runs the loaded-object constructor in place on a_object, unless that is null. The flag made from a_finishing only selects
-    // the constructor; nothing reads its value.
+    // Builds the object in the memory it is given, a_object, with the loaded-object constructor. The flag made from a_finishing is
+    // passed on to the base.
     static void FinishLoadedObject(void* a_object, std::int32_t a_finishing);  // compared: 0xb3d370
 };

@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; bshavok/hkArray.h, labelled there).
+// Source exposure: mixed (the pinned image listing; names from bshavok/hkArray.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2.json
@@ -13,6 +13,7 @@ void Ownerc46090::Functionc46090(hkArray<float>& a_values, const hkArray<float>&
 {
     __m128*       value = reinterpret_cast<__m128*>(a_values._data);
     const __m128* other = reinterpret_cast<const __m128*>(a_other._data);
+    // NOTE: original: works on four values at a time, so up to three past the last are changed too.
     const __m128* end = value + ((a_values._size + 3) >> 2);
     while (value < end) {
         // One group of four floats is subtracted at once.

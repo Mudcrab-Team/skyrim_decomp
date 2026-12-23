@@ -1,7 +1,7 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; bshavok/bhkRigidBody.h and bshavok/hkVector4.h, labelled there).
+// Source exposure: mixed (the pinned image listing and its run-time type information; names from bshavok/bhkRigidBody.h, bshavok/hkVector4.h and unmapped/support/hkpBoxMotion_b69710.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
-// hkpBoxMotion_b69430: GUESS(low) STANDIN; partial view of hkpBoxMotion (unmapped/support/hkpBoxMotion_b69710.h), the class the image's type information names, which has there neither the parameter of slot 07 nor the members
+// hkpBoxMotion_b69430: GUESS(low) EXE_RTTI STANDIN; partial view of hkpBoxMotion (unmapped/support/hkpBoxMotion_b69710.h), which has there neither the parameter of slot 07 nor the members
 // a_inertia: GUESS(low)
 // hkpMotion, SetInertiaLocal, hkMatrix3, columns, inertiaAndMassInv: from bshavok/bhkRigidBody.h, labelled there
 // quad: from bshavok/hkVector4.h, labelled there

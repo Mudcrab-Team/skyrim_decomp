@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; a name of a sibling decompilation, as repository unit 0xc9a310 gives it; bshavok/Globals_c9a310.h, bshavok/hkpSymmetricAgentLinearCast_c7bc10.h and unmapped/support/Objc7f480.h, labelled there).
+// Source exposure: mixed (the pinned image listing and its run-time type information; a name of a sibling decompilation, as repository unit 0xc9a310 gives it; names from bshavok/Globals_c9a310.h, bshavok/hkpSymmetricAgentLinearCast_c7bc10.h and unmapped/support/Objc7f480.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2.json

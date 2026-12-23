@@ -1,7 +1,7 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; bshavok/bhkRigidBody.h, bshavok/hkVector4.h and unmapped/support/RagdollFurnitureListener_403a50.h, labelled there).
+// Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names; names from bshavok/bhkRigidBody.h, bshavok/hkVector4.h, unmapped/support/RagdollFurnitureListener_403a50.h and bshavok/BhkCharRigidBodyController_109b570.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
-// hkpCharacterRigidBody_b997c0: GUESS(low) CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; partial view of hkpCharacterRigidBody (bshavok/BhkCharRigidBodyController_109b570.h), which lacks the member used here; CrashLogger lists the address under ahkpCharacterRigidBody
+// hkpCharacterRigidBody_b997c0: GUESS(low) EXE_RTTI CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; partial view of hkpCharacterRigidBody (bshavok/BhkCharRigidBodyController_109b570.h), which lacks the member used here; CrashLogger lists the address under ahkpCharacterRigidBody
 // SetAngularVelocity, a_velocity, unk00, body, kFirstThree, difference, magnitude: GUESS(low)
 // g_tolerance17f4250: GUESS(low); not yet defined in this repository
 // hkpRigidBody, WakeAndSetAngularVelocity, motion, angularVelocity: from bshavok/bhkRigidBody.h, labelled there

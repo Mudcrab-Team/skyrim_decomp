@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; bshavok/hkArray.h, labelled there).
+// Source exposure: mixed (the pinned image listing; names from bshavok/hkArray.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2.json
@@ -14,6 +14,7 @@ void Ownerc46150::Functionc46150(hkArray<float>& a_values, const __m128& a_facto
     // The first component is repeated for a group of four floats.
     const __m128  factor = _mm_shuffle_ps(a_factor, a_factor, _MM_SHUFFLE(0, 0, 0, 0));
     __m128*       value = reinterpret_cast<__m128*>(a_values._data);
+    // NOTE: original: works on four values at a time, so up to three past the last are changed too.
     const __m128* end = value + ((a_values._size + 3) >> 2);
     while (value < end) {
         // One group of four floats is multiplied at once.

@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; bshavok/hkReferencedObject.h, bshavok/hkpConstrainedSystemFilter_ba56a0.h, bshavok/Ownerb58d80.h, bshavok/Ownerb59140.h, skyrim/ai/NavmeshMovementPostPhysicsListener_66f8f0.h and unmapped/support/hkpWorld_b597b0.h, labelled there).
+// Source exposure: mixed (the pinned image listing and its run-time type information; names from bshavok/hkReferencedObject.h, bshavok/hkpConstrainedSystemFilter_ba56a0.h, bshavok/Ownerb58d80.h, bshavok/Ownerb59140.h, skyrim/ai/NavmeshMovementPostPhysicsListener_66f8f0.h and unmapped/support/hkpWorld_b597b0.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-reconstruction.json

@@ -1,7 +1,7 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; bshavok/hkbAnimationBindingWithTriggers_af9940.h, labelled there).
+// Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names; names from bshavok/hkbAnimationBindingWithTriggers_af9940.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
-// hkpSimulation_b6e8a0: GUESS(low) CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; view of hkpSimulation (the included header), which lacks this function; CrashLogger lists the address under hkpContinuousSimulation, a class derived from it
+// hkpSimulation_b6e8a0: GUESS(low) EXE_RTTI CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; view of hkpSimulation (bshavok/hkbAnimationBindingWithTriggers_af9940.h), which lacks this function; CrashLogger lists the address under hkpContinuousSimulation, a class derived from it
 // Functionb6e8a0, kTimeNotSet: GUESS(low)
 // hkpSimulation, currentPsiTime, simulateUntilTime, frameMarkerPsiSnap: from bshavok/hkbAnimationBindingWithTriggers_af9940.h, labelled there
 #pragma once

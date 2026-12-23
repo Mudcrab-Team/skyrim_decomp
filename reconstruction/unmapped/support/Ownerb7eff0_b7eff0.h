@@ -1,10 +1,10 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names and layouts; bshavok/hkpWorldObject_b5dc00.h and unmapped/support/hkpWorld_b597b0.h, labelled there).
+// Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names and layouts; names from bshavok/hkpWorldObject_b5dc00.h, unmapped/support/hkpWorld_b597b0.h, bshavok/bhkRigidBody.h, bshavok/hkpRigidBody_b4b240.h and bshavok/hkpSimulation_b514a0.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // Ownerb7eff0, Functionb7eff0, Functionb7ef10, GetOwningEntity, a_collidable, a_owner, owner, unk00, unk000, unk138, unk18, Unk_00, Unk_01, Unk_02, Unk_03, Unk_04, Unk_05, Unk_06, Unk_07, Unk_08, Unk_09, Unk_0A, Unk_0B, Unk_0C, Unk_0D, Unk_0E: GUESS(low); the owner is not identified
-// hkpEntity_b7eff0: GUESS(low) STANDIN; partial view of hkpEntity (bshavok/bhkRigidBody.h), which does not name these members
-// hkpSimulationIsland_b7eff0: GUESS(low) STANDIN; partial view of hkpSimulationIsland (bshavok/hkpRigidBody_b4b240.h), which does not name the member used here
-// hkpSimulation_b7eff0: GUESS(low) STANDIN; partial view of hkpSimulation (bshavok/hkpSimulation_b514a0.h), which lacks the slots
+// hkpEntity_b7eff0: GUESS(low) EXE_RTTI STANDIN; partial view of hkpEntity (bshavok/bhkRigidBody.h), which does not name these members
+// hkpSimulationIsland_b7eff0: GUESS(low) EXE_RTTI STANDIN; partial view of hkpSimulationIsland (bshavok/hkpRigidBody_b4b240.h), which does not name the member used here
+// hkpSimulation_b7eff0: GUESS(low) EXE_RTTI STANDIN; partial view of hkpSimulation (bshavok/hkpSimulation_b514a0.h), which lacks the slots
 // simulationIsland, uid, world: CRASHLOGGER_PDB(59818@2026.10.24); that these are the members read is a guess from their offsets
 // hkpLinkedCollidable, m_ownerOffset: from bshavok/hkpWorldObject_b5dc00.h, labelled there
 // hkpWorld_b597b0, simulation: from unmapped/support/hkpWorld_b597b0.h, labelled there

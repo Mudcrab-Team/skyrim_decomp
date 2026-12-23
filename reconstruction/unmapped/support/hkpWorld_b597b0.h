@@ -1,7 +1,7 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names and layouts; bshavok/hkArray.h and bshavok/hkReferencedObject.h, labelled there).
+// Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names and layouts; names from bshavok/hkArray.h, bshavok/hkReferencedObject.h, bshavok/hkpWorld_b5a190.h and unmapped/support/Ownerb7eff0_b7eff0.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
-// hkpWorld_b597b0: GUESS(low) STANDIN; partial view of hkpWorld (bshavok/hkpWorld_b5a190.h), which does not name the two members used here; that FindWorldExtension is one of its functions is a guess
+// hkpWorld_b597b0: GUESS(low) EXE_RTTI STANDIN; partial view of hkpWorld (bshavok/hkpWorld_b5a190.h), which does not name the two members used here; that FindWorldExtension is one of its functions is a guess
 // hkpWorldExtension: EXE_RTTI STANDIN; partial view
 // simulation, worldExtensions, id: CRASHLOGGER_PDB(59818@2026.10.24); that these are the members read is a guess from their offsets
 // hkpSimulation_b7eff0: GUESS(low) STANDIN; defined in unmapped/support/Ownerb7eff0_b7eff0.h

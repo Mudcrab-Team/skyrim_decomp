@@ -1,8 +1,8 @@
-// Source exposure: mixed (the pinned image listing; bshavok/bhkRigidBody.h and bshavok/hkVector4.h, labelled there).
+// Source exposure: mixed (the pinned image listing; a name as repository unit 0xbae940 gives it; names from bshavok/bhkRigidBody.h and bshavok/hkVector4.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // Ownerbadc30, Functionbadc30, a_properties, a_mass, a_settings, a_factor, factor: GUESS(low); the owner is not identified, and that a_settings is a HavokBodySettings is a guess from the places of its three members
-// MassPropertiesbadc30, unk00, MassPropertiesbadc30::mass, MassPropertiesbadc30::centerOfMass, inertia: GUESS(low) STANDIN; partial view
+// MassPropertiesbadc30, unk00, MassPropertiesbadc30::mass, MassPropertiesbadc30::centerOfMass, inertia: GUESS(low) STANDIN; a placeholder of our own for what a_properties refers to, only what the code uses is declared
 // hkMatrix3_badc30: GUESS(low) STANDIN; partial view of hkMatrix3 (bshavok/bhkRigidBody.h), which lacks the function called here
 // Callee_aab1e0: GUESS(low); as repository unit 0xbae940 names it
 // HavokBodySettings, inertiaLocal, centerOfMass, mass, hkMatrix3, CopyVector: from bshavok/bhkRigidBody.h, labelled there

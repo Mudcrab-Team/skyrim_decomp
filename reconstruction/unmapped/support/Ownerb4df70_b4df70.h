@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; bshavok/hkVector4.h and bshavok/hkpWorldObject_b5dc00.h, labelled there).
+// Source exposure: mixed (the pinned image listing; names from bshavok/hkVector4.h and bshavok/hkpWorldObject_b5dc00.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // Ownerb4df70, Functionb4df70, a_collidable, a_unused, a_extents, smallest, kThinExtent, kThinShare, kUsualDepth: GUESS(low); the owner is not identified, and that the first argument is a collidable is a guess

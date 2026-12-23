@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; bshavok/bhkRigidBody.h and bshavok/hkVector4.h, labelled there).
+// Source exposure: mixed (the pinned image listing and its run-time type information; names from bshavok/bhkRigidBody.h, bshavok/hkVector4.h and bshavok/hkpSphereShape.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-reconstruction.json

@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names and layouts; unmapped/support/Ownerb7eff0_b7eff0.h, labelled there).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names and layouts; names from unmapped/support/Ownerb7eff0_b7eff0.h and reconstruction/generated/crashlogger_pdb/types/hkpBodyOperationEntry.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2.json

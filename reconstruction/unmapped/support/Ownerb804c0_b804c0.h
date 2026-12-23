@@ -1,8 +1,8 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names and layouts; unmapped/support/Ownerb7eff0_b7eff0.h, labelled there).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names and layouts; names from unmapped/support/Ownerb7eff0_b7eff0.h and reconstruction/generated/crashlogger_pdb/types/hkpBodyOperationEntry.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // Ownerb804c0, Functionb804c0, a_left, a_right: GUESS(low); the owner is not identified
-// hkpBodyOperationEntry_b804c0: GUESS(low) STANDIN; partial view of hkpBodyOperationEntry, as the generated header of that CrashLogger type has it
+// hkpBodyOperationEntry_b804c0: GUESS(low) CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; partial view of hkpBodyOperationEntry (reconstruction/generated/crashlogger_pdb/types/hkpBodyOperationEntry.h)
 // entity, operation, priority: CRASHLOGGER_PDB(59818@2026.10.24); that these are the members read is a guess from their offsets
 // hkpEntity_b7eff0, uid: from unmapped/support/Ownerb7eff0_b7eff0.h, labelled there
 #pragma once

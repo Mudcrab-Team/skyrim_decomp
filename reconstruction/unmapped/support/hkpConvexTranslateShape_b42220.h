@@ -1,8 +1,8 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; bshavok/bhkRigidBody.h and bshavok/hkVector4.h, labelled there).
+// Source exposure: mixed (the pinned image listing and its run-time type information; names from bshavok/bhkRigidBody.h, bshavok/hkVector4.h and bshavok/hkpSphereShape.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // hkpConvexTranslateShape: EXE_RTTI STANDIN; partial view, the class between it and the convex shape is left out
-// hkpConvexShape_b42220: GUESS(low) STANDIN; partial view of hkpConvexShape (bshavok/hkpSphereShape.h), which lacks the parameters of slots 03 and 11
+// hkpConvexShape_b42220: GUESS(low) EXE_RTTI STANDIN; partial view of hkpConvexShape (bshavok/hkpSphereShape.h), which lacks the parameters of slots 03 and 11
 // Unk_08, Unk_09, Unk_0A, Unk_0B, Unk_0C, Unk_0D, Unk_0E, Unk_0F, Unk_10, Unk_11, unk20, unk28, innerShape, unk38, displacement, a_centre, a_direction, projection, product, sum, dot: GUESS(low)
 // hkpShape, GetMaximumProjection: from bshavok/bhkRigidBody.h, labelled there
 // hkVector4, quad: from bshavok/hkVector4.h, labelled there

@@ -1,6 +1,6 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations; bshavok/bhkRigidBody.h, bshavok/hkArray.h, bshavok/hkBool.h, bshavok/hkpWorldObject_b5dc00.h and leaves/VectorTransforms.h, labelled there).
+// Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations; names from bshavok/bhkRigidBody.h, bshavok/hkArray.h, bshavok/hkBool.h, bshavok/hkpWorldObject_b5dc00.h and leaves/VectorTransforms.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: original, from the pinned image listing; the class is declared after CommonLibSSE-NG; the constructor of hkBool that 0xb66bd0 runs is adapted, as bshavok/hkBool.h says.
+// Code origin: original, except the bodies named on the Adapted bodies line of the .cpp; the class is declared after CommonLibSSE-NG.
 // hkpCachingShapePhantom: EXE_RTTI STANDIN; partial view, the classes between it and hkpWorldObject are left out
 // IsOverlappingCollidableAdded, SetPositionAndLinearCast, SetTransformAndLinearCast, CollisionDetail, agent, collidable, motionState, collisionDetails: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); IsOverlappingCollidableAdded returns bool there, here hkBool
 // a_collidable, a_position, a_transform, a_input, a_castCollector, a_startCollector: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a_position is an hkVector4 there, here it has the type of hkTransform::origin

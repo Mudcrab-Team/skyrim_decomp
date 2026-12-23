@@ -1,7 +1,7 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; a name of a sibling decompilation, as repository unit 0xc9a310 gives it; bshavok/Globals_c9a310.h, bshavok/hkpSymmetricAgentLinearCast_c7bc10.h and unmapped/support/Objc7f480.h, labelled there).
+// Source exposure: mixed (the pinned image listing and its run-time type information; a name of a sibling decompilation, as repository unit 0xc9a310 gives it; names from bshavok/Globals_c9a310.h, bshavok/hkpSymmetricAgentLinearCast_c7bc10.h and unmapped/support/Objc7f480.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
-// hkpConvexListAgent_c8c820: GUESS(low) STANDIN; partial view of hkpConvexListAgent (bshavok/hkpSymmetricAgentLinearCast_c7bc10.h), the class the image's type information names, which has there neither slot 07 nor the members after contactManager; that Functionc8c9b0 is one of its functions is a guess
+// hkpConvexListAgent_c8c820: GUESS(low) EXE_RTTI STANDIN; partial view of hkpConvexListAgent (bshavok/hkpSymmetricAgentLinearCast_c7bc10.h), which has there neither slot 07 nor the members after contactManager; that Functionc8c9b0 is one of its functions is a guess
 // Unk_07, Functionc8c9b0, a_owner, unk18, unk40Set, unk40Track, unk4C, unk90, unk98: GUESS(low)
 // ReleaseAllEntries, set, target, arg: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); as repository unit 0xc9a310 names them
 // hkpConvexListAgent, contactManager: from bshavok/hkpSymmetricAgentLinearCast_c7bc10.h, labelled there

@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations; skyrim/ai/combat/Ownerb4a980.h, labelled there).
+// Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations; names from skyrim/ai/combat/Ownerb4a980.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original, from the pinned image listing; SetWeldingInfo is declared after CommonLibSSE-NG.
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-reconstruction.json

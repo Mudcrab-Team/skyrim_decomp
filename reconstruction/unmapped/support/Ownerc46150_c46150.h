@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; bshavok/hkArray.h, labelled there).
+// Source exposure: mixed (the pinned image listing; names from bshavok/hkArray.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // Ownerc46150, Functionc46150, a_values, a_factor, factor, value, end: GUESS(low); the owner is not identified

@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; bshavok/hkBool.h, labelled there).
+// Source exposure: mixed (the pinned image listing; names from bshavok/hkBool.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // Owner10c6280, Function10c6280, Callee10c5b00, Callee10c7640, Callee10c7730, a_first, a_second, a_flag: GUESS(low); the owner is not identified, the arguments are only passed on

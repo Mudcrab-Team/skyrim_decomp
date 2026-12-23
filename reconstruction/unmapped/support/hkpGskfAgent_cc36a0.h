@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; bshavok/Globals_c9a310.h and bshavok/hkpSymmetricAgentLinearCast_c7bc10.h, labelled there).
+// Source exposure: mixed (the pinned image listing and its run-time type information; names from bshavok/Globals_c9a310.h and bshavok/hkpSymmetricAgentLinearCast_c7bc10.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // hkpGskfAgent: EXE_RTTI STANDIN; partial view, the classes between it and hkpCollisionAgent are left out

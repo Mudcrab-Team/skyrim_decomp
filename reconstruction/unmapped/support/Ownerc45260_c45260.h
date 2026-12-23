@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; bshavok/bhkRigidBody.h and bshavok/hkVector4.h, labelled there).
+// Source exposure: mixed (the pinned image listing; names from bshavok/bhkRigidBody.h and bshavok/hkVector4.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // Ownerc45260, Functionc45260, a_list, a_states, body, i: GUESS(low); the owner is not identified

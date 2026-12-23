@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; bshavok/hkReferencedObject_aa26b0.h, labelled there).
+// Source exposure: mixed (the pinned image listing; names from bshavok/hkReferencedObject_aa26b0.h and bshavok/hkpRagdollConstraintData_b87e20.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // Ownerbada00, Functionbada00, a_source, a_target, unk000, motors, kMotorCount, i: GUESS(low); the owner is not identified

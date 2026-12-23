@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; bshavok/hkVector4.h, labelled there).
+// Source exposure: mixed (the pinned image listing; names from bshavok/hkVector4.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // Owner10ec5f0, unk00, unk10, unk14, unk18, unk1C, unk1D, unk1E, unk1F, unk20: GUESS(low); neither the owner nor the roles are identified
