@@ -11,5 +11,6 @@ public:
     bool Function1387d50() const;
     bool Function1387d60() const;
 
+    // Atomic is a guess: the functions at 0x1387b30 and 0x1387c30 nearby exchange a one-byte flag atomically.
     std::atomic<bool> unk00;  // 00
 };
