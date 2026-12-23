@@ -28,8 +28,15 @@ class CompareTests(unittest.TestCase):
         self.bot = pr_bot.Bot(root=ROOT, work=Path(tmp.name))
         self.bot.tree, self.bot.run = Path(tmp.name) / 'tree', self.fake_run
         self.bot.config['compare_prefetch'] = False
-        self.tools, self.fail, self.exported, self.attempted = 'a' * 40, set(), [], []
-        for name, text in {A: '#include "A.h"\n', 'reconstruction/x/A.h': '', B: '', RECIPE: '{}',
+        self.fail, self.exported, self.attempted, self.known = set(), [], [], {'N': 1}
+        config = Path(tmp.name) / 'runners.json'
+        config.write_text('{}')
+        patcher = mock.patch.dict('os.environ', SR_RUNNERS_CONFIG=str(config), SR_ATTEMPT_HOST='')
+        patcher.start()
+        self.addCleanup(patcher.stop)
+        self.config = config
+        for name, text in {A: f'// {RECIPE}\n#include "A.h"\n', 'reconstruction/x/A.h': '', B: f'// {RECIPE}\n', RECIPE: '{}',
+                           'tools/compare.py': '', 'tools/__pycache__/x.pyc': '',
                            'builds/target.json': '{"build_id": "b"}'}.items():
             self.write(name, text)
 
@@ -40,16 +47,16 @@ class CompareTests(unittest.TestCase):
 
     def fake_run(self, argv, **kw):
         argv, code = [str(a) for a in argv], 0
-        if argv[1] == 'rev-parse':
-            return subprocess.CompletedProcess(argv, 0, self.tools.encode(), b'')
         if argv[1].endswith('export_pack.py'):
             for row in Path(argv[5]).read_text().splitlines():
                 _, rva, tid, _, _ = row.split()
                 task = self.bot.tree / '.local/tasks' / tid
                 task.mkdir(parents=True, exist_ok=True)
                 self.exported.append(tid)
-                (task / 'task.json').write_text(json.dumps(dict(task_id=tid, symbols='symbols.json', functions=[dict(rva=rva)])))
-                (task / 'symbols.json').write_text('{"from": "%s"}' % tid)
+                path = task / 'task.json'
+                rows = json.loads(path.read_text())['functions'] if path.is_file() else []
+                path.write_text(json.dumps(dict(task_id=tid, symbols='symbols.json', functions=[*rows, dict(rva=rva)])))
+                (task / 'symbols.json').write_text(json.dumps(self.known))
         elif argv[1].endswith('attempt'):
             task = Path(argv[2])
             self.attempted.append(task.name)
@@ -58,6 +65,8 @@ class CompareTests(unittest.TestCase):
                 report = task / 'attempts/001' / fn['rva'] / 'report.json'
                 report.parent.mkdir(parents=True)
                 report.write_text(json.dumps(dict(result='fail' if code else 'pass')))
+            (task / 'attempts/001/candidate.obj').write_text('object')
+            (task / 'symbols.json').write_text(json.dumps(dict(self.known, bound=1)))  # the attempt binds its own map
         return subprocess.CompletedProcess(argv, code, b'', b'')
 
     def compare(self, head, units=None):
@@ -69,22 +78,34 @@ class CompareTests(unittest.TestCase):
     def test_only_the_changed_unit_is_compared_again(self):
         both = {0x10: 'pass', 0x20: 'pass'}
         self.assertEqual(self.compare('aaaaaaaa'), both)
-        self.write(B, '// edited\n')
+        self.write(B, f'// {RECIPE}\n// edited\n')
         self.assertEqual(self.compare('bbbbbbbb'), both)
-        self.assertEqual((self.exported, self.attempted), (['prbot-7-bbbbbbbb-1'],) * 2)
+        self.assertEqual(self.attempted, ['prbot-7-bbbbbbbb-1'])
         self.assertEqual(self.compare('cccccccc'), both)  # and a third head reuses what the second one did
-        self.assertEqual((self.exported, self.attempted), ([], []))
-        task = self.bot.tree / '.local/tasks/prbot-7-cccccccc-0'
-        self.assertEqual(json.loads((task / 'task.json').read_text())['task_id'], task.name)
+        self.assertEqual((len(self.exported), self.attempted), (2, []))
         self.assertTrue(self.bot.reports_present('7-cccccccc', both))
 
+    def test_a_reused_compare_keeps_the_new_heads_own_task_and_symbols(self):
+        self.compare('aaaaaaaa', {A: [0x10]})
+        old = self.bot.tree / '.local/tasks/prbot-7-aaaaaaaa-0'
+        (old / 'confirm-0x10').mkdir()
+        self.compare('bbbbbbbb', {A: [0x10]})
+        self.assertEqual(self.attempted, [])
+        new = old.with_name('prbot-7-bbbbbbbb-0')
+        self.assertEqual(json.loads((new / 'symbols.json').read_text()), self.known)  # not the map the old attempt bound
+        self.assertEqual(json.loads((new / 'task.json').read_text())['task_id'], new.name)
+        self.assertEqual([p.name for p in new.iterdir() if p.is_dir()], ['attempts'])
+
     def test_any_changed_input_is_compared_again(self):
-        def tools():
-            self.tools = 'b' * 40
+        def known():
+            self.known = {'N': 2}  # main's symbol data was corrected
         for name, change in dict(
-                source=lambda: self.write(A, '#include "A.h"\n// x\n'), header=lambda: self.write('reconstruction/x/A.h', '// x\n'),
-                recipe=lambda: self.write(RECIPE, '{"flags": []}'), target=lambda: self.write('builds/target.json', '{"build_id": "c"}'),
-                tools=tools).items():
+                source=lambda: self.write(A, f'// {RECIPE}\n#include "A.h"\n// x\n'),
+                header=lambda: self.write('reconstruction/x/A.h', '// x\n'),
+                recipe=lambda: self.write(RECIPE, '{"flags": []}'),
+                target=lambda: self.write('builds/target.json', '{"build_id": "b", "x": 1}'),
+                tools=lambda: self.write('tools/compare.py', '# x\n'), symbols=known,
+                runners=lambda: self.config.write_text('{"attempt": "x"}')).items():
             with self.subTest(name):
                 self.compare('aaaaaaaa', {A: [0x10]})
                 change()
@@ -92,39 +113,39 @@ class CompareTests(unittest.TestCase):
                 self.assertEqual(self.attempted, ['prbot-7-bbbbbbbb-0'])
                 shutil.rmtree(self.bot.tree / '.local/tasks')
 
-    def test_a_failure_another_function_list_and_unknown_tools_are_compared_again(self):
+    def test_a_failure_another_function_list_and_an_unnamed_recipe_are_compared_again(self):
         self.fail = {0x10}
         self.compare('aaaaaaaa')
         self.compare('bbbbbbbb')
         self.assertEqual(self.attempted, ['prbot-7-bbbbbbbb-0'])
         self.compare('cccccccc', {B: [0x20, 0x30]})
         self.assertEqual(self.attempted, ['prbot-7-cccccccc-0'])
-        self.tools = ''
-        self.compare('dddddddd', {B: [0x20]})
-        self.compare('eeeeeeee', {B: [0x20]})
-        self.assertEqual(self.attempted, ['prbot-7-eeeeeeee-0'])
+        self.write(B, '')
+        for head in ('dddddddd', 'eeeeeeee'):
+            self.compare(head, {B: [0x20]})
+            self.assertEqual(self.attempted, [f'prbot-7-{head}-0'])
 
-    def test_a_kept_compare_without_its_reports_and_another_prs_are_not_used(self):
+    def test_an_incomplete_compare_is_not_used(self):
+        for lost in ('candidate.obj', '0x10/report.json'):
+            with self.subTest(lost):
+                self.compare('aaaaaaaa', {A: [0x10]})
+                (self.bot.tree / '.local/tasks/prbot-7-aaaaaaaa-0/attempts/001' / lost).unlink()
+                self.assertEqual(self.compare('bbbbbbbb', {A: [0x10]}), {0x10: 'pass'})
+                self.assertEqual(self.attempted, ['prbot-7-bbbbbbbb-0'])
+                shutil.rmtree(self.bot.tree / '.local/tasks')
+
+    def test_a_copy_that_was_cut_short_leaves_no_attempts(self):
         self.compare('aaaaaaaa', {A: [0x10]})
-        next(self.bot.tree.glob('.local/tasks/prbot-7-*/attempts/001/0x10/report.json')).unlink()
-        self.assertEqual(self.compare('bbbbbbbb', {A: [0x10]}), {0x10: 'pass'})
+        with mock.patch.object(pr_bot.shutil, 'copytree', side_effect=OSError('stopped')):
+            self.assertEqual(self.compare('bbbbbbbb', {A: [0x10]}), {0x10: 'pass'})
         self.assertEqual(self.attempted, ['prbot-7-bbbbbbbb-0'])
-        self.attempted.clear()
-        with contextlib.redirect_stdout(io.StringIO()):
-            self.bot.compare_on_host({A: [0x10]}, '77-aaaaaaaa')
-        self.assertEqual(self.attempted, ['prbot-77-aaaaaaaa-0'])
 
-    def test_the_task_is_restored_as_the_compare_left_it(self):
-        self.compare('aaaaaaaa', {A: [0x10]})
-        old = self.bot.tree / '.local/tasks/prbot-7-aaaaaaaa-0'
-        (old / 'task.json').write_text('{"task_id": "x", "symbols": "reports/gone.json", "functions": []}')  # a record build
-        (old / 'confirm-0x10').mkdir()
-        self.compare('bbbbbbbb', {A: [0x10]})
-        self.assertEqual(self.attempted, [])
-        new = old.with_name('prbot-7-bbbbbbbb-0')
-        self.assertEqual(json.loads((new / 'task.json').read_text()),
-                         dict(task_id=new.name, symbols='symbols.json', functions=[dict(rva='0x10')]))
-        self.assertFalse((new / 'confirm-0x10').exists())
+    def test_another_pr_and_a_compare_of_the_merge_base_share_nothing(self):
+        with contextlib.redirect_stdout(io.StringIO()):
+            for tag in ('7-aaaaaaaa', '77-aaaaaaaa', 'base-pr7-aaaaaaaa', 'base-pr9-aaaaaaaa'):
+                self.attempted.clear()
+                self.bot.compare_on_host({A: [0x10]}, tag)
+                self.assertEqual(self.attempted, [f'prbot-{tag}-0'])
 
     def test_confirmations_are_asked_for_once_per_function_and_reused_ones_do_not_run(self):
         tasks = self.bot.tree / '.local/tasks'

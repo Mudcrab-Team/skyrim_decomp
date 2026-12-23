@@ -5188,107 +5188,113 @@ class Bot:
 
     def earlier_tasks(self, tag):
         """The PR's comparator task directories of other heads, and of this one in other slots, newest first."""
-        found = []
+        found, number = [], re.fullmatch(r'([0-9]+)-[0-9a-f]{8}', tag)
+        if number is None:
+            return found  # a compare of the merge base belongs to no head
         for tree in {self.tree, *self.work.glob('tree*')}:
-            for task in (tree / '.local/tasks').glob(f'prbot-{tag.split("-")[0]}-*'):
+            for task in (tree / '.local/tasks').glob(f'prbot-{number[1]}-*'):
                 if tree != self.tree or not task.name.startswith(f'prbot-{tag}-'):
                     with contextlib.suppress(OSError):
                         found.append((task.stat().st_mtime, str(task), task))
         return [task for *_, task in sorted(found, reverse=True)]
 
-    def compare_key(self, cpp, rvas, recipe):
-        """Digest of what a compare of this unit is made from: the sources, the recipe, the target, the functions and
-        everything under tools/. None when it cannot be told."""
+    def compare_keys(self, tag, tasks):
+        """{task directory: digest of everything its compare is made from} for the exported `tasks` ({directory: (unit,
+        functions)}): the export's own task, symbols and hints, the sources, the recipes named, the target, the files
+        under tools/ and the runners config. A task whose inputs cannot be read is left out."""
+        from verifier import runners
+        if not re.fullmatch(r'[0-9]+-[0-9a-f]{8}', tag):
+            return {}
+
+        def digest(paths):
+            return hashlib.sha256(json.dumps([[name, hashlib.sha256(path.read_bytes()).hexdigest()]
+                                              for name, path in paths]).encode()).hexdigest()
+        tools, keys = self.tree / 'tools', {}
         try:
-            tools = self.run(['git', 'rev-parse', 'HEAD:tools'], cwd=self.tree, check=False).stdout.decode().strip()
-            if not re.fullmatch(r'[0-9a-f]{40,64}', tools):
-                return None
-            names = [*check_source_digest.fresh_closure(self.tree, cpp), f'reconstruction/recipes/{recipe}.json',
-                     'builds/target.json']
-            made_from = dict(unit=cpp, functions=sorted(rvas), tools=tools,
-                             files={name: hashlib.sha256((self.tree / name).read_bytes()).hexdigest() for name in names})
-        except (OSError, ValueError):
-            return None
-        return hashlib.sha256(json.dumps(made_from, sort_keys=True).encode()).hexdigest()
-
-    def keep_compare(self, task, key):
-        """Remember a compare in which every function passed, for a later head that leaves the unit alone."""
-        kept = task / KEPT_COMPARE
-        try:
-            shutil.rmtree(kept, ignore_errors=True)
-            kept.mkdir()
-            for name in ('task.json', 'symbols.json', 'bind-hints.json'):  # a record build may write these again
-                if (task / name).is_file():
-                    shutil.copyfile(task / name, kept / name)
-            write_json_atomic(kept / 'key.json', dict(key=key))
-        except OSError:
-            shutil.rmtree(kept, ignore_errors=True)
-
-    def reuse_compares(self, tag, wanted):
-        """The tasks of `wanted` ({task directory: (key, functions)}) that an earlier head's passing compare of exactly
-        the same inputs now stands in for.
-
-        Only a pass is reused. The record is still confirmed on this head's own symbol map, and the CI hash run is
-        always the head's own.
-        """
-        earlier = {}
-        for task in self.earlier_tasks(tag):
-            earlier.setdefault((read_json(task / KEPT_COMPARE / 'key.json') or {}).get('key'), []).append(task)
-        reused = set()
-        for task, (key, rvas) in wanted.items():
-            for donor in earlier.get(key, ()) if key else ():
+            shared = [digest((path.relative_to(tools).as_posix(), path) for path in sorted(tools.rglob('*'))
+                             if path.is_file() and '__pycache__' not in path.parts),
+                      digest([('runners', runners.config_path())]), os.environ.get('SR_ATTEMPT_HOST', '')]
+        except (OSError, ValueError, TypeError):
+            return {}
+        with check_source_digest.source_digest_cache():  # nothing writes the sources meanwhile
+            for task, (cpp, rvas) in tasks.items():
                 try:
-                    shutil.copytree(donor, task, ignore=shutil.ignore_patterns('confirm-*', '.attempt'))
-                    for path in (task / KEPT_COMPARE).iterdir():
-                        if path.name != 'key.json':
-                            shutil.copyfile(path, task / path.name)
                     info = json.loads((task / 'task.json').read_text())
-                    (task / 'task.json').write_text(json.dumps(dict(info, task_id=task.name), indent=2) + '\n')
-                    last = sorted((task / 'attempts').glob('[0-9]*'))[-1]
-                    if ({int(str(fn['rva']), 0) for fn in info['functions']} == set(rvas)
-                            and all((read_json(last / f'0x{rva:x}' / 'report.json') or {}).get('result') == 'pass'
-                                    for rva in rvas)):
-                        reused.add(task)
-                        break
+                    recipes = {f'reconstruction/recipes/{name}.json' for name in re.findall(
+                        r'\breconstruction/recipes/([a-zA-Z0-9_.-]+)\.json', (self.tree / cpp).read_text())}
+                    recipes |= {str(info['recipe'])} if info.get('recipe') else set()
+                    recipes |= {f'reconstruction/recipes/{info["recipe_name"]}.json'} if info.get('recipe_name') else set()
+                    if not recipes or {int(str(fn['rva']), 0) for fn in info['functions']} != set(rvas):
+                        continue
+                    names = {*check_source_digest.include_closure(self.tree, cpp), *recipes, 'builds/target.json'}
+                    # The task's name holds the head, and is all that may differ in what the export wrote.
+                    exported = [(name, (task / name).read_text().replace(task.name, 'task') if (task / name).is_file() else None)
+                                for name in ('task.json', 'symbols.json', 'bind-hints.json')]
+                    made_from = [shared, cpp, exported, digest((name, self.tree / name) for name in sorted(names))]
+                except (OSError, ValueError, KeyError, TypeError, AttributeError):
+                    continue
+                keys[task] = hashlib.sha256(json.dumps(made_from).encode()).hexdigest()
+        return keys
+
+    def reuse_compares(self, tag, keys, units):
+        """The tasks of `keys` that an earlier head's passing compare of exactly the same inputs now stands in for.
+
+        Only the attempts are copied. The task keeps its own fresh symbols, so the record binds and is confirmed on
+        today's; the CI hash run is always the head's own.
+        """
+        earlier, reused = {}, set()
+        for donor in self.earlier_tasks(tag) if keys else ():
+            earlier.setdefault((read_json(donor / COMPARE_MARK) or {}).get('key'), []).append(donor)
+        for task, key in keys.items():
+            for donor in earlier.get(key, ()):
+                try:
+                    functions = json.loads((task / 'task.json').read_text())['functions']
+                    last = sorted((donor / 'attempts').glob('[0-9]*'))[-1]
+                    if not (last / 'candidate.obj').is_file() or any(
+                            (read_json(last / f'0x{int(str(fn["rva"]), 0):x}' / 'report.json') or {}).get('result') != 'pass'
+                            for fn in functions):
+                        continue
+                    part = task / '.attempts.part'
+                    shutil.rmtree(part, ignore_errors=True)
+                    shutil.copytree(donor / 'attempts', part)
+                    part.replace(task / 'attempts')  # whole or not at all, also when the bot is stopped here
+                    write_json_atomic(task / COMPARE_MARK, dict(key=key))
                 except (OSError, ValueError, KeyError, TypeError, IndexError):
-                    pass
-                shutil.rmtree(task, ignore_errors=True)
+                    shutil.rmtree(task / 'attempts', ignore_errors=True)
+                    continue
+                reused.add(task)
+                break
         if reused:
-            print(f'{stamp()} pr {tag}: {len(reused)} of {len(wanted)} unit(s) unchanged since an earlier head; '
+            print(f'{stamp()} pr {tag}: {len(reused)} of {len(units)} unit(s) unchanged since an earlier head; '
                   'their compares are reused', flush=True)
         return reused
 
     def compare_on_host(self, units, tag, before_attempts=None):
         build = json.loads((self.tree / 'builds/target.json').read_text())['build_id']
-        rows, wanted = {}, {}  # {task directory: ...}
+        lines, tasks = [], []
         for index, (cpp, rvas) in enumerate(sorted(units.items())):
             text = (self.tree / cpp).read_text()
             recipe = re.search(r'\breconstruction/recipes/([a-zA-Z0-9_.-]+)\.json', text)
             recipe = recipe.group(1) if recipe else 'msvc-19.16.27054-o2'
             tid = f'prbot-{tag}-{index}'
-            task = self.tree / '.local/tasks' / tid
-            rows[task] = [f'{build} 0x{r:x} {tid} {cpp} recipe={recipe}' for r in sorted(rvas)]
-            wanted[task] = self.compare_key(cpp, rvas, recipe), rvas
-        for task in rows:
+            tasks.append(self.tree / '.local/tasks' / tid)
+            lines += [f'{build} 0x{r:x} {tid} {cpp} recipe={recipe}' for r in sorted(rvas)]
+        listing = self.work / f'export-{tag}.txt'
+        listing.write_text('\n'.join(lines) + '\n')
+        for task in tasks:
             # A task directory reused from an earlier compare keeps its attempt count, and the verifier
             # refuses a task whose attempt budget is spent (exit 5) however often it is asked again.
             shutil.rmtree(task, ignore_errors=True)
             for retry in (*task.parent.glob(f'{task.name}-vftable-*'), *task.parent.glob(f'{task.name}-static-*')):
                 shutil.rmtree(retry, ignore_errors=True)
-        reused = self.reuse_compares(tag, wanted)
-        tasks = [task for task in rows if task not in reused]
-        lines = [line for task in tasks for line in rows[task]]
-        listing = self.work / f'export-{tag}.txt'
-        listing.write_text('\n'.join(lines) + '\n')
         progress = self.progress_of(tag)
-        if progress and tasks:
+        if progress:
             progress.begin('pack-export', len(tasks))
         try:
-            with contextlib.nullcontext() if not tasks else self.ghidra_lock, (progress.heartbeat() if progress else contextlib.nullcontext()):
-                if tasks:
-                    self.run([sys.executable, self.tools / 'ghidra/export_pack.py', '--repo', self.tree,
-                              'packs', listing, '--no-evidence-tables'], cwd=self.tree,
-                             timeout=pack_export_timeout(len(lines)), own_group=True)
+            with self.ghidra_lock, (progress.heartbeat() if progress else contextlib.nullcontext()):
+                self.run([sys.executable, self.tools / 'ghidra/export_pack.py', '--repo', self.tree,
+                          'packs', listing, '--no-evidence-tables'], cwd=self.tree,
+                         timeout=pack_export_timeout(len(lines)), own_group=True)
         except (Stop, subprocess.TimeoutExpired) as exc:
             if isinstance(exc, subprocess.TimeoutExpired):
                 error = f'timed out after {exc.timeout:.0f} s'
@@ -5304,9 +5310,7 @@ class Bot:
         def sizes(rvas):
             return published_sizes(self.tree, rvas)
         image = []  # read once, and only when a function was sized from its published row
-        for task, (cpp, rvas) in zip(rows, sorted(units.items())):
-            if task in reused:
-                continue
+        for task, (cpp, rvas) in zip(tasks, sorted(units.items())):
             hints = ci_hash_hints((self.tree / cpp).read_text(), rvas)
             # A task the export did not write has no records to hint from.
             made = task / 'task.json'
@@ -5331,6 +5335,10 @@ class Bot:
             hints = {**recorded_symbol_hints(json.loads(made.read_text()) if made.is_file() else {}, rvas), **hints}
             if hints:
                 (task / 'bind-hints.json').write_text(json.dumps(hints, indent=1) + '\n')
+        # From here on `tasks` are the units to compare. An earlier head's result stands in for the others.
+        everything, keys = tasks, self.compare_keys(tag, dict(zip(tasks, sorted(units.items()))))
+        reused = self.reuse_compares(tag, keys, units)
+        tasks = [task for task in tasks if task not in reused]
         # Units are independent (each task directory has its own lock), and a PR near the function cap has
         # hundreds of them: one after another they outlast the head's chance to stay unchanged.
         def attempt_once(task):
@@ -5363,7 +5371,7 @@ class Bot:
                     future.cancel()
                 raise
         retries, helpers = [], []
-        for task in rows:
+        for task in everything:
             done = finished.get(task)
             code = done.returncode if done else 0  # a reused compare passed
             if code not in COMPARE_EXITS:
@@ -5400,9 +5408,9 @@ class Bot:
                         retries.append((task, info, fn, rva, report_path, retry))
                     elif (helper := self.isolate_static_helper(task, info, fn)):
                         helpers.append((task, info, fn, rva, report_path, helper))
-            key, rvas = wanted[task]
-            if done and key and code == 0 and all(out.get(rva) == 'pass' for rva in rvas):
-                self.keep_compare(task, key)
+            if done and code == 0 and task in keys and all(out[int(str(fn['rva']), 0)] == 'pass' for fn in info['functions']):
+                with contextlib.suppress(OSError):
+                    write_json_atomic(task / COMPARE_MARK, dict(key=keys[task]))
         if retries:
             if before_attempts:
                 before_attempts()
@@ -9071,7 +9079,7 @@ RECHECK_MAX_AGE = 600
 METER_EVERY = 600  # seconds between the GitHub call report lines
 NOTICE_RETRY = 600  # seconds before a sticky that could not be read or put back is tried again
 NOTICE_AUDITS_PER_TICK = 6  # sticky comments read per poll to confirm a held head's author was told
-KEPT_COMPARE = '.compare-kept'  # in a task directory: what a passing compare was made from, and the task as it left it
+COMPARE_MARK = '.compare-done.json'  # in a task directory: what its passing compare was made from
 # Parallel verifier attempts inside one PR's compare. A host that takes more compiles at once gets more; the host's
 # own slots, shared by every PR of the pool, still bound how many run.
 COMPARE_WORKERS = 4
@@ -9809,6 +9817,8 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
     finally:
         for ex in executors:
             ex.shutdown(wait=not forced_restart, cancel_futures=forced_restart)
+    if board is not None:
+        board.keep_work()
     if forced_restart and force_exit is not None:
         force_exit()
     return 0
