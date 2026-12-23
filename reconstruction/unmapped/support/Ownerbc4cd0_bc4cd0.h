@@ -18,8 +18,8 @@ class Ownerbc4cd0
 {
 public:
     // Claims the object by changing state from 0 to 1. When that works it stores the address of the data at offset 28
-    // in *a_out and returns true. Otherwise it stores a null pointer in *a_out, waits (sleeping 0 for the first 10000
-    // rounds, then 1) until state is 2 or more, and returns false.
+    // in *a_out and returns true. Otherwise it stores a null pointer in *a_out, waits, backing off on each
+    // round, until state is 2 or more, and returns false.
     bool Functionbc4cd0(void** a_out);
 
     std::uint64_t unk00[5];   // 00

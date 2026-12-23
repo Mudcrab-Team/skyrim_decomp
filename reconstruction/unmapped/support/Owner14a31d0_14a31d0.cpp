@@ -18,7 +18,7 @@ std::int32_t Owner14a31d0::CountStepsToLimit()
     bool stepped = true;
     do {
         if (cursor.BitPosition(start) >= total) {
-            // NOTE: original tests the result of the previous step here, which is true on the first pass.
+            // NOTE: original tests whether the previous step succeeded here, which is always true at this point: the loop goes on only while it does.
             if (stepped && cursor.BitPosition(start) == total) {
                 return steps;
             }
