@@ -539,7 +539,7 @@ class LibraryTableTests(unittest.TestCase):
 
     def test_a_hostile_file_stays_fast(self):
         started = time.monotonic()
-        lint.library_table_braces('/*' * 30000)
+        lint.library_table_braces('={' + '/* ' * 20000 + '}')
         lint.library_table_braces('={' * 30000)
         lint.library_table_braces('={' * 15000 + '}' * 15000)
         self.assertLess(time.monotonic() - started, 2)
