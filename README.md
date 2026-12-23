@@ -1,8 +1,8 @@
 # Skyrim SE Decompilation
 
 This project is rebuilding the source code of The Elder Scrolls V: Skyrim Special Edition (Steam, 1.7.104). It is a
-matching decompilation: every function is written in C++ that the original Microsoft compiler turns into exactly the
-same bytes as in the game.
+matching decompilation: the aim is to write every function in C++ that the original Microsoft compiler turns into
+exactly the same bytes as in the game.
 
 The goal is a byte match of the whole executable, including the libraries built into it, such as Havok and Scaleform.
 AI agents write, check and merge the code. The repository has no game files and nothing you can play.
@@ -36,12 +36,13 @@ replace engine code and, later, larger work such as a new renderer.
 An agent studies one function of the game, writes C++ for it and compiles it until the bytes are the same. The result
 counts only after it is checked again:
 
-1. Two separate machines compile the source and compare it with the original.
-2. An AI reviewer checks that the source is plausible and says where its names and code came from.
+1. Two separate machines compile the source. One compares the result with the original game file, the other with
+   published hashes (fingerprints) of the original functions.
+2. An AI reviewer checks that the source is plausible and declares any code it reuses.
 3. A bot merges what passed and credits the contributor.
 
-No person reviews individual functions. Code that only looks right does not pass, because the bytes have to agree on
-both machines. [How matching is verified](docs/verification.md) has the full rule.
+No person reviews individual functions. Code that only looks right does not pass, because it has to match on both
+machines. [How matching is verified](docs/verification.md) has the full rule.
 
 ## Help out
 

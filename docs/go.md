@@ -25,6 +25,8 @@ git clone https://github.com/Mudcrab-Team/skyrim_decomp.git
 cd skyrim_decomp
 ```
 
+If cloning stalls, use `git -c http.version=HTTP/1.1 clone` with the same address.
+
 On Windows use `.\sr.cmd` wherever this page says `./sr`. Run `./sr --json doctor` to see what is
 already present.
 
