@@ -2309,7 +2309,7 @@ def cmd_setup(ctx, args):
         detail = (decompiler.get('reason', f'decompiler {decompiler["state"]}; see the private decompiler logs')
                   + '; you can match without it: `start` still gives the machine code ('
                   + ('listing.txt' if find_objdump(ctx) else 'bytes.txt; install LLVM for the readable listing.txt')
-                  + f') and `compare` checks your draft; run {ctx.cli} --yes setup later to retry'
+                  + f') and `compare` checks your draft; run {ctx.cli} --yes setup later to retry the decompiler'
                   if decompiler['state'] in ('skipped', 'failed') else
                   f'private background analysis; rerun {ctx.cli} setup --no-self-test for progress')
         step('decompiler', decompiler['state'], detail)
