@@ -1,0 +1,54 @@
+// Source exposure: mixed (community headers; the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing.
+// Declarations derived from powerof3/CommonLibSSE are GPL-3.0 (its licence).
+// MIT License
+//
+// Copyright (c) 2018 Ryan-rsm-McKenzie
+//
+// Permission is hereby granted, free of charge, to any person obtaining a copy
+// of this software and associated documentation files (the "Software"), to deal
+// in the Software without restriction, including without limitation the rights
+// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+// copies of the Software, and to permit persons to whom the Software is
+// furnished to do so, subject to the following conditions:
+//
+// The above copyright notice and this permission notice shall be included in all
+// copies or substantial portions of the Software.
+//
+// THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+// SOFTWARE.
+//
+// Declarations derived from powerof3/CommonLibSSE are GPL-3.0-or-later.
+// This file is free software: you can redistribute it and/or modify it under the terms
+// of the GNU General Public License as published by the Free Software Foundation,
+// either version 3 of the License, or (at your option) any later version.
+// This file is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY;
+// without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+// See the GNU General Public License for more details. A copy is provided in
+// licenses/CommonLibSSE-GPL-3.0.txt; see also https://www.gnu.org/licenses/.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
+// 0x404350 SpecificItemCollector::Function404350
+// Adapted bodies: none.
+#include "SpecificItemCollector_404350.h"
+
+extern std::uint64_t* g_categoryTable;
+
+void SpecificItemCollector::Function404350(int slot, std::uint32_t* pValue)
+{
+    field74 = 0;
+    field70 = *pValue;
+    int effectiveSlot = (slot >= 39) ? slot : 43;
+    if (effectiveSlot < 39) {
+        return;
+    }
+    std::uint64_t bits = 0x22757;
+    bits |= (std::uint64_t{1} << (field70 & 0x7f));
+    g_categoryTable[effectiveSlot + 58] = bits;
+}
