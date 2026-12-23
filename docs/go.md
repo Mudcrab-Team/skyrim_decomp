@@ -240,9 +240,10 @@ commit (never force-push), and review the new head with a fresh subagent. Treat 
 names a plausibility ground as blocking: the bot rejects those.
 
 `submit` titles the PR with the count and the class ("Reconstruct 45 NiAVObject functions"), or the
-count alone for a mixed batch; addresses go in the body. `--title "..."` sets your own short title. Limits: 2000 functions per PR, and at most **256 functions
-without a published target hash** per PR (the bot publishes at most 256 per run). Larger batches
-are fine within those; do not split for any other reason. One open batch PR at a time is easiest to
+count alone for a mixed batch; addresses go in the body. `--title "..."` sets your own short title. The limit is 2000 functions per PR.
+Functions without a published target hash are fine too: the bot publishes up to 256 new hashes per run and the rest
+on later runs, so keeping a PR to about 256 of those is a courtesy that gets it checked sooner, not a limit.
+Do not split for any other reason. One open batch PR at a time is easiest to
 keep up with.
 
 ## 10. After it is open

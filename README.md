@@ -50,6 +50,8 @@ provider. It asks you about this first.
 ### By hand
 
 ```sh
+git clone https://github.com/Mudcrab-Team/skyrim_decomp.git
+cd skyrim_decomp
 ./sr go                # set up, pick a small function, claim it, create its source file
 ./sr compare           # compile and compare locally; repeat until PASS
 ./sr submit            # open the pull request (source and a sanitized summary only)
@@ -63,9 +65,9 @@ On Windows, use `.\sr.cmd` in place of `./sr`. [CONTRIBUTING.md](CONTRIBUTING.md
 
 - **Claim first.** `./sr go` and `./sr claim` open an issue that reserves your functions. The bot does not review a
   pull request without one. For several functions, the claim must be at least 15 minutes older than the pull request.
-  A claim lapses after 24 hours without activity.
-- **Work in families.** After your first function, claim and submit related functions together: up to 2,000 in one
-  pull request, of which at most 256 may lack a published target hash.
+  A claim lapses after 24 hours without activity; an open pull request keeps its functions reserved.
+- **Work in families.** After your first function, claim and submit related functions together, up to 2,000 in one
+  pull request.
 - **Self-review.** Every pull request with reconstructed code needs one, made by a fresh AI agent that did not write
   the code. [docs/self-review.md](docs/self-review.md) is the brief.
 - **Fixes to tools and docs** are welcome as separate pull requests and need no claim.
@@ -77,7 +79,7 @@ bugs as [issues](https://github.com/Mudcrab-Team/skyrim_decomp/issues).
 ## How a function is accepted
 
 1. Your pull request is compiled on a GitHub Windows runner, and the result is checked against published hashes of
-   the game's functions.
+   the game's functions. If a function has no published hash yet, the bot publishes it first.
 2. A second machine compiles it again and compares it with the game itself.
 3. An AI reviewer checks that the source is plausible and says where its names and code came from.
 4. The bot merges what passed, records it as matched and credits you. Anything that failed is explained on the pull
@@ -120,6 +122,7 @@ same approach on older versions of this engine.
 ## Related projects
 
 Units may reuse names or code from these projects. Each unit that does is labelled with its source and licence.
+None of them is evidence about Skyrim's own executable; only the byte comparison is.
 
 - [fnv_decomp](https://github.com/momusdigital/fnv_decomp), [f3_decomp](https://github.com/momusdigital/f3_decomp) and
   [f4_decomp](https://github.com/momusdigital/f4_decomp): decompilations of Fallout: New Vegas, Fallout 3 and
