@@ -7,9 +7,9 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-reconstruction.json
 #include "FreeFunction_ba4310.h"
 
-// Removes the link of the action from the body and wakes the body.
+// Removes the action, as its second base, from the body and wakes the body.
 void Functionba4310(Actionba4310* a_action, Bodyba4310* a_body)
 {
-    Removeba4310(a_body, a_action ? &a_action->link : nullptr);
+    Removeba4310(a_body, a_action);
     Wakeba4310(a_body);
 }

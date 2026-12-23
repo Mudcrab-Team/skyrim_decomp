@@ -1,8 +1,8 @@
 // Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
-// Datab79cf0: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; after hkpMalleableConstraintData
-// Flagb79cf0, Setb79cf0, Wrapperb79cf0, value, unk00, data: GUESS(low) STANDIN
+// Wrapperb79cf0: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; after hkpMalleableConstraintData
+// Flagb79cf0, Datab79cf0, Setb79cf0, value, unk00, data: GUESS(low) STANDIN
 #pragma once
 
 #include <cstdint>

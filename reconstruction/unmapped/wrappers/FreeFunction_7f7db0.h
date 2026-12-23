@@ -15,6 +15,7 @@ struct Argument7f7db0
 
 struct Request7f7db0
 {
+    // Clears both arguments.
     Request7f7db0() :
         first(), second()
     {

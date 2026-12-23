@@ -7,7 +7,7 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-reconstruction.json
 #include "Markeraa00d0.h"
 
-// Marks every element with the same state, resets the two flags and returns the inner block.
+// Marks every element with state 2, sets the second flag alone and returns the first block.
 void** Markeraa00d0::Markaa00d0()
 {
     const std::int32_t count = shape->count;

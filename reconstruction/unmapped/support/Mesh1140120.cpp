@@ -7,7 +7,7 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-reconstruction.json
 #include "Mesh1140120.h"
 
-// Clears the lists and the other members.
+// Clears the cache and both members, and lowers the two flags.
 void Mesh1140120::Clear1140120()
 {
     ClearCache1140120();

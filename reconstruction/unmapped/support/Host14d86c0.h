@@ -4,6 +4,7 @@
 // Visitor14d86c0, Host14d86c0, Visit14d86c0, Collect14d86c0, target: GUESS(low) STANDIN
 #pragma once
 
+// Only the destructor of its virtual methods is known.
 class Visitor14d86c0
 {
 public:

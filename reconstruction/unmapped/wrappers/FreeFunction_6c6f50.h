@@ -14,4 +14,4 @@ struct Tag6c6f50
 void Update6c6f50(Host6c6f50* a_host, void* a_context, void* a_target);
 Manager6c6f50* GetManager6c6f50();
 void Notify6c6f50(Manager6c6f50* a_manager, const Tag6c6f50& a_tag);
-void Function6c6f50(Host6c6f50* a_host, void* a_context, void* a_target, float a_step);
+void Function6c6f50(Host6c6f50* a_host, void* a_context, void* a_target, float a_amount);

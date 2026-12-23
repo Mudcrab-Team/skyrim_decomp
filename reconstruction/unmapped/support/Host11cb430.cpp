@@ -10,8 +10,8 @@
 // Stores the point and its weight.
 void Host11cb430::Set11cb430(const Point11cb430& a_point, float a_weight)
 {
-    isDefault = 0;
-    isSet = 1;
+    unk3B2 = 0;
+    unk3B3 = 1;
     point = a_point;
     weight = a_weight;
 }

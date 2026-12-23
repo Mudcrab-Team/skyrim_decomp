@@ -10,6 +10,7 @@
 // Forwards the insertion with two more members.
 void* Texte429a0::Inserte429a0(void* a_1, void* a_2, void* a_3, std::uint32_t a_4)
 {
+    // read before the call, the later member first
     void* first = unk38;
     void* second = unk30;
     return InsertWithe429a0(a_1, a_2, a_3, a_4, first, second);

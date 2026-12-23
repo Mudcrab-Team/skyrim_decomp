@@ -2,18 +2,10 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
 // Load453950: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; after BGSPackageDataPointerTemplate::LoadPackage
-// Stream453950, Pointer453950, Owner453950, Base453950, Obj453950, unk00, unk08: GUESS(low) STANDIN
+// Stream453950, Owner453950, Base453950, Obj453950, unk08: GUESS(low) STANDIN
 #pragma once
 
 struct Stream453950;
-
-class Pointer453950
-{
-public:
-    void Load453950(Stream453950* a_stream);
-
-    void* unk00;  // 00
-};
 
 class Owner453950
 {

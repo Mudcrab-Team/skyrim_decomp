@@ -7,7 +7,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 #include "FreeFunction_591050.h"
 
-// Runs the six setup steps in order.
+// Runs the six steps in order.
 void Function591050()
 {
     StepA591050();

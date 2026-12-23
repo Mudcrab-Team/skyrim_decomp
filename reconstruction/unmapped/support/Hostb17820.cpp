@@ -7,7 +7,7 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-reconstruction.json
 #include "Hostb17820.h"
 
-// Resets the runtime state.
+// Resets eight of the members.
 void Hostb17820::Resetb17820()
 {
     unkC8 = 0;

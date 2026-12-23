@@ -10,6 +10,7 @@
 // Forwards the insertion with two more members.
 void* Texte3c3e0::Inserte3c3e0(void* a_1, void* a_2, void* a_3)
 {
+    // read before the call, the later member first
     void* first = unk38;
     void* second = unk30;
     return InsertWithe3c3e0(a_1, a_2, a_3, first, second);

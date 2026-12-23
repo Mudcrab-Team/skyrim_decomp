@@ -7,7 +7,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 #include "Obj453950.h"
 
-// Loads the base part, then lets the owning object handle the same stream.
+// Loads the second base, then passes the same stream to a method of the first one.
 void Obj453950::Load453950(Stream453950* a_stream)
 {
     Base453950::Load453950(a_stream);

@@ -7,7 +7,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 #include "Streamed6330.h"
 
-// Queues the request on the worker of the stream.
+// Queues the request with the priority of the stream.
 void Streamed6330::Readed6330(void* a_1, void* a_2, void* a_3)
 {
     queue.Added6330(a_1, a_2, a_3, this, priority);

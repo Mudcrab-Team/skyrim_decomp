@@ -7,7 +7,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 #include "FreeFunction_9401d0.h"
 
-// Stores the value of the first item, limited to at least zero.
+// Stores the value of the item, limited to at least zero.
 void Function9401d0(void*, State9401d0* a_state)
 {
     const float value = GetValue9401d0(a_state->source->GetItem9401d0());

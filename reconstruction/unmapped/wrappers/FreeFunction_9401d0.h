@@ -10,7 +10,7 @@ struct Item9401d0;
 
 struct Source9401d0
 {
-    // Returns the first item.
+    // Returns the stored item.
     Item9401d0* GetItem9401d0() const { return item; }
 
     Item9401d0* item;  // 00

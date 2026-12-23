@@ -36,10 +36,10 @@ layer the flat version lost, closed these:
   allocate the saved argument differently.
 - A small struct argument passed by value keeps the caller's frame, so a call that ought to be the last
   statement stays an ordinary call. If the target has no frame, pass the plain value.
-- An unsigned reference count and a signed one decrement differently: try both before anything else.
+- An unsigned reference count and a signed one can decrement differently: 0xdb34d0 needed the unsigned one.
 - A squared radius read into a local before the distance call, then squared in the comparison, keeps the load
   ahead of the call.
-- A float comparison without the unordered path means the fast floating-point recipe, also outside Havok.
+- A float comparison without the unordered path meant the fast floating-point recipe in the Havok units here.
 - A limit that is almost the largest float needed `3.40282e+38f` (in the Havok address range), not `FLT_MAX`.
 - A destructor whose code already agrees but whose exception data starts at another place may come from the other
   compiler: one such function inside the Havok address range passed with the default recipe, source unchanged.

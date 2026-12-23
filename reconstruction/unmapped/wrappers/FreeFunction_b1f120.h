@@ -10,7 +10,7 @@
 struct Bindingb1f120
 {
     std::uint8_t unk00[0x10];  // 00
-    // Both offsets are stored plus one, so that zero means none.
+    // Both offsets are stored plus one; without an element the second is zero.
     std::int32_t memberOffset;   // 10
     std::int32_t elementOffset;  // 14
 };

@@ -10,7 +10,7 @@
 // Guess: stands for no limit. The value is slightly below FLT_MAX.
 constexpr float kUnlimitedb65d50 = 3.40282e+38f;
 
-// Returns two sizes: zero for an unlimited constraint that is not forced.
+// Returns two numbers: zero for an unlimited object that is not forced.
 void Datab65d50::GetInfob65d50(bool a_force, Infob65d50& a_info) const
 {
     if (a_force || limit != kUnlimitedb65d50) {
