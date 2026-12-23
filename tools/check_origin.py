@@ -63,9 +63,10 @@ DEFAULT_SOURCES = {
     'powerof3/CommonLibSSE': ('.local/sources/CommonLibSSE-po3', 'GPL-3.0', ('include', 'src')),
     'momusdigital/fnv_decomp': ('.local/sources/fnv_decomp', 'CC0-1.0', ('include', 'src')),
     'momusdigital/f3_decomp': ('.local/sources/f3_decomp', 'CC0-1.0', ('include', 'src')),
+    'momusdigital/f4_decomp': ('.local/sources/f4_decomp', 'CC0-1.0', ('include', 'src')),
     'fo4-private': ('.local/sources/fo4-private', 'author-permission', GAME_DIRS),
 }
-SIBLINGS = {'momusdigital/fnv_decomp', 'momusdigital/f3_decomp', 'fo4-private'}
+SIBLINGS = {'momusdigital/fnv_decomp', 'momusdigital/f3_decomp', 'momusdigital/f4_decomp', 'fo4-private'}
 FORKS = {'powerof3/CommonLibSSE': 'CharmedBaryon/CommonLibSSE-NG'}
 SUFFIXES = ('.h', '.hpp', '.inl', '.cpp', '.cxx', '.cc', '.c')
 

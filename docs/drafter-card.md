@@ -112,6 +112,7 @@ also lints other Drafters' unfinished files; a Reviewer rejects the rest):
   `SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)` (a name or declaration taken from the
   Fallout: New Vegas decompilation, below),
   `SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)` (the same for the Fallout 3 decompilation),
+  `SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)` (the same for the public Fallout 4 decompilation, game and engine code only),
   `SIBLING(fo4-private@1b765c70, author-permission)` (anonymous permitted game-code sibling),
   `CRASHLOGGER_PDB(59818@<version>)` (a name or layout from the community CrashLogger PDB output; a known name
   source, not evidence of identity),

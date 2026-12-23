@@ -186,6 +186,7 @@ LABEL = (r'(?:COMMUNITY\([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+@[0-9a-f]{7,40}, [A-Za-z
 # citing anything else is refused, so a new sibling needs a recorded decision and an entry here.
 SIBLING_SOURCES = {'momusdigital/fnv_decomp': ('2b07cb3e', 'CC0-1.0'),
                    'momusdigital/f3_decomp': ('f5bac1b5', 'CC0-1.0'),
+                   'momusdigital/f4_decomp': ('ac7151ed', 'CC0-1.0'),
                    'fo4-private': ('1b765c70', 'author-permission')}
 # Earlier pins whose labels stay valid: merged units are never rewritten when a pin moves, and each
 # pin carries the licence word it was recorded with.

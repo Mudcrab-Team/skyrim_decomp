@@ -96,7 +96,8 @@ hypotheses, not binary proof. Never write `asm`, `##`, `#pragma` (except `once`)
 Both siblings also exist as x64 ports you can compile locally (`docs/sibling-x64.md`).
 
 For Fallout 3 (`momusdigital/f3_decomp`, CC0-1.0) the same with `SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)`
-and `Sibling source: momusdigital/f3_decomp@f5bac1b5 <path>:<line>`. Read FO3 and FNV first for
+and `Sibling source: momusdigital/f3_decomp@f5bac1b5 <path>:<line>`. For the game and engine code of the public Fallout 4
+decompilation (`momusdigital/f4_decomp`, CC0-1.0) `SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)` and the same `Sibling source:` form. Read FO3 and FNV first for
 engine-shared classes (names, layouts, vtable order, body shape); both are 32-bit, never byte evidence.
 For FNV reuse use `SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)` and cite each reused
 body in a `Sibling source: momusdigital/fnv_decomp@2b07cb3e <path>:<line>` header line. Another

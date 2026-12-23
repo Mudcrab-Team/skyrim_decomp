@@ -39,6 +39,9 @@ presence of a type in an external archive is not proof of its provenance.
 `momusdigital/f3_decomp` at `f5bac1b5` (Fallout 3, CC0-1.0) is allowed the same way, labelled
 `SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)`; a reused body is declared as an adapted body
 with its upstream file, revision and licence (`docs/authorizations.md`, Notes).
+`momusdigital/f4_decomp` at `ac7151ed` (Fallout 4, public, CC0-1.0) is allowed the same way for game and
+engine code, labelled `SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)`; the third-party
+libraries in it are not covered (`docs/authorizations.md`, Notes).
 The anonymous `fo4-private@1b765c70` game-code sibling is separately permitted with author
 permission conditional on anonymity (`docs/authorizations.md`, `LEGAL.md`); use its anonymous
 label and per-body citation only. Excluded folders and mixed generated aggregates stay excluded,
