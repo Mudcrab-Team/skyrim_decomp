@@ -2516,7 +2516,12 @@ def merge_review_texts(texts):
 PROGRESS_INTERVAL = 60  # seconds between progress writes inside one stage
 PROGRESS_EVERY = 25  # ...or this many finished units, whichever comes first
 PROGRESS_STUCK_AFTER = 600  # a watcher treats an entry this old as stuck
-STEP_POST_EVERY = 600  # seconds between two posts of the current step on one PR
+STEP_POST_EVERY = 600  # seconds between two posts of the current step on one PR, also across retries
+STEP_POST_AFTER = 60  # an attempt that ends sooner (a cached retry, a wait) posts no step
+STEP_POST_TICK = 15  # seconds between two looks at whether a post is due
+STEP_POST_FOR = 86400  # no steps for a head first tried this long ago: each post renews the claim's 24 hours
+# Steps with nothing to count: how old their entry is says nothing about a hang.
+UNCOUNTED_STEPS = frozenset({'prepare', 'accepted', 'ci-wait', 'checks', 'finish'})
 STEP_NAMES = {'prepare': 'preparing the PR', 'accepted': 'looking for accepted functions this PR affects',
               'pack-export': 'exporting the functions to compare', 'compare-batch': 'comparing functions',
               'compare': 'comparing functions', 'compare-vftables': 'comparing functions',
@@ -2562,12 +2567,19 @@ class Progress:
     The state file only changes when a stage completes, so a compare of hundreds of units looks the same
     slow or stuck. Counts here only grow within a stage; a new stage starts again from zero.
 
-    `post(entry)` tells the PR, at most every STEP_POST_EVERY seconds. The time each stage took goes to `meter`.
+    `post(entry)` tells the PR, from one thread of its own (`start_posting`), so that a slow GitHub holds up no
+    worker. `posts` is {PR: time of its last post}, shared by every attempt. Whoever writes a result calls
+    `stop_posting` first: a post that came later would put the old text back over it. The time each stage took
+    goes to `meter`.
     """
 
     def __init__(self, directory, number, head, clock=time.time, interval=PROGRESS_INTERVAL,
-                 every=PROGRESS_EVERY, say=None, post=None, meter=None):
-        self.post, self.meter, self.posted = post, meter, None
+                 every=PROGRESS_EVERY, say=None, post=None, meter=None, posts=None):
+        self.post, self.meter, self.posted = post, meter, False
+        self.posts = {} if posts is None else posts
+        self.began = clock()
+        self.stopped = threading.Event()
+        self.post_lock = threading.RLock()  # held for a whole read and write of the PR's status comment
         self.number, self.head = number, head
         self.path = Path(directory) / f'pr{number}-{head[:12]}.progress.json'
         self.clock, self.interval, self.every = clock, interval, every
@@ -2584,26 +2596,42 @@ class Progress:
             self.entry = dict(pr=self.number, head=self.head[:12], stage=stage, done=0, total=total,
                               passed=0, failed=0, started_at=now, updated_at=now)
             self._write(now)
-        self._post()
 
     def _stage_over(self, now):
         if self.meter is not None and self.entry is not None:
             self.meter.add(self.entry['stage'], now - self.entry['started_at'])
 
-    def _post(self):
-        """Outside the lock: a slow GitHub call must not hold up the workers that only count."""
-        with self.lock:
+    def start_posting(self, tick=STEP_POST_TICK):
+        if self.post is None:
+            return
+
+        def beat():
+            while not self.stopped.wait(tick):
+                self.post_step()
+        threading.Thread(target=beat, daemon=True).start()
+
+    def post_step(self):
+        """Post the current step if one is due and no result has been written."""
+        with self.post_lock:
             now = self.clock()
-            if (self.post is None or self.entry is None
-                    or self.posted is not None and now - self.posted < STEP_POST_EVERY):
+            last = self.posts.get(self.number)
+            with self.lock:
+                entry = dict(self.entry) if self.entry is not None else None
+            if (self.stopped.is_set() or entry is None or now - self.began < STEP_POST_AFTER
+                    or last is not None and now - last < STEP_POST_EVERY):
                 return
-            self.posted = now
-            entry = dict(self.entry)
-        try:
-            self.post(entry)
-        except Exception as exc:  # noqa: BLE001 - advisory, like the file: it must never fail the stage
-            print(f'{stamp()} pr {self.number}: step not posted: {type(exc).__name__}: {exc}', file=sys.stderr,
-                  flush=True)
+            self.posts[self.number], self.posted = now, True
+            try:
+                self.post(entry)
+            except Exception as exc:  # noqa: BLE001 - advisory, like the file: it must never fail the stage
+                print(f'{stamp()} pr {self.number}: step not posted: {type(exc).__name__}: {exc}', file=sys.stderr,
+                      flush=True)
+
+    def stop_posting(self):
+        """No post after this returns; one that is under way is waited for (its GitHub calls have timeouts)."""
+        self.stopped.set()
+        with self.post_lock:
+            pass
 
     def advance(self, ok=None, count=1):
         """One more unit finished (`ok` None when it has no pass/fail meaning); writes when due."""
@@ -2620,14 +2648,12 @@ class Progress:
             if (self.entry['done'] >= self.entry['total'] or self.since_write >= self.every
                     or now - self.last_write >= self.interval):
                 self._write(now)
-        self._post()
 
     def touch(self):
         """Still alive inside a stage that has no countable parts (the pack export)."""
         with self.lock:
             if self.entry is not None:
                 self._write(self.clock())
-        self._post()
 
     def _write(self, now):
         self.entry['updated_at'] = now
@@ -2688,9 +2714,11 @@ def progress_lines(directory, now=None):
             continue
         age = max(0, int(now - entry.get('updated_at', now)))
         # A finished stage leaves its entry behind while the PR sits in a stage with no counts (the hash-run
-        # wait, the next review); that age says nothing about a hang, so it is not flagged.
+        # wait, the next review); that age says nothing about a hang, so it is not flagged. The same goes for a
+        # step that has no count of its own.
         finished = entry.get('total') is not None and entry.get('done', 0) >= entry['total']
-        flag = ' (stage complete, later stage untracked)' if finished else (
+        uncounted = entry.get('stage') in UNCOUNTED_STEPS or entry.get('stage') == 'review' and entry.get('total') == 1
+        flag = ' (stage complete, later stage untracked)' if finished else ' (stage without a count)' if uncounted else (
             ' STUCK' if age > PROGRESS_STUCK_AFTER else '')
         lines.append(f'pr{entry.get("pr")} {entry.get("head")} {entry.get("stage")} '
                      f'{entry.get("done")}/{entry.get("total")} pass={entry.get("passed", 0)} '
@@ -2910,6 +2938,7 @@ class Bot:
         self.main_watch = MainWatch(self.fetch_main_red)
         self.clock = time.time
         self.progress_by_tag = {}  # tag -> Progress of the PR head being worked, shared by every slot
+        self.step_posts = {}  # PR -> time of its last posted step, shared by every slot
         self.used = threading.local()  # the reviewer of this thread's latest review
         self.codex_paused_until = [0.0]  # shared by every slot: one dead account is skipped by all of them
         self.claude_paused_until = [0.0]
@@ -3393,7 +3422,7 @@ class Bot:
                 self.run(['git', 'fetch', '--quiet', 'origin', head])
 
     def changed_unit_texts(self, pr):
-        """{unit:(head texts, merge-base texts)} of the PR's changed units, header and source in that order."""
+        """{unit: (head texts, merge-base texts)} of the PR's changed units, header and source in that order."""
         number, head = pr['number'], pr['headRefOid']
         units = self_review.changed_units(self.changed_files(number))
         if not units:
@@ -3975,7 +4004,10 @@ class Bot:
                 and pr_claims.STICKY_MARKER.match(r.get('body') or '')]
 
     def say(self, number, body, create=True):
-        """Update the one live sticky, retaining any claim note."""
+        """Update the one live sticky, retaining any claim note. Ends the step posts of this attempt."""
+        live = self.live_progress(number)
+        if live:
+            live.stop_posting()
         comments = self.bot_comments(number)
         if comments:
             previous = comments[-1]['body']
@@ -3993,6 +4025,10 @@ class Bot:
         except (GhFailure, OSError, ValueError):
             return False
         return bool(live) and not live.startswith(head)
+
+    def live_progress(self, number):
+        """The Progress of the attempt that is working on this PR, or None."""
+        return next((p for p in list(getattr(self, 'progress_by_tag', {}).values()) if p.number == number), None)
 
     def note_step(self, entry):
         """Say on the PR what the bot is doing with it (a Progress entry)."""
@@ -4013,10 +4049,15 @@ class Bot:
     def note_claim_activity(self, number, *, lapsed=False, step=None):
         """Stamp the sticky with the time of this claim's activity. A status for an earlier head is not repeated:
         in a new comment, or with a new edit time, it reads like a verdict on the current one. `step` is the line
-        that says what the bot is doing; without one the line that is there stays."""
+        that says what the bot is doing; without one the line this bot put there stays."""
+        live = self.live_progress(number)
+        with live.post_lock if live else contextlib.nullcontext():
+            self._note_claim_activity(number, lapsed, step)
+
+    def _note_claim_activity(self, number, lapsed, step):
         comments = self.bot_comments(number)
         previous = comments[-1]['body'] if comments else ''
-        if step is None and not lapsed:
+        if step is None and not lapsed and comments and (comments[-1].get('login') or '').casefold() == self.login:
             shown = pr_claims.STEP.search(previous)
             step = shown[0] if shown else ''
         body = (pr_claims.STEP.sub('', pr_claims.ACTIVITY.sub('', previous)) if comments else
@@ -4735,7 +4776,8 @@ class Bot:
         not in `skip` and whose source `wanted` accepts; a source without a unit never counts.
 
         Reads the records in bulk: one at a time, in inventory order, this pass over every record took minutes, and
-        a PR needs it three times.
+        a PR needs it three times. A record that is not JSON is passed over; one that cannot be read at all stops the
+        scan, so that no function is silently left out.
         """
         rows = [fn for fn in inventory['functions'] if fn['build_id'] == build and fn['status'] == 'matched'
                 and fn['rva'] not in skip and fn.get('report')]
@@ -5809,8 +5851,9 @@ class Bot:
             finally:
                 live = self.progress_by_tag.pop(f"{pr['number']}-{pr['headRefOid'][:8]}", None)
                 if live:
+                    live.stop_posting()
                     live.clear()
-                    if live.posted is not None:
+                    if live.posted:
                         self.clear_step(pr['number'])
         except Rejected as exc:
             if not self.dry_run:
@@ -5974,7 +6017,10 @@ class Bot:
         if settled(state, pr, self.code_sha, leak_policy, is_newer=self.code_is_newer):
             return state.data
         progress = self.progress_by_tag[f'{number}-{head[:8]}'] = Progress(
-            directory, number, head, post=None if self.dry_run or not self.active_claim else self.note_step, meter=WORK)
+            directory, number, head, meter=WORK, posts=self.step_posts,
+            post=self.note_step if not self.dry_run and self.active_claim
+            and time.time() - state.once('first_tried', time.time) < STEP_POST_FOR else None)
+        progress.start_posting()
         rejected = rejection_info(state)
         if rejected['reason'] and self.code_is_newer(rejected.get('code')):
             if stage := REJECTED_STAGE.get(rejected['reason']):
@@ -6124,8 +6170,7 @@ class Bot:
                                                       self.host1(number, head, everything, state,
                                                                  check_units, mac_done.is_set).items()})
         # Both hosts first: the Reviewer's binding check needs the comparator report and the CI result.
-        # Only the posts beat here: refreshing the file too would hide a stuck compare from a watcher.
-        with ThreadPoolExecutor(max_workers=2) as pool, progress.heartbeat(tick=progress._post):
+        with ThreadPoolExecutor(max_workers=2) as pool:
             f_mac, f_ci = pool.submit(mac), pool.submit(ci)
             host2 = {int(k): v for k, v in f_mac.result().items()}
             host1 = {int(k): v for k, v in f_ci.result().items()}
@@ -6160,10 +6205,9 @@ class Bot:
         if passed and 'regressed' not in list(host1.values()) + list(host2.values()):
             evidence = self.review_evidence(tag, passed, host1, host2, state)
             progress.begin('review', 1)  # `review` counts its parts when there are several
-            with progress.heartbeat(tick=progress._post):
-                text = self.reviewed(state, 'review_text' + sfx, lambda: self.review(
-                    number, head, base, passed, grep, check_units, evidence, {f['filename'] for f in files}, extra,
-                    state, sfx), pr=pr)
+            text = self.reviewed(state, 'review_text' + sfx, lambda: self.review(
+                number, head, base, passed, grep, check_units, evidence, {f['filename'] for f in files}, extra,
+                state, sfx), pr=pr)
             leak, verdict = parse_review(text, passed)
             notes = review_notes(text, passed)
             grounds = review_grounds(text, passed)

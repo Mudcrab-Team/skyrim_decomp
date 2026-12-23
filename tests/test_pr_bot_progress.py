@@ -128,27 +128,51 @@ class ProgressTests(unittest.TestCase):
             threading.Event().wait(0.3)
         self.assertGreater(len(self.said), before)
 
-    def test_the_step_is_posted_at_once_and_then_every_ten_minutes(self):
-        posts = []
-        self.progress.post = lambda entry: posts.append((entry['stage'], entry['done']))
-        self.progress.begin('prepare', 1)
-        self.progress.begin('compare', 40)
-        self.progress.advance(True)
+    def test_the_step_is_posted_after_a_minute_and_then_every_ten_across_attempts(self):
+        posts, times = [], {}
+
+        def attempt():
+            return pr_bot.Progress(self.dir, 7, HEAD, clock=self.clock, say=self.said.append, posts=times,
+                                   post=lambda entry: posts.append((entry['stage'], entry['done'])))
+        progress = attempt()
+        progress.begin('prepare', 1)
+        progress.post_step()
+        self.assertEqual(posts, [])  # an attempt that ends within a minute says nothing
+        self.clock.now += pr_bot.STEP_POST_AFTER
+        progress.post_step()
+        progress.begin('compare', 40)
+        progress.post_step()
         self.assertEqual(posts, [('prepare', 0)])
+        self.clock.now += pr_bot.STEP_POST_EVERY - 60
+        progress.stop_posting()
+        progress = attempt()
+        progress.begin('compare', 40)
+        progress.advance(True)
+        self.clock.now += pr_bot.STEP_POST_AFTER - 1
+        progress.post_step()
+        self.assertEqual(len(posts), 1)
+        self.clock.now += 1
+        progress.post_step()
+        self.assertEqual(posts, [('prepare', 0), ('compare', 1)])
         self.clock.now += pr_bot.STEP_POST_EVERY
-        self.progress.advance(True)
-        self.progress.advance(True)
-        self.assertEqual(posts, [('prepare', 0), ('compare', 2)])
-        self.progress.clear()
-        self.clock.now += pr_bot.STEP_POST_EVERY
-        self.progress.touch()
+        progress.stop_posting()
+        progress.post_step()
         self.assertEqual(len(posts), 2)
 
-    def test_a_failed_post_does_not_fail_the_stage(self):
+    def test_a_failed_post_is_only_logged(self):
         self.progress.post = mock.Mock(side_effect=pr_bot.GhFailure('gh failed', 'network'))
         self.progress.begin('compare', 1)
-        self.progress.advance(True)
-        self.assertEqual(self.entry()['done'], 1)
+        self.clock.now += pr_bot.STEP_POST_AFTER
+        self.progress.post_step()
+        self.progress.post_step()
+        self.assertEqual(self.progress.post.call_count, 1)
+
+    def test_a_stage_without_a_count_is_not_called_stuck(self):
+        for stage, total, stuck in (('ci-wait', 1, False), ('review', 1, False), ('review', 3, True), ('compare', 1, True)):
+            with self.subTest(stage=stage, total=total):
+                self.progress.begin(stage, total)
+                line, = pr_bot.progress_lines(self.dir, now=self.clock.now + 900)
+                self.assertEqual('STUCK' in line, stuck)
 
     def test_each_finished_stage_is_timed_once(self):
         self.progress.meter = mock.Mock()

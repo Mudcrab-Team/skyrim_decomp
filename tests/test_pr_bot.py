@@ -1264,6 +1264,30 @@ class LostPullRefTests(unittest.TestCase):
                 bot.fetch_missing_head(9, 'e' * 40)
 
 
+class StepPostingTests(unittest.TestCase):
+    """Which attempts post their step on the PR."""
+
+    def posting(self, tried=None, claim=(5, None), **options):
+        pr = dict(number=5, headRefOid=HEAD, author={'login': 'x'}, mergeable='MERGEABLE')
+        with tempfile.TemporaryDirectory() as tmp, \
+                mock.patch.object(pr_bot.Progress, 'start_posting', autospec=True) as start:
+            bot = FakeBot(Path(tmp), **options)
+            bot.active_claim = claim
+            if tried is not None:
+                pr_bot.State(bot.work / 'state', 5, HEAD).set('first_tried', tried)
+            try:
+                bot.process(pr)
+            except pr_bot.WouldSpend:
+                pass
+            return start.call_args[0][0].post is not None
+
+    def test_only_a_claimed_live_head_in_its_first_day_posts(self):
+        self.assertTrue(self.posting())
+        self.assertFalse(self.posting(claim=None))
+        self.assertFalse(self.posting(dry_run=True))
+        self.assertFalse(self.posting(tried=time.time() - pr_bot.STEP_POST_FOR - 1))
+
+
 class RecordStaleTests(unittest.TestCase):
     """A function matched by an earlier PR is recorded again when this PR's unit text outdated its record."""
 

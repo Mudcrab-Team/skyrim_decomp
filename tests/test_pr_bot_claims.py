@@ -533,6 +533,49 @@ class OperatorTests(unittest.TestCase):
                 self.assertNotIn('pr-step', body())
                 self.assertIn('Merged and recorded.', body())
 
+    def test_a_slow_step_post_never_replaces_the_result(self):
+        for write in ('say', 'tell_rejection'):
+            with self.subTest(write=write), tempfile.TemporaryDirectory() as path:
+                bot, head = FakeBot(Path(path)), 'a' * 40
+                bot.maintainers = MAINTAINERS
+                progress = pr_bot.Progress(Path(path), 1, head, post=bot.note_step, clock=lambda: 0)
+                progress.began = -1000
+                bot.progress_by_tag = {'1-aaaaaaaa': progress}
+                progress.begin('compare', 4)
+                writing, go, plain = threading.Event(), threading.Event(), bot.write_sticky
+
+                def slow(number, comments, body, *args, **options):
+                    if 'pr-step' in body:
+                        writing.set()
+                        go.wait(20)
+                    return plain(number, comments, body, *args, **options)
+                bot.write_sticky = slow
+                progress.start_posting(tick=0.01)
+                self.assertTrue(writing.wait(20))
+                result = (lambda: bot.say(1, pr_bot.sticky_body(head, 'The verdict.')) if write == 'say' else
+                          bot.tell_rejection(dict(number=1, headRefOid=head), 'The verdict.', reason='scope'))
+                teller = threading.Thread(target=result)
+                teller.start()
+                teller.join(0.2)
+                self.assertTrue(teller.is_alive(), 'the result waits for the post that is under way')
+                go.set()
+                teller.join(20)
+                progress.posts.clear()
+                progress.post_step()
+                live, = bot.bot_comments(1)
+                self.assertIn('The verdict.', live['body'])
+                self.assertNotIn('pr-step', live['body'])
+
+    def test_another_bots_step_line_is_not_kept(self):
+        with tempfile.TemporaryDirectory() as path:
+            bot = FakeBot(Path(path))
+            bot.maintainers = MAINTAINERS
+            other = next(who for who in sorted(MAINTAINERS) if who.casefold() != bot.login.casefold())
+            bot.comments = [dict(id=1, node_id='x', login=other, body=pr_bot.STICKY + '\n\nPR claim active.'
+                                 '\n\n<!-- pr-step -->**Working on it:** AI review')]
+            bot.note_claim_activity(1)
+            self.assertNotIn('pr-step', bot.bot_comments(1)[-1]['body'])
+
     def test_a_claim_note_does_not_repeat_the_status_of_an_earlier_head(self):
         import contrib_feedback
         old, new = 'a' * 40, 'b' * 40
