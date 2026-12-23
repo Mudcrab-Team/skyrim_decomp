@@ -23,18 +23,18 @@ from check_source_digest import source_digest_cache  # noqa: E402
 
 def adopt(donor, task, files, host_id):
     """True when `donor` holds a passing confirmation of `task` made from the same inputs, now copied to the task."""
-    donor = Path(donor)
+    donor, kept = Path(donor), task['dir'] / 'confirm' / host_id
+    part = kept.with_name(f'.{host_id}.part')
     try:
         earlier = json.loads((donor / 'task.json').read_text())['task_id']
         if compare_batch.confirm_done(donor, dict(task, task_id=earlier), files, host_id) != 0:
             return False
-        kept = task['dir'] / 'confirm' / host_id
-        part = kept.with_name(f'.{host_id}.part')
         shutil.rmtree(part, ignore_errors=True)
         shutil.copytree(donor / 'confirm' / host_id, part)
         shutil.rmtree(kept, ignore_errors=True)
         part.replace(kept)
     except (OSError, ValueError, KeyError, TypeError):
+        shutil.rmtree(part, ignore_errors=True)
         return False
     compare_batch.mark_confirm(task['dir'], task, files, host_id, 0)
     return True
