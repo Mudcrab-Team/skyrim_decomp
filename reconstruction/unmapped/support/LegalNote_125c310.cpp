@@ -10,7 +10,7 @@
 #include "LegalNote_125c310.h"
 
 // The id and type say that nothing is known yet.
-LegalNote_125c310::LegalNote_125c310(const void* a_document) : documentId(-1), type(5), body(nullptr)
+LegalNote_125c310::LegalNote_125c310(const void* a_document) : documentId(-1), type(5)
 {
     Fill(a_document);
 }
