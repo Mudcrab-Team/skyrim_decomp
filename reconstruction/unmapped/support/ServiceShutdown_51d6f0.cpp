@@ -8,6 +8,7 @@
 #include "ServiceShutdown_51d6f0.h"
 
 // Stops the service, lets it finish its work, takes its entry out of the shared table and destroys it.
+// NOTE: original quirk: the service is used before it is tested.
 void ServiceShutdown_51d6f0::Function51d6f0()
 {
     g_service32035e8->Stop();

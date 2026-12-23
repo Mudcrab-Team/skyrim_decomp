@@ -7,7 +7,8 @@
 // Adapted bodies: none.
 #include "StateSetKeyd79f40_d79f40.h"
 
-// Combines all ten addresses, then combines them once more with the first result shifted down.
+// Combines all ten addresses, then combines them once more with the first result shifted down. The original works the
+// combination out twice, so the first result is not reused here.
 std::uint64_t StateSetKeyd79f40::HashBits(const BoundKeyd79f40& a_key) const
 {
     const StateSetd79f40& states = *a_key.states;

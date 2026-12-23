@@ -9,7 +9,7 @@
 // Adapted bodies: none.
 #include "QueuedHandles_151f40.h"
 
-// Starts with an empty queue and nothing loaded.
+// Starts with an empty queue and without the two pointers of its own, whose purpose is unknown.
 AnimationSystemUtils::TESModelAndAnimationHandles::TESModelAndAnimationHandles(std::uint8_t a_priority, void* a_parent) :
     BSQueuedResourceCollection(a_priority, a_parent),
     unk88(nullptr),
@@ -17,7 +17,7 @@ AnimationSystemUtils::TESModelAndAnimationHandles::TESModelAndAnimationHandles(s
 {
 }
 
-// Starts with an empty queue and nothing loaded.
+// Starts with an empty queue and without the two pointers of its own, whose purpose is unknown.
 BShkbHkxDB::QueuedHandles::QueuedHandles(std::uint8_t a_priority, void* a_parent) :
     BSQueuedResourceCollection(a_priority, a_parent),
     unk88(nullptr),

@@ -7,7 +7,8 @@
 // Adapted bodies: none.
 #include "Object32045f0_bc5100.h"
 
-// Looks up two ids, then shuts the object down and releases it.
+// Takes two entries out of the shared table, then shuts the object down and releases it.
+// NOTE: original quirk: the object is used before it is tested.
 void Functionbc5100()
 {
     void* value;

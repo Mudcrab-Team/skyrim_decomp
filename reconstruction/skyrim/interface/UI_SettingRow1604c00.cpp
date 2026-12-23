@@ -12,6 +12,7 @@ void UI_SettingRow1604c00::ToggleMusic()
 {
     SettingValue value;
     value.flag = false;
+    // set only when needed, as the original does
     if (!g_musicOn) {
         value.flag = true;
     }

@@ -17,7 +17,7 @@ class DocumentBase13f2ba0
 public:
     DocumentBase13f2ba0(DocumentBase13f2ba0&& a_other);  // callee at 0x13fadc0
 
-    alignas(8) std::uint8_t unk0000[0x5750];  // 0000, texts, vectors and optional parts
+    alignas(8) std::uint8_t unk0000[0x5750];  // 0000, contents unknown
 };
 static_assert(sizeof(DocumentBase13f2ba0) == 0x5750, "DocumentBase13f2ba0 size");
 

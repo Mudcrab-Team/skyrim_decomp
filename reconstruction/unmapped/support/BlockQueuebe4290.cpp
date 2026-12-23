@@ -6,7 +6,7 @@
 // CI hash: 0xbe4290 ?PushBack@?$BlockQueuebe4290@UItembe4290@@$0CA@@@QEAAPEAUItembe4290@@XZ
 // 0x14ae8d0 BlockQueuebe4290<Item14ae8d0, 1>::PushBack
 // CI hash: 0x14ae8d0 ?PushBack@?$BlockQueuebe4290@UItem14ae8d0@@$00@@QEAAPEAUItem14ae8d0@@XZ
-// Adapted bodies: none.
+// Adapted bodies: BlockQueuebe4290::PushBack is shaped after the merged unit FreeFunction_11ca220 of this repository (CC0-1.0).
 #include "BlockQueuebe4290.h"
 
 // The two queues the image has this function for; the body is in the template.

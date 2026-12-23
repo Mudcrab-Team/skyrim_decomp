@@ -1,5 +1,5 @@
 // Source exposure: binary-analysis
-// Code origin: original reconstruction from the pinned image listing
+// Code origin: original reconstruction from the pinned image listing, except the destructor named below
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x113a10 DeleteItemList_113a10

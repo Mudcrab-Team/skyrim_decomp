@@ -1,5 +1,5 @@
 // Source exposure: binary-analysis
-// Code origin: original reconstruction from the pinned image listing
+// Code origin: adapted from the merged twin named below; checked against the pinned image listing
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x11d790 EqualNoCase_11d790

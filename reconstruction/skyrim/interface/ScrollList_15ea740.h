@@ -19,10 +19,9 @@ struct Tween
         const float current = value;
         if (current == a_to) {
             a_duration = 0.0f;
-            value = a_to;
-        } else {
-            value = current;
         }
+        // a glide without duration starts at its end
+        value = a_duration > 0.0f ? current : a_to;
         from = current;
         to = a_to;
         duration = a_duration;

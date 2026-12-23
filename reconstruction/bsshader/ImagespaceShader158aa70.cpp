@@ -11,7 +11,7 @@
 
 #include <cstring>
 
-// Fills a constant buffer from the caller's block and binds it, unless the shader has it switched off.
+// Fills a constant buffer from the caller's block and binds it. guess: the flag means that the shader is switched off.
 void ImagespaceShader158aa70::SetConstants(const void* a_data)
 {
     if (unk1A1) {

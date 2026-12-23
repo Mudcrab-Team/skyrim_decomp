@@ -30,21 +30,21 @@ namespace
 
     // The larger of two values.
     template <class T>
-    T Max(T a_left, T a_right)
+    inline T Max(T a_left, T a_right)
     {
         return a_left > a_right ? a_left : a_right;
     }
 
     // The smaller of two values.
     template <class T>
-    T Min(T a_left, T a_right)
+    inline T Min(T a_left, T a_right)
     {
         return a_left < a_right ? a_left : a_right;
     }
 
     // Keeps a value between two limits.
     template <class T>
-    T Clamp(T a_value, T a_low, T a_high)
+    inline T Clamp(T a_value, T a_low, T a_high)
     {
         return Min(Max(a_value, a_low), a_high);
     }

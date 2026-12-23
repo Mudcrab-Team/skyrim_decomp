@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// RecordArray90bc40, RecordName90bc40, NamedRecord90bc40, NamedRecord90bdf0, NameOrder90bc40, NameOrder90bdf0, Record, NameOrder, Compare, Text, At, Swap, Partition, Sort, name, unk08, records, capacity, unk0C, count, a_low, a_high, a_order, low, high, pivot, middle, entries, temp, text: GUESS(low) STANDIN; the owners of the two record lists and what the records describe are not identified
+// RecordArray90bc40, RecordName90bc40, NamedRecord90bc40, NamedRecord90bdf0, NameOrder90bc40, NameOrder90bdf0, Record, NameOrder, Compare, Text, At, Swap, Partition, Sort, name, unk08, records, capacity, unk0C, count, a_array, a_first, a_second, a_index, a_left, a_right, a_low, a_high, a_order, low, high, pivot, middle, entries, temp, text: GUESS(low) STANDIN; the owners of the two record lists and what the records describe are not identified, nor is which record and which order belong to which of the four addresses
 #pragma once
 
 #include <cstddef>

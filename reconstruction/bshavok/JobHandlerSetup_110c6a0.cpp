@@ -18,6 +18,7 @@ void JobHandlerSetup_110c6a0::RegisterQueryHandlers(JobQueue_bf9680* a_queue)
     handler.finish = FinishQueryJob;
     handler.steps = g_querySteps;
 
+    // the original fills steps 3 and 4 first
     g_querySteps[3] = QueryStep1125670;
     g_querySteps[4] = QueryStep11259e0;
     g_querySteps[0] = QueryStep1125490;

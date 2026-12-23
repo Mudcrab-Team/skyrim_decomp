@@ -5,6 +5,7 @@
 // CallbackProcessor, CallbackProcessor::Process, FxDelegateArgs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MethodName, MethodName::descriptor, MethodName::kHeapTypeBits, MethodName::DataDesc, capacity, refCount, Release: GUESS(low); Scaleform's string by its layout
 // g_okName1b5a298, g_cancelName1b544bc, g_playSoundName184ce08, g_fadeDoneName1974a38, g_itemSelectName196f4c0: GUESS(low) STANDIN; named after the texts
+// a_text, a_params, a_methodName, a_method, a_processor, Callback: GUESS(low)
 // SleepWaitMenu::OnOK, SleepWaitMenu::Function975370, FavoritesMenu::FadeDone, FavoritesMenu::OnSetEquipHand, MessageBoxMenu::PlayMenuSound: GUESS(low)
 #pragma once
 

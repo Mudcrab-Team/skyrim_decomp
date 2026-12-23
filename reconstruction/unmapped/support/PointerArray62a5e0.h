@@ -56,7 +56,7 @@ void PointerArray62a5e0<T>::DeleteAll(bool a_free)
         T** item = items;
         T** last = item + count;
         while (item != last) {
-            // An empty place has nothing to delete.
+            // an empty place is skipped before the delete, as the original does
             if (!*item) {
                 ++item;
                 continue;

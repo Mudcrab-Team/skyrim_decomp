@@ -25,7 +25,8 @@ public:
     static constexpr std::uint32_t kDontFree = 0x80000000;
     static constexpr int kCapacityMask = 0x3FFFFFFF;
 
-    // __forceinline: the library expands this destructor in every owner's destructor
+    // __forceinline: guess: a hot, small destructor that the library wants without a call; the owners with two and with three
+    // arrays both hold it expanded
     __forceinline ~Item16Array()
     {
         count = 0;

@@ -29,6 +29,7 @@ inline void RemoveElement_b6f620(hkArray<T*>& a_array, std::int32_t a_index)
     T**          target = a_array._data + a_index;
     T* const*    source = target + 1;
     std::int32_t next = 0;
+    // guess: the library copies by a size in bytes, a word at a time
     for (std::int32_t bytes = (a_array._size - a_index) * static_cast<std::int32_t>(sizeof(T*)); bytes > 0; bytes -= sizeof(T*)) {
         target[next] = source[next];
         ++next;

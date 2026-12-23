@@ -26,14 +26,14 @@ bool GameFunctions::Sin(const SCRIPT_PARAMETER* a_paramInfo, ScriptData* a_scrip
         return false;
     }
     // Held as a double, the type of the result it ends up in.
-    double angle;
+    double result;
     if (inverse) {
         LimitToUnit(value);
-        angle = std::asin(value) * kRadiansToDegrees;
+        result = std::asin(value) * kRadiansToDegrees;
     } else {
-        angle = std::sin(value * kDegreesToRadians);
+        result = std::sin(value * kDegreesToRadians);
     }
-    a_result = angle;
+    a_result = result;
     return true;
 }
 
@@ -51,13 +51,13 @@ bool GameFunctions::Cos(const SCRIPT_PARAMETER* a_paramInfo, ScriptData* a_scrip
         return false;
     }
     // Held as a double, the type of the result it ends up in.
-    double angle;
+    double result;
     if (inverse) {
         LimitToUnit(value);
-        angle = std::acos(value) * kRadiansToDegrees;
+        result = std::acos(value) * kRadiansToDegrees;
     } else {
-        angle = std::cos(value * kDegreesToRadians);
+        result = std::cos(value * kDegreesToRadians);
     }
-    a_result = angle;
+    a_result = result;
     return true;
 }

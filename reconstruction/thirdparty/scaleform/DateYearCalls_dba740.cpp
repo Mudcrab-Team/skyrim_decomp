@@ -28,7 +28,9 @@ static inline std::int32_t DaysBeforeYear(std::int32_t a_year)
     return 365 * (a_year - 1970) + (a_year - 1969) / 4 - (a_year - 1901) / 100 + (a_year - 1601) / 400;
 }
 
-// Sets the year of the local time from the first argument. The day keeps its date when only one of the years has a leap day.
+// Sets the year of the local time from the first argument. From day 60 on the
+// day moves with the leap day.
+// NOTE: original quirk: the first of March of a common year stays put and becomes the 29th of February of a leap year.
 void DateYearCalls::SetLocalYear(const ScriptCalld86bf0& a_call)
 {
     if (!a_call.CheckThisPtr_d0c840(kDateObjectType)) {
@@ -50,6 +52,7 @@ void DateYearCalls::SetLocalYear(const ScriptCalld86bf0& a_call)
 }
 
 // Sets the year of the local time from the first argument, which may be a short year.
+// NOTE: original quirk: the first of March of a common year stays put and becomes the 29th of February of a leap year.
 void DateYearCalls::SetLocalShortYear(const ScriptCalld86bf0& a_call)
 {
     if (!a_call.CheckThisPtr_d0c840(kDateObjectType)) {
@@ -73,7 +76,9 @@ void DateYearCalls::SetLocalShortYear(const ScriptCalld86bf0& a_call)
     }
 }
 
-// Sets the year of the GMT time from the first argument. The day keeps its date when only one of the years has a leap day.
+// Sets the year of the GMT time from the first argument. From day 60 on the
+// day moves with the leap day.
+// NOTE: original quirk: the first of March of a common year stays put and becomes the 29th of February of a leap year.
 void DateYearCalls::SetGmtYear(const ScriptCalld86bf0& a_call)
 {
     if (!a_call.CheckThisPtr_d0c840(kDateObjectType)) {
@@ -95,6 +100,7 @@ void DateYearCalls::SetGmtYear(const ScriptCalld86bf0& a_call)
 }
 
 // Sets the year of the GMT time from the first argument, which may be a short year.
+// NOTE: original quirk: the first of March of a common year stays put and becomes the 29th of February of a leap year.
 void DateYearCalls::SetGmtShortYear(const ScriptCalld86bf0& a_call)
 {
     if (!a_call.CheckThisPtr_d0c840(kDateObjectType)) {

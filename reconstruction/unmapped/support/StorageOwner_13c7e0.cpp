@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x13c7e0 DestroyStorageOwner_13c7e0
 // CI hash: 0x13c7e0 ?DestroyStorageOwner_13c7e0@@YAPEAUStorageOwner_13c7e0@@PEAU1@@Z
-// Adapted bodies: none.
+// Adapted bodies: none; the class is shaped like the one in unmapped/support/Derived134020.h.
 #include "StorageOwner_13c7e0.h"
 
 // Destroys the owner in place, which releases the storage of the item list, and hands the owner's storage back without

@@ -8,7 +8,7 @@
 // a_result: GUESS(low); named after the parameter of CommonLibSSE-NG's SCRIPT_FUNCTION::Execute_t
 // Script, Script::ParseParameters: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; called as in the merged unit bsscript/Script_351170.h, with the script-data pointer CommonLibSSE-NG declares
 // kDegreesToRadians: GUESS(low); as the merged unit bsscript/GameFunctions_350030.h names it
-// kRadiansToDegrees, LimitToUnit, a_value, value, inverse, angle: GUESS(low)
+// kRadiansToDegrees, LimitToUnit, a_value, value, inverse, result: GUESS(low)
 #pragma once
 
 #include <cstdint>
