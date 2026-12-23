@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // PackageCreator: EXE_RTTI; derives from IFormFactory
 // PackageCreator::CreateImpl: CRASHLOGGER_PDB(59818@2026.10.24); slot 1 of IFormFactory, which has the same name in the community header
+// IFormFactory::GetFormName, IFormFactory::GetFormType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the slots PackageCreator overrides
 // TESPackage, TESForm, TESForm::formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views
 // unk08, unk1B, unk20, a_size: GUESS(low)
 #pragma once
@@ -44,5 +45,9 @@ static_assert(sizeof(TESPackage) == 0xe0, "the allocation size the factory reque
 class PackageCreator : public IFormFactory
 {
 public:
+    PackageCreator() { RegisterFormFactory(79, this); }
+    ~PackageCreator() override { UnregisterFormFactory(79); }
     TESForm* CreateImpl() override;  // 01
+    const char* GetFormName() const override;  // 02
+    unsigned char GetFormType() const override;  // 03
 };
