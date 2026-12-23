@@ -5198,77 +5198,6 @@ class Bot:
                         found.append((task.stat().st_mtime, str(task), task))
         return [task for *_, task in sorted(found, reverse=True)]
 
-    def compare_keys(self, tag, tasks):
-        """{task directory: digest of everything its compare is made from} for the exported `tasks` ({directory: (unit,
-        functions)}): the export's own task, symbols and hints, the sources, the recipes named, the target, the files
-        under tools/ and the runners config. A task whose inputs cannot be read is left out."""
-        from verifier import runners
-        if not re.fullmatch(r'[0-9]+-[0-9a-f]{8}', tag):
-            return {}
-
-        def digest(paths):
-            return hashlib.sha256(json.dumps([[name, hashlib.sha256(path.read_bytes()).hexdigest()]
-                                              for name, path in paths]).encode()).hexdigest()
-        tools, keys = self.tree / 'tools', {}
-        try:
-            shared = [digest((path.relative_to(tools).as_posix(), path) for path in sorted(tools.rglob('*'))
-                             if path.is_file() and '__pycache__' not in path.parts),
-                      digest([('runners', runners.config_path())]), os.environ.get('SR_ATTEMPT_HOST', '')]
-        except (OSError, ValueError, TypeError):
-            return {}
-        with check_source_digest.source_digest_cache():  # nothing writes the sources meanwhile
-            for task, (cpp, rvas) in tasks.items():
-                try:
-                    info = json.loads((task / 'task.json').read_text())
-                    recipes = {f'reconstruction/recipes/{name}.json' for name in re.findall(
-                        r'\breconstruction/recipes/([a-zA-Z0-9_.-]+)\.json', (self.tree / cpp).read_text())}
-                    recipes |= {str(info['recipe'])} if info.get('recipe') else set()
-                    recipes |= {f'reconstruction/recipes/{info["recipe_name"]}.json'} if info.get('recipe_name') else set()
-                    if not recipes or {int(str(fn['rva']), 0) for fn in info['functions']} != set(rvas):
-                        continue
-                    names = {*check_source_digest.include_closure(self.tree, cpp), *recipes, 'builds/target.json'}
-                    # The task's name holds the head, and is all that may differ in what the export wrote.
-                    exported = [(name, (task / name).read_text().replace(task.name, 'task') if (task / name).is_file() else None)
-                                for name in ('task.json', 'symbols.json', 'bind-hints.json')]
-                    made_from = [shared, cpp, exported, digest((name, self.tree / name) for name in sorted(names))]
-                except (OSError, ValueError, KeyError, TypeError, AttributeError):
-                    continue
-                keys[task] = hashlib.sha256(json.dumps(made_from).encode()).hexdigest()
-        return keys
-
-    def reuse_compares(self, tag, keys, units):
-        """The tasks of `keys` that an earlier head's passing compare of exactly the same inputs now stands in for.
-
-        Only the attempts are copied. The task keeps its own fresh symbols, so the record binds and is confirmed on
-        today's; the CI hash run is always the head's own.
-        """
-        earlier, reused = {}, set()
-        for donor in self.earlier_tasks(tag) if keys else ():
-            earlier.setdefault((read_json(donor / COMPARE_MARK) or {}).get('key'), []).append(donor)
-        for task, key in keys.items():
-            for donor in earlier.get(key, ()):
-                try:
-                    functions = json.loads((task / 'task.json').read_text())['functions']
-                    last = sorted((donor / 'attempts').glob('[0-9]*'))[-1]
-                    if not (last / 'candidate.obj').is_file() or any(
-                            (read_json(last / f'0x{int(str(fn["rva"]), 0):x}' / 'report.json') or {}).get('result') != 'pass'
-                            for fn in functions):
-                        continue
-                    part = task / '.attempts.part'
-                    shutil.rmtree(part, ignore_errors=True)
-                    shutil.copytree(donor / 'attempts', part)
-                    part.replace(task / 'attempts')  # whole or not at all, also when the bot is stopped here
-                    write_json_atomic(task / COMPARE_MARK, dict(key=key))
-                except (OSError, ValueError, KeyError, TypeError, IndexError):
-                    shutil.rmtree(task / 'attempts', ignore_errors=True)
-                    continue
-                reused.add(task)
-                break
-        if reused:
-            print(f'{stamp()} pr {tag}: {len(reused)} of {len(units)} unit(s) unchanged since an earlier head; '
-                  'their compares are reused', flush=True)
-        return reused
-
     def compare_on_host(self, units, tag, before_attempts=None):
         build = json.loads((self.tree / 'builds/target.json').read_text())['build_id']
         lines, tasks = [], []
@@ -5335,10 +5264,6 @@ class Bot:
             hints = {**recorded_symbol_hints(json.loads(made.read_text()) if made.is_file() else {}, rvas), **hints}
             if hints:
                 (task / 'bind-hints.json').write_text(json.dumps(hints, indent=1) + '\n')
-        # From here on `tasks` are the units to compare. An earlier head's result stands in for the others.
-        everything, keys = tasks, self.compare_keys(tag, dict(zip(tasks, sorted(units.items()))))
-        reused = self.reuse_compares(tag, keys, units)
-        tasks = [task for task in tasks if task not in reused]
         # Units are independent (each task directory has its own lock), and a PR near the function cap has
         # hundreds of them: one after another they outlast the head's chance to stay unchanged.
         def attempt_once(task):
@@ -5360,20 +5285,19 @@ class Bot:
             return ran
         self.prefetch_compare(tasks, progress)
         workers = self.record_workers(tasks)
-        if progress and tasks:
+        if progress:
             progress.begin('compare', len(tasks))
         with ThreadPoolExecutor(max_workers=workers) as pool:
             futures = [pool.submit(attempt, task) for task in tasks]
             try:
-                finished = {task: future.result() for task, future in zip(tasks, futures)}
+                finished = [future.result() for future in futures]
             except BaseException:
                 for future in futures:
                     future.cancel()
                 raise
         retries, helpers = [], []
-        for task in everything:
-            done = finished.get(task)
-            code = done.returncode if done else 0  # a reused compare passed
+        for task, done in zip(tasks, finished):
+            code = done.returncode
             if code not in COMPARE_EXITS:
                 # The tool's own last line says why (a bad task row, a missing toolchain); without it every
                 # failure looks the same in the service log.
@@ -5408,9 +5332,6 @@ class Bot:
                         retries.append((task, info, fn, rva, report_path, retry))
                     elif (helper := self.isolate_static_helper(task, info, fn)):
                         helpers.append((task, info, fn, rva, report_path, helper))
-            if done and code == 0 and task in keys and all(out[int(str(fn['rva']), 0)] == 'pass' for fn in info['functions']):
-                with contextlib.suppress(OSError):
-                    write_json_atomic(task / COMPARE_MARK, dict(key=keys[task]))
         if retries:
             if before_attempts:
                 before_attempts()
@@ -9079,7 +9000,6 @@ RECHECK_MAX_AGE = 600
 METER_EVERY = 600  # seconds between the GitHub call report lines
 NOTICE_RETRY = 600  # seconds before a sticky that could not be read or put back is tried again
 NOTICE_AUDITS_PER_TICK = 6  # sticky comments read per poll to confirm a held head's author was told
-COMPARE_MARK = '.compare-done.json'  # in a task directory: what its passing compare was made from
 # Parallel verifier attempts inside one PR's compare. A host that takes more compiles at once gets more; the host's
 # own slots, shared by every PR of the pool, still bound how many run.
 COMPARE_WORKERS = 4
