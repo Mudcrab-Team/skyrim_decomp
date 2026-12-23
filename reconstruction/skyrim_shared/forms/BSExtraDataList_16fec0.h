@@ -27,6 +27,8 @@ struct ExtraEntry_16fec0
     ExtraPayload_16fec0 payload;  // 10
 };
 
+// CrashLogger names these functions after BSExtraDataList, which is 0x18 bytes in its headers. The members used here fit its
+// ExtraDataList instead: 0x20 bytes with the lock at 0x18.
 // Partial view of BSExtraDataList: the lock and the two calls made under it.
 class BSExtraDataList_16fec0
 {

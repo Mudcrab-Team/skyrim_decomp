@@ -50,6 +50,8 @@ struct InteractionPointer_78d010
     RefrInteraction_78d010* interaction;  // 00
 };
 
+// CrashLogger names the callee after BSExtraDataList, which is 0x18 bytes in its headers. The members used here fit its
+// ExtraDataList instead: 0x20 bytes with the lock at 0x18.
 // The extra data of a reference.
 class BSExtraDataList_78d010
 {

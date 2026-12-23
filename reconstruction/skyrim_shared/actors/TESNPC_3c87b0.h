@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// TESNPC_3c87b0, GetTintValue3c87b0, race, tintLayers, a_index, unk000, unk010, unk160: GUESS(low); the listing reaches the two members through offsets of TESNPC
+// TESNPC_3c87b0, GetTintValue3c87b0, race, tintLayers, a_index, unk000, unk010, unk160: GUESS(low); both members are at offsets that TESNPC has
 // TintLayer_3c87b0, color, index, preset, percent, LayerArray_3c87b0, entries, capacity, size: GUESS(low)
 // TESRace_3c87b0, FindDefaultTint, DefaultTint_3c87b0, GetValue: GUESS(low)
 #pragma once

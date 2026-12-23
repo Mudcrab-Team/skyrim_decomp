@@ -7,7 +7,7 @@
 #include <string>
 #include <vector>
 
-// Names this unit only. The vector holds strings; their constructor is the callee at 0x10cbc0.
+// Names this unit only; the functions here are library templates. The vector holds strings; their constructor is the callee at 0x10cbc0.
 struct Std_vector_std__string_11aad0
 {
     std::vector<std::string> strings;  // 00

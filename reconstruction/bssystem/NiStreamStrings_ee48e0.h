@@ -1,7 +1,8 @@
-// Source exposure: mixed (FNV sibling and FO3 sibling, cited as resemblances only; the pinned image listing).
+// Source exposure: mixed (FNV sibling and FO3 sibling, cited as resemblances only; the pinned image listing; symbol file names).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
-// NiStreamStrings_ee48e0, NiBinaryStream_ee48e0, Write, Read, SaveValue, LoadValue, SaveCString, LoadFixedString: GUESS(low)
+// NiStreamStrings_ee48e0, NiBinaryStream_ee48e0, Write, Read, SaveValue, LoadValue: GUESS(low)
+// SaveCString, LoadFixedString: SYMBOLS(tesv-2013-map)
 // FixedString_ee48e0, text: GUESS(low)
 // position, readFunction, writeFunction, strings, inputStream, outputStream: GUESS(low)
 // Adapted bodies: none known. The origin check reports LoadValue as similar to the two sibling bodies below;

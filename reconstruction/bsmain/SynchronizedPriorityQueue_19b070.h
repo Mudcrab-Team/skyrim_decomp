@@ -1,7 +1,7 @@
 // Source exposure: mixed (binary-analysis of the pinned image listing; a function name from the CrashLogger PDB; CrashLogger PDB names; through MemoryManager.h, community headers and sibling symbol-file names).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// SynchronizedPriorityQueue_19b070: CRASHLOGGER_PDB(59818@2026.10.24); local view of SynchronizedPriorityQueue<NiPointer<IOTask>>
+// SynchronizedPriorityQueue_19b070: CRASHLOGGER_PDB(59818@2026.10.24); local view of SynchronizedPriorityQueue, whose elements this instance owns as plain pointers
 // QueueItem_19b070, QueueArray_19b070, data, items, count, unk14: GUESS(low)
 #pragma once
 

@@ -41,6 +41,8 @@ inline bool TestBit_170980(std::uint32_t a_flags, std::uint32_t a_bit)
     return ((a_flags >> a_bit) & 1) != 0;
 }
 
+// CrashLogger names these functions after BSExtraDataList, which is 0x18 bytes in its headers. The members used here fit its
+// ExtraDataList instead: 0x20 bytes with the lock at 0x18.
 // Partial view of BSExtraDataList: the lock and the calls made under it.
 class BSExtraDataList_170980
 {

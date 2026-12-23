@@ -8,7 +8,7 @@
 // buckets, TakeFirst, SearchNode_4e5530, cost, estimate, place, parent, slot, next: GUESS(low)
 // NodeArray_4e5530, capacity, inlineNodes, heapNodes, size: GUESS(low); an array with room for a few elements inside itself
 // Place4e5530, Place4e8bd0, Place4eb6b0, Place4eff30, mesh, triangle: GUESS(low) STANDIN; where a node of each search is, read from the functions that build its path
-// unk00, unk08, unk10, unk14, unk18, unk008, unk010, unk074, unk128: GUESS(low); named by offset, purposes unknown
+// unk00, unk08, unk0C, unk10, unk18, unk008, unk010, unk074, unk128: GUESS(low); named by offset, purposes unknown
 #pragma once
 
 #include <cstddef>
@@ -43,8 +43,8 @@ struct Place4e8bd0
 {
     void*         mesh;      // 00
     std::uint16_t triangle;  // 08
+    std::uint32_t unk0C;     // 0C
     std::uint32_t unk10;     // 10
-    std::uint32_t unk14;     // 14
     std::uint64_t unk18[5];  // 18
 };
 
@@ -52,8 +52,8 @@ struct Place4eb6b0
 {
     void*         mesh;      // 00
     std::uint16_t triangle;  // 08
+    std::uint32_t unk0C;     // 0C
     std::uint32_t unk10;     // 10
-    std::uint32_t unk14;     // 14
     std::uint64_t unk18[3];  // 18
 };
 
@@ -61,8 +61,8 @@ struct Place4eff30
 {
     void*         mesh;      // 00
     std::uint16_t triangle;  // 08
+    std::uint32_t unk0C;     // 0C
     std::uint32_t unk10;     // 10
-    std::uint32_t unk14;     // 14
     std::uint64_t unk18[5];  // 18
 };
 

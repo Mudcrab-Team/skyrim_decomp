@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing); CrashLogger name map; CrashLogger PDB names labelled below).
+// Source exposure: mixed (the pinned image listing; CrashLogger name map; CrashLogger PDB names labelled below).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // NiStream: CRASHLOGGER_PDB(59818@2026.10.24)

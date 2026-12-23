@@ -15,7 +15,8 @@
 // Adapted bodies: none.
 #include "HeadNode12ff350.h"
 
-// Gets a node, links it to itself and marks it black and nil; the node goes back if linking throws.
+// Gets a node, links it to itself and marks it black and nil; the node goes back if linking throws. The
+// handler is the one of the standard tree, which links nodes through its allocator.
 HeadNode12ff350::Link12ff350* HeadNode12ff350::MakeHead()
 {
     Link12ff350* node = static_cast<Link12ff350*>(g_allocator3356368.acquire(sizeof(Link12ff350)));
@@ -32,7 +33,8 @@ HeadNode12ff350::Link12ff350* HeadNode12ff350::MakeHead()
     return node;
 }
 
-// Gets a node whose links all point at the head; the node goes back if linking throws.
+// Gets a node whose links all point at the head; the node goes back if linking throws. The
+// handler is the one of the standard tree, which links nodes through its allocator.
 HeadNode12ff350::Link12ff350* HeadNode12ff350::MakeNode0()
 {
     Link12ff350* node = static_cast<Link12ff350*>(g_allocator3356368.acquire(sizeof(Link12ff350)));
