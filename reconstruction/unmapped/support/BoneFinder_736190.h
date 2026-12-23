@@ -1,0 +1,19 @@
+// Source exposure: mixed (the pinned image listing; community declarations through BSFixedString.h).
+// Code origin: original reconstruction from the pinned image listing; names as labelled below.
+// SPDX-License-Identifier: CC0-1.0
+// BoneFinder_736190, Find, a_root, a_name, a_recurse, bone, NiAVObject736190, GetBoneFromNamefddac0: GUESS(low) STANDIN
+// BSFixedString: from the included header, labelled there
+#pragma once
+
+#include "../../bscore/BSFixedString.h"
+
+struct NiAVObject736190;
+
+NiAVObject736190* GetBoneFromNamefddac0(NiAVObject736190* a_root, const BSFixedString& a_name, bool a_recurse);  // callee at 0xfddac0
+
+class BoneFinder_736190
+{
+public:
+    // Finds a bone below a node by its name.
+    NiAVObject736190* Find(NiAVObject736190* a_root, const char* a_name);
+};
