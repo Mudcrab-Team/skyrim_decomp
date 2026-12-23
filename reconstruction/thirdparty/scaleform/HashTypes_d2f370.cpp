@@ -11,13 +11,16 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
 #include "HashTypes_d2f370.h"
 
-// Adds a key with its value. All compared functions are reached from this member; the member itself is not compared.
-template void HashTypes_d2f370::Table::Add(const GASStringKey&, const HashTypes_d2f370::Value&);
+// The insert for a key with its value and a known hash. It is compared, and the other compared functions are reached
+// from it.
+template void HashTypes_d2f370::Table::Container::BaseType::Add(
+    void*, const HashTypes_d2f370::Table::Container::ValueType::NodeRef&, UPInt);
 
-// The image keeps a Clear of this table as a function of its own, and its grow function calls it. This one is not
-// compared here.
+// Emission helper, not compared: this second caller makes the compiler write the base set's Clear as a function of its
+// own, which the compared grow function calls. In the image the grow function calls 0xd1eaa0 there (not compared here).
 template void HashTypes_d2f370::Table::Clear();
 
-// The image keeps a destructor of this table as a function of its own, and its grow function calls it. This one is
-// not compared here.
+// Emission helper, not compared: this second caller makes the compiler write the base set's destructor as a function of
+// its own, which the compared grow function calls. In the image the grow function calls 0xd1c910 there (not compared
+// here).
 template HashTypes_d2f370::Table::~GHash();

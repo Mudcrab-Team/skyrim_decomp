@@ -13,5 +13,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
 #include "HashTypes_dced00.h"
 
-// Adds a key with its value. All compared functions are reached from this member; the member itself is not compared.
-template void HashTypes_dced00::Table::Add(const GASStringKey&, const HashTypes_dced00::Handle&);
+// The insert for a key with its value and a known hash. It is compared, and the other compared functions are reached
+// from it.
+template void HashTypes_dced00::Table::Container::BaseType::Add(
+    void*, const HashTypes_dced00::Table::Container::ValueType::NodeRef&, UPInt);

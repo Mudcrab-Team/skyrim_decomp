@@ -11,9 +11,12 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
 #include "HashTypes_d84030.h"
 
-// Adds a key with its value. All compared functions are reached from this member; the member itself is not compared.
-template void HashTypes_d84030::Table::Add(const LocalHeapString&, const ResourceReference&);
+// The insert for a key with its value and a known hash. It is compared, and the other compared functions are reached
+// from it.
+template void HashTypes_d84030::Table::Container::BaseType::Add(
+    void*, const HashTypes_d84030::Table::Container::ValueType::NodeRef&, UPInt);
 
-// The image keeps a destructor of this table as a function of its own, and its grow function calls it. This one is
-// not compared here.
+// Emission helper, not compared: this second caller makes the compiler write the base set's destructor as a function of
+// its own, which the compared grow function calls. In the image the grow function calls 0xd7be00 there (not compared
+// here).
 template HashTypes_d84030::Table::~GHash();

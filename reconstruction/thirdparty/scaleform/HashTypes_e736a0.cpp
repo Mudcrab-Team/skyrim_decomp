@@ -7,10 +7,11 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
 #include "HashTypes_e736a0.h"
 
-// Adds a key with its value. All compared functions are reached from this member; the member itself is not compared.
-// The insert into the base set that the compiler also writes here is not claimed.
-template void HashTypes_e736a0::Table::Add(const HashTypes_e736a0::Key&, const std::uint64_t&);
-
-// The image keeps a Clear of this table as a function of its own, and its grow function calls it. This one is not
-// compared here.
+// Emission helper, not compared: this second caller makes the compiler write the base set's Clear as a function of its
+// own, which the compared grow function calls. In the image the grow function calls 0xe6e980 there
+// (GHashSetBase_de8370.cpp).
 template void HashTypes_e736a0::Table::Clear();
+
+// Emission helper, not compared: it makes the compiler write the base set's CheckExpand as a function of its own, which
+// the compared grow function calls. In the image the grow function calls 0xe6e410 there (Obje6e410.cpp).
+template void HashTypes_e736a0::Table::Container::BaseType::CheckExpand(void*);

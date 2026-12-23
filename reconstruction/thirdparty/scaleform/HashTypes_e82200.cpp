@@ -7,6 +7,6 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
 #include "HashTypes_e82200.h"
 
-// Adds a key. All compared functions are reached from this member; the member itself is not compared. The insert into
-// the base set that the compiler also writes here is not claimed.
-template void HashTypes_e82200::Table::Add(const HashTypes_e82200::Key&);
+// Emission helper, not compared: it makes the compiler write the compared function of this table. The compared grow
+// function calls this insert; in the image it calls 0xe7cfd0 there (Ownere7cfd0_e7cfd0.cpp).
+template void HashTypes_e82200::Table::BaseType::Add(void*, const HashTypes_e82200::Table::ValueType&, UPInt);

@@ -12,7 +12,7 @@
 // A map from a string with a stored hash to a word.
 struct HashTypes_e37b00
 {
-    // A number, a string and the hash of the two.
+    // A number, a string and a stored hash. How the hash is computed is not known.
     struct Key
     {
         std::uint32_t   unk00;  // 00

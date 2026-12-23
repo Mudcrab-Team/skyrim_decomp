@@ -9,5 +9,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
 #include "HashTypes_dcea60.h"
 
-// Adds a key with its value. All compared functions are reached from this member; the member itself is not compared.
-template void HashTypes_dcea60::Table::Add(const UPInt&, const std::uint64_t&);
+// The insert for a key with its value and a known hash. It is compared, and the other compared functions are reached
+// from it.
+template void HashTypes_dcea60::Table::Container::BaseType::Add(
+    void*, const HashTypes_dcea60::Table::Container::ValueType::NodeRef&, UPInt);

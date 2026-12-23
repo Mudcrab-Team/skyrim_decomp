@@ -7,6 +7,6 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
 #include "HashTypes_d7abd0.h"
 
-// Adds a key. All compared functions are reached from this member; the member itself is not compared. The compiler
-// also writes the grow function of this table here; it does not match the image and is not claimed.
-template void HashTypes_d7abd0::Table::Add(const HeapString&);
+// The insert for a key with a known hash. It is compared. The compiler also writes the grow function of this table
+// here; it does not match the image and is not claimed.
+template void HashTypes_d7abd0::Table::BaseType::Add(void*, const HashTypes_d7abd0::Table::ValueType&, UPInt);

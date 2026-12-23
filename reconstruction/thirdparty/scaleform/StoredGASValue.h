@@ -1,7 +1,8 @@
 // Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original declarations from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// StoredGASValue, unk00, unk01, unk08, a_src: STANDIN GUESS(low); stands for the script value whose functions are GASValue members in the CrashLogger PDB names
+// StoredGASValue, unk00, unk01, unk08, a_src: STANDIN GUESS(low); stands for the script value that the tables store
+// GASValue: CRASHLOGGER_PDB(59818@2026.10.24); the class that owns the three declared functions there, and the source of the name StoredGASValue
 #pragma once
 
 #include <cstdint>

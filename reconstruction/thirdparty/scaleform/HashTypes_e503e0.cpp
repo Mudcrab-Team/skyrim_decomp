@@ -11,5 +11,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
 #include "HashTypes_e503e0.h"
 
-// Adds a key with its value. This table gets its heap from the caller, so the set below the map is used directly.
-template void HashTypes_e503e0::Table::Container::BaseType::Add(void*, const HashTypes_e503e0::Table::Container::ValueType::NodeRef&);
+// The insert for a key with its value and a known hash. It is compared, and the other compared functions are reached
+// from it.
+template void HashTypes_e503e0::Table::Container::BaseType::Add(
+    void*, const HashTypes_e503e0::Table::Container::ValueType::NodeRef&, UPInt);

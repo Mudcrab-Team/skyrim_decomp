@@ -9,9 +9,10 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
 #include "HashTypes_e73250.h"
 
-// Adds a key. All compared functions are reached from this member; the member itself is not compared.
-template void HashTypes_e73250::Table::Add(HashTypes_e73250::Object* const&);
+// The insert for a key. It is compared, and the other compared functions are reached from it.
+template void HashTypes_e73250::Table::BaseType::Add(void*, const HashTypes_e73250::Table::ValueType&);
 
-// The image keeps a Clear of this table as a function of its own, and its grow function calls it. This one is not
-// compared here.
+// Emission helper, not compared: this second caller makes the compiler write the base set's Clear as a function of its
+// own, which the compared grow function calls. In the image the grow function calls 0xe6e8c0 there
+// (GHashSetBase_de8370.cpp).
 template void HashTypes_e73250::Table::Clear();

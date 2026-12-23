@@ -9,13 +9,16 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
 #include "HashTypes_decb10.h"
 
-// Adds a key with its value. All compared functions are reached from this member; the member itself is not compared.
-template void HashTypes_decb10::Table::Add(const LocalHeapString&, const std::uint32_t&);
+// The insert for a key with its value and a known hash. It is compared, and the other compared functions are reached
+// from it.
+template void HashTypes_decb10::Table::Container::BaseType::Add(
+    void*, const HashTypes_decb10::Table::Container::ValueType::NodeRef&, UPInt);
 
-// The image keeps a Clear of this table as a function of its own, and its grow function calls it. This one is not
-// compared here.
+// Emission helper, not compared: this second caller makes the compiler write the base set's Clear as a function of its
+// own, which the compared grow function calls. In the image the grow function calls 0xde83d0 there (not compared here).
 template void HashTypes_decb10::Table::Clear();
 
-// The image keeps a destructor of this table as a function of its own, and its grow function calls it. This one is
-// not compared here.
+// Emission helper, not compared: this second caller makes the compiler write the base set's destructor as a function of
+// its own, which the compared grow function calls. In the image the grow function calls 0xde74f0 there (not compared
+// here).
 template HashTypes_decb10::Table::~GHash();

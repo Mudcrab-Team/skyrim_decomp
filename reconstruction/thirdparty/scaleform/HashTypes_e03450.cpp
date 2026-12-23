@@ -7,6 +7,6 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
 #include "HashTypes_e03450.h"
 
-// Adds a key. All compared functions are reached from this member; the member itself is not compared. The compiler
-// also writes the grow function of this table here; it does not match the image and is not claimed.
-template void HashTypes_e03450::Table::Add(const std::uint32_t&);
+// The insert for a key. It is compared. The compiler also writes the grow function of this table here; it does not
+// match the image and is not claimed.
+template void HashTypes_e03450::Table::BaseType::Add(void*, const HashTypes_e03450::Table::ValueType&);

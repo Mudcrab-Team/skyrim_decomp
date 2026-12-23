@@ -11,7 +11,8 @@
 // A map from a script string to a handle with virtual functions.
 struct HashTypes_dced00
 {
-    // A counted pointer in a class with a virtual destructor. Only the destructor is needed here.
+    // A counted pointer in a class with a virtual destructor. Whether the class has more virtual functions is not known.
+    // The compiler also writes a virtual table and a deleting destructor for this stand-in; neither is compared.
     struct Handle : GPtr<CollectedObject>
     {
         virtual ~Handle() {}

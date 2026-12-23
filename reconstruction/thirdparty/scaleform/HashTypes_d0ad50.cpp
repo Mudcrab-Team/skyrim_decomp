@@ -11,5 +11,5 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
 #include "HashTypes_d0ad50.h"
 
-// Adds a key. All compared functions are reached from this member; the member itself is not compared.
-template void HashTypes_d0ad50::Table::Add(GASStringNode* const&);
+// The insert for a key. It is compared, and the other compared functions are reached from it.
+template void HashTypes_d0ad50::Table::BaseType::Add(void*, const HashTypes_d0ad50::Table::ValueType&);
