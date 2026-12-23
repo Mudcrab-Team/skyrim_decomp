@@ -1,0 +1,9 @@
+// Source exposure: binary-analysis (the pinned image listing).
+// Code origin: original reconstruction written from the pinned image listing.
+// SPDX-License-Identifier: CC0-1.0
+// 0x17b23a0 g_unk332df10 (teardown)
+// CI hash: 0x17b23a0 ??__Fg_unk332df10@@YAXXZ
+// Adapted bodies: none.
+#include "StaticCriticalSection_17b23a0.h"
+
+static StaticCriticalSection g_unk332df10;

@@ -1,0 +1,13 @@
+// Source exposure: binary-analysis (the pinned image listing).
+// Code origin: original reconstruction written from the pinned image listing.
+// SPDX-License-Identifier: CC0-1.0
+// Obj123330, Callback123330, Function123330, a_unused1, a_unused2, a_callback, a_argument: GUESS(low) STANDIN; original owner is unknown
+#pragma once
+
+using Callback123330 = void (*)(void*);
+
+class Obj123330
+{
+public:
+    static void Function123330(void* a_unused1, void* a_unused2, Callback123330& a_callback, void* const& a_argument);
+};
