@@ -51,9 +51,12 @@ commit `413ed2824658e4ee850fb2543973b3c221f7f006`. Its `LICENSE`, `png.h` and `p
 pinned image (`builds/target.json`). Licence: the libpng licence (SPDX `Libpng`); `licenses/libpng-1.2.18.txt` is the
 unmodified upstream `LICENSE`. That file says the notice in `png.h` prevails where the two differ; at this revision
 the notice differs in punctuation, line breaks, one copyright line (`png.h` has "1998, 1999, 2000" where `LICENSE`
-has "1998, 1999") and the wording of the OSI certification mark. The licence requires that the origin is not
+has "1998, 1999"), the wording of the OSI certification mark, and the author and date lines that close `LICENSE`
+and are absent from the notice in `png.h`. The licence requires that the origin is not
 misrepresented, that altered versions are plainly marked as such, and that the copyright notice is not
-removed or altered. This records the licence only: no libpng source is in the repository yet.
+removed or altered. Label what is taken `COMMUNITY(pnggroup/libpng@413ed282, Libpng)`; each file that holds
+adapted libpng code retains the upstream notice and says that it is altered.
+This records the licence only: no libpng source is in the repository yet.
 Code adapted from these Microsoft libraries is allowed under a `COMMUNITY(<owner>/<repo>@<rev>, MIT)`
 label. Each file that holds it carries that library's exact one-line SPDX notice (`MIT_LIBRARIES` in
 `tools/lint_reconstruction.py`). A unit that only includes `<DirectXMath.h>` adapts nothing and takes no notice.
