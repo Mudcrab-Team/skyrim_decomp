@@ -12,7 +12,7 @@
 // The controller joins the chain once; the one that followed it is handed to the object.
 void ChainedController_fa2960::SetTarget(void* a_target)
 {
-    SetBaseTarget(a_target);
+    BaseController_fa2960::SetTarget(a_target);
     if (target) {
         ChainedController_fa2960* last = target->controllers;
         while (last->next) {
@@ -20,7 +20,7 @@ void ChainedController_fa2960::SetTarget(void* a_target)
         }
         if (last != this) {
             last->next = this;
-            target->AddChild(next);
+            target->SetChargeTargetLocation(next);
             next = nullptr;
         }
     }
