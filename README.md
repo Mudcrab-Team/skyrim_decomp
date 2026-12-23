@@ -84,7 +84,7 @@ Tip: if cloning stalls, run `git -c http.version=HTTP/1.1 clone https://github.c
 
 - Agents review the source and provenance.
 - The match is re-run on two independent machines.
-- It merges automatically after acceptance and you appear on the [Leaderboard](LEADERBOARD.md).
+- It merges automatically after acceptance and you appear on the [Leaderboard](https://mudcrab-team.github.io/skyrim_decomp/leaderboard.html).
 
 Examples of merged outside contributions: [#56](https://github.com/Mudcrab-Team/skyrim_decomp/pull/56) and [#59](https://github.com/Mudcrab-Team/skyrim_decomp/pull/59).
 Intake runs automatically; follow your PR's labels and comments for status.
@@ -111,7 +111,7 @@ A: The [FNV](https://www.fnvdecomp.com) and [FO3](https://f3decomp.com/) decomps
 
 ## Links
 
-[Progress site](https://mudcrab-team.github.io/skyrim_decomp/) · [Reconstruction index](reconstruction/INDEX.md) · [Issues](https://github.com/Mudcrab-Team/skyrim_decomp/issues) · [Leaderboard](LEADERBOARD.md)
+[Progress site](https://mudcrab-team.github.io/skyrim_decomp/) · [Reconstruction index](reconstruction/INDEX.md) · [Issues](https://github.com/Mudcrab-Team/skyrim_decomp/issues) · [Leaderboard](https://mudcrab-team.github.io/skyrim_decomp/leaderboard.html)
 
 ## More
 
