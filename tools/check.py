@@ -34,7 +34,9 @@ import target_hash_store
 import symbol_map as symbol_maps
 import sparse_checkouts as sparse
 import compare_internal
+from static_helper_name import STATIC_HELPER
 import compare_runtime
+import compare_signed
 import check_include_resolve
 import compare as legacy_comparator
 
@@ -313,8 +315,11 @@ def check_match(fn, target, root=None):
     internal = record['match_record_schema'] == 3
     first = runs[0].get('report') if isinstance(runs[0], dict) else None
     identity = first.get('comparator') if isinstance(first, dict) else None
-    runtime = not internal and isinstance(identity, dict) and identity.get('version') == compare_runtime.COMPARATOR_VERSION
-    engine = compare_internal if internal else compare_runtime if runtime else legacy_comparator
+    version = identity.get('version') if isinstance(identity, dict) else None
+    signed = not internal and version == compare_signed.COMPARATOR_VERSION
+    runtime = signed or (not internal and version == compare_runtime.COMPARATOR_VERSION)
+    engine = (compare_internal if internal else compare_signed if signed else compare_runtime if runtime
+              else legacy_comparator)
     require(not internal or map_ref.get('sha256') == map_state.current_sha,
             'Match record: internal prototype requires the exact current symbol map')
     identities, runtime_actions = set(), set()
@@ -375,6 +380,10 @@ def check_match(fn, target, root=None):
                 'Match record: report does not name its candidate object')
         object_hosts.setdefault(report['candidate']['object_sha256'], set()).add(run['compiled_on'])
         cov = report.get('coverage') or {}
+        if signed:
+            fields = cov.get(compare_signed.COVERAGE_KEY)
+            require(integer(fields) and fields > 0,
+                    'Match record: signed-addend report names no negative ADDR32NB addend')
         if internal or runtime:
             runtime_actions.add(check_runtime_actions(report, symbol_map))
         require(cov.get('code_bytes_total') == fn['size']
@@ -487,7 +496,8 @@ def check_internal_admission(record):
         return
     for run in record['runs']:
         symbol = run['report']['function']['symbol']
-        require(re.fullmatch(r'\?\?__([EF]).+@@YAXXZ', symbol) is not None,
+        # The bots' own pattern: a narrower one here would refuse the record of a function already merged.
+        require(STATIC_HELPER.fullmatch(symbol) is not None,
                 'Internal acceptance requires a compiler-generated static initializer or teardown')
 
 def validate_review(fn, record, root=None):

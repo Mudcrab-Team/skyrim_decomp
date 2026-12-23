@@ -46,11 +46,11 @@ After 24 hours the sweep checks three things before it closes:
 It then closes the PR and says why in the sticky, keeping the status it waited on. Every sticky write takes the PR
 claim and gives it back at once, so waiting PRs never hold the operator's claim cap.
 
-A head that stops waiting pauses its clock. It resumes with its old start only with the same status text and within
-an hour of last being seen waiting (a deploy that reruns a rejection). A head unseen for longer (bot down, draft, other
-base, a long bot-side hold) starts again. A PR reopened after a deadline close gets the status it waited on back in
-its sticky and starts again. The sweep reads the comments of every waiting PR whose clock has not started yet, one call
-per PR per tick.
+A restart or missed sweep preserves an active deadline for the same head and status. When the bot observes
+a draft, a move off main, or a bot-side hold, it pauses the clock. A paused clock keeps its start only if
+the same status is seen again within an hour of last waiting. If the local clock is missing, the bot can
+recover it from its same-head notice and the PR's latest activity. A PR reopened after a deadline close
+gets the status it waited on back in its sticky and starts again.
 PRs are processed oldest first by PR number so no backlog item starves behind newer pushes.
 A bot under the service pins each new `origin/main` by itself. To keep a hand-deployed revision that is not on
 `origin/main` yet, set `SR_BOT_WATCH_MAIN=0` in the service's `extra_env`; remove it to follow `main` again.
@@ -137,6 +137,11 @@ Follow [Self-review before any review](../AGENTS.md#self-review-before-any-revie
 - **tooling**: no file under `reconstruction/`; not a function PR (see below).
 - **conflict**: PR conflicts with main. The bot merges main into the branch only when contributors
   allow maintainer edits and only header comment blocks conflict; anything else is the contributor's.
+- **orphan-record**: the PR deletes a unit file that the match record of a function still names, and that function was
+  not accepted in another unit. Nothing is merged, also when other functions were accepted.
+- **undoes-main**: merging would now change a unit file that the PR did not change when it was checked, usually
+  because the branch holds another PR's commit and a revert of it, and that PR has landed since. The author merges
+  main, makes sure the named files hold main's version plus only the intended changes, and pushes.
 - **duplicate-rva**: main already marks an RVA in another unit. Where branch permissions and source
   allow a mechanical repair, the bot merges main, drops the duplicate, credits the contributor,
   and checks the new head. Otherwise the sticky comment lists the RVAs and cleanup steps.

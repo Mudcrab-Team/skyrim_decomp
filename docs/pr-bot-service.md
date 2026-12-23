@@ -112,7 +112,10 @@ approved revision.
 
 One replay may take 3600 seconds. To change that limit, set `SR_BOT_DRY_RUN_TIMEOUT`
 to a positive number of seconds in `[extra_env]`. It applies to the replay at startup
-and to the replays the running bot makes.
+and to the replays the running bot makes. The heads with a saved bot error run first.
+Once half of the limit is gone, the replay starts no further PR if none failed and the new version did real work on at
+least three PRs; it then passes. Heads with a saved bot error still run until three quarters of the limit. Skipped, conflicting and already settled PRs do not count. If a PR
+failed, it stops then and reports the failure. A replay that reaches the limit is stopped and counts as failed.
 
 While it runs, a bot that has a pin file and a source checkout (`SR_BOT_SRC`, set by the service) also looks at
 `origin/main` every minute, whatever its command line says: the service wrapper runs from the operator's checkout
@@ -158,12 +161,33 @@ An account with write access can comment `/update`, or `/update NAME` for one bo
 failed update, replays the newest `origin/main` as usual, waits at most an hour for running PRs (never cutting a merge
 or a push to main), restarts, and then writes the revision it runs in its comment. The command cannot name a revision
 or skip the replay. A bot held with `SR_BOT_WATCH_MAIN=0`, or one that neither watches `main` nor restarts by itself (a
-bare `--poll`), answers that it cannot, and keeps running.
+bare `--poll`), answers that it cannot, and keeps running. Write each command as a new comment: bots ignore edited
+ones, because an edit may be someone else's. In Git Bash use `gh issue comment --body-file`, since `--body /update`
+is turned into a Windows path there.
 
 The posts come from the poll loop, so a hung or stopped bot goes quiet and cannot read `/update`: restart it on its
 host with `pr_bot_service.py stop` and `start`. An hourly GitHub job (`.github/workflows/bot-status.yml`) names bots
 that have been quiet for 3 hours or have lacked a `tools/` change for 12. It drops a bot that has been quiet for 7
-days. `SR_BOT_BOARD=0` keeps a bot off the board. `python3 tools/bot_status.py check` prints the same report.
+days, and deletes `/update` comments that are more than a day old; a bot's own comment names the last command it took
+and what came of it. `SR_BOT_BOARD=0` keeps a bot off the board. `python3 tools/bot_status.py check` prints the same report.
+
+### Merged functions without a record
+
+A merge and its records are two steps when the bot could not write both in one commit, and the second one can fail.
+Every six hours a GitHub job (`.github/workflows/unrecorded-merges.yml`, `python3 tools/unrecorded_merges.py`) lists on
+the board issue the functions that were merged more than six hours ago, have a published target, are not `matched`, and
+were not refused with a reason. "Accepted" counts those that the bot's merge commit names as accepted; the others were
+merged without an accepted result, so they may still fail the compare or the review. A PR that was not listed before
+gets a new comment; anything else edits the comment. The bot retries a failed record step for 14 days and writes the error on the PR, so
+look there first. If nothing happens, the author of the functions offers them again:
+
+1. Open a PR that changes only a comment in each unit's `.cpp`, for example a line that no longer follows the contributor
+   card. Leave the `// 0x<rva> <Name>` lines as they are. Editing only the `.h` does not get the unit compiled.
+2. It needs no self-review. The `hash` job still compiles the units, because their functions have no record, and the bot
+   compares, reviews and records them as usual.
+
+The records credit the author of that PR and whoever wrote the functions (`tools/original_authors.py`). Ask the
+contributor before you offer their functions.
 
 The service logs to `.local/pr-bot/service.log`. The `status` command reports
 whether the service is loaded and running, the most recently recorded sticky

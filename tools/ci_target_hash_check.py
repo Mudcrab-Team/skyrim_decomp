@@ -32,6 +32,7 @@ from source_digest import STRICT_INCLUDE, include_closure
 import digest_v2
 from digest_v2 import tu_digest
 import progress_io
+from static_helper_name import STATIC_HELPER
 import target_hashes as hashes
 import unit_deletion
 import toolsets
@@ -110,6 +111,10 @@ class LintFailure(ValueError):
     def __init__(self, findings):
         super().__init__('contributor source lint failed')
         self.findings = findings
+
+
+class DeletionRefused(ValueError):
+    """A deleted unit file would leave a record behind; the text names the functions and is public."""
 
 
 class PrepareRevisionError(ValueError):
@@ -226,10 +231,17 @@ def prepare(root, base, head, work):
                 return None
             shown = subprocess.run(['git', '-C', str(root), 'show', f'{head}:{path}'], capture_output=True)
             return shown.stdout.decode('utf-8-sig', 'replace') if shown.returncode == 0 else None
-        found = unit_deletion.problems(trusted, deleted, lambda n: base_text(root, merge_base, n),
-                                       lambda n: bool(git(root, 'ls-tree', head, '--', n).strip()), head_file)
+        gone = set(deleted)
+
+        def exists(name):
+            # The records are the base's, so a unit that main gained after the branch was cut is there too.
+            return name not in gone and any(git(root, 'ls-tree', rev, '--', name).strip() for rev in (head, base))
+        # A PR that carries its own records brings the new record too, so there nothing is taken as moved.
+        moved = () if carried else set(claimed_rvas([blob.decode('utf-8-sig') for _name, blob in rows]))
+        found = unit_deletion.problems(trusted, deleted, lambda n: base_text(root, merge_base, n), exists,
+                                       head_file, moved)
         if found:
-            raise ValueError('unit deletion would orphan an accepted function: ' + '; '.join(found))
+            raise DeletionRefused('unit deletion would orphan an accepted function: ' + '; '.join(found))
     if not rows:
         return trusted, []
     comment_only -= units_with_unrecorded_targets(root, trusted, merge_base, rows, comment_only)
@@ -454,10 +466,6 @@ def requests(tree, changed, known, work=None):
         else:
             result += [dict(unit=unit, **r) for r in entries.values()]
     return result
-
-
-# The compiler-generated static initialisers and teardowns verification.md (tier 1, item 1) admits.
-STATIC_HELPER = re.compile(r'\?\?__[EF].+@@YAXXZ')
 
 
 def static_helper(obj, symbol):
@@ -810,7 +818,7 @@ def main(argv=None):
     except (ValueError, OSError, KeyError, StopIteration, Reject, contrib.Stop,
             subprocess.CalledProcessError, subprocess.TimeoutExpired) as exc:
         report['error'] = type(exc).__name__
-        if isinstance(exc, PrepareRevisionError):
+        if isinstance(exc, (PrepareRevisionError, DeletionRefused)):
             report['error'] = str(exc)
         elif isinstance(exc, LintFailure):
             report['findings'] = exc.findings

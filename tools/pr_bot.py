@@ -57,6 +57,7 @@ import collections
 from concurrent.futures import ThreadPoolExecutor
 import contextlib
 import copy
+import datetime
 import hashlib
 import json
 import os
@@ -96,6 +97,7 @@ from contrib_publication import MAX_FUNCTIONS  # noqa: E402
 import leakgrep  # noqa: E402
 import lint_reconstruction  # noqa: E402
 import mapping_check  # noqa: E402
+import original_authors  # noqa: E402
 import pr_claims  # noqa: E402
 import pr_autofix  # noqa: E402
 import pr_bot_deploy  # noqa: E402
@@ -191,7 +193,7 @@ STICKY = pr_claims.STICKY
 STICKY_QUERY = """query($owner:String!, $repo:String!, $number:Int!, $endCursor:String) {
   repository(owner:$owner, name:$repo) { pullRequest(number:$number) {
     comments(first:100, after:$endCursor) {
-      nodes { id fullDatabaseId body isMinimized author { login } }
+      nodes { id fullDatabaseId body updatedAt isMinimized author { login } }
       pageInfo { hasNextPage endCursor }
     }
   } }
@@ -219,12 +221,16 @@ WINDOW_SLICE = int(os.environ.get('SR_WINDOW_SLICE') or 2000)
 RESERVED_DIRS = ('.local/twins', '.local/stamp-sweep')
 REFILL_EVERY = 3600  # seconds between looks at that count
 RECORD_RETRY_EVERY = 600  # seconds between retries of a record step that failed after its merge
+RECORD_RETRY_MAX = 4 * 3600  # the longest pause for a PR whose retries keep failing; each failure doubles it
+RECORD_TREE_WAIT = 3600  # seconds one pass of retries waits for PRs that work in the trees it needs
 PROBE_COOLDOWN = 1800  # seconds before the same head's hash run is requested again
 ROWS_RERUN_LIMIT = 3  # runs asked for one head because main published rows its run's base lacked
 PROBE_TITLE = re.compile(r'pr-check run for the head of #(\d+)')
 PROBE_SWEEP_EVERY = 120  # seconds between closings of finished probe PRs
 CLAIM_SWEEP_EVERY = 3600  # seconds between closings of claim issues that are fully matched or lapsed
-RECORD_RETRY_WINDOW = 3 * 86400  # a merged PR whose records are still missing is retried for this long
+RECORD_RETRY_WINDOW = 14 * 86400  # a merged PR whose records are still missing is retried for this long (#3580)
+COMMENT_RETRY_WINDOW = 3 * 86400  # a merged PR whose final comment is still missing is retried for this long
+LOST_MERGE_AGE = 3600  # seconds after a merge before a bot that did not see it takes it to be its own lost one
 DRAIN_MARGIN = 900  # seconds a restart drain allows beyond the longest single stage (see drain_cap)
 MERGE_TIMEOUT = 600  # seconds for `gh pr merge`; a squash of a large PR outlasts the usual gh limit
 # Git commands that write a whole tree. Killing one midway can leave `index.lock` behind, so they get far longer.
@@ -960,8 +966,8 @@ BOT_SIDE_VERDICTS = frozenset({'fail:record', 'fail:missing', 'fail:host1', 'fai
 # positive evidence of something the author must do counts (`decision_waits_on_author`, `waits_on_author`); a
 # status that says the bot is at fault, or that leaves nothing for the author to fix, never does.
 FIX_DEADLINE = 24 * 3600
-# A head the sweep has not seen waiting for this long (the bot was down, the PR was a draft or moved base) starts
-# its clock again, with the notice, instead of being closed on sight.
+# A head the sweep observed leaving the author-wait state starts again after a long pause.
+# A gap between sweeps by itself does not pause an active clock.
 FIX_DEADLINE_RESUME_GAP = 3600
 # Sticky kinds (peer metadata) that wait on the author. `settled` does when its meta carries author=1.
 AUTHOR_WAIT_KINDS = frozenset({'rejected', 'self-review', 'conflict'})
@@ -1500,9 +1506,9 @@ def deletion_squash_message(number, login, user_id, count):
 def deletion_comment(decision):
     kind = decision['blocked']
     if kind == 'deletion':
-        return '\n'.join(['This PR only deletes unit files, but deleting them would orphan accepted functions, so '
+        return '\n'.join(['This PR only deletes unit files, but match records or other files still need them, so '
                           'nothing was merged:'] + [f'- {p}' for p in decision['problems']]
-                         + ['Re-bind or keep those units and push; the bot re-checks the new head.'])
+                         + ['Do what each line says, or keep those units, and push; the bot re-checks the new head.'])
     if kind == 'leak':
         if decision.get('leak_source') == 'unreadable-review':
             return ('The review answer could not be read, so nothing was merged. This is a bot fault, not a '
@@ -1868,6 +1874,7 @@ def wants_batching(functions, sizes):
 
 
 BOT_STATE_RE = re.compile(r'\n?<!-- pr-state ([a-zA-Z0-9_.,=:/ -]+) -->')
+STICKY_HEAD_RE = re.compile(r'\A\s*<!-- pr-bot(?: sha=[0-9a-f]{7,40})? -->\s*\nBot status for head ([0-9a-f]{7,40}) ')
 STICKY_HEADER_RE = re.compile(
     r'\A\s*<!-- pr-bot(?: sha=[0-9a-f]{7,40})? -->\s*\n'
     r'Bot status for head [0-9a-f]{7,40} \(this comment is updated in place on each push\)\.\s*\n\n'
@@ -2850,6 +2857,7 @@ class Bot:
         self.claude_paused_until = [0.0]
         self.carry_targets = {}  # revision -> RVAs with a published target hash there, for the comment-only carry
         self.demand = [0]  # shared by every slot: PRs the poll has ready to run but no free slot for
+        self.record_waits = {}  # (PR, head) -> (time of the next record retry, delay); shared by the slots
         self.host2_why = {}  # tag -> {rva: category} for the standing host's failures, kept for the comment
         # The bot's own tools, which may live apart from the checkout that holds .local and the git history.
         self.tools = Path(__file__).resolve().parent
@@ -3753,6 +3761,59 @@ class Bot:
                         '?branch=main&event=push&status=completed&per_page=5']).stdout
         return red_run((json.loads(out) if out.strip() else {}).get('workflow_runs') or [])
 
+    def refuse_unreviewed(self, number, head, judged, main=None):
+        """Refuse a head whose merge would now change a unit file that is not in `judged`, the changed files it was
+        checked with.
+
+        A PR can hold another PR's commit and a revert of it. The two cancel out until that other PR lands. From then
+        on its commit is part of main, only the revert is left, and the merge would undo accepted work unreviewed.
+        GitHub's file list can keep hiding this until the branch gets a new head, so judging again would not help.
+        """
+        if not judged:
+            return
+        with self.root_lock:
+            self.run(['git', 'fetch', '--quiet', 'origin', 'main'], cwd=self.root)
+            main = main or self.run(['git', 'rev-parse', 'origin/main'], cwd=self.root).stdout.decode().strip()
+            merged = self.run(['git', 'merge-tree', '--write-tree', '--no-messages', main, head], cwd=self.root, check=False)
+            tree = merged.stdout.decode().split('\n')[0].strip()
+            if merged.returncode and not tree:  # a conflict still names a tree; a missing commit does not
+                raise Stop(f'pr{number}: the merge with main could not be tried')
+            if merged.returncode or not tree:
+                return  # a conflict: the merge itself fails and is handled there
+            shown = self.run(['git', 'diff', '--name-only', '--no-renames', '-z', main, tree, '--', *self.REVIEWED_PATHS],
+                             cwd=self.root)
+        known = {name for item in judged for name in (item.get('filename'), item.get('previous_filename')) if name}
+        extra = sorted(set(shown.stdout.decode(errors='replace').split('\0')) - {''} - known)
+        if extra:
+            named = ', '.join(f'`{name}`' for name in extra[:5]) + (f', and {len(extra) - 5} more' if len(extra) > 5 else '')
+            raise Rejected('undoes-main', 'Merging this PR would now also change files that it did not change when it was '
+                           f'checked: {named}. Usually the branch holds another PR\'s commit and a revert of it, and that '
+                           'PR has landed since; or main moved a file that you edit. Merge main into your branch, make '
+                           'sure these files hold main\'s version plus only the changes you intend, then push. The next '
+                           'check will run on the updated branch.')
+
+    def refuse_orphans(self, files, decision):
+        """Refuse a merge that deletes a unit which the record of a function not accepted here still names.
+
+        A function may move: its new unit is compared and the record rewritten. When that function is turned down while
+        others of the PR are accepted, its old record would be left naming a file that is gone, and main would fail.
+        """
+        gone = [item['filename'] for item in files or () if item.get('status') == 'removed']
+        if not gone:
+            return
+        import unit_deletion
+        decision = int_keyed_decision(decision)
+        accepted = {rva for rva, verdict in decision['verdicts'].items() if verdict == 'matched'}
+        found = unit_deletion.problems(self.tree, gone, lambda name: None, lambda name: (self.tree / name).is_file(),
+                                       moved=accepted)
+        if found:
+            raise Rejected('orphan-record', '\n'.join([
+                'This PR deletes unit files that match records still name, and these functions were not accepted in '
+                'another unit, so nothing was merged:', *(f'- {line}' for line in found),
+                # This replaces the usual status comment, so it has to say why each function was turned down.
+                'What was not accepted in this PR:', *other_failure_lines(decision, set()),
+                'Fix the functions in their new unit, or keep the old unit files, then push.']))
+
     def refuse_repeats_from_main(self, number, head, main=None):
         """Repair cross-unit duplicates or stop the old head with instructions for its author.
 
@@ -3788,10 +3849,13 @@ class Bot:
                            'markers from your units, then push. The next check will run on the updated branch.')
         return main
 
-    def merge_pr(self, number, head, subject, body, check=False):
-        """Squash-merge, unless main's newest finished check failed: then wait (not an error) until it is green."""
+    def merge_pr(self, number, head, subject, body, *, judged, check=False):
+        """Squash-merge, unless main's newest finished check failed: then wait (not an error) until it is green.
+
+        `judged` is the changed files the PR was checked with (`refuse_unreviewed`)."""
         self.check_head(number, head, 'merge')
         self.refuse_repeats_from_main(number, head)
+        self.refuse_unreviewed(number, head, judged)
         red = self.main_watch.red_sha()
         if red:
             raise Waiting(f'main red at {red}; holding merges')
@@ -3809,6 +3873,13 @@ class Bot:
               file=sys.stderr, flush=True)
         return subprocess.CompletedProcess(argv, 0, b'', b'')
 
+    def may_have_merged(self, number, head):
+        """`merged_at`, but True when GitHub does not answer: the caller then keeps what a merge would need."""
+        try:
+            return self.merged_at(number, head)
+        except (GhFailure, OSError, ValueError):
+            return True
+
     def merged_at(self, number, head):
         """Whether GitHub shows the PR as merged with exactly this head."""
         live = self.gh_json('pr', 'view', str(number), '-R', REPOSITORY, '--json', 'headRefOid,state')
@@ -3819,7 +3890,7 @@ class Bot:
         owner, repo = REPOSITORY.split('/')
         out = self.run(['gh', 'api', 'graphql', '--paginate', '--jq',
                         '.data.repository.pullRequest.comments.nodes[] | select(.isMinimized | not) '
-                        '| {id: .fullDatabaseId, node_id: .id, login: .author.login, body}',
+                        '| {id: .fullDatabaseId, node_id: .id, login: .author.login, body, updated_at: .updatedAt}',
                         '-f', f'query={STICKY_QUERY}', '-f', f'owner={owner}', '-f', f'repo={repo}',
                         '-F', f'number={number}']).stdout
         rows = [json.loads(line) for line in out.decode().splitlines() if line.strip()]
@@ -3838,10 +3909,25 @@ class Bot:
                 body += activity[0]
         self.write_sticky(number, comments, body, create)
 
+    def pushed_since(self, number, head):
+        """Whether the PR's head is another one than `head` (a prefix). False when GitHub does not answer."""
+        try:
+            live = self.gh_json('pr', 'view', str(number), '-R', REPOSITORY, '--json', 'headRefOid').get('headRefOid')
+        except (GhFailure, OSError, ValueError):
+            return False
+        return bool(live) and not live.startswith(head)
+
     def note_claim_activity(self, number, *, lapsed=False):
+        """Stamp the sticky with the time of this claim's activity. A status for an earlier head is not repeated:
+        in a new comment, or with a new edit time, it reads like a verdict on the current one."""
         comments = self.bot_comments(number)
         body = (pr_claims.ACTIVITY.sub('', comments[-1]['body']) if comments else
                 STICKY + '\n\nPR claim active. Bot results pending.')
+        old = STICKY_HEAD_RE.match(body)
+        if old and self.pushed_since(number, old[1]):
+            # Without the "Bot status for head" line, which contrib_feedback.py reads as a result for that head.
+            body = (f'{STICKY}\n\nPR claim active. Bot results for the latest version of this PR are pending. The last '
+                    f'status was about an earlier version ({old[1][:8]}).')
         if lapsed and pr_claims.LAPSED_COMMENT not in body:
             body += '\n\n' + pr_claims.LAPSED_COMMENT
         body += f'\n<!-- pr-claim activity={time.time_ns()} -->'
@@ -4186,7 +4272,7 @@ class Bot:
         except subprocess.CalledProcessError:
             return []
 
-    def lint_problems(self, files):
+    def lint_problems(self, files, base=None):
         """The lint findings of the changed units, as the CI `hash` job's intake reads them.
 
         That job fails with no result when any finding exists, so the bot must say what it was instead of
@@ -4201,10 +4287,18 @@ class Bot:
         found = [line for name in names for line in lint_reconstruction.lint_file(self.tree, name, build)]
         # The hash job's contributor intake also refuses R38-R40 in the files the PR changes; saying it here
         # puts the rule in the comment instead of leaving a host that produced no result.
+        # A comment the file already had at the PR's base is not the PR's to fix (#3404).
         import check_code_rules
+        before = {f['filename']: f.get('previous_filename') or f['filename'] for f in files}
         for name in names:
             if name.startswith('reconstruction/') and (self.tree / name).is_file():
-                found += check_code_rules.refusals(name, (self.tree / name).read_text(encoding='utf-8', errors='replace'))
+                text = (self.tree / name).read_text(encoding='utf-8', errors='replace')
+                refused = check_code_rules.refusals(name, text)
+                if refused and base:
+                    shown = self.run(['git', 'show', f'{base}:{before[name]}'], check=False, cwd=self.root)
+                    if shown.returncode == 0:
+                        refused = check_code_rules.refusals(name, text, shown.stdout.decode('utf-8', 'replace'))
+                found += refused
         return found
 
     def base_rules(self, base):
@@ -5861,7 +5955,7 @@ class Bot:
         header_problems = state.once('header', lambda: self.header_problems(base, head))
         if header_problems:
             raise Rejected('header', header_rejection(header_problems))
-        lint_found = state.once('lint', lambda: self.lint_problems(files))
+        lint_found = state.once('lint', lambda: self.lint_problems(files, base))
         if lint_found:
             raise Rejected('lint', lint_rejection(lint_found, base_rules=self.base_rules(base)))
         state.once('batch', lambda: wants_batching(functions, self.header_sizes(units)))
@@ -6269,7 +6363,7 @@ class Bot:
                 body = ('Contributor notes: no function is claimed, compared or recorded by this change; the '
                         'template, leak scan, scope check and review passed.\n\n'
                         f'Co-authored-by: {login} <{uid}+{login}@users.noreply.github.com>')
-                merged = self.merge_pr(number, head, subject, body, check=False)
+                merged = self.merge_pr(number, head, subject, body, judged=files, check=False)
                 if merged.returncode:
                     refused = True
                 else:
@@ -6370,7 +6464,7 @@ class Bot:
                 body = ('Findings only: static research prose; no function is claimed, compared or recorded by this '
                         'change. The file checks, leak scan, check job and review passed.\n\n'
                         f'Co-authored-by: {login} <{uid}+{login}@users.noreply.github.com>')
-                merged = self.merge_pr(number, head, subject, body, check=False)
+                merged = self.merge_pr(number, head, subject, body, judged=files, check=False)
                 if merged.returncode:
                     refused = True
                 else:
@@ -6481,7 +6575,7 @@ class Bot:
                 login = pr['author']['login']
                 uid = self.gh_json('api', f'users/{login}')['id']
                 merged = self.merge_pr(number, head, *deletion_squash_message(number, login, uid, len(names)),
-                                  check=False)
+                                  judged=files, check=False)
                 if merged.returncode:
                     refused = True
                 else:
@@ -6661,7 +6755,7 @@ class Bot:
                             'differ and no function is claimed by them; the leak scan and the check and hash jobs on '
                             'the head passed.\n\n'
                             f'Co-authored-by: {login} <{uid}+{login}@users.noreply.github.com>')
-                merged = self.merge_pr(number, head, subject, body, check=False)
+                merged = self.merge_pr(number, head, subject, body, judged=files, check=False)
                 if merged.returncode:
                     refused = True
                 else:
@@ -6707,7 +6801,7 @@ class Bot:
                     login = pr['author']['login']
                     uid = self.gh_json('api', f'users/{login}')['id']
                     merged = self.merge_pr(number, head, *carried_squash_message(number, login, uid, rvas),
-                                      check=False)
+                                      judged=files, check=False)
                     if merged.returncode:
                         refused = True
                     else:
@@ -6789,7 +6883,7 @@ class Bot:
                     login = pr['author']['login']
                     uid = self.gh_json('api', f'users/{login}')['id']
                     merged = self.merge_pr(number, head, *mapping_squash_message(number, login, uid, count),
-                                      check=False)
+                                      judged=files, check=False)
                     if merged.returncode:
                         refused = True
                     else:
@@ -6923,36 +7017,132 @@ class Bot:
                 return
         raise Stop('push of the regenerated files kept losing the race; retry next tick')
 
+    def without_claim(self):
+        """This bot for writes about a merged PR: claims cover open PRs only, and none can be taken any more."""
+        other = copy.copy(self)
+        other.pr_claims = other.active_claim = None
+        return other
+
+    def adopt_lost_merges(self, directory):
+        """Mark as merged the approved heads that GitHub merged without this bot noticing (#3580).
+
+        A merge call can fail or time out, or the process can stop, although GitHub completes the merge. The poll
+        lists open PRs only, so nothing would record such a PR. One that any host recorded, even in part, is left
+        alone (the task id in the records is the same on every host); so is a recent merge, which its own host may
+        still be recording. A function another PR recorded says nothing: a unit's older functions are listed too.
+        """
+        for number, head, rvas in approved_unmerged(directory, time.time()):
+            try:
+                with self.pr_lock(number) as mine:
+                    state = State(directory, number, head)
+                    if not mine or state.get('merged'):
+                        continue
+                    live = self.gh_json('pr', 'view', str(number), '-R', REPOSITORY, '--json',
+                                        'headRefOid,state,mergedAt')
+                    if live.get('state') == 'OPEN':
+                        continue
+                    if live.get('state') != 'MERGED':
+                        continue  # closed; it can be opened again
+                    if live.get('headRefOid') == head:
+                        if time.time() - merged_seconds(live) < LOST_MERGE_AGE:
+                            continue
+                        with self.root_lock:
+                            self.run(['git', 'fetch', '--quiet', 'origin', 'main'], cwd=self.tree)
+                            self.run(['git', 'checkout', '--quiet', '--force', '-B', 'record', 'origin/main'],
+                                     cwd=self.tree)
+                        build = json.loads((self.tree / 'builds/target.json').read_text())['build_id']
+                        if not any(self.recorded_by(build, r, f'pr-bot-{number}-{head[:8]}') for r in rvas):
+                            print(f'{stamp()} pr {number}: merged on GitHub without this bot noticing; recording it',
+                                  file=sys.stderr, flush=True)
+                            state.set('merged', True)
+                            continue
+                    print(f'{stamp()} pr {number}: merged and already recorded, or merged at another head than '
+                          f'{head[:8]}', flush=True)
+                    state.set('merge_checked', True)
+            except Exception as exc:  # one PR must not stop the others
+                print(f'{stamp()} pr {number}: lost merge check: {type(exc).__name__}: {exc}', file=sys.stderr, flush=True)
+
     def retry_records(self, directory):
         """Run the record step again for PRs that merged but were not recorded. Returns the PR numbers recorded."""
-        recorded = []
-        for number, head, rvas in merged_unrecorded(directory, time.time()):
-            pr = self.gh_json('pr', 'view', str(number), '-R', REPOSITORY, '--json', 'number,headRefOid,author')
-            pr['headRefOid'] = head
-            slot = self.task_slot(number, head)
-            lock = slot.tree_lock()
-            # The PR's tasks live in a slot's tree. While a worker runs a PR there the retry waits for its next
-            # round instead of having its records cleaned away, and it never waits while holding the push turn.
-            if not lock.acquire(blocking=False):
-                print(f'{stamp()} pr {number}: record retry waits, {slot.tree.name} is busy with a PR', flush=True)
-                continue
-            try:
+        self.adopt_lost_merges(directory)
+        recorded, now = [], time.time()
+        due = [row for row in merged_unrecorded(directory, now) if self.record_waits.get(row[:2], (0, 0))[0] <= now]
+        # The free trees first. Then wait for the busy ones: with a queue of PRs a tree is free only for a moment
+        # between two of them, so a retry that just looks again later finds it busy every time.
+        for longest in (0, RECORD_TREE_WAIT):
+            busy, until = [], time.monotonic() + longest
+            for number, head, rvas in due:
                 try:
-                    self.republish_rows(rvas)
-                except (Stop, subprocess.SubprocessError, OSError, ValueError) as exc:
-                    print(f'{stamp()} pr {number}: row republish: {type(exc).__name__}: {exc}', file=sys.stderr, flush=True)
-                    continue
-                with self.land_lock:
-                    try:
-                        slot.rebind_unit_maps(number, head, rvas)
-                        slot.record(pr, State(directory, number, head), rvas)
-                    except (Stop, subprocess.SubprocessError, OSError, ValueError) as exc:
-                        print(f'{stamp()} pr {number}: record retry: {type(exc).__name__}: {exc}', file=sys.stderr, flush=True)
-                        continue
-            finally:
-                lock.release()
-            recorded.append(number)
+                    done = self.retry_record(directory, number, head, rvas,
+                                             max(0, until - time.monotonic()) if longest else 0)
+                    if done:
+                        recorded.append(number)
+                        self.record_waits.pop((number, head), None)
+                    elif done is None:
+                        busy.append((number, head, rvas))
+                except Exception as exc:  # one PR must not stop the others
+                    print(f'{stamp()} pr {number}: record retry: {type(exc).__name__}: {exc}', file=sys.stderr, flush=True)
+                    if not isinstance(exc, GhFailure):
+                        # A retry holds a tree and the merge turn, so one that cannot work must not repeat beside
+                        # the running PRs. Kept in memory: a restart, which may bring the fix, tries at once.
+                        delay = min(2 * self.record_waits.get((number, head), (0, RECORD_RETRY_EVERY / 2))[1],
+                                    RECORD_RETRY_MAX)
+                        # Half a round early: the round that is due then must not miss it by a moment.
+                        self.record_waits[number, head] = (now + delay - RECORD_RETRY_EVERY / 2, delay)
+                    self.say_unrecorded(State(directory, number, head), number, head, len(rvas), exc)
+            due = busy
         return recorded
+
+    def retry_record(self, directory, number, head, rvas, wait=0):
+        """One PR's record step again: True when it ran, None when its tree stayed busy for `wait` seconds, False when
+        a worker still has the PR or has recorded it. Raises what made the step fail."""
+        pr = self.gh_json('pr', 'view', str(number), '-R', REPOSITORY, '--json', 'number,headRefOid,author')
+        pr['headRefOid'] = head
+        # The PR's tasks live in a slot's tree. A worker that runs a PR there keeps it to the end, so that no records
+        # are cleaned away, and the retry never waits for it while holding the push turn.
+        slots = self.task_slots(number, head) or [self]
+        slot = next((s for s in slots if s.tree_lock().acquire(blocking=False)), None)
+        if slot is None:
+            slot = slots[0]
+            if not slot.tree_lock().acquire(timeout=wait):
+                print(f'{stamp()} pr {number}: record retry waits, {slot.tree.name} is busy with a PR', flush=True)
+                return None
+        lock = slot.tree_lock()
+        try:
+            with self.pr_lock(number) as mine:
+                if not mine or State(directory, number, head).get('recorded'):
+                    return False  # its worker is between the merge and the end of its own record step, or past it
+                self.republish_rows(rvas)
+                with self.land_lock:
+                    slot.rebind_unit_maps(number, head, rvas)
+                    slot.record(pr, State(directory, number, head), rvas)
+        finally:
+            lock.release()
+        return True
+
+    def say_unrecorded(self, state, number, head, count, exc):
+        """Say on a merged PR why its functions are still not recorded, once per different error.
+
+        The error used to reach only this host's log, so nobody else could see that anything was wrong (#3580).
+        The final status replaces this one once the records land. Never raises: the retry matters more.
+        """
+        try:
+            if isinstance(exc, GhFailure):
+                return  # GitHub did not answer: it says nothing about the records, and a comment would fail too
+            error = self.publishable_error(f'{type(exc).__name__}: {exc}')
+            said = state.get('record_errors') or []
+            if error in said:
+                return
+            since = state.get('unrecorded_since') or state.path.stat().st_mtime
+            self.without_claim().say(number, sticky_body(head, '\n'.join([
+                f'This PR is merged, but some or all of its {count} accepted function(s) are not recorded as `matched` '
+                'yet: the step that writes the records fails. This is a fault of the bot, not a finding about the PR. '
+                f'The bot keeps retrying for {RECORD_RETRY_WINDOW // 86400} days.', '', f'- Error: `{error}`'])))
+            state.set('unrecorded_since', since)  # saving the state must not start the retry window again
+            state.set('record_errors', [*said, error])
+        except Exception as failure:
+            print(f'{stamp()} pr {number}: record error not posted: {type(failure).__name__}: {failure}',
+                  file=sys.stderr, flush=True)
 
     def post_final_comment(self, state, number, body, create):
         """Write the final sticky comment, saving its payload first when merged so a failure can retry."""
@@ -6966,17 +7156,20 @@ class Bot:
         """Post the final sticky comment for PRs that merged before their comment write succeeded."""
         posted = []
         for number, head, body, create in merged_uncommented(directory, time.time()):
-            state = State(directory, number, head)
-            try:
-                self.say(number, body, create=create)
-            except (Stop, subprocess.SubprocessError, OSError, ValueError) as exc:
-                print(f'{stamp()} pr {number}: comment retry: {type(exc).__name__}: {exc}', file=sys.stderr, flush=True)
-                continue
-            state.set('commented', True)
-            state.drop('final_comment')
-            self.drop_probe(number)
-            self.mark_done(state)
-            posted.append(number)
+            with self.pr_lock(number) as mine:
+                state = State(directory, number, head)
+                if not mine or state.get('commented'):
+                    continue  # its worker is about to post it, or has
+                try:
+                    self.without_claim().say(number, body, create=create)
+                except Exception as exc:  # one PR must not stop the others
+                    print(f'{stamp()} pr {number}: comment retry: {type(exc).__name__}: {exc}', file=sys.stderr, flush=True)
+                    continue
+                state.set('commented', True)
+                state.drop('final_comment')
+                self.drop_probe(number)
+                self.mark_done(state)
+                posted.append(number)
         return posted
 
     def republish_rows(self, rvas):
@@ -7060,11 +7253,16 @@ class Bot:
 
     def task_slot(self, number, head):
         """The slot whose tree still holds the PR's confirm tasks, else this one."""
+        return next(iter(self.task_slots(number, head)), self)
+
+    def task_slots(self, number, head):
+        """Every slot whose tree holds the PR's confirm tasks: another tree may have copied them to land the PR. A copy
+        that broke off has fewer of them and is left out."""
+        found = {}
         for index in (*range(POOL_SIZE), 'merge'):
             slot = self.for_slot(index)
-            if next((slot.tree / '.local/tasks').glob(f'prbot-{number}-{head[:8]}-*'), None):
-                return slot
-        return self
+            found[slot] = len(list((slot.tree / '.local/tasks').glob(f'prbot-{number}-{head[:8]}-*')))
+        return [slot for slot, count in found.items() if count and count == max(found.values())]
 
     def rebind_unit_maps(self, number, head, rvas):
         """Recreate the unit symbol maps of a merged PR's tasks that a later PR's tree clean removed.
@@ -7243,12 +7441,14 @@ class Bot:
                     subject, body = squash_message(number, login, uid, matched, again)
                     self.check_head(number, head, 'merge')
                     checked_main = self.refuse_repeats_from_main(number, head)
+                    self.refuse_unreviewed(number, head, state.get('delta'))
+                    self.refuse_orphans(state.get('delta'), decision)
                     if self.land_with_records(pr, state, [int(r) for r, v in verdicts.items() if v == 'matched'],
                                               subject, body, checked_main):
                         state.set('merged', True)
                         state.set('recorded', True)
                     else:
-                        merged = self.merge_pr(number, head, subject, body, check=False)
+                        merged = self.merge_pr(number, head, subject, body, judged=state.get('delta'), check=False)
                         if merged.returncode:
                             refused = True
                         else:
@@ -7753,13 +7953,15 @@ class Bot:
 
         The poll lists open PRs only, so state kept for a closed one would never be read again and a failure
         ledger in it would only keep the merge step looking pending. A state that records a merge by the bot is
-        kept, because the record retry reads it.
+        kept, because the record retry reads it; so is that of an approved head GitHub merged although the merge
+        call failed (`adopt_lost_merges` settles that).
         """
         number = pr['number']
+        keep = approved_rvas(state.data) and self.may_have_merged(number, pr['headRefOid'])
         state.data.clear()
         for path in (self.work / 'state').glob(f'pr{number}-*.json'):
             try:
-                if not json.loads(path.read_text()).get('merged'):
+                if not json.loads(path.read_text()).get('merged') and not (keep and path == state.path):
                     path.unlink()
             except (OSError, ValueError):
                 pass
@@ -7806,6 +8008,28 @@ class Bot:
         claim = drafter_claim.from_body(body)
         return ['--drafter', claim] if claim else []
 
+    def credit_args(self, pr, state, rvas):
+        """`--credits FILE` for tools/record.py when a comment-only PR offers functions someone else wrote.
+
+        The record would otherwise name only the PR's author, who changed no code. Credit must never hold up the
+        record, so a failure here is logged and the record names the PR's author alone.
+        """
+        if not state.get('comment_only_pr'):
+            return []
+        try:
+            files = {int(r): name for name, rs in (state.get('units') or {}).items() for r in rs}
+            found = original_authors.find(lambda argv: self.run(argv, cwd=self.tree).stdout.decode('utf-8', 'replace'),
+                                          'origin/main', {rva: files.get(rva) for rva in rvas})
+            if not found:
+                return []
+            path = self.work / 'credits' / f'pr{pr["number"]}-{pr["headRefOid"][:12]}.json'
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(json.dumps({hex(rva): names for rva, names in sorted(found.items())}), encoding='utf-8')
+            return ['--credits', path]
+        except (Stop, OSError, ValueError, subprocess.SubprocessError) as exc:
+            print(f'{stamp()} pr {pr["number"]}: original authors not credited: {exc}', file=sys.stderr, flush=True)
+            return []
+
     def land_with_records(self, pr, state, rvas, subject, body, checked_main=None):
         """Squash the PR and write its records in one commit on main; return False if this did not land.
 
@@ -7849,11 +8073,13 @@ class Bot:
             return False if prepared else fallback()
 
         task_id = f'pr-bot-{number}-{head[:8]}'
+        credits = None
         for _ in range(3):
             git('fetch', '--quiet', 'origin', 'main')
             main = git('rev-parse', 'origin/main').stdout.decode().strip()
             if main != checked_main:
                 checked_main = self.refuse_repeats_from_main(number, head, main)
+                self.refuse_unreviewed(number, head, state.get('delta'), main)
             git('checkout', '--quiet', '--force', '-B', 'land', main)
             git('clean', '-fdq', *self.CLEAN_DIRS, check=False)
             if git('merge', '--squash', head, check=False).returncode:
@@ -7869,10 +8095,12 @@ class Bot:
             if todo:
                 # The clean above removed the untracked unit symbol maps the records need.
                 self.rebind_unit_maps(number, head, todo)
+                if credits is None:  # once: a lost race does not change who wrote them
+                    credits = self.credit_args(pr, state, rvas)
                 argv = [sys.executable, 'tools/record.py', '--build', build, '--review', review,
                         '--model', reviewer_model_id(state.get('reviewer')), '--task-id', task_id,
                         '--author', pr['author']['login'], '--records', records, '--root', tree,
-                        *self.drafter_args(number)]
+                        *self.drafter_args(number), *credits]
                 for r in todo:
                     argv += ['--rva', hex(r)]
                 done = self.run(argv, cwd=tree, timeout=1800, check=False)
@@ -7944,7 +8172,8 @@ class Bot:
         argv = [sys.executable, 'tools/record.py', '--build', build, '--review', review, '--push',
                 '--model', reviewer_model_id(state.get('reviewer')),
                 '--task-id', task_id, '--author', pr['author']['login'],
-                '--records', state.get('records'), *self.drafter_args(pr['number'])]
+                '--records', state.get('records'), *self.drafter_args(pr['number']),
+                *self.credit_args(pr, state, rvas)]
         for r in rvas:
             argv += ['--rva', hex(r)]
         done = self.run(argv, cwd=self.tree, timeout=1800, check=False)
@@ -7982,6 +8211,34 @@ def refused_by_record(stdout):
     return {}
 
 
+def merged_seconds(live):
+    return datetime.datetime.fromisoformat(live['mergedAt'].replace('Z', '+00:00')).timestamp()
+
+
+def approved_rvas(data):
+    """The functions a saved state holds records for and wants on main, or [] when its head was not approved."""
+    summary = data.get('summary') or {}
+    if not summary.get('merge') or not data.get('records') or not summary.get('head') or not summary.get('pr'):
+        return []
+    return sorted(int(r, 16) for r, v in (summary.get('verdicts') or {}).items() if v == 'matched')
+
+
+def approved_unmerged(directory, now, max_age=RECORD_RETRY_WINDOW):
+    """(number, head, rvas) of approved heads whose merge this bot never saw complete, unless already settled."""
+    found = []
+    for path in sorted(Path(directory).glob('pr*-*.json')):
+        data = read_json(path)
+        try:
+            if data is None or now - path.stat().st_mtime > max_age:
+                continue
+        except OSError:
+            continue
+        rvas = approved_rvas(data)
+        if rvas and not data.get('merged') and not data.get('merge_checked'):
+            found.append((data['summary']['pr'], data['summary']['head'], rvas))
+    return found
+
+
 def merged_unrecorded(directory, now, max_age=RECORD_RETRY_WINDOW):
     """State files of PRs that merged but whose record step has not completed, newest first.
 
@@ -7991,17 +8248,15 @@ def merged_unrecorded(directory, now, max_age=RECORD_RETRY_WINDOW):
     found = []
     for path in Path(directory).glob('pr*-*.json'):
         try:
-            if now - path.stat().st_mtime > max_age:
-                continue
+            saved = path.stat().st_mtime
             data = json.loads(path.read_text())
         except (OSError, ValueError):
             continue
-        summary = data.get('summary') or {}
-        if not data.get('merged') or data.get('recorded') or not summary.get('merge') or not data.get('records'):
+        if not data.get('merged') or data.get('recorded') or now - (data.get('unrecorded_since') or saved) > max_age:
             continue
-        rvas = sorted(int(r, 16) for r, v in (summary.get('verdicts') or {}).items() if v == 'matched')
-        if rvas and summary.get('head') and summary.get('pr'):
-            found.append((path.stat().st_mtime, summary['pr'], summary['head'], rvas))
+        rvas = approved_rvas(data)
+        if rvas:
+            found.append((saved, data['summary']['pr'], data['summary']['head'], rvas))
     return [row[1:] for row in sorted(found, reverse=True)]
 
 
@@ -8018,7 +8273,7 @@ def merged_comment_payload(data):
     return None
 
 
-def merged_uncommented(directory, now, max_age=RECORD_RETRY_WINDOW):
+def merged_uncommented(directory, now, max_age=COMMENT_RETRY_WINDOW):
     """State files of PRs that merged (and finished recording, if needed) without posting their final sticky.
 
     Each is (number, head, body, create), newest first. A transient GitHub failure after the merge would
@@ -8044,15 +8299,20 @@ def merged_uncommented(directory, now, max_age=RECORD_RETRY_WINDOW):
     return [row[1:] for row in sorted(found, reverse=True)]
 
 
-def pollable(prs, maintainers):
+def pollable(prs, maintainers, *, include_inactive=False):
     """The open PRs the poll loop processes: outside PRs, owner PRs that opted in with the label, and owner PRs
     whose head the poll found to change only reconstruction/, or reconstruction/ plus the records it carries (the
-    same gate applies, or the carried-records checks)."""
-    def opted_in(pr):
-        return (any(label.get('name') == OPT_IN_LABEL for label in pr.get('labels') or [])
+    same gate applies, or the carried-records checks). The deadline sweep includes drafts and other bases
+    so it can record observed pauses. Other callers skip them.
+    """
+    def eligible(pr):
+        if pr['isDraft'] or pr['baseRefName'] != 'main':
+            return include_inactive
+        return (not is_maintainer(pr, maintainers)
+                or any(label.get('name') == OPT_IN_LABEL for label in pr.get('labels') or [])
                 or (bool(pr.get('reconstruction_head')) and pr['reconstruction_head'] == pr.get('headRefOid')))
-    return [pr for pr in prs if (not is_maintainer(pr, maintainers) or opted_in(pr))
-            and pr['baseRefName'] == 'main' and not pr['isDraft']]
+
+    return [pr for pr in prs if eligible(pr)]
 
 
 def idle_on_failure(bot, pr, state, now):
@@ -8133,17 +8393,21 @@ def waits_on_author(bot, pr, state, leak_policy, now):
 
 
 def told_status(bot, pr):
-    """(text, body, meta) of this bot's own sticky for the PR's current head, or None when the author was not told
-    this head's status by this bot (no sticky, one for another head, or a peer's, which that peer handles). The text
-    leaves out the deadline line (`sticky_text`)."""
+    """(text, body, meta, updated_at) of this bot's own sticky for the PR's current head, or None.
+
+    The text leaves out the deadline line (`sticky_text`).
+    """
     comments = bot.bot_comments(pr['number'])
     if not comments:
         return None
     current = comments[-1]
     body = current.get('body') or ''
-    if (current.get('login') or '').casefold() != bot.login or f'Bot status for head {pr["headRefOid"][:8]} ' not in body:
+    head = pr['headRefOid']
+    meta = parse_bot_state(body)
+    if ((current.get('login') or '').casefold() != bot.login
+            or f'Bot status for head {head[:8]} ' not in body or meta.get('head') not in (None, head)):
         return None
-    return sticky_text(body), body, parse_bot_state(body) or {}
+    return sticky_text(body), body, meta, current.get('updated_at')
 
 
 def deadline_write(bot, pr, body):
@@ -8158,20 +8422,43 @@ def deadline_write(bot, pr, body):
                 bot.pr_claims.release(pr['number'], missing_ok=True)
 
 
+def visible_deadline_start(updated_at, pr_updated_at, now):
+    """Use the latest visible activity when recovering a clock without a reliable local start."""
+    times = []
+    for value in (updated_at, pr_updated_at):
+        try:
+            stamp = datetime.datetime.fromisoformat(value.replace('Z', '+00:00'))
+            if stamp.tzinfo is None or not 0 <= stamp.timestamp() <= now:
+                return now
+            times.append(stamp.timestamp())
+        except (AttributeError, OSError, OverflowError, ValueError):
+            return now
+    return max(times)
+
+
 def start_deadline_clock(bot, pr, state, record, now):
-    """Start (or resume) the head's fix-deadline clock, once its author has been told: the bot's own sticky for the
-    head ends with FIX_DEADLINE_NOTICE, which is added now when it is missing. A clock paused while the head was
-    retried (a deploy) resumes with its old start only when the status text is the same and the head was seen
-    waiting within FIX_DEADLINE_RESUME_GAP; otherwise it starts now. Returns True when the clock runs."""
+    """Start, resume, or recover the clock from the current author notice after a restart.
+
+    A lost local clock can use the latest edit of the same-head notice as a conservative start.
+    An observed long pause or a changed notice still starts a new clock.
+    """
     told = told_status(bot, pr)
     if told is None or told[2].get('kind') == 'closed-overdue':
         return False
-    text, body, meta = told
+    text, body, meta, updated_at = told
+    since = now
     if FIX_DEADLINE_NOTICE not in body:
         deadline_write(bot, pr, sticky_body(pr['headRefOid'], text + '\n\n' + FIX_DEADLINE_NOTICE, meta=meta or None))
-    resume = (bool(record) and record.get('text') == text
-              and now - record.get('seen', record['since']) <= FIX_DEADLINE_RESUME_GAP)
-    state.set('waiting', dict(since=record['since'] if resume else now, text=text, meta=meta, seen=now))
+    else:
+        same = record and record.get('text') == text
+        if same and (not record.get('paused') or now - record.get('seen', record['since']) <= FIX_DEADLINE_RESUME_GAP):
+            since = record['since']
+        # Old active records may already have been reset by a missed sweep. Only migrate
+        # an unchanged hold. A known pause or a different status still gets its own clock.
+        recovering = not record or (same and not record.get('paused') and not record.get('notice_clock'))
+        if recovering and meta.get('head') == pr['headRefOid'] and waits_on_author_meta(meta):
+            since = min(since, visible_deadline_start(updated_at, pr.get('updatedAt'), now))
+    state.set('waiting', dict(since=since, text=text, meta=meta, seen=now, notice_clock=True))
     return True
 
 
@@ -8194,8 +8481,8 @@ def close_overdue_prs(bot, prs, directory, inflight, leak_policy, gh, now=None):
     """Close every PR whose current head has waited on its author for FIX_DEADLINE after being told (claims
     policy). The clock (`waiting` in the head's state) starts only once the bot's own status for that head carries
     the deadline notice (`start_deadline_clock`); a push is a new head, so it starts again. A head that stops
-    waiting pauses its clock; it resumes only with the same status text and within FIX_DEADLINE_RESUME_GAP of last
-    being seen waiting, so a head unseen that long (bot down, draft, other base, a long bot-side hold) starts again.
+    waiting pauses its clock; an observed pause resumes only for the same status within FIX_DEADLINE_RESUME_GAP.
+    A restart or a missed sweep preserves an active deadline while the current author notice stays the same.
     At the deadline the sticky is read again and must still be this bot's, for this head, with the notice and the
     text the clock started on (otherwise the clock pauses or starts again); the PR is read again and must still be
     open on the same head; and a self-review or claim-link hold must have been rechecked since its last update.
@@ -8212,6 +8499,10 @@ def close_overdue_prs(bot, prs, directory, inflight, leak_policy, gh, now=None):
         state = State(directory, number, head)
         record = state.get('waiting')
         try:
+            if pr['isDraft'] or pr['baseRefName'] != 'main':
+                if record and not record.get('paused'):
+                    state.set('waiting', dict(record, paused=True))
+                continue
             if state.get('closed_overdue') is not None:
                 if not reopened_overdue(bot, pr, state, record):
                     continue
@@ -8220,7 +8511,7 @@ def close_overdue_prs(bot, prs, directory, inflight, leak_policy, gh, now=None):
                 if record and not record.get('paused'):
                     state.set('waiting', dict(record, paused=True))
                 continue
-            if not record or record.get('paused') or now - record.get('seen', now) > FIX_DEADLINE_RESUME_GAP:
+            if not record or record.get('paused') or not record.get('notice_clock'):
                 start_deadline_clock(bot, pr, state, record, now)
                 continue
             if now - record.get('seen', now) >= 600:  # keep the gap check without a state write on every tick
@@ -8238,10 +8529,14 @@ def close_overdue_prs(bot, prs, directory, inflight, leak_policy, gh, now=None):
                 continue
             if FIX_DEADLINE_NOTICE not in told[1] or told[0] != record['text']:
                 state.set('waiting', dict(record, paused=True))
-                start_deadline_clock(bot, pr, state, None, now)  # a new status: the 24 hours start again
+                start_deadline_clock(bot, pr, state, record, now)  # a new status gets 24 hours
                 continue
-            live = bot.gh_json('pr', 'view', str(number), '-R', REPOSITORY, '--json', 'state,headRefOid')
-            if live.get('state') != 'OPEN' or live.get('headRefOid') != head:
+            live = bot.gh_json('pr', 'view', str(number), '-R', REPOSITORY, '--json',
+                               'state,headRefOid,isDraft,baseRefName,updatedAt')
+            if (live.get('state') != 'OPEN' or live.get('headRefOid') != head
+                    or live.get('isDraft') or live.get('baseRefName') != 'main'):
+                continue
+            if summary.get('blocked') == 'self-review' and live.get('updatedAt') != pr.get('updatedAt'):
                 continue
             meta = dict(head=head, kind='closed-overdue', code=(bot.code_sha if bot.code_sha != 'unknown' else None))
             with bot.claim_pr(pr):
@@ -8842,20 +9137,22 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                 continue
             if maint is not None and maint.done():
                 maint = None
-            if maint is None and not inflight:
+            if maint is None:
                 # Housekeeping runs beside the loop on its own tree, never inside it: a count that hung on a full
                 # disk held every PR that arrived meanwhile for the length of its timeout.
-                due = []
-                if refill_every and (refilled is None or time.time() - refilled >= refill_every):
+                # Records are retried while PRs run too: main stays red without them, and with a full queue this
+                # loop is hardly ever idle. The rest can wait for a quiet moment.
+                due, idle = [], not inflight
+                if idle and refill_every and (refilled is None or time.time() - refilled >= refill_every):
                     refilled = time.time()  # a failure waits for the next window, not the next tick
                     due.append('refill')
                 if not bot.dry_run and (retried is None or time.time() - retried >= RECORD_RETRY_EVERY):
                     retried = time.time()
                     due.append('records')
-                if not bot.dry_run and (swept is None or time.time() - swept >= CLAIM_SWEEP_EVERY):
+                if idle and not bot.dry_run and (swept is None or time.time() - swept >= CLAIM_SWEEP_EVERY):
                     swept = time.time()
                     due.append('claims')
-                if not bot.dry_run and (probes is None or time.time() - probes >= PROBE_SWEEP_EVERY):
+                if idle and not bot.dry_run and (probes is None or time.time() - probes >= PROBE_SWEEP_EVERY):
                     probes = time.time()
                     due.append('probes')
                 if due:
@@ -8906,8 +9203,8 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
             except Exception as exc:
                 print(f'{stamp()} poll: releasing idle claims: {error_signature(exc)}', file=sys.stderr, flush=True)
             try:
-                for number in close_overdue_prs(bot, pollable(prs, bot.maintainers), directory, inflight,
-                                                leak_policy, gh):
+                deadline_prs = pollable(prs, bot.maintainers, include_inactive=True)
+                for number in close_overdue_prs(bot, deadline_prs, directory, inflight, leak_policy, gh):
                     candidates = [pr for pr in candidates if pr['number'] != number]
             except Exception as exc:
                 print(f'{stamp()} poll: closing overdue PRs: {error_signature(exc)}', file=sys.stderr, flush=True)
@@ -9043,10 +9340,13 @@ def dry_run_sample(bot, directory, limit, skipped=None):
         if live.pop('state', None) != 'OPEN' or live['headRefOid'] != head:
             skipped.append(number)
             continue
-        selected.append({**pr, **live})
+        selected.append({**pr, **live, 'saved_error': blocked})
         seen.add(number)
         recent += eligible
     return selected
+
+
+REPLAY_MIN_PRS = 3  # a sampled replay that stops early must have tested the candidate on at least this many PRs
 
 
 def dry_run_open_prs(bot, seed=None, sample_limit=None):
@@ -9058,7 +9358,15 @@ def dry_run_open_prs(bot, seed=None, sample_limit=None):
     GitHub blips on a replayed PR are skipped without failing the deploy. Any other exception is a fault, and so is
     a replay in which every PR was skipped, because it ran none of the candidate. With no PR to sample it passes.
     Every skip is temporary, so that last case also sets `bot.replay_ran_nothing`: the deploy tries again later.
+
+    A sampled replay runs the heads with a saved bot error first. Once half of the deploy's time limit is gone it
+    starts no further PR if the candidate did real work on REPLAY_MIN_PRS, or if one already failed; saved-error heads
+    still run until three quarters.
+    The deploy kills a replay at the limit and drops all its results, so a slow host with large PRs open could never
+    take an update.
     """
+    began = time.monotonic()
+    budget = pr_bot_deploy.dry_run_timeout_from_env() / 2 if sample_limit is not None else None
     bot.replay_ran_nothing = False
     directory = bot.work / 'dry'
     directory.mkdir(parents=True, exist_ok=True)
@@ -9078,13 +9386,26 @@ def dry_run_open_prs(bot, seed=None, sample_limit=None):
         print(f'{stamp()} dry run: selected {len(prs)} PR(s), up to {sample_limit} recent plus saved bot errors',
               flush=True)
     failures, skipped, reasons = 0, len(unsampled), []
-    for pr in outside_first(prs, bot.maintainers):
+    tested = 0  # PRs that say something about the candidate: not skipped, and more than a look at saved state
+    ordered = sorted(outside_first(prs, bot.maintainers), key=lambda pr: not pr.get('saved_error'))
+    for done, pr in enumerate(ordered):
+        spent = time.monotonic() - began
+        if budget is not None and spent >= budget and (failures or tested >= REPLAY_MIN_PRS and (
+                not pr.get('saved_error') or spent >= 1.5 * budget)):
+            left = sum(bool(pr.get('saved_error')) for pr in ordered[done:])
+            print(f'{stamp()} dry run: {spent / 60:.0f} min gone; stopping after {done} of {len(prs)} PR(s), '
+                  f'{tested} tested, {failures} failed, {left} with a saved bot error left out', flush=True)
+            break
         try:
             result = bot.process(pr)
+            # A settled head returns its saved state, and a conflicting one stops before the first real step.
+            tested += not (isinstance(result, dict) and (result.get('done') or result.get('blocked') == 'conflict'))
             verdict = 'ok' if not isinstance(result, dict) or not result.get('blocked') else f'ok, blocked {result["blocked"]}'
         except WouldSpend as exc:
+            tested += 1
             verdict = f'ok, stopped before spending on: {exc}'
         except Rejected as exc:
+            tested += 1
             verdict = f'ok, rejected: {exc}'
         except (HeadMoved, Waiting) as exc:
             skipped += 1

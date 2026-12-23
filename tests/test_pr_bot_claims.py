@@ -178,7 +178,7 @@ class PrClaimTests(unittest.TestCase):
         bot.main_watch.red_sha = moved
         with bot.claim_pr({'number': 1}), patch.object(subprocess, 'run') as runner:
             with self.assertRaisesRegex(pr_claims.ClaimError, 'lost or expired'):
-                bot.merge_pr(1, 'a' * 40, 'title', 'body')
+                bot.merge_pr(1, 'a' * 40, 'title', 'body', judged=None)
             runner.assert_not_called()
 
     def test_claim_recheck_also_guards_ci_worker_writes(self):
@@ -413,6 +413,34 @@ class OperatorTests(unittest.TestCase):
             self.assertEqual(live['body'].count(pr_claims.LAPSED_COMMENT), 1)
             self.assertTrue(bot.comments[0]['minimized'])
             self.assertNotIn('minimized', bot.comments[1])
+
+    def test_a_claim_note_does_not_repeat_the_status_of_an_earlier_head(self):
+        import contrib_feedback
+        old, new = 'a' * 40, 'b' * 40
+        status = pr_bot.sticky_body(old, 'Nothing was merged.\n- 0x1000:\n  - wrong', meta=dict(head=old, kind='settled'))
+        failure = pr_bot.GhFailure('gh failed', 'network')
+        for owner in sorted(MAINTAINERS):  # another bot's comment, and this bot's own
+            for live, kept in ((new, False), (old, True), (failure, True), (ValueError('bad JSON'), True)):
+                with self.subTest(owner=owner, live=live), tempfile.TemporaryDirectory() as path:
+                    bot = FakeBot(Path(path))
+                    bot.maintainers = MAINTAINERS
+                    bot.comments = [dict(id=1, node_id='old', login=owner, body=status)]
+                    bot.gh_json = Mock(side_effect=[live] if isinstance(live, Exception) else [dict(headRefOid=live)] * 2)
+                    bot.note_claim_activity(1)
+                    body = bot.bot_comments(1)[-1]['body']
+                    self.assertRegex(body, pr_claims.ACTIVITY)
+                    self.assertEqual('Nothing was merged.' in body, kept)
+                    if kept:
+                        self.assertEqual(pr_bot.parse_bot_state(body).get('head'), old)
+                        continue
+                    self.assertIn('earlier version (aaaaaaaa)', body)
+                    self.assertEqual(pr_bot.parse_bot_state(body), {})
+                    # The contributor's tool must not take it for a result of either head.
+                    self.assertIsNone(contrib_feedback.parse_sticky(body)['head'])
+                    bot.note_claim_activity(1, lapsed=True)
+                    self.assertIn('earlier version (aaaaaaaa)', bot.bot_comments(1)[-1]['body'])
+                    bot.say(1, pr_bot.sticky_body(new, 'Merged and recorded.'))
+                    self.assertIn('Bot status for head bbbbbbbb', bot.bot_comments(1)[-1]['body'])
 
 
 if __name__ == '__main__':

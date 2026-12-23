@@ -2,6 +2,7 @@
 import contextlib
 import io
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -294,6 +295,41 @@ class PrereviewCliTests(unittest.TestCase):
             self.assertIn('prereview: FAIL', out.stdout)
             self.assertEqual(before, sorted(p.relative_to(repo).as_posix() for p in repo.rglob('*')
                                             if '.git' not in p.parts))
+
+    def test_a_unit_header_may_name_its_class_through_a_header_only_the_base_holds(self):
+        label = '// Source exposure: binary-analysis\n// Widget: GUESS(low)\n#pragma once\n'
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+
+            def git(*args):
+                subprocess.run(['git', '-c', 'user.name=t', '-c', 'user.email=t@t', *args], cwd=repo, check=True,
+                               capture_output=True)
+
+            def commit(files):
+                for name, text in files.items():
+                    path = repo / name
+                    path.parent.mkdir(parents=True, exist_ok=True)
+                    path.write_text(text, newline='\n')
+                git('add', '.')
+                git('commit', '-q', '-m', 'snapshot')
+            git('init', '-q')
+            commit({'builds/target.json': json.dumps({'build_id': 'b'}),
+                    'reconstruction/shared/Widget.h': label + 'class Widget {};\n',
+                    'reconstruction/shared/Forward.h': label + 'class Widget;\n',
+                    'reconstruction/near/shared/Widget.h': label + 'class Widget;\n'})
+            units = {'reconstruction/misc/Widget_10a0.h': 'shared/Widget.h',  # from the include root
+                     'reconstruction/shared/Widget_20a0.h': 'Widget.h',  # from the unit's own folder
+                     'reconstruction/misc/Widget_30a0.h': '../shared/Widget.h',
+                     # These still name no class: a forward declaration, a header that does not exist, and
+                     # a header in the unit's own folder that hides the one under the include root.
+                     'reconstruction/misc/Widget_40a0.h': 'shared/Forward.h',
+                     'reconstruction/misc/Widget_50a0.h': 'shared/Missing.h',
+                     'reconstruction/near/Widget_60a0.h': 'shared/Widget.h'}
+            commit({name: f'{label}#include "{target}"\n' for name, target in units.items()})
+            found = [p for p in prereview.check(repo, 'HEAD~1', 'HEAD') if 'header must declare' in p]
+        self.assertEqual(found, [f'{name}: header must declare class Widget' for name in (
+            'reconstruction/misc/Widget_40a0.h', 'reconstruction/misc/Widget_50a0.h',
+            'reconstruction/near/Widget_60a0.h')])
 
 
 class FailureLedgerTests(unittest.TestCase):
@@ -1537,7 +1573,8 @@ class PoolTests(WorkDir):
         unmerged = pr_bot.State(state, 9, 'e' * 40)
         unmerged.set('summary', dict(summary, pr=9, head='e' * 40))
         self.assertEqual(pr_bot.merged_unrecorded(state, time.time()), [(7, head, [0x10])])
-        self.assertEqual(pr_bot.merged_unrecorded(state, time.time() + 10 * 86400), [])
+        self.assertEqual(pr_bot.merged_unrecorded(state, time.time() + 10 * 86400), [(7, head, [0x10])])
+        self.assertEqual(pr_bot.merged_unrecorded(state, time.time() + 15 * 86400), [])
         bot = FakeBot(self.work)
         bot.gh_json = lambda *a: dict(number=7, headRefOid='z', author=dict(login='x'))
         bot.republish_rows = lambda rvas: []
@@ -1547,13 +1584,152 @@ class PoolTests(WorkDir):
         self.assertEqual(bot.retry_records(state), [7])
         self.assertEqual(seen, [(head, [0x10], True)])
         self.assertEqual(bot.retry_records(state), [])
+        pauses = mock.patch.object(pr_bot, 'RECORD_RETRY_EVERY', 0)  # no pause between the retries below
+        pauses.start()
+        self.addCleanup(pauses.stop)
         failing = pr_bot.State(state, 11, 'f' * 40)
         failing.set('merged', True)
         failing.set('records', '/r')
         failing.set('summary', dict(summary, pr=11, head='f' * 40))
-        bot.record = lambda pr, st, rvas: (_ for _ in ()).throw(pr_bot.Stop('again'))
+        said, bot.say = [], lambda number, body, create=True: said.append((number, body))
+        why = ['again']
+
+        def refuse(*_):
+            self.assertTrue(bot.land_lock.locked())
+            raise pr_bot.Stop(why[0])
+        bot.record = refuse
+        self.assertEqual(bot.retry_records(state), [])
         self.assertEqual(bot.retry_records(state), [])
         self.assertFalse(pr_bot.State(state, 11, 'f' * 40).get('recorded'))
+        self.assertEqual([number for number, _ in said], [11], 'the same error is said once')
+        self.assertIn('its 1 accepted function(s) are not recorded', said[0][1])
+        self.assertIn('- Error: `Stop: again`', said[0][1])
+        self.assertNotIn(pr_bot.FIX_DEADLINE_NOTICE, said[0][1])
+        why[0] = 'another reason'
+        self.assertEqual(bot.retry_records(state), [])
+        self.assertEqual(len(said), 2)
+        why[0] = 'again'
+        self.assertEqual(bot.retry_records(state), [])
+        self.assertEqual(len(said), 2, 'errors that take turns are said once each')
+        # Saving what was said must not start the window again.
+        late = pr_bot.State(state, 11, 'f' * 40)
+        late.set('unrecorded_since', time.time() - 15 * 86400)
+        self.assertEqual(pr_bot.merged_unrecorded(state, time.time()), [])
+        late.set('unrecorded_since', time.time())
+        # A row that cannot be published again is said too, and a comment that fails is tried again.
+        def no_rows(*_args, **_options):
+            raise pr_bot.Stop('no function table here')
+        bot.republish_rows = no_rows
+        bot.say = no_rows
+        self.assertEqual(bot.retry_records(state), [])
+        bot.say = lambda number, body, create=True: said.append((number, body))
+        self.assertEqual(bot.retry_records(state), [])
+        self.assertIn('no function table here', said[-1][1])
+        bot.republish_rows = lambda rvas: []
+        bot.record = lambda pr, st, rvas: st.set('recorded', True)
+        self.assertEqual(bot.retry_records(state), [11])
+        self.assertEqual(len(said), 3)
+
+    def approved(self, number, letter, **more):
+        """A saved state of an approved head of PR `number`; (state, head)."""
+        head = letter * 40
+        state = pr_bot.State(self.work / 'state', number, head)
+        for key, value in dict(records='/r', summary=dict(pr=number, head=head, merge=True,
+                                                          verdicts={'0x10': 'matched'}), **more).items():
+            state.set(key, value)
+        return state, head
+
+    def claims_bot(self):
+        """A bot whose writes go through the real claim check, holding no claim, as in housekeeping."""
+        bot = FakeBot(self.work)
+        gh, sent = bot.run, []
+
+        def run(argv, **kw):
+            if pr_bot.is_write([str(a) for a in argv]) and kw.get('pr_number') is not None:
+                sent[0].require_claim(kw['pr_number'])
+            return gh(argv, **{k: v for k, v in kw.items() if k != 'pr_number'})
+        bot.pr_claims, bot.active_claim, bot.run = object(), None, run
+        clone = bot.without_claim
+
+        def without_claim():
+            sent[:] = [clone()]
+            return sent[0]
+        sent.append(bot)
+        bot.without_claim = without_claim
+        bot.gh_json = lambda *a, **k: dict(number=int(a[2]), headRefOid='z', state='MERGED', author=dict(login='x'))
+        bot.republish_rows = lambda rvas: []
+        bot.rebind_unit_maps = lambda *a: None
+        return bot
+
+    def test_the_record_error_is_posted_without_a_claim_and_one_pr_does_not_stop_the_next(self):
+        self.approved(21, 'a', merged=True)
+        self.approved(22, 'b', merged=True)
+        bot, tried = self.claims_bot(), []
+        with self.assertRaises(pr_bot.pr_claims.ClaimError):
+            bot.require_claim(21)
+
+        def record(pr, st, rvas):
+            tried.append(pr['number'])
+            raise KeyError('functions')
+        bot.record = record
+        self.assertEqual(bot.retry_records(self.work / 'state'), [])
+        self.assertEqual(sorted(tried), [21, 22])
+        said = [c['body'] for c in bot.comments]
+        self.assertTrue(said and all('- Error: `KeyError: ' in body for body in said), said)
+        for number, letter in ((21, 'a'), (22, 'b')):
+            self.assertTrue(pr_bot.State(self.work / 'state', number, letter * 40).get('record_errors'))
+
+        def view_fails(*_a, **_k):
+            raise pr_bot.GhFailure('gh failed', 'timeout')
+        bot.gh_json, before = view_fails, len(bot.calls)
+        self.assertEqual(bot.retry_records(self.work / 'state'), [])
+        self.assertEqual(len(bot.calls), before, 'GitHub being down is not posted as a record error')
+
+    def test_the_final_comment_of_a_pr_recorded_on_retry_is_posted_without_a_claim(self):
+        self.approved(21, 'a', merged=True, recorded=True, final_comment=dict(body=pr_bot.STICKY + '\nfinal', create=True))
+        bot = self.claims_bot()
+        self.assertEqual(bot.retry_comments(self.work / 'state'), [21])
+        self.assertIn('final', bot.comments[-1]['body'])
+
+    def test_a_merge_github_completed_unnoticed_is_recorded(self):
+        old, new = '2020-01-01T00:00:00Z', time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
+        for number, letter in ((1, 'a'), (2, 'b'), (3, 'c'), (4, 'd'), (5, 'e')):
+            self.approved(number, letter)
+        live = {1: dict(state='MERGED', headRefOid='a' * 40, mergedAt=old),
+                2: dict(state='OPEN', headRefOid='b' * 40),
+                3: dict(state='MERGED', headRefOid='f' * 40, mergedAt=old),  # another head was merged
+                4: dict(state='CLOSED', headRefOid='d' * 40),
+                5: dict(state='MERGED', headRefOid='e' * 40, mergedAt=new)}  # its host may still be recording
+        bot, asked, recorded = FakeBot(self.work), [], {0x99: 'pr-bot-1-aaaaaaaa', 0x10: 'pr-bot-900-aaaaaaaa'}
+        bot.gh_json = lambda *a, **k: (asked.append(int(a[2])), live[int(a[2])])[1]
+        bot.recorded_by = lambda build, rva, task: recorded.get(rva) == task
+        (bot.tree / 'builds').mkdir(parents=True, exist_ok=True)
+        (bot.tree / 'builds/target.json').write_text(json.dumps(dict(build_id='b')))
+        directory = self.work / 'state'
+        bot.adopt_lost_merges(directory)
+        self.assertEqual(pr_bot.merged_unrecorded(directory, time.time()), [(1, 'a' * 40, [0x10])])
+        asked.clear()
+        bot.adopt_lost_merges(directory)
+        self.assertEqual(asked, [2, 4, 5], 'a settled head is not asked about again')
+        # A PR another host recorded, even in part, is that host's.
+        self.approved(6, '6')
+        live[6] = dict(state='MERGED', headRefOid='6' * 40, mergedAt=old)
+        recorded[0x10] = 'pr-bot-6-66666666'
+        bot.adopt_lost_merges(directory)
+        self.assertFalse(pr_bot.State(directory, 6, '6' * 40).get('merged'))
+
+    def test_closing_keeps_an_approved_state_only_when_github_may_have_merged_it(self):
+        def down(*_a, **_k):
+            raise pr_bot.GhFailure('gh failed', 'timeout')
+        head = 'a' * 40
+        for answer, kept in ((dict(state='MERGED', headRefOid=head), True), (dict(state='CLOSED', headRefOid=head), False),
+                             (None, True)):
+            with self.subTest(answer=answer):
+                state, _ = self.approved(7, 'a')
+                bot = FakeBot(self.work)
+                bot.gh_json = down if answer is None else (lambda *a, **k: answer)
+                bot.closed(dict(number=7, headRefOid=head), state)
+                self.assertEqual(state.path.is_file(), kept)
 
     def test_a_merged_pr_without_results_comment_is_retried_with_int_keyed_grounds(self):
         state_dir = self.work / 'state'
@@ -1669,13 +1845,116 @@ class PoolTests(WorkDir):
         thread = threading.Thread(target=worker)
         thread.start()
         done.wait(5)
-        self.assertEqual(bot.retry_records(state), [])  # the worker's run is not disturbed; the retry waits
+        with mock.patch.object(pr_bot, 'RECORD_TREE_WAIT', 0.05):
+            self.assertEqual(bot.retry_records(state), [])  # the worker's run is not disturbed; the retry waits
         self.assertEqual(seen, [])
-        release.set()
+        # A PR whose tree is free goes first, then the retry takes the busy tree as soon as the worker is done.
+        other = 'd' * 40
+        second = pr_bot.State(state, 8, other)
+        for key, value in dict(merged=True, records='/r', summary=dict(pr=8, head=other, merge=True,
+                                                                       verdicts={'0x20': 'matched'})).items():
+            second.set(key, value)
+        (self.work / 'tree-2/.local/tasks/prbot-8-dddddddd-0').mkdir(parents=True)
+        os.utime(second.path, (time.time() - 60,) * 2)  # the newest is looked at first, and that is the busy one
+        record = bot.record
+
+        def frees(pr, st, rvas):
+            record(pr, st, rvas)
+            threading.Timer(0.3, release.set).start()  # the retry is waiting for the tree by then
+        bot.record = frees
+        self.assertEqual(bot.retry_records(state), [8, 7])
         thread.join()
-        self.assertEqual(bot.retry_records(state), [7])
-        self.assertEqual(seen, [True])
+        self.assertEqual(len(seen), 2)
         self.assertFalse(bot.for_slot(1).tree_lock()._is_owned())
+
+    def test_a_retry_leaves_a_pr_to_the_worker_that_still_finishes_it(self):
+        state, head = self.approved(21, 'a', merged=True)
+        _, final = self.approved(22, 'b', merged=True, recorded=True, final_comment=dict(body='final', create=True))
+        bot = FakeBot(self.work)
+        bot.gh_json = lambda *a: dict(number=21, headRefOid='z', author=dict(login='x'))
+        bot.republish_rows = lambda rvas: []
+        beside = []  # a raised failure would be swallowed: one PR must not stop the others
+        bot.record = lambda *a: beside.append('record')
+        bot.say = lambda *a, **k: beside.append('comment')
+        with bot.pr_lock(21), bot.pr_lock(22):
+            self.assertEqual(bot.retry_records(self.work / 'state'), [])
+            self.assertEqual(bot.retry_comments(self.work / 'state'), [])
+        # The worker recorded it after the list was read.
+        with mock.patch.object(pr_bot, 'merged_unrecorded', return_value=[(21, head, [0x10])]):
+            state.set('recorded', True)
+            self.assertEqual(bot.retry_records(self.work / 'state'), [])
+        with mock.patch.object(pr_bot, 'merged_uncommented', return_value=[(22, 'b' * 40, 'final', True)]):
+            pr_bot.State(self.work / 'state', 22, 'b' * 40).set('commented', True)
+            self.assertEqual(bot.retry_comments(self.work / 'state'), [])
+        self.assertEqual(beside, [])
+
+    def test_a_retry_that_keeps_failing_pauses_longer_each_time(self):
+        self.approved(21, 'a', merged=True)
+        bot, clock, tried = FakeBot(self.work), [time.time()], []
+        bot.gh_json = lambda *a: dict(number=21, headRefOid='z', author=dict(login='x'))
+        bot.republish_rows = lambda rvas: []
+        bot.say = lambda *a, **k: None
+
+        def record(*_):
+            tried.append(clock[0])
+            clock[0] += 90  # the step takes a while before it fails
+            raise error
+        bot.record, start, error = record, clock[0], pr_bot.GhFailure('gh failed', 'timeout')
+        with mock.patch.object(pr_bot.time, 'time', lambda: clock[0]):
+            bot.retry_records(self.work / 'state')
+            self.assertEqual(bot.record_waits, {}, 'GitHub being down is no reason to pause')
+            tried.clear()
+            error = pr_bot.Stop('no')
+            for turn in range(12 * 6):  # twelve hours of passes, one every ten minutes
+                clock[0] = start + turn * pr_bot.RECORD_RETRY_EVERY
+                bot.for_slot(1).retry_records(self.work / 'state')
+            pauses = [round((b - a) / 60) for a, b in zip(tried, tried[1:])]
+            self.assertEqual(pauses, [10, 20, 40, 80, 160, 240])
+            clock[0] += pr_bot.RECORD_RETRY_MAX
+            bot.record = lambda pr, st, rvas: st.set('recorded', True)
+            self.assertEqual(bot.for_slot(2).retry_records(self.work / 'state'), [21])
+        self.assertEqual(bot.record_waits, {})
+
+    def test_a_pass_of_retries_waits_for_busy_trees_only_so_long_in_all(self):
+        self.approved(21, 'a', merged=True)
+        self.approved(22, 'b', merged=True)
+        bot, clock, waits = FakeBot(self.work), [0.0], []
+
+        def busy(_directory, _number, _head, _rvas, wait):
+            waits.append(wait)
+            clock[0] += 1000
+        bot.retry_record = busy
+        with mock.patch.object(pr_bot.time, 'monotonic', lambda: clock[0]):
+            self.assertEqual(bot.retry_records(self.work / 'state'), [])
+        self.assertEqual(waits, [0, 0, pr_bot.RECORD_TREE_WAIT, pr_bot.RECORD_TREE_WAIT - 1000])
+
+    def test_a_retry_uses_a_free_tree_that_has_the_tasks_too(self):
+        _, head = self.approved(21, 'a', merged=True)
+        for tree in ('tree-1', 'tree-merge'):
+            for part in (0, 1):
+                (self.work / tree / f'.local/tasks/prbot-21-aaaaaaaa-{part}').mkdir(parents=True)
+        (self.work / 'tree/.local/tasks/prbot-21-aaaaaaaa-0').mkdir(parents=True)  # a copy that broke off
+        bot, used = FakeBot(self.work), []
+        bot.gh_json = lambda *a: dict(number=21, headRefOid='z', author=dict(login='x'))
+        bot.republish_rows = lambda rvas: []
+        bot.rebind_unit_maps = lambda *a: None
+        bot.record = lambda pr, st, rvas: (used.append(bot.for_slot('merge').tree_lock()._is_owned()),
+                                           st.set('recorded', True))
+        held, release = threading.Event(), threading.Event()
+
+        def worker():
+            with bot.for_slot(1).tree_lock():
+                held.set()
+                release.wait(10)
+        thread = threading.Thread(target=worker)
+        thread.start()
+        held.wait(5)
+        try:
+            self.assertEqual(bot.retry_records(self.work / 'state'), [21])
+        finally:
+            release.set()
+            thread.join()
+        self.assertEqual(used, [True])
 
     def test_a_retry_binds_a_dropped_unit_map_again_in_the_tree_that_holds_the_tasks(self):
         bot = FakeBot(self.work)
@@ -1812,6 +2091,29 @@ class PoolTests(WorkDir):
         pr_bot.poll(bot, 0, sleep=lambda s: None, rounds=2, refill_every=3600, await_housekeeping=False)
         self.assertIn(('pr', 3), seen)
         self.assertIn(True, seen)
+
+    def test_records_are_retried_while_a_pr_runs_and_the_rest_waits_for_a_quiet_moment(self):
+        started, retried, due = threading.Event(), threading.Event(), []
+
+        def arrived(pr, tree):
+            started.set()
+            self.assertTrue(retried.wait(10), 'no record retry while a PR was running')
+        bot = self.pool_bot(lambda *a: self.prs(1), arrived)
+        clock = [1000.0]
+
+        def housekeeping(_bot, _directory, jobs):
+            due.append((started.is_set(), list(jobs)))
+            if started.is_set():
+                retried.set()
+
+        def sleep(_seconds):
+            started.wait(10)
+            clock[0] += pr_bot.RECORD_RETRY_EVERY + pr_bot.CLAIM_SWEEP_EVERY + pr_bot.PROBE_SWEEP_EVERY
+        with mock.patch.object(pr_bot, 'housekeeping', housekeeping), \
+                mock.patch.object(pr_bot.time, 'time', lambda: clock[0]):
+            pr_bot.poll(bot, 0, sleep=sleep, rounds=3, refill_every=60)
+        self.assertEqual(due[0], (False, ['refill', 'records', 'claims', 'probes']))
+        self.assertEqual(due[1], (True, ['records']))
 
     def test_housekeeping_has_its_own_tree_and_a_dry_run_keeps_slot_zero(self):
         bot = FakeBot(self.work)

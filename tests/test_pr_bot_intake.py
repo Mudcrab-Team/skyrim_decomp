@@ -242,6 +242,8 @@ if root.joinpath('refuse').exists():
 (root / 'reports').mkdir(exist_ok=True)
 if '--drafter' in args:
     (root / 'drafter').write_text(args[args.index('--drafter') + 1])
+if '--credits' in args:
+    (root / 'credits').write_text(Path(args[args.index('--credits') + 1]).read_text())
 for r in rvas:
     (root / 'reports' / (r + '.json')).write_text('{}')
 print(json.dumps({'recorded': rvas, 'refused': {}, 'files': ['reports/' + r + '.json' for r in rvas]}))
@@ -315,6 +317,80 @@ class LandWithRecordsTests(WorkDir):
         self.assertTrue(git(self.origin, 'log', '-1', '--format=%s', squash).startswith('Reconstruct 1 function'))
         self.assertIn('Co-authored-by: a', git(self.origin, 'log', '-1', '--format=%B', squash))
 
+    def test_a_revert_that_only_shows_once_the_other_pr_landed_is_refused(self):
+        """#3590 held #3588's commit and a revert of it, and merged seconds after #3588 landed."""
+        unit = self.root / 'reconstruction/V.cpp'
+        def commit(text, message):
+            unit.write_text(text, newline='\n')
+            git(self.root, 'add', '-A')
+            git(self.root, 'commit', '-q', '-m', message)
+            return git(self.root, 'rev-parse', 'HEAD')
+        commit('// old\n' + BODY, 'V')
+        git(self.root, 'push', '-q', 'origin', 'HEAD:main')
+        git(self.root, 'checkout', '-q', '-b', 'other')
+        other = commit('// better\n' + BODY, 'other PR')
+        git(self.root, 'checkout', '-q', '-b', 'mine')
+        commit('// old\n' + BODY, 'revert')
+        (self.root / 'reconstruction/U.cpp').write_text('// changed\n' + BODY, newline='\n')
+        git(self.root, 'commit', '-qam', 'my work')
+        self.head = git(self.root, 'rev-parse', 'HEAD')
+        judged = [{'filename': 'reconstruction/U.cpp', 'status': 'modified'}]
+        self.state.set('delta', judged)
+        self.bot.refuse_unreviewed(7, self.head, judged)  # the revert cancels out: only U.cpp changes
+        git(self.root, 'checkout', '-q', 'main')
+        git(self.root, 'merge', '-q', '--no-ff', '-m', 'land the other PR', other)
+        git(self.root, 'push', '-q', 'origin', 'HEAD:main')
+        tip = git(self.origin, 'rev-parse', 'main')
+        self.pr = dict(PR, headRefOid=self.head)
+        (self.dir / 'work/reviews' / f'pr{PR["number"]}-{self.head[:12]}.txt').write_text('{}')
+        with self.assertRaises(pr_bot.Rejected):  # the landing looks again when main moved
+            self.land()
+        self.assertEqual(git(self.origin, 'rev-parse', 'main'), tip)
+        with self.assertRaises(pr_bot.Rejected) as caught:
+            self.bot.refuse_unreviewed(7, self.head, judged)
+        self.assertIn('reconstruction/V.cpp', caught.exception.text)
+        self.assertNotIn('reconstruction/U.cpp', caught.exception.text)
+
+    def test_a_file_main_changed_that_the_pr_does_not_touch_is_no_reason_to_refuse(self):
+        judged = [{'filename': 'reconstruction/U.cpp', 'status': 'modified'}]
+        (self.root / 'reconstruction/W.cpp').write_text('// new on main\n' + BODY, newline='\n')
+        git(self.root, 'add', '-A')
+        git(self.root, 'commit', '-q', '-m', 'W')
+        git(self.root, 'push', '-q', 'origin', 'HEAD:main')
+        self.bot.refuse_unreviewed(7, self.head, judged)
+
+    def test_a_conflict_is_left_to_the_merge_itself_and_a_failed_try_is_retried(self):
+        (self.root / 'reconstruction/U.cpp').write_text('// main\n' + BODY, newline='\n')
+        git(self.root, 'commit', '-qam', 'main edits U')
+        git(self.root, 'push', '-q', 'origin', 'HEAD:main')
+        judged = [{'filename': 'reconstruction/Other.cpp', 'status': 'modified'}]
+        self.bot.refuse_unreviewed(7, self.head, judged)  # U.cpp conflicts
+        with self.assertRaisesRegex(pr_bot.Stop, 'could not be tried'):
+            self.bot.refuse_unreviewed(7, 'f' * 40, judged)
+
+    def test_a_landed_file_of_a_lower_pr_that_main_changed_again_is_no_reason_to_refuse(self):
+        """A stacked PR holds the lower PR's header; the merge keeps main's newer version of it."""
+        shared = self.root / 'reconstruction/S.h'
+        lines = [f'// line {i}' for i in range(30)]
+        def write(message):
+            shared.write_text('\n'.join(lines) + '\n', newline='\n')
+            git(self.root, 'add', '-A')
+            git(self.root, 'commit', '-q', '-m', message)
+        write('S')
+        git(self.root, 'push', '-q', 'origin', 'HEAD:main')
+        git(self.root, 'checkout', '-q', '-b', 'stack')
+        lines[2] = '// lower PR'
+        write('lower PR')
+        (self.root / 'reconstruction/U.cpp').write_text('// upper\n' + BODY, newline='\n')
+        git(self.root, 'commit', '-qam', 'upper PR')
+        head = git(self.root, 'rev-parse', 'HEAD')
+        git(self.root, 'checkout', '-q', 'main')
+        write('lower PR, squashed')
+        lines[25] = '// third PR'
+        write('third PR')
+        git(self.root, 'push', '-q', 'origin', 'HEAD:main')
+        self.bot.refuse_unreviewed(7, head, [{'filename': 'reconstruction/U.cpp', 'status': 'modified'}])
+
     def stub_cookbook(self, body):
         (self.root / 'docs').mkdir(exist_ok=True)
         (self.root / 'docs/cookbook-hits.json').write_text('{}\n')
@@ -364,6 +440,29 @@ class LandWithRecordsTests(WorkDir):
     def test_a_pr_that_states_no_drafter_passes_none(self):
         self.assertTrue(self.land())
         self.assertFalse((self.tree / 'drafter').exists())
+
+    def accept_on_main(self):
+        """A squash on main that accepted 0x1000 from someone else."""
+        subject, body = pr_bot.squash_message(5, 'writer', 12, [0x1000])
+        git(self.root, 'commit', '-q', '--allow-empty', '-m', subject, '-m', body)
+        git(self.root, 'push', '-q', 'origin', 'HEAD:main')
+
+    def test_a_comment_only_pr_credits_who_wrote_the_function(self):
+        self.accept_on_main()
+        self.state.set('comment_only_pr', True)
+        self.assertTrue(self.land())
+        self.assertEqual(json.loads((self.tree / 'credits').read_text()), {'0x1000': ['writer']})
+
+    def test_a_pr_that_changes_code_credits_only_its_author(self):
+        self.accept_on_main()
+        self.assertTrue(self.land())
+        self.assertFalse((self.tree / 'credits').exists())
+
+    def test_a_failed_look_at_the_authors_does_not_hold_up_the_record(self):
+        self.state.set('comment_only_pr', True)
+        with mock.patch.object(pr_bot.original_authors, 'find', side_effect=pr_bot.Stop('git failed')):
+            self.assertTrue(self.land())
+        self.assertFalse((self.tree / 'credits').exists())
 
     def test_a_refused_record_leaves_main_alone_and_asks_for_the_plain_merge(self):
         (self.tree / 'refuse').write_text('')
