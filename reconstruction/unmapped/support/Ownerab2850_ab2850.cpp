@@ -7,7 +7,7 @@
 // Adapted bodies: none.
 #include "Ownerab2850_ab2850.h"
 
-// Collects up to 64 addresses through a_source; when some came back, passes all but the first to
+// guess: collects up to 64 addresses through a_source; when some came back, passes all but the first to
 // the callee and returns its result, otherwise returns 0.
 std::uint32_t Ownerab2850::Functionab2850(void* a_owner, const Functionab3030State* a_source)
 {

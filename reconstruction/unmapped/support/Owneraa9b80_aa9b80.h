@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // Owneraa9b80, section, a_spinCount, a_section, a_count, count, kSpinsPerUnit, Calleeab37d0: GUESS(low) STANDIN
-// CRITICAL_SECTION: from generated/crashlogger_pdb/types/CRITICAL_SECTION.h, labelled there
+// CRITICAL_SECTION: CRASHLOGGER_PDB(59818@2026.10.24); from generated/crashlogger_pdb/types/CRITICAL_SECTION.h, labelled there
 // InitializeCriticalSectionAndSpinCount: OBSERVED; the Windows import the code calls
 #pragma once
 

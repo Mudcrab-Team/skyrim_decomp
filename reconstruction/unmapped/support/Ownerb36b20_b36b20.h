@@ -46,7 +46,7 @@ public:
 class Ownerb36b20 : public Baseb36b20
 {
 public:
-    // Starts with no recorded allocation size and one reference, sets unk10 to 0 and unk18 to the type
+    // guess: starts with no recorded allocation size and one reference, sets unk10 to 0 and unk18 to the type
     // number 0x1C, keeps both objects and takes a reference on each.
     Ownerb36b20(hkReferencedObject* a_arg1, hkReferencedObject* a_arg2);  // compared: 0xb36b20
 

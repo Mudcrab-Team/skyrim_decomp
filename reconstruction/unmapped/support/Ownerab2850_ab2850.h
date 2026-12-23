@@ -15,7 +15,7 @@ std::uint32_t Calleeab28b0(void* a_owner, void** a_frames, std::int32_t a_count)
 class Ownerab2850
 {
 public:
-    // Collects up to 64 addresses through a_source; when some came back, passes all but the first to
+    // guess: collects up to 64 addresses through a_source; when some came back, passes all but the first to
     // the callee and returns its result, otherwise returns 0.
     static std::uint32_t Functionab2850(void* a_owner, const Functionab3030State* a_source);  // compared: 0xab2850
 

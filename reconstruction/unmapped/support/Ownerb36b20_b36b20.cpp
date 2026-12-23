@@ -7,7 +7,7 @@
 // Adapted bodies: none.
 #include "Ownerb36b20_b36b20.h"
 
-// Starts with no recorded allocation size and one reference, sets unk10 to 0 and unk18 to the type
+// guess: starts with no recorded allocation size and one reference, sets unk10 to 0 and unk18 to the type
 // number 0x1C, keeps both objects and takes a reference on each.
 Ownerb36b20::Ownerb36b20(hkReferencedObject* a_arg1, hkReferencedObject* a_arg2) :
     unk10(0),
