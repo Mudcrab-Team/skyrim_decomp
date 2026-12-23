@@ -12,7 +12,8 @@
 void Outline_11ef0d0::RemoveFace(OutlineFace_11ef0d0* a_face)
 {
     for (std::uint32_t i = 0; i < 3; ++i) {
-        a_face->corners[i]->faces.RemoveFast(a_face->corners[i]->faces.Find(a_face));
+        OutlineCorner_11ef0d0** const corners = &a_face->first;
+        corners[i]->faces.RemoveFast(corners[i]->faces.Find(a_face));
     }
     faces.RemoveFast(faces.Find(a_face));
 }
