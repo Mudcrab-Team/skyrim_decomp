@@ -2015,6 +2015,18 @@ class NewFunctionRecordTests(unittest.TestCase):
         self.assertEqual(sum(a.endswith('confirm-0x10') or a.endswith('confirm-0x20') for a in batch[0]), 2)
         self.assertLess(self.calls.index(batch[0]), self.calls.index(self.seen('wine_confirm.py')[0]))
 
+    def test_workers_follow_the_attempt_host_unless_configured(self):
+        path = self.work / 'runners.json'
+        for jobs, expected in ((8, 8), (2, pr_bot.COMPARE_WORKERS), ('8', pr_bot.COMPARE_WORKERS)):
+            path.write_text(json.dumps({'attempt': 'here', 'hosts': {'here': {'max_parallel': jobs}}}))
+            with mock.patch.dict(os.environ, SR_RUNNERS_CONFIG=str(path)):
+                self.assertEqual(self.bot.record_workers(range(50)), expected)
+                self.assertEqual(self.bot.record_workers(range(3)), 3)
+        with mock.patch.dict(os.environ, SR_RUNNERS_CONFIG=str(path.with_name('none.json'))):
+            self.assertEqual(self.bot.record_workers(range(50)), pr_bot.COMPARE_WORKERS)
+            self.bot.config['compare_workers'] = 2
+            self.assertEqual(self.bot.record_workers(range(50)), 2)
+
     def test_records_are_built_in_batches_and_only_a_missing_one_again_by_itself(self):
         self.refusals = {0x10: 1}
         out, failed = self.build()
