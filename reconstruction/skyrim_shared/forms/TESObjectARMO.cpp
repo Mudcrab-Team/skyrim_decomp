@@ -27,6 +27,10 @@ TESObjectARMO::TESObjectARMO()
 {
 }
 
+TESObjectARMO::~TESObjectARMO()
+{
+}
+
 TESFile* TESObjectARMO::GetDescriptionOwnerFile() const
 {
     return ResolveOwnerFile(templateArmor != nullptr ? templateArmor : this, 0xFFFFFFFFu);
