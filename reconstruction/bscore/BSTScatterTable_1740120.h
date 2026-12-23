@@ -21,6 +21,7 @@ public:
         Entry* next;   // 10
     };
 
+    // Used by the start-up initialisers, which are functions of their own.
     BSTScatterTable_1740120() :
         unk00{ 0 },
         capacity{ 0 },

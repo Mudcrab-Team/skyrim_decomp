@@ -2,9 +2,9 @@
 // Code origin: original reconstruction from the pinned image listing; the append step has the form of the community BSTArray::push_back.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSResource::ID: CRASHLOGGER_PDB(59818@2026.10.24); declared in bsscaleform/BSScaleformManager_1174660.h
-// SoundExtensionID_e3de0, SoundExtension, SoundExtension::SoundExtension, SoundExtensionArray_e3de0, SoundExtensionArray_e3de0::Append, SoundExtensionStorage_e3de0, SoundExtensionStorage_e3de0::GetData, SoundExtensionStorage_e3de0::Capacity, SoundExtensionCount_e3de0, SoundExtensionCount_e3de0::AppendIndex, g_soundExtensions_20cc938: GUESS(low)
+// SoundExtensionID_e3de0, SoundExtensionID_e3de0::SoundExtensionID_e3de0, SoundExtensionID_e3de0::operator=, SoundExtension, SoundExtension::SoundExtension, SoundExtensionArray_e3de0, SoundExtensionArray_e3de0::Append, SoundExtensionStorage_e3de0, SoundExtensionStorage_e3de0::GetData, SoundExtensionStorage_e3de0::Capacity, SoundExtensionCount_e3de0, SoundExtensionCount_e3de0::AppendIndex, g_soundExtensions_20cc938: GUESS(low)
 // SoundExtensionStorage_e3de0::capacity, SoundExtensionStorage_e3de0::heap, SoundExtensionStorage_e3de0::local, SoundExtensionCount_e3de0::size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Adapted bodies: SoundExtensionStorage_e3de0::GetData, from BSTSmallArrayHeapAllocator::GetData in the merged bscore/BSTArray.h.
+// Adapted bodies: SoundExtensionStorage_e3de0::GetData, from BSTSmallArrayHeapAllocator::GetData in the merged bscore/BSTArray.h; SoundExtensionArray_e3de0::Append, from the community BSTArray::push_back.
 #pragma once
 
 #include "../bsscaleform/BSScaleformManager_1174660.h"

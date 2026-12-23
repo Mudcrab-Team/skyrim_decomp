@@ -35,8 +35,8 @@ namespace SkyrimScript
     {
     public:
         ConcreteDelayFunctorFactory() { Function9b2970(Type, this); }
-        ~ConcreteDelayFunctorFactory() override { UnregisterFactory(Type); }  // 00
+        ~ConcreteDelayFunctorFactory() override { UnregisterFactory(Type); }  // 00; used by the teardowns, which are functions of their own
         void Create(BSTSmartPointer<DelayFunctor>& a_functor) override;       // 01
-        std::int32_t GetType() const override { return Type; }                // 02
+        std::int32_t GetType() const override;                                // 02; declared only
     };
 }
