@@ -1,10 +1,10 @@
 // Source exposure: mixed (community headers; a sibling name; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; the names are labelled below. The copy members have the same form as the community ones.
+// Code origin: written from the pinned image listing, except the bodies listed under Adapted bodies; the names are labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSString, _data, _size, _capacity, c_str: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); there an alias of a template, here a plain class
 // Set: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); the name only, which merged headers give to the callee at 0x10d710
 // unk0C, the parameters: GUESS(low)
-// Adapted bodies: none
+// Adapted bodies: BSString::BSString(const BSString&), BSString::operator= and BSString::c_str, treated as adapted, have the form of BSStringT in CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSString.h:102 (MIT), which powerof3/CommonLibSSE@654e55f include/RE/B/BSString.h:102 (GPL-3.0) also carries; nothing was taken from the fork
 #pragma once
 
 #include <cstdint>

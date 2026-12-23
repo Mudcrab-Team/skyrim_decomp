@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x5ad990 BSTArray<Element5ad990,BSScrapArrayAllocator>::Add
 // CI hash: 0x5ad990 ?Add@?$BSTArray@UElement5ad990@@VBSScrapArrayAllocator@@@@QEAAIAEBUElement5ad990@@@Z
-// Adapted bodies: BSTArray::Add from fo4-private@1b765c70 src/BSCore/BSTArray.h:332 (author-permission); the body stands in BSTArray_ce0a20.h
+// Adapted bodies: BSTArray::Add from fo4-private@1b765c70 src/BSCore/BSTArray.h:332 (author-permission); the body stands in BSTArray_ce0a20.h; the copy members of BSString from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSString.h:102 (MIT), which stand in BSString_10d710.h
 #include "BSTArray_5ad990.h"
 
 // The append to a scrap array.

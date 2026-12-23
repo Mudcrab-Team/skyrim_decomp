@@ -9,7 +9,7 @@
 
 #include <cstdint>
 
-// The first part, a class of its own around one string.
+// The first part, a class around one string: the function keeps the address of this part while it copies the string, which a plain string does not need.
 struct Key1118b0
 {
     BSString unk00;  // 00

@@ -8,5 +8,5 @@
 
 #include <cstdint>
 
-// Points to an object whose type is not known; the array only copies the pointer. NOTE: a plain 8-byte number gives the same code.
+// Points to an object whose type is not known; the array only compares and moves the pointer. NOTE: a plain 8-byte number gives the same code.
 class Item309920;

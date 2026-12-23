@@ -7,7 +7,7 @@
       "category": "register-schedule",
       "tried": [
         "the members of reconstruction/bscore/BSTArray_ce0a20.h, which match 80 other functions",
-        "a plain pointer in the first loop, which breaks other copies that match"
+        "a plain pointer in the first loop, which does not match this function and breaks 15 of the 21 matched copies"
       ],
       "still_differs": "the two arrays are kept in swapped saved registers",
       "suspected_cause": "the first loop of the copy is written differently",

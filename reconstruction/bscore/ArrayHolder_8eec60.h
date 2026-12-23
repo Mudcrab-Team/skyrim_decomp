@@ -29,7 +29,8 @@ struct Element8eec60
 };
 static_assert(sizeof(Element8eec60) == 0x20, "the step between two elements");
 
-// A class that holds a heap array. The constructor of the plain array has other code. With the array as a base class the code differs too.
+// A class that holds a heap array. The function builds two objects at the same address, the class and the array in it; a plain array or a base class
+// gives one object less. What follows the array is not known.
 class ArrayHolder_8eec60
 {
 public:

@@ -7,13 +7,15 @@
 // BSTArrayBase::MoveItems, BSTArrayBase::SetAllocSize, BSTArrayBase::QSize, BSTArrayConstIterator, BSTArrayIterator: SYMBOLS(tesv-2013-map)
 // BSTArrayBase::InitialReserve: CRASHLOGGER_PDB(59818@2026.10.24)
 // IAllocatorFunctor, Allocate, Reallocate, Deallocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSTArray::AddUnchecked, BSTArray::AddUnique, BSTArray::InsertAt, BSTArray::Remove, BSTArray::RemoveAll, BSTArray::IndexOf, BSTArray::Reserve, BSTArray::Grow, BSTArray::QItems: GUESS(low)
+// BSTArray::AddUnchecked, BSTArray::AddUnique, BSTArray::InsertAt, BSTArray::Remove, BSTArray::RemoveAll, BSTArray::IndexOf, BSTArray::Reserve, BSTArray::QItems: GUESS(low)
 // BSTArrayBase::InsertUninitialized, BSTSmallArrayHeapAllocatorBase, AllocateBlock, ReallocateBlock, kNoIndex, ConstIterator, Iterator, Functor: GUESS(low)
 // BSTArray::operator[]: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // iSize, iAllocSize, pBuffer, pHeap, pAllocator, pItem, bLocal, cLocal, A2, Size, the parameters and the local variables: GUESS(low)
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:332
+// Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:425
+// Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:427
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:447
-// Adapted bodies: BSTArray::Add(const T&) from fo4-private@1b765c70 src/BSCore/BSTArray.h:332, through the matched bscore/BSTArray_3aa130.h; BSTArray::DestructItems from fo4-private@1b765c70 src/BSCore/BSTArray.h:447, through the matched bscore/BSTArray_5adaf0.h (both author-permission); BSTArray::operator[], treated as adapted, has the form of CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h:469 (MIT), which powerof3/CommonLibSSE@654e55f include/RE/B/BSTArray.h:493 (GPL-3.0) also carries; nothing was taken from the fork
+// Adapted bodies: BSTArray::Add(const T&) from fo4-private@1b765c70 src/BSCore/BSTArray.h:332, through the matched bscore/BSTArray_3aa130.h, and BSTArray::Add() after it; BSTArray::SetSize from fo4-private@1b765c70 src/BSCore/BSTArray.h:425, as the matched bsshader/ShadowSceneNode.h and bsshader/BSShadowLight_Members.cpp have it; both BSTArray::ConstructItems after ConstructDefaultItems from fo4-private@1b765c70 src/BSCore/BSTArray.h:427, through the matched bscore/BSTArray_1272400.h; BSTArray::DestructItems from fo4-private@1b765c70 src/BSCore/BSTArray.h:447, through the matched bscore/BSTArray_5adaf0.h (all author-permission); BSTArray::operator[], treated as adapted, has the form of CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h:469 (MIT), which powerof3/CommonLibSSE@654e55f include/RE/B/BSTArray.h:493 (GPL-3.0) also carries; nothing was taken from the fork
 #pragma once
 
 #include <cstddef>
@@ -383,37 +385,27 @@ public:
         }
     }
 
-    // Builds the elements from the present size up to a_size; there is room for them. A helper of SetSize: the image has the loop
-    // for grown storage out of line and the loop for present storage inline, which two direct calls of ConstructItems do not give.
-    void Grow(std::uint32_t a_size)
-    {
-        const std::uint32_t added = a_size - this->QSize();
-        ConstructItems(this->QSize(), added);
-    }
-
-    // Changes the number of elements; false without memory.
+    // Changes the number of elements; false without memory. The branch for an unchanged size does nothing, as in the matched bodies it follows.
     bool SetSize(std::uint32_t a_size)
     {
         bool ok = true;
         if (a_size == 0) {
             Clear();
-        } else if (a_size == this->QSize()) {
+        } else if (a_size == this->iSize) {
             ok = true;
         } else if (a_size > this->QAllocSize()) {
             if (this->QAllocSize() == 0) {
                 ok = this->Allocate(a_size, sizeof(T));
             } else {
-                ok = this->Reallocate(a_size, this->QSize(), 0, 0, sizeof(T));
+                ok = this->Reallocate(a_size, this->iSize, 0, 0, sizeof(T));
             }
             if (ok) {
-                const std::uint32_t added = a_size - this->QSize();
-                ConstructItems(this->QSize(), added);
+                ConstructItems(this->iSize, a_size - this->iSize);
             }
-        } else if (a_size < this->QSize()) {
-            const std::uint32_t removed = this->QSize() - a_size;
-            DestructItems(a_size, removed);
+        } else if (a_size < this->iSize) {
+            DestructItems(a_size, this->iSize - a_size);
         } else {
-            Grow(a_size);
+            ConstructItems(this->iSize, a_size - this->iSize);
         }
         if (ok) {
             this->iSize = a_size;
