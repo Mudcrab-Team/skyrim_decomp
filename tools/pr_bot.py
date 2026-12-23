@@ -2580,6 +2580,8 @@ class Progress:
         self.posts = {} if posts is None else posts
         self.began = clock()
         self.stopped = threading.Event()
+        self.said = False  # a result has replaced the status comment, and the step line with it
+        self.marker = Path(directory) / f'pr{number}-{head[:12]}.step'  # there while the PR may show a step line
         self.post_lock = threading.RLock()  # held for a whole read and write of the PR's status comment
         self.number, self.head = number, head
         self.path = Path(directory) / f'pr{number}-{head[:12]}.progress.json'
@@ -4020,6 +4022,8 @@ class Bot:
             if activity:
                 body += activity[0]
         self.write_sticky(number, comments, body, create)
+        if live:
+            live.said = True
 
     def pushed_since(self, number, head):
         """Whether the PR's head is another one than `head` (a prefix). False when GitHub does not answer."""
@@ -5861,11 +5865,10 @@ class Bot:
                 if live:
                     live.stop_posting()
                     live.clear()
-                    # From the head's state, not from this attempt: the line may be from one that was killed, or
-                    # whose clearing failed.
-                    shown = State(live.path.parent, pr['number'], pr['headRefOid'])
-                    if self.active_claim and shown.get('step_shown') and self.clear_step(pr['number']):
-                        shown.drop('step_shown')
+                    # The marker may be from an attempt that was killed, or whose clearing failed. After a result
+                    # the line is gone, and a comment read that lags behind would put the old text back.
+                    if self.active_claim and live.marker.exists() and (live.said or self.clear_step(pr['number'])):
+                        live.marker.unlink(missing_ok=True)
         except Rejected as exc:
             if not self.dry_run:
                 if exc.text:
@@ -6028,7 +6031,10 @@ class Bot:
         if settled(state, pr, self.code_sha, leak_policy, is_newer=self.code_is_newer):
             return state.data
         def post(entry):
-            state.set('step_shown', True)  # first: a bot killed during the post must still find the line later
+            # First: a bot killed during the post must still find the line later. Not in the state file, which
+            # `probe_hash_run` also writes from a copy of its own.
+            progress.marker.parent.mkdir(parents=True, exist_ok=True)
+            progress.marker.touch()
             self.note_step(entry)
         live = not self.dry_run and self.active_claim
         progress = self.progress_by_tag[f'{number}-{head[:8]}'] = Progress(
@@ -8555,6 +8561,13 @@ def pollable(prs, maintainers, *, include_inactive=False):
     return [pr for pr in prs if eligible(pr)]
 
 
+def own_pr(bot, pr):
+    """True for a PR its own operator opened: another maintainer's bot takes it, so that nobody's bot accepts its
+    operator's work. SR_BOT_OWN_PRS=1 turns this off, for a repository with a single bot."""
+    return (bool(bot.login) and os.environ.get('SR_BOT_OWN_PRS', '').strip() != '1'
+            and pr_claims.login(pr.get('author')) == bot.login.casefold())
+
+
 def idle_on_failure(bot, pr, state, now):
     """True when the bot holds this head but is doing nothing with it: blocked by the breaker, or waiting out the
     backoff after repeated identical host failures (#3048).
@@ -8579,7 +8592,7 @@ def release_idle_claims(bot, prs, directory, inflight, leak_policy, gh, now=None
     nothing from the bot until the author pushes, so its claim only eats into the operator's cap and starves
     intake of PRs that do need work. The author's push makes the head unsettled and the normal path claims it
     again. A head blocked by the breaker, or backing off after repeated identical failures (`idle_on_failure`),
-    is given back too, so another bot host can try it. Returns the released PR numbers; a gh failure stops the
+    is given back too, so another bot host can try it, and so is the operator's own PR (`own_pr`). Returns the released PR numbers; a gh failure stops the
     pass and backs the bot off.
     """
     released = []
@@ -8592,7 +8605,8 @@ def release_idle_claims(bot, prs, directory, inflight, leak_policy, gh, now=None
             continue
         state = State(directory, number, pr['headRefOid'])
         is_newer = getattr(bot, 'code_is_newer', None)
-        if state.get('merged') or not (settled(state, pr, bot.code_sha, leak_policy, is_newer=is_newer)
+        if state.get('merged') or not (own_pr(bot, pr)
+                                       or settled(state, pr, bot.code_sha, leak_policy, is_newer=is_newer)
                                        or bot.already_rejected(pr) or idle_on_failure(bot, pr, state, now)):
             continue
         try:
@@ -9282,6 +9296,7 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
     watch_job, watched = None, None
     board_job = None
     reported, listings = time.time(), 0
+    own_said = []  # the operator's own PRs already named in the log
     gh = gh or GhBackoff()
     slots = queue.Queue()
     for index in range(workers):
@@ -9420,6 +9435,11 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
             try:
                 mark_owner_reconstruction(bot, prs, reconstruction_heads)
                 candidates = outside_first(pollable(prs, bot.maintainers), bot.maintainers)
+                own = [pr['number'] for pr in candidates if own_pr(bot, pr)]
+                candidates = [pr for pr in candidates if pr['number'] not in own]
+                if own != own_said:
+                    own_said = own
+                    print(f'{stamp()} poll: left to another bot: {len(own)} PR(s) by {bot.login}', flush=True)
                 leak_policy = bot.leak_policy
             except GhFailure as exc:
                 delay = gh.failed(exc)

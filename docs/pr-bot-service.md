@@ -157,6 +157,12 @@ cause. A failed call is classified from its own message (rate limit, secondary l
 client error) and the shared backoff follows the cause: seconds for a blip, minutes for an abuse limit, the reset
 time for an exhausted quota. A held self-review is looked at again only when its PR changes.
 
+### Your own PRs
+
+A bot leaves the PRs its own operator opened (the account it runs under) to another maintainer's bot, and gives back a
+claim it already holds on one. They therefore wait while no other bot runs. Set `SR_BOT_OWN_PRS=1` in `[extra_env]` to
+let the bot take them, for example in a repository with one bot. Naming a PR by number on the command line still works.
+
 ### Status board
 
 Every running bot keeps one comment on [the board issue](https://github.com/Mudcrab-Team/skyrim_decomp/issues/3534)

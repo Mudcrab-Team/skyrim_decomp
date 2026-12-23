@@ -1,9 +1,11 @@
 """A PR that waits on its author gives its claim back, so the operator's claim cap stays free for PRs that need work."""
+import os
 from pathlib import Path
 import sys
 import tempfile
 import types
 import unittest
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
@@ -65,6 +67,16 @@ class ReleaseIdleClaims(unittest.TestCase):
         pr_bot.State(self.dir, 4, prs[3]['headRefOid'])  # a PR the bot has not finished keeps its claim
         self.assertEqual(self.run_pass(prs), [1, 2, 3])
         self.assertEqual(self.claims.released, [1, 2, 3])
+
+    def test_the_operators_own_pr_is_given_back_unless_the_bot_may_take_it(self):
+        pr = dict(listing(21), author={'login': LOGIN.upper()})
+        merged = dict(listing(22), author={'login': LOGIN})
+        pr_bot.State(self.dir, 22, merged['headRefOid']).set('merged', True)
+        other = dict(listing(23), author={'login': 'someone'})
+        self.assertEqual(self.run_pass([pr], inflight=[21]), [])
+        with mock.patch.dict(os.environ, {'SR_BOT_OWN_PRS': '1'}):
+            self.assertEqual(self.run_pass([pr]), [])
+        self.assertEqual(self.run_pass([pr, merged, other]), [21])
 
     def test_a_pr_the_bot_is_working_on_keeps_its_claim(self):
         pr = listing(7, mergeable='CONFLICTING')
