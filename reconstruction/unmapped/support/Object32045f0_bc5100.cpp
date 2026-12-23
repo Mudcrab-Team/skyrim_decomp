@@ -11,8 +11,8 @@
 void Functionbc5100()
 {
     void* value;
-    HelperECE880(g_id32678bc, &value);
-    HelperECE880(g_id32678cc, &value);
+    FunctionECE880(g_id32678bc, value);
+    FunctionECE880(g_id32678cc, value);
     g_object32045f0->Functionbc7f40(true);
     if (g_object32045f0) {
         g_object32045f0->Release00(0);

@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; the included MessageHandler_fdca20.h takes sibling game-code names and body and community headers).
 // Code origin: original reconstruction from the pinned image listing; the append step is the template in the included header.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x125d530 Owner125d530::AddId
 // CI hash: 0x125d530 ?AddId@Owner125d530@@QEAAXI@Z

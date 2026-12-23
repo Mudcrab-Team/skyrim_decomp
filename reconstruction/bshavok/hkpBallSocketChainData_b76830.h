@@ -1,4 +1,4 @@
-// Source exposure: mixed (the executable's run-time type information; the pinned image listing; community declarations through the included shared headers).
+// Source exposure: mixed (the executable's run-time type information; CrashLogger PDB names; the pinned image listing; community declarations through the included shared headers).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpBallSocketChainData_b76830, hkpStiffSpringChainData_b77c70, hkpPoweredChainData_c35580, hkpConstraintChainData_b76830, hkpConstraintData_b76830: EXE_RTTI STANDIN; hkpBallSocketChainData, hkpStiffSpringChainData, hkpPoweredChainData, hkpConstraintChainData and hkpConstraintData in the image

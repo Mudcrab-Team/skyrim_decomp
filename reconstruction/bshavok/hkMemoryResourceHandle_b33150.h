@@ -1,7 +1,7 @@
 // Source exposure: mixed (the executable's run-time type information; the pinned image listing; community declarations through the included shared headers).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// hkMemoryResourceHandle: EXE_RTTI; the function is entry 0C of its table
+// hkMemoryResourceHandle: EXE_RTTI; the function is entry 0C of its table, and this partial view leaves out the entries before it
 // hkMemoryResourceHandle::ClearLinks, hkMemoryResourceHandle::unk10, hkMemoryResourceHandle::unk18, hkMemoryResourceHandle::links: GUESS(low)
 // LinkOwner_ca2420, LinkOwner_ca2420::ClearLinks, LinkOwner_ca2420::links, Link_b33150, first, second: GUESS(low) STANDIN
 // Text_aa77d0, Text_aa77d0::unk00: GUESS(low) STANDIN; a member destroyed out of line, only its first word is declared
@@ -10,7 +10,7 @@
 #include <cstddef>
 #include <cstdint>
 
-#include "bshavok/hkpConvexPieceStreamData_b8d9d0.h"
+#include "bshavok/OwnedHeapArray_b8d9d0.h"
 
 // A text member that is destroyed out of line.
 class Text_aa77d0
@@ -32,7 +32,7 @@ static_assert(sizeof(Link_b33150) == 0x10, "Link_b33150 size");
 class hkMemoryResourceHandle : public hkReferencedObjectInlineView
 {
 public:
-    virtual void ClearLinks();  // compared: 0xb33150
+    virtual void ClearLinks();  // compared: 0xb33150; entry 0C, the earlier ones are not declared
 
     std::uint64_t        unk10;  // 10
     std::uint64_t        unk18;  // 18

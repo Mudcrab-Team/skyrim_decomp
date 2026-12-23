@@ -4,7 +4,7 @@
 // UI_SettingRow1604c00, ToggleMusic: GUESS(low) STANDIN; a settings row whose class is not identified
 // UI_Label, SetText, SettingValue, flag, bits, SendSetting, Localise, label: GUESS(low) STANDIN
 // g_musicOn, g_musicOnKey, g_musicOffKey: GUESS(low); the setting, and the translation keys for switching it on and off
-// a_text, a_setting, a_value, a_key, unk00: GUESS(low)
+// kMusicSetting, a_text, a_setting, a_value, a_key, unk00: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -22,6 +22,9 @@ union SettingValue
     bool flag;
     std::uint64_t bits;
 };
+
+// guess: the number of the music setting
+static const std::int32_t kMusicSetting = 0x23;
 
 void SendSetting(std::int32_t a_setting, SettingValue a_value);  // callee at 0x15c1cc0
 const char* Localise(const char* a_key);                         // callee at 0x15c0f90

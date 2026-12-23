@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names; FO4 PDB layout consulted for context only, through IExplosionFactory_7e35d0.h).
-// Code origin: original reconstruction from the pinned image listing. Stamped as a twin of matched 0xa54d80 (unmapped/support/Owner_a54d80), with the callee and the constant of this function.
+// Code origin: adapted from the merged twin unmapped/support/Owner_a54d80, with the callee and the constant of this function from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // ConcreteExplosionFactory, ChainExplosion: EXE_RTTI
 // Kind: GUESS(low); the base class is IExplosionFactory in the type information, here under the placeholder of its matched destructor

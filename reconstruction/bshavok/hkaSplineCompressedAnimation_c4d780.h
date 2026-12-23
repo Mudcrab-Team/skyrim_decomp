@@ -1,6 +1,6 @@
-// Source exposure: mixed (CrashLogger PDB names and layouts; the pinned image listing; community declarations through the included shared headers).
+// Source exposure: mixed (CrashLogger PDB names and layouts; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // hkaSplineCompressedAnimation_c4d780, frameDuration: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; hkaSplineCompressedAnimation in the PDB, of which only this field is named here
 // hkVector4f_c4d780, quad: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; hkVector4 in the PDB, as one SIMD value
 // unk00, Functionc4d780, Functionc4d800, Functionc4d910, AlignCursor, g_default325a8b0, g_default325a8d0: GUESS(low) STANDIN

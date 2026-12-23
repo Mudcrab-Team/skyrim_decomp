@@ -1,7 +1,7 @@
 // Source exposure: mixed (pinned image and community function boundaries, through the included header).
 // Code origin: original reconstruction written from the pinned image listing; the merged twin at 0x1409770 has the same steps.
 // SPDX-License-Identifier: CC0-1.0
-// ErrorText14097e0, SetConversionError, a_key, Clear, unk00, length, text, gText1b10770, gText1b588fc: GUESS(low) STANDIN; guess: the image's bnet::impl::FixedString
+// ErrorText14097e0, SetConversionError, a_key, Clear, unk00, length, text, gText1b10770, gText1b588fc: GUESS(low) STANDIN; the class is not identified
 // NullCheckedLogForwarders, Wrap1328a50, Forward_128baf0, StrLen_128eb90: GUESS(low) STANDIN; declared in the included header
 #pragma once
 

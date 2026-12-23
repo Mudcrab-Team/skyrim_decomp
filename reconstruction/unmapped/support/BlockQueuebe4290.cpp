@@ -9,5 +9,6 @@
 // Adapted bodies: none.
 #include "BlockQueuebe4290.h"
 
+// The two queues the image has this function for; the body is in the template.
 template Itembe4290* BlockQueuebe4290<Itembe4290, 32>::PushBack();
 template Item14ae8d0* BlockQueuebe4290<Item14ae8d0, 1>::PushBack();

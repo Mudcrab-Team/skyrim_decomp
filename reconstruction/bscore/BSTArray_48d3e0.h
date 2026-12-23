@@ -2,9 +2,9 @@
 // Code origin: the resize follows the matched 0x772ef0 (reconstruction/unmapped/support/FreeFunction_772ef0.cpp); checked against the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:427 and :447
-// BSTArray, BSTArrayHeapAllocator, ConstructDefaultItems, DestructItems, QBuffer: SIBLING(fo4-private@1b765c70, author-permission) STANDIN; declarations
+// BSTArray, BSTArrayHeapAllocator, SetSize, ConstructDefaultItems, DestructItems, QBuffer: SIBLING(fo4-private@1b765c70, author-permission) STANDIN; declarations
 // BSScrapArrayAllocator, BSScrapArrayAllocator::Allocate: CRASHLOGGER_PDB(59818@2026.10.24)
-// Resize, ConstructInPlace, BSTArrayBase, Allocate, Reallocate, QAllocSize, pBuffer, iAllocSize, iSize, allocator, a_newSize, a_start, a_count, a_itemSize, a_newCount, a_oldCount, a_copyFrom, a_copyCount, a_other: GUESS(low)
+// ConstructInPlace, BSTArrayBase, Allocate, Reallocate, QAllocSize, pBuffer, iAllocSize, iSize, allocator, a_newSize, a_start, a_count, a_itemSize, a_newCount, a_oldCount, a_copyFrom, a_copyCount, a_other: GUESS(low)
 // Element48d3e0, Element6443a0, Element7b6bb0, Element8581a0, Element8e87c0, Element1574110, Item1218480, Vector8581a0, Part8e87c0, g_startVector, value, count, object, first, second, third, fourth, x, y, z, position, parts, unk00, unk08: GUESS(low) STANDIN; only the sizes and the cleared fields are known
 #pragma once
 
@@ -59,7 +59,7 @@ class BSTArray : public A, public BSTArrayBase
 {
 public:
     // Gives the array a_newSize items. Returns false, leaving the size alone, only when the storage could not grow.
-    bool Resize(std::uint32_t a_newSize);
+    bool SetSize(std::uint32_t a_newSize);
 
     // Default-constructs a_count items from a_start on; compiled on its own for every kind of item.
     void ConstructDefaultItems(std::uint32_t a_start, std::uint32_t a_count);
@@ -80,7 +80,7 @@ private:
 };
 
 template <class T, class A>
-bool BSTArray<T, A>::Resize(std::uint32_t a_newSize)
+bool BSTArray<T, A>::SetSize(std::uint32_t a_newSize)
 {
     bool ok = true;
     if (a_newSize != 0) {

@@ -1,4 +1,4 @@
-// Source exposure: mixed (the executable's run-time type information; the pinned image listing; CrashLogger PDB names; community headers).
+// Source exposure: mixed (the executable's run-time type information; the pinned image listing; community headers).
 // Code origin: adapted from the merged unit unmapped/support/Function_44d640.cpp; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json

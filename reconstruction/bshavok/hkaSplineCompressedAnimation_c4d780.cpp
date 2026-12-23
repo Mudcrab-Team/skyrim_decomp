@@ -1,6 +1,6 @@
-// Source exposure: mixed (CrashLogger PDB names and layouts; the pinned image listing; community declarations through the included shared headers).
+// Source exposure: mixed (CrashLogger PDB names and layouts; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-root-includes.json
 // 0xc4d780 hkaSplineCompressedAnimation_c4d780::Functionc4d780
 // CI hash: 0xc4d780 ?Functionc4d780@hkaSplineCompressedAnimation_c4d780@@QEBAXMEEHAEAPEBEAEAUhkVector4f_c4d780@@@Z

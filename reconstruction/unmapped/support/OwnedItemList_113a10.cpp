@@ -18,7 +18,8 @@ OwnedItemList_113a10<Item>::~OwnedItemList_113a10()
     }
 }
 
-// Deletes the list with its items and returns the address it had. No caller of it is known.
+// Deletes the list with its items and returns the address it had. No caller of it is known;
+// guess: a deleting destructor that the compiler wrote for one fixed way of deleting.
 OwnedItemList_113a10<Item_113a10>* DeleteItemList_113a10(OwnedItemList_113a10<Item_113a10>* a_list)
 {
     a_list->~OwnedItemList_113a10();
@@ -26,7 +27,8 @@ OwnedItemList_113a10<Item_113a10>* DeleteItemList_113a10(OwnedItemList_113a10<It
     return a_list;
 }
 
-// Deletes the list with its items and returns the address it had. No caller of it is known.
+// Deletes the list with its items and returns the address it had. No caller of it is known;
+// guess: a deleting destructor that the compiler wrote for one fixed way of deleting.
 OwnedItemList_113a10<Item_1281d0>* DeleteItemList_1281d0(OwnedItemList_113a10<Item_1281d0>* a_list)
 {
     a_list->~OwnedItemList_113a10();

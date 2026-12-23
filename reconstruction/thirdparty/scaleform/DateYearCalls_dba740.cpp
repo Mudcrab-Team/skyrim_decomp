@@ -12,12 +12,12 @@
 // CI hash: 0xdbbdb0 ?SetGmtShortYear@DateYearCalls@@SAXAEBVScriptCalld86bf0@@@Z
 // 0xdbb5d0 DateYearCalls::GetGmtShortYear
 // CI hash: 0xdbb5d0 ?GetGmtShortYear@DateYearCalls@@SAXAEBVScriptCalld86bf0@@@Z
-// IsLeapYeardbd660, DaysBeforeYear, a_year: GUESS(low); the first is this unit's own copy of the function at 0xdbd660
-// Adapted bodies: IsLeapYeardbd660 follows reconstruction/unmapped/support/FreeFunction_dbd660.cpp.
+// IsLeapYear_dbd660, DaysBeforeYear, a_year: GUESS(low); the first is the function at 0xdbd660, inline here because its callers rely on its body
+// Adapted bodies: IsLeapYear_dbd660 follows Functiondbd660 from this repository (unmapped/support/FreeFunction_dbd660.cpp, CC0-1.0).
 #include "DateYearCalls_dba740.h"
 
 // Tells whether a year has a leap day.
-static bool IsLeapYeardbd660(std::int32_t a_year)
+static inline bool IsLeapYear_dbd660(std::int32_t a_year)
 {
     return (a_year % 4 == 0) && ((a_year % 100 != 0) || (a_year % 400 == 0));
 }
@@ -40,8 +40,8 @@ void DateYearCalls::SetLocalYear(const ScriptCalld86bf0& a_call)
     if (a_call.argCount >= 1) {
         const std::int32_t year = static_cast<std::int32_t>(a_call.Arg_d0c7f0(0)->ToNumber_d0e090(a_call.env));
         if (date->localDayOfYear >= kLeapDay) {
-            date->localDayOfYear -= IsLeapYeardbd660(date->localYear);
-            date->localDayOfYear += IsLeapYeardbd660(year);
+            date->localDayOfYear -= IsLeapYear_dbd660(date->localYear);
+            date->localDayOfYear += IsLeapYear_dbd660(year);
         }
         date->localYear = year;
         date->localTime = (date->localDayOfYear + DaysBeforeYear(year)) * kMsPerDay + date->localTimeOfDay;
@@ -64,8 +64,8 @@ void DateYearCalls::SetLocalShortYear(const ScriptCalld86bf0& a_call)
             year += kFirstShortYear;
         }
         if (date->localDayOfYear >= kLeapDay) {
-            date->localDayOfYear -= IsLeapYeardbd660(date->localYear);
-            date->localDayOfYear += IsLeapYeardbd660(year);
+            date->localDayOfYear -= IsLeapYear_dbd660(date->localYear);
+            date->localDayOfYear += IsLeapYear_dbd660(year);
         }
         date->localYear = year;
         date->localTime = (date->localDayOfYear + DaysBeforeYear(year)) * kMsPerDay + date->localTimeOfDay;
@@ -85,8 +85,8 @@ void DateYearCalls::SetGmtYear(const ScriptCalld86bf0& a_call)
     if (a_call.argCount >= 1) {
         const std::int32_t year = static_cast<std::int32_t>(a_call.Arg_d0c7f0(0)->ToNumber_d0e090(a_call.env));
         if (date->gmtDayOfYear >= kLeapDay) {
-            date->gmtDayOfYear -= IsLeapYeardbd660(date->gmtYear);
-            date->gmtDayOfYear += IsLeapYeardbd660(year);
+            date->gmtDayOfYear -= IsLeapYear_dbd660(date->gmtYear);
+            date->gmtDayOfYear += IsLeapYear_dbd660(year);
         }
         date->gmtYear = year;
         date->gmtTime = (date->gmtDayOfYear + DaysBeforeYear(year)) * kMsPerDay + date->gmtTimeOfDay;
@@ -109,8 +109,8 @@ void DateYearCalls::SetGmtShortYear(const ScriptCalld86bf0& a_call)
             year += kFirstShortYear;
         }
         if (date->gmtDayOfYear >= kLeapDay) {
-            date->gmtDayOfYear -= IsLeapYeardbd660(date->gmtYear);
-            date->gmtDayOfYear += IsLeapYeardbd660(year);
+            date->gmtDayOfYear -= IsLeapYear_dbd660(date->gmtYear);
+            date->gmtDayOfYear += IsLeapYear_dbd660(year);
         }
         date->gmtYear = year;
         date->gmtTime = (date->gmtDayOfYear + DaysBeforeYear(year)) * kMsPerDay + date->gmtTimeOfDay;

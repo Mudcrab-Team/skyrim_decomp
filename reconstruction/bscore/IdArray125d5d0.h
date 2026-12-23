@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; the included MessageHandler_fdca20.h takes sibling game-code names and body and community headers).
 // Code origin: original reconstruction from the pinned image listing; the append step is the template in the included header.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // IdArray125d5d0, Owner125d530, Owner125de30, Owner1276350, Owner12983c0, Data, begin, end, ids, AddId, RemoveId, a_id, unk000: GUESS(low) STANDIN; the owner classes are not known, and that the values are ids is a guess
 // BSTArray, BSTArrayBase, BSTArrayHeapAllocator, Add, RemoveAt, iSize, pBuffer: declared and labelled in the included header
 #pragma once

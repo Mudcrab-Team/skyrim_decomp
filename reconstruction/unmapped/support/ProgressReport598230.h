@@ -28,7 +28,7 @@ extern std::uint32_t g_lastPercent3210fbc;            // data at 0x3210fbc
 void Report597ee0(std::uint32_t a_code, std::uint32_t a_percent);  // callee at 0x597ee0
 void Report598760(std::uint32_t a_code, std::uint32_t a_percent);  // callee at 0x598760
 
-// Reports the progress of two pieces of work, each only when its percentage has changed.
+// Reports the progress of two pieces of work, each unless its percentage has gone down.
 class ProgressReport598230
 {
 public:

@@ -21,9 +21,8 @@ public:
     bool  isReady;  // 10
 };
 
-// The second base: an interface without data.
-// novtable: guess: an abstract interface; the three constructors never give it a table of its own first.
-class __declspec(novtable) TextSourced6fef0
+// An interface without data; the compiler places it before the base that has no virtual functions.
+class TextSourced6fef0
 {
 public:
     virtual void Slot01() = 0;
@@ -48,7 +47,7 @@ struct NumberFormatd6fef0
 };
 
 // A number that is turned into text from the last digit to the first.
-class NumberTextd6fef0 : public TextPartd6fef0, public TextSourced6fef0, public NumberFormatd6fef0
+class NumberTextd6fef0 : public TextPartd6fef0, public NumberFormatd6fef0, public TextSourced6fef0
 {
 public:
     static constexpr std::uint32_t kDefaultBase = 10;

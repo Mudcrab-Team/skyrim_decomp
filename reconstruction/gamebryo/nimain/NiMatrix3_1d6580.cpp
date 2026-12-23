@@ -1,6 +1,6 @@
 // Source exposure: binary-analysis
 // Code origin: original reconstruction from the pinned image listing
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x1d6580 NiMatrix3::operator*
 // CI hash: 0x1d6580 ??DNiMatrix3@@QEBA?AU0@AEBU0@@Z

@@ -1,6 +1,6 @@
-// Source exposure: mixed (CrashLogger PDB names and layouts; the pinned image listing; community declarations through the included shared headers).
+// Source exposure: mixed (CrashLogger PDB names and layouts; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // MoppCode_b8e250, info, data, dataSize, capacityAndFlags: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; hkpMoppCode in the PDB. That the functions take one is a guess from the fields they use
 // hkVector4f_b8e250, quad: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; hkVector4 in the PDB, as one SIMD value
 // setZero, setAll, setXYZ, a_value, a_xyz: GUESS(low)
@@ -18,19 +18,19 @@ struct hkVector4f_b8e250
     // Clears all four parts.
     void setZero()
     {
-        quad = _mm_setzero_ps();  // whole vector at once, as Havok does
+        quad = _mm_setzero_ps();  // whole vector at once
     }
 
     // Stores one number in all four parts.
     void setAll(float a_value)
     {
-        quad = _mm_set1_ps(a_value);  // whole vector at once, as Havok does
+        quad = _mm_set1_ps(a_value);  // whole vector at once
     }
 
     // Replaces the first three parts and keeps the last one.
     void setXYZ(__m128 a_xyz)
     {
-        // whole vector at once, as Havok does
+        // whole vector at once
         quad = _mm_shuffle_ps(a_xyz, _mm_unpackhi_ps(a_xyz, quad), _MM_SHUFFLE(3, 0, 1, 0));
     }
 

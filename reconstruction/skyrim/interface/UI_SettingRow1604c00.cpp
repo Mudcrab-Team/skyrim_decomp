@@ -15,6 +15,6 @@ void UI_SettingRow1604c00::ToggleMusic()
     if (!g_musicOn) {
         value.flag = true;
     }
-    SendSetting(0x23, value);
+    SendSetting(kMusicSetting, value);
     label->SetText(Localise(!g_musicOn ? g_musicOnKey : g_musicOffKey));
 }

@@ -1,4 +1,4 @@
-// Source exposure: mixed (the executable's run-time type information; the pinned image listing; CrashLogger PDB names; community headers).
+// Source exposure: mixed (the executable's run-time type information; the pinned image listing; community headers).
 // Code origin: adapted from the merged unit unmapped/support/Function_44d640.cpp, whose body both members repeat before they go on to the value; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSNamedPackageData, BGSPackageDataBasicTemplate, BGSPackageDataPointerTemplate, IAITarget, IPackageDataAIWorldLocationHandle, IAIWorldLocationHandle, IPackageData, BSPointerHandle, BSUntypedPointerHandle, TESObjectREFR, PackageLocation, BSFixedString, kPackageDataRefTypeName, kPackageDataLocationTypeName: EXE_RTTI; the bases, their offsets and the template arguments follow the RTTI of the vftables that hold 0x44ef20 and 0x44f490

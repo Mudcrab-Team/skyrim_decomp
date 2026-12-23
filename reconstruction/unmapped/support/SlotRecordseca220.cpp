@@ -9,5 +9,6 @@
 // Adapted bodies: none.
 #include "SlotRecordseca220.h"
 
+// The two record lists the image has this destructor for; the body is in the template.
 template SlotRecordseca220<Objed7840>::~SlotRecordseca220();
 template SlotRecordseca220<Objed78a0>::~SlotRecordseca220();

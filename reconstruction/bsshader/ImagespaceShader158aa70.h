@@ -1,4 +1,4 @@
-// Source exposure: mixed (binary-analysis of the pinned image listing; community headers).
+// Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // ImagespaceShader158aa70, ImagespaceShader158aea0, SetConstants: GUESS(low) STANDIN; two shaders whose classes are not identified

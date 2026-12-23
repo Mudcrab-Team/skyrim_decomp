@@ -43,11 +43,11 @@ std::uint8_t MarkerReader5a3110<Stream>::ReadMarker()
         return pending;
     }
     std::uint8_t next = ReadStreamByte(stream);
-    if (next != 0xFF) {
+    if (next != kNoMarker) {
         return kNoMarker;
     }
     // any number of fill bytes may stand before the marker
-    while (next == 0xFF) {
+    while (next == kNoMarker) {
         next = ReadStreamByte(stream);
     }
     return next;

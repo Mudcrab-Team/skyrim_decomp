@@ -8,7 +8,7 @@
 #include "StorageOwner_13c7e0.h"
 
 // Destroys the owner in place, which releases the storage of the item list, and hands the owner's storage back without
-// freeing it. No caller of it is known.
+// freeing it. No caller of it is known; guess: a deleting destructor that the compiler wrote for one fixed way of deleting.
 StorageOwner_13c7e0* DestroyStorageOwner_13c7e0(StorageOwner_13c7e0* a_owner)
 {
     a_owner->~StorageOwner_13c7e0();

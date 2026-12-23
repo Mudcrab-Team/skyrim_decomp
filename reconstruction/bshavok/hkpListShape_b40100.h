@@ -1,4 +1,4 @@
-// Source exposure: mixed (the executable's run-time type information; the pinned image listing; community declarations through the included shared headers).
+// Source exposure: mixed (the executable's run-time type information; CrashLogger PDB names; the pinned image listing; community declarations through the included shared headers).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpListShape, hkpConvexListShape: EXE_RTTI; class names as the image's type descriptors give them
@@ -12,7 +12,7 @@
 #include <cstdint>
 
 #include "bshavok/hkPackedNiTriStripsShape_10864c0.h"
-#include "bshavok/hkpConvexPieceStreamData_b8d9d0.h"
+#include "bshavok/OwnedHeapArray_b8d9d0.h"
 
 // A child shape; the list holds one reference to it.
 class ListedShape_aa2770

@@ -4,7 +4,7 @@
 // StringKeyEntry, StringKey, StringKey::~StringKey, key, node, value: GUESS(low) STANDIN; the names of the two parts of an entry
 // Valued120c0, Valued3f290, Valued3f290::~Valued3f290, unk00, unk08: GUESS(low) STANDIN; only the sizes of the values are known
 // GASStringNode: declared and labelled in ASConstString_d36040.h
-// GASValue: declared and labelled in GFxSprite_d62970.h
+// GASValue: declared and labelled in GASValue_d0be30.h
 // Adapted bodies: none in this header.
 #pragma once
 

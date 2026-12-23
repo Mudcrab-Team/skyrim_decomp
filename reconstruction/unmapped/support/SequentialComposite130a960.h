@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (names from the included headers; the pinned image listing).
 // Code origin: original reconstruction written from the pinned image listing; the jobs and their slots follow PrimaryBase130a390 and CompositeBase130a390 in the merged Object130a390.h, which has the shared members without their atomic types.
 // SPDX-License-Identifier: CC0-1.0
 // Job130a960, JobAdder130a960, ChildArray130a960, JobComposite130a960, SequentialComposite130a960, Buffer, SingleBuffer130a960, OtherBuffer13b6a60, T, Room, begin, end, front, heap, count, room, children, UpdateChild, a_child, Slot00, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, a_error, error, started, stopped: GUESS(low) STANDIN; the classes are not identified

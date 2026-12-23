@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the merged header FreeFunction_5f3e70.h).
+// Source exposure: mixed (the pinned image listing; the merged header FreeFunction_5f3e70.h; FNV and Fallout 3 sibling decompilations, named by the origin check only).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/o2-fpfast-reconstruction.json

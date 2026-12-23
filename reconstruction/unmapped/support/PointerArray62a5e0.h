@@ -11,8 +11,7 @@
 class Item62a5e0
 {
 public:
-    ~Item62a5e0();                                                 // destructor at 0x614570
-    static void operator delete(void* a_item, std::size_t a_size);  // sized delete at 0x15a743c
+    ~Item62a5e0();  // destructor at 0x614570
 
     std::uint64_t unk00[15];  // 00
 };
@@ -22,8 +21,7 @@ static_assert(sizeof(Item62a5e0) == 0x78, "Item62a5e0 size");
 class Item3db6b0
 {
 public:
-    ~Item3db6b0();                                                 // destructor at 0x398e80
-    static void operator delete(void* a_item, std::size_t a_size);  // sized delete at 0x15a743c
+    ~Item3db6b0();  // destructor at 0x398e80
 
     std::uint64_t unk00[8];  // 00
 };

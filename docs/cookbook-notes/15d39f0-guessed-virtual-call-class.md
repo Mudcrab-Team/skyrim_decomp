@@ -16,6 +16,7 @@ expanded in place; otherwise the normal virtual call follows. Nothing in the beh
 branches do the same work, so it is not something the source says.
 
 ## Spellings tried that did not help
+No source for the function itself was compiled; these are builds of a small separate program.
 - A small separate test program with a virtual call through a base pointer, built with the project's recipes: always the
   plain virtual call.
 - The compiler option for guessed virtual calls alone: no change.

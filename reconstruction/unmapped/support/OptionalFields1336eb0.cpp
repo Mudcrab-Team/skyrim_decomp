@@ -9,9 +9,8 @@
 // Adapted bodies: none.
 #include "OptionalFields1336eb0.h"
 
-// Emission helper, not compared: it makes the compiler write the implicit destructors of the two records.
-void EndFields1336eb0(OptionalFields1336eb0& a_fields, OptionalFields1336bb0& a_moreFields)
-{
-    a_fields.~OptionalFields1336eb0();
-    a_moreFields.~OptionalFields1336bb0();
-}
+// Forgets the five values, last one first.
+OptionalFields1336eb0::~OptionalFields1336eb0() = default;
+
+// Forgets the large value and then the other five.
+OptionalFields1336bb0::~OptionalFields1336bb0() = default;

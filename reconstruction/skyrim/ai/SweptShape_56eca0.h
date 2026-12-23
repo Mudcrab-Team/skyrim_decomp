@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; Fallout 4 PDB names; the pinned image listing; sibling symbol-file names).
+// Source exposure: mixed (community headers; Fallout 4 PDB names; the pinned image listing; sibling symbol-file names; FNV and Fallout 3 sibling decompilations, named by the origin check only).
 // Code origin: original reconstruction from the pinned image listing; the shape types are declared as in the merged unit skyrim/ai/SweptShape_56b580.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CombatMathUtilities, CheckIntersection, Shape, LineSegment, Capsule, Cone, SweptShape: SYMBOLS(fo4-pdb); that two swept shapes are tested by an overload of CheckIntersection is a guess

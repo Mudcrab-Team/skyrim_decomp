@@ -1,6 +1,6 @@
 // Source exposure: mixed (the executable's run-time type information; community headers; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // UI_Text: EXE_RTTI
 // UI_Text::SetString, SetSize, SetAlignment, SetBounds, rendered, size, alignment: GUESS(low)
 // UI_Page1624330, UI_Page16262c0, SetUpText: GUESS(low) STANDIN; two pages whose classes are not identified
