@@ -2307,7 +2307,9 @@ def cmd_setup(ctx, args):
         import contrib_decompiler
         decompiler = contrib_decompiler.recommended_setup(ctx, args.no_install)
         detail = (decompiler.get('reason', f'decompiler {decompiler["state"]}; see the private decompiler logs')
-                  + f'; run {ctx.cli} --yes setup later to retry'
+                  + '; you can match without it: `start` still gives the machine code ('
+                  + ('listing.txt' if find_objdump(ctx) else 'bytes.txt; install LLVM for the readable listing.txt')
+                  + f') and `compare` checks your draft; run {ctx.cli} --yes setup later to retry'
                   if decompiler['state'] in ('skipped', 'failed') else
                   f'private background analysis; rerun {ctx.cli} setup --no-self-test for progress')
         step('decompiler', decompiler['state'], detail)
