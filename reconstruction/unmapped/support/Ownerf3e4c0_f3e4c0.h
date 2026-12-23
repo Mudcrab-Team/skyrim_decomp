@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // Ownerf3e4c0, Create, a_radius, a_center, kInitialRadius, a_size, object: GUESS(low)
-// MemoryManager, Instance, Allocate: SYMBOLS(fo4-pdb); from bscore/MemoryManager.h, labelled there
+// MemoryManager, Instance, Allocate: from bscore/MemoryManager.h, labelled there
 // SphereCtorLeaff3bec0, SphereCtorPoint, SphereCtorPayload, sphere, center, radius, x, y, z, gSphereDefault: from gamebryo/nimain/SphereCtorLeaff3bec0_f3bec0.h, labelled there
 #pragma once
 
