@@ -11,8 +11,8 @@
 // BSTArray, BSTArrayBase, BSTArrayHeapAllocator, BSTArrayAllocatorFunctor: EXE_RTTI
 // Add, AddUninitialized, QBuffer, QAllocSize: SIBLING(fo4-private@1b765c70, author-permission)
 // IAllocatorFunctor, Allocate, Reallocate, Deallocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiTPrimitiveArray, effectTextures, ReloadShaders: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// data, pBuffer, iAllocSize, iSize, pAllocator, SetSize, QSize, Reserve, Larger, kNotFound: GUESS(low)
+// NiTPrimitiveArray, effectTextures: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ReloadShaders, data, pBuffer, iAllocSize, iSize, pAllocator, SetSize, QSize, Reserve, Larger, kNotFound: GUESS(low)
 // CreateShaders, className, fileName, technique, constants, textures, outputs, unk138, computeOnly, hasComputeShader: GUESS(low); named after what the constructors store there
 // kBlurComputeFile, kNoiseFile, kWaterDisplacementFile, kOutputScreenInfosConstant, kDynamicResolutionRangeConstant, kImageTexture, kDepthTexture, kOutputBuffer: GUESS(low) STANDIN
 // kTexScroll0Constant, kTexScroll1Constant, kTexScroll2Constant, kNoiseScaleConstant, kTexScaleConstant, kAmplitudeConstant, kNoiseMapTexture, kTimeConstant: GUESS(low) STANDIN
