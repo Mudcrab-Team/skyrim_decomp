@@ -1,0 +1,71 @@
+// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed and bscore/ZeroOverheadHeap.h, labelled there; the pinned image listing).
+// SPDX-License-Identifier: CC0-1.0
+// Code origin: adapted from the sibling momusdigital/f4_decomp@ac7151ed; adapted bodies: Store_ce5a50::GetHeapStats.
+// Store_ce5a50::GetHeapStats, StoreBlock_ce5a50, BSNonReentrantSpinLock_ce5a50, Lock, pAllocBase, pAllocEnd, pStoreEnd, pStoreBlockMin, CurrentThread, uiAllocated, uiNumAllocatedBlocks, uiFree, uiNumFreeBlocks, uiLock, apStats, abFullBlockInfo, storeBlockBytes, committedBytes, allocated, freeBytes, blocks, locked, end, block, header, size: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp; an address at the end of a name is added here
+// IMemoryStoreBase_ce5a50: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial view of IMemoryStoreBase (bscore/Store_ce7410.h): what the code uses
+// Store_ce5a50, GetCurrentThreadId: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the word is the sibling's, not known as a class of the engine
+// g_table_1a222a0, unk0C, unk18, unk30, unk260, unk274, unk284, unk294, unk298: GUESS(low); names chosen here: unk and Unk_ names say the place, the others the use
+// HeapStats, heapName, memHeapSize, memHeapCommitted, memAllocatedToBlocks, numBlocks, numFreeBlocks, memFreeInBlocks, memUsedInBlocks, smallestFreeBlock, largestFreeBlock, heapOverhead, freeListOverhead, blockOverhead: from bscore/ZeroOverheadHeap.h, labelled there
+// BlockHeader_ce5a50, sizeAndFlags, storeSpan, storeBlockMin, overhead: GUESS(low)
+#pragma once
+
+#include "../../bscore/ZeroOverheadHeap.h"
+
+#include <cstdint>
+#include <intrin.h>
+
+extern "C" __declspec(dllimport) unsigned long GetCurrentThreadId();  // imported from Windows
+
+struct StoreBlock_ce5a50;
+
+// What the code uses of BSNonReentrantSpinLock: uiLock.
+struct BSNonReentrantSpinLock_ce5a50
+{
+    std::uint32_t uiLock;  // 00
+};
+static_assert(sizeof(BSNonReentrantSpinLock_ce5a50) == 0x4, "BSNonReentrantSpinLock_ce5a50 size");
+
+// The word at the start of every block: its size and, in the low bit, whether it is in use.
+struct BlockHeader_ce5a50
+{
+    std::uint64_t sizeAndFlags;  // 00
+};
+
+// Partial view of IMemoryStoreBase: its table up to the last slot that is called.
+class IMemoryStoreBase_ce5a50
+{
+public:
+    // Not reconstructed here; only holds the table's first slot.
+    virtual ~IMemoryStoreBase_ce5a50();  // 00
+};
+static_assert(sizeof(IMemoryStoreBase_ce5a50) == 0x8, "IMemoryStoreBase_ce5a50 size");
+
+// What the code uses of Store: Lock, pAllocBase, pAllocEnd and others; the unknown members only keep the places.
+class Store_ce5a50 : public IMemoryStoreBase_ce5a50
+{
+public:
+    // Fills the statistics of the store; with full information it also locks the store, when it can, and walks its blocks.
+    void GetHeapStats(HeapStats* apStats, bool abFullBlockInfo);
+
+    BSNonReentrantSpinLock_ce5a50 Lock;                  // 08
+    std::uint32_t                 unk0C;                 // 0C
+    char*                         pAllocBase;            // 10
+    std::uint64_t                 unk18;                 // 18
+    char*                         pAllocEnd;             // 20
+    char*                         pStoreEnd;             // 28
+    std::uint64_t                 unk30[69];             // 30
+    StoreBlock_ce5a50*            pStoreBlockMin;        // 258
+    std::uint64_t                 unk260[2];             // 260
+    std::uint32_t                 CurrentThread;         // 270
+    std::uint32_t                 unk274;                // 274
+    std::uint64_t                 uiAllocated;           // 278
+    std::uint32_t                 uiNumAllocatedBlocks;  // 280
+    std::uint32_t                 unk284;                // 284
+    std::uint64_t                 uiFree;                // 288
+    std::uint32_t                 uiNumFreeBlocks;       // 290
+    std::uint32_t                 unk294;                // 294
+    std::uint64_t                 unk298;                // 298
+};
+static_assert(sizeof(Store_ce5a50) == 0x2A0, "Store_ce5a50 size");
+
+extern const char g_table_1a222a0[];  // address 0x1a222a0, not yet defined in this repository
