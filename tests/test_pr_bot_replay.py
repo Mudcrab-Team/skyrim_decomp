@@ -1362,6 +1362,8 @@ class ParallelCompareTests(Replay):
                 return subprocess.CompletedProcess(argv, 0, b'compare_batch: nothing prefetched\n', b'')
             if name.endswith('attempt'):
                 return attempt(Path(str(argv[2])))
+            if name == 'rev-parse':
+                return subprocess.CompletedProcess(argv, 0, b'', b'')
             raise AssertionError(argv)
         with mock.patch.object(self.bot, 'run', run):
             return pr_bot.Bot.compare_on_host(self.bot, units, tag), rvas
@@ -1424,6 +1426,8 @@ class VftableCompareTests(Replay):
                 (task / 'task.json').write_text(json.dumps(dict(
                     task_id=task.name, functions=[dict(rva='0x1000'), dict(rva='0x1010')])))
                 (task / 'symbols.json').write_text(json.dumps(dict(symbols={vftable: reference, 'Other': reference})))
+                return subprocess.CompletedProcess(argv, 0, b'', b'')
+            if argv[1] == 'rev-parse':
                 return subprocess.CompletedProcess(argv, 0, b'', b'')
             self.assertTrue(str(argv[1]).endswith('attempt'))
             dest = Path(argv[2])

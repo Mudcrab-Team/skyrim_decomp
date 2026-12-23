@@ -5186,32 +5186,109 @@ class Bot:
             return None
         return retry
 
+    def earlier_tasks(self, tag):
+        """The PR's comparator task directories of other heads, and of this one in other slots, newest first."""
+        found = []
+        for tree in {self.tree, *self.work.glob('tree*')}:
+            for task in (tree / '.local/tasks').glob(f'prbot-{tag.split("-")[0]}-*'):
+                if tree != self.tree or not task.name.startswith(f'prbot-{tag}-'):
+                    with contextlib.suppress(OSError):
+                        found.append((task.stat().st_mtime, str(task), task))
+        return [task for *_, task in sorted(found, reverse=True)]
+
+    def compare_key(self, cpp, rvas, recipe):
+        """Digest of what a compare of this unit is made from: the sources, the recipe, the target, the functions and
+        everything under tools/. None when it cannot be told."""
+        try:
+            tools = self.run(['git', 'rev-parse', 'HEAD:tools'], cwd=self.tree, check=False).stdout.decode().strip()
+            if not re.fullmatch(r'[0-9a-f]{40,64}', tools):
+                return None
+            names = [*check_source_digest.fresh_closure(self.tree, cpp), f'reconstruction/recipes/{recipe}.json',
+                     'builds/target.json']
+            made_from = dict(unit=cpp, functions=sorted(rvas), tools=tools,
+                             files={name: hashlib.sha256((self.tree / name).read_bytes()).hexdigest() for name in names})
+        except (OSError, ValueError):
+            return None
+        return hashlib.sha256(json.dumps(made_from, sort_keys=True).encode()).hexdigest()
+
+    def keep_compare(self, task, key):
+        """Remember a compare in which every function passed, for a later head that leaves the unit alone."""
+        kept = task / KEPT_COMPARE
+        try:
+            shutil.rmtree(kept, ignore_errors=True)
+            kept.mkdir()
+            for name in ('task.json', 'symbols.json', 'bind-hints.json'):  # a record build may write these again
+                if (task / name).is_file():
+                    shutil.copyfile(task / name, kept / name)
+            write_json_atomic(kept / 'key.json', dict(key=key))
+        except OSError:
+            shutil.rmtree(kept, ignore_errors=True)
+
+    def reuse_compares(self, tag, wanted):
+        """The tasks of `wanted` ({task directory: (key, functions)}) that an earlier head's passing compare of exactly
+        the same inputs now stands in for.
+
+        Only a pass is reused. The record is still confirmed on this head's own symbol map, and the CI hash run is
+        always the head's own.
+        """
+        earlier = {}
+        for task in self.earlier_tasks(tag):
+            earlier.setdefault((read_json(task / KEPT_COMPARE / 'key.json') or {}).get('key'), []).append(task)
+        reused = set()
+        for task, (key, rvas) in wanted.items():
+            for donor in earlier.get(key, ()) if key else ():
+                try:
+                    shutil.copytree(donor, task, ignore=shutil.ignore_patterns('confirm-*', '.attempt'))
+                    for path in (task / KEPT_COMPARE).iterdir():
+                        if path.name != 'key.json':
+                            shutil.copyfile(path, task / path.name)
+                    info = json.loads((task / 'task.json').read_text())
+                    (task / 'task.json').write_text(json.dumps(dict(info, task_id=task.name), indent=2) + '\n')
+                    last = sorted((task / 'attempts').glob('[0-9]*'))[-1]
+                    if ({int(str(fn['rva']), 0) for fn in info['functions']} == set(rvas)
+                            and all((read_json(last / f'0x{rva:x}' / 'report.json') or {}).get('result') == 'pass'
+                                    for rva in rvas)):
+                        reused.add(task)
+                        break
+                except (OSError, ValueError, KeyError, TypeError, IndexError):
+                    pass
+                shutil.rmtree(task, ignore_errors=True)
+        if reused:
+            print(f'{stamp()} pr {tag}: {len(reused)} of {len(wanted)} unit(s) unchanged since an earlier head; '
+                  'their compares are reused', flush=True)
+        return reused
+
     def compare_on_host(self, units, tag, before_attempts=None):
         build = json.loads((self.tree / 'builds/target.json').read_text())['build_id']
-        lines, tasks = [], []
+        rows, wanted = {}, {}  # {task directory: ...}
         for index, (cpp, rvas) in enumerate(sorted(units.items())):
             text = (self.tree / cpp).read_text()
             recipe = re.search(r'\breconstruction/recipes/([a-zA-Z0-9_.-]+)\.json', text)
             recipe = recipe.group(1) if recipe else 'msvc-19.16.27054-o2'
             tid = f'prbot-{tag}-{index}'
-            tasks.append(self.tree / '.local/tasks' / tid)
-            lines += [f'{build} 0x{r:x} {tid} {cpp} recipe={recipe}' for r in sorted(rvas)]
-        listing = self.work / f'export-{tag}.txt'
-        listing.write_text('\n'.join(lines) + '\n')
-        for task in tasks:
+            task = self.tree / '.local/tasks' / tid
+            rows[task] = [f'{build} 0x{r:x} {tid} {cpp} recipe={recipe}' for r in sorted(rvas)]
+            wanted[task] = self.compare_key(cpp, rvas, recipe), rvas
+        for task in rows:
             # A task directory reused from an earlier compare keeps its attempt count, and the verifier
             # refuses a task whose attempt budget is spent (exit 5) however often it is asked again.
             shutil.rmtree(task, ignore_errors=True)
             for retry in (*task.parent.glob(f'{task.name}-vftable-*'), *task.parent.glob(f'{task.name}-static-*')):
                 shutil.rmtree(retry, ignore_errors=True)
+        reused = self.reuse_compares(tag, wanted)
+        tasks = [task for task in rows if task not in reused]
+        lines = [line for task in tasks for line in rows[task]]
+        listing = self.work / f'export-{tag}.txt'
+        listing.write_text('\n'.join(lines) + '\n')
         progress = self.progress_of(tag)
-        if progress:
+        if progress and tasks:
             progress.begin('pack-export', len(tasks))
         try:
-            with self.ghidra_lock, (progress.heartbeat() if progress else contextlib.nullcontext()):
-                self.run([sys.executable, self.tools / 'ghidra/export_pack.py', '--repo', self.tree,
-                          'packs', listing, '--no-evidence-tables'], cwd=self.tree,
-                         timeout=pack_export_timeout(len(lines)), own_group=True)
+            with contextlib.nullcontext() if not tasks else self.ghidra_lock, (progress.heartbeat() if progress else contextlib.nullcontext()):
+                if tasks:
+                    self.run([sys.executable, self.tools / 'ghidra/export_pack.py', '--repo', self.tree,
+                              'packs', listing, '--no-evidence-tables'], cwd=self.tree,
+                             timeout=pack_export_timeout(len(lines)), own_group=True)
         except (Stop, subprocess.TimeoutExpired) as exc:
             if isinstance(exc, subprocess.TimeoutExpired):
                 error = f'timed out after {exc.timeout:.0f} s'
@@ -5227,7 +5304,9 @@ class Bot:
         def sizes(rvas):
             return published_sizes(self.tree, rvas)
         image = []  # read once, and only when a function was sized from its published row
-        for task, (cpp, rvas) in zip(tasks, sorted(units.items())):
+        for task, (cpp, rvas) in zip(rows, sorted(units.items())):
+            if task in reused:
+                continue
             hints = ci_hash_hints((self.tree / cpp).read_text(), rvas)
             # A task the export did not write has no records to hint from.
             made = task / 'task.json'
@@ -5273,19 +5352,20 @@ class Bot:
             return ran
         self.prefetch_compare(tasks, progress)
         workers = self.record_workers(tasks)
-        if progress:
+        if progress and tasks:
             progress.begin('compare', len(tasks))
         with ThreadPoolExecutor(max_workers=workers) as pool:
             futures = [pool.submit(attempt, task) for task in tasks]
             try:
-                finished = [future.result() for future in futures]
+                finished = {task: future.result() for task, future in zip(tasks, futures)}
             except BaseException:
                 for future in futures:
                     future.cancel()
                 raise
         retries, helpers = [], []
-        for task, done in zip(tasks, finished):
-            code = done.returncode
+        for task in rows:
+            done = finished.get(task)
+            code = done.returncode if done else 0  # a reused compare passed
             if code not in COMPARE_EXITS:
                 # The tool's own last line says why (a bad task row, a missing toolchain); without it every
                 # failure looks the same in the service log.
@@ -5320,6 +5400,9 @@ class Bot:
                         retries.append((task, info, fn, rva, report_path, retry))
                     elif (helper := self.isolate_static_helper(task, info, fn)):
                         helpers.append((task, info, fn, rva, report_path, helper))
+            key, rvas = wanted[task]
+            if done and key and code == 0 and all(out.get(rva) == 'pass' for rva in rvas):
+                self.keep_compare(task, key)
         if retries:
             if before_attempts:
                 before_attempts()
@@ -5765,22 +5848,51 @@ class Bot:
             yield
             return
         progress.begin(stage, len(items))
-        pending = set(items)
+        pending, lock = set(items), threading.Lock()
 
         def update():
-            done = {item for item in pending if finished(item)}
-            pending.difference_update(done)
+            with lock:
+                done = {item for item in pending if finished(item)}
+                pending.difference_update(done)
             if done:
                 progress.advance(count=len(done))
         with progress.heartbeat(tick=update):
             yield
         update()
 
+    def reuse_confirms(self, dests):
+        """The directories of `dests` that a passing confirmation from an earlier head, or from before a restart, was
+        made for from exactly the same inputs (tools/verifier/reuse_confirms.py checks that and copies it over)."""
+        kept = {}
+        for tag in {'-'.join(dest.parent.name.split('-')[1:3]) for dest in dests}:
+            for task in self.earlier_tasks(tag):
+                for mark in task.glob('confirm-*/.confirm-done.json'):
+                    kept.setdefault((task.name.split('-')[1], mark.parent.name), []).append(str(mark.parent))
+        wanted = {}
+        for dest in dests:
+            donors = kept.get((dest.parent.name.split('-')[1], dest.name), [])
+            if donors or (dest / '.confirm-done.json').is_file():
+                wanted[str(dest)] = donors
+        if not wanted:
+            return set()
+        try:
+            done = self.run([sys.executable, 'tools/verifier/reuse_confirms.py'], cwd=self.tree, check=False,
+                            input=json.dumps(wanted).encode(), timeout=self.config['compare_timeout'])
+            reused = {dest for dest in dests if str(dest) in json.loads(done.stdout.decode().strip().splitlines()[-1])}
+        except (Stop, subprocess.TimeoutExpired, OSError, ValueError, IndexError, TypeError):
+            return set()  # only a speed-up; every one is then confirmed as usual
+        print(f'{stamp()} records: {len(reused)} of {len(dests)} confirmation(s) reused', flush=True)
+        return reused
+
     def confirm_all(self, dests, checked=None):
         """Confirm every one-function directory: a few batches on the preferred runner first, then the rest one
         by one in parallel on the ordinary host. A directory whose kept result is current is not run again, so a
         restarted record build carries on where it stopped. A run that never completes stops the build.
         Each directory is added to the set `checked` once the ordinary host is through with it."""
+        reused = self.reuse_confirms(dests)
+        if checked is not None:
+            checked |= reused
+        dests = [dest for dest in dests if dest not in reused]
         if not dests:
             return
         if self.config.get('compare_prefetch', True):
@@ -5950,11 +6062,17 @@ class Bot:
         for job in jobs:
             made_at(job).unlink(missing_ok=True)
         workers, known = self.record_workers(jobs), [job for job in jobs if str(job[0]) in ci['rows']]
-        paths = {job[0]: made_at(job) for job in jobs}
-        with self.counting(tag, 'record-build', paths, lambda rva: rva in built or rva in failed or paths[rva].is_file()), \
+        paths, through = {job[0]: made_at(job) for job in jobs}, set()
+
+        def make_counted(job):
+            try:
+                return make(job)
+            finally:
+                through.add(job[0])
+        with self.counting(tag, 'record-build', paths, lambda rva: rva in through or paths[rva].is_file()), \
                 ThreadPoolExecutor(max_workers=workers) as pool:
             list(pool.map(make_batch, filter(None, (known[i::workers] for i in range(workers)))))
-            for rva, ok in pool.map(make, jobs):
+            for rva, ok in pool.map(make_counted, jobs):
                 (built if ok else failed).add(rva)
         if (progress := self.progress_of(tag.split('/')[0])) is not None:
             progress.begin('finish', 1)
@@ -8953,6 +9071,7 @@ RECHECK_MAX_AGE = 600
 METER_EVERY = 600  # seconds between the GitHub call report lines
 NOTICE_RETRY = 600  # seconds before a sticky that could not be read or put back is tried again
 NOTICE_AUDITS_PER_TICK = 6  # sticky comments read per poll to confirm a held head's author was told
+KEPT_COMPARE = '.compare-kept'  # in a task directory: what a passing compare was made from, and the task as it left it
 # Parallel verifier attempts inside one PR's compare. A host that takes more compiles at once gets more; the host's
 # own slots, shared by every PR of the pool, still bound how many run.
 COMPARE_WORKERS = 4
