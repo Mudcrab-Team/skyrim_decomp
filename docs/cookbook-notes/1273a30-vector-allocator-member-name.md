@@ -11,7 +11,7 @@
 
 ## What differed
 
-Eighteen functions are the reallocation and the growing insertion of the compiler's own `std::vector`, with an allocator that calls two global function pointers. With `std::vector` and such an allocator all of them pass a compare, but the reconstruction lint refuses the member name that the standard asks of an allocator, because `__declspec` has an argument of that name. A hand-written vector is close, but its copy loops use other registers.
+Eighteen functions are the reallocation and the growing insertion of the compiler's own `std::vector`, with an allocator that calls two global function pointers. With `std::vector` and such an allocator all of them passed a local compare (that draft is not in the repository), but the reconstruction lint refuses the member name that the standard asks of an allocator, because `__declspec` has an argument of that name. A hand-written vector is close, but its copy loops use other registers.
 
 ## Spellings tried that did not help
 

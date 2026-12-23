@@ -32,7 +32,7 @@ public:
         {
         }
 
-        // Both are inferred: the image keeps room for a copy that is passed by value and has a destructor.
+        // The copy constructor and the destructor are a guess: they explain the room kept for a copy passed by value.
         Iterator(const Iterator& a_other) :
             item(a_other.item)
         {

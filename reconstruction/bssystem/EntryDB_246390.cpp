@@ -18,7 +18,7 @@
 // CI hash: 0xfcb2f0 ?ReleaseEntries@?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@QEAAX_N@Z
 // 0x1176780 BSResource::EntryDB<ScaleformFile::DBTraits>::ReleaseEntries
 // CI hash: 0x1176780 ?ReleaseEntries@?$EntryDB@UDBTraits@ScaleformFile@@@BSResource@@QEAAX_N@Z
-// Adapted bodies: none.
+// Adapted bodies: none from outside the project; PopFront follows its matched 0x1175db0 (see EntryDB_246390.h).
 #include "EntryDB_246390.h"
 
 // Releases the entries nobody uses any more, from every release queue or from the next one in turn.

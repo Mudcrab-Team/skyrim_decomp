@@ -22,7 +22,7 @@
 // CI hash: 0xfca080 ?SortByStreamKey@?$EntryQueue@V?$Entry@V?$NiPointer@VNiNode@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSModelDB@@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@@BSResource@@@BSResource@@@BSResource@@QEAAXAEAPEAV?$Entry@V?$NiPointer@VNiNode@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSModelDB@@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@@BSResource@@@2@PEAX@Z
 // 0xfd4180 BSResource::EntryQueue<BSResource::EntryOf<BSTextureDB::DBTraits>>::SortByStreamKey
 // CI hash: 0xfd4180 ?SortByStreamKey@?$EntryQueue@V?$Entry@V?$NiPointer@VNiTexture@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSTextureDB@@V?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@@BSResource@@@BSResource@@@BSResource@@QEAAXAEAPEAV?$Entry@V?$NiPointer@VNiTexture@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSTextureDB@@V?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@@BSResource@@@2@PEAX@Z
-// Adapted bodies: none.
+// Adapted bodies: none from outside the project; PopFront follows its matched 0x1175db0 (see EntryDB_246390.h).
 #include "EntryQueue_244680.h"
 
 // The ten databases whose list sort the image keeps out of line; the body is in the template.

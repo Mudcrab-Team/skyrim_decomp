@@ -14,6 +14,7 @@
 
 namespace BSResource
 {
+    // Finds an entry or adds a new one, and takes a reference to it. A thread that is the only reader may become the writer.
     template <class Traits>
     Entry<Traits>* REntryCache<Traits>::FindOrCreate(const ID& a_name)
     {

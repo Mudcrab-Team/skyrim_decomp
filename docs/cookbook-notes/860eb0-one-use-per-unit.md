@@ -19,4 +19,4 @@ Several instances of one template in one file: the candidate called an inline he
 
 ## Spelling that fixed it
 
-Give the instances that share a helper their own .cpp files and let those share one header. With a single use in the unit the compiler expands the helper again. Keep instances together only when they do not share a helper.
+Give the instances that share a helper their own .cpp files and let those share one header. With a single use in the unit the compiler expands the helper again. Keep instances together only when they do not share a helper. This is a workaround for one-file templates, not evidence of the original unit boundaries.

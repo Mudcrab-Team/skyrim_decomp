@@ -37,6 +37,7 @@ struct BridgeAtoms
     hkpBridgeConstraintAtom bridgeAtom;  // 00
 };
 
+// Partial view: only the virtual destructor of the base is declared; other slots are left out.
 class hkpConstraintData : public hkReferencedObject
 {
 public:

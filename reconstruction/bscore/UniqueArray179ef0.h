@@ -77,7 +77,7 @@ private:
         const BSTArrayAllocatorFunctor<A> functor(this);
         std::uint32_t                     index = this->AddUninitialized(functor, this->QAllocSize(), sizeof(T));
         if (index != kNotFound) {
-            // An offset into the raw block, so pointer-sized.
+            // The block is untyped here, so the element is reached with a pointer-sized index.
             const std::size_t slot = index;
             T&                item = static_cast<T*>(this->QBuffer())[slot];
             item = a_value;

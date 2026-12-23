@@ -17,7 +17,7 @@
 // CI hash: 0xff4050 ?Find@?$UIntMap1f5830@UTagff4050@@@@QEBA_NAEB_KPEA_K@Z
 // 0x14e3fe0 UIntMap1f5830::Find
 // CI hash: 0x14e3fe0 ?Find@?$UIntMap1f5830@UTag14e3fe0@@@@QEBA_NAEB_KPEA_K@Z
-// Adapted bodies: none
+// Adapted bodies: none from outside the project; the layout and Find follow its matched 0x3df830 (see the header).
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 #include "UIntMap1f5830.h"
 

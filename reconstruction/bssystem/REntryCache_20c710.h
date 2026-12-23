@@ -190,6 +190,7 @@ private:
 
 namespace BSResource
 {
+    // Puts every entry in place again and drops the tombstones; the caller holds the table as writer.
     template <class Traits>
     void REntryCache<Traits>::Rehash()
     {

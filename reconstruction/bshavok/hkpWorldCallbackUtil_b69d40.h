@@ -1,7 +1,8 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB names and layouts; community declarations; sibling names).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// hkpWorld, hkpActionListener, hkpEntityListener, hkpPhantomListener, hkpConstraintListener, hkpContactListener, hkpWorldPostSimulationListener, hkpWorldDeletionListener, hkpIslandActivationListener, hkpWorldPostIntegrateListener, hkpWorldPostCollideListener, hkpIslandPostIntegrateListener, hkpIslandPostCollideListener: CRASHLOGGER_PDB(59818@2026.10.24)
+// hkpWorld: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
+// hkpActionListener, hkpEntityListener, hkpPhantomListener, hkpConstraintListener, hkpContactListener, hkpWorldPostSimulationListener, hkpWorldDeletionListener, hkpIslandActivationListener, hkpWorldPostIntegrateListener, hkpWorldPostCollideListener, hkpIslandPostIntegrateListener, hkpIslandPostCollideListener: CRASHLOGGER_PDB(59818@2026.10.24)
 // hkpAction, hkpEntity, hkpPhantom, hkpConstraintInstance, hkpCollisionEvent, hkpContactPointEvent: CRASHLOGGER_PDB(59818@2026.10.24)
 // actionListeners, entityListeners, phantomListeners, constraintListeners, worldPostSimulationListeners, worldDeletionListeners, islandActivationListeners, worldPostIntegrateListeners, worldPostCollideListeners, islandPostIntegrateListeners, islandPostCollideListeners, contactListeners: CRASHLOGGER_PDB(59818@2026.10.24)
 // actionAddedCallback, actionRemovedCallback, entityAddedCallback, entityRemovedCallback, entityShapeSetCallback, entitySetMotionTypeCallback, phantomAddedCallback, phantomRemovedCallback, phantomShapeSetCallback, constraintAddedCallback, constraintRemovedCallback, constraintDeletedCallback, constraintViolatedCallback, contactPointCallback, collisionAddedCallback, collisionRemovedCallback, postSimulationCallback, inactiveEntityMovedCallback: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -58,7 +59,7 @@ inline void hkTimerWrite(const char* a_name)
     }
 }
 
-// Copies whole words, first to last.
+// Copies whole words, first to last; the length is in bytes, so an index and a byte offset run side by side (a guess).
 template <class T>
 inline void copyWords(T* a_to, const T* a_from, int a_numBytes)
 {

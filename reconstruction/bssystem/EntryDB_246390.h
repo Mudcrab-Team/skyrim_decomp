@@ -124,7 +124,8 @@ namespace BSResource
 
                 while (uiLeft != 0 || (uiRight != 0 && pRight)) {
                     E* pTaken;
-                    if (uiLeft <= 0) {  // the count is unsigned, so this means zero
+                    // NOTE: original tests this unsigned count with <= 0, which means zero; with == 0 the compared sort differs.
+                    if (uiLeft <= 0) {
                         pTaken = pRight;
                         pRight = pRight->pNext;
                         --uiRight;

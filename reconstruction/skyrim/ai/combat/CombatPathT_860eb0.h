@@ -112,6 +112,7 @@ class CombatPathT
 public:
     virtual ~CombatPathT();                  // 00
     virtual void Unk01();                    // 01
+    // The id of the path's class, made once from its name and the ids of its parts.
     virtual std::uint32_t GetClassType() const  // 02
     {
         static const std::uint32_t type = ClassTypeFromName("CombatPathT") ^ Request::GetClassType() ^ Destination::GetClassType();
