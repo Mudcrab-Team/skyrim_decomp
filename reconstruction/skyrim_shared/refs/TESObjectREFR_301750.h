@@ -1,6 +1,5 @@
 // Source exposure: mixed (community declarations; the pinned image listing).
-// Code origin: original; target observations with labelled declarations; array declarations follow the TESObjectREFR_5d59b0 unit
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Code origin: original; target observations with labelled declarations// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESObjectREFR, TESObjectREFR::AddChange, TESObjectREFR::data, TESObjectREFR::extraList, OBJ_REFR, OBJ_REFR::objectReference, TESBoundObject, ExtraDataList, BSTArrayBase, IAllocatorFunctor, Allocate, Reallocate, Deallocate, BSScrapArrayAllocator, _allocator, _data, _capacity, _size: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::sub_1402A7810: CRASHLOGGER_PDB(59818@2026.10.24)
 // Unk_00 to Unk_84, TESObjectREFR::Function2e7400, unk08, unk48, unk60, ExtraDataList::Function166f90, ExtraDataList::unk00, InitialReserve, ScrapAllocatorFunctor301750, BSScrapArray301750, ScrapHeap, Extra301750, Extra301750::unk00, Extra301750::collector, Collector301750, Collector301750::Collect, Entry301750, Entry301750::object, Entry301750::unk08, Entry301750::state, EntryState301750, EntryState301750::IsApplied, EntryState301750::Apply, EntryState301750::unk00, kInitialEntries: STANDIN GUESS(low)
