@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original; written from the pinned image listing
 // SPDX-License-Identifier: CC0-1.0
-// Owner147b3e0, Target147b3e0, Entry147b3e0, Function147b3e0: GUESS(low) STANDIN
+// Owner147b3e0, Target147b3e0, Entry147b3e0, Function147b3e0, Entry147b3e0::unk1D0, Entry147b3e0::unk1D2: GUESS(low) STANDIN
 #pragma once
 
 #include <atomic>
@@ -11,6 +11,7 @@
 struct Entry147b3e0
 {
     std::uint8_t unk00[464];          // 00
+    // guess: atomic flags, as in the neighbouring units FreeFunction_1395410.h and FreeFunction_137ae70.h
     std::atomic<bool> unk1D0;      // 1D0
     std::uint8_t unk1D1;              // 1D1
     std::atomic<bool> unk1D2;      // 1D2

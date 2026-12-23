@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original; written from the pinned image listing
 // SPDX-License-Identifier: CC0-1.0
-// Owner1396780, Function1396780: GUESS(low) STANDIN
+// Owner1396780, Function1396780, Owner1396780::unk48, Owner1396780::unk49: GUESS(low) STANDIN
 #pragma once
 
 #include <atomic>
@@ -11,6 +11,7 @@
 struct Owner1396780
 {
     std::uint8_t unk00[72];         // 00
+    // guess: atomic flags, as in the neighbouring units FreeFunction_1395410.h and FreeFunction_137ae70.h
     std::atomic<bool> unk48;      // 48
     std::atomic<bool> unk49;      // 49
 };

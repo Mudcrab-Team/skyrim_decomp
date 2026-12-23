@@ -177,63 +177,6 @@ class Actor_6d4260 : public TESObjectREFR_6d4260
 public:
     bool RemoveShout(TESShout_6d4260* a_shout);
 
-    // Replaces the selected power, or clears it when the argument is null. The image also has this
-    // setter as a function of its own at 0x6d6e90, with the check of the new power and both
-    // notifications. RemoveShout only clears, so only the clearing half remains there.
-    // class-local setter: the engine expands it in place in RemoveShout and keeps a shared copy at 0x6d6e90
-    __forceinline void SetSelectedPower(TESForm_6d4260* a_power)
-    {
-        if (selectedPower && selectedPower != a_power)
-        {
-            BSPointerHandle<TESObjectREFR_6d4260> handle;
-            RefPtr17ed00_6d4260 ref(*Function2f60c0(&handle));
-            std::uint32_t formID = selectedPower->formID;
-            ScriptEventSourceHolder_6d4260::Function1da8f0()->Function6c2af0(&ref, formID, 0, 0, false);
-        }
-        if (a_power && a_power != selectedPower)
-        {
-            switch (a_power->formType)
-            {
-            case 0x16:
-            {
-                const bool usable = a_power->Slot53() == 2 || a_power->Slot53() == 3;
-                a_power->Function150b80();
-                if (!usable)
-                {
-                    return;
-                }
-                break;
-            }
-            case 0x77:
-                a_power->Function388040();
-                break;
-            default:
-                return;
-            }
-        }
-        if (selectedPower && !a_power)
-        {
-            switch (selectedPower->formType)
-            {
-            case 0x16:
-                selectedPower->Function150df0(true);
-                break;
-            case 0x77:
-                selectedPower->Function388080();
-                break;
-            default:
-                break;
-            }
-        }
-        selectedPower = a_power;
-        if (a_power)
-        {
-            BSPointerHandle<TESObjectREFR_6d4260> handle;
-            RefPtr17ed00_6d4260 ref(*Function2f60c0(&handle));
-            std::uint32_t formID = selectedPower->formID;
-            ScriptEventSourceHolder_6d4260::Function1da8f0()->Function6c2af0(&ref, formID, 0, 0, true);
-        }
-    }
 
     std::uint8_t gap48[280];
     Unk160_6d4260* unk160;
