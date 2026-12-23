@@ -52,8 +52,17 @@ pinned image (`builds/target.json`). Licence: the libpng licence (SPDX `Libpng`)
 unmodified upstream `LICENSE`. That file says the notice in `png.h` prevails where the two differ; at this revision
 the notice differs in punctuation, line breaks, one copyright line (`png.h` has "1998, 1999, 2000" where `LICENSE`
 has "1998, 1999") and the wording of the OSI certification mark. The licence requires that the origin is not
-misrepresented, that altered versions are plainly marked as such, and that the copyright notice is not removed or altered. This records the licence only: no libpng source is
-in the repository yet.
+misrepresented, that altered versions are plainly marked as such, and that the copyright notice is not
+removed or altered. This records the licence only: no libpng source is in the repository yet.
+Code adapted from these Microsoft libraries is allowed under a `COMMUNITY(<owner>/<repo>@<rev>, MIT)`
+label. Each file that holds it carries that library's exact one-line SPDX notice (`MIT_LIBRARIES` in
+`tools/lint_reconstruction.py`). A unit that only includes `<DirectXMath.h>` adapts nothing and takes no notice.
+
+| Library | Revision of the licence text | Licence | Full text |
+|---|---|---|---|
+| `microsoft/DirectXMath` | `d9639569f69b0c3557ccfeeccca0c84f251555ab` | MIT, Copyright (c) Microsoft Corporation. | `licenses/DirectXMath.txt` |
+| `microsoft/DirectXTex` | `95231b6eec2af31d74ef71454059efcac9402849` | MIT, Copyright (c) Microsoft Corporation. | `licenses/DirectXTex.txt` |
+
 If a source is questionable, stop using it for publication and ask the maintainer to review;
 do not paste questionable material into the issue used to discuss it.
 
