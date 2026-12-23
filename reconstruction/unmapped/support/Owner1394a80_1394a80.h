@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; the included header unmapped/support/Obj1396af0.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: from the pinned image listing; the weak pointer and its counts are shaped as those of repository unit 0x13079c0.
+// Code origin: the two steps that count weak references adapted from repository unit 0x13079c0 (unmapped/support/Owner13079c0_13079c0); the rest original, from the pinned image listing.
 // Owner1394a80, Owner1394a80::~Owner1394a80, Unk_01, CopyTo, handler, Handler1394a80, target, WeakPtr1394a80, ptr, rep, ControlBlock1394a80, Destroy, DeleteThis, AddWeak, DropWeak, uses, weaks: GUESS(low) STANDIN; the class is not identified, only what the code uses is declared
 // MakeItem_138c050, a_other, a_handler, a_storage, a_size: GUESS(low) STANDIN; the function is not yet defined in this repository
 // Holder1396af0, Base1396af0, Item1396af0: from unmapped/support/Obj1396af0.h, labelled there

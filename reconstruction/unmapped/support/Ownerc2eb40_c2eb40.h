@@ -14,7 +14,8 @@
 #include "FreeFunction_c31090.h"
 #include "Globals_c2e960.h"
 
-// Defined by repository unit 0xc2e960; declared here because the header of that unit has no prototype for it.
+// Defined by repository unit 0xc2e960. The header of that unit labels the name but holds no prototype, so the declaration
+// stands here.
 D3FE10Entry* ResetEntryAgents(D3FE10Header* a_header, D3FE10Entry* a_entry, D3FE10Manager* a_manager, void* a_info);
 
 // The callbacks of one agent and whether the agent is predictive: the table of AgentCallbacksc31090 for another agent.
