@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // hkpMoppCachedShapeMediator: EXE_RTTI
 // hkpMoppPrimitiveId, key, index, unk08, GetPrimitives, unk10, shapeContainer, numChildShapes: GUESS(low); offsets and sizes are from the listing
+// Bases left out: hkpMoppCachedShapeMediator (hkpMoppMediator)
 #pragma once
 
 #include <cstddef>

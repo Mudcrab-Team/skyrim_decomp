@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // hkbVariableBindingSet: EXE_RTTI STANDIN; only what these functions need is declared
 // FindBindingForMember: GUESS(low); offsets and sizes are from the listing
+// Bases left out: hkbVariableBindingSet (hkReferencedObject)
 #pragma once
 
 #include <cstddef>

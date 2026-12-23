@@ -4,6 +4,7 @@
 // hkpLimitedHingeConstraintData: EXE_RTTI STANDIN; only what these functions need is declared
 // hkpLimitedHingeConstraintData::IsValid: CRASHLOGGER_PDB(59818@2026.10.24)
 // unk10, transformA, transformB, unkB0, unkB2, unkB3, unkC2, unkC3, unkE6, unkE7, unkFA: GUESS(low); offsets and sizes are from the listing
+// Bases left out: hkpLimitedHingeConstraintData (hkpConstraintData)
 #pragma once
 
 #include <cstddef>

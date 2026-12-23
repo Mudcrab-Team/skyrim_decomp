@@ -4,7 +4,8 @@
 // hkpConstraintCollisionFilter, hkpConstraintInstance, hkpWorld, hkpConstraintListener, hkpPairCollisionFilter: EXE_RTTI STANDIN; only what these functions need is declared
 // hkpWorld::criticalOperationsLockCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkpConstraintCollisionFilter::ConstraintBreakingCallback, hkpConstraintCollisionFilter::ConstraintRepairedCallback: CRASHLOGGER_PDB(59818@2026.10.24)
-// FilterUpdate, type, filter, constraint, broken, QueueOperation, unk00, hkpConstraintBrokenEvent, world, ConstraintBreakingCallback, ConstraintRepairedCallback, unk48, Functionb71d00: GUESS(low); offsets and sizes are from the listing
+// Unk01, Unk02, Unk03, Unk04, FilterUpdate, type, filter, constraint, broken, QueueOperation, unk00, hkpConstraintBrokenEvent, world, ConstraintBreakingCallback, ConstraintRepairedCallback, unk48, Functionb71d00: GUESS(low); offsets and sizes are from the listing
+// Bases left out: hkpWorld (hkReferencedObject)
 #pragma once
 
 #include <cstddef>
@@ -51,6 +52,10 @@ class hkpConstraintListener
 {
 public:
     virtual ~hkpConstraintListener();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
     virtual void ConstraintBreakingCallback(const hkpConstraintBrokenEvent& a_event);
     virtual void ConstraintRepairedCallback(const hkpConstraintBrokenEvent& a_event);
 };

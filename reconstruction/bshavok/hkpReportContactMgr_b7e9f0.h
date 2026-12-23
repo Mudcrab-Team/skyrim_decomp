@@ -5,6 +5,7 @@
 // hkpEntity::world: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkpContactPointProperties, contactPointId, contactPointProperties, entityA, entityB, callbackFiredFrom, internalContactMgr, constraintOwner, Functionb6c9a0, Functionb68c30, unk18, numContactListeners, type, RemoveToi: GUESS(low); offsets and sizes are from the listing
 // hkpContactPointRemovedEvent: GUESS(low) STANDIN; only what these functions need is declared
+// Bases left out: hkpEntity (hkpWorldObject); hkpReportContactMgr (hkpDynamicsContactMgr)
 #pragma once
 
 #include <cstddef>

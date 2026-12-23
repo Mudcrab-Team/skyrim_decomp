@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // hkStatisticsCollector: EXE_RTTI STANDIN; only what these functions need is declared
-// unk00, g_classhkpShape, g_classhkbAttachmentModifier, Unk01, Unk02, AddReferencedObject, Unk04, AddChunk, BeginObject, EndObject, AddClassObject, unk10, countBorrowed, GetAllocatedSize, AddArray, StatisticsBase, CalcContentStatistics: GUESS(low); offsets and sizes are from the listing
+// unk00, Unk01, Unk02, AddReferencedObject, Unk04, AddChunk, BeginObject, EndObject, AddClassObject, unk10, countBorrowed, GetAllocatedSize, AddArray, StatisticsBase, CalcContentStatistics: GUESS(low); offsets and sizes are from the listing
 // hkClass: GUESS(low) STANDIN; only what these functions need is declared
 #pragma once
 
@@ -16,8 +16,6 @@ class hkClass
 public:
     std::uint8_t unk00[0x50];  // 00
 };
-extern const hkClass g_classhkpShape;
-extern const hkClass g_classhkbAttachmentModifier;
 
 class hkStatisticsCollector : public hkReferencedObject
 {

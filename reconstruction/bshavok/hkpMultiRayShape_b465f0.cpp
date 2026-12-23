@@ -11,5 +11,5 @@
 void hkpMultiRayShape::CalcContentStatistics(hkStatisticsCollector* a_collector, const hkClass* a_class) const
 {
     AddArray(a_collector, "Rays", rays);
-    reinterpret_cast<const StatisticsBase*>(this)->CalcContentStatistics(a_collector, &g_classhkpShape);
+    reinterpret_cast<const StatisticsBase*>(this)->CalcContentStatistics(a_collector, &g_class32624f0);
 }

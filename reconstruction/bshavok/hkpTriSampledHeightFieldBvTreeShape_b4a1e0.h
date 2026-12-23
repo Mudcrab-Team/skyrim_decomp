@@ -4,6 +4,7 @@
 // hkpTriSampledHeightFieldBvTreeShape: EXE_RTTI
 // CalcSizeForSpuInput, Unk01, Unk02, Unk03, Unk04, Unk05, CalcSizeForSpu, unk20, child, childSize: GUESS(low); offsets and sizes are from the listing
 // SizedShape: GUESS(low) STANDIN; only what these functions need is declared
+// Bases left out: hkpTriSampledHeightFieldBvTreeShape (hkpBvTreeShape)
 #pragma once
 
 #include <cstddef>

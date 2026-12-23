@@ -14,7 +14,7 @@ void hkbFootIkSceneModifier::Modify(const SceneMap& a_characters)
         const SceneCharacter* character = reinterpret_cast<const SceneCharacter*>(a_characters.entries[static_cast<std::int32_t>(i)].key);
         const ScenePose*      pose = a_characters.entries[static_cast<std::int32_t>(i)].value;
         if (character->footIkDriver) {
-            character->footIkDriver->sub_1409F6360(pose->skeleton, pose->poses);
+            character->footIkDriver->Functionad2300(pose->skeleton, pose->poses);
         }
     }
 }

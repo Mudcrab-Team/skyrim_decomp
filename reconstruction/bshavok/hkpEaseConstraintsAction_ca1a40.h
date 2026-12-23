@@ -4,6 +4,7 @@
 // hkpEntity, hkpEaseConstraintsAction: EXE_RTTI STANDIN; only what these functions need is declared
 // hkpEaseConstraintsAction::entities: CRASHLOGGER_PDB(59818@2026.10.24)
 // GetEntities, unk10: GUESS(low); offsets and sizes are from the listing
+// Bases left out: hkpEaseConstraintsAction (hkpArrayAction, hkpAction)
 #pragma once
 
 #include <cstddef>

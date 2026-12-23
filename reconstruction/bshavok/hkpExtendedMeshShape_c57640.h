@@ -4,7 +4,8 @@
 // hkpExtendedMeshShape: EXE_RTTI
 // hkpExtendedMeshShape::GetFirstKey: CRASHLOGGER_PDB(59818@2026.10.24)
 // IsDegenerate, g_degenerateTriangleTolerance, unk20, vertices, GetNumChildShapes, GetFirstKey, GetNextKey, GetCollisionFilterInfo, GetChildShape, unk28, trianglesSubparts, shapesSubparts: GUESS(low); offsets and sizes are from the listing
-// TriangleShape, ShapeBuffer, alignas, MeshShapeContainer: GUESS(low) STANDIN; only what these functions need is declared
+// TriangleShape, ShapeBuffer, MeshShapeContainer: GUESS(low) STANDIN; only what these functions need is declared
+// Bases left out: hkpExtendedMeshShape (hkpShapeCollection)
 #pragma once
 
 #include <cstddef>

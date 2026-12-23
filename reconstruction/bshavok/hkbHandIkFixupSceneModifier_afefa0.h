@@ -4,6 +4,7 @@
 // hkbHandIkFixupSceneModifier: EXE_RTTI
 // DoHandIk, Modify: GUESS(low); offsets and sizes are from the listing
 // HandIkDriver: GUESS(low) STANDIN; only what these functions need is declared
+// Bases left out: hkbHandIkFixupSceneModifier (hkbSceneModifier)
 #pragma once
 
 #include <cstddef>

@@ -9,7 +9,7 @@
 #include <cstddef>
 #include <cstdint>
 
-#include "hkpCdBody_b3fce0.h"
+#include "hkDataObjectImpl_c5bbc0.h"
 
 struct MemberInfo
 {
@@ -33,7 +33,7 @@ struct Member
     } value;  // 08
 };
 
-class hkDataObjectDict : public hkReferencedObject
+class hkDataObjectDict : public hkDataObjectImpl
 {
 public:
     virtual std::int64_t AsInt(const char* a_name) const;

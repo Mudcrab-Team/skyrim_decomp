@@ -1,9 +1,10 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations; through hkpCdBody_b3fce0.h, community declarations).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// hkpWorld, hkpEntity, hkpWorldDeletionListener, hkpPhantomOverlapListener, hkpWorldPostSimulationListener: EXE_RTTI STANDIN; only what these functions need is declared
+// hkpBroadPhaseBorder, hkpWorld, hkpEntity, hkpWorldDeletionListener, hkpPhantomOverlapListener, hkpWorldPostSimulationListener: EXE_RTTI STANDIN; only what these functions need is declared
 // hkpWorldPostSimulationListener::PostSimulationCallback: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// hkpCollidableAddedEvent, phantom, collidable, Functionb7cd00, SortEntities, RemoveReferences, CollidableAddedCallback: GUESS(low); offsets and sizes are from the listing
+// hkpCollidableAddedEvent, phantom, collidable, Functionb7cd00, SortEntities, RemoveReferences, CollidableAddedCallback, Unk01, Unk02, MaxPositionExceededCallback, world, phantoms, type, postponeAndSortCallbacks, entitiesExitingBroadPhase: GUESS(low); offsets and sizes are from the listing
+// Bases left out: hkpEntity (hkpWorldObject)
 #pragma once
 
 #include <cstddef>

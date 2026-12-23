@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // hkpLinearParametricCurve: EXE_RTTI STANDIN; only what these functions need is declared
 // FloorToInt, GetLengthFromStart, unk10, points, distance: GUESS(low); offsets and sizes are from the listing
+// Bases left out: hkpLinearParametricCurve (hkpParametricCurve)
 #pragma once
 
 #include <cstddef>

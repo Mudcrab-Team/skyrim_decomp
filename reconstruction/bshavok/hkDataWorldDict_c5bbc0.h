@@ -4,6 +4,7 @@
 // hkDataArrayImpl, hkDataWorldDict: EXE_RTTI STANDIN; only what these functions need is declared
 // Unk00, Unk01, Unk02, Unk03, SetSize, name, owner, kind, dataClass, tupleSize, ArrayFactory, Create, ArrayOwner, Unk04, Unk05, Unk06, Unk07, Unk08, Unk09, Unk0A, Unk0B, Unk0C, Unk0D, Unk0E, Unk0F, Unk10, Unk11, Unk12, Unk13, Unk14, Unk15, AssignArray, ArrayOwnerHandle, impl, NewArray, unk10, factory: GUESS(low); offsets and sizes are from the listing
 // MemberInfo: GUESS(low) STANDIN; only what these functions need is declared
+// Bases left out: hkDataArrayImpl (hkDataRefCounted); hkDataWorldDict (hkDataWorld)
 #pragma once
 
 #include <cstddef>

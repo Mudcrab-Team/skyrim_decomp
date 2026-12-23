@@ -4,6 +4,7 @@
 // hkpBvTreeAgent: EXE_RTTI STANDIN; only what these functions need is declared
 // key, agent, CalcContentStatistics, unk10, agents: GUESS(low); offsets and sizes are from the listing
 // KeyAgentPair: GUESS(low) STANDIN; only what these functions need is declared
+// Bases left out: hkpBvTreeAgent (hkpCollisionAgent)
 #pragma once
 
 #include <cstddef>

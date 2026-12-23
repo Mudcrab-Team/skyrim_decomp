@@ -4,6 +4,7 @@
 // hkpSimpleShapePhantom: EXE_RTTI STANDIN; only what these functions need is declared
 // hkpLinearCastInput: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SetPositionAndLinearCast, SetTransformAndLinearCast, unk10, rotation: GUESS(low); offsets and sizes are from the listing
+// Bases left out: hkpSimpleShapePhantom (hkpShapePhantom, hkpPhantom, hkpWorldObject)
 #pragma once
 
 #include <cstddef>

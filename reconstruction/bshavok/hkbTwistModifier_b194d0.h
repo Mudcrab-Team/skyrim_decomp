@@ -5,6 +5,7 @@
 // hkbCharacterSetup::animationSkeleton, hkbCharacter::setup, hkbContext::character: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkbContext: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what these functions need is declared
 // unk00, parentIndices, GetBoneChain, Activate, unk10, startBoneIndex, endBoneIndex, unk68, boneChainIndices, parentBoneIndices: GUESS(low); offsets and sizes are from the listing
+// Bases left out: hkaSkeleton (hkReferencedObject); hkbCharacterSetup (hkReferencedObject); hkbCharacter (hkReferencedObject); hkbTwistModifier (hkbModifier, hkbNode, hkbBindable)
 #pragma once
 
 #include <cstddef>

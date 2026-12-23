@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // hkpConvexListShape: EXE_RTTI
 // GetCollisionSpheres, unk28, children: GUESS(low); offsets and sizes are from the listing
+// Bases left out: hkpConvexListShape (hkpShapeContainer)
 #pragma once
 
 #include <cstddef>

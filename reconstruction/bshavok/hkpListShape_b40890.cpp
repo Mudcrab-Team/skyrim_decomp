@@ -14,5 +14,5 @@ void hkpListShape::CalcContentStatistics(hkStatisticsCollector* a_collector, con
     for (int i = 0; i < childInfo._size; i++) {
         a_collector->AddReferencedObject("Child", childInfo._data[i].shape, 0);
     }
-    hkpShapeCollection::CalcContentStatistics(a_collector, &g_classhkpShape);
+    hkpShapeCollection::CalcContentStatistics(a_collector, &g_class3261aa0);
 }

@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // hkpTriSampledHeightFieldCollection: EXE_RTTI STANDIN; only what these functions need is declared
 // SampledHeightField, Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, GetAabb, Functionb4a980, unk20, heightfield, childSize, radius, unk40, triangleExtrusion: GUESS(low); offsets and sizes are from the listing
+// Bases left out: hkpTriSampledHeightFieldCollection (hkpShapeCollection)
 #pragma once
 
 #include <cstddef>

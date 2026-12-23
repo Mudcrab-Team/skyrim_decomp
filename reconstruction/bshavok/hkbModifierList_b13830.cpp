@@ -15,7 +15,7 @@ void hkbModifierList::Modify(const hkbContext& a_context, hkbGeneratorOutput& a_
         if (modifiers._data[i]->enable && modifiers._data[i]->GetClassType() == GetEvaluateHandleModifierClass()) {
             hkbModifier**     modifier = &modifiers._data[i];
             hkbBehaviorGraph* graph = a_context.character->behaviorGraph;
-            graph->sub_1409F2410(*modifier)->Modify(a_context, a_output);
+            graph->Functionace3b0(*modifier)->Modify(a_context, a_output);
         }
     }
 }

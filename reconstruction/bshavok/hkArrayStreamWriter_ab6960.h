@@ -4,6 +4,7 @@
 // hkStatisticsCollector, hkArrayStreamWriter: EXE_RTTI STANDIN; only what these functions need is declared
 // Unk01, Unk02, Unk03, Unk04, AddChunk, unk10, countBorrowed, GetAllocatedSize, CalcContentStatistics, buffer: GUESS(low); offsets and sizes are from the listing
 // hkClass: GUESS(low) STANDIN; only what these functions need is declared
+// Bases left out: hkArrayStreamWriter (hkStreamWriter)
 #pragma once
 
 #include <cstddef>

@@ -6,6 +6,7 @@
 // hkpWorld::pendingOperationsCount, hkpWorld::criticalOperationsLockCount, hkpWorld::blockExecutingPendingOperations: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkpWorld::pendingOperationQueueCount, hkpWorld::criticalOperationsLockCountForPhantoms, hkpEntity::world: CRASHLOGGER_PDB(59818@2026.10.24)
 // UnlockAndAttemptToExecutePendingOperations, Functionb55e60, Functionb5e940, Functionb5c3e0, Functionb5c400, unk000, unk0FC, unk101, EntityRemovedCallback, unk10, unk70, action: GUESS(low); offsets and sizes are from the listing
+// Bases left out: hkpWorld (hkReferencedObject); hkpEntity (hkpWorldObject)
 #pragma once
 
 #include <cstddef>

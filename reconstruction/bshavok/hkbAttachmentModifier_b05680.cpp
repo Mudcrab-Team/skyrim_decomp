@@ -10,10 +10,10 @@
 // Reports its members, the attachment it made and what every object reports.
 void hkbAttachmentModifier::CalcContentStatistics(hkStatisticsCollector* a_collector, const hkClass* a_class) const
 {
-    CalcStatisticsFromClass(this, g_classhkbAttachmentModifier, a_collector);
+    CalcStatisticsFromClass(this, g_class325d4f0, a_collector);
     if (attachment) {
         a_collector->AddClassObject("hkbAttachmentInstance", attachment, 0x78, 0);
         a_collector->AddReferencedObject("hkpConstraintInstance", attachment->constraintInstance, 0);
     }
-    reinterpret_cast<const StatisticsBase*>(this)->CalcContentStatistics(a_collector, &g_classhkpShape);
+    reinterpret_cast<const StatisticsBase*>(this)->CalcContentStatistics(a_collector, &g_class325f770);
 }

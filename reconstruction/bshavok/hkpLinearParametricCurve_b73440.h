@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // hkpLinearParametricCurve: EXE_RTTI STANDIN; only what these functions need is declared
 // SetTransformedPosition, TransformPoints, unk10, points: GUESS(low); offsets and sizes are from the listing
+// Bases left out: hkpLinearParametricCurve (hkpParametricCurve)
 #pragma once
 
 #include <cstddef>

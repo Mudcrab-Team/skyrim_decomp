@@ -11,9 +11,9 @@
 void hkbStateMachine::Deactivate(const hkbContext& a_context)
 {
     if (isActive) {
-        sub_140A1B790(numActiveTransitions - 1, a_context);
+        Functionaf7730(numActiveTransitions - 1, a_context);
         nestedStates = 0;
-        sub_140A1D5D0(a_context);
+        Functionaf9570(a_context);
         ReserveExactly(transitionFlags, 0);
         ReserveExactly(wildcardTransitionFlags, 0);
         isActive = false;

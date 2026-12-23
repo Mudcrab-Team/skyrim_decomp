@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // hkpMultiRayConvexAgent: EXE_RTTI STANDIN; only what these functions need is declared
 // Cleanup, contactPointIds: GUESS(low); offsets and sizes are from the listing
+// Bases left out: hkpMultiRayConvexAgent (hkpIterativeLinearCastAgent)
 #pragma once
 
 #include <cstddef>

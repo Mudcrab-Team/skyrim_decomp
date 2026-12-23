@@ -1,8 +1,9 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; through hkpCdBody_b3fce0.h, community declarations).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// hkResourceHandle, hkResourceContainer, hkContainerResourceMap: EXE_RTTI
-// Unk01, Unk02, Unk03, Unk04, Unk05, GetObject, GetObjectType, FindResource, unk00, FindObject, container: GUESS(low); offsets and sizes are from the listing
+// hkResourceHandle, hkContainerResourceMap: EXE_RTTI
+// Unk01, Unk02, Unk03, Unk04, Unk05, GetObject, GetObjectType, ResourceByName, Find, unk00, FindObject, resources: GUESS(low); offsets and sizes are from the listing
+// Bases left out: hkResourceHandle (hkResourceBase); hkContainerResourceMap (hkResourceMap)
 #pragma once
 
 #include <cstddef>
@@ -22,10 +23,11 @@ public:
     virtual const void* GetObjectType() const;
 };
 
-class hkResourceContainer
+// Finds a resource by its name.
+class ResourceByName
 {
 public:
-    hkResourceHandle* FindResource(const char* a_name, const void* a_type);  // callee at 0xab5ab0
+    hkResourceHandle* Find(const char* a_name, hkResourceHandle* a_default);  // callee at 0xab5ab0
 
     void* unk00;  // 00
 };
@@ -35,5 +37,5 @@ class hkContainerResourceMap
 public:
     virtual void* FindObject(const char* a_name, const void** a_typeOut);
 
-    hkResourceContainer container;  // 08
+    ResourceByName resources;  // 08
 };

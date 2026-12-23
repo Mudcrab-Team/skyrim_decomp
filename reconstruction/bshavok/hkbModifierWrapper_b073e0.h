@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // hkbModifierWrapper: EXE_RTTI STANDIN; only what these functions need is declared
 // GetChildren, unk10, modifier: GUESS(low); offsets and sizes are from the listing
+// Bases left out: hkbModifierWrapper (hkbModifier, hkbNode, hkbBindable)
 #pragma once
 
 #include <cstddef>

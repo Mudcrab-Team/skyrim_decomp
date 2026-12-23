@@ -4,6 +4,7 @@
 // hkpContactMgr, hkpBvTreeStreamAgent: EXE_RTTI STANDIN; only what these functions need is declared
 // hkpProcessCollisionOutput, CollectionShape, Unk01, Unk02, Unk03, GetContainer, CollectionBody, shape, AgentProcessInput, bodyA, bodyB, unk10, containerB, input, contactMgr, output, AgentTrack, Process, unk00, ProcessCollision, unk18, cachedAabbMin, cachedAabbMax, agentTrack: GUESS(low); offsets and sizes are from the listing
 // hkpProcessCollisionInput: GUESS(low) STANDIN; only what these functions need is declared
+// Bases left out: hkpBvTreeStreamAgent (hkpCollisionAgent)
 #pragma once
 
 #include <cstddef>

@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // hkbBehaviorReferenceGenerator: EXE_RTTI
 // UpdateSync, unk10, behavior: GUESS(low); offsets and sizes are from the listing
+// Bases left out: hkbBehaviorReferenceGenerator (hkbGenerator, hkbNode, hkbBindable)
 #pragma once
 
 #include <cstddef>

@@ -4,6 +4,7 @@
 // hkCpuJobThreadPool: EXE_RTTI
 // Acquire, Release, handle, WorkerThread, semaphore, unk08, ProcessJobQueue, WaitForCompletion, SetNumThreads, AddThread, RemoveThread, unk010, workerThreads, unk2F8, jobQueue, workerThreadFinished, numThreads, unk324, isRunning: GUESS(low); offsets and sizes are from the listing
 // hkSemaphore: GUESS(low) STANDIN; only what these functions need is declared
+// Bases left out: hkCpuJobThreadPool (hkJobThreadPool)
 #pragma once
 
 #include <cstddef>

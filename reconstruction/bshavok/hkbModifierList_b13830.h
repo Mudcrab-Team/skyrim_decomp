@@ -4,7 +4,8 @@
 // hkbModifier, hkbBehaviorGraph, hkbCharacter, hkbModifierList: EXE_RTTI STANDIN; only what these functions need is declared
 // hkbCharacter::behaviorGraph, hkbContext::character: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkbContext: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what these functions need is declared
-// hkbGeneratorOutput, GetClassType, Unk00, Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, Unk07, Unk08, Unk09, Unk0A, Unk0B, Unk0C, Unk0D, Unk0E, Unk0F, Unk10, Unk11, Unk12, Unk13, Unk14, Unk15, Modify, unk10, enable, unk49, GetEvaluateHandleModifierClass, sub_1409F2410, unk00, modifiers: GUESS(low); offsets and sizes are from the listing
+// hkbGeneratorOutput, GetClassType, Unk02, Unk03, Unk04, Unk05, Unk06, Unk07, Unk08, Unk09, Unk0A, Unk0B, Unk0C, Unk0D, Unk0E, Unk0F, Unk10, Unk11, Unk12, Unk13, Unk14, Unk15, Unk16, Unk17, Modify, unk10, enable, unk49, GetEvaluateHandleModifierClass, Functionace3b0, unk00, modifiers: GUESS(low); offsets and sizes are from the listing
+// Bases left out: hkbModifier (hkbNode, hkbBindable); hkbBehaviorGraph (hkbGenerator); hkbCharacter (hkReferencedObject)
 #pragma once
 
 #include <cstddef>
@@ -19,8 +20,6 @@ class hkbModifier : public hkReferencedObject
 {
 public:
     virtual const void* GetClassType() const;
-    virtual void Unk00();
-    virtual void Unk01();
     virtual void Unk02();
     virtual void Unk03();
     virtual void Unk04();
@@ -41,6 +40,8 @@ public:
     virtual void Unk13();
     virtual void Unk14();
     virtual void Unk15();
+    virtual void Unk16();
+    virtual void Unk17();
     virtual void Modify(const hkbContext& a_context, hkbGeneratorOutput& a_output);
 
     std::uint8_t unk10[0x38];  // 10
@@ -53,7 +54,7 @@ const void* GetEvaluateHandleModifierClass();  // callee at 0xbb00e0
 class hkbBehaviorGraph
 {
 public:
-    hkbModifier* sub_1409F2410(hkbModifier* a_node) const;  // callee at 0xace3b0
+    hkbModifier* Functionace3b0(hkbModifier* a_node) const;  // callee at 0xace3b0
 };
 
 class hkbCharacter

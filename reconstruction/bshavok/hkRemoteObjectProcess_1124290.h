@@ -4,6 +4,7 @@
 // hkVtableClassRegistry, hkBuiltinTypeRegistry, hkRemoteObjectProcess: EXE_RTTI STANDIN; only what these functions need is declared
 // hkStringPtr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what these functions need is declared
 // text, PacketHeader, id, Unk01, Unk02, Unk03, GetClassFromVirtualInstance, Unk04, GetVtableClassRegistry, g_builtinTypeRegistry, ObjectStream, ReadObject, RemoteObjectListener, ReceiveObject, ProcessCommand, stream, unk18, listeners: GUESS(low); offsets and sizes are from the listing
+// Bases left out: hkVtableClassRegistry (hkSingleton<...>); hkBuiltinTypeRegistry (hkSingleton<...>); hkRemoteObjectProcess (hkProcess)
 #pragma once
 
 #include <cstddef>

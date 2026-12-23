@@ -6,6 +6,7 @@
 // hkpRayHitCollector::AddRayHit, hkpRayHitCollector::earlyOutHitFraction: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // RayCastInput, normal, hitFraction, extraInfo, unk18, unk1C, shapeKeys, shapeKeyIndex, SetRotatedDirection, Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, Unk07, CastRay, CastRayWithCollector: GUESS(low); offsets and sizes are from the listing
 // RayCastOutput: GUESS(low) STANDIN; only what these functions need is declared
+// Bases left out: hkpPlaneShape (hkpHeightFieldShape)
 #pragma once
 
 #include <cstddef>

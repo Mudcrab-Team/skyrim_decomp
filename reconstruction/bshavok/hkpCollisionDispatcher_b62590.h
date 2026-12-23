@@ -6,6 +6,7 @@
 // hkpCollisionInput: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what these functions need is declared
 // hkpSimpleShapePhantom::world, hkpSimpleShapePhantom::userData, hkpSimpleShapePhantom::collidable: CRASHLOGGER_PDB(59818@2026.10.24)
 // GetPenetrationsFunction, GetClosestPointsFunction, AgentFuncs, createFunc, unk08, getPenetrationsFunc, getClosestPointsFunc, linearCastFunc, GetClosestPointsFunc, GetPenetrationsFunc, unk010, agentTypes, unk6B0, agentFuncs, unk00, GetClosestPoints, GetPenetrations, unk50, overlappingCollidables: GUESS(low); offsets and sizes are from the listing
+// Bases left out: hkpWorld (hkReferencedObject); hkpSimpleShapePhantom (hkpShapePhantom, hkpPhantom, hkpWorldObject)
 #pragma once
 
 #include <cstddef>

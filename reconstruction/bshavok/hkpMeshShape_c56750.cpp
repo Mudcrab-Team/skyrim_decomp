@@ -11,5 +11,5 @@
 void hkpMeshShape::CalcContentStatistics(hkStatisticsCollector* a_collector, const hkClass* a_class) const
 {
     AddArray(a_collector, "SubParts", subparts);
-    hkpShapeCollection::CalcContentStatistics(a_collector, &g_classhkpShape);
+    hkpShapeCollection::CalcContentStatistics(a_collector, &g_class3261aa0);
 }

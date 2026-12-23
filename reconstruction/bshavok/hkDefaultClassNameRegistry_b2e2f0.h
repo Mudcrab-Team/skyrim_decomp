@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // hkDefaultClassNameRegistry: EXE_RTTI
 // ScopedArray, MergeRegistry: GUESS(low); offsets and sizes are from the listing
+// Bases left out: hkDefaultClassNameRegistry (hkDynamicClassNameRegistry, hkSingleton<...>)
 #pragma once
 
 #include <cstddef>

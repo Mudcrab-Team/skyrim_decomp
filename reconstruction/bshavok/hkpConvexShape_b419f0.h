@@ -4,6 +4,7 @@
 // hkpConvexShape: EXE_RTTI STANDIN; only what these functions need is declared
 // hkpConvexShape::radius: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, GetAabb, Unk08, Unk09, Unk0A, GetNumCollisionSpheres, GetCollisionSpheres, GetCentre, Unk0E, ConvertVertexIdsToVertices, Unk10, Unk11: GUESS(low); offsets and sizes are from the listing
+// Bases left out: hkpConvexShape (hkpSphereRepShape)
 #pragma once
 
 #include <cstddef>

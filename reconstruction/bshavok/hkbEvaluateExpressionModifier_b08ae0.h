@@ -4,6 +4,7 @@
 // hkbExpressionDataArray, hkbEvaluateExpressionModifier: EXE_RTTI STANDIN; only what these functions need is declared
 // unk00, assignmentEventId, unk0C, expressionsData, CompiledExpressions, CollectEventIds, unk10, expressions, compiledExpressions: GUESS(low); offsets and sizes are from the listing
 // hkbExpressionData: GUESS(low) STANDIN; only what these functions need is declared
+// Bases left out: hkbEvaluateExpressionModifier (hkbModifier, hkbNode, hkbBindable)
 #pragma once
 
 #include <cstddef>

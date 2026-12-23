@@ -4,6 +4,7 @@
 // hkpSimpleConstraintContactMgr: EXE_RTTI STANDIN; only what these functions need is declared
 // type, numBytes, CalcContentStatistics, unk10, contactIds, unk50, atom: GUESS(low); offsets and sizes are from the listing
 // ContactAtom: GUESS(low) STANDIN; only what these functions need is declared
+// Bases left out: hkpSimpleConstraintContactMgr (hkpDynamicsContactMgr, hkpContactMgr)
 #pragma once
 
 #include <cstddef>

@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // hkpPhantom, hkpPhantomOverlapListener, hkpWorldDeletionListener, hkpWorld, hkpBroadPhaseBorder: EXE_RTTI STANDIN; only what these functions need is declared
 // Functionb56780, Functionb6f710, WorldRemovedCallback, Deactivate, unk20, world, phantoms: GUESS(low); offsets and sizes are from the listing
+// Bases left out: hkpWorld (hkReferencedObject); hkpPhantom (hkpWorldObject); hkpBroadPhaseBorder (hkpWorldPostSimulationListener)
 #pragma once
 
 #include <cstddef>

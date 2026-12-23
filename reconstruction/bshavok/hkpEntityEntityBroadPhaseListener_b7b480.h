@@ -4,6 +4,7 @@
 // hkpCollisionDispatcher, hkpWorld, hkpEntityEntityBroadPhaseListener: EXE_RTTI STANDIN; only what these functions need is declared
 // hkpWorld::collisionInput: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BroadPhaseHandle, id, type, ownerOffset, hkpBroadPhaseHandlePair, a, b, EntityCollidable, unk00, objectQualityType, CollisionQualityInfo, createContactMode, unk04, unk0000, collisionQualityTable, unk2744, collisionQualityInfo, ProcessCollisionInput, dispatcher, unk08, AddAgent, GetOwner, AddCollisionPair, world: GUESS(low); offsets and sizes are from the listing
+// Bases left out: hkpCollisionDispatcher (hkReferencedObject); hkpWorld (hkReferencedObject); hkpEntityEntityBroadPhaseListener (hkReferencedObject, hkpBroadPhaseListener)
 #pragma once
 
 #include <cstddef>

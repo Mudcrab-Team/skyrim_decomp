@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // hkpMultiSphereShape: EXE_RTTI STANDIN; only what these functions need is declared
 // GetCollisionSpheres, numSpheres, spheres: GUESS(low); offsets and sizes are from the listing
+// Bases left out: hkpMultiSphereShape (hkpSphereRepShape)
 #pragma once
 
 #include <cstddef>

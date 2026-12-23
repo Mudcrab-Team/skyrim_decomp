@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // hkBufferedStreamWriter: EXE_RTTI STANDIN; only what these functions need is declared
 // MemCpy, Write, FlushBuffer, stream, buffer, bufferSize, bufferCapacity: GUESS(low); offsets and sizes are from the listing
+// Bases left out: hkBufferedStreamWriter (hkStreamWriter)
 #pragma once
 
 #include <cstddef>

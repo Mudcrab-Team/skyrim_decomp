@@ -2,13 +2,18 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // hkpConstraintInstance, hkbAttachmentModifier: EXE_RTTI STANDIN; only what these functions need is declared
-// AttachmentInstance, unk00, constraintInstance, CalcStatisticsFromClass, CalcContentStatistics, unk10, attachment: GUESS(low); offsets and sizes are from the listing
+// g_class325f770, g_class325d4f0, AttachmentInstance, unk00, constraintInstance, CalcStatisticsFromClass, CalcContentStatistics, unk10, attachment: GUESS(low); offsets and sizes are from the listing
+// Bases left out: hkbAttachmentModifier (hkbModifier, hkbNode, hkbBindable)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "hkClass_b05680.h"
+
+// The descriptions of classes that are passed on.
+extern const hkClass g_class325f770;
+extern const hkClass g_class325d4f0;
 
 class hkpConstraintInstance;
 

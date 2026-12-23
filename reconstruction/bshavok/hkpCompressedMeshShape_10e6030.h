@@ -4,6 +4,7 @@
 // hkpCompressedMeshShape: EXE_RTTI STANDIN; only what these functions need is declared
 // hkpCompressedMeshShape::materialType, hkpCompressedMeshShape::chunks: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ReserveArray, SetArraySize, ReserveExactly, MeshChunk, unk00, numTriangles, unk2C, materials, unk50, SetMaterialType, unk20, unk45: GUESS(low); offsets and sizes are from the listing
+// Bases left out: hkpCompressedMeshShape (hkpShapeCollection)
 #pragma once
 
 #include <cstddef>

@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // hkpSampledHeightFieldShape, hkpShapeCollection, hkpTriSampledHeightFieldCollection: EXE_RTTI STANDIN; only what these functions need is declared
 // xRes, zRes, unk28, GetNextKey, heightfield: GUESS(low); offsets and sizes are from the listing
+// Bases left out: hkpSampledHeightFieldShape (hkpHeightFieldShape)
 #pragma once
 
 #include <cstddef>

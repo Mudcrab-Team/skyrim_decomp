@@ -5,6 +5,7 @@
 // hkpWorld, hkpEntity: EXE_RTTI STANDIN; only what these functions need is declared
 // hkpEntity::world: CRASHLOGGER_PDB(59818@2026.10.24)
 // RemoveEntity, hkQueue, Dequeue, _data, _capacity, _head, _tail, _elementsInUse, hkpGunListener, Unk00, Unk01, Unk02, Unk03, BodyRemoved, QuitGun, unk10, listeners, unk38, addedBodies: GUESS(low); offsets and sizes are from the listing
+// Bases left out: hkpWorld (hkReferencedObject); hkpEntity (hkpWorldObject); hkpBallGun (hkpFirstPersonGun)
 #pragma once
 
 #include <cstddef>
@@ -18,7 +19,7 @@ class hkpEntity;
 class hkpWorld
 {
 public:
-    std::int32_t RemoveEntity(std::int32_t& a_result, hkpEntity* a_entity);
+    std::int32_t RemoveEntity(std::int32_t& a_result, hkpEntity* a_entity);  // callee at 0xb54d10
 };
 
 class hkpEntity : public hkReferencedObject

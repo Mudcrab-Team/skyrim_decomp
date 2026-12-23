@@ -10,6 +10,7 @@
 // What the graph knows about the generator it blends to.
 hkbNodeInfo* hkbBlendingTransitionEffect::GetToNodeInfo(const hkbBehaviorGraph& a_graph) const
 {
+    // Cleared first: the compiled code clears the register before the call.
     hkbNodeInfo* infos = nullptr;
     const int    index = a_graph.GetNodeIndex(toGenerator);
     infos = a_graph.nodeInfos->_data;

@@ -5,6 +5,7 @@
 // hkpWorld::gravity: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkbContext: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what these functions need is declared
 // LockCriticalOperations, UnlockCriticalOperations, unk00, GetPhysicsWorld, Deactivate, unk10, unkA0, isInitialVelocityAdded: GUESS(low); offsets and sizes are from the listing
+// Bases left out: hkpWorld (hkReferencedObject); hkbCharacterControllerModifier (hkbModifier, hkbNode, hkbBindable)
 #pragma once
 
 #include <cstddef>

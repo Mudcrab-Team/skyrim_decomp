@@ -4,6 +4,7 @@
 // hkpConstraintListener, hkpWorld, hkpPairCollisionFilter, hkpConstraintCollisionFilter: EXE_RTTI STANDIN; only what these functions need is declared
 // hkpWorld::constraintListeners: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // AddConstraintListener, unk000, unk48, AddedToWorld, IndexOf: GUESS(low); offsets and sizes are from the listing
+// Bases left out: hkpWorld (hkReferencedObject)
 #pragma once
 
 #include <cstddef>

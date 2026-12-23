@@ -6,6 +6,7 @@
 // hkpSimpleMeshShape::GetFirstKey, hkpSimpleMeshShape::GetNextKey, hkpSimpleMeshShape::GetChildShape: CRASHLOGGER_PDB(59818@2026.10.24)
 // IsDegenerate, SetTransformedPosition, Triangle, a, b, c, weldingInfo, radius, unk24, weldingType, isExtruded, vertices, extrusion, GetChildShape, g_degenerateTriangleTolerance, GetAabb, unk28, triangles, unk50: GUESS(low); offsets and sizes are from the listing
 // MeshShapeContainer: GUESS(low) STANDIN; only what these functions need is declared
+// Bases left out: hkpTriangleShape (hkpConvexShape, hkpSphereRepShape); hkpSimpleMeshShape (hkpShapeCollection)
 #pragma once
 
 #include <cstddef>

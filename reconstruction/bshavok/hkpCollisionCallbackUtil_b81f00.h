@@ -2,8 +2,9 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // hkpWorldExtension, hkpEndOfStepCallbackUtil, hkpCollisionCallbackUtil: EXE_RTTI
-// hkpConstraintListener, hkpContactListener, hkpWorld: EXE_RTTI STANDIN; only what these functions need is declared
-// RemoveContactListener, RemoveConstraintListener, Unk01, Unk02, PerformAttachToWorld, PerformDetachFromWorld, unk10, endOfStepCallbackUtil: GUESS(low); offsets and sizes are from the listing
+// hkpConstraintListener, hkpWorldPostSimulationListener, hkpWorld: EXE_RTTI STANDIN; only what these functions need is declared
+// RemoveWorldPostSimulationListener, RemoveConstraintListener, Unk01, Unk02, PerformAttachToWorld, PerformDetachFromWorld, unk10, endOfStepCallbackUtil: GUESS(low); offsets and sizes are from the listing
+// Bases left out: hkpWorld (hkReferencedObject)
 #pragma once
 
 #include <cstddef>
@@ -17,17 +18,17 @@ public:
     virtual ~hkpConstraintListener();
 };
 
-class hkpContactListener
+class hkpWorldPostSimulationListener
 {
 public:
-    virtual ~hkpContactListener();
+    virtual ~hkpWorldPostSimulationListener();
 };
 
 class hkpWorld
 {
 public:
-    void RemoveContactListener(hkpContactListener* a_listener);        // callee at 0xb591a0
-    void RemoveConstraintListener(hkpConstraintListener* a_listener);  // callee at 0xb58de0
+    void RemoveWorldPostSimulationListener(hkpWorldPostSimulationListener* a_listener);  // callee at 0xb591a0
+    void RemoveConstraintListener(hkpConstraintListener* a_listener);                    // callee at 0xb58de0
 };
 
 class hkpWorldExtension : public hkReferencedObject
@@ -41,7 +42,7 @@ public:
     std::uint8_t unk10[0x10];  // 10
 };
 
-class hkpEndOfStepCallbackUtil : public hkReferencedObject, public hkpContactListener
+class hkpEndOfStepCallbackUtil : public hkReferencedObject, public hkpWorldPostSimulationListener
 {
 };
 

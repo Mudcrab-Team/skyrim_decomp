@@ -5,6 +5,7 @@
 // hkpSphereShape::radius: CRASHLOGGER_PDB(59818@2026.10.24)
 // TimerCommand, name, ticks, unk0C, MonitorStream, unk00, current, unk10, end, g_monitorStreamTlsSlot, AddTimerCommand, RayCastInput, CastRayAgainstSphere, CastRay: GUESS(low); offsets and sizes are from the listing
 // RayCastOutput: GUESS(low) STANDIN; only what these functions need is declared
+// Bases left out: hkpSphereShape (hkpConvexShape, hkpSphereRepShape)
 #pragma once
 
 #include <cstddef>

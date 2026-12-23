@@ -4,6 +4,7 @@
 // hkbStateMachine: EXE_RTTI STANDIN; only what these functions need is declared
 // hkbStateMachine::states: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // StateVisitor, Visit, hkbStateMachineStateInfo, Unk01, Unk02, Accept, unk10: GUESS(low); offsets and sizes are from the listing
+// Bases left out: hkbStateMachine (hkbGenerator, hkbNode, hkbBindable)
 #pragma once
 
 #include <cstddef>

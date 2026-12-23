@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // hkOArchive, hkRemoteObjectProcess: EXE_RTTI STANDIN; only what these functions need is declared
 // Write8u, Write32, g_remoteProtocolVersion, SendVersion, unk10, outStream: GUESS(low); offsets and sizes are from the listing
+// Bases left out: hkOArchive (hkReferencedObject); hkRemoteObjectProcess (hkProcess)
 #pragma once
 
 #include <cstddef>

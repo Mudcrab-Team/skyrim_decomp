@@ -4,6 +4,7 @@
 // hkpStiffSpringChainData: EXE_RTTI
 // maxSizeOfSchema, sizeOfSchemas, numSolverResults, numSolverElemTemps, atoms, sizeOfAllAtoms, GetConstraintInfo, userData, infos: GUESS(low); offsets and sizes are from the listing
 // ConstraintInfo: GUESS(low) STANDIN; only what these functions need is declared
+// Bases left out: hkpStiffSpringChainData (hkpConstraintChainData, hkpConstraintData)
 #pragma once
 
 #include <cstddef>

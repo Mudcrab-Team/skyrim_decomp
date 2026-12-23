@@ -4,6 +4,7 @@
 // hkbSequenceInternalState, hkbSequence: EXE_RTTI STANDIN; only what these functions need is declared
 // nextSampleEvents, nextSampleReals, nextSampleBools, nextSampleInts, time, isEnabled, CreateInternalState: GUESS(low); offsets and sizes are from the listing
 // EmptyArray: GUESS(low) STANDIN; only what these functions need is declared
+// Bases left out: hkbSequence (hkbModifier, hkbNode, hkbBindable)
 #pragma once
 
 #include <cstddef>

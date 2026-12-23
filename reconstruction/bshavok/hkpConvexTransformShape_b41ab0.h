@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // hkpConvexTransformShape: EXE_RTTI STANDIN; only what these functions need is declared
 // Unk11, unk28, child, unk38, transform: GUESS(low); offsets and sizes are from the listing
+// Bases left out: hkpConvexTransformShape (hkpConvexTransformShapeBase)
 #pragma once
 
 #include <cstddef>

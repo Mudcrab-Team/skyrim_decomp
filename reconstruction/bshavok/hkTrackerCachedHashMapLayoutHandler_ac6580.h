@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // hkTrackerCachedHashMapLayoutHandler: EXE_RTTI
 // TrackedArray, type, count, start, size, CachedHashMap, elements, numElements, hashMod, FindBlock, TypeCache, NewType, LayoutContext, unk00, types, GetReferences: GUESS(low); offsets and sizes are from the listing
+// Bases left out: hkTrackerCachedHashMapLayoutHandler (hkTrackerLayoutHandler)
 #pragma once
 
 #include <cstddef>

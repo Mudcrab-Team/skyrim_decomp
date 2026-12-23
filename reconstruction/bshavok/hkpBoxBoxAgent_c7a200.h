@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // hkpBoxBoxAgent: EXE_RTTI STANDIN; only what these functions need is declared
 // BoxBoxContactPoint, featureId, contactPointId, Cleanup, unk18, contactPoints, unk40, numContactPoints: GUESS(low); offsets and sizes are from the listing
+// Bases left out: hkpBoxBoxAgent (hkpIterativeLinearCastAgent)
 #pragma once
 
 #include <cstddef>

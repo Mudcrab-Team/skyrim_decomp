@@ -5,6 +5,7 @@
 // hkpEntity::GetCollidable: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkpEntity::collidable: CRASHLOGGER_PDB(59818@2026.10.24)
 // unk00, IsCollisionEnabled, disabledEntities: GUESS(low); offsets and sizes are from the listing
+// Bases left out: hkpEntity (hkpWorldObject)
 #pragma once
 
 #include <cstddef>

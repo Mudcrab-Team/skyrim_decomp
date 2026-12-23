@@ -2,13 +2,16 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // hkpMultiRayShape: EXE_RTTI
-// Ray, start, end, CalcContentStatistics, rays: GUESS(low); offsets and sizes are from the listing
+// g_class32624f0, Ray, start, end, CalcContentStatistics, rays: GUESS(low); offsets and sizes are from the listing
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "hkClass_b05680.h"
+
+// The descriptions of classes that are passed on.
+extern const hkClass g_class32624f0;
 
 struct Ray
 {

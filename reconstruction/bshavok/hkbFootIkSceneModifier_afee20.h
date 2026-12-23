@@ -2,7 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // hkbFootIkSceneModifier: EXE_RTTI
-// FootIkDriver, sub_1409F6360, Modify: GUESS(low); offsets and sizes are from the listing
+// FootIkDriver, Functionad2300, Modify: GUESS(low); offsets and sizes are from the listing
+// Bases left out: hkbFootIkSceneModifier (hkbSceneModifier)
 #pragma once
 
 #include <cstddef>
@@ -13,7 +14,7 @@
 class FootIkDriver
 {
 public:
-    void sub_1409F6360(void* a_skeleton, void* a_poses);  // callee at 0xad2300
+    void Functionad2300(void* a_skeleton, void* a_poses);  // callee at 0xad2300
 };
 
 class hkbFootIkSceneModifier : public hkReferencedObject

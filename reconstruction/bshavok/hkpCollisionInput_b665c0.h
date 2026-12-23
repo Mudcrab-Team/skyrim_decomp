@@ -7,6 +7,7 @@
 // hkpCollisionInput: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what these functions need is declared
 // hkpCachingShapePhantom::world, hkpCachingShapePhantom::userData: CRASHLOGGER_PDB(59818@2026.10.24)
 // unk00, Unk01, Unk02, hkpCollisionDetail, agent, unk50: GUESS(low); offsets and sizes are from the listing
+// Bases left out: hkpWorld (hkReferencedObject); hkpCachingShapePhantom (hkpShapePhantom, hkpPhantom, hkpWorldObject)
 #pragma once
 
 #include <cstddef>

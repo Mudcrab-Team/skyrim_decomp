@@ -4,6 +4,7 @@
 // hkIstream, hkLoader: EXE_RTTI
 // hkStreamReader: EXE_RTTI STANDIN; only what these functions need is declared
 // IsOk, memSizeAndFlags, referenceCount, streamReader, Unk01, Unk02, Load, LoadFile: GUESS(low); offsets and sizes are from the listing
+// Bases left out: hkIstream (hkReferencedObject)
 #pragma once
 
 #include <cstddef>

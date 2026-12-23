@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // hkDataWorldNative, hkDataClassNative: EXE_RTTI STANDIN; only what these functions need is declared
 // klass, world, ClassRegistry, Unk01, Unk02, Unk03, GetClassByName, ClassTable, Find, Insert, unk00, FindClass, registry, unk18, classes: GUESS(low); offsets and sizes are from the listing
+// Bases left out: hkDataWorldNative (hkDataWorld)
 #pragma once
 
 #include <cstddef>
@@ -12,7 +13,7 @@
 
 class hkDataWorldNative;
 
-class hkDataClassNative : public hkDataObjectImpl
+class hkDataClassNative : public hkDataClassImpl
 {
 public:
     // A view on a class that already exists.

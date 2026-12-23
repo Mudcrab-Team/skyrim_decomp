@@ -5,6 +5,7 @@
 // hkpEntityListener::EntityAddedCallback, hkpEntityListener::EntityRemovedCallback: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkpDisableEntityCollisionFilter::EntityRemovedCallback: CRASHLOGGER_PDB(59818@2026.10.24)
 // RemoveEntityListener, Functionba5e40, disabledEntities: GUESS(low); offsets and sizes are from the listing
+// Bases left out: hkpEntity (hkpWorldObject)
 #pragma once
 
 #include <cstddef>

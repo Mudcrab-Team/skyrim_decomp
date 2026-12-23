@@ -4,6 +4,7 @@
 // hkDataWorld, hkXmlTagfileReader: EXE_RTTI
 // hkStreamReader: EXE_RTTI STANDIN; only what these functions need is declared
 // XmlTagfileParser, Parse, unk00, Load: GUESS(low); offsets and sizes are from the listing
+// Bases left out: hkXmlTagfileReader (hkTagfileReader)
 #pragma once
 
 #include <cstddef>

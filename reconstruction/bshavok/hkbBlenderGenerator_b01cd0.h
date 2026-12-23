@@ -5,6 +5,7 @@
 // hkbBlenderGenerator: EXE_RTTI STANDIN; only what these functions need is declared
 // hkStringPtr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what these functions need is declared
 // text, unk00, generator, unk38, weight, worldFromModelWeight, IsValid, unk10, flags, unk5C, children: GUESS(low); offsets and sizes are from the listing
+// Bases left out: hkbBlenderGeneratorChild (hkbBindable); hkbBlenderGenerator (hkbGenerator, hkbNode, hkbBindable)
 #pragma once
 
 #include <cstddef>

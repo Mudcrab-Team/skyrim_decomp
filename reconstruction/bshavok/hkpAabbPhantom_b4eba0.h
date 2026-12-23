@@ -6,6 +6,7 @@
 // hkpPhantom::AddOverlappingCollidable: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkpAabbPhantom::overlappingCollidables, hkpAabbPhantom::orderDirty: CRASHLOGGER_PDB(59818@2026.10.24)
 // Functionb4f280, unk10, AddOverlappingCollidable: GUESS(low); offsets and sizes are from the listing
+// Bases left out: hkpPhantom (hkpWorldObject)
 #pragma once
 
 #include <cstddef>

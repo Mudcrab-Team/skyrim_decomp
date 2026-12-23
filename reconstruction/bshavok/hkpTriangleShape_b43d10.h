@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // hkpTriangleShape: EXE_RTTI STANDIN; only what these functions need is declared
 // g_triangleVertexCorner, g_triangleVertexExtrusion, ConvertVertexIdsToVertices, unk20, vertices, extrusion: GUESS(low); offsets and sizes are from the listing
+// Bases left out: hkpTriangleShape (hkpConvexShape, hkpSphereRepShape)
 #pragma once
 
 #include <cstddef>

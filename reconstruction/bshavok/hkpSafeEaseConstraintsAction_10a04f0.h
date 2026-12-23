@@ -6,6 +6,7 @@
 // hkpAction::world: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkpSafeEaseConstraintsAction::ConstraintRemovedCallback: CRASHLOGGER_PDB(59818@2026.10.24)
 // RemoveAction, RestoreConstraints, unk18, ConstraintAddedCallback, ConstraintRemovedCallback: GUESS(low); offsets and sizes are from the listing
+// Bases left out: hkpWorld (hkReferencedObject); hkpEaseConstraintsAction (hkpArrayAction)
 #pragma once
 
 #include <cstddef>

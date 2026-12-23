@@ -4,6 +4,7 @@
 // hkbBehaviorGraph: EXE_RTTI STANDIN; only what these functions need is declared
 // hkbBehaviorGraph::rootGenerator: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetChildren, unk10: GUESS(low); offsets and sizes are from the listing
+// Bases left out: hkbBehaviorGraph (hkbGenerator, hkbNode, hkbBindable)
 #pragma once
 
 #include <cstddef>

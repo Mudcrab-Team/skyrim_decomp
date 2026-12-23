@@ -5,6 +5,7 @@
 // hkpConstraintInstance::owner, hkpCollisionEvent, hkpCollisionEvent::source, hkpCollisionEvent::bodies, hkpCollisionEvent::contactMgr, hkpContactPointEvent, hkpContactPointEvent::type, hkpContactPointEvent::contactPoint, hkpContactPointEvent::contactPointProperties, hkpContactListener::ContactPointCallback, hkpContactListener::CollisionAddedCallback: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkpTriggerVolume::CollisionAddedCallback: CRASHLOGGER_PDB(59818@2026.10.24)
 // Functionb87470, Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, Unk07, Unk08, Unk09, Unk0A, Unk0B, Unk0C, Unk0D, Unk0E, Unk0F, GetConstraintInstance, hkpContactPointProperties, unk00, flags, QueueEvent: GUESS(low); offsets and sizes are from the listing
+// Bases left out: hkpTriggerVolume (hkpWorldPostSimulationListener, hkpEntityListener)
 #pragma once
 
 #include <cstddef>

@@ -13,7 +13,7 @@ void* hkContainerResourceMap::FindObject(const char* a_name, const void** a_type
     if (a_typeOut) {
         *a_typeOut = nullptr;
     }
-    hkResourceHandle* resource = container.FindResource(a_name, nullptr);
+    hkResourceHandle* resource = resources.Find(a_name, nullptr);
     if (!resource) {
         return nullptr;
     }

@@ -4,6 +4,7 @@
 // hkpSimulationIsland: EXE_RTTI
 // hkMemorySystem, hkpDefaultWorldMemoryWatchDog: EXE_RTTI STANDIN; only what these functions need is declared
 // IslandArrays, GetIsland, unk00, active, inactive, Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, Unk07, SolverCanAllocSingleBlock, GetInstance, ReduceConstraints, FreeHeapMemoryTillRuntimeBlockIsAvailable, memoryLimit: GUESS(low); offsets and sizes are from the listing
+// Bases left out: hkpDefaultWorldMemoryWatchDog (hkWorldMemoryAvailableWatchDog)
 #pragma once
 
 #include <cstddef>

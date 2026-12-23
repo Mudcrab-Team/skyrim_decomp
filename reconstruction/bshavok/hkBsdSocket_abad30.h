@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // hkBsdSocket: EXE_RTTI STANDIN; only what these functions need is declared
 // SocketSet, count, sockets, SocketTimeout, seconds, microseconds, CanRead, unk10, socket: GUESS(low); offsets and sizes are from the listing
+// Bases left out: hkBsdSocket (hkSocket)
 #pragma once
 
 #include <cstddef>

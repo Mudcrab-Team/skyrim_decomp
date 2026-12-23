@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // hkpGskfAgent: EXE_RTTI
 // hkpGskManifold, Point, unk00, id, unk04, RemovePoint, numContactPoints, unk03, points, unk10, manifold: GUESS(low); offsets and sizes are from the listing
+// Bases left out: hkpGskfAgent (hkpGskBaseAgent, hkpIterativeLinearCastAgent, hkpCollisionAgent)
 #pragma once
 
 #include <cstddef>

@@ -9,6 +9,7 @@
 #include <cstdint>
 
 #include "NameTable_c5cd90.h"
+#include "hkDataObjectImpl_c5bbc0.h"
 
 class hkDataObjectDict;
 
@@ -25,7 +26,7 @@ struct MemberValue
     const char*             name;    // 08
 };
 
-class hkDataObjectDict : public hkReferencedObject
+class hkDataObjectDict : public hkDataObjectImpl
 {
 public:
     virtual MemberValue GetMember(const char* a_name) const;

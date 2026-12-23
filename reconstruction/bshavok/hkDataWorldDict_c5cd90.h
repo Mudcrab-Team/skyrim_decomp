@@ -4,12 +4,14 @@
 // hkDataClassDict, hkDataWorldDict: EXE_RTTI STANDIN; only what these functions need is declared
 // name, type, unk10, defaultValue, Unk01, Unk02, Unk03, Unk04, Unk05, GetNumDeclaredMembers, Unk07, FindDeclaredMember, GetNumMembers, Unk0A, FindMember, owner, unk18, parent, unk30, members, FindLast, ClassHandle, impl, SetClassMemberDefault, classes: GUESS(low); offsets and sizes are from the listing
 // DeclaredMember: GUESS(low) STANDIN; only what these functions need is declared
+// Bases left out: hkDataWorldDict (hkDataWorld)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "NameTable_c5cd90.h"
+#include "hkDataObjectImpl_c5bbc0.h"
 
 struct DeclaredMember
 {
@@ -19,7 +21,7 @@ struct DeclaredMember
     const void*  defaultValue;  // 20
 };
 
-class hkDataClassDict : public hkReferencedObject
+class hkDataClassDict : public hkDataClassImpl
 {
 public:
     virtual void         Unk01();

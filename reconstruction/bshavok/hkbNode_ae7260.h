@@ -5,6 +5,7 @@
 // hkbNode::cloneState, hkbCharacter::behaviorGraph, hkbContext::character: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkbContext: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what these functions need is declared
 // unk10, hkbNodeInfo, unk00, forwardIndex, unk6C, isForwarded, unk8A, GetNodeClone, GetNodeIndex, nodeInfos, nodeToIndexMap: GUESS(low); offsets and sizes are from the listing
+// Bases left out: hkbNode (hkbBindable); hkbBehaviorGraph (hkbGenerator, hkbNode, hkbBindable); hkbCharacter (hkReferencedObject)
 #pragma once
 
 #include <cstddef>

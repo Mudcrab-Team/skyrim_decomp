@@ -5,6 +5,7 @@
 // hkbCharacter::ragdollDriver, hkbContext::character: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkbContext: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what these functions need is declared
 // hkbGeneratorOutput, RagdollInstance, unk00, rigidBodies, RagdollInterface, instance, RagdollDriver, GetRagdoll, ExtractRagdollPose, Modify, unk10, poseMatchingBone0, poseMatchingBone1, poseMatchingBone2, enableComputeWorldFromModel: GUESS(low); offsets and sizes are from the listing
+// Bases left out: hkbCharacter (hkReferencedObject); hkbExtractRagdollPoseModifier (hkbModifier, hkbNode, hkbBindable)
 #pragma once
 
 #include <cstddef>

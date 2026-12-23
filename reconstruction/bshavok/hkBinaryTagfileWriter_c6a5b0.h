@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // hkBinaryTagfileWriter: EXE_RTTI
 // TagfileStream, Unk01, Unk02, IsOk, Unk04, Flush, TagfileOutput, Write, unk00, Save: GUESS(low); offsets and sizes are from the listing
+// Bases left out: hkBinaryTagfileWriter (hkTagfileWriter)
 #pragma once
 
 #include <cstddef>

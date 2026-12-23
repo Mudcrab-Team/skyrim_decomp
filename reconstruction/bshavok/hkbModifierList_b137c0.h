@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // hkbNode, hkbModifierList: EXE_RTTI STANDIN; only what these functions need is declared
 // NodeVisitor, Functionaeef80, Unk17, unk10, modifiers: GUESS(low); offsets and sizes are from the listing
+// Bases left out: hkbModifierList (hkbModifier, hkbNode, hkbBindable)
 #pragma once
 
 #include <cstddef>

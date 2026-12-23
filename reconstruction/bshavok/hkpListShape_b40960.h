@@ -6,6 +6,7 @@
 // CalcSizeForSpuInput::isFixedOrKeyframed, CalcSizeForSpuInput::hasDynamicMotionSaved: CRASHLOGGER_PDB(59818@2026.10.24)
 // CalcSizeForSpuInput, Unk01, Unk02, Unk03, Unk04, Unk05, shape, collisionFilterInfo, shapeSize, numChildShapes, unk14, unk20: GUESS(low); offsets and sizes are from the listing
 // SizedShape, ListShapeChild: GUESS(low) STANDIN; only what these functions need is declared
+// SizedShape stands for hkpShape with its first virtual functions declared; bases left out: hkpListShape (hkpShapeCollection)
 #pragma once
 
 #include <cstddef>

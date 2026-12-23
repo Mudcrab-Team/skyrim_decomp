@@ -6,6 +6,7 @@
 // hkbEvent, hkbEvent::id: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkbContext: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what these functions need is declared
 // unk00, internalToExternal, HandleEvent, unk10, enableEventId, disableEventId, unk98, eventIdMap, unkB0, time, isEnabled: GUESS(low); offsets and sizes are from the listing
+// Bases left out: hkbSymbolIdMap (hkReferencedObject); hkbSequence (hkbModifier, hkbNode, hkbBindable)
 #pragma once
 
 #include <cstddef>

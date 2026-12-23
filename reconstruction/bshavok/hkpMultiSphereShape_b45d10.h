@@ -4,6 +4,7 @@
 // hkpMultiSphereShape: EXE_RTTI STANDIN; only what these functions need is declared
 // RayCastInput, SphereDistances, values, FindNearestSphere, FillRayOutput, CastRay, numSpheres, unk24, spheres: GUESS(low); offsets and sizes are from the listing
 // RayCastOutput: GUESS(low) STANDIN; only what these functions need is declared
+// Bases left out: hkpMultiSphereShape (hkpSphereRepShape)
 #pragma once
 
 #include <cstddef>

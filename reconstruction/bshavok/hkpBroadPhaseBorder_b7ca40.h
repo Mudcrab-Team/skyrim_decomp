@@ -4,6 +4,7 @@
 // hkpEntity, hkpWorld, hkpWorldDeletionListener, hkpPhantomOverlapListener, hkpBroadPhaseBorder: EXE_RTTI STANDIN; only what these functions need is declared
 // hkpEntity::world: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // RemoveEntity, SetMotionType, Unk01, Unk02, MaxPositionExceededCallback, unk20, unk30, type: GUESS(low); offsets and sizes are from the listing
+// Bases left out: hkpWorld (hkReferencedObject); hkpEntity (hkpWorldObject); hkpBroadPhaseBorder (hkpWorldPostSimulationListener)
 #pragma once
 
 #include <cstddef>
@@ -16,7 +17,7 @@ class hkpEntity;
 class hkpWorld
 {
 public:
-    std::int32_t RemoveEntity(std::int32_t& a_result, hkpEntity* a_entity);
+    std::int32_t RemoveEntity(std::int32_t& a_result, hkpEntity* a_entity);  // callee at 0xb54d10
 };
 
 class hkpEntity : public hkReferencedObject

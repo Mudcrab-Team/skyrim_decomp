@@ -4,6 +4,7 @@
 // hkMemoryResourceHandle: EXE_RTTI
 // hkStringPtr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what these functions need is declared
 // text, ExternalLink, memberName, externalId, AddExternalLink, unk10, references: GUESS(low); offsets and sizes are from the listing
+// Bases left out: hkMemoryResourceHandle (hkResourceHandle, hkResourceBase)
 #pragma once
 
 #include <cstddef>

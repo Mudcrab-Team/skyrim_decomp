@@ -1,7 +1,6 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; through hkpCdBody_b3fce0.h, community declarations).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// hkDataClassImpl: EXE_RTTI
 // hkDataClassDict: EXE_RTTI STANDIN; only what these functions need is declared
 // ObjectByName, Find, unk00, WorldClasses, byName, DataWorld, classes, MemberType, className, name, type, unk10, kind, tupleSize, defaultValue, owner, memberClass, GetDeclaredMemberInfo, world, unk18, members: GUESS(low); offsets and sizes are from the listing
 // DeclaredMember, MemberInfo: GUESS(low) STANDIN; only what these functions need is declared
@@ -10,9 +9,7 @@
 #include <cstddef>
 #include <cstdint>
 
-#include "hkpCdBody_b3fce0.h"
-
-class hkDataClassImpl;
+#include "hkDataObjectImpl_c5bbc0.h"
 
 class ObjectByName
 {
@@ -62,7 +59,7 @@ struct MemberInfo
     const void*            defaultValue;  // 28
 };
 
-class hkDataClassDict : public hkReferencedObject
+class hkDataClassDict : public hkDataClassImpl
 {
 public:
     virtual void GetDeclaredMemberInfo(std::int32_t a_index, MemberInfo& a_infoOut) const;

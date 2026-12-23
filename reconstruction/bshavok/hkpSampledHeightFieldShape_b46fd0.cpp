@@ -20,5 +20,5 @@ void hkpSampledHeightFieldShape::CastSphere(const SphereCastInput& a_input, cons
     }
     ray.from(1) += radius;
     ray.to(1) += radius;
-    sub_140A68850(ray, a_cdBody, true, a_input.maxExtraPenetration, a_collector);
+    Functionb47110(ray, a_cdBody, true, a_input.maxExtraPenetration, a_collector);
 }

@@ -4,6 +4,7 @@
 // hkTrackerStringMapLayoutHandler: EXE_RTTI
 // start, end, TrackedType, unk00, name, TrackedLayout, size, alignment, unk0C, ownsKeys, GetLayout: GUESS(low); offsets and sizes are from the listing
 // hkSubString: GUESS(low) STANDIN; only what these functions need is declared
+// Bases left out: hkTrackerStringMapLayoutHandler (hkTrackerLayoutHandler)
 #pragma once
 
 #include <cstddef>

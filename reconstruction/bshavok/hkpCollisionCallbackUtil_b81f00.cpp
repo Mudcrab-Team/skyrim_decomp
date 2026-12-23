@@ -10,6 +10,6 @@
 // Stops both listeners.
 void hkpCollisionCallbackUtil::PerformDetachFromWorld(hkpWorld* a_world)
 {
-    a_world->RemoveContactListener(&endOfStepCallbackUtil);
+    a_world->RemoveWorldPostSimulationListener(&endOfStepCallbackUtil);
     a_world->RemoveConstraintListener(this);
 }

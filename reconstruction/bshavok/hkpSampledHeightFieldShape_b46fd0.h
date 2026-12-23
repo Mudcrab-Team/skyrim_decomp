@@ -2,7 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // hkpRayHitCollector, hkpSampledHeightFieldShape: EXE_RTTI STANDIN; only what these functions need is declared
-// SphereCastInput, from, to, unk20, radius, maxExtraPenetration, RayCastInput, CastSphere, sub_140A68850, heightSign: GUESS(low); offsets and sizes are from the listing
+// SphereCastInput, from, to, unk20, radius, maxExtraPenetration, RayCastInput, CastSphere, Functionb47110, heightSign: GUESS(low); offsets and sizes are from the listing
+// Bases left out: hkpSampledHeightFieldShape (hkpHeightFieldShape)
 #pragma once
 
 #include <cstddef>
@@ -32,7 +33,7 @@ class hkpSampledHeightFieldShape : public hkpShape
 {
 public:
     virtual void CastSphere(const SphereCastInput& a_input, const hkpCdBody& a_cdBody, hkpRayHitCollector& a_collector) const;
-    void sub_140A68850(const RayCastInput& a_input, const hkpCdBody& a_cdBody, bool a_isSphereCast, float a_maxExtraPenetration,
+    void Functionb47110(const RayCastInput& a_input, const hkpCdBody& a_cdBody, bool a_isSphereCast, float a_maxExtraPenetration,
         hkpRayHitCollector& a_collector) const;  // callee at 0xb47110
 
     std::uint8_t unk20[0x14];  // 20

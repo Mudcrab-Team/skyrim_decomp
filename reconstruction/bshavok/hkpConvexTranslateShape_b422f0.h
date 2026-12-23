@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // hkpConvexTranslateShape: EXE_RTTI STANDIN; only what these functions need is declared
 // GetAabb, unk28, child, unk38, translation, Move: GUESS(low); offsets and sizes are from the listing
+// Bases left out: hkpConvexTranslateShape (hkpConvexTransformShapeBase)
 #pragma once
 
 #include <cstddef>

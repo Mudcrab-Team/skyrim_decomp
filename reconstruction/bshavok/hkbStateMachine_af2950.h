@@ -5,7 +5,8 @@
 // hkbStateMachine::isActive, hkbStateMachine::activeTransitions, hkbStateMachine::transitionFlags, hkbStateMachine::wildcardTransitionFlags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkbContext: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what these functions need is declared
 // hkbStateMachine::Deactivate: CRASHLOGGER_PDB(59818@2026.10.24)
-// ReserveArray, SetArraySize, ReserveExactly, sub_140A1B790, sub_140A1D5D0, unk10, unk89, numActiveTransitions, unkBC, unkE0, nestedStates: GUESS(low); offsets and sizes are from the listing
+// ReserveArray, SetArraySize, ReserveExactly, Functionaf7730, Functionaf9570, unk10, unk89, numActiveTransitions, unkBC, unkE0, nestedStates: GUESS(low); offsets and sizes are from the listing
+// Bases left out: hkbStateMachine (hkbGenerator, hkbNode, hkbBindable)
 #pragma once
 
 #include <cstddef>
@@ -42,8 +43,8 @@ class hkbStateMachine : public hkReferencedObject
 {
 public:
     virtual void Deactivate(const hkbContext& a_context);
-    void         sub_140A1B790(std::int32_t a_index, const hkbContext& a_context);  // callee at 0xaf7730
-    void         sub_140A1D5D0(const hkbContext& a_context);                        // callee at 0xaf9570
+    void         Functionaf7730(std::int32_t a_index, const hkbContext& a_context);  // callee at 0xaf7730
+    void         Functionaf9570(const hkbContext& a_context);                        // callee at 0xaf9570
 
     std::uint8_t    unk10[0x78];              // 10
     hkBool          isActive;                 // 88

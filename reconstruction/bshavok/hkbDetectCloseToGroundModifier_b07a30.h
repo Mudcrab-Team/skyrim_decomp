@@ -5,6 +5,7 @@
 // hkStringPtr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what these functions need is declared
 // hkbDetectCloseToGroundModifier::IsValid: CRASHLOGGER_PDB(59818@2026.10.24)
 // text, IsBoneSet, variableBindingSet, unk18, boneIndex, animBoneIndex: GUESS(low); offsets and sizes are from the listing
+// Bases left out: hkbDetectCloseToGroundModifier (hkbModifier, hkbNode, hkbBindable)
 #pragma once
 
 #include <cstddef>

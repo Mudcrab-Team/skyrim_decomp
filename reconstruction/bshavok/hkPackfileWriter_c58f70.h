@@ -4,6 +4,7 @@
 // hkVtableClassRegistry, hkBuiltinTypeRegistry, hkPackfileWriter: EXE_RTTI STANDIN; only what these functions need is declared
 // HasVtable, Unk01, Unk02, Unk03, GetClassFromVirtualInstance, Unk04, GetVtableClassRegistry, g_builtinTypeRegistry, g_defaultObjectListener, SetContents, AddObject, unk10, objectIndex, unk30, contentsIndex, contentsClassIndex: GUESS(low); offsets and sizes are from the listing
 // hkClass: GUESS(low) STANDIN; only what these functions need is declared
+// Bases left out: hkVtableClassRegistry (hkSingleton<...>); hkBuiltinTypeRegistry (hkSingleton<...>)
 #pragma once
 
 #include <cstddef>

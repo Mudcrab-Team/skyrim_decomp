@@ -4,6 +4,7 @@
 // hkbVariableBindingSet, hkbMirrorModifier: EXE_RTTI STANDIN; only what these functions need is declared
 // hkbVariableBindingSet::bindings: CRASHLOGGER_PDB(59818@2026.10.24)
 // CloneNode, variableBindingSet, unk18, cloneState, unk43: GUESS(low); offsets and sizes are from the listing
+// Bases left out: hkbMirrorModifier (hkbModifier, hkbNode, hkbBindable)
 #pragma once
 
 #include <cstddef>

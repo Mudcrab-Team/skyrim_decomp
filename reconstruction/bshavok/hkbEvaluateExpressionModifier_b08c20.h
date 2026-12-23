@@ -5,6 +5,7 @@
 // hkbContext: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what these functions need is declared
 // unk00, raisedEvent, wasTrueInPreviousFrame, unk13, expressionsData, internalExpressionsData, SetInternalState, unk10, expressions, unk58, unk68: GUESS(low); offsets and sizes are from the listing
 // hkbExpressionData, InternalExpressionData: GUESS(low) STANDIN; only what these functions need is declared
+// Bases left out: hkbEvaluateExpressionModifier (hkbModifier, hkbNode, hkbBindable)
 #pragma once
 
 #include <cstddef>

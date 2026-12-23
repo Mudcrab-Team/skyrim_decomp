@@ -1,10 +1,10 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names; CommonLibSSE-NG declarations; through hkpCdBody_b3fce0.h, community declarations).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// hkpConstraintInstance, hkpWorld, hkpEntity, hkpSimpleConstraintContactMgr: EXE_RTTI STANDIN; only what these functions need is declared
-// hkpConstraintInfo: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// hkpWorld, hkpEntity, hkpSimpleConstraintContactMgr: EXE_RTTI STANDIN; only what these functions need is declared
 // hkpEntity::world: CRASHLOGGER_PDB(59818@2026.10.24)
-// Functionb6f2f0, IsFixedOrKeyframed, unk18, motionType, entityA, entityB, unk20, flags, AddConstraintToWorld: GUESS(low); offsets and sizes are from the listing
+// BodyPair, unk00, Functionb6f2f0, IsFixedOrKeyframed, unk18, motionType, entityA, entityB, unk20, flags, AddPairToWorld: GUESS(low); offsets and sizes are from the listing
+// Bases left out: hkpWorld (hkReferencedObject); hkpEntity (hkpWorldObject); hkpSimpleConstraintContactMgr (hkpDynamicsContactMgr, hkpContactMgr)
 #pragma once
 
 #include <cstddef>
@@ -12,13 +12,12 @@
 
 #include "hkpCdBody_b3fce0.h"
 
-struct hkpConstraintInfo;
-class hkpConstraintInstance;
+struct BodyPair;
 
 class hkpWorld
 {
 public:
-    void Functionb6f2f0(hkpConstraintInstance* a_constraint, float a_arg2, hkpConstraintInfo& a_info);
+    void Functionb6f2f0(BodyPair* a_pair, float a_arg2, void* a_arg3);
 };
 
 class hkpEntity : public hkReferencedObject
@@ -32,9 +31,10 @@ public:
     std::uint8_t motionType;    // 160
 };
 
-class hkpConstraintInstance : public hkReferencedObject
+// Two bodies that touch; what else it holds is not known.
+struct BodyPair
 {
-public:
+    std::uint8_t unk00[0x10];  // 00
     hkpEntity*   entityA;      // 10
     hkpEntity*   entityB;      // 18
     std::uint8_t unk20[0x1B];  // 20
@@ -44,5 +44,5 @@ public:
 class hkpSimpleConstraintContactMgr : public hkReferencedObject
 {
 public:
-    virtual void AddConstraintToWorld(hkpConstraintInstance* a_constraint, float a_arg2, hkpConstraintInfo& a_info);
+    virtual void AddPairToWorld(BodyPair* a_pair, float a_arg2, void* a_arg3);
 };

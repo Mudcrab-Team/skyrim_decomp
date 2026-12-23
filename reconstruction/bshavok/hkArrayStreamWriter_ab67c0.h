@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // hkArrayStreamWriter: EXE_RTTI STANDIN; only what these functions need is declared
 // ReserveArray, SetArraySize, ReserveExactly, MemCpy, GrowArray, Write, array, offset: GUESS(low); offsets and sizes are from the listing
+// Bases left out: hkArrayStreamWriter (hkStreamWriter)
 #pragma once
 
 #include <cstddef>
