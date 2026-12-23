@@ -9330,6 +9330,9 @@ def dry_run_sample(bot, directory, limit, skipped=None):
     return selected
 
 
+REPLAY_MIN_PRS = 3  # a sampled replay that stops early must have run at least this many PRs
+
+
 def dry_run_open_prs(bot, seed=None, sample_limit=None):
     """Replay open PRs without writes or paid work. Return the number of unexpected failures.
 
@@ -9339,7 +9342,13 @@ def dry_run_open_prs(bot, seed=None, sample_limit=None):
     GitHub blips on a replayed PR are skipped without failing the deploy. Any other exception is a fault, and so is
     a replay in which every PR was skipped, because it ran none of the candidate. With no PR to sample it passes.
     Every skip is temporary, so that last case also sets `bot.replay_ran_nothing`: the deploy tries again later.
+
+    A sampled replay starts no further PR once half of the deploy's time limit is gone, if REPLAY_MIN_PRS have run and
+    none failed. The deploy kills a replay at the limit and drops all its results, so a slow host with large PRs open
+    could never take an update.
     """
+    began = time.monotonic()
+    budget = pr_bot_deploy.dry_run_timeout_from_env() / 2 if sample_limit is not None else None
     bot.replay_ran_nothing = False
     directory = bot.work / 'dry'
     directory.mkdir(parents=True, exist_ok=True)
@@ -9359,7 +9368,12 @@ def dry_run_open_prs(bot, seed=None, sample_limit=None):
         print(f'{stamp()} dry run: selected {len(prs)} PR(s), up to {sample_limit} recent plus saved bot errors',
               flush=True)
     failures, skipped, reasons = 0, len(unsampled), []
-    for pr in outside_first(prs, bot.maintainers):
+    for done, pr in enumerate(outside_first(prs, bot.maintainers)):
+        ran = done - failures - (skipped - len(unsampled))
+        if budget is not None and not failures and ran >= REPLAY_MIN_PRS and time.monotonic() - began >= budget:
+            print(f'{stamp()} dry run: half of the time limit is gone; stopping after {done} of {len(prs)} PR(s), '
+                  f'{ran} run without a failure', flush=True)
+            break
         try:
             result = bot.process(pr)
             verdict = 'ok' if not isinstance(result, dict) or not result.get('blocked') else f'ok, blocked {result["blocked"]}'
