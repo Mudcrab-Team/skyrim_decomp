@@ -90,7 +90,7 @@ public:
 template <class Operation, class... Args>
 ServiceHolder<ServiceOperation> MakePlainOperation(Args&&... a_args)
 {
-    void* memory = g_allocate3356368(sizeof(Operation));
+    void* memory = g_allocator3356368.acquire(sizeof(Operation));
     return ServiceHolder<ServiceOperation>(new (memory) Operation(std::forward<Args>(a_args)...), &ServiceOperation::Destroy12ede90);
 }
 

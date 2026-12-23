@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// ServiceError, kMissingArgument, kNotReady, kNoSession, ServiceSession, ServiceHolder, Release, ServiceResult, ServiceOperation, Destroy12ede90, ServiceQueue, Post13485b0, ServiceState, queue, ResponseFactory, Create, GetServiceState12fc5f0, IsServiceReady12fce70, FindSession13050d0, g_allocate3356368, Unk00, Unk08, Unk10, unk08, unk10, unk18, unk20, MakeOperation, data, release, sessionId, Fail: GUESS(low) STANDIN; original names are unknown
+// ServiceError, kMissingArgument, kNotReady, kNoSession, ServiceSession, ServiceHolder, Release, ServiceResult, ServiceOperation, Destroy12ede90, ServiceQueue, Post13485b0, ServiceState, queue, ResponseFactory, Create, GetServiceState12fc5f0, IsServiceReady12fce70, FindSession13050d0, Unk00, Unk08, Unk10, unk08, unk10, unk18, unk20, MakeOperation, data, release, sessionId, Fail: GUESS(low) STANDIN; original names are unknown
 // Response12da290, Response12da3f0, Response12da4a0, Response12da550, Response12da600, Response12da810, Response12da970, Response12daa20, Response12dac30, Response12dace0, Response12dae40, Response12daef0, Response12db310, Response12db3c0, Response12db520, Response12f11d0, Response12f1770, Response13108f0, Response131f370, Response131f4d0, Response131f580, Response131f6e0, Response131f840, Response13d84a0, Response13d8550: GUESS(low) STANDIN; each is named after the function that reports its failure
 #pragma once
 
@@ -10,6 +10,8 @@
 #include <memory>
 #include <new>
 #include <utility>
+
+#include "Allocator3356368.h"
 
 // Why a request was refused before it was queued.
 enum class ServiceError : std::uint64_t
@@ -100,9 +102,6 @@ struct ServiceState
     std::uint8_t  unk0000[0x1A70];  // 0000
     ServiceQueue* queue;            // 1A70
 };
-
-// The allocation function the host program installed.
-extern void* (*g_allocate3356368)(std::size_t a_size);
 
 ServiceState*                   GetServiceState12fc5f0();                       // 0x12fc5f0
 bool                            IsServiceReady12fce70();                        // 0x12fce70
@@ -348,6 +347,6 @@ struct Response13d8550
 template <class Operation, class... Args>
 ServiceHolder<Operation> MakeOperation(Args&&... a_args)
 {
-    void* memory = g_allocate3356368(sizeof(Operation));
+    void* memory = g_allocator3356368.acquire(sizeof(Operation));
     return ServiceHolder<Operation>(new (memory) Operation(std::forward<Args>(a_args)...), &Operation::Destroy);
 }

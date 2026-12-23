@@ -16,6 +16,7 @@
 // CI hash: 0x1464260 ?Append@?$InlineWideText12ddcc0@$0HP@UParts1464260@@@@QEAAXPEB_W_K@Z
 // 0x147a210 InlineWideText12ddcc0::Append
 // CI hash: 0x147a210 ?Append@?$InlineWideText12ddcc0@$0DP@UParts147a210@@@@QEAAXPEB_W_K@Z
+// Parts12ddef0, Parts1384710, Parts13d50f0, Parts141dc00, Parts12ddcc0, Parts1464260, Parts147a210, CheckRoom, Copier: GUESS(low) STANDIN; named after addresses
 // Adapted bodies: none.
 #include "InlineWideText12ddcc0.h"
 

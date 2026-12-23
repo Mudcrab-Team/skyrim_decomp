@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // HookAllocator12655f0, a_count, a_memory, a_target, a_arg: GUESS(low) STANDIN
 // T, U, Arg: GUESS(low) STANDIN
-// Element1273a30, Element1285760, Element1285830, Element12b9190, Element1301280, Element13a0260, Element13ac0b0, Element1427440, Element143b290, Element13180a0, Element1344c50, Element13f7f70, Element1410180, Element126f950, Element1337440, Element13375d0, Element1337760, Element13378f0, unk00: GUESS(low) STANDIN; only the element size is known, one element type per vector
+// Element1273a30, Element1285760, Element1285830, Element12b9190, Element1301280, Element13a0260, Element13ac0b0, Element1427440, Element143b290, Element13180a0, Element1344c50, unk00: GUESS(low) STANDIN; only the element size is known, one element type per vector
 #pragma once
 
 #include <cstddef>
@@ -112,39 +112,4 @@ struct Element13180a0
 struct Element1344c50
 {
     int unk00;  // 00
-};
-
-struct Element13f7f70
-{
-    int unk00;  // 00
-};
-
-struct Element1410180
-{
-    int unk00;  // 00
-};
-
-struct Element126f950
-{
-    void* unk00;  // 00
-};
-
-struct Element1337440
-{
-    void* unk00;  // 00
-};
-
-struct Element13375d0
-{
-    void* unk00;  // 00
-};
-
-struct Element1337760
-{
-    void* unk00;  // 00
-};
-
-struct Element13378f0
-{
-    void* unk00;  // 00
 };

@@ -32,7 +32,7 @@
 // CI hash: 0x1506710 ??0BSImagespaceShaderWaterSmoothHeightmap@@QEAA@XZ
 // 0x1506990 BSImagespaceShaderWaterWadingHeightmap::BSImagespaceShaderWaterWadingHeightmap
 // CI hash: 0x1506990 ??0BSImagespaceShaderWaterWadingHeightmap@@QEAA@XZ
-// Adapted bodies: none.
+// Adapted bodies: none in this file; BSTArray::Add is in the header (see there).
 #include "BSImagespaceShader_14fc9a0.h"
 
 // Horizontal blur pass that runs as a compute shader.

@@ -18,6 +18,7 @@
 // CI hash: 0x1360b50 ??0?$FixedText1259ff0@$0GD@UNoParts@@@@QEAA@PEBDZZ
 // 0x13d3670 FixedText1259ff0::FixedText1259ff0
 // CI hash: 0x13d3670 ??0?$FixedText1259ff0@$0P@UNoParts@@@@QEAA@PEBDZZ
+// Parts1259ff0, Parts12faf40, Parts12fb380, NoParts, CheckRoom, Copier: GUESS(low) STANDIN; named after addresses
 // Adapted bodies: none.
 #include "FixedText1259ff0.h"
 

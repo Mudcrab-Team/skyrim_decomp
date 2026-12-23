@@ -30,6 +30,8 @@ public:
         text[0] = 0;
     }
 
+    // Starts with formatted text.
+    // NOTE: unlike the constructor above, this one leaves unk00 unset.
     FixedText1259ff0(const char* a_format, ...);
 
     // Appends a_count characters of a_text and warns when there is a count without a text.

@@ -43,7 +43,7 @@ template <>
 class BSTCreateFactoryManager<unsigned int, CombatObject, 256>
 {
 public:
-    // Never throws: the registrations' exception data gives the call no state of its own.
+    // noexcept: guess; the registrations' exception data has no state of its own for this call, as for a function known not to throw.
     static BSTCreateFactoryManager* GetSingleton() noexcept;  // callee at 0x80dc90
 
     // Files a creator under its type id, taking the place of an earlier one.

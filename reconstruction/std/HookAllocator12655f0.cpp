@@ -44,22 +44,8 @@
 // CI hash: 0x1318250 ??$_Emplace_reallocate@UElement13180a0@@@?$vector@UElement13180a0@@U?$HookAllocator12655f0@UElement13180a0@@@@@std@@QEAAPEAUElement13180a0@@PEAU2@$$QEAU2@@Z
 // 0x1344c50 vector::_Emplace_reallocate
 // CI hash: 0x1344c50 ??$_Emplace_reallocate@AEBUElement1344c50@@@?$vector@UElement1344c50@@U?$HookAllocator12655f0@UElement1344c50@@@@@std@@QEAAPEAUElement1344c50@@PEAU2@AEBU2@@Z
-// 0x13f7f70 vector::_Emplace_reallocate
-// CI hash: 0x13f7f70 ??$_Emplace_reallocate@AEBUElement13f7f70@@@?$vector@UElement13f7f70@@U?$HookAllocator12655f0@UElement13f7f70@@@@@std@@QEAAPEAUElement13f7f70@@PEAU2@AEBU2@@Z
-// 0x1410180 vector::_Emplace_reallocate
-// CI hash: 0x1410180 ??$_Emplace_reallocate@AEBUElement1410180@@@?$vector@UElement1410180@@U?$HookAllocator12655f0@UElement1410180@@@@@std@@QEAAPEAUElement1410180@@PEAU2@AEBU2@@Z
 // 0x1427290 vector::_Emplace_reallocate
 // CI hash: 0x1427290 ??$_Emplace_reallocate@UElement1344c50@@@?$vector@UElement1344c50@@U?$HookAllocator12655f0@UElement1344c50@@@@@std@@QEAAPEAUElement1344c50@@PEAU2@$$QEAU2@@Z
-// 0x126f950 vector::operator=
-// CI hash: 0x126f950 ??4?$vector@UElement126f950@@U?$HookAllocator12655f0@UElement126f950@@@@@std@@QEAAAEAV01@AEBV01@@Z
-// 0x1337440 vector::operator=
-// CI hash: 0x1337440 ??4?$vector@UElement1337440@@U?$HookAllocator12655f0@UElement1337440@@@@@std@@QEAAAEAV01@AEBV01@@Z
-// 0x13375d0 vector::operator=
-// CI hash: 0x13375d0 ??4?$vector@UElement13375d0@@U?$HookAllocator12655f0@UElement13375d0@@@@@std@@QEAAAEAV01@AEBV01@@Z
-// 0x1337760 vector::operator=
-// CI hash: 0x1337760 ??4?$vector@UElement1337760@@U?$HookAllocator12655f0@UElement1337760@@@@@std@@QEAAAEAV01@AEBV01@@Z
-// 0x13378f0 vector::operator=
-// CI hash: 0x13378f0 ??4?$vector@UElement13378f0@@U?$HookAllocator12655f0@UElement13378f0@@@@@std@@QEAAAEAV01@AEBV01@@Z
 // Adapted bodies: none.
 #include "HookAllocator12655f0.h"
 
@@ -83,27 +69,8 @@ template Element1427440* std::vector<Element1427440, HookAllocator12655f0<Elemen
 template Element1427440* std::vector<Element1427440, HookAllocator12655f0<Element1427440>>::_Emplace_reallocate<Element1427440>(Element1427440*, Element1427440&&);
 template Element143b290* std::vector<Element143b290, HookAllocator12655f0<Element143b290>>::_Emplace_reallocate<const Element143b290&>(Element143b290*, const Element143b290&);
 
-// guess: these two vectors also insert moved elements, which is why their hand-over to a new block is a separate function in the pinned image.
-template Element13f7f70* std::vector<Element13f7f70, HookAllocator12655f0<Element13f7f70>>::_Emplace_reallocate<Element13f7f70>(Element13f7f70*, Element13f7f70&&);
-template Element1410180* std::vector<Element1410180, HookAllocator12655f0<Element1410180>>::_Emplace_reallocate<Element1410180>(Element1410180*, Element1410180&&);
-
 // Four-byte elements.
 template Element13180a0* std::vector<Element13180a0, HookAllocator12655f0<Element13180a0>>::_Emplace_reallocate<const Element13180a0&>(Element13180a0*, const Element13180a0&);
 template Element13180a0* std::vector<Element13180a0, HookAllocator12655f0<Element13180a0>>::_Emplace_reallocate<Element13180a0>(Element13180a0*, Element13180a0&&);
 template Element1344c50* std::vector<Element1344c50, HookAllocator12655f0<Element1344c50>>::_Emplace_reallocate<const Element1344c50&>(Element1344c50*, const Element1344c50&);
-template Element13f7f70* std::vector<Element13f7f70, HookAllocator12655f0<Element13f7f70>>::_Emplace_reallocate<const Element13f7f70&>(Element13f7f70*, const Element13f7f70&);
-template Element1410180* std::vector<Element1410180, HookAllocator12655f0<Element1410180>>::_Emplace_reallocate<const Element1410180&>(Element1410180*, const Element1410180&);
 template Element1344c50* std::vector<Element1344c50, HookAllocator12655f0<Element1344c50>>::_Emplace_reallocate<Element1344c50>(Element1344c50*, Element1344c50&&);
-
-// Copies of whole vectors.
-// guess: these vectors are also built as copies, which is why getting their new block is a separate function in the pinned image.
-template std::vector<Element126f950, HookAllocator12655f0<Element126f950>>::vector(const std::vector<Element126f950, HookAllocator12655f0<Element126f950>>&);
-template std::vector<Element126f950, HookAllocator12655f0<Element126f950>>& std::vector<Element126f950, HookAllocator12655f0<Element126f950>>::operator=(const std::vector<Element126f950, HookAllocator12655f0<Element126f950>>&);
-template std::vector<Element1337440, HookAllocator12655f0<Element1337440>>::vector(const std::vector<Element1337440, HookAllocator12655f0<Element1337440>>&);
-template std::vector<Element1337440, HookAllocator12655f0<Element1337440>>& std::vector<Element1337440, HookAllocator12655f0<Element1337440>>::operator=(const std::vector<Element1337440, HookAllocator12655f0<Element1337440>>&);
-template std::vector<Element13375d0, HookAllocator12655f0<Element13375d0>>::vector(const std::vector<Element13375d0, HookAllocator12655f0<Element13375d0>>&);
-template std::vector<Element13375d0, HookAllocator12655f0<Element13375d0>>& std::vector<Element13375d0, HookAllocator12655f0<Element13375d0>>::operator=(const std::vector<Element13375d0, HookAllocator12655f0<Element13375d0>>&);
-template std::vector<Element1337760, HookAllocator12655f0<Element1337760>>::vector(const std::vector<Element1337760, HookAllocator12655f0<Element1337760>>&);
-template std::vector<Element1337760, HookAllocator12655f0<Element1337760>>& std::vector<Element1337760, HookAllocator12655f0<Element1337760>>::operator=(const std::vector<Element1337760, HookAllocator12655f0<Element1337760>>&);
-template std::vector<Element13378f0, HookAllocator12655f0<Element13378f0>>::vector(const std::vector<Element13378f0, HookAllocator12655f0<Element13378f0>>&);
-template std::vector<Element13378f0, HookAllocator12655f0<Element13378f0>>& std::vector<Element13378f0, HookAllocator12655f0<Element13378f0>>::operator=(const std::vector<Element13378f0, HookAllocator12655f0<Element13378f0>>&);

@@ -10,8 +10,7 @@
 #include "HookAllocator12655f0.h"
 
 // The allocator of HookAllocator12655f0.h, except that it gives memory back without a check for null.
-// guess: a type of its own; the three functions at 0x13f7550, 0x13f7700 and 0x14516e0 have no such check, the
-// _Reallocate_exactly functions in HookAllocator12655f0.cpp match only with it.
+// guess: a type of its own; only the vectors of the three text elements below are known to use it.
 template <class T>
 struct HookAllocator13f7550 : HookAllocator12655f0<T>
 {
@@ -29,7 +28,7 @@ struct Text13f7700;
 struct Text14516e0;
 
 // One element type per vector, each around a text with room in place. A capacity is the largest that fits.
-// noexcept: the pinned image keeps no unwind state for the new element while its move constructor runs.
+// noexcept: each element moves its text, whose move constructor is noexcept (InlineText130c6e0.h).
 struct Element13f7550
 {
     Element13f7550(Element13f7550&&) noexcept;

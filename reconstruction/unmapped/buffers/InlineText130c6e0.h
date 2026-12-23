@@ -45,7 +45,7 @@ public:
     }
 
     // True when the text lives in the heap block.
-    // noexcept: the target's move constructor has no exception state for this test.
+    // noexcept: guess; it only reads the block's size, and the move constructor has no exception state of its own for it.
     bool HasHeap() const noexcept { return heap.capacity() > 0; }
 
     // Empties the text and keeps the heap block.

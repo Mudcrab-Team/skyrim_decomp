@@ -20,6 +20,7 @@ extern const char text1acf9f0[];
 extern const char text1acf9a0[];
 
 // A vector that keeps up to Capacity elements in place and moves all of them to a heap block when one more is added.
+// guess: the place for them is a typed array here. New elements are built over it and moved ones ended by hand, so the original may keep raw storage.
 template <class T, std::size_t Capacity>
 class InlineVector127af60
 {
@@ -115,7 +116,7 @@ public:
 };
 
 // Two fields that are copied one by one.
-// guess: a copy constructor written out by hand; the target moves the fields separately and not as one block.
+// guess: a copy constructor written out by hand, one field after the other.
 struct TwoFields127af60
 {
     TwoFields127af60(const TwoFields127af60& a_other) :
