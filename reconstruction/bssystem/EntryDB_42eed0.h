@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // BSResource, EntryDB_42eed0: EXE_RTTI; the database class of the type descriptors, with a suffix because another unit already has a partial view of it
-// Slot00, Slot01, Slot02, Slot03, Slot04, RemoveEntry, a_key, a_source, table, unk008, unk010: GUESS(low); 0x42eed0 has the CrashLogger name BarrierProjectile::SetBiped, but it is in a vtable of a database
+// Slot00, Slot01, Slot02, Slot03, Slot04, RemoveEntry, a_key, a_source, table, unk008, unk010: GUESS(low); CrashLogger names 0x42eed0 and 0x42efc0 as members of BarrierProjectile, but both are in vtables of databases
 // ResourceKey_42eed0, file, extension, directory: GUESS(low)
 // RecordPath_42eed0, RecordPath_42eed0::Refresh, root, nodes, indices, depth, record, tree: GUESS(low)
 // EntryLock_42eed0, Acquire, Release, state: GUESS(low)

@@ -15,6 +15,7 @@
 // The number of a reference.
 struct RefHandle_3d86b0
 {
+    // The destructor is written out so that the handle is returned through memory, like the engine's own handle class.
     ~RefHandle_3d86b0() {}
 
     std::uint32_t value;  // 00

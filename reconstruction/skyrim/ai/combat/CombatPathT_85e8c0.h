@@ -5,7 +5,7 @@
 // CombatPathingGoalPolicyExitWater, CombatPathingGoalPolicyFindAttackLocation, CombatPathingGoalPolicyFindCover, CombatPathingGoalPolicyFindHideCover, CombatPathingGoalPolicyFindTargetLocation, CombatPathingGoalPolicyFlank, CombatPathingGoalPolicyFlankDistant, CombatPathingGoalPolicyFlee, CombatPathingGoalPolicyRetreat, CombatPathingGoalPolicyReturnToCombatArea, CombatPathingGoalPolicySearch, CombatPathingGoalPolicySearchWander: EXE_RTTI
 // CombatPathingSearchPolicyFlank, CombatPathingSearchPolicyStandard: EXE_RTTI
 // CombatPathData_85e8c0, CombatPathRef_85e8c0, CombatActorFront_85e8c0, CombatPathActor_85e8c0, CombatPathActorPtr_85e8c0: GUESS(low)
-// AcceptPath, Start, GetActorHandle, AddRef, DecRef, Unk00, unk00, unk08, unk10, unk14, unk18, unk18f, refCount, actorHandle, path, data: GUESS(low)
+// AcceptPath, Start, GetActorHandle, AddRef, DecRef, Unk00, unk00, unk08, unk10, unk14, unk18, state18, refCount, actorHandle, path, data: GUESS(low)
 #pragma once
 
 #include "CombatActorRef.h"
@@ -87,7 +87,7 @@ public:
 
     std::uint64_t unk08;  // 08
     std::uint64_t unk10;  // 10
-    std::uint64_t unk18f;  // 18
+    std::uint64_t state18;  // 18
 };
 
 // Partial view of CombatPathActor_85e8c0: the counted base at 0x20 and the call that takes a path.

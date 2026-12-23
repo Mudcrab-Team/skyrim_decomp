@@ -11,7 +11,7 @@
 
 #include "Allocator3356368.h"
 
-// Hands memory back while both hooks are set. It is noexcept, which gives the inlined call its own unwind state.
+// Hands memory back while both hooks are set. noexcept: giving memory back must not fail.
 inline void Free12f9ba0(void* a_memory) noexcept
 {
     if (g_allocator3356368.acquire && g_allocator3356368.release) {
@@ -29,10 +29,10 @@ struct Node12f9ba0
 // A position in the tree.
 struct Position12f9ba0
 {
-    // No node. noexcept keeps the constructor out of the unwind map.
+    // No node. noexcept: it only stores a pointer.
     Position12f9ba0() noexcept : node() {}
 
-    // At the given node. noexcept for the same reason.
+    // At the given node. noexcept: it only stores a pointer.
     Position12f9ba0(Node12f9ba0* a_node) noexcept : node(a_node) {}
 
     Node12f9ba0* node;  // 00
@@ -58,13 +58,13 @@ public:
     // Not reconstructed here: erases the nodes from a_first up to a_last.
     Iterator12f9ba0 erase(Position12f9ba0 a_first, Position12f9ba0 a_last);
 
-    // The leftmost node. noexcept keeps the call out of the unwind map.
+    // The leftmost node. noexcept, like begin() of a standard container.
     Iterator12f9ba0 begin() noexcept { return Iterator12f9ba0(head->left); }
 
-    // The head node stands for the end. noexcept for the same reason.
+    // The head node stands for the end. noexcept, like end() of a standard container.
     Iterator12f9ba0 end() noexcept { return Iterator12f9ba0(head); }
 
-    // Erases everything and frees the head. noexcept gives the inlined body its unwind state.
+    // Erases everything and frees the head. noexcept: only the destructor uses it.
     void tidy() noexcept
     {
         erase(begin(), end());

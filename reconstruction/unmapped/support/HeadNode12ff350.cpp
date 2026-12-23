@@ -51,7 +51,7 @@ HeadNode12ff350::Link12ff350* HeadNode12ff350::MakeNode0()
 template HeadNode12ff350::Link12ff350* HeadNode12ff350::MakeNode<const std::piecewise_construct_t&, std::tuple<const std::uint64_t&>, std::tuple<>>(
     const std::piecewise_construct_t&, std::tuple<const std::uint64_t&>&&, std::tuple<>&&);
 
-// Releases the node's shared object, then frees the node.
+// Releases the node's shared object, then frees the node. It does what FreeNode does, in a copy of its own.
 void HeadNode12ff350::DropNode13071d0(Link12ff350* a_node)
 {
     a_node->value.~Value();

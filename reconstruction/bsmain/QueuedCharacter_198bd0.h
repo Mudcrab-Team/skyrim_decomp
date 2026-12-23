@@ -23,4 +23,5 @@ public:
     std::uint64_t unk20[0x55];  // 020
     void*         loaded;       // 2C8
 };
+// The size covers the members seen here. CrashLogger has only a placeholder of one byte for this class.
 static_assert(sizeof(QueuedCharacter_198bd0) == 0x2D0, "QueuedCharacter_198bd0 size");

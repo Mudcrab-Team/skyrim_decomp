@@ -7,6 +7,7 @@
 // Adapted bodies: none.
 #include "BackgroundProcessThread_194cb0.h"
 
+// CrashLogger gives no parameter; the code passes one on to the queue.
 // Makes the thread and its queue, which has six priorities.
 BackgroundProcessThread_194cb0::BackgroundProcessThread_194cb0(std::uint32_t a_capacity) :
     pendingCount(0)

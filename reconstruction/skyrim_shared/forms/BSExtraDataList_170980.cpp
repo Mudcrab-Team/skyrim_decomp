@@ -21,7 +21,7 @@ void BSExtraDataList_170980::Function170980(int a_value)
             entry = MakeEntry();
         }
     } else if (a_value == 1 && !entry->unk18) {
-        RemoveEntry(entry, static_cast<bool>(a_value));
+        RemoveEntry(entry, a_value);
         entry = nullptr;
     }
     if (entry) {

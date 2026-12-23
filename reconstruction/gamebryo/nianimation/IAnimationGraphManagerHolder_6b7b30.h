@@ -60,13 +60,13 @@ struct GraphArray_6b7b30
 class BSAnimationGraphManager_6b7b30
 {
 public:
-    // noexcept: the release call has no unwind state of its own in the image
+    // noexcept: destroying the manager must not fail; the specification is a guess
     virtual void Destroy(int a_free) noexcept;
 
     // Drops one reference and releases the manager with the last one.
     void DecRef()
     {
-        // intrinsic: the image drops the count with a locked exchange-add
+        // intrinsic: the count is shared between threads, so it changes atomically
         if (_InterlockedDecrement(&refCount) == 0) {
             Destroy(1);
         }
@@ -96,7 +96,7 @@ public:
 // An owning pointer to the manager.
 struct GraphManagerPtr_6b7b30
 {
-    // noexcept: false here, because the image has no unwind barrier after the inlined release call
+    // noexcept(false): the pointer makes no promise for the object it releases, as in bsscript/SkyrimVM_9d7080.h
     ~GraphManagerPtr_6b7b30() noexcept(false)
     {
         if (ptr) {

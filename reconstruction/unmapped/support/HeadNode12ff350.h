@@ -18,7 +18,7 @@
 // The object the mapped pointers own; only its address is used.
 struct Item12ff350;
 
-// Hands memory back while both hooks are set. It is noexcept, which gives the inlined call its own unwind state.
+// Hands memory back while both hooks are set. noexcept: giving memory back must not fail.
 inline void Free13071d0(void* a_memory) noexcept
 {
     if (g_allocator3356368.acquire && g_allocator3356368.release) {

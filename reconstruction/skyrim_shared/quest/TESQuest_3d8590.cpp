@@ -9,6 +9,8 @@
 // Adapted bodies: none.
 #include "TESQuest_3d8590.h"
 
+// CrashLogger gives both functions no parameter and no result. The code reads an alias number and returns a handle here,
+// and reads a flag in CompleteQuest.
 // The reference an alias stands for, or the empty handle when it has none.
 RefHandle_3d8590 TESQuest_3d8590::CreateRefHandleByAliasID(std::uint32_t a_aliasID)
 {

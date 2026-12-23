@@ -32,6 +32,7 @@ void TESWorldSpace_310830::AddToPersistentCell(Form_310830* a_form)
     }
 }
 
+// CrashLogger gives the result as OFFSET_DATA*; nothing here looks inside it, so it stays untyped.
 // The offsets kept for a file, which are stored under its topmost parent.
 void* TESWorldSpace_310830::GetOffsetData(File_310830* a_file)
 {

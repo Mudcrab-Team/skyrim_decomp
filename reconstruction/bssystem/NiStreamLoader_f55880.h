@@ -7,7 +7,8 @@
 
 #include "generated/crashlogger_pdb/types/NiStream.h"
 
-// Partial view of NiStreamLoader_f55880: the stream with its constructor, destructor and two loading calls.
+// The generated NiStream only has data members. This class adds the constructor, the destructor and the two loading
+// calls of the stream; the game has no such class.
 // No data members: partial view of NiStreamLoader_f55880.
 class NiStreamLoader_f55880 : public NiStream
 {
