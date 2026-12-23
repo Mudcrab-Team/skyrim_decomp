@@ -12,7 +12,7 @@
       "suspected_cause": "MSVC inlining/scheduling differences and missing bind targets for helper functions",
       "best_similarity": 12.96,
       "similarity_basis": "aligned matching bytes of the last compare",
-      "model": "qwen3.5-35b-a3b",
+      "model": "qwen4-35b-a3b",
       "harness": "sr.cmd",
       "lane": "contributor",
       "best_code": {
