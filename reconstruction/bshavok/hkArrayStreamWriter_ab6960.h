@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // hkStatisticsCollector, hkArrayStreamWriter: EXE_RTTI STANDIN; only what these functions need is declared
-// Unk01, Unk02, Unk03, Unk04, AddChunk, unk10, countBorrowed, GetAllocatedSize, CalcContentStatistics, buffer: GUESS(low); offsets and sizes are from the listing
+// Unk01, Unk02, Unk03, Unk04, AddChunk, unk10, countBorrowed, GetAllocatedSize, CalcContentStatistics, array: GUESS(low); offsets and sizes are from the listing
 // hkClass: GUESS(low) STANDIN; only what these functions need is declared
 // Bases left out: hkArrayStreamWriter (hkStreamWriter)
 #pragma once
@@ -34,5 +34,5 @@ class hkArrayStreamWriter : public hkReferencedObject
 public:
     virtual void CalcContentStatistics(hkStatisticsCollector* a_collector, const hkClass* a_class) const;
 
-    hkArray<char>* buffer;  // 10
+    hkArray<char>* array;  // 10
 };

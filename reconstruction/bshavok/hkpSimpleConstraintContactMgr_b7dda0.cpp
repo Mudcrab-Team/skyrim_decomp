@@ -11,7 +11,7 @@
 void hkpSimpleConstraintContactMgr::CalcContentStatistics(hkStatisticsCollector* a_collector, const hkClass* a_class) const
 {
     a_collector->BeginObject("hkpSimpleConstraintContactMgr", a_class);
-    a_collector->AddClassObject("ContactAtom", atom, atom->numBytes, 0);
+    a_collector->AddClassObject("ContactAtom", atom, atom->sizeOfAllAtoms, 0);
     AddArray(a_collector, "ContactIds", contactIds);
     a_collector->EndObject();
 }

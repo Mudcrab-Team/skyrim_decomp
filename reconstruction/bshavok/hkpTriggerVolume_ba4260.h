@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpEntity, hkpContactListener, hkpEntityListener, hkpWorldPostSimulationListener, hkpTriggerVolume: EXE_RTTI STANDIN; only what these functions need is declared
 // hkpContactListener::ContactPointCallback, hkpEntityListener::EntityAddedCallback, hkpEntityListener::EntityRemovedCallback, hkpEntityListener::EntityShapeSetCallback, hkpEntityListener::EntitySetMotionTypeCallback, hkpEntityListener::EntityDeletedCallback: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// hkpEntity::world, hkpTriggerVolume::EntityDeletedCallback: CRASHLOGGER_PDB(59818@2026.10.24)
+// hkpEntity::world: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// hkpTriggerVolume::EntityDeletedCallback: CRASHLOGGER_PDB(59818@2026.10.24)
 // RemoveEntityListener, RemoveContactListener, Functionba4350, unk28, triggerBody: GUESS(low); offsets and sizes are from the listing
 // Bases left out: hkpEntity (hkpWorldObject)
 #pragma once

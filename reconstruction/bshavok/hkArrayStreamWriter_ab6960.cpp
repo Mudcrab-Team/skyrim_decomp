@@ -10,11 +10,11 @@
 // Reports the buffer it writes to; memory that is not its own is only counted on demand.
 void hkArrayStreamWriter::CalcContentStatistics(hkStatisticsCollector* a_collector, const hkClass* a_class) const
 {
-    const hkArray<char>* array = buffer;
-    if (array) {
-        if (array->_capacityAndFlags >= 0 || a_collector->countBorrowed) {
-            const std::int32_t allocated = GetAllocatedSize(array->_data, array->_capacityAndFlags & 0x3FFFFFFF);
-            a_collector->AddChunk(3, "array", array->_data, array->_size, allocated);
+    const hkArray<char>* target = array;
+    if (target) {
+        if (target->_capacityAndFlags >= 0 || a_collector->countBorrowed) {
+            const std::int32_t allocated = GetAllocatedSize(target->_data, target->_capacityAndFlags & 0x3FFFFFFF);
+            a_collector->AddChunk(3, "array", target->_data, target->_size, allocated);
         }
     }
 }

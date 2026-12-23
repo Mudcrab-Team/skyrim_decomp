@@ -2,8 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // hkDataObjectDict: EXE_RTTI STANDIN; only what these functions need is declared
-// unk00, type, MemberHandle, info, index, Member, name, AsInt, AssignInt64, AssignInt, AssignHalf, FindMember, AddMember, classInfo, members: GUESS(low); offsets and sizes are from the listing
-// MemberInfo: GUESS(low) STANDIN; only what these functions need is declared
+// asInt, asReal, unk00, kind, MemberHandle, info, index, Member, name, AsInt, AssignInt64, AssignInt, AssignHalf, FindMember, AddMember, classInfo, members: GUESS(low); offsets and sizes are from the listing
+// DeclaredMember: GUESS(low) STANDIN; only what these functions need is declared
 #pragma once
 
 #include <cstddef>
@@ -11,16 +11,16 @@
 
 #include "hkDataObjectImpl_c5bbc0.h"
 
-struct MemberInfo
+struct DeclaredMember
 {
     std::uint8_t unk00[0x18];  // 00
-    std::int32_t type;         // 18
+    std::int32_t kind;         // 18
 };
 
 struct MemberHandle
 {
-    const MemberInfo* info;   // 00
-    std::int32_t      index;  // 08
+    const DeclaredMember* info;   // 00
+    std::int32_t          index;  // 08
 };
 
 struct Member

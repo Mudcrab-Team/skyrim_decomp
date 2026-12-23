@@ -13,7 +13,7 @@ void hkDataObjectDict::AssignInt64(const char* a_name, std::int64_t a_value)
     MemberHandle member;
     AddMember(member, a_name, 0);
     Member& slot = members[member.index];
-    switch (member.info->type) {
+    switch (member.info->kind) {
     case 1:
     case 2:
         slot.value.asInt = a_value;

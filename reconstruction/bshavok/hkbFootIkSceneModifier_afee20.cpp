@@ -7,7 +7,7 @@
 // Adapted bodies: none.
 #include "hkbFootIkSceneModifier_afee20.h"
 
-// Puts the feet of every character of the scene on the ground.
+// Hands the pose of every character that has a foot driver to that driver.
 void hkbFootIkSceneModifier::Modify(const SceneMap& a_characters)
 {
     for (std::intptr_t i = a_characters.GetIterator(); a_characters.IsValid(i); i = a_characters.GetNext(i)) {

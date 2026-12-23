@@ -4,7 +4,7 @@
 // hkpEntity, hkpPhantom, hkpRigidBody, hkpAction, hkpBinaryAction, hkpUnaryAction: EXE_RTTI STANDIN; only what these functions need is declared
 // hkpAction::world, hkpAction::island, hkpAction::userData, hkpAction::name: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkpUnaryAction::entity: CRASHLOGGER_PDB(59818@2026.10.24)
-// ApplyAction, GetEntities, GetPhantoms, EntityRemovedCallback, Clone, entityA, entityB, unk38: GUESS(low); offsets and sizes are from the listing
+// hkStepInfo, ApplyAction, GetEntities, GetPhantoms, EntityRemovedCallback, Clone, entityA, entityB, unk38: GUESS(low); offsets and sizes are from the listing
 // Bases left out: hkpEntity (hkpWorldObject)
 #pragma once
 

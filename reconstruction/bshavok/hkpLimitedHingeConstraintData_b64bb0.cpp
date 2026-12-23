@@ -7,7 +7,8 @@
 // Adapted bodies: none.
 #include "hkpLimitedHingeConstraintData_b64bb0.h"
 
-// Needs one of its two modes, frames that are proper rotations, and for a motor also its second part.
+// Needs one of two flags (unnamed; probably two ways to solve it) and frames that are proper rotations; with a third flag
+// (probably the motor) also a fourth.
 hkBool hkpLimitedHingeConstraintData::IsValid() const
 {
     if (!unkFA && !unkB2) {

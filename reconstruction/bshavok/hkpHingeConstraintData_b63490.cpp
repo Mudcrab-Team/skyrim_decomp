@@ -7,7 +7,7 @@
 // Adapted bodies: none.
 #include "hkpHingeConstraintData_b63490.h"
 
-// Needs one of its two modes, and frames that are proper rotations.
+// Needs one of two flags (unnamed; probably two ways to solve it), and frames that are proper rotations.
 hkBool hkpHingeConstraintData::IsValid() const
 {
     if (!unkC6 && !unkB2) {

@@ -7,7 +7,7 @@
 // Adapted bodies: none.
 #include "hkpAabbPhantom_b4eba0.h"
 
-// Notes a body that came near, unless a listener refuses it.
+// Notes a body that came near, unless the callee answers something else than zero (probably a refusing listener).
 void hkpAabbPhantom::AddOverlappingCollidable(hkpCollidable* a_collidable)
 {
     if (Functionb4f280(a_collidable) == 0) {

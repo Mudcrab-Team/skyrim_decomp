@@ -1,8 +1,8 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names; CommonLibSSE-NG declarations; through hkpCdBody_b3fce0.h, community declarations).
+// Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations; through hkpCdBody_b3fce0.h, community declarations).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpWorld, hkpEntity, hkpSimpleConstraintContactMgr: EXE_RTTI STANDIN; only what these functions need is declared
-// hkpEntity::world: CRASHLOGGER_PDB(59818@2026.10.24)
+// hkpEntity::world: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BodyPair, unk00, Functionb6f2f0, IsFixedOrKeyframed, unk18, motionType, entityA, entityB, unk20, flags, AddPairToWorld: GUESS(low); offsets and sizes are from the listing
 // Bases left out: hkpWorld (hkReferencedObject); hkpEntity (hkpWorldObject); hkpSimpleConstraintContactMgr (hkpDynamicsContactMgr, hkpContactMgr)
 #pragma once

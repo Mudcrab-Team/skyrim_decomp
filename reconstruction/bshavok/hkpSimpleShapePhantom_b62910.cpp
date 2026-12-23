@@ -7,7 +7,7 @@
 // Adapted bodies: none.
 #include "hkpSimpleShapePhantom_b62910.h"
 
-// Notes a body that came near, unless a listener refuses it.
+// Notes a body that came near, unless the callee answers something else than zero (probably a refusing listener).
 void hkpSimpleShapePhantom::AddOverlappingCollidable(hkpCollidable* a_collidable)
 {
     if (a_collidable->shape && Functionb4f280(a_collidable) == 0) {

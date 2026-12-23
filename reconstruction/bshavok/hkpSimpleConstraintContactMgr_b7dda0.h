@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // hkpSimpleConstraintContactMgr: EXE_RTTI STANDIN; only what these functions need is declared
-// type, numBytes, CalcContentStatistics, unk10, contactIds, unk50, atom: GUESS(low); offsets and sizes are from the listing
+// type, sizeOfAllAtoms, CalcContentStatistics, unk10, contactIds, unk50, atom: GUESS(low); offsets and sizes are from the listing
 // ContactAtom: GUESS(low) STANDIN; only what these functions need is declared
 // Bases left out: hkpSimpleConstraintContactMgr (hkpDynamicsContactMgr, hkpContactMgr)
 #pragma once
@@ -14,8 +14,8 @@
 
 struct ContactAtom
 {
-    std::uint16_t type;      // 00
-    std::uint16_t numBytes;  // 02
+    std::uint16_t type;            // 00
+    std::uint16_t sizeOfAllAtoms;  // 02
 };
 
 class hkpSimpleConstraintContactMgr : public hkReferencedObject

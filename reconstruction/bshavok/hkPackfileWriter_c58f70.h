@@ -30,11 +30,11 @@ public:
 class hkBuiltinTypeRegistry : public hkReferencedObject
 {
 public:
-    virtual void                         Unk01();
-    virtual void                         Unk02();
-    virtual void                         Unk03();
-    virtual void                         Unk04();
-    virtual const hkVtableClassRegistry* GetVtableClassRegistry();
+    virtual void                   Unk01();
+    virtual void                   Unk02();
+    virtual void                   Unk03();
+    virtual void                   Unk04();
+    virtual hkVtableClassRegistry* GetVtableClassRegistry();
 };
 extern hkBuiltinTypeRegistry* g_builtinTypeRegistry;
 extern void*                  g_defaultObjectListener;

@@ -14,6 +14,7 @@ void hkbStateMachine::Deactivate(const hkbContext& a_context)
         Functionaf7730(numActiveTransitions - 1, a_context);
         nestedStates = 0;
         Functionaf9570(a_context);
+        // Room for none: these two never do anything, but the original tests for them.
         ReserveExactly(transitionFlags, 0);
         ReserveExactly(wildcardTransitionFlags, 0);
         isActive = false;

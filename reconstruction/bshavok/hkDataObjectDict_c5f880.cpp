@@ -12,7 +12,7 @@ std::int64_t hkDataObjectDict::AsInt(const char* a_name) const
 {
     MemberHandle member;
     FindMember(member, a_name, 0);
-    switch (member.info->type) {
+    switch (member.info->kind) {
     case 1:
     case 2:
         return members[member.index].value.asInt;

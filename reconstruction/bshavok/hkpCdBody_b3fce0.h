@@ -1,12 +1,12 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names; CommonLibSSE-NG declarations; locations in the FO3 and FNV siblings, reported by the origin check and not opened).
 // Code origin: original reconstruction from the pinned image listing; the small helpers named under "Adapted bodies" are adapted from CommonLibSSE-NG.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// hkMemoryAllocator, hkBaseObject, hkReferencedObject, hkpShape, hkpShapeContainer, hkpCollidableCollidableFilter, hkpShapeCollectionFilter, hkpRayShapeCollectionFilter, hkpRayCollidableFilter, hkpCdPointCollector, hkpCdBodyPairCollector, hkpCollisionFilter: EXE_RTTI STANDIN; only what these functions need is declared
+// hkMemoryAllocator, hkBaseObject, hkReferencedObject, hkpShape, hkpShapeContainer, hkpCollidableCollidableFilter, hkpShapeCollectionFilter, hkpRayShapeCollectionFilter, hkpRayCollidableFilter, hkpCdPointCollector, hkpCdBodyPairCollector, hkpCollisionFilter, hkStatisticsCollector: EXE_RTTI STANDIN; only what these functions need is declared
 // hkVector4::quad, hkTransform::rotation, hkTransform::translation, hkAabb::min, hkAabb::max, hkContactPoint::position, hkContactPoint::separatingNormal, hkMemoryAllocator::BlockAlloc, hkMemoryAllocator::BlockFree, hkMemoryAllocator::BufAlloc, hkMemoryAllocator::BufFree, hkArray::_data, hkArray::_size, hkArray::_capacityAndFlags, hkReferencedObject::AddReference, hkReferencedObject::RemoveReference, hkReferencedObject::CalcContentStatistics, hkReferencedObject::memSizeAndFlags, hkReferencedObject::referenceCount, hkpShape::userData, hkpShape::type, hkpCdBody::shape, hkpCdBody::shapeKey, hkpCdBody::motion, hkpCdBody::parent, hkpCollidable::ownerOffset, hkpCdPoint, hkpCdPoint::contact, hkpCdPoint::cdBodyB, hkpRootCdPoint::contact, hkpShapeContainer::GetNumChildShapes, hkpShapeContainer::GetFirstKey, hkpShapeContainer::GetNextKey, hkpShapeContainer::GetCollisionFilterInfo, hkpCollidableCollidableFilter::IsCollisionEnabled, hkpCdPointCollector::AddCdPoint, hkpCdPointCollector::earlyOutDistance: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkVector4, hkTransform, hkAabb, hkContactPoint, hkArray, hkpCdBody, hkpCollidable, hkpRootCdPoint, hkpCollisionInput: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what these functions need is declared
 // hkpCdPoint::unweldedNormal, hkpCdPoint::cdBodyA: CRASHLOGGER_PDB(59818@2026.10.24)
 // unk30, ReserveArray, SetArraySize, ReserveExactly, hkHalf, halfBits, IsOk, TransformPosition, RotateDirection, g_containerHeapAllocator, g_containerTempAllocator, unk00, heap, debug, solver, g_memoryRouterTlsSlot, GetMemoryRouter, ReserveOneMore, ExpandOne, PushBack, Begin, End, GetRoot, unk21, type, unk29, collisionFilterInfo, hkpRootCdBody, rootCollidable, rootBodyA, rootBodyB, hkpRootCdBodyPair, hkpShapeRayCastInput, IsMemberCollisionEnabled, IsChildCollisionEnabled, IsRayCollisionEnabled, AddCdBodyPair, earlyOut: GUESS(low); offsets and sizes are from the listing
-// hkMemoryRouter: GUESS(low) STANDIN; only what these functions need is declared
+// hkMemoryRouter, hkClass: GUESS(low) STANDIN; only what these functions need is declared
 // Adapted bodies: the hkVector4 constructor and operator= are similar to CommonLibSSE-NG@b93280e src/RE/H/hkVector4.cpp (MIT).
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/havok/animation/animation/rig/hkaskeletonutils.cpp:608 resembles hkVector4::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/common/internal/collide/tree/aabbtree/queryutils/hkaabbtreequeryutils.cpp:702 resembles hkVector4::operator() (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -222,6 +222,7 @@ public:
 
     void AddReference() const;     // callee at 0xaa26b0
     void RemoveReference() const;  // callee at 0xaa2770
+    // A virtual function of the class; declared plainly because it is only called directly here.
     void CalcContentStatistics(hkStatisticsCollector* a_collector, const hkClass* a_class) const;  // callee at 0xaa2c40
 
     std::uint16_t memSizeAndFlags;  // 08

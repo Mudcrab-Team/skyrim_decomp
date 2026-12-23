@@ -36,7 +36,7 @@ class hkbBehaviorGraph : public hkReferencedObject
 public:
     hkbNode* GetNodeClone(hkbNode* a_node) const;  // callee at 0xace660
 
-    // Where the node stands in the list; -1 when it is not there.
+    // Where the node stands in the list; 0, the first place, when it is not there.
     int GetNodeIndex(hkbNode* a_node) const
     {
         if (a_node->cloneState == 2) {

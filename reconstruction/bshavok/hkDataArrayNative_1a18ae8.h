@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; through hkpCdBody_b3fce0.h, community declarations).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// hkDataArrayImpl, hkDataArrayNative: EXE_RTTI
+// hkDataArrayImpl, hkDataArrayNative: EXE_RTTI STANDIN; only what these functions need is declared
 // AsObject, AsReal, At, unk10, data, size, stride, type: GUESS(low); offsets and sizes are from the listing
 #pragma once
 
