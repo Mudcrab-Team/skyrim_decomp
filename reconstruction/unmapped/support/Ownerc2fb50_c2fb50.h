@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; a CrashLogger PDB layout and a sibling body, both read for comparison; the included headers bshavok/hkBool.h, unmapped/support/FreeFunction_c31090.h, unmapped/wrappers/FreeFunction_c317d0.h, unmapped/wrappers/FreeFunction_c317f0.h, unmapped/wrappers/FreeFunction_c31810.h and unmapped/wrappers/FreeFunction_c31830.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: from the pinned image listing; the table and the form of the body follow repository unit 0xc31090, where another agent fills the same table.
+// Code origin: InitCallbacks adapted from repository unit 0xc31090 (unmapped/support/FreeFunction_c31090), which fills the same table for another agent; the callbacks from the pinned image listing.
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00d40000_o2.cpp:146 resembles Ownerc2fb50::InitCallbacks (opened after the draft for comparison; nothing was adapted from it; CC0-1.0)
 // Ownerc2fb50, InitCallbacks, a_callbacks, Callbackc2f390, Callbackc2f410, Callbackc2f850, Callbackc2f990: GUESS(low) STANDIN; the agent is not identified, and the callbacks are not yet defined in this repository
 // AgentCallbacksc2fb50: GUESS(low) STANDIN; the same table for another agent

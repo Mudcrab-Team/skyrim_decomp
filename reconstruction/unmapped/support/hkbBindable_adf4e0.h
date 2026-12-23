@@ -13,6 +13,6 @@
 class hkbBindable_adf4e0 : public hkbBindable
 {
 public:
-    // Builds a loaded hkbBindable in place, unless a_object is null.
+    // Builds a loaded hkbBindable in place; placement new leaves a null pointer alone.
     static void FinishLoadedObject(void* a_object, std::int32_t a_finishing);  // compared: 0xadf4e0
 };
