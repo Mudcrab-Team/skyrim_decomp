@@ -84,6 +84,12 @@ class CachedClosureTests(unittest.TestCase):
             listed = [call.args[0] for call in listing.call_args_list]
             self.assertEqual(len(listed), len(set(listed)))
 
+    def test_the_bot_and_the_verifier_use_the_fast_lookup(self):
+        for name in ('pr_bot.py', 'record.py', 'verifier/pipeline.py'):
+            text = (TOOLS / name).read_text(encoding='utf-8')
+            self.assertIn('from check_source_digest import fresh_closure as include_closure', text)
+            self.assertNotRegex(text, r'from source_digest import [^\n]*include_closure|source_digest\.include_closure')
+
     def test_fresh_closure_keeps_nothing_between_calls(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

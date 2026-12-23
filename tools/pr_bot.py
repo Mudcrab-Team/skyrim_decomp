@@ -2543,7 +2543,9 @@ STEP_NAMES = {'prepare': 'preparing the PR', 'lane': 'checking a PR that needs n
               'pack-export': 'exporting the functions to compare', 'compare-batch': 'comparing functions',
               'compare': 'comparing functions', 'compare-vftables': 'comparing functions',
               'compare-static-helpers': 'comparing functions', 'ci-wait': 'waiting for the CI hash result',
-              'checks': 'checking the compared functions', 'review': 'AI review', 'finish': 'writing the result'}
+              'checks': 'checking the compared functions', 'review': 'AI review', 'finish': 'writing the result',
+              'record-confirm': 'writing the result: re-checking functions',
+              'record-build': 'writing the result: building records'}
 WORK = bot_status.WorkMeter(STEP_NAMES)
 
 
@@ -3272,7 +3274,8 @@ class Bot:
     def claude_call(self, model, prompt, out, argv):
         """One Claude call, made once more after a short wait when the server was only busy.
 
-        Any account or capacity failure pauses the reviewer for every slot, so a passing one is worth a second try.
+        A failed call stops this PR's review, and most such failures pause the reviewer for every slot too, so one
+        that passes within seconds is worth a second try.
         The log line carries Claude's own words, which the pause message does not.
         """
         for last in (False, True):
@@ -3281,10 +3284,11 @@ class Bot:
             if result.returncode == 0 and not failure:
                 return result
             said = '\n'.join(filter(None, (failure or '', (result.stderr + b'\n' + result.stdout).decode(errors='replace'))))
-            if not ACCOUNT_FAILURE.search(said):
-                return result
             why = str(claude_failure(result, failure))
-            retry = not last and SERVER_BUSY.search(why)
+            busy = SERVER_BUSY.search(why)
+            if not busy and not ACCOUNT_FAILURE.search(said):
+                return result
+            retry = busy and not last
             print(f'{stamp()} claude account or capacity error: {why}'
                   + (f'; one retry in {CLAUDE_RETRY_WAIT} s' if retry else ''), file=sys.stderr, flush=True)
             if not retry:
@@ -5747,13 +5751,36 @@ class Bot:
         return again
 
     def record_workers(self, jobs):
-        workers = self.config.get('compare_workers') or max(COMPARE_WORKERS, attempt_host_jobs(os.environ))
+        workers = self.config.get('compare_workers') or max(COMPARE_WORKERS, attempt_host_jobs())
         return max(1, min(workers, len(jobs)))
 
-    def confirm_all(self, dests):
+    @contextlib.contextmanager
+    def counting(self, tag, stage, items, finished):
+        """Show how many of `items` are `finished(item)` while the block runs.
+
+        No heartbeat without a newly finished item, so that a watcher can tell a stuck step from a slow one.
+        """
+        progress = self.progress_of(tag.split('/')[0])
+        if progress is None or not items:
+            yield
+            return
+        progress.begin(stage, len(items))
+        pending = set(items)
+
+        def update():
+            done = {item for item in pending if finished(item)}
+            pending.difference_update(done)
+            if done:
+                progress.advance(count=len(done))
+        with progress.heartbeat(tick=update):
+            yield
+        update()
+
+    def confirm_all(self, dests, checked=None):
         """Confirm every one-function directory: a few batches on the preferred runner first, then the rest one
         by one in parallel on the ordinary host. A directory whose kept result is current is not run again, so a
-        restarted record build carries on where it stopped. A run that never completes stops the build."""
+        restarted record build carries on where it stopped. A run that never completes stops the build.
+        Each directory is added to the set `checked` once the ordinary host is through with it."""
         if not dests:
             return
         if self.config.get('compare_prefetch', True):
@@ -5769,6 +5796,8 @@ class Bot:
             for attempt in range(2):
                 if self.run([sys.executable, 'tools/verifier/wine_confirm.py', dest], cwd=self.tree,
                             check=False, timeout=self.config['compare_timeout']).returncode in (0, 1):
+                    if checked is not None:
+                        checked.add(dest)
                     return
             raise Stop('record build did not complete')
         with ThreadPoolExecutor(max_workers=self.record_workers(dests)) as pool:
@@ -5865,7 +5894,18 @@ class Bot:
                 write_json_atomic(dest / 'task.json', dict(
                     info, task_id=info['task_id'] + f'-{rva:x}', functions=[fn]))
                 jobs.append((rva, dest, info))
-        self.confirm_all([dest for _, dest, _ in jobs])
+        dests, checked = [dest for _, dest, _ in jobs], set()
+
+        def marked(dest):
+            try:
+                return (dest / '.confirm-done.json').stat().st_mtime_ns
+            except OSError:
+                return None
+        # A batch leaves only a new mark; a result kept from before a restart counts when its own run returns.
+        before = {dest: marked(dest) for dest in dests}
+        with self.counting(tag, 'record-confirm', dests,
+                           lambda dest: dest in checked or marked(dest) not in (None, before[dest])):
+            self.confirm_all(dests, checked)
 
         def made_at(job):
             return out / job[2]['build_id'] / f'0x{job[0]:x}.json'
@@ -5910,10 +5950,14 @@ class Bot:
         for job in jobs:
             made_at(job).unlink(missing_ok=True)
         workers, known = self.record_workers(jobs), [job for job in jobs if str(job[0]) in ci['rows']]
-        with ThreadPoolExecutor(max_workers=workers) as pool:
+        paths = {job[0]: made_at(job) for job in jobs}
+        with self.counting(tag, 'record-build', paths, lambda rva: rva in built or rva in failed or paths[rva].is_file()), \
+                ThreadPoolExecutor(max_workers=workers) as pool:
             list(pool.map(make_batch, filter(None, (known[i::workers] for i in range(workers)))))
             for rva, ok in pool.map(make, jobs):
                 (built if ok else failed).add(rva)
+        if (progress := self.progress_of(tag.split('/')[0])) is not None:
+            progress.begin('finish', 1)
         # A function with no task directory in the tree was never confirmed at all; leaving it out of `failed`
         # let a merge go ahead with nothing to record, and the record step then stopped after the PR had landed.
         if carried:
@@ -8942,14 +8986,22 @@ def mark_owner_reconstruction(bot, prs, known):
             pr['reconstruction_head'] = pr['headRefOid']
 
 
-def attempt_host_jobs(environ):
-    """`max_parallel` of the runners config's attempt host, or 0 when it cannot be read."""
+def attempt_host_jobs(cores=None):
+    """The most compiles a host that may run the attempts takes at once, or 0 when the runners config says nothing.
+
+    Which preferred host answers is known only to each attempt (`runners.choose_attempt`), so the largest counts:
+    an attempt too many waits for a slot of the host. Each attempt is a process here even when the host is another
+    machine, so half the logical cores of this one is the most.
+    """
+    from verifier import runners
     try:
-        config = json.loads(Path(environ['SR_RUNNERS_CONFIG']).read_text())
-        jobs = config['hosts'][config['attempt']]['max_parallel']
-    except (OSError, ValueError, KeyError, TypeError):
+        config = json.loads(runners.config_path().read_text())
+        forced = os.environ.get('SR_ATTEMPT_HOST')
+        names = [forced] if forced else [*config.get('attempt_prefer', []), config['attempt']]
+        jobs = [config['hosts'][name].get('max_parallel') for name in names]
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
         return 0
-    return jobs if type(jobs) is int else 0
+    return min(max((n for n in jobs if type(n) is int), default=0), (cores or os.cpu_count() or 1) // 2)
 
 
 def slot_free(running, workers, load=None, cores=None):

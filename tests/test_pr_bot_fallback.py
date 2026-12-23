@@ -218,6 +218,18 @@ class FallbackTests(unittest.TestCase):
         self.assertEqual(self.bot.claude_paused_until[0], 0)
         self.assertIn('API Error: 529 Overloaded; one retry in', log.getvalue())
 
+    def test_a_server_error_without_the_word_overloaded_is_asked_once_more_and_then_stops(self):
+        for said in (b'API Error: 503 Service Unavailable', b'API Error: 529 Site is busy'):
+            with self.subTest(said=said):
+                self.calls.clear()
+                self.claude_answers((1, said, b''), (0, b'', VERDICT.encode()))
+                self.assertEqual(self.bot.run_claude('p', self.out)[0], VERDICT)
+                self.claude_answers((1, said, b''), (1, said, b''))
+                with self.assertRaisesRegex(pr_bot.Stop, 'claude failed'):
+                    self.bot.run_claude('p', self.out)
+                self.assertEqual(self.names(), ['claude'] * 4)
+                self.assertEqual(self.bot.claude_paused_until[0], 0)
+
     def test_a_claude_retry_is_skipped_when_another_slot_paused_the_reviewer(self):
         self.claude_answers((1, b'429 Too Many Requests', b''))
         with mock.patch.object(pr_bot.time, 'sleep', lambda _s: self.bot.claude_paused_until.__setitem__(0, 9e9)):
