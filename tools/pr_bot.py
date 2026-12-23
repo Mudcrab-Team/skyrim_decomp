@@ -2697,7 +2697,7 @@ def pack_export_timeout(functions):
 
 
 LIVE_GROUPS = set()  # process groups of exports in flight, so a service stop can end them with the bot
-LIVE_GROUPS_LOCK = threading.Lock()
+LIVE_GROUPS_LOCK = threading.RLock()  # the SIGTERM handler may interrupt the main thread while it holds this
 TERMINATING = threading.Event()
 
 

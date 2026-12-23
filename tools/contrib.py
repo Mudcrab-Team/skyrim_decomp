@@ -1894,32 +1894,54 @@ def remove_clone(path):
             os.chmod(name, 0o700)
             function(name)
         except (OSError, TypeError):  # rmtree may also name os.open, which takes more arguments
-            pass  # what is left is a `.partial-` folder that no tool reads
+            pass  # a file that cannot go stays; the next clean-up tries again
     shutil.rmtree(path, onerror=writable)
 
 
-ABANDONED_AFTER = 3600  # seconds; no single fetch of a source takes this long
+ABANDONED_LOCK = 3600  # seconds; git holds a lock only while it writes one file or one checkout
+ABANDONED_CLONE = 86400  # seconds; `setup` sets no time limit, and a slow download can take hours
+
+
+def never_fetched(dest):
+    """Whether `dest` is what a killed first fetch leaves: empty, or a new `.git` without a single commit.
+
+    Anything else may be someone's work: a clone or worktree without checked-out files, or one with
+    staged files, branches, tags, stashes or a detached commit."""
+    git_dir = dest / '.git'
+    if dest.is_symlink() or not dest.is_dir() or {p.name for p in dest.iterdir()} - {'.git'}:
+        return False
+    if not git_dir.exists() and not git_dir.is_symlink():
+        return True
+    if git_dir.is_symlink() or not git_dir.is_dir():
+        return False
+    if any((git_dir / name).exists() for name in ('index', 'packed-refs', 'worktrees', 'logs', 'reftable')):
+        return False
+    if any(p.is_file() for p in (git_dir / 'refs').rglob('*')):
+        return False
+    head = git_dir / 'HEAD'
+    return not head.exists() or head.read_text(errors='replace').startswith('ref: ')
 
 
 def clear_abandoned(dest):
-    """Remove what a killed fetch of the clone at `dest` left behind.
+    """Remove what a killed fetch of the clone at `dest` left behind, once it is old enough not to be in use.
 
-    That is an old `.partial-` folder beside it, an old git lock in it (git would refuse every later
-    update), and `dest` itself when it holds no files, which the checks would take for a clone."""
-    def abandoned(path):
+    That is a `.partial-` folder beside it, a git lock in it (git would refuse every later update), and
+    `dest` itself when nothing was ever fetched into it, which the checks would take for a clone."""
+    def older(path, seconds):
         try:
-            return time.time() - path.stat().st_mtime > ABANDONED_AFTER
+            return time.time() - path.stat().st_mtime > seconds
         except OSError:
             return False
     for path in dest.parent.glob(f'{dest.name}.partial-*'):
-        if abandoned(path):
+        if older(path, ABANDONED_CLONE):
             remove_clone(path)
     if dest.is_symlink() or not dest.is_dir():
         return
     for path in (dest / '.git').glob('*.lock'):
-        if abandoned(path):
+        if older(path, ABANDONED_LOCK):
             path.unlink(missing_ok=True)
-    if {p.name for p in dest.iterdir()} <= {'.git'} and not (dest / '.git/index').exists():
+    newest = dest / '.git' if (dest / '.git').exists() else dest
+    if older(newest, ABANDONED_CLONE) and never_fetched(dest):
         remove_clone(dest)
 
 
