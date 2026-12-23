@@ -5,7 +5,7 @@
 // MovementHandlerAgentStairsHelper, IsActive, owner, bhkCharacterController: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Function10542b0, speed, g_minThreshold_793eb0: GUESS(low) STANDIN; named as in the merged units that hold them
 // Function7a67b0, StairsAgent7a67b0, StairsHandler7a67b0, StairsMovement7a67b0, StairsOwner7a67b0, FlagInterface7a67b0, QueryInterface7a67b0, GetInterface, Query, SetFlag: GUESS(low) STANDIN
-// shapeId, actor, unk64, g_flagKey3350b10, g_queryKey3350b18, g_stairsLimit20b81d0: GUESS(low) STANDIN
+// shapeId, actor, unk64, g_flagKey3350b10, g_queryKey3350b18, g_stairsMinimum20b81d0: GUESS(low) STANDIN
 // UnkNN, unkNN: GUESS(low) STANDIN; NN is the number of the virtual slot or the offset
 #pragma once
 
@@ -101,4 +101,4 @@ static_assert(sizeof(MovementHandlerAgentStairsHelper) == 0x30, "MovementHandler
 extern const char  g_flagKey3350b10;       // data at 0x3350b10
 extern const char  g_queryKey3350b18;      // data at 0x3350b18
 extern const float g_minThreshold_793eb0;  // data at 0x1b5be6c
-extern const float g_stairsLimit20b81d0;   // data at 0x20b81d0
+extern const float g_stairsMinimum20b81d0;   // data at 0x20b81d0

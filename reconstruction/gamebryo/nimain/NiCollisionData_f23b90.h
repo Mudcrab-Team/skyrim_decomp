@@ -5,7 +5,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141be0000_0_o2.cpp:796
 // NiCollisionData, m_kLocalVelocity, m_kWorldVelocity, m_ePropagationMode, m_eCollisionMode, m_pkModelABV, m_pkWorldABV: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // m_pkOBBRoot, m_pfnCollideCallback, m_pvCollideCallbackData, m_pkWorldVertex, m_pkWorldNormal, m_bWorldVerticesNeedUpdate, m_bWorldNormalsNeedUpdate: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// m_usNumVertices, m_usNumTriangles, m_bAuxCallbacks, NiBoundingVolume, NiOBBRoot, m_fTimeStep: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// m_usNumVertices, m_usNumTriangles, m_bAuxCallbacks, m_fTimeStep: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// NiBoundingVolume, NiOBBRoot: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // CollisionPair, CollideCallback, FindCollisions, RunCallbacks, RunFirstCallback, object0, object1, collider0, collider1, time, point, normal0, normal1: GUESS(low) STANDIN
 // shape0, shape1, unkNN, velocity, world, revision, SetWorld: GUESS(low) STANDIN; NN is the offset
 #pragma once
@@ -37,8 +38,8 @@ class NiCollisionData : public NiCollisionObject
 {
 public:
     int RunCallbacks(CollisionPair* a_pair, std::uint32_t a_mode0, std::uint32_t a_mode1);
-    int FindCollisions(float a_deltaTime, NiCollisionData* a_other, void* a_group0, void* a_group1, NiAVObject* a_object0,
-        NiAVObject* a_object1, std::uint32_t a_depth0, std::uint32_t a_depth1, void* a_results);
+    int FindCollisions(float a_deltaTime, NiCollisionData* a_other, NiAVObject* a_root0, NiAVObject* a_root1, NiAVObject* a_object0,
+        NiAVObject* a_object1, std::uint32_t a_depth0, std::uint32_t a_depth1, bool* a_collision);
 
     NiPoint3          m_kLocalVelocity;            // 18
     NiPoint3          m_kWorldVelocity;            // 24
@@ -68,8 +69,8 @@ public:
 
     virtual ~NiOBBRoot();  // 00
     virtual void unk01();  // 01
-    virtual int  FindCollisions(NiOBBRoot* a_other, void* a_group0, void* a_group1, NiAVObject* a_object0,
-         NiAVObject* a_object1, std::uint32_t a_depth0, std::uint32_t a_depth1, void* a_results);  // 02
+    virtual int  FindCollisions(NiOBBRoot* a_other, NiAVObject* a_root0, NiAVObject* a_root1, NiAVObject* a_object0,
+         NiAVObject* a_object1, std::uint32_t a_depth0, std::uint32_t a_depth1, bool* a_collision);  // 02
 
     float         m_fTimeStep;  // 08
     std::uint8_t  unk0C[0x10];  // 0C

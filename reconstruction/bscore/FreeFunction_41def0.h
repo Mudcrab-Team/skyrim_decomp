@@ -4,7 +4,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140650000_e_f2.cpp:83
 // Entry41def0, EntryOrder41def0, EntryArray41def0, PartitionEntries41def0: GUESS(low) STANDIN; the owner of the entries is not known
 // SwapItems, item, tieValue, key, unk10, unk00, entries, a_left, a_right, a_temporary, a_itemSize: GUESS(low) STANDIN
-// a_array, a_goesFirst, a_low, a_high, a_index, a_value, a_pivot: GUESS(low) STANDIN
+// a_array, a_isAfter, a_low, a_high, a_index, a_value, a_pivot: GUESS(low) STANDIN
 #pragma once
 #include <cstdint>
 
@@ -17,7 +17,8 @@ struct Entry41def0
 };
 static_assert(sizeof(Entry41def0) == 0x18, "Entry41def0 size");
 
-// The sort order: larger keys first, and among equal keys the smaller second value first.
+// Whether an entry belongs after the pivot: a larger key does, and among equal keys a larger second value. The smallest
+// key comes first.
 struct EntryOrder41def0
 {
     bool operator()(const Entry41def0& a_value, const Entry41def0& a_pivot) const
@@ -38,5 +39,5 @@ struct EntryArray41def0
 void SwapItems(void* a_left, void* a_right, void* a_temporary, std::uint32_t a_itemSize);  // callee at 0xce0f40
 
 // One step of a quicksort over the places a_low to a_high; returns the place where the first entry ends up.
-std::uint32_t PartitionEntries41def0(EntryArray41def0& a_array, const EntryOrder41def0& a_goesFirst,
+std::uint32_t PartitionEntries41def0(EntryArray41def0& a_array, const EntryOrder41def0& a_isAfter,
                                      std::uint32_t a_low, std::uint32_t a_high);

@@ -29,8 +29,8 @@ inline void Swap(float& a_left, float& a_right)
 }
 }
 
-// Uses the first number as the pivot: larger numbers move in front of it, the others behind it.
-std::uint32_t ArrayPartitionRecursive(FloatArray326a00& a_array, const ArrayQuickSortFunctor& a_goesFirst,
+// Uses the first number as the pivot: larger numbers move behind it, the others in front of it.
+std::uint32_t ArrayPartitionRecursive(FloatArray326a00& a_array, const ArrayQuickSortFunctor& a_isAfter,
                                       std::uint32_t a_low, std::uint32_t a_high)
 {
     std::uint32_t left = a_low;
@@ -38,11 +38,11 @@ std::uint32_t ArrayPartitionRecursive(FloatArray326a00& a_array, const ArrayQuic
     std::uint32_t last = a_high;
     while (left < last)
     {
-        while (left < last && a_goesFirst(ItemAt(a_array, last), pivot))
+        while (left < last && a_isAfter(ItemAt(a_array, last), pivot))
         {
             --last;
         }
-        while (left < last && !a_goesFirst(ItemAt(a_array, left), pivot))
+        while (left < last && !a_isAfter(ItemAt(a_array, left), pivot))
         {
             ++left;
         }

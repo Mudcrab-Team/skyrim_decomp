@@ -29,6 +29,7 @@ inline float NiAbs(float a_value)
 
 // The normal of the world box at a point on it: the axis across which the box is flat, if it is flat, otherwise the
 // normal of the ellipsoid with the same extents.
+// NOTE: original quirk: the axis is a direction in the world, while the ellipsoid's normal is given along the box axes.
 void NiOBBox::ComputeNormal(const NiPoint3& a_point, NiPoint3& a_normal) const
 {
     NiPoint3 extents(m_wExtent[0], m_wExtent[1], m_wExtent[2]);

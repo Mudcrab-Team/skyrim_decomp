@@ -20,7 +20,7 @@ CHECK_END_LOCATION_RESULT CheckEndLocationAgainstHighLevelPath(const BSPathingRe
         float x = a_endLocation.x - node.location.location.x;
         float y = a_endLocation.y - node.location.location.y;
         float z = a_endLocation.z - node.location.location.z;
-        // A door has to be reached exactly.
+        // A door has a small radius of its own.
         float radius = node.IsVirtualTeleportDoorNode() ? 10.0f : a_request.goalRadius;
         float outerRadius = radius + a_additionalRadius;
         if (fabsf(z) < 180.0f)

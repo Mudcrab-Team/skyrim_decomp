@@ -4,7 +4,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c20000_b_f2.cpp:163
 // Adapted bodies: GetLerpDelta of momusdigital/f4_decomp@ac7151ed (CC0-1.0).
 // BSBlendTreadTransfInterpolator, StoreSingleValue: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// GetLerpDelta: GUESS(low) STANDIN; the name the cited sibling uses for the same call
+// GetLerpDelta: GUESS(low) STANDIN; named as in the cited sibling, on a class with a stand-in name
 // BSTreadTransfInterpolator: EXE_RTTI
 // unk18, unk28, m_fCurrLerp, g_invalidTime1a52964, a_time, a_target, a_value: GUESS(low) STANDIN
 #pragma once

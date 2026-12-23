@@ -6,7 +6,7 @@
 // NiOBBox, ComputeNormal, TestIntersection, NiOBBRoot, NiAbs: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // m_center, m_basis, m_extent, m_wCenter, m_wBasis, m_wExtent, m_pRoot: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Transform: GUESS(low) STANDIN
-// NiTransform: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// NiTransform: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 #pragma once
 
 #include "NiPoint3_f23b90.h"

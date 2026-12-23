@@ -9,7 +9,7 @@
 // masters, recordFlags, kMaster, fileOffset, CloseTES, Duplicate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // AddToDataHandler: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); cited in FreeFunction_1c7420.h
 // OpenMode, kOpenRead, kMasterListContext, unk000, unk15C, unk2AC, unk43C, unk450: GUESS(low) STANDIN
-// Adapted bodies: operator new (operatornew in the origin check) is treated as adapted; the sibling sources cited in this header have a body of the same shape.
+// Adapted bodies: operatornew (operator new) is treated as adapted; the sibling sources cited in this header have a body of the same shape.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140110000_5_f4.cpp:208
 #pragma once
 #include <cstddef>

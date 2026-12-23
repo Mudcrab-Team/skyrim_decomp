@@ -6,7 +6,9 @@
     {
       "category": "control-flow",
       "tried": [
-        "3 measured drafts and about 8 spellings of the branches"
+        "the end scan as a while and as a for loop, over the member, an index operator and a local text pointer",
+        "the last test written in both directions, on the last place or on the length",
+        "an early return instead of the last if"
       ],
       "still_differs": "one branch goes to another of two equal places",
       "suspected_cause": "the early exit belongs to another inlined helper",

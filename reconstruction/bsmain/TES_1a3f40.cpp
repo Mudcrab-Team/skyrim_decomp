@@ -9,7 +9,7 @@
 // 0x1a8e70 TES::AddTemporaryParticleObjectToCache
 // CI hash: 0x1a8e70 ?AddTemporaryParticleObjectToCache@TES@@QEAAXPEAVNiAVObject1a8e70@@@Z
 // Adapted bodies: SetSkyModeForCell, AddTemporaryParticleObjectToCache and ParticleObjectCache follow the cited functions of momusdigital/f4_decomp@ac7151ed (CC0-1.0).
-// Adapted bodies: operator new (operatornew in the origin check) is treated as adapted; the sibling sources cited in this header have a body of the same shape.
+// Adapted bodies: operatornew (operator new) is treated as adapted; the sibling sources cited in this header have a body of the same shape.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400872f0.cpp:10
 #include "TES_1a3f40.h"
 namespace

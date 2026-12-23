@@ -5,7 +5,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142490000_f_f2.cpp:8
 // Adapted bodies: VirtualPathingNodeArray::GetData follows the cited sibling.
 // IsVirtualTeleportDoorNode, ComputeVirtualPathLength: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// BSVirtualPathingNode: GUESS(low) STANDIN; the name the cited sibling uses
+// BSVirtualPathingNode: GUESS(low) STANDIN; named as in the cited sibling
 // BSPathingSolution, BSPathingNode, BSPathingNode::location, virtualPathingNodes, firstLoadedVirtualNodeIndex, lastLoadedVirtualNodeIndex, currentPathingNodes: CRASHLOGGER_PDB(59818@2026.10.24)
 // PathProjection11da000, point, distance, horizontalDistance, distanceFromStart, distanceToEnd: GUESS(low) STANDIN
 // ClosestPointFunctor11da7e0, FindClosestPoint11da200, ProjectOnPath11da000, ProjectOnPath11da7e0, ComputePathLength11d8460: GUESS(low) STANDIN

@@ -2,7 +2,7 @@
 // Code origin: declarations follow the cited sibling; offsets come from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1424f0000_b_f2.cpp:7
-// Adapted bodies: none.
+// Adapted bodies: none; the reference count bodies are written for this view.
 // IsPointInBox, BSNavmeshObstacleData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSNavmeshObstacleData11f27c0, DeleteThis, IncRefCount, DecRefCount, refCount, unk0C, unk10, unk2C, unk7C: GUESS(low) STANDIN; a partial view of BSNavmeshObstacleData
 // NiPoint3, NiMatrix3, NiPointer: declared in gamebryo/nimain/NiAVObject_f23b90.h
@@ -29,7 +29,7 @@ public:
         }
     }
 
-    // volatile: the count is changed by locked instructions, whose intrinsic takes a volatile long
+    // volatile: several threads count references to an obstacle with atomic operations
     volatile long refCount;     // 08
     std::uint32_t unk0C;        // 0C
     std::uint8_t  unk10[0x10];  // 10

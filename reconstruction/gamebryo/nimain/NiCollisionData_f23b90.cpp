@@ -7,7 +7,7 @@
 // 0xf23b90 NiCollisionData::RunCallbacks
 // CI hash: 0xf23b90 ?RunCallbacks@NiCollisionData@@QEAAHPEAUCollisionPair@@II@Z
 // 0xf240d0 NiCollisionData::FindCollisions
-// CI hash: 0xf240d0 ?FindCollisions@NiCollisionData@@QEAAHMPEAV1@PEAX1PEAVNiAVObject@@2II1@Z
+// CI hash: 0xf240d0 ?FindCollisions@NiCollisionData@@QEAAHMPEAV1@PEAVNiAVObject@@111IIPEA_N@Z
 // Adapted bodies: both follow the cited functions of momusdigital/f4_decomp@ac7151ed (CC0-1.0).
 #include "NiCollisionData_f23b90.h"
 
@@ -106,8 +106,8 @@ int NiCollisionData::RunCallbacks(CollisionPair* a_pair, std::uint32_t a_mode0, 
 
 // Brings the box trees of both objects up to date with their velocity and world transform and lets the first tree
 // look for collisions with the second.
-int NiCollisionData::FindCollisions(float a_deltaTime, NiCollisionData* a_other, void* a_group0, void* a_group1,
-    NiAVObject* a_object0, NiAVObject* a_object1, std::uint32_t a_depth0, std::uint32_t a_depth1, void* a_results)
+int NiCollisionData::FindCollisions(float a_deltaTime, NiCollisionData* a_other, NiAVObject* a_root0, NiAVObject* a_root1,
+    NiAVObject* a_object0, NiAVObject* a_object1, std::uint32_t a_depth0, std::uint32_t a_depth1, bool* a_collision)
 {
     NiOBBRoot*         root = m_pkOBBRoot;
     const NiTransform& world = m_pkSceneObject->m_kWorld;
@@ -121,5 +121,5 @@ int NiCollisionData::FindCollisions(float a_deltaTime, NiCollisionData* a_other,
     root->SetWorld(a_object1->m_kWorld);
 
     return m_pkOBBRoot->FindCollisions(
-        a_other->m_pkOBBRoot, a_group0, a_group1, a_object0, a_object1, a_depth0, a_depth1, a_results);
+        a_other->m_pkOBBRoot, a_root0, a_root1, a_object0, a_object1, a_depth0, a_depth1, a_collision);
 }

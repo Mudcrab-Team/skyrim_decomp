@@ -7,7 +7,7 @@
 // BSTTuple: declared in bscore/BSTTuple_793f80.h
 // BSTArray18d170, BSTArrayHeapAllocator18d170, BSTArrayBase18d170: GUESS(low) STANDIN; BSTArray and its bases with the members this unit needs
 // operator==: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// GetSize, GetItemIndex, RemoveFast, IsEmpty, MoveItems, operator[]: GUESS(low) STANDIN; the cited segment uses these names
+// GetSize, GetItemIndex, RemoveFast, IsEmpty, MoveItems, operator[]: GUESS(low) STANDIN; named as in the cited sibling, on a class with a stand-in name
 // dependentManagers, next, GetType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // capacity, size, data: GUESS(low) STANDIN
 // kNotFound, unk0C, unk04: GUESS(low) STANDIN

@@ -11,7 +11,8 @@
 // Actor: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // GetCharController, bhkCharacterController: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // IsInCombat, PackageLocation, GetLocationRadius, GetRunningPackageLocReference, GetRadius: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// CombatController, StopCombat, TESPackage, combatController, currentProcess, boolBits: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// StopCombat, combatController, currentProcess, boolBits: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// CombatController, TESPackage: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // RemoveFleeTarget694720, GetRunningPackage, FleePackage694720, RemoveTarget, targetCount, EndPackage687080, packageFlags, packageType, packageLocation, kFlee, Function4a3550, kActorCharacterForm, AsActor: GUESS(low) STANDIN
 // UnkNN, unkNN: GUESS(low) STANDIN; NN is the number of the virtual slot or the offset
 // gActor31df300: GUESS(low) STANDIN; the name an accepted unit gives the player actor pointer at this address

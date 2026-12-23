@@ -8,7 +8,7 @@
 
 #include "NiBoundingVolume_f3a140.h"
 
-// The half space behind a plane.
+// The half space on the side of a plane that its normal points to.
 class NiHalfSpaceBV : public NiBoundingVolume
 {
 public:

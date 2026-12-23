@@ -2,7 +2,7 @@
 // Code origin: declarations follow the cited sibling; offsets come from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142480000_b_o2.cpp:73
-// Adapted bodies: none.
+// Adapted bodies: none; the body of DecRef is written for this view.
 // BSPathingStreamRead, ReadFloat, ReadDouble, ReadInt64, ReadUInt, ReadInt, ReadUShort, ReadShort, ReadByte, ReadChar, ReadBool, DoReadNumericID, ReadNumericID: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSPathingCell, IsValid, GetNavMeshInfoFixID, GetNavMeshInfo, BSPathing, FindNavMeshInfoForCell, Read: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSTArray, BSTSmartPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the included headers
@@ -57,7 +57,7 @@ public:
     // the count is lowered atomically because cells are shared between threads
     long DecRef() { return _InterlockedDecrement(&refCount); }
 
-    // volatile: the count is changed by locked instructions, whose intrinsic takes a volatile long
+    // volatile: several threads count references to a cell with an atomic decrement
     volatile long refCount;  // 08
 };
 

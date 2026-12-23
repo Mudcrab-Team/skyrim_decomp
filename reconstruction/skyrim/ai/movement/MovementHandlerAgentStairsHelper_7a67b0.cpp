@@ -8,7 +8,8 @@
 // Adapted bodies: follows the cited function of momusdigital/f4_decomp@ac7151ed (CC0-1.0).
 #include "MovementHandlerAgentStairsHelper_7a67b0.h"
 
-// Tells the owner whether the character is on stairs and limits its movement there.
+// Tells the owner whether the character is on stairs. A character that moves on them gets at least a fixed
+// speed, and a second value of the movement the same lower bound when the owner asks for it.
 void MovementHandlerAgentStairsHelper::Function7a67b0(StairsMovement7a67b0** a_movement)
 {
     bool active = IsActive();
@@ -19,16 +20,16 @@ void MovementHandlerAgentStairsHelper::Function7a67b0(StairsMovement7a67b0** a_m
         }
     }
     if (active) {
-        float limit = g_stairsLimit20b81d0;
+        float minimum = g_stairsMinimum20b81d0;
         float speed = (*a_movement)->speed;
-        if (speed >= g_minThreshold_793eb0 && !(speed >= limit)) {
-            (*a_movement)->speed = limit;
+        if (speed >= g_minThreshold_793eb0 && !(speed >= minimum)) {
+            (*a_movement)->speed = minimum;
         }
         if (owner) {
             QueryInterface7a67b0* query = static_cast<QueryInterface7a67b0*>(owner->GetInterface(&g_queryKey3350b18));
             if (query && query->Query()) {
-                if (limit > (*a_movement)->unk64) {
-                    (*a_movement)->unk64 = limit;
+                if (minimum > (*a_movement)->unk64) {
+                    (*a_movement)->unk64 = minimum;
                 }
             }
         }

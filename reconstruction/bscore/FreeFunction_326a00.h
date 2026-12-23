@@ -4,7 +4,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1404b0000_9_f2.cpp:6
 // ArrayPartitionRecursive, ArrayQuickSortFunctor: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSTArray, BSTArrayHeapAllocator, QBuffer: declared in bscore/BSTArray_3aa130.h
-// FloatArray326a00, ItemAt, Swap, a_array, a_goesFirst, a_low, a_high, a_value, a_pivot: GUESS(low) STANDIN
+// FloatArray326a00, ItemAt, Swap, a_array, a_isAfter, a_low, a_high, a_value, a_pivot: GUESS(low) STANDIN
 #pragma once
 #include <cstdint>
 
@@ -12,12 +12,12 @@
 
 using FloatArray326a00 = BSTArray<float, BSTArrayHeapAllocator>;
 
-// The sort order: larger numbers come first.
+// Whether a number belongs after the pivot: larger numbers do, so the smallest comes first.
 struct ArrayQuickSortFunctor
 {
     bool operator()(const float& a_value, const float& a_pivot) const { return a_value > a_pivot; }
 };
 
 // One step of a quicksort over the places a_low to a_high; returns the place where the first number ends up.
-std::uint32_t ArrayPartitionRecursive(FloatArray326a00& a_array, const ArrayQuickSortFunctor& a_goesFirst,
+std::uint32_t ArrayPartitionRecursive(FloatArray326a00& a_array, const ArrayQuickSortFunctor& a_isAfter,
                                       std::uint32_t a_low, std::uint32_t a_high);

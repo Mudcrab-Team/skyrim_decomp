@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1407c0000_6_o2.cpp:111
 // BGSTerrainNode, BGSTerrainManager, BGSDistantTreeBlock, GetPointIsInNode, GetTreeBlockForPoint, GetLevel, GetChild, pManager, TreeHandle, pChildren, uiNodeState, iTreeLevel: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// IsLoaded, Get, Entry, pEntry, uiFlags, pData: GUESS(low) STANDIN; the cited segment uses these names
+// IsLoaded, Get, Entry, pEntry, uiFlags, pData: GUESS(low) STANDIN; named as in the cited sibling, on a class with a stand-in name
 // NiPoint3: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); declared in gamebryo/nimain/NiPoint3_f23b90.h
 // TreeBlockHandle518bb0, unkNN: GUESS(low) STANDIN; NN is the offset
 // kStateMask, kStateLoaded, kStateReady, kChildCount, a_point, a_index: GUESS(low) STANDIN

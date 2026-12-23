@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1407e0000_c_o2.cpp:515
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f50000_5_o2.cpp:11
-// Actor, TESBoundObject, TESKey, BGSKeyword, BGSLocation, NiAVObject, REFR_LOCK, Flag, kLocked, key, flags, GetEditorLocation1, Get3D2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESKey, REFR_LOCK, Flag, kLocked, key, flags, GetEditorLocation1, Get3D2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Actor, TESBoundObject, BGSKeyword, BGSLocation, NiAVObject: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // GetLock, IsAnOwner: CRASHLOGGER_PDB(59818@2026.10.24)
 // objectReference: GUESS(low) STANDIN; the community headers keep it in a member called data
 // GetLinkedRef, CreateRefHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

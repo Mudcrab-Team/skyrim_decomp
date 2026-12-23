@@ -6,7 +6,8 @@
     {
       "category": "register-schedule",
       "tried": [
-        "4 measured drafts and 10 spellings of the summing loop"
+        "ten spellings of the summing loop with an inline index operator",
+        "the index operator defined in the same unit: equal only while it is not inlined, which would need a noinline marker"
       ],
       "still_differs": "one register choice for the running sum differs",
       "suspected_cause": "the index operator is seen by the compiler but called out of line",

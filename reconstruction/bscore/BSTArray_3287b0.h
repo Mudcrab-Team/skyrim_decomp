@@ -2,7 +2,7 @@
 // Code origin: declarations follow the cited sibling; offsets come from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140420000_1_f4_mbstarray.cpp:246
-// Add, AddUninitialized, ConstructItems: GUESS(low) STANDIN; the cited array template uses these names
+// Add, AddUninitialized, ConstructItems: GUESS(low) STANDIN; named as in the cited sibling, on a class with a stand-in name
 // BSTArrayBase, BSTArrayHeapAllocator, BSTArrayAllocatorFunctor: declared in bscore/BSTArray_3aa130.h
 // BSTArray3287b0: GUESS(low) STANDIN; the BSTArray template with the element construction as a loop of its own
 // Point4c0500, x, y, z, a_other, a_item, a_first, a_count, kNoRoom: GUESS(low) STANDIN

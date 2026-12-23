@@ -3,10 +3,11 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14056f3c0.cpp:1
 // BGSPerkEntry, BGSQuestPerkEntry, BGSAbilityPerkEntry, BGSEntryPointPerkEntry: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// CreatePerkEntryOfType: GUESS(low) STANDIN; the cited file calls the function this in a comment
+// CreatePerkEntryOfType: GUESS(low) STANDIN; the cited sibling calls the function this in a comment only
 // CheckConditionFilters, GetFunction, GetFunctionData, GetType, ClearData, InitItem, Load, SetParent, GetID, ApplyPerkEntry, RemovePerkEntry: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Header, header, rank, priority, ability, functionData, conditions, perk, EntryData, entryData, entryPoint, function, numArgs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Actor, BGSPerk, SpellItem, TESFile, TESQuest, BGSEntryPointFunctionData, TESCondition: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BGSPerk, SpellItem, TESFile, TESQuest, BGSEntryPointFunctionData, TESCondition: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Actor: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // MemoryManager, Allocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in bscore/MemoryManager.h
 // EntryType, kQuest, kAbility, kEntryPoint, quest, a_type, a_perk: GUESS(low) STANDIN
 // Data, stage: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)

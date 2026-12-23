@@ -5,7 +5,8 @@
 // Adapted bodies: the constructor of hkbSetNodePropertyCommand and the destructor of hkStringBuf follow the cited function.
 // hkbBehaviorClient, setNodeProperty, hkbVariableValue: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // hkbSetNodePropertyCommand: EXE_RTTI
-// hkBaseObject, hkReferencedObject, GetClassType, CalcContentStatistics, hkStringPtr, _data, memSizeAndFlags, referenceCount, hkClass, hkStatisticsCollector: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// hkBaseObject, hkReferencedObject, GetClassType, CalcContentStatistics, hkStringPtr, _data, memSizeAndFlags, referenceCount, hkStatisticsCollector: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// hkClass: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // hkMemoryAllocator, BlockAlloc, BlockFree, BufAlloc, BufFree: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkStringBuf, startsWith: CRASHLOGGER_PDB(59818@2026.10.24)
 // kCapacityMask, kStackSize, capacityAndFlags, buffer, value, unk0C, unk00: GUESS(low) STANDIN
