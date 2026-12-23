@@ -10,7 +10,7 @@
 
 #include "bshavok/hkReferencedObject_aa26b0.h"
 
-// A pointer that holds a reference on its Havok object; only the assignment is declared.
+// A pointer that holds a reference on its Havok object; only what the entry needs is declared.
 class CountedRefbaf2a0
 {
 public:
