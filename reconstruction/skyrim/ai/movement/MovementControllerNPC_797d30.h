@@ -1,4 +1,4 @@
-// Source exposure: mixed (binary-analysis of the pinned image listing, community headers).
+// Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // MovementControllerNPC_797d30, MovementControllerAI_797d30, IMovementDirectControl_797d30: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); local views of the classes without the suffix

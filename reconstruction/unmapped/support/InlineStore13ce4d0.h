@@ -28,7 +28,7 @@ struct Triple13ce4d0
     void* end;    // 10
 };
 
-// An element of 0x760 bytes; the vectors are the members its destructor frees.
+// An element of 0x760 bytes; the triples look like vectors.
 struct Element13ce4d0
 {
     // Not reconstructed here.
@@ -46,7 +46,7 @@ struct Element13ce4d0
 };
 static_assert(sizeof(Element13ce4d0) == 0x760, "Element13ce4d0 size");
 
-// An element of 0x760 bytes; the vectors are the members its destructor frees.
+// An element of 0x760 bytes; the triples look like vectors.
 struct Element13ce580
 {
     // Not reconstructed here.
@@ -64,7 +64,7 @@ struct Element13ce580
 };
 static_assert(sizeof(Element13ce580) == 0x760, "Element13ce580 size");
 
-// An element of 0x948 bytes; the vectors are the members its destructor frees.
+// An element of 0x948 bytes; the triples look like vectors.
 struct Element1431020
 {
     // Not reconstructed here.
@@ -80,7 +80,7 @@ struct Element1431020
 };
 static_assert(sizeof(Element1431020) == 0x948, "Element1431020 size");
 
-// An element of 0x948 bytes; the vectors are the members its destructor frees.
+// An element of 0x948 bytes; the triples look like vectors.
 struct Element1431350
 {
     // Not reconstructed here.

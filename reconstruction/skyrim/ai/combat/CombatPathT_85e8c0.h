@@ -1,7 +1,7 @@
 // Source exposure: mixed (community declarations through CombatActorRef.h; the pinned image listing; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// CombatPathT, CombatPathRequestGeneric, CombatPathDestinationRef, CombatPathDestinationNone, CombatPathDestinationLocation: EXE_RTTI
+// CombatPathT_85e8c0, CombatPathRequestGeneric, CombatPathDestinationRef, CombatPathDestinationNone, CombatPathDestinationLocation: EXE_RTTI; CombatPathT_85e8c0 is this unit's view of CombatPathT
 // CombatPathingGoalPolicyExitWater, CombatPathingGoalPolicyFindAttackLocation, CombatPathingGoalPolicyFindCover, CombatPathingGoalPolicyFindHideCover, CombatPathingGoalPolicyFindTargetLocation, CombatPathingGoalPolicyFlank, CombatPathingGoalPolicyFlankDistant, CombatPathingGoalPolicyFlee, CombatPathingGoalPolicyRetreat, CombatPathingGoalPolicyReturnToCombatArea, CombatPathingGoalPolicySearch, CombatPathingGoalPolicySearchWander: EXE_RTTI
 // CombatPathingSearchPolicyFlank, CombatPathingSearchPolicyStandard: EXE_RTTI
 // CombatPathData_85e8c0, CombatPathRef_85e8c0, CombatActorFront_85e8c0, CombatPathActor_85e8c0, CombatPathActorPtr_85e8c0: GUESS(low)
@@ -109,9 +109,9 @@ public:
     }
 };
 
-// Partial view of CombatPathT: the actor handle at 0x10 and the path at 0x38.
+// Partial view of CombatPathT_85e8c0: the actor handle at 0x10 and the path at 0x38.
 template <class Request, class Destination>
-class CombatPathT
+class CombatPathT_85e8c0
 {
 public:
     bool Start();
@@ -131,7 +131,7 @@ public:
 
 // Hands a new reference to the path to the actor, if the handle still names one.
 template <class Request, class Destination>
-bool CombatPathT<Request, Destination>::Start()
+bool CombatPathT_85e8c0<Request, Destination>::Start()
 {
     CombatPathActorPtr_85e8c0 actor(GetActorHandle());
     return actor && actor->AcceptPath(CombatPathRef_85e8c0(path));

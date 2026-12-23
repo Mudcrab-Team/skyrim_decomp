@@ -25,6 +25,7 @@ bool BSTArray_4f3df0<T>::Resize(std::uint32_t a_size)
             DestroyRange_4f3df0(entries, size);
         }
     } else if (a_size == size) {
+        // nothing to change
         result = true;
     } else if (a_size > capacity) {
         result = capacity == 0 ? Reserve(a_size, sizeof(T)) : Grow(a_size, size, 0, 0, sizeof(T));
@@ -54,6 +55,7 @@ bool BSTArray_5adbf0<T>::Resize(std::uint32_t a_size)
             DestroyRange_4f3df0(entries, size);
         }
     } else if (a_size == size) {
+        // nothing to change
         result = true;
     } else if (a_size > capacity) {
         result = capacity == 0 ? Reserve(a_size, sizeof(T)) : Grow(a_size, size, 0, 0, sizeof(T));

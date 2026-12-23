@@ -26,6 +26,7 @@ bool ObjectArray_4c1030<Owner>::Resize(std::uint32_t a_size)
             } while (--left);
         }
     } else if (a_size == size) {
+        // nothing to change
         result = true;
     } else if (a_size > capacity) {
         result = capacity == 0 ? Reserve(a_size, sizeof(Pointer)) : Grow(a_size, size, 0, 0, sizeof(Pointer));

@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // AnimationKey_f8f440, KeyWithPoint_f8f440, KeyWithColor_f8f440, KeyWithRotation_f8f440, LoadBinary, a_stream, time, point, color, rotation: GUESS(low)
-// PathRotationKey_f8f440, ColorKey_f901d0, PointKey_f90e40, RotationKey_f915a0, ColorKey_f922e0, PointKey_f93010, RotationKey_f93760, second: GUESS(low); the loaders read a time and three or four numbers, and the rotation starts out as no rotation
+// PathRotationKey_f8f440, ColorKey_f901d0, PointKey_f90e40, RotationKey_f915a0, ColorKey_f922e0, PointKey_f93010, RotationKey_f93760, second: GUESS(low); the loaders read a time and three or four numbers
 // Point_f8f440, Color_f8f440, Rotation_f8f440, x, y, z, w, r, g, b, a: GUESS(low)
 // LoadKeys_f8f440, a_count, NiStream: GUESS(low)
 #pragma once

@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // ProcessLists_780fd0, StopCombatAndAlarmOnActor: CRASHLOGGER_PDB(59818@2026.10.24); partial view
 // StopPlayerAlarms, a_actor, a_keepAlarm, CombatManager_780fd0, StopCombat, AIProcess_780fd0, ClearTarget, EndAlarm, Actor_780fd0, process: GUESS(low)
-// PlayerCharacter_780fd0, pursuer, flagsBEB, isPursued, SetPursuer: GUESS(low)
+// PlayerCharacter_780fd0, pursuer, isPursued, SetPursuer: GUESS(low)
 // g_combatManager780fd0, g_playerRef780fd0, g_player780fd0: GUESS(low); the globals at 0x3254A78, 0x31DF300 and 0x3230778
 // unk000, unk010, unk100, unkB20, unkBE8, unkBEBlow, unkBEBhigh: GUESS(low); named by offset, purposes unknown
 #pragma once
