@@ -4,7 +4,7 @@
 // 0xb782c0 hkpStiffSpringChainData::hkpStiffSpringChainData
 // CI hash: 0xb782c0 ??0hkpStiffSpringChainData@@QEAA@UhkFinishLoadedObjectFlag@@@Z
 // Adapted bodies: none
-// Recipe: reconstruction/recipes/msvc-19.00.23918-o2.json
+// Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh.json
 #include "hkpStiffSpringChainData_b782c0.h"
 
 // Finishes a loaded object: the bridge atom is set up again for its owner.

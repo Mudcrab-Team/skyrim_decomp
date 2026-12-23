@@ -1,9 +1,9 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (community headers; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // MemoryManager, GetThreadScrapHeap, ScrapHeap: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only what the constructors use is declared, and the image passes GetThreadScrapHeap a zero argument the community header does not have
 // _capacity, _free, _good, _sentinel, _entries: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from BSTScatterTable
-// SetUpOnce, g_memoryManager, g_memoryManagerState, a_state, a_unk, CurrentScrapHeap, ScrapTableStorage, ScrapTable, unk00, storage, heap, Sentinel, Tag: GUESS(low) STANDIN
+// SetUpOnce, g_memoryManager, g_memoryManagerState, a_state, a_unk, CurrentScrapHeap, ScrapTableStorage, ScrapTable, ScrapTableOwner, table, unk00, storage, heap, Sentinel, Tag: GUESS(low) STANDIN
 // Tag14dc2e0, Tag14e2a80, Tag14e2b00, Tag14e2b80, Tag14e2c00: GUESS(low) STANDIN; they tell the tables apart, whose entry types are not known
 #pragma once
 
@@ -11,6 +11,7 @@
 
 class ScrapHeap;
 
+// The shared MemoryManager.h declares no GetThreadScrapHeap.
 class MemoryManager
 {
 public:

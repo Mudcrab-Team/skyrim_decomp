@@ -35,7 +35,7 @@ public:
     }
 
     // Frees the array's block.
-    void Free();
+    void Free();  // callee at 0xce0ed0
 
     T*            items;     // 00
     std::uint32_t capacity;  // 08

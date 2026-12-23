@@ -4,7 +4,7 @@
 // 0xb76750 hkpBreakableConstraintData::hkpBreakableConstraintData
 // CI hash: 0xb76750 ??0hkpBreakableConstraintData@@QEAA@UhkFinishLoadedObjectFlag@@@Z
 // Adapted bodies: none
-// Recipe: reconstruction/recipes/msvc-19.00.23918-o2.json
+// Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh.json
 #include "hkpBreakableConstraintData_b76750.h"
 
 // Finishes a loaded object: the bridge atom is set up again for its owner.

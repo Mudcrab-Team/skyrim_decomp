@@ -7,8 +7,10 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 (similar body: NiPointer::~NiPointer)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:2513 (similar body: NiPointer::~NiPointer)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// NiTArray, NiTNewInterface, NiPointer, NiRefObject, bhkRigidBody, NiMetricsOutputModule, NiControllerSequence, NiTransformController, BSTriShape, NiGeometry, NiNode: EXE_RTTI
-// SetSize, m_pBase, m_usMaxSize, m_usSize, m_usESize, m_usGrowBy, Deallocate, uiCapacity, pSaveBase, pArray: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// NiTArray, NiTNewInterface, NiPointer, NiRefObject: EXE_RTTI
+// bhkRigidBody, NiMetricsOutputModule, NiControllerSequence, NiTransformController, BSTriShape, NiGeometry, NiNode: STANDIN EXE_RTTI; flat views, the classes between them and NiRefObject are left out
+// m_pBase, m_usMaxSize, m_usSize, m_usESize, m_usGrowBy, Deallocate, uiCapacity, pSaveBase, pArray: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// SetSize: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
 // DeleteThis, IncRefCount, DecRefCount, _refCount, _ptr, a_rhs, a_ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NewArray, count, slot, next, old: GUESS(low)
 #pragma once

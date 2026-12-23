@@ -4,7 +4,7 @@
 // 0xc362d0 hkpPoweredChainData::hkpPoweredChainData
 // CI hash: 0xc362d0 ??0hkpPoweredChainData@@QEAA@UhkFinishLoadedObjectFlag@@@Z
 // Adapted bodies: none
-// Recipe: reconstruction/recipes/msvc-19.00.23918-o2.json
+// Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh.json
 #include "hkpPoweredChainData_c362d0.h"
 
 // Finishes a loaded object: the bridge atom is set up again for its owner.

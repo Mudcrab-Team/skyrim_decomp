@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; community headers; names of the shared headers).
+// Source exposure: mixed (the pinned image listing and its run-time type information; community headers; names of the shared headers; a Fallout 3 sibling body seen only as a scan result).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00780000_o2.cpp:56903 (CC0-1.0; resemblance of BSSoundHandle::operator= found by the similarity scan after drafting, nothing adapted)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
@@ -6,7 +6,7 @@
 // BSSoundHandle, soundID, assumeSuccess, state, kInvalidID, IsValid, ExtraDataType, GetByType, Add, Remove, next, handle, _lock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // kSound, kCreatureAwakeSound, kCreatureMovementSound, kWeaponIdleSound, kWeaponAttackSound, kActivateLoopSound: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the type each setter asks for
 // SetSound, SetCreatureAwakeSound, SetCreatureMovementSound, SetWeaponIdleSound, SetWeaponAttackSound, SetActivateLoopSound, SetSoundHandle: GUESS(low)
-// Extra, extra, context, guard, unk00, a_handle, a_type, a_extra, a_delete, a_rhs, a_size: GUESS(low)
+// kSoundContext, Extra, extra, context, guard, unk00, a_handle, a_type, a_extra, a_delete, a_rhs, a_size: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -157,12 +157,14 @@ public:
     void SetActivateLoopSound(const BSSoundHandle& a_handle);
 
 private:
+    static constexpr int kSoundContext = 0x61;  // the memory context of the setters
+
     // Stores the handle in the list's record of one type: a valid handle updates the record or adds one,
     // an invalid one removes it.
     template <class Extra>
     void SetSoundHandle(ExtraDataType a_type, const BSSoundHandle& a_handle)
     {
-        AutoMemContext   context(0x61);
+        AutoMemContext   context(kSoundContext);
         BSWriteLockGuard guard(_lock);
         Extra*           extra = static_cast<Extra*>(GetByType(a_type));
         if (extra) {

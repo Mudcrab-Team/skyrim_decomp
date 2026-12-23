@@ -5,7 +5,7 @@
 // QBuffer, QAllocSize: SIBLING(fo4-private@1b765c70, author-permission); through reconstruction/bscore/BSTArray_3aa130.h
 // Allocate, Reallocate, Deallocate, ScrapHeap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // pHeap, pBuffer, iAllocSize, a_count, a_itemSize, a_newCount, a_oldCount, a_copyFrom, a_copyCount: GUESS(low)
-// UniqueArray179ef0, AddUnique, Find, Append, functor, a_value, a_index, found, index, slot, item, total, T, A: GUESS(low) STANDIN
+// UniqueArray179ef0, AddUnique, Find, Append, kNotFound, functor, a_value, a_index, found, index, total, T, A: GUESS(low) STANDIN
 // Object179ef0, Object3c9860, Object4d15e0, Object58e060, Objectfdd1a0, Object1ac0d0, Object2b5e20, Object3db500, Object4c86d0, Object764d10, Objectbe1ff0, Object11f0000: GUESS(low) STANDIN; the element types are not known, only that they are 8 bytes wide
 // The arrays, their growth step and the functor come from reconstruction/bscore/BSTArray_3aa130.h, which labels them.
 #pragma once
@@ -40,11 +40,13 @@ template <class T, class A>
 class UniqueArray179ef0 : public BSTArray<T, A>
 {
 public:
-    // Appends the value unless it is already there. Returns its index, or 0xFFFFFFFF when there is no room.
+    static constexpr std::uint32_t kNotFound = 0xFFFFFFFF;
+
+    // Appends the value unless it is already there. Returns its index, or kNotFound when there is no room.
     std::uint32_t AddUnique(const T& a_value)
     {
         std::uint32_t index = Find(a_value);
-        if (index == 0xFFFFFFFF) {
+        if (index == kNotFound) {
             index = Append(a_value);
         }
         return index;
@@ -53,13 +55,13 @@ public:
 private:
     T& operator[](std::uint32_t a_index) { return static_cast<T*>(this->QBuffer())[a_index]; }
 
-    // The index of the value, or 0xFFFFFFFF when the array does not hold it.
+    // The index of the value, or kNotFound when the array does not hold it.
     std::uint32_t Find(const T& a_value)
     {
-        std::uint32_t       found = 0xFFFFFFFF;
+        std::uint32_t       found = kNotFound;
         const std::uint32_t total = this->iSize;
         for (std::uint32_t index = 0; index < total; ++index) {
-            if (found != 0xFFFFFFFF) {
+            if (found != kNotFound) {
                 break;
             }
             if ((*this)[index] == a_value) {
@@ -74,7 +76,8 @@ private:
     {
         const BSTArrayAllocatorFunctor<A> functor(this);
         std::uint32_t                     index = this->AddUninitialized(functor, this->QAllocSize(), sizeof(T));
-        if (index != 0xFFFFFFFF) {
+        if (index != kNotFound) {
+            // The image widens the index before it reads the block, so the element is addressed directly here.
             const std::size_t slot = index;
             T&                item = static_cast<T*>(this->QBuffer())[slot];
             item = a_value;

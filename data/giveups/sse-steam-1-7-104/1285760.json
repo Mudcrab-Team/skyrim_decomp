@@ -6,7 +6,7 @@
     {
       "category": "other",
       "tried": [
-        "std::vector with an allocator that calls the two global functions: it matches, but the lint refuses the allocator member name",
+        "std::vector with an allocator that calls the two global functions: all 18 members match, but the lint refuses the allocator member name",
         "a hand-written vector class with an inline move helper",
         "the same with a guard object and an allocator base"
       ],

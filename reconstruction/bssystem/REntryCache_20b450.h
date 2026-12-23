@@ -1,9 +1,10 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community headers; CrashLogger PDB names, none taken; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
-// Declarations derived from powerof3/CommonLibSSE are GPL-3.0 (its licence).
+// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSResource: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// REntryCache, Entry, table, tableSize, tombstoneCount, active, misses, ctrl: STANDIN COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0); see EntryDBBase_20bd20.h for the shared names
+// Entry: STANDIN EXE_RTTI
+// REntryCache, table, tableSize, tombstoneCount, active, misses, ctrl: STANDIN COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0); see EntryDBBase_20bd20.h for the shared names
 // FindOrCreate, backoff, result, current, expected, slot, entry, removed, newSize, newTable, a_name: GUESS(low) STANDIN
 #pragma once
 

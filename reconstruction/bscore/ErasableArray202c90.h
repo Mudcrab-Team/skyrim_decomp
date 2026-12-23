@@ -14,7 +14,7 @@ class ArraySize202c90
 {
 public:
     // Moves a_count elements of a_items from index a_from to index a_to.
-    void Move(void* a_items, std::uint32_t a_to, std::uint32_t a_from, std::uint32_t a_count, std::uint32_t a_itemSize);
+    void Move(void* a_items, std::uint32_t a_to, std::uint32_t a_from, std::uint32_t a_count, std::uint32_t a_itemSize);  // callee at 0xce0980
 
     std::uint32_t count;  // 00
 };

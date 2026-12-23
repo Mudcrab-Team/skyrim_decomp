@@ -4,7 +4,7 @@
 // 0xb76d70 hkpBallSocketChainData::hkpBallSocketChainData
 // CI hash: 0xb76d70 ??0hkpBallSocketChainData@@QEAA@UhkFinishLoadedObjectFlag@@@Z
 // Adapted bodies: none
-// Recipe: reconstruction/recipes/msvc-19.00.23918-o2.json
+// Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh.json
 #include "hkpBallSocketChainData_b76d70.h"
 
 // Finishes a loaded object: the bridge atom is set up again for its owner.

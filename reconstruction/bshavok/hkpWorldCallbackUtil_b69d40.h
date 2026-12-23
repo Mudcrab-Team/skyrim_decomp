@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names and layouts; community declarations).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names and layouts; community declarations; sibling names).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpWorld, hkpActionListener, hkpEntityListener, hkpPhantomListener, hkpConstraintListener, hkpContactListener, hkpWorldPostSimulationListener, hkpWorldDeletionListener, hkpIslandActivationListener, hkpWorldPostIntegrateListener, hkpWorldPostCollideListener, hkpIslandPostIntegrateListener, hkpIslandPostCollideListener: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -7,7 +7,8 @@
 // actionAddedCallback, actionRemovedCallback, entityAddedCallback, entityRemovedCallback, entityShapeSetCallback, entitySetMotionTypeCallback, phantomAddedCallback, phantomRemovedCallback, phantomShapeSetCallback, constraintAddedCallback, constraintRemovedCallback, constraintDeletedCallback, constraintViolatedCallback, contactPointCallback, collisionAddedCallback, collisionRemovedCallback, postSimulationCallback, inactiveEntityMovedCallback: CRASHLOGGER_PDB(59818@2026.10.24)
 // hkArray, _data, _size, _capacityAndFlags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkTimerCommand, name, time, hkMonitorStream, start, current, capacity, end, g_hkMonitorStreamTlsIndex, hkTimerWrite, unk000: GUESS(low) STANDIN; the names follow the merged bshavok/hkpWorld_b5a190.h
-// hkpWorldCallbackUtil, cleanupNullPointers, removeAtAndCopy, memCpyWords, offset: GUESS(low) STANDIN
+// hkpWorldCallbackUtil, removeAtAndCopy: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); names only, the bodies are original; there the class name is the prefix of its free functions
+// removeNullListeners, copyWords, offset: GUESS(low) STANDIN
 // fireActionAdded, fireActionRemoved, fireEntityAdded, fireEntityRemoved, fireEntityShapeSet, fireEntitySetMotionType, firePhantomAdded, firePhantomRemoved, firePhantomShapeSet, fireConstraintAdded, fireConstraintRemoved, fireConstraintViolated, fireContactCollisionAdded, fireContactCollisionRemoved, fireInactiveEntityMoved: GUESS(medium); named after the listener slot that each function calls and its timer text
 #pragma once
 
@@ -43,7 +44,7 @@ struct hkMonitorStream
 
 extern std::uint32_t g_hkMonitorStreamTlsIndex;
 
-// Writes one timer command: "Tt" and a name starts a timer, "Et" ends the last one.
+// Writes one timer command: "Tt" and a name starts a timer, "Et" ends the last one. The names are the text the image passes.
 inline void hkTimerWrite(const char* a_name)
 {
     hkMonitorStream& stream = *static_cast<hkMonitorStream*>(TlsGetValue(g_hkMonitorStreamTlsIndex));
@@ -58,7 +59,7 @@ inline void hkTimerWrite(const char* a_name)
 
 // Copies whole words, first to last.
 template <class T>
-inline void memCpyWords(T* a_to, const T* a_from, int a_numBytes)
+inline void copyWords(T* a_to, const T* a_from, int a_numBytes)
 {
     for (int i = 0, offset = 0; offset < a_numBytes; ++i, offset += static_cast<int>(sizeof(T))) {
         a_to[i] = a_from[i];
@@ -73,7 +74,7 @@ public:
     void removeAtAndCopy(int a_index)
     {
         --_size;
-        memCpyWords(_data + a_index, _data + a_index + 1, (_size - a_index) * static_cast<int>(sizeof(T)));
+        copyWords(_data + a_index, _data + a_index + 1, (_size - a_index) * static_cast<int>(sizeof(T)));
     }
 
     T*           _data;              // 00
@@ -184,7 +185,7 @@ public:
 
 private:
     template <class Listener>
-    static void cleanupNullPointers(hkArray<Listener*>& a_listeners)
+    static void removeNullListeners(hkArray<Listener*>& a_listeners)
     {
         for (int i = a_listeners._size - 1; i >= 0; --i) {
             if (!a_listeners._data[i]) {

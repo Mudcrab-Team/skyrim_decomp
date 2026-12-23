@@ -10,7 +10,7 @@
 class hkpStiffSpringChainData : public hkpConstraintData
 {
 public:
-    // Used on an object that was loaded from a file; it leaves the loaded data as it is.
+    // Used on an object that was loaded from a file; it keeps the loaded data and sets the bridge atom up again.
     explicit hkpStiffSpringChainData(hkFinishLoadedObjectFlag a_flag);
 
     BridgeAtoms atoms;  // 18

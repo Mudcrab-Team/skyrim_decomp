@@ -4,7 +4,7 @@
 // 0xb79d10 hkpMalleableConstraintData::hkpMalleableConstraintData
 // CI hash: 0xb79d10 ??0hkpMalleableConstraintData@@QEAA@UhkFinishLoadedObjectFlag@@@Z
 // Adapted bodies: none
-// Recipe: reconstruction/recipes/msvc-19.00.23918-o2.json
+// Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh.json
 #include "hkpMalleableConstraintData_b79d10.h"
 
 // Finishes a loaded object: the bridge atom is set up again for its owner.

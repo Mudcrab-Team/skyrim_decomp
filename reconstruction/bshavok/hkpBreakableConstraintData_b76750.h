@@ -17,8 +17,7 @@ class hkpConstraintData;
 struct hkpBridgeConstraintAtom
 {
     // Sets the atom up for its owner.
-    // noexcept: Havok is built without exceptions.
-    void init(hkpConstraintData* a_constraintData) noexcept;  // callee at 0xb70360
+    void init(hkpConstraintData* a_constraintData);  // callee at 0xb70360
 
     std::uint64_t      unk00;           // 00
     void*              buildJacobianFunc;  // 08
@@ -49,7 +48,7 @@ public:
 class hkpBreakableConstraintData : public hkpConstraintData
 {
 public:
-    // Used on an object that was loaded from a file; it leaves the loaded data as it is.
+    // Used on an object that was loaded from a file; it keeps the loaded data and sets the bridge atom up again.
     explicit hkpBreakableConstraintData(hkFinishLoadedObjectFlag a_flag);
 
     BridgeAtoms atoms;  // 18

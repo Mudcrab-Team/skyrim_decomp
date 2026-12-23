@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; community headers; names of the shared headers).
+// Source exposure: mixed (the pinned image listing and its run-time type information; community headers; names of the shared headers; a Fallout 3 sibling body seen only as a scan result).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x160da0 ExtraDataList::SetSound

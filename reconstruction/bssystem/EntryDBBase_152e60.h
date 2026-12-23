@@ -1,11 +1,12 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community headers; CrashLogger PDB names, none taken; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
-// Declarations derived from powerof3/CommonLibSSE are GPL-3.0 (its licence).
+// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSResource, Location, DoMount, DoUnmount, DoCreateStream, ErrorCode, ID, a_path, a_stream, a_location, a_readOnly: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
-// EntryDBBase, Entry, name, stream: STANDIN COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0); see EntryDBBase_20bd20.h for the shared names
+// EntryDBBase, Entry: STANDIN EXE_RTTI
+// name, stream: STANDIN COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0); see EntryDBBase_20bd20.h for the shared names
 // OpenStream, CreateStream, OpenByName, result, previous, opened, current, found, a_name, a_entry: GUESS(low) STANDIN
-// Traits152e60, Traits42ded0, Traits42e280, Traits508cc0, Traits509070, Traits50e830, Traits5144f0, Traits5471e0: GUESS(low) STANDIN; one tag per member, named by its address
+// Traits152e60, Traits42ded0, Traits42e280, Traits508cc0, Traits509070, Traits50e830, Traits5144f0, Traits5471e0: GUESS(low) STANDIN; one tag per instance, named by its address
 #pragma once
 
 #include "EntryDBBase_20bd20.h"
@@ -74,7 +75,7 @@ namespace BSResource
     }
 }
 
-// One tag per database.
+// One tag per instance. Which tags stand for the same database is not established.
 struct Traits152e60;
 struct Traits42ded0;
 struct Traits42e280;

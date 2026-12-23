@@ -45,7 +45,7 @@ void hkpWorldCallbackUtil::fireActionAdded(hkpWorld* a_world, hkpAction* a_actio
             hkTimerWrite("Et");
         }
     }
-    cleanupNullPointers(a_world->actionListeners);
+    removeNullListeners(a_world->actionListeners);
 }
 
 // Tells the action listeners that an action left the world.
@@ -58,7 +58,7 @@ void hkpWorldCallbackUtil::fireActionRemoved(hkpWorld* a_world, hkpAction* a_act
             hkTimerWrite("Et");
         }
     }
-    cleanupNullPointers(a_world->actionListeners);
+    removeNullListeners(a_world->actionListeners);
 }
 
 // Tells the entity listeners that an entity joined the world.
@@ -71,7 +71,7 @@ void hkpWorldCallbackUtil::fireEntityAdded(hkpWorld* a_world, hkpEntity* a_entit
             hkTimerWrite("Et");
         }
     }
-    cleanupNullPointers(a_world->entityListeners);
+    removeNullListeners(a_world->entityListeners);
 }
 
 // Tells the entity listeners that an entity left the world.
@@ -84,7 +84,7 @@ void hkpWorldCallbackUtil::fireEntityRemoved(hkpWorld* a_world, hkpEntity* a_ent
             hkTimerWrite("Et");
         }
     }
-    cleanupNullPointers(a_world->entityListeners);
+    removeNullListeners(a_world->entityListeners);
 }
 
 // Tells the entity listeners that an entity got another shape.
@@ -97,7 +97,7 @@ void hkpWorldCallbackUtil::fireEntityShapeSet(hkpWorld* a_world, hkpEntity* a_en
             hkTimerWrite("Et");
         }
     }
-    cleanupNullPointers(a_world->entityListeners);
+    removeNullListeners(a_world->entityListeners);
 }
 
 // Tells the entity listeners that an entity moves in another way now.
@@ -110,7 +110,7 @@ void hkpWorldCallbackUtil::fireEntitySetMotionType(hkpWorld* a_world, hkpEntity*
             hkTimerWrite("Et");
         }
     }
-    cleanupNullPointers(a_world->entityListeners);
+    removeNullListeners(a_world->entityListeners);
 }
 
 // Tells the phantom listeners that a phantom joined the world.
@@ -123,7 +123,7 @@ void hkpWorldCallbackUtil::firePhantomAdded(hkpWorld* a_world, hkpPhantom* a_pha
             hkTimerWrite("Et");
         }
     }
-    cleanupNullPointers(a_world->phantomListeners);
+    removeNullListeners(a_world->phantomListeners);
 }
 
 // Tells the phantom listeners that a phantom left the world.
@@ -136,7 +136,7 @@ void hkpWorldCallbackUtil::firePhantomRemoved(hkpWorld* a_world, hkpPhantom* a_p
             hkTimerWrite("Et");
         }
     }
-    cleanupNullPointers(a_world->phantomListeners);
+    removeNullListeners(a_world->phantomListeners);
 }
 
 // Tells the phantom listeners that a phantom got another shape.
@@ -149,7 +149,7 @@ void hkpWorldCallbackUtil::firePhantomShapeSet(hkpWorld* a_world, hkpPhantom* a_
             hkTimerWrite("Et");
         }
     }
-    cleanupNullPointers(a_world->phantomListeners);
+    removeNullListeners(a_world->phantomListeners);
 }
 
 // Tells the constraint listeners that a constraint joined the world.
@@ -162,7 +162,7 @@ void hkpWorldCallbackUtil::fireConstraintAdded(hkpWorld* a_world, hkpConstraintI
             hkTimerWrite("Et");
         }
     }
-    cleanupNullPointers(a_world->constraintListeners);
+    removeNullListeners(a_world->constraintListeners);
 }
 
 // Tells the constraint listeners that a constraint left the world.
@@ -175,7 +175,7 @@ void hkpWorldCallbackUtil::fireConstraintRemoved(hkpWorld* a_world, hkpConstrain
             hkTimerWrite("Et");
         }
     }
-    cleanupNullPointers(a_world->constraintListeners);
+    removeNullListeners(a_world->constraintListeners);
 }
 
 // Tells the constraint listeners that a constraint could not be held.
@@ -188,7 +188,7 @@ void hkpWorldCallbackUtil::fireConstraintViolated(hkpWorld* a_world, hkpConstrai
             hkTimerWrite("Et");
         }
     }
-    cleanupNullPointers(a_world->constraintListeners);
+    removeNullListeners(a_world->constraintListeners);
 }
 
 // Tells the contact listeners that two bodies started to touch.
@@ -201,7 +201,7 @@ void hkpWorldCallbackUtil::fireContactCollisionAdded(hkpWorld* a_world, const hk
             hkTimerWrite("Et");
         }
     }
-    cleanupNullPointers(a_world->contactListeners);
+    removeNullListeners(a_world->contactListeners);
 }
 
 // Tells the contact listeners that two bodies stopped touching.
@@ -214,7 +214,7 @@ void hkpWorldCallbackUtil::fireContactCollisionRemoved(hkpWorld* a_world, const 
             hkTimerWrite("Et");
         }
     }
-    cleanupNullPointers(a_world->contactListeners);
+    removeNullListeners(a_world->contactListeners);
 }
 
 // Tells the post-simulation listeners that an inactive entity was moved.
@@ -227,5 +227,5 @@ void hkpWorldCallbackUtil::fireInactiveEntityMoved(hkpWorld* a_world, hkpEntity*
             hkTimerWrite("Et");
         }
     }
-    cleanupNullPointers(a_world->worldPostSimulationListeners);
+    removeNullListeners(a_world->worldPostSimulationListeners);
 }

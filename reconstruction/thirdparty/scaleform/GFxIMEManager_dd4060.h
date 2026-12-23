@@ -206,7 +206,7 @@ private:
     }
 
     GASValue*    data;      // 00
-    std::int64_t size;      // 08
+    std::int64_t size;      // 08, signed: inferred from the signed compare in the callers
     std::size_t  capacity;  // 10
 };
 

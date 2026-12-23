@@ -83,6 +83,7 @@ public:
 
 protected:
     // The bucket array of a plain map lives on the game heap.
+    // noexcept: the target's exception data has a state without an action for the inlined base destructor, so this call cannot throw.
     static void FreeBuckets(NiTMapItem<Key, T>** a_data) noexcept
     {
         MemoryManager::Instance().Deallocate(a_data, false);

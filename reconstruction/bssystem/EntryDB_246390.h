@@ -8,6 +8,7 @@
 // StreamBase, DoOpen, DoClose, DoGetKey: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // EntryQueue, PopFront, SortByStreamKey, StreamKey, CompareStreams, EntryOf, EntryType, Resource, EntryQueueRing, NextQueue, ReleaseEntry, ReleaseFromOneQueue, ReleaseEntries: GUESS(low) STANDIN
 // uiLock, pHead, ppTail, pNext, pStream, queues, uiTurn, loadQueues, releaseQueues, kReleaseQueues, unk00, unk08, unk28, unk40: GUESS(low) STANDIN
+// a_all, a_arg, a_entry, a_index, a_list, a_other, a_queue, bPopped, pEntry, pFirst, pLeft, pRight, pSorted, pTaken, ppLast, uiAhead, uiFollowing, uiKey, uiLeft, uiMerges, uiOtherKey, uiQueue, uiRight, uiRun, E, T, Args, Count, Traits, DB: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>
@@ -123,7 +124,7 @@ namespace BSResource
 
                 while (uiLeft != 0 || (uiRight != 0 && pRight)) {
                     E* pTaken;
-                    if (uiLeft <= 0) {
+                    if (uiLeft <= 0) {  // inferred from the test in the image; the count is unsigned
                         pTaken = pRight;
                         pRight = pRight->pNext;
                         --uiRight;
