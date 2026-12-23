@@ -27,6 +27,7 @@ public:
         }
     }
 
+    // volatile: the count is changed only through interlocked operations.
     volatile long refCount;  // 08
 };
 

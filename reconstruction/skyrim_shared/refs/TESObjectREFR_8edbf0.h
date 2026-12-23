@@ -26,6 +26,7 @@ public:
     virtual ~PathTarget8edbf0();
 
     // 08
+    // volatile: the count is changed only through interlocked operations.
     volatile long refCount;
 };
 

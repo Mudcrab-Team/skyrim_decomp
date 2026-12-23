@@ -9,10 +9,10 @@
 
 void TESObjectREFR::Function2f65b0()
 {
-    // memory fence, as the original code issues here
+    // the pointer is read after a full fence
     _mm_mfence();
     LoadedData2f65b0* data = loadedData;
-    // interlocked reference count update, as the engine does
+    // volatile: the pointer is exchanged through an interlocked operation
     LoadedData2f65b0* old = static_cast<LoadedData2f65b0*>(_InterlockedCompareExchangePointer(reinterpret_cast<void* volatile*>(&loadedData), nullptr, data));
     if (old && old == data) {
         data->ptr68.reset();

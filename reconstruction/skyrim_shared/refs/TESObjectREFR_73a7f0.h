@@ -3,8 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESObjectREFR, TESObjectREFR::GetInventoryChanges, InventoryChanges, InventoryChanges::VisitWornItems, IItemChangeVisitor, Visit, ShouldVisit, Unk_03, InventoryEntryData, TESBoundObject, Setting::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Setting, name: CRASHLOGGER_PDB(59818@2026.10.24)
-// fClothingArmorScale, fClothingArmorBase: OBSERVED
-// TESObjectREFR::Function73a7f0, VisitResult, pad00: GUESS(low)
+// fClothingArmorScale, fClothingArmorBase: GUESS(low)
+// TESObjectREFR::Function73a7f0, VisitResult: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -59,6 +59,4 @@ public:
     InventoryChanges* GetInventoryChanges();
 
     float Function73a7f0();  // compared: 0x73a7f0
-
-    std::uint8_t pad00[0x98];
 };

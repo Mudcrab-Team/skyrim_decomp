@@ -80,6 +80,7 @@ public:
         MemoryManager::GetSingleton()->Deallocate(a_ptr, true);
     }
 
+    // volatile: the count is changed only through interlocked operations.
     volatile long refCount;        // 008
     std::uint32_t unk00C;          // 00C
     std::uint8_t  unk010[0x240];   // 010
@@ -99,6 +100,7 @@ class BSHandleRefObject
 public:
     virtual ~BSHandleRefObject();
 
+    // volatile: the count is changed only through interlocked operations.
     volatile long refCount;  // 08
     std::uint32_t unk0C;     // 0C
 };

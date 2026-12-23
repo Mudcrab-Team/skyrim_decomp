@@ -169,7 +169,7 @@ class BSHandleRefObject
 public:
     virtual ~BSHandleRefObject();
     std::uint32_t refCount;  // 08
-    std::uint32_t pad0C;     // 0C
+    std::uint32_t unk0C;     // 0C
 };
 
 class BSAnimationGraphEvent;

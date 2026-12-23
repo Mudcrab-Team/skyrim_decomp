@@ -28,6 +28,7 @@ public:
     }
 
     // 08
+    // volatile: the count is changed only through interlocked operations.
     volatile long refCount;
 };
 
@@ -125,6 +126,7 @@ public:
     // 00
     std::uint8_t unk00[0x68];
     // 68
+    // volatile: the pointer is exchanged through an interlocked operation.
     LoadedData2f65b0* volatile loadedData;
 };
 static_assert(offsetof(TESObjectREFR, loadedData) == 0x68, "loadedData offset");

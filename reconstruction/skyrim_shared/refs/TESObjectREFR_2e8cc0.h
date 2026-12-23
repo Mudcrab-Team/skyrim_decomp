@@ -49,6 +49,7 @@ public:
     // 0
     std::uint32_t _writerThread;
     // 4
+    // volatile: the lock word is changed only through interlocked operations.
     volatile std::uint32_t _lock;
 };
 

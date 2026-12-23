@@ -36,8 +36,9 @@ public:
     virtual void DeleteThis();                                            // 01
 
     std::uint32_t refCount;  // 08
-    std::uint32_t pad0C;     // 0C
+    std::uint32_t unk0C;     // 0C
 
+    // volatile: the count is changed only through interlocked operations.
     static volatile long ms_totalObjects;
 };
 

@@ -18,10 +18,10 @@ inline bool TryLock2ebb20(BSSpinLock& a_lock)
     // the lock state is read after this fence
     _mm_lfence();
     if (a_lock.owningThread == threadID) {
-        // the count is shared across threads
+        // volatile: the count is shared across threads and changed through an interlocked operation
         _InterlockedIncrement(reinterpret_cast<volatile long*>(&a_lock.lockCount));
     } else {
-        // the count is shared across threads
+        // volatile: the count is shared across threads and changed through an interlocked operation
         bool acquired = _InterlockedCompareExchange(reinterpret_cast<volatile long*>(&a_lock.lockCount), 1, 0) == 0;
         if (!acquired) {
             return false;
@@ -56,6 +56,7 @@ public:
         }
     }
 
+    // volatile: the count is changed only through interlocked operations.
     volatile long refCount;  // 08
 };
 
