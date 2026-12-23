@@ -63,7 +63,7 @@ class Owner11089b0 : public Header11089b0
 public:
     static constexpr std::uint8_t kNodeGroup = 0;
 
-    // Sets the header from the first three values and copies the other fields of a_from.
+    // Sets the header from the first three values and copies unk10, unk18, unk20 and unk28 of a_from; unk08 is not set.
     Owner11089b0(std::uint8_t a_kind, std::uint16_t a_size, State11089b0 a_state, const Owner11089b0& a_from)
         : Header11089b0(kNodeGroup, a_kind, a_size, a_state), unk10(a_from.unk10), unk18(a_from.unk18), unk20(a_from.unk20), unk28(a_from.unk28)
     {
@@ -85,7 +85,7 @@ struct Node11089b0 : public Owner11089b0
 {
     static constexpr std::uint8_t kNodeKind = 4;
 
-    // Copies a_from's fields under a header of its own, then takes two fields of the context and a_value.
+    // Copies the same four fields of a_from under a header of its own, then takes two fields of the context and a_value.
     Node11089b0(const Owner11089b0& a_from, const Context11089b0& a_context, std::uint64_t a_value)
         : Owner11089b0(kNodeKind, sizeof(Node11089b0), kOn11089b0, a_from)
     {

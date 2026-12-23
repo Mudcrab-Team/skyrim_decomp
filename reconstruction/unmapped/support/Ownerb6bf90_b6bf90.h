@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // Ownerb6bf90, Ownerb6bf90::Functionb6bf90, Ownerb6bf90::CopyWords, Ownerb6bf90::RemoveAt, Ownerb6bf90::RemoveEmpty, Ownerb6bf90::kWordSize, Ownerb6bf90::unk00, Ownerb6bf90::listeners, Listenerb6bf90, Listenerb6bf90::Unk_00, Listenerb6bf90::Notify, a_first, a_second, a_destination, a_source, a_bytes, a_list, a_index, destination, source, index: GUESS(low) STANDIN; the owner is not identified, only what the code uses is declared
-// g_timerName19f5838: GUESS(low) STANDIN; the name of the timer around each listener call, bound by address, not yet defined in this repository
+// g_timerName19f5838: GUESS(low); the name of the timer around each listener call, bound by address, not yet defined in this repository
 // hkTimerCommandAdd, g_timerEnd: from unmapped/support/hkbWorld_ad98a0.h, labelled there
 // hkArray, hkArray::_data, hkArray::_size: from bshavok/hkArray.h, labelled there
 #pragma once

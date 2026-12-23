@@ -19,7 +19,7 @@ class hkpContactMgr;
 // The type of the create functions that the dispatcher keeps as untyped pointers.
 using CreateFuncb3c8d0 = hkpCollisionAgent* (*)(const hkpCdBody& a_bodyA, const hkpCdBody& a_bodyB, const hkpCollisionInput& a_input, hkpContactMgr* a_manager);
 
-// The collision input with the member behind the declared ones that this function reads.
+// The collision input with the members behind the declared ones: this function reads createPredictiveAgents; unk18 and unk20 only keep its offset.
 struct CollisionInputb3c8d0 : hkpCollisionInput
 {
     std::uint64_t unk18;                  // 18

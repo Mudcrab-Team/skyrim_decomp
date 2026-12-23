@@ -8,7 +8,7 @@
 #include <cstddef>
 #include <cstdint>
 
-// Partial view of the object the owner is set up from: only the fields the function reads.
+// Partial view of the object the owner is set up from: the function reads unk20, unk24 and unk30; unk00 and unk28 only keep the offsets.
 struct Source115cbb0
 {
     std::uint64_t unk00[4];  // 00
