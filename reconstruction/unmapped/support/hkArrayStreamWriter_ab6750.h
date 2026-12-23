@@ -25,8 +25,8 @@ public:
     virtual void Unk_06();  // 06
     virtual void Unk_07();  // 07
     virtual void Unk_08();  // 08
-    // guess: empties the text buffer and sets unk18 to 0, grows the buffer if it has no room for one
-    // character, and puts a terminating zero at its start.
+    // guess: empties the text buffer and sets unk18 to 0, grows the buffer to at least twice its capacity if it has no
+    // room for one character, and puts a terminating zero at its start.
     virtual void Functionab6750();  // 09  // compared: 0xab6750
 
     std::uint64_t  unk08;   // 08

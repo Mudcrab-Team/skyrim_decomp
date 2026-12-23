@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; generated/crashlogger_pdb/types/CRITICAL_SECTION.h, which draws on CrashLogger PDB types).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2.json
@@ -16,5 +16,5 @@ Owneraa9b80::Owneraa9b80(std::int32_t a_spinCount)
         Calleeab37d0(&count);
         a_spinCount = count * kSpinsPerUnit;
     }
-    InitializeCriticalSectionAndSpinCount(reinterpret_cast<CRITICAL_SECTION*>(this), a_spinCount);
+    InitializeCriticalSectionAndSpinCount(&section, a_spinCount);
 }

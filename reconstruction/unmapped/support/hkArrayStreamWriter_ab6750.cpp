@@ -10,8 +10,8 @@
 #include "../../bshavok/hkArrayUtil.h"
 #include "../../bshavok/hkContainerHeapAllocator.h"
 
-// guess: empties the text buffer and sets unk18 to 0, grows the buffer if it has no room for one
-// character, and puts a terminating zero at its start.
+// guess: empties the text buffer and sets unk18 to 0, grows the buffer to at least twice its capacity if it has no
+// room for one character, and puts a terminating zero at its start.
 void hkArrayStreamWriter::Functionab6750()
 {
     buffer->_size = 0;
