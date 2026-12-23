@@ -217,6 +217,11 @@ class DecompilerTests(unittest.TestCase):
         self.assertIn('setup later', lines[0])
         self.assertIn('closing other programs', lines[0])
 
+    def test_setup_accepts_yes_on_either_side(self):
+        for argv, expected in ((['setup', '--yes'], True), (['--yes', 'setup'], True), (['setup'], False)):
+            with self.subTest(argv=argv):
+                self.assertIs(contrib.parser().parse_args(argv).yes, expected)
+
     def test_skipped_decompiler_says_matching_works_without_it(self):
         for objdump, expected in (('/synthetic/llvm-objdump', '(listing.txt)'), (None, 'install LLVM')):
             with self.subTest(objdump=objdump), patch.object(contrib, 'find_objdump', return_value=objdump), \

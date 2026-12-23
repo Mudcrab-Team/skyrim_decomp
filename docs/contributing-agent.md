@@ -263,7 +263,7 @@ source, because `compare` decides the match.
 You can match without it. `start` still writes the function's machine code from your own copy of the game
 (`listing.txt`, which needs LLVM; `setup` offers to install it): draft from that and run `compare`. The 18 GiB
 is free RAM, not installed RAM, so on a computer with more than that, close other programs and run
-`--yes setup` again to get the decompiler.
+`./sr --yes setup` again to get the decompiler.
 
 ## Recommended: CrashLogger PDB names
 
