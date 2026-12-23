@@ -8,6 +8,7 @@
 // GASPrototype, Init, AddFunctions, StoreMember, ScriptFunctionHandle, ScriptMemberFlags, NamedFunction, AddRef, Release, OnReleased, protoName, function, frame, flags, constructor, unk20, storage, kUnset, kCountMask, kKeptByAddRef, kDontEnum, kDontDelete: GUESS(low) STANDIN
 // name, type, unk000, unk08, unk18, unk38, unkA0, a_context, a_object, a_prototype, a_constructor, a_this, a_functions, a_flags, a_type, a_name, a_value: GUESS(low) STANDIN
 // The guessed names describe what the code does; GASPrototype and the Proto suffix follow the CrashLogger PDB names of this family (GASPrototypeBase, GASArrayProto). kDontEnum and kDontDelete are the property attributes of the ECMAScript 3 standard.
+// GASObject, GASObjectInterface, GRefCountBaseGC and GASGlobalContext are partial views: other members and virtual functions are left out.
 // The shared GASObject.h is not used: it declares no constructor, and the prototypes need the one at 0xd10ff0.
 #pragma once
 

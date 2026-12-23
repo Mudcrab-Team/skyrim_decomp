@@ -9,7 +9,7 @@
         "the callees declared only",
         "the pointer class with and without inline members"
       ],
-      "still_differs": "the target keeps a pointer in a register across a call where the candidate reads it again",
+      "still_differs": "the target keeps a pointer in a register across a call where the candidate reads it again (all nine members were compared and differ; read in detail on 0x4faf20 only)",
       "suspected_cause": "the two large callees are defined in the same unit and must be reconstructed with it",
       "model": "claude-opus-5-6",
       "harness": "sr",

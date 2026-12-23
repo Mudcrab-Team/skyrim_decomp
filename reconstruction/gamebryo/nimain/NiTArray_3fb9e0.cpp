@@ -1,6 +1,6 @@
-// Source exposure: mixed (the pinned image listing and its RTTI names; sibling source; community declarations).
+// Source exposure: mixed (the pinned image listing and its RTTI names; sibling source; community declarations and function bodies).
 // Code origin: adapted from the sibling sources cited below; the class around it follows the pinned image listing.
-// Adapted bodies: NiTArray::SetSize, NiTNewInterface::Deallocate and NiPointer::~NiPointer (the sibling sources cited below, CC0-1.0).
+// Adapted bodies: NiTArray::SetSize, NiTNewInterface::Deallocate, the NiPointer members and the NiRefObject count functions; the header names the source of each.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/nimain/nitarray.inl:126 (NiTArray::SetSize)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/unmapped/nitarray.cpp:325 (similar body: NiTArray::SetSize)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00c40000_od_ob1_variant.cpp:13381 (similar body: NiTNewInterface::Deallocate)

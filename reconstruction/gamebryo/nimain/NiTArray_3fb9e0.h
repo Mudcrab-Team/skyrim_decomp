@@ -1,11 +1,13 @@
-// Source exposure: mixed (the pinned image listing and its RTTI names; sibling source; community declarations).
+// Source exposure: mixed (the pinned image listing and its RTTI names; sibling source; community declarations and function bodies).
 // Code origin: adapted from the sibling sources cited below; the class around it follows the pinned image listing.
-// Adapted bodies: NiTArray::SetSize, NiTNewInterface::Deallocate and NiPointer::~NiPointer (the sibling sources cited below, CC0-1.0).
+// Adapted bodies: NiTArray::SetSize, NiTNewInterface::Deallocate, NiPointer::~NiPointer, the NiPointer constructor and NiPointer::operator= (the sibling sources cited below, CC0-1.0); NiRefObject::IncRefCount and NiRefObject::DecRefCount, treated as adapted: shaped like the members of CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiRefObject.cpp:22 to 34 (MIT). Changes: the interlocked intrinsics in place of the atomic reference, and the assignment stores the new pointer before it releases the old object.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/nimain/nitarray.inl:126 (NiTArray::SetSize)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/unmapped/nitarray.cpp:325 (similar body: NiTArray::SetSize)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00c40000_od_ob1_variant.cpp:13381 (similar body: NiTNewInterface::Deallocate)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 (similar body: NiPointer::~NiPointer)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:2513 (similar body: NiPointer::~NiPointer)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 include/layout_support.h:374 (similar body: the NiPointer constructor)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/nipsysrotationmodifier_layout_support.h:361 (similar body: NiPointer::operator=)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiTArray, NiTNewInterface, NiPointer, NiRefObject: EXE_RTTI
 // bhkRigidBody, NiMetricsOutputModule, NiControllerSequence, NiTransformController, BSTriShape, NiGeometry, NiNode: STANDIN EXE_RTTI; flat views, the classes between them and NiRefObject are left out
