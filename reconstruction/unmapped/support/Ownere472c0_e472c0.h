@@ -12,12 +12,12 @@
 
 #include "thirdparty/scaleform/GFxRenderConfig_e77db0.h"
 
-// The counted objects that the pointers below keep. The destructor at 0xe47730 gives up one reference to each.
+// The counted objects that the pointers below keep; they are not identified.
 class Formate472c0;
 class Objecte472c0A;
 class Objecte472c0B;
 
-// guess: one character of a text. The function at 0xe3b880 fills all three members.
+// guess: one character of a text.
 struct TextUnite472c0
 {
     // Starts without a format, at index zero.
@@ -32,7 +32,7 @@ static_assert(sizeof(TextUnite472c0) == 0x18, "TextUnite472c0 size");
 // guess: a place in the array of runs that share a format.
 struct RunPositione472c0
 {
-    // The function at 0xe3b880 finds no format for a negative index.
+    // guess: stands for no place.
     static constexpr std::int64_t kNoRun = -1;
 
     // Starts without runs and without a place.
@@ -42,7 +42,7 @@ struct RunPositione472c0
     std::int64_t index;  // 08
 };
 
-// guess: goes through a text one character at a time. The function at 0xe3b880 looks up the character at textIndex.
+// guess: goes through a text one character at a time.
 struct Iteratore472c0
 {
     // Starts without a text.
@@ -56,7 +56,7 @@ struct Iteratore472c0
 };
 static_assert(sizeof(Iteratore472c0) == 0x40, "Iteratore472c0 size");
 
-// guess: writes glyphs, and the formats that go with them, into two arrays, as the function at 0xe4a3c0 uses it.
+// guess: writes glyphs, and the formats that go with them, into two arrays.
 struct Writere472c0
 {
     // Starts without arrays.
@@ -70,7 +70,7 @@ struct Writere472c0
 };
 static_assert(sizeof(Writere472c0) == 0x20, "Writere472c0 size");
 
-// guess: the state of laying out a line of text. The class that is built at 0xe473a0 keeps four of them.
+// guess: the state of laying out a line of text.
 class Ownere472c0
 {
 public:

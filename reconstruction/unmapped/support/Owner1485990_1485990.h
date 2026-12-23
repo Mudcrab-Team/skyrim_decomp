@@ -15,7 +15,8 @@ struct Part1485990
     std::uint64_t unk00;  // 00; nothing here touches it
 };
 
-// guess: the object that is asked about. The flag is taken to be atomic, as another thread may set it.
+// guess: the object that is asked about. The flag is atomic, as the same kind of flag is in repository units 0x1465eb0 and
+// 0x14877c0.
 struct Target1485990
 {
     std::uint64_t unk000[52];            // 000; nothing here touches this gap

@@ -40,8 +40,7 @@ struct Part12f7c40
 };
 static_assert(sizeof(Part12f7c40) == 0x1898, "Part12f7c40 size");
 
-// The type of the key is not established. In each node a shared pointer stands behind it, which the function at
-// 0x12ff470 releases.
+// guess: the type of the key. In each node a shared pointer stands behind it.
 using Map12f7c40 = std::map<std::uint64_t, std::shared_ptr<void>, std::less<std::uint64_t>,
     bnet::impl::StdAllocator<std::pair<const std::uint64_t, std::shared_ptr<void>>>>;
 static_assert(sizeof(Map12f7c40) == 0x10, "Map12f7c40 size");
