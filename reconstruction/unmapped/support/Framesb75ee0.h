@@ -1,4 +1,4 @@
-// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names seen, none used here).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
 // Rotationb75ee0, Setb75ee0, Framesb75ee0, unk00, first, second: GUESS(low) STANDIN

@@ -10,5 +10,6 @@
 // Stores a constant offset for a set flag, or zero for a clear one.
 void Datab65550::SetOffsetb65550(Flagb65550 a_enabled)
 {
+    // the flag scales the offset: a conditional gives other code
     unk146 = static_cast<std::uint8_t>(a_enabled.IsSetb65550() * 0x38);
 }

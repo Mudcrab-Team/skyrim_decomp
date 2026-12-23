@@ -11,8 +11,8 @@
 void Mesh1140120::Clear1140120()
 {
     ClearCache1140120();
-    triangles.Clear1140120();
-    vertices.Clear1140120();
+    unk010.Clear1140120();
+    unk028.Clear1140120();
     unk108 = false;
     unk109 = false;
 }

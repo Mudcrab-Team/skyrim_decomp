@@ -7,6 +7,10 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-reconstruction.json
 #include "FreeFunction_b8a6b0.h"
 
+// Guess: the size of one block, and what the end keeps free.
+constexpr std::int32_t kBlockSizeb8a6b0 = 128;
+constexpr std::int32_t kReserveb8a6b0 = 16;
+
 // Reports whether the buffer still holds the requested number of blocks.
 Boolb8a6b0 Functionb8a6b0(const Bufferb8a6b0& a_buffer, void* a_unused, std::int32_t a_count)
 {
@@ -14,7 +18,7 @@ Boolb8a6b0 Functionb8a6b0(const Bufferb8a6b0& a_buffer, void* a_unused, std::int
     if (a_buffer.used == a_buffer.limit) {
         ++a_count;
     }
-    if (a_count * 128 > left - 16) {
+    if (a_count * kBlockSizeb8a6b0 > left - kReserveb8a6b0) {
         return false;
     }
     return true;

@@ -14,7 +14,7 @@ struct Text159f860
 struct Error159f860
 {
     std::int32_t code;  // 00
-    char text[1024];    // 04
+    char text[1024];    // 04, guess: the capacity is unknown
 };
 
 extern Error159f860 g_error159f860;

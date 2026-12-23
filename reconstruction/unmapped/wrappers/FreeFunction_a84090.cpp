@@ -13,6 +13,7 @@ bool Functiona84090(const Valuea84090* a_value)
     if (a_value->kind == 0) {
         return Counta84090(a_value) == 0;
     }
+    // guess: a second check for another family of kinds
     if (a_value->kind == 6 || a_value->kind == 7) {
         return Counta84090(a_value) == 0;
     }

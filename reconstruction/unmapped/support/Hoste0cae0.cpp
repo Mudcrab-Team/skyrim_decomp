@@ -7,7 +7,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 #include "Hoste0cae0.h"
 
-// Runs the base step twice and attaches the shared table.
+// Runs the first step twice and attaches the shared table.
 void Hoste0cae0::Setupe0cae0()
 {
     Stepe0cae0();

@@ -7,7 +7,7 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-fpfast-reconstruction.json
 #include "Datab65d50.h"
 
-// The largest float as Havok writes it; slightly below FLT_MAX.
+// Guess: stands for no limit. The value is slightly below FLT_MAX.
 constexpr float kUnlimitedb65d50 = 3.40282e+38f;
 
 // Returns two sizes: zero for an unlimited constraint that is not forced.

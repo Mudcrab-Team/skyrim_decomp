@@ -12,6 +12,6 @@ void Function159fbc0()
 {
     if (g_error159fbc0) {
         Report159fbc0();
-        Exit159fbc0(-1);
+        exit(-1);
     }
 }

@@ -8,6 +8,7 @@
 
 struct Realc46360
 {
+    // Wraps a plain vector.
     Realc46360(__m128 a_value) :
         value(a_value)
     {

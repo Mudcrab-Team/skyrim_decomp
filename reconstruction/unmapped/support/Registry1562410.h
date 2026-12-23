@@ -13,6 +13,7 @@ struct Node1562410
 
 struct List1562410
 {
+    // Starts empty, with the tail at the head.
     List1562410() :
         tail(&head)
     {

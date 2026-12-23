@@ -2,16 +2,13 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
 // Datab79cf0: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; after hkpMalleableConstraintData
-// Flagb79cf0, IsSetb79cf0, Setb79cf0, Wrapperb79cf0, value, unk00, data: GUESS(low) STANDIN
+// Flagb79cf0, Setb79cf0, Wrapperb79cf0, value, unk00, data: GUESS(low) STANDIN
 #pragma once
 
 #include <cstdint>
 
 struct Flagb79cf0
 {
-    // Reports whether the flag is set.
-    bool IsSetb79cf0() const { return value != 0; }
-
     char value;  // 00
 };
 

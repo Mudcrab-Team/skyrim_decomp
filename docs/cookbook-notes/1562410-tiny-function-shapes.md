@@ -40,6 +40,6 @@ layer the flat version lost, closed these:
 - A squared radius read into a local before the distance call, then squared in the comparison, keeps the load
   ahead of the call.
 - A float comparison without the unordered path means the fast floating-point recipe, also outside Havok.
-- Havok's largest float is `3.40282e+38f`, slightly below the standard limit.
+- A limit that is almost the largest float needed `3.40282e+38f` (in the Havok address range), not `FLT_MAX`.
 - A destructor whose code already agrees but whose exception data starts at another place may come from the other
   compiler: one such function inside the Havok address range passed with the default recipe, source unchanged.

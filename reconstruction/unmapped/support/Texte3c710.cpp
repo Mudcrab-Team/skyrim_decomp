@@ -7,10 +7,10 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 #include "Texte3c710.h"
 
-// Forwards the edit with the default formats.
+// Forwards the insertion with two more members.
 void* Texte3c710::Inserte3c710(void* a_1, void* a_2, void* a_3)
 {
-    void* text = textFormat;
-    void* paragraph = paragraphFormat;
-    return InsertFormattede3c710(a_1, a_2, a_3, text, paragraph);
+    void* first = unk38;
+    void* second = unk30;
+    return InsertWithe3c710(a_1, a_2, a_3, first, second);
 }

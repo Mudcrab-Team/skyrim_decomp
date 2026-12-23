@@ -9,6 +9,7 @@
 
 struct Array1129510
 {
+    // Starts empty.
     Array1129510() :
         data(nullptr),
         size(0)
@@ -23,6 +24,7 @@ struct Array1129510
 class Object1129510
 {
 public:
+    // Guess: the size is unset and the object holds one reference.
     Object1129510() :
         unk08(0x1FFFF)
     {
