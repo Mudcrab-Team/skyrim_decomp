@@ -188,6 +188,9 @@ SIBLING_SOURCES = {'momusdigital/fnv_decomp': ('2b07cb3e', 'CC0-1.0'),
                    'momusdigital/f3_decomp': ('f5bac1b5', 'CC0-1.0'),
                    'momusdigital/f4_decomp': ('ac7151ed', 'CC0-1.0'),
                    'fo4-private': ('1b765c70', 'author-permission')}
+# Folders of a sibling that hold third-party library code, which its CC0 licence does not cover: zlib,
+# nvapi (vs2008), and libpng, PCRE and expat (vs2010). A `Sibling source:` line there would claim CC0 for it.
+SIBLING_NOT_CC0 = {'momusdigital/f4_decomp': ('src/third_party/', 'src/vs2008/', 'src/vs2010/')}
 # Earlier pins whose labels stay valid: merged units are never rewritten when a pin moves, and each
 # pin carries the licence word it was recorded with.
 SIBLING_LEGACY_PINS = {'momusdigital/fnv_decomp': (('91e1b6e8', 'no-licence'),)}
@@ -469,6 +472,9 @@ def sibling_header_problems(name, header, strict_pins=False):
             from fo4_private import allowed_path
             if not allowed_path(m.group(3)):
                 problems.append(f'{name}: fo4-private citation is outside the allowed game-code folders')
+        if m.group(3).startswith(SIBLING_NOT_CC0.get(m.group(1), ())):
+            problems.append(f'{name}: {m.group(3)} is third-party library code that {m.group(1)} does not license as '
+                            'CC0; use the library\'s own source and licence (docs/authorizations.md, Notes)')
         problems += sibling_problems(name, m.group(1), m.group(2), strict_pins=strict_pins)
     return problems
 

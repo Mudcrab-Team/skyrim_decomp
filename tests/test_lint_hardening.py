@@ -145,6 +145,17 @@ class LintSiblingTests(unittest.TestCase):
         header = '// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140001000.cpp:3\n'
         self.assertEqual([p for p in self.lint(header + HEAD + 'struct Thing {};\n') if 'sibling' in p.lower()], [])
 
+    def test_f4_library_folders_cannot_be_cited_as_cc0(self):
+        for path, refused in (('src/vs2010/a.cpp', True), ('src/vs2008/a.cpp', True),
+                              ('src/third_party/zlib-1.2.7/zlib.h', True), ('src/f4staging/a.cpp', False)):
+            with self.subTest(path=path):
+                header = f'// Sibling source: momusdigital/f4_decomp@ac7151ed {path}:3\n'
+                problems = self.lint(header + HEAD + 'struct Thing {};\n')
+                self.assertEqual(any('does not license as CC0' in p for p in problems), refused, problems)
+        # Only f4_decomp has such folders; the same path in another sibling is not affected.
+        header = '// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/vs2010/a.cpp:3\n'
+        self.assertFalse(any('does not license' in p for p in self.lint(header + HEAD + 'struct Thing {};\n')))
+
     def test_sibling_label_reported_once_in_a_v2_file(self):
         head = HEAD + '// Labels: v2\n// Thing: GUESS\n'
         problems = self.lint(head + 'struct Thing {\n    // Get: SIBLING(momusdigital/fnv_decomp@abcdef12, no-licence)\n'
