@@ -1,4 +1,4 @@
-// Source exposure: mixed (binary-analysis of the pinned image; the declarations in gamebryo/nimain/NiNode_ee1330.h, gamebryo/nimain/NiPointer.h and unmapped/support/Ownerf13000_f13000.h).
+// Source exposure: mixed (binary-analysis of the pinned image; the declarations in gamebryo/nimain/NiNode_ee1330.h, gamebryo/nimain/NiPointer.h and unmapped/support/Ownerf13000_f13000.h; sibling sources that the origin check found similar, not opened while drafting).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // Ownerf12e10, Ownerf12e10::Register, Elementf12e10, a_object, g_objects20cf180: GUESS(low); the array is not yet defined in this repository

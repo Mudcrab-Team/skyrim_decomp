@@ -1,4 +1,4 @@
-// Source exposure: mixed (binary-analysis of the pinned image; the declarations in gamebryo/nimain/NiNode_ee1330.h, gamebryo/nimain/NiPointer.h and unmapped/support/Ownerf13000_f13000.h).
+// Source exposure: mixed (binary-analysis of the pinned image; the declarations in gamebryo/nimain/NiNode_ee1330.h, gamebryo/nimain/NiPointer.h and unmapped/support/Ownerf13000_f13000.h; sibling sources that the origin check found similar, not opened while drafting).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json

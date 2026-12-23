@@ -1,4 +1,4 @@
-// Source exposure: mixed (binary-analysis of the pinned image; declarations in gamebryo/nimain/NiCapsuleBV_f387a0.h and unmapped/support/Segmentf46c30.h).
+// Source exposure: mixed (binary-analysis of the pinned image; declarations in gamebryo/nimain/NiCapsuleBV_f387a0.h and unmapped/support/Segmentf46c30.h; sibling sources that the origin check found similar, not opened while drafting).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // Ownerf38ca0, Intersects, Parallelogramf38ca0, origin, edge0, edge1, Calleef484d0, SegmentOf, operator-=, operator*, operator==, a_time, a_first, a_firstVelocity, a_second, a_secondVelocity, a_segment, a_surface, a_s, a_t, a_u, a_left, a_right, a_point, a_factor, a_capsule, g_zeroPoint331c458, difference, surface, result, distance, radius, s, t, u: GUESS(low)
