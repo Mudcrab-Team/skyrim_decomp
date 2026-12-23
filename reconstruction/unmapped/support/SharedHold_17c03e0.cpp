@@ -12,6 +12,7 @@
 void SharedHold_17c03e0::Release()
 {
     Block_17c03e0* const block = g_shared_33d37a8;
+    // The interlocked decrement makes the last owner unique across threads.
     if (block && _InterlockedDecrement(&block->references) == 0) {
         delete block;
     }

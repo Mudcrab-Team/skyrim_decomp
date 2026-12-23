@@ -34,7 +34,7 @@ struct Block_17c03e0
         g_heap_369a810.Release(a_memory, false);
     }
 
-    volatile long references;  // 00
+    long references;  // 00
 };
 
 extern Block_17c03e0* g_shared_33d37a8;  // data at 0x33d37a8
