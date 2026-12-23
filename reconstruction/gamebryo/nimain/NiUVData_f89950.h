@@ -30,8 +30,7 @@ public:
     }
 
     // Starts without keys: no offset and a tiling of one.
-    // __forceinline: both factories expand the constructor in place; with two uses in one unit the compiler would call it.
-    __forceinline NiUVData_f89950() :
+    NiUVData_f89950() :
         uOffsetKeyCount(0),
         uOffsetKeys(nullptr),
         uOffsetKeyType(0),

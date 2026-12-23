@@ -8,6 +8,7 @@
 // Adapted bodies: none.
 #include "FreeFunction_60edd0.h"
 
+// Puts a list into the global table and destroys the one that was there.
 void SetJobListByIndex_140576800(int a_index, Node60eeb0* a_list)
 {
     Node60eeb0* old = static_cast<Node60eeb0*>(g_entries60ebd0[a_index]);

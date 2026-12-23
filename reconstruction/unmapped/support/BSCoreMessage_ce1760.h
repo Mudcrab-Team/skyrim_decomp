@@ -9,6 +9,7 @@
 class BSCoreMessage
 {
 public:
+    // constexpr: the image holds the default object ready made; only its destructor is registered at run time.
     constexpr BSCoreMessage() {}
     virtual ~BSCoreMessage();  // 00
 

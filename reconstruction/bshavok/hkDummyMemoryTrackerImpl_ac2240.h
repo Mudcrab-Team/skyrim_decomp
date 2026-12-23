@@ -10,6 +10,7 @@
 class hkMemoryTrackerac2240
 {
 public:
+    // constexpr: the image holds the default object ready made; only its destructor is registered at run time.
     constexpr hkMemoryTrackerac2240() {}
     ~hkMemoryTrackerac2240();
 
@@ -32,6 +33,7 @@ public:
 class hkDummyMemoryTrackerImpl : public hkMemoryTrackerac2240
 {
 public:
+    // constexpr: as for the base.
     constexpr hkDummyMemoryTrackerImpl() {}
 
     void Slot00() override;

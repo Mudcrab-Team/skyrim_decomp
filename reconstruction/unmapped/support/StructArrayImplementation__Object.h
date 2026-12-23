@@ -100,8 +100,9 @@ public:
     virtual void Slot1A();  // 1A
     virtual void Slot1B();  // 1B
     virtual MemberValue GetMember(std::uint64_t a_handle);                       // 1C; compared: 0xc5f6c0
-    virtual void        SetMember(std::uint64_t a_handle, std::int16_t a_value);  // 1D; compared: 0xc5fd20
+    // The pinned compiler gives adjacent overloads their slots in reverse order, so the later slot is declared first.
     virtual void        SetMember(std::uint64_t a_handle, std::int8_t a_value);   // 1E; compared: 0xc5fcd0
+    virtual void        SetMember(std::uint64_t a_handle, std::int16_t a_value);  // 1D; compared: 0xc5fd20
 
     // The position of a member in the store.
     static std::int32_t FindMember(MemberStore* a_store, std::uint64_t a_handle);  // callee at 0xc5ec50, declared only

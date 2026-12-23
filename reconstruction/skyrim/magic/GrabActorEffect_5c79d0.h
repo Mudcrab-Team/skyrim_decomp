@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; the executable's run-time type information; through ValueModifierEffect_5e6dd0.h, community headers and CrashLogger PDB names; through MemoryManager.h and AutoMemContext.h, sibling names and bodies).
-// Code origin: original reconstruction from the pinned image listing; ValueModifierEffect is that of ValueModifierEffect_5e6dd0.h; the allocation follows the matched twin 0x5d9f60 (reconstruction/unmapped/support/PeakValueModifierEffect_5d9f60.cpp).
+// Code origin: adapted from the merged twin 0x5d9f60 (reconstruction/unmapped/support/PeakValueModifierEffect_5d9f60.cpp); checked against the pinned image listing; ValueModifierEffect is that of ValueModifierEffect_5e6dd0.h.
 // SPDX-License-Identifier: CC0-1.0
 // GrabActorEffect: EXE_RTTI
 // GrabActorEffect::Allocate: GUESS(low); named after the function of the same form in the sibling effect classes

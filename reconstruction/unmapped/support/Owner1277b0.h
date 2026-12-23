@@ -1,5 +1,5 @@
 // Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; the tree is that of FreeFunction_15e3a50.h.
+// Code origin: adapted from the merged twin 0x15e3a50 (reconstruction/unmapped/support/FreeFunction_15e3a50.cpp); checked against the pinned image listing; the tree is that of FreeFunction_15e3a50.h.
 // SPDX-License-Identifier: CC0-1.0
 // Owner1277b0, Owner1277b0::IsInStateTwo, a_key: GUESS(low) STANDIN; the function takes the key as its second argument and does not read the first
 #pragma once

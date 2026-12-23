@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: adapted from the merged twin 0xef2e80 (reconstruction/gamebryo/nimain/NiColor_ef2e80.cpp) and written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Recipe: reconstruction/recipes/o2-fpfast.json; the comparisons keep the constant in the register and the channel in memory, as in the twin
+// Recipe: reconstruction/recipes/o2-fpfast.json; the recipe of the twin 0xef2e80
 // 0xef3110 NiColorA_ef3110::Clamp
 // CI hash: 0xef3110 ?Clamp@NiColorA_ef3110@@QEAAXXZ
 // Adapted bodies: the compared body, from its twin 0xef2e80 (reconstruction/gamebryo/nimain/NiColor_ef2e80.cpp).

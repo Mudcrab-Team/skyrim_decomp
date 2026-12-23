@@ -22,8 +22,7 @@ public:
 };
 
 // Gives a block back to the engine heap.
-// noexcept: the target's exception data has the string member's unwind state open before this call, which the compiler
-// emits only when the call cannot throw.
+// noexcept: the target's exception data has a terminate state covering the calls of this release.
 inline void FreePooled(void* a_block) noexcept
 {
     MemoryManager::Instance().Deallocate(a_block, false);

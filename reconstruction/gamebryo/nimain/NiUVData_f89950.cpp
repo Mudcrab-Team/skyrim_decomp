@@ -8,7 +8,7 @@
 // CI hash: 0xf89950 ?CreateObject@NiUVData_f89950@@SAPEAVNiObject@@XZ
 // 0xf89f80 NiUVData_f89950::CreateStreamObject
 // CI hash: 0xf89f80 ?CreateStreamObject@NiUVData_f89950@@SAPEAVNiObject@@XZ
-// Adapted bodies: the compared bodies, from their twin 0xf76df0 (reconstruction/gamebryo/nimain/NiBSplineData_f76df0.cpp); AutoMemContext::AutoMemContext comes from the shared header, which cites its source.
+// Adapted bodies: CreateObject, from its twin 0xf76df0 (reconstruction/gamebryo/nimain/NiBSplineData_f76df0.cpp); AutoMemContext::AutoMemContext comes from the shared header, which cites its source.
 #include "NiUVData_f89950.h"
 
 #include "bscore/AutoMemContext.h"
@@ -20,9 +20,8 @@ NiObject* NiUVData_f89950::CreateObject()
     return new NiUVData_f89950;
 }
 
-// Builds an empty object, under the same context.
+// Builds an empty object the same way; guess: it calls the ordinary factory.
 NiObject* NiUVData_f89950::CreateStreamObject()
 {
-    AutoMemContext context(0x3F);
-    return new NiUVData_f89950;
+    return CreateObject();
 }

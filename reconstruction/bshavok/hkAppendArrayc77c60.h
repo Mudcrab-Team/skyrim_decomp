@@ -4,7 +4,7 @@
 // hkAppendArrayc77c60, AppendRun, AssignRun, ReserveFor, a_size, a_allocator, a_source, a_count: GUESS(low); the merged hkArray does not declare the function
 // Item10ebdd0, Item10ebe70, Item10ebf20, Item1151ad0, unk00, unk04, unk08, unk0C, unk10, a_other: GUESS(low) STANDIN; only the sizes of the items and how they are copied are known
 // hkArray, hkArrayUtil, hkMemoryAllocator: from the included headers, labelled there
-// _reserve, _reserveMore: SYMBOLS(tesv-2013-map)
+// _reserve: SYMBOLS(tesv-2013-map)
 #pragma once
 
 #include <cstdint>

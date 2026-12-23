@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; the executable's run-time type information; through ValueModifierEffect_5e6dd0.h, community headers and CrashLogger PDB names; through MemoryManager.h and AutoMemContext.h, sibling names and bodies).
-// Code origin: original reconstruction from the pinned image listing; ActiveEffect with its three-argument constructor is that of ValueModifierEffect_5e6dd0.h; the allocation follows the matched twin 0x5c4070 (reconstruction/unmapped/support/CloakEffect_5c4070.cpp).
+// Code origin: adapted from the merged twin 0x5c4070 (reconstruction/unmapped/support/CloakEffect_5c4070.cpp); checked against the pinned image listing; ActiveEffect with its three-argument constructor is that of ValueModifierEffect_5e6dd0.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // LightEffect: EXE_RTTI
 // LightEffect::Allocate: CRASHLOGGER_PDB(59818@2026.10.24)
