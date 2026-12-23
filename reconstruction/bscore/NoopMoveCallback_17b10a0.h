@@ -7,14 +7,14 @@
 class CompactingStore
 {
 public:
-    // Told when the store moves a block. Only the destructor is known.
+    // Only the destructor is known.
     class MoveCallback
     {
     public:
         virtual ~MoveCallback() {}
     };
 
-    // Ignores every move.
+    // The overrides are not known and are left out.
     class NoopMoveCallback : public MoveCallback
     {
     };

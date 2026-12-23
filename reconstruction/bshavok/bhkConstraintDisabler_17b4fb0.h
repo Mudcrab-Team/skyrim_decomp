@@ -9,7 +9,7 @@
 
 namespace
 {
-    // Listens to the constraints of a world.
+    // The overrides are not known and are left out.
     class bhkConstraintDisabler : public hkpConstraintListener
     {
     };

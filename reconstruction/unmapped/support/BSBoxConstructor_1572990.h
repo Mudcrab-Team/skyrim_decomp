@@ -1,21 +1,14 @@
-// Source exposure: binary-analysis (the pinned image listing and its run-time type information).
+// Source exposure: mixed (the pinned image listing and its run-time type information; community declarations through the included header).
 // Code origin: original reconstruction written from the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSBoxConstructor, BSShapeConstructor: EXE_RTTI
-// BoxExtents1572990, x, y, z, extents, BuildShape1572990, CreateBox1572990: GUESS(low) STANDIN; the owner of the functions is unknown
+// width, height, depth, BuildShape1572990, CreateBox1572990: GUESS(low) STANDIN; the owner of the functions is unknown
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the included header
 #pragma once
 
-// The size of a box along each axis.
-struct BoxExtents1572990
-{
-    BoxExtents1572990(const BoxExtents1572990& a_other) : x(a_other.x), y(a_other.y), z(a_other.z) {}
+#include "NiPoint3_1a18a0.h"
 
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
-
-// Builds the vertices of a simple shape.
+// The base of the classes that describe a simple shape. Only the destructor is known.
 class BSShapeConstructor
 {
 public:
@@ -25,11 +18,13 @@ public:
 class BSBoxConstructor : public BSShapeConstructor
 {
 public:
-    explicit BSBoxConstructor(const BoxExtents1572990& a_extents) : extents(a_extents) {}
+    explicit BSBoxConstructor(const NiPoint3& a_size) : width(a_size.x), height(a_size.y), depth(a_size.z) {}
 
-    BoxExtents1572990 extents;  // 08
+    float width;   // 08
+    float height;  // 0C
+    float depth;   // 10
 };
 
 void BuildShape1572990(void* a_target, BSShapeConstructor* a_constructor, void* a_arg2, void* a_arg3, void* a_arg4);  // callee at 0x1572e80
 
-void CreateBox1572990(void* a_target, const BoxExtents1572990& a_extents, void* a_arg2, void* a_arg3, void* a_arg4);
+void CreateBox1572990(void* a_target, const NiPoint3& a_size, void* a_arg2, void* a_arg3, void* a_arg4);

@@ -5,15 +5,9 @@
 // BGSEventProcessedEvent: EXE_RTTI
 #pragma once
 
-#include "declarations/BSTEventSink.h"
+#include "declarations/BSTEventSink_1797dc0.h"
 
 struct BGSEventProcessedEvent;
-
-// The sink has nothing to release.
-template <class Event>
-inline BSTEventSink<Event>::~BSTEventSink()
-{
-}
 
 namespace
 {

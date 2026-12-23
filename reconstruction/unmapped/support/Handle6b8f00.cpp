@@ -6,6 +6,7 @@
 // Adapted bodies: none.
 #include "Handle6b8f00.h"
 
+// Keeps the value.
 Handle6b8f00::Handle6b8f00(void* a_value) : value(a_value)
 {
 }

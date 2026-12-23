@@ -117,9 +117,10 @@ public:
     void GASObjectInterface_0B(GASStringContext* a_stringContext, const GASString& a_name, GASValue* a_value) override;  // 0B
     void Set__proto__(GASStringContext* a_stringContext, GASObject* a_object) override;  // 0D
 
-    // The object's own parts of two collector walks over its children (callees at 0xd0fee0 and 0xd10210, declared only).
+    // The object's own parts of the collector walks over its children (callees at 0xd0fee0, 0xd10210 and 0xd0fbb0, declared only).
     void ReleaseChildren(GASRefCountCollector* a_collector);
     void RestoreChildren(GASRefCountCollector* a_collector);
+    void Walk1Children(GASRefCountCollector* a_collector);
 
     // add
     virtual void Unk_03(void);  // 03

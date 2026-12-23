@@ -8,8 +8,6 @@
 // Adapted bodies: none.
 #include "ASGCScane554c0.h"
 
-#include "GCChildWalk.h"
-
 void ASGCScane554c0::RestoreChildren(GASRefCountCollector* a_collector)
 {
     GASObject::RestoreChildren(a_collector);
@@ -38,15 +36,15 @@ void ASGCScane554c0::RestoreChildren(GASRefCountCollector* a_collector)
 // Drops this object's references to its children and collects them for the walk.
 void ASGCScane554c0::Walk1Children(GASRefCountCollector* a_collector)
 {
-    GCChildWalk::Walk1Objectd0fbb0(this, a_collector);
-    GCChildWalk::Walk1Tabled15850(&tableA, a_collector);
-    GCChildWalk::Walk1Tabled15850(&tableB, a_collector);
+    GASObject::Walk1Children(a_collector);
+    tableA.Walk1d15850(a_collector);
+    tableB.Walk1d15850(a_collector);
     if (children) {
         const std::size_t count = children->count;
         for (std::size_t i = 0; i < count; ++i) {
             GCNode* child = children->data[i];
             if (child) {
-                GCChildWalk::CollectChild(child, a_collector);
+                a_collector->CollectChild(child);
             }
         }
     }

@@ -7,13 +7,14 @@
 class hkgpMesh
 {
 public:
-    // Answers whether two convex shapes overlap. Only the destructor is known.
+    // Only the destructor is known.
     struct IConvexOverlap
     {
         virtual ~IConvexOverlap() {}
     };
 };
 
+// The overrides are not known and are left out.
 struct IConvexOverlapImpl : public hkgpMesh::IConvexOverlap
 {
 };

@@ -4,13 +4,14 @@
 // BSShaderResourceManager, IRendererResourceManager: EXE_RTTI
 #pragma once
 
-// Creates the renderer's buffers. Only the destructor is known here.
+// Only the destructor is known here.
 class IRendererResourceManager
 {
 public:
     virtual ~IRendererResourceManager() {}
 };
 
+// The overrides are not known and are left out.
 class BSShaderResourceManager : public IRendererResourceManager
 {
 };

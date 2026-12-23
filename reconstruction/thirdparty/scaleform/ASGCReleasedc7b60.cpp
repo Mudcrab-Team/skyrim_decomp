@@ -8,8 +8,6 @@
 // Adapted bodies: none.
 #include "ASGCReleasedc7b60.h"
 
-#include "GCChildWalk.h"
-
 void ASGCReleasedc7b60::ReleaseChildren(GASRefCountCollector* a_collector)
 {
     GASObject::ReleaseChildren(a_collector);
@@ -20,8 +18,7 @@ void ASGCReleasedc7b60::ReleaseChildren(GASRefCountCollector* a_collector)
         for (std::size_t i = 0; i < count; ++i) {
             GCNode* child = children->data[i];
             if (child) {
-                --child->refCount;
-                if ((child->refCount & GCNode::kCountMask) == 0) {
+                if ((child->DropReference() & GCNode::kCountMask) == 0) {
                     a_collector->Finalizecf6f90(child);
                     const std::uint32_t refCount = child->refCount | GCNode::kVisited;
                     child->refCount = refCount;
@@ -41,15 +38,15 @@ void ASGCReleasedc7b60::ReleaseChildren(GASRefCountCollector* a_collector)
 // Drops this object's references to its children and collects them for the walk.
 void ASGCReleasedc7b60::Walk1Children(GASRefCountCollector* a_collector)
 {
-    GCChildWalk::Walk1Objectd0fbb0(this, a_collector);
-    GCChildWalk::Walk1Tabled15850(&tableA, a_collector);
-    GCChildWalk::Walk1Tabled15850(&tableB, a_collector);
+    GASObject::Walk1Children(a_collector);
+    tableA.Walk1d15850(a_collector);
+    tableB.Walk1d15850(a_collector);
     if (children) {
         const std::size_t count = children->count;
         for (std::size_t i = 0; i < count; ++i) {
             GCNode* child = children->data[i];
             if (child) {
-                GCChildWalk::CollectChild(child, a_collector);
+                a_collector->CollectChild(child);
             }
         }
     }

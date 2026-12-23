@@ -20,7 +20,7 @@
 // TimesTrained::Event, Trespass::Event, WordLearned::Event: EXE_RTTI
 #pragma once
 
-#include "declarations/BSTEventSink.h"
+#include "declarations/BSTEventSink_1797dc0.h"
 
 namespace ActorItemEquipped
 {
@@ -169,12 +169,6 @@ namespace Trespass
 namespace WordLearned
 {
     struct Event;
-}
-
-// The sink has nothing to release.
-template <class Event>
-inline BSTEventSink<Event>::~BSTEventSink()
-{
 }
 
 // The handlers are private to one source file, as their run-time type names record. Data members of the handlers
