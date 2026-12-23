@@ -2,10 +2,10 @@
 // Code origin: original reconstruction from the pinned image listing; the small helpers named under "Adapted bodies" are adapted from CommonLibSSE-NG.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkMemoryAllocator, hkBaseObject, hkReferencedObject, hkpShape, hkpShapeContainer, hkpCollidableCollidableFilter, hkpShapeCollectionFilter, hkpRayShapeCollectionFilter, hkpRayCollidableFilter, hkpCdPointCollector, hkpCdBodyPairCollector, hkpCollisionFilter: EXE_RTTI STANDIN; only what these functions need is declared
-// hkVector4::quad, hkTransform::rotation, hkTransform::translation, hkAabb::min, hkAabb::max, hkContactPoint::position, hkContactPoint::separatingNormal, hkMemoryAllocator::BlockAlloc, hkMemoryAllocator::BlockFree, hkMemoryAllocator::BufAlloc, hkMemoryAllocator::BufFree, hkArray::_data, hkArray::_size, hkArray::_capacityAndFlags, hkReferencedObject::AddReference, hkReferencedObject::RemoveReference, hkReferencedObject::memSizeAndFlags, hkReferencedObject::referenceCount, hkpShape::userData, hkpShape::type, hkpCdBody::shape, hkpCdBody::shapeKey, hkpCdBody::motion, hkpCdBody::parent, hkpCollidable::ownerOffset, hkpCdPoint, hkpCdPoint::contact, hkpCdPoint::cdBodyB, hkpRootCdPoint::contact, hkpShapeContainer::GetNumChildShapes, hkpShapeContainer::GetFirstKey, hkpShapeContainer::GetNextKey, hkpShapeContainer::GetCollisionFilterInfo, hkpCollidableCollidableFilter::IsCollisionEnabled, hkpCdPointCollector::AddCdPoint, hkpCdPointCollector::earlyOutDistance: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// hkVector4::quad, hkTransform::rotation, hkTransform::translation, hkAabb::min, hkAabb::max, hkContactPoint::position, hkContactPoint::separatingNormal, hkMemoryAllocator::BlockAlloc, hkMemoryAllocator::BlockFree, hkMemoryAllocator::BufAlloc, hkMemoryAllocator::BufFree, hkArray::_data, hkArray::_size, hkArray::_capacityAndFlags, hkReferencedObject::AddReference, hkReferencedObject::RemoveReference, hkReferencedObject::CalcContentStatistics, hkReferencedObject::memSizeAndFlags, hkReferencedObject::referenceCount, hkpShape::userData, hkpShape::type, hkpCdBody::shape, hkpCdBody::shapeKey, hkpCdBody::motion, hkpCdBody::parent, hkpCollidable::ownerOffset, hkpCdPoint, hkpCdPoint::contact, hkpCdPoint::cdBodyB, hkpRootCdPoint::contact, hkpShapeContainer::GetNumChildShapes, hkpShapeContainer::GetFirstKey, hkpShapeContainer::GetNextKey, hkpShapeContainer::GetCollisionFilterInfo, hkpCollidableCollidableFilter::IsCollisionEnabled, hkpCdPointCollector::AddCdPoint, hkpCdPointCollector::earlyOutDistance: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkVector4, hkTransform, hkAabb, hkContactPoint, hkArray, hkpCdBody, hkpCollidable, hkpRootCdPoint, hkpCollisionInput: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what these functions need is declared
 // hkpCdPoint::unweldedNormal, hkpCdPoint::cdBodyA: CRASHLOGGER_PDB(59818@2026.10.24)
-// unk30, hkHalf, halfBits, IsOk, TransformPosition, RotateDirection, g_containerHeapAllocator, g_containerTempAllocator, unk00, heap, debug, solver, g_memoryRouterTlsSlot, GetMemoryRouter, ReserveOneMore, ExpandOne, PushBack, Begin, End, GetRoot, unk21, type, unk29, collisionFilterInfo, hkpRootCdBody, rootCollidable, rootBodyA, rootBodyB, hkpRootCdBodyPair, hkpShapeRayCastInput, IsMemberCollisionEnabled, IsChildCollisionEnabled, IsRayCollisionEnabled, AddCdBodyPair, earlyOut: GUESS(low); offsets and sizes are from the listing
+// unk30, ReserveArray, SetArraySize, ReserveExactly, hkHalf, halfBits, IsOk, TransformPosition, RotateDirection, g_containerHeapAllocator, g_containerTempAllocator, unk00, heap, debug, solver, g_memoryRouterTlsSlot, GetMemoryRouter, ReserveOneMore, ExpandOne, PushBack, Begin, End, GetRoot, unk21, type, unk29, collisionFilterInfo, hkpRootCdBody, rootCollidable, rootBodyA, rootBodyB, hkpRootCdBodyPair, hkpShapeRayCastInput, IsMemberCollisionEnabled, IsChildCollisionEnabled, IsRayCollisionEnabled, AddCdBodyPair, earlyOut: GUESS(low); offsets and sizes are from the listing
 // hkMemoryRouter: GUESS(low) STANDIN; only what these functions need is declared
 // Adapted bodies: the hkVector4 constructor and operator= are similar to CommonLibSSE-NG@b93280e src/RE/H/hkVector4.cpp (MIT).
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/havok/animation/animation/rig/hkaskeletonutils.cpp:608 resembles hkVector4::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -165,6 +165,32 @@ struct hkArray
     std::int32_t _capacityAndFlags;  // 0C
 };
 
+void ReserveArray(hkMemoryAllocator& a_allocator, void* a_array, std::int32_t a_capacity, std::int32_t a_elementSize);  // callee at 0xaa36f0
+
+// Sets the count, after making room when needed.
+template <class T>
+inline void SetArraySize(hkArray<T>& a_array, std::int32_t a_size)
+{
+    const std::int32_t capacity = a_array._capacityAndFlags & 0x3FFFFFFF;
+    if (capacity < a_size) {
+        const std::int32_t doubled = capacity * 2;
+        ReserveArray(g_containerHeapAllocator, &a_array, a_size < doubled ? doubled : a_size, sizeof(T));
+    }
+    a_array._size = a_size;
+}
+
+// Makes room for exactly this many.
+template <class T>
+inline void ReserveExactly(hkArray<T>& a_array, std::int32_t a_capacity)
+{
+    if ((a_array._capacityAndFlags & 0x3FFFFFFF) < a_capacity) {
+        ReserveArray(g_containerHeapAllocator, &a_array, a_capacity, sizeof(T));
+    }
+}
+
+class hkClass;
+class hkStatisticsCollector;
+
 class hkBaseObject
 {
 public:
@@ -196,6 +222,7 @@ public:
 
     void AddReference() const;     // callee at 0xaa26b0
     void RemoveReference() const;  // callee at 0xaa2770
+    void CalcContentStatistics(hkStatisticsCollector* a_collector, const hkClass* a_class) const;  // callee at 0xaa2c40
 
     std::uint16_t memSizeAndFlags;  // 08
     std::int16_t  referenceCount;   // 0A

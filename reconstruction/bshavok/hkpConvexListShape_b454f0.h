@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; through hkpCdBody_b3fce0.h, hkpConvexShape_b419f0.h, community declarations).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// hkpConvexListShape: EXE_RTTI
+// hkpConvexListShape: EXE_RTTI STANDIN; only what these functions need is declared
 // GetCollisionSpheres, unk28, children: GUESS(low); offsets and sizes are from the listing
 // Bases left out: hkpConvexListShape (hkpShapeContainer)
 #pragma once

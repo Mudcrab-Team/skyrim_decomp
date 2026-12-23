@@ -14,8 +14,6 @@ void hkpConstraintCollisionFilter::ConstraintBreakingCallback(const hkpConstrain
         FilterUpdate update(this, a_event.constraint, true);
         a_event.world->QueueOperation(update);
     } else {
-        hkBool broken;
-        broken = true;
-        Functionb71d00(a_event.constraint, broken);
+        Functionb71d00(a_event.constraint, true);
     }
 }

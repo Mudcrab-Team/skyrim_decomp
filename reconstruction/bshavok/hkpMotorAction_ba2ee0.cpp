@@ -1,6 +1,6 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names; CommonLibSSE-NG declarations; through hkpCdBody_b3fce0.h, community declarations).
+// Source exposure: mixed (the pinned image listing and its run-time type information; through hkpCdBody_b3fce0.h, community declarations).
 // Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
 // 0xba2ee0 hkpMotorAction::Clone
 // CI hash: 0xba2ee0 ?Clone@hkpMotorAction@@UEBAPEAVhkpAction@@AEBU?$hkArray@PEAVhkpEntity@@@@AEBU?$hkArray@PEAVhkpPhantom@@@@@Z
@@ -16,7 +16,7 @@ hkpAction* hkpMotorAction::Clone(const hkArray<hkpEntity*>& a_newEntities, const
     if (a_newPhantoms._size != 0) {
         return nullptr;
     }
-    auto* action = new hkpMotorAction(reinterpret_cast<hkpRigidBody*>(a_newEntities._data[0]), axis, unk50, unk54);
+    auto* action = new hkpMotorAction(static_cast<hkpRigidBody*>(a_newEntities._data[0]), axis, unk50, unk54);
     action->unk58 = unk58;
     action->userData = userData;
     return action;

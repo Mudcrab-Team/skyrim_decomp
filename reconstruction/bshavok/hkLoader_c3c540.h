@@ -1,8 +1,8 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; through hkpCdBody_b3fce0.h, community declarations).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// hkIstream, hkLoader: EXE_RTTI
-// hkStreamReader: EXE_RTTI STANDIN; only what these functions need is declared
+// hkLoader: EXE_RTTI
+// hkIstream, hkStreamReader: EXE_RTTI STANDIN; only what these functions need is declared
 // IsOk, memSizeAndFlags, referenceCount, streamReader, Unk01, Unk02, Load, LoadFile: GUESS(low); offsets and sizes are from the listing
 // Bases left out: hkIstream (hkReferencedObject)
 #pragma once

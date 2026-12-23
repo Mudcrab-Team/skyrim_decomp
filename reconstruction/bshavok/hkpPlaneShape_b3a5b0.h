@@ -1,8 +1,7 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations; through hkpCdBody_b3fce0.h, community declarations).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// hkpPlaneShape: EXE_RTTI
-// hkpRayHitCollector: EXE_RTTI STANDIN; only what these functions need is declared
+// hkpPlaneShape, hkpRayHitCollector: EXE_RTTI STANDIN; only what these functions need is declared
 // hkpRayHitCollector::AddRayHit, hkpRayHitCollector::earlyOutHitFraction: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // RayCastInput, normal, hitFraction, extraInfo, unk18, unk1C, shapeKeys, shapeKeyIndex, SetRotatedDirection, Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, Unk07, CastRay, CastRayWithCollector: GUESS(low); offsets and sizes are from the listing
 // RayCastOutput: GUESS(low) STANDIN; only what these functions need is declared

@@ -13,6 +13,7 @@ std::int32_t hkbStateMachine::GetMaxNumChildren(std::uint32_t a_flags) const
     if (a_flags & 1) {
         return 1;
     }
+    // The loop over the states: a plain for loop compiles to different code here.
     int       numChildren = states._size;
     const int numStates = numChildren;
     int       i = 0;

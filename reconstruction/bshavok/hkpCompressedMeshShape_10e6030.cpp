@@ -7,7 +7,7 @@
 // Adapted bodies: none.
 #include "hkpCompressedMeshShape_10e6030.h"
 
-// Every chunk gets room for one entry per triangle, except with the last kind.
+// Every chunk gets room for one entry per triangle, except with kind 6.
 void hkpCompressedMeshShape::SetMaterialType(std::int32_t a_type)
 {
     materialType = static_cast<std::uint8_t>(a_type);

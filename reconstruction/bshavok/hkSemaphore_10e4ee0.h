@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; through hkpCdBody_b3fce0.h, community declarations).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// hkCpuJobThreadPool: EXE_RTTI
+// hkCpuJobThreadPool: EXE_RTTI STANDIN; only what these functions need is declared
 // Acquire, Release, handle, WorkerThread, semaphore, unk08, ProcessJobQueue, WaitForCompletion, SetNumThreads, AddThread, RemoveThread, unk010, workerThreads, unk2F8, jobQueue, workerThreadFinished, numThreads, unk324, isRunning: GUESS(low); offsets and sizes are from the listing
 // hkSemaphore: GUESS(low) STANDIN; only what these functions need is declared
 // Bases left out: hkCpuJobThreadPool (hkJobThreadPool)

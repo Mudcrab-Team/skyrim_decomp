@@ -15,5 +15,5 @@ void hkbAttachmentModifier::CalcContentStatistics(hkStatisticsCollector* a_colle
         a_collector->AddClassObject("hkbAttachmentInstance", attachment, 0x78, 0);
         a_collector->AddReferencedObject("hkpConstraintInstance", attachment->constraintInstance, 0);
     }
-    reinterpret_cast<const StatisticsBase*>(this)->CalcContentStatistics(a_collector, &g_class325f770);
+    hkReferencedObject::CalcContentStatistics(a_collector, &g_class325f770);
 }

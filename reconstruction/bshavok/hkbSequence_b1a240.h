@@ -1,8 +1,7 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations; through hkpCdBody_b3fce0.h, hkPointerMapStorage_b08ae0.h, community declarations).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// hkbSymbolIdMap: EXE_RTTI
-// hkbSequence: EXE_RTTI STANDIN; only what these functions need is declared
+// hkbSymbolIdMap, hkbSequence: EXE_RTTI STANDIN; only what these functions need is declared
 // hkbEvent, hkbEvent::id: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkbContext: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what these functions need is declared
 // unk00, internalToExternal, HandleEvent, unk10, enableEventId, disableEventId, unk98, eventIdMap, unkB0, time, isEnabled: GUESS(low); offsets and sizes are from the listing

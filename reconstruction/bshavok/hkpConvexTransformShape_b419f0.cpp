@@ -13,6 +13,7 @@ void hkpConvexTransformShape::ConvertVertexIdsToVertices(const std::uint16_t* a_
     child->ConvertVertexIdsToVertices(a_ids, a_numIds, a_verticesOut);
     const hkTransform local = transform;
     int               i = a_numIds - 1;
+    // Original behaviour: the last corner is moved before the count is looked at, so a count of zero is not safe.
     do {
         const __m128 point = a_verticesOut[i].quad;
         const __m128 moved = local.TransformPosition(point);

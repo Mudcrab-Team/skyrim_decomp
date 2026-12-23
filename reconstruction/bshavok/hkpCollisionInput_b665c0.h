@@ -1,8 +1,7 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names; CommonLibSSE-NG declarations; through hkpCdBody_b3fce0.h, community declarations).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// hkpCachingShapePhantom: EXE_RTTI
-// hkpCollisionDispatcher, hkpWorld, hkpCollisionAgent: EXE_RTTI STANDIN; only what these functions need is declared
+// hkpCachingShapePhantom, hkpCollisionDispatcher, hkpWorld, hkpCollisionAgent: EXE_RTTI STANDIN; only what these functions need is declared
 // hkpCollisionInput::dispatcher, hkpWorld::collisionInput, hkpCachingShapePhantom::GetPenetrations, hkpCachingShapePhantom::GetClosestPoints, hkpCachingShapePhantom::collidable, hkpCachingShapePhantom::collisionDetails: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkpCollisionInput: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what these functions need is declared
 // hkpCachingShapePhantom::world, hkpCachingShapePhantom::userData: CRASHLOGGER_PDB(59818@2026.10.24)

@@ -1,8 +1,7 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names; through hkpCdBody_b3fce0.h, community declarations).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// hkpSimpleMeshShape: EXE_RTTI
-// hkpTriangleShape: EXE_RTTI STANDIN; only what these functions need is declared
+// hkpSimpleMeshShape, hkpTriangleShape: EXE_RTTI STANDIN; only what these functions need is declared
 // hkpSimpleMeshShape::GetFirstKey, hkpSimpleMeshShape::GetNextKey, hkpSimpleMeshShape::GetChildShape: CRASHLOGGER_PDB(59818@2026.10.24)
 // IsDegenerate, SetTransformedPosition, Triangle, a, b, c, weldingInfo, radius, unk24, weldingType, isExtruded, vertices, extrusion, GetChildShape, g_degenerateTriangleTolerance, GetAabb, unk28, triangles, unk50: GUESS(low); offsets and sizes are from the listing
 // MeshShapeContainer: GUESS(low) STANDIN; only what these functions need is declared

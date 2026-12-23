@@ -21,7 +21,7 @@ struct KeyAgentPair
 class hkpBvTreeAgent : public hkReferencedObject
 {
 public:
-    virtual void CalcContentStatistics(hkStatisticsCollector* a_collector, const hkClass* a_class);
+    virtual void CalcContentStatistics(hkStatisticsCollector* a_collector, const hkClass* a_class) const;
 
     std::uint8_t          unk10[0x8];  // 10
     hkArray<KeyAgentPair> agents;      // 18

@@ -1,41 +1,14 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations; through hkpCdBody_b3fce0.h, community declarations).
+// Source exposure: mixed (the pinned image listing and its run-time type information; through hkpCdBody_b3fce0.h, community declarations).
 // Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// hkpEntity, hkpPhantom, hkpRigidBody, hkpAction, hkpBinaryAction, hkpSpringAction: EXE_RTTI STANDIN; only what these functions need is declared
-// hkpAction::world, hkpAction::island, hkpAction::userData, hkpAction::name: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ApplyAction, GetEntities, GetPhantoms, EntityRemovedCallback, Clone, entityA, entityB, unk40, unk50, unk60, unk70, unk74, unk78, unk7C, unk7D: GUESS(low); offsets and sizes are from the listing
+// SPDX-License-Identifier: CC0-1.0
+// hkpSpringAction: EXE_RTTI STANDIN; only what these functions need is declared
+// Clone, unk40, unk50, unk60, unk70, unk74, unk78, unk7C, unk7D: GUESS(low); offsets and sizes are from the listing
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-#include "hkpCdBody_b3fce0.h"
-
-class hkpEntity;
-class hkpPhantom;
-class hkpRigidBody;
-
-class hkpAction : public hkReferencedObject
-{
-public:
-    virtual void       ApplyAction(const struct hkStepInfo& a_stepInfo);
-    virtual void       GetEntities(hkArray<hkpEntity*>& a_entitiesOut);
-    virtual void       GetPhantoms(hkArray<hkpPhantom*>& a_phantomsOut);
-    virtual void       EntityRemovedCallback(hkpEntity* a_entity);
-    virtual hkpAction* Clone(const hkArray<hkpEntity*>& a_newEntities, const hkArray<hkpPhantom*>& a_newPhantoms) const;
-
-    void*         world;     // 10
-    void*         island;    // 18
-    std::uint64_t userData;  // 20
-    const char*   name;      // 28
-};
-
-class hkpBinaryAction : public hkpAction
-{
-public:
-    hkpEntity* entityA;  // 30
-    hkpEntity* entityB;  // 38
-};
+#include "hkpAction_ba29d0.h"
 
 class hkpSpringAction : public hkpBinaryAction
 {

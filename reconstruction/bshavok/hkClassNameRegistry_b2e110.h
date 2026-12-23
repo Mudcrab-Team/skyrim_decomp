@@ -8,7 +8,7 @@
 #include <cstddef>
 #include <cstdint>
 
-#include "hkpCdBody_b3fce0.h"
+#include "ClassRegistryMap_b2e110.h"
 
 class hkClassNameRegistry : public hkReferencedObject
 {

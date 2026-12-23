@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; through hkpCdBody_b3fce0.h, community declarations).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// hkTrackerCachedHashMapLayoutHandler: EXE_RTTI
+// hkTrackerCachedHashMapLayoutHandler: EXE_RTTI STANDIN; only what these functions need is declared
 // TrackedArray, type, count, start, size, CachedHashMap, elements, numElements, hashMod, FindBlock, TypeCache, NewType, LayoutContext, unk00, types, GetReferences: GUESS(low); offsets and sizes are from the listing
 // Bases left out: hkTrackerCachedHashMapLayoutHandler (hkTrackerLayoutHandler)
 #pragma once

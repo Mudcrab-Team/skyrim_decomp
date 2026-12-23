@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; through hkpCdBody_b3fce0.h, community declarations).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// hkpStiffSpringChainData: EXE_RTTI
+// hkpStiffSpringChainData: EXE_RTTI STANDIN; only what these functions need is declared
 // maxSizeOfSchema, sizeOfSchemas, numSolverResults, numSolverElemTemps, atoms, sizeOfAllAtoms, GetConstraintInfo, userData, infos: GUESS(low); offsets and sizes are from the listing
 // ConstraintInfo: GUESS(low) STANDIN; only what these functions need is declared
 // Bases left out: hkpStiffSpringChainData (hkpConstraintChainData, hkpConstraintData)

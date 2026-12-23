@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; through hkpCdBody_b3fce0.h, ClassRegistryMap_b2e110.h, hkClassNameRegistry_b2e110.h, community declarations).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// hkDefaultClassNameRegistry: EXE_RTTI
+// hkDefaultClassNameRegistry: EXE_RTTI STANDIN; only what these functions need is declared
 // ScopedArray, MergeRegistry: GUESS(low); offsets and sizes are from the listing
 // Bases left out: hkDefaultClassNameRegistry (hkDynamicClassNameRegistry, hkSingleton<...>)
 #pragma once

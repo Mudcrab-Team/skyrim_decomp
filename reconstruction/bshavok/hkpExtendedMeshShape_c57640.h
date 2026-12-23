@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names; through hkpCdBody_b3fce0.h, community declarations).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// hkpExtendedMeshShape: EXE_RTTI
+// hkpExtendedMeshShape: EXE_RTTI STANDIN; only what these functions need is declared
 // hkpExtendedMeshShape::GetFirstKey: CRASHLOGGER_PDB(59818@2026.10.24)
 // IsDegenerate, g_degenerateTriangleTolerance, unk20, vertices, GetNumChildShapes, GetFirstKey, GetNextKey, GetCollisionFilterInfo, GetChildShape, unk28, trianglesSubparts, shapesSubparts: GUESS(low); offsets and sizes are from the listing
 // TriangleShape, ShapeBuffer, MeshShapeContainer: GUESS(low) STANDIN; only what these functions need is declared

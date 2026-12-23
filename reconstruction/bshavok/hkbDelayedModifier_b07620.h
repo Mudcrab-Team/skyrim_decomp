@@ -14,7 +14,7 @@
 class hkbDelayedModifier : public hkReferencedObject
 {
 public:
-    virtual void GetChildren(std::uint32_t a_flags, ChildrenInfo& a_childrenOut);
+    virtual void GetChildren(std::uint32_t a_flags, ChildrenInfo& a_childrenOut) const;
 
     std::uint8_t unk10[0x38];  // 10
     hkBool       enable;       // 48

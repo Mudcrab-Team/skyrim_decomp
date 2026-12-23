@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // hkStatisticsCollector: EXE_RTTI STANDIN; only what these functions need is declared
-// unk00, Unk01, Unk02, AddReferencedObject, Unk04, AddChunk, BeginObject, EndObject, AddClassObject, unk10, countBorrowed, GetAllocatedSize, AddArray, StatisticsBase, CalcContentStatistics: GUESS(low); offsets and sizes are from the listing
+// unk00, Unk01, Unk02, AddReferencedObject, Unk04, AddChunk, BeginObject, EndObject, AddClassObject, unk10, countBorrowed, GetAllocatedSize, AddArray: GUESS(low); offsets and sizes are from the listing
 // hkClass: GUESS(low) STANDIN; only what these functions need is declared
 #pragma once
 
@@ -46,9 +46,3 @@ inline void AddArray(hkStatisticsCollector* a_collector, const char* a_name, con
         a_collector->AddChunk(3, a_name, a_array._data, a_array._size * static_cast<std::int32_t>(sizeof(T)), allocated);
     }
 }
-
-class StatisticsBase
-{
-public:
-    void CalcContentStatistics(hkStatisticsCollector* a_collector, const hkClass* a_class) const;  // callee at 0xaa2c40
-};

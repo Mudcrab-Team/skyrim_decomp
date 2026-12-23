@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; through hkpCdBody_b3fce0.h, community declarations).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// hkpTriSampledHeightFieldBvTreeShape: EXE_RTTI
+// hkpTriSampledHeightFieldBvTreeShape: EXE_RTTI STANDIN; only what these functions need is declared
 // CalcSizeForSpuInput, Unk01, Unk02, Unk03, Unk04, Unk05, CalcSizeForSpu, unk20, child, childSize: GUESS(low); offsets and sizes are from the listing
 // SizedShape: GUESS(low) STANDIN; only what these functions need is declared
 // Bases left out: hkpTriSampledHeightFieldBvTreeShape (hkpBvTreeShape)

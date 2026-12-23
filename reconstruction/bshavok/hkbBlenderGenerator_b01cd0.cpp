@@ -15,6 +15,7 @@ bool hkbBlenderGenerator::IsValid(hkStringPtr& a_error) const
         a_error = "A blender must have at least one child.";
         return false;
     }
+    // A plain for loop compiles to different code here.
     int i = 0;
     if (numChildren > 0) {
         hkbBlenderGeneratorChild* const* nextChild = children._data;

@@ -11,7 +11,7 @@
 
 #include "hkpCdBody_b3fce0.h"
 
-// Which corner each of the six vertices comes from, and whether it is pushed out along the extrusion.
+// For each vertex id: the corner it comes from, and how far it is pushed out along the extrusion.
 extern std::int32_t g_triangleVertexCorner[12];
 extern float        g_triangleVertexExtrusion[12];
 

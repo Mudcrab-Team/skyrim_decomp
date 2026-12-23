@@ -3,12 +3,12 @@
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
 // 0xb07620 hkbDelayedModifier::GetChildren
-// CI hash: 0xb07620 ?GetChildren@hkbDelayedModifier@@UEAAXIAEAUChildrenInfo@@@Z
+// CI hash: 0xb07620 ?GetChildren@hkbDelayedModifier@@UEBAXIAEAUChildrenInfo@@@Z
 // Adapted bodies: none.
 #include "hkbDelayedModifier_b07620.h"
 
 // The wrapped modifier is the only child; a caller may leave it out while it sleeps.
-void hkbDelayedModifier::GetChildren(std::uint32_t a_flags, ChildrenInfo& a_childrenOut)
+void hkbDelayedModifier::GetChildren(std::uint32_t a_flags, ChildrenInfo& a_childrenOut) const
 {
     if (!(a_flags & 2)) {
         if (!(a_flags & 1) || (isActive && enable)) {
