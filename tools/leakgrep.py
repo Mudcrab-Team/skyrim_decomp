@@ -57,8 +57,8 @@ RECIPE_FILE = re.compile(r'reconstruction/recipes/[A-Za-z0-9._-]+\.json\Z')
 RECIPE_DIGEST_LINE = re.compile(r'\s*"[A-Za-z0-9_]*(?:sha256|digest|hash)[A-Za-z0-9_]*"\s*:\s*"[0-9a-fA-F]{64}"\s*,?\s*\Z', re.I)
 MAX_RECIPE_DIGESTS = 4
 # MSVC names a lambda by 32 hex digits, and a template instantiated over one has that name in its symbol. It is
-# allowed on a unit's `// CI hash:` line only, whose symbol the CI hash job looks up in the compiled object.
-UNIT_FILE = re.compile(r'reconstruction/[A-Za-z0-9_./-]+\.(?:cpp|h)\Z')
+# allowed on the `// CI hash:` line of a unit's .cpp only, the line that has to hold the symbol.
+UNIT_FILE = re.compile(r'reconstruction/[A-Za-z0-9_./-]+\.cpp\Z')
 CI_HASH_LINE = re.compile(r'//[ \t]*CI hash:[ \t]*0x[0-9a-fA-F]+[ \t]+\S+\s*\Z')
 LAMBDA_NAME = re.compile(r'(?<=<lambda_)[0-9a-f]{32}(?=>)')
 MAX_LINE_LAMBDAS = 4

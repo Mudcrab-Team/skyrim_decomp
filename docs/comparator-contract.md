@@ -647,5 +647,7 @@ holds it, so it comes from the compiler, never from the target image. Every othe
 
 `compare_lambda.select` picks it when the function's own symbol, or a symbol its code refers to, contains such
 a name. The report counts the names in `coverage.lambda_names`, and the match gate refuses a report of this
-engine that counts none. An internal function with such a name is still refused. The older engines and
-their source hashes are unchanged.
+engine that counts none. The older engines and their source hashes are unchanged.
+
+Three cases still stop with the old "long hex run" error: an internal function with such a name, an unresolved
+reference to one that only a funclet makes, and a declared alias whose lambda name the object does not hold.

@@ -2,21 +2,26 @@
 import json
 from pathlib import Path
 import struct
+import subprocess
 import sys
 import tempfile
 import unittest
 from unittest import mock
 
 sys.path[:0] = [str(Path(__file__).resolve().parents[1] / 'tools'),
-                str(Path(__file__).resolve().parents[1] / 'tools/verifier')]
+                str(Path(__file__).resolve().parents[1] / 'tools/verifier'),
+                str(Path(__file__).resolve().parents[1] / 'tools/exelink')]
 import compare as legacy
 import compare_lambda as lambdas
 import compare_runtime as runtime
 import compare_signed as signed
 import leakgrep
+import pipeline
+import rebuild_audit
 import synthetic_pecoff as fx
 from test_compare_signed import engine_runs, gate_object, switch_inputs
 from test_match_gate import GateFixture, MAP
+import units
 import verify_function
 
 NAME = '<lambda_' + '0123456789abcdef' * 2 + '>'
@@ -67,7 +72,13 @@ class LambdaNames(unittest.TestCase):
             blob = fx.coff_object(relocs=relocs)
         args = fx.inputs(obj=blob)
         self.assertIs(lambdas.select(args['task'], args['object_bytes']), lambdas)
-        self.assertEqual(lambdas.compare(**args)['reason'], 'unresolved-symbol')
+        report = lambdas.compare(**args)
+        self.assertEqual(report['reason'], 'unresolved-symbol')
+        self.assertIn(NAME, verify_function.shown_detail(report))
+        report['detail'] += ' ' + 'ab' * 16
+        self.assertTrue(verify_function.shown_detail(report).endswith('<hex>'))
+        report['comparator']['version'] = runtime.COMPARATOR_VERSION
+        self.assertNotIn(NAME, verify_function.shown_detail(report))
 
     def test_select_uses_this_engine_only_when_needed(self):
         args = inputs()
@@ -88,6 +99,32 @@ class LambdaNames(unittest.TestCase):
             args = inputs()
             path.write_bytes(args['object_bytes'])
             self.assertEqual(verify_function.ordinary_engine(args['task'], path).name, 'compare_lambda.py')
+
+    def test_command_line_runs_this_engine(self):
+        """The path of the verifier hosts: the engine's own process, with files for every input."""
+        args = inputs()
+        with tempfile.TemporaryDirectory() as temp:
+            temp = Path(temp)
+            command = [sys.executable, str(Path(lambdas.__file__)), '--report', str(temp / 'report.json')]
+            for option, key in (('--task', 'task'), ('--manifest', 'manifest'), ('--recipe', 'recipe_bytes'),
+                                ('--build-record', 'build_record'), ('--object', 'object_bytes'),
+                                ('--image', 'image_bytes'), ('--symbols', 'symbol_map')):
+                value = args[key]
+                (temp / key).write_bytes(value if isinstance(value, bytes) else json.dumps(value).encode())
+                command += [option, str(temp / key)]
+            done = subprocess.run(command, capture_output=True, text=True)
+            self.assertEqual(done.returncode, 0, done.stderr)
+            report = json.loads((temp / 'report.json').read_text())
+        self.assertEqual((report['result'], report['function']['symbol'], report['coverage'][lambdas.COVERAGE_KEY]),
+                         ('pass', SYMBOL, 1))
+
+    def test_tool_lists_and_linker_know_this_engine(self):
+        for names in (pipeline.TOOL_FILES, rebuild_audit.TOOL_FILES):
+            self.assertIn('tools/compare_lambda.py', names)
+        for args, engine in ((inputs(), 'runtime'), (fx.inputs(obj=gate_object()), 'signed')):
+            report = lambdas.compare(**args)
+            spec = units.function_spec({'function_id': 'x', 'runs': [{'report': report}]})
+            self.assertEqual(spec['engine'], engine)
 
     def test_report_check_allows_the_name_for_this_engine_only(self):
         report = lambdas.compare(**inputs())
@@ -157,7 +194,7 @@ class LeakScreen(unittest.TestCase):
     def test_ci_hash_line_may_hold_a_lambda_name(self):
         line = f'// CI hash: 0x1000 {SYMBOL}'
         self.assertEqual(self.hits(line), [])
-        for other in (self.hits(line, 'docs/a.md'), self.hits(line, None), self.hits(f'// see {SYMBOL}'),
+        for other in (self.hits(line, 'docs/a.md'), self.hits(line, None), self.hits(line, 'reconstruction/a/B.h'), self.hits(f'// see {SYMBOL}'),
                       self.hits(line + ' ' + 'ab' * 16), self.hits(line.replace(NAME, '_' + 'ab' * 16)),
                       self.hits('// CI hash: 0x1000 ' + ''.join(f'<lambda_{n:032x}>' for n in range(5)))):
             self.assertIn('hex-run', other)

@@ -132,6 +132,15 @@ def mask(text):
     return HEX_RUN.sub('<hex>', text)
 
 
+def shown_detail(report):
+    """The detail of a checked report for display, masked; a lambda name stays readable where the engine allowed it."""
+    text = str(report.get('detail'))
+    if (report.get('comparator') or {}).get('version') != LAMBDA_ENGINE:
+        return mask(text)
+    names = LAMBDA_NAME.findall(text) + ['']
+    return ''.join(mask(part) + name for part, name in zip(LAMBDA_NAME.split(text), names))
+
+
 def check_report(report):
     """Refuse to summarize anything that is not a well-formed, sanitized, non-accepting report."""
     if not isinstance(report, dict) or report.get('acceptance') != 'not-evaluated':
@@ -169,7 +178,7 @@ def summarize(report, report_path, diagnostics_path):
         f"verify_function: {report['result'].upper()}  reason={report['reason']}",
         f"  task        {report.get('task_id')}",
         f"  function    build={fn.get('build_id')} rva=0x{fn.get('rva', 0):x} size={fn.get('size')} symbol={fn.get('symbol')}",
-        f"  detail      {mask(str(report.get('detail')))}",
+        f"  detail      {shown_detail(report)}",
         f"  hint        {HINTS.get(report['reason'], 'see the comparator contract for this reason code')}",
         f"  coverage    total={cov.get('code_bytes_total')} exact={cov.get('code_bytes_exact')} "
         f"by_reference={cov.get('code_bytes_by_reference')} relocations={cov.get('relocations_by_type')}",

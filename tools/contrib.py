@@ -4091,7 +4091,7 @@ def _run_compare(ctx, ident, root, retry, quiet, draft_rva, timer):
         internal = 'internal_identity' in (report.get('function') or {})
         symbol = (report.get('function') or {}).get('symbol') if internal else fn['symbol']
         results.append({'rva': f'0x{rva:x}', 'name': fn.get('community_name'), 'result': report.get('result'),
-                        'reason': report.get('reason'), 'detail': verify_function.mask(str(report.get('detail'))),
+                        'reason': report.get('reason'), 'detail': verify_function.shown_detail(report),
                         'hint': verify_function.HINTS.get(report.get('reason') or '', ''),
                         'first_mismatch': f'+0x{m.group(1)}' if m else None,
                         'candidate_size': candidate_size(built['object'], symbol, internal), 'target_size': fn['size'],
