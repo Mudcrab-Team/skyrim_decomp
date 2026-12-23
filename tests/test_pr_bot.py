@@ -1258,6 +1258,7 @@ class LostPullRefTests(unittest.TestCase):
             bot = pr_bot.Bot(root=clone, work=Path(tmp) / 'w')
             bot.fetch_pr(7, heads[0])
             self.assertEqual(git(clone, 'rev-parse', 'origin/main'), git(origin, 'rev-parse', 'main'))
+            git(origin, 'update-ref', 'refs/pull/8/head', 'main')  # this one is there, but was pushed over
             bot.fetch_missing_head(8, heads[1])
             for head in heads:
                 self.assertEqual(git(clone, 'cat-file', '-t', head), 'commit')
@@ -1280,13 +1281,32 @@ class StepPostingTests(unittest.TestCase):
                 bot.process(pr)
             except pr_bot.WouldSpend:
                 pass
-            return start.call_args[0][0].post is not None
+            progress = start.call_args[0][0]
+            return progress.post is not None and progress.until > time.time()
 
     def test_only_a_claimed_live_head_in_its_first_day_posts(self):
         self.assertTrue(self.posting())
         self.assertFalse(self.posting(claim=None))
         self.assertFalse(self.posting(dry_run=True))
         self.assertFalse(self.posting(tried=time.time() - pr_bot.STEP_POST_FOR - 1))
+
+    def test_a_line_left_by_a_killed_attempt_goes_even_when_the_first_clearing_fails(self):
+        pr = dict(number=5, headRefOid=HEAD, author={'login': 'x'}, mergeable='MERGEABLE')
+        with tempfile.TemporaryDirectory() as tmp:
+            bot = FakeBot(Path(tmp))
+            bot.active_claim = (5, None)
+            bot.mac_compare = mock.Mock(side_effect=pr_bot.Waiting('later'))  # each attempt ends at once
+            bot.comments = [dict(id=1, node_id='x', login=bot.login, body=pr_bot.STICKY + '\n\nPR claim active.')]
+            pr_bot.State(bot.work / 'state', 5, HEAD).set('step_shown', True)
+            bot.note_step(dict(pr=5, stage='compare', done=0, total=2, started_at=0))
+            with mock.patch.object(bot, 'write_sticky', side_effect=pr_bot.GhFailure('gh failed', 'network')):
+                with self.assertRaises(pr_bot.Waiting):
+                    bot.process(pr)
+            self.assertIn('pr-step', bot.comments[0]['body'])
+            with self.assertRaises(pr_bot.Waiting):
+                bot.process(pr)
+            self.assertNotIn('pr-step', bot.comments[0]['body'])
+            self.assertIsNone(pr_bot.State(bot.work / 'state', 5, HEAD).get('step_shown'))
 
 
 class RecordStaleTests(unittest.TestCase):

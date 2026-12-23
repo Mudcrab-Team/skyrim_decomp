@@ -2521,8 +2521,9 @@ STEP_POST_AFTER = 60  # an attempt that ends sooner (a cached retry, a wait) pos
 STEP_POST_TICK = 15  # seconds between two looks at whether a post is due
 STEP_POST_FOR = 86400  # no steps for a head first tried this long ago: each post renews the claim's 24 hours
 # Steps with nothing to count: how old their entry is says nothing about a hang.
-UNCOUNTED_STEPS = frozenset({'prepare', 'accepted', 'ci-wait', 'checks', 'finish'})
-STEP_NAMES = {'prepare': 'preparing the PR', 'accepted': 'looking for accepted functions this PR affects',
+UNCOUNTED_STEPS = frozenset({'prepare', 'lane', 'accepted', 'ci-wait', 'checks', 'finish'})
+STEP_NAMES = {'prepare': 'preparing the PR', 'lane': 'checking a PR that needs no compare',
+              'accepted': 'looking for accepted functions this PR affects',
               'pack-export': 'exporting the functions to compare', 'compare-batch': 'comparing functions',
               'compare': 'comparing functions', 'compare-vftables': 'comparing functions',
               'compare-static-helpers': 'comparing functions', 'ci-wait': 'waiting for the CI hash result',
@@ -2574,8 +2575,8 @@ class Progress:
     """
 
     def __init__(self, directory, number, head, clock=time.time, interval=PROGRESS_INTERVAL,
-                 every=PROGRESS_EVERY, say=None, post=None, meter=None, posts=None):
-        self.post, self.meter, self.posted = post, meter, False
+                 every=PROGRESS_EVERY, say=None, post=None, meter=None, posts=None, until=float('inf')):
+        self.post, self.meter, self.until = post, meter, until  # no posts after `until`
         self.posts = {} if posts is None else posts
         self.began = clock()
         self.stopped = threading.Event()
@@ -2617,10 +2618,10 @@ class Progress:
             last = self.posts.get(self.number)
             with self.lock:
                 entry = dict(self.entry) if self.entry is not None else None
-            if (self.stopped.is_set() or entry is None or now - self.began < STEP_POST_AFTER
+            if (self.stopped.is_set() or entry is None or now >= self.until or now - self.began < STEP_POST_AFTER
                     or last is not None and now - last < STEP_POST_EVERY):
                 return
-            self.posts[self.number], self.posted = now, True
+            self.posts[self.number] = now
             try:
                 self.post(entry)
             except Exception as exc:  # noqa: BLE001 - advisory, like the file: it must never fail the stage
@@ -3416,9 +3417,11 @@ class Bot:
             self.run(['git', 'fetch', '--quiet', 'origin', head])
 
     def fetch_missing_head(self, number, head):
-        """Fetch the PR's head commit unless it is here already; by its id when GitHub has lost the PR's ref."""
+        """Fetch the PR's head commit unless it is here already; by its id when the PR's ref is
+        gone or has moved on."""
         if self.run(['git', 'cat-file', '-e', head], check=False).returncode:
-            if self.run(['git', 'fetch', '--quiet', 'origin', f'pull/{number}/head'], check=False).returncode:
+            self.run(['git', 'fetch', '--quiet', 'origin', f'pull/{number}/head'], check=False)
+            if self.run(['git', 'cat-file', '-e', head], check=False).returncode:
                 self.run(['git', 'fetch', '--quiet', 'origin', head])
 
     def changed_unit_texts(self, pr):
@@ -4035,7 +4038,8 @@ class Bot:
         self.note_claim_activity(entry['pr'], step=step_text(entry, self.clock()))
 
     def clear_step(self, number):
-        """Take the step line off a sticky that no result replaced, for example when the PR is retried later."""
+        """Take the step line off a sticky that no result replaced, for example when the PR is retried later. True when
+        no line of this bot is left."""
         try:
             comments = self.bot_comments(number)
             if comments and (comments[-1].get('login') or '').casefold() == self.login:
@@ -4045,6 +4049,8 @@ class Bot:
         except (Stop, subprocess.SubprocessError, OSError, ValueError, KeyError, pr_claims.ClaimError) as exc:
             print(f'{stamp()} pr {number}: step line not removed: {type(exc).__name__}: {exc}', file=sys.stderr,
                   flush=True)
+            return False
+        return True
 
     def note_claim_activity(self, number, *, lapsed=False, step=None):
         """Stamp the sticky with the time of this claim's activity. A status for an earlier head is not repeated:
@@ -4052,9 +4058,9 @@ class Bot:
         that says what the bot is doing; without one the line this bot put there stays."""
         live = self.live_progress(number)
         with live.post_lock if live else contextlib.nullcontext():
-            self._note_claim_activity(number, lapsed, step)
+            self._note_claim_activity(number, lapsed, step, live.stopped.is_set if live and step else lambda: False)
 
-    def _note_claim_activity(self, number, lapsed, step):
+    def _note_claim_activity(self, number, lapsed, step, over):
         comments = self.bot_comments(number)
         previous = comments[-1]['body'] if comments else ''
         if step is None and not lapsed and comments and (comments[-1].get('login') or '').casefold() == self.login:
@@ -4070,6 +4076,8 @@ class Bot:
         if lapsed and pr_claims.LAPSED_COMMENT not in body:
             body += '\n\n' + pr_claims.LAPSED_COMMENT
         body += (step or '') + f'\n<!-- pr-claim activity={time.time_ns()} -->'
+        if over():  # a result is waiting to be written, so this step no longer matters
+            return
         self.write_sticky(number, comments, body, create=True, keep_peer=False)
 
     def peer_sticky_current(self, existing_body, new_body):
@@ -5853,8 +5861,11 @@ class Bot:
                 if live:
                     live.stop_posting()
                     live.clear()
-                    if live.posted:
-                        self.clear_step(pr['number'])
+                    # From the head's state, not from this attempt: the line may be from one that was killed, or
+                    # whose clearing failed.
+                    shown = State(live.path.parent, pr['number'], pr['headRefOid'])
+                    if self.active_claim and shown.get('step_shown') and self.clear_step(pr['number']):
+                        shown.drop('step_shown')
         except Rejected as exc:
             if not self.dry_run:
                 if exc.text:
@@ -6016,10 +6027,13 @@ class Bot:
         leak_policy = self.leak_policy
         if settled(state, pr, self.code_sha, leak_policy, is_newer=self.code_is_newer):
             return state.data
+        def post(entry):
+            state.set('step_shown', True)  # first: a bot killed during the post must still find the line later
+            self.note_step(entry)
+        live = not self.dry_run and self.active_claim
         progress = self.progress_by_tag[f'{number}-{head[:8]}'] = Progress(
-            directory, number, head, meter=WORK, posts=self.step_posts,
-            post=self.note_step if not self.dry_run and self.active_claim
-            and time.time() - state.once('first_tried', time.time) < STEP_POST_FOR else None)
+            directory, number, head, meter=WORK, posts=self.step_posts, post=post if live else None,
+            until=state.once('first_tried', time.time) + STEP_POST_FOR if live else 0)
         progress.start_posting()
         rejected = rejection_info(state)
         if rejected['reason'] and self.code_is_newer(rejected.get('code')):
@@ -6084,9 +6098,11 @@ class Bot:
         self.prepare_tree(tip or base)
         self.overlay(head, files)
         if deletion_lane(files):
+            progress.begin('lane', 1)
             return self.process_deletion(pr, state, files, base, started)
         lane = self.comment_lane(pr, base, files)
         if lane:
+            progress.begin('lane', 1)
             return self.process_comment_only(pr, state, files, base, started, lane)
         if state.once('autofix_tried', lambda: self.autofix(pr, state, files)):
             # The branch has a new head; this one is finished and the next tick starts the new one.

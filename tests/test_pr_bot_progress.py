@@ -159,6 +159,14 @@ class ProgressTests(unittest.TestCase):
         progress.post_step()
         self.assertEqual(len(posts), 2)
 
+    def test_one_long_attempt_stops_posting_at_the_limit(self):
+        self.progress.post, self.progress.until = mock.Mock(), self.clock.now + 86400
+        self.progress.begin('ci-wait', 1)
+        for _ in range(5 * 144):  # five days, looked at every ten minutes
+            self.clock.now += pr_bot.STEP_POST_EVERY
+            self.progress.post_step()
+        self.assertEqual(self.progress.post.call_count, 143)
+
     def test_a_failed_post_is_only_logged(self):
         self.progress.post = mock.Mock(side_effect=pr_bot.GhFailure('gh failed', 'network'))
         self.progress.begin('compare', 1)
