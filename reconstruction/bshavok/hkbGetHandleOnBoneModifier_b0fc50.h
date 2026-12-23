@@ -1,0 +1,38 @@
+// Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names; CommonLibSSE-NG declarations; through hkpCdBody_b3fce0.h, hkbVariableBindingSet_b07a30.h, community declarations).
+// Code origin: original reconstruction from the pinned image listing.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// hkbGetHandleOnBoneModifier: EXE_RTTI STANDIN; only what these functions need is declared
+// hkStringPtr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what these functions need is declared
+// hkbGetHandleOnBoneModifier::IsValid: CRASHLOGGER_PDB(59818@2026.10.24)
+// text, IsBoneSet, variableBindingSet, unk18, ragdollBoneIndex, animationBoneIndex: GUESS(low); offsets and sizes are from the listing
+#pragma once
+
+#include <cstddef>
+#include <cstdint>
+
+#include "hkbVariableBindingSet_b07a30.h"
+
+class hkStringPtr
+{
+public:
+    hkStringPtr& operator=(const char* a_text);  // callee at 0xaa77f0
+
+    char* text;  // 00
+};
+
+class hkbGetHandleOnBoneModifier : public hkReferencedObject
+{
+public:
+    virtual bool IsValid(hkStringPtr& a_error) const;
+
+    // A bone counts as given when it has an index or a variable sets it.
+    bool IsBoneSet(std::int16_t a_index, const hkbVariableBindingSet* a_bindings, const char* a_memberPath) const
+    {
+        return a_index >= 0 || (a_bindings && a_bindings->FindBindingForMember(a_memberPath));
+    }
+
+    const hkbVariableBindingSet* variableBindingSet;  // 10
+    std::uint8_t                 unk18[0x48];         // 18
+    std::int16_t                 ragdollBoneIndex;    // 60
+    std::int16_t                 animationBoneIndex;  // 62
+};

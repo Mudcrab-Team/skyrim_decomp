@@ -1,0 +1,25 @@
+// Source exposure: mixed (the pinned image listing and its run-time type information; through hkpCdBody_b3fce0.h, hkClass_b05680.h, community declarations).
+// Code origin: original reconstruction from the pinned image listing.
+// SPDX-License-Identifier: CC0-1.0
+// hkpMultiRayShape: EXE_RTTI
+// Ray, start, end, CalcContentStatistics, rays: GUESS(low); offsets and sizes are from the listing
+#pragma once
+
+#include <cstddef>
+#include <cstdint>
+
+#include "hkClass_b05680.h"
+
+struct Ray
+{
+    hkVector4 start;  // 00
+    hkVector4 end;    // 10
+};
+
+class hkpMultiRayShape : public hkpShape
+{
+public:
+    virtual void CalcContentStatistics(hkStatisticsCollector* a_collector, const hkClass* a_class) const;
+
+    hkArray<Ray> rays;  // 20
+};

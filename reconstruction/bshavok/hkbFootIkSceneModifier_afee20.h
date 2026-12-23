@@ -1,0 +1,23 @@
+// Source exposure: mixed (the pinned image listing and its run-time type information; through hkpCdBody_b3fce0.h, SceneCharacter_afee20.h, community declarations).
+// Code origin: original reconstruction from the pinned image listing.
+// SPDX-License-Identifier: CC0-1.0
+// hkbFootIkSceneModifier: EXE_RTTI
+// FootIkDriver, sub_1409F6360, Modify: GUESS(low); offsets and sizes are from the listing
+#pragma once
+
+#include <cstddef>
+#include <cstdint>
+
+#include "SceneCharacter_afee20.h"
+
+class FootIkDriver
+{
+public:
+    void sub_1409F6360(void* a_skeleton, void* a_poses);  // callee at 0xad2300
+};
+
+class hkbFootIkSceneModifier : public hkReferencedObject
+{
+public:
+    virtual void Modify(const SceneMap& a_characters);
+};

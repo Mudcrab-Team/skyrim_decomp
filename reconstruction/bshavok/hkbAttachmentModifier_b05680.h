@@ -1,0 +1,30 @@
+// Source exposure: mixed (the pinned image listing and its run-time type information; through hkpCdBody_b3fce0.h, hkClass_b05680.h, community declarations).
+// Code origin: original reconstruction from the pinned image listing.
+// SPDX-License-Identifier: CC0-1.0
+// hkpConstraintInstance, hkbAttachmentModifier: EXE_RTTI STANDIN; only what these functions need is declared
+// AttachmentInstance, unk00, constraintInstance, CalcStatisticsFromClass, CalcContentStatistics, unk10, attachment: GUESS(low); offsets and sizes are from the listing
+#pragma once
+
+#include <cstddef>
+#include <cstdint>
+
+#include "hkClass_b05680.h"
+
+class hkpConstraintInstance;
+
+struct AttachmentInstance
+{
+    std::uint8_t           unk00[0x70];         // 00
+    hkpConstraintInstance* constraintInstance;  // 70
+};
+
+void CalcStatisticsFromClass(const void* a_object, const hkClass& a_class, hkStatisticsCollector* a_collector);  // callee at 0xaa89f0
+
+class hkbAttachmentModifier : public hkReferencedObject
+{
+public:
+    virtual void CalcContentStatistics(hkStatisticsCollector* a_collector, const hkClass* a_class) const;
+
+    std::uint8_t        unk10[0xB0];  // 10
+    AttachmentInstance* attachment;   // C0
+};
