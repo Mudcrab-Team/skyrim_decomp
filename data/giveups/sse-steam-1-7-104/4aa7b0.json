@@ -6,13 +6,13 @@
     {
       "category": "control-flow",
       "tried": [
-        "FNV sibling shape adaptation, bind-hints for 2 of 4 references, 96/162 bytes matched"
+        "FNV sibling Update shape adaptation, bind-hints for 2 of 4 references, compiled candidate extent 96 bytes vs 162-byte target"
       ],
-      "still_differs": "2 unbound references (GetTime, ActorPackage_GetPackageStartTime), candidate 96 bytes vs target 162 bytes, instruction schedule differs",
+      "still_differs": "2 unbound references (GetTime, ActorPackage_GetPackageStartTime), candidate extent 96 bytes vs target 162 bytes, instruction schedule differs",
       "suspected_cause": "MSVC inlining/scheduling differences and missing bind targets for helper functions",
       "best_similarity": 12.96,
       "similarity_basis": "aligned matching bytes of the last compare",
-      "model": "qwen4",
+      "model": "qwen3.5-35b-a3b",
       "harness": "sr.cmd",
       "lane": "contributor",
       "best_code": {
