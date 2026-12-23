@@ -2,11 +2,12 @@
 // Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Base form: shared header skyrim_shared/audio/BGSSoundDescriptor.h for BGSSoundDescriptor.
-// BGSStandardSoundDef, BGSStandardSoundDef::Function32c260, BGSStandardSoundDef::~BGSStandardSoundDef, BGSStandardSoundDef::Unk_01, BGSStandardSoundDef::Unk_02, BGSStandardSoundDef::InitSound, BGSStandardSoundDef::LoadSound, BGSStandardSoundDef::GetType, BGSStandardSoundDef::Unk_06: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BGSStandardSoundDef, BGSStandardSoundDef::~BGSStandardSoundDef, BGSStandardSoundDef::Unk_01, BGSStandardSoundDef::Unk_02, BGSStandardSoundDef::InitSound, BGSStandardSoundDef::LoadSound, BGSStandardSoundDef::GetType, BGSStandardSoundDef::Unk_06: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BGSStandardSoundDef::Function32c260: no community declaration; name derived from RVA
 // TESForm, TESFile: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BGSSoundOutput, BGSSoundOutput::attenuation, DynamicAttenuationCharacteristics, BGSStandardSoundDef::outputModel: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BGSSoundOutput, BGSSoundOutput::attenuation, BGSSoundOutput::flags, DynamicAttenuationCharacteristics, BGSStandardSoundDef::outputModel: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetMaxDistance: CRASHLOGGER_PDB(59818@2026.10.24); vtable slot name from the pinned PDB dump, never identity evidence
-// BGSSoundOutput::unk00, ::unk29, ::flags, BGSStandardSoundDef::unknown18, ::unknown50: GUESS(low); unused regions
+// BGSSoundOutput::unk00, ::unk29, BGSStandardSoundDef::unknown18, ::unknown50: GUESS(low); unused regions
 // AttenuationSlot, AttenuationSlot::model: GUESS(low); single-member attenuation handle object, the shape is read from the pinned image listing
 #pragma once
 
