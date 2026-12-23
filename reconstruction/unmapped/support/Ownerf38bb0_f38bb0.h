@@ -1,10 +1,10 @@
-// Source exposure: mixed (binary-analysis of the pinned image; declarations in gamebryo/nimain/NiNode_ee1330.h, unmapped/support/Ownerf46b40_f46b40.h and unmapped/support/Segmentf46c30.h).
+// Source exposure: mixed (binary-analysis of the pinned image; declarations in gamebryo/nimain/NiNode_ee1330.h, unmapped/support/Ownerf46b40_f46b40.h and unmapped/support/Calleef46c30.h).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // Ownerf38bb0, Ownerf38bb0::Functionf38bb0, Firstf38bb0, Secondf38bb0, unk00, unk08, unk14, unk3C, segment, center: GUESS(low) STANDIN; only what the code uses is declared
 // a_time, a_first, a_firstVelocity, a_second, a_secondVelocity, difference, distance, parameter, otherParameter, moving, radius: GUESS(low)
 // NiPoint3, ZERO, operator-=, operator*, operator==: from gamebryo/nimain/NiNode_ee1330.h, labelled there
-// Segmentf46c30, Calleef46c30: from unmapped/support/Segmentf46c30.h, labelled there
+// Segmentf46c30, Calleef46c30, Calleef46c30::SqrDistance: from unmapped/support/Calleef46c30.h, labelled there
 // origin, direction, Ownerf46b40, SqrDistance: from unmapped/support/Ownerf46b40_f46b40.h, labelled there
 #pragma once
 
@@ -12,7 +12,7 @@
 #include <cstdint>
 
 #include "Ownerf46b40_f46b40.h"
-#include "Segmentf46c30.h"
+#include "Calleef46c30.h"
 
 struct Firstf38bb0
 {

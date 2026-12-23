@@ -1,4 +1,4 @@
-// Source exposure: mixed (binary-analysis of the pinned image; declarations in gamebryo/nimain/NiCapsuleBV_f387a0.h and unmapped/support/Segmentf46c30.h; sibling sources that the origin check found similar, not opened while drafting).
+// Source exposure: mixed (binary-analysis of the pinned image; declarations in gamebryo/nimain/NiCapsuleBV_f387a0.h and unmapped/support/Calleef46c30.h; sibling sources that the origin check found similar, not opened while drafting).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // Recipe: reconstruction/recipes/o2-fpfast-reconstruction.json
@@ -19,7 +19,7 @@ bool Ownerf38ca0::Intersects(float a_time, const NiCapsuleBV& a_first, const NiP
     float s;
     if (difference == g_zeroPoint331c458) {
         float t;
-        distance = Calleef46c30(SegmentOf(a_first), SegmentOf(a_second), s, t);
+        distance = Calleef46c30::SqrDistance(SegmentOf(a_first), SegmentOf(a_second), s, t);
     } else {
         Parallelogramf38ca0 surface;
         surface.origin = a_second.unk24;

@@ -1,4 +1,4 @@
-// Source exposure: mixed (binary-analysis of the pinned image; the NiPoint3 declaration in gamebryo/nimain/NiNode_ee1330.h and the declaration in unmapped/support/Segmentf46c30.h).
+// Source exposure: mixed (binary-analysis of the pinned image; the NiPoint3 declaration in gamebryo/nimain/NiNode_ee1330.h and the declaration in unmapped/support/Calleef46c30.h).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // Recipe: reconstruction/recipes/o2-fpfast-reconstruction.json

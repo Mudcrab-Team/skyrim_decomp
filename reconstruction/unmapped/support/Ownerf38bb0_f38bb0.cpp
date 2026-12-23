@@ -1,4 +1,4 @@
-// Source exposure: mixed (binary-analysis of the pinned image; declarations in gamebryo/nimain/NiNode_ee1330.h, unmapped/support/Ownerf46b40_f46b40.h and unmapped/support/Segmentf46c30.h).
+// Source exposure: mixed (binary-analysis of the pinned image; declarations in gamebryo/nimain/NiNode_ee1330.h, unmapped/support/Ownerf46b40_f46b40.h and unmapped/support/Calleef46c30.h).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // Recipe: reconstruction/recipes/o2-fpfast-reconstruction.json
@@ -24,7 +24,7 @@ bool Ownerf38bb0::Functionf38bb0(float a_time, const Firstf38bb0& a_first, const
         moving.origin = a_second.center;
         moving.direction = difference * a_time;
         float otherParameter;
-        distance = Calleef46c30(moving, a_first.segment, parameter, otherParameter);
+        distance = Calleef46c30::SqrDistance(moving, a_first.segment, parameter, otherParameter);
     }
     const float radius = a_first.unk3C + a_second.unk14;
     return distance <= radius * radius;
