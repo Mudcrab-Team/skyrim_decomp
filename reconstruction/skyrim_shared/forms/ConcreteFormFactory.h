@@ -4,7 +4,7 @@
 // Destructor slot and size: OBSERVED
 // Virtual declarations and _name: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // RegisterFormFactory, UnregisterFormFactory, kFormName and integral argument types: GUESS(low) STANDIN
-// Code origin: original form-factory destructor template. Adapted bodies: none.
+// Code origin: original form-factory constructor and destructor template. Adapted bodies: none.
 // Boundary source: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 #include "IFormFactory.h"

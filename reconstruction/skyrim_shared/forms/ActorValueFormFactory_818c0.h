@@ -13,8 +13,9 @@ namespace
 class ActorValueFormFactory : public IFormFactory
 {
 public:
+    // Enters the factory in the table of form factories.
     ActorValueFormFactory() { RegisterFormFactory(95, this); }
-    ~ActorValueFormFactory() override { UnregisterFormFactory(95); }
+    ~ActorValueFormFactory() override;  // 00
     TESForm* CreateImpl() override;  // 01
     const char* GetFormName() const override;  // 02
     unsigned char GetFormType() const override;  // 03

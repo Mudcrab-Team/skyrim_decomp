@@ -13,8 +13,9 @@ namespace
 class TESObjectREFRFactory : public IFormFactory
 {
 public:
+    // Enters the factory in the table of form factories.
     TESObjectREFRFactory() { RegisterFormFactory(61, this); }
-    ~TESObjectREFRFactory() override { UnregisterFormFactory(61); }
+    ~TESObjectREFRFactory() override;  // 00
     TESForm* CreateImpl() override;  // 01
     const char* GetFormName() const override;  // 02
     unsigned char GetFormType() const override;  // 03

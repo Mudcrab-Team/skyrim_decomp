@@ -45,8 +45,9 @@ static_assert(sizeof(TESPackage) == 0xe0, "the allocation size the factory reque
 class PackageCreator : public IFormFactory
 {
 public:
+    // Enters the factory in the table of form factories.
     PackageCreator() { RegisterFormFactory(79, this); }
-    ~PackageCreator() override { UnregisterFormFactory(79); }
+    ~PackageCreator() override;  // 00
     TESForm* CreateImpl() override;  // 01
     const char* GetFormName() const override;  // 02
     unsigned char GetFormType() const override;  // 03
