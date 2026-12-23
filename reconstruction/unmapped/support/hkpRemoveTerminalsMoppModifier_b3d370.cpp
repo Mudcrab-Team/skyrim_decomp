@@ -7,6 +7,8 @@
 // CI hash: 0xb3d370 ?FinishLoadedObject@hkpRemoveTerminalsMoppModifier@@SAXPEAXH@Z
 #include "hkpRemoveTerminalsMoppModifier_b3d370.h"
 
+#include <new>
+
 // Builds the object in the memory it is given, a_object, with the loaded-object constructor. The flag made from a_finishing is
 // passed on to the base.
 void hkpRemoveTerminalsMoppModifier::FinishLoadedObject(void* a_object, std::int32_t a_finishing)
