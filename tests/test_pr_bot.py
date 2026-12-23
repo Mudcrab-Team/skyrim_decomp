@@ -1220,6 +1220,49 @@ class CompanionDiscoveryTests(unittest.TestCase):
         self.accept(0x30, 'reconstruction/e/F.cpp', digest='0' * 64)
         self.assertEqual(self.find(['reconstruction/a/B.h'], {'reconstruction/a/B.cpp': [0x10]}), {})
 
+    def test_packed_and_unreadable_records_and_the_inventory_order(self):
+        import record_store
+        for rva in (0x13, 0x11, 0x12):
+            self.accept(rva, 'reconstruction/a/B.cpp', digest='0' * 64)
+        record_store.pack_build(self.tree / 'reports/b')
+        self.assertFalse((self.tree / 'reports/b/0x11.json').exists())
+        self.write('reports/b/0x12.json', 'not json')  # a loose file wins over the packed copy
+        self.fns.append({'build_id': 'b', 'rva': 0x14, 'status': 'matched', 'report': 'reports/b/0x14.json'})
+        found = self.bot.accepted_sources(self.tree, {'functions': self.fns}, 'b', {0x10}, lambda source: True)
+        self.assertEqual([fn['rva'] for fn, _ in found], [0x13, 0x11])
+
+
+class LostPullRefTests(unittest.TestCase):
+    """GitHub lost the pull/N/head ref of an open PR; its commit can still be fetched by id."""
+
+    def test_main_and_the_head_are_fetched_without_the_ref(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            origin, clone = Path(tmp) / 'origin', Path(tmp) / 'clone'
+
+            def git(where, *args):
+                return subprocess.run(['git', '-C', str(where), '-c', 'user.name=t', '-c', 'user.email=t@example.invalid',
+                                       *args], check=True, capture_output=True, text=True).stdout.strip()
+            origin.mkdir()
+            git(origin, 'init', '-q', '-b', 'main')
+            git(origin, 'config', 'uploadpack.allowAnySHA1InWant', 'true')
+            git(origin, 'commit', '-qm', 'one', '--allow-empty')
+            subprocess.run(['git', 'clone', '-q', str(origin), str(clone)], check=True, capture_output=True)
+            heads = []
+            for name in ('a', 'b'):
+                git(origin, 'checkout', '-q', '--detach', 'main')
+                git(origin, 'commit', '-qm', name, '--allow-empty')
+                heads.append(git(origin, 'rev-parse', 'HEAD'))
+            git(origin, 'checkout', '-q', 'main')
+            git(origin, 'commit', '-qm', 'two', '--allow-empty')
+            bot = pr_bot.Bot(root=clone, work=Path(tmp) / 'w')
+            bot.fetch_pr(7, heads[0])
+            self.assertEqual(git(clone, 'rev-parse', 'origin/main'), git(origin, 'rev-parse', 'main'))
+            bot.fetch_missing_head(8, heads[1])
+            for head in heads:
+                self.assertEqual(git(clone, 'cat-file', '-t', head), 'commit')
+            with self.assertRaises(pr_bot.Stop):
+                bot.fetch_missing_head(9, 'e' * 40)
+
 
 class RecordStaleTests(unittest.TestCase):
     """A function matched by an earlier PR is recorded again when this PR's unit text outdated its record."""

@@ -128,6 +128,39 @@ class ProgressTests(unittest.TestCase):
             threading.Event().wait(0.3)
         self.assertGreater(len(self.said), before)
 
+    def test_the_step_is_posted_at_once_and_then_every_ten_minutes(self):
+        posts = []
+        self.progress.post = lambda entry: posts.append((entry['stage'], entry['done']))
+        self.progress.begin('prepare', 1)
+        self.progress.begin('compare', 40)
+        self.progress.advance(True)
+        self.assertEqual(posts, [('prepare', 0)])
+        self.clock.now += pr_bot.STEP_POST_EVERY
+        self.progress.advance(True)
+        self.progress.advance(True)
+        self.assertEqual(posts, [('prepare', 0), ('compare', 2)])
+        self.progress.clear()
+        self.clock.now += pr_bot.STEP_POST_EVERY
+        self.progress.touch()
+        self.assertEqual(len(posts), 2)
+
+    def test_a_failed_post_does_not_fail_the_stage(self):
+        self.progress.post = mock.Mock(side_effect=pr_bot.GhFailure('gh failed', 'network'))
+        self.progress.begin('compare', 1)
+        self.progress.advance(True)
+        self.assertEqual(self.entry()['done'], 1)
+
+    def test_each_finished_stage_is_timed_once(self):
+        self.progress.meter = mock.Mock()
+        self.progress.begin('prepare', 1)
+        self.clock.now += 30
+        self.progress.begin('review', 1)
+        self.clock.now += 70
+        self.progress.clear()
+        self.progress.clear()
+        self.assertEqual([call.args for call in self.progress.meter.add.call_args_list],
+                         [('prepare', 30), ('review', 70)])
+
 
 class FakeAttemptTests(unittest.TestCase):
     """compare_on_host with a fake verifier: progress is visible while attempts are still running."""
