@@ -3,6 +3,10 @@
 // Code origin: adapted from DirectXTex/BC6HBC7.cpp; the file-local function is given external linkage.
 // Recipe: reconstruction/recipes/o2-fpfast-noeh.json
 // Adapted bodies: DirectX::OptimizeRGB, Swap, DirectXTex/BC6HBC7.cpp at 8fe9c87, MIT
+// Sibling source: momusdigital/fnv_decomp@2b07cb3 src/havok/physics/collide/dispatch/broadphase/hkptypedbroadphasedispatcher.cpp:153 holds the same library text as Swap; the text here is from DirectXTex
+// Sibling source: momusdigital/f3_decomp@f5bac1b src/havok/physics/collide/dispatch/broadphase/hkptypedbroadphasedispatcher.cpp:161 holds the same library text as Swap; the text here is from DirectXTex
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140786850.cpp:45 holds the same library text as Swap; the text here is from DirectXTex
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141d60000_2_f2.cpp:38 holds the same library text as OptimizeRGB; the text here is from DirectXTex
 // 0x1044bf0 DirectX::OptimizeRGB
 // CI hash: 0x1044bf0 ?OptimizeRGB@DirectX@@YAMQEBVHDRColorA@1@PEAV21@1_K2PEB_K@Z
 #include "HDRColorA_1044bf0.h"

@@ -3,6 +3,7 @@
 // Code origin: adapted from DirectXTex/BC4BC5.cpp; the in-class body is defined out of the class.
 // Recipe: reconstruction/recipes/o2-fpfast.json
 // Adapted bodies: DirectX::BC4_SNORM::DecodeFromIndex, DirectXTex/BC4BC5.cpp at 8fe9c87, MIT
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141d50000_b_f2.cpp:28 holds the same library text as BC4_SNORM::DecodeFromIndex; the text here is from DirectXTex
 // 0x1039c40 DirectX::BC4_SNORM::DecodeFromIndex
 // CI hash: 0x1039c40 ?DecodeFromIndex@BC4_SNORM@DirectX@@QEBAM_K@Z
 #include "BC4_SNORM_1039c40.h"

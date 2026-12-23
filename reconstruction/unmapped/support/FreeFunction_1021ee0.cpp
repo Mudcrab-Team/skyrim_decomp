@@ -3,6 +3,7 @@
 // Code origin: adapted from DirectXTex/DirectXTexDDS.cpp and scoped.h; debug checks are left out.
 // Recipe: reconstruction/recipes/o2-fpfast-noeh.json
 // Adapted bodies: GetMetadataFromDDSFile, handle_closer, safe_handle, DirectXTex/DirectXTexDDS.cpp and scoped.h at 8fe9c87, MIT
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141d38bd0.cpp:54 holds the same library text as handle_closer::operator(); the text here is from DirectXTex
 // 0x1021ee0 GetMetadataFromDDSFile
 // CI hash: 0x1021ee0 ?GetMetadataFromDDSFile@@YAHPEB_WIPEAX@Z
 #include "FreeFunction_1021ee0.h"

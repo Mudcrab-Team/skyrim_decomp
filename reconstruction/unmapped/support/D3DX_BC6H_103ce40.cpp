@@ -3,6 +3,11 @@
 // Code origin: adapted from DirectXTex/BC.h and BC6HBC7.cpp; debug checks are left out.
 // Recipe: reconstruction/recipes/o2-fpfast-noeh.json
 // Adapted bodies: DirectX::D3DX_BC6H::AssignIndices, Norm, Unquantize, FinishUnquantize, GeneratePaletteQuantized, DirectXTex/BC6HBC7.cpp at 8fe9c87, MIT
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141d5cf90.cpp:19 holds the same library text as INTColor::INTColor; the text here is from DirectXTex
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141d5de10.cpp:41 holds the same library text as Norm; the text here is from DirectXTex
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141d50000_c_o2.cpp:15 holds the same library text as D3DX_BC6H::Unquantize; the text here is from DirectXTex
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141d50000_b_o2.cpp:288 holds the same library text as D3DX_BC6H::FinishUnquantize; the text here is from DirectXTex
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141d50000_d_f2.cpp:414 holds the same library text as D3DX_BC6H::GeneratePaletteQuantized, D3DX_BC6H::AssignIndices; the text here is from DirectXTex
 // 0x103ce40 DirectX::D3DX_BC6H::AssignIndices
 // CI hash: 0x103ce40 ?AssignIndices@D3DX_BC6H@DirectX@@AEBAXPEBUEncodeParams@12@QEBUINTEndPntPair@2@QEA_KQEAM@Z
 #include "D3DX_BC6H_103ce40.h"

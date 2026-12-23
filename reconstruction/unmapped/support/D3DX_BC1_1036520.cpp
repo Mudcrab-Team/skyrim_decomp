@@ -3,6 +3,7 @@
 // Code origin: adapted from DirectXTex/BC.cpp; file-local functions are given external linkage, debug checks are left out.
 // Recipe: reconstruction/recipes/o2-fpfast-noeh.json
 // Adapted bodies: DirectX::EncodeBC1, OptimizeRGB, Encode565, Decode565, DirectXTex/BC.cpp at 8fe9c87, MIT
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141d50000_8_f2.cpp:300 holds the same library text as Decode565, Encode565, EncodeBC1; the text here is from DirectXTex
 // 0x1036520 DirectX::EncodeBC1
 // 0x10377b0 DirectX::OptimizeRGB
 // CI hash: 0x1036520 ?EncodeBC1@DirectX@@YAXPEAUD3DX_BC1@1@PEBVHDRColorA@1@_NMI@Z

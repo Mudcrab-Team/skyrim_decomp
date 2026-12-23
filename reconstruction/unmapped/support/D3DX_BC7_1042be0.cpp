@@ -3,6 +3,8 @@
 // Code origin: adapted from DirectXTex/BC.h and BC6HBC7.cpp; debug checks are left out.
 // Recipe: reconstruction/recipes/o2-fpfast-noeh.json
 // Adapted bodies: DirectX::D3DX_BC7::Refine, Quantize, OptimizeEndPoints, DirectXTex/BC.h and BC6HBC7.cpp at 8fe9c87, MIT
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141d60000_1_f2.cpp:69 holds the same library text as D3DX_BC7::Quantize, D3DX_BC7::Refine; the text here is from DirectXTex
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141d608f0.cpp:55 holds the same library text as D3DX_BC7::OptimizeEndPoints; the text here is from DirectXTex
 // 0x1042be0 DirectX::D3DX_BC7::Refine
 // CI hash: 0x1042be0 ?Refine@D3DX_BC7@DirectX@@AEAAMPEBUEncodeParams@12@_K11@Z
 #include "D3DX_BC7_1042be0.h"
