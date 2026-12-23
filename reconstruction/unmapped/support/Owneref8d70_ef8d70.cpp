@@ -1,9 +1,9 @@
-// Source exposure: mixed (the pinned image listing; community declarations and sibling sources through gamebryo/nianimation/NiQuatTransform_f60100.h).
+// Source exposure: mixed (the pinned image listing; community declarations, sibling names and PDB facts through gamebryo/nimain/NiQuaternion_ef8d30.h).
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/o2-fpfast-reconstruction.json
 // 0xef8d70 Owneref8d70::Functionef8d70
-// CI hash: 0xef8d70 ?Functionef8d70@Owneref8d70@@SA?AVNiQuaternion@@AEBV2@@Z
+// CI hash: 0xef8d70 ?Functionef8d70@Owneref8d70@@SA?AUNiQuaternion@@AEBU2@@Z
 // Adapted bodies: none.
 #include "Owneref8d70_ef8d70.h"
 

@@ -1,13 +1,13 @@
-// Source exposure: mixed (the pinned image listing; community declarations and sibling sources through gamebryo/nianimation/NiQuatTransform_f60100.h).
+// Source exposure: mixed (the pinned image listing; community declarations, sibling names and PDB facts through gamebryo/nimain/NiQuaternion_ef8d30.h).
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Owneref8d70, Owneref8d70::Functionef8d70, ClampedACos, kPi, kEpsilon, a_value, a_q, angle, sine, coefficient, result: GUESS(low)
-// NiQuaternion, w, x, y, z: from gamebryo/nianimation/NiQuatTransform_f60100.h, labelled there
+// NiQuaternion, w, x, y, z: from gamebryo/nimain/NiQuaternion_ef8d30.h, labelled there
 #pragma once
 
 #include <cmath>
 
-#include "gamebryo/nianimation/NiQuatTransform_f60100.h"
+#include "gamebryo/nimain/NiQuaternion_ef8d30.h"
 
 constexpr float kPi = 3.14159274f;
 constexpr float kEpsilon = 0.001f;
