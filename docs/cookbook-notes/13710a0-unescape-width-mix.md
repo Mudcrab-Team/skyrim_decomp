@@ -6,7 +6,7 @@
 - Label: GUESS(low)
 - Outcome: unsolved
 - Cause: integer-width-or-cast
-- Best score: one differing instruction with source that reads naturally
+- Best score: one differing instruction with source that reads naturally, in a private local check
 - Attempts: local search only, no counted comparison
 
 ## What differed

@@ -4,7 +4,7 @@
   "rva": "0x13710a0",
   "records": [
     {
-      "category": "eh-frame",
+      "category": "register-schedule",
       "tried": [
         "one variable of any integer width, tests and bytes in line or in helpers",
         "a code unit class, a length helper, encoder helpers",

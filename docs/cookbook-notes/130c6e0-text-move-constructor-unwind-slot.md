@@ -6,7 +6,7 @@
 - Label: GUESS(low)
 - Outcome: unsolved
 - Cause: prologue-epilogue
-- Best score: every instruction of the body agrees; the saved registers sit one home slot too high
+- Best score: in a private local check the body agrees; the saved registers sit one home slot too high
 - Attempts: local search only, no counted comparison
 
 ## What differed
