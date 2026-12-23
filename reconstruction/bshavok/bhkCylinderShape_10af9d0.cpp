@@ -1,4 +1,4 @@
-// Source exposure: mixed (the executable's run-time type information; the pinned image listing; community declarations; 2013 map names; CrashLogger PDB names through the included shared headers).
+// Source exposure: mixed (the executable's run-time type information; the pinned image listing; community declarations; 2013 map names; CrashLogger PDB names and Fallout 4 PDB names, some of them through the included shared headers).
 // Code origin: original reconstruction from the pinned image listing; the form follows bhkRigidBody::Unk_2F and bhkRigidBody::Unk_2E (reconstruction/bshavok/bhkRigidBody_10568d0.cpp)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast.json
@@ -28,19 +28,19 @@ bhkCinfo* bhkCylinderShape::Unk_2F(bool& a_created)
     return cinfo;
 }
 
-// Gives the wrapper a new Havok cylinder between two points.
-inline void BuildCylinder(bhkCylinderShape& a_wrapper, const hkVector4& a_vertexA, const hkVector4& a_vertexB, float a_cylinderRadius)
+// Gives the wrapper a new Havok cylinder.
+inline void BuildCylinder(bhkCylinderShape& a_wrapper, const hkVector4& a_unk30, const hkVector4& a_unk40, float a_unk28)
 {
     AutoMemContext context(kShapeMemoryContext);
-    AttachHavokObject(a_wrapper, new hkpCylinderShape(a_vertexA, a_vertexB, a_cylinderRadius, kDefaultConvexRadius));
+    AttachHavokObject(a_wrapper, new hkpCylinderShape(a_unk30, a_unk40, a_unk28, kDefaultConvexRadius));
 }
 
 // Builds the Havok cylinder from the wrapper's settings; the last step runs in the caller's memory context.
 void bhkCylinderShape::Unk_2E(bhkCinfo* a_cinfo)
 {
     bhkCylinderShapeCinfo* info = static_cast<bhkCylinderShapeCinfo*>(a_cinfo);
-    hkVector4 vertexB = info->vertexB;
-    hkVector4 vertexA = info->vertexA;
-    BuildCylinder(*this, vertexA, vertexB, info->cylinderRadius);
+    hkVector4 unk40 = info->unk20;
+    hkVector4 unk30 = info->unk10;
+    BuildCylinder(*this, unk30, unk40, info->unk30);
     Unk_31(info);
 }

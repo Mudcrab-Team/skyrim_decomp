@@ -1,9 +1,9 @@
-// Source exposure: mixed (the executable's run-time type information; the pinned image listing; community declarations; 2013 map names; CrashLogger PDB names; Fallout 4 PDB names through the included shared headers).
+// Source exposure: mixed (the executable's run-time type information; the pinned image listing; community declarations; 2013 map names; CrashLogger PDB names and Fallout 4 PDB names, some of them through the included shared headers).
 // Code origin: original reconstruction from the pinned image listing; the form follows bhkRigidBody::Unk_2F and bhkRigidBody::Unk_2E (reconstruction/bshavok/bhkRigidBody_10568d0.cpp)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // AutoMemContext: SYMBOLS(fo4-pdb)
-// hkMemoryRouter: CRASHLOGGER_PDB(59818@2026.10.24); partial view, with a heap member of the shared allocator type
-// hkMemoryRouter::heap, hkMemoryRouter::unk00, g_hkMemoryRouterTlsSlot, g_zeroVector, g_identityTransform: GUESS(low)
+// hkMemoryRouter, hkMemoryRouter::heap: CRASHLOGGER_PDB(59818@2026.10.24); partial view, its Heap member with the shared allocator type
+// hkMemoryRouter::unk00, g_hkMemoryRouterTlsSlot, g_zeroVector, g_identityTransform: GUESS(low)
 // kActionMemoryContext, kPhantomMemoryContext, kShapeMemoryContext, kCinfoAlignment: GUESS(low)
 // AllocateHavokObject, FreeHavokObject, SetIdentity, GetLane, GetHavokObject, NewCinfo, AttachHavokObject: GUESS(low)
 // CinfoVector, CinfoVector::Set, CinfoVector::SetZero, CinfoRotation, CinfoTransform: GUESS(low); "Cinfo" as in CopyCinfo of the 2013 map

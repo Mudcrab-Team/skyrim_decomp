@@ -1,10 +1,9 @@
-// Source exposure: mixed (the executable's run-time type information; the pinned image listing; community declarations; 2013 map names; CrashLogger PDB names through the included shared headers).
+// Source exposure: mixed (the executable's run-time type information; the pinned image listing; community declarations; 2013 map names; CrashLogger PDB names and Fallout 4 PDB names, some of them through the included shared headers).
 // Code origin: original reconstruction from the pinned image listing; the form follows bhkRigidBody::Unk_2F and bhkRigidBody::Unk_2E (reconstruction/bshavok/bhkRigidBody_10568d0.cpp)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // bhkSimpleShapePhantom, hkpSimpleShapePhantom: EXE_RTTI
 // bhkSimpleShapePhantom::CopyCinfo: SYMBOLS(tesv-2013-map); the name the map gives this step on other classes
 // bhkSimpleShapePhantomCinfo: GUESS(low); "Cinfo" as in CopyCinfo of the 2013 map
-// hkpSimpleShapePhantom::removeReference: SYMBOLS(tesv-2013-map); a function of hkReferencedObject
 #pragma once
 
 #include "bhkPhantomCinfo.h"
@@ -33,8 +32,6 @@ public:
 
     static void* operator new(std::size_t a_size) { return AllocateHavokObject(a_size); }
     static void operator delete(void* a_object, std::size_t a_size) { FreeHavokObject(a_object, a_size); }
-
-    void removeReference();  // callee at 0xaa2770
 
     std::uint8_t unk1A0[0x20];  // 1A0
 };

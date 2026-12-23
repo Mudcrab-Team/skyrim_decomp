@@ -1,4 +1,4 @@
-// Source exposure: mixed (the executable's run-time type information; the pinned image listing; community declarations; 2013 map names; CrashLogger PDB names through the included shared headers).
+// Source exposure: mixed (the executable's run-time type information; the pinned image listing; community declarations; 2013 map names; CrashLogger PDB names and Fallout 4 PDB names, some of them through the included shared headers).
 // Code origin: original reconstruction from the pinned image listing; the form follows hkConstraintCinfo::SaveBinary (reconstruction/bshavok/hkConstraintCinfo_1091180.cpp) and the CreateConstraintData functions of the same classes
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast.json
@@ -17,13 +17,13 @@ void hkBallAndSocketConstraintCinfo::CloneConstraintData(hkpConstraintData* a_da
     if (!data) {
         data = new hkpBallAndSocketConstraintData;
     }
-    data->pivotA = source->pivotA;
-    data->pivotB = source->pivotB;
+    data->unk30 = source->unk30;
+    data->unk40 = source->unk40;
 
     const float scale = a_cloning.scaleX;
     if (scale != 1.0f) {
-        Scale(data->pivotA, scale);
-        Scale(data->pivotB, scale);
+        Scale(data->unk30, scale);
+        Scale(data->unk40, scale);
     }
     hkConstraintCinfo::CloneConstraintData(data, a_cloning);
 }

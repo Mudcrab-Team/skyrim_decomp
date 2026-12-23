@@ -1,13 +1,14 @@
-// Source exposure: mixed (the executable's run-time type information; the pinned image listing; community declarations; 2013 map names; CrashLogger PDB names through the included shared headers).
+// Source exposure: mixed (the executable's run-time type information; the pinned image listing; community declarations; 2013 map names; CrashLogger PDB names and Fallout 4 PDB names, some of them through the included shared headers).
 // Code origin: original reconstruction from the pinned image listing; the form follows bhkRigidBody::Unk_2F and bhkRigidBody::Unk_2E (reconstruction/bshavok/bhkRigidBody_10568d0.cpp)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpConvexShape, hkpSphereRepShape, bhkShape, bhkConvexShape: EXE_RTTI
 // hkpConvexShape::radius: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // bhkShapeCinfo, bhkShapeCinfo::unk00, bhkConvexShapeCinfo, bhkConvexShapeCinfo::radius: GUESS(low); "Cinfo" as in CopyCinfo of the 2013 map
-// defaultRadius: GUESS(low); the name reconstruction/bshavok/BhkConvexShape_1083d00.h gives this global
 // kDefaultConvexRadius, kMemorySizeUnknown, TakeChildValue, SetSize: GUESS(low)
+// hkpSphereRepShape::removeReference: SYMBOLS(tesv-2013-map); a function of hkReferencedObject
 #pragma once
 
+#include "BhkConvexShape_1083d00.h"
 #include "bhkCapsuleShape_1088490.h"
 #include "CinfoTransform.h"
 #include "hkArrayUtil.h"
@@ -20,14 +21,12 @@ struct bhkShapeCinfo : bhkCinfo
     std::uint32_t unk00;  // 00, the value bhkShape keeps at 20
 };
 
-// The radius a convex shape's settings start with.
-extern float defaultRadius;  // rva: 0x33378e4
-
 // The convex radius of Havok's triangle, which the cylinder is given too.
 extern const float kDefaultConvexRadius;  // rva: 0x20c288c
 
 struct bhkConvexShapeCinfo : bhkShapeCinfo
 {
+    // The default is the global BhkConvexShape_1083d00.h declares.
     bhkConvexShapeCinfo() : radius(defaultRadius) {}
 
     float radius;  // 04
@@ -40,6 +39,8 @@ const std::uint16_t kMemorySizeUnknown = 0xFFFF;
 // The base of Havok's round shapes.
 class hkpSphereRepShape : public hkpShape
 {
+public:
+    void removeReference();  // callee at 0xaa2770
 };
 
 // The base of Havok's convex shapes.

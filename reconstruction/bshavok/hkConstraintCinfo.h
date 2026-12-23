@@ -1,14 +1,16 @@
-// Source exposure: mixed (the executable's run-time type information; the pinned image listing; community declarations; 2013 map names; CrashLogger PDB names through the included shared headers).
+// Source exposure: mixed (the executable's run-time type information; the pinned image listing; community declarations; 2013 map names; CrashLogger PDB names and Fallout 4 PDB names, some of them through the included shared headers).
 // Code origin: original reconstruction from the pinned image listing; the form follows hkConstraintCinfo::SaveBinary (reconstruction/bshavok/hkConstraintCinfo_1091180.cpp) and the CreateConstraintData functions of the same classes
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkConstraintCinfo, hkpConstraintData, hkpConstraintMotor: EXE_RTTI
 // hkpConstraintData::userData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkpSetLocalTransformsConstraintAtom, hkpSetLocalTransformsConstraintAtom::transformA, hkpSetLocalTransformsConstraintAtom::transformB, hkpSetupStabilizationAtom, hkpSetupStabilizationAtom::enabled, hkpSetupStabilizationAtom::maxAngle, hkpAngMotorConstraintAtom, hkpAngMotorConstraintAtom::enabled, hkpAngMotorConstraintAtom::motor, hkpAngFrictionConstraintAtom, hkpAngFrictionConstraintAtom::maxFrictionTorque, hkpAngLimitConstraintAtom, hkpAngLimitConstraintAtom::minAngle, hkpAngLimitConstraintAtom::maxAngle, hkpAngLimitConstraintAtom::angularLimitsTauFactor: CRASHLOGGER_PDB(59818@2026.10.24)
 // hkpSetLocalTransformsConstraintAtom::type, hkpSetupStabilizationAtom::type, hkpAngMotorConstraintAtom::type, hkpAngFrictionConstraintAtom::type, hkpAngLimitConstraintAtom::type: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// hkConstraintCinfo::CloneConstraintData, hkConstraintCinfo::constraintData, hkConstraintCinfo::priority, hkConstraintCinfo::entityA, hkConstraintCinfo::entityB, hkpConstraintMotor::Clone, hkConstraintCinfo::LoadMotor, hkConstraintCinfo::SaveMotor: GUESS(low)
+// hkConstraintCinfo::CloneConstraintData, hkConstraintCinfo::constraintData, hkConstraintCinfo::entityA, hkConstraintCinfo::entityB, hkConstraintCinfo::LoadMotor, hkConstraintCinfo::SaveMotor: GUESS(low)
+// hkpConstraintMotor::Clone: GUESS(low); its callers use the result as a copy they own
 // hkConstraintCinfo::CreateConstraintData: GUESS(low); the name hkFixedConstraintCinfo_10b81e0.h gives this slot
 // hkConstraintCinfo::LoadBinary, hkConstraintCinfo::SaveBinary: GUESS(low); after the NiObject functions with these jobs
-// hkRotation, VectorFactor, VectorFactor::lanes, CloneConstraintData, SwapTransform, Scale, kConstraintMemoryContext, kLastVersionWithoutMotors: GUESS(low)
+// hkRotation: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// VectorFactor, VectorFactor::lanes, CloneConstraintData, SwapTransform, Scale, kConstraintMemoryContext, kLastVersionWithoutMotors: GUESS(low)
 // hkpConstraintData::addReference, hkpConstraintData::removeReference, hkpConstraintMotor::removeReference: SYMBOLS(tesv-2013-map); a function of hkReferencedObject
 #pragma once
 
@@ -107,7 +109,7 @@ static_assert(sizeof(hkpAngLimitConstraintAtom) == 0x10, "hkpAngLimitConstraintA
 // The image names the base hkSerializableCinfo; it is the empty bhkCinfo of bhkRigidBody.h here.
 struct hkConstraintCinfo : bhkCinfo
 {
-    hkConstraintCinfo() : constraintData(nullptr), priority(1), entityA(nullptr), entityB(nullptr) {}
+    hkConstraintCinfo() : constraintData(nullptr), unk10(1), entityA(nullptr), entityB(nullptr) {}
 
     virtual ~hkConstraintCinfo();                                                             // 00
     virtual void CloneConstraintData(hkpConstraintData* a_data, NiCloningProcess& a_cloning);  // 01, callee at 0x10910a0
@@ -119,7 +121,7 @@ struct hkConstraintCinfo : bhkCinfo
     void                SaveMotor(hkpConstraintMotor* a_motor, NiStream& a_stream);  // callee at 0x1091460
 
     hkpConstraintData* constraintData;  // 08
-    std::uint32_t      priority;        // 10
+    std::uint32_t      unk10;           // 10
     hkpEntity*         entityA;         // 18
     hkpEntity*         entityB;         // 20
 };

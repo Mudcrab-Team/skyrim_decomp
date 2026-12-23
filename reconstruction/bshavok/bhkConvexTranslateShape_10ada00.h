@@ -1,10 +1,9 @@
-// Source exposure: mixed (the executable's run-time type information; the pinned image listing; community declarations; 2013 map names; CrashLogger PDB names through the included shared headers).
+// Source exposure: mixed (the executable's run-time type information; the pinned image listing; community declarations; 2013 map names; CrashLogger PDB names and Fallout 4 PDB names, some of them through the included shared headers).
 // Code origin: original reconstruction from the pinned image listing; the form follows bhkRigidBody::Unk_2F and bhkRigidBody::Unk_2E (reconstruction/bshavok/bhkRigidBody_10568d0.cpp)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // bhkConvexTranslateShape, hkpConvexTranslateShape: EXE_RTTI
-// bhkConvexTranslateShapeCinfo, bhkConvexTranslateShapeCinfo::childShape, bhkConvexTranslateShapeCinfo::translation, kShapeTypeConvexTranslate, g_xyzMask: GUESS(low); "Cinfo" as in CopyCinfo of the 2013 map
-// hkpConvexTranslateShape::translation: GUESS(low)
-// hkpConvexTranslateShape::removeReference: SYMBOLS(tesv-2013-map); a function of hkReferencedObject
+// bhkConvexTranslateShapeCinfo, bhkConvexTranslateShapeCinfo::childShape, bhkConvexTranslateShapeCinfo::translation, g_xyzMask: GUESS(low); "Cinfo" as in CopyCinfo of the 2013 map
+// kShapeTypeConvexTranslate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); hkpShapeType::kConvexTranslate there
 #pragma once
 
 #include "bhkCapsuleShape_1088490.h"
@@ -31,12 +30,12 @@ extern const __m128 g_xyzMask;  // rva: 0x18ea7a0
 class hkpConvexTranslateShape : public hkpConvexTransformShapeBase
 {
 public:
-    hkpConvexTranslateShape(const hkpConvexShape* a_childShape, const hkVector4& a_translation, std::int32_t a_ownership)
-        : hkpConvexTransformShapeBase(kShapeTypeConvexTranslate, a_childShape->radius, a_childShape, a_ownership)
+    hkpConvexTranslateShape(const hkpConvexShape* a_childShape, const hkVector4& a_translation, std::int32_t a_argument)
+        : hkpConvexTransformShapeBase(kShapeTypeConvexTranslate, a_childShape->radius, a_childShape, a_argument)
     {
         // The fourth lane of the translation is cleared.
-        reinterpret_cast<__m128&>(translation.quad) = _mm_and_ps(g_xyzMask, _mm_load_ps(a_translation.quad));
-        childShapeSize = 0;
+        reinterpret_cast<__m128&>(unk40.quad) = _mm_and_ps(g_xyzMask, _mm_load_ps(a_translation.quad));
+        unk38 = 0;
     }
 
     static void* operator new(std::size_t a_size) { return AllocateHavokObject(a_size); }
@@ -44,8 +43,6 @@ public:
 
     void GetAabbImpl(const hkTransform& a_localToWorld, float a_tolerance, hkAabb& a_out) const override;  // 07
 
-    void removeReference();  // callee at 0xaa2770
-
-    hkVector4 translation;  // 40
+    hkVector4 unk40;  // 40
 };
 static_assert(sizeof(hkpConvexTranslateShape) == 0x50, "the allocation size the wrapper requests");

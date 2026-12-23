@@ -1,4 +1,4 @@
-// Source exposure: mixed (the executable's run-time type information; the pinned image listing; community declarations; 2013 map names; CrashLogger PDB names through the included shared headers).
+// Source exposure: mixed (the executable's run-time type information; the pinned image listing; community declarations; 2013 map names; CrashLogger PDB names and Fallout 4 PDB names, some of them through the included shared headers).
 // Code origin: original reconstruction from the pinned image listing; the form follows bhkRigidBody::Unk_2F and bhkRigidBody::Unk_2E (reconstruction/bshavok/bhkRigidBody_10568d0.cpp)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast.json
@@ -34,7 +34,7 @@ void bhkDashpotAction::Unk_2E(bhkCinfo* a_cinfo)
 
     bhkDashpotActionCinfo* info = static_cast<bhkDashpotActionCinfo*>(a_cinfo);
     hkpDashpotAction* dashpot = new hkpDashpotAction(info->bodyA, info->bodyB, 0);
-    dashpot->SetPoints(info->unk20, info->unk30);
+    dashpot->SetVectors(info->unk20, info->unk30);
     dashpot->SetUnk60(info->unk40);
     dashpot->SetUnk64(info->unk44);
     AttachHavokObject(*this, dashpot);

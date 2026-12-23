@@ -1,8 +1,8 @@
-// Source exposure: mixed (the executable's run-time type information; the pinned image listing; community declarations; 2013 map names; CrashLogger PDB names through the included shared headers).
+// Source exposure: mixed (the executable's run-time type information; the pinned image listing; community declarations; 2013 map names; CrashLogger PDB names and Fallout 4 PDB names, some of them through the included shared headers).
 // Code origin: original reconstruction from the pinned image listing; the form follows hkConstraintCinfo::SaveBinary (reconstruction/bshavok/hkConstraintCinfo_1091180.cpp) and the CreateConstraintData functions of the same classes
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkRagdollLimitsConstraintCinfo, hkpRagdollLimitsData: EXE_RTTI
-// hkpRagdollLimitsData::SetUnkB0, hkpRagdollLimitsData::SetUnkC0, hkpRagdollLimitsData::SetUnkC4, hkpRagdollLimitsData::SetUnk98, hkpRagdollLimitsData::SetUnk9C, hkpRagdollLimitsData::rotationA, hkpRagdollLimitsData::rotationB: GUESS(low)
+// hkpRagdollLimitsData::SetUnkB0, hkpRagdollLimitsData::SetUnkC0, hkpRagdollLimitsData::SetUnkC4, hkpRagdollLimitsData::SetUnk98, hkpRagdollLimitsData::SetUnk9C: GUESS(low)
 #pragma once
 
 #include "hkConstraintCinfo.h"
@@ -19,8 +19,8 @@ public:
     void SetUnk9C(float a_value) { unk9C = a_value; }
 
     std::uint8_t unk18[0x18];  // 18
-    hkRotation   rotationA;    // 30
-    hkRotation   rotationB;    // 60
+    hkRotation   unk30;        // 30
+    hkRotation   unk60;        // 60
     std::uint8_t unk90[8];     // 90
     float        unk98;        // 98
     float        unk9C;        // 9C

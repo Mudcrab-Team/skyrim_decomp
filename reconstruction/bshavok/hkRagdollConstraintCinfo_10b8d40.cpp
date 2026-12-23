@@ -1,4 +1,4 @@
-// Source exposure: mixed (the executable's run-time type information; the pinned image listing; community declarations; 2013 map names; CrashLogger PDB names through the included shared headers).
+// Source exposure: mixed (the executable's run-time type information; the pinned image listing; community declarations; 2013 map names; CrashLogger PDB names and Fallout 4 PDB names, some of them through the included shared headers).
 // Code origin: original reconstruction from the pinned image listing; the form follows hkConstraintCinfo::SaveBinary (reconstruction/bshavok/hkConstraintCinfo_1091180.cpp) and the CreateConstraintData functions of the same classes
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast.json
@@ -42,7 +42,7 @@ void hkRagdollConstraintCinfo::CloneConstraintData(hkpConstraintData* a_data, Ni
         data->SetSecondMotor(motor);
         data->SetThirdMotor(motor);
         motor->removeReference();
-        data->motorsEnabled = source->motorsEnabled;
+        data->ragdollMotors.enabled = source->ragdollMotors.enabled;
     }
     hkConstraintCinfo::CloneConstraintData(data, a_cloning);
 }
@@ -61,8 +61,8 @@ void hkRagdollConstraintCinfo::SaveBinary(NiStream& a_stream)
     a_stream.oStr->WriteValue(data->unk138);
     a_stream.oStr->WriteValue(data->angFriction.maxFrictionTorque);
 
-    SaveMotor(data->motors[0], a_stream);
-    if (data->motors[0]) {
-        a_stream.oStr->WriteValue(data->motorsEnabled);
+    SaveMotor(data->ragdollMotors.motors[0], a_stream);
+    if (data->ragdollMotors.motors[0]) {
+        a_stream.oStr->WriteValue(data->ragdollMotors.enabled);
     }
 }

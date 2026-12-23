@@ -1,10 +1,9 @@
-// Source exposure: mixed (the executable's run-time type information; the pinned image listing; community declarations; 2013 map names; CrashLogger PDB names through the included shared headers).
+// Source exposure: mixed (the executable's run-time type information; the pinned image listing; community declarations; 2013 map names; CrashLogger PDB names and Fallout 4 PDB names, some of them through the included shared headers).
 // Code origin: original reconstruction from the pinned image listing; the form follows bhkRigidBody::Unk_2F and bhkRigidBody::Unk_2E (reconstruction/bshavok/bhkRigidBody_10568d0.cpp)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // bhkCapsuleShape, hkpCapsuleShape: EXE_RTTI
 // bhkCapsuleShapeCinfo, bhkCapsuleShapeCinfo::vertexA, bhkCapsuleShapeCinfo::vertexB: GUESS(low); "Cinfo" as in CopyCinfo of the 2013 map
 // hkpCapsuleShape::vertexA, hkpCapsuleShape::vertexB: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// hkpCapsuleShape::removeReference: SYMBOLS(tesv-2013-map); a function of hkReferencedObject
 #pragma once
 
 #include "bhkCapsuleShape_1088490.h"
@@ -28,8 +27,6 @@ public:
     static void operator delete(void* a_object, std::size_t a_size) { FreeHavokObject(a_object, a_size); }
 
     void GetAabbImpl(const hkTransform& a_localToWorld, float a_tolerance, hkAabb& a_out) const override;  // 07
-
-    void removeReference();  // callee at 0xaa2770
 
     hkVector4 vertexA;  // 30
     hkVector4 vertexB;  // 40

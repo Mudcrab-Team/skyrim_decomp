@@ -1,18 +1,17 @@
-// Source exposure: mixed (the executable's run-time type information; the pinned image listing; community declarations; 2013 map names; CrashLogger PDB names through the included shared headers).
+// Source exposure: mixed (the executable's run-time type information; the pinned image listing; community declarations; 2013 map names; CrashLogger PDB names and Fallout 4 PDB names, some of them through the included shared headers).
 // Code origin: original reconstruction from the pinned image listing; the form follows bhkRigidBody::Unk_2F and bhkRigidBody::Unk_2E (reconstruction/bshavok/bhkRigidBody_10568d0.cpp)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // bhkMultiSphereShape, hkpMultiSphereShape, bhkSphereRepShape: EXE_RTTI
-// bhkMultiSphereShapeCinfo, bhkMultiSphereShapeCinfo::spheres, hkpMultiSphereShape::numSpheres, hkpMultiSphereShape::spheres, kMaxSpheres: GUESS(low); "Cinfo" as in CopyCinfo of the 2013 map
+// bhkMultiSphereShapeCinfo, bhkMultiSphereShapeCinfo::spheres: GUESS(low); "Cinfo" as in CopyCinfo of the 2013 map
 // bhkMultiSphereShape::Unk_2E, bhkMultiSphereShape::Unk_2F: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // bhkMultiSphereShape::CopyCinfo: SYMBOLS(tesv-2013-map); the name the map gives this step on other classes
-// hkpMultiSphereShape::removeReference: SYMBOLS(tesv-2013-map); a function of hkReferencedObject
 #pragma once
 
 #include "bhkShapeCinfo.h"
 
 struct bhkMultiSphereShapeCinfo : bhkShapeCinfo
 {
-    bhkCinfoArray<hkVector4> spheres;  // 08, a centre and a radius each
+    bhkCinfoArray<hkVector4> spheres;  // 08
 };
 static_assert(sizeof(bhkMultiSphereShapeCinfo) == 0x18, "the allocation size the wrapper requests");
 
@@ -27,8 +26,6 @@ public:
 };
 static_assert(sizeof(bhkMultiSphereShape) == 0x28, "bhkMultiSphereShape size");
 
-const std::int32_t kMaxSpheres = 8;
-
 class hkpMultiSphereShape : public hkpSphereRepShape
 {
 public:
@@ -39,9 +36,7 @@ public:
 
     void GetAabbImpl(const hkTransform& a_localToWorld, float a_tolerance, hkAabb& a_out) const override;  // 07
 
-    void removeReference();  // callee at 0xaa2770
-
-    std::int32_t numSpheres;            // 20
-    hkVector4    spheres[kMaxSpheres];  // 30
+    std::int32_t unk20;     // 20
+    hkVector4    unk30[8];  // 30
 };
 static_assert(sizeof(hkpMultiSphereShape) == 0xB0, "the allocation size the wrapper requests");

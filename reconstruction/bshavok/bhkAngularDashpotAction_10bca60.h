@@ -1,11 +1,10 @@
-// Source exposure: mixed (the executable's run-time type information; the pinned image listing; community declarations; 2013 map names; CrashLogger PDB names through the included shared headers).
+// Source exposure: mixed (the executable's run-time type information; the pinned image listing; community declarations; 2013 map names; CrashLogger PDB names and Fallout 4 PDB names, some of them through the included shared headers).
 // Code origin: original reconstruction from the pinned image listing; the form follows bhkRigidBody::Unk_2F and bhkRigidBody::Unk_2E (reconstruction/bshavok/bhkRigidBody_10568d0.cpp)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // bhkAngularDashpotAction, hkpAngularDashpotAction: EXE_RTTI
 // bhkAngularDashpotAction::CopyCinfo: SYMBOLS(tesv-2013-map); the name the map gives this step on other classes
-// CinfoQuaternion, hkpAngularDashpotAction::SetUnk50, hkpAngularDashpotAction::SetUnk54, hkpAngularDashpotAction::SetRotation, bhkAngularDashpotActionCinfo, bhkAngularDashpotActionCinfo::rotation, hkpAngularDashpotAction::rotation, g_identityQuaternion: GUESS(low); "Cinfo" as in CopyCinfo of the 2013 map
+// CinfoQuaternion, hkpAngularDashpotAction::SetUnk50, hkpAngularDashpotAction::SetUnk54, hkpAngularDashpotAction::SetUnk40, bhkAngularDashpotActionCinfo, bhkAngularDashpotActionCinfo::rotation, g_identityQuaternion: GUESS(low); "Cinfo" as in CopyCinfo of the 2013 map
 // CinfoQuaternion::x, CinfoQuaternion::y, CinfoQuaternion::z, CinfoQuaternion::w: GUESS(low)
-// hkpAngularDashpotAction::removeReference: SYMBOLS(tesv-2013-map); a function of hkReferencedObject
 #pragma once
 
 #include "bhkActionCinfo.h"
@@ -59,17 +58,15 @@ public:
     void SetUnk50(float a_value) { unk50 = a_value; }
     void SetUnk54(float a_value) { unk54 = a_value; }
 
-    void SetRotation(float a_x, float a_y, float a_z, float a_w)
+    void SetUnk40(float a_x, float a_y, float a_z, float a_w)
     {
-        _mm_store_ps(rotation.vec.quad, _mm_setr_ps(a_x, a_y, a_z, a_w));  // Havok quaternions are four-float SSE values
+        _mm_store_ps(unk40.vec.quad, _mm_setr_ps(a_x, a_y, a_z, a_w));  // Havok quaternions are four-float SSE values
     }
 
     static void* operator new(std::size_t a_size) { return AllocateHavokObject(a_size); }
     static void operator delete(void* a_object, std::size_t a_size) { FreeHavokObject(a_object, a_size); }
 
-    void removeReference();  // callee at 0xaa2770
-
-    hkQuaternion rotation;  // 40
+    hkQuaternion unk40;     // 40
     float        unk50;     // 50
     float        unk54;     // 54
     float        unk58[2];  // 58

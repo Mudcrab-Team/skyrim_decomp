@@ -1,4 +1,4 @@
-// Source exposure: mixed (the executable's run-time type information; the pinned image listing; community declarations; 2013 map names; CrashLogger PDB names through the included shared headers).
+// Source exposure: mixed (the executable's run-time type information; the pinned image listing; community declarations; 2013 map names; CrashLogger PDB names and Fallout 4 PDB names, some of them through the included shared headers).
 // Code origin: original reconstruction from the pinned image listing; the form follows bhkRigidBody::Unk_2F and bhkRigidBody::Unk_2E (reconstruction/bshavok/bhkRigidBody_10568d0.cpp)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast.json
@@ -23,7 +23,7 @@ inline hkVector4* PrepareStorage(hkArray<hkVector4>& a_array, const hkArray<hkVe
         if (a_array._capacityAndFlags >= 0) {
             hkContainerHeapAllocator::getAllocator().BufFree(a_array._data, (a_array._capacityAndFlags & hkArrayUtil::kCapacityMask) * kElementSize);
         }
-        int numBytes = a_in._size * kElementSize;  // the size is read again after the allocator call
+        int numBytes = a_in._size * kElementSize;
         hkVector4* data = static_cast<hkVector4*>(hkContainerHeapAllocator::getAllocator().BufAlloc(numBytes));
         std::int32_t capacity = numBytes / kElementSize;
         a_array._data = data;
@@ -52,8 +52,8 @@ inline void bhkConvexVerticesShape::CopyCinfo(bhkConvexVerticesShapeCinfo* a_inf
 
     const hkpConvexVerticesShape* hull = GetHavokObject<hkpConvexVerticesShape>(*this);
     if (hull) {
-        hull->GetVertices(a_info->vertices);
-        CopyArray(a_info->planeEquations, hull->GetPlaneEquations());
+        hull->Functionc3abd0(a_info->unk08);
+        CopyArray(a_info->unk18, hull->GetUnk78());
     }
 }
 
@@ -80,10 +80,10 @@ void bhkConvexVerticesShape::Unk_2E(bhkCinfo* a_cinfo)
     AutoMemContext context(kShapeMemoryContext);
 
     bhkConvexVerticesShapeCinfo* info = static_cast<bhkConvexVerticesShapeCinfo*>(a_cinfo);
-    VertexView vertices;
-    vertices.numVertices = info->vertices._size;
-    vertices.stride = static_cast<std::int32_t>(sizeof(hkVector4));
-    vertices.vertices = info->vertices._data;
-    AttachHavokObject(*this, new hkpConvexVerticesShape(vertices, info->planeEquations, info->radius));
+    SpacedVectors vectors;
+    vectors.count = info->unk08._size;
+    vectors.stride = static_cast<std::int32_t>(sizeof(hkVector4));
+    vectors.vectors = info->unk08._data;
+    AttachHavokObject(*this, new hkpConvexVerticesShape(vectors, info->unk18, info->radius));
     Unk_31(info);
 }

@@ -1,11 +1,11 @@
-// Source exposure: mixed (the executable's run-time type information; the pinned image listing; community declarations; 2013 map names; CrashLogger PDB names through the included shared headers).
+// Source exposure: mixed (the executable's run-time type information; the pinned image listing; community declarations; 2013 map names; CrashLogger PDB names and Fallout 4 PDB names, some of them through the included shared headers).
 // Code origin: original reconstruction from the pinned image listing; the form follows bhkRigidBody::Unk_2F and bhkRigidBody::Unk_2E (reconstruction/bshavok/bhkRigidBody_10568d0.cpp)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // bhkSpringAction, hkpSpringAction: EXE_RTTI
 // bhkSpringAction::CopyCinfo: SYMBOLS(tesv-2013-map); the name the map gives this step on other classes
 // bhkSpringActionCinfo: GUESS(low); "Cinfo" as in CopyCinfo of the 2013 map
-// hkpSpringAction::SetPoints, hkpSpringAction::SetUnk70, hkpSpringAction::SetUnk74, hkpSpringAction::SetUnk78: GUESS(low)
-// hkpSpringAction::removeReference: SYMBOLS(tesv-2013-map); a function of hkReferencedObject
+// hkpSpringAction::Functionba3510: GUESS(low)
+// hkpSpringAction::SetUnk70, hkpSpringAction::SetUnk74, hkpSpringAction::SetUnk78: GUESS(low)
 #pragma once
 
 #include "bhkActionCinfo.h"
@@ -42,7 +42,7 @@ class hkpSpringAction : public hkpBinaryAction
 public:
     hkpSpringAction(hkpRigidBody* a_bodyA, hkpRigidBody* a_bodyB, std::uint64_t a_userData);  // callee at 0xba3420
 
-    void SetPoints(const hkVector4& a_pointA, const hkVector4& a_pointB);  // callee at 0xba3510
+    void Functionba3510(const hkVector4& a_arg1, const hkVector4& a_arg2);  // callee at 0xba3510
 
     void SetUnk70(float a_value) { unk70 = a_value; }
     void SetUnk74(float a_value) { unk74 = a_value; }
@@ -50,8 +50,6 @@ public:
 
     static void* operator new(std::size_t a_size) { return AllocateHavokObject(a_size); }
     static void operator delete(void* a_object, std::size_t a_size) { FreeHavokObject(a_object, a_size); }
-
-    void removeReference();  // callee at 0xaa2770
 
     float     unk40[4];  // 40
     hkVector4 unk50;     // 50

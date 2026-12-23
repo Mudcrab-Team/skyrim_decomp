@@ -1,4 +1,4 @@
-// Source exposure: mixed (the executable's run-time type information; the pinned image listing; community declarations; 2013 map names; CrashLogger PDB names through the included shared headers).
+// Source exposure: mixed (the executable's run-time type information; the pinned image listing; community declarations; 2013 map names; CrashLogger PDB names and Fallout 4 PDB names, some of them through the included shared headers).
 // Code origin: original reconstruction from the pinned image listing; the form follows bhkRigidBody::Unk_2F and bhkRigidBody::Unk_2E (reconstruction/bshavok/bhkRigidBody_10568d0.cpp)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast.json
@@ -16,7 +16,7 @@
 inline const hkQuaternion& GetRotation(const bhkAngularDashpotAction& a_wrapper)
 {
     const hkpAngularDashpotAction* dashpot = GetHavokObject<hkpAngularDashpotAction>(a_wrapper);
-    return dashpot ? dashpot->rotation : g_identityQuaternion;
+    return dashpot ? dashpot->unk40 : g_identityQuaternion;
 }
 
 // The value at 50 of the Havok dashpot, or zero without one.
@@ -68,7 +68,7 @@ void bhkAngularDashpotAction::Unk_2E(bhkCinfo* a_cinfo)
     hkpAngularDashpotAction* dashpot = new hkpAngularDashpotAction(info->bodyA, info->bodyB, 0);
     dashpot->SetUnk50(info->unk30);
     dashpot->SetUnk54(info->unk34);
-    dashpot->SetRotation(info->rotation.x, info->rotation.y, info->rotation.z, info->rotation.w);
+    dashpot->SetUnk40(info->rotation.x, info->rotation.y, info->rotation.z, info->rotation.w);
     AttachHavokObject(*this, dashpot);
     Unk_31(info);
 }

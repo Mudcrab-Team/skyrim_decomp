@@ -1,4 +1,4 @@
-// Source exposure: mixed (the executable's run-time type information; the pinned image listing; community declarations; 2013 map names; CrashLogger PDB names through the included shared headers).
+// Source exposure: mixed (the executable's run-time type information; the pinned image listing; community declarations; 2013 map names; CrashLogger PDB names and Fallout 4 PDB names, some of them through the included shared headers).
 // Code origin: original reconstruction from the pinned image listing; the form follows hkConstraintCinfo::SaveBinary (reconstruction/bshavok/hkConstraintCinfo_1091180.cpp) and the CreateConstraintData functions of the same classes
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast.json
@@ -19,14 +19,14 @@ void hkPointToPathConstraintCinfo::CloneConstraintData(hkpConstraintData* a_data
     }
     data->SetUnk38(source->unk38);
     data->unk3C = source->unk3C;
-    data->transformA = source->transformA;
-    data->transformB = source->transformB;
+    data->unk40 = source->unk40;
+    data->unk80 = source->unk80;
 
     const float scale = a_cloning.scaleX;
     if (scale != 1.0f) {
         const VectorFactor factor(scale);
-        Scale(data->transformA.origin, factor);
-        Scale(data->transformB.origin, factor);
+        Scale(data->unk40.origin, factor);
+        Scale(data->unk80.origin, factor);
     }
     hkConstraintCinfo::CloneConstraintData(data, a_cloning);
 }

@@ -1,4 +1,4 @@
-// Source exposure: mixed (the executable's run-time type information; the pinned image listing; community declarations; 2013 map names; CrashLogger PDB names through the included shared headers).
+// Source exposure: mixed (the executable's run-time type information; the pinned image listing; community declarations; 2013 map names; CrashLogger PDB names and Fallout 4 PDB names, some of them through the included shared headers).
 // Code origin: original reconstruction from the pinned image listing; the form follows bhkRigidBody::Unk_2F and bhkRigidBody::Unk_2E (reconstruction/bshavok/bhkRigidBody_10568d0.cpp)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast.json
@@ -16,7 +16,7 @@
 inline const hkpConvexShape* GetChildShape(const bhkConvexTranslateShape& a_wrapper)
 {
     const hkpConvexTranslateShape* shape = GetHavokObject<hkpConvexTranslateShape>(a_wrapper);
-    return shape ? static_cast<const hkpConvexShape*>(shape->childShape.childShape) : nullptr;
+    return shape ? static_cast<const hkpConvexShape*>(shape->unk28.childShape) : nullptr;
 }
 
 // Copies the settings of the Havok shape; without one there is no child and the translation is zero.
@@ -26,7 +26,7 @@ inline void bhkConvexTranslateShape::CopyCinfo(bhkConvexTranslateShapeCinfo* a_i
     a_info->childShape = GetChildShape(*this);
 
     const hkpConvexTranslateShape* shape = GetHavokObject<hkpConvexTranslateShape>(*this);
-    CopyVector(a_info->translation, shape ? shape->translation : g_zeroVector);
+    CopyVector(a_info->translation, shape ? shape->unk40 : g_zeroVector);
 }
 
 // Returns the moved convex shape settings, created on first use.
@@ -52,7 +52,7 @@ void bhkConvexTranslateShape::Unk_2E(bhkCinfo* a_cinfo)
     AutoMemContext context(kShapeMemoryContext);
 
     bhkConvexTranslateShapeCinfo* info = static_cast<bhkConvexTranslateShapeCinfo*>(a_cinfo);
-    AttachHavokObject(*this, new hkpConvexTranslateShape(info->childShape, info->translation, kReferenceChild));
+    AttachHavokObject(*this, new hkpConvexTranslateShape(info->childShape, info->translation, kConvexTransformArgument));
     Unk_31(info);
     TakeChildValue(*this, GetChildShape(*this));
 }
