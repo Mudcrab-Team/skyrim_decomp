@@ -67,10 +67,11 @@ class PlanTests(unittest.TestCase):
 
     def test_library_classes_are_planned_like_the_games_own(self):
         folders = {'hkpWorld': 'bshavok', 'hkbNode': 'bshavok', 'hkaiPath': 'bshavok', 'hkArray': 'bshavok',
+                   'hkp3AxisSweep': 'bshavok',
                    'GFxLoader': 'thirdparty/scaleform', 'GASObject': 'thirdparty/scaleform'}
         for name, folder in folders.items():
-            area = 'havok' if name.startswith('hk') else 'scaleform'
-            self.assertEqual(ep.area_for(name), area, name)
+            self.assertEqual(ep.area_for(name), folder, name)
+            area = 'havok' if name.startswith('hk') else 'scaleform'  # the function table's own label
             self.assertIsNone(ep.table_eligibility(row(1, name), {name: cls([], area=area)}, set()), name)
             self.assertEqual(ep.unit_paths.unit_dir(name), folder, name)
 
