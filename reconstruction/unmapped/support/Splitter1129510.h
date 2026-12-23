@@ -1,0 +1,45 @@
+// Source exposure: binary-analysis (the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing; names as labelled below.
+// SPDX-License-Identifier: CC0-1.0
+// Array1129510, Object1129510, Splitter1129510, data, size, unk0C, memSizeAndRefCount, unk10, unk18, unk20, unk30: GUESS(low) STANDIN
+#pragma once
+
+#include <cstdint>
+
+struct Array1129510
+{
+    Array1129510() :
+        data(nullptr),
+        size(0)
+    {
+    }
+
+    void* data;          // 00
+    std::int32_t size;   // 08
+    std::int32_t unk0C;  // 0C
+};
+
+class Object1129510
+{
+public:
+    Object1129510() :
+        memSizeAndRefCount(0x1FFFF)
+    {
+    }
+
+    virtual ~Object1129510();
+
+    std::uint32_t memSizeAndRefCount;  // 08
+};
+
+class Splitter1129510 : public Object1129510
+{
+public:
+    Splitter1129510();
+    virtual ~Splitter1129510();
+
+    void* unk10;         // 10
+    void* unk18;         // 18
+    Array1129510 unk20;  // 20
+    Array1129510 unk30;  // 30
+};
