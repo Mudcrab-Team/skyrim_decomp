@@ -223,6 +223,7 @@ BSImagespaceShaderISDownsampleIgnoreBrightestCS::BSImagespaceShaderISDownsampleI
 }
 
 // The IBLensFlares pass.
+// NOTE: original quirk: it reserves room for seventeen constant names and adds fifteen.
 BSImagespaceShaderISIBLensFlares::BSImagespaceShaderISIBLensFlares() :
     BSImagespaceShader(kISIBLensFlaresShaderName)
 {

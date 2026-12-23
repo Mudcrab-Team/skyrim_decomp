@@ -9,10 +9,11 @@
 // BSTArray, BSTArrayBase, BSTArrayHeapAllocator, BSTArrayAllocatorFunctor: EXE_RTTI
 // Add, AddUninitialized, QBuffer, QAllocSize: SIBLING(fo4-private@1b765c70, author-permission)
 // IAllocatorFunctor, Allocate, Reallocate, Deallocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiTPrimitiveArray, effectTextures, Unk_00: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiTPrimitiveArray, effectTextures, Unk_00, unk09, unk88, unk130, unk1A0: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SetSize: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); the name of the same step of NiTArray there
 // fxpFilename, active, name, originalShaderName, vsConstantNames, psConstantNames, samplerNames, uavNames, computeShader, isComputeShader: CRASHLOGGER_PDB(59818@2026.10.24)
 // data, pBuffer, iAllocSize, iSize, pAllocator, QSize, Reserve, Larger, kNotFound, CreateShaders, SetInput: GUESS(low)
+// unk08, unk10, unk20, unk58, unk134: GUESS(low)
 // BSImagespaceShaderAlphaBlend, BSImagespaceShaderApplyReflections, BSImagespaceShaderDoubleVision, BSImagespaceShaderRadialBlur, BSImagespaceShaderRadialBlurHigh, BSImagespaceShaderRadialBlurMedium, BSImagespaceShaderReflectionsDebugSpecMask, BSImagespaceShaderReflectionsRayTracing: EXE_RTTI
 // BSImagespaceShaderRefraction, BSImagespaceShaderVolumetricLighting, BSImagespaceShaderWaterBlendHeightmaps, BSImagespaceShaderWaterFlow, BSImagespaceShaderWorldMap, BSImagespaceShaderWorldMapNoSkyBlur: EXE_RTTI
 // kDepthTexture, kMagnitudeConstant, kScaleConstant, kTimeConstant, kColorConstant, kISAlphaBlendShaderName, kAlphaBlendClassName, kColor1Constant: GUESS(low) STANDIN
@@ -301,140 +302,140 @@ public:
 };
 
 // Names of shaders, shader files, constants, textures and outputs that the passes refer to.
-extern const char kDepthTexture[];
-extern const char kMagnitudeConstant[];
-extern const char kScaleConstant[];
-extern const char kTimeConstant[];
-extern const char kColorConstant[];
-extern const char kISAlphaBlendShaderName[];
-extern const char kAlphaBlendClassName[];
-extern const char kColor1Constant[];
-extern const char kColor2Constant[];
-extern const char kColor3Constant[];
-extern const char kColor4Constant[];
-extern const char kColor5Constant[];
-extern const char kColor6Constant[];
-extern const char kColor7Constant[];
-extern const char kColor8Constant[];
-extern const char kColor9Constant[];
-extern const char kColor10Constant[];
-extern const char kColor11Constant[];
-extern const char kColor12Constant[];
-extern const char kColor13Constant[];
-extern const char kColor14Constant[];
-extern const char kColor15Constant[];
-extern const char kTintMask0Texture[];
-extern const char kTintMask1Texture[];
-extern const char kTintMask2Texture[];
-extern const char kTintMask3Texture[];
-extern const char kTintMask4Texture[];
-extern const char kTintMask5Texture[];
-extern const char kTintMask6Texture[];
-extern const char kTintMask7Texture[];
-extern const char kTintMask8Texture[];
-extern const char kTintMask9Texture[];
-extern const char kTintMask10Texture[];
-extern const char kTintMask11Texture[];
-extern const char kTintMask12Texture[];
-extern const char kTintMask13Texture[];
-extern const char kTintMask14Texture[];
-extern const char kTintMask15Texture[];
-extern const char kISBlurShaderName[];
-extern const char kBlurScaleConstant[];
-extern const char kBlurOffsetsConstant[];
-extern const char kBlurOffsets1Constant[];
-extern const char kBlurOffsets2Constant[];
-extern const char kImageTexture[];
-extern const char kBlurOffsets3Constant[];
-extern const char kBlurOffsets4Constant[];
-extern const char kBlurOffsets5Constant[];
-extern const char kBlurOffsets6Constant[];
-extern const char kBlurOffsets7Constant[];
-extern const char kBlurOffsets8Constant[];
-extern const char kBlurOffsets9Constant[];
-extern const char kBlurOffsets10Constant[];
-extern const char kBlurOffsets11Constant[];
-extern const char kBlurOffsets12Constant[];
-extern const char kBlurOffsets13Constant[];
-extern const char kBlurOffsets14Constant[];
-extern const char kBlurBrightPassConstant[];
-extern const char kAvgLumTexture[];
-extern const char kISDoubleVisionShaderName[];
-extern const char kDoubleVisionClassName[];
-extern const char kBlurParamsConstant[];
-extern const char kDoubleVisParamsConstant[];
-extern const char kSrc0Texture[];
-extern const char kSrc1Texture[];
-extern const char kTintConstant[];
-extern const char kTexelSizeConstant[];
-extern const char kISWorldMapShaderName[];
-extern const char kWorldMapClassName[];
-extern const char kCameraParamsConstant[];
-extern const char kDepthParamsConstant[];
-extern const char kISWorldMapNoSkyBlurShaderName[];
-extern const char kWorldMapNoSkyBlurClassName[];
-extern const char kISRadialBlurShaderName[];
-extern const char kRadialBlurClassName[];
-extern const char kParamsConstant[];
-extern const char kCenterConstant[];
-extern const char kISRadialBlurMediumShaderName[];
-extern const char kRadialBlurMediumClassName[];
-extern const char kISRadialBlurHighShaderName[];
-extern const char kRadialBlurHighClassName[];
-extern const char kISRefractionShaderName[];
-extern const char kRefractionClassName[];
-extern const char kISWaterDisplacementShaderName[];
-extern const char kBlendAmountConstant[];
-extern const char kTextureOffsetConstant[];
-extern const char kFDampConstant[];
-extern const char kRainVarsConstant[];
-extern const char kWadingVarsConstant[];
-extern const char kISWaterBlendHeightmapsShaderName[];
-extern const char kWaterBlendHeightmapsClassName[];
-extern const char kHeightMap01Texture[];
-extern const char kHeightMap02Texture[];
-extern const char kISVolumetricLightingShaderName[];
-extern const char kImageSpaceShaderVolumetricLightingClassName[];
-extern const char kViewProjConstant[];
-extern const char kViewProj1Constant[];
-extern const char kViewProj2Constant[];
-extern const char kViewProj3Constant[];
-extern const char kInvViewProjConstant[];
-extern const char kInvViewProj1Constant[];
-extern const char kInvViewProj2Constant[];
-extern const char kInvViewProj3Constant[];
-extern const char kShadowSampleParamConstant[];
-extern const char kShadowMapProjConstant[];
-extern const char kShadowMapProj1Constant[];
-extern const char kShadowMapProj2Constant[];
-extern const char kShadowMapProj3Constant[];
-extern const char kShadowMapProj4Constant[];
-extern const char kShadowMapProj5Constant[];
-extern const char kLightColorIntensityConstant[];
-extern const char kShadowMapTexture[];
-extern const char kISWaterFlowShaderName[];
-extern const char kWaterFlowClassName[];
-extern const char kCellOffsetConstant[];
-extern const char kLastCenterConstant[];
-extern const char kRadiusConstant[];
-extern const char kStrengthConstant[];
-extern const char kFalloffConstant[];
-extern const char kFlowVectorConstant[];
-extern const char kFlowmapTexture[];
-extern const char kApplyReflectionsShaderName[];
-extern const char kApplyReflectionsClassName[];
-extern const char kISApplyReflectionsShaderName[];
-extern const char kSSRParamsConstant[];
-extern const char kSSRSourceTexture[];
-extern const char kWaterMaskTexture[];
-extern const char kMainBufferTexture[];
-extern const char kReflectionsRayTracingShaderName[];
-extern const char kReflectionsRayTracingClassName[];
-extern const char kISReflectionsRayTracingShaderName[];
-extern const char kDefaultNormalConstant[];
-extern const char kNormalSamplerTexture[];
-extern const char kColorSamplerTexture[];
-extern const char kDepthSamplerTexture[];
-extern const char kAlphaSamplerTexture[];
-extern const char kReflectionsDebugSpecMaskShaderName[];
-extern const char kReflectionsDebugSpecMaskClassName[];
+extern const char kDepthTexture[];  // data at 0x17f0bd8
+extern const char kMagnitudeConstant[];  // data at 0x18ac548
+extern const char kScaleConstant[];  // data at 0x1906cfc
+extern const char kTimeConstant[];  // data at 0x1a2a5bc
+extern const char kColorConstant[];  // data at 0x1a2d4bc
+extern const char kISAlphaBlendShaderName[];  // data at 0x1b32a50
+extern const char kAlphaBlendClassName[];  // data at 0x1b32a60
+extern const char kColor1Constant[];  // data at 0x1b32a80
+extern const char kColor2Constant[];  // data at 0x1b32a90
+extern const char kColor3Constant[];  // data at 0x1b32aa0
+extern const char kColor4Constant[];  // data at 0x1b32ab0
+extern const char kColor5Constant[];  // data at 0x1b32ac0
+extern const char kColor6Constant[];  // data at 0x1b32ad0
+extern const char kColor7Constant[];  // data at 0x1b32ae0
+extern const char kColor8Constant[];  // data at 0x1b32af0
+extern const char kColor9Constant[];  // data at 0x1b32b00
+extern const char kColor10Constant[];  // data at 0x1b32b10
+extern const char kColor11Constant[];  // data at 0x1b32b20
+extern const char kColor12Constant[];  // data at 0x1b32b30
+extern const char kColor13Constant[];  // data at 0x1b32b40
+extern const char kColor14Constant[];  // data at 0x1b32b50
+extern const char kColor15Constant[];  // data at 0x1b32b60
+extern const char kTintMask0Texture[];  // data at 0x1b32b70
+extern const char kTintMask1Texture[];  // data at 0x1b32b80
+extern const char kTintMask2Texture[];  // data at 0x1b32b90
+extern const char kTintMask3Texture[];  // data at 0x1b32ba0
+extern const char kTintMask4Texture[];  // data at 0x1b32bb0
+extern const char kTintMask5Texture[];  // data at 0x1b32bc0
+extern const char kTintMask6Texture[];  // data at 0x1b32bd0
+extern const char kTintMask7Texture[];  // data at 0x1b32be0
+extern const char kTintMask8Texture[];  // data at 0x1b32bf0
+extern const char kTintMask9Texture[];  // data at 0x1b32c00
+extern const char kTintMask10Texture[];  // data at 0x1b32c10
+extern const char kTintMask11Texture[];  // data at 0x1b32c20
+extern const char kTintMask12Texture[];  // data at 0x1b32c30
+extern const char kTintMask13Texture[];  // data at 0x1b32c40
+extern const char kTintMask14Texture[];  // data at 0x1b32c50
+extern const char kTintMask15Texture[];  // data at 0x1b32c60
+extern const char kISBlurShaderName[];  // data at 0x1b32d90
+extern const char kBlurScaleConstant[];  // data at 0x1b32d98
+extern const char kBlurOffsetsConstant[];  // data at 0x1b32da8
+extern const char kBlurOffsets1Constant[];  // data at 0x1b32db8
+extern const char kBlurOffsets2Constant[];  // data at 0x1b32dc8
+extern const char kImageTexture[];  // data at 0x1b32dd8
+extern const char kBlurOffsets3Constant[];  // data at 0x1b32f18
+extern const char kBlurOffsets4Constant[];  // data at 0x1b32f28
+extern const char kBlurOffsets5Constant[];  // data at 0x1b33058
+extern const char kBlurOffsets6Constant[];  // data at 0x1b33068
+extern const char kBlurOffsets7Constant[];  // data at 0x1b33198
+extern const char kBlurOffsets8Constant[];  // data at 0x1b331a8
+extern const char kBlurOffsets9Constant[];  // data at 0x1b332f0
+extern const char kBlurOffsets10Constant[];  // data at 0x1b33300
+extern const char kBlurOffsets11Constant[];  // data at 0x1b33448
+extern const char kBlurOffsets12Constant[];  // data at 0x1b33458
+extern const char kBlurOffsets13Constant[];  // data at 0x1b33598
+extern const char kBlurOffsets14Constant[];  // data at 0x1b335a8
+extern const char kBlurBrightPassConstant[];  // data at 0x1b33f50
+extern const char kAvgLumTexture[];  // data at 0x1b33f60
+extern const char kISDoubleVisionShaderName[];  // data at 0x1b357a0
+extern const char kDoubleVisionClassName[];  // data at 0x1b357b0
+extern const char kBlurParamsConstant[];  // data at 0x1b357d0
+extern const char kDoubleVisParamsConstant[];  // data at 0x1b357e0
+extern const char kSrc0Texture[];  // data at 0x1b357f0
+extern const char kSrc1Texture[];  // data at 0x1b357f8
+extern const char kTintConstant[];  // data at 0x1b3657c
+extern const char kTexelSizeConstant[];  // data at 0x1b36828
+extern const char kISWorldMapShaderName[];  // data at 0x1b36a68
+extern const char kWorldMapClassName[];  // data at 0x1b36a78
+extern const char kCameraParamsConstant[];  // data at 0x1b36a98
+extern const char kDepthParamsConstant[];  // data at 0x1b36aa8
+extern const char kISWorldMapNoSkyBlurShaderName[];  // data at 0x1b36bc8
+extern const char kWorldMapNoSkyBlurClassName[];  // data at 0x1b36be0
+extern const char kISRadialBlurShaderName[];  // data at 0x1b37030
+extern const char kRadialBlurClassName[];  // data at 0x1b37040
+extern const char kParamsConstant[];  // data at 0x1b37060
+extern const char kCenterConstant[];  // data at 0x1b37068
+extern const char kISRadialBlurMediumShaderName[];  // data at 0x1b37180
+extern const char kRadialBlurMediumClassName[];  // data at 0x1b37198
+extern const char kISRadialBlurHighShaderName[];  // data at 0x1b372c0
+extern const char kRadialBlurHighClassName[];  // data at 0x1b372d8
+extern const char kISRefractionShaderName[];  // data at 0x1b37400
+extern const char kRefractionClassName[];  // data at 0x1b37410
+extern const char kISWaterDisplacementShaderName[];  // data at 0x1b37580
+extern const char kBlendAmountConstant[];  // data at 0x1b376f0
+extern const char kTextureOffsetConstant[];  // data at 0x1b37700
+extern const char kFDampConstant[];  // data at 0x1b37710
+extern const char kRainVarsConstant[];  // data at 0x1b37718
+extern const char kWadingVarsConstant[];  // data at 0x1b37728
+extern const char kISWaterBlendHeightmapsShaderName[];  // data at 0x1b37de0
+extern const char kWaterBlendHeightmapsClassName[];  // data at 0x1b37df8
+extern const char kHeightMap01Texture[];  // data at 0x1b37e18
+extern const char kHeightMap02Texture[];  // data at 0x1b37e28
+extern const char kISVolumetricLightingShaderName[];  // data at 0x1b381f8
+extern const char kImageSpaceShaderVolumetricLightingClassName[];  // data at 0x1b38210
+extern const char kViewProjConstant[];  // data at 0x1b38238
+extern const char kViewProj1Constant[];  // data at 0x1b38248
+extern const char kViewProj2Constant[];  // data at 0x1b38258
+extern const char kViewProj3Constant[];  // data at 0x1b38268
+extern const char kInvViewProjConstant[];  // data at 0x1b38278
+extern const char kInvViewProj1Constant[];  // data at 0x1b38288
+extern const char kInvViewProj2Constant[];  // data at 0x1b382a0
+extern const char kInvViewProj3Constant[];  // data at 0x1b382b8
+extern const char kShadowSampleParamConstant[];  // data at 0x1b382d0
+extern const char kShadowMapProjConstant[];  // data at 0x1b382e8
+extern const char kShadowMapProj1Constant[];  // data at 0x1b382f8
+extern const char kShadowMapProj2Constant[];  // data at 0x1b38310
+extern const char kShadowMapProj3Constant[];  // data at 0x1b38328
+extern const char kShadowMapProj4Constant[];  // data at 0x1b38340
+extern const char kShadowMapProj5Constant[];  // data at 0x1b38358
+extern const char kLightColorIntensityConstant[];  // data at 0x1b38370
+extern const char kShadowMapTexture[];  // data at 0x1b38388
+extern const char kISWaterFlowShaderName[];  // data at 0x1b38498
+extern const char kWaterFlowClassName[];  // data at 0x1b384a8
+extern const char kCellOffsetConstant[];  // data at 0x1b384c8
+extern const char kLastCenterConstant[];  // data at 0x1b384d8
+extern const char kRadiusConstant[];  // data at 0x1b384e4
+extern const char kStrengthConstant[];  // data at 0x1b384f0
+extern const char kFalloffConstant[];  // data at 0x1b38500
+extern const char kFlowVectorConstant[];  // data at 0x1b38508
+extern const char kFlowmapTexture[];  // data at 0x1b38518
+extern const char kApplyReflectionsShaderName[];  // data at 0x1b38638
+extern const char kApplyReflectionsClassName[];  // data at 0x1b38650
+extern const char kISApplyReflectionsShaderName[];  // data at 0x1b38678
+extern const char kSSRParamsConstant[];  // data at 0x1b38690
+extern const char kSSRSourceTexture[];  // data at 0x1b386a0
+extern const char kWaterMaskTexture[];  // data at 0x1b386b0
+extern const char kMainBufferTexture[];  // data at 0x1b386c0
+extern const char kReflectionsRayTracingShaderName[];  // data at 0x1b3af40
+extern const char kReflectionsRayTracingClassName[];  // data at 0x1b3af58
+extern const char kISReflectionsRayTracingShaderName[];  // data at 0x1b3af80
+extern const char kDefaultNormalConstant[];  // data at 0x1b3af98
+extern const char kNormalSamplerTexture[];  // data at 0x1b3afa8
+extern const char kColorSamplerTexture[];  // data at 0x1b3afb8
+extern const char kDepthSamplerTexture[];  // data at 0x1b3afc8
+extern const char kAlphaSamplerTexture[];  // data at 0x1b3afd8
+extern const char kReflectionsDebugSpecMaskShaderName[];  // data at 0x1b3b0e8
+extern const char kReflectionsDebugSpecMaskClassName[];  // data at 0x1b3b108

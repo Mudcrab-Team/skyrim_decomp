@@ -40,6 +40,7 @@ template <class T>
 class CreatorTable : public InlineScatterTable_3255b0<ObjectCreator<T>, 64>
 {
 public:
+    // An empty table. The original clears the whole object first and then sets the fields one by one.
     CreatorTable()
     {
         std::memset(this, 0, sizeof(*this));

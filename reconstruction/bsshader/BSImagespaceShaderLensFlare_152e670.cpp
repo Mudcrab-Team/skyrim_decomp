@@ -9,7 +9,7 @@
 // Adapted bodies: none in this file; BSTArray::Add is in the shared header (see there).
 #include "BSImagespaceShaderLensFlare_152e670.h"
 
-// The lens flare pass.
+// The LensFlare pass.
 BSImagespaceShaderLensFlare::BSImagespaceShaderLensFlare() :
     BSImagespaceShader(kLensFlareShaderName), unk288(nullptr), unk290(true)
 {
@@ -34,7 +34,7 @@ BSImagespaceShaderLensFlare::BSImagespaceShaderLensFlare() :
     CreateShaders();
 }
 
-// The pass that measures which lens flare lights are hidden. It reads the depth of sixteen light positions.
+// The LensFlareVisibility pass. It names sixteen light positions and one depth texture.
 BSImagespaceShaderLensFlareVisibility::BSImagespaceShaderLensFlareVisibility() :
     BSImagespaceShader(kLensFlareVisibilityShaderName)
 {

@@ -111,56 +111,56 @@ public:
 };
 
 // Names of shaders, shader files, constants, textures and outputs that only these passes refer to.
-extern const char kFlagsConstant[];
-extern const char kMaskTexture[];
-extern const char kISDepthOfFieldShaderName[];
-extern const char kDepthOfFieldClassName[];
-extern const char kInvScreenResConstant[];
-extern const char kParamsLowerCaseConstant[];
-extern const char kParams2Constant[];
-extern const char kParams3Constant[];
-extern const char kBlurredTexture[];
-extern const char kAvgDepthTexture[];
-extern const char kISDepthOfFieldFoggedShaderName[];
-extern const char kDepthOfFieldFoggedClassName[];
-extern const char kParams4Constant[];
-extern const char kParams5Constant[];
-extern const char kISDepthOfFieldMaskedFoggedShaderName[];
-extern const char kDepthOfFieldMaskedFoggedClassName[];
-extern const char kParams6Constant[];
-extern const char kParams7Constant[];
-extern const char kISDistantBlurShaderName[];
-extern const char kDistantBlurClassName[];
-extern const char kISDistantBlurFoggedShaderName[];
-extern const char kDistantBlurFoggedClassName[];
-extern const char kISDistantBlurMaskedFoggedShaderName[];
-extern const char kDistantBlurMaskedFoggedClassName[];
-extern const char kISHDRDownSample4ShaderName[];
-extern const char kHDRDownSample4ClassName[];
-extern const char kISHDRShaderName[];
-extern const char kISHDRDownSample16LumShaderName[];
-extern const char kHDRDownSample16LumClassName[];
-extern const char kBlurOffsets15Constant[];
-extern const char kISHDRDownSample4RGB2LumShaderName[];
-extern const char kHDRDownSample4RGB2LumClassName[];
-extern const char kISHDRDownSample16ShaderName[];
-extern const char kHDRDownSample16ClassName[];
-extern const char kISHDRDownSample4LumClampShaderName[];
-extern const char kHDRDownSample4LumClampClassName[];
-extern const char kParamConstant[];
-extern const char kISHDRDownSample16LumClampShaderName[];
-extern const char kHDRDownSample16LumClampClassName[];
-extern const char kISHDRDownSample4LightAdaptShaderName[];
-extern const char kHDRDownSample4LightAdaptClassName[];
-extern const char kTimingDataConstant[];
-extern const char kAdaptTexture[];
-extern const char kISHDRDownSample16LightAdaptShaderName[];
-extern const char kHDRDownSample16LightAdaptClassName[];
-extern const char kISHDRTonemapBlendCinematicShaderName[];
-extern const char kHDRTonemapBlendCinematicClassName[];
-extern const char kCinematicConstant[];
-extern const char kBlendTexture[];
-extern const char kAvgTexture[];
-extern const char kISHDRTonemapBlendCinematicFadeShaderName[];
-extern const char kHDRTonemapBlendCinematicFadeClassName[];
-extern const char kFadeConstant[];
+extern const char kFlagsConstant[];  // data at 0x18453d0
+extern const char kMaskTexture[];  // data at 0x1a2cb74
+extern const char kISDepthOfFieldShaderName[];  // data at 0x1b34fa8
+extern const char kDepthOfFieldClassName[];  // data at 0x1b34fb8
+extern const char kInvScreenResConstant[];  // data at 0x1b34fd8
+extern const char kParamsLowerCaseConstant[];  // data at 0x1b34fe8
+extern const char kParams2Constant[];  // data at 0x1b34ff0
+extern const char kParams3Constant[];  // data at 0x1b34ff8
+extern const char kBlurredTexture[];  // data at 0x1b35000
+extern const char kAvgDepthTexture[];  // data at 0x1b35008
+extern const char kISDepthOfFieldFoggedShaderName[];  // data at 0x1b35118
+extern const char kDepthOfFieldFoggedClassName[];  // data at 0x1b35130
+extern const char kParams4Constant[];  // data at 0x1b35158
+extern const char kParams5Constant[];  // data at 0x1b35160
+extern const char kISDepthOfFieldMaskedFoggedShaderName[];  // data at 0x1b35270
+extern const char kDepthOfFieldMaskedFoggedClassName[];  // data at 0x1b35290
+extern const char kParams6Constant[];  // data at 0x1b352c0
+extern const char kParams7Constant[];  // data at 0x1b352c8
+extern const char kISDistantBlurShaderName[];  // data at 0x1b353d8
+extern const char kDistantBlurClassName[];  // data at 0x1b353e8
+extern const char kISDistantBlurFoggedShaderName[];  // data at 0x1b35510
+extern const char kDistantBlurFoggedClassName[];  // data at 0x1b35528
+extern const char kISDistantBlurMaskedFoggedShaderName[];  // data at 0x1b35650
+extern const char kDistantBlurMaskedFoggedClassName[];  // data at 0x1b35670
+extern const char kISHDRDownSample4ShaderName[];  // data at 0x1b35a68
+extern const char kHDRDownSample4ClassName[];  // data at 0x1b35a80
+extern const char kISHDRShaderName[];  // data at 0x1b35aa4
+extern const char kISHDRDownSample16LumShaderName[];  // data at 0x1b35bc0
+extern const char kHDRDownSample16LumClassName[];  // data at 0x1b35bd8
+extern const char kBlurOffsets15Constant[];  // data at 0x1b35c00
+extern const char kISHDRDownSample4RGB2LumShaderName[];  // data at 0x1b35d18
+extern const char kHDRDownSample4RGB2LumClassName[];  // data at 0x1b35d30
+extern const char kISHDRDownSample16ShaderName[];  // data at 0x1b35e60
+extern const char kHDRDownSample16ClassName[];  // data at 0x1b35e78
+extern const char kISHDRDownSample4LumClampShaderName[];  // data at 0x1b35fa0
+extern const char kHDRDownSample4LumClampClassName[];  // data at 0x1b35fc0
+extern const char kParamConstant[];  // data at 0x1b35fec
+extern const char kISHDRDownSample16LumClampShaderName[];  // data at 0x1b36108
+extern const char kHDRDownSample16LumClampClassName[];  // data at 0x1b36128
+extern const char kISHDRDownSample4LightAdaptShaderName[];  // data at 0x1b36258
+extern const char kHDRDownSample4LightAdaptClassName[];  // data at 0x1b36278
+extern const char kTimingDataConstant[];  // data at 0x1b362a8
+extern const char kAdaptTexture[];  // data at 0x1b362b4
+extern const char kISHDRDownSample16LightAdaptShaderName[];  // data at 0x1b363d0
+extern const char kHDRDownSample16LightAdaptClassName[];  // data at 0x1b363f0
+extern const char kISHDRTonemapBlendCinematicShaderName[];  // data at 0x1b36520
+extern const char kHDRTonemapBlendCinematicClassName[];  // data at 0x1b36540
+extern const char kCinematicConstant[];  // data at 0x1b36570
+extern const char kBlendTexture[];  // data at 0x1b36584
+extern const char kAvgTexture[];  // data at 0x1b3658c
+extern const char kISHDRTonemapBlendCinematicFadeShaderName[];  // data at 0x1b36698
+extern const char kHDRTonemapBlendCinematicFadeClassName[];  // data at 0x1b366b8
+extern const char kFadeConstant[];  // data at 0x1b366e8

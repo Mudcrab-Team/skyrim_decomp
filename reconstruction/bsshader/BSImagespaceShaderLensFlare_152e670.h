@@ -1,10 +1,10 @@
 // Source exposure: mixed (the executable's run-time type information; the pinned image listing; sibling body through a matched unit; community headers; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// ImageSpaceTexture, texture, isAcquired, unk0C: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiSourceTexture, renderTarget, filterMode, clampMode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ImageSpaceTexture: EXE_RTTI
+// NiSourceTexture, texture, isAcquired, unk0C, renderTarget, filterMode, clampMode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SetRenderTarget, SetFilterMode, SetClampMode: GUESS(low) STANDIN
-// shaderParam, unk228, unk248, unk268, unk288, unk290, unk1A8, unk1C8, SetInput: GUESS(low)
+// shaderParam, unk228, unk248, unk268, unk288, unk290, unk1A8, unk1C8: GUESS(low)
 // BSImagespaceShaderLensFlare, BSImagespaceShaderLensFlareVisibility: EXE_RTTI
 // kLensFlareShaderName, kLensFlareClassName, kUVConstant, kScreenSpaceLightPosPositionScaleConstant, kVisScaleConstant, kLightIndexConstant, kGlobalIntensityConstant, kLensFlareSamplerTexture: GUESS(low) STANDIN
 // kVisSamplerTexture, kLensFlareVisibilityShaderName, kBGSLensFlareVisibilityPassClassName, kScreenSpaceLightPosConstant, kScreenSpaceLightPos1Constant, kScreenSpaceLightPos2Constant, kScreenSpaceLightPos3Constant, kScreenSpaceLightPos4Constant: GUESS(low) STANDIN
@@ -21,6 +21,7 @@ class NiSourceTexture;
 class ImageSpaceTexture
 {
 public:
+    // An empty slot: no texture and no render target.
     ImageSpaceTexture() :
         texture(nullptr), renderTarget(-1), unk0C(0), filterMode(0), clampMode(0), isAcquired(false)
     {
@@ -40,7 +41,7 @@ public:
 };
 static_assert(sizeof(ImageSpaceTexture) == 0x20, "ImageSpaceTexture size");
 
-// Draws the sprites of a lens flare.
+// Probably draws the parts of a lens flare; the name is the only evidence.
 class BSImagespaceShaderLensFlare : public BSImagespaceShader
 {
 public:
@@ -55,7 +56,7 @@ public:
 };
 static_assert(sizeof(BSImagespaceShaderLensFlare) == 0x298, "BSImagespaceShaderLensFlare size");
 
-// Tests how much of each light is visible.
+// Probably tests which of sixteen lights are visible, going by the names of the class and its constants.
 class BSImagespaceShaderLensFlareVisibility : public BSImagespaceShader
 {
 public:
@@ -67,30 +68,30 @@ public:
 static_assert(sizeof(BSImagespaceShaderLensFlareVisibility) == 0x1E8, "BSImagespaceShaderLensFlareVisibility size");
 
 // Names of shaders, shader files, constants, textures and outputs that only these passes refer to.
-extern const char kLensFlareShaderName[];
-extern const char kLensFlareClassName[];
-extern const char kUVConstant[];
-extern const char kScreenSpaceLightPosPositionScaleConstant[];
-extern const char kVisScaleConstant[];
-extern const char kLightIndexConstant[];
-extern const char kGlobalIntensityConstant[];
-extern const char kLensFlareSamplerTexture[];
-extern const char kVisSamplerTexture[];
-extern const char kLensFlareVisibilityShaderName[];
-extern const char kBGSLensFlareVisibilityPassClassName[];
-extern const char kScreenSpaceLightPosConstant[];
-extern const char kScreenSpaceLightPos1Constant[];
-extern const char kScreenSpaceLightPos2Constant[];
-extern const char kScreenSpaceLightPos3Constant[];
-extern const char kScreenSpaceLightPos4Constant[];
-extern const char kScreenSpaceLightPos5Constant[];
-extern const char kScreenSpaceLightPos6Constant[];
-extern const char kScreenSpaceLightPos7Constant[];
-extern const char kScreenSpaceLightPos8Constant[];
-extern const char kScreenSpaceLightPos9Constant[];
-extern const char kScreenSpaceLightPos10Constant[];
-extern const char kScreenSpaceLightPos11Constant[];
-extern const char kScreenSpaceLightPos12Constant[];
-extern const char kScreenSpaceLightPos13Constant[];
-extern const char kScreenSpaceLightPos14Constant[];
-extern const char kScreenSpaceLightPos15Constant[];
+extern const char kLensFlareShaderName[];  // data at 0x180d238
+extern const char kLensFlareClassName[];  // data at 0x1b417c8
+extern const char kUVConstant[];  // data at 0x1b417d4
+extern const char kScreenSpaceLightPosPositionScaleConstant[];  // data at 0x1b417d8
+extern const char kVisScaleConstant[];  // data at 0x1b41800
+extern const char kLightIndexConstant[];  // data at 0x1b41810
+extern const char kGlobalIntensityConstant[];  // data at 0x1b41820
+extern const char kLensFlareSamplerTexture[];  // data at 0x1b41830
+extern const char kVisSamplerTexture[];  // data at 0x1b41848
+extern const char kLensFlareVisibilityShaderName[];  // data at 0x1b41858
+extern const char kBGSLensFlareVisibilityPassClassName[];  // data at 0x1b41870
+extern const char kScreenSpaceLightPosConstant[];  // data at 0x1b41890
+extern const char kScreenSpaceLightPos1Constant[];  // data at 0x1b418a8
+extern const char kScreenSpaceLightPos2Constant[];  // data at 0x1b418c0
+extern const char kScreenSpaceLightPos3Constant[];  // data at 0x1b418d8
+extern const char kScreenSpaceLightPos4Constant[];  // data at 0x1b418f0
+extern const char kScreenSpaceLightPos5Constant[];  // data at 0x1b41908
+extern const char kScreenSpaceLightPos6Constant[];  // data at 0x1b41920
+extern const char kScreenSpaceLightPos7Constant[];  // data at 0x1b41938
+extern const char kScreenSpaceLightPos8Constant[];  // data at 0x1b41950
+extern const char kScreenSpaceLightPos9Constant[];  // data at 0x1b41968
+extern const char kScreenSpaceLightPos10Constant[];  // data at 0x1b41980
+extern const char kScreenSpaceLightPos11Constant[];  // data at 0x1b41998
+extern const char kScreenSpaceLightPos12Constant[];  // data at 0x1b419b0
+extern const char kScreenSpaceLightPos13Constant[];  // data at 0x1b419c8
+extern const char kScreenSpaceLightPos14Constant[];  // data at 0x1b419e0
+extern const char kScreenSpaceLightPos15Constant[];  // data at 0x1b419f8

@@ -94,6 +94,8 @@ public:
     static constexpr std::uint32_t kCountMask = 0x3FFFFFF;
     static constexpr std::uint32_t kKeptBits = 0x8FFFFFFF;
 
+    // noexcept: the heap returns null when it has no room, and every compared new expression checks the result
+    // before it makes the object
     static void* operator new(std::size_t a_size, GMemoryHeap* a_heap) noexcept { return a_heap->Allocate0A(a_size, nullptr); }
     static void operator delete(void* a_memory, GMemoryHeap* a_heap) noexcept;
 
@@ -262,6 +264,9 @@ public:
 
     inline void AttachPrototype(GASStringContext* a_context, GASObject* a_prototype);
 
+    // Replaces the prototype and counts the references of both objects.
+    inline void SetPrototype(GASObject* a_prototype);
+
     std::uint64_t unk08;      // 08
     GASObject*    prototype;  // 10
 };
@@ -384,12 +389,9 @@ static_assert(offsetof(GASGlobalContext, stringManager) == 0x4F8, "stringManager
 static_assert(offsetof(GASGlobalContext, heap) == 0x520, "heap offset");
 static_assert(offsetof(GASGlobalContext, globalObject) == 0x550, "globalObject offset");
 
-// Makes a_prototype the prototype of this object. An object without one gets the member that shows it to scripts first.
-inline void GASObjectInterface::AttachPrototype(GASStringContext* a_context, GASObject* a_prototype)
+// Replaces the prototype and counts the references of both objects.
+inline void GASObjectInterface::SetPrototype(GASObject* a_prototype)
 {
-    if (!prototype) {
-        SetMember0A(a_context, a_context->globalContext->builtins[GASGlobalContext::kPrototypeName], GASValue(GASValue::kUnset), MemberFlags::kPrototypeSlot);
-    }
     if (a_prototype) {
         a_prototype->AddReference();
     }
@@ -399,19 +401,22 @@ inline void GASObjectInterface::AttachPrototype(GASStringContext* a_context, GAS
     prototype = a_prototype;
 }
 
-// Does the same while the object is being made, when only the member functions of GASObject itself can be used.
+// Makes a_prototype the prototype of this object. An object without one gets the member that shows it to scripts first.
+inline void GASObjectInterface::AttachPrototype(GASStringContext* a_context, GASObject* a_prototype)
+{
+    if (!prototype) {
+        SetMember0A(a_context, a_context->globalContext->builtins[GASGlobalContext::kPrototypeName], GASValue(GASValue::kUnset), MemberFlags::kPrototypeSlot);
+    }
+    SetPrototype(a_prototype);
+}
+
+// Does the same, but always adds the member with the function of GASObject itself, not with one of a derived class.
 inline void GASObject::InitPrototype(GASStringContext* a_context, GASObject* a_prototype)
 {
     if (!prototype) {
         GASObject::SetMember0A(a_context, a_context->globalContext->builtins[GASGlobalContext::kPrototypeName], GASValue(GASValue::kUnset), MemberFlags::kPrototypeSlot);
     }
-    if (a_prototype) {
-        a_prototype->AddReference();
-    }
-    if (prototype) {
-        prototype->DropReference();
-    }
-    prototype = a_prototype;
+    SetPrototype(a_prototype);
 }
 
 // The part of a prototype object that knows the constructor of its class.

@@ -32,7 +32,8 @@ public:
     using Entry = typename BSTScatterTableKernel<InlineTableTraits<T, N>>::EntryType;
 
     // Gives an empty table its N entries. A table that has entries already gets twice the size and its entries inserted
-    // again, but its storage stays the N inline entries.
+    // again.
+    // NOTE: original quirk: the storage stays the N inline entries, whatever size the table then records.
     void Grow();
 
     Entry* sentinel;          // 10

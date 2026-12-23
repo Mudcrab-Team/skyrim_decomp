@@ -1,6 +1,6 @@
-// Source exposure: mixed (community headers; the pinned image listing).
+// Source exposure: mixed (community headers, for the small array of the included header; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; the body stands in the header.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x4e6460 PathSearch_4e6460<7,1>::Step
 // CI hash: 0x4e6460 ?Step@?$PathSearch_4e6460@$06$00@@QEAA_NXZ

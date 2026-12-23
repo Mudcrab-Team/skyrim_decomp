@@ -13,7 +13,7 @@
 extern std::uint32_t screenWidth;   // data at 0x33363c4
 extern std::uint32_t screenHeight;  // data at 0x33363c8
 
-// Smooths edges by sampling the picture at four offsets around each pixel.
+// Probably smooths edges, as its name says; the constructor only shows the constants it sets.
 class BSImagespaceShaderFXAA : public BSImagespaceShader
 {
 public:
@@ -24,10 +24,10 @@ public:
 static_assert(sizeof(BSImagespaceShaderFXAA) == 0x228, "BSImagespaceShaderFXAA size");
 
 // Names of shaders, shader files, constants, textures and outputs that only these passes refer to.
-extern const char kISFXAAShaderName[];
-extern const char kFXAAClassName[];
-extern const char kOffsets0Constant[];
-extern const char kOffsets1Constant[];
-extern const char kOffsets2Constant[];
-extern const char kOffsets3Constant[];
-extern const char kSrc2Texture[];
+extern const char kISFXAAShaderName[];  // data at 0x1b35900
+extern const char kFXAAClassName[];  // data at 0x1b35908
+extern const char kOffsets0Constant[];  // data at 0x1b35920
+extern const char kOffsets1Constant[];  // data at 0x1b35930
+extern const char kOffsets2Constant[];  // data at 0x1b35940
+extern const char kOffsets3Constant[];  // data at 0x1b35950
+extern const char kSrc2Texture[];  // data at 0x1b3595c

@@ -141,45 +141,45 @@ public:
 };
 
 // Names of shaders, shader files, constants, textures and outputs that only these passes refer to.
-extern const char kISBlur3ShaderName[];
-extern const char kBlur3ClassName[];
-extern const char kISBlur5ShaderName[];
-extern const char kBlur5ClassName[];
-extern const char kISBlur7ShaderName[];
-extern const char kBlur7ClassName[];
-extern const char kISBlur9ShaderName[];
-extern const char kBlur9ClassName[];
-extern const char kISBlur11ShaderName[];
-extern const char kBlur11ClassName[];
-extern const char kISBlur13ShaderName[];
-extern const char kBlur13ClassName[];
-extern const char kISBlur15ShaderName[];
-extern const char kBlur15ClassName[];
-extern const char kISNonHDRBlur3ShaderName[];
-extern const char kImageSpaceShaderNonHDRBlur3ClassName[];
-extern const char kISNonHDRBlur5ShaderName[];
-extern const char kImageSpaceShaderNonHDRBlur5ClassName[];
-extern const char kISNonHDRBlur7ShaderName[];
-extern const char kImageSpaceShaderNonHDRBlur7ClassName[];
-extern const char kISNonHDRBlur9ShaderName[];
-extern const char kImageSpaceShaderNonHDRBlur9ClassName[];
-extern const char kISNonHDRBlur11ShaderName[];
-extern const char kImageSpaceShaderNonHDRBlur11ClassName[];
-extern const char kISNonHDRBlur13ShaderName[];
-extern const char kImageSpaceShaderNonHDRBlur13ClassName[];
-extern const char kISNonHDRBlur15ShaderName[];
-extern const char kImageSpaceShaderNonHDRBlur15ClassName[];
-extern const char kISBrightPassBlur3ShaderName[];
-extern const char kBrightPassBlur3ClassName[];
-extern const char kISBrightPassBlur5ShaderName[];
-extern const char kBrightPassBlur5ClassName[];
-extern const char kISBrightPassBlur7ShaderName[];
-extern const char kBrightPassBlur7ClassName[];
-extern const char kISBrightPassBlur9ShaderName[];
-extern const char kBrightPassBlur9ClassName[];
-extern const char kISBrightPassBlur11ShaderName[];
-extern const char kBrightPassBlur11ClassName[];
-extern const char kISBrightPassBlur13ShaderName[];
-extern const char kBrightPassBlur13ClassName[];
-extern const char kISBrightPassBlur15ShaderName[];
-extern const char kBrightPassBlur15ClassName[];
+extern const char kISBlur3ShaderName[];  // data at 0x1b32d70
+extern const char kBlur3ClassName[];  // data at 0x1b32d78
+extern const char kISBlur5ShaderName[];  // data at 0x1b32ef8
+extern const char kBlur5ClassName[];  // data at 0x1b32f00
+extern const char kISBlur7ShaderName[];  // data at 0x1b33038
+extern const char kBlur7ClassName[];  // data at 0x1b33040
+extern const char kISBlur9ShaderName[];  // data at 0x1b33178
+extern const char kBlur9ClassName[];  // data at 0x1b33180
+extern const char kISBlur11ShaderName[];  // data at 0x1b332c0
+extern const char kBlur11ClassName[];  // data at 0x1b332d0
+extern const char kISBlur13ShaderName[];  // data at 0x1b33418
+extern const char kBlur13ClassName[];  // data at 0x1b33428
+extern const char kISBlur15ShaderName[];  // data at 0x1b33568
+extern const char kBlur15ClassName[];  // data at 0x1b33578
+extern const char kISNonHDRBlur3ShaderName[];  // data at 0x1b336c0
+extern const char kImageSpaceShaderNonHDRBlur3ClassName[];  // data at 0x1b336d0
+extern const char kISNonHDRBlur5ShaderName[];  // data at 0x1b337f0
+extern const char kImageSpaceShaderNonHDRBlur5ClassName[];  // data at 0x1b33800
+extern const char kISNonHDRBlur7ShaderName[];  // data at 0x1b33920
+extern const char kImageSpaceShaderNonHDRBlur7ClassName[];  // data at 0x1b33930
+extern const char kISNonHDRBlur9ShaderName[];  // data at 0x1b33a50
+extern const char kImageSpaceShaderNonHDRBlur9ClassName[];  // data at 0x1b33a60
+extern const char kISNonHDRBlur11ShaderName[];  // data at 0x1b33b80
+extern const char kImageSpaceShaderNonHDRBlur11ClassName[];  // data at 0x1b33b90
+extern const char kISNonHDRBlur13ShaderName[];  // data at 0x1b33cb0
+extern const char kImageSpaceShaderNonHDRBlur13ClassName[];  // data at 0x1b33cc0
+extern const char kISNonHDRBlur15ShaderName[];  // data at 0x1b33de0
+extern const char kImageSpaceShaderNonHDRBlur15ClassName[];  // data at 0x1b33df0
+extern const char kISBrightPassBlur3ShaderName[];  // data at 0x1b33f10
+extern const char kBrightPassBlur3ClassName[];  // data at 0x1b33f28
+extern const char kISBrightPassBlur5ShaderName[];  // data at 0x1b34078
+extern const char kBrightPassBlur5ClassName[];  // data at 0x1b34090
+extern const char kISBrightPassBlur7ShaderName[];  // data at 0x1b341b8
+extern const char kBrightPassBlur7ClassName[];  // data at 0x1b341d0
+extern const char kISBrightPassBlur9ShaderName[];  // data at 0x1b342f8
+extern const char kBrightPassBlur9ClassName[];  // data at 0x1b34310
+extern const char kISBrightPassBlur11ShaderName[];  // data at 0x1b34438
+extern const char kBrightPassBlur11ClassName[];  // data at 0x1b34450
+extern const char kISBrightPassBlur13ShaderName[];  // data at 0x1b34578
+extern const char kBrightPassBlur13ClassName[];  // data at 0x1b34590
+extern const char kISBrightPassBlur15ShaderName[];  // data at 0x1b346b8
+extern const char kBrightPassBlur15ClassName[];  // data at 0x1b346d0

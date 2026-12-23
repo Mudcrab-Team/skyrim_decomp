@@ -1,6 +1,6 @@
-// Source exposure: mixed (community headers; the pinned image listing).
+// Source exposure: mixed (community headers, for the small array of the included header; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; the list handling follows the accepted caller 0x4e6330 (unmapped/support/Function_4e6330).
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // PathSearch_4e6460, PathSearchNode4e6460: GUESS(low) STANDIN; the classes have no type information in the image
 // ReachedGoal, CollectNeighbors, Step, Clear, BucketFor, Insert, Unlink, PopCheapest, Total: GUESS(low) STANDIN
 // cost, remaining, parent, link, next, unk08, costLimit, unk74, buckets, best, current, unk128, neighbors, kBucketCount: GUESS(low) STANDIN

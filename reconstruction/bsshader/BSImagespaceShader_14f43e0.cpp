@@ -235,6 +235,7 @@ BSImagespaceShaderVolumetricLighting::BSImagespaceShaderVolumetricLighting() :
 }
 
 // The WaterBlendHeightmaps pass.
+// NOTE: original quirk: it has as many texture slots as inputs; the other passes here have one more.
 BSImagespaceShaderWaterBlendHeightmaps::BSImagespaceShaderWaterBlendHeightmaps() :
     BSImagespaceShader(kISWaterBlendHeightmapsShaderName)
 {
@@ -277,6 +278,7 @@ BSImagespaceShaderWaterFlow::BSImagespaceShaderWaterFlow() :
 }
 
 // The WorldMap pass.
+// NOTE: original quirk: it reserves room for eleven constant names and adds three.
 BSImagespaceShaderWorldMap::BSImagespaceShaderWorldMap() :
     BSImagespaceShader(kISWorldMapShaderName)
 {
@@ -294,6 +296,7 @@ BSImagespaceShaderWorldMap::BSImagespaceShaderWorldMap() :
 }
 
 // The WorldMapNoSkyBlur pass.
+// NOTE: original quirk: it reserves room for eleven constant names and adds three.
 BSImagespaceShaderWorldMapNoSkyBlur::BSImagespaceShaderWorldMapNoSkyBlur() :
     BSImagespaceShader(kISWorldMapNoSkyBlurShaderName)
 {

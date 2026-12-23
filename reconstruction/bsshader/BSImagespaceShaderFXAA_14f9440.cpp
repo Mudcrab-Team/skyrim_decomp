@@ -7,7 +7,8 @@
 // Adapted bodies: none in this file; BSTArray::Add is in the shared header (see there).
 #include "BSImagespaceShaderFXAA_14f9440.h"
 
-// The FXAA pass. It asks for four sampling offsets, measured in pixels, and stores them as constants.
+// The FXAA pass. It stores four constants, each a pair of multiples of the inverse render target size.
+// NOTE: original quirk: it reserves room for one constant name and adds four.
 BSImagespaceShaderFXAA::BSImagespaceShaderFXAA() :
     BSImagespaceShader(kISFXAAShaderName)
 {

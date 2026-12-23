@@ -144,7 +144,7 @@ static_assert(sizeof(Element13f5ab0) == 0xAB58, "Element13f5ab0 size");
 // An element that starts with a buffer.
 struct Element14513b0
 {
-    // noexcept: the vector keeps no cleanup state for a failure while this runs
+    // noexcept: the exception data of the compared vector function has no cleanup state around this call, so it cannot throw
     Element14513b0(Element14513b0&& a_other) noexcept;  // callee at 0x1452650
 
     Array12bb990  unk00;      // 00
@@ -154,8 +154,9 @@ static_assert(sizeof(Element14513b0) == 0x70, "Element14513b0 size");
 
 struct Element1451be0
 {
-    // noexcept: the vector keeps no cleanup state for a failure while this runs
+    // noexcept: the exception data of the compared vector function has no cleanup state around this call, so it cannot throw
     Element1451be0(Element1451be0&& a_other) noexcept;  // callee at 0x144fe00
+    // Clears the flag when it is set; the other members release what they hold.
     ~Element1451be0()
     {
         if (unk290) {
@@ -179,11 +180,11 @@ void HookAllocator<Element12bb990>::construct<Element12bb990, Element12bb990>(El
 template <>
 template <>
 void HookAllocator<Element139ee90>::construct<Element139ee90, Element139ee90>(Element139ee90* a_place, Element139ee90&& a_other);  // callee at 0x139f0e0
-// noexcept: the vector keeps no cleanup state for a failure while this runs
+// noexcept: the exception data of the compared vector function has no cleanup state around this call, so it cannot throw
 template <>
 template <>
 void HookAllocator<Element13f55a0>::construct<Element13f55a0>(Element13f55a0* a_place) noexcept;  // callee at 0x13f90a0
-// noexcept: the vector keeps no cleanup state for a failure while this runs
+// noexcept: the exception data of the compared vector function has no cleanup state around this call, so it cannot throw
 template <>
 template <>
 void HookAllocator<Element13f6b40>::construct<Element13f6b40>(Element13f6b40* a_place) noexcept;  // callee at 0x13f9550

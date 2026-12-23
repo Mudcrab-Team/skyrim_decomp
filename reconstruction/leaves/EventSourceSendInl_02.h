@@ -4,6 +4,7 @@
 // BSTArray, BSTArrayHeapAllocator, Add, arElement: SYMBOLS(fo4-pdb); as in BSTEventSource.h
 // ArrayElement, value, arValue, GrowableArray: GUESS(low) STANDIN
 // EventSourceSendInl_02, Event_2fa4b0, Event_62f290, Event_644ca0, Event_6beb50, Event_76b190, Event_76b430, Event_76d890, Event_7e11c0, Event_bda400, Event_cfa650, Event_cfa8f0, Event_d03100, Event_fc5470, Event_116cf60, Event_116d200, Event_116d4a0, Event_149b770: GUESS(low) STANDIN; shard name and event types named after the function addresses
+// Add of ::BSTArray: SIBLING(fo4-private@1b765c70, author-permission); declared and labelled in bscore/BSTArray_3aa130.h, called here
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:332
 // Adapted bodies: none in this file; the headers it includes name the adapted ones.
 #pragma once

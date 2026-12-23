@@ -1,22 +1,19 @@
 // Source exposure: binary-analysis (the pinned image listing and its run-time type information).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// kProcedureEscortParamTypes, BGSPackageDataObjectList: EXE_RTTI; the array is named as a template argument of the base class of BGSProcedureEscort
-// escortedActorsName, numberToEscortName, destinationName, escortWaitDistName, followMinDistName, followMaxDistName, rideHorseIfPossibleName, preferPreferredPathName, runIfBehindDistName: GUESS(low); the texts are named after what they say
+// kProcedureEscortParamTypes: EXE_RTTI; the array is named as a template argument of the base class of BGSProcedureEscort
+// escortedActorsName, numberToEscortName, destinationName, escortWaitDistName, followMinDistName, followMaxDistName, preferPreferredPathName, runIfBehindDistName: GUESS(low); the texts are named after what they say
 #pragma once
 
 #include "BGSProcedureParamInfo.h"
 
-class BGSPackageDataObjectList;
-
-// The names of the inputs.
+// The names of the inputs that only this procedure has.
 extern const char escortedActorsName[];
 extern const char numberToEscortName[];
 extern const char destinationName[];
 extern const char escortWaitDistName[];
 extern const char followMinDistName[];
 extern const char followMaxDistName[];
-extern const char rideHorseIfPossibleName[];
 extern const char preferPreferredPathName[];
 extern const char runIfBehindDistName[];
 
