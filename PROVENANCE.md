@@ -43,6 +43,7 @@ The anonymous `fo4-private@1b765c70` game-code sibling is separately permitted w
 permission conditional on anonymity (`docs/authorizations.md`, `LEGAL.md`); use its anonymous
 label and per-body citation only. Excluded folders and mixed generated aggregates stay excluded,
 and its private identity mapping must never enter tracked files, commit messages or CI.
+
 libpng 1.2.18 is allowed as upstream source for matching libpng functions (`docs/authorizations.md`,
 decision 4.6). Pin: [pnggroup/libpng](https://github.com/pnggroup/libpng/tree/v1.2.18) tag `v1.2.18`,
 commit `413ed2824658e4ee850fb2543973b3c221f7f006`. Its `LICENSE`, `png.h` and `png.c` are byte-identical to those in the
@@ -54,9 +55,14 @@ the notice differs in punctuation, line breaks, one copyright line (`png.h` has 
 has "1998, 1999"), the wording of the OSI certification mark, and the author and date lines that close `LICENSE`
 and are absent from the notice in `png.h`. The licence requires that the origin is not
 misrepresented, that altered versions are plainly marked as such, and that the copyright notice is not
-removed or altered. Label what is taken `COMMUNITY(pnggroup/libpng@413ed282, Libpng)`; each file that holds
-adapted libpng code retains the upstream notice and says that it is altered.
-This records the licence only: no libpng source is in the repository yet.
+removed or altered. This records the licence only: no libpng source is in the repository yet.
+
+Label what is taken from libpng `COMMUNITY(pnggroup/libpng@413ed282, Libpng)`. Each file that holds adapted libpng
+code carries this one line, with the copyright lines of upstream `png.c`, and no CC0 line; the full licence text
+is not pasted into unit headers:
+
+`// SPDX-License-Identifier: Libpng (altered from libpng 1.2.18; Copyright (c) 1998-2007 Glenn Randers-Pehrson, (c) 1996, 1997 Andreas Dilger, (c) 1995, 1996 Guy Eric Schalnat, Group 42, Inc.; full text: licenses/libpng-1.2.18.txt)`
+
 Code adapted from these Microsoft libraries is allowed under a `COMMUNITY(<owner>/<repo>@<rev>, MIT)`
 label. Each file that holds it carries that library's exact one-line SPDX notice (`MIT_LIBRARIES` in
 `tools/lint_reconstruction.py`). A unit that only includes `<DirectXMath.h>` adapts nothing and takes no notice.
