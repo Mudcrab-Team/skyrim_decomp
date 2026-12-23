@@ -1,8 +1,9 @@
 // Source exposure: mixed (community and sibling declarations through the included header; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// ActorUpdater_7839c0, UpdatePlayer, Player_7839c0, Player_7839c0::Unk7D, Camera_7839c0, FrameTime_7839c0, Get, Function8082d0, g_player3230778, g_camera31a5720, g_frameTime3275608, enabled1E6, unk000, a_seconds: GUESS(low) STANDIN
+// ActorUpdater_7839c0, UpdatePlayer, Player_7839c0, Player_7839c0::Unk7D, FrameTime_7839c0, Get, VATS::PlayerTimeScale8082d0, g_player3230778, g_vats31a5720, g_frameTime3275608, enabled1E6, unk000, a_seconds: GUESS(low) STANDIN
 // Player_7839c0::Unk00 to Player_7839c0::Unk7C: GUESS(low) STANDIN; placeholders that keep the slot order
+// VATS: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 #pragma once
 
 #include <cstddef>
@@ -38,15 +39,15 @@ public:
     virtual void Unk7D(float a_seconds);  // 7D
 };
 
-// The camera, which knows how fast time passes for the player.
-class Camera_7839c0
+// The targeting mode; the class, the global and the call are named as in the merged ActorProcess_724450.h.
+class VATS
 {
 public:
-    float Function8082d0();  // callee at 0x8082d0
+    float PlayerTimeScale8082d0();  // callee at 0x8082d0
 };
 
 extern NiPointer<Player_7839c0> g_player3230778;     // data at 0x3230778
-extern Camera_7839c0*           g_camera31a5720;     // data at 0x31a5720
+extern VATS*                    g_vats31a5720;       // data at 0x31a5720
 extern float                    g_frameTime3275608;  // data at 0x3275608
 
 // The length of the current frame.

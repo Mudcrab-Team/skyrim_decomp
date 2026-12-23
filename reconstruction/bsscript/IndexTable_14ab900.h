@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; names from the 2013 linker map).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
-// IndexTable_14ab900, WriteIndex, unk00, indexSize, kShort, kLong, a_index, a_storage, written: GUESS(low) STANDIN
+// IndexTable_14ab900, WriteIndex, unk00, IndexSize, indexSize, kShort, kLong, a_index, a_storage, written: GUESS(low) STANDIN
 // BSStorage, BSStorage::ErrorCode: SYMBOLS(tesv-2013-map); that the callees belong to it is a guess
 // BSStorage::Write9bb300, BSStorage::Write9b0ce0, a_value, kSuccess: GUESS(low) STANDIN
 #pragma once

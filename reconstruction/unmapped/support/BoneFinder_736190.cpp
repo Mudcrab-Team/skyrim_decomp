@@ -10,5 +10,5 @@
 // Finds a bone anywhere below a node by its name.
 NiAVObject736190* BoneFinder_736190::Find(NiAVObject736190* a_root, const char* a_name)
 {
-    return GetBoneFromNamefddac0(a_root, BSFixedString(a_name), true);
+    return GetBoneFromName(a_root, BSFixedString(a_name), true);
 }

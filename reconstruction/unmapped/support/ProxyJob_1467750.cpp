@@ -16,5 +16,6 @@ float ProxyJob_1467750::AsyncSlot01()
     if (Slot06()) {
         return 1.0f;
     }
+    // The type of the member is known, so the version of its base is called without a lookup.
     return proxy.AsyncOperationProxy::vfunc_1();
 }

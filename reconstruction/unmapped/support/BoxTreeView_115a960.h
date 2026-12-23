@@ -44,7 +44,7 @@ inline void WalkFromRoot(const BoxNode_115a960* a_nodes, const Box_115a960* a_bo
     const __m128& a_maximum, void* a_visitor, void* a_result)
 {
     const __m128 origin = a_minimum;
-    // The vector unit subtracts all components at once.
+    // The size in each direction.
     const __m128 extent = _mm_sub_ps(a_maximum, origin);
     Function115afc0(a_nodes, a_nodes, a_boxes, extent, origin, a_visitor, a_result);
 }

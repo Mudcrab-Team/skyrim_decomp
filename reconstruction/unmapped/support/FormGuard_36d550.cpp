@@ -7,11 +7,11 @@
 // Adapted bodies: none.
 #include "FormGuard_36d550.h"
 
-// Hands a temporary form of the one type back to its manager.
+// Hands a temporary form of the one type back to the manager.
 FormGuard_36d550::~FormGuard_36d550()
 {
     TESForm* const temporary = form;
     if (temporary && temporary->IsTemporaryFormID() && temporary->formType == kFormType) {
-        g_formManager219e588->Discard63f650(temporary);
+        g_manager219e588->Discard63f650(temporary);
     }
 }

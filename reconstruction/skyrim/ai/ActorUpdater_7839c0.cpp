@@ -7,12 +7,12 @@
 // Adapted bodies: none.
 #include "ActorUpdater_7839c0.h"
 
-// Hands the player the frame time, scaled by the camera, while updates are on and there is a player.
+// Hands the player the frame time, scaled by the time rate of the targeting mode, while updates are on and there is a player.
 void ActorUpdater_7839c0::UpdatePlayer()
 {
     if (enabled1E6) {
         if (g_player3230778) {
-            g_player3230778->Unk7D(FrameTime_7839c0::Get() * g_camera31a5720->Function8082d0());
+            g_player3230778->Unk7D(FrameTime_7839c0::Get() * g_vats31a5720->PlayerTimeScale8082d0());
         }
     }
 }

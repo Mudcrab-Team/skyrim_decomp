@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
 // LooseFileAsyncStream_ed5c80: EXE_RTTI STANDIN; the image names the class LooseFileAsyncStream, in an unnamed namespace of BSResource; hence the name with the address
-// StreamBase_ed5c80, AsyncBase_ed5c80, FileHandle_ed5c80, Release, Unk00, Unk01, Unk10, Assignec01e0, file, refCount, state, value, unk08, unk38, unk50, a_other: GUESS(low) STANDIN
+// StreamBase_ed5c80, AsyncBase_ed5c80, FileHandle_ed5c80, Release, Unk00, Unk01, Assignec01e0, file, refCount, state, value, unk08, unk38, unk50, a_other: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>
@@ -27,7 +27,7 @@ static_assert(sizeof(FileHandle_ed5c80) == 0x10, "FileHandle_ed5c80 size");
 class StreamBase_ed5c80
 {
 public:
-    virtual void Unk10();
+    virtual void Unk00();
 
     std::uint8_t      unk08[0x18];  // 08
     FileHandle_ed5c80 file;         // 20

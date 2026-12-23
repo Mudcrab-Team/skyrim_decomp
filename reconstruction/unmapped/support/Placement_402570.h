@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
-// Placement_402570, Actor_402570, Process_402570, Vector_402570, Place402570, FindAngle4025e0, SetAngle, Function675310, angle: GUESS(low) STANDIN
+// Placement_402570, Actor_402570, Process_402570, Vector_402570, TurnActor402570, FindAngle4025e0, SetAngle, Function675310, angle: GUESS(low) STANDIN
 // a_actor, a_position, a_angle, a_flag, x, y, z, unk08, unk000, position, flags, kPending: GUESS(low) STANDIN
 // Slot00, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot0A, Slot0B, Slot0C, Slot0D, Slot0E, Slot0F, Slot10, Slot11, Slot12, Slot13, Slot14, Slot15, Slot16, Slot17: GUESS(low) STANDIN
 // Slot18, Slot19, Slot1A, Slot1B, Slot1C, Slot1D, Slot1E, Slot1F, Slot20, Slot21, Slot22, Slot23, Slot24, Slot25, Slot26, Slot27, Slot28, Slot29, Slot2A, Slot2B, Slot2C, Slot2D, Slot2E, Slot2F: GUESS(low) STANDIN
@@ -215,11 +215,11 @@ public:
 };
 static_assert(offsetof(Actor_402570, position) == 0x54, "position offset");
 
-// Puts an actor where it belongs.
+// Turns actors to the angle that belongs to their position.
 class Placement_402570
 {
 public:
-    void Place402570(Actor_402570* a_actor);
+    void TurnActor402570(Actor_402570* a_actor);
 
     // Works out the angle for an actor at a position.
     void FindAngle4025e0(Actor_402570* a_actor, const Vector_402570& a_position, Vector_402570& a_angle);  // callee at 0x4025e0

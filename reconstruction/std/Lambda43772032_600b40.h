@@ -4,7 +4,7 @@
 // std::_Func_impl_no_alloc, _Do_call: the toolchain's own <functional>
 // Lambda43772032: GUESS(low) STANDIN; the lambda of the table at 0x1900800, named after the first 8 characters of its RTTI name hash
 // BSPlatform::BNetResult: EXE_RTTI; name and kind from the table's type name
-// HashTextce2240, a_hash, a_text, a_start, a_result, g_textHash600b40, g_emptyHash600b40: GUESS(low) STANDIN
+// HashTextce2240, a_hash, a_text, a_unk2, a_result, g_textHash600b40, g_emptyHash600b40: GUESS(low) STANDIN
 // Function95b110: from the included header, labelled there
 #pragma once
 
@@ -18,7 +18,7 @@ namespace BSPlatform
     enum BNetResult : int;
 }
 
-void HashTextce2240(std::uint32_t* a_hash, const char* a_text, std::uint32_t a_start);  // callee at 0xce2240
+void HashTextce2240(std::uint32_t* a_hash, const char* a_text, std::uint32_t a_unk2);  // callee at 0xce2240; merged units read the last number as a seed or as a mode
 
 extern std::uint32_t g_textHash600b40;   // data at 0x20b4c48
 extern std::uint32_t g_emptyHash600b40;  // data at 0x20b4c58

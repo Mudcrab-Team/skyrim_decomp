@@ -12,6 +12,6 @@ void Function783390()
 {
     // The index is published at once because other threads read it.
     _InterlockedExchange(&g_activeHalf3245504, 1 - g_activeHalf3245504);
-    g_actorLists219e570->Function77d350(g_frameTime3275608);
+    g_processLists219e570->Function77d350(g_frameTime3275608);
     g_menuTopicManager31df408->UpdateAdvance();
 }

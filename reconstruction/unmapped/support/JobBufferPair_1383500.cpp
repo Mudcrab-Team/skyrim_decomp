@@ -12,6 +12,7 @@ std::size_t JobBufferPair_1383500::CountJobs()
 {
     std::size_t total = 0;
     for (LockedJobBuffer_13467b0& buffer : buffers) {
+        // The member is of exactly this class, so its own version is called without a lookup.
         total += buffer.jobs.LockedDoubleBuffer1386b48::Slot05();
     }
     return total;

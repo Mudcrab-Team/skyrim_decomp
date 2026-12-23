@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
-// SpheresTouch568fd0, Sphere568fd0, Position568fd0, DistanceSquared5656d0, position, radius, unk00, unk10, a_first, a_second, reach: GUESS(low) STANDIN
+// SpheresTouch568fd0, Sphere568fd0, Position568fd0, DistanceSquared5656d0, x, y, z, position, radius, unk00, unk10, a_first, a_second, reach: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>

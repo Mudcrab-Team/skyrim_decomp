@@ -19,9 +19,9 @@ Bounds_11401a0 HullBuilder_11401a0::GetBounds() const
     bounds.min = vertices->position;
     bounds.max = vertices->position;
     for (const HullVertex_11401a0* vertex = vertices; vertex; vertex = vertex->next) {
-        // The vector unit compares all components at once.
+        // Keeps the smaller value of each component.
         bounds.min = _mm_min_ps(bounds.min, vertex->position);
-        // The same for the upper corner of the box.
+        // Keeps the larger value of each component.
         bounds.max = _mm_max_ps(bounds.max, vertex->position);
     }
     return bounds;

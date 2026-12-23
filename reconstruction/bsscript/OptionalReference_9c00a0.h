@@ -1,7 +1,7 @@
 // Source exposure: mixed (community declarations, CrashLogger names and a name from the Fallout 4 symbols through the included header; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// OptionalReference_9c00a0, OptionalReference_9c00a0::~OptionalReference_9c00a0, NamedReference_9c00a0, CountedText_9c00a0, CountedText_9c00a0::~CountedText_9c00a0, Function630200, a_object, object, reference, first, second, kind, kHoldsReference, unk04, value: GUESS(low) STANDIN
+// OptionalReference_9c00a0, OptionalReference_9c00a0::~OptionalReference_9c00a0, NamedReference_9c00a0, CountedText_9c00a0, CountedText_9c00a0::~CountedText_9c00a0, Function630200, a_object, object, reference, first, second, Kind, kind, kHoldsReference, unk04, value: GUESS(low) STANDIN
 // ObjectReference_383b70: declared and labelled in the included ObjectReference_383b70.h
 #pragma once
 

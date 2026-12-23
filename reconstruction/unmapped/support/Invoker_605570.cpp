@@ -10,6 +10,7 @@
 // Calls the lambda with a copy of the content id.
 void Invoker_605570::DoCall(const BSPlatform::BNetResult& a_result, const std::uint64_t& a_request, const Capture584b00& a_contentId)
 {
+    // The lambda is looked up before the content id is copied.
     const Lambdaff9fd72b* const callable = &lambda;
     callable->Invoke(a_result, a_request, a_contentId);
 }

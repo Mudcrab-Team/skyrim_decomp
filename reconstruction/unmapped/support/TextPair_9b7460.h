@@ -1,7 +1,7 @@
 // Source exposure: mixed (community declarations through the included header; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TextPair_9b7460, TextPair_9b7460::~TextPair_9b7460, CountedText_9b7460, CountedText_9b7460::~CountedText_9b7460, Function630200, a_object, object, first, second: GUESS(low) STANDIN
+// TextPair_9b7460, TextPair_9b7460::~TextPair_9b7460, CountedText_9b7460, CountedText_9b7460::~CountedText_9b7460, Function630200, a_object, object, unk00, first, second: GUESS(low) STANDIN
 // BSFixedString: declared and labelled in the included merged BSFixedString.h
 #pragma once
 
