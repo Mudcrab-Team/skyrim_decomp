@@ -1,0 +1,15 @@
+// Source exposure: mixed (the pinned image listing; community declarations; CrashLogger PDB names).
+// Code origin: original reconstruction from the pinned image listing; names as labelled below.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// 0xdbed70 GASKeyProto::GASKeyProto
+// CI hash: 0xdbed70 ??0GASKeyProto@@QEAA@PEAVGASStringContext@@PEAVGASObject@@AEBVGASFunctionRef@@@Z
+// Adapted bodies: none
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh-reconstruction.json
+#include "GASPrototype_dbed70.h"
+
+// Makes the prototype of the key class and gives it the script functions of that class.
+GASKeyProto::GASKeyProto(GASStringContext* a_context, GASObject* a_prototype, const GASFunctionRef& a_constructor) :
+    GASPrototype<GASKeyObject>(a_context, a_prototype, a_constructor)
+{
+    InitFunctionMembers(this, a_context, functions1a35510, GASPropFlags(GASPropFlags::kDontEnum));
+}

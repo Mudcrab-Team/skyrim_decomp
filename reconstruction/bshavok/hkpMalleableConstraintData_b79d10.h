@@ -1,0 +1,18 @@
+// Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names; CommonLibSSE-NG declarations).
+// Code origin: original reconstruction from the pinned image listing; names as labelled below.
+// SPDX-License-Identifier: CC0-1.0
+// hkpMalleableConstraintData: EXE_RTTI
+// constraintData, atoms, a_flag: GUESS(low) STANDIN
+#pragma once
+
+#include "hkpBreakableConstraintData_b76750.h"
+
+class hkpMalleableConstraintData : public hkpConstraintData
+{
+public:
+    // Used on an object that was loaded from a file; it leaves the loaded data as it is.
+    explicit hkpMalleableConstraintData(hkFinishLoadedObjectFlag a_flag);
+
+    hkReferencedObject* constraintData;  // 18
+    BridgeAtoms atoms;  // 20
+};

@@ -1,0 +1,22 @@
+// Source exposure: binary-analysis (the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing; names as labelled below.
+// SPDX-License-Identifier: CC0-1.0
+// 0x14dc2e0 ScrapTableOwner::ScrapTableOwner
+// CI hash: 0x14dc2e0 ??0?$ScrapTableOwner@UTag14dc2e0@@@@QEAA@XZ
+// 0x14e2a80 ScrapTableOwner::ScrapTableOwner
+// CI hash: 0x14e2a80 ??0?$ScrapTableOwner@UTag14e2a80@@@@QEAA@XZ
+// 0x14e2b00 ScrapTableOwner::ScrapTableOwner
+// CI hash: 0x14e2b00 ??0?$ScrapTableOwner@UTag14e2b00@@@@QEAA@XZ
+// 0x14e2b80 ScrapTableOwner::ScrapTableOwner
+// CI hash: 0x14e2b80 ??0?$ScrapTableOwner@UTag14e2b80@@@@QEAA@XZ
+// 0x14e2c00 ScrapTableOwner::ScrapTableOwner
+// CI hash: 0x14e2c00 ??0?$ScrapTableOwner@UTag14e2c00@@@@QEAA@XZ
+// Adapted bodies: none
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
+#include "ScrapTable_14dc2e0.h"
+
+template ScrapTableOwner<Tag14dc2e0>::ScrapTableOwner();
+template ScrapTableOwner<Tag14e2a80>::ScrapTableOwner();
+template ScrapTableOwner<Tag14e2b00>::ScrapTableOwner();
+template ScrapTableOwner<Tag14e2b80>::ScrapTableOwner();
+template ScrapTableOwner<Tag14e2c00>::ScrapTableOwner();
