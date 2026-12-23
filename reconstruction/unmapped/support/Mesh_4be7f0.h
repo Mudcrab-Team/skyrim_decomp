@@ -1,7 +1,7 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing).
 // Code origin: adapted from the sibling decompilation; adapted bodies are named in the .cpp.
 // SPDX-License-Identifier: CC0-1.0
-// Mesh_4be7f0::IsFlat, Mesh_4be7f0, Point_4be7f0: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp; where the sibling only has an address, the name is chosen here
+// Mesh_4be7f0::IsFlat, Mesh_4be7f0, Point_4be7f0, g_flatRatio_18c1508: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp; where the sibling only has an address, the name is chosen here
 // x, y, z, unk00, vertices, SquareLength, Cross, Larger, a_first, a_second, a_third, edge1, edge2, edge3, longest: GUESS(low); tells whether three vertices lie nearly on one line
 #pragma once
 
@@ -22,6 +22,8 @@ struct Point_4be7f0
     float y;  // 04
     float z;  // 08
 };
+
+extern const float g_flatRatio_18c1508;  // data at 0x18c1508
 
 // The larger of two values.
 inline float Larger_4be7f0(float a_first, float a_second) { return a_first > a_second ? a_first : a_second; }
