@@ -67,7 +67,7 @@ public:
     std::uint8_t  compactCount;        // 1C
     std::uint8_t  unk1D;               // 1D
     std::uint8_t  compactEntries[12];  // 1E; in the compact layout the entries start here
-    std::uint8_t  wideEntries[1];      // 2A; in the wide layout the entries start here
+    std::uint8_t  wideEntries[1];      // 2A; in the wide layout the entries start here, a tail of which one byte is declared
 };
 static_assert(offsetof(Ownere33640, compactCount) == 0x1C, "Ownere33640::compactCount offset");
 static_assert(offsetof(Ownere33640, wideEntries) == 0x2A, "Ownere33640::wideEntries offset");

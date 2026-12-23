@@ -46,5 +46,5 @@ public:
     // Fills the record at a_index: passes a_text to its Callee_13837b0, then sets its word and its number.
     void Fill(std::int32_t a_index, const char* a_text, std::uint16_t a_word, std::int32_t a_number);  // compared: 0x1383b90
 
-    Entry_1383b90 entries[20];  // 000; guess: twenty records
+    Entry_1383b90 entries[20];  // 000; guess: twenty records; the compared code does not show the bound
 };

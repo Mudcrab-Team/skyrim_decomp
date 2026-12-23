@@ -9,13 +9,13 @@
 #include <cstdint>
 
 // guess: the record that repository unit 0x147b3e0 also shows. That view keeps unk1D1 as a plain byte, so the record is
-// declared again here, with unk1D1 atomic.
+// declared again here, with unk1D1 atomic, as the same kind of flag is in repository units 0x1465eb0 and 0x14877c0.
 class Target147b3a0
 {
 public:
     std::uint64_t     unk000[58];  // 000; nothing here reads it or unk1D0, they only keep the offsets
     std::uint8_t      unk1D0;      // 1D0
-    std::atomic<bool> unk1D1;      // 1D1; guess: a flag that another thread may set
+    std::atomic<bool> unk1D1;      // 1D1; guess: a flag
 };
 static_assert(offsetof(Target147b3a0, unk1D1) == 0x1D1, "Target147b3a0::unk1D1 offset");
 

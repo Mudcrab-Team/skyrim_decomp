@@ -17,8 +17,9 @@ class ControlBlock1394a80
 {
 public:
     virtual void Destroy();  // 00
-    // noexcept: the exception data of the compared function has no terminate state for this call. The destructor that makes
-    // the call would need one if the call could throw.
+    // noexcept: the destructor that calls this slot (inlined in the compared function) has no terminate state in the image,
+    // which it would have if the slot could throw; the standard library declares its own reference-count slots of this kind
+    // noexcept.
     virtual void DeleteThis() noexcept;  // 01
 
     // Counts one weak reference more.

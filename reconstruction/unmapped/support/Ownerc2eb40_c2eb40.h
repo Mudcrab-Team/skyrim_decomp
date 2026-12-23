@@ -4,9 +4,8 @@
 // createFunc, destroyFunc, cleanupFunc, removePointFunc, commitPotentialFunc, createZombieFunc, updateFilterFunc, calcStatisticsFunc, invalidateTimFunc, warpTimeFunc, sepNormalFunc, processFunc, processMidphaseFunc, processPostMidphaseFunc, isPredictive: CRASHLOGGER_PDB(59818@2026.10.24); named after the members of hkpCollisionDispatcher__Agent3FuncsIntern
 // hkBool, hkBool::operator=: from bshavok/hkBool.h, labelled there
 // AgentCallback: from unmapped/support/FreeFunction_c31090.h, labelled there
-// D3FE10Entry, D3FE10Header, D3FE10Manager: from unmapped/support/Globals_c2e960.h, labelled there
-// ResetEntryAgents, pkHeader, pkEntry, pkManager, pkInfo: GUESS(low); the names repository unit 0xc2e960 has
-// Ownerc2eb40, Ownerc2eb40::Functionc2eb40, Ownerc2eb40::Callbackc2e780, Ownerc2eb40::Callbackc2e7b0, Ownerc2eb40::Callbackc2ea00, Ownerc2eb40::Callbackc2ea60, Ownerc2eb40::Callbackc2eab0, Ownerc2eb40::Callbackc2eac0, AgentCallbacksc2eb40, a_callbacks: GUESS(low) STANDIN; the agent is not identified, only what the code uses is declared
+// D3FE10Entry, D3FE10Header, D3FE10Manager, ResetEntryAgents: from unmapped/support/Globals_c2e960.h, labelled there
+// Ownerc2eb40, Ownerc2eb40::Functionc2eb40, Ownerc2eb40::Callbackc2e780, Ownerc2eb40::Callbackc2e7b0, Ownerc2eb40::Callbackc2ea00, Ownerc2eb40::Callbackc2ea60, Ownerc2eb40::Callbackc2eab0, Ownerc2eb40::Callbackc2eac0, AgentCallbacksc2eb40, a_callbacks, a_header, a_entry, a_manager, a_info: GUESS(low) STANDIN; the agent is not identified, only what the code uses is declared
 #pragma once
 
 #include <cstddef>
@@ -16,7 +15,7 @@
 #include "Globals_c2e960.h"
 
 // Defined by repository unit 0xc2e960; declared here because the header of that unit has no prototype for it.
-D3FE10Entry* ResetEntryAgents(D3FE10Header* pkHeader, D3FE10Entry* pkEntry, D3FE10Manager* pkManager, void* pkInfo);
+D3FE10Entry* ResetEntryAgents(D3FE10Header* a_header, D3FE10Entry* a_entry, D3FE10Manager* a_manager, void* a_info);
 
 // The callbacks of one agent and whether the agent is predictive: the table of AgentCallbacksc31090 for another agent.
 // The generated header that has this table is not used, because the hkBool it brings along is a bare byte that takes no

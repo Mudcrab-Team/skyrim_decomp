@@ -7,7 +7,7 @@
 // Adapted bodies: none.
 #include "Owneraac620_aac620.h"
 
-// Takes a buffer of a_size bytes, aligned to 64, from the calling thread's memory router, stores
+// Takes a buffer of a_size bytes (guess: aligned to 64) from the calling thread's memory router, stores
 // the size, and sets unk08 and unk0C to zero and unk14 and unk18 to -1.
 Owneraac620::Owneraac620(std::int32_t a_size) :
     unk00(GetThreadMemory()->sub_1409C79F0(a_size, kAlignment)),
