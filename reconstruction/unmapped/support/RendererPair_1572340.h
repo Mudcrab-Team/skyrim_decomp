@@ -2,6 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // RendererPair_1572340, FirstPart_1572340, SecondPart_1572340, first, second, owner, unk00: GUESS(low) STANDIN
+// NiPointer and the types behind it: from gamebryo/nimain/NiPointer.h, labelled there
 #pragma once
 
 #include <cstddef>

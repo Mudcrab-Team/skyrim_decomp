@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; community declarations; CrashLogger PDB names).
+// Source exposure: mixed (the pinned image listing; community declarations; CrashLogger PDB names; a sibling symbol name through MemoryManager.h).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ObjectReference_383b70, Release, a_object, a_memory, object: GUESS(low) STANDIN

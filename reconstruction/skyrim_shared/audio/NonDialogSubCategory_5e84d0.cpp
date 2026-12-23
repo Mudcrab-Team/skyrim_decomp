@@ -10,7 +10,7 @@
 // Adds its own value to that of the group above it, up to the highest value there is.
 std::uint16_t NonDialogSubCategory::Slot06()
 {
-    const std::uint16_t parentVolume = g_parent5e84d0 ? g_parent5e84d0->Slot06() : 0;
-    const std::uint16_t volume = unk08 + parentVolume;
-    return volume > kMaxVolume ? kMaxVolume : volume;
+    const std::uint16_t parentValue = g_parent5e84d0 ? g_parent5e84d0->Slot06() : 0;
+    const std::uint16_t value = unk08 + parentValue;
+    return value > kMaxValue ? kMaxValue : value;
 }

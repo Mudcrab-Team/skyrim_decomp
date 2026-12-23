@@ -2,8 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
 // RecordData_387590, Load387590, a_file, kDataTag, first, second, third: GUESS(low) STANDIN
-// TESFile, TESFile::GetCurrentSubRecordType, TESFile::ReadData: CRASHLOGGER_PDB(59818@2026.10.24)
-// unk000, bigEndian, a_data, a_length: GUESS(low) STANDIN
+// TESFile, TESFile::GetTESChunkID, TESFile::ReadData: CRASHLOGGER_PDB(59818@2026.10.24)
+// unk000, bigEndian, a_data, a_length, the result of GetTESChunkID: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>
@@ -12,7 +12,7 @@
 class TESFile
 {
 public:
-    std::uint32_t GetCurrentSubRecordType();                 // callee at 0x1cdc10
+    std::uint32_t GetTESChunkID();                                 // callee at 0x1cdc10
     bool          ReadData(void* a_data, std::uint32_t a_length);  // callee at 0x1cdd10
 
     std::uint8_t unk000[0x2E9];  // 000

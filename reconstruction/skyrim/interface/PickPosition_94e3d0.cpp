@@ -16,17 +16,19 @@ namespace
 Vector_94e3d0 PickPosition_94e3d0::GetOffset() const
 {
     const float angle = (g_middleAngle20bafe0 - angleE0) * kDegreesToRadians;
+    // The angle goes through a vector on its way to the helper, as in the merged PlayerCharacter_6a1540.cpp.
+    const __m128 angleVector = _mm_set_ss(angle);
     // Both results come back in one vector.
-    const __m128 sinCos = Function15a8050(_mm_cvtss_f32(_mm_set_ss(angle)));
-    // The sine is the second number of it.
-    const __m128 sine = _mm_shuffle_ps(sinCos, sinCos, 1);
+    const __m128 sinCos = Function15a8050(_mm_cvtss_f32(angleVector));
+    // The cosine is the second number of it.
+    const __m128 cosine = _mm_shuffle_ps(sinCos, sinCos, 1);
     // The same distance scales both results.
     const __m128 distance = _mm_set_ss(g_distance20bb058);
     Vector_94e3d0 offset;
-    // The sine moves the pick sideways.
-    offset.x = -_mm_cvtss_f32(_mm_mul_ss(sine, distance));
+    // The cosine gives the way to the side.
+    offset.x = -_mm_cvtss_f32(_mm_mul_ss(cosine, distance));
     offset.y = 0.0f;
-    // The cosine, the first number, moves it up.
+    // The sine, the first number, gives the height.
     offset.z = _mm_cvtss_f32(_mm_mul_ss(sinCos, distance));
     return offset;
 }

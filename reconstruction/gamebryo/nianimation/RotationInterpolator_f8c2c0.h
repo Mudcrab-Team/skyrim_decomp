@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
-// RotationInterpolator_f8c2c0, KeyInterpolator_f63730, RotationKey_f8c2c0, RotationValue_f8c2c0, KeyData_f8c2c0, a_source, a_data, a_count, GetRotationKeys, count, keys, data, rotationKeys, rotationKeyCount, time, value, w, x, y, z, startRotation, Unk00, unk00, unk08, unk12, unk18, unk40: GUESS(low) STANDIN
+// RotationInterpolator_f8c2c0, KeyInterpolator_f63730, RotationKey_f8c2c0, RotationValue_f8c2c0, KeyData_f8c2c0, a_source, a_data, a_count, GetRotationKeys, count, keys, data, rotationKeys, rotationKeyCount, time, value, w, x, y, z, startRotation, Unk00, unk00, unk08, unk12, unk40: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>

@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; community declarations).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// FormGuard_36d550, FormManager_36d550, Discard63f650, a_form, form, unk00, kFormType: GUESS(low) STANDIN
+// FormGuard_36d550, FormManager_36d550, Discard63f650, a_form, form, temporary, unk00, kFormType: GUESS(low) STANDIN
 // g_formManager219e588: GUESS(low) STANDIN; named after its address
 // TESForm, TESForm::formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESForm::IsTemporaryFormID: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)

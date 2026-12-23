@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
 // HullBuilder_11401a0, HullVertex_11401a0, HullTriangle_11401a0, Bounds_11401a0, GetBounds, ComputePlane, ResetPlanes, ComputePlane11401f0, UpdatePlane1140480: GUESS(low) STANDIN
-// a_triangle, a_plane, a_check, a_first, a_second, a_third, vertices, triangles, vertex, triangle, next, position, corners, plane, min, max, bounds, upper, unk00, unk08, unk20, unk28, g_zero19ba670: GUESS(low) STANDIN
+// a_triangle, a_plane, a_check, a_first, a_second, a_third, vertices, triangles, vertex, triangle, next, position, corners, plane, min, max, bounds, unk00, unk08, unk20, unk28, g_zero19ba670: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>

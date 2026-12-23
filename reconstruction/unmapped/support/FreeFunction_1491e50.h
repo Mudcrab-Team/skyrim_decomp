@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; community declarations through the included headers).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Function1491e50, Function1492730, Find14966d0, a_list, a_name, a_restricted, IsOpen1491e50: GUESS(low) STANDIN; what the lists hold is not known
+// Function1491e50, Function1492730, Find14966d0, a_list, a_name, a_restricted, IsOpen1491e50, isMarked, isKnown, entry: GUESS(low) STANDIN; what the lists hold is not known
 // kModeMask, kModeUnrestricted, kModeAlways: GUESS(low) STANDIN; the two low bits of the flags decide who may look something up
 // TaggedStringList, Function1496840: GUESS(low); declared in the included header
 // Obj17c0500::g_unk33d37b8: GUESS(low) STANDIN; declared in the included header

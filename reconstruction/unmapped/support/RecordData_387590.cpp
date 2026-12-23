@@ -12,7 +12,7 @@
 // Reads the block when the file is at it and puts the first two numbers into this machine's byte order.
 void RecordData_387590::Load387590(TESFile* a_file)
 {
-    if (a_file && a_file->GetCurrentSubRecordType() == kDataTag) {
+    if (a_file && a_file->GetTESChunkID() == kDataTag) {
         a_file->ReadData(this, sizeof(RecordData_387590));
         if (a_file->bigEndian) {
             // NOTE: original quirk: the third number stays as it is.

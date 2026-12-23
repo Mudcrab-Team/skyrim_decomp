@@ -21,6 +21,7 @@ struct EmptyText139e8f0
         length(0)
     {
         room[0] = 0;
+        // NOTE: original quirk: the vector is emptied although it was just made.
         block.clear();
     }
 

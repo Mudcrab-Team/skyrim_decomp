@@ -9,6 +9,8 @@
 // Adapted bodies: TextBuffer_156b590::TextBuffer_156b590 follows the merged gamebryo/nimain/NiStringBuffer156b540_156b540.cpp.
 #include "TextBuffer_156b590.h"
 
+#include <cstring>
+
 // Allocates an empty text; a negative size counts as zero.
 TextBuffer_156b590::TextBuffer_156b590(int a_size)
 {
@@ -19,11 +21,7 @@ TextBuffer_156b590::TextBuffer_156b590(int a_size)
     // NOTE: original quirk: the terminator is written before the pointer is tested.
     text[0] = 0;
     if (text) {
-        std::size_t length = static_cast<std::size_t>(-1);
-        do {
-            ++length;
-        } while (text[length] != 0);
-        GetHeader()->length = length;
+        GetHeader()->length = std::strlen(text);
     }
 }
 

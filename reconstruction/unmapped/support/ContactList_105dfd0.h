@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
 // ContactList_105dfd0, Contact_105dfd0, Collidable_105dfd0, PropertyValue_105dfd0, UserObject_105dfd0, GetContactObject, GetOwner, GetGameObject, GetProperty1047d80, a_index, a_object, a_key: GUESS(low) STANDIN
-// contacts, collidable, ownerOffset, data, object, kUserObjectKey, user, unk00, unk08, unk38: GUESS(low) STANDIN
+// contacts, collidable, ownerOffset, data, object, kUserObjectKey, user, unk00, unk38: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>

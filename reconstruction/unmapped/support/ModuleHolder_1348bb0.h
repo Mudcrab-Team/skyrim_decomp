@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // ModuleHolder_1348bb0, LoadedModule1348bb0, Release, unk00, module, a_module: GUESS(low) STANDIN
 // gGlobalAllocFn, gGlobalFreeFn: GUESS(low) STANDIN; declared in the included header
+// FreeLibrary: the public Windows function
 #pragma once
 
 #include <cstdint>
