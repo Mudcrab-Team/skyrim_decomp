@@ -21,6 +21,7 @@ struct SoundNode_cd2d40
 // The ring; its sentinel is made on first use.
 struct SoundList_cd2d40
 {
+    // By reference: the caller's slot is read only after the storage is taken.
     bool AddFront(void* const& a_value);
 
     // Takes storage for one link.
