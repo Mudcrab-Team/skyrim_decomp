@@ -8,6 +8,7 @@ import re
 
 import record_store
 import build_model_trend as attribution
+import picture_style as look
 import progress_io
 import site_chrome as chrome
 
@@ -178,6 +179,32 @@ def html(rows, window=None):
             '<div class="notice" role="status" aria-live="polite"></div><script src="app.js" defer></script></body></html>')
 
 
+PICTURE = 'docs/leaderboard.svg'
+
+
+def picture(rows):
+    """The README's leaderboard: the site page's look with everyone listed, as one still image."""
+    rows = people(rows)
+    top, step = 116, 28
+    end = top + step * max(1, len(rows))
+    right = look.WIDTH - 36
+    body = ['<text class="h e" x="72" y="98">#</text><text class="h" x="96" y="98">CONTRIBUTOR</text>'
+            '<text class="h e" x="620" y="98">FUNCTIONS</text><text class="h n e" x="784" y="98">BYTES</text>'
+            f'<path d="M714 90H724L719 95Z" fill="{look.WHITE}"/><path d="M36 108H{right}" stroke="{look.LINE}"/>']
+    for rank, row in enumerate(rows, 1):
+        y = top + step * rank - 10
+        award = '' if row['tier'] == 'Contributor' else f'<tspan class="a" dx="8">{row["tier"]}</tspan>'
+        body.append(f'<text class="e" x="72" y="{y}">{rank}</text>'
+                    f'<text class="n" x="96" y="{y}">{escape(row["contributor"][1:])}{award}</text>'
+                    f'<text class="e" x="620" y="{y}">{row["functions"]:,}</text>'
+                    f'<text class="e" x="784" y="{y}">{row["bytes"]:,}</text>')
+    if not rows:
+        body.append(f'<text x="96" y="{top + step - 10}">No accepted contributions yet</text>')
+    body.append(f'<path d="M36 {end + 8}H{right}" stroke="{look.FAINT}"/>'
+                f'<text class="h m" x="{look.WIDTH // 2}" y="{end + 34}">Sort it and see function sizes on the site</text>')
+    return look.framed(end + 58, 'Contributor leaderboard, by matched bytes', 'Contributor leaderboard', body)
+
+
 def public_records(root, rows):
     from contributor_standing import load, standing
     ledger = load(root)
@@ -192,13 +219,14 @@ def write(root, data):
     rows = standings(root, data)
     (root / 'LEADERBOARD.md').write_text(markdown(rows))
     (root / 'data/contributors.json').write_text(json.dumps(public_records(root, rows), indent=2) + '\n')
+    (root / PICTURE).write_text(picture(rows), encoding='utf-8', newline='\n')
     return rows
 
 
 def main():
     data = progress_io.load(ROOT / 'data/progress.json')
     rows = write(ROOT, data)
-    print(f'Built LEADERBOARD.md; {len(people(rows))} contributor entries; accepted records only.')
+    print(f'Built LEADERBOARD.md and {PICTURE}; {len(people(rows))} contributor entries; accepted records only.')
 
 
 if __name__ == '__main__':

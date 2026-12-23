@@ -120,6 +120,24 @@ class Credits(unittest.TestCase):
         self.assertEqual([board.band(n) for n in (1, 255, 256, 511, 512, 1023, 1024, 4095, 4096)],
                          [0, 0, 1, 1, 2, 2, 3, 3, 4])
 
+    def test_the_readme_picture_shows_everyone_and_loads_nothing(self):
+        import xml.etree.ElementTree as ET
+        rows = [dict(contributor=f'@user{i}', functions=i, bytes=1000 - i, bands=[], tier=board.tier(i)) for i in range(1, 13)]
+        rows.insert(0, dict(contributor='project agents (gpt-6.1-sol)', functions=9, bytes=9999, bands=[], tier='Contributor'))
+        svg = board.picture(rows)
+        words = [''.join(node.itertext()) for node in ET.fromstring(svg).iter('{http://www.w3.org/2000/svg}text')]
+        self.assertIn('user1', words)
+        self.assertIn('user1010+', words)
+        self.assertIn('user1210+', words)
+        self.assertLess(words.index('user1'), words.index('user1210+'))
+        self.assertNotIn('project agents', svg)
+        self.assertEqual(svg.count('@font-face'), 1)
+        self.assertEqual(svg.count('http'), 1)  # the SVG namespace only
+        for forbidden in ('<script', '<image', '@import'):
+            self.assertNotIn(forbidden, svg)
+        self.assertIn('No accepted contributions yet', board.picture([]))
+        ET.fromstring(board.picture([]))
+
     def events(self):
         return dict(schema=1, contributors=dict(alice=dict(false_claims=[
             dict(pr=n, head='a' * 40, rvas=['0x1000'], check_run=n) for n in range(1, 4)], cleared_strikes=0)))
