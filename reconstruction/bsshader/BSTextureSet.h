@@ -3,6 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSTextureSet: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // BSTextureSet::GetRTTI, BSTextureSet::~BSTextureSet: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Adapted bodies: none known. The origin check reports NiRefObject::~NiRefObject as similar to momusdigital/f4_decomp@ac7151e src/f4staging/f4blk_140180000_3_f4.cpp:49 (no licence stated in the sibling pin); that file was not opened while drafting and nothing was adapted from it.
+// Sibling source: momusdigital/f4_decomp@ac7151e src/f4staging/f4blk_140180000_3_f4.cpp:49 resembles NiRefObject::~NiRefObject (not opened while drafting; nothing was adapted from it)
 // NiRTTI_BSTextureSet: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG's RTTI table name, declared here as a data object and bound by RVA in bind-hints.json
 #pragma once
 
@@ -117,3 +119,20 @@ public:
     virtual ~BSTextureSet();  // compared: 0x32df90 (scalar deleting destructor)
 };
 static_assert(sizeof(BSTextureSet) == 0x10, "BSTextureSet size");
+
+// PrimaryBase: GUESS(low) STANDIN; size and layout measured from the pinned image.
+// BGSTextureSet: GUESS(low) STANDIN; BSTextureSet is a secondary base at offset 0x30.
+class PrimaryBase
+{
+public:
+    virtual ~PrimaryBase();
+    char _pad[0x28];
+};
+static_assert(sizeof(PrimaryBase) == 0x30, "PrimaryBase size");
+
+class BGSTextureSet : public PrimaryBase, public BSTextureSet
+{
+public:
+    BGSTextureSet();
+    virtual ~BGSTextureSet();
+};
