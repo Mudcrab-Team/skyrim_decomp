@@ -2,7 +2,7 @@
 // Code origin: adapted from the sibling decompilation; adapted bodies are named in the .cpp.
 // SPDX-License-Identifier: CC0-1.0
 // EdgeRestore_1150610::Restore, EdgeRestore_1150610, Triangulator_1150610, Triangle_1150610, Edge_1150610, SavedEdge_1150610: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp; where the sibling only has an address, the name is chosen here
-// triangle, index, unk00, links, present, data, saved, SetEdgeData, Link, Twin, IsOpen, a_triangulator, a_edge, a_saved, value, twin, i: GUESS(low); puts the saved data back on a triangle edge and on its twin
+// triangle, index, first, second, third, unk18, unk20, links, present, data, saved, SetEdgeData, Link, Twin, IsOpen, a_triangulator, a_edge, a_saved, value, twin, i: GUESS(low); puts the saved data back on a triangle edge and on its twin
 #pragma once
 
 #include <cstdint>
@@ -42,7 +42,11 @@ struct Edge_1150610
 // A triangle of the mesh being built; each link holds the neighbour and its side in the low bits.
 struct Triangle_1150610
 {
-    std::uint64_t  unk00[5];  // 00
+    const void*    first;     // 00
+    const void*    second;    // 08
+    const void*    third;     // 10
+    std::uint64_t  unk18;     // 18
+    std::uint64_t  unk20;     // 20
     std::uintptr_t links[3];  // 28
 };
 
