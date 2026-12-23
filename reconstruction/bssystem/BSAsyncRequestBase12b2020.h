@@ -5,7 +5,7 @@
 // Adapted bodies: none.
 // BSPlatform: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSAsyncRequestBase12b2020, a_other, result, id, name, flag: GUESS(low) STANDIN; a view of BSAsyncRequestBase
-// RequestResult12b3440, unk00: GUESS(low) STANDIN; its destructor is not declared here
+// RequestResult12b3440, unk00: GUESS(low) STANDIN; its destructor is declared without an address, since nothing here calls it
 // MovedName12b2020: GUESS(low) STANDIN; the move constructor of BSFixedString
 #pragma once
 

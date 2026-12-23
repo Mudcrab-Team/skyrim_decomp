@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation).
+// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; community headers through the included headers).
 // Code origin: declarations follow the cited siblings; offsets come from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f20000_5_f2.cpp:7
@@ -20,7 +20,7 @@ struct BSTTuple
 
 namespace TupleUtils
 {
-// Sorts by the first value, the largest first.
+// Whether the first value is greater than that of the pivot. A partition with it sorts the smallest first.
 template <class First, class Second>
 struct FirstObjectSortingFunctor
 {
@@ -30,7 +30,7 @@ struct FirstObjectSortingFunctor
     }
 };
 
-// Sorts by the second value, the largest first.
+// Whether the second value is greater than that of the pivot. A partition with it sorts the smallest first.
 template <class First, class Second>
 struct SecondObjectSortingFunctor
 {

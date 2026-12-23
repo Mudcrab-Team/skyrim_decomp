@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; CrashLogger names).
+// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; CrashLogger names; community headers, the public New Vegas sibling decompilation, the public Fallout 3 sibling decompilation through the included headers).
 // Code origin: declarations follow the cited sibling; offsets come from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141cf0000_e_o2.cpp:392
@@ -6,7 +6,8 @@
 // ParticleRecord, ParticleData, activeCount, age, lifeSpan, sizes, particles: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSPSysScaleModifier, scales: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Update: GUESS(low) STANDIN; the name the cited sibling gives this function
-// BSTableCurve, Function1007700: CRASHLOGGER_PDB(59818@2026.10.24); declared in the included header
+// BSTableCurve: CRASHLOGGER_PDB(59818@2026.10.24); declared in the included header
+// Function1007700: GUESS(low) STANDIN; declared in the included header
 // unk00, unk10, unk14, unk25, unk26, unk27, unk50, unk7E, a_time, a_data: GUESS(low) STANDIN
 #pragma once
 

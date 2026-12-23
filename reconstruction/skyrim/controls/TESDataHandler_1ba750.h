@@ -6,7 +6,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140110000_9_f4.cpp:8
 // TESDataHandler, SortInteriorCells, CreateFormOfType, IFormFactory, GetFormFactory, CreateForm: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // NiTArray, NiTPrimitiveArray, Compact, GetEffectiveSize, GetAt, SetAt, TESForm: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in gamebryo/nimain/NiPoint3_f23b90.h
+// NiPoint3: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); declared in gamebryo/nimain/NiPoint3_f23b90.h
 // interiorCells, _data, _capacity, _freeIdx, _size, _growthSize: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // AutoMemContext: SYMBOLS(fo4-pdb); declared in bscore/AutoMemContext.h
 // TESObjectREFR1ba750, TESObjectCELL1ba750, TESWorldSpace1ba750: GUESS(low) STANDIN; TESObjectREFR, TESObjectCELL and TESWorldSpace reduced to what is used here

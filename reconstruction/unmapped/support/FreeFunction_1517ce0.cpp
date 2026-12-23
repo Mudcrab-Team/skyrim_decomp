@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; the pinned image listing; the public Fallout 4 sibling decompilation).
+// Source exposure: mixed (community declarations; the pinned image listing; the public Fallout 4 sibling decompilation; CrashLogger names, the public Fallout 3 sibling decompilation through the included headers).
 // Code origin: adapted from the cited sibling body and checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Licence note: FreeFunction_1517920.h (GPL-3.0-or-later, states its licence) is only included; nothing in this file is adapted from it.

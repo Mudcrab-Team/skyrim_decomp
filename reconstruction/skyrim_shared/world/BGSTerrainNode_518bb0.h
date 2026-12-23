@@ -1,10 +1,10 @@
-// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; community headers).
+// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; community headers; the public New Vegas sibling decompilation, the public Fallout 3 sibling decompilation through the included headers).
 // Code origin: declarations follow the cited sibling; offsets come from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1407c0000_6_o2.cpp:111
 // BGSTerrainNode, BGSTerrainManager, BGSDistantTreeBlock, GetPointIsInNode, GetTreeBlockForPoint, GetLevel, GetChild, pManager, TreeHandle, pChildren, uiNodeState, iTreeLevel: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // IsLoaded, Get, Entry, pEntry, uiFlags, pData: GUESS(low) STANDIN; the cited segment uses these names
-// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in gamebryo/nimain/NiPoint3_f23b90.h
+// NiPoint3: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); declared in gamebryo/nimain/NiPoint3_f23b90.h
 // TreeBlockHandle518bb0, unkNN: GUESS(low) STANDIN; NN is the offset
 // kStateMask, kStateLoaded, kStateReady, kChildCount, a_point, a_index: GUESS(low) STANDIN
 // Adapted bodies: GetLevel, GetChild are treated as adapted; the sibling sources cited in this header have bodies of the same shape.

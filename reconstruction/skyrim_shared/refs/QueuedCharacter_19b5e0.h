@@ -2,7 +2,7 @@
 // Code origin: declarations follow the cited sibling; offsets come from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141420000_c_o2.cpp:435
-// QueuedCharacter: EXE_RTTI
+// QueuedCharacter: EXE_RTTI; that this destructor belongs to the class is a guess (low)
 // QueuedReference: CRASHLOGGER_PDB(59818@2026.10.24)
 // QueuedResource19b5e0, QueuedResourcePointer, refCount, object, reference, resource2E0, resource2E8, unk000: GUESS(low) STANDIN
 #pragma once

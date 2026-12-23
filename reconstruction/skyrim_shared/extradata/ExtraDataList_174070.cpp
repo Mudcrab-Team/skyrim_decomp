@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation).
+// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; community headers, the public New Vegas sibling decompilation, the public Fallout 3 sibling decompilation through the included headers).
 // Code origin: adapted from the cited sibling bodies and checked against the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/o2-fpfast-reconstruction.json
@@ -44,6 +44,7 @@ void ExtraDataList::SetWaterCurrentLinearVelocity(const NiPoint3& a_velocity)
 }
 
 // The same for the angular velocity.
+// NOTE: original quirk: this looks for an entry of the linear type as well; one entry holds both velocities.
 void ExtraDataList::SetWaterCurrentAngularVelocity(const NiPoint3& a_velocity)
 {
     BSCurrent::ActionArray* actions =

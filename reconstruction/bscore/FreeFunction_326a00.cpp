@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; a matched repo unit adapted from another sibling, through the included header).
+// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; a matched repo unit adapted from another sibling, through the included header; community headers through the included headers).
 // Code origin: adapted from the cited sibling bodies and checked against the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/o2-fpfast-reconstruction.json

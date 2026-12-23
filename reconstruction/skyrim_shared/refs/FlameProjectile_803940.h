@@ -1,11 +1,11 @@
-// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; community headers; the public Fallout 3 sibling decompilation).
+// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; community headers; the public Fallout 3 sibling decompilation; the public New Vegas sibling decompilation through the included headers).
 // Code origin: declarations follow the cited sibling; offsets come from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140fd0000_7_o2.cpp:267
 // TestBit: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
 // FlameProjectile, Function803940, ProjectileBase803940, ProjectileModel803940, base, model, flameNode, node, state, flags, modelName, unkNN: GUESS(low) STANDIN; NN is the offset
-// kStateMask, kLoaded, kLoadedShared: GUESS(low) STANDIN
+// kHasFlameModelBit, kStateMask, kLoaded, kLoadedShared: GUESS(low) STANDIN
 // NiAVObject, Clone: declared in gamebryo/nimain/NiAVObject_f23b90.h
 // Adapted bodies: TestBit is treated as adapted; the sibling sources cited in this header have a body of the same shape.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d95240.cpp:1117
@@ -20,6 +20,11 @@
 // Partial view of the projectile's base form.
 struct ProjectileBase803940
 {
+    enum : std::uint32_t
+    {
+        kHasFlameModelBit = 3  // named from its use here: the base form has a second model
+    };
+
     std::uint8_t  unk00[0x80];  // 00
     std::uint32_t flags;        // 80
     std::uint8_t  unk84[0x8C];  // 84

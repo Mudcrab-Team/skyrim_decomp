@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation).
+// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; community headers through the included headers).
 // Code origin: adapted from the cited sibling body and checked against the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
@@ -10,10 +10,10 @@
 
 #include "bscore/Unlockce0f40.h"
 
-// The partition step of a quicksort: moves the elements that sort before the first one to its left
-// and returns the place where that first element ends up.
+// The partition step of a quicksort: moves the elements that belong after the first one to its right, the
+// others to its left, and returns the place where that first element ends up.
 std::uint32_t Partition793f80(AvoidanceTupleArray& a_array,
-                              const TupleUtils::SecondObjectSortingFunctor<IMovementAvoidanceManager::AvoidanceData, float>& a_isBefore,
+                              const TupleUtils::SecondObjectSortingFunctor<IMovementAvoidanceManager::AvoidanceData, float>& a_isAfter,
                               std::uint32_t a_low, std::uint32_t a_high)
 {
     std::uint32_t left = a_low;
@@ -21,10 +21,10 @@ std::uint32_t Partition793f80(AvoidanceTupleArray& a_array,
     AvoidanceTuple temporary;
     std::uint32_t last = a_high;
     while (left < last) {
-        while (left < last && a_isBefore(a_array[last], pivot)) {
+        while (left < last && a_isAfter(a_array[last], pivot)) {
             --last;
         }
-        while (left < last && !a_isBefore(a_array[left], pivot)) {
+        while (left < last && !a_isAfter(a_array[left], pivot)) {
             ++left;
         }
         if (left < last) {

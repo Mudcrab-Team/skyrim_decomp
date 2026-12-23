@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; symbol-file names and community names through the included headers; a matched repo unit through the included header).
+// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; symbol-file names and community names through the included headers; a matched repo unit through the included header; the public New Vegas sibling decompilation, the public Fallout 3 sibling decompilation through the included headers).
 // Code origin: declarations follow the cited sibling; offsets come from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1407b0000_0_f4_mbstarray.cpp:10

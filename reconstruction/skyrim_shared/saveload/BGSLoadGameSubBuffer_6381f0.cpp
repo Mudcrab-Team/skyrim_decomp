@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation).
+// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; community headers, CrashLogger names, the public New Vegas sibling decompilation, the public Fallout 3 sibling decompilation through the included headers).
 // Code origin: adapted from the cited sibling body and checked against the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
@@ -8,11 +8,6 @@
 // Adapted bodies: follows the cited function of momusdigital/f4_decomp@ac7151ed (CC0-1.0).
 #include "BGSLoadGameSubBuffer_6381f0.h"
 
-namespace
-{
-constexpr std::uint8_t kActorFormType = 0x3E;
-}
-
 // Loads the queued character controller of an actor; anything that cannot take one is reported.
 void BGSLoadGameSubBuffer::LoadCharController(TESForm* a_form)
 {
@@ -20,7 +15,7 @@ void BGSLoadGameSubBuffer::LoadCharController(TESForm* a_form)
     CreateLoadFormData(buffer, a_form);
     TESObjectREFR* ref = a_form->AsReference();
     if (ref) {
-        Actor* actor = ref->cFormType == kActorFormType ? static_cast<Actor*>(ref) : nullptr;
+        Actor* actor = ref->AsActor();
         if (actor) {
             if (actor->GetCharController()) {
                 actor->currentProcess->LoadCharController(&buffer);

@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation).
+// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; community headers, CrashLogger names, sibling symbol map, the public Fallout 3 sibling decompilation through the included headers).
 // Code origin: adapted from the cited sibling body and checked against the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
@@ -34,7 +34,7 @@ void NiGeometryDataefaf20::Replace(std::uint16_t a_vertices, Vertices a_vertex, 
     }
 
     vertices = a_vertices;
-    dataFlags &= 0xFFE;
+    dataFlags &= ~(NiGeometryData::NBT_METHOD_MASK | NiGeometryData::TEXTURE_SET_MASK);
     dataFlags |= (a_numTextureSets & NiGeometryData::TEXTURE_SET_MASK) | a_nbtMethod;
 
     const std::uint16_t activeVertices = GetActiveVertexCount();

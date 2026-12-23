@@ -10,7 +10,7 @@
 
 #include <utility>
 
-// Takes over the request; only its name is moved, the rest is copied.
+// Takes over the request; the result and the name are moved, the plain values copied.
 BSPlatform::BSAsyncRequestBase12b2020::BSAsyncRequestBase12b2020(BSAsyncRequestBase12b2020&& a_other)
     : result(std::move(a_other.result)), id(a_other.id), name(std::move(a_other.name)), flag(a_other.flag)
 {

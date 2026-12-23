@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; a matched repo unit through the included header).
+// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; a matched repo unit through the included header; community headers, sibling symbol map through the included headers).
 // Code origin: declarations follow the cited sibling; offsets come from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b20000_7_o2.cpp:498

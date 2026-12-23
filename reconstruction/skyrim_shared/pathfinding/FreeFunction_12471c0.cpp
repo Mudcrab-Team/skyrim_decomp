@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation).
+// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; community headers, the public New Vegas sibling decompilation, the public Fallout 3 sibling decompilation through the included headers).
 // Code origin: adapted from the cited sibling body and checked against the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/o2-fpfast-reconstruction.json
@@ -9,6 +9,7 @@
 #include "FreeFunction_12471c0.h"
 
 // Finds the polygon's edge that is closest to the point and tells whether the point is on its left.
+// NOTE: original quirk: a polygon needs at least two corners; with one no edge is chosen, with none the count wraps.
 bool IsLeftOfClosestEdge12471c0(NavmeshPolygon12471c0* a_polygon, const NiPoint3& a_location)
 {
     float closestDistance = FLT_MAX;

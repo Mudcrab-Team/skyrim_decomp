@@ -1,7 +1,7 @@
-// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation).
+// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; community headers, CrashLogger names, sibling symbol map, the public Fallout 3 sibling decompilation through the included headers).
 // Code origin: the class is declared in the included header; offsets come from the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
-// NiGeometryData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); declared in NiGeometryData_ef9cc0.h
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// NiGeometryData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in NiGeometryData_ef9cc0.h
 // g_opaqueBlack20ceee0: GUESS(low) STANDIN; the name follows NiQuatTransform.h
 #pragma once
 
