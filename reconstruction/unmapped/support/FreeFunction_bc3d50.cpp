@@ -10,7 +10,7 @@
 #include <intrin.h>
 
 // The array keeps its entries in place when the top bit of its flags is set.
-static bool StoresInPlace(const Array_11eafe0& a_array)
+static inline bool StoresInPlace(const Array_11eafe0& a_array)
 {
     return a_array.flags < 0;
 }
