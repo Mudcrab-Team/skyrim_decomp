@@ -7,7 +7,7 @@
 #include "Obj140780.h"
 
 // Calls a function with one argument.
-void Obj140780::Function140780(Callback140780 a_callback, void* const& a_argument)
+void Obj140780::Function140780(Callback123310 a_callback, void* const& a_argument)
 {
     a_callback(a_argument);
 }

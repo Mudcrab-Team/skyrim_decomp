@@ -7,7 +7,7 @@
 
 using Compare12b200 = bool (*)(void*, void*);
 
-void Implement12b200(void** a_first, void** a_last, std::int64_t a_count, Compare12b200 a_compare);
+void Implement12b200(void** a_first, void** a_last, std::int64_t a_count, Compare12b200 a_compare);  // external: 0x12b260
 
 class Obj12b200
 {

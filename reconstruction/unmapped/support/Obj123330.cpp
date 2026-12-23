@@ -7,7 +7,7 @@
 #include "Obj123330.h"
 
 // Calls a function with one argument; the first two arguments are not used.
-void Obj123330::Function123330(void* a_unused1, void* a_unused2, Callback123330& a_callback, void* const& a_argument)
+void Obj123330::Function123330(void* a_unused1, void* a_unused2, Callback123310& a_callback, void* const& a_argument)
 {
     a_callback(a_argument);
 }

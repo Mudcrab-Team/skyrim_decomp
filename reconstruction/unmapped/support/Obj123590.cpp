@@ -7,7 +7,7 @@
 #include "Obj123590.h"
 
 // Calls a function with one argument.
-void Obj123590::Function123590(Callback123590 a_callback, void* const& a_argument)
+void Obj123590::Function123590(Callback123310 a_callback, void* const& a_argument)
 {
     a_callback(a_argument);
 }

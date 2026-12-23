@@ -7,7 +7,7 @@
 
 struct Pair119ea0
 {
-    // Not implicit: a trivially copyable pair of this size would be returned in a register, and this one is not.
+    // guess: the pair has a copy constructor of its own.
     Pair119ea0(const Pair119ea0& a_other) : unk00(a_other.unk00), unk04(a_other.unk04) {}
 
     std::uint32_t unk00;  // 00
