@@ -5,9 +5,9 @@
 // CI hash: 0xe13400 ??$Add@PEAUObject@HashTypes_e15110@@@?$GHashSetBase@PEAUObject@HashTypes_e15110@@U?$PointerHash@UObject@HashTypes_e15110@@@@U?$GlobalHashAllocator@$01@@V?$GHashsetCachedEntry@PEAUObject@HashTypes_e15110@@U?$PointerHash@UObject@HashTypes_e15110@@@@@@@@QEAAXPEAXAEBQEAUObject@HashTypes_e15110@@@Z
 // 0xe15110 GHashSetBase::SetRawCapacity, HashTypes_e15110::Table
 // CI hash: 0xe15110 ?SetRawCapacity@?$GHashSetBase@PEAUObject@HashTypes_e15110@@U?$PointerHash@UObject@HashTypes_e15110@@@@U?$GlobalHashAllocator@$01@@V?$GHashsetCachedEntry@PEAUObject@HashTypes_e15110@@U?$PointerHash@UObject@HashTypes_e15110@@@@@@@@QEAAXPEAX_K@Z
-// Adapted bodies: the members of GHashSetBase, its entries and GHashNode from CharmedBaryon/CommonLibSSE-NG@b93280e (MIT); GHashSetBase.h names the files and lines.
+// Adapted bodies: the members of GHashSetBase and its entries from CharmedBaryon/CommonLibSSE-NG@b93280e (MIT); GHashSetBase.h names the files and lines.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
 #include "HashTypes_e15110.h"
 
-// Adds a key. All compared functions are reached from this member.
+// Adds a key. All compared functions are reached from this member; the member itself is not compared.
 template void HashTypes_e15110::Table::Add(HashTypes_e15110::Object* const&);

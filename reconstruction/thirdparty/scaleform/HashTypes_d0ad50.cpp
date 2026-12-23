@@ -7,9 +7,9 @@
 // CI hash: 0xd08a00 ??$Add@PEAUGASStringNode@@@?$GHashSetBase@PEAUGASStringNode@@UNodeHash@HashTypes_d0ad50@@U?$AutoHashAllocator@$0BED@@@V?$GHashsetEntry@PEAUGASStringNode@@UNodeHash@HashTypes_d0ad50@@@@@@QEAAXPEAXAEBQEAUGASStringNode@@_K@Z
 // 0xd0ad50 GHashSetBase::SetRawCapacity, HashTypes_d0ad50::Table
 // CI hash: 0xd0ad50 ?SetRawCapacity@?$GHashSetBase@PEAUGASStringNode@@UNodeHash@HashTypes_d0ad50@@U?$AutoHashAllocator@$0BED@@@V?$GHashsetEntry@PEAUGASStringNode@@UNodeHash@HashTypes_d0ad50@@@@@@QEAAXPEAX_K@Z
-// Adapted bodies: the members of GHashSetBase, its entries and GHashNode from CharmedBaryon/CommonLibSSE-NG@b93280e (MIT); GHashSetBase.h names the files and lines.
+// Adapted bodies: the members of GHashSetBase and its entries from CharmedBaryon/CommonLibSSE-NG@b93280e (MIT); GHashSetBase.h names the files and lines.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
 #include "HashTypes_d0ad50.h"
 
-// Adds a key. All compared functions are reached from this member.
+// Adds a key. All compared functions are reached from this member; the member itself is not compared.
 template void HashTypes_d0ad50::Table::Add(GASStringNode* const&);

@@ -9,7 +9,8 @@
 #include "GHashSetBase.h"
 #include "HeapString.h"
 
-// A map from a string to a number.
+// A map from a string to a number. HashTypes_decb10 has the same table type; what tells the original types apart is
+// not known.
 struct HashTypes_d59ac0
 {
     using Table = GHash<LocalHeapString, std::uint32_t, HeapString::NoCaseHashFunctor, AutoHashAllocator<0x2>>;

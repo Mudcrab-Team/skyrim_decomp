@@ -10,7 +10,8 @@
 #include "GPtr.h"
 #include "GRefCountImpl.h"
 
-// A map from a word to a counted object.
+// A map from a word to a counted object. HashTypes_dec190 and HashTypes_e62250 have the same table type: the image
+// has the functions three times, and what tells the original types apart is not known.
 struct HashTypes_dec410
 {
     using Table = GHash<std::uint64_t, GPtr<GRefCountImpl>, GFixedSizeHash<std::uint64_t>, AutoHashAllocator<0x2>>;

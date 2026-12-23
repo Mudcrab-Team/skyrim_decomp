@@ -7,6 +7,6 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
 #include "HashTypes_d84fb0.h"
 
-// Adds a key with its value. All compared functions are reached from this member. The compiler also writes the grow
-// function of this table here; it does not match the image and is not claimed.
+// Adds a key with its value. All compared functions are reached from this member; the member itself is not compared.
+// The compiler also writes the grow function of this table here; it does not match the image and is not claimed.
 template void HashTypes_d84fb0::Table::Add(const LocalHeapString&, const std::uint64_t&);

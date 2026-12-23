@@ -8,7 +8,7 @@
 // GlobalHashAllocator, AutoHashAllocator, HeapHashAllocator: STANDIN GUESS(low); stand for the community's allocator bases, with the statistics id as a parameter
 // GHashUncached: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a class there, an alias here
 // GHashSet::Clear: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the community set inherits it from GHashSetBase
-// GHashSetBase::ValueType, a_ptr, GetEntry, PointerHash, IdentityHash, kUnusedEntry, kEndOfChain, kMinSize, kNaturalLog2, lastIndex, GHashSetUncached: GUESS(low)
+// GHashSetBase::ValueType, a_ptr, GetEntry, PointerHash, IdentityHash, kUnusedEntry, kEndOfChain, kMinSize, kNaturalLog2, lastIndex, a_index, GHashSetUncached: GUESS(low)
 // Entry, HashNode, HashF, Allocator, Container, BaseType, C, U, T, K: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Ref, StatID, a_heap: GUESS(low); template and helper parameters
 // Adapted bodies: from CharmedBaryon/CommonLibSSE-NG@b93280e (MIT): GHashSetBase.h:191 (destructor), :220 (Clear), :258 and :524 (Add), :375 (CheckExpand), :570 (E, GetEntry here), :582 (SetRawCapacity); GHashsetEntry.h:14 to :45; GHashsetCachedEntry.h:15 to :51; GHashNode.h:12 to :85; GFixedSizeHash.h:10 to :23; GHashSet.h (Add, destructor); GHash.h (Add, Clear, destructor), all under include/RE/G/. The same bodies also appear in powerof3/CommonLibSSE@654e55f (GPL-3.0). No code was adapted from the fork.
@@ -420,7 +420,8 @@ public:
     // Frees the table with the base below it.
     ~GHashSet() {}
 
-    // Removes every key. The community set only inherits this from its base; the forward is added here, as the map has it.
+    // Removes every key. The community set only inherits this from its base. The forward is added here, as the map has it,
+    // because three set tables match only with it; whether the original has it is not known.
     void Clear() { BaseType::Clear(); }
 
     // Adds a key.

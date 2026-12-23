@@ -9,5 +9,5 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
 #include "HashTypes_e1fd10.h"
 
-// Adds a key with its value. All compared functions are reached from this member.
+// Adds a key with its value. All compared functions are reached from this member; the member itself is not compared.
 template void HashTypes_e1fd10::Table::Add(const float&, const std::uint32_t&);

@@ -11,5 +11,5 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
 #include "HashTypes_d55800.h"
 
-// Adds a key with its value. All compared functions are reached from this member.
+// Adds a key with its value. All compared functions are reached from this member; the member itself is not compared.
 template void HashTypes_d55800::Table::Add(const GASStringKey&, const HashTypes_d55800::Value&);

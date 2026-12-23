@@ -5,12 +5,13 @@
 // CI hash: 0xd3d630 ??$Add@V?$GPtr@UObject@HashTypes_d559e0@@@@@?$GHashSetBase@V?$GPtr@UObject@HashTypes_d559e0@@@@UNumberHash@HashTypes_d559e0@@U?$GlobalHashAllocator@$01@@V?$GHashsetCachedEntry@V?$GPtr@UObject@HashTypes_d559e0@@@@UNumberHash@HashTypes_d559e0@@@@@@QEAAXPEAXAEBV?$GPtr@UObject@HashTypes_d559e0@@@@_K@Z
 // 0xd559e0 GHashSetBase::SetRawCapacity, HashTypes_d559e0::Table
 // CI hash: 0xd559e0 ?SetRawCapacity@?$GHashSetBase@V?$GPtr@UObject@HashTypes_d559e0@@@@UNumberHash@HashTypes_d559e0@@U?$GlobalHashAllocator@$01@@V?$GHashsetCachedEntry@V?$GPtr@UObject@HashTypes_d559e0@@@@UNumberHash@HashTypes_d559e0@@@@@@QEAAXPEAX_K@Z
-// Adapted bodies: the members of GHashSetBase, its entries and GHashNode from CharmedBaryon/CommonLibSSE-NG@b93280e (MIT); GHashSetBase.h names the files and lines.
+// Adapted bodies: the members of GHashSetBase and its entries from CharmedBaryon/CommonLibSSE-NG@b93280e (MIT); GHashSetBase.h names the files and lines.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
 #include "HashTypes_d559e0.h"
 
-// Adds a key. All compared functions are reached from this member.
+// Adds a key. All compared functions are reached from this member; the member itself is not compared.
 template void HashTypes_d559e0::Table::Add(const GPtr<HashTypes_d559e0::Object>&);
 
-// The image keeps the Clear of this table as a function of its own; its grow function calls it.
+// The image keeps a Clear of this table as a function of its own, and its grow function calls it. This one is not
+// compared here.
 template void HashTypes_d559e0::Table::Clear();

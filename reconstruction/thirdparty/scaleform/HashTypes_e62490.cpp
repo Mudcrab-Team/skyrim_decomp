@@ -3,9 +3,10 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0xe62490 GHashSetBase::SetRawCapacity, HashTypes_e62490::Table
 // CI hash: 0xe62490 ?SetRawCapacity@?$GHashSetBase@_KV?$GFixedSizeHash@_K@@U?$GlobalHashAllocator@$01@@V?$GHashsetCachedEntry@_KV?$GFixedSizeHash@_K@@@@@@QEAAXPEAX_K@Z
-// Adapted bodies: the members of GHashSetBase, its entries and GHashNode from CharmedBaryon/CommonLibSSE-NG@b93280e (MIT); GHashSetBase.h names the files and lines.
+// Adapted bodies: the members of GHashSetBase and its entries from CharmedBaryon/CommonLibSSE-NG@b93280e (MIT); GHashSetBase.h names the files and lines.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
 #include "HashTypes_e62490.h"
 
-// Adds a key. All compared functions are reached from this member.
+// Adds a key. All compared functions are reached from this member; the member itself is not compared. The insert into
+// the base set that the compiler also writes here is not claimed.
 template void HashTypes_e62490::Table::Add(const std::uint64_t&);

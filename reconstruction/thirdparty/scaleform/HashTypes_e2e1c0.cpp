@@ -9,8 +9,9 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
 #include "HashTypes_e2e1c0.h"
 
-// Adds a key with its value. All compared functions are reached from this member.
+// Adds a key with its value. All compared functions are reached from this member; the member itself is not compared.
 template void HashTypes_e2e1c0::Table::Add(const HashTypes_e2e1c0::Key&, const std::uint32_t&);
 
-// The image keeps the Clear of this table as a function of its own; its grow function calls it.
+// The image keeps a Clear of this table as a function of its own, and its grow function calls it. This one is not
+// compared here.
 template void HashTypes_e2e1c0::Table::Clear();

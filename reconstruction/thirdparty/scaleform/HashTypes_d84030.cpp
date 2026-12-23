@@ -11,8 +11,9 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
 #include "HashTypes_d84030.h"
 
-// Adds a key with its value. All compared functions are reached from this member.
+// Adds a key with its value. All compared functions are reached from this member; the member itself is not compared.
 template void HashTypes_d84030::Table::Add(const LocalHeapString&, const ResourceReference&);
 
-// The image keeps the destructor of this table as a function of its own; its grow function calls it.
+// The image keeps a destructor of this table as a function of its own, and its grow function calls it. This one is
+// not compared here.
 template HashTypes_d84030::Table::~GHash();

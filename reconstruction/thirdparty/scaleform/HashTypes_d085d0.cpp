@@ -7,12 +7,13 @@
 // CI hash: 0xd065d0 ??$Add@PEAVGFxResource@@@?$GHashSetBase@PEAVGFxResource@@U?$PointerHash@VGFxResource@@@@U?$GlobalHashAllocator@$01@@V?$GHashsetEntry@PEAVGFxResource@@U?$PointerHash@VGFxResource@@@@@@@@QEAAXPEAXAEBQEAVGFxResource@@_K@Z
 // 0xd085d0 GHashSetBase::SetRawCapacity, HashTypes_d085d0::Table
 // CI hash: 0xd085d0 ?SetRawCapacity@?$GHashSetBase@PEAVGFxResource@@U?$PointerHash@VGFxResource@@@@U?$GlobalHashAllocator@$01@@V?$GHashsetEntry@PEAVGFxResource@@U?$PointerHash@VGFxResource@@@@@@@@QEAAXPEAX_K@Z
-// Adapted bodies: the members of GHashSetBase, its entries and GHashNode from CharmedBaryon/CommonLibSSE-NG@b93280e (MIT); GHashSetBase.h names the files and lines.
+// Adapted bodies: the members of GHashSetBase and its entries from CharmedBaryon/CommonLibSSE-NG@b93280e (MIT); GHashSetBase.h names the files and lines.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
 #include "HashTypes_d085d0.h"
 
-// Adds a key. All compared functions are reached from this member.
+// Adds a key. All compared functions are reached from this member; the member itself is not compared.
 template void HashTypes_d085d0::Table::Add(GFxResource* const&);
 
-// The image keeps the Clear of this table as a function of its own; its grow function calls it.
+// The image keeps a Clear of this table as a function of its own, and its grow function calls it. This one is not
+// compared here.
 template void HashTypes_d085d0::Table::Clear();

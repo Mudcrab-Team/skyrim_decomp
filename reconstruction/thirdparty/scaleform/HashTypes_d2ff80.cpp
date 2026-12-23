@@ -7,6 +7,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
 #include "HashTypes_d2ff80.h"
 
-// Adds a key with its value. All compared functions are reached from this member. The compiler also writes the insert
-// for a stored node and the grow function here; those two do not match the image and are not claimed.
+// Adds a key with its value. All compared functions are reached from this member; the member itself is not compared.
+// The compiler also writes the insert for a stored node and the grow function here; those two do not match the image
+// and are not claimed.
 template void HashTypes_d2ff80::Table::Add(const HashTypes_d2ff80::Key&, const HashTypes_d2ff80::Values&);

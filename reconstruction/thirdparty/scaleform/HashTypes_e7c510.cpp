@@ -5,10 +5,10 @@
 // CI hash: 0xe7c510 ??$Add@G@?$GHashSetBase@GV?$GFixedSizeHash@G@@U?$GlobalHashAllocator@$01@@V?$GHashsetCachedEntry@GV?$GFixedSizeHash@G@@@@@@QEAAXPEAXAEBG@Z
 // 0xe7cd50 GHashSetBase::Add, with a known hash, HashTypes_e7c510::Table
 // CI hash: 0xe7cd50 ??$Add@G@?$GHashSetBase@GV?$GFixedSizeHash@G@@U?$GlobalHashAllocator@$01@@V?$GHashsetCachedEntry@GV?$GFixedSizeHash@G@@@@@@QEAAXPEAXAEBG_K@Z
-// Adapted bodies: the members of GHashSetBase, its entries and GHashNode from CharmedBaryon/CommonLibSSE-NG@b93280e (MIT); GHashSetBase.h names the files and lines.
+// Adapted bodies: the members of GHashSetBase and its entries from CharmedBaryon/CommonLibSSE-NG@b93280e (MIT); GHashSetBase.h names the files and lines.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
 #include "HashTypes_e7c510.h"
 
-// Adds a key. All compared functions are reached from this member. The compiler also writes the grow function of this
-// table here; it does not match the image and is not claimed.
+// Adds a key. All compared functions are reached from this member; the member itself is not compared. The compiler
+// also writes the grow function of this table here; it does not match the image and is not claimed.
 template void HashTypes_e7c510::Table::Add(const std::uint16_t&);

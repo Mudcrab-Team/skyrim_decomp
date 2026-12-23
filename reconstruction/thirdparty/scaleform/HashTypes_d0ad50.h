@@ -7,7 +7,7 @@
 #include "ASConstString_d36040.h"
 #include "GHashSetBase.h"
 
-// The set of all script string nodes, by the hash that each node keeps.
+// A set of script string nodes, by the hash that each node keeps.
 struct HashTypes_d0ad50
 {
     // Returns the word that holds the hash and the flag bits.

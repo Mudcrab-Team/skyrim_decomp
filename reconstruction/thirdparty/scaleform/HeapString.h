@@ -26,7 +26,8 @@ public:
     ~HeapString()
     {
         DataDesc* desc = GetDesc();
-        // The image drops this count with a locked instruction.
+        // The count is dropped atomically, because threads share the text.
+        // volatile: GString.h declares the count so; the cast only changes the integer type for the intrinsic
         if (_InterlockedExchangeAdd(reinterpret_cast<volatile long*>(&desc->refCount), -1) - 1 == 0) {
             GMemory::pGlobalHeap->Free(desc);
         }
