@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x4828e0 BSTArray<Element4828e0,BSTArrayHeapAllocator>::AddUnique
 // CI hash: 0x4828e0 ?AddUnique@?$BSTArray@UElement4828e0@@VBSTArrayHeapAllocator@@@@QEAAIAEBUElement4828e0@@@Z
-// Adapted bodies: BSTArray::Add from fo4-private@1b765c70 src/BSCore/BSTArray.h:332 (author-permission), which the function calls; the body stands in BSTArray_ce0a20.h
+// Adapted bodies: BSTArray::Add from fo4-private@1b765c70 src/BSCore/BSTArray.h:332 (author-permission) and BSTArray::ConstructItems (ConstructDefaultItems there) from fo4-private@1b765c70 src/BSCore/BSTArray.h:427 (author-permission), which the function runs; the bodies stand in BSTArray_ce0a20.h
 #include "BSTArray_4828e0.h"
 
 // The append of a new value to a heap array.

@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x5acc10 BSTArray<Element5acc10,BSTArrayHeapAllocator>::BSTArray
 // CI hash: 0x5acc10 ??0?$BSTArray@UElement5acc10@@VBSTArrayHeapAllocator@@@@QEAA@AEBV0@@Z
-// Adapted bodies: BSTArray::Add from fo4-private@1b765c70 src/BSCore/BSTArray.h:332 (author-permission), which the constructor calls; the body stands in BSTArray_ce0a20.h
+// Adapted bodies: BSTArray::Add from fo4-private@1b765c70 src/BSCore/BSTArray.h:332 (author-permission) and BSTArray::ConstructItems (ConstructDefaultItems there) from fo4-private@1b765c70 src/BSCore/BSTArray.h:427 (author-permission), which the constructor runs; the bodies stand in BSTArray_ce0a20.h
 #include "BSTArray_5acc10.h"
 
 // The copy constructor of a heap array.

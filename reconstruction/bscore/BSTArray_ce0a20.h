@@ -15,7 +15,7 @@
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:425
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:427
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:447
-// Adapted bodies: BSTArray::Add(const T&) from fo4-private@1b765c70 src/BSCore/BSTArray.h:332, through the matched bscore/BSTArray_3aa130.h, and BSTArray::Add() after it; BSTArray::SetSize from fo4-private@1b765c70 src/BSCore/BSTArray.h:425, as the matched bsshader/ShadowSceneNode.h and bsshader/BSShadowLight_Members.cpp have it; both BSTArray::ConstructItems after ConstructDefaultItems from fo4-private@1b765c70 src/BSCore/BSTArray.h:427, through the matched bscore/BSTArray_1272400.h; BSTArray::DestructItems from fo4-private@1b765c70 src/BSCore/BSTArray.h:447, through the matched bscore/BSTArray_5adaf0.h (all author-permission); BSTArray::operator[], treated as adapted, has the form of CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h:469 (MIT), which powerof3/CommonLibSSE@654e55f include/RE/B/BSTArray.h:493 (GPL-3.0) also carries; nothing was taken from the fork
+// Adapted bodies: BSTArray::Add(const T&) from fo4-private@1b765c70 src/BSCore/BSTArray.h:332, through the matched bscore/BSTArray_3aa130.h, and BSTArray::Add() and BSTArray::AddUnchecked after it; BSTArray::SetSize from fo4-private@1b765c70 src/BSCore/BSTArray.h:425, as the matched bsshader/ShadowSceneNode.h and bsshader/BSShadowLight_Members.cpp have it; both BSTArray::ConstructItems after ConstructDefaultItems from fo4-private@1b765c70 src/BSCore/BSTArray.h:427, through the matched bscore/BSTArray_1272400.h; BSTArray::DestructItems from fo4-private@1b765c70 src/BSCore/BSTArray.h:447, through the matched bscore/BSTArray_5adaf0.h (all author-permission); BSTArray::operator[], treated as adapted, has the form of CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h:469 (MIT), which powerof3/CommonLibSSE@654e55f include/RE/B/BSTArray.h:493 (GPL-3.0) also carries; nothing was taken from the fork
 #pragma once
 
 #include <cstddef>
@@ -146,7 +146,7 @@ public:
 };
 static_assert(sizeof(BSTSmallArrayHeapAllocator<8>) == 0x10, "BSTSmallArrayHeapAllocator size");
 
-// Forwards the calls of the shared work to one storage. The virtual functions are declared only.
+// Forwards the calls of the shared work to one storage. The virtual functions are declared only, except the empty destructor.
 template <class A>
 class BSTArrayAllocatorFunctor : public BSTArrayBase::IAllocatorFunctor
 {

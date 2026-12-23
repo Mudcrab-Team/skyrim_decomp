@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x123ca80 BSTArray<Element123ca80,BSScrapArrayAllocator>::AddUnique
 // CI hash: 0x123ca80 ?AddUnique@?$BSTArray@UElement123ca80@@VBSScrapArrayAllocator@@@@QEAAIAEBUElement123ca80@@@Z
-// Adapted bodies: BSTArray::Add from fo4-private@1b765c70 src/BSCore/BSTArray.h:332 (author-permission), which the function calls; the body stands in BSTArray_ce0a20.h
+// Adapted bodies: BSTArray::Add from fo4-private@1b765c70 src/BSCore/BSTArray.h:332 (author-permission) and BSTArray::ConstructItems (ConstructDefaultItems there) from fo4-private@1b765c70 src/BSCore/BSTArray.h:427 (author-permission), which the function runs; the bodies stand in BSTArray_ce0a20.h
 #include "BSTArray_123ca80.h"
 
 // The append of a new value to a scrap array.

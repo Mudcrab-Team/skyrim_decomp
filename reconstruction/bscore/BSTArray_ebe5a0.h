@@ -8,7 +8,7 @@
 
 #include <cstdint>
 
-// One pointer that starts at null; the object is not known.
+// One pointer that starts at null; the object is not known. NOTE: a plain 8-byte number that starts at 0 gives the same code.
 struct Elementebe5a0
 {
     Elementebe5a0() :

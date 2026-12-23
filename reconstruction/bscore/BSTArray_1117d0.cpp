@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x1117d0 BSTArray<Element1117d0,BSTArrayHeapAllocator>::AddUnchecked
 // CI hash: 0x1117d0 ?AddUnchecked@?$BSTArray@UElement1117d0@@VBSTArrayHeapAllocator@@@@QEAAIAEBUElement1117d0@@@Z
-// Adapted bodies: the copy members of BSString from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSString.h:102 (MIT), which stand in BSString_10d710.h; the body of AddUnchecked stands in BSTArray_ce0a20.h
+// Adapted bodies: BSTArray::AddUnchecked after BSTArray::Add from fo4-private@1b765c70 src/BSCore/BSTArray.h:332 (author-permission), without the test for memory; the body stands in BSTArray_ce0a20.h; the copy members of BSString from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSString.h:102 (MIT), which stand in BSString_10d710.h
 #include "BSTArray_1117d0.h"
 
 // The append without a test for memory, to a heap array.

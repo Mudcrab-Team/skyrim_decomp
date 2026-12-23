@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x14c8d30 BSTArray<ArrayScriptReference,BSTArrayHeapAllocator>::Add
 // CI hash: 0x14c8d30 ?Add@?$BSTArray@VArrayScriptReference@@VBSTArrayHeapAllocator@@@@QEAAIAEBVArrayScriptReference@@@Z
-// Adapted bodies: BSTArray::Add from fo4-private@1b765c70 src/BSCore/BSTArray.h:332 (author-permission); the body stands in BSTArray_ce0a20.h
+// Adapted bodies: BSTArray::Add from fo4-private@1b765c70 src/BSCore/BSTArray.h:332 (author-permission) and BSTArray::ConstructItems (ConstructDefaultItems there) from fo4-private@1b765c70 src/BSCore/BSTArray.h:427 (author-permission), which it runs; the bodies stand in BSTArray_ce0a20.h
 #include "BSTArray_14c8d30.h"
 
 // The append to a heap array.

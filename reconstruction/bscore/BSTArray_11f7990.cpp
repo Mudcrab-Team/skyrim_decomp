@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x11f7990 BSTArray<Element11f7990,BSTSmallArrayHeapAllocator<16>>::Add
 // CI hash: 0x11f7990 ?Add@?$BSTArray@UElement11f7990@@V?$BSTSmallArrayHeapAllocator@$0BA@@@@@QEAAIAEBUElement11f7990@@@Z
-// Adapted bodies: BSTArray::Add from fo4-private@1b765c70 src/BSCore/BSTArray.h:332 (author-permission); the body stands in BSTArray_ce0a20.h
+// Adapted bodies: BSTArray::Add from fo4-private@1b765c70 src/BSCore/BSTArray.h:332 (author-permission) and BSTArray::ConstructItems (ConstructDefaultItems there) from fo4-private@1b765c70 src/BSCore/BSTArray.h:427 (author-permission), which it runs; the bodies stand in BSTArray_ce0a20.h
 #include "BSTArray_11f7990.h"
 
 // The append to a small array with 0x10 bytes of inline storage.

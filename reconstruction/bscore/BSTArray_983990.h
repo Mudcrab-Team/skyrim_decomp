@@ -1,5 +1,6 @@
 // Source exposure: mixed (the pinned image listing; through the included headers: sibling game-code names and bodies, 2013 map names, type information of the image, CrashLogger PDB names, community headers).
-// Code origin: original; the element is written from the pinned image listing, the array comes from the included header.
+// Code origin: written from the pinned image listing, except the bodies listed under Adapted bodies; the array comes from the included header.
+// Adapted bodies: GFxValue::GFxValue(const GFxValue&) from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/G/GFxValue.cpp:525 with AcquireManagedValue at :1000 written in place, and GFxValue::IsManaged after IsManagedValue at :995 (MIT)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // unk0C, a_other: GUESS(low) STANDIN; only what the compared function shows is known
 // GFxValue, GFxValue::ObjectInterface, GFxValue::ObjectInterface::ObjectAddRef: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

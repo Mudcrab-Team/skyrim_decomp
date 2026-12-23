@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x8eec60 ArrayHolder_8eec60::ArrayHolder_8eec60
 // CI hash: 0x8eec60 ??0ArrayHolder_8eec60@@QEAA@AEBV?$BSTArray@UElement8eec60@@VBSScrapArrayAllocator@@@@@Z
-// Adapted bodies: BSTArray::Add from fo4-private@1b765c70 src/BSCore/BSTArray.h:332 (author-permission), which the constructor calls; the body stands in BSTArray_ce0a20.h
+// Adapted bodies: BSTArray::Add from fo4-private@1b765c70 src/BSCore/BSTArray.h:332 (author-permission) and BSTArray::ConstructItems (ConstructDefaultItems there) from fo4-private@1b765c70 src/BSCore/BSTArray.h:427 (author-permission), which the constructor runs; the bodies stand in BSTArray_ce0a20.h
 #include "ArrayHolder_8eec60.h"
 
 // Builds the array from a scrap array.
