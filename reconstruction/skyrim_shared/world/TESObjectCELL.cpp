@@ -18,6 +18,7 @@
 // 0x2bf5c0 TESObjectCELL::Function2bf5c0
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none
+// Similarities: TestBit (inline flag-test helper in TESObjectCELL.h) resembles a CommonLibSSE bit-test utility; upstream body not opened
 // 0x2c5ca0 TESObjectCELL::Function2c5ca0
 // 0x2c5ce0 TESObjectCELL::QCanHideLOD
 // 0x2c1210 TESObjectCELL::Function2c1210
