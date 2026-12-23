@@ -114,7 +114,7 @@ public:
                 ++entry;
             }
             if (a_freeEntries) {
-                Entry* storage = entries;
+                Entry* storage = entries;  // guess: read before the manager is fetched, from the shape of the code
                 MemoryManager::Instance().Deallocate(storage, false);
                 counts.capacity = 0;
                 entries = nullptr;

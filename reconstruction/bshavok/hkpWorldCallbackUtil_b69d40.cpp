@@ -40,9 +40,9 @@ void hkpWorldCallbackUtil::fireActionAdded(hkpWorld* a_world, hkpAction* a_actio
 {
     for (int i = a_world->actionListeners._size - 1; i >= 0; --i) {
         if (a_world->actionListeners._data[i]) {
-            hkTimerWrite("TtactAddCb");
+            writeTimerCommand("TtactAddCb");
             a_world->actionListeners._data[i]->actionAddedCallback(a_action);
-            hkTimerWrite("Et");
+            writeTimerCommand("Et");
         }
     }
     removeNullListeners(a_world->actionListeners);
@@ -53,9 +53,9 @@ void hkpWorldCallbackUtil::fireActionRemoved(hkpWorld* a_world, hkpAction* a_act
 {
     for (int i = a_world->actionListeners._size - 1; i >= 0; --i) {
         if (a_world->actionListeners._data[i]) {
-            hkTimerWrite("TtactRemCb");
+            writeTimerCommand("TtactRemCb");
             a_world->actionListeners._data[i]->actionRemovedCallback(a_action);
-            hkTimerWrite("Et");
+            writeTimerCommand("Et");
         }
     }
     removeNullListeners(a_world->actionListeners);
@@ -66,9 +66,9 @@ void hkpWorldCallbackUtil::fireEntityAdded(hkpWorld* a_world, hkpEntity* a_entit
 {
     for (int i = a_world->entityListeners._size - 1; i >= 0; --i) {
         if (a_world->entityListeners._data[i]) {
-            hkTimerWrite("TtentAddCb");
+            writeTimerCommand("TtentAddCb");
             a_world->entityListeners._data[i]->entityAddedCallback(a_entity);
-            hkTimerWrite("Et");
+            writeTimerCommand("Et");
         }
     }
     removeNullListeners(a_world->entityListeners);
@@ -79,9 +79,9 @@ void hkpWorldCallbackUtil::fireEntityRemoved(hkpWorld* a_world, hkpEntity* a_ent
 {
     for (int i = a_world->entityListeners._size - 1; i >= 0; --i) {
         if (a_world->entityListeners._data[i]) {
-            hkTimerWrite("TtentRemCb");
+            writeTimerCommand("TtentRemCb");
             a_world->entityListeners._data[i]->entityRemovedCallback(a_entity);
-            hkTimerWrite("Et");
+            writeTimerCommand("Et");
         }
     }
     removeNullListeners(a_world->entityListeners);
@@ -92,9 +92,9 @@ void hkpWorldCallbackUtil::fireEntityShapeSet(hkpWorld* a_world, hkpEntity* a_en
 {
     for (int i = a_world->entityListeners._size - 1; i >= 0; --i) {
         if (a_world->entityListeners._data[i]) {
-            hkTimerWrite("TtsetShapeCb");
+            writeTimerCommand("TtsetShapeCb");
             a_world->entityListeners._data[i]->entityShapeSetCallback(a_entity);
-            hkTimerWrite("Et");
+            writeTimerCommand("Et");
         }
     }
     removeNullListeners(a_world->entityListeners);
@@ -105,9 +105,9 @@ void hkpWorldCallbackUtil::fireEntitySetMotionType(hkpWorld* a_world, hkpEntity*
 {
     for (int i = a_world->entityListeners._size - 1; i >= 0; --i) {
         if (a_world->entityListeners._data[i]) {
-            hkTimerWrite("TtsetMotionTypeCb");
+            writeTimerCommand("TtsetMotionTypeCb");
             a_world->entityListeners._data[i]->entitySetMotionTypeCallback(a_entity);
-            hkTimerWrite("Et");
+            writeTimerCommand("Et");
         }
     }
     removeNullListeners(a_world->entityListeners);
@@ -118,9 +118,9 @@ void hkpWorldCallbackUtil::firePhantomAdded(hkpWorld* a_world, hkpPhantom* a_pha
 {
     for (int i = a_world->phantomListeners._size - 1; i >= 0; --i) {
         if (a_world->phantomListeners._data[i]) {
-            hkTimerWrite("TtphntAddCb");
+            writeTimerCommand("TtphntAddCb");
             a_world->phantomListeners._data[i]->phantomAddedCallback(a_phantom);
-            hkTimerWrite("Et");
+            writeTimerCommand("Et");
         }
     }
     removeNullListeners(a_world->phantomListeners);
@@ -131,9 +131,9 @@ void hkpWorldCallbackUtil::firePhantomRemoved(hkpWorld* a_world, hkpPhantom* a_p
 {
     for (int i = a_world->phantomListeners._size - 1; i >= 0; --i) {
         if (a_world->phantomListeners._data[i]) {
-            hkTimerWrite("TtphntRemCb");
+            writeTimerCommand("TtphntRemCb");
             a_world->phantomListeners._data[i]->phantomRemovedCallback(a_phantom);
-            hkTimerWrite("Et");
+            writeTimerCommand("Et");
         }
     }
     removeNullListeners(a_world->phantomListeners);
@@ -144,9 +144,9 @@ void hkpWorldCallbackUtil::firePhantomShapeSet(hkpWorld* a_world, hkpPhantom* a_
 {
     for (int i = a_world->phantomListeners._size - 1; i >= 0; --i) {
         if (a_world->phantomListeners._data[i]) {
-            hkTimerWrite("TtsetShapeCb");
+            writeTimerCommand("TtsetShapeCb");
             a_world->phantomListeners._data[i]->phantomShapeSetCallback(a_phantom);
-            hkTimerWrite("Et");
+            writeTimerCommand("Et");
         }
     }
     removeNullListeners(a_world->phantomListeners);
@@ -157,9 +157,9 @@ void hkpWorldCallbackUtil::fireConstraintAdded(hkpWorld* a_world, hkpConstraintI
 {
     for (int i = a_world->constraintListeners._size - 1; i >= 0; --i) {
         if (a_world->constraintListeners._data[i]) {
-            hkTimerWrite("TtconAddCb");
+            writeTimerCommand("TtconAddCb");
             a_world->constraintListeners._data[i]->constraintAddedCallback(a_constraint);
-            hkTimerWrite("Et");
+            writeTimerCommand("Et");
         }
     }
     removeNullListeners(a_world->constraintListeners);
@@ -170,9 +170,9 @@ void hkpWorldCallbackUtil::fireConstraintRemoved(hkpWorld* a_world, hkpConstrain
 {
     for (int i = a_world->constraintListeners._size - 1; i >= 0; --i) {
         if (a_world->constraintListeners._data[i]) {
-            hkTimerWrite("TtconRemCb");
+            writeTimerCommand("TtconRemCb");
             a_world->constraintListeners._data[i]->constraintRemovedCallback(a_constraint);
-            hkTimerWrite("Et");
+            writeTimerCommand("Et");
         }
     }
     removeNullListeners(a_world->constraintListeners);
@@ -183,9 +183,9 @@ void hkpWorldCallbackUtil::fireConstraintViolated(hkpWorld* a_world, hkpConstrai
 {
     for (int i = a_world->constraintListeners._size - 1; i >= 0; --i) {
         if (a_world->constraintListeners._data[i]) {
-            hkTimerWrite("TtconVioCb");
+            writeTimerCommand("TtconVioCb");
             a_world->constraintListeners._data[i]->constraintViolatedCallback(a_constraint);
-            hkTimerWrite("Et");
+            writeTimerCommand("Et");
         }
     }
     removeNullListeners(a_world->constraintListeners);
@@ -196,9 +196,9 @@ void hkpWorldCallbackUtil::fireContactCollisionAdded(hkpWorld* a_world, const hk
 {
     for (int i = a_world->contactListeners._size - 1; i >= 0; --i) {
         if (a_world->contactListeners._data[i]) {
-            hkTimerWrite("TtNewCollCb");
+            writeTimerCommand("TtNewCollCb");
             a_world->contactListeners._data[i]->collisionAddedCallback(a_event);
-            hkTimerWrite("Et");
+            writeTimerCommand("Et");
         }
     }
     removeNullListeners(a_world->contactListeners);
@@ -209,9 +209,9 @@ void hkpWorldCallbackUtil::fireContactCollisionRemoved(hkpWorld* a_world, const 
 {
     for (int i = a_world->contactListeners._size - 1; i >= 0; --i) {
         if (a_world->contactListeners._data[i]) {
-            hkTimerWrite("TtFinCollCb");
+            writeTimerCommand("TtFinCollCb");
             a_world->contactListeners._data[i]->collisionRemovedCallback(a_event);
-            hkTimerWrite("Et");
+            writeTimerCommand("Et");
         }
     }
     removeNullListeners(a_world->contactListeners);
@@ -222,9 +222,9 @@ void hkpWorldCallbackUtil::fireInactiveEntityMoved(hkpWorld* a_world, hkpEntity*
 {
     for (int i = a_world->worldPostSimulationListeners._size - 1; i >= 0; --i) {
         if (a_world->worldPostSimulationListeners._data[i]) {
-            hkTimerWrite("TtentMvdCb");
+            writeTimerCommand("TtentMvdCb");
             a_world->worldPostSimulationListeners._data[i]->inactiveEntityMovedCallback(a_entity);
-            hkTimerWrite("Et");
+            writeTimerCommand("Et");
         }
     }
     removeNullListeners(a_world->worldPostSimulationListeners);

@@ -12,6 +12,6 @@ hkpMalleableConstraintData::hkpMalleableConstraintData(hkFinishLoadedObjectFlag 
     hkpConstraintData(a_flag), atoms(a_flag)
 {
     if (a_flag.finishing) {
-        atoms.bridgeAtom.init(this);
+        atoms.atom.init(this);
     }
 }

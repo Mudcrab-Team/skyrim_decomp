@@ -1,12 +1,13 @@
 // Source exposure: mixed (the pinned image listing; community declarations; CrashLogger PDB names).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below.
+// Code origin: original reconstruction from the pinned image listing; no Scaleform SDK source was used; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GASObject, GASObjectInterface, GASStringContext, GASGlobalContext, GRefCountBaseGC, Unk_00, Unk_01, refCount, globalContext, Set__proto__, __proto__: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GASValue: CRASHLOGGER_PDB(59818@2026.10.24)
+// GASValue, GASPrototypeBase: CRASHLOGGER_PDB(59818@2026.10.24)
 // GASAsBroadcasterProto, GASAsBroadcasterObject, GASKeyProto, GASKeyObject, GASMouseProto, GASMouseObject, GASSelectionProto, GASSelectionObject, GASImeProto, GASImeObject: GUESS(medium) OBSERVED STANDIN; the script class is the one whose functions the table in the image names; the image keeps no type names for these tables
 // functions1a34660, functions1a35510, functions1a35b30, functions1a36660, functions1a38250: GUESS(low) STANDIN
-// GASPrototype, GASPrototypeBase, Init, InitFunctionMembers, SetMemberRaw, GASFunctionRef, GASPropFlags, NameFunction, AddRef, Release, ReleaseInternal, protoName, function, localFrame, flags, constructor, unkInitConstructor, storage, kUnset, kCountMask, kKeptByAddRef, kDontEnum, kDontDelete: GUESS(low) STANDIN
+// GASPrototype, Init, AddFunctions, StoreMember, ScriptFunctionHandle, ScriptMemberFlags, NamedFunction, AddRef, Release, OnReleased, protoName, function, frame, flags, constructor, unk20, storage, kUnset, kCountMask, kKeptByAddRef, kDontEnum, kDontDelete: GUESS(low) STANDIN
 // name, type, unk000, unk08, unk18, unk38, unkA0, a_context, a_object, a_prototype, a_constructor, a_this, a_functions, a_flags, a_type, a_name, a_value: GUESS(low) STANDIN
+// The guessed names describe what the code does; GASPrototype and the Proto suffix follow the CrashLogger PDB names of this family (GASPrototypeBase, GASArrayProto). kDontEnum and kDontDelete are the property attributes of the ECMAScript 3 standard.
 // The shared GASObject.h is not used: it declares no constructor, and the prototypes need the one at 0xd10ff0.
 #pragma once
 
@@ -31,7 +32,7 @@ public:
 };
 
 // How a member of a script object may be used.
-class GASPropFlags
+class ScriptMemberFlags
 {
 public:
     enum : std::uint8_t
@@ -40,7 +41,7 @@ public:
         kDontDelete = 2
     };
 
-    explicit GASPropFlags(std::uint8_t a_flags) : flags(a_flags) {}
+    explicit ScriptMemberFlags(std::uint8_t a_flags) : flags(a_flags) {}
 
     std::uint8_t flags;  // 00
 };
@@ -81,11 +82,11 @@ public:
     {
         if (refCount & kCountMask) {
             --refCount;
-            ReleaseInternal();
+            OnReleased();
         }
     }
 
-    void ReleaseInternal();  // callee at 0xcf6c80
+    void OnReleased();  // callee at 0xcf6c80
 
     void*         unk08;     // 08
     std::uint32_t refCount;  // 10
@@ -97,7 +98,7 @@ class GASObjectInterface
 public:
     virtual ~GASObjectInterface();  // 00
 
-    void SetMemberRaw(GASStringContext* a_context, const GASString& a_name, const GASValue& a_value, const GASPropFlags& a_flags);  // callee at 0xd14300
+    void StoreMember(GASStringContext* a_context, const GASString& a_name, const GASValue& a_value, const ScriptMemberFlags& a_flags);  // callee at 0xd14300
 
     // Sets the prototype; an object that had none also gets the member that scripts read it by.
     void Set__proto__(GASStringContext* a_context, GASObject* a_object);
@@ -118,8 +119,8 @@ static_assert(sizeof(GASObject) == 0x68, "GASObject size");
 inline void GASObjectInterface::Set__proto__(GASStringContext* a_context, GASObject* a_object)
 {
     if (!__proto__) {
-        SetMemberRaw(a_context, a_context->globalContext->protoName, GASValue(GASValue::kUnset),
-            GASPropFlags(GASPropFlags::kDontEnum | GASPropFlags::kDontDelete));
+        StoreMember(a_context, a_context->globalContext->protoName, GASValue(GASValue::kUnset),
+            ScriptMemberFlags(ScriptMemberFlags::kDontEnum | ScriptMemberFlags::kDontDelete));
     }
     if (a_object) {
         a_object->AddRef();
@@ -131,23 +132,23 @@ inline void GASObjectInterface::Set__proto__(GASStringContext* a_context, GASObj
 }
 
 // A reference to a script function and the frame it runs in.
-class GASFunctionRef
+class ScriptFunctionHandle
 {
 public:
-    GASFunctionRef()
+    ScriptFunctionHandle()
     {
         flags = 0;
         function = nullptr;
-        localFrame = nullptr;
+        frame = nullptr;
     }
 
-    void*        function;    // 00
-    void*        localFrame;  // 08
-    std::uint8_t flags;       // 10
+    void*        function;  // 00
+    void*        frame;     // 08
+    std::uint8_t flags;     // 10
 };
 
 // A member function with the name that scripts use for it. A table of them ends with a null name.
-struct NameFunction
+struct NamedFunction
 {
     const char* name;    // 00
     void (*function)();  // 08
@@ -160,12 +161,12 @@ public:
     GASPrototypeBase() : unkA0(0) {}
     virtual ~GASPrototypeBase();
 
-    void Init(GASObject* a_this, GASStringContext* a_context, const GASFunctionRef& a_constructor);  // callee at 0xd13210
-    void InitFunctionMembers(GASObject* a_this, GASStringContext* a_context, const NameFunction* a_functions, const GASPropFlags& a_flags);  // callee at 0xd13360
+    void Init(GASObject* a_this, GASStringContext* a_context, const ScriptFunctionHandle& a_constructor);  // callee at 0xd13210
+    void AddFunctions(GASObject* a_this, GASStringContext* a_context, const NamedFunction* a_functions, const ScriptMemberFlags& a_flags);  // callee at 0xd13360
 
-    GASFunctionRef constructor;         // 08
-    GASFunctionRef unkInitConstructor;  // 20
-    void*          unkA0;               // 38
+    ScriptFunctionHandle constructor;  // 08
+    ScriptFunctionHandle unk20;        // 20
+    void*                unkA0;        // 38
 };
 
 // Makes a prototype object out of a script class.
@@ -173,7 +174,7 @@ template <class T>
 class GASPrototype : public T, public GASPrototypeBase
 {
 public:
-    GASPrototype(GASStringContext* a_context, GASObject* a_prototype, const GASFunctionRef& a_constructor) :
+    GASPrototype(GASStringContext* a_context, GASObject* a_prototype, const ScriptFunctionHandle& a_constructor) :
         T(a_context, a_prototype)
     {
         Init(this, a_context, a_constructor);
@@ -193,10 +194,10 @@ public:
 class GASAsBroadcasterProto : public GASPrototype<GASAsBroadcasterObject>
 {
 public:
-    GASAsBroadcasterProto(GASStringContext* a_context, GASObject* a_prototype, const GASFunctionRef& a_constructor);
+    GASAsBroadcasterProto(GASStringContext* a_context, GASObject* a_prototype, const ScriptFunctionHandle& a_constructor);
 
     // The functions that scripts call.
-    static const NameFunction functions1a34660[];
+    static const NamedFunction functions1a34660[];
 };
 
 class GASKeyObject : public GASObject
@@ -212,10 +213,10 @@ public:
 class GASKeyProto : public GASPrototype<GASKeyObject>
 {
 public:
-    GASKeyProto(GASStringContext* a_context, GASObject* a_prototype, const GASFunctionRef& a_constructor);
+    GASKeyProto(GASStringContext* a_context, GASObject* a_prototype, const ScriptFunctionHandle& a_constructor);
 
     // The functions that scripts call.
-    static const NameFunction functions1a35510[];
+    static const NamedFunction functions1a35510[];
 };
 
 class GASMouseObject : public GASObject
@@ -231,10 +232,10 @@ public:
 class GASMouseProto : public GASPrototype<GASMouseObject>
 {
 public:
-    GASMouseProto(GASStringContext* a_context, GASObject* a_prototype, const GASFunctionRef& a_constructor);
+    GASMouseProto(GASStringContext* a_context, GASObject* a_prototype, const ScriptFunctionHandle& a_constructor);
 
     // The functions that scripts call.
-    static const NameFunction functions1a35b30[];
+    static const NamedFunction functions1a35b30[];
 };
 
 class GASSelectionObject : public GASObject
@@ -250,10 +251,10 @@ public:
 class GASSelectionProto : public GASPrototype<GASSelectionObject>
 {
 public:
-    GASSelectionProto(GASStringContext* a_context, GASObject* a_prototype, const GASFunctionRef& a_constructor);
+    GASSelectionProto(GASStringContext* a_context, GASObject* a_prototype, const ScriptFunctionHandle& a_constructor);
 
     // The functions that scripts call.
-    static const NameFunction functions1a36660[];
+    static const NamedFunction functions1a36660[];
 };
 
 class GASImeObject : public GASObject
@@ -269,8 +270,8 @@ public:
 class GASImeProto : public GASPrototype<GASImeObject>
 {
 public:
-    GASImeProto(GASStringContext* a_context, GASObject* a_prototype, const GASFunctionRef& a_constructor);
+    GASImeProto(GASStringContext* a_context, GASObject* a_prototype, const ScriptFunctionHandle& a_constructor);
 
     // The functions that scripts call.
-    static const NameFunction functions1a38250[];
+    static const NamedFunction functions1a38250[];
 };

@@ -14,5 +14,5 @@ public:
     // Used on an object that was loaded from a file; it keeps the loaded data and sets the bridge atom up again.
     explicit hkpBallSocketChainData(hkFinishLoadedObjectFlag a_flag);
 
-    BridgeAtoms atoms;  // 18
+    OwnedBridgeAtom atoms;  // 18
 };

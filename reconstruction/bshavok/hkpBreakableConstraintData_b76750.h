@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpConstraintData, userData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkpBridgeConstraintAtom, init: CRASHLOGGER_PDB(59818@2026.10.24)
-// BridgeAtoms, buildJacobianFunc, constraintData, bridgeAtom, unk00, a_flag, a_constraintData: GUESS(low) STANDIN
+// OwnedBridgeAtom, solverCallback, owner, atom, unk00, a_flag, a_owner: GUESS(low) STANDIN
 // hkpBreakableConstraintData: EXE_RTTI
 // atoms: GUESS(low) STANDIN
 #pragma once
@@ -17,24 +17,24 @@ class hkpConstraintData;
 struct hkpBridgeConstraintAtom
 {
     // Sets the atom up for its owner.
-    void init(hkpConstraintData* a_constraintData);  // callee at 0xb70360
+    void init(hkpConstraintData* a_owner);  // callee at 0xb70360
 
     std::uint64_t      unk00;           // 00
-    void*              buildJacobianFunc;  // 08
-    hkpConstraintData* constraintData;  // 10
+    void*              solverCallback;  // 08
+    hkpConstraintData* owner;           // 10
 };
 
 // The atoms of a constraint that brings its own solver code.
-struct BridgeAtoms
+struct OwnedBridgeAtom
 {
-    explicit BridgeAtoms(hkFinishLoadedObjectFlag a_flag)
+    explicit OwnedBridgeAtom(hkFinishLoadedObjectFlag a_flag)
     {
         if (a_flag.finishing) {
-            bridgeAtom.init(bridgeAtom.constraintData);
+            atom.init(atom.owner);
         }
     }
 
-    hkpBridgeConstraintAtom bridgeAtom;  // 00
+    hkpBridgeConstraintAtom atom;  // 00
 };
 
 // Partial view: only the virtual destructor of the base is declared; other slots are left out.
@@ -53,5 +53,5 @@ public:
     // Used on an object that was loaded from a file; it keeps the loaded data and sets the bridge atom up again.
     explicit hkpBreakableConstraintData(hkFinishLoadedObjectFlag a_flag);
 
-    BridgeAtoms atoms;  // 18
+    OwnedBridgeAtom atoms;  // 18
 };

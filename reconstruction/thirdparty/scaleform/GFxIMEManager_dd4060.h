@@ -1,15 +1,15 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community declarations).
 // Code origin: original reconstruction from the pinned image listing; no Scaleform SDK source was used; names as labelled below. The array growth is adapted, see Adapted bodies.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// GFxIMEManager, GFxMovieRoot, GFxMovieRoot::timeline, GASValue, GASEnvironment, GASEnvironment::globalContext, GASGlobalContext, GASStringManager, GASStringBuiltinManager::stringManager, GASStringNode, GASStringNode::ReleaseNode, GRefCountNTSImpl::Release: CRASHLOGGER_PDB(59818@2026.10.24)
+// GASFnCall, GFxIMEManager, GFxMovieRoot, GFxMovieRoot::timeline, GASValue, GASEnvironment, GASEnvironment::globalContext, GASGlobalContext, GASStringManager, GASStringBuiltinManager::stringManager, GASStringNode, GASStringNode::ReleaseNode, GRefCountNTSImpl::Release: CRASHLOGGER_PDB(59818@2026.10.24)
 // GRefCountImplCore, GRefCountNTSImpl, GRefCountNTSImpl::AddRef, _refCount, GFxSprite, GFxSprite::GetEnvironment: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GFxIMEManager::OnSwitchLanguage, GFxIMEManager::OnSetSupportedLanguages, GFxIMEManager::OnSetSupportedIMEs, GFxIMEManager::OnSetCurrentInputLanguage, GFxIMEManager::OnSetIMEName, GFxIMEManager::OnSetConversionStatus: GUESS(low); named after the ActionScript event that the queued function sends
 // SendSwitchLanguage, SendSetSupportedLanguages, SendSetSupportedIMEs, SendSetCurrentInputLanguage, SendSetIMEName, SendSetConversionStatus: GUESS(low) STANDIN; the queued functions, named after the same events
-// GASString, GASStringManager::CreateStringNode, GASValue::GASValue, GASValueArray, GASValueArray::PushBack, Resize, a_heapOwner, a_newSize, a_value, a_node, a_text, node, refCount, string, type, kString, kUndefined, data, size, capacity, a_rhs, a_first, a_count, a_newCapacity, DestructBackward, ResizeAndConstruct, Reserve, Function, element, oldSize, newCapacity, desc: GUESS(low)
-// GFxActionQueue, InsertEntry, a_priority, GFxActionEntry, SetCFunction, CFunction, GASFnCall, kCFunction, kIMEPriority, actionQueue, character, actionBuffer, function, arguments, a_character, a_function, a_arguments: GUESS(low) STANDIN
+// GASString, GASStringManager::CreateStringNode, GASValue::GASValue, GASValueArray, GASValueArray::PushBack, Resize, a_heapOwner, a_newSize, a_value, a_node, a_text, node, refCount, string, type, kString, kUndefined, data, size, capacity, a_rhs, a_first, a_count, a_newCapacity, DestructBackward, ResizeWithEmptyValues, Reserve, Function, element, oldSize, newCapacity, desc: GUESS(low)
+// MovieActionQueue, AddAction, a_priority, QueuedAction, SetNativeCall, NativeFunction, kNativeCall, kIMEPriority, queuedActions, character, scriptActions, function, arguments, a_character, a_function, a_arguments: GUESS(low) STANDIN
 // GPtr, Set, object, a_object, ActiveMovieHolder, m_activeMovieHolder, movie, refObj, QueueCall, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot0A, Slot0B, Slot0C, Slot0D, Slot0E, Slot0F, Slot10, Slot11, Slot12, Slot13, Slot14, Slot15, Slot16, Slot17, Slot18, Slot19, Slot1A, Slot1B, unk00, unk08, unk10, unk20, unk60, entry, holder, a_call: GUESS(low)
 // Adapted bodies: GASValueArray::Reserve follows the project's Arrayd50560::Reserve (thirdparty/scaleform/Arrayd50560.cpp), itself adapted from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GArrayDataBase.h:46 to 80 (GArrayDataBase::Reserve, MIT); GASValueArray::Resize and DestructBackward follow the project's ValueArrayd65850 (thirdparty/scaleform/ValueArrayd65850_d65850.h, CC0-1.0).
-// GASValue and GASGlobalContext are partial views; GASPrototype_db89d0.h has others and uses the shared GASString.h, while this header has its own GASString with inline counting; no unit uses both. The class name GASGlobalContext is in both sources that the two headers name.
+// GASValue and GASGlobalContext are partial views; GASPrototype_db89d0.h has others and uses the shared GASString.h, while this header has its own GASString with inline counting; no unit uses both. The class name GASGlobalContext is in both sources that the two headers name. stringManager is a member of the GASStringBuiltinManager base there; the view here folds that base into GASGlobalContext.
 #pragma once
 
 #include <cstddef>
@@ -133,7 +133,7 @@ public:
     // noinline: own body at its own RVA 0xd5afc0; the image calls it from OnSetConversionStatus
     __declspec(noinline) GASValueArray& operator=(const GASValueArray& a_rhs)
     {
-        ResizeAndConstruct(a_rhs.size);
+        ResizeWithEmptyValues(a_rhs.size);
         for (std::size_t i = 0; i < size; ++i) {
             data[i] = a_rhs.data[i];
         }
@@ -158,7 +158,7 @@ private:
     }
 
     // Sets the element count and gives every added element an empty value.
-    void ResizeAndConstruct(std::size_t a_newSize)
+    void ResizeWithEmptyValues(std::size_t a_newSize)
     {
         const std::size_t oldSize = size;
         Resize(this, a_newSize);
@@ -262,18 +262,18 @@ public:
 
 // The call record a queued C++ function receives.
 class GASFnCall;
-using CFunction = void (*)(const GASFnCall&);
+using NativeFunction = void (*)(const GASFnCall&);
 
 // One waiting action of a movie: either a script buffer or a C++ function with its arguments.
-class GFxActionEntry
+class QueuedAction
 {
 public:
     // Turns the entry into a call of a C++ function on behalf of a character.
-    void SetCFunction(GFxSprite* a_character, CFunction a_function, const GASValueArray* a_arguments)
+    void SetNativeCall(GFxSprite* a_character, NativeFunction a_function, const GASValueArray* a_arguments)
     {
-        type = kCFunction;
+        type = kNativeCall;
         character.Set(a_character);
-        actionBuffer.Set(nullptr);
+        scriptActions.Set(nullptr);
         function = a_function;
         if (a_arguments) {
             arguments = *a_arguments;
@@ -281,35 +281,35 @@ public:
     }
 
 private:
-    static constexpr std::uint32_t kCFunction = 4;
+    static constexpr std::uint32_t kNativeCall = 4;
 
     std::uint8_t           unk00[0x8];
-    std::uint32_t          type;          // 08
-    GPtr<GFxSprite>        character;     // 10
-    GPtr<GRefCountNTSImpl> actionBuffer;  // 18
+    std::uint32_t          type;           // 08
+    GPtr<GFxSprite>        character;      // 10
+    GPtr<GRefCountNTSImpl> scriptActions;  // 18
     std::uint8_t           unk20[0x28];
-    CFunction              function;   // 48
+    NativeFunction         function;   // 48
     GASValueArray          arguments;  // 50
 };
 
 // Actions wait here, sorted by priority, until the movie runs them.
-class GFxActionQueue
+class MovieActionQueue
 {
 public:
     static constexpr int kIMEPriority = 4;
 
-    GFxActionEntry* InsertEntry(int a_priority);  // callee at 0xd4aca0
+    QueuedAction* AddAction(int a_priority);  // callee at 0xd4aca0
 };
 
 class GFxMovieRoot
 {
 public:
-    std::uint8_t   unk00[0x58];
-    GFxSprite*     timeline;  // 58
-    std::uint8_t   unk60[0x24B0];
-    GFxActionQueue actionQueue;  // 2510
+    std::uint8_t     unk00[0x58];
+    GFxSprite*       timeline;  // 58
+    std::uint8_t     unk60[0x24B0];
+    MovieActionQueue queuedActions;  // 2510
 };
-static_assert(offsetof(GFxMovieRoot, actionQueue) == 0x2510, "GFxMovieRoot::actionQueue offset");
+static_assert(offsetof(GFxMovieRoot, queuedActions) == 0x2510, "GFxMovieRoot::queuedActions offset");
 
 struct ActiveMovieHolder
 {
@@ -345,7 +345,7 @@ public:
 
 private:
     // Queues a C++ function on the active movie, with the text as its only argument.
-    template <CFunction Function>
+    template <NativeFunction Function>
     void QueueCall(const char* a_text)
     {
         ActiveMovieHolder* holder = m_activeMovieHolder;
@@ -353,8 +353,8 @@ private:
         if (holder->movie) {
             GASString string(holder->movie->timeline->GetEnvironment()->globalContext->stringManager->CreateStringNode(a_text));
             arguments.PushBack(GASValue(string));
-            GFxActionEntry* entry = holder->movie->actionQueue.InsertEntry(GFxActionQueue::kIMEPriority);
-            entry->SetCFunction(holder->movie->timeline, Function, &arguments);
+            QueuedAction* entry = holder->movie->queuedActions.AddAction(MovieActionQueue::kIMEPriority);
+            entry->SetNativeCall(holder->movie->timeline, Function, &arguments);
         }
     }
 

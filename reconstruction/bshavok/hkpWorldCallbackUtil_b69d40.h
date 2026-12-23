@@ -7,7 +7,7 @@
 // actionListeners, entityListeners, phantomListeners, constraintListeners, worldPostSimulationListeners, worldDeletionListeners, islandActivationListeners, worldPostIntegrateListeners, worldPostCollideListeners, islandPostIntegrateListeners, islandPostCollideListeners, contactListeners: CRASHLOGGER_PDB(59818@2026.10.24)
 // actionAddedCallback, actionRemovedCallback, entityAddedCallback, entityRemovedCallback, entityShapeSetCallback, entitySetMotionTypeCallback, phantomAddedCallback, phantomRemovedCallback, phantomShapeSetCallback, constraintAddedCallback, constraintRemovedCallback, constraintDeletedCallback, constraintViolatedCallback, contactPointCallback, collisionAddedCallback, collisionRemovedCallback, postSimulationCallback, inactiveEntityMovedCallback: CRASHLOGGER_PDB(59818@2026.10.24)
 // hkArray, _data, _size, _capacityAndFlags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// hkTimerCommand, name, time, hkMonitorStream, start, current, capacity, end, g_hkMonitorStreamTlsIndex, hkTimerWrite, unk000: GUESS(low) STANDIN; the names follow the merged bshavok/hkpWorld_b5a190.h
+// hkTimerCommand, name, time, hkMonitorStream, start, current, capacity, end, g_hkMonitorStreamTlsIndex, writeTimerCommand, unk000: GUESS(low) STANDIN; the names follow the merged bshavok/hkpWorld_b5a190.h
 // hkpWorldCallbackUtil, removeAtAndCopy: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); names only, the bodies are original; there the class name is the prefix of its free functions
 // removeNullListeners, copyWords, offset: GUESS(low) STANDIN
 // a_action, a_constraint, a_entity, a_event, a_from, a_index, a_listeners, a_name, a_numBytes, a_phantom, a_to, a_world: GUESS(low)
@@ -48,7 +48,7 @@ struct hkMonitorStream
 extern std::uint32_t g_hkMonitorStreamTlsIndex;
 
 // Writes one timer command: "Tt" and a name starts a timer, "Et" ends the last one. The names are the text the image passes.
-inline void hkTimerWrite(const char* a_name)
+inline void writeTimerCommand(const char* a_name)
 {
     hkMonitorStream& stream = *static_cast<hkMonitorStream*>(TlsGetValue(g_hkMonitorStreamTlsIndex));
     if (stream.current < stream.end) {
