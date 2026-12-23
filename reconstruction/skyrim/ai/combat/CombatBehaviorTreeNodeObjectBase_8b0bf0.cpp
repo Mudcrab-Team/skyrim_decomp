@@ -4,7 +4,7 @@
 // 0x8b0bf0 CombatBehaviorTreeNodeObjectBase<CombatBehaviorPerchAttack>::Exit
 // CI hash: 0x8b0bf0 ?Exit@?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorPerchAttack@@@@UEAAXPEAVCombatBehaviorThread@@@Z
 // Recipe: reconstruction/recipes/o2-fpfast.json
-// Adapted bodies: none known
+// Adapted bodies: none known in this unit; the BSPointerHandle members of CombatBehaviorSavedData.h are adapted, as that header says
 #include "CombatBehaviorTreeNodeObjectBase_8b0bf0.h"
 
 // Makes a call on the attacker when only the second timer was started and takes the behavior off the stack.

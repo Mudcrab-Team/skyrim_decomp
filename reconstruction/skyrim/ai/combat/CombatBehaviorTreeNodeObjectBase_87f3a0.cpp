@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0x87f3a0 CombatBehaviorTreeNodeObjectBase<CombatBehaviorDodgeThreat>::Exit
 // CI hash: 0x87f3a0 ?Exit@?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorDodgeThreat@@@@UEAAXPEAVCombatBehaviorThread@@@Z
-// Adapted bodies: none known
+// Adapted bodies: none known in this unit; the BSPointerHandle members of CombatBehaviorSavedData.h are adapted, as that header says
 #include "CombatBehaviorTreeNodeObjectBase_87f3a0.h"
 
 // Hands the threat and a new path to the attacker, unless the thread has status 2, and takes the behavior off the

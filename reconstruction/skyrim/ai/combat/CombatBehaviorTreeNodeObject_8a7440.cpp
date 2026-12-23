@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0x8a7440 CombatBehaviorTreeNodeObject<CombatBehaviorHide>::Enter
 // CI hash: 0x8a7440 ?Enter@?$CombatBehaviorTreeNodeObject@VCombatBehaviorHide@@@@UEAAXPEAVCombatBehaviorThread@@@Z
-// Adapted bodies: none known
+// Adapted bodies: none known in this unit; the BSPointerHandle members of CombatBehaviorSavedData.h are adapted, as that header says
 #include "CombatBehaviorTreeNodeObject_8a7440.h"
 
 // Builds the behavior and draws the attacker's weapon.

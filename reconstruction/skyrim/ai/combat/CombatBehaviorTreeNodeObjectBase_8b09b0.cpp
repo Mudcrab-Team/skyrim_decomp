@@ -4,7 +4,7 @@
 // 0x8b09b0 CombatBehaviorTreeNodeObjectBase<CombatBehaviorHover>::Exit
 // CI hash: 0x8b09b0 ?Exit@?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorHover@@@@UEAAXPEAVCombatBehaviorThread@@@Z
 // Recipe: reconstruction/recipes/o2-fpfast.json
-// Adapted bodies: none known
+// Adapted bodies: none known in this unit; the BSPointerHandle members of CombatBehaviorSavedData.h are adapted, as that header says
 #include "CombatBehaviorTreeNodeObjectBase_8b09b0.h"
 
 // Makes a call on the attacker when the timer was started and takes the behavior off the stack.

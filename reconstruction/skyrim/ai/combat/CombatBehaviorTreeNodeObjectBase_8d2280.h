@@ -12,12 +12,12 @@
 inline void CombatBehaviorCastShout::Update()
 {
     CombatBehaviorContextShout* const context = g_currentThread_tls_0x6a0->GetContext<CombatBehaviorContextShout>();
-    bool failed;
+    bool reportsZero;
     {
         CombatActorLock attacker(GetAttackerRef(GetCombatController()));
-        failed = attacker.actor->Function6d9250() == 0;
+        reportsZero = attacker.actor->Function6d9250() == 0;
     }
-    if (failed) {
+    if (reportsZero) {
         context->caster.Function8b4780();
         g_currentThread_tls_0x6a0->Ascend();
     }

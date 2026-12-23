@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0x879be0 CombatBehaviorTreeNodeObjectBase<CombatBehaviorAcquireItem>::LoadGame
 // CI hash: 0x879be0 ?LoadGame@?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorAcquireItem@@@@UEAAXPEAVCombatBehaviorThread@@PEAVBGSLoadGameBuffer@@@Z
-// Adapted bodies: none known
+// Adapted bodies: none known in this unit; the BSPointerHandle members of CombatBehaviorSavedData.h are adapted, as that header says
 #include "CombatBehaviorTreeNodeObjectBase_879be0.h"
 
 // Rebuilds the behavior and reads back its object, the item to acquire and both timers.

@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0x881830 CombatBehaviorTreeNodeObjectBase<CombatBehaviorBlock>::Exit
 // CI hash: 0x881830 ?Exit@?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorBlock@@@@UEAAXPEAVCombatBehaviorThread@@@Z
-// Adapted bodies: none known
+// Adapted bodies: none known in this unit; the BSPointerHandle members of CombatBehaviorSavedData.h are adapted, as that header says
 #include "CombatBehaviorTreeNodeObjectBase_881830.h"
 
 // Makes the closing call for the attacker and takes the behavior off the stack.

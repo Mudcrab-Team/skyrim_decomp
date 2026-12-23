@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0x878fa0 CombatBehaviorTreeCreateContextNode<CombatBehaviorContextAcquireWeapon>::Enter
 // CI hash: 0x878fa0 ?Enter@?$CombatBehaviorTreeCreateContextNode@VCombatBehaviorContextAcquireWeapon@@@@UEAAXPEAVCombatBehaviorThread@@@Z
-// Adapted bodies: none known
+// Adapted bodies: none known in this unit; the BSPointerHandle members of CombatBehaviorSavedData.h are adapted, as that header says
 #include "CombatBehaviorTreeCreateContextNode_878fa0.h"
 
 // Builds the context of the weapon to acquire and goes on to the first child.

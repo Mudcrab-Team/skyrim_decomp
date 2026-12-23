@@ -4,7 +4,7 @@
 // 0x882010 CombatBehaviorTreeNodeObjectBase<CombatBehaviorBlockAttack>::Slot04
 // CI hash: 0x882010 ?Slot04@?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorBlockAttack@@@@UEAAXPEAVCombatBehaviorThread@@@Z
 // Recipe: reconstruction/recipes/o2-fpfast.json
-// Adapted bodies: none known
+// Adapted bodies: none known in this unit; the BSPointerHandle members of CombatBehaviorSavedData.h are adapted, as that header says
 #include "CombatBehaviorTreeNodeObjectBase_882010.h"
 
 // Goes on to the attack a quarter of a second after the first update, or ends early when a check on the target

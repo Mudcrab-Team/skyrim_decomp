@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0x879080 CombatBehaviorTreeNodeObject1<CombatBehaviorAcquireItem, CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextAcquireWeapon, const CombatAcquireItem& (CombatBehaviorContextAcquireWeapon::*)() const>>>::Enter
 // CI hash: 0x879080 ?Enter@?$CombatBehaviorTreeNodeObject1@VCombatBehaviorAcquireItem@@V?$CombatBehaviorExpression@V?$CombatBehaviorMemberFunc@VCombatBehaviorContextAcquireWeapon@@P81@EBAAEBVCombatAcquireItem@@XZ@@@@@@UEAAXPEAVCombatBehaviorThread@@@Z
-// Adapted bodies: none known
+// Adapted bodies: none known in this unit; the BSPointerHandle members of CombatBehaviorSavedData.h are adapted, as that header says
 #include "CombatBehaviorTreeNodeObject1_879080.h"
 
 // Copies the item the context has chosen into the behavior and starts it.

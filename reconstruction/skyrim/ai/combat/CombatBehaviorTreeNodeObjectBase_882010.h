@@ -8,8 +8,9 @@
 #include "CombatActorLock.h"
 #include "CombatBehaviorTreeNodeObjectBase_879640.h"
 
-// Fails at first and goes on to its child a quarter of a second later. Until then the behavior can end early, when its
-// own time is up or the target passes a check.
+// The first update clears the thread's failure and starts a timer; the behavior goes on to its child when that runs out, a
+// quarter of a second later. Until then it can end early: when its own time is up or a check on the target passes, and
+// the block context agrees.
 inline void CombatBehaviorBlockAttack::Update()
 {
     CombatActorLock target(GetTargetRef(GetCombatController()));
