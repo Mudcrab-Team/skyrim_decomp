@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the listing of the pinned image and its run-time type information).
+// Source exposure: mixed (the listing of the pinned image and its run-time type information; a member name from the sibling decompilation).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
 // CombatPathingGoalPolicyRetreat, CombatPathingGoalPolicyFlee, CombatPathingGoalPolicyFindHideCover: EXE_RTTI
@@ -26,7 +26,7 @@ public:
 };
 static_assert(sizeof(CombatPathingGoalPolicyRetreat) == 0x10, "CombatPathingGoalPolicyRetreat size");
 
-// Gets away from a point to a place that is not under water.
+// The retreat of a fleeing actor. Guess from the name alone: its goal test is not reconstructed here.
 class CombatPathingGoalPolicyFlee : public CombatPathingGoalPolicyRetreat
 {
 public:
@@ -43,7 +43,7 @@ public:
 };
 static_assert(sizeof(CombatPathingGoalPolicyFlee) == 0x18, "CombatPathingGoalPolicyFlee size");
 
-// Goes to cover the threat cannot see.
+// Goes to cover to hide. Guess from the name alone: its goal test is not reconstructed here.
 class CombatPathingGoalPolicyFindHideCover : public CombatPathingGoalPolicy
 {
 public:

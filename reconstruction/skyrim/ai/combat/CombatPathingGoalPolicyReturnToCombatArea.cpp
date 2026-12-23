@@ -2,15 +2,13 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CombatPathBuilderT, CombatNavmeshSearchT, CombatPathT, CombatPathingGoalPolicyExitWater, CombatPathingGoalPolicyReturnToCombatArea, CombatPathingSearchPolicyStandard: EXE_RTTI
-// CreateSearch, AddNeighbor, Finish, GetGoalPolicy, IsGoal, LoadGame, CreateRequest, CopyRequest, SaveGame: GUESS(low); the slots are the ones of the run-time type information
+// CreateSearch, AddNeighbor, Finish, IsGoal, LoadGame, CreateRequest, CopyRequest, SaveGame: GUESS(low); the slots are the ones of the run-time type information
 // Adapted bodies: none
-// The policies share this unit because the image calls the copy of a CombatPathingRequest here; with one policy in a unit the compiler expands it.
+// The policies share this unit because the image calls the copy of a CombatPathingRequest here; with one policy in a unit the compiler expands it. The original grouping is not known.
 // 0x8bd4d0 CombatPathBuilderT<CombatPathBuilderStandard, CombatPathingGoalPolicyReturnToCombatArea, CombatPathingSearchPolicyStandard>::CreateSearch
 // 0x8bde80 CombatNavmeshSearchT<CombatPathingGoalPolicyExitWater, CombatPathingSearchPolicyStandard>::AddNeighbor
 // 0x8bdf40 CombatNavmeshSearchT<CombatPathingGoalPolicyExitWater, CombatPathingSearchPolicyStandard>::Finish
-// 0x8be130 CombatNavmeshSearchT<CombatPathingGoalPolicyExitWater, CombatPathingSearchPolicyStandard>::GetGoalPolicy
 // 0x8bed50 CombatNavmeshSearchT<CombatPathingGoalPolicyReturnToCombatArea, CombatPathingSearchPolicyStandard>::Finish
-// 0x8bef40 CombatNavmeshSearchT<CombatPathingGoalPolicyReturnToCombatArea, CombatPathingSearchPolicyStandard>::GetGoalPolicy
 // 0x8bf7a0 CombatNavmeshSearchT<CombatPathingGoalPolicyReturnToCombatArea, CombatPathingSearchPolicyStandard>::IsGoal
 // 0x8bfb60 CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicyExitWater, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::LoadGame
 // 0x8bfdf0 CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicyExitWater, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::CreateRequest
@@ -22,9 +20,7 @@
 // CI hash: 0x8bd4d0 ?CreateSearch@?$CombatPathBuilderT@VCombatPathBuilderStandard@@VCombatPathingGoalPolicyReturnToCombatArea@@VCombatPathingSearchPolicyStandard@@@@UEAAPEAVCombatNavmeshSearch@@XZ
 // CI hash: 0x8bde80 ?AddNeighbor@?$CombatNavmeshSearchT@VCombatPathingGoalPolicyExitWater@@VCombatPathingSearchPolicyStandard@@@@UEAAXAEBUBSFastNavmeshTriLocation@@AEBUBSFastNavmeshEdgeHandle@@PEAU?$AStarNode@UBSFastNavmeshTriLocation@@UBSFastNavmeshEdgeHandle@@@@M@Z
 // CI hash: 0x8bdf40 ?Finish@?$CombatNavmeshSearchT@VCombatPathingGoalPolicyExitWater@@VCombatPathingSearchPolicyStandard@@@@UEAA_NXZ
-// CI hash: 0x8be130 ?GetGoalPolicy@?$CombatNavmeshSearchT@VCombatPathingGoalPolicyExitWater@@VCombatPathingSearchPolicyStandard@@@@UEAAPEAXI@Z
 // CI hash: 0x8bed50 ?Finish@?$CombatNavmeshSearchT@VCombatPathingGoalPolicyReturnToCombatArea@@VCombatPathingSearchPolicyStandard@@@@UEAA_NXZ
-// CI hash: 0x8bef40 ?GetGoalPolicy@?$CombatNavmeshSearchT@VCombatPathingGoalPolicyReturnToCombatArea@@VCombatPathingSearchPolicyStandard@@@@UEAAPEAXI@Z
 // CI hash: 0x8bf7a0 ?IsGoal@?$CombatNavmeshSearchT@VCombatPathingGoalPolicyReturnToCombatArea@@VCombatPathingSearchPolicyStandard@@@@UEAA_NPEAU?$AStarNode@UBSFastNavmeshTriLocation@@UBSFastNavmeshEdgeHandle@@@@@Z
 // CI hash: 0x8bfb60 ?LoadGame@?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyExitWater@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationNone@@@@UEAAXPEAVBGSLoadGameBuffer@@@Z
 // CI hash: 0x8bfdf0 ?CreateRequest@?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyExitWater@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationNone@@@@UEAAPEAVCombatPathingRequest@@XZ
@@ -47,14 +43,8 @@ template void CombatNavmeshSearchT<CombatPathingGoalPolicyExitWater, CombatPathi
 // Ends the search and puts the last point of the path on the goal.
 template bool CombatNavmeshSearchT<CombatPathingGoalPolicyExitWater, CombatPathingSearchPolicyStandard>::Finish();
 
-// The goal policy, if it is of the class asked for.
-template void* CombatNavmeshSearchT<CombatPathingGoalPolicyExitWater, CombatPathingSearchPolicyStandard>::GetGoalPolicy(unsigned int a_classType);
-
 // Ends the search and puts the last point of the path on the goal.
 template bool CombatNavmeshSearchT<CombatPathingGoalPolicyReturnToCombatArea, CombatPathingSearchPolicyStandard>::Finish();
-
-// The goal policy, if it is of the class asked for.
-template void* CombatNavmeshSearchT<CombatPathingGoalPolicyReturnToCombatArea, CombatPathingSearchPolicyStandard>::GetGoalPolicy(unsigned int a_classType);
 
 // Asks the goal policy about a node.
 template bool CombatNavmeshSearchT<CombatPathingGoalPolicyReturnToCombatArea, CombatPathingSearchPolicyStandard>::IsGoal(NavmeshNode* a_node);

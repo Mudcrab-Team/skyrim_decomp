@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the listing of the pinned image and its run-time type information).
+// Source exposure: mixed (the listing of the pinned image and its run-time type information; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
 // BSPathingStreamWrite, PathingStreamSaveGame, BSPathingStreamRead, PathingStreamLoadGame, CombatPathingRequestGeneric, CombatPath, CombatPathRequest, CombatPathRequestGeneric, CombatPathDestination, CombatPathDestinationNone, CombatPathDestinationLocation, CombatPathDestinationRef, CombatPathT, CombatPathBuilderT: EXE_RTTI
@@ -237,7 +237,7 @@ class CombatPathDestination
 class CombatPathDestinationNone : public CombatPathDestination
 {
 public:
-    // Saves what it keeps.
+    // There is no destination to save or load.
     void SaveGame(BGSSaveGameBuffer*) {}
     void LoadGame(BGSLoadGameBuffer*) {}
 };
@@ -324,14 +324,14 @@ CombatNavmeshSearch* CombatPathBuilderT<BASE, GOALPOLICY, SEARCHPOLICY>::CreateS
     return new CombatNavmeshSearchT<GOALPOLICY, SEARCHPOLICY>(this, this->request);
 }
 
-// The builder of the policies that end at one location.
+// One of the two kinds of builder. What sets them apart is not known.
 class CombatPathBuilderStandard : public CombatPathBuilder
 {
 public:
     bool Slot03() override;  // 03, not called here
 };
 
-// The builder of the policies that end at any place that will do.
+// The other kind of builder. What sets them apart is not known.
 class CombatPathBuilderOpen : public CombatPathBuilder
 {
 public:

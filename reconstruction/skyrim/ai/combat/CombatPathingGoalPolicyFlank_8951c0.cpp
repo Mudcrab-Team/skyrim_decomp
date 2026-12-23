@@ -7,7 +7,7 @@
 // 0x8951c0 CombatPathingRequestGeneric<CombatPathingGoalPolicyFlank, CombatPathingSearchPolicyFlank>::CopyTo
 // CI hash: 0x8951c0 ?CopyTo@?$CombatPathingRequestGeneric@VCombatPathingGoalPolicyFlank@@VCombatPathingSearchPolicyFlank@@@@UEAAXPEAVBSPathingRequest@@@Z
 // Recipe: reconstruction/recipes/o2-fpfast-reconstruction.json
-// This member has a unit of its own because the image calls the copy of the flanking goal policy here and expands it in InitSearch.
+// This member has a unit of its own because the image calls the copy of the flanking goal policy here and expands it in InitSearch. The original grouping is not known.
 #include "CombatPathingGoalPolicyFlank_8951c0.h"
 
 #include "CombatPathT.h"

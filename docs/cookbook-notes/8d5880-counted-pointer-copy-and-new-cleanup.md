@@ -14,7 +14,7 @@
 The combat pathing templates have 14 goal policies, and one source for each template member fits nearly all of them. Three things kept members apart although the source was the same:
 
 - Whether a small callee was called or expanded depended on how many callers the unit held. The implicit copy constructor of the pathing request was expanded in a unit with one caller and called in a unit with two.
-- The copy of a counted pointer lacked one store and one reload.
+- The copy constructor of a counted pointer has to assign its member a second time, after taking the count.
 - The instructions matched, but the official compare failed on the cleanup code of `new`, and in one member on a string. A private compare that masks relocations and looks only at the function body sees neither.
 
 ## Spellings tried that did not help

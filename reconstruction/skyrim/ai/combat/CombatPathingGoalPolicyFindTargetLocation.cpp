@@ -2,16 +2,14 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CombatNavmeshSearchT, CombatPathT, CombatPathingGoalPolicyFindTargetLocation, CombatPathingSearchPolicyStandard: EXE_RTTI
-// Finish, GetGoalPolicy, SaveGame, LoadGame, CreateRequest, CopyRequest: GUESS(low); the slots are the ones of the run-time type information
+// Finish, SaveGame, LoadGame, CreateRequest, CopyRequest: GUESS(low); the slots are the ones of the run-time type information
 // Adapted bodies: none
 // 0x85d610 CombatNavmeshSearchT<CombatPathingGoalPolicyFindTargetLocation, CombatPathingSearchPolicyStandard>::Finish
-// 0x85d820 CombatNavmeshSearchT<CombatPathingGoalPolicyFindTargetLocation, CombatPathingSearchPolicyStandard>::GetGoalPolicy
 // 0x85e630 CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicyFindTargetLocation, CombatPathingSearchPolicyStandard>, CombatPathDestinationRef>::SaveGame
 // 0x85e6f0 CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicyFindTargetLocation, CombatPathingSearchPolicyStandard>, CombatPathDestinationRef>::LoadGame
 // 0x85ea10 CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicyFindTargetLocation, CombatPathingSearchPolicyStandard>, CombatPathDestinationRef>::CreateRequest
 // 0x85eb50 CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicyFindTargetLocation, CombatPathingSearchPolicyStandard>, CombatPathDestinationRef>::CopyRequest
 // CI hash: 0x85d610 ?Finish@?$CombatNavmeshSearchT@VCombatPathingGoalPolicyFindTargetLocation@@VCombatPathingSearchPolicyStandard@@@@UEAA_NXZ
-// CI hash: 0x85d820 ?GetGoalPolicy@?$CombatNavmeshSearchT@VCombatPathingGoalPolicyFindTargetLocation@@VCombatPathingSearchPolicyStandard@@@@UEAAPEAXI@Z
 // CI hash: 0x85e630 ?SaveGame@?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyFindTargetLocation@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationRef@@@@UEAAXPEAVBGSSaveGameBuffer@@@Z
 // CI hash: 0x85e6f0 ?LoadGame@?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyFindTargetLocation@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationRef@@@@UEAAXPEAVBGSLoadGameBuffer@@@Z
 // CI hash: 0x85ea10 ?CreateRequest@?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyFindTargetLocation@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationRef@@@@UEAAPEAVCombatPathingRequest@@XZ
@@ -48,9 +46,6 @@ inline void CombatPathingGoalPolicyFindTargetLocation::LoadGame(BGSLoadGameBuffe
 
 // Ends the search and puts the last point of the path on the goal.
 template bool CombatNavmeshSearchT<CombatPathingGoalPolicyFindTargetLocation, CombatPathingSearchPolicyStandard>::Finish();
-
-// The goal policy, if it is of the class asked for.
-template void* CombatNavmeshSearchT<CombatPathingGoalPolicyFindTargetLocation, CombatPathingSearchPolicyStandard>::GetGoalPolicy(unsigned int a_classType);
 
 // Saves the path: its request, its policies and its destination.
 template void CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicyFindTargetLocation, CombatPathingSearchPolicyStandard>, CombatPathDestinationRef>::SaveGame(BGSSaveGameBuffer* a_buffer);

@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the listing of the pinned image and its run-time type information).
+// Source exposure: mixed (the listing of the pinned image and its run-time type information; a member name from the sibling decompilation).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
 // CombatPathingGoalPolicyFlank, CombatPathingGoalPolicyFlankDistant, CombatPathingSearchPolicyFlank: EXE_RTTI
@@ -41,7 +41,7 @@ public:
 
     GoalTest IsGoal(const BSFastNavmeshTriLocation& a_location, CombatNavmeshSearch* a_search);
 
-    // Where the path should end; false when any place will do.
+    // The flanking position when there is one, else the target location policy's.
     bool GetGoalPosition(NiPoint3& a_position) const
     {
         if (unk20.get() && flankTarget->position != g_invalidPosition) {

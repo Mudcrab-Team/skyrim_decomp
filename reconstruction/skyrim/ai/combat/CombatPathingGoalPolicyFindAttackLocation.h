@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the listing of the pinned image and its run-time type information).
+// Source exposure: mixed (the listing of the pinned image and its run-time type information; a member name from the sibling decompilation).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
 // CombatPathingGoalPolicyFindAttackLocation: EXE_RTTI

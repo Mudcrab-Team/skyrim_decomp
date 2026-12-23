@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the listing of the pinned image and its run-time type information).
+// Source exposure: mixed (the listing of the pinned image and its run-time type information; a member name from the sibling decompilation).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
 // CombatPathingGoalPolicySearchWander: EXE_RTTI
@@ -33,12 +33,12 @@ public:
 
     float GetHeuristic(const BSFastNavmeshTriLocation& a_location) const;
 
-    // Any location far enough from the start is a goal when its triangle was searched, and a fallback when it was not.
+    // A location far enough from the start is a goal when its triangle has an entry or there is no table, and a fallback otherwise.
     GoalTest IsGoal(const BSFastNavmeshTriLocation& a_location, CombatNavmeshSearch*)
     {
         GoalTest test = GoalTest::kNo;
         if (!IsWithin(a_location.position, search->request->startPosition, g_wanderRadius)) {
-            if (!unk20.get() || unk20->GetValue(a_location) != 0x7F) {
+            if (!unk20.get() || unk20->GetValue(a_location) != SearchedTriangles::kNoEntry) {
                 test = GoalTest::kGoal;
             } else {
                 test = GoalTest::kFallback;

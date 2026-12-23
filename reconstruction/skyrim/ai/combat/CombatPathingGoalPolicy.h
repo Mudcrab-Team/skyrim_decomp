@@ -1,13 +1,14 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations; CrashLogger PDB names).
+// Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations; CrashLogger PDB names; a member name from the sibling decompilation).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BGSSaveGameBuffer, BGSLoadGameBuffer, CombatNavmeshSearch, BSTSmartPointerIntrusiveRefCount, BSTSmartPointer, BSPathingRequest, NiRefObject, CombatObject, BSNavmesh, BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle, CombatPathingRequest, CombatPathingSearchPolicy, CombatPathingSearchPolicyStandard: EXE_RTTI
+// BGSSaveGameBuffer, BGSLoadGameBuffer, CombatNavmeshSearch, BSTSmartPointerIntrusiveRefCount, BSPathingRequest, NiRefObject, CombatObject, BSNavmesh, BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle, CombatPathingRequest, CombatPathingSearchPolicy, CombatPathingSearchPolicyStandard: EXE_RTTI
 // CombatPathingGoalPolicy: EXE_RTTI
 // Acquire, Release, get, SaveGame, LoadGame, NiPoint3, SqrLength, Length, x, y, z, DeleteThis, GetObjectType, NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // _ptr, BSCRC32, BSTScatterTable: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // navMesh, triIndex, SaveDataEndian, LoadDataEndian: CRASHLOGGER_PDB(59818@2026.10.24)
 // GetClassType: SIBLING(fo4-private@1b765c70, author-permission)
 // NavmeshTriangleHandle, ObjectRefHandle, BSTHashTable: GUESS(low) STANDIN
+// BSTSmartPointer: EXE_RTTI STANDIN; for the one in bscore/BSTSmartPointer.h
 // ptr, GetTypeId, CopyTo, InitSearch, IncRefCount, DecRefCount, refCount, GetSquaredDistance, GetDistance, IsWithin, g_invalidPosition, GetID, position, edge: GUESS(low)
 // GenerateCRC, handle, SaveObject, SaveHandle, SaveValue, LoadObject, LoadHandle, LoadValue, Init, GetCost, GetNodeID, pathingRequest, GoalTest, kNo: GUESS(low)
 // kGoal, kFallback, Finish, BSTHashTableTraits, Slot*, unk*: GUESS(low)
@@ -232,7 +233,7 @@ class NiPointer
 {
 public:
     NiPointer() : _ptr(nullptr) {}
-    // The image stores the pointer twice: as it is, and again once the count is taken.
+    // RULE-EXCEPTION: R17, the image stores the pointer before the count is taken and again after it; no other spelling tried gives both.
     NiPointer(const NiPointer& a_other) : _ptr(a_other._ptr) { _ptr = Acquire(a_other._ptr); }
 
     ~NiPointer() { Release(_ptr); }

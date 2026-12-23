@@ -1,10 +1,10 @@
-// Source exposure: binary-analysis (the listing of the pinned image and its run-time type information).
+// Source exposure: mixed (the listing of the pinned image and its run-time type information; a member name from the sibling decompilation).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
 // CombatPathingGoalPolicySearch: EXE_RTTI
 // GetClassType: SIBLING(fo4-private@1b765c70, author-permission)
 // CombatGroupView, SearchedTriangles: GUESS(low) STANDIN
-// g_searchPointRadius, HashKey, IncRefCount, DecRefCount, refCount, Entry, navMeshID, firstIndex, next, GetValue, index, values, Find, capacity: GUESS(low)
+// g_searchPointRadius, HashKey, IncRefCount, DecRefCount, refCount, Entry, kNoEntry, navMeshID, firstIndex, next, GetValue, index, values, Find, capacity: GUESS(low)
 // sentinel, entries, valueCount, Init, GetHeuristic, IsGoal, GetGoalPosition, handle, group, points, pointCount, position, unk*: GUESS(low)
 #pragma once
 
@@ -31,10 +31,13 @@ public:
     volatile long refCount;    // 80
 };
 
-// Which triangles were searched: one signed value for each triangle of the meshes it knows.
+// Keeps one signed value for each triangle of the meshes it knows. Guess: how far each one was searched.
 class SearchedTriangles
 {
 public:
+    // The value of a triangle that has no entry.
+    static constexpr std::int8_t kNoEntry = 0x7F;
+
     // Where the values of one mesh begin.
     struct Entry
     {
@@ -43,7 +46,7 @@ public:
         Entry* next;               // 08
     };
 
-    // The value of a triangle; the highest when it has none.
+    // The value of a triangle; kNoEntry when it has none.
     std::int8_t GetValue(const NavmeshTriangleHandle& a_triangle) const
     {
         return GetValue(a_triangle.navMesh->GetID(), a_triangle.triIndex);
@@ -55,7 +58,7 @@ public:
         if (Find(a_navMeshID, index) && index + a_triIndex < valueCount) {
             return values[index + a_triIndex];
         }
-        return 0x7F;
+        return kNoEntry;
     }
 
     // Where the values of a mesh begin; false when the mesh is not known.
@@ -116,7 +119,7 @@ public:
         return position == g_invalidPosition ? 0.0f : GetDistance(a_location.position, position);
     }
 
-    // A location is searched for when its triangle was not seen. One near a searched point is only a fallback.
+    // A location is a goal when the value of its triangle is negative. Near one of the points it is only a fallback.
     GoalTest IsGoal(const BSFastNavmeshTriLocation& a_location, CombatNavmeshSearch*)
     {
         GoalTest test = GoalTest::kNo;
