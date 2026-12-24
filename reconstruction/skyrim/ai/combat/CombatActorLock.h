@@ -470,7 +470,7 @@ void Function80e4c0(Actor* a_actor, std::uint32_t a_value);  // callee at 0x80e4
 class Pathing
 {
 public:
-    SearchArea11b6ab0 BuildFollowPath(Actor* a_actor);  // callee at 0x4d71a0
+    BSPathingLocation BuildFollowPath(Actor* a_actor);  // callee at 0x4d71a0
 };
 
 extern Pathing* g_pathing31df208;  // data at 0x31df208

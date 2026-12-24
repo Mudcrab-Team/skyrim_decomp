@@ -2,8 +2,9 @@
 // Code origin: original; the search context and the search behaviors, split from CombatBehaviorSavedData.h for size; the bodies are written from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CombatBehaviorContextSearch, COMBAT_SEARCH_PRIORITY, CombatBehaviorSearch, CombatBehaviorSearchInvestigateDoor, CombatBehaviorSearchLocation: EXE_RTTI STANDIN; names from the run-time type names of the image's node classes, declared only as far as the bodies need
-// CombatBehaviorContextSearch::SaveGame, CombatBehaviorSearch::Enter, CombatBehaviorSearch::LoadGame, CombatBehaviorSearch::SaveGame, CombatBehaviorSearch::Exit, CombatBehaviorSearchInvestigateDoor::Enter, CombatBehaviorSearchInvestigateDoor::Exit, CombatBehaviorSearchInvestigateDoor::SaveGame, CombatBehaviorSearchInvestigateDoor::LoadGame, CombatBehaviorSearchLocation::Enter, CombatBehaviorSearchLocation::Exit, CombatBehaviorSearchLocation::SaveGame, CombatBehaviorSearchLocation::LoadGame, CombatBehaviorContextSearch::Enter, CombatBehaviorContextSearch::Exit, CombatBehaviorContextSearch::LoadGame, SearchPoint2a10c0::LoadGame: GUESS(low); named after the node slots that call them
-// CombatBehaviorSearch::CombatBehaviorSearch, CombatBehaviorSearch::Update, CombatBehaviorSearch::object00, CombatBehaviorSearch::timer08, CombatBehaviorSearchInvestigateDoor::CombatBehaviorSearchInvestigateDoor, CombatBehaviorSearchInvestigateDoor::Update, CombatBehaviorSearchInvestigateDoor::object00, CombatBehaviorSearchInvestigateDoor::door, CombatBehaviorSearchInvestigateDoor::timer, CombatBehaviorSearchLocation::CombatBehaviorSearchLocation, CombatBehaviorSearchLocation::Update, CombatBehaviorSearchLocation::object00, CombatBehaviorSearchLocation::area, CombatBehaviorContextSearch::timer, CombatBehaviorContextSearch::priority, CombatBehaviorSearchPriority::CombatBehaviorSearchPriority, SearchPoint2a10c0, SearchPoint2a10c0::unk00, CombatBehaviorSearchLocation::timer, CombatBehaviorSearchLocation::point: GUESS(low); the offsets, sizes, order and constants are from the listing
+// CombatBehaviorContextSearch::SaveGame, CombatBehaviorSearch::Enter, CombatBehaviorSearch::LoadGame, CombatBehaviorSearch::SaveGame, CombatBehaviorSearch::Exit, CombatBehaviorSearchInvestigateDoor::Enter, CombatBehaviorSearchInvestigateDoor::Exit, CombatBehaviorSearchInvestigateDoor::SaveGame, CombatBehaviorSearchInvestigateDoor::LoadGame, CombatBehaviorSearchLocation::Enter, CombatBehaviorSearchLocation::Exit, CombatBehaviorSearchLocation::SaveGame, CombatBehaviorSearchLocation::LoadGame, CombatBehaviorContextSearch::Enter, CombatBehaviorContextSearch::Exit, CombatBehaviorContextSearch::LoadGame, BGSWorldLocation::LoadGame: GUESS(low); named after the node slots that call them
+// CombatBehaviorSearch::CombatBehaviorSearch, CombatBehaviorSearch::Update, CombatBehaviorSearch::object00, CombatBehaviorSearch::timer08, CombatBehaviorSearchInvestigateDoor::CombatBehaviorSearchInvestigateDoor, CombatBehaviorSearchInvestigateDoor::Update, CombatBehaviorSearchInvestigateDoor::object00, CombatBehaviorSearchInvestigateDoor::door, CombatBehaviorSearchInvestigateDoor::timer, CombatBehaviorSearchLocation::CombatBehaviorSearchLocation, CombatBehaviorSearchLocation::Update, CombatBehaviorSearchLocation::object00, CombatBehaviorSearchLocation::area, CombatBehaviorContextSearch::timer, CombatBehaviorContextSearch::priority, CombatBehaviorSearchPriority::CombatBehaviorSearchPriority, BGSWorldLocation::position, BGSWorldLocation::unk0C, CombatBehaviorSearchLocation::timer, CombatBehaviorSearchLocation::point: GUESS(low); the offsets, sizes, order and constants are from the listing
+// BGSWorldLocation, BGSWorldLocation::space: CRASHLOGGER_PDB(59818@2026.10.24)
 // CombatBehaviorSearchPriority: GUESS(low) STANDIN; the base is inferred from the constructors, which all do the same
 #pragma once
 
@@ -80,14 +81,17 @@ public:
     AITimer                 timer;     // 0C
 };
 
-// guess: a place to search
-class SearchPoint2a10c0
+// A position and the space that holds it.
+class BGSWorldLocation
 {
 public:
     void LoadGame(BGSLoadGameBuffer* a_buffer);  // callee at 0x2a10c0
 
-    std::uint64_t unk00[3];  // 00
+    NiPoint3      position;  // 00
+    std::uint32_t unk0C;     // 0C
+    TESForm*      space;     // 10
 };
+static_assert(sizeof(BGSWorldLocation) == 0x18, "BGSWorldLocation size");
 
 // Guess from the name alone: looks through the area around a point.
 class CombatBehaviorSearchLocation
@@ -103,12 +107,12 @@ public:
         object00 = a_buffer->LoadObject();
         point.LoadGame(a_buffer);
         timer.LoadGame(a_buffer);
-        const SavedPath7abae0 path(a_buffer);
-        area.Function11b81e0(path);
+        const PathingStreamLoadGame stream(a_buffer);
+        area.Function11b81e0(stream);
     }
 
     NiPointer<CombatObject> object00;  // 00
     AITimer                 timer;     // 08
-    SearchPoint2a10c0       point;     // 10
-    SearchArea11b6ab0       area;      // 28
+    BGSWorldLocation        point;     // 10
+    BSPathingLocation       area;      // 28
 };

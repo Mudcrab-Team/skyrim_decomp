@@ -3,10 +3,11 @@
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // IPathBuilderFactoryBase, AutoRegisterPathBuilderFactory: EXE_RTTI STANDIN; the merged AutoRegisterPathBuilderFactory.h, which many units include, gives slot 01 no parameters and derives the builder from the factory base, while the image's records make the builder a second base
 // BSPathingRequest, PathingRequest, PathingRequestStopMoving, PathingRequestRotate, PathingRequestClosePoint, PathingRequestFlee, PathingRequestLOS, PathBuilderFlee, PathBuilderFlee::PathBuilderFleePath, PathBuilderLOS, PathBuilderLOS::PathBuilderLOSPath, PathBuilderClosePointPath, PathBuilderStopMovingPath, PathBuilderRotatePath, PathBuilderPathingRequest, IPathBuilder, BSPathBuilder: EXE_RTTI STANDIN; only what the factories use is declared
-// BSPathingRequest::GetType, BSPathingRequest::start: COMMUNITY(powerof3/CommonLibSSE@654e55f7979c1733033d5dbef176e43827bac944, GPL-3.0); the start is raw storage here
-// BSPathingSolution, BSPathingSolution::SetLoadedVirtualNodeIndices, BSPathBuilder::Build, BSPathBuilder::request, BSPathBuilder::solution, BSPathBuilder::threadScrap, BSPathBuilder::flag20, BSPathBuilder::~BSPathBuilder: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiPoint3, ScrapHeap: CRASHLOGGER_PDB(59818@2026.10.24)
-// g_pointZero331c458, PathingPointer, PathingPointer::PathingPointer, BSPathingRequest::StaticType, BSPathingRequest::~BSPathingRequest, PathingRequest::StaticType, PathingRequestStopMoving::StaticType, PathingRequestRotate::StaticType, PathingRequestClosePoint::StaticType, PathingRequestFlee::StaticType, PathingRequestLOS::StaticType, BSPathingSolution::~BSPathingSolution, BSPathingSolution::Function4f3a10, BSPathingSolution::Function4f9830, BSPathingSolution::unk08, IPathBuilderFactoryBase::~IPathBuilderFactoryBase, IPathBuilderFactoryBase::Slot01, AutoRegisterPathBuilderFactory::Slot01, Request, Builder: GUESS(low)
+// BSPathingRequest::GetType, BSPathingRequest::start: COMMUNITY(powerof3/CommonLibSSE@654e55f7979c1733033d5dbef176e43827bac944, GPL-3.0)
+// BSPathingSolution, BSPathingSolution::virtualPathingNodes, BSPathingSolution::firstLoadedVirtualNodeIndex, BSPathingSolution::lastLoadedVirtualNodeIndex, BSPathingSolution::currentPathingNodes, BSPathingSolution::bIncompletePath, BSPathingSolution::bRequestGoalUnused, BSVirtualPathingNode, BSPathingNode, BSPathingSolution::SetLoadedVirtualNodeIndices, BSPathBuilder::Build, BSPathBuilder::request, BSPathBuilder::solution, BSPathBuilder::threadScrap, BSPathBuilder::flag20, BSPathBuilder::~BSPathBuilder: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSTSmallArrayHeapAllocator, BSTSmallArrayHeapAllocator::capacity, BSTSmallArrayHeapAllocator::heap, BSTSmallArrayHeapAllocator::local: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ScrapHeap: CRASHLOGGER_PDB(59818@2026.10.24)
+// PathingPointer, PathingPointer::PathingPointer, BSPathingRequest::StaticType, BSPathingRequest::~BSPathingRequest, PathingRequest::StaticType, PathingRequestStopMoving::StaticType, PathingRequestRotate::StaticType, PathingRequestClosePoint::StaticType, PathingRequestFlee::StaticType, PathingRequestLOS::StaticType, BSPathingSolution::~BSPathingSolution, BSPathingSolution::Function4f3a10, BSPathingSolution::Function4f9830, BSTSmallArrayHeapAllocator::kStoredInline, BSTSmallArrayHeapAllocator::unk04, IPathBuilderFactoryBase::~IPathBuilderFactoryBase, IPathBuilderFactoryBase::Slot01, AutoRegisterPathBuilderFactory::Slot01, Request, Builder: GUESS(low)
 // PathBuilderFlee::PathBuilderFleePath::Build, PathBuilderLOS::PathBuilderLOSPath::Build, PathBuilderClosePointPath::Build, BuildStandingPath4f9e90, PathBuilderStopMovingPath::Build, PathBuilderRotatePath::Build, PathBuilderPathingRequest::Build, IPathBuilder::~IPathBuilder: GUESS(low); the builders' Build is named after BSPathBuilder::Build
 #pragma once
 
@@ -14,12 +15,29 @@
 #include <cstdint>
 #include <intrin.h>
 
+#include "../../bscore/BSTArray_73c7e0.h"
 #include "../../bscore/BSTSmartPointer.h"
+#include "BSPathingStart.h"
 
-class NiPoint3;
+class BSPathingNode;
+class BSVirtualPathingNode;
 class ScrapHeap;
 
-extern const NiPoint3 g_pointZero331c458;  // data at 0x331c458
+// The storage of a small array: inline elements, or a heap block once they no longer fit.
+template <std::uint32_t InlineBytes>
+class BSTSmallArrayHeapAllocator
+{
+public:
+    static constexpr std::uint32_t kStoredInline = 0x80000000;
+
+    std::uint32_t capacity;  // 00; the top bit is set while the elements are stored inline
+    std::uint32_t unk04;     // 04
+    union
+    {
+        void*        heap;
+        std::uint8_t local[InlineBytes];
+    };  // 08
+};
 
 // A counted pointer that can be made from a plain one and copied, which the shared BSTSmartPointer cannot.
 template <class T>
@@ -55,7 +73,7 @@ public:
     virtual ~BSPathingRequest();              // 00
     virtual std::uint32_t GetType() const;    // 01
 
-    std::uint64_t start[7];  // 10, only its address is used here
+    BSPathingStart start;  // 10
 };
 static_assert(offsetof(BSPathingRequest, start) == 0x10, "the start of the path follows the count");
 
@@ -107,12 +125,21 @@ class BSPathingSolution : public BSIntrusiveRefCounted
 public:
     ~BSPathingSolution();  // callee at 0x11d7300
 
-    void Function4f3a10(const void* a_start);                               // callee at 0x4f3a10
-    void Function4f9830(const void* a_start, const NiPoint3& a_tangent);    // callee at 0x4f9830
+    // Adds a virtual node at a location and gives its index.
+    std::int32_t Function4f3a10(const BSPathingLocation& a_location);  // callee at 0x4f3a10
+    // Adds a node at a location to the current path and gives its index.
+    std::int32_t Function4f9830(const BSPathingLocation& a_location, const NiPoint3& a_tangent);  // callee at 0x4f9830
     void SetLoadedVirtualNodeIndices(std::uint32_t a_first, std::uint32_t a_second);  // callee at 0x11d7bc0
 
-    std::uint64_t unk08[0x15];  // 08
+    BSTArray<BSVirtualPathingNode, BSTSmallArrayHeapAllocator<0x70>> virtualPathingNodes;          // 08
+    std::int32_t                                                     firstLoadedVirtualNodeIndex;  // 88
+    std::int32_t                                                     lastLoadedVirtualNodeIndex;   // 8C
+    BSTArray<BSPathingNode>                                          currentPathingNodes;          // 90
+    bool                                                             bIncompletePath;              // A8
+    bool                                                             bRequestGoalUnused;           // A9
 };
+static_assert(offsetof(BSPathingSolution, firstLoadedVirtualNodeIndex) == 0x88, "BSPathingSolution::firstLoadedVirtualNodeIndex offset");
+static_assert(offsetof(BSPathingSolution, currentPathingNodes) == 0x90, "BSPathingSolution::currentPathingNodes offset");
 static_assert(sizeof(BSPathingSolution) == 0xB0, "BSPathingSolution size");
 
 // The part of a factory that does not depend on the request type.
@@ -181,11 +208,11 @@ public:
 // type, and the records place both builders in the same unnamed namespace, so they are taken to share this helper.
 inline bool BuildStandingPath4f9e90(const PathingPointer<PathingRequest>& a_request, const PathingPointer<BSPathingSolution>& a_solution)
 {
-    a_solution.ptr->Function4f3a10(a_request.ptr->start);
-    a_solution.ptr->Function4f3a10(a_request.ptr->start);
+    a_solution.ptr->Function4f3a10(a_request.ptr->start.location);
+    a_solution.ptr->Function4f3a10(a_request.ptr->start.location);
     a_solution.ptr->SetLoadedVirtualNodeIndices(0, 1);
-    a_solution.ptr->Function4f9830(a_request.ptr->start, g_pointZero331c458);
-    a_solution.ptr->Function4f9830(a_request.ptr->start, g_pointZero331c458);
+    a_solution.ptr->Function4f9830(a_request.ptr->start.location, niPointZero);
+    a_solution.ptr->Function4f9830(a_request.ptr->start.location, niPointZero);
     return true;
 }
 
