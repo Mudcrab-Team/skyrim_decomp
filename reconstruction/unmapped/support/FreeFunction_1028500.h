@@ -38,7 +38,7 @@ void D3DXEncodeBC4U(std::uint8_t* pBC, const XMVECTOR* pColor, std::uint32_t fla
 void D3DXEncodeBC4S(std::uint8_t* pBC, const XMVECTOR* pColor, std::uint32_t flags);  // external: 0x1038ec0
 void D3DXEncodeBC5U(std::uint8_t* pBC, const XMVECTOR* pColor, std::uint32_t flags);  // external: 0x1038fb0
 void D3DXEncodeBC5S(std::uint8_t* pBC, const XMVECTOR* pColor, std::uint32_t flags);  // external: 0x1039160
-// The tree has these two as member functions, whose address does not fit BC_ENCODE.
+// The tree has these two as member functions; they are declared free here, so that their address is a BC_ENCODE.
 void D3DXEncodeBC6HU(std::uint8_t* pBC, const XMVECTOR* pColor, std::uint32_t flags);  // external: 0x1043e30
 void D3DXEncodeBC7(std::uint8_t* pBC, const XMVECTOR* pColor, std::uint32_t flags);  // external: 0x1043e50
 

@@ -33,8 +33,8 @@ struct IStream;
 struct IWICPalette;
 struct WICRect;
 
-// The base of every component interface. Here and below, a function without parameters is not called by the units that include this
-// header; it only keeps the place of the platform's function of that name.
+// The base of every component interface. Here and below, a function declared without parameters
+// keeps the place of the platform's function of that name, whether or not it is called.
 struct IUnknown
 {
     virtual void QueryInterface() = 0;

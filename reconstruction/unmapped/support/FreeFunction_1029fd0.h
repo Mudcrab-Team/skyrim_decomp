@@ -58,7 +58,7 @@ struct __declspec(uuid("037e866e-f56d-4357-a8af-9dabbe6e250e")) ID3D11Texture3D 
     virtual void GetDesc(D3D11_TEXTURE3D_DESC* pDesc) = 0;
 };
 
-// The device context, up to the last function this code calls. A function without parameters is not called here; it only keeps the place of the platform's function of that name.
+// The device context, up to the last function this code calls. A function declared without parameters keeps the place of the platform's function of that name; its parameters are written out only where the call needs them.
 struct ID3D11DeviceContext
 {
     virtual void QueryInterface() = 0;

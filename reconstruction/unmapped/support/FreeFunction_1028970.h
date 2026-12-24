@@ -39,7 +39,7 @@ void D3DXDecodeBC1(XMVECTOR* pColor, const std::uint8_t* pBC);  // external: 0x1
 void D3DXDecodeBC2(XMVECTOR* pColor, const std::uint8_t* pBC);  // external: 0x1033df0
 void D3DXDecodeBC3(XMVECTOR* pColor, const std::uint8_t* pBC);  // external: 0x1034120
 void D3DXDecodeBC5S(XMVECTOR* pColor, const std::uint8_t* pBC);  // external: 0x1038d10
-// The tree has this one as a member function, whose address does not fit BC_DECODE.
+// The tree has this one as a member function; it is declared free here, so that its address is a BC_DECODE.
 void D3DXDecodeBC7(XMVECTOR* pColor, const std::uint8_t* pBC);  // external: 0x1043e10
 
 HRESULT _DecompressBC(const Image& cImage, const Image& result);  // compared: 0x1028970

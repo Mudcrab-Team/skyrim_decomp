@@ -248,7 +248,7 @@ struct ID3D11Texture1D;
 struct ID3D11Texture2D;
 struct ID3D11Texture3D;
 
-// The graphics device. A function without parameters is not called by the units that include this header; it only keeps the place of the platform's function of that name.
+// The graphics device. A function declared without parameters keeps the place of the platform's function of that name; its parameters are written out only where the call needs them.
 struct ID3D11Device
 {
     virtual void QueryInterface() = 0;

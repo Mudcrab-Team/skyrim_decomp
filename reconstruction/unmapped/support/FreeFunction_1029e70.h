@@ -46,7 +46,7 @@ struct D3D11_SHADER_RESOURCE_VIEW_DESC
 struct _GUID;
 enum D3D11_RESOURCE_DIMENSION : int;
 
-// Any resource of the graphics device. A function without parameters is not called here; it only keeps the place of the platform's function of that name.
+// Any resource of the graphics device. A function declared without parameters keeps the place of the platform's function of that name; its parameters are written out only where the call needs them.
 struct ID3D11Resource
 {
     virtual HRESULT QueryInterface(const _GUID& riid, void** ppvObject) = 0;
