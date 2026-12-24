@@ -4850,7 +4850,27 @@ def submit_task_blockers(ctx, tdir, task):
                         'fix: install the pinned compiler with setup and compare again')
     if task.get('contrib', {}).get('practice'):
         blockers.append('practice tasks re-do accepted functions and are not submitted')
+    blockers += hand_vtable_blockers(ctx, tdir, task)
     return blockers, summary
+
+
+def hand_vtable_blockers(ctx, tdir, task):
+    """The bot refuses a virtual table set up by hand before any review; say it here first, where the image is."""
+    import vtable_check
+    from source_digest import include_closure
+    try:
+        symbols = json.loads((tdir / 'symbols.json').read_text())['symbols']
+        info, _how = resolve_exe(ctx, target_manifest(ctx.repo))
+        if info is None or info['status'] != 'ok':
+            return []
+        names = vtable_check.hand_written(vtable_check.Image(Path(info['path']).read_bytes()), symbols)
+        if not names:
+            return []
+        texts = {name: (ctx.repo / name).read_text(errors='replace') for name in include_closure(ctx.repo, task['compiled'])}
+    except (OSError, ValueError, KeyError, struct.error):
+        return []  # the compare and digest blockers above already say what is missing
+    main = f'{upstream_remote(ctx)[0] or "origin"}/main'
+    return vtable_check.findings(names, texts, {name: git(ctx, 'show', f'{main}:{name}', check=False) for name in texts})
 
 
 def submit_branch(ctx, allow_default=False):

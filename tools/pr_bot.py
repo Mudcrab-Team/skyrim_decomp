@@ -111,6 +111,7 @@ import static_helper_task  # noqa: E402
 import pecoff  # noqa: E402
 import repo_slug  # noqa: E402
 import self_review  # noqa: E402
+import vtable_check  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 REPOSITORY = repo_slug.current_slug()
@@ -6672,6 +6673,36 @@ class Bot:
                         state.set('decision', decision)
         return self.finish(pr, state, decision, started)
 
+    def vtable_image(self):
+        """The target image for the check of hand-written virtual tables, or None (said in the log) without one."""
+        blob = binding_image_bytes(self.tree)
+        configured = os.environ.get('SR_TARGET_IMAGE')
+        try:
+            if blob is None and configured:
+                blob = Path(configured).read_bytes()
+            if blob is not None:
+                return vtable_check.Image(blob)
+            why = 'no target image is configured'
+        except (OSError, ValueError, struct.error) as exc:
+            why = f'the target image cannot be read ({type(exc).__name__})'
+        print(f'{stamp()} precheck: hand-written virtual tables not checked: {why}', file=sys.stderr, flush=True)
+        return None
+
+    def hand_vtables(self, image, closure, reports, base):
+        """Finding lines for the virtual tables a unit sets up by hand, from the symbols its compares verified."""
+        names = set()
+        for task in {Path(report).parents[3] for report in reports if report}:
+            try:
+                names.update(vtable_check.hand_written(image, json.loads((task / 'symbols.json').read_text())['symbols']))
+            except (OSError, ValueError, KeyError):
+                continue
+        if not names:
+            return []
+        texts = {name: (self.tree / name).read_text(errors='replace') for name in closure}
+        old = {name: self.run(['git', 'show', f'{base}:{name}'], check=False) for name in closure} if base else {}
+        return vtable_check.findings(sorted(names), texts, {name: shown.stdout.decode(errors='replace')
+                                                            for name, shown in old.items() if not shown.returncode})
+
     def precheck(self, tag, files, units, functions, host1, host2, state, unchanged=frozenset()):
         """{rva: [line]} for functions that passed both hosts but that a program can refuse before a review.
 
@@ -6702,12 +6733,15 @@ class Bot:
         origin_text = {line for _file, line in origin_lines}
         findings += origin_lines
         evidence = self.review_evidence(tag, sorted(passed), host1, host2, state)
-        out, bot_side = {}, []
+        out, bot_side, image = {}, [], self.vtable_image()
         for cpp, rvas in sorted(units.items()):
             closure = include_closure(tree, cpp)
             digest = tu_digest(tree, closure)
             stem = cpp.rsplit('.', 1)[0]
             unit_lines = [line for file, line in findings if file in closure or file.rsplit('.', 1)[0] == stem]
+            if image is not None:
+                unit_lines += self.hand_vtables(image, closure, [evidence[r]['report'] for r in rvas if r in evidence],
+                                                state.get('base_sha'))
             for rva in rvas:
                 if rva not in passed:
                     continue
