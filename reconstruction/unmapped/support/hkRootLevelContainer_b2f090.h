@@ -2,7 +2,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: hkRootLevelContainer_b2f090::findObjectByName.
 // m_name, m_className, m_variant, T, A, i, done, nv, name: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// hkRootLevelContainer_b2f090, hkContainerHeapAllocator_b2f090, hkArray_b2f090, hkStringPtr_b2f090, strCmp_aa58f0, NamedVariant, findObjectByName, m_namedVariants, m_data, m_size, m_capacityAndFlags, getCString, m_stringAndFlag, objectName, prevObject: GUESS(low)
+// hkRootLevelContainer_b2f090, hkStringPtr_b2f090, strCmp_aa58f0, NamedVariant, findObjectByName, m_namedVariants, m_data, m_size, m_capacityAndFlags, getCString, m_stringAndFlag, objectName, prevObject: GUESS(low)
+// hkContainerHeapAllocator_b2f090, hkArray_b2f090: GUESS(low) STANDIN; copies of hkContainerHeapAllocator (bshavok/hkContainerHeapAllocator.h) and hkArray (bshavok/hkArray.h); the hkArray of main lacks the allocator parameter
 // a, b: GUESS(low) STANDIN; placeholder names
 #pragma once
 

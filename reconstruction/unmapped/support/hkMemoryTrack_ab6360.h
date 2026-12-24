@@ -2,7 +2,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: hkMemoryTrack_ab6360::appendByMove.
 // numSectors, i, sec, lastSec, sectorSize, tls: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// hkMemoryTrack_ab6360, hkArray_ab6360, hkMemoryAllocator_ab6360, write, clear, appendByMove, m_sectorSize, m_curOffset, m_unk08, m_sectors, m_data, m_size, m_capacityAndFlags, clearAndDeallocate, cap, T, data, numBytes, other, alloc, blockAlloc, blockFree, p: GUESS(low)
+// hkMemoryTrack_ab6360, hkMemoryAllocator_ab6360, write, clear, appendByMove, m_sectorSize, m_curOffset, m_unk08, m_sectors, m_data, m_size, m_capacityAndFlags, clearAndDeallocate, cap, T, data, numBytes, other, alloc, blockAlloc, blockFree, p: GUESS(low)
+// hkArray_ab6360: GUESS(low) STANDIN; copy of hkArray (bshavok/hkArray.h), which lacks clearAndDeallocate
 // GetArrayHeap, ArrayHeap::BlockFree, g_stackMemorySlot, TlsGetValue: from bshavok/LocalPointerArray_1b2b10.h, labelled there
 #pragma once
 

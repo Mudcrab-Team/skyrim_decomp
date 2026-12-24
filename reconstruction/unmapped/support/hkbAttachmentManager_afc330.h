@@ -2,7 +2,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: hkbAttachmentManager_afc330::update.
 // T, ATTACHMENT_TYPE_KEYFRAME_RIGID_BODY, ATTACHMENT_TYPE_BALL_SOCKET_CONSTRAINT, ATTACHMENT_TYPE_RAGDOLL_CONSTRAINT, ATTACHMENT_TYPE_SET_WORLD_FROM_MODEL, ATTACHMENT_TYPE_NONE, numAttachments: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// hkbAttachmentManager_afc330, hkArray_afc330, operator[], hkEnum_afc330, operator ENUM, hkbAttachmentSetup_afc330, hkbAttachmentInstance_afc330, hkbSceneCharacters_afc330, hkbPhysicsInterface_afc330, hkCriticalSection_afc330, update, updateKeyframeRigidBody, updateSetWorldFromModel, m_data, m_size, m_capacityAndFlags, getSize, m_storage, ENUM, STORAGE, i, AttachmentType, m_header, m_attachmentType, m_setup, m_handles, m_timeElapsed, m_attachments, m_physicsInterface, m_criticalSection, timestep, attachment, sceneCharacters, fixup: GUESS(low)
+// hkbAttachmentManager_afc330, operator[], hkEnum_afc330, operator ENUM, hkbAttachmentSetup_afc330, hkbAttachmentInstance_afc330, hkbSceneCharacters_afc330, hkbPhysicsInterface_afc330, hkCriticalSection_afc330, update, updateKeyframeRigidBody, updateSetWorldFromModel, m_data, m_size, m_capacityAndFlags, getSize, m_storage, ENUM, STORAGE, i, AttachmentType, m_header, m_attachmentType, m_setup, m_handles, m_timeElapsed, m_attachments, m_physicsInterface, m_criticalSection, timestep, attachment, sceneCharacters, fixup: GUESS(low)
+// hkArray_afc330: GUESS(low) STANDIN; copy of hkArray (bshavok/hkArray.h), which lacks getSize and operator[]
 #pragma once
 
 #include <cstdint>
