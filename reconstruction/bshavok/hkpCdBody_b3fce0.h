@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names; CommonLibSSE-NG declarations; locations in the FO3 and FNV siblings, reported by the origin check and not opened).
+// Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names; CommonLibSSE-NG declarations; locations in the FO3, FNV and FO4 siblings, reported by the origin check and not opened).
 // Code origin: original reconstruction from the pinned image listing; the small helpers named under "Adapted bodies" are adapted from CommonLibSSE-NG.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkMemoryAllocator, hkBaseObject, hkReferencedObject, hkpShape, hkpShapeContainer, hkpCollidableCollidableFilter, hkpShapeCollectionFilter, hkpRayShapeCollectionFilter, hkpRayCollidableFilter, hkpCdPointCollector, hkpCdBodyPairCollector, hkpCollisionFilter, hkStatisticsCollector: EXE_RTTI STANDIN; only what these functions need is declared
@@ -9,6 +9,7 @@
 // hkMemoryRouter, hkClass: GUESS(low) STANDIN; only what these functions need is declared
 // Adapted bodies: the hkVector4 constructor and operator= are similar to CommonLibSSE-NG@b93280e src/RE/H/hkVector4.cpp (MIT).
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/havok/animation/animation/rig/hkaskeletonutils.cpp:608 resembles hkVector4::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141f60000_e_o2.cpp:17 resembles hkVector4::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/common/internal/collide/tree/aabbtree/queryutils/hkaabbtreequeryutils.cpp:702 resembles hkVector4::operator() (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/havok/common/internal/collide/tree/aabbtree/queryutils/hkaabbtreequeryutils.cpp:937 resembles hkVector4::operator() (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/animation/animation/animation/splinecompressed/hkasplinecompressedanimationctor_gs_ehsc_nogs_noehsc_variant.cpp:235 resembles hkVector4::operator() (not opened while drafting; nothing was adapted from it; CC0-1.0)
