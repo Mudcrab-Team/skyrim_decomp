@@ -3,7 +3,7 @@
 // Code origin: adapted from JsonCpp src/lib_json/json_reader.cpp.
 // JSON_ASSERT_AT line arguments: OBSERVED; the line numbers were read from the pinned image
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-gs.json
-// Adapted bodies: every function here, from src/lib_json/json_reader.cpp at 9cb88d2c, MIT; changed: conditional blocks resolved, the line of an assertion given as an argument, slash and backslash characters named, messages that the publication screen refuses declared by address. The origin check finds bodies of the same library in momusdigital/f4_decomp too: see the Sibling source lines in Reader_a7b6b0.h.
+// Adapted bodies: every function here, from src/lib_json/json_reader.cpp at 9cb88d2c, MIT; changed: conditional blocks resolved, the line of an assertion given as an argument, slash and backslash characters named, helpers that are not compared marked inline, noinline added where a comment says so, messages that the publication screen refuses declared by address. The origin check finds bodies of the same library in momusdigital/f4_decomp too: see the Sibling source lines in Reader_a7b6b0.h.
 // 0xa78fc0 std::vector<Json::OurReader::StructuredError>::_Emplace_reallocate<>
 // 0xa79240 std::vector<Json::Reader::StructuredError>::_Emplace_reallocate<>
 // 0xa7a6a0 std::_Tree<>::_Insert_nohint<>
@@ -107,7 +107,6 @@
 // containsNewLine, sin, tokenStart, badTokenType, OurCharReader, getValidReaderKeys, valid_keys, fact, stackLimit_g, stackDepth_g, doc, successful, v, ok, commentBegin, normalized, p, tokenName, init, initialTokenOk, numberName, colon, comma, finalizeTokenOk, endArray, isNegative, maxIntegerValue, threshold, digit, bufferSize: COMMUNITY(open-source-parsers/jsoncpp@9cb88d2c, MIT)
 // count, format, buffer, decoded_string, escape, surrogatePair, info, lastLineStart, formattedMessage, itError, error, allErrors, structured, reader_, my_invalid, inv, keys, n, ssin, reader, collectComments_, begin, end, document, root, collectComments, beginDoc, endDoc, token, pattern, patternLength, placement, decoded, current: COMMUNITY(open-source-parsers/jsoncpp@9cb88d2c, MIT)
 // unicode, message, extra, skipUntilToken, location, line, column, value, features, invalid, errs, index, length, msg, c, i, name, CharReaderPtr: COMMUNITY(open-source-parsers/jsoncpp@9cb88d2c, MIT)
-#define JSON_VALUE_INLINE  // plain functions, as upstream has them
 #include "Reader_a7b6b0.h"
 
 namespace Json {

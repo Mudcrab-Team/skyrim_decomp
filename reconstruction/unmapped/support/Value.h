@@ -148,7 +148,6 @@ private:
         CZString(CZString const& other);
         ~CZString();
         CZString& operator=(CZString other);
-        // noexcept: the target's exception data has no entry for a call of the next one; it only compares memory.
         bool operator<(CZString const& other) const;
         bool operator==(CZString const& other) const;
         ArrayIndex index() const;
@@ -211,7 +210,6 @@ public:
     float asFloat() const;
     double asDouble() const;
     bool asBool() const;
-    // noexcept: the target's exception data has no entry for a call of the next six; they call nothing that can throw.
     bool isInt() const;
     bool isInt64() const;
     bool isUInt() const;

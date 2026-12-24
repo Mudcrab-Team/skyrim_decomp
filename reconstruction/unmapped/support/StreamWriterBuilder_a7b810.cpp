@@ -3,7 +3,7 @@
 // Code origin: adapted from JsonCpp src/lib_json/json_writer.cpp, and json_valueiterator.inl for ValueIteratorBase::decrement.
 // JSON_ASSERT_AT line arguments: OBSERVED; the line numbers were read from the pinned image
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-gs.json
-// Adapted bodies: every function here, from src/lib_json/json_writer.cpp (decrement: json_valueiterator.inl) at 9cb88d2c, MIT; changed: conditional blocks resolved, the line of an assertion given as an argument, slash and backslash characters named. The origin check finds bodies of the same library in momusdigital/f4_decomp too: see the Sibling source lines in StreamWriterBuilder_a7b810.h.
+// Adapted bodies: every function here, from src/lib_json/json_writer.cpp (decrement: json_valueiterator.inl) at 9cb88d2c, MIT; changed: conditional blocks resolved, the line of an assertion given as an argument, slash and backslash characters named, helpers that are not compared marked inline, noinline added where a comment says so. The origin check finds bodies of the same library in momusdigital/f4_decomp too: see the Sibling source lines in StreamWriterBuilder_a7b810.h.
 // 0xa7b810 Json::StreamWriterBuilder::StreamWriterBuilder
 // 0xa7cf90 Json::operator<<
 // 0xa86890 Json::getValidWriterKeys
@@ -25,7 +25,6 @@
 // CI hash: 0xa93840 ?writeValue@BuiltStyledStreamWriter@Json@@AEAAXAEBVValue@2@@Z
 // CI hash: 0xa86890 ?getValidWriterKeys@Json@@YAXPEAV?$set@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@@Z
 // getValidWriterKeys, valid_keys, ok, childValue, isMultiLine, hasChildValue, lineLength, iter, my_invalid, inv, keys, n, builder, writer, value, root, sout, invalid, settings, it, index, comment, i: COMMUNITY(open-source-parsers/jsoncpp@9cb88d2c, MIT)
-#define JSON_VALUE_INLINE  // plain functions, as upstream has them
 #define JSON_SIZE_INLINE
 #include "StreamWriterBuilder_a7b810.h"
 

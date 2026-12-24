@@ -113,7 +113,8 @@ inline Value::Value(bool value) {
 
 // Frees the text or the members, and the comments.
 // json_value.cpp:445
-JSON_VALUE_INLINE Value::~Value() {
+// noinline: the target calls 0xa7cbd0 out of line in 0xa8a7f0 and 0xa8b2d0; that body is compared in the Value unit.
+__declspec(noinline) JSON_VALUE_INLINE Value::~Value() {
   switch (type_) {
   case nullValue:
   case intValue:
@@ -183,7 +184,8 @@ inline bool Value::getString(char const** str, char const** end) const {
 
 // Returns the value as a text.
 // json_value.cpp:618
-JSON_VALUE_INLINE std::string Value::asString() const {
+// noinline: the target calls 0xa80c60 out of line in 0xa8a7f0 and 0xa8b2d0; that body is compared in the Value unit.
+__declspec(noinline) JSON_VALUE_INLINE std::string Value::asString() const {
   switch (type_) {
   case nullValue:
     return "";
@@ -246,7 +248,7 @@ inline LargestUInt Value::asLargestUInt() const {
 
 // Returns the number of elements or members.
 // Plain in the library too (src/lib_json/json_value.cpp at 9cb88d2c); 0xa8fc10 of the StreamWriterBuilder unit contains its body.
-// NOTE: the game's copy calls the assertion with line 3259 where the library writes JSON_ASSERT_UNREACHABLE.
+// NOTE: the library ends with JSON_ASSERT_UNREACHABLE; here it is JSON_ASSERT_AT, as for every assertion of these units.
 // json_value.cpp:854
 JSON_SIZE_INLINE ArrayIndex Value::size() const {
   switch (type_) {

@@ -3,7 +3,7 @@
 // Code origin: adapted from JsonCpp src/lib_json/json_tool.h and src/lib_json/json_value.cpp and src/lib_json/json_writer.cpp.
 // JSON_ASSERT_AT line arguments: OBSERVED; the line numbers were read from the pinned image
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-gs.json
-// Adapted bodies: every function here, from src/lib_json/json_tool.h and src/lib_json/json_value.cpp and src/lib_json/json_writer.cpp at 9cb88d2c, MIT; changed: conditional blocks resolved, the line of an assertion given as an argument, slash and backslash characters named. The origin check finds bodies of the same library in momusdigital/f4_decomp too: see the Sibling source lines in Writer_a7b1a0.h.
+// Adapted bodies: every function here, from src/lib_json/json_tool.h and src/lib_json/json_value.cpp and src/lib_json/json_writer.cpp at 9cb88d2c, MIT; changed: conditional blocks resolved, the line of an assertion given as an argument, slash and backslash characters named, helpers that are not compared marked inline, the constructor of FastWriter left empty (emission helper), std::string::append declared as an extern template. The origin check finds bodies of the same library in momusdigital/f4_decomp too: see the Sibling source lines in Writer_a7b1a0.h.
 // 0xa7b9a0 Json::StyledStreamWriter::StyledStreamWriter
 // 0xa7c450 Json::BuiltStyledStreamWriter::~BuiltStyledStreamWriter
 // 0xa7e220 Json::FastWriter::`scalar deleting destructor'
@@ -55,11 +55,10 @@
 // CI hash: 0xa945b0 ?writeValue@StyledStreamWriter@Json@@AEAAXAEBVValue@2@@Z
 // CI hash: 0xa94cc0 ?writeValue@StyledWriter@Json@@AEAAXAEBVValue@2@@Z
 // codePointToUTF8, cp, uintToString, fixNumericLocale, cs_str, UIntToStringBuffer, result, buffer, isNegative, ok, childValue, isArrayMultiLine, hasChildValue, isMultiLine, lineLength, last, iter, eyc, dnp, writer, value, current, begin, end, root, indentation, out, cs, colonSymbol, nullSymbol, endingLineFeedSymbol, other, len: COMMUNITY(open-source-parsers/jsoncpp@9cb88d2c, MIT)
-// index, it, name, comment, uintToStringBufferSize: COMMUNITY(open-source-parsers/jsoncpp@9cb88d2c, MIT)
-#define JSON_VALUE_INLINE  // plain functions, as upstream has them
+// index, it, name, comment, uintToStringBufferSize, str: COMMUNITY(open-source-parsers/jsoncpp@9cb88d2c, MIT)
 #include "Writer_a7b1a0.h"
 
-// noinline: the target calls this instantiation of std::string::append out of line in 0xa81710 and 0xa8f880.
+// noinline: the target calls this instantiation of std::string::append out of line in 0xa81710 and 0xa8f880 (callee 0x13a310).
 extern template std::string& std::string::append(std::string::size_type, char);
 
 namespace Json {
@@ -177,10 +176,9 @@ inline Writer::~Writer() {}
 
 // Starts with all options off.
 // json_writer.cpp:286
-// Emission helper, not compared: the deleting destructor of this class comes with it.
-FastWriter::FastWriter()
-    : yamlCompatiblityEnabled_(false), dropNullPlaceholders_(false),
-      omitEndingLineFeed_(false) {}
+// emission helper, not compared: it only makes the compiler emit the deleting destructor of this class (0xa7e220). The
+// library's constructor sets three members; its body in the image (0xa7b1a0) is not in this change.
+FastWriter::FastWriter() {}
 
 // Writes a document in one line.
 // json_writer.cpp:296
