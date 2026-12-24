@@ -1,6 +1,7 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; community declarations, also through the included headers; through the merged headers TESForm.h and AutoMemContext.h, names from the 2013 linker map, Fallout 4 PDB hints and sibling sources).
 // Code origin: original, written from the pinned image listing; the interface and the array resize follow the merged bsscript/ActorLocationChangeArguments_9ede30.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1402071b0.cpp:51 resembles AsActor (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Adapted bodies: none
 // IFunctionArguments, IFunctionArguments::operator(), IVirtualMachine: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Variable, TypeInfo, PackObject: from the merged header NativeFunctionBase.h, labelled there
