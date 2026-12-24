@@ -2649,7 +2649,8 @@ STEP_POST_AFTER = 60  # an attempt that ends sooner (a cached retry, a wait) pos
 STEP_POST_TICK = 15  # seconds between two looks at whether a post is due
 STEP_POST_FOR = 86400  # no steps for a head first tried this long ago: each post renews the claim's 24 hours
 # Steps with nothing to count: how old their entry is says nothing about a hang.
-UNCOUNTED_STEPS = frozenset({'prepare', 'lane', 'accepted', 'ci-wait', 'checks', 'finish'})
+UNCOUNTED_STEPS = frozenset({'prepare', 'lane', 'accepted', 'ci-wait', 'checks', 'finish', 'land-wait',
+                             'land-merge', 'land-build', 'land-again', 'land-records', 'land-push', 'comment'})
 STEP_NAMES = {'prepare': 'preparing the PR', 'lane': 'checking a PR that needs no compare',
               'accepted': 'looking for accepted functions this PR affects',
               'pack-export': 'exporting the functions to compare', 'compare-batch': 'comparing functions',
@@ -2657,7 +2658,18 @@ STEP_NAMES = {'prepare': 'preparing the PR', 'lane': 'checking a PR that needs n
               'compare-static-helpers': 'comparing functions', 'ci-wait': 'waiting for the CI hash result',
               'checks': 'checking the compared functions', 'review': 'AI review', 'finish': 'writing the result',
               'record-confirm': 'writing the result: re-checking functions',
-              'record-build': 'writing the result: building records'}
+              'record-build': 'writing the result: building records',
+              'land-wait': 'writing the result: waiting for its turn to merge',
+              'land-merge': 'writing the result: merging',
+              'land-build': 'writing the result: building the commit for main',
+              'land-again': 'writing the result: building the commit again because main moved',
+              'land-records': 'writing the result: adding the records',
+              'land-push': 'writing the result: pushing to main',
+              'comment': 'writing the result: posting the comment',
+              # Work outside a PR's own steps that makes merges wait.
+              'hold-rows': 'keeping merges waiting: publishing target rows',
+              'hold-retry': 'keeping merges waiting: writing a late record',
+              'hold-rendering': 'keeping merges waiting: updating the rendering page'}
 WORK = bot_status.WorkMeter(STEP_NAMES)
 
 
@@ -3223,6 +3235,31 @@ class Bot:
 
     def progress_of(self, tag):
         return getattr(self, 'progress_by_tag', {}).get(tag)
+
+    def step(self, number, head, stage):
+        """Show and time `stage`, a step without a count, as what this PR is doing now."""
+        if (progress := self.progress_of(f'{number}-{head[:8]}')) is not None:
+            progress.begin(stage, 1)
+
+    @contextlib.contextmanager
+    def landing(self, number, head):
+        """This PR's turn at main, with the wait for it timed apart: merges, the history merge and the record push to
+        main take turns."""
+        self.step(number, head, 'land-wait')
+        with self.land_lock:
+            self.step(number, head, 'land-merge')
+            yield
+        self.step(number, head, 'finish')
+
+    @contextlib.contextmanager
+    def holding(self, step):
+        """A turn at main for work that is no PR's landing; the time merges had to wait for it is counted as `step`."""
+        with self.land_lock:
+            began = time.monotonic()
+            try:
+                yield
+            finally:
+                WORK.add(step, time.monotonic() - began)
 
     def mark_done(self, state):
         """Finish a head, stamped with the code revision that did, so a later deploy can tell a stale failure."""
@@ -6944,7 +6981,7 @@ class Bot:
             return summary
         if decision['merge'] and not state.get('merged'):
             refused = False
-            with self.land_lock:
+            with self.landing(number, head):
                 if any(draft_bundle.owner(f['filename']) for f in files):
                     self.run(['git', 'fetch', '--quiet', 'origin', 'main'])
                     found = giveup.git_pair_problems(self.root, [f['filename'] for f in files], head, 'origin/main')
@@ -7050,7 +7087,7 @@ class Bot:
             return summary
         if decision['merge'] and not state.get('merged'):
             refused = False
-            with self.land_lock:
+            with self.landing(number, head):
                 login = pr['author']['login']
                 uid = self.gh_json('api', f'users/{login}')['id']
                 plural = 's' if len(files) != 1 else ''
@@ -7165,7 +7202,7 @@ class Bot:
             return summary
         if decision['merge'] and not state.get('merged'):
             refused = False
-            with self.land_lock:
+            with self.landing(number, head):
                 login = pr['author']['login']
                 uid = self.gh_json('api', f'users/{login}')['id']
                 merged = self.merge_pr(number, head, *deletion_squash_message(number, login, uid, len(names)),
@@ -7333,7 +7370,7 @@ class Bot:
             return summary
         if decision['merge'] and not state.get('merged'):
             refused = False
-            with self.land_lock:
+            with self.landing(number, head):
                 login = pr['author']['login']
                 uid = self.gh_json('api', f'users/{login}')['id']
                 plural = 's' if len(files) != 1 else ''
@@ -7388,7 +7425,7 @@ class Bot:
             return summary
         if (decision['merge'] and not state.get('merged')) or (state.get('merged') and not state.get('compacted')):
             refused = False
-            with self.land_lock:
+            with self.landing(number, head):
                 if decision['merge'] and not state.get('merged'):
                     login = pr['author']['login']
                     uid = self.gh_json('api', f'users/{login}')['id']
@@ -7468,7 +7505,7 @@ class Bot:
             return summary
         if (decision['merge'] and not state.get('merged')) or (state.get('merged') and not state.get('regenerated')):
             refused = False
-            with self.land_lock:
+            with self.landing(number, head):
                 if decision['merge'] and not state.get('merged'):
                     login = pr['author']['login']
                     uid = self.gh_json('api', f'users/{login}')['id']
@@ -7538,7 +7575,7 @@ class Bot:
         # takes its turn with merges and records. Holding the lock for the count made a merge wait behind it.
         left = self.offered_open()
         if left < threshold:
-            with self.land_lock:
+            with self.holding('hold-rows'):
                 self.regenerate(None)
         return left
 
@@ -7704,7 +7741,7 @@ class Bot:
                 if not mine or State(directory, number, head).get('recorded'):
                     return False  # its worker is between the merge and the end of its own record step, or past it
                 self.republish_rows(rvas)
-                with self.land_lock:
+                with self.holding('hold-retry'):
                     slot.rebind_unit_maps(number, head, rvas)
                     slot.record(pr, State(directory, number, head), rvas)
         finally:
@@ -7788,7 +7825,7 @@ class Bot:
         wanted = sorted(set(wanted) & set(missing))
         if not wanted:
             return []
-        with self.land_lock:
+        with self.holding('hold-rows'):
             self.regenerate(None, extra=wanted)
         got = sorted(set(wanted) & self.target_rvas())
         print(f'{stamp()} published again the target rows for {", ".join(hex(r) for r in got)}', flush=True)
@@ -7834,7 +7871,7 @@ class Bot:
         doc = 'docs/milestones/rendering.md'
         changed = render_inventory.update_doc(self.tree / doc, inv)
         if changed:
-            with self.land_lock:
+            with self.holding('hold-rendering'):
                 self.run(['git', 'commit', '--quiet', '-m', 'Refresh rendering milestone [skip ci]', '--', doc],
                          cwd=self.tree)
                 self.run(['git', 'push', '--quiet', 'origin', 'HEAD:main'], cwd=self.tree)
@@ -7986,7 +8023,7 @@ class Bot:
             wanted, _refused = target_hash_offers.select_on_demand(table, known, missing)
             if not wanted:
                 return dict(published=[], asked=before)
-            with self.land_lock:
+            with self.holding('hold-rows'):
                 self.regenerate(None, extra=wanted)
                 got = sorted(set(missing) & self.target_rvas())
             if not got:
@@ -8027,7 +8064,7 @@ class Bot:
         )
         if needs_land:
             refused = False
-            with self.land_lock:  # merges, the history merge and the record push to main take turns
+            with self.landing(number, head):
                 if decision['merge'] and not state.get('merged') and not self.still_open(number):
                     return self.closed(pr, state)
                 if decision['merge'] and not state.get('merged'):
@@ -8045,6 +8082,7 @@ class Bot:
                         state.set('merged', True)
                         state.set('recorded', True)
                     else:
+                        self.step(number, head, 'land-merge')
                         merged = self.merge_pr(number, head, subject, body, judged=state.get('delta'), check=False)
                         if merged.returncode:
                             refused = True
@@ -8061,10 +8099,12 @@ class Bot:
                         comment = ('Everything in this PR is already on main, but its commit history cannot be merged as it '
                                    'is, so the PR stays open for the maintainer.')
                 if not refused and state.get('merged') and not state.get('recorded') and decision['merge']:
+                    self.step(number, head, 'land-records')
                     self.record(pr, state, [int(r) for r, v in verdicts.items() if v == 'matched'])
             if refused:
                 return self.merge_refused(pr, state, summary)
         if not state.get('commented'):
+            self.step(number, head, 'comment')
             body, create = finish_sticky(head, state, decision, comment, leak_codes,
                                          code_sha=self.code_sha, leak_policy=self.leak_policy)
             self.post_final_comment(state, number, body, create)
@@ -8737,7 +8777,8 @@ class Bot:
 
         task_id = f'pr-bot-{number}-{head[:8]}'
         credits = None
-        for _ in range(3):
+        for attempt in range(3):
+            self.step(number, head, 'land-again' if attempt else 'land-build')
             git('fetch', '--quiet', 'origin', 'main')
             main = git('rev-parse', 'origin/main').stdout.decode().strip()
             if main != checked_main:
@@ -8756,6 +8797,7 @@ class Bot:
             todo = [r for r in rvas if r not in matched or not self.settled(build, r, task_id)]
             files = []
             if todo:
+                self.step(number, head, 'land-records')
                 # The clean above removed the untracked unit symbol maps the records need.
                 self.rebind_unit_maps(number, head, todo)
                 if credits is None:  # once: a lost race does not change who wrote them
@@ -8792,6 +8834,7 @@ class Bot:
                 f'Merge contributor PR #{number} from {pr["author"]["login"]}\n\n'
                 f'The squash above already holds this PR\'s changes and records; this merge marks the PR '
                 f'merged and leaves the tree as it is.', head)
+            self.step(number, head, 'land-push')
             if git('push', '--quiet', 'origin', 'HEAD:main', check=False, pr_number=number).returncode == 0:
                 return True
             # Lost the race to another push: rebuild on the new main rather than rebasing a record.

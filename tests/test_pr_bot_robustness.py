@@ -1541,6 +1541,34 @@ class PoolTests(WorkDir):
         self.assertEqual(say_held, [False])
         self.assertFalse(bot.land_lock.locked())
 
+    def test_the_wait_for_a_turn_at_main_and_what_held_it_are_timed_apart(self):
+        bot, head = FakeBot(self.work), 'a' * 40
+        meter = pr_bot.bot_status.WorkMeter(pr_bot.STEP_NAMES)
+        progress = pr_bot.Progress(self.work, 7, head, say=lambda _line: None, meter=meter)
+        bot.progress_by_tag = {f'7-{head[:8]}': progress}
+        started, stages = threading.Event(), []
+
+        def land():
+            started.set()
+            with bot.landing(7, head):
+                stages.append(progress.entry['stage'])
+        with mock.patch.object(pr_bot, 'WORK', meter):
+            with bot.holding('hold-rows'):
+                thread = threading.Thread(target=land)
+                thread.start()
+                self.assertTrue(started.wait(5))
+                time.sleep(0.2)
+                self.assertEqual(progress.entry['stage'], 'land-wait')
+            thread.join(timeout=5)
+        self.assertEqual((stages, progress.entry['stage']), (['land-merge'], 'finish'))
+        took = {step: seconds for _, step, seconds in meter.steps}
+        self.assertEqual(set(took), {'hold-rows', 'land-wait', 'land-merge'})
+        self.assertGreater(min(took['hold-rows'], took['land-wait']), 0.1)
+        with self.assertRaises(ValueError), mock.patch.object(pr_bot, 'WORK', meter), bot.holding('hold-retry'):
+            raise ValueError
+        self.assertFalse(bot.land_lock.locked())
+        self.assertEqual(meter.steps[-1][1], 'hold-retry')
+
     def test_posting_a_non_merge_outcome_does_not_wait_on_land_lock(self):
         bot = FakeBot(self.work)
         state = pr_bot.State(self.work / 'state', PR['number'], PR['headRefOid'])
