@@ -37,7 +37,7 @@ void TESLevSpell::CalculateCurrentForm(MagicSystem::School aeSchool, unsigned sh
             ++choices;
         }
     }
-    // NOTE: original returns without a result when the first choice lies past 255.
+    // NOTE: original returns without a result when the first choice lies past 255, which includes the case that no entry qualifies.
     if (first > 255) {
         return;
     }

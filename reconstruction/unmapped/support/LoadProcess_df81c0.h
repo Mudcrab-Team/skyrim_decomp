@@ -74,7 +74,7 @@ class ResourceId_df81c0
     unsigned long Id;
 };
 
-// Not reconstructed here: the handle that AddNewResourceHandle returns.
+// The handle that AddNewResourceHandle returns; that function is not reconstructed here.
 class ResourceHandle_df81c0
 {
   public:

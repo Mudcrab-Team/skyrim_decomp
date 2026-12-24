@@ -1,6 +1,6 @@
 // Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing; bscore/BSTArray_3aa130.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: adapted from the sibling momusdigital/f4_decomp@ac7151ed; adapted bodies: BSTArray::Add.
+// Code origin: adapted from the sibling momusdigital/f4_decomp@ac7151ed; adapted bodies: Element14de140::Element14de140.
 // Allocator14de140, unk00, pBuffer, iAllocSize, Allocate, Reallocate, Deallocate, QBuffer, QAllocSize, a_count, a_itemSize, a_newCount, a_oldCount, a_copyFrom, a_copyCount, a_arg, a_text: GUESS(low); names chosen here
 // Element14de140::unk00, Element14de140::unk08, Element14de140::Function1491b00: GUESS(low); names chosen here
 // Element14de140: GUESS(low); name chosen here, body adapted from the file named in the .cpp
