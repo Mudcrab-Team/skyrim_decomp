@@ -3,7 +3,7 @@
 // Code origin: adapted from JsonCpp src/lib_json/json_writer.cpp, and json_valueiterator.inl for ValueIteratorBase::decrement.
 // JSON_ASSERT_AT line arguments: OBSERVED; the line numbers were read from the pinned image
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-gs.json
-// Adapted bodies: every function here, from src/lib_json/json_writer.cpp (decrement: json_valueiterator.inl) at 9cb88d2c, MIT; changed: conditional blocks resolved, the line of an assertion given as an argument, slash and backslash characters named, helpers that are not compared marked inline, noinline added where a comment says so. The origin check finds bodies of the same library in momusdigital/f4_decomp too: see the Sibling source lines in StreamWriterBuilder_a7b810.h.
+// Adapted bodies: every function here, from src/lib_json/json_writer.cpp (decrement: json_valueiterator.inl) at 9cb88d2c, MIT; changed: conditional blocks resolved, the line of an assertion given as an argument, slash and backslash characters named, static of file-local functions dropped or replaced by inline, helpers that are not compared marked inline, noinline added where a comment says so. The origin check finds bodies of the same library in momusdigital/f4_decomp too: see the Sibling source lines in StreamWriterBuilder_a7b810.h.
 // 0xa7b810 Json::StreamWriterBuilder::StreamWriterBuilder
 // 0xa7cf90 Json::operator<<
 // 0xa86890 Json::getValidWriterKeys

@@ -3,7 +3,7 @@
 // Code origin: adapted from JsonCpp src/lib_json/json_tool.h and src/lib_json/json_value.cpp and src/lib_json/json_writer.cpp.
 // JSON_ASSERT_AT line arguments: OBSERVED; the line numbers were read from the pinned image
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-gs.json
-// Adapted bodies: every function here, from src/lib_json/json_tool.h and src/lib_json/json_value.cpp and src/lib_json/json_writer.cpp at 9cb88d2c, MIT; changed: conditional blocks resolved, the line of an assertion given as an argument, slash and backslash characters named, helpers that are not compared marked inline, the constructor of FastWriter left empty (emission helper), std::string::append declared as an extern template, codePointToUTF8 not static (upstream has it static inline). The origin check finds bodies of the same library in momusdigital/f4_decomp too: see the Sibling source lines in Writer_a7b1a0.h.
+// Adapted bodies: every function here, from src/lib_json/json_tool.h and src/lib_json/json_value.cpp and src/lib_json/json_writer.cpp at 9cb88d2c, MIT; changed: conditional blocks resolved, the line of an assertion given as an argument, slash and backslash characters named, static of file-local functions dropped or replaced by inline, helpers that are not compared marked inline, the constructor of FastWriter left empty (emission helper), std::string::append declared as an extern template, codePointToUTF8 not static (upstream has it static inline). The origin check finds bodies of the same library in momusdigital/f4_decomp too: see the Sibling source lines in Writer_a7b1a0.h.
 // 0xa7b9a0 Json::StyledStreamWriter::StyledStreamWriter
 // 0xa7c450 Json::BuiltStyledStreamWriter::~BuiltStyledStreamWriter
 // 0xa7e220 Json::FastWriter::`scalar deleting destructor'

@@ -3,7 +3,7 @@
 // Code origin: adapted from JsonCpp src/lib_json/json_reader.cpp.
 // JSON_ASSERT_AT line arguments: OBSERVED; the line numbers were read from the pinned image
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-gs.json
-// Adapted bodies: every function here, from src/lib_json/json_reader.cpp at 9cb88d2c, MIT; changed: conditional blocks resolved, the line of an assertion given as an argument, slash and backslash characters named, helpers that are not compared marked inline, noinline added where a comment says so, messages that the publication screen refuses declared by address. The origin check finds bodies of the same library in momusdigital/f4_decomp too: see the Sibling source lines in Reader_a7b6b0.h.
+// Adapted bodies: every function here, from src/lib_json/json_reader.cpp at 9cb88d2c, MIT; changed: conditional blocks resolved, the line of an assertion given as an argument, slash and backslash characters named, static of file-local functions dropped or replaced by inline, helpers that are not compared marked inline, noinline added where a comment says so, messages that the publication screen refuses declared by address. The origin check finds bodies of the same library in momusdigital/f4_decomp too: see the Sibling source lines in Reader_a7b6b0.h.
 // 0xa78fc0 std::vector<Json::OurReader::StructuredError>::_Emplace_reallocate<>
 // 0xa79240 std::vector<Json::Reader::StructuredError>::_Emplace_reallocate<>
 // 0xa7a6a0 std::_Tree<>::_Insert_nohint<>
