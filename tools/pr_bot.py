@@ -713,6 +713,38 @@ def add_image_references(tree, task_json, rvas, image_bytes):
     return written
 
 
+def add_funclet_targets(tree, task_json, rvas, image):
+    """Add the call/jump targets of each function's EH funclets to its pack, for `rvas`; the RVAs written.
+
+    The export's references cover the parent body only. An unwind funclet that jumps to a leaf destructor the
+    unit only declares then has no listed target (a leaf is in no function table either), so bind leaves that
+    name unbound. The contributor's local pack lists these targets (`contrib.add_funclet_references`).
+    `image` is `export_pack.ImageFacts` of the binding image. The comparator still checks each binding.
+    """
+    import contrib
+    task = json.loads(Path(task_json).read_text())
+    written = []
+    for fn in task.get('functions', []):
+        rva = int(str(fn['rva']), 0)
+        if rva not in rvas or not fn.get('pack'):
+            continue
+        path = Path(tree) / fn['pack'] / 'pack.json'
+        if not path.is_file():
+            continue
+        pack = json.loads(path.read_text())
+        if pack.get('source') == 'local-exe':  # built with them
+            continue
+        found = {}
+        contrib.add_funclet_references(image.blob, rva, found, {}, image)
+        listed = {r['target_rva'] for r in pack.get('references', [])}
+        new = [r for target, r in found.items() if target not in listed]
+        if new:
+            pack['references'] = pack.get('references', []) + new
+            path.write_text(json.dumps(pack, indent=2, default=hex) + '\n')
+            written.append(rva)
+    return written
+
+
 MAX_FINDING_LINE = 600
 
 
@@ -5414,7 +5446,8 @@ class Bot:
         out, why = {}, {}
         def sizes(rvas):
             return published_sizes(self.tree, rvas)
-        image = []  # read once, and only when a function was sized from its published row
+        image = []  # read once, when first needed
+        facts = []  # export_pack.ImageFacts of it, for the funclet targets
         for task, (cpp, rvas) in zip(tasks, sorted(units.items())):
             hints = ci_hash_hints((self.tree / cpp).read_text(), rvas)
             # A task the export did not write has no records to hint from.
@@ -5437,6 +5470,21 @@ class Bot:
                     elif listed:
                         print(f'{stamp()} {tid_of(task)}: references from the image for '
                               f'{", ".join(hex(r) for r in listed)}', flush=True)
+                if not image:
+                    image.append(binding_image_bytes(self.tree))
+                if image[0]:
+                    try:
+                        if not facts:
+                            import export_pack
+                            facts.append(export_pack.ImageFacts(blob=image[0]))
+                        listed = add_funclet_targets(self.tree, made, set(rvas), facts[0])
+                    except Exception as exc:  # as above
+                        print(f'{stamp()} {tid_of(task)}: no funclet targets listed ({type(exc).__name__}: {exc})',
+                              file=sys.stderr, flush=True)
+                    else:
+                        if listed:
+                            print(f'{stamp()} {tid_of(task)}: EH funclet targets listed for '
+                                  f'{", ".join(hex(r) for r in listed)}', flush=True)
             hints = {**recorded_symbol_hints(json.loads(made.read_text()) if made.is_file() else {}, rvas), **hints}
             if hints:
                 (task / 'bind-hints.json').write_text(json.dumps(hints, indent=1) + '\n')
