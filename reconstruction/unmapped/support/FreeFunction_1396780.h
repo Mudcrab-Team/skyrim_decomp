@@ -1,18 +1,18 @@
-// Source exposure: binary-analysis
-// Code origin: original reconstruction from the pinned image listing; names as labelled below
+// Source exposure: binary-analysis (the pinned image listing).
+// Code origin: original; written from the pinned image listing
 // SPDX-License-Identifier: CC0-1.0
-// 0x1396780 Function1396780
-// Adapted bodies: none
-// Function1396780, StateFlags_1396780, flag_48, flag_49: GUESS(low) STANDIN
+// Owner1396780, Function1396780: GUESS(low) STANDIN
 #pragma once
 
 #include <cstdint>
 
-struct StateFlags_1396780
+struct Owner1396780
 {
-    std::uint8_t unk_00[0x48];
-    volatile std::uint8_t flag_48; // volatile: state flag read without folding across checks
-    volatile std::uint8_t flag_49; // volatile: state flag read without folding across checks
+    std::uint8_t unk00[72];         // 00
+    // volatile: the target loads this shared flag before testing it; a plain member folds into a memory compare
+    volatile std::uint8_t unk48;  // 48
+    // volatile: the target loads this shared flag before testing it; a plain member folds into a memory compare
+    volatile std::uint8_t unk49;  // 49
 };
 
-bool Function1396780(const StateFlags_1396780* a_state);
+bool Function1396780(const Owner1396780* a_self);  // compared: 0x1396780

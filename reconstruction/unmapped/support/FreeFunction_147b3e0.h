@@ -1,24 +1,29 @@
-// Source exposure: binary-analysis
-// Code origin: original reconstruction from the pinned image listing; names as labelled below
+// Source exposure: binary-analysis (the pinned image listing).
+// Code origin: original; written from the pinned image listing
 // SPDX-License-Identifier: CC0-1.0
-// 0x147b3e0 Function147b3e0
-// Adapted bodies: none
-// Function147b3e0, Inner_147b3e0, Outer_147b3e0, flag_1d0, flag_1d2, inner_00: GUESS(low) STANDIN
+// Owner147b3e0, Target147b3e0, Entry147b3e0, Function147b3e0: GUESS(low) STANDIN
 #pragma once
 
 #include <cstdint>
 
-struct Inner_147b3e0
+struct Entry147b3e0
 {
-    std::uint8_t unk_00[0x1d0];
-    volatile std::uint8_t flag_1d0; // volatile: state flag read without folding across checks
-    std::uint8_t unk_1d1;
-    volatile std::uint8_t flag_1d2; // volatile: state flag read without folding across checks
+    std::uint8_t unk00[464];          // 00
+    // volatile: the target loads this shared flag before testing it; a plain member folds into a memory compare
+    volatile std::uint8_t unk1D0;  // 1D0
+    std::uint8_t unk1D1;              // 1D1
+    // volatile: the target loads this shared flag before testing it; a plain member folds into a memory compare
+    volatile std::uint8_t unk1D2;  // 1D2
 };
 
-struct Outer_147b3e0
+struct Target147b3e0
 {
-    Inner_147b3e0* inner_00;
+    Entry147b3e0* unk00;  // 00
 };
 
-bool Function147b3e0(Outer_147b3e0* const* a_handle);
+struct Owner147b3e0
+{
+    Target147b3e0* unk00;  // 00
+};
+
+bool Function147b3e0(const Owner147b3e0* a_self);  // compared: 0x147b3e0
