@@ -8,6 +8,7 @@
 // actionAddedCallback, actionRemovedCallback, entityAddedCallback, entityRemovedCallback, entityShapeSetCallback, entitySetMotionTypeCallback, phantomAddedCallback, phantomRemovedCallback, phantomShapeSetCallback, constraintAddedCallback, constraintRemovedCallback, constraintDeletedCallback, constraintViolatedCallback, contactPointCallback, collisionAddedCallback, collisionRemovedCallback, postSimulationCallback, inactiveEntityMovedCallback: CRASHLOGGER_PDB(59818@2026.10.24)
 // hkArray, _data, _size, _capacityAndFlags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkTimerCommand, name, time, hkMonitorStream, start, current, capacity, end, g_hkMonitorStreamTlsIndex, writeTimerCommand, unk000: GUESS(low) STANDIN; the names follow the merged bshavok/hkpWorld_b5a190.h
+// g_timerActionAdded, g_timerActionRemoved, g_timerWorldEntityAdded, g_timerWorldEntityRemoved, g_timerShapeSet, g_timerWorldEntitySetMotionType, g_timerPhantomAdded, g_timerPhantomRemoved, g_timerConstraintAdded, g_timerConstraintRemoved, g_timerConstraintViolated, g_timerCollisionAdded, g_timerCollisionRemoved, g_timerInactiveEntityMoved, g_timerEnd: GUESS(low); timer names in the image, bound by address
 // hkpWorldCallbackUtil, removeAtAndCopy: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); names only, the bodies are original; there the class name is the prefix of its free functions
 // removeNullListeners, copyWords, offset, command, stream, Listener: GUESS(low) STANDIN
 // a_action, a_constraint, a_entity, a_event, a_from, a_index, a_listeners, a_name, a_numBytes, a_phantom, a_to, a_world: GUESS(low)
@@ -47,7 +48,23 @@ struct hkMonitorStream
 
 extern std::uint32_t g_hkMonitorStreamTlsIndex;
 
-// Writes one timer command: "Tt" and a name starts a timer, "Et" ends the last one. The names are the text the image passes.
+extern const char g_timerActionAdded[];
+extern const char g_timerActionRemoved[];
+extern const char g_timerWorldEntityAdded[];
+extern const char g_timerWorldEntityRemoved[];
+extern const char g_timerShapeSet[];
+extern const char g_timerWorldEntitySetMotionType[];
+extern const char g_timerPhantomAdded[];
+extern const char g_timerPhantomRemoved[];
+extern const char g_timerConstraintAdded[];
+extern const char g_timerConstraintRemoved[];
+extern const char g_timerConstraintViolated[];
+extern const char g_timerCollisionAdded[];
+extern const char g_timerCollisionRemoved[];
+extern const char g_timerInactiveEntityMoved[];
+extern const char g_timerEnd[];
+
+// Writes one timer command: a named one starts a timer, g_timerEnd ends the last one.
 inline void writeTimerCommand(const char* a_name)
 {
     hkMonitorStream& stream = *static_cast<hkMonitorStream*>(TlsGetValue(g_hkMonitorStreamTlsIndex));
@@ -174,6 +191,7 @@ public:
     static void fireActionAdded(hkpWorld* a_world, hkpAction* a_action);
     static void fireActionRemoved(hkpWorld* a_world, hkpAction* a_action);
     static void fireEntityAdded(hkpWorld* a_world, hkpEntity* a_entity);
+    // CrashLogger's PDB has another name and owner for this one, hkpWorld::FireEntityRemovedCallback; the sibling's name is kept so that the family is named alike.
     static void fireEntityRemoved(hkpWorld* a_world, hkpEntity* a_entity);
     static void fireEntityShapeSet(hkpWorld* a_world, hkpEntity* a_entity);
     static void fireEntitySetMotionType(hkpWorld* a_world, hkpEntity* a_entity);
