@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: CC0-1.0
-// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; sibling symbol file; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; placeholder names.
 // currentGridX, currentGridY, interiorCell: CRASHLOGGER_PDB(59818@2026.10.24)
 // GetCurrentCell: SYMBOLS(fo4-pdb)
