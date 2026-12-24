@@ -11,6 +11,7 @@
 namespace DirectX
 {
 // Compares two pictures of one size, expanding compressed ones first.
+// NOTE: original's copy takes no flags and does not refuse planar or palettized formats; 8fe9c87 does both.
 HRESULT ComputeMSE( const Image& image1, const Image& image2, float& mse, float* mseV )
 {
     if ( !image1.pixels || !image2.pixels )

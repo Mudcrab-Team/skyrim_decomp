@@ -92,6 +92,8 @@ inline static DXGI_FORMAT _GetDXGIFormat( const DDS_PIXELFORMAT& ddpf, std::uint
 }
 
 // Reads the magic number and header of a DDS file into a description of the texture.
+// NOTE: original's copy is older than 8fe9c87 and the body differs from that revision: the place for the conversion flags may
+// be null, and several of the later checks and cases are absent.
 HRESULT _DecodeDDSHeader( LPCVOID pSource, std::size_t size, std::uint32_t flags, TexMetadata& metadata,
                                  std::uint32_t* convFlags )
 {
@@ -297,6 +299,8 @@ HRESULT _DecodeDDSHeader( LPCVOID pSource, std::size_t size, std::uint32_t flags
 }
 
 // Writes the magic number and header of a DDS file, or says how long they are.
+// NOTE: original's copy is older than 8fe9c87 and the body differs from that revision: it makes fewer checks, knows fewer
+// formats, takes BC2 and BC3 as DXT3 and DXT5 whatever the alpha mode, and reads miscFlags where 8fe9c87 calls IsCubemap.
 HRESULT _EncodeDDSHeader( const TexMetadata& metadata, std::uint32_t flags,
                           LPVOID pDestination, std::size_t maxsize, std::size_t& required )
 {

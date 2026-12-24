@@ -295,6 +295,7 @@ inline void D3DX_BC6H::GeneratePaletteQuantized(const EncodeParams* pEP, const I
 }
 
 // Sums the error of the colours against the palette of the end points.
+// NOTE: original compares the colours through Norm, where 8fe9c87 uses DirectXMath vectors.
 float D3DX_BC6H::MapColorsQuantized(const EncodeParams* pEP, const INTColor aColors[], std::size_t np, const INTEndPntPair &endPts) const
 {
     const std::uint8_t uIndexPrec = ms_aInfo[pEP->uMode].uIndexPrec;

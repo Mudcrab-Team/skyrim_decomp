@@ -810,6 +810,8 @@ float OptimizeRGBA(const HDRColorA* const pPoints,
 }
 
 // Finds the palette entries nearest to the pixel, stores their indices and returns the squared error.
+// NOTE: original compares the colours in plain float arithmetic (SquaredRGBA and its siblings here), where 8fe9c87 uses
+// DirectXMath vectors.
 float ComputeError(const LDRColorA& pixel, const LDRColorA aPalette[],
                           std::uint8_t uIndexPrec, std::uint8_t uIndexPrec2, std::size_t* pBestIndex, std::size_t* pBestIndex2)
 {

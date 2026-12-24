@@ -30,6 +30,8 @@ namespace DirectX
 using namespace PackedVector;
 
 // Copies one row of pixels, optionally setting alpha to opaque.
+// NOTE: original has no test for a row shorter than one value and bounds each loop by the size itself; 8fe9c87 stops at the last
+// whole value. It also has fewer format cases.
 void _CopyScanline(void* pDestination, std::size_t outSize,
                    const void* pSource, std::size_t inSize,
                    DXGI_FORMAT format, std::uint32_t flags)
@@ -221,6 +223,8 @@ void _CopyScanline(void* pDestination, std::size_t outSize,
 }
 
 // Copies one row, reordering the channels of legacy layouts.
+// NOTE: original has no test for a row shorter than one value, bounds each loop by the size itself and has fewer format cases
+// than 8fe9c87.
 void _SwizzleScanline( void* pDestination, std::size_t outSize, const void* pSource, std::size_t inSize, DXGI_FORMAT format, std::uint32_t flags )
 {
     switch( static_cast<int>(format) )
@@ -328,6 +332,8 @@ void _SwizzleScanline( void* pDestination, std::size_t outSize, const void* pSou
 }
 
 // Reads one row of any format into float vectors.
+// NOTE: original's copy is older than 8fe9c87 and the body differs from that revision: it bounds each loop by size rather than by
+// the last whole value, lacks several of the format cases, reads R1 from the low bit up and XR bias pictures as plain UDecN4.
 bool _LoadScanline( XMVECTOR* pDestination, std::size_t count,
                     const void* pSource, std::size_t size, DXGI_FORMAT format )
 {
@@ -1179,6 +1185,8 @@ HRESULT _ConvertFromR32G32B32A32( const Image& srcImage, DXGI_FORMAT format, Scr
 }
 
 // Converts every picture of an array to another format.
+// NOTE: original's copy is older than 8fe9c87: it works on the array of pictures and its description, chooses between four
+// converters and tests fewer kinds of format.
 HRESULT Convert( const Image* srcImages, std::size_t nimages, const TexMetadata& metadata,
                  DXGI_FORMAT format, std::uint32_t filter, float threshold, ScratchImage& result )
 {

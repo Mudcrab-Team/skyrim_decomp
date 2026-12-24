@@ -3,7 +3,8 @@
 // Code origin: adapted from DirectXTex/BC4BC5.cpp; the four file-local functions declared here are given external linkage; debug checks are left out.
 // Labels: v2
 // BC4_UNORM, BC4_SNORM, R, DecodeFromIndex, GetIndex, SetIndex, fred_0, fred_1, sred_0, sred_1, uOffset, uIndex, red_0, red_1, indices, data: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT)
-// FindEndPointsBC4U, FindEndPointsBC4S, FindClosestUNORM, FindClosestSNORM, theTexelsU, endpointU_0, endpointU_1, pBC, iPoint: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT)
+// FindEndPointsBC4U, FindEndPointsBC4S, FindClosestUNORM, FindClosestSNORM, theTexelsU, endpointU_0, endpointU_1, pBC: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT)
+// iPoint: GUESS(low); the loop counter, which 8fe9c87 calls i
 // MAX_NORM, MIN_NORM, bUsing4BlockCodec, dwMostNeg, fBestDelta, fBlockMax, fBlockMin, fCurrentDelta, fVal, i, piSNorm, rGradient, uBestIndex: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT); locals and parameters as upstream names them
 // BLOCK_SIZE: GUESS(low); the library has a macro of this name (DirectXTex/BC4BC5.cpp line 31), written here as a constant
 // DirectX, NUM_PIXELS_PER_BLOCK: from unmapped/support/HDRColorA.h, labelled there

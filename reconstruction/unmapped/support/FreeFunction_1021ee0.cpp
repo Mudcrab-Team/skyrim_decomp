@@ -15,6 +15,8 @@ constexpr std::size_t kDDSHeaderDXT10Size = 20;
 
 // Returns an error for a missing name, a file that cannot be opened, measured or read, one of 4 GB or more or one
 // too short for the DDS header and its magic number; otherwise what DecodeDDSHeader makes of the start of the file.
+// NOTE: original passes no place for conversion flags to the header decoder, and has one branch only of what 8fe9c87 chooses
+// by Windows version.
 HRESULT GetMetadataFromDDSFile( LPCWSTR szFile, std::uint32_t flags, void* metadata )
 {
     if ( !szFile )

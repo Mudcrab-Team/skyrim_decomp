@@ -4,12 +4,12 @@
 // Labels: v2
 // DirectX, D3DX_BC6H, Decode, Encode, EField, NA, M, D, RW, RX, RY, RZ, GW, GX, GY, GZ, BW, BX, BY, BZ: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT)
 // ModeDescriptor, ModeInfo, EncodeParams, m_eField, m_uBit, uMode, uPartitions, bTransformed, uIndexPrec, RGBAPrec: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT)
-// fBestErr, bSigned, uShape, aHDRPixels, aUnqEndPts, aIPixels, aOriginal, bSignedFormat, i, BC6H_MAX_REGIONS, BC6H_MAX_INDICES, BC6H_MAX_SHAPES: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT)
+// fBestErr, bSigned, uShape, aHDRPixels, aUnqEndPts, aIPixels, aOriginal, bSignedFormat, i, BC6H_MAX_REGIONS, BC6H_MAX_INDICES, BC6H_MAX_SHAPES: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT); the first two are macros of these names there (DirectXTex/BC.h lines 37 and 38), constants here
 // Quantize, Unquantize, FinishUnquantize, EndPointsFit, GeneratePaletteQuantized, MapColorsQuantized, PerturbOne, OptimizeOne, OptimizeEndPoints, SwapIndices: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT)
 // AssignIndices, QuantizeEndPts, EmitBlock, Refine, GeneratePaletteUnquantized, MapColors, RoughMSE, IsFixUpOffset, FillWithErrorColors: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT)
 // ms_aDesc, ms_aInfo, ms_aModeToInfo: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT); DirectXTex/BC6HBC7.cpp lines 310, 482 and 500; declared only
 // pOut, pIn, iValue, prec, comp, uBitsPerComp, pEP, aEndPts, endPts, aPalette, aColors, np, ch, oldEndPts, newEndPts, fOldErr, do_b, aOrgErr, aOrgEndPts, aOptEndPts: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT)
-// aIndices, aTotErr, qQntEndPts, uRegion, auIndex, uOffset, p: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT)
+// aIndices, aTotErr, qQntEndPts, uRegion, auIndex, uOffset, p, q, WrapMask, new_a, new_b, epA, epB, aOptIdx, fOptTotErr: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT)
 // g_aPartitionTable, g_aFixUp: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT); DirectXTex/BC6HBC7.cpp lines 40 and 247
 // c: GUESS(low); a local of ours in RoughMSE, the pixel both end points take
 // Prec, Prec0, Prec1, Prec2, Prec3, a, aBits, aOptErr, aOrgIdx, aPixels, aQntEndPts, aWeights, afRoughMSE, auPixIdx, auShape, b, b1, b2, bImproved, bIsSigned, beststep, db, desc, dg, dr, fErr, fErr0, fErr1, fError, fMinErr, fOrgTotErr, fTotErr, fTotalErr, fc, g1, g2, info, j, n, nb, r1, r2, rgb, sign, step, tmpEndPts, uCurBit, uHeaderBits, uHighIndexBit, uIndex, uItems, uNumBits, uNumIndices, uPrec, uRealMode, uShapes, uStartBit, unq, unqEndPts: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT); locals and parameters as upstream names them

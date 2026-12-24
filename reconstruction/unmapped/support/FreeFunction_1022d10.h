@@ -3,14 +3,14 @@
 // Code origin: adapted from DirectXTex/DDS.h, DirectXTexDDS.cpp and DirectXTexP.h.
 // Labels: v2
 // DirectX, _EncodeDDSHeader, _DecodeDDSHeader, _GetDXGIFormat: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT)
-// DDS_PIXELFORMAT, DDS_HEADER, DDS_HEADER_DXT10, DDS_RESOURCE_DIMENSION, DDS_RESOURCE_MISC_FLAG, DDS_MAGIC, LegacyDDS, CONVERSION_FLAGS, MAKEFOURCC: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT)
+// DDS_PIXELFORMAT, DDS_HEADER, DDS_HEADER_DXT10, DDS_RESOURCE_DIMENSION, DDS_RESOURCE_MISC_FLAG, DDS_MAGIC, LegacyDDS, CONVERSION_FLAGS, DDS_DIMENSION_TEXTURE1D, DDS_DIMENSION_TEXTURE2D, DDS_DIMENSION_TEXTURE3D, DDS_RESOURCE_MISC_TEXTURECUBE, MAKEFOURCC: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT); MAKEFOURCC and the DDS_ constants below that are macros in DirectXTex/DDS.h keep the macro names and are constants or functions here
 // g_LegacyDDSMap: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT); DirectXTex/DirectXTexDDS.cpp line 55; declared only
 // dwSize, dwFlags, dwFourCC, dwRGBBitCount, dwRBitMask, dwGBitMask, dwBBitMask, dwABitMask, dwHeight, dwWidth, dwPitchOrLinearSize, dwDepth, dwMipMapCount, dwReserved1, ddspf, dwCaps, dwCaps2, dwCaps3, dwCaps4, dwReserved2, dxgiFormat, resourceDimension, miscFlag, arraySize, miscFlags2, format, convFlags, ddpf: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT)
 // DDS_FOURCC, DDS_PAL8, DDS_HEIGHT, DDS_HEADER_FLAGS_TEXTURE, DDS_HEADER_FLAGS_MIPMAP, DDS_HEADER_FLAGS_VOLUME, DDS_HEADER_FLAGS_PITCH, DDS_HEADER_FLAGS_LINEARSIZE: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT)
 // DDS_SURFACE_FLAGS_TEXTURE, DDS_SURFACE_FLAGS_MIPMAP, DDS_SURFACE_FLAGS_CUBEMAP, DDS_CUBEMAP_POSITIVEX, DDS_CUBEMAP_NEGATIVEX, DDS_CUBEMAP_POSITIVEY, DDS_CUBEMAP_NEGATIVEY, DDS_CUBEMAP_POSITIVEZ, DDS_CUBEMAP_NEGATIVEZ, DDS_CUBEMAP, DDS_FLAGS_VOLUME, DDS_CUBEMAP_ALLFACES: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT)
 // DDSPF_A1R5G5B5, DDSPF_A8, DDSPF_A8B8G8R8, DDSPF_A8L8, DDSPF_A8R8G8B8, DDSPF_BC4_SNORM, DDSPF_BC4_UNORM, DDSPF_BC5_SNORM, DDSPF_BC5_UNORM, DDSPF_DX10, DDSPF_DXT1, DDSPF_DXT3, DDSPF_DXT5, DDSPF_G16R16, DDSPF_G8R8_G8B8, DDSPF_L16, DDSPF_L8, DDSPF_R5G6B5, DDSPF_R8G8_B8G8, DDSPF_X8R8G8B8: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT)
 // metadata, pSource, pDestination, size, flags, maxsize, required: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT)
-// MAP_ENTRIES: GUESS(low); the number of entries in the legacy table
+// MAP_ENTRIES: GUESS(low); the number of entries in the legacy table as the game has it; the table at 8fe9c87 has 47
 // ch0, ch1, ch2, ch3: GUESS(low)
 // MAP_SIZE, cflags, d3d10ext, dwMagicNumber, entry, ext, header, index, pHeader: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT); locals and parameters as upstream names them
 // IsCompressed, miscFlags, dimension, mipLevels, height, width, depth, ComputePitch, DXGI_FORMAT, TexMetadata: from unmapped/support/ScratchImage.h, labelled there

@@ -1,6 +1,6 @@
 // Source exposure: mixed (community library source: DirectXTex at 8fe9c87, MIT, also through ScratchImage.h, labelled there; momusdigital/f4_decomp@ac7151ed read to find the library revision; DirectXTex at 6157187 (Ms-PL) read to see what the game's copy lacks; the pinned image listing).
 // SPDX-License-Identifier: MIT (DirectXTex, Copyright (c) Microsoft Corporation; full text: licenses/DirectXTex.txt)
-// Code origin: adapted from DirectXTex/DirectXTexConvert.cpp; debug checks are left out, and the STORE_SCANLINE macros are written out.
+// Code origin: adapted from DirectXTex/DirectXTexConvert.cpp; debug checks are left out, and the STORE_SCANLINE macros are written out; where the body differs from 8fe9c87, the NOTE at the function says how.
 // Recipe: reconstruction/recipes/o2-fpfast-noeh.json
 // Adapted bodies: DirectX::_StoreScanline, DirectXTex/DirectXTexConvert.cpp at 8fe9c87, MIT
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141d42770.cpp:924 holds the same library text as _StoreScanline; the text here is from DirectXTex
@@ -17,6 +17,9 @@ namespace DirectX
 using namespace PackedVector;
 
 // Writes one row of float vectors in the given format.
+// NOTE: original's copy is older than 8fe9c87 and the body differs from that revision: it takes no threshold, bounds each loop
+// by size rather than by the last whole value, gives true where the destination is too small for one value, does not clamp half
+// floats, packs R1 from the low bit up with a threshold of 0.5, and stores XR bias pictures as plain UDecN4.
 bool _StoreScanline( void* pDestination, std::size_t size, DXGI_FORMAT format,
                      const XMVECTOR* pSource, std::size_t count )
 {
