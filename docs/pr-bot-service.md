@@ -211,7 +211,9 @@ client error) and the shared backoff follows the cause: seconds for a blip, minu
 time for an exhausted quota. A held self-review is looked at again only when its PR changes.
 
 When Codex reports an account or capacity failure (out of credits, rate limit, expired login), or its binary is missing,
-its reviews stop for 30 minutes and the PRs that need one wait. No other reviewer stands in. A timeout makes only
+its reviews stop for 30 minutes and the PRs that need one wait. No other reviewer stands in. One review call may take
+10 minutes; then it is ended and tried again later, with a growing delay. After seven timeouts in a row the bot gives
+the PR back until a new push or a deploy. A timeout makes only
 that PR wait, and holds the next one up for at most an hour. The `agy` backend has no pause.
 
 ### One PR from a desktop session
@@ -296,6 +298,12 @@ host with `pr_bot_service.py stop` and `start`. An hourly GitHub job (`.github/w
 that have been quiet for 3 hours or have lacked a `tools/` change for 12. It drops a bot that has been quiet for 7
 days, and deletes `/update` comments that are more than a day old; a bot's own comment names the last command it took
 and what came of it. `SR_BOT_BOARD=0` keeps a bot off the board. `python3 tools/bot_status.py check` prints the same report.
+
+When the poll loop starts no new turn, or a status update does not finish, for about 10 minutes beyond any wait the
+loop meant to make, a watchdog thread writes two stack snapshots of all threads to the bot's log, a minute apart, and
+posts one line on the board issue; it stops and restarts nothing.
+The bot does nothing while its host sleeps, so keep the host awake (on macOS, for example with `caffeinate -i`); the
+watchdog only logs how long it slept, and only on macOS and Linux hosts.
 
 ### Merged functions without a record
 
