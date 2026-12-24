@@ -1271,15 +1271,16 @@ def settled(state, pr=None, code=None, leak_policy=None, *, is_newer=None):
 
 
 def failure_count(previous, same):
-    """(count, tries) after one more failure: `count` of the same one in a row, `tries` of any kind.
+    """(count, kinds) after one more failure: `count` of the same one in a row, `kinds` how often it was another one.
 
     Errors that take turns would start `count` again each time and be retried for ever, so from
-    HOST_BREAKER_THRESHOLD tries on they count like the same one.
+    HOST_BREAKER_THRESHOLD changes on they count like the same one.
     """
     previous = previous or {}
-    count = previous.get('count', 0) + 1 if same else 1
-    tries = previous.get('tries', previous.get('count', 0)) + 1
-    return (max(count, tries) if tries >= HOST_BREAKER_THRESHOLD else count), tries
+    if same:
+        return previous['count'] + 1, previous.get('kinds', 1)
+    kinds = previous.get('kinds', 1 if previous else 0) + 1
+    return (kinds if kinds >= HOST_BREAKER_THRESHOLD else 1), kinds
 
 
 def failure_record(previous, signature, now, waiting=False):
@@ -1292,12 +1293,12 @@ def failure_record(previous, signature, now, waiting=False):
     """
     same = bool(previous) and previous.get('signature') == signature
     if waiting or (previous or {}).get('waiting'):
-        count, tries = (previous['count'] + 1 if same else 1), (0 if waiting else 1)
+        count, kinds = (previous['count'] + 1 if same else 1), (0 if waiting else 1)
     else:
-        count, tries = failure_count(previous, same)
+        count, kinds = failure_count(previous, same)
     wait = 0 if count < FAILURE_THRESHOLD else min(FAILURE_BACKOFF_FIRST * 2 ** (count - FAILURE_THRESHOLD),
                                                    FAILURE_BACKOFF_CAP)
-    return dict(signature=signature, count=count, tries=tries, next=now + wait, posted=bool(same and previous.get('posted')))
+    return dict(signature=signature, count=count, kinds=kinds, next=now + wait, posted=bool(same and previous.get('posted')))
 
 
 def error_signature(exc):
@@ -6824,8 +6825,8 @@ class Bot:
         previous = state.get('bot_error') or {}
         if previous.get('code') != self.code_sha:
             previous = {}
-        count, tries = failure_count(previous, previous.get('signature') == signature)
-        record = dict(signature=signature, count=count, tries=tries, code=self.code_sha)
+        count, kinds = failure_count(previous, previous.get('signature') == signature)
+        record = dict(signature=signature, count=count, kinds=kinds, code=self.code_sha)
         if count < BREAKER_THRESHOLD or self.dry_run:
             state.set('bot_error', record)
             return False
