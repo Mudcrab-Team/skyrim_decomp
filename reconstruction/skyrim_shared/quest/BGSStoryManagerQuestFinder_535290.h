@@ -5,7 +5,7 @@
 // BGSStoryManagerTreeVisitor::VisitControl, ::~BGSStoryManagerTreeVisitor, ::VisitBranchNode, ::VisitQuestNode, ::VisitQuest, ::Revert, ::timer, ::currentCursorDepth, ::lastQuestParent, ::cursorAncestry, ::queryID, a_node, a_quest: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSStoryManagerBranchNode, BGSStoryManagerQuestNode, BGSStoryManagerTreeForm, PeriodicUpdateTimer, TESQuest: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Table534f60, Table535020: GUESS(low) STANDIN; two hash tables of which only the release is needed
-// a_entering, Table534f60::unk00, Table535020::unk00, BGSStoryManagerTreeVisitor::pad14, ::pad3C, BGSStoryManagerQuestFinder::unk40, ::table68, ::unk90, ::table98: GUESS(low)
+// a_entering, Table534f60::unk00, Table535020::unk00, BGSStoryManagerTreeVisitor::unk14, ::unk3C, BGSStoryManagerQuestFinder::unk40, ::table68, ::unk90, ::table98: GUESS(low)
 // Partial declarations for this unit: other units of these classes still keep their own.
 #pragma once
 
@@ -34,11 +34,11 @@ public:
 
     PeriodicUpdateTimer* timer;                         // 08
     std::int32_t currentCursorDepth;                    // 10
-    std::uint32_t pad14;                                // 14
+    std::uint32_t unk14;                                // 14
     BGSStoryManagerQuestNode* lastQuestParent;          // 18
     BSTArray<BGSStoryManagerTreeForm*> cursorAncestry;  // 20
     std::uint32_t queryID;                              // 38
-    std::uint32_t pad3C;                                // 3C
+    std::uint32_t unk3C;                                // 3C
 };
 static_assert(sizeof(BGSStoryManagerTreeVisitor) == 0x40, "BGSStoryManagerTreeVisitor size");
 

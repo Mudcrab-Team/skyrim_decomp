@@ -1,8 +1,8 @@
-// Source exposure: mixed (community declarations; the pinned image listing; through AutoMemContext.h, sibling sources and symbol-file names; through BSFixedString.h, community declarations and Address Library names)
+// Source exposure: mixed (community declarations; the pinned image listing; through AutoMemContext.h, sibling sources and symbol-file names; through BSFixedString.h, community declarations and Address Library names; through BSSimpleList.h, community declarations)
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESFaction, TESFaction::rankData, RANK_DATA, RANK_DATA::maleRankTitle, ::femaleRankTitle, ::textureInsignia, TESTexture, TESTexture::textureName, BSSimpleList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESFaction::Function3b49f0, a_rank, a_name, TESTexture::unk00, TESFaction::unk00, item, next, T, kFormContext, context, index, found, node: GUESS(low); the owner is the class of the merged functions around it
+// TESFaction, TESFaction::rankData, RANK_DATA, RANK_DATA::maleRankTitle, ::femaleRankTitle, ::textureInsignia, TESTexture, TESTexture::textureName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESFaction::Function3b49f0, a_rank, a_name, TESTexture::unk00, TESFaction::unk00, kFormContext, context, index, found, node: GUESS(low); the owner is the class of the merged functions around it
 // Partial declarations for this unit: other units of these classes still keep their own.
 #pragma once
 
@@ -11,6 +11,7 @@
 
 #include "bscore/AutoMemContext.h"
 #include "bscore/BSFixedString.h"
+#include "bscore/BSSimpleList.h"
 
 // The table pointer is kept as a word; nothing here calls through it.
 class TESTexture
@@ -28,14 +29,6 @@ struct RANK_DATA
     TESTexture textureInsignia;     // 10
 };
 static_assert(offsetof(RANK_DATA, textureInsignia) == 0x10, "RANK_DATA::textureInsignia offset");
-
-// A singly linked list whose first node is the list itself.
-template <class T>
-struct BSSimpleList
-{
-    T item;              // 00
-    BSSimpleList* next;  // 08
-};
 
 class TESFaction
 {

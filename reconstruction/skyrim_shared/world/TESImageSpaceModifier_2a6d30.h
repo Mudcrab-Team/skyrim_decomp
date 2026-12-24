@@ -5,7 +5,7 @@
 // TESImageSpaceModifier: EXE_RTTI COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESImageSpaceModifier::ClearData, ::formEditorID, BSString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESImageSpaceModifier::unk20, ::pairs, ::ptr268, ::ptr270, ::ptr278, ::ptr280, ::ptr288, ::ptr290, ::ptr298, ::ptr2A0, ::ptr2A8, ::ptr2B0, ::ptr2B8, ::ptr2C0, ::ptr2C8: GUESS(low); the names the merged ClearData unit uses
-// BSString::data, BSString::size: GUESS(low)
+// BSString::data, ::size, ::capacity, ::unk0C: GUESS(low); the split into two 16-bit members follows the community header
 // Partial declarations for this unit: other units of these classes still keep their own.
 #pragma once
 
@@ -21,8 +21,10 @@ class BSString
 public:
     ~BSString();
 
-    char* data;          // 00
-    std::uint64_t size;  // 08
+    char* data;              // 00
+    std::uint16_t size;      // 08
+    std::uint16_t capacity;  // 0A
+    std::uint32_t unk0C;     // 0C
 };
 static_assert(sizeof(BSString) == 0x10, "BSString size");
 

@@ -1,8 +1,8 @@
-// Source exposure: mixed (community declarations; Fallout 4 symbol-file names; the pinned image listing; through BSSpinLock.h, community declarations)
+// Source exposure: mixed (community declarations; the pinned image listing; through BSSpinLock.h, community declarations)
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // PlayerCharacter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSSpinLockGuard: SYMBOLS(fo4-pdb) GUESS(low); the class the merged unit of 0x199fa0 names
+// BSSpinLockGuard: GUESS(low) STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the class and origin that the merged unit of 0x199fa0 gives; no source ties the name to that address
 // PlayerCharacter::Function74ae00, ::unk000, ::lock, ::unk3F0, ::unk5A8, PlayerPart5A8, PlayerPart5A8::Function76ac30, a_arg1, a_arg2, a_lock, held, guard: GUESS(low); the owner is a guess, the argument types are not known
 // PlayerPart5A8: GUESS(low) STANDIN; a part of the player whose class is not known
 // Partial declarations for this unit: other units of these classes still keep their own.

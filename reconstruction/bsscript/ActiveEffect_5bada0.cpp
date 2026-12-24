@@ -1,4 +1,4 @@
-// Source exposure: mixed (the executable's run-time type information; CrashLogger PDB names; community declarations; a sibling body named below, found by the origin check after drafting; the pinned image listing; through SpellItem_155380.h, community declarations and an anonymous Fallout 4 sibling)
+// Source exposure: mixed (the executable's run-time type information; CrashLogger PDB names; community declarations; a sibling body named below, found by the origin check after drafting; the pinned image listing; through Effect_153790.h, community declarations; through SpellItem_155380.h, community declarations and an anonymous Fallout 4 sibling)
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json

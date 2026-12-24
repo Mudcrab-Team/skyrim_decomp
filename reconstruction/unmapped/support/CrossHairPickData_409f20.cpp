@@ -7,9 +7,15 @@
 // Adapted bodies: none
 #include "CrossHairPickData_409f20.h"
 
+namespace
+{
+    // The allocation context these objects are given up under.
+    constexpr std::uint32_t kCameraContext = 0x34;
+}
+
 // The held object is given up under the memory context it belongs to.
 CrossHairPickData::~CrossHairPickData()
 {
-    AutoMemContext memContext(0x34);
+    AutoMemContext memContext(kCameraContext);
     unk28 = nullptr;
 }

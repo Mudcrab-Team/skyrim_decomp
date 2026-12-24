@@ -1,28 +1,31 @@
-// Source exposure: mixed (CrashLogger PDB names; community declarations; the pinned image listing; through BSReadWriteLock.h, community declarations; through MemoryManager.h, community declarations and symbol-file names)
+// Source exposure: mixed (CrashLogger PDB names; community declarations; the pinned image listing; through BSFixedString.h, community declarations and Address Library names; through BSReadWriteLock.h, community declarations; through MemoryManager.h, community declarations and symbol-file names)
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// ActorValueStorage, ::LocalMap, ::actorValues, ::entries, ::baseValues, ::modifiers, ::Modifiers, BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ActorValueStorage, ::LocalMap, ::actorValues, ::entries, ::baseValues, ::modifiers, ::Modifiers: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorValueStorage::RemoveModifiers: CRASHLOGGER_PDB(59818@2026.10.24)
-// g_actorValueStorageLock, Modifiers::values, Modifiers::operator=, ::operator new[], ::operator delete[], a_rhs, a_size, a_block, BSFixedString::Length, ::Data, ::Functioneb1430, ::data, a_string, a_arg2, T, a_actorValue, kActorValueContext, kMaxEntries, key, guard, cursor, current, context, index, count, remaining, replacement, updated, i: GUESS(low)
+// ActorValueKeyText: GUESS(low) STANDIN; the community header has BSFixedString here, and the shared BSFixedString.h lacks the two members
+// ActorValueKeyText::Length, ::Functioneb1430, ::Keys: GUESS(low)
+// g_actorValueStorageLock, Modifiers::values, Modifiers::operator=, ::operator new[], ::operator delete[], a_rhs, a_size, a_block, a_string, a_flags, T, a_actorValue, kActorValueContext, kMaxEntries, key, guard, cursor, current, context, index, count, remaining, replacement, updated, i: GUESS(low)
 // Partial declarations for this unit: other units of these classes still keep their own.
 #pragma once
 
+#include "../../bscore/BSFixedString.h"
 #include "../../bscore/BSReadWriteLock.h"
 #include "../../bscore/MemoryManager.h"
 
 #include <cstddef>
 #include <cstdint>
 
-// The text here is a list of byte keys in ascending order.
-class BSFixedString
+// The keys of a table: a pooled text whose bytes are the keys in ascending order.
+class ActorValueKeyText : public BSFixedString
 {
 public:
-    std::uint32_t       Length() const;
-    const std::uint8_t* Data() const { return data; }
-    void                Functioneb1430(const std::uint8_t* a_string, bool a_arg2);
+    std::uint32_t Length() const;
+    void          Functioneb1430(const char* a_string, std::uint32_t a_flags);
 
-    const std::uint8_t* data;  // 00
+    const std::uint8_t* Keys() const { return reinterpret_cast<const std::uint8_t*>(value); }
 };
+static_assert(sizeof(ActorValueKeyText) == 0x8, "ActorValueKeyText size");
 
 class ActorValueStorage
 {
@@ -55,8 +58,8 @@ public:
     template <class T>
     struct LocalMap
     {
-        BSFixedString actorValues;  // 00
-        T*            entries;      // 08
+        ActorValueKeyText actorValues;  // 00
+        T*                entries;      // 08
     };
 
     void RemoveModifiers(std::uint32_t a_actorValue);

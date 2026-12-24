@@ -1,9 +1,9 @@
-// Source exposure: mixed (the executable's run-time type information; community declarations; a sibling body named below, found by the origin check after drafting; the pinned image listing; through SpellItem_155380.h, community declarations and an anonymous Fallout 4 sibling)
+// Source exposure: mixed (the executable's run-time type information; community declarations; a sibling body named below, found by the origin check after drafting; the pinned image listing; through ActiveEffect_5bada0.h, community declarations, CrashLogger PDB names and sibling sources; through Effect_153790.h, community declarations; through SpellItem_155380.h, community declarations and an anonymous Fallout 4 sibling)
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x5d4520 IsSpellTypeTargetFunctor::operator()
-// CI hash: 0x5d4520 ??RIsSpellTypeTargetFunctor@@UEAA?AW4ForEachResult@MagicTarget@@PEAVActiveEffect@@@Z
+// CI hash: 0x5d4520 ??RIsSpellTypeTargetFunctor@@UEAA?AW4ForEachResult@BSContainer@@PEAVActiveEffect@@@Z
 // Adapted bodies: none
 #include "IsSpellTypeTargetFunctor_5d4520.h"
 
@@ -17,8 +17,9 @@ inline bool TestBit(std::uint32_t a_flags, std::uint32_t a_bit)
 }
 }
 
-MagicTarget::ForEachResult IsSpellTypeTargetFunctor::operator()(ActiveEffect* a_effect)
+// Remembers whether this effect is active and its spell has the wanted type, and stops the search when it is.
+BSContainer::ForEachResult IsSpellTypeTargetFunctor::operator()(ActiveEffect* a_effect)
 {
     found = a_effect && a_effect->spell && a_effect->spell->GetSpellType() == spellType && !TestBit(a_effect->flags, kInactiveBit);
-    return found ? MagicTarget::ForEachResult::kStop : MagicTarget::ForEachResult::kContinue;
+    return found ? BSContainer::ForEachResult::kStop : BSContainer::ForEachResult::kContinue;
 }

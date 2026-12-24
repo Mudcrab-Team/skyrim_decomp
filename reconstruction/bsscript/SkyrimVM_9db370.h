@@ -1,17 +1,22 @@
-// Source exposure: mixed (the executable's run-time type information; CrashLogger PDB names; community declarations; names from the 2013 linker map; the pinned image listing)
+// Source exposure: mixed (the executable's run-time type information; CrashLogger PDB names; community declarations; names from the 2013 linker map; the pinned image listing; through BSEventNotifyControl.h, BSReadWriteLock.h, BSTEventSink.h and TESObjectREFR_36a570.h, community declarations; through BSFixedString.h, community declarations and Address Library names)
 // Code origin: original reconstruction from the pinned image listing, except the inline helper named under Adapted bodies; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: SkyrimVM::SendAndRelayEvent, treated as adapted from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/S/SkyrimVM.cpp, MIT.
-// SkyrimVM, BSScript, SkyrimScript, IFreezeQuery, IStackCallbackSaveInterface, StatsEvent, BSTEventSink, BSTEventSource, BSTSingletonSDM, BSTSingletonSDMBase, BSTSDMTraits, BSTSingletonSDMOpStaticBuffer, every TES event type and PositionPlayerEvent, IFunctionArguments, ZeroFunctionArguments, ActorLocationChangeArguments: EXE_RTTI
-// BSEventNotifyControl, ::kContinue, BSTEventSink::ProcessEvent, a_event, a_eventSource: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// SkyrimVM, BSScript, SkyrimScript, IFreezeQuery, IStackCallbackSaveInterface, StatsEvent, BSTEventSource, every TES event type and PositionPlayerEvent, IFunctionArguments, ZeroFunctionArguments, ActorLocationChangeArguments: EXE_RTTI
+// SkyrimVM::ProcessEvent, a_event, a_eventSource: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // IVirtualMachine, ::SendEvent, ::GetObjectHandlePolicy1, IObjectHandlePolicy, ::HandleIsType, ::IsHandleObjectAvailable, ::EmptyHandle, ::GetHandleForObject, a_typeID, a_handle, a_srcData, VMHandle, VMTypeID, IFunctionArguments::operator(), HandlePolicy: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESActorLocationChangeEvent::actor, ::oldLoc, ::newLoc, TESCellAttachDetachEvent::reference, ::attached, TESCombatEvent::actor, ::targetActor, ::newState, BGSLocation, TESForm, TESForm::formType, TESObjectREFR, BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESActorLocationChangeEvent::actor, ::oldLoc, ::newLoc, TESCellAttachDetachEvent::reference, ::attached, TESCombatEvent::actor, ::targetActor, ::newState, BGSLocation: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SkyrimVM::impl, ::handlePolicy, SkyrimVM::RelayEvent: CRASHLOGGER_PDB(59818@2026.10.24)
 // HandlePolicy::GetHandleForInventoryID: SYMBOLS(tesv-2013-map); as in HandlePolicy_9ba460.h
 // SkyrimVM::SendAndRelayEvent, ISendEventFilter, a_eventName, a_args: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ArgumentList, a_filter, TESBookReadEvent::reference, ::bookFormID, ::readEffectID, T, Owner, Buffer, Traits, BSTEventSource::unk00, kScriptContext, ScriptEventName, ReportMissingEventName, a_name, HandlePolicy::Function9ba4a0, a_uniqueID, a_containerID, BSFixedString::data, a_text, HandlePolicy::unk08, every Slot name, unk and pad member, eventName, context, actor, policy, typeID, handle, arguments, vm, ActorLocationChangeArguments::oldLoc, ::newLoc, a_oldLoc, a_newLoc, a_vm, a_output: GUESS(low)
+// ArgumentList, a_filter, TESBookReadEvent::reference, ::containerID, ::uniqueID, T, BSTEventSource::unk00, kScriptContext, ScriptEventName, ReportMissingEventName, a_name, HandlePolicy::Function9ba4a0, a_uniqueID, a_containerID, HandlePolicy::unk08, every Slot name, unk and pad member, eventName, context, actor, policy, typeID, handle, arguments, vm, ActorLocationChangeArguments::oldLocation, ::newLocation, a_oldLoc, a_newLoc, a_vm, a_output: GUESS(low)
 // Partial declarations for this unit: other units of these classes still keep their own.
 #pragma once
+
+#include "../bscore/BSEventNotifyControl.h"
+#include "../bscore/BSFixedString.h"
+#include "../bscore/BSTSingletonSDM.h"
+#include "../skyrim_shared/refs/TESObjectREFR_36a570.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -66,55 +71,11 @@ struct PositionPlayerEvent;
 
 class BGSLocation;
 
-enum class BSEventNotifyControl : std::uint32_t
-{
-    kContinue = 0
-};
-
 template <class T>
 class BSTEventSource
 {
 public:
     std::uint8_t unk00[0x58];  // 00
-};
-
-template <class T>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();                                                                              // 00
-    virtual BSEventNotifyControl ProcessEvent(const T* a_event, BSTEventSource<T>* a_eventSource) = 0;  // 01
-};
-
-template <class Owner>
-struct BSTSingletonSDMOpStaticBuffer
-{
-};
-
-template <class Owner, class Buffer>
-struct BSTSDMTraits
-{
-};
-
-template <class Traits>
-struct BSTSingletonSDMBase : public Traits
-{
-};
-
-template <class Owner, template <class> class Buffer>
-struct BSTSingletonSDM :
-    public BSTSingletonSDMBase<BSTSDMTraits<Owner, Buffer<Owner>>>,
-    public Buffer<Owner>
-{
-};
-
-class BSFixedString
-{
-public:
-    BSFixedString(const char* a_text);
-    ~BSFixedString();
-
-    const char* data;  // 00
 };
 
 void ReportMissingEventName();
@@ -131,20 +92,6 @@ public:
     }
 };
 
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    std::uint8_t unk08[0x12];  // 08
-    std::uint8_t formType;     // 1A
-    std::uint8_t unk1B[0x5];   // 1B
-};
-
-class TESObjectREFR : public TESForm
-{
-};
-
 struct TESActorLocationChangeEvent
 {
     TESObjectREFR* actor;   // 00
@@ -154,9 +101,9 @@ struct TESActorLocationChangeEvent
 
 struct TESBookReadEvent
 {
-    TESObjectREFR* reference;     // 00
-    std::uint32_t  bookFormID;    // 08
-    std::uint16_t  readEffectID;  // 0C
+    TESObjectREFR* reference;    // 00
+    std::uint32_t  containerID;  // 08
+    std::uint16_t  uniqueID;     // 0C
 };
 
 struct TESCellAttachDetachEvent

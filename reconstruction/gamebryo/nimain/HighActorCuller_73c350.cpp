@@ -1,4 +1,4 @@
-// Source exposure: mixed (the executable's run-time type information; CrashLogger PDB names; community declarations; the pinned image listing; through AutoMemContext.h, sibling sources and symbol-file names; through MemoryManager.h, community declarations and symbol-file names; through NiPointer.h, community declarations and sibling sources)
+// Source exposure: mixed (the executable's run-time type information; CrashLogger PDB names; community declarations; the pinned image listing; through AutoMemContext.h, sibling sources and symbol-file names; through MemoryManager.h, community declarations and symbol-file names; through NiNode_ee1330.h, community declarations, CrashLogger PDB names, sibling sources and symbol-file names; through NiPointer.h, community declarations and sibling sources)
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
@@ -20,7 +20,7 @@ void HighActorCuller::Initialize(NiCamera* a_camera)
 {
     AutoMemContext context(kActorCullerContext);
     culler.camera = a_camera;
-    culler.SetFrustum(a_camera->GetFrustum());
+    culler.SetFrustum(&a_camera->viewFrustum);
     multiBoundSphere = new BSMultiBoundSphere();
     multiBound = new BSMultiBound();
     multiBoundNode = new BSMultiBoundNode();

@@ -1,4 +1,4 @@
-// Source exposure: mixed (CrashLogger PDB names; community declarations; the pinned image listing; through AutoMemContext.h, sibling sources and symbol-file names; through BSReadWriteLock.h, community declarations; through MemoryManager.h, community declarations and symbol-file names)
+// Source exposure: mixed (CrashLogger PDB names; community declarations; the pinned image listing; through AutoMemContext.h, sibling sources and symbol-file names; through BSFixedString.h, community declarations and Address Library names; through BSReadWriteLock.h, community declarations; through MemoryManager.h, community declarations and symbol-file names)
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
@@ -22,14 +22,14 @@ void ActorValueStorage::RemoveModifiers(std::uint32_t a_actorValue)
 {
     const std::uint8_t key = static_cast<std::uint8_t>(a_actorValue + 1);
     BSWriteLockGuard   guard(g_actorValueStorageLock);
-    const std::uint8_t* cursor = modifiers.actorValues.Data();
+    const std::uint8_t* cursor = modifiers.actorValues.Keys();
     std::uint8_t        current = *cursor;
     while (current < key && current) {
         current = *++cursor;
     }
     if (current == key) {
         AutoMemContext      context(kActorValueContext);
-        const std::size_t   index = cursor - modifiers.actorValues.Data();
+        const std::size_t   index = cursor - modifiers.actorValues.Keys();
         const std::uint32_t count = modifiers.actorValues.Length();
         const std::uint32_t remaining = count - 1;
         if (count & 1) {
@@ -52,12 +52,12 @@ void ActorValueStorage::RemoveModifiers(std::uint32_t a_actorValue)
         }
         std::uint8_t updated[kMaxEntries];
         for (std::uint32_t i = 0; i < index; ++i) {
-            updated[i] = modifiers.actorValues.Data()[i];
+            updated[i] = modifiers.actorValues.Keys()[i];
         }
         for (std::size_t i = index + 1; i < count; ++i) {
-            updated[i - 1] = modifiers.actorValues.Data()[i];
+            updated[i - 1] = modifiers.actorValues.Keys()[i];
         }
         updated[remaining] = 0;
-        modifiers.actorValues.Functioneb1430(updated, false);
+        modifiers.actorValues.Functioneb1430(reinterpret_cast<const char*>(updated), 0);
     }
 }

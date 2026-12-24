@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CombatBehaviorResource: EXE_RTTI
 // CombatBehaviorController, CombatBehaviorController::RemoveResource: CRASHLOGGER_PDB(59818@2026.10.24)
-// CombatBehaviorResource::controller, ::unk18, ::unk20, ::unk28, ::unk40, a_resource: GUESS(low)
+// CombatBehaviorResource::controller, ::name, ::owner, ::entriesA, ::entriesB, a_resource: GUESS(low); the member names of CombatBehaviorResource_871650.h
 // Adapted bodies: NiRefObject::~NiRefObject, treated as adapted from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiRefObject.cpp:11, MIT. The same NiRefObject::~NiRefObject body also appears in powerof3/CommonLibSSE@654e55f src/RE/N/NiRefObject.cpp:11 (GPL-3.0). No code was adapted from the fork
 // NiRefObject::~NiRefObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Partial declarations for this unit: other units of these classes still keep their own.
@@ -38,10 +38,10 @@ public:
     ~CombatBehaviorResource() override;
 
     CombatBehaviorController* controller;  // 10
-    BSFixedString unk18;                   // 18
-    std::uint64_t unk20;                   // 20
-    BSTArray<void*> unk28;                 // 28; the element type is not known
-    BSTArray<void*> unk40;                 // 40; the element type is not known
+    BSFixedString name;                    // 18
+    void* owner;                           // 20
+    BSTArray<void*> entriesA;              // 28; the element type is not known
+    BSTArray<void*> entriesB;              // 40; the element type is not known
 };
-static_assert(offsetof(CombatBehaviorResource, unk40) == 0x40, "CombatBehaviorResource::unk40 offset");
+static_assert(offsetof(CombatBehaviorResource, entriesB) == 0x40, "CombatBehaviorResource::entriesB offset");
 static_assert(sizeof(CombatBehaviorResource) == 0x58, "CombatBehaviorResource size");

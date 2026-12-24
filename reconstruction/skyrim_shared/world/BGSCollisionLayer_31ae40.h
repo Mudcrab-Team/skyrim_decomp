@@ -4,7 +4,7 @@
 // BGSCollisionLayer, TESDescription: EXE_RTTI COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSCollisionLayer::~BGSCollisionLayer, ::collisionIdx, ::debugColor, ::flags, ::name, ::collidesWith: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESDescription::~TESDescription, ::InitializeDataComponent, ::ClearDataComponent, ::CopyComponent, ::fileOffset, a_rhs, BaseFormComponent::~BaseFormComponent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESDescription::unk0C, BGSCollisionLayer::pad3C: GUESS(low)
+// TESDescription::unk0C, BGSCollisionLayer::unk3C: GUESS(low)
 // Partial declarations for this unit: other units of these classes still keep their own.
 #pragma once
 
@@ -39,7 +39,7 @@ public:
     std::uint32_t collisionIdx;                 // 30
     std::uint32_t debugColor;                   // 34
     std::uint32_t flags;                        // 38
-    std::uint32_t pad3C;                        // 3C
+    std::uint32_t unk3C;                        // 3C
     BSFixedString name;                         // 40
     BSTArray<BGSCollisionLayer*> collidesWith;  // 48
 };

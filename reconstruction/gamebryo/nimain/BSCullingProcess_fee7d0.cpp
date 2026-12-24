@@ -14,6 +14,7 @@ bool BSCullingProcess::Functionfee7d0(NiAVObject* a_object)
     if (HasObject(roomSharedMap, reinterpret_cast<std::uint64_t>(a_object))) {
         return false;
     }
+    // The key is the pointer itself, handed over by reference.
     MarkObject(roomSharedMap, reinterpret_cast<const std::uint64_t&>(a_object));
     return true;
 }

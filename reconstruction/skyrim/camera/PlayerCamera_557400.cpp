@@ -7,10 +7,16 @@
 // Adapted bodies: none
 #include "PlayerCamera_557400.h"
 
+namespace
+{
+    // The allocation context these objects are given up under.
+    constexpr std::uint32_t kCameraContext = 0x34;
+}
+
 // Both objects are given up under the memory context they belong to.
 PlayerCamera::Unk120::~Unk120()
 {
-    AutoMemContext memContext(0x34);
+    AutoMemContext memContext(kCameraContext);
     unk00 = nullptr;
     unk08 = nullptr;
 }

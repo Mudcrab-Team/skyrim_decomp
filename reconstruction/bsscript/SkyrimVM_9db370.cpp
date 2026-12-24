@@ -1,4 +1,4 @@
-// Source exposure: mixed (the executable's run-time type information; CrashLogger PDB names; community declarations; names from the 2013 linker map; the pinned image listing; through AutoMemContext.h, sibling sources and symbol-file names)
+// Source exposure: mixed (the executable's run-time type information; CrashLogger PDB names; community declarations; names from the 2013 linker map; the pinned image listing; through AutoMemContext.h, sibling sources and symbol-file names; through BSEventNotifyControl.h, BSReadWriteLock.h, BSTEventSink.h and TESObjectREFR_36a570.h, community declarations; through BSFixedString.h, community declarations and Address Library names)
 // Code origin: original reconstruction from the pinned image listing, except the inline helper named under Adapted bodies; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
@@ -16,15 +16,15 @@ namespace
     {
     public:
         ActorLocationChangeArguments(BGSLocation* a_oldLoc, BGSLocation* a_newLoc, BSScript::IVirtualMachine* a_vm) :
-            oldLoc(a_oldLoc), newLoc(a_newLoc), vm(a_vm)
+            oldLocation(a_oldLoc), newLocation(a_newLoc), vm(a_vm)
         {}
 
         bool operator()(BSScript::ArgumentList& a_output) const override;
 
     private:
-        BGSLocation*               oldLoc;  // 08
-        BGSLocation*               newLoc;  // 10
-        BSScript::IVirtualMachine* vm;      // 18
+        BGSLocation*               oldLocation;  // 08
+        BGSLocation*               newLocation;  // 10
+        BSScript::IVirtualMachine* vm;           // 18
     };
 }
 
@@ -36,7 +36,7 @@ BSEventNotifyControl SkyrimVM::ProcessEvent(const TESActorLocationChangeEvent* a
 
     BSScript::IObjectHandlePolicy* const policy = impl->GetObjectHandlePolicy1();
     TESObjectREFR* const                 actor = a_event->actor;
-    const BSScript::VMTypeID             typeID = actor->formType;
+    const BSScript::VMTypeID             typeID = static_cast<BSScript::VMTypeID>(actor->formType);
     const BSScript::VMHandle             handle = policy->GetHandleForObject(typeID, actor);
     ActorLocationChangeArguments         arguments(a_event->oldLoc, a_event->newLoc, impl);
     SendAndRelayEvent(handle, eventName, &arguments, nullptr);

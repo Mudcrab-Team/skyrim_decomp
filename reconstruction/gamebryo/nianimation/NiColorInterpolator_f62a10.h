@@ -6,7 +6,6 @@
 // kLinear, kStep, NiColorData::KeyAt, NiColorData::SameColor, a_keys, a_index, a_keySize, a_left, a_right, g_unsetColor20cf2d0, collapse, i, value: GUESS(low); the name of the constant is the one gamebryo/nimain/NiQuatTransform.h uses
 // IncRefCount, DecRefCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiColorData::GetAnim, a_numKeys, a_type: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiColorData::GetAnim, a_numKeys, a_type: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Partial declarations for this unit: other units of these classes still keep their own (open R1 work).
 #pragma once
 

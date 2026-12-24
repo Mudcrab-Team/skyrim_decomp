@@ -3,8 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 (similar body: TestBit, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
 // BGSDialogueBranch: EXE_RTTI COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BGSDialogueBranch::InitItemImpl, ::AddCompileIndex, ::GetFile, ::LookupByID, ::flags, ::pad24, ::quest, ::startingTopic, ::type, ::pad3C, TESTopic: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BGSDialogueBranch::SetFormFlag, a_id, a_file, a_idx, a_formID, a_set, kQuestFormType, kTopicFormType, TestBit, a_word, a_bit, id, form: GUESS(low); the static form helpers sit on this class because the shared form header has none
+// BGSDialogueBranch::InitItemImpl, ::AddCompileIndex, ::GetFile, ::LookupByID, ::flags, ::quest, ::startingTopic, ::type, TESTopic: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BGSDialogueBranch::unk24, ::unk3C, ::SetFormFlag, a_id, a_file, a_idx, a_formID, a_set, kQuestFormType, kTopicFormType, TestBit, a_word, a_bit, id, form: GUESS(low); the static form helpers sit on this class because the shared form header has none
 // Partial declarations for this unit: other units of these classes still keep their own.
 #pragma once
 
@@ -27,11 +27,11 @@ public:
     void SetFormFlag(bool a_set);
 
     std::uint32_t flags;      // 20
-    std::uint32_t pad24;      // 24
+    std::uint32_t unk24;      // 24
     TESQuest* quest;          // 28; a form id until the form is set up
     TESTopic* startingTopic;  // 30; a form id until the form is set up
     std::int32_t type;        // 38
-    std::uint32_t pad3C;      // 3C
+    std::uint32_t unk3C;      // 3C
 };
 static_assert(offsetof(BGSDialogueBranch, quest) == 0x28, "BGSDialogueBranch::quest offset");
 static_assert(sizeof(BGSDialogueBranch) == 0x40, "BGSDialogueBranch size");

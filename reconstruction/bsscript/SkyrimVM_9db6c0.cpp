@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; the pinned image listing; through AutoMemContext.h, sibling sources and symbol-file names; through SkyrimVM_9db370.h, community declarations, CrashLogger PDB names and symbol-file names)
+// Source exposure: mixed (community declarations; the pinned image listing; through AutoMemContext.h, sibling sources and symbol-file names; through BSEventNotifyControl.h, BSReadWriteLock.h, BSTEventSink.h and TESObjectREFR_36a570.h, community declarations; through BSFixedString.h, community declarations and Address Library names; through SkyrimVM_9db370.h, community declarations, CrashLogger PDB names and symbol-file names)
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
@@ -17,7 +17,7 @@ BSEventNotifyControl SkyrimVM::ProcessEvent(const TESCellAttachDetachEvent* a_ev
     AutoMemContext         context(kScriptContext);
 
     if (TESObjectREFR* const reference = a_event->reference) {
-        const BSScript::VMTypeID typeID = reference->formType;
+        const BSScript::VMTypeID typeID = static_cast<BSScript::VMTypeID>(reference->formType);
         const BSScript::VMHandle handle = handlePolicy.GetHandleForObject(typeID, reference);
         const BSFixedString&     eventName = a_event->attached ? attachEvent : detachEvent;
         {

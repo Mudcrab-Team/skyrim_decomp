@@ -1,21 +1,17 @@
-// Source exposure: mixed (the executable's run-time type information; CrashLogger PDB names; the pinned image listing)
+// Source exposure: mixed (the executable's run-time type information; CrashLogger PDB names; Fallout 4 symbol-file names; the pinned image listing; through BGSLoadGameBuffer.h, community declarations and Address Library names)
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
-// SPDX-License-Identifier: CC0-1.0
-// PathingStreamLoadGame, BGSLoadGameBuffer: EXE_RTTI
-// PathingStreamLoadGame::GetDynamicDataVersionNumber, ::apLoadGameBuffer: CRASHLOGGER_PDB(59818@2026.10.24)
-// BGSLoadGameBuffer::GetVersion, PathingStreamLoadGame::unk00: GUESS(low)
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// PathingStreamLoadGame: EXE_RTTI
+// PathingStreamLoadGame::GetDynamicDataVersionNumber: CRASHLOGGER_PDB(59818@2026.10.24)
+// PathingStreamLoadGame::apLoadGameBuffer: SYMBOLS(fo4-pdb)
+// PathingStreamLoadGame::unk00: GUESS(low)
 // Partial declarations for this unit: other units of these classes still keep their own.
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-class BGSLoadGameBuffer
-{
-public:
-    virtual ~BGSLoadGameBuffer();       // 00
-    virtual std::uint8_t GetVersion();  // 01
-};
+#include "../saveload/BGSLoadGameBuffer.h"
 
 // The compared function is virtual (slot 0x13); the virtual functions are not declared here.
 class PathingStreamLoadGame

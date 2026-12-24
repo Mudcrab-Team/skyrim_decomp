@@ -5,7 +5,7 @@
 // BGSDefaultObjectManager::GetDefaultObject: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // BGSDefaultObjectManager::kLeftHandEquip, ::kRightHandEquip: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSDefaultObjectManager::kEquipSlot22, a_index: GUESS(low); which default object the third index names is not checked
-// BGSEquipSlot::Function1536e0, BGSEquipSlot::GetParent, EquipSource, ::kLeft, ::kRight, ::kThird, ::kOther, BGSEquipSlot::pad3C: GUESS(low)
+// BGSEquipSlot::Function1536e0, BGSEquipSlot::GetParent, EquipSource, ::kLeft, ::kRight, ::kThird, ::kOther, BGSEquipSlot::unk3C: GUESS(low)
 // Partial declarations for this unit: other units of these classes still keep their own.
 #pragma once
 
@@ -42,12 +42,12 @@ public:
     };
 
     // Tells which of three default slots this one is or comes from by way of its first parent.
-    std::uint32_t Function1536e0() const;
+    EquipSource Function1536e0() const;
 
     BGSEquipSlot* GetParent(std::uint32_t a_index) const { return static_cast<BGSEquipSlot* const*>(parentSlots.data)[a_index]; }
 
     BSTArray<BGSEquipSlot*> parentSlots;  // 20
     std::uint32_t flags;                  // 38
-    std::uint32_t pad3C;                  // 3C
+    std::uint32_t unk3C;                  // 3C
 };
 static_assert(offsetof(BGSEquipSlot, parentSlots) == 0x20, "BGSEquipSlot::parentSlots offset");

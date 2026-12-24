@@ -3,11 +3,11 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x1536e0 BGSEquipSlot::Function1536e0
-// CI hash: 0x1536e0 ?Function1536e0@BGSEquipSlot@@QEBAIXZ
+// CI hash: 0x1536e0 ?Function1536e0@BGSEquipSlot@@QEBA?AW4EquipSource@1@XZ
 // Adapted bodies: none
 #include "BGSEquipSlot_1536e0.h"
 
-std::uint32_t BGSEquipSlot::Function1536e0() const
+BGSEquipSlot::EquipSource BGSEquipSlot::Function1536e0() const
 {
     if (this == BGSDefaultObjectManager::GetDefaultObject(BGSDefaultObjectManager::kLeftHandEquip)) {
         return kLeft;

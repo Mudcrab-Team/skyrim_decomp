@@ -4,7 +4,7 @@
 // CrossHairPickData: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSTSingletonExplicit, T, singleton: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) GUESS(low); which singleton base the class has is a guess
 // CrossHairPickData::unk00, CrossHairPickData::unk28: GUESS(low)
-// memContext: GUESS(low)
+// kCameraContext, memContext: GUESS(low)
 // Partial declarations for this unit: other units of these classes still keep their own.
 #pragma once
 

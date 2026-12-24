@@ -1,4 +1,4 @@
-// Source exposure: mixed (the executable's run-time type information; community declarations; the pinned image listing; through AutoMemContext.h, sibling sources and symbol-file names; through SkyrimVM_9db370.h, community declarations, CrashLogger PDB names and symbol-file names)
+// Source exposure: mixed (the executable's run-time type information; community declarations; the pinned image listing; through AutoMemContext.h, sibling sources and symbol-file names; through BSEventNotifyControl.h, BSReadWriteLock.h, BSTEventSink.h and TESObjectREFR_36a570.h, community declarations; through BSFixedString.h, community declarations and Address Library names; through SkyrimVM_9db370.h, community declarations, CrashLogger PDB names and symbol-file names)
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
@@ -11,8 +11,6 @@
 
 namespace
 {
-    constexpr std::uint8_t kActorCharacterFormType = 0x3E;
-
     // The arguments of the script event: the actor fought and the new combat state.
     class OnCombatStateChangedArguments : public BSScript::IFunctionArguments
     {
@@ -38,12 +36,12 @@ BSEventNotifyControl SkyrimVM::ProcessEvent(const TESCombatEvent* a_event, BSTEv
 
     BSScript::IObjectHandlePolicy* const policy = impl->GetObjectHandlePolicy1();
     TESObjectREFR* const                 actor = a_event->actor;
-    const BSScript::VMTypeID             typeID = actor->formType;
+    const BSScript::VMTypeID             typeID = static_cast<BSScript::VMTypeID>(actor->formType);
     const BSScript::VMHandle             handle = policy->GetHandleForObject(typeID, actor);
     TESObjectREFR* const targetActor = a_event->targetActor;
     TESObjectREFR*       target = nullptr;
     if (targetActor) {
-        target = targetActor->formType == kActorCharacterFormType ? targetActor : nullptr;
+        target = targetActor->formType == FormType::ActorCharacter ? targetActor : nullptr;
     }
     OnCombatStateChangedArguments arguments(target, a_event->newState, impl);
     SendAndRelayEvent(handle, eventName, &arguments, nullptr);

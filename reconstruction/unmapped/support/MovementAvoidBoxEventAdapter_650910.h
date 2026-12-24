@@ -1,30 +1,15 @@
-// Source exposure: mixed (the executable's run-time type information; community declarations; the pinned image listing)
+// Source exposure: mixed (the executable's run-time type information; community declarations; the pinned image listing; through BSEventNotifyControl.h and BSTEventSink.h, community declarations)
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// MovementAvoidBoxEventAdapter, BSTEventSink, PositionPlayerEvent: EXE_RTTI
-// BSTEventSink::ProcessEvent, BSTEventSource, BSEventNotifyControl, ::kContinue, ::kStop, a_event, a_eventSource, PositionPlayerEvent::type: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// T, MovementManager3230010, ::Function1210df0, a_arg1, g_movementManager3230010, kMovementContext, kEventType3, context: GUESS(low)
+// MovementAvoidBoxEventAdapter, PositionPlayerEvent: EXE_RTTI
+// MovementAvoidBoxEventAdapter::ProcessEvent, a_event, a_eventSource, PositionPlayerEvent::type: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// MovementManager3230010, ::Function1210df0, a_arg1, g_movementManager3230010, kMovementContext, kEventType3, context: GUESS(low)
 // Partial declarations for this unit: other units of these classes still keep their own.
 #pragma once
 
+#include "../../bscore/BSEventNotifyControl.h"
+
 #include <cstdint>
-
-enum class BSEventNotifyControl
-{
-    kContinue = 0,
-    kStop = 1
-};
-
-template <class T>
-class BSTEventSource;
-
-template <class T>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();                                                                              // 00
-    virtual BSEventNotifyControl ProcessEvent(const T* a_event, BSTEventSource<T>* a_eventSource) = 0;  // 01
-};
 
 struct PositionPlayerEvent
 {
