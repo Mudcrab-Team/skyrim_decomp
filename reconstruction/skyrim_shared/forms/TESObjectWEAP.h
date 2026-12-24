@@ -42,6 +42,7 @@ public:
     // Function241120, Function28baf0: GUESS(low); both read the 19C/19D/19E bytes
     bool Function241120() const;  // compared: 0x241120
     std::uint32_t Function28baf0() const;  // compared: 0x28baf0
+    void Function28b920();  // compared: 0x28b920
 
     // RangedData, RangedData::numProjectiles, rangedData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
     struct RangedData

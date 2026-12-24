@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x28d7f0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "sentinel local inside guard, char* locals removed, handle/old hoisted to top"
+      ],
+      "still_differs": "prologue home-save style and register schedule",
+      "suspected_cause": "compiler home-save selection driven by _Interlocked intrinsics / fields array",
+      "best_similarity": 38.83,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "muse-glimmer-1.5-30b",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -13,6 +13,7 @@
 // g_defaultNumProjectiles: GUESS(low); the byte returned when the weapon has no ranged data
 // 0x28baf0 TESObjectWEAP::Function28baf0
 #include "TESObjectWEAP.h"
+#include <cstddef>
 
 std::uint8_t TESObjectWEAP::GetNumProjectiles() const
 {
@@ -66,4 +67,54 @@ std::uint32_t TESObjectWEAP::Function28baf0() const
         return v >= 0x35 ? 0x34 : v;
     }
     return 0xFFFFFFFFu;
+}
+
+namespace
+{
+void Function1ed240(void* a_dest, void* a_src);  // callee at 0x1ed240, declared only
+void Function1f2b30(void* a_dest, void* a_src);  // callee at 0x1f2b30, declared only
+void Function1f3760(void* a_dest, void* a_src);  // callee at 0x1f3760, declared only
+void Function1df0e0(void* a_dest, void* a_src);  // callee at 0x1df0e0, declared only
+void Function1d2af0(void* a_dest, void* a_src);  // callee at 0x1d2af0, declared only
+void Function1d72b0(void* a_dest, void* a_src);  // callee at 0x1d72b0, declared only
+void Function1d9250(void* a_dest, void* a_src);  // callee at 0x1d9250, declared only
+void Function1db720(void* a_dest, void* a_src);  // callee at 0x1db720, declared only
+void Function1d2340(void* a_dest, void* a_src);  // callee at 0x1d2340, declared only
+void Function1d86b0(void* a_dest, void* a_src);  // callee at 0x1d86b0, declared only
+void Function1e1260(void* a_dest, void* a_src);  // callee at 0x1e1260, declared only
+void Function28b6c0(void* a_self, void* a_src);  // callee at 0x28b6c0, declared only
+void* OffsetOrNull(void* a_base, std::size_t a_off)
+{
+    void* result = reinterpret_cast<void*>(reinterpret_cast<char*>(a_base) + a_off);
+    if (a_base == nullptr)
+    {
+        result = nullptr;
+    }
+    return result;
+}
+void* FetchSrc(char* a_self)
+{
+    return *reinterpret_cast<void* volatile*>(a_self + 0x208);
+}
+}  // namespace
+
+void TESObjectWEAP::Function28b920()
+{
+    char* self = reinterpret_cast<char*>(this);
+    void* src = *reinterpret_cast<void**>(self + 0x208);
+    if (src != nullptr)
+    {
+        Function1ed240(self + 0x40, reinterpret_cast<char*>(src) + 0x40);
+        Function1f2b30(self + 0x78, OffsetOrNull(FetchSrc(self), 0x78));
+        Function1f3760(self + 0xB0, OffsetOrNull(FetchSrc(self), 0xB0));
+        Function1df0e0(self + 0xC0, OffsetOrNull(FetchSrc(self), 0xC0));
+        Function1d2af0(self + 0xD0, OffsetOrNull(FetchSrc(self), 0xD0));
+        Function1d72b0(self + 0xE0, OffsetOrNull(FetchSrc(self), 0xE0));
+        Function1d9250(self + 0xF8, OffsetOrNull(FetchSrc(self), 0xF8));
+        Function1db720(self + 0x110, OffsetOrNull(FetchSrc(self), 0x110));
+        Function1d2340(self + 0x128, OffsetOrNull(FetchSrc(self), 0x128));
+        Function1d86b0(self + 0x140, OffsetOrNull(FetchSrc(self), 0x140));
+        Function1e1260(self + 0x158, OffsetOrNull(FetchSrc(self), 0x158));
+        Function28b6c0(this, FetchSrc(self));
+    }
 }
