@@ -27,7 +27,6 @@ struct QueueEntry_be8c20
 struct AnimationQueue_be8c20
 {
     // Takes an animation out of the queue and releases it; false when it was not queued.
-    // Works on a copy, so the search never refers to a pointer the caller owns.
     bool Remove(LoadedAnimation_be8c20* animation) { return Remove_beab90(animation); }
     bool Remove_beab90(LoadedAnimation_be8c20* const& animation);  // callee, declared only
 

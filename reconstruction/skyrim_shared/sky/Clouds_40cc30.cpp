@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Source exposure: mixed (community headers; CrashLogger PDB names through the included shared headers; the pinned image listing).
+// Source exposure: mixed (community headers; CrashLogger PDB names and sibling source, through the included shared headers; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; placeholder names.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x40cc30 Clouds_40cc30::Function40cc30

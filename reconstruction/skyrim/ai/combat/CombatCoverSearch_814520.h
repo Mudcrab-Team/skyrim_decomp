@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: CC0-1.0
-// Source exposure: mixed (community declarations; the pinned image listing).
+// Source exposure: mixed (community declarations; sibling source, through the included shared headers; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; placeholder names
 // CombatCoverSearch_814520, CombatCoverSearch_814520::LoadGame, CombatCoverSearch_814520::LoadBase_854f90, unk00, unk10, unk68, unk70, unk74, CoverData_814520, unk04, unk08, unk0C, unk11, unk14, unk18, unk1C, unk28, unk50, CoverData_814520::Load_813f00, CoverPoint_814520, CoverPointArray_814520, data, capacity, size, points, LoadCombatObject_855090, a_buf, discarded: STANDIN GUESS(low)
 // NiRefObject, NiPointer: from gamebryo/nimain/NiPointer.h, labelled there

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: CC0-1.0
-// Source exposure: mixed (community declarations; the pinned image listing).
+// Source exposure: mixed (community declarations and the Fallout 4 symbol file, through bscore/MemoryManager.h; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; placeholder names
 // UISaveLoadManager_98f550, UISaveLoadManager_98f550::QueueRequest, request: STANDIN GUESS(low); the owner is not identified and the body never reads it
 // SaveRequest_98f550, SaveRequest_98f550::operator new, SaveRequest_98f550::IncRef, SaveRequest_98f550::DecRef, SaveRequest_98f550::refCount, SaveRequest_98f550::unk0C, SaveRequest_98f550::unk10, a_size, a_flags, a_arg2: STANDIN GUESS(low); the queued job, with its count behind the virtual table pointer

@@ -14,13 +14,13 @@ void WriteOffsetDelta_112e590(MoppAssembler_112e590* assembler, int target)
     int offset = writer->position - target;
     if (offset > 0) {
         if (offset < 0xff) {
-            writer->WriteByteOp_112ecf0(5, offset);
+            writer->WriteByteOp_112ecf0(kOffsetByte, offset);
         } else if (offset < 0xffff) {
-            writer->WriteShortOp_112ea80(6, offset);
+            writer->WriteShortOp_112ea80(kOffsetShort, offset);
         } else if (offset < 0xffffff) {
-            writer->WriteTriByteOp_112eb20(7, offset);
+            writer->WriteTriByteOp_112eb20(kOffsetTriByte, offset);
         } else {
-            writer->WriteIntOp_112ebf0(8, offset);
+            writer->WriteIntOp_112ebf0(kOffsetInt, offset);
         }
     }
 }

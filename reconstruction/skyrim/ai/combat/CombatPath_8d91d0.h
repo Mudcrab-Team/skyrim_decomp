@@ -2,9 +2,9 @@
 // Source exposure: mixed (community declarations; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; placeholder names
 // CombatPath_8d91d0, CombatPath_8d91d0::Stop, CombatPath_8d91d0::GetOwner, CombatPath_8d91d0::actorHandle, CombatPath_8d91d0::state, CombatPath_8d91d0::kFirstActive, CombatPath_8d91d0::kLastActive, CombatPath_8d91d0::kStopped, actor: STANDIN GUESS(low); a partial view of the path object, slot 05 is the first slot after the CombatObject ones
-// PathOwner_8d91d0, PathOwner_8d91d0::unk00, PathOwner_8d91d0::speedSource, SpeedSource_8d91d0, SpeedSource_8d91d0::vslot00 to vslot02, SpeedSource_8d91d0::GetSpeed: STANDIN GUESS(low)
-// StopMoving_6a6050: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); there StopMoving
-// Actor_8d91d0, ActorBase_8d91d0, ActorBase_8d91d0::unk08, Actor_8d91d0::GetMovementController_6a51b0, MovementController_8d91d0, MovementController_8d91d0::vslot00 to vslot09, MovementController_8d91d0::Reset, a_speed, a_flag: STANDIN GUESS(low)
+// PathOwner_8d91d0, PathOwner_8d91d0::unk00, PathOwner_8d91d0::deltaSource, DeltaSource_8d91d0, DeltaSource_8d91d0::vslot00 to vslot02, DeltaSource_8d91d0::GetDelta: STANDIN GUESS(low)
+// StopMoving_6a6050, a_delta: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); there StopMoving
+// Actor_8d91d0, ActorBase_8d91d0, ActorBase_8d91d0::unk08, Actor_8d91d0::GetMovementController_6a51b0, MovementController_8d91d0, MovementController_8d91d0::vslot00 to vslot09, MovementController_8d91d0::Reset, a_flag: STANDIN GUESS(low)
 // HandleManager18ff80: from skyrim_shared/saveload/HandleManager18ff80_442be0.h, labelled there
 // CombatObject: from skyrim/ai/combat/CombatObject.h, labelled there
 // BSPointerHandleLookup, BSPointerHandleSmartPointer, NiPointer, BSPointerHandle, BSHandleRefObject: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
@@ -45,25 +45,25 @@ public:
 class Actor_8d91d0 : public ActorBase_8d91d0, public BSHandleRefObject
 {
 public:
-    void StopMoving_6a6050(float a_speed);                                     // callee: 0x6a6050
+    void StopMoving_6a6050(float a_delta);                                     // callee: 0x6a6050
     MovementController_8d91d0* const& GetMovementController_6a51b0() const;    // callee: 0x6a51b0
 };
 
-class SpeedSource_8d91d0
+class DeltaSource_8d91d0
 {
 public:
-    virtual ~SpeedSource_8d91d0();  // 00
+    virtual ~DeltaSource_8d91d0();  // 00
     virtual void vslot01();         // 01
     virtual void vslot02();         // 02
-    virtual float GetSpeed();       // 03
+    virtual float GetDelta();       // 03
 };
 
 struct PathOwner_8d91d0
 {
     std::uint8_t        unk00[0xF8];  // 00
-    SpeedSource_8d91d0* speedSource;  // F8
+    DeltaSource_8d91d0* deltaSource;  // F8
 };
-static_assert(offsetof(PathOwner_8d91d0, speedSource) == 0xF8, "PathOwner_8d91d0::speedSource offset");
+static_assert(offsetof(PathOwner_8d91d0, deltaSource) == 0xF8, "PathOwner_8d91d0::deltaSource offset");
 
 class CombatPath_8d91d0 : public CombatObject
 {

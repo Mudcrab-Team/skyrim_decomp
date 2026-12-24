@@ -1,5 +1,5 @@
-// SPDX-License-Identifier: CC0-1.0
-// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; placeholder names.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x63a530 SaveStorageWrapper_63a530::WriteFile
@@ -17,8 +17,8 @@ std::uint32_t SaveStorageWrapper_63a530::WriteFile(std::uint32_t a_size, const v
         return result;
     }
     SaveFile_63a530* target = file;
-    std::uint32_t arg = 1;
-    const std::uint32_t count = target->write(target, a_data, a_size, &arg, 1);
-    target->written += count;
+    std::uint32_t componentSize = 1;
+    const std::uint32_t count = target->write(target, a_data, a_size, &componentSize, 1);
+    target->absoluteCurrentPos += count;
     return count != a_size;
 }

@@ -3,7 +3,7 @@
 // Code origin: original reconstruction from the pinned image listing; placeholder names
 // CombatInventoryItemOneHandedBlock_82e1e0, CombatInventoryItemOneHandedBlock_82e1e0::CheckTarget, a_target, result, combatant, slotMask, item: STANDIN GUESS(low); a partial view of the item, its owner is not modelled
 // BGSEquipSlot, GetRightHandEquip_38fa40, ItemData_82e1e0, ItemData_82e1e0::unk00, ItemData_82e1e0::flags19D, CombatItem_82e1e0, CombatItem_82e1e0::vslot01 to vslot08, CombatItem_82e1e0::GetKind, CombatItem_82e1e0::unk08, CombatItem_82e1e0::data, CombatItem_82e1e0::unk18, CombatItem_82e1e0::slotMask, kCheckedKind_82e1e0, kIgnoredFlag_82e1e0: STANDIN GUESS(low)
-// ItemList_82e1e0, ItemList_82e1e0::Find_823510, items, capacity, unk0C, size, slotMasks, Combatant_82e1e0, Combatant_82e1e0::GetSlotMask_825340, Combatant_82e1e0::unk00, Combatant_82e1e0::items, CombatTarget_82e1e0, CombatTarget_82e1e0::IsExcluded_561300, CombatTarget_82e1e0::unk00, CombatTarget_82e1e0::combatant, a_slot, a_slotMask: STANDIN GUESS(low)
+// ItemList_82e1e0, ItemList_82e1e0::Find_823510, items, capacity, unk0C, size, unk14, slotMasks, Combatant_82e1e0, Combatant_82e1e0::GetSlotMask_825340, Combatant_82e1e0::unk00, Combatant_82e1e0::items, CombatTarget_82e1e0, CombatTarget_82e1e0::IsExcluded_561300, CombatTarget_82e1e0::unk00, CombatTarget_82e1e0::combatant, a_slot, a_slotMask: STANDIN GUESS(low)
 #pragma once
 
 #include <cstddef>

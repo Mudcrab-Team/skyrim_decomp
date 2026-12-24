@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Source exposure: mixed (CrashLogger PDB names; community declarations through the included shared header; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; community declarations and sibling source, through the included shared header; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; placeholder names.
 // BSModelDB, BSModelDB::Demand: CRASHLOGGER_PDB(59818@2026.10.24)
 // BGSDebris_25f240, LoadModel, UseModel_25f2b0, a_path, a_model, a_out, a_args: GUESS(low) STANDIN

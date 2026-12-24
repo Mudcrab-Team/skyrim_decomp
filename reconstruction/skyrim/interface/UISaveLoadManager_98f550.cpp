@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: CC0-1.0
-// Source exposure: mixed (community declarations; the pinned image listing).
+// Source exposure: mixed (community declarations and the Fallout 4 symbol file, through bscore/MemoryManager.h; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; placeholder names
 // 0x98f550 UISaveLoadManager_98f550::QueueRequest
 // Adapted bodies: none.

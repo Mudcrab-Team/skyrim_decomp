@@ -13,7 +13,7 @@ void CombatPath_8d91d0::Stop()
         state = kStopped;
         const BSPointerHandleSmartPointer<HandleManager18ff80<Actor_8d91d0>> actor(actorHandle);
         if (actor) {
-            actor->StopMoving_6a6050(GetOwner()->speedSource->GetSpeed());
+            actor->StopMoving_6a6050(GetOwner()->deltaSource->GetDelta());
             actor->GetMovementController_6a51b0()->Reset(false);
         }
     }
