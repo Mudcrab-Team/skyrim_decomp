@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; the public Fallout 4 decompilation; the pinned image listing).
+// Source exposure: mixed (community headers; the public Fallout 4 sibling decompilation momusdigital/f4_decomp; the pinned image listing).
 // Code origin: declarations; the operator set follows the Fallout 4 decompilation, each callee was checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: operator*(float, const NiQuaternion&), from momusdigital/f4_decomp@ac7151ed (CC0-1.0).
