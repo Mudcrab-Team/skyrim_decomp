@@ -1,6 +1,7 @@
 // Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; names from the CrashLogger PDB; bshavok/LocalPointerArray_1b2b10.h, bshavok/hkMemoryAllocator_aaa7c0.h, labelled there; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
+// operator new: GUESS(low); the signature of the non-throwing form in <new>
 // hkgpConvexHull, hkgpConvexHull::hkgpConvexHull: CRASHLOGGER_PDB(59818@2026.10.24); body adapted from the file named in the .cpp
 // hkReferencedObject_10f0e90, hkMemoryRouter_10f0e90, Impl_10f0e90, memSizeAndRefCount, impl, unk00, unk18, unk20, allocator, router, kImplSize: GUESS(low) STANDIN; only what the code uses is declared
 // hkMemoryAllocator, allocateBlock: from bshavok/hkMemoryAllocator_aaa7c0.h, labelled there
@@ -42,7 +43,8 @@ struct Impl_10f0e90
     Impl_10f0e90();  // Not reconstructed here; callee at 0x10f9ab0.
 
     // Takes a block from the heap allocator of the thread's memory router; guess: may give null.
-    // noexcept: evidence: the image tests the returned block for null before the constructor call
+    // noexcept: this is the non-throwing form that <new> declares noexcept, for a heap that may give null; a new
+    // expression through it tests the result before constructing
     static void* operator new(std::size_t, const std::nothrow_t&) noexcept  // the form <new> declares for a new that may give null
     {
         hkMemoryRouter_10f0e90* router = static_cast<hkMemoryRouter_10f0e90*>(TlsGetValue(g_stackMemorySlot));

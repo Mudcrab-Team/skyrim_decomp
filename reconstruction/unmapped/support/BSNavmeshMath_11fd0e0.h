@@ -12,22 +12,12 @@
 // Partial view of NiPoint3: x, y and z.
 struct NiPoint3_11fd0e0
 {
-    // Leaves the components unset.
-    NiPoint3_11fd0e0()
-    {}
     // Builds a point from its components.
     NiPoint3_11fd0e0(float fX, float fY, float fZ)
     {
         x = fX;
         y = fY;
         z = fZ;
-    }
-    // Copies the components.
-    NiPoint3_11fd0e0(const NiPoint3_11fd0e0& pt)
-    {
-        x = pt.x;
-        y = pt.y;
-        z = pt.z;
     }
     // Assigns the components.
     NiPoint3_11fd0e0& operator=(const NiPoint3_11fd0e0& pt)
