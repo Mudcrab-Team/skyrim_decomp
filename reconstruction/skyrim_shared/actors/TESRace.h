@@ -2,6 +2,7 @@
 // Source exposure: mixed (binary-analysis of the pinned image, community-headers).
 // Adapted bodies: BSFixedString::data and ::c_str from CharmedBaryon/CommonLibSSE-NG b93280e (MIT)
 // include/RE/B/BSFixedString.h; tools/check_origin.py reports none other above its threshold.
+// Sibling source: momusdigital/f4_decomp@ac7151e src/f4staging/f4blk_140c30000_1_f4.cpp:16 resembles BSFixedString::c_str (not opened while drafting; nothing was adapted from it)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESRace, TESRace::~TESRace, ::GetPlayable, ::GetFormEditorID, ::data, ::bodyPartData, ::formEditorID, ::baseMoveTypes: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESRace::GetBodyPartData, ::GetMovementType: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
@@ -63,6 +64,7 @@ public:
     BGSBodyPartData* GetBodyPartData();
     BGSMovementType* GetMovementType(std::int32_t a_index);
 
+    void Function3ebc10();
     bool QCanUseMeleeWeapons() const;
     bool Function3e82e0() const;
     BGSTextureSet* Function3e8610(std::int32_t a_sex, std::uint32_t a_index) const;
@@ -128,3 +130,4 @@ struct ElemArrayStorage {
 struct ElemArray : ElemArrayStorage<ArrayElem*>, ElemArrayBase {
     unsigned Push3eb880(ArrayElem* const& value);
 };
+
