@@ -109,7 +109,7 @@ FREE_FUNCTION_PREFIX = 'FreeFunction_'
 FREE_FUNCTION_UNIT = re.compile(rf'{FREE_FUNCTION_PREFIX}[0-9a-f]+')
 FREE_FUNCTION_TOKENS = re.compile(
     r'^[ \t]*(?:extern[ \t]+"C"[ \t]+)?[A-Za-z_][\w:<>.,\s*&]{0,2000}?[\s*&]'
-    r'(?P<name>[A-Za-z_]\w*)\s*\([^;{}]*\)[^;{}]*;'
+    r'(?P<name>[A-Za-z_]\w*)\s*\([^;{})]*\)[^;{}]*;'
     r'|"(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])*\''
     r'|\bnamespace\s+(?P<namespace>[A-Za-z_]\w*(?:::[A-Za-z_]\w*)*)\s*\{|[{}]', re.M)
 # A second unit of a split class is named `<Class>_<lowest rva>`; the class it declares is the base.
@@ -303,6 +303,8 @@ def literal_value(item):
     lit = INT_LITERAL.fullmatch(item)
     if lit:
         number = lit.group(1)
+        if not number.isascii():  # digits of another script: no compiler reads them, count them as a byte
+            return 0
         base = 16 if number[:2] in ('0x', '0X') else 8 if re.fullmatch('0[0-7]*', number) else 10
         digits = number.lstrip('0xX')
         return int(digits or '0', base) if len(digits) <= 20 else 1 << 64  # Python refuses very long ones
@@ -1140,12 +1142,16 @@ def declared_by_include(root, name, targets, classes):
     then names its class by including that header instead of repeating the definition (which R1
     refuses). Comments are stripped first, so a class named only in a comment does not count.
     """
+    read = set()
     for target in dict.fromkeys(target for kind, target in targets if kind == '"'):
         candidates = [posixpath.normpath(posixpath.join(posixpath.dirname(name), target))]
         candidates += [posixpath.normpath(posixpath.join(base, target)) for base in INCLUDE_ROOTS]
         for found in candidates:
             if found == name or not found.startswith('reconstruction/') or not (root / found).is_file():
                 continue
+            if found in read:  # the same header in another spelling
+                break
+            read.add(found)
             try:
                 code = strip_comments((root / found).read_bytes(), found, keep_provenance=False)
             except (OSError, ValueError):
