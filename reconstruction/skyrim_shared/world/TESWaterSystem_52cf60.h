@@ -5,6 +5,7 @@
 // TESWaterSystem: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTSingletonSDM: STANDIN GUESS(low)
 // WaterItem, items, count, flags, Function52cf60, TestBit: GUESS(low); offsets and the flag bits are read from the listing
+// unkA8, unkB8: GUESS(low); written by the matched 0x9a0600, and unkB8 is a flag there as in TESWaterSystem_52d3a0.h
 #pragma once
 
 #include <cstdint>
@@ -29,10 +30,16 @@ public:
 
     std::uint8_t pad08[0x30];
     WaterItem** items;    // 38
-    std::uint8_t pad40[8];
+    std::uint8_t unk40[8];
     std::uint32_t count;  // 48
-    std::uint8_t pad4c[0xE4];
+    std::uint8_t pad4c[0x5C];
+    std::uint64_t unkA8;  // A8
+    std::uint8_t unkB0[8];
+    bool unkB8;           // B8
+    std::uint8_t unkB9[0x77];
 };
 static_assert(offsetof(TESWaterSystem, items) == 0x38, "items offset");
 static_assert(offsetof(TESWaterSystem, count) == 0x48, "count offset");
+static_assert(offsetof(TESWaterSystem, unkA8) == 0xA8, "unkA8 offset");
+static_assert(offsetof(TESWaterSystem, unkB8) == 0xB8, "unkB8 offset");
 static_assert(sizeof(TESWaterSystem) == 0x130, "TESWaterSystem size");
