@@ -79,6 +79,7 @@ int md5_done(hash_state * md, unsigned char *out)
     return CRYPT_OK;
 }
 
+// Runs one 64-byte block through the four rounds of MD5 and adds the result to the state.
 // md5.c:103
 int md5_compress(hash_state *md, unsigned char *buf)
 {

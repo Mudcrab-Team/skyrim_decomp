@@ -14,6 +14,7 @@
 #define F2(x,y,z)  ((x & y) | (z & (x | y)))
 #define F3(x,y,z)  (x ^ y ^ z)
 
+// Runs one 64-byte block through the 80 steps of SHA-1 and adds the result to the state.
 // sha1.c:47
 int sha1_compress(hash_state *md, unsigned char *buf)
 {

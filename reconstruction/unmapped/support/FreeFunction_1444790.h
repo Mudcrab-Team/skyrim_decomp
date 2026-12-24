@@ -2,7 +2,8 @@
 // Code origin: adapted from sha256.c, tomcrypt_hash.h, tomcrypt_macros.h and tomcrypt.h of LibTomCrypt 1.17 (pinned revision below) and checked against the pinned image.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142640000_0_gs.cpp:92 resembles sha256_compress (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // SPDX-License-Identifier: LicenseRef-public-domain (LibTomCrypt, Tom St Denis; full text: licenses/LibTomCrypt.txt)
-// ulong64, ulong32, sha256_state, sha1_state, md5_state, length, state, curlen, buf, Hash_state, dummy, sha256, sha1, md5, hash_state: COMMUNITY(libtom/libtomcrypt@bbc52b9e, public-domain)
+// ulong64, ulong32, sha256_state, sha1_state, md5_state, length, state, curlen, buf, dummy, sha256, sha1, md5: COMMUNITY(libtom/libtomcrypt@bbc52b9e, public-domain)
+// Hash_state, hash_state: STANDIN COMMUNITY(libtom/libtomcrypt@bbc52b9e, public-domain); only the hashes that these units use, upstream has more
 // CRYPT_OK, CRYPT_INVALID_ARG, LOAD32H, x, y, sha256_compress, md: COMMUNITY(libtom/libtomcrypt@bbc52b9e, public-domain)
 #pragma once
 
