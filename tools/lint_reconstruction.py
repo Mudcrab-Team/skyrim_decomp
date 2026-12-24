@@ -19,9 +19,10 @@ rule item 2), so a Reviewer pass is not spent on them and a Drafter learns them 
   literals of `\\x` escapes, and braced lists of eight or more byte-sized integer or character
   literals; `#pragma` other than `once`, `pack` and `warning` (the rest steer code generation
   only), and any `#pragma` line whose first word is not plainly one of those; universal
-  character names (`\\u`, `\\U`) anywhere. One use of `allocate` is accepted, because the C++
-  standard fixes the name: an allocator's member `T* allocate(std::size_t ...)`, and whole-line `//`
-  comments that name it, such as labels (`mask_allocator_members`). In return no `#define` may name
+  character names (`\\u`, `\\U`) anywhere. `allocate` is accepted as an allocator's member
+  `T* allocate(std::size_t ...)`, because the C++ standard fixes the name, in whole-line `//` comments that
+  name it, such as labels, and in a string on a line without `/` or `\\`, for messages that must keep their
+  text (`mask_allocator_members`). In return no `#define` may name
   `size_t`, `size_type`, `std` or `const`, or have a `/*` after it on its line (`reserved_define`);
   control characters other than tab and line ends are refused, a CR without its LF included;
 - justified constructs: `__forceinline`, `noinline`, `[[msvc::...]]` attributes and codegen
@@ -131,6 +132,10 @@ DEFINE_WORD = re.compile(r'(?<![A-Za-z0-9_])define(?![A-Za-z0-9_])')
 # A whole-line `//` comment (a name label, a `CI hash:` line) without anything that could end a block
 # comment or a string around it: nothing on such a line is code.
 COMMENT_LINE = re.compile(r'^[ \t]*//(?!.*(?:\*/|"|__declspec|__pragma|_Pragma)).*$', re.M)
+# A line on which the text between the quotes is a string to the compiler too, whatever stands before the line. Without
+# a splice or a raw string (refused by tools/source_digest.py) no string goes on from the line before, so either the line
+# starts in code, and its quotes pair up as they stand, or in a block comment, which no `/` on the line can end.
+STRING_LINE = re.compile(r"""^[^"'/\\\n]*(?:"[^"/\\\n]*"[^"'/\\\n]*)+$""", re.M)
 ASM = r'__asm__|__asm|_asm|asm'
 # Applied to the whole spliced text with no comment or literal state, so nothing can be hidden
 # from them by a lexing disagreement; prose that uses these words is refused as well.
@@ -320,11 +325,16 @@ def literal_value(item):
 
 
 def mask_allocator_members(text):
-    """`text` with the word `allocate` blanked, same length, where it only names an allocator's member.
-    Every other use is left for the caller to refuse: a call, prose after code, a string. The caller must
+    """`text` with the word `allocate` blanked, same length, where it only names an allocator's member or stands in
+    a string (STRING_LINE), such as the text of an upstream error message.
+    Every other use is left for the caller to refuse: a call, prose after code. The caller must
     also refuse what `reserved_define` finds, which is what makes this safe."""
+    def blank(m):
+        return re.sub(r'\ballocate\b', '_' * 8, m.group())
+
     masked = ALLOCATOR_MEMBER.sub(lambda m: m.group().replace('allocate', '_' * 8, 1), text)
-    return COMMENT_LINE.sub(lambda m: re.sub(r'\ballocate\b', '_' * 8, m.group()), masked)
+    masked = STRING_LINE.sub(lambda m: re.sub(r'"[^"]*"', blank, m.group()), masked)
+    return COMMENT_LINE.sub(blank, masked)
 
 
 def reserved_define(text):

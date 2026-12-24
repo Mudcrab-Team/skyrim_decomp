@@ -182,6 +182,16 @@ class LintTests(unittest.TestCase):
             with self.subTest(text):
                 self.assertEqual(self.refusals(text), (False, False))
 
+    def test_the_word_in_a_string_is_accepted_by_both_tools(self):
+        for text in (
+            'void F() { Report(state, "No room to allocate it."); }\n',
+            'Report(state,\n       "Can\'t allocate it");\n',
+            'Report("a", "allocate");\n',
+            '/* a note\nReport("allocate");\n*/\n',
+        ):
+            with self.subTest(text):
+                self.assertEqual(self.refusals(text), (False, False))
+
     def test_every_other_use_of_the_word_stays_refused_by_both_tools(self):
         for text in (
             '__declspec(allocate("seg")) int a;\n',
@@ -220,6 +230,15 @@ class LintTests(unittest.TestCase):
             'const char* s = "#/*";\n#define /*/\n*/ size_t "seg"\n',
             '/**/#/*\n*/ define size_t "seg"\n',
             '/*\n// */ #define size_t "seg"\n',
+            # Quotes that do not pair up as they stand, or that a comment before the line turns around.
+            '/*\n" */ ID(DECL)(allocate(SEGMENT)) int a; /* "\n*/\n',
+            '/*\n*/ "" ID(DECL)(allocate SEGMENT) int a; ""\n',
+            'char q = \'"\'; ID(DECL)(allocate SEGMENT) int a; char r = \'"\';\n',
+            'F("a\\" , "); ID(DECL)(allocate SEGMENT) int a; G("");\n',
+            'F("a\\\n"); ID(DECL)(allocate SEGMENT) int a; G("\\\nb");\n',
+            'F("a"); ID(DECL)(allocate SEGMENT) int a; G("b");\n',
+            'F("a allocate");  // allocate\n',
+            '#define TEXT "allocate"\n',
             'int allocate(std::size_t n);\n',
             'T* allocate(SEGMENT);\n',
             'T* allocate("seg");\n',

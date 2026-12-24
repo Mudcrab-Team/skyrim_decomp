@@ -69,7 +69,7 @@ also lints other Drafters' unfinished files; a Reviewer rejects the rest):
   (`1'000`), byte arrays (except a recorded library table: `PROVENANCE.md`) or `\x` strings, `\u`/`\U` escapes, `#pragma` other than
   `once`/`pack`/`warning`, `__declspec(naked|code_seg|allocate|safebuffers)` or a `#define`
   naming any of these. The word `allocate` is accepted only as an allocator's member
-  (`T* allocate(std::size_t a_count)`) and in whole-line `//` comments such as labels; no `#define`
+  (`T* allocate(std::size_t a_count)`), in whole-line `//` comments such as labels, and in a string on a line without `/` or `\`; no `#define`
   may name `size_t`, `size_type`, `std` or `const` or have a `/*` comment after it on its line; no
   control characters besides tabs and line ends. No
   dead code or odd control flow only to force bytes; justify anything unusual in a comment.
