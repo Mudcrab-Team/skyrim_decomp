@@ -619,6 +619,30 @@ class IteratorNullTestTests(unittest.TestCase):
                              ('List<Item>::iterator it = begin; it != end; ++it', 'if (it) Release(it);')):
             self.assertEqual(len(rules.refusals(self.NAME, self.loop(header, body))), 1, header + body)
 
+    def test_a_pointer_known_from_its_initialiser_is_refused(self):
+        for start in ('auto it = list.begin(), e = list.end()', 'auto it = range->first, e = range->second',
+                      'auto it = first, e = last', 'Item* e = last, *it = first', 'auto it = &items[0]',
+                      'auto it = &list->items[0]', 'auto it = static_cast<Item*>(Memory(a, b))', 'auto it = items.data()',
+                      'auto it = std::begin(items)', 'auto it = begin()', 'auto it = first + 1', 'auto it{first}',
+                      'volatile Item* it = first'):
+            text = self.loop(f'{start}; it != e; ++it', 'if (it) Release(it);')
+            self.assertEqual(len(rules.refusals(self.NAME, text)), 1, start)
+
+    def test_a_value_reached_through_a_pointer_is_no_pointer(self):
+        for start in ('auto i = kFirst, n = list.size()', 'auto i = static_cast<Item*>(memory)->count', 'auto i = &a[1] - &a[0]',
+                      'auto i = list.size()', 'auto i = kFirst + 1', 'auto i{index}'):
+            text = self.loop(f'{start}; i != n; ++i', 'if (i) Separator();')
+            self.assertEqual(rules.refusals(self.NAME, text), [], start)
+        for use in ('mesh->index[index]', 'entry.index->next', 'table.index[0]'):
+            text = self.loop('Index index = start; index != count; ++index', f'if (index) Add({use});')
+            self.assertEqual(rules.refusals(self.NAME, text), [], use)
+
+    def test_a_lambda_parameter_is_a_declaration(self):
+        text = ('void Run()\n{\n    auto clear = [](int n, Item* it, Item* last) {\n        for (; it != last; ++it) {\n'
+                '            if (it) Release(it);\n        }\n    };\n}\n')
+        self.assertEqual(len(rules.refusals(self.NAME, text)), 1)
+        self.assertEqual(rules.refusals(self.NAME, text.replace('Item*', 'Index')), [])
+
     def test_an_integer_of_the_same_name_elsewhere_does_not_hide_a_pointer(self):
         other = 'void Count(int it)\n{\n    Use(it);\n}\n'
         loop = self.loop('Item* it = first; it != last; ++it', 'if (it) Release(it);')

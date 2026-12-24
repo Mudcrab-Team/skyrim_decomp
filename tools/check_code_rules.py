@@ -495,18 +495,65 @@ STEP = re.compile(r'(?:\+\+\s*(\w+)|(\w+)\s*(?:\+\+|\+=))')
 INTEGER = r'(?:int|unsigned|short|long|char|size_t|ptrdiff_t|u?int\d+_t|DWORD|WORD|BYTE)'
 
 
+QUALIFIER = r'(?:const|volatile|static|register|unsigned|signed|struct|class|typename)'
+
+
+def in_lambda_parameters(code, pos):
+    """Whether `pos`, a `(` or a `,`, belongs to the parameter list of a lambda."""
+    depth = 0
+    for i in range(pos, -1, -1):
+        if code[i] == ')':
+            depth += 1
+        elif code[i] == '(':
+            if not depth:
+                closed = closing_paren(code, i)
+                return code[:i].rstrip().endswith(']') and closed > 0 and bool(
+                    re.match(r'\s*(?:mutable\b\s*|noexcept\b\s*)*(?:->[^;{}()]*)?\{', code[closed:]))
+            depth -= 1
+        elif code[i] in ';{}':
+            return False
+    return False
+
+
+def first_declarator(text):
+    """`text` up to its first comma outside brackets: `= first` of `= first, last = end`."""
+    depth = 0
+    for i, c in enumerate(text):
+        if c in '([{':
+            depth += 1
+        elif c in ')]}':
+            depth -= 1
+        if depth < 0 or c == ',' and not depth:
+            return text[:i]
+    return text
+
+
 def declared_type(code, start, body, end, name):
     """(type, whether it is a pointer, initialiser) of the nearest declaration of `name` in code[start:end], or None.
     A function's parameters lie before `body`, the offset of its `{`."""
     found = None
-    for m in re.finditer(rf'(for\s*\(|[;{{}}(,])\s*(?:(?:const|static|register|unsigned|signed|struct|class|typename)\s+)*([\w:]+(?:\s*<[^;{{}}()]*>(?:::\w+)*)?)'
-                         rf'(\s*(?:\*\s*|const\b\s*|&\s*)+|\s+){name}\b\s*(?==(?!=)|[;,){{:])(?=([^;]*))', code[start:end]):
+    for m in re.finditer(rf'(for\s*\(|[;{{}}(,])\s*(?:{QUALIFIER}\s+)*([\w:]+(?:\s*<[^;{{}}()]*>(?:::\w+)*)?)'
+                         rf'(\s*(?:\*\s*|const\b\s*|&\s*)+|\s+){name}\b\s*(?==(?!=)|[;,){{:])(?=([^;]*))'
+                         rf'|,\s*\*\s*{name}\s*=(?!=)', code[start:end]):
         opener, kind, pointer, value = m.groups()
+        if opener is None:  # `Item* last = end, *it = first`
+            found = '', True, ''
+            continue
         # `Use(count * i)` inside a body is an argument, not a declaration.
         if kind not in ('return', 'delete', 'new', 'else', 'case', 'goto', 'throw') and (
-                opener not in '(,' or start + m.start() < body):
-            found = kind, '*' in pointer, value
+                opener not in '(,' or start + m.start() < body or in_lambda_parameters(code, start + m.start())):
+            found = kind, '*' in pointer, first_declarator(value)
     return found
+
+
+def pointer_value(value):
+    """Whether an `auto` initialiser is a pointer or iterator by its own text."""
+    cast = re.match(r'(?:static|reinterpret|const)_cast\s*<[^()]*\*\s*(?:const\s*)?>\s*\(', value)
+    if cast:
+        return closing_paren(value, cast.end() - 1) == len(value)
+    # The type of `range->first` is in a header, but the member's name says it starts a range.
+    return bool(re.fullmatch(r'&(?:[^-]|->)*|(?:.*(?:->|\.))\s*(?:m_)?(?:begin|first)\d*'
+                             r'|(?:.*(?:->|\.|::))?\s*(?:begin|data)\s*\([^()]*\)', value, re.S))
 
 
 def loop_body(code, start):
@@ -539,16 +586,19 @@ def steps_a_pointer(unit, pos, end, name):
             if re.fullmatch(rf'(?:std::)?{INTEGER}', kind):
                 return False
         used = re.escape(name)
-        if re.search(rf'\b{used}\s*(?:->|\[)|(?:^|[=(,;{{}}!&|?:<>+\-]|\breturn\b)\s*\*\s*{used}\b|\bnew\s*\(\s*{used}\s*\)',
+        # `mesh->index[n]` and `entry.index->next` say nothing about a local `index`.
+        if re.search(rf'(?<!\.)(?<!->)(?<!::)\b{used}\s*(?:->|\[)|(?:^|[=(,;{{}}!&|?:<>+\-]|\breturn\b)\s*\*\s*{used}\b|\bnew\s*\(\s*{used}\s*\)',
                      loop_body(code, end)):
             return True
         if declared is None or kind != 'auto':
             return False
-        # The type of `range->first` is in a header, but the member's name says it starts a range.
-        if re.fullmatch(r'=\s*[^;]*(?:->|\.)\s*(?:m_)?(?:begin|first)\d*(?:\(\s*\))?\s*', value):
+        braced = re.fullmatch(r'\{(.*)\}\s*', value, re.S)
+        value = (braced.group(1) if braced else value.lstrip('=')).strip()
+        value = re.sub(r'\s*\+\s*\w+$', '', value)  # `first + 1` is what `first` is
+        if pointer_value(value):
             return True
         # `auto it = first` is what `first` is.
-        source = re.fullmatch(r'=\s*(\w+)\s*', value)
+        source = re.fullmatch(r'(\w+)', value)
         if source is None:
             return False
         name = source.group(1)
