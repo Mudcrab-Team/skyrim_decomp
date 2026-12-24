@@ -1095,7 +1095,7 @@ def licence_problems(name, text, header):
         m = COMMUNITY_LABEL.match(text, opening.start())
         if not m:
             problems.append(f'{where}: a COMMUNITY( label is not "COMMUNITY(<owner>/<repo>@<rev>, <licence>)" '
-                            '(upper case, lower-case hex revision, one licence word)')
+                            '(upper case, a lower-case hex revision or r<number> for tu-testbed/gameswf, one licence word)')
             continue
         repo, _, licence = m.groups()
         listed = known.get(repo.casefold())
