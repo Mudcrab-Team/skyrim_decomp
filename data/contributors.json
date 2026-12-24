@@ -232,8 +232,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 2203,
-      "matched_bytes": 112100
+      "verified_matches": 2206,
+      "matched_bytes": 112557
     },
     "sensei-backseater": {
       "handle": "sensei-backseater",
@@ -313,8 +313,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 1948,
-      "matched_bytes": 213945
+      "verified_matches": 1981,
+      "matched_bytes": 217464
     },
     "v-macrev": {
       "handle": "v-macrev",
@@ -376,8 +376,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 4629,
-      "matched_bytes": 637490
+      "verified_matches": 4737,
+      "matched_bytes": 653629
     }
   }
 }
