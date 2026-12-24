@@ -42,6 +42,7 @@ struct BSTArrayAllocatorFunctor_11c4740 : Allocatorce09f0
     {}
     // Not reconstructed here; guess: gets memory for the given number of items.
     bool Allocate(std::uint32_t count, std::uint32_t itemSize) override;
+    // inline: part of the constructor BSTArray_11c4740, which destroys this base when a later step throws.
     // Releases nothing of its own.
     virtual ~BSTArrayAllocatorFunctor_11c4740()
     {}
@@ -72,6 +73,7 @@ class BSScrapArrayAllocator_11c4740
     // Starts with no storage.
     BSScrapArrayAllocator_11c4740() : pScrapHeap(nullptr), pBuffer(nullptr), uiAllocSize(0)
     {}
+    // inline: part of the constructor BSTArray_11c4740, which destroys this base when a later step throws.
     // Releases nothing of its own.
     ~BSScrapArrayAllocator_11c4740()
     {}
