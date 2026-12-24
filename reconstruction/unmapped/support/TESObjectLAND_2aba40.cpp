@@ -1,5 +1,5 @@
-// Source exposure: mixed (names and declarations from momusdigital/f4_decomp@ac7151ed, a sibling decompilation; the pinned image listing; skyrim_shared/world/TESObjectLAND.h, labelled there).
-// SPDX-License-Identifier: CC0-1.0
+// Source exposure: mixed (names and declarations from momusdigital/f4_decomp@ac7151ed, a sibling decompilation; community declarations; the pinned image listing; skyrim_shared/world/TESObjectLAND.h, labelled there).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x2aba40 TESObjectLAND::AddTexturePercentAll
