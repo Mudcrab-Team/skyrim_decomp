@@ -56,7 +56,9 @@ gets the status it waited on back in its sticky and starts again.
 PRs are processed oldest first by PR number so no backlog item starves behind newer pushes.
 A bot under the service pins each new `origin/main` by itself. To keep a hand-deployed revision that is not on
 `origin/main` yet, set `SR_BOT_WATCH_MAIN=0` in the service's `extra_env`; remove it to follow `main` again.
-The assignment lapses after 24 hours without activity from its holder. A sticky edit, a bot
+An hourly GitHub job removes an assignment after 6 hours without activity from its holder, by hand or by a bot, so a bot
+that was switched off holds no PR (`tools/pr_claims.py remove-idle`). If that job does not run, the assignment still
+lapses after 24 hours and another bot may take it over. A sticky edit, a bot
 review run or a bot branch push renews it. GitHub reviews and visible push activity count too.
 GitHub can delay ordinary push events, so use `claim N` to renew immediately after a manual push.
 A takeover after lapse leaves a note in the single bot sticky.
