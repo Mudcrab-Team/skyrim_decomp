@@ -614,10 +614,17 @@ class SelfTestCommandTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             signing = Path(tmp) / 'gitconfig'  # as on a host whose operator signs commits
             signing.write_text('[commit]\n\tgpgsign = true\n[gpg]\n\tprogram = no-such-program\n')
-            with mock.patch.dict('os.environ', {'SR_BOT_LOGIN': 'somebody-else', 'GIT_CONFIG_GLOBAL': str(signing)}):
+            host = {'SR_BOT_LOGIN': 'somebody-else', 'GIT_CONFIG_GLOBAL': str(signing), 'PYTHONSAFEPATH': '1',
+                    'GH_TOKEN': 'made-up', 'GITHUB_TOKEN': 'made-up'}
+            with mock.patch.dict('os.environ', host), \
+                    mock.patch.object(pr_bot.subprocess, 'run', wraps=subprocess.run) as run:
                 self.assertIsNone(pr_bot.self_test())
+            self.assertFalse({'SR_BOT_LOGIN', 'GH_TOKEN', 'GITHUB_TOKEN'} & set(run.call_args.kwargs['env']))
         with mock.patch.object(pr_bot, 'SELF_TEST', 'test_pr_bot_replay.NoSuchTest'):
-            self.assertIn('FAILED', pr_bot.self_test())
+            err = io.StringIO()
+            with contextlib.redirect_stderr(err):
+                self.assertIn('FAILED', pr_bot.self_test())
+            self.assertIn('NoSuchTest', err.getvalue())
 
 
 class ConcurrentPrTests(Replay):

@@ -9887,10 +9887,12 @@ def self_test():
     """Run a made-up PR from intake to merge with this checkout's code; None when it passes, else what went wrong.
 
     Everything outside the bot is a script there, so it needs no open PR, network, compiler or reviewer. That makes
-    it the check for a repository that has no PRs yet. The bot's own settings and the host's Git
-    settings are left out: a host that signs its commits has no key for the made-up author.
+    it the check for a repository that has no PRs yet. The bot's own settings, its GitHub token and
+    the host's Git settings are left out: this is unverified code, and a host that signs its commits has no key for the
+    made-up author. PYTHONSAFEPATH would hide the test module.
     """
-    env = {name: value for name, value in os.environ.items() if not name.upper().startswith(('SR_', 'GIT_'))}
+    env = {name: value for name, value in os.environ.items()
+           if not name.upper().startswith(('SR_', 'GIT_', 'GH_', 'GITHUB_', 'PYTHONSAFEPATH'))}
     env.update(GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM='1')
     try:
         done = subprocess.run([sys.executable, '-m', 'unittest', SELF_TEST], cwd=ROOT / 'tests', env=env, capture_output=True,
@@ -9898,6 +9900,7 @@ def self_test():
     except subprocess.TimeoutExpired:
         return f'no result after {SELF_TEST_TIMEOUT} s'
     if done.returncode:
+        print(done.stderr[-3000:], file=sys.stderr, flush=True)  # the traceback, for the operator's log
         return (done.stderr.strip().splitlines() or [f'exit {done.returncode}'])[-1][:200]
     return None
 
