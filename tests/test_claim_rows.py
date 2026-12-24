@@ -71,12 +71,36 @@ class OnDemandSelectionTests(unittest.TestCase):
         got, _ = offers.select_on_demand(table, set(), list(table))
         self.assertEqual(len(got), offers.ON_DEMAND_MAX)
 
+    def test_one_run_covers_the_largest_pr(self):
+        # The bot asks once per head, so a smaller cap would leave the rest of a full-size PR without rows.
+        self.assertGreaterEqual(offers.ON_DEMAND_MAX, pr_bot.MAX_FUNCTIONS)
+
+    def test_extra_rvas_are_read_from_lists_and_repeated_flags(self):
+        seen = []
+
+        def collect(*args):
+            seen.append(args[7])
+            raise ValueError('stop here')
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(offers.contrib, 'Ctx'), \
+                mock.patch.object(offers, 'collect', collect):
+            image = Path(tmp) / 'image'
+            image.write_bytes(b'x')
+            for extra in ([], ['--extra-rva', '0x2000,0x2100', '--extra-rva', '0x2200']):
+                with self.assertRaisesRegex(ValueError, 'stop here'):
+                    offers.main(['--image', str(image), '--function-table', str(image), *extra])
+        self.assertEqual(seen, [[], [0x2000, 0x2100, 0x2200]])
+
     def test_the_cap_never_cuts_rows_already_published(self):
         table = {0x2000 + 0x10 * i: row() for i in range(offers.ON_DEMAND_MAX + 30)}
         retained = sorted(table)[-40:]  # the highest RVAs are what an RVA-ordered cut drops first
         got, _ = offers.select_on_demand(table, set(), sorted(table)[:10], retained=retained)
         self.assertTrue(set(retained) <= set(got))
         self.assertEqual(len(got), 50)
+
+    def test_a_pr_header_cannot_bring_back_a_false_start(self):
+        rva = max(offers.NOT_A_START)
+        table = {rva: dict(rva=rva, kind='ordinary', size=6, v2={'verdict': 'supported'})}
+        self.assertEqual(offers.select_on_demand(table, {}, [rva]), ([], {rva: 'not-a-function-start'}))
 
     def test_a_published_size_stays_unless_the_run_names_the_function(self):
         published, pdata = {0x2000: 81, 0x2100: 40, 0x2200: 50}, {0x2300: 60, 0x2100: 99}
@@ -97,7 +121,7 @@ class OnDemandSelectionTests(unittest.TestCase):
         select = lambda metadata, known, extra, kept: (set(kept) & set(metadata), {})
         with tempfile.TemporaryDirectory() as tmp, \
                 mock.patch.multiple(offers.contrib, candidates=mock.Mock(return_value=[]),
-                                    inventory=mock.Mock(return_value={'functions': []}),
+                                    inventory=mock.Mock(return_value={'functions': [{'rva': 0x2300}]}),
                                     target_manifest=mock.Mock(return_value=dict(build_id='b', image_sha256=offers.hashes.digest(b'x')))), \
                 mock.patch.multiple(offers, PeImage=mock.Mock(return_value=mock.Mock(runtime_functions=lambda: [])),
                                     plan_window=mock.Mock(return_value=({}, [], 0)), select_on_demand=select,
@@ -105,8 +129,14 @@ class OnDemandSelectionTests(unittest.TestCase):
                                     retained_on_demand=mock.Mock(return_value={0x2000, false_start})):
             path = Path(tmp) / 'table.jsonl'
             path.write_text('\n'.join(map(json.dumps, table)), encoding='utf-8')
+            (Path(tmp) / 'data').mkdir()
+            (Path(tmp) / offers.REVIEWED).write_text(json.dumps(
+                {'build_id': 'b', 'functions': [{'rva': '0x2200', 'size': 9}, {'rva': '0x2100', 'size': 12}, {'rva': '0x2300', 'size': 7}]}), encoding='utf-8')
             rows = offers.collect(tmp, b'x', path, [claim])[0]['functions']
-            self.assertEqual([(r['rva'], r.get('on_demand')) for r in rows], [(0x2000, True), (0x2100, None)])
+            # A reviewed boundary is offered although the table does not have the function, and its size wins over the
+            # table's. One that has been recorded (0x2300) is not offered again.
+            self.assertEqual(rows.pop(), dict(rva=0x2200, size=9, extent_source='reviewed-boundary', on_demand=True))
+            self.assertEqual([(r['rva'], r['size'], r.get('on_demand')) for r in rows], [(0x2000, 20, True), (0x2100, 12, True)])
             with self.assertRaisesRegex(ValueError, 'no offered function: 0x9000'):
                 offers.collect(tmp, b'x', path, [claim], resize=[0x9000])
 
@@ -165,6 +195,14 @@ class BotRowsTests(unittest.TestCase):
         self.assertIsNotNone(self.state.get('rows_at'))
         self.assertEqual(self.bot.dropped_claims(self.files), [])
         self.assertEqual(self.bot.units(self.files), {f'{self.UNIT}.cpp': [0x1000, 0x1100]})
+
+    def test_a_full_size_pr_gets_every_row_in_one_publication(self):
+        rvas = [0x6000 + 0x10 * i for i in range(pr_bot.MAX_FUNCTIONS)]
+        (self.bot.tree / f'{self.UNIT}.h').write_text(''.join(f'// {r:#x} U::f{r:x}\n' for r in rvas) + '#pragma once\n')
+        self.table = {r: row() for r in rvas}
+        self.ensure()
+        self.assertEqual([c for c in self.calls if c[0] == 'regenerate'], [('regenerate', rvas)])
+        self.assertEqual(self.bot.dropped_claims(self.files), [])
 
     def test_publication_happens_once_per_head(self):
         self.ensure()
