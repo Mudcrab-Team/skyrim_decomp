@@ -37,6 +37,15 @@
       "verified_matches": 7002,
       "matched_bytes": 397312
     },
+    "bencorbin91": {
+      "handle": "bencorbin91",
+      "false_claims": 0,
+      "strikes": 0,
+      "auto_merge_eligible": true,
+      "label": null,
+      "verified_matches": 148,
+      "matched_bytes": 5642
+    },
     "brekembe": {
       "handle": "brekembe",
       "false_claims": 0,
@@ -61,8 +70,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 314,
-      "matched_bytes": 41768
+      "verified_matches": 503,
+      "matched_bytes": 55021
     },
     "computergiraffics": {
       "handle": "computergiraffics",
@@ -70,8 +79,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 648,
-      "matched_bytes": 117797
+      "verified_matches": 690,
+      "matched_bytes": 125384
     },
     "david581": {
       "handle": "david581",
@@ -160,8 +169,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 1035,
-      "matched_bytes": 129688
+      "verified_matches": 1034,
+      "matched_bytes": 129593
     },
     "paultony7": {
       "handle": "paultony7",
@@ -232,8 +241,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 2194,
-      "matched_bytes": 110637
+      "verified_matches": 2206,
+      "matched_bytes": 112557
     },
     "sensei-backseater": {
       "handle": "sensei-backseater",
@@ -268,8 +277,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 30352,
-      "matched_bytes": 1529405
+      "verified_matches": 30626,
+      "matched_bytes": 1543590
     },
     "struggle387": {
       "handle": "struggle387",
@@ -313,8 +322,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 1367,
-      "matched_bytes": 186123
+      "verified_matches": 1981,
+      "matched_bytes": 217464
     },
     "v-macrev": {
       "handle": "v-macrev",
@@ -376,8 +385,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 4629,
-      "matched_bytes": 637490
+      "verified_matches": 4737,
+      "matched_bytes": 653629
     }
   }
 }
