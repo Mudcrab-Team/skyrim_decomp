@@ -75,7 +75,8 @@ struct HandleTableEntry
 static_assert(sizeof(HandleTableEntry) == 0x10, "HandleTableEntry size");
 static_assert(offsetof(HandleTableEntry, ptr) == 0x8, "HandleTableEntry::ptr offset");
 
-extern std::uint32_t g_freeListHead;
+// volatile: shared free-list head read and updated under lock across threads
+extern volatile std::uint32_t g_freeListHead;
 // volatile: shared free-list tail read and updated under lock across threads
 extern volatile std::uint32_t g_freeListTail;
 extern BSReadWriteLock g_handleLock;
