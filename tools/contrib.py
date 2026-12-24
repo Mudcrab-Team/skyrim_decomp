@@ -834,6 +834,7 @@ def compile_unit(ctx, root, compiled, recipe_rel, out_dir, tool):
     """Compile one unit with the recipe's flags and the build-path checks of the verifier
     (tools/verifier/unit_build.py): cleared environment, /showIncludes equal to the closure."""
     import unit_build
+    from object_shape import object_problem
     from source_digest import include_closure, recipe_flag_problem
     # The compiler reports opened files from the real working directory, so compare against that.
     from digest_v2 import tu_digest
@@ -898,6 +899,13 @@ def compile_unit(ctx, root, compiled, recipe_rel, out_dir, tool):
         errors = [line.strip() for line in rest if re.search(r'\berror [A-Z]+\d+', line)][:8]
         raise Stop(COMPILE, 'compile failed', 'fix the errors and run compare again',
                    errors=errors, log=str(out_dir / 'compile.log'))
+    problem = object_problem(obj.read_bytes())
+    if problem:
+        obj.unlink()
+        raise Stop(COMPILE, f'the compiled object has {problem}',
+                   'write the code without section attributes, pragmas or linker settings, and without headers that '
+                   'add libraries; if it has none, open an issue',
+                   object_problem=problem)
     if flavour == 'native' or (flavour == 'override' and ctx.windows):
         repo_files, tool_count, outside = classify_windows(opened, root, roots)
     else:
@@ -1008,31 +1016,10 @@ def add_funclet_references(image_bytes, rva, refs, names, img=None):
     return None
 
 
-def switch_table_offset(image_bytes, code, rva, stopped):
-    """Offset of the first switch table in the function's own range, or None.
-
-    MSVC puts the tables after the code, and the recorded range can hold them. `stopped` is where decoding
-    failed. A table is what an image-base-relative operand of an instruction before it names, inside the
-    range, when it starts with a run of addresses in the range (`export_pack.tables_in_range`).
-    """
-    import export_pack
-    import imagemodel
-    img = export_pack.ImageFacts(blob=image_bytes)
-    end = rva + len(code)
-    fields = imagemodel.field_records(code, rva, len(code), img.pe.image_base, end, table_start=stopped)[0]
-    first = None
-    for offset, _width, kind, _tail, target in fields:
-        if first is not None and offset >= first:
-            break  # table data that happened to decode
-        if (kind == 'ADDR32NB' and rva + offset < target < end and target - rva <= stopped
-                and export_pack.tables_in_range(img, rva, end, {target})):
-            first = min(target - rva, first if first is not None else target - rva)
-    return first
-
-
 def build_pack(image_bytes, rva, size, identity, names):
     """Pack of one function from the image: its bytes, instruction boundaries and the targets of its
     calls, jumps and rip-relative references with any public name. Private (game-derived)."""
+    from bind import switch_table_offset
     from pecoff import PeImage
     import x64
     image = PeImage(image_bytes)
@@ -1049,7 +1036,7 @@ def build_pack(image_bytes, rva, size, identity, names):
                 stopped += decoded[stopped].length
         except x64.DecodeError:
             pass
-        table = switch_table_offset(image_bytes, code, rva, stopped)
+        table = switch_table_offset(code, rva, image.image_base)
         if table == stopped or table in decoded:  # never inside an instruction
             insns = [(off, ins) for off, ins in decoded.items() if off < table]
             note = f'instructions end at the switch table at +0x{table:x}'
@@ -2307,7 +2294,9 @@ def cmd_setup(ctx, args):
         import contrib_decompiler
         decompiler = contrib_decompiler.recommended_setup(ctx, args.no_install)
         detail = (decompiler.get('reason', f'decompiler {decompiler["state"]}; see the private decompiler logs')
-                  + f'; run {ctx.cli} --yes setup later to retry'
+                  + '; you can match without it: `start` still gives the machine code ('
+                  + ('listing.txt' if find_objdump(ctx) else 'bytes.txt; install LLVM for the readable listing.txt')
+                  + f') and `compare` checks your draft; run {ctx.cli} --yes setup later to retry the decompiler'
                   if decompiler['state'] in ('skipped', 'failed') else
                   f'private background analysis; rerun {ctx.cli} setup --no-self-test for progress')
         step('decompiler', decompiler['state'], detail)
@@ -3656,7 +3645,7 @@ def compare_with_local_dir(ctx, task_file, built, exe, report_path, diagnostics)
     unchanged; contributors with an override use the same engine and report validator here.
     """
     import compare_internal
-    import compare_signed
+    import compare_lambda
     import literal_content
     import verify_function
     from pecoff import Reject
@@ -3671,7 +3660,7 @@ def compare_with_local_dir(ctx, task_file, built, exe, report_path, diagnostics)
     try:
         object_blob, image_blob, symbols_blob = built['object'].read_bytes(), Path(exe).read_bytes(), symbols.read_bytes()
         # The internal comparator has the ordinary engines' signature; it is the one that accepts a static helper.
-        engine = compare_internal if 'internal_identity' in task else compare_signed.select(task, object_blob)
+        engine = compare_internal if 'internal_identity' in task else compare_lambda.select(task, object_blob)
         report = engine.compare(
             task, json.loads(manifest.read_text()), recipe.read_bytes(),
             json.loads(built['build_record'].read_text()), object_blob,
@@ -4091,7 +4080,7 @@ def _run_compare(ctx, ident, root, retry, quiet, draft_rva, timer):
         internal = 'internal_identity' in (report.get('function') or {})
         symbol = (report.get('function') or {}).get('symbol') if internal else fn['symbol']
         results.append({'rva': f'0x{rva:x}', 'name': fn.get('community_name'), 'result': report.get('result'),
-                        'reason': report.get('reason'), 'detail': verify_function.mask(str(report.get('detail'))),
+                        'reason': report.get('reason'), 'detail': verify_function.shown_detail(report),
                         'hint': verify_function.HINTS.get(report.get('reason') or '', ''),
                         'first_mismatch': f'+0x{m.group(1)}' if m else None,
                         'candidate_size': candidate_size(built['object'], symbol, internal), 'target_size': fn['size'],
@@ -4627,6 +4616,21 @@ def submit_preflight(ctx, push, internal=False):
                 blockers=blockers, actions=actions)
 
 
+def compact_origin(origin):
+    """The origin findings with repeats (one helper in several units) once and the trivial ones (one-statement
+    accessors) as one line of counts per source."""
+    trivial = [x for x in origin if '(trivial, same as community' in x]
+    listed = set(trivial)
+    kept = [x for x in dict.fromkeys(origin) if x not in listed]
+    if not trivial:
+        return kept
+    sources = Counter(x.partition(' ~ ')[2].partition(' ')[0] for x in trivial)
+    return kept + [
+        f'{len(trivial)} trivial bodies, same as community, not listed because the description would be too long '
+        f'(`python tools/check_origin.py <unit files>` lists them): '
+        + ', '.join(f'{source} {n}' for source, n in sources.most_common())]
+
+
 def pr_body(ctx, task, summary, args, labels, origin, claim_numbers=()):
     template = (ctx.repo / '.github/PULL_REQUEST_TEMPLATE/function.md').read_text()
     summaries = summary if isinstance(summary, list) else [summary]
@@ -4684,6 +4688,9 @@ def pr_body(ctx, task, summary, args, labels, origin, claim_numbers=()):
         # GitHub refuses a description over 65,536 characters; a bulk PR keeps the counts and the holds list.
         return pr_body(ctx, task, summary, argparse.Namespace(**dict(vars(args), compact_body=True)), labels, origin,
                        claim_numbers)
+    if len(template) >= batch_claims.BODY_LIMIT and compact_origin(origin) != origin:
+        # The bot runs the origin check itself; a trivial body needs no declaration, so its line is the first to go.
+        return pr_body(ctx, task, summary, args, labels, compact_origin(origin), claim_numbers)
     return template
 
 
@@ -4922,6 +4929,16 @@ def cmd_submit(ctx, args):
     if len(body) >= batch_claims.BODY_LIMIT:
         blockers.append(f'the PR description is {len(body)} characters even without the per-function table, over the '
                         f'{batch_claims.BODY_LIMIT} allowed; fix: resolve the label and origin findings it lists')
+    from contrib_publication import PR_FUNCTIONS, PR_FUNCTIONS_FROM_PR
+    count = over = sum(len(t_['functions']) for _d, t_ in picked)
+    if count > PR_FUNCTIONS and len({t_['compiled'] for _d, t_ in picked}) == 1:
+        # As in Bot.check_size: in a PR of one unit only functions new to that unit count.
+        shown = [ctx.run(['git', 'show', f'{base}:{name}'], cwd=ctx.repo, capture_output=True) for name in unit]
+        old = rva_headers.claimed_rvas([s.stdout.decode('utf-8', 'replace') for s in shown if s.returncode == 0])
+        over = len({int(f['rva'], 16) for _d, t_ in picked for f in t_['functions']} - old)
+    if over > PR_FUNCTIONS:
+        blockers.append(f'{over} functions, over the limit of {PR_FUNCTIONS} per PR; submit them in several PRs. A PR '
+                        f'below #{PR_FUNCTIONS_FROM_PR} keeps the old limit: update it with git push')
     title = submission_title(summary['functions'], getattr(args, 'title', None))
     (tdir / 'pr-body.md').write_text(submission_body(body), encoding='utf-8')
     for w in warnings:
@@ -4941,7 +4958,6 @@ def cmd_submit(ctx, args):
     ctx.say(data['ci_hash']['advice'])
     ctx.say('A local pass is not acceptance: the project re-runs the comparison on two of its own hosts and a '
             'Reviewer checks the source before the function is recorded as matched.')
-    count = sum(len(t_['functions']) for _d, t_ in picked)
     if count < SMALL_PR_FUNCTIONS:
         ctx.say(f'Hint: this PR has {count} function(s). Bigger is welcome: 50 to 200 per PR, one PR per family. '
                 "Don't do it all in one go: split a family into batches of 10-15 and give each to a subagent "
@@ -5591,6 +5607,8 @@ def parser():
     s.add_argument('--model', metavar='ID', help='exact model ID to verify against the subagent’s report')
     s.add_argument('--json', action='store_true', default=argparse.SUPPRESS, help='one JSON object on stdout')
     s = sub.add_parser('setup')
+    # The hints of doctor and setup say `setup --yes`; without a default here, a --yes before setup stays set.
+    s.add_argument('--yes', action='store_true', default=argparse.SUPPRESS, help='agree to package installs (never to a licence)')
     s.add_argument('--decompiler', action=argparse.BooleanOptionalAction, default=True,
                    help='recommended private Ghidra view (default on; --no-decompiler skips it)')
     s.add_argument('--exe')
