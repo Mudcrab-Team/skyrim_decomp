@@ -1002,8 +1002,9 @@ def branch_url(owner, name):
     return f'https://github.com/{owner}/{name}.git'
 
 AUTOFIX_COMMENT = ('The bot fixed mechanical problems in your units and pushed one commit to your branch '
-                   '(your authorship is credited in it): {what}. The new head is checked from the start; nothing '
-                   'is needed from you.')
+                   '(your authorship is credited in it): {what}. The new head is checked from the start; {needed}.')
+AUTOFIX_KEEPS_REVIEW = 'your self-review carries over and nothing is needed from you'
+AUTOFIX_NEEDS_REVIEW = 'this changed code, so please check the commit and post a new self-review for the new head'
 AUTOFIX_WHAT = {'header': 'a unit header over the line budget was trimmed (free-text lines only; labels and '
                           'provenance lines are untouched)',
                 'spdx': 'the one-line CommonLibSSE-NG licence notice was added',
@@ -4034,6 +4035,33 @@ class Bot:
                              f'repos/{REPOSITORY}/issues/{pr["number"]}/comments?per_page=100', timeout=30)
         return [row for page in pages for row in page]
 
+    def is_mechanical_fix(self, parent, commit):
+        """True when `commit` is exactly the header trim or licence line this bot itself makes on `parent`.
+
+        The repair is made again from the parent's text and must give the commit's bytes, so any operator's bot
+        recognizes another's commit and no other edit passes. Restoring an accepted function changes code and never
+        qualifies."""
+        diff = self.run(['git', 'diff', '--raw', '--no-renames', '--no-abbrev', '-z', parent, commit, '--',
+                         *self.REVIEWED_PATHS], check=False)
+        fields = diff.stdout.decode('utf-8', 'surrogateescape').split('\0')[:-1]
+        if diff.returncode or not fields:
+            return False
+        for meta, name in zip(fields[::2], fields[1::2]):
+            old_mode, new_mode, old_blob, new_blob, status = meta.lstrip(':').split()
+            if (status != 'M' or old_mode != new_mode or not name.startswith(SCOPE_PREFIX)
+                    or not name.endswith(('.h', '.cpp'))):
+                return False
+            old, new = (self.run(['git', 'cat-file', 'blob', blob], check=False) for blob in (old_blob, new_blob))
+            if old.returncode or new.returncode:
+                return False
+            try:
+                fixed, _ = pr_autofix.fix_unit(name, old.stdout.decode('utf-8'))
+            except ValueError:
+                return False
+            if fixed.encode('utf-8') != new.stdout:
+                return False
+        return True
+
     def self_review_authors(self, pr):
         return self.maintainers | {pr_claims.login(pr.get('author'))}
 
@@ -4068,7 +4096,8 @@ class Bot:
                         continue
                     if len(parents) not in (1, 2):
                         return False
-                    if len(parents) == 1 and self.is_small_fix(number, parents[0], commit):
+                    if len(parents) == 1 and (self.is_small_fix(number, parents[0], commit)
+                                              or self.is_mechanical_fix(parents[0], commit)):
                         continue
                     # otherwise the commit's own change against its first parent, as before
                     changed = self.touched(parents[0], commit)
@@ -9127,7 +9156,10 @@ class Bot:
             # A repair must not add a lint finding the file did not already have; line numbers move, so compare text.
             before, after = findings(text), findings(new)
             path.write_text(text, encoding='utf-8', newline='')  # as it was: digests are over the bytes on disk
-            if after <= before:
+            # Nor a header problem: a header main already has is held to the rule only once it is edited.
+            header_before, header_after = (set(header_check.file_problems(name, source, main_text))
+                                           for source in (text, new))
+            if after <= before and header_after <= header_before:
                 edits[name] = (new, kinds)
         return edits
 
@@ -9164,7 +9196,9 @@ class Bot:
             return False
         kinds = sorted({k for _, ks in edits.values() for k in ks})
         state.set('autofix', dict(pushed=sha, files=sorted(edits), kinds=kinds))
-        self.say(number, sticky_body(head, AUTOFIX_COMMENT.format(what='; '.join(AUTOFIX_WHAT[k] for k in kinds))))
+        self.say(number, sticky_body(head, AUTOFIX_COMMENT.format(
+            what='; '.join(AUTOFIX_WHAT[k] for k in kinds),
+            needed=AUTOFIX_NEEDS_REVIEW if 'accepted' in kinds else AUTOFIX_KEEPS_REVIEW)))
         state.set('commented', True)
         return True
 
