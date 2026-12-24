@@ -4850,27 +4850,37 @@ def submit_task_blockers(ctx, tdir, task):
                         'fix: install the pinned compiler with setup and compare again')
     if task.get('contrib', {}).get('practice'):
         blockers.append('practice tasks re-do accepted functions and are not submitted')
-    blockers += hand_vtable_blockers(ctx, tdir, task)
     return blockers, summary
 
 
-def hand_vtable_blockers(ctx, tdir, task):
-    """The bot refuses a virtual table set up by hand before any review; say it here first, where the image is."""
+def hand_vtable_blockers(ctx, picked, base, files):
+    """The bot refuses a virtual table set up by hand before any review; say it here first, where the image is.
+
+    `picked` are the (folder, task) pairs of the submit and `files` its (status, name) rows. A check that cannot run
+    blocks nothing: the bot runs it again."""
     import vtable_check
     from source_digest import include_closure
+    out = []
     try:
-        symbols = json.loads((tdir / 'symbols.json').read_text())['symbols']
         info, _how = resolve_exe(ctx, target_manifest(ctx.repo))
         if info is None or info['status'] != 'ok':
             return []
-        names = vtable_check.hand_written(vtable_check.Image(Path(info['path']).read_bytes()), symbols)
-        if not names:
-            return []
-        texts = {name: (ctx.repo / name).read_text(errors='replace') for name in include_closure(ctx.repo, task['compiled'])}
+        image = vtable_check.Image(Path(info['path']).read_bytes())
+        fork = git(ctx, 'merge-base', base, 'HEAD', check=False) or base
+        changed = {name for status, name in files if status != 'D'}
+        gone = {name for status, name in files if status == 'D'}
+        for tdir, task in picked:
+            names = vtable_check.hand_written(image, json.loads((tdir / 'symbols.json').read_text())['symbols'])
+            if not names:
+                continue
+            texts = {name: (ctx.repo / name).read_text(errors='replace')
+                     for name in include_closure(ctx.repo, task['compiled']) if name in changed}
+            old = {name: git_blob(ctx, fork, name) for name in sorted(set(texts) | gone)}
+            out += vtable_check.findings(names, texts, {name: blob.decode('utf-8', 'replace')
+                                                        for name, blob in old.items() if blob is not None})
     except (OSError, ValueError, KeyError, struct.error):
-        return []  # the compare and digest blockers above already say what is missing
-    main = f'{upstream_remote(ctx)[0] or "origin"}/main'
-    return vtable_check.findings(names, texts, {name: git(ctx, 'show', f'{main}:{name}', check=False) for name in texts})
+        pass  # the compare and digest blockers already say what is missing
+    return list(dict.fromkeys(out))
 
 
 def submit_branch(ctx, allow_default=False):
@@ -4942,6 +4952,7 @@ def cmd_submit(ctx, args):
     details = {}
     problems = intake_problems(ctx, base, head=None, files=files, details=details)
     blockers += problems
+    blockers += hand_vtable_blockers(ctx, picked, base, files)
     labels, origin = details.get('label_findings', []), details.get('origin_findings', [])
     warnings += details.get('warnings', [])
     from contrib_validation import project_reconfirmation

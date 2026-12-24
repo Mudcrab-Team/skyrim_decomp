@@ -68,6 +68,9 @@ class ImageTests(unittest.TestCase):
 
 
 class FindingTests(unittest.TestCase):
+    def count(self, *lines):
+        return len(vtable_check.findings(['g_operations'], {UNIT[1]: '\n'.join(lines)}, {}))
+
     def test_a_new_use_counts_and_one_the_file_already_had_does_not(self):
         texts = {UNIT[0]: HEADER, UNIT[1]: SOURCE}
         self.assertEqual(len(vtable_check.findings(['g_operations'], texts, {})), 1)
@@ -75,6 +78,23 @@ class FindingTests(unittest.TestCase):
         new_use = vtable_check.findings(['g_operations'], texts, {UNIT[0]: HEADER})
         self.assertEqual(len(new_use), 1)
         self.assertTrue(new_use[0].startswith(UNIT[1] + ': sets up'))
+
+    def test_every_form_of_a_store_counts(self):
+        for line in ('b->table = g_operations;', 'b->table = &g_operations[0];', 'b->table = (void*)g_operations;',
+                     'b->table = reinterpret_cast<const Table*>(g_operations);', 'B::B() : table(g_operations) {}',
+                     'B::B() : table{g_operations} {}', 'b->table = B::g_operations;'):
+            with self.subTest(line=line):
+                self.assertEqual(self.count(line), 1)
+
+    def test_what_is_no_store_does_not_count(self):
+        for line in ('extern const void* g_operations[];', 'extern Table g_operations;', '// g_operations is the table',
+                     'if (b->table == g_operations) f();', 'if (g_operations != b->table) f();',
+                     'b->g_operations = other;', 'auto f = g_operations[2];', 'say("g_operations");'):
+            with self.subTest(line=line):
+                self.assertEqual(self.count(line), 0)
+
+    def test_moved_code_is_not_new(self):
+        self.assertEqual(vtable_check.findings(['g_operations'], {UNIT[1]: SOURCE}, {'reconstruction/old/B.cpp': SOURCE}), [])
 
     def test_a_name_the_unit_does_not_use_or_only_contains_is_left_out(self):
         self.assertEqual(vtable_check.findings(['operations'], {UNIT[1]: SOURCE}, {}), [])
@@ -104,9 +124,10 @@ class BotTests(Tree):
         self.bot.run = lambda argv, **kw: subprocess.CompletedProcess(
             argv, 0 if argv[2] in self.base else 128, self.base.get(argv[2], '').encode(), b'')
 
-    def lines(self):
+    def lines(self, files=None):
         report = self.task / 'attempts/001/0x10/report.json'
-        return self.bot.hand_vtables(vtable_check.Image(image_bytes()), UNIT, [report, None], 'abc')
+        files = files or [{'filename': name, 'status': 'added'} for name in UNIT]
+        return self.bot.hand_vtables(vtable_check.Image(image_bytes()), UNIT, [report, None], 'abc', files)
 
     def test_a_table_the_pr_sets_up_by_hand_is_a_finding_whatever_its_name(self):
         lines = self.lines()
@@ -117,6 +138,19 @@ class BotTests(Tree):
     def test_a_table_that_was_there_at_the_base_is_not(self):
         self.base = {f'abc:{UNIT[0]}': HEADER, f'abc:{UNIT[1]}': SOURCE}
         self.assertEqual(self.lines(), [])
+
+    def test_a_file_the_pr_leaves_alone_and_a_renamed_one_are_not_its_findings(self):
+        self.assertEqual(self.lines([{'filename': UNIT[0], 'status': 'modified'}]), [])
+        self.base = {'abc:reconstruction/old/B.cpp': SOURCE}
+        renamed = {'filename': UNIT[1], 'status': 'renamed', 'previous_filename': 'reconstruction/old/B.cpp'}
+        self.assertEqual(self.lines([renamed]), [])
+        self.assertEqual(len(self.lines([{'filename': UNIT[1], 'status': 'added'}])), 1)
+
+    def test_a_task_without_its_symbol_map_is_named_in_the_log(self):
+        (self.task / 'symbols.json').unlink()
+        with mock.patch('sys.stderr', new_callable=io.StringIO) as log:
+            self.assertEqual(self.lines(), [])
+        self.assertIn('not checked for t-0', log.getvalue())
 
     def test_the_image_comes_from_the_verifier_config_or_the_service(self):
         with mock.patch.dict(os.environ, SR_TARGET_IMAGE=str(self.exe)):
@@ -135,24 +169,47 @@ class BotTests(Tree):
 
 
 class ContributorTests(Tree):
-    def blockers(self, info):
-        ctx = SimpleNamespace(repo=self.root)
-        with mock.patch.multiple(contrib, resolve_exe=lambda *_: (info, 'config'), target_manifest=lambda _repo: {},
-                                 upstream_remote=lambda _ctx: (None, None), git=lambda *_a, **_k: ''):
-            return contrib.hand_vtable_blockers(ctx, self.task, {'compiled': UNIT[1]})
+    def setUp(self):
+        super().setUp()
+        self.git('init', '-q', '-b', 'main')
+        self.git('commit', '-q', '--allow-empty', '-m', 'base')
+        self.ctx = SimpleNamespace(repo=self.root, run=subprocess.run)
+        self.info = {'status': 'ok', 'path': str(self.exe)}
+
+    def git(self, *args):
+        subprocess.run(['git', '-c', 'user.name=t', '-c', 'user.email=t@t', '-c', 'commit.gpgsign=false', *args],
+                       cwd=self.root, check=True, capture_output=True)
+
+    def blockers(self, base='main', files=None):
+        with mock.patch.multiple(contrib, resolve_exe=lambda *_: (self.info, 'config'), target_manifest=lambda _repo: {}):
+            return contrib.hand_vtable_blockers(self.ctx, [(self.task, {'compiled': UNIT[1]})], base,
+                                                files or [('M', name) for name in UNIT])
 
     def test_submit_names_the_table_before_the_pr_is_opened(self):
-        found = self.blockers({'status': 'ok', 'path': str(self.exe)})
+        found = self.blockers()
         self.assertEqual(len(found), 1)
         self.assertIn('fix: declare the class with its virtual functions', found[0])
 
+    def test_a_table_main_already_sets_up_does_not_stop_a_submit(self):
+        self.git('add', 'reconstruction')
+        self.git('commit', '-q', '-m', 'unit')
+        self.assertEqual(self.blockers(), [])
+        moved = self.root / 'reconstruction/a/C.cpp'
+        moved.write_text(SOURCE)
+        with mock.patch('source_digest.include_closure', return_value=['reconstruction/a/C.cpp']):
+            self.assertEqual(self.blockers(files=[('A', 'reconstruction/a/C.cpp'), ('D', UNIT[1])]), [])
+            self.assertEqual(len(self.blockers(files=[('A', 'reconstruction/a/C.cpp')])), 1)
+
     def test_submit_is_not_stopped_when_the_check_cannot_run(self):
-        self.assertEqual(self.blockers(None), [])
-        self.assertEqual(self.blockers({'status': 'wrong-build', 'path': str(self.exe)}), [])
+        good = self.info
+        for self.info in (None, {'status': 'wrong-build', 'path': str(self.exe)}):
+            self.assertEqual(self.blockers(), [])
+        self.info = good
         self.exe.write_bytes(b'no image')
-        self.assertEqual(self.blockers({'status': 'ok', 'path': str(self.exe)}), [])
+        self.assertEqual(self.blockers(), [])
+        self.exe.write_bytes(image_bytes())
         (self.task / 'symbols.json').unlink()
-        self.assertEqual(self.blockers({'status': 'ok', 'path': str(self.exe)}), [])
+        self.assertEqual(self.blockers(), [])
 
 
 if __name__ == '__main__':

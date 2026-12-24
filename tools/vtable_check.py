@@ -52,20 +52,38 @@ def identifier(symbol):
 def hand_written(image, symbols):
     """Sorted source names in a task's symbol map (`symbols.json`) that are hand-written virtual tables."""
     return sorted({identifier(symbol) for symbol, entry in symbols.items()
-                   if not symbol.startswith(COMPILER_TABLE) and isinstance(entry.get('rva'), int)
+                   if not symbol.startswith(COMPILER_TABLE) and isinstance(entry, dict) and isinstance(entry.get('rva'), int)
                    and image.is_virtual_table(entry['rva'])})
 
 
-def findings(names, texts, base_texts):
-    """One line for each hand-written table of `names` that a unit's files name more often than at the base.
+def stores(name, code):
+    """How often `code` (comments and literals blanked) uses the table `name` as a value to store.
 
-    Both arguments are {file: text}; a file missing at the base is new. A use the files already had is project debt,
-    while a new use of a table that an older header declares is this change's."""
+    Not counted: a declaration, a comparison, a read of one slot, and a member that has the same name."""
+    count = 0
+    for m in re.finditer(rf'\b{re.escape(name)}\b', code):
+        before, after = code[:m.start()].rstrip(), code[m.end():].lstrip()
+        statement = re.split(r'[;{}]', before)[-1]
+        if (before.endswith(('.', '->', '==', '!=')) or after.startswith(('==', '!='))
+                or re.search(r'\bextern\b', statement) and '=' not in statement
+                or after.startswith('[') and not before.endswith('&')):
+            continue
+        count += 1
+    return count
+
+
+def findings(names, texts, base_texts):
+    """One line for each hand-written table of `names` that the changed files store more often than at the base.
+
+    Both arguments are {file: text}. `texts` holds a unit's files that the change touches; `base_texts` holds those
+    files at the base and every file the change removed or renamed, so that moved code is not new."""
+    from check_code_rules import blank_comments_and_literals
+    code, old = ({file: blank_comments_and_literals(text)[0] for file, text in side.items()}
+                 for side in (texts, base_texts))
     out = []
     for name in names:
-        word = re.compile(rf'\b{re.escape(name)}\b')
-        added = [file for file, text in texts.items()
-                 if len(word.findall(text)) > len(word.findall(base_texts.get(file, '')))]
-        if added:
-            out.append(f'{added[0]}: ' + ADVICE.format(name=name))
+        now, then = ({file: stores(name, text) for file, text in side.items()} for side in (code, old))
+        if sum(now.values()) > sum(then.values()):
+            file = next(f for f in now if now[f] > then.get(f, 0))
+            out.append(f'{file}: ' + ADVICE.format(name=name))
     return out

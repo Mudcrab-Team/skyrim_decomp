@@ -157,7 +157,7 @@ CODEX_PAUSE = 1800  # seconds either reviewer is skipped after an account failur
 CLAUDE_RETRY_WAIT = 20  # seconds before the one retry of a Claude call that failed on a busy server
 ACCOUNT_FAILURE = re.compile(r'credit|quota|rate.?limit|usage limit|insufficient|billing|capacity|overloaded|'
                              r'too many requests|\b429\b|unauthorized|\b401\b|log(?:ged)?[ -]?in|sign(?:ed)?[ -]?in|'
-                             r'\bauth\b|authentication|token expired|not authenticated|hit your (?:(?!token)[\w.-]+ ){0,4}limit', re.I)
+                             r'\bauth\b|authentication|token expired|not authenticated|hit your (?:(?!token|context)[\w.-]+ ){0,4}limit', re.I)
 # The account failures that pass within seconds; a used-up limit or a missing sign-in does not.
 SERVER_BUSY = re.compile(r'overloaded|too many requests|\b(?:429|503|529)\b', re.I)
 CODEX_STDERR_TAIL = 5  # closing stderr lines searched for an account failure when codex printed no ERROR line
@@ -3071,6 +3071,7 @@ class Bot:
                             max_pr_files=os.environ.get('SR_MAX_PR_FILES', ''), hash_wait=1800, max_functions=MAX_FUNCTIONS),
                        **(config or {})}
         self.tree = self.work / 'tree'
+        self.base_texts = {}
         self.main_watch = MainWatch(self.fetch_main_red)
         self.clock = time.time
         self.progress_by_tag = {}  # tag -> Progress of the PR head being worked, shared by every slot
@@ -6688,20 +6689,30 @@ class Bot:
         print(f'{stamp()} precheck: hand-written virtual tables not checked: {why}', file=sys.stderr, flush=True)
         return None
 
-    def hand_vtables(self, image, closure, reports, base):
-        """Finding lines for the virtual tables a unit sets up by hand, from the symbols its compares verified."""
+    def hand_vtables(self, image, closure, reports, base, files):
+        """Finding lines for the virtual tables the PR's `files` set up by hand in one unit, from the symbols its
+        compares verified. Files the PR leaves alone are not read: what main holds is not the PR's."""
         names = set()
         for task in {Path(report).parents[3] for report in reports if report}:
             try:
                 names.update(vtable_check.hand_written(image, json.loads((task / 'symbols.json').read_text())['symbols']))
-            except (OSError, ValueError, KeyError):
-                continue
-        if not names:
+            except (OSError, ValueError, KeyError, struct.error) as exc:
+                print(f'{stamp()} precheck: hand-written virtual tables not checked for {task.name}: its symbols.json '
+                      f'cannot be read ({type(exc).__name__})', file=sys.stderr, flush=True)
+        changed = {f['filename'] for f in files if f.get('status') != 'removed'}
+        texts = {name: (self.tree / name).read_text(errors='replace') for name in closure if name in changed}
+        if not names or not texts:
             return []
-        texts = {name: (self.tree / name).read_text(errors='replace') for name in closure}
-        old = {name: self.run(['git', 'show', f'{base}:{name}'], check=False) for name in closure} if base else {}
-        return vtable_check.findings(sorted(names), texts, {name: shown.stdout.decode(errors='replace')
-                                                            for name, shown in old.items() if not shown.returncode})
+        moved = {f.get('previous_filename') or (f['filename'] if f.get('status') == 'removed' else None) for f in files}
+        old = {name: self.base_text(base, name) for name in sorted(set(texts) | moved - {None})} if base else {}
+        return vtable_check.findings(sorted(names), texts, {name: text for name, text in old.items() if text is not None})
+
+    def base_text(self, base, name):
+        """`name` as the commit `base` has it, or None; read once per run of the bot."""
+        if (base, name) not in self.base_texts:
+            shown = self.run(['git', 'show', f'{base}:{name}'], check=False)
+            self.base_texts[base, name] = None if shown.returncode else shown.stdout.decode(errors='replace')
+        return self.base_texts[base, name]
 
     def precheck(self, tag, files, units, functions, host1, host2, state, unchanged=frozenset()):
         """{rva: [line]} for functions that passed both hosts but that a program can refuse before a review.
@@ -6741,7 +6752,7 @@ class Bot:
             unit_lines = [line for file, line in findings if file in closure or file.rsplit('.', 1)[0] == stem]
             if image is not None:
                 unit_lines += self.hand_vtables(image, closure, [evidence[r]['report'] for r in rvas if r in evidence],
-                                                state.get('base_sha'))
+                                                state.get('base_sha'), files)
             for rva in rvas:
                 if rva not in passed:
                     continue

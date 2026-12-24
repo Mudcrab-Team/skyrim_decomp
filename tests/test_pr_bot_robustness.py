@@ -98,6 +98,11 @@ class PrecheckTests(WorkDir):
         found = self.run_precheck(self.evidence(), findings=[('reconstruction/a/B.h', 'reconstruction/a/B.h: missing origin statement')])
         self.assertEqual(found, {0x10: ['reconstruction/a/B.h: missing origin statement']})
 
+    def test_a_hand_written_virtual_table_refuses_its_functions(self):
+        self.bot.vtable_image = lambda: 'image'
+        self.bot.hand_vtables = lambda image, closure, reports, base, files: [f'B.cpp: {image} {len(reports)} {len(files)}']
+        self.assertEqual(self.run_precheck(self.evidence()), {0x10: ['B.cpp: image 1 1']})
+
     def test_an_undeclared_adapted_body_refuses_its_functions(self):
         hit = {'function': 'B::f', 'file': 'reconstruction/a/B.cpp', 'repo': 'x/ng', 'path': 'src/B.cpp',
                'trivial': False, 'declared': False, 'fork_of': None}
