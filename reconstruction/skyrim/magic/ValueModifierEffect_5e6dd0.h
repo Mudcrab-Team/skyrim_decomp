@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations and the contributor-owned pack; CrashLogger PDB names; sibling symbol-file names).
+// Source exposure: mixed (community declarations and the contributor-owned pack; CrashLogger PDB names; sibling symbol-file names; through ActiveEffectFactory_5d0880.h, names from a sibling reconstruction).
 // Code origin: original reconstruction from the pinned image listing; community class declarations, stand-in layouts.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Base form: local stand-ins (no ancestor has a shared header).

@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image listing and its RTTI; CrashLogger PDB layouts).
+// Source exposure: mixed (pinned image listing and its RTTI; CrashLogger PDB layouts; CommonLibSSE-NG declarations).
 // Code origin: original reconstruction written from the pinned image listing; declarations from CommonLibSSE-NG.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkbNode, hkbBindable, hkReferencedObject, hkBaseObject, hkStringPtr, _data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views, only what these constructors touch
@@ -15,7 +15,6 @@
 #include <cstdint>
 #include <new>
 
-#include "hkBool.h"
 #include "hkMemoryAllocator_aaa830.h"
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long a_index);
@@ -117,7 +116,7 @@ public:
 
     void*         variableBindingSet;  // 10
     BindableArray cachedBindables;     // 18
-    hkBool        areBindablesCached;  // 28
+    bool          areBindablesCached;  // 28
 };
 
 class hkbNode : public hkbBindable

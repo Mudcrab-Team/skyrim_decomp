@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its RTTI; through hkbNode.h, CommonLibSSE-NG declarations and CrashLogger PDB layouts; CrashLogger PDB names).
+// Source exposure: mixed (the pinned image listing and its RTTI; through hkbNode.h, CommonLibSSE-NG declarations and CrashLogger PDB layouts; through hkArrayUtil.h, sibling-build symbol names; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-fpfast-noeh.json
@@ -15,5 +15,13 @@ hkbIntVariableSequencedData::hkbIntVariableSequencedData(const hkbIntVariableSeq
     samples(nullptr),
     variableIndex(a_other.variableIndex)
 {
-    hkArrayResize::Assign(samples, a_other.samples);
+    // the elements a list already has are overwritten, the rest are added
+    hkArray<Sample>&       target = samples;
+    const hkArray<Sample>& source = a_other.samples;
+    const std::int32_t     size = source._size;
+    const std::int32_t     copied = size > target._size ? target._size : size;
+    hkArrayResize::Reserve(target, size);
+    hkArrayResize::CopyElements(target._data, source._data, copied);
+    hkArrayResize::ConstructElements(target._data + copied, size - copied, source._data + copied);
+    target._size = size;
 }

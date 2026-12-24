@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing and its run-time type information).
+// Source exposure: mixed (the pinned image listing and its run-time type information; through hkArray.h, CommonLibSSE-NG declarations).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // hkpCollisionAgent, hkpIterativeLinearCastAgent, hkpBvAgent, hkpBvTreeAgent, hkpBvTreeStreamAgent, hkpShapeCollectionAgent, hkpMoppAgent, hkpSphereCapsuleAgent, hkpSphereTriangleAgent, hkpCapsuleTriangleAgent, hkpSphereBoxAgent, hkpMultiSphereTriangleAgent, hkpMultiRayConvexAgent, hkpTransformAgent, hkpListAgent, hkpConvexListAgent, hkpMultiSphereAgent, hkpHeightFieldAgent, hkpSymmetricAgent, hkpSymmetricAgentLinearCast, hkpCdPointCollector, hkpSymmetricAgentFlipCastCollector: EXE_RTTI; partial views with only the slots and members used here, and bases may be left out
@@ -8,7 +8,8 @@
 // AgentObject, AgentHeap, AgentMemoryRouter, BlockAlloc, heap, g_memoryRouterTlsSlot: GUESS(low) STANDIN; the counted base (hkReferencedObject by the type information) and the per-thread heap table, whose slot index is at 0x325a844
 // TlsGetValue, hkpContactMgr, contactManager, memSizeAndFlags, referenceCount, Slot00, unk10, unk18, unk20, unk30, unk40, unk50: GUESS(low)
 // hkpShape: EXE_RTTI
-// AgentTriangleShape, TriangleVertices, Functionc938a0, Functionc93f60, a_vertices, a_cache, a_body, shape, kInvalidContactPoint, contactPointId, contactPointIds, triangleCache, contactPointStorage, i: GUESS(low)
+// AgentTriangleShape: GUESS(low) STANDIN; partial view of the shape
+// TriangleVertices, Functionc938a0, Functionc93f60, a_vertices, a_cache, a_body, shape, kInvalidContactPoint, contactPointId, contactPointIds, triangleCache, contactPointStorage, i: GUESS(low)
 // staticLinearCast has no vtable slot: the agent of each one is inferred from the function it calls and from the code that registers it.
 #pragma once
 
@@ -48,6 +49,7 @@ struct AgentVector4
 
 class hkpShape;
 
+// The first member only; hkpWorld_b5a190.h has the others.
 struct hkpCdBody
 {
     const hkpShape* shape;  // 00

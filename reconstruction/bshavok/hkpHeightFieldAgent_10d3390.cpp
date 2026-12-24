@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; through hkArrayUtil.h, CommonLibSSE-NG declarations and sibling-build symbol names).
+// Source exposure: mixed (the pinned image listing and its run-time type information; through hkArrayUtil.h, CommonLibSSE-NG declarations, CrashLogger PDB names and sibling-build symbol names).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-fpfast-noeh.json
@@ -15,7 +15,12 @@ hkpHeightFieldAgent::hkpHeightFieldAgent(const hkpCdBody& a_bodyA, const hkpCdBo
     contactPointIds(nullptr)
 {
     if (a_manager) {
-        const std::int32_t sphereCount = reinterpret_cast<const AgentConvexShape*>(a_bodyA.shape)->GetSphereCount();
-        hkArrayResize::Resize(contactPointIds, sphereCount, kInvalidContactPoint);
+        // the shared declaration of the call is not const
+        hkpShape* const    shape = const_cast<hkpShape*>(a_bodyA.shape);
+        const std::int32_t sphereCount = static_cast<hkpSphereRepShape*>(shape)->GetNumCollisionSpheresImpl();
+        hkArray<std::uint16_t>& ids = contactPointIds;
+        hkArrayResize::Reserve(ids, sphereCount);
+        hkArrayResize::Fill(ids._data + ids._size, sphereCount - ids._size, kInvalidContactPoint);
+        ids._size = sphereCount;
     }
 }

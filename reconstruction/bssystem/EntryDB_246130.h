@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; through IEntryDB_ecddb0.h and BSTSingletonSDM.h, community headers).
+// Source exposure: mixed (the pinned image listing and its run-time type information; through the pool headers FreeFunction_*.h and BSTSingletonSDM.h, community headers).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // BSResource, EntryDB, EntryDBBase, EntryDBTraits, CArgs, DBTraits, Entry, Directory, FileID, IEntryDB: EXE_RTTI; the database classes with their bases and scopes as the type descriptors name them
@@ -53,7 +53,8 @@ namespace BSResource
     template <class DBTraits, std::size_t Size>
     struct OpaqueLoadArgsPool
     {
-        // noexcept: the exception data of the database destructors treats this call as one that cannot throw; the spelling is a guess
+        // noexcept: the exception data of the database destructors treats this call as one that cannot throw. The spelling is a
+        // guess; the accepted bscore/SynchronizedMap_fc5bb0.h declares a lock the same way and from the same evidence.
         void Release(OpaqueLoadArgs<DBTraits>* a_args) noexcept;  // callee, declared only
 
         std::uint64_t unk0000[Size / 8];  // 0000
@@ -73,6 +74,7 @@ namespace LipSynchAnimDB
     };
 }
 
+// No compared function depends on the pool sizes and offsets of these two: they are read from the listing only.
 namespace BSFaceGenDB
 {
     namespace FG

@@ -5,14 +5,14 @@
 // boneWeights, a_other: GUESS(low)
 #pragma once
 
-#include "hkbBoneIndexArray_b16830.h"
+#include "hkbBoneIndexArray.h"
 
 // How much each bone counts. A bone past the end counts fully.
 class hkbBoneWeightArray : public hkbBindable
 {
 public:
     hkbBoneWeightArray() : boneWeights(nullptr) {}
-    hkbBoneWeightArray(const hkbBoneWeightArray& a_other);
+    hkbBoneWeightArray(const hkbBoneWeightArray& a_other);  // callee at 0xb01390, declared only
 
     hkArray<float> boneWeights;  // 30
 };

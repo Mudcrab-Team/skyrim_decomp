@@ -20,4 +20,3 @@ public:
 };
 
 extern Actor* g_player;
-

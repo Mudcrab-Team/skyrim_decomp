@@ -5,5 +5,5 @@
 // bones: GUESS(low)
 #pragma once
 
-#include "hkbBoneIndexArray_b16830.h"
+#include "hkbBoneIndexArray.h"
 #include "hkbKeyframeBonesModifier_ae6670.h"

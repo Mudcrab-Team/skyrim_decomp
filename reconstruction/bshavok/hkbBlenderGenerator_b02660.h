@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // hkbBlenderGenerator: EXE_RTTI
-// child, weights, last, ClampWeight, a_value, a_min, a_max, low: GUESS(low)
+// child, weights, last, size, ClampWeight, a_value, a_min, a_max, low: GUESS(low)
 #pragma once
 
 #include "hkbBlenderGenerator.h"

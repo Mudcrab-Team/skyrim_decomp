@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its RTTI; through hkbNode.h, CommonLibSSE-NG declarations and CrashLogger PDB layouts; CrashLogger PDB names).
+// Source exposure: mixed (the pinned image listing and its RTTI; through hkbNode.h, CommonLibSSE-NG declarations and CrashLogger PDB layouts; through hkArrayUtil.h, sibling-build symbol names; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-fpfast-noeh.json
@@ -13,26 +13,11 @@ void hkbClipGenerator::AddTrigger(float a_localTime, const hkbEventProperty& a_e
     if (triggers._ptr == nullptr) {
         triggers.TakeOver(new hkbClipTriggerArray);
     }
-    const std::int32_t id = a_event.id;
-    hkbEventPayload* payload = a_event.payload._ptr;
-    if (payload) {
-        payload->AddReference();
-    }
+    const hkbEventProperty event(a_event);
     hkArray<hkClipTrigger>& clipTriggers = static_cast<hkbClipTriggerArray*>(triggers._ptr)->triggers;
     if (clipTriggers._size == (clipTriggers._capacityAndFlags & hkArrayUtil::kCapacityMask)) {
         hkArrayUtil::_reserveMore(hkContainerHeapAllocator::getAllocator(), &clipTriggers, sizeof(hkClipTrigger));
     }
-    if (hkClipTrigger* trigger = clipTriggers._data + clipTriggers._size) {
-        trigger->localTime = a_localTime;
-        trigger->event.id = id;
-        trigger->event.payload._ptr = nullptr;
-        trigger->event.payload.Share(payload);
-        trigger->relativeToEndOfClip = a_relativeToEndOfClip;
-        trigger->acyclic = a_acyclic;
-        trigger->isAnnotation = a_isAnnotation;
-    }
+    ::new (&clipTriggers._data[clipTriggers._size]) hkClipTrigger(a_localTime, event, a_relativeToEndOfClip, a_acyclic, a_isAnnotation);
     ++clipTriggers._size;
-    if (payload) {
-        payload->RemoveReference();
-    }
 }

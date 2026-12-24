@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing; Fallout 4 symbol file names).
+// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing; Fallout 4 symbol file names; through ActiveEffectFactory_5d0880.h, names from a sibling reconstruction).
 // Code origin: original reconstruction from the pinned image listing; names and declarations as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ParalysisEffect, ParalysisEffect::ShouldApply: CRASHLOGGER_PDB(59818@2026.10.24); declared static, as the compared code reads the target straight from the first argument
@@ -65,4 +65,3 @@ public:
 
 // True when the target's owner actor can be paralyzed.
 inline bool CanParalyze(MagicTarget* a_target);
-

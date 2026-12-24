@@ -5,7 +5,7 @@
 // generator, boneWeights, weight, worldFromModelWeight, unk48, a_other: GUESS(low)
 #pragma once
 
-#include "hkbBoneWeightArray_b01390.h"
+#include "hkbBoneWeightArray.h"
 #include "hkbGenerator.h"
 #include "hkRefPtr.h"
 

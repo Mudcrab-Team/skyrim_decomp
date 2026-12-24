@@ -4,7 +4,7 @@
 // hkbClipGenerator: EXE_RTTI; the RTTI name of the vtable that holds this Clone
 // hkbClipGenerator::Unk_0C: CRASHLOGGER_PDB(59818@2026.10.24); the body copies the object
 // animationName, triggers, cropStartAmountLocalTime, cropEndAmountLocalTime, startTime, playbackSpeed, enforcedDuration, userControlledTimeFraction, animationBindingIndex, mode, flags, unk74, animDatas, animationControl, originalTriggers, mapperData, binding, mirroredAnimation, extractedMotion, echos, localTime, time, previousUserControlledTimeFraction, bufferSize, echoBufferSize, atEnd: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// AddTrigger, a_localTime, a_event, a_relativeToEndOfClip, a_acyclic, a_isAnnotation: GUESS(low)
+// AddTrigger, a_localTime, a_event, a_relativeToEndOfClip, a_acyclic, a_isAnnotation: GUESS(low); CrashLogger puts 0xae9760 under hkbClipTriggerArray, as Create, after the object it makes
 // hkbEventProperty: CRASHLOGGER_PDB(59818@2026.10.24)
 // hkbClipGenerator::hkbClipGenerator (copy constructor): GUESS(low); not reconstructed here
 #pragma once

@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // hkbKeyframeBonesModifier: EXE_RTTI STANDIN; the RTTI name of the vtable its constructor installs, declared as a partial view straight on hkbNode (intermediate bases not modelled)
 // hkbKeyframeBonesModifier::GetVtable: GUESS(low); named for what the body does
-// AddKeyframedBone, a_bone, keyframedBones: GUESS(low); an object with virtual functions at 60 is also what 0xb16110, entry 3 of this class's table, uses
+// AddKeyframedBone, a_bone, keyframedBones: GUESS(low); an object with virtual functions at 60 is also what 0xb16110, entry 3 of this class's table, uses; CrashLogger puts 0xb16760 under hkbBoneIndexArray, as Create, after the object it makes
 // hkbBoneIndexArray: EXE_RTTI
 // unk48, unk68: GUESS(low) STANDIN; the members are not known yet
 #pragma once

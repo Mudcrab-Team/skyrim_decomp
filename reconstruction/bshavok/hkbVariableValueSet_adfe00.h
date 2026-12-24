@@ -12,7 +12,7 @@
 #include "hkArray.h"
 #include "hkbNode.h"
 
-struct hkRefVariant;
+class hkRefVariant;
 struct hkVector4;
 
 // The bits of an int, a float or a bool, whichever the variable is.

@@ -4,6 +4,7 @@
 // hkbClipTriggerArray: EXE_RTTI STANDIN; the class of the table that its constructor stores
 // hkbClipTriggerArray::FinishLoadedObject: GUESS(low); named for what the body does
 // triggers, hkClipTrigger, localTime, event, relativeToEndOfClip, acyclic, isAnnotation, hkbEventProperty, id, payload: CRASHLOGGER_PDB(59818@2026.10.24)
+// a_other, a_localTime, a_event, a_relativeToEndOfClip, a_acyclic, a_isAnnotation: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -16,6 +17,15 @@
 // An event and what it carries.
 struct hkbEventProperty
 {
+    // Holds a reference of its own on the payload.
+    hkbEventProperty(const hkbEventProperty& a_other) : id(a_other.id), payload{ nullptr } { payload.Share(a_other.payload._ptr); }
+    ~hkbEventProperty()
+    {
+        if (payload._ptr) {
+            payload._ptr->RemoveReference();
+        }
+    }
+
     std::int32_t               id;       // 00
     hkRefPtr<hkbEventPayload> payload;  // 08
 };
@@ -23,6 +33,14 @@ struct hkbEventProperty
 // An event that a clip sends at a time of its own.
 struct hkClipTrigger
 {
+    hkClipTrigger(float a_localTime, const hkbEventProperty& a_event, bool a_relativeToEndOfClip, bool a_acyclic, bool a_isAnnotation) :
+        localTime(a_localTime),
+        event(a_event),
+        relativeToEndOfClip(a_relativeToEndOfClip),
+        acyclic(a_acyclic),
+        isAnnotation(a_isAnnotation)
+    {}
+
     float            localTime;            // 00
     hkbEventProperty event;                // 08
     bool             relativeToEndOfClip;  // 18

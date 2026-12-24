@@ -15,8 +15,9 @@
 class hkbCharacter;
 struct hkbEventQueue;
 
-struct hkbContext
+class hkbContext
 {
+public:
     hkbCharacter* character;  // 00
 };
 

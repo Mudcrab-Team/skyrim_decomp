@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its RTTI; through hkbNode.h, CommonLibSSE-NG declarations and CrashLogger PDB layouts; CrashLogger PDB names).
+// Source exposure: mixed (the pinned image listing and its RTTI; through hkbNode.h, CommonLibSSE-NG declarations and CrashLogger PDB layouts; through hkArrayUtil.h, sibling-build symbol names; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-fpfast-noeh.json
@@ -18,7 +18,10 @@ void hkbBlenderGenerator::SetBoneWeight(std::int32_t a_child, std::int32_t a_bon
     }
     hkArray<float>& weights = child->boneWeights._ptr->boneWeights;
     if (weights._size <= a_bone) {
-        hkArrayResize::Resize(weights, a_bone + 1, 1.0f);
+        const std::int32_t size = a_bone + 1;
+        hkArrayResize::Reserve(weights, size);
+        hkArrayResize::Fill(weights._data + weights._size, size - weights._size, 1.0f);
+        weights._size = size;
     }
     weights._data[a_bone] = ClampWeight(a_weight, 0.0f, 1.0f);
 

@@ -6,6 +6,7 @@
 // hkbGenerator, hkArray, hkRefPtr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // variableIdMap holds an hkbSymbolIdMap: CRASHLOGGER_PDB(59818@2026.10.24)
 // CreateVariableValues, variableIdMap, variableValues, unknown48, unknown90, unknownD0, unknownE0: GUESS(low)
+// CreateVariableValues: CrashLogger puts 0xacd680 under hkbVariableValueSet, as Create, after the object it makes; the members it uses are the graph's
 #pragma once
 
 #include <cstdint>

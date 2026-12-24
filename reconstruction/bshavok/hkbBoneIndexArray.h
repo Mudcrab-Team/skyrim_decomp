@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // hkbBoneIndexArray: EXE_RTTI
-// boneIndices, a_other: GUESS(low)
+// boneIndices: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -15,7 +15,6 @@ class hkbBoneIndexArray : public hkbBindable
 {
 public:
     hkbBoneIndexArray() : boneIndices(nullptr) {}
-    hkbBoneIndexArray(const hkbBoneIndexArray& a_other);
 
     hkArray<std::int16_t> boneIndices;  // 30
 };
