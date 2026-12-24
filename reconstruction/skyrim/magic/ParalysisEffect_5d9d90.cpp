@@ -25,7 +25,7 @@ bool ParalysisEffect::ShouldApply(ActiveEffectFactory::CheckTargetArgs& a_args)
 {
     bool applies = ValueModifierEffect::CheckTarget(a_args);
     if (applies) {
-        applies = CanParalyze(a_args.target);
+        applies = CanParalyze(a_args.pTarget);
     }
     return applies;
 }

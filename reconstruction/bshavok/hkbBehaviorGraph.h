@@ -2,31 +2,34 @@
 // Code origin: original; the pinned image listing and community declarations only.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkbBehaviorGraph, sub_1409F1790: CRASHLOGGER_PDB(59818@2026.10.24)
-// hkbBehaviorGraphData, data, attributeDefaults: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkbGenerator, hkArray, hkRefPtr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// unknown00, unknown20, unknown48, unknown90: GUESS(low)
+// variableIdMap holds an hkbSymbolIdMap: CRASHLOGGER_PDB(59818@2026.10.24)
+// CreateVariableValues, variableIdMap, variableValues, unknown48, unknown90, unknownD0, unknownE0: GUESS(low)
 #pragma once
 
 #include <cstdint>
 #include "hkArray.h"
+#include "hkbBehaviorGraphData_adce60.h"
 #include "hkbGenerator.h"
 #include "hkRefPtr.h"
 
-struct hkbBehaviorGraphData
-{
-    std::uint8_t unknown00[0x10];      // 00
-    hkArray<float> attributeDefaults;  // 10
-    std::uint8_t unknown20[0x60];      // 20
-};
-static_assert(sizeof(hkbBehaviorGraphData) == 0x80, "hkbBehaviorGraphData layout");
+class hkbSymbolIdMap;
 
 class hkbBehaviorGraph : public hkbGenerator
 {
 public:
     std::int32_t sub_1409F1790() const;
 
+    // Makes the graph's own copy of the initial variable values, once.
+    void CreateVariableValues();  // compared: 0xacd680
+
     std::uint8_t unknown48[0x40];        // 48
     hkRefPtr<hkbBehaviorGraphData> data; // 88
-    std::uint8_t unknown90[0xA0];        // 90
+    std::uint8_t unknown90[0x38];        // 90
+    hkbSymbolIdMap* variableIdMap;       // C8
+    std::uint8_t unknownD0[0x8];         // D0
+    hkbVariableValueSet* variableValues; // D8
+    std::uint8_t unknownE0[0x50];        // E0
 };
 static_assert(sizeof(hkbBehaviorGraph) == 0x130, "hkbBehaviorGraph size");

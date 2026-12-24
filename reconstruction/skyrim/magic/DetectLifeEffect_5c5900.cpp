@@ -8,8 +8,8 @@
 
 bool DetectLifeEffect::CheckTarget(ActiveEffectFactory::CheckTargetArgs& a_args)
 {
-    if (a_args.caster && a_args.caster == g_player && a_args.target) {
-        if (a_args.target->GetOwnerActor()) {
+    if (a_args.pCaster && a_args.pCaster == g_player && a_args.pTarget) {
+        if (a_args.pTarget->GetOwnerActor()) {
             return true;
         }
     }
