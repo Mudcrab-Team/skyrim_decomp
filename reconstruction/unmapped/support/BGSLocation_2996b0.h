@@ -3,7 +3,7 @@
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140375120.cpp:148 resembles HandleCount_2996b0::DecRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14033d500.cpp:80 resembles ObjectRefHandle::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Adapted bodies: BGSLocation_2996b0::HasFlag, LocationArray_2996b0::Remove and HandleCount_2996b0::DecRefCount (there BSHandleRefObject::Release), from the file named in the .cpp.
+// Adapted bodies: BGSLocation_2996b0::InitItemImpl and HasFlag, LocationArray_2996b0::Remove, HandleCount_2996b0::DecRefCount (there BSHandleRefObject::Release) and HasFormFlag (there TESForm::HasFlag), from the file named in the .cpp.
 // AutoMemContext, NiPointer, NiRefObject, DecRefCount, BGSMusicType, SetInitialized, TESForm::formFlags, BGSLocation, TESFullName, BGSKeywordForm, gNullHandle, TESForm, FormType, ::AsReference2, _refCount, NiRefObject::DeleteThis, a_form, count, TESFile, ::formID, ::formType: from the headers that the exposure line names, labelled there
 // GetLocationRefType: GUESS(low)
 // HandleCount_2996b0, LocationRef_2996b0: GUESS(low) STANDIN; partial views of the reference and of the count it shares with handle flags
@@ -81,8 +81,6 @@ class ObjectRefHandle
 public:
     // Makes the null handle.
     ObjectRefHandle() : value(gNullHandle) {}
-    // Copies the number. Inline: the compared body passes handles by value and assigns them.
-    ObjectRefHandle(const ObjectRefHandle& a_rhs) : value(a_rhs.value) {}
 
     // Copies the number.
     ObjectRefHandle& operator=(const ObjectRefHandle& a_rhs)
