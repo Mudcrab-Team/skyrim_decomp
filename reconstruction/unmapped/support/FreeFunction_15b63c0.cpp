@@ -29,7 +29,7 @@
 // HASH_LOG, HASHTABLESIZE, OPTIMAL_ML, hashTable, chainTable, end, base, dictBase, dictLimit, lowLimit, nextToUpdate, LZ4HC_Data_Structure: COMMUNITY(lz4/lz4@d86dc916771c126afb797637dda9f6421c0cb998, BSD-2-Clause)
 // HASH_FUNCTION, i, DELTANEXTU16, p, LZ4HC_hashPtr, ptr, LZ4HC_init, hc4, start, LZ4HC_Insert, ip, HashTable, target, idx, h, delta: COMMUNITY(lz4/lz4@d86dc916771c126afb797637dda9f6421c0cb998, BSD-2-Clause)
 // LZ4HC_InsertAndFindBestMatch, iLimit, matchpos, maxNbAttempts, matchIndex, match, nbAttempts, ml, mlt, vLimit, LZ4HC_InsertAndGetWiderMatch, iLowLimit: COMMUNITY(lz4/lz4@d86dc916771c126afb797637dda9f6421c0cb998, BSD-2-Clause)
-// iHighLimit, longest, startpos, lowPrefixPtr, matchPtr, back, noLimit, limitedOutput, limitedOutput_directive, LZ4HC_encodeSequence, op, anchor: COMMUNITY(lz4/lz4@d86dc916771c126afb797637dda9f6421c0cb998, BSD-2-Clause)
+// iHighLimit, longest, startpos, lowPrefixPtr, matchPtr, back, LZ4HC_encodeSequence, op, anchor: COMMUNITY(lz4/lz4@d86dc916771c126afb797637dda9f6421c0cb998, BSD-2-Clause)
 // matchLength, limitedOutputBuffer, oend, length, token, len, LZ4HC_compress_generic, ctxvoid, limit, ctx, iend, mflimit, matchlimit, ml2, ml3, ml0, ref: COMMUNITY(lz4/lz4@d86dc916771c126afb797637dda9f6421c0cb998, BSD-2-Clause)
 // start2, ref2, start3, ref3, start0, ref0, _Search2, _Search3, correction, new_ml, lastRun, ctxPtr, LZ4HC_setExternalDict, newBlock: COMMUNITY(lz4/lz4@d86dc916771c126afb797637dda9f6421c0cb998, BSD-2-Clause)
 // LZ4_compressHC_continue_generic, sourceEnd, dictBegin, dictEnd, streamPtr, prefixSize, endIndex: COMMUNITY(lz4/lz4@d86dc916771c126afb797637dda9f6421c0cb998, BSD-2-Clause)
@@ -269,7 +269,6 @@ FORCE_INLINE int LZ4HC_InsertAndGetWiderMatch (
 }
 
 // Whether the end of the output is checked.
-typedef enum { noLimit = 0, limitedOutput = 1 } limitedOutput_directive;
 
 /* Writes one sequence: token, literals, offset and match length. Returns 1 when the output is full. */
 // lz4hc.c:290, inlined by its callers; not compared by itself

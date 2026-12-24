@@ -18,7 +18,7 @@ static_assert(sizeof(LZ4_streamHC_t) == 0x40030, "LZ4_streamHC_t size");
 // Functions of lz4hc.c that the image has at these addresses.
 int LZ4_compressHC2(const char* src, char* dst, int srcSize, int cLevel);  // at 0x15b7d90
 int LZ4_compress_HC(const char* src, char* dst, int srcSize, int maxDstSize, int compressionLevel);  // at 0x15b81d0
-int LZ4_compress_HC_continue(LZ4_streamHC_t* LZ4_streamHCPtr, const char* source, char* dest, int inputSize, int maxOutputSize);  // at 0x15b8230
+int LZ4_compress_HC_continue(LZ4_streamHC_t* LZ4_streamHCPtr, const char* source, char* dest, int inputSize, int maxOutputSize);  // at 0x15b8230, not reconstructed here
 int LZ4_compress_HC_extStateHC(void* state, const char* src, char* dst, int srcSize, int maxDstSize, int compressionLevel);  // at 0x15b82a0
 void* LZ4_createHC(char* inputBuffer);  // at 0x15b8380
 int LZ4_loadDictHC(LZ4_streamHC_t* LZ4_streamHCPtr, const char* dictionary, int dictSize);  // at 0x15b8480

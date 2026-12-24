@@ -37,7 +37,9 @@ static inline void LZ4_copy4(void* dstPtr, const void* srcPtr) { memcpy(dstPtr, 
 
 /* The decompressor. All callers give the last arguments as constants, so that each gets a version of its own. */
 // lz4.c:1110, inlined by its callers; not compared by itself. Its lookup tables dec32table and dec64table are copied
-// from lib/lz4.c at the revision named above, never from the image.
+// from lib/lz4.c at the revision named above (lines 1136 and 1137), never from the image. They meet the conditions of
+// PROVENANCE.md, "Library lookup tables": LZ4 is recorded there and this file carries its label and notice; the source is
+// named; name and writing are the library's and the compared decompressors use them; they are defined once, here.
 FORCE_INLINE int LZ4_decompress_generic(
                  const char* const source,
                  char* const dest,

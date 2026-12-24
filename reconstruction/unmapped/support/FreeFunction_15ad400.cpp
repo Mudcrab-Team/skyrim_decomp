@@ -37,7 +37,7 @@
 #include "Obj15b2890.h"
 #include "Obj15b28b0.h"
 
-// Reserving, freeing and clearing memory, under upstream's names.
+// Reserving and freeing memory, under upstream's names.
 #define ALLOCATOR(s)   calloc(1,s)
 #define FREEMEM        free
 

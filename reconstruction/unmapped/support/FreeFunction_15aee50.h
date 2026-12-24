@@ -11,6 +11,7 @@
 // targetDstSize, LZ4_compress_fast, source, dest, inputSize, maxOutputSize, acceleration, LZ4_compress_fast_continue, LZ4_stream: COMMUNITY(lz4/lz4@d86dc916771c126afb797637dda9f6421c0cb998, BSD-2-Clause)
 // LZ4_compress_fast_extState, state, LZ4_compress_fast_force, LZ4_compress_forceExtDict, LZ4_dict, LZ4_create, inputBuffer, LZ4_createStreamDecode: COMMUNITY(lz4/lz4@d86dc916771c126afb797637dda9f6421c0cb998, BSD-2-Clause)
 // LZ4_loadDict, dictionary, dictSize, LZ4_resetStreamState, LZ4_saveDict, safeBuffer, LZ4_setStreamDecode, LZ4_streamDecode, LZ4_slideInputBuffer: COMMUNITY(lz4/lz4@d86dc916771c126afb797637dda9f6421c0cb998, BSD-2-Clause)
+// notLimited, noLimit, limitedOutput, limitedOutput_directive: COMMUNITY(lz4/lz4@d86dc916771c126afb797637dda9f6421c0cb998, BSD-2-Clause)
 // LZ4_Data: COMMUNITY(lz4/lz4@d86dc916771c126afb797637dda9f6421c0cb998, BSD-2-Clause)
 #pragma once
 
@@ -23,6 +24,10 @@ typedef unsigned char       BYTE;
 typedef unsigned short      U16;
 typedef unsigned int        U32;
 typedef unsigned long long  U64;
+
+// The output limit of both compressors. lz4.c and lz4hc.c each define this type, as { notLimited, limitedOutput } and
+// { noLimit, limitedOutput }; it is declared here once, with the names of both.
+typedef enum { notLimited = 0, noLimit = 0, limitedOutput = 1 } limitedOutput_directive;
 
 // Sizes from lz4.h: memory use as a power of two, the largest input, the worst output, the public states.
 #define LZ4_MEMORY_USAGE 14

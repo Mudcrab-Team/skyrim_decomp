@@ -36,7 +36,7 @@
 // 0x15b6310 LZ4_slideInputBuffer
 // CI hash: 0x15b6310 ?LZ4_slideInputBuffer@@YAPEADPEAX@Z
 // ALLOCATOR, n, ACCELERATION_DEFAULT, HASH_SIZE_U32, HASH_UNIT, LZ4_minLength, LZ4_64Klimit, LZ4_skipTrigger, currentOffset, initCheck, bufferStart: COMMUNITY(lz4/lz4@d86dc916771c126afb797637dda9f6421c0cb998, BSD-2-Clause)
-// LZ4_stream_t_internal, notLimited, limitedOutput, limitedOutput_directive, noDictIssue, dictSmall, dictIssue_directive, LZ4_count, pIn, pMatch: COMMUNITY(lz4/lz4@d86dc916771c126afb797637dda9f6421c0cb998, BSD-2-Clause)
+// LZ4_stream_t_internal, noDictIssue, dictSmall, dictIssue_directive, LZ4_count, pIn, pMatch: COMMUNITY(lz4/lz4@d86dc916771c126afb797637dda9f6421c0cb998, BSD-2-Clause)
 // pInLimit, pStart, diff, LZ4_putPosition, LZ4_getPositionOnHash, LZ4_getPosition, LZ4_compress_generic, ctx, outputLimited, dict, dictIssue, dictPtr: COMMUNITY(lz4/lz4@d86dc916771c126afb797637dda9f6421c0cb998, BSD-2-Clause)
 // ip, base, lowLimit, lowRefLimit, dictEnd, dictDelta, anchor, iend, mflimit, matchlimit, op, olimit, forwardH, refDelta, _last_literals, match, token: COMMUNITY(lz4/lz4@d86dc916771c126afb797637dda9f6421c0cb998, BSD-2-Clause)
 // forwardIp, step, searchMatchNb, litLength, len, _next_match, matchLength, limit, more, lastRun, accumulator, LZ4_resetStream, ctxPtr, result: COMMUNITY(lz4/lz4@d86dc916771c126afb797637dda9f6421c0cb998, BSD-2-Clause)
@@ -66,7 +66,6 @@ typedef struct {
 } LZ4_stream_t_internal;
 
 // Constant arguments of the compressor.
-typedef enum { notLimited = 0, limitedOutput = 1 } limitedOutput_directive;
 typedef enum { noDictIssue = 0, dictSmall } dictIssue_directive;
 
 /* Counts how many bytes two places have in common, up to a limit. */

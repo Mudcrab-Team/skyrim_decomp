@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: BSD-2-Clause (LZ4 and its xxHash, Copyright (c) 2011-2015, Yann Collet; full text: licenses/LZ4.txt)
 // Code origin: adapted from lz4frame.h, lz4frame_static.h and lz4frame.c of LZ4 r131 (pinned revision below) and checked against the pinned image. Changed: the list of errors written out, the old names of the enumerators left out.
 // LZ4F_errorCode_t, LZ4F_OK_NoError, LZ4F_ERROR_GENERIC, LZ4F_ERROR_maxBlockSize_invalid, LZ4F_ERROR_headerVersion_wrong: COMMUNITY(lz4/lz4@d86dc916771c126afb797637dda9f6421c0cb998, BSD-2-Clause)
+// LZ4F_ERROR_blockMode_invalid, LZ4F_ERROR_contentChecksumFlag_invalid, LZ4F_ERROR_compressionLevel_invalid, LZ4F_ERROR_srcSize_tooLarge: COMMUNITY(lz4/lz4@d86dc916771c126afb797637dda9f6421c0cb998, BSD-2-Clause)
 // LZ4F_ERROR_blockChecksum_unsupported, LZ4F_ERROR_reservedFlag_set, LZ4F_ERROR_allocation_failed, LZ4F_ERROR_dstMaxSize_tooSmall: COMMUNITY(lz4/lz4@d86dc916771c126afb797637dda9f6421c0cb998, BSD-2-Clause)
 // LZ4F_ERROR_frameHeader_incomplete, LZ4F_ERROR_frameType_unknown, LZ4F_ERROR_frameSize_wrong, LZ4F_ERROR_srcPtr_wrong, LZ4F_ERROR_decompressionFailed: COMMUNITY(lz4/lz4@d86dc916771c126afb797637dda9f6421c0cb998, BSD-2-Clause)
 // LZ4F_ERROR_headerChecksum_invalid, LZ4F_ERROR_contentChecksum_invalid, LZ4F_ERROR_maxCode, LZ4F_errorCodes, LZ4F_default, LZ4F_max64KB, LZ4F_max256KB: COMMUNITY(lz4/lz4@d86dc916771c126afb797637dda9f6421c0cb998, BSD-2-Clause)
@@ -20,7 +21,6 @@
 // LZ4F_compressUpdate, srcBuffer, LZ4F_createCompressionContext, LZ4F_compressionContextPtr, LZ4F_createDecompressionContext: COMMUNITY(lz4/lz4@d86dc916771c126afb797637dda9f6421c0cb998, BSD-2-Clause)
 // LZ4F_decompressionContextPtr, versionNumber, LZ4F_decodeHeader, dctxPtr, srcVoidPtr, LZ4F_flush, LZ4F_freeDecompressionContext: COMMUNITY(lz4/lz4@d86dc916771c126afb797637dda9f6421c0cb998, BSD-2-Clause)
 // LZ4F_decompressionContext, LZ4F_updateDict, dstSize, dstPtr0, withinTmp: COMMUNITY(lz4/lz4@d86dc916771c126afb797637dda9f6421c0cb998, BSD-2-Clause)
-// LZ4F_ERROR_blockMode_invalid, LZ4F_ERROR_contentChecksumFlag_invalid, LZ4F_ERROR_compressionLevel_invalid, LZ4F_ERROR_srcSize_tooLarge: GUESS(low)
 // U32, BYTE, U64, KB, MB: from unmapped/support/FreeFunction_15aee50.h, labelled there
 // XXH32_state_t, XXH_errorcode, XXH32: from unmapped/support/FreeFunction_15b8770.h, labelled there
 // Obj15b89e0, Function15b89e0: from unmapped/support/Obj15b89e0.h, labelled there
@@ -180,7 +180,7 @@ inline XXH_errorcode XXH32_reset(XXH32_state_t* statePtr, unsigned seed)
     return static_cast<XXH_errorcode>(state->Function15b89e0(seed));
 }
 
-/* Tells whether a result is an error code. The image has it as a function too (StateQueries::InFinalRange_15aebb0). */
+/* Tells whether a result is an error code. */
 // lz4frame.c:160, inlined by its callers; not compared by itself
 inline unsigned LZ4F_isError(LZ4F_errorCode_t code)
 {
