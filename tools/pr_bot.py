@@ -5187,16 +5187,15 @@ class Bot:
         return retry
 
     def earlier_tasks(self, tag):
-        """The PR's comparator task directories of other heads, and of this one in other slots, newest first."""
+        """The PR's comparator task directories of other heads, and of this one in other slots."""
         found, number = [], re.fullmatch(r'([0-9]+)-[0-9a-f]{8}', tag)
         if number is None:
             return found  # a compare of the merge base belongs to no head
         for tree in {self.tree, *self.work.glob('tree*')}:
             for task in (tree / '.local/tasks').glob(f'prbot-{number[1]}-*'):
                 if tree != self.tree or not task.name.startswith(f'prbot-{tag}-'):
-                    with contextlib.suppress(OSError):
-                        found.append((task.stat().st_mtime, str(task), task))
-        return [task for *_, task in sorted(found, reverse=True)]
+                    found.append(task)
+        return sorted(found)
 
     def compare_on_host(self, units, tag, before_attempts=None):
         build = json.loads((self.tree / 'builds/target.json').read_text())['build_id']
@@ -5899,7 +5898,7 @@ class Bot:
             raise Stop(f'could not read PR #{number} body to verify re-recorded symbols') from exc
 
     def build_records(self, tag, units, rvas, state):
-        """Match records for the accepted functions: the Mac's fresh comparator output plus the CI map.
+        """Match records for the accepted functions: the first host's comparator output plus the CI map.
 
         Each function is its own one-function task so that a sibling that failed on the Mac cannot
         hold it back. Nothing is dispatched to CI: the hash run of the reviewed head is the second host.

@@ -807,8 +807,8 @@ record without both hosts is refused as before.
 
 When a PR gets a new push, the bot compares every unit on the first host again, but does not repeat a function's
 first-host confirmation when nothing it was made from has changed (`tools/verifier/reuse_confirms.py`). An earlier
-head's confirmation is reused only when it passed on the registered first host at most seven days ago, no newer one
-from the same inputs failed, and these inputs hash the same now: sources, comparator, recipe, compiler pins, target,
+head's confirmation is reused only when it ran on the registered first host at most two days ago, it is the newest one
+finished from the same inputs, it passed, and these inputs hash the same now: sources, comparator, recipe, compiler pins, target,
 function and the symbol map that the record build has just bound for the new head. Its toolchain check is the fresh one
 that run made, so a change to the host's compiler or runner config since then is not noticed by it. The record is built
 and validated for the new head as before, and the CI hash run is always the new head's own.
