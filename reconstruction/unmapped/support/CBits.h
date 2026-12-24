@@ -5,6 +5,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141d50000_d_f2.cpp:182 holds the same library text as CBits::SetBit, CBits::SetBits; the text here is from DirectXTex
 // Labels: v2
 // DirectX, CBits, SizeInBytes, GetBit, GetBits, SetBit, SetBits, uStartBit, uNumBits, uValue, m_uBits: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT)
+// ret, uBase, uFirstIndexBits, uIndex, uNextIndexBits: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT)
 #pragma once
 
 #include <cstddef>

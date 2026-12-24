@@ -9,7 +9,7 @@
 // ConvertWicToOther, ConvertOtherToWic, sourceKnown, targetKnown: GUESS(low); 8fe9c87 has neither function
 // alpha, bcount, count, d, dPtr, dest, destImage, dst, ePtr, filter, flags, format, guid, h, hr, icount, image, img, inSize, index, mdata2, metadata, msize, nimages, outSize, pDest, pDestination, pSource, pSrc, pfGUID, ps8, result, s, sPtr, s_Scale, size, src, srcImage, srcImages, t, t1, t2, t3, ta, targetGUID, threshold, v, v0, v1: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT); locals and parameters as upstream names them
 // IsValid, IsCompressed, height, width, rowPitch, pixels, Release, Initialize2D, ScratchImage, Initialize, GetImages, GetImage, GetImageCount, IsTypeless, DXGI_FORMAT, TexMetadata, Image: from unmapped/support/ScratchImage.h, labelled there
-// XMVECTOR: Windows API names; like all names here that begin with XM or g_XM it is DirectXMath's, whose headers the unit includes
+// XMVECTOR: Windows API names; it and all names here that begin with XM or g_XM come with DirectXMath, a part of the Windows SDK whose headers the unit includes
 // GUID: CRASHLOGGER_PDB(59818@2026.10.24); reconstruction/generated/crashlogger_pdb/types/GUID.h
 // _StoreScanline: from unmapped/support/FreeFunction_102e270.h (included by the .cpp), labelled there
 #pragma once

@@ -4,7 +4,8 @@
 // Labels: v2
 // DirectX, _StoreScanline, pDestination, size, format, pSource, count: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT)
 // bcount, clamp, dPtr, ePtr, f, icount, pixels, ps8, psize, s_Scale, select1101, v, v0, v1, zero: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT); locals and parameters as upstream names them
-// XMVECTOR: Windows API names; like all names here that begin with XM or g_XM it is DirectXMath's, whose headers the unit includes
+// sPtr: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT)
+// XMVECTOR: Windows API names; it and all names here that begin with XM or g_XM come with DirectXMath, a part of the Windows SDK whose headers the unit includes
 // DXGI_FORMAT: from unmapped/support/ScratchImage.h, labelled there
 #pragma once
 

@@ -3,7 +3,7 @@
 // Code origin: adapted from DirectXTex/DDS.h, DirectXTexDDS.cpp and DirectXTexP.h.
 // Labels: v2
 // DirectX, _EncodeDDSHeader, _DecodeDDSHeader, _GetDXGIFormat: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT)
-// DDS_PIXELFORMAT, DDS_HEADER, DDS_HEADER_DXT10, DDS_RESOURCE_DIMENSION, DDS_RESOURCE_MISC_FLAG, DDS_MAGIC, LegacyDDS, CONVERSION_FLAGS, DDS_DIMENSION_TEXTURE1D, DDS_DIMENSION_TEXTURE2D, DDS_DIMENSION_TEXTURE3D, DDS_RESOURCE_MISC_TEXTURECUBE, MAKEFOURCC: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT); MAKEFOURCC and the DDS_ constants below that are macros in DirectXTex/DDS.h keep the macro names and are constants or functions here
+// DDS_PIXELFORMAT, DDS_HEADER, DDS_HEADER_DXT10, DDS_RESOURCE_DIMENSION, DDS_RESOURCE_MISC_FLAG, DDS_MAGIC, LegacyDDS, CONVERSION_FLAGS, DDS_DIMENSION_TEXTURE1D, DDS_DIMENSION_TEXTURE2D, DDS_DIMENSION_TEXTURE3D, DDS_RESOURCE_MISC_TEXTURECUBE, MAKEFOURCC: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT); MAKEFOURCC and some DDS_ names below are macros in DirectXTex/DDS.h; they keep their names and are constants or functions here
 // g_LegacyDDSMap: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT); DirectXTex/DirectXTexDDS.cpp line 55; declared only
 // dwSize, dwFlags, dwFourCC, dwRGBBitCount, dwRBitMask, dwGBitMask, dwBBitMask, dwABitMask, dwHeight, dwWidth, dwPitchOrLinearSize, dwDepth, dwMipMapCount, dwReserved1, ddspf, dwCaps, dwCaps2, dwCaps3, dwCaps4, dwReserved2, dxgiFormat, resourceDimension, miscFlag, arraySize, miscFlags2, format, convFlags, ddpf: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT)
 // DDS_FOURCC, DDS_PAL8, DDS_HEIGHT, DDS_HEADER_FLAGS_TEXTURE, DDS_HEADER_FLAGS_MIPMAP, DDS_HEADER_FLAGS_VOLUME, DDS_HEADER_FLAGS_PITCH, DDS_HEADER_FLAGS_LINEARSIZE: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT)

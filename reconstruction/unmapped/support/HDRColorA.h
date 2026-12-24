@@ -13,6 +13,7 @@
 // uElement, InterpolateRGB, InterpolateA, Interpolate, c0, c1, wc, wa, wcprec, waprec, out, aWeights: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT)
 // LDRColorA::operator[]: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT); main has the writing one, 0x1044130, as FieldQueries::SelectChannel_1044130, a placeholder; the library's name is used because the type is the library's own
 // Clamp, fMin, fMax, ToLDRColorA, fInv, D3DX_BC2: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT)
+// _a, _b, _g, _r, c, f, ret, tmp: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT)
 // std::min, std::max: the standard library's own names
 #pragma once
 

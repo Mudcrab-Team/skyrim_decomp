@@ -7,6 +7,7 @@
 // pSteps8: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT); DirectXTex/BC.cpp line 1049, inside D3DXEncodeBC3 there
 // DirectX, HDRColorA, D3DX_BC3, D3DX_BC1, EncodeBC1, NUM_PIXELS_PER_BLOCK, a, alpha, bc1, bitmap: from unmapped/support/HDRColorA.h, labelled there
 // Color, bAlphaA, bAlphaB, dw, fAlph, fAlpha, fDiff, fDot, fError, fMaxAlpha, fMinAlpha, fScale, fStep, fSteps, i, iLim, iMin, iSet, iStep, pBC3, pSteps, uSteps: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT); locals as upstream names them
+// fAlphaA, fAlphaB: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT)
 // OptimizeAlpha: from unmapped/support/FreeFunction_1034590.h, labelled there
 // XMVECTOR: Windows API names; like all names here that begin with XM or g_XM it is DirectXMath's, whose headers the unit includes
 #pragma once

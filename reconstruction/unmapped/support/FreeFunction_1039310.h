@@ -7,6 +7,7 @@
 // iPoint: GUESS(low); the loop counter, which 8fe9c87 calls i
 // MAX_NORM, MIN_NORM, bUsing4BlockCodec, dwMostNeg, fBestDelta, fBlockMax, fBlockMin, fCurrentDelta, fVal, i, piSNorm, rGradient, uBestIndex: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT); locals and parameters as upstream names them
 // BLOCK_SIZE: GUESS(low); the library has a macro of this name (DirectXTex/BC4BC5.cpp line 31), written here as a constant
+// FloatToSNorm, fEnd, fStart, iEnd, iStart: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT)
 // DirectX, NUM_PIXELS_PER_BLOCK: from unmapped/support/HDRColorA.h, labelled there
 // OptimizeAlpha: from unmapped/support/FreeFunction_1034590.h (included by the .cpp), labelled there
 #pragma once

@@ -10,7 +10,7 @@
 // ReadTable, DecodeByTable, EncodeByTable, table, value, v: GUESS(low)
 // diffFlags, i, in, key, out, ptr, v1: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT); locals and parameters as upstream names them
 // channel, entry, low, place, two: GUESS(low); locals of ours
-// XMVECTOR: Windows API names; like all names here that begin with XM or g_XM it is DirectXMath's, whose headers the unit includes
+// XMVECTOR: Windows API names; it and all names here that begin with XM or g_XM come with DirectXMath, a part of the Windows SDK whose headers the unit includes
 // IsSRGB, DXGI_FORMAT: from unmapped/support/ScratchImage.h, labelled there
 // TEX_FILTER_SRGB_IN, TEX_FILTER_SRGB_OUT: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT); declared and labelled in ScratchImage.h
 #pragma once

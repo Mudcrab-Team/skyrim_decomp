@@ -27,6 +27,7 @@ namespace
 {
 // What the rows of a file still need after its header was read.
 // CONV_FLAGS_NONE, CONV_FLAGS_EXPAND, CONV_FLAGS_INVERTX, CONV_FLAGS_INVERTY, CONV_FLAGS_RLE, CONV_FLAGS_SWIZZLE, CONV_FLAGS_888: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT)
+// hFile, rowPitch, sPtr, slicePitch: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT)
 enum CONVERSION_FLAGS
 {
     CONV_FLAGS_NONE     = 0x0,
