@@ -4,7 +4,7 @@
 // NiTCBPosKey_f954d0::InterpolateD2, m_A, m_B, x, y, z, fTime, pKey0, pResult, pt, fScalar, fX, fY, fZ: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here; placement of m_A and m_B as the pinned image has them
 // NiTCBPosKey_f954d0: STANDIN GUESS(low); partial view of NiTCBPosKey (gamebryo/nianimation/NiAnimationKey.h): what the code uses, at the places it uses; guess: the class, by where m_A and m_B lie, the sibling calls the body NiBezPosKey's
 // NiPosKey_f954d0: STANDIN GUESS(low); partial view of NiPosKey (gamebryo/nianimation/NiAnimationKey.h): what the code uses, at the places it uses
-// NiAnimationKey_f954d0: STANDIN GUESS(low); partial view of NiAnimationKey (gamebryo/nimain/NiFloatKey_f6ee80.h): what the code uses, at the places it uses
+// NiAnimationKey_f954d0: STANDIN GUESS(low); partial view of NiAnimationKey (gamebryo/nianimation/NiAnimationKey.h): what the code uses, at the places it uses
 // NiPoint3_f954d0: STANDIN GUESS(low); partial view of NiPoint3 (bsmain/TES_1a4170.h): what the code uses, at the places it uses
 // m_fTime, m_Pos, m_fTension, m_fContinuity, m_fBias, m_DS, m_DD: GUESS(low); as repository header gamebryo/nianimation/NiAnimationKey.h names them
 // pTCB0: GUESS(low); names chosen here: unk and Unk_ names say the place, the others the use

@@ -5,7 +5,7 @@
 // NiPathInterpolator_f668d0::GetLoc, GetConstVelocity, GetPathKeys, GetPercentLoc, GetBit, GetKeyAt, GetTime, GetAnim, KeyType, m_uFlags, m_uiLastPathIdx, m_spPathData, Flags, m_fTime, m_pObject, m_uiNumKeys, m_pkKeys, m_eType, m_ucKeySize, fTime, uiI1, uiI2, fNormTime, keys, uiNumKeys, eType, ucSize, uMask, uiIndex, ucKeySize: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
 // NiTFlags_f668d0: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
 // NiPathInterpolator_f668d0: STANDIN GUESS(low); partial view of NiPathInterpolator (gamebryo/nianimation/NiPathInterpolator.h): what the code uses, at the places it uses
-// NiAnimationKey_f668d0: STANDIN GUESS(low); partial view of NiAnimationKey (gamebryo/nimain/NiFloatKey_f6ee80.h): what the code uses, at the places it uses
+// NiAnimationKey_f668d0: STANDIN GUESS(low); partial view of NiAnimationKey (gamebryo/nianimation/NiAnimationKey.h): what the code uses, at the places it uses
 // NiPosKey_f668d0: STANDIN GUESS(low); partial view of NiPosKey (gamebryo/nianimation/NiAnimationKey.h): what the code uses, at the places it uses
 // NiPointer_f668d0: STANDIN GUESS(low); partial view of NiPointer (bsmain/TES_1a42b0.h): what the code uses, at the places it uses
 // NiPosData_f668d0: STANDIN GUESS(low); partial view of NiPosData (gamebryo/nimain/NiPosData_f716a0.h): what the code uses, at the places it uses

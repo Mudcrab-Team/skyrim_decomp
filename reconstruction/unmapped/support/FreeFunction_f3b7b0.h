@@ -71,7 +71,7 @@ struct CollisionPlane_f3b7b0
 };
 static_assert(sizeof(CollisionPlane_f3b7b0) == 0x10, "CollisionPlane_f3b7b0 size");
 
-// What the code uses of CollisionVolume: its table up to the last slot that is called.
+// What the code uses of CollisionVolume: only its table pointer, which the half space's plane follows.
 class CollisionVolume_f3b7b0
 {
 public:

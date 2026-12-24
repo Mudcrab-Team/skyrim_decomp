@@ -8,7 +8,7 @@
 // Adapted bodies: Function1217330, from src/f4staging/f4blk_142530000_4_o2.cpp (0x142534c70) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 #include "FreeFunction_1217330.h"
 
-// Sets up the object: unk08 to 0, the first table, the shared pointer from the source (raising its count when set), then the second table; returns the object.
+// Sets up the object: value08 to 0, the first table, the shared pointer from the source (raising its count when set), then the second table; returns the object.
 Object_1217330* Function1217330(Object_1217330* a_first, Shared_1217330** a_second)
 {
     a_first->value08 = 0;
