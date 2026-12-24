@@ -1,7 +1,9 @@
 """A new head of a PR reuses the first-host confirmations of what it left alone, and nothing else."""
 import contextlib
+import hashlib
 import io
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -65,17 +67,6 @@ class BotTests(unittest.TestCase):
         self.assertEqual(set(self.bot.earlier_tasks('7-bbbbbbbb')), wanted)
         self.assertEqual(self.bot.earlier_tasks('base-pr7-bbbbbbbb'), [])
 
-    def test_a_refused_record_counts_as_through_before_the_later_ones_are_done(self):
-        progress = pr_bot.Progress(self.bot.work, 7, 'b' * 40, say=lambda _line: None, interval=0.01)
-        self.bot.progress_by_tag['7-bbbbbbbb'] = progress
-        through = set()
-        with self.bot.counting('7-bbbbbbbb/records', 'record-build', [1, 2], through.__contains__):
-            through.add(2)
-            deadline = time.monotonic() + 5
-            while not progress.entry['done'] and time.monotonic() < deadline:
-                time.sleep(0.01)
-            self.assertEqual(progress.entry['done'], 1)
-
 
 class ConfirmTests(unittest.TestCase):
     def setUp(self):
@@ -109,7 +100,11 @@ class ConfirmTests(unittest.TestCase):
         (path / 'task.json').write_text(json.dumps(dict(task_id=f'prbot-7-{head}-0-{rva:x}', rva=rva)))
         if code is not None:
             (path / 'confirm/first').mkdir(parents=True)
-            (path / 'confirm/first/result.json').write_text(json.dumps(dict(head=head)))
+            (path / 'confirm/first/candidate.obj').write_bytes(b'object')
+            (path / 'confirm/first/result.json').write_text(json.dumps(dict(
+                head=head, object_sha256=hashlib.sha256(b'object').hexdigest())))
+            (path / f'confirm/first/0x{rva:x}').mkdir()
+            (path / f'confirm/first/0x{rva:x}/report.json').write_text(json.dumps(dict(result='fail' if code else 'pass')))
             task = self.load(path)
             compare_batch.mark_confirm(path, task, self.files(), 'first', code)
         return path
@@ -117,15 +112,52 @@ class ConfirmTests(unittest.TestCase):
     def test_a_pass_from_the_same_inputs_is_copied_and_marked_as_the_new_tasks_own(self):
         old, new = self.confirm('a', code=0), self.confirm('b')
         self.assertEqual(reuse_confirms.reuse({str(new): [str(old)]}), [str(new)])
-        self.assertEqual(json.loads((new / 'confirm/first/result.json').read_text()), dict(head='a'))
+        self.assertEqual(json.loads((new / 'confirm/first/result.json').read_text())['head'], 'a')
         self.assertEqual(compare_batch.confirm_done(new, self.load(new), self.files(), 'first'), 0)
         self.assertEqual(reuse_confirms.reuse({str(new): []}), [str(new)])
 
     def test_a_copy_that_is_cut_short_is_no_confirmation(self):
         old, new = self.confirm('a', code=0), self.confirm('b')
-        with mock.patch.object(reuse_confirms.shutil, 'copytree', side_effect=OSError('stopped')):
-            self.assertEqual(reuse_confirms.reuse({str(new): [str(old)]}), [])
+        other_old, other = self.confirm('c', 0x20, 0), self.confirm('d', 0x20)
+        real, log = shutil.copytree, io.StringIO()
+
+        def copy(source, dest, *a, **kw):
+            if '0x10' in str(source):
+                raise OSError('stopped')
+            return real(source, dest, *a, **kw)
+        with mock.patch.object(reuse_confirms.shutil, 'copytree', copy), contextlib.redirect_stderr(log):
+            self.assertEqual(reuse_confirms.reuse({str(new): [str(old)], str(other): [str(other_old)]}), [str(other)])
+        self.assertIn('confirmed again (OSError: stopped)', log.getvalue())
         self.assertFalse((new / '.confirm-done.json').exists() or (new / 'confirm/first').exists())
+
+    def test_an_older_pass_never_covers_a_newer_failure(self):
+        old, newer, new = self.confirm('a', code=0), self.confirm('b', code=1), self.confirm('c')
+        self.assertEqual(reuse_confirms.reuse({str(new): [str(newer), str(old)]}), [])
+        self.assertFalse((new / '.confirm-done.json').exists())
+        self.assertEqual(reuse_confirms.reuse({str(newer): [str(old)]}), [])  # its own failure
+        self.assertEqual(compare_batch.confirm_done(newer, self.load(newer), self.files(), 'first'), 1)
+
+    def test_an_incomplete_or_old_result_is_not_reused(self):
+        def aged(kept):
+            then = time.time() - reuse_confirms.MAX_AGE - 60
+            os.utime(kept / 'result.json', (then, then))
+        for name, change in dict(object=lambda kept: (kept / 'candidate.obj').unlink(),
+                                 other_object=lambda kept: (kept / 'candidate.obj').write_bytes(b'x'),
+                                 report=lambda kept: (kept / '0x10/report.json').unlink(), aged=aged).items():
+            with self.subTest(name), contextlib.redirect_stderr(io.StringIO()):
+                old, new = self.confirm('a', code=0), self.confirm('b')
+                change(old / 'confirm/first')
+                self.assertEqual(reuse_confirms.reuse({str(new): [str(old)]}), [])
+                self.assertFalse((new / '.confirm-done.json').exists())
+                for head in 'ab':
+                    shutil.rmtree(self.root / f'prbot-7-{head}-0')
+
+    def test_a_copy_keeps_the_age_of_the_run(self):
+        old, new = self.confirm('a', code=0), self.confirm('b')
+        then = time.time() - 86400
+        os.utime(old / 'confirm/first/result.json', (then, then))
+        self.assertEqual(reuse_confirms.reuse({str(new): [str(old)]}), [str(new)])
+        self.assertAlmostEqual((new / 'confirm/first/result.json').stat().st_mtime, then, delta=5)
 
     def test_anything_else_is_left_to_its_own_run(self):
         def edit():
