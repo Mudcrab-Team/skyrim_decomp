@@ -1,20 +1,16 @@
+// Source exposure: mixed (community declarations; the image's run-time type information; the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing; the class comes from bssystem/ArchiveStream_ec6700.h
 // SPDX-License-Identifier: CC0-1.0
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
 // 0xec6700 Functionec6700
-// Adapted bodies: none.
+// 0xeca650 BSResource::ArchiveStream::~ArchiveStream (scalar deleting destructor)
+// CI hash: 0xec6700 ?Functionec6700@@YAXPEAVArchiveStream@BSResource@@@Z
+// CI hash: 0xeca650 ??_GArchiveStream@BSResource@@UEAAPEAXI@Z
+// Adapted bodies: none
 #include "FreeFunction_ec6700.h"
-#include <intrin.h>
 
-// Release the name and shared reference before restoring the base table.
-void Functionec6700(Objectec6700* object)
+// Destroys an archive stream in place: its name, its share of the archive source and its base.
+void Functionec6700(BSResource::ArchiveStream* a_stream)
 {
-    object->table = &g_derivedec6700;
-    DropNameec6700(&object->name);
-    auto* shared = object->shared;
-// Only the last owner destroys the shared object.
-    if (shared && _InterlockedExchangeAdd(&shared->refs, -1) == 1) {
-        Destroyec6700(shared, 1);
-    }
-    object->table = &g_baseec6700;
+    a_stream->BSResource::ArchiveStream::~ArchiveStream();
 }
