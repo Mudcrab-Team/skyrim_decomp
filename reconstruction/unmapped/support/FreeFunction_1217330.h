@@ -29,5 +29,5 @@ extern std::uint8_t g_table_1ac44c8[];  // address 0x1ac44c8
 // declared only; guess: the table of the object's class
 extern std::uint8_t g_table_1ac4500[];  // address 0x1ac4500
 
-// Sets up the object: unk08 to 0, the first table, the shared pointer from the source (raising its count when set), then the second table; returns the object.
+// Sets up the object: value08 to 0, the first table, the shared pointer from the source (raising its count when set), then the second table; returns the object.
 Object_1217330* Function1217330(Object_1217330* a_first, Shared_1217330** a_second);

@@ -18,7 +18,7 @@ void Holder_f7af60::Functionf7af60(const Vec3_f7af60* p)
     if (o) {
         index = 0xffff;
         object = 0;
-        if (_InterlockedDecrement((long*)&o->refCount) == 0) {  // the count is shared between threads
+        if (_InterlockedDecrement(&o->refCount) == 0) {  // the count is shared between threads
             o->Destroy();
         }
     }

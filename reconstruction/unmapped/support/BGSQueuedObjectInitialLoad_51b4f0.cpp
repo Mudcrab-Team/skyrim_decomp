@@ -3,7 +3,7 @@
 // Code origin: adapted from the sibling decompilation; adapted bodies: BGSQueuedObjectInitialLoad_51b4f0::CheckValid.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x51b4f0 BGSQueuedObjectInitialLoad_51b4f0::CheckValid
-// CI hash: 0x51b4f0 ?CheckValid@BGSQueuedObjectInitialLoad_51b4f0@@UEAA_NXZ
+// CI hash: 0x51b4f0 ?CheckValid@BGSQueuedObjectInitialLoad_51b4f0@@QEAA_NXZ
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1407c0000_a_o2.cpp:679
 // Adapted bodies: BGSQueuedObjectInitialLoad_51b4f0::CheckValid, from src/f4staging/f4blk_1407c0000_a_o2.cpp (0x1407ca6d0) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 #include "BGSQueuedObjectInitialLoad_51b4f0.h"

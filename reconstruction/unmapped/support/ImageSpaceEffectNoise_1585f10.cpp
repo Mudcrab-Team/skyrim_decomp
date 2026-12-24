@@ -21,7 +21,9 @@ float ImageSpaceEffectNoise_1585f10::Function1585f10(float x, float y, float z, 
     ix &= 255;
     iy &= 255;
     iz &= 255;
-    float u = fade_1585f10(x), v = fade_1585f10(y), w = fade_1585f10(z);
+    float u = fade_1585f10(x);
+    float v = fade_1585f10(y);
+    float w = fade_1585f10(z);
     int nx = nextCell_1585f10(ix, width, repeatX);
     int ny = nextCell_1585f10(iy, height, repeatY);
     int nz = nextCell_1585f10(iz, depth, repeatZ);
@@ -31,7 +33,9 @@ float ImageSpaceEffectNoise_1585f10::Function1585f10(float x, float y, float z, 
     int corner010 = permutation[xy01] + iz, corner110 = permutation[xy11] + iz;
     int corner001 = permutation[xy00] + nz, corner101 = permutation[xy10] + nz;
     int corner011 = permutation[xy01] + nz, corner111 = permutation[xy11] + nz;
-    const float farX = x - 1.0f, farY = y - 1.0f, farZ = z - 1.0f;
+    const float farX = x - 1.0f;
+    const float farY = y - 1.0f;
+    const float farZ = z - 1.0f;
     return interpolate_1585f10(
         w,
         interpolate_1585f10(

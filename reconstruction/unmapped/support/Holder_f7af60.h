@@ -26,8 +26,7 @@ public:
     virtual void Unk_00();  // 00
     virtual void Destroy();  // 01
 
-    // volatile: changed with interlocked operations, which take a pointer to a volatile long
-    volatile long refCount;  // 08
+    long refCount;  // 08
 };
 
 // What the code uses of Holder: object, pos and index; the unknown members only keep the places.

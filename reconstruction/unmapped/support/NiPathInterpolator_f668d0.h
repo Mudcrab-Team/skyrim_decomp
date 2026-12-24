@@ -19,13 +19,7 @@ struct NiAnimationKey_f668d0
 {
     enum KeyType
     {
-        NOINTERP = 0,
-        LINKEY = 1,
-        BEZKEY = 2,
-        TCBKEY = 3,
-        EULERKEY = 4,
-        STEPKEY = 5,
-        NUMKEYTYPES = 6
+        NOINTERP = 0
     };
 
     // Returns m_fTime.

@@ -10,11 +10,8 @@
 // What the code uses of CollisionVector: x, y and z.
 struct CollisionVector_f3b7b0
 {
-    // Builds a vector, with the given values when there are any.
+    // Leaves x, y and z unset.
     CollisionVector_f3b7b0()
-    {}
-    // Builds a vector, with the given values when there are any.
-    CollisionVector_f3b7b0(float a, float b, float c) : x(a), y(b), z(c)
     {}
     // Copies x, y and z from v and returns the object.
     CollisionVector_f3b7b0& operator=(const CollisionVector_f3b7b0& v)

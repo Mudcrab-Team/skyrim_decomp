@@ -14,6 +14,6 @@ TargetStruct_c50a40* Functionc50a40(TargetStruct_c50a40* a_object)
     a_object->value00 = 0;
     a_object->value04 = 0;
     a_object->value08 = 0;
-    a_object->value0C = static_cast<std::int32_t>(0x80000000);
+    a_object->value0C = 0x80000000u;
     return a_object;
 }

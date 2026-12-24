@@ -12,6 +12,7 @@
 Object_b078c0* Functionb078c0(Object_b078c0* apArg1, Object2_b078c0* apArg2)
 {
     Functionadbd30(apArg1, apArg2);
+    // The table pointer is written twice, as a base and then a derived constructor would (guess).
     apArg1->pointer00 = g_table_19de6c8;
     apArg1->value48 = apArg2->value48;
     apArg1->pointer00 = g_table_19dfac8;

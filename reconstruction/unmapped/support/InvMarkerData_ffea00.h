@@ -8,7 +8,7 @@
 
 #include <cstdint>
 
-// What the code uses of InvMarkerData: the unknown members only keep the places.
+// What the code uses of InvMarkerData: the member function only, no data member.
 struct InvMarkerData_ffea00
 {
     std::uint16_t ClampRotation(float radians);

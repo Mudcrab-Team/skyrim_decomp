@@ -16,5 +16,5 @@ struct Object_4a7a60
     std::int8_t   flags30;    // 30
 };
 
-// Returns value08 of the object when the 4 bit of its flags30 is set, otherwise 0.
+// Returns value08 of the object when bit mask 0x4 of its flags30 is set, otherwise 0.
 std::uint64_t Function4a7a60(const Object_4a7a60* a_first);

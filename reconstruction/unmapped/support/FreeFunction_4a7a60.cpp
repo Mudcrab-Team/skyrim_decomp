@@ -8,7 +8,7 @@
 // Adapted bodies: Function4a7a60, from src/f4staging/f4blk_140720000_c_o2.cpp (0x14072c470) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 #include "FreeFunction_4a7a60.h"
 
-// Returns value08 of the object when the 4 bit of its flags30 is set, otherwise 0.
+// Returns value08 of the object when bit mask 0x4 of its flags30 is set, otherwise 0.
 std::uint64_t Function4a7a60(const Object_4a7a60* a_first)
 {
     const std::uint32_t flags = a_first->flags30;

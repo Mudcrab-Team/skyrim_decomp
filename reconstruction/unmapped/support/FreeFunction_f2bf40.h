@@ -13,10 +13,10 @@
 // What the code uses of ContactVector: x, y and z.
 struct ContactVector_f2bf40
 {
-    // Builds a vector, with the given values when there are any.
+    // Leaves x, y and z unset.
     ContactVector_f2bf40()
     {}
-    // Builds a vector, with the given values when there are any.
+    // Sets x, y and z from the arguments.
     ContactVector_f2bf40(float xx, float yy, float zz) : x(xx), y(yy), z(zz)
     {}
     // Copies x, y and z from b and returns the object.

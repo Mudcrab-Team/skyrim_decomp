@@ -18,9 +18,6 @@
 // Vector with the arithmetic this unit uses; Unitize goes through Unk2b6540, which has the same three floats.
 struct NiPoint3_f3c5d0
 {
-    // Leaves the components unset.
-    NiPoint3_f3c5d0()
-    {}
     // Sets the three components.
     NiPoint3_f3c5d0(float initialX, float initialY, float initialZ)
 : x(initialX), y(initialY), z(initialZ)
@@ -113,13 +110,14 @@ public:
     NiSphere_f3c5d0 sphere;  // 08
 };
 
-// Normalizes the vector through Function2b6540.
+// Normalizes the vector through Function2b6540. The cast is how this unit reaches it: main defines that function only as a member of Unk2b6540,
+// a view of three floats (unmapped/leaves/Unk2b6540_2b6540.h).
 inline void NiPoint3_f3c5d0::Unitize()
 {
     reinterpret_cast<Unk2b6540*>(this)->Function2b6540();
 }
 
-// Sweeps two bounding spheres over maxTime; on contact returns true with the time, point and, if asked, normals, and returns false otherwise.
+// Sweeps two bounding spheres over maxTime; on contact returns true with the time, point and, if asked, normals, and returns false otherwise; spheres that already overlap and are not approaching get both normals even when not asked.
 bool Functionf3c5d0(float maxTime, const NiBoundingVolume_f3c5d0& volumeA, const NiPoint3_f3c5d0& velocityA, const NiBoundingVolume_f3c5d0& volumeB,
                     const NiPoint3_f3c5d0& velocityB, float& contactTime, NiPoint3_f3c5d0& contactPoint, bool computeNormals, NiPoint3_f3c5d0& normalA,
                     NiPoint3_f3c5d0& normalB);

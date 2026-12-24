@@ -15,9 +15,6 @@
 // Partial view of NiPoint3: x, y and z.
 struct NiPoint3_f954d0
 {
-    // Leaves the members unset.
-    NiPoint3_f954d0()
-    {}
     // Sets x, y and z from the arguments.
     NiPoint3_f954d0(float fX, float fY, float fZ) : x(fX), y(fY), z(fZ)
     {}

@@ -6,7 +6,7 @@
 // BGSQueuedObjectInitialLoad_51b4f0: STANDIN GUESS(low); partial view of BGSQueuedObjectInitialLoad (skyrim_shared/world/BGSQueuedObjectInitialLoad.h): what the code uses, at the places it uses
 // BGSQueuedTerrainUpdate_51b4f0: STANDIN GUESS(low); partial view of BGSQueuedTerrainUpdate (skyrim_shared/world/BGSQueuedObjectUpgrade_51c2e0.h): what the code uses, at the places it uses
 // BGSTerrainNode_51b4f0: STANDIN GUESS(low); partial view of BGSTerrainNode (skyrim_shared/world/BGSTerrainNode.h): what the code uses, at the places it uses
-// unk00, unk44, unk48, unk10, unk14, Unk_00 to Unk_03: GUESS(low); names chosen here: unk and Unk_ names say the place, Function and g_ names the address, the others the use
+// unk00, unk44, unk48, unk10, unk14, Unk_00: GUESS(low); names chosen here: unk and Unk_ names say the place, Function and g_ names the address, the others the use
 #pragma once
 
 #include <cstdint>
@@ -16,8 +16,6 @@ struct BGSTerrainNode_51b4f0
 {
     enum NodeState
     {
-        TerrainUnloaded = 0x2,
-        TerrainAttached = 0x4,
         ObjectsUnloaded = 0x20,
         ObjectsAttached = 0x80,
         ObjectsMapOnly = 0x100
@@ -43,14 +41,11 @@ struct BGSTerrainNode_51b4f0
 };
 static_assert(sizeof(BGSTerrainNode_51b4f0) == 0x50, "BGSTerrainNode_51b4f0 size");
 
-// Partial view of BGSQueuedTerrainUpdate: node; the unknown members only keep the places.
+// Partial view of BGSQueuedTerrainUpdate: node; the one virtual only gives the class its table pointer, the unknown members only keep the places.
 class BGSQueuedTerrainUpdate_51b4f0
 {
 public:
     virtual void Unk_00();  // 00
-    virtual void Unk_01();  // 01
-    virtual void Unk_02();  // 02
-    virtual void Unk_03();  // 03
 
     BGSTerrainNode_51b4f0* node;   // 08
     std::uint32_t          unk10;  // 10
@@ -58,9 +53,9 @@ public:
 };
 static_assert(sizeof(BGSQueuedTerrainUpdate_51b4f0) == 0x18, "BGSQueuedTerrainUpdate_51b4f0 size");
 
-// Partial view of BGSQueuedObjectInitialLoad: its table up to the last slot that is called.
+// Partial view of BGSQueuedObjectInitialLoad: the compared member. Not declared virtual: no table of the image that was searched holds its address.
 class BGSQueuedObjectInitialLoad_51b4f0 : public BGSQueuedTerrainUpdate_51b4f0
 {
 public:
-    virtual bool CheckValid();  // 03
+    bool CheckValid();
 };

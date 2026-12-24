@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: Functionf41b30.
 // duration, normal, constant, velocity, a, firstTime, firstPoint, lastTime, lastPoint, startTime, endTime, interval, aStartPosition, aStart, bStartPosition, bStart, aEndPosition, aEnd, bEndPosition, bEnd, haveFirstContact, fraction, end, time, point, savedTime, savedPoint, motion: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp
-// dot, x, y, z, b, s, xValue, yValue, zValue, rhs: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// dot, x, y, z, b, s, rhs: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
 // SweepPoint_f41b30: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
 // Functionf41b30: GUESS(low); names chosen here: unk and Unk_ names say the place, Function and g_ names the address, the others the use
 #pragma once
@@ -10,10 +10,7 @@
 // What the code uses of SweepPoint: x, y and z.
 struct SweepPoint_f41b30
 {
-    // Builds a point from the values or the point given.
-    SweepPoint_f41b30(float xValue, float yValue, float zValue) : x(xValue), y(yValue), z(zValue)
-    {}
-    // Builds a point from the values or the point given.
+    // Copies x, y and z from rhs.
     SweepPoint_f41b30(const SweepPoint_f41b30& rhs) : x(rhs.x), y(rhs.y), z(rhs.z)
     {}
     // Copies x, y and z from b and returns the object.

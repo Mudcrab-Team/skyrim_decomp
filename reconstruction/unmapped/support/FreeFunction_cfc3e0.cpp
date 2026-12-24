@@ -24,6 +24,7 @@ int SFtowupper_cfc3e0(wchar_t charCode)
                 count = step;
             }
         }
+        // NOTE: original does not test first after the search; when no first value reaches charCode, the read lies past the last pair.
         return g_table_1a26900[first * 2 + 1];
     }
     return charCode;

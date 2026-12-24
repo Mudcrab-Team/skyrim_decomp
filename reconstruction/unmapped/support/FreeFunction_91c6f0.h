@@ -11,7 +11,7 @@
 #include <cstddef>
 #include <cstdint>
 
-// The form type the two notices are sent for.
+// The form type that the code looks for in both forms it tests.
 constexpr FormType kFormType2E = static_cast<FormType>(0x2E);
 
 // declared only, rva: 0x219e588

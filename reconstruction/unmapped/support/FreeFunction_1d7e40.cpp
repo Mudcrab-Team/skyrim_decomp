@@ -12,11 +12,9 @@
 void Function1d7e40(StateFlags_1d7e40* a_object, int state)
 {
     a_object->flags &= 0xFC;
-    std::uint8_t flags = a_object->flags;
     switch (state) {
     case 1:
-        flags |= 1;
-        a_object->flags = flags;
+        a_object->flags |= 1;
         break;
     default:
         break;

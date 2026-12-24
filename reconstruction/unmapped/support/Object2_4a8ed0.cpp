@@ -13,6 +13,7 @@ std::uintptr_t Object2_4a8ed0::GetParameter(const Object_4a8ed0& arFuncData, std
 {
     std::uintptr_t result = 0;
     if (g_rows207eab2[arFuncData.iFunction].unk00 <= 2) {
+        // NOTE: original does not bound auiParam here, although pParam has two words.
         result = arFuncData.pParam[auiParam];
     } else {
         switch (auiParam) {
