@@ -9,7 +9,7 @@
 #include "GameFunctions_330ca0.h"
 
 // Puts 1 in a_result when the actor reference sees the target, else 0; a target that is no actor is only seen by
-// the player's own test. The console reports the answer. Always returns true.
+// the player's own test. The console reports the answer only while the thread's report flag is set. Always returns true.
 bool GameFunctions::GetLineOfSight(TESObjectREFR* a_thisObj, TESObjectREFR* a_target, void*, double& a_result)
 {
     a_result = 0.0;
