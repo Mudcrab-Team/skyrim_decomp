@@ -677,6 +677,24 @@ class AttemptTests(WorkDir):
         self.assertIsNone(bot.attempt(PR, now=3999.0))
         self.assertEqual((bot.runs, bot.comments), (4, []))
 
+    def test_a_session_answer_ends_the_wait_for_a_paused_reviewer_once(self):
+        bot = self.bot_failing_with(pr_bot.ReviewerPaused('codex reviewer paused', 4000.0))
+        with self.assertRaises(pr_bot.ReviewerPaused):
+            bot.attempt(PR, now=5.0)
+        self.assertIsNone(bot.attempt(PR, now=6.0))
+        folder, name = self.work / 'session', f'pr7-{HEAD[:12]}-{"b" * 64}'
+        folder.mkdir()
+        (folder / f'{name}.prompt.txt').write_text('p')
+        answer = folder / f'{name}.answer.json'
+        answer.write_text(json.dumps({'model': pr_bot.CLAUDE_REVIEW_MODEL}))
+        later = time.time() + 60
+        os.utime(answer, (later, later))
+        with self.assertRaises(pr_bot.ReviewerPaused):  # tried again before 4000
+            bot.attempt(PR, now=6.0)
+        os.utime(answer, (1, 1))  # older than that try, which did not get through with it
+        self.assertIsNone(bot.attempt(PR, now=7.0))
+        self.assertEqual(bot.runs, 2)
+
     def test_a_long_pause_holds_the_saved_head_no_longer_than_the_usual_cap(self):
         bot = self.bot_failing_with(pr_bot.ReviewerPaused('codex reviewer paused', 20_000.0))
         with self.assertRaises(pr_bot.ReviewerPaused):

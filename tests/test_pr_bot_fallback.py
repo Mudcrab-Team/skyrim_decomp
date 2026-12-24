@@ -1,5 +1,9 @@
-"""A codex account or capacity failure pauses codex; no other reviewer, and never the Claude CLI, stands in."""
+"""A codex account or capacity failure pauses codex; no other program, and never the Claude CLI, stands in. The prompt
+stays for a desktop session, whose answer counts under the checks of the `session` backend."""
+import contextlib
 import io
+import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -63,6 +67,112 @@ class CodexFailureTests(unittest.TestCase):
                 self.codex = failure
                 self.assertEqual(self.paused(), self.now[0] + pr_bot.CODEX_PAUSE)
                 self.assertEqual(self.names(), ['codex'])
+
+    def left(self, end='prompt.txt'):
+        return sorted((self.dir / 'w/session').glob(f'*.{end}'))
+
+    def answer(self, question, **extra):
+        path = question.with_name(question.name.replace('.prompt.txt', '.answer.json'))
+        path.write_text(json.dumps({'model': pr_bot.CLAUDE_REVIEW_MODEL, 'leak': 'no',
+                                    'functions': {'0x10': {'verdict': 'approve'}}, **extra}))
+        return path
+
+    PROMPT = 'Rules. {"leak": "yes|no"}\nFunctions under review: 0x10\n'
+
+    def test_the_prompt_stays_for_a_session_whose_valid_answer_is_used_before_codex(self):
+        self.bot.config['review_model'] = 'gpt-other'  # never the model asked of a session
+        for failure, kind in (((1, b'ERROR: out of credits\n', b''), pr_bot.ReviewerPaused),
+                              ((subprocess.TimeoutExpired('codex', 1), b'', b''), pr_bot.ReviewTimeout)):
+            with self.subTest(kind=kind):
+                self.codex = failure
+                self.bot.codex_paused_until[0] = 0
+                with self.assertRaises(kind):
+                    self.bot.run_model(self.PROMPT, self.out)
+                question, = self.left()
+                self.assertEqual(question.read_bytes().decode(), self.PROMPT)
+                self.calls.clear()
+                self.answer(question, model='claude-haiku-5-5')  # not the model asked for
+                with self.assertRaises(kind):
+                    self.bot.run_model(self.PROMPT, self.out)
+                path = self.answer(question)
+                self.calls.clear()
+                self.assertEqual(self.bot.run_model(self.PROMPT, self.out), path.read_text())
+                self.assertEqual((self.calls, self.bot.used.reviewer), ([], pr_bot.CLAUDE_REVIEW_MODEL))
+                with self.assertRaises(kind):  # an answer never counts for a changed prompt
+                    self.bot.run_model(self.PROMPT + 'more\n', self.out)
+                for path in (self.dir / 'w/session').iterdir():
+                    path.unlink()
+
+    def test_codex_answering_after_its_pause_takes_the_prompt_back(self):
+        self.paused()
+        self.assertEqual(len(self.left()), 1)
+        self.now[0] += pr_bot.CODEX_PAUSE
+        self.codex = (0, b'', VERDICT.encode())
+        self.assertEqual(self.bot.run_model('p', self.out), VERDICT)
+        self.assertEqual(self.left(), [])
+
+    def test_only_a_usable_answer_that_came_after_the_failure_ends_the_wait(self):
+        pr, folder = dict(number=7, headRefOid='a' * 40), self.dir / 'w/session'
+        folder.mkdir(parents=True)
+        question = folder / ('pr7-' + 'a' * 12 + '-c1-' + 'b' * 64 + '.prompt.txt')
+        question.write_bytes(self.PROMPT.encode())
+        ledger = dict(reviewer_out=1000.0)
+        self.assertFalse(self.bot.answered(pr, ledger))
+        path = self.answer(question, leak=None)
+        self.assertFalse(self.bot.answered(pr, ledger))
+        self.answer(question)
+        self.assertTrue(self.bot.answered(pr, ledger))
+        self.assertFalse(self.bot.answered(pr, dict(next=5)))  # it waits for something else
+        self.assertFalse(self.bot.answered(dict(pr, headRefOid='c' * 40), ledger))
+        os.utime(path, (999, 999))
+        self.assertFalse(self.bot.answered(pr, ledger))
+
+    def test_the_list_gives_each_waiting_prompt_a_folder_and_drops_those_of_an_old_head(self):
+        root, work = self.dir / 'root', self.dir / 'w'
+
+        def git(*args):
+            return subprocess.run(['git', '-c', 'user.name=t', '-c', 'user.email=t@x', *args], cwd=root, check=True,
+                                  capture_output=True, text=True).stdout.strip()
+        root.mkdir()
+        git('init', '-q')
+        (root / 'U.cpp').write_text('unit')
+        (root / '.gitignore').write_text('.local/\n')
+        git('add', '-A')
+        git('commit', '-qm', 'x')
+        head = git('rev-parse', 'HEAD')
+        (root / '.local/packs').mkdir(parents=True)
+        (root / '.local/packs/keep').write_text('private')
+        bot = pr_bot.Bot(root=root, work=work)
+        report = f'.local/tasks/prbot-7-{head[:8]}-0/attempts/001/0x10/report.json'
+        (work / 'tree-1' / report).parent.mkdir(parents=True)
+        (work / 'tree-1' / report).write_text('{}')
+        (work / 'session').mkdir()
+        question = work / 'session' / f'pr7-{head[:12]}-{"b" * 64}.prompt.txt'
+        question.write_bytes(self.PROMPT.encode())
+        bot.fetch_pr = lambda number, sha: None
+        live = dict(headRefOid=head, state='OPEN')
+        bot.gh_json = lambda *a: live
+
+        def listed():
+            said = io.StringIO()
+            with contextlib.redirect_stdout(said):
+                count = bot.waiting_reviews()
+            return count, said.getvalue()
+        count, said = listed()
+        folder = work / 'session' / f'pr7-{head[:12]}'
+        self.assertEqual(count, 1)
+        for part in (question.name, folder.as_posix(), pr_bot.CLAUDE_REVIEW_MODEL):
+            self.assertIn(part, said)
+        for name in ('U.cpp', '.local/packs/keep', report):
+            self.assertTrue((folder / name).is_file(), name)
+        self.answer(question, leak=None)
+        self.assertIn('not usable', listed()[1])
+        self.answer(question)
+        self.assertEqual(listed()[0], 0)
+        live['state'] = 'MERGED'
+        self.assertEqual(listed()[0], 0)
+        self.assertEqual((question.exists(), folder.exists()), (False, False))
+        self.assertEqual((root / '.local/packs/keep').read_text(), 'private')  # nothing deleted through the links
 
     def test_the_claude_cli_is_refused_as_the_backend(self):
         for name in ('claude', ' Claude '):

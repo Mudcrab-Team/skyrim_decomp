@@ -1813,6 +1813,12 @@ class SmallFixTests(Replay):
         self.offered()
         self.push()
 
+    def test_a_fix_that_arrived_stays_spent_after_the_author_rebased_it_away(self):
+        self.fix(self.offered())
+        self.push()
+        elsewhere = git(self.w.origin, 'rev-parse', 'main')
+        self.assertEqual(len(self.bot.small_fixes(7, elsewhere)), 1)
+
     def test_an_offer_of_an_older_bot_is_still_pushed(self):
         self.fix(self.offered())
         state = self.w.state(self.bot, 7)
@@ -1852,7 +1858,8 @@ class SmallFixTests(Replay):
                         self.bot.offer_small_fix(pr, state, {'blocked': 'companion'}, units, {0x4000: 'why'}, [])
                     self.assertEqual(state.get('fix_offer')['files'], files)
                     self.assertEqual(state.get('fix_offer')['editable'], {'16384': files})
-                    self.assertEqual(state.get('fix_offer')['through'], {header: [unit_path(0x4000)]})
+                    self.assertEqual(state.get('fix_offer')['through'],
+                                     {header: [unit_path(0x3000), unit_path(0x4000)]})  # the approved one too
                 else:
                     self.assertIsNone(self.bot.offer_small_fix(pr, state, {'blocked': 'companion'}, units,
                                                                {0x4000: 'why'}, []))
