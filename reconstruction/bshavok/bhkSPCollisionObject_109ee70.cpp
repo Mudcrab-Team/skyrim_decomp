@@ -1,0 +1,46 @@
+// Source exposure: mixed (community headers; CrashLogger PDB names and layouts, sibling decompilation code through bhkSPCollisionObject_109ee70.h; names from a sibling symbol file through bhkRigidBody.h; the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing; names as labelled below.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
+// 0x109ee70 bhkSPCollisionObject::Unk_2C
+// CI hash: 0x109ee70 ?Unk_2C@bhkSPCollisionObject@@UEAAXXZ
+// kHavokScale, SetHavokTransform, column, translation, object, phantom: GUESS(low)
+// Adapted bodies: none
+#include "bhkSPCollisionObject_109ee70.h"
+
+// Game units to Havok units.
+const float kHavokScale = 0.0142875f;
+
+// Turns a rotation and a position of the game into a Havok transform; Havok keeps the columns of the rotation.
+inline void SetHavokTransform(hkTransform& a_out, NiTransform a_world)
+{
+    // The four rows of a transform, seen as floats.
+    float(*columns)[4] = reinterpret_cast<float(*)[4]>(&a_out);
+    for (int column = 0; column < 3; ++column) {
+        columns[column][0] = a_world.rotate.entry[0][column];
+        columns[column][1] = a_world.rotate.entry[1][column];
+        columns[column][2] = a_world.rotate.entry[2][column];
+        columns[column][3] = 0.0f;
+    }
+    __m128 translation;
+    translation.m128_f32[0] = a_world.translate.x * kHavokScale;
+    translation.m128_f32[1] = a_world.translate.y * kHavokScale;
+    translation.m128_f32[2] = a_world.translate.z * kHavokScale;
+    translation.m128_f32[3] = 0.0f;
+    reinterpret_cast<__m128*>(&a_out)[3] = translation;
+}
+
+// Moves the phantom to where the scene object is.
+void bhkSPCollisionObject::Unk_2C()
+{
+    NiAVObject*     object = sceneObject;
+    bhkWorldObject* phantom = body.get();
+    if (object) {
+        object->RecalculateWorldTransform();
+        if (phantom && phantom->referencedObject) {
+            hkTransform transform;
+            SetHavokTransform(transform, object->world);
+            static_cast<bhkSimpleShapePhantom*>(phantom)->sub_140DE09A0(&transform);
+        }
+    }
+}
