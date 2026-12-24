@@ -2,6 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // Adapted bodies: none in this unit; the shared headers it includes name theirs.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// TESImageSpaceModifier::Apply: CRASHLOGGER_PDB(59818@2026.10.24); the PDB name of the compared function
 // 0x2a3940 ImageSpaceModifierInstanceForm::Trigger
 // CI hash: 0x2a3940 ?Trigger@ImageSpaceModifierInstanceForm@@SAPEAV1@PEAVTESImageSpaceModifier@@MPEAVNiAVObject@@@Z
 #include "TESImageSpaceModifier_2a3940.h"

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: CC0-1.0
-// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing; the executable's run-time type information).
 // Code origin: original reconstruction from the pinned image listing.
 // 0x11cf840 MovementAgentPathFollowerStandard::Func11_1410BD2B0
 // Adapted bodies: none.
