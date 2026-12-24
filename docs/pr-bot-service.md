@@ -186,8 +186,9 @@ client error) and the shared backoff follows the cause: seconds for a blip, minu
 time for an exhausted quota. A held self-review is looked at again only when its PR changes.
 
 When Claude reports a used-up usage limit with a reset time, reviews stop until a minute after that time (at most 6
-hours, then Claude is asked again), and PRs that wait for a review are not tried before then. Any other account failure
-pauses reviews for 30 minutes.
+hours, then Claude is asked again). A PR that waits for a review is not tried before then, or for 2 hours if that is
+sooner; with Codex as the first reviewer it waits for whichever is back first. Any other account failure pauses reviews
+for 30 minutes.
 
 ### Your own PRs
 

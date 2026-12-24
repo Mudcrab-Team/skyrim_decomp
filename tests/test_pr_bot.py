@@ -2472,7 +2472,9 @@ class ReviewContextTests(unittest.TestCase):
         text = self.context()
         self.assertNotIn(self.READ_INDEX, text)
         self.assertIn(self.NO_INDEX, text)
-        self.assertIn('a clean body origin report whose clone revisions include momusdigital/fnv_decomp is enough', text)
+        self.assertIn('Everything else in checklist item 2 applies unchanged', text)
+        self.assertIn('the missing index or "unverified" alone is not a ground to reject', text)
+        self.assertNotIn('is enough when the unit claims no adaptation', text)
         index = self.tree / pr_bot.FNV_INDEX
         index.parent.mkdir(parents=True)
         index.write_text('{}\n')

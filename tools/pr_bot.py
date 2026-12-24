@@ -199,15 +199,14 @@ def claude_pause(said, now):
                               minute=int(match['minute'] or 0), second=0, microsecond=0)
         if match['month']:
             reset = reset.replace(month=MONTHS.index(match['month'].lower()) + 1, day=int(match['day']))
-        wait = reset.timestamp() - now
-        if -LIMIT_JUST_PASSED <= wait <= 0:
-            return CODEX_PAUSE
-        if wait < 0:
-            reset = reset.replace(year=reset.year + 1) if match['month'] else reset + datetime.timedelta(days=1)
-            wait = reset.timestamp() - now
+            near = [reset.replace(year=reset.year + n) for n in (-1, 0, 1)]
+        else:
+            near = [reset + datetime.timedelta(days=n) for n in (-1, 0, 1)]
+        # The first of them that is not long gone: read just after midnight, 11:59pm is yesterday's.
+        wait = next(w for w in (at.timestamp() - now for at in near) if w >= -LIMIT_JUST_PASSED)
     except (ValueError, OverflowError, OSError):
         return CODEX_PAUSE  # not a date or time
-    return min(wait + LIMIT_SLACK, LIMIT_PAUSE_CAP)
+    return min(wait + LIMIT_SLACK, LIMIT_PAUSE_CAP) if wait > 0 else CODEX_PAUSE
 
 
 def codex_diagnostic(stderr, prompt):
@@ -3525,7 +3524,13 @@ class Bot:
                     skipped = f'codex skipped for {CODEX_PAUSE // 60} min' if pause else 'this call only'
                     print(f'{stamp()} codex unavailable ({why}); {skipped}', file=sys.stderr, flush=True)
             if text is None:
-                text, reviewer = self.run_claude(prompt, out, model=CLAUDE_REVIEW_MODEL)
+                try:
+                    text, reviewer = self.run_claude(prompt, out, model=CLAUDE_REVIEW_MODEL)
+                except ReviewerPaused as exc:
+                    # Codex is the first choice here, so the PR waits for whichever of the two is back first.
+                    if self.clock() >= self.codex_paused_until[0]:
+                        raise Waiting(str(exc)) from None
+                    raise ReviewerPaused(str(exc), min(exc.until, self.codex_paused_until[0])) from None
         print(f'{stamp()} reviewer: {reviewer}', file=sys.stderr, flush=True)
         self.used.reviewer = reviewer
         return text
@@ -4871,18 +4876,19 @@ class Bot:
                 '', '## Private reading', f'Function packs: {", ".join(packs) or "none found"}.',
                 (f'For the provenance comparison read {FNV_INDEX} and the pinned FNV source files it identifies. '
                  if index else
-                 'The FNV index cannot be read in this review: do not look for it, and skip the checklist sentence '
-                 'that opens the function it lists. Say so once, as the note "FNV index not available on this host" '
-                 'on the first function only. ') + exposure_notice(self.config.get('review_backend')),
+                 f'The file {FNV_INDEX} cannot be read on this host: do not look for it. Everything else in checklist '
+                 'item 2 applies unchanged: compare an FNV function that a pack lists where its source opens, and '
+                 'undeclared reuse or a false origin or licence statement is a blocking ground. Record the gap once, as '
+                 'the note "FNV index not available on this host" on the first function only. ') + exposure_notice(self.config.get('review_backend')),
                 '', 'Records under reports/ for these functions, if any, are older acceptances of earlier source; '
                 'the evidence for this PR is the comparator report and CI result listed above. Review the files this '
                 'PR changes in full; files marked unchanged from main were accepted with earlier functions, so read '
                 'them as context for how these functions use them, as the runbook does for the rest of a unit. The second-host run '
                 'required by item 3 is the CI hash job listed per function; a function listed as passing on both '
-                'hosts has both. The unit files are in the working directory at the paths above. Provenance (item 2): a clean '
-                'body origin report ' + ('plus your own spot check of the FNV index' if index else
-                                         'whose clone revisions include momusdigital/fnv_decomp')
-                + ' is enough when the unit claims no adaptation; "unverified" alone is not a ground to reject.']
+                'hosts has both. The unit files are in the working directory at the paths above. Provenance (item 2): '
+                + ('a clean body origin report plus your own spot check of the FNV index is enough when the unit claims '
+                   'no adaptation; "unverified" alone is not a ground to reject.' if index else
+                   'the missing index or "unverified" alone is not a ground to reject.')]
         return '\n'.join(out)
 
     def fnv_index_readable(self):
@@ -6299,8 +6305,9 @@ class Bot:
                 record = failure_record(previous, failure_signature(exc), at)
                 if isinstance(exc, ReviewerPaused):
                     # The doubling delay would sleep past the reviewer's return; before it, a try only repeats the
-                    # steps ahead of the review.
-                    record['next'] = exc.until
+                    # steps ahead of the review. The hold is saved, so the usual cap keeps a restart under another
+                    # account from waiting out a limit that is no longer its own.
+                    record['next'] = min(exc.until, at + FAILURE_BACKOFF_CAP)
                 if isinstance(exc, HostFailure) and record['count'] >= FAILURE_THRESHOLD and not self.dry_run:
                     meta = dict(head=head, kind='host-failure',
                                 code=(self.code_sha if self.code_sha != 'unknown' else None))
