@@ -4,6 +4,7 @@
 // data, img_n, req_comp, x, y, i, j, good, src, dest, r, g, b: COMMUNITY(nothings/stb@21866938, MIT)
 // convert_format_5a1460: GUESS(low); the body is adapted from the file named in the .cpp
 // stbi_malloc_5a1460, stbi_free_5a1460, compute_y_5a1460, size, memory: GUESS(low); spellings chosen here or taken over from the f4_decomp file
+// compute_y_5a1460 has the weights of stbi__compute_y of the same stb_image.h and stands under the same licence
 // Unk_14369ac98, Unk_14369a810, Unk_cde810, Unk_cde6a0: from bscore/BSNiAllocator.h, labelled there
 // Unk_cde250: GUESS(low); declared in bscore/BSNiAllocator.h
 // g_pointer3211020, g_text1b589f0: GUESS(low); names chosen here

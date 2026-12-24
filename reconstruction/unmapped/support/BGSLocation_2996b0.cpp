@@ -5,7 +5,7 @@
 // 0x2996b0 BGSLocation_2996b0::InitItemImpl
 // CI hash: 0x2996b0 ?InitItemImpl@BGSLocation_2996b0@@UEAAXXZ
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140370000_e_f4.cpp:8
-// Adapted bodies: BGSLocation_2996b0::InitItemImpl and HasFormFlag (there TESForm::HasFlag), from src/f4staging/f4blk_140370000_e_f4.cpp (0x14037eb30) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
+// Adapted bodies: BGSLocation_2996b0::InitItemImpl and HasFlag, LocationArray_2996b0::Remove, HandleCount_2996b0::DecRefCount (there BSHandleRefObject::Release) and HasFormFlag (there TESForm::HasFlag), from src/f4staging/f4blk_140370000_e_f4.cpp (0x14037eb30) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140020000_8_f4_mbstarray-nipoint3copy-nipoint3.cpp:135 resembles HasFormFlag (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #include "BGSLocation_2996b0.h"
 
