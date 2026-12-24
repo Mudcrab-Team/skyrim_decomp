@@ -1,4 +1,4 @@
-// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; skyrim_shared/refs/TESObjectREFR.h and skyrim_shared/refs/TESObjectREFRTyped.h, labelled there; the pinned image listing).
+// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; skyrim_shared/refs/TESObjectREFR.h and skyrim_shared/refs/TESObjectREFRTyped.h, labelled there; skyrim_shared/refs/BSPointerHandleSmartPointer.h and skyrim_shared/refs/FreeFunction_191c00.h; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // TESObjectREFR, TESObjectREFR::GetTeleportData, TESObjectREFR::data, OBJ_REFR::objectReference, TESForm::formType, FormType, DoorTeleportData: from skyrim_shared/refs/TESObjectREFR.h, labelled there
@@ -10,7 +10,9 @@
 // abFlag: GUESS(low); momusdigital/f4_decomp declares no such name in this class
 // Function300cf0: GUESS(low)
 // GetLock: GUESS(low); as bsscript/GameFunctions_358c70.h names the function at 0x301360
-// Function191c00, ObjectRefHandle, BSPointerHandle: GUESS(low); as bsscript/GameFunctions_358c70.h declares them
+// ObjectRefHandle, BSPointerHandle: from skyrim_shared/refs/BSPointerHandleSmartPointer.h, labelled there
+// The two are declared again here: that header cannot be included beside skyrim_shared/refs/TESObjectREFR.h, since both define BSHandleRefObject.
+// Function191c00: GUESS(low); as skyrim_shared/refs/FreeFunction_191c00.h declares it
 // kBaseFormType29, Unk_00 to Unk_98: GUESS(low)
 // a_handle, a_ref, a_set, T: GUESS(low)
 // REFR_LOCK: GUESS(low); as bsscript/GameFunctions_358c70.h declares it
@@ -25,7 +27,7 @@ class BSPointerHandle;
 class REFR_LOCK;
 using ObjectRefHandle = BSPointerHandle<TESObjectREFR>;
 
-void Function191c00(const ObjectRefHandle& a_handle, TESObjectREFR* a_ref, bool a_set);  // defined by repository unit 0x191c00
+void Function191c00(const ObjectRefHandle& a_handle, TESObjectREFR* a_ref, bool a_set);  // defined by repository unit 0x191c00 (skyrim_shared/refs/FreeFunction_191c00.cpp)
 
 // the form type of the base object this acts on
 constexpr FormType kBaseFormType29 = static_cast<FormType>(29);
