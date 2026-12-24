@@ -557,7 +557,7 @@ def pointer_value(value):
     cast = re.match(r'(?:static|reinterpret|const|dynamic)_cast\s*<[^()]*\*\s*(?:const\s*)?>\s*\(', value)
     if cast:
         return closing_paren(value, cast.end() - 1) == len(value)
-    while True:  # `&items[n - 1]` is judged as `&items`
+    while value.startswith('&'):  # `&items[n - 1]` is judged as `&items`
         outer = re.sub(r'\[[^\[\]]*\]|(?<=\w)\([^()]*\)', lambda m: '()' if m.group()[0] == '(' else '', value)
         if outer == value:
             break
@@ -602,9 +602,9 @@ def steps_a_pointer(unit, pos, end, name):
         # `mesh->index[n]` and `entry.index->next` say nothing about a local `index`. After a `)` or a `]`, `* x` may be a
         # product, unless it is assigned to.
         if re.search(rf'(?<!\.)(?<!->)(?<!::)\b{used}\s*(?:->|\[)'
-                     rf'|(?:^|[=(\[,;{{}}!&|?:<>+\-*/%]|\b(?:return|else)\b)\s*\*\s*{used}\b'
-                     rf'|\)\s*\*\s*{used}\s*(?:[+\-*/%&|^]|<<|>>)?=(?!=)'
-                     rf'|\bnew\s*\(\s*(?:static_cast\s*<\s*void\s*\*\s*>\s*\(\s*|\(\s*void\s*\*\s*\)\s*)?{used}\s*\)',
+                     rf'|(?:^|[=(\[,;{{}}!&|?:<>+\-*/%^~]|\b(?:return|else|delete(?:\s*\[\s*\])?|throw|sizeof))\s*\*\s*{used}\b'
+                     rf'|\)\s*\*\s*{used}\s*(?:\+\+\s*)?(?:[+\-*/%&|^]|<<|>>)?=(?!=)'
+                     rf'|\bnew\s*\(\s*(?:(?:static|reinterpret)_cast\s*<\s*void\s*\*\s*>\s*\(\s*|\(\s*void\s*\*\s*\)\s*)?{used}\s*\)',
                      loop_body(code, end)):
             return True
         if declared is None or kind != 'auto':
