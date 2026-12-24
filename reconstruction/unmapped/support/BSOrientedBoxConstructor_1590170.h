@@ -3,12 +3,12 @@
 // Code origin: adapted from the sibling decompilation; adapted bodies: BSOrientedBoxConstructor_1590170::Function1590170.
 // BSOrientedBoxConstructor_1590170::Function1590170: GUESS(low)
 // operator-, operator+, operator*, up, side, lift: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
-// NiPoint3_1590170, cross, dot, unitize, start, end, halfWidth, height, x, y, z, points, attributes, indices, s, v, length, inverse: GUESS(low)
+// cross, dot, unitize, start, end, halfWidth, height, x, y, z, points, attributes, indices, s, v, length, inverse: GUESS(low)
 // BSOrientedBoxConstructor_1590170: EXE_RTTI STANDIN; only what the code uses is declared
 // BSShapeConstructor_1590170, SetSize_1590170, array, count, resized, Unk_00: GUESS(low); names chosen here
 // ResizeArray_1593c70, Array_1593c70: from unmapped/support/FreeFunction_1593c70.h, labelled there
 // BSTArrayScrap, ArrayAlloc_ce1010, ArrayRealloc_ce10a0, capacity, data, size: from unmapped/wrappers/BSTArrayResizeConstruct.h, labelled there
-// NiPoint3_1590170: STANDIN; partial view of NiPoint3, declared because the copy constructor and the assignment that the code uses are not in a header of main that gives the whole class
+// NiPoint3_1590170: STANDIN GUESS(low); partial view of NiPoint3, declared because the copy constructor and the assignment that the code uses are not in a header of main that gives the whole class
 #pragma once
 
 #include <cmath>
