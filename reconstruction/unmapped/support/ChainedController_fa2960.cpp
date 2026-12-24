@@ -20,7 +20,7 @@ void ChainedController_fa2960::SetTarget(void* a_target)
         }
         if (last != this) {
             last->next = this;
-            target->SetChargeTargetLocation(next);
+            target->SetChild(next);
             next = nullptr;
         }
     }

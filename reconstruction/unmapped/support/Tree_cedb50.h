@@ -28,20 +28,6 @@ struct Node_cedb50
     Node_cedb50*        right;           // 30
 };
 
-// The child on the side of the removed node, and on the other side.
-struct Near_cedb50
-{
-    static Node_cedb50*& Same(Node_cedb50* a_node) { return a_node->right; }
-    static Node_cedb50*& Other(Node_cedb50* a_node) { return a_node->left; }
-};
-
-// The same two, mirrored.
-struct Far_cedb50
-{
-    static Node_cedb50*& Same(Node_cedb50* a_node) { return a_node->left; }
-    static Node_cedb50*& Other(Node_cedb50* a_node) { return a_node->right; }
-};
-
 // No data members: partial view of Tree_cedb50.
 struct Tree_cedb50
 {

@@ -19,11 +19,11 @@ void CallbackTable_9c2720::Clear(Callback* a_callback, bool a_freeStorage)
             if (entry->next) {
                 a_callback(entry, &entry->data);
                 entry->next = nullptr;
-                    TableTarget_9c2720* const held = entry->value;
-                    // intrinsic: the count is shared between threads
-                    if (held && _InterlockedExchangeAdd(&held->references, -1) == 1) {
-                        delete held;
-                    }
+                TableTarget_9c2720* const held = entry->value;
+                // intrinsic: the count is shared between threads
+                if (held && _InterlockedExchangeAdd(&held->references, -1) == 1) {
+                    delete held;
+                }
             }
             ++entry;
         }

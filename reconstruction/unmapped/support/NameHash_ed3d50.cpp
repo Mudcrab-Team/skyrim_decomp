@@ -14,7 +14,7 @@ NameHash_ed3d50::NameHash_ed3d50(const char* a_path) : file(0), extension(0)
     const char* const remap = NameTables_ed3d50::Remap();
     const char* current = a_path;
     const char* start = a_path;
-    const std::uint32_t* __restrict table = nullptr;
+    const std::uint32_t* table = nullptr;
     std::uint32_t crc = 0;
     std::uint32_t packed = 0;
     NameTables_ed3d50::CrcTable(table);

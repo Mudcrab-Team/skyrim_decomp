@@ -15,7 +15,7 @@ struct FormattedString_aad470
     char*         data;              // 00
     std::uint32_t size;              // 08
     std::uint32_t capacity;          // 0C
-    char          inlineText[0x10];  // 10
+    char          inlineText[0x80];  // 10
 };
 
 void Format_aad470(FormattedString_aad470* a_string, void* a_first, void* a_second, void* a_third, std::uint64_t a_fourth, std::uint64_t a_fifth, std::uint64_t a_sixth);  // callee at 0xaae040

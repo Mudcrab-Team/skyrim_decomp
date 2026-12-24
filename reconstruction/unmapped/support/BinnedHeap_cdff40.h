@@ -33,7 +33,7 @@ struct ChunkTree_cdff40
     std::uint64_t unk00;  // 00
 };
 
-// Six rings of small chunks and a tree of large ones.
+// Six rings of small chunks and a tree of large ones. A partial view: the last members of the heap are not shown.
 struct BinnedHeap_cdff40
 {
     void AddFree(Chunk_cdff40* a_chunk);

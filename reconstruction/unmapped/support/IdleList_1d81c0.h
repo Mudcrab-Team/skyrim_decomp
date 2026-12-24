@@ -12,13 +12,14 @@
 // No data members: partial view of IdleActor_1d81c0.
 struct IdleActor_1d81c0
 {
-    bool CanUse(TESIdleForm* a_idle);  // callee at 0x673760
+    // Whether the actor, seen as a reference here, can use the idle.
+    static bool CanUse(TESObjectREFR* a_actor, TESIdleForm* a_idle);  // callee at 0x673760
 };
 
 // Partial view of IdleList_1d81c0: the idles of a collection.
 struct IdleList_1d81c0
 {
-    bool HasIdleFor(IdleActor_1d81c0* a_actor, TESObjectREFR* a_target);
+    bool HasIdleFor(TESObjectREFR* a_actor, TESObjectREFR* a_target);
 
     std::uint64_t unk00;      // 00
     std::uint8_t  flags;      // 08

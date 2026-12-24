@@ -8,7 +8,8 @@
 // Adapted bodies: FormattedString_aad470::Construct.
 #include "FormattedString_aad470.h"
 
-// Starts as an empty string in the own buffer, then formats into it.
+// Starts as an empty string in its own buffer of 0x80 characters, then formats into it. The high bit of the capacity
+// marks the buffer as part of the string.
 FormattedString_aad470* FormattedString_aad470::Construct(void* a_first, void* a_second, void* a_third, std::uint64_t a_fourth, std::uint64_t a_fifth, std::uint64_t a_sixth)
 {
     data = inlineText;

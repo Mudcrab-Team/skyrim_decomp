@@ -28,20 +28,6 @@ struct Node_ced960
     Node_ced960*        right;           // 30
 };
 
-// The child on the side of the removed node, and on the other side.
-struct Near_ced960
-{
-    static Node_ced960*& Same(Node_ced960* a_node) { return a_node->left; }
-    static Node_ced960*& Other(Node_ced960* a_node) { return a_node->right; }
-};
-
-// The same two, mirrored.
-struct Far_ced960
-{
-    static Node_ced960*& Same(Node_ced960* a_node) { return a_node->right; }
-    static Node_ced960*& Other(Node_ced960* a_node) { return a_node->left; }
-};
-
 // No data members: partial view of Tree_ced960.
 struct Tree_ced960
 {

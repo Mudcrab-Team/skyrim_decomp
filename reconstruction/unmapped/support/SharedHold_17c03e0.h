@@ -24,7 +24,7 @@ extern std::uint32_t g_heapState_369ac98;  // data at 0x369ac98; 2 once the heap
 // A reference counted block; its destructor is elsewhere.
 struct Block_17c03e0
 {
-    ~Block_17c03e0() noexcept;  // callee at 0x149bce0; noexcept: the release path has no unwind step for it
+    ~Block_17c03e0();  // callee at 0x149bce0
 
     static void operator delete(void* a_memory)
     {

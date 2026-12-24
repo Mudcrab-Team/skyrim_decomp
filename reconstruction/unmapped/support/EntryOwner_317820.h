@@ -12,9 +12,9 @@
 // The heap the links come from; neither call throws.
 struct LinkHeap_317820
 {
-    // noexcept: without it the allocation function gets a terminate frame.
+    // noexcept: the heap reports a failure by returning null.
     void EnsureInit(std::uint32_t* a_state) noexcept;                                    // callee at 0xcde810
-    // noexcept: see above.
+    // noexcept: null means that no block was free.
     void* GetBlock(std::size_t a_bytes, std::uint32_t a_align, bool a_aligned) noexcept;  // callee at 0xcde250
 };
 

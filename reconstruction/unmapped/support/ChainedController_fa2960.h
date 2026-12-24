@@ -2,7 +2,7 @@
 // Code origin: adapted from the sibling decompilation; adapted bodies are named in the .cpp.
 // SPDX-License-Identifier: CC0-1.0
 // ChainedController_fa2960::SetTarget, ChainedController_fa2960, BaseController_fa2960, ControllerTarget_fa2960: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp; where the sibling only has an address, the name is chosen here
-// controllers, target, next, unk10, SetTarget, SetChargeTargetLocation, a_target, a_child, last: GUESS(low); a controller that puts itself at the end of the chain of its object
+// controllers, target, next, unk10, SetTarget, SetChild, a_target, a_child, last: GUESS(low); a controller that puts itself at the end of the chain of its object
 #pragma once
 
 #include <cstdint>
@@ -32,7 +32,7 @@ public:
 // Partial view of ControllerTarget_fa2960: the first controller of the object at 0x18.
 struct ControllerTarget_fa2960
 {
-    void SetChargeTargetLocation(ChainedController_fa2960* a_child);  // callee at 0xeeb360
+    void SetChild(ChainedController_fa2960* a_child);  // callee at 0xeeb360
 
     std::uint64_t             unk00[3];     // 00
     ChainedController_fa2960* controllers;  // 18

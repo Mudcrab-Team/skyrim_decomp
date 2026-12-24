@@ -2,7 +2,7 @@
 // Code origin: adapted from the sibling decompilation; adapted bodies are named in the .cpp.
 // SPDX-License-Identifier: CC0-1.0
 // Outline_11ef0d0::RemoveFace, Outline_11ef0d0, OutlineCorner_11ef0d0, OutlineFace_11ef0d0, OutlineArray_11ef0d0: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp; where the sibling only has an address, the name is chosen here
-// unk00, unk10, data, size, faces, first, second, third, corners, vertices, Find, RemoveFast, a_face, a_key, a_index, index, tail, move, i: GUESS(low); unlinks a triangle from its three corners and from the outline
+// unk00, unk10, data, size, faces, corners, vertices, Find, RemoveFast, a_face, a_key, a_index, index, tail, move, i: GUESS(low); unlinks a triangle from its three corners and from the outline
 #pragma once
 
 #include <cstdint>
@@ -50,9 +50,7 @@ struct OutlineCorner_11ef0d0
 // A triangle.
 struct OutlineFace_11ef0d0
 {
-    OutlineCorner_11ef0d0* first;   // 00
-    OutlineCorner_11ef0d0* second;  // 08
-    OutlineCorner_11ef0d0* third;   // 10
+    OutlineCorner_11ef0d0* corners[3];  // 00
 };
 
 // The corners and triangles of an outline.

@@ -8,7 +8,7 @@
 // Adapted bodies: Arena_10e3660::Take.
 #include "Arena_10e3660.h"
 
-// Small sizes use rows of 16-byte steps, then a larger free span; powers of two up to 8 KiB have rows of their own.
+// Small sizes use rows of 16-byte steps, then a larger free span; 1, 2, 4 and 8 KiB have rows of their own.
 void* Arena_10e3660::Take(std::uint64_t a_size, std::int32_t& a_bytes)
 {
     const std::int32_t rowCount = static_cast<std::int32_t>((a_size + 15) >> 4);
