@@ -12,5 +12,5 @@
 inline void CombatBehaviorContextShout::LoadGame(BGSLoadGameBuffer* a_buffer)
 {
     caster.LoadGame(a_buffer);
-    shout = LoadForm<TESShout>(a_buffer);
+    form = LoadForm<TESShout>(a_buffer);
 }

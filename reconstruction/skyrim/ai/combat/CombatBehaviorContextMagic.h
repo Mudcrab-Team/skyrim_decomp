@@ -2,8 +2,8 @@
 // Code origin: original; the contexts built around a caster and the behaviors that cast, split from CombatBehaviorSavedData.h for size; the bodies are written from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CombatBehaviorContextMagic, CombatBehaviorCastConcentrationSpell, CombatBehaviorCastImmediateSpell, CombatBehaviorContextShout, CombatBehaviorContextUsePotion: EXE_RTTI STANDIN; names from the run-time type names of the image's node classes, declared only as far as the bodies need
-// CombatBehaviorCastConcentrationSpell::Exit, CombatBehaviorCastConcentrationSpell::Enter, CombatBehaviorCastConcentrationSpell::LoadGame, CombatBehaviorCastConcentrationSpell::SaveGame, CombatBehaviorCastImmediateSpell::Exit, CombatBehaviorCastImmediateSpell::Enter, CombatBehaviorCastImmediateSpell::LoadGame, CombatBehaviorCastImmediateSpell::SaveGame, CombatBehaviorContextShout::SaveGame, CombatBehaviorContextUsePotion::SaveGame, CombatBehaviorContextMagic::Enter, CombatBehaviorContextShout::Enter, CombatBehaviorContextShout::LoadGame, CombatBehaviorContextShout::Exit, CombatBehaviorContextUsePotion::Enter, CombatBehaviorContextUsePotion::LoadGame, CombatBehaviorContextUsePotion::Exit: GUESS(low); named after the node slots that call them
-// CombatBehaviorCastConcentrationSpell::CombatBehaviorCastConcentrationSpell, CombatBehaviorCastConcentrationSpell::Update, CombatBehaviorCastConcentrationSpell::timer, CombatBehaviorCastConcentrationSpell::unk08, CombatBehaviorCastImmediateSpell::CombatBehaviorCastImmediateSpell, CombatBehaviorCastImmediateSpell::Update, CombatBehaviorCastImmediateSpell::timer, CombatBehaviorCastImmediateSpell::unk08, CombatBehaviorContextShout::caster, CombatBehaviorContextShout::shout, CombatBehaviorContextUsePotion::caster, CombatBehaviorContextUsePotion::potion, g_aimAngle20a2a70, g_aimAngleScale20a2b30: GUESS(low); the offsets, sizes, order and constants are from the listing
+// CombatBehaviorCastConcentrationSpell::Exit, CombatBehaviorCastConcentrationSpell::Enter, CombatBehaviorCastConcentrationSpell::LoadGame, CombatBehaviorCastConcentrationSpell::SaveGame, CombatBehaviorCastImmediateSpell::Exit, CombatBehaviorCastImmediateSpell::Enter, CombatBehaviorCastImmediateSpell::LoadGame, CombatBehaviorCastImmediateSpell::SaveGame, CombatBehaviorContextMagic::Enter, CombatBehaviorContextShout::Enter, CombatBehaviorContextShout::LoadGame, CombatBehaviorContextShout::Exit, CombatBehaviorContextUsePotion::Enter, CombatBehaviorContextUsePotion::LoadGame, CombatBehaviorContextUsePotion::Exit: GUESS(low); named after the node slots that call them
+// CombatBehaviorCastConcentrationSpell::CombatBehaviorCastConcentrationSpell, CombatBehaviorCastConcentrationSpell::Update, CombatBehaviorCastConcentrationSpell::timer, CombatBehaviorCastConcentrationSpell::unk08, CombatBehaviorCastImmediateSpell::CombatBehaviorCastImmediateSpell, CombatBehaviorCastImmediateSpell::Update, CombatBehaviorCastImmediateSpell::timer, CombatBehaviorCastImmediateSpell::unk08, CombatCasterFormData, CombatCasterFormData::CombatCasterFormData, CombatCasterFormData::SaveGame, CombatCasterFormData::caster, CombatCasterFormData::form, g_aimAngle20a2a70, g_aimAngleScale20a2b30: GUESS(low); the offsets, sizes, order and constants are from the listing
 // CombatBehaviorAccessors, CombatBehaviorAccessors::Fail: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
@@ -118,39 +118,41 @@ public:
     bool    unk08;  // 08
 };
 
-// Caster data and the shout.
-class CombatBehaviorContextShout
+// Caster data and the form that the caster uses. guess: the shout and the potion context share it, since both hold and save the
+// same two things.
+class CombatCasterFormData
+{
+public:
+    CombatCasterFormData() {}
+    CombatCasterFormData(CombatInventoryItem* a_item) : caster(a_item), form(a_item->form) {}
+
+    void SaveGame(BGSSaveGameBuffer* a_buffer)
+    {
+        caster.SaveGame(a_buffer);
+        a_buffer->SaveForm(form, 0);
+    }
+
+    CombatCasterData caster;  // 00
+    TESForm*         form;    // 20
+};
+
+// The form is the shout.
+class CombatBehaviorContextShout : public CombatCasterFormData
 {
 public:
     void Enter();
     void LoadGame(BGSLoadGameBuffer* a_buffer);
     void Exit() {}
-    void SaveGame(BGSSaveGameBuffer* a_buffer)
-    {
-        caster.SaveGame(a_buffer);
-        a_buffer->SaveForm(shout, 0);
-    }
-
-    CombatCasterData caster;  // 00
-    TESForm*         shout;   // 20
 };
 
-// Caster data and the potion.
-class CombatBehaviorContextUsePotion
+// The form is the potion.
+class CombatBehaviorContextUsePotion : public CombatCasterFormData
 {
 public:
     CombatBehaviorContextUsePotion() {}
-    CombatBehaviorContextUsePotion(CombatInventoryItem* a_item) : caster(a_item), potion(a_item->form) {}
+    CombatBehaviorContextUsePotion(CombatInventoryItem* a_item) : CombatCasterFormData(a_item) {}
 
     void Enter() {}
     void LoadGame(BGSLoadGameBuffer* a_buffer);
     void Exit() {}
-    void SaveGame(BGSSaveGameBuffer* a_buffer)
-    {
-        caster.SaveGame(a_buffer);
-        a_buffer->SaveForm(potion, 0);
-    }
-
-    CombatCasterData caster;  // 00
-    TESForm*         potion;  // 20
 };

@@ -12,5 +12,5 @@
 inline void CombatBehaviorContextUsePotion::LoadGame(BGSLoadGameBuffer* a_buffer)
 {
     caster.LoadGame(a_buffer);
-    potion = LoadForm<AlchemyItem>(a_buffer);
+    form = LoadForm<AlchemyItem>(a_buffer);
 }

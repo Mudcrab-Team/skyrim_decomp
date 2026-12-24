@@ -1,7 +1,6 @@
 // Source exposure: mixed (the image's run-time type information; the pinned image listing; through CombatBehaviorTreeNode.h, CombatBehaviorThread.h and BGSSaveGameBuffer.h, CrashLogger PDB names, GPL-3.0 CommonLibSSE fork declarations, CommonLibSSE-NG declarations and sibling decompilation code; community declarations).
 // Code origin: original; the listing and the image's class names; the node, thread and save buffer from their own headers
 // SPDX-License-Identifier: CC0-1.0
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141140000_9_o2.cpp:661 resembles CombatBehaviorContextFlee::Enter (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141140000_8_o2.cpp:1011 resembles CombatBehaviorTreeCreateContextNode::Enter (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // CombatBehaviorTreeNodeObjectBase, CombatBehaviorTreeCreateContextNodeBase, CombatBehaviorTreeCreateContextNode, CombatBehaviorChildSelector: EXE_RTTI
 // CombatBehaviorAttack, CombatBehaviorAttackLow, CombatBehaviorBash, CombatBehaviorCastShout, CombatBehaviorCircleDistant, CombatBehaviorContextCover, CombatBehaviorContextFlankingMovement, CombatBehaviorContextFlee, CombatBehaviorContextHide, CombatBehaviorContextRangedMovement, CombatBehaviorDiveBomb, CombatBehaviorDrinkPotion, CombatBehaviorEquipObject, CombatBehaviorEquipRangedWeapon, CombatBehaviorEquipShout, CombatBehaviorEquipSpell, CombatBehaviorExitWater, CombatBehaviorFindAllyAttackLocation, CombatBehaviorFindAttackLocation, CombatBehaviorFindLateralAttackLocation, CombatBehaviorFleeThroughDoor, CombatBehaviorFleeToAlly, CombatBehaviorForceFail, CombatBehaviorForceSuccess, CombatBehaviorOrbitDistant, CombatBehaviorPause, CombatBehaviorPrepareDualCast, CombatBehaviorPursueTarget, CombatBehaviorSearchCenter, CombatBehaviorSearchWander, CombatBehaviorSetBlackboardData, CombatBehaviorSpawnParallel, CombatBehaviorSpecialAttack, CombatBehaviorStrafe, CombatBehaviorSurround, CombatBehaviorTakeoff: EXE_RTTI STANDIN; template arguments of the image's node classes, with only the members the node templates name; a size is supported only where a compared Exit or LoadGame releases or reserves it, the rest of each behavior is not recovered
@@ -116,13 +115,7 @@ class CombatBehaviorContextFlankingMovement : public CombatBehaviorSavedData
 class CombatBehaviorContextFlee : public CombatBehaviorSavedData
 {
 public:
-    void Enter()
-    {
-        CombatController* const controller = GetCombatController();
-        controller->state->isFleeing = true;
-        controller->Function562db0();
-        controller->inventory->Function825180();
-    }
+    void Enter();
 };
 
 class CombatBehaviorContextHide : public CombatBehaviorSavedData

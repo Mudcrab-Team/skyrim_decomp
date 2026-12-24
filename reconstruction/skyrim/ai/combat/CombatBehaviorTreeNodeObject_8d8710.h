@@ -16,7 +16,7 @@ inline void CombatBehaviorDrinkPotion::Enter()
         bool drank;
         {
             CombatActorLock attacker(GetAttackerRef(GetCombatController()));
-            drank = attacker.actor->DrinkPotion(static_cast<AlchemyItem*>(context->potion), nullptr);
+            drank = attacker.actor->DrinkPotion(static_cast<AlchemyItem*>(context->form), nullptr);
             if (drank) {
                 context->caster.caster->NotifyStartCast(GetCombatController());
             }
