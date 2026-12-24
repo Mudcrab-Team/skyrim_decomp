@@ -279,6 +279,21 @@ class ExportV2Tests(unittest.TestCase):
         hit = ep.funclet_branch_refs(Img(), 0x1000, [(0x1000, None)])
         self.assertEqual([(h['target'], h['mnemonic']) for h in hit], [(0x5000, 'CALL'), (0x7000, 'JMP')])
 
+    def test_a_leaf_does_not_take_in_the_function_it_conditionally_jumps_to(self):
+        def ref(offset, target, mnemonic='JZ'):
+            return {'offset': offset, 'target': target, 'mnemonic': mnemonic, 'target_entry': 0x1030}
+
+        # A leaf at 0x1030 that jumps on a condition to the function at 0x1040, which the analysis counts in.
+        img = self.leaf_image(b'\x90' * 15 + b'\xc3', b'\x90' * 15 + b'\xc3')
+        rows = [ref(0, 0x1040), ref(0x10, 0x1000, 'CALL')]  # the second row is the other function's
+        ranges, refs = ep.leaf_body(img, 0x1030, [(0x1030, 0x1040), (0x1040, 0x1050)], rows)
+        self.assertEqual(ranges, [(0x1030, 0x1040)])
+        self.assertEqual([(r['target'], r['target_entry']) for r in refs], [(0x1040, 0x1040)])
+        # A second piece that no jump reaches, or that does not start a function, stays in the body.
+        for pieces, rows in (([(0x1030, 0x1040), (0x1040, 0x1050)], [ref(0, 0x1000, 'CALL')]),
+                             ([(0x1030, 0x1040), (0x1044, 0x1050)], [ref(0, 0x1044)])):
+            self.assertEqual(ep.leaf_body(img, 0x1030, pieces, rows), (pieces, rows))
+
     def leaf_image(self, first, second=b'\x48\x89\x01\xc3', pdata=()):
         """Synthetic code: a .pdata function 0x1000-0x1015, int3 up to 0x1020, then leaf `first` with `second` after it."""
         code = (b'\x90' * 0x15).ljust(0x20, b'\xcc') + (first + second).ljust(0x80, b'\xcc')

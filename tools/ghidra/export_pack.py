@@ -802,6 +802,28 @@ def funclet_branch_refs(img, rva, funclets):
     return rows
 
 
+def leaf_body(img, rva, ranges, grefs):
+    """(ranges, references) of a leaf without the other functions that the analysis put into its body.
+
+    Where no function is defined at the target of a leaf's conditional tail jump, the analysis follows the jump
+    and counts the target's code as the leaf's own. The size then ran to that code and the jump target was not
+    listed, so the compare could neither size the leaf nor bind the jump. A separate piece that starts a function
+    and is jumped to marks this; the leaf is then the piece that starts it, and its references are that piece's.
+    """
+    own = next(((a, b) for a, b in ranges if a <= rva < b), None)
+    jumped = {r['target'] for r in grefs if r['mnemonic'].startswith('J')}
+    if own is None or not any(a != own[0] and a in jumped and starts_function(img, a) for a, _b in ranges):
+        return ranges, grefs
+    rows = []
+    for r in grefs:
+        if not own[0] <= rva + r['offset'] < own[1]:
+            continue
+        if not own[0] <= r['target'] < own[1]:
+            r = dict(r, target_entry=r['target'])  # the analysis names the leaf as the target's function
+        rows.append(r)
+    return [own], rows
+
+
 def classify(img, addrlib, communities, rva, gmeta, grefs):
     """Return the pack facts for one function: range, unwind, exception data, references and a
     verdict against comparator contract v2."""
@@ -810,6 +832,8 @@ def classify(img, addrlib, communities, rva, gmeta, grefs):
         return {'rva': rva, 'verdict': 'unsupported', 'reasons': ['not-a-function'], 'cautions': []}
     entry = img.pdata_at.get(rva)
     ranges = gmeta['ranges']
+    if not entry and len(ranges) > 1:
+        ranges, grefs = leaf_body(img, rva, ranges, grefs)
     body_lo = min(r[0] for r in ranges)
     body_hi = max(r[1] for r in ranges)
     own, eh, tables = [], None, 0
