@@ -12,7 +12,7 @@
 // kLocation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // IPostCreationModification::Function5cfcc0: GUESS(low) STANDIN; the second virtual of the callback, named by its address
 // fUnk40: GUESS(low) STANDIN; starts at one
-// Unk01 to Unk6F, pad08, unk1B, unk30: GUESS(low) STANDIN
+// Unk01 to Unk6F, unknown08, unk1B, unk30: GUESS(low) STANDIN
 // Adapted bodies: IncRefCount, DecRefCount, NiPointer, ~NiPointer, operator= are treated as adapted; the sources below have bodies of the same shape.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403754a0.cpp:53
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140000000_9_f4.cpp:18
@@ -201,7 +201,7 @@ public:
     virtual void Unk38();
     virtual void Unk39();
     virtual void Unk3A();
-    std::uint8_t pad08[0x12];  // 08
+    std::uint8_t unknown08[0x12];  // 08
     FormType     formType;     // 1A
     std::uint8_t unk1B[5];     // 1B
 };
@@ -417,7 +417,7 @@ public:
     bool CheckWillKill(TESObjectREFR* a_target, MagicItem* a_spell);           // callee at 0x5ccf00
     void ExplodeActor(Actor* a_actor, NiPoint3 a_location, Effect* a_effect);  // callee at 0x5ccbf0
 
-    std::uint8_t pad08[0x34];        // 08
+    std::uint8_t unknown08[0x34];        // 08
     float        magnitudeOverride;  // 3C
 };
 static_assert(offsetof(MagicCaster, magnitudeOverride) == 0x3C, "magnitudeOverride offset");

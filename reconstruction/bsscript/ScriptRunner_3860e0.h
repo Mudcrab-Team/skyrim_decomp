@@ -6,7 +6,7 @@
 // ScriptRunner::m_currentContainer, ScriptRunner::m_currentObject, ScriptRunner::m_currentVars, ScriptRunner::m_global, ScriptRunner::m_scriptRunning, ScriptRunner::m_error, ScriptRunner::m_expError, ScriptRunner::m_ifNested, ScriptRunner::m_ifFlags: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ScriptCompiler, ScriptLocals, SCRIPT_REFERENCED_OBJECT, SCRIPT_REFERENCED_OBJECT::form, SCRIPT_REFERENCED_OBJECT::variableID, Script::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Script3860e0, SCRIPT_FUNCTION3860e0, SCRIPT_OUTPUT, SCRIPT_OUTPUT::Reference, ScriptRunner::m_hasError, dataSize, name, unk00, unk20, unk2C: GUESS(low) STANDIN
-// Script3860e0::IsCompiled, Script3860e0::ReadShort, kCompiledFlag, g_currentLine31e0154, g_text1844e20, g_text1844e70: GUESS(low) STANDIN
+// Script3860e0::IsCompiled, Script3860e0::ReadShort, kCompiledBit, g_currentLine31e0154, g_text1844e20, g_text1844e70: GUESS(low) STANDIN
 // a_script, a_index, a_locals, a_opcode, a_format, a_expression, a_owner, a_lineSize, a_offset, a_skipLines, a_currentLine, a_endian, a_actionInit: GUESS(low) STANDIN
 // TESForm, TESObjectREFR: declared in the included header
 #pragma once
@@ -55,8 +55,8 @@ public:
 
     bool IsCompiled() const
     {
-        constexpr std::uint32_t kCompiledFlag = 3;
-        return (formFlags >> kCompiledFlag) & 1;
+        constexpr std::uint32_t kCompiledBit = 3;
+        return (formFlags >> kCompiledBit) & 1;
     }
 
     // The compiled data is a row of 16-bit values.

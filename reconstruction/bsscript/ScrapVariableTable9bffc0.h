@@ -28,7 +28,7 @@ public:
 struct ScrapVariableEntry9bffc0
 {
     // Called for every slot before it is emptied; it does nothing.
-    // noexcept: the callee is an empty function, so it cannot throw.
+    // noexcept: the target's exception data has no entry at this call, the first one belongs to the next call; the callee is an empty function.
     static void Visit(const BSFixedString& a_key, const ScriptValue9bffc0& a_value) noexcept;  // callee at 0x9c1390
 
     BSFixedString             key;    // 00

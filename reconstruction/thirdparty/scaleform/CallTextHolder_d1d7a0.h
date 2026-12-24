@@ -8,10 +8,10 @@
 
 #include "CallText_dd5790.h"
 
-// Owner of string handles that were made with new.
+// Stand-in for the code that deletes string handles made with new; the real owner is not known.
 template <class T>
 struct CallTextHolder_d1d7a0
 {
-    // Deletes one string handle.
+    // Emission helper, not compared: deletes one string handle, which makes the compiler emit its deleting destructor.
     static void FreeText(T* a_text) { delete a_text; }
 };

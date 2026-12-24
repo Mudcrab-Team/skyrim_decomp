@@ -8,5 +8,5 @@
 // Adapted bodies: none.
 #include "CallTextHolder_d1d7a0.h"
 
-// Instantiating FreeText defines the scalar deleting destructor of the string handle, the function compared here.
+// Emission helper, not compared: instantiating FreeText defines the scalar deleting destructor of the string handle, the function compared here.
 template void CallTextHolder_d1d7a0<CallText>::FreeText(CallText*);

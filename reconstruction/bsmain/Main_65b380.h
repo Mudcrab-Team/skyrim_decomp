@@ -20,7 +20,7 @@ extern const char* g_prefsFolder2077cc0;      // data at 0x2077cc0
 extern const char* g_prefsFileName20b57b8;    // data at 0x20b57b8
 
 // Creates one directory; the second argument goes to the system call.
-// noexcept: it only wraps that call.
+// noexcept: the target's exception data has no entry at this call, the first one belongs to the next call; the function only wraps the system call.
 void MakeDirectory662760(const char* a_path, void* a_attributes) noexcept;  // callee at 0x662760
 
 // Returns the collection of preference settings, built at the first use.

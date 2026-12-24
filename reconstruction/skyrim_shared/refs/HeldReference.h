@@ -206,6 +206,7 @@ public:
         }
     }
 
+    // The copy sets its pointer again after it took the reference.
     HeldReference(const HeldReference& a_other) : object(a_other.object) { object = AddUse(a_other.object); }
 
     ~HeldReference()

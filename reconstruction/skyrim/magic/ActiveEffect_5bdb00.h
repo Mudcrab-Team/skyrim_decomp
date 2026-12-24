@@ -4,7 +4,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140c50000_0_f4.cpp:759
 // ActiveEffect, CheckSkillUseConditions, CheckCustomSkillUseConditions, GetCasterHandle, IsFlag80000Set, hCaster, pSpell, pEffect, uiFlags, EffectItem, pEffectSetting, EffectSetting, eArchetype, EffectArchetypes, IsFlagSet: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // IsCasting, GetCastingType: GUESS(medium); the cited sibling uses these names for the same calls
-// CastingActor5bdb00, CastItem5bdb00, ArchetypeInfo2076028, g_archetypeInfo2076028, flags, a_archetype, a_flagIndex, a_spell, kUsesSkillFlag, kConcentration, Unk00..Unk54, pad00, unk04, unk08, unk38, unk50: GUESS(low) STANDIN
+// CastingActor5bdb00, CastItem5bdb00, ArchetypeInfo2076028, g_archetypeInfo2076028, flags, a_archetype, a_flagIndex, a_spell, kUsesSkillFlag, kConcentration, Unk00..Unk54, unknown00, unk04, unk08, unk38, unk50: GUESS(low) STANDIN
 // Adapted bodies: IsFlagSet is treated as adapted; the sources below have a body of the same shape.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14113b090.cpp:94
 #pragma once
@@ -73,13 +73,13 @@ inline bool IsFlagSet(std::uint32_t a_archetype, std::uint32_t a_flagIndex)
 class EffectSetting
 {
 public:
-    std::uint8_t  pad00[0xC0];  // 00
+    std::uint8_t  unknown00[0xC0];  // 00
     std::uint32_t eArchetype;   // C0
 };
 
 struct EffectItem
 {
-    std::uint8_t   pad00[0x10];     // 00
+    std::uint8_t   unknown00[0x10];     // 00
     EffectSetting* pEffectSetting;  // 10
 };
 

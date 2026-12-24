@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation).
+// Source exposure: mixed (the pinned image listing and its RTTI; the public Fallout 4 sibling decompilation).
 // Code origin: declarations follow the accepted neighbour BSPathingStreamSimpleBufferWrite_11eb910; offsets come from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1424f0000_9_o2.cpp:1033

@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; community headers; CrashLogger names through the included header).
 // Code origin: adapted from the cited sibling source; types, members and offsets come from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Recipe: reconstruction/recipes/o2-fpfast-reconstruction.json (the float absolute value is a single mask with no double round trip)
+// Recipe: reconstruction/recipes/o2-fpfast-reconstruction.json
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d7c920.cpp:1
 // 0x67be00 Actor::UpdateLowMovement
 // CI hash: 0x67be00 ?UpdateLowMovement@Actor@@QEAAXM@Z

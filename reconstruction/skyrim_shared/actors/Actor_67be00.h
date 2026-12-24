@@ -11,7 +11,7 @@
 // g_processLists219e570: GUESS(low); the name the merged units use
 // uiRefCount, MovementMessage, OptWarpToMessage: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // kMovementContext, g_epsilon17ed698: GUESS(low) STANDIN
-// Unk01 to Unk0E, unk000, pad010, unk068, unk0C, unk04: GUESS(low) STANDIN
+// Unk01 to Unk0E, unk000, unknown010, unk068, unk0C, unk04: GUESS(low) STANDIN
 // Adapted bodies: IncRef, DecRef, Acquire, Release, BSTSmartPointer, ~BSTSmartPointer are treated as adapted; the sources below have bodies of the same shape.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1427338a0.cpp:95
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1401620f0.cpp:123
@@ -152,7 +152,7 @@ public:
     virtual void Unk0E();              // 0E
     virtual bool GetControlsDriven();  // 0F
 
-    std::uint8_t                               pad010[0x148];    // 010
+    std::uint8_t                               unknown010[0x148];    // 010
     BSTArray<BSTSmartPointer<MovementMessage>> spMessagesA;      // 158
     BSTArray<OptWarpToMessage>                 WarpToMessagesA;  // 170
 };

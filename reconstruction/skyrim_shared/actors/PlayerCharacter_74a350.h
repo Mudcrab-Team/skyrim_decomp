@@ -4,7 +4,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140ea0000_2_f2.cpp:8
 // PlayerCharacter, GetDialogueViewingOffsetAngle, MenuTopicManager, PlayerCamera, dialogueActive, yaw: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // GetSpeaker: CRASHLOGGER_PDB(59818@2026.10.24)
-// g_menuTopicManager31df408, g_playerCamera31a5478, g_faceSpeaker20b763c, kPi, kTwoPi, pad00: GUESS(low) STANDIN
+// g_menuTopicManager31df408, g_playerCamera31a5478, g_faceSpeaker20b763c, kPi, kTwoPi, unknown00: GUESS(low) STANDIN
 // NiPoint3, TESObjectREFR, Actor, GetLookingAtLocation: declared in skyrim_shared/refs/HeldReference.h
 #pragma once
 
@@ -20,7 +20,7 @@ class MenuTopicManager
 public:
     TESObjectREFR* GetSpeaker();  // callee at 0x5f06c0
 
-    std::uint8_t pad00[0xB1];     // 00
+    std::uint8_t unknown00[0xB1];     // 00
     bool         dialogueActive;  // B1
 };
 static_assert(offsetof(MenuTopicManager, dialogueActive) == 0xB1, "dialogueActive offset");
@@ -28,7 +28,7 @@ static_assert(offsetof(MenuTopicManager, dialogueActive) == 0xB1, "dialogueActiv
 class PlayerCamera
 {
 public:
-    std::uint8_t pad00[0x154];  // 000
+    std::uint8_t unknown00[0x154];  // 000
     float        yaw;           // 154
 };
 static_assert(offsetof(PlayerCamera, yaw) == 0x154, "yaw offset");

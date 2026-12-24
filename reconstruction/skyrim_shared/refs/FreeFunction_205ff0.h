@@ -1,10 +1,11 @@
-// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; CrashLogger names; community headers).
+// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; community headers).
 // Code origin: declarations follow the cited sibling; offsets come from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14018cbb0.cpp:238
 // ConstructUnloadedRef, UnloadedRefData, UnloadedRefData::iRefID, UnloadedRefData::iParentSpaceID, UnloadedRefData::uiCellKey: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // File205ff0, File205ff0::Duplicate, File205ff0::Seek, File205ff0::SeekForm, Cell205ff0, Cell205ff0::GetTempDataOffset, Cell205ff0::FindReferenceInFile, WorldSpace205ff0, WorldSpace205ff0::SeekCell: GUESS(low) STANDIN
-// DataHandler205ff0, DataHandler205ff0::ConstructObject, Process205ff0, ActorHandle205ff0, ActorHandle205ff0::handle, Actor205ff0, Actor205ff0::GetCurrentProcessType, Actor205ff0::GetActorHandle, Actor205ff0::currentProcess, ProcessLists205ff0, ProcessLists205ff0::RemoveReference: GUESS(low) STANDIN
+// ProcessLists: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// DataHandler205ff0, DataHandler205ff0::ConstructObject, Process205ff0, ActorHandle205ff0, ActorHandle205ff0::handle, Actor205ff0, Actor205ff0::GetCurrentProcessType, Actor205ff0::GetActorHandle, Actor205ff0::currentProcess, ProcessLists::RemoveReference: GUESS(low) STANDIN
 // LookupFormByID205ff0, GetFormFile205ff0, g_cell21a3670, g_worldSpace21a3678, g_dataHandler219ded8, g_processLists219e570, gFlags_tls_0x670, g_suppressCellCreation_tls_0x5d8: GUESS(low) STANDIN
 // a_cacheSize, a_offset, a_form, a_file, a_formID, a_cellX, a_cellY, a_index, a_queued, a_check, a_source, a_actor, a_processType, a_data, a_outRef, unk00, unk68: GUESS(low) STANDIN
 // TESForm, TESObjectREFR, NiPointer, BSHandleRefObject: declared in the included headers
@@ -73,7 +74,7 @@ public:
 };
 static_assert(offsetof(Actor205ff0, currentProcess) == 0xF8, "actor process offset");
 
-class ProcessLists205ff0
+class ProcessLists
 {
 public:
     void RemoveReference(ActorHandle205ff0 a_actor, std::int32_t a_processType);  // callee at 0x77a940
@@ -92,7 +93,7 @@ extern Cell205ff0*         g_cell21a3670;          // data at 0x21a3670
 extern WorldSpace205ff0*   g_worldSpace21a3678;    // data at 0x21a3678
 
 extern DataHandler205ff0*  g_dataHandler219ded8;   // data at 0x219ded8
-extern ProcessLists205ff0* g_processLists219e570;  // data at 0x219e570
+extern ProcessLists* g_processLists219e570;  // data at 0x219e570
 
 // Set while a reference is made this way.
 extern __declspec(thread) std::uint32_t gFlags_tls_0x670;

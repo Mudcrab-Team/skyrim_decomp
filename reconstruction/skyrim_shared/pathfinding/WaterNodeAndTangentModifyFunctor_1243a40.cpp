@@ -15,13 +15,13 @@ bool WaterNodeAndTangentModifyFunctor::operator()(BSPathingNode& a_node) const
     NiPoint3 point(moved.location);
 
     float height = point.z;
-    if (BSNavmeshMath::SnapPointToPlane(point, *planeNormal, *planePoint, height) && height > point.z) {
+    if (BSNavmeshMath::SnapPointToPlane(point, *planePoint, *planeNormal, height) && height > point.z) {
         point.z = height;
         moved.location = point;
         a_node.location = moved;
 
         NiPoint3 tangent(a_node.tangent);
-        if (BSNavmeshMath::SnapPointToPlane(tangent, g_pointOrigin331c458, *planePoint, tangent.z)) {
+        if (BSNavmeshMath::SnapPointToPlane(tangent, g_pointOrigin331c458, *planeNormal, tangent.z)) {
             a_node.tangent = tangent;
         }
     }

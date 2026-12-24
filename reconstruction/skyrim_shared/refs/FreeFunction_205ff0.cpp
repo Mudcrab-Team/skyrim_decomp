@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; CrashLogger names; community headers).
+// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; community headers).
 // Code origin: adapted from the cited sibling body and checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
@@ -70,7 +70,7 @@ void ConstructUnloadedRef(const UnloadedRefData& a_data, NiPointer<TESObjectREFR
         if (actor) {
             const bool disabled = (actor->formFlags & kInitiallyDisabled) != 0;
             if (disabled) {
-                ProcessLists205ff0* const processLists = g_processLists219e570;
+                ProcessLists* const processLists = g_processLists219e570;
                 processLists->RemoveReference(actor->GetActorHandle(), actor->GetCurrentProcessType());
                 delete actor->currentProcess;
                 actor->currentProcess = nullptr;

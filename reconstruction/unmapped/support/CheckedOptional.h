@@ -4,7 +4,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142570000_9_o2.cpp:929
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142590000_1_o2.cpp:1129
 // Optional::HasData, Optional::Get, Optional::Destroy, Optional::Clear: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// CheckedOptional, CheckedOptionalBase, CheckHasData, storage, hasData, a_line, g_text1acd2d8, g_text1acd2e8, g_text1acd260: GUESS(low) STANDIN
+// CheckedOptional, CheckedOptionalBase, CheckHasData, kDestroyLine, kGetLine, kClearLine, storage, hasData, a_line, g_text1acd2d8, g_text1acd2e8, g_text1acd260: GUESS(low) STANDIN
 // TextViewShared, ReportFailure128e9d0: declared in unmapped/buffers/TextViewShared.h
 // Adapted bodies: the destructor, HasData, Get, Destroy and Clear follow the first cited class and the split into two classes the second one, both of momusdigital/f4_decomp@ac7151ed (CC0-1.0).
 #pragma once
@@ -40,26 +40,31 @@ public:
     // Returns the value.
     T& Get()
     {
-        CheckHasData(362);
+        CheckHasData(kGetLine);
         return *reinterpret_cast<T*>(storage);
     }
 
     // Runs the destructor of the value.
     void Destroy()
     {
-        CheckHasData(356);
+        CheckHasData(kDestroyLine);
         Get().~T();
     }
 
     // Destroys the value and marks it as absent.
     void Clear()
     {
-        CheckHasData(380);
+        CheckHasData(kClearLine);
         Destroy();
         hasData = false;
     }
 
 private:
+    // Source lines of the checks, which a report names.
+    static constexpr int kDestroyLine = 356;
+    static constexpr int kGetLine = 362;
+    static constexpr int kClearLine = 380;
+
     // Reports a missing value and stops in the debugger if the report asks for it.
     void CheckHasData(int a_line) const
     {

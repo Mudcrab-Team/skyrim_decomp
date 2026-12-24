@@ -4,7 +4,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142810000_9_f4.cpp:70
 // InitLensFlare152f520: GUESS(low) STANDIN; follows the sibling's name of the same function
 // CreateTriShape: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// g_lensFlareQuad_3435c68, QuadShape152f520, QuadPoint152f520, QuadTexCoord152f520, x, y, z, u, v: GUESS(low) STANDIN
+// g_lensFlareQuad_3435c68, kLensFlareContext, QuadShape152f520, QuadPoint152f520, QuadTexCoord152f520, x, y, z, u, v: GUESS(low) STANDIN
 // a_triangleCount, a_indices, a_vertexCount, a_points, a_texCoords, a_unk05, a_unk06, a_unk07, a_unk08, a_unk09, a_unk10, a_unk11, a_unk12, a_unk13, a_unk14: GUESS(low)
 // AutoMemContext, NiPointer, NiRefObject: declared in the included headers
 #pragma once

@@ -5,7 +5,7 @@
 // BGSSceneActionPackage, BGSSceneAction, BGSScene, AIProcess, ActorPackage, TESPackage, UpdateAction, StartAction, EndAction, iActorID, iStartPhase, iEndPhase, iFlags, bActive, bActionComplete, iUniqueID, iCurrentPackIndex, PackagesA, pParentQuest, CurrentPackage, pPackage, GetProcedureIndexRunning: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // GetPackageThatIsRunning, g_packageProcedures20b7dc0: GUESS(low); the names of the accepted unit skyrim/ai/AIProcess_6e9b70.h
 // procedureType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// PackageArray3ac2e0, GetData, data, capacity, size, kLastProcedure, IsDisabled, IsAtLastProcedure, Unk01..Unk0F, Unk12, unk00, pad00, unk20, pad15, a_scene, a_index, a_form, a_package, a_process: GUESS(low) STANDIN
+// PackageArray3ac2e0, GetData, data, capacity, size, kLastProcedure, IsDisabled, IsAtLastProcedure, Unk01..Unk0F, Unk12, unk00, unknown00, unk20, unknown15, a_scene, a_index, a_form, a_package, a_process: GUESS(low) STANDIN
 // TESQuest, TESForm, Actor: declared in TESQuest_3d8790.h, skyrim_shared/forms/TESForm.h and skyrim_shared/refs/HeldReference.h
 // Adapted bodies: IsDisabled is treated as adapted; the sources below have a body of the same shape.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400fa9e0.cpp:30
@@ -37,7 +37,7 @@ public:
     TESPackage*  GetPackageThatIsRunning();         // callee at 0x6e9a80
     std::int32_t GetProcedureIndexRunning() const;  // callee at 0x6e9ab0
 
-    std::uint8_t pad00[0x18];     // 00
+    std::uint8_t unknown00[0x18];     // 00
     ActorPackage CurrentPackage;  // 18
 };
 
@@ -85,7 +85,7 @@ public:
     std::uint32_t iFlags;               // 10
     bool          bActive : 1;          // 14
     bool          bActionComplete : 1;  // 14, bit 1
-    std::uint8_t  pad15[3];             // 15
+    std::uint8_t  unknown15[3];             // 15
     std::uint32_t iUniqueID;            // 18
 };
 static_assert(sizeof(BGSSceneAction) == 0x20, "BGSSceneAction size");

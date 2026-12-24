@@ -56,7 +56,8 @@ bool BGSCameraPath::InitParents()
             }
             index = previousIndex;
         }
-        // a deleted path and one without a known neighbour go to the end
+        // A deleted path goes to the end, and so does one whose previous path is not in the list. A path without a previous
+        // one goes to the front.
         if (index == NiFormArray::kNoIndex || IsFormDeleted()) {
             index = siblings->formCount + 1;
         }

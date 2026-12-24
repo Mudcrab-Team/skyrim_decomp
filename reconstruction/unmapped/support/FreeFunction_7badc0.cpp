@@ -8,7 +8,8 @@
 // Adapted bodies: the function follows the cited one of momusdigital/f4_decomp@ac7151ed (CC0-1.0).
 #include "FreeFunction_7badc0.h"
 
-// Takes the door as the one to go through if it is near enough, can be opened by the walker and can be reached.
+// Takes the door as the one to go through if the walker can open and reach it. A door that is close to the search
+// target is taken only when the walker is closer to it than the target.
 bool Function7badc0(TESObjectREFR* a_reference, TESObjectREFR* a_other)
 {
     if (!a_reference || a_reference->IsDeleted() || a_reference->IsTemporary() || a_reference->IsDisabled())
@@ -22,7 +23,7 @@ bool Function7badc0(TESObjectREFR* a_reference, TESObjectREFR* a_other)
         return false;
     }
 
-    const float limit = g_searchTarget32507a0 && g_searchTarget32507a0->GetInterior() ? kNearDistance : kFarDistance;
+    const float limit = g_searchTarget32507a0 && g_searchTarget32507a0->GetInterior() ? kInteriorDistance : kExteriorDistance;
     const float distance = a_reference->GetDistanceBetweenSquared(a_other, false, false);
     const float targetDistance = a_reference->GetDistanceBetweenSquared(g_searchTarget32507a0, false, false);
     if (targetDistance > limit * limit || targetDistance > distance)
@@ -38,10 +39,10 @@ bool Function7badc0(TESObjectREFR* a_reference, TESObjectREFR* a_other)
             }
         }
 
-        const BSPathingLocation target = g_pathing31df208->BuildFollowPath(a_other);
+        const BSPathingLocation walkerLocation = g_pathing31df208->BuildFollowPath(a_other);
         Pathing*                pathing = g_pathing31df208;
-        const BSPathingLocation origin = pathing->Function4d7410(a_reference->Function3010a0(), a_reference);
-        if (!g_pathing31df208->CanCreatePath(target, origin, nullptr))
+        const BSPathingLocation doorLocation = pathing->Function4d7410(a_reference->Function3010a0(), a_reference);
+        if (!g_pathing31df208->CanCreatePath(walkerLocation, doorLocation, nullptr))
         {
             return false;
         }

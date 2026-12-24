@@ -10,7 +10,7 @@
 // TESObjectREFR::GetInterior, TESObjectREFR::Function3010a0, TESObjectREFR::Function68be80: GUESS(low); the last two are the names the merged units use, in other classes
 // IsTemporary: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
 // Function7badc0, Pathing::Function4d7410, kLockedBit: GUESS(low) STANDIN
-// g_pathing31df208, g_searchTarget32507a0, g_foundDoor3250790, g_object31df298, kNearDistance, kFarDistance: GUESS(low) STANDIN
+// g_pathing31df208, g_searchTarget32507a0, g_foundDoor3250790, g_object31df298, kInteriorDistance, kExteriorDistance: GUESS(low) STANDIN
 // refCount, ptr, unk00, unk08, unk14, unk30: GUESS(low) STANDIN
 // Adapted bodies: IsDeleted, IsDisabled, IsTemporary, IncRefCount, DecRefCount, IsLocked, operator= are treated as adapted; the sources below have bodies of the same shape.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00440000_o2.cpp:49032
@@ -174,8 +174,8 @@ public:
 };
 
 // The squares of these limit how far the found door may be from the one it is searched for.
-constexpr float kNearDistance = 128.0f;
-constexpr float kFarDistance = 800.0f;
+constexpr float kInteriorDistance = 128.0f;
+constexpr float kExteriorDistance = 800.0f;
 
 extern Pathing*                 g_pathing31df208;       // data at 0x31df208
 extern TESObjectREFR*           g_searchTarget32507a0;  // data at 0x32507a0

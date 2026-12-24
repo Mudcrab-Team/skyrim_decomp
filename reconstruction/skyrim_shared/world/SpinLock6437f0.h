@@ -14,7 +14,8 @@
 class SpinLock6437f0 : public BSSpinLock
 {
 public:
-    // noexcept: it only spins and sleeps, so nothing in it can throw.
+    // noexcept: in 0x6437f0 and 0x785240 the target's exception data has no entry at this call, the first one belongs
+    // to a later call; the function only spins and sleeps.
     void Lock(std::uint32_t a_pauses = 0) noexcept;  // callee at 0x1b4d80
 };
 static_assert(sizeof(SpinLock6437f0) == 0x8, "SpinLock6437f0 size");

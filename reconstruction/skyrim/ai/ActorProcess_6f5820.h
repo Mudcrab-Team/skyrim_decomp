@@ -5,7 +5,7 @@
 // ActorProcess: EXE_RTTI
 // Crime, CallForHelpVisitor, crime, doors, criminal, alerted, FindDoorsToSendYellAlarm, EnumReferenceCallback, EnumReferencesCloseToPointFromInterior, EnumTeleportDoorsCloseToPoint, BGSLoadedReferenceCollection: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // CallforHelpQueued, hItem, hCriminal: GUESS(medium); the cited sibling uses the same or similar names (its class for the function is AIProcess)
-// AlarmDoorStorage6f5820, AlarmDoorCount6f5820, AlarmDoors6f5820, HighProcess6f5820, CallForHelp71abb0, g_loadedReferences31a5730, g_processLists219e570, g_callForHelpDistance209fd58, high, heap, data, capacity, size, GetItem, GetCriminal, Free, pad00: GUESS(low) STANDIN
+// AlarmDoorStorage6f5820, AlarmDoorCount6f5820, AlarmDoors6f5820, HighProcess6f5820, CallForHelp71abb0, g_loadedReferences31a5730, g_processLists219e570, g_callForHelpDistance209fd58, high, heap, data, capacity, size, GetItem, GetCriminal, Free, unknown00: GUESS(low) STANDIN
 // Actor, TESObjectREFR, NiPoint3, BSPointerHandle, BSPointerHandleSmartPointer, BSPointerHandleManagerInterface: declared in skyrim_shared/refs/HeldReference.h and skyrim_shared/refs/BSPointerHandleLookup.h
 #pragma once
 
@@ -22,7 +22,7 @@ public:
     BSPointerHandle<Actor>         GetCriminal() const { return hCriminal; }
 
 private:
-    std::uint8_t                   pad00[0x08];  // 00
+    std::uint8_t                   unknown00[0x08];  // 00
     BSPointerHandle<TESObjectREFR> hItem;        // 08
     BSPointerHandle<Actor>         hCriminal;    // 0C
 };
@@ -111,6 +111,6 @@ public:
     void CallforHelpQueued(Actor* a_actor, Crime* a_crime);
 
 private:
-    std::uint8_t       pad00[0x10];  // 00
+    std::uint8_t       unknown00[0x10];  // 00
     HighProcess6f5820* high;         // 10
 };

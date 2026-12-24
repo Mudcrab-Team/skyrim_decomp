@@ -22,6 +22,6 @@ private:
     // Marks a node this functor has handled.
     static constexpr std::uint8_t kSnappedToPlane = 0x10;
 
-    const NiPoint3* planeNormal;  // 00
-    const NiPoint3* planePoint;   // 08
+    const NiPoint3* planePoint;   // 00
+    const NiPoint3* planeNormal;  // 08
 };

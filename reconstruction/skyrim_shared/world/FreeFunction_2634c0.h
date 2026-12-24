@@ -56,7 +56,8 @@ static_assert(sizeof(ChunkBuffer2634c0) == 0x20, "ChunkBuffer2634c0 size");
 class BGSLensFlareSpriteData
 {
 public:
-    // noexcept: it only copies values out of the buffer.
+    // noexcept: the target's exception data changes its state only at the next call, not right behind this one as
+    // it does after a call that may throw; the callee only copies values out of the buffer.
     void LoadFrom(ChunkBuffer2634c0& a_buffer) noexcept;  // callee at 0x263100
 };
 

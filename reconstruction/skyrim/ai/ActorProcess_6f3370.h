@@ -12,7 +12,7 @@
 // Actor::Function687f30, HighProcessData::Function71f9c0, g_packageProcedures20b7dc0, g_player3230778: GUESS(low); the names the merged units use
 // packFlags, packType, IsTalkingToPC, IsInCommandState, IsWeaponDrawn, SetWeaponDrawn, high, g_awarePlayerTime20a02f8: GUESS(low) STANDIN
 // kPackageFollow, kPackage5, kPackage6, kPackage0, kPackFlags6, kWeaponDrawnBit, kTargetReference, kProcedureFollow, kProcedure1, kProcedure36, kFlag0, kFlag9, kHeadTrackAction, kFarDistance, kNearDistance: GUESS(low) STANDIN
-// Unk01 to UnkDD, pad00, unk25, unk48, unk70, pad344, pad455: GUESS(low) STANDIN
+// Unk01 to UnkDD, unknown00, unk25, unk48, unk70, unknown344, unknown455: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>
@@ -23,7 +23,7 @@ class TESCombatStyle;
 
 extern PlayerCharacter* g_player3230778;                // data at 0x3230778
 extern float            g_awarePlayerTime20a02f8;      // data at 0x20a02f8
-extern std::int32_t*    g_packageProcedures20b7dc0[];  // data at 0x20b7dc0
+extern const std::int32_t* g_packageProcedures20b7dc0[];  // data at 0x20b7dc0
 
 // What a package is about: a reference and one value.
 class PackageTarget
@@ -38,7 +38,7 @@ public:
     void SetTargReference(PlayerCharacter* a_reference);  // callee at 0x4a5c40
     void SetTargValue(std::int32_t a_value);              // callee at 0x4a5cf0
 
-    std::uint8_t pad00[0x18];  // 00
+    std::uint8_t unknown00[0x18];  // 00
 };
 
 class TESPackage
@@ -72,7 +72,7 @@ public:
         }
     }
 
-    std::uint8_t    pad00[0x20];    // 00
+    std::uint8_t    unknown00[0x20];    // 00
     std::uint32_t   packFlags;      // 20
     std::uint8_t    packType;       // 24
     std::uint8_t    unk25[0x1B];    // 25
@@ -92,7 +92,7 @@ public:
     static constexpr std::uint32_t kFlag0 = 1 << 0;
     static constexpr std::uint32_t kFlag9 = 1 << 9;
 
-    std::uint8_t  pad00[0x24];          // 00
+    std::uint8_t  unknown00[0x24];          // 00
     std::uint32_t modifiedPackageFlag;  // 24
 };
 
@@ -104,11 +104,11 @@ public:
 
     void Function71f9c0(std::uint32_t a_type, PlayerCharacter* a_target);  // callee at 0x71f9c0
 
-    std::uint8_t pad00[0x340];      // 000
+    std::uint8_t unknown00[0x340];      // 000
     float        awarePlayerTimer;  // 340
-    std::uint8_t pad344[0x110];     // 344
+    std::uint8_t unknown344[0x110];     // 344
     bool         greetingPlayer;    // 454
-    std::uint8_t pad455[3];         // 455
+    std::uint8_t unknown455[3];         // 455
     bool         talkingToPC;       // 458
     bool         inCommandState;    // 459
 };
@@ -369,6 +369,6 @@ public:
     bool IsTalkingToPC() const { return high && high->talkingToPC; }
     bool IsInCommandState() const { return high && high->inCommandState; }
 
-    std::uint8_t     pad00[0x10];  // 00
+    std::uint8_t     unknown00[0x10];  // 00
     HighProcessData* high;         // 10
 };

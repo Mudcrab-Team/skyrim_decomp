@@ -42,6 +42,7 @@ public:
         }
     }
 
+    // noexcept: the target's exception data has no entry at either call, although a temporary is alive there.
     bool        Set(const char* a_text, std::uint32_t a_maxLength) noexcept;  // callee at 0x19ebc0
     const char* GetText() const { return pString ? pString : ""; }
 

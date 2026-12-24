@@ -8,7 +8,7 @@
 // Adapted bodies: PlayerCharacter::SetEscaping from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140eb0000_5_o2.cpp:649 (CC0-1.0).
 #include "PlayerCharacter_75a890.h"
 
-// Marks the player as breaking out of jail; once out, adds the bounty of the escape and tells the guards.
+// Marks the player as breaking out of jail; once out, adds the bounty of the escape and sends out the events and the notice of it.
 void PlayerCharacter::SetEscaping(bool a_flag, bool a_escaped)
 {
     if (currentPrisonFaction && currentPrisonFaction->crimeData.crimevalues.escapeCrimeGold > 0)

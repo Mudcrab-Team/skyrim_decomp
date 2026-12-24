@@ -14,7 +14,7 @@
 // The format of the settings file's path; it takes the name of the world.
 extern const char g_text18e3548[];  // data at 0x18e3548
 
-// noexcept: it only formats through the C library, which does not throw.
+// noexcept: the target's exception data has no entry at this call, the first one belongs to the next call; the function only formats through the C library.
 int BSsprintf(char* a_buffer, std::size_t a_size, const char* a_format, ...) noexcept;  // callee at 0x118990
 
 // The reading side of a file stream.

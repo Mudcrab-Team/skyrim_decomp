@@ -65,7 +65,7 @@ class BSNavmeshMath
 {
 public:
     // Gives the height of a plane at a point; fails for an upright plane.
-    static bool SnapPointToPlane(const NiPoint3& a_point, const NiPoint3& a_normal, const NiPoint3& a_planePoint, float& a_height);  // callee at 0x11fd240
+    static bool SnapPointToPlane(const NiPoint3& a_point, const NiPoint3& a_planePoint, const NiPoint3& a_normal, float& a_height);  // callee at 0x11fd240
 
     // Finds the point of a segment that is closest to a point, and how far along the segment it lies.
     static void ProjectPointOntoSegment(const NiPoint3& a_point, const NiPoint3& a_start, const NiPoint3& a_end, float& a_fraction, NiPoint3& a_result);  // callee at 0x11f9030

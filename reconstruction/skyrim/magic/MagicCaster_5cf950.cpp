@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; community headers; the public New Vegas sibling decompilation, the public Fallout 3 sibling decompilation through the included header).
 // Code origin: adapted from the cited sibling source; types, members and offsets come from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Recipe: reconstruction/recipes/o2-fpfast-reconstruction.json (the comparisons of the floats leave out the test for unordered values)
+// Recipe: reconstruction/recipes/o2-fpfast-reconstruction.json
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140c63ac0.cpp:1
 // 0x5cf950 MagicCaster::FindTargetsInAreaFunctor::operator()
 // CI hash: 0x5cf950 ??RFindTargetsInAreaFunctor@MagicCaster@@QEAA?AW4ForEachResult@BSContainer@@PEAVTESObjectREFR@@@Z

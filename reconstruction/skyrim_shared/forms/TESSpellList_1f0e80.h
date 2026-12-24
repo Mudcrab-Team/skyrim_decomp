@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; CrashLogger names; community headers).
+// Source exposure: mixed (the pinned image listing and its RTTI; the public Fallout 4 sibling decompilation; CrashLogger names; community headers).
 // Code origin: declarations follow the cited sibling; offsets come from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140160000_6_f4_mbsscraparray-bstarray.cpp:22
@@ -9,10 +9,10 @@
 // InitComponent, SpellSlot, SpellData, pSpellData, spells, levSpells, shouts, numSpells, numLevSpells, numShouts: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // GetSpellData, GetSpellCount, GetSpell, GetLeveledSpell, GetShout, SetSpell, GetFormID, SpellSlot::Allocate, SpellSlot::Cast, formID, spell: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSScrapArray::CopyTo, BSScrapArray::Reserve, BSScrapArray::push_back, BSScrapArray::Count, BSScrapArray::empty, BSTArrayBase::AddUninitialized: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// QAllocSize, pAllocator, FormLookup1f0e80, g_editorIDQueryBusy21a3788, heap, block, room, unk14, used: GUESS(low)
+// SpellFormType, kSpell, kLeveledSpell, kShout, QAllocSize, pAllocator, FormLookup1f0e80, g_editorIDQueryBusy21a3788, heap, block, room, unk14, used: GUESS(low)
 // a_owner, a_form, a_index, a_id, a_file, a_formID, a_count, a_itemSize, a_newCount, a_oldCount, a_from, a_moved, a_allocator, a_capacity, a_item, a_size, a_memory, a_target: GUESS(low)
 // TESForm, BaseFormComponent, MemoryManager: declared in the included headers
-// Adapted bodies: operator= is treated as adapted; the sources below have a body of the same shape.
+// Adapted bodies: operator= is treated as adapted; the source above has a body of the same shape.
 #pragma once
 
 #include <cstddef>

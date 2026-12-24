@@ -29,6 +29,8 @@ struct HeapBlock1267f0
     }
 
     // Gives a block back to the engine heap.
+    // noexcept: the target's exception data has a terminate state covering this release, and that state begins only
+    // behind the test for a block. The other release, of block18, has no such state and uses the plain helper.
     static void Free(void* a_block) noexcept { MemoryManager::Instance().Deallocate(a_block, false); }
 
     void* data;  // 00

@@ -14,7 +14,7 @@
 // g_player3230778: GUESS(low); the player, as in the merged unit bsscript/Actor_6abc00.h
 // Form6eca70, ReferencePointer6eca70, g_followerLimit209fdd0, kLocationRadius, kPackFlagWaitingBit, IsWaiting, kPackTypeFollow: GUESS(low) STANDIN
 // location: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
-// Unk01 to Unk3A, unk00, pad00, unk08, unk10, unk25, unk30, unk48: GUESS(low) STANDIN
+// Unk01 to Unk3A, unk00, unknown00, unk08, unk10, unk25, unk30, unk48: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>
@@ -192,7 +192,7 @@ public:
     void ClearCurrentDataforProcess(Actor* a_actor);                        // callee at 0x726820
     bool CheckforNewPackage(Actor* a_actor, bool a_flag);                   // callee at 0x6e8240
 
-    std::uint8_t                   pad00[0x18];     // 000
+    std::uint8_t                   unknown00[0x18];     // 000
     ActorPackage                   currentPackage;  // 018
     std::uint8_t                   unk48[0xCC];     // 048
     BSPointerHandle<TESObjectREFR> target;          // 114

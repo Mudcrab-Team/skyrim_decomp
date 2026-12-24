@@ -7,7 +7,7 @@
 // BGSTerrainManager, TESWorldSpace::GetTerrainManager, TES::GetWorldSpace, TESObjectCELL::GetDataClipDist, bMenuMode, pLoaded: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // g_tes32303b8: GUESS(low); the name the merged units use
 // g_noLODFarDistanceMax20cf980, g_noLODFarDistanceMin20cf968, g_noLODFarDistancePct20cf998: GUESS(low) STANDIN; what the cited sibling says about its three settings
-// Node665740, kModeInterior, kMenuFarDistance, kFarDistance, Unk01 to Unk3D, unk000, unk008, pad00, unk139: GUESS(low) STANDIN
+// Node665740, kModeInterior, kMenuFarDistance, kFarDistance, Unk01 to Unk3D, unk000, unk008, unknown00, unk139: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>
@@ -22,7 +22,7 @@ public:
 class BGSTerrainManager
 {
 public:
-    std::uint8_t pad00[0x10];  // 00
+    std::uint8_t unknown00[0x10];  // 00
     void*        pLoaded;      // 10
 };
 static_assert(offsetof(BGSTerrainManager, pLoaded) == 0x10, "pLoaded offset");

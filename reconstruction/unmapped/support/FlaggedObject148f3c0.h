@@ -1,6 +1,7 @@
 // Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation).
 // Code origin: the body is adapted from the cited sibling; the layout comes from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b80000_9_o2.cpp:533
 // FlaggedObject148f3c0, MarkQueued, unk00, flags, kQueued: GUESS(low) STANDIN
 #pragma once
 
