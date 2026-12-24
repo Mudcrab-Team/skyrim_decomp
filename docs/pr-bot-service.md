@@ -212,7 +212,8 @@ time for an exhausted quota. A held self-review is looked at again only when its
 
 When Codex reports an account or capacity failure (out of credits, rate limit, expired login), or its binary is missing,
 its reviews stop for 30 minutes and the PRs that need one wait. No other reviewer stands in. One review call may take
-10 minutes; then it is ended and tried again later. A timeout makes only
+10 minutes; then it is ended and tried again later, with a growing delay. After seven timeouts in a row the bot gives
+the PR back until a new push or a deploy. A timeout makes only
 that PR wait, and holds the next one up for at most an hour. The `agy` backend has no pause.
 
 ### One PR from a desktop session

@@ -3606,6 +3606,8 @@ class Bot:
                                      input_bytes=agy_prompt_payload(prompt), timeout=timeout)
         except FileNotFoundError:
             raise Stop('agy failed (agy binary missing)') from None
+        except subprocess.TimeoutExpired:
+            raise ReviewTimeout('agy reviewer timed out') from None  # a wait, as for codex, not a bot error
         text, error, status = parse_agy_stream(result.stdout)
         if result.returncode or status != 'SUCCESS' or text is None:
             raw_why = error.splitlines()[0] if error else ''
