@@ -32,6 +32,7 @@ TESObjectCELL_1bcc70* TESDataHandler_1bcc70::SelectCell(NiPoint3_1bcc70& arLoc, 
     arLoc.z = 0.0f;
     arLoc.x = static_cast<float>(iX << 12);
     arLoc.y = static_cast<float>(iY << 12);
+    // NOTE: original behaviour: this path makes the cell without testing the flag that stops the one above.
     TESObjectCELL_1bcc70* pCell = NewCell(kEmptyString, iX, iY, pWS);
     if (apbCreated) {
         *apbCreated = true;
