@@ -111,7 +111,7 @@ class PrBotRerecordChecks(unittest.TestCase):
         self.assertIn('0x1000', text)
         self.assertIn('not named in the PR description', text)
         self.assertIn('0x2000', text)
-        self.assertIn('non-mangling-only symbol change', text)
+        self.assertIn('symbol change that is not allowed', text)
         self.assertIn('push a new commit', text)
 
 
