@@ -1,0 +1,36 @@
+// Source exposure: mixed (the pinned image listing and its run-time type information; through hkReferencedObject_aac9a0.h, hkpCollisionAgent_c839c0.h, the sources named there).
+// Code origin: original reconstruction from the pinned image listing.
+// SPDX-License-Identifier: CC0-1.0
+// hkpCapsuleTriangleAgent: EXE_RTTI STANDIN; only what these functions need is declared
+// CapsuleCache, SetupCapsuleTriangle, unk00, Create, contactIds, cache: GUESS(low); offsets and sizes are from the listing
+// Bases left out: hkpCapsuleTriangleAgent (hkpIterativeLinearCastAgent)
+#pragma once
+
+#include <cstddef>
+#include <cstdint>
+
+#include "hkpCollisionAgent_c839c0.h"
+
+struct CapsuleCache;
+void SetupCapsuleTriangle(const __m128* a_vertices, CapsuleCache& a_cache);  // callee at 0xc93f60
+struct CapsuleCache
+{
+    float unk00[6];  // 00
+};
+class hkpCapsuleTriangleAgent : public hkpCollisionAgent
+{
+public:
+    // Takes the capsule of the body.
+    hkpCapsuleTriangleAgent(const AgentBody& a_body, hkpContactMgr* a_manager) :
+        hkpCollisionAgent(a_manager)
+    {
+        for (std::int32_t i = 0; i < 3; i++) {
+            contactIds[i] = 0xFFFF;
+        }
+        SetupCapsuleTriangle(a_body.shape->vertices, cache);
+    }
+    virtual ~hkpCapsuleTriangleAgent();
+    static hkpCollisionAgent* Create(void* a_unk1, const AgentBody& a_body, void* a_unk3, hkpContactMgr* a_manager);
+    std::uint16_t contactIds[3];  // 18
+    CapsuleCache  cache;          // 20
+};
