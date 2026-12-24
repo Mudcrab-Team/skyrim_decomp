@@ -1,6 +1,6 @@
 // Source exposure: mixed (community library source: DirectXTex, MIT, which uses a holder of this name; its 2012 version 6157187 (Ms-PL), which has a holder of its own that works alike, read to see how the game's copy differs; the pinned image listing; similar bodies of the F4 sibling are only cited, and the sibling was not opened).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: original; a small holder of one interface pointer with the few functions that the texture library calls. What the destructor and Clear do, and in which order, is what the compared functions show.
+// Code origin: original; a small holder of one interface pointer with the few functions that the texture library calls. DirectXTex at 8fe9c87 declares no holder (DirectXTexP.h line 43 includes the Windows SDK's wrl\client.h), so there is none of its text to adapt. What the destructor and Clear do, and in which order, is what the compared functions show.
 // Adapted bodies: none known. The origin check reports ComPtr::GetAddressOf as similar to CommonLibSSE-NG@b93280e include/REX/W32/COMPTR.h:109 (MIT); that file was not opened while drafting and nothing was adapted from it.
 // Labels: v2
 // ComPtr, Get, GetAddressOf, Clear, _ptr: GUESS(low) STANDIN; ComPtr, Get and GetAddressOf are spelled as the platform headers spell them
