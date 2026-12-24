@@ -9,7 +9,7 @@
 // sourceActor, radiusSquared: GUESS(low); the visitor of the Fallout source has pSourceActor and fRadiusSquared, its bodies are not used here
 // BSHandleRefObject, NiPointer, BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer: from the shared header skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 // Setting, SettingT, GameSettingCollection: EXE_RTTI
-// Function7eec90, Function7ee870, Function7edef0, Function274be0, Function7ef290, Function7ef530, GetData, Hazard::Update, kPermanent, kExpired, kFadeStep, g_processLists219e570, g_playerHandle, a_delta, a_scale, unk00, unk08, unk14, unk30, unk68, unkA0, unkBC, unkD0, unk98, Slot01..Slot6A: GUESS(low); kExpired is the bit number, powerof3/CommonLibSSE has the mask of the same bit
+// Function7eec90, Function7ee870, Function7edef0, Function274be0, Function7ef290, Function7ef530, GetData, Hazard::Update, kEnding, kExpired, kFadeStep, g_processLists219e570, g_playerHandle, a_delta, a_scale, unk00, unk08, unk14, unk30, unk68, unkA0, unkBC, unkD0, unk98, Slot01..Slot6A: GUESS(low); kExpired is the bit number, powerof3/CommonLibSSE has the mask of the same bit
 // fade, limit: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
@@ -241,7 +241,7 @@ using ActorPointer = BSPointerHandleSmartPointer<BSPointerHandleManagerInterface
 class Hazard : public TESObjectREFR
 {
 public:
-    static constexpr std::uint32_t kPermanent = 1 << 0;
+    static constexpr std::uint32_t kEnding = 1 << 0;
     static constexpr std::uint32_t kExpired = 1;
     static constexpr float         kFadeStep = 0.1f;
 

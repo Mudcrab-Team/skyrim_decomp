@@ -5,7 +5,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSRelationship, BGSRelationship::LoadGame, BGSRelationship::npc1, BGSRelationship::npc2, BGSRelationship::assocType, TESNPC, BGSAssociationType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSRelationship::packedData: GUESS(low); uiPackedData in momusdigital/f4_decomp
-// RelationshipMap, RelationshipMap::Insert_3a53e0, MakeKey, a_key, a_value, a_added, a_first, a_second, g_209a578, LookupByID_1e5860, IsCreatedForm_1e6010, LoadFormID_637ab0, LoadGameData_1e5770, ReadSaved_637e70, kFormContext, kPackedDataBit, a_form, a_id, a_buffer, a_data, a_size, a_swapSize, id1, id2, assocID, added, context, ChangeFlags_637ab0::changeFlags, FlagBit, a_flags, a_bit: GUESS(low)
+// RelationshipMap, RelationshipMap::Insert_3a53e0, MakeKey, a_key, a_value, a_added, a_first, a_second, g_209a578, LookupByID_1e5860, IsCreatedForm_1e6010, LoadFormID_637ab0, LoadGameData_1e5770, ReadSaved_637e70, kFormContext, kPackedDataBit, a_form, a_id, a_buffer, a_data, a_size, a_swapSize, id1, id2, assocID, added, context, FlagBit, a_flags, a_bit: GUESS(low)
 #pragma once
 
 #include <cstddef>

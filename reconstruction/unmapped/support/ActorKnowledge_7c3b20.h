@@ -109,15 +109,6 @@ public:
     ~BSTArray();  // callee at 0x7c48b0 for the entries, declared only
 };
 
-// A pointer that owns the shape of the cone.
-struct ShapePointer
-{
-    ShapePointer() : ptr(nullptr) {}
-    ~ShapePointer();  // callee at 0x3f9150, declared only
-
-    void* ptr;  // 00
-};
-
 struct ActorKnowledgeEntry;
 
 class ActorKnowledge : public NiRefObject

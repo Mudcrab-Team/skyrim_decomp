@@ -10,9 +10,6 @@
 
 #include <cfloat>
 
-// emission helper, not compared
-NiControllerSequence::NiControllerSequence() {}
-
 // Ends the sequence when it still runs and frees its arrays.
 NiControllerSequence::~NiControllerSequence()
 {

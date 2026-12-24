@@ -108,15 +108,6 @@ public:
     ~BSTArray();  // callee at 0x29c850, declared only
 };
 
-// A pointer that owns the shape of the cone.
-struct ShapePointer
-{
-    ShapePointer() : ptr(nullptr) {}
-    ~ShapePointer();  // callee at 0x3f9150, declared only
-
-    void* ptr;  // 00
-};
-
 class TESPackage
 {
 public:

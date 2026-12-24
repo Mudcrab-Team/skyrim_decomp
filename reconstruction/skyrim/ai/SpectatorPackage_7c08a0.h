@@ -104,15 +104,6 @@ public:
     ~BSTArray();  // callee at 0x7c29f0 for the threats, declared only
 };
 
-// A pointer that owns the shape of the cone.
-struct ShapePointer
-{
-    ShapePointer() : ptr(nullptr) {}
-    ~ShapePointer();  // callee at 0x3f9150, declared only
-
-    void* ptr;  // 00
-};
-
 struct SpectatorThreatInfo
 {
     std::uint8_t unk00[0x40];  // 00

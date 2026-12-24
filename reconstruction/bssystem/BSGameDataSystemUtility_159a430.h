@@ -6,7 +6,7 @@
 // BSGameDataSystemUtility::BSGameDataSystemUtility, cGameDataDir, cModsStagingDirectory, cTempDownloadDirectory: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSTArray, BSTArrayBase, BSTArrayHeapAllocator: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // data, capacity, size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// unk00, unk04, unk08, unk0A, unk0C, unk430, unk438, unk440, unk448, unk450, unk65C, unk660, unk678, unk680, unk698, unk6B0, unk6B8, unk6D0: GUESS(low)
+// unk00, unk04, unk08, unk09, unk0A, unk0C, unk430, unk438, unk440, unk448, unk450, unk660, unk678, unk680, unk698, unk6B0, unk6B8, unk6D0: GUESS(low)
 #pragma once
 
 #include <cstddef>

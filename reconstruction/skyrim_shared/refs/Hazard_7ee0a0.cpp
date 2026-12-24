@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; Fallout 4 decompilation momusdigital/f4_decomp@ac7151ed, names only).
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x7ee0a0 Hazard::Update
@@ -20,7 +20,7 @@ void Hazard::Update(float a_delta)
         return;
     }
     if (light.ptr) {
-        if (flags & kPermanent) {
+        if (flags & kEnding) {
             const float fade = light.ptr->fade - kFadeStep;
             if (!(fade > 0.0f)) {
                 Function7ee870();
@@ -31,7 +31,7 @@ void Hazard::Update(float a_delta)
             hazard->light->Function274be0(light, this, -1.0f);
         }
     }
-    if (static_cast<std::uint8_t>(flags) & kPermanent) {
+    if (static_cast<std::uint8_t>(flags) & kEnding) {
         age += a_delta;
         if (age > lifetime) {
             flags |= 1 << kExpired;

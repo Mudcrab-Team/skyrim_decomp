@@ -272,7 +272,7 @@ public:
     std::uint16_t capacity;  // 0A
 };
 
-// The data of the event that started a quest.
+// The queued task that promotes a quest; counted by its references.
 class QueuedPromoteQuestTask
 {
 public:
