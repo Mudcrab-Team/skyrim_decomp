@@ -9,7 +9,7 @@
 // INTColor: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT); without its later member pad, the image steps by 0xC
 // Set, bSigned, aF16, Clamp, iMin, iMax, SignExtend, Prec, ToF16, F16ToINT, INT2F16, input, INTEndPntPair, F16S_MASK, F16EM_MASK, F16MAX, SIGN_EXTEND, x, nb: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT)
 // A, B, c, f, h, i, nr, v: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT)
-// XMVECTOR: Windows API names; like all names here that begin with XM or g_XM it is DirectXMath's, whose headers the unit includes
+// XMVECTOR: Windows API names; it and all names here that begin with XM or g_XM come with DirectXMath, a part of the Windows SDK whose headers the unit includes
 // DirectX, HDRColorA, LDRColorA, r, g, b, a: from unmapped/support/HDRColorA.h, labelled there
 #pragma once
 

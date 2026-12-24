@@ -12,6 +12,7 @@
 // aIndices, aTotErr, qQntEndPts, uRegion, auIndex, uOffset, p, q, WrapMask, new_a, new_b, epA, epB, aOptIdx, fOptTotErr: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT)
 // g_aPartitionTable, g_aFixUp: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT); DirectXTex/BC6HBC7.cpp lines 40 and 247
 // c: GUESS(low); a local of ours in RoughMSE, the pixel both end points take
+// NBits, Norm, s, TransformForward, TransformInverse: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT)
 // Prec, Prec0, Prec1, Prec2, Prec3, a, aBits, aOptErr, aOrgIdx, aPixels, aQntEndPts, aWeights, afRoughMSE, auPixIdx, auShape, b, b1, b2, bImproved, bIsSigned, beststep, db, desc, dg, dr, fErr, fErr0, fErr1, fError, fMinErr, fOrgTotErr, fTotErr, fTotalErr, fc, g1, g2, info, j, n, nb, r1, r2, rgb, sign, step, tmpEndPts, uCurBit, uHeaderBits, uHighIndexBit, uIndex, uItems, uNumBits, uNumIndices, uPrec, uRealMode, uShapes, uStartBit, unq, unqEndPts: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT); locals and parameters as upstream names them
 // HDRColorA, LDRColorA, NUM_PIXELS_PER_BLOCK, INTColor, INTEndPntPair, CBits, OptimizeRGB, r, g, Clamp, BC67_WEIGHT_MAX, BC67_WEIGHT_SHIFT, BC67_WEIGHT_ROUND, g_aWeights3, g_aWeights4, Set, SignExtend, ToF16, A, B, F16MAX: from unmapped/support/HDRColorA.h, INTColor.h, CBits.h and FreeFunction_1044190.h, labelled there
 #pragma once
