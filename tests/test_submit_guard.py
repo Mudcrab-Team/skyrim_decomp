@@ -391,10 +391,10 @@ class SubmitGuardTests(unittest.TestCase):
         short = contrib.pr_body(self.ctx, {}, summaries, args, [], trivial[:3] + fork + similar, [7])
         for line in trivial[:3] + fork + similar:
             self.assertIn(f'- {line}', short)
-        body = contrib.pr_body(self.ctx, {}, summaries, args, [], trivial + fork + similar, [7])
+        body = contrib.pr_body(self.ctx, {}, summaries, args, [], trivial + fork + similar * 3, [7])
         self.assertLess(len(body), claims.BODY_LIMIT)
         self.assertNotIn('A0::Get', body)
-        self.assertIn(f'- {similar[0]}', body)
+        self.assertEqual(body.count(similar[0]), 1)  # several units with the same finding
         self.assertIn('901 trivial bodies', body)
         self.assertIn('some/repo@abc1234 900, other/fork@def5678 1', body)
 
