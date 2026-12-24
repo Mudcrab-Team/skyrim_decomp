@@ -22,8 +22,8 @@ TESFaction::TESFaction()
     crime60.flag31 = 1u;
     std::memset(&vendorA8, 0, sizeof(vendorA8));
     crime50 = nullptr;
-    timerF0.unkF8 = -3.4028234663852886e+38f;
-    timerF0.unkFC = 3.4028234663852886e+38f;
+    timerF0.unk08 = -3.4028234663852886e+38f;
+    timerF0.unk0C = 3.4028234663852886e+38f;
     vendorA8.unk30 = -1;
     formType1A = 0x0Bu;
 }

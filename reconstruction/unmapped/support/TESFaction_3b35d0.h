@@ -2,7 +2,7 @@
 // Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // TESFaction: CRASHLOGGER_PDB(59818@2026.10.24)
-// FactionFormBase, FactionComponentBase, FactionNameString, FactionFullNameBase, FactionReactionBase, FactionRankHead, FactionTimerF0, formType1A, crime50, unk58, unk5C, FactionCrimeData, FactionVendorData, crime60, vendorA8, unk00, unk08, unk1B, unk30, unk32, unk34, unk38, flag30, flag31, data, item, next, name08, ranksE0, timerF0, unkF0, unkF8, unkFC: GUESS(low)
+// FactionFormBase, FactionComponentBase, FactionNameString, FactionFullNameBase, FactionReactionBase, FactionRankHead, FactionTimerF0, formType1A, crime50, unk58, unk5C, FactionCrimeData, FactionVendorData, crime60, vendorA8, unk00, unk08, unk1B, unk30, unk32, unk34, unk38, flag30, flag31, data, item, next, name08, ranksE0, timerF0, unk0C: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -81,13 +81,13 @@ struct FactionTimerF0
     // Built empty.
     FactionTimerF0()
     {
-        unkF8 = -3.4028234663852886e+38f;
-        unkF0 = 0u;
+        unk08 = -3.4028234663852886e+38f;
+        unk00 = 0u;
     }
 
-    std::uint64_t unkF0;  // 00 (F0 in the faction)
-    float         unkF8;  // 08 (F8 in the faction)
-    float         unkFC;  // 0C (FC in the faction)
+    std::uint64_t unk00;  // 00
+    float         unk08;  // 08
+    float         unk0C;  // 0C
 };
 static_assert(sizeof(FactionTimerF0) == 0x10, "FactionTimerF0 size");
 
@@ -125,7 +125,7 @@ public:
     FactionCrimeData crime60;  // 60
     FactionVendorData vendorA8; // A8
     FactionRankHead ranksE0;   // E0
-    FactionTimerF0  timerF0;   // 00 (F0 in the faction)
+    FactionTimerF0  timerF0;   // F0
 };
 static_assert(offsetof(TESFaction, crime50) == 0x50, "crime50 offset");
 static_assert(offsetof(TESFaction, crime60) == 0x60, "crime60 offset");
