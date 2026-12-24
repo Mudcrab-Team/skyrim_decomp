@@ -593,6 +593,48 @@ class IteratorNullTestTests(unittest.TestCase):
         self.assertEqual(rules.refusals(self.NAME, '// Moved down.\n' + old, old), [])
         self.assertEqual(len(rules.refusals(self.NAME, old + old, old)), 1)
 
+    def test_a_counter_of_any_type_passes(self):
+        for header, body in (('Slot slot = Slot::Head; slot != Slot::Count; ++slot', 'if (slot) Separator();'),
+                             ('Index i = start; i != count; ++i', 'if (!i) continue;'),
+                             ('unsigned int i = start; i != count; ++i', 'if (i) Separator();'),
+                             ('unsigned i = start; i != count; ++i', 'if (i) Separator();'),
+                             ('NiUInt32 i = start; i < count; i++', 'if (i != 0) { Add(i); }'),
+                             ('auto i = kFirst; i != kLast; ++i', 'if (i) Separator();'),
+                             ('auto i = index; i != count; ++i', 'if (i) Separator();'),
+                             ('Index i = start; i != count; ++i', 'if (i) total = width * i;'),
+                             ('Index i = start; i != count; ++i', 'if (i) Add(width * i);')):
+            self.assertEqual(rules.refusals(self.NAME, self.loop(header, body)), [], header + body)
+        product = ('void Run(Index i, Index n)\n{\n    Use(n * i);\n    for (; i != n; ++i) {\n'
+                   '        if (i) Separator();\n    }\n}\n')
+        self.assertEqual(rules.refusals(self.NAME, product), [])
+
+    def test_a_pointer_known_from_its_use_or_type_is_refused(self):
+        for header, body in (('auto it = range->first; it != end; ++it', 'if (it) Release(it->next);'),
+                             ('auto it = range->first; it != end; ++it', 'if (it) { Release(*it); }'),
+                             ('auto it = range->first; it != end; ++it', 'if (it) new (it) Item();'),
+                             ('auto it = range->first; it != end; ++it', 'if (it) Release(it);'),
+                             ('auto it = list.begin(); it != end; ++it', 'if (it) Release(it);'),
+                             ('unsigned char* it = begin; it != end; ++it', 'if (it) Release(it);'),
+                             ('Item *const *it = begin; it != end; ++it', 'if (it) Release(it);'),
+                             ('List<Item>::iterator it = begin; it != end; ++it', 'if (it) Release(it);')):
+            self.assertEqual(len(rules.refusals(self.NAME, self.loop(header, body))), 1, header + body)
+
+    def test_an_integer_of_the_same_name_elsewhere_does_not_hide_a_pointer(self):
+        other = 'void Count(int it)\n{\n    Use(it);\n}\n'
+        loop = self.loop('Item* it = first; it != last; ++it', 'if (it) Release(it);')
+        self.assertEqual(len(rules.refusals(self.NAME, other + loop)), 1)
+        shadowed = loop.replace('std::uint32_t index', 'int it')
+        self.assertEqual(len(rules.refusals(self.NAME, shadowed)), 1)
+
+    def test_a_renamed_loop_is_not_new(self):
+        old = self.loop('Item* it = first; it != last; ++it', 'if (it) it->~Item();')
+        renamed = (old.replace('Clear', 'DestroyAll'), old.replace('it', 'item'),
+                   old.replace('Clear', 'DestroyAll').replace('it', 'item'))
+        for text in renamed:
+            self.assertEqual(rules.refusals(self.NAME, text, old), [], text)
+            self.assertEqual(len(rules.refusals(self.NAME, text + old, old)), 1, text)
+            self.assertEqual(len(rules.refusals(self.NAME, text + text, old)), 1, text)
+
 
 class VtableSlotTests(unittest.TestCase):
     NAME = 'reconstruction/area/Foo.h'
