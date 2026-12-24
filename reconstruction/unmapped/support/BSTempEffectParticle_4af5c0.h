@@ -2,8 +2,9 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // CloneOwner, CloneManager, manager, CloneManager::Function1951d0, g_cloneOwner, BGSArtObjectCloneTask: from skyrim_shared/forms/BGSArtObjectCloneTask_25d480.h, labelled there
-// BSTempEffectParticle_4af5c0: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial view of BSTempEffectParticle (skyrim_shared/tempeffects/BSTempEffectParticle.h), which lacks this member
-// CheckAttachParticleObject, Init, spParticleObject, spCloneTask, spParentNode, bResult: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
+// BSTempEffectParticle_4af5c0: STANDIN GUESS(low); partial view of BSTempEffectParticle (skyrim_shared/tempeffects/BSTempEffectParticle.h), which lacks this member
+// bResult: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
+// CheckAttachParticleObject, Init, spParticleObject, spCloneTask, spParentNode: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
 // NiRefObject_4af5c0: STANDIN GUESS(low); partial view of NiRefObject (declarations/NiRefObject.h): the count and the slot that deletes
 // CloneTask_4af5c0, LoadEntry_4af5c0, IncRefCount, DecRefCount, DeleteThis, IsLoaded, refCount, state, pEntry, spClone, iQueued, uiFlags, uiState, STATE_MASK, STATE_LOADED, STATE_READY, STATE_DONE, unk00, unk10, unk20, unk40, ptr, Pointer_4af5c0, a_rhs, old, fresh, uiCount, reset: GUESS(low); names chosen here
 #pragma once

@@ -1,7 +1,7 @@
 // Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; names from the CrashLogger PDB; bshavok/LocalPointerArray_1b2b10.h, bshavok/hkMemoryAllocator_aaa7c0.h, labelled there; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
-// hkgpConvexHull, hkgpConvexHull::hkgpConvexHull: CRASHLOGGER_PDB(59818@2026.10.24) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body adapted from the file named in the .cpp
+// hkgpConvexHull, hkgpConvexHull::hkgpConvexHull: CRASHLOGGER_PDB(59818@2026.10.24); body adapted from the file named in the .cpp
 // hkReferencedObject_10f0e90, hkMemoryRouter_10f0e90, Impl_10f0e90, memSizeAndRefCount, impl, unk00, unk18, unk20, allocator, router, kImplSize: GUESS(low) STANDIN; only what the code uses is declared
 // hkMemoryAllocator, allocateBlock: from bshavok/hkMemoryAllocator_aaa7c0.h, labelled there
 // TlsGetValue, g_stackMemorySlot: from bshavok/LocalPointerArray_1b2b10.h, labelled there

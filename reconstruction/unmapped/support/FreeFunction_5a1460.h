@@ -1,8 +1,9 @@
 // Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing; bscore/BSNiAllocator.h).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
-// convert_format_5a1460: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); name and body adapted from the file named in the .cpp
-// stbi_malloc_5a1460, stbi_free_5a1460, compute_y_5a1460, data, img_n, req_comp, x, y, i, j, good, src, dest, size, memory, r, g, b: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp; an address at the end of a name is added here
+// convert_format_5a1460: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
+// data, img_n, req_comp, x, y, i, j, good, src, dest, size, memory, r, g, b: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
+// stbi_malloc_5a1460, stbi_free_5a1460, compute_y_5a1460: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
 // g_pointer3211020, g_text1b589f0: GUESS(low); names chosen here
 #pragma once
 

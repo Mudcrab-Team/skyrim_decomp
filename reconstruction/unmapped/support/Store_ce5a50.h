@@ -1,9 +1,12 @@
 // Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed and bscore/ZeroOverheadHeap.h, labelled there; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling momusdigital/f4_decomp@ac7151ed; adapted bodies: Store_ce5a50::GetHeapStats.
-// Store_ce5a50::GetHeapStats, StoreBlock_ce5a50, BSNonReentrantSpinLock_ce5a50, Lock, pAllocBase, pAllocEnd, pStoreEnd, pStoreBlockMin, CurrentThread, uiAllocated, uiNumAllocatedBlocks, uiFree, uiNumFreeBlocks, uiLock, apStats, abFullBlockInfo, storeBlockBytes, committedBytes, allocated, freeBytes, blocks, locked, end, block, header, size: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp; an address at the end of a name is added here
-// IMemoryStoreBase_ce5a50: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial view of IMemoryStoreBase (bscore/Store_ce7410.h): what the code uses
-// Store_ce5a50, GetCurrentThreadId: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the word is the sibling's, not known as a class of the engine
+// storeBlockBytes, committedBytes, allocated, freeBytes, blocks, locked, end, block, header, size: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
+// Store_ce5a50::GetHeapStats, Lock, pAllocBase, pAllocEnd, pStoreEnd, pStoreBlockMin, CurrentThread, uiAllocated, uiNumAllocatedBlocks, uiFree, uiNumFreeBlocks, uiLock, apStats, abFullBlockInfo: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// StoreBlock_ce5a50, BSNonReentrantSpinLock_ce5a50: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
+// IMemoryStoreBase_ce5a50: STANDIN GUESS(low); partial view of IMemoryStoreBase (bscore/Store_ce7410.h): what the code uses
+// GetCurrentThreadId: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the word is the sibling's, not known as a class of the engine
+// Store_ce5a50: GUESS(low); the word is the sibling's, not known as a class of the engine
 // g_table_1a222a0, unk0C, unk18, unk30, unk260, unk274, unk284, unk294, unk298: GUESS(low); names chosen here: unk and Unk_ names say the place, the others the use
 // HeapStats, heapName, memHeapSize, memHeapCommitted, memAllocatedToBlocks, numBlocks, numFreeBlocks, memFreeInBlocks, memUsedInBlocks, smallestFreeBlock, largestFreeBlock, heapOverhead, freeListOverhead, blockOverhead: from bscore/ZeroOverheadHeap.h, labelled there
 // BlockHeader_ce5a50, sizeAndFlags, storeSpan, storeBlockMin, overhead: GUESS(low)

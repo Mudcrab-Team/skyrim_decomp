@@ -1,9 +1,9 @@
 // Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing; bscore/MemoryContextImpl_d7d810.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling momusdigital/f4_decomp@ac7151ed; adapted bodies: Functiond3f650.
-// Functiond3f650: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name is our own, the body is adapted from the sibling
+// Functiond3f650: GUESS(low); the name is our own, the body is adapted from the sibling
 // owner, count, cursor, i, item: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
-// Owner_d3f650, Counted_d3f650: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the word is the sibling's, not known as a class of the engine
+// Owner_d3f650, Counted_d3f650: GUESS(low); the word is the sibling's, not known as a class of the engine
 // Functiond30920, items, itemCount, refCount, cached, root, unk00, unk18, object: GUESS(low)
 // GRefCountNTSImpl, Release, g_globalHeap3275ae0, GMemoryHeap, Free: from bscore/MemoryContextImpl_d7d810.h, labelled there
 #pragma once

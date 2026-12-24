@@ -1,12 +1,13 @@
 // Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing; gamebryo/nimain/NiTransformData_f70c60.h).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
-// NiAnimationKey_f606c0::GuaranteeKeyAtStartAndEnd: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
-// KeyContent, FLOATKEY, POSKEY, ROTKEY, COLORKEY, TEXTKEY, BOOLKEY, NUMKEYCONTENTS, KeyType, NOINTERP, LINKEY, BEZKEY, TCBKEY, EULERKEY, STEPKEY, NUMKEYTYPES, InsertFunction, m_fTime, m_uiNumKeys, m_eType, m_ucSizes, m_apkKeys, m_uiLastIdx, eContent, eType, pkKeys, uiNumKeys, fStartTime, fEndTime, pkEuler, i, pkERKeys, uiNumERKeys, eERType, pfnInsert: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
-// NiAnimationKey_f606c0: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial view of NiAnimationKey (gamebryo/nianimation/NiAnimationKey.h): what the code uses
-// NiEulerRotKey_f606c0: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial view of NiEulerRotKey (gamebryo/nianimation/NiAnimationKey.h): what the code uses
-// NiRotKey_f606c0: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial view of NiRotKey (gamebryo/nianimation/NiAnimationKey.h): what the code uses
-// NiFloatKey_f606c0: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial view of NiFloatKey (gamebryo/nimain/NiUVData_f8a060.h): what the code uses
+// NiAnimationKey_f606c0::GuaranteeKeyAtStartAndEnd: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// FLOATKEY, POSKEY, ROTKEY, COLORKEY, TEXTKEY, BOOLKEY, NOINTERP, LINKEY, BEZKEY, TCBKEY, EULERKEY, STEPKEY, pkEuler, i, pkERKeys, uiNumERKeys, eERType, pfnInsert: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
+// KeyContent, NUMKEYCONTENTS, KeyType, NUMKEYTYPES, InsertFunction, m_fTime, m_uiNumKeys, m_eType, m_ucSizes, m_apkKeys, m_uiLastIdx, eContent, eType, pkKeys, uiNumKeys, fStartTime, fEndTime: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// NiAnimationKey_f606c0: STANDIN GUESS(low); partial view of NiAnimationKey (gamebryo/nianimation/NiAnimationKey.h): what the code uses
+// NiEulerRotKey_f606c0: STANDIN GUESS(low); partial view of NiEulerRotKey (gamebryo/nianimation/NiAnimationKey.h): what the code uses
+// NiRotKey_f606c0: STANDIN GUESS(low); partial view of NiRotKey (gamebryo/nianimation/NiAnimationKey.h): what the code uses
+// NiFloatKey_f606c0: STANDIN GUESS(low); partial view of NiFloatKey (gamebryo/nimain/NiUVData_f8a060.h): what the code uses
 // g_table_331e820, unk04, unk2F: GUESS(low); names chosen here
 // g_keySizeTable: from gamebryo/nimain/NiTransformData_f70c60.h, labelled there
 #pragma once

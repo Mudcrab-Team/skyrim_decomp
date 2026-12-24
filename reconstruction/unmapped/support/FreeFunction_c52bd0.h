@@ -1,7 +1,7 @@
 // Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling momusdigital/f4_decomp@ac7151ed; adapted bodies: Functionc52bd0.
-// Functionc52bd0: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); name chosen here, body adapted from the file named in the .cpp
+// Functionc52bd0: GUESS(low); name chosen here, body adapted from the file named in the .cpp
 // a_base, a_offsets, a_index, a_extra: GUESS(low)
 // Functioncb9370, g_value_3272f60, kExtraMask_c52bd0, a_flag: GUESS(low)
 #pragma once

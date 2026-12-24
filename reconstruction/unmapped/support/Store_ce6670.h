@@ -1,9 +1,11 @@
 // Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling momusdigital/f4_decomp@ac7151ed; adapted bodies: Store_ce6670::PushFree.
-// Store_ce6670::PushFree, BlockHeader_ce6670, StoreBlock_ce6670, AllocatedBlock_ce6670, MoveCallback_ce6670, ExecuteMove_ce6670, InsertFreeBlock, RemoveFreeBlock, pAllocEnd, pLastBlock, pSmallFreeA, pCurrentFree, pNextMerge, uiNumFreeBlocks, pLeft, pRight, uiUnknown00, pUnknown00, uiUnknown08, pUnknown08, apDest, apSource, auiHeader, uiDataSize, uiMoveSize, pCallback, apBlock, auiSize, pBlock, uiIndex, rpList, arpFreeBlock, abAllowAlignPad, uiSize, uiPasses, uiHeader, bAlignPad, pNext, bContinue, pStoreBlock, uiRemaining, uiFlags, uiAlignMask, uiAlign, pNewHeader, uiNewSize, bFits, pNewBlock, pNewData, uiBlockSize: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp; an address at the end of a name is added here
-// IMemoryStoreBase_ce6670: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial view of IMemoryStoreBase (bscore/Store_ce7410.h): what the code uses
-// Store_ce6670, FreeBlock_ce6670: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the word is the sibling's, not known as a class of the engine
+// auiHeader, uiDataSize, uiMoveSize, pCallback, uiSize, uiPasses, uiHeader, bAlignPad, pNext, bContinue, pStoreBlock, uiRemaining, uiFlags, uiAlignMask, uiAlign, pNewHeader, uiNewSize, bFits, pNewBlock, pNewData, uiBlockSize: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
+// Store_ce6670::PushFree, InsertFreeBlock, RemoveFreeBlock, pAllocEnd, pLastBlock, pSmallFreeA, pCurrentFree, pNextMerge, uiNumFreeBlocks, pLeft, pRight, uiUnknown00, pUnknown00, uiUnknown08, pUnknown08, apDest, apSource, apBlock, auiSize, pBlock, uiIndex, rpList, arpFreeBlock, abAllowAlignPad: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// BlockHeader_ce6670, StoreBlock_ce6670, AllocatedBlock_ce6670, MoveCallback_ce6670, ExecuteMove_ce6670: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
+// IMemoryStoreBase_ce6670: STANDIN GUESS(low); partial view of IMemoryStoreBase (bscore/Store_ce7410.h): what the code uses
+// Store_ce6670, FreeBlock_ce6670: GUESS(low); the word is the sibling's, not known as a class of the engine
 // unk08, unk28, unk258, Unk_00: GUESS(low); names chosen here: unk and Unk_ names say the place, the others the use
 #pragma once
 

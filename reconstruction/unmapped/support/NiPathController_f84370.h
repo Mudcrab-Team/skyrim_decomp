@@ -2,9 +2,10 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // NiPathController, Functionf84370, pathData, _ptr: from gamebryo/nianimation/NiPathController_f83060.h, labelled there
-// PositionDerivative_f84370, PathSpeed_f84370, At, x, y, z, m_pkKeys, m_eType, m_ucKeySize: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp; an address at the end of a name is added here
+// PositionDerivative_f84370, PathSpeed_f84370: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
+// At, x, y, z, m_pkKeys, m_eType, m_ucKeySize: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
 // NiPosData_f84370: STANDIN GUESS(low); partial view of NiPosData (gamebryo/nianimation/NiPathController_f83060.h), which lacks the keys, the key type and the key size
-// NiPosKey_f84370, NiPoint3_f84370: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); only what the code uses is declared, the point with a constructor that zeroes it
+// NiPosKey_f84370, NiPoint3_f84370: STANDIN GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here; only what the code uses is declared, the point with a constructor that zeroes it
 // g_table_20cf37c, g_table_331e190, g_table_20cf368, unk00, a_from, a_to, a_step, index, stride, data, deriv, type, keys, length, i: GUESS(low)
 #pragma once
 

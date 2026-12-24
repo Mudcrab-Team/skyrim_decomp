@@ -1,7 +1,7 @@
 // Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling momusdigital/f4_decomp@ac7151ed; adapted bodies: Functiond5e0a0.
-// Functiond5e0a0: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name is our own, the body is adapted from the sibling
+// Functiond5e0a0: GUESS(low); the name is our own, the body is adapted from the sibling
 // List_d5e0a0, Action_d5e0a0, Loader_d5e0a0, LoadData_d5e0a0, DefImpl_d5e0a0, Source_d5e0a0, Root_d5e0a0, Target_d5e0a0, Functiond80600, Functiond7f1a0, kFlag400_d5e0a0, value, source: GUESS(low)
 // data, size, Unk_00, Unk_01, Unk_02, Unk_03, Unk_04, Unk_05, Unk_06, Unk_07, Unk_08, Unk_09, Unk_0A, Unk_0B, unk00, unk08, unk18, unk38, unk40, unk118, unk25E0, GetList, IsSpecial, Execute, a_list, a_level, a_target, a_data, level, loader, count, list, action, i, a_action, a_flag: GUESS(low); unk and Unk_ names say the place, the others the use
 #pragma once

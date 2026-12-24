@@ -1,8 +1,10 @@
 // Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling momusdigital/f4_decomp@ac7151ed; adapted bodies: Functionfc9dd0.
-// Functionfc9dd0: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); name chosen here, body adapted from the file named in the .cpp
-// ModelHandle_fc9dd0, ModelArgs_fc9dd0, ModelEntry_fc9dd0, BSTAtomicValue_fc9dd0, BSSafeSleep_fc9dd0, Sleep, IsValid, DoSleep, pEntry, bPrepareAfterLoad, uiCtrl, lUserFlags, value, uiCounter, arHandle, arArgs, kSleeper, uiState, dwMilliseconds: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp; an address at the end of a name is added here
+// Functionfc9dd0: GUESS(low); name chosen here, body adapted from the file named in the .cpp
+// arHandle, arArgs, kSleeper, dwMilliseconds: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
+// ModelHandle_fc9dd0, ModelArgs_fc9dd0, ModelEntry_fc9dd0, BSTAtomicValue_fc9dd0, BSSafeSleep_fc9dd0: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
+// Sleep, IsValid, DoSleep, pEntry, bPrepareAfterLoad, uiCtrl, lUserFlags, value, uiCounter, uiState: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
 // The placement of the flags word of the model entry comes from the pinned image.
 // unk00, unk08: GUESS(low); names chosen here: unk and Unk_ names say the place, the others the use
 #pragma once

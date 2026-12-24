@@ -1,7 +1,10 @@
 // Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed and bscore/BSTArray.h, labelled there; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling momusdigital/f4_decomp@ac7151ed; adapted bodies: Array_c42ee0::DestructItems.
-// Array_c42ee0, Array_c42ee0::DestructItems, ReferenceIDArray_c42ee0, data, location, referenceIDs, a_startIndex, a_count, item, i: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); an address at the end of a name is added here
+// item, i: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// Array_c42ee0, ReferenceIDArray_c42ee0: GUESS(low); the momusdigital/f4_decomp code that the .cpp names has no such name
+// Array_c42ee0::DestructItems, data, location, referenceIDs: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// a_startIndex, a_count: GUESS(low); momusdigital/f4_decomp declares no such name in this class
 // BSTArray: from bscore/BSTArray.h, labelled there
 #pragma once
 

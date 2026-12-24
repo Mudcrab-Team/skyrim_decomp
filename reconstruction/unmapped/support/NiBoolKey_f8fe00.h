@@ -1,8 +1,11 @@
 // Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling momusdigital/f4_decomp@ac7151ed; adapted bodies: NiBoolKey_f8fe00::GenInterp.
-// NiBoolKey_f8fe00::GenInterp, KeyType, NiBoolInterpFunction_f8fe00, GetKeyAt, GetTime, m_bBool, m_fTime, pkKeys, uiIndex, ucSize, pcData, fTime, eType, uiNumKeys, uiLastIdx, fPrevTime, uiNext, fNextTime, pfnInterp, fRatio, bResult: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp; an address at the end of a name is added here
-// NiBoolKey_f8fe00, NiAnimationKey_f8fe00: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); only what the code uses is declared
+// fPrevTime, uiNext, fNextTime, pfnInterp, fRatio, bResult: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
+// NiBoolKey_f8fe00::GenInterp, KeyType, GetKeyAt, GetTime, m_bBool, m_fTime, pkKeys, uiIndex, ucSize, fTime, eType, uiNumKeys, uiLastIdx: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// NiBoolInterpFunction_f8fe00: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
+// pcData: GUESS(low); momusdigital/f4_decomp declares no such name in this class
+// NiBoolKey_f8fe00, NiAnimationKey_f8fe00: STANDIN GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here; only what the code uses is declared
 // kNoTime_f8fe00: GUESS(low)
 // g_table_331e130: GUESS(low); names chosen here: unk and Unk_ names say the place, the others the use
 #pragma once

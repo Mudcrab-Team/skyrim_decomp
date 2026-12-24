@@ -2,8 +2,12 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed; adapted bodies: hkbStateMachine_af8bc0::getNestedStateMachineInfo.
 // hkbStateMachine_af8bc0: GUESS(low) STANDIN; partial view of hkbStateMachine (bshavok/hkbStateMachine_adf9e0.h) which lacks this method; only what the code uses is declared
-// hkbStateMachine_af8bc0::getNestedStateMachineInfo: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); name chosen here, body adapted from the file named in the .cpp
-// StateMachineInfo_af8bc0, GlobalTransitionData_af8bc0, NodeIndexMap_af8bc0, NodeIndexMap_af8bc0::getWithDefault, node, def, map, StateIndices_af8bc0, stateMachineInfos, nodeToIndexMap, stateIndices, data, graph, stateIndex, index, nestedIndex: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// hkbStateMachine_af8bc0::getNestedStateMachineInfo: GUESS(low); name chosen here, body adapted from the file named in the .cpp
+// index, nestedIndex: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// StateMachineInfo_af8bc0, GlobalTransitionData_af8bc0: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
+// NodeIndexMap_af8bc0, StateIndices_af8bc0: GUESS(low); the momusdigital/f4_decomp code that the .cpp names has no such name
+// NodeIndexMap_af8bc0::getWithDefault, node, def, stateIndices, data, graph, stateIndex: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// map, stateMachineInfos, nodeToIndexMap: GUESS(low); momusdigital/f4_decomp declares no such name in this class
 // kNoIndex_af8bc0, unk00, unk18, unk28: GUESS(low)
 // Ownerace8d0, Slot2: from gamebryo/niparticle/Ownerace8d0.h, labelled there
 // Objace660, DataAace660, Functionace660: from unmapped/support/Objace660.h, labelled there (included by the .cpp)

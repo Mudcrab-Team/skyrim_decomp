@@ -1,9 +1,11 @@
 // Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing; bshavok/hkaNURBS_cb7ef0.h).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
-// Functioncb6650: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); name chosen here, body adapted from the file named in the .cpp
-// CostTable_cb6650, data, start, count, costs, table, results, first, last, limit, i, costData, resultData, next, index, cost: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
-// FloatArray_cb6650: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the word is the sibling's, not known as a class of the engine
+// Functioncb6650: GUESS(low); name chosen here, body adapted from the file named in the .cpp
+// start, count, costs, table, results, first, last, limit, i, costData, resultData, next, index, cost: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
+// CostTable_cb6650: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
+// data: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// FloatArray_cb6650: GUESS(low); the word is the sibling's, not known as a class of the engine
 // Functioncb5500, Functioncb5190: GUESS(low); names chosen here
 // hkaNURBS, IsUnique: from bshavok/hkaNURBS_cb7ef0.h, labelled there
 #pragma once

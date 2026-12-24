@@ -1,7 +1,9 @@
 // Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling momusdigital/f4_decomp@ac7151ed; adapted bodies: SetSize.
-// SetSize, BSTTuple_71fb50, DebugDataEntry_71fb50, AtomicDecrement_71fb50, ConstructDefaultItems, DestructItems, DeleteThis, data, capacity, size, m_uiRefCount, m_pObject, first, second, aiNewSize, ok, pObject, T, T1, T2, Allocator: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp; an address at the end of a name is added here
+// ok, T1, T2, Allocator: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
+// SetSize, ConstructDefaultItems, DestructItems, DeleteThis, data, capacity, size, m_uiRefCount, m_pObject, first, second, aiNewSize, pObject, T: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// BSTTuple_71fb50, DebugDataEntry_71fb50, AtomicDecrement_71fb50: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
 // BSTArrayHeapAllocator_71fb50, BSTArrayBase_71fb50, BSTArray_71fb50: GUESS(low) STANDIN; partial views of the array classes of bscore/BSTArray.h, only what the code uses is declared
 // CombatCoverSearchDebugData_71fb50: GUESS(low) STANDIN; partial view of CombatCoverSearchDebugData (skyrim/ai/combat/CombatCoverSearchDebugData_8162b0.h): only the count and one slot
 // NiPointer_71fb50: GUESS(low) STANDIN; partial view of NiPointer (gamebryo/nimain/NiPointer.h), only the release

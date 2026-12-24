@@ -1,7 +1,9 @@
 // Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing; main headers skyrim_shared/magic/TESLevSpell_272950.h, skyrim_shared/forms/TESLeveledList_1e88a0.h, skyrim_shared/magic/MagicItem.h and unmapped/support/FreeFunction_153940.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
-// TESLevSpell::CalculateCurrentForm, aeSchool, asLevel, apOutForm, asOutCount, abRecurse, chance, first, level, choices, objects, i, entry, spell, entryLevel, choice, result, count, nested, subform, subcount, GetChanceNone, GetAssociatedSkill, form: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
+// TESLevSpell::CalculateCurrentForm, aeSchool, asLevel, apOutForm, asOutCount, abRecurse, chance, first, choices, objects, i, entry, spell, entryLevel, choice, result, nested: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
+// level, count, GetChanceNone, GetAssociatedSkill, form: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// subform, subcount: GUESS(low); the momusdigital/f4_decomp code that the .cpp names has no such name
 // LevSpellView_272fa0: GUESS(low) STANDIN; partial view of TESLevSpell (skyrim_shared/magic/TESLevSpell_272950.h): only what the code uses
 // LevelList_272fa0: GUESS(low) STANDIN; partial view of TESLeveledList (skyrim_shared/forms/TESLeveledList_1e88a0.h) with further slots
 // MagicItem_272fa0: GUESS(low) STANDIN; partial view of MagicItem (skyrim_shared/magic/MagicItem.h) with further slots

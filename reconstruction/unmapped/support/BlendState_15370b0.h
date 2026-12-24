@@ -1,7 +1,10 @@
 // Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing; unmapped/support/Obj14eeca0.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling momusdigital/f4_decomp@ac7151ed; adapted bodies: Callee15370b0.
-// state, scale, offset, amount, previousContext, i, BlendState_15370b0, BlendParameters_15370b0, channels, color, weight, weightedColor, a_state, a_scale, a_offset: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
+// state, scale, offset, amount, previousContext, i: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
+// BlendState_15370b0, BlendParameters_15370b0: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
+// channels, color, weight, weightedColor: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// a_state, a_scale, a_offset: GUESS(low); the momusdigital/f4_decomp code that the .cpp names has no such name
 // maximumWeight: GUESS(low); name chosen here, its place read from the pinned image
 // g_value_tls_0x768, unk40, values: GUESS(low); names chosen here
 // Callee15370b0, Member0_14eeca0: from unmapped/support/Obj14eeca0.h, labelled there

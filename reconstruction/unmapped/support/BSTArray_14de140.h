@@ -3,7 +3,7 @@
 // Code origin: adapted from the sibling momusdigital/f4_decomp@ac7151ed; adapted bodies: BSTArray::Add.
 // Allocator14de140, unk00, pBuffer, iAllocSize, Allocate, Reallocate, Deallocate, QBuffer, QAllocSize, a_count, a_itemSize, a_newCount, a_oldCount, a_copyFrom, a_copyCount, a_arg, a_text: GUESS(low); names chosen here
 // Element14de140::unk00, Element14de140::unk08, Element14de140::Function1491b00: GUESS(low); names chosen here
-// Element14de140: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); name chosen here, body adapted from the file named in the .cpp
+// Element14de140: GUESS(low); name chosen here, body adapted from the file named in the .cpp
 // BSTArray, Add: from bscore/BSTArray_3aa130.h, labelled there
 #pragma once
 

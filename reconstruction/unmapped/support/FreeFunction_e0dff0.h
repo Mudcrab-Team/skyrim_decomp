@@ -1,8 +1,10 @@
 // Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing; bscore/MemoryContextImpl_d7d810.h, leaves/FixedArgumentContinuation.h, thirdparty/scaleform/GString.h, thirdparty/scaleform/GFxResource_d07fb0.h, unmapped/support/Objd634c0.h and bsscript/ConsoleFunctions_353760.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling momusdigital/f4_decomp@ac7151ed; adapted bodies: GFx_DefineExternalGradientImageLoader_e0dff0.
-// GFx_DefineExternalGradientImageLoader_e0dff0, TagInfo_e0dff0, ResourceId_e0dff0, TagType_e0dff0, GetStream, ReadU16, Align, ReadStringWithLength, Release, ProcessStream, pAltStream, TagType, Tag_End, Pos, DataSize, pBuffer, HType, pResource, Id, p, tagInfo, in, bitmapResourceId, bitmapFormat, gradientSize, imageFileName, rid, pimageFileName, pexportName, targetWidth, targetHeight, val, pstr, id: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
-// LoadProcess_e0dff0, Stream_e0dff0, ResourceHandle_e0dff0: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the word is the sibling's, not known as a class of the engine
+// Release, p, tagInfo, in, bitmapResourceId, bitmapFormat, gradientSize, imageFileName, rid, pimageFileName, pexportName, targetWidth, targetHeight: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
+// GFx_DefineExternalGradientImageLoader_e0dff0, TagInfo_e0dff0, ResourceId_e0dff0, TagType_e0dff0: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
+// GetStream, ReadU16, Align, ReadStringWithLength, ProcessStream, pAltStream, TagType, Tag_End, Pos, DataSize, pBuffer, HType, pResource, Id, val, pstr, id: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// LoadProcess_e0dff0, Stream_e0dff0, ResourceHandle_e0dff0: GUESS(low); the word is the sibling's, not known as a class of the engine
 // Functione0e950, g_table_1a3d500, kStringTagMask, kPointer, bilinear, GetData_e0dff0, a_string, bits, unk00, unk29, unk2A, unk54, unkB0: GUESS(low); names chosen here
 // GString, DataDesc, pData, refCount, data, GFxResource, Objd634c0, Functiond634c0, GMemoryHeap, g_globalHeap3275ae0, Free, FixedArgumentTargetd78540, g_emptyText1b58020: from the six headers of main that the exposure line names, labelled there
 #pragma once

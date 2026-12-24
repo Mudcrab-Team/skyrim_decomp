@@ -1,8 +1,12 @@
 // Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; unmapped/support/MagicCaster_5ca880.h, unmapped/support/ActorMagicCaster_5cda50.h and unmapped/leaves/StaticDataReaders.h, labelled there; CrashLogger PDB names through them; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
-// MagicCaster_5ca100::Update: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); name chosen here, body adapted from the file named in the .cpp
-// State, STATE_NONE, STATE_START, STATE_CHARGING, STATE_READY, STATE_RELEASE, STATE_STOP, STATE_CONCENTRATING, CastingType_5ca100, CONSTANT_EFFECT, FIRE_AND_FORGET, CONCENTRATION_5ca100, Delivery_5ca100, SELF, TOUCH, AIMED_5ca100, SpellChargeComplete, GetCastingType, GetDelivery, GetMaxConcentrationTime, pCurrentSpell, eState, fCastingTimer, fNextTargetUpdate, fProjectileTimer, afDelta, pSpell, view, fMaxTime, SetNextTargetUpdate, afTime: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
+// MagicCaster_5ca100::Update: GUESS(low); name chosen here, body adapted from the file named in the .cpp
+// STATE_NONE, STATE_START, STATE_CHARGING, STATE_READY, STATE_RELEASE, STATE_STOP, STATE_CONCENTRATING, pSpell, fMaxTime: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
+// State, CONSTANT_EFFECT, FIRE_AND_FORGET, SELF, TOUCH, SpellChargeComplete, GetCastingType, GetDelivery, GetMaxConcentrationTime, pCurrentSpell, eState, fCastingTimer, fNextTargetUpdate, fProjectileTimer, afDelta, SetNextTargetUpdate: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// CastingType_5ca100, CONCENTRATION_5ca100, Delivery_5ca100, AIMED_5ca100: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
+// view: GUESS(low); the momusdigital/f4_decomp code that the .cpp names has no such name
+// afTime: GUESS(low); momusdigital/f4_decomp declares no such name in this class
 // MagicCaster_5ca100: GUESS(low) STANDIN; partial view of MagicCaster (unmapped/support/MagicCaster_5ca880.h), only what the code uses is declared
 // MagicItem_5ca100: GUESS(low) STANDIN; partial view of MagicItem (unmapped/support/MagicCaster_5ca880.h), only what the code uses is declared
 // Function5ce170, unk08, unk38, Unk_00, Unk_01, Unk_02, Unk_03, Unk_04: GUESS(low); names chosen here

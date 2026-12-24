@@ -1,7 +1,9 @@
 // Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; bshavok/hkArray.h and bshavok/hkReferencedObject.h, labelled there; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
-// hkbFootIkDriver_ad41c0::reset, hkaFootPlacementIkSolver_ad41c0, hkbFootIkDriver_ad41c0, InternalLegData, m_groundPosition, m_footIkSolver, m_verticalError, m_hitSomething, m_isPlantedMS, m_internalLegData, m_worldFromModelFeedback, m_prevIsFootIkEnabled, m_isSetUp, m_isGroundPositionValid, m_timeStep, i: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp; an address at the end of a name is added here
+// m_groundPosition, m_footIkSolver, m_verticalError, m_hitSomething, m_isPlantedMS, i: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
+// hkbFootIkDriver_ad41c0::reset, InternalLegData, m_internalLegData, m_worldFromModelFeedback, m_prevIsFootIkEnabled, m_isSetUp, m_isGroundPositionValid, m_timeStep: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// hkaFootPlacementIkSolver_ad41c0, hkbFootIkDriver_ad41c0: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
 // unk10, unk20, m_isDisabled: GUESS(low); names chosen here
 // hkArray, _data, _size: from bshavok/hkArray.h, labelled there
 // hkReferencedObject: from bshavok/hkReferencedObject.h, labelled there

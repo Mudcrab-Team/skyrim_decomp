@@ -1,8 +1,10 @@
 // Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing; bsmain/TES_1a3aa0.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
-// TESObjectLAND_2af440::GetCoordData, COORD_DATA_2af440, LAND_LOADED_DATA_2af440, GetVertexLocation, GetCellCoordinates, parentCell, loadedData, cellX, cellY, quadrantX, quadrantY, quadrantColumn, quadrantRow, quadrant, vertexQuadrant, vertexLocation, vertexIndex, x, y, z, coords, vertex, cellSize, quadrantSize, location, originX, originY, landX, landY, localX, localY, row, column, quadrantOriginX, quadrantOriginY, rhs: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
-// TESObjectLAND_2af440: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial view of TESObjectLAND (skyrim_shared/world/TESObjectLAND.h): only what the code uses
+// cellSize, quadrantSize, originX, originY, landX, landY, localX, localY, row, column, quadrantOriginX, quadrantOriginY: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
+// TESObjectLAND_2af440::GetCoordData, GetVertexLocation, GetCellCoordinates, parentCell, loadedData, cellX, cellY, quadrantX, quadrantY, quadrantColumn, quadrantRow, quadrant, vertexQuadrant, vertexLocation, vertexIndex, x, y, z, coords, vertex, location, rhs: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// COORD_DATA_2af440, LAND_LOADED_DATA_2af440: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
+// TESObjectLAND_2af440: STANDIN GUESS(low); partial view of TESObjectLAND (skyrim_shared/world/TESObjectLAND.h): only what the code uses
 // NiPoint3_2af440: GUESS(low) STANDIN; partial view of NiPoint3 (gamebryo/nimain/NiPoint3.h)
 // unk1C, unk20, unk28, unk00, unk38: GUESS(low)
 // TESObjectCELL, GetCoordinates: from bsmain/TES_1a3aa0.h, labelled there

@@ -1,17 +1,19 @@
 // Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed, bshavok/LocalPointerArray_1b2b10.h and unmapped/support/Objbfef30.h, labelled there; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling momusdigital/f4_decomp@ac7151ed; adapted bodies: hkaQuantizedAnimation_bfeaf0::hkaQuantizedAnimation_bfeaf0.
-// hkaQuantizedAnimation_bfeaf0, hkaQuantizedAnimation_bfeaf0::hkaQuantizedAnimation_bfeaf0, TrackCompressionParams, initialize, binding, skeleton, transformParamsPerTrack, floatParamsPerTrack, builder, animation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); an address at the end of a name is added here
+// builder: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// hkaQuantizedAnimation_bfeaf0, hkaQuantizedAnimation_bfeaf0::hkaQuantizedAnimation_bfeaf0: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
+// TrackCompressionParams, initialize, binding, skeleton, transformParamsPerTrack, floatParamsPerTrack, animation: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
 // hkaQuantizedAnimationBuilder_bfeaf0, kCapacityMask_bfeaf0, kNoMemory_bfeaf0, data, size, capacityAndFlags, buffer, endian, unk00, unk08, a_other: GUESS(low)
 // g_arrayHeap, GetArrayHeap, ArrayHeap: from bshavok/LocalPointerArray_1b2b10.h, labelled there
 // Objbfef30, DataAbfef30: from unmapped/support/Objbfef30.h, labelled there
 // BlockFree: from bshavok/LocalPointerArray_1b2b10.h, labelled there
 // Functionbfef30: from unmapped/support/Objbfef30.h, labelled there
 // T: GUESS(low)
-// hkArray_bfeaf0: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial view of hkArray (bshavok/hkArray.h): the members the code uses
-// hkaSkeleton_bfeaf0: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial view of hkaSkeleton (bshavok/hkaSkeleton_bfb070.h), only named here
-// hkaAnimationBinding_bfeaf0: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial view of hkaAnimationBinding (bshavok/hkaAnimationBinding_bfad00.h): the bound animation
-// hkaAnimation_bfeaf0: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial view of hkaAnimation (bshavok/hkbClipGenerator_ae9710.h), which lacks the copy constructor
+// hkArray_bfeaf0: STANDIN GUESS(low); partial view of hkArray (bshavok/hkArray.h): the members the code uses
+// hkaSkeleton_bfeaf0: STANDIN GUESS(low); partial view of hkaSkeleton (bshavok/hkaSkeleton_bfb070.h), only named here
+// hkaAnimationBinding_bfeaf0: STANDIN GUESS(low); partial view of hkaAnimationBinding (bshavok/hkaAnimationBinding_bfad00.h): the bound animation
+// hkaAnimation_bfeaf0: STANDIN GUESS(low); partial view of hkaAnimation (bshavok/hkbClipGenerator_ae9710.h), which lacks the copy constructor
 #pragma once
 
 #include "../../bshavok/LocalPointerArray_1b2b10.h"

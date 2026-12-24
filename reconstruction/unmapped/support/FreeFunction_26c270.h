@@ -1,12 +1,16 @@
 // Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
-// Function26c270: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name is our own, the body is adapted from the sibling
-// ShaderForm_26c270, EffectContext_26c270, ShaderMaterial_26c270, setTexture_26c270, red_26c270, green_26c270, blue_26c270, IncRefCount, DecRefCount, count, DeleteThis, flag, form, material, context, fillTexture, holesTexture, paletteTexture, fill, edge, channelScale: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
+// Function26c270: GUESS(low); the name is our own, the body is adapted from the sibling
+// form, material, context, channelScale: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
+// ShaderForm_26c270, EffectContext_26c270, ShaderMaterial_26c270, setTexture_26c270, red_26c270, green_26c270, blue_26c270: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
+// IncRefCount, DecRefCount, flag, fillTexture, holesTexture, paletteTexture, fill, edge: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// count, DeleteThis: GUESS(low); momusdigital/f4_decomp declares no such name in this class
 // NiRefObject_26c270, NiTexture_26c270, NiPointer_26c270: GUESS(low) STANDIN; partial views of NiRefObject (gamebryo/nimain/NiRefObject.h), NiPointer (gamebryo/nimain/NiPointer.h) and NiTexture (gamebryo/nimain/NiSourceTexture.h), only what the code uses
 // NiPoint2_26c270: GUESS(low) STANDIN; partial view of NiPoint2 (gamebryo/nimain/BSOcclusionPlane_fe8330.h), only the constructor
 // Color_26c270: GUESS(low) STANDIN; only what the code uses
-// m_pObject, sourceBlend, blendOperation, depthCompare, fillColor, fillFadeIn, fillHold, edgeFalloff, edgeColor, edgeFadeIn, edgeHold, fillAlpha, edgeAlpha, destinationBlend, alphaTest, flags, scaleU, scaleV, radius, fillLevel, edgeLevel, offset, diameter, option1, option2, option6, option7, option8, option9, color, replacement, old, texture, result, red, green, blue, alpha, bit, x, y, r, g, b, a, scale: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
+// color, replacement, old, texture: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
+// m_pObject, sourceBlend, blendOperation, depthCompare, fillColor, fillFadeIn, fillHold, edgeFalloff, edgeColor, edgeFadeIn, edgeHold, fillAlpha, edgeAlpha, destinationBlend, alphaTest, flags, scaleU, scaleV, radius, fillLevel, edgeLevel, offset, diameter, option1, option2, option6, option7, option8, option9, result, red, green, blue, alpha, bit, x, y, r, g, b, a, scale: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
 // g_pointer3336440, g_table_207ac08, g_table_207ac38: GUESS(low)
 // g_defaultTexture3336448, NiSourceTexture: GUESS(low); as repository unit 0x1524d90 names it
 // unk00, unk28, unk3C, unk4C, unk64, unk80, unk12C, m_uiRefCount, a_x, a_y, T0, low, threshold: GUESS(low)

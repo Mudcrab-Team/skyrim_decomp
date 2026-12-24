@@ -1,7 +1,11 @@
 // Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing; gamebryo/nianimation/NiPathController_f83060.h with community declarations and unmapped/support/PathVector_f66680.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
-// NiPathController_f83e00, NiPosData_f83e00, count, keys, type, stride, fraction, first, second, position, distance, localDistance, t, start, end, i, error, derivative, data: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp; an address at the end of a name is added here
+// distance, localDistance, t, start, end, i, error, data: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
+// NiPathController_f83e00, NiPosData_f83e00: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
+// count, keys, type, stride, first: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// fraction, second, position: GUESS(low); momusdigital/f4_decomp declares no such name in this class
+// derivative: GUESS(low); the momusdigital/f4_decomp code that the .cpp names has no such name
 // NiPathController, NiPosData, NiObject, Functionf84370, partialLength, totalLength, pathData, keyCount, NiPointer, _ptr: from gamebryo/nianimation/NiPathController_f83060.h, labelled there
 // PathVector_f66680, x, y, z, g_table_331e190: from unmapped/support/PathVector_f66680.h, labelled there
 // fmodf, fabsf, sqrtf: GUESS(low); C runtime functions from <cmath>

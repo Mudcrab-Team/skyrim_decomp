@@ -1,9 +1,9 @@
 // Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing; bscore/MemoryManager.h and unmapped/support/AutoScrapBuffer_cddf40.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling momusdigital/f4_decomp@ac7151ed; adapted bodies: Container_14d7230::Container_14d7230.
-// Container_14d7230::Container_14d7230, a_count: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name is our own, the body is adapted from the sibling
-// scrapHeap, count, begin, end: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
-// Container_14d7230: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the word is the sibling's, not known as a class of the engine
+// Container_14d7230::Container_14d7230, a_count: GUESS(low); the name is our own, the body is adapted from the sibling
+// scrapHeap, count, begin, end: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// Container_14d7230: GUESS(low); the word is the sibling's, not known as a class of the engine
 // unk0C, unk10, unk14, buffer, unk30, unk38, unk40: GUESS(low); names chosen here
 // MemoryManager, Instance: from bscore/MemoryManager.h, labelled there
 // AutoScrapBuffer, ScrapHeap, ThreadScrapHeap, GetScrapHeap: from unmapped/support/AutoScrapBuffer_cddf40.h, labelled there

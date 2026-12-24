@@ -1,8 +1,8 @@
 // Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; bshavok/hkpWorld_b5a190.h, labelled there; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
-// Functionadae70: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name is our own, the body is adapted from the sibling
-// Object3_adae70, Object4_adae70: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp; an address at the end of a name is added here
+// Functionadae70: GUESS(low); the name is our own, the body is adapted from the sibling
+// Object3_adae70, Object4_adae70: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
 // a_delta, a_context, a_data, a_recorder, solver, buffer: GUESS(low); names chosen here
 // hkTimerSplitList: from bshavok/hkpWorld_b5a190.h, labelled there
 // Functionac6f60, Functionacd4b0, Functionadb300, g_timerName19c1140, g_timerName19c09c0, unk00, unk30, unk38, unk58, unk60, unk80, Unk_00, Unk_01, Unk_02, Unk_03, Unk_04, Unk_05: GUESS(low); names chosen here

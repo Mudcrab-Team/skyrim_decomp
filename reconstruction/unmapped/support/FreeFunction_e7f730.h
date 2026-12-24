@@ -1,8 +1,10 @@
 // Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing; unmapped/support/FreeFunction_e81170.h).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
-// Functione7f730: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); name chosen here, body adapted from the file named in the .cpp
-// EdgeEncoder_e7f730, Put_e7f730, output, encoder, dx, dy, bytes, page, byte: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp; an address at the end of a name is added here
+// Functione7f730: GUESS(low); name chosen here, body adapted from the file named in the .cpp
+// encoder, dx, dy, bytes, page, byte: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
+// EdgeEncoder_e7f730, Put_e7f730: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
+// output: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
 // Functione81170, PagedArray_e81170, pageCount, pages: from unmapped/support/FreeFunction_e81170.h, labelled there
 #pragma once
 

@@ -1,10 +1,12 @@
 // Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; skyrim_shared/magic/Unlock148900.h and skyrim/magic/MagicCaster.h, labelled there; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
-// Owner_5cf880::Owner_5cf880: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); name chosen here, body adapted from the file named in the .cpp
-// GetCasterAsActor, rCaster, pTarget, pEffectItem, pDominantEffect, pSpell, pSource, pActorCaster, fEffectivenessMult, rLocation, fAreaSq, pProjectile, uiTargetCount, bLoadCast, bAdjustOnlyHostileEffectiveness, bTargetLocationEffectAppliedToCaster, bSkipAreaCheck, arCaster, apTarget, abLoadCast, apEffectItem, apDominantEffect, apSpell, apSource, afEffectivenessMult, abAdjustOnlyHostileEffectiveness, abTargetLocationEffectAppliedToCaster, arExplosionLocation, abSkipAreaCheck, apProjectile, scale, area, side: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
+// Owner_5cf880::Owner_5cf880: GUESS(low); name chosen here, body adapted from the file named in the .cpp
+// GetCasterAsActor, scale: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
+// rCaster, pTarget, pEffectItem, pDominantEffect, pSpell, pSource, pActorCaster, fEffectivenessMult, rLocation, fAreaSq, pProjectile, uiTargetCount, bLoadCast, bAdjustOnlyHostileEffectiveness, bTargetLocationEffectAppliedToCaster, bSkipAreaCheck, arCaster, apTarget, abLoadCast, apEffectItem, apDominantEffect, apSpell, apSource, afEffectivenessMult, abAdjustOnlyHostileEffectiveness, abTargetLocationEffectAppliedToCaster, arExplosionLocation, abSkipAreaCheck, apProjectile: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// area, side: GUESS(low); the momusdigital/f4_decomp code that the .cpp names has no such name
 // MagicCaster, MagicCaster::GetCasterAsActor, MagicItem: from skyrim/magic/MagicCaster.h, labelled there
-// Owner_5cf880: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the word is the sibling's, not known as a class of the engine
+// Owner_5cf880: GUESS(low); momusdigital/f4_decomp declares no such name in this class
 // g_valueScale20aac88: GUESS(low); name chosen here
 // Unlock148900, Unlock148900::GetArea: from skyrim_shared/magic/Unlock148900.h, labelled there
 // unk3C, unk4C: GUESS(low); names chosen here

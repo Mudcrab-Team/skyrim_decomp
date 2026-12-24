@@ -1,9 +1,13 @@
 // Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling momusdigital/f4_decomp@ac7151ed; adapted bodies: LoadProcess_df81c0::AddDataResource.
-// LoadProcess_df81c0::AddDataResource, AtomicValueBase_df81c0, AtomicPtr_df81c0, ResourceId_df81c0, ResourceData_df81c0, ResourceDataNode_df81c0, DataAllocator_df81c0, LoadTaskData, loadData, Construct_df81c0, Store_Release, GetBindIndex, Alloc, OverflowAlloc, AddNewResourceHandle, rid, resData, handle, node: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp; an address at the end of a name is added here
-// ResourceHandle_df81c0, MovieDataDef_df81c0, LoadProcess_df81c0: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the word is the sibling's, not known as a class of the engine
-// Value, Id, HType, BindIndex, HandleType, RH_Pointer, RH_Index, pInterface, hData, DataInterface, Data, pNext, pCurrent, BytesLeft, DefBindingData, pResourceNodes, pResourceNodesLast, BindData, TagMemAllocator, AllocMovieDefClass, pLoadData, ResourceDataCount, pResourceData, AddRef, Release, T, p, newValue, other, size, block: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
+// AddNewResourceHandle, rid, handle, node: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
+// LoadProcess_df81c0::AddDataResource, LoadTaskData, Store_Release, GetBindIndex, Alloc, OverflowAlloc, resData: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// AtomicValueBase_df81c0, AtomicPtr_df81c0, ResourceId_df81c0, ResourceData_df81c0, ResourceDataNode_df81c0, DataAllocator_df81c0, Construct_df81c0: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
+// loadData: GUESS(low); the momusdigital/f4_decomp code that the .cpp names has no such name
+// ResourceHandle_df81c0, MovieDataDef_df81c0, LoadProcess_df81c0: GUESS(low); the word is the sibling's, not known as a class of the engine
+// RH_Pointer, RH_Index, pResourceNodes, pResourceNodesLast, BindData, TagMemAllocator, AllocMovieDefClass, AddRef, Release, T, p: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
+// Value, Id, HType, BindIndex, HandleType, pInterface, hData, DataInterface, Data, pNext, pCurrent, BytesLeft, DefBindingData, pLoadData, ResourceDataCount, pResourceData, newValue, other, size, block: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
 // unknown000, unknown004, unknown008, unknown010, unknown030, unknown040, unknown358: GUESS(low); unnamed places
 #pragma once
 

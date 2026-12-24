@@ -1,7 +1,10 @@
 // Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; skyrim_shared/saveload/BGSLoadFormBuffer_621060.h, skyrim_shared/refs/TESObjectREFR_2df5b0.h, skyrim/controls/TESDataHandler_1c3680.h and bsmain/TES_1a2520.h, labelled there; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
-// INITIAL_DATA_TYPE_6204c0, INITIAL_DATA_NONE_6204c0, INITIAL_DATA_EXTERIOR_CELL_CHAR_6204c0, INITIAL_DATA_EXTERIOR_CELL_SHORT_6204c0, INITIAL_DATA_INTERIOR_CELL_6204c0, INITIAL_DATA_REFERENCE_LOCATION_6204c0, INITIAL_DATA_CREATED_REFERENCE_6204c0, INITIAL_DATA_MOVED_REFERENCE_6204c0, FORM_CELL_6204c0, BGSChangeFlags_6204c0, CheckFlags, TestBit, iFlags, a_data, a_count, auiMask, auiBit, form, flags, formID, formType: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
+// form, flags: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
+// INITIAL_DATA_TYPE_6204c0, INITIAL_DATA_NONE_6204c0, INITIAL_DATA_EXTERIOR_CELL_CHAR_6204c0, INITIAL_DATA_EXTERIOR_CELL_SHORT_6204c0, INITIAL_DATA_INTERIOR_CELL_6204c0, INITIAL_DATA_REFERENCE_LOCATION_6204c0, INITIAL_DATA_CREATED_REFERENCE_6204c0, INITIAL_DATA_MOVED_REFERENCE_6204c0, FORM_CELL_6204c0, BGSChangeFlags_6204c0: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
+// CheckFlags, TestBit, iFlags, auiMask, auiBit, formID, formType: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// a_data, a_count: GUESS(low); the momusdigital/f4_decomp code that the .cpp names has no such name
 // Form_6204c0, unk00, unk18: GUESS(low) STANDIN; partial view of the form read, only what the code uses is declared
 // Function6204c0: from skyrim_shared/saveload/BGSLoadFormBuffer_621060.h, labelled there
 // TESObjectREFR, TESObjectREFR::Function2e3a80: from skyrim_shared/refs/TESObjectREFR_2df5b0.h, labelled there

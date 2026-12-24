@@ -1,7 +1,7 @@
 // Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing; unmapped/support/NiPath_ead950.h and unmapped/support/FreeFunction_128ee70.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed; adapted bodies: Functioneacff0.
-// Functioneacff0: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name is our own, the body is adapted from the sibling
+// Functioneacff0: GUESS(low); the name is our own, the body is adapted from the sibling
 // relative, capacity, path, baseDirectory, length, target, base, targetTail, baseTail, rootLength, common, separator, prefix: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp; an address at the end of a name is added here
 // NiPath_ead950::StripAbsoluteBase, _strnicmp, g_text18245e0: from unmapped/support/NiPath_ead950.h, labelled there
 // Function15a97fe: from unmapped/support/FreeFunction_128ee70.h, labelled there

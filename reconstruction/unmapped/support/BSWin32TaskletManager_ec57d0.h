@@ -2,9 +2,10 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed; adapted bodies: BSWin32TaskletManager::sub_EC57D0.
 // BSWin32TaskletManager, sub_EC57D0: GUESS(low) STANDIN; partial view of BSWin32TaskletManager (bsinput/BSWin32TaskletManager_ec59b0.h), which lacks the members
-// QueueTaskData, bTerminated, QueueLock, pQueueHead, StartSemaphore, semaphore, lock, limit48, count4c, group, proceed, index, slot, node, count, signal, taskData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp; an address at the end of a name is added here
-// BSTaskletGroupData_ec57d0: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial view of BSTaskletGroupData (bsinput/BSWin32TaskletManager_ec5690.h): what the code uses
-// BSWin32TaskletData_ec57d0: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial view of BSWin32TaskletData (bsinput/BSWin32TaskletData.h): what the code uses
+// QueueTaskData, bTerminated, QueueLock, pQueueHead, StartSemaphore, group, proceed, index, slot, node, count, signal, taskData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
+// semaphore, lock, limit48, count4c: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// BSTaskletGroupData_ec57d0: STANDIN GUESS(low); partial view of BSTaskletGroupData (bsinput/BSWin32TaskletManager_ec5690.h): what the code uses
+// BSWin32TaskletData_ec57d0: STANDIN GUESS(low); partial view of BSWin32TaskletData (bsinput/BSWin32TaskletData.h): what the code uses
 // kWaitForever, WinLock_ec57d0: GUESS(low)
 // EnterCriticalSection, LeaveCriticalSection, WaitForSingleObject, ReleaseSemaphore, Sleep, section, handle, milliseconds, releaseCount, previousCount: GUESS(low); Windows functions, declared as the code calls them
 // unk41, unk42, value08, pointer10, value18, value1C, pointer20, unk00, unk79, unk7A, unk7C, unk2A8, unk40, unk43, unk44, unk09, unk0A, unk0C, unk19, unk1A, Unk_00, Unk_01, Unk_02, Unk_03: GUESS(low); names chosen here: unk and Unk_ names say the place, the others the use

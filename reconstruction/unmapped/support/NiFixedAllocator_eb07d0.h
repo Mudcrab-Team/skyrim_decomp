@@ -1,10 +1,11 @@
 // Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing; bscore/NiStandardAllocator_eaf760.h).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
-// NiFixedAllocator_eb07d0::Allocate: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
-// Chunk, EnterCriticalSection, LeaveCriticalSection, Reserve, Init, m_stBlockSize, m_ucNumBlocks, m_pkChunks, m_stNumChunks, m_stMaxNumChunks, m_pkAllocChunk, m_pkDeallocChunk, m_pkEmptyChunk, m_kCriticalSection, data, firstAvailable, blocksAvailable, pvMem, stSizeInBytes, blockSize, blocks, i, p, newChunk, index, result, count: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
-// NiFixedAllocator_eb07d0: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial view of NiFixedAllocator (gamebryo/nimain/NiFixedAllocator_eb0530.h): what the code uses
-// CRITICAL_SECTION_eb07d0: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the word is the sibling's
+// NiFixedAllocator_eb07d0::Allocate: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// EnterCriticalSection, LeaveCriticalSection, Init, data, firstAvailable, blocksAvailable, pvMem, stSizeInBytes, blockSize, blocks, i, p, newChunk, index, result: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
+// Chunk, Reserve, m_stBlockSize, m_ucNumBlocks, m_pkChunks, m_stNumChunks, m_stMaxNumChunks, m_pkAllocChunk, m_pkDeallocChunk, m_pkEmptyChunk, m_kCriticalSection, count: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// NiFixedAllocator_eb07d0: STANDIN GUESS(low); partial view of NiFixedAllocator (gamebryo/nimain/NiFixedAllocator_eb0530.h): what the code uses
+// CRITICAL_SECTION_eb07d0: GUESS(low); the word is the sibling's
 // The places of m_kCriticalSection and the chunk alignment of 4 were read from the pinned image
 // Functioneacb50, unk00, unk09, unk0A, unk0C, unk40: GUESS(low); names chosen here
 // CalleeEACAF0: from bscore/NiStandardAllocator_eaf760.h, labelled there

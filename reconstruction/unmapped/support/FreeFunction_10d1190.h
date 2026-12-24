@@ -1,9 +1,10 @@
 // Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing; bshavok/LocalPointerArray_1b2b10.h; leaves/HavokRouterArrayDeallocators.h; unmapped/support/FreeFunction_aa77d0.h).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
-// Function10d1190: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); name chosen here, body adapted from the file named in the .cpp
-// vtable, data, size, capacity, object, index: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
-// Object_10d1190: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the word is the sibling's, not known as a class of the engine
+// Function10d1190: GUESS(low); name chosen here, body adapted from the file named in the .cpp
+// object, index: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
+// vtable, data, size, capacity: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// Object_10d1190: GUESS(low); the word is the sibling's, not known as a class of the engine
 // unk18, unk08: GUESS(low); names chosen here
 // BlockFree, GetArrayHeap: from bshavok/LocalPointerArray_1b2b10.h, labelled there
 // TableTarget1820b98: from leaves/HavokRouterArrayDeallocators.h, labelled there

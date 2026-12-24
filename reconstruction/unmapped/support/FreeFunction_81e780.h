@@ -1,9 +1,10 @@
 // Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing; skyrim_shared/forms/BGSWorldLocation_2a0ef0.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling momusdigital/f4_decomp@ac7151ed; adapted bodies: Function81e780.
-// Function81e780: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name is our own, the body is adapted from the sibling
-// apArg1, oldLocation, oldNumber: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
-// Object_81e780: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the word is the sibling's, not known as a class of the engine
+// Function81e780: GUESS(low); the name is our own, the body is adapted from the sibling
+// apArg1: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
+// oldLocation, oldNumber: GUESS(low); the momusdigital/f4_decomp code that the .cpp names has no such name
+// Object_81e780: GUESS(low); the word is the sibling's, not known as a class of the engine
 // Object_81e780::location, Object_81e780::number118: OBSERVED; places read from the pinned image, not taken from the file named in the .cpp
 // Function81dac0, Function81e070, Function81e850, g_number1820e34, g_number17ff7dc, unk00: GUESS(low); names chosen here: the address or place, or the use
 // a_object: GUESS(low)

@@ -1,8 +1,10 @@
 // Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling momusdigital/f4_decomp@ac7151ed; adapted bodies: Functione10d40.
-// Functione10d40: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name is our own, the body is adapted from the sibling
-// ArrayUnsafe_e10d40, ArrayUnsafeBase_e10d40, LinearInterpolator_e10d40, ImageFilterConstants_e10d40, ImgSubpixelOffset_e10d40, ImgSubpixelShift_e10d40, Resize, srcCoord, dstWidth, srcWidth, column, firstSample, alongX: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp; an address at the end of a name is added here
+// Functione10d40: GUESS(low); the name is our own, the body is adapted from the sibling
+// srcCoord, dstWidth, srcWidth, column, firstSample, alongX: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
+// ArrayUnsafe_e10d40, ArrayUnsafeBase_e10d40, LinearInterpolator_e10d40, ImageFilterConstants_e10d40, ImgSubpixelOffset_e10d40, ImgSubpixelShift_e10d40: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
+// Resize: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
 // a_first, a_second, m_y, i, y, Data, Size, Cnt, Lft, Rem, Mod, size, extraTail, count, ImgSubpixelScale, unk10: GUESS(low); unk10 says the place, the others the use
 #pragma once
 

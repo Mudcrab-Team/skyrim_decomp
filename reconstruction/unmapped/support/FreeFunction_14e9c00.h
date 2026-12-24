@@ -1,9 +1,11 @@
 // Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
-// Function14e9c00: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); name chosen here, body adapted from the file named in the .cpp
-// AttachmentVisitor_14e9c00, VisitResult_14e9c00, ContinueVisit_14e9c00, StopVisit_14e9c00, AsNode, Visit, found, attachment, children, childSpan, object, visitor, result, node, count, index, child: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp; an address at the end of a name is added here
-// SceneObject_14e9c00, SceneNode_14e9c00: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the word is the sibling's, not known as a class of the engine
+// Function14e9c00: GUESS(low); name chosen here, body adapted from the file named in the .cpp
+// object, visitor, result, count, index, child: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
+// AttachmentVisitor_14e9c00, VisitResult_14e9c00, ContinueVisit_14e9c00, StopVisit_14e9c00: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
+// AsNode, Visit, found, attachment, children, childSpan, node: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// SceneObject_14e9c00, SceneNode_14e9c00: GUESS(low); the word is the sibling's, not known as a class of the engine
 // The places of attachment, children, childSpan and the slot of AsNode were read from the pinned image
 // unk08, unk48, unk120, Unk_00, Unk_01, Unk_02: GUESS(low); names chosen here
 #pragma once

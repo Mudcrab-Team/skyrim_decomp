@@ -3,8 +3,9 @@
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // BGSTerrainBlock, TerrainBlockNode, kHidden, flags, unknown08, SetTerrainBlockHidden, ClearTerrainBlockHidden: from skyrim_shared/world/BGSTerrainBlock.h, labelled there
 // SetEntryFlag50bf50, EntryList50bf50: from unmapped/support/FreeFunction_50bf50.h, labelled there
-// BGSTerrainNode_519810, BGSTerrainManager_519810, BGSDistantObjectBlock_519810: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial views of BGSTerrainNode (skyrim_shared/world/BGSTerrainNode.h), BGSTerrainManager (skyrim_shared/world/BGSTerrainManager.h) and BGSDistantObjectBlock (skyrim_shared/world/BGSDistantObjectBlock_505690.h), which lack what the code uses
-// Show, GetLevel, pManager, ChunkHandle, BlockHandle, TreeHandle, pChildren, uiNodeState, pNode, pEntry, uiFlags, pData, iMinLevel, abShow, pChunk, pBlock, pTrees, i, pChild, STATE_MASK, STATE_LOADED, STATE_READY, IsLoaded, Get: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
+// BGSTerrainNode_519810, BGSTerrainManager_519810, BGSDistantObjectBlock_519810: STANDIN GUESS(low); partial views of BGSTerrainNode (skyrim_shared/world/BGSTerrainNode.h), BGSTerrainManager (skyrim_shared/world/BGSTerrainManager.h) and BGSDistantObjectBlock (skyrim_shared/world/BGSDistantObjectBlock_505690.h), which lack what the code uses
+// pChunk, pBlock, pTrees, i, pChild: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
+// Show, GetLevel, pManager, ChunkHandle, BlockHandle, TreeHandle, pChildren, uiNodeState, pNode, pEntry, uiFlags, pData, iMinLevel, abShow, STATE_MASK, STATE_LOADED, STATE_READY, IsLoaded, Get: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
 // Entry_519810, Handle_519810, IsHidden519810, uiState, unk00, unk08, unk10, unk20, unk38, unk44, unk48: GUESS(low); names chosen here
 #pragma once
 
