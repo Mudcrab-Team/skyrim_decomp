@@ -8,7 +8,7 @@
 // BGSMaterialObject::properties, NiRTTI::name, NiRTTI::baseRTTI, NiStream::a_buffer, NiStream::a_size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiTLargeArray, NiTLargeArray::_data, NiTLargeArray::_capacity, NiTLargeArray::_freeIdx, NiTLargeArray::_size, NiTLargeArray::_growthSize: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSMaterialObject::LoadFileData, PropertyPointer321760, PropertyArray321760, Clear, AsProperty, g_niPropertyRTTI: GUESS(low) STANDIN
-// ptr, unk000, unk008, unk278, a_base, a_object, a_rhs: GUESS(low) STANDIN
+// kLoadContext, ptr, unk000, unk008, unk278, a_base, a_object, a_rhs: GUESS(low) STANDIN
 // AutoMemContext, NiRefObject, NiPointer, BSTArray, BSTArrayBase, BSTArrayHeapAllocator, BSTArrayAllocatorFunctor: declared in the included headers
 // Adapted bodies: IsKindOf is treated as adapted; the sources below have a body of the same shape.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00440000_o2.cpp:3285

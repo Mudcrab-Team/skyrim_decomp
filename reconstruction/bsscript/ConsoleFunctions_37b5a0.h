@@ -9,7 +9,7 @@
 // Script, Script::ParseParameters: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GameVM37b5a0, GetProfiler: CRASHLOGGER_PDB(59818@2026.10.24); the class is named after GameVM there
 // ScriptProfiler: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// StartScript, StopScript, g_gameVM, g_consoleLog, g_text1842628, a_result, a_scriptName: GUESS(low) STANDIN
+// kScriptNameLength, StartScript, StopScript, g_gameVM, g_consoleLog, g_text1842628, a_result, a_scriptName: GUESS(low) STANDIN
 // BSFixedStringCI, ConsoleLog, Function90f1b0: declared in the included headers
 #pragma once
 

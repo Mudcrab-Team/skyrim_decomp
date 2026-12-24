@@ -97,7 +97,7 @@ void InitializePhysics()
             g_orientationController3336e28 = new (g_orientationControllerStorage3336e70) bhkBipedOrientationController();
         }
         if (!g_collisionFilter21a3e00) {
-            // Unlike for the other three objects, the pinned image keeps the address of this storage in a variable.
+            // The other three objects are built without such a variable; why this one has it is not known.
             void* storage = g_collisionFilterStorage3336e80;
             g_collisionFilter21a3e00 = new (storage) bhkCollisionFilter();
         }

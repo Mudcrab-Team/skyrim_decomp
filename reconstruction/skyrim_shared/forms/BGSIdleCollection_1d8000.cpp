@@ -10,10 +10,16 @@
 
 #include <cstring>
 
+namespace
+{
+// The memory context of the idle list.
+constexpr std::uint32_t kIdleListContext = 0x65;
+}
+
 // The rest is copied to a new array of the exact size.
 void BGSIdleCollection::RemoveIdleAtIndex(std::uint32_t a_index)
 {
-    AutoMemContext context(0x65);
+    AutoMemContext context(kIdleListContext);
     if (a_index < idleCount) {
         if (idleCount == 1) {
             idleCount = 0;

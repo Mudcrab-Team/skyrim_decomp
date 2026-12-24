@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; community headers).
-// Code origin: declarations follow the cited sibling; offsets come from the pinned image listing.
+// Code origin: declarations and the body of FormSortFunc follow the cited sibling; offsets come from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14051bb40.cpp:17
 // FORM_ENUM_STRING: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

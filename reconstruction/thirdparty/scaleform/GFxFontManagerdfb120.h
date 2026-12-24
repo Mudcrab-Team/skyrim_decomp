@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1422e0000_0_f5.cpp:6
 // GFxFontManagerdfb120, CreateFontHandle, CreateFontHandleFromName, FontSearchPathInfodfb120, kNameBufferSize: GUESS(low) STANDIN
-// strchr, strncpy_s: declared here as functions of the static C library
+// strchr, strncpy_s: C runtime functions, declared here instead of including their header
 // FontHandle: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 #pragma once
 

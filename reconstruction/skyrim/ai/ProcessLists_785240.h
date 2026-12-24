@@ -5,7 +5,8 @@
 // ProcessLists, KillInterfaceTempEffects: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSTempEffect, interfaceEffects, interfaceEffectsLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // EffectArray785240, SpinLockHolder785240, ClearEffects, allocator, count, lock, unk000: GUESS(low) STANDIN
-// BSSpinLock, BSTArrayHeapAllocator, BSTArrayBase, NiPointer, NiRefObject: declared in bscore/BSSpinLock.h, bscore/BSTArray.h and gamebryo/nimain/NiPointer.h
+// SpinLock6437f0: declared in skyrim_shared/world/SpinLock6437f0.h
+// BSTArrayHeapAllocator, BSTArrayBase, NiPointer, NiRefObject: declared in bscore/BSTArray.h and gamebryo/nimain/NiPointer.h
 #pragma once
 
 #include <cstddef>

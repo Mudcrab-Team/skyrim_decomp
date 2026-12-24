@@ -4,7 +4,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142300000_d_f4.cpp:6
 // AllocInfo, AllocInfo::AllocInfo, StatId, MemoryHeap, MemoryHeap::~MemoryHeap, CreateArena, DestroyArena, ArenaIsEmpty, CreateHeap, HeapDesc, SetLimitHandler, LimitHandler, SetLimit, AddRef, Release, SysAllocPaged: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Memory, Alloc, Realloc, Free, AllocatorBaseGH, ConstructorPOD, ConstructArray, AllocatorGH_POD, ArrayUnsafeBase, Reserve, Resize, Data, Size, Capacity: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// pGlobalHeap: GUESS(low) STANDIN; the name is in a comment of the sibling
+// pGlobalHeap: GUESS(low) STANDIN; the name is in a comment of the sibling; other headers call this pointer g_globalHeap3275ae0 and give it another partial heap type
 // Virtual slot positions: Alloc and Free are seen in the listing, the others follow the sibling
 // Adapted bodies: Alloc, Free are treated as adapted; the sources below have bodies of the same shape.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1420b1d20.cpp:76

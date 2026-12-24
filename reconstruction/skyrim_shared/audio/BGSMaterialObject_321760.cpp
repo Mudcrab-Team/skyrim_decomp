@@ -8,10 +8,16 @@
 // Adapted bodies: BGSMaterialObject::LoadFileData and PropertyArray321760::Clear follow the cited function of momusdigital/f4_decomp@ac7151ed (CC0-1.0).
 #include "BGSMaterialObject_321760.h"
 
+namespace
+{
+// The memory context while the stored files are read.
+constexpr std::uint32_t kLoadContext = 0x5F;
+}
+
 // Reads the first object of each stored file and keeps it when it is a property.
 void BGSMaterialObject::LoadFileData()
 {
-    AutoMemContext context(0x5F);
+    AutoMemContext context(kLoadContext);
     properties.Clear();
     const std::uint32_t count = fileData.iSize;
     for (std::uint32_t i = 0; i < count; ++i) {

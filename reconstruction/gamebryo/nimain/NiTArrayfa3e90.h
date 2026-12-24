@@ -71,7 +71,7 @@ public:
         return SetAtGrow(size, a_element);
     }
 
-    // Puts a_element into the free place that ends the used part of the array, or appends it.
+    // Looks from the end for the last run of free places and puts a_element at its start, or appends it when there is none.
     std::uint32_t AddLastEmpty(const NiPointer<T>& a_element);
 
     NiPointer<T>* base;        // 08

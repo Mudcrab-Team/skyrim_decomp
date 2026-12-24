@@ -211,4 +211,4 @@ void ShowNotification991a30(const char* a_text, const char* a_sound, bool a_canc
 extern PlayerCharacter* g_player3230778;        // data at 0x3230778
 extern ProcessLists*    g_processLists219e570;  // data at 0x219e570
 extern const char*      g_escapedText20af9c8;   // data at 0x20af9c8
-extern const char       g_format191c528[];
+extern const char       g_format191c528[];  // data at 0x191c528

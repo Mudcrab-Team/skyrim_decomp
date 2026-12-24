@@ -31,8 +31,9 @@ class DoorTeleportData;
 class TESBoundObject;
 class TESObjectREFR;
 
-struct NiPoint3
+class NiPoint3
 {
+public:
     float x;  // 0
     float y;  // 4
     float z;  // 8
@@ -153,8 +154,9 @@ public:
 };
 
 // A point in the world and the part of the navigation mesh it lies on.
-struct BSPathingLocation
+class BSPathingLocation
 {
+public:
     ~BSPathingLocation();  // callee at 0x11b6ab0
 
     std::uint8_t unk00[0x30];  // 00

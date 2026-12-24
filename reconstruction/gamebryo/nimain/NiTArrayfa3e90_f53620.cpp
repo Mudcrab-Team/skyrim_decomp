@@ -8,6 +8,6 @@
 // Adapted bodies: AddLastEmpty and the helpers it uses, in the shared header (momusdigital/f4_decomp@ac7151ed, CC0-1.0).
 #include "NiTArrayfa3e90_f53620.h"
 
-// The sequence list of a controller manager: reuses the free place at the end, or appends.
+// The sequence list of a controller manager: reuses the start of the last run of free places, or appends.
 template std::uint32_t NiTArrayfa3e90<NiControllerSequencef53620>::AddLastEmpty(
     const NiPointer<NiControllerSequencef53620>& a_element);

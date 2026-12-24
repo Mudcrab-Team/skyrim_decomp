@@ -27,7 +27,7 @@ public:
 // One slot of the table. A slot is in use while next is set.
 struct ScrapVariableEntry9bffc0
 {
-    // Called for every slot before it is emptied; it does nothing.
+    // Called for every slot in use before it is emptied; it does nothing.
     // noexcept: the target's exception data has no entry at this call, the first one belongs to the next call; the callee is an empty function.
     static void Visit(const BSFixedString& a_key, const ScriptValue9bffc0& a_value) noexcept;  // callee at 0x9c1390
 

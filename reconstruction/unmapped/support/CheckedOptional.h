@@ -60,7 +60,8 @@ public:
     }
 
 private:
-    // Source lines of the checks, which a report names.
+    // Source lines of the checks, which a report names. All three are seen in the function at 0x1272550, which clears such a
+    // value; in the destructors compared here the checks are folded away.
     static constexpr int kDestroyLine = 356;
     static constexpr int kGetLine = 362;
     static constexpr int kClearLine = 380;

@@ -4,7 +4,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1401400c0.cpp:1
 // BGSIdleCollection::RemoveIdleAtIndex: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BGSIdleCollection, idleFlags, idleCount, idles, timerCheckForIdle, TESIdleForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// unk00, a_index, a_size, a_memory: GUESS(low) STANDIN
+// kIdleListContext, unk00, a_index, a_size, a_memory: GUESS(low) STANDIN
 // AutoMemContext, MemoryManager: declared in the included headers
 #pragma once
 

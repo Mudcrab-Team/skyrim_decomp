@@ -9,7 +9,8 @@
 #include "BSPathingLOSGridCell_1201e10.h"
 
 // Copies the line-of-sight values of this cell's triangles from a map of whole meshes.
-// The copy is thrown away again when every triangle is seen. Fails without a map or a loaded mesh.
+// The copy is thrown away again when every triangle is seen. Fails when the map has no values for the mesh
+// or the mesh is not loaded.
 bool BSPathingLOSGridCell::SetSeenTrianglesFromLOSMap(BSTSmartPointer<BSPathingLOSMap>& a_losMap)
 {
     const std::uint8_t* values = a_losMap.ptr->GetArrayForNavMesh(navmeshInfo->navmeshID);

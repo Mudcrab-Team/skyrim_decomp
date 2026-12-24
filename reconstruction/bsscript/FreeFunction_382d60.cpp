@@ -5,7 +5,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14051bb40.cpp:183
 // 0x382d60 ArrayPartitionRecursive
 // CI hash: 0x382d60 ?ArrayPartitionRecursive@@YAIAEAVFormArray382d60@@AEBUFormSortFunc@@II@Z
-// Adapted bodies: ArrayPartitionRecursive follows the cited function of momusdigital/f4_decomp@ac7151ed (CC0-1.0).
+// Adapted bodies: ArrayPartitionRecursive and the comparison FormSortFunc follow the cited functions of momusdigital/f4_decomp@ac7151ed (CC0-1.0).
 #include "FreeFunction_382d60.h"
 
 // Moves the forms that sort after the pivot behind it and the others before it, then puts the pivot between them.
