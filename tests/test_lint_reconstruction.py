@@ -259,6 +259,23 @@ class LintTests(unittest.TestCase):
                 self.assertIn('assembly-or-pragma-operator', screen(text.encode(), 'reconstruction/misc/A.h'))
         self.assertEqual(self.refusals('int my__identifier;\n'), (False, False))
 
+    def test_the_pasting_macros_of_the_standard_headers_are_refused_by_both_tools(self):
+        from contrib_screen import screen
+        for word in ('CSALCAT1 CSALCAT2 _ATOMIC_COMPARE_EXCHANGE_STRONG _ATOMIC_COMPARE_EXCHANGE_WEAK '
+                    '_ATOMIC_EXCHANGE _ATOMIC_FETCH_ADD _ATOMIC_FETCH_AND _ATOMIC_FETCH_OR _ATOMIC_FETCH_SUB '
+                    '_ATOMIC_FETCH_XOR _ATOMIC_LOAD _ATOMIC_LOCKING_PRIMITIVE_NAME '
+                    '_ATOMIC_LOCK_FREE_PRIMITIVE_NAME _ATOMIC_STORE _CONCAT _CONCATX _CRT_CONCATENATE '
+                    '_CRT_CONCATENATE_ _Create_lock_level_ _Csalcat1_ _Csalcat2_ _IMPLEMENT_INVOKE '
+                    '_INTRIN_ACQUIRE _INTRIN_RELAXED _INTRIN_RELEASE _Internal_create_CSAL_identifier_ '
+                    '_Lock_level_order_ __GENSYM __MKID ___MKID __declare_lock_level __lock_level_order ').split():
+            with self.subTest(word):
+                text = f'int {word}(a, b);\n'
+                found = lint.construct_problems('a.h', lint.spliced_text(text.encode(), 'a.h'))
+                self.assertTrue(any('token pasting' in p for p in found))
+                self.assertIn('token-pasting', screen(text.encode(), 'reconstruction/misc/A.h'))
+        for text in ('int _ATOMIC_COUNT;\n', 'int MY_CONCAT;\n', 'std::atomic<int> a;\n'):
+            self.assertFalse(any('token pasting' in p for p in lint.construct_problems('a.h', text)), text)
+
     def test_characters_the_compiler_reads_differently_are_refused_by_both_tools(self):
         from contrib_screen import screen
         name = 'reconstruction/misc/Widget.h'

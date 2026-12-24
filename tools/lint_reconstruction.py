@@ -12,7 +12,7 @@ rule item 2), so a Reviewer pass is not spent on them and a Drafter learns them 
   newline joined first) and on all text alike, comments and literals included: there is no
   lexer to mislead, so a word in prose is refused too (over-refusal is the accepted direction).
   Inline assembly (`__asm__`, `__asm`, `_asm`, `asm`), `__emit`, `__pragma`, `_Pragma`, `__identifier`, token
-  pasting `##`, a `#define` whose body names `__declspec`, `__pragma`, `_Pragma`, an assembly
+  pasting `##` or by a macro of the standard headers (`PASTE_MACRO`), a `#define` whose body names `__declspec`, `__pragma`, `_Pragma`, an assembly
   keyword, `__emit` or a code-generation-only `__declspec` argument, `__declspec(...)` with
   `naked`, `code_seg`, `allocate` or `safebuffers` anywhere in its argument list, digit
   separators (`1'000`, refused so that no literal can hide from the byte-list rule), string
@@ -135,18 +135,25 @@ COMMENT_LINE = re.compile(r'^[ \t]*//(?!.*(?:\*/|"|__declspec|__pragma|_Pragma))
 # A line on which the text between the quotes is a string to the compiler too, whatever stands before the line. Without
 # a splice or a raw string (refused by tools/source_digest.py) no string goes on from the line before, so either the line
 # starts in code, and its quotes pair up as they stand, or in a block comment, which no `/` on the line can end.
-# That it stays a string is up to BANNED, which refuses `__identifier` and the pragma operators.
+# That it stays a string is up to BANNED, which refuses `__identifier`, pasting and the pragma operators.
 STRING_LINE = re.compile(r"""^[^"'/\\\n]*(?:"[^"/\\\n]*"[^"'/\\\n]*)+$""", re.M)
 ASM = r'__asm__|__asm|_asm|asm'
+# Macros of the pinned toolchains' standard headers that paste two tokens, and those that hand their arguments to one:
+# `##` under another name. Collected from the headers that contrib_screen.STANDARD_HEADERS reaches.
+PASTE_MACRO = re.compile(r'(?<![A-Za-z0-9_])(?:_CRT_CONCATENATE_?|_CONCATX?|_{2,3}MKID|__GENSYM|CSALCAT[12]|_Csalcat[12]_'
+                         r'|_Internal_create_CSAL_identifier_|_Create_lock_level_|__declare_lock_level'
+                         r'|_Lock_level_order_|__lock_level_order|_IMPLEMENT_INVOKE|_INTRIN_(?:RELAXED|ACQUIRE|RELEASE)'
+                         r'|_ATOMIC_(?:LOAD|STORE|EXCHANGE|COMPARE_EXCHANGE|FETCH|LOCK_FREE_PRIM|LOCKING_PRIM)[A-Z_]*)'
+                         r'(?![A-Za-z0-9_])')
 # Applied to the whole spliced text with no comment or literal state, so nothing can be hidden
 # from them by a lexing disagreement; prose that uses these words is refused as well.
 BANNED = (
     (re.compile(rf'(?<![A-Za-z0-9_])(?:{ASM})(?![A-Za-z0-9_])'), 'inline assembly'),
     (re.compile(r'(?<![A-Za-z0-9_])__emit(?![A-Za-z0-9_])'), '__emit'),
     (re.compile(r'(?<![A-Za-z0-9_])(?:__pragma|_Pragma)(?![A-Za-z0-9_])'), 'pragma operator'),
-    # Makes a name out of a string or a keyword, which every rule that trusts a string to stay one relies on not to be.
     (re.compile(r'(?<![A-Za-z0-9_])__identifier(?![A-Za-z0-9_])'), '__identifier'),
     (re.compile(r'##'), 'token pasting (##)'),
+    (PASTE_MACRO, 'token pasting (a macro of the standard headers)'),
     # Refused as bare words, not only inside a parsed `__declspec(...)`: the keyword can reach its
     # argument list through an identity macro or with a comment before the parenthesis.
     (CODEGEN_WORD,
