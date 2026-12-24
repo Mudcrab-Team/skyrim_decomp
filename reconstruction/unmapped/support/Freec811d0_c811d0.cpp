@@ -12,15 +12,11 @@ int Freec811d0::DispatchToTailNodes(Node_c811d0* a_first, Node_c811d0* a_second,
 {
     if (a_first->m_handler->m_type == kHandledType)
     {
-        Node_c811d0* tailSecond = TailOf(a_second);
-        Node_c811d0* tailFirst = TailOf(a_first);
-        a_first->m_handler->Vfunc0B(tailFirst, tailSecond, a_code);
+        a_first->m_handler->Vfunc0B(TailOf(a_first), TailOf(a_second), a_code);
     }
     if (a_second->m_handler->m_type == kHandledType)
     {
-        Node_c811d0* tailFirst = TailOf(a_first);
-        Node_c811d0* tailSecond = TailOf(a_second);
-        a_second->m_handler->Vfunc0B(tailSecond, tailFirst, a_code);
+        a_second->m_handler->Vfunc0B(TailOf(a_second), TailOf(a_first), a_code);
     }
     return 0;
 }

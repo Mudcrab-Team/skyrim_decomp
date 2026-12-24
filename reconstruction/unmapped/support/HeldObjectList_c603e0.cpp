@@ -18,6 +18,6 @@ void HeldObjectList_c603e0::ReleaseAll()
         } while (i < count);
         state = 0;
     } else {
-        state = i;
+        state = 0;
     }
 }
