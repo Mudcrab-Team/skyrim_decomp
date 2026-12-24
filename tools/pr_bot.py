@@ -5026,35 +5026,47 @@ class Bot:
 
         The head is fetched again when the checkout no longer holds it: it is only ever reachable through
         FETCH_HEAD, so a housekeeping pass can drop it between two steps of one run."""
-        shown = self.run(['git', 'show', f'{head}:{name}'], check=False)
-        if shown.returncode == 0:
-            return shown.stdout
-        if self.run(['git', 'cat-file', '-e', f'{head}^{{commit}}'], check=False).returncode:
+        return self.head_blobs(head, [name])[name]
+
+    def blobs(self, ref, names):
+        """{name: the file's bytes at `ref`, or None when it has no such file}, read by one git process."""
+        names = list(dict.fromkeys(names))
+        found = self._cat_file_batch(self.run, [f'{ref}:{name}' for name in names])
+        if found is not None:
+            return {name: found[f'{ref}:{name}'] for name in names}
+        shown = {name: self.run(['git', 'show', f'{ref}:{name}'], check=False) for name in names}
+        return {name: done.stdout if done.returncode == 0 else None for name, done in shown.items()}
+
+    def head_blobs(self, head, names):
+        """`head_blob` for many files."""
+        found = self.blobs(head, names)
+        if None in found.values() and self.run(['git', 'cat-file', '-e', f'{head}^{{commit}}'],
+                                               check=False).returncode:
             with self.root_lock:
                 self.run(['git', 'fetch', '--quiet', 'origin', head])
-            shown = self.run(['git', 'show', f'{head}:{name}'], check=False)
-            if shown.returncode == 0:
-                return shown.stdout
-        return None
+            found = self.blobs(head, names)
+        return found
 
     def drop_landed(self, head, files, ref='origin/main'):
         """Files whose head content already equals main's: a stacked PR repeats its lower PRs' files."""
         keep = []
+        landed = self.blobs(ref, [item['filename'] for item in files])
+        ours = self.head_blobs(head, [item['filename'] for item in files if item.get('status') != 'removed'])
         for item in files:
-            there = self.run(['git', 'show', f'{ref}:{item["filename"]}'], check=False)
-            mine = None if item.get('status') == 'removed' else self.head_blob(head, item['filename'])
+            there, mine = landed[item['filename']], ours.get(item['filename'])
             if mine is None:
                 # A removal, or a path the head does not have: only a file main still has is left to delete.
-                if there.returncode == 0:
+                if there is not None:
                     keep.append(item)
                 continue
-            if there.returncode or there.stdout != mine:
+            if there != mine:
                 keep.append(item)
         return keep
 
     def overlay(self, head, files):
+        blobs = self.head_blobs(head, [item['filename'] for item in files if item.get('status') != 'removed'])
         for item in files:
-            blob = None if item.get('status') == 'removed' else self.head_blob(head, item['filename'])
+            blob = None if item.get('status') == 'removed' else blobs[item['filename']]
             dest = self.tree / item['filename']
             if blob is None:
                 dest.unlink(missing_ok=True)
@@ -8575,12 +8587,10 @@ class Bot:
         """Functions the PR adds to its units. Functions a unit already claimed on base are compared again
         (a regression check) but are not the contributor's batch, so they do not count against the cap."""
         fresh = set()
+        before = self.blobs(base, [unit[:-4] + suffix for unit in units for suffix in ('.h', '.cpp')])
         for unit, rvas in units.items():
-            texts = []
-            for suffix in ('.h', '.cpp'):
-                shown = self.run(['git', 'show', f'{base}:{unit[:-4]}{suffix}'], check=False)
-                if shown.returncode == 0:
-                    texts.append(shown.stdout.decode('utf-8', 'replace'))
+            texts = [blob.decode('utf-8', 'replace') for suffix in ('.h', '.cpp')
+                     if (blob := before[unit[:-4] + suffix]) is not None]
             fresh |= set(rvas) - set(functions_of(texts))
         return fresh
 

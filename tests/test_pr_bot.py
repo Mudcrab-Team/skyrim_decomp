@@ -351,6 +351,31 @@ class DropLandedTests(unittest.TestCase):
             bot.overlay(head, files)
             self.assertFalse((bot.tree / 'reconstruction/gone.cpp').exists())
 
+    def test_the_files_of_a_head_are_read_by_one_git_process_and_a_dropped_head_is_fetched_again(self):
+        bot = pr_bot.Bot(root=ROOT, work=Path(tempfile.mkdtemp()))
+        held, calls = {}, []
+
+        def run(argv, **kw):
+            calls.append(argv[1])
+            if argv[1] == 'fetch':
+                held.update({'h:a': b'1\n', 'h:b': b'x missing\n'})
+            if argv[:3] == ['git', 'cat-file', '--batch']:
+                out = b''.join(b'%s missing\n' % spec if (blob := held.get(spec.decode())) is None else
+                               b'0123 blob %d\n%s\n' % (len(blob), blob) for spec in kw['input'].split())
+                return subprocess.CompletedProcess(argv, 0, out, b'')
+            if argv[1] == 'show':
+                return subprocess.CompletedProcess(argv, 0, b'odd', b'')
+            return subprocess.CompletedProcess(argv, 0 if held else 1, b'', b'')
+        bot.run = run
+        self.assertEqual(bot.head_blobs('h', ['a', 'b', 'gone']), {'a': b'1\n', 'b': b'x missing\n', 'gone': None})
+        self.assertEqual(calls, ['cat-file', 'cat-file', 'fetch', 'cat-file'])
+        calls.clear()
+        self.assertEqual(bot.blobs('h', ['a', 'b', 'a']), {'a': b'1\n', 'b': b'x missing\n'})
+        self.assertEqual(calls, ['cat-file'])
+        calls.clear()
+        self.assertEqual(bot.blobs('h', ['a\nb']), {'a\nb': b'odd'})  # a name the batch cannot carry
+        self.assertEqual(calls, ['show'])
+
 
 class RemovedAcceptedTests(unittest.TestCase):
     def test_only_accepted_functions_a_changed_unit_no_longer_names_are_removed(self):
@@ -3007,6 +3032,8 @@ class NewFunctionsTest(unittest.TestCase):
         shown = {'base:reconstruction/a/B.h': b'// RVA 0x10, 4 bytes: B::f\n', 'base:reconstruction/a/B.cpp': b''}
 
         def run(argv, **kw):
+            if argv[1] == 'cat-file':
+                return subprocess.CompletedProcess(argv, 128, b'', b'')
             out = shown.get(argv[-1])
             return subprocess.CompletedProcess(argv, 0 if out is not None else 128, out or b'')
         bot.run = run
