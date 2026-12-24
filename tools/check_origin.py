@@ -55,7 +55,7 @@ import re
 import subprocess
 import sys
 from fo4_private import GAME_DIRS
-from lint_reconstruction import COMMUNITY_LABEL, LABEL_LINE, outside_cc0
+from lint_reconstruction import COMMUNITY_LABEL, LABEL_LINE, LIBRARY_NOTICES, outside_cc0
 
 ROOT = Path(__file__).resolve().parents[1]
 PARSER_VERSION = 2
@@ -494,12 +494,12 @@ def declared_not_opened(header, rel, method, claim=NOT_OPENED):
 
 
 def library_label(text, method):
-    """Whether a label line of `text` gives `method` the COMMUNITY label of a library: of any repository
-    but the checkouts compared here, which are sources of names for game code."""
+    """Whether a label line of `text` gives `method` the COMMUNITY label of a library that
+    PROVENANCE.md records (`LIBRARY_NOTICES`). Every other repository is a source of names, or needs its record first."""
     word = re.compile(rf'(?<!\w){re.escape(method.lstrip("~"))}(?!\w)')
     lines = (LABEL_LINE.match(line) for line in text.splitlines() if 'COMMUNITY(' in line)
     return any(m and word.search(m.group('names'))
-               and any(label.group(1) not in DEFAULT_SOURCES for label in COMMUNITY_LABEL.finditer(m.group('labels')))
+               and any(label.group(1) in LIBRARY_NOTICES for label in COMMUNITY_LABEL.finditer(m.group('labels')))
                for m in lines)
 
 

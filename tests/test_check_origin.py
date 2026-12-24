@@ -214,7 +214,8 @@ void Thing::Different() { Compute(); }
                 ('says only not adapted', 'not opened while drafting and nothing was adapted from it', 'not adapted'),
                 ('no library label', self.LIBRARY_LABEL, ''), ('label on another name', '// Same: COMMUNITY', '// Other: COMMUNITY'),
                 ('label of a source of names', 'COMMUNITY(pnggroup/libpng@413ed282, Libpng)',
-                 'COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)')):
+                 'COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)'),
+                ('label of a library without a record', 'pnggroup/libpng@413ed282, Libpng)\n', 'someone/otherlib@413ed282, MIT)\n')):
             with self.subTest(what=what):
                 self.assertIn(old, full)
                 self.assertFalse(co.declared(full.replace(old, new), f4, path, 'Same'))
