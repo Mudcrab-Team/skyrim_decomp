@@ -836,6 +836,16 @@ class CompactHeaderTests(LintTests):
         (self.root / path).write_text((self.root / path).read_text().replace('Truta', 'X'))
         self.assertTrue(any('is not the complete upstream licence text' in p for p in self.compact(header(line))))
 
+    def test_every_other_library_has_its_text_line_and_label(self):
+        for repo, (line, path, _copyright) in lint.OTHER_LIBRARIES.items():
+            self.assertEqual(lint.licence_text_problems(ROOT, path), [], repo)
+            self.copy_licence(path)
+            label = f'COMMUNITY({repo}@0123abcd, {lint.COMMUNITY_LICENCES[repo]})'
+            header = HEADER.replace('// Widget, Get, value: GUESS(low)', f'// {line}\n// Widget, Get, value: {label}')
+            self.assertEqual(self.compact(header), [], repo)
+            self.assertTrue(any(f'needs the line "// {line}"' in p for p in self.compact(header.replace(f'// {line}\n', ''))), repo)
+            self.assertIn(f'`// {line}`', (ROOT / 'PROVENANCE.md').read_text(encoding='utf-8'), repo)
+
     def test_the_libpng_line_is_the_one_provenance_gives(self):
         line, _path, _copyright = lint.OTHER_LIBRARIES['pnggroup/libpng']
         self.assertIn(f'`// {line}`', (ROOT / 'PROVENANCE.md').read_text(encoding='utf-8'))

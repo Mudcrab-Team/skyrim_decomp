@@ -339,6 +339,21 @@ LibTomCrypt and jsoncpp:
   record PR adds to `AREAS` in `tools/unit_paths.py`.
 - That these two libraries are in the target is a contributor's observation in #3876, not a verified finding.
 - Any other library needs its own decision. The match floor, labels and exposure rules are unchanged.
+- Superseded on 2026-12-23 by the decision below, except that a unit written only from the image listing may still
+  land with neutral names and without a library label.
+
+### Permissive open-source libraries need no decision of their own (#4243, 2026-12-23)
+
+Decided by maintainer Staff-Member on 2026-12-23, given in chat and recorded here by an agent. It extends decision 4.6, so
+that contributors no longer have to ask about each library.
+
+- The source of any open-source library in the target may be used when its licence is permissive. `PROVENANCE.md`, "Any
+  other open-source library", lists the licences and says what a new record holds.
+- zlib, libpng, LZ4 with xxHash, LibTomCrypt, jsoncpp, stb, DirectXMath and DirectXTex are recorded; units may use them now.
+- The release in the target need not be established first, and no area under `thirdparty/` is needed: a unit is a new
+  file pair where `contrib.py start` places it, never part of a game class's unit.
+- Proprietary, leaked and unclearly licensed code stays forbidden. The match floor, review, labels and exposure rules
+  are unchanged.
 
 ### Terminate state as evidence for `noexcept` (#2018, 2026-12-08)
 
