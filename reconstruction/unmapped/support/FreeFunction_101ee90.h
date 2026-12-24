@@ -1,7 +1,7 @@
 // Source exposure: mixed (community library source: DirectXTex at 8fe9c87, MIT; names from the included ID3D11Device_101ee90.h, NiBinaryStream_101ee90.h and unmapped/wrappers/MemoryAllocDynamic.h, labelled there; community headers and CrashLogger PDB names through bsshader/Renderer_100d990.h on main; the pinned image listing).
 // SPDX-License-Identifier: MIT (DirectXTex, Copyright (c) Microsoft Corporation; full text: licenses/DirectXTex.txt)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: declarations adapted from DDSTextureLoader/DDSTextureLoader.cpp; the texture record is declared as in bsshader/Renderer_100d990.h, which cannot be included here because it declares the Direct3D types a second time.
+// Code origin: declarations adapted from DDSTextureLoader/DDSTextureLoader.cpp; the texture record is declared as in bsshader/Renderer_100d990.h on main, with the labels that file gives its names (CommonLibSSE-NG and CrashLogger PDB); that file cannot be included here because it declares the Direct3D types a second time.
 // Labels: v2
 // DDS_MAGIC, DDS_PIXELFORMAT, size, flags, fourCC, RGBBitCount, RBitMask, GBitMask, BBitMask, ABitMask, DDS_FOURCC, DDS_RGB, DDS_LUMINANCE, DDS_ALPHA, DDS_HEADER_FLAGS_VOLUME, DDS_HEIGHT: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT)
 // DDS_CUBEMAP_POSITIVEX, DDS_CUBEMAP_NEGATIVEX, DDS_CUBEMAP_POSITIVEY, DDS_CUBEMAP_NEGATIVEY, DDS_CUBEMAP_POSITIVEZ, DDS_CUBEMAP_NEGATIVEZ, DDS_CUBEMAP_ALLFACES, DDS_CUBEMAP: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT)
