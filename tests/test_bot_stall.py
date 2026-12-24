@@ -91,6 +91,15 @@ class WatchdogTests(unittest.TestCase):
         self.assertEqual(log.count('; snapshot 2 of 2'), 1)  # still owed
         self.assertNotIn('; snapshot 1 of 2', log)
 
+    def test_sleep_that_stops_the_monotonic_clock_is_logged_and_not_posted(self):
+        asleep = [0]
+        self.dog.wall = lambda: 1000 + self.now + asleep[0]
+        self.dog.beat('the poll loop')
+        self.assertEqual(self.look_until(30), '')
+        asleep[0] = 900  # macOS: the wall clock ran on, the monotonic one did not
+        self.assertEqual(self.look_until(60), 'stall watchdog: the host was asleep for about 15 min\n')
+        self.assertEqual(self.said, [])
+
     def test_the_boards_line_names_the_bot_the_part_and_the_time_only(self):
         calls = []
         board = bot_status.Board.__new__(bot_status.Board)

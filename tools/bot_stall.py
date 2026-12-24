@@ -15,6 +15,8 @@ AGAIN_AFTER = 60
 LOOK_EVERY = 15
 # The watchdog's own wait running this far over means the machine slept or the whole process was frozen.
 FROZEN_AFTER = 300
+# The wall clock gaining this much on the monotonic one means sleep: macOS stops the monotonic clock then.
+ASLEEP_AFTER = 60
 
 
 def stacks():
@@ -52,9 +54,15 @@ class Watchdog:
         return rest
 
     def look(self):
-        now = self.clock()
-        frozen = self.looked is not None and now - self.looked > FROZEN_AFTER
-        self.looked = now
+        now, wall = self.clock(), self.wall()
+        passed, slept = 0, 0
+        if self.looked is not None:
+            passed = now - self.looked[0]
+            slept = wall - self.looked[1] - passed
+        frozen = passed > FROZEN_AFTER
+        self.looked = now, wall
+        if slept > ASLEEP_AFTER:
+            print(f'stall watchdog: the host was asleep for about {round(slept / 60)} min', file=sys.stderr, flush=True)
         stalled = []
         with self.lock:
             for part, seen in self.parts.items():
