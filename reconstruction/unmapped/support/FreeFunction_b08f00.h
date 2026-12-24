@@ -2,7 +2,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed; adapted bodies: Owner_b08f00::getEventId.
 // Owner_b08f00::getEventId: GUESS(low); name chosen here, body adapted from the file named in the .cpp
-// Owner_b08f00, Graph_b08f00, StringData_b08f00, EventNames_b08f00, graph, stringData, names, data, size, a_name, count, result, index: GUESS(low)
+// Graph_b08f00, EventNames_b08f00, graph, stringData, names, data, size, a_name, count, result, index: GUESS(low)
+// Owner_b08f00, StringData_b08f00: STANDIN GUESS(low)
 // Functionaa58f0, kNameFlag_b08f00, a_first, a_second, unk00: GUESS(low)
 #pragma once
 

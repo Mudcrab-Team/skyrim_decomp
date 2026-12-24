@@ -2,7 +2,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling momusdigital/f4_decomp@ac7151ed; adapted bodies: BSNavmeshMath_11fd0e0::FindPointOnCircleAtGivenOffsetFromLine.
 // fEnter, fExit, bFound, fDeltaX, fDeltaY, fDx, fDy, fA, fB, fDiscriminant, uiRoots, fInv, fRoot: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp; an address at the end of a name is added here
-// BSNavmeshMath_11fd0e0::FindPointOnCircleAtGivenOffsetFromLine, BSNavmeshMath_11fd0e0, RaySphereIntersection, x, y, z, arPointOnLine, arLineTangent, arLineOffset, arCircleCenter, afCircleRadius, arOutPointOnCircle, arRayStart, arRayDelta, arSphereCenter, afSphereRadius, arfRetTOI, arfRetTOE, pt, fScalar, fX, fY, fZ, NiPoint3_11fd0e0: GUESS(low); names chosen here (an address at the end, or a class so named), body adapted from the file named in the .cpp
+// BSNavmeshMath_11fd0e0::FindPointOnCircleAtGivenOffsetFromLine, BSNavmeshMath_11fd0e0, RaySphereIntersection, x, y, z, arPointOnLine, arLineTangent, arLineOffset, arCircleCenter, afCircleRadius, arOutPointOnCircle, arRayStart, arRayDelta, arSphereCenter, afSphereRadius, arfRetTOI, arfRetTOE, pt, fScalar, fX, fY, fZ: GUESS(low); names chosen here (an address at the end, or a class so named), body adapted from the file named in the .cpp
+// NiPoint3_11fd0e0: STANDIN GUESS(low); names chosen here (an address at the end, or a class so named), body adapted from the file named in the .cpp
 #pragma once
 
 #include <cfloat>

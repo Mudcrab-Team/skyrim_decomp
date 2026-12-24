@@ -5,7 +5,8 @@
 // StringBuffer_cfed30::Insert, Reserve, Alloc, pData, Size, BufferSize, GrowSize, LengthIsSize, pHeap, substr, posAt, len: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
 // GetByteIndex_d05260: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
 // GMemoryHeap_cfed30: STANDIN GUESS(low); partial view of GMemoryHeap (bscore/MemoryContextImpl_d7d810.h), whose Alloc declarations do not give a second argument at this slot; only what the code uses is declared
-// StringBuffer_cfed30, AllocInfo_cfed30: GUESS(low); the word is the sibling's, not known as a class of the engine
+// AllocInfo_cfed30: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
+// StringBuffer_cfed30: STANDIN GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
 // size, unk21, unk22, unk24, Unk_00, Unk_01, Unk_02, Unk_03, Unk_04, Unk_05, Unk_06, Unk_07, Unk_08, Unk_09, info: GUESS(low); names chosen here: unk and Unk_ names say the place, the others the use
 // g_globalHeap3275ae0, GMemoryHeap, Realloc: from bscore/MemoryContextImpl_d7d810.h, labelled there
 #pragma once

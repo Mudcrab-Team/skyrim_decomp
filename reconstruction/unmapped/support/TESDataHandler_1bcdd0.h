@@ -6,7 +6,8 @@
 // TESDataHandler_1bcdd0: GUESS(low) STANDIN; partial view of TESDataHandler (skyrim/controls/TESDataHandler_1bb4e0.h), which lacks this method
 // TESObjectCELL_1bcdd0: GUESS(low) STANDIN; partial view of TESObjectCELL: what the code uses
 // TESObjectREFR_1bcdd0: GUESS(low) STANDIN; partial view of TESObjectREFR: what the code uses
-// NiPoint3_1bcdd0, x, y, z, unk00, unk08, unk14, unk42, unk48, Unk_00 to Unk_23, g_pointer31df238, g_pointer31df288: GUESS(low); names chosen here
+// x, y, z, unk00, unk08, unk14, unk42, unk48, Unk_00 to Unk_23, g_pointer31df238, g_pointer31df288: GUESS(low); names chosen here
+// NiPoint3_1bcdd0: STANDIN GUESS(low); names chosen here
 // TESDataHandler, TESWorldSpace, TESObjectCELL, NewCell, Function1b4b50, g_suppressCellCreation_tls_0x5d8, kEmptyString: from skyrim/controls/TESDataHandler_1bb4e0.h, labelled there
 // TESBoundObject: GUESS(low); only declared here
 #pragma once

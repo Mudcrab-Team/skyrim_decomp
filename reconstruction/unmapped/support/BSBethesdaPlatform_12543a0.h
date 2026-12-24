@@ -2,7 +2,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling momusdigital/f4_decomp@ac7151ed; adapted bodies: BSBethesdaPlatform_12543a0::DownloadBinaryDataAsync.
 // result: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp; an address at the end of a name is added here
-// BSBethesdaPlatform_12543a0::DownloadBinaryDataAsync, BSModsManager_12ceef0, BNetResult_12543a0, bEnablePlatform, pModsManager, apContentId, aiProjectId, aiBranchId, apFileName, auiFileSize, aCallback, contentId, projectId, branchId, fileName, fileSize, callback, BSBethesdaPlatform_12543a0: GUESS(low); names chosen here (an address at the end, or a class so named), body adapted from the file named in the .cpp
+// BSBethesdaPlatform_12543a0::DownloadBinaryDataAsync, BNetResult_12543a0, bEnablePlatform, pModsManager, apContentId, aiProjectId, aiBranchId, apFileName, auiFileSize, aCallback, contentId, projectId, branchId, fileName, fileSize, callback: GUESS(low); names chosen here (an address at the end, or a class so named), body adapted from the file named in the .cpp
+// BSModsManager_12ceef0, BSBethesdaPlatform_12543a0: STANDIN GUESS(low); names chosen here (an address at the end, or a class so named), body adapted from the file named in the .cpp
 // kNoRequest12543a0, unk00, unk08, unk09, unk0B, unk0C, unk10: GUESS(low); names chosen here: unk and Unk_ names say the place, the others the use
 #pragma once
 

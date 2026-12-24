@@ -3,8 +3,9 @@
 // Code origin: adapted from the sibling momusdigital/f4_decomp@ac7151ed; adapted bodies: Store_ce5e00::NewStoreBlock.
 // VirtualAlloc, lpAddress, dwSize, flAllocationType, flProtect, pBlock, pCommit: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
 // Store_ce5e00::NewStoreBlock, pAllocEnd, pStoreBlockMin, pNextStoreBlock, pFreeStoreBlockList, pNext: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
-// StoreBlock_ce5e00, PAGE_READWRITE_ce5e00, MEM_COMMIT_ce5e00: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
-// Store_ce5e00: GUESS(low); the word is the sibling's, not known as a class of the engine
+// PAGE_READWRITE_ce5e00, MEM_COMMIT_ce5e00: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
+// StoreBlock_ce5e00: STANDIN GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
+// Store_ce5e00: STANDIN GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
 // unk08, unk00, unk28: GUESS(low); names chosen here: unk and Unk_ names say the place, the others the use
 #pragma once
 

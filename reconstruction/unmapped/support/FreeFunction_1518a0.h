@@ -4,7 +4,7 @@
 // Function1518a0: GUESS(low); the body is adapted from the file named in the .cpp
 // list, total, i, whole, frac: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp; an address at the end of a name is added here
 // WeightedEntry_1518a0, EntryFlags_1518a0, owner, value: GUESS(low); the body is adapted from the file named in the .cpp
-// EntryList_1518a0: GUESS(low); the body is adapted from the file named in the .cpp
+// EntryList_1518a0: STANDIN GUESS(low); the body is adapted from the file named in the .cpp
 // EntryList_1518a0::count, EntryList_1518a0::items, EntryFlags_1518a0::flags: OBSERVED; places read from the pinned image, not taken from the file named in the .cpp
 // unk00, unk68, unk6A, unk60: GUESS(low); names chosen here: unk and Unk_ names say the place, the others the use
 #pragma once

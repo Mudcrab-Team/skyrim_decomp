@@ -3,9 +3,10 @@
 // Code origin: adapted from the sibling momusdigital/f4_decomp@ac7151ed; adapted bodies: Store_ce6670::PushFree.
 // auiHeader, uiDataSize, uiMoveSize, pCallback, uiSize, uiPasses, uiHeader, bAlignPad, pNext, bContinue, pStoreBlock, uiRemaining, uiFlags, uiAlignMask, uiAlign, pNewHeader, uiNewSize, bFits, pNewBlock, pNewData, uiBlockSize: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
 // Store_ce6670::PushFree, InsertFreeBlock, RemoveFreeBlock, pAllocEnd, pLastBlock, pSmallFreeA, pCurrentFree, pNextMerge, uiNumFreeBlocks, pLeft, pRight, uiUnknown00, pUnknown00, uiUnknown08, pUnknown08, apDest, apSource, apBlock, auiSize, pBlock, uiIndex, rpList, arpFreeBlock, abAllowAlignPad: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
-// BlockHeader_ce6670, StoreBlock_ce6670, AllocatedBlock_ce6670, MoveCallback_ce6670, ExecuteMove_ce6670: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
+// AllocatedBlock_ce6670, MoveCallback_ce6670, ExecuteMove_ce6670: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
+// BlockHeader_ce6670, StoreBlock_ce6670: STANDIN GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
 // IMemoryStoreBase_ce6670: STANDIN GUESS(low); partial view of IMemoryStoreBase (bscore/Store_ce7410.h): what the code uses
-// Store_ce6670, FreeBlock_ce6670: GUESS(low); the word is the sibling's, not known as a class of the engine
+// Store_ce6670, FreeBlock_ce6670: STANDIN GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
 // unk08, unk28, unk258, Unk_00: GUESS(low); names chosen here: unk and Unk_ names say the place, the others the use
 // kUnlinked_ce6670: GUESS(low); name chosen here
 #pragma once
@@ -62,7 +63,7 @@ public:
 };
 static_assert(sizeof(MoveCallback_ce6670) == 0x8, "MoveCallback_ce6670 size");
 
-// Written into both links of a block that was taken off its list.
+// Written into the links of a block that is taken off a list holding other blocks.
 constexpr std::uintptr_t kUnlinked_ce6670 = 0xdecafbad;
 
 // What the code uses of Store: pAllocEnd, pLastBlock, pSmallFreeA and others; the unknown members only keep the places.

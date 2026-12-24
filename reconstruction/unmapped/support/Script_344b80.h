@@ -6,7 +6,8 @@
 // BSSimpleList_344b80, m_item, m_pkNext: GUESS(low) STANDIN; partial view of BSSimpleList, only what the code uses is declared
 // Script_344b80: GUESS(low) STANDIN; partial view of Script (skyrim_shared/conditions/Script.h): what the code uses
 // aiVariableID, apScript: GUESS(low)
-// ScriptLocals_344b80, SCRIPT_REFERENCED_OBJECT_344b80, pForm, uiVariableID, m_uiRefCount, m_referencedObjects: GUESS(low); the body is adapted from the file named in the .cpp
+// pForm, uiVariableID, m_uiRefCount, m_referencedObjects: GUESS(low); the body is adapted from the file named in the .cpp
+// ScriptLocals_344b80, SCRIPT_REFERENCED_OBJECT_344b80: STANDIN GUESS(low); the body is adapted from the file named in the .cpp
 // value, id, g_pointer_tls_0x608, g_value_tls_0x610, g_pointer_tls_0x618, g_pointer_tls_0x628, unk00, unk08, unk10, unk18, unk1c, unk20, unk28, unk30, unk38, unk40, unk48, unk50, unk58: GUESS(low)
 // TESForm, LookupFormByID: from skyrim/ai/BGSProcedureShoutExecState_484a40.h, labelled there
 #pragma once

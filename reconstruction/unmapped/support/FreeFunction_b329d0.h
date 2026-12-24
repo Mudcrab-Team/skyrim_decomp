@@ -4,7 +4,7 @@
 // Functionb329d0: GUESS(low); name chosen here, body adapted from the file named in the .cpp
 // node, target, child, result: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
 // buffer, count, flags, data, request: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
-// Node_b329d0, Request_b329d0, Object_b329d0: GUESS(low); the word is the sibling's, not known as a class of the engine
+// Node_b329d0, Request_b329d0, Object_b329d0: STANDIN GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
 // g_value_19bb100, values00, Unk_00, Unk_01, Unk_02, Unk_03, Unk_04, Unk_05, Unk_06, Unk_07, Unk_08, Unk_09: GUESS(low); names chosen here
 // hkStringBuf: from bshavok/hkFloatParseUtil_cc1ba0.h, labelled there
 // g_memory20bce00, vtbl, freeBuffer: from unmapped/support/FreeFunction_202480.h, labelled there

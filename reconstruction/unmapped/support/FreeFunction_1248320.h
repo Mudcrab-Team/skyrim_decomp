@@ -2,7 +2,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling momusdigital/f4_decomp@ac7151ed; adapted bodies: Function1248320.
 // shape, stream, i: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp; an address at the end of a name is added here
-// Function1248320, capacity, count, x, y, z, points, inlinePoints, value, Shape_1248320, Stream_1248320, Object_1248320: GUESS(low); names chosen here (an address at the end, or a class so named), body adapted from the file named in the .cpp
+// Function1248320, capacity, count, x, y, z, points, inlinePoints, value: GUESS(low); names chosen here (an address at the end, or a class so named), body adapted from the file named in the .cpp
+// Shape_1248320, Stream_1248320, Object_1248320: STANDIN GUESS(low); names chosen here (an address at the end, or a class so named), body adapted from the file named in the .cpp
 // unk00, unk04, unk08, unk0C, unk10, unk14, unk9C, unkA0, Unk_00, Unk_01, Unk_02, Unk_03, Unk_04: GUESS(low); names chosen here: unk and Unk_ names say the place, the others the use
 #pragma once
 

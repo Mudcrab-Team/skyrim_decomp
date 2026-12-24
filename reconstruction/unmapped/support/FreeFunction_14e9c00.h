@@ -5,7 +5,7 @@
 // object, visitor, result, count, index, child: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
 // AttachmentVisitor_14e9c00, VisitResult_14e9c00, ContinueVisit_14e9c00, StopVisit_14e9c00: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
 // AsNode, Visit, found, attachment, children, childSpan, node: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
-// SceneObject_14e9c00, SceneNode_14e9c00: GUESS(low); the word is the sibling's, not known as a class of the engine
+// SceneObject_14e9c00, SceneNode_14e9c00: STANDIN GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
 // The places of attachment, children, childSpan and the slot of AsNode were read from the pinned image
 // unk08, unk48, unk120, Unk_00, Unk_01, Unk_02: GUESS(low); names chosen here
 #pragma once

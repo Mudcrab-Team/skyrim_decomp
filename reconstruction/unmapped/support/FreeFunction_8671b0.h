@@ -3,8 +3,9 @@
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Function8671b0: GUESS(low); the name is our own, the body is adapted from the sibling
 // a_result, a_target, a_object, a_value1, a_value2, a_mode, a_flag, point1, point2, point3: GUESS(low); names chosen here
-// Point_8671b0, a_other: GUESS(low); a point of three numbers
-// Object_8671b0: GUESS(low); the word is the sibling's, not known as a class of the engine
+// a_other: GUESS(low); a point of three numbers
+// Point_8671b0: STANDIN GUESS(low); a point of three numbers
+// Object_8671b0: STANDIN GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
 // Object_8671b0::Unk_86: OBSERVED; places read from the pinned image, not taken from the file named in the .cpp
 // Function866d90, Function8672d0, number00, number04, number08, Unk_00 to Unk_86: GUESS(low); names chosen here: unk and Unk_ names say the place, the others the use
 #pragma once

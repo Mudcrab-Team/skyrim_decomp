@@ -2,7 +2,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // form, flags: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
-// INITIAL_DATA_TYPE_6204c0, INITIAL_DATA_NONE_6204c0, INITIAL_DATA_EXTERIOR_CELL_CHAR_6204c0, INITIAL_DATA_EXTERIOR_CELL_SHORT_6204c0, INITIAL_DATA_INTERIOR_CELL_6204c0, INITIAL_DATA_REFERENCE_LOCATION_6204c0, INITIAL_DATA_CREATED_REFERENCE_6204c0, INITIAL_DATA_MOVED_REFERENCE_6204c0, FORM_CELL_6204c0, BGSChangeFlags_6204c0: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
+// INITIAL_DATA_TYPE_6204c0, INITIAL_DATA_NONE_6204c0, INITIAL_DATA_EXTERIOR_CELL_CHAR_6204c0, INITIAL_DATA_EXTERIOR_CELL_SHORT_6204c0, INITIAL_DATA_INTERIOR_CELL_6204c0, INITIAL_DATA_REFERENCE_LOCATION_6204c0, INITIAL_DATA_CREATED_REFERENCE_6204c0, INITIAL_DATA_MOVED_REFERENCE_6204c0, FORM_CELL_6204c0: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
+// BGSChangeFlags_6204c0: STANDIN GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
 // CheckFlags, TestBit, iFlags, auiMask, auiBit, formID, formType: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
 // a_data, a_count: GUESS(low); the momusdigital/f4_decomp code that the .cpp names has no such name
 // Form_6204c0, unk00, unk18: GUESS(low) STANDIN; partial view of the form read, only what the code uses is declared

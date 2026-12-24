@@ -2,7 +2,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling momusdigital/f4_decomp@ac7151ed; adapted bodies: Owner_b97890::SetCurrent.
 // Owner_b97890::SetCurrent: GUESS(low); name chosen here, body adapted from the file named in the .cpp
-// Owner_b97890, Item_b97890, items, current, a_index, a_first, a_second, previous: GUESS(low)
+// items, current, a_index, a_first, a_second, previous: GUESS(low)
+// Owner_b97890, Item_b97890: STANDIN GUESS(low)
 // unk00, Unk_00, Unk_01, Unk_02, Unk_03, Enter, Leave, a_owner, a_other: GUESS(low)
 // Ownerb98550, Texture: from bsshader/Ownerb98550.h, labelled there
 // GetTexturePath: from bsshader/Ownerb98550.h, labelled there

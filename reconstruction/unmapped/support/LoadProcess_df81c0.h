@@ -5,7 +5,7 @@
 // LoadProcess_df81c0::AddDataResource, LoadTaskData, Store_Release, GetBindIndex, Alloc, OverflowAlloc, resData: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
 // AtomicValueBase_df81c0, AtomicPtr_df81c0, ResourceId_df81c0, ResourceData_df81c0, ResourceDataNode_df81c0, DataAllocator_df81c0, Construct_df81c0: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
 // loadData: GUESS(low); the momusdigital/f4_decomp code that the .cpp names has no such name
-// ResourceHandle_df81c0, MovieDataDef_df81c0, LoadProcess_df81c0: GUESS(low); the word is the sibling's, not known as a class of the engine
+// ResourceHandle_df81c0, MovieDataDef_df81c0, LoadProcess_df81c0: STANDIN GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
 // RH_Pointer, RH_Index, pResourceNodes, pResourceNodesLast, BindData, TagMemAllocator, AllocMovieDefClass, AddRef, Release, T, p: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
 // Value, Id, HType, BindIndex, HandleType, pInterface, hData, DataInterface, Data, pNext, pCurrent, BytesLeft, DefBindingData, pLoadData, ResourceDataCount, pResourceData, newValue, other, size, block: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
 // unknown000, unknown004, unknown008, unknown010, unknown030, unknown040, unknown358: GUESS(low); unnamed places

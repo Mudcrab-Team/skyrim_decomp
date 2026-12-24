@@ -6,10 +6,11 @@
 // StoreBlock_ce5a50, BSNonReentrantSpinLock_ce5a50: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
 // IMemoryStoreBase_ce5a50: STANDIN GUESS(low); partial view of IMemoryStoreBase (bscore/Store_ce7410.h): what the code uses
 // GetCurrentThreadId: GUESS(low); the Windows function, declared as the code calls it
-// Store_ce5a50: GUESS(low); the word is the sibling's, not known as a class of the engine
+// Store_ce5a50: STANDIN GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
 // g_table_1a222a0, unk0C, unk18, unk30, unk260, unk274, unk284, unk294, unk298: GUESS(low); names chosen here: unk and Unk_ names say the place, the others the use
 // HeapStats, heapName, memHeapSize, memHeapCommitted, memAllocatedToBlocks, numBlocks, numFreeBlocks, memFreeInBlocks, memUsedInBlocks, smallestFreeBlock, largestFreeBlock, heapOverhead, freeListOverhead, blockOverhead: from bscore/ZeroOverheadHeap.h, labelled there
-// BlockHeader_ce5a50, sizeAndFlags, storeSpan, storeBlockMin, overhead: GUESS(low)
+// sizeAndFlags, storeSpan, storeBlockMin, overhead: GUESS(low)
+// BlockHeader_ce5a50: STANDIN GUESS(low)
 #pragma once
 
 #include "../../bscore/ZeroOverheadHeap.h"

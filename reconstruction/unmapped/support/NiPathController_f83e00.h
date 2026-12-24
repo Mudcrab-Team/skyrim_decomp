@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // distance, localDistance, t, start, end, i, error, data: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
-// NiPathController_f83e00, NiPosData_f83e00: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
+// NiPathController_f83e00, NiPosData_f83e00: STANDIN GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
 // count, keys, type, stride, first: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
 // fraction, second, position: GUESS(low); momusdigital/f4_decomp declares no such name in this class
 // derivative: GUESS(low); the momusdigital/f4_decomp code that the .cpp names has no such name

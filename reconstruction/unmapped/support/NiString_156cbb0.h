@@ -2,8 +2,10 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling momusdigital/f4_decomp@ac7151ed; adapted bodies: NiString_156cbb0::ToBool.
 // len, ws, i, p, c, s: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp; an address at the end of a name is added here
-// NiString_156cbb0::ToBool, m_kHandle, b, NiString_156cbb0: GUESS(low); names chosen here (an address at the end, or a class so named), body adapted from the file named in the .cpp
-// StringHeader_156cbb0, StringHeader_156cbb0::length: GUESS(low); the length kept in front of the text
+// NiString_156cbb0::ToBool, m_kHandle, b: GUESS(low); names chosen here (an address at the end, or a class so named), body adapted from the file named in the .cpp
+// NiString_156cbb0: STANDIN GUESS(low); names chosen here (an address at the end, or a class so named), body adapted from the file named in the .cpp
+// StringHeader_156cbb0::length: GUESS(low); the length kept in front of the text
+// StringHeader_156cbb0: STANDIN GUESS(low); the length kept in front of the text
 // lhs, rhs, count, text: GUESS(low); names chosen here
 // strlen: GUESS(low); the C runtime string length function
 // _strnicmp: OBSERVED; the C runtime function, reached through its thunk

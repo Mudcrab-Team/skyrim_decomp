@@ -2,7 +2,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // info, T, N: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// ArrayUnsafeBase_e8e020, Reserve, AllocatorLH_POD_e8e020, AllocInfo_e8e020, heapId, Data, Size, Capacity, cap, extraTail: GUESS(low); names chosen here (an address at the end, or a class so named), body adapted from the file named in the .cpp
+// ArrayUnsafeBase_e8e020, Reserve, AllocatorLH_POD_e8e020, heapId, Data, Size, Capacity, cap, extraTail: GUESS(low); names chosen here (an address at the end, or a class so named), body adapted from the file named in the .cpp
+// AllocInfo_e8e020: STANDIN GUESS(low); names chosen here (an address at the end, or a class so named), body adapted from the file named in the .cpp
 // GMemoryHeap_e8e020: GUESS(low) STANDIN; partial view of GMemoryHeap (bscore/MemoryContextImpl_d7d810.h), which lacks slot 0E; Unk_0D, AllocOwned, a_owner, a_size, a_info: names chosen here
 // a_owner, a_size, a_info, heap: GUESS(low); names chosen here
 // GMemoryHeap, Free, g_globalHeap3275ae0: from bscore/MemoryContextImpl_d7d810.h, labelled there

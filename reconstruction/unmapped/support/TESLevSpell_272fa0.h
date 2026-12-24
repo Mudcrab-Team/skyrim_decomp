@@ -7,7 +7,8 @@
 // LevSpellView_272fa0: GUESS(low) STANDIN; partial view of TESLevSpell (skyrim_shared/magic/TESLevSpell_272950.h): only what the code uses
 // LevelList_272fa0: GUESS(low) STANDIN; partial view of TESLeveledList (skyrim_shared/forms/TESLeveledList_1e88a0.h) with further slots
 // MagicItem_272fa0: GUESS(low) STANDIN; partial view of MagicItem (skyrim_shared/magic/MagicItem.h) with further slots
-// LevelEntry_272fa0, view, list, unk00, unk0C, unk10, Function273390, Unk_01, Unk_02, Unk_03, Unk_54, Unk_55, Unk_56, Unk_57, Unk_58, Unk_59, Unk_5A, Unk_5B, Unk_5C, Unk_5D, Unk_5E, Unk_5F, Unk_60, Unk_61, Unk_62, Unk_63, Unk_64, Unk_65: GUESS(low)
+// view, list, unk00, unk0C, unk10, Function273390, Unk_01, Unk_02, Unk_03, Unk_54, Unk_55, Unk_56, Unk_57, Unk_58, Unk_59, Unk_5A, Unk_5B, Unk_5C, Unk_5D, Unk_5E, Unk_5F, Unk_60, Unk_61, Unk_62, Unk_63, Unk_64, Unk_65: GUESS(low)
+// LevelEntry_272fa0: STANDIN GUESS(low)
 // TESLevSpell, TESForm, MagicSystem::School: from skyrim_shared/magic/TESLevSpell_272950.h, labelled there
 // TESLeveledList, entries, numEntries, GetCalcAllBelow: from skyrim_shared/forms/TESLeveledList_1e88a0.h, labelled there
 // MagicItem: from skyrim_shared/magic/MagicItem.h, labelled there

@@ -5,7 +5,7 @@
 // start, count, costs, table, results, first, last, limit, i, costData, resultData, next, index, cost: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
 // CostTable_cb6650: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
 // data: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
-// FloatArray_cb6650: GUESS(low); the word is the sibling's, not known as a class of the engine
+// FloatArray_cb6650: STANDIN GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
 // Functioncb5500, Functioncb5190: GUESS(low); names chosen here
 // hkaNURBS, IsUnique: from bshavok/hkaNURBS_cb7ef0.h, labelled there
 #pragma once

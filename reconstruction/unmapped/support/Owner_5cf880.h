@@ -6,7 +6,7 @@
 // rCaster, pTarget, pEffectItem, pDominantEffect, pSpell, pSource, pActorCaster, fEffectivenessMult, rLocation, fAreaSq, pProjectile, uiTargetCount, bLoadCast, bAdjustOnlyHostileEffectiveness, bTargetLocationEffectAppliedToCaster, bSkipAreaCheck, arCaster, apTarget, abLoadCast, apEffectItem, apDominantEffect, apSpell, apSource, afEffectivenessMult, abAdjustOnlyHostileEffectiveness, abTargetLocationEffectAppliedToCaster, arExplosionLocation, abSkipAreaCheck, apProjectile: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
 // area, side: GUESS(low); the momusdigital/f4_decomp code that the .cpp names has no such name
 // MagicCaster, MagicCaster::GetCasterAsActor, MagicItem: from skyrim/magic/MagicCaster.h, labelled there
-// Owner_5cf880: GUESS(low); momusdigital/f4_decomp declares no such name in this class
+// Owner_5cf880: STANDIN GUESS(low); momusdigital/f4_decomp declares no such name in this class
 // g_valueScale20aac88: GUESS(low); name chosen here
 // Actor: from bscore/BSPointerHandleManagerInterface.h, labelled there
 // MagicTarget, Projectile, TESBoundObject, NiPoint3: GUESS(low); only declared here, as classes the signature names

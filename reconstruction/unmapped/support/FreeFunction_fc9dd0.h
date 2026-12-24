@@ -3,7 +3,8 @@
 // Code origin: adapted from the sibling momusdigital/f4_decomp@ac7151ed; adapted bodies: Functionfc9dd0.
 // Functionfc9dd0: GUESS(low); name chosen here, body adapted from the file named in the .cpp
 // arHandle, arArgs, kSleeper, dwMilliseconds: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
-// ModelHandle_fc9dd0, ModelArgs_fc9dd0, ModelEntry_fc9dd0, BSTAtomicValue_fc9dd0, BSSafeSleep_fc9dd0: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
+// ModelHandle_fc9dd0, ModelArgs_fc9dd0, BSTAtomicValue_fc9dd0, BSSafeSleep_fc9dd0: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
+// ModelEntry_fc9dd0: STANDIN GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
 // Sleep, IsValid, DoSleep, pEntry, bPrepareAfterLoad, uiCtrl, lUserFlags, value, uiCounter, uiState: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
 // The placement of the flags word of the model entry comes from the pinned image.
 // unk00, unk08: GUESS(low); names chosen here: unk and Unk_ names say the place, the others the use

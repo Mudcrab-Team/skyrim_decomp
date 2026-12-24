@@ -2,7 +2,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling momusdigital/f4_decomp@ac7151ed; adapted bodies: Function121e550.
 // hit, i, reach: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp; an address at the end of a name is added here
-// MovementAgentActorAvoider_121e550::IsAvoiding, Point_121e550, ActorMotion_121e550, AvoidanceObstacle_121e550, DistanceSquared, active, obstacles, count, actor, position, radius, x, y, z, GetPosition, GetRadius, margin, p, dx, dy, dz: GUESS(low); names chosen here (an address at the end, or a class so named), body adapted from the file named in the .cpp
+// MovementAgentActorAvoider_121e550::IsAvoiding, ActorMotion_121e550, AvoidanceObstacle_121e550, DistanceSquared, active, obstacles, count, actor, position, radius, x, y, z, GetPosition, GetRadius, margin, p, dx, dy, dz: GUESS(low); names chosen here (an address at the end, or a class so named), body adapted from the file named in the .cpp
+// Point_121e550: STANDIN GUESS(low); names chosen here (an address at the end, or a class so named), body adapted from the file named in the .cpp
 // MovementAgentActorAvoider_121e550: STANDIN EXE_RTTI; partial view of MovementAgentActorAvoider (skyrim/ai/movement/MovementAgentActorAvoider_121db60.h), a class the image's type information names, which lacks this method
 // ActorHolder_121e550, AvoidanceInterface_121e550, unk08, unk18, unk0C, unk34, unk30, unk50, Unk_00, Unk_01, Unk_02, Unk_04, Unk_05, Unk_06, Unk_07, Unk_08: GUESS(low); names chosen here: unk and Unk_ names say the place, the others the use
 #pragma once

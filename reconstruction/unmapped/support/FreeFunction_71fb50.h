@@ -3,7 +3,8 @@
 // Code origin: adapted from the sibling momusdigital/f4_decomp@ac7151ed; adapted bodies: SetSize.
 // ok, T1, T2, Allocator: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
 // SetSize, ConstructDefaultItems, DestructItems, DeleteThis, data, capacity, size, m_uiRefCount, m_pObject, first, second, aiNewSize, pObject, T: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
-// BSTTuple_71fb50, DebugDataEntry_71fb50, AtomicDecrement_71fb50: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
+// DebugDataEntry_71fb50, AtomicDecrement_71fb50: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
+// BSTTuple_71fb50: STANDIN GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
 // BSTArrayHeapAllocator_71fb50, BSTArrayBase_71fb50, BSTArray_71fb50: GUESS(low) STANDIN; partial views of the array classes of bscore/BSTArray.h, only what the code uses is declared
 // CombatCoverSearchDebugData_71fb50: GUESS(low) STANDIN; partial view of CombatCoverSearchDebugData (skyrim/ai/combat/CombatCoverSearchDebugData_8162b0.h): only the count and one slot
 // NiPointer_71fb50: GUESS(low) STANDIN; partial view of NiPointer (gamebryo/nimain/NiPointer.h), only the release
@@ -75,7 +76,7 @@ struct BSTTuple_71fb50
 };
 
 bool ArrayAlloc_ce0cd0(BSTArrayHeapAllocator_71fb50* a, std::uint32_t count, std::uint32_t itemSize);  // 0xce0cd0, not reconstructed here
-// 0xce0d50, not reconstructed here
+// Not reconstructed here; callee at 0xce0d50.
 bool ArrayRealloc_ce0d50(BSTArrayHeapAllocator_71fb50* a, std::uint32_t minCount, std::uint32_t frontCount, std::uint32_t shiftCount, std::uint32_t backCount, std::uint32_t itemSize);
 void Function71dda0(void* array, std::uint32_t index, std::uint32_t count);  // 0x71dda0, not reconstructed here
 

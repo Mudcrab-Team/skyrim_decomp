@@ -6,7 +6,8 @@
 // Actor, g_player31df300: from bsscript/Actor_9ff9b0.h, labelled there
 // ActorMagicCaster_5c1be0::Function5c1be0: GUESS(low); name chosen here, body adapted from the file named in the .cpp
 // ActorMagicCaster_5c1be0: STANDIN GUESS(low); partial view of ActorMagicCaster (skyrim/magic/ActorMagicCaster_5bf800.h), a class main names, which lacks this slot
-// Actor_5c1be0, Get3D, Function153670, Unk_00 to Unk_6E, actor, unk08, unkC0, unkF4, a_firstPerson, a_value, name, node: GUESS(low)
+// Get3D, Function153670, Unk_00 to Unk_6E, actor, unk08, unkC0, unkF4, a_firstPerson, a_value, name, node: GUESS(low)
+// Actor_5c1be0: STANDIN GUESS(low)
 #pragma once
 
 #include <cstddef>

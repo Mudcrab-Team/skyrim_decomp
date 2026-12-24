@@ -3,7 +3,8 @@
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Function34be50: GUESS(low); the body is adapted from the file named in the .cpp
 // apWord, i: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp; an address at the end of a name is added here
-// SCRIPT_WORD_34be50, SCRIPT_FUNCTION_34be50, pText, cVariableType, eFunctionCode, pShortName, eOutput: GUESS(low); the body is adapted from the file named in the .cpp
+// SCRIPT_WORD_34be50, pText, cVariableType, eFunctionCode, pShortName, eOutput: GUESS(low); the body is adapted from the file named in the .cpp
+// SCRIPT_FUNCTION_34be50: STANDIN GUESS(low); the body is adapted from the file named in the .cpp
 // g_table_207e590, g_table_207ea90, g_table_208d130, kBlockCount, kScriptCount, kConsoleCount, kFunctionType, pFunctionName, value, unk208, unk200, unk210, unk14: GUESS(low)
 #pragma once
 

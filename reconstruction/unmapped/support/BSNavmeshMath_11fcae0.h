@@ -2,7 +2,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling momusdigital/f4_decomp@ac7151ed; adapted bodies: BSNavmeshMath_11fcae0::CheckArcAgainstCircle.
 // radius1, radius2, delta, distanceXYSquared, distanceSquared, sum, sumSquared, difference, differenceSquared, radiusSquared, inverseDistance, inverseRadius, along, across, angle1, angle2: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp; an address at the end of a name is added here
-// BSNavmeshMath_11fcae0::CheckArcAgainstCircle, BSNavmeshMath_11fcae0, AngleSinCosArc_11fcae0, AngleSinCos_11fcae0, WithinRange, Dot, SqrXYLength, Center, fRadius, x, y, z, aCircle1, aArc, aCircle2, angle, pt, r, NiPoint3_11fcae0, Sphere_11fcae0: GUESS(low); names chosen here (an address at the end, or a class so named), body adapted from the file named in the .cpp
+// BSNavmeshMath_11fcae0::CheckArcAgainstCircle, BSNavmeshMath_11fcae0, AngleSinCosArc_11fcae0, AngleSinCos_11fcae0, WithinRange, Dot, SqrXYLength, Center, fRadius, x, y, z, aCircle1, aArc, aCircle2, angle, pt, r: GUESS(low); names chosen here (an address at the end, or a class so named), body adapted from the file named in the .cpp
+// NiPoint3_11fcae0, Sphere_11fcae0: STANDIN GUESS(low); names chosen here (an address at the end, or a class so named), body adapted from the file named in the .cpp
 // unk00, unk04: GUESS(low); names chosen here: unk and Unk_ names say the place, the others the use
 #pragma once
 
