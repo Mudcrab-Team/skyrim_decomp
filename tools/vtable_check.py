@@ -56,34 +56,48 @@ def hand_written(image, symbols):
                    and image.is_virtual_table(entry['rva'])})
 
 
+# What may stand between an operator and the table's name: a qualifier, a bracket, `&` or a cast.
+WRAPPING = re.compile(r'(?:(?:\b\w+)?\s*::|(?<!&)&|\w+_cast\s*<[^;<>]*>|\([\w:\s*]+\)|\()\s*$')
+DECLARATION = re.compile(r'\s*(?!return\b)\w[\w\s:*&<>,]*[\w*&>]\s*')
+
+
 def stores(name, code):
     """How often `code` (comments and literals blanked) uses the table `name` as a value to store.
 
     Not counted: a declaration, a comparison, a read of one slot, and a member that has the same name."""
     count = 0
     for m in re.finditer(rf'\b{re.escape(name)}\b', code):
-        before, after = code[:m.start()].rstrip(), code[m.end():].lstrip()
-        statement = re.split(r'[;{}]', before)[-1]
-        if (before.endswith(('.', '->', '==', '!=')) or after.startswith(('==', '!='))
-                or re.search(r'\bextern\b', statement) and '=' not in statement
-                or after.startswith('[') and not before.endswith('&')):
+        before, after = code[max(0, m.start() - 400):m.start()], code[m.end():m.end() + 200].lstrip()
+        statement = re.split(r'[;{}]|\b(?:public|private|protected)\s*:', before)[-1]
+        if DECLARATION.fullmatch(statement) and re.match(r'[;,\[]', after) or re.search(r'(?:\.|->)\s*$', before):
+            continue
+        address = False
+        while wrapped := WRAPPING.search(before):
+            address = address or wrapped[0].startswith('&')
+            before = before[:wrapped.start()]
+        slot = re.match(r'\[[^\]]*\]\s*', after)
+        if slot and not address or before.rstrip().endswith(('==', '!=')):
+            continue
+        if re.match(r'[)\s]*[=!]=', after[slot.end() if slot else 0:]):
             continue
         count += 1
     return count
 
 
-def findings(names, texts, base_texts):
-    """One line for each hand-written table of `names` that the changed files store more often than at the base.
+def findings(names, unit, texts, base_texts):
+    """One line for each hand-written table of `names` that the change stores more often than the base did, and that
+    a file of `unit` (the unit's include closure) stores more often.
 
-    Both arguments are {file: text}. `texts` holds a unit's files that the change touches; `base_texts` holds those
-    files at the base and every file the change removed or renamed, so that moved code is not new."""
+    `texts` and `base_texts` are {file: text} of every file the change touches, now and at the base, a renamed file
+    under its new name. The change is counted as a whole, so that code moved between its files is not new."""
     from check_code_rules import blank_comments_and_literals
-    code, old = ({file: blank_comments_and_literals(text)[0] for file, text in side.items()}
-                 for side in (texts, base_texts))
+
+    def counts(name, side):
+        return {file: stores(name, blank_comments_and_literals(text)[0]) for file, text in side.items() if name in text}
     out = []
     for name in names:
-        now, then = ({file: stores(name, text) for file, text in side.items()} for side in (code, old))
-        if sum(now.values()) > sum(then.values()):
-            file = next(f for f in now if now[f] > then.get(f, 0))
-            out.append(f'{file}: ' + ADVICE.format(name=name))
+        now, then = counts(name, texts), counts(name, base_texts)
+        risen = [file for file in unit if now.get(file, 0) > then.get(file, 0)]
+        if risen and sum(now.values()) > sum(then.values()):
+            out.append(f'{risen[0]}: ' + ADVICE.format(name=name))
     return out

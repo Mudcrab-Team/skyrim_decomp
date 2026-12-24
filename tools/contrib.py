@@ -4860,27 +4860,31 @@ def hand_vtable_blockers(ctx, picked, base, files):
     blocks nothing: the bot runs it again."""
     import vtable_check
     from source_digest import include_closure
-    out = []
+    names, closures = {}, {}
     try:
         info, _how = resolve_exe(ctx, target_manifest(ctx.repo))
         if info is None or info['status'] != 'ok':
             return []
         image = vtable_check.Image(Path(info['path']).read_bytes())
-        fork = git(ctx, 'merge-base', base, 'HEAD', check=False) or base
-        changed = {name for status, name in files if status != 'D'}
-        gone = {name for status, name in files if status == 'D'}
-        for tdir, task in picked:
-            names = vtable_check.hand_written(image, json.loads((tdir / 'symbols.json').read_text())['symbols'])
-            if not names:
-                continue
-            texts = {name: (ctx.repo / name).read_text(errors='replace')
-                     for name in include_closure(ctx.repo, task['compiled']) if name in changed}
-            old = {name: git_blob(ctx, fork, name) for name in sorted(set(texts) | gone)}
-            out += vtable_check.findings(names, texts, {name: blob.decode('utf-8', 'replace')
-                                                        for name, blob in old.items() if blob is not None})
     except (OSError, ValueError, KeyError, struct.error):
-        pass  # the compare and digest blockers already say what is missing
-    return list(dict.fromkeys(out))
+        return []
+    for tdir, task in picked:
+        try:
+            symbols = json.loads((tdir / 'symbols.json').read_text())['symbols']
+            closures[tdir] = include_closure(ctx.repo, task['compiled'])
+            names[tdir] = vtable_check.hand_written(image, symbols)
+        except (OSError, ValueError, KeyError, struct.error):
+            continue  # the compare and digest blockers already say what is missing
+    if not any(names.values()):
+        return []
+    fork = git(ctx, 'merge-base', base, 'HEAD', check=False) or base
+    files = [(status, name) for status, name in files if name.startswith('reconstruction/')]
+    texts = {name: (ctx.repo / name).read_text(errors='replace') for status, name in files
+             if status != 'D' and (ctx.repo / name).is_file()}
+    old = {name: git_blob(ctx, fork, name) for _status, name in files}
+    old = {name: blob.decode('utf-8', 'replace') for name, blob in old.items() if blob is not None}
+    return list(dict.fromkeys(line for tdir, found in names.items()
+                              for line in vtable_check.findings(found, closures[tdir], texts, old)))
 
 
 def submit_branch(ctx, allow_default=False):

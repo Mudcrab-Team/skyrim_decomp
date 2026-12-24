@@ -68,36 +68,54 @@ class ImageTests(unittest.TestCase):
 
 
 class FindingTests(unittest.TestCase):
-    def count(self, *lines):
-        return len(vtable_check.findings(['g_operations'], {UNIT[1]: '\n'.join(lines)}, {}))
+    def found(self, texts, base, names=('g_operations',)):
+        return vtable_check.findings(names, UNIT, texts, base)
+
+    def count(self, line):
+        return len(self.found({UNIT[1]: line}, {}))
 
     def test_a_new_use_counts_and_one_the_file_already_had_does_not(self):
         texts = {UNIT[0]: HEADER, UNIT[1]: SOURCE}
-        self.assertEqual(len(vtable_check.findings(['g_operations'], texts, {})), 1)
-        self.assertEqual(vtable_check.findings(['g_operations'], texts, dict(texts)), [])
-        new_use = vtable_check.findings(['g_operations'], texts, {UNIT[0]: HEADER})
+        self.assertEqual(len(self.found(texts, {})), 1)
+        self.assertEqual(self.found(texts, dict(texts)), [])
+        new_use = self.found(texts, {UNIT[0]: HEADER})
         self.assertEqual(len(new_use), 1)
         self.assertTrue(new_use[0].startswith(UNIT[1] + ': sets up'))
 
     def test_every_form_of_a_store_counts(self):
         for line in ('b->table = g_operations;', 'b->table = &g_operations[0];', 'b->table = (void*)g_operations;',
                      'b->table = reinterpret_cast<const Table*>(g_operations);', 'B::B() : table(g_operations) {}',
-                     'B::B() : table{g_operations} {}', 'b->table = B::g_operations;'):
+                     'B::B() : table{g_operations} {}', 'b->table = B::g_operations;',
+                     'b->table = &B::g_operations[0];', 'b->table = &::g_operations[0];', 'b->table = &(g_operations[0]);',
+                     'b->table = (void**)&B::g_operations[0];', 'b->table =\n    g_operations;', 'store(b, g_operations);',
+                     'if (b->table == 0) b->table = g_operations;', 'return g_operations;'):
             with self.subTest(line=line):
                 self.assertEqual(self.count(line), 1)
 
     def test_what_is_no_store_does_not_count(self):
         for line in ('extern const void* g_operations[];', 'extern Table g_operations;', '// g_operations is the table',
                      'if (b->table == g_operations) f();', 'if (g_operations != b->table) f();',
-                     'b->g_operations = other;', 'auto f = g_operations[2];', 'say("g_operations");'):
+                     'b->g_operations = other;', 'auto f = g_operations[2];', 'say("g_operations");',
+                     'if (b->table == &g_operations) f();', 'if (b->table != &g_operations[0]) f();',
+                     'if (b->table == B::g_operations) f();', 'if (b->table == (g_operations)) f();',
+                     'if (b->table == reinterpret_cast<const void*>(g_operations)) f();',
+                     'if (&g_operations[0] == b->table) f();', 'struct B { static const Table g_operations; };',
+                     'struct B { public: static const Table g_operations; };',
+                     'extern "C" { const void* const g_operations[]; }'):
             with self.subTest(line=line):
                 self.assertEqual(self.count(line), 0)
 
-    def test_moved_code_is_not_new(self):
-        self.assertEqual(vtable_check.findings(['g_operations'], {UNIT[1]: SOURCE}, {'reconstruction/old/B.cpp': SOURCE}), [])
+    def test_moved_code_is_not_new_and_a_copy_of_it_is(self):
+        other = 'reconstruction/a/C.cpp'
+        self.assertEqual(self.found({UNIT[1]: SOURCE}, {'reconstruction/old/B.cpp': SOURCE}), [])
+        self.assertEqual(self.found({UNIT[1]: SOURCE, other: ''}, {other: SOURCE}), [])
+        self.assertEqual(len(self.found({UNIT[1]: SOURCE, other: SOURCE}, {'reconstruction/old/B.cpp': SOURCE})), 1)
+
+    def test_a_table_only_another_unit_stores_is_not_this_units(self):
+        self.assertEqual(self.found({UNIT[1]: '', 'reconstruction/a/C.cpp': SOURCE}, {}), [])
 
     def test_a_name_the_unit_does_not_use_or_only_contains_is_left_out(self):
-        self.assertEqual(vtable_check.findings(['operations'], {UNIT[1]: SOURCE}, {}), [])
+        self.assertEqual(self.found({UNIT[1]: SOURCE}, {}, ['operations']), [])
 
 
 class Tree(unittest.TestCase):
@@ -137,14 +155,16 @@ class BotTests(Tree):
 
     def test_a_table_that_was_there_at_the_base_is_not(self):
         self.base = {f'abc:{UNIT[0]}': HEADER, f'abc:{UNIT[1]}': SOURCE}
-        self.assertEqual(self.lines(), [])
+        self.assertEqual(self.lines([{'filename': name, 'status': 'modified'} for name in UNIT]), [])
 
     def test_a_file_the_pr_leaves_alone_and_a_renamed_one_are_not_its_findings(self):
         self.assertEqual(self.lines([{'filename': UNIT[0], 'status': 'modified'}]), [])
         self.base = {'abc:reconstruction/old/B.cpp': SOURCE}
         renamed = {'filename': UNIT[1], 'status': 'renamed', 'previous_filename': 'reconstruction/old/B.cpp'}
         self.assertEqual(self.lines([renamed]), [])
-        self.assertEqual(len(self.lines([{'filename': UNIT[1], 'status': 'added'}])), 1)
+        added = {'filename': UNIT[1], 'status': 'added'}
+        self.assertEqual(len(self.lines([added])), 1)
+        self.assertEqual(self.lines([added, {'filename': 'reconstruction/old/B.cpp', 'status': 'removed'}]), [])
 
     def test_a_task_without_its_symbol_map_is_named_in_the_log(self):
         (self.task / 'symbols.json').unlink()
@@ -175,6 +195,7 @@ class ContributorTests(Tree):
         self.git('commit', '-q', '--allow-empty', '-m', 'base')
         self.ctx = SimpleNamespace(repo=self.root, run=subprocess.run)
         self.info = {'status': 'ok', 'path': str(self.exe)}
+        self.extra = []
 
     def git(self, *args):
         subprocess.run(['git', '-c', 'user.name=t', '-c', 'user.email=t@t', '-c', 'commit.gpgsign=false', *args],
@@ -182,7 +203,7 @@ class ContributorTests(Tree):
 
     def blockers(self, base='main', files=None):
         with mock.patch.multiple(contrib, resolve_exe=lambda *_: (self.info, 'config'), target_manifest=lambda _repo: {}):
-            return contrib.hand_vtable_blockers(self.ctx, [(self.task, {'compiled': UNIT[1]})], base,
+            return contrib.hand_vtable_blockers(self.ctx, self.extra + [(self.task, {'compiled': UNIT[1]})], base,
                                                 files or [('M', name) for name in UNIT])
 
     def test_submit_names_the_table_before_the_pr_is_opened(self):
@@ -199,6 +220,25 @@ class ContributorTests(Tree):
         with mock.patch('source_digest.include_closure', return_value=['reconstruction/a/C.cpp']):
             self.assertEqual(self.blockers(files=[('A', 'reconstruction/a/C.cpp'), ('D', UNIT[1])]), [])
             self.assertEqual(len(self.blockers(files=[('A', 'reconstruction/a/C.cpp')])), 1)
+
+    def test_a_table_added_on_an_earlier_commit_of_the_branch_counts(self):
+        self.git('switch', '-q', '-c', 'work')
+        self.git('add', 'reconstruction')
+        self.git('commit', '-q', '-m', 'unit')
+        self.assertEqual(len(self.blockers()), 1)
+
+    def test_a_table_that_main_dropped_after_the_branch_left_is_not_the_branchs(self):
+        self.git('add', 'reconstruction')
+        self.git('commit', '-q', '-m', 'unit')
+        self.git('branch', 'work')
+        self.git('rm', '-q', '--cached', *UNIT)
+        self.git('commit', '-q', '-m', 'dropped')
+        self.git('symbolic-ref', 'HEAD', 'refs/heads/work')
+        self.assertEqual(self.blockers(), [])
+
+    def test_one_unreadable_task_does_not_hide_another(self):
+        self.extra = [(self.root / '.local/tasks/none', {'compiled': UNIT[1]})]
+        self.assertEqual(len(self.blockers()), 1)
 
     def test_submit_is_not_stopped_when_the_check_cannot_run(self):
         good = self.info

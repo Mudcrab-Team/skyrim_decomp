@@ -150,7 +150,7 @@ AGY_SETTINGS = json.dumps({
 }, separators=(',', ':'))
 # One review call is bounded by the model's context and the call timeout, so a big PR is reviewed in
 # chunks of whole units; every function still gets exactly one verdict from exactly one chunk.
-REVIEW_CHUNK_FUNCTIONS = 40
+REVIEW_CHUNK_FUNCTIONS = 120
 REVIEW_CHUNK_WORKERS = 6
 FNV_INDEX = '.local/analysis/fnv_index.jsonl'
 CODEX_PAUSE = 1800  # seconds either reviewer is skipped after an account failure that names no reset time
@@ -6699,13 +6699,13 @@ class Bot:
             except (OSError, ValueError, KeyError, struct.error) as exc:
                 print(f'{stamp()} precheck: hand-written virtual tables not checked for {task.name}: its symbols.json '
                       f'cannot be read ({type(exc).__name__})', file=sys.stderr, flush=True)
-        changed = {f['filename'] for f in files if f.get('status') != 'removed'}
-        texts = {name: (self.tree / name).read_text(errors='replace') for name in closure if name in changed}
-        if not names or not texts:
+        present = [f['filename'] for f in files if f.get('status') != 'removed' and f['filename'].startswith('reconstruction/')]
+        if not names or not set(present) & set(closure):
             return []
-        moved = {f.get('previous_filename') or (f['filename'] if f.get('status') == 'removed' else None) for f in files}
-        old = {name: self.base_text(base, name) for name in sorted(set(texts) | moved - {None})} if base else {}
-        return vtable_check.findings(sorted(names), texts, {name: text for name, text in old.items() if text is not None})
+        texts = {name: (self.tree / name).read_text(errors='replace') for name in present}
+        old = {f['filename']: self.base_text(base, f.get('previous_filename') or f['filename'])
+               for f in files if f.get('status') != 'added'} if base else {}
+        return vtable_check.findings(sorted(names), closure, texts, {n: text for n, text in old.items() if text is not None})
 
     def base_text(self, base, name):
         """`name` as the commit `base` has it, or None; read once per run of the bot."""
