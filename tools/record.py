@@ -135,7 +135,7 @@ def build_match_record(root, task_dir, ci_run, out):
     scratch = root / 'reports' / task['build_id'] / f'.pr-{fn["rva"]:x}.json'
     scratch.parent.mkdir(parents=True, exist_ok=True)
     try:
-        scratch.write_text(json.dumps(record, indent=2, sort_keys=True) + '\n')
+        scratch.write_text(json.dumps(record, indent=2, sort_keys=True) + '\n', encoding='utf-8', newline='\n')
         validate_match(dict(inventory[fn['rva']], report=scratch.relative_to(root).as_posix()), target, root)
         dest.parent.mkdir(parents=True, exist_ok=True)
         scratch.replace(dest)
@@ -185,7 +185,7 @@ def build_carried_record(root, build_id, rva, out, note):
     scratch = root / 'reports' / build_id / f'.pr-{rva:x}.json'
     scratch.parent.mkdir(parents=True, exist_ok=True)
     try:
-        scratch.write_text(json.dumps(record, indent=2, sort_keys=True) + '\n')
+        scratch.write_text(json.dumps(record, indent=2, sort_keys=True) + '\n', encoding='utf-8', newline='\n')
         validate_match(dict(fn, report=scratch.relative_to(root).as_posix()), _load(root, TARGET), root)
         dest.parent.mkdir(parents=True, exist_ok=True)
         scratch.replace(dest)
@@ -202,7 +202,7 @@ def private_table(root, rvas):
 
 def _write_json(path, value):
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(value, indent=2, sort_keys=True) + '\n')
+    path.write_text(json.dumps(value, indent=2, sort_keys=True) + '\n', encoding='utf-8', newline='\n')
 
 
 def _patch_index(root, fns):
@@ -217,7 +217,7 @@ def _patch_index(root, fns):
         if len(hits) != 1:
             raise ValueError(f'INDEX.md has {len(hits)} lines for {fn["id"]}')
         lines[hits[0]] = build_index.row(fn, Path(root))
-    path.write_text(''.join(lines))
+    path.write_text(''.join(lines), encoding='utf-8', newline='\n')
     return True
 
 
