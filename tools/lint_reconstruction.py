@@ -76,8 +76,10 @@ recorded lookup table of a recorded library (LIBRARY_TABLES).
     python3 tools/lint_reconstruction.py --compact [files...]       # also the compact-header budget
 """
 import bisect
+from concurrent.futures import ProcessPoolExecutor
 import functools
 import hashlib
+from itertools import repeat
 import json
 from pathlib import Path, PurePosixPath
 import posixpath
@@ -1366,19 +1368,38 @@ def declared_by_include(root, name, targets, classes):
     return False
 
 
-def lint_tree(root=ROOT, names=None, skeleton_ok=(), compact=()):
+LINT_CHUNK = 1000
+
+
+def _lint_names(root, names, build_id, skeleton_ok, compact):
+    """(findings, the licences its files name) for one run of names."""
+    problems, spdx_files = [], set()
+    for name in names:
+        problems += lint_file(root, name, build_id, name in skeleton_ok, name in compact, spdx_files)
+    return problems, spdx_files
+
+
+def lint_tree(root=ROOT, names=None, skeleton_ok=(), compact=(), jobs=1):
     """Findings for `names` (default: every file under reconstruction/); files in `skeleton_ok`
-    may still hold skeleton placeholders."""
+    may still hold skeleton placeholders. With `jobs` above 1 the files are split over that many processes;
+    the findings and their order are the same."""
     root = Path(root)
     skeleton_ok, compact = set(skeleton_ok), set(compact)
     target = json.loads((root / 'builds/target.json').read_text())
     if names is None:
         base = root / 'reconstruction'
         names = sorted(p.relative_to(root).as_posix() for p in base.rglob('*') if p.is_file()) if base.is_dir() else []
-    problems, spdx_files = [], set()
-    for name in names:
-        problems += lint_file(root, name, target.get('build_id'), name in skeleton_ok, name in compact, spdx_files)
-    for licence_text, copyright_line in sorted(spdx_files):
+    build_id = target.get('build_id')
+    if jobs > 1:
+        chunks = [names[start:start + LINT_CHUNK] for start in range(0, len(names), LINT_CHUNK)]
+        with ProcessPoolExecutor(max_workers=jobs) as pool:
+            parts = list(pool.map(_lint_names, repeat(root), chunks, repeat(build_id),
+                                  [skeleton_ok.intersection(chunk) for chunk in chunks],
+                                  [compact.intersection(chunk) for chunk in chunks]))
+    else:
+        parts = [_lint_names(root, names, build_id, skeleton_ok, compact)]
+    problems = [problem for found, _ in parts for problem in found]
+    for licence_text, copyright_line in sorted(set().union(*(licences for _, licences in parts))):
         problems += licence_text_problems(root, licence_text, copyright_line)
     return problems
 
