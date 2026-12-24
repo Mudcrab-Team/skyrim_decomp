@@ -14,7 +14,7 @@
 
 #include "../../bshavok/hkContainerHeapAllocator.h"
 
-// Chooses the first slot from the bits above the lowest four, which are the same for all block addresses.
+// Chooses the first slot from the key without its lowest four bits, since those four are the same for all block addresses.
 struct AddressHash;
 // Chooses the first slot from the key as it is.
 struct NumberHash;

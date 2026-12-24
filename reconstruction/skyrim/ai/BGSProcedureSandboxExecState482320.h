@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger names; community declarations and the public Fallout: New Vegas and Fallout 3 sibling decompilations through the included header).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BGSProcedureSandboxExecState482320: GUESS(low) STANDIN; partial view of BGSProcedureSandboxExecState
+// BGSProcedureSandboxExecState482320: GUESS(low) STANDIN; partial view of BGSProcedureSandboxExecState, a name in the CrashLogger table
 // ReleaseFurnitureMarker, furniture, furnitureMarker, unk08, kNoMarker: GUESS(low) STANDIN
 #pragma once
 

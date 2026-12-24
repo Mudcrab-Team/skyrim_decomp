@@ -11,7 +11,8 @@
 // TESWorldSpace::Function310d90, TESWorldSpace::Function310ea0: GUESS(low)
 // TESWorldSpace::PARENT_USE_FLAG, TESWorldSpace::PU_MAP, TESWorldSpace::GetParentUseFlag, TESWorldSpace::GetParentWorld: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); as in TESWorldSpace_30de30.h, here for the map data
 // a_index, a_flag: GUESS(low)
-// DataHandler310d90, WorldSpaceIterator310d90, entry, a_entry, a_other, WorldSpaceArray310d90, begin, end, data, capacity, unk0C, size, unk14, worldSpaces, g_dataHandler219ded8: STANDIN GUESS(low); the list of all worldspaces in the data handler
+// WorldSpaceIterator310d90: SIBLING(fo4-private@1b765c70, author-permission) STANDIN; the form of BSTArrayIterator in bsshader/ShadowSceneNode_Pool.h
+// DataHandler310d90, entry, a_entry, a_other, WorldSpaceArray310d90, begin, end, data, capacity, unk0C, size, unk14, worldSpaces, g_dataHandler219ded8: STANDIN GUESS(low); the list of all worldspaces in the data handler
 // unk000, unk090, unk0A4, a_ref, a_member, a_onlyThis, dataHandler, it, world: GUESS(low)
 #pragma once
 

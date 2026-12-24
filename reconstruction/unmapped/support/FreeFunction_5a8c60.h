@@ -3,14 +3,14 @@
 // SPDX-License-Identifier: CC0-1.0
 // Function5a8c60, Function5a8d30, Reply5a8c60, ContentName5a8c60, SetFlag: GUESS(low) STANDIN; the two functions differ in the flag only
 // ReplyKind5a8c60, kDone, kUnanswered02, kUnanswered31, kUnanswered4B: GUESS(low) STANDIN; what the kinds mean is not known
-// g_text1b58020, unk00, name, unk10, kind, unk08, unk18, unk20, a_name, a_flag, a_reply, content: GUESS(low)
+// g_emptyText1b58020, unk00, name, unk10, kind, unk08, unk18, unk20, a_name, a_flag, a_reply, content: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <memory>
 
-extern const char g_text1b58020[];  // data at 0x1b58020
+extern const char g_emptyText1b58020[];  // data at 0x1b58020
 
 enum class ReplyKind5a8c60 : std::uint32_t
 {

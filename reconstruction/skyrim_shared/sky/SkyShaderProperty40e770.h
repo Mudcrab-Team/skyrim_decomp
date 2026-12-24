@@ -24,7 +24,7 @@ struct RuntimeType40e770
 };
 
 extern const RuntimeType40e770 g_skyShaderPropertyType;  // data at 0x3436648
-extern const BSFixedString     g_fixedString331d820;     // data at 0x331d820
+extern BSFixedString           g_fixedString331d820;     // data at 0x331d820
 
 class ShaderProperty40e770 : public NiRefObject
 {

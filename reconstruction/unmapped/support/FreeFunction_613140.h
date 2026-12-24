@@ -1,9 +1,10 @@
-// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; community headers through the included header; the shape of a helper in the merged TESLandTexture_2b68f0.h, which names its own sources).
+// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; community headers through the included header; the anonymous Fallout 4 sibling through the shape of a helper in skyrim_shared/world/TESLandTexture_2b68f0.h).
 // Code origin: declarations adapted from the cited sibling; offsets checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140cd0000_7_f4.cpp:28
 // LockedTable613140, TableEntry613140, unk00, block, inUse, capacity, unk10, unk14, unk18, entries, lock: GUESS(low) STANDIN; the shape follows the cited sibling
-// Function613140, ReleaseBlock613140, FreeBlock613140, a_table, a_entry, a_block, a_release, entry, left: GUESS(low) STANDIN
+// Function613140, ReleaseBlock613140, a_table, a_entry, a_block, a_release, entry, left: GUESS(low) STANDIN
+// FreeBlock613140: SIBLING(fo4-private@1b765c70, author-permission) STANDIN; the shape of BSSimpleList::RemoveAll as skyrim_shared/world/TESLandTexture_2b68f0.h labels it
 // BSReadWriteLock, BSWriteLockGuard: declared in bscore/BSReadWriteLock.h
 // MemoryManager: declared in bscore/MemoryManager.h
 #pragma once
@@ -14,7 +15,7 @@
 #include "../../bscore/BSReadWriteLock.h"
 #include "../../bscore/MemoryManager.h"
 
-// One slot of the table; a free slot has a null link.
+// One slot of the table; inUse is null in a free slot.
 struct TableEntry613140
 {
     std::uint8_t unk00[0x10];  // 00

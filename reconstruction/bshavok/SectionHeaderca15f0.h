@@ -31,7 +31,8 @@ struct NamedPlaceca15f0
     const char* place;  // 08
 };
 
-// Adds entries at the end of an array, which grows when it is full, and returns the first new one.
+// Adds entries at the end of an array and returns the first new one. The array grows once, and only when it is full, so
+// the callers may ask for one entry at a time only.
 inline NamedPlaceca15f0& ExpandBy(hkArray<NamedPlaceca15f0>& a_entries, std::int32_t a_count)
 {
     if (a_entries._size == (a_entries._capacityAndFlags & hkArrayUtil::kCapacityMask)) {

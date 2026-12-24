@@ -20,7 +20,7 @@ bool Function5a8c60(std::shared_ptr<Reply5a8c60> a_reply)
     }
     if (kind == ReplyKind5a8c60::kDone)
     {
-        ContentName5a8c60 content(a_reply->name ? a_reply->name : g_text1b58020);
+        ContentName5a8c60 content(a_reply->name ? a_reply->name : g_emptyText1b58020);
         content.SetFlag(true);
     }
     return true;
@@ -36,7 +36,7 @@ bool Function5a8d30(std::shared_ptr<Reply5a8c60> a_reply)
     }
     if (kind == ReplyKind5a8c60::kDone)
     {
-        ContentName5a8c60 content(a_reply->name ? a_reply->name : g_text1b58020);
+        ContentName5a8c60 content(a_reply->name ? a_reply->name : g_emptyText1b58020);
         content.SetFlag(false);
     }
     return true;

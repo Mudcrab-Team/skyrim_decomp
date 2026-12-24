@@ -21,10 +21,10 @@ void TESCustomPackageData49f360::PursueWithFourParameters()
 
     procedure->Slot33(true);
     procedure->parameters.StoreUIDs(&data);
-    procedure->parameters.SetUID(0, 0);
-    procedure->parameters.SetUID(1, 1);
-    procedure->parameters.SetUID(2, 2);
-    procedure->parameters.SetUID(3, 3);
+    procedure->parameters.SetParamByUID(0, 0);
+    procedure->parameters.SetParamByUID(1, 1);
+    procedure->parameters.SetParamByUID(2, 2);
+    procedure->parameters.SetParamByUID(3, 3);
 }
 
 // The same for a package with three pieces of data: the third one becomes the fourth parameter.
@@ -39,7 +39,7 @@ void TESCustomPackageData49f360::PursueWithThreeParameters()
 
     procedure->Slot33(true);
     procedure->parameters.StoreUIDs(&data);
-    procedure->parameters.SetUID(0, 0);
-    procedure->parameters.SetUID(1, 1);
-    procedure->parameters.SetUID(3, 2);
+    procedure->parameters.SetParamByUID(0, 0);
+    procedure->parameters.SetParamByUID(1, 1);
+    procedure->parameters.SetParamByUID(3, 2);
 }

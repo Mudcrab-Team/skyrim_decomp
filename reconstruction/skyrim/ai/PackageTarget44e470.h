@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESFile::GetCurrentSubRecordType, TESFile::ReadData, TESFile::SeekNextSubrecord, TESFile::actualChunkSize: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESFile44e470: GUESS(low) STANDIN; partial view of TESFile
-// PackageTarget44e470: GUESS(low) STANDIN; view of PackageTarget with the constructors used here
+// PackageTarget44e470: GUESS(low) STANDIN; view of PackageTarget, a name in the CrashLogger table, with the constructors used here
 // bigEndian, unk000, unk2A4, ReadRecord, a_record, a_buf, a_size: GUESS(low) STANDIN
 // PackageTargetRecord44e470, ShortPackageTargetRecord44e470, SwapBytes: GUESS(low) STANDIN
 // type, unk01, value, amount, unk0C, handle, kShortTargetChunk, kTargetChunk: GUESS(low) STANDIN

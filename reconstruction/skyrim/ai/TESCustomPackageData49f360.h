@@ -3,8 +3,9 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESCustomPackageData49f360: GUESS(low) STANDIN; partial view of TESCustomPackageData, which TESPackage::GetCustomPackageData gives the callers
 // PursueWithFourParameters, PursueWithThreeParameters: GUESS(low); one for each of two package types, both make a pursue procedure
-// FixedString49f360, BGSPackageDataList49f360, ProcedureTreeItem49f360, ProcedureBase49f360, ParameterArray49f360: GUESS(low) STANDIN; partial views of BSFixedString, BGSPackageDataList, BGSProcedureTreeProcedure and BGSProcedureBase
-// ParameterArray49f360::StoreUIDs, ParameterArray49f360::SetUID, FixedString49f360::text: GUESS(low)
+// FixedString49f360, BGSPackageDataList49f360, ProcedureTreeItem49f360, ProcedureBase49f360: GUESS(low) STANDIN; partial views of BSFixedString, BGSPackageDataList, BGSProcedureTreeProcedure and BGSProcedureBase
+// ParameterArray49f360, ParameterArray49f360::SetParamByUID: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; partial view of BGSProcedureBase::ParameterArray, with the name CrashLogger gives the callee at 0x45c600
+// ParameterArray49f360::StoreUIDs, FixedString49f360::text: GUESS(low)
 // CreateProcedure472700, CreateTreeItem48d100: GUESS(low); the callees make an object by the name of its class. The merged skyrim/ai/BGSProcedureTreeProcedure_48a490.h declares the first one with void*
 // g_text18cf178, g_procedureItemName: GUESS(low) STANDIN
 // Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot10, Slot11, Slot12, Slot13, Slot14, Slot15, Slot16, Slot17, Slot18, Slot19, Slot20, Slot21, Slot22, Slot23, Slot24, Slot25, Slot26, Slot27, Slot28, Slot29, Slot30, Slot31, Slot32, Slot33: GUESS(low); placeholders by slot number
@@ -39,7 +40,7 @@ class ParameterArray49f360
 {
 public:
     void StoreUIDs(const BGSPackageDataList49f360* a_list);     // callee at 0x45c550
-    void SetUID(std::uint32_t a_index, std::uint8_t a_uid);  // callee at 0x45c600
+    void SetParamByUID(std::uint32_t a_index, std::uint8_t a_uid);  // callee at 0x45c600
 
     std::uint64_t unk00;  // 00
     std::uint64_t unk08;  // 08
