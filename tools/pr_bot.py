@@ -993,7 +993,7 @@ MAIN_MERGE_MESSAGE = 'Merge main into {branch}'
 # Times in RECHECK_ANSWERED seconds that the bot merges main into one PR because the CI run compiled an older one. Each
 # merge starts a new run, and main can move again before it is read.
 OLD_BASE_MERGES = 3
-OLD_BASE_COMMENT = ('The last CI run of this branch used an older main than the bot, so the bot merged main into '
+OLD_BASE_COMMENT = ('This branch was behind main, which can make its CI run fail, so the bot merged main into '
                     'your branch (a merge commit, nothing rewritten) and pushed it. Checks are running again on the new '
                     'head. You only need to act if a later status here asks you to.')
 
@@ -6274,7 +6274,7 @@ class Bot:
             return None
         State(self.work / 'state', number, sha).set('old_base_merges', [*merges, time.time()])
         self.say(number, sticky_body(sha, OLD_BASE_COMMENT), create=False)
-        raise HeadMoved(f'main merged into the branch of PR #{number} ({sha[:8]}), because the CI run compiled an older '
+        raise HeadMoved(f'main merged into the branch of PR #{number} ({sha[:8]}), because the branch was behind '
                         'main; the new head is checked next')
 
     def refresh_base(self, number, head):

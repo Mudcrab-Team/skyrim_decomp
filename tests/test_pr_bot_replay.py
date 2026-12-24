@@ -1596,7 +1596,7 @@ class OldBaseTests(Replay):
         return pr_bot.decision_waits_on_author(decision)
 
     def test_the_bot_merges_main_itself_and_pays_for_no_review(self):
-        with self.assertRaisesRegex(pr_bot.HeadMoved, 'compiled an older main'):
+        with self.assertRaisesRegex(pr_bot.HeadMoved, 'the branch was behind main'):
             self.run_pr()
         self.assertEqual(git(self.w.origin, 'rev-list', '--parents', '-1', 'pr7').split()[1:],
                          [self.old, git(self.w.origin, 'rev-parse', 'main')])
@@ -1612,7 +1612,7 @@ class OldBaseTests(Replay):
 
     def test_a_ci_run_without_a_result_on_an_older_main_is_cured_by_merging_main(self):
         self.ci_leaves_no_result()
-        with self.assertRaisesRegex(pr_bot.HeadMoved, 'compiled an older main'):
+        with self.assertRaisesRegex(pr_bot.HeadMoved, 'the branch was behind main'):
             self.run_pr()
         self.assertEqual(git(self.w.origin, 'rev-list', '--parents', '-1', 'pr7').split()[1:],
                          [self.old, git(self.w.origin, 'rev-parse', 'main')])
