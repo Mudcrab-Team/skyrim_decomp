@@ -9,7 +9,7 @@
 // Adapted bodies: NiPSysPlanarCollider::Func38_140D287E0
 #include "NiPSysPlanarCollider_fb67c0.h"
 
-// Turns the particle back at the plane. One that hardly moves towards the plane at its collision time only loses that part of its speed.
+// Turns the particle back at the plane. At the collision time, one whose speed along the normal is below a small bound (any speed against the normal included) only loses that part of its speed.
 void NiPSysPlanarCollider::Func38_140D287E0(float a_time, NiPSysData* a_data, std::uint16_t a_index, NiPoint3* a_positions, NiPoint3* a_normals, NiColorA* a_colors)
 {
     NiParticleInfo& particle = a_data->particleInfo[a_index];

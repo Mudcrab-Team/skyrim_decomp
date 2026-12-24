@@ -97,7 +97,8 @@ bool BSFaceGenKeyframeMultiple::Unk_02(BSFaceGenKeyframe* a_from, BSFaceGenKeyfr
     return changed;
 }
 
-// Moves the entries towards a target keyframe, at a speed that grows with the target's largest value.
+// Moves the entries towards a target keyframe. The speed grows with a value the target reports (a guess: its largest entry).
+// NOTE: original keeps the updated mark only if an entry changed; Unk_02 and Unk_03 above do the reverse.
 bool BSFaceGenKeyframeMultiple::Unk_0A(float a_time, BSFaceGenKeyframe* a_target)
 {
     BSFaceGenKeyframeMultiple* target = static_cast<BSFaceGenKeyframeMultiple*>(OnlyMultiple(a_target));

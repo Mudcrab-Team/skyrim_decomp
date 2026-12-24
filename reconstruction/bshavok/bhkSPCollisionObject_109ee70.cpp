@@ -14,7 +14,7 @@ const float kHavokScale = 0.0142875f;
 // Turns a rotation and a position of the game into a Havok transform; Havok keeps the columns of the rotation.
 inline void SetHavokTransform(hkTransform& a_out, NiTransform a_world)
 {
-    // The four rows of a transform, seen as floats.
+    // The three columns of the rotation and the position, seen as floats.
     float(*columns)[4] = reinterpret_cast<float(*)[4]>(&a_out);
     for (int column = 0; column < 3; ++column) {
         columns[column][0] = a_world.rotate.entry[0][column];

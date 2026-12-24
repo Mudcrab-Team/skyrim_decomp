@@ -1,12 +1,11 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names and layouts through bhkConstraintProjector_1050610.h; names from a sibling symbol file through hkArrayUtil.h; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below.
+// Code origin: original reconstruction from the pinned image listing; the lock helper is adapted from the community spin lock cited below; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x1050610 bhkConstraintProjector::constraintViolatedCallback
 // CI hash: 0x1050610 ?constraintViolatedCallback@bhkConstraintProjector@@UEAAXPEAVhkpConstraintInstance@@@Z
 // Sleep, a_milliseconds, TryAcquire, a_lock, Acquire, _InterlockedIncrement, kNumShortSleeps, sleeps, attempts, acquired, OptionalLockGuard, IsConstraintKindOf, a_type, a_object, type, FindConstraint, a_constraints, a_start, a_end, i, PushBack, guard, wrapper: GUESS(low)
-// Acquire: the steps of the merged copies of BSSpinLock::Lock
-// Adapted bodies: none
+// Adapted bodies: BSSpinLock::Lock (CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp, MIT) inlined, as Acquire; changed: the owner path returns early, and the nested loop is two loops in sequence. BSSpinLock::Unlock comes from the shared header
 #include "bhkConstraintProjector_1050610.h"
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long a_milliseconds);
@@ -77,6 +76,7 @@ public:
     BSSpinLock* lock;  // 00
 };
 
+// Whether an object is of a class or of one derived from it.
 inline bool IsConstraintKindOf(const NiRTTI* a_type, const bhkConstraint* a_object)
 {
     for (const NiRTTI* type = a_object->GetRTTI(); type; type = type->baseRTTI) {
@@ -101,6 +101,7 @@ inline std::int32_t FindConstraint(const hkArray<hkpConstraintInstance*>& a_cons
     return -1;
 }
 
+// Appends a constraint, with more room if the list is full.
 inline void PushBack(hkArray<hkpConstraintInstance*>& a_constraints, hkpConstraintInstance* a_constraint)
 {
     if (a_constraints._size == (a_constraints._capacityAndFlags & hkArrayUtil::kCapacityMask)) {
@@ -111,6 +112,7 @@ inline void PushBack(hkArray<hkpConstraintInstance*>& a_constraints, hkpConstrai
 }
 }
 
+// Remembers a violated constraint of the watched kind, once.
 void bhkConstraintProjector::constraintViolatedCallback(hkpConstraintInstance* a_constraint)
 {
     OptionalLockGuard guard(lock);
