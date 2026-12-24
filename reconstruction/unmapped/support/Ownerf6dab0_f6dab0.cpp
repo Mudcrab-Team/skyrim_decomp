@@ -16,6 +16,7 @@ void Ownerf6dab0::Functionf6dab0(NiStream& a_stream)
         if (numKeys[i] > 0) {
             std::int32_t type;
             NiStreamValue::Read(a_stream.iStr, type);
+            // NOTE: original: indexes both key tables with the type read from the stream, without a range check.
             types[i] = type;
             keySizes[i] = g_keySizeTable[kFloatKeys][type];
             const KeyLoadFn keyLoader = g_keyLoadTable[kFloatKeys][type];
