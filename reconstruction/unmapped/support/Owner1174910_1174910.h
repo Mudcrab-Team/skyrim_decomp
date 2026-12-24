@@ -13,7 +13,8 @@
 // guess: one entry of a fixed pool; main's class, with the destructor the array needs.
 struct Element1174910 : Owner1174cc0
 {
-    // Does nothing of its own.
+    // Does nothing of its own. Used only by the compared constructor, which passes it to the array
+    // constructor, so that entries already built are destroyed if a later one throws.
     ~Element1174910() {}
 };
 
