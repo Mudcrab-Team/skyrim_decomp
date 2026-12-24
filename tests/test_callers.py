@@ -66,8 +66,7 @@ class CallersTest(unittest.TestCase):
         img = image({0x1000: branch(b'\xe8', 0x1000)}, flags=0x40000000)
         self.assertEqual(callers.find(img, TARGET, {0x1000: 5}), ([], []))
 
-    def test_the_command_prints_names_and_counts(self):
-        img = image({0x1000: branch(b'\xe8', 0x1000) + b'\xc3', 0x1080: branch(b'\xe8', 0x1080)})
+    def command(self, img):
         with tempfile.TemporaryDirectory() as tmp:
             exe = Path(tmp) / 'image.exe'
             exe.write_bytes(b'')
@@ -77,12 +76,22 @@ class CallersTest(unittest.TestCase):
                     patch.object(contrib, 'inventory', return_value={'functions': [{'rva': 0x1000, 'size': 6, 'name': 'Foo::Bar'}]}), \
                     patch('claimable.published_sizes', return_value={}), patch('pecoff.PeImage', return_value=img), redirect_stdout(out):
                 self.assertEqual(contrib.main(['--json', 'callers', '0x1100'], ctx), contrib.OK)
-        result = json.loads(out.getvalue())
+        return json.loads(out.getvalue())
+
+    def test_the_command_prints_names_and_counts(self):
+        result = self.command(image({0x1000: branch(b'\xe8', 0x1000) + b'\xc3', 0x1080: branch(b'\xe8', 0x1080)}))
         self.assertEqual(result['callers'], [{'rva': '0x1000', 'calls': 1, 'jumps': 0, 'name': 'Foo::Bar'}])
         self.assertEqual(result['unconfirmed'], ['0x1080'])
         self.assertIn('0x1000 Foo::Bar: 1 call', result['messages'])
         self.assertFalse(result['known_start'])
         self.assertIn('0x1100 is not the start of a known function; check the address.', result['messages'])
+
+    def test_only_the_first_part_of_a_function_is_its_start(self):
+        chained = bytes((4 << 3 | 1, 0, 0, 0)) + struct.pack('<III', 0x1010, 0x1016, 0x11a0)
+        for info, start in ((0x11a0, True), (0x1180, False)):
+            with self.subTest(hex(info)):
+                img = image({0x1180: chained, 0x11a0: bytes((1, 0, 0, 0))}, unwind=[(TARGET, TARGET + 6, info)])
+                self.assertIs(self.command(img)['known_start'], start)
 
 
 if __name__ == '__main__':

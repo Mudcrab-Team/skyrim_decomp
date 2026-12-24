@@ -3630,7 +3630,8 @@ def cmd_callers(ctx, args):
     sizes = {**claimable.published_sizes(ctx.repo), **{f['rva']: f['size'] for f in data['functions'] if f.get('size')}}
     image = PeImage(Path(exe['path']).read_bytes())
     rows, unconfirmed = callers.find(image, rva, sizes)
-    is_start = rva in sizes or any(begin == rva for begin, _end, _info in image.runtime_functions())
+    is_start = rva in sizes or any(begin == rva and callers.chain_start(image, begin, info) == rva
+                                   for begin, _end, info in image.runtime_functions())
     names = public_names(ctx.repo, data)
     for row in rows:
         row.update(rva=f'0x{row["rva"]:x}', name=next(iter(names.get(row['rva'], [])), None))
