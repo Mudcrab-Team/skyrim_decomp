@@ -17,12 +17,15 @@ namespace
 {
 // The separator between the parts of a path: a backslash.
 constexpr char kSeparator = 0x5C;
+
+// The memory context in which the path is allocated.
+constexpr std::uint32_t kMemoryContext = 8;
 }
 
 // Adds a copy of the folder's path to the list, with a backslash at its end.
 void FileFinder::_AddPath(const char* a_path)
 {
-    AutoMemContext context(8);
+    AutoMemContext context(kMemoryContext);
     if (!a_path) {
         return;
     }

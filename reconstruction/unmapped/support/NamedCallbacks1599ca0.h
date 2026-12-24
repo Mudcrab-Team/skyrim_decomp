@@ -1,7 +1,8 @@
-// Source exposure: mixed (the pinned image listing; the anonymous sibling's array body, the 2013 map's symbol names, community headers and CrashLogger PDB names through the included headers).
+// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling, the anonymous sibling's array body, the 2013 map's symbol names, community headers and CrashLogger PDB names through the included headers).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// NamedCallbacks1599ca0, AddFirst, AddSecond, firstNames, onFirstAdded, secondNames, onSecondAdded, NameSet1599ca0, Contains, First, NamePosition1599ca0, name, Listener1599ca0, Functioneb3b10, gListener33016a0, a_name, item, unk000: GUESS(low) STANDIN; the owner class is unknown
+// NamedCallbacks1599ca0, AddFirst, AddSecond, firstNames, onFirstAdded, secondNames, onSecondAdded, NameSet1599ca0, Contains, First, NamePosition1599ca0, name, gFileFinder33016a0, a_name, item, unk000: GUESS(low) STANDIN; the owner class is unknown
+// FileFinder, _AddPath: declared in FileFinder_eb3b10.h, labelled there
 // BSFixedString, BSTArray, BSTArrayHeapAllocator: declared in the included headers, labelled there
 #pragma once
 
@@ -9,15 +10,9 @@
 
 #include "../../bscore/BSFixedString.h"
 #include "../../bscore/BSTArray_3aa130.h"
+#include "FileFinder_eb3b10.h"
 
-// Is told about every name of the first list.
-class Listener1599ca0
-{
-public:
-    void Functioneb3b10(const char* a_name);  // callee at 0xeb3b10, declared only
-};
-
-extern Listener1599ca0* gListener33016a0;  // data at 0x33016a0
+extern FileFinder* gFileFinder33016a0;  // data at 0x33016a0
 
 // A position in a list of names.
 class NamePosition1599ca0
@@ -66,7 +61,8 @@ private:
     }
 };
 
-// Two lists of names, each with a function to call for every new name.
+// Two lists of names, each with a function to call for every new name. The names of the first list are folder paths, as
+// they also go to the file finder.
 class NamedCallbacks1599ca0
 {
 public:

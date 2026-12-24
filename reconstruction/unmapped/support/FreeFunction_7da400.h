@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community headers).
 // Code origin: original declarations read from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// AnimationFileManagerSingleton: CRASHLOGGER_PDB(59818@2026.10.24)
+// AnimationFileManagerSingleton: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); a partial view with the functions this code calls, which the merged headers under gamebryo/nianimation do not declare
 // BSScrapArrayAllocator, allocator, data, capacity: from bscore/BSTArray.h, labelled there
 // BSTArrayBase_ce0970, size: from bscore/BSTArray_ce0cb0.h and bscore/BSTArray.h, labelled there
 // ScrapStorage7da400, AnimationFileList7da400: GUESS(low) STANDIN; the storage and the list with the constructor and destructor this code needs

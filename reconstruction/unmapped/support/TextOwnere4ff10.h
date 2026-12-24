@@ -86,7 +86,7 @@ public:
     void Functione4ff70(std::uint32_t a_color);
 
 private:
-    Formate4dcf0* GetFormate4dcf0();  // callee at 0xe4dcf0
+    Formate4dcf0* GetFormate4dcf0();  // callee at 0xe4dcf0; the merged FreeFunction_e4dcf0.h declares no result for it, but both callers here use one
 
     std::uint8_t unk00[0x28];  // 00
     Statee4ff10* unk28;        // 28

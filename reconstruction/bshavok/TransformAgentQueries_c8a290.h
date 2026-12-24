@@ -7,7 +7,8 @@
 // Dispatcherc8a290, AgentFuncsc8a290, CollisionInputc8a290: GUESS(low) STANDIN; views of hkpCollisionDispatcher, its AgentFuncs and hkpCollisionInput. bshavok/hkpWorld_b5a190.h declares the two functions with void* where this unit passes a collector; bshavok/hkpCollisionDispatcher_c7b460.h has typed functions, but declares the same names as hkpWorld_b5a190.h, whose hkpCdBody and hkpShape are needed here
 // GetPenetrationsFunc, GetClosestPointFunc: GUESS(low); aliases for the function types in the CrashLogger layout
 // agent2Types, agent2Func, createFunc, getPenetrationsFunc, getClosestPointFunc, linearCastFunc, isFlipped, isPredictive, dispatcher: CRASHLOGGER_PDB(59818@2026.10.24)
-// FuncsFor, unk000, unk6B0, hkpCdBodyPairCollector, hkpCdPointCollector, a_typeA, a_typeB, a_bodyA, a_bodyB, a_input, a_collector, a_a, a_b: GUESS(low)
+// hkpCdBodyPairCollector, hkpCdPointCollector: CRASHLOGGER_PDB(59818@2026.10.24)
+// FuncsFor, unk000, unk6B0, a_typeA, a_typeB, a_bodyA, a_bodyB, a_input, a_collector, a_a, a_b: GUESS(low)
 // hkpShape, hkpCdBody, hkBool: declared in bshavok/hkpWorld_b5a190.h
 #pragma once
 

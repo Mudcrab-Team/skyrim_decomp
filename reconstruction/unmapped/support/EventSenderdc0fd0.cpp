@@ -11,7 +11,7 @@
 
 namespace
 {
-// Places of the two events in the context's table of names.
+// Numbers of the two events.
 constexpr std::int32_t kEvent68 = 0x68;
 constexpr std::int32_t kEvent6A = 0x6A;
 }

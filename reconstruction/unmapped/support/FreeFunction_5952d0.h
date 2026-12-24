@@ -5,7 +5,7 @@
 // Request5952d0, ContentQuery5952d0, QueryItem5952d0: GUESS(low) STANDIN; what the caller asks for, the question it becomes, and the unknown element of the question's array
 // BSBethesdaPlatform5952d0, BSTSingletonSDM5952d0, BSTSDMTraits5952d0, BSTSingletonSDMOpStaticBuffer5952d0: GUESS(low) STANDIN; the image's type names give BSPlatform::BSBethesdaPlatform with the base BSTSingletonSDM at 0x08, itself made of the other two; the merged views (BSBethesdaPlatform_1253b60.h, Obj1255cd0.h) leave the base out, and with it the form of a pointer to a member
 // BSBethesdaPlatform5952d0::Add, BSBethesdaPlatform5952d0::enabled, a_query, a_callback: GUESS(low); the names Obj1255cd0.h gives the same function and field
-// BNETRequester5952d0, BNETRequester5952d0::Send, g_bnetRequester5952d0, AddFunction5952d0, a_kind, a_tag, a_function: GUESS(low) STANDIN; the merged BNETRequester (BNETRequester_5f8e60.h) does not declare this function
+// BNETRequester5952d0, BNETRequester5952d0::Send, g_bnetRequester5952d0, AddFunction5952d0, a_kind, a_tag, a_function: GUESS(low) STANDIN; the merged BNETRequester (BNETRequester_5f8e60.h) does not declare this function, and keeps the pointer at 0x32049c0 as a static member of its own class
 // g_int1acdecc, g_uint20d4fe0: GUESS(low) STANDIN
 // unk00, unk08, unk10, unk14, unk18, unk20, unk28, unk38, unk48, query, requested: GUESS(low)
 // BSStringT_5f8e60, BSTArray_ce0cb0: from BSUserContent.h and bscore/BSTArray_ce0cb0.h, labelled there

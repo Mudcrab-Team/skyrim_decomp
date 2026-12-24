@@ -28,7 +28,7 @@ public:
     virtual void Unk_0D();                                                                      // 0D
 };
 
-// Load data into variables. The event is broadcast with a flag for success.
+// guess: these load data into variables. The event is broadcast with a flag for success.
 class DataLoaderd883f0 : public GASObject
 {
 public:

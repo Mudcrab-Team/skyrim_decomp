@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; community declarations through the included headers).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// CountedPointerb0f5d0, pointer: GUESS(low) STANDIN; view of hkRefPtr, because bshavok/hkRefPtr.h does not count; the same as CountedPointeraf3cb0 in bshavok/EventArrayOwneraf3cb0.h
+// CountedPointerb0f5d0, pointer: GUESS(low) STANDIN; view of hkRefPtr, because bshavok/hkRefPtr.h does not count; only the copying that these entries need. Unlike CountedPointeraf3cb0 in bshavok/EventArrayOwneraf3cb0.h it has no destructor here
 // FootIkEntryb0f5d0: GUESS(low) STANDIN; the entries belong to an array inside the class that the image's type information calls hkbFootIkModifier
 // unk00, unk10, unk20, unk30, unk40, unk50, unk60, unk68, unk70, unk74, unk78, unk7C, unk80, unk84, unk88, unk8C, unk90, unk92, unk94, unk96, unk97, unk98, a_other, other, old: GUESS(low) STANDIN
 #pragma once
@@ -12,7 +12,7 @@
 
 #include "hkReferencedObject_aa26b0.h"
 
-// A pointer that holds a reference on its object.
+// A pointer that holds a reference on its object. Only copying is declared; nothing here destroys one.
 class CountedPointerb0f5d0
 {
 public:

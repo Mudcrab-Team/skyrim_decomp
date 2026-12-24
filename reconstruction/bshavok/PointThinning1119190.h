@@ -17,8 +17,9 @@
 class PointThinning1119190
 {
 public:
-    // Drops a point when its squared distance to a kept point is below the limit. A point is only compared with
-    // the kept points that are at most kSortSlack behind it in x. a_count receives the number of points left.
+    // Drops a point when its squared distance to a kept point is below the limit. The search
+    // back from a point stops at a kept point more than kSortSlack behind it in x; the points that follow a kept point
+    // are compared with it at any distance. a_count receives the number of points left.
     static void RemoveClosePoints(float a_limitSquared, hkArray<__m128>& a_points, std::int32_t& a_count);  // compared: 0x1119190
 
     // A kept point further behind in x than this is not compared any more.

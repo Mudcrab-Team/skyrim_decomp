@@ -1,5 +1,5 @@
 // Source exposure: binary-analysis (the pinned image listing; the runtime library's header text for its clock).
-// Code origin: original reconstruction from the pinned image listing; the clock classes have the shape of the runtime library's own, whose headers a unit cannot include here.
+// Code origin: original reconstruction from the pinned image listing; the clock classes have the shape of the runtime library's own, whose headers the project does not accept in a unit.
 // SPDX-License-Identifier: CC0-1.0
 // WaitTarget12fd520, Unk00, Unk01, Unk02, Unk03, Unk04, Unk05, IsDone, Pump, unk08, busy, WakeTime12fd520, WakeTime12fd520::seconds, WakeTime12fd520::nanoseconds, WakeTimeAfter, SleepFor, a_duration, a_count, a_steps, a_other, a_sinceEpoch, a_time, time, wake, Milliseconds12fd520, ClockSteps12fd520, Nanoseconds12fd520, ClockSteps12fd520::count, Milliseconds12fd520::count, Moment12fd520, Count, count, Now, SinceEpoch, sinceEpoch: GUESS(low) STANDIN
 // PollOwner12fd520, PollOwner12fd520::WaitForFirst, PollOwner12fd520::WaitForSecond, pollMilliseconds, first, second, unk0000, unkB7BC, unkB7D8, unk11: GUESS(low) STANDIN; a partial view
@@ -83,7 +83,7 @@ public:
     {
     }
 
-    // noexcept: as the runtime's own clock is declared.
+    // noexcept: guess, as the C++ standard declares the clock's function; the runtime import inside it is a C function.
     static Moment12fd520 Now() noexcept { return Moment12fd520(ClockSteps12fd520(_Xtime_get_ticks())); }
 
     ClockSteps12fd520 SinceEpoch() const { return sinceEpoch; }
@@ -92,7 +92,7 @@ private:
     ClockSteps12fd520 sinceEpoch;  // 00
 };
 
-// Moment that is the given time from now. The C++ runtime's own headers do it in the same steps.
+// Moment that is the given time from now. The steps are those the image shows inline in both callers.
 inline WakeTime12fd520 WakeTimeAfter(const Milliseconds12fd520& a_duration)
 {
     WakeTime12fd520 wake;

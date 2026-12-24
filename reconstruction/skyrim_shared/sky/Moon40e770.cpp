@@ -8,7 +8,8 @@
 // Adapted bodies: Moon40e770::ClearTextures (the sibling source above)
 #include "Moon40e770.h"
 
-// Clears the textures of the moon and of its shadow.
+// Clears the textures of the moon and of its shadow. guess: the shared string that
+// becomes their name is the empty one.
 void Moon40e770::ClearTextures()
 {
     ShaderProperty40e770* const moonProperty = moonMesh->shaderProperty;

@@ -5,7 +5,8 @@
 // TESFaction: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the list of ranks is declared
 // TESFaction::rankData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESFaction::AppendRank, unk00: GUESS(low)
-// RankData3b4d50, maleRankTitle, femaleRankTitle, textureInsignia: STANDIN GUESS(low); RANK_DATA in CommonLibSSE-NG, here with its constructor in line, unlike TESFaction_3b5fc0.h
+// RANK_DATA::maleRankTitle, RANK_DATA::femaleRankTitle, RANK_DATA::textureInsignia: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); given to the members of RankData3b4d50
+// RankData3b4d50: STANDIN GUESS(low); RANK_DATA in CommonLibSSE-NG, here with its constructor in line, unlike TESFaction_3b5fc0.h
 // RankTitle3b4d50, RankTexture3b4d50, text, a_block, a_size: STANDIN GUESS(low); the name and the texture of a rank
 // RankList3b4d50, item, next, IsEmpty, AddTail, AddHead, a_item, tail, moved: STANDIN GUESS(low); a simple list whose first node is part of the owner
 // rank, last, node, count: GUESS(low)

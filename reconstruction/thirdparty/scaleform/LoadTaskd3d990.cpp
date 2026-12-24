@@ -37,7 +37,7 @@ void LoadTaskd3d990::Execute()
     isDone = 1;
 }
 
-// The same for the other kind of file.
+// The same with another kind number in the location. guess: it stands for another kind of file.
 LoadTaskd3e530::LoadTaskd3e530(LoadStatesd3d990* a_loadStates, const Stringd3d990& a_parentPath, const Stringd3d990& a_fileName, Listenerd3d990 a_listener) :
     Taskd3d990(TaskId::kMovieDataLoad),
     loadStates(a_loadStates),

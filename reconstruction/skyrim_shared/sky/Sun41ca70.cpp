@@ -8,7 +8,8 @@
 // Adapted bodies: Sun41ca70::ClearTextures (the sibling source above)
 #include "Sun41ca70.h"
 
-// Clears the textures of the sun and of its glare.
+// Clears the textures of the sun and of its glare. guess: the shared string that
+// becomes their name is the empty one.
 void Sun41ca70::ClearTextures()
 {
     ShaderProperty40e770* const sunProperty = sunBase->shaderProperty;
