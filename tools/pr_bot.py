@@ -530,8 +530,8 @@ def hide_local(line, folders=()):
 
 def tool_error_text(stderr, stdout=b'', tree=None, limit=TOOL_ERROR_LIMIT, private=(), folders=()):
     """`tool_error_lines` as one leak-censored line for a PR status: paths under `tree` become repo-relative (they
-    name the unit or task at fault), any other absolute path, account names and long hex runs are replaced, backticks are dropped
-    so the text stays one code span, and what leakgrep (with the `private` names) flags is censored.
+    name the unit or task at fault), any other absolute path, account names and long hex runs are replaced, backticks are
+    dropped so the text stays one code span, and what leakgrep (with the `private` names) flags is censored.
 
     Each line is censored on its own before the join, because leakgrep's rules are line-anchored: a disassembly
     line after ` | ` no longer scans as one. The joined text is cut only after that, since a cut through a private

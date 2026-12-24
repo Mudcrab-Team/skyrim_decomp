@@ -442,7 +442,7 @@ class ToolErrorTests(unittest.TestCase):
             root = Path(tmp)
             (root / '.local').mkdir()
             (root / '.local/leakgrep-private.txt').write_text('zorblax\n')
-            bot = mock.Mock(tree=root / 'tree', root=root)
+            bot = mock.Mock(tree=root / 'tree', root=root, work=root / 'work')
             err = b'attempt: task t-0 names FUN_00aabbcc from Zorblax\nNext: rebuild the task\n'
             text = pr_bot.Bot.publishable_error(bot, err)
             self.assertEqual(text, 'attempt: task t-0 names <decompiler-ident> from <private-name> | Next: rebuild the task')
