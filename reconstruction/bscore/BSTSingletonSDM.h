@@ -1,6 +1,7 @@
-// Source exposure: mixed (the executable's run-time type information; the pinned image listing)
+// Source exposure: mixed (the executable's run-time type information; a sibling body named below, found by the origin check after drafting; the pinned image listing)
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140a90000_d_o2.cpp:827 (similar body: BSTSingletonSDM::~BSTSingletonSDM, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
 // BSTSingletonSDM, BSTSingletonSDMBase, BSTSDMTraits, BSTSingletonSDMOpStaticBuffer: EXE_RTTI
 // BSTSingletonSDM::~BSTSingletonSDM, ::singleton, Owner, Buffer, Traits: GUESS(low)
 #pragma once

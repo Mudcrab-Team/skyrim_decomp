@@ -2,6 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004a0000_o2.cpp:23156 (similar body: TESObjectSTAT::TESObjectSTAT, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140340000_6_o2.cpp:159 (similar body: TESObjectSTAT::TESObjectSTAT, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
 // ConcreteFormFactory<TESObjectSTAT, 34>, TESObject, TESBoundObject, TESModelTextureSwap, TESObjectSTAT: EXE_RTTI COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ConcreteFormFactory<TESObjectSTAT, 34>::CreateImpl: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the CrashLogger PDB (59818@2026.10.24) calls this address TESObjectSTAT::Create, and the image has it in the second slot of the factory
 // TESObjectSTAT::operator new, a_size, a_rhs, TESBoundObject::unk20, TESModelTextureSwap::unk08, kStaticFormType, TESObjectSTATData::TESObjectSTATData, TESObjectSTATData::unk04, TESObjectSTATData::unk11, TESObjectSTATData::unk14: GUESS(low)

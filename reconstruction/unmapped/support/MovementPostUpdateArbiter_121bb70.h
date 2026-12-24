@@ -2,6 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 (similar body: NiPoint3::operator=, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
+// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 (similar body: NiPoint3::operator=, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
 // MovementPostUpdateArbiter: EXE_RTTI
 // NiPoint3, ::operator=, ::x, ::y, ::z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_rhs, g_zeroPoint331c458, MovementPositionProvider, ::unk00, ::unk01, ::unk02, ::GetPosition, ::GetRotation, a_out, MovementPostUpdateArbiter::Function121bb70, a_value, ::provider10, ::unk18, ::vector20, ::value2C, ::vector30, ::position3C, ::rotation48, ::value54: GUESS(low)

@@ -1,6 +1,7 @@
-// Source exposure: mixed (community declarations; the pinned image listing; through BSReadWriteLock.h, community declarations)
+// Source exposure: mixed (community declarations; a sibling body named below, found by the origin check after drafting; the pinned image listing; through BSReadWriteLock.h, community declarations)
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403c0000_2_o2.cpp:1240 (similar body: TESObjectREFR::AsActor, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
 // TESForm, TESObjectREFR, ExtraDataList, Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only what the compared functions use
 // FormType, ::ActorCharacter, TESForm::~TESForm, TESForm::formType, TESObjectREFR::extraList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ExtraDataList::HasExtraData_Unsafe: CRASHLOGGER_PDB(59818@2026.10.24); there in BSExtraDataList
