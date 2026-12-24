@@ -19,6 +19,22 @@
         "ref": "drafts/sse-steam-1-7-104/396b60.cpp"
       },
       "similarity_basis": "comparator exact byte coverage"
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "do-while with byte-arithmetic last and PerkEntryBase virtual Release; direct vtable dereference"
+      ],
+      "still_differs": "candidate 115 bytes vs target 128; missing pre-check cmp/je and NOP",
+      "suspected_cause": "guarded pre-check shape triggers cmova idiom in this compiler",
+      "best_similarity": 51.56,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "muse-glimmer-1.5-30b",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

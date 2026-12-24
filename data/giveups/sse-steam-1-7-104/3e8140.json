@@ -23,6 +23,21 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "sentinel loop with ElemArray Reserve",
+        "early-return loop"
+      ],
+      "still_differs": "sentinel register and prologue save set differ; candidate 151 bytes vs target 156",
+      "suspected_cause": "target keeps sentinel in a callee-saved register the spelling did not force",
+      "model": "muse-glimmer-1.5-30b",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

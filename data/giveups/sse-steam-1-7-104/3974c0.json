@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "hoisted constant local; early-return null check; plain equality compare"
+      ],
+      "still_differs": "candidate 130 bytes vs target 128; XMM7 load placement and jp flag differ",
+      "suspected_cause": "compiler schedules the constant load after the null test instead of before",
+      "best_similarity": 81.25,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "muse-glimmer-1.5-30b",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

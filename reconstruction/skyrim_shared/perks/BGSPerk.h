@@ -14,6 +14,9 @@
 #include "declarations/TESForm.h"
 
 class BGSPerkEntry;
+
+const char* GetActorValueName(std::int32_t a_actorValue);  // callee at 0x442fd0, declared only
+extern const char* g_requiresStr20af068;  // 0x20af068, pointer to the "Requires ..." text
 class TESConditionItem;
 class TESForm;
 
@@ -112,6 +115,7 @@ public:
     void ClearData() override;  // 05
     bool Load(TESFile* a_mod) override;  // 06
     void InitItemImpl() override;  // 13
+    void sub_1403388A0(char* a_out, std::uint32_t a_size, void* a_name1, void* a_name2);
 
     PerkData data;  // 50
     std::uint8_t pad55;  // 55

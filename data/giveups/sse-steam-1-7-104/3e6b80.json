@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x3e6b80",
+  "records": [
+    {
+      "category": "callee-missing",
+      "tried": [
+        "read pack decomp and listing"
+      ],
+      "still_differs": "no candidate drafted",
+      "suspected_cause": "multi-callee cleanup sequence needs callee signatures and shapes not yet pinned",
+      "model": "muse-glimmer-1.5-30b",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

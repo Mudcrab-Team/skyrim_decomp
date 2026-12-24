@@ -34,6 +34,21 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "named functor with std::move",
+        "temporary functor"
+      ],
+      "still_differs": "candidate 157 bytes vs target 155; two home registers swapped in prologue",
+      "suspected_cause": "compiler home-register choice differs for the two pointer locals",
+      "model": "muse-glimmer-1.5-30b",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

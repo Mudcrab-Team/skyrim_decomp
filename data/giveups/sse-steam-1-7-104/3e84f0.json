@@ -21,6 +21,21 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "for loop with bt test",
+        "do-while with quotient and remainder temps"
+      ],
+      "still_differs": "candidate 181 bytes vs target 198; pre-call home registers and bit test form differ",
+      "suspected_cause": "pre-call local homes and mask test form not reproduced",
+      "model": "muse-glimmer-1.5-30b",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

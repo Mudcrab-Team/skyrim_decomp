@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x3e6390",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "sentinel-bool loop with helper copy",
+        "inlined stride-2 copy"
+      ],
+      "still_differs": "candidate size differed from target 258; loop and fallback register homes differ",
+      "suspected_cause": "fallback copy and loop register homes not reproduced",
+      "model": "muse-glimmer-1.5-30b",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

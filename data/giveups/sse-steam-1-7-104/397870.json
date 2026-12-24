@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "do-while with pointer-arithmetic last; byte-arithmetic last; while and for loops"
+      ],
+      "still_differs": "candidate 134 bytes vs target 137; single lea for last computation splits into two instructions",
+      "suspected_cause": "compiler does not fuse byte-arithmetic end-pointer into one lea while keeping do-while shape",
+      "best_similarity": 22.63,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "muse-glimmer-1.5-30b",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

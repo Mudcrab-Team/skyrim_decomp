@@ -38,6 +38,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "sentinel-bool loop with volatile pair copy",
+        "memcpy form",
+        "helper copy function"
+      ],
+      "still_differs": "candidate 153 bytes vs target 155; home registers and one instruction differ",
+      "suspected_cause": "store placement and register homes not reproduced by the spelling",
+      "model": "muse-glimmer-1.5-30b",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
