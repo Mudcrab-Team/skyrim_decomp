@@ -1,7 +1,7 @@
 // Source exposure: mixed (CrashLogger PDB names; compared function from the pinned image; locations in the Fallout siblings reported by the origin check, not opened).
 // Code origin: original reconstruction for this project.
 // SPDX-License-Identifier: CC0-1.0
-// BGSStoryTeller::sub_1404D7880: CRASHLOGGER_PDB(59818@2026.10.24)
+// BGSStoryTeller::sub_1404D7880: GUESS(low)
 // BGSStoryTeller, BGSStoryEventManager, AutoMemContext, AutoMemContext::~AutoMemContext: CRASHLOGGER_PDB(59818@2026.10.24)
 // StoryEventPayload, StoryEventEntry, StoryEventQueue, gStoryMemContext, LookupEvent, Push, prevContext, unk00, eventId, flag20, primaryQueue, secondaryQueue: GUESS(low)
 // BGSStoryEventManager::GetSingleton: GUESS(low)

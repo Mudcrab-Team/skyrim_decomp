@@ -12,7 +12,7 @@ extern __declspec(thread) bool TESObjectLANDLoadReplaced;
 // Tags allocations for the duration of the load.
 struct TESObjectLANDLoadScope
 {
-    // Saves the tag and sets the terrain tag.
+    // Saves the tag and sets the new one.
     inline TESObjectLANDLoadScope() : saved(TESObjectLANDLoadTag) { TESObjectLANDLoadTag = 108; }
     // Restores the saved tag.
     inline ~TESObjectLANDLoadScope() { TESObjectLANDLoadTag = saved; }

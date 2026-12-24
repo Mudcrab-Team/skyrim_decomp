@@ -6,7 +6,7 @@
 // AllocAutoHeap, AllocInfo, Free, GArrayDefaultPolicy, GMemory, GetCapacity, GetGranularity, GetMinCapacity, NeverShrinking, Realloc, SetCapacity, UPInt: from thirdparty/scaleform/Arrayd36de0_d36de0.h, labelled there
 // Arrayd175c0: STANDIN GUESS(low)
 // Elementd175c0::unk00, Elementd175c0::unk08, kStatId: GUESS(low)
-// Elementd175c0: STANDIN GUESS(low); the fields are those its users write and release, their meaning is not established
+// Elementd175c0: STANDIN GUESS(low); the meaning of the fields is not established
 // a_heapAddr, a_newCapacity: GUESS(low) STANDIN; placeholder names
 #pragma once
 
@@ -15,8 +15,7 @@
 
 #include "Arrayd36de0_d36de0.h"
 
-// One element: the caller at 0xd1f460 appends (through 0xd2d0a0) a pointer to a counted object and a word
-// whose top bit says which kind of counted object it is.
+// One element: a pointer and a 32-bit word.
 struct Elementd175c0
 {
     void*         unk00;  // 00

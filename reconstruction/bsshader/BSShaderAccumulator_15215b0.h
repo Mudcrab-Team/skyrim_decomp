@@ -60,7 +60,6 @@ struct BSRenderPass
 };
 static_assert(offsetof(BSRenderPass, passEnum) == 0x18, "passEnum offset");
 
-// Creates the render passes; the factory takes the shader that the pass is to record.
 struct BSShader
 {
     static BSRenderPass* MakeRenderPass(BSShader* shader, BSShaderProperty* prop, BSGeometry* geometry, unsigned int passEnum, unsigned char numLights, void** lights);

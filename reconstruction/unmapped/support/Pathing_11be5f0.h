@@ -53,7 +53,7 @@ struct PathingRoute
     unsigned char unknown98[8];
     unsigned stepCount;
 
-    // Returns the step at an index; callers treat the result as optional.
+    // Returns the step at an index.
     PathingStep* GetStep(unsigned index) const
     {
         return &steps[index];

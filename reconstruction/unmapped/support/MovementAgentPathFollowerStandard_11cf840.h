@@ -2,11 +2,15 @@
 // Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // MovementAgentPathFollowerStandard, MovementAgentPathFollowerStandard::Func11_1410BD2B0: CRASHLOGGER_PDB(59818@2026.10.24)
-// MovementPathWriter, MovementPathWriterTable, MovementPathSource, MovementPathFollowerBase, unknown08, reserved, MovementPathHandle, MovementPathPart, MovementPathPartTable, MovementPathContext, MovementPathBase, MovementPathStorage, entries, MovementPathGroup, MovementPathGroupTable, MovementPathClear, MovementPathAllocator, MovementPathSize, g_movementPathContextTable, unknown00, unknown10, unknown28, unknown104, unknown130, table, scalar, integer, first, second, reference, retain, release, source, write, data, count, capacity, storage, firstGroup, secondGroup, thirdGroup, fourthGroup, firstPart, secondPart, thirdPart, unknown50, unknown68, unknown88, unknownA8, unknownC8, unknownD8, parameters, mode, origin, destination, components, state, linked, writer: GUESS(low)
+// MovementAgentPathFollowerStandard bases IMovementPlannerAgent, IMovementPathManagerAgent, IMovementQueryPathFollowing, IMovementSetPathFollowing, IMovementPlayIdleResult, IMovementHandlerAgent: EXE_RTTI; declared as in skyrim/ai/movement/MovementAgentPathFollowerStandard_11ce6f0.h
+// MovementAgent: from skyrim/ai/movement/MovementAgent.h, labelled there
+// MovementPathWriter, MovementPathWriterTable, reserved, MovementPathHandle, MovementPathPart, MovementPathPartTable, MovementPathContext, MovementPathBase, MovementPathStorage, entries, MovementPathGroup, MovementPathGroupTable, MovementPathClear, MovementPathAllocator, MovementPathSize, g_movementPathContextTable, unknown00, unknown10, unknown28, unknown104, unknown130, table, scalar, integer, first, second, reference, retain, release, source, write, data, count, capacity, storage, firstGroup, secondGroup, thirdGroup, fourthGroup, firstPart, secondPart, thirdPart, unknown50, unknown68, unknown88, unknownA8, unknownC8, unknownD8, parameters, mode, origin, destination, components, state, writer: GUESS(low)
 #pragma once
 
+#include "../../skyrim/ai/movement/MovementAgent.h"
+
 struct MovementPathWriter;
-struct MovementPathSource;
+struct IMovementPlayIdleResult;
 struct MovementPathHandle;
 
 struct MovementPathWriterTable
@@ -26,31 +30,47 @@ struct MovementPathWriter
     MovementPathWriterTable* table;
 };
 
-// Interface for counted objects: the writer handle retains and releases it.
-struct MovementPathSource
+// The base at 0x38; the writer handle retains and releases it.
+struct IMovementPlayIdleResult
 {
-    virtual ~MovementPathSource();
+    virtual ~IMovementPlayIdleResult();
     virtual void reserved();
     virtual void retain();
     virtual unsigned release();
-
-    unsigned char unknown08[8];
 };
 
-// Primary part of the follower, before its counted base.
-struct MovementPathFollowerBase
+// The other bases; only their destructor slots are declared.
+struct IMovementPlannerAgent
 {
-    virtual ~MovementPathFollowerBase();
+    virtual ~IMovementPlannerAgent();
+};
 
-    unsigned char unknown08[0x30];
+struct IMovementPathManagerAgent
+{
+    virtual ~IMovementPathManagerAgent();
+};
+
+struct IMovementQueryPathFollowing
+{
+    virtual ~IMovementQueryPathFollowing();
+};
+
+struct IMovementSetPathFollowing
+{
+    virtual ~IMovementSetPathFollowing();
+};
+
+struct IMovementHandlerAgent
+{
+    virtual ~IMovementHandlerAgent();
 };
 
 struct MovementPathHandle
 {
-    MovementPathSource* source;
+    IMovementPlayIdleResult* source;
 
     // Takes a reference on the source.
-    explicit MovementPathHandle(MovementPathSource* linked) : source(linked)
+    explicit MovementPathHandle(IMovementPlayIdleResult* linked) : source(linked)
     {
         if (source) {
             source->retain();
@@ -138,8 +158,15 @@ struct MovementPathGroup
     MovementPathGroupTable* table;
 };
 
-// The path follower; the handle shares ownership through its counted base.
-class MovementAgentPathFollowerStandard : public MovementPathFollowerBase, public MovementPathSource
+// The path follower; its bases are those the run-time type information gives.
+class MovementAgentPathFollowerStandard :
+    public MovementAgent,
+    public IMovementPlannerAgent,
+    public IMovementPathManagerAgent,
+    public IMovementQueryPathFollowing,
+    public IMovementSetPathFollowing,
+    public IMovementPlayIdleResult,
+    public IMovementHandlerAgent
 {
 public:
     void Func11_1410BD2B0(MovementPathWriter& writer);

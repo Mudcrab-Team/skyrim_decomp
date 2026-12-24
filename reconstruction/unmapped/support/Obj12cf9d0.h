@@ -48,7 +48,7 @@ public:
     Holder12cf9d0& operator=(Holder12cf9d0&& a_other) noexcept;  // declared only; a callee
 
     // noexcept: this function's exception data has terminate states (0 and 1) where the release call is inlined.
-    // Reset leaves `release` set: if it is set, destroying the holder afterwards calls it once more, with nullptr.
+    // NOTE: original Reset leaves `release` set: if it is set, destroying the holder afterwards calls it once more, with nullptr.
     void Reset() noexcept
     {
         if (release) {
@@ -103,7 +103,7 @@ public:
 };
 static_assert(sizeof(Callable12cf9d0) == 0x70, "Callable12cf9d0 size");
 
-// What the callable is called with: the fields that its move constructor, the callee at 0x12d15b0, moves.
+// The part of the object that follows the callable.
 class Payload12cf9d0
 {
 public:

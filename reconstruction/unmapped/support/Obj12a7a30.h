@@ -46,7 +46,7 @@ public:
     Holder12a7a30& operator=(Holder12a7a30&& a_other) noexcept;  // declared only; a callee
 
     // noexcept: this function's exception data has terminate states (0 and 1) where the release call is inlined.
-    // Reset leaves `release` set: if it is set, destroying the holder afterwards calls it once more, with nullptr.
+    // NOTE: original Reset leaves `release` set: if it is set, destroying the holder afterwards calls it once more, with nullptr.
     void Reset() noexcept
     {
         if (release) {
@@ -101,7 +101,7 @@ public:
 };
 static_assert(sizeof(Callable12a7a30) == 0x70, "Callable12a7a30 size");
 
-// A pointer and a count that move together; a new one is empty.
+// A pointer and a count; a new one is empty.
 class Array12a7a30
 {
 public:
@@ -109,7 +109,7 @@ public:
     std::uint64_t size = 0;        // 08
 };
 
-// One of the payload's six records; moving it moves both texts and copies the rest.
+// One of the payload's six records.
 struct Entry12a7a30
 {
     std::uint32_t      unk00;   // 000
@@ -121,7 +121,7 @@ struct Entry12a7a30
 };
 static_assert(sizeof(Entry12a7a30) == 0x438, "Entry12a7a30 size");
 
-// What the callable is called with: the fields that its move constructor, the callee at 0x12ab7b0, moves.
+// The part of the object that follows the callable.
 class Payload12a7a30
 {
 public:

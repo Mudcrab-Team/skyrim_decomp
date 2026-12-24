@@ -21,7 +21,7 @@ struct SphereColliderVec3
 
 extern SphereColliderVec3 g_sphereColliderZeroVec;
 
-// Built empty.
+// Copies the global zero vector into the point.
 inline SphereColliderVec3::SphereColliderVec3()
     : x(g_sphereColliderZeroVec.x)
     , y(g_sphereColliderZeroVec.y)

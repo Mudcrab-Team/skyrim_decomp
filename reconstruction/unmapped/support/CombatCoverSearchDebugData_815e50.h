@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // Adapted bodies: none
 // SPDX-License-Identifier: CC0-1.0
-// CombatCoverSearchDebugData, sub_1407678C0: CRASHLOGGER_PDB(59818@2026.10.24)
+// CombatCoverSearchDebugData: CRASHLOGGER_PDB(59818@2026.10.24)
 // SaveCount, SaveDataEndian, SaveGame, VFunc00, VFunc01, VFunc02, VFunc03, VFunc04, WriteUInt32, WriteUInt16, VFunc07, VFunc08, VFunc09, VFunc10, WriteNodeID, unk00, unk08, unk0A, unk14, id00, node00, val08, val10, field10, field18, field1C, data00, size10, entries18, buffer, count, data, size, flags, val, id, stream, streamBase, arr, i, entry, node, nodeID, CoverSaveBuffer, CoverDebugStreamBase, CoverDebugStream, CoverDebugNode, CoverDebugEntry, CoverDebugArray, CoverSearchDebugBase, SaveCoverField10: GUESS(low)
 #pragma once
 

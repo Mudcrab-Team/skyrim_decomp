@@ -18,7 +18,7 @@ struct Float4_158afe0
     float w;
 };
 
-// Constants for a shader: the caller (at 0x153e620) builds them as floats, filled here as four vectors of four.
+// Sixty-four bytes: four vectors of four floats.
 struct ShaderData_158afe0
 {
     Float4_158afe0 unk00;  // 00

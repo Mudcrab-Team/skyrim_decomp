@@ -6,7 +6,7 @@
 // AllocAutoHeap, AllocInfo, Free, GArrayDefaultPolicy, GMemory, GetCapacity, GetGranularity, GetMinCapacity, NeverShrinking, Realloc, SetCapacity, UPInt: from thirdparty/scaleform/Arrayd36de0_d36de0.h, labelled there
 // Arraye77a20: STANDIN GUESS(low)
 // Elemente77a20::unk00, Elemente77a20::unk08, Elemente77a20::unk10, Elemente77a20::unk18, Elemente77a20::unk20, Elemente77a20::unk28, Elemente77a20::unk30, Elemente77a20::unk38, kStatId: GUESS(low)
-// Elemente77a20: STANDIN GUESS(low); the fields are those its users write and release, their meaning is not established
+// Elemente77a20: STANDIN GUESS(low); the meaning of the fields is not established
 // a_heapAddr, a_newCapacity: GUESS(low) STANDIN; placeholder names
 #pragma once
 
@@ -15,8 +15,7 @@
 
 #include "Arrayd36de0_d36de0.h"
 
-// One element: the resize at 0xe77ac0 constructs each new one, with -1 in unk00 and unk10 and zero in the
-// other fields.
+// One element: seven 64-bit words and a byte.
 struct Elemente77a20
 {
     std::int64_t  unk00;  // 00

@@ -6,7 +6,7 @@
 // CI hash: 0x61b7e0 ?SaveGlobalDataChunks@Win32FileType@@QEAAIII@Z
 #include "Win32FileType_61b7e0.h"
 
-// Stream one of the chunks that no buffer prepares; unknown types are reported.
+// Stream one of the chunks; unknown types are reported.
 static inline void SaveStreamedChunk(unsigned type, Win32FileType* file)
 {
     Win32FileTypeStream stream(file);

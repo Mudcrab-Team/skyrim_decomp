@@ -2,12 +2,12 @@
 // Code origin: original reconstruction from the pinned image listing.
 // Adapted bodies: none in this unit; the shared headers it includes name theirs.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// 0x2a3940 TESImageSpaceModifier::Apply
-// CI hash: 0x2a3940 ?Apply@TESImageSpaceModifier@@SAPEAVImageSpaceModifierInstanceForm@@PEAV1@MPEAVNiAVObject@@@Z
+// 0x2a3940 ImageSpaceModifierInstanceForm::Trigger
+// CI hash: 0x2a3940 ?Trigger@ImageSpaceModifierInstanceForm@@SAPEAV1@PEAVTESImageSpaceModifier@@MPEAVNiAVObject@@@Z
 #include "TESImageSpaceModifier_2a3940.h"
 
 // Starts a new instance of the given modifier and appends it to the active list.
-ImageSpaceModifierInstanceForm* TESImageSpaceModifier::Apply(TESImageSpaceModifier* a_imod, float a_strength, NiAVObject* a_target)
+ImageSpaceModifierInstanceForm* ImageSpaceModifierInstanceForm::Trigger(TESImageSpaceModifier* a_imod, float a_strength, NiAVObject* a_target)
 {
     AutoMemContext context(0x21);
     ImageSpaceModifierInstanceForm* instance = nullptr;

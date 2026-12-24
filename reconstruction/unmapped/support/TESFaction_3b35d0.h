@@ -91,7 +91,7 @@ struct FactionTimerF0
 };
 static_assert(sizeof(FactionTimerF0) == 0x10, "FactionTimerF0 size");
 
-// Jail references and crime settings, cleared as one block by the constructor.
+// A block that the constructor clears as one.
 struct FactionCrimeData
 {
     void*         unk00[6];  // 00
@@ -102,7 +102,7 @@ struct FactionCrimeData
 };
 static_assert(sizeof(FactionCrimeData) == 0x48, "FactionCrimeData size");
 
-// Vendor settings, cleared as one block by the constructor.
+// A second block that the constructor clears as one.
 struct FactionVendorData
 {
     std::uint64_t unk00[6];  // 00

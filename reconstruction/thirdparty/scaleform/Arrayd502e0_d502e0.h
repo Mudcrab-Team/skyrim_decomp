@@ -6,7 +6,7 @@
 // AllocAutoHeap, AllocInfo, Free, GArrayDefaultPolicy, GMemory, GetCapacity, GetGranularity, GetMinCapacity, NeverShrinking, Realloc, SetCapacity, UPInt: from thirdparty/scaleform/Arrayd36de0_d36de0.h, labelled there
 // Arrayd502e0: STANDIN GUESS(low)
 // Elementd502e0::unk00, Elementd502e0::unk08, kStatId: GUESS(low)
-// Elementd502e0: STANDIN GUESS(low); the fields are those its users write and release, their meaning is not established
+// Elementd502e0: STANDIN GUESS(low); the meaning of the fields is not established
 // a_heapAddr, a_newCapacity: GUESS(low) STANDIN; placeholder names
 #pragma once
 
@@ -15,8 +15,7 @@
 
 #include "Arrayd36de0_d36de0.h"
 
-// One element: the caller at 0xd52090 of the resize at 0xd50df0 writes a number and a pointer to a counted
-// object; the resize releases that object for each element it drops.
+// One element: a 32-bit word and a pointer.
 struct Elementd502e0
 {
     std::uint32_t unk00;  // 00
