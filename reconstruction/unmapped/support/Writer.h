@@ -92,6 +92,7 @@ private:
     void pushValue(const std::string& value);
     void writeIndent();
     void writeWithIndent(const std::string& value);
+    // Not defined in these units. Its body (0xa86c50) is on main under a neutral name; the calls of it bind there.
     void indent();
     void unindent();
     void writeCommentBeforeValue(const Value& root);

@@ -996,7 +996,7 @@ bool Reader::pushError(const Value& value, const std::string& message, const Val
   return true;
 }
 
-// Starts with every option off.
+// Starts with comments allowed and the other options off.
 // json_reader.cpp:925
 inline OurFeatures::OurFeatures()
     : allowComments_(true), strictRoot_(false)

@@ -99,8 +99,9 @@
 // CI hash: 0xa7aa50 ??$_Lex_compare_unchecked@V?$_Tree_unchecked_const_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBVCZString@Value@Json@@V23@@std@@@std@@@std@@U_Iterator_base0@2@@std@@V12@U?$less@X@2@@std@@YA_NV?$_Tree_unchecked_const_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBVCZString@Value@Json@@V23@@std@@@std@@@std@@U_Iterator_base0@2@@0@000U?$less@X@0@U?$_Lex_compare_optimize@X@0@@Z
 // The std functions: templates of the standard headers; the code here makes the instances.
 // std::vector, _Emplace_reallocate, _Change_array, std::_Tree, _Insert_hint, _Insert_nohint, std::_Equal_unchecked, std::_Lex_compare_unchecked: OBSERVED; names of the standard headers
-// newString, newSize, IsIntegral, builder, maxUInt64AsDouble, actualLength, other_len, min_len, comp, otherComment, typeDelta, other_str, delta, oldSize, actualKey, keyLast, integral_part, beginName, node, arg, writer, value, length, msg, text, len, index, str, policy, other, key, end, removed, comment, placement, path, a1, a2, a3: COMMUNITY(open-source-parsers/jsoncpp@9cb88d2c, MIT)
+// newString, newSize, IsIntegral, builder, maxUInt64AsDouble, actualLength, other_len, min_len, comp, otherComment, typeDelta, other_str, delta, oldSize, actualKey, keyLast, integral_part, beginName, node, arg, writer, value, length, msg, text, len, index, str, other, key, end, removed, comment, placement, path, a1, a2, a3: COMMUNITY(open-source-parsers/jsoncpp@9cb88d2c, MIT)
 // a4, a5, in, itInArg, kind, root, defaultValue, this_len, temp, it, itLast, current, sout, d, i, this_str: COMMUNITY(open-source-parsers/jsoncpp@9cb88d2c, MIT)
+// policy: GUESS(low); our name for a parameter
 #define JSON_VALUE_INLINE  // plain functions, as upstream has them
 #include "Value_a7b340.h"
 
