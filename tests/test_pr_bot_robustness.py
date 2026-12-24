@@ -1069,8 +1069,104 @@ class PoolTests(WorkDir):
             bot = self.pool_bot(lambda *a: prs, None)
             bot.maintainers = {'other-maintainer'}
             pr_bot.State(bot.work / 'state', 1, prs[0]['headRefOid']).set('failure', fault)
-            self.assertEqual(pr_bot.open_work(bot, prs, bot.work / 'state', {}, None, time.time()), ({}, set()))
+            self.assertEqual(pr_bot.open_work(bot, prs, bot.work / 'state', {}, None, time.time()), ({}, set(), set()))
         self.assertIsNone(pr_bot.on_fault({'bot_error': {'signature': 'peer'}}))
+
+    def test_a_review_that_timed_out_until_the_block_holds_nothing(self):
+        state = dict(blocked='bot-error', bot_error=dict(signature='ReviewTimeout: slow', count=7),
+                     failure=dict(signature='ReviewTimeout: slow', count=7, waiting=True, since=0))
+        self.assertIsNone(pr_bot.on_fault(state))
+        self.assertFalse(pr_bot.in_hand(state, 60))
+
+    def real_attempt(self, exc, saved=None, number=1):
+        """The state after one real `attempt` that ends in `exc`."""
+        bot = FakeBot(self.work)
+        pr = dict(PR, number=number)
+        state = pr_bot.State(self.work / 'state', number, pr['headRefOid'])
+        for key, value in (saved or {}).items():
+            state.set(key, value)
+
+        def process(pr, base=None):
+            raise exc
+        bot.process = process
+        with contextlib.suppress(Exception), contextlib.redirect_stderr(io.StringIO()):
+            bot.attempt(pr, now=1000.0)
+        return pr_bot.State(self.work / 'state', number, pr['headRefOid'])
+
+    def test_what_a_real_attempt_leaves_behind_is_read_as_a_fault_or_a_wait(self):
+        old_wait = dict(failure=dict(signature='Waiting: hash run', count=2, next=0, posted=False, waiting=True, since=5))
+        for number, (exc, saved, fault, held) in enumerate((
+                (pr_bot.HostFailure('x'), None, True, False), (KeyError('x'), None, True, False),
+                (KeyError('x'), old_wait, True, False), (pr_bot.Waiting('hash run'), None, False, True),
+                (pr_bot.ReviewTimeout('slow'), None, False, True)), 1):
+            with self.subTest(exc=exc, saved=saved):
+                state = self.real_attempt(exc, saved, number)
+                self.assertEqual(bool(pr_bot.on_fault(state)), fault)
+                self.assertEqual(pr_bot.in_hand(state, 1060), held)
+        self.assertEqual(self.real_attempt(pr_bot.Waiting('hash run'), old_wait, 9).get('failure')['since'], 5)
+
+    def test_the_head_the_bot_pushed_itself_keeps_the_place_of_the_old_one(self):
+        prs = self.prs(1, 2)
+        bot = self.pool_bot(lambda *a: prs, None)
+        wait = dict(signature='Waiting: hash run', count=1, next=0, posted=False, waiting=True, since=time.time())
+        pr_bot.State(bot.work / 'state', 2, 'f' * 40).set('failure', wait)
+        for heads, waiting in ((None, set()), ({2: 'f' * 40}, {2})):
+            self.assertEqual(pr_bot.open_work(bot, prs, bot.work / 'state', {}, None, time.time(), heads),
+                             ({}, waiting, set()))
+
+    def test_a_wait_older_than_an_hour_still_goes_ahead_of_new_prs(self):
+        wait = dict(signature='Waiting: hash run', count=9, next=0, posted=False, waiting=True, since=0)
+        self.assertEqual(self.one_at_a_time(self.prs(1, 2), {2: {'failure': wait}})[0], [2])
+
+    def announced(self, saved, listed=(), prs=None, rounds=3, fail=False):
+        """(issue create commands, stderr) of polls while PR 2 has the state `saved`."""
+        prs = prs or self.prs(1, 2, 3)
+        bot = self.pool_bot(lambda *a: prs, lambda pr, tree: None)
+        listing, run, made = bot.gh_json, bot.run, []
+        bot.gh_json = lambda *a: list(listed) if a[:2] == ('issue', 'list') else listing(*a)
+
+        def create(argv, **kw):
+            if argv[:3] == ['gh', 'issue', 'create']:
+                made.append(argv)
+                if fail:
+                    raise pr_bot.GhFailure('HTTP 503', 'server')
+                return subprocess.CompletedProcess(argv, 0, b'https://example.test/issues/9\n', b'')
+            return run(argv, **kw)
+        bot.run = create
+        pr_bot.State(bot.work / 'state', 2, prs[-2]['headRefOid'] if len(prs) > 2 else prs[-1]['headRefOid']).set(
+            'failure', saved)
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err), contextlib.redirect_stdout(io.StringIO()):
+            pr_bot.poll(bot, 0, workers=1, at_once=1, sleep=lambda s: None, rounds=rounds)
+        return made, err.getvalue()
+
+    def test_a_fault_that_holds_other_prs_up_is_filed_as_one_issue(self):
+        stuck = dict(signature='HostFailure: no space in C:\\Users\\someone\\x', count=pr_bot.FAILURE_THRESHOLD,
+                     next=2 ** 40, posted=True)
+        made, _ = self.announced(stuck)
+        self.assertEqual(len(made), 1)
+        title, body = made[0][made[0].index('--title') + 1], made[0][made[0].index('--body') + 1]
+        self.assertEqual(title, 'PR bot stuck on PR 2: no other PR starts')
+        self.assertIn('HostFailure: no space', body)
+        self.assertNotIn('someone', body)
+        self.assertIn('2 PR(s) (#1, #3)', body)
+        self.assertEqual(self.announced(stuck)[0], [])  # the saved state remembers it over a restart
+
+    def test_no_issue_for_an_early_fault_a_known_one_or_when_nothing_waits(self):
+        stuck = dict(signature='HostFailure: x', count=pr_bot.FAILURE_THRESHOLD, next=2 ** 40, posted=True)
+        title = 'PR bot stuck on PR 2: no other PR starts'
+        for name, saved, kw in (('early', dict(stuck, count=pr_bot.FAILURE_THRESHOLD - 1), {}),
+                                ('known', stuck, dict(listed=[dict(title=title, url='u')])),
+                                ('alone', stuck, dict(prs=self.prs(2)))):
+            with self.subTest(name):
+                shutil.rmtree(self.work, ignore_errors=True)
+                self.assertEqual(self.announced(saved, **kw)[0], [])
+
+    def test_an_issue_that_cannot_be_filed_does_not_stop_the_poll_or_repeat_every_tick(self):
+        stuck = dict(signature='HostFailure: x', count=pr_bot.FAILURE_THRESHOLD, next=2 ** 40, posted=True)
+        made, err = self.announced(stuck, fail=True)
+        self.assertEqual(len(made), 1)
+        self.assertIn('no issue filed about the fault', err)
 
     def test_a_wait_for_an_outside_job_holds_the_next_pr_for_an_hour(self):
         for age, expected in ((60, []), (pr_bot.AT_ONCE_WAIT + 60, [2])):

@@ -107,12 +107,13 @@ class SessionBackendTests(unittest.TestCase):
         self.bot.gh_json = lambda *a: live
         for exc, noted in ((pr_bot.Stop('no compiler'), True), (pr_bot.GhFailure('offline'), True), (None, False),
                            (KeyError('x'), True), (pr_bot.Waiting('for a reviewer'), False),
-                           (pr_bot.ReviewTimeout('slow'), True)):
+                           (pr_bot.ReviewTimeout('slow'), False), (pr_bot.SessionRefusal('no fix offered'), False),
+                           (pr_bot.HostFailure('disk full'), True), (pr_bot.SessionRefusal('no fix offered'), True)):
             with self.subTest(exc=exc):
-                run(exc)  # a GitHub failure leaves the note as it was
+                run(exc)  # a GitHub failure or a wrongly used command leaves the note as it was
                 self.assertEqual(path.exists(), noted)
         self.bot.session_fault_first(7)
-        with self.assertRaisesRegex(pr_bot.Stop, 'PR 7 failed and comes first: .*slow'):
+        with self.assertRaisesRegex(pr_bot.Stop, 'PR 7 failed and comes first: .*disk full'):
             self.bot.session_fault_first(8)
         live['headRefOid'] = 'b' * 40
         self.bot.session_fault_first(8)
