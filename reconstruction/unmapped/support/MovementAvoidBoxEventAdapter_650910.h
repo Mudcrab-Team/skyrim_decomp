@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // MovementAvoidBoxEventAdapter, PositionPlayerEvent: EXE_RTTI
 // MovementAvoidBoxEventAdapter::ProcessEvent, a_event, a_eventSource, PositionPlayerEvent::type: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// MovementManager3230010, ::Function1210df0, a_arg1, g_movementManager3230010, kMovementContext, kEventType3, context: GUESS(low)
+// kPost: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a value of PositionPlayerEvent::EVENT_TYPE
+// MovementManager3230010, ::Function1210df0, a_arg1, g_movementManager3230010, kMovementContext, context: GUESS(low)
 // Partial declarations for this unit: other units of these classes still keep their own.
 #pragma once
 

@@ -22,7 +22,7 @@ const std::uint32_t kNoDurationNoMagnitude = 0x600;
 const std::uint32_t kNoMagnitudeBit = 10;
 const std::uint32_t kPowerAffectsMagnitudeBit = 21;
 const std::uint32_t kPowerAffectsDurationBit = 22;
-const std::uint32_t kActiveBit12 = 12;
+const std::uint32_t kDualBit = 12;
 
 inline bool TestBit(std::uint32_t a_flags, std::uint32_t a_bit)
 {
@@ -30,6 +30,7 @@ inline bool TestBit(std::uint32_t a_flags, std::uint32_t a_bit)
 }
 }
 
+// Scales the magnitude, the duration or both, unless the kind of spell or effect rules it out.
 void ActiveEffect::SetEffectiveness(float a_effectiveness, bool a_checkEffect)
 {
     if (!spell) {
@@ -53,9 +54,9 @@ void ActiveEffect::SetEffectiveness(float a_effectiveness, bool a_checkEffect)
         return;
     }
     // Some effects change how long they last; only a few of those change their strength as well.
-    if (TestBit(baseFlags, kNoMagnitudeBit) || (TestBit(flags, kActiveBit12) && TestBit(baseFlags, kPowerAffectsDurationBit))) {
+    if (TestBit(baseFlags, kNoMagnitudeBit) || (TestBit(flags, kDualBit) && TestBit(baseFlags, kPowerAffectsDurationBit))) {
         duration *= a_effectiveness;
-        if (!TestBit(flags, kActiveBit12) || !TestBit(effect->baseEffect->flags, kPowerAffectsMagnitudeBit)) {
+        if (!TestBit(flags, kDualBit) || !TestBit(effect->baseEffect->flags, kPowerAffectsMagnitudeBit)) {
             return;
         }
     }

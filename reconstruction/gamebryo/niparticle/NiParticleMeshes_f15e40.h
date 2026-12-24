@@ -1,6 +1,7 @@
 // Source exposure: mixed (the executable's run-time type information; CrashLogger PDB names; the sibling source named below; the pinned image listing; through BSGeometry.h, community declarations and CrashLogger PDB names; through NiAVObject.h, community declarations, CrashLogger PDB names, sibling sources and Address Library names; through NiObject.h, community declarations)
 // Code origin: original; written from the pinned image listing, names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nimain/niparticlemeshes.cpp:89 (similar body: NiParticleMeshes::SetSelectiveUpdateFlags, CC0-1.0; found by a review after drafting, nothing adapted)
 // NiParticleMeshes::SetSelectiveUpdateFlags: CRASHLOGGER_PDB(59818@2026.10.24); the public name ends in an address, which is dropped
 // NiParticleMeshes, NiParticles, NiParticleMeshesData, NiParticlesData: EXE_RTTI
 // m_spParticleMeshes: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); as in NiParticleMeshesData_f152b0.h

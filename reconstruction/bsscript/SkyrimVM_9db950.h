@@ -4,6 +4,10 @@
 // SkyrimVM::ProcessEvent, a_event: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // OnCombatStateChangedArguments: EXE_RTTI
 // a_target, a_state, a_vm, a_output, target, state, vm, eventName, context, targetActor, policy, actor, typeID, handle, arguments: GUESS(low)
+// g_eventName1991f80: GUESS(low); text of the image, not copied here
 #pragma once
 
 #include "SkyrimVM_9db370.h"
+
+// The name of the script event.
+extern const char g_eventName1991f80[];

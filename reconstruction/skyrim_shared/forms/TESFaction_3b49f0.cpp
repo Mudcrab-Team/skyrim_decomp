@@ -16,7 +16,7 @@ void TESFaction::Function3b49f0(std::uint32_t a_rank, const char* a_name)
 {
     std::uint32_t index = 0;
     RANK_DATA* found = nullptr;
-    for (BSSimpleList<RANK_DATA*>* node = &rankData; node && (node->next || node->item) && !found; node = node->next) {
+    for (BSSimpleList<RANK_DATA*>* node = &rankData; node && !node->Empty() && !found; node = node->next) {
         if (index == a_rank) {
             found = node->item;
         }

@@ -15,7 +15,7 @@ extern const char g_format183f358[];
 extern const char g_format183f378[];
 extern const char g_format183f398[];
 
-enum ExtraDataType : std::uint32_t
+enum class ExtraDataType : std::uint32_t
 {
     kInteraction = 0xA9
 };

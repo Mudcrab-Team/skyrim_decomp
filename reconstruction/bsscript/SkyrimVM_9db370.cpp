@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x9db370 SkyrimVM::ProcessEvent
 // CI hash: 0x9db370 ?ProcessEvent@SkyrimVM@@UEAA?AW4BSEventNotifyControl@@PEBUTESActorLocationChangeEvent@@PEAV?$BSTEventSource@UTESActorLocationChangeEvent@@@@@Z
-// Adapted bodies: none
+// Adapted bodies: SkyrimVM::SendAndRelayEvent, inline in SkyrimVM_9db370.h, treated as adapted from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/S/SkyrimVM.cpp, MIT.
 #include "SkyrimVM_9db370.h"
 
 #include "../bscore/AutoMemContext.h"
@@ -31,7 +31,7 @@ namespace
 // Tells an actor's scripts that the actor moved to another location.
 BSEventNotifyControl SkyrimVM::ProcessEvent(const TESActorLocationChangeEvent* a_event, BSTEventSource<TESActorLocationChangeEvent>*)
 {
-    static ScriptEventName eventName("OnLocationChange");
+    static ScriptEventName eventName(g_eventName1991f40);
     AutoMemContext         context(kScriptContext);
 
     BSScript::IObjectHandlePolicy* const policy = impl->GetObjectHandlePolicy1();

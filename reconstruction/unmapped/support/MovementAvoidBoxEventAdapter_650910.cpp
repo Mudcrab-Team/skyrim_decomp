@@ -13,14 +13,15 @@ namespace
 {
     // The allocation context movement code uses here.
     constexpr std::uint32_t kMovementContext = 0x4B;
-    // The one event type the adapter passes on; its meaning is not known.
-    constexpr std::uint32_t kEventType3 = 3;
+    // The one event type the adapter passes on: the player has been placed.
+    constexpr std::uint32_t kPost = 3;
 }
 
+// Tells the movement manager when the player has been placed.
 BSEventNotifyControl MovementAvoidBoxEventAdapter::ProcessEvent(const PositionPlayerEvent* a_event, BSTEventSource<PositionPlayerEvent>* a_eventSource)
 {
     AutoMemContext context(kMovementContext);
-    if (a_event->type == kEventType3) {
+    if (a_event->type == kPost) {
         g_movementManager3230010->Function1210df0(1);
     }
     return BSEventNotifyControl::kContinue;

@@ -1,10 +1,10 @@
 // Source exposure: mixed (the executable's run-time type information; community declarations; the pinned image listing; through AutoMemContext.h, sibling sources and symbol-file names; through BSEventNotifyControl.h, BSReadWriteLock.h, BSTEventSink.h and TESObjectREFR_36a570.h, community declarations; through BSFixedString.h, community declarations and Address Library names; through SkyrimVM_9db370.h, community declarations, CrashLogger PDB names and symbol-file names)
-// Code origin: original reconstruction from the pinned image listing; names as labelled below
+// Code origin: original reconstruction from the pinned image listing, except the inline helper named under Adapted bodies; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x9db950 SkyrimVM::ProcessEvent
 // CI hash: 0x9db950 ?ProcessEvent@SkyrimVM@@UEAA?AW4BSEventNotifyControl@@PEBUTESCombatEvent@@PEAV?$BSTEventSource@UTESCombatEvent@@@@@Z
-// Adapted bodies: none
+// Adapted bodies: SkyrimVM::SendAndRelayEvent, inline in SkyrimVM_9db370.h, treated as adapted from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/S/SkyrimVM.cpp, MIT.
 #include "SkyrimVM_9db950.h"
 
 #include "../bscore/AutoMemContext.h"
@@ -31,7 +31,7 @@ namespace
 // Tells an actor's scripts that its combat state changed; the target counts only when it is an actor.
 BSEventNotifyControl SkyrimVM::ProcessEvent(const TESCombatEvent* a_event, BSTEventSource<TESCombatEvent>*)
 {
-    static ScriptEventName eventName("OnCombatStateChanged");
+    static ScriptEventName eventName(g_eventName1991f80);
     AutoMemContext         context(kScriptContext);
 
     BSScript::IObjectHandlePolicy* const policy = impl->GetObjectHandlePolicy1();

@@ -4,8 +4,8 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004a0000_o2.cpp:23156 (similar body: TESObjectSTAT::TESObjectSTAT, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
 // ConcreteFormFactory<TESObjectSTAT, 34>, TESObject, TESBoundObject, TESModelTextureSwap, TESObjectSTAT: EXE_RTTI COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ConcreteFormFactory<TESObjectSTAT, 34>::CreateImpl: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; the CrashLogger PDB (59818@2026.10.24) calls this address TESObjectSTAT::Create, and the image has it in the second slot of the factory
-// TESObjectSTAT::operator new, a_size, a_rhs, TESBoundObject::unk20, TESModelTextureSwap::unk08, kStaticFormType, TESObjectSTATData::unk04, TESObjectSTATData::unk11, TESObjectSTATData::unk14: GUESS(low)
-// TESObjectSTATData, ::TESObjectSTATData, ::materialThresholdAngle, ::materialObj, ::flags, BGSMaterialObject, TESObjectSTAT::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectSTAT::operator new, a_size, a_rhs, TESBoundObject::unk20, TESModelTextureSwap::unk08, kStaticFormType, TESObjectSTATData::TESObjectSTATData, TESObjectSTATData::unk04, TESObjectSTATData::unk11, TESObjectSTATData::unk14: GUESS(low)
+// TESObjectSTATData, ::materialThresholdAngle, ::materialObj, ::flags, BGSMaterialObject, TESObjectSTAT::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); that header has flags four bytes wide, here one byte and three unknown ones
 // Partial declarations for this unit: other units of these classes still keep their own.
 #pragma once
 

@@ -15,8 +15,8 @@ BGSEquipSlot::EquipSource BGSEquipSlot::Function1536e0() const
     if (this == BGSDefaultObjectManager::GetDefaultObject(BGSDefaultObjectManager::kRightHandEquip)) {
         return kRight;
     }
-    if (this == BGSDefaultObjectManager::GetDefaultObject(BGSDefaultObjectManager::kEquipSlot22)) {
-        return kThird;
+    if (this == BGSDefaultObjectManager::GetDefaultObject(BGSDefaultObjectManager::kVoiceEquip)) {
+        return kVoice;
     }
     return parentSlots.size != 0 ? GetParent(0)->Function1536e0() : kOther;
 }

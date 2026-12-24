@@ -2,14 +2,14 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
-// 0x5d4520 IsSpellTypeTargetFunctor::operator()
-// CI hash: 0x5d4520 ??RIsSpellTypeTargetFunctor@@UEAA?AW4ForEachResult@BSContainer@@PEAVActiveEffect@@@Z
+// 0x5d4520 IsSpellTypeTargetFunctor::Accept
+// CI hash: 0x5d4520 ?Accept@IsSpellTypeTargetFunctor@@UEAA?AW4ForEachResult@BSContainer@@PEAVActiveEffect@@@Z
 // Adapted bodies: none
 #include "IsSpellTypeTargetFunctor_5d4520.h"
 
 namespace
 {
-const std::uint32_t kInactiveBit = 18;
+const std::uint32_t kDispelledBit = 18;
 
 inline bool TestBit(std::uint32_t a_flags, std::uint32_t a_bit)
 {
@@ -17,9 +17,9 @@ inline bool TestBit(std::uint32_t a_flags, std::uint32_t a_bit)
 }
 }
 
-// Remembers whether this effect is active and its spell has the wanted type, and stops the search when it is.
-BSContainer::ForEachResult IsSpellTypeTargetFunctor::operator()(ActiveEffect* a_effect)
+// Remembers whether the spell of this effect has the wanted type and the effect is not dispelled, and stops the search when both hold.
+BSContainer::ForEachResult IsSpellTypeTargetFunctor::Accept(ActiveEffect* a_effect)
 {
-    found = a_effect && a_effect->spell && a_effect->spell->GetSpellType() == spellType && !TestBit(a_effect->flags, kInactiveBit);
+    found = a_effect && a_effect->spell && a_effect->spell->GetSpellType() == spellType && !TestBit(a_effect->flags, kDispelledBit);
     return found ? BSContainer::ForEachResult::kStop : BSContainer::ForEachResult::kContinue;
 }

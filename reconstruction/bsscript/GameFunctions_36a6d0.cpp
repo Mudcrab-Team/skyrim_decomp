@@ -20,7 +20,7 @@ bool GameFunctions::DismountActor(const SCRIPT_PARAMETER* a_paramInfo, ScriptDat
             if (!TestBit(rider->boolFlags, Actor::kIsAMountBit)) {
                 ExtraDataList&  list = rider->extraList;
                 BSReadLockGuard guard(list.lock);
-                riding = list.Function1573e0(kInteraction);
+                riding = list.Function1573e0(static_cast<std::uint32_t>(ExtraDataType::kInteraction));
             }
             if (riding) {
                 dismounted = rider->Dismount();

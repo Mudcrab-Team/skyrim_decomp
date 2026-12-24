@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // BSTaskletManager, BSWin32TaskletManager: EXE_RTTI CRASHLOGGER_PDB(59818@2026.10.24)
-// BSTaskletManager::~BSTaskletManager, ::unk08, BSWin32TaskletManager::criticalSection, ::unk4B0, ::unk28, ::unkA8, ::handle, object, section: GUESS(low)
+// BSTaskletManager::~BSTaskletManager, ::unk08, BSWin32TaskletManager::criticalSection, ::unk20, ::unkA8, ::unk4B0, ::handle, object, section: GUESS(low)
 // _RTL_CRITICAL_SECTION, ::DebugInfo, ::LockCount, ::RecursionCount, ::OwningThread, ::LockSemaphore, ::SpinCount, DeleteCriticalSection, CloseHandle: the Windows API
 // Partial declarations for this unit: other units of these classes still keep their own.
 #pragma once

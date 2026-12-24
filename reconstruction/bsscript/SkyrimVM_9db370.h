@@ -2,14 +2,17 @@
 // Code origin: original reconstruction from the pinned image listing, except the inline helper named under Adapted bodies; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: SkyrimVM::SendAndRelayEvent, treated as adapted from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/S/SkyrimVM.cpp, MIT.
-// SkyrimVM, BSScript, SkyrimScript, IFreezeQuery, IStackCallbackSaveInterface, StatsEvent, BSTEventSource, every TES event type and PositionPlayerEvent, IFunctionArguments, ZeroFunctionArguments, ActorLocationChangeArguments: EXE_RTTI
+// SkyrimVM, BSScript, SkyrimScript, IFreezeQuery, IStackCallbackSaveInterface, StatsEvent, BSTEventSource, IFunctionArguments, ZeroFunctionArguments, ActorLocationChangeArguments: EXE_RTTI
+// TESActivateEvent, TESActiveEffectApplyRemoveEvent, TESCellFullyLoadedEvent, TESContainerChangedEvent, TESDeathEvent, TESDestructionStageChangedEvent, TESEnterBleedoutEvent, TESEquipEvent, TESFormDeleteEvent, TESFurnitureEvent, TESGrabReleaseEvent, TESHitEvent, TESInitScriptEvent, TESLoadGameEvent, TESLockChangedEvent, TESMagicEffectApplyEvent, TESMagicWardHitEvent, TESMoveAttachDetachEvent, TESObjectLoadedEvent, TESObjectREFRTranslationEvent, TESOpenCloseEvent, TESPackageEvent, TESPerkEntryRunEvent, TESQuestInitEvent, TESQuestStageEvent, TESResetEvent, TESResolveNPCTemplatesEvent, TESSceneEvent, TESSceneActionEvent, TESScenePhaseEvent, TESSellEvent, TESSleepStartEvent, TESSleepStopEvent, TESSpellCastEvent, TESTopicInfoEvent, TESTrackedStatsEvent, TESTrapHitEvent, TESTriggerEvent, TESTriggerEnterEvent, TESTriggerLeaveEvent, TESUniqueIDChangeEvent, TESSwitchRaceCompleteEvent, TESAmiiboTouchEvent, TESAmiiboForcedStopDetectionEvent, TESPlayerBowShotEvent, TESFastTravelEndEvent, PositionPlayerEvent, TESActorLocationChangeEvent, TESBookReadEvent, TESCellAttachDetachEvent, TESCombatEvent: EXE_RTTI
 // SkyrimVM::ProcessEvent, a_event, a_eventSource: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // IVirtualMachine, ::SendEvent, ::GetObjectHandlePolicy1, IObjectHandlePolicy, ::HandleIsType, ::IsHandleObjectAvailable, ::EmptyHandle, ::GetHandleForObject, a_typeID, a_handle, a_srcData, VMHandle, VMTypeID, IFunctionArguments::operator(), HandlePolicy: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESActorLocationChangeEvent::actor, ::oldLoc, ::newLoc, TESCellAttachDetachEvent::reference, ::attached, TESCombatEvent::actor, ::targetActor, ::newState, BGSLocation: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SkyrimVM::impl, ::handlePolicy, SkyrimVM::RelayEvent: CRASHLOGGER_PDB(59818@2026.10.24)
 // HandlePolicy::GetHandleForInventoryID: SYMBOLS(tesv-2013-map); as in HandlePolicy_9ba460.h
 // SkyrimVM::SendAndRelayEvent, ISendEventFilter, a_eventName, a_args: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ArgumentList, a_filter, TESBookReadEvent::reference, ::containerID, ::uniqueID, T, BSTEventSource::unk00, kScriptContext, ScriptEventName, ReportMissingEventName, a_name, HandlePolicy::Function9ba4a0, a_uniqueID, a_containerID, HandlePolicy::unk08, every Slot name, unk and pad member, eventName, context, actor, policy, typeID, handle, arguments, vm, ActorLocationChangeArguments::oldLocation, ::newLocation, a_oldLoc, a_newLoc, a_vm, a_output: GUESS(low)
+// IVirtualMachine::Slot01, ::Slot02, ::Slot03, ::Slot04, ::Slot05, ::Slot06, ::Slot07, ::Slot08, ::Slot09, ::Slot0A, ::Slot0B, ::Slot0C, ::Slot0D, ::Slot0E, ::Slot0F, ::Slot10, ::Slot11, ::Slot12, ::Slot13, ::Slot14, ::Slot15, ::Slot16, ::Slot17, ::Slot18, ::Slot19, ::Slot1A, ::Slot1B, ::Slot1C, ::Slot1D, ::Slot1E, ::Slot1F, ::Slot20, ::Slot21, ::Slot22, ::Slot23, ::Slot25, ::Slot26, ::Slot27, ::Slot28, ::Slot29, ::Slot2A, ::Slot2B, ::Slot2C: GUESS(low); placeholders for slots not used here
+// ArgumentList, a_filter, TESBookReadEvent::reference, ::containerID, ::uniqueID, T, BSTEventSource::unk00, kScriptContext, ScriptEventName, ReportMissingEventName, a_name, HandlePolicy::Function9ba4a0, a_uniqueID, a_containerID, HandlePolicy::unk08, SkyrimVM::unk0218, eventName, context, actor, policy, typeID, handle, arguments, vm, ActorLocationChangeArguments::oldLocation, ::newLocation, a_oldLoc, a_newLoc, a_vm, a_output: GUESS(low)
+// g_eventName1991f40: GUESS(low); text of the image, not copied here
 // Partial declarations for this unit: other units of these classes still keep their own.
 #pragma once
 
@@ -237,6 +240,9 @@ namespace SkyrimScript
 
 // The allocation context the script machine works under.
 constexpr std::uint32_t kScriptContext = 0x14;
+
+// The name of the script event.
+extern const char g_eventName1991f40[];
 
 class SkyrimVM :
     public BSScript::IFreezeQuery,

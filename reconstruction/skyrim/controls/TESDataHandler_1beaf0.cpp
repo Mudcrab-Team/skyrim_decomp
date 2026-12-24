@@ -17,7 +17,7 @@ const std::uint32_t kFileCacheSize = 0x4000;
 void TESDataHandler::DuplicateCheckedFiles()
 {
     AutoMemContext context(kFileContext);
-    for (BSSimpleList<TESFile*>* node = &files; node && (node->next || node->item); node = node->next) {
+    for (BSSimpleList<TESFile*>* node = &files; node && !node->Empty(); node = node->next) {
         TESFile* const file = node->item;
         if (file->IsChecked()) {
             file->Duplicate(kFileCacheSize);

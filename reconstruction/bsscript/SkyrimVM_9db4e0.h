@@ -3,6 +3,10 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SkyrimVM::ProcessEvent, a_event: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // eventName, context, uniqueID, handle, vm, arguments, reference, typeID: GUESS(low)
+// g_eventName1991f54: GUESS(low); text of the image, not copied here
 #pragma once
 
 #include "SkyrimVM_9db370.h"
+
+// The name of the script event.
+extern const char g_eventName1991f54[];

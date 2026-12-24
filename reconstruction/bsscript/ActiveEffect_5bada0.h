@@ -10,7 +10,8 @@
 // ActiveEffect::spell, ::effect, ::duration, ::magnitude, ::flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // kDisease, kAbility, kEnchantment, kIngredient, kAddiction, kConstantEffect: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // kNoDurationNoMagnitude, kNoMagnitudeBit, kPowerAffectsMagnitudeBit, kPowerAffectsDurationBit: GUESS(low); constants for the community flags of like names, their values as the image tests them
-// ActiveEffect::Function5bcbc0, ActiveEffect::unk08, ::unk50, ::unk80, kActiveBit12, TestBit, a_flags, a_bit, type, baseFlags, strength, sign, scaled: GUESS(low)
+// kDualBit: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the bit number of ActiveEffect::Flag::kDual
+// ActiveEffect::Function5bcbc0, ActiveEffect::unk08, ::unk50, ::unk80, TestBit, a_flags, a_bit, type, baseFlags, strength, sign, scaled: GUESS(low)
 // Partial declarations for this unit: other units of these classes still keep their own.
 #pragma once
 

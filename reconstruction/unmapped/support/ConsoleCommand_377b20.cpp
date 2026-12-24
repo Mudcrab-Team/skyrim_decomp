@@ -17,7 +17,7 @@ bool ConsoleCommand::CloseFile(const SCRIPT_PARAMETER* a_paramInfo, ScriptData* 
         return false;
     }
     if (name[0]) {
-        if (TESFile* file = g_dataHandler219ded8->FindModByFileName_14016D1B0(name)) {
+        if (TESFile* file = g_dataHandler219ded8->FindModByFileName(name)) {
             g_dataHandler219ded8->Function1c2290(true);
             file->CloseTES(false);
             g_dataHandler219ded8->Function1c2290(false);

@@ -4,8 +4,9 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 (similar body: TestBit, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
 // IsSpellTypeTargetFunctor: EXE_RTTI; the image has it in the second slot of this table; the CrashLogger PDB (59818@2026.10.24) calls it Visit
 // MagicTarget, MagicTarget::ForEachActiveEffectVisitor, BSContainer, BSContainer::ForEachResult, ::kStop, ::kContinue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// MagicTarget::ForEachActiveEffectVisitor::operator(), a_effect: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) GUESS(low)
-// IsSpellTypeTargetFunctor::spellType, ::found, kInactiveBit, TestBit, a_flags, a_bit: GUESS(low)
+// MagicTarget::ForEachActiveEffectVisitor::Accept, IsSpellTypeTargetFunctor::Accept, a_effect: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// kDispelledBit: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the bit number of ActiveEffect::Flag::kDispelled
+// IsSpellTypeTargetFunctor::spellType, ::found, TestBit, a_flags, a_bit: GUESS(low)
 // Partial declarations for this unit: other units of these classes still keep their own.
 #pragma once
 
@@ -31,15 +32,15 @@ public:
     {
     public:
         virtual ~ForEachActiveEffectVisitor();                                          // 00
-        virtual BSContainer::ForEachResult operator()(ActiveEffect* a_effect) = 0;  // 01
+        virtual BSContainer::ForEachResult Accept(ActiveEffect* a_effect) = 0;  // 01
     };
 };
 
-// Looks for an active effect whose spell is of one type.
+// Looks for an effect that is not dispelled and whose spell is of one type.
 class IsSpellTypeTargetFunctor : public MagicTarget::ForEachActiveEffectVisitor
 {
 public:
-    BSContainer::ForEachResult operator()(ActiveEffect* a_effect) override;  // 01
+    BSContainer::ForEachResult Accept(ActiveEffect* a_effect) override;  // 01
 
     MagicSystem::SpellType spellType;  // 08
     bool found;                        // 0C

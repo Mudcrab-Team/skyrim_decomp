@@ -7,7 +7,7 @@
 // Adapted bodies: none
 #include "NiParticleMeshes_f15e40.h"
 
-// Sets the update flags of the object and of its particle mesh with transform updates on, and marks both as not rigid.
+// Sets the update flags of the object and of its particle mesh with transform updates on. The mesh is marked as not rigid, and the caller is told the same about the object.
 void NiParticleMeshes::SetSelectiveUpdateFlags(bool& a_selectiveUpdate, bool, bool& a_rigid)
 {
     BSGeometry::SetSelectiveUpdateFlags(a_selectiveUpdate, true, a_rigid);
