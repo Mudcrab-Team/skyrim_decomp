@@ -4633,7 +4633,8 @@ def compact_origin(origin):
     """The origin findings with repeats (one helper in several units) once and the trivial ones (one-statement
     accessors) as one line of counts per source."""
     trivial = [x for x in origin if '(trivial, same as community' in x]
-    kept = [x for x in dict.fromkeys(origin) if x not in set(trivial)]
+    listed = set(trivial)
+    kept = [x for x in dict.fromkeys(origin) if x not in listed]
     if not trivial:
         return kept
     sources = Counter(x.partition(' ~ ')[2].partition(' ')[0] for x in trivial)
