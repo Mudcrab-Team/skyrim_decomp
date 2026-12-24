@@ -1,10 +1,11 @@
 // Source exposure: mixed (community library source: DirectXTex at 8fe9c87, MIT, also through D3DX_BC7.h, labelled there; momusdigital/f4_decomp@ac7151ed read to find the library revision; DirectXTex at 6157187, 598feda, e4e6c6c, 6323465 and b610af4 (all Ms-PL) read to see what the game's copy lacks; the pinned image listing).
 // SPDX-License-Identifier: MIT (DirectXTex, Copyright (c) Microsoft Corporation; full text: licenses/DirectXTex.txt)
-// Code origin: adapted from DirectXTex/BC6HBC7.cpp; debug checks are left out, and the helpers that are not compared here are marked inline. D3DX_BC7::MapColors, D3DX_BC7::OptimizeEndPoints, D3DX_BC7::RoughMSE and OptimizeRGBA are declared and not reconstructed here. For the reserved mode Decode calls FillWithErrorColors, as it does for its other errors; 8fe9c87 clears the block there. b610af4 (Ms-PL) is the change between the two and was read to date the game's copy.
+// Code origin: adapted from DirectXTex/BC6HBC7.cpp; debug checks are left out, and the helpers that are not compared here are marked inline. D3DX_BC7::MapColors and D3DX_BC7::OptimizeEndPoints are declared and not reconstructed here. For the reserved mode Decode calls FillWithErrorColors, as it does for its other errors; 8fe9c87 clears the block there. b610af4 (Ms-PL) is the change between the two and was read to date the game's copy.
 // Recipe: reconstruction/recipes/o2-fpfast-noeh.json
-// Adapted bodies: DirectX::D3DX_BC7::Decode, DirectX::D3DX_BC7::PerturbOne, DirectX::D3DX_BC7::Exhaustive, DirectX::D3DX_BC7::OptimizeOne, DirectX::D3DX_BC7::AssignIndices, DirectX::D3DX_BC7::Refine, DirectX::D3DX_BC7::EmitBlock, ComputeError, OptimizeRGB, DirectXTex/BC6HBC7.cpp at 8fe9c87, MIT
+// Adapted bodies: DirectX::D3DX_BC7::Decode, DirectX::D3DX_BC7::PerturbOne, DirectX::D3DX_BC7::Exhaustive, DirectX::D3DX_BC7::OptimizeOne, DirectX::D3DX_BC7::AssignIndices, DirectX::D3DX_BC7::Refine, DirectX::D3DX_BC7::RoughMSE, DirectX::D3DX_BC7::EmitBlock, ComputeError, OptimizeRGB, OptimizeRGBA, DirectXTex/BC6HBC7.cpp at 8fe9c87, MIT
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141d50000_e_o2.cpp:267 holds the same library text as D3DX_BC7::Decode, D3DX_BC7::Unquantize; the text here is from DirectXTex
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141d60000_1_f2.cpp:121 holds the same library text as D3DX_BC7::Refine, D3DX_BC7::Quantize; the text here is from DirectXTex
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141d60000_1_o2.cpp:123 holds the same library text as D3DX_BC7::RoughMSE; the text here is from DirectXTex
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141d60000_0_o2.cpp:373 holds the same library text as D3DX_BC7::EmitBlock; the text here is from DirectXTex
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141d60000_2_f2.cpp:38 holds the same library text as OptimizeRGB; the text here is from DirectXTex
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141d60000_4_f2.cpp:39 holds the same library text as ComputeError; the text here is from DirectXTex
@@ -22,10 +23,14 @@
 // CI hash: 0x10412d0 ?AssignIndices@D3DX_BC7@DirectX@@AEBAXPEBUEncodeParams@12@_K1QEAULDREndPntPair@2@QEA_K3QEAM@Z
 // 0x1042be0 DirectX::D3DX_BC7::Refine
 // CI hash: 0x1042be0 ?Refine@D3DX_BC7@DirectX@@AEAAMPEBUEncodeParams@12@_K11@Z
+// 0x10431e0 DirectX::D3DX_BC7::RoughMSE
+// CI hash: 0x10431e0 ?RoughMSE@D3DX_BC7@DirectX@@CAMPEAUEncodeParams@12@_K1@Z
 // 0x1044190 DirectX::ComputeError
 // 0x1044bf0 DirectX::OptimizeRGB
+// 0x1046050 DirectX::OptimizeRGBA
 // CI hash: 0x1044190 ?ComputeError@DirectX@@YAMAEBVLDRColorA@1@QEBV21@EEPEA_K2@Z
 // CI hash: 0x1044bf0 ?OptimizeRGB@DirectX@@YAMQEBVHDRColorA@1@PEAV21@1_K2PEB_K@Z
+// CI hash: 0x1046050 ?OptimizeRGBA@DirectX@@YAMQEBVHDRColorA@1@PEAV21@1_K2PEB_K@Z
 #define NDEBUG
 #include "D3DX_BC7.h"
 
@@ -278,6 +283,104 @@ float D3DX_BC7::Refine(const EncodeParams* pEP, std::size_t uShape, std::size_t 
         EmitBlock(pEP, uShape, uRotation, uIndexMode, aOrgEndPts, aOrgIdx, aOrgIdx2);
         return fOrgTotErr;
     }
+}
+
+// Estimates the error of one shape and leaves its rough end points in pEP.
+float D3DX_BC7::RoughMSE(EncodeParams* pEP, std::size_t uShape, std::size_t uIndexMode)
+{
+    LDREndPntPair* aEndPts = pEP->aEndPts[uShape];
+
+    const std::uint8_t uPartitions = ms_aInfo[pEP->uMode].uPartitions;
+    const std::uint8_t uIndexPrec = uIndexMode ? ms_aInfo[pEP->uMode].uIndexPrec2 : ms_aInfo[pEP->uMode].uIndexPrec;
+    const std::uint8_t uIndexPrec2 = uIndexMode ? ms_aInfo[pEP->uMode].uIndexPrec : ms_aInfo[pEP->uMode].uIndexPrec2;
+    const std::uint8_t uNumIndices = 1 << uIndexPrec;
+    const std::uint8_t uNumIndices2 = 1 << uIndexPrec2;
+    std::size_t auPixIdx[NUM_PIXELS_PER_BLOCK];
+    LDRColorA aPalette[BC7_MAX_REGIONS][BC7_MAX_INDICES];
+
+    for(std::size_t p = 0; p <= uPartitions; p++)
+    {
+        std::size_t np = 0;
+        for(std::size_t i = 0; i < NUM_PIXELS_PER_BLOCK; i++)
+        {
+            if (g_aPartitionTable[uPartitions][uShape][i] == p)
+            {
+                auPixIdx[np++] = i;
+            }
+        }
+
+        // handle simple cases
+        if(np == 1)
+        {
+            aEndPts[p].A = pEP->aLDRPixels[auPixIdx[0]];
+            aEndPts[p].B = pEP->aLDRPixels[auPixIdx[0]];
+            continue;
+        }
+        else if(np == 2)
+        {
+            aEndPts[p].A = pEP->aLDRPixels[auPixIdx[0]];
+            aEndPts[p].B = pEP->aLDRPixels[auPixIdx[1]];
+            continue;
+        }
+
+        if(uIndexPrec2 == 0)
+        {
+            HDRColorA epA, epB;
+            OptimizeRGBA(pEP->aHDRPixels, &epA, &epB, 4, np, auPixIdx);
+            epA.Clamp(0.0f, 1.0f);
+            epB.Clamp(0.0f, 1.0f);
+            epA *= 255.0f;
+            epB *= 255.0f;
+            aEndPts[p].A = epA.ToLDRColorA();
+            aEndPts[p].B = epB.ToLDRColorA();
+        }
+        else
+        {
+            std::uint8_t uMinAlpha = 255, uMaxAlpha = 0;
+            for(std::size_t i = 0; i < NUM_PIXELS_PER_BLOCK; ++i)
+            {
+                uMinAlpha = std::min<std::uint8_t>(uMinAlpha, pEP->aLDRPixels[auPixIdx[i]].a);
+                uMaxAlpha = std::max<std::uint8_t>(uMaxAlpha, pEP->aLDRPixels[auPixIdx[i]].a);
+            }
+
+            HDRColorA epA, epB;
+            OptimizeRGB(pEP->aHDRPixels, &epA, &epB, 4, np, auPixIdx);
+            epA.Clamp(0.0f, 1.0f);
+            epB.Clamp(0.0f, 1.0f);
+            epA *= 255.0f;
+            epB *= 255.0f;
+            aEndPts[p].A = epA.ToLDRColorA();
+            aEndPts[p].B = epB.ToLDRColorA();
+            aEndPts[p].A.a = uMinAlpha;
+            aEndPts[p].B.a = uMaxAlpha;
+        }
+    }
+
+    if(uIndexPrec2 == 0)
+    {
+        for(std::size_t p = 0; p <= uPartitions; p++)
+            for(std::size_t i = 0; i < uNumIndices; i++)
+                LDRColorA::Interpolate(aEndPts[p].A, aEndPts[p].B, i, i, uIndexPrec, uIndexPrec, aPalette[p][i]);
+    }
+    else
+    {
+        for(std::size_t p = 0; p <= uPartitions; p++)
+        {
+            for(std::size_t i = 0; i < uNumIndices; i++)
+                LDRColorA::InterpolateRGB(aEndPts[p].A, aEndPts[p].B, i, uIndexPrec, aPalette[p][i]);
+            for(std::size_t i = 0; i < uNumIndices2; i++)
+                LDRColorA::InterpolateA(aEndPts[p].A, aEndPts[p].B, i, uIndexPrec2, aPalette[p][i]);
+        }
+    }
+
+    float fTotalErr = 0;
+    for(std::size_t i = 0; i < NUM_PIXELS_PER_BLOCK; i++)
+    {
+        std::uint8_t uRegion = g_aPartitionTable[uPartitions][uShape][i];
+        fTotalErr += ComputeError(pEP->aLDRPixels[i], aPalette[uRegion], uIndexPrec, uIndexPrec2);
+    }
+
+    return fTotalErr;
 }
 
 // Writes mode, shape, end points and indices into the block.
@@ -546,6 +649,170 @@ float OptimizeRGB(const HDRColorA* const pPoints,
 
     pX->r = X.r; pX->g = X.g; pX->b = X.b;
     pY->r = Y.r; pY->g = Y.g; pY->b = Y.b;
+    return fError;
+}
+
+// Fits two end colours to the chosen pixels over all four channels.
+float OptimizeRGBA(const HDRColorA* const pPoints,
+                          HDRColorA* pX, HDRColorA* pY,
+                          std::size_t cSteps, std::size_t cPixels, const std::size_t* pIndex)
+{
+    float fError = FLT_MAX;
+    const float *pC = (3 == cSteps) ? pC3 : pC4;
+    const float *pD = (3 == cSteps) ? pD3 : pD4;
+
+    // Find Min and Max points, as starting point
+    HDRColorA X(1.0f, 1.0f, 1.0f, 1.0f);
+    HDRColorA Y(0.0f, 0.0f, 0.0f, 0.0f);
+
+    for(std::size_t iPoint = 0; iPoint < cPixels; iPoint++)
+    {
+        if(pPoints[pIndex[iPoint]].r < X.r) X.r = pPoints[pIndex[iPoint]].r;
+        if(pPoints[pIndex[iPoint]].g < X.g) X.g = pPoints[pIndex[iPoint]].g;
+        if(pPoints[pIndex[iPoint]].b < X.b) X.b = pPoints[pIndex[iPoint]].b;
+        if(pPoints[pIndex[iPoint]].a < X.a) X.a = pPoints[pIndex[iPoint]].a;
+        if(pPoints[pIndex[iPoint]].r > Y.r) Y.r = pPoints[pIndex[iPoint]].r;
+        if(pPoints[pIndex[iPoint]].g > Y.g) Y.g = pPoints[pIndex[iPoint]].g;
+        if(pPoints[pIndex[iPoint]].b > Y.b) Y.b = pPoints[pIndex[iPoint]].b;
+        if(pPoints[pIndex[iPoint]].a > Y.a) Y.a = pPoints[pIndex[iPoint]].a;
+    }
+
+    // Diagonal axis
+    HDRColorA AB = Y - X;
+    float fAB = AB * AB;
+
+    // Single color block.. no need to root-find
+    if(fAB < FLT_MIN)
+    {
+        *pX = X;
+        *pY = Y;
+        return 0.0f;
+    }
+
+    // Try all four axis directions, to determine which diagonal best fits data
+    float fABInv = 1.0f / fAB;
+    HDRColorA Dir = AB * fABInv;
+    HDRColorA Mid = (X + Y) * 0.5f;
+
+    float fDir[8];
+    fDir[0] = fDir[1] = fDir[2] = fDir[3] = fDir[4] = fDir[5] = fDir[6] = fDir[7] = 0.0f;
+
+    for(std::size_t iPoint = 0; iPoint < cPixels; iPoint++)
+    {
+        HDRColorA Pt;
+        Pt.r = (pPoints[pIndex[iPoint]].r - Mid.r) * Dir.r;
+        Pt.g = (pPoints[pIndex[iPoint]].g - Mid.g) * Dir.g;
+        Pt.b = (pPoints[pIndex[iPoint]].b - Mid.b) * Dir.b;
+        Pt.a = (pPoints[pIndex[iPoint]].a - Mid.a) * Dir.a;
+
+        float f;
+        f = Pt.r + Pt.g + Pt.b + Pt.a; fDir[0] += f * f;
+        f = Pt.r + Pt.g + Pt.b - Pt.a; fDir[1] += f * f;
+        f = Pt.r + Pt.g - Pt.b + Pt.a; fDir[2] += f * f;
+        f = Pt.r + Pt.g - Pt.b - Pt.a; fDir[3] += f * f;
+        f = Pt.r - Pt.g + Pt.b + Pt.a; fDir[4] += f * f;
+        f = Pt.r - Pt.g + Pt.b - Pt.a; fDir[5] += f * f;
+        f = Pt.r - Pt.g - Pt.b + Pt.a; fDir[6] += f * f;
+        f = Pt.r - Pt.g - Pt.b - Pt.a; fDir[7] += f * f;
+    }
+
+    float fDirMax = fDir[0];
+    std::size_t  iDirMax = 0;
+
+    for(std::size_t iDir = 1; iDir < 8; iDir++)
+    {
+        if(fDir[iDir] > fDirMax)
+        {
+            fDirMax = fDir[iDir];
+            iDirMax = iDir;
+        }
+    }
+
+    if(iDirMax & 4) std::swap(X.g, Y.g);
+    if(iDirMax & 2) std::swap(X.b, Y.b);
+    if(iDirMax & 1) std::swap(X.a, Y.a);
+
+    // Two color block.. no need to root-find
+    if(fAB < 1.0f / 4096.0f)
+    {
+        *pX = X;
+        *pY = Y;
+        return 0.0f;
+    }
+
+    // Use Newton's Method to find local minima of sum-of-squares error.
+    float fSteps = (float) (cSteps - 1);
+
+    for(std::size_t iIteration = 0; iIteration < 8 && fError > 0.0f; iIteration++)
+    {
+        // Calculate new steps
+        HDRColorA pSteps[BC7_MAX_INDICES];
+
+        // RULE-EXCEPTION: R17, nothing reads lX and lY. They are the library's own text (DirectXTex/BC6HBC7.cpp:914 to 916 at
+        // 8fe9c87), and without them the function does not match.
+        LDRColorA lX, lY;
+        lX = (X * 255.0f).ToLDRColorA();
+        lY = (Y * 255.0f).ToLDRColorA();
+
+        for(std::size_t iStep = 0; iStep < cSteps; iStep++)
+        {
+            pSteps[iStep] = X * pC[iStep] + Y * pD[iStep];
+        }
+
+        // Calculate color direction
+        Dir = Y - X;
+        float fLen = Dir * Dir;
+        if(fLen < (1.0f / 4096.0f))
+            break;
+
+        float fScale = fSteps / fLen;
+        Dir *= fScale;
+
+        // Evaluate function, and derivatives
+        float d2X = 0.0f, d2Y = 0.0f;
+        HDRColorA dX(0.0f, 0.0f, 0.0f, 0.0f), dY(0.0f, 0.0f, 0.0f, 0.0f);
+
+        for(std::size_t iPoint = 0; iPoint < cPixels; ++iPoint)
+        {
+            float fDot = (pPoints[pIndex[iPoint]] - X) * Dir;
+            std::size_t iStep;
+            if(fDot <= 0.0f)
+                iStep = 0;
+            if(fDot >= fSteps)
+                iStep = cSteps - 1;
+            else
+                iStep = std::size_t(fDot + 0.5f);
+
+            HDRColorA Diff = pSteps[iStep] - pPoints[pIndex[iPoint]];
+            float fC = pC[iStep] * (1.0f / 8.0f);
+            float fD = pD[iStep] * (1.0f / 8.0f);
+
+            d2X  += fC * pC[iStep];
+            dX += Diff * fC;
+
+            d2Y  += fD * pD[iStep];
+            dY += Diff * fD;
+        }
+
+        // Move endpoints
+        if(d2X > 0.0f)
+        {
+            float f = -1.0f / d2X;
+            X += dX * f;
+        }
+
+        if(d2Y > 0.0f)
+        {
+            float f = -1.0f / d2Y;
+            Y += dY * f;
+        }
+
+        if((dX * dX < fEpsilon) && (dY * dY < fEpsilon))
+            break;
+    }
+
+    *pX = X;
+    *pY = Y;
     return fError;
 }
 

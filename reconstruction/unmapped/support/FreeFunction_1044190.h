@@ -24,5 +24,5 @@ float OptimizeRGB(const HDRColorA* const pPoints, HDRColorA* pX, HDRColorA* pY,
                   std::size_t cSteps, std::size_t cPixels, const std::size_t* pIndex);  // compared: 0x1044bf0
 // Fits two end colours to the chosen pixels over all four channels.
 float OptimizeRGBA(const HDRColorA* const pPoints, HDRColorA* pX, HDRColorA* pY,
-                   std::size_t cSteps, std::size_t cPixels, const std::size_t* pIndex);  // declared only, not reconstructed here
+                   std::size_t cSteps, std::size_t cPixels, const std::size_t* pIndex);  // compared: 0x1046050
 }  // namespace DirectX
