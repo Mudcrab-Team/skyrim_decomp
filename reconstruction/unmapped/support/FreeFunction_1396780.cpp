@@ -1,12 +1,13 @@
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original; written from the pinned image listing
+// Source exposure: binary-analysis
+// Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // 0x1396780 Function1396780
 // Adapted bodies: none
+// Function1396780, StateFlags_1396780, flag_48, flag_49: GUESS(low) STANDIN
 #include "FreeFunction_1396780.h"
 
-// guess: reports true when the flag at 0x49 is set and the flag at 0x48 is clear.
-bool Function1396780(const Owner1396780* a_self)
+// Returns true when flag_49 is set and flag_48 is clear.
+bool Function1396780(const StateFlags_1396780* a_state)
 {
-    return a_self->unk49 != 0 && a_self->unk48 == 0;
+    return a_state->flag_49 != 0u && a_state->flag_48 == 0u;
 }
