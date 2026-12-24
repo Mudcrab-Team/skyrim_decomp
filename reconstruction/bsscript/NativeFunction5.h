@@ -1,6 +1,7 @@
 // Source exposure: mixed (the pinned image listing and its RTTI; community declarations in NativeFunctionBase.h).
 // Code origin: reconstruction written from the pinned image listing, on the community declarations in NativeFunctionBase.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1413a0000_9_o2.cpp:303 resembles NativeFunction5::MarshallAndDispatch (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // NativeFunction5: EXE_RTTI
 // NativeFunctionBase::MarshallAndDispatch: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Stub, stub, CallNative: GUESS(low); the community class names the member _stub
