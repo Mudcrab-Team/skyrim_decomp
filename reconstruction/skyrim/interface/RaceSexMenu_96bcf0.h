@@ -1,11 +1,12 @@
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Source exposure: mixed (community declarations; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; placeholder names
 // RaceSexMenu_96bcf0, RaceSexMenu_96bcf0::RefreshPlayerBody, player, holder, manager: STANDIN GUESS(low); the owner is not identified and the body never reads it
-// Player_96bcf0, Player_96bcf0::GetActorBase_69dcd0, Player_96bcf0::DoReset3D_739a40, Player_96bcf0::unk00, Player_96bcf0::animationHolder, Player_96bcf0::unk40, Player_96bcf0::process, g_player_3230778, a_updateWeight: STANDIN GUESS(low)
-// Process_96bcf0, Process_96bcf0::SetLevel_724600, Process_96bcf0::Update3DModel_6f6720, a_level, a_actor: STANDIN GUESS(low)
-// ActorBase_96bcf0, ActorBase_96bcf0::vslot01 to vslot09, ActorBase_96bcf0::AddChange, a_changeFlags, kChangeFlag_96bcf0: STANDIN GUESS(low)
-// AnimationHolder_96bcf0, AnimationHolder_96bcf0::vslot00, AnimationHolder_96bcf0::vslot01, AnimationHolder_96bcf0::GetAnimationGraphManager, a_out: STANDIN GUESS(low)
+// GetActorBase_69dcd0, DoReset3D_739a40, a_updateWeight, Update3DModel_6f6720, a_actor, AddChange, a_changeFlags, GetAnimationGraphManager, a_out: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the names there, without the addresses
+// Player_96bcf0, Player_96bcf0::unk00, Player_96bcf0::animationHolder, Player_96bcf0::unk40, Player_96bcf0::process, g_player_3230778: STANDIN GUESS(low)
+// Process_96bcf0, Process_96bcf0::SetLevel_724600, a_level: STANDIN GUESS(low)
+// ActorBase_96bcf0, ActorBase_96bcf0::vslot01 to vslot09, kChangeFlag_96bcf0: STANDIN GUESS(low)
+// AnimationHolder_96bcf0, AnimationHolder_96bcf0::vslot00, AnimationHolder_96bcf0::vslot01: STANDIN GUESS(low)
 // AnimationGraphManager_96bcf0, AnimationGraphManager_96bcf0::VisitGraphs_9723f0, GraphVisitor_96bcf0, GraphPointer_96bcf0, VisitGraph_972150, a_visitor, a_graph: STANDIN GUESS(low)
 // BSTSmartPointer, CountedObject: from bscore/BSTSmartPointer.h, labelled there
 #pragma once

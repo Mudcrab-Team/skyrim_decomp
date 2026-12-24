@@ -1,7 +1,8 @@
-// SPDX-License-Identifier: CC0-1.0
-// Source exposure: binary-analysis (the pinned image listing only).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Source exposure: mixed (community headers; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; placeholder names.
-// ObjectInterface_cf59b0, GetDisplayMatrix, MovieRoot_cf59b0, Matrix_cf59b0, m, Character_cf59b0, unk00, matrix, ResolveCharacter_d37030, g_unk_20cce10, movieRoot, data, result, source, character: GUESS(low) STANDIN
+// GetDisplayMatrix: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ObjectInterface_cf59b0, MovieRoot_cf59b0, Matrix_cf59b0, m, Character_cf59b0, unk00, matrix, ResolveCharacter_d37030, g_unk_20cce10, movieRoot, data, result, source, character: GUESS(low) STANDIN
 #pragma once
 
 #include <cstdint>

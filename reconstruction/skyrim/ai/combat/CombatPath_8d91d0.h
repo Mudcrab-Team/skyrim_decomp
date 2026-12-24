@@ -1,9 +1,10 @@
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Source exposure: mixed (community declarations; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; placeholder names
 // CombatPath_8d91d0, CombatPath_8d91d0::Stop, CombatPath_8d91d0::GetOwner, CombatPath_8d91d0::actorHandle, CombatPath_8d91d0::state, CombatPath_8d91d0::kFirstActive, CombatPath_8d91d0::kLastActive, CombatPath_8d91d0::kStopped, actor: STANDIN GUESS(low); a partial view of the path object, slot 05 is the first slot after the CombatObject ones
 // PathOwner_8d91d0, PathOwner_8d91d0::unk00, PathOwner_8d91d0::speedSource, SpeedSource_8d91d0, SpeedSource_8d91d0::vslot00 to vslot02, SpeedSource_8d91d0::GetSpeed: STANDIN GUESS(low)
-// Actor_8d91d0, ActorBase_8d91d0, ActorBase_8d91d0::unk08, Actor_8d91d0::StopMoving_6a6050, Actor_8d91d0::GetMovementController_6a51b0, MovementController_8d91d0, MovementController_8d91d0::vslot00 to vslot09, MovementController_8d91d0::Reset, a_speed, a_flag: STANDIN GUESS(low)
+// StopMoving_6a6050: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); there StopMoving
+// Actor_8d91d0, ActorBase_8d91d0, ActorBase_8d91d0::unk08, Actor_8d91d0::GetMovementController_6a51b0, MovementController_8d91d0, MovementController_8d91d0::vslot00 to vslot09, MovementController_8d91d0::Reset, a_speed, a_flag: STANDIN GUESS(low)
 // HandleManager18ff80: from skyrim_shared/saveload/HandleManager18ff80_442be0.h, labelled there
 // CombatObject: from skyrim/ai/combat/CombatObject.h, labelled there
 // BSPointerHandleLookup, BSPointerHandleSmartPointer, NiPointer, BSPointerHandle, BSHandleRefObject: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there

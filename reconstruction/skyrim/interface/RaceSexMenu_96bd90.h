@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Source exposure: mixed (community declarations; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; placeholder names
 // RaceSexMenu_96bd90, RaceSexMenu_96bd90::RefreshPlayerProcess, player, holder, manager, kProcessLevel_96bd90: STANDIN GUESS(low); the owner is not identified and the body never reads it

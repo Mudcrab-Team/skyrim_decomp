@@ -28,7 +28,8 @@ struct Handle_cf6f90
     bool IsPinned() const { return (flags >> kPinnedBit) & 1; }
     bool IsRegistered() const { return (flags >> kRegisteredBit) & 1; }
 
-    // Marks the handle as unregistered; only a pinned one keeps its slot word.
+    // Marks the handle as unregistered; only a pinned one, which
+    // Unregister never passes, keeps its slot word.
     void ForgetSlot()
     {
         flags &= ~(1u << kRegisteredBit);

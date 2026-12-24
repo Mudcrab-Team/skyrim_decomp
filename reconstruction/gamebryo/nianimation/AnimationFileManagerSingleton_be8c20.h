@@ -2,7 +2,7 @@
 // Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; placeholder names.
 // AnimationFileManagerSingleton: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
-// RemoveAnimation, LoadedAnimation_be8c20, Release_bebc80, AnimationQueue_be8c20, QueueEntry_be8c20, Remove, Remove_beab90, AnimationArray_be8c20, unk00, queued, entries, data, capacity, unk0C, size, queue, activeAnimation, animations, animation, found, loaded, current: GUESS(low) STANDIN
+// RemoveAnimation, LoadedAnimation_be8c20, Release_bebc80, AnimationQueue_be8c20, QueueEntry_be8c20, Remove, Remove_beab90, AnimationArray_be8c20, unk00, unk60, entries, data, capacity, unk0C, size, queue, activeAnimation, animations, animation, found, loaded, current: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>
@@ -11,7 +11,7 @@
 struct LoadedAnimation_be8c20
 {
     std::uint8_t unk00[0x60];  // 00
-    bool queued;               // 60
+    bool unk60;                // 60
 };
 
 void Release_bebc80(LoadedAnimation_be8c20* animation);

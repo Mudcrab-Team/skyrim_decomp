@@ -4,13 +4,13 @@
 // SaveStorageWrapper_63a530::WriteFile: CRASHLOGGER_PDB(59818@2026.10.24)
 // SaveStorageWrapper_63a530, Reserve_2fec00, unk00, memory, useMemory, unk19, file: GUESS(low) STANDIN
 // SaveMemory_63a530, Append, a_data, a_size, start, capacity, cursor, SaveFile_63a530, unk00, written, unk0C, write, a_file, a_arg4, a_arg5: GUESS(low) STANDIN
-// memcpy_s, a_dest, a_destSize, a_src, a_count: the C runtime function, declared here so that it stays a call
+// memcpy_s, a_dest, a_destSize, a_src, a_count: the C runtime function
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-// The C runtime's bounded copy, called out of line.
+// The C runtime's bounded copy; an external function here.
 extern "C" int memcpy_s(void* a_dest, std::size_t a_destSize, const void* a_src, std::size_t a_count);
 
 // An in-memory save buffer.

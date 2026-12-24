@@ -6,7 +6,8 @@
 // Adapted bodies: WriteOffsetDelta_112e590 from momusdigital/f3_decomp@f5bac1b5, CC0-1.0
 #include "FreeFunction_112e590.h"
 
-// Write the distance from the writer position back to the target, using the narrowest width that holds it.
+// Write how far the writer is past the target, if it is, with the operation for the narrowest width.
+// The largest value of a width already takes the next wider operation.
 void WriteOffsetDelta_112e590(MoppAssembler_112e590* assembler, int target)
 {
     MoppWriter_112e590* writer = assembler->writer;
