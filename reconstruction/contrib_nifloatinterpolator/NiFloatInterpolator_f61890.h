@@ -1,10 +1,10 @@
 // Source exposure: mixed (CrashLogger PDB names; community declarations; the pinned image listing; through NiStream_19e930.h, NiInterpolator.h and NiKeyBasedInterpolator.h, community declarations; through NiFloatKey_f6eb80.h, community declarations, CrashLogger PDB names, sibling sources and symbol-file names; through NiStreamValue.h, community declarations and CrashLogger PDB names; through NiPointer.h, community declarations and sibling sources)
-// Code origin: original; written from the pinned image listing, except the body named under Adapted bodies; names as labelled below.
+// Code origin: original; written from the pinned image listing, except the bodies named under Adapted bodies; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: NiFloatData::GetAnim, treated as adapted from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiFloatData.cpp:21, MIT.
+// Adapted bodies: NiFloatData::GetAnim, treated as adapted from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiFloatData.cpp:21, MIT; NiFloatData::IncRefCount and NiFloatData::DecRefCount, treated as adapted from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiRefObject.cpp, MIT.
 // NiFloatInterpolator, NiFloatInterpolator::Collapse, NiFloatData, floatValue, floatData, lastIndex, numKeys, keys, type, keySize: CRASHLOGGER_PDB(59818@2026.10.24)
 // kLinear, kStep, NiFloatData::KeyAt, a_numKeys, a_type, a_keySize, a_keys, a_index, count, g_unsetFloat1a5590c, collapse, i, value: GUESS(low); the name of the constant is the one gamebryo/nimain/NiQuatTransform.h uses
-// IncRefCount, DecRefCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiFloatData::IncRefCount, ::DecRefCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); there in NiRefObject
 // NiFloatData::GetAnim: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Partial declarations for this unit: other units of these classes still keep their own (open R1 work).
 #pragma once

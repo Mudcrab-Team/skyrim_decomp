@@ -11,8 +11,9 @@
 #include <cstddef>
 #include <cstdint>
 
-struct NiPoint3
+class NiPoint3
 {
+public:
     NiPoint3& operator=(const NiPoint3& a_rhs)
     {
         x = a_rhs.x;

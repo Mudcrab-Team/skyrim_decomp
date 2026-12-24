@@ -1,7 +1,7 @@
-// Source exposure: mixed (community declarations; the pinned image listing; through BSEventNotifyControl.h, BSReadWriteLock.h, BSTEventSink.h and TESObjectREFR_36a570.h, community declarations; through BSFixedString.h, community declarations and Address Library names; through SkyrimVM_9db370.h, community declarations, CrashLogger PDB names and symbol-file names)
+// Source exposure: mixed (community declarations; the pinned image listing; through BSEventNotifyControl.h, BSReadWriteLock.h and BSTEventSink.h, community declarations; through BSFixedString.h, community declarations and Address Library names; through SkyrimVM_9db370.h, community declarations, CrashLogger PDB names and symbol-file names; through TESObjectREFR_36a570.h, community declarations and CrashLogger PDB names)
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// SkyrimVM::ProcessEvent, a_event: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// SkyrimVM::ProcessEvent, a_event: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared there in BSTEventSink
 // eventName, context, uniqueID, handle, vm, arguments, reference, typeID: GUESS(low)
 // g_eventName1991f54: GUESS(low); text of the image, not copied here
 #pragma once

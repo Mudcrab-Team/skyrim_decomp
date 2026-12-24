@@ -2,7 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CrossHairPickData: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSTSingletonExplicit, T, singleton: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) GUESS(low); which singleton base the class has is a guess
+// BSTSingletonExplicit, T: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); that the class has this singleton base is a guess
+// BSTSingletonExplicit::~BSTSingletonExplicit, ::singleton: GUESS(low)
 // CrossHairPickData::unk00, CrossHairPickData::unk28: GUESS(low)
 // kCameraContext, memContext: GUESS(low)
 // Partial declarations for this unit: other units of these classes still keep their own.
@@ -16,9 +17,8 @@
 
 // The base of a class with one instance; the pointer to it is cleared when the instance goes.
 template <class T>
-class BSTSingletonExplicit
+struct BSTSingletonExplicit
 {
-public:
     ~BSTSingletonExplicit() { singleton = nullptr; }
 
     static T* singleton;

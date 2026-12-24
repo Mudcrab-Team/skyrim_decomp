@@ -6,12 +6,12 @@
 // ActiveEffect::AdjustForPerks, ::OnAdd, ::OnRemove, ::GetVisualsTarget, ::Update, ::EvaluateConditions, ::IsCausingHealthDamage, ::SetLocation, ::SaveGame, ::LoadGame, ::FinishLoadGame, ::Revert, ::Compare: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActiveEffect::HandleEvent, ::SwitchAttachedRoot, ::HandleQueuedStart, ::ShouldDispelOnDeath, ::GetAllowMultipleCastingSourceStacking, ::ClearTargetImpl, ::~ActiveEffect, ::Start, ::Finish, ::CanFinish, ::CheckCustomSkillUseConditions, ::GetCustomSkillUseMagnitudeMultiplier: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor, BGSLoadFormBuffer, BGSSaveFormBuffer, BSFixedString, MagicTarget, NiNode, NiPoint3, TESObjectREFR, a_caster, a_target, a_delta, a_forceUpdate, a_location, a_buf, a_otherEffect, a_eventName, a_root, a_attachRoot, a_mult: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ActiveEffect::SetEffectiveness, a_effectiveness, a_checkEffect: CRASHLOGGER_PDB(59818@2026.10.24)
+// ActiveEffect::SetEffectiveness: CRASHLOGGER_PDB(59818@2026.10.24)
 // ActiveEffect::spell, ::effect, ::duration, ::magnitude, ::flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // kDisease, kAbility, kEnchantment, kIngredient, kAddiction, kConstantEffect: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // kNoDurationNoMagnitude, kNoMagnitudeBit, kPowerAffectsMagnitudeBit, kPowerAffectsDurationBit: GUESS(low); constants for the community flags of like names, their values as the image tests them
-// kDualBit: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the bit number of ActiveEffect::Flag::kDual
-// ActiveEffect::Function5bcbc0, ActiveEffect::unk08, ::unk50, ::unk80, TestBit, a_flags, a_bit, type, baseFlags, strength, sign, scaled: GUESS(low)
+// kDualBit: GUESS(low); the bit number of the community flag ActiveEffect::Flag::kDual
+// ActiveEffect::Function5bcbc0, a_effectiveness, a_checkEffect, ActiveEffect::unk08, ::unk50, ::unk80, TestBit, a_flags, a_bit, type, baseFlags, strength, sign, scaled: GUESS(low)
 // Partial declarations for this unit: other units of these classes still keep their own.
 #pragma once
 
@@ -23,7 +23,7 @@
 
 class MagicTarget;
 class NiNode;
-struct NiPoint3;
+class NiPoint3;
 
 class ActiveEffect
 {

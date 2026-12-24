@@ -2,7 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSStoryManagerTreeForm, BGSStoryManagerNodeBase, BGSStoryManagerBranchNode: EXE_RTTI COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESCondition, ::~TESCondition, ::head, BGSStoryManagerTreeForm::QChildCount, ::GetChild, ::QConditions, ::AcceptVisitor, ::lastVisitorID, ::unk24: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESCondition, ::~TESCondition, ::head, BGSStoryManagerTreeForm::QChildCount, ::GetChild, ::QConditions, ::AcceptVisitor, ::lastVisitorID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BGSStoryManagerTreeForm::unk24: GUESS(low)
 // BGSStoryManagerNodeBase::Flags, Flags::nodeFlags, Flags::questFags, BGSStoryManagerNodeBase::~BGSStoryManagerNodeBase, ::InitializeData, ::ClearData, ::QConditions, ::parent, ::previousSibling, ::maxQuests, ::flags, ::conditions: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSStoryManagerBranchNode::~BGSStoryManagerBranchNode, ::InitItemImpl, ::QChildCount, ::GetChild, ::AcceptVisitor, ::children, a_idx, a_visitor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Partial declarations for this unit: other units of these classes still keep their own.
@@ -23,7 +24,7 @@ public:
     void* head;  // 00
 };
 
-// Its destructor is the implicit one.
+// Its destructor is the implicit one. The node classes declare only some of their overrides here.
 class BGSStoryManagerTreeForm : public TESForm
 {
 public:

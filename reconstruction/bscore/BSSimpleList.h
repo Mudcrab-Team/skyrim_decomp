@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSSimpleList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSSimpleList::~BSSimpleList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSSimpleList::Empty, ::item, ::next, T: GUESS(low)
+// BSSimpleList::item, ::next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); there in the nested Node
+// BSSimpleList::Empty, T: GUESS(low)
 #pragma once
 
 // A singly linked list whose first node is the list itself.

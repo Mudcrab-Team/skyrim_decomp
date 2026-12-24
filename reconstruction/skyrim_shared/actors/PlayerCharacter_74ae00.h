@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // PlayerCharacter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSSpinLockGuard: GUESS(low) STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the class and origin that the merged unit of 0x199fa0 gives; no source ties the name to that address
-// PlayerCharacter::Function74ae00, ::unk000, ::lock, ::unk3F0, ::unk5A8, PlayerPart5A8, PlayerPart5A8::Function76ac30, a_arg1, a_arg2, a_lock, held, guard: GUESS(low); the owner is a guess, the argument types are not known
+// PlayerCharacter::Function74ae00, ::unk000, ::lock, ::unk3F0, ::unk5A8, PlayerPart5A8, PlayerPart5A8::Function76ac30, a_arg1, a_arg2, a_lock, guard: GUESS(low); the owner is a guess, the argument types are not known
+// BSSpinLockGuard::_lock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a reference there
 // PlayerPart5A8: GUESS(low) STANDIN; a part of the player whose class is not known
 // Partial declarations for this unit: other units of these classes still keep their own.
 #pragma once
@@ -21,13 +22,13 @@ public:
     explicit BSSpinLockGuard(BSSpinLock& a_lock) noexcept;
     ~BSSpinLockGuard()
     {
-        if (held) {
-            held->Unlock();
+        if (_lock) {
+            _lock->Unlock();
         }
     }
 
 private:
-    BSSpinLock* held;  // 00
+    BSSpinLock* _lock;  // 00
 };
 static_assert(sizeof(BSSpinLockGuard) == 0x8, "BSSpinLockGuard size");
 

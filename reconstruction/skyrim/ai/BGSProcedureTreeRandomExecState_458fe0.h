@@ -12,6 +12,7 @@
 
 #include "bscore/BSTArray.h"
 
+// Partly declared: only the destructor of its virtual functions.
 class IProcedureTreeExecState
 {
 public:

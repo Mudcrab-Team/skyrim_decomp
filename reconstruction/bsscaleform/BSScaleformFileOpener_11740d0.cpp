@@ -1,4 +1,4 @@
-// Source exposure: mixed (the executable's run-time type information; community declarations; the pinned image listing; through AutoMemContext.h, sibling sources and symbol-file names)
+// Source exposure: mixed (the executable's run-time type information; CrashLogger PDB names; community declarations; Address Library names; the pinned image listing; through AutoMemContext.h, sibling sources and symbol-file names)
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
@@ -15,8 +15,9 @@ namespace
     constexpr std::uint32_t kFileOpenerContext = 0x47;
 }
 
-GFile* BSScaleformFileOpener::OpenFile(const char* a_url, std::int32_t a_flags, std::int32_t a_mode)
+// Opens the file without a log.
+GFile* BSScaleformFileOpener::OpenFile(const char* a_path, std::int32_t a_openFlags, std::int32_t a_access)
 {
     AutoMemContext context(kFileOpenerContext);
-    return OpenFileEx(a_url, nullptr, a_flags, a_mode);
+    return OpenFileEx(a_path, nullptr, a_openFlags, a_access);
 }

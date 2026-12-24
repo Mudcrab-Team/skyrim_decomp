@@ -1,14 +1,14 @@
-// Source exposure: mixed (CrashLogger PDB names; community declarations; the sibling source named below; the pinned image listing; through BSReadWriteLock.h, ConsoleLog_90f1b0.h and TESObjectREFR_36a570.h, community declarations; through Script_343d00.h, community declarations and CrashLogger PDB names)
+// Source exposure: mixed (CrashLogger PDB names; community declarations; the sibling source named below; the pinned image listing; through BSReadWriteLock.h and ConsoleLog_90f1b0.h, community declarations; through Script_343d00.h and TESObjectREFR_36a570.h, community declarations and CrashLogger PDB names)
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x36a570 GameFunctions::MountActor
-// CI hash: 0x36a570 ?MountActor@GameFunctions@@SA_NPEBUSCRIPT_PARAMETER@@PEAVScriptData@@PEAVTESObjectREFR@@2PEAVScript@@PEAVScriptLocals@@AEANAEAI@Z
+// CI hash: 0x36a570 ?MountActor@GameFunctions@@SA_NPEBUSCRIPT_PARAMETER@@PEAUScriptData@SCRIPT_FUNCTION@@PEAVTESObjectREFR@@2PEAVScript@@PEAVScriptLocals@@AEANAEAI@Z
 // Adapted bodies: none
 #include "GameFunctions_36a570.h"
 
 // Puts the calling actor on the target actor when the target is a mount; true when nothing was tried.
-bool GameFunctions::MountActor(const SCRIPT_PARAMETER* a_paramInfo, ScriptData* a_scriptData, TESObjectREFR* a_thisObj, TESObjectREFR* a_containingObj,
+bool GameFunctions::MountActor(const SCRIPT_PARAMETER* a_paramInfo, SCRIPT_FUNCTION::ScriptData* a_scriptData, TESObjectREFR* a_thisObj, TESObjectREFR* a_containingObj,
                     Script* a_scriptObj, ScriptLocals* a_locals, double&, std::uint32_t& a_opcodeOffsetPtr)
 {
     bool           mounted = true;

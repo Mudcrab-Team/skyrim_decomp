@@ -16,9 +16,8 @@ public:
 };
 static_assert(offsetof(EffectSetting, flags) == 0x68, "EffectSetting::flags offset");
 
-class Effect
+struct Effect
 {
-public:
     bool Function1489c0();
 
     std::uint8_t unk00[0x10];   // 00

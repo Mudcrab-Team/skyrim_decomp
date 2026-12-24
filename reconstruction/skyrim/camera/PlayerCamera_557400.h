@@ -1,7 +1,7 @@
 // Source exposure: mixed (CrashLogger PDB names; the pinned image listing; through AutoMemContext.h, sibling sources and symbol-file names; through NiPointer.h, community declarations and sibling sources)
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// PlayerCamera, PlayerCamera::Unk120: CRASHLOGGER_PDB(59818@2026.10.24)
+// PlayerCamera, PlayerCamera::Unk120: CRASHLOGGER_PDB(59818@2026.10.24); there Unk120 is not nested, here it is by guess
 // Unk120::unk00, Unk120::unk08, kCameraContext, memContext: GUESS(low)
 // Partial declarations for this unit: other units of these classes still keep their own.
 #pragma once

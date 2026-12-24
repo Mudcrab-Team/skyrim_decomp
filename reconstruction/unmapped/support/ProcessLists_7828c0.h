@@ -3,8 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ProcessLists: EXE_RTTI COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ProcessLists::GetCrimeByIndex: CRASHLOGGER_PDB(59818@2026.10.24)
-// Crime: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ProcessLists::crimes, a_type, a_index, ProcessLists::kCrimeTypeCount: GUESS(low); the image does not check the type here
+// Crime, ProcessLists::globalCrimes: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// a_type, a_index, ProcessLists::kCrimeTypeCount: GUESS(low); the image does not check the type here
 // ProcessLists::unk000, index, node: GUESS(low)
 // Partial declarations for this unit: other units of these classes still keep their own.
 #pragma once
@@ -14,7 +14,7 @@
 #include <cstddef>
 #include <cstdint>
 
-class Crime;
+struct Crime;
 
 class ProcessLists
 {
@@ -24,7 +24,7 @@ public:
     // The nth crime of one type, or null.
     Crime* GetCrimeByIndex(std::int32_t a_type, std::uint16_t a_index) const;
 
-    std::uint8_t unk000[0xB0];                       // 000
-    BSSimpleList<Crime*>* crimes[kCrimeTypeCount];  // 0B0
+    std::uint8_t unk000[0xB0];                            // 000
+    BSSimpleList<Crime*>* globalCrimes[kCrimeTypeCount];  // 0B0
 };
-static_assert(offsetof(ProcessLists, crimes) == 0xB0, "ProcessLists::crimes offset");
+static_assert(offsetof(ProcessLists, globalCrimes) == 0xB0, "ProcessLists::globalCrimes offset");

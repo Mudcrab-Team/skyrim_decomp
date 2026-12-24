@@ -24,6 +24,7 @@ static_assert(sizeof(_RTL_CRITICAL_SECTION) == 0x28, "critical section size");
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* object);
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(_RTL_CRITICAL_SECTION* section);
 
+// Partly declared: only the destructor of its virtual functions.
 class BSTaskletManager
 {
 public:

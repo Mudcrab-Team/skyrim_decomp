@@ -12,13 +12,13 @@ namespace
 const std::uint32_t kFileContext = 0x64;
 }
 
-// Gives every loaded record file a read buffer of the size asked for.
+// Gives every master file a read buffer of the size asked for.
 void TESDataHandler::AllocateBufferforMasters(std::uint32_t a_size)
 {
     AutoMemContext context(kFileContext);
     for (BSSimpleList<TESFile*>* node = &files; node && node->item; node = node->next) {
         TESFile* const file = node->item;
-        if (file->IsRecordFileLoaded()) {
+        if (file->IsESM()) {
             file->SetBufferSize(a_size);
         }
     }

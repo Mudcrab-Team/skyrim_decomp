@@ -5,7 +5,7 @@
 // InventoryChanges, IItemChangeVisitor, IItemChangeVisitor::~IItemChangeVisitor, ::Visit, ::ShouldVisit, ::Unk_03, InventoryEntryData, TESBoundObject, a_entryData, a_object, a_arg2, a_arg3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
-#include <cstdint>
+#include "bscore/ForEachResult.h"
 
 class InventoryEntryData;
 class TESBoundObject;
@@ -16,9 +16,9 @@ public:
     class IItemChangeVisitor
     {
     public:
-        virtual ~IItemChangeVisitor() {}                                                            // 00
-        virtual std::uint32_t Visit(InventoryEntryData* a_entryData) = 0;                           // 01
-        virtual bool ShouldVisit(InventoryEntryData* a_entryData, TESBoundObject* a_object);        // 02
-        virtual std::uint32_t Unk_03(InventoryEntryData* a_entryData, void* a_arg2, bool* a_arg3);  // 03
+        virtual ~IItemChangeVisitor() {}                                                                         // 00
+        virtual BSContainer::ForEachResult Visit(InventoryEntryData* a_entryData) = 0;                           // 01
+        virtual bool ShouldVisit(InventoryEntryData* a_entryData, TESBoundObject* a_object);                     // 02
+        virtual BSContainer::ForEachResult Unk_03(InventoryEntryData* a_entryData, void* a_arg2, bool* a_arg3);  // 03
     };
 };

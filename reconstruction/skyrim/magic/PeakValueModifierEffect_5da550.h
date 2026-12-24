@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ValueModifierEffect, PeakValueModifierEffect: EXE_RTTI COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ValueModifierEffect::SetActorValue, ::ShouldModifyOnStart, ::ModifyOnStart, ::ShouldModifyOnUpdate, ::actorValue, ::value, ActorValue, a_actorValue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// PeakValueModifierEffect::unk98: GUESS(low)
+// PeakValueModifierEffect::next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a smart pointer there
 // Partial declarations for this unit: other units of these classes still keep their own.
 #pragma once
 
@@ -12,6 +12,7 @@
 
 #include "bsscript/ActiveEffect_5bada0.h"
 
+// Partly declared: the overrides and the slots after 1C are left out.
 class ValueModifierEffect : public ActiveEffect
 {
 public:
@@ -31,6 +32,6 @@ public:
     PeakValueModifierEffect();
     ~PeakValueModifierEffect() override { Function5bcbc0(); }  // 13
 
-    std::uint64_t unk98;  // 98
+    ActiveEffect* next;  // 98
 };
 static_assert(sizeof(PeakValueModifierEffect) == 0xA0, "PeakValueModifierEffect size");

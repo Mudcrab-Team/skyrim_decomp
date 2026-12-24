@@ -15,7 +15,6 @@
 #include "gamebryo/nimain/NiNode_ee1330.h"
 #include "skyrim_shared/extradata/BSExtraData_185420.h"
 
-
 // Only the scene object part is needed here.
 class BSLines : public NiAVObject
 {

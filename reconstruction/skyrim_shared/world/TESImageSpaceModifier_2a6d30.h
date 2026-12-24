@@ -4,7 +4,9 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesimagespacemodifier.cpp:886 (similar body: TESImageSpaceModifier::~TESImageSpaceModifier, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
 // TESImageSpaceModifier: EXE_RTTI COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESImageSpaceModifier::ClearData, ::formEditorID, BSString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESImageSpaceModifier::unk20, ::pairs, ::ptr268, ::ptr270, ::ptr278, ::ptr280, ::ptr288, ::ptr290, ::ptr298, ::ptr2A0, ::ptr2A8, ::ptr2B0, ::ptr2B8, ::ptr2C0, ::ptr2C8: GUESS(low); the names the merged ClearData unit uses
+// TESImageSpaceModifier::unk20, ::pairs: GUESS(low); the names the merged ClearData unit uses
+// TESImageSpaceModifier::blurRadius, ::doubleVisionStrength, ::tintColor, ::fadeColor, ::radialBlur, ::dof, ::motionBlurStrength: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); there with the derived interpolator types
+// TESImageSpaceModifier::RadialBlur, RadialBlur::strength, ::rampUp, ::start, ::rampDown, ::downStart, TESImageSpaceModifier::DOF, DOF::strength, ::distance, ::range: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSString::data, ::size, ::capacity, ::unk0C: GUESS(low); the split into two 16-bit members follows the community header
 // Partial declarations for this unit: other units of these classes still keep their own.
 #pragma once
@@ -31,25 +33,35 @@ static_assert(sizeof(BSString) == 0x10, "BSString size");
 class TESImageSpaceModifier : public TESForm
 {
 public:
+    struct RadialBlur
+    {
+        NiPointer<NiInterpolator> strength;   // 00
+        NiPointer<NiInterpolator> rampUp;     // 08
+        NiPointer<NiInterpolator> start;      // 10
+        NiPointer<NiInterpolator> rampDown;   // 18
+        NiPointer<NiInterpolator> downStart;  // 20
+    };
+
+    struct DOF
+    {
+        NiPointer<NiInterpolator> strength;  // 00
+        NiPointer<NiInterpolator> distance;  // 08
+        NiPointer<NiInterpolator> range;     // 10
+    };
+
     ~TESImageSpaceModifier() override;  // 00
     void ClearData() override;          // 05
 
-    std::uint8_t unk20[0xF8];                // 20
-    NiPointer<NiInterpolator> pairs[21][2];  // 118
-    NiPointer<NiInterpolator> ptr268;        // 268
-    NiPointer<NiInterpolator> ptr270;        // 270
-    NiPointer<NiInterpolator> ptr278;        // 278
-    NiPointer<NiInterpolator> ptr280;        // 280
-    NiPointer<NiInterpolator> ptr288;        // 288
-    NiPointer<NiInterpolator> ptr290;        // 290
-    NiPointer<NiInterpolator> ptr298;        // 298
-    NiPointer<NiInterpolator> ptr2A0;        // 2A0
-    NiPointer<NiInterpolator> ptr2A8;        // 2A8
-    NiPointer<NiInterpolator> ptr2B0;        // 2B0
-    NiPointer<NiInterpolator> ptr2B8;        // 2B8
-    NiPointer<NiInterpolator> ptr2C0;        // 2C0
-    NiPointer<NiInterpolator> ptr2C8;        // 2C8
-    BSString formEditorID;                   // 2D0
+    std::uint8_t unk20[0xF8];                        // 20
+    NiPointer<NiInterpolator> pairs[21][2];          // 118
+    NiPointer<NiInterpolator> blurRadius;            // 268
+    NiPointer<NiInterpolator> doubleVisionStrength;  // 270
+    NiPointer<NiInterpolator> tintColor;             // 278
+    NiPointer<NiInterpolator> fadeColor;             // 280
+    RadialBlur radialBlur;                           // 288
+    DOF dof;                                         // 2B0
+    NiPointer<NiInterpolator> motionBlurStrength;    // 2C8
+    BSString formEditorID;                           // 2D0
 };
 static_assert(offsetof(TESImageSpaceModifier, pairs) == 0x118, "TESImageSpaceModifier::pairs offset");
 static_assert(offsetof(TESImageSpaceModifier, formEditorID) == 0x2D0, "TESImageSpaceModifier::formEditorID offset");

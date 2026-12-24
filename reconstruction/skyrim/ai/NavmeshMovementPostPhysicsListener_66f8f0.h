@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpWorldPostSimulationListener, NavmeshMovementPostPhysicsListener: EXE_RTTI; the image has the second one in an unnamed namespace
-// hkpWorldPostSimulationListener::postSimulationCallback, ::inactiveEntityMovedCallback, hkpWorld, hkpEntity: CRASHLOGGER_PDB(59818@2026.10.24)
+// hkpWorldPostSimulationListener::postSimulationCallback, ::inactiveEntityMovedCallback, hkpWorld, hkpEntity: CRASHLOGGER_PDB(59818@2026.10.24); the second function name from its function table type
 // Container6bd730: GUESS(low) STANDIN; a container that empties itself when it goes, of a type not known
 // Container6bd730::Clear, ::unk00, ::count, a_release, a_world, a_entity, NavmeshMovementPostPhysicsListener::unk08, ::unk108: GUESS(low)
 // Partial declarations for this unit: other units of these classes still keep their own.

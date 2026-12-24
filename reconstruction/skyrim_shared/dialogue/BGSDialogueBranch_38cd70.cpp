@@ -12,6 +12,8 @@ namespace
 const FormType kQuestFormType = static_cast<FormType>(0x4D);
 const FormType kTopicFormType = static_cast<FormType>(0x4B);
 
+const std::uint32_t kInitializedBit = 3;
+
 inline bool TestBit(std::uint32_t a_word, std::uint32_t a_bit)
 {
     return ((a_word >> a_bit) & 1) != 0;
@@ -21,7 +23,7 @@ inline bool TestBit(std::uint32_t a_word, std::uint32_t a_bit)
 // Replaces the two stored form ids with the forms they name, and adds the branch to its quest.
 void BGSDialogueBranch::InitItemImpl()
 {
-    if (!TestBit(formFlags, 3)) {
+    if (!TestBit(formFlags, kInitializedBit)) {
         FormID id = static_cast<FormID>(reinterpret_cast<std::uintptr_t>(quest));
         AddCompileIndex(id, GetFile(-1));
         TESForm* form = LookupByID(id);

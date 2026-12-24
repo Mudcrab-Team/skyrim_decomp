@@ -1,15 +1,16 @@
-// Source exposure: mixed (the executable's run-time type information; CrashLogger PDB names; community declarations; names from the 2013 linker map; the pinned image listing; through BSEventNotifyControl.h, BSReadWriteLock.h, BSTEventSink.h and TESObjectREFR_36a570.h, community declarations; through BSFixedString.h, community declarations and Address Library names)
+// Source exposure: mixed (the executable's run-time type information; CrashLogger PDB names; community declarations; names from the 2013 linker map; the pinned image listing; through BSEventNotifyControl.h, BSReadWriteLock.h and BSTEventSink.h, community declarations; through BSFixedString.h, community declarations and Address Library names; through TESObjectREFR_36a570.h, community declarations and CrashLogger PDB names)
 // Code origin: original reconstruction from the pinned image listing, except the inline helper named under Adapted bodies; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: SkyrimVM::SendAndRelayEvent, treated as adapted from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/S/SkyrimVM.cpp, MIT.
 // SkyrimVM, BSScript, SkyrimScript, IFreezeQuery, IStackCallbackSaveInterface, StatsEvent, BSTEventSource, IFunctionArguments, ZeroFunctionArguments, ActorLocationChangeArguments: EXE_RTTI
 // TESActivateEvent, TESActiveEffectApplyRemoveEvent, TESCellFullyLoadedEvent, TESContainerChangedEvent, TESDeathEvent, TESDestructionStageChangedEvent, TESEnterBleedoutEvent, TESEquipEvent, TESFormDeleteEvent, TESFurnitureEvent, TESGrabReleaseEvent, TESHitEvent, TESInitScriptEvent, TESLoadGameEvent, TESLockChangedEvent, TESMagicEffectApplyEvent, TESMagicWardHitEvent, TESMoveAttachDetachEvent, TESObjectLoadedEvent, TESObjectREFRTranslationEvent, TESOpenCloseEvent, TESPackageEvent, TESPerkEntryRunEvent, TESQuestInitEvent, TESQuestStageEvent, TESResetEvent, TESResolveNPCTemplatesEvent, TESSceneEvent, TESSceneActionEvent, TESScenePhaseEvent, TESSellEvent, TESSleepStartEvent, TESSleepStopEvent, TESSpellCastEvent, TESTopicInfoEvent, TESTrackedStatsEvent, TESTrapHitEvent, TESTriggerEvent, TESTriggerEnterEvent, TESTriggerLeaveEvent, TESUniqueIDChangeEvent, TESSwitchRaceCompleteEvent, TESAmiiboTouchEvent, TESAmiiboForcedStopDetectionEvent, TESPlayerBowShotEvent, TESFastTravelEndEvent, PositionPlayerEvent, TESActorLocationChangeEvent, TESBookReadEvent, TESCellAttachDetachEvent, TESCombatEvent: EXE_RTTI
-// SkyrimVM::ProcessEvent, a_event, a_eventSource: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// SkyrimVM::ProcessEvent, a_event, a_eventSource: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared there in BSTEventSink
 // IVirtualMachine, ::SendEvent, ::GetObjectHandlePolicy1, IObjectHandlePolicy, ::HandleIsType, ::IsHandleObjectAvailable, ::EmptyHandle, ::GetHandleForObject, a_typeID, a_handle, a_srcData, VMHandle, VMTypeID, IFunctionArguments::operator(), HandlePolicy: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESActorLocationChangeEvent::actor, ::oldLoc, ::newLoc, TESCellAttachDetachEvent::reference, ::attached, TESCombatEvent::actor, ::targetActor, ::newState, BGSLocation: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SkyrimVM::impl, ::handlePolicy, SkyrimVM::RelayEvent: CRASHLOGGER_PDB(59818@2026.10.24)
 // HandlePolicy::GetHandleForInventoryID: SYMBOLS(tesv-2013-map); as in HandlePolicy_9ba460.h
-// SkyrimVM::SendAndRelayEvent, ISendEventFilter, a_eventName, a_args: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// SkyrimVM::SendAndRelayEvent, a_eventName, a_args: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// SkyrimVM::ISendEventFilter: EXE_RTTI COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // IVirtualMachine::Slot01, ::Slot02, ::Slot03, ::Slot04, ::Slot05, ::Slot06, ::Slot07, ::Slot08, ::Slot09, ::Slot0A, ::Slot0B, ::Slot0C, ::Slot0D, ::Slot0E, ::Slot0F, ::Slot10, ::Slot11, ::Slot12, ::Slot13, ::Slot14, ::Slot15, ::Slot16, ::Slot17, ::Slot18, ::Slot19, ::Slot1A, ::Slot1B, ::Slot1C, ::Slot1D, ::Slot1E, ::Slot1F, ::Slot20, ::Slot21, ::Slot22, ::Slot23, ::Slot25, ::Slot26, ::Slot27, ::Slot28, ::Slot29, ::Slot2A, ::Slot2B, ::Slot2C: GUESS(low); placeholders for slots not used here
 // ArgumentList, a_filter, TESBookReadEvent::reference, ::containerID, ::uniqueID, T, BSTEventSource::unk00, kScriptContext, ScriptEventName, ReportMissingEventName, a_name, HandlePolicy::Function9ba4a0, a_uniqueID, a_containerID, HandlePolicy::unk08, SkyrimVM::unk0218, eventName, context, actor, policy, typeID, handle, arguments, vm, ActorLocationChangeArguments::oldLocation, ::newLocation, a_oldLoc, a_newLoc, a_vm, a_output: GUESS(low)
 // g_eventName1991f40: GUESS(low); text of the image, not copied here
@@ -83,7 +84,8 @@ public:
 
 void ReportMissingEventName();
 
-// A script event name. For a literal the test for a missing name folds away.
+// A script event name. The test for a missing name is a guess taken over from the merged script event units: it folds away when
+// the text is an array.
 class ScriptEventName : public BSFixedString
 {
 public:
@@ -156,9 +158,9 @@ namespace BSScript
         bool operator()(ArgumentList& a_output) const override;
     };
 
-    class IObjectHandlePolicy
+    // Only the first five slots are declared; the community header has more.
+    struct IObjectHandlePolicy
     {
-    public:
         virtual ~IObjectHandlePolicy();                                                           // 00
         virtual bool     HandleIsType(VMTypeID a_typeID, VMHandle a_handle) const = 0;            // 01
         virtual bool     IsHandleObjectAvailable(VMHandle a_handle) const = 0;                    // 02
@@ -221,7 +223,6 @@ namespace BSScript
 namespace SkyrimScript
 {
     struct StatsEvent;
-    class ISendEventFilter;
 
     class HandlePolicy : public BSScript::IObjectHandlePolicy
     {
@@ -303,15 +304,17 @@ class SkyrimVM :
     public BSTEventSource<SkyrimScript::StatsEvent>
 {
 public:
+    struct ISendEventFilter;
+
     BSEventNotifyControl ProcessEvent(const TESActorLocationChangeEvent* a_event, BSTEventSource<TESActorLocationChangeEvent>* a_eventSource) override;
     BSEventNotifyControl ProcessEvent(const TESBookReadEvent* a_event, BSTEventSource<TESBookReadEvent>* a_eventSource) override;
     BSEventNotifyControl ProcessEvent(const TESCellAttachDetachEvent* a_event, BSTEventSource<TESCellAttachDetachEvent>* a_eventSource) override;
     BSEventNotifyControl ProcessEvent(const TESCombatEvent* a_event, BSTEventSource<TESCombatEvent>* a_eventSource) override;
 
-    void RelayEvent(BSScript::VMHandle a_handle, const BSFixedString& a_eventName, BSScript::IFunctionArguments* a_args, SkyrimScript::ISendEventFilter* a_filter);
+    void RelayEvent(BSScript::VMHandle a_handle, const BSFixedString& a_eventName, BSScript::IFunctionArguments* a_args, ISendEventFilter* a_filter);
 
     // Sends an event to the scripts of a handle, then to whatever registered for that handle.
-    void SendAndRelayEvent(BSScript::VMHandle a_handle, const BSFixedString& a_eventName, BSScript::IFunctionArguments* a_args, SkyrimScript::ISendEventFilter* a_filter)
+    void SendAndRelayEvent(BSScript::VMHandle a_handle, const BSFixedString& a_eventName, BSScript::IFunctionArguments* a_args, ISendEventFilter* a_filter)
     {
         impl->SendEvent(a_handle, a_eventName, a_args);
         RelayEvent(a_handle, a_eventName, a_args, a_filter);

@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESForm, TESObjectREFR, ExtraDataList, Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only what the compared functions use
 // FormType, ::ActorCharacter, TESForm::~TESForm, TESForm::formType, TESObjectREFR::extraList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ExtraDataList::Function1573e0, ::unk00, ::lock, a_extraType, TESObjectREFR::AsActor, ::Function6d1e90, TESForm::unk08, ::unk1B, TESObjectREFR::unk20, ::unk90: GUESS(low)
+// ExtraDataList::HasExtraData_Unsafe: CRASHLOGGER_PDB(59818@2026.10.24); there in BSExtraDataList
+// ExtraDataList::unk00, ::lock, a_extraType, TESObjectREFR::AsActor, ::Function6d1e90, TESForm::unk08, ::unk1B, TESObjectREFR::unk20, ::unk90: GUESS(low)
 #pragma once
 
 #include "../../bscore/BSReadWriteLock.h"
@@ -31,7 +32,7 @@ static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 class ExtraDataList
 {
 public:
-    bool Function1573e0(std::uint32_t a_extraType) const;
+    bool HasExtraData_Unsafe(std::uint32_t a_extraType) const;
 
     std::uint8_t    unk00[0x18];  // 00
     BSReadWriteLock lock;         // 18

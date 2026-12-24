@@ -1,7 +1,8 @@
 // Source exposure: mixed (the executable's run-time type information; community declarations; the pinned image listing; through BSTArray.h, community declarations)
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BGSStoryManagerTreeVisitor, BGSStoryManagerQuestFinder: EXE_RTTI COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BGSStoryManagerTreeVisitor: EXE_RTTI COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BGSStoryManagerQuestFinder: EXE_RTTI
 // BGSStoryManagerTreeVisitor::VisitControl, ::~BGSStoryManagerTreeVisitor, ::VisitBranchNode, ::VisitQuestNode, ::VisitQuest, ::Revert, ::timer, ::currentCursorDepth, ::lastQuestParent, ::cursorAncestry, ::queryID, a_node, a_quest: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSStoryManagerBranchNode, BGSStoryManagerQuestNode, BGSStoryManagerTreeForm, PeriodicUpdateTimer, TESQuest: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Table534f60, Table535020: GUESS(low) STANDIN; two hash tables of which only the release is needed

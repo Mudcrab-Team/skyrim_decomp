@@ -6,6 +6,7 @@
 // BGSDialogueBranch::AddCompileIndex, ::GetFile, ::LookupByID: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); members of TESForm there, declared on this class because the shared form header has none
 // BGSDialogueBranch::InitItemImpl, ::flags, ::quest, ::startingTopic, ::type, TESTopic: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSDialogueBranch::unk24, ::unk3C, ::SetFormFlag, a_id, a_file, a_idx, a_formID, a_set, kQuestFormType, kTopicFormType, TestBit, a_word, a_bit, id, form: GUESS(low)
+// kInitializedBit: GUESS(low); the bit number of the community flag TESForm::RecordFlags::kInitialized
 // Partial declarations for this unit: other units of these classes still keep their own.
 #pragma once
 

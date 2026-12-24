@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x153790 MagicSystem::CheckBoundItemEffects
-// CI hash: 0x153790 ?CheckBoundItemEffects@MagicSystem@@SA_NPEBVEffect@@0@Z
+// CI hash: 0x153790 ?CheckBoundItemEffects@MagicSystem@@SA_NPEBUEffect@@0@Z
 // Adapted bodies: none
 #include "MagicSystem_153790.h"
 
@@ -15,6 +15,7 @@ inline bool TestBit(std::uint32_t a_flags, std::uint32_t a_bit)
 }
 }
 
+// True when both effects are there and both have the flag.
 bool MagicSystem::CheckBoundItemEffects(const Effect* a_first, const Effect* a_second)
 {
     if (!a_first || !a_second) {

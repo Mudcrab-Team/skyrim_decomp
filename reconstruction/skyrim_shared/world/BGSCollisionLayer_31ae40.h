@@ -3,8 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSCollisionLayer, TESDescription: EXE_RTTI COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSCollisionLayer::~BGSCollisionLayer, ::collisionIdx, ::debugColor, ::flags, ::name, ::collidesWith: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESDescription::~TESDescription, ::InitializeDataComponent, ::ClearDataComponent, ::CopyComponent, ::fileOffset, a_rhs, BaseFormComponent::~BaseFormComponent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESDescription::unk0C, BGSCollisionLayer::unk3C: GUESS(low)
+// TESDescription::~TESDescription, ::InitializeDataComponent, ::ClearDataComponent, ::CopyComponent, ::fileOffset, ::descriptionText, BGSLocalizedStringDL, BGSLocalizedStringDL::id, a_rhs, BaseFormComponent::~BaseFormComponent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BGSCollisionLayer::unk3C: GUESS(low)
 // Partial declarations for this unit: other units of these classes still keep their own.
 #pragma once
 
@@ -18,6 +18,13 @@
 // Destroys inline here because the compared function contains it.
 inline BaseFormComponent::~BaseFormComponent() {}
 
+// The number of a text in the string tables.
+class BGSLocalizedStringDL
+{
+public:
+    std::uint32_t id;  // 0
+};
+
 class TESDescription : public BaseFormComponent
 {
 public:
@@ -26,8 +33,8 @@ public:
     void ClearDataComponent() override;                    // 02
     void CopyComponent(BaseFormComponent* a_rhs) override;  // 03
 
-    std::uint32_t fileOffset;  // 08
-    std::uint32_t unk0C;       // 0C
+    std::uint32_t fileOffset;              // 08
+    BGSLocalizedStringDL descriptionText;  // 0C
 };
 static_assert(sizeof(TESDescription) == 0x10, "TESDescription size");
 

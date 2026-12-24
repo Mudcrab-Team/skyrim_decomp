@@ -4,7 +4,8 @@
 // BGSFootstepEvent, BGSCombatImpactEvent, BGSCollisionSoundEvent, BGSImpactManager: EXE_RTTI COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTEventSink::~BSTEventSink, BGSImpactManager::ProcessEvent, a_event, a_eventSource: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // T, Event, BGSImpactManager::soundHistory, ::unk28, ::unk40: GUESS(low)
-// BSTList, CollisionSoundHistoryItem: CRASHLOGGER_PDB(59818@2026.10.24) SYMBOLS(tesv-2013-map); only the release of the list is needed here, and its merged unit has the body
+// CollisionSoundHistoryItem: SYMBOLS(tesv-2013-map)
+// BSTList: CRASHLOGGER_PDB(59818@2026.10.24) SYMBOLS(tesv-2013-map); only the release of the list is needed here, and its merged unit has the body
 // BSTList::unk00: GUESS(low)
 // Partial declarations for this unit: other units of these classes still keep their own.
 #pragma once

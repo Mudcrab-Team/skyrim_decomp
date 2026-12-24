@@ -9,13 +9,13 @@
 
 BGSEquipSlot::EquipSource BGSEquipSlot::Function1536e0() const
 {
-    if (this == BGSDefaultObjectManager::GetDefaultObject(BGSDefaultObjectManager::kLeftHandEquip)) {
+    if (this == BGSDefaultObjectManager::GetDefaultObject(DEFAULT_OBJECTS::kLeftHandEquip)) {
         return kLeft;
     }
-    if (this == BGSDefaultObjectManager::GetDefaultObject(BGSDefaultObjectManager::kRightHandEquip)) {
+    if (this == BGSDefaultObjectManager::GetDefaultObject(DEFAULT_OBJECTS::kRightHandEquip)) {
         return kRight;
     }
-    if (this == BGSDefaultObjectManager::GetDefaultObject(BGSDefaultObjectManager::kVoiceEquip)) {
+    if (this == BGSDefaultObjectManager::GetDefaultObject(DEFAULT_OBJECTS::kVoiceEquip)) {
         return kVoice;
     }
     return parentSlots.size != 0 ? GetParent(0)->Function1536e0() : kOther;

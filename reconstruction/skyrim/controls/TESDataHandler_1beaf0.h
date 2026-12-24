@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESDataHandler, TESFile, TESDataHandler::files: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESDataHandler::unk000, context, node, file: GUESS(low)
-// TESDataHandler::DuplicateCheckedFiles, ::AllocateBufferforMasters, TESFile::IsChecked, ::IsRecordFileLoaded, ::Duplicate, ::SetBufferSize, ::CloseTES: CRASHLOGGER_PDB(59818@2026.10.24)
+// TESDataHandler::DuplicateCheckedFiles, ::AllocateBufferforMasters, TESFile::IsChecked, ::Duplicate, ::SetBufferSize, ::CloseTES: CRASHLOGGER_PDB(59818@2026.10.24)
+// TESFile::IsESM: CRASHLOGGER_PDB(59818@2026.10.24); the public name ends in an address, which is dropped
 // TESDataHandler::FindModByFileName: CRASHLOGGER_PDB(59818@2026.10.24); the public name ends in an address, which is dropped; TESDataHandler_1bd730.h keeps it
 // TESDataHandler::Function1c2290, a_arg1, a_fileName, a_force, a_cacheSize, a_size, kFileContext, kFileCacheSize: GUESS(low)
 // Partial declarations for this unit: other units of these classes still keep their own.
@@ -19,7 +20,7 @@ class TESFile
 {
 public:
     bool IsChecked();
-    bool IsRecordFileLoaded();
+    bool IsESM() const;
     void Duplicate(std::uint32_t a_cacheSize);
     void SetBufferSize(std::uint32_t a_size);
     bool CloseTES(bool a_force);

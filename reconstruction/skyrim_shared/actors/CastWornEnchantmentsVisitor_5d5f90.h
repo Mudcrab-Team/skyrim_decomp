@@ -1,8 +1,8 @@
-// Source exposure: mixed (the executable's run-time type information; community declarations; the pinned image listing; through BSTArray.h and InventoryChanges_5d5f90.h, community declarations)
+// Source exposure: mixed (the executable's run-time type information; community declarations; the pinned image listing; through BSTArray.h, ForEachResult.h and InventoryChanges_5d5f90.h, community declarations)
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CastWornEnchantmentsVisitor: EXE_RTTI; the image has it in an unnamed namespace
-// CastWornEnchantmentsVisitor::Visit, a_entryData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// CastWornEnchantmentsVisitor::Visit, a_entryData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the slot of InventoryChanges::IItemChangeVisitor
 // CastWornEnchantmentsVisitor::unk08, CastWornEnchantmentsVisitor::unk10, CastWornEnchantmentsVisitor::unk18: GUESS(low); purposes not known
 // Partial declarations for this unit: other units of these classes still keep their own.
 #pragma once
@@ -17,8 +17,8 @@ class CastWornEnchantmentsVisitor : public InventoryChanges::IItemChangeVisitor
 {
 public:
     CastWornEnchantmentsVisitor();
-    ~CastWornEnchantmentsVisitor() override = default;              // 00
-    std::uint32_t Visit(InventoryEntryData* a_entryData) override;  // 01
+    ~CastWornEnchantmentsVisitor() override = default;                           // 00
+    BSContainer::ForEachResult Visit(InventoryEntryData* a_entryData) override;  // 01
 
     std::uint64_t unk08;        // 08
     std::uint64_t unk10;        // 10

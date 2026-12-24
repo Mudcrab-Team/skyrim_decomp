@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SummonCreatureEffect: EXE_RTTI COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_delta, a_location, a_buf, a_eventName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// SummonCreatureEffect::unk90, SummonCreatureEffect::unkB0: GUESS(low); the released object is any counted object here
+// SummonCreatureEffect::summonPlacementEffect: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a plain pointer there
+// SummonCreatureEffect::unk90: GUESS(low)
 // Partial declarations for this unit: other units of these classes still keep their own.
 #pragma once
 
@@ -27,7 +28,7 @@ public:
     void Start() override;                                   // 14
     void Finish() override;                                  // 15
 
-    std::uint8_t unk90[0x20];      // 90
-    NiPointer<NiRefObject> unkB0;  // B0
+    std::uint8_t unk90[0x20];                      // 90
+    NiPointer<NiRefObject> summonPlacementEffect;  // B0
 };
-static_assert(offsetof(SummonCreatureEffect, unkB0) == 0xB0, "SummonCreatureEffect::unkB0 offset");
+static_assert(offsetof(SummonCreatureEffect, summonPlacementEffect) == 0xB0, "SummonCreatureEffect::summonPlacementEffect offset");

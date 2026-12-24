@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSAssociationType: EXE_RTTI COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// names: GUESS(low); the name its other merged unit uses, where the elements are plain string pointers
+// BGSAssociationType::associationLabels: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); [member][sex]
 // Partial declarations for this unit: other units of these classes still keep their own.
 #pragma once
 
@@ -17,6 +17,6 @@ class BGSAssociationType : public TESForm
 public:
     ~BGSAssociationType() override;
 
-    BSFixedString names[4];  // 20
+    BSFixedString associationLabels[2][2];  // 20
 };
-static_assert(offsetof(BGSAssociationType, names) == 0x20, "BGSAssociationType::names offset");
+static_assert(offsetof(BGSAssociationType, associationLabels) == 0x20, "BGSAssociationType::associationLabels offset");

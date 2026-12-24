@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSEquipSlot, BGSEquipSlot::parentSlots, BGSEquipSlot::flags, BGSDefaultObjectManager: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSDefaultObjectManager::GetDefaultObject: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
-// BGSDefaultObjectManager::kLeftHandEquip, ::kRightHandEquip, ::kVoiceEquip: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// DEFAULT_OBJECTS, DEFAULT_OBJECTS::DEFAULT_OBJECT, ::kLeftHandEquip, ::kRightHandEquip, ::kVoiceEquip: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_index: GUESS(low)
 // BGSEquipSlot::Function1536e0, BGSEquipSlot::GetParent, EquipSource, ::kLeft, ::kRight, ::kVoice, ::kOther, BGSEquipSlot::unk3C: GUESS(low)
 // Partial declarations for this unit: other units of these classes still keep their own.
@@ -15,17 +15,21 @@
 #include "bscore/BSTArray.h"
 #include "declarations/TESForm.h"
 
-// The forms the game looks up by a fixed index.
-class BGSDefaultObjectManager
+// The fixed indices of the forms below.
+struct DEFAULT_OBJECTS
 {
-public:
-    enum : std::uint32_t
+    enum DEFAULT_OBJECT : std::uint32_t
     {
         kLeftHandEquip = 19,
         kRightHandEquip = 20,
         kVoiceEquip = 22
     };
+};
 
+// The forms the game looks up by a fixed index.
+class BGSDefaultObjectManager
+{
+public:
     static TESForm* GetDefaultObject(std::uint32_t a_index);
 };
 
