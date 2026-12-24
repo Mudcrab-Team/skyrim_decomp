@@ -929,12 +929,12 @@ CONFLICT_SHOWN = 8
 CONFLICT_LOGIC = 3
 
 MAIN_MERGE_MESSAGE = 'Merge main into {branch}'
-# Times in a row the bot merges main into one PR because the CI run compiled an older one. Each merge starts a new run,
-# and main can move again before it is read.
+# Times in RECHECK_ANSWERED seconds that the bot merges main into one PR because the CI run compiled an older one. Each
+# merge starts a new run, and main can move again before it is read.
 OLD_BASE_MERGES = 3
 OLD_BASE_COMMENT = ('Main changed files your units use after the last CI run of this branch, so the bot merged main into '
                     'your branch (a merge commit, nothing rewritten) and pushed it. Checks are running again on the new '
-                    'head; nothing is needed from you.')
+                    'head. You only need to act if a later status here asks you to.')
 
 
 def branch_url(owner, name):
@@ -3866,14 +3866,15 @@ class Bot:
     def small_fixes(self, number, head=None):
         """The small fixes this checkout pushed to the PR, as their heads' states recorded them.
 
-        One recorded on top of `head`, the PR's current head, never arrived (a push that timed out), so it is left out."""
+        With `head`, only those that are part of it: the push of one may have timed out and never arrived."""
         found = []
         for path in sorted((self.work / 'state').glob(f'pr{number}-*.json')):
             try:
                 fix = json.loads(path.read_text()).get('small_fix')
             except (OSError, ValueError, AttributeError):
                 continue
-            if isinstance(fix, dict) and (head is None or fix['parent'] != head):
+            if isinstance(fix, dict) and (head is None or not self.run(
+                    ['git', 'merge-base', '--is-ancestor', fix['head'], head], check=False).returncode):
                 found.append(fix)
         return found
 
@@ -3884,8 +3885,7 @@ class Bot:
 
     def applied_small_fix(self, number, head):
         """The small fix that is part of `head`, or None: a contributor may have pushed over it."""
-        return next((fix for fix in self.small_fixes(number) if not self.run(
-            ['git', 'merge-base', '--is-ancestor', fix['head'], head], check=False).returncode), None)
+        return next(iter(self.small_fixes(number, head)), None)
 
     def unit_text_digest(self, cpp):
         return digest_v2.tu_digest(self.tree, check_source_digest.fresh_closure(self.tree, cpp))
@@ -3929,6 +3929,8 @@ class Bot:
                 self.run(['git', 'worktree', 'add', '--quiet', '--detach', folder, head])
         state.set('fix_offer', dict(files=files, rejected=sorted(reasons),
                                     editable={str(r): sorted(own) for r, own in editable.items()},
+                                    through={f: sorted({owner[r] for r, own in editable.items() if f in own})
+                                             for f in files if f.endswith('.h')},
                                     approved={str(r): digests[owner[r]] for r in sorted(approved)
                                               if owner[r] in digests}))
         print(f'{stamp()} FIX OR LAND: {len(reasons)} function(s) rejected')
@@ -3972,15 +3974,18 @@ class Bot:
             written.append(State(self.work / 'state', number, sha))
             written[-1].set('small_fix', dict(
                 head=sha, parent=head, by=self.login, files=sorted(edits), approved=offer['approved'],
-                functions=[int(r) for r, own in offer['editable'].items() if set(own) & set(edits)],
+                functions=[int(r) for r, own in offer.get('editable', {}).items() if set(own) & set(edits)]
+                or offer['rejected'],
                 review=state.get('review_text') or state.get('review_text-c'), reviewer=state.get('reviewer')))
         try:
             sha, _ = self.push_to_branch(pr, edits, lambda kept: SMALL_FIX_MESSAGE.format(
-                lines='\n'.join(f'- {name}' for name in sorted(kept)), login=login, uid=uid), before_push=remember)
-        except subprocess.TimeoutExpired:
+                lines='\n'.join(f'- {name}' for name in sorted(kept)), login=login, uid=uid), before_push=remember, through=offer.get('through'))
+        except Stop as exc:
+            if not written:
+                raise
             # It may have arrived all the same, so the record of it stays; `small_fixes` ignores it if it did not.
-            raise Stop('the push of the small fix timed out; run the command again without --fix, and with --fix only '
-                       'if it offers the fix again') from None
+            raise Stop(f'the push of the small fix did not finish ({exc}); run the command again without --fix, and with '
+                       '--fix only if it offers the fix again') from None
         if not sha:
             for new in written:
                 new.path.unlink(missing_ok=True)
@@ -5982,8 +5987,9 @@ class Bot:
 
         Returns None when only the author can do it (no maintainer edits, or a conflict), and False when it is not
         theirs to do: a dry run, the bot's own failure, a branch that already has main, or OLD_BASE_MERGES reached."""
-        number, head, merges = pr['number'], pr['headRefOid'], state.get('old_base_merges') or 0
-        if self.dry_run or merges >= OLD_BASE_MERGES:
+        number, head = pr['number'], pr['headRefOid']
+        merges = [at for at in state.get('old_base_merges') or () if not answer_is_old(at)]
+        if self.dry_run or len(merges) >= OLD_BASE_MERGES:
             return False
         try:
             with self.root_lock:
@@ -6000,7 +6006,7 @@ class Bot:
         if not sha:
             self.check_head(number, head, 'asking the author to merge main')
             return None
-        State(self.work / 'state', number, sha).set('old_base_merges', merges + 1)
+        State(self.work / 'state', number, sha).set('old_base_merges', [*merges, time.time()])
         self.say(number, sticky_body(sha, OLD_BASE_COMMENT), create=False)
         raise HeadMoved(f'main merged into the branch of PR #{number} ({sha[:8]}), because the CI run compiled an older '
                         'main; the new head is checked next')
@@ -8617,6 +8623,8 @@ class Bot:
                 names = self.run([*git, 'diff', '--name-only', '--diff-filter=U', '-z'], cwd=scratch,
                                  check=False).stdout.decode(errors='replace').split('\0')
                 names = [n for n in names if n]
+                if not names and push_error:
+                    raise Stop('git could not merge main, and not because of a conflict')
                 staged = self.run([*git, 'ls-files', '-u', '-z'], cwd=scratch, check=False).stdout.decode(
                     errors='replace').split('\0')
                 stages = {}
@@ -8877,15 +8885,20 @@ class Bot:
         except (OSError, ValueError, KeyError, contrib.Stop, unit_build.UnitError, subprocess.TimeoutExpired):
             return False
 
-    def compile_autofix_edits(self, scratch, edits):
-        """Apply edits in the PR checkout, restoring both files of a unit when its compile fails."""
+    def compile_autofix_edits(self, scratch, edits, through=None):
+        """Apply edits in the PR checkout, restoring both files of a unit when its compile fails.
+
+        A shared header has no source of its own: `through` ({header: [unit source]}) names the units to compile it with."""
         original, units = {}, collections.defaultdict(list)
         kept = edits.copy()
         for name, (text, _) in edits.items():
             path = scratch / name
             original[name] = path.read_bytes()
             path.write_bytes(text.encode('utf-8'))
-            units[Path(name).with_suffix('.cpp').as_posix()].append(name)
+            own = Path(name).with_suffix('.cpp').as_posix()
+            including = set((through or {}).get(name, ()))
+            for cpp in including | ({own} if not including or (scratch / own).is_file() else set()):
+                units[cpp].append(name)
 
         with tempfile.TemporaryDirectory(dir=scratch.parent, prefix='autofix-compile-') as directory:
             # A surviving unit may include a header from an edit we just dropped. Recheck the final overlay.
@@ -8898,10 +8911,10 @@ class Bot:
                     print(f'{stamp()} autofix skipped for {cpp}: compile gate did not pass', file=sys.stderr)
                     for name in units.pop(cpp):
                         (scratch / name).write_bytes(original[name])
-                        del kept[name]
+                        kept.pop(name, None)
         return kept
 
-    def push_to_branch(self, pr, edits, message, before_push=None):
+    def push_to_branch(self, pr, edits, message, before_push=None, through=None):
         """Compile and push the mechanical edits at the exact PR head; return the SHA and surviving edits.
 
         Never forces: a branch that moved since the head was read refuses the push and the new head is looked
@@ -8932,7 +8945,7 @@ class Bot:
                         or path.resolve() != scratch.resolve() / name):
                     return None, {}
             wanted = set(edits)
-            edits = self.compile_autofix_edits(scratch, edits)
+            edits = self.compile_autofix_edits(scratch, edits, through) if through else self.compile_autofix_edits(scratch, edits)
             if not edits or (before_push and set(edits) != wanted):
                 return None, {}
             self.run([*git, 'add', '--', *edits], cwd=scratch)
@@ -9336,7 +9349,7 @@ def own_pr(bot, pr):
 
 def idle_on_failure(bot, pr, state, now):
     """True when the bot holds this head but is doing nothing with it: blocked by the breaker, or waiting out the
-    backoff after repeated identical host failures (#3048).
+    backoff after repeated identical host failures (#3048) or reviews that ran out of time.
 
     Kept, such a claim only stops the other bot from trying a host that may work, and counts against this bot's
     claim cap. The poll takes the claim again when the retry is due. A backoff on a `Waiting` (the hash run, a red
@@ -9347,7 +9360,7 @@ def idle_on_failure(bot, pr, state, now):
     if blocked is not None and blocked(pr):
         return True
     ledger = state.get('failure') or {}
-    return (str(ledger.get('signature', '')).startswith(f'{HostFailure.__name__}:')
+    return (str(ledger.get('signature', '')).startswith((f'{HostFailure.__name__}:', f'{ReviewTimeout.__name__}:'))
             and ledger.get('count', 0) >= FAILURE_THRESHOLD and ledger.get('next', 0) > now)
 
 

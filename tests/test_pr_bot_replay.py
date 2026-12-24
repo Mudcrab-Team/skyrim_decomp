@@ -1601,7 +1601,7 @@ class OldBaseTests(Replay):
         self.assertEqual(git(self.w.origin, 'rev-list', '--parents', '-1', 'pr7').split()[1:],
                          [self.old, git(self.w.origin, 'rev-parse', 'main')])
         self.assertEqual(self.w.reviewers.calls, [])
-        self.assertEqual(self.w.state(self.bot, 7, self.branch()).get('old_base_merges'), 1)
+        self.assertEqual(self.w.state(self.bot, 7, self.branch()).get('old_base_merges').__len__(), 1)
         self.assertFalse(self.w.state(self.bot, 7).get('done'))
 
     def test_a_branch_the_bot_may_not_push_to_waits_on_its_author_and_is_not_checked_again(self):
@@ -1621,7 +1621,8 @@ class OldBaseTests(Replay):
         other = f'0x1000: {prereview.OLD_BASE_ADVICE[1]}'
         for name, change in {
                 'the push failed': lambda: setattr(self.bot, 'merge_main_into_branch', failing),
-                'the limit is reached': lambda: self.w.state(self.bot, 7).set('old_base_merges', pr_bot.OLD_BASE_MERGES),
+                'the limit is reached': lambda: self.w.state(self.bot, 7).set(
+                    'old_base_merges', [time.time()] * pr_bot.OLD_BASE_MERGES),
                 'only the own compare is old': lambda: setattr(self, 'lines', [other]),
                 'another finding as well': lambda: setattr(self, 'lines', [*self.lines, '0x1000: a finding'])}.items():
             with self.subTest(name):
@@ -1632,6 +1633,21 @@ class OldBaseTests(Replay):
                 decision = self.w.state(self.bot, 7).get('decision')
                 self.assertEqual(decision['verdicts'], {'4096': 'fail:precheck'})
                 self.assertFalse(self.waits(decision))
+
+    def test_merges_of_an_earlier_day_do_not_count_towards_the_limit(self):
+        self.w.state(self.bot, 7).set('old_base_merges', [time.time() - pr_bot.RECHECK_ANSWERED] * pr_bot.OLD_BASE_MERGES)
+        with self.assertRaises(pr_bot.HeadMoved):
+            self.run_pr()
+
+    def test_a_merge_that_git_refuses_without_a_conflict_is_the_bots_failure(self):
+        plain = self.bot.run
+
+        def run(argv, **kw):
+            if 'merge' in argv and '--no-commit' in argv:
+                return subprocess.CompletedProcess(argv, 128, b'', b'fatal')
+            return plain(argv, **kw)
+        with mock.patch.object(self.bot, 'run', run):
+            self.assertIs(self.bot.merge_newer_main(self.w.github.view(7), self.w.state(self.bot, 7)), False)
 
     def test_a_branch_that_already_has_main_is_not_the_authors(self):
         with self.assertRaises(pr_bot.HeadMoved):
@@ -1664,7 +1680,8 @@ class SmallFixTests(Replay):
                 f'0x{r:x}': {'verdict': 'reject', 'ground': 'plausibility', 'why': 'The comment names another function.'}
                 if r in self.reject else {'verdict': 'approve', 'ground': 'none'} for r in rvas}}), pr_bot.CLAUDE_REVIEW_MODEL
         self.bot.run_session = answer
-        self.bot.compile_autofix_edits = lambda scratch, edits: [
+        self.real_compile = self.bot.compile_autofix_edits
+        self.bot.compile_autofix_edits = lambda scratch, edits, through=None: [
             (scratch / name).write_bytes(text.encode()) for name, (text, _) in edits.items()] and edits
         patcher = mock.patch.object(pr_bot, 'branch_url', lambda owner, name: str(self.w.origin))
         patcher.start()
@@ -1787,13 +1804,38 @@ class SmallFixTests(Replay):
 
         def run(argv, **kw):
             if 'push' in argv:
-                raise subprocess.TimeoutExpired(argv, 1)
+                raise pr_bot.Stop('git timed out after 1s')  # what Bot.run makes of a timeout
             return plain(argv, **kw)
-        with mock.patch.object(self.bot, 'run', run), self.assertRaisesRegex(pr_bot.Stop, 'timed out'):
+        with mock.patch.object(self.bot, 'run', run), self.assertRaisesRegex(pr_bot.Stop, 'did not finish .git timed out'):
             self.bot.push_small_fix(self.pr())
         self.assertEqual(len(self.bot.small_fixes(7)), 1)  # it might have arrived
+        self.assertEqual(self.bot.small_fixes(7, git(self.w.origin, 'rev-parse', 'main')), [])  # nor of any other head
         self.offered()
         self.push()
+
+    def test_an_offer_of_an_older_bot_is_still_pushed(self):
+        self.fix(self.offered())
+        state = self.w.state(self.bot, 7)
+        state.set('fix_offer', {k: v for k, v in state.get('fix_offer').items() if k not in ('editable', 'through')})
+        self.push()
+        self.assertEqual(self.bot.small_fixes(7)[0]['functions'], [0x2000])
+
+    def test_a_shared_header_is_compiled_through_the_units_that_need_it(self):
+        scratch, header, cpp = self.w.dir / 'scratch', 'reconstruction/fx/Shared.h', unit_path(0x4000)
+        (scratch / header).parent.mkdir(parents=True)
+        (scratch / header).write_text('old')
+        asked = []
+
+        def compiles(_scratch, unit_cpp, files, _out):
+            asked.append((unit_cpp, files))
+            return self.good
+        with mock.patch.object(self.bot, 'autofix_compile', compiles), contextlib.redirect_stderr(io.StringIO()):
+            for self.good, kept, text in ((True, [header], 'new'), (False, [], 'old')):
+                (scratch / header).write_text('old')
+                edits = {header: ('new', ['fix'])}
+                self.assertEqual(list(self.real_compile(scratch, edits, {header: [cpp]})), kept)
+                self.assertEqual((scratch / header).read_text(), text)
+        self.assertEqual(asked, [(cpp, [header])] * 2)
 
     def test_a_function_rejected_through_a_shared_header_offers_that_header(self):
         header = 'reconstruction/fx/Shared.h'
@@ -1810,6 +1852,7 @@ class SmallFixTests(Replay):
                         self.bot.offer_small_fix(pr, state, {'blocked': 'companion'}, units, {0x4000: 'why'}, [])
                     self.assertEqual(state.get('fix_offer')['files'], files)
                     self.assertEqual(state.get('fix_offer')['editable'], {'16384': files})
+                    self.assertEqual(state.get('fix_offer')['through'], {header: [unit_path(0x4000)]})
                 else:
                     self.assertIsNone(self.bot.offer_small_fix(pr, state, {'blocked': 'companion'}, units,
                                                                {0x4000: 'why'}, []))
