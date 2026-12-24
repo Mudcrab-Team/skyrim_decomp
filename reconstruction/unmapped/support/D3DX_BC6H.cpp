@@ -321,7 +321,7 @@ float D3DX_BC6H::MapColorsQuantized(const EncodeParams* pEP, const INTColor aCol
 // Steps one channel of one end point while the error falls.
 // PerturbOne: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT); DirectXTex/BC6HBC7.cpp lines 1488 to 1546, a plain function there as here.
 // NOTE: not compared here. OptimizeOne (0x103c1c0, compared) needs this body because MSVC takes one of the three uses into it;
-// the two calls it keeps bind to 0x103bf30 in that compare.
+// the two calls to PerturbOne that it keeps bind to 0x103bf30 in that compare.
 float D3DX_BC6H::PerturbOne(const EncodeParams* pEP, const INTColor aColors[], std::size_t np, std::uint8_t ch,
                             const INTEndPntPair& oldEndPts, INTEndPntPair& newEndPts, float fOldErr, int do_b) const
 {

@@ -5,7 +5,7 @@
 // DirectX, ConvertData, format, datasize, flags, _ConvertScanline, pBuffer, count, outFormat, inFormat, context, ptr1, ptr2: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT)
 // _ConvertCompare: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT); main has 0x10307a0 as Function10307a0, a placeholder whose typed pointers do not fit the search
 // CONVERT_FLAGS, CONVF_FLOAT, CONVF_UNORM, CONVF_UINT, CONVF_SNORM, CONVF_SINT, CONVF_DEPTH, CONVF_STENCIL, CONVF_SHAREDEXP, CONVF_BGR, CONVF_XR, CONVF_PACKED, CONVF_BC, CONVF_R, CONVF_G, CONVF_B, CONVF_A, CONVF_RGB_MASK, CONVF_RGBA_MASK: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT)
-// g_ConvertTable: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT); DirectXTex/DirectXTexConvert.cpp line 2835; declared only
+// g_ConvertTable: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT); DirectXTex/DirectXTexConvert.cpp line 2835; declared only; 73 rows as the game has it, more at 8fe9c87
 // g_SRGBDecodeTable, g_SRGBEncodeTable: GUESS(low); declared only; 8fe9c87 has no such tables, it computes the two curves
 // ReadTable, DecodeByTable, EncodeByTable, table, value, v: GUESS(low)
 // diffFlags, i, in, key, out, ptr, v1: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT); locals and parameters as upstream names them

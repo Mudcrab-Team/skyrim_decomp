@@ -1,6 +1,6 @@
 // Source exposure: mixed (community library source: DirectXTex at 8fe9c87, MIT, also through ScratchImage.h, labelled there; momusdigital/f4_decomp@ac7151ed read to find the library revision; DirectXTex at 6157187 (Ms-PL) read to see what the game's copy lacks; the pinned image listing).
 // SPDX-License-Identifier: MIT (DirectXTex, Copyright (c) Microsoft Corporation; full text: licenses/DirectXTex.txt)
-// Code origin: adapted from DirectXTex/DirectXTexConvert.cpp; debug checks are left out; the reading of the two sRGB tables is written from the listing. 6157187 (Ms-PL) has such tables under other names; no text of it is kept.
+// Code origin: adapted from DirectXTex/DirectXTexConvert.cpp; debug checks are left out; the reading of the two sRGB tables is our own, and so is the older form of the sRGB flags (see the NOTE at the function). 6157187 (Ms-PL) has such tables under other names; no text of it is kept.
 // Recipe: reconstruction/recipes/o2-fpfast-noeh.json
 // Adapted bodies: DirectX::_ConvertScanline, DirectXTex/DirectXTexConvert.cpp at 8fe9c87, MIT
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141d44810.cpp:126 holds the same library text as _ConvertScanline; the text here is from DirectXTex
@@ -47,6 +47,9 @@ inline XMVECTOR EncodeByTable(FXMVECTOR v)
 }
 
 // Changes a row of loaded values from the source format's range, channels and colour space to those of the target format.
+// NOTE: original's copy is older than 8fe9c87 and the body differs from that revision: it has no depth or stencil branches,
+// takes the sRGB flags from IsSRGB and clears them for SNORM formats where 8fe9c87 switches over the formats, reads the two
+// curves from tables where 8fe9c87 calls DirectXMath, and searches a table of 73 rows, where 8fe9c87 has more.
 void _ConvertScanline( XMVECTOR* pBuffer, std::size_t count, DXGI_FORMAT outFormat, DXGI_FORMAT inFormat, std::uint32_t flags )
 {
     if ( !pBuffer )
