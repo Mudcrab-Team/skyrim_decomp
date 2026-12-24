@@ -586,6 +586,21 @@ class VtableSlotTests(unittest.TestCase):
         self.assertEqual(len(wrong), 1)
         self.assertRegex(wrong[0], r'^reconstruction/area/Foo\.h:1: R13 vtable-slot: `Foo::GetActor` is in vtable slot 0, .* slot 2;')
 
+    def test_a_plain_member_and_an_operator_are_slots(self):
+        (self.root / rules.VTABLE_TYPES / 'Bar_vtbl.h').write_text(
+            'struct Bar_vtbl {\n  void (*_dtor_0)(void);\n  char32_t* fn_008;\n  bool (*CanSave)(void);\n'
+            '  void (*SetObject)(char32_t* );\n};\n', encoding='utf-8')
+        for second in ('virtual void F();', 'virtual bool operator==(const Bar&) const;'):
+            text = f'class Bar\n{{\n virtual ~Bar();\n {second}\n virtual bool CanSave();\n virtual void SetObject(char32_t*);\n}};\n'
+            self.assertEqual(self.found(text), [], second)
+        self.assertEqual(len(self.found('class Bar\n{\n virtual ~Bar();\n virtual bool CanSave();\n};\n')), 1)
+
+    def test_intake_passes_the_tree_to_the_check(self):
+        import contrib_validation
+        write(self.root, self.NAME, '#pragma once\nclass Foo\n{\n virtual B* GetActor();\n};\n')
+        problems = contrib_validation.source_problems(self.root, [self.NAME], 'build')
+        self.assertEqual(len([p for p in problems if 'vtable-slot' in p]), 1, problems)
+
     def test_what_is_not_judged(self):
         for text in ('class Foo : public Bar\n{\n virtual B* GetActor();\n};\n',
                      'class Foo\n{\n // virtual B* GetActor();\n};\n',

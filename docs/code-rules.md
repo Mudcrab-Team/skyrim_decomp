@@ -121,7 +121,9 @@ is in `reconstruction/generated/crashlogger_pdb/types/` must have each named vir
 slot: a byte match does not catch a wrong slot, and a later caller through the class would call the
 wrong function (#3547). Declare every virtual before the ones you name. Only a method name that occurs
 once on each side is judged, `GMemoryHeap` is left out while its recorded order is in doubt, and a
-slot the file already had wrong at the PR's base is not refused. It does not change the totals.
+slot the file already had wrong at the PR's base is not refused. Only a class declared at the start of
+a line is judged: an indented one (as in an indented `namespace` block), or one with `alignas` or
+`__declspec` before its name, is not. It does not change the totals.
 
 R38-R40 differ from the other [match] rows in one way: contributor intake also refuses them
 (`tools/contrib_validation.py`, through `check_code_rules.refusals`) in every file the change

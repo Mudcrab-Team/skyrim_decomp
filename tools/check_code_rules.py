@@ -508,20 +508,23 @@ VTABLE_TYPES = 'reconstruction/generated/crashlogger_pdb/types'
 VTABLE_STRUCT = re.compile(r'struct (\w+?)_vtbl\w* \{(.*?)\n\};', re.S)
 VTABLE_SLOT = re.compile(r'\(\*(\w+)\)\s*\(')
 BASELESS_CLASS = re.compile(r'^(?:class|struct)\s+(\w+)\s*(?:final\s*)?\{', re.M)
-VIRTUAL_NAME = re.compile(r'\bvirtual\b[^;{}()]*?(~?\w+)\s*\(')
+VIRTUAL = re.compile(r'\bvirtual\b')
+VIRTUAL_NAME = re.compile(r'virtual\b[^;{}()]*?(~?\w+)\s*\(')
 # Classes whose recorded order is itself in doubt (#3547): GMemoryHeap's matched callers sit one slot later.
 UNSETTLED_VTABLES = frozenset(('GMemoryHeap',))
 
 
 @functools.lru_cache(maxsize=4)
 def vtable_types(root):
-    """Method names in slot order by class, from the committed CrashLogger `<Class>_vtbl` types."""
+    """Method names in slot order by class, from the committed CrashLogger `<Class>_vtbl` types.
+    Every member is a slot; one that is not a function pointer has the name ''."""
     found = {}
     for path in Path(root, VTABLE_TYPES).glob('*_vtbl*.h'):
         match = VTABLE_STRUCT.search(path.read_text(encoding='utf-8', errors='replace'))
         if match:
-            found.setdefault(match[1], []).append(
-                ['~' + match[1] if s.startswith('_dtor') else s for s in VTABLE_SLOT.findall(match[2])])
+            members = (VTABLE_SLOT.search(d) for d in match[2].split(';') if d.strip())
+            names = [m[1] if m else '' for m in members]
+            found.setdefault(match[1], []).append(['~' + match[1] if s.startswith('_dtor') else s for s in names])
     return found
 
 
@@ -551,9 +554,11 @@ def slot_rows(code, root):
         options = None if m[1] in UNSETTLED_VTABLES else vtable_types(str(root)).get(m[1])
         if not options:
             continue
-        ours = VIRTUAL_NAME.findall(own_declarations(code, m.end()))
+        body = own_declarations(code, m.end())
+        # Every virtual is a slot, also one whose name is not read (`operator==`).
+        ours = [name[1] if (name := VIRTUAL_NAME.match(body, v.start())) else '' for v in VIRTUAL.finditer(body)]
         wrong = min(([(n, ours.index(n), theirs.index(n)) for n in ours
-                      if ours.count(n) == 1 and theirs.count(n) == 1 and ours.index(n) != theirs.index(n)]
+                      if n and ours.count(n) == 1 and theirs.count(n) == 1 and ours.index(n) != theirs.index(n)]
                      for theirs in options), key=len)  # one name can have several tables; the closest counts
         for method, have, want in wrong:
             yield m.start(), (f'`{m[1]}::{method}` is in vtable slot {have}, CrashLogger records slot {want}; '
