@@ -357,10 +357,12 @@ class LandWithRecordsTests(WorkDir):
 
     def test_only_files_the_record_step_cannot_read_keep_the_records(self):
         root = Path(__file__).resolve().parents[1]
-        for names in ([], ['docs/summary.svg', 'docs/go.md', 'tests/test_x.py'], ['tools/pr_bot.py'], ['tools/callers.py']):
+        for names in ([], ['docs/summary.svg', 'docs/go.md', 'tests/test_x.py'], ['tools/pr_bot.py'], ['tools/callers.py'],
+                      ['tools/check_code_rules.py']):
             self.assertTrue(pr_bot.keeps_records(names, root), names)
         for name in ('tools/record.py', 'tools/record_store.py', 'tools/check.py', 'tools/symbol_map.py', 'tools/ci_confirmation.py',
-                     'tools/build_progress_svg.py', 'tools/cookbook_rank.py', 'tools/toolsets.json', 'docs/progress.svg',
+                     'tools/build_progress_svg.py', 'tools/cookbook_rank.py', 'tools/verifier/bind.py',
+                     'tools/ghidra/export_pack.py', 'tools/literal_content.py', 'tools/contrib.py', 'tools/placeholder_names.py', 'tools/toolsets.json', 'docs/progress.svg',
                      'docs/progress-map.svg', 'docs/cookbook-hits.json', 'docs/matching-cookbook.md', 'docs/verification.md',
                      'data/progress.json', 'reports/b/packs/match-000.xz', 'reconstruction/INDEX.md', 'builds/target.json',
                      'licenses/x.txt', '.github/workflows/pr-check.yml'):

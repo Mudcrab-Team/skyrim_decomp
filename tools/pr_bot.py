@@ -9586,7 +9586,9 @@ def keeps_records(names, tree):
     """True when none of the files `names` that main changed can alter the records of a finished landing.
 
     `tree` is a checkout of the main they were written on. Anything not known to be harmless counts as a change:
-    sources, data, reports, build settings and every tool the record step can load.
+    sources, data, reports, build settings and every tool the record step or its symbol binder can load.
+    The binder's imports reach contrib.py, which holds every contributor command: that file counts, what it loads
+    for those commands does not.
     """
     rest = [name for name in names if not name.startswith((*CHART_FILES, 'tests/'))
             and not (name.startswith('docs/') and not name.startswith(RECORD_DOCS))]
@@ -9594,8 +9596,11 @@ def keeps_records(names, tree):
         return True
     if not all(name.startswith('tools/') and name.endswith('.py') for name in rest):
         return False
-    used = tool_closure.closure(Path(tree) / 'tools', ('record', 'cookbook_rank'))
-    return 'record.py' in used and used.isdisjoint(name.removeprefix('tools/') for name in rest)
+    tools = Path(tree) / 'tools'
+    cuts = tool_closure.CUT_EDGES | {(path.stem, 'contrib') for path in tool_closure.python_files(tools)}
+    used = (tool_closure.closure(tools, ('record', 'cookbook_rank')) | {'contrib.py'}
+            | tool_closure.closure(tools, ('bind',), cuts))
+    return {'record.py', 'verifier/bind.py'} <= used and used.isdisjoint(name.removeprefix('tools/') for name in rest)
 
 
 def refused_by_record(stdout):

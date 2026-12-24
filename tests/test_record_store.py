@@ -145,7 +145,7 @@ class RecordStoreTests(unittest.TestCase):
         rs.pack_build(self.build)
         (self.build / '0x1000.json').write_text('{"a": 2}\n', newline='\n')
         self.assertEqual(json.loads(rs.read_text(self.build / '0x1000.json')), {'a': 2})
-        out = rs.fold(self.root, ['reports/b1/0x1000.json', 'data/progress.json'])
+        out = rs.fold(self.root, ['reports/b1/0x1000.json', 'data/progress.json', 'reports/b1/0x1000.json'])
         self.assertEqual(sorted(out), ['data/progress.json', 'reports/b1/packs/match-000.xz'])
         self.assertFalse((self.build / '0x1000.json').exists())
         self.assertEqual(json.loads(rs.read_text(self.build / '0x1000.json')), {'a': 2})

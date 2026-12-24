@@ -290,7 +290,7 @@ def _fold_pack(build, pack, group):
     """Fold the loose files of one shard. Runs beside the other shards of `fold`, so it leaves the shared cache alone."""
     entries = json.loads(_unpack(pack).decode()) if pack.is_file() else {}
     changed, done = False, []
-    for name in group:
+    for name in dict.fromkeys(group):
         loose = build / name
         if loose.is_file():
             text = loose_text(loose)
