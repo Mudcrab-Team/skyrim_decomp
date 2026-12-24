@@ -3848,7 +3848,7 @@ class Bot:
         """Stop a session run before the merge when the review or the precheck rejected functions.
 
         The session then fixes them in the folder named here (`--fix`), or lands the PR without them (`--land`).
-        `approved` are the functions the review approved; the digests of their units are kept, so that a fix
+        `approved` are the functions the review approved; the digests their units had then are kept, so that a fix
         elsewhere need not have them reviewed again. One fix per PR.
         """
         number, head = pr['number'], pr['headRefOid']
@@ -3864,7 +3864,7 @@ class Bot:
         owner = {r: cpp for cpp, rvas in units.items() for r in rvas}
         changed = {f['filename'] for f in state.get('delta') or state.get('scope') or ()}
         files = sorted({f for r in reasons for f in (owner[r], owner[r][:-4] + '.h')} & changed)
-        digests = {cpp: self.unit_text_digest(cpp) for cpp in {owner[r] for r in approved}}
+        digests = state.get('review_digests') or {}
         folder = self.work / 'fix' / f'pr{number}-{head[:12]}'
         if not folder.exists():
             folder.parent.mkdir(parents=True, exist_ok=True)
@@ -3872,7 +3872,8 @@ class Bot:
                 self.run(['git', 'worktree', 'prune'], check=False)
                 self.run(['git', 'worktree', 'add', '--quiet', '--detach', folder, head])
         state.set('fix_offer', dict(files=files, rejected=sorted(reasons),
-                                    approved={str(r): digests[owner[r]] for r in sorted(approved)}))
+                                    approved={str(r): digests[owner[r]] for r in sorted(approved)
+                                              if owner[r] in digests}))
         print(f'{stamp()} FIX OR LAND: {len(reasons)} function(s) rejected')
         for rva, why in sorted(reasons.items()):
             print(f'  0x{rva:x} ({owner[rva]}): {why}')
@@ -3901,18 +3902,24 @@ class Bot:
         edits = {name: ((folder / name).read_bytes().decode('utf-8'), ['fix']) for _, name in rows}
         login = pr['author']['login']
         uid = self.gh_json('api', f'users/{login}')['id']
-        sha, kept = self.push_to_branch(pr, edits, lambda kept: SMALL_FIX_MESSAGE.format(
-            lines='\n'.join(f'- {name}' for name in sorted(kept)), login=login, uid=uid))
+        written = []
+
+        def remember(sha):
+            # Before the push: a stop right after it must not leave a head that looks like the contributor's own.
+            # Read back by the self-review rule, the review of the new head and the credit in the squash commit.
+            written.append(State(self.work / 'state', number, sha))
+            written[-1].set('small_fix', dict(
+                head=sha, parent=head, by=self.login, files=sorted(edits), approved=offer['approved'],
+                review=state.get('review_text') or state.get('review_text-c'), reviewer=state.get('reviewer')))
+        sha, _ = self.push_to_branch(pr, edits, lambda kept: SMALL_FIX_MESSAGE.format(
+            lines='\n'.join(f'- {name}' for name in sorted(kept)), login=login, uid=uid), before_push=remember)
         if not sha:
-            raise Stop('the small fix was not pushed: it does not compile, or the branch moved or refused the push')
-        # Read back by the self-review rule, the review of the new head and the credit in the squash commit.
-        State(self.work / 'state', number, sha).set('small_fix', dict(
-            head=sha, parent=head, by=self.login, files=sorted(kept), approved=offer['approved'],
-            review=state.get('review_text') or state.get('review_text-c'), reviewer=state.get('reviewer')))
+            for new in written:
+                new.path.unlink(missing_ok=True)
+            raise Stop('the small fix was not pushed: an edited unit does not compile, or the branch moved or refused '
+                       f'the push; the edits are still in {folder}')
         self.say(number, sticky_body(sha, SMALL_FIX_COMMENT.format(count=len(offer['rejected']))))
-        dropped = sorted(set(edits) - set(kept))
-        print(f'{stamp()} small fix {sha[:12]} pushed' + (f'; not compiled, left out: {", ".join(dropped)}' if dropped else ''),
-              flush=True)
+        print(f'{stamp()} small fix {sha[:12]} pushed', flush=True)
         with self.root_lock:
             self.run(['git', 'worktree', 'remove', '--force', folder], check=False)
         return sha
@@ -3925,7 +3932,8 @@ class Bot:
         that moved on main, brings every unit that includes it back to the reviewer.
         """
         fix = state.get('small_fix')
-        if not fix or not fix.get('review') or fix.get('reviewer') != self.session_model():
+        if (not fix or not fix.get('review') or self.config.get('review_backend') != 'session'
+                or fix.get('reviewer') != self.session_model()):
             return {}
         try:
             text = fix['review']
@@ -6771,6 +6779,9 @@ class Bot:
             progress.begin('review', 1)  # `review` counts its parts when there are several
 
             def review():
+                if self.config.get('review_backend') == 'session':
+                    # Of the text this review reads. Kept once: main may move before the fix is offered.
+                    state.once('review_digests', lambda: {u: self.unit_text_digest(u) for u in check_units})
                 kept = self.kept_approvals(state, passed, check_units)
                 due = [r for r in passed if r not in kept]
                 texts = [json.dumps(dict(leak='no', functions={f'0x{r:x}': row for r, row in sorted(kept.items())}))]
@@ -6786,7 +6797,14 @@ class Bot:
                 if kept:
                     print(f'{stamp()} {len(kept)} approval(s) kept from the head before the small fix, {len(due)} reviewed',
                           flush=True)
-                return merge_review_texts(texts) if kept else texts[-1]
+                if not kept:
+                    return texts[-1]
+                merged = merge_review_texts(texts)
+                # The records hash this file as the review of each function, so it holds the kept rows too.
+                path = self.work / 'reviews' / f'pr{number}-{head[:12]}.txt'
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(merged)
+                return merged
             text = self.reviewed(state, 'review_text' + sfx, review, pr=pr)
             leak, verdict = parse_review(text, passed)
             notes = review_notes(text, passed)
@@ -8762,11 +8780,12 @@ class Bot:
                         del kept[name]
         return kept
 
-    def push_to_branch(self, pr, edits, message):
+    def push_to_branch(self, pr, edits, message, before_push=None):
         """Compile and push the mechanical edits at the exact PR head; return the SHA and surviving edits.
 
         Never forces: a branch that moved since the head was read refuses the push and the new head is looked
         at on the next tick. gh's credentials are used because the branch may live in a fork.
+        With `before_push`, all edits must compile, and it is called with the new SHA just before the push.
         """
         number, head = pr['number'], pr['headRefOid']
         info = self.gh_json('pr', 'view', str(number), '-R', REPOSITORY, '--json',
@@ -8791,12 +8810,15 @@ class Bot:
                 if (not name.startswith(SCOPE_PREFIX) or '..' in name.split('/') or not path.is_file()
                         or path.resolve() != scratch.resolve() / name):
                     return None, {}
+            wanted = set(edits)
             edits = self.compile_autofix_edits(scratch, edits)
-            if not edits:
+            if not edits or (before_push and set(edits) != wanted):
                 return None, {}
             self.run([*git, 'add', '--', *edits], cwd=scratch)
             self.run([*git, 'commit', '--quiet', '-m', message(edits)], cwd=scratch)
             sha = self.run([*git, 'rev-parse', 'HEAD'], cwd=scratch).stdout.decode().strip()
+            if before_push:
+                before_push(sha)
             pushed = self.run([*git, '-c', 'credential.helper=', '-c', 'credential.helper=!gh auth git-credential',
                                'push', '--quiet', url, f'HEAD:refs/heads/{info["headRefName"]}'], cwd=scratch,
                               check=False, pr_number=number)

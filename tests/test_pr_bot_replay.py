@@ -1634,6 +1634,9 @@ class SmallFixTests(Replay):
         self.assertNotIn('U1000.cpp b/', self.asked[1][1])  # the kept unit is not in the second diff
         self.assertEqual(result['verdicts'], {'0x1000': 'matched', '0x2000': 'matched'})
         self.assertTrue(self.bot.is_small_fix(7, self.old, sha))
+        filed = json.loads((self.bot.work / 'reviews' / f'pr7-{sha[:12]}.txt').read_text())  # what the records hash
+        self.assertEqual({r: row['verdict'] for r, row in filed['functions'].items()},
+                         {'0x1000': 'approve', '0x2000': 'approve'})
         body = pr_bot.squash_message(7, 'alice', 1, [0x1000], fixer=('maintainer', 2))[1]
         self.assertLess(body.index('alice'), body.index('Co-authored-by: maintainer <2+maintainer@'))
         self.assertIn('Co-authored-by: alice', git(self.w.origin, 'log', '-1', '--format=%B', sha))
@@ -1655,6 +1658,49 @@ class SmallFixTests(Replay):
         self.assertTrue(self.merged(7))
         self.assertEqual(self.w.state(self.bot, 7).get('decision')['verdicts']['8192'], 'fail:review')
         self.assertEqual([rvas for rvas, _ in self.asked], [[0x1000, 0x2000], [0x2000]])
+
+    def test_the_review_is_filed_when_the_fix_leaves_nothing_to_review(self):
+        self.fix(self.offered())
+        sha = self.push()
+        with mock.patch.object(self.bot, 'precheck', return_value={0x2000: ['a finding']}):
+            self.run_pr()
+        self.assertTrue(self.merged(7))
+        self.assertEqual(len(self.asked), 1)
+        filed = json.loads((self.bot.work / 'reviews' / f'pr7-{sha[:12]}.txt').read_text())
+        self.assertEqual(list(filed['functions']), ['0x1000'])
+
+    def test_the_digests_are_those_the_review_read_even_when_main_moves_before_the_fix(self):
+        self.offered()
+        read = self.w.state(self.bot, 7).get('fix_offer')['approved']
+        with mock.patch.object(self.bot, 'unit_text_digest', return_value='main moved'):
+            self.offered()  # the same command again, with the cached review
+        self.assertEqual(self.w.state(self.bot, 7).get('fix_offer')['approved'], read)
+        self.assertEqual(list(read), ['4096'])
+        self.assertEqual(len(self.asked), 1)
+
+    def test_a_fix_that_does_not_compile_or_push_is_not_spent_and_keeps_the_edits(self):
+        folder = self.offered()
+        self.fix(folder)
+        for broken in (mock.patch.object(self.bot, 'compile_autofix_edits', return_value={}),
+                       mock.patch.object(pr_bot, 'branch_url', lambda *_: str(self.w.dir / 'nowhere'))):
+            with self.subTest(broken=broken), broken, self.assertRaisesRegex(pr_bot.Stop, 'was not pushed'):
+                self.bot.push_small_fix(self.pr())
+            self.assertEqual(self.bot.small_fixes(7), [])
+            self.assertIn('Fixed fixture code', (folder / unit_path(0x2000)).read_text())
+        self.push()
+
+    def test_a_stop_right_after_the_push_still_knows_the_fix(self):
+        self.fix(self.offered())
+        plain = self.bot.run
+
+        def run(argv, **kw):
+            done = plain(argv, **kw)
+            if 'push' in argv:
+                raise pr_bot.Stop('gone')
+            return done
+        with mock.patch.object(self.bot, 'run', run), self.assertRaisesRegex(pr_bot.Stop, 'gone'):
+            self.bot.push_small_fix(self.pr())
+        self.assertTrue(self.bot.is_small_fix(7, self.old, git(self.w.origin, 'rev-parse', 'pr7')))
 
     def test_only_the_offered_files_may_be_edited(self):
         folder = self.offered()
@@ -1693,6 +1739,9 @@ class SmallFixTests(Replay):
                 changed = mock.Mock(get=lambda _, key=key, value=value: {**state.get('small_fix'), key: value})
                 with self.subTest(key=key):
                     self.assertEqual(self.bot.kept_approvals(changed, [0x1000], units), {})
+            self.bot.config['review_backend'] = 'codex'  # another reviewer judges everything itself
+            self.assertEqual(self.bot.kept_approvals(state, [0x1000], units), {})
+            self.bot.config['review_backend'] = 'session'
         with mock.patch.object(self.bot, 'unit_text_digest', return_value='changed'):
             self.assertEqual(self.bot.kept_approvals(state, [0x1000], units), {})
 
