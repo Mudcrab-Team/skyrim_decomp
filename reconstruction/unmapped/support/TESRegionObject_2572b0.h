@@ -3,8 +3,9 @@
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140290000_4_f2.cpp:8
 // Adapted bodies: TESRegionObject_2572b0::ConvertOldToNew, from src/f4staging/f4blk_140290000_4_f2.cpp (0x1402944a0) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
-// TESRegionObject_2572b0::ConvertOldToNew, REGION_OBJECT_DATA_OLD, REGION_OBJECT_DATA, cDensity, cCluster, cMinSlopeDegrees, cMaxSlopeDegrees, sParentRadius, sGenerateNearRadius, sDistanceFromWaterLevel, eUnderwater, fDensity, fMinimumZ, fMaximumZ, aOld, aNew, fDistance, fNegDistance: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp; an address at the end of a name is added here
-// TESRegionObject_2572b0: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial view of TESRegionObject (skyrim_shared/world/TESRegionObject.h), which lacks the two records and ConvertOldToNew
+// cDensity, cCluster, cMinSlopeDegrees, cMaxSlopeDegrees, sParentRadius, sGenerateNearRadius, sDistanceFromWaterLevel, eUnderwater, fDensity, fMinimumZ, fMaximumZ, fDistance, fNegDistance: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
+// TESRegionObject_2572b0::ConvertOldToNew, REGION_OBJECT_DATA_OLD, REGION_OBJECT_DATA, aOld, aNew: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// TESRegionObject_2572b0: STANDIN GUESS(low); partial view of TESRegionObject (skyrim_shared/world/TESRegionObject.h), which lacks the two records and ConvertOldToNew
 // unk0A, unk07: GUESS(low); names chosen here: unk and Unk_ names say the place, the others the use
 #pragma once
 

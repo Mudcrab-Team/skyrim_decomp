@@ -2,8 +2,9 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // BSTArray, BSTArrayHeapAllocator::data, BSTArrayHeapAllocator::Free, BSTArrayBase::size: from bscore/BSTArray.h, labelled there
-// Function823df0: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); name chosen here, body adapted from the file named in the .cpp
-// Release_823df0, ClearElems_823df0, DeleteThis: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
+// Function823df0: GUESS(low); name chosen here, body adapted from the file named in the .cpp
+// Release_823df0, ClearElems_823df0: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
+// DeleteThis: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
 // Counted_823df0, Elem8_823df0, Elem16_823df0, SubObject_823df0, Holder_823df0, Function8235b0, Unk_00, element, size, count, remaining, object, refCount, extra, lists, subA, subB, pairs, a_object, unk00, unkB0, E, a, c, i: GUESS(low)
 #pragma once
 

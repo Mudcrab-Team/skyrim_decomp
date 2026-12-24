@@ -1,9 +1,9 @@
 // Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing; bshavok/hkArray.h, bshavok/LocalPointerArray_1b2b10.h, unmapped/support/Objaa6680.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
-// Object_ab8950::Functionab8950: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name is our own, the body is adapted from the sibling
-// ClearAndDeallocate_ab8950, a_array: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
-// Object_ab8950: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the word is the sibling's, not known as a class of the engine
+// Object_ab8950::Functionab8950: GUESS(low); the name is our own, the body is adapted from the sibling
+// ClearAndDeallocate_ab8950, a_array: GUESS(low); the momusdigital/f4_decomp code that the .cpp names has no such name
+// Object_ab8950: GUESS(low); the word is the sibling's, not known as a class of the engine
 // Functionabbad0, kCapacityMask, kNotOwned, unk00, part10, table20, unk30, part40, unk50, part70, unk71, value110: GUESS(low); names chosen here
 // hkArray, hkArray::_data, hkArray::_size, hkArray::_capacityAndFlags: from bshavok/hkArray.h, labelled there
 // GetArrayHeap, ArrayHeap::BlockFree: from bshavok/LocalPointerArray_1b2b10.h, labelled there

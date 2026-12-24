@@ -1,7 +1,7 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation momusdigital/f4_decomp@ac7151ed; unmapped/support/TESPackage_498880.h, labelled there; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
-// ComparePackageSchedules_49d110: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); name chosen here, body adapted from the file named in the .cpp
+// ComparePackageSchedules_49d110: GUESS(low); name chosen here, body adapted from the file named in the .cpp
 // left, right, result: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp; an address at the end of a name is added here
 // schedule, month, dayOfWeek, date, hour: GUESS(low)
 // TESPackage_49d110: STANDIN GUESS(low); partial view of TESPackage (skyrim/ai/TESPackage.h), which lacks the schedule; only what the code uses is declared

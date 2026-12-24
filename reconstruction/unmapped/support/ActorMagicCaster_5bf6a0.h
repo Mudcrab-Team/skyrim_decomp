@@ -1,7 +1,7 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation momusdigital/f4_decomp@ac7151ed; skyrim_shared/magic/SpellItem_5d5310.h, labelled there; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
-// ActorMagicCaster_5bf6a0::Function5bf6a0: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); name chosen here, body adapted from the file named in the .cpp
+// ActorMagicCaster_5bf6a0::Function5bf6a0: GUESS(low); name chosen here, body adapted from the file named in the .cpp
 // ActorMagicCaster_5bf6a0: STANDIN GUESS(low); partial view of ActorMagicCaster (skyrim/magic/ActorMagicCaster_5bf7b0.h), a class the image's type information names, only what the code uses is declared
 // Actor_5bf6a0: STANDIN GUESS(low); partial view of Actor, only what the code uses is declared
 // ActorValueOwner_5bf6a0: STANDIN GUESS(low); partial view of ActorValueOwner, only what the code uses is declared

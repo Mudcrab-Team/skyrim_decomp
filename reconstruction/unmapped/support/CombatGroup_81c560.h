@@ -3,8 +3,9 @@
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // CombatGroup_81c560: GUESS(low) STANDIN; partial view of CombatGroup (skyrim/ai/combat/CombatGroup_819730.h), which lacks these functions
 // NiPoint3_81c560: GUESS(low) STANDIN; partial view of NiPoint3 (gamebryo/nimain/NiPoint3.h), whose default constructor this code does not follow
-// ComputeTotalBoundingSphere, SqrLength, x, y, z, apCorners, abFlag, arCenter, corners, p, s, ax, ay, az: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
-// Function81c560, Function81c650: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); names chosen here, bodies adapted from the file named in the .cpp
+// corners: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
+// ComputeTotalBoundingSphere, SqrLength, x, y, z, apCorners, abFlag, arCenter, p, s, ax, ay, az: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// Function81c560, Function81c650: GUESS(low); names chosen here, bodies adapted from the file named in the .cpp
 // Function81c850, Function81ca00: GUESS(low)
 #pragma once
 

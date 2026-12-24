@@ -1,7 +1,7 @@
 // Source exposure: mixed (community declarations; names and structure of the sibling decompilation momusdigital/f4_decomp@ac7151ed; the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
-// Owner391ce0::Load: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); name chosen here, body adapted from the file named in the .cpp
+// Owner391ce0::Load: GUESS(low); name chosen here, body adapted from the file named in the .cpp
 // Owner391ce0: GUESS(low); a record of a quest objective read from a saved game
 // TESForm, TESForm::LookupByID, TESQuest, BGSQuestObjective: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only what the code uses is declared, under the names main's units use
 // TESQuest::GetObjective: STANDIN GUESS(low); only what the code uses is declared, under the names main's units use

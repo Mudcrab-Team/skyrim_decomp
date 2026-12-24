@@ -1,7 +1,7 @@
 // Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; bshavok/hkError.h, labelled there; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
-// Functionc469e0: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); name chosen here, body adapted from the file named in the .cpp
+// Functionc469e0: GUESS(low); name chosen here, body adapted from the file named in the .cpp
 // Calleec45f30, Calleec46390, Calleec461a0, Calleec460d0, Calleec46090, FreeBlocksc469e0, Listc469e0, Valuec469e0, data, count, flags, a_first, a_second, a_third, a_fourth, a_fifth, a_allocator, a_data, a_blocks, list, value, unk00, router, kOwnedFlag: GUESS(low)
 // hkMemoryRouter, hkMemoryAllocator, BlockFree, g_hkMemoryRouterTlsSlot, TlsGetValue, allocator58: from bshavok/hkError.h, labelled there
 #pragma once

@@ -3,9 +3,10 @@
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141f20000_b_o2.cpp:90
 // Adapted bodies: Functionb1d340, from src/f4staging/f4blk_141f20000_b_o2.cpp (0x141f2b180) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
-// Functionb1d340: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name is our own, the body is adapted from the sibling
-// m_messages, m_data, m_size, a, i, base, p: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp; an address at the end of a name is added here
-// Owner_b1d340, Array_b1d340: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the word is the sibling's, not known as a class of the engine
+// Functionb1d340: GUESS(low); the name is our own, the body is adapted from the sibling
+// a, i, base, p: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
+// m_messages, m_data, m_size: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// Owner_b1d340, Array_b1d340: GUESS(low); the word is the sibling's, not known as a class of the engine
 // a_object: GUESS(low); name chosen here
 // Functionaa77d0: from unmapped/support/FreeFunction_aa77d0.h, labelled there
 #pragma once

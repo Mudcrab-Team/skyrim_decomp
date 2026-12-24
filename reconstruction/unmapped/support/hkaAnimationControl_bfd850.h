@@ -1,8 +1,10 @@
 // Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; unmapped/support/Objbfd790.h, labelled there; unmapped/support/FreeFunction_b06c90.h, labelled there; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
-// hkaAnimationControl_bfd850::getExtractedMotionDeltaReferenceFrameInternal: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); name chosen here, body adapted from the file named in the .cpp
-// hkaAnimationControl_bfd850, hkQsTransformf_bfd850, getFutureLocalTimeAndNumLoops, setIdentity, getExtractedMotionDelta, m_localTime, m_binding, m_translation, m_rotation, m_scale, m_animation, a_deltaTime, a_motion, a_cropStart, a_cropEnd, futureLocalTime, loops, localTime, futureTime, loopCount, motion, cropStart, cropEnd: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// hkaAnimationControl_bfd850::getExtractedMotionDeltaReferenceFrameInternal: GUESS(low); name chosen here, body adapted from the file named in the .cpp
+// hkaAnimationControl_bfd850, hkQsTransformf_bfd850: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
+// getFutureLocalTimeAndNumLoops, setIdentity, getExtractedMotionDelta, m_localTime, m_binding, m_translation, m_rotation, m_scale, m_animation, futureLocalTime, loops, localTime: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// a_deltaTime, a_motion, a_cropStart, a_cropEnd, futureTime, loopCount, motion, cropStart, cropEnd: GUESS(low); momusdigital/f4_decomp declares no such name in this class
 // hkaAnimation_bfd850: GUESS(low) STANDIN; partial view of hkaAnimation (bshavok/hkbClipGenerator_ae9710.h), only its table up to the called slot is declared
 // hkaAnimationBinding_bfd850: GUESS(low) STANDIN; partial view of hkaAnimationBinding (bshavok/hkaAnimationBinding_bfad00.h), only what the code uses is declared
 // Unk_00 to Unk_0C, unk08, unk14, unk18, unk00: GUESS(low)

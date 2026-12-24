@@ -1,8 +1,8 @@
 // Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; bshavok/hkReferencedObject.h, labelled there; bshavok/LocalPointerArray_1b2b10.h, labelled there; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
-// Ownerc28fa0::~Ownerc28fa0: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); name chosen here, body adapted from the file named in the .cpp
-// data, size: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// Ownerc28fa0::~Ownerc28fa0: GUESS(low); name chosen here, body adapted from the file named in the .cpp
+// data, size: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
 // Ownerc28fa0, Shapec28fa0, Arrayc28fa0, capacity, records, shorts, unk08, unk28, kItemSize: GUESS(low)
 // hkpShapeContainer_c28fa0: GUESS(low) STANDIN; partial view of hkpShapeContainer (bshavok/hkpSingleShapeContainer_b36f10.h), only its virtual destructor is declared
 // hkBaseObject: from bshavok/hkReferencedObject.h, labelled there

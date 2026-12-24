@@ -3,9 +3,10 @@
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141980000_b_o2.cpp:297
 // Adapted bodies: Functionab50f0, from src/f4staging/f4blk_141980000_b_o2.cpp (0x14198b590) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
-// Functionab50f0: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name is our own, the body is adapted from the sibling
-// object, dest, node, out: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp; an address at the end of a name is added here
-// Object_ab50f0, Transform_ab50f0: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the word is the sibling's, not known as a class of the engine
+// Functionab50f0: GUESS(low); the name is our own, the body is adapted from the sibling
+// object, dest, node: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
+// out: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// Object_ab50f0, Transform_ab50f0: GUESS(low); the word is the sibling's, not known as a class of the engine
 // The placement of Unk_08 and Unk_03 in Object_ab50f0 is not the one of the file named in the .cpp.
 // first, second, unk00, Unk_00, Unk_01, Unk_02, Unk_03, Unk_04, Unk_05, Unk_06, Unk_07, Unk_08: GUESS(low); names chosen here
 // Calleeaa43a0, Objaa4410, Localaa4410: from unmapped/support/Objaa4410.h, labelled there

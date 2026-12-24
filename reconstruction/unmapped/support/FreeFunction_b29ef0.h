@@ -3,8 +3,10 @@
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1419b0000_e_o2.cpp:589
 // Adapted bodies: Functionb29ef0, from src/f4staging/f4blk_1419b0000_e_o2.cpp (0x1419bec40) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
-// Functionb29ef0: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name is our own, the body is adapted from the sibling
-// Layout_b29ef0, total, first, second, layout, outFirst, outSecond, sum, scaled: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp; an address at the end of a name is added here
+// Functionb29ef0: GUESS(low); the name is our own, the body is adapted from the sibling
+// layout, outFirst, outSecond, sum, scaled: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
+// Layout_b29ef0: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
+// total, first, second: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
 // The placement of total, first and second in Layout_b29ef0 is not the one of the file named in the .cpp.
 // unk00, unk78: GUESS(low); names chosen here
 #pragma once

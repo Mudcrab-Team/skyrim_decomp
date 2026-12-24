@@ -1,7 +1,7 @@
 // Source exposure: mixed (community declarations; names declared in merged units; names and structure of the sibling decompilation momusdigital/f4_decomp@ac7151ed; bsmain/TES.h, labelled there; skyrim_shared/extradata/ExtraDataList_163470.h, labelled there; the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
-// Function2c9140: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); name chosen here, body adapted from the file named in the .cpp
+// Function2c9140: GUESS(low); name chosen here, body adapted from the file named in the .cpp
 // TES, TES::GetWorldSpace, TES::interiorCell: from bsmain/TES.h, labelled there
 // TESWorldSpace, TESWorldSpace::CellAtCoordinates: STANDIN GUESS(low); as declared in skyrim_shared/world/TESWorldSpace.h, which cannot be included beside bsmain/TES.h
 // NiPoint3: from bsmain/TES.h (through its includes), labelled there

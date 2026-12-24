@@ -3,12 +3,13 @@
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1419b0000_6_o2.cpp:245
 // Adapted bodies: hkbVariableBindingSet_aff980::removeBindingsByType, from src/f4staging/f4blk_1419b0000_6_o2.cpp (0x1419b6500) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
-// hkbVariableBindingSet_aff980::removeBindingsByType, bindingType, i, m_stringAndFlag, Binding, BindingType, BINDING_TYPE_VARIABLE, BINDING_TYPE_CHARACTER_PROPERTY, m_memberPath, m_memberClass, m_offsetInObjectPlusOne, m_offsetInArrayPlusOne, m_rootVariableIndex, m_variableIndex, m_bitIndex, m_bindingType, m_memberType, m_variableType, m_flags, BindingArray, m_data, m_size, m_capacityAndFlags, removeAt, index, m_bindings, m_indexOfBindingToEnable, m_hasOutputBinding, m_initializedOffsets: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp; an address at the end of a name is added here
+// i, BindingType, BINDING_TYPE_VARIABLE, BINDING_TYPE_CHARACTER_PROPERTY, m_memberPath, m_memberClass, m_offsetInObjectPlusOne, m_offsetInArrayPlusOne, m_rootVariableIndex, m_variableIndex, m_bitIndex, m_bindingType, m_memberType, m_variableType, m_flags, m_data, m_size, m_capacityAndFlags, removeAt, index: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
+// hkbVariableBindingSet_aff980::removeBindingsByType, bindingType, m_stringAndFlag, Binding, BindingArray, m_bindings, m_indexOfBindingToEnable, m_hasOutputBinding, m_initializedOffsets: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
 // src, dst, k, unk25: GUESS(low); names chosen here
-// hkStringPtr_aff980: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial view of hkStringPtr (bshavok/hkbNode.h), which lacks the destructor
+// hkStringPtr_aff980: STANDIN GUESS(low); partial view of hkStringPtr (bshavok/hkbNode.h), which lacks the destructor
 // hkReferencedObject: from bshavok/hkReferencedObject.h, labelled there
 // Functionaa77d0: from unmapped/support/FreeFunction_aa77d0.h, labelled there
-// hkbVariableBindingSet_aff980: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial view of hkbVariableBindingSet (bshavok/hkbVariableBindingSet_adfdb0.h), which lacks the members and removeBindingsByType
+// hkbVariableBindingSet_aff980: STANDIN GUESS(low); partial view of hkbVariableBindingSet (bshavok/hkbVariableBindingSet_adfdb0.h), which lacks the members and removeBindingsByType
 #pragma once
 
 #include <cstdint>

@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // GameFunctions: GUESS(low); a static container for script command handlers; the original owner is unverified
-// GameFunctions::GetLineOfSight: CRASHLOGGER_PDB(59818@2026.10.24) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the condition function of the command, body adapted from the file named in the .cpp
+// GameFunctions::GetLineOfSight: CRASHLOGGER_PDB(59818@2026.10.24); the condition function of the command, body adapted from the file named in the .cpp
 // Actor, Actor::GetLineOfSightImplementation: from skyrim_shared/actors/Actor_6a2400.h, labelled there
 // ConsoleLog, ConsoleLog::Function90f1b0: from skyrim/interface/ConsoleLog_90f1b0.h, labelled there
 // TESObjectREFR, formType, PlayerCharacter: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only what the code uses is declared

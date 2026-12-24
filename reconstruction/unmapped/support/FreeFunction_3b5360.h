@@ -1,7 +1,7 @@
 // Source exposure: mixed (names and structure of the sibling decompilation momusdigital/f4_decomp@ac7151ed; bscore/BSSimpleList_1c7780.h, labelled there; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
-// TESFaction::ModCrimeGoldValue: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name and signature skyrim_shared/actors/Actor_67e9d0.h uses, body adapted from the file named in the .cpp
+// TESFaction::ModCrimeGoldValue: GUESS(low); the name and signature skyrim_shared/actors/Actor_67e9d0.h uses, body adapted from the file named in the .cpp
 // TESFaction, TESFaction::SetCrimeGoldValue, TESNPC: STANDIN GUESS(low); the names and signatures the merged unit skyrim_shared/actors/Actor_67e9d0.h uses
 // MemMgrGuard_369ac98, MemMgrInst_369a810, MemMgrEnsure_cde810, MemMgrAlloc_cde250: from bscore/BSSimpleList_1c7780.h, labelled there
 // HashKeyce25f0: GUESS(low); as in the merged unit bsinput/BSInputDevice_d6eeb0.h

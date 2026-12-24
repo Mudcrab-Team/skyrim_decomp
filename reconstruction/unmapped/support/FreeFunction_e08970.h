@@ -3,7 +3,10 @@
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1422f0000_f_o2.cpp:9
 // Adapted bodies: ClosestPointOnRectangle_e08970, from src/f4staging/f4blk_1422f0000_f_o2.cpp (0x1422ff0a0) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
-// ClosestPointOnRectangle_e08970, Rect_e08970, x1, y1, x2, y2, Region, Left, Middle, Right, Top, Center, Bottom, r, p, a_x, a_y, Point_e08970, topLeft, topRight, bottomLeft, bottomRight, left, top, right, bottom, region, t: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp; an address at the end of a name is added here
+// Region, Left, Middle, Right, Top, Center, Bottom, r, p, topLeft, topRight, bottomLeft, bottomRight, left, top, right, bottom, region, t: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
+// ClosestPointOnRectangle_e08970, Rect_e08970, Point_e08970: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
+// x1, y1, x2, y2: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// a_x, a_y: GUESS(low); momusdigital/f4_decomp declares no such name in this class
 // ItemQueries, ItemQueryData, Point2D, ProjectPoint_e07530, x, y: from leaves/ItemQueries.h, labelled there
 #pragma once
 

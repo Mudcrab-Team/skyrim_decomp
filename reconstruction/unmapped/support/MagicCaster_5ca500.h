@@ -1,7 +1,7 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation momusdigital/f4_decomp@ac7151ed; skyrim/magic/ActorMagicCaster.h, labelled there; skyrim_shared/actors/Actor_68fb00.h, labelled there; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
-// MagicCaster_5ca500::CastSpellImmediate: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); name chosen here, body adapted from the file named in the .cpp
+// MagicCaster_5ca500::CastSpellImmediate: GUESS(low); name chosen here, body adapted from the file named in the .cpp
 // MagicCaster_5ca500: STANDIN GUESS(low); partial view of ActorMagicCaster (skyrim/magic/ActorMagicCaster.h), a class the image's type information names, only what the code uses is declared
 // Reference_5ca500: STANDIN GUESS(low); partial view of TESObjectREFR, only what the code uses is declared
 // PrepareSpell, ResetCastValues, pCurrentSpell, uiState, fCastingTimer, fPowerMult, fMagnitudeOverride, uiFlags40, a_spell, a_loadCast, a_desiredTarget, a_adjustOnlyHostile, a_magnitudeOverride, targetCount: GUESS(low)

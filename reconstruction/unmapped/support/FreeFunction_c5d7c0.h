@@ -3,9 +3,11 @@
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1417c0000_d_o2.cpp:408
 // Adapted bodies: Functionc5d7c0, from src/f4staging/f4blk_1417c0000_d_o2.cpp (0x1417cda10) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
-// Functionc5d7c0: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name is our own, the body is adapted from the sibling
-// Object2_c5d7c0, mc, apArg1, apArg2, apArg3, apArg4: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp; an address at the end of a name is added here
-// Object_c5d7c0: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the word is the sibling's, not known as a class of the engine
+// Functionc5d7c0: GUESS(low); the name is our own, the body is adapted from the sibling
+// apArg1, apArg2, apArg3, apArg4: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
+// Object2_c5d7c0: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
+// mc: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// Object_c5d7c0: GUESS(low); the word is the sibling's, not known as a class of the engine
 // Read from the pinned image, not taken from the file named in the .cpp: the number 0xffff.
 // Functionc61840, g_table1_c5d7c0, unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk3C, unk40, unk48, unk4C, unk50, unk58, unk5C, pointer10, first, unk19, unk1A, unk1C, unk24: GUESS(low); names chosen here: unk and Unk_ names say the place, the others the use
 #pragma once

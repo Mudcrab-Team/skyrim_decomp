@@ -1,7 +1,8 @@
 // Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing; unmapped/support/hkbWorld_ad98a0.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
-// JobThreadPool_ad9bf0, count: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp; an address at the end of a name is added here
+// count: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
+// JobThreadPool_ad9bf0: GUESS(low); the momusdigital/f4_decomp code that the .cpp names has no such name
 // firstName, hkTimerBeginList_ad9bf0, a_list, a_first, Unk_00 to Unk_04, a_queue, a_count, Functionad9dc0, Functionad9e20, g_timerStepMultithreaded19c10f0, g_timerStepBegin19c0d60, g_timerStepJobs19c1110, g_timerStepSecond19c1120, g_timerStepThird19c1130, kJobCount: GUESS(low); names chosen here
 // hkbWorld, hkbWorld::stepMultithreaded, hkJobQueue, hkJobThreadPool, deltaTime, jobQueue, threadPool, hkTimerCommand, hkMonitorStream, g_hkMonitorStreamTlsIndex, hkTimerCommandAdd, g_timerEnd, TlsGetValue: from unmapped/support/hkbWorld_ad98a0.h, labelled there
 // a_world, stream, command, pool: GUESS(low)

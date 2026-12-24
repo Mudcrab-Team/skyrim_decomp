@@ -1,7 +1,7 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation momusdigital/f4_decomp@ac7151ed; skyrim/magic/ActiveEffect_5bb090.h and unmapped/support/LightEffect_5c9750.h, labelled there; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
-// AttachBestLightVisitor_5c94a0::Function5c94a0: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); name chosen here, body adapted from the file named in the .cpp
+// AttachBestLightVisitor_5c94a0::Function5c94a0: GUESS(low); name chosen here, body adapted from the file named in the .cpp
 // AttachBestLightVisitor_5c94a0: STANDIN GUESS(low); partial view of LightEffect::AttachBestLightVisitor, a class the image's type information names, only what the code uses is declared
 // EffectView_5c94a0: STANDIN GUESS(low); partial view of ActiveEffect, only what the code uses is declared
 // SettingView_5c94a0: STANDIN GUESS(low); partial view of EffectSetting, only what the code uses is declared

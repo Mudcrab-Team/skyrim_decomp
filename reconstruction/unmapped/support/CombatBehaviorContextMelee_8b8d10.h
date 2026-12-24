@@ -1,8 +1,11 @@
 // Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing; skyrim/ai/combat/CombatBehaviorSavedData.h, labelled there; gamebryo/nimain/NiPointer.h, labelled there).
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
-// CombatBehaviorContextMelee_8b8d10::LoadGame, CombatBehaviorContextMelee_8b8d10::GatherAttackData, AttackData_8b8d10, a_buffer, attackDataCount, i, temp: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
-// CombatBehaviorContextMelee_8b8d10: GUESS(low) STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial view, only what the code uses is declared
+// i, temp: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
+// CombatBehaviorContextMelee_8b8d10::LoadGame, CombatBehaviorContextMelee_8b8d10::GatherAttackData: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// AttackData_8b8d10, attackDataCount: GUESS(low); the momusdigital/f4_decomp code that the .cpp names has no such name
+// a_buffer: GUESS(low); momusdigital/f4_decomp declares no such name in this class
+// CombatBehaviorContextMelee_8b8d10: GUESS(low) STANDIN; as in the momusdigital/f4_decomp code that the .cpp names, with an address added here; partial view, only what the code uses is declared
 // Point3_8b8d10, AttackArray_8b8d10, unk00, unk04, timeStamp, unk0C, unk10, attackData, unk30, unk34, aimController, pAttackData, attackVector, attackTranslation, attackDistance, attackTime, recoveryTimer, data, capacity, size, unk14, x, y, z: GUESS(low); names chosen here
 // AITimeStamp, AITimeStamp::LoadGame, AITimer, AITimer::AITimer, AITimer::LoadGame, BGSLoadGameBuffer, BGSLoadGameBuffer::LoadObject, BGSLoadGameBuffer::LoadValue, CombatObject: from skyrim/ai/combat/CombatBehaviorSavedData.h, labelled there
 // NiPointer: from gamebryo/nimain/NiPointer.h, labelled there

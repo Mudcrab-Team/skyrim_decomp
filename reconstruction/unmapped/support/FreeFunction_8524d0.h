@@ -1,7 +1,7 @@
 // Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing; skyrim/ai/combat/CombatManager_852b90.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
-// Function8524d0: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name is our own, the body is adapted from the sibling
+// Function8524d0: GUESS(low); the name is our own, the body is adapted from the sibling
 // Function7c1530, Object_8524d0, Holder_8524d0, Target_8524d0, Unk_00 to Unk_DB, Unk_DC, a_first, a_second, a_third, first, second, kType, unk00, unk08, holder, current, type: GUESS(low); names chosen here: unk and Unk_ names say the place, the others the use
 // CombatManager, CombatManager::sub_853180: from skyrim/ai/combat/CombatManager_852b90.h, labelled there
 #pragma once

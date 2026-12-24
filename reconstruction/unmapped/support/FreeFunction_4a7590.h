@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // TESConditionItem_4a7590: GUESS(low) STANDIN; partial view of TESConditionItem (skyrim_shared/conditions/TESCondition_4a6940.h), a class main declares, which lacks these members
-// InitItem: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); name chosen here, body adapted from the file named in the .cpp
+// InitItem: GUESS(low); name chosen here, body adapted from the file named in the .cpp
 // mode, targetID, reference, form, formType: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp; an address at the end of a name is added here
 // a_owner, flags: GUESS(low)
 // TESForm, TESForm::GetFile, TESForm::AddCompileIndex, TESForm::LookupByID, TESForm::formType, TESFile: from skyrim_shared/world/TESObjectCELL.h, labelled there

@@ -3,9 +3,10 @@
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142510000_0_f2.cpp:9
 // Adapted bodies: BSNavmeshBounds_11ec320::IsPointInBounds, from src/f4staging/f4blk_142510000_0_f2.cpp (0x1425106e0) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
-// BSNavmeshBounds_11ec320::IsPointInBounds, NavMeshBoundsTriangle, BoundingBoxMin, BoundingBoxMax, pTriangles, pVertices, uiNumTriangles, x, y, z, indices, aTriVert1Loc, aTriVert2Loc, aTriVert3Loc, aLocation, afZDiff, afMaxZdistAbove, afMaxZdistBelow, aPoint, bResult, zdiff, i, tri: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp; an address at the end of a name is added here
-// BSNavmeshBounds_11ec320: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial view of BSNavmeshBounds (unmapped/support/FreeFunction_4dd310.h), which lacks IsPointInBounds, the triangles and the vertices
-// NiPoint3_11ec320: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial view of NiPoint3 (gamebryo/nimain/NiPoint3.h), which lacks a plain form in the global namespace
+// indices, aTriVert1Loc, aTriVert2Loc, aTriVert3Loc, aLocation, afZDiff, afMaxZdistAbove, afMaxZdistBelow, bResult, zdiff, i, tri: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
+// BSNavmeshBounds_11ec320::IsPointInBounds, NavMeshBoundsTriangle, BoundingBoxMin, BoundingBoxMax, pTriangles, pVertices, uiNumTriangles, x, y, z, aPoint: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// BSNavmeshBounds_11ec320: STANDIN GUESS(low); partial view of BSNavmeshBounds (unmapped/support/FreeFunction_4dd310.h), which lacks IsPointInBounds, the triangles and the vertices
+// NiPoint3_11ec320: STANDIN GUESS(low); partial view of NiPoint3 (gamebryo/nimain/NiPoint3.h), which lacks a plain form in the global namespace
 // Read from the pinned image, not taken from the file named in the .cpp: the number 180.
 // Function11fa5f0, first, second, third: GUESS(low); names chosen here: unk and Unk_ names say the place, the others the use
 #pragma once

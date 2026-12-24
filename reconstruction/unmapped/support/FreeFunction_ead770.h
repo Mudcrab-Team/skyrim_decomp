@@ -3,8 +3,9 @@
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b30000_e_o2.cpp:211
 // Adapted bodies: Functionead770, from src/f4staging/f4blk_141b30000_e_o2.cpp (0x141b3e540) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
-// Functionead770: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name is our own, the body is adapted from the sibling
-// name, replacement, length, p, i, kBackslash, kSlash: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp; an address at the end of a name is added here
+// Functionead770: GUESS(low); the name is our own, the body is adapted from the sibling
+// name, replacement, length, p, i: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
+// kBackslash, kSlash: GUESS(low); the momusdigital/f4_decomp code that the .cpp names has no such name
 #pragma once
 
 #include <cstddef>

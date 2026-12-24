@@ -1,9 +1,10 @@
 // Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
-// Functionb21940: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name is our own, the body is adapted from the sibling
-// length, data, index, limit, ch, bytes, temp: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp; an address at the end of a name is added here
-// StringData_b21940: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the word is the sibling's, not known as a class of the engine
+// Functionb21940: GUESS(low); the name is our own, the body is adapted from the sibling
+// data, index, limit, ch, bytes, temp: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
+// length: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// StringData_b21940: GUESS(low); the word is the sibling's, not known as a class of the engine
 // g_characters20c25b0, text, a_object: GUESS(low); names chosen here
 // a_text, a_part, strstr: GUESS(low); the last is the C library function
 #pragma once

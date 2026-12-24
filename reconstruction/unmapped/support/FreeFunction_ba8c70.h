@@ -1,7 +1,7 @@
 // Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; bshavok/LocalPointerArray_1b2b10.h, labelled there; bshavok/hkArray.h, labelled there; leaves/HavokRouterArrayTeardownDeallocators.h, labelled there; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
-// Ownerba8c70::~Ownerba8c70: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); name chosen here, body adapted from the file named in the .cpp
+// Ownerba8c70::~Ownerba8c70: GUESS(low); name chosen here, body adapted from the file named in the .cpp
 // Ownerba8c70, Calleeba8d80, pointers, a_owner, unk08: GUESS(low)
 // ArrayHeap, GetArrayHeap, BlockFree: from bshavok/LocalPointerArray_1b2b10.h, labelled there
 // hkArray, _data, _size, _capacityAndFlags: from bshavok/hkArray.h, labelled there

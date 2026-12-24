@@ -1,8 +1,9 @@
 // Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; unmapped/wrappers/FreeFunction_bf9e10.h, labelled there; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
-// Functionbf9770: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); name chosen here, body adapted from the file named in the .cpp
-// a_key, a_flag, index, entry: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// Functionbf9770: GUESS(low); name chosen here, body adapted from the file named in the .cpp
+// index, entry: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// a_key, a_flag: GUESS(low); the momusdigital/f4_decomp code that the .cpp names has no such name
 // Statebf9770, Calleebf9f00, Calleebfa4b0, Calleebfa3f0, a_object, a_state, a_entry, unk38, entries, kEntrySize: GUESS(low)
 // Functionbf9e10, Hostbf9e10, Statebf9e10: from unmapped/wrappers/FreeFunction_bf9e10.h, labelled there
 #pragma once

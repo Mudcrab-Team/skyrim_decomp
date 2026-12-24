@@ -4,8 +4,10 @@
 // TESObjectREFR, TESObjectREFR::GetTeleportData, TESObjectREFR::data, OBJ_REFR::objectReference, TESForm::formType, FormType, DoorTeleportData: from skyrim_shared/refs/TESObjectREFR.h, labelled there
 // TESObjectREFRTyped, TESObjectREFRTyped::Function301500: from skyrim_shared/refs/TESObjectREFRTyped.h, labelled there
 // TESObjectREFR_6e6530, Actor_6e6530: GUESS(low) STANDIN; partial views of TESObjectREFR (skyrim_shared/refs/TESObjectREFR.h) and Actor (bsscript/Actor.h), which lack these members
-// Function6e6530: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); name chosen here, body adapted from the file named in the .cpp
-// IsDead, apRef, apActor, abKill, aIsTeleport, abFlag, teleport: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
+// Function6e6530: GUESS(low); name chosen here, body adapted from the file named in the .cpp
+// apRef, teleport: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
+// IsDead, apActor, abKill, aIsTeleport: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// abFlag: GUESS(low); momusdigital/f4_decomp declares no such name in this class
 // Function300cf0: GUESS(low)
 // GetLock: GUESS(low); as bsscript/GameFunctions_358c70.h names the function at 0x301360
 // Function191c00, ObjectRefHandle, BSPointerHandle: GUESS(low); as bsscript/GameFunctions_358c70.h declares them

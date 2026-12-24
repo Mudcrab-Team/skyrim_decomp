@@ -1,7 +1,7 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation momusdigital/f4_decomp@ac7151ed; bsmain/TES.h, skyrim_shared/world/TESWorldSpace_30db60.h and bsscript/Actor_6abc00.h, labelled there; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
-// Function659be0: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); name chosen here, body adapted from the file named in the .cpp
+// Function659be0: GUESS(low); name chosen here, body adapted from the file named in the .cpp
 // PlayerView_659be0: STANDIN GUESS(low); partial view of PlayerCharacter, only what the code uses is declared
 // CellView_659be0: STANDIN GUESS(low); partial view of TESObjectCELL, only what the code uses is declared
 // g_tes32303b8: GUESS(low); as repository unit 0x1a2520 names it

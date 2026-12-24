@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Projectile_7fc140, TESObjectREFR_7fc140, TESObjectLIGH_7fc140, TESBoundObject_7fc140, NiLight_7fc140: GUESS(low) STANDIN; partial views of TESObjectREFR, TESObjectLIGH, TESBoundObject and NiLight, declaring what the code uses
-// AttachLight, IsDeleted, Get3D, GenDynamic, DeleteThis, pBaseObject, spLight, flags, pLight, refCount, apRefr, apNode, abA, abB, abC: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
+// AttachLight, IsDeleted, Get3D, GenDynamic, DeleteThis, pBaseObject, spLight, flags, pLight, refCount, apRefr, apNode, abA, abB, abC: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
 // NiAVObject_7fc140, AtomicDecrement_7fc140, v, count, unk08, unk18, unk48, Unk_00 to Unk_6F: GUESS(low)
 // unk00, light, newLight, old: GUESS(low)
 #pragma once

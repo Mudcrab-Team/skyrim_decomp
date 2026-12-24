@@ -4,7 +4,8 @@
 // AIProcess, TESPackage, AIProcess::currentPackage, AIProcess::GetRunOncePackage, AIProcess::GetProcedureIndexRunning, TESPackage::procedureType, g_packageProcedures20b7dc0: from skyrim/ai/AIProcess_6e9b70.h, labelled there
 // AIProcess_6e9220, AIProcess_6e9220::Function6e9220: GUESS(low) STANDIN; partial view of AIProcess (skyrim/ai/AIProcess_6e9b70.h), which lacks this function
 // TESPackage_6e9220: GUESS(low) STANDIN; partial view of TESPackage (skyrim/ai/AIProcess_6e9b70.h), which lacks these members
-// apActor, fRadius, pPackage, iType, abFlag, pLocation, pTarget: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
+// fRadius, pPackage, iType: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
+// apActor, abFlag, pLocation, pTarget: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
 // Function49e290, Function49e410, kDefaultRadius1820e34, unk00, unk48: GUESS(low)
 // Actor, package: from skyrim/ai/AIProcess_6e9b70.h, labelled there
 #pragma once

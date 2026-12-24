@@ -3,7 +3,7 @@
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141ab0000_e_o2.cpp:342
 // Adapted bodies: Functionac46b0, from src/f4staging/f4blk_141ab0000_e_o2.cpp (0x141abedd0) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
-// Functionac46b0: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name is our own, the body is adapted from the sibling
+// Functionac46b0: GUESS(low); the name is our own, the body is adapted from the sibling
 // str, value, source, length, text, textLength, end, format: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp; an address at the end of a name is added here
 // Buffer_ac46b0, unk00, size, buffer, Functionaae3a0, Functionaade60, g_value_19bee6c, g_value_19c06f8: GUESS(low); names chosen here
 // hkString, Functionaa5a90: from bshavok/hkString_aa5a90.h, labelled there

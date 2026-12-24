@@ -1,7 +1,7 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation momusdigital/f4_decomp@ac7151ed; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
-// Function51ab70: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); name chosen here, body adapted from the file named in the .cpp
+// Function51ab70: GUESS(low); name chosen here, body adapted from the file named in the .cpp
 // query, index, child: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp; an address at the end of a name is added here
 // CellQuery_51ab70, CellNode_51ab70, IsReady, HasChildren, node, children, flags: GUESS(low)
 // unk00, unk38, unk44, unk48: GUESS(low)

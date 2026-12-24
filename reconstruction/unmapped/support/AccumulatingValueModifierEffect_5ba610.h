@@ -1,7 +1,7 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation momusdigital/f4_decomp@ac7151ed; skyrim_shared/magic/MagicTarget_5d26e0.h, labelled there; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
-// AccumulatingValueModifierEffect_5ba610::Function5ba610: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); name chosen here, body adapted from the file named in the .cpp
+// AccumulatingValueModifierEffect_5ba610::Function5ba610: GUESS(low); name chosen here, body adapted from the file named in the .cpp
 // AccumulatingValueModifierEffect_5ba610: STANDIN GUESS(low); partial view of AccumulatingValueModifierEffect (skyrim/magic/AccumulatingValueModifierEffect_5ba2d0.h), a class the image's type information names, only what the code uses is declared
 // Actor_5ba610: STANDIN GUESS(low); partial view of Actor, only what the code uses is declared
 // ActorValueOwner_5ba610: STANDIN GUESS(low); partial view of ActorValueOwner, only what the code uses is declared

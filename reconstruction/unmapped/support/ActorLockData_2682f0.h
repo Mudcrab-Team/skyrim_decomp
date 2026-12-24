@@ -1,7 +1,7 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation momusdigital/f4_decomp@ac7151ed; bscore/MemoryManager.h and unmapped/support/FreeFunction_10c240.h, labelled there; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
-// ActorLockData_2682f0::operator=: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp; an address at the end of a name is added here
+// ActorLockData_2682f0::operator=: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
 // ActorLockEntry_2682f0, other: GUESS(low)
 // ActorLockData_2682f0: GUESS(low) STANDIN; partial view of ActorLockData (skyrim_shared/actors/ActorLockData_268110.h), which lacks the copy assignment and declares the four bytes at 20 as one word
 // entries, entryCount, unk00, unk04, unk08, unk10, unk21, unk22, unk23, memory, size: GUESS(low)

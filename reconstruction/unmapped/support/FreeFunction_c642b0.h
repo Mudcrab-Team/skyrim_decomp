@@ -3,9 +3,11 @@
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1417d0000_8_o2.cpp:835
 // Adapted bodies: Functionc642b0, from src/f4staging/f4blk_1417d0000_8_o2.cpp (0x1417d8de0) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
-// Functionc642b0: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name is our own, the body is adapted from the sibling
-// Output_c642b0, LocalArray_c642b0, getSize, source, data, count, capacity, object, output, local, i, read, result, maxCount, numBytes, value, out: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp; an address at the end of a name is added here
-// Object_c642b0, Source_c642b0: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the word is the sibling's, not known as a class of the engine; Unk_05 and Unk_09 are not placed as in that file
+// Functionc642b0: GUESS(low); the name is our own, the body is adapted from the sibling
+// object, output, local, read, result, maxCount, numBytes: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
+// Output_c642b0, LocalArray_c642b0: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
+// getSize, source, data, count, capacity, i, value, out: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// Object_c642b0, Source_c642b0: GUESS(low); the word is the sibling's, not known as a class of the engine; Unk_05 and Unk_09 are not placed as in that file
 // unk08, Unk_00, Unk_01, Unk_02, Unk_03, Unk_04, Unk_05, Unk_06, Unk_07, Unk_08, Unk_09: GUESS(low); names chosen here
 // FieldLeafab23a0, Read: GUESS(low); from unmapped/fields/FieldLeafab23a0.h, labelled there
 // Unkab16c0, Functionab16c0: GUESS(low); from unmapped/leaves/Unkab16c0_ab16c0.h, labelled there

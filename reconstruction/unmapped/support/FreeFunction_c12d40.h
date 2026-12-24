@@ -1,8 +1,10 @@
 // Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
-// Functionc12d40: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); name chosen here, body adapted from the file named in the .cpp
-// IntTarget_c12d40, IntSource_c12d40, IntArrayHolder_c12d40, count, data, i, value: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// Functionc12d40: GUESS(low); name chosen here, body adapted from the file named in the .cpp
+// i, value: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// IntTarget_c12d40, IntSource_c12d40, IntArrayHolder_c12d40: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
+// count, data: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
 // Calleec125b0, a_target, a_source, a_index, a_value, unk00: GUESS(low)
 // holder: GUESS(low)
 #pragma once
