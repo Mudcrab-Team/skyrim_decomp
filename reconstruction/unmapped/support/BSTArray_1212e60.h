@@ -3,9 +3,10 @@
 // Code origin: adapted from the sibling decompilation; adapted bodies: Remove.
 // items, i: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp; an address at the end of a name is added here
 // Remove, NavmeshBoundsBuildObstacleOperation_1212e60, ObstaclePointer_1212e60, BSTArray_1212e60, aiIndex, aiHowMany, count: GUESS(low)
-// Location_1212e60, refCount, pointer, Polygons, unk2B8, Location, unk2E8, data, capacity, unk0C, Function1212de0: GUESS(low)
+// Location_1212e60, refCount, pointer, Polygons, unk2B8, Location, unk2E8, data, capacity, unk0C, Function1212de0, unk00: GUESS(low)
+// PolygonArray_1212e60: GUESS(low) STANDIN; the array of polygons, of which only the size and the destructor are used here
 // Unlock11b6ab0, Function11b6ab0: from bscore/Unlock11b6ab0.h, labelled there
-// BSTSmallArray, BSTArrayBase, size, Element1212bf0: from bscore/BSTSmallArray_19aa30.h, labelled there
+// BSTArrayBase, size: from bscore/BSTSmallArray_19aa30.h, labelled there
 // Unlockce0980, Functionce0980: from bscore/Unlockce0980.h, labelled there
 // total, object: GUESS(low)
 #pragma once
@@ -18,9 +19,14 @@
 #include <cstdint>
 #include <intrin.h>
 
-// The array's destructor is called out of line here; it is the callee at 0x1212bf0, not reconstructed here.
-template <>
-BSTSmallArray<Element1212bf0, 4>::~BSTSmallArray();
+// The small array of polygons of the operation; its destructor is the callee at 0x1212bf0, not reconstructed here.
+struct PolygonArray_1212e60
+{
+    ~PolygonArray_1212e60();
+
+    std::uint64_t unk00[0x56];  // 000
+};
+static_assert(sizeof(PolygonArray_1212e60) == 0x2B0, "PolygonArray_1212e60 size");
 
 // The pathing location of the operation; destroying it runs the release function.
 struct Location_1212e60 : public Unlock11b6ab0
@@ -36,7 +42,7 @@ struct Location_1212e60 : public Unlock11b6ab0
 struct NavmeshBoundsBuildObstacleOperation_1212e60
 {
     long                              refCount;     // 000
-    BSTSmallArray<Element1212bf0, 4>  Polygons;     // 008
+    PolygonArray_1212e60              Polygons;     // 008
     std::int32_t                      unk2B8;       // 2B8
     Location_1212e60                  Location;     // 2C0
     std::uint64_t                     unk2E8[2];    // 2E8

@@ -16,9 +16,6 @@
 // A point: x, y and z.
 struct NiPoint3_f6fdb0
 {
-    // Leaves the point unset.
-    NiPoint3_f6fdb0()
-    {}
     // Sets the three components.
     NiPoint3_f6fdb0(float px, float py, float pz) : x(px), y(py), z(pz)
     {}
