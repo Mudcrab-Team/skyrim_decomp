@@ -81,7 +81,7 @@ def stores(name, code):
         before = before.rstrip()
         slot = re.match(r'\[[^\]]*\]\s*', after)
         after = after[slot.end():] if slot else after
-        if slot and not address or re.match(r'[)\s]*[=!]=', after):
+        if slot and not address or re.match(r'[)\s]*[=!]=|\.|->', after):
             continue
         word = re.search(r'(\w+)$', before)
         statement = re.split(r'[;{}]', before)[-1]

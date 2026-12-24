@@ -109,7 +109,8 @@ class FindingTests(unittest.TestCase):
                      'extern alignas(8) char g_operations;', '__declspec(align(8)) extern char g_operations;',
                      'extern Table other, g_operations, last;', 'using n::g_operations;', 'n = sizeof(g_operations);',
                      'decltype(g_operations) copy;', 'if (g_operations) f();', 'return g_operations;',
-                     'if (*b == reinterpret_cast<A<int>*>(&g_operations)) f();', 'x = b->table == g_operations;'):
+                     'if (*b == reinterpret_cast<A<int>*>(&g_operations)) f();', 'x = b->table == g_operations;',
+                     'n = g_operations.count;', 'f(g_operations->count);'):
             with self.subTest(line=line):
                 self.assertEqual(self.count(line), 0)
 
