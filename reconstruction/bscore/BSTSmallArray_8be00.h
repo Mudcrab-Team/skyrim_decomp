@@ -4,6 +4,8 @@
 // BSTSmallArray, BSTSmallArrayHeapAllocator, BSTArrayBase_8be00, capacity, local, heap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTArrayBase, _size: from the included header, labelled there
 // Free, GetData, InlineBytes: GUESS(low)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140e6a160.cpp:89 resembles BSTSmallArray::~BSTSmallArray (reported by the origin check; the source this unit states is the merged header above; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140b70000_c_f4.cpp:53 resembles BSTSmallArrayHeapAllocator::GetData (reported by the origin check; the source this unit states is the merged header above; CC0-1.0)
 #pragma once
 
 #include <cstddef>
