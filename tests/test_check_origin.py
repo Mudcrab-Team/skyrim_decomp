@@ -224,6 +224,8 @@ void Thing::Different() { Compute(); }
         line = '// Sibling source: {} resembles Same (not opened while drafting; nothing was adapted from it; CC0-1.0).\n'
         for what, header in (
                 ('only another source was not opened', adapted + line.format('momusdigital/fnv_decomp@2b07cb3e src/b.cpp:3')),
+                ('another paragraph denies', adapted + '//\n// The FNV copy was not opened.\n'),
+                ('another list item denies', adapted.replace('.\n', '\n') + '// - Other was not opened.\n'),
                 ('the line the lint refuses', line.format('momusdigital/f4_decomp@ac7151ed src/vs2010/a.c'))):
             with self.subTest(what=what):
                 self.assertFalse(co.declared(header + self.LIBRARY_LABEL, f4, path, 'Same'))

@@ -518,7 +518,8 @@ def library_copy_declared(header, repo, rel, method, text):
     parts = [re.compile(rf'(?<![\w~]){re.escape(method.lstrip("~"))}(?!\w)'),
              re.compile(rf'(?<![\w./-]){re.escape(repo)}@{SIBLING_SOURCES[repo][0]}[0-9a-f]*\b'),
              re.compile(rf'(?<![\w./]){re.escape(rel)}:\d+'), FILE_NOT_OPENED] if outside_cc0(repo, rel) else []
-    fields = re.split(r'\n//\s*(?=[A-Z][\w -]*:\s)', header)  # a line such as `// Resemblance: ...` starts afresh
+    # An empty line, a list item and a line such as `// Resemblance: ...` start afresh.
+    fields = re.split(r'\n//[ \t]*(?=\n|- |[A-Z][\w -]*:\s)', header)
     return bool(parts) and library_label(text, method) and any(
         all(part.search(sentence) for part in parts) for field in fields for sentence in sentences(field))
 
