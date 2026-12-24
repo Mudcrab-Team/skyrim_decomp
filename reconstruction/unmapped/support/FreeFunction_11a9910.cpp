@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Libpng (altered from libpng 1.2.18; Copyright (c) 1998-2007 Glenn Randers-Pehrson, (c) 1996, 1997 Andreas Dilger, (c) 1995, 1996 Guy Eric Schalnat, Group 42, Inc.; full text: licenses/libpng-1.2.18.txt)
 // Code origin: adapted from pngrutil.c of libpng 1.2.18 (pinned revision below) and checked against the pinned image.
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-gs.json
-// Adapted bodies: every function here, from pnggroup/libpng@413ed282 pngrutil.c (Libpng); changed: conditional blocks resolved, debug output left out, portability macros replaced, the zero character written as STRING_END, parameter lists reformatted; the check of the number of entries in png_handle_sPLT uses the full width of size_t, as in the image
+// Adapted bodies: every function here, from pnggroup/libpng@413ed282 pngrutil.c (Libpng); changed: conditional blocks resolved, png_debug output left out, portability macros replaced, the zero character written as STRING_END, parameter lists reformatted; the check of the number of entries in png_handle_sPLT uses the full width of size_t, as in the image
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142470000_d_gs.cpp:36 resembles png_handle_tIME (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Resemblance: the origin check reports png_handle_tRNS (src/vs2010/f4c_14247c850.c:62), png_handle_oFFs (src/vs2010/f4c_14247cf70.c:43) as similar to momusdigital/f4_decomp@ac7151ed, which holds the same library under its own licence; those files were not opened while drafting and nothing was adapted from them.
 // 0x11a9910 png_handle_oFFs
@@ -150,6 +150,7 @@ void png_handle_sRGB(png_structp png_ptr, png_infop info_ptr, png_uint_32 length
       {
          png_warning(png_ptr,
            "Ignoring incorrect gAMA value when sRGB is also present");
+         // main's Function90f160 is the C runtime's fprintf here.
          Function90f160(stderr,"incorrect gamma=(%d/100000)\n",(int)png_ptr->int_gamma);
       }
    }
