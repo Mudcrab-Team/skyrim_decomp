@@ -57,7 +57,7 @@ public:
 class HandleCount_2996b0 : public NiRefObject
 {
 public:
-    // Drops one count; the object goes when the low ten bits reach zero.
+    // Drops one count; the object goes when the low ten bits reach zero. Inline: the NiPointer of main calls it from the compared body when it lets go.
     void DecRefCount()
     {
         if ((_InterlockedDecrement(reinterpret_cast<volatile long*>(&_refCount)) & 0x3FF) == 0) {  // volatile: the interlocked intrinsics take a volatile long pointer
@@ -81,7 +81,7 @@ class ObjectRefHandle
 public:
     // Makes the null handle.
     ObjectRefHandle() : value(gNullHandle) {}
-    // Copies the number.
+    // Copies the number. Inline: the compared body passes handles by value and assigns them.
     ObjectRefHandle(const ObjectRefHandle& a_rhs) : value(a_rhs.value) {}
 
     // Copies the number.
