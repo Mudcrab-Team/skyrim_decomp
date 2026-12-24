@@ -44,8 +44,17 @@ class CallersTest(unittest.TestCase):
         img = image({0x1000: inside, 0x1080: branch(b'\xe8', 0x1080)})
         self.assertEqual(callers.find(img, TARGET, {0x1000: len(inside)}), ([], [0x1002, 0x1080]))
 
+    def test_a_part_outside_the_known_sizes_counts_for_the_function_it_is_chained_to(self):
+        chained = bytes((4 << 3 | 1, 0, 1, 0)) + bytes(4)  # one code and its padding, then the parent's entry
+        parts = {0x1080: branch(b'\xe8', 0x1080) + b'\xc3', 0x1180: chained + struct.pack('<III', 0x1010, 0x1016, 0x11a0),
+                 0x11a0: bytes((1, 0, 0, 0))}
+        unwind = [(0x1010, 0x1016, 0x11a0), (0x1080, 0x1086, 0x1180)]
+        for functions, start in (({}, 0x1010), ({0x1000: 0x20}, 0x1000)):
+            with self.subTest(functions):
+                self.assertEqual(callers.find(image(parts, unwind), TARGET, functions), ([{'rva': start, 'calls': 1, 'jumps': 0}], []))
+
     def test_a_caller_known_only_from_its_unwind_entry_is_found(self):
-        img = image({0x1080: b'\x90' + branch(b'\xe8', 0x1081) + b'\xc3'}, unwind=[(0x1080, 0x1087, 0)])
+        img = image({0x1080: b'\x90' + branch(b'\xe8', 0x1081) + b'\xc3', 0x11a0: bytes((1, 0, 0, 0))}, unwind=[(0x1080, 0x1087, 0x11a0)])
         self.assertEqual(callers.find(img, TARGET, {}), ([{'rva': 0x1080, 'calls': 1, 'jumps': 0}], []))
 
     def test_a_split_part_counts_for_its_function(self):
@@ -72,6 +81,8 @@ class CallersTest(unittest.TestCase):
         self.assertEqual(result['callers'], [{'rva': '0x1000', 'calls': 1, 'jumps': 0, 'name': 'Foo::Bar'}])
         self.assertEqual(result['unconfirmed'], ['0x1080'])
         self.assertIn('0x1000 Foo::Bar: 1 call', result['messages'])
+        self.assertFalse(result['known_start'])
+        self.assertIn('0x1100 is not the start of a known function; check the address.', result['messages'])
 
 
 if __name__ == '__main__':

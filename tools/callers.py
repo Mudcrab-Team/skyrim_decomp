@@ -48,14 +48,28 @@ def is_instruction(data, base, start, end, site):
     return at == site
 
 
+def chain_start(image, begin, info):
+    """The start of the function that an unwind entry belongs to: a split-off part is chained to it."""
+    from pecoff import Reject, UNW_FLAG_CHAININFO, unwind_header
+    for _step in range(32):
+        try:
+            flags, length = unwind_header(image.read(info, 4, 'unwind info')[1], 'unwind info')
+            if not flags & UNW_FLAG_CHAININFO:
+                break
+            begin, _end, info = struct.unpack('<III', image.read(info + length, 12, 'chained entry')[1])
+        except Reject:
+            break
+    return begin
+
+
 def find(image, target, functions):
     """(callers, unconfirmed): [{'rva', 'calls', 'jumps'}] by function start, and the sites not confirmed as code.
 
-    `functions` is {rva: size}. A site in no known function is confirmed through its unwind entry, whose start then
-    stands for the function; that can be a split-off part.
+    `functions` is {rva: size}. A site in no known function belongs to the function its unwind entry is chained to.
     """
     known = Ranges((rva, rva + size) for rva, size in functions.items())
-    unwind = Ranges((begin, end) for begin, end, _info in image.runtime_functions())
+    entries = {(begin, end): info for begin, end, info in image.runtime_functions()}
+    unwind = Ranges(entries)
     callers, unconfirmed = {}, []
     for section in image.sections:
         if not section.flags & EXECUTABLE or not section.raw_size:
@@ -68,6 +82,9 @@ def find(image, target, functions):
             if code is None or not is_instruction(data, section.vaddr, *code, site):
                 unconfirmed.append(site)
                 continue
-            row = callers.setdefault((function or part)[0], {'calls': 0, 'jumps': 0})
+            if function is None:
+                start = chain_start(image, part[0], entries[part])
+                function = known.holding(start) or (start, None)
+            row = callers.setdefault(function[0], {'calls': 0, 'jumps': 0})
             row['calls' if data[site - section.vaddr] == 0xE8 else 'jumps'] += 1
     return [{'rva': rva, **row} for rva, row in sorted(callers.items())], unconfirmed

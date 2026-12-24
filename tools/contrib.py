@@ -3628,17 +3628,22 @@ def cmd_callers(ctx, args):
     data = inventory(ctx.repo)
     exe = require_exe(ctx, target_manifest(ctx.repo))
     sizes = {**claimable.published_sizes(ctx.repo), **{f['rva']: f['size'] for f in data['functions'] if f.get('size')}}
-    rows, unconfirmed = callers.find(PeImage(Path(exe['path']).read_bytes()), rva, sizes)
+    image = PeImage(Path(exe['path']).read_bytes())
+    rows, unconfirmed = callers.find(image, rva, sizes)
+    is_start = rva in sizes or any(begin == rva for begin, _end, _info in image.runtime_functions())
     names = public_names(ctx.repo, data)
     for row in rows:
         row.update(rva=f'0x{row["rva"]:x}', name=next(iter(names.get(row['rva'], [])), None))
         counts = [f'{row[kind]} {kind[:-1] if row[kind] == 1 else kind}' for kind in ('calls', 'jumps') if row[kind]]
         ctx.say(f'{row["rva"]} {row["name"] or "(no public name)"}: {", ".join(counts)}')
     ctx.say(f'{len(rows)} direct callers of 0x{rva:x}. Calls through a pointer, such as a vtable, are not found.')
+    if not is_start:
+        ctx.say(f'0x{rva:x} is not the start of a known function; check the address.')
     if unconfirmed:
         ctx.say(f'{len(unconfirmed)} more places have the bytes of such a branch but were not reached as code: '
                 + ', '.join(f'0x{site:x}' for site in unconfirmed))
-    return OK, {'rva': f'0x{rva:x}', 'callers': rows, 'unconfirmed': [f'0x{site:x}' for site in unconfirmed]}, None
+    return OK, {'rva': f'0x{rva:x}', 'known_start': is_start, 'callers': rows,
+                'unconfirmed': [f'0x{site:x}' for site in unconfirmed]}, None
 
 
 def cmd_start(ctx, args):
