@@ -12,9 +12,9 @@
 // unk168, g_currentThread_tls_0x6a0: GUESS(low); storage for the rest of the PDB's layout, and the running thread, kept in thread-local storage
 // CombatBehaviorThread::Ascend: SIBLING(fo4-private@1b765c70, author-permission); adapted using target evidence
 // Sibling source: fo4-private@1b765c70 src/Game/AI/Combat/CombatBehaviorThread.cpp:108
-// CombatBehaviorThread::SetCurrentNode, CombatBehaviorThread::Load, CombatBehaviorThread::operator new: GUESS(low); the first two are declared only, for their callers
+// CombatBehaviorThread::SetCurrentNode, CombatBehaviorThread::operator new: GUESS(low); the first is declared only, for its callers
+// CombatBehaviorThread::Load, CombatBehaviorThread::CombatBehaviorThread: CRASHLOGGER_PDB(59818@2026.10.24); declared only, for their callers
 // BGSLoadGameBuffer: COMMUNITY(powerof3/CommonLibSSE@654e55f7979c1733033d5dbef176e43827bac944, GPL-3.0)
-// CombatBehaviorThread::CombatBehaviorThread: GUESS(low); called on new storage of the thread's size with the controller and the parent
 #pragma once
 #include "../../../bscore/MemoryManager.h"
 #include <cstddef>
