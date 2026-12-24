@@ -2,7 +2,7 @@
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // BSLightingShaderProperty, BSShaderProperty, BSLightingShaderMaterialBase, BSShaderMaterial, NiAVObject, NiNode, BSFadeNode, BSGeometry, NiSourceTexture, NiRefObject: EXE_RTTI CRASHLOGGER_PDB(59818@2026.10.24)
-// BSLightingShaderProperty::InitializeShader: CRASHLOGGER_PDB(59818@2026.10.24); its prototype returns unsigned int, the compared function loads no result on any path and is declared void
+// BSLightingShaderProperty::InitializeShader: CRASHLOGGER_PDB(59818@2026.10.24); its prototype returns unsigned int, this declaration returns void
 // BSShaderProperty::flags, BSShaderProperty::material, BSLightingShaderMaterialBase::diffuseTexture, BSLightingShaderMaterialBase::rimSoftLightingTexture, BSLightingShaderMaterialBase::textureClampMode, BSLightingShaderMaterialBase::specularPower: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiAVObject::name, NiAVObject::parent, NiAVObject::AsFadeNode, NiRefObject::DeleteThis, BSLightingShaderMaterialBase::ReceiveValuesFromRootMaterial, unk80, a_rhs, a_rimLighting, a_softLighting, a_backLighting, a_geometry: GUESS(low)
 // IncRefCount, DecRefCount, T, NiRefObject::refCount, NiPointer, g_defaultWhiteTexture, Slot01..Slot09, unk fields: GUESS(low)
