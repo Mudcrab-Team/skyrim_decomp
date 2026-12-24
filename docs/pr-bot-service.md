@@ -26,6 +26,10 @@ runner's image defaults to the configured target image. Both files stay private.
 `init` writes half the machine's logical cores, from 2 to 8. A file written before that rule says 2: on a
 machine with more cores, raise it by hand and restart the bot.
 
+A bot on a machine with fewer than 8 logical cores leaves a PR that changes more than 150 files per core (300 on
+2 cores) to the other bots. It takes the PR itself when the same head is still open 24 hours later. To choose the
+number yourself, set `SR_MAX_PR_FILES` in the service's `extra_env`; 0 means no limit.
+
 ## Windows
 
 Run in PowerShell. The Python commands work with the standard Python launcher.
