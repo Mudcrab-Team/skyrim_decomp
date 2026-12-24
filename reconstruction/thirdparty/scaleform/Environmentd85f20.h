@@ -1,10 +1,13 @@
-// Source exposure: mixed (the pinned image listing; through the included headers, CommonLibSSE-NG declarations and CrashLogger PDB names).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; CommonLibSSE-NG declarations through the included headers).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Environmentd85f20, stack, globalContext, unk000, unk050, CreateString: GUESS(low) STANDIN; a partial view of GASEnvironment
-// GlobalContextd85f20, stringManager: GUESS(low) STANDIN; a partial view of GASGlobalContext
+// Environmentd85f20, stack, unk000, unk050, CreateString: GUESS(low) STANDIN; a partial view of GASEnvironment
+// GASEnvironment::globalContext: CRASHLOGGER_PDB(59818@2026.10.24)
+// GlobalContextd85f20: GUESS(low) STANDIN; a partial view of GASGlobalContext
+// GASStringBuiltinManager::stringManager: CRASHLOGGER_PDB(59818@2026.10.24); the member as GFxMovieRoot_d4b510.h labels it
 // StringManagerd09b20, FindOrCreate, FindOrCopy, CopyString, a_text, a_length, a_flags: GUESS(low) STANDIN
-// StringNoded0a7e0, ReleaseNode, AddReferences, a_change, text, unk08, refCount: GUESS(low) STANDIN; GASStringNode, whose merged declarations give its text no character type
+// StringNoded0a7e0, AddReferences, a_change, text, unk08, refCount: GUESS(low) STANDIN; GASStringNode, whose merged declarations give its text no character type
+// GASStringNode::ReleaseNode: CRASHLOGGER_PDB(59818@2026.10.24)
 // Stringd85f20, node, a_node, GetText: GUESS(low) STANDIN; the counted string that CallText_dd5790.h calls CallText, there without its text
 // ASConstString::GetLength: CRASHLOGGER_PDB(59818@2026.10.24)
 // PagedStackcf69d0, GASValuecf69d0: declared in PagedStackcf69d0.h; Stringd3d990: declared in Stringd3d990.h
