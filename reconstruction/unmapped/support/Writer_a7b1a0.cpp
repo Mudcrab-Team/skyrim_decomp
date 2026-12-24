@@ -176,7 +176,7 @@ inline Writer::~Writer() {}
 
 // Starts with all options off.
 // json_writer.cpp:286
-// emission helper, not compared: it only makes the compiler emit the deleting destructor of this class (0xa7e220). The
+// emission helper, not compared: the deleting destructor of this class (0xa7e220) comes with it. The
 // library's constructor sets three members; its body in the image (0xa7b1a0) is not in this change.
 FastWriter::FastWriter() {}
 
