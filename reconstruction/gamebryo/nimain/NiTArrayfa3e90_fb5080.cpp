@@ -8,6 +8,6 @@
 // Adapted bodies: SetAtGrow and the helpers it uses, in the shared header (momusdigital/f4_decomp@ac7151ed, CC0-1.0).
 #include "NiTArrayfa3e90_fb5080.h"
 
-// The object list of a mesh emitter: grows when needed and stores one object.
+// Probably the object list of a mesh emitter, a guess: grows when needed and stores one object.
 template std::uint32_t NiTArrayfa3e90<MeshEmitterObjectfb5080>::SetAtGrow(
     std::uint32_t a_index, const NiPointer<MeshEmitterObjectfb5080>& a_element);

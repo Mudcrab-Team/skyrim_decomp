@@ -18,7 +18,7 @@ void ActorProcess::CallforHelpQueued(Actor* a_actor, Crime* a_crime)
     BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR>> item(a_crime->GetItem());
 
     AlarmDoors6f5820 doors;
-    if (a_actor->GetInterior()) {
+    if (a_actor->IsInInteriorOrOutsideWorld()) {
         const float radius = static_cast<float>(g_callForHelpDistance209fd58);
         EnumReferencesCloseToPointFromInterior(a_actor->parentCell, a_actor->position, radius, a_actor->position, radius, &FindDoorsToSendYellAlarm, &doors);
     } else {

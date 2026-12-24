@@ -25,7 +25,7 @@ bool BGSPackageDataRef::IsRefAtLocation(const AIWorldLocationContext& a_context,
     const AITargetContext targetContext(&a_context.rUser, a_context.pQuest);
     BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR>> ref(target->GetRef(targetContext));
 
-    float radius = g_minLocationRadius20a0280;
+    float radius = g_minLocationRadius.value.f;
     if (ref) {
         if (ref->AsActor()) {
             radius += ref->GetRadius();

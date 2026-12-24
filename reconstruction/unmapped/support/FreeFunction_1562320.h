@@ -12,7 +12,7 @@
 #include "../../bscore/AutoMemContext.h"
 #include "../../bsshader/BSShaderMaterial_1575830.h"
 
-// True once the shared objects exist.
+// True once the tables and the material manager are set up; the default materials are created after that.
 extern bool g_shaderSystemReady_3698a00;  // data at 0x3698a00
 
 // The one manager of shader materials.

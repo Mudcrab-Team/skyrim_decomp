@@ -7,7 +7,7 @@
 // key, flags, BSPathingLocation, Pathing, TESObjectREFR::IsAnOwner, Pathing::BuildFollowPath, BSPathing, BSPathing::CanCreatePath: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESObjectREFR::GetTeleportData, TESObjectREFR::GetDistanceBetweenSquared: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // IsDisabled: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// TESObjectREFR::GetInterior, TESObjectREFR::Function3010a0, TESObjectREFR::Function68be80: GUESS(low); the last two are the names the merged units use, in other classes
+// TESObjectREFR::IsInInteriorOrOutsideWorld, TESObjectREFR::Function3010a0, TESObjectREFR::Function68be80: GUESS(low); all three are names the merged units use, the last two in other classes
 // IsTemporary: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
 // Function7badc0, Pathing::Function4d7410, kLockedBit: GUESS(low) STANDIN
 // g_pathing31df208, g_searchTarget32507a0, g_foundDoor3250790, g_object31df298, kInteriorDistance, kExteriorDistance: GUESS(low) STANDIN
@@ -112,7 +112,7 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject
 public:
     DoorTeleportData* GetTeleportData();    // callee at 0x301090
     REFR_LOCK*        GetLock();            // callee at 0x301360
-    bool              GetInterior();        // callee at 0x2f3da0
+    bool              IsInInteriorOrOutsideWorld() const;  // callee at 0x2f3da0
     const NiPoint3&   Function3010a0();     // callee at 0x3010a0
     float GetDistanceBetweenSquared(const TESObjectREFR* a_other, bool a_arg2, bool a_arg3) const;  // callee at 0x2f41e0
     bool  IsAnOwner(const TESObjectREFR* a_other, bool a_arg2, bool a_arg3);                        // callee at 0x300cf0

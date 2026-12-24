@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406b0000_1_f4.cpp:195
 // BGSPackageDataRef, IsRefAtLocation, AIWorldLocationContext, rUser, rPackageData, pQuest, AITargetContext, pRef, BGSAIWorldLocationUtils, IsRefAtLocationRef, BGSPackageDataList, TESQuest: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// target, unk08, Unk01, Unk02, g_minLocationRadius20a0280, kPackageDataContext, a_context, a_thatRef, a_ref, a_quest, a_radius, atLocation: GUESS(low) STANDIN
+// target, unk08, Unk01, Unk02, g_minLocationRadius, kPackageDataContext, a_context, a_thatRef, a_ref, a_quest, a_radius, atLocation: GUESS(low) STANDIN
 // PackageTarget, GetRef: declared in PackageTarget_4a5d10.h
 #pragma once
 
@@ -11,6 +11,7 @@
 #include <cstdint>
 
 #include "../../leaves/ScopedCtx_147420.h"
+#include "../../bsmain/Setting450e00.h"
 #include "../../skyrim_shared/refs/HeldReference.h"
 #include "PackageTarget_4a5d10.h"
 
@@ -40,7 +41,7 @@ namespace BGSAIWorldLocationUtils
 bool IsRefAtLocationRef(TESObjectREFR& a_ref, TESObjectREFR& a_thatRef, float a_radius);  // callee at 0x449940
 }
 
-extern float g_minLocationRadius20a0280;  // data at 0x20a0280
+extern Setting450e00 g_minLocationRadius;  // data at 0x20a0278
 
 class BGSPackageDataRef
 {

@@ -5,7 +5,8 @@
 // Adapted bodies: the constructor and destructor of HeldReference follow BSScopedHandleRef in the cited function (CC0-1.0).
 // TESObjectREFR, Actor, NiPoint3, GetLookingAtLocation, SetObjectReference, parentCell, GetCurrentScene: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the including units use are declared
 // TESObjectCELL, x, y, z: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// position, GetInterior: GUESS(low)
+// position: GUESS(low)
+// IsInInteriorOrOutsideWorld: GUESS(low); the name of the accepted unit skyrim_shared/refs/TESObjectREFR_2f3da0.cpp
 // GetPolarAngle: GUESS(low); the name of the accepted unit skyrim_shared/conditions/ConditionFunctions_3347e0.h for the function at 0xedbdc0
 // SetTemporary: GUESS(medium); the name of the accepted unit skyrim_shared/forms/TESForm_1e6260.h
 // AIProcess, BGSScene, IsDead, pCurrentProcess, GetRadius: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
@@ -162,7 +163,7 @@ public:
     // Returns the reference as an actor, or null when it is something else.
     Actor* AsActor();
 
-    bool GetInterior() const;  // callee at 0x2f3da0
+    bool IsInInteriorOrOutsideWorld() const;  // callee at 0x2f3da0
 
     std::uint8_t   unk30[0x24];  // 30
     NiPoint3       position;     // 54
@@ -206,7 +207,7 @@ public:
         }
     }
 
-    // The copy sets its pointer again after it took the reference.
+    // The copy sets its pointer again after it took the reference. The pinned image does this; why is not known.
     HeldReference(const HeldReference& a_other) : object(a_other.object) { object = AddUse(a_other.object); }
 
     ~HeldReference()

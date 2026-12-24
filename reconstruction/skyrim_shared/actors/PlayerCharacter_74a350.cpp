@@ -16,7 +16,7 @@ float PlayerCharacter::GetDialogueViewingOffsetAngle()
         TESObjectREFR* speaker = g_menuTopicManager31df408->GetSpeaker();
         if (speaker) {
             viewingOffset = (speaker->GetLookingAtLocation() - GetLookingAtLocation()).GetPolarAngle() - g_playerCamera31a5478->yaw;
-            // Both ways measure the angle from the lower end of the range, minus half a turn.
+            // Both ways measure the angle from the lower end of the range; the first then takes off half a turn, the second adds it.
             if (viewingOffset > kPi) {
                 viewingOffset = std::fmod(viewingOffset - (-kPi), kTwoPi) - kPi;
             } else if (viewingOffset < -kPi) {

@@ -29,7 +29,7 @@ public:
     static std::uint32_t GetTypeID();  // callee at 0x121b360
 };
 
-// Finds the first node beyond a distance, unless the node before it starts a jump.
+// Finds the first node beyond a distance if the node before it starts a jump; otherwise it stores nothing.
 class SkipJumpNode
 {
 public:

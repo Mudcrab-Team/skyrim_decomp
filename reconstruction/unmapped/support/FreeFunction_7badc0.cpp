@@ -23,7 +23,7 @@ bool Function7badc0(TESObjectREFR* a_reference, TESObjectREFR* a_other)
         return false;
     }
 
-    const float limit = g_searchTarget32507a0 && g_searchTarget32507a0->GetInterior() ? kInteriorDistance : kExteriorDistance;
+    const float limit = g_searchTarget32507a0 && g_searchTarget32507a0->IsInInteriorOrOutsideWorld() ? kInteriorDistance : kExteriorDistance;
     const float distance = a_reference->GetDistanceBetweenSquared(a_other, false, false);
     const float targetDistance = a_reference->GetDistanceBetweenSquared(g_searchTarget32507a0, false, false);
     if (targetDistance > limit * limit || targetDistance > distance)

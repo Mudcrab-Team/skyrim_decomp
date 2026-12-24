@@ -8,7 +8,8 @@
 // Adapted bodies: PackageTarget::Copy and its readers and writers from the cited file of momusdigital/f4_decomp@ac7151ed (CC0-1.0).
 #include "PackageTarget_4a5d10.h"
 
-// Takes the type of the source first, so only the writer for that type stores something.
+// Takes the type of the source first, so of the writers for one type only the matching one stores something. The value is
+// copied for every type.
 void PackageTarget::Copy(PackageTarget* a_source)
 {
     if (!a_source) {

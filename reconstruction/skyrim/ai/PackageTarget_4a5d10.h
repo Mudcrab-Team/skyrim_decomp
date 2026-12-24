@@ -49,7 +49,8 @@ enum PACK_TARG_TYPE : std::uint8_t
     kInterrupt = 5
 };
 
-// The target of a package. Each reader gives a neutral value, and each writer does nothing, when the target is of another type.
+// The target of a package. Each reader gives a neutral value, and each writer does nothing, when the target is of another type;
+// the value is the exception, it is read and written for every type.
 class PackageTarget
 {
 public:

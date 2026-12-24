@@ -205,7 +205,7 @@ public:
 static_assert(offsetof(PlayerCharacter, currentPrisonFaction) == 0x728, "currentPrisonFaction offset");
 static_assert(offsetof(PlayerCharacter, currentLocation) == 0xAD8, "currentLocation offset");
 
-int  BSsprintf(char* a_buffer, std::size_t a_size, const char* a_format, ...) noexcept;  // callee at 0x118990
+int  BSsprintf(char* a_buffer, std::size_t a_size, const char* a_format, ...);  // callee at 0x118990
 void ShowNotification991a30(const char* a_text, const char* a_sound, bool a_cancelIfAlreadyQueued);  // callee at 0x991a30
 
 extern PlayerCharacter* g_player3230778;        // data at 0x3230778

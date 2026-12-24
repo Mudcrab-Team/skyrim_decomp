@@ -2,7 +2,7 @@
 // Code origin: adapted from the cited DirectXTex functions and changed after the pinned image listing.
 // SPDX-License-Identifier: MIT (DirectXTex, Copyright (c) Microsoft Corporation; full text: licenses/DirectXTex.txt)
 // D3DX_BC6H, D3DX_BC6H::SwapIndices, D3DX_BC6H::EncodeParams, D3DX_BC6H::ModeInfo, INTColor, INTEndPntPair, LDRColorA: COMMUNITY(microsoft/DirectXTex@95231b6e, MIT)
-// NUM_PIXELS_PER_BLOCK, BC6H_MAX_REGIONS, BC6H_MAX_SHAPES, g_aPartitionTable, g_aFixUp, ms_aInfo: COMMUNITY(microsoft/DirectXTex@95231b6e, MIT)
+// NUM_PIXELS_PER_BLOCK, BC6H_MAX_REGIONS, g_aPartitionTable, g_aFixUp, ms_aInfo: COMMUNITY(microsoft/DirectXTex@95231b6e, MIT)
 // ModeInfo::uMode, ModeInfo::uPartitions, bTransformed, uIndexPrec, RGBAPrec, fBestErr, bSigned, uShape, r, g, b, a, A, B: COMMUNITY(microsoft/DirectXTex@95231b6e, MIT)
 // Adapted bodies: INTColor is treated as adapted; the sources below have a body of the same shape.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141d50000_d_f2.cpp:127
@@ -13,7 +13,6 @@
 
 constexpr std::size_t NUM_PIXELS_PER_BLOCK = 16;
 constexpr std::size_t BC6H_MAX_REGIONS = 2;
-constexpr std::size_t BC6H_MAX_SHAPES = 32;
 
 // An endpoint colour with integer channels.
 class INTColor
