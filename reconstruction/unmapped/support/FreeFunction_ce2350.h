@@ -3,10 +3,13 @@
 // Code origin: adapted from the sibling momusdigital/f4_decomp@ac7151ed; adapted bodies: GenerateCRC_ce2350.
 // GenerateCRC_ce2350, ForceCaseMode_ce2350, kForceCaseNone_ce2350, kForceCaseUpper_ce2350, kForceCaseLower_ce2350, aiCRC, apString, auiNBytes, eForceCase, uiCRC, uiCount, c: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp; an address at the end of a name is added here
 // g_table_1a21be0: GUESS(low)
+// tolower, toupper: GUESS(low)
 #pragma once
 
-#include <ctype.h>
 #include <cstdint>
+
+extern "C" __declspec(dllimport) int __cdecl tolower(int c);
+extern "C" __declspec(dllimport) int __cdecl toupper(int c);
 
 // Which case the characters are turned to before they enter the CRC.
 enum ForceCaseMode_ce2350
