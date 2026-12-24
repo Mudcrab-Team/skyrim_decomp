@@ -43,8 +43,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 25,
-      "matched_bytes": 5418
+      "verified_matches": 38,
+      "matched_bytes": 8540
     },
     "bencorbin91": {
       "handle": "bencorbin91",
@@ -52,8 +52,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 897,
-      "matched_bytes": 194068
+      "verified_matches": 1108,
+      "matched_bytes": 263318
     },
     "brekembe": {
       "handle": "brekembe",
@@ -79,8 +79,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 720,
-      "matched_bytes": 78168
+      "verified_matches": 738,
+      "matched_bytes": 81155
     },
     "computergiraffics": {
       "handle": "computergiraffics",
@@ -250,8 +250,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 2099,
-      "matched_bytes": 111118
+      "verified_matches": 2123,
+      "matched_bytes": 116401
     },
     "sensei-backseater": {
       "handle": "sensei-backseater",
@@ -286,8 +286,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 30885,
-      "matched_bytes": 1504397
+      "verified_matches": 30972,
+      "matched_bytes": 1521477
     },
     "struggle387": {
       "handle": "struggle387",
@@ -331,8 +331,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 2948,
-      "matched_bytes": 242005
+      "verified_matches": 3176,
+      "matched_bytes": 272735
     },
     "v-macrev": {
       "handle": "v-macrev",
@@ -394,8 +394,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 5164,
-      "matched_bytes": 725635
+      "verified_matches": 5272,
+      "matched_bytes": 745753
     }
   }
 }
