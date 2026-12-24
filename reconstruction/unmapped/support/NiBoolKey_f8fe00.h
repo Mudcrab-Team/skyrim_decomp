@@ -4,7 +4,8 @@
 // fPrevTime, uiNext, fNextTime, pfnInterp, fRatio, bResult: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
 // NiBoolKey_f8fe00::GenInterp, KeyType, GetKeyAt, GetTime, m_bBool, m_fTime, pkKeys, uiIndex, ucSize, fTime, eType, uiNumKeys, uiLastIdx: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
 // NiBoolInterpFunction_f8fe00: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
-// NOINTERP, LINKEY, BEZKEY, TCBKEY, EULERKEY, STEPKEY, NUMKEYTYPES: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
+// NOINTERP, LINKEY, BEZKEY, TCBKEY, EULERKEY, STEPKEY: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
+// NUMKEYTYPES: GUESS(low); the count of the key types, in a class named here
 // pcData: GUESS(low); momusdigital/f4_decomp declares no such name in this class
 // NiBoolKey_f8fe00, NiAnimationKey_f8fe00: STANDIN GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here; only what the code uses is declared
 // kNoTime_f8fe00: GUESS(low)
