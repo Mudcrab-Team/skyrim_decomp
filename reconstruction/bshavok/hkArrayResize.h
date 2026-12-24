@@ -1,8 +1,8 @@
 // Source exposure: mixed (the pinned image listing; through hkArrayUtil.h and hkContainerHeapAllocator.h, CommonLibSSE-NG declarations, CrashLogger PDB names and sibling-build symbol names).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// hkArrayResize, Reserve, Fill, Resize, CopyElements, ConstructElements, Assign: GUESS(low)
-// T, a_array, a_size, a_value, a_to, a_from, a_count, a_target, a_source, capacity, size, copied, i: GUESS(low)
+// hkArrayResize, Reserve, Fill, CopyElements, ConstructElements: GUESS(low)
+// T, a_array, a_size, a_value, a_to, a_from, a_count, capacity, i: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -11,7 +11,7 @@
 #include "hkArrayUtil.h"
 #include "hkContainerHeapAllocator.h"
 
-// What the functions that grow or copy a Havok array expand in place. Growth goes through hkArrayUtil.
+// What the functions that grow or copy a Havok array share. Growth goes through hkArrayUtil.
 struct hkArrayResize
 {
     // Gives the array room for a_size elements; it at least doubles when it has to grow.
