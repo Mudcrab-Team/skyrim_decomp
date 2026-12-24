@@ -1,0 +1,85 @@
+// Source exposure: mixed (names and declarations from the sibling decompilation and community headers; the pinned image listing).
+// Code origin: adapted from the sibling decompilation; the bodies are declared in the units that define them.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// BSScript::ByteCode::Argument: CRASHLOGGER_PDB(59818@2026.10.24)
+// ReadBitStream, SkipBitStream, WriteBitStream: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// type, value: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Type, None, Identifier, String, Integer, Float, Boolean, Local, Member, IsString: GUESS(low); as in the momusdigital/f4_decomp code that the units of this class name
+// BitWriter14a3b10, Function14a3b10, ReadBits, SkipBits, a_source, a_bits: GUESS(low)
+#pragma once
+
+#include <cstddef>
+#include <cstdint>
+
+#include "FreeFunction_14a3ab0.h"
+
+// Stands for the packed bit stream that arguments are written to.
+struct BitWriter14a3b10;
+
+// Appends the low bits of a value to the bit stream.
+void Function14a3b10(BitWriter14a3b10* a_writer, std::int64_t a_value, std::int64_t a_bits);  // external: 0x14a3b10
+
+// Reads the given number of bits from the stream.
+template <std::uint32_t a_bits>
+inline std::uint64_t ReadBits(BitReader14a3ab0& a_source)
+{
+    const std::uint64_t  end = a_source.offset + a_bits;
+    const std::uint64_t* data = a_source.words;
+    std::uint64_t        result = *data >> a_source.offset;
+    if (end > 64) {
+        result += data[1] << (64 - a_source.offset);
+    }
+    a_source.offset = end & 63;
+    a_source.words = data + (end >> 6);
+    return result & ((1ull << a_bits) - 1);
+}
+
+// Moves the stream forward without reading.
+inline void SkipBits(BitReader14a3ab0& a_source, std::int64_t a_bits)
+{
+    const std::int64_t end = a_source.offset + a_bits;
+    a_source.words += end >> 6;
+    a_source.offset = end & 63;
+}
+
+namespace BSScript
+{
+namespace ByteCode
+{
+// One operand of a compiled script: a kind and its stored value.
+class Argument
+{
+public:
+    // The kinds of operand a compiled script can carry.
+    enum Type
+    {
+        None,
+        Identifier,
+        String,
+        Integer,
+        Float,
+        Boolean,
+        Local,
+        Member
+    };
+
+    Argument(const Argument& a_rhs);
+    bool operator==(const Argument& a_rhs) const;
+
+    // Says whether an operand of this kind holds a pooled string.
+    static bool IsString(Type a_type)
+    {
+        return a_type == Identifier || a_type == String;
+    }
+    static bool ReadBitStream(Argument& a_out, BitReader14a3ab0& a_source, std::uint32_t a_localVarBits, std::uint32_t a_memberVarBits);
+    static void SkipBitStream(BitReader14a3ab0& a_source, std::uint32_t a_localVarBits, std::uint32_t a_memberVarBits);
+    static void WriteBitStream(BitWriter14a3b10& a_dest, const Argument& a_argument, std::uint32_t a_localVarBits, std::uint32_t a_memberVarBits);
+
+    Type type;      // 00
+    char value[8];  // 04
+};
+}
+}
+
+static_assert(offsetof(BSScript::ByteCode::Argument, value) == 0x4, "value offset");
+static_assert(sizeof(BSScript::ByteCode::Argument) == 0xC, "Argument size");
