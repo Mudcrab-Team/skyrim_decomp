@@ -207,7 +207,7 @@ also lints other Drafters' unfinished files; a Reviewer rejects the rest):
   <licence>)` line. The tool then prints `declares it not opened`.
   Library code that a sibling's CC0 licence does not cover (`src/third_party/`, `src/vs2008/` and `src/vs2010/` of
   `momusdigital/f4_decomp`) never gets that line: adapt the body from the library's own source, give the function the
-  library's `COMMUNITY` label, and name the resemblance as `// Resemblance: the origin check reports <function>
+  library's `COMMUNITY` label, and name the resemblance in one sentence as `// Resemblance: the origin check reports <function>
   (<path>:<line>) as similar to momusdigital/f4_decomp@ac7151ed, which holds the same library under its own licence;
   that file was not opened while drafting and nothing was adapted from it.` `trivial`
   lines (an empty body or one `return` of a constant, a member, `this` or a comparison of those) need nothing per body. It cannot see a body renamed or moved to another class,
