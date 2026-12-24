@@ -14,7 +14,7 @@ struct Pair1319470
     std::uint64_t second;
 };
 
-extern "C" void* (*allocate1319470)(unsigned);
-extern "C" void* initialize1319470(void*, std::shared_ptr<void>, Pair1319470, void*, void*);
+extern void* (*allocate1319470)(unsigned);
+void* initialize1319470(void*, std::shared_ptr<void>, Pair1319470, void*, void*);
 
 void* Function1319470(const std::shared_ptr<void>* source, const Pair1319470* pair, void* first, void* second);  // compared: 0x1319470

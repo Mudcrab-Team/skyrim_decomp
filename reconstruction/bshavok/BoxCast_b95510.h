@@ -19,9 +19,6 @@ struct Flag_b95510
 {
     char value;  // 00
 
-    // Leaves the value unset.
-    Flag_b95510()
-    {}
     // Stores the truth value.
     Flag_b95510(bool a_value) :
         value(static_cast<char>(a_value))

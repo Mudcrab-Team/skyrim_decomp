@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation named below.
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00d40000_o2.cpp:605
-// Adapted bodies: DispatchToType1dNodes.
+// Adapted bodies: Freec811d0::DispatchToTailNodes, from src/staging/blk_00d40000_o2.cpp of momusdigital/fnv_decomp@2b07cb3e, CC0-1.0.
 // 0xc811d0 Freec811d0::DispatchToTailNodes
 // CI hash: 0xc811d0 ?DispatchToTailNodes@Freec811d0@@SAHPEAUNode_c811d0@@0_J@Z
 #include "Freec811d0_c811d0.h"

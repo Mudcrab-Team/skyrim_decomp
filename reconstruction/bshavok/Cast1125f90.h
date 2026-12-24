@@ -6,6 +6,7 @@
 // m_iType, m_pShape, m_fEarlyOut, m_aucTypeMap, m_aEntries, m_pFunc, m_cValue, m_kBodyFilter, m_pFilter, m_pSink, m_pBody, m_iBodyType, m_pDispatcher: GUESS(low)
 // IsAllowed: GUESS(low); own name after the use
 // CastInput_1125f90, m_kInput, kBodyA, kBodyB, iTypeA, iTypeB, pfnCast, pkOther, iType, pkShape, unk00, unk10, unkAB0: GUESS(low); own names, unk ones only keep the places
+// kInput, kSink, pkStartSink: GUESS(low); own names after the use
 #pragma once
 
 struct CastShape1125f90

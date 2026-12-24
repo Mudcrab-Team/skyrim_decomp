@@ -1,7 +1,7 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing; the included hkpWorld_b5a190.h of this project, with the sources its header lines name).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: CallTree_ab28b0::insertCallStack.
-// m_value, m_parent, m_firstChild, m_next, m_usageCount, m_nodes, m_allocator, m_rootNode, m_firstFreeNode: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class of our own
+// m_value, m_parent, m_firstChild, m_next, m_usageCount, m_nodes, m_allocator, m_rootNode, m_firstFreeNode: GUESS(low); in a class of our own, identity unproven
 // CallTree_ab28b0, CallTree_ab28b0::insertCallStack, hkUlong_ab28b0, Node, i, parent, addr, child, c, node, addrs, numAddrs, getFreeNode: GUESS(low)
 // data, hkArrayBase, hkMemoryAllocator: from bshavok/hkpWorld_b5a190.h, labelled there
 #pragma once

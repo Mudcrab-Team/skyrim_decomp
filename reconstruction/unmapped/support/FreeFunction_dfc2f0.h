@@ -3,7 +3,7 @@
 // Code origin: adapted from the sibling decompilation; adapted bodies: Functiondfc2f0.
 // Functiondfc2f0: GUESS(low)
 // apArg1, apArg2: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
-// Object2_dfc2f0: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here or with an address added here
+// Object2_dfc2f0: GUESS(low); in classes named here, identity unproven
 // Object_dfc2f0: GUESS(low); the word is not known as a class of the engine
 // pointer08, pointer10, pointer18, pointer20, pointer28, unk00, Unk_00 to Unk_03: GUESS(low); names chosen here: unk and Unk_ names say the place, the others the use
 // AddRef, GRefCountImpl: from thirdparty/scaleform/GRefCountImpl.h, labelled there

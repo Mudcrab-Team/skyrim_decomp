@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: Func00d88100_Class::Func00c1ee20.
 // Func00d88100_Class, Func00d88100_Class::Func00c1ee20: GUESS(low); placeholder names
-// m_bTriggered, m_iArrayLength, m_bEnableState, m_abFlags: GUESS(low); as in the momusdigital/fnv_decomp code that the .cpp names, in a class of our own
+// m_bTriggered, m_iArrayLength, m_bEnableState, m_abFlags: GUESS(low); in a class of our own, identity unproven
 // unk01, unk02, unk03, iIndex: GUESS(low)
 #pragma once
 

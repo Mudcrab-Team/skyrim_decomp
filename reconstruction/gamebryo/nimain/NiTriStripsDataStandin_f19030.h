@@ -4,7 +4,7 @@
 // NiTriStripsDataStandin, SharedData_f19030, SetStrips_f19030: GUESS(low); own names
 // Release_f19030, sharedData: GUESS(low); own names
 // slot0, slot1, slot2, slot3, slot4, slot5, slot6, slot7, slot8, slot9, slot10, slot11, slot12, slot13, slot14, slot15, slot16, slot17, slot18, slot19, slot20, slot21, slot22, slot23, slot24, slot25, slot26, slot27, slot28, slot29, slot30, slot31, slot32, slot33: GUESS(low); placeholder names that only keep the places in the table
-// unk00, refCount, unk1c, unk08, triangleCount, unk6a, stripCount, stripLengths, stripList, count, lengths, list: GUESS(low)
+// unk00, refCount, unk1c, unk08, triangleCount, unk6a, stripCount, stripLengths, stripList, count, lengths, list, i: GUESS(low)
 // Functioneaca30, Unlockeaca30: from bscore/Unlockeaca30.h, labelled there
 // Functionf06bb0, Ownerf06bb0: from unmapped/support/FreeFunction_f06bb0.h, labelled there
 #pragma once

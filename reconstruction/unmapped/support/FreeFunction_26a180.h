@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: Function26a180.
 // Function26a180, kFlag_26a180: GUESS(low); our own names
-// StyleForm_26a180, DebugTextOutput_26a180, StyleSetting_26a180, GetEditorID, Print, Break, flags, name, get, style, column, lines, format: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here or with an address added here
+// StyleForm_26a180, DebugTextOutput_26a180, StyleSetting_26a180, GetEditorID, Print, Break, flags, name, get, style, column, lines, format: GUESS(low); in classes named here, identity unproven
 // g_value_207aa50, g_table_207a9b0, g_value_207aa54, g_table_207aa60, g_value_207aa58, g_table_207aae0, g_value_207aa5c, g_table_207ab20, g_value_207abb0, g_table_207ab30, g_nameFormat_1810710, g_heading_1810728, g_settingFormat_1810738, g_heading_1810744, g_flagFormat_1810768, g_flagSet_1810750, g_flagClear_1810758, g_heading_1810780, g_heading_1810790, unk08, unk98, Unk_00 to Unk_31: GUESS(low); names chosen here: unk and Unk_ names say the place, the others the use
 // output, i: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
 #pragma once
@@ -104,15 +104,15 @@ extern std::uint32_t       g_value_207aa5c;    // address 0x207aa5c
 extern StyleSetting_26a180 g_table_207ab30[];  // address 0x207ab30
 extern std::uint32_t       g_value_207abb0;    // address 0x207abb0
 
-extern const char g_nameFormat_1810710[];  // address 0xnameFormat
-extern const char g_heading_1810728[];  // address 0xheading
-extern const char g_settingFormat_1810738[];  // address 0xsettingFormat
-extern const char g_heading_1810744[];  // address 0xheading
-extern const char g_flagFormat_1810768[];  // address 0xflagFormat
-extern const char g_flagSet_1810750[];  // address 0xflagSet
-extern const char g_flagClear_1810758[];  // address 0xflagClear
-extern const char g_heading_1810780[];  // address 0xheading
-extern const char g_heading_1810790[];  // address 0xheading
+extern const char g_nameFormat_1810710[];  // address 0x1810710
+extern const char g_heading_1810728[];  // address 0x1810728
+extern const char g_settingFormat_1810738[];  // address 0x1810738
+extern const char g_heading_1810744[];  // address 0x1810744
+extern const char g_flagFormat_1810768[];  // address 0x1810768
+extern const char g_flagSet_1810750[];  // address 0x1810750
+extern const char g_flagClear_1810758[];  // address 0x1810758
+extern const char g_heading_1810780[];  // address 0x1810780
+extern const char g_heading_1810790[];  // address 0x1810790
 
 // Writes the style to the debug text output.
 void Function26a180(StyleForm_26a180* style, DebugTextOutput_26a180* output);
