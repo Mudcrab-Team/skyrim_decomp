@@ -1,0 +1,19 @@
+// Source exposure: mixed (the pinned image listing and its run-time type information; through hkpCdBody_b3fce0.h, hkpMeshShapeSubpart_c55ff0.h, the sources named there).
+// Code origin: original reconstruction from the pinned image listing.
+// SPDX-License-Identifier: CC0-1.0
+// Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
+// 0xc560e0 hkpMeshShape::AddSubpart
+// CI hash: 0xc560e0 ?AddSubpart@hkpMeshShape@@QEAAXAEBUhkpMeshShapeSubpart@@@Z
+// Adapted bodies: none
+#include "hkpMeshShape_c560e0.h"
+
+// A part without a material gets the common one.
+void hkpMeshShape::AddSubpart(const hkpMeshShapeSubpart& a_part)
+{
+    hkpMeshShapeSubpart& part = AddDefault(subparts);
+    part = a_part;
+    if (!part.materialBase) {
+        part.numMaterials = 1;
+        part.materialBase = part.unk38 = &g_defaultMeshMaterial;
+    }
+}
