@@ -192,6 +192,10 @@ def check(config, platform=sys.platform, run=subprocess.run, which=shutil.which)
         problems.append('the local Ghidra export configuration is missing')
     if not which('git', path=env.get('PATH')):
         problems.append('Git is missing from the service PATH')
+    elif config.root.is_dir() and any(run([which('git', path=env.get('PATH')), 'var', name], cwd=config.root, env=env, capture_output=True,
+                 timeout=30).returncode for name in ('GIT_AUTHOR_IDENT', 'GIT_COMMITTER_IDENT')):
+        problems.append('Git has no name and email to commit with: set user.name and user.email, or GIT_AUTHOR_NAME, '
+                        'GIT_AUTHOR_EMAIL, GIT_COMMITTER_NAME and GIT_COMMITTER_EMAIL under [extra_env]')
     backend = env.get('SR_REVIEW_BACKEND', '').strip().lower() or 'codex'
     if backend not in ('codex', 'claude', 'agy'):
         problems.append(f'SR_REVIEW_BACKEND must be one of codex, claude, agy (got {backend!r})')

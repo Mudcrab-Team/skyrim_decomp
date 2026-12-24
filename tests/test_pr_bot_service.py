@@ -59,8 +59,10 @@ class ServiceTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, expected):
                 service.load_config(self.path)
 
-    def mock_git(self, user='maintainer'):
+    def mock_git(self, user='maintainer', identity=True):
         def run(argv, **kwargs):
+            if argv[:2] == ['git', 'var']:
+                return subprocess.CompletedProcess(argv, 0 if identity else 128)
             if argv[1:3] == ['auth', 'token']:
                 self.assertNotIn('GH_TOKEN', kwargs['env'])
                 self.assertEqual(argv[-1], 'maintainer')
@@ -97,6 +99,8 @@ class ServiceTests(unittest.TestCase):
         (self.root / '.local/contrib/msvc/Windows Kits/10/Include').mkdir(parents=True)
         self.assertEqual(service.check(config, 'win32', runner, which), [])
         self.assertEqual(runner.call_args.args[0][-1], '/?')
+        self.assertEqual([p[:30] for p in service.check(config, 'win32', self.mock_git(identity=False), which)],
+                         ['Git has no name and email to co'[:30]])
 
     def test_linux_and_mac_checks_require_wine(self):
         for platform in ('linux', 'darwin'):
