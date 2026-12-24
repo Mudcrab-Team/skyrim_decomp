@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names in ShaderReferenceEffect_5dfb20.cpp, whose body is followed).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // 0x932040 Owner932040::SaveGame

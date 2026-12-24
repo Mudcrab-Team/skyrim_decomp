@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; names from the headers that Owner14619c0_14619c0.h includes).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // 0x13d0e60 Owner13d0e60::~Owner13d0e60

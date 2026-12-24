@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; community headers through FreeFunction_fd47d0).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // Function1176010, Pool1176010, Entry1176010: GUESS(low); Functioneb1100 and Sleep come from FreeFunction_fd47d0.h

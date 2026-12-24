@@ -9,8 +9,8 @@
 #include <cstdint>
 #include <functional>
 
-// guess: the callbacks of the three requests take different arguments. Their signatures are not known; the callbacks
-// are only passed on.
+// The signatures of the three callbacks are not known. The ones here are placeholders, all different on the guess
+// that the requests give their answers in different forms; the callbacks are only passed on.
 using Callback1254200 = std::function<void()>;
 using Callback1257950 = std::function<void(int)>;
 using Callback129bb70 = std::function<void(bool)>;

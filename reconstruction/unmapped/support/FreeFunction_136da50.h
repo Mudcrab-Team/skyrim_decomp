@@ -13,6 +13,7 @@
 // A text that uses its local storage while the data pointer still equals the marker.
 struct Text136da50
 {
+    // Gives the characters, wherever they are kept.
     const char* Get() const { return marker == data ? local : data; }
 
     const char*   data;       // 00

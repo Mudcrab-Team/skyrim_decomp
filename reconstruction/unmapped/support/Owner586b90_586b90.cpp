@@ -2,10 +2,10 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // 0x586b90 Owner586b90::VisitFlagged
+// CI hash: 0x586b90 ?VisitFlagged@Owner586b90@@QEAAXXZ
 // 0x586c40 Owner586b90::VisitFlagged586c40
 // CI hash: 0x586c40 ?VisitFlagged586c40@Owner586b90@@QEAAXXZ
 // Adapted bodies: VisitFlagged586c40 follows VisitFlagged (0x586b90) in this file, with another flag.
-// CI hash: 0x586b90 ?VisitFlagged@Owner586b90@@QEAAXXZ
 #include "Owner586b90_586b90.h"
 
 // Calls Callee58e060 for the mapped slot of every map entry whose object has flag8b set, in key order.

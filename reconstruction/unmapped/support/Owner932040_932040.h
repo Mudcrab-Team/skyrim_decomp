@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names in ShaderReferenceEffect_5dfb20.cpp, whose body is followed).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // Owner932040, Owner932040::SaveGame, SaveBuffer932040, SaveBuffer932040::SaveObject, SaveBuffer932040::SaveDataEndian, SaveBuffer932040::SaveValue: GUESS(low); guess: named after the save function of ShaderReferenceEffect_5dfb20.h, which has the same form
@@ -12,6 +12,7 @@ struct SaveBuffer932040
     void SaveObject(void* a_object, std::uint32_t a_flags);  // 0x639b90
     void SaveDataEndian(const void* a_data, std::uint32_t a_size, std::uint32_t a_elementSize, std::uint32_t a_count);  // 0x639f00
 
+    // Writes one plain value.
     template <class T>
     void SaveValue(const T& a_value)
     {

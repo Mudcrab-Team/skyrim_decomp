@@ -56,6 +56,7 @@ struct SharedAllocator14599b0
         }
     }
 
+    // Every allocator of this kind uses the one shared pair, so all are equal.
     template <class U>
     bool operator==(const SharedAllocator14599b0<U>&) const { return true; }
     template <class U>

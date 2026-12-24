@@ -2,10 +2,10 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // 0x1254620 Owner1254620::Function1254620
+// CI hash: 0x1254620 ?Function1254620@Owner1254620@@QEAA_JPEAXV?$function@$$A6AXXZ@std@@@Z
 // 0x1254700 Owner1254620::Function1254700
 // CI hash: 0x1254700 ?Function1254700@Owner1254620@@QEAA_JPEAXV?$function@$$A6AXXZ@std@@@Z
 // Adapted bodies: Function1254700 follows Function1254620 (0x1254620) in this file, with another callee.
-// CI hash: 0x1254620 ?Function1254620@Owner1254620@@QEAA_JPEAXV?$function@$$A6AXXZ@std@@@Z
 #include "Owner1254620_1254620.h"
 
 // When both flag bytes are set, hands a_target and a copy of a_callback to the callee and returns what it returns;

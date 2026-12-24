@@ -16,6 +16,7 @@ class CountedCore_e50c80
 public:
     virtual ~CountedCore_e50c80();  // callee at 0xcf3100
 
+    // Counted objects live on the Scaleform heap.
     static void operator delete(void* a_object) { g_globalHeap->Free(a_object); }
 
     std::uint64_t unk08;  // 08
