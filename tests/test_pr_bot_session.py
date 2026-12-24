@@ -61,8 +61,13 @@ class SessionBackendTests(unittest.TestCase):
             path.parent.mkdir(parents=True)
             path.write_bytes(b'compiler')
         config = self.dir / 'runners.json'
-        config.write_text(json.dumps(dict(version=1, attempt='here', attempt_prefer=['here'], confirm=['here'], hosts=dict(
-            here=dict(backend='local', msvc=str(root), jobs=1)))))
+        config.write_text(json.dumps(dict(
+            runners_schema=1, attempt='here', confirm=['here', 'ci'], hosts=dict(
+                here=dict(backend='local', host_id='here-native', machine='here', loader='native', msvc=str(root),
+                          work='work', max_parallel=1),
+                ci=dict(backend='ci-hash', host_id='github-windows-native', machine='github-hosted-windows',
+                        loader='native', repository='Mudcrab-Team/skyrim_decomp')))))
+        (self.dir / 'empty').mkdir()
         recipe = contrib.DEFAULT_RECIPE
         for name in (recipe, 'unit.cpp'):
             (self.dir / 'scratch' / name).parent.mkdir(parents=True, exist_ok=True)
