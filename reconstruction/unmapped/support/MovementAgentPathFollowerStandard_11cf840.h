@@ -2,7 +2,7 @@
 // Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // MovementAgentPathFollowerStandard, MovementAgentPathFollowerStandard::Func11_1410BD2B0: CRASHLOGGER_PDB(59818@2026.10.24)
-// MovementPathWriter, MovementPathWriterTable, MovementPathSource, reserved, MovementPathHandle, MovementPathPart, MovementPathPartTable, MovementPathContext, MovementPathBase, MovementPathStorage, entries, MovementPathGroup, MovementPathGroupTable, MovementPathClear, MovementPathAllocator, MovementPathSize, g_movementPathContextTable, unknown00, unknown10, unknown28, unknown40, unknown104, unknown130, table, scalar, integer, first, second, reference, retain, release, source, write, data, count, capacity, storage, linked, firstGroup, secondGroup, thirdGroup, fourthGroup, firstPart, secondPart, thirdPart, unknown50, unknown68, unknown88, unknownA8, unknownC8, unknownD8, parameters, mode, origin, destination, components, state: GUESS(low)
+// MovementPathWriter, MovementPathWriterTable, MovementPathSource, MovementPathFollowerBase, unknown08, reserved, MovementPathHandle, MovementPathPart, MovementPathPartTable, MovementPathContext, MovementPathBase, MovementPathStorage, entries, MovementPathGroup, MovementPathGroupTable, MovementPathClear, MovementPathAllocator, MovementPathSize, g_movementPathContextTable, unknown00, unknown10, unknown28, unknown104, unknown130, table, scalar, integer, first, second, reference, retain, release, source, write, data, count, capacity, storage, firstGroup, secondGroup, thirdGroup, fourthGroup, firstPart, secondPart, thirdPart, unknown50, unknown68, unknown88, unknownA8, unknownC8, unknownD8, parameters, mode, origin, destination, components, state, linked, writer: GUESS(low)
 #pragma once
 
 struct MovementPathWriter;
@@ -26,18 +26,30 @@ struct MovementPathWriter
     MovementPathWriterTable* table;
 };
 
+// Interface for counted objects: the writer handle retains and releases it.
 struct MovementPathSource
 {
     virtual ~MovementPathSource();
     virtual void reserved();
     virtual void retain();
     virtual unsigned release();
+
+    unsigned char unknown08[8];
+};
+
+// Primary part of the follower, before its counted base.
+struct MovementPathFollowerBase
+{
+    virtual ~MovementPathFollowerBase();
+
+    unsigned char unknown08[0x30];
 };
 
 struct MovementPathHandle
 {
     MovementPathSource* source;
 
+    // Takes a reference on the source.
     explicit MovementPathHandle(MovementPathSource* linked) : source(linked)
     {
         if (source) {
@@ -45,6 +57,7 @@ struct MovementPathHandle
         }
     }
 
+    // Drops the reference and deletes the source with the last one.
     ~MovementPathHandle()
     {
 // The writer may have replaced the original reference.
@@ -91,6 +104,7 @@ struct MovementPathSize
 
 struct MovementPathStorage : MovementPathAllocator, MovementPathSize
 {
+    // Releases the entries.
     ~MovementPathStorage()
     {
         if (data) {
@@ -105,6 +119,7 @@ struct MovementPathContext : MovementPathBase
     MovementPathStorage entries;
 
     MovementPathContext(MovementPathPart&, MovementPathPart&, MovementPathPart&);
+    // Restores the base table before the entries go.
     ~MovementPathContext()
     {
         table = g_movementPathContextTable;
@@ -123,14 +138,12 @@ struct MovementPathGroup
     MovementPathGroupTable* table;
 };
 
-class MovementAgentPathFollowerStandard
+// The path follower; the handle shares ownership through its counted base.
+class MovementAgentPathFollowerStandard : public MovementPathFollowerBase, public MovementPathSource
 {
 public:
     void Func11_1410BD2B0(MovementPathWriter& writer);
 
-    unsigned char unknown00[0x38];
-    MovementPathSource linked;
-    unsigned char unknown40[8];
     MovementPathGroup firstGroup;
     unsigned char unknown50[0x10];
     MovementPathGroup secondGroup;
