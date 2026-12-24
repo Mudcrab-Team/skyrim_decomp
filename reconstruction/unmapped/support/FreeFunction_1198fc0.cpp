@@ -26,6 +26,7 @@
 // CI hash: 0x119aed0 ?png_write_png@@YAXPEAUpng_struct_def@@PEAUpng_info_struct@@HPEAX@Z
 // png_write_row, keep, i, j, tmp_jmp, num_pass, rp: COMMUNITY(pnggroup/libpng@413ed282, Libpng)
 // wrote_IDAT, ret: COMMUNITY(pnggroup/libpng@413ed282, Libpng)
+// FormatString226ba0: from unmapped/support/FreeFunction_226ba0.h, labelled there
 #include "FreeFunction_1198fc0.h"
 
 inline void png_write_row(png_structp png_ptr, png_bytep row);

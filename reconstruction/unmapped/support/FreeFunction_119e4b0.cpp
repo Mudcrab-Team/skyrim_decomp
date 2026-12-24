@@ -14,6 +14,7 @@
 // CI hash: 0x11a0f70 ?png_set_rgb_to_gray_fixed@@YAXPEAUpng_struct_def@@HJJ@Z
 // png_do_chop, i, done, j, t, tmp_color, min_d, k, min_k, d_index, d, max_d, num_new_palette, hash, p, next_j, distance, total_bits, num_red, num_green, num_blue, num_entries, ir, ig, ib, r, g, b, dr, index_r, dg, dt, dm, index_g, db, dmax: COMMUNITY(pnggroup/libpng@413ed282, Libpng)
 // red_int, green_int, rgb_error, sp, dp, istop: COMMUNITY(pnggroup/libpng@413ed282, Libpng)
+// FormatString226ba0: from unmapped/support/FreeFunction_226ba0.h, labelled there
 #include "FreeFunction_119e4b0.h"
 
 inline void png_do_chop(png_row_infop row_info, png_bytep row);

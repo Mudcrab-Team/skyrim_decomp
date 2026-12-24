@@ -8,6 +8,7 @@
 // 0x11a1320 png_default_warning
 // CI hash: 0x11a1320 ?png_default_warning@@YAXPEAUpng_struct_def@@PEBD@Z
 // offset, error_number, warning_number: COMMUNITY(pnggroup/libpng@413ed282, Libpng)
+// Function90f160: from unmapped/support/FreeFunction_90f160.h, labelled there
 #include "FreeFunction_11a1190.h"
 
 /* This is the default error handling function.  Note that replacements for

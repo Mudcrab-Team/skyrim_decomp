@@ -53,6 +53,8 @@
 // CI hash: 0x11afe10 ?png_write_zTXt@@YAXPEAUpng_struct_def@@PEAD1_KH@Z
 // png_save_uint_32, i, png_save_int_32, png_save_uint_16, png_write_chunk_start, png_write_chunk_data, png_write_chunk_end, ret, old_max, old_ptr, pal_ptr, igamma, name_len, new_name, embedded_profile_len, entrybuf, entry_size: COMMUNITY(pnggroup/libpng@413ed282, Libpng)
 // palette_size, ep, maxbits, itemp, key_len, kp, dp, kflag, kwarn, purpose_len, units_len, total_len, params_len, new_purpose: COMMUNITY(pnggroup/libpng@413ed282, Libpng)
+// Function90f160: from unmapped/support/FreeFunction_90f160.h, labelled there
+// FormatString226ba0: from unmapped/support/FreeFunction_226ba0.h, labelled there
 #include "FreeFunction_11aba10.h"
 
 inline void png_save_uint_32(png_bytep buf, png_uint_32 i);
@@ -949,7 +951,7 @@ png_size_t png_check_keyword(png_structp png_ptr, png_charp key, png_charpp new_
    if (key_len > 79)
    {
       png_warning(png_ptr, "keyword length must be 1 - 79 characters");
-      // NOTE: original upstream quirk (R36): meant to end the string at 79 characters, but the element is a pointer of the caller
+      // NOTE: original upstream quirk (R36): stores at element 79, although the parameter points to a single pointer of the caller
       new_key[79] = NULL;
       key_len = 79;
    }

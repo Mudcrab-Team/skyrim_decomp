@@ -29,6 +29,8 @@
 // istop, text_size, ret, tmp, umsg, pal_ptr, igamma, uint_x, uint_y, pC, profile_size, profile_length, slength, prefix_length: COMMUNITY(pnggroup/libpng@413ed282, Libpng)
 // data_length, truelen, readbuf, extra, chunk_length: COMMUNITY(pnggroup/libpng@413ed282, Libpng)
 // png_crc_read, png_get_uint_16, png_get_uint_31, png_get_uint_32: from unmapped/support/FreeFunction_11a8600.h, labelled there
+// Function90f160: from unmapped/support/FreeFunction_90f160.h, labelled there
+// FormatString226ba0: from unmapped/support/FreeFunction_226ba0.h, labelled there
 #include "FreeFunction_11a7c10.h"
 #include "FreeFunction_11a8600.h"
 
