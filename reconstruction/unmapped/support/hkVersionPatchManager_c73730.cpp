@@ -1,4 +1,4 @@
-// Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing; the included hkVtableClassRegistry_b2ebd0.h of this project).
+// Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing; the included hkVtableClassRegistry_b2ebd0.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: hkVersionPatchManager::findLastPatchIndexForUid.
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2.json

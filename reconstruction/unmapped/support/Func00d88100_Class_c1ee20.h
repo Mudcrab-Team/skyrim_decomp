@@ -1,6 +1,6 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing).
-// Code origin: adapted from the sibling decompilation; adapted bodies: Func00d88100_Class::Func00c1ee20.
 // SPDX-License-Identifier: CC0-1.0
+// Code origin: adapted from the sibling decompilation; adapted bodies: Func00d88100_Class::Func00c1ee20.
 // Func00d88100_Class, Func00d88100_Class::Func00c1ee20: GUESS(low); placeholder names
 // m_bTriggered, m_iArrayLength, m_bEnableState, m_abFlags: GUESS(low); as in the momusdigital/fnv_decomp code that the .cpp names, in a class of our own
 // unk01, unk02, unk03, iIndex: GUESS(low)

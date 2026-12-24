@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Source exposure: mixed (community declarations through the included headers; the pinned image listing).
+// Source exposure: mixed (community declarations through the included headers; the pinned image listing; the included TESObjectCELL_2c7150.h, Actor_686570.h, labelled there).
 // Code origin: adapted from this project's reconstruction of 0x2c7150 (reconstruction/skyrim_shared/world/TESObjectCELL_2c7150.cpp).
 // Adapted bodies: the conditional return follows the reconstruction of 0x2c7150 named above.
 // 0x16f330 Function16f330

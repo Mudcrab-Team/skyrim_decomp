@@ -1,6 +1,6 @@
 // Source exposure: mixed (function shape from the sibling decompilation; the pinned image listing).
-// Code origin: adapted from the sibling decompilation named below.
 // SPDX-License-Identifier: CC0-1.0
+// Code origin: adapted from the sibling decompilation named below.
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00d40000_o2.cpp:605
 // Freec811d0, DispatchToTailNodes, TailOf, a_first, a_second, a_code, a_node, tail, tailFirst, tailSecond, kHandledType, Handler_c811d0, Vfunc00, Vfunc01, Vfunc02, Vfunc03, Vfunc04, Vfunc05, Vfunc06, Vfunc07, Vfunc08, Vfunc09, Vfunc0A, Vfunc0B, m_unk08, m_unk0C, m_unk10, m_unk14, m_type, Node_c811d0, m_handler, m_next: GUESS(low)
 // Names: none is taken from the sibling source; only the shape of the function is adapted.

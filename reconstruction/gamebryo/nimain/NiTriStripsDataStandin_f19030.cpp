@@ -1,6 +1,6 @@
-// Source exposure: mixed (shape from the sibling decompilation; the pinned image listing).
-// Code origin: adapted from the sibling decompilation; adapted bodies: NiTriStripsDataStandin::Func00a760c0.
+// Source exposure: mixed (shape from the sibling decompilation; the pinned image listing; the included Unlockeaca30.h, FreeFunction_f06bb0.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
+// Code origin: adapted from the sibling decompilation; adapted bodies: NiTriStripsDataStandin::Func00a760c0.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/nimain/nitristripsdata_o2_variant.cpp:103
 // Adapted bodies: NiTriStripsDataStandin::Func00a760c0, from src/gamebryo2.2/corelibs/nimain/nitristripsdata_o2_variant.cpp of momusdigital/f3_decomp@f5bac1b5, CC0-1.0.
 // 0xf19030 NiTriStripsDataStandin::SetStrips_f19030

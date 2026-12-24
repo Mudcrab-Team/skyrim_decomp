@@ -1,6 +1,6 @@
 // Source exposure: mixed (function shape from the sibling decompilation; the pinned image listing).
-// Code origin: adapted from the sibling decompilation named below.
 // SPDX-License-Identifier: CC0-1.0
+// Code origin: adapted from the sibling decompilation named below.
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00d40000_o2.cpp:605
 // Adapted bodies: DispatchToType1dNodes.
 // 0xc811d0 Freec811d0::DispatchToTailNodes

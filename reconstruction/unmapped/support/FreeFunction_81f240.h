@@ -3,7 +3,7 @@
 // Code origin: adapted from the sibling decompilation; adapted bodies: Function81f240.
 // TESObjectREFR: GUESS(low); the names main uses in skyrim_shared/refs/BSPointerHandleLookup.h
 // BSPointerHandle, BSPointerHandleSmartPointer, HandleManager17ebe0: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
-// HandlePair_81f240, HandlePairOwner_81f240, RefrBase_81f240, Function81f240, first, second, HandlePairArray_81f240, pairs, data, capacity, count, index, unk00, unk08, unk14: GUESS(low); names chosen here: unk names say the place, the others the use
+// HandlePair_81f240, HandlePairOwner_81f240, RefrBase_81f240, Function81f240, first, second, HandlePairArray_81f240, pairs, data, Data, capacity, count, index, unk00, unk08, unk14: GUESS(low); names chosen here: unk names say the place, the others the use
 // owner, target, i: GUESS(low)
 // BSHandleRefObject, get: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 #pragma once

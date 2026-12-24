@@ -4,8 +4,8 @@
 // Holder1091250, Child_1091250: GUESS(low); own names, the address is in them
 // Holder1091250::SetChild, m_pChild, m_pOwner: GUESS(low); own names after what the body does
 // pkChild, unk00, guard: GUESS(low); own names
-// hkReferencedObject, AddReference, RemoveReference: from bshavok/hkReferencedObject_aa26b0.h
-// MemoryContextScope: from bscore/MemoryContextScope.h
+// hkReferencedObject, AddReference, RemoveReference: from bshavok/hkReferencedObject_aa26b0.h, labelled there
+// MemoryContextScope: from bscore/MemoryContextScope.h, labelled there
 #pragma once
 
 #include "../../bshavok/hkReferencedObject_aa26b0.h"
