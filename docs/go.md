@@ -45,6 +45,8 @@ Send **one** message with all of these, and wait. Do not assume any answer.
 4. **Credit.** What name should be credited? You add your model id.
 5. **How far.** One batch (one family, usually 30 to 250 functions), or keep going batch after batch
    until you tell me to stop or my budget runs out?
+6. **Subagents.** How many may I run at once? They draft faster and spend your plan faster. Without a
+   number I run at most 2.
 
 Say also that setup installs tools and a Microsoft compiler (the measured macOS setup uses about
 5.1 GiB), and that Microsoft's licence needs their acceptance in a moment.
@@ -99,7 +101,8 @@ nothing. That waits until step 7, after the claim. Look in this order and take t
 1. **A generator already covers it.** [docs/generators.md](generators.md) lists every family
    generator with the shape it emits. You run it in step 7, on the claimed members only.
 2. **Twins of matched functions.** `tools/twins/twins.py plan` lists open functions with the same
-   instructions as a matched one (planning only; `stamp` comes in step 7). One batch of 105 strict
+   instructions as a matched one (planning only; `stamp` comes in step 7). It leaves out what other
+   people hold in live claims and open pull requests. One batch of 105 strict
    twins that passed `compare` merged in December 2026 with none rejected.
 3. **One class.** `./sr --json next --class '^NiAVObject$' --count 200` (for a template name shown
    with `<>`, match the prefix only: `--class '^NiTMapBase'`).
@@ -165,7 +168,7 @@ holds the functions it lists (its body carries a claim block) until it is merged
 and you have 24 hours from that line to do what the status asks. Waiting on you means:
 - a review finding, or a rejected check;
 - a missing self-review or claim link;
-- a conflict with main.
+- a conflict with main, or a branch behind main that the bot cannot update itself.
 
 The fix is a push, or for the self-review and claim link, the comment or PR-body line the status names. If you don't
 act by then, the bot closes the PR and its functions are free for anyone to claim. Every push starts the 24 hours
@@ -195,8 +198,8 @@ Start from the claim issue's own list (`gh issue view <N>`), not your candidate 
    that member uses). `./sr start` takes many RVAs at once.
 3. **Compare every member.** A unit that passes is a candidate; one that does not is either fixed by
    a better template (fix the script, not the output) or left out.
-4. **Split the drafting across subagents** for a big batch: 10 to 15 functions each, cheaper models
-   are fine, each in its own new unit files. They never edit shared headers, never open PRs and never
+4. **Split the drafting across subagents** for a big batch, never more at once than the person
+   allowed in step 2: 10 to 15 functions each, cheaper models are fine, each in its own new unit files. They never edit shared headers, never open PRs and never
    run `submit`. See "Big batches" in the [guide](contributing-agent.md#big-batches-use-subagents).
 
 Before hand-matching, read the playbook's [matching tips](contributor-playbook.md#matching-faster-and-better);
