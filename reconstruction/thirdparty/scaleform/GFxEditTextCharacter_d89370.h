@@ -1,7 +1,8 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; Skyrim LE symbol map; the pinned image listing).
 // Code origin: original implementation written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TextFormat, ParagraphFormat, StyledText, TextDocument::GetLineOffset_e4d8d0, TextDocument::AppendHtml_e48610, GFxEditTextCharacter: CRASHLOGGER_PDB(59818@2026.10.24)
+// TextFormat, ParagraphFormat, StyledText, GFxEditTextCharacter: CRASHLOGGER_PDB(59818@2026.10.24)
+// TextDocument::GetLineOffset_e4d8d0, TextDocument::AppendHtml_e48610: CRASHLOGGER_PDB(59818@2026.10.24); members of DocView there
 // TextFormat::Merge_dffb60, ParagraphFormat::Merge_e00070, GASTextFormatObject::SetTextFormat_dcaa70, GASTextFormatObject::SetParagraphFormat_dca300, GASTextFormatObject::textFormat, GASTextFormatObject::paragraphFormat, StyledText::SetNewTextFormat_e45180, StyledText::SetNewParagraphFormat_e450a0, StyledText::newParagraphFormat, StyledText::newTextFormat, HtmlImageArray::images, HtmlImageArray::size, HtmlImageArray::capacity, HtmlImageArray::heap, TextSelection::GetBegin, TextSelection::GetEnd, TextSelection::Smaller, TextSelection::Larger, TextSelection::anchor, TextSelection::cursor, TextEditor::kRichClipboardBit, TextEditor::UsesRichClipboard, TextEditor::Copy_e51400, TextEditor::Cut_e51570, TextEditor::Paste_e53160, TextEditor::selection, TextEditor::flags, TextDocument::kNotFound, TextDocument::kMeasure, TextDocument::SetNewTextFormat, TextDocument::SetNewParagraphFormat, TextDocument::GetCharIndexAtPoint_e4cb30, TextDocument::text, TextDocument::editor, TextStyle::sheet, GFxEditTextCharacter::SetSelection, GFxEditTextCharacter::GetCaretIndex, GFxEditTextCharacter::GetBeginIndex, GFxEditTextCharacter::GetEndIndex, GFxEditTextCharacter::HasStyleSheet, GFxEditTextCharacter::LoadImages_d97610, GFxEditTextCharacter::document, GFxEditTextCharacter::style: GUESS(low)
 // GASTextFormatObject, HtmlImageArray, TextSelection, TextEditor, TextDocument, TextStyle: GUESS(low) STANDIN
 // Adapted bodies: none.
@@ -26,7 +27,7 @@ public:
 class ParagraphFormat
 {
 public:
-    ~ParagraphFormat();  // callee at 0xdfeaf0
+    ~ParagraphFormat();  // callee at 0xdfeaf0; the CrashLogger names file calls it FreeTabStops, here it runs where the object ends
 
     ParagraphFormat Merge_e00070(const ParagraphFormat& a_changes) const;
 

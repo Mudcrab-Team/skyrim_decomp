@@ -42,7 +42,7 @@ private:
             return a_call.env->target;
         }
         const ScriptObjectType type = a_call.thisPtr->GetObjectType();
-        if (type >= kObjectType_Character && type <= kObjectType_LastCharacter) {
+        if (IsCharacterType(type)) {
             return static_cast<GFxASCharacter*>(a_call.thisPtr);
         }
         return nullptr;

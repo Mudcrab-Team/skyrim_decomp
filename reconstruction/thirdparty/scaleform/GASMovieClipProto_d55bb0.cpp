@@ -212,6 +212,7 @@ void GASMovieClipProto::curveTo(const GASFnCall& a_call)
         const float y = static_cast<float>(a_call.Arg(3).ToNumber_d0e090(a_call.env));
         ShapeDrawing* drawing = sprite->drawing.get();
         if (!drawing) {
+            // NOTE: the heap is read directly here, while lineTo asks a function for it; the original differs in the same way.
             drawing = new (sprite->movieRoot->heap) ShapeDrawing;
             sprite->drawing.TakeOver(drawing);
         }

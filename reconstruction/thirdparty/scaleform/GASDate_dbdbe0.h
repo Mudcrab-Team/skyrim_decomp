@@ -23,7 +23,8 @@ const std::int32_t kMonthEnds[2][kMonthsPerYear] = {  // 0x1a34d80
 };
 
 // Tells whether a year of the Gregorian calendar has a leap day. The game holds this function once, at 0xdbd660; its unit is FreeFunction_dbd660.
-static bool IsLeapYear(std::int32_t a_year)
+// The units of the date class use this copy: some of their functions expand it in place, others call it. The copy itself is not compared.
+static inline bool IsLeapYear(std::int32_t a_year)
 {
     return a_year % 4 == 0 && (a_year % 100 != 0 || a_year % 400 == 0);
 }

@@ -38,6 +38,7 @@ void GASTextFieldProto::setNewTextFormat(const GASFnCall& a_call)
             GASTextFormatObject* format = static_cast<GASTextFormatObject*>(object);
             const TextFormat* textFormat = field->document->text->newTextFormat;
             const ParagraphFormat* paragraphFormat = field->document->text->newParagraphFormat;
+            // NOTE: the document is read before each new format is made, and read again for the second one, as in the original.
             TextDocument* document = field->document;
             document->SetNewTextFormat(textFormat->Merge_dffb60(format->textFormat));
             document = field->document;
@@ -130,7 +131,7 @@ void GASTextFieldProto::appendHtml(const GASFnCall& a_call)
         }
         GFxMovieRoot* root = field->GetMovieRoot();
         if (root) {
-            root->flags25e0 |= GFxMovieRoot::kDepthsChanged;
+            root->flags25e0 |= GFxMovieRoot::kFlag_400;
         }
     }
 }
@@ -186,7 +187,7 @@ void GASTextFieldProto::cutToClipboard(const GASFnCall& a_call)
         editor->Cut_e51570(begin, end, withFormats);
         GFxMovieRoot* root = field->GetMovieRoot();
         if (root) {
-            root->flags25e0 |= GFxMovieRoot::kDepthsChanged;
+            root->flags25e0 |= GFxMovieRoot::kFlag_400;
         }
     }
 }
@@ -216,7 +217,7 @@ void GASTextFieldProto::pasteFromClipboard(const GASFnCall& a_call)
         editor->Paste_e53160(begin, end, withFormats);
         GFxMovieRoot* root = field->GetMovieRoot();
         if (root) {
-            root->flags25e0 |= GFxMovieRoot::kDepthsChanged;
+            root->flags25e0 |= GFxMovieRoot::kFlag_400;
         }
     }
 }

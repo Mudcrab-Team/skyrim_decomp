@@ -70,6 +70,7 @@ void GASRectangleProto::containsPoint(const GASFnCall& a_call)
             }
 
             PointNumbers point;
+            // NOTE: the object is read as a point even when it is another object that has both members. The original does the same.
             static_cast<GASPointObject*>(object)->GetNumbers_daf2a0(a_call.env, &point);
             if (point.x == numbers.right) {
                 point.x += 1.0;

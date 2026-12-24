@@ -27,6 +27,7 @@ private:
     static constexpr std::uint64_t kNegativeInfinityBits = 0xFFF0000000000000;
 
     static std::uint64_t GetBits(double a_number) { return reinterpret_cast<const std::uint64_t&>(a_number); }
+    // NOTE: this test reads the bits through a union, the two below through a cast; the original also treats them differently.
     static bool IsNaN(double a_number)
     {
         union { double number; std::uint64_t bits; } value;
