@@ -7,9 +7,10 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140b40000_8_o2.cpp:298 resembles StbImageA::stbi__zreceive (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Labels: v2
 // stbi_uc, stbi__uint16, stbi__int16, stbi__uint32, stbi__int32, stbi_io_callbacks, stbi__context, stbi__huffman, stbi__jpeg, stbi__resample, stbi__zhuffman, stbi__zbuf, stbi__pngchunk, stbi__png, resample_row_func: COMMUNITY(nothings/stb@21866938, MIT)
-// STBI__BYTECAST, FAST_BITS, STBI__MARKER_none, stbi__SOI, stbi__SOF, stbi__SOF_progressive, STBI__RESTART, stbi__div4, stbi__div16, STBI__ZFAST_BITS, STBI__ZFAST_MASK, STBI__PNG_TYPE: COMMUNITY(nothings/stb@21866938, MIT)
-// STBI__SCAN_load, STBI__SCAN_type, STBI__SCAN_header: COMMUNITY(nothings/stb@21866938, MIT)
-// stbi__bmask, stbi__jbias, stbi__jpeg_dezigzag, stbi__depth_scale_table, length_dezigzag, stbi__malloc, STBI_FREE, STBI_REALLOC: COMMUNITY(nothings/stb@21866938, MIT)
+// STBI__BYTECAST, FAST_BITS, STBI__MARKER_none, stbi__SOI, stbi__SOF, stbi__SOF_progressive, STBI__RESTART, stbi__div4, stbi__div16, stbi__float2fixed, STBI__ZFAST_BITS, STBI__ZFAST_MASK, STBI__PNG_TYPE: COMMUNITY(nothings/stb@21866938, MIT)
+// STBI__SCAN_load, STBI__SCAN_type, STBI__SCAN_header, STBI__F_none, STBI__F_sub, STBI__F_up, STBI__F_avg, STBI__F_paeth, STBI__F_avg_first: COMMUNITY(nothings/stb@21866938, MIT)
+// STBI__F_paeth_first: GUESS(low); a name of the older revision only, see the exposure line
+// stbi__bmask, stbi__jbias, stbi__jpeg_dezigzag, stbi__depth_scale_table, first_row_filter, length_dezigzag, stbi__malloc, STBI_FREE, STBI_REALLOC: COMMUNITY(nothings/stb@21866938, MIT)
 // Unk_cde250, Unk_cde6a0, Unk_cde810, Unk_14369a810, Unk_14369ac98: from bscore/BSNiAllocator.h, labelled there
 // YCbCr_to_RGB_kernel, buffer_start, buflen, code, code_bits, code_buffer, coeff, coeff_h, coeff_w, count, data, dc_pred, delta, dequant, eob_run, eof, expanded, fast: COMMUNITY(nothings/stb@21866938, MIT)
 // fast_ac, firstcode, firstsymbol, h, h2, ha, hd, hs, huff_ac, huff_dc, id, idata, idct_block_kernel, img_buffer, img_buffer_end, img_buffer_original, img_comp, img_h_max: COMMUNITY(nothings/stb@21866938, MIT)
@@ -18,19 +19,20 @@
 // scan_n, size, skip, spec_end, spec_start, step, succ_high, succ_low, todo, tq, type, user, v, value, values, vs, w, w2, w_lores, x, y, ypos, ystep, z_distance, z_expandable: COMMUNITY(nothings/stb@21866938, MIT)
 // z_length, zbuffer, zbuffer_end, zout, zout_end, zout_start: COMMUNITY(nothings/stb@21866938, MIT)
 // Obj1211b0::Function1211b0: from unmapped/support/Obj1211b0.h, labelled there
-// stbi__g_failure_reason, stbi__unpremultiply_on_load, stbi__de_iphone_flag, stbi__zdefault_length, stbi__zdefault_distance, stbi__zlength_base, stbi__zlength_extra: COMMUNITY(nothings/stb@21866938, MIT)
-// stbi__zdist_base, stbi__zdist_extra, stbi__get16be, stbi__grow_buffer_unsafe, stbi__jpeg_decode_block, stbi__jpeg_decode_block_prog_dc, stbi__jpeg_decode_block_prog_ac: COMMUNITY(nothings/stb@21866938, MIT)
-// stbi__parse_entropy_coded_data, stbi__jpeg_dequantize, stbi__zget8, stbi__fill_bits, stbi__zreceive, stbi__parse_zlib_header, stbi__err, stbi__errpuc: COMMUNITY(nothings/stb@21866938, MIT)
+// stbi__g_failure_reason, stbi__vertically_flip_on_load, stbi__unpremultiply_on_load, stbi__de_iphone_flag, stbi__zdefault_length, stbi__zdefault_distance, stbi__zlength_base: COMMUNITY(nothings/stb@21866938, MIT)
+// stbi__zlength_extra, stbi__zdist_base, stbi__zdist_extra, stbi__get16be, stbi__grow_buffer_unsafe, stbi__jpeg_decode_block, stbi__jpeg_decode_block_prog_dc: COMMUNITY(nothings/stb@21866938, MIT)
+// stbi__jpeg_decode_block_prog_ac, stbi__parse_entropy_coded_data, stbi__jpeg_dequantize, stbi__zget8, stbi__fill_bits, stbi__zreceive, stbi__parse_zlib_header, stbi__err: COMMUNITY(nothings/stb@21866938, MIT)
+// stbi__errpuc: COMMUNITY(nothings/stb@21866938, MIT)
 // invalid_chunk, stbi__init_zdefaults: GUESS(low); a name of the older revision only, see the exposure line
 // StbImageA, stbi__text_0_pixel_image, stbi__text_0_width, stbi__text_1_2_4_8_bit_only, stbi__text_bad_AC_huff, stbi__text_bad_DC_huff, stbi__text_bad_DHT_header: GUESS(low); our names for this copy and for its failure texts
 // stbi__text_bad_DQT_table, stbi__text_bad_DQT_type, stbi__text_bad_DRI_len, stbi__text_bad_H, stbi__text_bad_IHDR_len, stbi__text_bad_SOF_len, stbi__text_bad_SOS: GUESS(low); our names for this copy and for its failure texts
 // stbi__text_bad_SOS_component_count, stbi__text_bad_SOS_len, stbi__text_bad_TQ, stbi__text_bad_V, stbi__text_bad_code_lengths, stbi__text_bad_codelengths: GUESS(low); our names for this copy and for its failure texts
 // stbi__text_bad_comp_method, stbi__text_bad_component_ID, stbi__text_bad_component_count, stbi__text_bad_compression, stbi__text_bad_ctype, stbi__text_bad_dist: GUESS(low); our names for this copy and for its failure texts
 // stbi__text_bad_filter_method, stbi__text_bad_huffman_code, stbi__text_bad_interlace_method, stbi__text_bad_req_comp, stbi__text_bad_sizes, stbi__text_bad_tRNS_len: GUESS(low); our names for this copy and for its failure texts
-// stbi__text_bad_zlib_header, stbi__text_cant_merge_dc_and_ac, stbi__text_expected_marker, stbi__text_first_not_IHDR, stbi__text_invalid_PLTE, stbi__text_multiple_IHDR: GUESS(low); our names for this copy and for its failure texts
-// stbi__text_no_IDAT, stbi__text_no_PLTE, stbi__text_no_SOF, stbi__text_no_SOI, stbi__text_no_header_height, stbi__text_no_preset_dict, stbi__text_only_8_bit: GUESS(low); our names for this copy and for its failure texts
-// stbi__text_outofdata, stbi__text_outofmem, stbi__text_output_buffer_limit, stbi__text_read_past_buffer, stbi__text_tRNS_after_IDAT, stbi__text_tRNS_before_PLTE: GUESS(low); our names for this copy and for its failure texts
-// stbi__text_tRNS_with_alpha, stbi__text_too_large, stbi__text_zlib_corrupt: GUESS(low); our names for this copy and for its failure texts
+// stbi__text_bad_zlib_header, stbi__text_cant_merge_dc_and_ac, stbi__text_expected_marker, stbi__text_first_not_IHDR, stbi__text_invalid_PLTE, stbi__text_invalid_filter: GUESS(low); our names for this copy and for its failure texts
+// stbi__text_multiple_IHDR, stbi__text_no_IDAT, stbi__text_no_PLTE, stbi__text_no_SOF, stbi__text_no_SOI, stbi__text_no_header_height, stbi__text_no_preset_dict: GUESS(low); our names for this copy and for its failure texts
+// stbi__text_not_enough_pixels, stbi__text_only_8_bit, stbi__text_outofdata, stbi__text_outofmem, stbi__text_output_buffer_limit, stbi__text_read_past_buffer: GUESS(low); our names for this copy and for its failure texts
+// stbi__text_tRNS_after_IDAT, stbi__text_tRNS_before_PLTE, stbi__text_tRNS_with_alpha, stbi__text_too_large, stbi__text_unknown_image_type, stbi__text_zlib_corrupt: GUESS(low); our names for this copy and for its failure texts
 // Owner5a3060::Function5a3060: from unmapped/support/Owner5a3060_5a3060.h, labelled there
 // a, b, c, d, in0, in1, p, j, hdc, hac, fac, z, str, k, cmf, cm, flg, i: COMMUNITY(nothings/stb@21866938, MIT)
 #pragma once
@@ -60,6 +62,7 @@ typedef signed int stbi__int32;
 #define STBI__RESTART(x)     ((x) >= 0xd0 && (x) <= 0xd7)
 #define stbi__div4(x) ((stbi_uc) ((x) >> 2))
 #define stbi__div16(x) ((stbi_uc) ((x) >> 4))
+#define stbi__float2fixed(x)  (((int) ((x) * 4096.0f + 0.5f)) << 8)
 #define STBI__ZFAST_BITS  9 // accelerate all cases in default tables
 #define STBI__ZFAST_MASK  ((1 << STBI__ZFAST_BITS) - 1)
 #define STBI__PNG_TYPE(a,b,c,d)  (((a) << 24) + ((b) << 16) + ((c) << 8) + (d))
@@ -69,6 +72,19 @@ enum
    STBI__SCAN_load=0,
    STBI__SCAN_type,
    STBI__SCAN_header
+};
+
+// Row filters of PNG.
+enum
+{
+   STBI__F_none=0,
+   STBI__F_sub=1,
+   STBI__F_up=2,
+   STBI__F_avg=3,
+   STBI__F_paeth=4,
+   // synthetic filters used for first scanline to avoid needing a dummy row of 0s
+   STBI__F_avg_first,
+   STBI__F_paeth_first
 };
 
 typedef stbi_uc *(*resample_row_func)(stbi_uc *out, stbi_uc *in0, stbi_uc *in1, int w, int hs);
@@ -217,6 +233,15 @@ static stbi_uc stbi__jpeg_dezigzag[64+15] = {
 };
 // Factors that spread samples of 1, 2, 4 and 8 bits over a byte.
 static stbi_uc stbi__depth_scale_table[9] = { 0, 0xff, 0x55, 0, 0x11, 0,0,0, 0x01 };
+// Filters used in the first row, which has no row above. The last entry has the older version's form; the cited revision has STBI__F_sub
+// there, which gives the same result.
+static stbi_uc first_row_filter[5] = {
+   STBI__F_none,
+   STBI__F_sub,
+   STBI__F_none,
+   STBI__F_avg_first,
+   STBI__F_paeth_first
+};
 // Order in which a dynamic block stores its code lengths.
 static stbi_uc length_dezigzag[19] = { 16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15 };
 
@@ -246,6 +271,7 @@ inline void *STBI_REALLOC(void *p, size_t size)
 namespace StbImageA
 {
 extern const char *stbi__g_failure_reason;  // why the last picture could not be loaded
+extern int stbi__vertically_flip_on_load;  // not 0: pictures are turned upside down
 extern int stbi__unpremultiply_on_load;  // not 0: premultiplied alpha is undone in the iPhone's pictures
 extern int stbi__de_iphone_flag;  // not 0: the iPhone's pictures are converted
 extern stbi_uc stbi__zdefault_length[288];  // code lengths of the fixed length code
@@ -291,6 +317,7 @@ extern const char stbi__text_cant_merge_dc_and_ac[];
 extern const char stbi__text_expected_marker[];
 extern const char stbi__text_first_not_IHDR[];
 extern const char stbi__text_invalid_PLTE[];
+extern const char stbi__text_invalid_filter[];
 extern const char stbi__text_multiple_IHDR[];
 extern const char stbi__text_no_IDAT[];
 extern const char stbi__text_no_PLTE[];
@@ -298,6 +325,7 @@ extern const char stbi__text_no_SOF[];
 extern const char stbi__text_no_SOI[];
 extern const char stbi__text_no_header_height[];
 extern const char stbi__text_no_preset_dict[];
+extern const char stbi__text_not_enough_pixels[];
 extern const char stbi__text_only_8_bit[];
 extern const char stbi__text_outofdata[];
 extern const char stbi__text_outofmem[];
@@ -307,6 +335,7 @@ extern const char stbi__text_tRNS_after_IDAT[];
 extern const char stbi__text_tRNS_before_PLTE[];
 extern const char stbi__text_tRNS_with_alpha[];
 extern const char stbi__text_too_large[];
+extern const char stbi__text_unknown_image_type[];
 extern const char stbi__text_zlib_corrupt[];
 
 void stbi__grow_buffer_unsafe(stbi__jpeg *j);

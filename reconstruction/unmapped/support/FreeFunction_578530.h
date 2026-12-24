@@ -12,10 +12,11 @@
 // invalid_chunk, stbi__init_zdefaults: GUESS(low); a name of the older revision only, see the exposure line
 // StbImageC, stbi__text_0_pixel_image, stbi__text_1_2_4_8_bit_only, stbi__text_bad_IHDR_len, stbi__text_bad_codelengths, stbi__text_bad_comp_method: GUESS(low); our names for this copy and for its failure texts
 // stbi__text_bad_compression, stbi__text_bad_ctype, stbi__text_bad_dist, stbi__text_bad_filter_method, stbi__text_bad_huffman_code, stbi__text_bad_interlace_method: GUESS(low); our names for this copy and for its failure texts
-// stbi__text_bad_sizes, stbi__text_bad_tRNS_len, stbi__text_bad_zlib_header, stbi__text_first_not_IHDR, stbi__text_invalid_PLTE, stbi__text_multiple_IHDR, stbi__text_no_IDAT: GUESS(low); our names for this copy and for its failure texts
-// stbi__text_no_PLTE, stbi__text_no_preset_dict, stbi__text_outofdata, stbi__text_outofmem, stbi__text_output_buffer_limit, stbi__text_read_past_buffer: GUESS(low); our names for this copy and for its failure texts
-// stbi__text_tRNS_after_IDAT, stbi__text_tRNS_before_PLTE, stbi__text_tRNS_with_alpha, stbi__text_too_large, stbi__text_zlib_corrupt: GUESS(low); our names for this copy and for its failure texts
-// Owner579830::Function579830, STBI_FREE, STBI_REALLOC, code_buffer, expanded, fast, firstcode, firstsymbol, idata, img_buffer, img_buffer_end, img_n, img_out_n, img_x, img_y, io, io_user_data, length, maxcode, num_bits, out, read, read_from_callbacks, size, skip, stbi__malloc, stbi__uint16, stbi__uint32, stbi_uc, value, z_distance, z_expandable, z_length, zbuffer, zbuffer_end, zout_end, zout_start: from unmapped/support/Owner579830_579830.h and unmapped/support/FreeFunction_5a37c0.h, labelled there
+// stbi__text_bad_sizes, stbi__text_bad_tRNS_len, stbi__text_bad_zlib_header, stbi__text_first_not_IHDR, stbi__text_invalid_PLTE, stbi__text_invalid_filter: GUESS(low); our names for this copy and for its failure texts
+// stbi__text_multiple_IHDR, stbi__text_no_IDAT, stbi__text_no_PLTE, stbi__text_no_preset_dict, stbi__text_not_enough_pixels, stbi__text_outofdata, stbi__text_outofmem: GUESS(low); our names for this copy and for its failure texts
+// stbi__text_output_buffer_limit, stbi__text_read_past_buffer, stbi__text_tRNS_after_IDAT, stbi__text_tRNS_before_PLTE, stbi__text_tRNS_with_alpha, stbi__text_too_large: GUESS(low); our names for this copy and for its failure texts
+// stbi__text_zlib_corrupt: GUESS(low); our names for this copy and for its failure texts
+// Owner579830::Function579830, STBI_FREE, STBI_REALLOC, STBI__F_avg_first, STBI__F_none, STBI__F_paeth_first, STBI__F_sub, code_buffer, expanded, fast, firstcode, firstsymbol, idata, img_buffer, img_buffer_end, img_out_n, img_x, img_y, io, io_user_data, length, maxcode, num_bits, out, read, read_from_callbacks, size, skip, stbi__malloc, stbi__uint16, stbi__uint32, stbi_uc, value, z_distance, z_expandable, z_length, zbuffer, zbuffer_end, zout_end, zout_start: from unmapped/support/Owner579830_579830.h and unmapped/support/FreeFunction_5a37c0.h, labelled there
 // s, a, raw, raw_len, out_n, x, y, depth, color, image_data, image_data_len, interlaced, z, scan, req_comp, str, n, k, cmf, cm, flg, i: COMMUNITY(nothings/stb@21866938, MIT)
 #pragma once
 
@@ -51,10 +52,12 @@ extern const char stbi__text_bad_tRNS_len[];
 extern const char stbi__text_bad_zlib_header[];
 extern const char stbi__text_first_not_IHDR[];
 extern const char stbi__text_invalid_PLTE[];
+extern const char stbi__text_invalid_filter[];
 extern const char stbi__text_multiple_IHDR[];
 extern const char stbi__text_no_IDAT[];
 extern const char stbi__text_no_PLTE[];
 extern const char stbi__text_no_preset_dict[];
+extern const char stbi__text_not_enough_pixels[];
 extern const char stbi__text_outofdata[];
 extern const char stbi__text_outofmem[];
 extern const char stbi__text_output_buffer_limit[];

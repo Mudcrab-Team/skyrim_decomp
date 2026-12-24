@@ -2,20 +2,27 @@
 // SPDX-License-Identifier: MIT (stb, Copyright (c) 2017 Sean Barrett; full text: licenses/stb.txt)
 // Code origin: adapted from stb_image.h; lines that changed after version 2.05 are written in the form of that version, and asserts are left out.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
-// Adapted bodies: StbImageC::stbi__create_png_image, StbImageC::stbi__parse_png_file, stb_image.h at 21866938, MIT
+// Adapted bodies: StbImageC::stbi__create_png_image_raw, StbImageC::stbi__create_png_image, StbImageC::stbi__parse_png_file, stb_image.h at 21866938, MIT
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140b40000_a_o2.cpp:310 resembles StbImageC::stbi__get32be (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140b40000_8_o2.cpp:308 resembles StbImageC::stbi__zhuffman_decode (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140b40000_a_o2.cpp:316 resembles StbImageC::stbi__get_chunk_header (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140b40000_8_o2.cpp:808 resembles StbImageC::stbi__paeth (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140b40000_8_o2.cpp:822 resembles StbImageC::stbi__create_png_image_raw (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Labels: v2
 // stbi__get8, stbi__skip, stbi__getn, stbi__get32be, stbi__bitreverse16, stbi__bit_reverse, stbi__zbuild_huffman, stbi__zhuffman_decode_slowpath, stbi__zhuffman_decode: COMMUNITY(nothings/stb@21866938, MIT)
 // stbi__zexpand, stbi__parse_huffman_block, stbi__compute_huffman_codes, stbi__parse_uncompressed_block, stbi__parse_zlib, stbi__do_zlib: COMMUNITY(nothings/stb@21866938, MIT)
-// stbi_zlib_decode_malloc_guesssize_headerflag, stbi__get_chunk_header, stbi__compute_transparency, stbi__expand_png_palette, stbi__de_iphone: COMMUNITY(nothings/stb@21866938, MIT)
+// stbi_zlib_decode_malloc_guesssize_headerflag, stbi__get_chunk_header, stbi__paeth, stbi__compute_transparency, stbi__expand_png_palette, stbi__de_iphone, STBI__CASE: COMMUNITY(nothings/stb@21866938, MIT)
+// STBI__CASE_ALPHA: GUESS(low); our name for upstream's second STBI__CASE
 // blen, buffer, res, count, v, bits, sizelist, num, code, next_code, sizes, c, fastv, b, zout, q, cur, limit, p, len, dist, z_codelength, lencodes, codelength_sizes, hlit: COMMUNITY(nothings/stb@21866938, MIT)
-// hdist, hclen, header, nlen, parse_header, final, type, obuf, olen, exp, initial_size, outlen, xorig, yorig, xspc, yspc, j, img_len, out_y, out_x, tc, pixel_count, palette: COMMUNITY(nothings/stb@21866938, MIT)
-// pal_img_n, temp_out, orig, t, has_trans, ioff, idata_limit, pal_len, first, interlace, is_iphone, comp, filter, bpl: COMMUNITY(nothings/stb@21866938, MIT)
-// STBI__BYTECAST, STBI__ZFAST_BITS, STBI__ZFAST_MASK, STBI__PNG_TYPE, stbi__depth_scale_table, length_dezigzag: from unmapped/support/FreeFunction_5a37c0.h, labelled there
+// hdist, hclen, header, nlen, parse_header, final, type, obuf, olen, exp, initial_size, outlen, j, stride, img_len, img_width_bytes, img_n, prior, filter, filter_bytes, width: COMMUNITY(nothings/stb@21866938, MIT)
+// nk, f, in, scale, xorig, yorig, xspc, yspc, out_y, out_x, tc, pixel_count, palette, pal_img_n, temp_out, orig, t, has_trans, ioff, idata_limit, pal_len, first, interlace: COMMUNITY(nothings/stb@21866938, MIT)
+// is_iphone, comp, bpl: COMMUNITY(nothings/stb@21866938, MIT)
+// pa, pb, pc: GUESS(low); a name of the older revision only, see the exposure line
+// STBI__BYTECAST, STBI__ZFAST_BITS, STBI__ZFAST_MASK, STBI__PNG_TYPE, stbi__depth_scale_table, first_row_filter, length_dezigzag: from unmapped/support/FreeFunction_5a37c0.h, labelled there
+// 0x5788e0 StbImageC::stbi__create_png_image_raw
 // 0x578530 StbImageC::stbi__create_png_image
 // 0x579c70 StbImageC::stbi__parse_png_file
+// CI hash: 0x5788e0 ?stbi__create_png_image_raw@StbImageC@@YAHPEAUstbi__png@@PEAEIHIIHH@Z
 // CI hash: 0x578530 ?stbi__create_png_image@StbImageC@@YAHPEAUstbi__png@@PEAEIHHHH@Z
 // CI hash: 0x579c70 ?stbi__parse_png_file@StbImageC@@YAHPEAUstbi__png@@HH@Z
 #include "FreeFunction_578530.h"
@@ -394,6 +401,167 @@ inline stbi__pngchunk stbi__get_chunk_header(stbi__context *s)
    c.length = stbi__get32be(s);
    c.type   = stbi__get32be(s);
    return c;
+}
+
+// Predicts a byte from its left, upper and upper left neighbours (the Paeth filter of PNG).
+// A function of its own at 0x5798e0, which this repository has already.
+inline int stbi__paeth(int a, int b, int c)
+{
+   int p = a + b - c;
+   int pa = abs(p-a);
+   int pb = abs(p-b);
+   int pc = abs(p-c);
+   if (pa <= pb && pa <= pc) return a;
+   if (pb <= pc) return b;
+   return c;
+}
+
+// Undoes the row filters of a PNG pass and expands it to one byte per component.
+int stbi__create_png_image_raw(stbi__png *a, stbi_uc *raw, stbi__uint32 raw_len, int out_n, stbi__uint32 x, stbi__uint32 y, int depth, int color)
+{
+   stbi__context *s = a->s;
+   stbi__uint32 i,j,stride = x*out_n;
+   stbi__uint32 img_len, img_width_bytes;
+   int k;
+   int img_n = s->img_n; // copy it into a local for later
+   a->out = (stbi_uc *) stbi__malloc(x * y * out_n);
+   if (!a->out) return stbi__err(stbi__text_outofmem);
+   img_width_bytes = (((img_n * x * depth) + 7) >> 3);
+   img_len = (img_width_bytes + 1) * y;
+   if (s->img_x == x && s->img_y == y) {
+      if (raw_len != img_len) return stbi__err(stbi__text_not_enough_pixels);
+   } else {
+      if (raw_len < img_len) return stbi__err(stbi__text_not_enough_pixels);
+   }
+   for (j=0; j < y; ++j) {
+      stbi_uc *cur = a->out + stride*j;
+      stbi_uc *prior = cur - stride;
+      int filter = *raw++;
+      int filter_bytes = img_n;
+      int width = x;
+      if (filter > 4)
+         return stbi__err(stbi__text_invalid_filter);
+      if (depth < 8) {
+         cur += x*out_n - img_width_bytes;
+         filter_bytes = 1;
+         width = img_width_bytes;
+      }
+      if (j == 0) filter = first_row_filter[filter];
+      for (k=0; k < filter_bytes; ++k) {
+         switch (filter) {
+            case STBI__F_none       : cur[k] = raw[k]; break;
+            case STBI__F_sub        : cur[k] = raw[k]; break;
+            case STBI__F_up         : cur[k] = STBI__BYTECAST(raw[k] + prior[k]); break;
+            case STBI__F_avg        : cur[k] = STBI__BYTECAST(raw[k] + (prior[k]>>1)); break;
+            case STBI__F_paeth      : cur[k] = STBI__BYTECAST(raw[k] + stbi__paeth(0,prior[k],0)); break;
+            case STBI__F_avg_first  : cur[k] = raw[k]; break;
+            case STBI__F_paeth_first: cur[k] = raw[k]; break;
+         }
+      }
+      if (depth == 8) {
+         if (img_n != out_n)
+            cur[img_n] = 255;
+         raw += img_n;
+         cur += out_n;
+         prior += out_n;
+      } else {
+         raw += 1;
+         cur += 1;
+         prior += 1;
+      }
+      if (depth < 8 || img_n == out_n) {
+         int nk = (width - 1)*img_n;
+         #define STBI__CASE(f) \
+             case f:     \
+                for (k=0; k < nk; ++k)
+         switch (filter) {
+            case STBI__F_none:         memcpy(cur, raw, nk); break;
+            STBI__CASE(STBI__F_sub)          cur[k] = STBI__BYTECAST(raw[k] + cur[k-filter_bytes]); break;
+            STBI__CASE(STBI__F_up)           cur[k] = STBI__BYTECAST(raw[k] + prior[k]); break;
+            STBI__CASE(STBI__F_avg)          cur[k] = STBI__BYTECAST(raw[k] + ((prior[k] + cur[k-filter_bytes])>>1)); break;
+            STBI__CASE(STBI__F_paeth)        cur[k] = STBI__BYTECAST(raw[k] + stbi__paeth(cur[k-filter_bytes],prior[k],prior[k-filter_bytes])); break;
+            STBI__CASE(STBI__F_avg_first)    cur[k] = STBI__BYTECAST(raw[k] + (cur[k-filter_bytes] >> 1)); break;
+            STBI__CASE(STBI__F_paeth_first)  cur[k] = STBI__BYTECAST(raw[k] + stbi__paeth(cur[k-filter_bytes],0,0)); break;
+         }
+         #undef STBI__CASE
+         raw += nk;
+      } else {
+         #define STBI__CASE_ALPHA(f) \
+             case f:     \
+                for (i=x-1; i >= 1; --i, cur[img_n]=255,raw+=img_n,cur+=out_n,prior+=out_n) \
+                   for (k=0; k < img_n; ++k)
+         switch (filter) {
+            STBI__CASE_ALPHA(STBI__F_none)         cur[k] = raw[k]; break;
+            STBI__CASE_ALPHA(STBI__F_sub)          cur[k] = STBI__BYTECAST(raw[k] + cur[k-out_n]); break;
+            STBI__CASE_ALPHA(STBI__F_up)           cur[k] = STBI__BYTECAST(raw[k] + prior[k]); break;
+            STBI__CASE_ALPHA(STBI__F_avg)          cur[k] = STBI__BYTECAST(raw[k] + ((prior[k] + cur[k-out_n])>>1)); break;
+            STBI__CASE_ALPHA(STBI__F_paeth)        cur[k] = STBI__BYTECAST(raw[k] + stbi__paeth(cur[k-out_n],prior[k],prior[k-out_n])); break;
+            STBI__CASE_ALPHA(STBI__F_avg_first)    cur[k] = STBI__BYTECAST(raw[k] + (cur[k-out_n] >> 1)); break;
+            STBI__CASE_ALPHA(STBI__F_paeth_first)  cur[k] = STBI__BYTECAST(raw[k] + stbi__paeth(cur[k-out_n],0,0)); break;
+         }
+         #undef STBI__CASE_ALPHA
+      }
+   }
+   if (depth < 8) {
+      for (j=0; j < y; ++j) {
+         stbi_uc *cur = a->out + stride*j;
+         stbi_uc *in  = a->out + stride*j + x*out_n - img_width_bytes;
+         stbi_uc scale = (color == 0) ? stbi__depth_scale_table[depth] : 1;
+         if (depth == 4) {
+            for (k=x*img_n; k >= 2; k-=2, ++in) {
+               *cur++ = scale * ((*in >> 4)       );
+               *cur++ = scale * ((*in     ) & 0x0f);
+            }
+            if (k > 0) *cur++ = scale * ((*in >> 4)       );
+         } else if (depth == 2) {
+            for (k=x*img_n; k >= 4; k-=4, ++in) {
+               *cur++ = scale * ((*in >> 6)       );
+               *cur++ = scale * ((*in >> 4) & 0x03);
+               *cur++ = scale * ((*in >> 2) & 0x03);
+               *cur++ = scale * ((*in     ) & 0x03);
+            }
+            if (k > 0) *cur++ = scale * ((*in >> 6)       );
+            if (k > 1) *cur++ = scale * ((*in >> 4) & 0x03);
+            if (k > 2) *cur++ = scale * ((*in >> 2) & 0x03);
+         } else if (depth == 1) {
+            for (k=x*img_n; k >= 8; k-=8, ++in) {
+               *cur++ = scale * ((*in >> 7)       );
+               *cur++ = scale * ((*in >> 6) & 0x01);
+               *cur++ = scale * ((*in >> 5) & 0x01);
+               *cur++ = scale * ((*in >> 4) & 0x01);
+               *cur++ = scale * ((*in >> 3) & 0x01);
+               *cur++ = scale * ((*in >> 2) & 0x01);
+               *cur++ = scale * ((*in >> 1) & 0x01);
+               *cur++ = scale * ((*in     ) & 0x01);
+            }
+            if (k > 0) *cur++ = scale * ((*in >> 7)       );
+            if (k > 1) *cur++ = scale * ((*in >> 6) & 0x01);
+            if (k > 2) *cur++ = scale * ((*in >> 5) & 0x01);
+            if (k > 3) *cur++ = scale * ((*in >> 4) & 0x01);
+            if (k > 4) *cur++ = scale * ((*in >> 3) & 0x01);
+            if (k > 5) *cur++ = scale * ((*in >> 2) & 0x01);
+            if (k > 6) *cur++ = scale * ((*in >> 1) & 0x01);
+         }
+         if (img_n != out_n) {
+            stbi_uc *cur = a->out + stride*j;
+            int i;
+            if (img_n == 1) {
+               for (i=x-1; i >= 0; --i) {
+                  cur[i*2+1] = 255;
+                  cur[i*2] = cur[i];
+               }
+            } else {
+               for (i=x-1; i >= 0; --i) {
+                  cur[i*4+3] = 255;
+                  cur[i*4+2] = cur[i*3+2];
+                  cur[i*4+1] = cur[i*3+1];
+                  cur[i*4] = cur[i*3];
+               }
+            }
+         }
+      }
+   }
+   return 1;
 }
 
 // Creates the picture from the unpacked data and puts the seven passes of an interlaced one together.
