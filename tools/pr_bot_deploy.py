@@ -5,6 +5,7 @@ import contextlib
 import os
 from pathlib import Path
 import shutil
+import stat
 import subprocess
 import sys
 import tempfile
@@ -90,11 +91,17 @@ SCRATCH_MAX_AGE = 6 * 3600  # seconds; far longer than any replay, so an older f
 
 
 def discard_scratch(source, scratch):
-    """Delete a replay's folder. Never raises: the result of the replay stands whatever happens here.
+    """Delete a replay's folder. An error here is printed, not raised: the result of the replay stands.
 
-    Python deletes the files, not `git worktree remove`: that is a second process, and one stopped at a time limit left
-    Windows deleting the same folder twice (a checkout has over 280,000 files)."""
-    shutil.rmtree(scratch, ignore_errors=True)
+    Python deletes the files and git only drops its entry. `git worktree remove` would delete them in a second process
+    with a time limit, and on Windows such a run ended in WinError 145 (a checkout has over 280,000 files)."""
+    def writable(remove, path, _error):
+        # Windows does not delete a read-only file, and git writes its objects read-only.
+        with contextlib.suppress(OSError):
+            os.chmod(path, stat.S_IWRITE | stat.S_IREAD)
+            remove(path)
+
+    shutil.rmtree(scratch, onexc=writable)
     if scratch.exists():
         print(f'could not delete all of {scratch}; a later update tries again', file=sys.stderr, flush=True)
         return
@@ -140,7 +147,6 @@ def deploy(revision, root, source, python, pin=None, sample_limit=10, allow_stal
         if not allow_stale:
             raise ValueError(f'{sha} does not contain origin/main; deploy origin/main or pass --allow-stale')
         print(f'warning: {sha} does not contain origin/main', file=sys.stderr, flush=True)
-    sweep_scratch(source)
     scratch = Path(tempfile.mkdtemp(prefix=SCRATCH_PREFIX))
     try:
         code = scratch / 'code'
@@ -162,16 +168,17 @@ def deploy(revision, root, source, python, pin=None, sample_limit=10, allow_stal
         if done.returncode:
             reason = dry_run_reason(done.stdout, done.stderr, done.returncode)
             raise ValueError(f'dry run of {sha[:12]} failed ({reason}); candidate was not deployed')
-        if pin is not None:
-            write_pin(pin, sha)
-            print(f'pinned {sha}; the bot can restart on the approved revision', flush=True)
-        else:
-            git('checkout', '-q', '--detach', sha)
-            if label and hasattr(os, 'getuid'):
-                subprocess.run(['launchctl', 'kickstart', '-k', f'gui/{os.getuid()}/{label}'], check=True)
-            print(f'deployed {sha}', flush=True)
     finally:
         discard_scratch(source, scratch)
+    # Last: once the pin names the new revision, a running bot stops taking work and waits for this to return.
+    if pin is not None:
+        write_pin(pin, sha)
+        print(f'pinned {sha}; the bot can restart on the approved revision', flush=True)
+    else:
+        git('checkout', '-q', '--detach', sha)
+        if label and hasattr(os, 'getuid'):
+            subprocess.run(['launchctl', 'kickstart', '-k', f'gui/{os.getuid()}/{label}'], check=True)
+        print(f'deployed {sha}', flush=True)
 
 
 NON_BOT_EXACT = frozenset((
@@ -302,6 +309,7 @@ class MainWatcher:
             return 'failed'
         began = self.clock()
         self.testing = candidate
+        sweep_scratch(self.source)  # here the bot keeps working meanwhile; a start has a time limit
         try:
             self.deploy_fn(candidate, self.root, self.source, self.python, self.pin, self.sample_limit,
                            allow_stale=True, dry_run_timeout=self.dry_run_timeout)

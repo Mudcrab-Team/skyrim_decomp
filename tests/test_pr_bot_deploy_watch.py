@@ -278,11 +278,36 @@ class ScratchTests(unittest.TestCase):
         self.assertEqual(list(self.temp.iterdir()), [])
         self.assertEqual(self.git('worktree', 'list', '--porcelain').count('worktree '), 1)
 
-    def test_a_folder_that_cannot_be_deleted_does_not_undo_the_update(self):
-        with patch.object(pr_bot_deploy.shutil, 'rmtree'):
+    def test_an_error_while_deleting_does_not_undo_the_update(self):
+        real = subprocess.run
+
+        def run(argv, *args, **kwargs):
+            if 'remove' in argv:  # what a slow `git worktree remove` did to a tested update
+                raise subprocess.TimeoutExpired(argv, 120)
+            return real(argv, *args, **kwargs)
+        with patch.object(subprocess, 'run', run):
             self.deploy()
         self.assertEqual(self.pin.read_text(encoding='utf-8').strip(), self.sha)
-        self.assertIn('could not delete all of', self.err.getvalue())
+
+    def test_the_folder_is_gone_before_the_pin_moves(self):
+        left = []
+        real = pr_bot_deploy.write_pin
+
+        def write_pin(pin, sha):
+            left.extend(self.temp.iterdir())
+            real(pin, sha)
+        with patch.object(pr_bot_deploy, 'write_pin', write_pin):
+            self.deploy()
+        self.assertEqual(left, [])
+        self.assertEqual(self.pin.read_text(encoding='utf-8').strip(), self.sha)
+
+    def test_a_read_only_file_is_deleted_too(self):
+        folder = self.temp / 'pr-bot-deploy-x'
+        folder.mkdir()
+        (folder / 'object').write_text('x', encoding='utf-8')
+        (folder / 'object').chmod(0o444)
+        pr_bot_deploy.discard_scratch(self.source, folder)
+        self.assertFalse(folder.exists())
 
     def test_only_an_old_folder_of_a_stopped_bot_is_swept(self):
         old, new = self.temp / 'pr-bot-deploy-old', self.temp / 'pr-bot-deploy-new'
@@ -325,7 +350,8 @@ class ServiceArgumentsTests(unittest.TestCase):
 
     def config(self, auto_deploy):
         path = self.root / 'service.toml'
-        path.write_text(f'login = "maintainer"\ncheckout = "{self.root}"\nbot_source = "{self.source}"\n'
+        path.write_text(f'login = "maintainer"\ncheckout = "{self.root.as_posix()}"\n'
+                        f'bot_source = "{self.source.as_posix()}"\n'
                         'runners_config = "r.json"\ntarget_image = "t.exe"\nfunction_table = "f.jsonl"\n'
                         f'auto_deploy = {"true" if auto_deploy else "false"}\n')
         return service.load_config(path)
