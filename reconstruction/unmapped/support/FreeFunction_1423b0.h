@@ -1,13 +1,16 @@
 // SPDX-License-Identifier: CC0-1.0
 // Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
-// Function1423b0, Entry1423b0, storage, CopyEntry1423b0: GUESS(low)
+// Code origin: an explicit instantiation of the compiler's standard header template; the element type is ours.
+// Adapted bodies: none; the body is the standard header's own.
+// std::move: GUESS(low); the standard algorithm whose instance for this element type gives the image's function
+// VectorElement11cb40_15bd0a0: declared in the included VectorElement11cb40_15bd0a0.h, labelled there
 #pragma once
 
-struct Entry1423b0 {
-    unsigned char storage[0x170];
-};
+#include "std/VectorElement11cb40_15bd0a0.h"
 
-extern "C" void CopyEntry1423b0(Entry1423b0* destination, const Entry1423b0* source);
+#include <algorithm>
 
-Entry1423b0* Function1423b0(const Entry1423b0* first, const Entry1423b0* last, Entry1423b0* output);
+namespace std
+{
+extern template VectorElement11cb40_15bd0a0* move(VectorElement11cb40_15bd0a0*, VectorElement11cb40_15bd0a0*, VectorElement11cb40_15bd0a0*);
+}

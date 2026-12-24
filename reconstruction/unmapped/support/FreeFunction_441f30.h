@@ -1,20 +1,32 @@
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
-// Function441f30, RefObj441f30, RefObj441f30::unk00, RefObj441f30::refCount14, Destroy441AF0, a_obj: GUESS(low)
+// Source exposure: mixed (community declarations; the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing; names as labelled below.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// ActorCause, ActorCause::actor, ActorCause::origin, ActorCause::actorCauseID, ActorCause::refCount, NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); RE/A/ActorCause.h; actor is a handle there and only its number here
+// ReleaseActorCause, a_cause: GUESS(low); the name is the one the merged units reconstruction/skyrim_shared/refs/Projectile.h and Explosion.h declare for this routine
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-struct RefObj441f30
+struct NiPoint3
 {
-    std::uint8_t unk00[0x14];  // 00
-    long refCount14;           // 14
+    float x;  // 00
+    float y;  // 04
+    float z;  // 08
 };
-static_assert(offsetof(RefObj441f30, refCount14) == 0x14, "refCount14 offset");
-static_assert(sizeof(RefObj441f30) == 0x18, "RefObj441f30 size");
 
-void Destroy441AF0(RefObj441f30* a_obj);
+// Who caused an event and where; projectiles, explosions and references share one by reference count.
+class ActorCause
+{
+public:
+    ~ActorCause();  // callee at 0x441af0
 
-void Function441f30(RefObj441f30* a_obj);  // compared: 0x441f30
+    std::uint32_t actor;         // 00
+    NiPoint3      origin;        // 04
+    std::uint32_t actorCauseID;  // 10
+    long          refCount;      // 14
+};
+static_assert(offsetof(ActorCause, refCount) == 0x14, "refCount offset");
+static_assert(sizeof(ActorCause) == 0x18, "ActorCause size");
+
+void ReleaseActorCause(ActorCause* a_cause);  // compared: 0x441f30
