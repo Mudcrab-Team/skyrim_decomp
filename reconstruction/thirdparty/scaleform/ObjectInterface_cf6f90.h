@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Source exposure: binary-analysis (the pinned image listing only).
 // Code origin: original reconstruction from the pinned image listing; placeholder names.
-// ObjectInterface_cf6f90, Unregister, SlotArray_cf6f90, Resize_cf71c0, operator[], size, numPages, maxPages, pages, Handle_cf6f90, unk00, IsPinned, IsRegistered, flags, unk14, slot, slots, freeHead, handle, newSize: GUESS(low) STANDIN
+// ObjectInterface_cf6f90, Unregister, SlotArray_cf6f90, Resize_cf71c0, operator[], size, numPages, maxPages, pages, Handle_cf6f90, unk00, IsPinned, IsRegistered, kPinnedBit, kRegisteredBit, flags, unk14, slot, slots, freeHead, handle, newSize: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>
@@ -21,11 +21,14 @@ struct SlotArray_cf6f90
 
 struct Handle_cf6f90
 {
-    bool IsPinned() const { return (flags >> 27) & 1; }
-    bool IsRegistered() const { return (flags >> 31) & 1; }
+    static constexpr std::uint32_t kPinnedBit = 27;
+    static constexpr std::uint32_t kRegisteredBit = 31;
+
+    bool IsPinned() const { return (flags >> kPinnedBit) & 1; }
+    bool IsRegistered() const { return (flags >> kRegisteredBit) & 1; }
 
     std::uint8_t unk00[0x10];  // 00
-    std::uint32_t flags;       // 10; bit 27 pinned, bit 31 registered
+    std::uint32_t flags;       // 10
     std::uint32_t unk14;       // 14
     std::uint32_t slot;        // 18
 };

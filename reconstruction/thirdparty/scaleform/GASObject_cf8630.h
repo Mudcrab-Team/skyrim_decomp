@@ -2,15 +2,18 @@
 // Source exposure: binary-analysis (the pinned image listing only).
 // Code origin: original reconstruction from the pinned image listing; placeholder names.
 // GASObject_cf8630, GASObject_cf8630::SetProto, GASObject_cf8630::SetMemberRaw, GASObject_cf8630::proto, GASObject_cf8630::unk08, GASObject_cf8630::Slot00, GASObject_cf8630::Slot01, GASObject_cf8630::Slot02, GASObject_cf8630::Slot03, GASObject_cf8630::Slot04, GASObject_cf8630::Slot05, GASObject_cf8630::Slot06, GASObject_cf8630::Slot07, GASObject_cf8630::Slot08, GASObject_cf8630::Slot09: GUESS(low) STANDIN
-// GCObject_cf8630, GCObject_cf8630::unk00, GCObject_cf8630::refCount, GCObject_cf8630::Release_cf6c80, GASString_cf8630, GASString_cf8630::node, GASGlobalContext_cf8630, GASGlobalContext_cf8630::unk000, GASGlobalContext_cf8630::protoName: GUESS(low) STANDIN
+// GCObject_cf8630, GCObject_cf8630::unk00, GCObject_cf8630::refCount, GCObject_cf8630::kCountMask, GCObject_cf8630::kKeptBits, GCObject_cf8630::Release_cf6c80, GASString_cf8630, GASString_cf8630::node, GASGlobalContext_cf8630, GASGlobalContext_cf8630::unk000, GASGlobalContext_cf8630::protoName: GUESS(low) STANDIN
 // GASStringContext_cf8630, GASStringContext_cf8630::globalContext, GASValue_cf8630, GASValue_cf8630::type, GASValue_cf8630::unk01, GASPropFlags_cf8630, GASPropFlags_cf8630::bits, a_context, a_proto, a_name, a_value, a_flags, a_type, a_bits: GUESS(low) STANDIN
 #pragma once
 
 #include <cstdint>
 
-// A collectable object: its reference count sits at 0x10 above the collector state bits.
+// A collectable object. The low bits of its count word hold the reference count, the bits above them the collector state.
 struct GCObject_cf8630
 {
+    static constexpr std::uint32_t kCountMask = 0x3FFFFFF;   // the count itself
+    static constexpr std::uint32_t kKeptBits = 0x8FFFFFFF;  // what stays when a reference is taken
+
     void Release_cf6c80();  // callee, declared only
 
     std::uint8_t unk00[0x10];  // 00

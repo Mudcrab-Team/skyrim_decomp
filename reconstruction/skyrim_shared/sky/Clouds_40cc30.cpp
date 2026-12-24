@@ -6,7 +6,7 @@
 // Adapted bodies: none.
 #include "Clouds_40cc30.h"
 
-// Visits each present layer up to the layer count.
+// Drops each present layer's texture and copies the shared string over its texture path.
 void Clouds_40cc30::Function40cc30()
 {
     for (std::int32_t i = 0; i < numLayers; ++i) {

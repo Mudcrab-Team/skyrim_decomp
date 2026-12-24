@@ -16,6 +16,8 @@ class hkBufferedStreamWriter_aa6e90 : public hkReferencedObject
 {
 public:
     // Placement form for building the writer inside a caller's buffer.
+    // noexcept: the original skips the construction when the place is null, which the compiler only does for an
+    // allocator declared not to throw; the standard placement form does not match.
     static void* operator new(std::size_t, void* place) throw() { return place; }
 
     hkBufferedStreamWriter_aa6e90(void* buffer, int size, bool isString);  // 0xaac940

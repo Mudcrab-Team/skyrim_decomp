@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: CC0-1.0
-// Source exposure: mixed (community headers; the pinned image listing; a matched unit's array declarations).
+// Source exposure: mixed (community headers; sibling game-code names, through bscore/BSTArray_3aa130.h; the Fallout 3 sibling and the Fallout 4 symbol file, through bscore/AutoMemContext.h; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; the array declarations come from reconstruction/bscore/BSTArray_3aa130.h
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x5d92b0 NonActorMagicCaster_5d92b0::AddTarget
@@ -9,7 +9,7 @@
 // Remember a live reference as a target by its handle.
 void NonActorMagicCaster_5d92b0::AddTarget(TargetRef_5d92b0* a_ref)
 {
-    AutoMemContext_5d92b0 context(0x5f);
+    AutoMemContext context(0x5f);
     if (a_ref && (a_ref->refCount & 0x3FF)) {
         RefHandle_5d92b0 handle;
         CreateRefHandle_17e640(handle, a_ref);

@@ -2,10 +2,11 @@
 // Source exposure: mixed (community declarations; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; placeholder names
 // RaceSexMenu_96bcf0, RaceSexMenu_96bcf0::RefreshPlayerBody, player, holder, manager: STANDIN GUESS(low); the owner is not identified and the body never reads it
-// Player_96bcf0, Player_96bcf0::GetActorBase_69dcd0, Player_96bcf0::DoReset3D_739a40, Player_96bcf0::unk00, Player_96bcf0::animationHolder, g_player_3230778, a_updateWeight: STANDIN GUESS(low)
+// Player_96bcf0, Player_96bcf0::GetActorBase_69dcd0, Player_96bcf0::DoReset3D_739a40, Player_96bcf0::unk00, Player_96bcf0::animationHolder, Player_96bcf0::unk40, Player_96bcf0::process, g_player_3230778, a_updateWeight: STANDIN GUESS(low)
+// Process_96bcf0, Process_96bcf0::SetLevel_724600, Process_96bcf0::Update3DModel_6f6720, a_level, a_actor: STANDIN GUESS(low)
 // ActorBase_96bcf0, ActorBase_96bcf0::vslot01 to vslot09, ActorBase_96bcf0::AddChange, a_changeFlags, kChangeFlag_96bcf0: STANDIN GUESS(low)
 // AnimationHolder_96bcf0, AnimationHolder_96bcf0::vslot00, AnimationHolder_96bcf0::vslot01, AnimationHolder_96bcf0::GetAnimationGraphManager, a_out: STANDIN GUESS(low)
-// AnimationGraphManager_96bcf0, AnimationGraphManager_96bcf0::VisitGraphs_9723f0, GraphVisitor_96bcf0, GraphPointer_96bcf0, ResetGraph_972150, a_visitor, a_graph: STANDIN GUESS(low)
+// AnimationGraphManager_96bcf0, AnimationGraphManager_96bcf0::VisitGraphs_9723f0, GraphVisitor_96bcf0, GraphPointer_96bcf0, VisitGraph_972150, a_visitor, a_graph: STANDIN GUESS(low)
 // BSTSmartPointer, CountedObject: from bscore/BSTSmartPointer.h, labelled there
 #pragma once
 
@@ -18,8 +19,8 @@ struct GraphPointer_96bcf0;
 
 using GraphVisitor_96bcf0 = std::uint32_t (*)(GraphPointer_96bcf0* a_graph);
 
-// Resets one animation graph; the visitor keeps going.
-std::uint32_t ResetGraph_972150(GraphPointer_96bcf0* a_graph);  // compared callee: 0x972150
+// The visitor both functions hand to VisitGraphs; what it does to a graph is not known here.
+std::uint32_t VisitGraph_972150(GraphPointer_96bcf0* a_graph);  // compared callee: 0x972150
 
 class AnimationGraphManager_96bcf0 : public CountedObject
 {
@@ -51,6 +52,15 @@ public:
     virtual void AddChange(std::uint32_t a_changeFlags);  // 0A
 };
 
+struct Player_96bcf0;
+
+struct Process_96bcf0
+{
+    void SetLevel_724600(std::uint32_t a_level);        // compared callee: 0x724600
+    void Update3DModel_6f6720(Player_96bcf0* a_actor);  // compared callee: 0x6f6720
+};
+
+// A partial view of the player, shared with RaceSexMenu_96bd90.h.
 struct Player_96bcf0
 {
     ActorBase_96bcf0* GetActorBase_69dcd0();         // compared callee: 0x69dcd0
@@ -58,8 +68,11 @@ struct Player_96bcf0
 
     std::uint8_t           unk00[0x38];      // 00
     AnimationHolder_96bcf0 animationHolder;  // 38
+    std::uint8_t           unk40[0xB8];      // 40
+    Process_96bcf0*        process;          // F8
 };
 static_assert(offsetof(Player_96bcf0, animationHolder) == 0x38, "Player_96bcf0::animationHolder offset");
+static_assert(offsetof(Player_96bcf0, process) == 0xF8, "Player_96bcf0::process offset");
 
 extern Player_96bcf0* g_player_3230778;
 

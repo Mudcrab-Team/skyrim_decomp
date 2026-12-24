@@ -30,6 +30,6 @@ BSFixedString_eb1120& BSFixedString_eb1120::operator=(const char* a_string)
         assigned = entry->Chars();
     }
     text = assigned;
-    ReleasePooledText_eb2360(&old);
+    Release_eb2360(&old);
     return *this;
 }

@@ -9,21 +9,29 @@
 // Map a registered agent function to its small id; unknown functions give zero.
 int Functionbaadb0(AgentFunction_baadb0 function)
 {
-    if (function == Agent_c2e7b0)
+    if (function == Agent_c2e7b0) {
         return 1;
-    if (function == Agent_c2ebf0)
+    }
+    if (function == Agent_c2ebf0) {
         return 2;
-    if (function == Agent_c2f410)
+    }
+    if (function == Agent_c2f410) {
         return 3;
-    if (function == Agent_c2fc10)
+    }
+    if (function == Agent_c2fc10) {
         return 4;
-    if (function == Agent_c31270)
+    }
+    if (function == Agent_c31270) {
         return 5;
-    if (function == Agent_c30e60)
+    }
+    if (function == Agent_c30e60) {
         return 6;
-    if (function == Agent_c34cc0)
+    }
+    if (function == Agent_c34cc0) {
         return 7;
-    if (function == Agent_c33280)
+    }
+    if (function == Agent_c33280) {
         return 8;
+    }
     return function == Agent_c345b0 ? 9 : 0;
 }

@@ -6,7 +6,8 @@
 // Adapted bodies: none.
 #include "Stars_41aa00.h"
 
-// Load the stars model from a path and show the node, or hide it when no path is given.
+// Request the stars model for a path, set a flag bit on the node and pass it the stars;
+// without a path, only clear the flag bit.
 void Stars_41aa00::LoadModel(const char* a_path)
 {
     if (a_path && *a_path) {
@@ -20,7 +21,7 @@ void Stars_41aa00::LoadModel(const char* a_path)
         args.unk0B = true;
         RequestModel_fc8e80(a_path, &g_unk_31e0dc8, &args, 1);
         root->flags |= 0x20;
-        root->AttachStars(stars);
+        root->Slot38(stars);
     } else {
         root->flags &= ~0x20u;
     }

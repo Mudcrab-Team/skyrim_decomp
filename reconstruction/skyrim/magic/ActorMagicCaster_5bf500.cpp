@@ -13,15 +13,15 @@ void ActorMagicCaster_5bf500::UpdateCasting()
         Release_5cd6b0();
         return;
     }
-    if (actor && actor->Check_6d9250() && spell && spell->GetSpellKind() == 11) {
+    if (actor && actor->Check_6d9250() && spell && spell->GetSpellKind() == kKeepCastingKind_5bf500) {
         return;
     }
-    if (spell->GetCastKind() != 2) {
+    if (spell->GetCastKind() != kSkipSourceKind_5bf500) {
         const std::int32_t castSource = source;
         CasterActor_5bf500* caster = GetCasterActor();
-        if (castSource != 3 && castSource != 4) {
-            const std::uint32_t limit = g_unk_20b4850[castSource].limit;
-            if (limit != 0x174 && caster->CanCast_5c2bf0(limit)) {
+        if (castSource != kSourceWithoutRow3_5bf500 && castSource != kSourceWithoutRow4_5bf500) {
+            const std::uint32_t value = g_unk_20b4850[castSource].value;
+            if (value != kNoSourceValue_5bf500 && caster->CanCast_5c2bf0(value)) {
                 return;
             }
         }

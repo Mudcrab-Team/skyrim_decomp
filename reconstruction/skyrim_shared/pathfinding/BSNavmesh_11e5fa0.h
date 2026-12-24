@@ -1,27 +1,13 @@
 // SPDX-License-Identifier: CC0-1.0
-// Source exposure: binary-analysis (the pinned image listing only).
+// Source exposure: mixed (the Fallout 3 sibling and the Fallout 4 symbol file, through the shared header bscore/AutoMemContext.h; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; placeholder names.
-// g_threadMarker_tls_0x768: GUESS(low); the per-thread marker of the shared sky/Sun_41ad30.h, at offset 0x768 of the thread block
-// BSNavmesh_11e5fa0, UpdateEntry, UpdateEntryAt_11e6050, FindEntry, NavmeshEntry_11e5fa0, ThreadMarkerGuard_11e5fa0, saved, unk00, NavmeshEntryArray_11e5fa0, data, capacity, count, size, entries, id, a_id, a_value, a_index, a_context, index: GUESS(low) STANDIN
+// AutoMemContext: SYMBOLS(fo4-pdb); from bscore/AutoMemContext.h, labelled there
+// BSNavmesh_11e5fa0, UpdateEntry, UpdateEntryAt_11e6050, FindEntry, NavmeshEntry_11e5fa0, unk00, NavmeshEntryArray_11e5fa0, data, capacity, count, size, entries, id, a_id, a_index, a_context, index: GUESS(low) STANDIN
 #pragma once
 
 #include <cstdint>
 
-extern __declspec(thread) std::uint32_t g_threadMarker_tls_0x768;
-
-// Saves the per-thread marker and installs a new value for the scope.
-class ThreadMarkerGuard_11e5fa0
-{
-public:
-    explicit ThreadMarkerGuard_11e5fa0(std::uint32_t a_value) : saved(g_threadMarker_tls_0x768)
-    {
-        g_threadMarker_tls_0x768 = a_value;
-    }
-
-    ~ThreadMarkerGuard_11e5fa0() { g_threadMarker_tls_0x768 = saved; }
-
-    std::uint32_t saved;
-};
+#include "../../bscore/AutoMemContext.h"
 
 struct NavmeshEntry_11e5fa0
 {

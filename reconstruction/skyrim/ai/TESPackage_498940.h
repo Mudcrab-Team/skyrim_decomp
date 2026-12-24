@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: CC0-1.0
-// Source exposure: mixed (community headers; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; community headers; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; placeholder names.
 // TESPackage_498940::ClearData: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESPackage_498940, unk20, unk50, unk68, data30, data38, target, data48, conditions: GUESS(low) STANDIN

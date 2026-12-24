@@ -6,7 +6,7 @@
 // Adapted bodies: none.
 #include "RaceSexMenu_96bcf0.h"
 
-// Marks the player's base as changed, rebuilds the player's 3D and resets every animation graph.
+// Marks the player's base as changed, rebuilds the player's 3D and runs a visitor over the animation graphs.
 void RaceSexMenu_96bcf0::RefreshPlayerBody()
 {
     g_player_3230778->GetActorBase_69dcd0()->AddChange(kChangeFlag_96bcf0);
@@ -15,6 +15,6 @@ void RaceSexMenu_96bcf0::RefreshPlayerBody()
     AnimationHolder_96bcf0& holder = player->animationHolder;
     BSTSmartPointer<AnimationGraphManager_96bcf0> manager{nullptr};
     if (holder.GetAnimationGraphManager(manager)) {
-        manager.ptr->VisitGraphs_9723f0(ResetGraph_972150);
+        manager.ptr->VisitGraphs_9723f0(VisitGraph_972150);
     }
 }

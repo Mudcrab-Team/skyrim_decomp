@@ -7,7 +7,8 @@
 // Adapted bodies: hkErrStream::hkErrStream from momusdigital/fnv_decomp@2b07cb3e, CC0-1.0
 #include "hkErrStream_aa6e90.h"
 
-// Build the writer in place at the end of the buffer, use the rest as its storage, and attach it.
+// Build the writer in place at the end of the buffer, use the rest as its storage and attach it,
+// then take a reference to it (0xaa2870; the sibling body gives one up here instead).
 hkErrStream::hkErrStream(void* buffer, int size) : hkOStream_aa6e90(nullptr)
 {
     hkBufferedStreamWriter_aa6e90* stream =

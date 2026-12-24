@@ -10,6 +10,7 @@
 #include "gamebryo/nimain/NiPointer.h"
 #include "unmapped/support/BSFixedString_eb11e0.h"
 
+// A shared string; what it holds is not known here.
 extern BSFixedString g_fixedString331d820;
 
 // The shader of one cloud layer: its texture and the path it was loaded from.
@@ -34,7 +35,7 @@ static_assert(offsetof(CloudGeometry_40cc30, shader) == 0x128, "shader offset");
 // A partial view of the cloud layers of the sky.
 struct Clouds_40cc30
 {
-    // Drops the texture of every cloud layer and clears its texture path.
+    // Drops the texture of every cloud layer and sets its texture path to a shared string.
     void Function40cc30();  // compared: 0x40cc30
 
     std::uint8_t unk00[0x10];

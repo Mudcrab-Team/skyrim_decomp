@@ -22,6 +22,6 @@ private:
 
 struct TESWindListener_409b80
 {
-    // Returns a random value spread evenly over [-a_range, a_range).
+    // Returns a random value between -a_range and a_range; rounding lets a draw land on either end.
     float RandomSpread(float a_range);  // compared: 0x409b80
 };
