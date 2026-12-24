@@ -30,7 +30,7 @@ std::int32_t hkpConstraintUtils::GetConstraintMotors(const hkpConstraintData* a_
         char        text[512];
         hkErrStream stream(text, sizeof(text));
         stream << "This type of constraint does not have motors";
-        g_error->Message(1, 0xABBAE233, text, "Constraint\\Bilateral\\hkpConstraintUtils.cpp", 263);
+        g_error->Message(1, 0xABBAE233, text, g_sourceFileName, 263);
         return 1;
     }
     }

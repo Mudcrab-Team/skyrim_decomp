@@ -27,9 +27,9 @@ struct hkStringBuf
         _data = inlineChars;
         _capacityAndFlags = static_cast<std::int32_t>(0x80000080);
         _size = 1;
-        inlineChars[0] = '\0';
+        inlineChars[0] = 0;
     }
-    // Starts as the empty text.
+    // Gives back what did not fit inside.
     ~hkStringBuf()
     {
         _size = 0;

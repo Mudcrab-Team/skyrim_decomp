@@ -10,7 +10,7 @@
 
 #include <cstddef>
 #include <cstdint>
-#include <xmmintrin.h>
+#include <intrin.h>
 
 #include "hkReferencedObject_aac9a0.h"
 
