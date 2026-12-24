@@ -46,6 +46,9 @@ A large PR is reviewed in batches, one model call each: 40 functions with `codex
 batches have not been measured, and up to 120 in a desktop session.
 Every call pays again for the fixed instructions, so larger batches cost less per function, but one reviewer then
 judges more functions. To choose the number yourself, for any reviewer, set `SR_REVIEW_CHUNK = "40"` in `[extra_env]`; anything that is not a number from 1 up is ignored.
+When two batches give opposite answers on units with the same text apart from addresses, one pair of them is reviewed
+again with both answers shown. If the pair then gets one verdict, it holds for the whole group; otherwise the first answers stand.
+Only plausibility and hygiene refusals are settled this way.
 
 A bot takes one PR at a time and finishes it before the next one starts. If a PR fails on a fault of the bot or its
 machine, no other PR starts until that one gets past it: the log says `PR #N failed: ...; no other PR starts`. The hold

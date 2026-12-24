@@ -3026,6 +3026,56 @@ class StickyCommentTests(unittest.TestCase):
         self.assertEqual(bot.header_sizes({'reconstruction/a/B.cpp': [0x10, 0x20]}), {0x10: 40, 0x20: 8})
 
 
+class SplitVerdictTests(unittest.TestCase):
+    ROWS = {0x10: ('approve', 'none'), 0x20: ('approve', 'none'), 0x30: ('reject', 'plausibility'),
+            0x40: ('reject', 'provenance'), 0x50: ('reject', 'plausibility')}
+
+    @staticmethod
+    def answer(rows, leak='no', **more):
+        return json.dumps(dict(leak=leak, functions={
+            f'0x{r:x}': dict(verdict=v, ground=g, why='because') for r, (v, g) in rows.items()}, **more))
+
+    def verdicts(self, text):
+        return {r for r, v in pr_bot.parse_review(text, list(self.ROWS))[1].items() if v == 'approve'}
+
+    def setUp(self):
+        self.text = self.answer(self.ROWS)
+        self.split = pr_bot.split_verdicts(pr_bot.review_rows(self.text), [list(self.ROWS)], 40)
+
+    def test_only_addresses_in_comments_and_name_endings_are_masked(self):
+        a = '// RVA 0x1f95e0, 40 bytes, A::f\nint Get_1f95e0() { return x_[0x10000]; }\n'
+        self.assertEqual(pr_bot.twin_text(a), pr_bot.twin_text(a.replace('1f95e0', '1f6230')))
+        for other in ('40 bytes', '0x10000', 'A::f'):
+            self.assertNotEqual(pr_bot.twin_text(a), pr_bot.twin_text(a.replace(other, '0x20000')))
+
+    def test_a_group_is_split_only_by_a_refusal_the_text_decides(self):
+        self.assertEqual(self.split, [([0x10, 0x20], [0x30, 0x50])])
+        rows = pr_bot.review_rows(self.text)
+        self.assertEqual(pr_bot.split_verdicts(rows, [[0x10, 0x20], [0x30, 0x50], [0x10, 0x40]], 40), [])
+        self.assertEqual(len(pr_bot.split_verdicts(rows, [[0x10, 0x30], [0x20, 0x50]], 3)), 1)
+
+    def test_one_verdict_for_the_pair_holds_for_the_group_and_no_other_refusal_is_lifted(self):
+        yes = self.answer({0x10: ('approve', 'none'), 0x30: ('approve', 'none')})
+        self.assertEqual(self.verdicts(pr_bot.settle_split(self.text, self.split, yes)), {0x10, 0x20, 0x30, 0x50})
+        no = self.answer({0x10: ('reject', 'plausibility'), 0x30: ('reject', 'plausibility')})
+        settled = pr_bot.settle_split(self.text, self.split, no)
+        self.assertEqual(self.verdicts(settled), set())
+        self.assertIn('decided on 0x10', pr_bot.review_rows(settled)[0x20]['why'])
+
+    def test_an_answer_that_settles_nothing_changes_no_verdict(self):
+        for answer in ('no json', self.answer({0x10: ('approve', 'none')}),
+                       self.answer({0x10: ('approve', 'none'), 0x30: ('reject', 'plausibility')}),
+                       self.answer({0x10: ('reject', 'provenance'), 0x30: ('reject', 'plausibility')}),
+                       self.answer({0x10: ('approve', 'none'), 0x30: ('approve', 'none')}, leak='maybe')):
+            settled = pr_bot.settle_split(self.text, self.split, answer)
+            self.assertEqual(self.verdicts(settled), {0x10, 0x20}, answer)
+            self.assertEqual(pr_bot.parse_review(settled, [])[0], 'no')
+
+    def test_a_leak_found_by_the_second_look_blocks_the_pr(self):
+        found = self.answer({0x10: ('approve', 'none'), 0x30: ('approve', 'none')}, leak='yes', leak_evidence=['host-path'])
+        self.assertEqual(pr_bot.parse_review(pr_bot.settle_split(self.text, self.split, found), [])[0], 'yes')
+
+
 class NewFunctionsTest(unittest.TestCase):
     def test_functions_already_on_base_do_not_count(self):
         bot = pr_bot.Bot(root=ROOT, work=Path(tempfile.mkdtemp()))

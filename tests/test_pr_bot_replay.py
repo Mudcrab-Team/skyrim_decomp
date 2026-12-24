@@ -961,6 +961,27 @@ class ChunkedReviewTests(Replay):
         self.assertEqual(merged['functions'][f'0x{target:x}']['verdict'], 'reject')
         self.assertEqual(len(merged['functions']), 150)
 
+    def test_opposite_answers_on_the_same_text_are_settled_by_one_more_review(self):
+        self.big_pr()
+        early, late = self.RVAS[0], self.RVAS[-1]
+        prompts = []
+
+        def text(prompt):
+            rvas = self.listed(prompt)
+            again = 'SAME TEXT, OPPOSITE ANSWERS' in prompt
+            prompts.append((again, rvas))
+            refuse = not again and late in rvas
+            return json.dumps({'leak': 'no', 'functions': {f'0x{r:x}': {
+                'verdict': 'reject' if refuse else 'approve', 'ground': 'plausibility' if refuse else 'none',
+                'why': 'odd cast'} for r in rvas}})
+        self.w.reviewers.text = text
+        with mock.patch.object(pr_bot, 'twin_text', lambda text: 'same'):
+            log = self.w.poll(self.bot)
+        self.assertTrue(self.merged(7), log)
+        self.assertEqual(len(prompts), 5)
+        self.assertEqual([rvas[0] for again, rvas in prompts if again], [early])
+        self.assertEqual(set(self.w.state(self.bot, 7).get('decision')['verdicts'].values()), {'matched'})
+
     def test_merge_takes_the_worst_leak_reading_and_an_unreadable_chunk_rejects_its_functions(self):
         good = json.dumps({'leak': 'no', 'functions': {'0x10': {'verdict': 'approve'}}})
         junk = 'no json here'

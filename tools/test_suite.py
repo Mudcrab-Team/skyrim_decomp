@@ -22,7 +22,8 @@ from unittest import mock
 # Whole-tree fixtures, mutation sweeps and bot replays take more time per test than
 # the usual small synthetic cases. Keep their observed costs spread across runners.
 SHARD_WEIGHTS = {
-    'test_pr_bot_replay.ChunkedReviewTests': 185,
+    'test_pr_bot_replay.ChunkedReviewTests': 60,
+    'test_pr_bot_replay.SmallFixTests': 100,
     'test_contrib.IntakeTests': 55,
     'test_match_gate.IntegratedRecordFirst': 160,
     'test_match_gate.IntegratedRecordSecond': 160,
