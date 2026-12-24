@@ -3723,6 +3723,8 @@ class Bot:
         """Read git blob objects in one `git cat-file --batch` call; None on error, missing entries mapped to None."""
         if not specs:
             return {}
+        if any('\n' in spec for spec in specs):
+            return None  # git would read one such name as several requests, and every later answer would shift
         payload = ('\n'.join(specs) + '\n').encode('utf-8')
         res = run(['git', 'cat-file', '--batch'], input=payload, check=False)
         if res.returncode != 0:
@@ -3751,7 +3753,7 @@ class Bot:
                 return None
             out[spec] = data[pos:end]
             pos = end + 1
-        return out
+        return out if pos == len(data) else None
 
     def is_comment_only_pr(self, pr, files=None):
         """True when a PR only edits comments in existing reconstruction/ .h/.cpp files with unchanged claims.

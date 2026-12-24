@@ -155,6 +155,19 @@ class ClaimFirstMatchedExemptionTests(unittest.TestCase):
         with self.assertRaises(pr_bot.Stop):
             self._unit_texts({}, status=128)
 
+    def test_batch_read_refuses_answers_it_cannot_assign(self):
+        def answer(out):
+            return lambda argv, **_: subprocess.CompletedProcess(argv, 0, out, b'')
+
+        one = b'0' * 40 + b' blob 2\nhi\n'
+        read = pr_bot.Bot._cat_file_batch
+        self.assertEqual(read(answer(one), ['h:a.h']), {'h:a.h': b'hi'})
+        # A name with a line break is several requests to git: each later file would get its neighbour's text.
+        self.assertIsNone(read(answer(one + one), ['h:a\nh:b.h']))
+        self.assertIsNone(read(answer(one + one), ['h:a.h']))  # more answers than requests
+        self.assertIsNone(read(answer(one[:-2]), ['h:a.h']))  # cut off
+        self.assertIsNone(read(answer(b'0' * 40 + b' tree 2\nhi\n'), ['h:a.h']))
+
     HEADER = 'class A { void Old(); void New(); };\n'
     BASE = '// 0x1000 A::Old\n#include "A.h"\nvoid A::Old()\n{\n    Call(1);\n}\n'
     ADDED = BASE.replace('#include', '// 0x2000 A::New\n#include') + 'void A::New()\n{\n    Call(2);\n}\n'
