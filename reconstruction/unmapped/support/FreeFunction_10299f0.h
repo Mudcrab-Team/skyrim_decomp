@@ -3,7 +3,8 @@
 // Code origin: declarations adapted from DirectXTex/DirectXTex.h; the graphics interface declarations are only what the code needs.
 // Labels: v2
 // CreateTexture, pDevice, srcImages, nimages, metadata, ppResource: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT)
-// ComputeIndex, mip, item, slice, IsVolumemap: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT); members of TexMetadata upstream, which TexMetadata.h does not declare
+// mip, item, slice, IsVolumemap: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT); members of TexMetadata upstream, which TexMetadata.h does not declare
+// ComputeIndex: GUESS(low); our free helper with the name of the library's member, its body is ours
 // initData, idx, level, index, img, pSlice, depth, tindex, timg, desc: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT)
 // a_size, a_ptr: GUESS(low)
 // hr: GUESS(low) STANDIN; spelled as the platform headers spell them

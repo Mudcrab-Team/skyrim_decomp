@@ -26,7 +26,7 @@ inline void operator delete[]( void* a_ptr )
 
 namespace DirectX
 {
-// Number of one picture within a texture; main's unit of this function has its own layout of the same record.
+// Number of one picture within a texture. Hands the record to main's Function1020650, whose header names its own layout of it.
 inline std::size_t ComputeIndex( const TexMetadata& metadata, std::size_t mip, std::size_t item, std::size_t slice )
 {
     return Function1020650( reinterpret_cast<const Layout_1020650*>( &metadata ), mip, item, slice );

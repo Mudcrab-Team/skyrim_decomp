@@ -315,7 +315,7 @@ HRESULT LoadFromTGAFile( LPCWSTR szFile, TexMetadata* metadata, ScratchImage& im
                 // If there are no non-zero alpha channel entries, we'll assume alpha is not used and force it to opaque
                 if ( !nonzeroa )
                 {
-                    // The library calls _SetAlphaChannelToOpaque here; that Function1025b60 is that function is a guess.
+                    // A guess: Function1025b60 is what the library calls _SetAlphaChannelToOpaque.
                     hr = static_cast<HRESULT>( Function1025b60( reinterpret_cast<Buffer1025b60*>( const_cast<Image*>( img ) ) ) );
                     if ( FAILED(hr) )
                         return hr;

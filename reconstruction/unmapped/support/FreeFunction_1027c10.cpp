@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/o2-fpfast.json
 // Adapted bodies: DirectX::_EncodeSingleFrame, DirectXTex/DirectXTexWIC.cpp at 8fe9c87, MIT
 // 0x1027c10 DirectX::_EncodeSingleFrame
-// CI hash: 0x1027c10 ?_EncodeSingleFrame@DirectX@@YAHAEBUImage@1@IAEBUGUID@1@PEAVIStream@1@@Z
+// CI hash: 0x1027c10 ?_EncodeSingleFrame@DirectX@@YAHAEBUImage@1@IAEBUGUID@1@PEAUIStream@1@@Z
 #include "FreeFunction_1027c10.h"
 
 #include <cstring>

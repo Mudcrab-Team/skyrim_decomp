@@ -47,7 +47,7 @@ inline void FreePixels(std::uint8_t* a_block) noexcept
 }
 
 // Takes an aligned block from the game's heap.
-// NOTE: original calls the accessor here instead of inlining it; main has that copy as ThreadScrapHeap::Instance, over the same object.
+// NOTE: original reaches the heap through the accessor that main has as ThreadScrapHeap::Instance and uses the object as a MemoryManager.
 inline void* AllocateAligned(std::size_t a_size, std::int32_t a_alignment)
 {
     MemoryManager& heap = reinterpret_cast<MemoryManager&>(ThreadScrapHeap::Instance());
@@ -1066,6 +1066,7 @@ inline HRESULT LoadTextureDataFromStream(NiBinaryStream* stream, std::uint8_t*& 
 // NOTE: original reads from a stream, copies the header out and gives the file's block back itself; the 2015 text leaves the block to a holder.
 HRESULT CreateDDSTextureFromStream(ID3D11Device* d3dDevice, NiBinaryStream* stream, NiTexture::RendererData** texture, DDS_HEADER* headerOut, std::uint32_t maxsize, std::int32_t forceSRGB)
 {
+    // NOTE: original refuses only when the stream and the result pointer are both missing.
     if ( !d3dDevice || (!stream && !texture) )
     {
         return E_INVALIDARG;
