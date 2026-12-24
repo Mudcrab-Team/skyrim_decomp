@@ -1905,6 +1905,7 @@ class Host1Tests(unittest.TestCase):
         self.job['conclusion'] = 'failure'
         self.files.pop('hash-result.json')
         self.files['target-result.json'] = {'error': 'toolset 19.00.23506 not installed'}
+        self.bot.probe_hash_run = lambda *a, **k: False  # no fresh run to be had
         with self.assertRaises(pr_bot.HostFailure) as caught:
             self.host1()
         self.assertEqual(caught.exception.public, 'hash job: toolset 19.00.23506 not installed')

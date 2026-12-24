@@ -351,6 +351,8 @@ class LintTests(unittest.TestCase):
         (self.root / 'reconstruction/recipes/msvc-19.00.23506-o2-gs.json').write_text('{}\n')
         update1 = SOURCE.replace('#include', '// Recipe: reconstruction/recipes/msvc-19.00.23506-o2-gs.json\n#include', 1)
         self.assert_problem('recorded libraries only', source=update1)
+        self.assert_problem('recorded libraries only',
+                            source=SOURCE + '// reconstruction/recipes/msvc-19.00.23506-o2-gs.json\n')
         self.write(source=update1 + '// COMMUNITY(lz4/lz4@d86dc916, BSD-2-Clause)\n')
         self.assertFalse(any('recorded libraries only' in p for p in self.problems()))
         self.write(source=SOURCE)
