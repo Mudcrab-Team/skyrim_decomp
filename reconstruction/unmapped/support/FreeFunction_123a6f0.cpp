@@ -5,7 +5,7 @@
 // 0x123a6f0 Function123a6f0
 // CI hash: 0x123a6f0 ?Function123a6f0@@YAXPEAUOwner_123a6f0@@@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1424c0000_d_o2.cpp:8
-// Adapted bodies: Function123a6f0 (also after repository unit 0x1238eb0), from src/f4staging/f4blk_1424c0000_d_o2.cpp (0x1424cd0e0) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
+// Adapted bodies: Function123a6f0 (also after repository unit 0x1238eb0), from src/f4staging/f4blk_1424c0000_d_o2.cpp (0x1424cd0e0) of momusdigital/f4_decomp@ac7151ed, CC0-1.0; the request type (3, that body has 2) and the member offsets are from the pinned image.
 #include "FreeFunction_123a6f0.h"
 
 // Makes a request of type 3 for the owner's point, keeps it and hands its point to the sink when there is one.
