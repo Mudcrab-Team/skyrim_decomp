@@ -1,11 +1,12 @@
 // Source exposure: mixed (sibling decompilation; the pinned image listing; through BSTList.h, CrashLogger PDB names, 2013 map names and community declarations).
 // Code origin: adapted from the sibling decompilation, then changed to what the pinned image does: the nodes come from the scrap heap and the item goes to the end.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// ScrapHeap, ScrapHeap::Allocate: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only what this function calls is declared
+// ScrapHeap, ScrapHeap::Allocate, a_size, a_alignment: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only what this function calls is declared
 // GetThreadScrapHeap: STANDIN GUESS(low); declared as gamebryo/nimain/NiSkinPartition_f06bd0.h declares it
-// ListScrapAllocator_11f0270, ScrapList_11f0270, CreateSentinel, a_mgr, a_unk, a_size, a_alignment, a_item: GUESS(low); the item type is not known, only that it has the size of a pointer
+// ListScrapAllocator_11f0270, ScrapList_11f0270, CreateSentinel, a_mgr, a_unk, a_item: GUESS(low); the item type is not known, only that it has the size of a pointer
 // BSTList, BSTListNode, item, next, prev, sentinel: from bscore/BSTList.h, labelled there
-// AddBack, node, added: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); from the file named in the .cpp
+// node, added: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); from the file named in the .cpp
+// AddBack: GUESS(low); as in the adapted body
 #pragma once
 
 #include "../../bscore/BSTList.h"

@@ -1,9 +1,10 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: QuickSortSliced_e84300.
-// arr, start, end, less, stack, top, base, limit, len, i, j, pivot, temp: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); from the file named in the .cpp
+// arr, start, end, less, stack, top, base, limit, len, j, pivot, temp: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); from the file named in the .cpp
 // QuickSortSliced_e84300, ArrayPaged_e84300, RectType_e84300, Swap_e84300, PageShift, PageSize, PageMask, kThreshold, kStackSize, Pages, a, b, c: GUESS(low); after the same file, in classes named here
 // unk00: GUESS(low)
+// i: GUESS(low); as in the adapted body
 #pragma once
 
 #include <cstddef>

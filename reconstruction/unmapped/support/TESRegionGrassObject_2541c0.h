@@ -1,9 +1,10 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: TESRegionGrassObject_2541c0::GetGenerateChance.
-// GetDensity, GetMinSlope, GetMaxSlope, GetDistanceFromWaterLevel, GetUnderwaterState, arWorldLoc, apWorldSpace, abRegionTest, locAsPt, grass, cell, chance, texture, textureID, distance, water, flandheight, normal, facenormal, angle: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
+// locAsPt, grass, cell, chance, texture, textureID, distance, water, flandheight, normal, facenormal, angle: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
 // TESRegionGrassObject_2541c0::GetGenerateChance, GetParentTexture, pObject, x, y, z, sCellFlags, iFormID: GUESS(low); as in the adapted body, in a class named here or with an address added here
 // TESRegionGrassObject_2541c0, NiPoint3_2541c0, TESRegionPoint_2541c0, TESWorldSpace_2541c0, TESGrass_2541c0, TESObjectCELL_2541c0, TESDataHandler_2541c0, TESLandTexture_2541c0, TESObjectLAND_2541c0, CreateCellAtPosition, GetLand, GetExteriorWaterHeight, Function2aaa70, Function2b04b0, Function2b1af0, Function258540, Function2c4690, g_dataHandler219ded8, unk00, Unk_00 to Unk_5C, a_point, a_x, a_y, a_worldSpace, a_create, a_height, a_normal, a_faceNormal, a_type, a_object: STANDIN GUESS(low); partial views of the classes with these names; the callees that main has keep main's names, the others say the place or the use
+// GetDensity, GetMinSlope, GetMaxSlope, GetDistanceFromWaterLevel, GetUnderwaterState, arWorldLoc, apWorldSpace, abRegionTest: GUESS(low); as in the adapted body
 #pragma once
 
 #include <cstddef>

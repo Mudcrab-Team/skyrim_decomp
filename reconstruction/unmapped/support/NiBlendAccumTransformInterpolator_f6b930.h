@@ -6,8 +6,9 @@
 // g_object20cf010, g_object20cf250, g_object331dde8, g_number1a53380, g_point331c458, unk0c, unk44: GUESS(low); own names for the place
 // NiBlendAccumTransformInterpolator_f6b930: GUESS(low)
 // uc: GUESS(low)
-// InterpArrayItem, pkInterpTarget, kValue, m_fW, m_fX, m_fY, m_fZ, m_kTranslate, m_kRotate, m_fScale, m_fLastTime, m_kLastValue, m_kDeltaValue, m_spInterpolator, m_fWeight, m_fNormalizedWeight, m_cPriority, m_fEaseSpinner, m_fUpdateTime, m_uFlags, m_ucArraySize, m_ucInterpCount, m_ucSingleIdx, m_cHighPriority, m_cNextHighPriority, m_pkInterpArray, m_pkSingleInterpolator, m_fWeightThreshold, m_fSingleTime, m_fHighSumOfWeights, m_fNextHighSumOfWeights, m_fHighEaseSpinner, m_kAccumulatedTransformValue, m_pkAccumArray, m_bReset, Dot, IsTranslateValid, IsRotateValid, IsScaleValid, IsTransformInvalid, fScalar, kTransform, fTotalTransWeight, fTotalScaleWeight, kFinalTranslate, fFinalScale, bTransChanged, bRotChanged, bScaleChanged, kAccum, bReset, bFirstRotation, kItem, kAccumItem, kRotValue, fCos, kFinalTransform, fRecip: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); from the file named in the .cpp
+// m_spInterpolator, m_fWeight, m_fNormalizedWeight, m_cPriority, m_fEaseSpinner, m_fUpdateTime, fTotalTransWeight, fTotalScaleWeight, kFinalTranslate, fFinalScale, bTransChanged, bRotChanged, bScaleChanged, kAccum, bReset, bFirstRotation, kItem, kAccumItem, kRotValue, fCos, kFinalTransform, fRecip: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); from the file named in the .cpp
 // r: GUESS(low) STANDIN; placeholder names
+// InterpArrayItem, pkInterpTarget, kValue, m_fW, m_fX, m_fY, m_fZ, m_kTranslate, m_kRotate, m_fScale, m_fLastTime, m_kLastValue, m_kDeltaValue, m_uFlags, m_ucArraySize, m_ucInterpCount, m_ucSingleIdx, m_cHighPriority, m_cNextHighPriority, m_pkInterpArray, m_pkSingleInterpolator, m_fWeightThreshold, m_fSingleTime, m_fHighSumOfWeights, m_fNextHighSumOfWeights, m_fHighEaseSpinner, m_kAccumulatedTransformValue, m_pkAccumArray, m_bReset, Dot, IsTranslateValid, IsRotateValid, IsScaleValid, IsTransformInvalid, fScalar, kTransform: GUESS(low); as in the adapted body
 #pragma once
 
 #include <cfloat>

@@ -5,7 +5,7 @@
 // PagedBytes_e80ff0, AcquireDataPtr, kPageShift, kPageMask: GUESS(low); after the paged array in the same code, on the layout of FreeFunction_e81170.h
 // kVLineShort, kVLineLong: GUESS(low)
 // Functione81170, PagedArray_e81170: from unmapped/support/FreeFunction_e81170.h, labelled there
-// Data, PushBack, value, page: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); from the file named in the .cpp
+// Data, PushBack, value, page: GUESS(low); as in the adapted body
 #pragma once
 
 #include "FreeFunction_e81170.h"

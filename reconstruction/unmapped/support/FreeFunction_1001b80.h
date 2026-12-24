@@ -6,7 +6,8 @@
 // g_point331c458: as bsaudio/BSXAudio2AudioListener_cd8b90.h names it
 // g_point331c458, Reset, unk00, unk0C, unk78, unk7E, unk80, unk08, unk28: GUESS(low); own names for the place or the use
 // Unk_00, Unk_01, Unk_02, Unk_03, Unk_04, Unk_05, Unk_06, Unk_07, Unk_08, Unk_09, Unk_0A, Unk_0B, Unk_0C, Unk_0D, Unk_0E, Unk_0F, Unk_10, Unk_11, Unk_12, Unk_13, Unk_14, Unk_15, Unk_16, Unk_17, Unk_18, Unk_19, Unk_1A, Unk_1B, Unk_1C, Unk_1D, Unk_1E, Unk_1F, Unk_20, Unk_21, Unk_22, Unk_23, Unk_24, Unk_25, Unk_26: GUESS(low); unused virtual places
-// time, particles, elapsed, offset, change, particle, velocity, position, parent, count, data, emitter, deltaTime, lastTime, scale, lastPosition, lastVelocity, inv, other: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); from the file named in the .cpp
+// time, particles, elapsed, offset, change, particle: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); from the file named in the .cpp
+// velocity, position, parent, count, data, emitter, deltaTime, lastTime, scale, lastPosition, lastVelocity, inv, other: GUESS(low); as in the adapted body
 #pragma once
 
 #include <cstdint>

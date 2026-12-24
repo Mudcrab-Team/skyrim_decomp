@@ -7,7 +7,7 @@
 // SettingT, data, u: from bsmain/SettingT.h, labelled there
 // TES: from bsmain/TES.h, labelled there
 // GetCoordinates, TESObjectCELL, TESWorldSpace, cellFlags, worldSpace: from skyrim_shared/world/TESObjectCELL.h, labelled there
-// abIncludeQueued: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); from the file named in the .cpp
+// abIncludeQueued: GUESS(low); as in the adapted body
 #pragma once
 
 #include "../../bsmain/SettingT.h"

@@ -5,7 +5,7 @@
 // NiPoint3_1576ad0, NiTransform_1576ad0, NiAVObject_1576ad0, NiLight_1576ad0, BSLight_1576ad0: STANDIN GUESS(low); partial views with only what this function uses
 // x, y, z: GUESS(low)
 // g_object331d7f0, g_object331da58, unk10, unk18: GUESS(low); own names for the place
-// apLight, point, DeleteThis, IncRefCount, DecRefCount, IsKindOf, GetRTTI, m_pcName, m_pkBaseRTTI, m_uiRefCount, m_pObject, m_kWorld, rotate, translate, scale, type, object, current, previous, count, fLODDimmer, bPointLight, bAmbientLight, bDynamicLight, spLight, bPointPosition: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); from the file named in the .cpp
+// apLight, point, DeleteThis, IncRefCount, DecRefCount, IsKindOf, GetRTTI, m_pcName, m_pkBaseRTTI, m_uiRefCount, m_pObject, m_kWorld, rotate, translate, scale, type, object, current, previous, count, fLODDimmer, bPointLight, bAmbientLight, bDynamicLight, spLight, bPointPosition: GUESS(low); as in the adapted body
 #pragma once
 
 #include <cstddef>
