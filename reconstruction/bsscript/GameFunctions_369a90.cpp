@@ -9,7 +9,8 @@
 // Adapted bodies: none
 #include "GameFunctions_369a90.h"
 
-// Reads the name of a graph variable, looks up its whole number on the calling reference and prints it to the console.
+// Reads the name of a graph variable, looks up its whole number on the calling reference and prints it to the console
+// when output is switched on.
 bool GameFunctions_369a90::GetGraphVariableInt(const SCRIPT_PARAMETER* a_paramInfo, ScriptData* a_scriptData, TESObjectREFR* a_thisObj,
                                                TESObjectREFR* a_containingObj, Script* a_scriptObj, ScriptLocals* a_locals, double& a_result,
                                                std::uint32_t& a_opcodeOffsetPtr)
@@ -29,7 +30,8 @@ bool GameFunctions_369a90::GetGraphVariableInt(const SCRIPT_PARAMETER* a_paramIn
     return handled;
 }
 
-// Reads the name of a graph variable, looks up its decimal number on the calling reference and prints it to the console.
+// Reads the name of a graph variable, looks up its decimal number on the calling reference and prints it to the console
+// when output is switched on.
 bool GameFunctions_369a90::GetGraphVariableFloat(const SCRIPT_PARAMETER* a_paramInfo, ScriptData* a_scriptData, TESObjectREFR* a_thisObj,
                                                  TESObjectREFR* a_containingObj, Script* a_scriptObj, ScriptLocals* a_locals, double& a_result,
                                                  std::uint32_t& a_opcodeOffsetPtr)

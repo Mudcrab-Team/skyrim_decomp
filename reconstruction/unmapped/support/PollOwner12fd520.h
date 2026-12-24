@@ -92,7 +92,7 @@ private:
     ClockSteps12fd520 sinceEpoch;  // 00
 };
 
-// Moment that is the given time from now. The steps are those the image shows inline in both callers.
+// Moment that is the given time from now, or zero for a time that is not positive. The steps are those the image shows inline in both callers.
 inline WakeTime12fd520 WakeTimeAfter(const Milliseconds12fd520& a_duration)
 {
     WakeTime12fd520 wake;

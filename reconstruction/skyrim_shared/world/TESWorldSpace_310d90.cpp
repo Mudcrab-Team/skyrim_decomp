@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; community headers; the FNV and Fallout 3 siblings).
+// Source exposure: mixed (the pinned image listing; community headers; the FNV and Fallout 3 siblings; the anonymous Fallout 4 sibling through the form of the iterator in bsshader/ShadowSceneNode_Pool.h).
 // Code origin: original reconstruction written from the pinned image listing; two inline bodies in the header are adapted, see there.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json

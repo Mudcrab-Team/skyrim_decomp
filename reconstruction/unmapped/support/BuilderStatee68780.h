@@ -23,7 +23,7 @@ public:
 };
 static_assert(sizeof(FlatArraye68780) == 0x18, "size read from the listing");
 
-// An array in pages of equal size, which leaves its elements in place when it grows.
+// An array in pages of equal size. guess: its elements stay in place when it grows.
 class PagedArraye68780
 {
 public:

@@ -19,7 +19,8 @@ struct AddressHash;
 // Chooses the first slot from the key as it is.
 struct NumberHash;
 
-// An open-addressed hash map from one word to another that takes its slots from the container heap. A key may be stored more than once.
+// An open-addressed hash map from one word to another that takes its slots from the container heap. guess: a key may be
+// stored more than once, since the insertion does not look for an equal one.
 template <class Hash>
 class ScatteredMapac5af0
 {

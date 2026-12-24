@@ -25,7 +25,7 @@ extern const char g_text1aea3d8[];  // data at 0x1aea3d8
 extern const char g_text1aea410[];  // data at 0x1aea410
 
 // The log channel of the messages below.
-extern std::int32_t gLogChannel_20d5044;  // data at 0x20d5044
+extern "C" unsigned int gLogChannel_20d5044;  // data at 0x20d5044
 
 // The level that the messages are logged at. guess: that it is the level of warnings.
 constexpr std::int32_t kWarningLevel = 3;

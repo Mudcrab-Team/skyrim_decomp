@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; community declarations through the included headers).
+// Source exposure: mixed (the pinned image listing and its run-time type information; community declarations through the included headers).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CountedPointerb0f5d0, pointer: GUESS(low) STANDIN; view of hkRefPtr, because bshavok/hkRefPtr.h does not count; only the copying that these entries need. Unlike CountedPointeraf3cb0 in bshavok/EventArrayOwneraf3cb0.h it has no destructor here

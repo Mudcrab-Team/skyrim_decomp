@@ -6,12 +6,13 @@
 // CI hash: 0x332c90 ?CanFlyHereConditionFunction@Script@@SA_NPEAVTESObjectREFR@@PEAX1AEAN@Z
 // 0x332d70 Script::IsOnFlyingMountConditionFunction
 // CI hash: 0x332d70 ?IsOnFlyingMountConditionFunction@Script@@SA_NPEAVTESObjectREFR@@PEAX1AEAN@Z
-// Adapted bodies: none
+// Adapted bodies: none here; AsActor in the header follows the Fallout 4 sibling source named there
 #include "Script_332c90.h"
 
 #include <cmath>
 
-// Answers whether the reference is an actor that can fly where it is, and reports it to the console.
+// Answers whether the reference is an actor that can fly where it is, and reports it to the console when
+// output is switched on.
 bool Script::CanFlyHereConditionFunction(TESObjectREFR* a_ref, void*, void*, double& a_result)
 {
     a_result = 0.0;
@@ -35,7 +36,8 @@ bool Script::CanFlyHereConditionFunction(TESObjectREFR* a_ref, void*, void*, dou
     return true;
 }
 
-// Answers whether the reference is an actor that rides a flying mount, and reports it to the console.
+// Answers whether the reference is an actor that rides a flying mount, and reports it to the console when
+// output is switched on.
 bool Script::IsOnFlyingMountConditionFunction(TESObjectREFR* a_ref, void*, void*, double& a_result)
 {
     a_result = 0.0;

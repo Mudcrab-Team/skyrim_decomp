@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; community headers; the FNV and Fallout 3 siblings).
+// Source exposure: mixed (the pinned image listing; community headers; the FNV and Fallout 3 siblings; the anonymous Fallout 4 sibling through the form of the iterator in bsshader/ShadowSceneNode_Pool.h).
 // Code origin: original reconstruction written from the pinned image listing, except the adapted bodies named below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: GetParentWorld and GetParentUseFlag follow momusdigital/fnv_decomp@2b07cb3e and momusdigital/f3_decomp@f5bac1b5 src/fallout_shared/tesworldspace.cpp (CC0-1.0).

@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; community headers, CrashLogger names, the 2013 map's symbol names and the anonymous sibling's array body through the included headers).
+// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; CrashLogger names; community headers, the 2013 map's symbol names and the anonymous sibling's array body through the included headers).
 // Code origin: adapted from the cited sibling body and checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1424b0000_6_f4_mbstarray.cpp:9
@@ -8,7 +8,8 @@
 // DoorArray11e6ed0::Find: GUESS(low); a free function Find in the sibling
 // PathingDoorPointer11e6ed0, PathingDoorPointer11e6ed0::ptr, held: GUESS(low) STANDIN; BSTSmartPointer of bscore/BSTSmartPointer.h, which has no copy constructor
 // CountedObject: declared in bscore/BSTSmartPointer.h, labelled there; a door is seen as any counted object
-// DoorArray11e6ed0, DoorArray11e6ed0::Append, DoorArray11e6ed0::ConstructItems, DoorArray11e6ed0::Data, DoorArray11e6ed0::At, DoorArray11e6ed0::Items, DoorArray11e6ed0::Functor, kNoIndex, unk00, closedDoors: GUESS(low) STANDIN
+// DoorArray11e6ed0, DoorArray11e6ed0::Append, DoorArray11e6ed0::ConstructItems, DoorArray11e6ed0::Data, DoorArray11e6ed0::At, DoorArray11e6ed0::Items, DoorArray11e6ed0::Functor, kNoIndex, unk00: GUESS(low) STANDIN
+// BSNavmesh::closedDoors: CRASHLOGGER_PDB(59818@2026.10.24)
 // a_other, a_additional, a_door, a_start, a_count, a_index, a_triangle, a_doors, capacity, total, item, remaining, index, found, foundIndex, count: GUESS(low) STANDIN
 // BSTArray, BSTArrayBase, BSTArrayHeapAllocator, BSTArrayAllocatorFunctor, BSScrapArrayAllocator_ec2770, SetAllocSize_ce0c10: from the included headers, labelled there
 #pragma once

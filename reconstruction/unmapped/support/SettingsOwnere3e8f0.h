@@ -1,9 +1,10 @@
-// Source exposure: mixed (community headers; the pinned image listing).
+// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // HeapInterfacee3e8f0, Unk_00, Unk_01, Unk_02, Unk_03, Unk_04, Unk_05, Unk_06, Unk_07, Unk_08, Unk_09, Alloc, Unk_0B, Unk_0C, Unk_0D, Unk_0E, HeapOf, g_heape3e8f0: GUESS(low) STANDIN; the merged views of this heap, such as thirdparty/scaleform/Array118f6a0_118f6a0.h, end before slot 0F and give slot 0A no arguments
-// RefCountRoote3e8f0, RefCountBasee3e8f0, Release: GUESS(low) STANDIN
-// _refCount: GUESS(low); after the count of GRefCountImplCore in CharmedBaryon/CommonLibSSE-NG@b93280e, which is declared volatile there
+// RefCountRoote3e8f0, RefCountBasee3e8f0: GUESS(low) STANDIN
+// GRefCountNTSImpl::Release: CRASHLOGGER_PDB(59818@2026.10.24)
+// GRefCountImplCore::_refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared volatile there
 // Settingse3e8f0, SettingsOwnere3e8f0, GetSettings, EnsureSettings, found, EmptyPointere3e8f0, pointer: GUESS(low) STANDIN
 // unk00, unk08, unk0C, unk10, unk18, unk20, unk24, unk28, unk38, unk60, unk68, unk74, unk78, unk7A, unk7C, unk80, heap, settings, firstText, secondText, colour, kOpaqueBlack: GUESS(low)
 // a_size, a_options, a_address, a_heap: GUESS(low)

@@ -7,6 +7,8 @@
 // NiAnimationKey, NiPosKey, KeyType, m_fTime, m_Pos: STANDIN SYMBOLS(fo4-pdb); partial views. The merged NiAnimationKey.h keeps these members protected and has no access function for them
 // lastPathIdx, lastPctIdx, partialLength, totalLength, maxBankAngle, smoothing, followAxis, maxCurvature, flags, pathData, percentData: SYMBOLS(fo4-pdb)
 // NOINTERP, CVDATACHANGED_MASK, OPENCURVE_MASK, CONSTVELOCITY_MASK, GetPos, GetKeyAt: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// NiPoint3::operator!=: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the body
+// operator new: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); a body of the same shape
 // NiFloatData, NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // NiPosData::numKeys, NiPosData::keys, NiPosData::type, keySize: GUESS(low); as in NiPosData_f71af0.h
 // PosCurvatureFunction, g_posKeyCurvatureTable331df50, Functionf841c0, unk10, unk4A, unk054, unk7E, unk84, SetFlag: GUESS(low); the table and the member function as in NiPathController_f824c0.h

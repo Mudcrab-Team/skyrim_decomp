@@ -1,11 +1,11 @@
-// Source exposure: mixed (the pinned image listing; community headers through bscore/MemoryManager.h and bscore/BSString.h).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community headers through bscore/MemoryManager.h and bscore/BSString.h).
 // Code origin: original reconstruction written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Function1274c60, a_source, a_result: GUESS(low) STANDIN
 // TrimText1274c60, length, copy, trimmed: GUESS(low) STANDIN; the helper that 0x127b1e0 in FreeFunction_127b1e0 shares with this unit
 // ScrapHeap::Allocate, ScrapHeap::Deallocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ScrapHeap1274c60: GUESS(low) STANDIN; ScrapHeap of bshavok/bhkRigidBody_10568d0.h, a header that is not used here because it brings in the Havok body classes
-// GetThreadScrapHeap: GUESS(low); as that header names it
+// Memory::GetThreadScrapHeap: CRASHLOGGER_PDB(59818@2026.10.24)
 // a_manager, a_reserved, a_size, a_alignment, a_block: GUESS(low) STANDIN
 // Text1274c60, Text1274c60::Set, a_text, a_length: GUESS(low) STANDIN; the engine's string with the function that copies a text into it
 // BSString: from bscore/BSString.h, labelled there; it leaves out the function at 0x10d710

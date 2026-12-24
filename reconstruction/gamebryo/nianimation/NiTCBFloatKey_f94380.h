@@ -2,6 +2,7 @@
 // Code origin: adapted from the cited sibling body and checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141c527a0.cpp:1
+// NiTCBFloatKey::Insert: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the body, its name also in fo4-pdb
 // NiAnimationKey, NiFloatKey, NiTCBFloatKey, KeyType, TCBKEY, OkayToInsert, GenInterpDefault, FillDerivedVals, Insert: STANDIN SYMBOLS(fo4-pdb); partial views. The merged NiAnimationKey.h does not declare the static functions used here
 // m_fTime, m_fValue, m_fTension, m_fContinuity, m_fBias, m_fDS, m_fDD: SYMBOLS(fo4-pdb); as in NiAnimationKey.h
 // a_time, a_keySize: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

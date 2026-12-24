@@ -6,7 +6,7 @@
 // TESForm, FormType: declared in the included TESForm.h, labelled there
 // TESObjectREFR, Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
 // TESObjectREFR::GetReferenceName: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); as bsscript/Script_330e90.h declares it
-// TESObjectREFR::AsActor: GUESS(low); a cast to Actor that checks the form type
+// TESObjectREFR::AsActor: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name and the body; a cast to Actor that checks the form type
 // kActorCharacter: GUESS(low); the form type of an actor reference, FormType::ActorCharacter in CommonLibSSE-NG
 // Actor::CanFlyHere: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor::IsOnFlyingMount: CRASHLOGGER_PDB(59818@2026.10.24)

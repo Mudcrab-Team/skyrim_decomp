@@ -10,7 +10,8 @@
 extern "C" std::int64_t _Query_perf_frequency();  // callee at 0x15a6eea
 extern "C" std::int64_t _Query_perf_counter();    // callee at 0x15a6ee4
 
-// Current time of the performance counter in nanoseconds; whole seconds and the rest are converted apart.
+// Current time of the performance counter in nanoseconds; whole seconds and the rest are converted
+// apart, the same split as in the C++ runtime library's steady clock.
 inline std::int64_t NanosecondsNow()
 {
     const std::int64_t frequency = _Query_perf_frequency();
@@ -20,14 +21,14 @@ inline std::int64_t NanosecondsNow()
     return whole + part;
 }
 
-// Receives the start times of three kinds of work.
+// guess: receives the start times of three kinds of work.
 struct StampRecord140bb60
 {
     std::uint64_t unk00;      // 00
     std::int64_t  stamps[3];  // 08
 };
 
-// Notes in a record when a piece of work starts.
+// guess: notes in a record when a piece of work starts.
 class StampScope140bb60
 {
 public:

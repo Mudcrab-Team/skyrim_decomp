@@ -7,7 +7,7 @@
 // ScrapStorage9bbec0, ScrapArraySize9bbec0, ScrapScriptArray9bbec0, ScriptRef9bbec0, BoundScript9bbec0: GUESS(low) STANDIN
 // Function9bbec0, Function9bbfc0: GUESS(low); the accepted units that call them give differing guesses: bsscript/SkyrimVM_9db230.h BindActiveEffect for the first, bsscript/SkyrimVM_9e04e0.h UpdateBinding for the second
 // Function148ae90, Function9bd960, Function630200: GUESS(low); no source names them
-// kBindContext, a_handle, a_target, a_source, a_flag, a_scripts, a_script, scripts, script, total, context: GUESS(low)
+// kBindContext, a_handle, a_target, a_source, a_flag, a_scripts, a_script, scripts, script, total, context, size, unk00, unk04, unk08: GUESS(low)
 // AutoMemContext, BSScrapArrayAllocator: from the headers in bscore/, labelled there
 #pragma once
 

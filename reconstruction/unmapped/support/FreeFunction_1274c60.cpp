@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; community headers through bscore/MemoryManager.h and bscore/BSString.h).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community headers through bscore/MemoryManager.h and bscore/BSString.h).
 // Code origin: original reconstruction written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json

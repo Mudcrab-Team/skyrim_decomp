@@ -82,7 +82,7 @@ using AddFunction5952d0 = std::size_t (BSBethesdaPlatform5952d0::*)(const Conten
 class BNETRequester5952d0
 {
 public:
-    // Calls the platform's function with the query, and keeps the tag until the answer comes.
+    // guess: calls the platform's function with the query, and keeps the tag until the answer comes.
     std::size_t Send(std::uint32_t a_kind, std::uint32_t a_tag, const ContentQuery5952d0& a_query, AddFunction5952d0 a_function);  // callee at 0x5f4d20
 };
 

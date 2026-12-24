@@ -37,7 +37,7 @@ void LoadTaskd3d990::Execute()
     isDone = 1;
 }
 
-// The same with another kind number in the location. guess: it stands for another kind of file.
+// The same members as in LoadTaskd3d990; only Execute differs.
 LoadTaskd3e530::LoadTaskd3e530(LoadStatesd3d990* a_loadStates, const Stringd3d990& a_parentPath, const Stringd3d990& a_fileName, Listenerd3d990 a_listener) :
     Taskd3d990(TaskId::kMovieDataLoad),
     loadStates(a_loadStates),
@@ -48,7 +48,7 @@ LoadTaskd3e530::LoadTaskd3e530(LoadStatesd3d990* a_loadStates, const Stringd3d99
 {
 }
 
-// Works out the full name of the file and starts the request with it.
+// As LoadTaskd3d990::Execute, with another kind number in the location. guess: it stands for another kind of file.
 void LoadTaskd3e530::Execute()
 {
     const Locationd3d990 location(Locationd3d990::kKind5, fileName, parentPath);

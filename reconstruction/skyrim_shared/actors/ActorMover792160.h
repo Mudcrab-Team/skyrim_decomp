@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the executable's run-time type information; the public Fallout 4 sibling decompilation; community headers through the included headers).
+// Source exposure: mixed (the pinned image listing; the executable's run-time type information; the public Fallout 4 sibling decompilation; CrashLogger names; community headers through the included headers).
 // Code origin: declarations follow the cited sibling; offsets come from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f20000_1_f4.cpp:258
@@ -6,7 +6,8 @@
 // ActorMover792160: GUESS(low) STANDIN; a partial view of the engine's ActorMover
 // ActorMover::ComputeDistanceFromPathAndGoal, BSPathingSolution::ComputeDistanceFromPathAndGoal: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSPathingLocation, DistanceFromPointToPathInfo: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// Actor792160, CurrentMovementController, BSPathingSolution792160, PathFollowing3350988, Unk01, GetPath, g_movementInterfaceKey3350988, unk08, actor, a_location, a_info, a_path: GUESS(low) STANDIN
+// Actor792160, CurrentMovementController, BSPathingSolution792160, PathFollowing3350988, Unk01, GetPath, g_movementInterfaceKey3350988, unk08, a_location, a_info, a_path: GUESS(low) STANDIN
+// ActorMover::actor: CRASHLOGGER_PDB(59818@2026.10.24)
 // MovementInterfaceKey, MovementControllerNPC792160, Unk02, QueryInterface, a_key: GUESS(low) STANDIN; a partial view of the movement controller, whose slot 3 hands out the interface a key names
 // MovementControllerRef792160, a_controller: GUESS(low) STANDIN
 // BSTSmartPointer, BSIntrusiveRefCounted, ptr, refCount: declared in bscore/BSTSmartPointer.h

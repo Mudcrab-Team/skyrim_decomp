@@ -8,7 +8,8 @@
 // CreateProcedure472700, CreateTreeItem48d100: GUESS(low); the callees make an object by the name of its class. The merged skyrim/ai/BGSProcedureTreeProcedure_48a490.h declares the first one with void*
 // g_text18cf178, g_procedureItemName: GUESS(low) STANDIN
 // Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot10, Slot11, Slot12, Slot13, Slot14, Slot15, Slot16, Slot17, Slot18, Slot19, Slot20, Slot21, Slot22, Slot23, Slot24, Slot25, Slot26, Slot27, Slot28, Slot29, Slot30, Slot31, Slot32, Slot33: GUESS(low); placeholders by slot number
-// SetProcedure, PackageReset49f360, reset, data, procedureTree, parameters, unk00, unk08, unk10, unk18, unk28: GUESS(low)
+// SetProcedure, PackageReset49f360, reset, parameters, unk00, unk08, unk10, unk18, unk28: GUESS(low)
+// TESCustomPackageData::data, TESCustomPackageData::procedureTree: CRASHLOGGER_PDB(59818@2026.10.24)
 // a_text, a_name, a_list, a_index, a_uid, a_flag, a_procedure: GUESS(low)
 #pragma once
 
