@@ -75,7 +75,7 @@ struct FactionRankHead
 };
 static_assert(sizeof(FactionRankHead) == 0x10, "FactionRankHead size");
 
-// Two floats and a counter at the end of the faction.
+// Three members at the end of the faction.
 struct FactionTimerF0
 {
     // Built empty.
@@ -85,9 +85,9 @@ struct FactionTimerF0
         unkF0 = 0u;
     }
 
-    std::uint64_t unkF0;  // F0
-    float         unkF8;  // F8
-    float         unkFC;  // FC
+    std::uint64_t unkF0;  // 00 (F0 in the faction)
+    float         unkF8;  // 08 (F8 in the faction)
+    float         unkFC;  // 0C (FC in the faction)
 };
 static_assert(sizeof(FactionTimerF0) == 0x10, "FactionTimerF0 size");
 
@@ -125,7 +125,7 @@ public:
     FactionCrimeData crime60;  // 60
     FactionVendorData vendorA8; // A8
     FactionRankHead ranksE0;   // E0
-    FactionTimerF0  timerF0;   // F0
+    FactionTimerF0  timerF0;   // 00 (F0 in the faction)
 };
 static_assert(offsetof(TESFaction, crime50) == 0x50, "crime50 offset");
 static_assert(offsetof(TESFaction, crime60) == 0x60, "crime60 offset");

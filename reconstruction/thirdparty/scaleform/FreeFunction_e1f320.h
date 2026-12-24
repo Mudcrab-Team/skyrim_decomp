@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // TextureGlyphData, TextureGlyph, GlyphVisitor: STANDIN GUESS(low)
 // VisitTextureGlyphs, TextureGlyphData::glyphs, TextureGlyphData::glyphCount: GUESS(low)
-// GlyphVisitor::Slot00, GlyphVisitor::Visit: GUESS(low)
+// TextureGlyph::Slot00, GlyphVisitor::Slot00, GlyphVisitor::Visit: GUESS(low)
 // unk00, unk08, unk0C, unk10, unk18, unk20, unk24, unk28, unk2C, unk30, unk34: GUESS(low)
 // data, visitor, index, glyph, total, i: GUESS(low)
 // Adapted bodies: none
@@ -12,7 +12,7 @@
 
 // One texture glyph.
 struct TextureGlyph {
-    virtual void Slot00();  // 00, the table pointer
+    virtual void Slot00();  // 00
 
     std::int32_t  unk08;  // 08
     std::uint32_t unk0C;  // 0C
