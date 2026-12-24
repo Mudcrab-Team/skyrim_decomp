@@ -4,7 +4,7 @@
 // lpCriticalSection: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp; an address at the end of a name is added here
 // Action_d7f1a0::Execute, Root_d7f1a0, Mgr_d7f1a0, LockLocker_d7f1a0, Leaf_d7f1a0, Mid2_d7f1a0, Mid1_d7f1a0, EnterCriticalSection, LeaveCriticalSection, OnTarget, GetAt, Idx, pMgr, pMid1, Data, Size, CritSec, pCS, pLeaf, pMid2, movie, root, skipRoot, t, idx, lock, cs: GUESS(low)
 // Action_d7f1a0, Movie_d7f1a0, Target_d7f1a0: GUESS(low)
-// Leaf_d7f1a0::Count1E8, Movie_d7f1a0::GetRoot: OBSERVED; places read from the pinned image, not taken from the file named in the .cpp
+// Leaf_d7f1a0::Count1D0, Movie_d7f1a0::GetRoot: OBSERVED; places read from the pinned image, not taken from the file named in the .cpp
 // unk00, unk90, Unk_00 to Unk_16: GUESS(low); names chosen here: unk and Unk_ names say the place, the others the use
 #pragma once
 
@@ -31,11 +31,11 @@ struct LockLocker_d7f1a0
 };
 static_assert(sizeof(LockLocker_d7f1a0) == 0x8, "LockLocker_d7f1a0 size");
 
-// What the code uses of Leaf: Count1E8; the unknown members only keep the places.
+// What the code uses of Leaf: Count1D0; the unknown members only keep the places.
 struct Leaf_d7f1a0
 {
     std::uint64_t unk00[58];  // 00
-    int           Count1E8;   // 1D0
+    int           Count1D0;   // 1D0
 };
 
 // What the code uses of Mid2: pLeaf; the unknown members only keep the places.

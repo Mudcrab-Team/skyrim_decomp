@@ -29,6 +29,8 @@ bool BSPathingLOSMap_1202e40::GetNavMeshAndTriangleForIndex(std::uint32_t uiInde
         prevOffset = startOffset;
     }
     rusTri = static_cast<std::uint16_t>(uiIndex - prevOffset);
+    // NOTE: original takes navmeshes[i - 1] without testing i: when the first navmesh starts above uiIndex, this reads
+    // before the array.
     BSNavmesh_1202e40* navmesh = navmeshes[i - 1];
     BSNavmesh_1202e40* old = spNavmesh.ptr;
     if (navmesh != old) {

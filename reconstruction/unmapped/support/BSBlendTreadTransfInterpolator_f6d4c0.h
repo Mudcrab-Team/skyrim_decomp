@@ -1,5 +1,5 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation momusdigital/f4_decomp@ac7151ed; community declarations through NiQuatTransform.h; unmapped/support/NiBlendAccumTransformInterpolator_f6b080.h, labelled there; the pinned image listing).
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // BSBlendTreadTransfInterpolator_f6d4c0, NiBlendInterpolator_f6d4c0, NiInterpolator_f6d4c0, NiObjectNET_f6d4c0, BSTreadTransfInterpolator_f6d4c0: STANDIN GUESS(low); partial views: only what the code uses is declared
 // m_spInterpolator, m_fNormalizedWeight, m_fUpdateTime, fLerp, uc, kItem, fUpdateTime, kTransform: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
@@ -65,7 +65,7 @@ public:
 };
 static_assert(sizeof(NiInterpolator_f6d4c0) == 0x18, "NiInterpolator_f6d4c0 size");
 
-// A tread interpolator: the scroll amount it reached; the unknown members only keep the places.
+// A tread interpolator: the value it reached; the unknown members only keep the places.
 class BSTreadTransfInterpolator_f6d4c0 : public NiInterpolator_f6d4c0
 {
 public:
@@ -101,7 +101,7 @@ public:
 };
 static_assert(sizeof(NiBlendInterpolator_f6d4c0) == 0x48, "NiBlendInterpolator_f6d4c0 size");
 
-// The blend of tread interpolators: keeps the accumulated scroll amount.
+// The blend of tread interpolators: keeps the accumulated value.
 struct BSBlendTreadTransfInterpolator_f6d4c0 : public NiBlendInterpolator_f6d4c0
 {
     bool BlendValues(float fTime, NiObjectNET_f6d4c0 *pkInterpTarget, NiQuatTransform &kValue);

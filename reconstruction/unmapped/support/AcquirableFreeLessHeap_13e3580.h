@@ -14,7 +14,7 @@
 #include "../leaves/TableStoreLeaf1346750.h"
 #include "Allocator3356368.h"
 
-// A heap that hands out memory from one block which it gets when it is made.
+// A heap over one block which it gets when it is made; only its construction is reconstructed here.
 class FreeLessHeap_13e3580 : public TableStoreLeaf1346750
 {
 public:

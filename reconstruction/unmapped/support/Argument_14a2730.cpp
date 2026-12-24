@@ -14,6 +14,7 @@ void Argument_14a2730::ReleaseBitStream(BitReader14a3ab0& arStream, std::uint32_
     switch ((Type)ReadInline(arStream, 3)) {
     case kIdentifier:
     case kString: {
+        // The string is read into a handle of its own, which lives to the end of the case; its destructor releases it.
         Objeb1100_14a2730 kString_14a2730;
         kString_14a2730.value = ReadInline(arStream, 62) << 2;
         break;

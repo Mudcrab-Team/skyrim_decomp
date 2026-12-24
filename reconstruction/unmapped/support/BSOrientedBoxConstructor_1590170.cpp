@@ -1,5 +1,5 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; the image's run-time type information; the pinned image listing; names from unmapped/support/FreeFunction_1593c70.h and unmapped/wrappers/BSTArrayResizeConstruct.h, labelled there).
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: BSOrientedBoxConstructor_1590170::Function1590170.
 // Recipe: reconstruction/recipes/o2-fpfast.json
 // 0x1590170 BSOrientedBoxConstructor_1590170::Function1590170

@@ -18,7 +18,7 @@
 #include <cstdint>
 #include <intrin.h>
 
-// The array's destructor is called out of line here; it is the one at 0x1212bf0.
+// The array's destructor is called out of line here; it is the callee at 0x1212bf0, not reconstructed here.
 template <>
 BSTSmallArray<Element1212bf0, 4>::~BSTSmallArray();
 

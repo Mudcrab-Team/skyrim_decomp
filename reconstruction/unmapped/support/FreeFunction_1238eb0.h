@@ -39,7 +39,7 @@ struct Point_1238eb0
 struct Request_1238eb0
 {
     // The block comes from the scrap heap of the calling thread.
-    static void* operator new(std::size_t size) throw()
+    static void* operator new(std::size_t size)
     {
         return GetThreadScrapHeap(&MemoryManager::Instance())->Allocate(size, 8);
     }

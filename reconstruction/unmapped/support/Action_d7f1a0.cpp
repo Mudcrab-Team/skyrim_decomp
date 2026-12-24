@@ -12,7 +12,7 @@
 void Action_d7f1a0::Execute(Movie_d7f1a0* movie, Root_d7f1a0* root, bool skipRoot)
 {
     Target_d7f1a0* t = root->pMgr->GetAt(Idx);
-    if (t && t->pMid1->pMid2->pLeaf->Count1E8 > 0) {
+    if (t && t->pMid1->pMid2->pLeaf->Count1D0 > 0) {
         if (!skipRoot || t != movie->GetRoot()) {
             movie->OnTarget(t);
         }

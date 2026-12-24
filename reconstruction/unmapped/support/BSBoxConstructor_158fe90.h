@@ -1,5 +1,5 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing; names from unmapped/support/FreeFunction_1593c70.h and unmapped/wrappers/BSTArrayResizeConstruct.h, labelled there).
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: BSBoxConstructor_158fe90::Function158fe90.
 // BSBoxConstructor_158fe90::Function158fe90: GUESS(low)
 // points, attributes, edges, v: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
@@ -9,6 +9,7 @@
 // BSShapeConstructor_158fe90, SetSize_158fe90, array, Unk_00, Unk_01: GUESS(low); names chosen here
 // ResizeArray_1593c70, Array_1593c70: from unmapped/support/FreeFunction_1593c70.h, labelled there
 // BSTArrayScrap, ArrayAlloc_ce1010, ArrayRealloc_ce10a0, capacity, data, size: from unmapped/wrappers/BSTArrayResizeConstruct.h, labelled there
+// NiPoint3_158fe90: STANDIN; partial view of NiPoint3, declared because the copy constructor and the assignment that the code uses are not in a header of main that gives the whole class
 #pragma once
 
 #include <cstdint>

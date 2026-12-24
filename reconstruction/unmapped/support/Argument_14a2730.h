@@ -39,6 +39,8 @@ struct Argument_14a2730
     };
 
     // Takes the given number of bits (fewer than 64) from the reader and moves it on.
+    // __forceinline: the sibling declares its reader so (momusdigital/f4_decomp@ac7151ed
+    // src/f4staging/f4blk_142780000_9_o2.cpp:251); as a call of its own the code differs.
     static __forceinline std::uint64_t ReadInline(BitReader14a3ab0& arStream, std::uint64_t auiBits)
     {
         std::uint64_t uiEnd = arStream.offset + auiBits;

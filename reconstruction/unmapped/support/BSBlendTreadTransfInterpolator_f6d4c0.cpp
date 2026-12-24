@@ -1,5 +1,5 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation momusdigital/f4_decomp@ac7151ed; community declarations through NiQuatTransform.h; unmapped/support/NiBlendAccumTransformInterpolator_f6b080.h, labelled there; the pinned image listing).
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Recipe: reconstruction/recipes/o2-fpfast.json
 // 0xf6d4c0 BSBlendTreadTransfInterpolator_f6d4c0::BlendValues

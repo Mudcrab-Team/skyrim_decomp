@@ -34,7 +34,7 @@ struct Src_1537310
     float         number44;  // 44
 };
 
-// What the code uses of Dst: fac; the unknown members only keep the places.
+// What the code uses of Dst: the sums and maxima from 50 to 9C; the unknown members only keep the places.
 struct Dst_1537310
 {
     std::uint64_t unk00[10];  // 00
