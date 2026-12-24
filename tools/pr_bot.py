@@ -156,7 +156,7 @@ CODEX_PAUSE = 1800  # seconds either reviewer is skipped after an account failur
 CLAUDE_RETRY_WAIT = 20  # seconds before the one retry of a Claude call that failed on a busy server
 ACCOUNT_FAILURE = re.compile(r'credit|quota|rate.?limit|usage limit|insufficient|billing|capacity|overloaded|'
                              r'too many requests|\b429\b|unauthorized|\b401\b|log(?:ged)?[ -]?in|sign(?:ed)?[ -]?in|'
-                             r'\bauth\b|authentication|token expired|not authenticated|hit your (?:[\w-]+ )?limit', re.I)
+                             r'\bauth\b|authentication|token expired|not authenticated|hit your (?:[\w.-]+ ){0,4}limit', re.I)
 # The account failures that pass within seconds; a used-up limit or a missing sign-in does not.
 SERVER_BUSY = re.compile(r'overloaded|too many requests|\b(?:429|503|529)\b', re.I)
 CODEX_STDERR_TAIL = 5  # closing stderr lines searched for an account failure when codex printed no ERROR line
@@ -206,7 +206,7 @@ def claude_pause(said, now):
         wait = next(w for w in (at.timestamp() - now for at in near) if w >= -LIMIT_JUST_PASSED)
     except (ValueError, OverflowError, OSError):
         return CODEX_PAUSE  # not a date or time
-    return min(wait + LIMIT_SLACK, LIMIT_PAUSE_CAP) if wait > 0 else CODEX_PAUSE
+    return min(wait + LIMIT_SLACK, LIMIT_PAUSE_CAP) if wait > -LIMIT_SLACK else CODEX_PAUSE
 
 
 def codex_diagnostic(stderr, prompt):
@@ -4867,18 +4867,23 @@ class Bot:
         lint = [self.run([sys.executable, 'tools/lint_review_readiness.py', '--root', tree, *batch],
                          cwd=tree, check=False, timeout=300).stdout.decode(errors='replace').strip()
                 for batch in bounded_run.batches(files)]
-        index = self.fnv_index_readable()
+        backend = review_backend_name(self.config.get('review_backend'))
+        index = self.fnv_index_readable(backend)
+        gap = 'the note "FNV index not available on this host" on the first function only. '
+        # The prompt written for Codex also goes to Claude when Codex is unavailable.
+        refused = (f'If that read is refused, do not try again: record it once, as {gap}'
+                   if index and backend == 'codex' and not self.fnv_index_readable('claude') else '')
         out += ['', '## Mechanical readiness lint (tools/lint_review_readiness.py on the unit files)',
                 '\n'.join(filter(None, lint)) or 'clean',
                 '', '## Body origin (tools/check_origin.py)',
                 *self.body_origin([f for f in sorted(files) if changed is None or f in changed], old_flags),
                 '', '## Private reading', f'Function packs: {", ".join(packs) or "none found"}.',
-                (f'For the provenance comparison read {FNV_INDEX} and the pinned FNV source files it identifies. '
+                (f'For the provenance comparison read {FNV_INDEX} and the pinned FNV source files it identifies. {refused}'
                  if index else
                  f'The file {FNV_INDEX} cannot be read on this host: do not look for it. Everything else in checklist '
                  'item 2 applies unchanged: compare an FNV function that a pack lists where its source opens, and '
                  'undeclared reuse or a false origin or licence statement is a blocking ground. Record the gap once, as '
-                 'the note "FNV index not available on this host" on the first function only. ') + exposure_notice(self.config.get('review_backend')),
+                 + gap) + exposure_notice(backend),
                 '', 'Records under reports/ for these functions, if any, are older acceptances of earlier source; '
                 'the evidence for this PR is the comparator report and CI result listed above. Review the files this '
                 'PR changes in full; files marked unchanged from main were accepted with earlier functions, so read '
@@ -4890,14 +4895,11 @@ class Bot:
                    'the missing index or "unverified" alone is not a ground to reject.')]
         return '\n'.join(out)
 
-    def fnv_index_readable(self):
-        """Whether the reviewer can open the FNV index. The Claude CLI refuses a file outside its working directory,
+    def fnv_index_readable(self, backend):
+        """Whether `backend` can open the FNV index. The Claude CLI refuses a file outside its working directory,
         also behind a link inside it, and each reviewer that was sent there anyway spent turns on the refusals."""
         path = self.tree / FNV_INDEX
-        if not path.is_file():
-            return False
-        return (review_backend_name(self.config.get('review_backend')) != 'claude'
-                or path.resolve().is_relative_to(self.tree.resolve()))
+        return path.is_file() and (backend != 'claude' or path.resolve().is_relative_to(self.tree.resolve()))
 
     def body_origin(self, files, old_flags=()):
         """Lines for the runbook's provenance item, which starts from the list of bodies like a community one.

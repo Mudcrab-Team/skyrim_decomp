@@ -185,10 +185,10 @@ cause. A failed call is classified from its own message (rate limit, secondary l
 client error) and the shared backoff follows the cause: seconds for a blip, minutes for an abuse limit, the reset
 time for an exhausted quota. A held self-review is looked at again only when its PR changes.
 
-When Claude reports a used-up usage limit with a reset time, reviews stop until a minute after that time (at most 6
-hours, then Claude is asked again). A PR that waits for a review is not tried before then, or for 2 hours if that is
-sooner; with Codex as the first reviewer it waits for whichever is back first. Any other account failure pauses reviews
-for 30 minutes.
+When Claude reports a used-up usage limit with a reset time, Claude reviews stop until a minute after that time (at most
+6 hours, then Claude is asked again). A PR that waits for a review is not tried before then, or for 2 hours if that is
+sooner; with Codex as the first reviewer it waits for whichever is back first. Any other account failure pauses that
+reviewer, Claude or Codex, for 30 minutes. The `agy` backend has no pause.
 
 ### Your own PRs
 

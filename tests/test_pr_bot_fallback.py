@@ -306,6 +306,20 @@ class FallbackTests(unittest.TestCase):
                 self.assertEqual(pr_bot.claude_pause(f"You've hit your weekly limit \u00b7 {said}", now), wait)
         self.assertEqual(pr_bot.claude_pause('Overloaded; resets 11pm', now), default)
 
+    def test_a_reset_passed_seconds_ago_is_asked_again_within_the_minute(self):
+        for seconds, wait in ((0, 60), (20, 40), (59, 1), (60, pr_bot.CODEX_PAUSE)):
+            with self.subTest(seconds=seconds):
+                self.assertEqual(pr_bot.claude_pause("You've hit your limit \u00b7 resets 3:40am",
+                                                     self.local(2026, 12, 24, 3, 40) + seconds), wait)
+
+    def test_a_limit_named_with_several_words_pauses_the_reviewer(self):
+        for name in ('', '5-hour ', 'weekly ', 'Opus weekly ', 'Claude Opus 5.6 weekly '):
+            with self.subTest(name=name):
+                self.bot.claude_paused_until[0] = 0
+                self.claude = (1, b'', f"You've hit your {name}limit".encode())
+                with self.assertRaises(pr_bot.ReviewerPaused):
+                    self.bot.run_claude('p', self.out)
+
     def test_a_reset_just_before_midnight_is_still_just_passed_after_it(self):
         for said in ('resets 11:59pm', 'resets Dec 31, 11:59pm'):
             with self.subTest(said=said):
