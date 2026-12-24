@@ -3,7 +3,7 @@
 // Code origin: adapted from the sibling decompilation; adapted bodies: NiBlendAccumTransformInterpolator_f6b930::BlendValues.
 // NiBlendAccumTransformInterpolator_f6b930::BlendValues, NiPoint3_f6b930, NiQuaternion_f6b930, NiQuatTransform_f6b930, AccumArrayItem_f6b930, NiInterpolator_f6b930, NiBlendInterpolator_f6b930, NiObjectNET_f6b930, x, y, z, pt, q, fW, fX, fY, fZ: GUESS(low); as in the adapted body, with an address added here
 // Unlockef8a30, Functionef8a30, Valueef8a30: from bscore/Unlockef8a30.h, labelled there
-// g_object20cf010, g_object20cf250, g_object331dde8, g_number1a53380, g_point331c458, unk0c, unk44: GUESS(low); own names for the place
+// g_object20cf010, g_object20cf250, g_object331dde8, g_number1a53380, g_point331c458, unk0c, unk44, kFinalRotate: GUESS(low); own names; g_point331c458 is the name bsaudio/BSXAudio2AudioListener_cd8b90.h has for it
 // NiBlendAccumTransformInterpolator_f6b930: GUESS(low)
 // uc: GUESS(low)
 // m_spInterpolator, m_fWeight, m_fNormalizedWeight, m_cPriority, m_fEaseSpinner, m_fUpdateTime, fTotalTransWeight, fTotalScaleWeight, kFinalTranslate, fFinalScale, bTransChanged, bRotChanged, bScaleChanged, kAccum, bReset, bFirstRotation, kItem, kAccumItem, kRotValue, fCos, kFinalTransform, fRecip: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); from the file named in the .cpp

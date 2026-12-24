@@ -5,6 +5,7 @@
 // GetThreadScrapHeap: STANDIN GUESS(low); declared as gamebryo/nimain/NiSkinPartition_f06bd0.h declares it
 // ListScrapAllocator_11f0270, ScrapList_11f0270, CreateSentinel, a_mgr, a_unk, a_item: GUESS(low); the item type is not known, only that it has the size of a pointer
 // BSTList, BSTListNode, item, next, prev, sentinel: from bscore/BSTList.h, labelled there
+// MemoryManager, Instance: from bscore/MemoryManager.h, labelled there
 // node, added: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); from the file named in the .cpp
 // AddBack: GUESS(low); as in the adapted body
 #pragma once

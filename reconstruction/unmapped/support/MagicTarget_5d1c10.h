@@ -16,6 +16,7 @@
 // EffectSetting, Function14b890: from skyrim_shared/magic/EffectSetting_14b4f0.h, labelled there
 // Actor, Effect, GetCost: from skyrim_shared/magic/Effect_148a60.h, labelled there
 // Function1489c0, Unlock1489c0: from skyrim_shared/magic/Unlock1489c0.h, labelled there
+// CheckTargetFunction_5d1c10: GUESS(low)
 #pragma once
 
 #include <cstdint>
