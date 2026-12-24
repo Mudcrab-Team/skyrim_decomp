@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140170000_9_o2.cpp:88
 // CombatBlackboard, stack_offsets, stack, flags, CombatBehaviorStack, buffer, bufferSize, size: CRASHLOGGER_PDB(59818@2026.10.24)
-// freeCount, lastFree, sentinel: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// BSTScatterTableKernel::freeCount, BSTScatterTableKernel::lastFree, BSTScatterTableKernel::sentinel: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); members of StackOffsetTable8102f0 here
 // StackOffsetEntry8102f0, StackOffsetTable8102f0, entries, key, stackOffset, next, capacity, unk00, unk20, unk44, g_scatterTableSentinel8102f0: GUESS(low) STANDIN
 #pragma once
 

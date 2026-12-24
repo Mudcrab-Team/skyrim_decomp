@@ -1,8 +1,8 @@
 // Source exposure: mixed (the pinned image listing; community headers through the included header).
 // Code origin: original declaration from the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SpinLock6437f0, a_pauses: GUESS(low) STANDIN
-// SpinLock6437f0::Lock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSSpinLock::Lock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSSpinLock: declared in bscore/BSSpinLock.h
 // Shared by the units of functions that rely on Lock not throwing.
 #pragma once

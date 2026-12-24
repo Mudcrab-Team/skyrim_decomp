@@ -9,7 +9,7 @@
 // LookupFormByID205ff0, GetFormFile205ff0, g_cell21a3670, g_worldSpace21a3678, g_dataHandler219ded8, g_processLists219e570, gFlags_tls_0x670, g_suppressCellCreation_tls_0x5d8: GUESS(low) STANDIN
 // kCacheSize, kCell, kWorldSpace, kActor, kInitiallyDisabled, a_cacheSize, a_offset, a_form, a_file, a_formID, a_cellX, a_cellY, a_index, a_queued, a_check, a_source, a_actor, a_processType, a_data, a_outRef, unk00, unk68: GUESS(low) STANDIN
 // TESForm, TESObjectREFR, NiPointer, BSHandleRefObject: declared in the included headers
-// File205ff0::Seek: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the name of the accepted unit skyrim_shared/world/TESObjectCELL_2c51e0.h
+// TESFile::Seek: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); File205ff0 here, named as in the accepted unit skyrim_shared/world/TESObjectCELL_2c51e0.h
 #pragma once
 
 #include <cstddef>
