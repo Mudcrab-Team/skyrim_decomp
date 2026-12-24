@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // Adapted bodies: none.
-// Ownere36680, Ownere36680::Functione36680, Ownere36680::Functione36e10, ArgumentValuee36680, ArgumentValuee36680::type, ArgumentValuee36680::unk04, Argumentse36680, Targete36680, Targete36680::unk00, Targete36680::value, Targete36680::unk5c, Targete36680::unk5e, Targete36680::unk60, Targete36680::flags, Targetse36680, kKindFloate36680, kKindSkipe36680, kFlagValueSete36680: GUESS(low); placeholder names for the measured offsets and constants
+// Ownere36680, Ownere36680::Functione36680, Ownere36680::Functione36e10, ArgumentValuee36680, ArgumentValuee36680::type, ArgumentValuee36680::unk04, Argumentse36680, Targete36680, Targete36680::unk00, Targete36680::value, Targete36680::unk5c, Targete36680::value5e, Targete36680::value60, Targete36680::flags, Targetse36680, kKindFloate36680, kKindSkipe36680, kFlagValueSete36680, kFlagValue5eSete36680, kFlagValue60Sete36680, Ownere36680::Functione36030, Ownere36680::Functione360d0: GUESS(low); placeholder names for the measured offsets and constants
 // a_arguments, a_first, a_result, a_second, a_targets, first, second, items, count, i, index, result, stored, target: GUESS(low) STANDIN; placeholder names
 #pragma once
 
@@ -17,6 +17,10 @@ constexpr std::int32_t kKindSkipe36680 = 2;
 
 // Bit that marks a target as holding a value.
 constexpr std::uint16_t kFlagValueSete36680 = 4;
+
+// Bits for the two other values.
+constexpr std::uint16_t kFlagValue5eSete36680 = 0x10;
+constexpr std::uint16_t kFlagValue60Sete36680 = 0x20;
 
 // One argument: a kind and two words.
 struct ArgumentValuee36680
@@ -41,8 +45,8 @@ struct Targete36680
     std::uint8_t unk00[90];  // 0x00
     std::int16_t value;        // 0x5a
     std::uint16_t unk5c;       // 0x5c
-    std::uint16_t unk5e;       // 0x5e
-    std::uint16_t unk60;       // 0x60
+    std::uint16_t value5e;     // 0x5e
+    std::uint16_t value60;     // 0x60
     std::uint16_t flags;       // 0x62
 };
 static_assert(offsetof(Targete36680, value) == 0x5a, "value at 0x5a");
@@ -60,6 +64,10 @@ class Ownere36680
 public:
     // Reads a float from the arguments and, when it is not zero, stores its integer part as a 16-bit value in every object of the list, marking each as holding a value.
     void Functione36680(Targetse36680* a_targets, Argumentse36680* a_arguments);  // compared: 0xe36680
+
+    // The same for the unsigned values at 0x5e and 0x60.
+    void Functione36030(Targetse36680* a_targets, Argumentse36680* a_arguments);  // compared: 0xe36030
+    void Functione360d0(Targetse36680* a_targets, Argumentse36680* a_arguments);  // compared: 0xe360d0
 
     // Reads a float from two words; called here, not reconstructed in this unit.
     static void Functione36e10(float* a_result, std::uint64_t a_first, std::uint64_t a_second);  // called: 0xe36e10

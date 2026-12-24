@@ -4,6 +4,10 @@
 // Adapted bodies: none.
 // 0xe36680 Ownere36680::Functione36680
 // CI hash: 0xe36680 ?Functione36680@Ownere36680@@QEAAXPEAUTargetse36680@@PEAUArgumentse36680@@@Z
+// 0xe36030 Ownere36680::Functione36030
+// CI hash: 0xe36030 ?Functione36030@Ownere36680@@QEAAXPEAUTargetse36680@@PEAUArgumentse36680@@@Z
+// 0xe360d0 Ownere36680::Functione360d0
+// CI hash: 0xe360d0 ?Functione360d0@Ownere36680@@QEAAXPEAUTargetse36680@@PEAUArgumentse36680@@@Z
 #include "Ownere36680_e36680.h"
 
 // Reads a float from the arguments and, when it is not zero, stores its integer part as a 16-bit value in every object of the list, marking each as holding a value.
@@ -32,6 +36,66 @@ void Ownere36680::Functione36680(Targetse36680* a_targets, Argumentse36680* a_ar
             ++i;
             target->flags |= kFlagValueSete36680;
             target->value = stored;
+        } while (i < a_targets->count);
+    }
+}
+
+// The same for the unsigned value at 0x5e.
+void Ownere36680::Functione36030(Targetse36680* a_targets, Argumentse36680* a_arguments)
+{
+    std::uint64_t index = 0;
+    ArgumentValuee36680* items = a_arguments->items;
+    if (items[0].type == kKindSkipe36680) {
+        index = 1;
+        if (a_arguments->count < 2) {
+            return;
+        }
+    }
+    if (items[index].type != kKindFloate36680) {
+        return;
+    }
+    const std::uint64_t second = items[index].second;
+    const std::uint64_t first = items[index].first;
+    float result = 0.0f;
+    Functione36e10(&result, first, second);
+    std::uint64_t i = 0;
+    if (result != 0.0f && i < a_targets->count) {
+        const std::uint16_t stored = static_cast<std::uint16_t>(static_cast<std::uint32_t>(result));
+        do {
+            Targete36680* target = a_targets->items[i];
+            ++i;
+            target->flags |= kFlagValue5eSete36680;
+            target->value5e = stored;
+        } while (i < a_targets->count);
+    }
+}
+
+// The same for the unsigned value at 0x60.
+void Ownere36680::Functione360d0(Targetse36680* a_targets, Argumentse36680* a_arguments)
+{
+    std::uint64_t index = 0;
+    ArgumentValuee36680* items = a_arguments->items;
+    if (items[0].type == kKindSkipe36680) {
+        index = 1;
+        if (a_arguments->count < 2) {
+            return;
+        }
+    }
+    if (items[index].type != kKindFloate36680) {
+        return;
+    }
+    const std::uint64_t second = items[index].second;
+    const std::uint64_t first = items[index].first;
+    float result = 0.0f;
+    Functione36e10(&result, first, second);
+    std::uint64_t i = 0;
+    if (result != 0.0f && i < a_targets->count) {
+        const std::uint16_t stored = static_cast<std::uint16_t>(static_cast<std::uint32_t>(result));
+        do {
+            Targete36680* target = a_targets->items[i];
+            ++i;
+            target->flags |= kFlagValue60Sete36680;
+            target->value60 = stored;
         } while (i < a_targets->count);
     }
 }

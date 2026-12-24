@@ -1,0 +1,43 @@
+// Source exposure: mixed (the run-time type information of the image; the pinned image listing).
+// SPDX-License-Identifier: CC0-1.0
+// Code origin: original, from the pinned image listing.
+// 0x58ace0 MarketplaceContent::Slot10
+// CI hash: 0x58ace0 ?Slot10@MarketplaceContent@@UEAAX_N@Z
+// 0x58ad90 MarketplaceContent::Slot11
+// CI hash: 0x58ad90 ?Slot11@MarketplaceContent@@UEAAX_N@Z
+// 0x58afd0 MarketplaceContent::Slot14
+// CI hash: 0x58afd0 ?Slot14@MarketplaceContent@@UEAAX_N@Z
+// Adapted bodies: none.
+#include "MarketplaceContent_58ace0.h"
+
+// Keeps the first flag, then reads the attributes of the content again, changes that one and saves them.
+void MarketplaceContent::Slot10(bool a_value)
+{
+    unk8A = a_value;
+    ContentInfo info(path ? path : g_emptyText);
+    if (info.Load()) {
+        Set15bd8e0(&info, a_value);
+        Save58c530(&info);
+    }
+}
+
+// Changes the second flag in the saved attributes only; the object keeps no copy.
+void MarketplaceContent::Slot11(bool a_value)
+{
+    ContentInfo info(path ? path : g_emptyText);
+    if (info.Load()) {
+        Set15bd860(&info, a_value);
+        Save58c530(&info);
+    }
+}
+
+// Keeps the third flag, then changes it in the saved attributes.
+void MarketplaceContent::Slot14(bool a_value)
+{
+    unk8B = a_value;
+    ContentInfo info(path ? path : g_emptyText);
+    if (info.Load()) {
+        Set15bd8d0(&info, a_value);
+        Save58c530(&info);
+    }
+}
