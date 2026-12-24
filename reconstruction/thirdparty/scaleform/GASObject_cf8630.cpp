@@ -11,8 +11,8 @@
 void GASObject_cf8630::SetProto(GASStringContext_cf8630* a_context, GCObject_cf8630* a_proto)
 {
     if (!proto) {
-        SetMemberRaw(a_context, a_context->globalContext->protoName, GASValue_cf8630(10),
-                     GASPropFlags_cf8630(3));
+        SetMemberRaw(a_context, a_context->globalContext->protoName, GASValue_cf8630(kProtoValueType),
+                     GASPropFlags_cf8630(kProtoPropFlags));
     }
     if (a_proto) {
         a_proto->refCount = (a_proto->refCount + 1) & GCObject_cf8630::kKeptBits;

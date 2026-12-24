@@ -6,7 +6,7 @@
 // Adapted bodies: none.
 #include "BSSystemFileStorage_ec3770.h"
 
-// Each retry starts from the count written by the previous call, not from a running total.
+// NOTE: original: each retry starts from the count written by the previous call, not from a running total.
 std::uint32_t BSSystemFileStorage_ec3770::Write(std::uint32_t a_numBytes, const std::uint8_t* a_bytes)
 {
     if (isOpen) {

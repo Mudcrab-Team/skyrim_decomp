@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: CC0-1.0
-// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; sibling symbol file; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; placeholder names.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x1aa380 TES_1aa380::ProcessEvent

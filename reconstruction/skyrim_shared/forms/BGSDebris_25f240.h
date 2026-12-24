@@ -2,25 +2,15 @@
 // Source exposure: mixed (CrashLogger PDB names; community declarations through the included shared header; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; placeholder names.
 // BSModelDB, BSModelDB::Demand: CRASHLOGGER_PDB(59818@2026.10.24)
-// BGSDebris_25f240, LoadModel, ModelArgs_25f240, unk00, unk04, unk08, unk09, unk0A, unk0B, UseModel_25f2b0, a_path, a_model, a_out, a_args: GUESS(low) STANDIN
+// BGSDebris_25f240, LoadModel, UseModel_25f2b0, a_path, a_model, a_out, a_args: GUESS(low) STANDIN
+// ModelArgs_25f240: from skyrim_shared/forms/ModelArgs_25f240.h, labelled there
+// NiPointer, NiRefObject: from gamebryo/nimain/NiPointer.h, labelled there
 #pragma once
 
-#include <cstddef>
 #include <cstdint>
 
 #include "gamebryo/nimain/NiPointer.h"
-
-// The request options passed with a model demand; only the values this caller sets are known.
-struct ModelArgs_25f240
-{
-    std::uint32_t unk00 = 0;  // 00
-    std::uint32_t unk04 = 3;  // 04
-    bool unk08 = true;        // 08
-    bool unk09 = false;       // 09
-    bool unk0A = true;        // 0A
-    bool unk0B = true;        // 0B
-};
-static_assert(sizeof(ModelArgs_25f240) == 0xC, "model request size");
+#include "skyrim_shared/forms/ModelArgs_25f240.h"
 
 class BSModelDB
 {

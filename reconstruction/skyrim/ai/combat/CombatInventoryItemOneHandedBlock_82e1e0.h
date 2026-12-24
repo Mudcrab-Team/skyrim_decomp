@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: CC0-1.0
 // Source exposure: binary-analysis (the pinned image listing only).
 // Code origin: original reconstruction from the pinned image listing; placeholder names
-// CombatInventoryItemOneHandedBlock_82e1e0, CombatInventoryItemOneHandedBlock_82e1e0::CheckTarget, a_target, result, combatant, index, item: STANDIN GUESS(low); a partial view of the item, its owner is not modelled
-// BGSEquipSlot, GetRightHandEquip_38fa40, ItemData_82e1e0, ItemData_82e1e0::unk00, ItemData_82e1e0::flags19D, CombatItem_82e1e0, CombatItem_82e1e0::vslot01 to vslot08, CombatItem_82e1e0::GetKind, CombatItem_82e1e0::unk08, CombatItem_82e1e0::data: STANDIN GUESS(low)
-// ItemList_82e1e0, ItemList_82e1e0::Get_823510, Combatant_82e1e0, Combatant_82e1e0::FindSlot_825340, Combatant_82e1e0::unk00, Combatant_82e1e0::items, CombatTarget_82e1e0, CombatTarget_82e1e0::IsExcluded_561300, CombatTarget_82e1e0::unk00, CombatTarget_82e1e0::combatant, a_slot, a_index: STANDIN GUESS(low)
+// CombatInventoryItemOneHandedBlock_82e1e0, CombatInventoryItemOneHandedBlock_82e1e0::CheckTarget, a_target, result, combatant, slotMask, item: STANDIN GUESS(low); a partial view of the item, its owner is not modelled
+// BGSEquipSlot, GetRightHandEquip_38fa40, ItemData_82e1e0, ItemData_82e1e0::unk00, ItemData_82e1e0::flags19D, CombatItem_82e1e0, CombatItem_82e1e0::vslot01 to vslot08, CombatItem_82e1e0::GetKind, CombatItem_82e1e0::unk08, CombatItem_82e1e0::data, CombatItem_82e1e0::unk18, CombatItem_82e1e0::slotMask, kCheckedKind_82e1e0, kIgnoredFlag_82e1e0: STANDIN GUESS(low)
+// ItemList_82e1e0, ItemList_82e1e0::Find_823510, items, capacity, unk0C, size, slotMasks, Combatant_82e1e0, Combatant_82e1e0::GetSlotMask_825340, Combatant_82e1e0::unk00, Combatant_82e1e0::items, CombatTarget_82e1e0, CombatTarget_82e1e0::IsExcluded_561300, CombatTarget_82e1e0::unk00, CombatTarget_82e1e0::combatant, a_slot, a_slotMask: STANDIN GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -37,17 +37,33 @@ public:
 
     std::uint8_t     unk08[0x8];  // 08
     ItemData_82e1e0* data;        // 10
+    std::uint8_t     unk18[0x10];  // 18
+    std::uint32_t    slotMask;     // 28
 };
 static_assert(offsetof(CombatItem_82e1e0, data) == 0x10, "CombatItem_82e1e0::data offset");
+static_assert(offsetof(CombatItem_82e1e0, slotMask) == 0x28, "CombatItem_82e1e0::slotMask offset");
+
+// The item kind the check accepts, and the one flag bit it does not look at.
+constexpr std::int32_t kCheckedKind_82e1e0 = 1;
+constexpr std::uint8_t kIgnoredFlag_82e1e0 = 0x02;
 
 struct ItemList_82e1e0
 {
-    CombatItem_82e1e0* Get_823510(std::uint32_t a_index);  // compared callee: 0x823510
+    // The first item that uses one of the given slots, or null.
+    CombatItem_82e1e0* Find_823510(std::uint32_t a_slotMask);  // compared callee: 0x823510
+
+    CombatItem_82e1e0** items;      // 00
+    std::uint32_t       capacity;   // 08
+    std::uint32_t       unk0C;      // 0C
+    std::uint32_t       size;       // 10
+    std::uint32_t       unk14;      // 14
+    std::uint32_t       slotMasks;  // 18, the slots of all items
 };
 
 struct Combatant_82e1e0
 {
-    std::uint32_t FindSlot_825340(BGSEquipSlot* a_slot);  // compared callee: 0x825340
+    // The bits of an equip slot in the slot masks.
+    std::uint32_t GetSlotMask_825340(BGSEquipSlot* a_slot);  // compared callee: 0x825340
 
     std::uint8_t    unk00[0x148];  // 000
     ItemList_82e1e0 items;         // 148

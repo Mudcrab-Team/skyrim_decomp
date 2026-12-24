@@ -17,9 +17,6 @@ void ObjectInterface_cf6f90::Unregister(Handle_cf6f90* handle)
         } else {
             slots.Resize_cf71c0(handle->slot);
         }
-        handle->flags &= ~(1u << Handle_cf6f90::kRegisteredBit);
-        if (!handle->IsPinned()) {
-            handle->slot = 0xFFFFFFFF;
-        }
+        handle->ForgetSlot();
     }
 }

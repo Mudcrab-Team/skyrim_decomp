@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: CC0-1.0
 // Source exposure: mixed (community declarations; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; placeholder names
-// CombatPath_8d91d0, CombatPath_8d91d0::Stop, CombatPath_8d91d0::GetOwner, CombatPath_8d91d0::actorHandle, CombatPath_8d91d0::state, actor: STANDIN GUESS(low); a partial view of the path object, slot 05 is the first slot after the CombatObject ones
+// CombatPath_8d91d0, CombatPath_8d91d0::Stop, CombatPath_8d91d0::GetOwner, CombatPath_8d91d0::actorHandle, CombatPath_8d91d0::state, CombatPath_8d91d0::kFirstActive, CombatPath_8d91d0::kLastActive, CombatPath_8d91d0::kStopped, actor: STANDIN GUESS(low); a partial view of the path object, slot 05 is the first slot after the CombatObject ones
 // PathOwner_8d91d0, PathOwner_8d91d0::unk00, PathOwner_8d91d0::speedSource, SpeedSource_8d91d0, SpeedSource_8d91d0::vslot00 to vslot02, SpeedSource_8d91d0::GetSpeed: STANDIN GUESS(low)
 // Actor_8d91d0, ActorBase_8d91d0, ActorBase_8d91d0::unk08, Actor_8d91d0::StopMoving_6a6050, Actor_8d91d0::GetMovementController_6a51b0, MovementController_8d91d0, MovementController_8d91d0::vslot00 to vslot09, MovementController_8d91d0::Reset, a_speed, a_flag: STANDIN GUESS(low)
-// HandleManager18ff80, HandleManager18ff80::GetSmartPointer, value_type, a_handle, a_out: STANDIN GUESS(low); the image looks the actor up through 0x18ff80, a third copy of the lookup; the names of the merged unit skyrim_shared/saveload/HandleManager18ff80_442be0.h
+// HandleManager18ff80: from skyrim_shared/saveload/HandleManager18ff80_442be0.h, labelled there
 // CombatObject: from skyrim/ai/combat/CombatObject.h, labelled there
 // BSPointerHandleLookup, BSPointerHandleSmartPointer, NiPointer, BSPointerHandle, BSHandleRefObject: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 #pragma once
@@ -14,6 +14,7 @@
 
 #include "CombatObject.h"
 #include "../../../skyrim_shared/refs/BSPointerHandleLookup.h"
+#include "../../../skyrim_shared/saveload/HandleManager18ff80_442be0.h"
 
 class MovementController_8d91d0
 {
@@ -47,19 +48,6 @@ public:
     MovementController_8d91d0* const& GetMovementController_6a51b0() const;    // compared callee: 0x6a51b0
 };
 
-template <class T>
-class HandleManager18ff80
-{
-public:
-    using value_type = T;
-
-    // noinline: own body at 0x18ff80; Stop (0x8d91d0) calls it out of line
-    __declspec(noinline) static bool GetSmartPointer(const BSPointerHandle<T>& a_handle, NiPointer<T>& a_out)
-    {
-        return BSPointerHandleLookup::Lookup(a_handle, a_out);
-    }
-};
-
 class SpeedSource_8d91d0
 {
 public:
@@ -79,6 +67,10 @@ static_assert(offsetof(PathOwner_8d91d0, speedSource) == 0xF8, "PathOwner_8d91d0
 class CombatPath_8d91d0 : public CombatObject
 {
 public:
+    static constexpr std::uint32_t kFirstActive = 1;  // the active states run from here
+    static constexpr std::uint32_t kLastActive = 3;   // to here
+    static constexpr std::uint32_t kStopped = 4;
+
     virtual PathOwner_8d91d0* GetOwner();  // 05
 
     void Stop();  // compared: 0x8d91d0

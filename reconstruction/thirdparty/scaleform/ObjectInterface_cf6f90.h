@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Source exposure: binary-analysis (the pinned image listing only).
 // Code origin: original reconstruction from the pinned image listing; placeholder names.
-// ObjectInterface_cf6f90, Unregister, SlotArray_cf6f90, Resize_cf71c0, operator[], size, numPages, maxPages, pages, Handle_cf6f90, unk00, IsPinned, IsRegistered, kPinnedBit, kRegisteredBit, flags, unk14, slot, slots, freeHead, handle, newSize: GUESS(low) STANDIN
+// ObjectInterface_cf6f90, Unregister, SlotArray_cf6f90, Resize_cf71c0, operator[], size, numPages, maxPages, pages, Handle_cf6f90, unk00, IsPinned, IsRegistered, ForgetSlot, kNoSlot, kPinnedBit, kRegisteredBit, flags, unk14, slot, slots, freeHead, handle, newSize: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>
@@ -23,9 +23,19 @@ struct Handle_cf6f90
 {
     static constexpr std::uint32_t kPinnedBit = 27;
     static constexpr std::uint32_t kRegisteredBit = 31;
+    static constexpr std::uint32_t kNoSlot = 0xFFFFFFFF;
 
     bool IsPinned() const { return (flags >> kPinnedBit) & 1; }
     bool IsRegistered() const { return (flags >> kRegisteredBit) & 1; }
+
+    // Marks the handle as unregistered; only a pinned one keeps its slot word.
+    void ForgetSlot()
+    {
+        flags &= ~(1u << kRegisteredBit);
+        if (!IsPinned()) {
+            slot = kNoSlot;
+        }
+    }
 
     std::uint8_t unk00[0x10];  // 00
     std::uint32_t flags;       // 10

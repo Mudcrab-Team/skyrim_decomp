@@ -13,6 +13,7 @@ void ActorMagicCaster_5bf500::UpdateCasting()
         Release_5cd6b0();
         return;
     }
+    // NOTE: original: the spell is tested again after the outside call, but not once this test has failed.
     if (actor && actor->Check_6d9250() && spell && spell->GetSpellKind() == kKeepCastingKind_5bf500) {
         return;
     }

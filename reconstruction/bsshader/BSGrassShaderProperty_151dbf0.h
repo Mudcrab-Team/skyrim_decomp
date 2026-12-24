@@ -4,6 +4,8 @@
 // SetAllocSize_ce0c10: SYMBOLS(tesv-2013-map); declared as in bscore/BSTArray_52e550.h
 // BSGrassShaderProperty_151dbf0, EnsureScaleCount, scales, unk000, a_array, a_allocator, a_allocSize, a_newSize, a_itemSize, a_size, a_count, AppendCopies, a_added, a_value, Reserve, slot, i: GUESS(low) STANDIN
 // BSTArray, BSTArrayBase, BSTArrayHeapAllocator, BSTArrayAllocatorFunctor: from bscore/BSTArray_3aa130.h, labelled there
+// Adapted bodies: none known. The origin check reports Reserve as similar to momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142560000_d_o2_mbstarray.cpp:208 (CC0-1.0); that file was not opened while drafting and nothing was adapted from it.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142560000_d_o2_mbstarray.cpp:208 resembles Reserve (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>

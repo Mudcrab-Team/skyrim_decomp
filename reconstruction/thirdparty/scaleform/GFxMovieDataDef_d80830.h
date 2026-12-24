@@ -2,16 +2,23 @@
 // Source exposure: binary-analysis (the pinned image listing only).
 // Code origin: original reconstruction from the pinned image listing; placeholder names.
 // GFxMovieDataDef_d80830, GFxMovieDataDef_d80830::FindEntry, GFxMovieDataDef_d80830::unk00, GFxMovieDataDef_d80830::data, LoadTaskData_d80830, LoadTaskData_d80830::unk000, LoadTaskData_d80830::loadState, LoadTaskData_d80830::unk0D8, LoadTaskData_d80830::lock, LoadTaskData_d80830::unk1A0, LoadTaskData_d80830::entries, LoadTaskData_d80830::kLoadFinished: GUESS(low) STANDIN
-// EntryTable_d80830, EntryTable_d80830::Find_d82a30, EntryTable_d80830::unk00, CriticalSection_d80830, CriticalSection_d80830::unk00, Lock_d80830, Lock_d80830::Lock, Lock_d80830::Unlock, Lock_d80830::section, Locker_d80830, Locker_d80830::Locker_d80830, Locker_d80830::~Locker_d80830, Locker_d80830::lock, a_lock, a_key, a_out, a_flag, a_section, locker, task: GUESS(low) STANDIN
-// EnterCriticalSection, LeaveCriticalSection: Windows API names
+// EntryTable_d80830, EntryTable_d80830::Find_d82a30, EntryTable_d80830::table, HashTable_d80830, CriticalSection_d80830, Lock_d80830, Lock_d80830::Lock, Lock_d80830::Unlock, Lock_d80830::section, Locker_d80830, Locker_d80830::Locker_d80830, Locker_d80830::~Locker_d80830, Locker_d80830::lock, a_lock, a_key, a_out, a_flag, a_section, locker, task: GUESS(low) STANDIN
+// EnterCriticalSection, LeaveCriticalSection, debugInfo, lockCount, recursionCount, owningThread, lockSemaphore, spinCount: Windows API names
 #pragma once
 
 #include <cstdint>
 
+// The layout of the Windows critical section.
 struct CriticalSection_d80830
 {
-    std::uint8_t unk00[0x28];  // 00
+    void* debugInfo;             // 00
+    long lockCount;              // 08
+    long recursionCount;         // 0C
+    void* owningThread;          // 10
+    void* lockSemaphore;         // 18
+    std::uintptr_t spinCount;    // 20
 };
+static_assert(sizeof(CriticalSection_d80830) == 0x28, "CriticalSection_d80830 size");
 
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CriticalSection_d80830* a_section);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CriticalSection_d80830* a_section);
@@ -34,11 +41,14 @@ public:
     Lock_d80830* lock;  // 00
 };
 
+struct HashTable_d80830;
+
+// A map from names to numbers; all it holds is its table, null while it is empty.
 struct EntryTable_d80830
 {
     bool Find_d82a30(const void* a_key, void* a_out, bool a_flag);  // callee, declared only
 
-    std::uint8_t unk00[0x8];  // 00
+    HashTable_d80830* table;  // 00
 };
 
 struct LoadTaskData_d80830

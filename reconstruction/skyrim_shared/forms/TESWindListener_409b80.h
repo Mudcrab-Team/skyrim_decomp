@@ -1,12 +1,15 @@
 // SPDX-License-Identifier: CC0-1.0
 // Source exposure: binary-analysis (the pinned image listing only).
 // Code origin: original reconstruction from the pinned image listing; placeholder names.
-// TESWindListener_409b80, RandomSpread, Random_409b80, Next, unk00, a_range, a_bound: GUESS(low) STANDIN
+// TESWindListener_409b80, RandomSpread, Random_409b80, Next, state, a_range, a_bound: GUESS(low) STANDIN
+// Statece4400: from bscore/Unlockce4400.h, labelled there; the state the merged constructor body at 0xce4400 sets up
 #pragma once
 
 #include <cstdint>
 
-// A random number generator with its own state; only the members the body calls.
+#include "../../bscore/Unlockce4400.h"
+
+// A random number generator with its own state.
 class Random_409b80
 {
 public:
@@ -17,8 +20,9 @@ public:
     std::uint32_t Next(std::uint32_t a_bound);  // callee at 0xce44e0
 
 private:
-    std::uint8_t unk00[0x9D0];
+    Statece4400 state;  // 00
 };
+static_assert(sizeof(Random_409b80) == 0x9CC, "Random_409b80 size");
 
 struct TESWindListener_409b80
 {

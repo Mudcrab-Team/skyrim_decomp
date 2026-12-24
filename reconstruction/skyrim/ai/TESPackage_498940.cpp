@@ -13,6 +13,6 @@ void TESPackage_498940::ClearData()
     delete target;
     delete data48;
     delete data30;
-    conditions.Clear_4a6d90();
+    conditions.ClearAllConditions();
     TESForm::ClearData();
 }

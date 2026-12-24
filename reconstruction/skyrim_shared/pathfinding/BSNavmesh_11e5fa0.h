@@ -2,7 +2,7 @@
 // Source exposure: mixed (the Fallout 3 sibling and the Fallout 4 symbol file, through the shared header bscore/AutoMemContext.h; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; placeholder names.
 // AutoMemContext: SYMBOLS(fo4-pdb); from bscore/AutoMemContext.h, labelled there
-// BSNavmesh_11e5fa0, UpdateEntry, UpdateEntryAt_11e6050, FindEntry, NavmeshEntry_11e5fa0, unk00, NavmeshEntryArray_11e5fa0, data, capacity, count, size, entries, id, a_id, a_index, a_context, index: GUESS(low) STANDIN
+// BSNavmesh_11e5fa0, UpdateEntry, UpdateEntryAt_11e6050, FindEntry, NavmeshEntry_11e5fa0, unk00, NavmeshEntryArray_11e5fa0, data, capacity, unk0C, count, size, entries, id, a_id, a_index, a_context, index: GUESS(low) STANDIN
 #pragma once
 
 #include <cstdint>
@@ -22,7 +22,8 @@ struct NavmeshEntryArray_11e5fa0
     std::uint32_t size() const { return count; }
 
     NavmeshEntry_11e5fa0** data;  // 00
-    std::uint64_t capacity;  // 08
+    std::uint32_t capacity;  // 08
+    std::uint32_t unk0C;  // 0C
     std::uint32_t count;  // 10
 };
 

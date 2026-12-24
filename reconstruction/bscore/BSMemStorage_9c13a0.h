@@ -19,7 +19,8 @@ public:
 };
 static_assert(sizeof(Name_9c13a0) == 0x8, "Name_9c13a0 size");
 
-// A second string type over the same storage, built as a copy of another string.
+// A second string type over the same storage, built as a copy of another string. It is a type of its own because the
+// cleanup of the copy goes through another destructor (0x1c69f0), which forwards to the one of the first type.
 class NameCopy_9c13a0 : public Name_9c13a0
 {
 public:

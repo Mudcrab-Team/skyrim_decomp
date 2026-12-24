@@ -2,15 +2,20 @@
 // Source exposure: binary-analysis (the pinned image listing only).
 // Code origin: original reconstruction from the pinned image listing; placeholder names.
 // Stars_41aa00, Stars_41aa00::LoadModel, unk00, root, stars: GUESS(low) STANDIN
-// StarsNode_41aa00, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot0A, Slot0B, Slot0C, Slot0D, Slot0E, Slot0F, Slot10, Slot11, Slot12, Slot13, Slot14, Slot15, Slot16, Slot17, Slot18, Slot19, Slot1A, Slot1B, Slot1C, Slot1D, Slot1E, Slot1F, Slot20, Slot21, Slot22, Slot23, Slot24, Slot25, Slot26, Slot27, Slot28, Slot29, Slot2A, Slot2B, Slot2C, Slot2D, Slot2E, Slot2F, Slot30, Slot31, Slot32, Slot33, Slot34, Slot35, Slot36, Slot37, Slot38, unk08, flags: GUESS(low) STANDIN
-// StarsModelHandle_41aa00, Release_20c650, model, g_unk_31e0dc8, StarsModelArgs_41aa00, unk00, unk04, unk08, unk09, unk0A, unk0B, RequestModel_fc8e80: GUESS(low) STANDIN
+// StarsNode_41aa00, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot0A, Slot0B, Slot0C, Slot0D, Slot0E, Slot0F, Slot10, Slot11, Slot12, Slot13, Slot14, Slot15, Slot16, Slot17, Slot18, Slot19, Slot1A, Slot1B, Slot1C, Slot1D, Slot1E, Slot1F, Slot20, Slot21, Slot22, Slot23, Slot24, Slot25, Slot26, Slot27, Slot28, Slot29, Slot2A, Slot2B, Slot2C, Slot2D, Slot2E, Slot2F, Slot30, Slot31, Slot32, Slot33, Slot34, Slot35, Slot36, Slot37, Slot38, unk08, flags, kFlagBit5: GUESS(low) STANDIN
+// StarsModelHandle_41aa00, Release_20c650, model, g_unk_31e0dc8, RequestModel_fc8e80: GUESS(low) STANDIN
+// ModelArgs_25f240: from skyrim_shared/forms/ModelArgs_25f240.h, labelled there
 #pragma once
 
 #include <cstdint>
 
+#include "skyrim_shared/forms/ModelArgs_25f240.h"
+
 // A partial view of the scene node the stars hang from.
 struct StarsNode_41aa00
 {
+    static constexpr std::uint32_t kFlagBit5 = 0x20;
+
     virtual ~StarsNode_41aa00();
     virtual void Slot01();
     virtual void Slot02();
@@ -92,18 +97,7 @@ struct StarsModelHandle_41aa00
 
 extern StarsModelHandle_41aa00 g_unk_31e0dc8;
 
-// Load options passed with a model request.
-struct StarsModelArgs_41aa00
-{
-    std::uint32_t unk00;  // 00
-    std::uint32_t unk04;  // 04
-    bool unk08;           // 08
-    bool unk09;           // 09
-    bool unk0A;           // 0A
-    bool unk0B;           // 0B
-};
-
-void RequestModel_fc8e80(const char* a_path, StarsModelHandle_41aa00* a_handle, const StarsModelArgs_41aa00* a_args, std::uint32_t a_count);
+void RequestModel_fc8e80(const char* a_path, StarsModelHandle_41aa00* a_handle, const ModelArgs_25f240* a_args, std::uint32_t a_count);
 
 struct Stars_41aa00
 {

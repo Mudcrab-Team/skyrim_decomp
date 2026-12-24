@@ -3,7 +3,8 @@
 // Code origin: adapted from the sibling body cited in the unit source; placeholder names.
 // hkErrStream: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
 // hkErrStream::hkErrStream: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// hkOStream_aa6e90, hkBufferedStreamWriter_aa6e90, unk10, writer, buffer, size, isString, stream, place: GUESS(low) STANDIN
+// hkBufferedStreamWriter_aa6e90: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; there hkBufferedStreamWriter
+// hkOStream_aa6e90, unk10, used, capacity, unk28, writer, buffer, size, isString, stream, place: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>
@@ -15,14 +16,17 @@
 class hkBufferedStreamWriter_aa6e90 : public hkReferencedObject
 {
 public:
-    // Placement form for building the writer inside a caller's buffer.
-    // noexcept: the original skips the construction when the place is null, which the compiler only does for an
-    // allocator declared not to throw; the standard placement form does not match.
+    // The class's own placement form, for building the writer inside a caller's buffer. Like the other allocators of
+    // these classes it does not throw, so a null place is passed over without construction.
     static void* operator new(std::size_t, void* place) throw() { return place; }
 
     hkBufferedStreamWriter_aa6e90(void* buffer, int size, bool isString);  // 0xaac940
 
-    std::uint8_t unk10[0x20];  // 10
+    std::uint64_t unk10;    // 10
+    char* buffer;           // 18
+    std::int32_t used;      // 20
+    std::int32_t capacity;  // 24
+    bool unk28;             // 28
 };
 static_assert(sizeof(hkBufferedStreamWriter_aa6e90) == 0x30, "hkBufferedStreamWriter_aa6e90 size");
 
