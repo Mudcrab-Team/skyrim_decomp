@@ -27,8 +27,9 @@ runner's image defaults to the configured target image. Both files stay private.
 machine with more cores, raise it by hand and restart the bot.
 
 A bot on a machine with fewer than 8 logical cores leaves a PR that changes more than 150 files per core (300 on
-2 cores) to the other bots. It takes the PR itself when the same head is still open 24 hours later. To choose the
-number yourself, set `SR_MAX_PR_FILES` in the service's `extra_env`; 0 means no limit.
+2 cores) to the other bots, conflicts included. It takes the PR itself when the same head is still open 24 hours
+later. To choose the number yourself, set `SR_MAX_PR_FILES = "500"` in the service's `[extra_env]`; `"0"` means no
+limit, and anything that is not a number is ignored.
 
 ## Windows
 

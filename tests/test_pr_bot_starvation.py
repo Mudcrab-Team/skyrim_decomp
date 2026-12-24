@@ -45,6 +45,21 @@ class FifoQueueTests(unittest.TestCase):
         with mock.patch.object(pr_bot.os, 'cpu_count', return_value=12):
             self.assertEqual(self.taken(rows), ([1, 2], 0))
 
+    def test_a_large_pr_with_a_conflict_is_left_too_but_a_finished_one_is_merged(self):
+        rows = [_pr(1, 'alice') | {'changedFiles': 301, 'mergeable': 'CONFLICTING'}]
+        with mock.patch.object(pr_bot.os, 'cpu_count', return_value=2), \
+                mock.patch.object(pr_bot, 'work_one', lambda _lane, _gh, pr, *_a: self.started.append(pr['number'])):
+            self.started = []
+            self.taken(rows)
+            self.assertEqual(self.started, [])
+            rows[0]['changedFiles'] = 300
+            self.taken(rows)
+            self.assertEqual(self.started, [1])
+            rows[0].update(changedFiles=301, mergeable='MERGEABLE')
+            with mock.patch.object(pr_bot, 'merge_ready', return_value=True):
+                self.taken(rows)
+            self.assertEqual(self.started, [1, 1])
+
     def test_a_large_pr_is_taken_after_a_day_and_a_new_head_starts_again(self):
         bot, pr, day = SimpleNamespace(config={}, login='bot'), _pr(1, 'alice') | {'changedFiles': 301}, 24 * 3600
         with tempfile.TemporaryDirectory() as tmp, mock.patch.object(pr_bot.os, 'cpu_count', return_value=2):

@@ -9715,12 +9715,13 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                     if at_claim_limit and not holds_claim(bot, pr):
                         waiting_for_claim.append(number)
                         continue
+                    # Before the conflict lane: a bot that resolves a conflict holds the claim, and so the whole PR after it.
+                    if not merge_ready(state, pr, bot.maintainers) and left_to_others(bot, pr, state, now):
+                        continue
                     if pr.get('mergeable') == 'CONFLICTING':
                         executor, lane = conflict_pool, conflict_slots
                     elif merge_ready(state, pr, bot.maintainers):
                         executor, lane = merge_pool, merge_slots
-                    elif left_to_others(bot, pr, state, now):
-                        continue
                     elif slot_free(len(on_pool), workers):
                         executor, lane = pool, slots
                     else:
