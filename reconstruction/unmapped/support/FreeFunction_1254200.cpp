@@ -7,7 +7,7 @@
 // CI hash: 0x1257950 ?Function1257950@Owner1257950@@QEAA_JPEAX0V?$function@$$A6AXH@Z@std@@@Z
 // 0x129bb70 Function129bb70
 // CI hash: 0x129bb70 ?Function129bb70@@YA_JPEAX0V?$function@$$A6AX_N@Z@std@@@Z
-// Adapted bodies: none.
+// Adapted bodies: the three functions follow Owner1254620::Function1254620 (unmapped/support/Owner1254620_1254620.cpp), with other tests, arguments and callees.
 #include "FreeFunction_1254200.h"
 
 // Starts a request when both flags are set; -1 otherwise.

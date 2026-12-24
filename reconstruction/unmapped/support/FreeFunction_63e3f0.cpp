@@ -1,10 +1,10 @@
-// Source exposure: mixed (the pinned image listing; sibling sources through AutoMemContext.h).
-// SPDX-License-Identifier: CC0-1.0
+// Source exposure: mixed (the pinned image listing; sibling sources and community declarations through the included headers).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original, from the pinned image listing.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x63e3f0 Function63e3f0
 // CI hash: 0x63e3f0 ?Function63e3f0@@YAXXZ
-// Adapted bodies: none.
+// Adapted bodies: the context guard and its use follow Ownerece650::RegisterGlobalPath (unmapped/support/Ownerece650_ece650.cpp).
 #include "FreeFunction_63e3f0.h"
 
 // The allocation context the tasks are queued under.

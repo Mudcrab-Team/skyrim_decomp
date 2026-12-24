@@ -8,7 +8,7 @@
 // CI hash: 0xdc2a00 ?Createdc2a00@@YAPEAVScriptObjectdc2a00@@PEAXPEAVGASEnvironment@@@Z
 // 0xdd7000 Createdd7000
 // CI hash: 0xdd7000 ?Createdd7000@@YAPEAVScriptObjectdd7000@@PEAXPEAVGASEnvironment@@@Z
-// Adapted bodies: none.
+// Adapted bodies: the constructors follow Ownerdb0180::Ownerdb0180 (unmapped/support/Ownerdb0180_db0180.cpp), with other type numbers.
 #include "ScriptObjectda0370_da0370.h"
 
 // Creates an object with prototype 11 in the heap of the environment; without memory there is no object.

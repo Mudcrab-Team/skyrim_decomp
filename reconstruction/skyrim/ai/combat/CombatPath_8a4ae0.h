@@ -35,7 +35,7 @@ struct PathState_8a4ae0
 // Not reconstructed here; guess: writes a combat object to the save buffer.
 void SaveObject_8a4ae0(BGSSaveGameBuffer* a_buffer, void* a_object);  // 0x854fa0
 
-// Writes a request to any kind of pathing stream.
+// Writes any kind of request to a pathing stream. It takes the base stream, because the call goes through the vftable.
 template <class Request>
 inline void WriteRequest_8a4ae0(BSPathingStreamWrite_8f0e30& a_stream, const Request& a_request)
 {

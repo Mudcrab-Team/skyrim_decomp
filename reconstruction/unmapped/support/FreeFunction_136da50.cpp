@@ -3,7 +3,7 @@
 // Code origin: original, from the pinned image listing.
 // 0x136da50 Function136da50
 // CI hash: 0x136da50 ?Function136da50@@YAXPEAUContext13b9b80@@PEBURecord136da50@@@Z
-// Adapted bodies: none.
+// Adapted bodies: Function136da50 follows Function13b9b80 (unmapped/support/FreeFunction_13b9b80.cpp), with three texts.
 #include "FreeFunction_136da50.h"
 
 // Writes three texts of the record to the output of the context.

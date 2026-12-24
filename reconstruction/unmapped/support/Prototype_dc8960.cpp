@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
 // 0xdc8960 Prototype_dc8960::`scalar deleting destructor'
 // CI hash: 0xdc8960 ??_GPrototype_dc8960@@UEAAPEAXI@Z
-// Adapted bodies: none.
+// Adapted bodies: the class layout follows MovieClipLoaderPrototype (unmapped/support/MovieClipLoaderPrototype_d855b0.h).
 #include "Prototype_dc8960.h"
 
 Prototype_dc8960::Prototype_dc8960() {}  // emission helper, not compared

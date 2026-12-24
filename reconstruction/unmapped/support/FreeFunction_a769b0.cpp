@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
 // 0xa769b0 Functiona769b0
 // CI hash: 0xa769b0 ?Functiona769b0@@YAXPEAUList_a769b0@@@Z
-// Adapted bodies: none.
+// Adapted bodies: the loop follows Functiona783a0 (unmapped/support/FreeFunction_a783a0.cpp), with elements that are deleted whole.
 #include "FreeFunction_a769b0.h"
 
 // Deletes every record, then empties the list.

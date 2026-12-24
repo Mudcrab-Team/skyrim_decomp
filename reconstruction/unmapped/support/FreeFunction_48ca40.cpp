@@ -3,7 +3,7 @@
 // Code origin: original, from the pinned image listing.
 // 0x48ca40 Function48ca40
 // CI hash: 0x48ca40 ?Function48ca40@@YAXXZ
-// Adapted bodies: none.
+// Adapted bodies: Function48ca40 follows Function487940 (unmapped/support/FreeFunction_487940.cpp), with five slots.
 #include "FreeFunction_48ca40.h"
 
 // Releases the objects of all five slots.

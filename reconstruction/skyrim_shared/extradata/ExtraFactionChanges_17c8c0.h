@@ -1,7 +1,8 @@
 // Source exposure: mixed (community headers; the run-time type information of the image; the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original, from the pinned image listing.
-// ExtraFactionChanges, BSExtraData: EXE_RTTI
+// ExtraFactionChanges: EXE_RTTI
+// BSExtraData: EXE_RTTI STANDIN; a partial view, of the destructor and the link only
 // BSExtraData::next, ExtraFactionChanges::factionChanges, ExtraFactionChanges::crimeFaction, ExtraFactionChanges::removeCrimeFaction, FACTION_RANK, FACTION_RANK::faction, FACTION_RANK::rank, TESFaction: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 

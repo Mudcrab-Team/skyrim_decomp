@@ -3,7 +3,7 @@
 // Code origin: original, from the pinned image listing.
 // 0x13e5e30 Function13e5e30
 // CI hash: 0x13e5e30 ?Function13e5e30@@YAXPEAUBuffer13e5790@@PEBD@Z
-// Adapted bodies: none.
+// Adapted bodies: Function13e5e30 follows Function13e5790 (unmapped/support/FreeFunction_13e5790.cpp), with the parameters exchanged.
 #include "FreeFunction_13e5e30.h"
 
 // Appends a text; characters that are not plain become an escape character and two hexadecimal digits.

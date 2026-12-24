@@ -7,7 +7,7 @@
 // CI hash: 0x8bfac0 ?SaveGame@CombatPath_8bfac0@@QEAAXPEAVBGSSaveGameBuffer@@@Z
 // 0x8d5500 CombatPath_8d5500::SaveGame
 // CI hash: 0x8d5500 ?SaveGame@CombatPath_8d5500@@QEAAXPEAVBGSSaveGameBuffer@@@Z
-// Adapted bodies: none.
+// Adapted bodies: the stream part of each function follows CombatPathRequest_8f0e30::SaveGame (skyrim/ai/combat/CombatPathRequest_8f0e30.cpp).
 #include "CombatPath_8a4ae0.h"
 
 // Writes the common part, then the pathing request through a pathing stream, then the held object and the state.

@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0xfda220 Ownerfda220::Append
 // CI hash: 0xfda220 ?Append@Ownerfda220@@QEAAXPEAX@Z
-// Adapted bodies: none.
+// Adapted bodies: Append follows BSMultiBoundRoom::Functionfcdf10 (gamebryo/nimain/BSMultiBoundRoom_fcdf10.cpp), with another owner and item.
 #include "Ownerfda220_fda220.h"
 
 // Appends an item to the end of the list unless it is null.

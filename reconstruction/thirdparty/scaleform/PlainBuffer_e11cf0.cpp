@@ -7,7 +7,7 @@
 // CI hash: 0xe9f630 ?Resize@?$PlainBuffer@EUAutoHeapAllocatorC3@@@@QEAAX_K0@Z
 // 0xe9f6d0 PlainBuffer<std::uint32_t,AutoHeapAllocatorC3>::Resize
 // CI hash: 0xe9f6d0 ?Resize@?$PlainBuffer@IUAutoHeapAllocatorC3@@@@QEAAX_K0@Z
-// Adapted bodies: none.
+// Adapted bodies: AutoHeapAllocatorC3 follows the allocators in GArrayDataBase_e5f480.h.
 #include "PlainBuffer_e11cf0.h"
 
 // The three kinds of buffer; the body is in the template.

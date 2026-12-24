@@ -3,7 +3,7 @@
 // Code origin: original, from the pinned image listing.
 // 0x1406110 Function1406110
 // CI hash: 0x1406110 ?Function1406110@@YAXPEBDPEAUBuffer1406110@@@Z
-// Adapted bodies: none.
+// Adapted bodies: Function1406110 follows Function13e5790 (unmapped/support/FreeFunction_13e5790.cpp), with another buffer type.
 #include "FreeFunction_1406110.h"
 
 // Appends a text; characters that are not plain become an escape character and two hexadecimal digits.

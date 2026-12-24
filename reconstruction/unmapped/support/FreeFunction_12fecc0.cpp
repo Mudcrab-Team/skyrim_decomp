@@ -3,7 +3,7 @@
 // Code origin: original, from the pinned image listing.
 // 0x12fecc0 Function12fecc0
 // CI hash: 0x12fecc0 ?Function12fecc0@@YAXPEAUState12fecc0@@@Z
-// Adapted bodies: none.
+// Adapted bodies: Function12fecc0 follows Function12feeb0 (unmapped/support/FreeFunction_12feeb0.cpp), with another state type, key and final phase and one more call.
 #include "FreeFunction_12fecc0.h"
 
 // Processes an inactive channel, then moves on to phase five when ready.

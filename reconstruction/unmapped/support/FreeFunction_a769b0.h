@@ -56,6 +56,7 @@ void Reset_a769b0(List_a769b0* a_list);  // 0xce0ed0
 
 struct List_a769b0
 {
+    // Gives the storage back and forgets the elements.
     void Clear()
     {
         if (data) {

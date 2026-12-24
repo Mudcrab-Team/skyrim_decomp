@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
 // 0xdc87e0 Prototype_dc87e0::`scalar deleting destructor'
 // CI hash: 0xdc87e0 ??_GPrototype_dc87e0@@UEAAPEAXI@Z
-// Adapted bodies: none.
+// Adapted bodies: the class layout follows MovieClipLoaderPrototype (unmapped/support/MovieClipLoaderPrototype_d855b0.h).
 #include "Prototype_dc87e0.h"
 
 Prototype_dc87e0::Prototype_dc87e0() {}  // emission helper, not compared

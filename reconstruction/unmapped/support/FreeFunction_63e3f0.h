@@ -1,5 +1,5 @@
-// Source exposure: mixed (the pinned image listing; sibling sources through AutoMemContext.h).
-// SPDX-License-Identifier: CC0-1.0
+// Source exposure: mixed (the pinned image listing; sibling sources and community declarations through the included headers).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original, from the pinned image listing.
 // Function63e3f0, kTaskContext63e3f0, g_ioManager331f570, g_task31a4fb0, g_task219dee8, g_task31fd0e8, g_task31eeb80, g_task31f4e38, g_task31e1180, g_task32045f0, g_task31a4300, g_task32035e8: GUESS(low)
 // context: GUESS(low)

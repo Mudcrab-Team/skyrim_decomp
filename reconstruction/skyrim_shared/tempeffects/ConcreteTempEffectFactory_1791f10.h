@@ -1,7 +1,8 @@
 // Source exposure: mixed (the run-time type information of the image; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
-// ITempEffectFactory, ConcreteTempEffectFactory, ModelReferenceEffect: EXE_RTTI
+// ITempEffectFactory, ConcreteTempEffectFactory: EXE_RTTI STANDIN; partial views
+// ModelReferenceEffect: EXE_RTTI
 // ITempEffectFactory::UnregisterFactory, g_ModelReferenceEffectFactory, a_type, TypeID: GUESS(low)
 #pragma once
 

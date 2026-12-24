@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
 // 0xdcfeb0 Prototype_dcfeb0::`scalar deleting destructor'
 // CI hash: 0xdcfeb0 ??_GPrototype_dcfeb0@@UEAAPEAXI@Z
-// Adapted bodies: none.
+// Adapted bodies: the class layout follows MovieClipLoaderPrototype (unmapped/support/MovieClipLoaderPrototype_d855b0.h).
 #include "Prototype_dcfeb0.h"
 
 Prototype_dcfeb0::Prototype_dcfeb0() {}  // emission helper, not compared

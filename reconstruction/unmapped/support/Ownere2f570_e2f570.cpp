@@ -3,7 +3,7 @@
 // Code origin: original, from the pinned image listing.
 // 0xe2f570 Ownere2f570::Functione2f570
 // CI hash: 0xe2f570 ?Functione2f570@Ownere2f570@@QEAA_J_J0PEBMP6AHPEAXM@Z@Z
-// Adapted bodies: none.
+// Adapted bodies: Functione2f570 follows Ownere37fb0::Functione37fb0 (unmapped/support/Ownere37fb0_e37fb0.cpp), with another key type.
 #include "Ownere2f570_e2f570.h"
 
 // Halves the range of element pointers from index a_first up to but not including a_last: when the comparison for the

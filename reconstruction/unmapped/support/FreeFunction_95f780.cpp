@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x95f780 Function95f780
 // CI hash: 0x95f780 ?Function95f780@@YAXPEAX@Z
-// Adapted bodies: none.
+// Adapted bodies: Function95f780 follows MapCameraStates__Exit::Update (skyrim/camera/MapCameraStates__Exit_9988d0.cpp), with other sections.
 #include "FreeFunction_95f780.h"
 
 // The allocation context the sections are applied under.

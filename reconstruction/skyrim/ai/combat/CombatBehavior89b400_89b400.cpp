@@ -3,7 +3,7 @@
 // Code origin: original, from the pinned image listing.
 // 0x89b400 CombatBehavior89b400::LoadGame
 // CI hash: 0x89b400 ?LoadGame@CombatBehavior89b400@@QEAAXPEAVBGSLoadFormBuffer@@@Z
-// Adapted bodies: none.
+// Adapted bodies: LoadGame follows CombatBehaviorFlee8bc6f0::LoadGame (unmapped/leaves/CombatBehaviorFlee8bc6f0_8bc6f0.cpp), with a base call and one more field.
 #include "CombatBehavior89b400_89b400.h"
 
 // Loads the base and both combat objects; the last field starts empty after a load.

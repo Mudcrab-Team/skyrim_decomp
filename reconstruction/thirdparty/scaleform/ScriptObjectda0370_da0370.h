@@ -45,6 +45,7 @@ struct EmptyTable
     void* table;  // 00
 };
 
+// Gets memory from the heap of the environment.
 inline void* AllocateFrom(GASEnvironment* a_env, std::size_t a_size)
 {
     return a_env->stringContext.globalContext->heap->Allocate(a_size, 0);

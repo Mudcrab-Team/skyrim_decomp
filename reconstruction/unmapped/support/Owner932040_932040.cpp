@@ -3,7 +3,7 @@
 // Code origin: original, from the pinned image listing.
 // 0x932040 Owner932040::SaveGame
 // CI hash: 0x932040 ?SaveGame@Owner932040@@QEAAXPEAUSaveBuffer932040@@@Z
-// Adapted bodies: none.
+// Adapted bodies: SaveGame follows ShaderReferenceEffect::SaveGame (unmapped/support/ShaderReferenceEffect_5dfb20.cpp), with other fields.
 #include "Owner932040_932040.h"
 
 // Writes two objects and four values to the save buffer.

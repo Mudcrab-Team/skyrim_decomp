@@ -5,7 +5,7 @@
 // CI hash: 0x5951e0 ?Function5951e0@@YAXPEAXURequest_595630@@@Z
 // 0x594ac0 Function594ac0
 // CI hash: 0x594ac0 ?Function594ac0@@YAXPEAXURequest_595630@@@Z
-// Adapted bodies: none.
+// Adapted bodies: both functions follow Function595630 (unmapped/support/FreeFunction_595630.cpp), with its send step done twice.
 #include "FreeFunction_5951e0.h"
 
 // Sends two callbacks for the request, under different numbers.
