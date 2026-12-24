@@ -2815,27 +2815,34 @@ class StickyCommentTests(unittest.TestCase):
         self.assertIn('50 to 200 functions', pr_bot.BATCH_LINE)
 
     def test_the_256_cap_counts_the_functions_the_bot_has_to_work_through(self):
-        def size(units, inherited=(), number=pr_bot.PR_FUNCTIONS_FROM_PR):
-            """The rejection for {unit: number of functions}, or None."""
-            bot, claimed, start = FakeBot(self.work), {}, 0
-            for name, count in units.items():
-                claimed[f'reconstruction/{name}.cpp'] = {start + i: False for i in range(count)}
-                start += count
-            bot.self_review_expected = lambda pr: claimed
-            bot.inherited_functions = lambda pr: {r for n in inherited for r in claimed[f'reconstruction/{n}.cpp']} - {0}
+        def text(rvas, value=1, note=''):
+            claims = ''.join(f'// {r:#x} Func{r:x}\n' for r in rvas)  # only the leading header's claims count
+            return claims + note + ''.join(f'int Func{r:x}()\n{{\n    return {value};\n}}\n' for r in rvas)
+
+        def size(units, number=pr_bot.PR_FUNCTIONS_FROM_PR):
+            """The rejection for [(head text, merge-base text or None)], or None."""
+            bot = FakeBot(self.work)
+            texts = {f'reconstruction/u{i}.cpp': ([head], [] if base is None else [base])
+                     for i, (head, base) in enumerate(units)}
+            bot.changed_unit_texts = lambda pr: texts
             try:
-                bot.check_size({'number': number}, [dict(filename=u, status='modified') for u in claimed])
+                bot.check_size({'number': number}, [dict(filename=u, status='modified') for u in texts])
             except pr_bot.Rejected as exc:
                 return exc.text
-        many = {f'u{i}': 1 for i in range(pr_bot.PR_FUNCTIONS)}
-        self.assertIsNone(size(many))
-        self.assertIn('257 functions to verify, over the limit of 256', size({**many, 'more': 1}))
-        # Functions offered again, with only a comment changed, are all inherited; they are work all the same (#3702).
-        self.assertIn('257 functions', size({**many, 'more': 1}, inherited=[*many, 'more']))
-        # A PR that adds a function to a big file is not charged for the functions the file already had.
-        self.assertIsNone(size({'big': 300, 'new': 1}, inherited=['big']))
-        self.assertIsNone(size({'big': 300}))  # one unit cannot be split
-        self.assertIsNone(size({**many, 'more': 1}, number=pr_bot.PR_FUNCTIONS_FROM_PR - 1))
+        cap = pr_bot.PR_FUNCTIONS
+        new = [(text([0x1000 + i]), None) for i in range(cap)]
+        self.assertIsNone(size(new))
+        self.assertIn('257 functions to verify, over the limit of 256', size([*new, (text([0x9000]), None)]))
+        self.assertIsNone(size([*new, (text([0x9000]), None)], number=pr_bot.PR_FUNCTIONS_FROM_PR - 1))
+        # Functions offered again, with only a comment changed, are work all the same (#3702).
+        again = [(text([0x1000 + i], note='// again\n'), text([0x1000 + i])) for i in range(cap + 1)]
+        self.assertIn('257 functions', size(again))
+        # Functions a big file already had are not charged to a PR that adds one to it.
+        old = range(0x1000, 0x1000 + cap + 44)
+        self.assertIsNone(size([(text([*old, 0x9000]), text(old)), (text([0x9001]), None)]))
+        # One existing unit cannot be split; a new one can.
+        self.assertIsNone(size([(text(old, 2), text(old))]))
+        self.assertIn('300 functions', size([(text(old), None)]))
 
     def test_a_pr_at_the_default_cap_is_not_rejected_and_one_over_is(self):
         bot = FakeBot(self.work)

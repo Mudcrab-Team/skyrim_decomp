@@ -4926,7 +4926,10 @@ def cmd_submit(ctx, args):
                         f'{batch_claims.BODY_LIMIT} allowed; fix: resolve the label and origin findings it lists')
     from contrib_publication import PR_FUNCTIONS, PR_FUNCTIONS_FROM_PR
     count = sum(len(t_['functions']) for _d, t_ in picked)
-    if count > PR_FUNCTIONS:
+    compiled = {t_['compiled'] for _d, t_ in picked}
+    one_existing = len(compiled) == 1 and ctx.run(
+        ['git', 'cat-file', '-e', f'{base}:{min(compiled)}'], cwd=ctx.repo, capture_output=True).returncode == 0
+    if count > PR_FUNCTIONS and not one_existing:  # the bot's rule, Bot.check_size
         blockers.append(f'{count} functions, over the limit of {PR_FUNCTIONS} per PR; submit them in several PRs. A PR '
                         f'below #{PR_FUNCTIONS_FROM_PR} keeps the old limit: update it with git push')
     title = submission_title(summary['functions'], getattr(args, 'title', None))

@@ -3522,18 +3522,25 @@ class Bot:
     def check_size(self, pr, files):
         """Reject a PR that gives the bot more than PR_FUNCTIONS functions to work through.
 
-        In a unit where the PR adds or changes functions only those count. A unit where it changes none, as in a PR
-        that offers merged functions again, is compared and recorded as a whole, so all of its functions count. One
-        unit is never too large, since it cannot be split.
+        In a unit where the PR adds or changes functions only those count. A unit whose code it leaves as it was, as
+        in a PR that offers merged functions again, is compared and recorded as a whole, so all of its functions
+        count. A PR that only edits one existing unit is never too large, since it cannot be split.
         """
         if pr['number'] < PR_FUNCTIONS_FROM_PR:
             return
+        from digest_v2 import same_code
         changed = set(self_review.changed_units(files))
-        claimed = {unit: set(rvas) for unit, rvas in self.self_review_expected(pr).items() if unit in changed}
-        if len(claimed) < 2 or sum(map(len, claimed.values())) <= PR_FUNCTIONS:
+        texts = {unit: sides for unit, sides in self.changed_unit_texts(pr).items() if unit in changed}
+        claimed = {unit: set(rvas) for unit, rvas in self_review.expected_functions(texts).items()}
+        if (sum(map(len, claimed.values())) <= PR_FUNCTIONS
+                or len(claimed) == 1 and all(texts[unit][1] for unit in claimed)):
             return
-        inherited = self.inherited_functions(pr)
-        count = sum(len(rvas - inherited or rvas) for rvas in claimed.values())
+        inherited, count = self.inherited_functions(pr), 0
+        for unit, rvas in claimed.items():
+            head, base = texts[unit]
+            untouched = len(head) == len(base) and all(
+                same_code(old.encode('utf-8'), new.encode('utf-8'), unit) for old, new in zip(base, head))
+            count += len(rvas if untouched else rvas - inherited or rvas)
         if count > PR_FUNCTIONS:
             raise Rejected('functions', f'This PR has {count} functions to verify, over the limit of {PR_FUNCTIONS} '
                            'per PR. Functions that are offered again count too. Please split it into PRs of at most '
@@ -6288,7 +6295,6 @@ class Bot:
             return self.finish(pr, state, decision, started, land=base, comment=(
                 'Everything in this PR is already on main through the PRs it was stacked on, so it is marked '
                 'merged with your credit. Thank you; your functions are recorded under the PR that landed them.'))
-        self.check_size(pr, files)
         # Today's tools and inventory, with the PR's files on top: a PR cut long ago would otherwise be
         # built and recorded with a base that lacks the record tooling.
         tip = pinned or self.run(['git', 'rev-parse', 'origin/main']).stdout.decode().strip()
@@ -6303,6 +6309,7 @@ class Bot:
         if lane:
             progress.begin('lane', 1)
             return self.process_comment_only(pr, state, files, base, started, lane)
+        self.check_size(pr, files)  # after the lanes that compile and record nothing
         if state.once('autofix_tried', lambda: self.autofix(pr, state, files)):
             # The branch has a new head; this one is finished and the next tick starts the new one.
             summary = dict(pr=number, head=head, blocked=None, merge=False, verdicts={},
