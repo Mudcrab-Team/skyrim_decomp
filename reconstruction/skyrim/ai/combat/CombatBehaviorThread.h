@@ -2,6 +2,7 @@
 // Origin: authorized sibling and public declarations
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1410c0000_4_o2.cpp:487 resembles CombatBehaviorThread::operator new (operatornew in the origin check) (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14089bad0.cpp:37 resembles CombatBehaviorThread::GetObject (the body was on main before; this change did not open that file, and nothing was adapted from it here; CC0-1.0)
 // GPL-3.0: declarations adapted from powerof3/CommonLibSSE at 654e55f7979c1733033d5dbef176e43827bac944, include/RE/C/CombatBehaviorThread.h, CombatBehaviorStack.h, CombatBehaviorTreeNode.h and include/RE/B/BSTArray.h.
 // CombatBehaviorThread, CombatBehaviorStack: COMMUNITY(powerof3/CommonLibSSE@654e55f7979c1733033d5dbef176e43827bac944, GPL-3.0); declarations adapted
 // names: GUESS(low); method signatures and auxiliary names remain provisional
