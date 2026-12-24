@@ -1,4 +1,4 @@
-// Source exposure: mixed (sibling decompilation; the pinned image listing; through BSTList.h, CrashLogger PDB names, 2013 map names and community declarations).
+// Source exposure: mixed (sibling decompilation; the pinned image listing; the header bscore/BSTList.h of this repository, whose names carry their own labels there; community declarations).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: adapted from the sibling decompilation, then changed to what the pinned image does: the nodes come from the scrap heap and the item goes to the end.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json

@@ -1,4 +1,4 @@
-// Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing; through NiNode_ee1330.h, community headers, symbol tables, sibling sources and CrashLogger PDB names).
+// Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing; the header gamebryo/nimain/NiNode_ee1330.h of this repository, whose names carry their own labels there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: adapted from the sibling decompilation; adapted bodies: Functionfe1810.
 // BSPSysArrayEmitter_fe1810: STANDIN GUESS(low); partial view of BSPSysArrayEmitter (gamebryo/niparticle/BSPSysArrayEmitter.h), which keeps these two members private and unnamed
@@ -12,6 +12,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstdlib>
 
 // The part of the array emitter this function reads.
 struct BSPSysArrayEmitter_fe1810
@@ -27,14 +28,11 @@ struct BSPSysArrayEmitter_fe1810
 static_assert(offsetof(BSPSysArrayEmitter_fe1810, target) == 0x20, "target offset");
 static_assert(offsetof(BSPSysArrayEmitter_fe1810, mode) == 0x78, "mode offset");
 
-// The random number function of the C runtime.
-extern "C" __declspec(dllimport) int __cdecl rand();
-
 // Returns a random number from zero to one.
 inline float UnitRandom()
 {
     constexpr float kRandMax = 32767.0f;
-    return static_cast<float>(rand()) / kRandMax;
+    return static_cast<float>(std::rand()) / kRandMax;
 }
 
 // Scales a point in place.

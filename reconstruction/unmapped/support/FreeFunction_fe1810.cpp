@@ -1,4 +1,4 @@
-// Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing; through NiNode_ee1330.h, community headers, symbol tables, sibling sources and CrashLogger PDB names).
+// Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing; the header gamebryo/nimain/NiNode_ee1330.h of this repository, whose names carry their own labels there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: adapted from the sibling decompilation; adapted bodies: Functionfe1810.
 // Recipe: reconstruction/recipes/o2-fpfast-reconstruction.json

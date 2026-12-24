@@ -40,6 +40,7 @@ class NiRefObject_1576ad0
     }
 
   private:
+    // volatile: the type that _InterlockedDecrement takes; the count is shared between threads
     volatile long m_uiRefCount;
 };
 

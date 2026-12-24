@@ -1,5 +1,5 @@
 // Source exposure: mixed (names and structure from the sibling decompilation named below; the pinned image listing).
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: adapted from the sibling decompilation; adapted bodies: TES_1a2100::IsCellInLoadedArea.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x1a2100 TES_1a2100::IsCellInLoadedArea

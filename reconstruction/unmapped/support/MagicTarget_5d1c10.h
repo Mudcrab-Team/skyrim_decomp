@@ -27,7 +27,7 @@
 struct TESObjectREFR_5d1c10;
 struct ActorValueInfo_5d1c10;
 
-// Partial view of EffectSetting: pointer190; the unknown members only keep the places.
+// Partial view of EffectSetting: value7C, valueC0 and pointer190; the unknown members only keep the places.
 struct EffectSetting_5d1c10
 {
     std::uint8_t  unk00[0x7C];  // 00
@@ -66,7 +66,7 @@ public:
     EffectSetting_5d1c10* effectSetting;  // 10
 };
 
-// What the code uses of CheckTargetArgs: item and target; the unknown members only keep the places.
+// What the code uses of CheckTargetArgs: item, target and the two members at 28 and 2C; the other unknown members only keep the places.
 struct CheckTargetArgs_5d1c10
 {
     EffectItem_5d1c10*    item;      // 00

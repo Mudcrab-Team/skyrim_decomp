@@ -1,7 +1,7 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing, also through FreeFunction_e81170.h).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: PathDataEncoder_e80ff0::WriteVLine.
-// PathDataEncoder_e80ff0, WriteVLine, y: GUESS(low); after PathDataEncoder::WriteHLine in the momusdigital/f4_decomp code that the .cpp names; here the two command numbers are the next ones
+// PathDataEncoder_e80ff0, WriteVLine, y: GUESS(low); names chosen here for a writer of a vertical line
 // PagedBytes_e80ff0, AcquireDataPtr, kPageShift, kPageMask: GUESS(low); after the paged array in the same code, on the layout of FreeFunction_e81170.h
 // kVLineShort, kVLineLong: GUESS(low)
 // Functione81170, PagedArray_e81170: from unmapped/support/FreeFunction_e81170.h, labelled there
