@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's RTTI; the Fallout 4 sibling decompilation; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; 2013 symbol map names; the executable's RTTI; the Fallout 4 sibling decompilation; the pinned image listing).
 // Code origin: shared declarations of the latent papyrus::ObjectReference natives, original reconstruction from the pinned image listing; the heap accessor, the counted pointer and the functor base follow the merged skyrim/papyrus/ObjectReference_a484c0.h, the script value the merged skyrim/papyrus/Quest_a5fd00.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
