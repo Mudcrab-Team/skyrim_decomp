@@ -17,7 +17,8 @@ bool Function331dd0(TESObjectREFR* a_thisObj, void* a_param1, void*, double& a_r
     }
     const bool same =
         actor &&
-        // RULE-EXCEPTION: R19, the merged header declares the callee on a class of its own and it returns a pointer to the handle
+        // RULE-EXCEPTION: R19, the bytes call 0x725300 on currentProcess and read the handle through the pointer it returns;
+        // the merged header declares that callee on a class of its own, so both types are converted
         ObjectRefHandlePtr(*reinterpret_cast<const ObjectRefHandle*>(
                                reinterpret_cast<Unlock725300*>(actor->currentProcess)->Function725300(&handle)))
                 .get() == a_param1;

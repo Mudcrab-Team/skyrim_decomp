@@ -37,6 +37,8 @@ void Function11e5b60(const NavMeshGeometry_11e5b60& mesh, NavCrossing_11e5b60& o
         }
     }
     if (count) {
+        // RULE-EXCEPTION: R19, qsort takes a comparator over void pointers; the merged comparator is declared over the
+        // record types of its own header
         qsort(contacts, count, sizeof(EdgeContact_11e5b60), reinterpret_cast<int (*)(const void*, const void*)>(&BSNavmesh::Function11e78b0));
         const EdgeContact_11e5b60& hit = direction ? contacts[count - 1] : contacts[0];
         out.found = 1;
