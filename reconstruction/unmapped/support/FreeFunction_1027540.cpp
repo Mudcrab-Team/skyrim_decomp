@@ -16,7 +16,7 @@
 namespace DirectX
 {
 // Copies a number of bytes.
-// NOTE: original library calls memcpy itself; in the program the size of the copy reaches memcpy as a parameter, so it seems to have had a wrapper of this kind.
+// NOTE: original library calls memcpy itself; this wrapper is a guess about the version of the library in the game.
 inline void CopyBytes( void* a_target, const void* a_source, std::size_t a_size )
 {
     std::memcpy( a_target, a_source, a_size );

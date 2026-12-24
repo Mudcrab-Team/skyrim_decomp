@@ -12,6 +12,7 @@
 // D3D11_USAGE_STAGING, D3D11_RESOURCE_MISC_TEXTURECUBE, Count, Quality, SampleDesc, D3D11_TEXTURE1D_DESC, D3D11_TEXTURE2D_DESC, D3D11_TEXTURE3D_DESC, Width, Height, Depth, Usage, BindFlags, CPUAccessFlags, MiscFlags: GUESS(low) STANDIN; from unmapped/support/FreeFunction_10299f0.h, labelled there
 // HRESULT, UINT, S_OK, E_FAIL, E_INVALIDARG, FAILED, DXGI_FORMAT, ID3D11Device, CreateTexture1D, CreateTexture2D, CreateTexture3D, ID3D11Texture1D, ID3D11Texture2D, ID3D11Texture3D: from unmapped/support/ID3D11Device.h, labelled there
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141d40000_7_o2.cpp:1240 resembles D3D11CalcSubresource (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// The same public names stand in ID3D11Device_101ee90.h, whose text is from CommonLibSSE-NG and labelled so; here they are stand-ins of ours.
 #pragma once
 
 #include "FreeFunction_1029e70.h"

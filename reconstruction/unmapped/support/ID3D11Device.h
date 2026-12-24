@@ -15,6 +15,7 @@
 // CreateFileW, GetFileInformationByHandleEx, ReadFile, WriteFile, SetFilePointerEx, CloseHandle, GetLastError: GUESS(low) STANDIN; spelled as the platform headers spell them
 // GENERIC_READ, GENERIC_WRITE, FILE_SHARE_READ, CREATE_ALWAYS, OPEN_EXISTING, FILE_FLAG_SEQUENTIAL_SCAN, FILE_BEGIN, FileStandardInfo, INVALID_HANDLE_VALUE: GUESS(low) STANDIN; spelled as the platform headers spell them
 // name, access, share, security, creation, flagsAndAttributes, templateFile, file, infoClass, info, size, buffer, toRead, toWrite, bytes, overlapped, distance, newPosition, method, handle: GUESS(low)
+// The same public names stand in ID3D11Device_101ee90.h, whose text is from CommonLibSSE-NG and labelled so; here they are stand-ins of ours.
 #pragma once
 
 #include <cstdint>

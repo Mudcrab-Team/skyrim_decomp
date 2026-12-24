@@ -8,6 +8,7 @@
 // HRESULT, S_OK, E_FAIL, E_POINTER, E_INVALIDARG, E_OUTOFMEMORY, FAILED, DXGI_FORMAT, ID3D11Device, Release: from unmapped/support/ID3D11Device.h, labelled there
 // width, height, Image, rowPitch, pixels, ScratchImage, Initialize3D, GetMetadata, GetImage, GetImages, ScopedAlignedArrayXMVECTOR, _aligned_malloc: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT); from unmapped/support/TexMetadata.h, labelled there
 // CheckedCopy1033d30, Copy: GUESS(low) STANDIN; from unmapped/buffers/CheckedCopy1033d30.h (included by the .cpp), labelled there
+// XMGLOBALCONST, XMVECTOR, XMVECTORF32, XMVectorAdd, XMVectorMultiply: Windows API names; like all names here that begin with XM or g_XM it is DirectXMath's, whose headers the unit includes
 #pragma once
 
 #include "ID3D11Device.h"

@@ -120,7 +120,7 @@ HRESULT _Generate3DMipsBoxFilter( std::size_t depth, std::size_t levels, const S
     // Resize base image to each target mip level
     for( std::size_t level=1; level < levels; ++level )
     {
-        // NOTE: original halves the sizes below without a lower bound of one. A level made from a single row or a single
+        // NOTE: original takes the halves of height and width in this block without a lower bound of one. A level made from a single row or a single
         // column therefore gets no pixels, and the row pointers chosen here for such a level are never read through.
         if ( height == 1 )
         {

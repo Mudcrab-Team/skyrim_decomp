@@ -13,6 +13,7 @@
 // DirectX, TexMetadata, width, height, arraySize, mipLevels, miscFlags, format, dimension, Image, rowPitch, slicePitch, pixels, TEX_DIMENSION_TEXTURE1D, TEX_DIMENSION_TEXTURE2D, TEX_DIMENSION_TEXTURE3D, TEX_MISC_TEXTURECUBE: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT); from unmapped/support/TexMetadata.h, labelled there
 // MemoryManager, Allocate, Deallocate, Instance: from bscore/MemoryManager.h, labelled there
 // Function1020650, Layout_1020650: GUESS(low); from unmapped/support/FreeFunction_1020650.h (included by the .cpp), labelled there
+// The same public names stand in ID3D11Device_101ee90.h, whose text is from CommonLibSSE-NG and labelled so; here they are stand-ins of ours.
 #pragma once
 
 #include "ID3D11Device.h"

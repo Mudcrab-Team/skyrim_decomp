@@ -7,6 +7,7 @@
 // pSrc1, rowPitch1, pSrc2, rowPitch2, acc, ptr1, ptr2, v1, v2, _mseV, scanline, d, h, i, v: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT)
 // width, height, Image, rowPitch, pixels, ScopedAlignedArrayXMVECTOR, _aligned_malloc: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT); from unmapped/support/TexMetadata.h, labelled there
 // HRESULT, S_OK, E_FAIL, E_POINTER, E_OUTOFMEMORY, DXGI_FORMAT: from unmapped/support/ID3D11Device.h, labelled there
+// XMFLOAT4, XMStoreFloat4, XMVECTOR, XMVectorDivide, XMVectorMultiplyAdd, XMVectorReplicate, XMVectorSubtract, XMVectorZero: Windows API names; like all names here that begin with XM or g_XM it is DirectXMath's, whose headers the unit includes
 #pragma once
 
 #include "TexMetadata.h"

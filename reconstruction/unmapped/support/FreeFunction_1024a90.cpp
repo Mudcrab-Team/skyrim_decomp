@@ -16,7 +16,7 @@
 #include <memory>
 
 // Gives an array of the game's heap back.
-__forceinline void operator delete[](void* a_mem)
+inline void operator delete[](void* a_mem)
 {
     MemoryManager::Instance().Deallocate(a_mem, false);
 }
