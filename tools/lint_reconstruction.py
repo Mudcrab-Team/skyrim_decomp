@@ -11,7 +11,7 @@ rule item 2), so a Reviewer pass is not spent on them and a Drafter learns them 
 - banned constructs, checked on the spliced logical lines of tools/source_digest.py (backslash-
   newline joined first) and on all text alike, comments and literals included: there is no
   lexer to mislead, so a word in prose is refused too (over-refusal is the accepted direction).
-  Inline assembly (`__asm__`, `__asm`, `_asm`, `asm`), `__emit`, `__pragma`, `_Pragma`, token
+  Inline assembly (`__asm__`, `__asm`, `_asm`, `asm`), `__emit`, `__pragma`, `_Pragma`, `__identifier`, token
   pasting `##`, a `#define` whose body names `__declspec`, `__pragma`, `_Pragma`, an assembly
   keyword, `__emit` or a code-generation-only `__declspec` argument, `__declspec(...)` with
   `naked`, `code_seg`, `allocate` or `safebuffers` anywhere in its argument list, digit
@@ -21,7 +21,7 @@ rule item 2), so a Reviewer pass is not spent on them and a Drafter learns them 
   only), and any `#pragma` line whose first word is not plainly one of those; universal
   character names (`\\u`, `\\U`) anywhere. `allocate` is accepted as an allocator's member
   `T* allocate(std::size_t ...)`, because the C++ standard fixes the name, in whole-line `//` comments that
-  name it, such as labels, and in a string on a line without `/` or `\\`, for messages that must keep their
+  name it, such as labels, and in a string on a line without `/`, `\\` or a character literal, for messages that must keep their
   text (`mask_allocator_members`). In return no `#define` may name
   `size_t`, `size_type`, `std` or `const`, or have a `/*` after it on its line (`reserved_define`);
   control characters other than tab and line ends are refused, a CR without its LF included;
@@ -135,6 +135,7 @@ COMMENT_LINE = re.compile(r'^[ \t]*//(?!.*(?:\*/|"|__declspec|__pragma|_Pragma))
 # A line on which the text between the quotes is a string to the compiler too, whatever stands before the line. Without
 # a splice or a raw string (refused by tools/source_digest.py) no string goes on from the line before, so either the line
 # starts in code, and its quotes pair up as they stand, or in a block comment, which no `/` on the line can end.
+# That it stays a string is up to BANNED, which refuses `__identifier` and the pragma operators.
 STRING_LINE = re.compile(r"""^[^"'/\\\n]*(?:"[^"/\\\n]*"[^"'/\\\n]*)+$""", re.M)
 ASM = r'__asm__|__asm|_asm|asm'
 # Applied to the whole spliced text with no comment or literal state, so nothing can be hidden
@@ -143,6 +144,8 @@ BANNED = (
     (re.compile(rf'(?<![A-Za-z0-9_])(?:{ASM})(?![A-Za-z0-9_])'), 'inline assembly'),
     (re.compile(r'(?<![A-Za-z0-9_])__emit(?![A-Za-z0-9_])'), '__emit'),
     (re.compile(r'(?<![A-Za-z0-9_])(?:__pragma|_Pragma)(?![A-Za-z0-9_])'), 'pragma operator'),
+    # Makes a name out of a string or a keyword, which every rule that trusts a string to stay one relies on not to be.
+    (re.compile(r'(?<![A-Za-z0-9_])__identifier(?![A-Za-z0-9_])'), '__identifier'),
     (re.compile(r'##'), 'token pasting (##)'),
     # Refused as bare words, not only inside a parsed `__declspec(...)`: the keyword can reach its
     # argument list through an identity macro or with a comment before the parenthesis.

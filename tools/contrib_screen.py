@@ -85,7 +85,7 @@ def screen(blob, name, *, headers=STANDARD_HEADERS, relative_include=stays_in_tr
     hops = {target for kind, target in includes if kind == '"' and '..' in target.split('/')
             and relative_include(name, target)}
     for text_variant in (text, spliced, normalized):
-        if re.search(r'\b(?:__asm__|__asm|_asm|asm|__emit|__pragma|_Pragma)\b', text_variant):
+        if re.search(r'\b(?:__asm__|__asm|_asm|asm|__emit|__pragma|_Pragma|__identifier)\b', text_variant):
             problems.add('assembly-or-pragma-operator')
         if (reserved_define(text_variant) is not None
                 or re.search(r'\b(?:allocate|code_seg|naked|safebuffers)\b', mask_allocator_members(text_variant))):

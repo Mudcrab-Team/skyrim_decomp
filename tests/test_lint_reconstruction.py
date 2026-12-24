@@ -248,6 +248,17 @@ class LintTests(unittest.TestCase):
             with self.subTest(text):
                 self.assertEqual(self.refusals(text), (True, True))
 
+    def test_a_name_made_from_a_string_is_refused_by_both_tools(self):
+        from contrib_screen import screen
+        for text in ('int __identifier(value);\n', '_declspec(__identifier("allocate")("seg")) int a;\n',
+                     '_declspec(__identifier("allo" "cate")("seg")) int a;\n',
+                     '#define ID(x) x\nID(__declspec)(__identi\\\nfier("allocate")("seg")) int a;\n'):
+            with self.subTest(text):
+                found = lint.construct_problems('a.h', lint.spliced_text(text.encode(), 'a.h'))
+                self.assertTrue(any('__identifier' in p for p in found))
+                self.assertIn('assembly-or-pragma-operator', screen(text.encode(), 'reconstruction/misc/A.h'))
+        self.assertEqual(self.refusals('int my__identifier;\n'), (False, False))
+
     def test_characters_the_compiler_reads_differently_are_refused_by_both_tools(self):
         from contrib_screen import screen
         name = 'reconstruction/misc/Widget.h'
