@@ -4208,7 +4208,7 @@ class Bot:
                 raise Stop(f'the small fix was not pushed: the leak scan flags it ({", ".join(codes) or "no rule named"}); '
                            f'the edits are still in {folder}')
             # The same rule the next run holds the head on; a push that breaks it would spend the one fix.
-            problems = self.header_problems(head, sha)
+            problems = self.header_problems(prior['parent'] if broken else head, sha)
             if problems:
                 raise Stop(f'the small fix was not pushed: {"; ".join(problems)}; the edits are still in {folder}')
             # Before the push: a stop right after it must not leave a head that looks like the contributor's own.
@@ -4221,7 +4221,7 @@ class Bot:
                 # A held head was never reviewed: a correction carries the review of the head before it.
                 review=prior['review'] if broken else state.get('review_text') or state.get('review_text-c'),
                 reviewer=prior['reviewer'] if broken else state.get('reviewer'),
-                **(dict(corrects=head) if broken else {})))
+                **(dict(corrects=head, also=prior['files']) if broken else {})))
         try:
             sha, _ = self.push_to_branch(pr, edits, lambda kept: SMALL_FIX_MESSAGE.format(
                 lines='\n'.join(f'- {name}' for name in sorted(kept)), login=login, uid=uid),
@@ -4265,7 +4265,7 @@ class Bot:
         for cpp, rvas in units.items():
             mine = [r for r in rvas if r in functions and str(r) in fix['approved']
                     and (rows.get(f'0x{r:x}') or {}).get('verdict') == 'approve']
-            if mine and not {cpp, cpp[:-4] + '.h'} & set(fix['files']):
+            if mine and not {cpp, cpp[:-4] + '.h'} & {*fix['files'], *fix.get('also', ())}:
                 digest = self.unit_text_digest(cpp)
                 out.update({r: rows[f'0x{r:x}'] for r in mine if fix['approved'][str(r)] == digest})
         return out
