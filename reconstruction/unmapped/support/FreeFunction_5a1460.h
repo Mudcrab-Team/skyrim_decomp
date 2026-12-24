@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT (stb, Copyright (c) 2017 Sean Barrett; full text: licenses/stb.txt)
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed; the converter is that of nothings/stb@21866938 stb_image.h.
 // data, img_n, req_comp, x, y, i, j, good, src, dest, r, g, b: COMMUNITY(nothings/stb@21866938, MIT)
-// convert_format_5a1460: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); name and body adapted from the file named in the .cpp
+// convert_format_5a1460: GUESS(low); the body is adapted from the file named in the .cpp
 // stbi_malloc_5a1460, stbi_free_5a1460, compute_y_5a1460, size, memory: GUESS(low); spellings chosen here or taken over from the f4_decomp file
 // Unk_14369ac98, Unk_14369a810, Unk_cde810, Unk_cde6a0: from bscore/BSNiAllocator.h, labelled there
 // Unk_cde250: GUESS(low); declared in bscore/BSNiAllocator.h

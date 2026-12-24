@@ -1,9 +1,7 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: Functionaf5610.
-// Functionaf5610: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name is our own, the body is adapted from the sibling
-// getStateIndex: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp; an address at the end of a name is added here
-// hkbStateMachine_af5610: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial view of hkbStateMachine (bshavok/hkbStateMachine_adf9e0.h): what the code uses
+// Functionaf5610, hkbStateMachine_af5610, getStateIndex: GUESS(low) STANDIN; own names and a partial view of hkbStateMachine (bshavok/hkbStateMachine_adf9e0.h); the body is adapted from the file named in the .cpp
 // Functionaf5390, a_object, a_first, a_second, a_third, a_fourth, a_fifth, a_sixth, a_seventh, a_eighth, first: GUESS(low); names chosen here: unk and Unk_ names say the place, the others the use
 #pragma once
 
