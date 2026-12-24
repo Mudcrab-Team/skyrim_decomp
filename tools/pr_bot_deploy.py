@@ -4,6 +4,7 @@ import argparse
 import contextlib
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -84,6 +85,46 @@ def run_echoed(argv, timeout):
     return subprocess.CompletedProcess(argv, process.returncode, ''.join(stdout), ''.join(stderr))
 
 
+SCRATCH_PREFIX = 'pr-bot-deploy-'
+SCRATCH_MAX_AGE = 6 * 3600  # seconds; far longer than any replay, so an older folder has no owner any more
+
+
+def discard_scratch(source, scratch):
+    """Delete a replay's folder. Never raises: the result of the replay stands whatever happens here.
+
+    Python deletes the files, not `git worktree remove`: that is a second process, and one stopped at a time limit left
+    Windows deleting the same folder twice (a checkout has over 280,000 files)."""
+    shutil.rmtree(scratch, ignore_errors=True)
+    if scratch.exists():
+        print(f'could not delete all of {scratch}; a later update tries again', file=sys.stderr, flush=True)
+        return
+    try:
+        # Twice --force: an interrupted `git worktree add` leaves the entry locked.
+        subprocess.run(['git', '-C', str(source), 'worktree', 'remove', '--force', '--force', str(scratch / 'code')],
+                       capture_output=True, timeout=120)
+    except (OSError, subprocess.SubprocessError) as exc:
+        print(f'could not drop the worktree entry of {scratch}: {type(exc).__name__}', file=sys.stderr, flush=True)
+
+
+def sweep_scratch(source, clock=time.time):
+    """Delete the replay folders of this source that a stopped bot left behind."""
+    try:
+        listed = subprocess.run(['git', '-C', str(source), 'worktree', 'list', '--porcelain'], capture_output=True,
+                                text=True, encoding='utf-8', timeout=120).stdout
+    except (OSError, subprocess.SubprocessError):
+        return
+    for line in listed.splitlines():
+        scratch = Path(line.removeprefix('worktree ')).parent
+        if not line.startswith('worktree ') or not scratch.name.startswith(SCRATCH_PREFIX):
+            continue
+        try:
+            age = clock() - scratch.stat().st_mtime
+        except OSError:
+            age = SCRATCH_MAX_AGE  # the folder is gone, only git's entry is left
+        if age >= SCRATCH_MAX_AGE:
+            discard_scratch(source, scratch)
+
+
 def deploy(revision, root, source, python, pin=None, sample_limit=10, allow_stale=False, label=None,
            dry_run_timeout=DRY_RUN_TIMEOUT):
     def git(*args, check=True, quiet=False):
@@ -99,38 +140,38 @@ def deploy(revision, root, source, python, pin=None, sample_limit=10, allow_stal
         if not allow_stale:
             raise ValueError(f'{sha} does not contain origin/main; deploy origin/main or pass --allow-stale')
         print(f'warning: {sha} does not contain origin/main', file=sys.stderr, flush=True)
-    with tempfile.TemporaryDirectory(prefix='pr-bot-deploy-') as tmp:
-        scratch = Path(tmp)
+    sweep_scratch(source)
+    scratch = Path(tempfile.mkdtemp(prefix=SCRATCH_PREFIX))
+    try:
         code = scratch / 'code'
         git('worktree', 'add', '-q', '--detach', code, sha)
+        argv = [str(python), '-u', str(code / 'tools/pr_bot.py'), '--dry-run', '--root', str(root),
+                '--work', str(scratch / 'work'), '--sample-limit', str(sample_limit)]
+        seed = root / '.local/pr-bot/state'
+        if seed.is_dir():
+            argv.extend(['--seed-state', str(seed)])
+        print(f'dry run of {sha}: {sample_limit} recent PRs plus saved bot errors', flush=True)
         try:
-            argv = [str(python), '-u', str(code / 'tools/pr_bot.py'), '--dry-run', '--root', str(root),
-                    '--work', str(scratch / 'work'), '--sample-limit', str(sample_limit)]
-            seed = root / '.local/pr-bot/state'
-            if seed.is_dir():
-                argv.extend(['--seed-state', str(seed)])
-            print(f'dry run of {sha}: {sample_limit} recent PRs plus saved bot errors', flush=True)
-            try:
-                done = run_echoed(argv, dry_run_timeout)
-            except subprocess.TimeoutExpired:
-                raise ValueError(
-                    f'dry run of {sha[:12]} timed out after {dry_run_timeout}s; candidate was not deployed'
-                ) from None
-            if done.returncode == NOTHING_RAN_EXIT:
-                raise ReplaySkipped(f'dry run of {sha[:12]} ran no PR; candidate was not deployed')
-            if done.returncode:
-                reason = dry_run_reason(done.stdout, done.stderr, done.returncode)
-                raise ValueError(f'dry run of {sha[:12]} failed ({reason}); candidate was not deployed')
-        finally:
-            git('worktree', 'remove', '--force', code)
-    if pin is not None:
-        write_pin(pin, sha)
-        print(f'pinned {sha}; the bot can restart on the approved revision', flush=True)
-    else:
-        git('checkout', '-q', '--detach', sha)
-        if label and hasattr(os, 'getuid'):
-            subprocess.run(['launchctl', 'kickstart', '-k', f'gui/{os.getuid()}/{label}'], check=True)
-        print(f'deployed {sha}', flush=True)
+            done = run_echoed(argv, dry_run_timeout)
+        except subprocess.TimeoutExpired:
+            raise ValueError(
+                f'dry run of {sha[:12]} timed out after {dry_run_timeout}s; candidate was not deployed'
+            ) from None
+        if done.returncode == NOTHING_RAN_EXIT:
+            raise ReplaySkipped(f'dry run of {sha[:12]} ran no PR; candidate was not deployed')
+        if done.returncode:
+            reason = dry_run_reason(done.stdout, done.stderr, done.returncode)
+            raise ValueError(f'dry run of {sha[:12]} failed ({reason}); candidate was not deployed')
+        if pin is not None:
+            write_pin(pin, sha)
+            print(f'pinned {sha}; the bot can restart on the approved revision', flush=True)
+        else:
+            git('checkout', '-q', '--detach', sha)
+            if label and hasattr(os, 'getuid'):
+                subprocess.run(['launchctl', 'kickstart', '-k', f'gui/{os.getuid()}/{label}'], check=True)
+            print(f'deployed {sha}', flush=True)
+    finally:
+        discard_scratch(source, scratch)
 
 
 NON_BOT_EXACT = frozenset((

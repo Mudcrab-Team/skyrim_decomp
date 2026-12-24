@@ -1,4 +1,6 @@
 """The bot pins a new origin/main itself (MainWatcher) and the service asks for it only when auto-deploying."""
+import contextlib
+import io
 import os
 from pathlib import Path
 import subprocess
@@ -243,6 +245,56 @@ class WatcherTests(unittest.TestCase):
     def test_needs_deploy_fails_safe_when_pinned_commit_is_missing(self):
         self.assertTrue(pr_bot_deploy.needs_deploy(self.source, '0' * 40, self.first))
         self.assertTrue(pr_bot_deploy.needs_deploy(self.source, None, self.first))
+
+
+class ScratchTests(unittest.TestCase):
+    """The replay's folder, with a real repository whose `pr_bot.py` only exits."""
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name).resolve()
+        self.source, self.temp, self.pin = self.root / 'source', self.root / 'temp', self.root / 'pin'
+        self.temp.mkdir()
+        self.git('init', '-q', str(self.source), cwd=self.root)
+        (self.source / 'tools').mkdir()
+        (self.source / 'tools/pr_bot.py').write_text('raise SystemExit(0)\n', encoding='utf-8')
+        self.git('add', '.')
+        self.git('-c', 'user.name=t', '-c', 'user.email=t@example.com', '-c', 'commit.gpgsign=false', 'commit', '-qm', 'x')
+        self.sha = self.git('rev-parse', 'HEAD').strip()
+        self.enterContext(patch.object(tempfile, 'tempdir', str(self.temp)))
+        self.enterContext(contextlib.redirect_stdout(io.StringIO()))
+        self.err = self.enterContext(contextlib.redirect_stderr(io.StringIO()))
+
+    def git(self, *args, cwd=None):
+        return subprocess.run(['git', *args], cwd=cwd or self.source, check=True, capture_output=True, text=True).stdout
+
+    def deploy(self):
+        pr_bot_deploy.deploy(self.sha, self.root, self.source, sys.executable, self.pin, allow_stale=True)
+
+    def test_a_replay_leaves_no_folder_and_no_worktree(self):
+        self.deploy()
+        self.assertEqual(self.pin.read_text(encoding='utf-8').strip(), self.sha)
+        self.assertEqual(list(self.temp.iterdir()), [])
+        self.assertEqual(self.git('worktree', 'list', '--porcelain').count('worktree '), 1)
+
+    def test_a_folder_that_cannot_be_deleted_does_not_undo_the_update(self):
+        with patch.object(pr_bot_deploy.shutil, 'rmtree'):
+            self.deploy()
+        self.assertEqual(self.pin.read_text(encoding='utf-8').strip(), self.sha)
+        self.assertIn('could not delete all of', self.err.getvalue())
+
+    def test_only_an_old_folder_of_a_stopped_bot_is_swept(self):
+        old, new = self.temp / 'pr-bot-deploy-old', self.temp / 'pr-bot-deploy-new'
+        for folder in (old, new, self.temp / 'mine'):
+            folder.mkdir()
+            self.git('worktree', 'add', '-q', '--detach', str(folder / 'code'), self.sha)
+        self.git('worktree', 'lock', str(old / 'code'))
+        os.utime(old, (0, 0))
+        os.utime(self.temp / 'mine', (0, 0))
+        pr_bot_deploy.sweep_scratch(self.source)
+        self.assertEqual(sorted(p.name for p in self.temp.iterdir()), ['mine', 'pr-bot-deploy-new'])
+        self.assertEqual(self.git('worktree', 'list', '--porcelain').count('worktree '), 3)
 
 
 class WatchHoldTests(unittest.TestCase):
