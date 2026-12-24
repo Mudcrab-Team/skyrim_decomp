@@ -43,7 +43,7 @@ class SessionBackendTests(unittest.TestCase):
     def path(self, prompt=PROMPT, suffix=''):
         folder = self.dir / 'w' / 'session'
         folder.mkdir(parents=True, exist_ok=True)
-        return folder / f'{hashlib.sha256(prompt.encode()).hexdigest()}{suffix}.answer.json'
+        return folder / f'review-{hashlib.sha256(prompt.encode()).hexdigest()}{suffix}.answer.json'
 
     def ask(self, prompt=PROMPT, **kw):
         said = io.StringIO()
@@ -84,6 +84,34 @@ class SessionBackendTests(unittest.TestCase):
         self.path().write_text(answer())
         self.assertEqual(self.ask()[0], answer())
         self.assertIsInstance(self.ask(PROMPT + 'one more line\n')[0], pr_bot.Waiting)
+
+    def test_an_answer_for_one_head_is_never_used_for_another_with_the_same_prompt(self):
+        self.path().write_text(answer())
+        self.out = self.dir / 'pr1-otherhead.txt'
+        self.assertIsInstance(self.ask()[0], pr_bot.Waiting)
+
+    def main(self, process=None):
+        view = dict(number=7, headRefOid='a' * 40, author=dict(login='someone'))
+        with mock.patch.dict('os.environ', SR_REVIEW_BACKEND='session'), \
+                mock.patch.object(pr_bot.Bot, 'authenticate'), \
+                mock.patch.object(pr_bot.Bot, 'gh_json', return_value=view), \
+                mock.patch.object(pr_bot.Bot, 'process', side_effect=process, return_value={}) as ran, \
+                contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()) as err:
+            return pr_bot.main(['pr', '7', '--work', str(self.dir / 'm')]), ran.called, err.getvalue()
+
+    def test_the_run_ends_with_one_line_when_it_must_wait_or_the_pr_is_refused(self):
+        self.assertEqual(self.main()[0], 0)
+        for exc in (pr_bot.Waiting('no usable session review'), pr_bot.Rejected('notes', 'text')):
+            with self.subTest(exc=exc):
+                code, _, err = self.main(process=exc)
+                self.assertEqual((code, err.count('\n')), (1, 1))
+
+    def test_the_run_refuses_while_another_one_has_the_scratch_trees(self):
+        (self.dir / 'm').mkdir()
+        with pr_bot.session_lock(self.dir / 'm'):
+            code, ran, err = self.main()
+        self.assertEqual((code, ran), (1, False))
+        self.assertIn('scratch tree', err)
 
     def test_unusable_answers_are_refused_with_the_reason(self):
         for text, reason in ((answer(model='claude-haiku-5-5'), 'model'), (answer(model=None), 'model'),
@@ -133,6 +161,16 @@ class SessionCommandTests(unittest.TestCase):
         self.assertEqual(argv[0][1:], [str(ROOT / 'tools/pr_bot.py'), 'pr', '12', '--root', 'checkout'])
         self.assertEqual({k: kw['env'][k] for k in ('SR_REVIEW_BACKEND', 'SR_BOT_LOGIN', 'KEPT')},
                          {'SR_REVIEW_BACKEND': 'session', 'SR_BOT_LOGIN': 'maintainer', 'KEPT': '1'})
+
+    def test_a_model_of_another_provider_in_the_config_is_left_out(self):
+        for model, kept in (('gpt-6.1-terra', None), ('', None), ('claude-opus-5-6', 'claude-opus-5-6')):
+            config = mock.Mock(login='maintainer', root=Path('checkout'))
+            config.env.return_value = {'SR_REVIEW_MODEL': model}
+            run = mock.Mock(return_value=subprocess.CompletedProcess([], 0))
+            with self.subTest(model=model), \
+                    mock.patch.object(service, 'pin_identity', side_effect=lambda login, env, run: env):
+                service.run_session(config, 12, run)
+                self.assertEqual(run.call_args[1]['env'].get('SR_REVIEW_MODEL'), kept)
 
     def test_the_number_belongs_to_the_session_command_only(self):
         for argv in (['session'], ['check', '12']):

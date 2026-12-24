@@ -3580,11 +3580,12 @@ class Bot:
         Path(out).write_text(text)
         return text, model
 
-    def run_session(self, prompt, effort=None):
+    def run_session(self, prompt, out, effort=None):
         """Hand the prompt to the desktop session as a file and wait for the answer file its reviewer writes.
 
-        The file name is the prompt's SHA-256, so an answer is only ever used for the exact prompt it was written
-        for, and one that is already there is used at once. The run keeps its scratch tree meanwhile: the reports and
+        The file name holds the name of `out` (PR, head and part) and the prompt's SHA-256, so an answer is only ever
+        used for the head and the exact prompt it was written for, and one that is already there is used at once.
+        The prompt alone is not enough: those of the notes and findings lanes name files without their text. The run keeps its scratch tree meanwhile: the reports and
         packs the prompt names stay in place. No program is started and no other backend is tried.
         """
         model = self.config.get('review_model') or CLAUDE_REVIEW_MODEL
@@ -3592,7 +3593,7 @@ class Bot:
         folder = self.work / 'session'
         folder.mkdir(parents=True, exist_ok=True)
         # A repeat of the same prompt (review_incomplete) needs an answer of its own.
-        name = sha + (f'-{effort}' if effort else '')
+        name = f'{Path(out).stem}-{sha}' + (f'-{effort}' if effort else '')
         question, answer = folder / f'{name}.prompt.txt', folder / f'{name}.answer.json'
         question.write_bytes(prompt.encode())
         print(f'{stamp()} REVIEW NEEDED\n  prompt: {question.resolve().as_posix()}\n'
@@ -3627,8 +3628,8 @@ class Bot:
             raise WouldSpend('review')
         backend = review_backend_name(self.config.get('review_backend'))
         if backend == 'session':
-            text, reviewer = self.run_session(prompt, effort=effort)
-            Path(out).write_text(text)
+            text, reviewer = self.run_session(prompt, out, effort=effort)
+            Path(out).write_text(text, encoding='utf-8')
         elif backend == 'agy':
             text, reviewer = self.run_agy(prompt, out, effort=effort)
         elif backend == 'claude':

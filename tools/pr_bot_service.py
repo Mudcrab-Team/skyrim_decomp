@@ -519,6 +519,8 @@ def run_service(config, platform=sys.platform, sleep=time.sleep, run=subprocess.
 def run_session(config, number, run=subprocess.run):
     """Take one PR from compare to merge with this checkout's own bot code; its review is answered in the session."""
     env = {**pin_identity(config.login, config.env(), run), 'SR_REVIEW_BACKEND': 'session'}
+    if not env.get('SR_REVIEW_MODEL', '').strip().startswith('claude-'):
+        env.pop('SR_REVIEW_MODEL', None)  # another provider's model, which no subagent of the session can be
     return run([sys.executable, str(SCRIPT.with_name('pr_bot.py')), 'pr', str(number), '--root', str(config.root)],
                cwd=config.root, env=env).returncode
 
