@@ -20,8 +20,7 @@ public:
     virtual void Unk_00();  // 00
     virtual void DeleteThis();  // 01
 
-    // volatile: changed with interlocked operations, which take a pointer to a volatile long
-    volatile long refCount;  // 08
+    long refCount;  // 08
 };
 
 // Partial view of TESObjectLIGH.
@@ -178,8 +177,7 @@ public:
 };
 
 // Drops one from the count and returns what is left.
-// volatile: the count is changed with interlocked operations, which take a pointer to a volatile long
-inline long AtomicDecrement_7fc140(volatile long* v)
+inline long AtomicDecrement_7fc140(long* v)
 {
     long count = _InterlockedDecrement(v);  // the count is shared between threads
     return count;

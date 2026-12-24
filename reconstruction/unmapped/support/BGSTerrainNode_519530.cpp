@@ -5,7 +5,7 @@
 // 0x519530 Function519530
 // CI hash: 0x519530 ?Function519530@@YAXPEAVBGSTerrainNode@@@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1407c0000_6_o2.cpp:478
-// Adapted bodies: BGSTerrainNode_519530::LeaveMapMode, from src/f4staging/f4blk_1407c0000_6_o2.cpp (0x1407c6ae0) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
+// Adapted bodies: Function519530, from src/f4staging/f4blk_1407c0000_6_o2.cpp (0x1407c6ae0) of momusdigital/f4_decomp@ac7151ed, CC0-1.0; a free function here for the method BGSTerrainNode::LeaveMapMode there.
 #include "BGSTerrainNode_519530.h"
 #include "../../skyrim_shared/world/BGSTerrainManager.h"
 

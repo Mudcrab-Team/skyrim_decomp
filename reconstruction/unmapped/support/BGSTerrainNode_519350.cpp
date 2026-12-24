@@ -6,7 +6,7 @@
 // CI hash: 0x519350 ?Function519350@@YAXPEAVBGSTerrainNode@@@Z
 // Function519350: from skyrim_shared/world/BGSTerrainManager.h (included by the .cpp), labelled there
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1407c0000_6_o2.cpp:303
-// Adapted bodies: BGSTerrainNode_519350::SetMapMode, from src/f4staging/f4blk_1407c0000_6_o2.cpp (0x1407c6900) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
+// Adapted bodies: Function519350, from src/f4staging/f4blk_1407c0000_6_o2.cpp (0x1407c6900) of momusdigital/f4_decomp@ac7151ed, CC0-1.0; a free function here for the method BGSTerrainNode::SetMapMode there.
 #include "BGSTerrainNode_519350.h"
 #include "../../skyrim_shared/world/BGSTerrainManager.h"
 

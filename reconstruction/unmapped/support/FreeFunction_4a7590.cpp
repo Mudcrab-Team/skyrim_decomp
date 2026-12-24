@@ -34,7 +34,7 @@ void TESConditionItem_4a7590::InitItem(TESForm* a_owner)
         target = handle;
     }
     if (Bit4a7590(flags, 2) && extraForm) {
-        // RULE-EXCEPTION: R19, the pointer member holds a form ID until this turns it into the form.
+        // RULE-EXCEPTION: R19, the low 32 bits of the pointer member are read as a form ID here, and the form found is stored back in it.
         std::uint32_t formID = static_cast<std::uint32_t>(reinterpret_cast<std::uintptr_t>(extraForm));
         TESForm::AddCompileIndex(formID, a_owner->GetFile(-1));
         TESForm* form = TESForm::LookupByID(formID);

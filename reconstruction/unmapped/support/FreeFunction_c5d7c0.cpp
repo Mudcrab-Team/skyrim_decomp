@@ -20,14 +20,8 @@ void* Functionc5d7c0(Object_c5d7c0* apArg1, Object2_c5d7c0* apArg2, void* apArg3
     Functionc61840(first, &apArg1->unk18, apArg3, apArg4);
     apArg1->unk20 = apArg4;
     apArg1->unk28 = 0;
-    apArg1->unk30 = 0;
-    apArg1->unk38 = 0;
-    (&apArg1->unk3C)[0] = 0x80000000;
-    apArg1->unk40 = 0;
-    (&apArg1->unk48)[0] = 0;
-    (&apArg1->unk4C)[0] = 0x80000000;
-    apArg1->unk50 = 0;
-    apArg1->unk58 = 0;
-    apArg1->unk5C = 0x80000000;
+    apArg1->unk30.Reset();
+    apArg1->unk40.Reset();
+    apArg1->unk50.Reset();
     return apArg1;
 }

@@ -20,8 +20,7 @@ struct Counted_823df0
     virtual void Unk_00();      // 00
     virtual void DeleteThis();  // 01
 
-    // volatile: changed with interlocked operations, which take a pointer to a volatile long
-    volatile long refCount;  // 08
+    long refCount;  // 08
 };
 
 // Drops one reference, if there is an object, and deletes it when that was the last.

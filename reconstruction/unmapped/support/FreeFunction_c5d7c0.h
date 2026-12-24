@@ -9,10 +9,26 @@
 // mc: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
 // Object_c5d7c0: GUESS(low); the word is the sibling's, not known as a class of the engine
 // Read from the pinned image, not taken from the file named in the .cpp: the number 0xffff.
-// Functionc61840, g_table1_c5d7c0, unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk3C, unk40, unk48, unk4C, unk50, unk58, unk5C, pointer10, first, unk19, unk1A, unk1C, unk24: GUESS(low); names chosen here: unk and Unk_ names say the place, the others the use
+// Functionc61840, g_table1_c5d7c0, unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk40, unk50, Array_c5d7c0, Reset, data, size, capacity, pointer10, first, unk19, unk1A, unk1C, unk24: GUESS(low); names chosen here: unk and Unk_ names say the place, the others the use
 #pragma once
 
 #include <cstdint>
+
+// An array header as the code clears it: no block, no items, and the top bit of the capacity.
+struct Array_c5d7c0
+{
+    // Empties the header.
+    void Reset()
+    {
+        data = 0;
+        size = 0;
+        capacity = 0x80000000;
+    }
+
+    void*         data;      // 00
+    int           size;      // 08
+    std::uint32_t capacity;  // 0C
+};
 
 // What the code uses of Object: mc; the unknown members only keep the places.
 struct Object_c5d7c0
@@ -28,15 +44,9 @@ struct Object_c5d7c0
     int              unk20;  // 20
     std::uint32_t    unk24;  // 24
     void*            unk28;  // 28
-    void*            unk30;  // 30
-    int              unk38;  // 38
-    int              unk3C;  // 3C
-    void*            unk40;  // 40
-    std::uint32_t    unk48;  // 48
-    std::uint32_t    unk4C;  // 4C
-    void*            unk50;  // 50
-    int              unk58;  // 58
-    std::uint32_t    unk5C;  // 5C
+    Array_c5d7c0     unk30;  // 30
+    Array_c5d7c0     unk40;  // 40
+    Array_c5d7c0     unk50;  // 50
 };
 
 // What the code uses of Object2: pointer10; the unknown members only keep the places.

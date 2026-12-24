@@ -16,6 +16,7 @@ void Functionc469e0(void* a_first, void* a_second, void* a_third, void* a_fourth
     Listc469e0 list;
     Calleec46390(a_fourth, &list);
     Calleec45f30(a_fifth, a_third, a_first);
+    // NOTE: original sets the list back to empty before it is filled again, without freeing anything here.
     new (&list) Listc469e0{};
     Valuec469e0 value;
     Calleec460d0(&list, Calleec461a0(a_fourth, &value, a_fifth), a_fourth);

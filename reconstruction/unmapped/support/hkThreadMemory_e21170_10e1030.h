@@ -6,7 +6,7 @@
 // index: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
 // hkThreadMemory_e21170_10e1030: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
 // m_memory, ptrsIn, numPtrs, blockSize: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
-// hkMemoryAllocator, BlockFree, BlockFreeBatch:: from bshavok/hkMemoryAllocator_aaa830.h, labelled there
+// hkMemoryAllocator, BlockFree, BlockFreeBatch: from bshavok/hkMemoryAllocator_aaa830.h, labelled there
 #pragma once
 
 #include "../../bshavok/hkMemoryAllocator_aaa830.h"

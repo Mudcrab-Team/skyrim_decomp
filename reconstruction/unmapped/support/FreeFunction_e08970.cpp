@@ -44,6 +44,8 @@ Point_e08970 ClosestPointOnRectangle_e08970(const Rect_e08970& r, const Point_e0
     } else {
         region |= Center;
     }
+    // RULE-EXCEPTION: R38, each point on a side is from + (to - from) * t, also for the coordinate that both ends share; the
+    // function does not match when that zero term is left out.
     switch (region) {
     case Left | Top:
         return Point_e08970(left, top);

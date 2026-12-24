@@ -4,7 +4,7 @@
 // TESRegionPointList_25ab40::Validate: GUESS(low); name chosen here, body adapted from the file named in the .cpp
 // pNode1, pNode2, pNode3, pNode4, bDone: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp; an address at the end of a name is added here
 // abMinPointsTest: GUESS(low)
-// TESRegionPointList_25ab40: GUESS(low) STANDIN; partial view of TESRegionPointList (skyrim_shared/world/TESRegion.h), which declares Validate without the members it reads
+// TESRegionPointList_25ab40: GUESS(low) STANDIN; partial view of TESRegionPointList as skyrim_shared/world/TESRegionPointList_25b250.h defines it, adding Validate, which skyrim_shared/world/TESRegion.h declares without the members it reads
 // TESRegionPointList, TESRegionPoint, LineSegmentsIntersect, m_item, m_pkNext, iCount: from skyrim_shared/world/TESRegionPointList_25b250.h, labelled there
 #pragma once
 

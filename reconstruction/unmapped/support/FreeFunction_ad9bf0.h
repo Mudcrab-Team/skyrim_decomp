@@ -37,7 +37,7 @@ inline void hkTimerBeginList_ad9bf0(const char* a_list, const char* a_first)
         hkTimerBeginListCommand_ad9bf0* command = static_cast<hkTimerBeginListCommand_ad9bf0*>(stream.current);
         command->name = a_list;
         command->firstName = a_first;
-        // the time stamp is the low half of the cpu counter
+        // the time stamp of a command keeps 32 bits
         command->time = static_cast<std::uint32_t>(__rdtsc());
         stream.current = command + 1;
     }

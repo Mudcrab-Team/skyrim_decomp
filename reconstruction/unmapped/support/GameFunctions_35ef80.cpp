@@ -22,6 +22,7 @@ bool GameFunctions::DuplicateAllItems(const SCRIPT_PARAMETER* a_paramInfo, Scrip
     }
     if (a_thisObj) {
         ExtraDataList* extraList = &a_thisObj->extraList;
+        // NOTE: original tests the address of a member, which is never null; the function does not match without the test.
         if (extraList) {
             InventoryChanges* changes = extraList->GetInventoryChanges();
             if (changes) {
