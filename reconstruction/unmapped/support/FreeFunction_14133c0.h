@@ -1,9 +1,11 @@
-// Source exposure: mixed (the pinned image listing; community source LibTomCrypt 1.17; 1.16, 1.18.0 and 1.18.2 looked at to tell the release; unmapped/support/FreeFunction_13daa80.h, labelled there).
+// Source exposure: mixed (the pinned image listing; community source LibTomCrypt 1.17; 1.16, 1.18.0 and 1.18.2 looked at to tell the release; unmapped/support/FreeFunction_13daa80.h and unmapped/support/FreeFunction_1444790.h, labelled there).
 // Code origin: adapted from tomcrypt_hash.h, tomcrypt.h and crypt_register_hash.c of LibTomCrypt 1.17 (pinned revision below) and checked against the pinned image.
 // SPDX-License-Identifier: LicenseRef-public-domain (LibTomCrypt, Tom St Denis; full text: licenses/LibTomCrypt.txt)
 // ltc_hash_descriptor, name, ID, hashsize, blocksize, OID, OIDlen, init, process, done, test, hmac_block, hash, in, inlen, out, key, keylen, outlen: COMMUNITY(libtom/libtomcrypt@bbc52b9e, public-domain)
 // TAB_SIZE, hash_descriptor, register_hash: COMMUNITY(libtom/libtomcrypt@bbc52b9e, public-domain)
 // kRegisterHashSourceFile: GUESS(low)
+// hash_state, CRYPT_OK, CRYPT_INVALID_ARG: from unmapped/support/FreeFunction_1444790.h, labelled there
+// LTC_ARGCHK: from unmapped/support/FreeFunction_13daa80.h, labelled there
 #pragma once
 
 #include "FreeFunction_13daa80.h"
