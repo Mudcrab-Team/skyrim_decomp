@@ -33,7 +33,7 @@ float SegmentDistanceSquared_5656d0(const LineSegment_5656d0& a, const LineSegme
         t /= secondLengthSquared;
     }
     SegmentPoint_5656d0 nearestA = a.origin + a.Direction() * s;
-    SegmentPoint_5656d0& nearestB = b.origin + b.Direction() * t;
+    const SegmentPoint_5656d0& nearestB = b.origin + b.Direction() * t;
     SegmentPoint_5656d0 separation = nearestA - nearestB;
     return separation.Dot(separation);
 }

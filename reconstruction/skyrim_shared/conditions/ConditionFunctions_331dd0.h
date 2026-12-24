@@ -5,7 +5,7 @@
 // Actor, ActorCharacter, FormType, TESObjectREFR, currentProcess, formType: from skyrim_shared/conditions/ConditionFunctions_3398d0.h, labelled there
 // Function725300, Unlock725300: from skyrim/ai/Unlock725300.h, labelled there
 // a_param2, actor, handle, same: GUESS(low) STANDIN; placeholder names
-#pragma once
+// Script_tls_0x600, ConsoleLog, Function90f1b0, ObjectRefHandle, ObjectRefHandlePtr: from skyrim_shared/conditions/ConditionFunctions_3398d0.h, labelled there/n#pragma once
 
 #include "ConditionFunctions_3398d0.h"
 #include "../../skyrim/ai/Unlock725300.h"

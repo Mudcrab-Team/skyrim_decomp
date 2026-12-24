@@ -67,7 +67,7 @@ struct CircleIntersections
 class Owner11fc6c0
 {
 public:
-    // Finds where the segment meets the flat circle, sorts the crossings by their place along the segment and returns
+    // Finds where the segment meets the flat circle, classifies the crossings by their place along the segment and returns
     // whether one of them lies on it.
     static bool Function11fc6c0(const FlatCircle& a_circle, const CircleSegment& a_segment, CircleIntersections& a_hits);  // compared: 0x11fc6c0
 

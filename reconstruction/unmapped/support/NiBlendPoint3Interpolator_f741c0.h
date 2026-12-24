@@ -7,8 +7,9 @@
 // BlendValues, updateTime, Update, a_time, a_target, a_value, interpolator, normalizedWeight, flags, arraySize, items, value, valid, x, y, z: GUESS(low); names not declared by the file named in the .cpp
 // g_blendInvalidTime: GUESS(low); as unmapped/support/NiBlendAccumTransformInterpolator_f6b080.h names it
 // unk00, unk08, unk10, unk1A, unk1C, unk28: GUESS(low)
-// a, b, c, child, entry, i, p, result, result_, sampleTime, t, target, time, totalWeight: GUESS(low) STANDIN; placeholder names
+// a, b, c, child, entry, i, p, result, sampleTime, t, target, time, totalWeight: GUESS(low) STANDIN; placeholder names
 // scale: GUESS(low)
+// IsValidTime_f741c0: GUESS(low)
 #pragma once
 
 #include "../../gamebryo/nimain/NiQuatTransform.h"
@@ -19,6 +20,12 @@ extern const float g_blendInvalidTime;  // address 0x1a52964
 
 struct NiInterpolator_f741c0;
 struct NiObjectNET_f741c0;
+
+// Tells whether the time is a real one.
+inline bool IsValidTime_f741c0(float t)
+{
+    return t != g_blendInvalidTime;
+}
 
 // Partial view of NiPoint3: x, y and z.
 // The engine point with the arithmetic the blend uses.
@@ -141,7 +148,7 @@ struct NiBlendPoint3Interpolator_f741c0
         if (flags & 1) {
             t = items[i].updateTime;
         }
-        bool result_ = t != g_blendInvalidTime; return result_;
+        return IsValidTime_f741c0(t);
     }
     bool BlendValues(float time, NiObjectNET_f741c0 *target, NiPoint3_f741c0 &result);
 

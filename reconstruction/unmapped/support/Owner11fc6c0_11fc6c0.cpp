@@ -8,7 +8,7 @@
 // Recipe: reconstruction/recipes/o2-fpfast.json
 #include "Owner11fc6c0_11fc6c0.h"
 
-// Finds where the segment meets the flat circle, sorts the crossings by their place along the segment and returns
+// Finds where the segment meets the flat circle, classifies the crossings by their place along the segment and returns
 // whether one of them lies on it.
 bool Owner11fc6c0::Function11fc6c0(const FlatCircle& a_circle, const CircleSegment& a_segment, CircleIntersections& a_hits)
 {

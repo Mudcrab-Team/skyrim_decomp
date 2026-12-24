@@ -8,7 +8,7 @@
 // Adapted bodies: Functionffaa40, from src/f4staging/f4blk_141cf0000_4_o2.cpp (0x141cf4ac0) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 #include "FreeFunction_ffaa40.h"
 
-// Makes the directory named by the path, and its parents when they are missing; true when it exists afterwards.
+// Runs the path check on the path, and where it fails on its parent directories first.
 bool Functionffaa40(const char* path)
 {
     char buf[260];
@@ -20,20 +20,15 @@ bool Functionffaa40(const char* path)
     if (Functionec0d80(buf) == 0) {
         return true;
     }
-    std::size_t z = 0;
-    char dir[260];
-    char drive[260];
-    *(std::uint16_t*)dir = (std::uint16_t)z;
-    std::memset(dir + 2, 0, 258);
-    *(std::uint16_t*)drive = (std::uint16_t)z;
-    std::memset(drive + 2, 0, 258);
-    g_imp__splitpath_s17c8d18(buf, drive, sizeof(drive), dir, sizeof(dir), (char*)z, z, (char*)z, z);
+    char dir[260] = "";
+    char drive[260] = "";
+    g_imp__splitpath_s17c8d18(buf, drive, sizeof(drive), dir, sizeof(dir), nullptr, 0, nullptr, 0);
     std::size_t dirLen = std::strlen(dir);
     if (dirLen == 0) {
         return true;
     }
     char parent[260];
-    g_imp__makepath_s17c8d28(parent, sizeof(parent), drive, dir, (const char*)z, (const char*)z);
+    g_imp__makepath_s17c8d28(parent, sizeof(parent), drive, dir, nullptr, nullptr);
     bool r = Functionffaa40(parent);
     if (r) {
         r = Functionec0d80(buf) == 0;

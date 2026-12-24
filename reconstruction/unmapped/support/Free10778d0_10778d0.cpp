@@ -13,7 +13,7 @@ void Free10778d0::Function10778d0(Ragdoll_10778d0* ragdoll)
     for (int index = 0; index < count; ++index)
     {
         int entryIndex = static_cast<int>(ragdoll->indices[index] - 1u);
-        if (!(0 > entryIndex))
+        if (0 <= entryIndex)
         {
             Bone_10778d0* pkBone = ragdoll->entries[entryIndex];
             if (pkBone != 0)

@@ -3,7 +3,7 @@
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Owner11fbe10, Function11fbe10, a_center, a_radius, a_point, a_first, a_second, a_x, a_y: GUESS(low) STANDIN; only what the code uses is declared
 // NiPoint3, z: from gamebryo/nimain/NiPoint3_edbd10.h, labelled there
-// inverse, root, v0: GUESS(low) STANDIN; placeholder names
+// inverse, root, sqrLength: GUESS(low) STANDIN; placeholder names
 // NiPoint2, NiPoint2::x, NiPoint2::y: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as the file named in the .cpp declares them; only what the code uses
 #pragma once
 

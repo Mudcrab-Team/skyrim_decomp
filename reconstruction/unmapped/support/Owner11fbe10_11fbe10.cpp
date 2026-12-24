@@ -14,9 +14,9 @@ bool Owner11fbe10::Function11fbe10(const NiPoint3& a_center, float a_radius, con
 {
     NiPoint2 delta(a_point.x - a_center.x, a_point.y - a_center.y);
     if (delta.x * delta.x + delta.y * delta.y >= a_radius * a_radius) {
-        auto v0 = delta.x * delta.x + delta.y * delta.y;
-        float inverse = 1.0f / v0;
-        float root = sqrtf(v0 - a_radius * a_radius);
+        float sqrLength = delta.x * delta.x + delta.y * delta.y;
+        float inverse = 1.0f / sqrLength;
+        float root = sqrtf(sqrLength - a_radius * a_radius);
         a_first.x = a_center.x;
         a_first.y = a_center.y;
         a_first.z = a_center.z;
