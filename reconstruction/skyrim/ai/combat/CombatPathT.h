@@ -1,6 +1,7 @@
-// Source exposure: mixed (the listing of the pinned image and its run-time type information; CrashLogger PDB names).
+// Source exposure: mixed (the listing of the pinned image and its run-time type information; CrashLogger PDB names; Fallout 4 sibling (f4_decomp) bodies named by the origin check only, not opened).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140870000_8_o2.cpp:945 resembles CombatPathingRequestGeneric::LoadGame (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // BSPathingStreamWrite, PathingStreamSaveGame, BSPathingStreamRead, PathingStreamLoadGame, CombatPathingRequestGeneric, CombatPath, CombatPathRequest, CombatPathRequestGeneric, CombatPathDestination, CombatPathDestinationNone, CombatPathDestinationLocation, CombatPathDestinationRef, CombatPathT, CombatPathBuilderT: EXE_RTTI
 // CombatPathBuilderStandard, CombatPathBuilderOpen: EXE_RTTI
 // state: CRASHLOGGER_PDB(59818@2026.10.24)
