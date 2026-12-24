@@ -38,8 +38,8 @@
 // inflateInit, deflateInit2, level, method, strategy: COMMUNITY(pnggroup/libpng@413ed282, Libpng) OBSERVED; names from this library's calls, types, offsets and values from the functions here
 // inflateInit_, deflateInit2_, strm, ZLIB_VERSION, windowBits, memLevel: GUESS(low); not in the text of libpng
 // z_stream::unk0C, z_stream::unk1C, z_stream::unk28, z_stream::unk4C: GUESS(low); members not used here
-// FILE, jmp_buf, __acrt_iob_func, _setjmp, longjmp, abort, malloc, strtod, pow, strncpy, memcpy, memset, abs, memcmp, strlen, strcmp, strcpy, stderr: OBSERVED; the C runtime's names and interfaces
-// setjmp, a_index, a_buffer, a_value, a_size, a_string, a_end, a_x, a_y, a_destination, a_source, a_count, a_left, a_right: OBSERVED; the C runtime's names and interfaces
+// FILE, jmp_buf, __acrt_iob_func, _setjmp, longjmp, abort, malloc, strtod, pow, strncpy, memcpy, memset, abs, memcmp, strlen, strcmp, strcpy, stderr: GUESS(low); the names and interfaces of the C standard library, as its documentation has them
+// setjmp, a_index, a_buffer, a_value, a_size, a_string, a_end, a_x, a_y, a_destination, a_source, a_count, a_left, a_right: GUESS(low); setjmp's standard name and our parameter names
 // JumpBufferSlot, part, STRING_END: GUESS(low); a part of the runtime's jump buffer, and the zero character by a name
 // data, key, second, size, text: COMMUNITY(pnggroup/libpng@413ed282, Libpng)
 #pragma once

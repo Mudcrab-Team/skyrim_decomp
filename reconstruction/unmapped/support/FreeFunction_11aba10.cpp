@@ -1188,6 +1188,7 @@ void png_write_zTXt(png_structp png_ptr, png_charp key, png_charp text, png_size
    png_write_chunk_start(png_ptr, (png_bytep)png_zTXt, (png_uint_32)
       (key_len+text_len+2));
    /* write key */
+   // NOTE: original upstream quirk (R36): writes the uncorrected key with the corrected length
    png_write_chunk_data(png_ptr, (png_bytep)key, key_len + 1);
    buf[0] = (png_byte)compression;
    /* write compression */
