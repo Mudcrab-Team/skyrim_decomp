@@ -333,7 +333,7 @@ void _SwizzleScanline( void* pDestination, std::size_t outSize, const void* pSou
 
 // Reads one row of any format into float vectors.
 // NOTE: original's copy is older than 8fe9c87 and the body differs from that revision: it bounds each loop by size rather than by
-// the last whole value, lacks several of the format cases, reads R1 from the low bit up and XR bias pictures as plain UDecN4.
+// the last whole value, lacks several of the format cases, reads R1 from the low bit up and XR bias pictures as plain UDecN4, and keeps its scale tables writable.
 bool _LoadScanline( XMVECTOR* pDestination, std::size_t count,
                     const void* pSource, std::size_t size, DXGI_FORMAT format )
 {

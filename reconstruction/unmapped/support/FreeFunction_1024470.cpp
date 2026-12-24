@@ -247,6 +247,7 @@ HRESULT GetMetadataFromTGAMemory( LPCVOID pSource, std::size_t size, TexMetadata
 }
 
 // Reads size and format from a TGA file on disk.
+// NOTE: original has one branch only of what 8fe9c87 chooses by Windows version.
 HRESULT GetMetadataFromTGAFile( LPCWSTR szFile, TexMetadata& metadata )
 {
     if ( !szFile )

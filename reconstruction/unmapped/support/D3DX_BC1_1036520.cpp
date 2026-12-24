@@ -1,6 +1,6 @@
 // Source exposure: mixed (community library source: DirectXTex at 8fe9c87, MIT, also through HDRColorA.h, labelled there; momusdigital/f4_decomp@ac7151ed read to find the library revision; DirectXTex at 6157187 (Ms-PL) read to see what the game's copy lacks; the pinned image listing).
 // SPDX-License-Identifier: MIT (DirectXTex, Copyright (c) Microsoft Corporation; full text: licenses/DirectXTex.txt)
-// Code origin: adapted from DirectXTex/BC.cpp; EncodeBC1 and OptimizeRGB, file-local upstream, are given external linkage; debug checks are left out.
+// Code origin: adapted from DirectXTex/BC.cpp; EncodeBC1 and OptimizeRGB, file-local upstream, are given external linkage; debug checks are left out, and COLOR_WEIGHTS is taken as not defined.
 // Recipe: reconstruction/recipes/o2-fpfast-noeh.json
 // Adapted bodies: DirectX::EncodeBC1, OptimizeRGB, Encode565, Decode565, DirectXTex/BC.cpp at 8fe9c87, MIT
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141d50000_8_f2.cpp:300 holds the same library text as Decode565, Encode565, EncodeBC1; the text here is from DirectXTex

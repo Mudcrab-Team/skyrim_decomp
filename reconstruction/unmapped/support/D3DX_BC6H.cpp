@@ -251,6 +251,8 @@ inline bool D3DX_BC6H::EndPointsFit(const EncodeParams* pEP, const INTEndPntPair
 
 // Fills the palette between two quantized end points.
 // NOTE: not compared here; it stands in view for the functions that call it.
+// NOTE: original adds BC67_WEIGHT_ROUND as an unsigned number, so the sum is unsigned when it is shifted; 8fe9c87 adds
+// it as a signed one.
 inline void D3DX_BC6H::GeneratePaletteQuantized(const EncodeParams* pEP, const INTEndPntPair& endPts, INTColor aPalette[]) const
 {
     const std::size_t uIndexPrec = ms_aInfo[pEP->uMode].uIndexPrec;
@@ -619,6 +621,8 @@ void D3DX_BC6H::Refine(EncodeParams* pEP)
 }
 
 // Fills the palette between two unquantized end points.
+// NOTE: original adds BC67_WEIGHT_ROUND as an unsigned number, so the sum is unsigned when it is shifted; 8fe9c87 adds
+// it as a signed one.
 inline void D3DX_BC6H::GeneratePaletteUnquantized(const EncodeParams* pEP, std::size_t uRegion, INTColor aPalette[])
 {
     const INTEndPntPair& endPts = pEP->aUnqEndPts[pEP->uShape][uRegion];
@@ -671,6 +675,7 @@ float D3DX_BC6H::MapColors(const EncodeParams* pEP, std::size_t uRegion, std::si
 }
 
 // Finds end points for the current shape and estimates their error.
+// NOTE: original's one-pixel case goes through a colour of its own, taken for both end points.
 float D3DX_BC6H::RoughMSE(EncodeParams* pEP) const
 {
     INTEndPntPair* aEndPts = pEP->aUnqEndPts[pEP->uShape];
@@ -728,6 +733,8 @@ float D3DX_BC6H::RoughMSE(EncodeParams* pEP) const
 }
 
 // Unpacks the block into 16 colours.
+// NOTE: original adds BC67_WEIGHT_ROUND as an unsigned number, so the sum is unsigned when it is shifted; 8fe9c87 adds
+// it as a signed one.
 void D3DX_BC6H::Decode(bool bSigned, HDRColorA* pOut) const
 {
     std::size_t uStartBit = 0;
