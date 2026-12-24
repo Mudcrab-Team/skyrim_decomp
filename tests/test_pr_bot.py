@@ -3047,16 +3047,39 @@ class SplitVerdictTests(unittest.TestCase):
         self.assertEqual(pr_bot.twin_text(a), pr_bot.twin_text(a.replace('1f95e0', '1f6230')))
         for other in ('40 bytes', '0x10000', 'A::f'):
             self.assertNotEqual(pr_bot.twin_text(a), pr_bot.twin_text(a.replace(other, '0x20000')))
+        for one, two in (('Get_added()', 'Get_faded()'), ('Log("//", 0x12345);', 'Log("//", 0x54321);')):
+            self.assertNotEqual(pr_bot.twin_text(one), pr_bot.twin_text(two))
 
     def test_a_group_is_split_only_by_a_refusal_the_text_decides(self):
         self.assertEqual(self.split, [([0x10, 0x20], [0x30, 0x50])])
         rows = pr_bot.review_rows(self.text)
         self.assertEqual(pr_bot.split_verdicts(rows, [[0x10, 0x20], [0x30, 0x50], [0x10, 0x40]], 40), [])
         self.assertEqual(len(pr_bot.split_verdicts(rows, [[0x10, 0x30], [0x20, 0x50]], 3)), 1)
+        self.assertEqual(pr_bot.split_verdicts(rows, [list(self.ROWS)], 2), [([0x10, 0x20], [0x30])])
 
-    def test_one_verdict_for_the_pair_holds_for_the_group_and_no_other_refusal_is_lifted(self):
+    def test_a_refusal_is_lifted_only_by_that_functions_own_second_answer(self):
         yes = self.answer({0x10: ('approve', 'none'), 0x30: ('approve', 'none')})
-        self.assertEqual(self.verdicts(pr_bot.settle_split(self.text, self.split, yes)), {0x10, 0x20, 0x30, 0x50})
+        self.assertEqual(self.verdicts(pr_bot.settle_split(self.text, self.split, yes)), {0x10, 0x20, 0x30})
+        mixed = self.answer({0x10: ('approve', 'none'), 0x30: ('reject', 'hygiene'), 0x50: ('approve', 'none')})
+        self.assertEqual(self.verdicts(pr_bot.settle_split(self.text, self.split, mixed)), {0x10, 0x20, 0x50})
+
+    def test_the_second_look_shows_the_reason_of_every_refusal(self):
+        rows = pr_bot.review_rows(self.text)
+        rows[0x50]['why'] = 'names the wrong function'
+        note = pr_bot.split_note(rows, self.split)
+        self.assertIn('0x30 was refused: "because"', note)
+        self.assertIn('0x50 was refused: "names the wrong function"', note)
+
+    def test_only_units_with_one_function_are_compared(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            bot = pr_bot.Bot(root=ROOT, work=Path(tmp))
+            units = {f'reconstruction/U{n}.cpp': rvas for n, rvas in enumerate(([0x10], [0x20], [0x30, 0x40]))}
+            for name in units:
+                (bot.tree / name).parent.mkdir(parents=True, exist_ok=True)
+                (bot.tree / name).write_text('int f();\n')
+            self.assertEqual(bot.same_text(units, [0x10, 0x20, 0x30, 0x40]), [[0x10, 0x20]])
+
+    def test_a_new_refusal_of_the_approved_one_holds_for_the_others_like_it(self):
         no = self.answer({0x10: ('reject', 'plausibility'), 0x30: ('reject', 'plausibility')})
         settled = pr_bot.settle_split(self.text, self.split, no)
         self.assertEqual(self.verdicts(settled), set())
@@ -3074,6 +3097,8 @@ class SplitVerdictTests(unittest.TestCase):
     def test_a_leak_found_by_the_second_look_blocks_the_pr(self):
         found = self.answer({0x10: ('approve', 'none'), 0x30: ('approve', 'none')}, leak='yes', leak_evidence=['host-path'])
         self.assertEqual(pr_bot.parse_review(pr_bot.settle_split(self.text, self.split, found), [])[0], 'yes')
+        odd = self.answer({0x10: ('approve', 'none')}, leak='Yes', leak_evidence=['host-path'])
+        self.assertEqual(pr_bot.parse_review(pr_bot.settle_split(self.text, self.split, odd), [])[0], 'unreadable')
 
 
 class NewFunctionsTest(unittest.TestCase):
