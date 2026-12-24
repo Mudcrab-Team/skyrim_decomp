@@ -99,6 +99,13 @@ class FallbackTests(unittest.TestCase):
         self.assertEqual(pr_bot.REVIEW_CHUNK_WORKERS, 6)
         self.assertEqual(self.bot.config['review_workers'], 6)
 
+    def test_the_operator_can_choose_the_functions_per_review(self):
+        for value, size in (('120', 120), (' 1 ', 1), ('0', 40), ('-5', 40), ('many', 40), ('', 40), (None, 40)):
+            with self.subTest(value=value):
+                self.assertEqual(pr_bot.review_chunk_size(value), size)
+        with mock.patch.dict('os.environ', SR_REVIEW_CHUNK='120'):
+            self.assertEqual(pr_bot.Bot(root=ROOT, work=self.dir / 'w2').config['review_chunk'], 120)
+
     def test_a_missing_codex_binary_falls_back(self):
         self.codex = (FileNotFoundError('codex'), b'', b'')
         self.assertEqual(self.bot.run_model('p', self.out), VERDICT)

@@ -162,6 +162,12 @@ SERVER_BUSY = re.compile(r'overloaded|too many requests|\b(?:429|503|529)\b', re
 CODEX_STDERR_TAIL = 5  # closing stderr lines searched for an account failure when codex printed no ERROR line
 
 
+def review_chunk_size(value):
+    """Functions per review call from `SR_REVIEW_CHUNK`; anything but a number from 1 up means the default."""
+    text = str(value or '').strip()
+    return int(text) if text.isascii() and text.isdigit() and int(text) else REVIEW_CHUNK_FUNCTIONS
+
+
 def claude_failure(result, failure):
     """Why a Claude call failed, in the CLI's own words: its reported error, else its last output line."""
     if failure:
@@ -3052,7 +3058,8 @@ class Bot:
         self.notice_audited = set()  # (PR, head) whose live sticky was compared with its saved state this run
         self.notice_retry = {}  # (PR, head) -> when a sticky that could not be read or put back is tried again
         self.active_claim = None  # per scratch slot, also visible to its compare and CI threads
-        self.config = {**dict(model_timeout=3000, review_effort='high', review_chunk=REVIEW_CHUNK_FUNCTIONS,
+        self.config = {**dict(model_timeout=3000, review_effort='high',
+                            review_chunk=review_chunk_size(os.environ.get('SR_REVIEW_CHUNK')),
                             review_backend=review_backend_name(os.environ.get('SR_REVIEW_BACKEND')),
                             review_model=os.environ.get('SR_REVIEW_MODEL', '').strip(),
                             require_self_review=os.environ.get('SR_REQUIRE_SELF_REVIEW', '1') != '0',
