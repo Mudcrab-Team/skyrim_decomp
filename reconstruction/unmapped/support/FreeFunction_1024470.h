@@ -3,7 +3,7 @@
 // Code origin: adapted from DirectXTex/DirectXTex.h and DirectXTexTGA.cpp.
 // Labels: v2
 // DirectX, GetMetadataFromTGAMemory, GetMetadataFromTGAFile, LoadFromTGAMemory, SaveToTGAMemory, _EncodeTGAHeader, _DecodeTGAHeader, _UncompressPixels, _CopyPixels, CONVERSION_FLAGS: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT)
-// _Copy24bppScanline: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT); main has it as Function1025650, a placeholder; the library's text stands here because SaveToTGAMemory matches only with the body in view
+// _Copy24bppScanline: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT); main has it as Function1025650, a placeholder; the library's text stands here, with two loop bounds and no size test as in the original, because SaveToTGAMemory matches only with the body in view
 // TGAImageType, TGADescriptorFlags, TGA_HEADER, bIDLength, bColorMapType, bImageType, wColorMapFirst, wColorMapLength, bColorMapSize, wXOrigin, wYOrigin, wWidth, wHeight, bBitsPerPixel, bDescriptor: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT)
 // pSource, metadata, convFlags, size, image, header, szFile, blob: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT)
 // bytesRead, count, dPtr, endPtr, fileInfo, fileSize, hr, inSize, mdata, offset, outSize, pDestination, pHeader, pPixels, remaining, t, tga_header, y: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT); locals and parameters as upstream names them

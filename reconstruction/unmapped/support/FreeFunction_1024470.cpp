@@ -1,6 +1,6 @@
 // Source exposure: mixed (community library source: DirectXTex at 8fe9c87, MIT, also through ScratchImage.h and FreeFunction_102be80.h, labelled there; momusdigital/f4_decomp@ac7151ed read to find the library revision; DirectXTex at 6157187 (Ms-PL) read to see what the game's copy lacks; the pinned image listing).
 // SPDX-License-Identifier: MIT (DirectXTex, Copyright (c) Microsoft Corporation; full text: licenses/DirectXTex.txt)
-// Code origin: adapted from DirectXTex/DirectXTexTGA.cpp; debug checks are left out.
+// Code origin: adapted from DirectXTex/DirectXTexTGA.cpp; debug checks are left out. _Copy24bppScanline has no size test and two other loop bounds than 8fe9c87, as the original has them (see its NOTE).
 // Recipe: reconstruction/recipes/o2-fpfast.json
 // Adapted bodies: GetMetadataFromTGAMemory, GetMetadataFromTGAFile, LoadFromTGAMemory, SaveToTGAMemory, _EncodeTGAHeader, _DecodeTGAHeader, _Copy24bppScanline, DirectXTex/DirectXTexTGA.cpp at 8fe9c87, MIT
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141d30000_b_o2.cpp:199 holds the same library text as _DecodeTGAHeader, LoadFromTGAMemory; the text here is from DirectXTex
@@ -219,7 +219,8 @@ inline static void _Copy24bppScanline( LPVOID pDestination, std::size_t outSize,
 
     const std::uint8_t* endPtr = dPtr + outSize;
 
-    // NOTE: original has the looser bounds of the Ms-PL revision 6157187 in this loop: count < inSize and dPtr+2, where 8fe9c87 has inSize - 3 and dPtr+3
+    // NOTE: original has no size test and looser bounds than 8fe9c87: count < inSize where that has inSize - 3, and dPtr+2 where it has dPtr+3.
+    // These two bounds are the original's; revision 6157187 (Ms-PL), read to date the game's copy, has the same.
     for( std::size_t count = 0; count < inSize; count += 4 )
     {
         std::uint32_t t = *(sPtr++);
