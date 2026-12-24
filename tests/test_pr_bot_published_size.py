@@ -240,7 +240,8 @@ class CompareOnHostTest(replay.Replay):
 
     def test_the_attempt_sees_the_funclet_targets(self):
         def funclets(_blob, _rva, refs, _names, img=None):
-            refs[0x1ff0] = {'target_rva': 0x1ff0, 'in_funclet': True}
+            if img is not None:  # not build_pack's call, only the funclet step's
+                refs[0x1ff0] = {'target_rva': 0x1ff0, 'in_funclet': True}
 
         with mock.patch('contrib.add_funclet_references', funclets):
             _results, seen = self.compare()
