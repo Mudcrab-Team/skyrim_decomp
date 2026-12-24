@@ -4,6 +4,7 @@ import io
 import json
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -1018,6 +1019,70 @@ class PoolTests(WorkDir):
         self.assertEqual(pr_bot.poll(bot, 0, workers=2, sleep=lambda s: None, rounds=1), 0)
         self.assertEqual(len(set(trees)), 2)
         self.assertEqual({t.name for t in trees}, {'tree', 'tree-1'})
+
+    def one_at_a_time(self, prs, state=None, at_once=1, rounds=1, attempt=None):
+        """The PRs a poll with `at_once` runs, in order; `state` ({number: {key: value}}) is saved first."""
+        taken = []
+        bot = self.pool_bot(lambda *a: prs, lambda pr, tree: taken.append(pr['number']))
+        if attempt:
+            bot.attempt = lambda pr, now=None: (taken.append(pr['number']), attempt(pr))[1]
+        for pr in prs:
+            saved = pr_bot.State(bot.work / 'state', pr['number'], pr['headRefOid'])
+            for key, value in (state or {}).get(pr['number'], {}).items():
+                saved.set(key, value)
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err), contextlib.redirect_stdout(io.StringIO()):
+            pr_bot.poll(bot, 0, workers=at_once, at_once=at_once, sleep=lambda s: time.sleep(0.2), rounds=rounds)
+        return taken, err.getvalue()
+
+    def test_one_pr_at_a_time_also_across_the_conflict_lane(self):
+        prs = self.prs(1, 2)
+        prs[1]['mergeable'] = 'CONFLICTING'
+        self.assertEqual(self.one_at_a_time(prs)[0], [1])
+        self.assertEqual(sorted(self.one_at_a_time(prs, at_once=2)[0]), [1, 2])
+
+    def test_a_pr_that_ends_unfinished_lets_the_next_one_go_first(self):
+        self.assertEqual(self.one_at_a_time(self.prs(1, 2), rounds=2)[0], [1, 2])
+
+    def test_a_fault_is_retried_before_any_other_pr_starts(self):
+        fault = dict(signature='HostFailure: x', count=1, next=0, posted=False)
+        taken, err = self.one_at_a_time(self.prs(1, 2, 3), {2: {'failure': fault}}, at_once=2)
+        self.assertEqual(taken, [2])
+        self.assertIn('PR #2 failed: HostFailure: x; no other PR starts', err)
+
+    def test_a_fault_that_is_backing_off_or_blocked_starts_nothing(self):
+        later = dict(signature='HostFailure: x', count=9, next=2 ** 40, posted=True)
+        self.assertEqual(self.one_at_a_time(self.prs(1, 2), {2: {'failure': later}})[0], [])
+        block = dict(bot_error=dict(signature='KeyError: x', count=3, code='unknown'), blocked='bot-error')
+        with mock.patch.object(self.PoolBot, 'bot_error_blocked', lambda bot, pr: pr['number'] == 2, create=True):
+            self.assertEqual(self.one_at_a_time(self.prs(1, 2), {2: block})[0], [])
+
+    def test_what_is_not_this_bots_open_fault_holds_nothing(self):
+        fault = dict(signature='HostFailure: x', count=9, next=2 ** 40, posted=True)
+        for name, saved in (('author', dict(failure=fault, summary=dict(blocked='self-review'))),
+                            ('done', dict(failure=fault, done=True, merged=True))):
+            with self.subTest(name):
+                self.assertEqual(self.one_at_a_time(self.prs(1, 2), {1: saved})[0], [2])
+        prs = self.prs(1, 2)
+        prs[0]['assignees'] = [{'login': 'other-maintainer'}]
+        with mock.patch.object(self.PoolBot, 'maintainers', frozenset({'other-maintainer'}), create=True):
+            bot = self.pool_bot(lambda *a: prs, None)
+            bot.maintainers = {'other-maintainer'}
+            pr_bot.State(bot.work / 'state', 1, prs[0]['headRefOid']).set('failure', fault)
+            self.assertEqual(pr_bot.open_work(bot, prs, bot.work / 'state', {}, None, time.time()), ({}, set()))
+        self.assertIsNone(pr_bot.on_fault({'bot_error': {'signature': 'peer'}}))
+
+    def test_a_wait_for_an_outside_job_holds_the_next_pr_for_an_hour(self):
+        for age, expected in ((60, []), (pr_bot.AT_ONCE_WAIT + 60, [2])):
+            wait = dict(signature='Waiting: hash run', count=9, next=2 ** 40, posted=False, waiting=True,
+                        since=time.time() - age)
+            with self.subTest(age=age):
+                shutil.rmtree(self.work, ignore_errors=True)
+                self.assertEqual(self.one_at_a_time(self.prs(1, 2), {1: {'failure': wait}})[0], expected)
+
+    def test_prs_at_once_defaults_to_one_and_stops_at_the_pool_size(self):
+        got = [pr_bot.prs_at_once({'SR_PRS_AT_ONCE': v}) for v in ('', 'x', '0', '2', '99')]
+        self.assertEqual(got, [1, 1, 1, 2, pr_bot.POOL_SIZE])
 
     def test_the_operators_own_prs_are_left_to_another_bot_by_default(self):
         prs = self.prs(1, 2)

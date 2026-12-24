@@ -19,7 +19,8 @@ collaborators; otherwise leave it unset. Its logins are added to GitHub's list a
 Run one bot process per GitHub login. The bot self-assigns when it starts work on a PR.
 For manual work, self-assign in GitHub before writing to the PR.
 Only a maintainer assignment counts, and each bot skips PRs held by another maintainer.
-The default cap is 10 open claims per operator. Set `SR_PR_CLAIM_LIMIT` to change it. The bot returns the
+The bot takes one PR at a time ([service setup](pr-bot-service.md)). Separately, an operator holds at most 10 open
+claims, those assigned by hand included. Set `SR_PR_CLAIM_LIMIT` to change that ceiling. The bot returns the
 claim of a PR that only waits on its author, so the cap counts PRs that need work.
 Fix deadline: each poll, `close_overdue_prs` looks at every PR whose current head waits on its author with positive
 evidence of something to fix:
