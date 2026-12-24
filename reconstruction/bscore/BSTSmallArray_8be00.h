@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; the pinned image listing).
+// Source exposure: mixed (community headers; the f4_decomp sibling; the pinned image listing).
 // Code origin: the array template adapted from the merged reconstruction/bscore/BSTSmallArray_cd27f0.h, with constructors added; the static object is original, from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSTSmallArray, BSTSmallArrayHeapAllocator, BSTArrayBase_8be00, capacity, local, heap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
