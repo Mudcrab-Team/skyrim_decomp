@@ -20,7 +20,8 @@ using namespace PackedVector;
 namespace
 {
 // Turns one colour block into 16 colours; when the first end colour is not above the second, the fourth entry is transparent.
-// NOTE: original BC2 and BC3 decoding applies this rule too.
+// NOTE: original BC2 and BC3 decoding applies this rule too, where 8fe9c87 passes false for them and skips it; so the
+// function has no parameter for that here, and 0x1033df0 and 0x1034120 match with the rule in.
 inline static void DecodeBC1( XMVECTOR *pColor, const D3DX_BC1 *pBC )
 {
     static_assert( sizeof(D3DX_BC1) == 8, "D3DX_BC1 should be 8 bytes" );

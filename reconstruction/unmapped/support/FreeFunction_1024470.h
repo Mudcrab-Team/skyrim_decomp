@@ -4,6 +4,7 @@
 // Labels: v2
 // DirectX, GetMetadataFromTGAMemory, GetMetadataFromTGAFile, LoadFromTGAMemory, SaveToTGAMemory, _EncodeTGAHeader, _DecodeTGAHeader, _UncompressPixels, _CopyPixels, CONVERSION_FLAGS: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT)
 // _Copy24bppScanline: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT); main has it as Function1025650, a placeholder; the library's text stands here, with two loop bounds and no size test as in the original, because SaveToTGAMemory matches only with the body in view
+// TGA_NO_IMAGE, TGA_COLOR_MAPPED, TGA_TRUECOLOR, TGA_BLACK_AND_WHITE, TGA_COLOR_MAPPED_RLE, TGA_TRUECOLOR_RLE, TGA_BLACK_AND_WHITE_RLE, TGA_FLAGS_INVERTX, TGA_FLAGS_INVERTY, TGA_FLAGS_INTERLEAVED_2WAY, TGA_FLAGS_INTERLEAVED_4WAY: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT)
 // TGAImageType, TGADescriptorFlags, TGA_HEADER, bIDLength, bColorMapType, bImageType, wColorMapFirst, wColorMapLength, bColorMapSize, wXOrigin, wYOrigin, wWidth, wHeight, bBitsPerPixel, bDescriptor: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT)
 // pSource, metadata, convFlags, size, image, header, szFile, blob: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT)
 // bytesRead, count, dPtr, endPtr, fileInfo, fileSize, hr, inSize, mdata, offset, outSize, pDestination, pHeader, pPixels, remaining, t, tga_header, y: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT); locals and parameters as upstream names them

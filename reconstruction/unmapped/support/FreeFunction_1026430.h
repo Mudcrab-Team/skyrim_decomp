@@ -116,10 +116,10 @@ struct ComPtr
 namespace DirectX
 {
 // Returns the one factory of the library; main has the function under a placeholder name.
-IWICImagingFactory* _GetWIC();
-HRESULT _DecodeMetadata(std::uint32_t flags, IWICBitmapDecoder* decoder, IWICBitmapFrameDecode* frame, TexMetadata& metadata, WICPixelFormatGUID* pConvert);
-HRESULT _DecodeSingleFrame(std::uint32_t flags, const TexMetadata& metadata, const WICPixelFormatGUID& convertGUID, IWICBitmapFrameDecode* frame, ScratchImage& image);
-HRESULT _DecodeMultiframe(std::uint32_t flags, const TexMetadata& metadata, IWICBitmapDecoder* decoder, ScratchImage& image);
+IWICImagingFactory* _GetWIC();  // declared only
+HRESULT _DecodeMetadata(std::uint32_t flags, IWICBitmapDecoder* decoder, IWICBitmapFrameDecode* frame, TexMetadata& metadata, WICPixelFormatGUID* pConvert);  // declared only
+HRESULT _DecodeSingleFrame(std::uint32_t flags, const TexMetadata& metadata, const WICPixelFormatGUID& convertGUID, IWICBitmapFrameDecode* frame, ScratchImage& image);  // declared only
+HRESULT _DecodeMultiframe(std::uint32_t flags, const TexMetadata& metadata, IWICBitmapDecoder* decoder, ScratchImage& image);  // declared only
 
 HRESULT LoadFromWICMemory(LPCVOID pSource, std::size_t size, std::uint32_t flags, TexMetadata* metadata, ScratchImage& image);  // compared: 0x1026430
 HRESULT LoadFromWICFile(LPCWSTR szFile, std::uint32_t flags, TexMetadata* metadata, ScratchImage& image);  // compared: 0x1026640

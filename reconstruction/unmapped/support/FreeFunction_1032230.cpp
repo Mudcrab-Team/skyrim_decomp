@@ -43,7 +43,7 @@ bool _CalculateMipLevels3D( std::size_t width, std::size_t height, std::size_t d
 {
     if ( mipLevels > 1 )
     {
-        // NOTE: original takes levels only for sides that are powers of two; 8fe9c87 has dropped the test
+        // NOTE: original takes levels only for sides that are powers of two, asked for or counted; 8fe9c87 has dropped both tests
         if ( !ispow2(width) || !ispow2(height) || !ispow2(depth) )
             return false;
 

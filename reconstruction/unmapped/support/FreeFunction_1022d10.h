@@ -10,7 +10,7 @@
 // DDS_SURFACE_FLAGS_TEXTURE, DDS_SURFACE_FLAGS_MIPMAP, DDS_SURFACE_FLAGS_CUBEMAP, DDS_CUBEMAP_POSITIVEX, DDS_CUBEMAP_NEGATIVEX, DDS_CUBEMAP_POSITIVEY, DDS_CUBEMAP_NEGATIVEY, DDS_CUBEMAP_POSITIVEZ, DDS_CUBEMAP_NEGATIVEZ, DDS_CUBEMAP, DDS_FLAGS_VOLUME, DDS_CUBEMAP_ALLFACES: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT)
 // DDSPF_A1R5G5B5, DDSPF_A8, DDSPF_A8B8G8R8, DDSPF_A8L8, DDSPF_A8R8G8B8, DDSPF_BC4_SNORM, DDSPF_BC4_UNORM, DDSPF_BC5_SNORM, DDSPF_BC5_UNORM, DDSPF_DX10, DDSPF_DXT1, DDSPF_DXT3, DDSPF_DXT5, DDSPF_G16R16, DDSPF_G8R8_G8B8, DDSPF_L16, DDSPF_L8, DDSPF_R5G6B5, DDSPF_R8G8_B8G8, DDSPF_X8R8G8B8: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT)
 // metadata, pSource, pDestination, size, flags, maxsize, required: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT)
-// MAP_ENTRIES: GUESS(low); the number of entries in the legacy table as the game has it; the table at 8fe9c87 has 47
+// MAP_ENTRIES: GUESS(low); the number of entries in the legacy table as the game has it; the table at 8fe9c87 has 46
 // ch0, ch1, ch2, ch3: GUESS(low)
 // MAP_SIZE, cflags, d3d10ext, dwMagicNumber, entry, ext, header, index, pHeader: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT); locals and parameters as upstream names them
 // IsCompressed, miscFlags, dimension, mipLevels, height, width, depth, ComputePitch, DXGI_FORMAT, TexMetadata: from unmapped/support/ScratchImage.h, labelled there

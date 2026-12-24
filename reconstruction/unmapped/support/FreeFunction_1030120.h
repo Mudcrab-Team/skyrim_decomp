@@ -63,7 +63,7 @@ extern const float g_SRGBDecodeTable[256];  // declared only
 extern const float g_SRGBEncodeTable[256];  // declared only
 
 // Orders two rows by format; main has the function under a placeholder name.
-int _ConvertCompare(void* context, const void* ptr1, const void* ptr2);
+int _ConvertCompare(void* context, const void* ptr1, const void* ptr2);  // declared only
 
 void _ConvertScanline(XMVECTOR* pBuffer, std::size_t count, DXGI_FORMAT outFormat, DXGI_FORMAT inFormat, std::uint32_t flags);  // compared: 0x1030120
 }  // namespace DirectX
