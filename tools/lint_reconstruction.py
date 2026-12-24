@@ -772,11 +772,16 @@ def spdx_problems(name, header):
     accepted = {SPDX_MIT, *(line for line, _path, _copyright in MIT_LIBRARIES.values())}
     problems = [f'{name}: write the MIT notice as "// {expected_mit_line(line)}"' for line in lines
                 if line.startswith('SPDX-License-Identifier: MIT') and line not in accepted]
-    for exact, _path, _copyright in OTHER_LIBRARIES.values():
-        word = exact.split(' (')[0]  # "SPDX-License-Identifier: <licence>"
-        problems += [f'{name}: write the library notice as "// {exact}"' for line in lines
-                     if line.casefold().startswith(word.casefold()) and line != exact]
-    if any('CC0' in line and line != SPDX_CC0 for line in lines):
+    library_lines = [exact for exact, _path, _copyright in OTHER_LIBRARIES.values()]
+    for line in lines:
+        if line in library_lines or line == SPDX_CC0:
+            continue
+        # Several libraries may share a licence word: "SPDX-License-Identifier: <licence>".
+        same = [exact for exact in library_lines if line.casefold().startswith(exact.split(' (')[0].casefold())]
+        if same:
+            named = expected_mit_line(line)
+            problems.append(f'{name}: write the library notice as "// {named if named in same else same[0]}"')
+    if any('CC0' in line and line != SPDX_CC0 and line not in library_lines for line in lines):
         problems.append(f'{name}: write the dedication as "// {SPDX_CC0}"')
     if SPDX_CC0 in lines and any(line != SPDX_CC0 for line in lines):
         problems.append(f'{name}: a unit with an MIT, GPL or library notice keeps that licence; drop "// {SPDX_CC0}"')

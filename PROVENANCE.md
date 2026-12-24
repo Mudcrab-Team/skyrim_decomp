@@ -34,7 +34,7 @@ for reuse (names, declarations and code in reconstructions; `docs/authorizations
 project is now CC0 1.0 (labels carry `CC0-1.0`; the earlier pin's historic `no-licence` token stays valid) and its README tags some names as from an Xbox 360 development-build
 PDB and from Havok/Gamebryo source. Label what is taken `SIBLING(...)`, cite a reused body in the
 unit header, and do not vendor its tree or website assets wholesale. Apart from that decision, do
-not import leaked/proprietary symbols or middleware source, and never obtain them yourself. The
+not import leaked/proprietary symbols or proprietary middleware source, and never obtain them yourself. The
 presence of a type in an external archive is not proof of its provenance.
 `momusdigital/f3_decomp` at `f5bac1b5` (Fallout 3, CC0-1.0) is allowed the same way, labelled
 `SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)`; a reused body is declared as an adapted body
@@ -76,7 +76,9 @@ label. Each file that holds it carries that library's exact one-line SPDX notice
 | `open-source-parsers/jsoncpp` | `d84702c9036505d0906b2f3d222ce5498ec65bc6` (`1.6.5`) | MIT, Copyright (c) 2007-2010 Baptiste Lepilleur. Upstream offers public domain or MIT; this project uses the MIT option. | `licenses/jsoncpp.txt` |
 | `nothings/stb` | `21866938dc8288aec83f31bb02e655a0d3847cd7` | MIT, Copyright (c) 2017 Sean Barrett. Upstream offers MIT or public domain; this project uses the MIT option. | `licenses/stb.txt` |
 
-Three more libraries found in the target have a licence other than MIT. The same rules apply, each with its own line:
+Three more libraries have a licence other than MIT. The same rules apply, each with its own line. What points to them,
+and to JsonCpp, in the image: zlib's version string; source paths of LibTomCrypt; class names with `LZ4Compression`, and
+the frame number and hash primes of LZ4 and xxHash (#4243); `Json::` texts and class names of JsonCpp (#3876).
 
 - zlib: label `COMMUNITY(madler/zlib@<rev>, Zlib)`, line
   `// SPDX-License-Identifier: Zlib (altered from zlib 1.2.7, Copyright (C) 1995-2012 Jean-loup Gailly and Mark Adler; full text: licenses/zlib-1.2.7.txt)`
@@ -91,10 +93,11 @@ Three more libraries found in the target have a licence other than MIT. The same
 ### Any other open-source library
 
 No decision is needed to use the source of an open-source library that is in the target, when its licence is
-permissive: MIT, BSD (2 or 3 clauses), ISC, zlib, libpng, Boost, or a public domain dedication (Unlicense, CC0, WTFPL).
+permissive: MIT, BSD (2 or 3 clauses), ISC, zlib, libpng, Boost, WTFPL, or a public domain dedication (Unlicense, CC0).
 A library that is not recorded above needs its record first, in a PR of its own: the pinned revision and licence here,
-the text in `licenses/`, an entry in `SOURCES.md` and `LICENSE`, and a row in `MIT_LIBRARIES` or `OTHER_LIBRARIES` with
-its word in `COMMUNITY_LICENCES` (`tools/lint_reconstruction.py`). Say there what points to the library in the image.
+the text in `licenses/`, an entry in `SOURCES.md` and `LICENSE`, and in
+`tools/lint_reconstruction.py` its word in `COMMUNITY_LICENCES` and a row in `MIT_LIBRARIES`, or for another licence in
+`OTHER_LIBRARIES` and `OTHER_TEXT_SHA256`. Say there what points to the library in the image.
 
 - The label cites the revision that was read. If that revision has another licence text than the recorded one, the
   library needs a new record.

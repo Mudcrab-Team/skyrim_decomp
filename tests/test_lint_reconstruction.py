@@ -836,7 +836,22 @@ class CompactHeaderTests(LintTests):
         (self.root / path).write_text((self.root / path).read_text().replace('Truta', 'X'))
         self.assertTrue(any('is not the complete upstream licence text' in p for p in self.compact(header(line))))
 
+    def test_libraries_may_share_a_licence_word_and_have_cc0(self):
+        def row(library, licence):
+            return f'SPDX-License-Identifier: {licence} ({library}, Someone; full text: licenses/{library}.txt)', f'licenses/{library}.txt', 'Someone'
+
+        added = {'a/firstlib': row('firstlib', 'BSD-2-Clause'), 'b/dedicated': row('dedicated', 'CC0-1.0')}
+        with mock.patch.dict(lint.OTHER_LIBRARIES, added), mock.patch.dict(lint.LIBRARY_NOTICES, added):
+            for line, _path, _copyright in lint.OTHER_LIBRARIES.values():
+                self.assertEqual(lint.spdx_problems('a.h', f'// {line}\n'), [], line)
+            self.assertEqual(lint.spdx_problems('a.h', f'// {lint.SPDX_CC0}\n'), [])
+            first = added['a/firstlib'][0]
+            self.assertEqual(lint.spdx_problems('a.h', '// ' + first.replace('Someone', 'X') + '\n'),
+                             [f'a.h: write the library notice as "// {first}"'])
+
     def test_every_other_library_has_its_text_line_and_label(self):
+        self.assertEqual(set(lint.OTHER_LIBRARIES), {'pnggroup/libpng', 'madler/zlib', 'lz4/lz4', 'libtom/libtomcrypt'})
+        self.assertIn('open-source-parsers/jsoncpp', lint.MIT_LIBRARIES)
         for repo, (line, path, _copyright) in lint.OTHER_LIBRARIES.items():
             self.assertEqual(lint.licence_text_problems(ROOT, path), [], repo)
             self.copy_licence(path)
