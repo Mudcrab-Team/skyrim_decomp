@@ -18,7 +18,9 @@ static inline bool CheckTargetOverride_5d1c10(Effect_5d1c10* effect, CheckTarget
     return false;
 }
 
-// Says whether the effect may be put on the target: a positive one must pass its conditions and the check of its kind, and each refusal is counted.
+// Says whether the effect may be put on the target: a positive one must pass its conditions and the check of its kind. With a
+// counter and a positive amount the call is counted, and counted in a second field as well when a caster other than the player
+// fails the conditions, or when an effect that is not positive has its value at 7C set.
 bool MagicTarget_5d1c10::AddTargetData::CheckAddEffect(CheckTargetArgs_5d1c10& args, float magnitude)
 {
     TESObjectREFR_5d1c10* caster = args.item->GetCaster();

@@ -17,14 +17,6 @@
 
 extern std::uint32_t* g_pointer1_f1f4d0;  // global at 0x331d980
 
-// What the code uses of Bits: f and u.
-union Bits_f1f4d0
-{
-    float f;  // 00
-    std::uint32_t u;  // 00
-};
-static_assert(sizeof(Bits_f1f4d0) == 0x4, "Bits_f1f4d0 size");
-
 // What the code uses of NiPoint3_S: x, y and z.
 struct NiPoint3_S_f1f4d0
 {

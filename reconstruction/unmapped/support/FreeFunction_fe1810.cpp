@@ -1,5 +1,5 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing; the header gamebryo/nimain/NiNode_ee1330.h of this repository, whose names carry their own labels there).
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: Functionfe1810.
 // Recipe: reconstruction/recipes/o2-fpfast-reconstruction.json
 // 0xfe1810 Functionfe1810

@@ -39,6 +39,7 @@ float TESRegionGrassObject_2541c0::GetGenerateChance(const NiPoint3_2541c0& arWo
     float distance = static_cast<float>(pObject->GetDistanceFromWaterLevel());
     float water = cell->GetExteriorWaterHeight();
     float flandheight;
+    // NOTE: original behaviour: the result of this call is not tested before the height is used.
     cell->GetLand()->Function2b04b0(arWorldLoc, flandheight);
     switch (pObject->GetUnderwaterState()) {
     case 0:

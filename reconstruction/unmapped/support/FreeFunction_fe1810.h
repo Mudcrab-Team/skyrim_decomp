@@ -1,5 +1,5 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing; the header gamebryo/nimain/NiNode_ee1330.h of this repository, whose names carry their own labels there).
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: Functionfe1810.
 // BSPSysArrayEmitter_fe1810: STANDIN GUESS(low); partial view of BSPSysArrayEmitter (gamebryo/niparticle/BSPSysArrayEmitter.h), which keeps these two members private and unnamed
 // Functionfe1810, target, mode, unk00, unk28, kModeAtObject, UnitRandom, rand, kRandMax, scale, point, factor: GUESS(low)
