@@ -1,0 +1,71 @@
+// SPDX-License-Identifier: CC0-1.0
+// Source exposure: mixed (community declarations; the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing; placeholder names
+// RaceSexMenu_96bcf0, RaceSexMenu_96bcf0::RefreshPlayerBody, player, holder, manager: STANDIN GUESS(low); the owner is not identified and the body never reads it
+// Player_96bcf0, Player_96bcf0::GetActorBase_69dcd0, Player_96bcf0::DoReset3D_739a40, Player_96bcf0::unk00, Player_96bcf0::animationHolder, g_player_3230778, a_updateWeight: STANDIN GUESS(low)
+// ActorBase_96bcf0, ActorBase_96bcf0::vslot01 to vslot09, ActorBase_96bcf0::AddChange, a_changeFlags, kChangeFlag_96bcf0: STANDIN GUESS(low)
+// AnimationHolder_96bcf0, AnimationHolder_96bcf0::vslot00, AnimationHolder_96bcf0::vslot01, AnimationHolder_96bcf0::GetAnimationGraphManager, a_out: STANDIN GUESS(low)
+// AnimationGraphManager_96bcf0, AnimationGraphManager_96bcf0::VisitGraphs_9723f0, GraphVisitor_96bcf0, GraphPointer_96bcf0, ResetGraph_972150, a_visitor, a_graph: STANDIN GUESS(low)
+// BSTSmartPointer, CountedObject: from bscore/BSTSmartPointer.h, labelled there
+#pragma once
+
+#include <cstddef>
+#include <cstdint>
+
+#include "../../bscore/BSTSmartPointer.h"
+
+struct GraphPointer_96bcf0;
+
+using GraphVisitor_96bcf0 = std::uint32_t (*)(GraphPointer_96bcf0* a_graph);
+
+// Resets one animation graph; the visitor keeps going.
+std::uint32_t ResetGraph_972150(GraphPointer_96bcf0* a_graph);  // compared callee: 0x972150
+
+class AnimationGraphManager_96bcf0 : public CountedObject
+{
+public:
+    void VisitGraphs_9723f0(GraphVisitor_96bcf0 a_visitor);  // compared callee: 0x9723f0
+};
+
+class AnimationHolder_96bcf0
+{
+public:
+    virtual void vslot00();  // 00
+    virtual void vslot01();  // 01
+    virtual bool GetAnimationGraphManager(BSTSmartPointer<AnimationGraphManager_96bcf0>& a_out) const;  // 02
+};
+
+class ActorBase_96bcf0
+{
+public:
+    virtual void vslot00();                            // 00
+    virtual void vslot01();                            // 01
+    virtual void vslot02();                            // 02
+    virtual void vslot03();                            // 03
+    virtual void vslot04();                            // 04
+    virtual void vslot05();                            // 05
+    virtual void vslot06();                            // 06
+    virtual void vslot07();                            // 07
+    virtual void vslot08();                            // 08
+    virtual void vslot09();                            // 09
+    virtual void AddChange(std::uint32_t a_changeFlags);  // 0A
+};
+
+struct Player_96bcf0
+{
+    ActorBase_96bcf0* GetActorBase_69dcd0();         // compared callee: 0x69dcd0
+    void DoReset3D_739a40(bool a_updateWeight);      // compared callee: 0x739a40
+
+    std::uint8_t           unk00[0x38];      // 00
+    AnimationHolder_96bcf0 animationHolder;  // 38
+};
+static_assert(offsetof(Player_96bcf0, animationHolder) == 0x38, "Player_96bcf0::animationHolder offset");
+
+extern Player_96bcf0* g_player_3230778;
+
+constexpr std::uint32_t kChangeFlag_96bcf0 = 0x800;
+
+struct RaceSexMenu_96bcf0
+{
+    void RefreshPlayerBody();  // compared: 0x96bcf0
+};

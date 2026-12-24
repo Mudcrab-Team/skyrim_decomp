@@ -1,0 +1,63 @@
+// SPDX-License-Identifier: CC0-1.0
+// Source exposure: binary-analysis (the pinned image listing only).
+// Code origin: original reconstruction from the pinned image listing; placeholder names.
+// GFxMovieDataDef_d80830, GFxMovieDataDef_d80830::FindEntry, GFxMovieDataDef_d80830::unk00, GFxMovieDataDef_d80830::data, LoadTaskData_d80830, LoadTaskData_d80830::unk000, LoadTaskData_d80830::loadState, LoadTaskData_d80830::unk0D8, LoadTaskData_d80830::lock, LoadTaskData_d80830::unk1A0, LoadTaskData_d80830::entries, LoadTaskData_d80830::kLoadFinished: GUESS(low) STANDIN
+// EntryTable_d80830, EntryTable_d80830::Find_d82a30, EntryTable_d80830::unk00, CriticalSection_d80830, CriticalSection_d80830::unk00, Lock_d80830, Lock_d80830::Lock, Lock_d80830::Unlock, Lock_d80830::section, Locker_d80830, Locker_d80830::Locker_d80830, Locker_d80830::~Locker_d80830, Locker_d80830::lock, a_lock, a_key, a_out, a_flag, a_section, locker, task: GUESS(low) STANDIN
+// EnterCriticalSection, LeaveCriticalSection: Windows API names
+#pragma once
+
+#include <cstdint>
+
+struct CriticalSection_d80830
+{
+    std::uint8_t unk00[0x28];  // 00
+};
+
+extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CriticalSection_d80830* a_section);
+extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CriticalSection_d80830* a_section);
+
+struct Lock_d80830
+{
+    void Lock() { EnterCriticalSection(&section); }
+    void Unlock() { LeaveCriticalSection(&section); }
+
+    CriticalSection_d80830 section;  // 00
+};
+
+// Holds the lock for its scope.
+class Locker_d80830
+{
+public:
+    explicit Locker_d80830(Lock_d80830* a_lock) : lock(a_lock) { lock->Lock(); }
+    ~Locker_d80830() { lock->Unlock(); }
+
+    Lock_d80830* lock;  // 00
+};
+
+struct EntryTable_d80830
+{
+    bool Find_d82a30(const void* a_key, void* a_out, bool a_flag);  // callee, declared only
+
+    std::uint8_t unk00[0x8];  // 00
+};
+
+struct LoadTaskData_d80830
+{
+    static constexpr std::int32_t kLoadFinished = 2;
+
+    std::uint8_t unk000[0xD4];   // 000
+    std::int32_t loadState;      // 0D4
+    std::uint8_t unk0D8[0xA0];   // 0D8
+    Lock_d80830 lock;            // 178
+    std::uint8_t unk1A0[0x38];   // 1A0
+    EntryTable_d80830 entries;   // 1D8
+};
+
+struct GFxMovieDataDef_d80830
+{
+    // Looks an entry up, taking the lock only while loading is still in progress.
+    bool FindEntry(const void* a_key, void* a_out, bool a_flag);  // compared: 0xd80830
+
+    std::uint8_t unk00[0x40];     // 00
+    LoadTaskData_d80830* data;  // 40
+};

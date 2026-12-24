@@ -1,0 +1,71 @@
+// SPDX-License-Identifier: CC0-1.0
+// Source exposure: binary-analysis (the pinned image listing only).
+// Code origin: original reconstruction from the pinned image listing; placeholder names.
+// GASObject_cf8630, GASObject_cf8630::SetProto, GASObject_cf8630::SetMemberRaw, GASObject_cf8630::proto, GASObject_cf8630::unk08, GASObject_cf8630::Slot00, GASObject_cf8630::Slot01, GASObject_cf8630::Slot02, GASObject_cf8630::Slot03, GASObject_cf8630::Slot04, GASObject_cf8630::Slot05, GASObject_cf8630::Slot06, GASObject_cf8630::Slot07, GASObject_cf8630::Slot08, GASObject_cf8630::Slot09: GUESS(low) STANDIN
+// GCObject_cf8630, GCObject_cf8630::unk00, GCObject_cf8630::refCount, GCObject_cf8630::Release_cf6c80, GASString_cf8630, GASString_cf8630::node, GASGlobalContext_cf8630, GASGlobalContext_cf8630::unk000, GASGlobalContext_cf8630::protoName: GUESS(low) STANDIN
+// GASStringContext_cf8630, GASStringContext_cf8630::globalContext, GASValue_cf8630, GASValue_cf8630::type, GASValue_cf8630::unk01, GASPropFlags_cf8630, GASPropFlags_cf8630::bits, a_context, a_proto, a_name, a_value, a_flags, a_type, a_bits: GUESS(low) STANDIN
+#pragma once
+
+#include <cstdint>
+
+// A collectable object: its reference count sits at 0x10 above the collector state bits.
+struct GCObject_cf8630
+{
+    void Release_cf6c80();  // callee, declared only
+
+    std::uint8_t unk00[0x10];  // 00
+    std::uint32_t refCount;    // 10
+};
+
+struct GASString_cf8630
+{
+    void* node;  // 00
+};
+
+struct GASGlobalContext_cf8630
+{
+    std::uint8_t unk000[0x280];  // 000
+    GASString_cf8630 protoName;  // 280
+};
+
+struct GASStringContext_cf8630
+{
+    GASGlobalContext_cf8630* globalContext;  // 00
+};
+
+struct GASValue_cf8630
+{
+    explicit GASValue_cf8630(std::uint8_t a_type) : type(a_type) {}
+    ~GASValue_cf8630();  // callee, declared only
+
+    std::uint8_t type;       // 00
+    std::uint8_t unk01[0x1F];  // 01
+};
+
+struct GASPropFlags_cf8630
+{
+    explicit GASPropFlags_cf8630(std::uint8_t a_bits) : bits(a_bits) {}
+
+    std::uint8_t bits;  // 00
+};
+
+struct GASObject_cf8630
+{
+    virtual void Slot00();
+    virtual void Slot01();
+    virtual void Slot02();
+    virtual void Slot03();
+    virtual void Slot04();
+    virtual void Slot05();
+    virtual void Slot06();
+    virtual void Slot07();
+    virtual void Slot08();
+    virtual void Slot09();
+    virtual void SetMemberRaw(GASStringContext_cf8630* a_context, const GASString_cf8630& a_name,
+                              const GASValue_cf8630& a_value, const GASPropFlags_cf8630& a_flags);  // 0A
+
+    void SetProto(GASStringContext_cf8630* a_context, GCObject_cf8630* a_proto);  // compared: 0xcf8630
+
+    std::uint64_t unk08;     // 08
+    GCObject_cf8630* proto;  // 10
+};
