@@ -6776,10 +6776,11 @@ class Bot:
                 texts = [json.dumps(dict(leak='no', functions={f'0x{r:x}': row for r, row in sorted(kept.items())}))]
                 if due:
                     asked = {u: rs for u, rs in check_units.items() if set(rs) & set(due)} if kept else check_units
+                    skip = [f for u in check_units if u not in asked for f in (u, u[:-4] + '.h')]
                     texts.append(self.review(
                         number, head, base, due, grep, asked, self.review_evidence(tag, due, host1, host2, state),
                         {f['filename'] for f in files}, extra, state, sfx,
-                        skip=[f for u in check_units if u not in asked for f in (u, u[:-4] + '.h')]))
+                        **(dict(skip=skip) if skip else {})))
                 else:
                     self.used.reviewer = self.session_model()
                 if kept:

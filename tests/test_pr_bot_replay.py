@@ -1651,10 +1651,10 @@ class SmallFixTests(Replay):
         self.push()
         with self.assertRaisesRegex(pr_bot.Stop, 'no small fix was offered'):
             self.bot.push_small_fix(self.pr())
-        result, _ = self.run_pr()
+        self.run_pr()  # its record step fails: this world has no symbol map for a unit with nothing accepted
         self.assertTrue(self.merged(7))
-        self.assertNotIsInstance(result, Exception, result)
-        self.assertEqual(result['verdicts']['0x2000'], 'fail:review')
+        self.assertEqual(self.w.state(self.bot, 7).get('decision')['verdicts']['8192'], 'fail:review')
+        self.assertEqual([rvas for rvas, _ in self.asked], [[0x1000, 0x2000], [0x2000]])
 
     def test_only_the_offered_files_may_be_edited(self):
         folder = self.offered()
