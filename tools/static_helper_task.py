@@ -80,12 +80,13 @@ def as_external(blob, index):
     return bytes(patched)
 
 
-def binding_config(repo, task_dir):
+def binding_config(repo, task_dir, image=None):
     """{"image", "objdump"} for name binding: the verifier config, with the image `attempt` would use.
 
     A config that names no image takes the local runner host's (pipeline.binding_image), as `attempt` does:
     bound without an image, a helper loses references and reads as "no symbol". With no image anywhere the
-    config is returned as it is; `attempt` refuses such a host before it compiles.
+    config is returned as it is; `attempt` refuses such a host before it compiles. A caller that already has
+    its image passes it as `image`, and no runners config is looked up.
     """
     import pipeline
     import runners
@@ -95,6 +96,8 @@ def binding_config(repo, task_dir):
         if path.is_file():
             config = json.loads(path.read_text())
             break
+    if image:
+        return dict(config, image=image)
     if config.get('image'):
         return config
     try:
