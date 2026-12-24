@@ -4635,7 +4635,8 @@ def count_trivial_origin(origin):
     if not trivial:
         return origin
     sources = Counter(x.partition(' ~ ')[2].partition(' ')[0] for x in trivial)
-    return [x for x in origin if x not in set(trivial)] + [
+    listed = set(trivial)
+    return [x for x in origin if x not in listed] + [
         f'{len(trivial)} trivial bodies, same as community, not listed because the description would be too long '
         f'(`python tools/check_origin.py <unit files>` lists them): '
         + ', '.join(f'{source} {n}' for source, n in sources.most_common())]
