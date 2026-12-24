@@ -1,8 +1,9 @@
 // Source exposure: mixed (community library source: JsonCpp 9cb88d2c, MIT, here and through unmapped/support/Value_a7b1d0.h and unmapped/support/Writer.h, labelled there; the pinned image listing).
 // SPDX-License-Identifier: MIT (JsonCpp, Copyright (c) 2007-2010 Baptiste Lepilleur; full text: licenses/jsoncpp.txt)
-// Code origin: adapted from JsonCpp src/lib_json/json_writer.cpp.
+// Code origin: adapted from JsonCpp src/lib_json/json_writer.cpp, and json_valueiterator.inl for ValueIteratorBase::decrement.
+// JSON_ASSERT_AT line arguments: OBSERVED; the line numbers were read from the pinned image
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-gs.json
-// Adapted bodies: every function here, from src/lib_json/json_writer.cpp at 9cb88d2c, MIT; changed: conditional blocks resolved, the line of an assertion given as an argument, slash and backslash characters named. The origin check finds bodies of the same library in momusdigital/f4_decomp too: see the Sibling source lines in StreamWriterBuilder_a7b810.h.
+// Adapted bodies: every function here, from src/lib_json/json_writer.cpp (decrement: json_valueiterator.inl) at 9cb88d2c, MIT; changed: conditional blocks resolved, the line of an assertion given as an argument, slash and backslash characters named. The origin check finds bodies of the same library in momusdigital/f4_decomp too: see the Sibling source lines in StreamWriterBuilder_a7b810.h.
 // 0xa7b810 Json::StreamWriterBuilder::StreamWriterBuilder
 // 0xa7cf90 Json::operator<<
 // 0xa86890 Json::getValidWriterKeys

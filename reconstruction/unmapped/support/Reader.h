@@ -132,7 +132,7 @@ private:
     bool recoverFromError(TokenType skipUntilToken);
     bool addErrorAndRecover(const std::string& message, Token& token, TokenType skipUntilToken);
     void skipUntilSpace();
-    //: the target's exception data has no entry for a call of the next one; it only reads the stack.
+    // noexcept: the target's exception data has no entry for a call of the next one; it only reads the stack.
     Value& currentValue();
     Char getNextChar();
     void getLocationLineAndColumn(Location location, int& line, int& column) const;
@@ -257,7 +257,7 @@ private:
     bool recoverFromError(TokenType skipUntilToken);
     bool addErrorAndRecover(const std::string& message, Token& token, TokenType skipUntilToken);
     void skipUntilSpace();
-    //: the target's exception data has no entry for a call of the next one; it only reads the stack.
+    // noexcept: the target's exception data has no entry for a call of the next one; it only reads the stack.
     Value& currentValue();
     Char getNextChar();
     void getLocationLineAndColumn(Location location, int& line, int& column) const;

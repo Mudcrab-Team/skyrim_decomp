@@ -29,7 +29,7 @@
 #include "Value.h"
 #include "Writer.h"
 
-// The game's library was compiled as one file, and its parts stand in four units here. The bodies below are the ones that
+// Upstream's text of these parts stands in four units here. The bodies below are the ones that
 // more than one unit has to see. Those that are compared, and a few whose `inline` changes a compared function, take this
 // name: each of the units defines it as nothing before it includes this file, because upstream has them as plain
 // functions and the compiler treats those another way than inline ones.

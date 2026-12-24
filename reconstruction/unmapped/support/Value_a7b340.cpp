@@ -216,7 +216,8 @@ inline Value::CZString::~CZString() {
 
 // Orders keys by number, or by their characters.
 // json_value.cpp:272
-bool Value::CZString::operator<(const CZString& other) const {
+// Inline, not compared on its own: its body is part of the compared std tree functions of this unit.
+inline bool Value::CZString::operator<(const CZString& other) const {
   if (!cstr_) return index_ < other.index_;
   //return strcmp(cstr_, other.cstr_) < 0;
   // Assume both are strings.

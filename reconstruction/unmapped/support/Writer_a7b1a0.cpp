@@ -1,6 +1,7 @@
 // Source exposure: mixed (community library source: JsonCpp 9cb88d2c, MIT, here and through unmapped/support/Value_a7b1d0.h and unmapped/support/Writer.h, labelled there; the pinned image listing).
 // SPDX-License-Identifier: MIT (JsonCpp, Copyright (c) 2007-2010 Baptiste Lepilleur; full text: licenses/jsoncpp.txt)
 // Code origin: adapted from JsonCpp src/lib_json/json_tool.h and src/lib_json/json_value.cpp and src/lib_json/json_writer.cpp.
+// JSON_ASSERT_AT line arguments: OBSERVED; the line numbers were read from the pinned image
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-gs.json
 // Adapted bodies: every function here, from src/lib_json/json_tool.h and src/lib_json/json_value.cpp and src/lib_json/json_writer.cpp at 9cb88d2c, MIT; changed: conditional blocks resolved, the line of an assertion given as an argument, slash and backslash characters named. The origin check finds bodies of the same library in momusdigital/f4_decomp too: see the Sibling source lines in Writer_a7b1a0.h.
 // 0xa7b9a0 Json::StyledStreamWriter::StyledStreamWriter
@@ -54,7 +55,7 @@
 // CI hash: 0xa945b0 ?writeValue@StyledStreamWriter@Json@@AEAAXAEBVValue@2@@Z
 // CI hash: 0xa94cc0 ?writeValue@StyledWriter@Json@@AEAAXAEBVValue@2@@Z
 // codePointToUTF8, cp, uintToString, fixNumericLocale, cs_str, UIntToStringBuffer, result, buffer, isNegative, ok, childValue, isArrayMultiLine, hasChildValue, isMultiLine, lineLength, last, iter, eyc, dnp, writer, value, current, begin, end, root, indentation, out, cs, colonSymbol, nullSymbol, endingLineFeedSymbol, other, len: COMMUNITY(open-source-parsers/jsoncpp@9cb88d2c, MIT)
-// index, it, name, comment: COMMUNITY(open-source-parsers/jsoncpp@9cb88d2c, MIT)
+// index, it, name, comment, uintToStringBufferSize: COMMUNITY(open-source-parsers/jsoncpp@9cb88d2c, MIT)
 #define JSON_VALUE_INLINE  // plain functions, as upstream has them
 #include "Writer_a7b1a0.h"
 
@@ -167,7 +168,8 @@ std::string valueToString(double value) {
 
 // Writes a truth value as a text.
 // json_writer.cpp:137
-std::string valueToString(bool value) { return value ? "true" : "false"; }
+// Inline, not compared on its own: its body is part of 0xa93fd0, 0xa945b0 and 0xa94cc0.
+inline std::string valueToString(bool value) { return value ? "true" : "false"; }
 
 // Has nothing to free.
 // json_writer.cpp:281

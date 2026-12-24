@@ -1,6 +1,7 @@
 // Source exposure: mixed (community library source: JsonCpp 9cb88d2c, MIT, here and through unmapped/support/Reader.h and unmapped/support/Value_a7b1d0.h, labelled there; the pinned image listing).
 // SPDX-License-Identifier: MIT (JsonCpp, Copyright (c) 2007-2010 Baptiste Lepilleur; full text: licenses/jsoncpp.txt)
 // Code origin: adapted from JsonCpp src/lib_json/json_reader.cpp.
+// JSON_ASSERT_AT line arguments: OBSERVED; the line numbers were read from the pinned image
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-gs.json
 // Adapted bodies: every function here, from src/lib_json/json_reader.cpp at 9cb88d2c, MIT; changed: conditional blocks resolved, the line of an assertion given as an argument, slash and backslash characters named, messages that the publication screen refuses declared by address. The origin check finds bodies of the same library in momusdigital/f4_decomp too: see the Sibling source lines in Reader_a7b6b0.h.
 // 0xa78fc0 std::vector<Json::OurReader::StructuredError>::_Emplace_reallocate<>
@@ -105,7 +106,7 @@
 // std::vector, _Emplace_reallocate, std::_Tree, _Insert_nohint: OBSERVED; names of the standard headers
 // containsNewLine, sin, tokenStart, badTokenType, OurCharReader, getValidReaderKeys, valid_keys, fact, stackLimit_g, stackDepth_g, doc, successful, v, ok, commentBegin, normalized, p, tokenName, init, initialTokenOk, numberName, colon, comma, finalizeTokenOk, endArray, isNegative, maxIntegerValue, threshold, digit, bufferSize: COMMUNITY(open-source-parsers/jsoncpp@9cb88d2c, MIT)
 // count, format, buffer, decoded_string, escape, surrogatePair, info, lastLineStart, formattedMessage, itError, error, allErrors, structured, reader_, my_invalid, inv, keys, n, ssin, reader, collectComments_, begin, end, document, root, collectComments, beginDoc, endDoc, token, pattern, patternLength, placement, decoded, current: COMMUNITY(open-source-parsers/jsoncpp@9cb88d2c, MIT)
-// unicode, message, extra, skipUntilToken, location, line, column, value, features, invalid, errs, index, length, msg, c, i, name: COMMUNITY(open-source-parsers/jsoncpp@9cb88d2c, MIT)
+// unicode, message, extra, skipUntilToken, location, line, column, value, features, invalid, errs, index, length, msg, c, i, name, CharReaderPtr: COMMUNITY(open-source-parsers/jsoncpp@9cb88d2c, MIT)
 #define JSON_VALUE_INLINE  // plain functions, as upstream has them
 #include "Reader_a7b6b0.h"
 
@@ -147,7 +148,8 @@ Reader::Reader()
 
 // Reads a document from a text.
 // json_reader.cpp:82
-bool Reader::parse(const std::string& document, Value& root, bool collectComments) {
+// Inline, not compared on its own: its body is part of 0xa88b10.
+inline bool Reader::parse(const std::string& document, Value& root, bool collectComments) {
   document_ = document;
   const char* begin = document_.c_str();
   const char* end = begin + document_.length();
@@ -887,7 +889,8 @@ inline Reader::Char Reader::getNextChar() {
 
 // Counts the lines and columns up to a place.
 // json_reader.cpp:793
-void Reader::getLocationLineAndColumn(Location location,
+// Inline, not compared on its own: its body is part of 0xa85bb0 and 0xa851a0.
+inline void Reader::getLocationLineAndColumn(Location location,
                                       int& line,
                                       int& column) const {
   Location current = begin_;
@@ -1739,7 +1742,8 @@ inline OurReader::Char OurReader::getNextChar() {
 
 // Counts the lines and columns up to a place.
 // json_reader.cpp:1756
-void OurReader::getLocationLineAndColumn(Location location,
+// Inline, not compared on its own: its body is part of 0xa85a70 and 0xa848d0.
+inline void OurReader::getLocationLineAndColumn(Location location,
                                       int& line,
                                       int& column) const {
   Location current = begin_;
@@ -1860,13 +1864,7 @@ public:
   {}
   virtual bool parse(
       char const* beginDoc, char const* endDoc,
-      Value* root, std::string* errs) {
-    bool ok = reader_.parse(beginDoc, endDoc, *root, collectComments_);
-    if (errs) {
-      *errs = reader_.getFormattedErrorMessages();
-    }
-    return ok;
-  }
+      Value* root, std::string* errs);
 };
 
 // Makes a reader with the stored settings.
