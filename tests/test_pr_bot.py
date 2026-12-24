@@ -549,6 +549,15 @@ class OriginFindingTests(unittest.TestCase):
                        '// Sibling source: momusdigital/fnv_decomp@deadbeef src/Game/Thing.cpp'):
             self.assertEqual(pr_bot.origin_findings([origin_hit()], {UNIT: header})[0], [(UNIT, 'invalid-label')])
 
+    def test_a_library_copy_outside_cc0_is_a_note_without_the_line_the_lint_refuses(self):
+        named, line = '// Resemblance: as check_origin accepts it', '// Sibling source: momusdigital/f4_decomp@ac7151ed src/vs2010/a.c:3'
+        hit = origin_hit('momusdigital/f4_decomp', 'src/vs2010/a.c')
+        self.assertEqual(pr_bot.origin_findings([hit], {UNIT: named}), ([], [UNIT]))
+        self.assertEqual(pr_bot.origin_findings([dict(hit, declared=False)], {UNIT: named})[0], [(UNIT, 'unlabelled')])
+        self.assertEqual(pr_bot.origin_findings([hit], {UNIT: line})[0], [(UNIT, 'invalid-label')])
+        other = origin_hit('momusdigital/f4_decomp', 'src/f4global/a.cpp')  # any other folder still needs its line
+        self.assertEqual(pr_bot.origin_findings([other], {UNIT: named})[0], [(UNIT, 'invalid-label')])
+
     def test_a_declared_mit_community_body_is_a_note(self):
         hit = dict(origin_hit('CharmedBaryon/CommonLibSSE-NG', 'src/Thing.cpp'), licence='MIT')
         self.assertEqual(pr_bot.origin_findings([hit], {UNIT: '// Adapted bodies: Thing::Run'}), ([], [UNIT]))
@@ -2015,6 +2024,87 @@ class NewFunctionRecordTests(unittest.TestCase):
         self.assertEqual(sum(a.endswith('confirm-0x10') or a.endswith('confirm-0x20') for a in batch[0]), 2)
         self.assertLess(self.calls.index(batch[0]), self.calls.index(self.seen('wine_confirm.py')[0]))
 
+    def counted_build(self, run=None):
+        """The build with a progress of its own: ((built, failed), [(stage, done, total) of every write])."""
+        shown = []
+        progress = pr_bot.Progress(self.work / 's', 7, HEAD, interval=0.01, every=1,
+                                   say=lambda _line: shown.append(tuple(progress.entry[k] for k in ('stage', 'done', 'total'))))
+        self.bot.progress_by_tag['7-aaaaaaaa'] = progress
+        if run:
+            self.bot.run = run
+        return self.build(), shown
+
+    def test_the_record_build_shows_how_many_functions_are_through(self):
+        (_, failed), shown = self.counted_build()
+        self.assertEqual(failed, set())
+        self.assertEqual([row for row in shown if row[1] in (0, row[2])],
+                         [('record-confirm', 0, 2), ('record-confirm', 2, 2), ('record-build', 0, 2),
+                          ('record-build', 2, 2), ('finish', 0, 1)])
+        entry = dict(pr=7, stage='record-confirm', done=1, total=2, started_at=0)
+        self.assertIn('writing the result: re-checking functions (1 of 2 done), for 1 min', pr_bot.step_text(entry, 60))
+
+    def test_a_refused_record_still_counts_as_through(self):
+        self.record_ok[0x20] = False
+        (_, failed), shown = self.counted_build()
+        self.assertEqual(failed, {0x20})
+        self.assertIn(('record-build', 2, 2), shown)
+
+    def test_a_refused_record_counts_before_a_slower_one_ahead_of_it(self):
+        plain, seen = self.fake_run, []
+        self.record_ok[0x20], self.refusals = False, {0x10: 1}
+
+        def run(argv, **kw):
+            if argv[1] == '-c' and str(argv[4]).endswith('confirm-0x10') and not seen:
+                progress = self.bot.progress_by_tag['7-aaaaaaaa']
+                deadline = time.monotonic() + 5
+                while not progress.entry['done'] and time.monotonic() < deadline:
+                    time.sleep(0.01)
+                seen.append(progress.entry['done'])
+            return plain(argv, **kw)
+        (_, failed), _ = self.counted_build(run)
+        self.assertEqual((failed, seen), ({0x20}, [1]))
+
+    def test_the_count_moves_while_a_batch_confirms_and_leaves_out_an_older_mark(self):
+        plain, during = self.fake_run, []
+        old = self.task / 'confirm-0x20'
+        old.mkdir()
+        (old / '.confirm-done.json').write_text('{}')
+
+        def run(argv, **kw):
+            if str(argv[1]).endswith('compare_batch.py'):
+                (self.task / 'confirm-0x10/.confirm-done.json').write_text('{}')
+                progress = self.bot.progress_by_tag['7-aaaaaaaa']
+                deadline = time.monotonic() + 5
+                while not progress.entry['done'] and time.monotonic() < deadline:
+                    time.sleep(0.01)
+                time.sleep(0.05)
+                during.append(progress.entry['done'])
+            return plain(argv, **kw)
+        _, shown = self.counted_build(run)
+        self.assertEqual(during, [1])
+        self.assertIn(('record-confirm', 2, 2), shown)
+
+    def test_workers_follow_the_attempt_host_unless_configured(self):
+        path = self.work / 'runners.json'
+        hosts = {'here': {'max_parallel': 8}, 'small': {'max_parallel': 2}, 'text': {'max_parallel': '8'},
+                 'far': {'max_parallel': 64},
+                 'setup': dict(backend='local', host_id='local-wine', machine='operator-workstation', max_parallel=2)}
+        four = pr_bot.COMPARE_WORKERS
+        for config, forced, cores, expected in (
+                ({'attempt': 'here'}, '', 24, 8), ({'attempt': 'small'}, '', 24, four), ({'attempt': 'text'}, '', 24, four),
+                ({'attempt': 'gone'}, '', 24, four), ({'attempt': 'small', 'attempt_prefer': ['here']}, '', 24, 8),
+                ({'attempt': 'here'}, 'small', 24, four), ({'attempt': 'setup'}, '', 12, 6), ({'attempt': 'far'}, '', 24, 12), ({'attempt': 'far'}, '', 4, four)):
+            path.write_text(json.dumps({**config, 'hosts': hosts}))
+            with self.subTest(config=config, forced=forced, cores=cores), \
+                    mock.patch.dict(os.environ, SR_RUNNERS_CONFIG=str(path), SR_ATTEMPT_HOST=forced), \
+                    mock.patch.object(pr_bot.os, 'cpu_count', return_value=cores):
+                self.assertEqual(self.bot.record_workers(range(50)), expected)
+                self.assertEqual(self.bot.record_workers(range(3)), 3)
+        with mock.patch.dict(os.environ, SR_RUNNERS_CONFIG=str(path.with_name('none.json'))):
+            self.assertEqual(self.bot.record_workers(range(50)), four)
+            self.bot.config['compare_workers'] = 2
+            self.assertEqual(self.bot.record_workers(range(50)), 2)
+
     def test_records_are_built_in_batches_and_only_a_missing_one_again_by_itself(self):
         self.refusals = {0x10: 1}
         out, failed = self.build()
@@ -2368,10 +2458,50 @@ class ReviewContextTests(unittest.TestCase):
         self.assertIn('a' * 64 + ' cl.exe', prompt)
         self.assertIn('0x10: inventory size 8, status mapped', prompt)
         self.assertIn('.local/packs/b/0x10/', prompt)
-        self.assertIn('.local/analysis/fnv_index.jsonl', prompt)
         self.assertIn('check provenance: missing origin', prompt)
         self.assertIn('reconstruction/a/B.cpp, reconstruction/a/B.h', prompt)
         self.assertLess(prompt.index('Binding sheet'), prompt.index('UNTRUSTED DIFF DATA'))
+
+    READ_INDEX = 'For the provenance comparison read .local/analysis/fnv_index.jsonl'
+    NO_INDEX = 'the note "FNV index not available on this host" on the first function only'
+
+    def context(self):
+        return self.bot.review_context({'reconstruction/a/B.cpp': [0x10]}, {0x10}, self.evidence())
+
+    def test_the_reviewer_is_sent_to_the_fnv_index_only_where_it_exists(self):
+        text = self.context()
+        self.assertNotIn(self.READ_INDEX, text)
+        self.assertIn(self.NO_INDEX, text)
+        self.assertIn('Everything else in checklist item 2 applies unchanged', text)
+        self.assertIn('the missing index or "unverified" alone is not a ground to reject', text)
+        self.assertNotIn('is enough when the unit claims no adaptation', text)
+        index = self.tree / pr_bot.FNV_INDEX
+        index.parent.mkdir(parents=True)
+        index.write_text('{}\n')
+        for backend in ('codex', 'claude'):
+            self.bot.config['review_backend'] = backend
+            text = self.context()
+            self.assertIn(self.READ_INDEX, text)
+            self.assertNotIn(self.NO_INDEX, text)
+            self.assertIn('a clean body origin report plus your own spot check of the FNV index is enough', text)
+
+    def test_claude_is_not_sent_to_an_index_outside_its_working_directory(self):
+        refused = 'If that read is refused, do not try again, and do not reject for it: record it once, as ' + self.NO_INDEX
+        with tempfile.TemporaryDirectory() as other:
+            (Path(other) / 'fnv_index.jsonl').write_text('{}\n')
+            link = (self.tree / pr_bot.FNV_INDEX).parent
+            if sys.platform == 'win32':
+                import _winapi
+                _winapi.CreateJunction(other, str(link))  # as the bot links it; needs no symlink privilege
+            else:
+                link.symlink_to(other, target_is_directory=True)
+            self.addCleanup(link.rmdir if sys.platform == 'win32' else link.unlink)
+            for backend, sent, warned in (('codex', True, True), ('agy', True, False), ('claude', False, False)):
+                with self.subTest(backend=backend):
+                    self.bot.config['review_backend'] = backend
+                    text = self.context()
+                    self.assertEqual((self.READ_INDEX in text, refused in text), (sent, warned))
+                    self.assertEqual(self.NO_INDEX in text, backend != 'agy')
 
     def test_the_runbook_checklist_is_read_from_the_runbook_not_copied(self):
         text = pr_bot.runbook_checklist(ROOT)
@@ -2732,6 +2862,38 @@ class StickyCommentTests(unittest.TestCase):
         self.assertEqual((bot.config['model_timeout'], bot.config['compare_timeout'], bot.config['hash_wait']),
                          (3000, 5400, 1800))
         self.assertIn('50 to 200 functions', pr_bot.BATCH_LINE)
+
+    def test_the_256_cap_counts_the_functions_the_bot_has_to_work_through(self):
+        def text(rvas, value=1, note=''):
+            claims = ''.join(f'// {r:#x} Func{r:x}\n' for r in rvas)  # only the leading header's claims count
+            return claims + note + ''.join(f'int Func{r:x}()\n{{\n    return {value};\n}}\n' for r in rvas)
+
+        def size(units, number=pr_bot.PR_FUNCTIONS_FROM_PR):
+            """The rejection for [(head text, merge-base text or None)], or None."""
+            bot = FakeBot(self.work)
+            texts = {f'reconstruction/u{i}.cpp': ([head], [] if base is None else [base])
+                     for i, (head, base) in enumerate(units)}
+            bot.changed_unit_texts = lambda pr: texts
+            try:
+                bot.check_size({'number': number}, [dict(filename=u, status='modified') for u in texts])
+            except pr_bot.Rejected as exc:
+                return exc.text
+        cap = pr_bot.PR_FUNCTIONS
+        new = [(text([0x1000 + i]), None) for i in range(cap)]
+        self.assertIsNone(size(new))
+        self.assertIn('257 functions to verify, over the limit of 256', size([*new, (text([0x9000]), None)]))
+        self.assertIsNone(size([*new, (text([0x9000]), None)], number=pr_bot.PR_FUNCTIONS_FROM_PR - 1))
+        # Functions offered again, with only a comment changed, are work all the same (#3702).
+        again = [(text([0x1000 + i], note='// again\n'), text([0x1000 + i])) for i in range(cap + 1)]
+        self.assertIn('257 functions', size(again))
+        # Functions a big file already had are not charged to a PR that adds one to it.
+        old = range(0x1000, 0x1000 + cap + 44)
+        self.assertIsNone(size([(text([*old, 0x9000]), text(old)), (text([0x9001]), None)]))
+        # The functions of one existing unit cannot be split; a new unit, or new functions in an old one, can.
+        self.assertIsNone(size([(text(old, 2), text(old))]))
+        self.assertIn('300 functions', size([(text(old), None)]))
+        self.assertIsNone(size([(text([*old, *range(0x8000, 0x8000 + cap)], 2), text(old))]))
+        self.assertIn('257 functions', size([(text([*old, *range(0x8000, 0x8001 + cap)], 2), text(old))]))
 
     def test_a_pr_at_the_default_cap_is_not_rejected_and_one_over_is(self):
         bot = FakeBot(self.work)
