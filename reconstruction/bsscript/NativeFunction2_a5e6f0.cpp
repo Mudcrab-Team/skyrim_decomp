@@ -9,5 +9,5 @@
 #include "NativeFunction2_a5e6f0.h"
 
 // Reads the arguments, calls the native function on the object and stores no value for the script.
-// CallNative is a separate function here; the other dispatchers inline it.
+// CallNative is a separate function here; the other dispatchers that call on an object inline it.
 template class BSScript::NativeFunction2<TESObjectWEAP, void, TESObjectREFR*, TESAmmo*>;

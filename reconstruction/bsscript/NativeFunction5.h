@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its RTTI; community declarations in NativeFunctionBase.h).
+// Source exposure: mixed (the pinned image listing and its RTTI; community declarations in NativeFunctionBase.h; Fallout 4 sibling (f4_decomp) bodies named by the origin check only, not opened).
 // Code origin: reconstruction written from the pinned image listing, on the community declarations in NativeFunctionBase.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1413a0000_9_o2.cpp:303 resembles NativeFunction5::MarshallAndDispatch (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -8,7 +8,7 @@
 // The dispatcher reads the arguments, then the object the script called the function on (a null object fails
 // the call), runs the native callback and stores its result, or no value, for the script.
 // The part after the arguments is its own function: the image keeps one copy of it out of line, the second
-// function of NativeFunction2_a5e6f0.cpp. In the other dispatchers written so far it is inlined.
+// function of NativeFunction2_a5e6f0.cpp. The other dispatchers that call on an object inline it.
 #pragma once
 
 #include "NativeFunctionBase.h"

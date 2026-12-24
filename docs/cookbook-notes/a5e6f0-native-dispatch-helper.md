@@ -7,7 +7,7 @@
 - Outcome: fixed
 - Cause: inlining
 - Best score: 564/564 (aligned_matching_bytes)
-- Attempts: 1
+- Attempts: 3
 
 ## What differed
 

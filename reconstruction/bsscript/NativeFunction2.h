@@ -7,7 +7,7 @@
 // The dispatcher reads the arguments, then the object the script called the function on (a null object fails
 // the call), runs the native callback and stores its result, or no value, for the script.
 // The part after the arguments is its own function: the image keeps one copy of it out of line, the second
-// function of NativeFunction2_a5e6f0.cpp. In the other dispatchers written so far it is inlined.
+// function of NativeFunction2_a5e6f0.cpp. The other dispatchers that call on an object inline it.
 #pragma once
 
 #include "NativeFunctionBase.h"
