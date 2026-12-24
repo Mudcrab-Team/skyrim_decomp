@@ -9,13 +9,14 @@
 #include "Ownerf671f0_f67230.h"
 
 // On the first call only, registers the create function of each class under the name of the class, then one function that
-// runs after a load. The casts stand where main declares a create function with another result than the loader takes.
+// runs after a load.
 void Ownerf671f0::Callbackf67230()
 {
     if (g_flag331ec18) {
         return;
     }
     g_flag331ec18 = true;
+    // NOTE: a cast stands where the merged header declares the create function with another result than the loader takes.
     NiStream::RegisterLoader(g_text1a54580, NiBlendAccumTransformInterpolator::CreateObject);
     NiStream::RegisterLoader(g_text1a545a8, NiBlendBoolInterpolator::CreateStreamObject);
     NiStream::RegisterLoader(g_text1a545c0, NiBlendColorInterpolator::CreateStreamObject);

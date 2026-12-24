@@ -1,4 +1,4 @@
-// Source exposure: mixed (binary-analysis of the pinned image, CrashLogger PDB names, community headers).
+// Source exposure: mixed (binary-analysis of the pinned image, CrashLogger PDB names, community headers, one name from momusdigital/f4_decomp@ac7151ed, a sibling decompilation).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // Adapted bodies: none known. The origin check reports NiPointer::~NiPointer, NiRefObject::IncRefCount as similar to the sibling bodies cited below (CC0-1.0); the draft states it was written from the pinned image listing.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/bsshaderpplightingproperty.cpp:2424
@@ -8,6 +8,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sky, Sky::~Sky, Sky::root, Sky::moonsRoot, Sky::auroraRoot, Sky::auroraModel, Sky::atmosphere, Sky::stars, Sky::sun, Sky::clouds, Sky::masser, Sky::secunda, Sky::precip, Sky::currentReferenceEffect, Sky::lastReferenceEffect, Sky::effectController, Sky::storedCloudTextures, Sky::storedWorldMapCloudTextures, Sky::skyStaticRefData, BSMultiBoundNode, NiNode, Atmosphere, Stars, Sun, Clouds, Moon, Precipitation, ReferenceEffect, SkyEffectController, NiTexture, SkyStaticRefData, NiPointer, NiRefObject: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiPointer::_ptr, NiRefObject::DeleteThis, BSTArray, BSTArrayHeapAllocator, BSTArrayBase, BSTArrayHeapAllocator::data, BSTArrayHeapAllocator::capacity, BSTArrayBase::size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Sky::ClearStoredCloudTextures: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // AuroraModelHandle, SkyStaticRefArray, BSMultiBoundNodeSub, Clear, Elements, Function20c650, VFunc00, VFunc38, Function418580, Function4199A0, Function418E10, IncRefCount, DecRefCount, m_uiRefCount, unk00, unk0C, unk10, unk28, unk30, unkA8, BSTArrayHeapAllocator::Release: GUESS(low)
 #pragma once
 
@@ -276,7 +277,8 @@ struct SkyStaticRefData
 class Sky
 {
 public:
-    virtual ~Sky();  // compared: 0x411280
+    virtual ~Sky();                   // compared: 0x411280
+    void ClearStoredCloudTextures();  // 0x4187b0, compared in Sky_4187b0.cpp
     void Function418580();
     void Function4199A0();
     void Function418E10(bool a_arg);

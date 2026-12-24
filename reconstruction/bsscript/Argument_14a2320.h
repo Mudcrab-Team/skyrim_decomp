@@ -18,10 +18,11 @@ class Argument
 {
 public:
     // Starts as kind 0 with an empty value.
-    // NOTE: original clears the eight value bytes and then sets the number in them to 0 once more, as the functions that make the other kinds do.
+    // NOTE: original clears the eight value bytes and then sets the number in them to 0 once more; 0x14a2260 and 0x14a22b0,
+    // the neighbours that make the two kinds of text operands, do the same.
     Argument() : type(0), valueBytes{} { value = 0; }
-    // Declared because the class has one: the functions that make text operands keep track of whether their result exists.
-    ~Argument();
+    // The class has a destructor, because 0x14a2260 and 0x14a22b0 keep track of whether their result exists.
+    ~Argument();  // declared only, not reconstructed here
 
     // Makes an operand of kind 4, a number with a fraction, that holds a_value.
     static Argument Function14a2320(float a_value);  // compared: 0x14a2320

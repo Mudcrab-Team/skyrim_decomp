@@ -26,8 +26,8 @@ void Actor::VisitSpells(SpellVisitor& a_visitor)
     }
     TESRace* prace = pRace;
     if (prace) {
-        int iCount = GetSpellCount(prace->spellList);
-        for (int i = 0; i < iCount && eResult == 1; ++i) {
+        int iRaceCount = GetSpellCount(prace->spellList);
+        for (int i = 0; i < iRaceCount && eResult == 1; ++i) {
             SpellItem* pspell = GetSpell(prace->spellList, i);
             if (pspell) {
                 eResult = a_visitor.Visit(pspell);

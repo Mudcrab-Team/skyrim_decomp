@@ -1,6 +1,6 @@
-// Source exposure: mixed (names and declarations from the sibling decompilation, bshavok/FreeFunction_ab59d0.h, unmapped/support/FreeFunction_202480.h and bshavok/LocalPointerArray_1b2b10.h, labelled there; the pinned image listing).
+// Source exposure: mixed (names and declarations from momusdigital/f4_decomp@ac7151ed, a sibling decompilation; bshavok/FreeFunction_ab59d0.h, unmapped/support/FreeFunction_202480.h and bshavok/LocalPointerArray_1b2b10.h, labelled there; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: adapted from the sibling decompilation; adapted bodies: hkContainerResourceMap_b33c80::hkContainerResourceMap_b33c80.
+// Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
 // 0xb33c80 hkContainerResourceMap_b33c80::hkContainerResourceMap_b33c80
 // CI hash: 0xb33c80 ??0hkContainerResourceMap_b33c80@@QEAA@PEAVhkResourceContainer_b33c80@@@Z

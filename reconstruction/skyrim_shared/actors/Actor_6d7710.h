@@ -4,7 +4,7 @@
 // Actor, HasSpellVisitor: EXE_RTTI
 // Actor::VisitSpells: CRASHLOGGER_PDB(59818@2026.10.24)
 // Actor::Function6d7710, SpellVisitor, SpellItem, HasSpellVisitor::spell, HasSpellVisitor::found: GUESS(low)
-// SpellVisitor::Visit: GUESS(low); names not taken from a source; it returns an int, because VisitSpells keeps the whole 32-bit result and goes on while it is 1
+// SpellVisitor::Visit: GUESS(low); names not taken from a source; it returns an int: VisitSpells (0x6d7560) goes on while the result is 1
 // Actor::pCurrentProcess, Actor::AddedSpellsA, Actor::pRace: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the members VisitSpells reads
 // Actor::pActorBase: GUESS(low)
 #pragma once

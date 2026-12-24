@@ -1,4 +1,4 @@
-// Source exposure: mixed (names and declarations from momusdigital/f4_decomp@ac7151ed, a sibling decompilation; the pinned image listing; bshavok/hkString_aa5790.h, bshavok/hkString_aa5a90.h and bshavok/hkString_aa5ce0.h, labelled there).
+// Source exposure: mixed (names and declarations from momusdigital/f4_decomp@ac7151ed, a sibling decompilation; the pinned image listing; bshavok/hkString_aa5790.h and bshavok/hkString_aa5a90.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2.json
@@ -18,7 +18,7 @@ constexpr char kSeparator = 0x5C;  // backslash
 // Returns a_path unchanged when it has no backslash.
 char* Ownerb2d8b0::Functionb2d8b0(char* a_path)
 {
-    char* found = strrchr(a_path, kSeparator);
+    char* found = hkString::strRchr(a_path, kSeparator);
     if (!found) {
         return a_path;
     }

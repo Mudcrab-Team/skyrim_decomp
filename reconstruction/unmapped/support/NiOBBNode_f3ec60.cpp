@@ -1,7 +1,7 @@
-// Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // Source exposure: mixed (the pinned image listing; the executable's RTTI; gamebryo/nimain/NiAVObject_ee0fb0.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // Adapted bodies: none.
 // 0xf3ec60 NiOBBNode::TestCollision
 // 0xf3eef0 NiOBBNode::TestNodes

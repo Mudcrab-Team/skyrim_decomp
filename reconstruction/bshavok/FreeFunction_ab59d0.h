@@ -2,7 +2,8 @@
 // Code origin: original; the pinned image listing and PDB layout only
 // SPDX-License-Identifier: CC0-1.0
 // hkCachedHashMap, hkStringMapOperations, getKey, m_elem: CRASHLOGGER_PDB(59818@2026.10.24)
-// insert: GUESS(low)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141ef0000_9_f4.cpp:29 (declares hkCachedHashMap::insert; no body taken)
+// hkCachedHashMap::insert: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_5f6f659e, m_numElems, m_hashMod, m_ops: SYMBOLS(fo4-pdb)
 // Functionab59d0, hkCachedHashMapElem_ab59d0, key, unknown00, unknown10, a_map, a_index, a_operations, a_key, a_value: GUESS(low)
 #pragma once

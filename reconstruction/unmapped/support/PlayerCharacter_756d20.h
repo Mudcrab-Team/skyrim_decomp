@@ -19,7 +19,7 @@
 class TESObjectREFR
 {
 public:
-    void Function2e4920(bool a_set);  // compared: 0x2e4920
+    void Function2e4920(bool a_set);  // callee at 0x2e4920, compared in skyrim_shared/refs/TESObjectREFR.cpp
 
     std::uint8_t  unk00[0x28];  // 00
     std::uint32_t refCount;     // 28

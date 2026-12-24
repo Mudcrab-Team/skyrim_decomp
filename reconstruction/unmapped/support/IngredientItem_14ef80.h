@@ -5,8 +5,8 @@
 // IngredientItem::ChangeFlags, IngredientItem::ChangeFlags::ChangeFlag, IngredientItem::ChangeFlags::kIngredientUse: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // IngredientItem::LearnNextIngredientEffect: SYMBOLS(tesv-2013-map) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); name as in that header, body adapted from the file named in the .cpp
 // IngredientItem::GetIngredientEffectLearned: SYMBOLS(tesv-2013-map)
-// IngredientItem::unk00, IngredientItem::unk01, IngredientItem::unk02, IngredientItem::unk03, IngredientItem::unk04, IngredientItem::unk05, IngredientItem::unk06, IngredientItem::unk07, IngredientItem::unk08, IngredientItem::unk09, IngredientItem::unk08Data, changeFlags, learned: GUESS(low)
-// index: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); generic name the sibling also declares, not taken from it
+// IngredientItem::unk00, IngredientItem::unk01, IngredientItem::unk02, IngredientItem::unk03, IngredientItem::unk04, IngredientItem::unk05, IngredientItem::unk06, IngredientItem::unk07, IngredientItem::unk08, IngredientItem::unk09, IngredientItem::unk08Data, changeFlags: GUESS(low)
+// index, learned: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); from the adapted body
 #pragma once
 
 #include <cstddef>

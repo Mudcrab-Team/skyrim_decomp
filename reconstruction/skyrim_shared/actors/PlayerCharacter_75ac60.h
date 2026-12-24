@@ -298,8 +298,8 @@ class PlayerCharacter : public Actor
 {
 public:
     void Function75ac60();
-    // Takes an action and the reference it is about; it works on the action list below, which only the player has.
-    void Function756d20(std::int32_t a_arg1, TESObjectREFR* a_arg2);  // compared: 0x756d20
+    // Takes an action and the reference it is about; it works on the action list below.
+    void Function756d20(std::int32_t a_arg1, TESObjectREFR* a_arg2);  // 0x756d20, compared in unmapped/support/PlayerCharacter_756d20.cpp
 
     std::uint8_t unknown08[0x7E4];
     PlayerActionEntry playerActions[15];  // 7EC

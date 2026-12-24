@@ -337,7 +337,8 @@ NiObject* Functionf878d0();  // callee at 0xf878d0
 NiObject* Functionf89f80();  // callee at 0xf89f80
 NiObject* Functionf8c690();  // callee at 0xf8c690
 
-// Main declares the callback as a member function, but the stream keeps plain function addresses: the same address, read as both.
+// NOTE: the merged Objf71bb0.h declares the callback as a member function, but the stream keeps plain function addresses:
+// the same address, read as both.
 union PostProcessCallback
 {
     void (Objf71bb0::*member)();

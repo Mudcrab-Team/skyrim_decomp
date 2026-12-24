@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // Adapted bodies: none.
-// NiOBBNode: EXE_RTTI; this view has the members and the slots that main's partial views of the class (gamebryo/nimain/NiOBBNode_f409d0.h, NiOBBRoot_f26210.h, NiOBBRoot_f261c0.h) lack
+// NiOBBNode: STANDIN EXE_RTTI; partial view: it has the members and the slots that main's partial views of the class (gamebryo/nimain/NiOBBNode_f409d0.h, NiOBBRoot_f26210.h, NiOBBRoot_f261c0.h) lack
 // NiOBBNode::TestCollision, NiOBBNode::TestNodes, NiOBBNode::Unk04, NiOBBNode::IsLeaf, NiOBBNode::TestObjects, NiOBBNode::bounds, NiOBBNode::firstChild, NiOBBNode::secondChild, NiOBBNode::stamp: GUESS(low); the slot names are those of main's views, the others are chosen here
 // BoundsNode, BoundsNode::Functionf4a610, BoundsNode::Functionf4a850, BoundsNode::unk00: GUESS(low)
 // NiAVObject, NiTransform, world: from gamebryo/nimain/NiAVObject_ee0fb0.h, labelled there
@@ -19,9 +19,9 @@ class BoundsNode
 {
 public:
     // guess: moves the box to the place that the object's world transform gives it.
-    void Functionf4a610(const NiTransform& a_world);
+    void Functionf4a610(const NiTransform& a_world);  // callee at 0xf4a610, not reconstructed here
     // guess: tells whether the two boxes touch; zero when they do not.
-    int Functionf4a850(const BoundsNode& a_other) const;
+    int Functionf4a850(const BoundsNode& a_other) const;  // callee at 0xf4a850, not reconstructed here
 
     std::uint8_t unk00[0x80];
 };
@@ -30,7 +30,7 @@ public:
 class NiOBBNode
 {
 public:
-    virtual ~NiOBBNode();
+    virtual ~NiOBBNode();  // declared only, not reconstructed here
     // Slot 1: true for a node that has triangles of its own and no children.
     virtual bool IsLeaf();
     // Slot 2: moves the two boxes when their stamps are old, then goes down both trees while the boxes touch and depth is left.
@@ -40,7 +40,7 @@ public:
     virtual int Unk04(void* a_data, void* a_otherData, void* a_object, void* a_otherObject);
 
     // Tests the triangles of the two nodes against each other.
-    int TestObjects(NiOBBNode* a_other, void* a_data, void* a_otherData, NiAVObject* a_object, NiAVObject* a_otherObject, void* a_results);
+    int TestObjects(NiOBBNode* a_other, void* a_data, void* a_otherData, NiAVObject* a_object, NiAVObject* a_otherObject, void* a_results);  // callee at 0xf40680, not reconstructed here
 
     BoundsNode    bounds;       // 08
     NiOBBNode*    firstChild;   // 88

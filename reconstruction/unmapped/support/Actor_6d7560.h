@@ -6,7 +6,7 @@
 // TESActorBase, TESRace, AIProcess: GUESS(low) STANDIN; partial views of the classes in skyrim_shared/actors/TESNPC_3cba60.h, skyrim_shared/actors/TESRace_3e3350.h and skyrim/ai/AIProcess.h, which cannot be included together with TESSpellList_1f2020.h
 // unk00: GUESS(low)
 // g_player31df300: GUESS(low); as repository unit 0x9ff9b0 names it; it holds the player
-// arList, apActor, abIncludeDiseases, a_visitor, eResult, pbase, iCount, pspell, prace, plist, i: GUESS(low)
+// arList, apActor, abIncludeDiseases, a_visitor, eResult, pbase, iCount, iRaceCount, pspell, prace, plist, i: GUESS(low)
 // Actor, SpellVisitor, Visit: from skyrim_shared/actors/Actor_6d7710.h, labelled there
 // SpellItem, TESSpellList, actorEffects, numSpells, spells: from skyrim_shared/forms/TESSpellList_1f2020.h, labelled there
 #pragma once

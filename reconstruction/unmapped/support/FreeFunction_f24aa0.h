@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // ReturnLeaff241c0: from unmapped/leaves/ReturnLeaff241c0.h, labelled there
-// fTime, kPoint, kNormal0, kNormal1, appkTri1, appkTri2, PROPAGATE_ON_SUCCESS, PROPAGATE_ON_FAILURE, PROPAGATE_ALWAYS, pkGeom1, pkGeom2, bCollision, pkData1, pkData2, usTris1, usTris2, kTI, iRet: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// TriTriTestIntersect_f24aa0, TriTriFindIntersect_f24be0, NiTriIntersect_f24aa0, Test, Find, NiCollisionGroup_f24aa0, Intersect, CONTINUE_COLLISIONS, TERMINATE_COLLISIONS, BREAKOUT_COLLISIONS, GetCollisionObject, GetWorldVelocity, GetWorldTriangle, GetActiveTriangleCount, FindCollisionProcessing, PropagationMode, PROPAGATE_NEVER, m_spCollisionObject, m_kWorldVelocity, m_ePropagationMode, m_usActiveTriangleCount, bCalcNormals, kIntr, apkP, apkQ, usTriangle, pkP0, pkP1, pkP2, rkV0, rkV1, fTMax, pkNormal0, pkNormal1, ePropagationMode1, ePropagationMode2: GUESS(low)
+// fTime, kPoint, kNormal0, kNormal1, appkTri1, appkTri2, PROPAGATE_ON_SUCCESS, PROPAGATE_ON_FAILURE, PROPAGATE_ALWAYS, PROPAGATE_NEVER, pkGeom1, pkGeom2, bCollision, pkData1, pkData2, usTris1, usTris2, kTI, iRet: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// TriTriTestIntersect_f24aa0, TriTriFindIntersect_f24be0, NiTriIntersect_f24aa0, Test, Find, NiCollisionGroup_f24aa0, Intersect, CONTINUE_COLLISIONS, TERMINATE_COLLISIONS, BREAKOUT_COLLISIONS, GetCollisionObject, GetWorldVelocity, GetWorldTriangle, GetActiveTriangleCount, FindCollisionProcessing, PropagationMode, m_spCollisionObject, m_kWorldVelocity, m_ePropagationMode, m_usActiveTriangleCount, bCalcNormals, kIntr, apkP, apkQ, usTriangle, pkP0, pkP1, pkP2, rkV0, rkV1, fTMax, pkNormal0, pkNormal1, ePropagationMode1, ePropagationMode2: GUESS(low)
 // NiCollisionData_f24aa0, NiCollisionObject_f24aa0, NiObject_f24aa0: STANDIN GUESS(low); partial views of NiCollisionData (gamebryo/nimain/NiCollisionData_f236a0.h), NiObject (gamebryo/nimain/NiObject.h) and NiCollisionObject (gamebryo/nimain/NiAVObject.h): the first header lacks the triangle count and both functions, and the two cannot be included together because each defines NiPoint3
 // NiAVObject_f24aa0, NiObjectNET_f24aa0, NiPoint3_f24aa0: STANDIN GUESS(low); partial views of NiAVObject, NiObjectNET and NiPoint3 (gamebryo/nimain/NiAVObject.h), for the same reason; only what the code uses is declared
 // GetWorldTriangleFn, first, second, unk00, unk08, unk10, unk18, unk20, unk28, unk34, unk38, unk70, Unk_00: GUESS(low); names chosen here: unk and Unk_ names say the place, the others the use
@@ -97,9 +97,9 @@ public:
 
 typedef bool (NiCollisionData_f24aa0::*GetWorldTriangleFn)(std::uint16_t, NiPoint3_f24aa0*&, NiPoint3_f24aa0*&, NiPoint3_f24aa0*&);
 
-// Gives the three corners of a triangle in world space; false when the object has no such triangle.
-// NOTE: original callee takes the triangle number and three pointers to fill, as both callers pass them; in this build
-// it only returns false, so ReturnLeaff241c0 shows no parameters and the call goes through a cast.
+// Meant to give the three corners of a triangle in world space; in this build the callee fills nothing and returns false.
+// NOTE: original callee takes the triangle number and three pointers to fill, as both callers pass them; its body uses
+// none of them, so ReturnLeaff241c0 declares no parameters and the call goes through a cast.
 inline bool NiCollisionData_f24aa0::GetWorldTriangle(std::uint16_t usTriangle, NiPoint3_f24aa0*& pkP0, NiPoint3_f24aa0*& pkP1, NiPoint3_f24aa0*& pkP2)
 {
     return (this->*reinterpret_cast<GetWorldTriangleFn>(&ReturnLeaff241c0::Invoke))(usTriangle, pkP0, pkP1, pkP2);
