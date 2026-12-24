@@ -9794,9 +9794,9 @@ def is_transient_gh_failure(exc):
 def dry_run_sample(bot, directory, limit, skipped=None):
     """The most recently updated small open PRs the bot would process, plus small heads with a saved bot error.
 
-    A PR of more than REPLAY_MAX_FILES files runs the same code for much longer. Only when REPLAY_LOOKS PRs hold no
-    small one are the smallest of them taken. The number of a PR that should have been sampled but could not be is
-    appended to `skipped`.
+    A PR of more than REPLAY_MAX_FILES files runs the same code for much longer. The smallest of those looked at come
+    last, marked `large`: the replay runs them only when no small PR tested anything. The number of a PR that should
+    have been sampled but could not be is appended to `skipped`.
     """
     skipped = [] if skipped is None else skipped
     large, looks = [], 0
@@ -9837,17 +9837,13 @@ def dry_run_sample(bot, directory, limit, skipped=None):
             continue
         selected.append(found)
         recent += eligible
-    return selected or sorted(large, key=lambda pr: pr['changedFiles'])[:REPLAY_PRS]
+    spare = sorted(large, key=lambda pr: pr['changedFiles'])[:REPLAY_PRS]
+    return selected + [{**pr, 'large': True} for pr in spare]
 
 
 REPLAY_PRS = 3  # a sampled replay ends once this many PRs ran the candidate's own code
-REPLAY_MAX_FILES = 40  # a PR that changes more files is not sampled while there are smaller ones
+REPLAY_MAX_FILES = 40  # a PR that changes more files is replayed only when no smaller one tested anything
 REPLAY_LOOKS = 30  # recent PRs whose size is looked up for one sample; each is one GitHub call
-
-
-def is_gone_ref(exc):
-    """True when a fetch failed because the PR's branch no longer exists, which says nothing about the candidate."""
-    return type(exc) is Stop and "couldn't find remote ref" in str(exc)
 
 
 def dry_run_open_prs(bot, seed=None, sample_limit=None):
@@ -9855,13 +9851,14 @@ def dry_run_open_prs(bot, seed=None, sample_limit=None):
 
     State goes to the bot's own scratch directory, optionally seeded with copies of the live per-head files so
     cached stages run the code paths a live tick would. A stage that would pay for a compile or a review ends that
-    PR's run ("stopped before spending"); a rejection is a finding about the PR; HeadMoved, Waiting, a deleted branch
-    and transient GitHub blips on a replayed PR are skipped without failing the deploy. Any other exception is a fault, and so is
+    PR's run ("stopped before spending"); a rejection is a finding about the PR; HeadMoved, Waiting and transient
+    GitHub blips on a replayed PR are skipped without failing the deploy. Any other exception is a fault, and so is
     a replay in which every PR was skipped, because it ran none of the candidate. With no PR to sample it passes.
     Every skip is temporary, so that last case also sets `bot.replay_ran_nothing`: the deploy tries again later.
 
     A sampled replay runs the heads with a saved bot error first and ends once the candidate did real work on
-    REPLAY_PRS of them. Once half of the deploy's time limit is gone, one such PR is enough. The deploy kills a
+    REPLAY_PRS of them. Once half of the deploy's time limit is gone, or only large PRs are left, one such PR is
+    enough. The deploy kills a
     replay at the limit and drops all its results, so without this a slow host could never take an update.
     """
     began = time.monotonic()
@@ -9886,10 +9883,10 @@ def dry_run_open_prs(bot, seed=None, sample_limit=None):
               flush=True)
     failures, skipped, reasons = 0, len(unsampled), []
     tested = 0  # PRs that say something about the candidate: not skipped, and more than a look at saved state
-    ordered = sorted(outside_first(prs, bot.maintainers), key=lambda pr: not pr.get('saved_error'))
+    ordered = sorted(outside_first(prs, bot.maintainers), key=lambda pr: (bool(pr.get('large')), not pr.get('saved_error')))
     for done, pr in enumerate(ordered):
         spent = time.monotonic() - began
-        if budget is not None and tested + failures >= (1 if spent >= budget else REPLAY_PRS):
+        if budget is not None and tested + failures >= (1 if spent >= budget or pr.get('large') else REPLAY_PRS):
             left = sum(bool(pr.get('saved_error')) for pr in ordered[done:])
             print(f'{stamp()} dry run: {spent:.0f} s gone; stopping after {done} of {len(prs)} PR(s), '
                   f'{tested} tested, {failures} failed, {left} with a saved bot error left out', flush=True)
@@ -9919,15 +9916,11 @@ def dry_run_open_prs(bot, seed=None, sample_limit=None):
                 verdict = f'FAILED {type(exc).__name__}: {str(exc)[:200]} ({where})'
                 reasons.append(f'pr #{pr["number"]} ({pr["headRefOid"][:8]}): {type(exc).__name__}: {str(exc)[:160]}')
         except Exception as exc:
-            if is_gone_ref(exc):
-                skipped += 1
-                verdict = f'ok, skipped (deleted branch): {str(exc)[:200]}'
-            else:
-                failures += 1
-                frames = traceback.extract_tb(exc.__traceback__)
-                where = f'{Path(frames[-1].filename).name}:{frames[-1].lineno}' if frames else '?'
-                verdict = f'FAILED {type(exc).__name__}: {str(exc)[:200]} ({where})'
-                reasons.append(f'pr #{pr["number"]} ({pr["headRefOid"][:8]}): {type(exc).__name__}: {str(exc)[:160]}')
+            failures += 1
+            frames = traceback.extract_tb(exc.__traceback__)
+            where = f'{Path(frames[-1].filename).name}:{frames[-1].lineno}' if frames else '?'
+            verdict = f'FAILED {type(exc).__name__}: {str(exc)[:200]} ({where})'
+            reasons.append(f'pr #{pr["number"]} ({pr["headRefOid"][:8]}): {type(exc).__name__}: {str(exc)[:160]}')
         print(f'{stamp()} dry run pr {pr["number"]} {pr["headRefOid"][:8]}: {verdict}', flush=True)
     if not failures and skipped == len(prs) + len(unsampled) and skipped:
         failures = 1

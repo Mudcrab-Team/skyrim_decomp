@@ -2221,10 +2221,11 @@ class DryRunTests(Replay):
                 with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
                     self.assertEqual(pr_bot.dry_run_open_prs(bot, sample_limit=5), expected, out.getvalue())
 
-    def timed_replay(self, outcomes, minutes, sample_limit=10, errors=(), unsampled=()):
+    def timed_replay(self, outcomes, minutes, sample_limit=10, errors=(), unsampled=(), large=()):
         """(failures, PRs run, output) of a replay whose PRs each take `minutes`, under a one-hour limit."""
         bot, clock, ran = self.w.bot(dry_run=True), [0.0], []
-        prs = [dict(number=n, headRefOid=f'{n:040x}', author=dict(login='alice'), saved_error=n in errors)
+        prs = [dict(number=n, headRefOid=f'{n:040x}', author=dict(login='alice'), saved_error=n in errors,
+                    large=n in large)
                for n in outcomes]
 
         def sample(_bot, _directory, _limit, skipped):
@@ -2279,15 +2280,14 @@ class DryRunTests(Replay):
         # A full dry run by hand has no limit.
         self.assertEqual(self.timed_replay({n: spend for n in range(1, 6)}, 20, sample_limit=None)[1], [1, 2, 3, 4, 5])
 
-    def test_a_deleted_branch_is_skipped_but_another_git_failure_is_not(self):
-        gone = pr_bot.Stop("git failed (fetch --quiet: fatal: couldn't find remote ref pull/7/head)")
-        spend = pr_bot.WouldSpend('review')
-        failures, ran, out = self.timed_replay({1: gone, 2: spend}, 2)
-        self.assertEqual((failures, ran), (0, [1, 2]))
-        self.assertIn('skipped (deleted branch)', out)
-        # Alone it is no evidence, so it cannot approve the candidate.
-        self.assertEqual(self.timed_replay({1: gone}, 2)[0], 1)
-        self.assertEqual(self.timed_replay({1: pr_bot.Stop('git failed (fetch: no space left)'), 2: spend}, 2)[0], 1)
+    def test_large_prs_run_only_when_no_small_one_tested_the_candidate(self):
+        spend, settled = pr_bot.WouldSpend('review'), dict(done=True)
+        self.assertEqual(self.timed_replay({1: spend, 5: settled, 9: settled}, 1, large=(1,))[1], [5, 9, 1])
+        self.assertEqual(self.timed_replay({1: spend, 2: spend, 9: settled}, 1, large=(1, 2))[1], [9, 1])
+        self.assertEqual(self.timed_replay({1: spend, 5: spend, 9: settled}, 1, large=(1,))[1], [5, 9])
+        # A fault that only the large one shows still fails the update.
+        broken = AttributeError('broken')
+        self.assertEqual(self.timed_replay({1: broken, 9: dict(blocked='conflict')}, 1, large=(1,))[:2], (1, [9, 1]))
 
     def test_dry_run_sample_skips_transient_gh_failure_on_one_pr(self):
         real = self.w.bot(dry_run=True)

@@ -115,8 +115,9 @@ any bot/tooling/policy change in a disposable worktree before updating its
 approved revision pin.
 The replay looks for up to ten recently updated PRs of at most 40 changed files, plus open heads of
 that size with a saved bot error, and ends once the new version did real work on three of them. Change
-`dry_run_sample` to adjust the ten. If there is no small PR, it takes the three smallest recent ones. The replay refuses
-GitHub writes and paid work. It skips a PR whose head moved, whose branch was deleted, that has to wait, or
+`dry_run_sample` to adjust the ten. If no small PR tested anything, it goes on with the smallest
+of the larger ones until one does. The replay refuses
+GitHub writes and paid work. It skips a PR whose head moved, that has to wait, or
 whose `gh` call hit a rate limit, 5xx, network error or timeout. Any other error
 fails it, as does a replay that skipped every PR. A failed update keeps the previous
 approved revision.
