@@ -146,6 +146,8 @@ which over-reports for functions that never touch the flagged declaration.
   `static_assert` needs a message (`docs/contributor-card.md`). Which standard the original
   source was written to is not established. The `-c` recipes (`/TC`) compile a unit as C, for
   library code whose upstream source is C: no `nullptr`, and `<stdint.h>` instead of `<cstdint>`.
+  Use one only after the C++ recipe with the same flags was tried and does not match, and only for a
+  unit whose code carries the library's `COMMUNITY` label.
   The common mistakes that C only warns about (an undeclared function, a pointer of another type)
   are errors there; apart from that, C accepts more than C++.
 - **Annotation format.** Unit header lines: `Source exposure:`, the SPDX line, `Code origin:`,

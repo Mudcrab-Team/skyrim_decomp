@@ -28,6 +28,7 @@ C_FLAGS = ['/TC',
            '/we4087',  # arguments to a function that takes none
            '/we4090',  # const dropped
            '/we4098',  # a value returned from a void function
+           '/we4113',  # a function pointer with another number of parameters
            '/we4133',  # a pointer to another type
            '/we4431',  # a declaration without a type
            '/we4716']  # a function that returns nothing although it declares a value
