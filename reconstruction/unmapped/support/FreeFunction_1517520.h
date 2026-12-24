@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // BSGeometry, NiAlphaProperty, BSShaderProperty, alphaProperty, shaderProperty, alphaFlags, flags: from FreeFunction_1517920.h, labelled there
-// HasAlphaFlag15, HasShaderFlag26, AlphaFlagBit, a_geometry, a_flags, a_bit, kShaderFlag26: GUESS(low); named for the bit each function tests
+// HasAlphaFlag15, HasShaderFlag26, a_geometry, kShaderFlag26: GUESS(low); named for the bit each function tests
 #pragma once
 
 #include <cstdint>

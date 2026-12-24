@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2.json
 // 0xc75020 hkSerializeMultiMap_c75020::insert
 // CI hash: 0xc75020 ?insert@hkSerializeMultiMap_c75020@@QEAAH_KAEBH@Z
-// Adapted bodies: none.
+// Adapted bodies: the compared body, from its twin 0xc59ca0 (unmapped/support/Ownerc59c40_c59ca0)
 #include "Ownerc74e00_c75020.h"
 
 // Files a_value under a_key, ahead of the values already there; returns 1 for a new key, otherwise 0.

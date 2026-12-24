@@ -4,7 +4,7 @@
 // BSScrapArray_79a890: GUESS(low) STANDIN
 // BSTSmartPointerIntrusiveRefCount, Acquire: SYMBOLS(tesv-2013-map); written here for one more element type
 // object: GUESS(low)
-// Adapted bodies: none known. The origin check reports BSTSmartPointerIntrusiveRefCount::Acquire as similar to momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140118c50.cpp:178 (CC0-1.0); that file was not opened while drafting and nothing was adapted from it.
+// Adapted bodies: as named in the .cpp file. The origin check reports BSTSmartPointerIntrusiveRefCount::Acquire as similar to momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140118c50.cpp:178 (CC0-1.0); that file was not opened while drafting and nothing was adapted from it.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140118c50.cpp:178 resembles BSTSmartPointerIntrusiveRefCount::Acquire (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 

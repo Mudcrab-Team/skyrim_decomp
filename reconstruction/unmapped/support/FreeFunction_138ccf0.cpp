@@ -2,7 +2,7 @@
 // Code origin: written from the pinned image listing; the callback templates are in MovableCallback.h.
 // SPDX-License-Identifier: CC0-1.0
 // 0x138ccf0 MoveToHeap_138ccf0
-// CI hash: 0x138ccf0 ?MoveToHeap_138ccf0@@YAPEAV?$MovableCallback@V?$UniquePtr@VResponse138ccf0@@@bnet@@VHttpResponseInfo_130c580@@@bnet@@$$QEAV12@@Z
+// CI hash: 0x138ccf0 ?MoveToHeap_138ccf0@@YAPEAV?$MovableCallback@V?$UniquePtr@VResponse138ccf0@@@bnet@@VHttpResponseInfo_12eea70@2@@bnet@@$$QEAV12@@Z
 // Adapted bodies: none
 #include "FreeFunction_138ccf0.h"
 

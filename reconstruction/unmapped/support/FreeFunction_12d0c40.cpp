@@ -2,7 +2,7 @@
 // Code origin: adapted from 0x12cf840 (unmapped/support/FreeFunction_12cf840): the same copy of the same callback type, returned without its release function.
 // SPDX-License-Identifier: CC0-1.0
 // 0x12d0c40 CopyToHeap_12d0c40
-// CI hash: 0x12d0c40 ?CopyToHeap_12d0c40@@YAPEAV?$Callback@V?$FixedString@$0IAA@$00$00V?$StdAllocator@D@impl@bnet@@@impl@bnet@@VHttpResponseInfo@3@@bnet@@AEBV12@@Z
+// CI hash: 0x12d0c40 ?CopyToHeap_12d0c40@@YAPEAV?$MovableCallback@V?$FixedString@$0IAA@$00$00V?$StdAllocator@D@impl@bnet@@@impl@bnet@@VHttpResponseInfo@3@@bnet@@AEBV12@@Z
 // Adapted bodies: the body, from reconstruction/unmapped/support/FreeFunction_12cf840.cpp (CC0-1.0)
 #include "FreeFunction_12d0c40.h"
 

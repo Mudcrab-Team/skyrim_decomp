@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing and its RTTI; community declarations; sibling sources; names from a sibling symbol file (fo4-pdb); Fallout 4 sibling (f4_decomp) body named by the origin check only, not opened).
 // Code origin: original reconstruction from the pinned image listing; the factory form follows the matched 0xf64340 (reconstruction/gamebryo/nianimation/NiTransformInterpolator_f64340.cpp).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: none known. The origin check reports NiPoint3::operator= as similar to momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 (CC0-1.0); that file was not opened while drafting and nothing was adapted from it.
+// Adapted bodies: as named in the .cpp file. The origin check reports NiPoint3::operator= as similar to momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 (CC0-1.0); that file was not opened while drafting and nothing was adapted from it.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // NiPathInterpolator, NiKeyBasedInterpolator: EXE_RTTI
 // NiPathInterpolator::CreateClone, NiObject, NiCloningProcess, NiPoint3, NiQuaternion, MemoryManager, Allocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

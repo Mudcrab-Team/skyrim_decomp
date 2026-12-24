@@ -2,7 +2,7 @@
 // Code origin: twin of 0x128ac00 (unmapped/support/FreeFunction_128ac00): source copied, the response type replaced.
 // SPDX-License-Identifier: CC0-1.0
 // 0x12cf840 Function12cf840
-// CI hash: 0x12cf840 ?Function12cf840@@YA?AVHolder12cfb10@@AEBV?$Callback@V?$FixedString@$0IAA@$00$00V?$StdAllocator@D@impl@bnet@@@impl@bnet@@VHttpResponseInfo@3@@bnet@@@Z
+// CI hash: 0x12cf840 ?Function12cf840@@YA?AV?$UniquePtr@V?$MovableCallback@V?$FixedString@$0IAA@$00$00V?$StdAllocator@D@impl@bnet@@@impl@bnet@@VHttpResponseInfo@3@@bnet@@@bnet@@AEBV?$MovableCallback@V?$FixedString@$0IAA@$00$00V?$StdAllocator@D@impl@bnet@@@impl@bnet@@VHttpResponseInfo@3@@2@@Z
 // Adapted bodies: the body, from reconstruction/unmapped/support/FreeFunction_128ac00.cpp (CC0-1.0)
 #include "FreeFunction_12cf840.h"
 

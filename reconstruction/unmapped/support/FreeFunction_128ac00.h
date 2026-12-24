@@ -4,7 +4,7 @@
 // bnet::Telemetry::EventResponse, bnet::impl::FixedString: EXE_RTTI; the members are not named there
 // Capacity, Flag1, Flag2, FixedString::heap, length, inlineText, EventResponse::text, Function128ac00, EventCallback128ac00, Release_128ae50, a_source: GUESS(low)
 // bnet::UniquePtr, bnet::HttpResponseInfo, bnet::MovableCallback: declared and labelled in the included headers
-// Adapted bodies: none known. The origin check reports FixedString::FixedString as similar to momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142610000_c_gs.cpp:1233 (CC0-1.0); that file was not opened while drafting and nothing was adapted from it.
+// Adapted bodies: as named in the .cpp file. The origin check reports FixedString::FixedString as similar to momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142610000_c_gs.cpp:1233 (CC0-1.0); that file was not opened while drafting and nothing was adapted from it.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142610000_c_gs.cpp:1233 resembles FixedString::FixedString (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 

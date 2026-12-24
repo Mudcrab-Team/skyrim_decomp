@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0x14689d0 bnet::Function1468920::CallableBase<bnet::Function1468920::ICopyableCallable, bnet::Handler14689d0>::Invoke
 // CI hash: 0x14689d0 ?Invoke@?$CallableBase@VICopyableCallable@?$FunctionImpl@UCopyable@attrib@detail@bnet_std@@$$A6AX$$QEAU?$CallbackParams@UResponse1468920@bnet@@VErrorText1468920@2@@bnet@@@Z@detail@bnet_std@@UHandler14689d0@bnet@@@?$FunctionImpl@UCopyable@attrib@detail@bnet_std@@$$A6AX$$QEAU?$CallbackParams@UResponse1468920@bnet@@VErrorText1468920@2@@bnet@@@Z@detail@bnet_std@@UEAAX$$QEAU?$CallbackParams@UResponse1468920@bnet@@VErrorText1468920@2@@bnet@@@Z
-// Adapted bodies: the move constructor of bnet::CallbackParams, from unmapped/support/CallableBase_13aaae0.cpp
+// Adapted bodies: the compared body, from unmapped/support/CallableBase_13aaae0.cpp
 #include "CallableBase_14689d0.h"
 
 // Hands the reply to the stored callback, which takes it by value.

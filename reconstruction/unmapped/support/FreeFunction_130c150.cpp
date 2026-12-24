@@ -2,7 +2,7 @@
 // Code origin: adapted from 0x130b030 (unmapped/support/FreeFunction_130b030): the same copy of the same callback type, returned without its release function.
 // SPDX-License-Identifier: CC0-1.0
 // 0x130c150 CopyToHeap_130c150
-// CI hash: 0x130c150 ?CopyToHeap_130c150@@YAPEAV?$Callback@UResponse130b030@@VHttpResponseInfo@bnet@@@bnet@@AEBV12@@Z
+// CI hash: 0x130c150 ?CopyToHeap_130c150@@YAPEAV?$MovableCallback@UResponse130b030@@VHttpResponseInfo@bnet@@@bnet@@AEBV12@@Z
 // Adapted bodies: the body, from reconstruction/unmapped/support/FreeFunction_130b030.cpp (CC0-1.0)
 #include "FreeFunction_130c150.h"
 
