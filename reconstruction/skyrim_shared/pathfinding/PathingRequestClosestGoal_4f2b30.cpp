@@ -31,6 +31,7 @@ bool PathingRequestClosestGoal::PathBuilder::BuildPath(const BSTSmartPointer4f2b
         request.Goal.Location.uiClientData = clientData;
         if (BuildPathToGoal(request, solutions[i])) {
             const float length = solutions[i].ComputeDetailedPathLength();
+            // A length that is not a number also passes this test.
             if (!(length >= bestLength)) {
                 bestLength = length;
                 bestGoal = i;

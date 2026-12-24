@@ -7,7 +7,7 @@
 // ProcessLists: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // DataHandler205ff0, DataHandler205ff0::ConstructObject, Process205ff0, ActorHandle205ff0, ActorHandle205ff0::handle, Actor205ff0, Actor205ff0::GetCurrentProcessType, Actor205ff0::GetActorHandle, Actor205ff0::currentProcess, ProcessLists::RemoveReference: GUESS(low) STANDIN
 // LookupFormByID205ff0, GetFormFile205ff0, g_cell21a3670, g_worldSpace21a3678, g_dataHandler219ded8, g_processLists219e570, gFlags_tls_0x670, g_suppressCellCreation_tls_0x5d8: GUESS(low) STANDIN
-// a_cacheSize, a_offset, a_form, a_file, a_formID, a_cellX, a_cellY, a_index, a_queued, a_check, a_source, a_actor, a_processType, a_data, a_outRef, unk00, unk68: GUESS(low) STANDIN
+// kCacheSize, kCell, kWorldSpace, kActor, kInitiallyDisabled, a_cacheSize, a_offset, a_form, a_file, a_formID, a_cellX, a_cellY, a_index, a_queued, a_check, a_source, a_actor, a_processType, a_data, a_outRef, unk00, unk68: GUESS(low) STANDIN
 // TESForm, TESObjectREFR, NiPointer, BSHandleRefObject: declared in the included headers
 #pragma once
 

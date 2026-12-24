@@ -23,8 +23,8 @@ public:
     NiObject* GetObjectFromLinkID();  // callee at 0xee5390
 };
 
-// Whether every coordinate is an ordinary number. It is NiPoint3::IsOk in the game; it is a free function here
-// because the shared NiPoint3 declaration does not have it.
+// Whether every coordinate is an ordinary number. It is probably a member of NiPoint3 in the game (a guess); it is a free
+// function here because the shared NiPoint3 declaration does not have it.
 bool IsPointOk(const NiPoint3& a_point);  // callee at 0xedbd10
 
 // Partial: only what the geometry touches while it links.

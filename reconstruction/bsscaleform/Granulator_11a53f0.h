@@ -8,7 +8,7 @@
 // allocSegment, Alloc, IsEmpty, GetFirst, PushBack, Remove, SetPrev, SetNext, GetPrev, GetNext, GetKey, GetChild, SetChild, SetParent: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // UseCount, AddrParent, AddrChild, Headers, Buffer, Size, AlignShift, HeadBytes, pSysAlloc, Granularity, HdrPageSize, HdrCapacity, MinAlign, MaxAlign, HasRealloc, HdrList, FreeSeg, UsedSeg, Footprint, Allocator, Root: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // kFirstSegOffset, g_upperBits1ab7ad0, Slot01, Slot02, Slot03: GUESS(low)
-// Adapted bodies: PushBack, SetPrev, SetNext are treated as adapted; the sources below have bodies of the same shape.
+// Adapted bodies: UpperBit and the accessors follow the source above; PushBack, SetPrev, SetNext are treated as adapted too, the sources below have bodies of the same shape.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_142063a30.cpp:462
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142410000_d_gs.cpp:168
 #pragma once

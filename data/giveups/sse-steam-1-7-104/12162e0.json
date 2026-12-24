@@ -6,7 +6,6 @@
     {
       "category": "register-schedule",
       "tried": [
-        "measured on its sibling 0x11c15f0 only",
         "23 measured drafts, shared with the sibling 0x11c15f0"
       ],
       "still_differs": "one saved register differs: the one that keeps the table address of the base functor",

@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401e0000_1_f4.cpp:50
 // MiscStatManager, MiscStat, KillSDM, kName, kCategory: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// g_miscStatsInitialized, g_miscStats, value, unk14: GUESS(low)
+// g_miscStatsInitialized, g_miscStats, kStatMemoryContext, value, unk14: GUESS(low)
 // BSTArray, BSFixedString: declared in the included headers
 #pragma once
 

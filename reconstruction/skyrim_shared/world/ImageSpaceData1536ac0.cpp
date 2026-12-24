@@ -10,7 +10,8 @@
 
 #include <cstdint>
 
-// The radius takes four bits of the last member, above three bits of flags.
+// The radius sits in the last member above three bits of flags, and its mask covers four bits.
+// NOTE: original quirk: the radius is read without the mask, so higher bits enter it and stay in the flags as well.
 static constexpr std::uint32_t kSkyBlurShift = 3;
 static constexpr std::uint32_t kSkyBlurMask = 0xFu << kSkyBlurShift;
 

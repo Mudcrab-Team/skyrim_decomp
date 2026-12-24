@@ -26,6 +26,6 @@ bool WaterNodeAndTangentModifyFunctor::operator()(BSPathingNode& a_node) const
         }
     }
 
-    a_node.location.clientData |= kSnappedToPlane;
+    a_node.location.clientData |= kWaterHandled;
     return true;
 }

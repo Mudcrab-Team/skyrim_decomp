@@ -7,7 +7,7 @@
 
 #include "gamebryo/nimain/NiTArrayfa3e90.h"
 
-// An object that a mesh emitter keeps in its list.
+// An object of a list, probably that of a mesh emitter (a guess).
 class MeshEmitterObjectfb5080 : public NiRefObject
 {
 };

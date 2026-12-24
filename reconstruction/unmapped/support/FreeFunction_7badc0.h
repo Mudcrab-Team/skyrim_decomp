@@ -173,7 +173,8 @@ public:
     BSPathingLocation Function4d7410(const NiPoint3& a_position, TESObjectREFR* a_reference);  // callee at 0x4d7410
 };
 
-// The squares of these limit how far the found door may be from the one it is searched for.
+// A door farther from the search target than this always qualifies; a nearer one must be closer to the walker than to
+// the target. The first value holds when the target is indoors. The code compares squares.
 constexpr float kInteriorDistance = 128.0f;
 constexpr float kExteriorDistance = 800.0f;
 

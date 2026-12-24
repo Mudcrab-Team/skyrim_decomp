@@ -25,7 +25,7 @@ public:
 constexpr std::uint32_t kReflectionMemoryContext = 0x61;
 constexpr std::int32_t  kNotFound = -1;
 
-// The references that a water surface reflects.
+// The references that a surface reflects, probably water (a guess from the class name).
 class ExtraReflectedRefs
 {
 public:

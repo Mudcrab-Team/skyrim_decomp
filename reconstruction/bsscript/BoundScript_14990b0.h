@@ -6,7 +6,7 @@
 // ScriptPointer14990b0, pObject, Acquire, Release, SettingArray14990b0, refCount, name, countAndDiffType, unk14, unk00, old: GUESS(low) STANDIN
 // a_result, a_type, a_diffType, a_values, a_object, a_size, a_settingCount, a_memory, a_settings: GUESS(low) STANDIN
 // BSScrapArrayAllocator, BSTArrayBase, MemoryManager, ScopedCtx_147420: declared and labelled in the included headers
-// Adapted bodies: operator new (operatornew) is treated as adapted; the sources below have a body of the same shape.
+// Adapted bodies: operator new (operatornew) is treated as adapted; the source above has a body of the same shape.
 #pragma once
 
 #include <cstddef>

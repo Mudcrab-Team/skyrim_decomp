@@ -6,7 +6,10 @@
 // Scaleform, HeapPT, DualTNode, TreeSeg, ListNode, SizeAccessor, AddrAccessor, RadixTree, RadixTreeMulti: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0) STANDIN
 // pullBest, InitSegment, PullBestGrEq, FindBestGrEq, FindGrEq, Remove, alignmentIsOK: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // pPrev, pNext, Parent, Child, AddrParent, AddrChild, ParentSeg, Size, Tree, Root, MinShift, MinSize, MinMask, SizeTree, AddrTree, FreeBlocks: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// GetMinSize, Insert, kMinHeadSize: GUESS(low)
+// Insert: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// GetMinSize, kMinHeadSize: GUESS(low)
+// Adapted bodies: PullBestGrEq, FindBestGrEq, alignmentIsOK and the short pullBest follow the source above, Insert the source below.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142410000_d_o2.cpp:1066
 #pragma once
 
 #include <cstddef>

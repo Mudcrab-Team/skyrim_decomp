@@ -4,7 +4,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142550000_a_f4.cpp:6
 // WaterNodeAndTangentModifyFunctor, planeNormal, planePoint: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // NiPoint3, BSPathingNode, BSNavmeshMath: declared in BSPathingNode.h
-// g_pointOrigin331c458, kSnappedToPlane: GUESS(low) STANDIN
+// g_pointOrigin331c458, kWaterHandled: GUESS(low) STANDIN
 #pragma once
 
 #include "BSPathingNode.h"
@@ -20,7 +20,7 @@ public:
 
 private:
     // Marks a node this functor has handled.
-    static constexpr std::uint8_t kSnappedToPlane = 0x10;
+    static constexpr std::uint8_t kWaterHandled = 0x10;
 
     const NiPoint3* planePoint;   // 00
     const NiPoint3* planeNormal;  // 08
