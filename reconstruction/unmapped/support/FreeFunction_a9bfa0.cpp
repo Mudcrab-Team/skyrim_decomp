@@ -56,7 +56,7 @@ enum
   }\
 }
 
-// The next two are static helpers of the same upstream file; they are not compared here.
+// The static helpers of the functions below are from the same upstream file; they are not compared here.
 /* Initialize a new block.
  */
 // trees.c:409
@@ -116,7 +116,6 @@ static inline void scan_tree(deflate_state *s, ct_data *tree, int max_code)
     }
 }
 
-// bi_windup is called as well: that call goes to Functiona9c600, which has a unit of its own already.
 /* Construct the Huffman tree for the bit lengths and return the index in
  * bl_order of the last bit length code to send.
  */
@@ -190,6 +189,7 @@ static inline int detect_data_type(deflate_state *s)
 
 /* Flush the bit buffer and align the output on a byte boundary
  */
+// bi_windup is called as well: that call goes to Functiona9c600, which has a unit of its own already.
 // trees.c:1184
 static inline void bi_windup(deflate_state *s)
 {

@@ -72,9 +72,8 @@ uLong adler32(uLong adler, const Bytef *buf, uInt len);  // at 0xa9a8b0
 // adapters keep upstream's calls as they are and convert the types in one place.
 inline uLong crc32(uLong crc, const Bytef *buf, uInt len)
 {
-    // RULE-EXCEPTION: R19, main's unit of crc32 declares the function as a member that takes the buffer only, with the
-    // running CRC in place of its object pointer. It takes (crc, buf, len) in zlib; the address of main's function is read
-    // here under that signature.
+    // RULE-EXCEPTION: R19, main's unit of crc32 declares it as a member of a placeholder class that takes the buffer only.
+    // The signature in zlib is (crc, buf, len), so main's function is called here under that signature.
     union
     {
         std::uint32_t (Obja9ac80::*member)(std::uint64_t);

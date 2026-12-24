@@ -11,6 +11,7 @@
 
 // This unit is compiled as C, as the library is, so its header holds what the C and the C++ units of zlib share.
 #include <stddef.h>
+#include <assert.h>
 
 // zconf.h and zutil.h: the types of the library
 typedef unsigned char Byte;
@@ -376,7 +377,7 @@ void fill_window(deflate_state *s);  // at 0xa9a3a0
 extern "C"
 #endif
 void _tr_flush_block(deflate_state *s, charf *buf, ulg stored_len, int last);  // at 0xa9bfa0
-// Main has this one as a member function of a leaf unit, which a unit compiled as C cannot call.
+// A stand-in under upstream's name: main has this one as a member function of a leaf unit, which a unit compiled as C cannot call.
 #ifdef __cplusplus
 extern "C"
 #endif
