@@ -1732,9 +1732,9 @@ class SmallFixTests(Replay):
         path = folder / name
         path.write_text(path.read_text().replace('Original fixture code', 'Fixed fixture code'))
 
-    def push(self):
+    def push(self, step=None):
         with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
-            sha = self.bot.push_small_fix(self.pr())
+            sha = (step or self.bot.push_small_fix)(self.pr())
         git(self.w.src, 'fetch', '-q', 'origin', 'pr7')
         git(self.w.src, 'push', '-q', '-f', 'origin', f'{sha}:refs/pull/7/head')
         self.w.github.prs[7]['head'] = sha
@@ -1759,6 +1759,43 @@ class SmallFixTests(Replay):
         self.assertIn('\n\nSmall fix by maintainer: 0x2000\n\nCo-authored-by: alice', body)
         self.assertLess(body.index('alice'), body.index('Co-authored-by: maintainer <2+maintainer@'))
         self.assertIn('Co-authored-by: alice', git(self.w.origin, 'log', '-1', '--format=%B', sha))
+
+    def test_a_merge_of_main_by_the_bot_keeps_the_approvals_of_unchanged_units(self):
+        self.offered()
+        self.w.move_main({'docs/other.md': 'Moved on.\n'})
+        first = self.push(self.bot.merge_main_into_branch)
+        self.w.move_main({'docs/other.md': 'Moved on again.\n'})
+        second = self.push(self.bot.merge_main_into_branch)  # merged again before anything was reviewed
+        self.assertEqual(len({self.old, first, second}), 3)
+        self.assertEqual(self.bot.small_fixes(7), [])
+        self.reject = set()
+        result, said = self.run_pr()
+        self.assertTrue(self.merged(7), (result, said))
+        self.assertEqual([rvas for rvas, _ in self.asked], [[0x1000, 0x2000], [0x2000]])
+        self.assertEqual(result['verdicts'], {'0x1000': 'matched', '0x2000': 'matched'})
+
+    def test_a_merge_of_main_that_changes_what_a_unit_compiles_brings_it_back_to_the_reviewer(self):
+        self.offered()
+        self.w.move_main({'docs/other.md': 'Moved on.\n'})
+        sha = self.push(self.bot.merge_main_into_branch)
+        state, units = self.w.state(self.bot, 7, sha), {unit_path(0x1000): [0x1000]}
+        with mock.patch.object(self.bot, 'unit_text_digest', return_value='changed'):
+            self.assertEqual(self.bot.kept_approvals(state, [0x1000], units), {})
+        read = state.get('carried_review')['units'][unit_path(0x1000)]
+        with mock.patch.object(self.bot, 'unit_text_digest', return_value=read):
+            self.assertEqual(list(self.bot.kept_approvals(state, [0x1000], units)), [0x1000])
+            # A unit the first review never read has no digest to compare with.
+            self.assertEqual(self.bot.kept_approvals(state, [0x1000], {unit_path(0x3000): [0x1000]}), {})
+
+    def test_a_merge_of_main_over_an_unreviewed_small_fix_passes_its_approvals_on(self):
+        self.fix(self.offered())
+        self.push()
+        self.w.move_main({'docs/other.md': 'Moved on.\n'})
+        self.push(self.bot.merge_main_into_branch)
+        self.reject = set()
+        result, said = self.run_pr()
+        self.assertTrue(self.merged(7), (result, said))
+        self.assertEqual([rvas for rvas, _ in self.asked], [[0x1000, 0x2000], [0x2000]])
 
     def test_land_leaves_the_rejected_function_out_without_another_review(self):
         self.offered()

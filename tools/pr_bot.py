@@ -4244,14 +4244,29 @@ class Bot:
             self.run(['git', 'worktree', 'remove', '--force', folder], check=False)
         return sha
 
+    def carry_review(self, number, head, merged):
+        """Hand the review of `head` to `merged`, the head this bot made by merging main into it.
+
+        A head that was not reviewed itself passes on what it was given; `kept_approvals` decides what still counts.
+        """
+        if self.config.get('review_backend') != 'session':
+            return
+        old = State(self.work / 'state', number, head)
+        text, digests = old.get('review_text') or old.get('review_text-c'), old.get('review_digests')
+        given = (dict(review=text, reviewer=old.get('reviewer'), units=digests, files=[]) if text and digests
+                 else old.get('small_fix') or old.get('carried_review'))
+        if given:
+            State(self.work / 'state', number, merged).set('carried_review', given)
+
     def kept_approvals(self, state, functions, units):
-        """{rva: its row in the parent head's review} for `functions` that a small fix left as they were approved.
+        """{rva: its row in the parent head's review} for `functions` that a small fix, or this bot's merge of main,
+        left as they were approved.
 
         Kept only when the review of the direct parent approved it, the fix edited neither file of its unit, and the
         unit's digest over its whole include closure is still the approved one, so a header the fix changed, or
         that moved on main, brings every unit that includes it back to the reviewer.
         """
-        fix = state.get('small_fix')
+        fix = state.get('small_fix') or state.get('carried_review')
         if (not fix or not fix.get('review') or self.config.get('review_backend') != 'session'
                 or fix.get('reviewer') != self.session_model()):
             return {}
@@ -4263,11 +4278,13 @@ class Bot:
             return {}
         out = {}
         for cpp, rvas in units.items():
-            mine = [r for r in rvas if r in functions and str(r) in fix['approved']
+            # A small fix names the approved functions, a carried review the units it read.
+            read = {r: fix['units'].get(cpp) if 'units' in fix else fix['approved'].get(str(r)) for r in rvas}
+            mine = [r for r in rvas if r in functions and read[r]
                     and (rows.get(f'0x{r:x}') or {}).get('verdict') == 'approve']
             if mine and not {cpp, cpp[:-4] + '.h'} & {*fix['files'], *fix.get('also', ())}:
                 digest = self.unit_text_digest(cpp)
-                out.update({r: rows[f'0x{r:x}'] for r in mine if fix['approved'][str(r)] == digest})
+                out.update({r: rows[f'0x{r:x}'] for r in mine if read[r] == digest})
         return out
 
     def self_review_view(self, pr):
@@ -7231,7 +7248,7 @@ class Bot:
                 else:
                     self.used.reviewer = self.session_model()
                 if kept:
-                    print(f'{stamp()} {len(kept)} approval(s) kept from the head before the small fix, {len(due)} reviewed',
+                    print(f'{stamp()} {len(kept)} approval(s) kept from the head before, {len(due)} reviewed',
                           flush=True)
                 if not kept:
                     return texts[-1]
@@ -8864,6 +8881,8 @@ class Bot:
             # An older comment would keep telling the author to merge; a PR with none gets no new one.
             self.say(pr['number'], sticky_body(pr['headRefOid'], MAIN_MERGED_COMMENT), create=False)
         else:
+            # A head replaced meanwhile must not get a notice about conflicts its author may have resolved (#3607).
+            self.check_head(pr['number'], pr['headRefOid'], 'asking the author to merge main')
             meta = dict(head=pr['headRefOid'], kind='conflict', conflict_logic=CONFLICT_LOGIC,
                         code=(self.code_sha if self.code_sha != 'unknown' else None),
                         merge_error='1' if merge_error else None)
@@ -9000,7 +9019,10 @@ class Bot:
                 # A refused push (auth, network or a race with the author) is the bot's attempt failing, not a
                 # conflict the author left.
                 raise Stop(f'pushing the merge of main to PR #{number} failed')
-            return sha if pushed.returncode == 0 else None
+            if pushed.returncode:
+                return None
+            self.carry_review(number, head, sha)
+            return sha
         finally:
             with self.root_lock:
                 self.run(['git', 'worktree', 'remove', '--force', scratch], check=False)
