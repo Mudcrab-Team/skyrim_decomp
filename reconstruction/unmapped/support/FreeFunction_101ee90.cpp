@@ -478,7 +478,7 @@ inline void GetSurfaceInfo(std::size_t width, std::size_t height, DXGI_FORMAT fm
 }
 
 // Lists where every mip of every picture lies in the file, and leaves out the mips that are larger than maxsize.
-// NOTE: original counts the mips it leaves out for every picture of an array; the 2015 text counts them for the first one only.
+// NOTE: original counts the mips it leaves out for every picture of an array; the text of 8fe9c87 counts them for the first one only.
 HRESULT FillInitData(std::size_t width, std::size_t height, std::size_t depth, std::size_t mipCount, std::size_t arraySize, DXGI_FORMAT format, std::size_t maxsize, std::size_t bitSize, const std::uint8_t* bitData,
     std::size_t& twidth, std::size_t& theight, std::size_t& tdepth, std::size_t& skipMip, D3D11_SUBRESOURCE_DATA* initData)
 {
@@ -939,7 +939,8 @@ HRESULT CreateTextureFromDDS(ID3D11Device* d3dDevice, const DDS_HEADER* header, 
         break;
     }
 
-    // NOTE: original holds this array in a pointer of one element, so it is released with the scalar delete.
+    // NOTE: original releases this array of plain records with the scalar delete: its pointer names one element, where the text of 8fe9c87
+    // names an array (D3D11_SUBRESOURCE_DATA[]).
     std::unique_ptr<D3D11_SUBRESOURCE_DATA> initData( new D3D11_SUBRESOURCE_DATA[mipCount * arraySize] );
     if ( !initData )
     {
@@ -1064,7 +1065,7 @@ inline HRESULT LoadTextureDataFromStream(NiBinaryStream* stream, std::uint8_t*& 
 }
 
 // Reads a DDS file from a stream, hands out a copy of its header and makes a texture from its pixels.
-// NOTE: original reads from a stream, copies the header out and gives the file's block back itself; the 2015 text leaves the block to a holder.
+// NOTE: original reads from a stream, copies the header out and gives the file's block back itself; the text of 8fe9c87 leaves the block to a holder.
 HRESULT CreateDDSTextureFromStream(ID3D11Device* d3dDevice, NiBinaryStream* stream, NiTexture::RendererData** texture, DDS_HEADER* headerOut, std::uint32_t maxsize, std::int32_t forceSRGB)
 {
     // NOTE: original refuses only when the stream and the result pointer are both missing.
