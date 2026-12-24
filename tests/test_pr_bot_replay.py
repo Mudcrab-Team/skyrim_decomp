@@ -611,9 +611,12 @@ class SelfTestCommandTests(unittest.TestCase):
     """The real command, so outside Replay, whose world answers every subprocess."""
 
     def test_the_self_test_passes_here_and_names_a_failure(self):
-        with mock.patch.dict('os.environ', {'SR_BOT_LOGIN': 'somebody-else'}):
-            self.assertIsNone(pr_bot.self_test())
-        with mock.patch.object(pr_bot, 'SELF_TEST', 'tests.test_pr_bot_replay.NoSuchTest'):
+        with tempfile.TemporaryDirectory() as tmp:
+            signing = Path(tmp) / 'gitconfig'  # as on a host whose operator signs commits
+            signing.write_text('[commit]\n\tgpgsign = true\n[gpg]\n\tprogram = no-such-program\n')
+            with mock.patch.dict('os.environ', {'SR_BOT_LOGIN': 'somebody-else', 'GIT_CONFIG_GLOBAL': str(signing)}):
+                self.assertIsNone(pr_bot.self_test())
+        with mock.patch.object(pr_bot, 'SELF_TEST', 'test_pr_bot_replay.NoSuchTest'):
             self.assertIn('FAILED', pr_bot.self_test())
 
 

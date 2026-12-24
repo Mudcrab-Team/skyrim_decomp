@@ -9879,7 +9879,7 @@ REPLAY_MAX_FILES = 40  # a PR that changes more files is replayed only when no s
 REPLAY_LOOKS = 30  # recent PRs whose size is looked up for one sample; each is one GitHub call
 
 
-SELF_TEST = 'tests.test_pr_bot_replay.UpdateSelfTest'
+SELF_TEST = 'test_pr_bot_replay.UpdateSelfTest'  # run from tests/, so an installed `tests` package cannot shadow it
 SELF_TEST_TIMEOUT = 120
 
 
@@ -9887,11 +9887,13 @@ def self_test():
     """Run a made-up PR from intake to merge with this checkout's code; None when it passes, else what went wrong.
 
     Everything outside the bot is a script there, so it needs no open PR, network, compiler or reviewer. That makes
-    it the check for a repository that has no PRs yet. The bot's own settings are left out of its environment.
+    it the check for a repository that has no PRs yet. The bot's own settings and the host's Git
+    settings are left out: a host that signs its commits has no key for the made-up author.
     """
-    env = {name: value for name, value in os.environ.items() if not name.startswith('SR_')}
+    env = {name: value for name, value in os.environ.items() if not name.upper().startswith(('SR_', 'GIT_'))}
+    env.update(GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM='1')
     try:
-        done = subprocess.run([sys.executable, '-m', 'unittest', SELF_TEST], cwd=ROOT, env=env, capture_output=True,
+        done = subprocess.run([sys.executable, '-m', 'unittest', SELF_TEST], cwd=ROOT / 'tests', env=env, capture_output=True,
                               text=True, errors='replace', timeout=SELF_TEST_TIMEOUT)
     except subprocess.TimeoutExpired:
         return f'no result after {SELF_TEST_TIMEOUT} s'
