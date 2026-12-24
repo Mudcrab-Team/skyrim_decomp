@@ -2486,7 +2486,7 @@ class ReviewContextTests(unittest.TestCase):
             self.assertIn('a clean body origin report plus your own spot check of the FNV index is enough', text)
 
     def test_claude_is_not_sent_to_an_index_outside_its_working_directory(self):
-        refused = 'If that read is refused, do not try again: record it once, as ' + self.NO_INDEX
+        refused = 'If that read is refused, do not try again, and do not reject for it: record it once, as ' + self.NO_INDEX
         with tempfile.TemporaryDirectory() as other:
             (Path(other) / 'fnv_index.jsonl').write_text('{}\n')
             link = (self.tree / pr_bot.FNV_INDEX).parent

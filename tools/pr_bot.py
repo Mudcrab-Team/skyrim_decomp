@@ -156,7 +156,7 @@ CODEX_PAUSE = 1800  # seconds either reviewer is skipped after an account failur
 CLAUDE_RETRY_WAIT = 20  # seconds before the one retry of a Claude call that failed on a busy server
 ACCOUNT_FAILURE = re.compile(r'credit|quota|rate.?limit|usage limit|insufficient|billing|capacity|overloaded|'
                              r'too many requests|\b429\b|unauthorized|\b401\b|log(?:ged)?[ -]?in|sign(?:ed)?[ -]?in|'
-                             r'\bauth\b|authentication|token expired|not authenticated|hit your (?:[\w.-]+ ){0,4}limit', re.I)
+                             r'\bauth\b|authentication|token expired|not authenticated|hit your (?:(?!token)[\w.-]+ ){0,4}limit', re.I)
 # The account failures that pass within seconds; a used-up limit or a missing sign-in does not.
 SERVER_BUSY = re.compile(r'overloaded|too many requests|\b(?:429|503|529)\b', re.I)
 CODEX_STDERR_TAIL = 5  # closing stderr lines searched for an account failure when codex printed no ERROR line
@@ -4871,7 +4871,7 @@ class Bot:
         index = self.fnv_index_readable(backend)
         gap = 'the note "FNV index not available on this host" on the first function only. '
         # The prompt written for Codex also goes to Claude when Codex is unavailable.
-        refused = (f'If that read is refused, do not try again: record it once, as {gap}'
+        refused = (f'If that read is refused, do not try again, and do not reject for it: record it once, as {gap}'
                    if index and backend == 'codex' and not self.fnv_index_readable('claude') else '')
         out += ['', '## Mechanical readiness lint (tools/lint_review_readiness.py on the unit files)',
                 '\n'.join(filter(None, lint)) or 'clean',

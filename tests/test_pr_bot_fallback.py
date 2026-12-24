@@ -320,6 +320,12 @@ class FallbackTests(unittest.TestCase):
                 with self.assertRaises(pr_bot.ReviewerPaused):
                     self.bot.run_claude('p', self.out)
 
+    def test_a_token_limit_of_one_call_is_not_a_used_up_account(self):
+        self.claude = (1, b'', b"You've hit your output token limit")
+        with self.assertRaisesRegex(pr_bot.Stop, 'claude failed'):
+            self.bot.run_claude('p', self.out)
+        self.assertEqual(self.bot.claude_paused_until[0], 0)
+
     def test_a_reset_just_before_midnight_is_still_just_passed_after_it(self):
         for said in ('resets 11:59pm', 'resets Dec 31, 11:59pm'):
             with self.subTest(said=said):
