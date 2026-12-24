@@ -12,8 +12,10 @@ sys.path.insert(0, str(ROOT / 'tests'))
 sys.path.insert(0, str(ROOT / 'tools'))
 import build_index  # noqa: E402
 import build_leaderboard  # noqa: E402
+import claimable  # noqa: E402
 import record  # noqa: E402
 import record_store  # noqa: E402
+import target_hashes  # noqa: E402
 from check import validate  # noqa: E402
 from check import DIGEST_METHOD  # noqa: E402
 from digest_v2 import tu_digest  # noqa: E402
@@ -41,6 +43,17 @@ class RecordTests(GateFixture, unittest.TestCase):
     def apply(self, rvas=None, **kw):
         return record.apply(self.root, 'synthetic-fixture', rvas or [self.fn['rva']], BLOB,
                             model='gpt-6.1-terra', task_id='pr-bot-1-abcd', **kw)
+
+    def test_the_target_hashes_are_loaded_once_and_the_bounds_resolved_once_for_all_functions(self):
+        loads, resolved = [], []
+        real_load, real_resolve = target_hashes.load_manifest, claimable.resolve_many
+        with mock.patch.object(target_hashes, 'load_manifest', lambda *a, **k: loads.append(1) or real_load(*a, **k)), \
+                mock.patch.object(claimable, 'resolve_many', lambda *a, **k: resolved.append(1) or real_resolve(*a, **k)):
+            out = self.apply([self.fn['rva'], 0x7770, 0x7780])
+        self.assertEqual(out['recorded'], [self.fn['rva']])
+        self.assertEqual(out['refused'], {0x7770: 'not in inventory', 0x7780: 'not in inventory'})
+        self.assertLessEqual(len(loads), 1)
+        self.assertEqual(len(resolved), 1)
 
     def test_rows_point_at_their_own_report_and_validate(self):
         out = self.apply()
