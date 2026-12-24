@@ -1,8 +1,21 @@
 // Source exposure: mixed (community declarations; code and names from the public Fallout 4 decompilation momusdigital/f4_decomp; the pinned image listing).
 // Code origin: the vector arithmetic of 0xefe640 and 0xf274e0, written out from the pinned image listing; the operators follow the helper types beside the Fallout 4 bodies those units cite.
-// Adapted bodies: NiPoint3 copy, assignment, sum and scaling, adapted from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141bb0000_1_f2.cpp (CC0-1.0); NiPoint3::Cross and NiPoint3::Dot, adapted from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141bf0000_a_f2.cpp (CC0-1.0)
+// Adapted bodies: the copy constructor, NiPoint3::operator=, NiPoint3::operator+, NiPoint3::operator*, adapted from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141bb0000_1_f2.cpp (CC0-1.0); NiPoint3::operator-, NiPoint3::Cross, NiPoint3::Dot, adapted from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141bf0000_a_f2.cpp (CC0-1.0); NiPoint3::operator+= is written here in the same form.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141bb0000_1_f2.cpp:8
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141bf0000_a_f2.cpp:8
+// The origin check also reports NiPoint3::operator+=, NiPoint3::operator+, NiPoint3::operator-, NiPoint3::operator*, NiPoint3::Dot, NiPoint3::Cross as similar to src/RE/N/NiPoint3.cpp of CharmedBaryon/CommonLibSSE-NG@b93280e (MIT) and of powerof3/CommonLibSSE@654e55f (GPL-3.0); neither file was opened while drafting and nothing was adapted from them.
+// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator=, NiPoint3::operator+=, NiPoint3::operator+, NiPoint3::operator-, NiPoint3::operator*, NiPoint3::Dot (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140200000_a_f2.cpp:27 resembles NiPoint3::Cross (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e include/NiPoint3.h:36 resembles NiPoint3::operator+=, NiPoint3::Dot (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/tile_ob1_variant.cpp:1386 resembles NiPoint3::operator+, NiPoint3::operator- (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsshader/bsshaderlightingproperty.cpp:48 resembles NiPoint3::operator* (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tempeffects/bstempeffectsimpledecal.cpp:78 resembles NiPoint3::Cross (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 include/NiPoint3.h:16 resembles NiPoint3::operator+=, NiPoint3::Dot (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00460000_o2.cpp:16753 resembles NiPoint3::operator+ (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/bsshaderbloodsplatter.cpp:258 resembles NiPoint3::operator- (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/bsshaderlightingproperty.cpp:417 resembles NiPoint3::operator* (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_005c0000_o2.cpp:16784 resembles NiPoint3::Cross (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiPoint3, x, y, z, a_x, a_y, a_z, a_rhs, Cross, Dot, Unitize: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // g_pointOrigin331c458, a_scale: GUESS(low)
