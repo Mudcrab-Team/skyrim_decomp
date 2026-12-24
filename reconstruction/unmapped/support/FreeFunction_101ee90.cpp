@@ -1,17 +1,15 @@
-// Source exposure: mixed (community library source: DirectXTex at 8fe9c87, MIT; names from the unit header, CrashLogger PDB names among them, from bscore/MemoryManager.h and from bscore/ThreadScrapHeap_10b9b0.h, labelled there; the pinned image listing).
+// Source exposure: mixed (community library source: DirectXTex at 8fe9c87, MIT; names from the unit header, CrashLogger PDB names among them, from bscore/MemoryManager.h and from bscore/ThreadScrapHeap_10b9b0.h, labelled there; the pinned image listing; similar bodies of the F4 sibling are only cited, and the sibling was not opened).
 // SPDX-License-Identifier: MIT (DirectXTex, Copyright (c) Microsoft Corporation; full text: licenses/DirectXTex.txt)
-// Code origin: adapted from DDSTextureLoader/DDSTextureLoader.cpp; where the game's copy differs, from the pinned image listing.
+// Code origin: adapted from DDSTextureLoader/DDSTextureLoader.cpp, the two stream functions after its LoadTextureDataFromFile and CreateDDSTextureFromFileEx; where the game's copy differs, from the pinned image listing.
 // Labels: v2
 // Recipe: reconstruction/recipes/o2-fpfast.json
-// Adapted bodies: BitsPerPixel, GetDXGIFormat, MakeSRGB, GetSurfaceInfo, FillInitData, CreateD3DResources, CreateTextureFromDDS, DDSTextureLoader/DDSTextureLoader.cpp at 8fe9c87, MIT
-// Adapted bodies: LoadTextureDataFromStream after LoadTextureDataFromFile, CreateDDSTextureFromStream after CreateDDSTextureFromFileEx, DDSTextureLoader/DDSTextureLoader.cpp at 8fe9c87, MIT
+// Adapted bodies: BitsPerPixel, GetDXGIFormat, MakeSRGB, GetSurfaceInfo, FillInitData, CreateD3DResources, CreateTextureFromDDS, LoadTextureDataFromStream, CreateDDSTextureFromStream, DDSTextureLoader/DDSTextureLoader.cpp at 8fe9c87, MIT
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141d30000_6_o2.cpp:757 resembles GetSurfaceInfo (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // ISBITMASK, r, g, b, a, GetSurfaceInfo, outNumBytes, outRowBytes, bc, packed, bpe, numBlocksWide, numBlocksHigh, rowBytes, numRows, bpp: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT)
 // NumBytes, RowBytes, pSrcBits, pEndBits, index, w, h, d, tex, SRVDesc, d3d10ext, dwMagicNumber, hdr, bDXT10Header, offset, ddsData: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT)
 // AllocatePixels, FreePixels, AllocateAligned, FreeFile, a_block, a_size, a_alignment, heap, expanded, source, target, mip, x, y: GUESS(low)
 // LoadTextureDataFromStream, info, fileSize, componentSize, bytesRead, result: GUESS(low)
-// Allocate, Deallocate, Instance, MemoryManager: from bscore/MemoryManager.h, labelled there
-// ThreadScrapHeap: from bscore/ThreadScrapHeap_10b9b0.h, labelled there
+// Allocate, Deallocate, Instance, MemoryManager, ThreadScrapHeap: from the 2 headers of main that the exposure line names, labelled there
 // 0x101ee90 CreateDDSTextureFromStream
 // CI hash: 0x101ee90 ?CreateDDSTextureFromStream@@YAHPEAUID3D11Device@@PEAVNiBinaryStream@@PEAPEAVRendererData@NiTexture@@PEAUDDS_HEADER@@IH@Z
 // 0x101f230 CreateD3DResources

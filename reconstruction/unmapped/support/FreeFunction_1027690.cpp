@@ -1,4 +1,4 @@
-// Source exposure: mixed (community library source: DirectXTex at 8fe9c87, MIT, also through TexMetadata.h, labelled there; names from the included ComPtr.h, ID3D11Device.h and bscore/MemoryManager.h, labelled there; the pinned image listing).
+// Source exposure: mixed (community library source: DirectXTex at 8fe9c87, MIT, also through TexMetadata.h, labelled there; names from the included ComPtr.h, ID3D11Device.h and bscore/MemoryManager.h, labelled there; the pinned image listing; similar bodies of the F4 sibling are only cited, and the sibling was not opened).
 // SPDX-License-Identifier: MIT (DirectXTex, Copyright (c) Microsoft Corporation; full text: licenses/DirectXTex.txt)
 // Code origin: adapted from DirectXTex/DirectXTexWIC.cpp; the copy through a block of its own follows WICTextureLoader/WICTextureLoader.cpp of the same revision.
 // Labels: v2
