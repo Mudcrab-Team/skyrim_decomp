@@ -94,7 +94,7 @@ import header_check  # noqa: E402
 import verdicts  # noqa: E402
 import draft_bundle
 import giveup  # noqa: E402
-from contrib_publication import MAX_FUNCTIONS  # noqa: E402
+from contrib_publication import MAX_FUNCTIONS, PR_FUNCTIONS, PR_FUNCTIONS_FROM_PR  # noqa: E402
 import leakgrep  # noqa: E402
 import lint_reconstruction  # noqa: E402
 import mapping_check  # noqa: E402
@@ -219,7 +219,7 @@ BATCH_LINE = ('Small request: please batch 50 to 200 functions in one PR next ti
               'mixing classes is fine; each PR costs a full verification and merge cycle. This one is still processed.')
 # A merged PR this large gets a thank-you inside the one sticky comment.
 BIG_PR_FUNCTIONS = 50
-BIG_PR_THANKS = 'Thank you for a big batch. Send the next one whenever it is ready; more per PR is welcome.'
+BIG_PR_THANKS = f'Thank you for a big batch. Send the next one whenever it is ready; up to {PR_FUNCTIONS} functions per PR is welcome.'
 RUNBOOK = 'docs/reviewer-runbook.md'
 # Generated from data/progress.json; a mapping PR omits them and the bot regenerates them on main.
 GENERATED = frozenset(('reconstruction/INDEX.md', 'docs/progress.svg', 'docs/progress-map.svg'))
@@ -3517,6 +3517,26 @@ class Bot:
                 (kept if same else touched).add(rva)
         return kept - touched
 
+    def check_size(self, pr, files):
+        """Reject a PR that gives the bot more than PR_FUNCTIONS functions to work through.
+
+        In a unit where the PR adds or changes functions only those count. A unit where it changes none, as in a PR
+        that offers merged functions again, is compared and recorded as a whole, so all of its functions count. One
+        unit is never too large, since it cannot be split.
+        """
+        if pr['number'] < PR_FUNCTIONS_FROM_PR:
+            return
+        changed = set(self_review.changed_units(files))
+        claimed = {unit: set(rvas) for unit, rvas in self.self_review_expected(pr).items() if unit in changed}
+        if len(claimed) < 2 or sum(map(len, claimed.values())) <= PR_FUNCTIONS:
+            return
+        inherited = self.inherited_functions(pr)
+        count = sum(len(rvas - inherited or rvas) for rvas in claimed.values())
+        if count > PR_FUNCTIONS:
+            raise Rejected('functions', f'This PR has {count} functions to verify, over the limit of {PR_FUNCTIONS} '
+                           'per PR. Functions that are offered again count too. Please split it into PRs of at most '
+                           f'{PR_FUNCTIONS} functions, so the bots can share them; the bot checks again on the next push.')
+
     REVIEWED_PATHS = ('reconstruction/', 'drafts/')
 
     def touched(self, before, after):
@@ -6264,6 +6284,7 @@ class Bot:
             return self.finish(pr, state, decision, started, land=base, comment=(
                 'Everything in this PR is already on main through the PRs it was stacked on, so it is marked '
                 'merged with your credit. Thank you; your functions are recorded under the PR that landed them.'))
+        self.check_size(pr, files)
         # Today's tools and inventory, with the PR's files on top: a PR cut long ago would otherwise be
         # built and recorded with a base that lacks the record tooling.
         tip = pinned or self.run(['git', 'rev-parse', 'origin/main']).stdout.decode().strip()

@@ -2814,6 +2814,29 @@ class StickyCommentTests(unittest.TestCase):
                          (3000, 5400, 1800))
         self.assertIn('50 to 200 functions', pr_bot.BATCH_LINE)
 
+    def test_the_256_cap_counts_the_functions_the_bot_has_to_work_through(self):
+        def size(units, inherited=(), number=pr_bot.PR_FUNCTIONS_FROM_PR):
+            """The rejection for {unit: number of functions}, or None."""
+            bot, claimed, start = FakeBot(self.work), {}, 0
+            for name, count in units.items():
+                claimed[f'reconstruction/{name}.cpp'] = {start + i: False for i in range(count)}
+                start += count
+            bot.self_review_expected = lambda pr: claimed
+            bot.inherited_functions = lambda pr: {r for n in inherited for r in claimed[f'reconstruction/{n}.cpp']} - {0}
+            try:
+                bot.check_size({'number': number}, [dict(filename=u, status='modified') for u in claimed])
+            except pr_bot.Rejected as exc:
+                return exc.text
+        many = {f'u{i}': 1 for i in range(pr_bot.PR_FUNCTIONS)}
+        self.assertIsNone(size(many))
+        self.assertIn('257 functions to verify, over the limit of 256', size({**many, 'more': 1}))
+        # Functions offered again, with only a comment changed, are all inherited; they are work all the same (#3702).
+        self.assertIn('257 functions', size({**many, 'more': 1}, inherited=[*many, 'more']))
+        # A PR that adds a function to a big file is not charged for the functions the file already had.
+        self.assertIsNone(size({'big': 300, 'new': 1}, inherited=['big']))
+        self.assertIsNone(size({'big': 300}))  # one unit cannot be split
+        self.assertIsNone(size({**many, 'more': 1}, number=pr_bot.PR_FUNCTIONS_FROM_PR - 1))
+
     def test_a_pr_at_the_default_cap_is_not_rejected_and_one_over_is(self):
         bot = FakeBot(self.work)
         bot.new_functions = lambda base, units: set(range(2001))
