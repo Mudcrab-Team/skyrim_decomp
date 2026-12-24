@@ -1,10 +1,11 @@
-// Source exposure: mixed (the listing of the pinned image and its run-time type information; a member name from the sibling decompilation).
+// Source exposure: mixed (the listing of the pinned image and its run-time type information; a member name from the sibling decompilation; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
 // CombatPathingGoalPolicyFindTargetLocation: EXE_RTTI
 // GetClassType: SIBLING(fo4-private@1b765c70, author-permission)
+// IsGoal: CRASHLOGGER_PDB(59818@2026.10.24)
 // CombatTargetLocations: GUESS(low) STANDIN
-// Node, position, nodes, index, SaveGame, LoadGame, IsGoal, GetGoalPosition, search, unk*: GUESS(low)
+// Node, position, nodes, index, SaveGame, LoadGame, GetGoalPosition, search, unk*: GUESS(low)
 #pragma once
 
 #include "CombatPathingGoalPolicyStandard.h"

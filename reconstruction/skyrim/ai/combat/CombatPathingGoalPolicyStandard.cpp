@@ -1,9 +1,13 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations through the headers).
-// Code origin: original reconstruction from the pinned image listing.
+// Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations through the headers; one body repeated from a merged unit that adapted it from anonymous permitted sibling source).
+// Code origin: original reconstruction from the pinned image listing, except CombatPathingGoalPolicyLocation::GetClassType, repeated from the merged unit of 0x8e7b40.
+// Origin: that one body is adapted from the cited game-code body under anonymous author permission.
+// Licence: fo4-private reused with author permission conditional on anonymity.
+// Sibling source: fo4-private@1b765c70 src/Game/AI/Combat/CombatBehaviorFlankingMovement.cpp:321
+// CombatPathingGoalPolicyLocation::GetClassType: SIBLING(fo4-private@1b765c70, author-permission); the steps of the body
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CombatPathBuilderT, CombatNavmeshSearchT, CombatPathingGoalPolicyStandard, CombatPathingSearchPolicyStandard: EXE_RTTI
 // CreateSearch, GetGoalPolicy, Finish: GUESS(low); the slots are the ones of the run-time type information
-// Adapted bodies: none
+// Adapted bodies: CombatPathingGoalPolicyLocation::GetClassType, as credited above; no other
 // 0x888f50 CombatPathBuilderT<CombatPathBuilderStandard, CombatPathingGoalPolicyStandard, CombatPathingSearchPolicyStandard>::CreateSearch
 // 0x889bb0 CombatNavmeshSearchT<CombatPathingGoalPolicyStandard, CombatPathingSearchPolicyStandard>::GetGoalPolicy
 // 0x88c3c0 CombatNavmeshSearchT<CombatPathingGoalPolicyStandard, CombatPathingSearchPolicyStandard>::Finish
