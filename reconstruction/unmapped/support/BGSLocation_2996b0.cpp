@@ -31,7 +31,7 @@ inline LocationRef_2996b0* LookupReference(std::uint32_t a_id)
 }
 }
 
-// Turns the form ids read from the file into pointers and handles, and drops entries whose forms are missing or deleted.
+// Turns the form ids read from the file into pointers and handles. Drops unique actors that are missing or deleted, and special references whose type is missing or deleted or whose loaded form is no reference, is deleted or carries another type; one whose form is not loaded stays.
 void BGSLocation_2996b0::InitItemImpl()
 {
     AutoMemContext context(0x6B);
@@ -69,7 +69,7 @@ void BGSLocation_2996b0::InitItemImpl()
         AddFormCompileIndex(refID, file);
         NiPointer<LocationRef_2996b0> ref(LookupReference(refID));
         if (!ref) {
-            // NOTE: original writes the world marker here, not the horse marker
+            // Observed: the world marker is cleared here, not the horse marker.
             worldLocMarker = ObjectRefHandle();
         } else {
             horseLocMarker = GetRefHandle(ref);

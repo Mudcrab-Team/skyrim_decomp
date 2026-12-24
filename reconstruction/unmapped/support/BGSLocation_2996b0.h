@@ -159,7 +159,7 @@ struct LocationArray_2996b0 : LocationArrayStorage_2996b0, ArrayCount_2996b0
     }
 };
 
-// Resolves the keywords of a form.
+// Guess: resolves the keywords of a form.
 void Callee1d89d0(BGSKeywordForm* a_subobject, TESForm* a_owner);  // callee at 0x1d89d0
 
 // Partial view of BGSLocation with the typed members up to the arrays.

@@ -5,8 +5,8 @@
 // 0x5a1460 convert_format_5a1460
 // CI hash: 0x5a1460 ?convert_format_5a1460@@YAPEAEPEAEHHII@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140b60000_0_o2.cpp:812
-// Adapted bodies: convert_format_5a1460, from src/f4staging/f4blk_140b60000_0_o2.cpp (0x140b60c30) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
-// The f4_decomp file (CC0-1.0) marks that body as stb_image's: it is stbi__convert_format of nothings/stb@21866938 stb_image.h:1819, without its assertions and macros and with the memory manager of the game, so it is taken here under stb's MIT licence.
+// Adapted bodies: convert_format_5a1460, from src/f4staging/f4blk_140b60000_0_o2.cpp (0x140b60c30) of momusdigital/f4_decomp@ac7151ed, which publishes its own changes as CC0-1.0.
+// That file marks the body as stb_image's: it is stbi__convert_format of nothings/stb@21866938 stb_image.h:1819 without its assertions and macros, with the memory manager of the game. The licence of the body is stb's MIT (SPDX line above).
 #include "FreeFunction_5a1460.h"
 
 // Returns the pixels unchanged when both component counts agree; otherwise converts them into a new block and frees the old one, and returns null with the old block freed when no new block is had.
