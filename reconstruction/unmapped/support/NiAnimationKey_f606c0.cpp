@@ -8,7 +8,7 @@
 // Adapted bodies: NiAnimationKey_f606c0::GuaranteeKeyAtStartAndEnd, from src/f4staging/f4blk_141c20000_c_f2.cpp (0x141c2c4b0) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 #include "NiAnimationKey_f606c0.h"
 
-// For Euler keys handles each of the three float tracks that has keys and stores it back with its size; for other types inserts a key at both times unless the only key already sits at the start time.
+// For Euler keys handles each of the three float tracks that has keys, and stores all three back with their sizes; for other types inserts a key at both times unless the only key already sits at the start time.
 void NiAnimationKey_f606c0::GuaranteeKeyAtStartAndEnd(KeyContent eContent, KeyType eType, NiAnimationKey_f606c0*& pkKeys, std::uint32_t& uiNumKeys,
                                                       float fStartTime, float fEndTime)
 {

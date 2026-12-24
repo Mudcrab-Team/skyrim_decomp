@@ -31,7 +31,7 @@ void TES_1a6400::InitModelsToLoad(MODEL_COUNT_TYPE_1a6400 aeType)
                 break;
             }
             if (worldSpace && !worldSpace->GetOrCreateCell(sStartX + sX, sStartY + sY)) {
-                g_dataHandler219ded8->CreateCellAt(sStartX + sX, sStartY + sY, worldSpace, true);
+                reinterpret_cast<TESDataHandler_1a6400*>(g_dataHandler219ded8)->CreateCellAt(sStartX + sX, sStartY + sY, worldSpace, true);
             }
         }
     }

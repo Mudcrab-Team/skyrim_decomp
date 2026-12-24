@@ -15,7 +15,7 @@ namespace
 }
 
 // Returns 0 when path is as long as capacity or 260, or when the roots of path and baseDirectory differ in
-// length or text. Otherwise writes to relative the second text, one third text for each trailing part of the base
+// length or text. Otherwise writes to relative g_text190f8a8, then g_text1a413f8 once for each trailing part of the base
 // removed until path's tail starts with what is left, then the rest of path, and returns relative's length.
 std::size_t Functioneacff0(char* relative, std::size_t capacity, const char* path, const char* baseDirectory)
 {

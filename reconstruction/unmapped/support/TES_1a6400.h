@@ -5,7 +5,7 @@
 // TES_1a6400::InitModelsToLoad, MODEL_COUNT_TYPE_1a6400, MODEL_COUNT_ATTACHED_1a6400, MODEL_COUNT_GRID_1a6400, aeType: GUESS(low); the body is adapted from the file named in the .cpp
 // TES_1a6400: GUESS(low) STANDIN; partial view of TES (bsmain/TES_1a2520.h), which lacks this method
 // GetOrCreateCell: CRASHLOGGER_PDB(59818@2026.10.24); as other repository units declare it
-// TESWorldSpace, TESDataHandler: GUESS(low) STANDIN; declared here with only the one call that is used of each
+// TESWorldSpace_1a6400, TESDataHandler_1a6400: GUESS(low) STANDIN; partial views of TESWorldSpace and TESDataHandler, only the one call that is used of each
 // cellX, cellY: GUESS(low)
 // CreateCellAt, a_worldSpace, a_create: GUESS(low); as other repository units declare them
 // gridCells, currentGridX, currentGridY, worldSpace, unk00, unk80, unkB8: GUESS(low)
@@ -19,7 +19,7 @@
 #include <cstdint>
 
 // A world space: the call that loads the cell at given coordinates.
-class TESWorldSpace
+class TESWorldSpace_1a6400
 {
 public:
     // Not reconstructed here; guess: returns the cell at the coordinates, loading it when it can.
@@ -27,11 +27,11 @@ public:
 };
 
 // The data handler: the call that creates a cell.
-class TESDataHandler
+class TESDataHandler_1a6400
 {
 public:
     // Not reconstructed here; guess: creates the cell at the coordinates.
-    TESObjectCELL* CreateCellAt(std::int32_t cellX, std::int32_t cellY, TESWorldSpace* a_worldSpace, bool a_create);
+    TESObjectCELL* CreateCellAt(std::int32_t cellX, std::int32_t cellY, TESWorldSpace_1a6400* a_worldSpace, bool a_create);
 };
 
 enum MODEL_COUNT_TYPE_1a6400
@@ -52,7 +52,7 @@ public:
     std::int32_t currentGridX;           // B0
     std::int32_t currentGridY;           // B4
     std::uint8_t unkB8[0x90];            // B8
-    TESWorldSpace* worldSpace;    // 148
+    TESWorldSpace_1a6400* worldSpace;// 148
 };
 static_assert(offsetof(TES_1a6400, gridCells) == 0x78, "TES_1a6400::gridCells offset");
 static_assert(offsetof(TES_1a6400, currentGridX) == 0xB0, "TES_1a6400::currentGridX offset");

@@ -29,6 +29,7 @@ std::uint64_t Store_ce6670::PushFree(FreeBlock_ce6670*& arpFreeBlock, bool abAll
                     std::uint32_t uiFlags = pStoreBlock->uiUnknown08 & 0x7f800000;
                     std::uint32_t uiAlignMask = uiFlags >> 23;
                     std::uint32_t uiAlign = uiAlignMask + 1;
+                    // NOTE: original builds the alignment mask in 32 bits, so it also clears the upper half of the address.
                     AllocatedBlock_ce6670* pNewHeader =
                         (AllocatedBlock_ce6670*)(((std::uint64_t)pBlock + sizeof(AllocatedBlock_ce6670) + uiAlignMask) & (0 - uiAlign)) - 1;
                     std::uint64_t uiNewSize = (char*)pNewHeader - (char*)pBlock;

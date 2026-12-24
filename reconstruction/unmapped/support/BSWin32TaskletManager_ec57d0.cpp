@@ -1,11 +1,11 @@
 // Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: adapted from momusdigital/f4_decomp@ac7151ed; adapted bodies: BSWin32TaskletManager::sub_EC57D0.
+// Code origin: adapted from momusdigital/f4_decomp@ac7151ed; adapted bodies: BSWin32TaskletManager_ec57d0::sub_EC57D0.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
-// 0xec57d0 BSWin32TaskletManager::sub_EC57D0
-// CI hash: 0xec57d0 ?sub_EC57D0@BSWin32TaskletManager@@QEAAXXZ
+// 0xec57d0 BSWin32TaskletManager_ec57d0::sub_EC57D0
+// CI hash: 0xec57d0 ?sub_EC57D0@BSWin32TaskletManager_ec57d0@@QEAAXXZ
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b60000_c_o2.cpp:86
-// Adapted bodies: BSWin32TaskletManager::sub_EC57D0, from src/f4staging/f4blk_141b60000_c_o2.cpp (0x141b6c1d0) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
+// Adapted bodies: BSWin32TaskletManager_ec57d0::sub_EC57D0, from src/f4staging/f4blk_141b60000_c_o2.cpp (0x141b6c1d0) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 #include "BSWin32TaskletManager_ec57d0.h"
 
 namespace {
@@ -15,7 +15,7 @@ const unsigned long kWaitForever = 0xFFFFFFFF;
 // Returns when bTerminated is set. Each pass waits on StartSemaphore and, unless terminating, takes the first
 // queued task; a task with a group is run, then either finished (the group's count is raised and its semaphore
 // released when the count reaches limit48 and unk41 is clear) or queued again. Then sleeps one millisecond.
-void BSWin32TaskletManager::sub_EC57D0()
+void BSWin32TaskletManager_ec57d0::sub_EC57D0()
 {
     if (bTerminated) {
         return;

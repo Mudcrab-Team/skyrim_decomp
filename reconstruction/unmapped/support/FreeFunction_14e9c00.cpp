@@ -8,7 +8,7 @@
 // Adapted bodies: Function14e9c00, from src/f4staging/f4blk_1427d0000_4_o2.cpp (0x1427d4a40) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 #include "FreeFunction_14e9c00.h"
 
-// Visits the object when it is a node and then its non-null children in order until the visitor stops; returns whether it stopped.
+// Visits the object when it is a node and then its non-null children in order until the visitor stops; returns the visit result, which says whether to go on.
 VisitResult_14e9c00 Function14e9c00(SceneObject_14e9c00* object, const AttachmentVisitor_14e9c00& visitor)
 {
     VisitResult_14e9c00 result = ContinueVisit_14e9c00;
