@@ -1,11 +1,11 @@
-// Source exposure: mixed (the pinned image listing; community source zlib 1.2.7; names from the included unmapped/support/FreeFunction_a9b460.h, labelled there).
+// Source exposure: mixed (the pinned image listing; community source zlib 1.2.7; names from the included unmapped/support/FreeFunction_a9a030.h and unmapped/support/FreeFunction_a9b460.h, labelled there).
 // Code origin: adapted from inflate.h and inftrees.h of zlib 1.2.7 (pinned revision below) and checked against the pinned image. Changed: constants written as enumerators, portability macros resolved.
 // SPDX-License-Identifier: Zlib (altered from zlib 1.2.7, Copyright (C) 1995-2012 Jean-loup Gailly and Mark Adler; full text: licenses/zlib-1.2.7.txt)
-// inflateGetHeader, inflateInit2_, inflateInit_, inflateMark, inflatePrime, inflateReset, inflateReset2, inflateResetKeep, inflateSync, inflateSyncPoint, inflateUndermine, op, bits, val, code, ENOUGH_LENS, ENOUGH_DISTS, ENOUGH, HEAD, FLAGS, TIME, OS, EXLEN, EXTRA, NAME, COMMENT, HCRC, DICTID, DICT, TYPE, TYPEDO, STORED: COMMUNITY(madler/zlib@30a1c7065dc1dc2c2ed68ed403792b660bfdd805, Zlib)
-// COPY_, COPY, TABLE, LENLENS, CODELENS, LEN_, LEN, LENEXT, DIST, DISTEXT, MATCH, LIT, CHECK, LENGTH, DONE, BAD, MEM, SYNC, inflate_mode, inflate_state, mode, last, wrap, havedict, flags, dmax, check, total, head, wbits, wsize, whave, wnext, window, hold, length, offset, lencode, distcode, lenbits, distbits, ncode, nlen: COMMUNITY(madler/zlib@30a1c7065dc1dc2c2ed68ed403792b660bfdd805, Zlib)
-// ndist, have, next, lens, work, codes, sane, back, was, inflate, flush, windowBits, version, stream_size, value, subvert: COMMUNITY(madler/zlib@30a1c7065dc1dc2c2ed68ed403792b660bfdd805, Zlib)
-// extra, strm: COMMUNITY(madler/zlib@30a1c7065dc1dc2c2ed68ed403792b660bfdd805, Zlib)
-// adler, avail_in, done, gz_headerp, msg, next_in, opaque, state, total_in, total_out, voidpf, z_stream, z_streamp, zalloc, zcalloc_address, zcfree_address, zfree: from unmapped/support/FreeFunction_a9b460.h, labelled there
+// inflateGetHeader, inflateInit2_, inflateInit_, inflateMark, inflatePrime, inflateReset, inflateReset2, inflateResetKeep, inflateSync, inflateSyncPoint, inflateUndermine, op, bits, val, code, ENOUGH_LENS, ENOUGH_DISTS, ENOUGH, HEAD, FLAGS, TIME, OS, EXLEN, EXTRA, NAME, COMMENT, HCRC, DICTID, DICT, TYPE, TYPEDO, STORED, COPY_: COMMUNITY(madler/zlib@30a1c7065dc1dc2c2ed68ed403792b660bfdd805, Zlib)
+// COPY, TABLE, LENLENS, CODELENS, LEN_, LEN, LENEXT, DIST, DISTEXT, MATCH, LIT, CHECK, LENGTH, DONE, BAD, MEM, SYNC, inflate_mode, inflate_state, mode, last, wrap, havedict, flags, dmax, check, total, head, wbits, wsize, whave, wnext, window, hold, length, offset, lencode, distcode, lenbits, distbits, ncode, nlen, ndist, have: COMMUNITY(madler/zlib@30a1c7065dc1dc2c2ed68ed403792b660bfdd805, Zlib)
+// next, lens, work, codes, sane, back, was, inflate, flush, windowBits, version, stream_size, value, subvert, extra, strm: COMMUNITY(madler/zlib@30a1c7065dc1dc2c2ed68ed403792b660bfdd805, Zlib)
+// adler, avail_in, done, gz_headerp, msg, next_in, opaque, state, total_in, total_out, voidpf, z_stream, z_streamp, zalloc, zfree: from unmapped/support/FreeFunction_a9a030.h, labelled there
+// ZALLOC, ZFREE, zcalloc_address, zcfree_address: from unmapped/support/FreeFunction_a9b460.h, labelled there
 #pragma once
 
 #include <cstddef>

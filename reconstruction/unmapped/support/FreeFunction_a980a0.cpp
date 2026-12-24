@@ -31,7 +31,7 @@
 // 0xa99dc0 deflateTune
 // CI hash: 0xa99dc0 ?deflateTune@@YAHPEAUz_stream@@HHHH@Z
 // 0xa9a3a0 fill_window
-// CI hash: 0xa9a3a0 ?fill_window@@YAXPEAUinternal_state@@@Z
+// CI hash: 0xa9a3a0 fill_window
 // deflateInit2_, flush_pending, NIL, TOO_FAR, UPDATE_HASH, h, INSERT_STRING, str, match_head, CLEAR_HASH, stream, windowBits, memLevel, version, stream_size, my_version, overlay, deflateResetKeep, lm_init, ret, complen, wraplen, read_buf, n, m, p, more, wsize, curr, init, FLUSH_BLOCK_ONLY, FLUSH_BLOCK, hash_head, bflush: COMMUNITY(madler/zlib@30a1c7065dc1dc2c2ed68ed403792b660bfdd805, Zlib)
 // max_insert: COMMUNITY(madler/zlib@30a1c7065dc1dc2c2ed68ed403792b660bfdd805, Zlib)
 // size, err: COMMUNITY(madler/zlib@30a1c7065dc1dc2c2ed68ed403792b660bfdd805, Zlib)

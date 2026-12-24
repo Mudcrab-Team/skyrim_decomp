@@ -13,7 +13,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b60000_9_o2.cpp:4129 resembles _tr_flush_block (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00ba0000_o2.cpp:2172 resembles _tr_tally (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // 0xa9bfa0 _tr_flush_block
-// CI hash: 0xa9bfa0 ?_tr_flush_block@@YAXPEAUinternal_state@@PEADKH@Z
+// CI hash: 0xa9bfa0 _tr_flush_block
 // 0xa9c370 _tr_stored_block
 // CI hash: 0xa9c370 ?_tr_stored_block@@YAXPEAUinternal_state@@PEADKH@Z
 // 0xa9c4e0 _tr_tally
