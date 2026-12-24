@@ -186,8 +186,8 @@ class LintTests(unittest.TestCase):
         for text in (
             'void F() { Report(state, "No room to allocate it."); }\n',
             'Report(state,\n       "Can\'t allocate it");\n',
-            'Report("a", "allocate");\n',
-            '/* a note\nReport("allocate");\n*/\n',
+            'Report("a", "nothing to allocate");\n',
+            '/* a note\nReport("nothing to allocate");\n*/\n',
         ):
             with self.subTest(text):
                 self.assertEqual(self.refusals(text), (False, False))
@@ -237,7 +237,10 @@ class LintTests(unittest.TestCase):
             'F("a\\" , "); ID(DECL)(allocate SEGMENT) int a; G("");\n',
             'F("a\\\n"); ID(DECL)(allocate SEGMENT) int a; G("\\\nb");\n',
             'F("a"); ID(DECL)(allocate SEGMENT) int a; G("b");\n',
-            'F("a allocate");  // allocate\n',
+            'F("no room to allocate");  // allocate\n',
+            # Nothing but the word, which a compiler extension could take for a name.
+            'F("allocate");\n', 'F(u8"allocate");\n', 'F(" allocate ");\n', 'F("no room", "allocate");\n', 'F("no room to " "allocate");\n',
+            'F("allocate allocate");\n', 'F("room:allocate");\n',
             '#define TEXT "allocate"\n',
             'int allocate(std::size_t n);\n',
             'T* allocate(SEGMENT);\n',

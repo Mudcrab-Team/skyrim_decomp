@@ -21,7 +21,7 @@ rule item 2), so a Reviewer pass is not spent on them and a Drafter learns them 
   only), and any `#pragma` line whose first word is not plainly one of those; universal
   character names (`\\u`, `\\U`) anywhere. `allocate` is accepted as an allocator's member
   `T* allocate(std::size_t ...)`, because the C++ standard fixes the name, in whole-line `//` comments that
-  name it, such as labels, and in a string on a line without `/`, `\\` or a character literal, for messages that must keep their
+  name it, such as labels, and in a string with other words on a line without `/`, `\\` or a character literal, for messages that must keep their
   text (`mask_allocator_members`). In return no `#define` may name
   `size_t`, `size_type`, `std` or `const`, or have a `/*` after it on its line (`reserved_define`);
   control characters other than tab and line ends are refused, a CR without its LF included;
@@ -135,8 +135,9 @@ COMMENT_LINE = re.compile(r'^[ \t]*//(?!.*(?:\*/|"|__declspec|__pragma|_Pragma))
 # A line on which the text between the quotes is a string to the compiler too, whatever stands before the line. Without
 # a splice or a raw string (refused by tools/source_digest.py) no string goes on from the line before, so either the line
 # starts in code, and its quotes pair up as they stand, or in a block comment, which no `/` on the line can end.
-# That it stays a string is up to BANNED, which refuses `__identifier`, pasting and the pragma operators.
+# A string that holds nothing but the word is not exempt: only MESSAGE_STRING, which no compiler extension takes for a name.
 STRING_LINE = re.compile(r"""^[^"'/\\\n]*(?:"[^"/\\\n]*"[^"'/\\\n]*)+$""", re.M)
+MESSAGE_STRING = re.compile(r'"(?=[^"]*\ballocate\b)(?=[^"]*\b(?!allocate\b)[A-Za-z]{2,}\b)[^"]* [^"]*"')
 ASM = r'__asm__|__asm|_asm|asm'
 # Macros of the pinned toolchains' standard headers that paste two tokens, and those that hand their arguments to one:
 # `##` under another name. Collected from the headers that contrib_screen.STANDARD_HEADERS reaches.
@@ -336,14 +337,17 @@ def literal_value(item):
 
 def mask_allocator_members(text):
     """`text` with the word `allocate` blanked, same length, where it only names an allocator's member or stands in
-    a string (STRING_LINE), such as the text of an upstream error message.
+    a string with other words (STRING_LINE, MESSAGE_STRING), such as the text of an upstream error message.
     Every other use is left for the caller to refuse: a call, prose after code. The caller must
     also refuse what `reserved_define` finds, which is what makes this safe."""
     def blank(m):
         return re.sub(r'\ballocate\b', '_' * 8, m.group())
 
+    def message(m):
+        return blank(m) if MESSAGE_STRING.fullmatch(m.group()) else m.group()
+
     masked = ALLOCATOR_MEMBER.sub(lambda m: m.group().replace('allocate', '_' * 8, 1), text)
-    masked = STRING_LINE.sub(lambda m: re.sub(r'"[^"]*"', blank, m.group()), masked)
+    masked = STRING_LINE.sub(lambda m: re.sub(r'"[^"]*"', message, m.group()), masked)
     return COMMENT_LINE.sub(blank, masked)
 
 
