@@ -60,8 +60,8 @@ struct StreamPointer246670 : public BSTSmartPointer<BSResource::Stream>
     {
         BSResource::Stream* expected = ptr;
         // Interlocked: the pointer is shared between threads.
-        // volatile: the interlocked intrinsics take a volatile pointer
         a_seen = static_cast<BSResource::Stream*>(_InterlockedCompareExchangePointer(
+            // volatile: the interlocked intrinsics take a volatile pointer
             reinterpret_cast<void* volatile*>(&ptr), a_offered.ptr, expected));
         if (a_seen.ptr == expected) {
             if (expected != a_offered.ptr) {

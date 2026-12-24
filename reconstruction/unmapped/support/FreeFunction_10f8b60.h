@@ -23,6 +23,8 @@ struct LessSE_10f8b60
     // Tells whether the first element comes before the second.
     bool operator()(const SortedEdge_10f8b60& a, const SortedEdge_10f8b60& b) const
     {
+        // Written as the sibling writes it (momusdigital/f4_decomp@ac7151ed
+        // src/f4staging/f4blk_141820000_1_o2.cpp:927): the product with -1.0f turns the order round.
         return ((a.score - b.score) * -1.0f) > 0.0f;
     }
 };

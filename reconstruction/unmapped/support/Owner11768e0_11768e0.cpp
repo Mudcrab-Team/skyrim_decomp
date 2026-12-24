@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; unmapped/support/Owner246670_246670.h, bssystem/LocationTree_ed13b0.h and bscore/BSTSmartPointer.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: adapted from repository unit 0x246670 (the same code compiled for another resource database), with this unit's names.
+// Code origin: adapted from repository unit 0x246670 (guess: the same code compiled for another resource database), with this unit's names.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x11768e0 Owner11768e0::Function11768e0
 // CI hash: 0x11768e0 ?Function11768e0@Owner11768e0@@QEAA?AW4ErrorCode@BSResource@@PEAUEntryec8b10@@PEBDPEAVLocation@3@AEAUStreamPointer246670@@@Z

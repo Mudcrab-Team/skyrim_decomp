@@ -5,7 +5,7 @@
 // 0x10f8b60 quickSortRecursive_10f8b60
 // CI hash: 0x10f8b60 ?quickSortRecursive_10f8b60@@YAXPEAUSortedEdge_10f8b60@@HHULessSE_10f8b60@@@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141820000_1_o2.cpp:916
-// Adapted bodies: quickSortRecursive_10f8b60, from src/f4staging/f4blk_141820000_1_o2.cpp (0x141821fb0) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
+// Adapted bodies: quickSortRecursive_10f8b60 and LessSE_10f8b60::operator(), from src/f4staging/f4blk_141820000_1_o2.cpp (0x141821fb0) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 #include "FreeFunction_10f8b60.h"
 
 // Sorts the elements from place d to place h; recurses into the lower part and loops over the upper one.

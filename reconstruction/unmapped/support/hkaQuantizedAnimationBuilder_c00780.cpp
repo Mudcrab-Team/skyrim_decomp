@@ -3,7 +3,7 @@
 // Code origin: adapted from the sibling decompilation; adapted bodies: hkaQuantizedAnimationBuilder_c00780::appendData.
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2.json
 // 0xc00780 hkaQuantizedAnimationBuilder_c00780::appendData
-// CI hash: 0xc00780 ?appendData@hkaQuantizedAnimationBuilder_c00780@@QEAAXAEBUhkArray_c00780@@@Z
+// CI hash: 0xc00780 ?appendData@hkaQuantizedAnimationBuilder_c00780@@QEAAXAEBU?$hkArray@E@@@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141fa0000_a_o2.cpp:43
 // Adapted bodies: hkaQuantizedAnimationBuilder_c00780::appendData, from src/f4staging/f4blk_141fa0000_a_o2.cpp (0x141faa0c0) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 #include "hkaQuantizedAnimationBuilder_c00780.h"

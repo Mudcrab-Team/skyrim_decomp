@@ -16,6 +16,7 @@ void hkMemoryTrack_ab6360::appendByMove(hkMemoryTrack_ab6360* other)
         void* sec = other->m_sectors.m_data[i];
         write(sec, other->m_sectorSize);
         int sectorSize = other->m_sectorSize;
+        // guess: entry 11 of the thread's table is its allocator, of which only blockFree is used.
         void** tls = (void**)TlsGetValue(g_stackMemorySlot);
         ((hkMemoryAllocator_ab6360*)tls[11])->blockFree(sec, sectorSize);
     }

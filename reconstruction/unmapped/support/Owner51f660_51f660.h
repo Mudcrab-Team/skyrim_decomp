@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; unmapped/support/Owner246670_246670.h, bssystem/LocationTree_ed13b0.h and bscore/BSTSmartPointer.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: adapted from repository unit 0x246670 (the same code compiled for another resource database), with this unit's names.
+// Code origin: adapted from repository unit 0x246670 (guess: the same code compiled for another resource database), with this unit's names.
 // Entryec8b10, Functionec8b10, stream, StreamPointer246670, Exchange: from unmapped/support/Owner246670_246670.h, labelled there
 // BSResource::Location, Location::CreateStream, BSResource::ErrorCode, ErrorCode::kNone, ErrorCode::kNotExist: from bssystem/LocationTree_ed13b0.h, labelled there
 // BSTSmartPointer::ptr: from bscore/BSTSmartPointer.h, labelled there
