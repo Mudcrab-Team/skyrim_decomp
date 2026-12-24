@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its RTTI; the public Fallout 4 sibling decompilation; community headers through the included headers).
+// Source exposure: mixed (the pinned image listing and its RTTI; the public Fallout 4 sibling decompilation; community headers through the included headers; 2013 linker map names).
 // Code origin: declarations follow the cited sibling; offsets come from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142510000_c_f4.cpp:474
@@ -7,7 +7,8 @@
 // SetSeenTrianglesFromLOSMap, GetArrayForNavMesh, allSeen, seenTriangles, navmeshInfo, gridCell: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSPathingLOSMap: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0) STANDIN
 // BSTArray, BSTArrayHeapAllocator, BSTArrayBase, BSTSmartPointer, CountedObject: declared in bscore/BSTArray.h and bscore/BSTSmartPointer.h
-// BSNavmesh1201e10, BSNavmeshInfo1201e10, TriangleList1201e10, SeenTriangles1201e10, GetNavMesh, GetTrianglesForGridCell, SetSize, navmeshID, Empty, Items, Slot01, Slot02, kLastSeenValue: GUESS(low) STANDIN
+// BSNavmesh1201e10, BSNavmeshInfo1201e10, TriangleList1201e10, SeenTriangles1201e10, GetTrianglesForGridCell, SetSize, navmeshID, Empty, Items, Slot01, Slot02, kLastSeenValue: GUESS(low) STANDIN
+// GetNavMesh: SYMBOLS(tesv-2013-map); the name of the accepted unit unmapped/support/FreeFunction_4dd310.h
 #pragma once
 
 #include <cstddef>

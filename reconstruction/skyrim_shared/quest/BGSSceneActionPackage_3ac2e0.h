@@ -1,9 +1,10 @@
-// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; community headers through the included headers).
+// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; community headers through the included headers; 2013 linker map names; CrashLogger names and Fallout 4 PDB names through the included headers).
 // Code origin: declarations follow the cited sibling; offsets and slots come from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140590000_b_f4.cpp:227
 // BGSSceneActionPackage, BGSSceneAction, BGSScene, AIProcess, ActorPackage, TESPackage, UpdateAction, StartAction, EndAction, iActorID, iStartPhase, iEndPhase, iFlags, bActive, bActionComplete, iUniqueID, iCurrentPackIndex, PackagesA, pParentQuest, CurrentPackage, pPackage, GetProcedureIndexRunning: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// GetPackageThatIsRunning, g_packageProcedures20b7dc0: GUESS(low); the names of the accepted unit skyrim/ai/AIProcess_6e9b70.h
+// GetPackageThatIsRunning: SYMBOLS(tesv-2013-map); the name of the accepted unit skyrim/ai/AIProcess_6e9b70.h
+// g_packageProcedures20b7dc0: GUESS(low); the name of the same unit
 // procedureType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // PackageArray3ac2e0, GetData, data, capacity, size, kLastProcedure, IsDisabled, IsAtLastProcedure, Unk01..Unk0F, Unk12, unk00, unknown00, unk20, unknown15, a_scene, a_index, a_form, a_package, a_process: GUESS(low) STANDIN
 // TESQuest, TESForm, Actor: declared in TESQuest_3d8790.h, skyrim_shared/forms/TESForm.h and skyrim_shared/refs/HeldReference.h

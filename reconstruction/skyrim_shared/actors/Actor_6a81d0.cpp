@@ -18,6 +18,7 @@ BSContainer::ForEachResult Actor::OnActivateDoor(const MovementMessageActivateDo
         currentProcess->SetApproachingAutoTeleportDoor(false);
     }
 
+    // NOTE: original quirk: the process is tested above, but not here.
     const TESPackage* package = currentProcess->GetRunOncePackage();
     if (!package || package->procedureType != kProcedureWarnToLeave)
     {

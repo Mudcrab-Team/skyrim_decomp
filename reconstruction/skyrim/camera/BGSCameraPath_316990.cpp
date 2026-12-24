@@ -9,6 +9,8 @@
 #include "BGSCameraPath_316990.h"
 
 // Turns the stored ids of the parent and the previous path into pointers and files the path in its parent's list.
+// NOTE: original quirk: for a parent or previous path that is missing, a description is written to a local buffer that
+// nothing reads.
 bool BGSCameraPath::InitParents()
 {
     ScopedMemoryContext context(kCameraPathContext);

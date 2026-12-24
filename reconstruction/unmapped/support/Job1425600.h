@@ -1,4 +1,4 @@
-// Source exposure: mixed (type names in the pinned image; the pinned image listing).
+// Source exposure: mixed (type names in the pinned image; the pinned image listing; CrashLogger names through the included headers).
 // Code origin: original reconstruction written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Job1425600, token, unk68, unk70, parameters, unk120, request, finished: GUESS(low) STANDIN

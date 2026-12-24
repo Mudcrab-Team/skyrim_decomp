@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; community headers through the included headers; the public New Vegas sibling decompilation; the public Fallout 3 sibling decompilation).
+// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; community headers through the included headers; the public New Vegas sibling decompilation; the public Fallout 3 sibling decompilation; CrashLogger names; Fallout 4 PDB names through the included headers).
 // Code origin: declarations follow the pinned image listing; the counting pointer follows the shape of the cited sibling.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406b0000_1_f4.cpp:195
@@ -7,7 +7,7 @@
 // TESObjectCELL, x, y, z: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // position: GUESS(low)
 // IsInInteriorOrOutsideWorld: GUESS(low); the name of the accepted unit skyrim_shared/refs/TESObjectREFR_2f3da0.cpp
-// GetPolarAngle: GUESS(low); the name of the accepted unit skyrim_shared/conditions/ConditionFunctions_3347e0.h for the function at 0xedbdc0
+// GetPolarAngle: CRASHLOGGER_PDB(59818@2026.10.24); the name of the accepted unit skyrim_shared/conditions/ConditionFunctions_3347e0.h for the function at 0xedbdc0
 // SetTemporary: GUESS(medium); the name of the accepted unit skyrim_shared/forms/TESForm_1e6260.h
 // AIProcess, BGSScene, IsDead, pCurrentProcess, GetRadius: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // GetCurrentProcessType, QMovementControllerNPC: GUESS(low)

@@ -14,6 +14,7 @@
 #include "../../leaves/ScopedCtx_147420.h"
 #include "SpinLock6437f0.h"
 
+// Stands for the class of that name in skyrim_shared/forms/BGSImpactManager_661bd0.h; the two headers do not go together.
 namespace BGSImpactManager
 {
 // Collects data about impacts while debugging is on.

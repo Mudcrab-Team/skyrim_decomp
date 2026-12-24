@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; the public Fallout 4 sibling decompilation; community headers and other sibling game-code names through the included header).
+// Source exposure: mixed (the pinned image listing and its run-time type information; the public Fallout 4 sibling decompilation; community headers and other sibling game-code names through the included header; CrashLogger names through the included headers).
 // Code origin: adapted from the cited sibling; offsets, slots and the order of the indices come from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141d00000_4_o2.cpp:28

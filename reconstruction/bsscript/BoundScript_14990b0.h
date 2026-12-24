@@ -1,4 +1,4 @@
-// Source exposure: mixed (sibling source; community headers through the included headers; the pinned image listing; the public Fallout 4 sibling decompilation).
+// Source exposure: mixed (sibling source; community headers through the included headers; the pinned image listing; the public Fallout 4 sibling decompilation; Fallout 4 PDB names through the included headers).
 // Code origin: adapted from the cited sibling body; layouts and calls checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_142700040.cpp:1

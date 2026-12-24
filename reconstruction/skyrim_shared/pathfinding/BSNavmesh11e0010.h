@@ -1,9 +1,10 @@
-// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; community headers through the included headers).
+// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; community headers through the included headers; 2013 linker map names).
 // Code origin: declarations follow the cited sibling; offsets come from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1424a0000_f_f4.cpp:6
 // BSTSmartPointer, CountedObject: declared in bscore/BSTSmartPointer.h
-// BSNavmesh11e0010, BSNavmeshInfo11e0010, BSNavmeshTriHandle11e0010, BSNavmeshEdgeHandle11e0010, GetMatchingEdge, GetNavMesh, unk10, navmeshInfo, triangle, edgeIndex, kNoTriangle: GUESS(low) STANDIN
+// BSNavmesh11e0010, BSNavmeshInfo11e0010, BSNavmeshTriHandle11e0010, BSNavmeshEdgeHandle11e0010, GetMatchingEdge, unk10, navmeshInfo, triangle, edgeIndex, kNoTriangle: GUESS(low) STANDIN
+// GetNavMesh: SYMBOLS(tesv-2013-map); the name of the accepted unit unmapped/support/FreeFunction_4dd310.h
 #pragma once
 
 #include <cstddef>

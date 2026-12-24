@@ -1,10 +1,11 @@
-// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation).
+// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; 2013 linker map names; community headers through the included headers).
 // Code origin: declarations follow the cited sibling; offsets come from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141030000_4_f5_mbsscraparray-bstarray-nipoint3ops-nipoint3.cpp:15
-// AddN, ConstructItems, SetAllocSize, SetAllocSize_ce0c10, BSTArray2d3e00: GUESS(low) STANDIN
+// AddN, ConstructItems, SetAllocSize, BSTArray2d3e00: GUESS(low) STANDIN
 // a_array, a_allocator, a_allocSize, a_newSize, a_itemSize, a_value, a_count, a_start: GUESS(low) STANDIN
 // BSTArray, BSTArrayBase, BSTArrayHeapAllocator, BSTArrayAllocatorFunctor: declared in the included header
+// SetAllocSize_ce0c10: SYMBOLS(tesv-2013-map); the name of the accepted unit unmapped/support/FreeFunction_125c000.h
 #pragma once
 
 #include <cstdint>

@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the class names it registers; CrashLogger names; sibling sources through the included header).
+// Source exposure: mixed (the pinned image listing; the class names it registers; CrashLogger names; sibling sources through the included header; Fallout 4 PDB names and 2013 linker map names through the included headers).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json

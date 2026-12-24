@@ -1,10 +1,10 @@
-// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation).
+// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; 2013 linker map names).
 // Code origin: declarations follow the cited sibling; the classes, their order and all addresses come from the pinned image.
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141ce0000_0_o2.cpp:202
 // RegisterBethesdaSceneObjectFactories, ObjectFactory: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // AutoMemContext: declared in bscore/AutoMemContext.h
-// RegisterLoader: GUESS(low); the name the accepted NiStream_ee3980.h gives this callee
+// RegisterLoader: SYMBOLS(tesv-2013-map); the name the accepted NiStream_ee3980.h gives this callee
 // CreateBSReference, CreateBSNodeReferences, CreateNiBSBoneLODController, CreateBSBound, CreateBSXFlags, CreateBSDecalPlacementVectorExtraData, CreateBSWindModifier, CreateBSParentVelocityModifier, CreateBSFurnitureMarkerNode, CreateBSAnimInteractionMarker, CreateBSInvMarker, CreateBSPSysArrayEmitter, CreateBSWArray, CreateBSDamageStage, CreateBSBlastNode, CreateBSValueNode, CreateBSPSysMultiTargetEmitterCtlr, CreateBSMasterParticleSystem, CreateBSMultiBound, CreateBSMultiBoundNode, CreateBSMultiBoundAABB, CreateBSMultiBoundOBB, CreateBSMultiBoundCapsule, CreateBSMultiBoundSphere, CreateBSDebrisNode, CreateBSPSysStripUpdateModifier, CreateBSPSysSubTexModifier, CreateBSPSysScaleModifier, CreateBSBoneLODExtraData, CreateBSBehaviorGraphExtraData, CreateBSProceduralLightningController, CreateBSLagBoneController, CreateBSNonUniformScaleExtraData, CreateBSSubIndexTriShape, CreateBSDistantObjectLargeRefExtraData, CreateBSMeshLODTriShape: GUESS(low) STANDIN; each is named after the class whose name the function registers with it
 // g_text1a6a238, g_text1a6a248, g_text1a6a260, g_text1a6a278, g_text1a6a280, g_text1a6a290, g_text1a6a2b0, g_text1a6a2c0, g_text1a6a2e0, g_text1a6a2f8, g_text1a6a310, g_text1a6a320, g_text1a6a338, g_text1a6a348, g_text1a6a358, g_text1a6a368, g_text1a6a378, g_text1a6a398, g_text1a697a0, g_text1a6a3b0, g_text1a69cd8, g_text1a69d68, g_text1a6a3c8, g_text1a6a3e0, g_text1a6a3f8, g_text1a6a408, g_text1a6a428, g_text1a6a440, g_text1a6a458, g_text1a6a470, g_text1a6a490, g_text1a6a4b0, g_text1a6a4c8, g_text1a6a4e8, g_text1a6a500, g_text1a6a528: GUESS(low) STANDIN
 #pragma once

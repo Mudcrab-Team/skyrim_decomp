@@ -6,7 +6,7 @@
 // NiPoint3, BSPathingLocation, BSPathingCell, MovementMessage, BSNavmeshMath: declared in BSPathingNode.h
 // BSPathing, g_pathing31eccb8: declared in BSPathing_11c0530.h
 // BSTSmartPointer: declared in bscore/BSTSmartPointer.h
-// VirtualNodeArray, VirtualPathNode11d9080, Get, GetPoint, IsInCellOf, DistanceSquared, capacity, unk04, heap, local, size, refCount, unk04, virtualNodes, kNoNode, g_zeroPoint20ced88: GUESS(low) STANDIN
+// VirtualNodeArray, VirtualPathNode11d9080, Get, GetPoint, IsInCellOf, DistanceSquared, capacity, unk04, heap, local, size, refCount, virtualNodes, kNoNode, g_zeroPoint20ced88: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>

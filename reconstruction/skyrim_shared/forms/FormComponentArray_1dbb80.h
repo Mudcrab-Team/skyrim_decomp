@@ -1,5 +1,5 @@
-// Source exposure: mixed (the pinned image listing; the public Fallout: New Vegas and Fallout 4 sibling decompilations; the executable's RTTI; community headers).
-// Code origin: written for this project; offsets come from the pinned image listing.
+// Source exposure: mixed (the pinned image listing; the public Fallout: New Vegas and Fallout 4 sibling decompilations; the executable's RTTI; community headers; CrashLogger names, Fallout 4 PDB names and the public Fallout 3 sibling decompilation through the included headers).
+// Code origin: the class and its members follow the cited siblings; offsets come from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/formcomponentcollection.cpp:57
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140140000_7_o2.cpp:539

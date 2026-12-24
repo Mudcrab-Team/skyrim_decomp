@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; community headers and the public New Vegas and Fallout 3 sibling decompilations through the included header).
+// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; community headers and the public New Vegas and Fallout 3 sibling decompilations through the included header; the public New Vegas sibling decompilation through the included headers).
 // Code origin: adapted from the cited sibling body and changed after the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json

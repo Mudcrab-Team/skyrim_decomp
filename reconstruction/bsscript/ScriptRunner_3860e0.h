@@ -94,7 +94,7 @@ class ScriptRunner
 {
 public:
     // Walks a script that is not compiled yet line by line and lets each line change the byte order of its data.
-    // An unknown object ends the walk and leaves the script without data.
+    // An unknown object or a line that cannot be evaluated ends the walk and leaves the script without data.
     void Endian(Script3860e0* a_script);
 
     void ScriptError(Script3860e0* a_script, const char* a_format, ...);  // callee at 0x386df0

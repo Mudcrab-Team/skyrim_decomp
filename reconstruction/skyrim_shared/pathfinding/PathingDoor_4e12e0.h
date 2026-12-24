@@ -1,13 +1,14 @@
-// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; community headers; the executable's RTTI).
+// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; community headers; the executable's RTTI; CrashLogger names).
 // Code origin: declarations follow the cited sibling; offsets come from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140770000_7_f4.cpp:961
 // PathingDoor: EXE_RTTI
 // GetThisSideDoorLoc, DoorID, hDoor, ThisSideDoorLoc, BSPathingLocation, uiFlags, Pathing, Pathing::MakePathingLocation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// kReferenceFormType, Pathing::Function4db7d0, CreateRefHandle, kNullHandle, g_pathing4e1d00, ObjectRefHandle, ObjectRefHandlePtr, GetDoorHandle, kUnresolved: GUESS(low) STANDIN
+// kReferenceFormType, Pathing::Function4db7d0, CreateRefHandle, g_pathing4e1d00, ObjectRefHandle, ObjectRefHandlePtr, GetDoorHandle, kUnresolved: GUESS(low) STANDIN
 // PathingDoor::Unk01, PathingDoor::Unk02, PathingDoor::Unk03, PathingDoor::Unk04, PathingDoor::Unk05, PathingDoor::Unk06, PathingDoor::Unk07, PathingDoor::Unk08, PathingDoor::Unk09, unk08, unk00, unk28, unk2B, a_ref, a_out, a_id, a_position, a_parentCell, a_world, a_location, a_rhs: GUESS(low) STANDIN
 // BSPointerHandleManagerInterface, BSPointerHandleSmartPointer, NiPointer, BSPointerHandle, BSHandleRefObject, TESForm, TESObjectREFR, TESObjectCELL, TESWorldSpace, NiPoint3: declared in the included headers
 // Adapted bodies: PathingDoor::GetDoorHandle follows the merged header PathingDoor_4e0f60.h of this project and the cited sibling
+// kNullHandle: CRASHLOGGER_PDB(59818@2026.10.24); the name of the accepted unit unmapped/support/FreeFunction_442b40.h
 #pragma once
 
 #include <cstddef>

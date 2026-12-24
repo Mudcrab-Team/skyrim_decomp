@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; community headers and earlier siblings through the included header; CrashLogger names).
+// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; community headers and earlier siblings through the included header; CrashLogger names; Fallout 4 PDB names, 2013 linker map names and the public Fallout 3 sibling decompilation through the included headers).
 // Code origin: declarations follow the cited sibling; offsets come from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141cc0000_a_f2.cpp:70
