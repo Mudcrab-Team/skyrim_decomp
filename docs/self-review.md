@@ -47,7 +47,15 @@ diff does not touch it). Do not sample. Count the definitions in each unit again
 A definition with no `// 0x` line is a blocking finding, since nothing compares or attributes it. A helper that is
 `inline`, `constexpr` or a lambda and is used only by compared functions of the unit is not such a
 definition: each caller's compare covers its code, and a helper the compiler does not inline leaves a call
-the caller's compare must bind. Do not count it; a missing comment on it is advisory (docs/code-rules.md, R33). A constructor with an empty
+the caller's compare must bind. Do not count it; a missing comment on it is advisory (docs/code-rules.md, R33). In a unit that copies a
+library recorded in `PROVENANCE.md`, a plain function (not `inline`) is not such a definition either, when all of this holds: the
+library itself defines it as a plain function and the text is the library's; the file carries the library's `COMMUNITY` label and
+notice; and a comment names at least one compared function of the unit that needs this body, because that function's compiled code
+contains it. Check that the named function is compared and uses it; if not, it is blocking. Any call left to it must be bound by
+that caller's compare. An author who knows its address, and finds it neither on main nor claimed by someone else, lists and compares
+it instead. An `extern template` declaration is not a definition, but it changes only what the compiler expands, so it is judged as
+`noinline` is (docs/code-rules.md, R38): it needs a `// noinline: <evidence>` comment saying that the target calls that
+instantiation out of line, and the caller's compare must bind the call. A constructor with an empty
 body (a base-class initializer is allowed) and a comment that says it is an emission helper or is not compared, for example
 `// emission helper, not compared` (docs/declaration-kit.md), is not such a definition either, when
 the unit compares the deleting destructor of the same class: the constructor only makes the compiler emit that
