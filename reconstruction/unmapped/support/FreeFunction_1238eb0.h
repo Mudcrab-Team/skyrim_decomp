@@ -1,4 +1,4 @@
-// Source exposure: mixed (names and declarations from the sibling decompilation; bscore/MemoryManager.h, gamebryo/nimain/NiSkinPartition_f06bd0.h, gamebryo/niparticle/NiPSysDragFieldModifier_fab9d0.h, labelled there; the pinned image listing).
+// Source exposure: mixed (names and declarations from the sibling decompilation; bscore/MemoryManager.h, gamebryo/nimain/NiSkinPartition_f06bd0.h, gamebryo/nianimation/BSAnimInteractionMarker_ff4410.h, labelled there; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: Function1238eb0.
 // Function1238eb0: GUESS(low)
@@ -6,12 +6,12 @@
 // Point_1238eb0, x, y, z, size, type, point, unk10, unk14, unk30, unk34, unk38, unk3C, unk40, unk00, unk1C0, unk1CC, unk2E0, unk2E8, unk2F0, Unk_00, Unk_01, kRequestType_1238eb0: GUESS(low)
 // MemoryManager, MemoryManager::Instance: from bscore/MemoryManager.h, labelled there
 // ScrapHeap, ScrapHeap::Allocate, GetThreadScrapHeap: from gamebryo/nimain/NiSkinPartition_f06bd0.h, labelled there
-// g_unk331c458, g_unk331c45c, g_unk331c460: from gamebryo/niparticle/NiPSysDragFieldModifier_fab9d0.h, labelled there
+// NiPoint3, g_pointOrigin331c458: from gamebryo/nianimation/BSAnimInteractionMarker_ff4410.h, labelled there
 #pragma once
 
 #include "bscore/MemoryManager.h"
 #include "gamebryo/nimain/NiSkinPartition_f06bd0.h"
-#include "gamebryo/niparticle/NiPSysDragFieldModifier_fab9d0.h"
+#include "gamebryo/nianimation/BSAnimInteractionMarker_ff4410.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -20,7 +20,7 @@
 struct Point_1238eb0
 {
     // Starts at the fixed point.
-    Point_1238eb0() : x(g_unk331c458), y(g_unk331c45c), z(g_unk331c460) {}
+    Point_1238eb0() : x(g_pointOrigin331c458.x), y(g_pointOrigin331c458.y), z(g_pointOrigin331c458.z) {}
     // Copies the three components.
     Point_1238eb0& operator=(const Point_1238eb0& point)
     {

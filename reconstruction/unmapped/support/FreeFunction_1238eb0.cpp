@@ -1,4 +1,4 @@
-// Source exposure: mixed (names and declarations from the sibling decompilation; bscore/MemoryManager.h, gamebryo/nimain/NiSkinPartition_f06bd0.h, gamebryo/niparticle/NiPSysDragFieldModifier_fab9d0.h, labelled there; the pinned image listing).
+// Source exposure: mixed (names and declarations from the sibling decompilation; bscore/MemoryManager.h, gamebryo/nimain/NiSkinPartition_f06bd0.h, gamebryo/nianimation/BSAnimInteractionMarker_ff4410.h, labelled there; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: Function1238eb0.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
