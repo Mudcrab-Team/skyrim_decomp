@@ -49,7 +49,7 @@ struct SCRIPT_REFERENCED_OBJECT_344b80
 class Script_344b80
 {
   public:
-    // Returns the referenced object at the 1-based index, or null for index 0 or one past the count; a repeat of the last request on the same thread gets the remembered object, otherwise the form of an object with a variable is looked up again when script locals are given and the variable is not zero.
+    // Returns the referenced object at the 1-based index, or null for index 0 or one past the count; a repeat of the last request on the same thread gets the remembered object, otherwise the form of an object with a variable is looked up again when script locals are given and the low 32 bits of the variable's value, read as a form ID, are not zero.
     SCRIPT_REFERENCED_OBJECT_344b80* GetReferencedObject(std::uint32_t aiIndex, ScriptLocals_344b80* apScriptLocals);
 
   private:
