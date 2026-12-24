@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; community source LibTomCrypt 1.17; 1.16, 1.18.0 and 1.18.2 looked at to tell the release).
+// Source exposure: mixed (the pinned image listing; community source LibTomCrypt 1.17; 1.16, 1.18.0 and 1.18.2 looked at to tell the release; FO4 sibling: only the origin check's report, its file was not opened).
 // Code origin: adapted from sha1.c of LibTomCrypt 1.17 (pinned revision below) and checked against the pinned image.
 // SPDX-License-Identifier: LicenseRef-public-domain (LibTomCrypt, Tom St Denis; full text: licenses/LibTomCrypt.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-gs.json
