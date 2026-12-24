@@ -9,6 +9,7 @@
 // kMaxRefraction, kChameleonValue, unk08, unkC0, Unk_00 to Unk_E1: GUESS(low)
 // g_player3230778, g_31dfb70, g_flag_tls_0x600, g_text183e8a0: GUESS(low); the first two are named as repository headers name them
 // SCRIPT_PARAMETER, ScriptData, ScriptLocals, Script, ParseParameters, TESObjectREFR, Actor: from bsscript/GameFunctions_355770.h, labelled there
+// PlayerCharacter: GUESS(low); only declared here, as the class of the player global
 // GetReferenceName: GUESS(low); as repository header skyrim_shared/refs/TESObjectREFR.h names it
 // ActorProcess, Function727110: from skyrim/ai/ActorProcess.h, labelled there
 // StaticDataReaders, ReadStatic1535c0, ReadStatic1535d0: from unmapped/leaves/StaticDataReaders.h, labelled there
