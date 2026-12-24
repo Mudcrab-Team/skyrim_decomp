@@ -1,34 +1,34 @@
-// SPDX-License-Identifier: CC0-1.0
-// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
+// Source exposure: mixed (the executable's run-time type information; CrashLogger PDB names; community declarations; the pinned image listing; through Script_343d00.h, community declarations and CrashLogger PDB names; through ConsoleLog_90f1b0.h, community declarations)
+// Code origin: original reconstruction from the pinned image listing; names as labelled below
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x377b20 ConsoleCommand::CloseFile
-// CI hash: 0x377b20 ?CloseFile@ConsoleCommand@@SA_NPEAX00000PEANPEAI@Z
-// Adapted bodies: none.
+// CI hash: 0x377b20 ?CloseFile@ConsoleCommand@@SA_NPEBUSCRIPT_PARAMETER@@PEAVScriptData@@PEAVTESObjectREFR@@2PEAVScript@@PEAVScriptLocals@@AEANAEAI@Z
+// Adapted bodies: none
 #include "ConsoleCommand_377b20.h"
 
-// Close the named file and report the outcome when console output is enabled.
-bool ConsoleCommand::CloseFile(void* params, void* data, void* target, void* owner,
-    void* script, void* events, double*, unsigned* offset)
+// Closes the named data file and reports the outcome to the console.
+bool ConsoleCommand::CloseFile(const SCRIPT_PARAMETER* a_paramInfo, ScriptData* a_scriptData, TESObjectREFR* a_thisObj, TESObjectREFR* a_containingObj,
+                    Script* a_scriptObj, ScriptLocals* a_locals, double&, std::uint32_t& a_opcodeOffsetPtr)
 {
     char name[512];
-    name[0] = '\0';
-    if (!ConsoleCommandParse377b20(params, data, offset, target, owner, script, events, name)) {
+    name[0] = 0;
+    if (!Script::ParseParameters(a_paramInfo, a_scriptData, a_opcodeOffsetPtr, a_thisObj, a_containingObj, a_scriptObj, a_locals, name)) {
         return false;
     }
-
     if (name[0]) {
-        if (auto* file = g_ConsoleCommandData377b20->find(name)) {
-            g_ConsoleCommandData377b20->setClosing(true);
-            file->close(false);
-            g_ConsoleCommandData377b20->setClosing(false);
-            if (g_ConsoleCommandActive377b20_tls_0x600) {
-                g_ConsoleCommandLog377b20->print(g_ConsoleCommandClosed377b20, name);
+        if (TESFile* file = g_dataHandler219ded8->FindModByFileName_14016D1B0(name)) {
+            g_dataHandler219ded8->Function1c2290(true);
+            file->CloseTES(false);
+            g_dataHandler219ded8->Function1c2290(false);
+            if (Script_tls_0x600) {
+                g_31dfb70->Function90f1b0(g_format1841008, name);
             }
-        } else if (g_ConsoleCommandActive377b20_tls_0x600) {
-            g_ConsoleCommandLog377b20->print(g_ConsoleCommandMissing377b20, name);
+        } else if (Script_tls_0x600) {
+            g_31dfb70->Function90f1b0(g_format1841020, name);
         }
-    } else if (g_ConsoleCommandActive377b20_tls_0x600) {
-        g_ConsoleCommandLog377b20->print(g_ConsoleCommandUsage377b20);
+    } else if (Script_tls_0x600) {
+        g_31dfb70->Function90f1b0(g_format1841040);
     }
     return true;
 }

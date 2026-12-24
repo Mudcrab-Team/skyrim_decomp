@@ -1,31 +1,25 @@
-// Source exposure: mixed (community headers; the pinned image listing).
-// Code origin: contributor-drafted from the pack listing; no upstream body adapted.
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing; through AutoMemContext.h, sibling sources and symbol-file names; through TESDataHandler_1beaf0.h, community declarations and CrashLogger PDB names)
+// Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x1c21e0 TESDataHandler::AllocateBufferforMasters
+// CI hash: 0x1c21e0 ?AllocateBufferforMasters@TESDataHandler@@QEAAXI@Z
 // Adapted bodies: none
 #include "TESDataHandler_1c21e0.h"
 
 namespace
 {
-    // Scope guard: swaps the thread's allocation context and restores it on exit.
-    struct AllocContextScope
-    {
-        std::uint32_t saved;
-        explicit AllocContextScope(std::uint32_t a_context) : saved(g_allocContext_tls_0x768) { g_allocContext_tls_0x768 = a_context; }
-        ~AllocContextScope() { g_allocContext_tls_0x768 = saved; }
-    };
+const std::uint32_t kFileContext = 0x64;
 }
 
-void TESDataHandler::AllocateBufferforMasters(std::uint32_t a_arg)
+// Gives every loaded record file a read buffer of the size asked for.
+void TESDataHandler::AllocateBufferforMasters(std::uint32_t a_size)
 {
-    AllocContextScope scope(100u);
-    for (FileListNode* node = &files; node; node = node->next) {
-        TESFile* file = node->item;
-        if (!file) {
-            break;
-        }
+    AutoMemContext context(kFileContext);
+    for (SimpleListNode<TESFile*>* node = &files; node && node->item; node = node->next) {
+        TESFile* const file = node->item;
         if (file->IsRecordFileLoaded()) {
-            file->AllocateMasterBuffer(a_arg);
+            file->SetBufferSize(a_size);
         }
     }
 }

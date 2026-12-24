@@ -1,74 +1,51 @@
-// Source exposure: mixed (community declarations and the pinned image listing).
+// Source exposure: mixed (community declarations; Fallout 4 symbol-file names; the pinned image listing; through BSSpinLock.h, community declarations)
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// PlayerCharacter::Function74ae00, PlayerObjectAt5A8, BSSpinLockGuard, lockMember, objectAt5A8, Function76ac30: GUESS(low)
-// BSSpinLock, Unlock, _owningThread, _lockCount, GetCurrentThreadId: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// PlayerCharacter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSSpinLockGuard: SYMBOLS(fo4-pdb) GUESS(low); the class the merged unit of 0x199fa0 names
+// PlayerCharacter::Function74ae00, ::unk000, ::lock, ::unk3F0, ::unk5A8, PlayerPart5A8, PlayerPart5A8::Function76ac30, a_arg1, a_arg2, a_lock, held, guard: GUESS(low); the owner is a guess, the argument types are not known
+// PlayerPart5A8: GUESS(low) STANDIN; a part of the player whose class is not known
+// Partial declarations for this unit: other units of these classes still keep their own.
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-#include <intrin.h>
 
-extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
+#include "bscore/BSSpinLock.h"
 
-class BSSpinLock
-{
-public:
-    // Releases one recursive hold and clears the owner on the final hold.
-    void Unlock()
-    {
-        _mm_lfence();  // Orders the unlock owner check.
-        if (_owningThread == GetCurrentThreadId()) {
-            if (_lockCount == 1) {
-                _owningThread = 0;
-                _mm_mfence();  // Publishes the cleared owner before release.
-                // volatile: atomic lock count shared with the owning thread.
-                _InterlockedCompareExchange(reinterpret_cast<volatile long*>(&_lockCount), 0, 1);  // Releases the final hold atomically.
-            } else {
-                // volatile: atomic lock count shared with the owning thread.
-                _InterlockedDecrement(reinterpret_cast<volatile long*>(&_lockCount));  // Drops one recursive hold atomically.
-            }
-        }
-    }
-
-    std::uint32_t _owningThread;  // 00
-    long _lockCount;              // 04
-};
-static_assert(sizeof(BSSpinLock) == 0x8, "lock size");
-
+// Holds a spin lock for the length of a scope.
 class BSSpinLockGuard
 {
 public:
-    // noexcept: the target exception data has a terminate state covering this guard.
+    // noexcept: taking a spin lock only spins and yields, so it cannot throw. The spelling of the specification is a guess.
     explicit BSSpinLockGuard(BSSpinLock& a_lock) noexcept;
-    // noexcept: the target exception data has a terminate state covering this guard.
-    ~BSSpinLockGuard() noexcept
+    ~BSSpinLockGuard()
     {
-        if (_lock) {
-            _lock->Unlock();
+        if (held) {
+            held->Unlock();
         }
     }
 
 private:
-    BSSpinLock* _lock;  // 00
+    BSSpinLock* held;  // 00
 };
-static_assert(sizeof(BSSpinLockGuard) == 0x8, "guard size");
+static_assert(sizeof(BSSpinLockGuard) == 0x8, "BSSpinLockGuard size");
 
-class PlayerObjectAt5A8
+class PlayerPart5A8
 {
 public:
-    bool Function76ac30(void* a_arg2, void* a_arg3);
+    bool Function76ac30(void* a_arg1, void* a_arg2);
 };
 
 class PlayerCharacter
 {
 public:
-    bool Function74ae00(void* a_arg2, void* a_arg3);  // compared: 0x74ae00; parameter types are guesses
+    bool Function74ae00(void* a_arg1, void* a_arg2);
 
-    std::uint8_t unk000[0x3E8];
-    BSSpinLock lockMember;  // 3E8
-    std::uint8_t unk3F0[0x1B8];
-    PlayerObjectAt5A8 objectAt5A8;  // 5A8
+    std::uint8_t unk000[0x3E8];  // 000
+    BSSpinLock lock;             // 3E8
+    std::uint8_t unk3F0[0x1B8];  // 3F0
+    PlayerPart5A8 unk5A8;        // 5A8
 };
-static_assert(offsetof(PlayerCharacter, lockMember) == 0x3E8, "lock offset");
-static_assert(offsetof(PlayerCharacter, objectAt5A8) == 0x5A8, "object offset");
+static_assert(offsetof(PlayerCharacter, lock) == 0x3E8, "PlayerCharacter::lock offset");
+static_assert(offsetof(PlayerCharacter, unk5A8) == 0x5A8, "PlayerCharacter::unk5A8 offset");

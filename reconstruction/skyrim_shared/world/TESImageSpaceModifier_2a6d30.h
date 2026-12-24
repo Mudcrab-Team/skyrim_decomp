@@ -1,115 +1,53 @@
-// Source exposure: mixed (binary-analysis of the pinned image, community-headers, sibling sources).
-// Code origin: original reconstruction from the pinned image listing; community names and offsets as labelled below
+// Source exposure: mixed (the executable's run-time type information; community declarations; a sibling body named below, found by the origin check after drafting; the pinned image listing; through BaseFormComponent.h, TESForm.h and NiInterpolator.h, community declarations; through NiPointer_f15600.h, community declarations and sibling sources)
+// Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESImageSpaceModifier, TESForm, TESImageSpaceModifier::ClearData, BSString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; the members this destructor releases
-// NiInterpolator: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a reference-counted object
-// TESImageSpaceModifier::interpolator268, TESImageSpaceModifier::interpolator270, TESImageSpaceModifier::interpolator278, TESImageSpaceModifier::interpolator280, TESImageSpaceModifier::interpolator288, TESImageSpaceModifier::interpolator290, TESImageSpaceModifier::interpolator298, TESImageSpaceModifier::interpolator2A0, TESImageSpaceModifier::interpolator2A8, TESImageSpaceModifier::interpolator2B0, TESImageSpaceModifier::interpolator2B8, TESImageSpaceModifier::interpolator2C0, TESImageSpaceModifier::interpolator2C8, TESImageSpaceModifier::keyInterpolators: GUESS(low); names made up from the offsets; ClearData is the callee at 0x2a8170
-// TESImageSpaceModifier::formEditorID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; the string member this destructor releases
-// NiRefObject, NiRefObject::DeleteThis, NiRefObject::IncRefCount, NiRefObject::DecRefCount, NiPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only what the function touches
-// NiRefObject::m_uiRefCount: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); the name only
-// Adapted bodies: none. The origin check reports NiPointer::~NiPointer, NiRefObject::IncRefCount, TESImageSpaceModifier::~TESImageSpaceModifier as similar to bodies cited below (sibling files, CC0-1.0); ours are short forms written from the pinned image listing.
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/bsshaderpplightingproperty.cpp:2424
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:2513
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesimagespacemodifier.cpp:886
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesobjectcell_ob1_variant.cpp:133
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesimagespacemodifier.cpp:886 (similar body: TESImageSpaceModifier::~TESImageSpaceModifier, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
+// TESImageSpaceModifier: EXE_RTTI COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESImageSpaceModifier::ClearData, ::formEditorID, BSString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESImageSpaceModifier::unk20, ::pairs, ::ptr268, ::ptr270, ::ptr278, ::ptr280, ::ptr288, ::ptr290, ::ptr298, ::ptr2A0, ::ptr2A8, ::ptr2B0, ::ptr2B8, ::ptr2C0, ::ptr2C8: GUESS(low); the names the merged ClearData unit uses
+// BSString::data, BSString::size: GUESS(low)
+// Partial declarations for this unit: other units of these classes still keep their own.
 #pragma once
 
-#include <cstdint>
 #include <cstddef>
-#include <intrin.h>
+#include <cstdint>
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();  // 01
-
-    // hot path: the engine counts references atomically, as NiRefObject::IncRefCount does
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount()
-    {
-        // hot path: the engine releases references atomically, as NiRefObject::DecRefCount does
-        const long count = _InterlockedDecrement(&m_uiRefCount);
-        if (count == 0) {
-            DeleteThis();
-        }
-    }
-
-    // volatile: the count is changed atomically with interlocked operations
-    volatile long m_uiRefCount;  // 08
-    std::uint32_t unk0C;
-};
-
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        if (_ptr) {
-            _ptr->DecRefCount();
-        }
-    }
-    NiPointer& operator=(T* a_object)
-    {
-        if (_ptr != a_object) {
-            if (a_object) {
-                a_object->IncRefCount();
-            }
-            T* old = _ptr;
-            _ptr = a_object;
-            if (old) {
-                old->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    T* _ptr;
-};
-
-class NiInterpolator : public NiRefObject {};
+#include "declarations/TESForm.h"
+#include "gamebryo/nianimation/NiInterpolator.h"
+#include "gamebryo/nimain/NiPointer_f15600.h"
 
 class BSString
 {
 public:
-    ~BSString();  // callee at 0x10d6a0, not compared here
+    ~BSString();
 
-    char* data;
-    std::uint64_t size;
+    char* data;          // 00
+    std::uint64_t size;  // 08
 };
-
-class TESForm
-{
-public:
-    virtual ~TESForm();  // callee at 0x1e3350, not compared here
-
-    std::uint8_t unk08[0x18];
-};
+static_assert(sizeof(BSString) == 0x10, "BSString size");
 
 class TESImageSpaceModifier : public TESForm
 {
 public:
-    TESImageSpaceModifier();
-    ~TESImageSpaceModifier() override;  // compared: 0x2a6d30
-    void ClearData();                   // callee at 0x2a8170, not compared here
+    ~TESImageSpaceModifier() override;  // 00
+    void ClearData() override;          // 05
 
-    std::uint8_t unk20[0xF8];                       // 20
-    NiPointer<NiInterpolator> keyInterpolators[42];  // 118
-    NiPointer<NiInterpolator> interpolator268;  // 268
-    NiPointer<NiInterpolator> interpolator270;  // 270
-    NiPointer<NiInterpolator> interpolator278;  // 278
-    NiPointer<NiInterpolator> interpolator280;  // 280
-    NiPointer<NiInterpolator> interpolator288;  // 288
-    NiPointer<NiInterpolator> interpolator290;  // 290
-    NiPointer<NiInterpolator> interpolator298;  // 298
-    NiPointer<NiInterpolator> interpolator2A0;  // 2A0
-    NiPointer<NiInterpolator> interpolator2A8;  // 2A8
-    NiPointer<NiInterpolator> interpolator2B0;  // 2B0
-    NiPointer<NiInterpolator> interpolator2B8;  // 2B8
-    NiPointer<NiInterpolator> interpolator2C0;  // 2C0
-    NiPointer<NiInterpolator> interpolator2C8;  // 2C8
-    BSString formEditorID;  // 2D0
+    std::uint8_t unk20[0xF8];                // 20
+    NiPointer<NiInterpolator> pairs[21][2];  // 118
+    NiPointer<NiInterpolator> ptr268;        // 268
+    NiPointer<NiInterpolator> ptr270;        // 270
+    NiPointer<NiInterpolator> ptr278;        // 278
+    NiPointer<NiInterpolator> ptr280;        // 280
+    NiPointer<NiInterpolator> ptr288;        // 288
+    NiPointer<NiInterpolator> ptr290;        // 290
+    NiPointer<NiInterpolator> ptr298;        // 298
+    NiPointer<NiInterpolator> ptr2A0;        // 2A0
+    NiPointer<NiInterpolator> ptr2A8;        // 2A8
+    NiPointer<NiInterpolator> ptr2B0;        // 2B0
+    NiPointer<NiInterpolator> ptr2B8;        // 2B8
+    NiPointer<NiInterpolator> ptr2C0;        // 2C0
+    NiPointer<NiInterpolator> ptr2C8;        // 2C8
+    BSString formEditorID;                   // 2D0
 };
-static_assert(sizeof(TESImageSpaceModifier) == 0x2E0, "TESImageSpaceModifier size");
+static_assert(offsetof(TESImageSpaceModifier, pairs) == 0x118, "TESImageSpaceModifier::pairs offset");
+static_assert(offsetof(TESImageSpaceModifier, formEditorID) == 0x2D0, "TESImageSpaceModifier::formEditorID offset");

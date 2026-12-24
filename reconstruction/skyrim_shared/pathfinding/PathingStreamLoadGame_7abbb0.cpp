@@ -1,13 +1,12 @@
-// Source exposure: mixed (pinned image listing; CrashLogger PDB names; community source).
-// Code origin: original, from the pinned image listing; names also from the CrashLogger PDB and community declarations.
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Source exposure: mixed (the executable's run-time type information; CrashLogger PDB names; the pinned image listing)
+// Code origin: original reconstruction from the pinned image listing; names as labelled below
+// SPDX-License-Identifier: CC0-1.0
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x7abbb0 PathingStreamLoadGame::GetDynamicDataVersionNumber
 // CI hash: 0x7abbb0 ?GetDynamicDataVersionNumber@PathingStreamLoadGame@@QEAAIXZ
 // Adapted bodies: none
 #include "PathingStreamLoadGame_7abbb0.h"
 
-// Returns the version reported by the load-game buffer at offset 0x08, widened to 32 bits.
-// The owner stays PathingStreamLoadGame: the CrashLogger name is the only owner evidence.
 std::uint32_t PathingStreamLoadGame::GetDynamicDataVersionNumber()
 {
     return apLoadGameBuffer->GetVersion();

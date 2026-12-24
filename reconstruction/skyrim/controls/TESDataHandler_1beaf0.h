@@ -1,36 +1,42 @@
-// Source exposure: mixed (pinned image listing; CrashLogger PDB names and layout).
-// Code origin: original, from the pinned image listing; names and offsets also from the CrashLogger PDB.
-// SPDX-License-Identifier: CC0-1.0
-// TESDataHandler, TESDataHandler::DuplicateCheckedFiles, TESDataHandler::files: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESFile, TESFile::IsChecked, TESFile::Duplicate: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
-// FileListNode, item, next, g_allocContext_tls_0x768: STANDIN GUESS(low)
+// Source exposure: mixed (CrashLogger PDB names; community declarations; the pinned image listing; through AutoMemContext.h, sibling sources and symbol-file names)
+// Code origin: original reconstruction from the pinned image listing; names as labelled below
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// TESDataHandler, TESFile, TESDataHandler::files: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// SimpleListNode, ::item, ::next, T, TESDataHandler::unk000, context, node, file: GUESS(low); the list node keeps the name another merged unit of the class uses
+// TESDataHandler::DuplicateCheckedFiles, ::AllocateBufferforMasters, TESFile::IsChecked, ::IsRecordFileLoaded, ::Duplicate, ::SetBufferSize: CRASHLOGGER_PDB(59818@2026.10.24)
+// a_cacheSize, a_size, kFileContext, kFileCacheSize: GUESS(low)
+// Partial declarations for this unit: other units of these classes still keep their own.
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "bscore/AutoMemContext.h"
+
 class TESFile
 {
 public:
-    bool IsChecked();  // external
-    void Duplicate(std::uint32_t a_cacheSize);  // external
+    bool IsChecked();
+    bool IsRecordFileLoaded();
+    void Duplicate(std::uint32_t a_cacheSize);
+    void SetBufferSize(std::uint32_t a_size);
 };
 
-struct FileListNode
+// A singly linked list whose first node is the list itself.
+template <class T>
+struct SimpleListNode
 {
-    TESFile* item;
-    FileListNode* next;
+    T item;                // 00
+    SimpleListNode* next;  // 08
 };
-
-extern __declspec(thread) std::uint32_t g_allocContext_tls_0x768;
 
 class TESDataHandler
 {
 public:
-    void DuplicateCheckedFiles();  // compared: 0x1beaf0
+    void DuplicateCheckedFiles();
+    void AllocateBufferforMasters(std::uint32_t a_size);
 
-    std::uint8_t pad000[0xD60];
-    FileListNode files;
+    std::uint8_t unk000[0xD60];       // 000
+    SimpleListNode<TESFile*> files;  // D60
 };
-
 static_assert(offsetof(TESDataHandler, files) == 0xD60, "TESDataHandler::files offset");

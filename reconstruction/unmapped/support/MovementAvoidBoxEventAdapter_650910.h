@@ -1,27 +1,45 @@
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original; written from the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
-// MovementAvoidBoxEventAdapter::Func2: CRASHLOGGER_PDB(59818@2026.10.24)
-// MovementAvoidBoxEventAdapter, AvoidBoxEvent_650910, AvoidBoxManager_650910, ScopedTlsTag_650910, g_avoidBoxManager_650910: GUESS(low)
+// Source exposure: mixed (the executable's run-time type information; community declarations; the pinned image listing)
+// Code origin: original reconstruction from the pinned image listing; names as labelled below
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// MovementAvoidBoxEventAdapter, BSTEventSink, PositionPlayerEvent: EXE_RTTI
+// BSTEventSink::ProcessEvent, BSTEventSource, BSEventNotifyControl, ::kContinue, ::kStop, a_event, a_eventSource, PositionPlayerEvent::type: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// T, MovementManager3230010, ::Function1210df0, a_arg1, g_movementManager3230010, kMovementContext, kEventType3, context: GUESS(low)
+// Partial declarations for this unit: other units of these classes still keep their own.
 #pragma once
 
-#include <cstddef>
 #include <cstdint>
 
-struct AvoidBoxEvent_650910
+enum class BSEventNotifyControl
 {
-    std::uint32_t type;  // 0x00
+    kContinue = 0,
+    kStop = 1
 };
 
-struct AvoidBoxManager_650910
-{
-    void Notify(std::uint32_t a_flag);  // 0x1210df0
-};
+template <class T>
+class BSTEventSource;
 
-extern AvoidBoxManager_650910* g_avoidBoxManager_650910;  // rva: 0x3230010
-
-class MovementAvoidBoxEventAdapter
+template <class T>
+class BSTEventSink
 {
 public:
-    std::uint32_t Func2(const AvoidBoxEvent_650910* a_event);  // compared: 0x650910
+    virtual ~BSTEventSink();                                                                              // 00
+    virtual BSEventNotifyControl ProcessEvent(const T* a_event, BSTEventSource<T>* a_eventSource) = 0;  // 01
+};
+
+struct PositionPlayerEvent
+{
+    std::uint32_t type;  // 00
+};
+
+class MovementManager3230010
+{
+public:
+    void Function1210df0(std::uint32_t a_arg1);
+};
+extern MovementManager3230010* g_movementManager3230010;
+
+class MovementAvoidBoxEventAdapter : public BSTEventSink<PositionPlayerEvent>
+{
+public:
+    BSEventNotifyControl ProcessEvent(const PositionPlayerEvent* a_event, BSTEventSource<PositionPlayerEvent>* a_eventSource) override;  // 01
 };

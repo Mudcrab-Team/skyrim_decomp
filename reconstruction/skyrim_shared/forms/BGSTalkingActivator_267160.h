@@ -1,90 +1,28 @@
-// Source exposure: mixed (the executable's run-time type information; CrashLogger PDB names; the pinned image listing; community declarations through the included shared headers).
+// Source exposure: mixed (the executable's run-time type information; CrashLogger PDB names; community declarations; the pinned image listing; through BSFixedString.h, community declarations and Address Library names; through TESObjectACTI_279690.h, community declarations)
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESBoundAnimObject, TESFullName, TESModelTextureSwap, BGSDestructibleObjectForm, BGSOpenCloseForm, BGSKeywordForm, TESObjectACTI, BGSTalkingActivator, TESModel, BaseFormComponent: EXE_RTTI; class names as the image's type descriptors give them; other bases may be left out, and their storage and members are then declared on the class here
-// BGSTalkingActivator::unkC8, TESBoundAnimObject::unk08, TESFullName::unk08, TESModelTextureSwap::unk28, BGSDestructibleObjectForm::unk08, BGSKeywordForm::unk08, TESObjectACTI::unkA8, TESModel::unk08: GUESS(low); offsets from the image, purposes unknown
-// TESObjectACTI::ClearData: CRASHLOGGER_PDB(59818@2026.10.24); the PDB has it on BGSTalkingActivator, but sibling classes call it too
+// BGSTalkingActivator: EXE_RTTI COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BGSTalkingActivator::ClearData: CRASHLOGGER_PDB(59818@2026.10.24); other activator classes call it too, so it may belong to the base
+// BGSTalkingActivator::tempRef, BGSTalkingActivator::voiceType, BGSVoiceType, TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Partial declarations for this unit: other units of these classes still keep their own.
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-#include "bscore/BSFixedString.h"
+#include "skyrim_shared/forms/TESObjectACTI_279690.h"
 
-class TESBoundAnimObject
-{
-public:
-    virtual ~TESBoundAnimObject();  // callee at 0x279110
-
-    std::uint8_t unk08[0x28];  // 08
-};
-
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent() {}
-};
-
-class TESFullName : public BaseFormComponent
-{
-public:
-    virtual ~TESFullName() {}
-
-    BSFixedString unk08;  // 08
-};
-
-class TESModel
-{
-public:
-    virtual ~TESModel();  // callee at 0x1ea9e0
-
-    std::uint8_t unk08[0x20];  // 08
-};
-
-class TESModelTextureSwap : public TESModel
-{
-public:
-    virtual ~TESModelTextureSwap();  // callee at 0x1ecd30
-
-    std::uint8_t unk28[0x10];  // 28
-};
-
-class BGSDestructibleObjectForm
-{
-public:
-    virtual ~BGSDestructibleObjectForm();  // callee at 0x1d26f0
-
-    std::uint8_t unk08[0x8];  // 08
-};
-
-class BGSOpenCloseForm
-{
-public:
-    virtual ~BGSOpenCloseForm() {}
-};
-
-class BGSKeywordForm
-{
-public:
-    virtual ~BGSKeywordForm();  // callee at 0x1d8600
-
-    std::uint8_t unk08[0x10];  // 08
-};
-
-class TESObjectACTI : public TESBoundAnimObject, public TESFullName, public TESModelTextureSwap, public BGSDestructibleObjectForm, public BGSOpenCloseForm, public BGSKeywordForm
-{
-public:
-    virtual ~TESObjectACTI();  // callee at 0x279690
-    void ClearData();  // callee at 0x279780
-
-    std::uint8_t unkA8[0x20];  // A8
-};
+class BGSVoiceType;
+class TESObjectREFR;
 
 class BGSTalkingActivator : public TESObjectACTI
 {
 public:
-    virtual ~BGSTalkingActivator();
+    ~BGSTalkingActivator() override;
+    void ClearData();
 
-    std::uint8_t unkC8[0x10];  // C8
+    TESObjectREFR* tempRef;   // C8
+    BGSVoiceType* voiceType;  // D0
 };
-static_assert(sizeof(BGSTalkingActivator) == 0xd8, "the size its deleting destructor passes to the delete");
+static_assert(offsetof(BGSTalkingActivator, tempRef) == 0xC8, "BGSTalkingActivator::tempRef offset");
+static_assert(sizeof(BGSTalkingActivator) == 0xD8, "BGSTalkingActivator size");

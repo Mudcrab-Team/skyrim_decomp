@@ -1,100 +1,36 @@
-// SPDX-License-Identifier: CC0-1.0
-// Source exposure: binary-analysis
-// Original reconstruction for 0x409f20 from the pinned image listing.
+// Source exposure: mixed (CrashLogger PDB names; community declarations; the pinned image listing; through AutoMemContext.h, sibling sources and symbol-file names; through NiPointer.h, community declarations and sibling sources)
+// Code origin: original reconstruction from the pinned image listing; names as labelled below
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CrossHairPickData: CRASHLOGGER_PDB(59818@2026.10.24)
-// PickRefObject, PickSmartPtr, SingletonBase, ScopedMemContext, g_tlsMemContext, g_singleton, DeleteThis, IncRef, DecRef, refCount, ptr, unk00, pickObject, savedContext: GUESS(low)
+// BSTSingletonExplicit, T, singleton: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) GUESS(low); which singleton base the class has is a guess
+// CrossHairPickData::unk00, CrossHairPickData::unk28: GUESS(low)
+// memContext: GUESS(low)
+// Partial declarations for this unit: other units of these classes still keep their own.
 #pragma once
 
+#include <cstddef>
 #include <cstdint>
-#include <intrin.h>
 
-extern __declspec(thread) std::uint32_t g_tlsMemContext;
-extern void* g_singleton;
+#include "bscore/AutoMemContext.h"
+#include "gamebryo/nimain/NiPointer.h"
 
-struct ScopedMemContext
-{
-    explicit ScopedMemContext(std::uint32_t context) : savedContext(g_tlsMemContext)
-    {
-        g_tlsMemContext = context;
-    }
-    ~ScopedMemContext()
-    {
-        g_tlsMemContext = savedContext;
-    }
-
-    std::uint32_t savedContext;
-};
-
-class PickRefObject
+// The base of a class with one instance; the pointer to it is cleared when the instance goes.
+template <class T>
+class BSTSingletonExplicit
 {
 public:
-    virtual ~PickRefObject();
-    virtual void DeleteThis();
+    ~BSTSingletonExplicit() { singleton = nullptr; }
 
-    void IncRef()
-    {
-        // Increment reference count atomically across threads
-        _InterlockedIncrement(&refCount);
-    }
-
-    void DecRef()
-    {
-        // Decrement reference count atomically and destroy object when zero
-        std::uint32_t count = _InterlockedDecrement(&refCount);
-        if (count == 0)
-        {
-            DeleteThis();
-        }
-    }
-
-    // volatile: reference count is updated atomically with interlocked operations
-    volatile long refCount;
+    static T* singleton;
 };
 
-struct PickSmartPtr
-{
-    ~PickSmartPtr()
-    {
-        if (ptr)
-        {
-            ptr->DecRef();
-        }
-    }
-
-    PickSmartPtr& operator=(PickRefObject* other)
-    {
-        if (ptr != other)
-        {
-            if (other)
-            {
-                other->IncRef();
-            }
-            PickRefObject* old = ptr;
-            ptr = other;
-            if (old)
-            {
-                old->DecRef();
-            }
-        }
-        return *this;
-    }
-
-    PickRefObject* ptr;
-};
-
-struct SingletonBase
-{
-    ~SingletonBase()
-    {
-        g_singleton = nullptr;
-    }
-};
-
-class CrossHairPickData : public SingletonBase
+// What the player's crosshair rests on.
+class CrossHairPickData : public BSTSingletonExplicit<CrossHairPickData>
 {
 public:
     ~CrossHairPickData();
 
-    std::uint8_t unk00[0x28];
-    PickSmartPtr pickObject;
+    std::uint8_t unk00[0x28];      // 00
+    NiPointer<NiRefObject> unk28;  // 28
 };
+static_assert(offsetof(CrossHairPickData, unk28) == 0x28, "CrossHairPickData::unk28 offset");

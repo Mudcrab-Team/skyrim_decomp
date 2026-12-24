@@ -1,42 +1,53 @@
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below.
-// SPDX-License-Identifier: CC0-1.0
-// BGSEquipSlot, BGSEquipSlot::Function1536e0, BGSEquipSlot::unk00, BGSEquipSlot::parentSlots, EquipSlotArray, EquipSlotArray::data, EquipSlotArray::capacity, EquipSlotArray::unk0C, EquipSlotArray::size, EquipSlotArray::unk14, EquipSlotArray::operator[], GetEquipSlotByIndex, kSlotIndexA, kSlotIndexB, kSlotIndexC: GUESS(low)
+// Source exposure: mixed (community declarations; Address Library names; the pinned image listing; through BSTArray.h, BaseFormComponent.h and TESForm.h, community declarations)
+// Code origin: original reconstruction from the pinned image listing; names as labelled below
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// BGSEquipSlot, BGSEquipSlot::parentSlots, BGSEquipSlot::flags, BGSDefaultObjectManager: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BGSDefaultObjectManager::GetDefaultObject: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
+// BGSDefaultObjectManager::kLeftHandEquip, ::kRightHandEquip: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BGSDefaultObjectManager::kEquipSlot22, a_index: GUESS(low); which default object the third index names is not checked
+// BGSEquipSlot::Function1536e0, BGSEquipSlot::GetParent, EquipSource, ::kLeft, ::kRight, ::kThird, ::kOther, BGSEquipSlot::pad3C: GUESS(low)
+// Partial declarations for this unit: other units of these classes still keep their own.
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-class BGSEquipSlot;
+#include "bscore/BSTArray.h"
+#include "declarations/TESForm.h"
 
-// Array of slot pointers (data, capacity, size) as the listing reads it.
-struct EquipSlotArray
-{
-    // Element access by index.
-    BGSEquipSlot* operator[](std::uint32_t a_index) const { return data[a_index]; }
-
-    BGSEquipSlot** data;  // 00
-    std::uint32_t capacity;  // 08
-    std::uint32_t unk0C;  // 0C
-    std::uint32_t size;  // 10
-    std::uint32_t unk14;  // 14
-};
-static_assert(sizeof(EquipSlotArray) == 0x18, "EquipSlotArray size");
-
-// Slot table indices the function compares this slot against.
-constexpr std::uint32_t kSlotIndexA = 0x13;
-constexpr std::uint32_t kSlotIndexB = 0x14;
-constexpr std::uint32_t kSlotIndexC = 0x16;
-
-// guess: returns the equip slot stored at the given table index (0x154440).
-BGSEquipSlot* GetEquipSlotByIndex(std::uint32_t a_index);
-
-class BGSEquipSlot
+// The forms the game looks up by a fixed index.
+class BGSDefaultObjectManager
 {
 public:
-    std::uint32_t Function1536e0() const;  // compared: 0x1536e0
+    enum : std::uint32_t
+    {
+        kLeftHandEquip = 19,
+        kRightHandEquip = 20,
+        kEquipSlot22 = 22
+    };
 
-    std::uint8_t unk00[0x20];  // 00
-    EquipSlotArray parentSlots;  // 20
+    static TESForm* GetDefaultObject(std::uint32_t a_index);
+};
+
+class BGSEquipSlot : public TESForm
+{
+public:
+    // The answers of the function below.
+    enum EquipSource : std::uint32_t
+    {
+        kLeft = 0,
+        kRight = 1,
+        kThird = 2,
+        kOther = 3
+    };
+
+    // Tells which of three default slots this one is or comes from by way of its first parent.
+    std::uint32_t Function1536e0() const;
+
+    BGSEquipSlot* GetParent(std::uint32_t a_index) const { return static_cast<BGSEquipSlot* const*>(parentSlots.data)[a_index]; }
+
+    BSTArray<BGSEquipSlot*> parentSlots;  // 20
+    std::uint32_t flags;                  // 38
+    std::uint32_t pad3C;                  // 3C
 };
 static_assert(offsetof(BGSEquipSlot, parentSlots) == 0x20, "BGSEquipSlot::parentSlots offset");

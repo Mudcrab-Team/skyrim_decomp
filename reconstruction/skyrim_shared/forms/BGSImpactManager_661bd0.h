@@ -1,10 +1,12 @@
-// Source exposure: mixed (the executable's run-time type information; the pinned image listing; community declarations through the included shared headers).
+// Source exposure: mixed (the executable's run-time type information; CrashLogger PDB names; community declarations; names from the 2013 linker map; the pinned image listing; through BSTArray.h, community declarations)
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Part6606a0, Part6606a0::unk00, SingletonSlot31dfd70: GUESS(low) STANDIN
-// BSTEventSink, BGSImpactManager, BGSFootstepEvent, BGSCombatImpactEvent, BGSCollisionSoundEvent: EXE_RTTI; class names as the image's type descriptors give them; other bases may be left out, and their storage and members are then declared on the class here
-// BGSImpactManager::unk18, BGSImpactManager::unk20, BGSImpactManager::unk28, BGSImpactManager::unk40: GUESS(low); offsets from the image, purposes unknown
-// g_instance31dfd70: GUESS(low)
+// BSTEventSink, BGSFootstepEvent, BGSCombatImpactEvent, BGSCollisionSoundEvent, BSTSingletonSDM, BGSImpactManager: EXE_RTTI COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTEventSink::~BSTEventSink, ::ProcessEvent, BSTEventSource, BSEventNotifyControl, a_event, a_eventSource: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTSingletonSDM::singleton, T, Event, BGSImpactManager::unk18, ::soundHistory, ::unk28, ::unk40: GUESS(low)
+// BSTList, CollisionSoundHistoryItem: CRASHLOGGER_PDB(59818@2026.10.24) SYMBOLS(tesv-2013-map); only the release of the list is needed here, and its merged unit has the body
+// BSTList::unk00: GUESS(low)
+// Partial declarations for this unit: other units of these classes still keep their own.
 #pragma once
 
 #include <cstddef>
@@ -12,63 +14,57 @@
 
 #include "bscore/BSTArray.h"
 
-struct BGSFootstepEvent;
-
-template <class>
-class BSTEventSink;
-
-struct BGSCombatImpactEvent;
-
 struct BGSCollisionSoundEvent;
+struct BGSCombatImpactEvent;
+struct BGSFootstepEvent;
+struct CollisionSoundHistoryItem;
+enum class BSEventNotifyControl : std::int32_t;
 
-// A member destroyed out of line; only its first word is declared.
-class Part6606a0
+template <class Event>
+class BSTEventSource;
+
+template <class Event>
+class BSTEventSink
 {
 public:
-    ~Part6606a0();  // callee at 0x6606a0
-
-    std::uint64_t unk00;  // 00
+    virtual ~BSTEventSink() {}                                                                                    // 00
+    virtual BSEventNotifyControl ProcessEvent(const Event* a_event, BSTEventSource<Event>* a_eventSource) = 0;  // 01
 };
 
-extern void* g_instance31dfd70;  // cleared when the object goes away
-
-template <>
-class BSTEventSink<BGSFootstepEvent>
+// The base of a class with one instance; the pointer to it is cleared when the instance goes.
+template <class T>
+class BSTSingletonSDM
 {
 public:
-    virtual ~BSTEventSink() {}
+    ~BSTSingletonSDM() { singleton = nullptr; }
+
+    static T* singleton;
 };
 
-template <>
-class BSTEventSink<BGSCombatImpactEvent>
+// A linked ring that owns its nodes.
+template <class T>
+class BSTList
 {
 public:
-    virtual ~BSTEventSink() {}
+    ~BSTList();
+
+    void* unk00;  // 00
 };
 
-template <>
-class BSTEventSink<BGSCollisionSoundEvent>
-{
-public:
-    virtual ~BSTEventSink() {}
-};
-
-// Empties the global slot of a one-instance class (a BSTSingletonSDM base in the type descriptors).
-class SingletonSlot31dfd70
-{
-public:
-    ~SingletonSlot31dfd70() { g_instance31dfd70 = nullptr; }
-};
-
-class BGSImpactManager : public BSTEventSink<BGSFootstepEvent>, public BSTEventSink<BGSCombatImpactEvent>, public BSTEventSink<BGSCollisionSoundEvent>, public SingletonSlot31dfd70
+class BGSImpactManager : public BSTEventSink<BGSFootstepEvent>, public BSTEventSink<BGSCombatImpactEvent>, public BSTEventSink<BGSCollisionSoundEvent>, public BSTSingletonSDM<BGSImpactManager>
 {
 public:
     BGSImpactManager();
-    virtual ~BGSImpactManager() = default;  // frees the array at 0x28, destroys the member at 0x20, then the singleton base empties the global slot
+    ~BGSImpactManager() override = default;
+    BSEventNotifyControl ProcessEvent(const BGSFootstepEvent* a_event, BSTEventSource<BGSFootstepEvent>* a_eventSource) override;
+    BSEventNotifyControl ProcessEvent(const BGSCombatImpactEvent* a_event, BSTEventSource<BGSCombatImpactEvent>* a_eventSource) override;
+    BSEventNotifyControl ProcessEvent(const BGSCollisionSoundEvent* a_event, BSTEventSource<BGSCollisionSoundEvent>* a_eventSource) override;
 
-    std::uint8_t unk18[0x8];  // 18
-    Part6606a0 unk20;  // 20
-    BSTArray<void*> unk28;  // 28
-    std::uint8_t unk40[0x18];  // 40
+    std::uint64_t unk18;                              // 18
+    BSTList<CollisionSoundHistoryItem> soundHistory;  // 20
+    BSTArray<void*> unk28;                            // 28; the element type is not known
+    std::uint8_t unk40[0x18];                         // 40
 };
-static_assert(sizeof(BGSImpactManager) == 0x58, "the size the deleting destructor frees");
+static_assert(offsetof(BGSImpactManager, soundHistory) == 0x20, "BGSImpactManager::soundHistory offset");
+static_assert(offsetof(BGSImpactManager, unk28) == 0x28, "BGSImpactManager::unk28 offset");
+static_assert(sizeof(BGSImpactManager) == 0x58, "BGSImpactManager size");

@@ -1,22 +1,29 @@
-// Source exposure: binary-analysis
-// Code origin: original; pinned-image observations, inferred ownership
-// Adapted bodies: none
-// TESFaction: GUESS(low) STANDIN; owner inferred from nearby named functions and body shape
-// Function3b49f0: GUESS(low); provisional member name
+// Source exposure: mixed (community declarations; the pinned image listing; through AutoMemContext.h, sibling sources and symbol-file names; through BSFixedString.h, community declarations and Address Library names)
+// Code origin: original reconstruction from the pinned image listing; names as labelled below
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x3b49f0 TESFaction::Function3b49f0
 // CI hash: 0x3b49f0 ?Function3b49f0@TESFaction@@QEAAXIPEBD@Z
+// Adapted bodies: none
 #include "TESFaction_3b49f0.h"
 
-// Guess: Assign the interned rank name at a selected faction-list position.
-void TESFaction::Function3b49f0(unsigned index, const char* name)
+namespace
 {
-    unsigned i = 0;
-    Entry3b49f0* found = nullptr;
-    for (auto* node = &head; node; node = node->next) {
-        if (!node->next && !node->value) { break; }
-        if (found) { break; }
-        if (i == index) { found = node->value; }
-        ++i;
+const std::uint32_t kFormContext = 0x65;
+}
+
+void TESFaction::Function3b49f0(std::uint32_t a_rank, const char* a_name)
+{
+    std::uint32_t index = 0;
+    RANK_DATA* found = nullptr;
+    for (BSSimpleList<RANK_DATA*>* node = &rankData; node && (node->next || node->item) && !found; node = node->next) {
+        if (index == a_rank) {
+            found = node->item;
+        }
+        ++index;
     }
-    if (found) { Scope3b49f0 scope(0x65); found->name.Assign(name); }
+    if (found) {
+        AutoMemContext context(kFormContext);
+        found->textureInsignia.textureName = a_name;
+    }
 }

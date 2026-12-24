@@ -1,47 +1,51 @@
-// Source exposure: mixed (pinned image listing and labelled declarations).
-// Code origin: original reconstruction from the pinned image listing.
+// Source exposure: mixed (the executable's run-time type information; community declarations; the pinned image listing; through AutoMemContext.h, sibling sources and symbol-file names; through SkyrimVM_9db370.h, community declarations, CrashLogger PDB names and symbol-file names)
+// Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// 0x9db950 SkyrimVM::Handle
-// CI hash: 0x9db950 ?Handle@SkyrimVM@@UEAAIPEBUTESCombatEvent@@@Z
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
+// 0x9db950 SkyrimVM::ProcessEvent
+// CI hash: 0x9db950 ?ProcessEvent@SkyrimVM@@UEAA?AW4BSEventNotifyControl@@PEBUTESCombatEvent@@PEAV?$BSTEventSource@UTESCombatEvent@@@@@Z
 // Adapted bodies: none
 #include "SkyrimVM_9db950.h"
 
+#include "../bscore/AutoMemContext.h"
+
 namespace
 {
-    constexpr std::uint32_t scriptMemoryContext = 20;
+    constexpr std::uint8_t kActorCharacterFormType = 0x3E;
 
-    class ScriptMemoryScope
+    // The arguments of the script event: the actor fought and the new combat state.
+    class OnCombatStateChangedArguments : public BSScript::IFunctionArguments
     {
     public:
-        ScriptMemoryScope() : previous(allocationContext_tls_0x768)
-        {
-            allocationContext_tls_0x768 = scriptMemoryContext;
-        }
+        OnCombatStateChangedArguments(TESObjectREFR* a_target, std::uint32_t a_state, BSScript::IVirtualMachine* a_vm) :
+            target(a_target), state(a_state), vm(a_vm)
+        {}
 
-        ~ScriptMemoryScope()
-        {
-            allocationContext_tls_0x768 = previous;
-        }
+        bool operator()(BSScript::ArgumentList& a_output) const override;
 
     private:
-        std::uint32_t previous;
+        TESObjectREFR*             target;  // 08
+        std::uint32_t              state;   // 10
+        BSScript::IVirtualMachine* vm;      // 18
     };
 }
 
-std::uint32_t SkyrimVM::Handle(const TESCombatEvent* event)
+// Tells an actor's scripts that its combat state changed; the target counts only when it is an actor.
+BSEventNotifyControl SkyrimVM::ProcessEvent(const TESCombatEvent* a_event, BSTEventSource<TESCombatEvent>*)
 {
     static ScriptEventName eventName("OnCombatStateChanged");
-    ScriptMemoryScope memoryScope;
-    auto* policy = impl->GetObjectHandlePolicy1();
-    auto* actor = event->actor;
-    const std::uint32_t type = actor->formType;
-    const auto handle = policy->GetHandleForObject(type, actor);
-    auto* reference = event->targetActor;
-    TESObjectREFR* target = nullptr;
-    if (reference) {
-        target = reference->formType == actorFormType ? reference : nullptr;
+    AutoMemContext         context(kScriptContext);
+
+    BSScript::IObjectHandlePolicy* const policy = impl->GetObjectHandlePolicy1();
+    TESObjectREFR* const                 actor = a_event->actor;
+    const BSScript::VMTypeID             typeID = actor->formType;
+    const BSScript::VMHandle             handle = policy->GetHandleForObject(typeID, actor);
+    TESObjectREFR* const targetActor = a_event->targetActor;
+    TESObjectREFR*       target = nullptr;
+    if (targetActor) {
+        target = targetActor->formType == kActorCharacterFormType ? targetActor : nullptr;
     }
-    BSScript::CombatStateArguments arguments(target, event->newState, impl);
-    SendAndRelayEvent(handle, eventName, &arguments);
-    return 0;
+    OnCombatStateChangedArguments arguments(target, a_event->newState, impl);
+    SendAndRelayEvent(handle, eventName, &arguments, nullptr);
+    return BSEventNotifyControl::kContinue;
 }
