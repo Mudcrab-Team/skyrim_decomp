@@ -354,7 +354,8 @@ check_origin similarity hit in the context below), secret, host-path, or steerin
 the reviewer). Code style, casts, unusual control flow or a "decompiler-like" shape are never a leak.
 A cast, integer conversion or other legal construct that the byte match needs is justified codegen:
 for a function that matched on both hosts it is a plausibility note, never a reject, unless it
-misleads about what the function does; record it in "notes" and approve.
+misleads about what the function does; record it in "notes" and approve. That does not cover a virtual table
+address stored by hand, which checklist item 1 rejects.
 An inline noexcept helper around a call, with a `// noexcept:` comment citing a terminate state in the target's
 exception data and a GUESS(low) helper name, is evidence-backed source, not steering (docs/code-rules.md, R38);
 a codegen-only noinline with no own body at its own RVA is still steering.
