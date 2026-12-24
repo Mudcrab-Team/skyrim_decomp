@@ -29,6 +29,8 @@ class WatchdogTests(unittest.TestCase):
             while self.now < end:
                 self.now = min(end, self.now + bot_stall.LOOK_EVERY)
                 self.dog.look()
+                for thread in self.dog.posting:
+                    thread.join(5)
         return log.getvalue()
 
     def test_one_stall_gives_one_public_line_and_two_snapshots(self):
@@ -64,6 +66,30 @@ class WatchdogTests(unittest.TestCase):
         log = self.look_until(2 * bot_stall.STALL_AFTER)
         self.assertIn('the public line failed: RuntimeError', log)
         self.assertIn('snapshot 1 of 2', log)
+
+    def test_a_post_that_hangs_does_not_hold_back_the_snapshot(self):
+        release, posted = threading.Event(), []
+        self.addCleanup(release.set)
+
+        def post(part, since):
+            release.wait(5)
+            posted.append(part)
+        self.dog.post = post
+        self.dog.beat('the poll loop')
+        self.now = bot_stall.STALL_AFTER
+        with contextlib.redirect_stderr(io.StringIO()) as log:
+            self.dog.look()
+        self.assertEqual(posted, [], 'the snapshot waited for the post')
+        self.assertIn('snapshot 1 of 2', log.getvalue())
+
+    def test_a_reported_hang_is_not_posted_again_after_the_machine_slept(self):
+        self.dog.beat('the poll loop')
+        self.look_until(bot_stall.STALL_AFTER)
+        self.now += 7200
+        log = self.look_until(self.now + 3 * bot_stall.STALL_AFTER)
+        self.assertEqual(len(self.said), 1)
+        self.assertEqual(log.count('; snapshot 2 of 2'), 1)  # still owed
+        self.assertNotIn('; snapshot 1 of 2', log)
 
     def test_the_boards_line_names_the_bot_the_part_and_the_time_only(self):
         calls = []

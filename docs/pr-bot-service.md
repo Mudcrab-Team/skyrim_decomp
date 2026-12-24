@@ -291,15 +291,15 @@ bare `--poll`), answers that it cannot, and keeps running. Write each command as
 ones, because an edit may be someone else's. In Git Bash use `gh issue comment --body-file`, since `--body /update`
 is turned into a Windows path there.
 
-When the poll loop starts no new turn, or a status update does not finish, for about 10 minutes beyond any wait the
-loop meant to make, a watchdog thread writes two stack snapshots of all threads to the bot's log, a minute apart, and
-posts one line on the board issue; it stops and restarts nothing.
-
 The posts come from the poll loop, so a hung or stopped bot goes quiet and cannot read `/update`: restart it on its
 host with `pr_bot_service.py stop` and `start`. An hourly GitHub job (`.github/workflows/bot-status.yml`) names bots
 that have been quiet for 3 hours or have lacked a `tools/` change for 12. It drops a bot that has been quiet for 7
 days, and deletes `/update` comments that are more than a day old; a bot's own comment names the last command it took
 and what came of it. `SR_BOT_BOARD=0` keeps a bot off the board. `python3 tools/bot_status.py check` prints the same report.
+
+When the poll loop starts no new turn, or a status update does not finish, for about 10 minutes beyond any wait the
+loop meant to make, a watchdog thread writes two stack snapshots of all threads to the bot's log, a minute apart, and
+posts one line on the board issue; it stops and restarts nothing.
 
 ### Merged functions without a record
 

@@ -33,6 +33,7 @@ class Watchdog:
         self.lock = threading.Lock()
         self.stopped = threading.Event()
         self.looked = None
+        self.posting = []  # the threads of the public lines
 
     def beat(self, part, rest=0):
         """`part` made progress and may now be silent for `rest` seconds it means to wait, plus STALL_AFTER."""
@@ -57,22 +58,26 @@ class Watchdog:
         stalled = []
         with self.lock:
             for part, seen in self.parts.items():
-                if frozen:
-                    seen.update(due=max(seen['due'], now + STALL_AFTER), taken=0)
+                if frozen and not seen['taken']:  # a reported hang stays reported: no second public line
+                    seen['due'] = max(seen['due'], now + STALL_AFTER)
                 elif now >= seen['due'] and seen['taken'] < 2:
                     seen.update(due=now + AGAIN_AFTER, taken=seen['taken'] + 1)
                     stalled.append((part, seen['since'], seen['taken']))
         for part, since, taken in stalled:
-            # The public line first: a log that blocks (a paused console) may be what stalled the bot.
+            # Neither waits for the other: the post may hang on what stalled the bot, and so may a blocked log.
             if taken == 1 and self.post is not None:
-                try:
-                    self.post(part, since)
-                except Exception as exc:  # noqa: BLE001 - the snapshot must still be written
-                    print(f'stall watchdog: the public line failed: {type(exc).__name__}: {exc}', file=sys.stderr,
-                          flush=True)
+                thread = threading.Thread(target=self.say, args=(part, since), name='stall-watchdog-post', daemon=True)
+                thread.start()
+                self.posting.append(thread)
             when = time.strftime('%Y-%m-%dT%H:%M:%S%z', time.localtime(since))
             print(f'stall watchdog: {part} has made no progress since {when}; snapshot {taken} of 2\n{stacks()}'
                   'stall watchdog: end of snapshot', file=sys.stderr, flush=True)
+
+    def say(self, part, since):
+        try:
+            self.post(part, since)
+        except Exception as exc:  # noqa: BLE001 - the watchdog never raises into the bot
+            print(f'stall watchdog: the public line failed: {type(exc).__name__}: {exc}', file=sys.stderr, flush=True)
 
     def run(self):
         while not self.stopped.wait(LOOK_EVERY):
