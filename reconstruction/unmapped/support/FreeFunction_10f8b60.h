@@ -1,8 +1,9 @@
 // Source exposure: mixed (momusdigital/f4_decomp@ac7151ed sibling source; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: adapted from the sibling decompilation; adapted bodies: quickSortRecursive_10f8b60.
+// Code origin: adapted from the sibling decompilation; adapted bodies: quickSortRecursive_10f8b60 and LessSE_10f8b60::operator().
 // pArr, d, h, cmpLess, i, j, str, begin, t: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// quickSortRecursive_10f8b60, SortedEdge_10f8b60, LessSE_10f8b60, operator(), a, b, score, unk14: GUESS(low)
+// quickSortRecursive_10f8b60, SortedEdge_10f8b60, LessSE_10f8b60, unk14: GUESS(low)
+// LessSE_10f8b60::operator(), a, b, score: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 #pragma once
 
 #include <cstdint>
