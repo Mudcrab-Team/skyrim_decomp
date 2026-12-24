@@ -12,7 +12,7 @@
 // aIndices, aTotErr, qQntEndPts, uRegion, auIndex, uOffset, p: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT)
 // g_aPartitionTable, g_aFixUp: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT); DirectXTex/BC6HBC7.cpp lines 40 and 247
 // c: GUESS(low); a local of ours in RoughMSE, the pixel both end points take
-// Prec, Prec0, Prec1, Prec2, Prec3, a, aBits, aOptErr, aOrgIdx, aPixels, aQntEndPts, aWeights, afRoughMSE, auPixIdx, auShape, b, b1, b2, bImproved, bIsSigned, beststep, db, desc, dg, dr, fErr, fErr0, fErr1, fError, fMinErr, fOrgTotErr, fTotErr, fTotalErr, fc, g1, g2, info, j, n, nb, r1, r2, rgb, sign, step, tmpEndPts, uCurBit, uHeaderBits, uHighIndexBit, uIndex, uItems, uNumBits, uNumIndices, uPrec, uRealMode, uShapes, uStartBit, unq, unqEndPts: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT); locals and parameters as upstream names them
+// Prec, a, aQntEndPts, aWeights, afRoughMSE, auPixIdx, auShape, b, b1, b2, db, desc, dg, dr, fErr, fError, fTotErr, fTotalErr, fc, g1, g2, info, j, r1, r2, rgb, uCurBit, uHeaderBits, uIndex, uItems, uNumBits, uNumIndices, uRealMode, uShapes, uStartBit, unq, unqEndPts: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT); locals and parameters as upstream names them
 // HDRColorA, LDRColorA, NUM_PIXELS_PER_BLOCK, INTColor, INTEndPntPair, CBits, OptimizeRGB, r, g, Clamp, BC67_WEIGHT_MAX, BC67_WEIGHT_SHIFT, BC67_WEIGHT_ROUND, g_aWeights3, g_aWeights4, Set, SignExtend, ToF16, A, B, F16MAX: from unmapped/support/HDRColorA.h, INTColor.h, CBits.h and FreeFunction_1044190.h, labelled there
 #pragma once
 
@@ -405,7 +405,7 @@ private:
     static int FinishUnquantize(int comp, bool bSigned);  // not compared here
 
     // Says whether the end points fit the mode's precisions.
-    static bool EndPointsFit(const EncodeParams* pEP, const INTEndPntPair aEndPts[]);  // not compared here
+    static bool EndPointsFit(const EncodeParams* pEP, const INTEndPntPair aEndPts[]);  // declared only, not reconstructed here
 
     // Fills the palette between two quantized end points.
     void GeneratePaletteQuantized(const EncodeParams* pEP, const INTEndPntPair& endPts,
@@ -414,17 +414,17 @@ private:
     float MapColorsQuantized(const EncodeParams* pEP, const INTColor aColors[], std::size_t np, const INTEndPntPair &endPts) const;  // compared: 0x103bba0
     // Steps one channel of one end point while the error falls.
     float PerturbOne(const EncodeParams* pEP, const INTColor aColors[], std::size_t np, std::uint8_t ch,
-                     const INTEndPntPair& oldEndPts, INTEndPntPair& newEndPts, float fOldErr, int do_b) const;  // not compared here
+                     const INTEndPntPair& oldEndPts, INTEndPntPair& newEndPts, float fOldErr, int do_b) const;  // declared only, not reconstructed here
     // Improves both end points of one region, channel by channel.
     void OptimizeOne(const EncodeParams* pEP, const INTColor aColors[], std::size_t np, float aOrgErr,
-                     const INTEndPntPair &aOrgEndPts, INTEndPntPair &aOptEndPts) const;  // compared: 0x103c1c0
+                     const INTEndPntPair &aOrgEndPts, INTEndPntPair &aOptEndPts) const;  // declared only, not reconstructed here
     // Improves the end points of every region.
     void OptimizeEndPoints(const EncodeParams* pEP, const float aOrgErr[],
                            const INTEndPntPair aOrgEndPts[],
-                           INTEndPntPair aOptEndPts[]) const;  // not compared here
+                           INTEndPntPair aOptEndPts[]) const;  // declared only, not reconstructed here
     // Swaps end points so that each fix-up index has its top bit clear.
     static void SwapIndices(const EncodeParams* pEP, INTEndPntPair aEndPts[],
-                            std::size_t aIndices[]);  // not compared here
+                            std::size_t aIndices[]);  // declared only, not reconstructed here
     // Gives each pixel a palette entry of its region, stopping the search when the error rises, and sums the error of each region.
     void AssignIndices(const EncodeParams* pEP, const INTEndPntPair aEndPts[],
                         std::size_t aIndices[],
@@ -435,7 +435,7 @@ private:
     void EmitBlock(const EncodeParams* pEP, const INTEndPntPair aEndPts[],
                    const std::size_t aIndices[]);  // compared: 0x103d6f0
     // Tries the current mode and shape and keeps the better block.
-    void Refine(EncodeParams* pEP);  // compared: 0x103db30
+    void Refine(EncodeParams* pEP);  // declared only, not reconstructed here
 
     // Fills the palette between two unquantized end points.
     static void GeneratePaletteUnquantized(const EncodeParams* pEP, std::size_t uRegion, INTColor aPalette[]);  // not compared here
