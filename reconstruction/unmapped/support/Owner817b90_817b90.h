@@ -1,5 +1,5 @@
-// Source exposure: binary-analysis (the pinned image listing).
-// SPDX-License-Identifier: CC0-1.0
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names, community declarations and names from the 2013 symbol map through FreeFunction_442b40.h).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original, from the pinned image listing.
 // Owner817b90, Owner817b90::LoadGame, List817b90, List817b90::LoadGame, Stamp817b90, Stamp817b90::LoadGame, LoadValue817b90: GUESS(low) STANDIN; guess: the part of a saved object that is read back
 // BGSLoadGameBuffer, Function442b40: from FreeFunction_442b40.h, labelled there

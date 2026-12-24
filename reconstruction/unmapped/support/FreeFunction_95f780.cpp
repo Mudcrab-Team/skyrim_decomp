@@ -8,12 +8,12 @@
 #include "FreeFunction_95f780.h"
 
 // The allocation context the sections are applied under.
-static constexpr std::uint32_t kSettingsContext95f780 = 0x46;
+static constexpr std::uint32_t kSectionContext95f780 = 0x46;
 
 // Applies six sections of the shared host.
 void Function95f780(void* a_unused)
 {
-    AllocContextGuard guard(kSettingsContext95f780);
+    AllocContextGuard guard(kSectionContext95f780);
     g_mapMarkerTarget->Apply(g_mapMarkerHost->section150, 3, 0);
     g_mapMarkerTarget->Apply(g_mapMarkerHost->section88, 3, 0);
     g_mapMarkerTarget->Apply(g_mapMarkerHost->sectionC8, 3, 0);

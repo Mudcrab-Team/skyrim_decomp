@@ -4,6 +4,7 @@
 // CombatPath_8a4ae0, CombatPath_8bfac0, CombatPath_8d5500: GUESS(low) STANDIN; the run-time type information names them CombatPathT with the generic request of each goal
 // CombatPathingGoalPolicyFindHideCover, CombatPathingGoalPolicyExitWater, CombatPathingGoalPolicyFindCover, CombatPathingSearchPolicyStandard: EXE_RTTI
 // CombatPathBase_8a4ae0, PathState_8a4ae0, SaveObject_8a4ae0, SaveGame, WriteRequest_8a4ae0, a_buffer, a_object, a_request, a_stream, object, request, state, stream, unk00, unk40: GUESS(low) STANDIN
+// BSTSmartPointer, CombatPathingRequestGeneric: from CombatPathT_8ea590.h, labelled there
 // PathingStreamSaveGame_8f0e30, BSPathingStreamWrite_8f0e30: from CombatPathRequest_8f0e30.h, labelled there
 #pragma once
 

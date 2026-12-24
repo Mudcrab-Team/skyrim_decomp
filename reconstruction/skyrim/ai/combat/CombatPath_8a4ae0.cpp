@@ -33,7 +33,7 @@ void CombatPath_8bfac0::SaveGame(BGSSaveGameBuffer* a_buffer)
     state.SaveGame(a_buffer);
 }
 
-// Writes the same parts as CombatPath_8a4ae0, for another kind of state.
+// Writes the same parts as CombatPath_8a4ae0, for a request with another goal.
 void CombatPath_8d5500::SaveGame(BGSSaveGameBuffer* a_buffer)
 {
     CombatPathBase_8a4ae0::SaveGame(a_buffer);

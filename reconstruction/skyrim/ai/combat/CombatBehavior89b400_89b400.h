@@ -1,5 +1,6 @@
-// Source exposure: mixed (the pinned image listing; sibling declarations through CombatBehaviorFlee8bc6f0_8bc6f0.h).
+// Source exposure: mixed (the pinned image listing; sibling source and community declarations through CombatBehaviorFlee8bc6f0_8bc6f0).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: fo4-private@1b765c70 src/Game/AI/Combat/CombatBehaviorFlee.cpp:101
 // Code origin: original, from the pinned image listing.
 // CombatBehavior89b400, CombatBehavior89b400::LoadGame, BehaviorBase89b400, BehaviorBase89b400::LoadGame, a_buffer, unk00, unk10, unk18, unk20, unk50: GUESS(low) STANDIN
 // CombatObject, CombatObjectRef, BGSLoadFormBuffer: from CombatBehaviorFlee8bc6f0_8bc6f0.h, labelled there
