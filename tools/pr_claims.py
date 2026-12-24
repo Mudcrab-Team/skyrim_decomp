@@ -13,7 +13,8 @@ import repo_slug
 
 
 # An assignment whose holder did nothing on the PR for this long is removed (`remove_idle`). A working bot posts its
-# step at least every STEP_POST_EVERY seconds (tools/pr_bot.py), so this only meets one that is stopped or stuck.
+# step every STEP_POST_EVERY seconds (tools/pr_bot.py), so this meets one that is stopped or stuck, or that only waits:
+# short retries post no step, nor does a head first tried over a day ago. Such a bot takes the PR again on its next try.
 IDLE_LIMIT = timedelta(hours=6)
 STICKY = '<!-- pr-bot -->'
 STICKY_MARKER = re.compile(r'\A\s*<!-- pr-bot(?: sha=([0-9a-f]{7,40}))? -->')

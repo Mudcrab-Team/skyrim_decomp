@@ -17,7 +17,8 @@ account. The bot loads the repository's maintain and admin collaborators at star
 collaborators; otherwise leave it unset. Its logins are added to GitHub's list and never replace it.
 
 Run one bot process per GitHub login. The bot self-assigns when it starts work on a PR.
-For manual work, self-assign in GitHub before writing to the PR.
+For manual work, self-assign in GitHub before writing to the PR. After 6 hours without activity from you on the PR, that
+assignment is removed too; a comment keeps it.
 Only a maintainer assignment counts, and each bot skips PRs held by another maintainer.
 The default cap is 10 open claims per operator. Set `SR_PR_CLAIM_LIMIT` to change it. The bot returns the
 claim of a PR that only waits on its author, so the cap counts PRs that need work.
