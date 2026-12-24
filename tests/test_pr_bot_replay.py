@@ -873,6 +873,7 @@ class ChunkedReviewTests(Replay):
     RVAS = list(range(0x1000, 0x1000 + 0x10 * 150, 0x10))
 
     def big_pr(self):
+        self.bot.config['review_chunk'] = 40
         self.w.make_pr(7, {unit_path(r): unit(r) for r in self.RVAS})
 
     def listed(self, prompt):
@@ -1172,6 +1173,27 @@ class MainMovesTests(Replay):
         self.assertTrue(self.merged(7), log)
         names = self.w.main_files()
         self.assertTrue({'reconstruction/fx/other.txt', unit_path(0x1000)} <= names)
+
+    def test_a_landing_that_loses_the_race_for_main_shows_each_of_its_parts(self):
+        self.w.make_pr(7, {unit_path(0x1000): unit(0x1000)})
+        run, lost = self.bot.run, []
+
+        def beaten_once(argv, *args, **kwargs):
+            if argv[:2] == ['git', 'push'] and argv[-1] == 'HEAD:main' and not lost:
+                lost.append(argv)
+                self.w.move_main({'reconstruction/fx/other.txt': 'moved\n'})
+            return run(argv, *args, **kwargs)
+        self.bot.run = beaten_once
+        meter = pr_bot.bot_status.WorkMeter(pr_bot.STEP_NAMES)
+        with mock.patch.object(pr_bot, 'WORK', meter):
+            log = self.w.poll(self.bot)
+        self.assertTrue(self.merged(7), log)
+        steps = [step for _, step, _ in meter.steps]
+        self.assertEqual(steps[steps.index('land-wait'):],
+                         ['land-wait', 'land-merge', 'land-build', 'land-records', 'land-push',
+                          'land-again', 'land-records', 'land-push', 'finish', 'comment'])
+        self.assertIn('building the commit again because main moved 1x', meter.lines()[0])
+        self.assertLessEqual(set(steps), set(pr_bot.STEP_NAMES))
 
     def test_a_header_only_conflict_gets_main_merged_into_the_branch_and_the_new_head_lands(self):
         base_unit = unit(0x1000)
@@ -1987,6 +2009,9 @@ class StaleRejectionTests(Replay):
         self.assertEqual(self.w.compiled, [])
 
         new = self.w.bot(code_sha='b' * 40, max_functions=2)
+        self.w.poll(new)
+        self.assertFalse(self.merged(7))  # answered a moment ago: an update alone does not claim it again
+        self.w.state(new, 7).set('answered_at', time.time() - pr_bot.RECHECK_ANSWERED)
         log = self.w.poll(new)
         self.assertTrue(self.merged(7), log)
         self.assertIsNone(self.w.state(new, 7).get('rejected'))
@@ -2042,6 +2067,13 @@ class StaleBotFailureTests(Replay):
         state.set('summary', dict(blocked=None, verdicts={'0x1000': 'fail:host2'}))
         self.assertTrue(pr_bot.stale_bot_failure(state, 'a' * 40))
         self.assertFalse(pr_bot.settled(state, None, 'a' * 40))
+        for verdict, again in (('fail:host1', False), ('fail:host2', False), ('fail:precheck', False),
+                               ('fail:record', True), ('fail:missing', True)):  # an answer waits, a bot fault does not
+            state.set('summary', dict(blocked=None, verdicts={'0x1000': verdict}))
+            state.set('answered_at', time.time())
+            self.assertEqual(pr_bot.stale_bot_failure(state, 'a' * 40), again, verdict)
+            state.set('answered_at', time.time() - pr_bot.RECHECK_ANSWERED)
+            self.assertTrue(pr_bot.stale_bot_failure(state, 'a' * 40), verdict)
         self.assertTrue(pr_bot.settled(state, None, None))
 
     def test_a_review_rejection_or_a_merged_head_is_never_stale(self):

@@ -549,6 +549,15 @@ class OriginFindingTests(unittest.TestCase):
                        '// Sibling source: momusdigital/fnv_decomp@deadbeef src/Game/Thing.cpp'):
             self.assertEqual(pr_bot.origin_findings([origin_hit()], {UNIT: header})[0], [(UNIT, 'invalid-label')])
 
+    def test_a_library_copy_outside_cc0_is_a_note_without_the_line_the_lint_refuses(self):
+        named, line = '// Resemblance: as check_origin accepts it', '// Sibling source: momusdigital/f4_decomp@ac7151ed src/vs2010/a.c:3'
+        hit = origin_hit('momusdigital/f4_decomp', 'src/vs2010/a.c')
+        self.assertEqual(pr_bot.origin_findings([hit], {UNIT: named}), ([], [UNIT]))
+        self.assertEqual(pr_bot.origin_findings([dict(hit, declared=False)], {UNIT: named})[0], [(UNIT, 'unlabelled')])
+        self.assertEqual(pr_bot.origin_findings([hit], {UNIT: line})[0], [(UNIT, 'invalid-label')])
+        other = origin_hit('momusdigital/f4_decomp', 'src/f4global/a.cpp')  # any other folder still needs its line
+        self.assertEqual(pr_bot.origin_findings([other], {UNIT: named})[0], [(UNIT, 'invalid-label')])
+
     def test_a_declared_mit_community_body_is_a_note(self):
         hit = dict(origin_hit('CharmedBaryon/CommonLibSSE-NG', 'src/Thing.cpp'), licence='MIT')
         self.assertEqual(pr_bot.origin_findings([hit], {UNIT: '// Adapted bodies: Thing::Run'}), ([], [UNIT]))
@@ -2449,10 +2458,50 @@ class ReviewContextTests(unittest.TestCase):
         self.assertIn('a' * 64 + ' cl.exe', prompt)
         self.assertIn('0x10: inventory size 8, status mapped', prompt)
         self.assertIn('.local/packs/b/0x10/', prompt)
-        self.assertIn('.local/analysis/fnv_index.jsonl', prompt)
         self.assertIn('check provenance: missing origin', prompt)
         self.assertIn('reconstruction/a/B.cpp, reconstruction/a/B.h', prompt)
         self.assertLess(prompt.index('Binding sheet'), prompt.index('UNTRUSTED DIFF DATA'))
+
+    READ_INDEX = 'For the provenance comparison read .local/analysis/fnv_index.jsonl'
+    NO_INDEX = 'the note "FNV index not available on this host" on the first function only'
+
+    def context(self):
+        return self.bot.review_context({'reconstruction/a/B.cpp': [0x10]}, {0x10}, self.evidence())
+
+    def test_the_reviewer_is_sent_to_the_fnv_index_only_where_it_exists(self):
+        text = self.context()
+        self.assertNotIn(self.READ_INDEX, text)
+        self.assertIn(self.NO_INDEX, text)
+        self.assertIn('Everything else in checklist item 2 applies unchanged', text)
+        self.assertIn('the missing index or "unverified" alone is not a ground to reject', text)
+        self.assertNotIn('is enough when the unit claims no adaptation', text)
+        index = self.tree / pr_bot.FNV_INDEX
+        index.parent.mkdir(parents=True)
+        index.write_text('{}\n')
+        for backend in ('codex', 'claude'):
+            self.bot.config['review_backend'] = backend
+            text = self.context()
+            self.assertIn(self.READ_INDEX, text)
+            self.assertNotIn(self.NO_INDEX, text)
+            self.assertIn('a clean body origin report plus your own spot check of the FNV index is enough', text)
+
+    def test_claude_is_not_sent_to_an_index_outside_its_working_directory(self):
+        refused = 'If that read is refused, do not try again, and do not reject for it: record it once, as ' + self.NO_INDEX
+        with tempfile.TemporaryDirectory() as other:
+            (Path(other) / 'fnv_index.jsonl').write_text('{}\n')
+            link = (self.tree / pr_bot.FNV_INDEX).parent
+            if sys.platform == 'win32':
+                import _winapi
+                _winapi.CreateJunction(other, str(link))  # as the bot links it; needs no symlink privilege
+            else:
+                link.symlink_to(other, target_is_directory=True)
+            self.addCleanup(link.rmdir if sys.platform == 'win32' else link.unlink)
+            for backend, sent, warned in (('codex', True, True), ('agy', True, False), ('claude', False, False)):
+                with self.subTest(backend=backend):
+                    self.bot.config['review_backend'] = backend
+                    text = self.context()
+                    self.assertEqual((self.READ_INDEX in text, refused in text), (sent, warned))
+                    self.assertEqual(self.NO_INDEX in text, backend != 'agy')
 
     def test_the_runbook_checklist_is_read_from_the_runbook_not_copied(self):
         text = pr_bot.runbook_checklist(ROOT)

@@ -32,6 +32,19 @@ A bot on a machine with fewer than 8 logical cores leaves a PR that changes more
 later. To choose the number yourself, set `SR_MAX_PR_FILES = "500"` in the service's `[extra_env]`; `"0"` means no
 limit, and anything that is not a number is ignored.
 
+A large PR is reviewed in batches, one model call each: up to 120 functions with Claude, and 40 with `codex` or `agy`,
+where larger batches have not been measured. A Claude review that stands in for `codex` keeps the batches of 40.
+Every call pays again for the fixed instructions, so larger batches cost less per function, but one reviewer then
+judges more functions. To choose the number yourself, for any reviewer, set `SR_REVIEW_CHUNK = "40"` in `[extra_env]`; anything that is not a number from 1 up is ignored.
+
+A bot works on up to three PRs at a time. The third starts only while the machine has room: at most twice as much load as
+it has cores, or on Windows, which has no load average, at most 90% of all cores in use since the last look.
+
+The bot commits match records, so Git needs a name and an email for the account that runs it. Set them with `git config --global`
+(the bot commits in clones, which do not get the checkout's own setting),
+or as `GIT_AUTHOR_NAME`, `GIT_AUTHOR_EMAIL`, `GIT_COMMITTER_NAME` and `GIT_COMMITTER_EMAIL` in `[extra_env]`. They are public in
+every commit; GitHub's no-reply address works. `check` reports it when they are missing.
+
 ## Windows
 
 Run in PowerShell. The Python commands work with the standard Python launcher.
@@ -152,6 +165,10 @@ replayed again until `origin/main` moves, except that a head whose replay skippe
 after 10 minutes. The log says `auto-deploy: pinned ...`, `a new revision is pinned`
 and, after the restart, `running revision ...`; the time between the first and the last is the deploy latency.
 
+A new revision checks an unchanged PR head again only when the last answer to it is at least 12 hours old
+(`RECHECK_ANSWERED`), so that a fix to the bot can free a PR it refused wrongly without every update claiming every
+answered PR. A head that ended on a fault of the bot itself is run again at once, and a push always is.
+
 If a PR is still running after the drain timeout, the bot forces the exit. The default is one hour: until the exit
 no new PR is taken, and a PR that is cut off only repeats the step it was on. A merge under way is not cut, up to the
 longest single stage plus 900 seconds (about 12 hours). `pr_bot.py --poll --drain-timeout SECONDS`
@@ -173,6 +190,11 @@ cause. A failed call is classified from its own message (rate limit, secondary l
 client error) and the shared backoff follows the cause: seconds for a blip, minutes for an abuse limit, the reset
 time for an exhausted quota. A held self-review is looked at again only when its PR changes.
 
+When Claude reports a used-up usage limit with a reset time, Claude reviews stop until a minute after that time (at most
+6 hours, then Claude is asked again). A PR that waits for a review is not tried before then, or for 2 hours if that is
+sooner; with Codex as the first reviewer it waits for whichever is back first. Any other account failure pauses that
+reviewer, Claude or Codex, for 30 minutes. The `agy` backend has no pause.
+
 ### Your own PRs
 
 A bot ignores PRs opened by the account it runs under; another maintainer's bot takes them. Set `SR_BOT_OWN_PRS=1` in
@@ -187,7 +209,10 @@ It posts when something changes and at least every 15 minutes. Give each bot a n
 `.local/pr-bot/bot-status.json`. Do not copy that file to another host: two bots would share one comment.
 
 Once an hour the comment also says where the last hour went: how often each step ran and for how long, the PRs in work
-and their step, the number and length of the AI review calls, and the machine's load and free memory. The comment's edit
+and their step, the number and length of the AI review calls, and the machine's load and free memory. "Writing the
+result" is split into its parts: the wait for the PR's turn to merge, building the commit for main, adding the records,
+pushing, and the comment. "Building the commit again" counts the pushes that lost a race to another one, and "keeping
+merges waiting" is the time other work of the bot had the turn, whether or not a merge was waiting. The comment's edit
 history keeps the earlier hours, so a slow bot can be looked into without its log. A restart takes a last summary, which
 stays up until the next one is due an hour later. On a PR, the bot's status comment
 says which step it is on and for how long. The line appears after a minute of work, is renewed about every 10 minutes and
