@@ -108,17 +108,20 @@ the text in `licenses/`, an entry in `SOURCES.md` and `LICENSE`, and in
 ### Library lookup tables
 
 Byte arrays are not allowed in a unit, with one exception (maintainer decision in `docs/authorizations.md`, issue #4224): a constant lookup table
-that such an MIT library defines in its published source, under four conditions.
+that a library recorded here defines in its published source, whatever its permissive licence, under four conditions.
 
-1. The library is in the table above, and the file carries its `COMMUNITY` label and exact notice.
+1. The library is recorded above, and the file carries its `COMMUNITY` label and exact notice.
 2. The values are copied from that source, never from the image, and the label names the file and revision.
 3. The table is written as the library writes it, with the same name, and compared code of a unit uses it.
 4. It is defined once, in the header of the class that uses it, and other units include that header. A header that
    holds only tables does not pass the lint.
 
 The lint checks the values: it refuses a list of 8 or more byte-sized numbers unless the whole table matches a digest
-in `LIBRARY_TABLES` (`tools/lint_reconstruction.py`). For another table, open an issue that names the library, revision,
-file and table; do not post the values. A table of the game's own data stays forbidden (`LEGAL.md`), and a match is
+in `LIBRARY_TABLES` (`tools/lint_reconstruction.py`). At the revisions it names, it holds
+every such table of these parts: stb's `stb_image.h`, the main folders of zlib and libpng, `lib/` of LZ4, `src/` of
+LibTomCrypt without the self-test data, DirectXMath, and the C++ files in `DirectXTex/`. Other parts (the other stb
+headers, examples, `contrib/`, shaders) are not covered. For another table, open an issue that names the library,
+revision, file and table; do not post the values. The record of a new library brings its tables along. A table of the game's own data stays forbidden (`LEGAL.md`), and a match is
 no evidence for the values of a `static` table: only its address is checked (`docs/comparator-contract.md`).
 
 If a source is questionable, stop using it for publication and ask the maintainer to review;
