@@ -1,0 +1,69 @@
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing
+// Adapted bodies: none
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Actor, TESObjectREFR, PlayerCharacter, NiPoint3: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
+// Actor::IsOnFlyingMount, Actor::GetMount: CRASHLOGGER_PDB(59818@2026.10.24)
+// location: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG declares location in the OBJ_REFR data of the reference
+// BSHandleRefObject, NiPointer, BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer: from the shared header skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
+// Function762b20, Function762ac0, Function762a20, Function75e250, Function762950, g_flag20b7508, g_flag3244a82, g_point3244c90, g_player3230778, unk08, unk30, a_object, a_value, kNearSquared, TESForm: GUESS(low)
+// Obj762ac0: STANDIN GUESS(low); partial view, only what this function uses
+#pragma once
+
+#include "../../skyrim_shared/refs/BSPointerHandleLookup.h"
+
+#include <cstddef>
+#include <cstdint>
+
+struct NiPoint3
+{
+    float x;  // 00
+    float y;  // 04
+    float z;  // 08
+};
+static_assert(sizeof(NiPoint3) == 0x0C, "NiPoint3 size");
+
+class TESForm
+{
+public:
+    virtual ~TESForm();
+
+    std::uint8_t unk08[0x18];  // 08
+};
+static_assert(sizeof(TESForm) == 0x20, "TESForm size");
+
+class TESObjectREFR : public TESForm, public BSHandleRefObject
+{
+public:
+    std::uint8_t unk30[0x24];  // 30
+    NiPoint3     location;     // 54
+};
+static_assert(offsetof(TESObjectREFR, location) == 0x54, "TESObjectREFR::location offset");
+
+class Actor : public TESObjectREFR
+{
+public:
+    bool IsOnFlyingMount() const;                    // callee at 0x6abb10, declared only
+    bool GetMount(NiPointer<Actor>& a_outMount);  // callee at 0x6d32c0, declared only
+};
+
+class PlayerCharacter : public Actor
+{
+public:
+    void Function75e250();  // callee at 0x75e250, declared only
+};
+
+struct Obj762ac0
+{
+    void Function762ac0();  // callee at 0x762ac0, declared only
+};
+
+extern PlayerCharacter* g_player3230778;        // 0x3230778
+extern bool             g_flag20b7508;   // 0x20b7508
+extern bool             g_flag3244a82;   // 0x3244a82
+extern NiPoint3         g_point3244c90;  // 0x3244c90
+
+void Function762a20();                    // callee at 0x762a20, declared only
+void Function762950(std::uint32_t a_value);  // callee at 0x762950, declared only
+
+void Function762b20(Obj762ac0* a_object, bool a_value);
