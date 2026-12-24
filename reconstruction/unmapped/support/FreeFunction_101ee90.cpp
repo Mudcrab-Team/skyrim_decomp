@@ -939,6 +939,7 @@ HRESULT CreateTextureFromDDS(ID3D11Device* d3dDevice, const DDS_HEADER* header, 
         break;
     }
 
+    // NOTE: original holds this array in a pointer of one element, so it is released with the scalar delete.
     std::unique_ptr<D3D11_SUBRESOURCE_DATA> initData( new D3D11_SUBRESOURCE_DATA[mipCount * arraySize] );
     if ( !initData )
     {

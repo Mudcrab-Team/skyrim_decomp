@@ -109,7 +109,7 @@ public:
         ID3D11Resource*            texture;       // 00; the base type here, because textures of one and three dimensions are kept too
         ID3D11UnorderedAccessView* UAV;           // 08
         ID3D11ShaderResourceView*  resourceView;  // 10
-        std::uint64_t              desc;          // 18; height, width, mips and format of the class on main, in one word
+        std::uint64_t              desc;          // 18; height, width, mips and format in one word
         std::uint32_t              refCount;      // 20
     };
     static_assert(sizeof(RendererData) == 0x28, "NiTexture::RendererData size");

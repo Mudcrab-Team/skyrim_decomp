@@ -10,7 +10,7 @@
 // HRESULT, S_OK, E_FAIL, E_POINTER, ERROR_NOT_SUPPORTED_RESULT, DXGI_FORMAT, ID3D11Device: from unmapped/support/ID3D11Device.h, labelled there
 // width, height, Image, pixels, BitsPerPixel, TEX_FILTER_DEFAULT: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT); from unmapped/support/TexMetadata.h, labelled there
 // Function1043e40: GUESS(low) STANDIN; from unmapped/wrappers/FreeFunction_1043e40.h (included by the .cpp), labelled there
-// XMVECTOR: Windows API names; like all names here that begin with XM or g_XM it is DirectXMath's, whose headers the unit includes
+// XMVECTOR: GUESS(low); DirectXMath's type, spelled as its headers spell it, which the unit includes; the same holds for all names here that begin with XM or g_XM
 #pragma once
 
 #include "ID3D11Device.h"

@@ -14,7 +14,7 @@
 // Function1038be0: GUESS(low); from unmapped/support/FreeFunction_1038be0.h (included by the .cpp), labelled there
 // Owner1038c50, Owner1038c50::Decode: GUESS(low); from unmapped/support/Owner1038c50_1038c50.h (included by the .cpp), labelled there
 // Owner1043df0, Owner1043df0::Function1043df0: GUESS(low); from unmapped/support/Owner1043df0_1043df0.h (included by the .cpp), labelled there
-// XMVECTOR: Windows API names; like all names here that begin with XM or g_XM it is DirectXMath's, whose headers the unit includes
+// XMVECTOR: GUESS(low); DirectXMath's type, spelled as its headers spell it, which the unit includes; the same holds for all names here that begin with XM or g_XM
 #pragma once
 
 #include "ID3D11Device.h"
