@@ -148,8 +148,7 @@ claim is what stops someone else spending those hours on the same function. So t
   Opening the claim and a multi-function PR together, or claiming after the PR, does not count.
 - A PR is not its own claim. The PR bot does not review a PR (opened after this rule, from #3214) without a
   linked claim of its author that was open when the PR was opened and covers every function its changed
-  units define (and is old enough for multi-function PRs). A claim that closes after the PR opened, for
-  example when it lapses while the PR waits, still counts. It says so in its comment. If you opened the PR first, close it, claim, do the work and open a new PR;
+  units define (and is old enough for multi-function PRs). A claim that closes after the PR opened still counts. It says so in its comment. If you opened the PR first, close it, claim, do the work and open a new PR;
   adding a claim afterwards does not help because it is younger than the PR.
 - Already-accepted (`matched`) functions being corrected or updated do not need a claim (and `claim`
   refuses them). In a mixed PR, only the non-matched functions count toward claim coverage and the
@@ -158,14 +157,15 @@ claim is what stops someone else spending those hours on the same function. So t
   long as you leave their name and code unchanged. Claim one before you work on it, also when the fix
   is in a header, a helper or the recipe.
 
-A claim lapses 24 hours after your last activity on it. Once `submit` has opened the PR, the PR itself
+A claim lapses 24 hours after your last activity on it. It does not lapse while a PR of yours that links it
+(`Claim: #<issue>`) is open, however long the review takes. Once `submit` has opened the PR, the PR itself also
 holds the functions it lists (its body carries a claim block) until it is merged or closed.
 
 **Fix deadline.** When the bot's status comment leaves your PR waiting on you, it ends with a "Fix deadline" line,
 and you have 24 hours from that line to do what the status asks. Waiting on you means:
 - a review finding, or a rejected check;
 - a missing self-review or claim link;
-- a conflict with main.
+- a conflict with main, or a branch behind main that the bot cannot update itself.
 
 The fix is a push, or for the self-review and claim link, the comment or PR-body line the status names. If you don't
 act by then, the bot closes the PR and its functions are free for anyone to claim. Every push starts the 24 hours

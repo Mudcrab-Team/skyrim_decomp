@@ -26,6 +26,8 @@ evidence of something to fix:
 - a rejected check (a header, lint, notes, duplicate-RVA, RVA-header or function-count rejection);
 - a self-review or claim-link hold the author was told about, unless it names a claim issue the bot could not read;
 - a conflict the bot recorded (`CONFLICT_LOGIC` 3) as not being its own failure to merge main or push the merge;
+- a refusal only because the CI run compiled an older main, when the bot could not merge main into the branch itself (no
+  maintainer edits, or a conflict). Where it can, it merges main and checks the new head, up to 3 times in 12 hours;
 - a finished decision with no bot-side verdict at all and with a review finding (`fail:review`), a review-found leak,
   or a `scope`, `review`, `regression` or `rerecord` block.
 
@@ -71,7 +73,7 @@ the unassignment on each PR timeline.
 
 The bot appends one JSON line per model call to `.local/pr-bot/usage.jsonl` under its `--root`
 checkout (`usage.jsonl` in the `--work` directory if you set one). A line holds the end time,
-reviewer (`codex`, `claude`, or `agy`), model, effort, PR, head, chunk, wall seconds, `ok`, the token
+reviewer (`codex` or `agy`; `claude` in lines from before 2026-12-24), model, effort, PR, head, chunk, wall seconds, `ok`, the token
 counts, and `cost_usd` where the CLI gives a list-price figure. It holds no prompt or review text.
 `input_tokens` includes cached input, `total_tokens` is input plus output, and reasoning is part
 of output. A call whose usage cannot be read has null counts and a `reason`; the review goes on.

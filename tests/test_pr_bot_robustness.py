@@ -551,6 +551,21 @@ class AttemptTests(WorkDir):
         with self.assertRaises(pr_bot.HostFailure):
             bot.attempt(dict(PR, headRefOid='b' * 40), now=now)
 
+    def test_a_review_that_always_times_out_is_said_on_the_pr_and_stops(self):
+        bot = self.bot_failing_with(pr_bot.ReviewTimeout('codex reviewer timed out'))
+        now = 1000.0
+        for run in range(1, pr_bot.HOST_BREAKER_THRESHOLD):
+            with self.assertRaises(pr_bot.ReviewTimeout):
+                bot.attempt(PR, now=now)
+            self.assertEqual(len(bot.comments), int(run >= pr_bot.FAILURE_THRESHOLD))
+            now = pr_bot.State(self.work / 'state', 7, HEAD).get('failure')['next'] + 1
+        self.assertIn('The review of this head ran out of time several times', bot.comments[0]['body'])
+        self.assertIn('Next try', bot.comments[0]['body'])
+        self.assertIsNone(bot.attempt(PR, now=now))
+        self.assertIn('stopped retrying', bot.comments[0]['body'])
+        self.assertNotIn('verifier host', bot.comments[0]['body'])
+        self.assertTrue(bot.bot_error_blocked(PR))
+
     def bot_whose_release_fails_with(self, exc):
         bot = self.bot_failing_with(pr_bot.HostFailure('verifier host timed out (t-0)'))
         tries = []
@@ -654,7 +669,7 @@ class AttemptTests(WorkDir):
         self.assertEqual((bot.runs, bot.comments), (3, []))
 
     def test_a_paused_reviewer_holds_the_head_until_its_return_and_no_longer(self):
-        bot = self.bot_failing_with(pr_bot.ReviewerPaused('claude reviewer paused', 4000.0))
+        bot = self.bot_failing_with(pr_bot.ReviewerPaused('codex reviewer paused', 4000.0))
         for now in (5.0, 4001.0, 4002.0, 4003.0):  # no doubling delay however often it repeats
             with self.assertRaises(pr_bot.ReviewerPaused):
                 bot.attempt(PR, now=now)
@@ -662,8 +677,40 @@ class AttemptTests(WorkDir):
         self.assertIsNone(bot.attempt(PR, now=3999.0))
         self.assertEqual((bot.runs, bot.comments), (4, []))
 
+    def test_a_session_answer_ends_the_wait_for_a_paused_reviewer_once(self):
+        bot = self.bot_failing_with(pr_bot.ReviewerPaused('codex reviewer paused', 4000.0))
+        with self.assertRaises(pr_bot.ReviewerPaused):
+            bot.attempt(PR, now=5.0)
+        self.assertIsNone(bot.attempt(PR, now=6.0))
+        folder, name = self.work / 'session', f'pr7-{HEAD[:12]}-{"b" * 64}'
+        folder.mkdir()
+        (folder / f'{name}.prompt.txt').write_text('p')
+        answer = folder / f'{name}.answer.json'
+        answer.write_text(json.dumps({'model': pr_bot.CLAUDE_REVIEW_MODEL}))
+        later = time.time() + 60
+        os.utime(answer, (later, later))
+        with self.assertRaises(pr_bot.ReviewerPaused):  # tried again before 4000
+            bot.attempt(PR, now=6.0)
+        self.assertEqual(bot.woken_until, 4000.0)
+        os.utime(answer, (1, 1))  # older than that try, which did not get through with it
+        self.assertIsNone(bot.attempt(PR, now=7.0))
+        self.assertEqual(bot.runs, 2)
+
+    def test_an_answer_reopens_a_head_that_was_blocked_after_too_many_timeouts(self):
+        bot = self.bot_failing_with(pr_bot.ReviewTimeout('codex reviewer timed out'))
+        for i in range(pr_bot.HOST_BREAKER_THRESHOLD):
+            with contextlib.suppress(pr_bot.ReviewTimeout):
+                bot.attempt(PR, now=1e6 * (i + 1))
+        self.assertTrue(bot.bot_error_blocked(PR))
+        folder, name = self.work / 'session', f'pr7-{HEAD[:12]}-{"b" * 64}'
+        folder.mkdir()
+        (folder / f'{name}.prompt.txt').write_text('p')
+        (folder / f'{name}.answer.json').write_text(json.dumps({'model': pr_bot.CLAUDE_REVIEW_MODEL}))
+        os.utime(folder / f'{name}.answer.json', (time.time() + 60,) * 2)
+        self.assertFalse(bot.bot_error_blocked(PR))
+
     def test_a_long_pause_holds_the_saved_head_no_longer_than_the_usual_cap(self):
-        bot = self.bot_failing_with(pr_bot.ReviewerPaused('claude reviewer paused', 20_000.0))
+        bot = self.bot_failing_with(pr_bot.ReviewerPaused('codex reviewer paused', 20_000.0))
         with self.assertRaises(pr_bot.ReviewerPaused):
             bot.attempt(PR, now=5.0)
         self.assertEqual(pr_bot.State(self.work / 'state', 7, HEAD).get('failure')['next'], 5.0 + pr_bot.FAILURE_BACKOFF_CAP)
@@ -1540,6 +1587,35 @@ class PoolTests(WorkDir):
         self.assertEqual(held, [True])
         self.assertEqual(say_held, [False])
         self.assertFalse(bot.land_lock.locked())
+
+    def test_the_wait_for_a_turn_at_main_and_what_held_it_are_timed_apart(self):
+        bot, head = FakeBot(self.work), 'a' * 40
+        meter = pr_bot.bot_status.WorkMeter(pr_bot.STEP_NAMES)
+        progress = pr_bot.Progress(self.work, 7, head, say=lambda _line: None, meter=meter)
+        bot.progress_by_tag = {f'7-{head[:8]}': progress}
+        bot.step(7, head, 'land-wait')
+        self.assertIsNone(progress.entry)  # a PR that showed no step so far gets none
+        progress.begin('finish', 1)
+        stages = []
+
+        def land():
+            with bot.landing(7, head):
+                stages.append(progress.entry['stage'])
+        with mock.patch.object(pr_bot, 'WORK', meter):
+            with bot.holding('hold-rows'):
+                thread = threading.Thread(target=land)
+                thread.start()
+                deadline = time.monotonic() + 10
+                while progress.entry['stage'] != 'land-wait' and time.monotonic() < deadline:
+                    time.sleep(0.01)
+                self.assertEqual((progress.entry['stage'], stages), ('land-wait', []))
+            thread.join(timeout=5)
+        self.assertEqual((stages, progress.entry['stage']), (['land-merge'], 'finish'))
+        self.assertEqual({step for _, step, _ in meter.steps}, {'finish', 'hold-rows', 'land-wait', 'land-merge'})
+        with self.assertRaises(ValueError), mock.patch.object(pr_bot, 'WORK', meter), bot.holding('hold-retry'):
+            raise ValueError
+        self.assertFalse(bot.land_lock.locked())
+        self.assertEqual(meter.steps[-1][1], 'hold-retry')
 
     def test_posting_a_non_merge_outcome_does_not_wait_on_land_lock(self):
         bot = FakeBot(self.work)
