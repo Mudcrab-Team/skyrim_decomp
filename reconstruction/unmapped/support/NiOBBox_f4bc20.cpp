@@ -1,6 +1,6 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: adapted from the sibling decompilation; adapted bodies: NiOBBox::FindIntersection.
+// Code origin: adapted from the sibling decompilation; adapted bodies: NiOBBox::FindIntersection, NiAbs, operator* and the NiPoint3_f4bc20 operators.
 // Recipe: reconstruction/recipes/o2-fpfast.json
 // 0xf4bc20 NiOBBox::FindIntersection
 // CI hash: 0xf4bc20 ?FindIntersection@NiOBBox@@QEAAHAEBU1@AEAMAEAUNiPoint3_f4bc20@@@Z
@@ -15,7 +15,7 @@
 // The origin check also reports operator* as similar to powerof3/CommonLibSSE@654e55f src/RE/N/NiPoint3.cpp:155 (MIT); that file was not opened while drafting and nothing was adapted from it.
 #include "NiOBBox_f4bc20.h"
 
-// Tests two moving oriented boxes over the time step and, if no axis keeps them apart, returns 1 with the contact time and point.
+// Tests two moving oriented boxes over the time step and, if no axis keeps them apart, returns 1 with the contact time; the point is set only when an axis gives a crossing.
 int NiOBBox::FindIntersection(const NiOBBox& box, float& t, NiPoint3_f4bc20& p)
 {
     const NiPoint3_f4bc20* thisAxis = m_wBasis;
@@ -437,6 +437,7 @@ int NiOBBox::FindIntersection(const NiOBBox& box, float& t, NiPoint3_f4bc20& p)
     NiPoint3_f4bc20 offsetAtContact;
     const NiPoint3_f4bc20& thisVelocity = m_pRoot->GetVelocity();
     const NiPoint3_f4bc20& boxVelocity = box.m_pRoot->GetVelocity();
+    // NOTE: original sets p only for an axis with a crossing; else, as when all axes overlap at the start, it returns 1 and keeps p.
     switch (axis) {
     case kAxisThis0:
     case kAxisThis1:

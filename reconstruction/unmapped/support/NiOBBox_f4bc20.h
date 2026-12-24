@@ -1,10 +1,10 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: adapted from the sibling decompilation; adapted bodies: NiOBBox::FindIntersection.
-// NiOBBox, NiOBBox::FindIntersection, NiAbs, fValue, kAxisNone, kAxisThis0, kAxisThis1, kAxisThis2, kAxisBox0, kAxisBox1, kAxisBox2, kAxisEdge00, kAxisEdge01, kAxisEdge02, kAxisEdge10, kAxisEdge11, kAxisEdge12, kAxisEdge20, kAxisEdge21, kAxisEdge22, m_wCenter, m_wBasis, m_wExtent, m_pRoot, scale, point, box, t, p, thisAxis, boxAxis, thisExtent, boxExtent, thisRadius, boxRadius, reach, startDistance, endDistance, C, startOffset, endOffset, centerOffset, relativeVelocity, deltaTime, axis, direction, crossingTime, latestTime, tolerance, i, j, thisAlong, boxAlong, denominator, partial, offsetAtContact, thisVelocity, boxVelocity: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
+// Code origin: adapted from the sibling decompilation; adapted bodies: NiOBBox::FindIntersection, NiAbs, operator* and the NiPoint3_f4bc20 operators.
+// NiOBBox, NiOBBox::FindIntersection, NiAbs, operator*, fValue, kAxisNone, kAxisThis0, kAxisThis1, kAxisThis2, kAxisBox0, kAxisBox1, kAxisBox2, kAxisEdge00, kAxisEdge01, kAxisEdge02, kAxisEdge10, kAxisEdge11, kAxisEdge12, kAxisEdge20, kAxisEdge21, kAxisEdge22, m_wCenter, m_wBasis, m_wExtent, m_pRoot, scale, point, box, t, p, thisAxis, boxAxis, thisExtent, boxExtent, thisRadius, boxRadius, reach, startDistance, endDistance, C, startOffset, endOffset, centerOffset, relativeVelocity, deltaTime, axis, direction, crossingTime, latestTime, tolerance, i, j, thisAlong, boxAlong, denominator, partial, offsetAtContact, thisVelocity, boxVelocity: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
 // NiPoint3_f4bc20: STANDIN GUESS(low); partial view of NiPoint3: x, y, z and the operators the code uses
 // NiOBBRoot_f4bc20: STANDIN GUESS(low); partial view of NiOBBRoot: the time step and the velocity
-// x, y, z, xValue, yValue, zValue, other, GetVelocity, GetDeltaTime, m_fDeltaTime, m_velocity: GUESS(low); as in that file, in classes named here
+// operator=, operator+, operator-, x, y, z, xValue, yValue, zValue, other, GetVelocity, GetDeltaTime, m_fDeltaTime, m_velocity: GUESS(low); as in that file, in classes named here
 // unk00, unk0C, unk10, unk18, unk38: GUESS(low); placeholders named after their offsets
 #pragma once
 

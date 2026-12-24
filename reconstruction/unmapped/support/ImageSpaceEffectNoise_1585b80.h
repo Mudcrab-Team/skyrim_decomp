@@ -7,7 +7,6 @@
 #pragma once
 
 #include <cstdint>
-#include <cstdlib>
 
 // The part of ImageSpaceEffectNoise that the code uses; unk00 only keeps the place.
 struct ImageSpaceEffectNoise_1585b80
@@ -35,7 +34,7 @@ inline int nextCell(int cell, std::uint32_t period, bool repeat)
 {
     int next = cell + 1;
     if (repeat) {
-        return next < 0 ? (std::abs(next) * (period - 1)) % period : next % period;
+        return next % period;
     }
     return next;
 }
