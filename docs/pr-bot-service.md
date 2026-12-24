@@ -32,9 +32,10 @@ A bot on a machine with fewer than 8 logical cores leaves a PR that changes more
 later. To choose the number yourself, set `SR_MAX_PR_FILES = "500"` in the service's `[extra_env]`; `"0"` means no
 limit, and anything that is not a number is ignored.
 
-A large PR is reviewed in batches of up to 120 functions, one model call each. Every call pays again for the fixed
-instructions, so larger batches cost less per function, but one reviewer then judges more functions. To choose the
-number yourself, for example if reviews get worse, set `SR_REVIEW_CHUNK = "40"` in `[extra_env]`; anything that is not a number from 1 up is ignored.
+A large PR is reviewed in batches, one model call each: up to 120 functions with Claude, and 40 with `codex` or `agy`,
+where larger batches have not been measured. A Claude review that stands in for `codex` keeps the batches of 40.
+Every call pays again for the fixed instructions, so larger batches cost less per function, but one reviewer then
+judges more functions. To choose the number yourself, for any reviewer, set `SR_REVIEW_CHUNK = "40"` in `[extra_env]`; anything that is not a number from 1 up is ignored.
 
 A bot works on up to three PRs at a time. The third starts only while the machine has room: at most twice as much load as
 it has cores, or on Windows, which has no load average, at most 90% of all cores in use since the last look.

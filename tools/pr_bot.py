@@ -151,7 +151,7 @@ AGY_SETTINGS = json.dumps({
 }, separators=(',', ':'))
 # One review call is bounded by the model's context and the call timeout, so a big PR is reviewed in
 # chunks of whole units; every function still gets exactly one verdict from exactly one chunk.
-REVIEW_CHUNK_FUNCTIONS = 120
+REVIEW_CHUNK_FUNCTIONS = {'codex': 40, 'claude': 120, 'agy': 40}  # 120 was measured with Claude only
 REVIEW_CHUNK_WORKERS = 6
 FNV_INDEX = '.local/analysis/fnv_index.jsonl'
 CODEX_PAUSE = 1800  # seconds either reviewer is skipped after an account failure that names no reset time
@@ -165,9 +165,10 @@ CODEX_STDERR_TAIL = 5  # closing stderr lines searched for an account failure wh
 
 
 def review_chunk_size(value):
-    """Functions per review call from `SR_REVIEW_CHUNK`; anything but a number from 1 up means the default."""
+    """Functions per review call from `SR_REVIEW_CHUNK`, or None (the backend's own number) for anything but a number
+    from 1 up."""
     text = str(value or '').strip()
-    return int(text) if text.isascii() and text.isdigit() and int(text) else REVIEW_CHUNK_FUNCTIONS
+    return int(text) if text.isascii() and text.isdigit() and int(text) else None
 
 
 def claude_failure(result, failure):
@@ -4949,7 +4950,8 @@ class Bot:
         self.check_head(number, head, 'review')
         paths = origin_units(units or (), changed or ())
         old_flags = self.base_origin_flags(paths, base, f'{number}-{head[:8]}') if paths else set()
-        chunks = review_chunks(functions, units, self.config['review_chunk']) if units else [sorted(functions)]
+        size = self.config['review_chunk'] or REVIEW_CHUNK_FUNCTIONS[review_backend_name(self.config.get('review_backend'))]
+        chunks = review_chunks(functions, units, size) if units else [sorted(functions)]
         out = self.work / 'reviews' / f'pr{number}-{head[:12]}.txt'
         out.parent.mkdir(parents=True, exist_ok=True)
         if len(chunks) <= 1:

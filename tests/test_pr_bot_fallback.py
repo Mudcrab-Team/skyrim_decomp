@@ -100,11 +100,25 @@ class FallbackTests(unittest.TestCase):
         self.assertEqual(self.bot.config['review_workers'], 6)
 
     def test_the_operator_can_choose_the_functions_per_review(self):
-        for value, size in (('40', 40), (' 1 ', 1), ('0', 120), ('-5', 120), ('many', 120), ('', 120), (None, 120)):
+        for value, size in (('40', 40), (' 1 ', 1), ('0', None), ('-5', None), ('many', None), ('', None), (None, None)):
             with self.subTest(value=value):
                 self.assertEqual(pr_bot.review_chunk_size(value), size)
         with mock.patch.dict('os.environ', SR_REVIEW_CHUNK='40'):
             self.assertEqual(pr_bot.Bot(root=ROOT, work=self.dir / 'w2').config['review_chunk'], 40)
+
+    def test_only_claude_reviews_120_functions_per_call_unless_configured(self):
+        rvas = list(range(1, 121))
+        units = {f'reconstruction/a/U{r}.cpp': [r] for r in rvas}
+        self.bot.check_head = lambda *args: None
+        self.bot.base_origin_flags = lambda *args: set()
+        for backend, chosen, sizes in (('codex', None, [40] * 3), ('agy', None, [40] * 3), ('claude', None, [120]),
+                                       ('codex', 60, [60] * 2), ('claude', 60, [60] * 2)):
+            seen = []
+            self.bot.review_chunk = lambda n, h, b, functions, *rest: seen.append(len(functions)) or VERDICT
+            self.bot.config.update(review_backend=backend, review_chunk=chosen)
+            with self.subTest(backend=backend, chosen=chosen):
+                self.bot.review(1, 'h' * 40, 'b', rvas, (False, []), units)
+                self.assertEqual(seen, sizes)
 
     def test_a_missing_codex_binary_falls_back(self):
         self.codex = (FileNotFoundError('codex'), b'', b'')
