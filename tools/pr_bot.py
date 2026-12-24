@@ -88,6 +88,7 @@ import findings_check  # noqa: E402
 import record_store  # noqa: E402
 import symbol_map  # noqa: E402
 import target_hash_store  # noqa: E402
+import tool_closure  # noqa: E402
 import drafter_claim  # noqa: E402
 import pr_bot_usage  # noqa: E402
 import duplicate_rva  # noqa: E402
@@ -147,7 +148,10 @@ SESSION_POLL = 2  # seconds between looks for a session reviewer's answer
 # What the chart jobs push to main, mostly right after a landing. No record or check of a landing reads these.
 CHART_FILES = ('LEADERBOARD.md', 'data/contributors.json', 'docs/leaderboard.svg', 'docs/progress-trend.svg',
                'docs/summary.svg', 'docs/milestones/')
-CHART_RACES = 5  # times one finished landing is moved onto a main that only got new charts
+# Docs that writing a landing's records reads or rewrites; every other file under docs/ and tests/ is only read by people
+# and by CI.
+RECORD_DOCS = ('docs/progress', 'docs/cookbook', 'docs/matching-cookbook.md', 'docs/verification.md')
+CHART_RACES = 5  # times one finished landing is moved onto a main whose new files leave its records as they are
 # Session-only read-only permissions for headless `agy`: allow workspace + `.local/` reads, deny writes/shell/net/MCP.
 AGY_SETTINGS = json.dumps({
     'toolPermission': 'request-review',
@@ -160,6 +164,10 @@ AGY_SETTINGS = json.dumps({
 # chunks of whole units; every function still gets exactly one verdict from exactly one chunk.
 REVIEW_CHUNK_FUNCTIONS = {'codex': 40, 'agy': 40, 'session': 120}  # 120 was measured with Claude only
 REVIEW_CHUNK_WORKERS = 6
+# Seconds one call of a reviewer program may take before it is ended. Real calls took about 5 minutes at most (Codex 2);
+# at 50 minutes a hung one held its PR, and could spend tokens, all that time.
+MODEL_TIMEOUT = 600
+SESSION_TIMEOUT = 3000  # seconds a desktop session gets to answer one review prompt; waiting for it spends nothing
 FNV_INDEX = '.local/analysis/fnv_index.jsonl'
 CODEX_PAUSE = 1800  # seconds codex is skipped after an account failure
 ACCOUNT_FAILURE = re.compile(r'credit|quota|rate.?limit|usage limit|insufficient|billing|capacity|overloaded|'
@@ -3292,7 +3300,7 @@ class Bot:
         self.notice_audited = set()  # (PR, head) whose live sticky was compared with its saved state this run
         self.notice_retry = {}  # (PR, head) -> when a sticky that could not be read or put back is tried again
         self.active_claim = None  # per scratch slot, also visible to its compare and CI threads
-        self.config = {**dict(model_timeout=3000, review_effort='high',
+        self.config = {**dict(model_timeout=MODEL_TIMEOUT, session_timeout=SESSION_TIMEOUT, review_effort='high',
                             review_chunk=review_chunk_size(os.environ.get('SR_REVIEW_CHUNK')),
                             review_backend=self.configured_backend(dry_run),
                             review_model=os.environ.get('SR_REVIEW_MODEL', '').strip(),
@@ -3675,6 +3683,8 @@ class Bot:
                                      input_bytes=agy_prompt_payload(prompt), timeout=timeout)
         except FileNotFoundError:
             raise Stop('agy failed (agy binary missing)') from None
+        except subprocess.TimeoutExpired:
+            raise ReviewTimeout('agy reviewer timed out') from None  # a wait, as for codex, not a bot error
         text, error, status = parse_agy_stream(result.stdout)
         if result.returncode or status != 'SUCCESS' or text is None:
             raw_why = error.splitlines()[0] if error else ''
@@ -3844,7 +3854,7 @@ class Bot:
         print(f'{stamp()} REVIEW NEEDED\n  prompt: {question.resolve().as_posix()}\n'
               f'  answer: {answer.resolve().as_posix()}\n  working directory: {Path(self.tree).resolve().as_posix()}\n'
               f'  model: {model}', flush=True)
-        deadline, told = time.monotonic() + self.config['model_timeout'], None
+        deadline, told = time.monotonic() + self.config['session_timeout'], None
         while True:
             try:
                 text = answer.read_text(encoding='utf-8')
@@ -9631,12 +9641,12 @@ class Bot:
                 self.step(number, head, 'land-push')
                 if git('push', '--quiet', 'origin', 'HEAD:main', check=False, pr_number=number).returncode == 0:
                     return True
-                # Lost the race to another push. The finished commit only moves onto a main that got nothing but new
-                # charts; anything else can change what the records say, so they are built again on the new main.
+                # Lost the race to another push. The finished commit only moves onto a main whose new files the records
+                # do not depend on (`keeps_records`); after anything else they are built again on the new main.
                 git('fetch', '--quiet', 'origin', 'main')
                 newer = git('rev-parse', 'origin/main').stdout.decode().strip()
                 moved = git('diff', '--name-only', '--no-renames', '-z', main, newer).stdout.decode(errors='replace')
-                if newer == main or not all(name.startswith(CHART_FILES) for name in moved.split('\0') if name):
+                if newer == main or not keeps_records([name for name in moved.split('\0') if name], tree):
                     break
                 git('checkout', '--quiet', '--force', '-B', 'land', newer)
                 if git('cherry-pick', squash, check=False).returncode:
@@ -9709,6 +9719,27 @@ def record_failure(done):
     """Keep a sanitized error from record.py, including failures before it prints its JSON result."""
     detail = stderr_tail(done.stderr or b'', 300) or stderr_tail(done.stdout or b'', 300) or 'no output'
     return f'exit {done.returncode}: {detail}'
+
+
+def keeps_records(names, tree):
+    """True when none of the files `names` that main changed can alter the records of a finished landing.
+
+    `tree` is a checkout of the main they were written on. Anything not known to be harmless counts as a change:
+    sources, data, reports, build settings and every tool the record step or its symbol binder can load.
+    The binder's imports reach contrib.py, which holds every contributor command: that file counts, what it loads
+    for those commands does not.
+    """
+    rest = [name for name in names if not name.startswith((*CHART_FILES, 'tests/'))
+            and not (name.startswith('docs/') and not name.startswith(RECORD_DOCS))]
+    if not rest:
+        return True
+    if not all(name.startswith('tools/') and name.endswith('.py') for name in rest):
+        return False
+    tools = Path(tree) / 'tools'
+    cuts = tool_closure.CUT_EDGES | {(path.stem, 'contrib') for path in tool_closure.python_files(tools)}
+    used = (tool_closure.closure(tools, ('record', 'cookbook_rank')) | {'contrib.py'}
+            | tool_closure.closure(tools, ('bind',), cuts))
+    return {'record.py', 'verifier/bind.py'} <= used and used.isdisjoint(name.removeprefix('tools/') for name in rest)
 
 
 def refused_by_record(stdout):
