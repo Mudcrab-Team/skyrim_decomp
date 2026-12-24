@@ -1,20 +1,33 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; 2013 symbol map names; the executable's RTTI; the Fallout 4 sibling decompilation; the pinned image listing).
 // Code origin: shared declarations of the latent papyrus::ObjectReference natives, original reconstruction from the pinned image listing; the heap accessor, the counted pointer and the functor base follow the merged skyrim/papyrus/ObjectReference_a484c0.h, the script value the merged skyrim/papyrus/Quest_a5fd00.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: none
+// Adapted bodies: BSTSmartPointer::Reset, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1413b0000_e_f4.cpp:566 (CC0-1.0).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1413b0000_e_f4.cpp:566
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401a0000_6_o2.cpp:1487 resembles BSTSmartPointer::BSTSmartPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142730000_c_f4.cpp:407 resembles BSTSmartPointer::Reset (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401c0000_a_f4.cpp:238 resembles BSTSmartPointer::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140800000_e_f4.cpp:59 resembles BSTSmartPointer::~BSTSmartPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1413857f0.cpp:54 resembles TypeInfo::TypeInfo (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141390000_9_o2.cpp:78 resembles TypeInfo::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141386760.cpp:143 resembles Variable::Variable (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140533d20.cpp:68 resembles Variable::~Variable (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140370000_e_f4.cpp:27 resembles TESForm::HasFlag (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Community source: TypeInfo::operator= and Variable::Variable resemble CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/T/TypeInfo.cpp:27 and src/RE/V/Variable.cpp:32 (not opened while drafting; nothing was adapted from them; MIT)
+// Community source: Variable::~Variable resembles powerof3/CommonLibSSE@654e55f src/RE/V/Variable.cpp:44 (not opened while drafting; nothing was adapted from it; GPL-3.0)
+// Fallout 4 units that were opened for the natives have a destructor of Variable and one of BSTSmartPointer of the same shape; the bodies here follow the merged headers named above
 // SkyrimScript::DelayFunctor: EXE_RTTI
 // SkyrimVM::QueuePostRenderCall, WritePapyrusLog, MemoryManager, MemoryManager::EnsureInit, MemoryManager::Allocate: CRASHLOGGER_PDB(59818@2026.10.24)
 // SkyrimScript::DelayFunctor::operator(), SkyrimScript::DelayFunctor::stackID, BSTSmartPointer, SkyrimVM, ObjectRefHandle, FormType, FormType::LeveledItem, FormType::ActorCharacter, FormType::Explosion, TESForm, TESForm::formFlags, TESForm::formID, TESForm::formType, TESForm::LookupByID: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
 // TESForm::AddChange, TESForm::SetDelete, TESForm::IsBoundObject, TESForm::AsReference2, TESForm::GetFormEditorID, TESBoundObject, TESObjectREFR, TESObjectREFR::extraList, TESObjectREFR::parentCell, NiPoint3: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::DoTrap1, TESObjectREFR::GetMagicCaster, TESObjectREFR::Get3D2, TESObjectREFR::Disable, TESObjectREFR::ResetInventory, TESObjectREFR::IsDead, TrapData, MagicCaster, NiAVObject, AIProcess, Actor, Actor::currentProcess, Actor::SetPosition, Actor::Resurrect, ExtraDataList, TESObjectCELL: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Severity, Severity::kWarning, Severity::kError, VM::TraceStack, VM::ReturnFromLatent, BSScript::Variable, BSScript::Variable::Assign, BSScript::Variable::Cleanup, BSScript::Variable::varType, BSScript::Variable::value, BSScript::TypeInfo, RawType, kNone, kFloat, kBool: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slots 02 and 2B of its IVirtualMachine
+// Severity, Severity::kWarning, Severity::kError, BSScript::Variable, BSScript::Variable::Assign, BSScript::Variable::Cleanup, BSScript::Variable::varType, BSScript::Variable::value, BSScript::TypeInfo, RawType, kNone, kFloat, kBool: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::CreateRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG returns the handle by value, here it fills a_out and returns it, as in the merged skyrim/papyrus/ObjectReference_a484c0.h
 // TESObjectREFR::CanBeMoved: SYMBOLS(tesv-2013-map)
 // TESObjectREFR::angle, TESObjectREFR::position: GUESS(low); CommonLibSSE-NG has them as angle and location in OBJ_REFR
 // FormType::ListForm: GUESS(low); CommonLibSSE-NG calls it FormList
-// TESForm::RecordFlags, kDeleted, kDisabled, kTemporary: GUESS(low); after CommonLibSSE-NG's RecordFlag, which holds masks and not bit numbers
+// TESForm::RecordFlags, kDeleted, kDisabled, kTemporary: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the same flags, here as bit numbers and not as masks
 // ExtraDataList::GetReferenceHandle: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
-// VM: GUESS(low) STANDIN; the script machine, under the short name other papyrus units here use
+// VM, VM::TraceStack, VM::ReturnFromLatent: GUESS(low) STANDIN; the script machine, under the short name other papyrus units here use; the two functions have the names CommonLibSSE-NG gives slots 02 and 2B of its IVirtualMachine
 // BSScript::GetNoneVariable, g_player31df300, g_memoryManager369a810, g_memoryManagerState369ac98, g_skyrimVM21a36e0, g_invalidHandle219e55c, GetMemoryManager, TESObjectREFR::baseObject, ObjectRefPtr: GUESS(low); names other merged units use
 // TESObjectREFR::AsActor3E, TESForm::HasFlag: GUESS(low); a checked cast by form type and a test of one form flag
 // BSScript::GetBits, BSScript::TypeInfo::raw, BSScript::TypeInfo::tag: GUESS(low)
