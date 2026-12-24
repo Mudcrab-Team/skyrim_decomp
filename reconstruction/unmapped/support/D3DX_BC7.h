@@ -17,7 +17,7 @@
 // uHighestIndexBit2, uNumEP, aPVote, aCount, ep, idx, aI1, aI2: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT)
 // ms_aInfo: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT); DirectXTex/BC6HBC7.cpp line 537
 // SquaredRGB, SquaredAlpha, SquaredRGBA, x, y, dr, dg, db, da: GUESS(low); the distances of two colours, which upstream takes from its vector functions
-// aOptErr, aOptIdx, aOptIdx2, aOrgErr, aOrgIdx, aOrgIdx2, fOrgTotErr: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT); locals and parameters as upstream names them
+// aOptErr, aOptIdx, aOptIdx2, aOrgErr, aOrgIdx, aOrgIdx2, fOrgTotErr, fOptTotErr: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT); locals and parameters as upstream names them
 // DirectX, HDRColorA, LDRColorA, r, g, b, a, Interpolate, InterpolateRGB, InterpolateA, Clamp, ToLDRColorA, NUM_PIXELS_PER_BLOCK, LDREndPntPair, A, B, CBits, GetBit, GetBits, SetBits, g_aPartitionTable, g_aFixUp, IsFixUpOffset, FillWithErrorColors, ComputeError, OptimizeRGB, OptimizeRGBA, BC7_MAX_INDICES: from unmapped/support/HDRColorA.h, LDREndPntPair.h, CBits.h, D3DX_BC6H.h and FreeFunction_1044190.h, labelled there
 #pragma once
 
