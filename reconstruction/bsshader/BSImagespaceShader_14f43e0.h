@@ -1,8 +1,11 @@
 // Source exposure: mixed (the executable's run-time type information; the pinned image listing; sibling body through a matched unit; community headers; CrashLogger PDB names).
-// Code origin: original reconstruction from the pinned image listing, except BSTArray::Add (see Adapted bodies).
+// Code origin: original reconstruction from the pinned image listing, except BSTArray::Add, BSTArray::Reserve and Larger (see Adapted bodies).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:332
-// Adapted bodies: BSTArray::Add, from reconstruction/bscore/BSTArray_3aa130.h (author-permission)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1425666f0.cpp:49 BSTArray::Add (may have been open while drafting, so it is credited as adapted; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14271e4b0.cpp:66 BSTArray::Reserve (may have been open while drafting, so it is credited as adapted; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140660000_8_f2.cpp:17 Larger (may have been open while drafting, so it is credited as adapted; CC0-1.0)
+// Adapted bodies: BSTArray::Add, from reconstruction/bscore/BSTArray_3aa130.h (author-permission); BSTArray::Add, BSTArray::Reserve and Larger, see the f4_decomp lines above
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsshader/debugshader.cpp:959 resembles Larger (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/debugshader.cpp:1023 resembles Larger (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // NiRefObject, NiBoneMatrixSetterI, BSReloadShaderI, BSShader, ImageSpaceEffect, ImageSpaceTexture, BSImagespaceShader: EXE_RTTI

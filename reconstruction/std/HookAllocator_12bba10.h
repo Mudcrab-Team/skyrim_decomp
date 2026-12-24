@@ -1,8 +1,10 @@
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; the function itself is the compiler's standard header template.
+// Source exposure: mixed (the pinned image listing; sibling code).
+// Code origin: original reconstruction from the pinned image listing; except HookAllocator::allocate (see Adapted bodies); the function itself is the compiler's standard header template.
 // SPDX-License-Identifier: CC0-1.0
 // HookAllocator, InlineVector, InlineVector::Clear, range, count, inlineItems: GUESS(low) STANDIN; the allocator goes through the pair in Allocator3356368.h
 // Element139ee90, Element13f55a0, Element13f6b40, Element13f5ab0, Element14513b0, Element1451be0, Head13f55a0, Head13f5ab0, Item1274840, Array134fe40, unk00, unk08, unk18, unk20, unk38, unk39, unk48, unk60, unk168, unk180, unk290, unk5750, unk5CF8, unkA0F8, unkAA18, unkAB38, unkAB50, unkED0, unk1478, unk2B38: GUESS(low) STANDIN; only the size of each element and what its destructor releases are known
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1425f0000_6_o2.cpp:861 HookAllocator::allocate (may have been open while drafting, so it is credited as adapted; CC0-1.0)
+// Adapted bodies: HookAllocator::allocate, see the sibling line above
 #pragma once
 
 #include <cstddef>

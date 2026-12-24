@@ -1,5 +1,5 @@
-// Source exposure: mixed (binary-analysis, community headers, CrashLogger PDB names, sibling symbol data).
-// Code origin: original reconstruction; dispatch steps follow the accepted unit leaves/EventSourceSend_01 (leaves/BSTEventSource.h); the lock follows the community body, see below.
+// Source exposure: mixed (binary-analysis, community headers, CrashLogger PDB names, sibling symbol data, sibling code).
+// Code origin: original reconstruction; dispatch steps follow the accepted unit leaves/EventSourceSend_01 (leaves/BSTEventSource.h); the lock follows the community body and the array iterator is credited to a sibling, see below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSTEventSource, SendEvent, sinks, pendingRegisters, pendingUnregisters, lock, notifying, locker, wasNotifying, it: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSEventNotifyControl, kContinue, kStop, BSSpinLockGuard, BSSpinLockGuard::_lock, a_lock, attempts: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -7,7 +7,9 @@
 // QSize, QEmpty, Clear: SYMBOLS(fo4-pdb)
 // SinkArray, Element, Add, ConstructItems, items, a_element, a_first, a_count, BSTArrayIterator, current, a_current, a_other, begin, end, last, result, index, currentThread, acquired, sleeps: GUESS(low) STANDIN
 // UserEventEnabled: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; the event type of the source at the start of ControlMap, whose control flags the only caller changes
-// Adapted bodies: BSSpinLock::Lock and BSSpinLockGuard from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp (MIT), in the form of the accepted unit bscore/BSSpinLockGuard_199fa0.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140219d00.cpp:315 BSTArrayIterator::operator* (may have been open while drafting, so it is credited as adapted; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140219d00.cpp:318 BSTArrayIterator::operator++ (may have been open while drafting, so it is credited as adapted; CC0-1.0)
+// Adapted bodies: BSTArrayIterator::operator* and operator++, see the sibling lines above; BSSpinLock::Lock and BSSpinLockGuard from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp (MIT), in the form of the accepted unit bscore/BSSpinLockGuard_199fa0.
 #pragma once
 
 #include <cstdint>
