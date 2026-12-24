@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the public CrashLogger PDB layouts of the class that owns the data).
+// Source exposure: mixed (the pinned image listing; the public CrashLogger PDB layouts of the class that owns the data; the private Fallout 4 sibling through the accepted BSSimpleList header).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
 // GeneralTopicData_5edc00: STANDIN GUESS(low); the data of ExtraInfoGeneralTopic, named GeneralTopicData181860 in unmapped/support/ExtraInfoGeneralTopic_181860.h
@@ -51,7 +51,7 @@ public:
     ~ResponseList5edc00();  // callee at 0x5ece80
 
     // Whether the list is empty.
-    // noexcept: the compared exception data has no state entry for this call; the callee is a leaf.
+    // noexcept: the compared exception data has no state entry for this call; the accepted unit of 0x5ecf20 calls nothing.
     bool Function5ecf20() const noexcept;  // callee at 0x5ecf20
 
     // Takes the first item off without deleting it.
@@ -83,7 +83,8 @@ public:
         return true;
     }
 
-    // Deletes every item of the list, if there is one. The clean-up function is optional, as in BSSimpleList::RemoveAll.
+    // Deletes every item of the list, if there is one. The clean-up function is a guess: the only
+    // caller passes none. It follows the optional one of BSSimpleList::RemoveAll in bscore/BSSimpleList_5ece80.h.
     static void DeleteAll(ResponseList5edc00* a_list, void (*a_delete)(Response5edc00*))
     {
         if (a_list) {

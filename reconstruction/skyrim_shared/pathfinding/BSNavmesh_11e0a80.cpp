@@ -15,7 +15,7 @@ bool BSNavmesh_11e0a80::HasPortalTo(const BSNavmeshInfo_11e0a80* a_info) const
     bool found = false;
     for (std::uint32_t i = 0; i < count && !found; ++i) {
         const Triangle11e0a80& triangle = triangles[static_cast<std::uint16_t>(i)];
-        if (triangle.flags & 7) {
+        if (triangle.flags & kEdgeFlags) {
             for (int edge = 0; edge < 3 && !found; ++edge) {
                 found = (triangle.flags & (1 << edge)) && edgeInfos[triangle.triangles[edge]].Portal.meshID == meshID;
             }

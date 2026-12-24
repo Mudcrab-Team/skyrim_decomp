@@ -9,7 +9,7 @@
 
 namespace
 {
-// Sets the four parameters. They come as values, since the image reads all four before it writes the first.
+// Fills a parameter record from four values.
 inline void SetParameters(Parameterse6c6a0& a_out, unsigned a_first, unsigned a_second, unsigned a_third, unsigned a_fourth)
 {
     a_out.first = a_first;

@@ -25,7 +25,7 @@ public:
     explicit AsyncOperationBase12ed4b0(std::uint64_t a_id);  // callee at 0x13744d0
 
     virtual void          Unk00();                   // 00
-    virtual void          Unk01();                   // 01
+    virtual void          Unk01();                   // 01; the accepted AsyncOperationProxy_12ed7e0.h declares a result, which is not seen here
     virtual std::uint64_t GetId();                   // 02
     virtual ~AsyncOperationBase12ed4b0() = default;  // 03
 

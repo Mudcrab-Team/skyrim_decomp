@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // RangeSolver112d620, RangeInput112d620, Range112d620: GUESS(low) STANDIN
-// AdjustLimits: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); as in the accepted bshavok/E07510Solver_112c260.h
+// AdjustLimits: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); the accepted bshavok/E07510Solver_112c260.h declares it on its solver class, which is probably this one
 // CrossesLimit, position28, start34, size38, a_input, a_previous, a_current, a_limit: GUESS(low) STANDIN
 #pragma once
 

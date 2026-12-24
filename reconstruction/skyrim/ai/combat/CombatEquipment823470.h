@@ -27,8 +27,7 @@ class ItemIterator823470
 public:
     explicit ItemIterator823470(CombatInventoryItem823470** a_place) : place(a_place) {}
 
-    // Both are written out because the function keeps a place in its frame for the iterators it passes by value, which it
-    // does not do for a class that is copied as plain data.
+    // A class with a copy constructor and a destructor of its own, like the array iterators of accepted units.
     ItemIterator823470(const ItemIterator823470& a_other) : place(a_other.place) {}
     ~ItemIterator823470() {}
 

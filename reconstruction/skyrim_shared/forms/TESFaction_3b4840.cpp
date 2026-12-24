@@ -14,7 +14,7 @@
 const char* TESFaction::GetRankTitle(std::uint32_t a_rank, std::int32_t a_sex) const
 {
     const RANK_DATA* rank = GetRank(a_rank);
-    const char*      title = "DUMMY";
+    const char*      title = g_text185c0c8;
     if (rank) {
         title = rank->GetTitle(a_sex);
     }

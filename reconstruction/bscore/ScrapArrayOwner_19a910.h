@@ -48,8 +48,7 @@ public:
 };
 static_assert(sizeof(BSScrapArray19a910<Item19a910>) == 0x20, "BSScrapArray size");
 
-// A class around the array. The compared destructor is not the one of the array itself, which would end in a jump to the
-// destructor of its base.
+// A class that is not identified; the array is its only known member.
 class ScrapArrayOwner_19a910
 {
 public:

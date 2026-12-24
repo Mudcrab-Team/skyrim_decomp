@@ -10,7 +10,7 @@
 // Stores in a_out the vector of the length a_speed that points along the angle a_angle in the ground plane.
 void GetWindVector(float a_speed, float a_angle, NiPoint3& a_out)
 {
-    a_out = g_pointOrigin331c458;
+    a_out = g_zeroPoint331c458;
     a_out.x = std::cos(a_angle);
     a_out.y = std::sin(a_angle);
     a_out.x *= a_speed;

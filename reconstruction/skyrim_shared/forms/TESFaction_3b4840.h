@@ -7,7 +7,7 @@
 // BSSimpleList3b4840, BSSimpleList3b4840::Node, BSSimpleList3b4840::Node::item, BSSimpleList3b4840::Node::next, BSSimpleList3b4840::head: GUESS(low) STANDIN; a linked list whose first node is part of it
 // BSTHashMap3b5480, BSTHashMap3b5480::Entry, BSTHashMap3b5480::Entry::key, BSTHashMap3b5480::Entry::value, BSTHashMap3b5480::Entry::next, BSTHashMap3b5480::Lookup, BSTHashMap3b5480::unk00, BSTHashMap3b5480::capacity, BSTHashMap3b5480::unk10, BSTHashMap3b5480::sentinel, BSTHashMap3b5480::unk20, BSTHashMap3b5480::entries, a_key, a_value: GUESS(low) STANDIN; an engine hash map
 // TESFaction::GetCrimeGold: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESFaction::GetRankTitle, TESFaction::GetRank, RANK_DATA::GetTitle, TESFaction::unk00, TESFaction::unk58, HashKeyce25f0, kMale, kFemale, a_rank, a_sex, a_npc, a_out: GUESS(low)
+// TESFaction::GetRankTitle, TESFaction::GetRank, RANK_DATA::GetTitle, TESFaction::unk00, TESFaction::unk58, HashKeyce25f0, kMale, kFemale, a_rank, a_sex, a_npc, a_out, g_text185c0c8: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -21,6 +21,9 @@ public:
 
     const char* data;  // 00
 };
+
+// The placeholder for a missing title.
+extern const char g_text185c0c8[];  // data at 0x185c0c8
 
 struct RANK_DATA
 {
@@ -45,7 +48,7 @@ struct RANK_DATA
                 return maleRankTitle.GetText();
             }
         }
-        return "DUMMY";
+        return g_text185c0c8;
     }
 
     BGSLocalizedString maleRankTitle;    // 00

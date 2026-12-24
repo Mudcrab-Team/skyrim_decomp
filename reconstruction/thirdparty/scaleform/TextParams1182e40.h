@@ -24,7 +24,7 @@ public:
         unk24(0),
         unk28(0)
     {
-        // the image writes this byte after the other members
+        // set here and not in the initialiser list; guess: the author treated it apart from the format values
         unk18 = 0;
     }
 

@@ -10,7 +10,8 @@
 
 #include "BSFixedString.h"
 
-// The name of an entry; a type of its own with nothing but the implicit members.
+// The name of an entry; a type of its own with nothing but the implicit members. Evidence: used directly, the
+// pooled string does not give the compared functions.
 struct EntryName14952c0 : BSFixedString
 {
 };

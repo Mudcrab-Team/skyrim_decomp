@@ -1,7 +1,8 @@
 // Source exposure: mixed (the pinned image listing; community headers; CrashLogger names).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BGSEquipSlot, BGSEquipSlot::sub_140331580: CRASHLOGGER_PDB(59818@2026.10.24)
+// BGSEquipSlot: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); a partial view
+// BGSEquipSlot::sub_140331580: CRASHLOGGER_PDB(59818@2026.10.24)
 // BGSEquipSlot::parentSlots: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSEquipSlot::ContainsSlot: GUESS(low); named as in the unit BGSEquipSlot
 // EquipSlotArray, EquipSlotArray::data, EquipSlotArray::capacity, EquipSlotArray::size, unk00, unk0C, unk14, a_slot: GUESS(low) STANDIN

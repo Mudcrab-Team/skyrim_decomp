@@ -1,7 +1,8 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB names and layouts; through hkbNode_b06940.h, CommonLibSSE-NG declarations and the sibling declarations of hkBool.h; community headers, the public Fallout 3 sibling decompilation, the public New Vegas sibling decompilation through the included header).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// hkMoppBvTreeShapeBase_b41130, hkpShape_b41130, hkpBvTreeShape_b41130, hkpMoppCode_b41130, a_type, a_code, a_bvTreeType: GUESS(low) STANDIN; partial views, without the virtual functions after the destructor
+// hkMoppBvTreeShapeBase_b41130, hkpShape_b41130, hkpBvTreeShape_b41130, hkpMoppCode_b41130: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); the classes are hkMoppBvTreeShapeBase, hkpShape, hkpBvTreeShape and hkpMoppCode, partial views without the virtual functions after the destructor
+// a_type, a_code, a_bvTreeType: GUESS(low)
 // hkpShape::userData, hkpShape::type, hkpBvTreeShape::bvTreeType, hkpMoppCode::info, hkpMoppCode::data, hkMoppBvTreeShapeBase::code, hkMoppBvTreeShapeBase::moppData, hkMoppBvTreeShapeBase::moppDataSize, hkMoppBvTreeShapeBase::codeInfoCopy: CRASHLOGGER_PDB(59818@2026.10.24)
 // hkReferencedObject, hkVector4, hkArray, hkEnum8: declared in bshavok/hkbNode_b06940.h
 #pragma once

@@ -2,8 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ShaderLightList1568f00, Light1568f00, Bound1568f00: GUESS(low) STANDIN; views of BSShaderPropertyLightData, BSLight and NiBound with only what is used here
-// lightListFence: CRASHLOGGER_PDB(59818@2026.10.24); as in the accepted bsshader/BSShaderPropertyLightData_1569260.h
-// lights, capacity, unk0C, size, unk14: GUESS(low); as in that header
+// lights, lightListFence: CRASHLOGGER_PDB(59818@2026.10.24); as in the accepted bsshader/BSShaderPropertyLightData_1569260.h
+// capacity, unk0C, size, unk14: GUESS(low)
 // IsLastLightCloser, UpdateDistance, a_bound: GUESS(low)
 #pragma once
 

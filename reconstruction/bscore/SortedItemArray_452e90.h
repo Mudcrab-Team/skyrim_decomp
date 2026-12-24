@@ -71,7 +71,7 @@ class ItemArray452e90
 {
 public:
     // Builds a copy of a_item in each of a_count places from a_index on.
-    // noexcept: the state maps of both compared callers have no entry for this call; the callee calls nothing itself.
+    // noexcept: a guess; the exception data of both compared callers has no entry for this call.
     void Fill(std::uint32_t a_index, std::uint32_t a_count, const T& a_item) noexcept;  // callee at 0x4529c0
 
     T*              data;      // 00

@@ -6,7 +6,7 @@
 // BSNavmeshInfo_11e0a80::navMeshID: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSNavmeshTriangle::vertices, BSNavmeshTriangle::triangles: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // eType, Portal: SYMBOLS(fo4-pdb)
-// flags, meshID, triangle, data, unk08, size, unk14, unk00, edgeInfos, HasPortalTo, found, edge, a_info, a_index: GUESS(low) STANDIN
+// flags, kEdgeFlags, meshID, triangle, data, unk08, size, unk14, unk00, edgeInfos, HasPortalTo, found, edge, a_info, a_index: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>
@@ -17,12 +17,15 @@ struct BSNavmeshInfo_11e0a80
     std::uint32_t navMeshID;  // 00
 };
 
+// The flags of the three edges of a triangle.
+constexpr std::uint32_t kEdgeFlags = 7;
+
 // A triangle. An edge whose flag is set leads through the edge information instead of to a neighbour.
 struct Triangle11e0a80
 {
     std::uint16_t vertices[3];   // 00
     std::uint16_t triangles[3];  // 06
-    std::uint32_t flags;         // 0C
+    std::uint32_t flags;         // 0C; the community header has two 16-bit members here, one word is a guess
 };
 static_assert(sizeof(Triangle11e0a80) == 0x10, "triangle size");
 

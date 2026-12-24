@@ -1,7 +1,7 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
-// SPDX-License-Identifier: CC0-1.0
-// GArrayDataBase::Reserve: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the accepted thirdparty/scaleform/Arrayd50560.h
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// PointerArray1187fa0::Reserve: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); named after GArrayDataBase::Reserve, as in the accepted thirdparty/scaleform/Arrayd50560.h
 // PendingItems1187fa0, PointerArray1187fa0, data, size, capacity, Resize, PushBack, Add, items, lock, unk000, a_heapAddress, a_newCapacity, a_newSize, a_item, holder: GUESS(low) STANDIN
 #pragma once
 

@@ -1,10 +1,11 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger names; community headers; the public New Vegas sibling decompilation through the included header; the public Fallout 3 sibling decompilation).
-// Code origin: original reconstruction from the pinned image listing.
+// Code origin: original reconstruction from the pinned image listing, except HasProperty.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpWorldObject, PropertyArray, hkpProperty, GetProperty: declared in bshavok/FreeFunction_1047d80.h
 // NiAVObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Function1048140, HasProperty, kSceneObjectKey: GUESS(low) STANDIN
-// Adapted bodies: HasProperty is treated as adapted; the sources below have a body of the same shape.
+// HasProperty: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); the Fallout 3 sibling named below has the same body
+// Function1048140, kSceneObjectKey: GUESS(low) STANDIN
+// Adapted bodies: HasProperty, from the sources below.
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/physics/utilities/visualdebugger/viewer/collide/hkpshapedisplayviewer.cpp:669
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/havok/physics/utilities/visualdebugger/viewer/collide/hkpshapedisplayviewer.cpp:672
 #pragma once
