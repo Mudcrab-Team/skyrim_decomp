@@ -12,8 +12,7 @@
 // fSteps, iIteration, pSteps, iStep, fLen, fScale, d2X, d2Y, dX, dY, fDot, Diff, fC, fD, lX, lY: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT)
 // pixel, pBestIndex, pBestIndex2, uNumIndices, uNumIndices2, fTotalErr, fBestErr, i, fErr, uFirst, uNumEndPts, uStartBit, P, pi: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT)
 // w1, w2, uNumBits, uRegion, outPixel: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT)
-// oldEndPts, newEndPts, fOldErr, prec, tmp_endPts, pnew_c, ptmp_c, step, bImproved, beststep, sign, tmp, tmpEndPt, delta, alow, ahigh, blow, bhigh: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT)
-// amin, bmin, org, opt, fOptErr, new_a, new_b, fErr0, fErr1, copt_a, copt_b, cnew_a, cnew_b, aOrgEndPts, aOptEndPts, uHighestIndexBit: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT)
+// aOrgEndPts, aOptEndPts, uHighestIndexBit: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT)
 // uHighestIndexBit2, uNumEP, aPVote, aCount, ep, idx, aI1, aI2, auPixIdx, epA, epB, uMinAlpha, uMaxAlpha: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT)
 // ms_aInfo: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT); DirectXTex/BC6HBC7.cpp line 537
 // SquaredRGB, SquaredAlpha, SquaredRGBA, x, y, dr, dg, db, da: GUESS(low); the distances of two colours, which upstream takes from its vector functions
