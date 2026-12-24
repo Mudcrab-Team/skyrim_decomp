@@ -1211,6 +1211,34 @@ class PoolTests(WorkDir):
                 shutil.rmtree(self.work, ignore_errors=True)
                 self.assertEqual(self.announced(saved, **kw)[0], [])
 
+    def test_errors_that_take_turns_are_counted_too(self):
+        record = None
+        for n in range(pr_bot.HOST_BREAKER_THRESHOLD):
+            record = pr_bot.failure_record(record, f'Stop: {n % 2}', 0)
+            self.assertEqual(record['next'] > 0, n + 1 == pr_bot.HOST_BREAKER_THRESHOLD)
+        self.assertEqual(record['count'], pr_bot.HOST_BREAKER_THRESHOLD)
+        waited = pr_bot.failure_record(record, 'Waiting: x', 0, waiting=True)
+        self.assertEqual(pr_bot.failure_record(dict(waited, waiting=True), 'Stop: 1', 0)['count'], 1)
+        bot, pr = pr_bot.Bot(root=ROOT, work=self.work), self.prs(2)[0]
+        bot.say = lambda *a, **k: None
+        state = pr_bot.State(self.work / 'state', 2, pr['headRefOid'])
+        with contextlib.redirect_stderr(io.StringIO()):
+            opened = [bot.count_error(pr, state, pr_bot.Stop('ab'[n % 2])) for n in range(pr_bot.HOST_BREAKER_THRESHOLD)]
+        self.assertEqual(opened, [False] * (pr_bot.HOST_BREAKER_THRESHOLD - 1) + [True])
+
+    def test_the_fault_named_is_the_one_that_repeats(self):
+        state = pr_bot.State(self.work / 'state', 2, 'a' * 40)
+        state.set('bot_error', dict(signature='Stop: old', count=1, code='x'))
+        state.set('failure', dict(signature='HostFailure: new', count=3, next=0))
+        self.assertEqual(pr_bot.on_fault(state), 'HostFailure: new')
+
+    def test_a_home_folder_with_a_digit_or_at_the_cut_never_shows_the_name(self):
+        for home, text in (('C:/Users/John Smith2', 'cannot lock C:/Users/John Smith2/x/y'),
+                           ('C:/Users/Alice Smith', 'e' * 145 + ' C:/Users/Alice Smith/x')):
+            with self.subTest(home), mock.patch.object(Path, 'home', return_value=Path(home)):
+                shown = pr_bot.tool_error_text(pr_bot.error_signature(pr_bot.Stop(text)).encode())
+                self.assertNotIn('Smi', shown)
+
     def test_an_issue_that_cannot_be_filed_does_not_stop_the_poll_or_repeat_every_tick(self):
         stuck = dict(signature='HostFailure: x', count=pr_bot.FAILURE_THRESHOLD, next=2 ** 40, posted=True)
         made, err = self.announced(stuck, fail=True)

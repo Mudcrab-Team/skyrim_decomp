@@ -515,12 +515,18 @@ def folder_spellings(folder):
     return sorted((name for name in out if len(name) > 2), key=len, reverse=True)
 
 
-def hide_local(line, folders=()):
-    """`line` without absolute paths or account names. `folders` and the home folder go by name first: a path with a
-    space in it (`C:/Users/Ann Lee/x`) has no end that a pattern can find, unless it stands in quotes."""
+def hide_folders(line, folders=()):
+    """`line` with each of `folders` and the home folder written as `~`."""
     for folder in [*folders, Path.home()]:
         for name in folder_spellings(folder):
             line = re.sub(r'(?<![\w.~-])' + re.escape(name) + r'(?![\w.-])', '~', line, flags=re.IGNORECASE)
+    return line
+
+
+def hide_local(line, folders=()):
+    """`line` without absolute paths or account names. `folders` and the home folder go by name first: a path with a
+    space in it (`C:/Users/Ann Lee/x`) has no end that a pattern can find, unless it stands in quotes."""
+    line = hide_folders(line, folders)
     start = r'(?:[A-Za-z]:[\\/]|~[\\/]|(?<![\w.~-])[\\/])'
     line = re.sub(rf'([\'"]){start}[^\'"|]*\1', r'\1<path>\1', line)
     line = re.sub(start + r'[^\s\'"|]+', '<path>', line)
@@ -1095,7 +1101,7 @@ HOST_FAILURE_COMMENT = ('A verifier host did not complete the comparison of this
 # The same host failure this many times in a row on one head and bot revision stops its retries until a push or a
 # deploy, like the bot-error breaker: retrying forever with the same result only held the PR and its claim (#3048).
 HOST_BREAKER_THRESHOLD = FAILURE_THRESHOLD + 4
-HOST_BREAKER_COMMENT = ('A verifier host failed the comparison of this head the same way several times in a row, so '
+HOST_BREAKER_COMMENT = ('A verifier host failed the comparison of this head several times in a row, so '
                         'this bot has stopped retrying it and given the PR back; nothing was merged. The error below '
                         'is the failing tool\'s own (anything the leak scan flags is censored): it says whether the '
                         'bot\'s machine or the PR is at fault. Another bot host may take it, a deploy of the bot '
@@ -1264,19 +1270,34 @@ def settled(state, pr=None, code=None, leak_policy=None, *, is_newer=None):
     return state.get('merged') or (state.get('summary') or {}).get('blocked') != 'record'
 
 
-def failure_record(previous, signature, now, post=False):
+def failure_count(previous, same):
+    """(count, tries) after one more failure: `count` of the same one in a row, `tries` of any kind.
+
+    Errors that take turns would start `count` again each time and be retried for ever, so from
+    HOST_BREAKER_THRESHOLD tries on they count like the same one.
+    """
+    previous = previous or {}
+    count = previous.get('count', 0) + 1 if same else 1
+    tries = previous.get('tries', previous.get('count', 0)) + 1
+    return (max(count, tries) if tries >= HOST_BREAKER_THRESHOLD else count), tries
+
+
+def failure_record(previous, signature, now, waiting=False):
     """The failure ledger for one head after one more failure with `signature`.
 
-    Identical failures count; a different one starts again. Below FAILURE_THRESHOLD the next tick retries,
+    Identical failures count; a different one starts again (but see `failure_count`; a wait is no failure). Below FAILURE_THRESHOLD the next tick retries,
     after it the delay doubles from FAILURE_BACKOFF_FIRST up to FAILURE_BACKOFF_CAP. `posted` stays set once
     the failure has been said on the PR. It records that the sticky exists and limits nothing: a host failure's
     sticky is edited on every retry past FAILURE_THRESHOLD, so its count and next try stay current.
     """
     same = bool(previous) and previous.get('signature') == signature
-    count = previous['count'] + 1 if same else 1
+    if waiting or (previous or {}).get('waiting'):
+        count, tries = (previous['count'] + 1 if same else 1), (0 if waiting else 1)
+    else:
+        count, tries = failure_count(previous, same)
     wait = 0 if count < FAILURE_THRESHOLD else min(FAILURE_BACKOFF_FIRST * 2 ** (count - FAILURE_THRESHOLD),
                                                    FAILURE_BACKOFF_CAP)
-    return dict(signature=signature, count=count, next=now + wait, posted=bool(same and previous.get('posted')))
+    return dict(signature=signature, count=count, tries=tries, next=now + wait, posted=bool(same and previous.get('posted')))
 
 
 def error_signature(exc):
@@ -1285,7 +1306,8 @@ def error_signature(exc):
     An unexpected exception also names where it was raised, since `AttributeError: x` alone would equate faults
     in different places. The stack trace itself is never kept.
     """
-    text = re.sub(r'0x[0-9a-fA-F]+|\b[0-9a-fA-F]{7,40}\b|\d+', '#', str(exc)).strip().splitlines()
+    # The home folder goes first: with its digits replaced or its end cut off, `hide_local` would not know it.
+    text = re.sub(r'0x[0-9a-fA-F]+|\b[0-9a-fA-F]{7,40}\b|\d+', '#', hide_folders(str(exc))).strip().splitlines()
     label = f'{type(exc).__name__}: {text[0][:160] if text else ""}'
     if not isinstance(exc, Stop):
         frames = traceback.extract_tb(exc.__traceback__)
@@ -6800,15 +6822,16 @@ class Bot:
         """Count one more occurrence of this error on the head; True when the breaker has just opened."""
         signature = error_signature(exc)
         previous = state.get('bot_error') or {}
-        same = previous.get('signature') == signature and previous.get('code') == self.code_sha
-        count = previous['count'] + 1 if same else 1
-        record = dict(signature=signature, count=count, code=self.code_sha)
+        if previous.get('code') != self.code_sha:
+            previous = {}
+        count, tries = failure_count(previous, previous.get('signature') == signature)
+        record = dict(signature=signature, count=count, tries=tries, code=self.code_sha)
         if count < BREAKER_THRESHOLD or self.dry_run:
             state.set('bot_error', record)
             return False
         state.set('bot_error', record)
         state.set('blocked', 'bot-error')
-        print(f'{stamp()} pr {pr["number"]}: BLOCKED bot-error head {pr["headRefOid"][:8]} after {count} identical '
+        print(f'{stamp()} pr {pr["number"]}: BLOCKED bot-error head {pr["headRefOid"][:8]} after {count} '
               f'errors, no more retries until a new head or a deploy: {signature}', file=sys.stderr, flush=True)
         try:
             meta = dict(head=pr['headRefOid'], kind='bot-error',
@@ -6869,7 +6892,7 @@ class Bot:
                 state = State(directory, number, head)  # process may have rewritten it
                 previous = state.get('failure')
                 at = now if now is not None else time.time()
-                record = failure_record(previous, failure_signature(exc), at)
+                record = failure_record(previous, failure_signature(exc), at, waiting=isinstance(exc, Waiting))
                 # Read by `on_fault` and `in_hand`: a wait for an outside job is no fault, and holds intake only so long.
                 record['waiting'] = isinstance(exc, Waiting)
                 start = now if now is not None else began  # the time spent waiting inside this run counts too
@@ -6897,7 +6920,7 @@ class Bot:
                                                     code=self.code_sha))
                         state.set('blocked', 'bot-error')
                         print(f'{stamp()} pr {number}: BLOCKED host-failure head {head[:8]} after {record["count"]} '
-                              f'identical failures, no more retries until a new head or a deploy: {exc}',
+                              f'failures, no more retries until a new head or a deploy: {exc}',
                               file=sys.stderr, flush=True)
                         try:
                             body = sticky_body(head, host_failure_text(stopped, exc, record), meta=meta)
@@ -10147,7 +10170,9 @@ def on_fault(state):
         return None if (own or '').startswith(f'{ReviewTimeout.__name__}:') else own
     if ledger.get('waiting'):
         return None  # the last try got past the earlier error
-    return own or (ledger.get('signature') or 'failure' if ledger else None)
+    failed = ledger.get('signature') or 'failure' if ledger else None
+    # A host failure is only in the ledger, so an older bot error may stand beside it: name the one that repeats.
+    return failed if failed and ledger.get('count', 0) > error.get('count', 0) else own or failed
 
 
 def in_hand(state, now):
