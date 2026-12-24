@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Libpng (altered from libpng 1.2.18; Copyright (c) 1998-2007 Glenn Randers-Pehrson, (c) 1996, 1997 Andreas Dilger, (c) 1995, 1996 Guy Eric Schalnat, Group 42, Inc.; full text: licenses/libpng-1.2.18.txt)
 // Code origin: adapted from pngread.c of libpng 1.2.18 (pinned revision below) and checked against the pinned image.
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-gs.json
-// Adapted bodies: every function here, from pnggroup/libpng@413ed282 pngread.c (Libpng); changed: conditional blocks resolved, debug output left out, portability macros replaced, parameter lists reformatted, statements that only quiet the compiler left out, calls of two readers that have units of their own renamed to their adapters, one word of the comments replaced because the publication checks refuse it
+// Adapted bodies: every function here, from pnggroup/libpng@413ed282 pngread.c (Libpng); changed: conditional blocks resolved, debug output left out, portability macros replaced, parameter lists reformatted, statements that only quiet the compiler left out, calls of two readers that have units of their own renamed to their adapters, one word of the comments replaced
 // Resemblance: the origin check reports png_read_row (src/vs2010/f4c_14245c200.c:720), png_destroy_read_struct (src/vs2010/f4c_14245cfe0.c:432), png_read_png (src/vs2010/f4c_14245cd70.c:762) as similar to momusdigital/f4_decomp@ac7151ed, which holds the same library under its own licence; those files were not opened while drafting and nothing was adapted from them.
 // 0x11974f0 png_create_read_struct_2
 // CI hash: 0x11974f0 ?png_create_read_struct_2@@YAPEAUpng_struct_def@@PEBDPEAXP6AXPEAU1@0@Z31P6APEAX2_K@ZP6AX21@Z@Z
@@ -14,12 +14,6 @@
 // CI hash: 0x1197bf0 ?png_read_end@@YAXPEAUpng_struct_def@@PEAUpng_info_struct@@@Z
 // 0x1197f10 png_read_info
 // CI hash: 0x1197f10 ?png_read_info@@YAXPEAUpng_struct_def@@PEAUpng_info_struct@@@Z
-// 0x11982a0 png_read_init
-// CI hash: 0x11982a0 ?png_read_init@@YAXPEAUpng_struct_def@@@Z
-// 0x11983a0 png_read_init_2
-// CI hash: 0x11983a0 ?png_read_init_2@@YAXPEAUpng_struct_def@@PEBD_K2@Z
-// 0x11984e0 png_read_init_3
-// CI hash: 0x11984e0 ?png_read_init_3@@YAXPEAPEAUpng_struct_def@@PEBD_K@Z
 // 0x1198720 png_read_png
 // CI hash: 0x1198720 ?png_read_png@@YAXPEAUpng_struct_def@@PEAUpng_info_struct@@HPEAX@Z
 // 0x1198920 png_read_row
@@ -142,119 +136,6 @@ png_structp png_create_read_struct_2(png_const_charp user_png_ver, png_voidp err
    if (setjmp(png_ptr->jmpbuf))
       abort();
    return (png_ptr);
-}
-
-/* Entry for programs built with headers older than 1.0.7, which do not say how large their structures are. */
-// pngread.c:180
-void png_read_init(png_structp png_ptr)
-{
-   /* We only come here via pre-1.0.7-compiled applications */
-   png_read_init_2(png_ptr, "1.0.6 or earlier", 0, 0);
-}
-
-/* Checks the sizes of the structures that the program was built with, then prepares for reading. */
-// pngread.c:187
-void png_read_init_2(png_structp png_ptr, png_const_charp user_png_ver, png_size_t png_struct_size, png_size_t png_info_size)
-{
-   /* We only come here via pre-1.0.12-compiled applications */
-   if(png_ptr == NULL) return;
-   if(sizeof(png_struct) > png_struct_size ||
-      sizeof(png_info) > png_info_size)
-   {
-      char msg[80];
-      png_ptr->warning_fn=NULL;
-      if (user_png_ver)
-      {
-        FormatString226ba0(msg, "Application was compiled with png.h from libpng-%.20s",
-           user_png_ver);
-        png_warning(png_ptr, msg);
-      }
-      FormatString226ba0(msg, "Application  is  running with png.c from libpng-%.20s",
-         png_libpng_ver);
-      png_warning(png_ptr, msg);
-   }
-   if(sizeof(png_struct) > png_struct_size)
-     {
-       png_ptr->error_fn=NULL;
-       png_ptr->flags=0;
-       png_error(png_ptr,
-       "The png struct allocated by the application for reading is too small.");
-     }
-   if(sizeof(png_info) > png_info_size)
-     {
-       png_ptr->error_fn=NULL;
-       png_ptr->flags=0;
-       png_error(png_ptr,
-         "The info struct allocated by application for reading is too small.");
-     }
-   png_read_init_3(&png_ptr, user_png_ver, png_struct_size);
-}
-
-/* Prepares a structure for reading; one that is smaller than this version needs is replaced first. */
-// pngread.c:232
-void png_read_init_3(png_structpp ptr_ptr, png_const_charp user_png_ver, png_size_t png_struct_size)
-{
-   jmp_buf tmp_jmp;  /* to save current jump buffer */
-
-   int i=0;
-
-   png_structp png_ptr=*ptr_ptr;
-
-   if(png_ptr == NULL) return;
-
-   do
-   {
-     if(user_png_ver[i] != png_libpng_ver[i])
-     {
-       png_ptr->warning_fn=NULL;
-       png_warning(png_ptr,
-        "Application uses deprecated png_read_init() and should be recompiled.");
-       break;
-     }
-   } while (png_libpng_ver[i++]);
-
-
-   /* save jump buffer and error functions */
-   memcpy(tmp_jmp, png_ptr->jmpbuf, sizeof (jmp_buf));
-
-   if(sizeof(png_struct) > png_struct_size)
-     {
-       png_destroy_struct(png_ptr);
-       *ptr_ptr = (png_structp)png_create_struct(PNG_STRUCT_PNG);
-       png_ptr = *ptr_ptr;
-     }
-
-   /* reset all variables to 0 */
-   memset(png_ptr, 0, sizeof (png_struct));
-
-   /* restore jump buffer */
-   memcpy(png_ptr->jmpbuf, tmp_jmp, sizeof (jmp_buf));
-
-   /* added at libpng-1.2.6 */
-   png_ptr->user_width_max=PNG_USER_WIDTH_MAX;
-   png_ptr->user_height_max=PNG_USER_HEIGHT_MAX;
-
-   /* initialize zbuf - compression buffer */
-   png_ptr->zbuf_size = PNG_ZBUF_SIZE;
-   png_ptr->zbuf = (png_bytep)png_malloc(png_ptr,
-     (png_uint_32)png_ptr->zbuf_size);
-   png_ptr->zstream.zalloc = png_zalloc;
-   png_ptr->zstream.zfree = png_zfree_address();
-   png_ptr->zstream.opaque = (voidpf)png_ptr;
-
-   switch (inflateInit(&png_ptr->zstream))
-   {
-     case Z_OK: /* Do nothing */ break;
-     case Z_MEM_ERROR:
-     case Z_STREAM_ERROR: png_error(png_ptr, "zlib memory"); break;
-     case Z_VERSION_ERROR: png_error(png_ptr, "zlib version"); break;
-     default: png_error(png_ptr, "Unknown zlib error");
-   }
-
-   png_ptr->zstream.next_out = png_ptr->zbuf;
-   png_ptr->zstream.avail_out = (uInt)png_ptr->zbuf_size;
-
-   png_set_read_fn(png_ptr, NULL, NULL);
 }
 
 /* Read the information before the actual image data.  This has been

@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Libpng (altered from libpng 1.2.18; Copyright (c) 1998-2007 Glenn Randers-Pehrson, (c) 1996, 1997 Andreas Dilger, (c) 1995, 1996 Guy Eric Schalnat, Group 42, Inc.; full text: licenses/libpng-1.2.18.txt)
 // Code origin: adapted from pngset.c of libpng 1.2.18 (pinned revision below) and checked against the pinned image.
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-gs.json
-// Adapted bodies: every function here, from pnggroup/libpng@413ed282 pngset.c (Libpng); changed: conditional blocks resolved, debug output left out, portability macros replaced, the zero character written as STRING_END, parameter lists reformatted, one word of the comments replaced because the publication checks refuse it
+// Adapted bodies: every function here, from pnggroup/libpng@413ed282 pngset.c (Libpng); changed: conditional blocks resolved, debug output left out, portability macros replaced, the zero character written as STRING_END, parameter lists reformatted, one word of the comments replaced
 // Resemblance: the origin check reports png_set_hIST (src/vs2010/f4c_142467070.c:654), png_set_PLTE (src/vs2010/f4c_142467860.c:673), png_set_iCCP (src/vs2010/f4c_1424679d0.c:40), png_set_sPLT (src/vs2010/f4c_142467f80.c:667), png_set_keep_unknown_chunks (src/vs2010/f4c_142468330.c:31) as similar to momusdigital/f4_decomp@ac7151ed, which holds the same library under its own licence; those files were not opened while drafting and nothing was adapted from them.
 // 0x11a24b0 png_set_IHDR
 // CI hash: 0x11a24b0 ?png_set_IHDR@@YAXPEAUpng_struct_def@@PEAUpng_info_struct@@KKHHHHH@Z

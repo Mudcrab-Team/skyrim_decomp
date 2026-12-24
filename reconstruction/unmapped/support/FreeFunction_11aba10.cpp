@@ -363,6 +363,7 @@ void png_write_compressed_data_out(png_structp png_ptr, compression_state *comp)
       png_free(png_ptr, comp->output_ptr[i]);
       comp->output_ptr[i]=NULL;
    }
+   // NOTE: original upstream quirk (R36): only the call below is conditional, whatever the indent says
    if (comp->max_output_ptr != 0)
       png_free(png_ptr, comp->output_ptr);
       comp->output_ptr=NULL;
@@ -1104,7 +1105,7 @@ png_size_t png_check_keyword(png_structp png_ptr, png_charp key, png_charpp new_
    if (key_len > 79)
    {
       png_warning(png_ptr, "keyword length must be 1 - 79 characters");
-      /* upstream writes the zero character here; the element is a pointer */
+      // NOTE: original upstream quirk (R36): meant to end the string at 79 characters, but the element is a pointer of the caller
       new_key[79] = NULL;
       key_len = 79;
    }
