@@ -1,4 +1,4 @@
-// Source exposure: mixed (2013 map names; community declarations and sibling names through the included headers; the executable's run-time type information; the pinned image listing).
+// Source exposure: mixed (2013 map names; community declarations and sibling names through the included headers; the executable's run-time type information; the pinned image listing; Fallout 4 sibling (f4_decomp) bodies named by the origin check only, not opened).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction written from the pinned image listing; Add and ConstructItems follow BSTArray of the merged reconstruction/skyrim_shared/pathfinding/BSNavmesh_11df2c0.h.
 // AddUnique, Find, Add, ConstructItems: SYMBOLS(tesv-2013-map); AddUnique and Find are free functions there, Add and ConstructItems members of BSTArray
@@ -6,6 +6,9 @@
 // CountedPointer789d30, CountedObject789d30, object, a_other, refCount, IncRefCount: GUESS(low) STANDIN
 // BSTArray, BSTArrayBase, BSTArrayHeapAllocator, BSTArrayAllocatorFunctor: from BSTArray_3aa130.h, labelled there
 // Adapted bodies: BSTArray::Add and BSTArray::ConstructItems, from reconstruction/skyrim_shared/pathfinding/BSNavmesh_11df2c0.h
+// The origin check also reports Find and AddUnique as similar to momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140750000_0_f4_mbstarray.cpp (CC0-1.0); that file was not opened while drafting and nothing was adapted from it.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140750000_0_f4_mbstarray.cpp:243 resembles Find (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140750000_0_f4_mbstarray.cpp:256 resembles AddUnique (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>
