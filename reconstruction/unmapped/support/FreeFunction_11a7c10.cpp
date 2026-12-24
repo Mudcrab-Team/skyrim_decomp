@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; community source libpng 1.2.18; names from the included unmapped/support/FreeFunction_11a7c10.h and unmapped/support/FreeFunction_11a8600.h, labelled there).
+// Source exposure: mixed (the pinned image listing; community source libpng 1.2.18; names from the included unmapped/support/FreeFunction_11a7c10.h, unmapped/support/FreeFunction_11a8600.h, unmapped/support/FreeFunction_90f160.h and unmapped/support/FreeFunction_226ba0.h, labelled there).
 // SPDX-License-Identifier: Libpng (altered from libpng 1.2.18; Copyright (c) 1998-2007 Glenn Randers-Pehrson, (c) 1996, 1997 Andreas Dilger, (c) 1995, 1996 Guy Eric Schalnat, Group 42, Inc.; full text: licenses/libpng-1.2.18.txt)
 // Code origin: adapted from pngrutil.c of libpng 1.2.18 (pinned revision below) and checked against the pinned image.
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-gs.json
@@ -28,9 +28,7 @@
 // CI hash: 0x11ab3f0 ?png_read_finish_row@@YAXPEAUpng_struct_def@@@Z
 // istop, text_size, ret, tmp, umsg, pal_ptr, igamma, uint_x, uint_y, pC, profile_size, profile_length, slength, prefix_length: COMMUNITY(pnggroup/libpng@413ed282, Libpng)
 // data_length, truelen, readbuf, extra, chunk_length: COMMUNITY(pnggroup/libpng@413ed282, Libpng)
-// png_crc_read, png_get_uint_16, png_get_uint_31, png_get_uint_32: from unmapped/support/FreeFunction_11a8600.h, labelled there
-// Function90f160: from unmapped/support/FreeFunction_90f160.h, labelled there
-// FormatString226ba0: from unmapped/support/FreeFunction_226ba0.h, labelled there
+// png_crc_read, png_get_uint_16, png_get_uint_31, png_get_uint_32, Function90f160, FormatString226ba0: from the 3 headers of main that the exposure line names, labelled there
 #include "FreeFunction_11a7c10.h"
 #include "FreeFunction_11a8600.h"
 

@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; community source libpng 1.2.18; names from the included unmapped/support/FreeFunction_11aba10.h, labelled there; FO4 sibling: only the origin check's report, its file was not opened).
+// Source exposure: mixed (the pinned image listing; community source libpng 1.2.18; names from the included unmapped/support/FreeFunction_11aba10.h, unmapped/support/FreeFunction_90f160.h and unmapped/support/FreeFunction_226ba0.h, labelled there; FO4 sibling: only the origin check's report, its file was not opened).
 // SPDX-License-Identifier: Libpng (altered from libpng 1.2.18; Copyright (c) 1998-2007 Glenn Randers-Pehrson, (c) 1996, 1997 Andreas Dilger, (c) 1995, 1996 Guy Eric Schalnat, Group 42, Inc.; full text: licenses/libpng-1.2.18.txt)
 // Code origin: adapted from pngwutil.c of libpng 1.2.18 (pinned revision below) and checked against the pinned image.
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-gs.json
@@ -53,8 +53,7 @@
 // CI hash: 0x11afe10 ?png_write_zTXt@@YAXPEAUpng_struct_def@@PEAD1_KH@Z
 // png_save_uint_32, i, png_save_int_32, png_save_uint_16, png_write_chunk_start, png_write_chunk_data, png_write_chunk_end, ret, old_max, old_ptr, pal_ptr, igamma, name_len, new_name, embedded_profile_len, entrybuf, entry_size: COMMUNITY(pnggroup/libpng@413ed282, Libpng)
 // palette_size, ep, maxbits, itemp, key_len, kp, dp, kflag, kwarn, purpose_len, units_len, total_len, params_len, new_purpose: COMMUNITY(pnggroup/libpng@413ed282, Libpng)
-// Function90f160: from unmapped/support/FreeFunction_90f160.h, labelled there
-// FormatString226ba0: from unmapped/support/FreeFunction_226ba0.h, labelled there
+// Function90f160, FormatString226ba0: from the 2 headers of main that the exposure line names, labelled there
 #include "FreeFunction_11aba10.h"
 
 inline void png_save_uint_32(png_bytep buf, png_uint_32 i);
