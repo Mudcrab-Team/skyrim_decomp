@@ -358,8 +358,8 @@ def recipe_macro_problems(name, blob):
 
 
 # Lookup tables of a recorded library that a unit may define although they are lists of bytes (PROVENANCE.md, "Library
-# lookup tables"): (repository, revision) -> file -> table -> SHA-256 of its initializer (`table_digest`). They are all
-# the tables the lint would refuse in those sources, but for the test data of LibTomCrypt. Computed from the published
+# lookup tables"): (repository, revision) -> file -> table -> SHA-256 of its initializer (`table_digest`). PROVENANCE.md
+# says which parts of each library are covered. Computed from the published
 # source, never from the image. Add one in a tooling PR that a reviewer checks against the source.
 LIBRARY_TABLE_SOURCES = {
     ('nothings/stb', '21866938'): {
@@ -508,7 +508,9 @@ LIBRARY_TABLES = {}  # digest -> {repository: where it is}; two libraries can ha
 for (_repository, _revision), _files in LIBRARY_TABLE_SOURCES.items():
     for _file, _tables in _files.items():
         for _name, _digest in _tables.items():
-            LIBRARY_TABLES.setdefault(_digest, {})[_repository] = f'{_file} at {_revision}, {_name}'
+            _places = LIBRARY_TABLES.setdefault(_digest, {})
+            _place = f'{_file} at {_revision}, {_name}'
+            _places[_repository] = f'{_places[_repository]}; {_place}' if _repository in _places else _place
 C_COMMENT = re.compile(r'/\*.*?(?:\*/|\Z)|//[^\n]*', re.S)  # an unclosed one runs to the end, which keeps this linear
 TABLE_START = re.compile(r'=\s*\{')
 OPEN_BRACE = re.compile(r'\{')
