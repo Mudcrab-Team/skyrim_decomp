@@ -7,8 +7,7 @@
 // MemoryManager, MemoryManager::Allocate, MemoryManager::EnsureInit, ExtraDataList::SetOwnerForm, SeenData, IntSeenData, IntSeenData::IntSeenData: CRASHLOGGER_PDB(59818@2026.10.24)
 // BGSLoadGameBuffer::ReadFormID: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // BSFixedString::Set: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
-// BGSLoadGameBuffer, buffer, bufferPosition: CRASHLOGGER_PDB(59818@2026.10.24)
-// unk10, unk18, unk1C, unk20: GUESS(low)
+// BGSLoadGameBuffer, buffer, unk10, unk18, unk1C, unk20, bufferPosition: CRASHLOGGER_PDB(59818@2026.10.24)
 // unk00, unk2A, unk30, unk34, unk44, nextSection, seenBits, sectionX, sectionY: GUESS(low)
 // a_bit, a_endian, a_flags, a_formID, a_out, a_state, a_x, a_y: GUESS(low)
 // AutoMemContext: from bscore/AutoMemContext.h, labelled there
