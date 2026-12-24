@@ -56,31 +56,40 @@ def hand_written(image, symbols):
                    and image.is_virtual_table(entry['rva'])})
 
 
-# What may stand between an operator and the table's name: a qualifier, a bracket, `&` or a cast.
-WRAPPING = re.compile(r'(?:(?:\b\w+)?\s*::|(?<!&)&|\w+_cast\s*<[^;<>]*>|\([\w:\s*]+\)|\()\s*$')
-DECLARATION = re.compile(r'\s*(?!return\b)\w[\w\s:*&<>,]*[\w*&>]\s*')
+# What may stand between an operator and the table's name: a qualifier, `&`, a cast or a bracket.
+WRAPPING = re.compile(r'(?:(?P<scope>(?:\b\w+\s*(?:<[^;<>]*>)?)?\s*::)|(?P<address>(?<!&)&)|(?P<cast>\w+_cast\s*<[^;()]*>|'
+                      r'\([\w:\s*]+\))|(?P<bracket>\())\s*$')
+ASSIGNMENT = re.compile(r'(?<![=!<>+\-*/|&^%])=\s*$')
+NO_CALL = {'if', 'while', 'for', 'switch', 'return', 'sizeof', 'decltype', 'alignof', 'alignas', 'noexcept', 'typeid',
+           'static_assert', 'defined'}
 
 
 def stores(name, code):
-    """How often `code` (comments and literals blanked) uses the table `name` as a value to store.
+    """How often `code` (comments and literals blanked) stores the table `name` or hands it to a call.
 
-    Not counted: a declaration, a comparison, a read of one slot, and a member that has the same name."""
+    Only forms known to do so count, because a contributor cannot override the finding: `x = name`, `field(name)`,
+    `field{name}` and a further argument, each also with a cast, a qualifier or `&name[0]`. The Reviewer judges the
+    rest."""
     count = 0
     for m in re.finditer(rf'\b{re.escape(name)}\b', code):
         before, after = code[max(0, m.start() - 400):m.start()], code[m.end():m.end() + 200].lstrip()
-        statement = re.split(r'[;{}]|\b(?:public|private|protected)\s*:', before)[-1]
-        if DECLARATION.fullmatch(statement) and re.match(r'[;,\[]', after) or re.search(r'(?:\.|->)\s*$', before):
-            continue
-        address = False
+        address = opened = False
         while wrapped := WRAPPING.search(before):
-            address = address or wrapped[0].startswith('&')
+            address = address or wrapped['address'] is not None
+            opened = wrapped['bracket'] is not None or opened and wrapped['cast'] is None
             before = before[:wrapped.start()]
+        before = before.rstrip()
         slot = re.match(r'\[[^\]]*\]\s*', after)
-        if slot and not address or before.rstrip().endswith(('==', '!=')):
+        after = after[slot.end():] if slot else after
+        if slot and not address or re.match(r'[)\s]*[=!]=', after):
             continue
-        if re.match(r'[)\s]*[=!]=', after[slot.end() if slot else 0:]):
-            continue
-        count += 1
+        word = re.search(r'(\w+)$', before)
+        statement = re.split(r'[;{}]', before)[-1]
+        if (ASSIGNMENT.search(before) or opened and word and word[1] not in NO_CALL
+                or before.endswith('{') and after.startswith(('}', ','))
+                or before.endswith(',') and after.startswith((')', '}', ',')) and not re.search(r'\bextern\b', statement)
+                or before.endswith(('?', ':')) and re.search(r'(?<![=!<>])=(?!=)', statement)):
+            count += 1
     return count
 
 

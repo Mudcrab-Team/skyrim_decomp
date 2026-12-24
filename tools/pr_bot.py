@@ -58,6 +58,7 @@ from concurrent.futures import ThreadPoolExecutor
 import contextlib
 import copy
 import datetime
+import functools
 import hashlib
 import json
 import os
@@ -3071,7 +3072,6 @@ class Bot:
                             max_pr_files=os.environ.get('SR_MAX_PR_FILES', ''), hash_wait=1800, max_functions=MAX_FUNCTIONS),
                        **(config or {})}
         self.tree = self.work / 'tree'
-        self.base_texts = {}
         self.main_watch = MainWatch(self.fetch_main_red)
         self.clock = time.time
         self.progress_by_tag = {}  # tag -> Progress of the PR head being worked, shared by every slot
@@ -6689,9 +6689,9 @@ class Bot:
         print(f'{stamp()} precheck: hand-written virtual tables not checked: {why}', file=sys.stderr, flush=True)
         return None
 
-    def hand_vtables(self, image, closure, reports, base, files):
-        """Finding lines for the virtual tables the PR's `files` set up by hand in one unit, from the symbols its
-        compares verified. Files the PR leaves alone are not read: what main holds is not the PR's."""
+    def hand_vtables(self, image, closure, reports, sides):
+        """Finding lines for the virtual tables the PR sets up by hand in one unit, from the symbols its compares verified.
+        `sides()` gives the texts of the PR's files now and at the base."""
         names = set()
         for task in {Path(report).parents[3] for report in reports if report}:
             try:
@@ -6699,20 +6699,22 @@ class Bot:
             except (OSError, ValueError, KeyError, struct.error) as exc:
                 print(f'{stamp()} precheck: hand-written virtual tables not checked for {task.name}: its symbols.json '
                       f'cannot be read ({type(exc).__name__})', file=sys.stderr, flush=True)
-        present = [f['filename'] for f in files if f.get('status') != 'removed' and f['filename'].startswith('reconstruction/')]
-        if not names or not set(present) & set(closure):
-            return []
-        texts = {name: (self.tree / name).read_text(errors='replace') for name in present}
+        return vtable_check.findings(sorted(names), closure, *sides()) if names else []
+
+    def pr_sides(self, files, base):
+        """({file: text} now, {file: text} at the base) of the source files the PR touches. Files it leaves alone are
+        not read, because what main holds is not the PR's; a renamed file has its new name on both sides."""
+        files = [f for f in files if f['filename'].startswith('reconstruction/')]
+        now = {f['filename']: (self.tree / f['filename']).read_text(errors='replace')
+               for f in files if f.get('status') != 'removed'}
         old = {f['filename']: self.base_text(base, f.get('previous_filename') or f['filename'])
                for f in files if f.get('status') != 'added'} if base else {}
-        return vtable_check.findings(sorted(names), closure, texts, {n: text for n, text in old.items() if text is not None})
+        return now, {name: text for name, text in old.items() if text is not None}
 
     def base_text(self, base, name):
-        """`name` as the commit `base` has it, or None; read once per run of the bot."""
-        if (base, name) not in self.base_texts:
-            shown = self.run(['git', 'show', f'{base}:{name}'], check=False)
-            self.base_texts[base, name] = None if shown.returncode else shown.stdout.decode(errors='replace')
-        return self.base_texts[base, name]
+        """`name` as the commit `base` has it, or None."""
+        shown = self.run(['git', 'show', f'{base}:{name}'], check=False)
+        return None if shown.returncode else shown.stdout.decode(errors='replace')
 
     def precheck(self, tag, files, units, functions, host1, host2, state, unchanged=frozenset()):
         """{rva: [line]} for functions that passed both hosts but that a program can refuse before a review.
@@ -6745,14 +6747,14 @@ class Bot:
         findings += origin_lines
         evidence = self.review_evidence(tag, sorted(passed), host1, host2, state)
         out, bot_side, image = {}, [], self.vtable_image()
+        sides = functools.cache(lambda: self.pr_sides(files, state.get('base_sha')))
         for cpp, rvas in sorted(units.items()):
             closure = include_closure(tree, cpp)
             digest = tu_digest(tree, closure)
             stem = cpp.rsplit('.', 1)[0]
             unit_lines = [line for file, line in findings if file in closure or file.rsplit('.', 1)[0] == stem]
             if image is not None:
-                unit_lines += self.hand_vtables(image, closure, [evidence[r]['report'] for r in rvas if r in evidence],
-                                                state.get('base_sha'), files)
+                unit_lines += self.hand_vtables(image, closure, [evidence[r]['report'] for r in rvas if r in evidence], sides)
             for rva in rvas:
                 if rva not in passed:
                     continue

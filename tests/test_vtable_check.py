@@ -88,7 +88,9 @@ class FindingTests(unittest.TestCase):
                      'B::B() : table{g_operations} {}', 'b->table = B::g_operations;',
                      'b->table = &B::g_operations[0];', 'b->table = &::g_operations[0];', 'b->table = &(g_operations[0]);',
                      'b->table = (void**)&B::g_operations[0];', 'b->table =\n    g_operations;', 'store(b, g_operations);',
-                     'if (b->table == 0) b->table = g_operations;', 'return g_operations;'):
+                     'b->table = &ns::B<int>::g_operations;', 'Table t{ 0, &g_operations[0], 1 };',
+                     'b->table = derived ? g_operations : other;', '#include <x>\n\nvoid f(B* b) { b->table = g_operations; }',
+                     'if (b->table == 0) b->table = g_operations;'):
             with self.subTest(line=line):
                 self.assertEqual(self.count(line), 1)
 
@@ -101,7 +103,13 @@ class FindingTests(unittest.TestCase):
                      'if (b->table == reinterpret_cast<const void*>(g_operations)) f();',
                      'if (&g_operations[0] == b->table) f();', 'struct B { static const Table g_operations; };',
                      'struct B { public: static const Table g_operations; };',
-                     'extern "C" { const void* const g_operations[]; }'):
+                     'extern "C" { const void* const g_operations[]; }',
+                     '#include <cstdint>\n\nextern char g_operations;', '#pragma once\nextern char g_operations;',
+                     'extern "C" char g_operations;', 'extern "C" { extern char g_operations; }',
+                     'extern alignas(8) char g_operations;', '__declspec(align(8)) extern char g_operations;',
+                     'extern Table other, g_operations, last;', 'using n::g_operations;', 'n = sizeof(g_operations);',
+                     'decltype(g_operations) copy;', 'if (g_operations) f();', 'return g_operations;',
+                     'if (*b == reinterpret_cast<A<int>*>(&g_operations)) f();', 'x = b->table == g_operations;'):
             with self.subTest(line=line):
                 self.assertEqual(self.count(line), 0)
 
@@ -145,7 +153,8 @@ class BotTests(Tree):
     def lines(self, files=None):
         report = self.task / 'attempts/001/0x10/report.json'
         files = files or [{'filename': name, 'status': 'added'} for name in UNIT]
-        return self.bot.hand_vtables(vtable_check.Image(image_bytes()), UNIT, [report, None], 'abc', files)
+        return self.bot.hand_vtables(vtable_check.Image(image_bytes()), UNIT, [report, None],
+                                     lambda: self.bot.pr_sides(files, 'abc'))
 
     def test_a_table_the_pr_sets_up_by_hand_is_a_finding_whatever_its_name(self):
         lines = self.lines()
