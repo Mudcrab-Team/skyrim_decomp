@@ -701,6 +701,7 @@ void D3DX_BC7::OptimizeOne(const EncodeParams* pEP, const LDRColorA aColors[], s
         std::uint8_t& copt_a = opt.A[ch];
         std::uint8_t& copt_b = opt.B[ch];
         std::uint8_t& cnew_a = new_a.A[ch];
+        // NOTE: original binds cnew_b to new_a.B, not new_b.B, so the end point of the B trial is not what is copied below.
         std::uint8_t& cnew_b = new_a.B[ch];
 
         if(fErr0 < fErr1)

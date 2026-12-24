@@ -7,7 +7,7 @@
 // DirectX, _Capture, pContext, pSource, metadata, result: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT)
 // ID3D11Resource, ID3D11DeviceContext, D3D11_MAPPED_SUBRESOURCE: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Map, Unmap, a_resource, a_mapType, a_mapFlags, a_mappedResource: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// pData, RowPitch, DepthPitch, MipSlice, ArraySlice, MipLevels: OBSERVED; Windows SDK names, members of D3D11_MAPPED_SUBRESOURCE and parameters of D3D11CalcSubresource
+// pData, RowPitch, DepthPitch, MipSlice, ArraySlice, MipLevels: GUESS(low) STANDIN; Windows SDK names of D3D11_MAPPED_SUBRESOURCE and D3D11CalcSubresource
 // D3D11_MAP_READ, D3D11CalcSubresource: Windows API names; the one-line body is the documented formula, written by hand
 // UnknownSlot0, UnknownSlot1, UnknownSlot2, UnknownSlot3, UnknownSlot4, UnknownSlot5, UnknownSlot6, UnknownSlot7, UnknownSlot8, UnknownSlot9, UnknownSlot10, UnknownSlot11, UnknownSlot12, UnknownSlot13, a_subresource: GUESS(low); as main's bsshader/Renderer_100c560.h has them
 // depth, dindex, dptr, h, height, hr, img, item, level, lines, mapped, msize, pslice, slice, sptr: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT); locals and parameters as upstream names them

@@ -304,7 +304,7 @@ private:
 };
 static_assert(sizeof(ScratchImage) == 0x58, "ScratchImage size");
 
-// A block of memory that frees itself; main's Function10206d0 asks for it with an alignment of 16.
+// A block of memory that frees itself, aligned to 16 bytes as the library's Blob is; main's Function10206d0 gets it.
 class Blob
 {
 public:
