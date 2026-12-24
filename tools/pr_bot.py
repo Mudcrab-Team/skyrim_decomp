@@ -2666,7 +2666,7 @@ STEP_NAMES = {'prepare': 'preparing the PR', 'lane': 'checking a PR that needs n
               'land-records': 'writing the result: adding the records',
               'land-push': 'writing the result: pushing to main',
               'comment': 'writing the result: posting the comment',
-              # Work outside a PR's own steps that makes merges wait.
+              # Work that no merge can run beside.
               'hold-rows': 'keeping merges waiting: publishing target rows',
               'hold-retry': 'keeping merges waiting: writing a late record',
               'hold-rendering': 'keeping merges waiting: updating the rendering page'}
@@ -3237,8 +3237,9 @@ class Bot:
         return getattr(self, 'progress_by_tag', {}).get(tag)
 
     def step(self, number, head, stage):
-        """Show and time `stage`, a step without a count, as what this PR is doing now."""
-        if (progress := self.progress_of(f'{number}-{head[:8]}')) is not None:
+        """Show and time `stage`, a step without a count, as what this PR is doing now. A PR that showed no step so far
+        (a notes PR, for one) still shows none: it would get a status comment for it."""
+        if (progress := self.progress_of(f'{number}-{head[:8]}')) is not None and progress.entry is not None:
             progress.begin(stage, 1)
 
     @contextlib.contextmanager
@@ -3253,7 +3254,7 @@ class Bot:
 
     @contextlib.contextmanager
     def holding(self, step):
-        """A turn at main for work that is no PR's landing; the time merges had to wait for it is counted as `step`."""
+        """A turn at main for work that is no PR's landing. All of it is counted as `step`, whether or not a merge waits."""
         with self.land_lock:
             began = time.monotonic()
             try:

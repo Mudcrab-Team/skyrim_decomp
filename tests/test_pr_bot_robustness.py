@@ -1546,24 +1546,25 @@ class PoolTests(WorkDir):
         meter = pr_bot.bot_status.WorkMeter(pr_bot.STEP_NAMES)
         progress = pr_bot.Progress(self.work, 7, head, say=lambda _line: None, meter=meter)
         bot.progress_by_tag = {f'7-{head[:8]}': progress}
-        started, stages = threading.Event(), []
+        bot.step(7, head, 'land-wait')
+        self.assertIsNone(progress.entry)  # a PR that showed no step so far gets none
+        progress.begin('finish', 1)
+        stages = []
 
         def land():
-            started.set()
             with bot.landing(7, head):
                 stages.append(progress.entry['stage'])
         with mock.patch.object(pr_bot, 'WORK', meter):
             with bot.holding('hold-rows'):
                 thread = threading.Thread(target=land)
                 thread.start()
-                self.assertTrue(started.wait(5))
-                time.sleep(0.2)
-                self.assertEqual(progress.entry['stage'], 'land-wait')
+                deadline = time.monotonic() + 10
+                while progress.entry['stage'] != 'land-wait' and time.monotonic() < deadline:
+                    time.sleep(0.01)
+                self.assertEqual((progress.entry['stage'], stages), ('land-wait', []))
             thread.join(timeout=5)
         self.assertEqual((stages, progress.entry['stage']), (['land-merge'], 'finish'))
-        took = {step: seconds for _, step, seconds in meter.steps}
-        self.assertEqual(set(took), {'hold-rows', 'land-wait', 'land-merge'})
-        self.assertGreater(min(took['hold-rows'], took['land-wait']), 0.1)
+        self.assertEqual({step for _, step, _ in meter.steps}, {'finish', 'hold-rows', 'land-wait', 'land-merge'})
         with self.assertRaises(ValueError), mock.patch.object(pr_bot, 'WORK', meter), bot.holding('hold-retry'):
             raise ValueError
         self.assertFalse(bot.land_lock.locked())

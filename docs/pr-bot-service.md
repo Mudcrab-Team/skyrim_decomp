@@ -212,7 +212,7 @@ Once an hour the comment also says where the last hour went: how often each step
 and their step, the number and length of the AI review calls, and the machine's load and free memory. "Writing the
 result" is split into its parts: the wait for the PR's turn to merge, building the commit for main, adding the records,
 pushing, and the comment. "Building the commit again" counts the pushes that lost a race to another one, and "keeping
-merges waiting" is other work of the bot that held the turn. The comment's edit
+merges waiting" is the time other work of the bot had the turn, whether or not a merge was waiting. The comment's edit
 history keeps the earlier hours, so a slow bot can be looked into without its log. A restart takes a last summary, which
 stays up until the next one is due an hour later. On a PR, the bot's status comment
 says which step it is on and for how long. The line appears after a minute of work, is renewed about every 10 minutes and
