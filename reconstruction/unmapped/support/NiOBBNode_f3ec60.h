@@ -3,7 +3,7 @@
 // Code origin: original, from the pinned image listing.
 // Adapted bodies: none.
 // NiOBBNode: STANDIN EXE_RTTI; partial view: it has the members and the slots that main's partial views of the class (gamebryo/nimain/NiOBBNode_f409d0.h, NiOBBRoot_f26210.h, NiOBBRoot_f261c0.h) lack
-// NiOBBNode::TestCollision, NiOBBNode::TestNodes, NiOBBNode::Unk04, NiOBBNode::IsLeaf, NiOBBNode::TestObjects, NiOBBNode::bounds, NiOBBNode::firstChild, NiOBBNode::secondChild, NiOBBNode::stamp: GUESS(low); the slot names are those of main's views, the others are chosen here
+// NiOBBNode::TestCollision, NiOBBNode::TestNodes, NiOBBNode::Unk04, NiOBBNode::IsLeaf, NiOBBNode::TestObjects, NiOBBNode::bounds, NiOBBNode::firstChild, NiOBBNode::secondChild, NiOBBNode::stamp: GUESS(low); the slot names repeat what main's views guess, the others are chosen here
 // BoundsNode, BoundsNode::Functionf4a610, BoundsNode::Functionf4a850, BoundsNode::unk00: GUESS(low)
 // NiAVObject, NiTransform, world: from gamebryo/nimain/NiAVObject_ee0fb0.h, labelled there
 // a_world, a_other, a_object, a_otherObject, a_depth, a_otherDepth, a_stamp, a_otherStamp, a_data, a_otherData, a_results, depth, otherDepth, result: GUESS(low)

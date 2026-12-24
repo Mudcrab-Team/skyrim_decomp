@@ -1,4 +1,4 @@
-// Source exposure: mixed (CrashLogger PDB names; names from momusdigital/f4_decomp@ac7151ed, a sibling decompilation; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; names from momusdigital/f4_decomp@ac7151ed, a sibling decompilation; bscore/BSTSmallArray_19aa30.h, labelled there; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // Actor, HasSpellVisitor: EXE_RTTI
@@ -7,6 +7,7 @@
 // SpellVisitor::Visit: GUESS(low); names not taken from a source; it returns an int: VisitSpells (0x6d7560) goes on while the result is 1
 // Actor::pCurrentProcess, Actor::AddedSpellsA, Actor::pRace: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the members VisitSpells reads
 // Actor::pActorBase: GUESS(low)
+// BSTSmallArray: from bscore/BSTSmallArray_19aa30.h, labelled there
 #pragma once
 
 #include <cstddef>

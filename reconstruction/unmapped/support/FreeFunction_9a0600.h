@@ -28,13 +28,14 @@ struct BGSTerrainChunk_9a0600
     static void AttachWater(bool a_attach);  // callee at 0x5115e0, not reconstructed here
 };
 
-// The object the global points to, the image space manager. Its effects and its setter are those of the merged Unk14eeb00.
+// The object the global points to; guess: the image space manager. Guess: it derives from the merged Unk14eeb00, whose
+// effects and setter are the members that the code here uses on it.
 struct Global333d40a0 : public Unk14eeb00
 {
     void ResetToBaseData();  // callee at 0x14eec10, not reconstructed here
 };
 
-// The object that holds the weather the sky goes back to.
+// Guess: the object that holds the weather the sky goes back to.
 struct WeatherWatcher21a36f0
 {
     std::uint8_t unk00[0x48];     // 00

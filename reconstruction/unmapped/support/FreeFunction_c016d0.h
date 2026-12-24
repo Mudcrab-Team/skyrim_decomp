@@ -2,7 +2,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Functionc016d0, ClassFlagMap_c016d0, g_text_19e4460, a_class, a_map, key, flags, member, memberClass: GUESS(low)
-// kDoneFlag_c016d0, kMemberIndex_c016d0, kNewSubtype_c016d0, kSubtypeIndex_c016d0: GUESS(low)
+// kDoneFlag_c016d0, kMemberIndex_c016d0, kNewSubtype_c016d0: GUESS(low)
+// kSubtypeIndex_c016d0: CRASHLOGGER_PDB(59818@2026.10.24); the place of "subtype" among the fields of hkClassMember (the name of the constant is ours)
 // hkStrCmp, a_lhs, a_rhs: STANDIN GUESS(low); declared as in bshavok/hkClass_ab1720.h, which cannot be included here: it has its own hkClass
 // hkMapBase, hkMapOperations, getWithDefault, insert, hkContainerHeapAllocator, getAllocator, Unkab16c0, Functionab16c0, ClassSlot_325b2a0: from the four headers of main that are included below, labelled there
 // hkClass: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); partial view of hkClass (bshavok/hkClass_ab19d0.h and bshavok/hkClass_ab1b80.h): the methods used
