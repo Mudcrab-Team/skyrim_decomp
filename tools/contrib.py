@@ -4629,6 +4629,18 @@ def submit_preflight(ctx, push, internal=False):
                 blockers=blockers, actions=actions)
 
 
+def count_trivial_origin(origin):
+    """The origin findings with the trivial ones (one-statement accessors) as one line of counts per source."""
+    trivial = [x for x in origin if '(trivial, same as community' in x]
+    if not trivial:
+        return origin
+    sources = Counter(x.partition(' ~ ')[2].partition(' ')[0] for x in trivial)
+    return [x for x in origin if x not in set(trivial)] + [
+        f'{len(trivial)} trivial bodies, same as community, not listed because the description would be too long '
+        f'(`python tools/check_origin.py <unit files>` lists them): '
+        + ', '.join(f'{source} {n}' for source, n in sources.most_common())]
+
+
 def pr_body(ctx, task, summary, args, labels, origin, claim_numbers=()):
     template = (ctx.repo / '.github/PULL_REQUEST_TEMPLATE/function.md').read_text()
     summaries = summary if isinstance(summary, list) else [summary]
@@ -4686,6 +4698,9 @@ def pr_body(ctx, task, summary, args, labels, origin, claim_numbers=()):
         # GitHub refuses a description over 65,536 characters; a bulk PR keeps the counts and the holds list.
         return pr_body(ctx, task, summary, argparse.Namespace(**dict(vars(args), compact_body=True)), labels, origin,
                        claim_numbers)
+    if len(template) >= batch_claims.BODY_LIMIT and count_trivial_origin(origin) != origin:
+        # The bot runs the origin check itself; a trivial body needs no declaration, so its line is the first to go.
+        return pr_body(ctx, task, summary, args, labels, count_trivial_origin(origin), claim_numbers)
     return template
 
 
