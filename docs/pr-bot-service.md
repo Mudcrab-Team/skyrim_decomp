@@ -32,6 +32,14 @@ A bot on a machine with fewer than 8 logical cores leaves a PR that changes more
 later. To choose the number yourself, set `SR_MAX_PR_FILES = "500"` in the service's `[extra_env]`; `"0"` means no
 limit, and anything that is not a number is ignored.
 
+A bot works on up to three PRs at a time. The third starts only while the machine has room: at most twice as much load as
+it has cores, or on Windows, which has no load average, at most 90% of all cores in use since the last look.
+
+The bot commits match records, so Git needs a name and an email for the account that runs it. Set them with `git config --global`
+(the bot commits in clones, which do not get the checkout's own setting),
+or as `GIT_AUTHOR_NAME`, `GIT_AUTHOR_EMAIL`, `GIT_COMMITTER_NAME` and `GIT_COMMITTER_EMAIL` in `[extra_env]`. They are public in
+every commit; GitHub's no-reply address works. `check` reports it when they are missing.
+
 ## Windows
 
 Run in PowerShell. The Python commands work with the standard Python launcher.
@@ -152,6 +160,10 @@ replayed again until `origin/main` moves, except that a head whose replay skippe
 after 10 minutes. The log says `auto-deploy: pinned ...`, `a new revision is pinned`
 and, after the restart, `running revision ...`; the time between the first and the last is the deploy latency.
 
+A new revision checks an unchanged PR head again only when the last answer to it is at least 12 hours old
+(`RECHECK_ANSWERED`), so that a fix to the bot can free a PR it refused wrongly without every update claiming every
+answered PR. A head that ended on a fault of the bot itself is run again at once, and a push always is.
+
 If a PR is still running after the drain timeout, the bot forces the exit. The default is one hour: until the exit
 no new PR is taken, and a PR that is cut off only repeats the step it was on. A merge under way is not cut, up to the
 longest single stage plus 900 seconds (about 12 hours). `pr_bot.py --poll --drain-timeout SECONDS`
@@ -172,6 +184,11 @@ The bot also logs `gh calls in N min: ...` every ten minutes: GitHub calls by ki
 cause. A failed call is classified from its own message (rate limit, secondary limit, 5xx, network, timeout, auth,
 client error) and the shared backoff follows the cause: seconds for a blip, minutes for an abuse limit, the reset
 time for an exhausted quota. A held self-review is looked at again only when its PR changes.
+
+When Claude reports a used-up usage limit with a reset time, reviews stop until a minute after that time (at most 6
+hours, then Claude is asked again). A PR that waits for a review is not tried before then, or for 2 hours if that is
+sooner; with Codex as the first reviewer it waits for whichever is back first. Any other account failure pauses reviews
+for 30 minutes.
 
 ### Your own PRs
 
