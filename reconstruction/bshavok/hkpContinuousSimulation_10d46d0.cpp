@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names; CommonLibSSE-NG declarations through hkbAnimationBindingWithTriggers_af9940.h).
+// Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names; CommonLibSSE-NG declarations through hkbAnimationBindingWithTriggers_af9940.h; the sibling decompilations (a resemblance only) and sibling-build symbol names through hkArray_b7afa0.h).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-root-includes.json
@@ -7,22 +7,14 @@
 // Adapted bodies: none
 #include "hkpContinuousSimulation_10d46d0.h"
 
-// Copies one object of Bytes bytes, eight at a time.
-template <std::int32_t Bytes>
-static inline void CopyWords(void* a_to, const void* a_from)
-{
-    for (std::int32_t i = 0; i < Bytes / 8; ++i) {
-        static_cast<std::uint64_t*>(a_to)[i] = static_cast<const std::uint64_t*>(a_from)[i];
-    }
-}
+#include "bshavok/hkArray_b7afa0.h"
 
-// Removes one element; the last one takes its place.
-template <class T>
-static inline void RemoveAt(hkArray<T>& a_array, std::int32_t a_index)
+// Shortens the array by one event; unless the last one was meant, it moves into the freed place, eight bytes at a time.
+static inline void RemoveEvent(hkArray<hkpToiEvent>& a_events, std::int32_t a_index)
 {
-    --a_array._size;
-    if (a_array._size != a_index) {
-        CopyWords<sizeof(T)>(&a_array._data[a_index], &a_array._data[a_array._size]);
+    --a_events._size;
+    if (a_events._size != a_index) {
+        CopyElements(reinterpret_cast<std::uint64_t*>(&a_events._data[a_index]), reinterpret_cast<const std::uint64_t*>(&a_events._data[a_events._size]), sizeof(hkpToiEvent) / sizeof(std::uint64_t));
     }
 }
 
@@ -31,7 +23,7 @@ void hkpContinuousSimulation::Unk_0E(const hkpAgentNnEntry* a_entry)
 {
     for (std::int32_t i = toiEvents._size - 1; i >= 0; --i) {
         if (toiEvents._data[i].contactMgr == a_entry->m_contactMgr_8) {
-            RemoveAt(toiEvents, i);
+            RemoveEvent(toiEvents, i);
         }
     }
 }

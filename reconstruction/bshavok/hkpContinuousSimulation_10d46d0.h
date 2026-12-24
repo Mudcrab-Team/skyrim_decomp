@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpContinuousSimulation: EXE_RTTI
 // hkpAgentNnEntry, m_contactMgr_8, hkpContactMgr: CRASHLOGGER_PDB(59818@2026.10.24)
-// hkpToiEvent, unk00, contactMgr, unk28, a_entry, toiEvents, i, CopyWords, Bytes, a_to, a_from, RemoveAt, a_array, a_index: GUESS(low)
+// hkpToiEvent, unk00, contactMgr, unk28, a_entry, toiEvents, i, RemoveEvent, a_events, a_index: GUESS(low)
 // Unk_01, Unk_02, Unk_03, Unk_04, Unk_05, Unk_06, Unk_07, Unk_08, Unk_09, Unk_0A, Unk_0B, Unk_0C, Unk_0D, Unk_0E: GUESS(low); the slots by number
 #pragma once
 

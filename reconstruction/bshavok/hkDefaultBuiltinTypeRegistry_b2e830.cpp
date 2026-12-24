@@ -7,10 +7,12 @@
 // Adapted bodies: none
 #include "hkDefaultBuiltinTypeRegistry_b2e830.h"
 
-// Makes a registry when all three lists of built-in types are linked in.
+#include "bshavok/hkRefVariant_bfab20.h"
+
+// Makes a registry when the object that finds the class of a variant and two more pointers are set, and none otherwise.
 hkDefaultBuiltinTypeRegistry* hkDefaultBuiltinTypeRegistry::Create()
 {
-    if (!g_builtinTypes3270910 || !g_builtinTypes3270918 || !g_builtinTypes3270908) {
+    if (!g_hkRefVariantDispatch || !g_unk3270918 || !g_unk3270908) {
         return nullptr;
     }
     auto* registry = new hkDefaultBuiltinTypeRegistry;

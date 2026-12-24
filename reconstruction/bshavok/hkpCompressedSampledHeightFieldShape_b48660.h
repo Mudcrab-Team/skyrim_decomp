@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpCompressedSampledHeightFieldShape, hkpSampledHeightFieldShape: EXE_RTTI; the slots that its bases declare are left to them
 // hkpSampledHeightFieldShape::hkpSampledHeightFieldShape: CRASHLOGGER_PDB(59818@2026.10.24)
-// hkpSampledHeightFieldBaseCinfo, a_cinfo, a_type, a_samples, a_offset, a_scale, unk20, samples, unk80, offset, scale, AssignArray, CopyElements, a_to, a_from, a_count, i, capacity, bytes: GUESS(low)
+// hkpSampledHeightFieldBaseCinfo, a_cinfo, a_type, a_samples, a_offset, a_scale, unk20, samples, unk80, offset, scale, kCompressedField, AssignArray, a_to, a_from, capacity, bytes: GUESS(low)
 // hkArray::operator=: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); declared there force-inline and without a body, AssignArray stands for it
 #pragma once
 
@@ -28,6 +28,9 @@ static_assert(sizeof(hkpSampledHeightFieldShape) == 0x70, "hkpSampledHeightField
 class hkpCompressedSampledHeightFieldShape : public hkpSampledHeightFieldShape
 {
 public:
+    // What this class passes on as the kind of its height field.
+    static constexpr std::uint32_t kCompressedField = 1;
+
     hkpCompressedSampledHeightFieldShape(const hkpSampledHeightFieldBaseCinfo& a_cinfo, const hkArray<std::uint16_t>& a_samples, float a_offset, float a_scale);
     ~hkpCompressedSampledHeightFieldShape() override;
 

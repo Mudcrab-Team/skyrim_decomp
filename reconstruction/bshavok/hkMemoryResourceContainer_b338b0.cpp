@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations).
+// Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names; CommonLibSSE-NG declarations; the sibling decompilations (a resemblance only) and sibling-build symbol names through hkArray_b7afa0.h).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-root-includes.json
@@ -9,6 +9,7 @@
 // Adapted bodies: none
 #include "hkMemoryResourceContainer_b338b0.h"
 
+#include "bshavok/hkArray_b7afa0.h"
 #include "bshavok/hkClass_ab1720.h"
 
 // The object that the pointer holds.
@@ -41,23 +42,10 @@ static inline void Release(hkRefPtr<T>& a_pointer)
     a_pointer._ptr = nullptr;
 }
 
-// Copies a_count words of eight bytes.
-static inline void CopyWords(void* a_to, const void* a_from, std::int32_t a_count)
+// The text without the ownership bit.
+static inline const char* GetString(const hkStringPtr& a_string)
 {
-    for (std::int32_t i = 0; i < a_count; ++i) {
-        static_cast<std::uint64_t*>(a_to)[i] = static_cast<const std::uint64_t*>(a_from)[i];
-    }
-}
-
-// Releases one element and takes it out; the last one takes its place.
-template <class T>
-static inline void RemoveAt(hkArray<hkRefPtr<T>>& a_array, std::int32_t a_index)
-{
-    Release(a_array._data[a_index]);
-    --a_array._size;
-    if (a_array._size != a_index) {
-        CopyWords(&a_array._data[a_index], &a_array._data[a_array._size], sizeof(hkRefPtr<T>) / 8);
-    }
+    return reinterpret_cast<const char*>(a_string.stringAndFlag & ~static_cast<std::uintptr_t>(1));
 }
 
 // Takes a nested container out of this one.
@@ -71,6 +59,7 @@ void hkMemoryResourceContainer::Unk_0B(hkResourceContainer* a_container)
         a_container->RemoveReference();
     }
     if (index > -1) {
+        Release(containers._data[index]);
         RemoveAt(containers, index);
     }
 }
@@ -79,11 +68,13 @@ void hkMemoryResourceContainer::Unk_0B(hkResourceContainer* a_container)
 hkResourceContainer* hkMemoryResourceContainer::Unk_0D(const char* a_name, hkResourceContainer* a_previous)
 {
     std::int32_t i = 0;
+    // Steps past a_previous: i ends one after it, or at the end when it is not there.
     while (a_previous && i < containers._size && Get(containers._data[i++]) != a_previous) {
+        continue;
     }
     for (; i < containers._size; ++i) {
         hkMemoryResourceContainer* container = Get(containers._data[i]);
-        if (!a_name || hkStrCmp(a_name, reinterpret_cast<const char*>(container->name & ~static_cast<std::uintptr_t>(1))) == 0) {
+        if (!a_name || hkStrCmp(a_name, GetString(container->name)) == 0) {
             return container;
         }
     }

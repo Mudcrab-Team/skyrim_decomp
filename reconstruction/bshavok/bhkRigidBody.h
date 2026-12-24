@@ -53,6 +53,7 @@
 #include "../gamebryo/nimain/NiObject.h"
 #include "../leaves/VectorTransforms.h"
 #include "../unmapped/support/NiPointer.h"
+#include "hkAabb.h"
 #include "hkContainerHeapAllocator.h"
 #include "hkArray.h"
 #include "hkVector4.h"
@@ -84,13 +85,6 @@ struct hkTransform : TransformData::Frame
 {
 };
 static_assert(sizeof(hkTransform) == 0x40, "hkTransform size");
-
-struct hkAabb
-{
-    __m128 min;  // 00
-    __m128 max;  // 10
-};
-static_assert(sizeof(hkAabb) == 0x20, "hkAabb size");
 
 class hkpShape : public hkReferencedObject
 {
