@@ -31,8 +31,9 @@ extern const wchar_t jsoncppSourceFile[];
 // The stream that builds the text of a failed assert.
 typedef std::ostringstream FailMessageStream;
 
-// noreturn: our addition. The body of this function (0xa8f520, compared in the Value unit) ends in abort() and never returns.
-__declspec(noreturn) void throwRuntimeError(std::string const& msg);
+// The library declares this without [[noreturn]]. It is true of this function: its body (0xa8f520, compared in the Value
+// unit of this change) ends in abort().
+[[noreturn]] void throwRuntimeError(std::string const& msg);
 void throwLogicError(std::string const& msg);
 }  // namespace Json
 

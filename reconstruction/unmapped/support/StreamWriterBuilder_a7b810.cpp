@@ -346,7 +346,7 @@ std::ostream& operator<<(std::ostream& sout, Value const& root) {
   return sout;
 }
 
-// Goes to the element before.
+// Goes to the element before. The library's body, which operator-- of the iterators in Value.h calls; not compared.
 // json_valueiterator.inl:34
 inline void ValueIteratorBase::decrement() {
   --current_;
