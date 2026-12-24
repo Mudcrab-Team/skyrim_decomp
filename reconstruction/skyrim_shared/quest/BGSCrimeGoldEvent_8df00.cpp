@@ -7,8 +7,8 @@
 // CI hash: 0x8df00 ??__ERegisterBGSCrimeGoldEvent@@YAXXZ
 // Adapted bodies: none; the registration is in BGSStoryEventAutoRegister.h
 // Shown to exist: the 2013 map lists the global RegisterBGSCrimeGoldEvent, its start-up function and the constructor of
-// BGSStoryEventAutoRegister<BGSCrimeGoldEvent>. In this image the start-up table at 0x17d33b8 points to 0x8df00, and
-// 0x9cfa60 reads the index that the registration stores.
+// BGSStoryEventAutoRegister<BGSCrimeGoldEvent>. In this image the start-up table at 0x17d33b8 points to 0x8df00,
+// and 0x9cfa60 reads the index that the registration stores.
 #include "BGSCrimeGoldEvent_8df00.h"
 
 // Registers the event when the program starts.

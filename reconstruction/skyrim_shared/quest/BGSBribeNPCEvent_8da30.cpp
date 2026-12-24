@@ -7,8 +7,8 @@
 // CI hash: 0x8da30 ??__ERegisterBGSBribeNPCEvent@@YAXXZ
 // Adapted bodies: none; the registration is in BGSStoryEventAutoRegister.h
 // Shown to exist: the 2013 map lists the global RegisterBGSBribeNPCEvent, its start-up function and the constructor of
-// BGSStoryEventAutoRegister<BGSBribeNPCEvent>. In this image the start-up table at 0x17d3338 points to 0x8da30, and
-// 0x9cfa60 reads the index that the registration stores.
+// BGSStoryEventAutoRegister<BGSBribeNPCEvent>. In this image the start-up table at 0x17d3338 points to 0x8da30,
+// and 0x9cfa60 reads the index that the registration stores.
 #include "BGSBribeNPCEvent_8da30.h"
 
 // Registers the event when the program starts.

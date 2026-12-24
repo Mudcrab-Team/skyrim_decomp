@@ -7,8 +7,8 @@
 // CI hash: 0x8f010 ??__ERegisterBGSPlayerGetsFavorEvent@@YAXXZ
 // Adapted bodies: none; the registration is in BGSStoryEventAutoRegister.h
 // Shown to exist: the 2013 map lists the global RegisterBGSPlayerGetsFavorEvent, its start-up function and the constructor of
-// BGSStoryEventAutoRegister<BGSPlayerGetsFavorEvent>. In this image the start-up table at 0x17d3358 points to 0x8f010, and
-// 0x9cfa60 reads the index that the registration stores.
+// BGSStoryEventAutoRegister<BGSPlayerGetsFavorEvent>. In this image the start-up table at 0x17d3358 points to 0x8f010,
+// and 0x9cfa60 reads the index that the registration stores.
 #include "BGSPlayerGetsFavorEvent_8f010.h"
 
 // Registers the event when the program starts.

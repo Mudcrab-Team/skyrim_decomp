@@ -7,8 +7,8 @@
 // CI hash: 0x8eaf0 ??__ERegisterBGSInfectionEvent@@YAXXZ
 // Adapted bodies: none; the registration is in BGSStoryEventAutoRegister.h
 // Shown to exist: the 2013 map lists the global RegisterBGSInfectionEvent, its start-up function and the constructor of
-// BGSStoryEventAutoRegister<BGSInfectionEvent>. In this image the start-up table at 0x17d32b8 points to 0x8eaf0, and
-// 0x9cfa60 reads the index that the registration stores.
+// BGSStoryEventAutoRegister<BGSInfectionEvent>. In this image the start-up table at 0x17d32b8 points to 0x8eaf0,
+// and 0x9cfa60 reads the index that the registration stores.
 #include "BGSInfectionEvent_8eaf0.h"
 
 // Registers the event when the program starts.

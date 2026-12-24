@@ -7,8 +7,8 @@
 // CI hash: 0x8f240 ??__ERegisterBGSStartQuestEvent@@YAXXZ
 // Adapted bodies: none; the registration is in BGSStoryEventAutoRegister.h
 // Shown to exist: the 2013 map lists the global RegisterBGSStartQuestEvent, its start-up function and the constructor of
-// BGSStoryEventAutoRegister<BGSStartQuestEvent>. In this image the start-up table at 0x17d33e8 points to 0x8f240, and
-// 0x3db4f0 reads the index that the registration stores.
+// BGSStoryEventAutoRegister<BGSStartQuestEvent>. In this image the start-up table at 0x17d33e8 points to 0x8f240,
+// and 0x3db4f0 reads the index that the registration stores.
 #include "BGSStartQuestEvent_8f240.h"
 
 // Registers the event when the program starts.

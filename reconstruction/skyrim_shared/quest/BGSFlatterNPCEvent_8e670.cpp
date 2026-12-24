@@ -7,8 +7,8 @@
 // CI hash: 0x8e670 ??__ERegisterBGSFlatterNPCEvent@@YAXXZ
 // Adapted bodies: none; the registration is in BGSStoryEventAutoRegister.h
 // Shown to exist: the 2013 map lists the global RegisterBGSFlatterNPCEvent, its start-up function and the constructor of
-// BGSStoryEventAutoRegister<BGSFlatterNPCEvent>. In this image the start-up table at 0x17d3348 points to 0x8e670, and
-// 0x9cfa60 reads the index that the registration stores.
+// BGSStoryEventAutoRegister<BGSFlatterNPCEvent>. In this image the start-up table at 0x17d3348 points to 0x8e670,
+// and 0x9cfa60 reads the index that the registration stores.
 #include "BGSFlatterNPCEvent_8e670.h"
 
 // Registers the event when the program starts.

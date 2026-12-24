@@ -7,8 +7,8 @@
 // CI hash: 0x8df80 ??__ERegisterBGSCureEvent@@YAXXZ
 // Adapted bodies: none; the registration is in BGSStoryEventAutoRegister.h
 // Shown to exist: the 2013 map lists the global RegisterBGSCureEvent, its start-up function and the constructor of
-// BGSStoryEventAutoRegister<BGSCureEvent>. In this image the start-up table at 0x17d32c8 points to 0x8df80, and
-// 0x9cfa60 reads the index that the registration stores.
+// BGSStoryEventAutoRegister<BGSCureEvent>. In this image the start-up table at 0x17d32c8 points to 0x8df80,
+// and 0x9cfa60 reads the index that the registration stores.
 #include "BGSCureEvent_8df80.h"
 
 // Registers the event when the program starts.
