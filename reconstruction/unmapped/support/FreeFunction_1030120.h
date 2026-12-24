@@ -12,6 +12,7 @@
 // channel, entry, low, place, two: GUESS(low); locals of ours
 // XMVECTOR: Windows API names; like all names here that begin with XM or g_XM it is DirectXMath's, whose headers the unit includes
 // IsSRGB, DXGI_FORMAT: from unmapped/support/ScratchImage.h, labelled there
+// TEX_FILTER_SRGB_IN, TEX_FILTER_SRGB_OUT: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT); declared and labelled in ScratchImage.h
 #pragma once
 
 #include <cstddef>

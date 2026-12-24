@@ -9,12 +9,12 @@
 // fEpsilon, pC3, pD3, pC4, pD4: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT); DirectXTex/BC6HBC7.cpp lines 29 to 33, file-local there as in the .cpp here
 // p, pPoints, pX, pY, cSteps, cPixels: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT)
 // pIndex, fError, pC, pD, X, Y, iPoint, AB, fAB, fABInv, Dir, Mid, fDir, Pt, f, fDirMax, iDirMax, iDir: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT)
-// fSteps, iIteration, pSteps, iStep, fLen, fScale, d2X, d2Y, dX, dY, fDot, Diff, fC, fD, lX, lY: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT)
+// fSteps, iIteration, pSteps, iStep, fLen, fScale, d2X, d2Y, dX, dY, fDot, Diff, fC, fD: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT)
 // pixel, pBestIndex, pBestIndex2, uNumIndices, uNumIndices2, fTotalErr, fBestErr, i, fErr, uFirst, uNumEndPts, uStartBit, P, pi: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT)
 // w1, w2, uNumBits, uRegion, outPixel: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT)
 // oldEndPts, newEndPts, fOldErr, prec, tmp_endPts, pnew_c, ptmp_c, step, bImproved, beststep, sign, tmp, tmpEndPt, delta, alow, ahigh, blow, bhigh: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT)
-// amin, bmin, org, opt, fOptErr, new_a, new_b, fErr0, fErr1, copt_a, copt_b, cnew_a, cnew_b, afOrgErr, aOrgEndPts, aOptEndPts, aPixels, uHighestIndexBit: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT)
-// uHighestIndexBit2, uNumEP, aPVote, aCount, ep, idx, aI1, aI2, auPixIdx, epA, epB, uMinAlpha, uMaxAlpha: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT)
+// amin, bmin, org, opt, fOptErr, new_a, new_b, fErr0, fErr1, copt_a, copt_b, cnew_a, cnew_b, aOrgEndPts, aOptEndPts, uHighestIndexBit: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT)
+// uHighestIndexBit2, uNumEP, aPVote, aCount, ep, idx, aI1, aI2: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT)
 // ms_aInfo: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT); DirectXTex/BC6HBC7.cpp line 537
 // SquaredRGB, SquaredAlpha, SquaredRGBA, x, y, dr, dg, db, da: GUESS(low); the distances of two colours, which upstream takes from its vector functions
 // aOptErr, aOptIdx, aOptIdx2, aOrgErr, aOrgIdx, aOrgIdx2, fOrgTotErr: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT); locals and parameters as upstream names them
@@ -129,7 +129,7 @@ private:
     void OptimizeEndPoints(const EncodeParams* pEP, std::size_t uShape, std::size_t uIndexMode,
                            const float orig_err[],
                            const LDREndPntPair orig_endpts[],
-                           LDREndPntPair opt_endpts[]) const;  // compared: 0x1040f90
+                           LDREndPntPair opt_endpts[]) const;  // declared only, not reconstructed here
     // Gives each pixel its palette indices, sums the error of each region and orders the end points for the fix-up pixels.
     void AssignIndices(const EncodeParams* pEP, std::size_t uShape, std::size_t uIndexMode,
                        LDREndPntPair endpts[],
@@ -145,9 +145,9 @@ private:
 
     // Returns the summed error of the colours against the palette of the end points, or FLT_MAX once it is above fMinErr.
     float MapColors(const EncodeParams* pEP, const LDRColorA aColors[], std::size_t np, std::size_t uIndexMode,
-                    const LDREndPntPair& endPts, float fMinErr) const;  // not compared here
+                    const LDREndPntPair& endPts, float fMinErr) const;  // declared only, not reconstructed here
     // Estimates the error of one shape and leaves its rough end points in pEP.
-    static float RoughMSE(EncodeParams* pEP, std::size_t uShape, std::size_t uIndexMode);  // compared: 0x10431e0
+    static float RoughMSE(EncodeParams* pEP, std::size_t uShape, std::size_t uIndexMode);  // declared only, not reconstructed here
 
 private:
     const static ModeInfo ms_aInfo[];

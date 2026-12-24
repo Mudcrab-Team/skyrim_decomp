@@ -8,6 +8,7 @@
 // fEpsilon, pC3, pD3, pC4, pD4: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT); DirectXTex/BC.cpp lines 70 to 74, inside OptimizeRGB there as here
 // pSteps3, pSteps4: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT); DirectXTex/BC.cpp lines 560 and 561, inside EncodeBC1 there as here
 // g_Luminance, g_LuminanceInv: declared only, the definitions are not part of this unit.
+// BC_FLAGS_UNIFORM, BC_FLAGS_DITHER_RGB: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT); declared and labelled in HDRColorA.h
 #pragma once
 
 #include <cstdint>

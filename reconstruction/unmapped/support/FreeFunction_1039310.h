@@ -22,11 +22,7 @@ constexpr std::size_t BLOCK_SIZE = 16;
 struct BC4_UNORM
 {
     // Returns the value of texel uOffset.
-    float R(std::size_t uOffset) const
-    {
-        std::size_t uIndex = GetIndex(uOffset);
-        return DecodeFromIndex(uIndex);
-    }
+    float R(std::size_t uOffset) const;  // declared only, not compared here
 
     // Returns entry uIndex, 0 to 7: the two end values, then six blends when red_0 is larger, else four blends, 0 and 1.
     float DecodeFromIndex(std::size_t uIndex) const
@@ -54,10 +50,7 @@ struct BC4_UNORM
     }
 
     // Returns the 3-bit index of texel uOffset.
-    std::size_t GetIndex(std::size_t uOffset) const
-    {
-        return (std::size_t) ((data >> (3*uOffset + 16)) & 0x07);
-    }
+    std::size_t GetIndex(std::size_t uOffset) const;  // declared only, not compared here
 
     // Stores the 3-bit index of texel uOffset.
     void SetIndex(std::size_t uOffset, std::size_t uIndex)
@@ -83,11 +76,7 @@ static_assert(sizeof(BC4_UNORM) == 8, "BC4_UNORM size");
 struct BC4_SNORM
 {
     // Returns the value of texel uOffset.
-    float R(std::size_t uOffset) const
-    {
-        std::size_t uIndex = GetIndex(uOffset);
-        return DecodeFromIndex(uIndex);
-    }
+    float R(std::size_t uOffset) const;  // declared only, not compared here
 
     // Returns entry uIndex, 0 to 7: the two end values, then six blends when red_0 is larger, else four blends, -1 and 1.
     float DecodeFromIndex(std::size_t uIndex) const  // compared: 0x1039c40
@@ -118,10 +107,7 @@ struct BC4_SNORM
     }
 
     // Returns the 3-bit index of texel uOffset.
-    std::size_t GetIndex(std::size_t uOffset) const
-    {
-        return (std::size_t) ((data >> (3*uOffset + 16)) & 0x07);
-    }
+    std::size_t GetIndex(std::size_t uOffset) const;  // declared only, not compared here
 
     // Stores the 3-bit index of texel uOffset.
     void SetIndex(std::size_t uOffset, std::size_t uIndex)

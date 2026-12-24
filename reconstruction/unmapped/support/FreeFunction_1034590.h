@@ -8,6 +8,7 @@
 // Color, clr, fAlph, fError, i, pBC1: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT); locals and parameters as upstream names them
 // DirectX, HDRColorA, NUM_PIXELS_PER_BLOCK, a, r, g, b, EncodeBC1, D3DX_BC1: from unmapped/support/HDRColorA.h, labelled there
 // XMVECTOR: Windows API names; like all names here that begin with XM or g_XM it is DirectXMath's, whose headers the unit includes
+// BC_FLAGS_DITHER_A: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT); declared and labelled in HDRColorA.h
 #pragma once
 
 #include <cstddef>

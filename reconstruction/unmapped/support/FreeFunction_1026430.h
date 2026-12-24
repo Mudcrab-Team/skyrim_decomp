@@ -15,6 +15,7 @@
 // IWICImagingFactory, CreateDecoderFromFilename, CreateDecoderFromStream, CreateStream, wzFilename, pguidVendor, dwDesiredAccess, metadataOptions, ppIDecoder, pIStream, ppIWICStream: GUESS(low) STANDIN
 // WICPixelFormatGUID, WICDecodeMetadataCacheOnDemand: Windows API names
 // arraySize, ScratchImage, TexMetadata: from unmapped/support/ScratchImage.h, labelled there
+// WIC_FLAGS_ALL_FRAMES: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT); declared and labelled in ScratchImage.h
 #pragma once
 
 #include "ScratchImage.h"
