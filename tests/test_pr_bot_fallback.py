@@ -180,7 +180,7 @@ class CodexFailureTests(unittest.TestCase):
         count, said = listed()
         folder = work / 'session' / f'pr7-{head[:12]}'
         self.assertEqual(count, 1)
-        for part in (question.name, folder.as_posix(), pr_bot.CLAUDE_REVIEW_MODEL):
+        for part in (question.name, folder.resolve().as_posix(), pr_bot.CLAUDE_REVIEW_MODEL):
             self.assertIn(part, said)
         for name in ('U.cpp', '.local/packs/keep', report):
             self.assertTrue((folder / name).is_file(), name)
