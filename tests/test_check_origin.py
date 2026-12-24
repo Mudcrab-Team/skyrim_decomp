@@ -210,6 +210,7 @@ void Thing::Different() { Compute(); }
         self.assertTrue(co.declared_not_opened(full, path, 'Same'))
         for what, old, new in (
                 ('no line number', 'a.c:2', 'a.c'), ('another file', 'a.c:2', 'b.c:2'), ('no revision', '@ac7151ed', ''),
+                ('another revision', '@ac7151ed', '@deadbeef'), ('another function', 'reports Same', 'reports Other'),
                 ('the file was read', 'not opened while drafting and nothing was adapted from it', 'read'),
                 ('says only not adapted', 'not opened while drafting and nothing was adapted from it', 'not adapted'),
                 ('no library label', self.LIBRARY_LABEL, ''), ('label on another name', '// Same: COMMUNITY', '// Other: COMMUNITY'),
@@ -219,6 +220,13 @@ void Thing::Different() { Compute(); }
             with self.subTest(what=what):
                 self.assertIn(old, full)
                 self.assertFalse(co.declared(full.replace(old, new), f4, path, 'Same'))
+        adapted = '// Adapted bodies: Same, from momusdigital/f4_decomp@ac7151ed src/vs2010/a.c:2.\n'
+        line = '// Sibling source: {} resembles Same (not opened while drafting; nothing was adapted from it; CC0-1.0).\n'
+        for what, header in (
+                ('only another source was not opened', adapted + line.format('momusdigital/fnv_decomp@2b07cb3e src/b.cpp:3')),
+                ('the line the lint refuses', line.format('momusdigital/f4_decomp@ac7151ed src/vs2010/a.c'))):
+            with self.subTest(what=what):
+                self.assertFalse(co.declared(header + self.LIBRARY_LABEL, f4, path, 'Same'))
         # A path that a `Sibling source:` line may cite still needs that line, in the same words or others.
         for repo, other in ((f4, 'src/f4global/a.c'), ('momusdigital/f3_decomp', path)):
             with self.subTest(repo=repo, path=other):

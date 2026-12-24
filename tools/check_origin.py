@@ -55,7 +55,7 @@ import re
 import subprocess
 import sys
 from fo4_private import GAME_DIRS
-from lint_reconstruction import COMMUNITY_LABEL, LABEL_LINE, LIBRARY_NOTICES, outside_cc0
+from lint_reconstruction import COMMUNITY_LABEL, LABEL_LINE, LIBRARY_NOTICES, SIBLING_SOURCES, outside_cc0
 
 ROOT = Path(__file__).resolve().parents[1]
 PARSER_VERSION = 2
@@ -468,8 +468,9 @@ def declared(header, repo, rel, method, text=None):
     if not re.search(rf'(?<![\w~]){re.escape(method.lstrip("~"))}(?!\w)', flat):
         return False
     if repo in SIBLINGS:
-        return (bool(re.search(rf'Sibling source:\s*{re.escape(repo)}@\w+\s+{re.escape(rel)}\b', header))
-                or library_copy_declared(header, repo, rel, method, header if text is None else text))
+        if outside_cc0(repo, rel):  # the lint refuses a `Sibling source:` line here, so none counts
+            return library_copy_declared(header, repo, rel, method, header if text is None else text)
+        return bool(re.search(rf'Sibling source:\s*{re.escape(repo)}@\w+\s+{re.escape(rel)}\b', header))
     base = rel.rsplit('/', 1)[-1]
     return rel in flat or bool(re.search(rf'(?<![\w.]){re.escape(base)}\b', flat))
 
@@ -479,16 +480,20 @@ NOT_OPENED = re.compile(r'\bnot (?:opened|consulted|read|copied|adapted)\b|\bnot
 FILE_NOT_OPENED = re.compile(r'\bnot (?:opened|consulted|read)\b', re.I)
 
 
-def declared_not_opened(header, rel, method, claim=NOT_OPENED):
+def sentences(header):
+    """The leading comment as one line of text, cut at the ends of its sentences."""
+    return re.split(r'(?<=\.)\s+(?=[A-Z`(])', re.sub(r'\s*\n//\s*', ' ', header))
+
+
+def declared_not_opened(header, rel, method):
     """Whether a sentence of the leading comment that names the method or the upstream file also
     says the upstream body was not opened, copied or adapted. Lexical, like `declared`: it records
     the header's own claim, which a Reviewer judges, and proves nothing about the drafting."""
-    flat = re.sub(r'\s*\n//\s*', ' ', header)
     base = rel.rsplit('/', 1)[-1]
     short = method.lstrip('~')
-    for sentence in re.split(r'(?<=\.)\s+(?=[A-Z`(])', flat):
+    for sentence in sentences(header):
         names = re.search(rf'(?<![\w~]){re.escape(short)}(?!\w)', sentence) or base in sentence
-        if names and claim.search(sentence):
+        if names and NOT_OPENED.search(sentence):
             return True
     return False
 
@@ -506,13 +511,16 @@ def library_label(text, method):
 def library_copy_declared(header, repo, rel, method, text):
     """Whether the unit declares a resemblance to a sibling's copy of a library that the sibling's CC0
     licence does not cover (the lint's list, `outside_cc0`). The lint refuses a `Sibling source:` line there,
-    since such a body comes from the library itself, so instead the leading comment names the pinned
-    repository and the path with its line and says that the file was not opened, and the method carries the
-    library's own COMMUNITY label. No other path is accepted this way."""
-    flat = re.sub(r'\s*\n//\s*', ' ', header)
-    return bool(outside_cc0(repo, rel) and re.search(rf'{re.escape(repo)}@[0-9a-f]{{7,40}}\b', flat)
-                and re.search(rf'(?<![\w./]){re.escape(rel)}:\d+', flat)
-                and declared_not_opened(header, rel, method, FILE_NOT_OPENED) and library_label(text, method))
+    since such a body comes from the library itself, so instead one sentence of the leading comment names
+    the method, the repository at its pin and the path with its line and says that the file was not opened, and the
+    method carries a recorded library's COMMUNITY label. No other path is accepted this way. Lexical: whether the
+    sentence is true, and whether the label names the library this file holds, a Reviewer judges."""
+    parts = [re.compile(rf'(?<![\w~]){re.escape(method.lstrip("~"))}(?!\w)'),
+             re.compile(rf'(?<![\w./-]){re.escape(repo)}@{SIBLING_SOURCES[repo][0]}[0-9a-f]*\b'),
+             re.compile(rf'(?<![\w./]){re.escape(rel)}:\d+'), FILE_NOT_OPENED] if outside_cc0(repo, rel) else []
+    fields = re.split(r'\n//\s*(?=[A-Z][\w -]*:\s)', header)  # a line such as `// Resemblance: ...` starts afresh
+    return bool(parts) and library_label(text, method) and any(
+        all(part.search(sentence) for part in parts) for field in fields for sentence in sentences(field))
 
 
 def check_unit(files, clones, threshold=DEFAULT_THRESHOLD, root=ROOT):
