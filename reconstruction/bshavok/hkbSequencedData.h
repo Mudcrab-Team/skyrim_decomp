@@ -2,7 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // hkbSequencedData: EXE_RTTI; the base of the four sequenced data classes
-// hkbContext, hkbContext::character, hkbCharacter, hkbEventQueue: CRASHLOGGER_PDB(59818@2026.10.24)
+// hkbContext: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); a partial view, only its first member
+// hkbContext::character, hkbCharacter, hkbEventQueue: CRASHLOGGER_PDB(59818@2026.10.24)
 // a_flag, hkbSequencedData::Update, a_sender, a_context, a_time, a_queue, a_symbolIdMap, a_nextSample: GUESS(low); slot 3, named for what the four overrides do
 #pragma once
 

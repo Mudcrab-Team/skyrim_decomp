@@ -2,8 +2,9 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // hkbVariableBindingSetUtils, updateBindingInt: CRASHLOGGER_PDB(59818@2026.10.24); the functions are updateBindingInt8, updateBindingInt16 and updateBindingInt32 there, one template is a guess
+// memberType: CRASHLOGGER_PDB(59818@2026.10.24); member of Binding there, at the same offset
 // VariableBinding, VariableBindingState: GUESS(low) STANDIN; partial views, only what these functions read
-// BindingMemberType, kBool, kInt8, kUint8, kInt16, kUint16, kInt32, kUint32, kReal, memberType, minValues, maxValues, boolChanged: GUESS(low)
+// BindingMemberType, kBool, kInt8, kUint8, kInt16, kUint16, kInt32, kUint32, kReal, minValues, maxValues, boolChanged: GUESS(low)
 // Clamp, Integer, T, a_state, a_binding, a_variable, a_variableIndex, a_member, a_noteChange, a_clamp, a_toVariable, a_value, a_min, a_max: GUESS(low)
 // number, value, oldValue, member, unk00, unk50: GUESS(low)
 #pragma once

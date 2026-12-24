@@ -10,8 +10,8 @@
 // Copies the initial values of the graph's variables, unless there are none or the graph has its own set already.
 void hkbBehaviorGraph::CreateVariableValues()
 {
-    if (data._ptr != nullptr && data._ptr->variableInfos._size > 0 && variableValues == nullptr) {
-        variableValues = new hkbVariableValueSet;
-        variableValues->Copy(data._ptr->variableInitialValues);
+    if (data._ptr != nullptr && data._ptr->variableInfos._size > 0 && variableValueSet == nullptr) {
+        variableValueSet = new hkbVariableValueSet;
+        variableValueSet->Copy(data._ptr->variableInitialValues);
     }
 }

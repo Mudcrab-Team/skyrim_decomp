@@ -2,8 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // DetectLifeEffect: EXE_RTTI
-// DetectLifeEffect::Create, a_target, a_spell, a_effect, a_delta, context: GUESS(low)
-// DetectLifeEffect::CheckTarget, a_args: CRASHLOGGER_PDB(59818@2026.10.24)
+// DetectLifeEffect::Create, a_target, a_spell, a_effect, a_delta, context, a_args: GUESS(low)
+// DetectLifeEffect::CheckTarget: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
 #include "ValueModifierEffect_5e6dd0.h"

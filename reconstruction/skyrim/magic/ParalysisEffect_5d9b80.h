@@ -2,8 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // ParalysisEffect: EXE_RTTI
-// ParalysisEffect::Create, a_target, a_spell, a_effect, a_delta, context: GUESS(low)
-// ParalysisEffect::ShouldApply, a_args: CRASHLOGGER_PDB(59818@2026.10.24)
+// ParalysisEffect::Create, a_target, a_spell, a_effect, a_delta, context, a_args: GUESS(low)
+// ParalysisEffect::ShouldApply: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
 #include "ValueModifierEffect_5e6dd0.h"

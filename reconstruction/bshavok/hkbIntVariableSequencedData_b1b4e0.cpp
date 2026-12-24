@@ -30,9 +30,9 @@ void hkbIntVariableSequencedData::Update(hkbNode*, const hkbContext& a_context, 
         value = fraction < 0.5f ? previous.value : next.value;
     }
 
-    const hkbSymbolIdMap* variableIdMap = a_context.character->behaviorGraph->variableIdMap;
+    const hkbSymbolIdMap* variableIdMap = a_context.character->behaviorGraph->variableIDMap;
     const std::int32_t index = a_symbolIdMap->sub_140A14480(variableIdMap, variableIndex);
     if (index != -1) {
-        a_context.character->behaviorGraph->variableValues->wordVariableValues._data[index].value = value;
+        a_context.character->behaviorGraph->variableValueSet->wordVariableValues._data[index].value = value;
     }
 }
