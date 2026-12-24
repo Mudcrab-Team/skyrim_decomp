@@ -107,11 +107,6 @@ public:
             delete this;
         }
     }
-    // Adds one reference.
-    void IncRefCount()
-    {
-        _InterlockedIncrement(&refCount);  // the count is shared between threads
-    }
 
     long                refCount;     // 08
     std::int32_t        state;        // 0C

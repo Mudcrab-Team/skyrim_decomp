@@ -5,6 +5,7 @@
 // NiString_156cbb0::ToBool, m_kHandle, b, NiString_156cbb0: GUESS(low); names chosen here (an address at the end, or a class so named), body adapted from the file named in the .cpp
 // StringHeader_156cbb0, StringHeader_156cbb0::length: GUESS(low); the length kept in front of the text
 // lhs, rhs, count, text: GUESS(low); names chosen here
+// strlen: GUESS(low); the C runtime string length function
 // _strnicmp: OBSERVED; the C runtime function, reached through its thunk
 // g_string1836cb8, g_string1836cb0: from skyrim_shared/conditions/ConditionFunctions_32fd30.h, labelled there
 #pragma once

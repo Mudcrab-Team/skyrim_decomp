@@ -3,7 +3,7 @@
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // paramInfo, scriptData, thisObj, containingObj, scriptObj, locals, opcodeOffsetPtr, targetActor, targetForm, selfActor, handle, foundActor: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp; an address at the end of a name is added here
 // Function356aa0: GUESS(low); the body is adapted from the file named in the .cpp
-// Script, ParseParameters, a_paramInfo, a_scriptData, a_opcodeOffsetPtr, a_thisObj, a_containingObj, a_scriptObj, a_locals: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as other repository units declare them
+// Script, ParseParameters, SCRIPT_PARAMETER, ScriptData, ScriptLocals, a_paramInfo, a_scriptData, a_opcodeOffsetPtr, a_thisObj, a_containingObj, a_scriptObj, a_locals: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as other repository units declare them
 // TESForm_356aa0, formType, kActorType, unk00: GUESS(low) STANDIN; view of the form type byte
 // Actor, ActorHandle, ActorRefPtr, AIProcess, ProcessLists, TESFaction, TESObjectREFR, PlayerCharacter, SendAssaultAlarm, IsGuard, currentProcess, Function6f5520, Function77fc80, g_processLists219e570, g_player3230778: from skyrim/papyrus/Faction_a34b50.h, labelled there
 #pragma once
