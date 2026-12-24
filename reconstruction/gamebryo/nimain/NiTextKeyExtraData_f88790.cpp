@@ -1,6 +1,7 @@
-// Source exposure: mixed (community headers; sibling decompilation code; CrashLogger PDB names and layouts through NiTextKey_f88f40.h; names from a sibling symbol file through AutoMemContext.h; the pinned image listing).
+// Source exposure: mixed (community headers; sibling decompilation code; CrashLogger PDB names and layouts through NiTextKey_f88f40.h; names from a sibling symbol file through AutoMemContext.h; a sibling body named below, found by the origin check after drafting; the pinned image listing).
 // Code origin: adapted from the sibling bodies cited below; the declarations and the layout come from the labelled sources and the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c40000_6_f4.cpp:211 (similar body: NiTextKeyExtraData::CopyMembers, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0xf88790 NiTextKeyExtraData::CreateClone
 // CI hash: 0xf88790 ?CreateClone@NiTextKeyExtraData@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z

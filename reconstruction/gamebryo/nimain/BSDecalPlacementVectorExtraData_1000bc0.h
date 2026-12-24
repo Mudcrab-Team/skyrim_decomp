@@ -1,4 +1,4 @@
-// Source exposure: mixed (run-time type information; community headers; names from a sibling symbol file through MemoryManager.h; the pinned image listing).
+// Source exposure: mixed (run-time type information; community headers; names from a sibling symbol file through MemoryManager.h; sibling decompilation code through NiPoint3_1000bc0.h; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSDecalPlacementVectorExtraData: EXE_RTTI

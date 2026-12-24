@@ -1,5 +1,5 @@
-// Source exposure: mixed (run-time type information; community headers; CrashLogger PDB names and layouts; names from a sibling symbol file through hkpCollidable_109bec0.h; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below.
+// Source exposure: mixed (run-time type information; community headers; CrashLogger PDB names and layouts; names from a sibling symbol file through hkpCollidable_109bec0.h; sibling decompilation code through BSScrapArray_109bec0.h; the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing, except BSTSmallArrayHeapAllocator::data (see Adapted bodies); names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpShape, hkpPhantomCallbackShape, BGSWaterUpdateI, bhkPlaceableWater: EXE_RTTI
 // BSTSmallArrayHeapAllocator, local, heap, _capacity, data, BGSWaterCollisionManager: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -7,6 +7,8 @@
 // unk10, Overlap, collidable, unk08, TrackedBody, overlaps, overlapCount, Update, Unk_06, a_collidable, flags, trackedBodies, unk28, unk68, begin, end: GUESS(low)
 // bhkPlaceableWater: the merged BhkPlaceableWater_2f9440.h has the same class under a capitalised name
 // trackedBodies: CrashLogger has trackedBodies_data at this offset; Update is CrashLogger's name too; the slots are declared without the parameters they may have
+// BGSWaterCollisionManager: a namespace in the community header; a class here, as in the merged headers of its other members
+// Adapted bodies: BSTSmallArrayHeapAllocator::data from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h:190 (MIT)
 #pragma once
 
 #include <cstddef>

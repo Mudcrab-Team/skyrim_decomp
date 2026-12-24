@@ -1,6 +1,9 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names and layouts through BSTArray_73c7e0.h; the pinned image listing).
+// Source exposure: mixed (community headers; CrashLogger PDB names and layouts through BSTArray_73c7e0.h; a sibling body named below, found by the origin check after drafting; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400fc840.cpp:33 (similar body: BSScrapArray::BSScrapArray, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400fc840.cpp:37 (similar body: BSScrapArray::~BSScrapArray, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400fc840.cpp:68 (similar body: BSScrapArray::operator[], CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
 // BSScrapArrayAllocator, BSScrapArray, a_capacity, a_value: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // PushBack, index, GrowByOne, kInvalidIndex, a_index: GUESS(low)
 #pragma once

@@ -1,6 +1,9 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names and layouts; names from a sibling symbol file; the pinned image listing).
+// Source exposure: mixed (community headers; CrashLogger PDB names and layouts; names from a sibling symbol file; a sibling body named below, found by the origin check after drafting; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14022bfd0.cpp:96 (similar body: CFilter::GetLayer, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00700000_o2.cpp:80351 (similar body: CFilter::GetGroup, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14022bfd0.cpp:102 (similar body: CFilter::GetGroup, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
 // COL_LAYER, kCharController, kCameraSphere, CFilter, hkpCollidable, collisionFilterInfo: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // filter: CRASHLOGGER_PDB(59818@2026.10.24)
 // GetLayer, GetGroup: SYMBOLS(tesv-2013-map)

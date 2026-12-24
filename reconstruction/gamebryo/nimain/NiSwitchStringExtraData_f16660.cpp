@@ -1,6 +1,7 @@
-// Source exposure: mixed (community headers; sibling decompilation code; names from a sibling symbol file through AutoMemContext.h; the pinned image listing).
+// Source exposure: mixed (community headers; sibling decompilation code; names from a sibling symbol file through AutoMemContext.h; a sibling body named below, found by the origin check after drafting; the pinned image listing).
 // Code origin: adapted from the sibling bodies cited below; the declarations and the layout come from the labelled sources and the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00500000_o2.cpp:48140 (similar body: CopyString, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0xf16660 NiSwitchStringExtraData::CreateClone
 // CI hash: 0xf16660 ?CreateClone@NiSwitchStringExtraData@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z

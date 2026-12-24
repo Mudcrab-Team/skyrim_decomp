@@ -1,6 +1,7 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names and layouts through bhkBlendCollisionObject_108d310.h; sibling decompilation code through bhkSPCollisionObject_109ee70.h; names from a sibling symbol file through bhkRigidBody.h; the pinned image listing).
+// Source exposure: mixed (community headers; CrashLogger PDB names and layouts through bhkBlendCollisionObject_108d310.h; sibling decompilation code through bhkSPCollisionObject_109ee70.h; names from a sibling symbol file through bhkRigidBody.h; a sibling body named below, found by the origin check after drafting; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14113b090.cpp:94 (similar body: IsFlagSet, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // 0x108d310 bhkBlendCollisionObject::Update
 // CI hash: 0x108d310 ?Update@bhkBlendCollisionObject@@UEAAXAEBVNiUpdateData@@@Z
