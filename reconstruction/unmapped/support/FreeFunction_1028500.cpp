@@ -98,7 +98,7 @@ inline bool _DetermineEncoderSettings( DXGI_FORMAT format, BC_ENCODE& pfEncode, 
         blocksize = 16;
         break;
     case DXGI_FORMAT_BC6H_SF16:
-        pfEncode = reinterpret_cast<BC_ENCODE>( &Function1043e40 );  // the library's D3DXEncodeBC6HS
+        pfEncode = reinterpret_cast<BC_ENCODE>( &Function1043e40 );  // a guess: the library's D3DXEncodeBC6HS
         blocksize = 16;
         break;
     case DXGI_FORMAT_BC7_UNORM:

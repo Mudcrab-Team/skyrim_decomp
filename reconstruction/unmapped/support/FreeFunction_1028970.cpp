@@ -88,12 +88,12 @@ HRESULT _DecompressBC( const Image& cImage, const Image& result )
     case DXGI_FORMAT_BC2_UNORM_SRGB:    pfDecode = D3DXDecodeBC2;   sbpp = 16;  break;
     case DXGI_FORMAT_BC3_UNORM:
     case DXGI_FORMAT_BC3_UNORM_SRGB:    pfDecode = D3DXDecodeBC3;   sbpp = 16;  break;
-    case DXGI_FORMAT_BC4_UNORM:         pfDecode = reinterpret_cast<BC_DECODE>( &Function1038b70 ); sbpp = 8; break;  // the library's D3DXDecodeBC4U
-    case DXGI_FORMAT_BC4_SNORM:         pfDecode = reinterpret_cast<BC_DECODE>( &Function1038be0 ); sbpp = 8; break;  // the library's D3DXDecodeBC4S
-    case DXGI_FORMAT_BC5_UNORM:         pfDecode = reinterpret_cast<BC_DECODE>( &Owner1038c50::Decode ); sbpp = 16; break;  // the library's D3DXDecodeBC5U
+    case DXGI_FORMAT_BC4_UNORM:         pfDecode = reinterpret_cast<BC_DECODE>( &Function1038b70 ); sbpp = 8; break;  // a guess: the library's D3DXDecodeBC4U
+    case DXGI_FORMAT_BC4_SNORM:         pfDecode = reinterpret_cast<BC_DECODE>( &Function1038be0 ); sbpp = 8; break;  // a guess: the library's D3DXDecodeBC4S
+    case DXGI_FORMAT_BC5_UNORM:         pfDecode = reinterpret_cast<BC_DECODE>( &Owner1038c50::Decode ); sbpp = 16; break;  // a guess: the library's D3DXDecodeBC5U
     case DXGI_FORMAT_BC5_SNORM:         pfDecode = D3DXDecodeBC5S;  sbpp = 16;  break;
-    case DXGI_FORMAT_BC6H_UF16:         pfDecode = reinterpret_cast<BC_DECODE>( &Function1043dd0 ); sbpp = 16; break;  // the library's D3DXDecodeBC6HU
-    case DXGI_FORMAT_BC6H_SF16:         pfDecode = reinterpret_cast<BC_DECODE>( &Owner1043df0::Function1043df0 ); sbpp = 16; break;  // the library's D3DXDecodeBC6HS
+    case DXGI_FORMAT_BC6H_UF16:         pfDecode = reinterpret_cast<BC_DECODE>( &Function1043dd0 ); sbpp = 16; break;  // a guess: the library's D3DXDecodeBC6HU
+    case DXGI_FORMAT_BC6H_SF16:         pfDecode = reinterpret_cast<BC_DECODE>( &Owner1043df0::Function1043df0 ); sbpp = 16; break;  // a guess: the library's D3DXDecodeBC6HS
     case DXGI_FORMAT_BC7_UNORM:
     case DXGI_FORMAT_BC7_UNORM_SRGB:    pfDecode = D3DXDecodeBC7;   sbpp = 16;  break;
     default:

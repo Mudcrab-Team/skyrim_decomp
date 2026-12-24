@@ -73,8 +73,8 @@ inline static DXGI_FORMAT _GetDXGIFormat( const DDS_PIXELFORMAT& ddpf, std::uint
 
 // Reads the magic number and header of a DDS file into a description of the texture.
 // Helper, not compared here: its own body is at 0x1023a00. It stands here with its body because LoadFromDDSFile relies on
-// what this function leaves untouched, which a declaration alone does not show. In the game's copy convFlags is a pointer:
-// the body at 0x1023a00 tests it before each use.
+// what this function leaves untouched, which a declaration alone does not show.
+// NOTE: original takes convFlags as a pointer that may be null.
 inline static HRESULT _DecodeDDSHeader( const void* pSource, std::size_t size, std::uint32_t flags, TexMetadata& metadata,
                                  std::uint32_t* convFlags )
 {

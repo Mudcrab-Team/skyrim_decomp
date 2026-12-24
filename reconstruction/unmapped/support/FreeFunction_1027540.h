@@ -34,7 +34,7 @@ extern const WICPixelFormatGUID GUID_WICPixelFormat32bppRGBA;  // external: 0x1a
 extern const WICPixelFormatGUID GUID_WICPixelFormat32bppRGBA1010102;  // external: 0x1a75a18
 extern const WICPixelFormatGUID GUID_WICPixelFormat8bppGray;  // external: 0x1a75798
 
-// Finds the texture format of an imaging format with Function1020870, the library's _WICToDXGI, which takes and returns plain types.
+// Finds the texture format of an imaging format with Function1020870, which takes and returns plain types. That it stands for the library's _WICToDXGI is a guess.
 inline DXGI_FORMAT LookUpFormat(const WICPixelFormatGUID& a_guid)
 {
     return static_cast<DXGI_FORMAT>(Function1020870(reinterpret_cast<const Key1020870*>(&a_guid)));
