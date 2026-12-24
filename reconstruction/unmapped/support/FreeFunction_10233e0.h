@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT (DirectXTex, Copyright (c) Microsoft Corporation; full text: licenses/DirectXTex.txt)
 // Code origin: declarations adapted from DirectXTex/DirectXTexDDS.cpp and DirectXTexP.h.
 // Labels: v2
-// DirectX, _CopyImage, _LegacyExpandScanline, _DetermineImageArray, _ExpandScanline: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT)
+// DirectX, _CopyImage, _FindLegacyFormat, _LegacyExpandScanline, _DetermineImageArray, _ExpandScanline: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT)
 // CONVERSION_FLAGS, CONV_FLAGS_NONE, CONV_FLAGS_EXPAND, CONV_FLAGS_NOALPHA, CONV_FLAGS_SWIZZLE, CONV_FLAGS_PAL8, CONV_FLAGS_888, CONV_FLAGS_565, CONV_FLAGS_5551, CONV_FLAGS_4444, CONV_FLAGS_44, CONV_FLAGS_332, CONV_FLAGS_8332, CONV_FLAGS_A8P8, CONV_FLAGS_DX10: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT)
 // pPixels, size, metadata, cpFlags, convFlags, pal8, image, nImages, pixelSize, pDestination, outSize, outFormat, pSource, inSize, inFormat, flags: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT)
 // TEXP_LEGACY_FORMAT, TEXP_LEGACY_UNKNOWN, TEXP_LEGACY_R8G8B8, TEXP_LEGACY_R3G3B2, TEXP_LEGACY_A8R3G3B2, TEXP_LEGACY_P8, TEXP_LEGACY_A8P8, TEXP_LEGACY_A4L4, TEXP_LEGACY_B4G4R4A4: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT)

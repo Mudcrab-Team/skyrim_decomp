@@ -9,7 +9,7 @@
 // DDS_HEADER_DXT10, dxgiFormat, resourceDimension, miscFlag, arraySize, miscFlags2: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT)
 // BitsPerPixel, fmt, MakeSRGB, format, GetDXGIFormat, ddpf, FillInitData, mipCount, maxsize, bitSize, bitData, twidth, theight, tdepth, skipMip, initData: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT)
 // CreateD3DResources, d3dDevice, resDim, isCubeMap, texture, CreateTextureFromDDS, header, forceSRGB: COMMUNITY(microsoft/DirectXTex@8fe9c87, MIT)
-// CreateDDSTextureFromStream, stream, headerOut: GUESS(low); after CreateDDSTextureFromFile of the library
+// CreateDDSTextureFromStream, stream, headerOut: GUESS(low); our name for a stream form of the library's CreateDDSTextureFromFileEx
 // UAV, refCount: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiTexture, RendererData, resourceView: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ID3D11UnorderedAccessView: GUESS(low) STANDIN; spelled as the platform headers spell it
