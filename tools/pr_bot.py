@@ -3839,8 +3839,6 @@ class Bot:
             ['git', 'merge-base', '--is-ancestor', fix['head'], head], check=False).returncode), None)
 
     def unit_text_digest(self, cpp):
-        import check_source_digest
-        import digest_v2
         return digest_v2.tu_digest(self.tree, check_source_digest.fresh_closure(self.tree, cpp))
 
     def session_model(self):
@@ -6824,7 +6822,7 @@ class Bot:
         decision = decide(everything, host1, host2, verdict, leak=leak, companions=extra, stale=stale,
                           leak_evidence=evidence_kinds, refused=set(refused))
         self.offer_small_fix(pr, state, decision, check_units, {
-            r: '; '.join(refused[r]) if v == 'fail:precheck' else f'{grounds.get(r) or "other"}: {notes.get(r) or "no reason given"}'
+            r: '; '.join(refused[r]) if v == 'fail:precheck' else f'{grounds.get(r) or "other"}: {"; ".join(notes.get(r) or ["no reason given"])}'
             for r, v in decision['verdicts'].items() if v in ('fail:precheck', 'fail:review')},
             [r for r in passed if verdict.get(r) == 'approve'])
         decision['carried'] = sorted(int(r) for r in carried)
