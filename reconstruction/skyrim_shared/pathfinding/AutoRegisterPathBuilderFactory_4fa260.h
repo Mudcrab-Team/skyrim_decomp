@@ -1,6 +1,7 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names; GPL-3.0 CommonLibSSE fork declarations; through BSTSmartPointer.h, CommonLibSSE-NG declarations).
 // Code origin: original; the bodies are written from the pinned image listing
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // IPathBuilderFactoryBase, AutoRegisterPathBuilderFactory: EXE_RTTI STANDIN; the merged AutoRegisterPathBuilderFactory.h, which many units include, gives slot 01 no parameters and derives the builder from the factory base, while the image's records make the builder a second base
 // BSPathingRequest, PathingRequest, PathingRequestStopMoving, PathingRequestRotate, PathingRequestClosePoint, PathingRequestFlee, PathingRequestLOS, PathBuilderFlee, PathBuilderFlee::PathBuilderFleePath, PathBuilderLOS, PathBuilderLOS::PathBuilderLOSPath, PathBuilderClosePointPath, PathBuilderStopMovingPath, PathBuilderRotatePath, PathBuilderPathingRequest, IPathBuilder, BSPathBuilder: EXE_RTTI STANDIN; only what the factories use is declared
 // BSPathingRequest::GetType, BSPathingRequest::start: COMMUNITY(powerof3/CommonLibSSE@654e55f7979c1733033d5dbef176e43827bac944, GPL-3.0)
