@@ -2225,7 +2225,7 @@ class DryRunTests(Replay):
         """(failures, PRs run, output) of a replay whose PRs each take `minutes`, under a one-hour limit."""
         bot, clock, ran = self.w.bot(dry_run=True), [0.0], []
         prs = [dict(number=n, headRefOid=f'{n:040x}', author=dict(login='alice'), saved_error=n in errors,
-                    large=n in large)
+                    large=n in large, changedFiles=1000 - n)
                for n in outcomes]
 
         def sample(_bot, _directory, _limit, skipped):
@@ -2283,7 +2283,10 @@ class DryRunTests(Replay):
     def test_large_prs_run_only_when_no_small_one_tested_the_candidate(self):
         spend, settled = pr_bot.WouldSpend('review'), dict(done=True)
         self.assertEqual(self.timed_replay({1: spend, 5: settled, 9: settled}, 1, large=(1,))[1], [5, 9, 1])
-        self.assertEqual(self.timed_replay({1: spend, 2: spend, 9: settled}, 1, large=(1, 2))[1], [9, 1])
+        # Smallest first (here the highest number), and on through settled ones until one tests the candidate.
+        self.assertEqual(self.timed_replay({1: spend, 2: spend, 9: settled}, 1, large=(1, 2))[1], [9, 2])
+        many = {1: spend, 2: spend, **{n: settled for n in range(3, 10)}}
+        self.assertEqual(self.timed_replay(many, 1, large=range(1, 9))[1], [9, 8, 7, 6, 5, 4, 3, 2])
         self.assertEqual(self.timed_replay({1: spend, 5: spend, 9: settled}, 1, large=(1,))[1], [5, 9])
         # A fault that only the large one shows still fails the update.
         broken = AttributeError('broken')

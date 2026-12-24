@@ -56,7 +56,7 @@ def dry_run_reason(stdout, stderr, returncode):
 def run_echoed(argv, timeout):
     """subprocess.run with captured output that is also printed line by line as it arrives.
 
-    A replay can take an hour, and a service stop during it must not lose what it already said.
+    A replay can take minutes, and a service stop during it must not lose what it already said.
     """
     def pump(pipe, target, kept):
         with pipe:

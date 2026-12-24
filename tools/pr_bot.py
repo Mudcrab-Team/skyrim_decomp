@@ -9794,8 +9794,8 @@ def is_transient_gh_failure(exc):
 def dry_run_sample(bot, directory, limit, skipped=None):
     """The most recently updated small open PRs the bot would process, plus small heads with a saved bot error.
 
-    A PR of more than REPLAY_MAX_FILES files runs the same code for much longer. The smallest of those looked at come
-    last, marked `large`: the replay runs them only when no small PR tested anything. The number of a PR that should
+    A PR of more than REPLAY_MAX_FILES files runs the same code for much longer. Those looked at come last,
+    marked `large`: the replay runs them, smallest first, only while nothing has tested the candidate. The number of a PR that should
     have been sampled but could not be is appended to `skipped`.
     """
     skipped = [] if skipped is None else skipped
@@ -9837,8 +9837,7 @@ def dry_run_sample(bot, directory, limit, skipped=None):
             continue
         selected.append(found)
         recent += eligible
-    spare = sorted(large, key=lambda pr: pr['changedFiles'])[:REPLAY_PRS]
-    return selected + [{**pr, 'large': True} for pr in spare]
+    return selected + [{**pr, 'large': True} for pr in large]
 
 
 REPLAY_PRS = 3  # a sampled replay ends once this many PRs ran the candidate's own code
@@ -9883,7 +9882,8 @@ def dry_run_open_prs(bot, seed=None, sample_limit=None):
               flush=True)
     failures, skipped, reasons = 0, len(unsampled), []
     tested = 0  # PRs that say something about the candidate: not skipped, and more than a look at saved state
-    ordered = sorted(outside_first(prs, bot.maintainers), key=lambda pr: (bool(pr.get('large')), not pr.get('saved_error')))
+    ordered = sorted(outside_first(prs, bot.maintainers), key=lambda pr: (
+        pr.get('changedFiles', 0) if pr.get('large') else 0, not pr.get('saved_error')))
     for done, pr in enumerate(ordered):
         spent = time.monotonic() - began
         if budget is not None and tested + failures >= (1 if spent >= budget or pr.get('large') else REPLAY_PRS):

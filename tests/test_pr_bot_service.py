@@ -294,7 +294,7 @@ class SampleTests(unittest.TestCase):
         self.assertEqual(seen, list(range(115, 105, -1)) + [4, 2])
         self.assertEqual([pr['number'] for pr in prs], seen)
 
-    def test_small_prs_come_first_and_the_smallest_large_ones_last(self):
+    def test_small_prs_come_first_and_every_large_one_is_kept(self):
         def sample(files, limit=2):
             """(small PRs, large PRs, PRs looked up) for `files`, the changed files of each PR, newest first."""
             looked = []
@@ -314,8 +314,8 @@ class SampleTests(unittest.TestCase):
             return *([pr['number'] for pr in prs if bool(pr.get('large')) == big] for big in (False, True)), looked
 
         most = pr_bot.REPLAY_MAX_FILES
-        self.assertEqual(sample([3792, most, most + 1, 2, 2]), ([2, 4], [3, 1], [1, 2, 3, 4]))
-        self.assertEqual(sample([900, 300, 500, 400]), ([], [2, 4, 3], [1, 2, 3, 4]))
+        self.assertEqual(sample([3792, most, most + 1, 2, 2]), ([2, 4], [1, 3], [1, 2, 3, 4]))
+        self.assertEqual(sample([900, 300, 500, 400]), ([], [1, 2, 3, 4], [1, 2, 3, 4]))
         # A long list of large PRs costs a bounded number of lookups.
         self.assertEqual(len(sample([900] * 80)[2]), pr_bot.REPLAY_LOOKS)
 

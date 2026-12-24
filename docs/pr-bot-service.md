@@ -135,6 +135,7 @@ to a positive number of seconds in `[extra_env]`. It applies to the replay at st
 and to the replays the running bot makes. The heads with a saved bot error run first.
 Once half of the limit is gone, one PR with real work is enough. Skipped, conflicting and already settled PRs do not
 count. If a PR failed, the replay fails whatever the others did. A replay that reaches the limit is stopped and counts as failed.
+Versions from before this limit replay far more, so going back to one needs `SR_BOT_DRY_RUN_TIMEOUT = "3600"`.
 
 While it runs, a bot that has a pin file and a source checkout (`SR_BOT_SRC`, set by the service) also looks at
 `origin/main` every minute, whatever its command line says: the service wrapper runs from the operator's checkout
