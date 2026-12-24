@@ -1,9 +1,10 @@
-// SPDX-License-Identifier: CC0-1.0
-// Source exposure: binary-analysis (the pinned image listing only).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Source exposure: mixed (community headers; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; placeholder names.
-// GFxMovieDataDef_d80830, GFxMovieDataDef_d80830::FindEntry, GFxMovieDataDef_d80830::unk00, GFxMovieDataDef_d80830::data, LoadTaskData_d80830, LoadTaskData_d80830::unk000, LoadTaskData_d80830::loadState, LoadTaskData_d80830::unk0D8, LoadTaskData_d80830::lock, LoadTaskData_d80830::unk1A0, LoadTaskData_d80830::entries, LoadTaskData_d80830::kLoadFinished: GUESS(low) STANDIN
+// GFxMovieDataDef_d80830, GFxMovieDataDef_d80830::FindEntry, GFxMovieDataDef_d80830::unk00, GFxMovieDataDef_d80830::data, LoadTaskData_d80830, LoadTaskData_d80830::unk000, LoadTaskData_d80830::unk0D8, LoadTaskData_d80830::unk1A0, LoadTaskData_d80830::kLoadFinished: GUESS(low) STANDIN
 // EntryTable_d80830, EntryTable_d80830::Find_d82a30, EntryTable_d80830::table, HashTable_d80830, CriticalSection_d80830, Lock_d80830, Lock_d80830::Lock, Lock_d80830::Unlock, Lock_d80830::section, Locker_d80830, Locker_d80830::Locker_d80830, Locker_d80830::~Locker_d80830, Locker_d80830::lock, a_lock, a_key, a_out, a_flag, a_section, locker, task: GUESS(low) STANDIN
 // EnterCriticalSection, LeaveCriticalSection, debugInfo, lockCount, recursionCount, owningThread, lockSemaphore, spinCount: Windows API names
+// The class names GFxMovieDataDef, LoadTaskData and Locker, Lock, Unlock, and the members loadStatus, frameLock and frameLabels: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstdint>
@@ -56,11 +57,11 @@ struct LoadTaskData_d80830
     static constexpr std::int32_t kLoadFinished = 2;
 
     std::uint8_t unk000[0xD4];   // 000
-    std::int32_t loadState;      // 0D4
+    std::int32_t loadStatus;      // 0D4
     std::uint8_t unk0D8[0xA0];   // 0D8
-    Lock_d80830 lock;            // 178
+    Lock_d80830 frameLock;       // 178
     std::uint8_t unk1A0[0x38];   // 1A0
-    EntryTable_d80830 entries;   // 1D8
+    EntryTable_d80830 frameLabels;  // 1D8
 };
 
 struct GFxMovieDataDef_d80830

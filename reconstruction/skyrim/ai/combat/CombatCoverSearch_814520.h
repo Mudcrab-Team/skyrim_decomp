@@ -13,7 +13,7 @@
 #include "../../../skyrim_shared/saveload/BGSLoadGameBuffer_637e70.h"
 
 // Reads a saved reference to a combat object and returns the object, or null.
-NiRefObject* LoadCombatObject_855090(BGSLoadGameBuffer* a_buf);  // compared callee: 0x855090
+NiRefObject* LoadCombatObject_855090(BGSLoadGameBuffer* a_buf);  // callee: 0x855090
 
 struct CoverPoint_814520
 {
@@ -31,7 +31,7 @@ struct CoverPointArray_814520
 // The part of the search that its own load function (0x813f00) restores, member by member.
 struct CoverData_814520
 {
-    void Load_813f00(BGSLoadGameBuffer* a_buf);  // compared callee: 0x813f00
+    void Load_813f00(BGSLoadGameBuffer* a_buf);  // callee: 0x813f00
 
     std::uint32_t           unk00;     // 00, a reference handle
     std::uint32_t           unk04;     // 04
@@ -53,7 +53,7 @@ static_assert(sizeof(CoverData_814520) == 0x58, "CoverData_814520 size");
 struct CombatCoverSearch_814520
 {
     void LoadGame(BGSLoadGameBuffer* a_buf);        // compared: 0x814520
-    void LoadBase_854f90(BGSLoadGameBuffer* a_buf);  // compared callee: 0x854f90
+    void LoadBase_854f90(BGSLoadGameBuffer* a_buf);  // callee: 0x854f90
 
     std::uint8_t     unk00[0x10];  // 00
     CoverData_814520 unk10;        // 10

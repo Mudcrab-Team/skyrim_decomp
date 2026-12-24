@@ -1,10 +1,11 @@
-// SPDX-License-Identifier: CC0-1.0
-// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; placeholder names.
-// GASValue::DropRefs: CRASHLOGGER_PDB(59818@2026.10.24)
-// GASGlobalObject_d27d00, GASGlobalObject_d27d00::GetMemberRaw, GASGlobalObject_d27d00::GetMemberRaw_d12990, GASGlobalObject_d27d00::unk00, GASGlobalObject_d27d00::movie, GASMovieRoot_d27d00, GASMovieRoot_d27d00::unk000, GASMovieRoot_d27d00::mode: GUESS(low) STANDIN
+// GASValue, GASValue::DropRefs: CRASHLOGGER_PDB(59818@2026.10.24)
+// GASGlobalObject_d27d00, GASGlobalObject_d27d00::ReadMember, GASGlobalObject_d27d00::ReadMember_d12990, GASGlobalObject_d27d00::unk00, GASGlobalObject_d27d00::movie, GASMovieRoot_d27d00, GASMovieRoot_d27d00::unk000, GASMovieRoot_d27d00::mode: GUESS(low) STANDIN
 // GASString_d27d00, GASString_d27d00::node, GASGlobalContext_d27d00, GASGlobalContext_d27d00::unk000, GASGlobalContext_d27d00::modeName, GASStringContext_d27d00, GASStringContext_d27d00::globalContext: GUESS(low) STANDIN
 // GASValue_d27d00, GASValue_d27d00::type, GASValue_d27d00::unk01, GASValue_d27d00::boolValue, GASValue_d27d00::SetUndefined, GASValue_d27d00::SetBool, GASValue_d27d00::kUndefined, GASValue_d27d00::kBoolean, a_context, a_name, a_value, a_flag, mode: GUESS(low) STANDIN
+// The class names GASGlobalObject, GASString, GASGlobalContext and GASStringContext, the member globalContext and the value kinds kUndefined and kBoolean: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the kinds are GFxValue's there
 #pragma once
 
 #include <cstdint>
@@ -60,9 +61,9 @@ struct GASGlobalObject_d27d00
 {
     // Answers one built-in member from the movie's state; every other name goes to the
     // generic lookup.
-    bool GetMemberRaw(GASStringContext_d27d00* a_context, const GASString_d27d00& a_name,
+    bool ReadMember(GASStringContext_d27d00* a_context, const GASString_d27d00& a_name,
                       GASValue_d27d00* a_value);  // compared: 0xd27d00
-    bool GetMemberRaw_d12990(GASStringContext_d27d00* a_context, const GASString_d27d00& a_name,
+    bool ReadMember_d12990(GASStringContext_d27d00* a_context, const GASString_d27d00& a_name,
                              GASValue_d27d00* a_value);  // callee, declared only
 
     std::uint8_t unk00[0x48];     // 00

@@ -5,6 +5,7 @@
 // GFxState_d33de0, GFxState_d33de0::AddRef_cf31e0, GFxState_d33de0::Release_cf3250, GPtr_d33de0, GPtr_d33de0::GPtr_d33de0, GPtr_d33de0::~GPtr_d33de0, GPtr_d33de0::get, GPtr_d33de0::object, GFxStateBag_d33de0, GFxStateBag_d33de0::Slot00, GFxStateBag_d33de0::Slot01, GFxStateBag_d33de0::Slot02: GUESS(low) STANDIN
 // GetStateAddRef: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GFxMovieRoot_d33de0, GFxMovieRoot_d33de0::unk000, GFxMovieRoot_d33de0::stateBag, GFxMovieRoot_d33de0::unk018, GFxMovieRoot_d33de0::cachedState, GFxMovieRoot_d33de0::unk150, GFxMovieRoot_d33de0::flags, GFxMovieRoot_d33de0::IsCachedStateLocked, kCachedStateKind, a_owned, a_other, a_kind, root: GUESS(low) STANDIN
+// The class names GFxCharacter, GFxMovieRoot, GFxState, GFxStateBag and GPtr and the name GetMovieRoot: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstdint>
@@ -22,6 +23,13 @@ class GPtr_d33de0
 {
 public:
     explicit GPtr_d33de0(T* a_owned) : object(a_owned) {}
+
+    GPtr_d33de0(const GPtr_d33de0& a_other) : object(a_other.object)
+    {
+        if (object) {
+            object->AddRef_cf31e0();
+        }
+    }
 
     ~GPtr_d33de0()
     {

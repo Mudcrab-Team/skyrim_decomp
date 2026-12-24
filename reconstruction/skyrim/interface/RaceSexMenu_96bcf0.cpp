@@ -12,9 +12,5 @@ void RaceSexMenu_96bcf0::RefreshPlayerBody()
     g_player_3230778->GetActorBase_69dcd0()->AddChange(kChangeFlag_96bcf0);
     Player_96bcf0* const player = g_player_3230778;
     player->DoReset3D_739a40(true);
-    AnimationHolder_96bcf0& holder = player->animationHolder;
-    BSTSmartPointer<AnimationGraphManager_96bcf0> manager{nullptr};
-    if (holder.GetAnimationGraphManager(manager)) {
-        manager.ptr->VisitGraphs_9723f0(VisitGraph_972150);
-    }
+    player->animationHolder.VisitGraphs();
 }

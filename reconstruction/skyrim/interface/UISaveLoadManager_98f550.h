@@ -19,7 +19,7 @@ public:
     // Requests are allocated from the game heap.
     static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
 
-    SaveRequest_98f550(std::uint32_t a_flags, std::uint32_t a_arg2);  // compared callee: 0x632b30
+    SaveRequest_98f550(std::uint32_t a_flags, std::uint32_t a_arg2);  // callee: 0x632b30
     virtual ~SaveRequest_98f550();                                     // 00
 
     void IncRef()
@@ -65,7 +65,7 @@ public:
 class SaveLoadManager_98f550
 {
 public:
-    void QueueRequest_6259e0(RequestPointer_98f550& a_request);  // compared callee: 0x6259e0
+    void QueueRequest_6259e0(RequestPointer_98f550& a_request);  // callee: 0x6259e0
 };
 
 extern SaveLoadManager_98f550* g_saveLoadManager_3223e60;

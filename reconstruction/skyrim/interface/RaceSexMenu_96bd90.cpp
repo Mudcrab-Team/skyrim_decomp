@@ -13,9 +13,5 @@ void RaceSexMenu_96bd90::RefreshPlayerProcess()
     Player_96bcf0* const player = g_player_3230778;
     player->process->SetLevel_724600(kProcessLevel_96bd90);
     player->process->Update3DModel_6f6720(g_player_3230778);
-    AnimationHolder_96bcf0& holder = player->animationHolder;
-    BSTSmartPointer<AnimationGraphManager_96bcf0> manager{nullptr};
-    if (holder.GetAnimationGraphManager(manager)) {
-        manager.ptr->VisitGraphs_9723f0(VisitGraph_972150);
-    }
+    player->animationHolder.VisitGraphs();
 }

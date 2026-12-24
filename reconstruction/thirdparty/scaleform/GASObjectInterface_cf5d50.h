@@ -2,7 +2,7 @@
 // Source exposure: mixed (community headers; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; the class and its first virtual slots follow the community declaration; placeholder names.
 // GASObjectInterface, GASObjectInterface::~GASObjectInterface, GASObjectInterface::GASObjectInterface_01, GASObjectInterface::GASObjectInterface_02, GASObjectInterface::GASObjectInterface_03, GASObjectInterface::GASObjectInterface_04, GASObjectInterface::GASObjectInterface_05, GASObjectInterface::GASObjectInterface_06, GASObjectInterface::GASObjectInterface_07, GASObjectInterface::GASObjectInterface_08, GASObjectInterface::GASObjectInterface_09, GASObjectInterface::GASObjectInterface_0A: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GetConstructor, GetMemberRaw, FunctionRef_cf5d50, function, localFrame, flags, Value_cf5d50, type, unk01, ToFunction_d0df40, Release_d0be30, StringContext_cf5d50, GlobalContext_cf5d50, unk00, constructorName, context, String_cf5d50, node, stringContext, name, value, environment: GUESS(low) STANDIN
+// GetConstructor, ReadMember, FunctionRef_cf5d50, function, localFrame, flags, Value_cf5d50, type, unk01, ToFunction_d0df40, Release_d0be30, StringContext_cf5d50, GlobalContext_cf5d50, unk00, constructorName, context, String_cf5d50, node, stringContext, name, value, environment: GUESS(low) STANDIN
 #pragma once
 
 #include <cstdint>
@@ -64,7 +64,7 @@ public:
     virtual void GASObjectInterface_08(void);  // 08
     virtual void GASObjectInterface_09(void);  // 09
     virtual void GASObjectInterface_0A(void);  // 0A
-    virtual bool GetMemberRaw(StringContext_cf5d50* stringContext, const String_cf5d50& name, Value_cf5d50* value);  // 0B
+    virtual bool ReadMember(StringContext_cf5d50* stringContext, const String_cf5d50& name, Value_cf5d50* value);  // 0B
 
     FunctionRef_cf5d50 GetConstructor(StringContext_cf5d50* stringContext);  // compared: 0xcf5d50
 };

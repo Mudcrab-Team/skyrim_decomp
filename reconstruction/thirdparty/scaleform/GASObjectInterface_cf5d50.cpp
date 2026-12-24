@@ -11,7 +11,7 @@
 FunctionRef_cf5d50 GASObjectInterface::GetConstructor(StringContext_cf5d50* stringContext)
 {
     Value_cf5d50 value;
-    if (GetMemberRaw(stringContext, stringContext->context->constructorName, &value)) {
+    if (ReadMember(stringContext, stringContext->context->constructorName, &value)) {
         return value.ToFunction_d0df40(nullptr);
     }
     return FunctionRef_cf5d50();

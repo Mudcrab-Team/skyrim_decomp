@@ -30,7 +30,7 @@ static_assert(offsetof(Scene_98ad10, offset) == 0x6C, "Scene_98ad10::offset offs
 struct UI3DSceneManager_98ad10
 {
     void ActivateScene(std::int32_t a_index);        // compared: 0x98ad10
-    void PrepareScene_98be80(std::int32_t a_index);  // compared callee: 0x98be80
+    void PrepareScene_98be80(std::int32_t a_index);  // callee: 0x98be80
 
     std::uint8_t                                     unk00[0x38];    // 00
     Scene_98ad10*                                    scenes[11];     // 38

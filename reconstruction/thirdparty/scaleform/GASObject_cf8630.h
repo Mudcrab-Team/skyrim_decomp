@@ -1,9 +1,10 @@
-// SPDX-License-Identifier: CC0-1.0
-// Source exposure: binary-analysis (the pinned image listing only).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Source exposure: mixed (community headers; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; placeholder names.
-// GASObject_cf8630, GASObject_cf8630::SetProto, GASObject_cf8630::SetMemberRaw, GASObject_cf8630::proto, GASObject_cf8630::kProtoValueType, GASObject_cf8630::kProtoPropFlags, GASObject_cf8630::unk08, GASObject_cf8630::Slot00, GASObject_cf8630::Slot01, GASObject_cf8630::Slot02, GASObject_cf8630::Slot03, GASObject_cf8630::Slot04, GASObject_cf8630::Slot05, GASObject_cf8630::Slot06, GASObject_cf8630::Slot07, GASObject_cf8630::Slot08, GASObject_cf8630::Slot09: GUESS(low) STANDIN
-// GCObject_cf8630, GCObject_cf8630::unk00, GCObject_cf8630::refCount, GCObject_cf8630::kCountMask, GCObject_cf8630::kKeptBits, GCObject_cf8630::Release_cf6c80, GASString_cf8630, GASString_cf8630::node, GASGlobalContext_cf8630, GASGlobalContext_cf8630::unk000, GASGlobalContext_cf8630::protoName: GUESS(low) STANDIN
+// GASObject_cf8630, GASObject_cf8630::SetProto, GASObject_cf8630::StoreMember, GASObject_cf8630::proto, GASObject_cf8630::kProtoValueType, GASObject_cf8630::kProtoPropFlags, GASObject_cf8630::unk08, GASObject_cf8630::Slot00, GASObject_cf8630::Slot01, GASObject_cf8630::Slot02, GASObject_cf8630::Slot03, GASObject_cf8630::Slot04, GASObject_cf8630::Slot05, GASObject_cf8630::Slot06, GASObject_cf8630::Slot07, GASObject_cf8630::Slot08, GASObject_cf8630::Slot09: GUESS(low) STANDIN
+// GCObject_cf8630, GCObject_cf8630::unk00, GCObject_cf8630::refCount, GCObject_cf8630::kCountMask, GCObject_cf8630::kKeptBits, GCObject_cf8630::AddRef, GCObject_cf8630::Release, GCObject_cf8630::Release_cf6c80, GASString_cf8630, GASString_cf8630::node, GASGlobalContext_cf8630, GASGlobalContext_cf8630::unk000, GASGlobalContext_cf8630::protoName: GUESS(low) STANDIN
 // GASStringContext_cf8630, GASStringContext_cf8630::globalContext, GASValue_cf8630, GASValue_cf8630::type, GASValue_cf8630::unk01, GASPropFlags_cf8630, GASPropFlags_cf8630::bits, a_context, a_proto, a_name, a_value, a_flags, a_type, a_bits: GUESS(low) STANDIN
+// The class names GASObject, GASString, GASGlobalContext and GASStringContext and the member globalContext: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); SetProto and proto are Set__proto__ and __proto__ there
 #pragma once
 
 #include <cstdint>
@@ -13,6 +14,16 @@ struct GCObject_cf8630
 {
     static constexpr std::uint32_t kCountMask = 0x3FFFFFF;   // the count itself
     static constexpr std::uint32_t kKeptBits = 0x8FFFFFFF;  // what stays when a reference is taken
+
+    void AddRef() { refCount = (refCount + 1) & kKeptBits; }
+
+    void Release()
+    {
+        if ((refCount & kCountMask) != 0) {
+            --refCount;
+            Release_cf6c80();
+        }
+    }
 
     void Release_cf6c80();  // callee, declared only
 
@@ -68,7 +79,7 @@ struct GASObject_cf8630
     virtual void Slot07();
     virtual void Slot08();
     virtual void Slot09();
-    virtual void SetMemberRaw(GASStringContext_cf8630* a_context, const GASString_cf8630& a_name,
+    virtual void StoreMember(GASStringContext_cf8630* a_context, const GASString_cf8630& a_name,
                               const GASValue_cf8630& a_value, const GASPropFlags_cf8630& a_flags);  // 0A
 
     void SetProto(GASStringContext_cf8630* a_context, GCObject_cf8630* a_proto);  // compared: 0xcf8630

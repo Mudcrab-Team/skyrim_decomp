@@ -9,6 +9,7 @@
 // Free the package's owned parts and conditions, then clear the base form.
 void TESPackage_498940::ClearData()
 {
+    // NOTE: original: the members keep their old values after the delete.
     delete data38;
     delete target;
     delete data48;

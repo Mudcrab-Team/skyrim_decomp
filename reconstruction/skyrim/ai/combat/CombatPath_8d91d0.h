@@ -45,8 +45,8 @@ public:
 class Actor_8d91d0 : public ActorBase_8d91d0, public BSHandleRefObject
 {
 public:
-    void StopMoving_6a6050(float a_speed);                                     // compared callee: 0x6a6050
-    MovementController_8d91d0* const& GetMovementController_6a51b0() const;    // compared callee: 0x6a51b0
+    void StopMoving_6a6050(float a_speed);                                     // callee: 0x6a6050
+    MovementController_8d91d0* const& GetMovementController_6a51b0() const;    // callee: 0x6a51b0
 };
 
 class SpeedSource_8d91d0

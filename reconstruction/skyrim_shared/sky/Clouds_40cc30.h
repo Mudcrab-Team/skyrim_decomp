@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Source exposure: mixed (CrashLogger PDB names and community declarations through the included shared headers; the pinned image listing).
+// Source exposure: mixed (community headers; CrashLogger PDB names through the included shared headers; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; placeholder names.
-// Clouds_40cc30, Function40cc30, CloudGeometry_40cc30, CloudShader_40cc30, layers, numLayers, shader, texture, texturePath, g_fixedString331d820, unk00, unk110, unkA0: GUESS(low) STANDIN
+// Clouds_40cc30, Function40cc30, CloudGeometry_40cc30, CloudShader_40cc30, layers, shader, texture, texturePath, g_fixedString331d820, unk00, unk110, unkA0: GUESS(low) STANDIN
+// numLayers, and the class name Clouds: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiPointer, NiRefObject: from gamebryo/nimain/NiPointer.h, labelled there
 // BSFixedString: from unmapped/support/BSFixedString_eb11e0.h, labelled there
 #pragma once

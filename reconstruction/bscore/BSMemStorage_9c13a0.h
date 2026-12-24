@@ -12,8 +12,8 @@ class Name_9c13a0
 {
 public:
     Name_9c13a0() : data(nullptr) {}
-    ~Name_9c13a0();                                    // compared callee: 0xeb1100
-    Name_9c13a0& operator=(const Name_9c13a0& a_rhs);  // compared callee: 0xeb11e0
+    ~Name_9c13a0();                                    // callee: 0xeb1100
+    Name_9c13a0& operator=(const Name_9c13a0& a_rhs);  // callee: 0xeb11e0
 
     const char* data;  // 00
 };
@@ -24,12 +24,12 @@ static_assert(sizeof(Name_9c13a0) == 0x8, "Name_9c13a0 size");
 class NameCopy_9c13a0 : public Name_9c13a0
 {
 public:
-    explicit NameCopy_9c13a0(const Name_9c13a0& a_rhs);  // compared callee: 0xeb1040
+    explicit NameCopy_9c13a0(const Name_9c13a0& a_rhs);  // callee: 0xeb1040
 };
 
 class BSMemStorage_9c13a0
 {
 public:
     bool ReadName(Name_9c13a0& a_out);         // compared: 0x9c13a0
-    bool ReadRaw_148aba0(Name_9c13a0& a_out);  // compared callee: 0x148aba0
+    bool ReadRaw_148aba0(Name_9c13a0& a_out);  // callee: 0x148aba0
 };

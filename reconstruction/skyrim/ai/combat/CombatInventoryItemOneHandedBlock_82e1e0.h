@@ -12,7 +12,7 @@
 class BGSEquipSlot;
 
 // The default right-hand equip slot.
-BGSEquipSlot* GetRightHandEquip_38fa40();  // compared callee: 0x38fa40
+BGSEquipSlot* GetRightHandEquip_38fa40();  // callee: 0x38fa40
 
 struct ItemData_82e1e0
 {
@@ -50,7 +50,7 @@ constexpr std::uint8_t kIgnoredFlag_82e1e0 = 0x02;
 struct ItemList_82e1e0
 {
     // The first item that uses one of the given slots, or null.
-    CombatItem_82e1e0* Find_823510(std::uint32_t a_slotMask);  // compared callee: 0x823510
+    CombatItem_82e1e0* Find_823510(std::uint32_t a_slotMask);  // callee: 0x823510
 
     CombatItem_82e1e0** items;      // 00
     std::uint32_t       capacity;   // 08
@@ -63,7 +63,7 @@ struct ItemList_82e1e0
 struct Combatant_82e1e0
 {
     // The bits of an equip slot in the slot masks.
-    std::uint32_t GetSlotMask_825340(BGSEquipSlot* a_slot);  // compared callee: 0x825340
+    std::uint32_t GetSlotMask_825340(BGSEquipSlot* a_slot);  // callee: 0x825340
 
     std::uint8_t    unk00[0x148];  // 000
     ItemList_82e1e0 items;         // 148
@@ -72,7 +72,7 @@ static_assert(offsetof(Combatant_82e1e0, items) == 0x148, "Combatant_82e1e0::ite
 
 struct CombatTarget_82e1e0
 {
-    bool IsExcluded_561300();  // compared callee: 0x561300
+    bool IsExcluded_561300();  // callee: 0x561300
 
     std::uint8_t      unk00[0x10];  // 00
     Combatant_82e1e0* combatant;    // 10
