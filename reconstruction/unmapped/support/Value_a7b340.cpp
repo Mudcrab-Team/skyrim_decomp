@@ -129,7 +129,8 @@ char* duplicateStringValue(const char* value,
 
 // Makes a copy of a text with its length in front of the characters.
 // json_value.cpp:102
-char* duplicateAndPrefixStringValue(
+// noinline: the target calls it out of line in 0xa7bad0; its own body is at 0xa83e70, compared here.
+__declspec(noinline) char* duplicateAndPrefixStringValue(
     const char* value,
     unsigned int length)
 {
@@ -793,7 +794,8 @@ inline bool Value::isUInt() const {
 
 // Says whether the value fits a signed number of 64 bits.
 // json_value.cpp:1252
-inline bool Value::isInt64() const {
+// noinline: the target calls it out of line in 0xa805c0; its own body is at 0xa87060, which is on main.
+__declspec(noinline) inline bool Value::isInt64() const {
   switch (type_) {
   case intValue:
     return true;
@@ -813,7 +815,8 @@ inline bool Value::isInt64() const {
 
 // Says whether the value fits an unsigned number of 64 bits.
 // json_value.cpp:1272
-inline bool Value::isUInt64() const {
+// noinline: the target calls it out of line in 0xa80e40; its own body is at 0xa87730, which is on main.
+__declspec(noinline) inline bool Value::isUInt64() const {
   switch (type_) {
   case intValue:
     return value_.int_ >= 0;
@@ -829,13 +832,6 @@ inline bool Value::isUInt64() const {
     break;
   }
   return false;
-}
-
-// Says whether the value is a whole number that fits 64 bits.
-// json_value.cpp:1292
-// Not compared on its own. With `inline`, or without this body, compared functions of this unit no longer match.
-bool Value::isIntegral() const {
-  return isInt64() || isUInt64();
 }
 
 // Keeps a comment for one of the three places.

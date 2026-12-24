@@ -26,6 +26,7 @@
 // CI hash: 0xa86890 ?getValidWriterKeys@Json@@YAXPEAV?$set@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@@Z
 // getValidWriterKeys, valid_keys, ok, childValue, isMultiLine, hasChildValue, lineLength, iter, my_invalid, inv, keys, n, builder, writer, value, root, sout, invalid, settings, it, index, comment, i: COMMUNITY(open-source-parsers/jsoncpp@9cb88d2c, MIT)
 #define JSON_VALUE_INLINE  // plain functions, as upstream has them
+#define JSON_SIZE_INLINE
 #include "StreamWriterBuilder_a7b810.h"
 
 namespace Json {
@@ -216,7 +217,8 @@ inline void BuiltStyledStreamWriter::writeIndent() {
 
 // Writes a text on a new line.
 // json_writer.cpp:1007
-// Not compared on its own. With `inline` the compared functions of this unit no longer match, so it is plain.
+// Plain in the library too (src/lib_json/json_writer.cpp at 9cb88d2c); 0xa91800 of this unit contains its body.
+// Its address 0xa95510 is in the claim of another contributor.
 void BuiltStyledStreamWriter::writeWithIndent(std::string const& value) {
   if (!indented_) writeIndent();
   *sout_ << value;

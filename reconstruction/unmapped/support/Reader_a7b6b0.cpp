@@ -649,8 +649,8 @@ inline bool Reader::decodeNumber(Token& token) {
 
 // Reads a token as a whole number, or as a floating-point number when it is none.
 // json_reader.cpp:548
-// Not compared on its own. With `inline` the compared functions of this unit no longer match, so it is plain.
-bool Reader::decodeNumber(Token& token, Value& decoded) {
+// noinline: the target calls 0xa828b0 out of line in 0xa8b2d0 and 0xa8cae0 (claimed by another, issue 4076).
+__declspec(noinline) inline bool Reader::decodeNumber(Token& token, Value& decoded) {
   // Attempts to parse the number as an integer. If the number is
   // larger than the maximum supported value of an integer then
   // we decode the number as a double.
@@ -1502,8 +1502,8 @@ inline bool OurReader::decodeNumber(Token& token) {
 
 // Reads a token as a whole number, or as a floating-point number when it is none.
 // json_reader.cpp:1511
-// Not compared on its own. With `inline` the compared functions of this unit no longer match, so it is plain.
-bool OurReader::decodeNumber(Token& token, Value& decoded) {
+// noinline: the target calls 0xa82690 out of line in 0xa8a7f0 and 0xa8c4e0 (claimed by another, issue 4076).
+__declspec(noinline) inline bool OurReader::decodeNumber(Token& token, Value& decoded) {
   // Attempts to parse the number as an integer. If the number is
   // larger than the maximum supported value of an integer then
   // we decode the number as a double.

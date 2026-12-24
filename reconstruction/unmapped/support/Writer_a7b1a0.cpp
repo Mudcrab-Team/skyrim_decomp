@@ -59,7 +59,7 @@
 #define JSON_VALUE_INLINE  // plain functions, as upstream has them
 #include "Writer_a7b1a0.h"
 
-// The game's file also includes <iomanip>, where this function has a second user; the line below keeps it a call here too.
+// noinline: the target calls this instantiation of std::string::append out of line in 0xa81710 and 0xa8f880.
 extern template std::string& std::string::append(std::string::size_type, char);
 
 namespace Json {
@@ -649,7 +649,8 @@ inline void StyledStreamWriter::writeIndent() {
 
 // Writes a text on a new line.
 // json_writer.cpp:727
-// Not compared on its own. With `inline` the compared functions of this unit no longer match, so it is plain.
+// Plain in the library too (src/lib_json/json_writer.cpp at 9cb88d2c); 0xa91c90 of this unit contains its body.
+// Its address 0xa95590 is in the claim of another contributor.
 void StyledStreamWriter::writeWithIndent(const std::string& value) {
   if (!indented_) writeIndent();
   *document_ << value;

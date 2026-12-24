@@ -20,7 +20,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1414a0000_3_gs.cpp:150 resembles Value::getString (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Labels: v2
 // temp, temp2, this_len, this_str, itLast, found, members, it, itEnd, myDistance: COMMUNITY(open-source-parsers/jsoncpp@9cb88d2c, MIT)
-// JSON_VALUE_INLINE: GUESS(low); our name
+// JSON_VALUE_INLINE, JSON_SIZE_INLINE: GUESS(low); our names
+// JSON_ASSERT_AT line arguments: OBSERVED; the line numbers were read from the pinned image
 #pragma once
 
 #include <algorithm>
@@ -30,11 +31,14 @@
 #include "Writer.h"
 
 // Upstream's text of these parts stands in four units here. The bodies below are the ones that
-// more than one unit has to see. Those that are compared, and a few whose `inline` changes a compared function, take this
-// name: each of the units defines it as nothing before it includes this file, because upstream has them as plain
-// functions and the compiler treats those another way than inline ones.
+// more than one unit has to see. The library has them as plain functions. They are `inline` here unless a unit defines the
+// name before it includes this file as nothing: it does so for the bodies it lists, and for a plain helper that the compiled
+// code of one of its compared functions contains. The comment of such a helper names that function.
 #ifndef JSON_VALUE_INLINE
 #define JSON_VALUE_INLINE inline
+#endif
+#ifndef JSON_SIZE_INLINE
+#define JSON_SIZE_INLINE inline
 #endif
 
 namespace Json {
@@ -93,9 +97,8 @@ inline Value::Value(const char* value) {
 }
 
 // Holds a copy of a text.
-// Not compared. With `inline` the compared functions no longer match, so it is plain.
 // json_value.cpp:378
-JSON_VALUE_INLINE Value::Value(const std::string& value) {
+inline Value::Value(const std::string& value) {
   initBasic(stringValue, true);
   value_.string_ =
       duplicateAndPrefixStringValue(value.data(), static_cast<unsigned>(value.length()));
@@ -135,9 +138,9 @@ JSON_VALUE_INLINE Value::~Value() {
 }
 
 // Takes over another value.
-// Not compared. With `inline` the compared functions no longer match, so it is plain.
 // json_value.cpp:469
-JSON_VALUE_INLINE Value& Value::operator=(Value other) {
+// noinline: the target calls 0xa7cd50 out of line in 0xa8d3e0, 0xa8f900 and 0xa8fc10 (claimed by another, issue 4076).
+__declspec(noinline) inline Value& Value::operator=(Value other) {
   swap(other);
   return *this;
 }
@@ -242,9 +245,10 @@ inline LargestUInt Value::asLargestUInt() const {
 }
 
 // Returns the number of elements or members.
-// Not compared. With `inline` the compared functions no longer match, so it is plain.
+// Plain in the library too (src/lib_json/json_value.cpp at 9cb88d2c); 0xa8fc10 of the StreamWriterBuilder unit contains its body.
+// NOTE: the game's copy calls the assertion with line 3259 where the library writes JSON_ASSERT_UNREACHABLE.
 // json_value.cpp:854
-JSON_VALUE_INLINE ArrayIndex Value::size() const {
+JSON_SIZE_INLINE ArrayIndex Value::size() const {
   switch (type_) {
   case nullValue:
   case intValue:
