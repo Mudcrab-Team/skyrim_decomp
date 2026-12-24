@@ -23,7 +23,7 @@ class DataAllocator_df81c0;
 class MovieDataDef_df81c0;
 class LoadProcess_df81c0;
 
-// A stored value with a release store.
+// A stored value; its store is volatile, which MSVC treats as a release store.
 template <class T>
 class AtomicValueBase_df81c0
 {
@@ -36,7 +36,7 @@ class AtomicValueBase_df81c0
     {
         Value = newValue;
     }
-    // volatile: evidence: with a plain member the compare does not match; guess: other threads read the value
+    // volatile: evidence: the sibling momusdigital/f4_decomp source declares it volatile, as the PDB of its game does; CommonLibSSE-NG (RE/G/GAtomic.h) declares the value of its atomic base volatile too
     volatile T Value;
 };
 

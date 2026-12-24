@@ -39,7 +39,7 @@ static_assert(sizeof(BSSafeSleep_fc9dd0) == 0x4, "BSSafeSleep_fc9dd0 size");
 // What the code uses of BSTAtomicValue: value.
 struct BSTAtomicValue_fc9dd0
 {
-    // volatile: evidence: with a plain member the compare does not match; this unit only reads value
+    // volatile: evidence: the sibling momusdigital/f4_decomp source declares the control word as an atomic value of volatile long
     volatile long value;  // 00
 };
 static_assert(sizeof(BSTAtomicValue_fc9dd0) == 0x4, "BSTAtomicValue_fc9dd0 size");
