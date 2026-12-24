@@ -1900,6 +1900,15 @@ class Host1Tests(unittest.TestCase):
             self.host1()
         self.assertEqual(probed, [])
 
+    def test_a_hash_job_without_the_units_compiler_is_a_host_failure_that_names_it_not_a_failed_unit(self):
+        self.artifacts = [{'name': 'hash-result', 'expired': False}]
+        self.job['conclusion'] = 'failure'
+        self.files.pop('hash-result.json')
+        self.files['target-result.json'] = {'error': 'toolset 19.00.23506 not installed'}
+        with self.assertRaises(pr_bot.HostFailure) as caught:
+            self.host1()
+        self.assertEqual(caught.exception.public, 'hash job: toolset 19.00.23506 not installed')
+
     def test_check_runs_are_read_from_every_page(self):
         pages = [{'check_runs': [dict(self.job, name='tests (0)')]}, {'check_runs': [self.job]}]
         self.bot.gh_json = lambda *a: pages

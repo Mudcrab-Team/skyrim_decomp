@@ -5862,6 +5862,11 @@ class Bot:
             found = sorted(target.rglob('hash-result.json'))
             if found:
                 return found
+            for report in target.rglob('target-result.json'):
+                # The job's machine lacks the compiler a recipe names: a host failure, never a result about the unit.
+                lacking = re.search(r'"error": "(toolset [\d.]+ not installed)"', report.read_text())
+                if lacking:
+                    raise HostFailure(f'hash job: {lacking[1]}')
             if listed and attempt < 2:
                 time.sleep(self.config.get('download_retry_wait', 5))
         if listed:
