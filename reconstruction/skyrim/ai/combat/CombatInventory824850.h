@@ -10,7 +10,8 @@
 // CombatInventory824850::IsItemInRange: GUESS(low); named as in CombatInventory_8298d0.h
 // CombatInventory824850::GetItemScore, CombatInventory824850::UpdateItemCount, CombatInventory824850::IsEquipped, CombatInventory824850::itemCounts, ItemCountMap824850::SetAt, ItemCountMap824850::Set: GUESS(low)
 // EquippedItem::item, EquippedItem::unk08, ExtraListNode824850, ExtraListNode824850::extraList, ExtraListNode824850::next, kWeaponForm, kStaff, kNotUsable: GUESS(low)
-// CombatInventory824850::unk000, CombatInventory824850::unk118, CombatInventory824850::equippedCapacity, CombatInventory824850::equippedCount, CombatInventoryItem824850::unk00, WeaponForm824850::unk00, WeaponForm824850::unk1B, WeaponForm824850::unk98, ItemCountMap824850::unk00: GUESS(low)
+// CombatInventory824850::unk000, CombatInventory824850::unk118, CombatInventory824850::equippedCapacity, CombatInventory824850::equippedCount, CombatInventoryItem824850::unk00, WeaponForm824850::unk00, WeaponForm824850::unk1B, WeaponForm824850::unk98, ItemCountMap824850::unk00, ItemCountMap824850::unk18: GUESS(low)
+// CountEntry, CountEntry::key, CountEntry::value, CountEntry::next, ItemCountMap824850::capacity, ItemCountMap824850::freeCount, ItemCountMap824850::lastFree, ItemCountMap824850::sentinel, ItemCountMap824850::entries: GUESS(low); as in unmapped/support/Function_82a650.h
 // a_item, a_entry, a_actor, a_key, a_value, a_replaced, g_equippedScoreBonus20a34c0: GUESS(low)
 #pragma once
 
@@ -72,6 +73,13 @@ public:
 class ItemCountMap824850
 {
 public:
+    struct CountEntry
+    {
+        WeaponForm824850* key;    // 00
+        std::int32_t      value;  // 08
+        CountEntry*       next;   // 10
+    };
+
     bool SetAt(WeaponForm824850* const& a_key, const std::int32_t& a_value, bool* a_replaced);  // callee at 0x82a650
 
     // Stores the value under the key, replacing an older one.
@@ -81,7 +89,14 @@ public:
         SetAt(a_key, a_value, &replaced);
     }
 
-    std::uint64_t unk00[5];  // 00
+    // The members as the accepted unit of the callee, unmapped/support/Function_82a650.h, has them.
+    std::uint32_t      unk00;      // 00
+    std::uint32_t      capacity;   // 04
+    std::uint32_t      freeCount;  // 08
+    std::uint32_t      lastFree;   // 0C
+    const CountEntry*  sentinel;   // 10
+    std::uint64_t      unk18;      // 18
+    CountEntry*        entries;    // 20
 };
 static_assert(sizeof(ItemCountMap824850) == 0x28, "ItemCountMap824850 size");
 

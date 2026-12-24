@@ -28,8 +28,8 @@ struct NotifyRingecd500
     void PushBack(Notifyecd500* a_notify, std::uint32_t a_delay);
 
     BSResource::EntryQueue<Notifyecd500> queues[kQueueCount];  // 00
-    // volatile: other threads move the turn on, as the accepted ring in bssystem/EntryDB_246390.h does with a
-    // compare-exchange. That ring declares it without volatile; the qualifier is a guess from this function.
+    // The accepted ring in bssystem/EntryDB_246390.h declares its turn without the qualifier, which is a guess here.
+    // volatile: other threads move the turn on, as that ring does with a compare-exchange
     volatile std::uint32_t uiTurn;  // C0
 };
 static_assert(offsetof(NotifyRingecd500, uiTurn) == 0xC0, "NotifyRingecd500::uiTurn offset");

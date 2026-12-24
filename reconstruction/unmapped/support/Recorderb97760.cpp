@@ -15,7 +15,7 @@ void Recorderb97760::WriteRecord(hkBool a_hasId, std::uint32_t a_id)
     if (a_hasId) {
         record->id = a_id;
     }
-    record->unk6C = unkB8;
+    record->depth = static_cast<std::uint8_t>(depth);
     record->data = data;
     ++nextRecord;
 }
