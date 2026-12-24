@@ -146,8 +146,10 @@ def build_match_record(root, task_dir, ci_run, out):
 
 def build_match_records(root, jobs, out):
     """`build_match_record` for each [task directory, CI row] of `jobs` in one process, which loads the tools and the
-    target manifest once. A refused one is reported and left without a record; the others go on."""
-    with memo_scope():
+    target manifest and lists each source folder once. A refused one is reported and left without a record; the others
+    go on."""
+    from check_source_digest import source_digest_cache
+    with memo_scope(), source_digest_cache():
         for task_dir, ci_run in jobs:
             try:
                 build_match_record(root, task_dir, ci_run, out)
@@ -165,7 +167,7 @@ def build_carried_record(root, build_id, rva, out, note):
     """
     root = Path(root)
     from digest_v2 import tu_digest
-    from source_digest import include_closure
+    from check_source_digest import fresh_closure as include_closure
     fn = next((f for f in _load(root, PROGRESS)['functions'] if f['build_id'] == build_id and f['rva'] == rva), None)
     if fn is None or fn.get('status') != 'matched' or not fn.get('report'):
         raise ValueError('only an accepted function has a record to carry')
