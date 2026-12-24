@@ -5,9 +5,8 @@
 // Adapted bodies: StbImageA::stbi__build_huffman, StbImageA::stbi__process_marker, StbImageA::stbi__process_scan_header, StbImageA::stbi__process_frame_header, StbImageA::stbi__decode_jpeg_header, StbImageA::stbi__cleanup_jpeg, StbImageA::load_jpeg_image, stb_image.h at 21866938, MIT
 // Labels: v2
 // stbi__get8, stbi__at_eof, stbi__build_fast_ac, stbi__skip: COMMUNITY(nothings/stb@21866938, MIT)
-// Owner5a72d0::Function5a72d0, Owner59c6d0::Upsample2x: from unmapped/support/Owner5a72d0_5a72d0.h and unmapped/support/Owner59c6d0_59c6d0.h, labelled there
-// n, fast_ac, i, k, code, c, fast, rs, run, magbits, len, L, q, p, t, v, sizes, tc, th, Ls, id, which, aa, Lf, h_max, v_max, decode_n, output, coutput, res_comp, r, out: COMMUNITY(nothings/stb@21866938, MIT)
-// y_bot, y: COMMUNITY(nothings/stb@21866938, MIT)
+// Owner5a72d0::Function5a72d0, Owner59c6d0::Upsample2x, FAST_BITS, STBI__MARKER_none, stbi__SOI, stbi__SOF, stbi__SOF_progressive, stbi__jpeg_dezigzag: from unmapped/support/Owner5a72d0_5a72d0.h, unmapped/support/Owner59c6d0_59c6d0.h and unmapped/support/FreeFunction_5a37c0.h, labelled there
+// n, i, k, code, c, fast_ac, fast, rs, run, magbits, len, L, q, p, t, v, sizes, tc, th, Ls, id, which, aa, Lf, h_max, v_max, decode_n, output, coutput, res_comp, r, y_bot, y: COMMUNITY(nothings/stb@21866938, MIT)
 // 0x5a0c90 StbImageA::stbi__build_huffman
 // 0x5a69a0 StbImageA::stbi__process_marker
 // 0x5a6ed0 StbImageA::stbi__process_scan_header
@@ -34,10 +33,6 @@ inline void stbi__skip(stbi__context *s, int n)
 {
    reinterpret_cast<Owner5a72d0 *>(s)->Function5a72d0(n);
 }
-
-inline stbi_uc stbi__get8(stbi__context *s);
-inline int stbi__at_eof(stbi__context *s);
-inline void stbi__build_fast_ac(stbi__int16 *fast_ac, stbi__huffman *h);
 
 // Returns the next byte of the input and refills the buffer when it is used up; 0 at the end.
 // Forced inline as upstream asks with its stbi_inline keyword.

@@ -2,52 +2,28 @@
 // SPDX-License-Identifier: MIT (stb, Copyright (c) 2017 Sean Barrett; full text: licenses/stb.txt)
 // Code origin: adapted from stb_image.h; lines that changed after version 2.05 are written in the form of that version, and asserts are left out.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
-// Adapted bodies: StbImageA::stbi__compute_huffman_codes, StbImageA::stbi__parse_zlib, StbImageA::stbi__create_png_image, StbImageA::stbi__parse_png_file, stb_image.h at 21866938, MIT
+// Adapted bodies: StbImageA::stbi__create_png_image, StbImageA::stbi__parse_png_file, stb_image.h at 21866938, MIT
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140b40000_a_o2.cpp:310 resembles StbImageA::stbi__get32be (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140b40000_8_o2.cpp:284 resembles StbImageA::stbi__zget8 (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140b40000_8_o2.cpp:290 resembles StbImageA::stbi__fill_bits (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140b40000_8_o2.cpp:298 resembles StbImageA::stbi__zreceive (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140b40000_8_o2.cpp:308 resembles StbImageA::stbi__zhuffman_decode (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140b40000_a_o2.cpp:316 resembles StbImageA::stbi__get_chunk_header (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Labels: v2
-// stbi__get8, stbi__skip, stbi__getn, stbi__get32be, stbi__bitreverse16, stbi__bit_reverse, stbi__zbuild_huffman, stbi__zget8, stbi__fill_bits, stbi__zreceive: COMMUNITY(nothings/stb@21866938, MIT)
-// stbi__zhuffman_decode_slowpath, stbi__zhuffman_decode, stbi__zexpand, stbi__parse_huffman_block, stbi__parse_uncompressed_block, stbi__parse_zlib_header, stbi__do_zlib: COMMUNITY(nothings/stb@21866938, MIT)
+// stbi__get8, stbi__skip, stbi__getn, stbi__get32be, stbi__bitreverse16, stbi__bit_reverse, stbi__zbuild_huffman, stbi__zhuffman_decode_slowpath, stbi__zhuffman_decode: COMMUNITY(nothings/stb@21866938, MIT)
+// stbi__zexpand, stbi__parse_huffman_block, stbi__compute_huffman_codes, stbi__parse_uncompressed_block, stbi__parse_zlib, stbi__do_zlib: COMMUNITY(nothings/stb@21866938, MIT)
 // stbi_zlib_decode_malloc_guesssize_headerflag, stbi__get_chunk_header, stbi__compute_transparency, stbi__expand_png_palette, stbi__de_iphone: COMMUNITY(nothings/stb@21866938, MIT)
-// stbi__init_zdefaults: GUESS(low); a name of the older revision only, see the exposure line
-// n, buffer, v, bits, obuf, olen, exp, len, initial_size, outlen, tc, palette, pal_img_n, blen, res, count, sizelist, num, i, k, code, next_code, sizes, c, fastv, b, zout, q: COMMUNITY(nothings/stb@21866938, MIT)
-// cur, limit, p, dist, z_codelength, lencodes, codelength_sizes, hlit, hdist, hclen, header, nlen, cmf, cm, flg, final, type, xorig, yorig, xspc, yspc, j, img_len, out_y: COMMUNITY(nothings/stb@21866938, MIT)
-// out_x, pixel_count, temp_out, orig, t, has_trans, ioff, idata_limit, pal_len, first, interlace, is_iphone, comp, filter, bpl: COMMUNITY(nothings/stb@21866938, MIT)
-// 0x5a1040 StbImageA::stbi__compute_huffman_codes
-// 0x5a60a0 StbImageA::stbi__parse_zlib
+// n, blen, buffer, res, count, v, bits, sizelist, num, i, k, code, next_code, sizes, c, fastv, b, zout, q, cur, limit, p, len, dist, z_codelength, lencodes, codelength_sizes: COMMUNITY(nothings/stb@21866938, MIT)
+// hlit, hdist, hclen, header, nlen, parse_header, final, type, obuf, olen, exp, initial_size, outlen, xorig, yorig, xspc, yspc, j, img_len, out_y, out_x, tc, pixel_count: COMMUNITY(nothings/stb@21866938, MIT)
+// palette, pal_img_n, temp_out, orig, t, has_trans, ioff, idata_limit, pal_len, first, interlace, is_iphone, comp, filter, bpl: COMMUNITY(nothings/stb@21866938, MIT)
+// STBI__BYTECAST, STBI__ZFAST_BITS, STBI__ZFAST_MASK, STBI__PNG_TYPE, stbi__depth_scale_table, length_dezigzag: from unmapped/support/FreeFunction_5a37c0.h, labelled there
 // 0x5a1910 StbImageA::stbi__create_png_image
 // 0x5a51d0 StbImageA::stbi__parse_png_file
-// CI hash: 0x5a1040 ?stbi__compute_huffman_codes@StbImageA@@YAHPEAUstbi__zbuf@@@Z
-// CI hash: 0x5a60a0 ?stbi__parse_zlib@StbImageA@@YAHPEAUstbi__zbuf@@H@Z
 // CI hash: 0x5a1910 ?stbi__create_png_image@StbImageA@@YAHPEAUstbi__png@@PEAEIHHHH@Z
 // CI hash: 0x5a51d0 ?stbi__parse_png_file@StbImageA@@YAHPEAUstbi__png@@HH@Z
 #include "FreeFunction_5a1910.h"
 
 namespace StbImageA
 {
-inline stbi_uc stbi__get8(stbi__context *s);
-inline void stbi__skip(stbi__context *s, int n);
-inline int stbi__getn(stbi__context *s, stbi_uc *buffer, int n);
-inline stbi__uint32 stbi__get32be(stbi__context *s);
-inline int stbi__bitreverse16(int n);
-inline int stbi__bit_reverse(int v, int bits);
-inline stbi_uc stbi__zget8(stbi__zbuf *z);
-inline void stbi__fill_bits(stbi__zbuf *z);
-inline unsigned int stbi__zreceive(stbi__zbuf *z, int n);
-inline int stbi__zhuffman_decode_slowpath(stbi__zbuf *a, stbi__zhuffman *z);
-inline int stbi__zhuffman_decode(stbi__zbuf *a, stbi__zhuffman *z);
-inline int stbi__parse_zlib_header(stbi__zbuf *a);
-inline void stbi__init_zdefaults(void);
-inline int stbi__do_zlib(stbi__zbuf *a, char *obuf, int olen, int exp, int parse_header);
-inline char *stbi_zlib_decode_malloc_guesssize_headerflag(const char *buffer, int len, int initial_size, int *outlen, int parse_header);
-inline stbi__pngchunk stbi__get_chunk_header(stbi__context *s);
-inline int stbi__compute_transparency(stbi__png *z, stbi_uc tc[3], int out_n);
-inline int stbi__expand_png_palette(stbi__png *a, stbi_uc *palette, int len, int pal_img_n);
-inline void stbi__de_iphone(stbi__png *z);
+// Upstream is one file, so its functions are compiled with the bodies of the others in view. Those that the PNG reader needs
+// stand here as inline helpers.
 
 // Returns the next byte of the input and refills the buffer when it is used up; 0 at the end.
 // Forced inline as upstream asks with its stbi_inline keyword.
@@ -63,8 +39,7 @@ __forceinline stbi_uc stbi__get8(stbi__context *s)
 }
 
 // Moves n bytes forward in the input.
-// The repository has this function already, at 0x5a72d0. Its body stands here too, because the library is one file
-// and the callers were compiled with it in view.
+// A function of its own at 0x5a72d0, which this repository has already.
 inline void stbi__skip(stbi__context *s, int n)
 {
    if (n < 0) {
@@ -134,8 +109,8 @@ __forceinline int stbi__bit_reverse(int v, int bits)
 }
 
 // Builds the decoding tables of a zlib Huffman code from its code lengths.
-// noinline: own body at 0x5a7330, called there by stbi__parse_zlib; the library is one file, so its callers see the body.
-__declspec(noinline) inline int stbi__zbuild_huffman(stbi__zhuffman *z, stbi_uc *sizelist, int num)
+// A function of its own at 0x5a7330.
+inline int stbi__zbuild_huffman(stbi__zhuffman *z, stbi_uc *sizelist, int num)
 {
    int i,k=0;
    int code, next_code[16], sizes[17];
@@ -182,38 +157,8 @@ __declspec(noinline) inline int stbi__zbuild_huffman(stbi__zhuffman *z, stbi_uc 
    return 1;
 }
 
-// Returns the next byte of the compressed data; 0 at its end.
-// Forced inline as upstream asks with its stbi_inline keyword.
-__forceinline stbi_uc stbi__zget8(stbi__zbuf *z)
-{
-   if (z->zbuffer >= z->zbuffer_end) return 0;
-   return *z->zbuffer++;
-}
-
-// Fills the zlib bit buffer.
-inline void stbi__fill_bits(stbi__zbuf *z)
-{
-   do {
-      z->code_buffer |= stbi__zget8(z) << z->num_bits;
-      z->num_bits += 8;
-   } while (z->num_bits <= 24);
-}
-
-// Reads n bits of the zlib bit buffer.
-// Forced inline as upstream asks with its stbi_inline keyword.
-__forceinline unsigned int stbi__zreceive(stbi__zbuf *z, int n)
-{
-   unsigned int k;
-   if (z->num_bits < n) stbi__fill_bits(z);
-   k = z->code_buffer & ((1 << n) - 1);
-   z->code_buffer >>= n;
-   z->num_bits -= n;
-   return k;
-}
-
 // Decodes a symbol whose code is longer than the fast table covers.
-// The repository has this function already, at 0x5a7680. Its body stands here too, because the library is one file
-// and the callers were compiled with it in view.
+// A function of its own at 0x5a7680, which this repository has already.
 inline int stbi__zhuffman_decode_slowpath(stbi__zbuf *a, stbi__zhuffman *z)
 {
    int b,s,k;
@@ -247,6 +192,7 @@ __forceinline int stbi__zhuffman_decode(stbi__zbuf *a, stbi__zhuffman *z)
 }
 
 // Enlarges the output buffer so that n more bytes fit.
+// A function of its own at 0x5a7590.
 inline int stbi__zexpand(stbi__zbuf *z, char *zout, int n)  // need to make room for n bytes
 {
    char *q;
@@ -266,8 +212,8 @@ inline int stbi__zexpand(stbi__zbuf *z, char *zout, int n)  // need to make room
 }
 
 // Decodes a compressed block: single bytes and copies of earlier output.
-// noinline: own body at 0x5a4eb0, called there by stbi__parse_zlib; the library is one file, so its callers see the body.
-__declspec(noinline) inline int stbi__parse_huffman_block(stbi__zbuf *a)
+// A function of its own at 0x5a4eb0.
+inline int stbi__parse_huffman_block(stbi__zbuf *a)
 {
    char *zout = a->zout;
    for(;;) {
@@ -310,7 +256,8 @@ __declspec(noinline) inline int stbi__parse_huffman_block(stbi__zbuf *a)
 }
 
 // Reads the code lengths of a dynamic block and builds both of its Huffman codes.
-int stbi__compute_huffman_codes(stbi__zbuf *a)
+// A function of its own at 0x5a1040, compared in another unit of this copy.
+inline int stbi__compute_huffman_codes(stbi__zbuf *a)
 {
    stbi__zhuffman z_codelength;
    stbi_uc lencodes[286+32+137];//padding for maximum single op
@@ -354,8 +301,8 @@ int stbi__compute_huffman_codes(stbi__zbuf *a)
 }
 
 // Copies a stored block to the output.
-// noinline: own body at 0x5a5f10, called there by stbi__parse_zlib; the library is one file, so its callers see the body.
-__declspec(noinline) inline int stbi__parse_uncompressed_block(stbi__zbuf *a)
+// A function of its own at 0x5a5f10.
+inline int stbi__parse_uncompressed_block(stbi__zbuf *a)
 {
    stbi_uc header[4];
    int len,nlen,k;
@@ -382,33 +329,9 @@ __declspec(noinline) inline int stbi__parse_uncompressed_block(stbi__zbuf *a)
    return 1;
 }
 
-// Checks the two header bytes of a zlib stream.
-inline int stbi__parse_zlib_header(stbi__zbuf *a)
-{
-   int cmf   = stbi__zget8(a);
-   int cm    = cmf & 15;
-   /* int cinfo = cmf >> 4; */
-   int flg   = stbi__zget8(a);
-   if ((cmf*256+flg) % 31 != 0) return stbi__err(stbi__text_bad_zlib_header); // zlib spec
-   if (flg & 32) return stbi__err(stbi__text_no_preset_dict); // preset dictionary not allowed in png
-   if (cm != 8) return stbi__err(stbi__text_bad_compression); // DEFLATE required for png
-   // window = 1 << (8 + cinfo)... but who cares, we fully buffer output
-   return 1;
-}
-
-// Fills in the code lengths of the fixed Huffman codes.
-inline void stbi__init_zdefaults(void)
-{
-   int i;
-   for (i=0; i <= 143; ++i)     stbi__zdefault_length[i]   = 8;
-   for (   ; i <= 255; ++i)     stbi__zdefault_length[i]   = 9;
-   for (   ; i <= 279; ++i)     stbi__zdefault_length[i]   = 7;
-   for (   ; i <= 287; ++i)     stbi__zdefault_length[i]   = 8;
-   for (i=0; i <=  31; ++i)     stbi__zdefault_distance[i] = 5;
-}
-
 // Decodes all blocks of a zlib stream.
-int stbi__parse_zlib(stbi__zbuf *a, int parse_header)
+// A function of its own at 0x5a60a0, compared in another unit of this copy.
+inline int stbi__parse_zlib(stbi__zbuf *a, int parse_header)
 {
    int final, type;
    if (parse_header)

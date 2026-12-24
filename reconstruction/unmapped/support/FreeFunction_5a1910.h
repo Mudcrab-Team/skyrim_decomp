@@ -2,18 +2,19 @@
 // SPDX-License-Identifier: MIT (stb, Copyright (c) 2017 Sean Barrett; full text: licenses/stb.txt)
 // Code origin: adapted from stb_image.h; lines that changed after version 2.05 are written in the form of that version, and asserts are left out.
 // Labels: v2
-// stbi__refill_buffer, stbi__compute_huffman_codes, stbi__parse_zlib, stbi__create_png_image_raw, stbi__create_png_image, stbi__parse_png_file: COMMUNITY(nothings/stb@21866938, MIT)
-// s, a, parse_header, raw, raw_len, out_n, x, y, depth, color, image_data, image_data_len, interlaced, z, scan, req_comp: COMMUNITY(nothings/stb@21866938, MIT)
-// STBI_FREE, STBI_REALLOC, code_buffer, expanded, fast, firstcode, firstsymbol, idata, img_buffer, img_buffer_end, img_n, img_out_n, img_x, img_y, invalid_chunk, io, io_user_data, length, length_dezigzag, maxcode, num_bits, out, read, read_from_callbacks, size, skip, stbi__check_png_header, stbi__de_iphone_flag, stbi__depth_scale_table, stbi__err, stbi__get16be, stbi__malloc, stbi__text_0_pixel_image, stbi__text_1_2_4_8_bit_only, stbi__text_bad_IHDR_len, stbi__text_bad_codelengths, stbi__text_bad_comp_method, stbi__text_bad_compression, stbi__text_bad_ctype, stbi__text_bad_dist, stbi__text_bad_filter_method, stbi__text_bad_huffman_code, stbi__text_bad_interlace_method, stbi__text_bad_sizes, stbi__text_bad_tRNS_len, stbi__text_bad_zlib_header, stbi__text_first_not_IHDR, stbi__text_invalid_PLTE, stbi__text_multiple_IHDR, stbi__text_no_IDAT, stbi__text_no_PLTE, stbi__text_no_preset_dict, stbi__text_outofdata, stbi__text_outofmem, stbi__text_output_buffer_limit, stbi__text_read_past_buffer, stbi__text_tRNS_after_IDAT, stbi__text_tRNS_before_PLTE, stbi__text_tRNS_with_alpha, stbi__text_too_large, stbi__text_zlib_corrupt, stbi__uint16, stbi__uint32, stbi__unpremultiply_on_load, stbi__zdefault_distance, stbi__zdefault_length, stbi__zdist_base, stbi__zdist_extra, stbi__zlength_base, stbi__zlength_extra, stbi_uc, value, z_distance, z_expandable, z_length, zbuffer, zbuffer_end, zout_end, zout_start: from unmapped/support/FreeFunction_5a37c0.h, labelled there
+// stbi__refill_buffer, stbi__check_png_header, stbi__create_png_image_raw, stbi__create_png_image, stbi__parse_png_file: COMMUNITY(nothings/stb@21866938, MIT)
+// s, a, raw, raw_len, out_n, x, y, depth, color, image_data, image_data_len, interlaced, z, scan, req_comp: COMMUNITY(nothings/stb@21866938, MIT)
+// STBI_FREE, STBI_REALLOC, code_buffer, expanded, fast, firstcode, firstsymbol, idata, img_buffer, img_buffer_end, img_n, img_out_n, img_x, img_y, invalid_chunk, io, io_user_data, length, maxcode, num_bits, out, read, read_from_callbacks, size, skip, stbi__de_iphone_flag, stbi__err, stbi__fill_bits, stbi__get16be, stbi__init_zdefaults, stbi__malloc, stbi__parse_zlib_header, stbi__text_0_pixel_image, stbi__text_1_2_4_8_bit_only, stbi__text_bad_IHDR_len, stbi__text_bad_codelengths, stbi__text_bad_comp_method, stbi__text_bad_ctype, stbi__text_bad_dist, stbi__text_bad_filter_method, stbi__text_bad_huffman_code, stbi__text_bad_interlace_method, stbi__text_bad_sizes, stbi__text_bad_tRNS_len, stbi__text_first_not_IHDR, stbi__text_invalid_PLTE, stbi__text_multiple_IHDR, stbi__text_no_IDAT, stbi__text_no_PLTE, stbi__text_outofdata, stbi__text_outofmem, stbi__text_output_buffer_limit, stbi__text_read_past_buffer, stbi__text_tRNS_after_IDAT, stbi__text_tRNS_before_PLTE, stbi__text_tRNS_with_alpha, stbi__text_too_large, stbi__text_zlib_corrupt, stbi__uint16, stbi__uint32, stbi__unpremultiply_on_load, stbi__zdefault_distance, stbi__zdefault_length, stbi__zdist_base, stbi__zdist_extra, stbi__zget8, stbi__zlength_base, stbi__zlength_extra, stbi__zreceive, stbi_uc, value, z_distance, z_expandable, z_length, zbuffer, zbuffer_end, zout_end, zout_start: from unmapped/support/FreeFunction_5a37c0.h, labelled there
 #pragma once
 
 #include "FreeFunction_5a37c0.h"
 
 namespace StbImageA
 {
+// Asks the caller's read function for the next block of input; at its end one zero byte is left in the buffer.
+// A function of its own at 0x5a7260 that has no unit here yet.
 void stbi__refill_buffer(stbi__context *s);
-int stbi__compute_huffman_codes(stbi__zbuf *a);
-int stbi__parse_zlib(stbi__zbuf *a, int parse_header);
+int stbi__check_png_header(stbi__context *s);
 int stbi__create_png_image_raw(stbi__png *a, stbi_uc *raw, stbi__uint32 raw_len, int out_n, stbi__uint32 x, stbi__uint32 y, int depth, int color);
 int stbi__create_png_image(stbi__png *a, stbi_uc *image_data, stbi__uint32 image_data_len, int out_n, int depth, int color, int interlaced);
 int stbi__parse_png_file(stbi__png *z, int scan, int req_comp);

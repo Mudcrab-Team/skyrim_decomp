@@ -2,15 +2,14 @@
 // SPDX-License-Identifier: MIT (stb, Copyright (c) 2017 Sean Barrett; full text: licenses/stb.txt)
 // Code origin: adapted from stb_image.h; lines that changed after version 2.05 are written in the form of that version, and asserts are left out.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
-// Adapted bodies: StbImageB::stbi__process_scan_header, StbImageB::stbi__process_frame_header, StbImageB::stbi__decode_jpeg_header, StbImageB::stbi__resample_row_v_2, StbImageB::stbi__resample_row_hv_2, StbImageB::stbi__resample_row_generic, StbImageB::stbi__setup_jpeg, StbImageB::stbi__cleanup_jpeg, stb_image.h at 21866938, MIT
+// Adapted bodies: StbImageB::stbi__process_scan_header, StbImageB::stbi__process_frame_header, StbImageB::stbi__decode_jpeg_header, StbImageB::stbi__resample_row_hv_2, StbImageB::stbi__resample_row_generic, StbImageB::stbi__setup_jpeg, StbImageB::stbi__cleanup_jpeg, stb_image.h at 21866938, MIT
 // Labels: v2
 // stbi__get8, stbi__at_eof, stbi__get16be: COMMUNITY(nothings/stb@21866938, MIT)
-// Owner15de200::Function15de200: from unmapped/support/Owner15de200_15de200.h, labelled there
-// i, Ls, id, which, q, aa, Lf, p, h_max, v_max, c, m, t0, t1: COMMUNITY(nothings/stb@21866938, MIT)
+// Owner15de200::Function15de200, STBI__MARKER_none, stbi__SOI, stbi__SOF, stbi__SOF_progressive, stbi__div4, stbi__div16: from unmapped/support/Owner15de200_15de200.h and unmapped/support/FreeFunction_5a37c0.h, labelled there
+// i, Ls, id, which, q, aa, Lf, p, h_max, v_max, c, t0, t1: COMMUNITY(nothings/stb@21866938, MIT)
 // 0x15dae60 StbImageB::stbi__process_scan_header
 // 0x15da930 StbImageB::stbi__process_frame_header
 // 0x15da820 StbImageB::stbi__decode_jpeg_header
-// 0x15da2b0 StbImageB::stbi__resample_row_v_2
 // 0x15da100 StbImageB::stbi__resample_row_hv_2
 // 0x15da0b0 StbImageB::stbi__resample_row_generic
 // 0x15d9f40 StbImageB::stbi__setup_jpeg
@@ -18,7 +17,6 @@
 // CI hash: 0x15dae60 ?stbi__process_scan_header@StbImageB@@YAHPEAUstbi__jpeg@@@Z
 // CI hash: 0x15da930 ?stbi__process_frame_header@StbImageB@@YAHPEAUstbi__jpeg@@H@Z
 // CI hash: 0x15da820 ?stbi__decode_jpeg_header@StbImageB@@YAHPEAUstbi__jpeg@@H@Z
-// CI hash: 0x15da2b0 ?stbi__resample_row_v_2@StbImageB@@YAPEAEPEAE00HH@Z
 // CI hash: 0x15da100 ?stbi__resample_row_hv_2@StbImageB@@YAPEAEPEAE00HH@Z
 // CI hash: 0x15da0b0 ?stbi__resample_row_generic@StbImageB@@YAPEAEPEAE00HH@Z
 // CI hash: 0x15d9f40 ?stbi__setup_jpeg@StbImageB@@YAXPEAUstbi__jpeg@@@Z
@@ -34,9 +32,6 @@ inline int stbi__get16be(stbi__context *s)
 {
    return reinterpret_cast<Owner15de200 *>(s)->Function15de200();
 }
-
-inline stbi_uc stbi__get8(stbi__context *s);
-inline int stbi__at_eof(stbi__context *s);
 
 // Returns the next byte of the input and refills the buffer when it is used up; 0 at the end.
 // Forced inline as upstream asks with its stbi_inline keyword.
@@ -208,16 +203,6 @@ int stbi__decode_jpeg_header(stbi__jpeg *z, int scan)
    z->progressive = stbi__SOF_progressive(m);
    if (!stbi__process_frame_header(z, scan)) return 0;
    return 1;
-}
-
-// Makes a row between two rows, the nearer one weighing three times as much.
-stbi_uc* stbi__resample_row_v_2(stbi_uc *out, stbi_uc *in_near, stbi_uc *in_far, int w, int hs)
-{
-   // need to generate two samples vertically for every one in input
-   int i;
-   for (i=0; i < w; ++i)
-      out[i] = stbi__div4(3*in_near[i] + in_far[i] + 2);
-   return out;
 }
 
 // Doubles a row in both directions with linear weights.

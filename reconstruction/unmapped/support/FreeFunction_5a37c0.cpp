@@ -5,7 +5,7 @@
 // Adapted bodies: StbImageA::stbi__grow_buffer_unsafe, StbImageA::stbi__jpeg_decode_block, StbImageA::stbi__jpeg_decode_block_prog_dc, StbImageA::stbi__jpeg_decode_block_prog_ac, StbImageA::stbi__parse_entropy_coded_data, StbImageA::stbi__jpeg_dequantize, stb_image.h at 21866938, MIT
 // Labels: v2
 // stbi__refill_buffer, stbi__get8, stbi__jpeg_huff_decode, stbi__extend_receive, stbi__jpeg_get_bits, stbi__jpeg_get_bit, stbi__jpeg_reset: COMMUNITY(nothings/stb@21866938, MIT)
-// temp, k, sgn, diff, dc, t, zig, r, rs, shift, bit, i, x2, y2: COMMUNITY(nothings/stb@21866938, MIT)
+// temp, sgn, diff, dc, t, zig, r, rs, shift, bit, x2, y2: COMMUNITY(nothings/stb@21866938, MIT)
 // 0x5a31e0 StbImageA::stbi__grow_buffer_unsafe
 // 0x5a3380 StbImageA::stbi__jpeg_decode_block
 // 0x5a3e50 StbImageA::stbi__jpeg_decode_block_prog_dc
@@ -22,14 +22,8 @@
 
 namespace StbImageA
 {
-inline stbi_uc stbi__get8(stbi__context *s);
-inline int stbi__jpeg_huff_decode(stbi__jpeg *j, stbi__huffman *h);
-inline int stbi__extend_receive(stbi__jpeg *j, int n);
-inline int stbi__jpeg_get_bits(stbi__jpeg *j, int n);
-inline int stbi__jpeg_get_bit(stbi__jpeg *j);
-inline void stbi__jpeg_reset(stbi__jpeg *j);
-
 // Asks the caller's read function for the next block of input; at its end one zero byte is left in the buffer.
+// Also a function of its own at 0x5a7260; the functions below have it inlined.
 static inline void stbi__refill_buffer(stbi__context *s)
 {
    int n = (s->io.read)(s->io_user_data,(char*)s->buffer_start,s->buflen);

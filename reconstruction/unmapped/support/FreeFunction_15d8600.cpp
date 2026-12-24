@@ -10,8 +10,8 @@
 // Labels: v2
 // stbi__zget8, stbi__zreceive, stbi__zhuffman_decode, stbi__zhuffman_decode_slowpath: COMMUNITY(nothings/stb@21866938, MIT)
 // stbi__init_zdefaults: GUESS(low); a name of the older revision only, see the exposure line
-// Owner15d9460::DecodeSlow, CodeTable15d9460, value: from unmapped/support/Owner15d9460_15d9460.h, labelled there
-// i, k, code, next_code, sizes, s, c, fastv, b, zout, p, len, dist, z_codelength, lencodes, codelength_sizes, hlit, hdist, hclen, header, nlen, cmf, cm, flg, final, type: COMMUNITY(nothings/stb@21866938, MIT)
+// Owner15d9460::DecodeSlow, CodeTable15d9460, STBI__ZFAST_BITS, STBI__ZFAST_MASK, length_dezigzag, value: from unmapped/support/Owner15d9460_15d9460.h and unmapped/support/FreeFunction_5a37c0.h, labelled there
+// i, k, code, next_code, sizes, s, c, fastv, b, p, len, dist, z_codelength, lencodes, codelength_sizes, hlit, hdist, hclen, header, nlen, cmf, cm, flg, final, type: COMMUNITY(nothings/stb@21866938, MIT)
 // pixel_count, t: COMMUNITY(nothings/stb@21866938, MIT)
 // 0x15d9900 StbImageB::stbi__bitreverse16
 // 0x15d98a0 StbImageB::stbi__bit_reverse
@@ -44,8 +44,6 @@ inline int stbi__zhuffman_decode_slowpath(stbi__zbuf *a, stbi__zhuffman *z)
 {
    return reinterpret_cast<Owner15d9460 *>(a)->DecodeSlow(*reinterpret_cast<const CodeTable15d9460 *>(z));
 }
-
-inline int stbi__zhuffman_decode(stbi__zbuf *a, stbi__zhuffman *z);
 
 // Reverses the order of 16 bits.
 // Forced inline as upstream asks with its stbi_inline keyword.
@@ -133,8 +131,8 @@ void stbi__fill_bits(stbi__zbuf *z)
 }
 
 // Reads n bits of the zlib bit buffer.
-// Forced inline as upstream asks with its stbi_inline keyword. The repository has the function already, at
-// 0x15d9550; its callers were compiled with the body in view, so it stands here too.
+// Forced inline as upstream asks with its stbi_inline keyword.
+// Also a function of its own at 0x15d9550, which this repository has already.
 __forceinline unsigned int stbi__zreceive(stbi__zbuf *z, int n)
 {
    unsigned int k;
@@ -291,6 +289,7 @@ int stbi__parse_zlib_header(stbi__zbuf *a)
 }
 
 // Fills in the code lengths of the fixed Huffman codes.
+// A function of its own at 0x15d88d0.
 inline void stbi__init_zdefaults(void)
 {
    int i;

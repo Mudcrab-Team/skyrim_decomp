@@ -2,15 +2,12 @@
 // SPDX-License-Identifier: MIT (stb, Copyright (c) 2017 Sean Barrett; full text: licenses/stb.txt)
 // Code origin: adapted from stb_image.h; lines that changed after version 2.05 are written in the form of that version, and asserts are left out.
 // Labels: v2
-
 // stbi__unpremultiply_on_load, stbi__zdefault_length, stbi__zdefault_distance, stbi__zlength_base, stbi__zlength_extra, stbi__zdist_base, stbi__zdist_extra, png_sig: COMMUNITY(nothings/stb@21866938, MIT)
-// stbi__build_fast_ac, stbi__grow_buffer_unsafe, stbi__jpeg_huff_decode, stbi__extend_receive, stbi__jpeg_get_bits, stbi__jpeg_get_bit, stbi__jpeg_decode_block: COMMUNITY(nothings/stb@21866938, MIT)
-// stbi__jpeg_decode_block_prog_dc, stbi__jpeg_decode_block_prog_ac, stbi__clamp, stbi__idct_block, stbi__get_marker, stbi__jpeg_reset, stbi__parse_entropy_coded_data: COMMUNITY(nothings/stb@21866938, MIT)
-// stbi__jpeg_dequantize, stbi__process_marker, stbi__YCbCr_to_RGB_row, stbi__zget8, stbi__zreceive, stbi__zexpand, stbi__check_png_header: COMMUNITY(nothings/stb@21866938, MIT)
-// stbi__init_zdefaults: GUESS(low); a name of the older revision only, see the exposure line
+// stbi__build_fast_ac, stbi__grow_buffer_unsafe, stbi__jpeg_huff_decode, stbi__extend_receive, stbi__jpeg_decode_block, stbi__jpeg_decode_block_prog_dc: COMMUNITY(nothings/stb@21866938, MIT)
+// stbi__jpeg_decode_block_prog_ac, stbi__clamp, stbi__idct_block, stbi__jpeg_reset, stbi__parse_entropy_coded_data, stbi__jpeg_dequantize, stbi__check_png_header: COMMUNITY(nothings/stb@21866938, MIT)
 // StbImageB: GUESS(low); our names for this copy
-// fast_ac, h, j, n, data, hdc, hac, fac, b, dequant, x, out, out_stride, z, m, y, pcb, pcr, count, step, zout, s: COMMUNITY(nothings/stb@21866938, MIT)
-// buffer_start, buflen, code_bits, code_buffer, coeff, coeff_w, dc_pred, delta, eob_run, huff_ac, huff_dc, idct_block_kernel, img_buffer, img_buffer_end, img_comp, img_mcu_x, img_mcu_y, io, io_user_data, marker, maxcode, nomore, order, progressive, read, read_from_callbacks, restart_interval, scan_n, size, spec_end, spec_start, stbi__bmask, stbi__int16, stbi__int32, stbi__jbias, stbi__jpeg_dezigzag, stbi_uc, succ_high, succ_low, todo, tq, values: from unmapped/support/FreeFunction_5a37c0.h, labelled there
+// fast_ac, h, j, n, data, hdc, hac, fac, b, dequant, x, out, out_stride, z, s: COMMUNITY(nothings/stb@21866938, MIT)
+// buffer_start, buflen, code_bits, code_buffer, coeff, coeff_w, dc_pred, delta, eob_run, huff_ac, huff_dc, idct_block_kernel, img_buffer, img_buffer_end, img_comp, img_mcu_x, img_mcu_y, io, io_user_data, marker, maxcode, nomore, order, progressive, read, read_from_callbacks, restart_interval, scan_n, size, spec_end, spec_start, stbi__int16, stbi__int32, stbi_uc, succ_high, succ_low, todo, tq, values: from unmapped/support/FreeFunction_5a37c0.h, labelled there
 #pragma once
 
 #include "FreeFunction_5a37c0.h"
@@ -31,23 +28,14 @@ void stbi__build_fast_ac(stbi__int16 *fast_ac, stbi__huffman *h);
 void stbi__grow_buffer_unsafe(stbi__jpeg *j);
 int stbi__jpeg_huff_decode(stbi__jpeg *j, stbi__huffman *h);
 int stbi__extend_receive(stbi__jpeg *j, int n);
-int stbi__jpeg_get_bits(stbi__jpeg *j, int n);
-int stbi__jpeg_get_bit(stbi__jpeg *j);
 int stbi__jpeg_decode_block(stbi__jpeg *j, short data[64], stbi__huffman *hdc, stbi__huffman *hac, stbi__int16 *fac, int b, stbi_uc *dequant);
 int stbi__jpeg_decode_block_prog_dc(stbi__jpeg *j, short data[64], stbi__huffman *hdc, int b);
 int stbi__jpeg_decode_block_prog_ac(stbi__jpeg *j, short data[64], stbi__huffman *hac, stbi__int16 *fac);
 stbi_uc stbi__clamp(int x);
 void stbi__idct_block(stbi_uc *out, int out_stride, short data[64]);
-stbi_uc stbi__get_marker(stbi__jpeg *j);
 void stbi__jpeg_reset(stbi__jpeg *j);
 int stbi__parse_entropy_coded_data(stbi__jpeg *z);
 void stbi__jpeg_dequantize(short *data, stbi_uc *dequant);
-int stbi__process_marker(stbi__jpeg *z, int m);
-void stbi__YCbCr_to_RGB_row(stbi_uc *out, const stbi_uc *y, const stbi_uc *pcb, const stbi_uc *pcr, int count, int step);
-stbi_uc stbi__zget8(stbi__zbuf *z);
-unsigned int stbi__zreceive(stbi__zbuf *z, int n);
-int stbi__zexpand(stbi__zbuf *z, char *zout, int n);
-void stbi__init_zdefaults(void);
 int stbi__check_png_header(stbi__context *s);
 
 }  // namespace StbImageB

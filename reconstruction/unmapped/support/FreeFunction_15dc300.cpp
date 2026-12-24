@@ -4,9 +4,10 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // Adapted bodies: StbImageB::stbi__build_fast_ac, StbImageB::stbi__grow_buffer_unsafe, StbImageB::stbi__jpeg_huff_decode, StbImageB::stbi__extend_receive, StbImageB::stbi__jpeg_decode_block, StbImageB::stbi__jpeg_decode_block_prog_dc, StbImageB::stbi__jpeg_decode_block_prog_ac, StbImageB::stbi__clamp, StbImageB::stbi__idct_block, StbImageB::stbi__jpeg_reset, StbImageB::stbi__parse_entropy_coded_data, StbImageB::stbi__jpeg_dequantize, StbImageB::stbi__check_png_header, stb_image.h at 21866938, MIT
 // Labels: v2
-// stbi__refill_buffer, stbi__get8, stbi__f2f, stbi__fsh, STBI__IDCT_1D: COMMUNITY(nothings/stb@21866938, MIT)
-// s0, s1, s2, s3, s4, s5, s6, s7, t0, t1, t2, t3, p1, p2, p3, p4, p5, x0, x1, x2, x3, i, fast, rs, run, magbits, len, k, c, temp, sgn, diff, dc, t, zig, r, shift, bit, p, val: COMMUNITY(nothings/stb@21866938, MIT)
-// v, o, d, dcterm, w, ha, y2: COMMUNITY(nothings/stb@21866938, MIT)
+// stbi__refill_buffer, stbi__get8, stbi__jpeg_get_bits, stbi__jpeg_get_bit, stbi__f2f, stbi__fsh, STBI__IDCT_1D: COMMUNITY(nothings/stb@21866938, MIT)
+// s0, s1, s2, s3, s4, s5, s6, s7, t0, t1, t2, t3, p1, p2, p3, p4, p5, x0, x1, x2, x3, i, fast, rs, run, magbits, len, k, m, c, temp, sgn, diff, dc, t, zig, r, shift, bit, p: COMMUNITY(nothings/stb@21866938, MIT)
+// val, v, o, d, dcterm, w, ha, y, y2: COMMUNITY(nothings/stb@21866938, MIT)
+// FAST_BITS, STBI__MARKER_none, STBI__RESTART, stbi__bmask, stbi__jbias, stbi__jpeg_dezigzag: from unmapped/support/FreeFunction_5a37c0.h, labelled there
 // 0x15dda80 StbImageB::stbi__build_fast_ac
 // 0x15dd8e0 StbImageB::stbi__grow_buffer_unsafe
 // 0x15dd7c0 StbImageB::stbi__jpeg_huff_decode
@@ -78,9 +79,8 @@
 
 namespace StbImageB
 {
-inline stbi_uc stbi__get8(stbi__context *s);
-
 // Asks the caller's read function for the next block of input; at its end one zero byte is left in the buffer.
+// Also a function of its own at 0x15de4b0; the functions below have it inlined.
 static inline void stbi__refill_buffer(stbi__context *s)
 {
    int n = (s->io.read)(s->io_user_data,(char*)s->buffer_start,s->buflen);
@@ -232,8 +232,8 @@ __forceinline int stbi__jpeg_get_bits(stbi__jpeg *j, int n)
 }
 
 // Reads one bit of the JPEG bit buffer.
-// Forced inline as upstream asks with its stbi_inline keyword. The repository has the function already, at
-// 0x15dd670; its callers were compiled with the body in view, so it stands here too.
+// Forced inline as upstream asks with its stbi_inline keyword.
+// Also a function of its own at 0x15dd670, which this repository has already.
 __forceinline int stbi__jpeg_get_bit(stbi__jpeg *j)
 {
    unsigned int k;
