@@ -903,7 +903,8 @@ def compile_unit(ctx, root, compiled, recipe_rel, out_dir, tool):
     if problem:
         obj.unlink()
         raise Stop(COMPILE, f'the compiled object has {problem}',
-                   'write the code without section attributes, pragmas or linker settings; if it has none, open an issue',
+                   'write the code without section attributes, pragmas or linker settings, and without headers that '
+                   'add libraries; if it has none, open an issue',
                    object_problem=problem)
     if flavour == 'native' or (flavour == 'override' and ctx.windows):
         repo_files, tool_count, outside = classify_windows(opened, root, roots)

@@ -44,6 +44,15 @@ class ObjectShapeTests(unittest.TestCase):
             with self.subTest(text):
                 self.assertEqual(object_problem(obj(settings=SETTINGS + text)), SETTING)
 
+    def test_settings_with_a_name_that_is_not_ascii_are_read(self):
+        self.assertIsNone(object_problem(obj(settings='\ufeff   /DEFAULTLIB:"MSVCRT" /include:?\u00e9@@3HA ')))
+
+    def test_settings_without_data_in_the_file_are_refused(self):
+        unit = fx.Unit()
+        unit.define('F', unit.section('.text$mn', b'\xc3', fx.SCN_TEXT), storage=fx.STORAGE_EXTERNAL, function=True)
+        unit.section('.drectve', b'\0' * 4, 0xC0000080)  # uninitialized data
+        self.assertEqual(object_problem(unit.coff()), SETTING)
+
     def test_an_object_that_cannot_be_read_is_left_to_the_comparator(self):
         for blob in (b'', b'object', obj()[:60]):
             self.assertIsNone(object_problem(blob))

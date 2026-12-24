@@ -32,7 +32,8 @@ def object_problem(blob):
         return 'a section that ordinary code does not produce'
     for section in sections:
         if section.name == '.drectve':
-            text = section.data.decode('utf-8', 'replace').replace('\0', ' ')
-            if not all(SETTING.fullmatch(word) for word in text.split()):
+            # The compilers start the settings with a byte order mark when a name in them is not ASCII.
+            text = (section.data or b'').decode('utf-8-sig', 'replace').replace('\0', ' ')
+            if section.data is None or not all(SETTING.fullmatch(word) for word in text.split()):
                 return 'a linker setting that ordinary code does not produce'
     return None
