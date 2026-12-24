@@ -18,7 +18,7 @@
 // CI hash: 0xa9c370 ?_tr_stored_block@@YAXPEAUinternal_state@@PEADKH@Z
 // 0xa9c4e0 _tr_tally
 // CI hash: 0xa9c4e0 ?_tr_tally@@YAHPEAUinternal_state@@II@Z
-// _tr_flush_block, REP_3_6, REPZ_3_10, REPZ_11_138, put_short, w, send_bits, value, val, init_block, n, scan_tree, tree, prevlen, curlen, nextlen, count, max_count, min_count, build_bl_tree, max_blindex, detect_data_type, black_mask, bi_windup, copy_block, header, opt_lenb, static_lenb: COMMUNITY(madler/zlib@30a1c7065dc1dc2c2ed68ed403792b660bfdd805, Zlib)
+// _tr_flush_block, REP_3_6, REPZ_3_10, REPZ_11_138, put_short, w, send_bits, value, length, val, init_block, n, scan_tree, tree, prevlen, curlen, nextlen, count, max_count, min_count, build_bl_tree, max_blindex, detect_data_type, black_mask, bi_windup, copy_block, header, opt_lenb, static_lenb: COMMUNITY(madler/zlib@30a1c7065dc1dc2c2ed68ed403792b660bfdd805, Zlib)
 // BitWriterStatea9c600, Functiona9c600: from unmapped/support/FreeFunction_a9c600.h, labelled there
 #include "FreeFunction_a9bfa0.h"
 #include "FreeFunction_a9c600.h"
