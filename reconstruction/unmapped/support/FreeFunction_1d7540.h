@@ -1,13 +1,16 @@
 // SPDX-License-Identifier: CC0-1.0
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
+// Changed after the first version: the last three types come from a second table with its own bound
 // Function1d7540, g_primary1d7540, g_secondary1d7540: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-extern const char* g_primary1d7540[];
-extern const char* g_secondary1d7540[];
+// The names of the ten weapon types.
+extern const char* g_primary1d7540[10];  // 0x207b200
+// The names of the three kinds that follow them: spell, shield and torch.
+extern const char* g_secondary1d7540[3];  // 0x2078018
 
 const char* Function1d7540(int index);  // compared: 0x1d7540

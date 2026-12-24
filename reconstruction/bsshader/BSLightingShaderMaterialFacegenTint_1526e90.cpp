@@ -2,8 +2,9 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSShaderMaterial, BSLightingShaderMaterialBase, BSLightingShaderMaterial, BSLightingShaderMaterialSnow, BSLightingShaderMaterialHairTint, BSLightingShaderMaterialFacegenTint, Create, CopyMembers, DoIsCopy, ComputeCRC32, GetDefault, GetFeature, GetType, OnLoadTextureSet, ClearTextures, ReceiveValuesFromRootMaterial, GetTextures, SaveBinary, LoadBinary, _refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ShaderMemoryManager, shaderMemoryManager, Initialize, Allocate, state, TintColor, tint, snow, defaults, fields: GUESS(low) STANDIN
+// TintWithAlpha_1526f70, alpha, ChecksumFields, color, baseCRC: GUESS(low)
 // Creator entry, allocation size, base-constructor call and complete initialization: OBSERVED
-// Code origin: original creators and heap wrapper; declarations and constructor shapes adapted from existing reconstruction/bsshader material units. Adapted bodies: constructor initialization only.
+// Code origin: original creators and heap wrapper; declarations and constructor shapes adapted from existing reconstruction/bsshader material units. Adapted bodies: constructor initialization only. Changed since the first version: the checksum record names its color and opacity.
 // CI hash: 0x1526e90 ?Create@BSLightingShaderMaterialFacegenTint@@UEAAPEAVBSShaderMaterial@@XZ
 // 0x1526e90 BSLightingShaderMaterialFacegenTint::Create
 // CI hash: 0x1526f70 ?ComputeCRC32@BSLightingShaderMaterialFacegenTint@@UEAAII@Z
@@ -33,22 +34,28 @@ SOFTWARE.
 */
 #include "BSLightingShaderMaterialFacegenTint_1526e90.h"
 
-BSLightingShaderMaterialFacegenTint::BSLightingShaderMaterialFacegenTint() : tint{} {}
-
+// Makes a new material of this class with its default values.
 BSShaderMaterial* BSLightingShaderMaterialFacegenTint::Create()
 {
     return new BSLightingShaderMaterialFacegenTint();
 }
 
-// The observed checksum input contains an unwritten word after the three color channels.
-// Preserve that shipped behavior; the word's original purpose is unknown.
+// A color with an opacity; a plain color fills only its three channels.
+struct TintWithAlpha_1526f70 : public NiColor
+{
+    using NiColor::operator=;
+
+    float alpha;  // 0C
+};
+
+// Checksums the tint together with the checksum of the base class. The tint has no opacity to give, so the
+// record's opacity stays as it was; the original feeds it to the checksum all the same.
 std::uint32_t BSLightingShaderMaterialFacegenTint::ComputeCRC32(unsigned int seed)
 {
     struct ChecksumFields
     {
-        NiColor color;
-        std::uint32_t unrecovered0C;
-        std::uint32_t baseCRC;
+        TintWithAlpha_1526f70 color;  // 00
+        std::uint32_t baseCRC;        // 10
     } fields;
     fields.color = tint;
     fields.baseCRC = BSLightingShaderMaterialBase::ComputeCRC32(seed);

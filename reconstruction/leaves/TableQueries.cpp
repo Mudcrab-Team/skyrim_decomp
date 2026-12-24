@@ -1,5 +1,6 @@
 // Source exposure: binary-analysis (pinned image listings and project boundary metadata).
 // Code origin: original from local analysis. Adapted bodies: none.
+// Change to an earlier version: only the comment of Remainder_fc4f90, which now names the narrowing of the input.
 // SPDX-License-Identifier: CC0-1.0
 // TableQueries, QueryData: GUESS(low); descriptive names and partial layouts.
 // 0xab2590 TableQueries::InvertedMask_ab2590
@@ -116,7 +117,7 @@ bool TableQueries::TestBit_180680(const TestBitData* state, unsigned bit)
     return (state->value & (1u << bit)) != 0;
 }
 
-// Reduce an input value modulo the stored divisor.
+// Reduce the low 32 bits of the input modulo the stored divisor; the upper half is dropped.
 unsigned TableQueries::Remainder_fc4f90(const RemainderData* state, unsigned long long input)
 {
     return static_cast<unsigned>(input) % state->value;

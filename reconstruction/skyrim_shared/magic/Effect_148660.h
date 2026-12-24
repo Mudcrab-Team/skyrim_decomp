@@ -1,6 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
-// Effect, EffectArg, EffectSubobject, Function148660, Callee, HasFlagBit: GUESS(low)
+// Changed after the first version: the null check of the subobject is in the helper CallOn
+// Effect, EffectArg, EffectSubobject, Function148660, Callee, HasFlagBit, CallOn: GUESS(low)
 #pragma once
 
 #include <cstddef>

@@ -14,7 +14,8 @@
 // g_byte207b7e1: GUESS(low); a flag that must be set before the modifier is looked up; the merged unit skyrim_shared/actors/PlayerCharacter_754870.h guards its lookup of the same form the same way
 // g_imageSpaceModifier31a5818: GUESS(low); the cached hit-shader image space modifier, named by its address
 // kHitShaderFormID: GUESS(low); the form ID of the modifier the command triggers
-// strength, modifier: GUESS(low)
+// GetHitShaderModifier35ece0: GUESS(low); changed after review: the lookup is a function of its own; it returns null while the flag is clear, and the command, like the compared code, does not test for that
+// strength: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -45,6 +46,18 @@ constexpr std::uint32_t kHitShaderFormID = 0x162;
 
 extern std::uint8_t           g_byte207b7e1;
 extern TESImageSpaceModifier* g_imageSpaceModifier31a5818;
+
+// Returns the hit-shader image space modifier, which is looked up once and kept, or null while the flag is clear.
+inline TESImageSpaceModifier* GetHitShaderModifier35ece0()
+{
+    if (g_byte207b7e1 == 0) {
+        return nullptr;
+    }
+    if (!g_imageSpaceModifier31a5818) {
+        g_imageSpaceModifier31a5818 = dynamic_cast<TESImageSpaceModifier*>(TESForm::LookupByID(kHitShaderFormID));
+    }
+    return g_imageSpaceModifier31a5818;
+}
 
 class Script
 {

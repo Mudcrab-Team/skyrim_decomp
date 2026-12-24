@@ -1,8 +1,10 @@
-// SPDX-License-Identifier: CC0-1.0
-// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling sources through the origin check; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // Partition::SaveBinary: CRASHLOGGER_PDB(59818@2026.10.24)
-// Partition, PartitionOutput, PartitionStream, PartitionTriangles, PartitionBuffer, reserved, PartitionHeap, PartitionHeapState, PartitionStorage, PartitionInitialize, PartitionAllocate, PartitionRelease, Partition::indexCount, PartitionOutput::write, position, transfer, output, data, format, bones, weights, vertexMap, boneIndices, indices, stripLengths, vertexCount, triangleCount, boneCount, stripCount, weightsPerVertex, detail, globalBuffer, triangles, unknown: GUESS(low)
+// Partition, PartitionOutput, PartitionStream, PartitionTriangles, PartitionBuffer, PartitionBuffer::Open, PartitionBuffer::Close, source, reserved, PartitionHeap, PartitionHeapState, PartitionStorage, PartitionInitialize, PartitionAllocate, PartitionRelease, Partition::indexCount, PartitionOutput::write, position, transfer, output, data, format, boneIndices, indices, vertexCount, triangleCount, boneCount, stripCount, weightsPerVertex, detail, globalBuffer, triangles, unknown: GUESS(low)
+// bones, weights, vertexMap, stripLengths: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141bc0000_b_o2.cpp:80 resembles Partition::SaveBinary (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstdint>
@@ -36,18 +38,33 @@ struct PartitionTriangles
     std::uint16_t* data;
 };
 
-struct PartitionBuffer
-{
-    std::uint64_t format;
-    std::uint16_t* data;
-};
-
 struct PartitionHeap;
 extern unsigned PartitionHeapState;
 extern PartitionHeap PartitionStorage;
 extern void PartitionInitialize(PartitionHeap*, unsigned*);
-extern PartitionBuffer* PartitionAllocate(PartitionHeap*, std::size_t, unsigned, bool);
-extern void PartitionRelease(PartitionBuffer*, std::size_t);
+extern void* PartitionAllocate(PartitionHeap*, std::size_t, unsigned, bool);
+extern void PartitionRelease(void*, std::size_t);
+
+// A view of a triangle buffer: how the buffer is laid out and where its indices are. It has its own small block, which
+// Open takes from the partition heap and Close gives back.
+struct PartitionBuffer
+{
+    static PartitionBuffer* Open(const PartitionTriangles& source)
+    {
+        if (PartitionHeapState != 2) {
+            PartitionInitialize(&PartitionStorage, &PartitionHeapState);
+        }
+        auto* view = static_cast<PartitionBuffer*>(PartitionAllocate(&PartitionStorage, sizeof(PartitionBuffer), 0, false));
+        view->format = source.format;
+        view->data = source.data;
+        return view;
+    }
+
+    void Close() { PartitionRelease(this, sizeof(PartitionBuffer)); }
+
+    std::uint64_t format;
+    std::uint16_t* data;
+};
 
 class Partition
 {

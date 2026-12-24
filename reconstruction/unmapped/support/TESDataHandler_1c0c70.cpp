@@ -27,6 +27,35 @@ static inline bool TESListContains(unsigned id)
     return false;
 }
 
+// Whether a file is absent or has already been loaded.
+inline bool TESListNothingToLoad(TESListFile* file)
+{
+    return !file || TESListLoaded(file);
+}
+
+// Decide from the header of a group record whether the whole group can be skipped.
+inline bool TESListSkipsGroup(TESListFile* file, const TESListRecord* record)
+{
+    if (!record) {
+        return false;
+    }
+    switch (record->id) {
+    case 4:
+    case 5:
+    case 9:
+        return TESListNothingToLoad(file);
+    case 7:
+        if (TESListCurrent && TESListCurrent->code != 90) {
+            unsigned id = TESListCurrent->value;
+            TESListAdjust(id, file);
+            return !TESListContains(id);
+        }
+        return false;
+    default:
+        return false;
+    }
+}
+
 // Process grouped records and index loaded forms by name while tracking file progress.
 bool TESDataHandler::ConstructObjectList(TESListFile* file, bool mode)
 {
@@ -47,29 +76,11 @@ bool TESDataHandler::ConstructObjectList(TESListFile* file, bool mode)
         bool advance = true;
         more = true;
         if (TESListType(file) == 2) {
-            const auto* record = &file->record;
-            if (record) {
 // Some group records advance the file directly when skipped.
-                bool skip = false;
-                switch (record->id) {
-                case 4:
-                case 5:
-                case 9:
-                    skip = !file || TESListLoaded(file);
-                    break;
-                case 7:
-                    if (TESListCurrent && TESListCurrent->code != 90) {
-                        unsigned id = TESListCurrent->value;
-                        TESListAdjust(id, file);
-                        skip = !TESListContains(id);
-                    }
-                    break;
-                }
-                if (skip) {
-                    advance = false;
-                    if (!TESListSkip(file)) {
-                        more = false;
-                    }
+            if (TESListSkipsGroup(file, &file->record)) {
+                advance = false;
+                if (!TESListSkip(file)) {
+                    more = false;
                 }
             }
         } else if (TESListType(file) == 86) {

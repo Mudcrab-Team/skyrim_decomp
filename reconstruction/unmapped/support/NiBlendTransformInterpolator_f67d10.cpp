@@ -1,8 +1,10 @@
 // SPDX-License-Identifier: CC0-1.0
 // Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
+// Change to an earlier body: the invalid rotation test reads the named constant at rva 0x17f4248 instead of a literal.
 // Recipe: reconstruction/recipes/o2-fpfast.json
 // 0xf67d10 NiBlendTransformInterpolator::Update1
+// CI hash: 0xf67d10 ?Update1@NiBlendTransformInterpolator@@QEAA_NMPEAXAEAUNiBlendTransform@@@Z
 // Adapted bodies: none.
 #include "NiBlendTransformInterpolator_f67d10.h"
 
@@ -16,7 +18,7 @@ static inline bool NiBlendUpdateSingle(NiBlendTransformInterpolator& source, flo
     }
     auto child = source.singleSource;
     if (child->dispatch->update(child, time, target, output)) {
-        if (output.rotation.x != -FLT_MAX) {
+        if (output.rotation.x != g_niBlendInvalidFloat_17f4248) {
             auto q = output.rotation;
             float inverse = 1.0f / std::sqrt(q.w * q.w + q.x * q.x + q.y * q.y + q.z * q.z);
             q.w *= inverse;
