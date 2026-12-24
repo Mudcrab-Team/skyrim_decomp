@@ -1,17 +1,21 @@
-// Source exposure: mixed (community headers; the pinned image listing; CrashLogger PDB names).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below
+// Source exposure: mixed (community headers; the public Fallout 4 sibling decompilation; the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing, later revised after the Fallout 4 method; names as labelled below
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405f0000_e_o2.cpp:35
+// Adapted bodies: TESRace::GetModelLength, from the method of the same name in momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405f0000_e_o2.cpp (CC0-1.0)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESRace, TESModel, GetModel, SetModel, model, BSFixedString, skeletonModels, SEX, kMale, kFemale, kTotal, BSFixedString::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSFixedString::HasValue: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESRace::Function3e35f0, TESModel::Slot01..Slot03, TESModel::pad10, pad000, HasModelPath: GUESS(low)
+// TESRace::GetModelLength, BSFixedString::QLength: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// TESRace::GetSkeletonModel, TESModel::Slot01..Slot03, TESModel::pad10, pad000: GUESS(low)
 #pragma once
 
+#include <cstddef>
 #include <cstdint>
 
 class BSFixedString
 {
 public:
-    std::int32_t HasValue() const;  // CrashLogger suffix _140C28FE0 dropped
+    // The number of characters, zero without a string; callee at 0xeb1380, declared only.
+    std::uint32_t QLength() const;
 
     const char* data;  // 00
 };
@@ -29,12 +33,7 @@ public:
     BSFixedString model;  // 08
     std::uint8_t  pad10[0x18];
 };
-
-// Whether an optional model has a path set; an absent model has none.
-inline std::int32_t HasModelPath(const TESModel* a_model)
-{
-    return a_model ? a_model->model.HasValue() : 0;
-}
+static_assert(sizeof(TESModel) == 0x28, "TESModel size");
 
 enum class SEX : std::int32_t
 {
@@ -46,8 +45,19 @@ enum class SEX : std::int32_t
 class TESRace
 {
 public:
-    std::int32_t Function3e35f0(SEX a_sex) const;  // compared: 0x3e35f0
+    // Returns the skeleton model of a_sex, or the male one when that has no path.
+    const TESModel* GetSkeletonModel(SEX a_sex) const
+    {
+        const TESModel* skeleton = &skeletonModels[static_cast<std::int32_t>(a_sex)];
+        if (skeleton->model.QLength() == 0) {
+            skeleton = &skeletonModels[static_cast<std::int32_t>(SEX::kMale)];
+        }
+        return skeleton;
+    }
+
+    std::uint32_t GetModelLength(SEX a_sex) const;  // compared: 0x3e35f0
 
     std::uint8_t pad000[0x98];
     TESModel     skeletonModels[2];  // 098
 };
+static_assert(offsetof(TESRace, skeletonModels) == 0x98, "TESRace::skeletonModels offset");

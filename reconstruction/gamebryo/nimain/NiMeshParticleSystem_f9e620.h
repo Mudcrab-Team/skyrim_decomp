@@ -1,8 +1,13 @@
-// Source exposure: mixed (community headers; compared functions from the pinned image).
+// Source exposure: mixed (community headers; CrashLogger PDB names; Fallout 3 and Fallout 4 sibling source, for comparison only; compared functions from the pinned image).
 // Code origin: original reconstruction from the pinned image listing and CrashLogger PDB layout.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c60000_1_o2.cpp:403 (similar body: NiMeshParticleSystem::UpdateDownwardPass; opened after this unit was merged, nothing was taken from it)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140050000_3_o2.cpp:231 (similar body: NiObject::IsKindOf; opened after this unit was merged, nothing was taken from it)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00780000_o2.cpp:25926 (similar body: NiObject::IsKindOf; opened after this unit was merged, nothing was taken from it)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d95240.cpp:1117 (similar body: TestBit; opened after this unit was merged, nothing was taken from it)
 // NiRTTI, NiObject, NiObjectNET, NiAVObject, BSGeometry, NiParticles, NiParticleSystem, NiMeshParticleSystem, NiMeshParticleSystem::UpdateDownwardPass, NiMeshParticleSystem::time, NiMeshParticleSystem::updateControllers, NiUpdateData, NiUpdateData::time, NiUpdateData::flags, NiTimeController, BSGeometry::alphaProperty, BSGeometry::shaderProperty: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiUpdateFlags, kNiUpdateControllers, kNiUpdateDeferred, g_updateCtlrRTTI, NiObjectNET::UpdateObjectControllers, NiTimeController::Update, NiAVObject::UpdateWorldBound, NiAVObject::UpdateWorldData, IsUpdateCtlr, TestBit: GUESS(low)
+// NiUpdateFlags, kNiUpdateControllers, kNiUpdateDeferred, g_updateCtlrRTTI, NiObjectNET::UpdateObjectControllers, IsUpdateCtlr, TestBit: GUESS(low)
+// NiTimeController::Update, NiAVObject::UpdateWorldBound, NiAVObject::UpdateWorldData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>
