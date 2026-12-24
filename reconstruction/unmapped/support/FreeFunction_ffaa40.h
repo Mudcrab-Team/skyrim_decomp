@@ -2,7 +2,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: Functionffaa40.
 // Functionffaa40: GUESS(low); the name is our own, the body is adapted from the file named in the .cpp
-// g_imp_strcpy_s17c91f0, g_imp__splitpath_s17c8d18, g_imp__makepath_s17c8d28, path, buf, len, z, dir, drive, dirLen, parent, r: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
+// path, buf, len, z, dir, drive, dirLen, parent, r: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
+// g_imp_strcpy_s17c91f0, g_imp__splitpath_s17c8d18, g_imp__makepath_s17c8d28: GUESS(low); names not declared by the file named in the .cpp
 // StrcpyS_ffaa40, SplitpathS_ffaa40, MakepathS_ffaa40: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here or with an address added here
 // Functionec0d80: GUESS(low); names chosen here: unk and Unk_ names say the place, the others the use
 #pragma once

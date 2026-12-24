@@ -4,7 +4,8 @@
 // Function10778d0, Free10778d0, Constraint_10778d0, Bone_10778d0, Skeleton_10778d0, Ragdoll_10778d0: GUESS(low); own names, the address is in them
 // Unwrap_b79bc0, ClearFirst_b65880, ClearSecond_b64c60, Stop_10778d0: GUESS(low); own names, the address is in them
 // Type, Slot00, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot0A, m_pConstraint, m_iCount, m_pSkeleton: GUESS(low)
-// ragdoll, count, index, entryIndex, indices, entries: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); as the file named in the .cpp has them
+// count, index, entryIndex: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); as the file named in the .cpp has them
+// ragdoll, indices, entries: GUESS(low); names not declared by the file named in the .cpp
 // bEnable, kStop, pkBone, pkConstraint: GUESS(low) STANDIN; placeholder names
 // m_ucEnable, unk00, unk28, unk38: GUESS(low)
 #pragma once

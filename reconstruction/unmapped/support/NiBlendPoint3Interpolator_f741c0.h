@@ -2,8 +2,9 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // NiPoint3, g_zeroPoint331c458, g_unsetPoint20cf2c0: from gamebryo/nimain/NiQuatTransform.h, labelled there
-// NiBlendPoint3Interpolator_f741c0, NiPoint3_f741c0, NiInterpolator_f741c0, InterpArrayItem_f741c0, NiObjectNET_f741c0: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial views: only what the code uses is declared
-// BlendValues, updateTime, Update, Unk_00 to Unk_26, a_time, a_target, a_value, interpolator, normalizedWeight, flags, arraySize, items, value, valid, x, y, z: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// NiBlendPoint3Interpolator_f741c0, NiPoint3_f741c0, NiInterpolator_f741c0, InterpArrayItem_f741c0, NiObjectNET_f741c0: GUESS(low); names not declared by the file named in the .cpp
+// Unk_00 to Unk_26: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// BlendValues, updateTime, Update, a_time, a_target, a_value, interpolator, normalizedWeight, flags, arraySize, items, value, valid, x, y, z: GUESS(low); names not declared by the file named in the .cpp
 // g_blendInvalidTime: GUESS(low); as unmapped/support/NiBlendAccumTransformInterpolator_f6b080.h names it
 // unk00, unk08, unk10, unk1A, unk1C, unk28: GUESS(low)
 // a, b, c, child, entry, i, p, result, result_, sampleTime, t, target, time, totalWeight: GUESS(low) STANDIN; placeholder names
