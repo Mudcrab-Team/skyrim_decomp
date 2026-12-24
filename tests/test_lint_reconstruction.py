@@ -6,7 +6,9 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
@@ -84,6 +86,25 @@ class LintTests(unittest.TestCase):
                 problems = lint.lint_file(self.root, path, BUILD)
                 expected = [] if allowed else [f'{path}: header must declare a free function with a name-origin label']
                 self.assertEqual(problems, expected)
+
+    def test_free_function_header_accepts_a_function_of_a_named_namespace(self):
+        path = 'reconstruction/misc/FreeFunction_1234.h'
+        for label, declaration, allowed in (
+                ('RunExample', 'namespace Tools\n{\nclass Part;\nvoid RunExample();\n}', True),
+                ('Tools::RunExample', 'namespace Tools {\nstruct Part { int a; };\nvoid RunExample();\n}', True),
+                ('A::B::RunExample', 'namespace A::B {\nvoid RunExample();\n}', True),
+                ('A::B::RunExample', 'namespace A {\nnamespace B {\nvoid RunExample();\n}\n}', True),
+                ('RunExample', 'namespace Tools {\nint value;\n}\nvoid RunExample();', True),
+                ('Other::RunExample', 'namespace Tools {\nvoid RunExample();\n}', False),
+                ('RunExample', 'namespace Tools {\nvoid DifferentName();\n}', False),
+                ('RunExample', 'namespace Tools {\nclass Owner {\npublic:\n    void RunExample();\n};\n}', False),
+                ('RunExample', 'namespace {\nvoid RunExample();\n}', False),
+                ('RunExample', 'namespace Tools {\n/*\nvoid RunExample();\n*/\n}', False)):
+            with self.subTest(label=label, declaration=declaration):
+                (self.root / path).write_text(f'// Source exposure: binary-analysis\n// {label}: GUESS(low)\n'
+                                              f'#pragma once\n{declaration}\n')
+                expected = [] if allowed else [f'{path}: header must declare a free function with a name-origin label']
+                self.assertEqual(lint.lint_file(self.root, path, BUILD), expected)
 
     def test_standard_instantiation_unit_passes(self):
         header = ("// Source exposure: binary-analysis\n"
@@ -473,6 +494,88 @@ class ReviewerFollowUpTests(LintTests):
             self.assertEqual(self.problems(), [])
         finally:
             lint.FREEFORM_LABEL_FILES = original
+
+
+class LibraryTableTests(unittest.TestCase):
+    """A list of bytes is accepted only as a recorded table of a labelled library. The table here is made up."""
+    ROWS = '{ 1, 2, 3, 4, 5, 6, 7, 8 },\n    { 8, 7, 6, 5, 4, 3, 2, 1 },'
+    LABEL = '// g_toy: COMMUNITY(someone/toylib@0123abcd, MIT)\n'
+
+    def setUp(self):
+        known = {lint.table_digest('{ %s }' % self.ROWS): ('someone/toylib', 'toy.cpp at 0123abcd, g_toy')}
+        patch = mock.patch.object(lint, 'LIBRARY_TABLES', known)
+        patch.start()
+        self.addCleanup(patch.stop)
+
+    def hits(self, rows, label=LABEL, tail=''):
+        text = f'{label}namespace toy {{\nstatic const unsigned char g_toy[2][8] = {{\n    {rows}\n}};\n{tail}}}\n'
+        return sum('raw bytes' in p for p in lint.construct_problems('reconstruction/a/Toy.h', text))
+
+    def test_the_recorded_table_is_accepted_in_any_layout(self):
+        self.assertEqual(self.hits(self.ROWS), 0)
+        self.assertEqual(self.hits(self.ROWS.replace(' ', '').rstrip(',') + ' // the last row'), 0)
+
+    def test_the_library_label_is_required(self):
+        for label in ('', '// g_toy: COMMUNITY(someone/other@0123abcd, MIT)\n'):
+            self.assertEqual(self.hits(self.ROWS, label), 2)
+
+    def test_other_values_are_refused(self):
+        self.assertEqual(self.hits(self.ROWS.replace('5, 6', '6, 5')), 2)
+        self.assertEqual(self.hits(self.ROWS + ' { 1, 2, 3, 4, 5, 6, 7, 8 },'), 3)
+        self.assertEqual(self.hits(self.ROWS.split('\n')[0]), 1)
+
+    def test_a_list_beside_or_in_a_comment_of_the_table_is_refused(self):
+        extra = '{ 9, 9, 9, 9, 9, 9, 9, 9 }'
+        self.assertEqual(self.hits(self.ROWS, tail=f'static const unsigned char g_other[8] = {extra};\n'), 1)
+        self.assertEqual(self.hits(f'{self.ROWS} /* {extra} */'), 1)
+
+    def test_the_digest_ignores_comments_and_layout_only(self):
+        self.assertEqual(lint.table_digest('{ 1, /* a */ 2, // b\n }'), lint.table_digest('{1,2}'))
+        self.assertNotEqual(lint.table_digest('{ 1, 2 }'), lint.table_digest('{ 2, 1 }'))
+
+    def test_a_recorded_table_inside_another_initializer_is_refused(self):
+        text = f'{self.LABEL}Outer g_outer = {{ .rows = {{\n    {self.ROWS}\n}} }};\n'
+        self.assertEqual(lint.library_table_braces(text), set())
+
+    def test_a_hostile_file_stays_fast(self):
+        started = time.monotonic()
+        copies = 10000  # of an accepted table, beside as many other braces, with the label at the end
+        text = f'a = {{ {self.ROWS} }};\n' * copies + '{}' * copies * 5 + '\n'
+        self.assertEqual(len(lint.library_table_braces(text + self.LABEL)), 3 * copies)
+        lint.library_table_braces(self.LABEL + '={' + '/* ' * 20000 + '}')
+        lint.library_table_braces(self.LABEL + '={' * 30000)
+        lint.library_table_braces(self.LABEL + '={' * 15000 + '}' * 15000)
+        self.assertLess(time.monotonic() - started, 5)
+
+
+class LibraryTableRecordTests(unittest.TestCase):
+    def test_every_recorded_table_names_a_known_library_and_its_revision(self):
+        for digest, (repository, place) in lint.LIBRARY_TABLES.items():
+            self.assertRegex(digest, r'\A[0-9a-f]{64}\Z')
+            self.assertIn(repository, lint.MIT_LIBRARIES)
+            self.assertRegex(place, r' at [0-9a-f]{8}, \S')
+
+
+class LineNumberTests(unittest.TestCase):
+    def test_line_of_counts_the_line_feeds_before_a_position(self):
+        for text in ('', '\n', 'a\n\nb\r\nc', 'abc'):
+            for pos in range(len(text) + 1):
+                self.assertEqual(lint.line_of(text, pos), text.count('\n', 0, pos) + 1, (text, pos))
+
+    def test_a_file_full_of_findings_stays_fast(self):
+        started = time.monotonic()
+        for line, count in (('{1,2,3,4,5,6,7,8}\n', 100000), ('__declspec( naked\n', 50000)):
+            problems = lint.construct_problems('reconstruction/a/B.h', line * count)
+            self.assertGreaterEqual(len(problems), count)
+            self.assertIn(f':{count}: ', problems[-1])
+        self.assertIsNone(lint.GPL_LABEL.search('// COMMUNITY(\n' * 100000))
+        self.assertLess(time.monotonic() - started, 20)
+
+    def test_codegen_word_is_found_up_to_the_closing_parenthesis(self):
+        for text, count in (('__declspec(noinline, naked) x', 1), ('__declspec(a(b) naked) x', 1), ('__declspec(a) naked', 0),
+                            ('__declspec(a __declspec(naked)) x', 2), ('__declspec(a naked', 1), ('__declspec(nakedx)', 0),
+                            ('naked __declspec(a)', 0), (') __declspec (safebuffers)', 1)):
+            self.assertEqual(len(lint.codegen_declspecs(text)), count, text)
 
 
 class IncludeNameTests(LintTests):

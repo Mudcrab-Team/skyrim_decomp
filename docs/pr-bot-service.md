@@ -22,6 +22,10 @@ After `init`, edit the generated `service.toml` to set `login`, `target_image` a
 root of the unpacked pinned toolchain and SDK if you installed them elsewhere. The
 runner's image defaults to the configured target image. Both files stay private.
 
+`max_parallel` in `service-runners.json` is how many compiles the host runs at once, for all PRs together.
+`init` writes half the machine's logical cores, from 2 to 8. A file written before that rule says 2: on a
+machine with more cores, raise it by hand and restart the bot.
+
 ## Windows
 
 Run in PowerShell. The Python commands work with the standard Python launcher.
@@ -137,8 +141,9 @@ replayed again until `origin/main` moves, except that a head whose replay skippe
 after 10 minutes. The log says `auto-deploy: pinned ...`, `a new revision is pinned`
 and, after the restart, `running revision ...`; the time between the first and the last is the deploy latency.
 
-If a PR is still running after the drain timeout, the bot forces the exit. The default is the longest single
-stage plus 900 seconds (about 12 hours with the default settings). `pr_bot.py --poll --drain-timeout SECONDS`
+If a PR is still running after the drain timeout, the bot forces the exit. The default is one hour: until the exit
+no new PR is taken, and a PR that is cut off only repeats the step it was on. A merge under way is not cut, up to the
+longest single stage plus 900 seconds (about 12 hours). `pr_bot.py --poll --drain-timeout SECONDS`
 sets another limit when you start the bot yourself; the service does not pass it. The hourly
 `--restart-after` restart never drains: the bot keeps taking PRs and exits only when nothing is running.
 
@@ -157,6 +162,11 @@ cause. A failed call is classified from its own message (rate limit, secondary l
 client error) and the shared backoff follows the cause: seconds for a blip, minutes for an abuse limit, the reset
 time for an exhausted quota. A held self-review is looked at again only when its PR changes.
 
+### Your own PRs
+
+A bot ignores PRs opened by the account it runs under; another maintainer's bot takes them. Set `SR_BOT_OWN_PRS=1` in
+`[extra_env]` to let it take them, for example in a repository with one bot.
+
 ### Status board
 
 Every running bot keeps one comment on [the board issue](https://github.com/Mudcrab-Team/skyrim_decomp/issues/3534)
@@ -164,6 +174,12 @@ with the revision it runs, the one it approved last, what it is doing about upda
 It posts when something changes and at least every 15 minutes. Give each bot a name with `SR_BOT_NAME` in
 `[extra_env]` (letters, digits, `-` and `_`); without one it is `bot-` plus a random ID kept in
 `.local/pr-bot/bot-status.json`. Do not copy that file to another host: two bots would share one comment.
+
+Once an hour the comment also says where the last hour went: how often each step ran and for how long, the PRs in work
+and their step, the number and length of the AI review calls, and the machine's load and free memory. The comment's edit
+history keeps the earlier hours, so a slow bot can be looked into without its log. On a PR, the bot's status comment
+says which step it is on and for how long. The line appears after a minute of work, is renewed about every 10 minutes and
+goes away with the result.
 
 An account with write access can comment `/update`, or `/update NAME` for one bot. The bot drops the retry delay of a
 failed update, replays the newest `origin/main` as usual, waits at most an hour for running PRs (never cutting a merge
