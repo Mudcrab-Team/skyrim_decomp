@@ -301,7 +301,7 @@ When the poll loop starts no new turn, or a status update does not finish, for a
 loop meant to make, a watchdog thread writes two stack snapshots of all threads to the bot's log, a minute apart, and
 posts one line on the board issue; it stops and restarts nothing.
 The bot does nothing while its host sleeps, so keep the host awake (on macOS, for example with `caffeinate -i`); the
-watchdog only logs how long it slept.
+watchdog only logs how long it slept, and only on macOS and Linux hosts.
 
 ### Merged functions without a record
 
