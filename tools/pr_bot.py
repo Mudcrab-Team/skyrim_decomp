@@ -5808,9 +5808,13 @@ class Bot:
             done = self.run([sys.executable, 'tools/verifier/reuse_confirms.py'], cwd=self.tree, check=False,
                             input=json.dumps(wanted).encode(), timeout=self.config['compare_timeout'])
             reused = {dest for dest in dests if str(dest) in json.loads(done.stdout.decode().strip().splitlines()[-1])}
-        except (Stop, subprocess.TimeoutExpired, OSError, ValueError, IndexError, TypeError):
-            return set()  # only a speed-up; every one is then confirmed as usual
-        print(f'{stamp()} records: {len(reused)} of {len(dests)} confirmation(s) reused', flush=True)
+        except (Stop, subprocess.TimeoutExpired, OSError, ValueError, IndexError, TypeError) as exc:
+            # Only a speed-up; every one is then confirmed as usual.
+            print(f'{stamp()} records: no confirmation reused ({type(exc).__name__})', file=sys.stderr, flush=True)
+            return set()
+        why = stderr_tail(done.stderr)
+        print(f'{stamp()} records: {len(reused)} of {len(dests)} confirmation(s) reused' + (f'; last problem: {why}' if why else ''),
+              flush=True)
         return reused
 
     def confirm_all(self, dests, checked=None):
@@ -9737,8 +9741,8 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
     finally:
         for ex in executors:
             ex.shutdown(wait=not forced_restart, cancel_futures=forced_restart)
-    if board is not None:
-        board.keep_work()
+        if board is not None:
+            board.keep_work()
     if forced_restart and force_exit is not None:
         force_exit()
     return 0

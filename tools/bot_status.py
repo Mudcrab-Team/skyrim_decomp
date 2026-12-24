@@ -194,6 +194,7 @@ class Board:
     def __init__(self, api, issue, login, work, running, watcher=None, mode='auto', name=None, clock=time.time,
                  log=print, summary=None):
         self.summary, self.work, self.summed = summary, None, clock()
+        self.saving = threading.Lock()
         self.api, self.issue, self.login, self.running = api, issue, login, running
         self.watcher, self.mode, self.clock, self.log = watcher, mode, clock, log
         self.roots = [work, *(getattr(watcher, name, work) for name in ('root', 'source'))]
@@ -223,12 +224,13 @@ class Board:
     def save(self, **changes):
         """Write the state with `changes` (None removes a key). Memory changes only once the file has: a failed save
         leaves everything for the next tick."""
-        saved = {key: value for key, value in {**self.saved, **changes}.items() if value is not None}
-        temporary = self.path.with_suffix('.tmp')
-        temporary.parent.mkdir(parents=True, exist_ok=True)
-        temporary.write_text(json.dumps(saved, indent=1), encoding='utf-8')
-        temporary.replace(self.path)
-        self.saved = saved
+        with self.saving:  # a forced restart keeps its last summary while a tick may still run
+            saved = {key: value for key, value in {**self.saved, **changes}.items() if value is not None}
+            temporary = self.path.with_suffix('.tmp')
+            temporary.parent.mkdir(parents=True, exist_ok=True)
+            temporary.write_text(json.dumps(saved, indent=1), encoding='utf-8')
+            temporary.replace(self.path)
+            self.saved = saved
 
     def due(self):
         return self.ticked is None or self.clock() - self.ticked >= TICK_EVERY
@@ -348,16 +350,16 @@ class Board:
             return
         self.sum_up(now)
 
-    def sum_up(self, now):
+    def sum_up(self, now, *more):
         self.summed = now
-        self.work = dict(work=[censor(line, self.roots, limit=1000) for line in self.summary()], work_at=utc(now))
+        self.work = dict(work=[censor(line, self.roots, limit=1000) for line in (*self.summary(), *more)], work_at=utc(now))
         self.save(**self.work)
 
     def keep_work(self):
         """Leave a last summary for the next process, which posts it at its first check-in. Never raises."""
         try:
             if self.summary is not None:
-                self.sum_up(self.clock())
+                self.sum_up(self.clock(), 'The bot stopped here; the next summary comes about an hour after it started again')
         except Exception as exc:  # noqa: BLE001 - the board is an extra; the restart must go on
             self.log(f'board: {censor(f"{type(exc).__name__}: {exc}", self.roots)}', file=sys.stderr, flush=True)
 

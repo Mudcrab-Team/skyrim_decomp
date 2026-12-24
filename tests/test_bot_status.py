@@ -127,7 +127,7 @@ class WorkTests(BoardCase):
         after = self.board(watcher=Watcher())
         after.summary = lambda: ['No PR work']
         after.tick()
-        self.assertIn('- Running: #7, writing the result, for 103 min', self.status())
+        self.assertIn('- Running: #7, writing the result, for 103 min\n- The bot stopped here', self.status())
         self.hub.now += bot_status.WORK_EVERY
         after.tick()
         self.assertNotIn('#7', self.status())
@@ -559,7 +559,9 @@ class LoopTests(PoolTests):
         return bool(forced)
 
     def test_a_drain_is_cut_short_only_after_an_update_and_never_during_a_landing(self):
-        self.assertFalse(self.drain(LoopBoard()))
+        board = LoopBoard()
+        self.assertFalse(self.drain(board))
+        self.assertTrue(board.kept)  # an ordinary restart too
         board = LoopBoard(hurry=True)
         self.assertTrue(self.drain(board))
         self.assertTrue(board.kept)  # its last summary, before the exit

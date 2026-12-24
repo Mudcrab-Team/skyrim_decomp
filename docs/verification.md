@@ -806,11 +806,12 @@ symbol to be among them, so both hosts are bound to the same function. The bot b
 record without both hosts is refused as before.
 
 When a PR gets a new push, the bot compares every unit on the first host again, but does not repeat a function's
-first-host confirmation when nothing it was made from has changed. An earlier head's confirmation is reused only when
-it passed on the registered first host and its inputs hash the same now: sources, comparator, recipe, compiler pins,
-function and symbol map, which the new head's own compare has just bound (`tools/verifier/reuse_confirms.py`). Its
-toolchain check is the fresh one that earlier run made. The record is built and validated for the new head as before,
-and the CI hash run is always the new head's own.
+first-host confirmation when nothing it was made from has changed (`tools/verifier/reuse_confirms.py`). An earlier
+head's confirmation is reused only when it passed on the registered first host at most seven days ago, no newer one
+from the same inputs failed, and these inputs hash the same now: sources, comparator, recipe, compiler pins, target,
+function and the symbol map that the record build has just bound for the new head. Its toolchain check is the fresh one
+that run made, so a change to the host's compiler or runner config since then is not noticed by it. The record is built
+and validated for the new head as before, and the CI hash run is always the new head's own.
 
 For repeated local `ci_target_hash_check.py prepare` runs, reuse the same private `--work` directory
 for each sequential verifier slot. The source worktree retains its trusted base checkout and include
