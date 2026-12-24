@@ -418,6 +418,25 @@ class ToolErrorTests(unittest.TestCase):
         self.assertIn('<hex>', text)
         self.assertNotIn('`', text)
 
+    def test_a_path_with_a_space_and_an_account_name_are_hidden_whole(self):
+        home = Path('C:/Users/Alice Smith') if sys.platform == 'win32' else Path('/home/Alice Smith')
+        work = home / 'My Bots' / 'work'
+        lines = [f"git: Unable to create '{work.as_posix()}/index.lock': File exists.",
+                 f'OSError: no space left: {work}{os.sep}a.obj', f'OSError: {str(work)!r}',
+                 f'OSError: cannot open {home.as_posix()}/x.txt',
+                 "git: cannot open '/srv/Alice Smith/My Bots/x'",
+                 "git: unable to auto-detect email address (got 'alice@ALICE-PC.(none)')", 'git: alice@smith.example.com']
+        if sys.platform == 'win32':
+            lines.append('git: cannot open /c/Users/Alice Smith/My Bots/work/x')
+        with mock.patch.object(pr_bot.Path, 'home', return_value=home):
+            for line in lines:
+                with self.subTest(line):
+                    text = pr_bot.tool_error_text(line, folders=(work,))
+                    self.assertNotRegex(text, r'(?i)alice|smith|my bots')
+                    self.assertIn(line.split(':')[0], text)
+            label = 'lint: missing SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)'
+            self.assertIn('fnv_decomp@2b07cb3e', pr_bot.tool_error_text(label))
+
     def test_publishable_error_censors_flagged_spans_and_keeps_the_rest(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -1104,6 +1123,9 @@ class PoolTests(WorkDir):
                 self.assertEqual(bool(pr_bot.on_fault(state)), fault)
                 self.assertEqual(pr_bot.in_hand(state, 1060), held)
         self.assertEqual(self.real_attempt(pr_bot.Waiting('hash run'), old_wait, 9).get('failure')['since'], 5)
+        old_wait['failure']['count'] = 9
+        state = self.real_attempt(KeyError('x'), old_wait, 10)
+        self.assertEqual((state.get('failure'), state.get('bot_error')['count']), (None, 1))  # the wait's 9 is gone
 
     def test_the_head_the_bot_pushed_itself_keeps_the_place_of_the_old_one(self):
         prs = self.prs(1, 2)
@@ -1113,6 +1135,33 @@ class PoolTests(WorkDir):
         for heads, waiting in ((None, set()), ({2: 'f' * 40}, {2})):
             self.assertEqual(pr_bot.open_work(bot, prs, bot.work / 'state', {}, None, time.time(), heads),
                              ({}, waiting, set()))
+
+    def test_the_head_of_a_finished_push_is_next_but_holds_nothing(self):
+        prs = self.prs(1, 2)
+        bot = self.pool_bot(lambda *a: prs, None)
+        for key in ('main_merged', 'autofix'):
+            pr_bot.State(bot.work / 'state', 2, 'f' * 40).set('summary', {key: 'e' * 40})
+            self.assertEqual(pr_bot.open_work(bot, prs, bot.work / 'state', {}, None, time.time(), {2: 'f' * 40}),
+                             ({}, set(), {2}))
+
+    def test_no_second_pr_starts_while_a_fault_is_being_retried(self):
+        prs, started, release = self.prs(1, 2), [], threading.Event()
+
+        def work(pr, tree):
+            started.append(pr['number'])
+            release.wait(30)
+        bot = self.pool_bot(lambda *a: prs, work)
+        pr_bot.State(bot.work / 'state', 2, prs[1]['headRefOid']).set(
+            'failure', dict(signature='HostFailure: x', count=1, next=0, posted=False))
+        ticks = []
+
+        def sleep(seconds):
+            ticks.append(list(started))
+            if len(ticks) >= 3:
+                release.set()
+        with contextlib.redirect_stderr(io.StringIO()), contextlib.redirect_stdout(io.StringIO()):
+            pr_bot.poll(bot, 0, workers=2, at_once=2, sleep=sleep, rounds=3)
+        self.assertNotIn(1, ticks[1])
 
     def test_a_wait_older_than_an_hour_still_goes_ahead_of_new_prs(self):
         wait = dict(signature='Waiting: hash run', count=9, next=0, posted=False, waiting=True, since=0)

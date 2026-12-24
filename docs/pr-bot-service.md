@@ -42,6 +42,7 @@ machine, no other PR starts until that one gets past it: the log says `PR #N fai
 ends when a retry works, new bot code gets past the fault, the author pushes, the PR closes or another maintainer takes it.
 After three failures in a row the bot gives its assignment on that PR back while it waits for the next try, so another bot can take the PR,
 and if other PRs are waiting it opens one issue that names the PR and the reason.
+An error that the bot reports as `BLOCKED` is not tried again on that head by the same bot code: it needs one of the other four endings.
 A PR that waits for its author holds nothing up. One that waits for an outside job, such as the hash run, or whose review
 timed out, holds the next one up for at most an hour. To take more at once, set `SR_PRS_AT_ONCE` to `"2"` or `"3"` in `[extra_env]`. The third starts only while the machine has room: at most twice as much load as
 it has cores, or on Windows, which has no load average, at most 90% of all cores in use since the last look.

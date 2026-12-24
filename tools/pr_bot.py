@@ -506,9 +506,31 @@ def tool_error_lines(stderr, stdout=b''):
     return lines[start:start + 4]
 
 
-def tool_error_text(stderr, stdout=b'', tree=None, limit=TOOL_ERROR_LIMIT, private=()):
+def folder_spellings(folder):
+    """How an error may write `folder`: either slash, backslashes doubled by a repr, or Git Bash's /c/ form."""
+    native, posix = str(folder).rstrip('\\/'), Path(folder).as_posix().rstrip('/')
+    out = {native, posix, native.replace('\\', '\\\\')}
+    if re.match(r'[A-Za-z]:/', posix):
+        out.add(f'/{posix[0]}{posix[2:]}')
+    return sorted((name for name in out if len(name) > 2), key=len, reverse=True)
+
+
+def hide_local(line, folders=()):
+    """`line` without absolute paths or account names. `folders` and the home folder go by name first: a path with a
+    space in it (`C:/Users/Ann Lee/x`) has no end that a pattern can find, unless it stands in quotes."""
+    for folder in [*folders, Path.home()]:
+        for name in folder_spellings(folder):
+            line = re.sub(r'(?<![\w.~-])' + re.escape(name) + r'(?![\w.-])', '~', line, flags=re.IGNORECASE)
+    start = r'(?:[A-Za-z]:[\\/]|~[\\/]|(?<![\w.~-])[\\/])'
+    line = re.sub(rf'([\'"]){start}[^\'"|]*\1', r'\1<path>\1', line)
+    line = re.sub(start + r'[^\s\'"|]+', '<path>', line)
+    # git names the account and the machine when it has no identity: ann@ANN-PC.(none)
+    return re.sub(r'[\w.+-]+@(?:[\w.-]*\(none\)|(?:[\w-]+\.)+[A-Za-z]{2,}\b)', '<account>', line)
+
+
+def tool_error_text(stderr, stdout=b'', tree=None, limit=TOOL_ERROR_LIMIT, private=(), folders=()):
     """`tool_error_lines` as one leak-censored line for a PR status: paths under `tree` become repo-relative (they
-    name the unit or task at fault), any other absolute path and long hex runs are replaced, backticks are dropped
+    name the unit or task at fault), any other absolute path, account names and long hex runs are replaced, backticks are dropped
     so the text stays one code span, and what leakgrep (with the `private` names) flags is censored.
 
     Each line is censored on its own before the join, because leakgrep's rules are line-anchored: a disassembly
@@ -520,7 +542,7 @@ def tool_error_text(stderr, stdout=b'', tree=None, limit=TOOL_ERROR_LIMIT, priva
     for line in tool_error_lines(stderr, stdout):
         for root in roots:
             line = line.replace(root + '/', '').replace(root + '\\', '')
-        line = re.sub(r'(?:[A-Za-z]:[\\/]|~[\\/]|(?<![\w.~-])[\\/])[^\s\'"|]+', '<path>', line)
+        line = hide_local(line, folders)
         line = re.sub(r'[0-9a-fA-F]{16,}', '<hex>', line)
         out.append(leakgrep.censor_line(line.replace('`', "'"), private))
     return leakgrep.censor_line(' | '.join(out)[:limit], private)
@@ -5049,7 +5071,7 @@ class Bot:
         shown. Every span a leakgrep rule or the private name list flags becomes `<rule-code>` and the rest of
         the line stays, so a hit never hides the whole error.
         """
-        text = tool_error_text(stderr, stdout, self.tree,
+        text = tool_error_text(stderr, stdout, self.tree, folders=(self.work, self.root),
                                private=leakgrep.load_private(self.root / '.local/leakgrep-private.txt'))
         return text or 'the tool wrote no error text'
 
@@ -6910,7 +6932,7 @@ class Bot:
             except Exception as exc:  # a bug in the bot: counted, so one bad head cannot loop forever
                 state = State(directory, number, head)
                 if (state.get('failure') or {}).get('waiting'):
-                    state.set('failure', dict(state.get('failure'), waiting=False))  # an old wait must not hide this
+                    state.drop('failure')  # an old wait must not hide this error, nor lend it its count
                 if self.count_error(pr, state, exc):
                     return None
                 raise
@@ -10182,9 +10204,15 @@ def open_work(bot, candidates, directory, inflight, leak_policy, now, last_heads
         last = (last_heads or {}).get(number)
         if last and last != pr['headRefOid'] and not state.get('failure'):
             # The bot's own push (a repair, a conflict merge) makes a new head without a ledger; it is the same work.
-            held = held or in_hand(State(directory, number, last), now)
-        overdue = (not held and state.get('blocked') != 'bot-error'
-                   and bool((state.get('failure') or {}).get('waiting')))
+            before = State(directory, number, last)
+            held = held or in_hand(before, now)
+            summary = before.get('summary') or {}
+            pushed = bool(summary.get('main_merged') or summary.get('autofix'))
+        else:
+            pushed = False
+        # Next in line, but holding nothing: a new head that cannot start must not stop the others.
+        overdue = not held and state.get('blocked') != 'bot-error' and (
+            pushed or bool((state.get('failure') or {}).get('waiting')))
         if (number in inflight or not (fault or held or overdue) or awaiting_self_review(state)
                 or settled(state, pr, bot.code_sha, leak_policy, is_newer=is_newer) or bot.already_rejected(pr)
                 or any(pr_claims.login(who) in bot.maintainers and pr_claims.login(who) != bot.login
@@ -10752,6 +10780,8 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                     print(f'{stamp()} poll: begun PRs: {error_signature(exc)}', file=sys.stderr, flush=True)
                     sleep(interval)
                     continue
+                # A retry in flight has not got past its fault yet, also when there is room for a second PR.
+                faults = {n: fault for n, fault in said_faults.items() if n in inflight} | faults
                 if faults != said_faults:
                     for number, fault in faults.items():
                         if said_faults.get(number) != fault:
