@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x266260",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "13-arg Function1bc1c0 with sentinel local, flag/refr locals first, inlined vtable derefs, _InterlockedExchangeAdd release"
+      ],
+      "still_differs": "prologue/epilogue register schedule (449 vs 451 bytes)",
+      "suspected_cause": "compiler register allocation for source/target/result locals",
+      "best_similarity": 17.74,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "muse-glimmer-1.5-30b",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
