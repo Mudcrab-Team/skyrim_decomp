@@ -7,7 +7,7 @@
 #include "TES_1aa380.h"
 
 // Before the player is positioned, notifies two services; afterwards, when the flag is set, hands the
-// current cell, the interior cell and a member to the cell helper.
+// current cell, the interior cell and the grid cells to the cell helper.
 std::int32_t TES_1aa380::ProcessEvent(const PositionPlayerEvent_1aa380* a_event, void*)
 {
     switch (a_event->type) {
@@ -19,7 +19,7 @@ std::int32_t TES_1aa380::ProcessEvent(const PositionPlayerEvent_1aa380* a_event,
         g_worker_219e5b8->Function205410();
         if (g_flag_219e5f6) {
             TESObjectCELL* const interior = interiorCell;
-            CellHelper_1b5930(GetCurrentCell(), interior, unk78);
+            CellHelper_1b5930(GetCurrentCell(), interior, gridCells);
         }
         break;
     }

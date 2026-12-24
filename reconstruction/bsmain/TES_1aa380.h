@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Source exposure: mixed (community headers; CrashLogger PDB names; sibling symbol file; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; placeholder names.
-// currentGridX, currentGridY, interiorCell: CRASHLOGGER_PDB(59818@2026.10.24)
+// GridCellArray, gridCells, currentGridX, currentGridY, interiorCell: CRASHLOGGER_PDB(59818@2026.10.24)
 // GetCurrentCell: SYMBOLS(fo4-pdb)
 // PositionPlayerEvent_1aa380, type, kPre, kPost, ProcessEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); there PositionPlayerEvent and its EVENT_TYPE
-// TES_1aa380, TESBase_1aa380, PositionPlayerSink_1aa380, unk08, unk70, unk78, unk80, unkB8: GUESS(low) STANDIN
-// GetCellAtGrid, CellHelper_1b5930, Worker_219e5b8, Worker_219e5b8::Function205410, Worker_219e5b8::Function2050e0, g_worker_219e5b8, g_flag_219e5f6, g_leaf_31a57b8, a_x, a_y, a_event, a_source, a_cell, a_interior, a_data: GUESS(low)
+// TES_1aa380, TESBase_1aa380, PositionPlayerSink_1aa380, unk08, unk70, unk80, unkB8: GUESS(low) STANDIN
+// GetCellAtGrid, CellHelper_1b5930, Worker_219e5b8, Worker_219e5b8::Function205410, Worker_219e5b8::Function2050e0, g_worker_219e5b8, g_flag_219e5f6, g_leaf_31a57b8, a_x, a_y, a_event, a_source, a_cell, a_interior, a_gridCells: GUESS(low)
 // LeafForward2a2020: from unmapped/leaves/LeafForward2a2020.h, labelled there
 #pragma once
 
@@ -15,6 +15,7 @@
 #include "unmapped/leaves/LeafForward2a2020.h"
 
 class TESObjectCELL;
+class GridCellArray;
 
 struct PositionPlayerEvent_1aa380
 {
@@ -37,7 +38,7 @@ extern Worker_219e5b8* g_worker_219e5b8;
 extern bool g_flag_219e5f6;
 extern LeafForward2a2020* g_leaf_31a57b8;
 
-void CellHelper_1b5930(TESObjectCELL* a_cell, TESObjectCELL* a_interior, void* a_data);
+void CellHelper_1b5930(TESObjectCELL* a_cell, TESObjectCELL* a_interior, GridCellArray* a_gridCells);
 
 // The leading part of the owner, up to the event sink.
 struct TESBase_1aa380
@@ -73,13 +74,13 @@ public:
     TESObjectCELL* GetCellAtGrid(std::int32_t a_x, std::int32_t a_y);
 
     std::uint8_t unk70[0x8];
-    void* unk78;                  // 78
+    GridCellArray* gridCells;     // 78
     std::uint8_t unk80[0x30];
     std::int32_t currentGridX;    // B0
     std::int32_t currentGridY;    // B4
     std::uint8_t unkB8[0x8];
     TESObjectCELL* interiorCell;  // C0
 };
-static_assert(offsetof(TES_1aa380, unk78) == 0x78, "data offset");
+static_assert(offsetof(TES_1aa380, gridCells) == 0x78, "grid cells offset");
 static_assert(offsetof(TES_1aa380, currentGridX) == 0xB0, "grid offset");
 static_assert(offsetof(TES_1aa380, interiorCell) == 0xC0, "interior cell offset");

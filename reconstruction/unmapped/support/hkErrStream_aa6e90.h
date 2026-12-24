@@ -39,7 +39,8 @@ public:
     hkBufferedStreamWriter_aa6e90* writer;  // 10
 };
 
-// An output stream that writes into the tail of its own buffer.
+// An output stream over a caller's buffer. Its writer object sits at the end of that buffer and the
+// text goes into the space before it.
 class hkErrStream : public hkOStream_aa6e90
 {
 public:
