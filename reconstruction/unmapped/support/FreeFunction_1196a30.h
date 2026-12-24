@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; community source libpng 1.2.18; names from the included unmapped/support/FreeFunction_1196af0.h, unmapped/support/FreeFunction_1197330.h, unmapped/support/FreeFunction_11a1080.h, unmapped/support/FreeFunction_11a16f0.h, unmapped/support/FreeFunction_11a17c0.h, unmapped/support/FreeFunction_11a17d0.h, unmapped/wrappers/FreeFunction_11a1850.h, unmapped/wrappers/FreeFunction_11a18c0.h, unmapped/support/FreeFunction_11a18e0.h, unmapped/support/FreeFunction_11a2140.h, unmapped/support/FreeFunction_11a2360.h, unmapped/support/FreeFunction_11a2820.h, unmapped/wrappers/FreeFunction_11a3280.h, unmapped/support/FreeFunction_11a3490.h, unmapped/wrappers/FreeFunction_11a3820.h, unmapped/support/FreeFunction_11a6e60.h, unmapped/support/FreeFunction_11a6e70.h, unmapped/support/FreeFunction_11a6f40.h, unmapped/support/FreeFunction_11a6fd0.h, unmapped/support/FreeFunction_11a7700.h, unmapped/support/FreeFunction_11a7790.h, unmapped/support/FreeFunction_11af710.h, unmapped/support/FreeFunction_226ba0.h, unmapped/support/FreeFunction_90f160.h, unmapped/support/FreeFunction_a96fb0.h, leaves/ItemQueries.h, unmapped/leaves/LeafForward11974c0.h, unmapped/support/Obj11a0e50.h, unmapped/support/Obj11a1050.h, unmapped/support/Obj11a1060.h, unmapped/support/Obj11a16b0.h, unmapped/support/Obj11a2100.h, unmapped/support/Obj11a3560.h, unmapped/support/Obj11a70c0.h, unmapped/support/Obj11a7730.h, unmapped/support/Obj11a7750.h, unmapped/support/Obj11a7770.h, unmapped/support/Obj11a77b0.h, unmapped/support/Obj11a77d0.h, leaves/RecordUpdates.h, unmapped/leaves/Unk11a7690_11a7690.h, unmapped/leaves/Unk11a7740_11a7740.h and skyrim_shared/pathfinding/Unlock11a6ee0.h, labelled there).
+// Source exposure: mixed (the pinned image listing; community source libpng 1.2.18; names from the included unmapped/support/FreeFunction_1196af0.h, unmapped/support/FreeFunction_1197330.h, unmapped/support/FreeFunction_11a1080.h, unmapped/support/FreeFunction_11a16f0.h, unmapped/support/FreeFunction_11a17c0.h, unmapped/support/FreeFunction_11a17d0.h, unmapped/wrappers/FreeFunction_11a1850.h, unmapped/wrappers/FreeFunction_11a18c0.h, unmapped/support/FreeFunction_11a18e0.h, unmapped/support/FreeFunction_11a2140.h, unmapped/support/FreeFunction_11a2360.h, unmapped/support/FreeFunction_11a2820.h, unmapped/wrappers/FreeFunction_11a3280.h, unmapped/support/FreeFunction_11a3490.h, unmapped/wrappers/FreeFunction_11a3820.h, unmapped/support/FreeFunction_11a6e60.h, unmapped/support/FreeFunction_11a6e70.h, unmapped/support/FreeFunction_11a6f40.h, unmapped/support/FreeFunction_11a6fd0.h, unmapped/support/FreeFunction_11a7700.h, unmapped/support/FreeFunction_11a7790.h, unmapped/support/FreeFunction_11af710.h, unmapped/support/FreeFunction_226ba0.h, unmapped/support/FreeFunction_90f160.h, unmapped/support/FreeFunction_a96fb0.h, leaves/ItemQueries.h, unmapped/support/Obj11a0e50.h, unmapped/support/Obj11a1050.h, unmapped/support/Obj11a1060.h, unmapped/support/Obj11a16b0.h, unmapped/support/Obj11a2100.h, unmapped/support/Obj11a3560.h, unmapped/support/Obj11a70c0.h, unmapped/support/Obj11a7730.h, unmapped/support/Obj11a7750.h, unmapped/support/Obj11a7770.h, unmapped/support/Obj11a77b0.h, unmapped/support/Obj11a77d0.h, leaves/RecordUpdates.h, unmapped/leaves/Unk11a7690_11a7690.h, unmapped/leaves/Unk11a7740_11a7740.h and skyrim_shared/pathfinding/Unlock11a6ee0.h, labelled there).
 // SPDX-License-Identifier: Libpng (altered from libpng 1.2.18; Copyright (c) 1998-2007 Glenn Randers-Pehrson, (c) 1996, 1997 Andreas Dilger, (c) 1995, 1996 Guy Eric Schalnat, Group 42, Inc.; full text: licenses/libpng-1.2.18.txt)
 // Code origin: adapted from png.c, png.h and pngconf.h of libpng 1.2.18 (pinned revision below) and checked against the pinned image. Changed: constants written as enumerators where the type allows it, the functions of zlib and of the C runtime declared here, pointer macros written out.
 // png_pass_start, png_pass_inc, png_pass_ystart, png_pass_yinc, png_pass_mask, png_pass_dsp_mask, png_IHDR, png_IDAT, png_IEND, png_PLTE, png_bKGD, png_cHRM, png_gAMA, png_hIST, png_iCCP, png_oFFs, png_pCAL, png_sCAL, png_pHYs, png_sBIT, png_sPLT, png_sRGB: COMMUNITY(pnggroup/libpng@413ed282, Libpng)
@@ -9,15 +9,12 @@
 // png_handle_IEND, png_handle_IHDR, png_handle_PLTE, png_handle_bKGD, png_handle_cHRM, png_handle_gAMA, png_handle_hIST, png_handle_iCCP, png_handle_oFFs, png_handle_pCAL, png_handle_pHYs, png_handle_sBIT, png_handle_sCAL, png_handle_sPLT, png_handle_sRGB, png_handle_tEXt, png_handle_tIME, png_handle_tRNS, png_handle_unknown: COMMUNITY(pnggroup/libpng@413ed282, Libpng)
 // png_handle_zTXt, png_read_filter_row, png_read_finish_row, png_read_start_row, png_do_write_interlace, png_write_IDAT, png_write_IEND, png_write_IHDR, png_write_PLTE, num_pal, png_write_bKGD, back, png_write_cHRM, png_write_chunk, png_write_find_filter, png_write_finish_row, png_write_gAMA, png_write_hIST, num_hist: COMMUNITY(pnggroup/libpng@413ed282, Libpng)
 // png_write_iCCP, profile_len, png_write_oFFs, unit_type, png_write_pCAL, png_write_pHYs, png_write_sBIT, sbit, png_write_sCAL, png_write_sPLT, spalette, png_write_sRGB, png_write_start_row, png_write_tEXt, text_len, png_write_tIME, png_write_tRNS, tran, png_write_zTXt, png_do_pack, png_do_shift, png_do_write_intrapixel: COMMUNITY(pnggroup/libpng@413ed282, Libpng)
-// png_do_write_invert_alpha, png_do_write_swap_alpha, png_do_write_transformations, png_reset_crc, png_zfree, png_set_expand, png_set_strip_16, png_set_strip_alpha, png_chunk_error, png_set_error_fn, png_warning, png_flush, png_set_write_fn, png_write_data, png_read_data, png_set_read_fn, png_get_rowbytes, png_get_sBIT: COMMUNITY(pnggroup/libpng@413ed282, Libpng)
+// png_do_write_invert_alpha, png_do_write_swap_alpha, png_do_write_transformations, png_reset_crc, png_chunk_error, png_set_error_fn, png_warning, png_flush, png_set_write_fn, png_write_data, png_read_data, png_get_sBIT: COMMUNITY(pnggroup/libpng@413ed282, Libpng)
 // png_get_valid, flag, png_set_bKGD, png_set_oFFs, offset_x, offset_y, png_set_pHYs, res_x, res_y, png_set_sBIT, png_set_sCAL, png_set_tIME, png_destroy_struct, struct_ptr, png_destroy_struct_2, png_free, png_malloc, png_malloc_warn, png_set_mem_fn, png_do_swap, png_set_bgr, png_set_interlace_handling: COMMUNITY(pnggroup/libpng@413ed282, Libpng)
 // png_set_invert_alpha, png_set_invert_mono, png_set_packing, png_set_packswap, png_set_shift, true_bits, png_set_swap, png_set_swap_alpha, png_write_sig, png_zalloc, png_calculate_crc, png_create_info_struct, png_free_data, num, png_info_destroy, png_convert_to_rfc1123, ptime: COMMUNITY(pnggroup/libpng@413ed282, Libpng)
-// png_zfree_address, member, address: GUESS(low); not in the text of libpng
-// inflateEnd: COMMUNITY(pnggroup/libpng@413ed282, Libpng); names from this library's calls, types, offsets and values from the functions here
 // X0, X1: COMMUNITY(pnggroup/libpng@413ed282, Libpng)
-// ItemQueries, ItemQueryData, SampleLayout, SwapSamples_11a75d0, data, entries, flags, key, second, ApplyUpdate_11a3540, RecordUpdateData, RecordUpdates, UpdateTarget, ValueUpdate, Context11a6ee0, Function11a6ee0, Unlock11a6ee0, Forward, LeafForward11974c0, FlagObject11a7690, Function11a7690, Unk11a7690, FlagObject11a7740, Function11a7740, Unk11a7740, ResetCrcState, Function11a1080, Function11a16f0, Handler_11a16f0, Function11a17c0, Target11a17c0, Callback_11a17d0, Function11a17d0, State_11a17d0, Callback_11a18e0, Function11a18e0, State_11a18e0, FunctionObject, PngValidInfo, valid, Data11a2820, Dest11a2820, Function11a2820, Function11a3490, Function11a6e60, Callback_11a6e70, Function11a6e70, Context_11a6f40, Function11a6f40, Function11a6fd0, InterlaceHandlingObject, Function11a7790, Owner11a7790, Target11a7790, Function11af710, Reader11af710, FormatString226ba0, ContextA96fb0, Functiona96fb0, Function11a0e50, Obj11a0e50, Target11a0e50, Function11a1050, Obj11a1050, Target11a1050, Function11a1060, Obj11a1060, Target11a1060, Function11a16b0, Obj11a16b0, DataA11a2100, Function11a2100, Obj11a2100, Function11a3560, Obj11a3560, Function11a70c0, Obj11a70c0, Function11a7730, Obj11a7730, Target11a7730, Function11a7750, Obj11a7750, Function11a7770, Obj11a7770, Function11a77b0, Obj11a77b0, Function11a77d0, Obj11a77d0, Target11a77d0, Bytef, chunk_list, chunk_name, crc, day, free_me, height, hist, hour, iccp_name, iccp_profile, memset, minute, month, num_chunk_list, pcal_nparams, pcal_params, pcal_purpose, pcal_units, png_byte, png_bytep, png_bytepp, png_charp, png_charpp, png_color_16p, png_color_8p, png_colorp, png_const_charp, png_doublep, png_fixed_point, png_infop, png_infopp, png_int_32, png_row_infop, png_sPLT_tp, png_size_t, png_structp, png_textp, png_timep, png_uint_16p, png_uint_16pp, png_uint_32, png_unknown_chunkp, png_voidp, row_pointers, splt_palettes, splt_palettes_num, time_buffer, uInt, unknown_chunk, unknown_chunks, unknown_chunks_num, voidpf, year, z_stream, Function11a1850, Function11a18c0, Function11a3280, Dst11a3820, Function11a3820, Host11a3820: from the 42 headers that the exposure line names, labelled there
-// background, background_1, bit_depth, color_type, compression, compression_type, error_fn, error_ptr, filler, filter, filter_costs, filter_type, filter_weights, free_fn, gamma_16_from_1, gamma_16_table, gamma_16_to_1, gamma_from_1, gamma_shift, gamma_table, gamma_to_1, heuristic_method, image, int_gamma, intent, interlace_type, io_ptr, items, length, malloc_fn, mem_ptr, mod_time, name, nentries, num_palette, num_text, num_trans, output_flush_fn, palette, palette_lookup, pass, prev_row, profile, ptr, read_data_fn, row, row_info, sig_bit, size, skip, srgb_intent, start, text, trans, trans_values, type, unit, units, value, warning_fn, width, write_data_fn, x_offset, x_pixels_per_unit, y_offset, y_pixels_per_unit: COMMUNITY(pnggroup/libpng@413ed282, Libpng)
-// strm: GUESS(low); not in the text of libpng
+// ItemQueries, ItemQueryData, SampleLayout, SwapSamples_11a75d0, data, entries, flags, key, second, ApplyUpdate_11a3540, RecordUpdateData, RecordUpdates, UpdateTarget, ValueUpdate, Context11a6ee0, Function11a6ee0, Unlock11a6ee0, FlagObject11a7690, Function11a7690, Unk11a7690, FlagObject11a7740, Function11a7740, Unk11a7740, ResetCrcState, Function11a1080, Function11a16f0, Handler_11a16f0, Function11a17c0, Target11a17c0, Callback_11a17d0, Function11a17d0, State_11a17d0, Callback_11a18e0, Function11a18e0, State_11a18e0, FunctionObject, PngValidInfo, valid, Data11a2820, Dest11a2820, Function11a2820, Function11a3490, Function11a6e60, Callback_11a6e70, Function11a6e70, Context_11a6f40, Function11a6f40, Function11a6fd0, InterlaceHandlingObject, Function11a7790, Owner11a7790, Target11a7790, Function11af710, Reader11af710, FormatString226ba0, ContextA96fb0, Functiona96fb0, Function11a0e50, Obj11a0e50, Target11a0e50, Function11a1050, Obj11a1050, Target11a1050, Function11a1060, Obj11a1060, Target11a1060, Function11a16b0, Obj11a16b0, DataA11a2100, Function11a2100, Obj11a2100, Function11a3560, Obj11a3560, Function11a70c0, Obj11a70c0, Function11a7730, Obj11a7730, Target11a7730, Function11a7750, Obj11a7750, Function11a7770, Obj11a7770, Function11a77b0, Obj11a77b0, Function11a77d0, Obj11a77d0, Target11a77d0, Bytef, chunk_list, chunk_name, crc, day, free_me, height, hist, hour, iccp_name, iccp_profile, memset, minute, month, num_chunk_list, pcal_nparams, pcal_params, pcal_purpose, pcal_units, png_byte, png_bytep, png_bytepp, png_charp, png_charpp, png_color_16p, png_color_8p, png_colorp, png_const_charp, png_doublep, png_fixed_point, png_infop, png_infopp, png_int_32, png_row_infop, png_sPLT_tp, png_size_t, png_structp, png_textp, png_timep, png_uint_16p, png_uint_16pp, png_uint_32, png_unknown_chunkp, png_voidp, row_pointers, splt_palettes, splt_palettes_num, time_buffer, uInt, unknown_chunk, unknown_chunks, unknown_chunks_num, voidpf, year, z_stream, Function11a1850, Function11a18c0, Function11a3280, Dst11a3820, Function11a3820, Host11a3820: from the 41 headers that the exposure line names, labelled there
+// background, background_1, bit_depth, color_type, compression, compression_type, error_fn, error_ptr, filler, filter, filter_costs, filter_type, filter_weights, free_fn, gamma_16_from_1, gamma_16_table, gamma_16_to_1, gamma_from_1, gamma_shift, gamma_table, gamma_to_1, heuristic_method, image, int_gamma, intent, interlace_type, io_ptr, items, length, malloc_fn, mem_ptr, mod_time, name, nentries, num_palette, num_text, num_trans, output_flush_fn, palette, palette_lookup, pass, prev_row, profile, ptr, row, row_info, sig_bit, size, skip, srgb_intent, start, text, trans, trans_values, type, unit, units, value, warning_fn, width, write_data_fn, x_offset, x_pixels_per_unit, y_offset, y_pixels_per_unit: COMMUNITY(pnggroup/libpng@413ed282, Libpng)
 #pragma once
 
 #include <cstddef>
@@ -49,7 +46,6 @@
 #include "FreeFunction_90f160.h"
 #include "FreeFunction_a96fb0.h"
 #include "../../leaves/ItemQueries.h"
-#include "../leaves/LeafForward11974c0.h"
 #include "Obj11a0e50.h"
 #include "Obj11a1050.h"
 #include "Obj11a1060.h"
@@ -66,12 +62,6 @@
 #include "../leaves/Unk11a7690_11a7690.h"
 #include "../leaves/Unk11a7740_11a7740.h"
 #include "../../skyrim_shared/pathfinding/Unlock11a6ee0.h"
-
-// Adapter: upstream's name and types for a function that the repository declares under its own.
-inline int inflateEnd(z_stream* strm)
-{
-    return Functiona96fb0(reinterpret_cast<ContextA96fb0*>(strm));
-}
 
 extern const int png_pass_start[7];  // at 0x1ab8120
 extern const int png_pass_inc[7];  // at 0x1ab8140
@@ -211,30 +201,6 @@ inline void png_reset_crc(png_structp png_ptr)
 }
 
 // Adapter: upstream's name and types for a function that the repository declares under its own.
-inline void png_zfree(voidpf png_ptr, voidpf ptr)
-{
-    (reinterpret_cast<LeafForward11974c0*>(png_ptr)->*reinterpret_cast<void (LeafForward11974c0::*)(voidpf)>(&LeafForward11974c0::Forward))(ptr);
-}
-
-// Adapter: upstream's name and types for a function that the repository declares under its own.
-inline void png_set_expand(png_structp png_ptr)
-{
-    Obj11a0e50::Function11a0e50(reinterpret_cast<Target11a0e50*>(png_ptr));
-}
-
-// Adapter: upstream's name and types for a function that the repository declares under its own.
-inline void png_set_strip_16(png_structp png_ptr)
-{
-    Obj11a1050::Function11a1050(reinterpret_cast<Target11a1050*>(png_ptr));
-}
-
-// Adapter: upstream's name and types for a function that the repository declares under its own.
-inline void png_set_strip_alpha(png_structp png_ptr)
-{
-    Obj11a1060::Function11a1060(reinterpret_cast<Target11a1060*>(png_ptr));
-}
-
-// Adapter: upstream's name and types for a function that the repository declares under its own.
 inline void png_chunk_error(png_structp png_ptr, png_const_charp error_message)
 {
     Function11a1080(png_ptr, error_message);
@@ -274,18 +240,6 @@ inline void png_write_data(png_structp png_ptr, png_bytep data, png_size_t lengt
 inline void png_read_data(png_structp png_ptr, png_bytep data, png_size_t length)
 {
     reinterpret_cast<void (*)(png_structp, png_bytep, png_size_t)>(&Function11a18c0)(png_ptr, data, length);
-}
-
-// Adapter: upstream's name and types for a function that the repository declares under its own.
-inline void png_set_read_fn(png_structp png_ptr, png_voidp io_ptr, png_rw_ptr read_data_fn)
-{
-    Function11a18e0(reinterpret_cast<State_11a18e0*>(png_ptr), io_ptr, reinterpret_cast<Callback_11a18e0>(read_data_fn));
-}
-
-// Adapter: upstream's name and types for a function that the repository declares under its own.
-inline png_uint_32 png_get_rowbytes(png_structp png_ptr, png_infop info_ptr)
-{
-    return Obj11a2100::Function11a2100(reinterpret_cast<const Obj11a2100*>(png_ptr), reinterpret_cast<DataA11a2100*>(info_ptr));
 }
 
 // Adapter: upstream's name and types for a function that the repository declares under its own.
@@ -436,19 +390,6 @@ inline void png_set_swap_alpha(png_structp png_ptr)
 inline void png_write_sig(png_structp png_ptr)
 {
     Function11af710(reinterpret_cast<Reader11af710*>(png_ptr));
-}
-
-// zlib calls this one through a pointer. Its unit declares it as a member function, so the address is converted here.
-// RULE-EXCEPTION: R19, the stored address is that of main's member function LeafForward11974c0::Forward, which reads
-// no object; a declaration of our own for the same address is not allowed.
-inline void (*png_zfree_address())(voidpf, voidpf)
-{
-    union
-    {
-        void* (LeafForward11974c0::*member)();
-        void (*function)(voidpf, voidpf);
-    } address = {&LeafForward11974c0::Forward};
-    return address.function;
 }
 
 voidpf png_zalloc(voidpf png_ptr, uInt items, uInt size);

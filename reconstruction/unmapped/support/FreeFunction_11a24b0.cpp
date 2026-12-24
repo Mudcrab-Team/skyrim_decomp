@@ -26,19 +26,16 @@
 // CI hash: 0x11a32b0 ?png_set_pCAL@@YAXPEAUpng_struct_def@@PEAUpng_info_struct@@PEADJJHH2PEAPEAD@Z
 // 0x11a3590 png_set_sPLT
 // CI hash: 0x11a3590 ?png_set_sPLT@@YAXPEAUpng_struct_def@@PEAUpng_info_struct@@PEAUpng_sPLT_struct@@H@Z
-// 0x11a3740 png_set_sRGB_gAMA_and_cHRM
-// CI hash: 0x11a3740 ?png_set_sRGB_gAMA_and_cHRM@@YAXPEAUpng_struct_def@@PEAUpng_info_struct@@H@Z
 // 0x11a3850 png_set_tRNS
 // CI hash: 0x11a3850 ?png_set_tRNS@@YAXPEAUpng_struct_def@@PEAUpng_info_struct@@PEAEHPEAUpng_color_16_struct@@@Z
 // 0x11a3940 png_set_text_2
 // CI hash: 0x11a3940 ?png_set_text_2@@YAHPEAUpng_struct_def@@PEAUpng_info_struct@@PEAUpng_text_struct@@H@Z
 // 0x11a3b60 png_set_unknown_chunks
 // CI hash: 0x11a3b60 ?png_set_unknown_chunks@@YAXPEAUpng_struct_def@@PEAUpng_info_struct@@PEAUpng_unknown_chunk_t@@H@Z
-// png_set_sRGB, i, int_file_gamma, int_white_x, int_white_y: COMMUNITY(pnggroup/libpng@413ed282, Libpng)
-// int_red_x, int_red_y, int_green_x, int_green_y, int_blue_x, int_blue_y, new_iccp_name, new_iccp_profile, old_text, old_max, key_len, lang_len, lang_key_len, textp, np, to, from, new_list, p, old_num_chunks: COMMUNITY(pnggroup/libpng@413ed282, Libpng)
+// i: COMMUNITY(pnggroup/libpng@413ed282, Libpng)
+// new_iccp_name, new_iccp_profile, old_text, old_max, key_len, lang_len, lang_key_len, textp, np, to, from, new_list, p, old_num_chunks: COMMUNITY(pnggroup/libpng@413ed282, Libpng)
 #include "FreeFunction_11a24b0.h"
 
-inline void png_set_sRGB(png_structp png_ptr, png_infop info_ptr, int intent);
 
 /* Stores the chromaticities given as floating-point numbers, with their fixed-point forms. */
 // pngset.c:37
@@ -416,61 +413,6 @@ void png_set_PLTE(png_structp png_ptr, png_infop info_ptr, png_colorp palette, i
    info_ptr->free_me |= PNG_FREE_PLTE;
 
    info_ptr->valid |= PNG_INFO_PLTE;
-}
-
-/* Stores the sRGB intent. */
-// pngset.c:591
-inline void png_set_sRGB(png_structp png_ptr, png_infop info_ptr, int intent)
-{
-   if (png_ptr == NULL || info_ptr == NULL)
-      return;
-
-   info_ptr->srgb_intent = (png_byte)intent;
-   info_ptr->valid |= PNG_INFO_sRGB;
-}
-
-/* Stores the sRGB intent, and the gamma and chromaticities that belong to it. */
-// pngset.c:602
-void png_set_sRGB_gAMA_and_cHRM(png_structp png_ptr, png_infop info_ptr, int intent)
-{
-   float file_gamma;
-   png_fixed_point int_file_gamma;
-   float white_x, white_y, red_x, red_y, green_x, green_y, blue_x, blue_y;
-   png_fixed_point int_white_x, int_white_y, int_red_x, int_red_y, int_green_x,
-      int_green_y, int_blue_x, int_blue_y;
-   if (png_ptr == NULL || info_ptr == NULL)
-      return;
-
-   png_set_sRGB(png_ptr, info_ptr, intent);
-
-   file_gamma = (float).45455;
-   png_set_gAMA(png_ptr, info_ptr, file_gamma);
-   int_file_gamma = 45455L;
-   png_set_gAMA_fixed(png_ptr, info_ptr, int_file_gamma);
-
-   int_white_x = 31270L;
-   int_white_y = 32900L;
-   int_red_x   = 64000L;
-   int_red_y   = 33000L;
-   int_green_x = 30000L;
-   int_green_y = 60000L;
-   int_blue_x  = 15000L;
-   int_blue_y  =  6000L;
-
-   png_set_cHRM_fixed(png_ptr, info_ptr,
-      int_white_x, int_white_y, int_red_x, int_red_y, int_green_x, int_green_y,
-      int_blue_x, int_blue_y);
-   white_x = (float).3127;
-   white_y = (float).3290;
-   red_x   = (float).64;
-   red_y   = (float).33;
-   green_x = (float).30;
-   green_y = (float).60;
-   blue_x  = (float).15;
-   blue_y  = (float).06;
-
-   png_set_cHRM(png_ptr, info_ptr,
-      white_x, white_y, red_x, red_y, green_x, green_y, blue_x, blue_y);
 }
 
 /* Stores a copy of the embedded colour profile and of its name. */
