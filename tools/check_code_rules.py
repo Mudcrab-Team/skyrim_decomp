@@ -517,6 +517,8 @@ def in_lambda_parameters(code, pos):
 
 def first_declarator(text):
     """`text` up to its first comma outside brackets: `= first` of `= first, last = end`."""
+    # The comma of `static_cast<Pair<int, int>*>(p)` separates template arguments.
+    text = re.sub(r'_cast\s*<[^;(){}]*>\s*\(', lambda m: m.group().replace(',', ' '), text)
     depth = 0
     for i, c in enumerate(text):
         if c in '([{':
@@ -534,8 +536,12 @@ def declared_type(code, start, body, end, name):
     found = None
     for m in re.finditer(rf'(for\s*\(|[;{{}}(,])\s*(?:{QUALIFIER}\s+)*([\w:]+(?:\s*<[^;{{}}()]*>(?:::\w+)*)?)'
                          rf'(\s*(?:\*\s*|const\b\s*|&\s*)+|\s+){name}\b\s*(?==(?!=)|[;,){{:])(?=([^;]*))'
+                         rf'|\bauto\b[^;{{}}]*?,\s*{name}\s*(?==(?!=))(?=([^;]*))'
                          rf'|,\s*\*\s*{name}\s*=(?!=)', code[start:end]):
-        opener, kind, pointer, value = m.groups()
+        opener, kind, pointer, value, later = m.groups()
+        if later is not None:  # `auto last = end, it = first`
+            found = 'auto', False, first_declarator(later)
+            continue
         if opener is None:  # `Item* last = end, *it = first`
             found = '', True, ''
             continue
@@ -548,9 +554,16 @@ def declared_type(code, start, body, end, name):
 
 def pointer_value(value):
     """Whether an `auto` initialiser is a pointer or iterator by its own text."""
-    cast = re.match(r'(?:static|reinterpret|const)_cast\s*<[^()]*\*\s*(?:const\s*)?>\s*\(', value)
+    cast = re.match(r'(?:static|reinterpret|const|dynamic)_cast\s*<[^()]*\*\s*(?:const\s*)?>\s*\(', value)
     if cast:
         return closing_paren(value, cast.end() - 1) == len(value)
+    while True:  # `&items[n - 1]` is judged as `&items`
+        outer = re.sub(r'\[[^\[\]]*\]|(?<=\w)\([^()]*\)', lambda m: '()' if m.group()[0] == '(' else '', value)
+        if outer == value:
+            break
+        value = outer
+    if re.fullmatch(r'\([\w:\s<>,*]*\*\s*(?:const\s*)?\)\s*&?(?:[\w:.()]|->)+', value):  # `(Item*)memory`
+        return True
     # The type of `range->first` is in a header, but the member's name says it starts a range.
     return bool(re.fullmatch(r'&(?:[^-]|->)*|(?:.*(?:->|\.))\s*(?:m_)?(?:begin|first)\d*'
                              r'|(?:.*(?:->|\.|::))?\s*(?:begin|data)\s*\([^()]*\)', value, re.S))
@@ -586,8 +599,12 @@ def steps_a_pointer(unit, pos, end, name):
             if re.fullmatch(rf'(?:std::)?{INTEGER}', kind):
                 return False
         used = re.escape(name)
-        # `mesh->index[n]` and `entry.index->next` say nothing about a local `index`.
-        if re.search(rf'(?<!\.)(?<!->)(?<!::)\b{used}\s*(?:->|\[)|(?:^|[=(,;{{}}!&|?:<>+\-]|\breturn\b)\s*\*\s*{used}\b|\bnew\s*\(\s*{used}\s*\)',
+        # `mesh->index[n]` and `entry.index->next` say nothing about a local `index`. After a `)` or a `]`, `* x` may be a
+        # product, unless it is assigned to.
+        if re.search(rf'(?<!\.)(?<!->)(?<!::)\b{used}\s*(?:->|\[)'
+                     rf'|(?:^|[=(\[,;{{}}!&|?:<>+\-*/%]|\b(?:return|else)\b)\s*\*\s*{used}\b'
+                     rf'|\)\s*\*\s*{used}\s*(?:[+\-*/%&|^]|<<|>>)?=(?!=)'
+                     rf'|\bnew\s*\(\s*(?:static_cast\s*<\s*void\s*\*\s*>\s*\(\s*|\(\s*void\s*\*\s*\)\s*)?{used}\s*\)',
                      loop_body(code, end)):
             return True
         if declared is None or kind != 'auto':

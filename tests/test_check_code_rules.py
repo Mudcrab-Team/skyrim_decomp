@@ -624,13 +624,29 @@ class IteratorNullTestTests(unittest.TestCase):
                       'auto it = first, e = last', 'Item* e = last, *it = first', 'auto it = &items[0]',
                       'auto it = &list->items[0]', 'auto it = static_cast<Item*>(Memory(a, b))', 'auto it = items.data()',
                       'auto it = std::begin(items)', 'auto it = begin()', 'auto it = first + 1', 'auto it{first}',
-                      'volatile Item* it = first'):
+                      'volatile Item* it = first', 'auto it = (Item*)memory', 'auto it = (std::uint8_t*)list->memory',
+                      'auto it = dynamic_cast<Item*>(memory)', 'auto it = static_cast<Pair<int, int>*>(memory)',
+                      'auto e = list.end(), it = list.begin()', 'auto e = last, it = first', 'auto it = &items[n - 1]',
+                      'auto it = &list->Get(n - 1)[n - (a - b)]'):
             text = self.loop(f'{start}; it != e; ++it', 'if (it) Release(it);')
             self.assertEqual(len(rules.refusals(self.NAME, text)), 1, start)
 
+    def test_every_spelling_of_a_dereference_is_a_pointer(self):
+        for body in ('if (it) *it = 0;', 'if (it != nullptr) *it = Item();', 'if (it) *it += 2;', 'if (it) { } else *it = 0;',
+                     'if (it) table[*it] = 0;', 'if (it) Use(**it);', 'if (it) ::new (static_cast<void*>(it)) Item();',
+                     'if (it) new ((void*)it) Item();'):
+            text = self.loop('auto it = range->start; it != e; ++it', body)
+            self.assertEqual(len(rules.refusals(self.NAME, text)), 1, body)
+        for body in ('if (i) Use((a + b) * i);', 'if (i) Use(table[0] * i);', 'if ((i) && (a) * i == n) Use(a * i);',
+                     'if (i) new (Slot(i)) Item();'):
+            text = self.loop('Index i = start; i != n; ++i', body)
+            self.assertEqual(rules.refusals(self.NAME, text), [], body)
+
     def test_a_value_reached_through_a_pointer_is_no_pointer(self):
         for start in ('auto i = kFirst, n = list.size()', 'auto i = static_cast<Item*>(memory)->count', 'auto i = &a[1] - &a[0]',
-                      'auto i = list.size()', 'auto i = kFirst + 1', 'auto i{index}'):
+                      'auto i = list.size()', 'auto i = kFirst + 1', 'auto i{index}',
+                      'auto n = list.size(), i = kFirst', 'auto i = (Item*)last - (Item*)start', 'auto i = (Index)start',
+                      'auto i = (count * 2)'):
             text = self.loop(f'{start}; i != n; ++i', 'if (i) Separator();')
             self.assertEqual(rules.refusals(self.NAME, text), [], start)
         for use in ('mesh->index[index]', 'entry.index->next', 'table.index[0]'):
