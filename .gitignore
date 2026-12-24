@@ -5,6 +5,12 @@
 __pycache__/
 *.py[cod]
 .DS_Store
+.claude/settings*.json
+.claude/hooks/
+.codex/
+.agents/
+CLAUDE.local.md
+AGENTS.override.md
 .env
 .env.*
 *.exe
