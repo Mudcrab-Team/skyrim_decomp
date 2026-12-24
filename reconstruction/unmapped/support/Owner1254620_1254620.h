@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
-// Owner1254620, Owner1254620::Function1254620, Owner1254620::Callback, Owner1254620::Callee1296fb0, Owner1254620::unk00, Owner1254620::unk09, Owner1254620::unk0A: GUESS(low) STANDIN; the owner is not identified, only the two flag bytes the code tests are declared
+// Owner1254620, Owner1254620::Function1254620, Owner1254620::Callback, Owner1254620::Callee1296fb0, Owner1254620::Function1254700, Owner1254620::Callee1297710, Owner1254620::unk00, Owner1254620::unk09, Owner1254620::unk0A: GUESS(low) STANDIN; the owner is not identified, only the two flag bytes the code tests are declared
 // a_callback, a_target, result: GUESS(low) STANDIN; placeholder names
 #pragma once
 
@@ -18,8 +18,12 @@ public:
     // otherwise returns -1. The callback passed in is released in both cases.
     std::int64_t Function1254620(void* a_target, Callback a_callback);
 
-    // Not reconstructed here; guess: consumes the callable it is given.
+    // The same as Function1254620 with another callee.
+    std::int64_t Function1254700(void* a_target, Callback a_callback);
+
+    // Not reconstructed here; guess: both consume the callable they are given.
     static std::int64_t Callee1296fb0(void* a_target, Callback a_callback);
+    static std::int64_t Callee1297710(void* a_target, Callback a_callback);
 
     std::uint8_t unk00[9];  // 00
     std::uint8_t unk09;     // 09
