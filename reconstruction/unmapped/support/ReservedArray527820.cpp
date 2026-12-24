@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
-// Code origin: original reconstruction from the pinned image listing; names as labelled in the header
+// Code origin: adapted from the unit of this project named under Adapted bodies, checked against the pinned image listing; names as labelled in the header
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: the compared body, from its twin 0x8e31e0 (bscore/ReservedArray_8e31e0.h)
 // 0x527820 ReservedArray527820::ReservedArray527820

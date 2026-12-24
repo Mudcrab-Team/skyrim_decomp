@@ -1,5 +1,5 @@
 // Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; the body has the form of the merged 0x5c1260 (reconstruction/skyrim/magic/ActorMagicCaster.cpp)
+// Code origin: adapted from the unit of this project named under Adapted bodies, checked against the pinned image listing; the body has the form of the merged 0x5c1260 (reconstruction/skyrim/magic/ActorMagicCaster.cpp)
 // SPDX-License-Identifier: CC0-1.0
 // 0x2aaa00 Obj2aaa00::Function2aaa00
 // CI hash: 0x2aaa00 ?Function2aaa00@Obj2aaa00@@QEAAXXZ

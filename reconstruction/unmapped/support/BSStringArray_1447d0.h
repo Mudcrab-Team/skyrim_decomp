@@ -5,7 +5,7 @@
 // BSString::BSString, BSString::Set, a_text, a_length: GUESS(low)
 // BSStringArray_1447d0, BSStringArray_1447d0::AddText, index, grower: GUESS(low) STANDIN; a view of the merged BSTArray with a string element
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00780000_o2.cpp:30144 (BSString::BSString is similar to it by tools/check_origin.py; nothing was adapted from it)
-// Adapted bodies: none known. The origin check reports the bodies below as similar; none of those files was opened while drafting and nothing was adapted from them.
+// Adapted bodies: as named in the .cpp file. The origin check also reports the bodies below as similar; none of those files was opened while drafting and nothing was adapted from them.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140c30000_5_f4.cpp:253 resembles BSString::BSString (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 

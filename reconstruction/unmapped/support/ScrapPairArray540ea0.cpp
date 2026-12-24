@@ -1,5 +1,5 @@
 // Source exposure: mixed (community source, through the included header; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled in the header
+// Code origin: adapted from the unit of this project named under Adapted bodies, checked against the pinned image listing; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: the compared body, from its twin 0x603420 (unmapped/support/Obj603420.cpp)
 // 0x540ea0 ScrapPairArray540ea0::~ScrapPairArray540ea0

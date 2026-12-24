@@ -1,5 +1,5 @@
 // Source exposure: mixed (community declarations; FO4 layout names, through the merged header; CrashLogger PDB names; the executable's RTTI; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled in the header
+// Code origin: adapted from the unit of this project named under Adapted bodies, checked against the pinned image listing; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: the compared body, after its twin 0x4e1200 (skyrim_shared/pathfinding/PathingDoor_4e0f60.cpp)
 // 0x4e1860 PathingDoor::GetExtraCost

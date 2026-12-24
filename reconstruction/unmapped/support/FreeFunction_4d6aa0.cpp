@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; sibling-derived array declarations through bscore/BSTArray_3aa130.h; other repository units).
-// Code origin: original reconstruction from the pinned image listing.
+// Code origin: adapted from the unit of this project named under Adapted bodies, checked against the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // Adapted bodies: the compared body, after its twin 0x5650c0 (bscore/NiPointerArray_202aa0.h)

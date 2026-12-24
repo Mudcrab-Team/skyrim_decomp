@@ -6,7 +6,7 @@
 // kShouldWear, PresenceBitfield, PresenceBitfield::HasType, PresenceBitfield::bits, HasType, BSReadLockGuard, BSReadWriteLock::LockForRead, BSReadWriteLock::UnlockForRead: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Function1602c0, ExtraShouldWear::value, BSReadWriteLock_1602c0, BSReadLockGuard::held, a_set, a_value, a_kind, a_owner, present: GUESS(low)
 // ExtraDataList_1602c0: GUESS(low) STANDIN; a view of the merged ExtraDataList
-// Adapted bodies: none known. The origin check reports the bodies below as similar; none of those files was opened while drafting and nothing was adapted from them.
+// Adapted bodies: as named in the .cpp file. The origin check also reports the bodies below as similar; none of those files was opened while drafting and nothing was adapted from them.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140080000_a_f4.cpp:282 resembles PresenceBitfield::HasType (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140390000_2_f4.cpp:434 resembles BSReadLockGuard::BSReadLockGuard (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1409c0000_e_f4.cpp:500 resembles BSReadLockGuard::~BSReadLockGuard (not opened while drafting; nothing was adapted from it; CC0-1.0)

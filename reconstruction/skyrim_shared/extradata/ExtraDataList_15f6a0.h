@@ -6,7 +6,7 @@
 // ExtraBiped::biped, BSTSmartPointer, kBiped: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Function15f6a0, BipedAnim::refCount, BipedAnim::unk04, BipedAnim::unk08, BipedAnim::IncRef, BipedAnim::DecRef, BSTSmartPointer::operator=, BSTSmartPointer::ptr, a_biped, a_rhs, taken, old: GUESS(low)
 // ExtraDataList_15f6a0: GUESS(low) STANDIN; a view of the merged ExtraDataList
-// Adapted bodies: none known. The origin check reports the bodies below as similar; none of those files was opened while drafting and nothing was adapted from them.
+// Adapted bodies: as named in the .cpp file. The origin check also reports the bodies below as similar; none of those files was opened while drafting and nothing was adapted from them.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d90000_7_f4.cpp:508 resembles BipedAnim::IncRef (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d90000_7_f4.cpp:509 resembles BipedAnim::DecRef (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140c70000_9_o2.cpp:1146 resembles BSTSmartPointer::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)

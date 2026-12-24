@@ -5,7 +5,7 @@
 // PackageLocation: EXE_RTTI
 // PackageLocation::operator new, PackageLocation::CopyFrom, PackageLocation::unk08, a_size, a_other, a_flag: GUESS(low)
 // TESPackage::SetPackageLocation, TESPackage::unk00, TESPackage::packLoc, a_location: GUESS(low); packLoc as in the merged header
-// Adapted bodies: none known. The origin check reports the bodies below as similar; none of those files was opened while drafting and nothing was adapted from them.
+// Adapted bodies: as named in the .cpp file. The origin check also reports the bodies below as similar; none of those files was opened while drafting and nothing was adapted from them.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f50000_3_f4_mbstarray.cpp:24 resembles PackageLocation::operator new (operatornew in the origin check) (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
