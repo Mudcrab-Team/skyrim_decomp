@@ -94,7 +94,7 @@ the frame number and hash primes of LZ4 and xxHash (#4243); `Json::` texts and c
 
 No decision is needed to use the source of an open-source library that is in the target, when its licence is
 permissive: MIT, BSD (2 or 3 clauses), ISC, zlib, libpng, Boost, WTFPL, or a public domain dedication (Unlicense, CC0).
-A library that is not recorded above needs its record first, in a PR of its own: the pinned revision and licence here,
+A library that is not recorded above needs its record first, in a PR of its own: the pinned revision, licence, label and exact notice line here,
 the text in `licenses/`, an entry in `SOURCES.md` and `LICENSE`, and in
 `tools/lint_reconstruction.py` its word in `COMMUNITY_LICENCES` and a row in `MIT_LIBRARIES`, or for another licence in
 `OTHER_LIBRARIES` and `OTHER_TEXT_SHA256`. Say there what points to the library in the image.

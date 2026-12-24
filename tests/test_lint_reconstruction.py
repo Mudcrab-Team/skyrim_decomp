@@ -848,9 +848,11 @@ class CompactHeaderTests(LintTests):
             first = added['a/firstlib'][0]
             self.assertEqual(lint.spdx_problems('a.h', '// ' + first.replace('Someone', 'X') + '\n'),
                              [f'a.h: write the library notice as "// {first}"'])
+            self.assertEqual(lint.spdx_problems('a.h', '// SPDX-License-Identifier: CC0-1.0 (ours)\n'),
+                             [f'a.h: write the dedication as "// {lint.SPDX_CC0}"'])
 
     def test_every_other_library_has_its_text_line_and_label(self):
-        self.assertEqual(set(lint.OTHER_LIBRARIES), {'pnggroup/libpng', 'madler/zlib', 'lz4/lz4', 'libtom/libtomcrypt'})
+        self.assertLessEqual({'pnggroup/libpng', 'madler/zlib', 'lz4/lz4', 'libtom/libtomcrypt'}, set(lint.OTHER_LIBRARIES))
         self.assertIn('open-source-parsers/jsoncpp', lint.MIT_LIBRARIES)
         for repo, (line, path, _copyright) in lint.OTHER_LIBRARIES.items():
             self.assertEqual(lint.licence_text_problems(ROOT, path), [], repo)

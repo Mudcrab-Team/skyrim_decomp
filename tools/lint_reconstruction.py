@@ -778,8 +778,8 @@ def spdx_problems(name, header):
             continue
         # Several libraries may share a licence word: "SPDX-License-Identifier: <licence>".
         same = [exact for exact in library_lines if line.casefold().startswith(exact.split(' (')[0].casefold())]
-        if same:
-            named = expected_mit_line(line)
+        named = expected_mit_line(line)
+        if same and (named in same or 'CC0' not in line):  # a CC0 line that names no library is ours, see below
             problems.append(f'{name}: write the library notice as "// {named if named in same else same[0]}"')
     if any('CC0' in line and line != SPDX_CC0 and line not in library_lines for line in lines):
         problems.append(f'{name}: write the dedication as "// {SPDX_CC0}"')
