@@ -376,7 +376,7 @@ void fill_window(deflate_state *s);  // at 0xa9a3a0
 extern "C"
 #endif
 void _tr_flush_block(deflate_state *s, charf *buf, ulg stored_len, int last);  // at 0xa9bfa0
-// Main has this one as a member function of its leaf unit at 0xa9bf90, which a unit compiled as C cannot call.
+// Main has this one as a member function of a leaf unit, which a unit compiled as C cannot call.
 #ifdef __cplusplus
 extern "C"
 #endif

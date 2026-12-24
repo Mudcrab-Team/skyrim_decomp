@@ -3,8 +3,9 @@
 // SPDX-License-Identifier: Zlib (altered from zlib 1.2.7, Copyright (C) 1995-2012 Jean-loup Gailly and Mark Adler; full text: licenses/zlib-1.2.7.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-gs-c.json
 // Adapted bodies: every function here, from madler/zlib@30a1c7065dc1dc2c2ed68ed403792b660bfdd805 deflate.c (Zlib); changed, as far as it occurs in them: old-style function heads written as prototypes, conditional blocks resolved, debug output left out, portability macros and the short names of tree members written out, a few words of comments replaced
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b60000_3_o2.cpp:2033 resembles flush_pending (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b60000_3_o2.cpp:2422 resembles deflate_rle (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b60000_3_o2.cpp:2033 (CC0-1.0; not opened while drafting, nothing was adapted from it)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b60000_3_o2.cpp:2422 (CC0-1.0; not opened while drafting, nothing was adapted from it)
+// The origin check reports flush_pending as similar to src/f4staging/f4blk_141b60000_3_o2.cpp:2033 of momusdigital/f4_decomp@ac7151ed, deflate_rle as similar to src/f4staging/f4blk_141b60000_3_o2.cpp:2422 of momusdigital/f4_decomp@ac7151ed (CC0-1.0); those files were not opened while drafting and nothing was adapted from them.
 // 0xa9a030 deflate_rle
 // CI hash: 0xa9a030 deflate_rle
 // flush_pending, FLUSH_BLOCK_ONLY, FLUSH_BLOCK, bflush, scan, strend: COMMUNITY(madler/zlib@30a1c7065dc1dc2c2ed68ed403792b660bfdd805, Zlib)
@@ -12,13 +13,12 @@
 
 #include <string.h>
 
-// deflate_rle flushes a block at three places. The game holds flush_pending inline at the first and calls it (0xa9a670) at the other two, so its text has to be visible here.
 /* Flush as much pending output as possible. All deflate() output goes
  * through this function so some applications may wish to modify it
  * to avoid allocating a large strm->next_out buffer and copying into it.
  * (See also read_buf()).
  */
-// deflate.c:640; compiled inline into deflate_rle (0xa9a030) at one place, called at two
+// deflate.c:640
 static inline void flush_pending(z_streamp strm)
 {
     unsigned len;

@@ -3,14 +3,15 @@
 // SPDX-License-Identifier: Zlib (altered from zlib 1.2.7, Copyright (C) 1995-2012 Jean-loup Gailly and Mark Adler; full text: licenses/zlib-1.2.7.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // Adapted bodies: every function here, from madler/zlib@30a1c7065dc1dc2c2ed68ed403792b660bfdd805 inflate.c (Zlib); changed, as far as it occurs in them: old-style function heads written as prototypes, conditional blocks resolved, debug output left out, portability macros and the short names of tree members written out, a few words of comments replaced
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b50000_8_o2.cpp:5061 resembles inflateReset (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b50000_8_o2.cpp:5074 resembles inflateReset2 (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b50000_8_o2.cpp:3675 resembles inflateInit2_ (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b50000_8_o2.cpp:2606 resembles inflateGetHeader (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b50000_8_o2.cpp:5192 resembles syncsearch (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b50000_8_o2.cpp:7867 resembles inflateSync (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b50000_8_o2.cpp:8120 resembles inflateSyncPoint (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b50000_8_o2.cpp:8207 resembles inflateUndermine (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b50000_8_o2.cpp:5061 (CC0-1.0; not opened while drafting, nothing was adapted from it)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b50000_8_o2.cpp:5074 (CC0-1.0; not opened while drafting, nothing was adapted from it)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b50000_8_o2.cpp:3675 (CC0-1.0; not opened while drafting, nothing was adapted from it)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b50000_8_o2.cpp:2606 (CC0-1.0; not opened while drafting, nothing was adapted from it)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b50000_8_o2.cpp:5192 (CC0-1.0; not opened while drafting, nothing was adapted from it)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b50000_8_o2.cpp:7867 (CC0-1.0; not opened while drafting, nothing was adapted from it)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b50000_8_o2.cpp:8120 (CC0-1.0; not opened while drafting, nothing was adapted from it)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b50000_8_o2.cpp:8207 (CC0-1.0; not opened while drafting, nothing was adapted from it)
+// The origin check reports inflateReset as similar to src/f4staging/f4blk_141b50000_8_o2.cpp:5061 of momusdigital/f4_decomp@ac7151ed, inflateReset2 as similar to src/f4staging/f4blk_141b50000_8_o2.cpp:5074 of momusdigital/f4_decomp@ac7151ed, inflateInit2_ as similar to src/f4staging/f4blk_141b50000_8_o2.cpp:3675 of momusdigital/f4_decomp@ac7151ed, inflateGetHeader as similar to src/f4staging/f4blk_141b50000_8_o2.cpp:2606 of momusdigital/f4_decomp@ac7151ed, syncsearch as similar to src/f4staging/f4blk_141b50000_8_o2.cpp:5192 of momusdigital/f4_decomp@ac7151ed, inflateSync as similar to src/f4staging/f4blk_141b50000_8_o2.cpp:7867 of momusdigital/f4_decomp@ac7151ed, inflateSyncPoint as similar to src/f4staging/f4blk_141b50000_8_o2.cpp:8120 of momusdigital/f4_decomp@ac7151ed, inflateUndermine as similar to src/f4staging/f4blk_141b50000_8_o2.cpp:8207 of momusdigital/f4_decomp@ac7151ed (CC0-1.0); those files were not opened while drafting and nothing was adapted from them.
 // 0xa97010 inflateGetHeader
 // CI hash: 0xa97010 ?inflateGetHeader@@YAHPEAUz_stream@@PEAUgz_header@@@Z
 // 0xa97040 inflateInit2_
@@ -187,7 +188,6 @@ int inflateGetHeader(z_streamp strm, gz_headerp head)
     return Z_OK;
 }
 
-// The image has syncsearch as a function (0xa977f0, not compared here) and once more inline in inflateSync, so its text has to be here.
 /*
    Search buf[0..len-1] for the pattern: 0, 0, 0xff, 0xff.  Return when found
    or when out of input.  When called, *have is the number of pattern bytes
@@ -199,7 +199,7 @@ int inflateGetHeader(z_streamp strm, gz_headerp head)
    called again with more data and the *have state.  *have is initialized to
    zero for the first call.
  */
-// inflate.c:1338; compiled inline into inflateSync (0xa97630)
+// inflate.c:1338
 static inline unsigned syncsearch(unsigned *have, unsigned char *buf, unsigned len)
 {
     unsigned got;
@@ -283,6 +283,8 @@ int inflateSyncPoint(z_streamp strm)
 }
 
 /* Would allow distances that reach too far back; this build does not support it and says so. */
+// zlib 1.2.7 stores sane before its conditional block; the branch kept here is the one without
+// INFLATE_ALLOW_INVALID_DISTANCE_TOOFAR_ARRR.
 // inflate.c:1469
 int inflateUndermine(z_streamp strm, int subvert)
 {

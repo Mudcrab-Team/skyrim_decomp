@@ -3,15 +3,16 @@
 // SPDX-License-Identifier: Zlib (altered from zlib 1.2.7, Copyright (C) 1995-2012 Jean-loup Gailly and Mark Adler; full text: licenses/zlib-1.2.7.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // Adapted bodies: every function here, from madler/zlib@30a1c7065dc1dc2c2ed68ed403792b660bfdd805 trees.c (Zlib); changed, as far as it occurs in them: old-style function heads written as prototypes, conditional blocks resolved, debug output left out, portability macros and the short names of tree members written out, a few words of comments replaced
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b60000_9_o2.cpp:3302 resembles init_block (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00ba0000_o2.cpp:1970 resembles scan_tree (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b60000_9_o2.cpp:3493 resembles scan_tree (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b60000_9_o2.cpp:3574 resembles build_bl_tree (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b60000_9_o2.cpp:3669 resembles detect_data_type (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b60000_9_o2.cpp:3699 resembles bi_windup (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b60000_9_o2.cpp:3710 resembles copy_block (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b60000_9_o2.cpp:4129 resembles _tr_flush_block (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00ba0000_o2.cpp:2172 resembles _tr_tally (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b60000_9_o2.cpp:3302 (CC0-1.0; not opened while drafting, nothing was adapted from it)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00ba0000_o2.cpp:1970 (CC0-1.0; not opened while drafting, nothing was adapted from it)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b60000_9_o2.cpp:3493 (CC0-1.0; not opened while drafting, nothing was adapted from it)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b60000_9_o2.cpp:3574 (CC0-1.0; not opened while drafting, nothing was adapted from it)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b60000_9_o2.cpp:3669 (CC0-1.0; not opened while drafting, nothing was adapted from it)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b60000_9_o2.cpp:3699 (CC0-1.0; not opened while drafting, nothing was adapted from it)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b60000_9_o2.cpp:3710 (CC0-1.0; not opened while drafting, nothing was adapted from it)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b60000_9_o2.cpp:4129 (CC0-1.0; not opened while drafting, nothing was adapted from it)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00ba0000_o2.cpp:2172 (CC0-1.0; not opened while drafting, nothing was adapted from it)
+// The origin check reports init_block as similar to src/f4staging/f4blk_141b60000_9_o2.cpp:3302 of momusdigital/f4_decomp@ac7151ed, scan_tree as similar to src/f3staging/f3blk_00ba0000_o2.cpp:1970 of momusdigital/f3_decomp@f5bac1b5, scan_tree as similar to src/f4staging/f4blk_141b60000_9_o2.cpp:3493 of momusdigital/f4_decomp@ac7151ed, build_bl_tree as similar to src/f4staging/f4blk_141b60000_9_o2.cpp:3574 of momusdigital/f4_decomp@ac7151ed, detect_data_type as similar to src/f4staging/f4blk_141b60000_9_o2.cpp:3669 of momusdigital/f4_decomp@ac7151ed, bi_windup as similar to src/f4staging/f4blk_141b60000_9_o2.cpp:3699 of momusdigital/f4_decomp@ac7151ed, copy_block as similar to src/f4staging/f4blk_141b60000_9_o2.cpp:3710 of momusdigital/f4_decomp@ac7151ed, _tr_flush_block as similar to src/f4staging/f4blk_141b60000_9_o2.cpp:4129 of momusdigital/f4_decomp@ac7151ed, _tr_tally as similar to src/f3staging/f3blk_00ba0000_o2.cpp:2172 of momusdigital/f3_decomp@f5bac1b5 (CC0-1.0); those files were not opened while drafting and nothing was adapted from them.
 // 0xa9bfa0 _tr_flush_block
 // CI hash: 0xa9bfa0 _tr_flush_block
 // 0xa9c370 _tr_stored_block
@@ -55,11 +56,10 @@ enum
   }\
 }
 
-// The image has the next two as functions of their own (0xa9d080 and 0xa9d340). They are not compared here: upstream defines them
-// static in the same file as _tr_flush_block, and _tr_flush_block matches only with their text in the file.
+// The next two are static helpers of the same upstream file; they are not compared here.
 /* Initialize a new block.
  */
-// trees.c:409; compiled inline into _tr_flush_block (0xa9bfa0)
+// trees.c:409
 static inline void init_block(deflate_state *s)
 {
     int n; /* iterates over tree elements */
@@ -77,7 +77,7 @@ static inline void init_block(deflate_state *s)
 /* Scan a literal or distance tree to determine the frequencies of the codes
  * in the bit length tree.
  */
-// trees.c:705; compiled inline into _tr_flush_block (0xa9bfa0)
+// trees.c:705
 static inline void scan_tree(deflate_state *s, ct_data *tree, int max_code)
 {
     int n;                     /* iterates over all tree elements */
@@ -116,12 +116,11 @@ static inline void scan_tree(deflate_state *s, ct_data *tree, int max_code)
     }
 }
 
-// The image holds the next four inline in functions of this file, so their text has to be visible here.
 // bi_windup is called as well: that call goes to Functiona9c600, which has a unit of its own already.
 /* Construct the Huffman tree for the bit lengths and return the index in
  * bl_order of the last bit length code to send.
  */
-// trees.c:801; compiled inline into _tr_flush_block (0xa9bfa0)
+// trees.c:801
 static inline int build_bl_tree(deflate_state *s)
 {
     int max_blindex;  /* index of last bit length code of non zero freq */
@@ -161,7 +160,7 @@ static inline int build_bl_tree(deflate_state *s)
  *   (7 {BEL}, 8 {BS}, 11 {VT}, 12 {FF}, 26 {SUB}, 27 {ESC}).
  * IN assertion: the fields Freq of dyn_ltree are set.
  */
-// trees.c:1118; compiled inline into _tr_flush_block (0xa9bfa0)
+// trees.c:1118
 static inline int detect_data_type(deflate_state *s)
 {
     /* black_mask is the bit mask of black-listed bytes
@@ -191,7 +190,7 @@ static inline int detect_data_type(deflate_state *s)
 
 /* Flush the bit buffer and align the output on a byte boundary
  */
-// trees.c:1184; compiled inline into _tr_stored_block (0xa9c370)
+// trees.c:1184
 static inline void bi_windup(deflate_state *s)
 {
     if (s->bi_valid > 8) {
@@ -206,7 +205,7 @@ static inline void bi_windup(deflate_state *s)
 /* Copy a stored block, storing first the length and its
  * one's complement if requested.
  */
-// trees.c:1203; compiled inline into _tr_stored_block (0xa9c370)
+// trees.c:1203
 static inline void copy_block(deflate_state *s, charf *buf, unsigned len, int header)
 {
     bi_windup(s);        /* align on byte boundary */

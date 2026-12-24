@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: Zlib (altered from zlib 1.2.7, Copyright (C) 1995-2012 Jean-loup Gailly and Mark Adler; full text: licenses/zlib-1.2.7.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // Adapted bodies: every function here, from madler/zlib@30a1c7065dc1dc2c2ed68ed403792b660bfdd805 inflate.c (Zlib); changed, as far as it occurs in them: old-style function heads written as prototypes, conditional blocks resolved, debug output left out, portability macros and the short names of tree members written out, a few words of comments replaced; the tables for the fixed codes, which upstream includes in fixedtables, are declared only
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b50000_6_o2.cpp:871 resembles fixedtables (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b50000_6_o2.cpp:871 (CC0-1.0; not opened while drafting, nothing was adapted from it)
+// The origin check reports fixedtables as similar to src/f4staging/f4blk_141b50000_6_o2.cpp:871 of momusdigital/f4_decomp@ac7151ed (CC0-1.0); those files were not opened while drafting and nothing was adapted from them.
 // 0xa95710 inflate
 // CI hash: 0xa95710 ?inflate@@YAHPEAUz_stream@@H@Z
 // inflate, fixedtables, UPDATE, CRC2, word, hbuf, CRC4, LOAD, put, left, RESTORE, INITBITS, PULLBYTE, inf_leave, NEEDBITS, n, BITS, DROPBITS, BYTEBITS, in, copy, from, here, ret, order: COMMUNITY(madler/zlib@30a1c7065dc1dc2c2ed68ed403792b660bfdd805, Zlib)
@@ -11,7 +12,7 @@
 
 /* Return state with length and distance decoding tables and index sizes set to
    fixed code decoding.  Normally this returns fixed tables from inffixed.h. */
-// inflate.c:260; compiled inline into inflate (0xa95710)
+// inflate.c:260
 static inline void fixedtables(struct inflate_state *state)
 {
     state->lencode = lenfix;

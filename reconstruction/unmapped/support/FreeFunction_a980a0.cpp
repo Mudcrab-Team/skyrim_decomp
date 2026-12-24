@@ -3,17 +3,18 @@
 // SPDX-License-Identifier: Zlib (altered from zlib 1.2.7, Copyright (C) 1995-2012 Jean-loup Gailly and Mark Adler; full text: licenses/zlib-1.2.7.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // Adapted bodies: every function here, from madler/zlib@30a1c7065dc1dc2c2ed68ed403792b660bfdd805 deflate.c and deflate.h (Zlib); changed, as far as it occurs in them: old-style function heads written as prototypes, conditional blocks resolved, debug output left out, portability macros and the short names of tree members written out, a few words of comments replaced; deflateInit2_ keeps the signature that FreeFunction_a996f0.h declares
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b60000_5_o2.cpp:4602 resembles deflateInit2_ (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b60000_5_o2.cpp:9660 resembles deflateResetKeep (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b60000_3_o2.cpp:2078 resembles lm_init (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b60000_5_o2.cpp:8057 resembles deflateReset (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b60000_6_o2.cpp:69 resembles deflateSetHeader (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b60000_5_o2.cpp:5226 resembles deflatePending (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b60000_6_o2.cpp:139 resembles deflateTune (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b60000_5_o2.cpp:81 resembles deflateBound (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b60000_3_o2.cpp:2054 resembles read_buf (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b60000_6_o2.cpp:5088 resembles fill_window (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b60000_3_o2.cpp:2329 resembles deflate_slow (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b60000_5_o2.cpp:4602 (CC0-1.0; not opened while drafting, nothing was adapted from it)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b60000_5_o2.cpp:9660 (CC0-1.0; not opened while drafting, nothing was adapted from it)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b60000_3_o2.cpp:2078 (CC0-1.0; not opened while drafting, nothing was adapted from it)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b60000_5_o2.cpp:8057 (CC0-1.0; not opened while drafting, nothing was adapted from it)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b60000_6_o2.cpp:69 (CC0-1.0; not opened while drafting, nothing was adapted from it)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b60000_5_o2.cpp:5226 (CC0-1.0; not opened while drafting, nothing was adapted from it)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b60000_6_o2.cpp:139 (CC0-1.0; not opened while drafting, nothing was adapted from it)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b60000_5_o2.cpp:81 (CC0-1.0; not opened while drafting, nothing was adapted from it)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b60000_3_o2.cpp:2054 (CC0-1.0; not opened while drafting, nothing was adapted from it)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b60000_6_o2.cpp:5088 (CC0-1.0; not opened while drafting, nothing was adapted from it)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b60000_3_o2.cpp:2329 (CC0-1.0; not opened while drafting, nothing was adapted from it)
+// The origin check reports deflateInit2_ as similar to src/f4staging/f4blk_141b60000_5_o2.cpp:4602 of momusdigital/f4_decomp@ac7151ed, deflateResetKeep as similar to src/f4staging/f4blk_141b60000_5_o2.cpp:9660 of momusdigital/f4_decomp@ac7151ed, lm_init as similar to src/f4staging/f4blk_141b60000_3_o2.cpp:2078 of momusdigital/f4_decomp@ac7151ed, deflateReset as similar to src/f4staging/f4blk_141b60000_5_o2.cpp:8057 of momusdigital/f4_decomp@ac7151ed, deflateSetHeader as similar to src/f4staging/f4blk_141b60000_6_o2.cpp:69 of momusdigital/f4_decomp@ac7151ed, deflatePending as similar to src/f4staging/f4blk_141b60000_5_o2.cpp:5226 of momusdigital/f4_decomp@ac7151ed, deflateTune as similar to src/f4staging/f4blk_141b60000_6_o2.cpp:139 of momusdigital/f4_decomp@ac7151ed, deflateBound as similar to src/f4staging/f4blk_141b60000_5_o2.cpp:81 of momusdigital/f4_decomp@ac7151ed, read_buf as similar to src/f4staging/f4blk_141b60000_3_o2.cpp:2054 of momusdigital/f4_decomp@ac7151ed, fill_window as similar to src/f4staging/f4blk_141b60000_6_o2.cpp:5088 of momusdigital/f4_decomp@ac7151ed, deflate_slow as similar to src/f4staging/f4blk_141b60000_3_o2.cpp:2329 of momusdigital/f4_decomp@ac7151ed (CC0-1.0); those files were not opened while drafting and nothing was adapted from them.
 // 0xa980a0 deflate_slow
 // CI hash: 0xa980a0 ?deflate_slow@@YA?AW4block_state@@PEAUinternal_state@@H@Z
 // 0xa98f20 deflateBound
@@ -169,9 +170,8 @@ int deflateInit2_(void *stream, int level, int method, int windowBits, int memLe
     return deflateReset(strm);
 }
 
-// The image holds the next two inline in deflateReset, so their text has to be visible here.
 /* Resets the compressor for a new stream and keeps the contents of the sliding window. */
-// deflate.c:392; compiled inline into deflateReset (0xa99960)
+// deflate.c:392
 static inline int deflateResetKeep(z_streamp strm)
 {
     deflate_state *s;
@@ -205,7 +205,7 @@ static inline int deflateResetKeep(z_streamp strm)
 
 /* Initialize the "longest match" routines for a new zlib stream
  */
-// deflate.c:1104; compiled inline into deflateReset (0xa99960)
+// deflate.c:1104
 static inline void lm_init(deflate_state *s)
 {
     s->window_size = (ulg)2L*s->w_size;
@@ -382,14 +382,13 @@ uLong deflateBound(z_streamp strm, uLong sourceLen)
            (sourceLen >> 25) + 13 - 6 + wraplen;
 }
 
-// The image holds read_buf inline in fill_window, so its text has to be visible here.
 /* Read a new buffer from the current input stream, update the adler32
  * and total number of bytes read.  All deflate() input goes through
  * this function so some applications may wish to modify it to avoid
  * allocating a large strm->next_in buffer and copying from it.
  * (See also flush_pending()).
  */
-// deflate.c:1074; compiled inline into fill_window (0xa9a3a0)
+// deflate.c:1074
 static inline int read_buf(z_streamp strm, Bytef *buf, unsigned size)
 {
     unsigned len = strm->avail_in;

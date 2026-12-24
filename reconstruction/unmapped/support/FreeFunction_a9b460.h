@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: Zlib (altered from zlib 1.2.7, Copyright (C) 1995-2012 Jean-loup Gailly and Mark Adler; full text: licenses/zlib-1.2.7.txt)
 // zError, Z_OK, Z_STREAM_END, Z_NEED_DICT, Z_STREAM_ERROR, Z_DATA_ERROR, Z_MEM_ERROR, Z_BUF_ERROR, Z_VERSION_ERROR, Z_DEFAULT_COMPRESSION, Z_FILTERED, Z_HUFFMAN_ONLY, Z_RLE, Z_FIXED, Z_BINARY, Z_TEXT, Z_UNKNOWN, Z_DEFLATED, STORED_BLOCK, STATIC_TREES, DYN_TREES, ZLIB_VERSION, z_errmsg, ERR_MSG, err, ZALLOC, ZFREE, addr, adler32: COMMUNITY(madler/zlib@30a1c7065dc1dc2c2ed68ed403792b660bfdd805, Zlib)
 // crc32, crc, inflateEnd: COMMUNITY(madler/zlib@30a1c7065dc1dc2c2ed68ed403792b660bfdd805, Zlib)
-// zcalloc_address, zcfree_address, member, function: GUESS(low); not in the text of zlib
+// zcalloc_address, zcfree_address, member, function, unit: GUESS(low); not in the text of zlib
 // Forward, ForwardLeafa9b490: from unmapped/leaves/ForwardLeafa9b490.h, labelled there
 // ContextA96fb0, Functiona96fb0: from unmapped/support/FreeFunction_a96fb0.h, labelled there
 // Bytef, address, adler, alloc_func, buf, free_func, items, len, opaque, size, strm, uInt, uLong, voidpf, z_streamp, zalloc, zfree: from unmapped/support/FreeFunction_a9a030.h, labelled there
@@ -72,8 +72,15 @@ uLong adler32(uLong adler, const Bytef *buf, uInt len);  // at 0xa9a8b0
 // adapters keep upstream's calls as they are and convert the types in one place.
 inline uLong crc32(uLong crc, const Bytef *buf, uInt len)
 {
-    // RULE-EXCEPTION: R19, the unit of crc32 takes the running CRC in place of its object pointer, so the value is converted here.
-    return (reinterpret_cast<Obja9ac80*>(static_cast<std::uintptr_t>(crc))->*reinterpret_cast<uLong (Obja9ac80::*)(const Bytef*, uInt)>(&Obja9ac80::Functiona9ac80))(buf, len);
+    // RULE-EXCEPTION: R19, main's unit of crc32 declares the function as a member that takes the buffer only, with the
+    // running CRC in place of its object pointer. It takes (crc, buf, len) in zlib; the address of main's function is read
+    // here under that signature.
+    union
+    {
+        std::uint32_t (Obja9ac80::*member)(std::uint64_t);
+        uLong (*function)(uLong, const Bytef *, uInt);
+    } unit = {&Obja9ac80::Functiona9ac80};
+    return unit.function(crc, buf, len);
 }
 
 // Frees the decoder's state (main has it as Functiona96fb0).
