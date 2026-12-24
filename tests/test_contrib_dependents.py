@@ -252,6 +252,7 @@ class DependentChecks(unittest.TestCase):
                 ('?f@@YAXXZ', '?f@@YA?AUS@@XZ'),
                 ('??0NiNode@@QEAA@XZ', '??0NiNode@@QEAA@H@Z'),
                 ('not_mangled_X', 'not_mangled_H'),
+                ('??BX@@QEBA_NXZ', '??BX@@QEBAHXZ'),  # operator bool to operator int is a rename
         ]:
             self.assertFalse(dependents._is_return_type_only_variant(old, new), f'{old} -> {new}')
 

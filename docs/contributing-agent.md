@@ -91,6 +91,9 @@ The recorded symbol of a matched function may change in two ways only, and the P
 name each such function (RVA or name): the `class`/`struct` keyword of a type, and a wrong return type
 corrected between plain types (`void`, `bool`, integers, floats), for example `void` to `bool`. The
 function must still byte-match. A name, parameter, pointer or class return change stays blocked.
+If the unit has a `// CI hash:` line naming the old symbol, update it, or the second host cannot bind the
+function. Keep the corrected definition out of any file that also adds a new function: the bot's autofix
+restores accepted definitions in such a file to main's copy.
 
 A unit header whose class is defined in that shared
 header names it by including the header; it does not repeat the class, even in a comment.

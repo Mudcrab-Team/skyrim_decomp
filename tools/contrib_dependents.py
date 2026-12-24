@@ -379,7 +379,10 @@ def _is_return_type_only_variant(old_symbol, new_symbol):
     """True when two MSVC decorated names differ only in the return type, plain on both sides (#4487).
 
     Pointers, references and class types are not plain: they stay a blocked symbol change.
+    A conversion operator (`??B`) is excluded: its return type is its name.
     """
+    if old_symbol.startswith('??B') or new_symbol.startswith('??B'):
+        return False
     parts = []
     for symbol in (old_symbol, new_symbol):
         scanner = _MsvcNameScanner(symbol)
