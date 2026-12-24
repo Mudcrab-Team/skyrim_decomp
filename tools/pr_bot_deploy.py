@@ -11,7 +11,7 @@ import threading
 import time
 
 
-DRY_RUN_TIMEOUT = 3600  # seconds, as before this change; override with SR_BOT_DRY_RUN_TIMEOUT
+DRY_RUN_TIMEOUT = 300  # seconds; override with SR_BOT_DRY_RUN_TIMEOUT
 PIPE_DRAIN = 10  # seconds to read what is left after the replay exits; a surviving grandchild can hold a pipe open
 NOTHING_RAN_EXIT = 75  # the dry run's exit status when every sampled PR was skipped for a temporary reason
 REPLAY_RETRY_AFTER = 600  # seconds before a skipped revision is replayed again

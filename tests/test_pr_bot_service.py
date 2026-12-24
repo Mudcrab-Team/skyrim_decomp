@@ -294,6 +294,30 @@ class SampleTests(unittest.TestCase):
         self.assertEqual(seen, list(range(115, 105, -1)) + [4, 2])
         self.assertEqual([pr['number'] for pr in prs], seen)
 
+    def test_large_prs_are_sampled_only_when_there_is_no_small_one(self):
+        def sample(files, limit=2):
+            """(PRs sampled, PRs looked up) for `files`, the changed files of each PR, newest first."""
+            looked = []
+
+            class Bot:
+                maintainers = {'maintainer'}
+
+                def gh_json(self, *args):
+                    if args[0] == 'api':
+                        return [[dict(number=n, head={'sha': f'{n:040x}'}, base={'ref': 'main'},
+                                      user={'login': 'author'}) for n in range(1, len(files) + 1)]]
+                    n = int(args[2])
+                    looked.append(n)
+                    return dict(state='OPEN', mergeable='MERGEABLE', headRefOid=f'{n:040x}', changedFiles=files[n - 1])
+            with tempfile.TemporaryDirectory() as path:
+                return [pr['number'] for pr in pr_bot.dry_run_sample(Bot(), Path(path), limit)], looked
+
+        most = pr_bot.REPLAY_MAX_FILES
+        self.assertEqual(sample([3792, most, most + 1, 2, 2]), ([2, 4], [1, 2, 3, 4]))
+        self.assertEqual(sample([900, 300, 500, 400]), ([2, 4, 3], [1, 2, 3, 4]))
+        # A long list of large PRs costs a bounded number of lookups.
+        self.assertEqual(len(sample([900] * 80)[1]), pr_bot.REPLAY_LOOKS)
+
 
 if __name__ == '__main__':
     unittest.main()

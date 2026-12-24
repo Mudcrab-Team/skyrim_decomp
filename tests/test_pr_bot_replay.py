@@ -2250,36 +2250,44 @@ class DryRunTests(Replay):
             failures = pr_bot.dry_run_open_prs(bot, sample_limit=sample_limit)
         return failures, ran, out.getvalue()
 
-    def test_a_slow_replay_stops_at_half_its_time_and_passes(self):
+    def test_a_replay_ends_after_three_tested_prs_or_one_at_half_its_time(self):
         spend, moved = pr_bot.WouldSpend('review'), pr_bot.HeadMoved('head changed')
-        failures, ran, out = self.timed_replay({n: spend for n in range(1, 11)}, 8)
+        failures, ran, out = self.timed_replay({n: spend for n in range(1, 11)}, 2)
+        self.assertEqual((failures, ran), (0, [1, 2, 3]))
+        self.assertIn('stopping after 3 of 10 PR(s), 3 tested, 0 failed, 0 with a saved bot error left out', out)
+        # A slow host passes on fewer, but never on none; a skipped PR says nothing.
+        self.assertEqual(self.timed_replay({n: spend for n in range(1, 6)}, 20)[1], [1, 2])
+        self.assertEqual(self.timed_replay({n: spend for n in range(1, 6)}, 40)[1], [1])
+        failures, ran, _ = self.timed_replay({1: moved, 2: moved, 3: moved, 4: spend, 5: spend}, 20)
         self.assertEqual((failures, ran), (0, [1, 2, 3, 4]))
-        self.assertIn('stopping after 4 of 10 PR(s), 4 tested, 0 failed, 0 with a saved bot error left out', out)
-        # Fast enough: every PR is run.
-        self.assertEqual(self.timed_replay({n: spend for n in range(1, 11)}, 2)[1], list(range(1, 11)))
-        # Three PRs must have run; a skipped one says nothing.
-        self.assertEqual(self.timed_replay({n: spend for n in range(1, 6)}, 20)[1], [1, 2, 3])
-        failures, ran, _ = self.timed_replay({1: moved, 2: spend, 3: moved, 4: spend, 5: spend, 6: spend}, 20)
-        self.assertEqual((failures, ran), (0, [1, 2, 3, 4, 5]))
-        self.assertEqual(self.timed_replay({n: spend for n in range(1, 6)}, 20, unsampled=(8, 9))[1], [1, 2, 3])
+        self.assertEqual(self.timed_replay({n: spend for n in range(1, 6)}, 2, unsampled=(8, 9))[1], [1, 2, 3])
         # A settled or conflicting PR runs next to nothing of the candidate; a rejected or blocked one does.
         outcomes = {1: dict(done=True, blocked='stale'), 2: dict(blocked='conflict'), 3: dict(blocked='stale'),
                     4: pr_bot.Rejected('rule'), 5: None, 6: spend}
-        self.assertEqual(self.timed_replay(outcomes, 20)[1], [1, 2, 3, 4, 5])
+        self.assertEqual(self.timed_replay(outcomes, 2)[1], [1, 2, 3, 4, 5])
         # A failure is never cut short into a pass, and is reported before the deploy's limit drops it.
-        failures, ran, _ = self.timed_replay({1: spend, 2: AttributeError('broken'), 3: spend, 4: spend, 5: spend}, 20)
-        self.assertEqual((failures, ran), (1, [1, 2]))
-        # Heads on which a bot failed before come first, and run past the half.
-        failures, ran, _ = self.timed_replay({n: spend for n in range(1, 10)}, 20, errors=(4, 6))
+        broken = AttributeError('broken')
+        failures, ran, _ = self.timed_replay({1: spend, 2: broken, 3: spend, 4: spend, 5: spend}, 2)
+        self.assertEqual((failures, ran), (1, [1, 2, 3]))
+        self.assertEqual(self.timed_replay({1: broken, 2: spend, 3: spend}, 40)[:2], (1, [1]))
+        # Heads on which a bot failed before come first; many of them must not bring the timeout back.
+        failures, ran, _ = self.timed_replay({n: spend for n in range(1, 10)}, 2, errors=(4, 6))
         self.assertEqual((failures, ran), (0, [4, 6, 1]))
-        failures, ran, _ = self.timed_replay({n: spend for n in range(1, 10)}, 11, errors=(4, 6, 8, 9))
-        self.assertEqual((failures, ran), (0, [4, 6, 8, 9]))
-        # Many of them must not bring the timeout back.
         failures, ran, out = self.timed_replay({n: spend for n in range(1, 13)}, 7, errors=range(1, 13))
-        self.assertEqual((failures, ran), (0, [1, 2, 3, 4, 5, 6, 7]))
-        self.assertIn('5 with a saved bot error left out', out)
+        self.assertEqual((failures, ran), (0, [1, 2, 3]))
+        self.assertIn('9 with a saved bot error left out', out)
         # A full dry run by hand has no limit.
         self.assertEqual(self.timed_replay({n: spend for n in range(1, 6)}, 20, sample_limit=None)[1], [1, 2, 3, 4, 5])
+
+    def test_a_deleted_branch_is_skipped_but_another_git_failure_is_not(self):
+        gone = pr_bot.Stop("git failed (fetch --quiet: fatal: couldn't find remote ref pull/7/head)")
+        spend = pr_bot.WouldSpend('review')
+        failures, ran, out = self.timed_replay({1: gone, 2: spend}, 2)
+        self.assertEqual((failures, ran), (0, [1, 2]))
+        self.assertIn('skipped (deleted branch)', out)
+        # Alone it is no evidence, so it cannot approve the candidate.
+        self.assertEqual(self.timed_replay({1: gone}, 2)[0], 1)
+        self.assertEqual(self.timed_replay({1: pr_bot.Stop('git failed (fetch: no space left)'), 2: spend}, 2)[0], 1)
 
     def test_dry_run_sample_skips_transient_gh_failure_on_one_pr(self):
         real = self.w.bot(dry_run=True)
