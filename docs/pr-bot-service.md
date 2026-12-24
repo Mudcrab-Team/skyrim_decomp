@@ -224,7 +224,8 @@ the files that may be edited and a folder at the PR's head. Then run the same co
 - `--fix`, after small problems (a wrong comment, a missing label, a naming slip) were corrected in that folder, uncommitted. It
   compiles the edited units, pushes one commit to the contributor's branch and goes on with the new head: both hosts compare
   everything again, and a fresh reviewer judges the changed units. The contributor stays the author; the squash commit
-  names the operator as co-author.
+  names the operator as co-author and says which functions the fix was for, and the contributor keeps the credit for
+  them. The leak scan reads the commit before it is pushed.
 - `--land`, to leave the rejected functions out and merge the rest. Real rework belongs to the author.
 
 A PR gets one fix. Whoever makes it never answers the review that follows. The approvals that carry over are limited by

@@ -131,9 +131,19 @@ class CodexFailureTests(unittest.TestCase):
                 self.bot.review(1, 'h' * 40, 'b', rvas, (False, []), units)
                 self.assertEqual(seen, sizes)
 
+    def test_a_token_limit_of_one_call_is_no_account_failure(self):
+        for text, account in (("You've hit your output token limit", False), ("You've hit your context window limit", False),
+                              ("You've hit your limit", True), ("You've hit your Pro plan weekly limit", True)):
+            with self.subTest(text=text):
+                self.assertEqual(bool(pr_bot.ACCOUNT_FAILURE.search(text)), account)
+
+    def test_the_refused_claude_backend_says_to_remove_its_model_too(self):
+        with self.assertRaisesRegex(ValueError, 'remove a leftover SR_REVIEW_MODEL'):
+            pr_bot.review_backend_name('claude')
+
     def test_a_codex_timeout_waits_without_pausing_codex(self):
         self.codex = (subprocess.TimeoutExpired('codex', 3000), b'', b'')
-        with self.assertRaisesRegex(pr_bot.Waiting, 'codex reviewer timed out') as caught:
+        with self.assertRaisesRegex(pr_bot.ReviewTimeout, 'codex reviewer timed out') as caught:
             self.bot.run_model('p', self.out)
         self.assertNotIsInstance(caught.exception, pr_bot.ReviewerPaused)
         self.assertEqual(self.bot.codex_paused_until[0], 0)

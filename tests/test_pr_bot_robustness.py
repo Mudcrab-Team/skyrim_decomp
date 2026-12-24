@@ -551,6 +551,21 @@ class AttemptTests(WorkDir):
         with self.assertRaises(pr_bot.HostFailure):
             bot.attempt(dict(PR, headRefOid='b' * 40), now=now)
 
+    def test_a_review_that_always_times_out_is_said_on_the_pr_and_stops(self):
+        bot = self.bot_failing_with(pr_bot.ReviewTimeout('codex reviewer timed out'))
+        now = 1000.0
+        for run in range(1, pr_bot.HOST_BREAKER_THRESHOLD):
+            with self.assertRaises(pr_bot.ReviewTimeout):
+                bot.attempt(PR, now=now)
+            self.assertEqual(len(bot.comments), int(run >= pr_bot.FAILURE_THRESHOLD))
+            now = pr_bot.State(self.work / 'state', 7, HEAD).get('failure')['next'] + 1
+        self.assertIn('The review of this head ran out of time several times', bot.comments[0]['body'])
+        self.assertIn('Next try', bot.comments[0]['body'])
+        self.assertIsNone(bot.attempt(PR, now=now))
+        self.assertIn('stopped retrying', bot.comments[0]['body'])
+        self.assertNotIn('verifier host', bot.comments[0]['body'])
+        self.assertTrue(bot.bot_error_blocked(PR))
+
     def bot_whose_release_fails_with(self, exc):
         bot = self.bot_failing_with(pr_bot.HostFailure('verifier host timed out (t-0)'))
         tries = []
