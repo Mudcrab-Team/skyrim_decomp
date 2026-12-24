@@ -27,8 +27,8 @@ Some units name a second compiler on their `Recipe:` line: VS 2015 Update 2 (`19
 [licence](https://visualstudio.microsoft.com/license-terms/microsoft-visual-studio-community-2015/):
 
 1. Install it, unless `.local/toolchains/msvc-<id>` is already there:
-   `python tools/contrib.py setup --toolchain vs2015u1 --accept-vs2015-license` (`py -3.13` on Windows; `havok` for
-   Update 2).
+   `python3.13 tools/contrib.py setup --toolchain vs2015u1 --accept-vs2015-license --exe "$TARGET_IMAGE"` (on
+   Windows `py -3.13` and `"$TargetImage"`; `havok` for Update 2). `--exe` names your local executable.
 2. Name that folder by its full path in the local host's entry of `service-runners.json`, beside `msvc`:
    `"toolchains": {"19.00.23506": "<checkout>/.local/toolchains/msvc-19.00.23506"}`, with one key per compiler.
 
