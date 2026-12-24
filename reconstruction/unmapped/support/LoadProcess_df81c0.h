@@ -36,7 +36,7 @@ class AtomicValueBase_df81c0
     {
         Value = newValue;
     }
-    // volatile: guess: other threads read the value
+    // volatile: evidence: with a plain member the compare does not match; guess: other threads read the value
     volatile T Value;
 };
 

@@ -5,6 +5,7 @@
 // data, img_n, req_comp, x, y, i, j, good, src, dest, size, memory, r, g, b: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
 // stbi_malloc_5a1460, stbi_free_5a1460, compute_y_5a1460: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
 // g_pointer3211020, g_text1b589f0: GUESS(low); names chosen here
+// Unk_14369ac98, Unk_14369a810, Unk_cde810, Unk_cde250, Unk_cde6a0: from bscore/BSNiAllocator.h, labelled there
 #pragma once
 
 #include <cstdint>

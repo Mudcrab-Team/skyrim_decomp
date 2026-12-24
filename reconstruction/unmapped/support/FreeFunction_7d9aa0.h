@@ -31,10 +31,10 @@ public:
 class Holder_7d9aa0
 {
 public:
-    void Function7dbdc0();  // 0x7dbdc0, not reconstructed here
+    void Function7dbdc0();  // callee at 0x7dbdc0, not reconstructed here
 };
 
-bool Function7d9be0();  // 0x7d9be0, not reconstructed here
+bool Function7d9be0();  // callee at 0x7d9be0, not reconstructed here
 
 // Globals that are not yet defined in this repository.
 extern ClearLeaf7d7aa0* g_pointer3243eb8;  // address 0x3243eb8

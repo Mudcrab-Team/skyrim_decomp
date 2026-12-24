@@ -88,7 +88,7 @@ struct LoadEntry_4af5c0
     }
 
     std::uint8_t unk00[0xC];  // 00
-    // volatile: guess: other threads change it while this code runs
+    // volatile: evidence: with a plain member the compare does not match; guess: other threads change it
     volatile std::uint32_t uiFlags;  // 0C
 };
 

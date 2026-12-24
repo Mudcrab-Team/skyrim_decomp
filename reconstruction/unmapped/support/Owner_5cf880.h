@@ -26,7 +26,7 @@ class NiPoint3;
 // What the code uses of the object built here: the values it keeps for one effect.
 struct Owner_5cf880
 {
-    // Keeps the arguments, clears the target count, sets fAreaSq to the square of the effect's area times a global scale and asks the caster for its actor.
+    // Keeps the arguments, clears the target count, sets fAreaSq to the square of the product of the effect's area and a global scale and asks the caster for its actor.
     Owner_5cf880(MagicCaster* arCaster, MagicTarget* apTarget, bool abLoadCast, Unlock148900* apEffectItem, Unlock148900* apDominantEffect, MagicItem* apSpell, TESBoundObject* apSource, float afEffectivenessMult, bool abAdjustOnlyHostileEffectiveness, bool abTargetLocationEffectAppliedToCaster, const NiPoint3* arExplosionLocation, bool abSkipAreaCheck, Projectile* apProjectile);
 
     MagicCaster*         rCaster;                              // 00

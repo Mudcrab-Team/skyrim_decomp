@@ -31,8 +31,7 @@ struct BSTArrayBase_71fb50
 };
 
 // Takes one from a count shared between threads and returns the result.
-// volatile: the interlocked intrinsic takes a volatile long pointer
-inline long AtomicDecrement_71fb50(volatile long* v)
+inline long AtomicDecrement_71fb50(long* v)
 {
     long count = _InterlockedDecrement(v);  // the count is shared between threads
     return count;
@@ -45,8 +44,7 @@ public:
     virtual void Unk_00();      // 00
     virtual void DeleteThis();  // 01
 
-    // volatile: the interlocked intrinsics take a volatile long pointer
-    volatile long m_uiRefCount;  // 08
+    long m_uiRefCount;  // 08
 };
 
 // Holds a counted pointer.

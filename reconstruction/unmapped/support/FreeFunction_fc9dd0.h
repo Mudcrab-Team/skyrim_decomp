@@ -38,7 +38,7 @@ static_assert(sizeof(BSSafeSleep_fc9dd0) == 0x4, "BSSafeSleep_fc9dd0 size");
 // What the code uses of BSTAtomicValue: value.
 struct BSTAtomicValue_fc9dd0
 {
-    // volatile: changed with interlocked operations, which take a pointer to a volatile long
+    // volatile: evidence: with a plain member the compare does not match; this unit only reads value
     volatile long value;  // 00
 };
 static_assert(sizeof(BSTAtomicValue_fc9dd0) == 0x4, "BSTAtomicValue_fc9dd0 size");

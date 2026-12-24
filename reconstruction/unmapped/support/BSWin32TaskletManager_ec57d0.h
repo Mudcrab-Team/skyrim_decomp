@@ -33,7 +33,7 @@ class BSWin32TaskletManager
 public:
     void sub_EC57D0();
     // Not reconstructed here; guess: puts taskData back on a queue.
-    bool QueueTaskData(BSWin32TaskletData_ec57d0& taskData);  // 0xec5700
+    bool QueueTaskData(BSWin32TaskletData_ec57d0& taskData);  // callee at 0xec5700
 
     std::uint64_t              unk00[15];         // 00
     std::uint8_t               bTerminated;       // 78

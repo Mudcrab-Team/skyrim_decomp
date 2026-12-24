@@ -120,5 +120,5 @@ struct LoadProcess_e0dff0
 ResourceHandle_e0dff0 Functione0e950(LoadProcess_e0dff0* p, const ResourceId_e0dff0& rid, const char* pimageFileName, const char* pexportName,
                                      std::uint16_t bitmapFormat, std::uint16_t targetWidth, std::uint16_t targetHeight, bool bilinear);
 
-// Reads an image id, a format, a gradient size and a file name from the stream, writes them to the log and calls Functione0e950 for the image.
+// Reads an image id, a format, a gradient size and a file name from the stream, passes them to Functiond634c0 (guess: writes them to a log) and calls Functione0e950 for the image.
 void GFx_DefineExternalGradientImageLoader_e0dff0(LoadProcess_e0dff0* p, const TagInfo_e0dff0& tagInfo);

@@ -42,6 +42,7 @@ struct Impl_10f0e90
     Impl_10f0e90();  // Not reconstructed here; callee at 0x10f9ab0.
 
     // Takes a block from the heap allocator of the thread's memory router; guess: may give null.
+    // noexcept: evidence: the image tests the returned block for null before the constructor call
     static void* operator new(std::size_t, const std::nothrow_t&) noexcept  // the form <new> declares for a new that may give null
     {
         hkMemoryRouter_10f0e90* router = static_cast<hkMemoryRouter_10f0e90*>(TlsGetValue(g_stackMemorySlot));

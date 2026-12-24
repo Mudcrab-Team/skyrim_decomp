@@ -5,7 +5,7 @@
 // 0x26ce10 TESEffectShader::EnvelopeAlpha26ce10
 // CI hash: 0x26ce10 ?EnvelopeAlpha26ce10@TESEffectShader@@QEAAMMMM_NMMMMMM@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140310000_2_f2.cpp:7
-// Adapted bodies: TESEffectShader_26ce10::AnimateValue, from src/f4staging/f4blk_140310000_2_f2.cpp (0x140312360) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
+// Adapted bodies: TESEffectShader::EnvelopeAlpha26ce10, from src/f4staging/f4blk_140310000_2_f2.cpp (0x140312360) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 #include "TESEffectShader_26ce10.h"
 
 // Returns the alpha at a time of the envelope: fade in, full, fade to the persistent ratio, and after a flagged end fade out to zero.
@@ -26,13 +26,19 @@ float TESEffectShader::EnvelopeAlpha26ce10(float a_p1, float a_p2, float a_p3, b
         value = a_fullRatio;
         const float faded = (a_p2 / a_fadeInTime) * value + a_p1;
         value = faded < value ? faded : value;
-    } else if (!((a_p3 -= a_fadeInTime) >= a_fullTime)) {
-        value = a_fullRatio;
-    } else if (!((a_p3 -= a_fullTime) >= a_fadeOutTime)) {
-        const float faded = a_p1 - std::fabs(a_fullRatio - a_persistRatio) * (a_p2 / a_fadeOutTime);
-        value = faded > a_persistRatio ? faded : a_persistRatio;
     } else {
-        value = a_persistRatio;
+        a_p3 -= a_fadeInTime;
+        if (!(a_p3 >= a_fullTime)) {
+            value = a_fullRatio;
+        } else {
+            a_p3 -= a_fullTime;
+            if (!(a_p3 >= a_fadeOutTime)) {
+                const float faded = a_p1 - std::fabs(a_fullRatio - a_persistRatio) * (a_p2 / a_fadeOutTime);
+                value = faded > a_persistRatio ? faded : a_persistRatio;
+            } else {
+                value = a_persistRatio;
+            }
+        }
     }
     return value;
 }

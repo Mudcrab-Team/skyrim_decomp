@@ -59,7 +59,7 @@ class NiRefObject_26c270
             DeleteThis();
         }
     }
-    volatile long m_uiRefCount;  // volatile: the interlocked intrinsics take a volatile long pointer
+    long m_uiRefCount;
 };
 
 template<class T0> class NiPointer_26c270;

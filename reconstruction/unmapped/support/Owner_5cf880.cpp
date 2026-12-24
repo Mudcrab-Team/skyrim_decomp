@@ -8,7 +8,7 @@
 // Adapted bodies: Owner_5cf880::Owner_5cf880, from src/f4staging/f4blk_140c60000_8_o2.cpp (0x140c686b0) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 #include "Owner_5cf880.h"
 
-// Keeps the arguments, clears the target count, sets fAreaSq to the square of the effect's area times a global scale and asks the caster for its actor.
+// Keeps the arguments, clears the target count, sets fAreaSq to the square of the product of the effect's area and a global scale and asks the caster for its actor.
 Owner_5cf880::Owner_5cf880(MagicCaster* arCaster, MagicTarget* apTarget, bool abLoadCast, Unlock148900* apEffectItem,
                            Unlock148900* apDominantEffect, MagicItem* apSpell, TESBoundObject* apSource, float afEffectivenessMult,
                            bool abAdjustOnlyHostileEffectiveness, bool abTargetLocationEffectAppliedToCaster, const NiPoint3* arExplosionLocation,

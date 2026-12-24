@@ -26,8 +26,6 @@ struct ResetArray3d89a0
 static_assert(sizeof(ResetArray3d89a0) == 0x18, "ResetArray3d89a0 size");
 
 // An object that starts with the part Function4a67c0 handles.
-// Packed to one byte: guess: the members sit right behind the base part, without padding.
-#pragma pack(push, 1)
 struct ResetState3d89a0 : public Obj4a67c0
 {
     std::uint64_t unk38;  // 38
@@ -43,11 +41,10 @@ struct ResetState3d89a0 : public Obj4a67c0
     ResetArray3d89a0 second;  // 80
     void* unk98;  // 98
     bool unkA0;  // A0
-    std::uint16_t unkA1;  // A1
+    std::uint8_t unkA1[2];  // A1
     bool unkA3;  // A3
     std::uint8_t unkA4[12];  // A4
 };
-#pragma pack(pop)
 static_assert(offsetof(ResetState3d89a0, first) == 0x68, "first offset");
 static_assert(sizeof(ResetState3d89a0) == 0xB0, "ResetState3d89a0 size");
 
@@ -64,7 +61,8 @@ inline void Reset(ResetState3d89a0& state)
     state.unk58 = nullptr;
     state.unk60 = 0;
     state.unk64 = false;
-    state.unkA1 = 0;
+    state.unkA1[0] = 0;
+    state.unkA1[1] = 0;
     state.unkA0 = false;
     state.unkA3 = false;
     if (state.first.data) {

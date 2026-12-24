@@ -8,7 +8,7 @@
 // Adapted bodies: GFx_DefineExternalGradientImageLoader_e0dff0, from src/f4staging/f4blk_142130000_2_f4.cpp (0x142132ca0) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 #include "FreeFunction_e0dff0.h"
 
-// Reads an image id, a format, a gradient size and a file name from the stream, writes them to the log and calls Functione0e950 for the image.
+// Reads an image id, a format, a gradient size and a file name from the stream, passes them to Functiond634c0 (guess: writes them to a log) and calls Functione0e950 for the image.
 void GFx_DefineExternalGradientImageLoader_e0dff0(LoadProcess_e0dff0* p, const TagInfo_e0dff0& tagInfo)
 {
     Stream_e0dff0* in = p->GetStream();
