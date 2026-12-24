@@ -3185,6 +3185,7 @@ class Bot:
         self.progress_by_tag = {}  # tag -> Progress of the PR head being worked, shared by every slot
         self.step_posts = {}  # PR -> time of its last posted step, shared by every slot
         self.used = threading.local()  # the reviewer of this thread's latest review
+        self.woken_until = None  # this attempt was started by a session's answer; codex is not asked before this time
         self.codex_paused_until = [0.0]  # shared by every slot: one dead account is skipped by all of them
         self.carry_targets = {}  # revision -> RVAs with a published target hash there, for the comment-only carry
         self.demand = [0]  # shared by every slot: PRs the poll has ready to run but no free slot for
@@ -3585,19 +3586,35 @@ class Bot:
             text = answer.read_text(encoding='utf-8')
             if session_answer_problem(text, prompt, self.session_model()) is None:
                 Path(out).write_text(text, encoding='utf-8')
+                self.drop_unanswered(out)
                 return text, self.session_model()
         except (OSError, UnicodeDecodeError):
             pass
         try:
+            if self.woken_until:
+                raise ReviewerPaused('codex is asked again when its wait is over', self.woken_until)
             result = self.run_codex(prompt, out, effort=effort)
-        except (ReviewerPaused, ReviewTimeout):
-            question.parent.mkdir(parents=True, exist_ok=True)
-            question.write_bytes(prompt.encode())
+        except (ReviewerPaused, ReviewTimeout) as exc:
+            try:
+                question.parent.mkdir(parents=True, exist_ok=True)
+                question.write_bytes(prompt.encode())
+            except OSError as why:  # the wait for codex goes on as without it
+                print(f'{stamp()} {Path(out).stem}: the prompt was not kept for a session: {type(why).__name__}',
+                      file=sys.stderr, flush=True)
+                raise exc
             print(f'{stamp()} {Path(out).stem}: waiting for a reviewer; a desktop session can answer it '
                   '(`pr_bot_service.py session` lists the prompts)', flush=True)
             raise
-        question.unlink(missing_ok=True)
+        self.drop_unanswered(out)
         return result
+
+    def drop_unanswered(self, out):
+        """Remove the prompts of the review call `out` that nobody answered, also older wordings: it has its review now."""
+        with contextlib.suppress(OSError):  # tidying never costs a finished review
+            for question in (self.work / 'session').glob(f'{Path(out).stem}-*.prompt.txt'):
+                if (re.fullmatch(r'-[0-9a-f]{64}(-\w+)?\.prompt\.txt', question.name[len(Path(out).stem):])
+                        and not question.with_name(question.name.replace('.prompt.txt', '.answer.json')).exists()):
+                    question.unlink(missing_ok=True)
 
     def answered(self, pr, ledger):
         """True when a usable session answer for this head arrived after the failure in `ledger`, which waits for one."""
@@ -3617,10 +3634,10 @@ class Bot:
     def waiting_reviews(self):
         """Print every prompt that waits for a desktop session, each with a folder at the PR's head to read it in.
 
-        Runs beside the polling bot: it takes no scratch tree. Files of a head that is no longer open are removed.
+        Runs beside the polling bot: it takes no scratch tree. Files of a head that is no longer open are removed,
+        and so is every folder without a waiting prompt.
         """
-        folder, shown = self.work / 'session', 0
-        current = {}
+        folder, used, current = self.work / 'session', [], {}
         for question in sorted(folder.glob('pr*.prompt.txt')):
             named = re.match(r'pr(\d+)-([0-9a-f]{12})-', question.name)
             if not named:
@@ -3634,7 +3651,6 @@ class Bot:
             if live['state'] != 'OPEN' or not live['headRefOid'].startswith(short):
                 question.unlink(missing_ok=True)
                 answer.unlink(missing_ok=True)
-                self.drop_reading_folder(tree)
                 continue
             problem = None
             if answer.is_file():
@@ -3646,13 +3662,16 @@ class Bot:
                 if problem is None:
                     continue
             self.reading_folder(tree, number, live['headRefOid'])
-            shown += 1
+            used.append(tree)
             print(f'REVIEW NEEDED: PR {number}\n  prompt: {question.resolve().as_posix()}\n'
                   f'  answer: {answer.resolve().as_posix()}\n  working directory: {tree.resolve().as_posix()}\n'
                   f'  model: {self.session_model()}' + (f'\n  the answer there is not usable: {problem}' if problem else ''),
                   flush=True)
-        print(f'{shown} review(s) waiting', flush=True)
-        return shown
+        for tree in folder.glob('pr*'):
+            if re.fullmatch(r'pr\d+-[0-9a-f]{12}', tree.name) and tree not in used:
+                self.drop_reading_folder(tree)
+        print(f'{len(used)} review(s) waiting', flush=True)
+        return len(used)
 
     def reading_folder(self, tree, number, head):
         """A checkout of `head` with the private folders and the comparator reports that a review prompt names."""
@@ -4036,7 +4055,9 @@ class Bot:
 
     def applied_small_fix(self, number, head):
         """The small fix that is part of `head`, or None: a contributor may have pushed over it."""
-        return next(iter(self.small_fixes(number, head)), None)
+        # Not `small_fixes(number, head)`: a fix that the author rebased away stays spent, but is not in what lands.
+        return next((fix for fix in self.small_fixes(number) if not self.run(
+            ['git', 'merge-base', '--is-ancestor', fix['head'], head], check=False).returncode), None)
 
     def unit_text_digest(self, cpp):
         return digest_v2.tu_digest(self.tree, check_source_digest.fresh_closure(self.tree, cpp))
@@ -6715,7 +6736,8 @@ class Bot:
         if self.dry_run:
             return False
         state = State(self.work / 'state', pr['number'], pr['headRefOid'])
-        return state.get('blocked') == 'bot-error' and not self.code_is_newer((state.get('bot_error') or {}).get('code'))
+        return (state.get('blocked') == 'bot-error' and not self.code_is_newer((state.get('bot_error') or {}).get('code'))
+                and not self.answered(pr, state.get('failure')))
 
     def count_error(self, pr, state, exc):
         """Count one more occurrence of this error on the head; True when the breaker has just opened."""
@@ -6775,7 +6797,10 @@ class Bot:
                 state.drop('blocked')
                 state.drop('bot_error')
                 state.drop('failure')
-            ledger = state.get('failure')
+            ledger, began = state.get('failure'), time.time()
+            due = not ledger or ledger.get('next', 0) <= (now if now is not None else time.time())
+            # Woken only by an answer: the parts without one wait for codex as before, and its failures are not counted up.
+            self.woken_until = None if due else ledger['next']
             if (ledger and ledger.get('next', 0) > (now if now is not None else time.time())
                     and not self.answered(pr, ledger)):
                 return None
@@ -6794,7 +6819,7 @@ class Bot:
                     # account from waiting out a limit that is no longer its own.
                     record['next'] = min(exc.until, at + FAILURE_BACKOFF_CAP)
                 if isinstance(exc, (ReviewerPaused, ReviewTimeout)):
-                    record['reviewer_out'] = time.time()  # a session's answer from after this ends the wait (`answered`)
+                    record['reviewer_out'] = began  # a session's answer from after this ends the wait (`answered`)
                 if (isinstance(exc, (HostFailure, ReviewTimeout)) and record['count'] >= FAILURE_THRESHOLD
                         and not self.dry_run):
                     retrying, stopped = ((REVIEW_TIMEOUT_COMMENT, REVIEW_BREAKER_COMMENT) if isinstance(exc, ReviewTimeout)

@@ -1818,6 +1818,7 @@ class SmallFixTests(Replay):
         self.push()
         elsewhere = git(self.w.origin, 'rev-parse', 'main')
         self.assertEqual(len(self.bot.small_fixes(7, elsewhere)), 1)
+        self.assertIsNone(self.bot.applied_small_fix(7, elsewhere))  # nothing of it lands, so nobody is named for it
 
     def test_an_offer_of_an_older_bot_is_still_pushed(self):
         self.fix(self.offered())

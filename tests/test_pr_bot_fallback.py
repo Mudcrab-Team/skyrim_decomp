@@ -105,11 +105,30 @@ class CodexFailureTests(unittest.TestCase):
 
     def test_codex_answering_after_its_pause_takes_the_prompt_back(self):
         self.paused()
-        self.assertEqual(len(self.left()), 1)
+        with self.assertRaises(pr_bot.ReviewerPaused):  # the prompt changed meanwhile, as it does when main moves
+            self.bot.run_model('older', self.out)
+        other = self.left()[0].with_name('review-c1-' + 'a' * 64 + '.prompt.txt')
+        other.write_text('another part')
+        self.assertEqual(len(self.left()), 3)
         self.now[0] += pr_bot.CODEX_PAUSE
         self.codex = (0, b'', VERDICT.encode())
         self.assertEqual(self.bot.run_model('p', self.out), VERDICT)
-        self.assertEqual(self.left(), [])
+        self.assertEqual(self.left(), [other])
+
+    def test_a_work_folder_that_cannot_be_written_changes_nothing_about_codex(self):
+        self.bot.work.parent.mkdir(exist_ok=True)
+        self.bot.work = self.dir / 'file'
+        self.bot.work.write_text('no folder')
+        self.paused()
+        self.now[0] += pr_bot.CODEX_PAUSE
+        self.codex = (0, b'', VERDICT.encode())
+        self.assertEqual(self.bot.run_model('p', self.out), VERDICT)
+
+    def test_a_pass_started_by_an_answer_does_not_ask_codex_for_the_other_parts(self):
+        self.bot.woken_until = 5000.0
+        with self.assertRaises(pr_bot.ReviewerPaused) as caught:
+            self.bot.run_model(self.PROMPT, self.out)
+        self.assertEqual((caught.exception.until, self.calls, len(self.left())), (5000.0, [], 1))
 
     def test_only_a_usable_answer_that_came_after_the_failure_ends_the_wait(self):
         pr, folder = dict(number=7, headRefOid='a' * 40), self.dir / 'w/session'
@@ -169,6 +188,9 @@ class CodexFailureTests(unittest.TestCase):
         self.assertIn('not usable', listed()[1])
         self.answer(question)
         self.assertEqual(listed()[0], 0)
+        self.assertFalse(folder.exists())  # nobody reads in it any more
+        question.with_name(question.name.replace('.prompt.txt', '.answer.json')).unlink()
+        self.assertEqual((listed()[0], folder.exists()), (1, True))
         live['state'] = 'MERGED'
         self.assertEqual(listed()[0], 0)
         self.assertEqual((question.exists(), folder.exists()), (False, False))
