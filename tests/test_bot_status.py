@@ -133,6 +133,18 @@ class WorkTests(BoardCase):
         self.assertNotIn('#7', self.status())
         self.assertIn('- No PR work', self.status())
 
+    def test_a_second_restart_without_work_keeps_the_summary_of_the_first(self):
+        first = self.board(watcher=Watcher())
+        first.summary = lambda: ['Running: #7, writing the result, for 103 min']
+        first.keep_work()
+        self.hub.now += 60
+        second = self.board(watcher=Watcher())
+        second.summary = bot_status.WorkMeter({}).lines
+        second.keep_work()
+        third = self.board(watcher=Watcher())
+        third.tick()
+        self.assertIn('- Running: #7, writing the result, for 103 min', self.status())
+
     def test_a_last_summary_that_fails_or_a_damaged_one_does_no_harm(self):
         board = self.board(watcher=Watcher())
         board.summary = lambda: 1 / 0

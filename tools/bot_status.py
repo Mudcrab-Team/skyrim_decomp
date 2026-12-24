@@ -39,6 +39,7 @@ HURRIED_DRAIN = 3600
 QUIET_AFTER = 3 * 3600  # a bot that has not posted for this long is reported
 BEHIND_AFTER = 12 * 3600  # so is one that lacks a tools/ change that has been on main for this long
 RETIRED_AFTER = 7 * 86400  # a bot quiet for this long is taken for retired and no longer reported
+IDLE = 'No PR work'  # the first line of a summary with nothing in it
 WORK_EVERY = 3600  # seconds between two summaries of what the bot spent its time on
 COMMAND_KEPT = 86400  # a /update comment is deleted after this long; a running bot reads it within minutes
 SHA = re.compile(r'[0-9a-f]{40}')
@@ -137,7 +138,7 @@ class WorkMeter:
             failed = sum(not call[2] for call in calls)
             out.append(f'AI review calls ({", ".join(sorted({str(call[3]) for call in calls}))}): {len(calls)}, typically '
                        f'{minutes(times[len(times) // 2])}, longest {minutes(times[-1])}, {failed} failed')
-        return [*(out or ['No PR work']), 'Machine: ' + machine()]
+        return [*(out or [IDLE]), 'Machine: ' + machine()]
 
 
 def render(row, now):
@@ -348,18 +349,22 @@ class Board:
         now = self.clock()
         if self.summary is None or now - self.summed < WORK_EVERY:
             return
-        self.sum_up(now)
+        self.sum_up(now, self.summary())
 
-    def sum_up(self, now, *more):
+    def sum_up(self, now, lines):
         self.summed = now
-        self.work = dict(work=[censor(line, self.roots, limit=1000) for line in (*self.summary(), *more)], work_at=utc(now))
+        self.work = dict(work=[censor(line, self.roots, limit=1000) for line in lines], work_at=utc(now))
         self.save(**self.work)
 
     def keep_work(self):
         """Leave a last summary for the next process, which posts it at its first check-in. Never raises."""
         try:
-            if self.summary is not None:
-                self.sum_up(self.clock(), 'The bot stopped here; the next summary comes about an hour after it started again')
+            if self.summary is None:
+                return
+            now, lines = self.clock(), list(self.summary())
+            if self.work is not None and now - self.started < WORK_EVERY and lines[:1] == [IDLE]:
+                return  # a bot that restarts again before it did anything keeps the summary it was left
+            self.sum_up(now, [*lines, 'The bot stopped here; the next summary comes about an hour after it started again'])
         except Exception as exc:  # noqa: BLE001 - the board is an extra; the restart must go on
             self.log(f'board: {censor(f"{type(exc).__name__}: {exc}", self.roots)}', file=sys.stderr, flush=True)
 

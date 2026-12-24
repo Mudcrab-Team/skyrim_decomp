@@ -123,28 +123,46 @@ class ConfirmTests(unittest.TestCase):
 
         def copy(source, dest, *a, **kw):
             if '0x10' in str(source):
+                Path(dest).mkdir(parents=True)
+                (Path(dest) / 'result.json').write_text('{}')
                 raise OSError('stopped')
             return real(source, dest, *a, **kw)
         with mock.patch.object(reuse_confirms.shutil, 'copytree', copy), contextlib.redirect_stderr(log):
             self.assertEqual(reuse_confirms.reuse({str(new): [str(old)], str(other): [str(other_old)]}), [str(other)])
         self.assertIn('confirmed again (OSError: stopped)', log.getvalue())
-        self.assertFalse((new / '.confirm-done.json').exists() or (new / 'confirm/first').exists())
+        self.assertFalse((new / '.confirm-done.json').exists() or any(new.glob('confirm/*')))
 
-    def test_an_older_pass_never_covers_a_newer_failure(self):
-        old, newer, new = self.confirm('a', code=0), self.confirm('b', code=1), self.confirm('c')
-        self.assertEqual(reuse_confirms.reuse({str(new): [str(newer), str(old)]}), [])
-        self.assertFalse((new / '.confirm-done.json').exists())
-        self.assertEqual(reuse_confirms.reuse({str(newer): [str(old)]}), [])  # its own failure
-        self.assertEqual(compare_batch.confirm_done(newer, self.load(newer), self.files(), 'first'), 1)
+    def ran(self, path, days):
+        then = time.time() - days * 86400
+        os.utime(path / 'confirm/first/result.json', (then, then))
 
-    def test_an_incomplete_or_old_result_is_not_reused(self):
-        def aged(kept):
-            then = time.time() - reuse_confirms.MAX_AGE - 60
-            os.utime(kept / 'result.json', (then, then))
+    def test_the_newest_run_decides_whatever_the_order_of_the_donors(self):
+        good, bad = self.confirm('a', code=0), self.confirm('b', code=1)
+        for index, (good_days, bad_days) in enumerate(((1.5, 0.5), (0.5, 1.5))):
+            self.ran(good, good_days)
+            self.ran(bad, bad_days)
+            for order in ([str(good), str(bad)], [str(bad), str(good)]):
+                new = self.confirm(f'c{index}{order.index(str(good))}')
+                self.assertEqual(reuse_confirms.reuse({str(new): order}), [str(new)] if index else [])
+                self.assertEqual((new / '.confirm-done.json').exists(), bool(index))
+
+    def test_an_older_pass_of_the_task_itself_is_dropped_for_a_newer_failure(self):
+        own, bad = self.confirm('a', code=0), self.confirm('b', code=1)
+        self.ran(own, 1)
+        self.assertEqual(reuse_confirms.reuse({str(own): [str(bad)]}), [])
+        self.assertIsNone(compare_batch.confirm_done(own, self.load(own), self.files(), 'first'))  # so it runs again
+
+    def test_an_own_failure_stays(self):
+        own, good = self.confirm('a', code=1), self.confirm('b', code=0)
+        self.ran(good, 1)
+        self.assertEqual(reuse_confirms.reuse({str(own): [str(good)]}), [])
+        self.assertEqual(compare_batch.confirm_done(own, self.load(own), self.files(), 'first'), 1)
+
+    def test_an_incomplete_result_is_not_reused(self):
         for name, change in dict(object=lambda kept: (kept / 'candidate.obj').unlink(),
                                  other_object=lambda kept: (kept / 'candidate.obj').write_bytes(b'x'),
-                                 report=lambda kept: (kept / '0x10/report.json').unlink(), aged=aged).items():
-            with self.subTest(name), contextlib.redirect_stderr(io.StringIO()):
+                                 report=lambda kept: (kept / '0x10/report.json').unlink()).items():
+            with self.subTest(name):
                 old, new = self.confirm('a', code=0), self.confirm('b')
                 change(old / 'confirm/first')
                 self.assertEqual(reuse_confirms.reuse({str(new): [str(old)]}), [])
@@ -152,12 +170,15 @@ class ConfirmTests(unittest.TestCase):
                 for head in 'ab':
                     shutil.rmtree(self.root / f'prbot-7-{head}-0')
 
-    def test_a_copy_keeps_the_age_of_the_run(self):
-        old, new = self.confirm('a', code=0), self.confirm('b')
-        then = time.time() - 86400
-        os.utime(old / 'confirm/first/result.json', (then, then))
+    def test_a_run_ages_out_also_after_it_was_copied(self):
+        old, new, later = (self.confirm('a', code=0), self.confirm('b'), self.confirm('c'))
+        self.ran(old, 1.5)
         self.assertEqual(reuse_confirms.reuse({str(new): [str(old)]}), [str(new)])
-        self.assertAlmostEqual((new / 'confirm/first/result.json').stat().st_mtime, then, delta=5)
+        real = time.time
+        with mock.patch.object(compare_batch.time, 'time', lambda: real() + 86400):  # a day later
+            self.assertEqual(reuse_confirms.reuse({str(new): [], str(later): [str(old), str(new)]}), [])
+            # the ordinary run asks the same question, so it does not accept the kept copy either
+            self.assertIsNone(compare_batch.confirm_done(new, self.load(new), self.files(), 'first'))
 
     def test_anything_else_is_left_to_its_own_run(self):
         def edit():
