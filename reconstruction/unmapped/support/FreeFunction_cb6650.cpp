@@ -8,7 +8,7 @@
 // Adapted bodies: Functioncb6650, from src/f4staging/f4blk_141fc0000_5_o2.cpp (0x141fc5410) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 #include "FreeFunction_cb6650.h"
 
-// Sets the results from first to last to the largest float, then computes a result for each index that the uniqueness test accepts.
+// Sets the results from first to last to 3.40282e38, just below the largest float, then computes a result for each index that the uniqueness test accepts.
 void Functioncb6650(int start, int count, const FloatArray_cb6650& costs, CostTable_cb6650* table, FloatArray_cb6650& results, int first, int last)
 {
     int limit = start + count;
