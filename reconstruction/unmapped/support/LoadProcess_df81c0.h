@@ -193,7 +193,7 @@ class MovieDataDef_df81c0
 class LoadProcess_df81c0
 {
   public:
-    // Makes a handle for rid, appends a data node with resData to the load data list and the process list, counts it and returns the handle.
+    // Makes a handle for rid, appends a data node with resData to the load data list, keeps it as the process's first node when it has none yet, counts it and returns the handle.
     ResourceHandle_df81c0 AddDataResource(ResourceId_df81c0 rid, const ResourceData_df81c0& resData);
     std::uint8_t unknown000[0x38];
     MovieDataDef_df81c0::LoadTaskData* pLoadData;

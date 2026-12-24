@@ -15,7 +15,7 @@ void hkbFootIkDriver_ad41c0::reset()
         if (m_internalLegData._data[i].m_footIkSolver) {
             delete m_internalLegData._data[i].m_footIkSolver;
             m_internalLegData._data[i].m_footIkSolver = 0;
-            m_internalLegData._data[i].m_groundPosition = _mm_setzero_ps();  // zeroes the four numbers of the position at once
+            m_internalLegData._data[i].m_groundPosition = _mm_setzero_ps();  // clears the ground position
             m_internalLegData._data[i].m_verticalError = 0.0f;
             m_internalLegData._data[i].m_hitSomething = false;
             m_internalLegData._data[i].m_isPlantedMS = false;

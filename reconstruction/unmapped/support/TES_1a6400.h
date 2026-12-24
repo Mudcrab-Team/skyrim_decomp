@@ -5,8 +5,9 @@
 // TES_1a6400::InitModelsToLoad, MODEL_COUNT_TYPE_1a6400, MODEL_COUNT_ATTACHED_1a6400, MODEL_COUNT_GRID_1a6400, aeType: GUESS(low); the body is adapted from the file named in the .cpp
 // TES_1a6400: GUESS(low) STANDIN; partial view of TES (bsmain/TES_1a2520.h), which lacks this method
 // GetOrCreateCell: CRASHLOGGER_PDB(59818@2026.10.24); as other repository units declare it
-// TESWorldSpace, cellX, cellY: GUESS(low)
-// TESDataHandler, CreateCellAt, a_worldSpace, a_create: GUESS(low); as other repository units declare them
+// TESWorldSpace, TESDataHandler: GUESS(low) STANDIN; declared here with only the one call that is used of each
+// cellX, cellY: GUESS(low)
+// CreateCellAt, a_worldSpace, a_create: GUESS(low); as other repository units declare them
 // gridCells, currentGridX, currentGridY, worldSpace, unk00, unk80, unkB8: GUESS(low)
 // g_gridsToLoad2079eb0, g_dataHandler219ded8: from bsmain/TES_1a2520.h, labelled there
 // GridCellArray, GetCellSlot, IsCellAttached, TESObjectCELL: from skyrim_shared/world/GridCellArray_226c40.h, labelled there

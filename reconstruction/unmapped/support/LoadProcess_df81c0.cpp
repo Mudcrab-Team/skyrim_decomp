@@ -8,7 +8,7 @@
 // Adapted bodies: LoadProcess_df81c0::AddDataResource, from src/f4staging/f4blk_142200000_1_f4.cpp (0x142201f60) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 #include "LoadProcess_df81c0.h"
 
-// Makes a handle for rid, appends a data node with resData to the load data list and the process list, counts it and returns the handle.
+// Makes a handle for rid, appends a data node with resData to the load data list, keeps it as the process's first node when it has none yet, counts it and returns the handle.
 ResourceHandle_df81c0 LoadProcess_df81c0::AddDataResource(ResourceId_df81c0 rid, const ResourceData_df81c0& resData)
 {
     ResourceHandle_df81c0 handle = pLoadData->AddNewResourceHandle(rid);
