@@ -1,7 +1,9 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: Functionc63380.
-// IndexedPointerTable_c63380, state, entries, dirty, table, index, value, ref, slot: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp; placement of state, entries and dirty as the pinned image has them
+// table, index, value, ref, slot: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp
+// IndexedPointerTable_c63380: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
+// state, entries, dirty: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here; placement of state, entries and dirty as the pinned image has them
 // Functionc63380, Functionc5f0f0, unk00, unk14, unk18, unk30: GUESS(low); names chosen here: unk and Unk_ names say the place, the others the use
 #pragma once
 

@@ -1,7 +1,9 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: ClosestPointsOnNavSegments_11fb880.
-// ClosestPointsOnNavSegments_11fb880, Dot, NavPoint3_11fb880, x, y, z, a, b, c, d, s, firstPoint, t, secondPoint, u, v, w, uu, uv, vv, uw, vw, determinant, inverse, other, rhs, p, scale: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp
+// a, b, c, d, s, firstPoint, t, secondPoint, u, v, w, uu, uv, vv, uw, vw, determinant, inverse: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp
+// ClosestPointsOnNavSegments_11fb880, NavPoint3_11fb880: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
+// Dot, x, y, z, other, rhs, p, scale: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
 #pragma once
 
 // What the code uses of NavPoint3: x, y and z.

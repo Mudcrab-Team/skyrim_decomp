@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: Function91c6f0.
 // TESForm, TESForm::IsTemporaryFormID, TESForm::formType, FormType: from skyrim_shared/forms/TESForm.h, labelled there
-// Function91c6f0: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name is chosen here, the body is adapted
+// Function91c6f0: GUESS(low); the name is chosen here, the body is adapted
 // a_owner, g_unk219e588, Function63f540, Function63f650, kFormType2E, a_slot, a_form, previous: GUESS(low); names chosen here: names with an address, unk and Unk_ names say the place, the others the use
 #pragma once
 

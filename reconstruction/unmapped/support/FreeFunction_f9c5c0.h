@@ -3,7 +3,7 @@
 // Code origin: adapted from the sibling decompilation; adapted bodies: Functionf9c5c0.
 // other: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp
 // NiPSysModifier, NiPSysModifier::IsEqual, NiObject, NiObject::IsEqual: from gamebryo/niparticle/NiPSysModifier.h, labelled there
-// NiPSysGravityModifier_f9c5c0: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial view of NiPSysGravityModifier
+// NiPSysGravityModifier_f9c5c0: STANDIN GUESS(low); partial view of NiPSysGravityModifier
 // a_object: GUESS(low); names chosen here
 // Functionf9c5c0: GUESS(low); names chosen here
 // pointer30, number38, number3C, number40, number44, number48, value4C, number50, number54, flag58: GUESS(low) OBSERVED; offsets, slots or numbers as seen

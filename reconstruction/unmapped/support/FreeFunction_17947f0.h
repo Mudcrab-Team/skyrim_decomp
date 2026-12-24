@@ -3,7 +3,7 @@
 // Code origin: adapted from the sibling decompilation; adapted bodies: Function17947f0.
 // IExplosionFactory, IExplosionFactory::UnregisterFactory: from skyrim_shared/tempeffects/IExplosionFactory_7e35d0.h, labelled there
 // TableStoreLeaf7e3530: from unmapped/leaves/TableStoreLeaf7e3530.h, labelled there
-// ConcreteFormFactory_17947f0: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); a factory object
+// ConcreteFormFactory_17947f0: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here; a factory object
 // g_object20b5768: GUESS(low); name chosen here
 // Function17947f0: GUESS(low) OBSERVED; offsets, slots or numbers as seen
 #pragma once

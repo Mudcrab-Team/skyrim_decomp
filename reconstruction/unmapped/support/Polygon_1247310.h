@@ -1,11 +1,13 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: Polygon_1247310::CheckRay.
-// Polygon_1247310::CheckRay, QSize, QBuffer, Polygon_1247310, CheckRayResult, BSTSmallArrayHeapAllocatorCore_1247310, s_kfDenomEpsilon_1247310, Vertices, x, y, fRetFirstIntersection, fRetLastIntersection, uiRetFirstIntersectionEdge, uiRetLastIntersectionEdge, bRetFirstIntersectionSign, bRetLastIntersectionSign, ExtendedBuffer, size, Core, uiUsingInternalBuffer, Buffer, BufferSpaceExtension, InternalA, pExternal, arRayStart, arRayEnd, abPositiveOnly, arResult, uiCrossings, i, arV0, arV1, fSide1, fSide0, fCross, fT, index, uiAllocSize: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp
-// NiPoint3_1247310: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial view of NiPoint3 (bsmain/TES_1a4170.h): what the code uses, at the places it uses
-// BSTSmallArray_1247310: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial view of BSTSmallArray (bscore/BSTArray.h): what the code uses, at the places it uses
-// BSTSmallArrayHeapAllocator_1247310: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial view of BSTSmallArrayHeapAllocator (bscore/BSTArray.h): what the code uses, at the places it uses
-// BSTArrayBase_1247310: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial view of BSTArrayBase (bscore/BSTArray.h): what the code uses, at the places it uses
+// fRetFirstIntersection, fRetLastIntersection, uiRetFirstIntersectionEdge, uiRetLastIntersectionEdge, bRetFirstIntersectionSign, bRetLastIntersectionSign, uiCrossings, i, arV0, arV1, fSide1, fSide0, fCross, fT: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp
+// Polygon_1247310::CheckRay, QSize, QBuffer, CheckRayResult, Vertices, x, y, ExtendedBuffer, size, Core, uiUsingInternalBuffer, Buffer, BufferSpaceExtension, InternalA, pExternal, arRayStart, arRayEnd, abPositiveOnly, arResult, index, uiAllocSize: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// Polygon_1247310, BSTSmallArrayHeapAllocatorCore_1247310, s_kfDenomEpsilon_1247310: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
+// NiPoint3_1247310: STANDIN GUESS(low); partial view of NiPoint3 (bsmain/TES_1a4170.h): what the code uses, at the places it uses
+// BSTSmallArray_1247310: STANDIN GUESS(low); partial view of BSTSmallArray (bscore/BSTArray.h): what the code uses, at the places it uses
+// BSTSmallArrayHeapAllocator_1247310: STANDIN GUESS(low); partial view of BSTSmallArrayHeapAllocator (bscore/BSTArray.h): what the code uses, at the places it uses
+// BSTArrayBase_1247310: STANDIN GUESS(low); partial view of BSTArrayBase (bscore/BSTArray.h): what the code uses, at the places it uses
 // unk08, unk00: GUESS(low); names chosen here: unk and Unk_ names say the place, the others the use
 #pragma once
 

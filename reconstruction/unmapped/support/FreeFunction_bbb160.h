@@ -1,8 +1,10 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: Functionbbb160.
-// V15, Arg1_bbb160, Type2_60_bbb160, Type3_70_bbb160, pVtable, apThis, apArg1, auiArg2: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp; placement of the members of Object_bbb160 and Arg1_bbb160 and the slot of V15 as the pinned image has them
-// Object_bbb160: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp
+// apThis, apArg1, auiArg2: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp
+// V15, pVtable: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here; placement of the members of Object_bbb160 and Arg1_bbb160 and the slot of V15 as the pinned image has them
+// Arg1_bbb160, Type2_60_bbb160, Type3_70_bbb160: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here; placement of the members of Object_bbb160 and Arg1_bbb160 and the slot of V15 as the pinned image has them
+// Object_bbb160: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
 // Functionbbb160, Functionadbd30, g_table_19de6c8, g_table_1a04b10, unk30, unk48, unk50, unk60, value48, pointer50, pointer60, first, second, third, fourth, fifth, sixth, unk08, unk38, unk49, unk4A, unk4C, unk58, unk00, Unk_00, Unk_01, Unk_02, Unk_03, Unk_04, Unk_05, Unk_06, Unk_07, Unk_08, Unk_09, Unk_0A, Unk_0B: GUESS(low); names chosen here: unk and Unk_ names say the place, the others the use
 #pragma once
 

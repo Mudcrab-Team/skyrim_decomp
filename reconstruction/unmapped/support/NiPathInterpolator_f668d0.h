@@ -1,12 +1,14 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: NiPathInterpolator_f668d0::GetLoc.
-// NiPathInterpolator_f668d0::GetLoc, GetConstVelocity, GetPathKeys, GetPercentLoc, GetBit, GetKeyAt, GetTime, GetAnim, NiTFlags_f668d0, KeyType, NOINTERP, m_uFlags, m_uiLastPathIdx, m_spPathData, Flags, m_fTime, m_pObject, m_uiNumKeys, m_pkKeys, m_eType, m_ucKeySize, fTime, uiI1, uiI2, fNormTime, keyCount, keyType, keySize, keys, firstPass, first, second, uiNumKeys, eType, ucSize, uMask, uiIndex, ucKeySize: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp
-// NiPathInterpolator_f668d0: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial view of NiPathInterpolator (gamebryo/nianimation/NiPathInterpolator.h): what the code uses, at the places it uses
-// NiAnimationKey_f668d0: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial view of NiAnimationKey (gamebryo/nimain/NiFloatKey_f6ee80.h): what the code uses, at the places it uses
-// NiPosKey_f668d0: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial view of NiPosKey (gamebryo/nianimation/NiAnimationKey.h): what the code uses, at the places it uses
-// NiPointer_f668d0: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial view of NiPointer (bsmain/TES_1a42b0.h): what the code uses, at the places it uses
-// NiPosData_f668d0: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial view of NiPosData (gamebryo/nimain/NiPosData_f716a0.h): what the code uses, at the places it uses
+// NOINTERP, keyCount, keyType, keySize, firstPass, first, second: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp
+// NiPathInterpolator_f668d0::GetLoc, GetConstVelocity, GetPathKeys, GetPercentLoc, GetBit, GetKeyAt, GetTime, GetAnim, KeyType, m_uFlags, m_uiLastPathIdx, m_spPathData, Flags, m_fTime, m_pObject, m_uiNumKeys, m_pkKeys, m_eType, m_ucKeySize, fTime, uiI1, uiI2, fNormTime, keys, uiNumKeys, eType, ucSize, uMask, uiIndex, ucKeySize: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// NiTFlags_f668d0: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
+// NiPathInterpolator_f668d0: STANDIN GUESS(low); partial view of NiPathInterpolator (gamebryo/nianimation/NiPathInterpolator.h): what the code uses, at the places it uses
+// NiAnimationKey_f668d0: STANDIN GUESS(low); partial view of NiAnimationKey (gamebryo/nimain/NiFloatKey_f6ee80.h): what the code uses, at the places it uses
+// NiPosKey_f668d0: STANDIN GUESS(low); partial view of NiPosKey (gamebryo/nianimation/NiAnimationKey.h): what the code uses, at the places it uses
+// NiPointer_f668d0: STANDIN GUESS(low); partial view of NiPointer (bsmain/TES_1a42b0.h): what the code uses, at the places it uses
+// NiPosData_f668d0: STANDIN GUESS(low); partial view of NiPosData (gamebryo/nimain/NiPosData_f716a0.h): what the code uses, at the places it uses
 // unk00, unk20: GUESS(low); names chosen here: unk and Unk_ names say the place, Function and g_ names the address, the others the use
 #pragma once
 

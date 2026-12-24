@@ -1,11 +1,12 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: TESDataHandler_1c3580::GetCompiledFileForFormID.
-// TESDataHandler_1c3580::GetCompiledFileForFormID, GetFile, files, smallFiles, data, count, auiFormID, formID, index, small, TESFileCollection_1c3580, FileArray_1c3580: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp
-// TESDataHandler_1c3580: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial view of TESDataHandler (bsmain/TES_1a18a0.h): what the code uses, at the places it uses
-// TESFile_1c3580: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial view of TESFile (skyrim_shared/forms/TESFile.h): what the code uses, at the places it uses
+// TESDataHandler_1c3580::GetCompiledFileForFormID, GetFile, files, smallFiles, data, count, auiFormID, formID, index, small: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// TESFileCollection_1c3580, FileArray_1c3580: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
+// TESDataHandler_1c3580: STANDIN GUESS(low); partial view of TESDataHandler (bsmain/TES_1a18a0.h): what the code uses, at the places it uses
+// TESFile_1c3580: STANDIN GUESS(low); partial view of TESFile (skyrim_shared/forms/TESFile.h): what the code uses, at the places it uses
 // unk08, unk14, unk00: GUESS(low); names chosen here: unk and Unk_ names say the place, Function and g_ names the address, the others the use
-// CompiledFileCollection: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0) OBSERVED; placed as read from the pinned image, where it differs from the sibling
+// CompiledFileCollection: GUESS(low) OBSERVED; as in the momusdigital/f4_decomp code that the .cpp names, in a class named here; placed as read from the pinned image, where it differs from the sibling
 #pragma once
 
 #include <cstdint>

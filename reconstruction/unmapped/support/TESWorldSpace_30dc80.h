@@ -1,10 +1,12 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; bsmain/TES_1a2520.h labelled there; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: TESWorldSpace_30dc80::GetBorderRegion.
-// TESWorldSpace_30dc80::GetBorderRegion, BorderRegionNode_30dc80, cFlags, pWorldSpace, pData, pNext, pBorderRegionList, flags, abForceCheck, pRegion, pNode, pCandidate, uiFlags: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp
-// TESWorldSpace_30dc80: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial view of TESWorldSpace (bsmain/TES_1a18a0.h), which lacks this function
-// TESRegion_30dc80: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial view of TESRegion (skyrim_shared/world/TESRegion.h), which lacks the members used here
-// TESDataHandler_30dc80: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial view of TESDataHandler, which bsmain/TES_1a2520.h only declares by name
+// pRegion, pNode, pCandidate, uiFlags: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp
+// TESWorldSpace_30dc80::GetBorderRegion, cFlags, pWorldSpace, pData, pNext, pBorderRegionList, flags, abForceCheck: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// BorderRegionNode_30dc80: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
+// TESWorldSpace_30dc80: STANDIN GUESS(low); partial view of TESWorldSpace (bsmain/TES_1a18a0.h), which lacks this function
+// TESRegion_30dc80: STANDIN GUESS(low); partial view of TESRegion (skyrim_shared/world/TESRegion.h), which lacks the members used here
+// TESDataHandler_30dc80: STANDIN GUESS(low); partial view of TESDataHandler, which bsmain/TES_1a2520.h only declares by name
 // g_dataHandler219ded8: from bsmain/TES_1a2520.h, labelled there
 // BorderRegionLink_30dc80, BorderRegionHead_30dc80, unk00, unk14, unk18: GUESS(low); names chosen here: names with an address, unk and Unk_ names say the place, the others the use
 // Placement of the members of the three engine views: OBSERVED

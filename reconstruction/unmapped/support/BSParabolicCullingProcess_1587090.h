@@ -1,10 +1,12 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: BSParabolicCullingProcess_1587090::Process.
-// BSParabolicCullingProcess_1587090::Process, largerExtent_1587090, Extents_1587090, CullSphere_1587090, position, first, second, x, y, z, radius, e, input, sphere, CullInput_1587090: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp
-// BSParabolicCullingProcess_1587090: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial view of BSParabolicCullingProcess (gamebryo/nimain/BSCullingProcess_152be10.h): what the code uses, at the places it uses
+// e: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp
+// BSParabolicCullingProcess_1587090::Process, position, first, second, x, y, z, radius, input, sphere: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// largerExtent_1587090, Extents_1587090, CullSphere_1587090, CullInput_1587090: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
+// BSParabolicCullingProcess_1587090: STANDIN GUESS(low); partial view of BSParabolicCullingProcess (gamebryo/nimain/BSCullingProcess_152be10.h): what the code uses, at the places it uses
 // unk00, unk1C, unk20, Unk_00, Unk_01, Unk_02, Unk_03, Unk_04, Unk_05, Unk_06, Unk_07, Unk_08, Unk_09, Unk_0A, Unk_0B, Unk_0C, Unk_0D, Unk_0E, Unk_0F, Unk_10, Unk_11, Unk_12, Unk_13, Unk_14, Unk_15, Unk_16, Unk_17, Unk_18, Unk_19, Unk_1A, Unk_1B: GUESS(low); names chosen here: unk and Unk_ names say the place, Function and g_ names the address, the others the use
-// extents, accept: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0) OBSERVED; placed as read from the pinned image, where it differs from the sibling
+// extents, accept: GUESS(low) OBSERVED; as in the momusdigital/f4_decomp code that the .cpp names, in a class named here; placed as read from the pinned image, where it differs from the sibling
 #pragma once
 
 #include <cstdint>

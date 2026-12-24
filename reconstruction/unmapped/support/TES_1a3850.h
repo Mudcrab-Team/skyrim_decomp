@@ -1,8 +1,10 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; skyrim_shared/world/GridCellArray_226c40.h labelled there; bsmain/TES_1a2520.h labelled there; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: TES_1a3850::FindFirstGridCellWithWater.
-// TES_1a3850::FindFirstGridCellWithWater, CellHasWater_1a3850, HasWater_1a3850, pGridCellA, cell, result, half, i, lo, hi, x, y: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp
-// TES_1a3850: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial view of TES (bsmain/TES_1a2520.h), which lacks a typed grid cell array
+// cell, result, half, i, lo, hi, x, y: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp
+// TES_1a3850::FindFirstGridCellWithWater, pGridCellA: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// CellHasWater_1a3850, HasWater_1a3850: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
+// TES_1a3850: STANDIN GUESS(low); partial view of TES (bsmain/TES_1a2520.h), which lacks a typed grid cell array
 // GridCellArray, GridCellArray::GetCellSlot, TESObjectCELL, cellFlags: from skyrim_shared/world/GridCellArray_226c40.h, labelled there
 // g_gridsToLoad2079eb0: from bsmain/TES_1a2520.h, labelled there
 // unk00: GUESS(low); names chosen here: names with an address, unk and Unk_ names say the place, the others the use

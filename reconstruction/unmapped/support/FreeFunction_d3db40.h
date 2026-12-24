@@ -1,7 +1,8 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: Functiond3db40.
-// apArg1, apArg2, apArg3, Object_d3db40: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp
+// apArg1, apArg2, apArg3: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp
+// Object_d3db40: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
 // g_table_1a2ad10, pointer00, pointer08, pointer10, pointer18, pointer20, Functiond3db40: GUESS(low); names chosen here: unk and Unk_ names say the place, Function and g_ names the address, the others the use
 #pragma once
 

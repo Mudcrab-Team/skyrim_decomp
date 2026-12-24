@@ -1,7 +1,9 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: Functionf44bd0.
-// BoxAxes_f44bd0, extent, box, i, j, k, point, direction, parameter, distanceSquared, deltaI, deltaJ, crossI, crossJ, opposite, residual, lengthSquared, inverse, delta: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp
+// box, i, j, k, point, direction, parameter, distanceSquared, deltaI, deltaJ, crossI, crossJ, opposite, residual, lengthSquared, inverse, delta: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp
+// BoxAxes_f44bd0: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
+// extent: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
 // unk00, Functionf44bd0: GUESS(low); names chosen here: unk and Unk_ names say the place, Function and g_ names the address, the others the use
 #pragma once
 

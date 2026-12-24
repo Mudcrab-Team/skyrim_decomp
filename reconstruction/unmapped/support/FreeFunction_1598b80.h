@@ -1,7 +1,9 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: Function1598b80.
-// SwapBytes32_1598b80, SwapByte_1598b80, SwapTable_1598b80, SwapRecord_1598b80, count, records, a, b, c, table, i, record, bytes, temp: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp
+// table, i, record, bytes, temp: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp
+// SwapBytes32_1598b80, SwapByte_1598b80, SwapTable_1598b80, SwapRecord_1598b80: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
+// count, records, a, b, c: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
 // unk00, unk04, unk08, unk0C, unk14, Function1598b80: GUESS(low); names chosen here: unk and Unk_ names say the place, Function and g_ names the address, the others the use
 #pragma once
 

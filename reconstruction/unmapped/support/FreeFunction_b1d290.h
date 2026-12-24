@@ -1,7 +1,7 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: Functionb1d290.
-// Functionb1d290: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); name chosen here, body adapted from the file named in the .cpp
+// Functionb1d290: GUESS(low); name chosen here, body adapted from the file named in the .cpp
 // List_b1d290, entries, a_first, a_second: GUESS(low); names chosen here: unk and Unk_ names say the place, the others the use
 #pragma once
 

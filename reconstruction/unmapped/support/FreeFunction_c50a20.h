@@ -1,7 +1,7 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: Functionc50a20.
-// TargetStruct_c50a20: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp
+// TargetStruct_c50a20: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
 // value00, value04, value08, value0C, a_object, Functionc50a20: GUESS(low); names chosen here: unk and Unk_ names say the place, Function and g_ names the address, the others the use
 #pragma once
 

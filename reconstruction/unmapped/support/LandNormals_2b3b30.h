@@ -1,8 +1,9 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: LandNormals_2b3b30::Function2b3b30.
-// LandNormals_2b3b30, LandData_2b3b30, data, r, g, b, normals, row, column, normal: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp; placement of the members of LandData_2b3b30 as the pinned image has them
-// NiColor_2b3b30: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial view of NiColor (bsshader/ShadowSceneNode_E5.h): what the code uses, at the places it uses
+// LandNormals_2b3b30, LandData_2b3b30: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here; placement of the members of LandData_2b3b30 as the pinned image has them
+// data, r, g, b, normals, row, column, normal: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// NiColor_2b3b30: STANDIN GUESS(low); partial view of NiColor (bsshader/ShadowSceneNode_E5.h): what the code uses, at the places it uses
 // LandNormals_2b3b30::Function2b3b30, unk00, unk3AD0: GUESS(low); names chosen here: unk and Unk_ names say the place, the others the use
 #pragma once
 

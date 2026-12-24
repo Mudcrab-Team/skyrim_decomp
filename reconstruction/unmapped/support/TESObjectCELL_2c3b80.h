@@ -1,8 +1,9 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; skyrim_shared/forms/TESForm_1e5ae0.h labelled there; skyrim_shared/forms/TESFile_1ce8b0.h labelled there; unmapped/support/Obj1cb640.h labelled there; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: TESObjectCELL_2c3b80::Function2c3b80.
-// cellFlags, tempDataOffset, apFile, result, parent, file: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp
-// TESObjectCELL_2c3b80: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial view of TESObjectCELL (skyrim_shared/world/TESObjectCELL_2c3c90.h), which lacks this function
+// result, parent, file: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp
+// cellFlags, tempDataOffset, apFile: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// TESObjectCELL_2c3b80: STANDIN GUESS(low); partial view of TESObjectCELL (skyrim_shared/world/TESObjectCELL_2c3c90.h), which lacks this function
 // TESForm, TESForm::GetFile: from skyrim_shared/forms/TESForm_1e5ae0.h, labelled there
 // TESFile, TESFile::GetLastParent: from skyrim_shared/forms/TESFile_1ce8b0.h, labelled there
 // Obj1cb640, Obj1cb640::FindValue, Target1cb640: from unmapped/support/Obj1cb640.h, labelled there

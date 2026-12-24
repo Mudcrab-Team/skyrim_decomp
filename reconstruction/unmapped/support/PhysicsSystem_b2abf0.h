@@ -1,8 +1,9 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; bshavok/LocalPointerArray_1b2b10.h labelled there; bshavok/hkArrayUtil.h labelled there; bshavok/hkMemoryAllocator_aaa830.h labelled there; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: PhysicsSystem_b2abf0::Functionb2abf0.
-// world, bodies, systems, a, b, c, d: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp
-// PhysicsSystem_b2abf0, PhysicsWorld_b2abf0: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// systems: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp
+// world, bodies, a, b, c, d: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// PhysicsSystem_b2abf0, PhysicsWorld_b2abf0: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
 // PointerArray, ArrayHeap, g_arrayHeap, PointerArray::GetCapacity, PointerArray::capacityAndFlags, PointerArray::count, PointerArray::items, PointerArray::kDontFree: from bshavok/LocalPointerArray_1b2b10.h, labelled there
 // hkArrayUtil, hkArrayUtil::_reserveMore: from bshavok/hkArrayUtil.h, labelled there
 // hkMemoryAllocator: from bshavok/hkMemoryAllocator_aaa830.h, labelled there

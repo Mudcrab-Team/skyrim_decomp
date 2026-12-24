@@ -1,11 +1,14 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing; CrashLogger PDB names; declarations from bshavok/FreeFunction_1065f00.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: bhkCharacterStateClimbing_10c7c20::Function10c7c20.
-// bhkCharacterStateClimbing_10c7c20::Function10c7c20, bhkCharacterStateClimbing_10c7c20, controller: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp
+// bhkCharacterStateClimbing_10c7c20::Function10c7c20: GUESS(low); momusdigital/f4_decomp declares no such name in this class
+// bhkCharacterStateClimbing_10c7c20: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
+// controller: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
 // sub_140DC08E0, bhkCharacterController, hkpCharacterStateType, kTotal: CRASHLOGGER_PDB(59818@2026.10.24); from bshavok/FreeFunction_1065f00.h, labelled there
-// bhkCharacterController_10c7c20: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial view of bhkCharacterController (bshavok/FreeFunction_1065f00.h), which lacks the velocity and the vertical speed
+// bhkCharacterController_10c7c20: STANDIN GUESS(low); partial view of bhkCharacterController (bshavok/FreeFunction_1065f00.h), which lacks the velocity and the vertical speed
 // unk00, unkA0, unkB0, unkB8, Unk_00, Unk_01, Unk_02, Unk_03, Unk_04, Unk_05, Unk_06, Unk_07, Unk_08, kFlag0400: GUESS(low); names chosen here
-// velocity, verticalSpeed, flags, wantState: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0) OBSERVED; offsets, slots or numbers as seen
+// velocity, verticalSpeed, flags: GUESS(low) OBSERVED; as in the momusdigital/f4_decomp code that the .cpp names, in a class named here; offsets, slots or numbers as seen
+// wantState: GUESS(low) OBSERVED; momusdigital/f4_decomp declares no such name in this class; offsets, slots or numbers as seen
 #pragma once
 
 #include <cstdint>

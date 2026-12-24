@@ -1,7 +1,9 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: Function1146160.
-// head, next, targetA, targetB, targetC, flags, value, owner, node, Owner_1146160, Node_1146160, Target_1146160: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp
+// owner, node: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp
+// head, next, targetA, targetB, targetC, flags, value: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// Owner_1146160, Node_1146160, Target_1146160: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
 // unk00, unk28, unk08, Function1146160: GUESS(low); names chosen here: unk and Unk_ names say the place, Function and g_ names the address, the others the use
 #pragma once
 

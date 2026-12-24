@@ -1,12 +1,15 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: ActorMagicCaster_5c1880::Function5c1880.
-// eCastingSource, pCurrentSpell, iEvent, pActor, eSource, bResult, pCaster, CastingSourceEntry_5c1880: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp
-// ActorMagicCaster_5c1880: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial view of ActorMagicCaster (skyrim/magic/ActorMagicCaster.h): what the code uses, at the places it uses
-// MagicCaster_5c1880: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial view of MagicCaster (skyrim/magic/MagicCaster.h): what the code uses, at the places it uses
-// Actor_5c1880: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial view of Actor (bsscript/Actor.h): what the code uses, at the places it uses
+// pActor, eSource, bResult, pCaster: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp
+// eCastingSource, pCurrentSpell, iEvent: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// CastingSourceEntry_5c1880: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
+// ActorMagicCaster_5c1880: STANDIN GUESS(low); partial view of ActorMagicCaster (skyrim/magic/ActorMagicCaster.h): what the code uses, at the places it uses
+// MagicCaster_5c1880: STANDIN GUESS(low); partial view of MagicCaster (skyrim/magic/MagicCaster.h): what the code uses, at the places it uses
+// Actor_5c1880: STANDIN GUESS(low); partial view of Actor (bsscript/Actor.h): what the code uses, at the places it uses
 // g_table_20b4850, unk04, unk08, unk30, unkF0, Unk_00 to Unk_0B, ActorMagicCaster_5c1880::Function5c1880, Function5c2bf0, Function5cd6b0: GUESS(low); names chosen here: unk and Unk_ names say the place, Function and g_ names the address, the others the use
-// PlayCastingEvent_5c1880, GetCasterAsActor: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0) OBSERVED; the slot and the event number are read from the pinned image, where they differ from the sibling
+// PlayCastingEvent_5c1880: GUESS(low) OBSERVED; as in the momusdigital/f4_decomp code that the .cpp names, with an address added here; the slot and the event number are read from the pinned image, where they differ from the sibling
+// GetCasterAsActor: GUESS(low) OBSERVED; as in the momusdigital/f4_decomp code that the .cpp names, in a class named here; the slot and the event number are read from the pinned image, where they differ from the sibling
 #pragma once
 
 #include <cstdint>

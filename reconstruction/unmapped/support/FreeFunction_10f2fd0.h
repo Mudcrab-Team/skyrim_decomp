@@ -1,7 +1,8 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: Function10f2fd0.
-// Object3_10f2fd0, Object2_10f2fd0, apArg1, apArg2, Object_10f2fd0: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp
+// apArg1, apArg2: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp
+// Object3_10f2fd0, Object2_10f2fd0, Object_10f2fd0: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
 // value00, pointer10, unk00, unk1C0, Function10f2fd0: GUESS(low); names chosen here: unk and Unk_ names say the place, Function and g_ names the address, the others the use
 // value1C4, value1C5: GUESS(low) OBSERVED; name chosen here, placed as read from the pinned image, not as in the file named in the .cpp
 #pragma once

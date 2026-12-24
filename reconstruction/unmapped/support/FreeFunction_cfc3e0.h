@@ -1,9 +1,10 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: SFtowupper_cfc3e0.
-// CheckCharBitmap_cfc3e0, charCode, first, count, step, mid, table, page: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp
+// charCode, first, count, step, mid, table, page: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp
+// CheckCharBitmap_cfc3e0: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
 // g_table_1a25b80, g_table_1a26900: GUESS(low); names chosen here: unk and Unk_ names say the place, Function and g_ names the address, the others the use
-// SFtowupper_cfc3e0: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0) OBSERVED; its number of pairs is read from the pinned image, where it differs from the sibling
+// SFtowupper_cfc3e0: GUESS(low) OBSERVED; as in the momusdigital/f4_decomp code that the .cpp names, with an address added here; its number of pairs is read from the pinned image, where it differs from the sibling
 #pragma once
 
 #include <cstdint>

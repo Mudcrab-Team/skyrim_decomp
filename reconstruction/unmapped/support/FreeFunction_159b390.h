@@ -1,7 +1,8 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: InitializeFields0And8And10_159b390.
-// InitializeFields0And8And10_159b390, fields: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp
+// fields: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp
+// InitializeFields0And8And10_159b390: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
 // Fields_159b390, unk00, unk08, unk10: GUESS(low); names chosen here: unk and Unk_ names say the place, the others the use
 #pragma once
 

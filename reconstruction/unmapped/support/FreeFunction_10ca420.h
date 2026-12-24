@@ -1,7 +1,8 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: Function10ca420.
-// Other_10ca420, ObjectElement_10ca420, object, other, limit, value, index, flag, adjusted, result, Object_10ca420: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp
+// object, other, limit, value, index, flag, adjusted, result: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp
+// Other_10ca420, ObjectElement_10ca420, Object_10ca420: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
 // values18, number00, unk04, unk00, unk308, Function10ca420: GUESS(low); names chosen here: unk and Unk_ names say the place, Function and g_ names the address, the others the use
 // number30C: GUESS(low) OBSERVED; name chosen here, placed as read from the pinned image, not as in the file named in the .cpp
 #pragma once

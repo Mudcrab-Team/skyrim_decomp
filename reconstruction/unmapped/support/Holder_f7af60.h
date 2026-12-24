@@ -1,7 +1,9 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: Holder_f7af60::Functionf7af60.
-// Destroy, object, pos, index, x, y, z, refCount, p, o, Refd_f7af60, Holder_f7af60, Vec3_f7af60: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp
+// o: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp
+// Destroy, object, pos, index, x, y, z, refCount, p: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// Refd_f7af60, Holder_f7af60, Vec3_f7af60: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
 // unk00, unk28, Unk_00, Holder_f7af60::Functionf7af60: GUESS(low); names chosen here: unk and Unk_ names say the place, Function and g_ names the address, the others the use
 #pragma once
 

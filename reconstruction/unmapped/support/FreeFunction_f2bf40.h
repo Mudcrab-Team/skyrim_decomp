@@ -1,7 +1,9 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: FindSweptEdgeContact_f2bf40.
-// FindSweptEdgeContact_f2bf40, dot, TriangleContactQuery_f2bf40, ContactVector_f2bf40, firstVelocity, secondVelocity, relativeVelocity, separatingAxis, time, point, x, y, z, q, firstStart, firstEnd, secondStart, secondEnd, edge, offset, delta, denominator, t, endDelta, first, second, b, s, v, xx, yy, zz: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp
+// q, firstStart, firstEnd, secondStart, secondEnd, edge, offset, delta, denominator, t, endDelta, first, second: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp
+// FindSweptEdgeContact_f2bf40, TriangleContactQuery_f2bf40, ContactVector_f2bf40: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
+// dot, firstVelocity, secondVelocity, relativeVelocity, separatingAxis, time, point, x, y, z, b, s, v, xx, yy, zz: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
 // g_number20cf200, unk00, unk20, unk40, unk48, unk58, unk190, unk1A0: GUESS(low); names chosen here: unk and Unk_ names say the place, Function and g_ names the address, the others the use
 #pragma once
 

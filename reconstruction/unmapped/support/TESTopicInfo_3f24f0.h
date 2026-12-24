@@ -1,11 +1,12 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; unmapped/leaves/Unk1e6bb0_1e6bb0.h labelled there; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: TESTopicInfo_3f24f0::Function3f24f0.
-// BelongsInGroup, pParentTopic, form, flags, iFormID, apGroupFORM, abAllowParentGroups, abCurrentOnly, bBelongs, pTopic: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp
-// TESTopicInfo_3f24f0: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial view of TESTopicInfo (skyrim_shared/dialogue/TESTopicInfo.h), which lacks this function
-// TESForm_3f24f0: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial view of TESForm (bsscript/TESForm.h), which lacks this signature
-// FORM_3f24f0: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial view of FORM (skyrim_shared/forms/TESFile.h), which lacks these members
-// TESTopic_3f24f0: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial view of TESTopic (skyrim_shared/dialogue/TESTopic.h), which lacks this use
+// bBelongs, pTopic: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp
+// BelongsInGroup, pParentTopic, form, flags, iFormID, apGroupFORM, abAllowParentGroups, abCurrentOnly: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// TESTopicInfo_3f24f0: STANDIN GUESS(low); partial view of TESTopicInfo (skyrim_shared/dialogue/TESTopicInfo.h), which lacks this function
+// TESForm_3f24f0: STANDIN GUESS(low); partial view of TESForm (bsscript/TESForm.h), which lacks this signature
+// FORM_3f24f0: STANDIN GUESS(low); partial view of FORM (skyrim_shared/forms/TESFile.h), which lacks these members
+// TESTopic_3f24f0: STANDIN GUESS(low); partial view of TESTopic (skyrim_shared/dialogue/TESTopic.h), which lacks this use
 // Unk1e6bb0, Unk1e6bb0::Function1e6bb0: from unmapped/leaves/Unk1e6bb0_1e6bb0.h, labelled there
 // TESTopicInfo_3f24f0::Function3f24f0, g_value_2078250, unk04, unk08, Unk_00 to Unk_2F: GUESS(low); names chosen here: names with an address, unk and Unk_ names say the place, the others the use
 // Placement of pParentTopic and the group form members and slot 30: OBSERVED

@@ -1,7 +1,9 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: FindHalfSpaceTriangleContact_f3b7b0.
-// FindHalfSpaceTriangleContact_f3b7b0, Dot, Distance, CollisionHalfSpace_f3b7b0, CollisionVolume_f3b7b0, CollisionVector_f3b7b0, CollisionPlane_f3b7b0, plane, x, y, z, normal, constant, duration, halfSpace, planeVelocity, a, b, c, triangleVelocity, contactTime, contact, calcNormals, planeNormal, triangleNormal, distanceA, distanceB, distanceC, relative, speed, threshold, v, s, point: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp
+// duration, halfSpace, planeVelocity, triangleVelocity, contactTime, contact, calcNormals, planeNormal, triangleNormal, distanceA, distanceB, distanceC, relative, speed, threshold: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp
+// FindHalfSpaceTriangleContact_f3b7b0, CollisionHalfSpace_f3b7b0, CollisionVolume_f3b7b0, CollisionVector_f3b7b0, CollisionPlane_f3b7b0: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
+// Dot, Distance, plane, x, y, z, normal, constant, a, b, c, v, s, point: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
 // Unk_00: GUESS(low); names chosen here: unk and Unk_ names say the place, Function and g_ names the address, the others the use
 #pragma once
 

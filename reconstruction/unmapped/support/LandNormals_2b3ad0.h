@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: LandNormals_2b3ad0::Function2b3ad0.
 // Layout of LandData_2b3ad0: OBSERVED; sizes and numbers as the pinned image has them
-// LandNormals_2b3ad0::Function2b3ad0: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); name chosen here, body adapted from the file named in the .cpp
+// LandNormals_2b3ad0::Function2b3ad0: GUESS(low); name chosen here, body adapted from the file named in the .cpp
 // LandNormals_2b3ad0, LandData_2b3ad0, data, normals, row, column, normal, unk00, unk3AD0: GUESS(low); names chosen here: unk and Unk_ names say the place, the others the use
 #pragma once
 

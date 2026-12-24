@@ -1,12 +1,13 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: Projectile_803860::GetProjectileArtReady.
-// Projectile_803860::GetProjectileArtReady, RequestArt, bReady, abArg: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp
-// Projectile_803860: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial view of Projectile (skyrim_shared/refs/Projectile.h): what the code uses, at the places it uses
-// QueuedFile_803860: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial view of QueuedFile (bssystem/QueuedFile.h): what the code uses, at the places it uses
-// NiAVObject_803860: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial view of NiAVObject (bsmain/TES_1a17f0.h): what the code uses, at the places it uses
+// bReady: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp
+// Projectile_803860::GetProjectileArtReady, RequestArt, abArg: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// Projectile_803860: STANDIN GUESS(low); partial view of Projectile (skyrim_shared/refs/Projectile.h): what the code uses, at the places it uses
+// QueuedFile_803860: STANDIN GUESS(low); partial view of QueuedFile (bssystem/QueuedFile.h): what the code uses, at the places it uses
+// NiAVObject_803860: STANDIN GUESS(low); partial view of NiAVObject (bsmain/TES_1a17f0.h): what the code uses, at the places it uses
 // unk08, unk180, Unk_00 to Unk_69, Unk_6B to Unk_6F: GUESS(low); names chosen here: unk and Unk_ names say the place, Function and g_ names the address, the others the use
-// Get3D, spProjectileDBFiles, bArtRequested, bAnimationsLoaded: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0) OBSERVED; placed as read from the pinned image, where it differs from the sibling
+// Get3D, spProjectileDBFiles, bArtRequested, bAnimationsLoaded: GUESS(low) OBSERVED; as in the momusdigital/f4_decomp code that the .cpp names, in a class named here; placed as read from the pinned image, where it differs from the sibling
 // Vf6A: GUESS(low) OBSERVED; name chosen here, placed as read from the pinned image, not as in the file named in the .cpp
 #pragma once
 

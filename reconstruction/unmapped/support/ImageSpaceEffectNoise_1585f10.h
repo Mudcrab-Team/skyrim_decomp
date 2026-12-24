@@ -1,10 +1,12 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: ImageSpaceEffectNoise_1585f10::Function1585f10.
-// fade_1585f10, nextCell_1585f10, interpolate_1585f10, gradient_1585f10, t, cell, period, repeat, next, a, b, hash, x, y, z, direction, u, v, width, height, depth, repeatX, repeatY, repeatZ, ix, iy, iz, w, nx, ny, nz, xy00, xy10, xy01, xy11, corner000, corner100, corner010, corner110, corner001, corner101, corner011, corner111, farX, farY, farZ: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp
-// ImageSpaceEffectNoise_1585f10: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial view of ImageSpaceEffectNoise (bsshader/ImageSpaceEffectNoise.h): what the code uses, at the places it uses
+// t, cell, period, repeat, next, a, b, hash, direction, u, v, ix, iy, iz, w, nx, ny, nz, xy00, xy10, xy01, xy11, corner000, corner100, corner010, corner110, corner001, corner101, corner011, corner111, farX, farY, farZ: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp
+// fade_1585f10, nextCell_1585f10, interpolate_1585f10, gradient_1585f10: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
+// x, y, z, width, height, depth, repeatX, repeatY, repeatZ: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// ImageSpaceEffectNoise_1585f10: STANDIN GUESS(low); partial view of ImageSpaceEffectNoise (bsshader/ImageSpaceEffectNoise.h): what the code uses, at the places it uses
 // unk00, ImageSpaceEffectNoise_1585f10::Function1585f10: GUESS(low); names chosen here: unk and Unk_ names say the place, Function and g_ names the address, the others the use
-// permutation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0) OBSERVED; placed as read from the pinned image, where it differs from the sibling
+// permutation: GUESS(low) OBSERVED; as in the momusdigital/f4_decomp code that the .cpp names, in a class named here; placed as read from the pinned image, where it differs from the sibling
 #pragma once
 
 #include <cstdint>

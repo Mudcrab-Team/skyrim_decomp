@@ -1,7 +1,9 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing; declarations from bscore/Unlock1123fe0.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: Function1104d50.
-// CommandData_1104d50, vtable, generator, time, clipIndex, buffer, data: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp
+// buffer, data: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp
+// CommandData_1104d50: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
+// vtable, generator, time, clipIndex: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
 // Unlock1123fe0, Unlock1123fe0::Function1123fe0: from bscore/Unlock1123fe0.h, labelled there
 // g_pointer1a95910, unk08, unk0C, unk1E: GUESS(low); names chosen here
 // Function1104d50: GUESS(low) OBSERVED; offsets, slots or numbers as seen

@@ -1,10 +1,11 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing; declarations from gamebryo/nimain/NiQuatTransform.h and unmapped/leaves/Unk2b6540_2b6540.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: Functionf3c5d0.
-// Unitize, SqrLength, x, y, z, GetRadius, GetCenter, sphere, center, radius, maxTime, volumeA, velocityA, volumeB, velocityB, contactTime, contactPoint, computeNormals, normalA, normalB, sphereA, sphereB, relativeVelocity, offset, speedSquared, distanceSquared, radiusSum, radiusSumSquared, approach, travel, gap, discriminant, time, separation, other, initialX, initialY, initialZ, scale: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp
+// maxTime, volumeA, velocityA, volumeB, velocityB, contactTime, contactPoint, computeNormals, normalA, normalB, sphereA, sphereB, relativeVelocity, offset, speedSquared, distanceSquared, radiusSum, radiusSumSquared, approach, travel, gap, discriminant, time, separation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp
+// Unitize, SqrLength, x, y, z, GetRadius, GetCenter, sphere, center, radius, other, initialX, initialY, initialZ, scale: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
 // Unk2b6540, Unk2b6540::Function2b6540: from unmapped/leaves/Unk2b6540_2b6540.h, labelled there
 // NiPoint3, g_unitXPoint20ced48: from gamebryo/nimain/NiQuatTransform.h, labelled there
-// NiBoundingVolume_f3c5d0, NiPoint3_f3c5d0, NiSphereBV_f3c5d0, NiSphere_f3c5d0: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial views of the Gamebryo classes
+// NiBoundingVolume_f3c5d0, NiPoint3_f3c5d0, NiSphereBV_f3c5d0, NiSphere_f3c5d0: STANDIN GUESS(low); partial views of the Gamebryo classes
 // Unk_00: GUESS(low); name chosen here
 // Functionf3c5d0: GUESS(low); names chosen here
 #pragma once

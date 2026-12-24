@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: Function1106a00.
 // Layout of Owner_1106a00: OBSERVED; numbers and placement as the pinned image has them
-// Function1106a00: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); name chosen here, body adapted from the file named in the .cpp
+// Function1106a00: GUESS(low); name chosen here, body adapted from the file named in the .cpp
 // Owner_1106a00, Source_1106a00, Listener_1106a00, Unk_00, Unk_01, Unk_02, Unk_03, Unk_04, Unk_05, Unk_06, Unk_07, Unk_08, listeners, count, flag, value10, unk00, unk3C, unk40, a_first, a_second, i, owner, value: GUESS(low); names chosen here: unk and Unk_ names say the place, the others the use
 #pragma once
 

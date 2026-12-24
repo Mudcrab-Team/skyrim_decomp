@@ -1,10 +1,11 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: BGSQueuedTerrainInitialLoad_51ae20::CheckValid.
-// BGSQueuedTerrainInitialLoad_51ae20::CheckValid, GetChild, HasState, NodeState, TerrainAttached, TerrainUnloaded, node, children, parent, state, i, child, index, flag: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp
-// BGSQueuedTerrainInitialLoad_51ae20: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial view of BGSQueuedTerrainInitialLoad (skyrim_shared/world/BGSQueuedTerrainInitialLoad.h): what the code uses, at the places it uses
-// BGSQueuedTerrainUpdate_51ae20: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial view of BGSQueuedTerrainUpdate (skyrim_shared/world/BGSQueuedObjectUpgrade_51c2e0.h): what the code uses, at the places it uses
-// BGSTerrainNode_51ae20: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial view of BGSTerrainNode (skyrim_shared/world/BGSTerrainNode.h): what the code uses, at the places it uses
+// TerrainAttached, TerrainUnloaded, i, child: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp
+// BGSQueuedTerrainInitialLoad_51ae20::CheckValid, GetChild, HasState, NodeState, node, children, parent, state, index, flag: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// BGSQueuedTerrainInitialLoad_51ae20: STANDIN GUESS(low); partial view of BGSQueuedTerrainInitialLoad (skyrim_shared/world/BGSQueuedTerrainInitialLoad.h): what the code uses, at the places it uses
+// BGSQueuedTerrainUpdate_51ae20: STANDIN GUESS(low); partial view of BGSQueuedTerrainUpdate (skyrim_shared/world/BGSQueuedObjectUpgrade_51c2e0.h): what the code uses, at the places it uses
+// BGSTerrainNode_51ae20: STANDIN GUESS(low); partial view of BGSTerrainNode (skyrim_shared/world/BGSTerrainNode.h): what the code uses, at the places it uses
 // unk00, unk44, unk48, unk10, unk14, Unk_00 to Unk_03: GUESS(low); names chosen here: unk and Unk_ names say the place, Function and g_ names the address, the others the use
 #pragma once
 

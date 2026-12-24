@@ -1,14 +1,15 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: CombatBehaviorEquipContext_88cde0::Function88cde0.
-// CanEquip, CombatBehaviorOwner_88cde0, slot, item, behavior: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp
-// CombatBehaviorEquipContext_88cde0: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial view of CombatBehaviorEquipContext (skyrim/ai/combat/CombatBehaviorSavedData.h): what the code uses, at the places it uses
-// CombatInventory_88cde0: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial view of CombatInventory (skyrim_shared/actors/Character_8f2120.h): what the code uses, at the places it uses
-// CombatController_88cde0: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial view of CombatController (bsscript/GameFunctions_351050.h): what the code uses, at the places it uses
-// CombatBehaviorThread_88cde0: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial view of CombatBehaviorThread (skyrim/ai/combat/CombatBehaviorThread.h): what the code uses, at the places it uses
-// CombatInventoryItem_88cde0: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial view of CombatInventoryItem (skyrim/ai/combat/CombatInventoryItem.h): what the code uses, at the places it uses
+// CanEquip, slot, item, behavior: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// CombatBehaviorOwner_88cde0: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
+// CombatBehaviorEquipContext_88cde0: STANDIN GUESS(low); partial view of CombatBehaviorEquipContext (skyrim/ai/combat/CombatBehaviorSavedData.h): what the code uses, at the places it uses
+// CombatInventory_88cde0: STANDIN GUESS(low); partial view of CombatInventory (skyrim_shared/actors/Character_8f2120.h): what the code uses, at the places it uses
+// CombatController_88cde0: STANDIN GUESS(low); partial view of CombatController (bsscript/GameFunctions_351050.h): what the code uses, at the places it uses
+// CombatBehaviorThread_88cde0: STANDIN GUESS(low); partial view of CombatBehaviorThread (skyrim/ai/combat/CombatBehaviorThread.h): what the code uses, at the places it uses
+// CombatInventoryItem_88cde0: STANDIN GUESS(low); partial view of CombatInventoryItem (skyrim/ai/combat/CombatInventoryItem.h): what the code uses, at the places it uses
 // g_pointer_tls_0x6a0, unk00, unk04, CombatBehaviorEquipContext_88cde0::Function88cde0: GUESS(low); names chosen here: unk and Unk_ names say the place, Function and g_ names the address, the others the use
-// inventory, controller: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0) OBSERVED; placed as read from the pinned image, where it differs from the sibling
+// inventory, controller: GUESS(low) OBSERVED; as in the momusdigital/f4_decomp code that the .cpp names, in a class named here; placed as read from the pinned image, where it differs from the sibling
 #pragma once
 
 #include <cstdint>

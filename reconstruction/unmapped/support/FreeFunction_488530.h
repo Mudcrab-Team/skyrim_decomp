@@ -1,7 +1,8 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; skyrim_shared/actors/Character_6af250.h labelled there; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: Function488530.
-// Arg1_488530, Type1_0_488530, auiArg0, apArg1, auiArg2: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp
+// auiArg0, apArg1, auiArg2: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp
+// Arg1_488530, Type1_0_488530: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
 // Character, Character::Function6af250, process: from skyrim_shared/actors/Character_6af250.h, labelled there
 // Function488530, Function4899c0, Function4893d0, Function488980, pointer00, character: GUESS(low); names chosen here: names with an address, unk and Unk_ names say the place, the others the use
 // Placement of the pointers read on the way to the character: OBSERVED

@@ -1,12 +1,13 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing; declarations from gamebryo/niparticle/NiPSysModifier.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: Functionfa19c0.
-// GetAt, GetSize, data, size, other, i, mine, theirs: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp
+// other, mine, theirs: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp
+// GetAt, GetSize, data, size, i: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
 // NiPSysModifier, NiPSysModifier::IsEqual, NiObject, NiObject::IsEqual: from gamebryo/niparticle/NiPSysModifier.h, labelled there
-// NiPSysMeshUpdateModifier_fa19c0, NiMeshArray_fa19c0: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial views of NiPSysMeshUpdateModifier and its mesh array
+// NiPSysMeshUpdateModifier_fa19c0, NiMeshArray_fa19c0: STANDIN GUESS(low); partial views of NiPSysMeshUpdateModifier and its mesh array
 // a_object, unk00, unk10: GUESS(low); names chosen here
 // Functionfa19c0: GUESS(low); names chosen here
-// meshes: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0) OBSERVED; offsets, slots or numbers as seen
+// meshes: GUESS(low) OBSERVED; as in the momusdigital/f4_decomp code that the .cpp names, in a class named here; offsets, slots or numbers as seen
 #pragma once
 
 #include <cstdint>

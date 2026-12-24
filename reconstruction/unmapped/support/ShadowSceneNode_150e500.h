@@ -1,12 +1,12 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: ShadowSceneNode_150e500::UpdateLightHavokCaster.
-// apSSLight: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp
-// ShadowSceneNode_150e500: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial view of ShadowSceneNode
+// apSSLight: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// ShadowSceneNode_150e500: STANDIN GUESS(low); partial view of ShadowSceneNode
 // BSLight, BSLight::ClearGeometryList, BSLight::AttachObject, NiAVObject, BSCullingProcess: STANDIN GUESS(low); as repository units 0x1576870 and 0x1576390 name them
 // BSPortalGraph, BSPortalGraph::Functionfda6e0, BSPortalGraph::GetAlwaysRenderChild: STANDIN GUESS(low); as repository units 0xfda6e0 and 0xfda6c0 name them
 // Item_150e500, Unk_00, Unk_01, Unk_02, Unk_03, items, itemCount, portalGraph, GetPortalGraph, unk00, unk120, unk124, a_object, a_culling, a_arg3, index, count, item, object: GUESS(low); names chosen here
-// ShadowSceneNode_150e500::UpdateLightHavokCaster: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0) OBSERVED; offsets, slots or numbers as seen
+// ShadowSceneNode_150e500::UpdateLightHavokCaster: GUESS(low) OBSERVED; as in the momusdigital/f4_decomp code that the .cpp names, in a class named here; offsets, slots or numbers as seen
 #pragma once
 
 #include <cstdint>

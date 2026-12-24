@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: Function346490.
 // g_scriptInUse_tls_0x608: from bsscript/Script_346560.h, labelled there
-// Function346490: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); name chosen here, body adapted from the file named in the .cpp
+// Function346490: GUESS(low); name chosen here, body adapted from the file named in the .cpp
 // Entry_346490, value18, unk00, g_value_tls_0x628, g_value_tls_0x618, g_value_tls_0x610, a_first, a_second, entry: GUESS(low); names chosen here: unk and Unk_ names say the place, the others the use
 #pragma once
 

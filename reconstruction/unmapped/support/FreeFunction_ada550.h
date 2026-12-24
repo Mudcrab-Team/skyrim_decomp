@@ -1,9 +1,10 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: Functionada550.
-// array, index, HandleArray_ada550: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp
+// array, index: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp
+// HandleArray_ada550: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
 // unk00, Functionada550: GUESS(low); names chosen here: unk and Unk_ names say the place, Function and g_ names the address, the others the use
-// items, count: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0) OBSERVED; placed as read from the pinned image, where it differs from the sibling
+// items, count: GUESS(low) OBSERVED; as in the momusdigital/f4_decomp code that the .cpp names, in a class named here; placed as read from the pinned image, where it differs from the sibling
 #pragma once
 
 #include <cstdint>

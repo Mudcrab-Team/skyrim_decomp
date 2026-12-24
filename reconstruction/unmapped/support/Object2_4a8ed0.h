@@ -1,8 +1,10 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; unmapped/support/FreeFunction_4a8bf0.h labelled there; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: Object2_4a8ed0::GetParameter.
-// Object2_4a8ed0::GetParameter, Object2_4a8ed0, iFunction, pParam, arFuncData, auiParam, result: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp
-// Object_4a8ed0: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// result: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp
+// Object2_4a8ed0::GetParameter, iFunction, pParam, arFuncData, auiParam: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// Object2_4a8ed0: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
+// Object_4a8ed0: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
 // Row4a8bf0, g_rows207eab2, Row4a8bf0::unk00: from unmapped/support/FreeFunction_4a8bf0.h, labelled there
 #pragma once
 

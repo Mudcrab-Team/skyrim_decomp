@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: Functionab5180.
 // VectorTransforms, VectorTransforms::TransformPoint_aa71c0, TransformData::Frame, TransformData::Vector: from leaves/VectorTransforms.h, labelled there
-// Functionab5180: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name is chosen here, the body is adapted
+// Functionab5180: GUESS(low); the name is chosen here, the body is adapted
 // a_out, Object_ab5180, a_first, a_point, node, frame, Unk_00 to Unk_08: GUESS(low); names chosen here: names with an address, unk and Unk_ names say the place, the others the use
 #pragma once
 

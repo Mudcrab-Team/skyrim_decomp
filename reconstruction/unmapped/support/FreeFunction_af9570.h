@@ -1,9 +1,10 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling decompilation; adapted bodies: Functionaf9570.
-// owner, arg, entry, EntryOwner_af9570: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp
+// owner, arg, entry: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp
+// EntryOwner_af9570: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
 // unk00, unk98, unk100, Functionaf9570, Functionaf4120: GUESS(low); names chosen here: unk and Unk_ names say the place, Function and g_ names the address, the others the use
-// table, handle: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0) OBSERVED; placed as read from the pinned image, where it differs from the sibling
+// table, handle: GUESS(low) OBSERVED; as in the momusdigital/f4_decomp code that the .cpp names, in a class named here; placed as read from the pinned image, where it differs from the sibling
 #pragma once
 
 #include <cstddef>
