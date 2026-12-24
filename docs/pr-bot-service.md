@@ -185,6 +185,10 @@ cause. A failed call is classified from its own message (rate limit, secondary l
 client error) and the shared backoff follows the cause: seconds for a blip, minutes for an abuse limit, the reset
 time for an exhausted quota. A held self-review is looked at again only when its PR changes.
 
+When Claude reports a used-up usage limit with a reset time, reviews stop until a minute after that time (at most 6
+hours, then Claude is asked again), and PRs that wait for a review are not tried before then. Any other account failure
+pauses reviews for 30 minutes.
+
 ### Your own PRs
 
 A bot ignores PRs opened by the account it runs under; another maintainer's bot takes them. Set `SR_BOT_OWN_PRS=1` in
