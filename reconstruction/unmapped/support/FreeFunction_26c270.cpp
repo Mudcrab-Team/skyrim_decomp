@@ -30,6 +30,7 @@ void Function26c270(const ShaderForm_26c270& form, ShaderMaterial_26c270& materi
     }
     const float channelScale = 1.0f / 255.0f;
     material.fill = Color_26c270(red_26c270(fill), green_26c270(fill), blue_26c270(fill), 0.0f) * channelScale;
+    // NOTE: original stores the edge colour here and stores it again at the end.
     material.edge = Color_26c270(red_26c270(edge), green_26c270(edge), blue_26c270(edge), 0.0f) * channelScale;
     material.fillLevel = form.fillFadeIn == 0.0f && form.fillHold == 0.0f ? form.fillAlpha : 0.0f;
     material.edgeLevel = form.edgeFadeIn == 0.0f && form.edgeHold == 0.0f ? form.edgeAlpha : 0.0f;

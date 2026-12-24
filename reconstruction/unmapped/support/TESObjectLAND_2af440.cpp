@@ -19,6 +19,7 @@ bool TESObjectLAND_2af440::GetCoordData(COORD_DATA_2af440* coords, int quadrant,
     GetCellCoordinates(x, y);
     const float originX = static_cast<float>(cellX ? *cellX : x) * cellSize;
     const float originY = static_cast<float>(cellY ? *cellY : y) * cellSize;
+    // NOTE: original stores this quadrant and overwrites it before returning.
     coords->quadrant = quadrant;
     coords->vertexIndex = vertex;
     coords->vertexQuadrant = quadrant;

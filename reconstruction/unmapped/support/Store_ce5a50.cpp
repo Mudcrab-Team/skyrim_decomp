@@ -50,6 +50,7 @@ void Store_ce5a50::GetHeapStats(HeapStats* apStats, bool abFullBlockInfo)
     for (char* block = pAllocBase; block < end;) {
         std::uint64_t header = reinterpret_cast<BlockHeader_ce5a50*>(block)->sizeAndFlags;
         std::uint64_t size = header & 0xfffffffcu;
+        // NOTE: original adds free blocks to memUsedInBlocks too.
         apStats->memUsedInBlocks += size;
         if (!(header & 1)) {
             if (size < apStats->smallestFreeBlock) {

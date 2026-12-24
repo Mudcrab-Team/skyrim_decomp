@@ -78,7 +78,7 @@ struct Stream_e0dff0 : public Objd634c0
     {
         unk29 = 0;
     }
-    // Reads two bytes, low byte first, after filling the buffer when fewer than two are left.
+    // Reads two bytes, low byte first; when fewer than two are left, it first calls a callee that (guess:) fills the buffer.
     std::uint16_t ReadU16()
     {
         Align();

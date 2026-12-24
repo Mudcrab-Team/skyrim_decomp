@@ -13,7 +13,7 @@ namespace
     constexpr std::uint8_t kActorType = 0x3E;
 }
 
-// Reads an optional actor and faction; when the reference is an actor, raises the assault alarm against the player for that actor, else for the given actor unless it is the player, else for an actor found from the faction; returns true in every case.
+// Reads an optional actor and faction and, only when the reference is an actor, raises the assault alarm against the player: with neither given, for the reference; else for the given actor when it is not the player; else, with a faction, for an actor found from it. Returns true in every case.
 bool Function356aa0(const SCRIPT_PARAMETER* paramInfo, ScriptData* scriptData, TESObjectREFR* thisObj, TESObjectREFR* containingObj,
                     Script* scriptObj, ScriptLocals* locals, double&, std::uint32_t& opcodeOffsetPtr)
 {

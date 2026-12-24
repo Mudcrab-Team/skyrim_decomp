@@ -13,7 +13,7 @@
 // Text of a script word with what was found for it; the unknown members only keep the places.
 struct SCRIPT_WORD_34be50
 {
-    // Clears the text and the values after it. A second unit of this batch builds such an object, and the compare covers it there.
+    // Clears the text and the values after it.
     SCRIPT_WORD_34be50()
     {
         unk200 = 0;

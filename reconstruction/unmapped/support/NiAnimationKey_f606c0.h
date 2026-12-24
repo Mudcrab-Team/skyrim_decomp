@@ -10,6 +10,7 @@
 // NiFloatKey_f606c0: STANDIN GUESS(low); partial view of NiFloatKey (gamebryo/nimain/NiUVData_f8a060.h): what the code uses
 // g_table_331e820, unk04, unk2F: GUESS(low); names chosen here
 // g_keySizeTable: from gamebryo/nimain/NiTransformData_f70c60.h, labelled there
+// fTime: GUESS(low)
 #pragma once
 
 #include <cstdint>

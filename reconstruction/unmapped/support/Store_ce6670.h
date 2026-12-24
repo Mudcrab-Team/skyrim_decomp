@@ -7,6 +7,7 @@
 // IMemoryStoreBase_ce6670: STANDIN GUESS(low); partial view of IMemoryStoreBase (bscore/Store_ce7410.h): what the code uses
 // Store_ce6670, FreeBlock_ce6670: GUESS(low); the word is the sibling's, not known as a class of the engine
 // unk08, unk28, unk258, Unk_00: GUESS(low); names chosen here: unk and Unk_ names say the place, the others the use
+// kUnlinked_ce6670: GUESS(low); name chosen here
 #pragma once
 
 #include <cstddef>
@@ -61,6 +62,9 @@ public:
 };
 static_assert(sizeof(MoveCallback_ce6670) == 0x8, "MoveCallback_ce6670 size");
 
+// Written into both links of a block that was taken off its list.
+constexpr std::uintptr_t kUnlinked_ce6670 = 0xdecafbad;
+
 // What the code uses of Store: pAllocEnd, pLastBlock, pSmallFreeA and others; the unknown members only keep the places.
 class Store_ce6670 : public IMemoryStoreBase_ce6670
 {
@@ -79,8 +83,8 @@ public:
             if (rpList == pBlock) {
                 rpList = pBlock->pRight;
             }
-            pBlock->pRight = (FreeBlock_ce6670*)0xdecafbad;
-            pBlock->pLeft = (FreeBlock_ce6670*)0xdecafbad;
+            pBlock->pRight = (FreeBlock_ce6670*)kUnlinked_ce6670;
+            pBlock->pLeft = (FreeBlock_ce6670*)kUnlinked_ce6670;
         }
         if (apBlock == pNextMerge) {
             pNextMerge = pCurrentFree;

@@ -20,6 +20,7 @@ void TESAIForm::LoadAIData(const AIDataBuffer* a_data)
     }
     TESAIFormMembers_1dec00& self = static_cast<TESAIFormMembers_1dec00&>(*this);
     self.aggro = data->aggro;
+    // NOTE: original tests this pointer before each change record, although it is never null here.
     TESForm_1dec00* form = &static_cast<ActorForm_1dec00&>(self);
     if (form) {
         form->SetChanged(8);

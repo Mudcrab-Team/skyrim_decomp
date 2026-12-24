@@ -1,4 +1,4 @@
-// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; skyrim_shared/magic/Unlock148900.h and skyrim/magic/MagicCaster.h, labelled there; the pinned image listing).
+// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; skyrim_shared/magic/Unlock148900.h and skyrim/magic/MagicCaster.h, labelled there; bscore/BSPointerHandleManagerInterface.h, labelled there; the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Owner_5cf880::Owner_5cf880: GUESS(low); name chosen here, body adapted from the file named in the .cpp

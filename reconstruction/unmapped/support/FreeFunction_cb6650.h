@@ -14,7 +14,7 @@
 
 struct CostTable_cb6650;
 
-// What the code uses of FloatArray: data; the unknown members only keep the places.
+// What the code uses of FloatArray: data.
 struct FloatArray_cb6650
 {
     float* data;  // 00

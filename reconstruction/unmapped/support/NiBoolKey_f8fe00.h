@@ -10,6 +10,7 @@
 // NiBoolKey_f8fe00, NiAnimationKey_f8fe00: STANDIN GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here; only what the code uses is declared
 // kNoTime_f8fe00: GUESS(low)
 // g_table_331e130: GUESS(low); names chosen here: unk and Unk_ names say the place, the others the use
+// pkKey0, pkKey1, pvResult: GUESS(low)
 #pragma once
 
 #include <cstdint>

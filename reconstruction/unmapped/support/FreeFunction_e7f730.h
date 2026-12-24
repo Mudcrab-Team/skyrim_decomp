@@ -5,7 +5,7 @@
 // encoder, dx, dy, bytes, page, byte: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
 // EdgeEncoder_e7f730, Put_e7f730: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
 // output: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
-// Functione81170, PagedArray_e81170, pageCount, pages: from unmapped/support/FreeFunction_e81170.h, labelled there
+// Functione81170, PagedArray_e81170, pageCount, pages, unk00: from unmapped/support/FreeFunction_e81170.h, labelled there
 #pragma once
 
 #include <cstddef>

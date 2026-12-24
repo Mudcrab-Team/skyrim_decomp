@@ -9,11 +9,12 @@
 // afTime: GUESS(low); momusdigital/f4_decomp declares no such name in this class
 // MagicCaster_5ca100: GUESS(low) STANDIN; partial view of MagicCaster (unmapped/support/MagicCaster_5ca880.h), only what the code uses is declared
 // MagicItem_5ca100: GUESS(low) STANDIN; partial view of MagicItem (unmapped/support/MagicCaster_5ca880.h), only what the code uses is declared
-// Function5ce170, unk08, unk38, Unk_00, Unk_01, Unk_02, Unk_03, Unk_04: GUESS(low); names chosen here
+// Function5ce170, unk08, unk38, Unk_00 to Unk_58: GUESS(low); names chosen here
 // Function266090, p: GUESS(low); as repository unit 0x266090 names it
 // MagicCaster, MagicItem, MagicCaster::Fire, MagicCaster::InterruptCast, MagicCaster::PlayReleaseSound: from unmapped/support/MagicCaster_5ca880.h, labelled there
 // ActorMagicCaster, ActorMagicCaster::sub_14054F880: CRASHLOGGER_PDB(59818@2026.10.24); from unmapped/support/ActorMagicCaster_5cda50.h, labelled there
 // StaticDataReaders, StaticDataReaders::ReadStatic1537d0: from unmapped/leaves/StaticDataReaders.h, labelled there
+// BGSProjectile: GUESS(low); only declared here, as the class the two callees name
 #pragma once
 
 #include <cstdint>
