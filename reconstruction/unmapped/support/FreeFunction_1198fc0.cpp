@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Libpng (altered from libpng 1.2.18; Copyright (c) 1998-2007 Glenn Randers-Pehrson, (c) 1996, 1997 Andreas Dilger, (c) 1995, 1996 Guy Eric Schalnat, Group 42, Inc.; full text: licenses/libpng-1.2.18.txt)
 // Code origin: adapted from pngwrite.c of libpng 1.2.18 (pinned revision below) and checked against the pinned image.
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-gs.json
-// Adapted bodies: every function here, from pnggroup/libpng@413ed282 pngwrite.c (Libpng); changed: conditional blocks resolved, debug output left out, portability macros replaced, the zero character written as STRING_END, parameter lists reformatted, one word of the comments replaced because the publication checks refuse it
+// Adapted bodies: every function here, from pnggroup/libpng@413ed282 pngwrite.c (Libpng); changed: conditional blocks resolved, debug output left out, portability macros replaced, parameter lists reformatted, statements that only quiet the compiler left out, one word of the comments replaced because the publication checks refuse it
 // Resemblance: the origin check reports png_write_info (src/vs2010/f4c_14245d320.c:748), png_write_end (src/vs2010/f4c_14245d690.c:71), png_write_image (src/vs2010/f4c_14245ed30.c:709), png_write_destroy (src/vs2010/f4c_14245f0b0.c:437) as similar to momusdigital/f4_decomp@ac7151ed, which holds the same library under its own licence; those files were not opened while drafting and nothing was adapted from them.
 // 0x1198fc0 png_create_write_struct_2
 // CI hash: 0x1198fc0 ?png_create_write_struct_2@@YAPEAUpng_struct_def@@PEBDPEAXP6AXPEAU1@0@Z31P6APEAX2_K@ZP6AX21@Z@Z
@@ -915,7 +915,4 @@ void png_write_png(png_structp png_ptr, png_infop info_ptr, int transforms, void
 
    /* It is REQUIRED to call this to finish writing the rest of the file */
    png_write_end(png_ptr, info_ptr);
-
-   if(transforms == 0 || params == NULL)
-      /* quiet compiler warnings */ return;
 }

@@ -47,9 +47,10 @@
 #include <cstddef>
 #include <cstdint>
 
-// The C runtime's functions that this library uses. The image calls them through the linker's stubs, which is what a
-// declaration without the import attribute gives; the standard headers would add that attribute.
+// The C runtime's functions that this library uses, declared here without the import attribute that the standard headers
+// would add.
 struct FILE;
+// Aligned to 16 bytes, as setjmp.h of the C runtime declares the parts of its jump buffer.
 struct __declspec(align(16)) JumpBufferSlot
 {
     unsigned __int64 part[2];

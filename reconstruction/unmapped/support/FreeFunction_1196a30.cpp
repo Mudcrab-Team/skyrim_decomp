@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Libpng (altered from libpng 1.2.18; Copyright (c) 1998-2007 Glenn Randers-Pehrson, (c) 1996, 1997 Andreas Dilger, (c) 1995, 1996 Guy Eric Schalnat, Group 42, Inc.; full text: licenses/libpng-1.2.18.txt)
 // Code origin: adapted from png.c of libpng 1.2.18 (pinned revision below) and checked against the pinned image.
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-gs.json
-// Adapted bodies: every function here, from pnggroup/libpng@413ed282 png.c (Libpng); changed: conditional blocks resolved, debug output left out, portability macros replaced, the zero character written as STRING_END, parameter lists reformatted, one word of the comments replaced because the publication checks refuse it
+// Adapted bodies: every function here, from pnggroup/libpng@413ed282 png.c (Libpng); changed: conditional blocks resolved, debug output left out, portability macros replaced, parameter lists reformatted, one word of the comments replaced because the publication checks refuse it
 // Resemblance: the origin check reports png_info_init_3 (src/vs2010/f4c_142459170.c:663), png_free_data (src/vs2010/f4c_142458cf0.c:683), png_info_destroy (src/vs2010/f4c_142459170.c:689) as similar to momusdigital/f4_decomp@ac7151ed, which holds the same library under its own licence; those files were not opened while drafting and nothing was adapted from them.
 // 0x1196a30 png_calculate_crc
 // CI hash: 0x1196a30 ?png_calculate_crc@@YAXPEAUpng_struct_def@@PEAE_K@Z

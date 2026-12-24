@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Libpng (altered from libpng 1.2.18; Copyright (c) 1998-2007 Glenn Randers-Pehrson, (c) 1996, 1997 Andreas Dilger, (c) 1995, 1996 Guy Eric Schalnat, Group 42, Inc.; full text: licenses/libpng-1.2.18.txt)
 // Code origin: adapted from pngread.c of libpng 1.2.18 (pinned revision below) and checked against the pinned image.
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-gs.json
-// Adapted bodies: every function here, from pnggroup/libpng@413ed282 pngread.c (Libpng); changed: conditional blocks resolved, debug output left out, portability macros replaced, the zero character written as STRING_END, parameter lists reformatted, one word of the comments replaced because the publication checks refuse it
+// Adapted bodies: every function here, from pnggroup/libpng@413ed282 pngread.c (Libpng); changed: conditional blocks resolved, debug output left out, portability macros replaced, parameter lists reformatted, statements that only quiet the compiler left out, calls of two readers that have units of their own renamed to their adapters, one word of the comments replaced because the publication checks refuse it
 // Resemblance: the origin check reports png_read_row (src/vs2010/f4c_14245c200.c:720), png_destroy_read_struct (src/vs2010/f4c_14245cfe0.c:432), png_read_png (src/vs2010/f4c_14245cd70.c:762) as similar to momusdigital/f4_decomp@ac7151ed, which holds the same library under its own licence; those files were not opened while drafting and nothing was adapted from them.
 // 0x11974f0 png_create_read_struct_2
 // CI hash: 0x11974f0 ?png_create_read_struct_2@@YAPEAUpng_struct_def@@PEBDPEAXP6AXPEAU1@0@Z31P6APEAX2_K@ZP6AX21@Z@Z
@@ -24,20 +24,23 @@
 // CI hash: 0x1198720 ?png_read_png@@YAXPEAUpng_struct_def@@PEAUpng_info_struct@@HPEAX@Z
 // 0x1198920 png_read_row
 // CI hash: 0x1198920 ?png_read_row@@YAXPEAUpng_struct_def@@PEAE1@Z
-// png_crc_read, png_get_uint_31, png_read_update_info, i, tmp_jmp, num_checked, chunk_length, ret, istop: COMMUNITY(pnggroup/libpng@413ed282, Libpng)
+// png_read_update_info, i, tmp_jmp, num_checked, chunk_length, ret, istop: COMMUNITY(pnggroup/libpng@413ed282, Libpng)
 // Function11a85b0, Function11a7d20, Obj11a7d20: from the 2 headers that the exposure line names, labelled there
 #include "FreeFunction_11974f0.h"
 
 #include "FreeFunction_11a85b0.h"
 #include "Obj11a7d20.h"
 
-// These have units of their own already; the adapters convert the types and keep upstream's calls as they are.
-inline void png_crc_read(png_structp png_ptr, png_bytep buf, png_size_t length)
+// crc_read_at_11a7d20, get_uint_31_at_11a85b0: GUESS(low)
+// Upstream's png_crc_read and png_get_uint_31 as main's units at these addresses have them; the two adapters only convert
+// the types.
+inline void crc_read_at_11a7d20(png_structp png_ptr, png_bytep buf, png_size_t length)
 {
     Obj11a7d20::Function11a7d20(reinterpret_cast<Obj11a7d20*>(png_ptr), reinterpret_cast<std::uint64_t>(buf), length);
 }
 
-inline png_uint_32 png_get_uint_31(png_structp png_ptr, png_bytep buf)
+// Upstream's png_get_uint_31, through the adapter to the unit that has it.
+inline png_uint_32 get_uint_31_at_11a85b0(png_structp png_ptr, png_bytep buf)
 {
     return Function11a85b0(png_ptr, buf);
 }
@@ -293,10 +296,10 @@ void png_read_info(png_structp png_ptr, png_infop info_ptr)
       png_uint_32 length;
 
       png_read_data(png_ptr, chunk_length, 4);
-      length = png_get_uint_31(png_ptr,chunk_length);
+      length = get_uint_31_at_11a85b0(png_ptr,chunk_length);
 
       png_reset_crc(png_ptr);
-      png_crc_read(png_ptr, png_ptr->chunk_name, 4);
+      crc_read_at_11a7d20(png_ptr, png_ptr->chunk_name, 4);
 
 
       /* This should be a binary subdivision search or a hash for
@@ -491,10 +494,10 @@ void png_read_row(png_structp png_ptr, png_bytep row, png_bytep dsp_row)
             png_crc_finish(png_ptr, 0);
 
             png_read_data(png_ptr, chunk_length, 4);
-            png_ptr->idat_size = png_get_uint_31(png_ptr,chunk_length);
+            png_ptr->idat_size = get_uint_31_at_11a85b0(png_ptr,chunk_length);
 
             png_reset_crc(png_ptr);
-            png_crc_read(png_ptr, png_ptr->chunk_name, 4);
+            crc_read_at_11a7d20(png_ptr, png_ptr->chunk_name, 4);
             if (memcmp(png_ptr->chunk_name, png_IDAT, 4))
                png_error(png_ptr, "Not enough image data");
          }
@@ -502,7 +505,7 @@ void png_read_row(png_structp png_ptr, png_bytep row, png_bytep dsp_row)
          png_ptr->zstream.next_in = png_ptr->zbuf;
          if (png_ptr->zbuf_size > png_ptr->idat_size)
             png_ptr->zstream.avail_in = (uInt)png_ptr->idat_size;
-         png_crc_read(png_ptr, png_ptr->zbuf,
+         crc_read_at_11a7d20(png_ptr, png_ptr->zbuf,
             (png_size_t)png_ptr->zstream.avail_in);
          png_ptr->idat_size -= png_ptr->zstream.avail_in;
       }
@@ -597,10 +600,10 @@ void png_read_end(png_structp png_ptr, png_infop info_ptr)
    {
 
       png_read_data(png_ptr, chunk_length, 4);
-      length = png_get_uint_31(png_ptr,chunk_length);
+      length = get_uint_31_at_11a85b0(png_ptr,chunk_length);
 
       png_reset_crc(png_ptr);
-      png_crc_read(png_ptr, png_ptr->chunk_name, 4);
+      crc_read_at_11a7d20(png_ptr, png_ptr->chunk_name, 4);
 
 
       if (!memcmp(png_ptr->chunk_name, png_IHDR, 4))
@@ -919,8 +922,5 @@ void png_read_png(png_structp png_ptr, png_infop info_ptr, int transforms, voidp
 
    /* read rest of file, and get additional chunks in info_ptr - REQUIRED */
    png_read_end(png_ptr, info_ptr);
-
-   if(transforms == 0 || params == NULL)
-      /* quiet compiler warnings */ return;
 
 }

@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Libpng (altered from libpng 1.2.18; Copyright (c) 1998-2007 Glenn Randers-Pehrson, (c) 1996, 1997 Andreas Dilger, (c) 1995, 1996 Guy Eric Schalnat, Group 42, Inc.; full text: licenses/libpng-1.2.18.txt)
 // Code origin: adapted from pngrutil.c of libpng 1.2.18 (pinned revision below) and checked against the pinned image.
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-gs.json
-// Adapted bodies: every function here, from pnggroup/libpng@413ed282 pngrutil.c (Libpng); changed: conditional blocks resolved, debug output left out, portability macros replaced, the zero character written as STRING_END, parameter lists reformatted; the check of the row size in png_read_start_row uses the full width of size_t, as in the image
+// Adapted bodies: every function here, from pnggroup/libpng@413ed282 pngrutil.c (Libpng); changed: conditional blocks resolved, debug output left out, portability macros replaced, parameter lists reformatted; the check of the row size in png_read_start_row uses the full width of size_t, as in the image
 // 0x11ab750 png_read_start_row
 // CI hash: 0x11ab750 ?png_read_start_row@@YAXPEAUpng_struct_def@@@Z
 // max_pixel_depth, row_bytes, user_pixel_depth: COMMUNITY(pnggroup/libpng@413ed282, Libpng)

@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Libpng (altered from libpng 1.2.18; Copyright (c) 1998-2007 Glenn Randers-Pehrson, (c) 1996, 1997 Andreas Dilger, (c) 1995, 1996 Guy Eric Schalnat, Group 42, Inc.; full text: licenses/libpng-1.2.18.txt)
 // Code origin: adapted from pngerror.c of libpng 1.2.18 (pinned revision below) and checked against the pinned image.
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-gs.json
-// Adapted bodies: every function here, from pnggroup/libpng@413ed282 pngerror.c (Libpng); changed: conditional blocks resolved, debug output left out, portability macros replaced, the zero character written as STRING_END, parameter lists reformatted
+// Adapted bodies: every function here, from pnggroup/libpng@413ed282 pngerror.c (Libpng); changed: conditional blocks resolved, debug output left out, portability macros replaced, the zero character written as STRING_END, parameter lists reformatted, statements that only quiet the compiler left out
 // 0x11a1190 png_default_error
 // CI hash: 0x11a1190 ?png_default_error@@YAXPEAUpng_struct_def@@PEBD@Z
 // 0x11a1320 png_default_warning
@@ -75,7 +75,4 @@ void png_default_warning(png_structp png_ptr, png_const_charp warning_message)
    }
    else
      Function90f160(stderr, "libpng warning: %s\n", warning_message);
-   /* make compiler happy */ ;
-   if (png_ptr)
-      return;
 }

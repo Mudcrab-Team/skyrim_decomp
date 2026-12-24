@@ -3,7 +3,8 @@
 // Code origin: adapted from pngrutil.c of libpng 1.2.18 (pinned revision below) and checked against the pinned image.
 // Resemblance: the origin check reports png_get_uint_31 (src/vs2010/f4c_142479840.c:39), png_crc_read (src/vs2010/f4c_14247b070.c:433) as similar to momusdigital/f4_decomp@ac7151ed, which holds the same library under its own licence; those files were not opened while drafting and nothing was adapted from them.
 // png_get_uint_31, png_get_uint_32, png_get_int_32, png_get_uint_16, png_crc_read, png_check_chunk_name, i: COMMUNITY(pnggroup/libpng@413ed282, Libpng)
-// The small readers that the image has inlined into the chunk readers of the same upstream file; other files call them.
+// The small readers of the upstream file that its chunk readers share. They are inline because more than one unit
+// includes this header.
 #pragma once
 
 #include "FreeFunction_1196a30.h"
