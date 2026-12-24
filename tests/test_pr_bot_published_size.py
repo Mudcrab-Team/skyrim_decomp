@@ -12,7 +12,7 @@ import unittest
 from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path[:0] = [str(ROOT / 'tools'), str(ROOT / 'tools/verifier'), str(ROOT / 'tests')]
+sys.path[:0] = [str(ROOT / 'tools'), str(ROOT / 'tools/verifier'), str(ROOT / 'tools/ghidra'), str(ROOT / 'tests')]
 import pr_bot  # noqa: E402
 import runners  # noqa: E402
 import static_helper_task  # noqa: E402
@@ -237,6 +237,14 @@ class CompareOnHostTest(replay.Replay):
         results, seen = self.compare(with_image=False, runner_image=True)
         self.assertEqual(results, {LEAF: 'pass'})
         self.assertEqual(seen, {'size': len(fx.CODE), 'references': LEAF_REFERENCES})
+
+    def test_the_attempt_sees_the_funclet_targets(self):
+        def funclets(_blob, _rva, refs, _names, img=None):
+            refs[0x1ff0] = {'target_rva': 0x1ff0, 'in_funclet': True}
+
+        with mock.patch('contrib.add_funclet_references', funclets):
+            _results, seen = self.compare()
+        self.assertEqual(seen['references'], LEAF_REFERENCES | {0x1ff0})
 
     def test_without_a_binding_image_the_size_is_still_filled(self):
         results, seen = self.compare(with_image=False)

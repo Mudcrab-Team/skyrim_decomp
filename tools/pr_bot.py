@@ -735,7 +735,9 @@ def add_funclet_targets(tree, task_json, rvas, image):
         if pack.get('source') == 'local-exe':  # built with them
             continue
         found = {}
-        contrib.add_funclet_references(image.blob, rva, found, {}, image)
+        note = contrib.add_funclet_references(image.blob, rva, found, {}, image)
+        if note:
+            print(f'{stamp()} 0x{rva:x}: {note}', file=sys.stderr, flush=True)
         listed = {r['target_rva'] for r in pack.get('references', [])}
         new = [r for target, r in found.items() if target not in listed]
         if new:
@@ -5470,21 +5472,21 @@ class Bot:
                     elif listed:
                         print(f'{stamp()} {tid_of(task)}: references from the image for '
                               f'{", ".join(hex(r) for r in listed)}', flush=True)
-                if not image:
-                    image.append(binding_image_bytes(self.tree))
-                if image[0]:
-                    try:
+                try:  # the attempt still runs without them; bind then names what it left unbound
+                    if not image:
+                        image.append(binding_image_bytes(self.tree))
+                    if image[0]:
                         if not facts:
+                            import contrib  # noqa: F401  puts export_pack on the path
                             import export_pack
                             facts.append(export_pack.ImageFacts(blob=image[0]))
                         listed = add_funclet_targets(self.tree, made, set(rvas), facts[0])
-                    except Exception as exc:  # as above
-                        print(f'{stamp()} {tid_of(task)}: no funclet targets listed ({type(exc).__name__}: {exc})',
-                              file=sys.stderr, flush=True)
-                    else:
                         if listed:
                             print(f'{stamp()} {tid_of(task)}: EH funclet targets listed for '
                                   f'{", ".join(hex(r) for r in listed)}', flush=True)
+                except Exception as exc:
+                    print(f'{stamp()} {tid_of(task)}: no funclet targets listed ({type(exc).__name__}: {exc})',
+                          file=sys.stderr, flush=True)
             hints = {**recorded_symbol_hints(json.loads(made.read_text()) if made.is_file() else {}, rvas), **hints}
             if hints:
                 (task / 'bind-hints.json').write_text(json.dumps(hints, indent=1) + '\n')
