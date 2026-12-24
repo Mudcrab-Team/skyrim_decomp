@@ -5,6 +5,7 @@
 // hkErrStream::hkErrStream: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // hkBufferedStreamWriter_aa6e90: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; there hkBufferedStreamWriter
 // hkOStream_aa6e90, unk10, used, capacity, unk28, writer, buffer, size, isString, stream, place: GUESS(low) STANDIN
+// hkReferencedObject, Functionaa2870: from bshavok/hkReferencedObject.h, labelled there
 #pragma once
 
 #include <cstddef>

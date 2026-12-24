@@ -31,7 +31,8 @@ extern const std::uint32_t g_unk_219e55c;
 
 void CreateRefHandle_17e640(RefHandle_5d92b0& a_out, TargetRef_5d92b0* a_ref);
 
-// A partial view of a magic caster that is not an actor.
+// The owner of the target list. The class is not identified: the known layout of the non-actor magic
+// caster has no such list at this offset.
 struct NonActorMagicCaster_5d92b0
 {
     void AddTarget(TargetRef_5d92b0* a_ref);  // compared: 0x5d92b0
