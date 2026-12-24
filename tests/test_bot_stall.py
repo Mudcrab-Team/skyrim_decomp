@@ -147,7 +147,10 @@ class PollTests(PoolTests):
         board = StuckBoard()
 
         def listing(*args):
-            board.heard.wait(10)
+            # Held until the snapshot is out too: it and the public line go out on separate threads, in either order.
+            end = time.monotonic() + 10
+            while time.monotonic() < end and not (board.heard.is_set() and 'end of snapshot' in sys.stderr.getvalue()):
+                time.sleep(0.01)
             return []
         log = self.run_poll(board, listing=listing, rounds=1)
         self.assertEqual(board.said, ['the poll loop'])
