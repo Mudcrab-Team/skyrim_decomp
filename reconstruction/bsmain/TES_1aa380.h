@@ -4,7 +4,7 @@
 // currentGridX, currentGridY, interiorCell: CRASHLOGGER_PDB(59818@2026.10.24)
 // GetCurrentCell: SYMBOLS(fo4-pdb)
 // TES_1aa380, TESBase_1aa380, PositionPlayerSink_1aa380, PositionPlayerEvent_1aa380, ProcessEvent, type, kPre, kPost, unk08, unk70, unk78, unk80, unkB8: GUESS(low) STANDIN
-// GetCellAtGrid, CellHelper_1b5930, Worker_219e5b8, Worker_219e5b8::Function205410, Worker_219e5b8::Function2050e0, g_worker_219e5b8, g_flag_219e5f6, g_leaf_31a57b8, a_event, a_source, a_cell, a_interior, a_data: GUESS(low)
+// GetCellAtGrid, CellHelper_1b5930, Worker_219e5b8, Worker_219e5b8::Function205410, Worker_219e5b8::Function2050e0, g_worker_219e5b8, g_flag_219e5f6, g_leaf_31a57b8, a_x, a_y, a_event, a_source, a_cell, a_interior, a_data: GUESS(low)
 // LeafForward2a2020: from unmapped/leaves/LeafForward2a2020.h, labelled there
 #pragma once
 

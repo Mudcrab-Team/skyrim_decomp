@@ -2,7 +2,7 @@
 // Source exposure: mixed (community headers; sibling game-code names, through bscore/BSTArray_3aa130.h; the Fallout 3 sibling and the Fallout 4 symbol file, through bscore/AutoMemContext.h; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; the array declarations come from reconstruction/bscore/BSTArray_3aa130.h
 // NonActorMagicCaster_5d92b0, NonActorMagicCaster_5d92b0::AddTarget, unk00, targets: GUESS(low) STANDIN
-// TargetRef_5d92b0, unk00, refCount, RefHandle_5d92b0, value, CreateRefHandle_17e640, g_unk_219e55c: GUESS(low) STANDIN
+// TargetRef_5d92b0, unk00, refCount, kRefCountMask, a_ref, a_out, RefHandle_5d92b0, value, CreateRefHandle_17e640, g_unk_219e55c: GUESS(low) STANDIN
 // AutoMemContext: SYMBOLS(fo4-pdb); from bscore/AutoMemContext.h, labelled there
 #pragma once
 
@@ -13,6 +13,8 @@
 // A partial view of a reference that can be targeted.
 struct TargetRef_5d92b0
 {
+    static constexpr std::uint32_t kRefCountMask = 0x3FF;  // the rest of the word is not a count
+
     std::uint8_t unk00[0x28];  // 00
     std::uint32_t refCount;    // 28
 };

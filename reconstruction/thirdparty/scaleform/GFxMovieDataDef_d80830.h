@@ -43,7 +43,7 @@ public:
 
 struct HashTable_d80830;
 
-// A map from names to numbers; all it holds is its table, null while it is empty.
+// A lookup map; all it holds is the pointer to its table.
 struct EntryTable_d80830
 {
     bool Find_d82a30(const void* a_key, void* a_out, bool a_flag);  // callee, declared only

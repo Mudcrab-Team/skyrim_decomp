@@ -10,7 +10,7 @@
 void NonActorMagicCaster_5d92b0::AddTarget(TargetRef_5d92b0* a_ref)
 {
     AutoMemContext context(0x5f);
-    if (a_ref && (a_ref->refCount & 0x3FF)) {
+    if (a_ref && (a_ref->refCount & TargetRef_5d92b0::kRefCountMask)) {
         RefHandle_5d92b0 handle;
         CreateRefHandle_17e640(handle, a_ref);
         if (handle.value != g_unk_219e55c) {

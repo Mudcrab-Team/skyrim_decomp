@@ -3,7 +3,8 @@
 // Code origin: original reconstruction from the pinned image listing; placeholder names.
 // SaveStorageWrapper_63a530::WriteFile: CRASHLOGGER_PDB(59818@2026.10.24)
 // SaveStorageWrapper_63a530, Reserve_2fec00, unk00, memory, useMemory, unk19, file: GUESS(low) STANDIN
-// SaveMemory_63a530, Append, a_data, a_size, start, capacity, cursor, SaveFile_63a530, unk00, written, unk0C, write: GUESS(low) STANDIN
+// SaveMemory_63a530, Append, a_data, a_size, start, capacity, cursor, SaveFile_63a530, unk00, written, unk0C, write, a_file, a_arg4, a_arg5: GUESS(low) STANDIN
+// memcpy_s, a_dest, a_destSize, a_src, a_count: the C runtime function, declared here so that it stays a call
 #pragma once
 
 #include <cstddef>

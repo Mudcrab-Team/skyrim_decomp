@@ -2,7 +2,7 @@
 // Source exposure: mixed (F3 sibling source; the pinned image listing).
 // Code origin: adapted from the sibling body cited in the unit source.
 // WriteOffsetDelta_112e590: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
-// MoppAssembler_112e590, MoppWriter_112e590, WriteByteOp_112ecf0, WriteShortOp_112ea80, WriteTriByteOp_112eb20, WriteIntOp_112ebf0, unk00, position, writer: GUESS(low) STANDIN
+// MoppAssembler_112e590, MoppWriter_112e590, WriteByteOp_112ecf0, WriteShortOp_112ea80, WriteTriByteOp_112eb20, WriteIntOp_112ebf0, unk00, position, writer, code, value, assembler, target: GUESS(low) STANDIN
 #pragma once
 
 #include <cstdint>

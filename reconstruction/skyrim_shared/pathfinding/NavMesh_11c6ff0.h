@@ -14,7 +14,7 @@ struct NavmeshTriangle_11c6ff0
     std::uint16_t unk00[3];  // 00
     std::uint16_t neighbours[3];  // 06
     std::uint32_t unk0c : 9;  // 0C
-    std::uint32_t water : 1;
+    std::uint32_t water : 1;  // bit 9; its meaning is a guess
     std::uint32_t unk0c_hi : 22;
 };
 static_assert(sizeof(NavmeshTriangle_11c6ff0) == 0x10, "NavmeshTriangle_11c6ff0 size");

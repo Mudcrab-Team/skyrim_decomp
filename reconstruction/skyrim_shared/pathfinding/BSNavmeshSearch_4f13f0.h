@@ -2,7 +2,7 @@
 // Source exposure: binary-analysis (the pinned image listing only).
 // Code origin: original reconstruction from the pinned image listing; placeholder names.
 // BSNavmeshSearch_4f13f0, BSNavmeshSearch_4f13f0::Search, Run_11ff790, unk000, unk1d8, unk1e0, unk1e8: GUESS(low) STANDIN
-// SearchScratch_4f13f0 and its members, ScratchArray_4f13f0, ScratchEntry_4f13f0, capacity, heap, local, size, T, N, a_first, a_second, a_third: GUESS(low) STANDIN; the members its constructor (0x11fee00) sets
+// SearchScratch_4f13f0 and its members, ScratchArray_4f13f0, ScratchEntry_4f13f0, capacity, heap, local, size, T, N, a_first, a_second, a_third, a_arg1, a_arg2, a_arg3, a_arg4, a_scratch: GUESS(low) STANDIN; the members its constructor (0x11fee00) sets
 #pragma once
 
 #include <cstddef>
@@ -34,17 +34,17 @@ struct ScratchEntry_4f13f0
 // Temporary working state built for one search.
 struct SearchScratch_4f13f0
 {
-    SearchScratch_4f13f0(void* a_first, void* a_third, void* a_second);
+    SearchScratch_4f13f0(void* a_first, void* a_second, void* a_third);
     virtual ~SearchScratch_4f13f0();  // 00
 
-    void* unk008;                                       // 008, a_third
+    void* unk008;                                       // 008, a_second
     ScratchArray_4f13f0<void*, 32> unk010;              // 010, counted references
     std::uint64_t unk120;                               // 120
     void* unk128;                                       // 128
     float unk130;                                       // 130
     void* unk138;                                       // 138, a counted reference
     bool unk140;                                        // 140
-    void* unk148;                                       // 148, a_second
+    void* unk148;                                       // 148, a_third
     float unk150;                                       // 150
     ScratchArray_4f13f0<ScratchEntry_4f13f0, 4> unk158;  // 158
     std::uint32_t unk1A8;                               // 1A8

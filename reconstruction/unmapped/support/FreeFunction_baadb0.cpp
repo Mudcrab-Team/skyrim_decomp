@@ -33,5 +33,8 @@ int Functionbaadb0(AgentFunction_baadb0 function)
     if (function == Agent_c33280) {
         return 8;
     }
-    return function == Agent_c345b0 ? 9 : 0;
+    if (function == Agent_c345b0) {
+        return 9;
+    }
+    return 0;
 }
