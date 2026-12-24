@@ -33,6 +33,7 @@ void TESObjectLAND::AddTexturePercentAll(std::uint8_t acBlock, std::uint16_t asV
     } else {
         cellY = 0;
     }
+    // NOTE: original does not test for the null that an interior cell gives here; the look-ups below use it as it is.
     TESWorldSpace* pWorld = parentCell->IsInteriorCell() ? nullptr : parentCell->worldSpace;
     int y = vi / 17;
     int x = vi % 17;

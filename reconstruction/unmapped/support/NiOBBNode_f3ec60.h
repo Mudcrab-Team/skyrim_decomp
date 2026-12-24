@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the executable's RTTI; gamebryo/nimain/NiAVObject_ee0fb0.h, labelled there).
+// Source exposure: mixed (the pinned image listing; the executable's RTTI; gamebryo/nimain/NiAVObject_ee0fb0.h, labelled there; the slot names of gamebryo/nimain/NiOBBRoot_f26210.h and NiOBBRoot_f261c0.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // Adapted bodies: none.

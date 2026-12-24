@@ -7,7 +7,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140390000_e_o2.cpp:97 (declares the two functions and the coordinates; no body taken here)
 // GetTexturePercent: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // TESObjectLAND::AddTexturePercent, TESObjectLAND::AddTexturePercentAll, acBlock, asVertIndex, apTexture, afPercent: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// LoadedLandData::cellX, LoadedLandData::cellY: GUESS(low); named as in the LandLoadedData of momusdigital/f4_decomp@ac7151ed
+// cellX, cellY: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); from its LandLoadedData, the LoadedLandData here
 // TESObjectLAND, TESObjectLAND::CreateDuplicateForm, TESObjectLAND::SetAltered, TESObjectLAND::parentCell, TESObjectLAND::data, TESObjectLAND::queuedTextureCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectLAND::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; a 4-byte block here, NG declares OBJ_LAND
 // TESObjectLAND::unk38: GUESS(low); community declares a queuedTextures pointer here
@@ -36,6 +36,7 @@ public:
     std::int32_t   GetCellX() const;  // callee at 0x2bc620, compared in TESObjectCELL_2b9710.cpp
     std::int32_t   GetCellY() const;  // callee at 0x2bc640, compared in TESObjectCELL_2b9710.cpp
     TESObjectLAND* GetLand();         // callee at 0x2bcbf0, compared in TESObjectCELL_2bcbf0.cpp
+    // Tells whether the cell is an interior: bit 0 of the flags is kIsInteriorCell in CommonLibSSE-NG.
     bool           IsInteriorCell() const { return (cellFlags & 1) != 0; }
 
     std::uint8_t   unk20[0x40 - 0x20];   // 20

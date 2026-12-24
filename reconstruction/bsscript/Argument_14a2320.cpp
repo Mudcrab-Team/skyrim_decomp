@@ -13,6 +13,6 @@ BSScript::ByteCode::Argument BSScript::ByteCode::Argument::Function14a2320(float
 {
     Argument result;
     result.type = 4;
-    result.floatValue = a_value;
+    result.value.number = a_value;
     return result;
 }

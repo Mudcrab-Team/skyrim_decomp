@@ -98,9 +98,9 @@ public:
 
     GStringData* CreateData(GStringHeap* a_heap, std::uint64_t a_size, std::uint64_t a_flags, const char* a_chars, std::uint64_t a_copySize);
     void copy(const GString& a_src);
-    // Makes a descriptor of a_size characters that holds two texts back to back.
+    // Makes a descriptor of a_size characters that holds two texts back to back. Declared only here.
     GStringData* AllocDataCopy2(GStringHeap* a_heap, std::uint64_t a_size, std::uint64_t a_flags, const char* a_first, std::uint64_t a_firstSize, const char* a_second, std::uint64_t a_secondSize);
     // Appends another string.
-    void Functioncfd8e0(const GString& a_other);
+    void Functioncfd8e0(const GString& a_other);  // 0xcfd8e0, compared in unmapped/support/GString_cfd8e0.cpp
 };
 static_assert(offsetof(GString, heap08) == 0x8, "GString::heap08 offset");

@@ -32,7 +32,7 @@ public:
     WaterItem** items;    // 38
     std::uint8_t unk40[8];
     std::uint32_t count;  // 48
-    std::uint8_t pad4c[0x5C];
+    std::uint8_t unk4C[0x5C];
     std::uint64_t unkA8;  // A8
     std::uint8_t unkB0[8];
     bool unkB8;           // B8

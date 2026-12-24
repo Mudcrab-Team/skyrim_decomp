@@ -8,8 +8,8 @@
 // Adapted bodies: Functionc016d0, from src/f4staging/f4blk_141940000_3_o2.cpp (0x141943b30) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 #include "FreeFunction_c016d0.h"
 
-// Does nothing for a class that the map marks as done. Otherwise marks it and, if its name is the text, sets the subtype
-// of its member 2 to struct.
+// Does nothing for a class that the map marks as done. Otherwise marks it and, if its name is the text, gives its member 2
+// the new subtype.
 void Functionc016d0(hkClass* a_class, ClassFlagMap_c016d0* a_map)
 {
     const std::uint64_t key = reinterpret_cast<std::uint64_t>(a_class);
@@ -22,7 +22,7 @@ void Functionc016d0(hkClass* a_class, ClassFlagMap_c016d0* a_map)
             // NOTE: the merged initializer unit declares the description of hkClassMember as raw bytes, hence this cast.
             const hkClass* memberClass = reinterpret_cast<const hkClass*>(ClassSlot_325b2a0);
             // NOTE: original looks up at run time where the subtype lies in a member description, so the byte is written by offset.
-            reinterpret_cast<std::uint8_t*>(member)[memberClass->getMember(kSubtypeIndex_c016d0).offset] = kTypeStruct_c016d0;
+            reinterpret_cast<std::uint8_t*>(member)[memberClass->getMember(kSubtypeIndex_c016d0).offset] = kNewSubtype_c016d0;
         }
     }
 }

@@ -3,8 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // PlayerCharacter::Function75ac60: GUESS(low)
 // TESObjectWEAP, Data, weaponData, animationType, IsMelee, Actor, PlayerCharacter, IsInCombat, GetEquippedWeapon, WeaponSwingCallBack, Function75ac60, Function756d20, Manager817110, Function817110, Function76f420, Function76d1d0, Event_76d1d0, g_dispatch817110, unknownB00, unread00, prefix000, a_leftHand, a_arg1, a_arg2, a_actor, a_flag, a_team, a_eventType, a_flag2, a_extra, a_source, a_event, weapon, event: GUESS(low); the other virtual slots are unnamed placeholders
-// duration: GUESS(low)
-// PlayerActionEntry, object, next, playerActions, recentAction: GUESS(low)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140eb0000_3_o2.cpp:709 (declares PlayerActionEntry and the two members of PlayerCharacter; no body taken here)
+// PlayerActionEntry, duration, object, next, playerActions, recentAction: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 #pragma once
 
 #include <cstddef>

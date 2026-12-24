@@ -46,7 +46,7 @@ public:
     // Adds a_value under a_key, or replaces the value that is there.
     int insert(hkMemoryAllocator& a_alloc, K a_key, V a_value);  // out of line
     // Returns the value under a_key, or a_default when the map has none.
-    V getWithDefault(K a_key, V a_default) const;  // out of line
+    V getWithDefault(K a_key, V a_default) const;  // callee at 0xaa6960 for a map of numbers, not reconstructed here
 
 protected:
     // Moves all pairs into a new table with room for a_capacity of them, eight at least.

@@ -5,7 +5,7 @@
 // IngredientItem::ChangeFlags, IngredientItem::ChangeFlags::ChangeFlag, IngredientItem::ChangeFlags::kIngredientUse: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // IngredientItem::LearnNextIngredientEffect: SYMBOLS(tesv-2013-map) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); name as in that header, body adapted from the file named in the .cpp
 // IngredientItem::GetIngredientEffectLearned: SYMBOLS(tesv-2013-map)
-// IngredientItem::unk00, IngredientItem::unk01, IngredientItem::unk02, IngredientItem::unk03, IngredientItem::unk04, IngredientItem::unk05, IngredientItem::unk06, IngredientItem::unk07, IngredientItem::unk08, IngredientItem::unk09, IngredientItem::unk08Data, changeFlags: GUESS(low)
+// IngredientItem::Unk_00, IngredientItem::Unk_01, IngredientItem::Unk_02, IngredientItem::Unk_03, IngredientItem::Unk_04, IngredientItem::Unk_05, IngredientItem::Unk_06, IngredientItem::Unk_07, IngredientItem::Unk_08, IngredientItem::Unk_09, IngredientItem::unk08Data, changeFlags: GUESS(low)
 // index, learned: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); from the adapted body
 #pragma once
 
@@ -24,16 +24,16 @@ public:
         };
     };
 
-    virtual void unk00();
-    virtual void unk01();
-    virtual void unk02();
-    virtual void unk03();
-    virtual void unk04();
-    virtual void unk05();
-    virtual void unk06();
-    virtual void unk07();
-    virtual void unk08();
-    virtual void unk09();
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
     virtual bool AddChange(std::uint32_t changeFlags);  // 0A
 
     // Returns whether bit index of the known-effect flags is set.
