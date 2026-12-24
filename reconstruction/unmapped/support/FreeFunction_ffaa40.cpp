@@ -12,7 +12,7 @@
 bool Functionffaa40(const char* path)
 {
     char buf[260];
-    g_imp_strcpy_s17c91f0(buf, sizeof(buf), path);
+    strcpy_s(buf, sizeof(buf), path);
     std::size_t len = std::strlen(path);
     if (buf[len - 1] == kSlash_ffaa40 || buf[len - 1] == kBackslash_ffaa40) {
         buf[len - 1] = 0;
@@ -22,13 +22,13 @@ bool Functionffaa40(const char* path)
     }
     char dir[260] = "";
     char drive[260] = "";
-    g_imp__splitpath_s17c8d18(buf, drive, sizeof(drive), dir, sizeof(dir), nullptr, 0, nullptr, 0);
+    _splitpath_s(buf, drive, sizeof(drive), dir, sizeof(dir), nullptr, 0, nullptr, 0);
     std::size_t dirLen = std::strlen(dir);
     if (dirLen == 0) {
         return true;
     }
     char parent[260];
-    g_imp__makepath_s17c8d28(parent, sizeof(parent), drive, dir, nullptr, nullptr);
+    _makepath_s(parent, sizeof(parent), drive, dir, nullptr, nullptr);
     bool r = Functionffaa40(parent);
     if (r) {
         r = Functionec0d80(buf) == 0;

@@ -31,22 +31,12 @@ static_assert(sizeof(NiPoint2_10196f0) == 0x8, "NiPoint2_10196f0 size");
 // Partial view of NiPoint3: x, y and z.
 struct NiPoint3_10196f0
 {
-    // Leaves the coordinates unset.
-    NiPoint3_10196f0()
-    {}
     // Stores the three coordinates.
     NiPoint3_10196f0(float fX, float fY, float fZ)
     {
         x = fX;
         y = fY;
         z = fZ;
-    }
-    // Copies the three coordinates.
-    NiPoint3_10196f0(const NiPoint3_10196f0& pt)
-    {
-        x = pt.x;
-        y = pt.y;
-        z = pt.z;
     }
     // Copies the three coordinates.
     NiPoint3_10196f0& operator=(const NiPoint3_10196f0& pt)
