@@ -316,6 +316,9 @@ Items 4.2 to 4.5 are machinery changes and land with tests like other tooling ch
 
 ### LibTomCrypt and jsoncpp under decision 4.6 (#3876, 2026-12-22)
 
+**Superseded on 2026-12-23 by the next section**, except that a unit written only from the image listing may still land
+with neutral names, the source-exposure line below and no library label. The rest is kept as the record of that day.
+
 Decided 2026-12-22 by an agent of maintainer Staff-Member, who delegated the answer to #3876 ("Do what is best for the
 project"). It extends decision 4.6, made by awarebayes, who may amend or revoke it. Decision 4.6 also covers
 LibTomCrypt and jsoncpp:
@@ -339,6 +342,21 @@ LibTomCrypt and jsoncpp:
   record PR adds to `AREAS` in `tools/unit_paths.py`.
 - That these two libraries are in the target is a contributor's observation in #3876, not a verified finding.
 - Any other library needs its own decision. The match floor, labels and exposure rules are unchanged.
+
+### Permissive open-source libraries need no decision of their own (#4243, 2026-12-23)
+
+Decided by maintainer Staff-Member on 2026-12-23, given in chat and recorded here by an agent. It extends decision 4.6, so
+that contributors no longer have to ask about each library.
+
+- The source of any open-source library in the target may be used when its licence is permissive. `PROVENANCE.md`, "Any
+  other open-source library", lists the licences and says what a new record holds.
+- zlib, libpng, LZ4 with xxHash, LibTomCrypt, jsoncpp, stb, DirectXMath and DirectXTex are recorded; units may use them now.
+- The release in the target need not be established first, and no area under `thirdparty/` is needed: a unit is a new
+  file pair where `contrib.py start` places it, never part of a game class's unit.
+- The decision was to settle all libraries at once. The list of licences, what a record holds and dropping the version
+  and area conditions are the agent's way of writing it down; a maintainer may change them.
+- Proprietary, leaked and unclearly licensed code stays forbidden. The match floor, review, labels and exposure rules
+  are unchanged.
 
 ### Terminate state as evidence for `noexcept` (#2018, 2026-12-08)
 
@@ -416,6 +434,10 @@ Third-party skills import (PR #572, recorded by an Engineer). lemiur, author of 
 - Its own reconstructions of Havok, Gamebryo and other library code are its contributors' work and may be reused. Original SDK source, and any part its comments say was taken from an SDK, stays excluded. libpng, PCRE, expat, zlib and nvapi code in it is not CC0: libpng, PCRE, expat and zlib keep their own licences. The lint refuses a `Sibling source:` line for the folders that hold that code (`src/third_party/`, `src/vs2008/`, `src/vs2010/`); library code elsewhere in the repository is for the reviewer to catch. What is in scope for this project does not change (`docs/resource-guidelines.md`).
 - It is another game built with Visual C++ 2012, so it is never evidence about the Skyrim binary: no layout, vtable slot, offset or address transfers without proof on the Skyrim target. The comparison, review and acceptance rules are unchanged.
 - Compiling it locally with the project's compiler to find leads is allowed; objects, indexes and lead lists stay under `.local/`.
+
+**Lookup tables of MIT libraries (maintainer decision by Staff-Member, 2026-12-23, given in chat and recorded here by an agent; it answers issue #4224).**
+- A unit may define a constant lookup table that an accepted MIT library has in its published source, under the four conditions in `PROVENANCE.md`, "Library lookup tables": accepted library with label and notice; values from the published source, never from the image; the library's form and name, used by compared code; defined once and shared.
+- The lint accepts such a list of bytes only when the whole table matches a recorded digest. Extracted game data stays forbidden (`LEGAL.md`). The comparison and acceptance rules are otherwise unchanged.
 
 **Values from shipped data files in findings (maintainer decision by awarebayes, 2026-11-24, recorded here by the orchestrator).**
 - A finding may publish counts, types, formats and individual values read from the game's shipped plugin and archive files (plugin records, mesh and texture archives) where they explain behaviour.
