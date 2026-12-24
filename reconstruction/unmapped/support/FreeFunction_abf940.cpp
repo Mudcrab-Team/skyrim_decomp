@@ -8,7 +8,7 @@
 // Adapted bodies: Functionabf940, from src/f4staging/f4blk_1417c0000_9_o2.cpp (0x1417c92d0) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 #include "FreeFunction_abf940.h"
 
-// Takes the first of 8, 16, 32 and so on that is at least twice requested and passes the table and that capacity to Functionabf970 when it is above the table's count plus 1.
+// Takes the first of 8, 16, 32 and so on that is at least twice requested and passes the table and that capacity to Functionabf970 when it is above the table's count plus 1. The function at 0xab5ee0 has the same body with another callee; both follow the same sibling function.
 void Functionabf940(Table_abf940* table, int requested)
 {
     int needed = requested + requested;
