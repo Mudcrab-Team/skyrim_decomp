@@ -6,7 +6,7 @@
 // count, keys, type, stride, first: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
 // fraction, second, position: GUESS(low); momusdigital/f4_decomp declares no such name in this class
 // derivative: GUESS(low); the momusdigital/f4_decomp code that the .cpp names has no such name
-// NiObject, NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from gamebryo/nianimation/NiPathController_f83060.h, labelled there
+// NiObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from gamebryo/nianimation/NiPathController_f83060.h, labelled there
 // NiPathController, NiPosData, Functionf84370, partialLength, totalLength, pathData, keyCount, _ptr: from gamebryo/nianimation/NiPathController_f83060.h, labelled there
 // PathVector_f66680, x, y, z, g_table_331e190: from unmapped/support/PathVector_f66680.h, labelled there
 // fmodf, fabsf, sqrtf: GUESS(low); C runtime functions from <cmath>

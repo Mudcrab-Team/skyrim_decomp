@@ -4,7 +4,7 @@
 // distance, localDistance, t, start, end, i, error, derivative, data: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
 // NiPathInterpolator_f66680, NiPosData_f66680: GUESS(low); the momusdigital/f4_decomp code that the .cpp names has no such name
 // count, keys, type, stride, fraction, first, second, position: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
-// NiObject, NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from gamebryo/nianimation/NiPathInterpolator_f656c0.h, labelled there
+// NiObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from gamebryo/nianimation/NiPathInterpolator_f656c0.h, labelled there
 // NiPathInterpolator, NiPosData, Functionf66bf0, partialLength, totalLength, pathData, keyCount, _ptr: from gamebryo/nianimation/NiPathInterpolator_f656c0.h, labelled there
 // PathVector_f66680, x, y, z, g_table_331e190: from unmapped/support/PathVector_f66680.h, labelled there
 // fmodf, fabsf, sqrtf: GUESS(low); C runtime functions from <cmath>
