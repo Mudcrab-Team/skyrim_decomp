@@ -14,6 +14,10 @@
 
 namespace DirectX
 {
+// The library has an enum of this name in DirectXTexDDS.cpp and another one in DirectXTexTGA.cpp. The unnamed namespace
+// keeps the two apart here.
+namespace
+{
 // What the rows of a file still need after its header was read.
 enum CONVERSION_FLAGS
 {
@@ -32,6 +36,7 @@ enum CONVERSION_FLAGS
     CONV_FLAGS_A8P8     = 0x800,    // Has an 8-bit palette with an alpha channel
     CONV_FLAGS_DX10     = 0x10000,  // Has the 'DX10' extension header
 };
+}  // namespace
 
 // Finds the format a legacy pixel format stands for.
 inline static DXGI_FORMAT _GetDXGIFormat( const DDS_PIXELFORMAT& ddpf, std::uint32_t flags, std::uint32_t* convFlags )

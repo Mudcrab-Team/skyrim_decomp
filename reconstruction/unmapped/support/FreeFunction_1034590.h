@@ -25,7 +25,7 @@ namespace DirectX
 #pragma warning(push)
 #pragma warning(disable : 4127)
 // Finds two end values whose palette of cSteps steps, 6 or 8, fits the 16 values; with bRange they lie in -1 to 1, else in 0 to 1.
-template <bool bRange> void OptimizeAlpha(float *pX, float *pY, const float *pPoints, std::size_t cSteps)  // compared: 0x1035ab0 here, 0x1039310 in the unit named after it
+template <bool bRange> void OptimizeAlpha(float *pX, float *pY, const float *pPoints, std::size_t cSteps)  // compared: 0x1035ab0 here, 0x1039310 in the unit of that address
 {
     static const float pC6[] = { 5.0f/5.0f, 4.0f/5.0f, 3.0f/5.0f, 2.0f/5.0f, 1.0f/5.0f, 0.0f/5.0f };
     static const float pD6[] = { 0.0f/5.0f, 1.0f/5.0f, 2.0f/5.0f, 3.0f/5.0f, 4.0f/5.0f, 5.0f/5.0f };

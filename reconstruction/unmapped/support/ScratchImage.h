@@ -304,7 +304,7 @@ private:
 };
 static_assert(sizeof(ScratchImage) == 0x58, "ScratchImage size");
 
-// A 16-byte aligned block of memory that frees itself.
+// A block of memory that frees itself; main's Function10206d0 asks for it with an alignment of 16.
 class Blob
 {
 public:
@@ -395,7 +395,7 @@ void ComputePitch(DXGI_FORMAT fmt, std::size_t width, std::size_t height, std::s
 // Returns how many rows of memory a picture of that height has; a compressed one has one for four.
 inline std::size_t ComputeScanlines( DXGI_FORMAT fmt, std::size_t height )
 {
-    // NOTE: original knows no planar formats, which 8fe9c87 handles here
+    // NOTE: original has no branch for planar formats in this function, 8fe9c87 has one
     if ( IsCompressed(fmt) )
     {
         return std::max<std::size_t>( 1, (height + 3) / 4 );

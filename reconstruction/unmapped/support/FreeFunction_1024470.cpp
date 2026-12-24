@@ -21,6 +21,10 @@
 
 namespace DirectX
 {
+// The library has an enum of this name in DirectXTexDDS.cpp and another one in DirectXTexTGA.cpp. The unnamed namespace
+// keeps the two apart here.
+namespace
+{
 // What the rows of a file still need after its header was read.
 enum CONVERSION_FLAGS
 {
@@ -33,6 +37,7 @@ enum CONVERSION_FLAGS
     CONV_FLAGS_SWIZZLE  = 0x10000,  // Swizzle BGR<->RGB data
     CONV_FLAGS_888      = 0x20000,  // 24bpp format
 };
+}  // namespace
 
 // Reads size, format and pixel offset out of a TGA header.
 inline static HRESULT _DecodeTGAHeader( LPCVOID pSource, std::size_t size, TexMetadata& metadata, std::size_t& offset,
@@ -214,7 +219,7 @@ inline static void _Copy24bppScanline( LPVOID pDestination, std::size_t outSize,
 
     const std::uint8_t* endPtr = dPtr + outSize;
 
-    // NOTE: original has the looser bounds of the 2012 version in this loop: count < inSize and dPtr+2, where 8fe9c87 has inSize - 3 and dPtr+3
+    // NOTE: original has the looser bounds of the Ms-PL revision 6157187 in this loop: count < inSize and dPtr+2, where 8fe9c87 has inSize - 3 and dPtr+3
     for( std::size_t count = 0; count < inSize; count += 4 )
     {
         std::uint32_t t = *(sPtr++);

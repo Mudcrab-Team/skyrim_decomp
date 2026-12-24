@@ -390,7 +390,7 @@ float D3DX_BC7::RoughMSE(EncodeParams* pEP, std::size_t uShape, std::size_t uInd
 // Returns the summed error of the colours against the palette of the end points, or FLT_MAX once it is above fMinErr.
 // RULE-EXCEPTION: self-review's rule that a body without an address line is inline. With the keyword PerturbOne and Exhaustive
 // take this function in and no longer match; with a declaration only, OptimizeEndPoints no longer matches. The library defines
-// the function without the keyword too. Not compared here: the calls in PerturbOne and Exhaustive bind to 0x10430c0.
+// the function without the keyword too (DirectXTex/BC6HBC7.cpp:2680 at 8fe9c87). Not compared here: the calls in PerturbOne and Exhaustive bind to 0x10430c0.
 float D3DX_BC7::MapColors(const EncodeParams* pEP, const LDRColorA aColors[], std::size_t np, std::size_t uIndexMode, const LDREndPntPair& endPts, float fMinErr) const
 {
     const std::uint8_t uIndexPrec = uIndexMode ? ms_aInfo[pEP->uMode].uIndexPrec2 : ms_aInfo[pEP->uMode].uIndexPrec;
@@ -777,8 +777,8 @@ float OptimizeRGBA(const HDRColorA* const pPoints,
         // Calculate new steps
         HDRColorA pSteps[BC7_MAX_INDICES];
 
-        // RULE-EXCEPTION: R17, nothing reads lX and lY. They are the library's own text, and without them the function does
-        // not match.
+        // RULE-EXCEPTION: R17, nothing reads lX and lY. They are the library's own text (DirectXTex/BC6HBC7.cpp:914 to 916 at
+        // 8fe9c87), and without them the function does not match.
         LDRColorA lX, lY;
         lX = (X * 255.0f).ToLDRColorA();
         lY = (Y * 255.0f).ToLDRColorA();
@@ -786,7 +786,6 @@ float OptimizeRGBA(const HDRColorA* const pPoints,
         for(std::size_t iStep = 0; iStep < cSteps; iStep++)
         {
             pSteps[iStep] = X * pC[iStep] + Y * pD[iStep];
-            //LDRColorA::Interpolate(lX, lY, i, i, wcprec, waprec, aSteps[i]);
         }
 
         // Calculate color direction

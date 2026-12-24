@@ -1127,7 +1127,8 @@ HRESULT _ConvertToR32G32B32A32( const Image& srcImage, ScratchImage& image )
 }
 
 // Stores a float image into an existing image of another format.
-HRESULT _ConvertFromR32G32B32A32( const Image& srcImage, const Image& destImage )
+// The compare of 0x102fe40 covers this body: the compiler writes it into that function.
+inline HRESULT _ConvertFromR32G32B32A32( const Image& srcImage, const Image& destImage )
 {
     if ( !srcImage.pixels || !destImage.pixels )
         return E_POINTER;
