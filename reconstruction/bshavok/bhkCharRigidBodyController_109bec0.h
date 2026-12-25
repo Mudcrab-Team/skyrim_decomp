@@ -5,7 +5,6 @@
 // SetLinearVelocityImpl: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // contactPointsCount, collisionFilterGroup: CRASHLOGGER_PDB(59818@2026.10.24)
 // Unk_01, Unk_02, Unk_03, Unk_04, Unk_05, Unk_06, a_velocity, Unk_08, Unk_09, Unk_0A, Unk_0B, Unk_0C, Unk_0D, Unk_0E, Unk_0F, Unk_10, Unk_11, Unk_12, a_out, unk008, unk31C, unk31D: GUESS(low)
-// sub_140DF35B0: CrashLogger has this placeholder name for the function
 // sub_140DF35B0: CRASHLOGGER_PDB(59818@2026.10.24); a placeholder name there
 #pragma once
 

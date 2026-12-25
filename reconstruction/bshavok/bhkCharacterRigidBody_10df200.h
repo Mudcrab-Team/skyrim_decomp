@@ -26,9 +26,8 @@ extern const hkVector4 g_vector19ba510;
 
 // Havok's settings for a character body, with the members that the function at 0x10df200 fills in when it creates one.
 // The merged hkpCharacterRigidBodyCinfo_b9b3b0.h declares no members, and its base cannot be used beside bhkRigidBody.h.
-class hkpCharacterRigidBodyCinfo : public hkpCharacterControllerCinfo
+struct hkpCharacterRigidBodyCinfo : public hkpCharacterControllerCinfo
 {
-public:
     hkpCharacterRigidBodyCinfo()
     {
         unk40 = 100.0f;
