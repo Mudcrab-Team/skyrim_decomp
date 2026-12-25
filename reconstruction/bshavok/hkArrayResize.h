@@ -69,9 +69,9 @@ struct hkArrayResize
 
     // Makes a_to a copy of a_from: overwrites the elements that a_to has and adds the rest. For an empty a_to there is nothing
     // to overwrite.
-    // __forceinline: guess: the library wants the copy of a small array without a call; the copy constructors 0xb1af40, 0xb1b190
-    // and 0xb1b3d0 each hold this body.
+    // The copy constructors 0xb1af40, 0xb1b190 and 0xb1b3d0 each hold this body.
     template <class T>
+    // __forceinline: guess: the library wants the copy of a small array without a call
     static __forceinline void Assign(hkArray<T>& a_to, const hkArray<T>& a_from)
     {
         const std::int32_t size = a_from._size;
