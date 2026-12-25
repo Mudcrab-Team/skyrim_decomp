@@ -11,8 +11,8 @@
 void hkpCachingShapePhantom::CalcContentStatistics(hkStatisticsCollector* a_collector, const hkClass* a_class) const
 {
     hkpPhantom::CalcContentStatistics(a_collector, &g_hkpShapePhantomClass);
-    AddArray(a_collector, "AgentPtr", details);
-    a_collector->BeginObject("agents");
+    AddArray(a_collector, g_agentPointersName, details);
+    a_collector->BeginObject(g_agentsName);
     for (std::int32_t i = 0; i < details._size; i++) {
         a_collector->AddReferencedObject(nullptr, details._data[i].agent, 0);
     }

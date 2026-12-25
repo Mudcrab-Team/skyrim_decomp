@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // hkpSphereShape: EXE_RTTI STANDIN; only what these functions need is declared
 // hkpSphereShape::radius: CRASHLOGGER_PDB(59818@2026.10.24)
-// TimerCommand, name, ticks, unk0C, MonitorStream, unk00, current, unk10, end, g_monitorStreamTlsSlot, AddTimerCommand, RayCastInput, CastRayAgainstSphere, CastRay: GUESS(low); offsets and sizes are from the listing
+// TimerCommand, name, ticks, unk0C, MonitorStream, unk00, current, unk10, end, g_monitorStreamTlsSlot, AddTimerCommand, RayCastInput, CastRayAgainstSphere, CastRay, g_castTimerName, g_timerEnd: GUESS(low); offsets and sizes are from the listing
 // RayCastOutput: GUESS(low) STANDIN; only what these functions need is declared
 // Bases left out: hkpSphereShape (hkpConvexShape, hkpSphereRepShape)
 #pragma once
@@ -12,6 +12,10 @@
 #include <cstdint>
 
 #include "hkpCdBody_b3fce0.h"
+
+// Texts of the game, referred to and not repeated here.
+extern const char g_castTimerName[];  // data at 0x19e7208
+extern const char g_timerEnd[];       // data at 0x19c09c0
 
 struct TimerCommand
 {

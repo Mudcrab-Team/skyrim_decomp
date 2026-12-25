@@ -1,9 +1,10 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; through hkpCdBody_b3fce0.h, the sources named there).
+// Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names; through hkpCdBody_b3fce0.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // hkpConstraintData, hkpMalleableConstraintData: EXE_RTTI STANDIN; only what these functions need is declared
-// JacobianInput, unk00, tau, unk28, ConstraintAtom, type, atoms, sizeOfAtoms, BuildJacobianOfBridge, BuildJacobianOfAtoms, Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, Unk07, Unk08, Unk09, Unk0A, Unk0B, Unk0C, Unk0D, Unk0E, Unk0F, Unk10, Unk11, GetConstraintInfo, unk10, BuildJacobian, inner, unk20, strength: GUESS(low); offsets and sizes are from the listing
+// JacobianInput, unk00, tau, unk28, ConstraintAtom, type, atoms, sizeOfAtoms, BuildJacobianOfBridge, BuildJacobianOfAtoms, Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, Unk07, Unk08, Unk09, Unk0A, Unk0B, Unk0C, Unk0D, Unk0E, Unk0F, Unk10, Unk11, GetConstraintInfo, BuildJacobian, inner, unk20, strength: GUESS(low); offsets and sizes are from the listing
 // ConstraintInfo: GUESS(low) STANDIN; only what these functions need is declared
+// hkpConstraintData::userData: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
 #include <cstddef>
@@ -55,7 +56,7 @@ public:
     virtual void Unk11();
     virtual void GetConstraintInfo(ConstraintInfo& a_info) const;
 
-    std::uint8_t unk10[0x8];  // 10
+    std::uint64_t userData;  // 10
 };
 
 class hkpMalleableConstraintData : public hkpConstraintData

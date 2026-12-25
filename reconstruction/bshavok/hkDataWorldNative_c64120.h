@@ -34,12 +34,12 @@ public:
     }
     static void operator delete(void* a_object);
 
-    std::uint8_t             object[0x10];  // 10
-    const hkDataWorldNative* world;         // 20
+    NativeVariant            object;  // 10
+    const hkDataWorldNative* world;   // 20
 };
 static_assert(sizeof(hkDataObjectNative) == 0x28, "the size of the block");
 
-void CopyVariant(void* a_to, const NativeVariant& a_from);  // callee at 0xab05b0
+void CopyVariant(NativeVariant* a_to, const NativeVariant& a_from);  // callee at 0xab05b0
 
 class hkDataWorldNative : public hkReferencedObject
 {
@@ -53,6 +53,6 @@ public:
 // A view on an object that already exists.
 inline hkDataObjectNative::hkDataObjectNative(const hkDataWorldNative* a_world, const NativeVariant& a_object)
 {
-    CopyVariant(object, a_object);
+    CopyVariant(&object, a_object);
     world = a_world;
 }

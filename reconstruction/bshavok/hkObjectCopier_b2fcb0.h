@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // hkStreamWriter, hkOArchive, hkObjectCopier: EXE_RTTI STANDIN; only what these functions need is declared
-// hkRelocationInfo, IsOk, unk00, PadToAlignment, Unk01, Unk02, CopyObject, SaveBody, SaveExtern, unk10, byteSwap: GUESS(low); offsets and sizes are from the listing
+// hkRelocationInfo, IsOk, PadToAlignment, Unk01, Unk02, CopyObject, SaveBody, SaveExtern, unk10, byteSwap, writer, swapsBytes: GUESS(low); offsets and sizes are from the listing
 // Bases left out: hkOArchive (hkReferencedObject)
 #pragma once
 
@@ -14,14 +14,15 @@
 class hkStreamWriter;
 class hkRelocationInfo;
 
-class hkOArchive
+class hkOArchive : public hkReferencedObject
 {
 public:
     hkOArchive(hkStreamWriter* a_writer, hkBool a_byteSwap);  // callee at 0xab7730
     ~hkOArchive();                                          // callee at 0xab78d0
     hkBool IsOk() const;                                    // callee at 0xab7e70
 
-    std::uint8_t unk00[0x20];  // 00
+    hkStreamWriter* writer;      // 10
+    hkBool          swapsBytes;  // 18
 };
 
 void PadToAlignment(hkStreamWriter* a_writer, std::int32_t a_alignment);  // callee at 0xb31a30

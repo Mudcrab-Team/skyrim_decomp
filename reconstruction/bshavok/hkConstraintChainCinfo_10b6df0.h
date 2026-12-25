@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // NiObject, hkConstraintCinfo, hkConstraintChainCinfo: EXE_RTTI STANDIN; only what these functions need is declared
-// Clear, unk08, HeapList, elements, numElements, capacityAndFlags, entities: GUESS(low); offsets and sizes are from the listing
+// Clear, HeapList, elements, numElements, capacityAndFlags, entities, data, unk10: GUESS(low); offsets and sizes are from the listing
 // Bases left out: hkConstraintCinfo (hkSerializableCinfo)
 #pragma once
 
@@ -20,7 +20,8 @@ public:
 
     void Clear(NiObject* a_unk1);  // callee at 0x1091250
 
-    std::uint8_t unk08[0x20];  // 08
+    hkReferencedObject* data;         // 08
+    std::uint8_t        unk10[0x18];  // 10
 };
 
 // A list with its storage on the heap.

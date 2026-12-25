@@ -3,13 +3,17 @@
 // SPDX-License-Identifier: CC0-1.0
 // hkWorldMemoryAvailableWatchDog: EXE_RTTI
 // hkpWorld, hkMemorySystem: EXE_RTTI STANDIN; only what these functions need is declared
-// GetInstance, Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, Unk07, CanAllocateTotal, GetAmountOfFreeMemoryRequested, FreeMemory, g_isMemoryChecked, Functionc1eca0, CheckMemoryWatchDog, GetMemoryWatchDog: GUESS(low); offsets and sizes are from the listing
+// GetInstance, Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, Unk07, CanAllocateTotal, GetAmountOfFreeMemoryRequested, FreeMemory, g_isMemoryChecked, Functionc1eca0, CheckMemoryWatchDog, GetMemoryWatchDog, g_watchDogTimerName, g_timerEnd: GUESS(low); offsets and sizes are from the listing
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "TimerCommand_b03500.h"
+
+// Texts of the game, referred to and not repeated here.
+extern const char g_watchDogTimerName[];  // data at 0x19f5f00
+extern const char g_timerEnd[];           // data at 0x19c09c0
 
 class hkpWorld;
 

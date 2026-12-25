@@ -10,11 +10,11 @@
 // Reports the list and then every agent in it.
 void hkpBvTreeAgent::CalcContentStatistics(hkStatisticsCollector* a_collector, const hkClass* a_class) const
 {
-    AddArray(a_collector, "AgentPtrs", agents);
+    AddArray(a_collector, g_agentPointersName, agents);
     const KeyAgentPair* end = agents.End();
     for (const KeyAgentPair* pair = agents.Begin(); pair != end; pair++) {
         if (pair->agent) {
-            a_collector->AddReferencedObject("Agent", pair->agent, 0);
+            a_collector->AddReferencedObject(g_agentName, pair->agent, 0);
         }
     }
 }

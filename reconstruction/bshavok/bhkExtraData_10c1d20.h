@@ -4,7 +4,7 @@
 // bhkExtraData: EXE_RTTI
 // NiStream, NiObject, NiExtraData: EXE_RTTI STANDIN; only what these functions need is declared
 // NiExtraData::RegisterStreamables: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Unk00, Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, Unk07, Unk08, Unk09, Unk0A, Unk0B, Unk0C, Unk0D, Unk0E, Unk0F, Unk10, Unk11, Unk12, Unk13, Unk14, Unk15, Unk16, Unk17, Unk18, Unk19, unk00, objects, capacity, unk24, numObjects: GUESS(low); offsets and sizes are from the listing
+// Unk00, Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, Unk07, Unk08, Unk09, Unk0A, Unk0B, Unk0C, Unk0D, Unk0E, Unk0F, Unk10, Unk11, Unk12, Unk13, Unk14, Unk15, Unk16, Unk17, Unk18, Unk19, unk00, objects, capacity, unk24, numObjects, name: GUESS(low); offsets and sizes are from the listing
 // Bases left out: NiObject (NiRefObject); NiExtraData (NiObject)
 #pragma once
 
@@ -50,7 +50,8 @@ class NiExtraData
 public:
     bool RegisterStreamables(NiStream& a_stream);  // callee at 0xef98d0
 
-    std::uint8_t unk00[0x18];  // 00
+    std::uint8_t unk00[0x10];  // 00
+    const char*  name;         // 10
 };
 
 class bhkExtraData : public NiExtraData

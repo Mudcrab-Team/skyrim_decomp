@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // hkBuiltinTypeRegistry, hkDataWorldNative: EXE_RTTI STANDIN; only what these functions need is declared
-// unk00, Unk01, Unk02, Unk03, GetClassNameRegistry, GetVtableClassRegistry, g_builtinTypeRegistry, _ptr, classNameRegistry, vtableClassRegistry, classes, unk38, unk40, isVtableNeeded: GUESS(low); offsets and sizes are from the listing
+// Unk01, Unk02, Unk03, GetClassNameRegistry, GetVtableClassRegistry, g_builtinTypeRegistry, _ptr, classNameRegistry, vtableClassRegistry, classes, unk38, unk40, isVtableNeeded, table, count, mask, unk10: GUESS(low); offsets and sizes are from the listing
 // NoInit, PointerMap, RegistryPtr: GUESS(low) STANDIN; only what these functions need is declared
 // Bases left out: hkBuiltinTypeRegistry (hkSingleton<...>); hkDataWorldNative (hkDataWorld)
 #pragma once
@@ -21,7 +21,10 @@ class PointerMap
 public:
     explicit PointerMap(NoInit a_unk1);  // callee at 0xab5560
 
-    std::uint8_t unk00[0x18];  // 00
+    void*        table;       // 00
+    std::int32_t count;       // 08
+    std::int32_t mask;        // 0C
+    std::uint8_t unk10[0x8];  // 10
 };
 
 class hkBuiltinTypeRegistry : public hkReferencedObject

@@ -3,13 +3,17 @@
 // SPDX-License-Identifier: CC0-1.0
 // hkpContactMgrFactory: EXE_RTTI
 // hkpCollisionDispatcher, hkStatisticsCollector: EXE_RTTI STANDIN; only what these functions need is declared
-// ShapeInheritance, type, alternateType, RegisterShapeInheritance, UpdateShapeMasks, CalcContentStatistics, unk10, contactMgrFactory, unk218, typeMasks, unk2A0, shapeInheritance, MemoryKind, Unk01, Unk02, AddChildObject, Unk04, AddChunk, countExternal, GetAllocatedSize: GUESS(low); offsets and sizes are from the listing
+// ShapeInheritance, type, alternateType, RegisterShapeInheritance, UpdateShapeMasks, CalcContentStatistics, unk10, contactMgrFactory, unk218, typeMasks, unk2A0, shapeInheritance, MemoryKind, Unk01, Unk02, AddChildObject, Unk04, AddChunk, countExternal, GetAllocatedSize, g_shapeInheritanceName, g_contactFactoryName: GUESS(low); offsets and sizes are from the listing
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "hkpCdBody_b3fce0.h"
+
+// Texts of the game, referred to and not repeated here.
+extern const char g_shapeInheritanceName[];  // data at 0x19e6b18
+extern const char g_contactFactoryName[];    // data at 0x19e6b30
 
 class hkpContactMgrFactory;
 

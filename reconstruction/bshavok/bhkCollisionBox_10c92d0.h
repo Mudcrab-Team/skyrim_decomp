@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // bhkCollisionBox: EXE_RTTI
 // bhkSimpleShapePhantom: EXE_RTTI STANDIN; only what these functions need is declared
-// Function1048140, Function1047f70, BoxOwner, Unk00, Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, Unk07, Unk08, Unk09, Unk0A, Unk0B, Unk0C, Unk0D, Unk0E, Unk0F, Unk10, Function1087dc0, unk00, Function10c92d0, owner, unk38: GUESS(low); offsets and sizes are from the listing
+// Function1048140, Function1047f70, BoxOwner, Unk00, Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, Unk07, Unk08, Unk09, Unk0A, Unk0B, Unk0C, Unk0D, Unk0E, Unk0F, Unk10, Function1087dc0, unk00, Function10c92d0, owner, unk38, object, unk18: GUESS(low); offsets and sizes are from the listing
 // Bases left out: bhkSimpleShapePhantom (bhkShapePhantom)
 #pragma once
 
@@ -40,7 +40,9 @@ class bhkSimpleShapePhantom
 public:
     void Function1087dc0(void* a_info);  // callee at 0x1087dc0
 
-    std::uint8_t unk00[0x30];  // 00
+    std::uint8_t unk00[0x10];  // 00
+    void*        object;       // 10
+    std::uint8_t unk18[0x18];  // 18
 };
 
 class bhkCollisionBox : public bhkSimpleShapePhantom

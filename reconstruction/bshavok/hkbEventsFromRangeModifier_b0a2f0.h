@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkbEventRangeDataArray, hkbEventsFromRangeModifier: EXE_RTTI STANDIN; only what these functions need is declared
 // hkStringPtr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what these functions need is declared
-// text, hkbEventRangeData, upperBound, unk04, eventData, IsValid, unk10, lowerBound, eventRanges: GUESS(low); offsets and sizes are from the listing
+// text, hkbEventRangeData, upperBound, unk04, eventData, IsValid, unk10, lowerBound, eventRanges, g_firstRangeText, g_rangeOrderText: GUESS(low); offsets and sizes are from the listing
 // Bases left out: hkbEventsFromRangeModifier (hkbModifier, hkbNode, hkbBindable)
 #pragma once
 
@@ -11,6 +11,10 @@
 #include <cstdint>
 
 #include "hkpCdBody_b3fce0.h"
+
+// Texts of the game, referred to and not repeated here.
+extern const char g_firstRangeText[];  // data at 0x19e4660
+extern const char g_rangeOrderText[];  // data at 0x19e46b0
 
 class hkStringPtr
 {

@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // hkStatisticsCollector, hkArrayStreamWriter: EXE_RTTI STANDIN; only what these functions need is declared
-// Unk01, Unk02, Unk03, Unk04, AddChunk, unk10, countBorrowed, GetAllocatedSize, CalcContentStatistics, array: GUESS(low); offsets and sizes are from the listing
+// Unk01, Unk02, Unk03, Unk04, AddChunk, unk10, countBorrowed, GetAllocatedSize, CalcContentStatistics, array, g_elementsName: GUESS(low); offsets and sizes are from the listing
 // hkClass: GUESS(low) STANDIN; only what these functions need is declared
 // Bases left out: hkArrayStreamWriter (hkStreamWriter)
 #pragma once
@@ -11,6 +11,9 @@
 #include <cstdint>
 
 #include "hkpCdBody_b3fce0.h"
+
+// Texts of the game, referred to and not repeated here.
+extern const char g_elementsName[];  // data at 0x19bb300
 
 class hkClass;
 

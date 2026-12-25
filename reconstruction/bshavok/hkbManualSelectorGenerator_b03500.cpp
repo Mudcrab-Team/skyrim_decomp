@@ -12,9 +12,9 @@ void hkbManualSelectorGenerator::Update(const hkbContext& a_context)
 {
     const std::int32_t oldIndex = currentGeneratorIndex;
     currentGeneratorIndex = GetSelectedIndex();
-    AddTimerCommand("TtMSG::requestUpdateActiveNodes");
+    AddTimerCommand(g_updateTimerName);
     if (oldIndex != currentGeneratorIndex && generators._data[oldIndex] != generators._data[currentGeneratorIndex]) {
         a_context.character->behavior->RequestUpdate();
     }
-    AddTimerCommand("Et");
+    AddTimerCommand(g_timerEnd);
 }

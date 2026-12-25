@@ -5,7 +5,7 @@
 // hkbCharacterSetup::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkRefPtr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what these functions need is declared
 // hkbCharacterSetup::mirroredSkeleton: CRASHLOGGER_PDB(59818@2026.10.24)
-// SetBonePairMap, SetAllBoneInvariants, unk10, MirroredSkeletonInfo, mirrorAxis, bonePairMap, CharacterData, unk00, mirroredSkeletonInfo, SetAndTakeReference, object, GetMirroredSkeleton, skeleton, unk28: GUESS(low); offsets and sizes are from the listing
+// SetBonePairMap, SetAllBoneInvariants, unk10, MirroredSkeletonInfo, mirrorAxis, bonePairMap, CharacterData, unk00, mirroredSkeletonInfo, SetAndTakeReference, object, GetMirroredSkeleton, skeleton, unk28, pairs, parentIndices, numBones, rotations, annotationTable, annotationCount, annotationMask, unk48: GUESS(low); offsets and sizes are from the listing
 #pragma once
 
 #include <cstddef>
@@ -23,7 +23,15 @@ public:
     void SetBonePairMap(const std::int16_t* a_pairs, std::int32_t a_numPairs);      // callee at 0xbfc6e0
     void SetAllBoneInvariants(const hkVector4& a_axis, float a_tolerance);  // callee at 0xbfc170
 
-    std::uint8_t unk10[0x40];  // 10
+    std::int16_t*      pairs;            // 10
+    const hkaSkeleton* skeleton;         // 18
+    void*              parentIndices;    // 20
+    std::int32_t       numBones;         // 28
+    void*              rotations;        // 30
+    void*              annotationTable;  // 38
+    std::int32_t       annotationCount;  // 40
+    std::int32_t       annotationMask;   // 44
+    std::uint8_t       unk48[0x8];       // 48
 };
 
 class MirroredSkeletonInfo : public hkReferencedObject

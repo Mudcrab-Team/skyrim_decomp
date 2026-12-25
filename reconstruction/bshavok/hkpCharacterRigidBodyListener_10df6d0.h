@@ -4,7 +4,7 @@
 // hkpWorld, hkpCharacterRigidBody, hkpCharacterRigidBodyListener: EXE_RTTI STANDIN; only what these functions need is declared
 // hkpWorld::criticalOperationsLockCount, hkpWorld::blockExecutingPendingOperations, hkpWorld::pendingOperationQueueCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkpWorld::pendingOperations: CRASHLOGGER_PDB(59818@2026.10.24)
-// UnlockCriticalOperations, ExecutePendingBodyOperations, ExecutePendingOperations, unk010, pendingBodyOperations, unk0FC, unk101, CharacterCallback, DiscardVerticalPoints, UnweldContactPoints: GUESS(low); offsets and sizes are from the listing
+// UnlockCriticalOperations, ExecutePendingBodyOperations, ExecutePendingOperations, unk010, pendingBodyOperations, unk0FC, unk101, CharacterCallback, DiscardVerticalPoints, UnweldContactPoints, g_callbackTimerName, g_timerEnd: GUESS(low); offsets and sizes are from the listing
 // Bases left out: hkpCharacterRigidBodyListener (hkReferencedObject)
 #pragma once
 
@@ -12,6 +12,10 @@
 #include <cstdint>
 
 #include "TimerCommand_b03500.h"
+
+// Texts of the game, referred to and not repeated here.
+extern const char g_callbackTimerName[];  // data at 0x1a96be8
+extern const char g_timerEnd[];           // data at 0x19c09c0
 
 class hkpWorld : public hkReferencedObject
 {

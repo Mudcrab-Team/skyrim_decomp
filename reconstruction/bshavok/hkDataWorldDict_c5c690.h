@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // hkDataWorldDict: EXE_RTTI STANDIN; only what these functions need is declared
-// Find, Insert, unk00, DuplicateString, DictContext, GetName, FindType, names, DictClass, Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, Unk07, GetMemberIndex, RemoveMember, AddMember, impl, Functionc5c690, context: GUESS(low); offsets and sizes are from the listing
+// Find, Insert, unk00, DuplicateString, DictContext, GetName, FindType, names, DictClass, Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, Unk07, GetMemberIndex, RemoveMember, AddMember, impl, Functionc5c690, context, table, count, mask, unk10: GUESS(low); offsets and sizes are from the listing
 // PointerMap, ClassHandle: GUESS(low) STANDIN; only what these functions need is declared
 // Bases left out: hkDataWorldDict (hkDataWorld)
 #pragma once
@@ -18,7 +18,10 @@ public:
     const char* Find(const char* a_key, const char* a_default) const;  // callee at 0xab5ab0
     void        Insert(const char* a_key, const char* a_value);        // callee at 0xab5b10
 
-    std::uint8_t unk00[0x18];  // 00
+    void*        table;       // 00
+    std::int32_t count;       // 08
+    std::int32_t mask;        // 0C
+    std::uint8_t unk10[0x8];  // 10
 };
 
 const char* DuplicateString(const char* a_text);  // callee at 0xaa5e80
