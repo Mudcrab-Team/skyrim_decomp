@@ -17,8 +17,8 @@
 // g_setting20b51c0, g_setting20b51d8, g_setting20b51f0, g_setting20b5208, g_setting20b5220, g_setting20b5230: GUESS(low)
 // kText_1905b98, kText_19063d8, kText_1906408, kText_1906420, kText_1906430, kText_1906448, kText_1906460, kText_1906478, kText_1906490, kText_19064a8, kText_19064b8, kText_19064d0, kText_19064e8, kText_1906500: GUESS(low)
 // kText_1906518, kText_1906528, kText_1906538, kText_1906548, kText_1906558, kText_1906570, kText_1906588, kText_1906598: GUESS(low)
-// priority, maker: GUESS(low)
 // index: GUESS(low) STANDIN; placeholder names
+// BSFixedString, data: from bscore/BSFixedString.h; AddUninitialized, Allocate, BSTArray, BSTArrayAllocatorFunctor, BSTArrayHeapAllocator, QAllocSize, QBuffer: from bscore/BSTArray_3aa130.h; BSThread: from bscore/BSThread_ce3fa0.h; Allocate, Instance, MemoryManager: from bscore/MemoryManager.h; Setting, data, u: from bsmain/SettingT.h, labelled there
 #pragma once
 
 #include <cstddef>
@@ -145,10 +145,7 @@ public:
         BSEventFlag   workDone;  // 60
         std::uint32_t unk68;  // 68; the constructor does not set it
         std::uint32_t unk6C;  // 6C
-        // The thread and its owner share two flags without a lock. The owner (0x60e7f0) sets bShutDown and then waits in a loop
-        // until bRunning is false; the thread (0x60f1e0) sets bRunning, works until it sees bShutDown and clears bRunning when it
-        // ends. So both are volatile; the two functions read them (movzx, test) in a way that only a volatile bool gives.
-        // The thread sets and clears bProcessing around its work.
+        // volatile: flags that the thread and its owner share without a lock; each side waits for what the other one sets.
         volatile bool bShutDown;    // 70
         bool          bProcessing;  // 71
         volatile bool bRunning;     // 72
@@ -168,7 +165,8 @@ void Function60d700(void*);  // 0x60d700, not compared here
 void Function60d710(void*);  // 0x60d710, not compared here
 void Function60d720(void*);  // 0x60d720, not compared here
 
-// A handle that owns one job list. The merged declaration of this constructor declares the mask as a flag.
+// A handle that owns one job list. The merged JobList_e8640 declares the second parameter of this constructor as a flag, while
+// kFrameJobs is a mask.
 class JobList_60d740
 {
 public:
@@ -203,8 +201,7 @@ public:
 };
 static_assert(sizeof(JobListWithEvent) == 0x18, "JobListWithEvent size");
 
-// Makes a job list with all steps of a table.
-// NOTE: original: the function never reads its object; the caller passes the address of an empty local one.
+// Makes a job list with all steps of a table. The class has no data of its own.
 class JobListMaker
 {
 public:

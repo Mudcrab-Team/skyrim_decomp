@@ -4,7 +4,6 @@
 // CombatMathUtilities, CheckIntersection, CalculateSupport, Shape, Capsule, Cone, SweptShape: SYMBOLS(fo4-pdb)
 // Sphere, Center, fRadius, QCenter, QRadius: GUESS(low) STANDIN; third shape next to Capsule and Cone, a point with a radius
 // Adapted bodies: CalculateSupport for Capsule, Cone and two shapes, from the merged skyrim/ai/SweptShape_56b580.cpp (this project, MIT)
-// a_center, a_radius: GUESS(low)
 #pragma once
 
 #include "SweptShape_56b580.h"
@@ -14,8 +13,6 @@ namespace CombatMathUtilities
 class Sphere : public Shape
 {
 public:
-    Sphere(const NiPoint3& a_center, float a_radius) : Shape(g_sphereType32049a0), Center(a_center), fRadius(a_radius) {}
-
     const NiPoint3& QCenter() const { return Center; }
     float QRadius() const { return fRadius; }
 

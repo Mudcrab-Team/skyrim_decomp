@@ -1,11 +1,11 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; declarations of skyrim/interface/Console_909ad0.h and skyrim/interface/UISaveLoadManager_990820.h, labelled there, of whose CommonLibSSE-NG declarations no text stands in this file).
+// Source exposure: mixed (the pinned image listing and its run-time type information; declarations of skyrim/interface/Console_909ad0.h, skyrim/interface/IMenu.h and skyrim/interface/UISaveLoadManager_990820.h, labelled there, of whose CommonLibSSE-NG declarations no text stands in this file).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original reconstruction from the pinned image listing.
-// Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x958690 MainMenu::Accept
 // CI hash: 0x958690 ?Accept@MainMenu@@UEAAXPEAVCallbackProcessor@@@Z
-// CallbackProcessor, FxDelegateArgs, MessageBoxMenu, PlayMenuSound, Process: from skyrim/interface/Console_909ad0.h, labelled there
-// CallbackProcessor, FxDelegateArgs, RegisterCallbacks, g_uiSaveLoadManager31e0140: from skyrim/interface/UISaveLoadManager_990820.h, labelled there
+// IMenu, Accept: from skyrim/interface/IMenu.h, labelled there
+// CallbackProcessor, MessageBoxMenu, PlayMenuSound, Process: from skyrim/interface/Console_909ad0.h, labelled there
+// RegisterCallbacks, g_uiSaveLoadManager31e0140: from skyrim/interface/UISaveLoadManager_990820.h, labelled there
 // a_processor, a_params: GUESS(low)
 // Adapted bodies: none.
 #include "MainMenu_958690.h"

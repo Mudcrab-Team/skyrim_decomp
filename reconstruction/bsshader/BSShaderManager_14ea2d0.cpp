@@ -1,40 +1,31 @@
-// Source exposure: mixed (community, CrashLogger PDB and RTTI names; sibling source; the pinned image listing; declarations of bsshader/BSBatchRenderer_15606b0.h, bsshader/BSLightingShaderProperty_1519140.h, bsshader/BSShaderAccumulator_151dea0.h, bsshader/FreeFunction_15308a0.h, bscore/BSTreeNode_14e98d0.h, gamebryo/nimain/BSFadeNode_14e5990.h, gamebryo/nimain/BSLeafAnimNode_14e8a90.h, gamebryo/nimain/NiPointer.h, gamebryo/nimain/NiRefObject.h, gamebryo/nimain/Owner15187c0.h, gamebryo/nimain/Owner151d6e0.h, gamebryo/nimain/Owner1529900.h, gamebryo/nimain/Owner152d3c0.h, gamebryo/nimain/Owner15537b0.h, gamebryo/nimain/Owner1570910.h, unmapped/support/Obj1530940.h, bscore/AutoMemContext.h, bscore/MemoryManager.h, unmapped/support/FreeFunction_125c000.h, unmapped/support/Registry1562410.h, labelled there).
+// Source exposure: mixed (the pinned image listing and its run-time type information; through the header, CrashLogger PDB names, community declarations, sibling sources and 2013 linker map names; and what is labelled there in bscore/AutoMemContext.h, bsshader/BSBatchRenderer_15606b0.h, unmapped/support/FreeFunction_14ecf20.h and the headers that the header includes, among it Fallout 4 (FO4) PDB names).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140070000_f_o2.cpp:116 (similar body: NiRefObject::IncRefCount)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140e70000_0_o2.cpp:415 (similar body: NiPointer::~NiPointer)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140840000_c_o2.cpp:41 (similar body: NiPointer::operator=)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140410000_5_o2.cpp:104 (similar body: NiRefObject::DecRefCount)
 // Adapted bodies: none.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x14ea2d0 BSShaderManager::Initialize
 // CI hash: 0x14ea2d0 ?Initialize@BSShaderManager@@SAXXZ
-// NiRefObject, NiObject, NiPointer, NiTexture, NiStream, NiBoneMatrixSetterI, DeleteThis: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// IncRefCount, DecRefCount, ~NiPointer, operator=: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// BSShader, BSBloodSplatterShader, BSDistantTreeShader, BSGrassShader, BSParticleShader, BSSkyShader, BSEffectShader: RTTI
-// BSLightingShader, BSUtilityShader, BSWaterShader, BSReloadShaderI, BSShaderAccumulator, BSFadeNode, BSTreeNode: RTTI
-// BSShaderManager, Initialize, GetTexture, InitINISettings, TESImagespaceManager, ImageSpaceEffect: CRASHLOGGER_PDB(59818@2026.10.24)
-// Setting, bFXAAEnabled, bShadowsOnGrass, iNumFocusShadow, fShadowDistance, uShadowFilterType: GUESS(low)
-// fLeafAnimDampenDistStart, fLeafAnimDampenDistEnd, Singleton1530c50, Obj1530940, BSShaderResourceManager, Entry33d3e80: GUESS(low)
-// Function14e6ec0, Function15769d0, Function14ec060, g_nextEntry_14ecf20, g_array33d3e80, g_float34869b0: GUESS(low)
-// g_float20d8ffc, kText_1b30700, kText_1b30768, kText_1b30788, kText_1b307a0, kText_1b307b8, kText_1b307d0: GUESS(low)
-// kText_1b307e8, kText_1b2ea38, kText_1b2f7d0, kText_1b30800, kText_1b30828, kText_1b30858, kText_1b30880: GUESS(low)
-// kText_1b308a8, kText_1b308d0, kText_1b308f8, kText_1b30918, kText_1b30930, kText_1b2f4f0, kText_1842720: GUESS(low)
-// kText_1842750, kText_1842780, kText_18427b0, kRenderContext, kImageSpaceContext, kPathLength, kFxaaEffect: GUESS(low)
-// kReservedEntries, kMaxBatchCount, a_size, a_target, a_path, texture, renderData: GUESS(low)
+// kRenderContext, kImageSpaceContext, kPathLength, kSwitchedEffect, kReservedEntries, kMaxBatchCount: GUESS(low)
+// LoadTexture, InitModeFunctions, a_target, a_path, a_size, texture, renderData, context, imagespaceContext, path, stream, i: GUESS(low)
+// AutoMemContext: from bscore/AutoMemContext.h; Allocate, Instance, MemoryManager: from bscore/MemoryManager.h; BSBatchRenderer, InitSDM: from bsshader/BSBatchRenderer_15606b0.h; UpdateVolumetricLightingRenderData, VolumetricLightingRenderData: from bsshader/FreeFunction_15308a0.h; g_nextEntry_14ecf20: from unmapped/support/FreeFunction_14ecf20.h; Registry1562410, g_registry1562410: from unmapped/support/Registry1562410.h, labelled there
 #include "BSShaderManager_14ea2d0.h"
+
+#include "bscore/AutoMemContext.h"
+#include "bsshader/BSBatchRenderer_15606b0.h"
+#include "unmapped/support/FreeFunction_14ecf20.h"
 
 namespace
 {
     constexpr std::uint32_t kRenderContext = 0x1A;      // memory context of the whole start-up
     constexpr std::uint32_t kImageSpaceContext = 0x21;  // memory context of the image space manager
     constexpr std::size_t kPathLength = 0x104;          // the longest Windows path
-    constexpr std::uint32_t kFxaaEffect = 2;            // the effect the FXAA setting switches
+    constexpr std::uint32_t kSwitchedEffect = 2;        // the effect that a setting switches
     constexpr std::uint32_t kReservedEntries = 4;
     constexpr unsigned int kMaxBatchCount = 0x63;
 }
 
 // 0x14ea2d0 operator new[]: inlined into BSShaderManager::Initialize
+// The engine's array allocator: the accumulators come from the game heap.
 inline void* operator new[](std::size_t a_size)
 {
     return MemoryManager::Instance().Allocate(a_size, 0, false);
@@ -49,7 +40,8 @@ inline void LoadTexture(NiPointer<NiTexture>& a_target, const char* a_path)
 }
 
 // 0x14ea2d0 InitModeFunctions: inlined into BSShaderManager::Initialize
-// NOTE: original sets every mode to the default function first and then sets modes again by group.
+// NOTE: original names each of the thirty modes in a call of its own, all with the same function, and then sets modes
+// again by group.
 inline void InitModeFunctions()
 {
     BSShaderAccumulator::SetModeFunctions(0, &BSShaderAccumulator::FinishAccumulatingAppendLitPasses, nullptr);
@@ -119,7 +111,7 @@ inline void InitModeFunctions()
     BSShaderAccumulator::defaultFinish = &BSShaderAccumulator::sub;
 }
 
-// Builds the shaders, the render modes, the accumulators and the noise textures.
+// Builds the shaders, the render modes and the accumulators, and loads four textures.
 void BSShaderManager::Initialize()
 {
     AutoMemContext context(kRenderContext);
@@ -179,11 +171,11 @@ void BSShaderManager::Initialize()
         NiStream::RegisterLoader(kText_1b30930, &Owner1570910::Function1570910);
         NiStream::RegisterLoader(kText_1b2f4f0, &BSLeafAnimNode::Create14e8a90);
 
-        g_imagespaceManager->effects[kFxaaEffect]->active = bFXAAEnabled.data.b;
-        g_shadowsOnGrass = bShadowsOnGrass.data.b;
+        g_imagespaceManager->effects[kSwitchedEffect]->active = g_setting20d6a88.data.b;
+        g_flag20d6812 = g_setting20d6a70.data.b;
         VolumetricLightingRenderData renderData;
         g_volumetricLightingData.Function1530940(UpdateVolumetricLightingRenderData(&renderData));
-        g_numFocusShadow = iNumFocusShadow.data.u;
+        g_count20d6814 = g_setting20d9060.data.u;
         ReserveElements(g_array33d3e80, kReservedEntries);
         initialized = true;
     }
@@ -200,18 +192,18 @@ void BSShaderManager::Initialize()
     }
     g_nextEntry_14ecf20 = 0;
 
-    g_shadowDistance = fShadowDistance.data.f;
-    g_shadowDistanceSquared = g_shadowDistance * g_shadowDistance;
+    g_float34869a8 = g_setting20d9450.data.f;
+    g_float34869ac = g_float34869a8 * g_float34869a8;
     g_float34869b0 = 1.0f;
     g_float20d8ffc = 1.0f;
-    g_shadowFilter0 = uShadowFilterType.data.u;
-    g_shadowFilter1 = uShadowFilterType.data.u;
-    g_leafDampenStart = fLeafAnimDampenDistStart.data.f;
-    g_leafDampenEnd = fLeafAnimDampenDistEnd.data.f;
+    g_value20d6840 = g_setting20d6b60.data.u;
+    g_value20d6844 = g_setting20d6b60.data.u;
+    g_float20d6950 = g_setting20d67a8.data.f;
+    g_float20d6954 = g_setting20d67c0.data.f;
     g_callback331f118 = &Function14ec060;
 
-    LoadTexture(g_noiseTexture, kText_1842720);
-    LoadTexture(g_diffuseTexture, kText_1842750);
-    LoadTexture(g_normalTexture, kText_1842780);
-    LoadTexture(g_normalDetailTexture, kText_18427b0);
+    LoadTexture(g_texture33363a0, kText_1842720);
+    LoadTexture(g_texture33363a8, kText_1842750);
+    LoadTexture(g_texture33363b0, kText_1842780);
+    LoadTexture(g_texture33363b8, kText_18427b0);
 }

@@ -8,6 +8,7 @@
 // CI hash: 0x60ef30 ?Function60ef30@JobListMaker@@QEAAPEAVJobListWithEvent@@PEBUJobStep@@PEBDEI@Z
 // priority, maker: GUESS(low)
 // Adapted bodies: none.
+// AutoMemContext: from bscore/AutoMemContext.h; BSFixedString: from bscore/BSFixedString.h; Setting, data, u: from bsmain/SettingT.h; Function6e4b30: from unmapped/support/FreeFunction_6e4b30.h; Functionec1e10: from unmapped/support/FreeFunction_ec1e10.h, labelled there
 #include "FreeFunction_60d740.h"
 
 #include "../bscore/AutoMemContext.h"
