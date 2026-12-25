@@ -1,13 +1,13 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB size; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESObjectREFR, TESForm, TESBoundObject, MagicItem, MagicItem::GetAVEffect, EnchantmentItem, EffectSetting, ExtraDataList, NiAVObject, TESObjectREFR::Get3D2, TESObjectREFR::extraList: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectREFR, TESForm, TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType, TESBoundObject, MagicItem, MagicItem::GetAVEffect, EnchantmentItem, EffectSetting, ExtraDataList, NiAVObject, TESObjectREFR::Get3D2, TESObjectREFR::extraList: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESForm::GetEnchantment: STANDIN COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // TESObjectREFR::objectReference: STANDIN GUESS(low)
 // TESObjectREFR size and the function boundary: CRASHLOGGER_PDB(59818@2026.10.24)
 // MagicItem::GetCastingType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ExtraDataList::GetCharge: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
-// TESObjectREFR::Function2f6180, TESObjectREFR::Function2f7420, Slot01 to Slot6F, MagicItem::Slot01 to Slot54, EffectVisual, EffectVisualHolder, EffectSetting::visualHolder, EffectSetting::visual, EffectVisualHolder::visual, formPad, refPad, effectPad, holderPad: GUESS(low)
+// TESObjectREFR::Function2f6180, TESObjectREFR::Function2f7420, Slot01 to Slot6F, MagicItem::Slot01 to Slot54, EffectVisual, EffectVisualHolder, EffectSetting::visualHolder, EffectSetting::visual, EffectVisualHolder::visual, unk1B, refPad, effectPad, holderPad: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -28,7 +28,18 @@ public:
     virtual ~TESForm();
     EnchantmentItem* GetEnchantment(ExtraDataList* extraList);
 
-    std::uint8_t formPad[0x18];
+    // 08
+    void* sourceFiles;
+    // 10
+    std::uint32_t formFlags;
+    // 14
+    std::uint32_t formID;
+    // 18
+    std::uint16_t inGameFormFlags;
+    // 1A
+    std::uint8_t formType;
+    // 1B
+    std::uint8_t unk1B[0x5];
 };
 
 class TESBoundObject : public TESForm

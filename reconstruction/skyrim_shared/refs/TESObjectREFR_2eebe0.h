@@ -5,7 +5,7 @@
 // BSFixedString::HasValue: STANDIN COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // TESObjectREFR::objectReference: STANDIN GUESS(low)
 // TESObjectREFR size and the function boundary: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESObjectREFR::Function2eebe0, TESObjectREFR::GetModelBase300440, ExtraDataList::GetModel16fbd0, ModelSource2eebe0, ModelSource2eebe0::Find1df590, ModelSource2eebe0::GetModel1df8d0, kNPC, formPad, formPad2, refPad, refPad2, modelPad, racePad, npcPad, data, source, base, modelBase, sex: GUESS(low)
+// TESObjectREFR::Function2eebe0, TESObjectREFR::GetModelBase300440, ExtraDataList::GetModel16fbd0, ModelSource2eebe0, ModelSource2eebe0::Find1df590, ModelSource2eebe0::GetModel1df8d0, TESNPC::GetSkeletonModel, kNPC, formPad, formPad2, refPad, refPad2, modelPad, racePad, npcPad, data, source, base, modelBase, sex: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -68,6 +68,20 @@ class TESNPC : public TESBoundObject
 {
 public:
     int IsFemale();
+
+    // The skeleton model of the actor base's race for its sex, the first one when that has no path; null without a race.
+    TESModel* GetSkeletonModel()
+    {
+        TESRace* const r = race;
+        if (r) {
+            TESModel* skeleton = &r->skeletonModels[IsFemale()];
+            if (!skeleton->model.HasValue()) {
+                skeleton = &r->skeletonModels[0];
+            }
+            return skeleton;
+        }
+        return nullptr;
+    }
 
     std::uint8_t npcPad[0x138];
     // 158

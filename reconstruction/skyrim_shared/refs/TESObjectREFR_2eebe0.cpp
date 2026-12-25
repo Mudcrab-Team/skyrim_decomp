@@ -18,16 +18,7 @@ TESModel* TESObjectREFR::Function2eebe0()
         if (base->formType != TESForm::kNPC) {
             model = dynamic_cast<TESModel*>(base);
         } else {
-            TESNPC* const npc = static_cast<TESNPC*>(base);
-            TESRace* const race = npc->race;
-            if (race) {
-                model = &race->skeletonModels[npc->IsFemale()];
-                if (!model->model.HasValue()) {
-                    model = &race->skeletonModels[0];
-                }
-            } else {
-                model = nullptr;
-            }
+            model = static_cast<TESNPC*>(base)->GetSkeletonModel();
         }
     }
     if (!model) {

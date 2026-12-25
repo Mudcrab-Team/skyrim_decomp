@@ -14,13 +14,11 @@ bool TESObjectREFR::Function2e50d0(TESObjectREFR* a_ref, TESObjectREFR* a_other)
         return false;
     }
     switch (a_ref->objectReference->formType) {
-    case kFormType22: {
-        TESBoundObject* object22 = a_ref->objectReference;
-        if (!(object22 && object22->Unk_42()) && !a_ref->Function2f9fe0()) {
+    case kFormType22:
+        if (!a_ref->BaseUnk42() && !a_ref->Function2f9fe0()) {
             return false;
         }
         break;
-    }
     case kFormType26:
     case kFormType27:
         return false;

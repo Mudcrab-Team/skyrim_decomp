@@ -2,7 +2,7 @@
 // Code origin: original, from the pinned image listing; declarations as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESObjectREFR, TESBoundObject, ExtraDataList, formFlags, formID, formType, extraList, kDeleted, kTemporary: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Function2e50d0, Function2f9fe0, Function3023a0, Function1680a0, Function1682c0, Function168590, Unk_00 to Unk_42, object22, kFormType22, kFormType26, kFormType27, gap*, objectReference: STANDIN GUESS(low)
+// Function2e50d0, Function2f9fe0, Function3023a0, Function1680a0, Function1682c0, Function168590, Unk_00 to Unk_42, BaseUnk42, kFormType22, kFormType26, kFormType27, gap*, objectReference: STANDIN GUESS(low)
 // BaseExtraList, BaseExtraList::_data, BaseExtraList::_presence, BSReadWriteLock, BSReadWriteLock::_writerThread, BSReadWriteLock::_lock, ExtraDataList::_extraData, ExtraDataList::_lock, BSExtraData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
@@ -126,6 +126,13 @@ public:
     static constexpr std::uint8_t  kFormType27 = 0x27;
 
     static bool Function2e50d0(TESObjectREFR* a_ref, TESObjectREFR* a_other);
+
+    // Whether the reference has a base object that answers its slot-42 query.
+    bool BaseUnk42() const
+    {
+        TESBoundObject* base = objectReference;
+        return base && base->Unk_42();
+    }
 
     std::int32_t Function2f9fe0();
     bool         Function3023a0();

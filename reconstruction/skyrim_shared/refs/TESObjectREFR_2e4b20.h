@@ -2,7 +2,7 @@
 // Code origin: original stand-in declarations for this unit; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESForm, TESObjectREFR, TESObjectCELL, TESWorldSpace: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESForm::SetAltered, TESObjectREFR::GetSaveParentCell, TESObjectCELL::cellFlags, TESObjectCELL::IsInteriorCell, TESObjectCELL::worldSpace: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType, TESForm::SetAltered, TESObjectREFR::GetSaveParentCell, TESObjectCELL::cellFlags, TESObjectCELL::IsInteriorCell, TESObjectCELL::worldSpace: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::SetRefPersists: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESObjectREFR::SetRefPersists: SYMBOLS(fo4-pdb)
 // TESForm::SetPersistentFlag1e6450, TESObjectCELL::IsAttached2bb140, TESObjectCELL::GetWorldSpaceOrNull, TESWorldSpace::AddPersistentRef3106f0, TESWorldSpace::RemovePersistentRef310800, kInterior, SlotNN, unk*: GUESS(low)
@@ -81,7 +81,17 @@ public:
     void SetPersistentFlag1e6450(bool persistent);
 
     // 08
-    std::uint8_t unk08[0x18];
+    void* sourceFiles;
+    // 10
+    std::uint32_t formFlags;
+    // 14
+    std::uint32_t formID;
+    // 18
+    std::uint16_t inGameFormFlags;
+    // 1A
+    std::uint8_t formType;
+    // 1B
+    std::uint8_t unk1B[0x5];
 };
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
