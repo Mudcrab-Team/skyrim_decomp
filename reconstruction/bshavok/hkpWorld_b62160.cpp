@@ -7,7 +7,7 @@
 // Adapted bodies: none
 #include "hkpWorld_b62160.h"
 
-// An active island that is still small enough together with what is to be added. It is marked as sparse.
+// An island with the active mark that is still small enough together with what is to be added. It is marked as sparse.
 hkpSimulationIsland* hkpWorld::FindIslandToMerge(const hkArray<hkpSimulationIsland*>& a_islands, std::int32_t a_size, const hkpSimulationIsland* a_exclude) const
 {
     if (a_size < minDesiredIslandSize && wantOldStyleIslands) {
@@ -16,10 +16,10 @@ hkpSimulationIsland* hkpWorld::FindIslandToMerge(const hkArray<hkpSimulationIsla
             if (a_exclude != island) {
                 const std::int32_t numEntities = island->numEntities;
                 const std::int32_t numConstraints = island->numConstraints;
-                if (island->activeRequested) {
+                if (island->activeMark) {
                     const std::int32_t larger = numEntities > numConstraints ? numEntities : numConstraints;
                     if (larger + a_size < minDesiredIslandSize) {
-                        island->sparse = 1;
+                        island->isSparse = 1;
                         return island;
                     }
                 }

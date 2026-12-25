@@ -12,8 +12,8 @@ void bhkSerializable::SetReferencedObject(hkReferencedObject* a_object)
 {
     if (a_object != referencedObject) {
         if (referencedObject) {
-            World* world = GetWorld();
-            if (world && world->lock) {
+            ahkpWorld* world = GetWorld();
+            if (world && world->userData) {
                 RemoveFromCurrentWorld();
             }
         }

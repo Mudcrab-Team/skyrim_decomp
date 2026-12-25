@@ -7,20 +7,20 @@
 // Adapted bodies: none
 #include "hkbCharacter_bbc7c0.h"
 
-// Lets go of the object that the state of this generator holds.
+// Lets go of the animation in the binding that this generator uses.
 void hkbCharacter::Functionbbc7c0(const hkbGenerator* a_generator)
 {
-    GeneratorTable*    currentTable = GetTable();
-    const std::int16_t index = a_generator->index;
-    if (currentTable && index >= 0 && index < currentTable->entries._size) {
-        GeneratorEntry* entry = currentTable->entries._data[index];
+    hkbAnimationBindingSet* currentSet = GetAnimationBindingSet();
+    const std::int16_t      index = a_generator->index;
+    if (currentSet && index >= 0 && index < currentSet->bindings._size) {
+        hkbAnimationBindingWithTriggers* entry = currentSet->bindings._data[index];
         if (entry) {
-            GeneratorState* state = entry->state;
-            if (state) {
-                if (state->unk18) {
-                    state->unk18->RemoveReference();
+            hkaAnimationBinding* binding = entry->binding;
+            if (binding) {
+                if (binding->animation) {
+                    binding->animation->RemoveReference();
                 }
-                state->unk18 = nullptr;
+                binding->animation = nullptr;
             }
         }
     }

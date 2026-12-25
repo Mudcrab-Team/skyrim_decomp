@@ -11,11 +11,7 @@
 void bhkCharacterProxy::LinkObject(NiStream& a_stream)
 {
     bhkShapePhantom* phantom = a_stream.GetObjectFromLinkID();
-    ProxyCinfo*      cinfo;
-    {
-        bool isNew;
-        cinfo = static_cast<ProxyCinfo*>(GetCinfo(isNew));
-    }
+    ProxyCinfo*      cinfo = GetProxyCinfo();
     if (phantom) {
         cinfo->phantom = phantom->object;
     }

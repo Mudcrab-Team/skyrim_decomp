@@ -10,9 +10,9 @@
 // Marks the island of bodies to be woken later.
 void hkpWorld::RequestIslandActivation(hkpSimulationIsland* a_island)
 {
-    if (!a_island->activeRequested && a_island->active) {
-        a_island->unkBits = 1;
+    if (!a_island->activeMark && a_island->isInActiveIslandsArray) {
+        a_island->tryToIncreaseIslandSizeMark = 1;
     }
-    a_island->activeRequested = 1;
+    a_island->activeMark = 1;
     PutIslandOnDirtyList(a_island);
 }

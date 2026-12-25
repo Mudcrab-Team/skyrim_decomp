@@ -101,4 +101,11 @@ class bhkCharacterProxy : public bhkSerializable
 {
 public:
     void LinkObject(NiStream& a_stream);
+
+    // What this proxy is made of, whether it is new or not.
+    ProxyCinfo* GetProxyCinfo() const
+    {
+        bool isNew;
+        return static_cast<ProxyCinfo*>(GetCinfo(isNew));
+    }
 };

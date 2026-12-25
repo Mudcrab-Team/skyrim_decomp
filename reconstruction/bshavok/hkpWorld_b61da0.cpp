@@ -10,6 +10,6 @@
 // Marks the island of bodies to be put to rest later.
 void hkpWorld::RequestIslandDeactivation(hkpSimulationIsland* a_island)
 {
-    a_island->activeRequested = 0;
+    a_island->activeMark = 0;
     PutIslandOnDirtyList(a_island);
 }

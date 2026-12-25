@@ -7,15 +7,15 @@
 // Adapted bodies: none
 #include "bhkConvexVerticesShape_10ae7f0.h"
 
-// Writes the data that the shape is made of. The result is the number of bytes.
+// Reads the data that the shape is made of. The result is the number of bytes.
 std::uint32_t bhkConvexVerticesShape::Function10ae7f0(NiStream& a_stream) const
 {
-    const std::uint32_t start = a_stream.output->GetPosition();
+    const std::uint32_t start = a_stream.input->GetPosition();
     bool                isNew;
-    const ShapeCinfo*   cinfo = GetCinfo(isNew);
-    WriteToStream(a_stream, cinfo->material);
-    WriteToStream(a_stream, cinfo->radius);
-    SaveArray(a_stream, cinfo->vertices);
-    SaveArray(a_stream, cinfo->planes);
-    return a_stream.output->GetPosition() - start;
+    ShapeCinfo*         cinfo = GetCinfo(isNew);
+    ReadFromStream(a_stream, cinfo->material);
+    ReadFromStream(a_stream, cinfo->radius);
+    LoadArray(a_stream, cinfo->vertices);
+    LoadArray(a_stream, cinfo->planes);
+    return a_stream.input->GetPosition() - start;
 }

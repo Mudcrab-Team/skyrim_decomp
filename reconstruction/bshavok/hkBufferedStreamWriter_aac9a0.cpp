@@ -7,7 +7,7 @@
 // Adapted bodies: none
 #include "hkBufferedStreamWriter_aac9a0.h"
 
-// The members and bases give back what they hold.
+// Gives back what it holds.
 hkBufferedStreamWriter::~hkBufferedStreamWriter()
 {
     FlushBuffer();

@@ -156,4 +156,11 @@ public:
     virtual void Unk2E();
     virtual ShapeCinfo* GetCinfo(bool& a_isNew) const;
     void CopyMembers(NiObject* a_clone, NiCloningProcess& a_cloning);
+
+    // What this shape is made of, whether it is new or not.
+    ShapeCinfo* GetOwnCinfo() const
+    {
+        bool isNew;
+        return GetCinfo(isNew);
+    }
 };

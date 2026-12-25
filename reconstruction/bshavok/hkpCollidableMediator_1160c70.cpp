@@ -17,7 +17,7 @@ hkpCollidableMediator::hkpCollidableMediator(const hkArray<WorldCollidable*>& a_
             if (collidable->numUsed > collidable->numOwned) {
                 if (collidable->type == 1) {
                     hkpEntity* entity = GetOwner<hkpEntity>(collidable);
-                    CollideEntities(a_world->simulation, &entity, 1);
+                    CollideEntities(a_world->collisionInput, &entity, 1);
                 } else {
                     hkpPhantom* phantom = GetOwner<hkpPhantom>(collidable);
                     hkAabb      box;

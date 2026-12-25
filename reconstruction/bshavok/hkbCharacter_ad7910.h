@@ -15,7 +15,7 @@
 inline float Length3(const __m128& a_vector)
 {
     const __m128 squares = _mm_mul_ps(a_vector, a_vector);  // multiplies all lanes at once
-    const __m128 sum = _mm_add_ss(_mm_shuffle_ps(squares, squares, 0xAA), _mm_add_ss(_mm_shuffle_ps(squares, squares, 0x55), squares));  // x*x + y*y + z*z
+    const __m128 sum = _mm_add_ss(_mm_shuffle_ps(squares, squares, 0xAA), _mm_add_ss(_mm_shuffle_ps(squares, squares, 0x55), squares));  // the sum of the first three lanes
     const __m128 root = _mm_sqrt_ss(_mm_shuffle_ps(sum, sum, 0x00));  // the root of the sum
     float        length;
     _mm_store_ss(&length, _mm_shuffle_ps(root, root, 0x00));  // a number is kept in all four lanes

@@ -1,9 +1,9 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// hkReferencedObject, bhkRefObject, bhkSerializable: EXE_RTTI STANDIN; only what these functions need is declared
-// bhkRefObject::SetReferencedObject, bhkRefObject::AdjustRefCount, bhkRefObject::referencedObject, bhkSerializable::SetReferencedObject, bhkSerializable::RemoveFromCurrentWorld: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// World, unk000, lock, Unk00, Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, Unk07, Unk08, Unk09, Unk0A, Unk0B, Unk0C, Unk0D, Unk0E, Unk0F, Unk10, Unk11, Unk12, Unk13, Unk14, Unk15, Unk16, Unk17, Unk18, Unk19, Unk1A, Unk1B, Unk1C, Unk1D, Unk1E, Unk1F, Unk20, Unk21, Unk22, Unk23, Unk24, unk08, GetWorld, Unk28, Unk29: GUESS(low); offsets and sizes are from the listing
+// hkReferencedObject, bhkRefObject, bhkSerializable, ahkpWorld: EXE_RTTI STANDIN; only what these functions need is declared
+// ahkpWorld::userData, bhkRefObject::SetReferencedObject, bhkRefObject::AdjustRefCount, bhkRefObject::referencedObject, bhkSerializable::SetReferencedObject, bhkSerializable::RemoveFromCurrentWorld: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// unk000, Unk00, Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, Unk07, Unk08, Unk09, Unk0A, Unk0B, Unk0C, Unk0D, Unk0E, Unk0F, Unk10, Unk11, Unk12, Unk13, Unk14, Unk15, Unk16, Unk17, Unk18, Unk19, Unk1A, Unk1B, Unk1C, Unk1D, Unk1E, Unk1F, Unk20, Unk21, Unk22, Unk23, Unk24, unk08, GetWorld, Unk28, Unk29: GUESS(low); offsets and sizes are from the listing
 // Bases left out: bhkRefObject (NiObject)
 #pragma once
 
@@ -12,10 +12,10 @@
 
 class hkReferencedObject;
 
-struct World
+struct ahkpWorld
 {
     std::uint8_t unk000[0x430];  // 000
-    void*        lock;           // 430
+    void*        userData;       // 430
 };
 
 class bhkRefObject
@@ -69,7 +69,7 @@ class bhkSerializable : public bhkRefObject
 {
 public:
     void SetReferencedObject(hkReferencedObject* a_object) override;
-    virtual World* GetWorld() const;
+    virtual ahkpWorld* GetWorld() const;
     virtual void Unk28();
     virtual void Unk29();
     virtual void RemoveFromCurrentWorld();

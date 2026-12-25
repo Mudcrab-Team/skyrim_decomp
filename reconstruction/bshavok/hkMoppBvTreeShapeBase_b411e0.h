@@ -4,7 +4,7 @@
 // hkpMoppCode: EXE_RTTI
 // hkMoppBvTreeShapeBase: EXE_RTTI STANDIN; only what these functions need is declared
 // hkMoppBvTreeShapeBase::QueryAabb, hkMoppBvTreeShapeBase::code: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// unk00, hkpMoppPrimitive, id, hkpMoppObbVirtualMachine, out, unk08, Unk01, unk20, unk30, codeInfo: GUESS(low); offsets and sizes are from the listing
+// unk00, hkpMoppObbVirtualMachine, out, unk08, Unk01, unk20, unk30, codeInfo: GUESS(low); offsets and sizes are from the listing
 // Bases left out: hkpMoppCode (hkReferencedObject); hkMoppBvTreeShapeBase (hkpBvTreeShape)
 #pragma once
 
@@ -17,10 +17,7 @@ struct hkpMoppCode
 {
     std::uint8_t unk00[0x40];  // 00
 };
-struct hkpMoppPrimitive
-{
-    std::uint32_t id;  // 00
-};
+
 class hkpMoppObbVirtualMachine
 {
 public:

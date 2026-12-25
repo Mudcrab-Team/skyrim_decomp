@@ -14,7 +14,7 @@ std::int32_t hkpPhantom::FireCollidableAdded(const hkpCollidable* a_collidable)
     event.collidable = a_collidable;
     event.phantom = this;
     event.acceptance = 0;
-    for (std::int64_t i = overlapListeners._size - 1; i >= 0; i--) {
+    for (std::int32_t i = overlapListeners._size - 1; i >= 0; i--) {
         if (overlapListeners._data[i]) {
             overlapListeners._data[i]->CollidableAdded(event);
         }
