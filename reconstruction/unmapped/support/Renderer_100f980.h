@@ -9,7 +9,6 @@
 // Renderer_100f980: STANDIN GUESS(low); partial view of Renderer (bsshader/Renderer_1008c40.h): what the code uses
 // ID3D11DeviceContext_100f980: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
 // Texture_100f980, ScratchImage_100f980, RendererData_100f980, ID3D11DeviceChild_100f980, ID3D11Resource_100f980, ID3D11ShaderResourceView_100f980, ID3D11Device_100f980, ID3D11Texture2D_100f980, D3D11_TEXTURE2D_DESC_100f980, D3D11_SHADER_RESOURCE_VIEW_DESC_100f980, D3D11_TEX2D_SRV_100f980: STANDIN GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
-// The places of Renderer_100f980::Data and Texture_100f980::view were read from the pinned image
 // unk08, unk00, unk30, Unk_00, Unk_01, Unk_03, Unk_04, Unk_05, Unk_06, Unk_07, Unk_08, Unk_09: GUESS(low); names chosen here
 // g_sink_3330190: from unmapped/support/FreeFunction_100f5c0.h, labelled there
 #pragma once

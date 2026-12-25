@@ -45,5 +45,5 @@ void Functionadb300(void*, void*, void*, std::uint8_t);  // callee at 0xadb300, 
 extern const char g_timerName19c1140[];  // address 0x19c1140
 extern const char g_timerName19c09c0[];  // address 0x19c09c0
 
-// guess: updates one character between two timer marks: calls Functionacd4b0, slot 05 of the object in unk58 and Functionacd4b0 again, with Functionadb300 before the first call (0) and before the last (1) when a_recorder is set, and Functionac6f60 at the end when unk30 is set.
+// guess: between two timer marks, calls Functionacd4b0, slot 05 of the object in unk58 and Functionacd4b0 again, with Functionadb300 before the first call (0) and before the last (1) when a_recorder is set, and Functionac6f60 at the end when unk30 is set.
 void Functionadae70(float a_delta, void* a_context, Object3_adae70* a_data, void* a_recorder);

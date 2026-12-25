@@ -5,7 +5,7 @@
 // BlendState_15370b0, BlendParameters_15370b0: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
 // channels, color, weight, weightedColor: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
 // a_state, a_scale, a_offset: GUESS(low); the momusdigital/f4_decomp code that the .cpp names has no such name
-// maximumWeight: GUESS(low); name chosen here, its place read from the pinned image
+// maximumWeight: GUESS(low); name chosen here
 // g_value_tls_0x768, unk40, values: GUESS(low); names chosen here
 // Callee15370b0, Member0_14eeca0: from unmapped/support/Obj14eeca0.h, labelled there
 #pragma once

@@ -12,7 +12,7 @@
 #include <cfloat>
 #include <cstdint>
 
-// The three values of the zero point; declared only.
+// Three floats, one for each of x, y and z of a point; declared only.
 extern const float g_unk331c458;  // address 0x331c458
 extern const float g_unk331c45c;  // address 0x331c45c
 extern const float g_unk331c460;  // address 0x331c460
@@ -29,7 +29,7 @@ static_assert(sizeof(NiPoint3_11d8ef0) == 0xC, "NiPoint3_11d8ef0 size");
 // Partial view of BSPathingSpline.
 struct BSPathingSpline_11d8ef0
 {
-    // Sets the five points to the zero point and the last member to the largest float.
+    // Sets the five points from the three floats above and the last member to the largest float.
     BSPathingSpline_11d8ef0()
     {
         unk00.x = g_unk331c458;

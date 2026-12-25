@@ -8,7 +8,7 @@
 // Adapted bodies: Functionadae70, from src/f4staging/f4blk_1418c0000_3_o2.cpp (0x1418c3560) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 #include "FreeFunction_adae70.h"
 
-// guess: updates one character between two timer marks: calls Functionacd4b0, slot 05 of the object in unk58 and Functionacd4b0 again, with Functionadb300 before the first call (0) and before the last (1) when a_recorder is set, and Functionac6f60 at the end when unk30 is set.
+// guess: between two timer marks, calls Functionacd4b0, slot 05 of the object in unk58 and Functionacd4b0 again, with Functionadb300 before the first call (0) and before the last (1) when a_recorder is set, and Functionac6f60 at the end when unk30 is set.
 void Functionadae70(float a_delta, void* a_context, Object3_adae70* a_data, void* a_recorder)
 {
     hkTimerSplitList(g_timerName19c1140);

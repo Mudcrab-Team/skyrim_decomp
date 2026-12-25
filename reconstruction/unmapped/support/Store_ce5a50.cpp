@@ -25,8 +25,8 @@ void Store_ce5a50::GetHeapStats(HeapStats* apStats, bool abFullBlockInfo)
     apStats->numBlocks = static_cast<int>(blocks);
     apStats->numFreeBlocks = static_cast<int>(uiNumFreeBlocks);
     apStats->heapOverhead = sizeof(Store_ce5a50);
-    std::uint64_t overhead = static_cast<std::uint64_t>(uiNumFreeBlocks) * 24 + (static_cast<std::uint64_t>(uiNumAllocatedBlocks) << 5);
-    apStats->smallestFreeBlock = 0xfffffff;
+    std::uint64_t overhead = static_cast<std::uint64_t>(uiNumFreeBlocks) * kFreeOverhead_ce5a50 + (static_cast<std::uint64_t>(uiNumAllocatedBlocks) << kAllocatedOverheadShift_ce5a50);
+    apStats->smallestFreeBlock = kNoSmallestBlock_ce5a50;
     apStats->largestFreeBlock = 0;
     apStats->blockOverhead = overhead;
     apStats->freeListOverhead = static_cast<std::uint64_t>(storeBlockBytes) - overhead;
@@ -37,7 +37,7 @@ void Store_ce5a50::GetHeapStats(HeapStats* apStats, bool abFullBlockInfo)
     }
     bool locked = _InterlockedCompareExchange(reinterpret_cast<long*>(&Lock.uiLock), 1, 0) == 0;  // changes the shared value only when nobody else did
     if (locked) {
-        _mm_mfence();  // full memory fence
+        _mm_mfence();  // full fence: block reads stay after taking the lock
     } else if (CurrentThread != GetCurrentThreadId()) {
         return;
     }
@@ -49,7 +49,7 @@ void Store_ce5a50::GetHeapStats(HeapStats* apStats, bool abFullBlockInfo)
     char* end = pAllocEnd;
     for (char* block = pAllocBase; block < end;) {
         std::uint64_t header = reinterpret_cast<BlockHeader_ce5a50*>(block)->sizeAndFlags;
-        std::uint64_t size = header & 0xfffffffcu;
+        std::uint64_t size = header & kSizeMask_ce5a50;
         // NOTE: original adds free blocks to memUsedInBlocks too.
         apStats->memUsedInBlocks += size;
         if (!(header & 1)) {
@@ -63,5 +63,5 @@ void Store_ce5a50::GetHeapStats(HeapStats* apStats, bool abFullBlockInfo)
         block += size;
     }
     Lock.uiLock = 0;
-    _mm_mfence();  // full memory fence
+    _mm_mfence();  // full fence: publishes the lock release to other threads
 }

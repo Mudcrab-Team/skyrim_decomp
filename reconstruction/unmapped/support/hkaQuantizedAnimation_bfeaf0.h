@@ -41,6 +41,9 @@ struct hkArray_bfeaf0
     hkArray_bfeaf0() : data(nullptr), size(0), capacityAndFlags(kNoMemory_bfeaf0)
     {}
 
+    // Copies the elements into memory of its own; declared only.
+    hkArray_bfeaf0(const hkArray_bfeaf0& a_other);
+
     // Empties the array and gives its memory back when it owns any.
     ~hkArray_bfeaf0()
     {

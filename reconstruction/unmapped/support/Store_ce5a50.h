@@ -11,6 +11,7 @@
 // HeapStats, heapName, memHeapSize, memHeapCommitted, memAllocatedToBlocks, numBlocks, numFreeBlocks, memFreeInBlocks, memUsedInBlocks, smallestFreeBlock, largestFreeBlock, heapOverhead, freeListOverhead, blockOverhead: from bscore/ZeroOverheadHeap.h, labelled there
 // sizeAndFlags, storeSpan, storeBlockMin, overhead: GUESS(low)
 // BlockHeader_ce5a50: STANDIN GUESS(low)
+// kFreeOverhead_ce5a50, kAllocatedOverheadShift_ce5a50, kNoSmallestBlock_ce5a50, kSizeMask_ce5a50: GUESS(low); names chosen here
 #pragma once
 
 #include "../../bscore/ZeroOverheadHeap.h"
@@ -23,6 +24,15 @@ extern "C" __declspec(dllimport) unsigned long GetCurrentThreadId();  // importe
 struct StoreBlock_ce5a50;
 
 // What the code uses of BSNonReentrantSpinLock: uiLock.
+// The bytes of overhead counted for each free block.
+constexpr std::uint64_t kFreeOverhead_ce5a50 = 24;
+// The overhead counted for each allocated block, as a power of two.
+constexpr int kAllocatedOverheadShift_ce5a50 = 5;
+// The smallest free block before any block is seen.
+constexpr std::uint64_t kNoSmallestBlock_ce5a50 = 0xfffffff;
+// The bits of a block header that hold the size.
+constexpr std::uint64_t kSizeMask_ce5a50 = 0xfffffffcu;
+
 struct BSNonReentrantSpinLock_ce5a50
 {
     std::uint32_t uiLock;  // 00
