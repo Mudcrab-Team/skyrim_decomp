@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x2e8520",
+  "records": [
+    {
+      "category": "callee-missing",
+      "tried": [
+        "read the pinned listing and resolved every direct call target against reconstruction/INDEX.md and the community/sibling headers",
+        "checked CommonLibSSE-NG, CommonLibSSE-po3 and the FNV/FO3/FO4 siblings for the callee names and prototypes"
+      ],
+      "still_differs": "the body calls helper functions whose signatures and types are not declared in any permitted source, so the unit cannot be made to compile this function",
+      "suspected_cause": "callee prototypes and subsystem layouts unavailable in the permitted sources",
+      "model": "llama.cpp/Swift-Qwen4-35B-A3B NVFP4",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

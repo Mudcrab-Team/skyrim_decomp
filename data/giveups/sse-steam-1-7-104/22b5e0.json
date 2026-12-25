@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x22b5e0",
+  "records": [
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "read the pinned listing and resolved every direct call target against reconstruction/INDEX.md and the community/sibling headers",
+        "checked CommonLibSSE-NG, CommonLibSSE-po3 and the FNV/FO3/FO4 siblings for the callee names and prototypes"
+      ],
+      "still_differs": "the callees are declared (0x300440 is TESObjectREFR::GetOwner; ExtraDataList::GetOwner/GetCount; InventoryEntryData::Function2289c0), but the stand-in inventory-entry layout does not correspond to the listing's per-node GetOwner/GetCount traversal; the 223-byte ownership-sum control flow is not byte-matchable from the available information",
+      "suspected_cause": "stand-in layout and semantic uncertainty in the inventory-entry traversal, plus complex control flow",
+      "model": "llama.cpp/Swift-Qwen4-35B-A3B NVFP4",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
