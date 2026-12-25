@@ -11,15 +11,19 @@
 
 // Adds a copy of an element at the end.
 template <class T>
+inline void CopyItems(T* a_to, const T* a_from, std::int32_t a_count)
+{
+    for (std::int32_t i = 0; i < a_count; i++) {
+        a_to[i] = a_from[i];
+    }
+}
+template <class T>
 inline void PushBackCopy(hkArray<T>& a_array, const T& a_element)
 {
     if (a_array._size == (a_array._capacityAndFlags & 0x3FFFFFFF)) {
         ReserveOneMore(g_containerHeapAllocator, &a_array, sizeof(T));
     }
-    // The place is known to be valid, so no null check is made.
-    T* place = a_array._data + a_array._size;
-    __assume(place != nullptr);  // known to be valid here
-    *place = a_element;
+    CopyItems(a_array._data + a_array._size, &a_element, 1);
     a_array._size++;
 }
 struct IntPair

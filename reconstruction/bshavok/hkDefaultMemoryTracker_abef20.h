@@ -39,11 +39,10 @@ struct CriticalSection
     ~CriticalSection() { DeleteCriticalSection(unk00); }
     std::uint8_t unk00[0x28];  // 00
 };
-class __declspec(novtable) hkDefaultMemoryTracker;
 class hkDefaultMemoryTracker : public hkMemoryTracker
 {
 public:
-    virtual ~hkDefaultMemoryTracker();
+    hkDefaultMemoryTracker();
     std::uint64_t   unk08;  // 08
     TrackerMap      unk10;  // 10
     TrackerMap      unk20;  // 20

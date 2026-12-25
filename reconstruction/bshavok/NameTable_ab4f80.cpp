@@ -8,6 +8,7 @@
 #include "NameTable_ab4f80.h"
 
 // The members and bases give back what they hold.
-NameTable::~NameTable()
+// emission helper, not compared
+NameTable::NameTable()
 {
 }

@@ -8,6 +8,7 @@
 #include "hkDefaultMemoryTracker_abef20.h"
 
 // The members and bases give back what they hold.
-hkDefaultMemoryTracker::~hkDefaultMemoryTracker()
+// emission helper, not compared
+hkDefaultMemoryTracker::hkDefaultMemoryTracker()
 {
 }

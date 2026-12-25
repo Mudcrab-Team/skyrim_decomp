@@ -21,11 +21,10 @@ struct NamePointerMap
     void Destroy();                                           // callee at 0xaa6510
     std::uint8_t unk00[0x10];  // 00
 };
-class __declspec(novtable) NameTable;
 class NameTable : public hkReferencedObject
 {
 public:
-    virtual ~NameTable();
+    NameTable();
     hkArray<char>  text;   // 10
     NamePointerMap names;  // 20
 };

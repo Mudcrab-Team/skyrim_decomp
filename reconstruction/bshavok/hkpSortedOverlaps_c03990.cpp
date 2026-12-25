@@ -14,10 +14,7 @@ void hkpSortedOverlaps::UpdateIndices()
         QuickSort(entries, 0, numEntries - 1, IsLess);
     }
     for (std::int32_t i = 0; i < numEntries; i++) {
-        // The entry is known to exist, so no null check is made.
-        const OverlapEntry* entry = entries + i;
-        __assume(entry != nullptr);  // known to be valid here
-        OverlapPair* pair = entry->pair;
-        pair->indices[this == pair->owner] = static_cast<std::uint16_t>(i);
+        const OverlapEntry& entry = entries[i];
+        entry.pair->indices[this == entry.pair->owner] = static_cast<std::uint16_t>(i);
     }
 }

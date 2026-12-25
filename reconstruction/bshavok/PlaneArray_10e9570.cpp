@@ -11,9 +11,6 @@
 void PlaneArray::SnapAll(float a_step)
 {
     for (std::int32_t i = 0; i < planes._size; i++) {
-        // The plane is known to exist, so no null check is made.
-        hkVector4* plane = planes._data + i;
-        __assume(plane != nullptr);  // known to be valid here
-        SnapPlane(*plane, a_step);
+        SnapPlane(planes._data[i], a_step);
     }
 }
