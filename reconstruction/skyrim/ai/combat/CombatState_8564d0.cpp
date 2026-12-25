@@ -18,9 +18,7 @@ void CombatState::TargetChanged()
     unk08 = false;
     unk09 = false;
     unk0A = true;
-    lastSeenLocation.x = g_zeroPoint331c458.x;
-    lastSeenLocation.y = g_zeroPoint331c458.y;
-    lastSeenLocation.z = g_zeroPoint331c458.z;
+    lastSeenLocation = g_zeroPoint331c458;
     activeCombatantLastSeenTime = AITimeStamp(-FLT_MAX);
     unk0C = 0;
     const CombatActorLock target(controller->GetTarget());

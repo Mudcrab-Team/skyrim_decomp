@@ -17,6 +17,7 @@ bool CombatMagicCasterBoundItem::CheckShouldEquip(CombatController* a_controller
         if (!CheckAlreadyCast(attacker.actor, a_item->GetMagic()) && CheckTargetValid(a_controller, attacker.actor, a_item)) {
             TESForm* const weapon = a_item->effect->baseEffect->associatedForm;
             if (weapon) {
+                // NOTE: the original takes the inventory here for the distance below, and asks the controller for it again in between.
                 const CombatInventory* const inventory = a_controller->inventory;
                 TESForm* ammo = nullptr;
                 if (IsRangedWeapon(weapon)) {

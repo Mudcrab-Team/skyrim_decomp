@@ -18,7 +18,7 @@ CombatInventoryItemMagic* CombatInventory::CreateMagicInventoryItem(CombatInvent
         const ActorValue costValue = a_magic->GetCostActorValue(0);
         const float cost = data.CalculateCost();
         if (!(cost > 0.0f) || costValue == ActorValue::kNone || costValue == ActorValue::kRightItemCharge ||
-            costValue == ActorValue::kLeftItemCharge || attacker.actor->Unk02(costValue) >= cost) {
+            costValue == ActorValue::kLeftItemCharge || attacker.actor->GetPermanentActorValue(costValue) >= cost) {
             float score = data.totalScore;
             float minimum;
             float maximum;

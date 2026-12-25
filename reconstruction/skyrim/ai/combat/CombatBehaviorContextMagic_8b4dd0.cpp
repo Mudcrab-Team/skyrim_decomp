@@ -8,7 +8,7 @@
 // Adapted bodies: none
 #include "CombatBehaviorContextMagic_8b4dd0.h"
 
-// Whether the attacker can pay for the spell.
+// Whether the attacker can pay for the spell. Guess: this is CheckCost itself, where the original calls it instead of expanding it in place.
 bool CombatBehaviorContextMagic::Function8b4dd0()
 {
     return CheckCost();

@@ -11,7 +11,7 @@
 // CombatBlackboard: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; only the members used here are declared
 // BGSSaveGameBuffer, BGSLoadGameBuffer, EffectSetting, MagicItem, CombatObject, CombatInventoryItem, CombatInventoryItemMagic, AITimer, AITimer::AITimer, CombatInventory, CombatBlackboardKeyBase, CombatBlackboardKey: EXE_RTTI STANDIN; only the members used here are declared, the bases between them are left out
 // MagicItem::Unk030 to MagicItem::Unk052, MagicItem::Unk054, MagicItem::Unk056: GUESS(low); virtual functions of the table that nothing here calls by name
-// EffectSetting::unk20, EffectSetting::unk78, Effect::unk0C, MagicItem::Function5d53a0, MagicItem::VisitEffects, CombatInventoryItem::CATEGORY::kOffensive, CombatInventoryItem::GetItem, CombatInventoryItem::GetEquipSlot, CombatInventoryItemMagic::CalculateCategoryMultiplier, CombatInventoryItemMagic::SetRange, Function41edd0, g_clock324430c, AITimer::IsElapsed, GetRemainingTime, CombatInventory::EquippedItem, CombatInventory::EquippedItem::item, CombatInventory::EquippedItem::time, CombatInventory::Function824a00, CombatInventory::GetEquippedItemScore, CombatInventory::Function825150, CombatInventory::unk0B0, CombatInventory::currentEquipment, CombatInventory::unk148, CombatInventory::unk190, CombatBlackboard::Function84a5b0, CombatMagicCaster::GetDeliveryTarget: GUESS(low); the offsets, sizes, order and constants are from the listing
+// EffectSetting::unk20, EffectSetting::unk78, Effect::unk0C, MagicItem::Function5d53a0, MagicItem::VisitEffects, CombatInventoryItem::CATEGORY::kOffensive, CombatInventoryItem::GetItem, CombatInventoryItem::GetEquipSlot, CombatInventoryItemMagic::CalculateCategoryMultiplier, CombatInventoryItemMagic::SetRange, Function41edd0, g_clock324430c, AITimer::IsElapsed, CombatInventory::EquippedItem, CombatInventory::EquippedItem::item, CombatInventory::EquippedItem::time, CombatInventory::Function824a00, CombatInventory::GetEquippedItemScore, CombatInventory::Function825150, CombatInventory::unk0B0, CombatInventory::currentEquipment, CombatInventory::unk148, CombatInventory::unk190, CombatBlackboard::Function84a5b0, CombatMagicCaster::GetDeliveryTarget: GUESS(low); the offsets, sizes, order and constants are from the listing
 // AITimer::Start, CombatInventory::CheckSlot, CombatInventory::AddItem, CombatInventory::CreateMagicInventoryItem, CombatInventory::AddStaff, CombatInventory::AddTorch, CombatInventory::AddRangedWeapon, CombatInventory::VerifyEquippedItems, CombatInventory::Equip, CombatInventory::CalculateItemScore, CombatInventory::maxRange, CombatInventory::optimalMinRange, CombatInventory::optimalMaxRange, CombatMagicCaster::CheckCost, CombatMagicCaster::CheckAlreadyCast: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); members are spelled there with a type prefix (spPath, fReach)
 // CombatMagicItemData, CombatProjectileAimController: declared here only; labelled in CombatMagicItemData.h, ActorMagicCaster.h
 #pragma once
@@ -222,10 +222,10 @@ struct AITimer
     float timer;    // 04
 };
 
-inline float CombatSearchLocation::GetRemainingTime() const
+inline float CombatSearchLocation::GetScore() const
 {
-    const float elapsed = g_clock324430c - startTime;
-    return searchTime - elapsed;
+    const float elapsed = g_clock324430c - timestamp;
+    return baseScore - elapsed;
 }
 
 class CombatInventory

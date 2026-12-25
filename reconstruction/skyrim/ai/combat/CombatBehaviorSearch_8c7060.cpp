@@ -26,8 +26,7 @@ void CombatBehaviorSearch::Update()
         BSPathingLocation destination;
         if (checkTimer.IsElapsed() && path->GetPathDestination(destination)) {
             const CombatActorLock attacker(CurrentController()->GetAttacker());
-            const NiPoint3        offset = attacker.actor->position - destination.location;
-            const float           distance = offset.x * offset.x + offset.y * offset.y + offset.z * offset.z;
+            const float           distance = (attacker.actor->position - destination.location).SquaredLength();
             const float           maximum = fCombatSearchCheckDestinationDistanceMax.GetFloat();
             if (distance < maximum * maximum && destination.IsReachable() && destination.HasNavMeshData()) {
                 BSPathingLOSGridMap* const area = CurrentController()->combatGroup->pathingLOSGridMap;

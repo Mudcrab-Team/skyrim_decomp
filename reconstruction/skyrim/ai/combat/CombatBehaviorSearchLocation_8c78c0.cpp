@@ -13,7 +13,8 @@
 #include "CombatBehaviorSearchLocation_8c78c0.h"
 
 // Goes to the place to search that the group gives out. When the actor sees that place already, it turns around there instead.
-// Fails without a place or a path. NOTE: the original keeps the remaining search time in the context's priority.
+// Fails without a place or a path. The score of the place
+// becomes the priority of the search, so that only a better place interrupts it (guess).
 void CombatBehaviorSearchLocation::Enter()
 {
     const CombatActorLock attacker(CurrentController()->GetAttacker());
@@ -25,8 +26,8 @@ void CombatBehaviorSearchLocation::Enter()
         if (searchPathingLocation.Function11b7580()) {
             if (!CheckSearchLocationSeen(attacker.actor)) {
                 const BGSWorldLocation target(searchPathingLocation.location, searchLocation.space);
-                const float remaining = foundLocation->GetRemainingTime();
-                path = CombatPathUtilities::CreatePath(attacker.actor, target, -1.0f, (remaining > 45.0f ? 1 : 0) + 2);
+                const float score = foundLocation->GetScore();
+                path = CombatPathUtilities::CreatePath(attacker.actor, target, -1.0f, (score > 45.0f ? 1 : 0) + 2);
                 path->Start();
                 checkTimer.Start(fCombatSearchLocationInitialCheckTime.GetFloat());
             } else {
@@ -34,8 +35,8 @@ void CombatBehaviorSearchLocation::Enter()
                 path->Start();
                 checkTimer.Start(1000.0f);
             }
-            const std::uint32_t remaining = static_cast<std::uint32_t>(foundLocation->GetRemainingTime());
-            g_currentThread_tls_0x6a0->GetContext<CombatBehaviorContextSearch>()->priority = remaining;
+            const std::uint32_t score = static_cast<std::uint32_t>(foundLocation->GetScore());
+            g_currentThread_tls_0x6a0->GetContext<CombatBehaviorContextSearch>()->priority = score;
         }
     }
     if (!path) {
