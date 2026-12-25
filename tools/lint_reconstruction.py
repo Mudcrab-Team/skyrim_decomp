@@ -81,10 +81,13 @@ import functools
 import hashlib
 from itertools import repeat
 import json
+import multiprocessing
+import os
 from pathlib import Path, PurePosixPath
 import posixpath
 import re
 import sys
+import threading
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -1379,6 +1382,18 @@ def _lint_names(root, names, build_id, skeleton_ok, compact):
     return problems, spdx_files
 
 
+def _end_with_parent():
+    """End this pool worker when the process that started it is gone.
+
+    On Windows stopping that process leaves its workers running, and they hold its output pipe open for whoever
+    reads it. tools/check.py stops the lint this way when the validation beside it fails.
+    """
+    def watch(parent):
+        parent.join()
+        os._exit(1)
+    threading.Thread(target=watch, args=(multiprocessing.parent_process(),), daemon=True).start()
+
+
 def lint_tree(root=ROOT, names=None, skeleton_ok=(), compact=(), jobs=1):
     """Findings for `names` (default: every file under reconstruction/); files in `skeleton_ok`
     may still hold skeleton placeholders. With `jobs` above 1 the files are split over that many processes;
@@ -1392,7 +1407,7 @@ def lint_tree(root=ROOT, names=None, skeleton_ok=(), compact=(), jobs=1):
     build_id = target.get('build_id')
     if jobs > 1:
         chunks = [names[start:start + LINT_CHUNK] for start in range(0, len(names), LINT_CHUNK)]
-        with ProcessPoolExecutor(max_workers=jobs) as pool:
+        with ProcessPoolExecutor(max_workers=jobs, initializer=_end_with_parent) as pool:
             parts = list(pool.map(_lint_names, repeat(root), chunks, repeat(build_id),
                                   [skeleton_ok.intersection(chunk) for chunk in chunks],
                                   [compact.intersection(chunk) for chunk in chunks]))
