@@ -5,7 +5,7 @@
 // CI hash: 0x1acfc0 ??0Obj1acfc0@@QEAA@XZ
 // BSTArray_ce0cb0, BSTArrayHeapAllocator_ce0cb0, BSTArrayBase_ce0970: from the included header, labelled there
 // BSTEventSource::sinks, BSTEventSource::pendingRegisters, BSTEventSource::pendingUnregisters, BSTEventSource::lock, BSTEventSource::notifying: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the members of the view EventSource1acfc0
-// Obj1acfc0, EventSource1acfc0, EventSink1acfc0, Offset: GUESS(low) STANDIN; the owner and the event types are unknown
+// Obj1acfc0, EventSource1acfc0, EventSink1acfc0, Event, Event*_1acfc0: GUESS(low) STANDIN; the owner and the event types are unknown
 // Adapted bodies: none.
 #include "Obj1acfc0.h"
 
