@@ -39,7 +39,7 @@ public:
     hkaDefaultAnimationControlMapperData(const hkaSkeletonMapper* a_mapper, const hkaAnimationBinding* a_binding);
     virtual ~hkaDefaultAnimationControlMapperData();
 
-    const hkaSkeletonMapper* mapper;                  // 10
+    const hkaSkeletonMapper* mapper;                 // 10
     EmptyArray<std::int16_t> srcBoneToTrackIndices;  // 18
     EmptyArray<std::int16_t> dstBoneToTrackIndices;  // 28
     EmptyArray<std::int16_t> dstTrackToBoneIndices;  // 38
