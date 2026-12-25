@@ -1,6 +1,7 @@
 // Source exposure: mixed (CommonLibSSE-NG declarations; CrashLogger PDB names; the executable's RTTI; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing and community declarations; names as labelled below
 // Adapted bodies: none known. The origin check reports GFxValue::IsNumber as similar to CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/G/GFxValue.cpp:677 (MIT) and GFxValue::GetType as similar to momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140b40000_c_o2.cpp:42 (CC0-1.0); the names come from CommonLibSSE-NG, see their label line below.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140b40000_c_o2.cpp:42 resembles GFxValue::GetType (reported by the origin check; that file was not opened for this header; nothing was adapted from it; CC0-1.0)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // UISaveLoadManager, IUIMessageData, BSUIMessageData: EXE_RTTI
 // UIMessageQueue::AddMessage: CRASHLOGGER_PDB(59818@2026.10.24)
