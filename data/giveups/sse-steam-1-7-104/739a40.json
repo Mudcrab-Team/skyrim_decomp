@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x739a40",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "structural draft: Get3D2 guard, player/plain reset slot, task-queue tail, process refresh"
+      ],
+      "still_differs": "180B vs 452B; the target interlocked biped handle cleanup and shared epilogue differ",
+      "suspected_cause": "the singleton biped refcount/handle cleanup is not modeled",
+      "best_similarity": 12.61,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "llama.cpp/Swift-Qwen4-35B-A3B NVFP4",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
