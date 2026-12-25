@@ -29,7 +29,7 @@ void QuickSortSliced_e84300(ArrayPaged_e84300& arr, std::size_t start, std::size
         std::intptr_t j;
         std::intptr_t pivot;
         if (len > kThreshold) {
-            // The median of the first, middle and last item goes to the front as the pivot.
+            // The middle item goes to the front; the median of it, the second and the last item then becomes the pivot there.
             pivot = base + len / 2;
             Swap_e84300(arr[base], arr[pivot]);
             i = base + 1;
