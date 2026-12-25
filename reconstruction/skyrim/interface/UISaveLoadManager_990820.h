@@ -5,7 +5,7 @@
 // UIMessageQueue::AddMessage: CRASHLOGGER_PDB(59818@2026.10.24)
 // UIMessageQueue, UI_MESSAGE_TYPE, kUpdate, BSFixedString, str, fixedStr, data, Data, u, b, f, p: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // FxDelegateArgs, _responseID, _handler, _movieView, _args, _numArgs, GFxValue, _objectInterface, _type, _value, GetNumber, GetType, IsNumber, kNumber, kTypeMask: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// UISaveLoadManager::PostSlotRequest990820, CreateMessageData, g_uiSaveLoadManager31e0140, g_uiMessageQueue21a05c0, g_messageDataName3258b70, g_slotText3258b30, callbackOwner, ownerMenu: GUESS(low)
+// UISaveLoadManager::RegisterCallbacks, UISaveLoadManager::PostSlotRequest990820, CreateMessageData, g_uiSaveLoadManager31e0140, g_uiMessageQueue21a05c0, g_messageDataName3258b70, g_slotText3258b30, callbackOwner, ownerMenu: GUESS(low)
 // request, targetMenu, payload, typeName, field08, managerHead, stringData: GUESS(low)
 #pragma once
 
@@ -102,9 +102,14 @@ public:
     std::uint32_t _numArgs;
 };
 
+class CallbackProcessor;
+
 class UISaveLoadManager
 {
 public:
+    // Registers the manager's own functions with the menu's processor.
+    void RegisterCallbacks(CallbackProcessor* processor);  // callee at 0x9908a0, declared only
+
     // Script callback: queues an update message for the manager's menu that carries the slot number of the first argument.
     // The first parameter is the caller's object, which this body never reads.
     static void PostSlotRequest990820(void* callbackOwner, const FxDelegateArgs& callArgs);
