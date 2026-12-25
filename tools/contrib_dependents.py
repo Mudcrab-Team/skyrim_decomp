@@ -173,6 +173,7 @@ class _MsvcNameScanner:
         self.pos = 0
         self.tags = set()
         self.returns = None  # (start, end) of the return type
+        self.has_function_pointer = False
         self.params = []  # (start, end) of each parameter of the function itself
 
     def _peek(self):
@@ -299,6 +300,7 @@ class _MsvcNameScanner:
             self.pos += 1
             if self._peek() == '6':
                 # Function pointer: P6<cc><ret><params>@Z
+                self.has_function_pointer = True
                 self.pos += 1
                 if self._peek() not in self._CC_CHARS:
                     return False
@@ -404,6 +406,7 @@ def _is_added_parameters_variant(old_symbol, new_symbol):
     Added parameters are plain types, pointers or references: none that the callee would have to destroy.
     """
     found = []
+    nested = False  # a function pointer's own parameters are numbered too, so `seen` below cannot resolve a digit
     for symbol in (old_symbol, new_symbol):
         scanner = _MsvcNameScanner(symbol)
         if scanner.parse_function() is None:
@@ -412,6 +415,7 @@ def _is_added_parameters_variant(old_symbol, new_symbol):
         start = scanner.params[0][0] if params else len(symbol) - 2  # no parameters: 'XZ'
         if symbol[start + sum(map(len, params)):] != ('@Z' if params else 'XZ'):
             return False  # variadic
+        nested = nested or scanner.has_function_pointer
         found.append((symbol[:start], params))
     (head, old), (new_head, new) = found
     if head != new_head or len(new) <= len(old) or new[:len(old)] != old:
@@ -420,7 +424,7 @@ def _is_added_parameters_variant(old_symbol, new_symbol):
     seen = [p for p in new if len(p) > 1 and not p.isdigit()]
     for param in new[len(old):]:
         if param.isdigit():
-            if int(param) >= len(seen):
+            if nested or int(param) >= len(seen):
                 return False
             param = seen[int(param)]
         if param not in _PLAIN_TYPES - {'X'} and param[0] not in 'PQRSA':
@@ -435,7 +439,7 @@ def _is_allowed_symbol_change(old_symbol, new_symbol):
 
 
 def _moved_symbol_match(blob, symbol, target, hashes):
-    """The unique code-section symbol that is an allowed change of `symbol` and still hash-matches, else None."""
+    """The one code-section symbol that is an allowed change of `symbol` and still hash-matches, else None."""
     from pecoff import CoffObject, Reject, SCN_CNT_CODE, STORAGE_EXTERNAL
     try:
         obj = CoffObject(blob)
@@ -447,16 +451,11 @@ def _moved_symbol_match(blob, symbol, target, hashes):
                 continue
             if _is_allowed_symbol_change(symbol, sym.name):
                 matches.append(sym.name)
+        # An unrelated overload can be an allowed change too; only the bytes tell them apart.
+        matches = [name for name in matches if hashes.candidate(blob, name, target) == 'hash-match']
     except (ValueError, Reject):
         return None
-    if len(matches) != 1:
-        return None
-    alt = matches[0]
-    try:
-        verdict = hashes.candidate(blob, alt, target)
-    except (ValueError, Reject):
-        return None
-    return alt if verdict == 'hash-match' else None
+    return matches[0] if len(matches) == 1 else None
 
 
 def compare_units(ctx, root, work, units, manifest):

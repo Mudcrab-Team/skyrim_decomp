@@ -273,6 +273,7 @@ class DependentChecks(unittest.TestCase):
                 ('?f@@YAXH@Z', '?f@@YAXHUS@@@Z'),  # class by value
                 ('?f@@YAXUS@@@Z', '?f@@YAXUS@@0@Z'),  # the same by back-reference
                 ('?f@@YAXH@Z', '?f@@YAXHZZ'),  # variadic
+                ('?f@@YAXP6AXUS@@@Z@Z', '?f@@YAXP6AXUS@@@Z0@Z'),  # class by value, numbered inside a function pointer
         ]:
             self.assertFalse(dependents._is_added_parameters_variant(old, new), f'{old} -> {new}')
 
@@ -319,6 +320,12 @@ class DependentChecks(unittest.TestCase):
         ])
         with patch('pecoff.CoffObject', return_value=ambig):
             self.assertIsNone(dependents._moved_symbol_match(b'obj', old, {}, hashes))
+        # A corrected return type beside a longer overload: the one that hash-matches is taken.
+        pair = make_obj([SimpleNamespace(name=name, section=1, storage=2) for name in ('?f@@YAXHH@Z', '?f@@YA_NH@Z')])
+        with patch('pecoff.CoffObject', return_value=pair), \
+                patch.object(hashes, 'candidate', side_effect=lambda _blob, name, _target:
+                             'hash-match' if name == '?f@@YA_NH@Z' else 'mismatch'):
+            self.assertEqual(dependents._moved_symbol_match(b'obj', '?f@@YAXH@Z', {}, hashes), '?f@@YA_NH@Z')
         # Out-of-range section raising Reject inside section() is caught cleanly.
         bad_sec_obj = SimpleNamespace(
             symbols={0: SimpleNamespace(name=new, section=1, storage=2)},

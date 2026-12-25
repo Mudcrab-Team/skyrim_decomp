@@ -91,8 +91,8 @@ The recorded symbol of a matched function may change in three ways only, and the
 name each such function (RVA or name): the `class`/`struct` keyword of a type; a wrong return type
 corrected between plain types (`void`, `bool`, integers, floats), for example `void` to `bool`; and
 missing trailing parameters added after the existing ones (plain types, pointers or references), which
-the function's body does not read, when a caller in your PR passes them. The function must still
-byte-match. A name change, a changed, removed or reordered parameter and a pointer or class return change
+do not change the function's bytes (unused, or only passed on), when a caller in your PR passes them. The
+function must still byte-match. A name change, a changed, removed or reordered parameter and a pointer or class return change
 stay blocked.
 If the unit has a `// CI hash:` line naming the old symbol, update it, or the second host cannot bind the
 function. Keep the corrected definition out of any file that also adds a new function: the bot's autofix
