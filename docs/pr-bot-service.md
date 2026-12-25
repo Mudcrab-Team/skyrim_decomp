@@ -251,10 +251,11 @@ the files that may be edited and a folder at the PR's head. Then run the same co
   everything again, and a fresh reviewer judges the changed units. The contributor stays the author; the squash commit
   names the operator as co-author and says which functions the fix was for, and the contributor keeps the credit for
   them. The leak scan reads the commit before it is pushed. When main's tools or workflows changed since the branch
-  started, main is merged into it right after the fix, so CI does not judge the fix by older rules.
+  started, main is merged into it right after the fix, so CI does not judge the fix by older rules. For the same reason
+  a hash run that failed without a result under older rules is not repeated, by the polling bot either: main is merged first.
 - `--land`, to leave the rejected functions out and merge the rest. Real rework belongs to the author.
 
-A PR gets one fix. A fix that would break a header rule is not pushed. One exception: a fix already pushed that broke a
+A PR gets one fix, before or after the review. A fix that would break a header rule is not pushed. One exception: a fix already pushed that broke a
 header rule is corrected once; `--fix` names the folder, and the next `--fix` pushes it. Whoever makes it never answers the review that follows. The approvals that carry over are limited by
 [verification.md](verification.md#small-fixes-from-a-session). Without maintainer edits on the branch nothing is offered.
 

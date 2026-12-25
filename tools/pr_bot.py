@@ -6471,6 +6471,15 @@ class Bot:
             return self.run(['git', 'diff', '--quiet', base.stdout.decode().strip(), 'origin/main', '--', *CI_RULES],
                             check=False).returncode == 1
 
+    def shows_head(self, number, head):
+        """True once GitHub names `head`; it can name the old one for a moment after a push."""
+        for wait in (*FIX_HEAD_WAITS, None):
+            if self.gh_json('pr', 'view', str(number), '-R', REPOSITORY, '--json', 'headRefOid').get('headRefOid') == head:
+                return True
+            if wait is not None:
+                time.sleep(wait)
+        return False
+
     def merge_main_after_fix(self, pr):
         """The head to go on with after a small fix: main merged into it when CI would otherwise use older rules.
 
@@ -6479,13 +6488,8 @@ class Bot:
         """
         number, head = pr['number'], pr['headRefOid']
         try:
-            for wait in (*FIX_HEAD_WAITS, None):  # GitHub can name the old head for a moment after the push
-                if self.gh_json('pr', 'view', str(number), '-R', REPOSITORY, '--json',
-                                'headRefOid').get('headRefOid') == head:
-                    break
-                if wait is None:
-                    raise Stop('GitHub does not show the fix as the head yet')
-                time.sleep(wait)
+            if not self.shows_head(number, head):
+                raise Stop('GitHub does not show the fix as the head yet')
             if not self.rules_moved(number, head):
                 return head
             sha = self.merge_main_into_branch(pr, push_error=True)
@@ -6497,6 +6501,10 @@ class Bot:
             return head
         State(self.work / 'state', number, sha).set('old_base_merges', [time.time()])
         print(f'{stamp()} main merged into the branch ({sha[:12]}): its CI rules were older', flush=True)
+        try:
+            self.shows_head(number, sha)  # `process` stops when GitHub still names the fix
+        except (Stop, subprocess.SubprocessError, OSError, ValueError):
+            pass  # the merge is pushed either way
         return sha
 
     def merge_newer_main(self, pr, state):
