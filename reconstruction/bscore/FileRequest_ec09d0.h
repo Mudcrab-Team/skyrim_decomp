@@ -17,7 +17,7 @@ struct FileRequest_ec09d0 {
     virtual void Unknown00();   // 00
     bool Wait(bool abBlock);    // compared: 0xec09d0
 
-    // set by the thread that carries the request out
+    // volatile: the thread that carries the request out sets it while the waiting loops here read it again
     volatile unsigned int uiState;  // 08
     unsigned int RequestingThread;  // 0C
 };

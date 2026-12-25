@@ -8,7 +8,7 @@
 // Adapted bodies: HashFileName_ec4350.
 #include "FreeFunction_ec4350.h"
 
-#include <cctype>
+extern "C" __declspec(dllimport) int tolower(int a_character);  // 0x17c91f8
 
 // Keeps the first and the last two letters and the length, and hashes what lies between and the extension.
 void HashFileName_ec4350(const unsigned char* a_name, const unsigned char* a_extension, FileNameHash_ec4350* a_hash)
