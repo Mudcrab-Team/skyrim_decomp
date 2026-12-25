@@ -1014,7 +1014,7 @@ def branch_url(owner, name):
 
 AUTOFIX_COMMENT = ('The bot fixed mechanical problems in your units and pushed one commit to your branch '
                    '(your authorship is credited in it): {what}. The new head is checked from the start; {needed}.')
-AUTOFIX_KEEPS_REVIEW = 'your self-review carries over and nothing is needed from you'
+AUTOFIX_KEEPS_REVIEW = 'a ready self-review of the previous head still counts'
 AUTOFIX_NEEDS_REVIEW = 'this changed code, so please check the commit and post a new self-review for the new head'
 AUTOFIX_WHAT = {'header': 'a unit header over the line budget was trimmed (free-text lines only; labels and '
                           'provenance lines are untouched)',
@@ -9447,7 +9447,8 @@ class Bot:
             before, after = findings(text), findings(new)
             path.write_text(text, encoding='utf-8', newline='')  # as it was: digests are over the bytes on disk
             # Nor a header problem: a header main already has is held to the rule only once it is edited.
-            header_before, header_after = (set(header_check.file_problems(name, source, main_text))
+            header_before, header_after = ({re.sub(r':\d+', '', line)
+                                            for line in header_check.file_problems(name, source, main_text)}
                                            for source in (text, new))
             if after <= before and header_after <= header_before:
                 edits[name] = (new, kinds)
@@ -11179,6 +11180,8 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
             bot.demand[0] = 0
             at_claim_limit = None  # the refusal, once a claim hits the operator's cap this tick
             waiting_for_claim = []
+            claims = getattr(bot, 'pr_claims', None)
+            no_claim_left = claims is not None and sum(holds_claim(bot, pr) for pr in prs) >= claims.cap
             rechecks = sum(executor is recheck_pool for executor in fast_lanes.values())
             try:
                 release_idle_claims(bot, pollable(prs, bot.maintainers), directory, inflight, leak_policy, gh)
@@ -11258,7 +11261,8 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                         continue
                     if (at_once is not None and len(running) >= at_once
                             and not merge_ready(state, pr, bot.maintainers)):
-                        bot.demand[0] += 1  # a PR that only waits for CI gives its place to this one
+                        if not no_claim_left or holds_claim(bot, pr):  # else it could not start in a free place
+                            bot.demand[0] += 1  # a PR that only waits for CI gives its place to this one
                         continue
                     if pr.get('mergeable') == 'CONFLICTING':
                         executor, lane = conflict_pool, conflict_slots
@@ -11267,7 +11271,8 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                     elif slot_free(len(on_pool), workers):
                         executor, lane = pool, slots
                     else:
-                        bot.demand[0] += 1
+                        if not no_claim_left or holds_claim(bot, pr):
+                            bot.demand[0] += 1
                         continue
                     if executor in fast_lanes.values():
                         continue
