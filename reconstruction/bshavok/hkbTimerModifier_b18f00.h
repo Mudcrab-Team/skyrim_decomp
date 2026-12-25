@@ -4,7 +4,7 @@
 // hkbTimerModifier: EXE_RTTI STANDIN; only what these functions need is declared
 // hkbEventProperty::id, hkbEventProperty::payload: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SetPayload, RemoveReference, alarmTime, alarm, secondsElapsed: GUESS(low); offsets and sizes are from the listing
-// hkbEventProperty: GUESS(low) STANDIN; only what these functions need is declared
+// hkbEventProperty: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what these functions need is declared
 #pragma once
 
 #include <cstddef>

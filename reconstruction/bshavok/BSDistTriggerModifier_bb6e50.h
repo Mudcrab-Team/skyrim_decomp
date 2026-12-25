@@ -4,7 +4,7 @@
 // BSDistTriggerModifier: EXE_RTTI STANDIN; only what these functions need is declared
 // hkbEventProperty::id, hkbEventProperty::payload: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SetPayload, RemoveReference, targetPosition, distance, distanceTrigger, triggerEvent: GUESS(low); offsets and sizes are from the listing
-// hkbEventProperty: GUESS(low) STANDIN; only what these functions need is declared
+// hkbEventProperty: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what these functions need is declared
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141f60000_6_o2.cpp:311 resembles BSDistTriggerModifier::BSDistTriggerModifier (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 

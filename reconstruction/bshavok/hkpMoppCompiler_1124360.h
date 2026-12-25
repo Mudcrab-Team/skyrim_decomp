@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; through hkReferencedObject_aac9a0.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// hkpMoppAssembler: EXE_RTTI
+// hkpMoppAssembler: EXE_RTTI STANDIN; only what these functions need is declared
 // hkpMoppAssemblerBase, unk00, unk18, hkpMoppCompiler, CreateAssembler, unk19, code: GUESS(low); offsets and sizes are from the listing
 #pragma once
 

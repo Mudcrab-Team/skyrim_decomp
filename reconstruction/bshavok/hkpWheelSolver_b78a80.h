@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; through hkpCdBody_b3fce0.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// WheelRow, offset, axis, value, solution, WheelInput, vectors, numRows, WheelOutput, unk00, solutions, RuntimeValue, unk04, BuildSolverRow, ReadNext, hkpWheelSolver, BuildRow: GUESS(low); offsets and sizes are from the listing
+// WheelRow, offset, axis, value, solution, WheelInput, pivotA, pivotB, axes, numRows, WheelOutput, unk00, solutions, RuntimeValue, unk04, BuildSolverRow, ReadNext, hkpWheelSolver, BuildRow: GUESS(low); offsets and sizes are from the listing
 #pragma once
 
 #include <cstddef>
@@ -18,8 +18,10 @@ struct WheelRow
 };
 struct WheelInput
 {
-    hkVector4    vectors[12];  // 00
-    std::int32_t numRows;      // C0
+    hkVector4    pivotA;    // 00
+    hkVector4    pivotB;    // 10
+    hkVector4    axes[10];  // 20
+    std::int32_t numRows;   // C0
 };
 struct WheelOutput
 {

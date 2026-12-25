@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; through hkpCdBody_b3fce0.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// GetSupportVertex, g_signMask, PlaneDistance, GetSupport: GUESS(low); offsets and sizes are from the listing
+// GetSupportVertex, PlaneDistance, GetSupport: GUESS(low); offsets and sizes are from the listing
 // ConvexHullView: GUESS(low) STANDIN; only what these functions need is declared
 #pragma once
 
@@ -11,7 +11,6 @@
 #include "hkpCdBody_b3fce0.h"
 
 void GetSupportVertex(void* a_hull, const hkVector4& a_direction, hkVector4& a_out);  // callee at 0x10f3e00
-extern const __m128 g_signMask;
 // How far the point lies above the plane.
 inline float PlaneDistance(const hkVector4& a_plane, const hkVector4& a_point)
 {

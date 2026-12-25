@@ -7,7 +7,7 @@
 // Adapted bodies: none
 #include "ArrayIterator_c76b50.h"
 
-// Points at the first element; an element size of 0 is looked up.
+// Points at the first element; an element size of 0 is asked of the owner. Its stride is asked for as well, but not used.
 void ArrayIterator::Initialize(void* a_first, void* a_second, ArrayImplementation* a_owner, std::int32_t a_size, void* a_data, std::int32_t a_count)
 {
     data = a_data;

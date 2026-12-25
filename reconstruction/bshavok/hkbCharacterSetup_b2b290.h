@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // hkbCharacterSetup: EXE_RTTI STANDIN; only what these functions need is declared
-// MapperSource, unk00, bones, numBones, CreateMapper, CreateFrom, SetMapper, source, unkA0, mapper: GUESS(low); offsets and sizes are from the listing
+// BoneArray, data, size, capacityAndFlags, Begin, GetSize, MapperSource, unk00, bones, CreateMapper, SetMapper, source, unkA0, mapper: GUESS(low); offsets and sizes are from the listing
 // Bases left out: hkbCharacterSetup (hkReferencedObject)
 #pragma once
 
@@ -11,18 +11,22 @@
 
 #include "hkpCdBody_b3fce0.h"
 
+struct BoneArray
+{
+    void*        Begin() const { return data; }
+    std::int32_t GetSize() const { return size; }
+
+    void*        data;              // 00
+    std::int32_t size;              // 08
+    std::int32_t capacityAndFlags;  // 0C
+};
+
 struct MapperSource
 {
     std::uint8_t unk00[0x10];  // 00
-    void*        bones;        // 10
-    std::int32_t numBones;     // 18
+    BoneArray    bones;        // 10
 };
 hkReferencedObject* CreateMapper(const void* a_skeleton, void* a_bones, std::int32_t a_numBones);  // callee at 0xc01090
-// Makes a mapper for the skeleton from a list of bones.
-inline hkReferencedObject* CreateFrom(const void* a_skeleton, void* a_bones, std::int32_t a_numBones)
-{
-    return CreateMapper(a_skeleton, a_bones, a_numBones);
-}
 class hkbCharacterSetup
 {
 public:

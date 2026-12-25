@@ -13,8 +13,8 @@ void hkpWheelSolver::BuildRow(void*, const std::int32_t*& a_program, const Runti
     WheelRow       row;
     std::uint64_t* solutions = a_out.solutions;
     a_program++;
-    row.axis = a_input.vectors[*a_program + 2ll];
-    row.offset.quad = _mm_sub_ps(a_input.vectors[0].quad, a_input.vectors[1].quad);  // subtracts all lanes at once
+    row.axis = a_input.axes[*a_program];
+    row.offset.quad = _mm_sub_ps(a_input.pivotA.quad, a_input.pivotB.quad);  // subtracts all lanes at once
     row.value = ReadNext(a_values);
     row.solution = solutions + a_input.numRows;
     BuildSolverRow(row, a_out, a_unk7);

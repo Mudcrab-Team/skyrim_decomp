@@ -7,7 +7,7 @@
 // Adapted bodies: none
 #include "hkbNameRegistry_b1d2b0.h"
 
-// Adds a name after a search for it.
+// Adds a name if the search for it ends below the number at 08, whose meaning is not known.
 void hkbNameRegistry::Add(const char* a_name)
 {
     if (Find(a_name) < numUnk) {

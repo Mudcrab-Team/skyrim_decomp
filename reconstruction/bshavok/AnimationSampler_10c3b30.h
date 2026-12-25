@@ -14,10 +14,12 @@ struct SampleEntry
     std::uint8_t unk00[0x10];  // 00
 };
 // Gives the block of an array back.
-inline void FreeArrayBuffer(hkMemoryAllocator& a_allocator, void* a_buffer, std::int32_t a_numBytes)
+template <class T>
+inline void FreeArrayBuffer(hkMemoryAllocator& a_allocator, T* a_buffer, std::int32_t a_numElements)
 {
-    a_allocator.BufFree(a_buffer, a_numBytes);
+    a_allocator.BufFree(a_buffer, a_numElements * static_cast<std::int32_t>(sizeof(T)));
 }
+
 struct SampleBuffer
 {
     // Starts empty.
@@ -31,7 +33,7 @@ struct SampleBuffer
     {
         _size = 0;
         if (_capacityAndFlags >= 0) {
-            FreeArrayBuffer(g_containerHeapAllocator, _data, (_capacityAndFlags & 0x3FFFFFFF) * 16);
+            FreeArrayBuffer(g_containerHeapAllocator, _data, _capacityAndFlags & 0x3FFFFFFF);
         }
     }
     SampleEntry* _data;              // 00

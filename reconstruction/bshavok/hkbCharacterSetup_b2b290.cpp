@@ -10,7 +10,7 @@
 // Makes a mapper for the skeleton in place of the old one.
 void hkbCharacterSetup::SetMapper(const void* a_skeleton)
 {
-    hkReferencedObject* created = CreateFrom(a_skeleton, source->bones, source->numBones);
+    hkReferencedObject* created = CreateMapper(a_skeleton, source->bones.Begin(), source->bones.GetSize());
     if (created) {
         created->AddReference();
     }

@@ -11,8 +11,7 @@
 void hkpPairDispatcher::Dispatch(const ObjectPair* a_pairs, std::int32_t a_numPairs)
 {
     while (--a_numPairs >= 0) {
-        const std::int64_t first = a_pairs->first->kind;
-        handlers[first][a_pairs->second->kind]->Handle(*a_pairs);
+        handlers[a_pairs->first->kind][a_pairs->second->kind]->Handle(*a_pairs);
         a_pairs++;
     }
 }

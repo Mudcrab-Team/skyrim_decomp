@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; through hkpCdBody_b3fce0.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Triple, z, hkpScaledBox, box, Include, TransformInto, Extend: GUESS(low); offsets and sizes are from the listing
+// hkpScaledBox, box, Include, TransformInto, Extend: GUESS(low); offsets and sizes are from the listing
 #pragma once
 
 #include <cstddef>
@@ -9,10 +9,6 @@
 
 #include "hkpCdBody_b3fce0.h"
 
-struct Triple
-{
-    float x, y, z;
-};
 class hkpScaledBox
 {
 public:

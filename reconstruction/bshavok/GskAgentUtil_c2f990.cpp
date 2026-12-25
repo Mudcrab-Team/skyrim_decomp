@@ -11,7 +11,7 @@
 void* GskAgentUtil::CreateCached(AgentEntry* a_entry, GskAgentData* a_data, const void* a_shapeA, const void* a_shapeB)
 {
     a_data->cache.Init(a_shapeA, a_shapeB);
-    const std::int32_t size = 2 * (a_data->cache.dimA + 4 * a_data->cache.dimB + a_data->cache.numPoints) + 4;
+    const std::int32_t size = a_data->cache.GetSize();
     a_entry->size = 0;
-    return reinterpret_cast<std::uint8_t*>(a_data) + ((size + 0x1Bll) & ~15ll);
+    return reinterpret_cast<std::uint8_t*>(a_data) + AlignUp16(offsetof(GskAgentData, cache) + size);
 }

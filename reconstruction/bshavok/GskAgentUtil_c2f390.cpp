@@ -19,7 +19,6 @@ void* GskAgentUtil::Create(const AgentInput& a_input, AgentEntry* a_entry, GskAg
     }
     a_entry->size = 0;
     a_data->flags &= ~0x10;
-    *reinterpret_cast<std::uint32_t*>(&a_data->cache) = 0;
-    const std::int32_t size = 2 * (a_data->cache.dimA + 4 * a_data->cache.dimB + a_data->cache.numPoints) + 0x10;
-    return reinterpret_cast<std::uint8_t*>(a_data) + ((size + 15) & ~15);
+    a_data->cache.Reset();
+    return a_data->End();
 }

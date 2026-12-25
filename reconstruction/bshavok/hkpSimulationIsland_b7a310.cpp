@@ -7,7 +7,7 @@
 // Adapted bodies: none
 #include "hkpSimulationIsland_b7a310.h"
 
-// Removes entities at or above the limit until memory suffices.
+// Removes entities at or above the limit as long as memory is short.
 void hkpSimulationIsland::RemoveLowQuality(std::int32_t a_limit, std::int32_t a_numBytes, std::int32_t& a_highest)
 {
     for (std::int32_t i = entities._size - 1; i >= 0; i--) {
@@ -15,7 +15,7 @@ void hkpSimulationIsland::RemoveLowQuality(std::int32_t a_limit, std::int32_t a_
         const std::int32_t quality = entity->quality;
         if (quality >= a_limit) {
             world->removeEntity(entity);
-            if (!hkMemorySystem::GetInstance().IsBelowLimit(a_numBytes)) {
+            if (!hkMemorySystem::GetInstance().IsShortOf(a_numBytes)) {
                 break;
             }
         } else {

@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpEntity, hkpWorld, hkMemorySystem, hkpSimulationIsland: EXE_RTTI STANDIN; only what these functions need is declared
 // hkpSimulationIsland::world, hkpSimulationIsland::entities: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// unk00, quality, removeEntity, Unk00, Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, Unk07, IsBelowLimit, GetInstance, RemoveLowQuality, unk28: GUESS(low); offsets and sizes are from the listing
+// unk00, quality, removeEntity, Unk00, Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, Unk07, IsShortOf, GetInstance, RemoveLowQuality, unk28: GUESS(low); offsets and sizes are from the listing
 // Bases left out: hkpEntity (hkpWorldObject); hkpWorld (hkReferencedObject); hkpSimulationIsland (hkpConstraintOwner)
 #pragma once
 
@@ -34,7 +34,7 @@ public:
     virtual void Unk05();
     virtual void Unk06();
     virtual void Unk07();
-    virtual bool IsBelowLimit(std::int32_t a_numBytes);
+    virtual bool IsShortOf(std::int32_t a_numBytes);
     static hkMemorySystem& GetInstance();  // callee at 0xabfb50
 };
 class hkpSimulationIsland

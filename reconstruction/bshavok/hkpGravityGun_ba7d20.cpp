@@ -13,6 +13,6 @@ hkpRigidBody* hkpGravityGun::ReleaseObject(std::int32_t a_index)
     hkpRigidBody* body = grabbedBodies._data[a_index];
     RemoveAtAndCopy(grabbedBodies, a_index);
     body->SetGravityFactor(body->GetGravityFactor() * 0.01f);
-    body->RemoveReference();
+    body->RemoveReference();  // as in the original, before the body is handed out
     return body;
 }

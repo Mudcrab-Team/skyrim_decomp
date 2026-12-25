@@ -16,5 +16,5 @@ void hkVectorN::SetReference(float* a_values, std::int32_t a_size)
     data = reinterpret_cast<hkVector4*>(a_values);
     size = a_size;
     flags = 0;
-    IsOk();
+    IsOk();  // presumably left over from a check of debug builds
 }

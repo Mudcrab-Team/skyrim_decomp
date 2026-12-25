@@ -13,7 +13,7 @@ void hkaMirroredSkeleton::SwapPairs(hkQsTransform* a_pose, const std::int16_t* a
     for (std::int32_t i = 0; i < a_numBones; i++) {
         const std::int32_t pair = a_pairs[i];
         if (pair >= 0 && pair < i) {
-            hkQsTransform&      other = *(a_pose + pair);
+            hkQsTransform&      other = a_pose[pair];
             const hkQsTransform saved = a_pose[i];
             a_pose[i] = other;
             other = saved;

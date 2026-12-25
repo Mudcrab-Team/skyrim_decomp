@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpShapeCollection, hkpMeshShape: EXE_RTTI STANDIN; only what these functions need is declared
 // hkpShapeCollection::disableWelding, hkpShapeCollection::collectionType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// g_ones, _data, _size, _capacityAndFlags, scaling, numBitsForSubpartIndex, subparts, weldingInfo, weldingType, radius: GUESS(low); offsets and sizes are from the listing
+// _data, _size, _capacityAndFlags, scaling, numBitsForSubpartIndex, subparts, weldingInfo, weldingType, radius: GUESS(low); offsets and sizes are from the listing
 // EmptyArray: GUESS(low) STANDIN; only what these functions need is declared
 #pragma once
 
@@ -12,7 +12,6 @@
 
 #include "hkpCdBody_b3fce0.h"
 
-extern const __m128 g_ones;
 class hkpShapeCollection : public hkpShape, public hkpShapeContainer
 {
 public:
