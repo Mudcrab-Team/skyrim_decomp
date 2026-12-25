@@ -1,10 +1,10 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names; CommonLibSSE-NG declarations; through hkpCdBody_b3fce0.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// hkpWorld: EXE_RTTI STANDIN; only what these functions need is declared
+// hkpShapePhantom, hkpWorld: EXE_RTTI STANDIN; only what these functions need is declared
 // hkpWorld::criticalOperationsLockCount, hkpWorld::blockExecutingPendingOperations, hkpWorld::pendingOperationQueueCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkpWorld::pendingOperations: CRASHLOGGER_PDB(59818@2026.10.24)
-// UnlockCriticalOperations, ExecutePendingBodyOperations, ExecutePendingOperations, QueueOperation, unk010, pendingBodyOperations, unk0FC, unk101: GUESS(low); offsets and sizes are from the listing
+// UnlockCriticalOperations, Functionb5e5d0, Functionb6a840, Functionb5e430, ExecutePendingBodyOperations, ExecutePendingOperations, QueueOperation, unk010, pendingBodyOperations, unk0FC, unk101: GUESS(low); offsets and sizes are from the listing
 // Adapted bodies: none
 #pragma once
 
@@ -13,6 +13,7 @@
 
 #include "hkpCdBody_b3fce0.h"
 
+class hkpShapePhantom;
 class hkpWorld : public hkReferencedObject
 {
 public:
@@ -30,6 +31,10 @@ public:
             }
         }
     }
+
+    void Functionb5e5d0(hkpShapePhantom* a_phantom);  // callee at 0xb5e5d0
+    void Functionb6a840(hkpShapePhantom* a_phantom);  // callee at 0xb6a840
+    void Functionb5e430(hkpShapePhantom* a_phantom);  // callee at 0xb5e430
 
     void ExecutePendingBodyOperations();                   // callee at 0xb5c3e0
     void ExecutePendingOperations();                       // callee at 0xb5c400

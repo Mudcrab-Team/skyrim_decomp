@@ -4,7 +4,7 @@
 // hkpAction, hkpSimulationIsland, hkpWorld, hkpContinuousSimulation: EXE_RTTI STANDIN; only what these functions need is declared
 // hkpSimulationIsland::actions: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkStepInfo: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what these functions need is declared
-// unk00, Unk01, Unk02, ApplyAction, unk010, activeIslands, unk050, stepInfo, ApplyActions, unk10, world: GUESS(low); offsets and sizes are from the listing
+// startTime, endTime, deltaTime, invDeltaTime, unk00, Unk01, Unk02, ApplyAction, unk010, activeIslands, unk050, stepInfo, ApplyActions, unk10, world: GUESS(low); offsets and sizes are from the listing
 // Bases left out: hkpSimulationIsland (hkpConstraintOwner); hkpContinuousSimulation (hkpSimulation)
 #pragma once
 
@@ -15,7 +15,10 @@
 
 struct hkStepInfo
 {
-    float unk00[4];  // 00
+    float startTime;     // 00
+    float endTime;       // 04
+    float deltaTime;     // 08
+    float invDeltaTime;  // 0C
 };
 
 class hkpAction : public hkReferencedObject

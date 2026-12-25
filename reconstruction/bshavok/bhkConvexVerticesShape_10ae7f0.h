@@ -2,13 +2,14 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // NiBinaryStream, NiStream, bhkConvexVerticesShape: EXE_RTTI STANDIN; only what these functions need is declared
-// Writer, Unk01, Unk02, GetPosition, position, unk0C, writer, unk000, output, WriteWords, WriteToStream, PlaneArray, unk00, SaveArray, material, radius, vertices, planes, Unk00, Unk03, Unk04, Unk05, Unk06, Unk07, Unk08, Unk09, Unk0A, Unk0B, Unk0C, Unk0D, Unk0E, Unk0F, Unk10, Unk11, Unk12, Unk13, Unk14, Unk15, Unk16, Unk17, Unk18, Unk19, Unk1A, Unk1B, Unk1C, Unk1D, Unk1E, Unk1F, Unk20, Unk21, Unk22, Unk23, Unk24, Unk25, Unk26, Unk27, Unk28, Unk29, Unk2A, Unk2B, Unk2C, Unk2D, Unk2E, GetCinfo, Function10ae7f0: GUESS(low); offsets and sizes are from the listing
+// Writer, Unk01, Unk02, GetPosition, position, unk0C, writer, unk000, output, WriteWords, WriteToStream, VectorArray, data, size, capacityAndFlags, SaveArray, material, radius, vertices, planes, Unk00, Unk03, Unk04, Unk05, Unk06, Unk07, Unk08, Unk09, Unk0A, Unk0B, Unk0C, Unk0D, Unk0E, Unk0F, Unk10, Unk11, Unk12, Unk13, Unk14, Unk15, Unk16, Unk17, Unk18, Unk19, Unk1A, Unk1B, Unk1C, Unk1D, Unk1E, Unk1F, Unk20, Unk21, Unk22, Unk23, Unk24, Unk25, Unk26, Unk27, Unk28, Unk29, Unk2A, Unk2B, Unk2C, Unk2D, Unk2E, GetCinfo, Function10ae7f0: GUESS(low); offsets and sizes are from the listing
 // ShapeCinfo: GUESS(low) STANDIN; only what these functions need is declared
 // Bases left out: bhkConvexVerticesShape (bhkConvexShape)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include <intrin.h>
 
 class NiBinaryStream
 {
@@ -47,19 +48,21 @@ inline void WriteToStream(NiStream& a_stream, const T& a_value)
     WriteWords(output, &a_value, sizeof(T));
 }
 
-struct PlaneArray
+struct VectorArray
 {
-    std::uint8_t unk00[0x10];  // 00
+    __m128*      data;              // 00
+    std::int32_t size;              // 08
+    std::int32_t capacityAndFlags;  // 0C
 };
 
-void SaveArray(NiStream& a_stream, const PlaneArray& a_array);  // callee at 0x10af390
+void SaveArray(NiStream& a_stream, const VectorArray& a_array);  // callee at 0x10af390
 
 struct ShapeCinfo
 {
     std::uint32_t material;  // 00
     float         radius;    // 04
-    PlaneArray    vertices;  // 08
-    PlaneArray    planes;    // 18
+    VectorArray    vertices;  // 08
+    VectorArray    planes;    // 18
 };
 
 class bhkConvexVerticesShape

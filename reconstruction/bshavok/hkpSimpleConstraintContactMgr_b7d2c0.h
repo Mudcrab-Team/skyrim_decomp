@@ -1,10 +1,10 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations; through hkReferencedObject_aac9a0.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// hkpConstraintInstance, hkpSimpleContactConstraintData, hkpSimpleConstraintContactMgr: EXE_RTTI STANDIN; only what these functions need is declared
+// hkpWorld, hkpConstraintInstance, hkpSimpleContactConstraintData, hkpSimpleConstraintContactMgr: EXE_RTTI STANDIN; only what these functions need is declared
 // hkpConstraintInstance::data, hkpConstraintInstance::entities: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // unk10, unk20, unk00, numContactPoints, atom, unk48, RemoveConstraintNow, world, constraintData, constraint: GUESS(low); offsets and sizes are from the listing
-// ContactAtom, WorldView: GUESS(low) STANDIN; only what these functions need is declared
+// ContactAtom: GUESS(low) STANDIN; only what these functions need is declared
 // Bases left out: hkpSimpleContactConstraintData (hkpConstraintData); hkpSimpleConstraintContactMgr (hkpDynamicsContactMgr, hkpContactMgr)
 #pragma once
 
@@ -40,7 +40,7 @@ public:
     std::uint8_t unk48[0x8];   // 48
 };
 
-class WorldView
+class hkpWorld
 {
 public:
     void RemoveConstraintNow(hkpConstraintInstance* a_constraint, std::int32_t a_unk2);  // callee at 0xb5ea10
@@ -52,7 +52,7 @@ public:
     virtual ~hkpSimpleConstraintContactMgr();
 
     std::uint8_t                   unk10[0x8];      // 10
-    WorldView*                     world;           // 18
+    hkpWorld*                      world;           // 18
     std::uint8_t                   unk20[0x8];      // 20
     hkpSimpleContactConstraintData constraintData;  // 28
     hkpConstraintInstance          constraint;      // 78

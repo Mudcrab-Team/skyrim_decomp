@@ -24,7 +24,7 @@ class hkpRigidBody
 {
 public:
     std::uint8_t unk00[0x10];  // 00
-    bhkWorld*    world;        // 10
+    ahkpWorld*   world;        // 10
 };
 
 class bhkCharRigidBodyController

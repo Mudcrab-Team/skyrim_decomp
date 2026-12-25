@@ -2,13 +2,13 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
-// 0xb5e980 WorldView::RemoveAction
-// CI hash: 0xb5e980 ?RemoveAction@WorldView@@QEAAPEAVhkpAction@@PEAV2@H@Z
+// 0xb5e980 hkpWorld::RemoveAction
+// CI hash: 0xb5e980 ?RemoveAction@hkpWorld@@QEAAPEAVhkpAction@@PEAV2@H@Z
 // Adapted bodies: none
-#include "WorldView_b5e980.h"
+#include "hkpWorld_b5e980.h"
 
 // Takes the action out, then tells the listeners if that is wanted. The result is the action itself.
-hkpAction* WorldView::RemoveAction(hkpAction* a_action, std::int32_t a_fireCallbacks)
+hkpAction* hkpWorld::RemoveAction(hkpAction* a_action, std::int32_t a_fireCallbacks)
 {
     criticalOperationsLockCount++;
     RemoveActionNow(a_action);

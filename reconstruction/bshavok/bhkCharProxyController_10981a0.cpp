@@ -10,7 +10,7 @@
 // Tells the controller and the listener of the game what the character ran into.
 void bhkCharProxyController::characterInteractionCallback(hkpCharacterProxy*, hkpCharacterProxy* a_other, const hkpCharacterObjectInteractionEvent& a_event)
 {
-    void* target = FindTarget(0x3EA, a_other->GetUnkb9ddf0());
+    void* target = FindTarget(0x3EA, a_other->GetPhantom());
     controller.Function1066f50(target, a_event);
     if (g_interactionListener) {
         g_interactionListener->OnInteraction(&controller, target);

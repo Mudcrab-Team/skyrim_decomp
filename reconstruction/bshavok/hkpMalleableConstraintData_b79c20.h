@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // hkpConstraintData, hkpMalleableConstraintData: EXE_RTTI STANDIN; only what these functions need is declared
-// JacobianInput, unk00, tau, unk28, ConstraintAtom, type, atoms, sizeOfAtoms, BuildJacobianOfBridge, BuildJacobianOfAtoms, Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, Unk07, Unk08, Unk09, Unk0A, Unk0B, Unk0C, Unk0D, Unk0E, Unk0F, Unk10, Unk11, GetConstraintInfo, BuildJacobian, inner, unk20, strength: GUESS(low); offsets and sizes are from the listing
+// JacobianInput, unk00, tau, unk28, ConstraintAtom, type, atoms, sizeOfAtoms, BuildJacobianOfBridge, BuildJacobianOfAtoms, Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, Unk07, Unk08, Unk09, Unk0A, Unk0B, Unk0C, Unk0D, Unk0E, Unk0F, Unk10, Unk11, GetConstraintInfo, BuildJacobian, inner, unk20, strength, unk04, unk08, unk0C, unk10, unk14, unk18, unk1C, unk2C, unk30, unk38, unk40, unk48, unk50, unk58, unk60, unk68, unk70, unk78, unk80, unk88, unk8C, unk90, unk98: GUESS(low); offsets and sizes are from the listing
 // ConstraintInfo: GUESS(low) STANDIN; only what these functions need is declared
 // hkpConstraintData::userData: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
@@ -14,9 +14,33 @@
 
 struct JacobianInput
 {
-    float unk00[9];   // 00
-    float tau;        // 24
-    float unk28[30];  // 28
+    float         unk00;  // 00
+    float         unk04;  // 04
+    float         unk08;  // 08
+    float         unk0C;  // 0C
+    float         unk10;  // 10
+    float         unk14;  // 14
+    float         unk18;  // 18
+    float         unk1C;  // 1C
+    float         unk20;  // 20
+    float         tau;    // 24
+    float         unk28;  // 28
+    float         unk2C;  // 2C
+    const void*   unk30;  // 30
+    const void*   unk38;  // 38
+    std::uint64_t unk40;  // 40
+    std::uint64_t unk48;  // 48
+    std::uint64_t unk50;  // 50
+    std::uint64_t unk58;  // 58
+    std::uint64_t unk60;  // 60
+    std::uint64_t unk68;  // 68
+    const void*   unk70;  // 70
+    std::uint64_t unk78;  // 78
+    std::uint64_t unk80;  // 80
+    std::int32_t  unk88;  // 88
+    std::int32_t  unk8C;  // 8C
+    std::uint64_t unk90;  // 90
+    std::uint64_t unk98;  // 98
 };
 
 struct ConstraintAtom
