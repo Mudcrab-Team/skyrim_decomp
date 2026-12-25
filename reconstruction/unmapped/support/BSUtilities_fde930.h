@@ -5,10 +5,10 @@
 // BSUtilities_fde930::GenerateConvexHull2D, Deallocate, Allocate, apScrapHeap, auiInCount, apIn, auiOutCount, apOut: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the code that the .cpp names, in a class named here
 // BSTPointDefaultOps_fde930, QuickHullList_fde930, BSUtilities_fde930, SignedDistance_fde930, QuickHull2D_fde930: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the code that the .cpp names, with an address added here
 // ScrapHeap_fde930: STANDIN GUESS(low); partial view of ScrapHeap (leaves/ScopedScrapDtor.h): as the code the .cpp names has it
-// BSTPoint2_fde930: STANDIN GUESS(low); partial view of BSTPoint2 (skyrim/camera/TESCamera.h): as the code the .cpp names has it
-// BSTPoint3_fde930: STANDIN GUESS(low); partial view of BSTPoint3 (skyrim/camera/TESCamera.h): as the code the .cpp names has it
+// BSTPoint2_fde930, BSTPoint2_fde930::x, BSTPoint2_fde930::y: STANDIN GUESS(low); partial view of BSTPoint2 (skyrim/camera/TESCamera.h): as the code the .cpp names has it
+// BSTPoint3_fde930, BSTPoint3_fde930::x, BSTPoint3_fde930::y, BSTPoint3_fde930::z: STANDIN GUESS(low); partial view of BSTPoint3 (skyrim/camera/TESCamera.h): as the code the .cpp names has it
 // first, uiPoint, uiNext: GUESS(low); names chosen here: unk and Unk_ names say the place, the others the use
-// aAlignment, aLine, aSize, apHull, apMem, apuiSet, auiFreeHull, auiPt0, auiPt1, auiSetCount, distance, farthest, firstHull, firstX, firstY, index, lastHull, lastIndex, lastX, lastY, line, maxDistance, newHull, normalX, normalY, point, setA, setB, sizeof, uisetCountA: GUESS(low) STANDIN; placeholder names
+// aAlignment, aLine, aSize, apHull, apMem, apuiSet, auiFreeHull, auiPt0, auiPt1, auiSetCount, distance, farthest, firstHull, firstX, firstY, index, lastHull, lastIndex, lastX, lastY, line, maxDistance, newHull, normalX, normalY, point, setA, setB, uisetCountA: GUESS(low) STANDIN; placeholder names
 // klineA, klineB, uisetCountB: GUESS(low)
 // kNoPoint: GUESS(low); own name
 #pragma once

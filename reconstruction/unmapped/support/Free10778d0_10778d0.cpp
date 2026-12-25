@@ -21,7 +21,9 @@ void Free10778d0::Function10778d0(Ragdoll_10778d0* ragdoll)
             {
                 Constraint_10778d0* pkConstraint = pkBone->m_pConstraint;
                 if (pkConstraint->Type() == 13)
+                {
                     pkConstraint = pkConstraint->Unwrap_b79bc0();
+                }
                 if (pkConstraint != 0)
                 {
                     switch (pkConstraint->Type())
