@@ -1,9 +1,9 @@
 // Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing; bscore/NiStandardAllocator_eaf760.h; bscore/BSThread_ce3fe0.h, labelled there; declarations of gamebryo/nimain/NiFixedAllocator_eb0530.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
-// NiFixedAllocator_eb07d0::Allocate: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// NiFixedAllocator_eb07d0::Allocate: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); in a class named here
 // Init, data, firstAvailable, blocksAvailable, pvMem, stSizeInBytes, blockSize, blocks, i, p, newChunk, result: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
-// Chunk, Reserve, m_stBlockSize, m_ucNumBlocks, m_pkChunks, m_stNumChunks, m_stMaxNumChunks, m_pkAllocChunk, m_pkDeallocChunk, m_pkEmptyChunk, m_kCriticalSection, count: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// Chunk, Reserve, m_stBlockSize, m_ucNumBlocks, m_pkChunks, m_stNumChunks, m_stMaxNumChunks, m_pkAllocChunk, m_pkDeallocChunk, m_pkEmptyChunk, m_kCriticalSection, count: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); in a class named here
 // NiFixedAllocator_eb07d0: STANDIN GUESS(low); partial view of NiFixedAllocator (gamebryo/nimain/NiFixedAllocator_eb0530.h): what the code uses
 // Functioneacb50, unk09, unk0A, unk0C, unk40: GUESS(low); names chosen here
 // CalleeEACAF0: from bscore/NiStandardAllocator_eaf760.h, labelled there

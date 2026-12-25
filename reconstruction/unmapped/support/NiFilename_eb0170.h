@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed; adapted bodies: NiFilename_eb0170::Makepath.
 // uiLen, uiDirLen, cLast, uiSubDirLen, uiPathLen: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
-// NiFilename_eb0170::Makepath, m_acDir, m_acDrive, m_acExt, m_acFname, m_acSubDir, apcStr, auiStrLen: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
-// NiFilename_eb0170: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
+// NiFilename_eb0170::Makepath, m_acDir, m_acDrive, m_acExt, m_acFname, m_acSubDir, apcStr, auiStrLen: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); in a class named here
+// NiFilename_eb0170: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); with an address added here
 // strcat_s: GUESS(low); C runtime function, declared by the included header <cstring>
 // g_text18245e0, g_text17f5da0: GUESS(low); names chosen here: unk and Unk_ names say the place, the others the use
 #pragma once

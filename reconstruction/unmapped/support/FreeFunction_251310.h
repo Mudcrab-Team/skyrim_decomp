@@ -4,7 +4,7 @@
 // Function251310: GUESS(low); the body is adapted from the file named in the .cpp
 // apThis, apCopyIntoList, cur, data, copy: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
 // TESRegionDataList_251310: GUESS(low) STANDIN; partial view of TESRegionDataList (skyrim_shared/world/TESRegionDataList_250e60.h): what the code uses
-// TESRegionData_251310: GUESS(low) STANDIN; partial view of TESRegionData (skyrim_shared/world/TESRegionData.h): only the slots the code calls
+// TESRegionData_251310: GUESS(low) STANDIN; partial view of TESRegionData (skyrim_shared/world/TESRegionData.h): the slots up to 04, the last one the code calls
 // list, item, next, unk10, a_flag, a_size, a_data, Unk_01 to Unk_03, Unk_04, Function250f40: GUESS(low); names chosen here
 // MemoryManager, Instance, Allocate: from bscore/MemoryManager.h, labelled there
 #pragma once
@@ -13,7 +13,7 @@
 #include <cstddef>
 #include <cstdint>
 
-// A piece of region data: its destructor and the slot that makes a copy.
+// A piece of region data. The code calls the destructor and slot 04, which makes a copy; 01 to 03 keep their places.
 class TESRegionData_251310
 {
 public:

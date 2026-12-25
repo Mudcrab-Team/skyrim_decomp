@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed; adapted bodies: NiPath_ead950::StripAbsoluteBase.
 // drive: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
-// NiPath_ead950::StripAbsoluteBase, pcAbsolutePath: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// NiPath_ead950::StripAbsoluteBase, pcAbsolutePath: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); in a class named here
 // NiPath_ead950: STANDIN GUESS(low); partial view of NiPath (gamebryo/nimain/NiPath_ead8a0.h): what the code uses
 // Function15a97e0: from unmapped/support/FreeFunction_128ee70.h, labelled there
 // g_text19b678c, g_text18245e0: GUESS(low); names chosen here

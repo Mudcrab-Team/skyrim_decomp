@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // aSegment1Start, aSegment1End, aSegment2Start, aSegment2End, edgeVerts2D, i, vert, iEdge, iNext, vec, edgeVec: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// BSNavmesh_11e5120::FindInterectingEdge, Vertices, Triangles, x, y, ausTri, aIgnoreEdge, aStartPoint, aEndPoint, apReturnIntersection, other, rhs, fX, fY: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
-// BSNavmesh_11e5120, NiPoint2_11e5120, NiPoint3_11e5120: STANDIN GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here; partial views, only what the code uses is declared
+// BSNavmesh_11e5120::FindInterectingEdge, Vertices, Triangles, x, y, ausTri, aIgnoreEdge, aStartPoint, aEndPoint, apReturnIntersection, other, rhs, fX, fY: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); in a class named here
+// BSNavmesh_11e5120, NiPoint2_11e5120, NiPoint3_11e5120: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); with an address added here; partial views, only what the code uses is declared
 // VertexArray_11e5120, TriangleArray_11e5120, Function11faaf0, data, unk00, unk08, a_index: GUESS(low)
 // BSNavmeshTriangle, vertices: from skyrim_shared/pathfinding/BSNavmeshTriangle_11fdf90.h, labelled there
 // copy: GUESS(low); name chosen here

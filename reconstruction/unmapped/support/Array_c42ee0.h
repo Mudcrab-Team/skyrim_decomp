@@ -4,7 +4,7 @@
 // item, i: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ReferenceIDArray_c42ee0: GUESS(low); the momusdigital/f4_decomp code that the .cpp names has no such name
 // Array_c42ee0: STANDIN GUESS(low); the momusdigital/f4_decomp code that the .cpp names has no such name
-// Array_c42ee0::DestructItems, data, location, referenceIDs: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// Array_c42ee0::DestructItems, data, location, referenceIDs: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); in a class named here
 // a_startIndex, a_count: GUESS(low); momusdigital/f4_decomp declares no such name in this class
 // BSTArray: from bscore/BSTArray.h, labelled there
 #pragma once

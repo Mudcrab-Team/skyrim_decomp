@@ -1,14 +1,14 @@
 // Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing; unmapped/support/FreeFunction_100f5c0.h; declarations of bsshader/Renderer_1008c40.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
-// Renderer_100f980::CopyTexturesOffline: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// Renderer_100f980::CopyTexturesOffline: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); in a class named here
 // apDst, auiTextureCount, apSrc, aiDstX, aiDstY, pdst, dst, destination, src_w, src_h, i, psrc, src, image, rect, pnewTex, SRVDesc: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
-// TexMetadata_100f980, Image_100f980, Rect_100f980, DXGI_FORMAT_100f980, D3D11_SRV_DIMENSION_100f980, DXGI_FORMAT_R8G8B8A8_UNORM_100f980, D3D11_SRV_DIMENSION_TEXTURE2D_100f980, CaptureTexture_1029fd0, CopyRectangle_1028de0, CreateTexture_10299f0: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
-// DXGI_FORMAT_UNKNOWN, D3D11_SRV_DIMENSION_UNKNOWN, GetTextureDimensions, Release, GetResource, GetImage, GetDesc, Data, view, imageCount, allocationSize, metadata, images, pixels, device, context, Width, Height, x, y, w, h, Format, ViewDimension, MipLevels, MostDetailedMip, FirstArraySlice, ArraySize, Texture2D, Texture2DArray, texture, width, height, resource, desc, left, top: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// TexMetadata_100f980, Image_100f980, Rect_100f980, DXGI_FORMAT_100f980, D3D11_SRV_DIMENSION_100f980, DXGI_FORMAT_R8G8B8A8_UNORM_100f980, D3D11_SRV_DIMENSION_TEXTURE2D_100f980, CaptureTexture_1029fd0, CopyRectangle_1028de0, CreateTexture_10299f0: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); with an address added here
+// DXGI_FORMAT_UNKNOWN, D3D11_SRV_DIMENSION_UNKNOWN, GetTextureDimensions, Release, GetResource, GetImage, GetDesc, Data, view, imageCount, allocationSize, metadata, images, pixels, device, context, Width, Height, x, y, w, h, Format, ViewDimension, MipLevels, MostDetailedMip, FirstArraySlice, ArraySize, Texture2D, Texture2DArray, texture, width, height, resource, desc, left, top: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); in a class named here
 // IUnknown_100f980: STANDIN GUESS(low); partial view of IUnknown (bsshader/Renderer_1008c40.h): what the code uses
 // Renderer_100f980: STANDIN GUESS(low); partial view of Renderer (bsshader/Renderer_1008c40.h): what the code uses
-// ID3D11Device_100f980, ID3D11DeviceContext_100f980: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
-// Texture_100f980, ScratchImage_100f980, RendererData_100f980, ID3D11DeviceChild_100f980, ID3D11Resource_100f980, ID3D11ShaderResourceView_100f980, ID3D11Texture2D_100f980, D3D11_TEXTURE2D_DESC_100f980, D3D11_SHADER_RESOURCE_VIEW_DESC_100f980, D3D11_TEX2D_SRV_100f980: STANDIN GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
+// ID3D11Device_100f980, ID3D11DeviceContext_100f980: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); with an address added here
+// Texture_100f980, ScratchImage_100f980, RendererData_100f980, ID3D11DeviceChild_100f980, ID3D11Resource_100f980, ID3D11ShaderResourceView_100f980, ID3D11Texture2D_100f980, D3D11_TEXTURE2D_DESC_100f980, D3D11_SHADER_RESOURCE_VIEW_DESC_100f980, D3D11_TEX2D_SRV_100f980: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); with an address added here
 // unk08, unk00, unk30, Unk_00, Unk_01, Unk_03, Unk_04, Unk_05, Unk_06, Unk_07, Unk_08, Unk_09: GUESS(low); names chosen here
 // GlobalSink_100f5c0, g_sink_3330190, CreateShaderResourceView: from unmapped/support/FreeFunction_100f5c0.h, labelled there
 #pragma once

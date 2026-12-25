@@ -3,8 +3,9 @@
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Functionbfb3b0: GUESS(low); name chosen here, body adapted from the file named in the .cpp
 // array, items, index: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
-// data, size, capacity: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
-// Object_bfb3b0, Item_bfb3b0: STANDIN GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
+// data, size, capacity: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); in a class named here
+// Object_bfb3b0: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); with an address added here
+// Item_bfb3b0: STANDIN GUESS(low)
 // value08, unk00: GUESS(low); names chosen here
 // BlockFree, GetArrayHeap: from bshavok/LocalPointerArray_1b2b10.h, labelled there
 // Functionaa77d0: from unmapped/support/FreeFunction_aa77d0.h, labelled there

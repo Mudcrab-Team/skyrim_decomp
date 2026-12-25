@@ -4,7 +4,7 @@
 // Function11133d0: GUESS(low); name chosen here, body adapted from the file named in the .cpp
 // apArg1, apArg2, verts: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); names adapted from the file named in the .cpp
 // StridedVertices_11133d0, strided: GUESS(low); the momusdigital/f4_decomp code that the .cpp names has no such name
-// Object_11133d0: STANDIN GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
+// Object_11133d0: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); with an address added here
 // numVertices, striding: GUESS(low); momusdigital/f4_decomp declares no such name in this class
 // VertexArray_11133d0: STANDIN GUESS(low); own declaration of only what the code uses
 // Function11286c0, Function11132b0, data, size, capacityAndFlags, value08, value18, unk00, unk0C, unk10, kDontFree, kCapacityMask: GUESS(low)

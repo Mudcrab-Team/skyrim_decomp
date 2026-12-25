@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // iNode, spline, kNode, kNext: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// BSPathingSolution_11d8ef0::FindTangentAndAccelerationOnPath, SetKeys, FindTangentAndAccelerationOnSpline, CurrentPathingNodes, x, y, z, size, data, SplineDelta, fOneOverDeltaSqrXYLength, Location, Tangent, afCurrentParameter, arReturnTangent, arReturnAcceleration, afParameter, arReturnAcc, arLocation1, arTangent1, arLocation2, arTangent2: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
-// BSPathingSolution_11d8ef0, NiPoint3_11d8ef0, BSPathingSpline_11d8ef0, BSPathingNode_11d8ef0, BSPathingNodeArray_11d8ef0: STANDIN GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here; partial views, only what the code uses is declared
+// BSPathingSolution_11d8ef0::FindTangentAndAccelerationOnPath, SetKeys, FindTangentAndAccelerationOnSpline, CurrentPathingNodes, x, y, z, size, data, SplineDelta, fOneOverDeltaSqrXYLength, Location, Tangent, afCurrentParameter, arReturnTangent, arReturnAcceleration, afParameter, arReturnAcc, arLocation1, arTangent1, arLocation2, arTangent2: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); in a class named here
+// BSPathingSolution_11d8ef0, NiPoint3_11d8ef0, BSPathingSpline_11d8ef0, BSPathingNode_11d8ef0, BSPathingNodeArray_11d8ef0: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); with an address added here; partial views, only what the code uses is declared
 // i, unk00, unk0C, unk18, unk24, unk08, unk10, unk14, unk44: GUESS(low)
 // g_unk331c458, g_unk331c45c, g_unk331c460: GUESS(low); read-only values declared here under the spelling main already uses
 #pragma once

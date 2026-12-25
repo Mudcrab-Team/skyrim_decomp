@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // eul0, eul1, i, ui, equal: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
-// NiEulerRotKey_f6e310, NiFloatKey_f6e310: STANDIN GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
-// KeyType, EqualFunction, m_uiNumKeys, m_eType, m_ucSizes, m_apkKeys, Equal, key0, key1, size: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// NiEulerRotKey_f6e310, NiFloatKey_f6e310: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); with an address added here
+// KeyType, EqualFunction, m_uiNumKeys, m_eType, m_ucSizes, m_apkKeys, Equal, key0, key1, size: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); in a class named here
 // index, bytes: GUESS(low); momusdigital/f4_decomp declares no such name in this class
 // NiAnimationKey_f6e310: GUESS(low) STANDIN; partial view of NiAnimationKey (gamebryo/nianimation/NiAnimationKey.h), which lacks Equal; NiEulerRotKey and NiFloatKey likewise
 // GetKeyAt, g_table_331e3a0, unk00, unk04, unk2F: GUESS(low)

@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // distance, localDistance, t, start, end, i, error, data: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
-// NiPathController_f83e00: STANDIN GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
-// first: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// NiPathController_f83e00: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); with an address added here
+// first: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); in a class named here
 // fraction, second, position: GUESS(low); momusdigital/f4_decomp declares no such name in this class
 // derivative: GUESS(low); the momusdigital/f4_decomp code that the .cpp names has no such name
 // NiObject, NiPathController, NiPosData, Functionf84370, partialLength, totalLength, pathData, keyCount, keys, type, stride, _ptr: from gamebryo/nianimation/NiPathController_f83060.h, labelled there

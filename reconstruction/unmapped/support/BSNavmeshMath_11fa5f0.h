@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // area, invArea, w0, w1, w2, dx0, dx2, dx3, dy0, dy2, dy3, lower: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// BSNavmeshMath_11fa5f0::IsPointInsideTriangle, x, y, z, aTriVert1Loc, aTriVert2Loc, aTriVert3Loc, aLocation, afZDiff, afMaxZdistAbove, afMaxZdistBelow: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
-// BSNavmeshMath_11fa5f0: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
+// BSNavmeshMath_11fa5f0::IsPointInsideTriangle, x, y, z, aTriVert1Loc, aTriVert2Loc, aTriVert3Loc, aLocation, afZDiff, afMaxZdistAbove, afMaxZdistBelow: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); in a class named here
+// BSNavmeshMath_11fa5f0: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); with an address added here
 // ax, ay, bx, by, cx, cy, px, py: GUESS(low)
 // NiPoint3_11fa5f0: STANDIN GUESS(low); partial view of NiPoint3, only what the code uses is declared
 #pragma once

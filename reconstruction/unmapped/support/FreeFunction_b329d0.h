@@ -3,7 +3,7 @@
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Functionb329d0: GUESS(low); name chosen here, body adapted from the file named in the .cpp
 // node, target, child: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
-// Node_b329d0: STANDIN GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
+// Node_b329d0: STANDIN GUESS(low)
 // Unk_00, Unk_01, Unk_02, Unk_03, Unk_04, Unk_05, Unk_06, Unk_07, Unk_08, Unk_09: GUESS(low); names chosen here
 // hkStringBuf, data, size, capacityAndFlags, inlineChars, kOwnStorage, kCapacityMask: from bshavok/hkFloatParseUtil_cc1ba0.h, labelled there
 // g_memory20bce00, vtbl, freeBuffer: from unmapped/support/FreeFunction_202480.h, labelled there

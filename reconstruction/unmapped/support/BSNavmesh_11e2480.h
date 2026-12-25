@@ -2,9 +2,9 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // a, b, c, bx, by, cx, cy, bLength, cLength, reciprocal: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// BSNavmesh_11e2480::GetCircumCenter, x, y, z, vertices, triangles: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// BSNavmesh_11e2480::GetCircumCenter, x, y, z, vertices, triangles: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); in a class named here
 // a_triangleIndex: GUESS(low); momusdigital/f4_decomp declares no such name in this class
-// BSNavmesh_11e2480, NiPoint3_11e2480: STANDIN GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here; partial views, only what the code uses is declared
+// BSNavmesh_11e2480, NiPoint3_11e2480: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); with an address added here; partial views, only what the code uses is declared
 // VertexArray_11e2480, TriangleArray_11e2480, data, unk00, unk08, a_point, a_index, a_x, a_y, a_z: GUESS(low)
 // BSNavmeshTriangle: from skyrim_shared/pathfinding/BSNavmeshTriangle_11fdf90.h, labelled there
 #pragma once

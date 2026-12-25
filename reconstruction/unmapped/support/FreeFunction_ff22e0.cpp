@@ -8,6 +8,13 @@
 // Adapted bodies: Functionff22e0, from src/f4staging/f4blk_141cd0000_f_f2.cpp (0x141cdf350) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 #include "FreeFunction_ff22e0.h"
 
+// One corner of the box: an end of the segment, moved sideways by a_offset and raised by a_height.
+inline NiPoint3_ff22e0 Corner_ff22e0(const NiPoint3_ff22e0& a_end, const NiPoint3_ff22e0& a_offset, float a_height)
+{
+    const NiPoint3_ff22e0 base = a_end + a_offset;
+    return NiPoint3_ff22e0(base.x, base.y, base.z + a_height);
+}
+
 // Builds a box of 8 vertices and 12 triangles along the segment from start to end with the given widths and heights, colors it when a color is given
 // (one alone serves both ends), attaches a new effect property when one is made and stores it, or null, as the box's second property.
 BSTriShape_ff22e0* Functionff22e0(const NiPoint3_ff22e0& end, const NiPoint3_ff22e0& start, float left, float right, float top, float bottom,
@@ -21,22 +28,14 @@ BSTriShape_ff22e0* Functionff22e0(const NiPoint3_ff22e0& end, const NiPoint3_ff2
     NiPoint3_ff22e0 rightOffset = side * -right;
     const float lowerHeight = -bottom;
     NiPoint3_ff22e0 vertices[8];
-    const NiPoint3_ff22e0 upperStartRightBase = start + rightOffset;
-    vertices[0] = NiPoint3_ff22e0(upperStartRightBase.x, upperStartRightBase.y, upperStartRightBase.z + top);
-    const NiPoint3_ff22e0 upperStartLeftBase = start + leftOffset;
-    vertices[1] = NiPoint3_ff22e0(upperStartLeftBase.x, upperStartLeftBase.y, upperStartLeftBase.z + top);
-    const NiPoint3_ff22e0 lowerStartRightBase = start + rightOffset;
-    vertices[2] = NiPoint3_ff22e0(lowerStartRightBase.x, lowerStartRightBase.y, lowerStartRightBase.z + lowerHeight);
-    const NiPoint3_ff22e0 lowerStartLeftBase = start + leftOffset;
-    vertices[3] = NiPoint3_ff22e0(lowerStartLeftBase.x, lowerStartLeftBase.y, lowerStartLeftBase.z + lowerHeight);
-    const NiPoint3_ff22e0 upperEndRightBase = end + rightOffset;
-    vertices[4] = NiPoint3_ff22e0(upperEndRightBase.x, upperEndRightBase.y, upperEndRightBase.z + top);
-    const NiPoint3_ff22e0 upperEndLeftBase = end + leftOffset;
-    vertices[5] = NiPoint3_ff22e0(upperEndLeftBase.x, upperEndLeftBase.y, upperEndLeftBase.z + top);
-    const NiPoint3_ff22e0 lowerEndRightBase = end + rightOffset;
-    vertices[6] = NiPoint3_ff22e0(lowerEndRightBase.x, lowerEndRightBase.y, lowerEndRightBase.z + lowerHeight);
-    const NiPoint3_ff22e0 lowerEndLeftBase = end + leftOffset;
-    vertices[7] = NiPoint3_ff22e0(lowerEndLeftBase.x, lowerEndLeftBase.y, lowerEndLeftBase.z + lowerHeight);
+    vertices[0] = Corner_ff22e0(start, rightOffset, top);
+    vertices[1] = Corner_ff22e0(start, leftOffset, top);
+    vertices[2] = Corner_ff22e0(start, rightOffset, lowerHeight);
+    vertices[3] = Corner_ff22e0(start, leftOffset, lowerHeight);
+    vertices[4] = Corner_ff22e0(end, rightOffset, top);
+    vertices[5] = Corner_ff22e0(end, leftOffset, top);
+    vertices[6] = Corner_ff22e0(end, rightOffset, lowerHeight);
+    vertices[7] = Corner_ff22e0(end, leftOffset, lowerHeight);
     NiPoint2_ff22e0 uv[8];
     uv[0] = NiPoint2_ff22e0(0, 0);
     uv[1] = NiPoint2_ff22e0(0, 1);

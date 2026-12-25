@@ -1,9 +1,9 @@
 // Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing; bscore/BSThread_ce3fe0.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
-// hkProcessFactory_115a710::getProcessId: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// hkProcessFactory_115a710::getProcessId: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); in a class named here
 // a, b, index, storedName, result: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
-// m_name2creationFunctionData, m_name2creationFunctionCount, m_criticalSection, name: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// m_name2creationFunctionData, m_name2creationFunctionCount, m_criticalSection, name: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); in a class named here
 // CriticalSection, EnterCriticalSection, LeaveCriticalSection: from bscore/BSThread_ce3fe0.h, labelled there
 // Name, hkProcessFactory_115a710, ProcessIdPair_115a710, Functionaa58f0, unk00, unk08, unk24: GUESS(low); names chosen here
 #pragma once

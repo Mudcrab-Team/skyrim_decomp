@@ -2,9 +2,9 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // NiPathController, NiPosData, Functionf84370, pathData, keys, type, stride, _ptr: from gamebryo/nianimation/NiPathController_f83060.h, labelled there
-// PathSpeed_f84370: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
-// At, x, y, z: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
-// NiPosKey_f84370: STANDIN GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here; only what the code uses is declared
+// PathSpeed_f84370: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); with an address added here
+// At, x, y, z: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); in a class named here
+// NiPosKey_f84370: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); with an address added here; only what the code uses is declared
 // g_table_20cf37c, g_table_20cf368, a_from, a_to, a_step, a_index, a_stride, data, bytes, deriv, keyType, keyStride, keyArray, length, i: GUESS(low)
 // PathVector_f66680, g_table_331e190: from unmapped/support/PathVector_f66680.h, labelled there
 #pragma once

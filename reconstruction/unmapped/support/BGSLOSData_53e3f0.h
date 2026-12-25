@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // header, uifactors, compressedData, inputBit, firstBit, blocked, outputBit, factor, bitOffset, bits, prefixLength, prefixMask, payloadLength, runBase, runLength, endBit, bit: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
-// BGSLOSData_53e3f0::GetFullLOSData, pLOSData, auiOffset, apFullLOSData, auiStartBit, auiCount: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// BGSLOSData_53e3f0::GetFullLOSData, pLOSData, auiOffset, apFullLOSData, auiStartBit, auiCount: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); in a class named here
 // ValueChecks, TestBit_53e9e0, SetBit_53e9b0: from leaves/ValueChecks.h, labelled there (included by the .cpp)
 // BGSLOSData_53e3f0: STANDIN GUESS(low); partial view of BGSLOSData (unmapped/support/BGSLOSData_53e250.h): what the code uses
 // NiRefObject_53e3f0: STANDIN GUESS(low); partial view of NiRefObject (declarations/NiRefObject.h): what the code uses

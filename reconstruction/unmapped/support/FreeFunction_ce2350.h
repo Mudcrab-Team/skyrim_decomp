@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling momusdigital/f4_decomp@ac7151ed; adapted bodies: GenerateCRC_ce2350.
 // aiCRC, apString, auiNBytes, eForceCase, uiCRC, uiCount, c: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
-// GenerateCRC_ce2350, ForceCaseMode_ce2350, kForceCaseNone_ce2350, kForceCaseUpper_ce2350, kForceCaseLower_ce2350: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
+// GenerateCRC_ce2350, ForceCaseMode_ce2350, kForceCaseNone_ce2350, kForceCaseUpper_ce2350, kForceCaseLower_ce2350: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); with an address added here
 // g_table_1a21be0: GUESS(low)
 // tolower, toupper: GUESS(low)
 #pragma once

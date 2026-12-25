@@ -3,7 +3,7 @@
 // Code origin: adapted from the sibling momusdigital/f4_decomp@ac7151ed; adapted bodies: Functiond3f650.
 // Functiond3f650: GUESS(low); the name is our own, the body is adapted from the sibling
 // owner, count, cursor, i, item: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
-// Owner_d3f650, Counted_d3f650: STANDIN GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
+// Owner_d3f650, Counted_d3f650: STANDIN GUESS(low)
 // Functiond30920, items, itemCount, refCount, cached, root, unk00, unk18, object: GUESS(low)
 // GRefCountNTSImpl, Release, g_globalHeap3275ae0, GMemoryHeap, Free: from bscore/MemoryContextImpl_d7d810.h, labelled there
 #pragma once

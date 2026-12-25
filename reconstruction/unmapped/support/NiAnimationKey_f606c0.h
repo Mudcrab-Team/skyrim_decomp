@@ -1,9 +1,9 @@
 // Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; the pinned image listing; gamebryo/nimain/NiTransformData_f70c60.h; declarations of gamebryo/nianimation/NiAnimationKey.h and gamebryo/nimain/NiUVData_f8a060.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
-// NiAnimationKey_f606c0::GuaranteeKeyAtStartAndEnd: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// NiAnimationKey_f606c0::GuaranteeKeyAtStartAndEnd: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); in a class named here
 // FLOATKEY, POSKEY, ROTKEY, COLORKEY, TEXTKEY, BOOLKEY, NOINTERP, LINKEY, BEZKEY, TCBKEY, EULERKEY, STEPKEY, pkEuler, i, pkERKeys, uiNumERKeys, eERType, pfnInsert: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
-// KeyContent, NUMKEYCONTENTS, KeyType, NUMKEYTYPES, InsertFunction, m_fTime, m_uiNumKeys, m_eType, m_ucSizes, m_apkKeys, m_uiLastIdx, eContent, eType, pkKeys, uiNumKeys, fStartTime, fEndTime: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// KeyContent, NUMKEYCONTENTS, KeyType, NUMKEYTYPES, InsertFunction, m_fTime, m_uiNumKeys, m_eType, m_ucSizes, m_apkKeys, m_uiLastIdx, eContent, eType, pkKeys, uiNumKeys, fStartTime, fEndTime: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); in a class named here
 // NiAnimationKey_f606c0: STANDIN GUESS(low); partial view of NiAnimationKey (gamebryo/nianimation/NiAnimationKey.h): what the code uses
 // NiEulerRotKey_f606c0: STANDIN GUESS(low); partial view of NiEulerRotKey (gamebryo/nianimation/NiAnimationKey.h): what the code uses
 // NiRotKey_f606c0: STANDIN GUESS(low); partial view of NiRotKey (gamebryo/nianimation/NiAnimationKey.h): what the code uses

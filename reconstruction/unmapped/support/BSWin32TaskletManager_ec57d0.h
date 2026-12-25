@@ -3,7 +3,7 @@
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed; adapted bodies: BSWin32TaskletManager_ec57d0::sub_EC57D0.
 // BSWin32TaskletManager_ec57d0, sub_EC57D0: GUESS(low) STANDIN; partial view of BSWin32TaskletManager (bsinput/BSWin32TaskletManager_ec59b0.h), which lacks the members
 // group, index, slot, node, count, signal: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
-// taskData, QueueTaskData, bTerminated, QueueLock, pQueueHead, StartSemaphore, semaphore, lock, limit48, count4c: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// taskData, QueueTaskData, bTerminated, QueueLock, pQueueHead, StartSemaphore, semaphore, lock, limit48, count4c: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); in a class named here
 // BSTaskletGroupData_ec57d0: STANDIN GUESS(low); partial view of BSTaskletGroupData (bsinput/BSWin32TaskletManager_ec5690.h): what the code uses
 // BSWin32TaskletData_ec57d0: STANDIN GUESS(low); partial view of BSWin32TaskletData (bsinput/BSWin32TaskletData.h): what the code uses
 // kWaitForever: GUESS(low)
