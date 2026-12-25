@@ -10,7 +10,7 @@
 
 #include "hkpCdBody_b3fce0.h"
 
-// Rounds the size up in bytes only after the heap was looked up.
+// Room for a_count elements from the heap of this thread.
 template <class T>
 inline T* AllocateElements(std::int32_t a_count)
 {
@@ -31,9 +31,9 @@ class VertexIndexBuffer
 public:
     void Allocate(std::int32_t a_count);
     void Free();
-    std::uint8_t  unk00[0x20];  // 00
-    std::uint16_t size;         // 20
-    std::uint16_t numVertices;  // 22
-    void*         vertices;     // 28
-    void*         indices;      // 30
+    std::uint8_t   unk00[0x20];  // 00
+    std::uint16_t  size;         // 20
+    std::uint16_t  numVertices;  // 22
+    IndexedVertex* vertices;     // 28
+    std::uint32_t* indices;      // 30
 };

@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; through hkpCdBody_b3fce0.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// PushBackCopy, IntPair, first, second, PairList, Add, pairs: GUESS(low); offsets and sizes are from the listing
+// CopyItems, PushBackCopy, IntPair, first, second, PairList, Add, pairs: GUESS(low); offsets and sizes are from the listing
 #pragma once
 
 #include <cstddef>
@@ -9,7 +9,7 @@
 
 #include "hkpCdBody_b3fce0.h"
 
-// Adds a copy of an element at the end.
+// Copies elements to other places.
 template <class T>
 inline void CopyItems(T* a_to, const T* a_from, std::int32_t a_count)
 {
@@ -17,6 +17,7 @@ inline void CopyItems(T* a_to, const T* a_from, std::int32_t a_count)
         a_to[i] = a_from[i];
     }
 }
+// Adds a copy of an element at the end.
 template <class T>
 inline void PushBackCopy(hkArray<T>& a_array, const T& a_element)
 {

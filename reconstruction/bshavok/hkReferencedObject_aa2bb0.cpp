@@ -13,10 +13,7 @@ void hkReferencedObject::SetLockMode(std::int32_t a_mode)
     if (!g_lock) {
         hkReferencedObjectLock* lock = new hkReferencedObjectLock;
         lock->mode = a_mode;
-        if (g_lock) {
-            g_lock->RemoveReferenceLockUnchecked();
-        }
-        g_lock = lock;
+        SetLock(lock);
     } else {
         g_lock->mode = a_mode;
     }

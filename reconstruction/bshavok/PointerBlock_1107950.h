@@ -1,19 +1,14 @@
-// Source exposure: mixed (the pinned image listing; through hkpCdBody_b3fce0.h, the sources named there).
+// Source exposure: mixed (the pinned image listing; through hkMemoryRouter_1107950.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// GetTempAllocator, PointerBlock, Destroy, numPointers, unk04, elementSize, unk0C, pointers: GUESS(low); offsets and sizes are from the listing
+// PointerBlock, Destroy, numPointers, unk04, elementSize, unk0C, pointers: GUESS(low); offsets and sizes are from the listing
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-#include "hkpCdBody_b3fce0.h"
+#include "hkMemoryRouter_1107950.h"
 
-// The allocator in front of the heap one in the router.
-inline hkMemoryAllocator* GetTempAllocator()
-{
-    return *(&GetMemoryRouter().heap - 1);
-}
 struct PointerBlock
 {
     void Destroy();

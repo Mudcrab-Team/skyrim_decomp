@@ -7,7 +7,7 @@
 // Adapted bodies: none
 #include "BSDistTriggerModifier_bb6e50.h"
 
-// Sets the members to their first values.
+// A copy; its own flag marks the user data.
 BSDistTriggerModifier::BSDistTriggerModifier(const BSDistTriggerModifier& a_rhs) :
     hkbModifier(a_rhs),
     targetPosition(a_rhs.targetPosition),

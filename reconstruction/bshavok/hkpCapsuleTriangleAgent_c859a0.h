@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // hkpCapsuleTriangleAgent: EXE_RTTI STANDIN; only what these functions need is declared
-// CapsuleCache, SetupCapsuleTriangle, unk00, Create, contactIds, cache: GUESS(low); offsets and sizes are from the listing
+// CapsuleCache, SetupCapsuleTriangle, unk00, unk04, unk08, unk0C, unk10, Create, contactIds, cache: GUESS(low); offsets and sizes are from the listing
 // Bases left out: hkpCapsuleTriangleAgent (hkpIterativeLinearCastAgent)
 #pragma once
 
@@ -11,12 +11,16 @@
 
 #include "hkpCollisionAgent_c839c0.h"
 
-struct CapsuleCache;
-void SetupCapsuleTriangle(const __m128* a_vertices, CapsuleCache& a_cache);  // callee at 0xc93f60
 struct CapsuleCache
 {
-    float unk00[6];  // 00
+    float unk00;  // 00
+    float unk04;  // 04
+    float unk08;  // 08
+    float unk0C;  // 0C
+    float unk10;  // 10
 };
+void SetupCapsuleTriangle(const __m128* a_vertices, CapsuleCache& a_cache);  // callee at 0xc93f60
+
 class hkpCapsuleTriangleAgent : public hkpCollisionAgent
 {
 public:

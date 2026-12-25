@@ -4,7 +4,7 @@
 // hkReferencedObjectLock: EXE_RTTI
 // hkReferencedObject: EXE_RTTI STANDIN; only what these functions need is declared
 // hkReferencedObject::memSizeAndFlags, hkReferencedObject::referenceCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// RouterHeap, BlockAlloc, unk00, heap, g_memoryRouterTlsSlot, SetLockMode, RemoveReferenceLockUnchecked, vtable, mode, unk14, g_lock: GUESS(low); offsets and sizes are from the listing
+// RouterHeap, BlockAlloc, unk00, heap, g_memoryRouterTlsSlot, SetLockMode, RemoveReferenceLockUnchecked, SetLock, mode, unk14, g_lock: GUESS(low); offsets and sizes are from the listing
 // hkMemoryRouter: GUESS(low) STANDIN; only what these functions need is declared
 // Bases left out: hkReferencedObject (hkBaseObject); hkReferencedObjectLock (hkSingleton<...>)
 #pragma once
@@ -30,6 +30,8 @@ extern std::uint32_t g_memoryRouterTlsSlot;
 class hkReferencedObject
 {
 public:
+    virtual ~hkReferencedObject();
+
     // Takes the block from the heap of this thread.
     static void* operator new(std::size_t a_size)
     {
@@ -40,7 +42,6 @@ public:
     static void operator delete(void* a_object);
     static void SetLockMode(std::int32_t a_mode);
     void RemoveReferenceLockUnchecked();  // callee at 0xaa2890
-    void* vtable;                   // 00
     std::uint16_t memSizeAndFlags;  // 08
     std::int16_t  referenceCount;   // 0A
 };
@@ -52,3 +53,12 @@ public:
     std::uint8_t unk14[0x3C];  // 14
 };
 extern hkReferencedObjectLock* g_lock;
+
+// Makes this the shared lock.
+inline void SetLock(hkReferencedObjectLock* a_lock)
+{
+    if (g_lock) {
+        g_lock->RemoveReferenceLockUnchecked();
+    }
+    g_lock = a_lock;
+}

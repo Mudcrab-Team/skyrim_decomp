@@ -19,7 +19,7 @@ struct MemberTable
     std::uint8_t unk00[0x10];    // 00
     void*        (*entries)[2];  // 10
 };
-std::int32_t FindMember(MemberTable* a_table);                                              // callee at 0xc5ec50
+std::int32_t FindMember(MemberTable* a_table, const char* a_name);                         // callee at 0xc5ec50
 void         SetMember(void* a_member, std::int32_t a_index, const MemberValue& a_value);  // callee at 0xc62bd0
 class StructArrayObject
 {

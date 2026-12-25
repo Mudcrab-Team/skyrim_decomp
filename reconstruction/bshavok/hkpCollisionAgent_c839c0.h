@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // hkpContactMgr, hkpCollisionAgent: EXE_RTTI STANDIN; only what these functions need is declared
-// contactManager, unk00, vertices, shape, SetupTriangle: GUESS(low); offsets and sizes are from the listing
+// contactManager, unk00, unk04, unk08, unk0C, vertices, shape, SetupTriangle: GUESS(low); offsets and sizes are from the listing
 // AgentShape, AgentBody, TriangleCache: GUESS(low) STANDIN; only what these functions need is declared
 // Adapted bodies: none
 #pragma once
@@ -30,5 +30,12 @@ struct AgentBody
 {
     const AgentShape* shape;  // 00
 };
-struct TriangleCache;
+// What a triangle needs for its distance to a point.
+struct TriangleCache
+{
+    float unk00;  // 00
+    float unk04;  // 04
+    float unk08;  // 08
+    float unk0C;  // 0C
+};
 void SetupTriangle(const __m128* a_vertices, TriangleCache& a_cache);  // callee at 0xc938a0

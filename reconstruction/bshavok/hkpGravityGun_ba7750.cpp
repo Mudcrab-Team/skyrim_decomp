@@ -16,7 +16,7 @@ hkpGravityGun::hkpGravityGun() :
     impulseWhenNoObject(50.0f)
 {
     type = 3;
-    reinterpret_cast<NamePtr&>(name) = g_gravityGunName;
+    name = g_gravityGunName;
     capturedObjectPosition.quad = _mm_setr_ps(2.5f, 0.6f, 0.0f, 0.0f);  // the four lanes in their order
     capturedObjectsOffset.quad = _mm_setr_ps(0.0f, 1.0f, 0.0f, 0.0f);  // the four lanes in their order
 }

@@ -34,7 +34,7 @@ public:
     std::int32_t size;   // 08
     std::int32_t flags;  // 0C
 };
-// Rounds the size up in bytes only after the heap was looked up.
+// Room for a_count elements from the heap of this thread.
 template <class T>
 inline T* AllocateElements(std::int32_t a_count)
 {

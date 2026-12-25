@@ -10,10 +10,7 @@
 // Makes a mapper for the skeleton in place of the old one.
 void hkbCharacterSetup::SetMapper(const void* a_skeleton)
 {
-    const void* skeleton = a_skeleton;
-    MapperSource* from = source;
-    void* bones = from->bones;
-    hkReferencedObject* created = CreateMapper(skeleton, bones, from->numBones);
+    hkReferencedObject* created = CreateFrom(a_skeleton, source->bones, source->numBones);
     if (created) {
         created->AddReference();
     }

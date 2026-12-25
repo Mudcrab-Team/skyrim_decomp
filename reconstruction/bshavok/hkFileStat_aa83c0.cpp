@@ -7,13 +7,13 @@
 // Adapted bodies: none
 #include "hkFileStat_aa83c0.h"
 
-// Fills the record for a path; false when the second half says there is no such file.
+// Fills the record for a path; false when there is no such file.
 hkBool hkFileStat::Read(const char* a_path)
 {
-    __m128 info[15];
+    FileInfo info;
     GetFileInfo(a_path, info);
-    values[0] = info[0];
-    values[1] = info[1];
-    values[2] = info[2];
-    return reinterpret_cast<const std::uint8_t*>(info)[0x31] == 0;
+    values[0] = info.values[0];
+    values[1] = info.values[1];
+    values[2] = info.values[2];
+    return !info.isMissing;
 }

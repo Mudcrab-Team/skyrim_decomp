@@ -36,7 +36,7 @@ public:
 class hkbRaiseEventCommand : public hkbDebugCommand
 {
 public:
-    hkbRaiseEventCommand(void* a_character, bool a_isGlobal, std::int32_t a_eventId) 
+    hkbRaiseEventCommand(void* a_character, bool a_isGlobal, std::int32_t a_eventId)
     {
         character = a_character;
         eventId = a_eventId;

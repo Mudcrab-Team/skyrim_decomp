@@ -21,7 +21,7 @@ struct hkStringBuf
         _size = 1;
         inlineChars[0] = 0;
     }
-    // Starts as the empty text.
+    // Gives back a buffer from the heap.
     ~hkStringBuf()
     {
         _size = 0;

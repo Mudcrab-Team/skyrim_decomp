@@ -7,7 +7,7 @@
 // Adapted bodies: none
 #include "hkbBlendingTransitionEffect_b1b630.h"
 
-// Sets the members to their first values.
+// Copies the settings; the state of a running blend starts empty.
 hkbBlendingTransitionEffect::hkbBlendingTransitionEffect(const hkbBlendingTransitionEffect& a_rhs) :
     hkbTransitionEffect(a_rhs),
     duration(a_rhs.duration),

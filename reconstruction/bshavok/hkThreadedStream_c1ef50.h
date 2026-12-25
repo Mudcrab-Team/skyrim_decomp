@@ -12,6 +12,7 @@
 struct WorkerSection
 {
     explicit WorkerSection(std::int32_t a_spinCount);  // callee at 0xaa9b80
+    // A full heap gives null; it does not throw.
     static void* operator new(std::size_t a_size) throw() { return GetMemoryRouter().heap->BlockAlloc(static_cast<std::int32_t>(a_size)); }
     static void operator delete(void* a_object);
     void*         debugInfo;       // 00

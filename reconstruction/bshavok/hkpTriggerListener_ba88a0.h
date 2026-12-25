@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // hkpEntity, hkpWorld: EXE_RTTI STANDIN; only what these functions need is declared
 // hkpEntity::world: CRASHLOGGER_PDB(59818@2026.10.24)
-// removeEntity, RemoveEntityListener, hkpTriggerListener, Functionba88a0, listener, flags, body: GUESS(low); offsets and sizes are from the listing
+// removeEntity, RemoveContactListener, hkpTriggerListener, Functionba88a0, listener, flags, body: GUESS(low); offsets and sizes are from the listing
 // Bases left out: hkpWorld (hkReferencedObject); hkpEntity (hkpWorldObject)
 #pragma once
 
@@ -16,13 +16,13 @@ class hkpEntity;
 class hkpWorld
 {
 public:
-    hkpEntity* removeEntity(hkBool& a_done, hkpEntity* a_entity);  // callee at 0xb54d10
+    hkBool removeEntity(hkpEntity* a_entity);  // callee at 0xb54d10
 };
 class hkpEntity : public hkReferencedObject
 {
 public:
     hkpWorld* world;  // 10
-    void RemoveEntityListener(void* a_listener);  // callee at 0xb4af40
+    void RemoveContactListener(void* a_listener);  // callee at 0xb4af40
 };
 class hkpTriggerListener : public hkReferencedObject
 {

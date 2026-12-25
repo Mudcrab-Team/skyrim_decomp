@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; through hkpCdBody_b3fce0.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// TypeText, name, unk08, arraySize, LayoutMember, unk00, type, unk18, TypeLayout, members, size, unk24, isOpaque, LayoutTable, Find, hkTrackerLayout, FindMember, FindOffset, GetMemberType, layouts: GUESS(low); offsets and sizes are from the listing
+// TypeText, name, unk08, arraySize, LayoutMember, unk00, type, unk18, TypeLayout, members, size, unk24, isOpaque, LayoutTable, Find, hkTrackerLayout, FindMember, FindIndex, GetMemberType, layouts: GUESS(low); offsets and sizes are from the listing
 // TypeName: GUESS(low) STANDIN; only what these functions need is declared
 // Adapted bodies: none
 #pragma once
@@ -40,7 +40,7 @@ class hkTrackerLayout
 {
 public:
     std::int32_t FindMember(const TypeLayout* a_layout, const TypeName& a_type, const void* a_unk3) const;
-    std::int32_t FindOffset(const TypeName& a_type, const void* a_unk2) const;  // callee at 0xab8d40
+    std::int32_t FindIndex(const TypeName& a_type, const void* a_unk2) const;  // callee at 0xab8d40
     const void*  GetMemberType(const TypeName& a_type, const void* a_unk2) const;
     std::uint8_t       unk00[0xE0];  // 00
     const LayoutTable* layouts;      // E0

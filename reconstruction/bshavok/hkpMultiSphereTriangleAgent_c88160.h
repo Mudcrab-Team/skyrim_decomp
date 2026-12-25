@@ -2,8 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // hkpMultiSphereTriangleAgent: EXE_RTTI STANDIN; only what these functions need is declared
-// unk00, Create, cache, contactIds: GUESS(low); offsets and sizes are from the listing
-// TriangleCache: GUESS(low) STANDIN; only what these functions need is declared
+// Create, cache, contactIds: GUESS(low); offsets and sizes are from the listing
 // Bases left out: hkpMultiSphereTriangleAgent (hkpIterativeLinearCastAgent)
 #pragma once
 
@@ -12,10 +11,6 @@
 
 #include "hkpCollisionAgent_c839c0.h"
 
-struct TriangleCache
-{
-    std::uint8_t unk00[0x10];  // 00
-};
 class hkpMultiSphereTriangleAgent : public hkpCollisionAgent
 {
 public:

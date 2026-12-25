@@ -18,6 +18,12 @@ struct hkFinishLoadedObjectFlag
 {
     std::int32_t isFinishing;  // 0
 };
+struct NamePtr
+{
+    NamePtr& operator=(const char* a_text);  // callee at 0xaa77f0
+    const char* text;  // 00
+};
+
 class hkpFirstPersonGun
 {
 public:
@@ -26,11 +32,6 @@ public:
     virtual ~hkpFirstPersonGun();
     std::uint8_t unk08[0x8];   // 08
     std::uint8_t type;         // 10
-    const char*  name;         // 18
+    NamePtr      name;         // 18
     std::uint8_t unk20[0x18];  // 20
-};
-struct NamePtr
-{
-    NamePtr& operator=(const char* a_text);  // callee at 0xaa77f0
-    const char* text;  // 00
 };

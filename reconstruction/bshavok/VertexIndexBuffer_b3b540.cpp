@@ -10,8 +10,8 @@
 // Gives both blocks back and starts over empty.
 void VertexIndexBuffer::Free()
 {
-    FreeElements(static_cast<IndexedVertex*>(vertices), numVertices);
-    FreeElements(static_cast<std::uint32_t*>(indices), (numVertices + 3) & ~3);
+    FreeElements(vertices, numVertices);
+    FreeElements(indices, (numVertices + 3) & ~3);
     vertices = nullptr;
     indices = nullptr;
     size = 0;

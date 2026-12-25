@@ -18,10 +18,10 @@ struct MapperSource
     std::int32_t numBones;     // 18
 };
 hkReferencedObject* CreateMapper(const void* a_skeleton, void* a_bones, std::int32_t a_numBones);  // callee at 0xc01090
-// Makes a mapper for the skeleton from the bones of the source.
-inline hkReferencedObject* CreateFrom(const void* a_skeleton, const MapperSource& a_source)
+// Makes a mapper for the skeleton from a list of bones.
+inline hkReferencedObject* CreateFrom(const void* a_skeleton, void* a_bones, std::int32_t a_numBones)
 {
-    return CreateMapper(a_skeleton, a_source.bones, a_source.numBones);
+    return CreateMapper(a_skeleton, a_bones, a_numBones);
 }
 class hkbCharacterSetup
 {

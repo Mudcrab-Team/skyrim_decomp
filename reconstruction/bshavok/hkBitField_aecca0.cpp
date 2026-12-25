@@ -7,7 +7,7 @@
 // Adapted bodies: none
 #include "hkBitField_aecca0.h"
 
-// Whether no bit is clear.
+// Whether no bit is clear. The last counted bit is not tested; this is how the original counts.
 bool hkBitField::AreAllBitsSet() const
 {
     const std::int32_t last = numBits - 1;

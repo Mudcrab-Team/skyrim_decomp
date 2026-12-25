@@ -7,7 +7,7 @@
 // Adapted bodies: none
 #include "hkpRemoveTerminalsMoppModifier_b40da0.h"
 
-// Sets the members to their first values.
+// Runs over the code at once; the keys are only needed while it runs.
 hkpRemoveTerminalsMoppModifier::hkpRemoveTerminalsMoppModifier(const void* a_code, void* a_unk2, const void* a_keys) :
     keys(a_keys)
 {

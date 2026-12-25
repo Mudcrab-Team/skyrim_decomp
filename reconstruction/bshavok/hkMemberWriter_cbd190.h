@@ -1,27 +1,43 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// GetArraySize, MemberData, unk00, data, type, WriteElements, hkMemberWriter, WriteArray: GUESS(low); offsets and sizes are from the listing
+// MemberType, kEnum, kFlags, unk00, enumeration, type, hkVariantDataUtil, StoreInteger, IntegerSource, AsInt, hkMemberWriter, WriteEnum: GUESS(low); offsets and sizes are from the listing
 // hkClassMember: GUESS(low) STANDIN; only what these functions need is declared
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+enum MemberType : std::int32_t
+{
+    kEnum = 0x18,
+    kFlags = 0x1F
+};
+
+// Describes one member of a class.
 class hkClassMember
 {
 public:
-    std::int32_t GetArraySize() const;  // callee at 0xc5abd0
-};
-struct MemberData
-{
     std::uint8_t unk00[0x10];  // 00
-    const void*  data;         // 10
-    std::uint8_t type;         // 18
+    const void*  enumeration;  // 10
+    std::uint8_t type;         // 18, a MemberType
 };
-void WriteElements(const MemberData* a_data, void* a_writer, std::int32_t a_count);  // callee at 0xab10d0
+
+class hkVariantDataUtil
+{
+public:
+    static void StoreInteger(const hkClassMember& a_member, void* a_address, std::int32_t a_value);  // callee at 0xab10d0
+};
+
+// A number that is read from the data.
+class IntegerSource
+{
+public:
+    std::int32_t AsInt() const;  // callee at 0xc5abd0
+};
+
 class hkMemberWriter
 {
 public:
-    static std::int32_t WriteArray(void* a_unk1, void* a_writer, const MemberData* a_data, const hkClassMember* a_member);
+    static std::int32_t WriteEnum(void* a_unk1, void* a_address, const hkClassMember& a_member, const IntegerSource& a_value);
 };

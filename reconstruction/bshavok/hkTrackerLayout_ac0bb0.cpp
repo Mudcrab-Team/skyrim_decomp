@@ -13,7 +13,7 @@ std::int32_t hkTrackerLayout::FindMember(const TypeLayout* a_layout, const TypeN
     if (a_layout->isOpaque) {
         return -1;
     }
-    const std::int32_t index = FindOffset(a_type, a_unk3);
+    const std::int32_t index = FindIndex(a_type, a_unk3);
     if (a_type.arraySize >= 0) {
         return index % a_layout->size;
     }

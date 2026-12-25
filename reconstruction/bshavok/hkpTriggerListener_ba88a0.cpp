@@ -11,12 +11,9 @@
 void hkpTriggerListener::Functionba88a0()
 {
     if (body) {
-        {
-            hkBool done;
-            body->world->removeEntity(done, body);
-        }
+        body->world->removeEntity(body);
         if (flags & 4) {
-            body->RemoveEntityListener(&listener);
+            body->RemoveContactListener(&listener);
         }
     }
 }

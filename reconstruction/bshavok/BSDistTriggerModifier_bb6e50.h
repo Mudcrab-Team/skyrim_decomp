@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSDistTriggerModifier: EXE_RTTI STANDIN; only what these functions need is declared
 // hkbEventProperty::id, hkbEventProperty::payload: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// RemoveReference, targetPosition, distance, distanceTrigger, triggerEvent: GUESS(low); offsets and sizes are from the listing
+// SetPayload, RemoveReference, targetPosition, distance, distanceTrigger, triggerEvent: GUESS(low); offsets and sizes are from the listing
 // hkbEventProperty: GUESS(low) STANDIN; only what these functions need is declared
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141f60000_6_o2.cpp:311 resembles BSDistTriggerModifier::BSDistTriggerModifier (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
@@ -20,16 +20,20 @@ struct hkbEventProperty
         id(a_rhs.id),
         payload(nullptr)
     {
-        hkReferencedObject* source = a_rhs.payload;
-        if (source) {
-            source->addReference();
+        SetPayload(a_rhs.payload);
+    }
+    // Takes a count on the new payload and gives the old one back.
+    void SetPayload(hkReferencedObject* a_payload)
+    {
+        if (a_payload) {
+            a_payload->addReference();
         }
         if (payload) {
             RemoveReference(payload);
         }
-        payload = source;
+        payload = a_payload;
     }
-    static void RemoveReference(hkReferencedObject* a_object) noexcept;  // callee at 0xaa2770
+    static void RemoveReference(hkReferencedObject* a_object);  // callee at 0xaa2770
     std::int32_t        id;       // 00
     hkReferencedObject* payload;  // 08
 };

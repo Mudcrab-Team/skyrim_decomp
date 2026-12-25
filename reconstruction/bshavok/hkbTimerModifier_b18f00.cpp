@@ -7,7 +7,7 @@
 // Adapted bodies: none
 #include "hkbTimerModifier_b18f00.h"
 
-// Sets the members to their first values.
+// A copy that starts counting from zero.
 hkbTimerModifier::hkbTimerModifier(const hkbTimerModifier& a_rhs) :
     hkbModifier(a_rhs),
     alarmTime(a_rhs.alarmTime),

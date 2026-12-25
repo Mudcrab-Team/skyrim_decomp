@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // hkpMoppModifier, hkpRemoveTerminalsMoppModifier: EXE_RTTI STANDIN; only what these functions need is declared
-// hkpMoppModifyRunner, RunModifier, info, keys: GUESS(low); offsets and sizes are from the listing
+// RunModifier, info, keys: GUESS(low); offsets and sizes are from the listing
 #pragma once
 
 #include <cstddef>
@@ -14,9 +14,6 @@ class hkpMoppModifier
 {
 public:
     virtual ~hkpMoppModifier();
-};
-struct hkpMoppModifyRunner
-{
 };
 void RunModifier(const void* a_code, void* a_unk2, hkpMoppModifier* a_modifier);  // callee at 0xb8e3b0
 class hkpRemoveTerminalsMoppModifier : public hkReferencedObject, public hkpMoppModifier

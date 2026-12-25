@@ -32,7 +32,7 @@ struct hkbEventProperty
         }
         payload = a_payload;
     }
-    static void RemoveReference(hkReferencedObject* a_object) noexcept;  // callee at 0xaa2770
+    static void RemoveReference(hkReferencedObject* a_object);  // callee at 0xaa2770
     std::int32_t        id;       // 00
     hkReferencedObject* payload;  // 08
 };

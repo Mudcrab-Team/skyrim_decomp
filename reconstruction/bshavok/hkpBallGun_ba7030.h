@@ -14,6 +14,7 @@ struct BodyQueue
 {
     BodyQueue();                             // callee at 0xba7550
     void SetCapacity(std::int32_t a_count);  // callee at 0xba7640
+    // A full heap gives null; it does not throw.
     static void* operator new(std::size_t a_size) throw() { return GetMemoryRouter().heap->BlockAlloc(static_cast<std::int32_t>(a_size)); }
     static void operator delete(void* a_object);
     void**       bodies;     // 00
