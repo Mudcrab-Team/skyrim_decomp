@@ -19,17 +19,18 @@ the author's own pre-filter.
 
 After a fix you do not have to read every part again. A part may stand at the new head when all of this holds:
 
-- its result was `ready`, from the same brief;
-- none of its units changed since the head it was read at (`.cpp` or `.h`, edited, renamed or deleted);
+- its result was `ready`, from a brief whose rules have not changed since;
+- none of its units changed since the head it was read at (`.cpp` or `.h`, added, edited, renamed or deleted);
 - no file changed since then, a header of the PR or from `main` alike, is included by its units, directly or
   through other headers;
 - it did not depend on anything else that changed, such as `AGENTS.md`, `docs/code-rules.md`, `PROVENANCE.md`
   or a definition in another unit.
 
 If in doubt, read the part again. New fresh-context subagents read every other unit of the PR, including every
-new or changed one, so that each file under `reconstruction/` and `drafts/` in the result was read as it is now.
-Merge the results into one comment with the new head: keep the standing parts' Coverage statuses, check counts
-and advisory findings, and add one `- Advisory:` line naming the units carried over and the head they were read at.
+new or changed one, and every other changed file in the PR diff, so that each file in the result was read as it
+is now. Merge the results into one comment with the new head: keep the standing parts' Coverage statuses, check
+counts and advisory findings, and add one `- Advisory:` line naming the units carried over and the first 8
+characters of the head they were read at.
 
 For `not-ready`, fix the blocking findings, push, start a new fresh-context subagent and post its
 new result. Reviewers wait for `ready` for the current head. An older result still applies if
@@ -61,7 +62,7 @@ blocking any added literal that is prose (dialogue, book, quest, UI or other), s
 table or bulk list, used only by address, a placeholder or spelled another way, and any whose comment's reason the
 function does not show. A `static_assert` message, an `#include` path and the `"C"` of `extern "C"` are not
 literals under this rule (`tools/literal_policy.py` exempts them): do not count them there. Game text or a
-description of target instructions in one is still a finding.
+description of target instructions in one is still a blocking finding.
 
 For each check below, replace the placeholder with a count or "none found". Add public file paths
 and function RVAs where relevant. Check for placeholder or copied target literals, attributes
