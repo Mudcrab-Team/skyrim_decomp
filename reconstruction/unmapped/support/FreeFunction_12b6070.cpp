@@ -9,7 +9,7 @@
 // Adapted bodies: none.
 #include "FreeFunction_12b6070.h"
 
-#include <iterator>
+#include <array>
 
 // The name of a result code from the long list; a code that is not in it is looked up as a wide error code.
 const char* FreeFunction12b6070(ResultCode_12b6070 a_code)
