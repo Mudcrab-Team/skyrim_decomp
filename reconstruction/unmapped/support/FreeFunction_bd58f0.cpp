@@ -17,7 +17,8 @@ void Functionbd58f0(GraphReaderbd58f0& a_reader, NameMapbd58f0<std::int32_t>& a_
         std::int32_t value;
         a_reader.ReadString(name);
         a_reader.ReadInt(value);
-        // NOTE: original quirk: the name is looked up first, but the result is not used.
+        // NOTE: original quirk: the name is looked up first, but the result is not used. The target still hashes the
+        // name for this lookup.
         a_map.table.Find(name);
         SetFunctorbd58f0 functor;
         Function540c20(a_map.table, name, value, functor);
@@ -32,7 +33,8 @@ void Functionbd59d0(GraphReaderbd58f0& a_reader, NameMapbd58f0<bool>& a_map, std
         bool value;
         a_reader.ReadString(name);
         a_reader.ReadBool(value);
-        // NOTE: original quirk: the name is looked up first, but the result is not used.
+        // NOTE: original quirk: the name is looked up first, but the result is not used. The target still hashes the
+        // name for this lookup.
         a_map.table.Find(name);
         SetFunctorbd58f0 functor;
         Functionbd66c0(a_map.table, name, value, functor);

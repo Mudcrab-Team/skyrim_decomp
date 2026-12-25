@@ -1,8 +1,8 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
-// Code origin: ResizeNoConstruct is adapted from the cited CommonLibSSE-NG body; the rest is original reconstruction from the pinned image listing.
+// Code origin: ResizeNoConstruct and Resize are adapted from the cited CommonLibSSE-NG bodies; the rest is original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// GArrayDataBase::ResizeNoConstruct: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the body that PageArraycf69d0::ResizeNoConstruct follows
-// Resize, ConstructArray, PopBack, Back, GetSize, a_entries, a_count, SetEmpty, a_value, a_pointer: GUESS(low)
+// GArrayDataBase::ResizeNoConstruct, GArrayData::Resize: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the bodies that PageArraycf69d0::ResizeNoConstruct and PageArraycf69d0::Resize follow
+// ConstructArray, PopBack, Back, GetSize, a_entries, a_count, SetEmpty, a_value, a_pointer: GUESS(low)
 // PagedStackcf69d0, LeavePage, EnterPage, Push, Pop, TopIndex, current, pageStart, pageEnd, previousTop, pages, freePages: GUESS(low) STANDIN; a stack that lives in pages of a fixed size
 // Page, items, nextFree, kPageItems: GUESS(low) STANDIN
 // PageArraycf69d0, Reserve, ResizeNoConstruct, a_heapAddr, a_newSize, a_newCapacity, data, size, capacity: GUESS(low) STANDIN; its Reserve is compared as Arraycf7020::Reserve for pages of values and as Arrayd173e0::Reserve for pages of pointers
@@ -10,7 +10,7 @@
 // GASValue::DropRefs: CRASHLOGGER_PDB(59818@2026.10.24)
 // a_boolean, a_character, a_string, a_environment, a_precision, a_forDebug, Characterd0bc90: GUESS(low) STANDIN
 // StringNoded0a7e0, Stringd85f20, Environmentd85f20: declared in Environmentd85f20.h, which also holds the bodies of ToString and SetString
-// Adapted bodies: PageArraycf69d0::ResizeNoConstruct follows CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GArrayDataBase.h:82 to 96 (GArrayDataBase::ResizeNoConstruct, MIT).
+// Adapted bodies: PageArraycf69d0::ResizeNoConstruct follows CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GArrayDataBase.h:82 to 96 (GArrayDataBase::ResizeNoConstruct, MIT); PageArraycf69d0::Resize follows include/RE/G/GArrayData.h:38 to 45 there (GArrayData::Resize, MIT).
 #pragma once
 
 #include <cstddef>

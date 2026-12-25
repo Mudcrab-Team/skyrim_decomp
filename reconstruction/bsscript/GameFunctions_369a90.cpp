@@ -19,6 +19,7 @@ bool GameFunctions_369a90::GetGraphVariableInt(const SCRIPT_PARAMETER* a_paramIn
     bool handled = true;
     if (Script::ParseParameters(a_paramInfo, a_scriptData, a_opcodeOffsetPtr, a_thisObj, a_containingObj, a_scriptObj, a_locals, name)) {
         if (a_thisObj) {
+            // Ref33e980 is the callee unit's view of TESObjectREFR.
             handled = Obj33e980::GetGraphVariableInt(reinterpret_cast<Ref33e980*>(a_thisObj), name, nullptr, &a_result);
         }
         if (Script_tls_0x600) {
@@ -40,6 +41,7 @@ bool GameFunctions_369a90::GetGraphVariableFloat(const SCRIPT_PARAMETER* a_param
     bool handled = true;
     if (Script::ParseParameters(a_paramInfo, a_scriptData, a_opcodeOffsetPtr, a_thisObj, a_containingObj, a_scriptObj, a_locals, name)) {
         if (a_thisObj) {
+            // Ref33e9e0 is the callee unit's view of TESObjectREFR.
             handled = Obj33e9e0::GetGraphVariableFloat(reinterpret_cast<Ref33e9e0*>(a_thisObj), name, nullptr, &a_result);
         }
         if (Script_tls_0x600) {

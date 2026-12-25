@@ -9,12 +9,15 @@
 // TESQuest::currentInstanceID, TESQuest::data, TESQuest::objectives, TESQuest::IsCompleted: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ObjectiveSet3d17c0, Contains, GetKey, a_objective, a_key: STANDIN GUESS(low); a set of instanced objectives, each packed into one word
 // ObjectiveNode3d17c0, item, next: STANDIN GUESS(low); a node of a simple list
-// TargetLists3d17c0, TargetRequest3d17c0, first, second, firstCount, secondCount, lists, quest, objective, flag: STANDIN GUESS(low); two outputs with a count each, and what the callees get
-// unk000, unk054, unk0E0, unk14, unk00, table, a_lists, a_objectives, a_flag, a_request, entry, found, hash, node, instanced, request: GUESS(low)
+// BSTArray, BSScrapArray, data, size: declared in the included BSTArray.h, labelled there; the allocator functors of the two callees name these two kinds of array
+// TESQuestTarget: CRASHLOGGER_PDB(59818@2026.10.24); the callees look for objects of this class in the array
+// TargetRequest3d17c0, targets, quest, objective, flag: STANDIN GUESS(low); what the callees get
+// unk000, unk054, unk0E0, unk14, unk00, table, a_targets, a_objectives, a_flag, a_request, entry, found, hash, node, instanced, request: GUESS(low)
 // Adapted bodies: IsCompleted is treated as adapted; the sources below have a body of the same shape.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1409f0000_b_o2.cpp:557
 #pragma once
 
+#include "../../bscore/BSTArray.h"
 #include "../../bscore/BSTSetBase_641700.h"
 #include "../forms/BGSInstancedQuestObjective_391b90.h"
 
@@ -22,6 +25,7 @@
 #include <cstdint>
 
 class TESQuest;
+class TESQuestTarget;
 
 // One node of the quest's list of objectives.
 struct ObjectiveNode3d17c0
@@ -64,26 +68,18 @@ public:
     BSTSetTable_641700<std::uint64_t> table;  // 08
 };
 
-struct TargetLists3d17c0
-{
-    void*         first;        // 00
-    void*         second;       // 08
-    std::uint32_t firstCount;   // 10
-    std::uint32_t unk14;        // 14
-    std::uint32_t secondCount;  // 18
-};
-static_assert(offsetof(TargetLists3d17c0, secondCount) == 0x18, "TargetLists3d17c0::secondCount offset");
-
+// What an objective needs to add its targets to an array or take them out of it.
+template <class Array>
 struct TargetRequest3d17c0
 {
-    TargetLists3d17c0* lists;      // 00
+    Array*             targets;    // 00
     TESQuest*          quest;      // 08
     BGSQuestObjective* objective;  // 10
     bool               flag;       // 18
 };
 
-void Function3dd910(BGSQuestObjective* a_objective, TargetRequest3d17c0* a_request);  // callee at 0x3dd910
-void Function3dd6b0(BGSQuestObjective* a_objective, TargetRequest3d17c0* a_request);  // callee at 0x3dd6b0
+void Function3dd910(BGSQuestObjective* a_objective, TargetRequest3d17c0<BSTArray<TESQuestTarget*>>* a_request);  // callee at 0x3dd910
+void Function3dd6b0(BGSQuestObjective* a_objective, TargetRequest3d17c0<BSScrapArray<TESQuestTarget*>>* a_request);  // callee at 0x3dd6b0
 
 // The general settings and the state of a quest.
 struct QUEST_DATA
@@ -98,8 +94,8 @@ static_assert(sizeof(QUEST_DATA) == 0x8, "QUEST_DATA size");
 class TESQuest
 {
 public:
-    void Function3d17c0(TargetLists3d17c0* a_lists, const ObjectiveSet3d17c0* a_objectives, bool a_flag);
-    void Function3d1900(TargetLists3d17c0* a_lists, const ObjectiveSet3d17c0* a_objectives, bool a_flag);
+    void Function3d17c0(BSTArray<TESQuestTarget*>* a_targets, const ObjectiveSet3d17c0* a_objectives, bool a_flag);
+    void Function3d1900(BSScrapArray<TESQuestTarget*>* a_targets, const ObjectiveSet3d17c0* a_objectives, bool a_flag);
 
     // Bit 1 of the flags is QuestFlag::kCompleted.
     bool IsCompleted() const { return (data.flags >> 1) & 1; }

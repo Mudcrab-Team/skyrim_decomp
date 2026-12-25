@@ -42,6 +42,7 @@ struct StringNoded0a7e0
 struct Stringd85f20
 {
     explicit Stringd85f20(StringNoded0a7e0* a_node) : node(a_node) { node->refCount++; }
+    Stringd85f20(const Stringd85f20& a_other) : node(a_other.node) { node->refCount++; }
     ~Stringd85f20() { node->AddReferences(-1); }
 
     const char*   GetText() const { return node->text; }

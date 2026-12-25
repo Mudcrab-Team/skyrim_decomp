@@ -14,8 +14,8 @@ void TESCustomPackageData49f360::PursueWithFourParameters()
 {
     ProcedureBase49f360* const     procedure = CreateProcedure472700(FixedString49f360(g_text18cf178));
     ProcedureTreeItem49f360* const item = CreateTreeItem48d100(g_procedureItemName);
-    reset.unk00 = 0;
-    reset.unk08 = 0;
+    templateParent = nullptr;
+    version = 0;
     item->SetProcedure(procedure);
     procedureTree = item;
 
@@ -32,8 +32,8 @@ void TESCustomPackageData49f360::PursueWithThreeParameters()
 {
     ProcedureBase49f360* const     procedure = CreateProcedure472700(FixedString49f360(g_text18cf178));
     ProcedureTreeItem49f360* const item = CreateTreeItem48d100(g_procedureItemName);
-    reset.unk00 = 0;
-    reset.unk08 = 0;
+    templateParent = nullptr;
+    version = 0;
     item->SetProcedure(procedure);
     procedureTree = item;
 

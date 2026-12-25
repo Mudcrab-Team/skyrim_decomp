@@ -19,8 +19,8 @@ public:
     ~Request139aa40();
 
 private:
-    void*        unk00;         // 00
-    std::uint8_t unk08[0x20];  // 08
+    void*         unk00;     // 00
+    std::uint64_t unk08[4];  // 08
 };
 static_assert(sizeof(Request139aa40) == 0x28, "Request139aa40 size");
 
@@ -46,7 +46,7 @@ private:
     void RefuseDisconnected1397980(Unk1397980* a_unk, Completion1397980* a_completion);  // callee at 0x1397980
     void NoteActivity139adf0();                                                       // callee at 0x139adf0
 
-    std::uint8_t       unk00[0x30];  // 00
+    std::uint64_t      unk00[6];     // 00
     Connection1420400* connection;   // 30
     void*              unk38;        // 38
     Lock13052c0        lock;         // 40, guards connection

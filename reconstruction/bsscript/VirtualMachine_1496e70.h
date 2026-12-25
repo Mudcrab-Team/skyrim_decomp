@@ -1,11 +1,12 @@
-// Source exposure: mixed (the public Fallout 4 sibling decompilation; the pinned image listing; community headers and the public Fallout 3 sibling through the included headers).
+// Source exposure: mixed (the public Fallout 4 sibling decompilation; the pinned image listing; CrashLogger PDB names; community headers and the public Fallout 3 sibling through the included headers).
 // Code origin: declarations follow the cited sibling; offsets come from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1426fd010.cpp:1
 // BSScript, Internal, VirtualMachine, Initialize, IVirtualMachine, IVMObjectBindInterface, IVMSaveLoadInterface, IVMDebugInterface: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // CreateVirtualMachine, ErrorLogger, IMemoryPagePolicy, IObjectHandlePolicy, ObjectBindPolicy, IClientVM, IStackCallbackSaveInterface, IProfilePolicy, ISavePatcherInterface: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSTSmartPointer1496e70, BSTSmartPointer1496e70::reset: GUESS(low) STANDIN; named after BSTSmartPointer and its reset in the cited sibling
-// kScriptMemory, refCount, unk0C, unk028, pointer: GUESS(low)
+// errorLogger, memoryPagePolicy, handlePolicy, objectBindPolicy, stackCallbackSaveInterface, profilePolicy, savePatcherInterface: CRASHLOGGER_PDB(59818@2026.10.24)
+// kScriptMemory, refCount, unk0C, eventSource, clientVM, unk0C0, pointer: GUESS(low)
 // a_machine, a_saveLoad, a_debug, a_errorLogger, a_pagePolicy, a_handlePolicy, a_bindPolicy, a_client, a_callbackSave, a_profilePolicy, a_savePatcher, a_object, old: GUESS(low)
 // a_size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MemoryManager, AutoMemContext: declared in the included headers, labelled there
@@ -106,7 +107,16 @@ public:
     static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
 
 private:
-    std::uint8_t unk028[0x9518 - 0x28];  // 0028
+    std::uint8_t                 eventSource[0x58];           // 0028; the base class that sends the statistics events
+    ErrorLogger*                 errorLogger;                 // 0080
+    IMemoryPagePolicy*           memoryPagePolicy;            // 0088
+    IObjectHandlePolicy*         handlePolicy;                // 0090
+    ObjectBindPolicy*            objectBindPolicy;            // 0098
+    IClientVM*                   clientVM;                    // 00A0
+    IStackCallbackSaveInterface* stackCallbackSaveInterface;  // 00A8
+    IProfilePolicy*              profilePolicy;               // 00B0
+    ISavePatcherInterface*       savePatcherInterface;        // 00B8
+    std::uint8_t                 unk0C0[0x9518 - 0xC0];       // 00C0; the linker, the type and object tables, the message and stack queues and their locks
 };
 static_assert(sizeof(VirtualMachine) == 0x9518, "VirtualMachine must match the size that is requested for it");
 }  // namespace Internal

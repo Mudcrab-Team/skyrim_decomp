@@ -8,8 +8,9 @@
 // NavMeshInfo4c28c0::CopyTo: GUESS(low) STANDIN; named as in the first sibling source
 // navMeshID, approxLocation, connectedDoorsArray, adjacentMeshesArray, connectedDoorCount, adjacentMeshCount, preferredPercent, navMesh, bounds, pathingCell, preferredStartIndex, uiFlags: CRASHLOGGER_PDB(59818@2026.10.24); the member names of BSNavmeshInfo
 // BSNavmesh: CRASHLOGGER_PDB(59818@2026.10.24)
+// BoundingBoxMin, BoundingBoxMax, pTriangles, pVertices, uiNumTriangles, uiNumVertices: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the member names of BSCompressedNavmeshBounds in the first sibling source
 // Point4c28c0, SmartPointer4c28c0, CompressedBounds4c28c0: GUESS(low) STANDIN; views of NiPoint3, BSTSmartPointer and BSCompressedNavmeshBounds
-// operator new, operator new[], operator delete[], CopyInto, x, y, z, unk00, a_destination, a_other, a_size, a_block: GUESS(low)
+// operator new, operator new[], operator delete[], CopyInto, x, y, z, a_destination, a_other, a_size, a_block: GUESS(low)
 // BSTSmartPointer, CountedObject: declared in bscore/BSTSmartPointer.h, labelled there; the doors and the cell are seen as any counted object
 #pragma once
 
@@ -96,7 +97,12 @@ public:
 
     void CopyInto(CompressedBounds4c28c0* a_destination) const;  // callee at 0x11ed090
 
-    std::uint64_t unk00[6];  // 00
+    Point4c28c0  BoundingBoxMin;  // 00
+    Point4c28c0  BoundingBoxMax;  // 0C
+    void*        pTriangles;      // 18; three bytes each
+    void*        pVertices;       // 20; three bytes each
+    std::uint8_t uiNumTriangles;  // 28
+    std::uint8_t uiNumVertices;   // 29
 };
 static_assert(sizeof(CompressedBounds4c28c0) == 0x30, "CompressedBounds4c28c0 size");
 

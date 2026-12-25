@@ -7,13 +7,16 @@
 // TESFaction::AppendRank, unk00: GUESS(low)
 // RANK_DATA::maleRankTitle, RANK_DATA::femaleRankTitle, RANK_DATA::textureInsignia: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); given to the members of RankData3b4d50
 // RankData3b4d50: STANDIN GUESS(low); RANK_DATA in CommonLibSSE-NG, here with its constructor in line, unlike TESFaction_3b5fc0.h
-// RankTitle3b4d50, RankTexture3b4d50, text, a_block, a_size: STANDIN GUESS(low); the name and the texture of a rank
+// TESTexture, textureName: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as TESForm_2636c0.h declares it, here only what a rank needs
+// BSFixedString: declared in the included BSFixedString.h, labelled there
+// RankTitle3b4d50, text, a_block, a_size: STANDIN GUESS(low); the name of a rank
 // RankList3b4d50, item, next, IsEmpty, AddTail, AddHead, a_item, tail, moved: STANDIN GUESS(low); a simple list whose first node is part of the owner
 // rank, last, node, count: GUESS(low)
 // MemoryManager: declared in the included MemoryManager.h, labelled there
 // Adapted bodies: the three list methods follow the cited sibling file (CC0-1.0).
 #pragma once
 
+#include "../../bscore/BSFixedString.h"
 #include "../../bscore/MemoryManager.h"
 
 #include <cstddef>
@@ -28,13 +31,16 @@ public:
     const char* text;  // 00
 };
 
-class RankTexture3b4d50
+// The component that names a texture file.
+class TESTexture
 {
 public:
-    RankTexture3b4d50();  // callee at 0x1f2950
+    TESTexture();  // callee at 0x1f2950
+    virtual ~TESTexture();
 
-    std::uint64_t unk00[2];  // 00
+    BSFixedString textureName;  // 08
 };
+static_assert(sizeof(TESTexture) == 0x10, "TESTexture size");
 
 struct RankData3b4d50
 {
@@ -45,7 +51,7 @@ struct RankData3b4d50
 
     RankTitle3b4d50   maleRankTitle;    // 00
     RankTitle3b4d50   femaleRankTitle;  // 08
-    RankTexture3b4d50 textureInsignia;  // 10
+    TESTexture        textureInsignia;  // 10
 };
 static_assert(sizeof(RankData3b4d50) == 0x20, "RankData3b4d50 size");
 
