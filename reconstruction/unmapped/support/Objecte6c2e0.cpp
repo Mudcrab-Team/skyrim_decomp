@@ -7,25 +7,9 @@
 // Adapted bodies: none
 #include "Objecte6c2e0.h"
 
-namespace
-{
-// Fills a parameter record from four values.
-inline void SetParameters(Parameterse6c6a0& a_out, unsigned a_first, unsigned a_second, unsigned a_third, unsigned a_fourth)
-{
-    a_out.first = a_first;
-    a_out.second = a_second;
-    a_out.third = a_third;
-    a_out.fourth = a_fourth;
-}
-}
-
 // Builds the object around a source, which it keeps a reference to when there is one, and copies the parameters.
-Objecte6c2e0::Objecte6c2e0(Sourcee6c0e0* a_source, const Parameterse6c6a0& a_parameters)
+Objecte6c2e0::Objecte6c2e0(Sourcee6c0e0* a_source, const Parameterse6c6a0& a_parameters) :
+    source(a_source),
+    parameters(a_parameters.first, a_parameters.second, a_parameters.third, a_parameters.fourth)
 {
-    if (a_source)
-    {
-        a_source->AddRef();
-    }
-    source = a_source;
-    SetParameters(parameters, a_parameters.first, a_parameters.second, a_parameters.third, a_parameters.fourth);
 }

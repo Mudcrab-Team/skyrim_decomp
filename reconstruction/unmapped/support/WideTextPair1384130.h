@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // WideTextPair1384130, WideText1384130: GUESS(low) STANDIN; the owner is unknown. The text has the layout of bnet::impl::FixedString
 // heap, length, local, clear, data, first, second, unk440, unk442, unk444, a_other: GUESS(low)
-// CompareWide1384130, a_left, a_right, a_count: GUESS(low)
+// CompareWide1384130, CompareRanges, a_left, a_leftSize, a_right, a_rightSize, a_count: GUESS(low)
 // bnet::impl::StdAllocator: declared and labelled in the included header
 #pragma once
 

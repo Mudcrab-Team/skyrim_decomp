@@ -15,6 +15,6 @@ TESQuestStageItem::TESQuestStageItem() :
     owner(nullptr),
     owningStage(nullptr)
 {
-    // The flags are cleared last, as a record of their own.
+    // Guess: the record is plain data that the loader fills as a whole.
     std::memset(&data, 0, sizeof(data));
 }

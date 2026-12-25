@@ -5,22 +5,12 @@
 // GFxDisplayList::MarkCharactersCreatedAfter, GFxDisplayList::ReplaceCharacterAt, GFxDisplayList::entries, GFxDisplayList::size, GFxDisplayList::capacity, GFxDisplayList::unk18, a_frame, a_index, a_character: GUESS(low) STANDIN
 // DisplayCharacter_d3aec0, DisplayCharacter_d3aec0::kLastTimelineDepth, DisplayCharacter_d3aec0::kMarked, DisplayCharacter_d3aec0::unk10, DisplayCharacter_d3aec0::depth, DisplayCharacter_d3aec0::createFrame, DisplayCharacter_d3aec0::unk2C, DisplayCharacter_d3aec0::flags: GUESS(low) STANDIN
 // DisplayCharacterPtr_d3aec0, DisplayCharacterPtr_d3aec0::character: GUESS(low) STANDIN
-// CounterValue_d3aec0, CounterValue_d3aec0::value, CountedObject_d3aec0, CountedObject_d3aec0::AddRef, CountedObject_d3aec0::refCount: GUESS(low) STANDIN; a view of GRefCountNTSImpl
+// CountedObject_d3aec0, CountedObject_d3aec0::AddRef, CountedObject_d3aec0::refCount: GUESS(low) STANDIN; a view of GRefCountNTSImpl
 // CountedObject_d3aec0::Release: CRASHLOGGER_PDB(59818@2026.10.24); GRefCountNTSImpl::Release there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-
-// The counter of GRefCountNTSImpl as a type of its own; the accepted header has a plain volatile number in its place.
-class CounterValue_d3aec0
-{
-public:
-    void operator++() { ++value; }
-
-    // volatile: the merged thirdparty/scaleform/GRefCountNTSImpl.h keeps the counter of this family volatile, after CommonLibSSE-NG
-    volatile std::uint32_t value;  // 00
-};
 
 // The counted base of a character.
 class CountedObject_d3aec0
@@ -31,7 +21,8 @@ public:
     void AddRef() { ++refCount; }
     void Release();  // callee at 0xcf3270
 
-    CounterValue_d3aec0 refCount;  // 08
+    // volatile: the merged thirdparty/scaleform/GRefCountNTSImpl.h keeps the counter of this family volatile, after CommonLibSSE-NG
+    volatile std::uint32_t refCount;  // 08
 };
 static_assert(sizeof(CountedObject_d3aec0) == 0x10, "CountedObject_d3aec0 size");
 

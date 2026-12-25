@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; through an included header, community headers and Fallout 4 PDB names).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// EntryList12b8300, Entry12b8300, EntryArray12b8300, kind, text, unk10, data, unk08, size, begin, end, GetText, SameText, a_text, left, right, entries, unk00, Contains, entry, a_key, a_left, a_right: GUESS(low) STANDIN
+// EntryList12b8300, Entry12b8300, EntryArray12b8300, kind, text, unk10, data, unk08, size, begin, end, GetText, SameText, a_text, left, entries, unk00, Contains, entry, a_key, a_left, a_right: GUESS(low) STANDIN
 // _stricmp: OBSERVED; import of the program
 #pragma once
 

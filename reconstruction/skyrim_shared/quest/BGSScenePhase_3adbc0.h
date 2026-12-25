@@ -4,7 +4,7 @@
 // BGSScenePhase, TESConditionItem, TESFile: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // TESFile::GetCurrentSubRecordType, TESFile::SeekNextSubrecord, BGSScenePhase::startConditions, BGSScenePhase::completionConditions: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESCondition3adbc0, TESCondition3adbc0::Load, TESCondition3adbc0::head: GUESS(low) STANDIN; a condition list
-// BGSScenePhase::Load, a_file, kConditionTag, kPhaseEndTag, kNextListTag: GUESS(low)
+// BGSScenePhase::Load, a_file, kConditionTag, kPhaseEndTag, kNextListTag, ConditionList, kStartList, kCompletionList: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -34,6 +34,13 @@ public:
     static constexpr std::uint32_t kConditionTag = 'ADTC';  // CTDA
     static constexpr std::uint32_t kPhaseEndTag = 'MANH';   // HNAM
     static constexpr std::uint32_t kNextListTag = 'TXEN';   // NEXT
+
+    // The list that the conditions being read belong to.
+    enum ConditionList : std::uint32_t
+    {
+        kStartList,
+        kCompletionList
+    };
 
     bool Load(TESFile* a_file);
 

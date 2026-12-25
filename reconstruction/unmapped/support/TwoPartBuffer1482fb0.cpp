@@ -11,6 +11,14 @@
 
 #include <cstring>
 
+// Moves bytes within a buffer; an empty range is skipped.
+static inline void MoveBytes(std::uint8_t* a_to, const std::uint8_t* a_from, std::size_t a_size)
+{
+    if (a_size != 0) {
+        std::memmove(a_to, a_from, a_size);
+    }
+}
+
 // Removes a_count bytes from the start of the first part. Whatever is left of it moves down together with the second part.
 void TwoPartBuffer1482fb0::EraseFirst(std::size_t a_count)
 {
@@ -28,10 +36,7 @@ void TwoPartBuffer1482fb0::EraseSecond(std::size_t a_count)
 {
     if (a_count < secondSize) {
         std::uint8_t* const second = GetData() + firstSize;
-        const std::size_t kept = secondSize - a_count;
-        if (kept != 0) {
-            std::memmove(second, second + a_count, kept);
-        }
+        MoveBytes(second, second + a_count, secondSize - a_count);
     }
     secondSize -= a_count;
 }

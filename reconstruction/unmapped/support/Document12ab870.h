@@ -1,7 +1,8 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
-// Document12ab870, Text12ab870, Record12ab870, Records12ab870, Entry12ab870, Contents12ab870: GUESS(low) STANDIN
+// Document12ab870, Text12ab870, Record12ab870, Entry12ab870, Contents12ab870: GUESS(low) STANDIN
+// Records12ab870: GUESS(low) STANDIN; bnet::Account::AuthenticationStatus in unmapped/support/ReplyCallback_12a7e20.h, there with another layout
 // unk000, unk0000, length, text, unk0008, unk0010, unk0018, contents, records, last, first, second, unk428, unk430, unk0438, unk0870, unk0CA8, unk10E0, unk1518: GUESS(low) STANDIN
 #pragma once
 
@@ -22,7 +23,7 @@ static_assert(sizeof(Text12ab870) == 0x210, "text size");
 // A number, two texts, a flag and one more number.
 struct Record12ab870
 {
-    Record12ab870() : unk000(-1), unk428(false), unk430(0) {}
+    Record12ab870();  // not compared; guess: the number starts at -1, the texts empty, the rest at zero
 
     std::int64_t unk000;   // 000
     Text12ab870 first;     // 008

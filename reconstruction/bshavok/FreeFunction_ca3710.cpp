@@ -10,17 +10,21 @@
 // Says whether two vertex descriptions have the same elements in the same order.
 bool AreSameElementsca3710(const hkArray<VertexElementca3710>& a_left, const hkArray<VertexElementca3710>& a_right)
 {
-    if (a_left._size != a_right._size) {
+    const int size = a_left._size;
+    if (size != a_right._size) {
         return false;
     }
-    if (a_left._size > 0) {
+    if (size > 0) {
         const VertexElementca3710* const left = a_left._data;
-        for (int i = 0; i < a_left._size; ++i) {
-            if (left[i].unk04 != a_right._data[i].unk04 || left[i].unk06 != a_right._data[i].unk06 || left[i].unk00 != a_right._data[i].unk00 ||
-                left[i].unk08 != a_right._data[i].unk08 || left[i].unk0C != a_right._data[i].unk0C) {
+        const VertexElementca3710* const right = a_right._data;
+        int                              i = 0;
+        do {
+            if (left[i].unk04 != right[i].unk04 || left[i].unk06 != right[i].unk06 || left[i].unk00 != right[i].unk00 ||
+                left[i].unk08 != right[i].unk08 || left[i].unk0C != right[i].unk0C) {
                 return false;
             }
-        }
+            ++i;
+        } while (i < size);
     }
     return true;
 }

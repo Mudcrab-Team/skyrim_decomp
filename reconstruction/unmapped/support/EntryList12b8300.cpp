@@ -13,14 +13,13 @@ static inline const char* GetText(const Function_10d6a0& a_text)
     return a_text.ptr ? static_cast<const char*>(a_text.ptr) : "";
 }
 
-// Compares two texts without regard to case; a missing text is the same as an empty one.
-// NOTE: original quirk: the right text is never null here, so the branch for a missing one never runs.
-static inline bool SameText(const Function_10d6a0& a_left, const Function_10d6a0& a_right)
+// Compares two texts without regard to case. A missing left text is the same as an empty one; a missing right text
+// is only equal to a missing left one.
+static inline bool SameText(const Function_10d6a0& a_left, const char* a_right)
 {
-    const char* right = GetText(a_right);
-    const char* left = GetText(a_left);
-    if (right) {
-        if (_stricmp(left, right) == 0) {
+    const char* const left = GetText(a_left);
+    if (a_right) {
+        if (_stricmp(left, a_right) == 0) {
             return true;
         }
     } else if (!a_left.ptr) {
@@ -34,7 +33,7 @@ bool EntryList12b8300::Contains(Owner125ad10 a_key) const
 {
     if (entries.size > 0) {
         for (const Entry12b8300& entry : entries) {
-            if (SameText(a_key.unk08, entry.text) &&
+            if (SameText(a_key.unk08, GetText(entry.text)) &&
                 static_cast<std::int32_t>(a_key.unk00) == entry.kind) {
                 return true;
             }

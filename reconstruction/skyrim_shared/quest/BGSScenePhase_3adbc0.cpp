@@ -11,7 +11,7 @@
 // the closing subrecord and false when the record ends before it.
 bool BGSScenePhase::Load(TESFile* a_file)
 {
-    std::uint32_t list = 0;
+    ConditionList list = kStartList;
     bool          more = true;
     bool          done = false;
     while (!done && more) {
@@ -21,15 +21,16 @@ bool BGSScenePhase::Load(TESFile* a_file)
             more = false;
             break;
         case kConditionTag:
-            if (list != 0) {
+            if (list != kStartList) {
                 completionConditions.Load(a_file);
             } else {
                 startConditions.Load(a_file);
             }
             break;
         case kNextListTag:
-            if (list == 0) {
-                list = 1;
+            // The completion list is the last one; a further separator changes nothing.
+            if (list == kStartList) {
+                list = kCompletionList;
             }
             break;
         case kPhaseEndTag:

@@ -15,8 +15,9 @@ void GFxDisplayList::MarkCharactersCreatedAfter(std::uint32_t a_frame)
 {
     const std::size_t count = size;
     for (std::size_t i = 0; i < count; ++i) {
-        const DisplayCharacterPtr_d3aec0 held(entries[i].character);
-        if (!held.character || (held.character->depth <= DisplayCharacter_d3aec0::kLastTimelineDepth && held.character->createFrame > a_frame)) {
+        DisplayCharacter_d3aec0* const   character = entries[i].character;
+        const DisplayCharacterPtr_d3aec0 held(character);
+        if (!character || (character->depth <= DisplayCharacter_d3aec0::kLastTimelineDepth && character->createFrame > a_frame)) {
             entries[i].character->flags |= DisplayCharacter_d3aec0::kMarked;
         }
     }

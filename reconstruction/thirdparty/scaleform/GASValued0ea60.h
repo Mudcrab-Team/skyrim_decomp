@@ -50,6 +50,8 @@ public:
         flags(0)
     {}
 
+    // Takes a function and forgets the frame; the function is counted unless the reference is a weak one.
+    // The compared function contains the test of the flag, although the reference is new there.
     void SetFunction(FunctionObjectd0ea60* a_function)
     {
         function = a_function;

@@ -4,8 +4,8 @@
 // HeadPart972500: STANDIN GUESS(low); a view of BGSHeadPart
 // HeadPart972500::extraParts, HeadPart972500::extraPartCount: CRASHLOGGER_PDB(59818@2026.10.24); the storage and the size of one array there
 // HeadPartRef972500: GUESS(low); an element of the array, which holds the pointer to one part
-// PartVisitor972500: GUESS(low); a small object that is copied for every part
-// LoadExtraParts, LoadPart96a860, LoadPartRange, HeadPartRef972500::get, HeadPartRef972500::part, HeadPart972500::unk00, HeadPart972500::extraPartCapacity, PartVisitor972500::owner, a_part, a_visitor, a_first, a_last: GUESS(low)
+// PartLoader972500: GUESS(low); the object handed to every call, taken for a functor
+// ForEachExtraPart, LoadPart96a860, HeadPartRef972500::get, HeadPartRef972500::part, HeadPart972500::unk00, HeadPart972500::extraPartCapacity, PartLoader972500::owner, Visitor, a_owner, a_part, a_visitor: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -30,11 +30,20 @@ struct HeadPart972500
 };
 static_assert(offsetof(HeadPart972500, extraPartCount) == 0x80, "extraPartCount offset");
 
-struct PartVisitor972500
+// Loads a head part and then the parts that belong to it, all for the same owner.
+class PartLoader972500
 {
-    void* owner;  // 00; not read here
+public:
+    explicit PartLoader972500(void* a_owner) : owner(a_owner) {}
+
+    void operator()(HeadPart972500* a_part) const;
+
+private:
+    void* owner;  // 00; handed on, not used here
 };
 
 void LoadPart96a860(HeadPart972500* a_part);  // callee at 0x96a860; presumably loads one part
 
-void LoadExtraParts(HeadPart972500* a_part, const PartVisitor972500& a_visitor);
+// Calls a_visitor for every extra part of a head part.
+template <class Visitor>
+void ForEachExtraPart(HeadPart972500* a_part, const Visitor& a_visitor);  // compared: 0x972500 for PartLoader972500

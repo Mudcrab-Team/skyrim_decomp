@@ -2,31 +2,15 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSScrapArray19a910, BSScrapArray19a910::~BSScrapArray19a910: GUESS(low) STANDIN; the scratch array of BSTArray.h, for elements with a destructor
-// Item19a910, Item19a910::unk000, Item19a910::unk108, Item19a910::unk110, Item19a910::~Item19a910: GUESS(low) STANDIN; the element type is not known
+// FixedString260: declared in bsscript/ConsoleFunctions_37fdb0.h; guess: an element of this size with this destructor
 // ScrapArrayOwner_19a910, ScrapArrayOwner_19a910::items: GUESS(low) STANDIN; the owner is not known
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "../bsscript/ConsoleFunctions_37fdb0.h"
 #include "BSTArray.h"
-
-// An element; it lets go of a pointer it does not own.
-struct Item19a910
-{
-    ~Item19a910()
-    {
-        if (unk108) {
-            unk108 = nullptr;
-        }
-    }
-
-    std::uint8_t  unk000[0x108];  // 000
-    void*         unk108;         // 108
-    std::uint64_t unk110;         // 110
-};
-static_assert(offsetof(Item19a910, unk108) == 0x108, "Item19a910::unk108 offset");
-static_assert(sizeof(Item19a910) == 0x118, "Item19a910 size");
 
 template <class T>
 class BSScrapArray19a910 : public BSScrapArrayAllocator, public BSTArrayBase
@@ -46,7 +30,7 @@ public:
         }
     }
 };
-static_assert(sizeof(BSScrapArray19a910<Item19a910>) == 0x20, "BSScrapArray size");
+static_assert(sizeof(BSScrapArray19a910<FixedString260>) == 0x20, "BSScrapArray size");
 
 // A class that is not identified; the array is its only known member.
 class ScrapArrayOwner_19a910
@@ -54,5 +38,5 @@ class ScrapArrayOwner_19a910
 public:
     ~ScrapArrayOwner_19a910();
 
-    BSScrapArray19a910<Item19a910> items;  // 00
+    BSScrapArray19a910<FixedString260> items;  // 00
 };
