@@ -2,8 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GRefCountImplCore, GRefCountImpl: EXE_RTTI
-// GRefCountNTSImpl, GRefCountImpl::AddRef, GRefCountImpl::Release, GRefCountNTSImpl::AddRef, GRefCountNTSImpl::Release, GPtr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// refCount, object: GUESS(low); offsets and sizes are from the listing
+// GRefCountImpl::AddRef, GRefCountImpl::Release, GRefCountNTSImpl::AddRef, GRefCountNTSImpl::Release, GPtr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// refCount, GRefCountNTSImpl, object: GUESS(low); offsets and sizes are from the listing
 // Adapted bodies: none
 #pragma once
 
