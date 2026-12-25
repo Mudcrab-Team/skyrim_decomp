@@ -1,4 +1,4 @@
-// Source exposure: mixed (names and declarations from the sibling decompilation momusdigital/f4_decomp@ac7151ed; the pinned image listing).
+// Source exposure: mixed (names and declarations from the sibling decompilation momusdigital/f4_decomp@ac7151ed; the pinned image listing; declarations of bscore/BSTableCurve_1007700.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from momusdigital/f4_decomp@ac7151ed.
 // Recipe: reconstruction/recipes/o2-fpfast.json
@@ -21,5 +21,5 @@ float Function1518a0(EntryList_1518a0* list)
     if (total < 0.0f) {
         return 0.0f;
     }
-    return Floor_1518a0(total);
+    return FloorOf(total);
 }

@@ -24,9 +24,8 @@ std::size_t EncodeBase64_13da400(const void* a_data, char* a_out, std::size_t a_
         if (remaining != 0) {
             outputSize += 4;
         }
-        const std::size_t lineBreakCount = a_breakLines ? a_size / 57 : 0;
         if (a_breakLines) {
-            return outputSize + lineBreakCount;
+            return outputSize + a_size / 57;
         }
         return outputSize;
     }
