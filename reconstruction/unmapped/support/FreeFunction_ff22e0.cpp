@@ -5,6 +5,7 @@
 // 0xff22e0 Functionff22e0
 // CI hash: 0xff22e0 ?Functionff22e0@@YAPEAUBSTriShape_ff22e0@@AEBUNiPoint3_ff22e0@@0MMMMPEBUNiColorA_ff22e0@@1@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141cd0000_f_f2.cpp:9
+// Corner_ff22e0, a_end, a_offset, a_height, base: GUESS(low); the sibling writes the corners out
 // Adapted bodies: Functionff22e0, from src/f4staging/f4blk_141cd0000_f_f2.cpp (0x141cdf350) of momusdigital/f4_decomp@ac7151ed, CC0-1.0.
 #include "FreeFunction_ff22e0.h"
 
