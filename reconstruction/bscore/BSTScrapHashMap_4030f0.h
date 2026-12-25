@@ -52,10 +52,10 @@ class ScrapHashMapAllocator
 {
 public:
     ScrapHashMapAllocator() : heap(CurrentScrapHeap()) {}
-    ~ScrapHashMapAllocator();  // declared only
+    // Declared only: the constructor at 0x4469c0 builds this part as one that has a destructor, whose own address was not found.
+    ~ScrapHashMapAllocator();
 
-    // noexcept: a scrap heap reports a failure with a null pointer, so nothing is thrown here.
-    Entry* Allocate(std::uint32_t a_count) noexcept { return static_cast<Entry*>(heap->Allocate(a_count * sizeof(Entry), alignof(Entry))); }
+    Entry* Allocate(std::uint32_t a_count) { return static_cast<Entry*>(heap->Allocate(a_count * sizeof(Entry), alignof(Entry))); }
 
     ScrapHeap* heap;  // 00
 };

@@ -7,10 +7,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142490000_c_f4.cpp:168 BSPathingSolution::Clear
 // Adapted bodies: VirtualNodeArray::Clear, PathingNodeArray::Clear and the two DestroyItems follow the array members that body calls, momusdigital/f4_decomp@ac7151ed (CC0-1.0)
 // BSVirtualPathingNode, firstLoadedVirtualNodeIndex, lastLoadedVirtualNodeIndex, currentPathingNodes, bIncompletePath, bRequestGoalUnused: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSIntrusiveRefCounted, BSTArrayHeapAllocator: from the included headers, labelled there
+// BSIntrusiveRefCounted, BSTArrayHeapAllocator, BSTSmartPointer, BSPathing, g_pathing31eccb8: from the included headers, labelled there
 // NiPoint3, BSPathingLocation, BSPathingCell, MovementMessage, BSNavmeshMath: declared in BSPathingNode.h
-// BSPathing, g_pathing31eccb8: declared in BSPathing_11c0530.h
-// BSTSmartPointer: declared in bscore/BSTSmartPointer.h
 // VirtualNodeArray, PathingNodeArray, GetData, Free, DestroyItems, a_start, a_count, a_index, data, unk14, Get, GetPoint, IsInCellOf, DistanceSquared, capacity, unk04, heap, local, size, virtualNodes, kNoNode, g_zeroPoint20ced88: GUESS(low) STANDIN
 #pragma once
 

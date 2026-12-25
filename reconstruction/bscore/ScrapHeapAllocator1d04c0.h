@@ -17,7 +17,7 @@
 class ScrapHeap
 {
 public:
-    // noexcept: it reports a failure with a null pointer.
+    // noexcept: the compared constructor at 0x4469c0 has a part to clean up when this call throws, but the image has no exception data for it.
     void* Allocate(std::size_t a_size, std::uint32_t a_alignment) noexcept;  // callee at 0xcdf660
     void  Deallocate(void* a_block);                                // callee at 0xcdfc60
 };

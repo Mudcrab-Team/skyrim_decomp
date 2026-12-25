@@ -5,7 +5,7 @@
 // BSFaceGenManager, BSFaceGenModelMap, numActorsToMorph, emotions, modelMap, isReset: CRASHLOGGER_PDB(59818@2026.10.24)
 // GetFaceGenModel, GetAt, SetAt: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSFaceGenManager::unk00, unk10, unk5C, unk60, BSFaceGenModelMap::unk00, unk08, unk20: GUESS(low)
-// BSFaceGenModelMap::capacity, free, good, sentinel, entries, lock, hasFaceGenData, Entry: CRASHLOGGER_PDB(59818@2026.10.24); the first five are members of its hash table there
+// BSFaceGenModelMap::_capacity, _free, _good, _sentinel, _entries, lock, hasFaceGenData, Entry: CRASHLOGGER_PDB(59818@2026.10.24); the first five are members of the hash table `map` there
 // BSReadWriteLock: from bscore/BSReadWriteLock.h, labelled there
 // BSFaceGenModel: from BSFaceGenModel_4350b0.h, labelled there
 #pragma once
@@ -27,12 +27,12 @@ public:
 
     std::uint64_t   unk00;           // 00
     std::uint32_t   unk08;           // 08
-    std::uint32_t   capacity;        // 0C
-    std::uint32_t   free;            // 10
-    std::uint32_t   good;            // 14
-    Entry*          sentinel;        // 18
+    std::uint32_t   _capacity;       // 0C
+    std::uint32_t   _free;           // 10
+    std::uint32_t   _good;           // 14
+    Entry*          _sentinel;       // 18
     std::uint64_t   unk20;           // 20
-    Entry*          entries;         // 28
+    Entry*          _entries;        // 28
     BSReadWriteLock lock;            // 30
     bool            hasFaceGenData;  // 38
 };

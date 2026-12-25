@@ -5,13 +5,15 @@
 // BSFaceGenUtils, BSFaceGenUtils::LoadFaceGenGeometry, NiAVObject::kSelectiveUpdate, NiObjectNET::RemoveAllControllers, NiObjectNET::RemoveAllExtraData, NiSkinInstance::geometry: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSModelDB, BSModelDB::Demand, NiAVObject::UpdateObjectUpwards, BSGeometry::skinInstance: CRASHLOGGER_PDB(59818@2026.10.24)
 // DBTraits, ArgsType, ArgsType::LODmult, ArgsType::texLoadLevel, ArgsType::unk8, ArgsType::unk9, ArgsType::unkA, ArgsType::postProcess, NiObjectNET, NiAVObject, NiNode, BSGeometry, BSTriShape, NiSkinInstance, NiUpdateData, NiUpdateData::time, NiUpdateData::flags, NiAVObject::flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiObjectNET::unk10, NiAVObject::unk30, NiAVObject::unkF8, BSGeometry::unk110, NiSkinInstance::unk10, a_path, a_node, a_args, a_shape, a_fileName: GUESS(low)
-// NiRefObject, NiPointer: from gamebryo/nimain/NiPointer.h, labelled there
+// NiObjectNET::name, NiObjectNET::controllers, NiObjectNET::extra, NiObjectNET::extraDataSize, NiObjectNET::maxSize, NiObjectNET::pad2C, NiExtraData, NiTimeController: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiAVObject::unk30, NiAVObject::unkF8, BSGeometry::unk110, NiSkinInstance::unk10, a_path, a_node, a_args, a_shape, a_fileName: GUESS(low)
+// NiRefObject, NiPointer, BSFixedString: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "bscore/BSFixedString.h"
 #include "gamebryo/nimain/NiPointer.h"
 
 // What an update of a node knows: the time and what to refresh.
@@ -22,13 +24,21 @@ struct NiUpdateData
 };
 static_assert(sizeof(NiUpdateData) == 0x8, "NiUpdateData size");
 
+class NiExtraData;
+class NiTimeController;
+
 class NiObjectNET : public NiRefObject
 {
 public:
     void RemoveAllControllers();  // compared callee: 0xeeb4f0
     void RemoveAllExtraData();    // callee at 0xeeb0f0
 
-    std::uint8_t unk10[0x20];  // 10
+    BSFixedString               name;           // 10
+    NiPointer<NiTimeController> controllers;    // 18
+    NiExtraData**               extra;          // 20
+    std::uint16_t               extraDataSize;  // 28
+    std::uint16_t               maxSize;        // 2A
+    std::uint32_t               pad2C;          // 2C
 };
 static_assert(sizeof(NiObjectNET) == 0x30, "NiObjectNET size");
 
