@@ -247,10 +247,10 @@ def note_problems(ctx, name, head):
             for _ in [0] if codes]
 
 
-def intake_problems(ctx, rows, head=None, details=None, base_text=None, base=None):
+def intake_problems(ctx, rows, head=None, details=None, base_text=None, fork=None):
     """Same intake scope, publication, source lint, readiness and screen for Git or local input.
 
-    `base` is the commit the rows are changes from; with it, new files alone read no accepted record.
+    `fork()` gives the commit the rows are changes from; with it, new files alone read no accepted record.
     """
     problems = []
     names = []
@@ -275,7 +275,7 @@ def intake_problems(ctx, rows, head=None, details=None, base_text=None, base=Non
     if not names:
         return problems
     target = json.loads((ctx.repo / 'builds/target.json').read_text())['build_id']
-    companions = {source['compiled'] for _fn, source in accepted_users(ctx.repo, names, base)}
+    companions = {source['compiled'] for _fn, source in accepted_users(ctx.repo, names, fork and fork())}
     import check
     # Reuse the publication guards; no acceptance records are evaluated or edited here.
     terms, private = check.anonymity_terms(ctx.repo), check.private_workflow_terms(ctx.repo)

@@ -39,6 +39,7 @@ import argparse
 from bisect import bisect_left
 from collections import Counter
 from datetime import datetime, timezone
+import functools
 import hashlib
 import json
 import ntpath
@@ -4495,10 +4496,13 @@ def intake_problems(ctx, base, head='HEAD', files=None, details=None, *, scope=F
     from contrib_validation import intake_problems as validate, publication_problems
     rows = files if files is not None else changed_files(ctx, base, head)
 
-    fork = fork_point(ctx, base, head)
+    @functools.cache
+    def fork():
+        # Asked for only once a file passed the name checks: refusing a private file needs no Git.
+        return fork_point(ctx, base, head)
 
     def base_text(name):
-        blob = git_blob(ctx, fork, name)
+        blob = git_blob(ctx, fork(), name)
         return None if blob is None else blob.decode('utf-8', 'replace')
     problems = validate(ctx, rows, head, details, base_text, fork)
     if not problems:
