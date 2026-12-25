@@ -60,6 +60,7 @@ bool BSScript::ByteCode::Argument::ReadBitStream(Argument& a_out, BitReader14a3a
             a_out.value.integer = static_cast<std::int32_t>(Function14a3ab0(&a_source, a_memberVarBits));
             break;
         default:
+            // NOTE: original keeps this answer, although the three bits give no other kind.
             success = false;
         }
     } else {

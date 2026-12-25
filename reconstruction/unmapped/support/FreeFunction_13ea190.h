@@ -1,4 +1,5 @@
 // Source exposure: mixed (the pinned image listing; function boundaries from CrashLogger's PDB through the included headers; unmapped/support/FreeFunction_13e9ed0.h, unmapped/support/FreeFunction_13f9000.h labelled there).
+// Boundary source: CRASHLOGGER_PDB(59818@2026.10.24)
 // Code origin: adapted from this project's reconstruction of 0x13e9ed0 (unmapped/support/FreeFunction_13e9ed0.cpp) and written from the pinned image listing.
 // Adapted bodies: Function13ea190 and its record list, from unmapped/support/FreeFunction_13e9ed0.cpp (this project, CC0-1.0)
 // SPDX-License-Identifier: CC0-1.0
