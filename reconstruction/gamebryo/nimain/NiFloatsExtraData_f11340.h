@@ -1,6 +1,5 @@
 // Source exposure: mixed (community method name; pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
-// SPDX-License-Identifier: CC0-1.0
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiBinaryStreamReader, NiStreamReader, NiExtraDataBase, NiFloatsExtraData: STANDIN GUESS(low); only the members the body touches
 // NiFloatsExtraData::LoadBinary: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
