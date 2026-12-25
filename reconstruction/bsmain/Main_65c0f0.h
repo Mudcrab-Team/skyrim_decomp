@@ -6,6 +6,7 @@
 // BSFogProperty: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Main::InitSky: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Sun::sunBaseNode, Sun::sunGlareNode, Sun::sunBase, Sun::sunQuery, Sun::sunGlare, Sun::light, Sun::cloudLight, Sky::sun: CRASHLOGGER_PDB(59818@2026.10.24)
+// Sun::light and Sun::cloudLight are NiDirectionalLight in the PDB; declared with its base NiLight, which the shared SetSunLight and SetCloudLight take
 // Sky::Function411970, Sky::unk00, g_sky, g_skyRoot, g_weatherRoot, g_skyFog, g_shadowSceneNode, kSkyMemoryContext, a_root, a_fog, a_data: GUESS(low)
 // SkyObject::~SkyObject, SkyObject::root, NiUpdateData::time, NiUpdateData::flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSMultiBoundNode::UpdateObjectUpwards: CRASHLOGGER_PDB(59818@2026.10.24); NiAVObject::UpdateObjectUpwards there

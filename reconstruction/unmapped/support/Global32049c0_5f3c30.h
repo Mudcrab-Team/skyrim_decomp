@@ -1,8 +1,10 @@
-// Source exposure: mixed (the pinned image listing).
+// Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original; written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Global32049c0_5f3c30: STANDIN GUESS(low); partial view of the manager that Global32049c0.h declares without its lists
-// CriticalSection5f3c30, EntryList5f3c30, EntryPool5f3c30, SetUp, g_instance, entries, unk08, lock, entryCount, free, unk78, unk80, unk88, Singleton5f3c30, String10d6a0_5f3c30, data: GUESS(low)
+// CriticalSection5f3c30, EntryList5f3c30, EntryPool5f3c30, SetUp, g_instance, entries, unk08, lock, entryCount, free, unk78, unk80, unk88, Singleton5f3c30, Singleton5f3c30::unk00, String10d6a0_5f3c30, data, section, list, pool: GUESS(low)
+// RTL_CRITICAL_SECTION, InitializeCriticalSection, DeleteCriticalSection: the operating system's public interface, declared here instead of including its header
+// debugInfo, lockCount, recursionCount, owningThread, lockSemaphore, spinCount, a_section: GUESS(low); own spellings for the members and parameters of that interface
 #pragma once
 
 #include <cstddef>

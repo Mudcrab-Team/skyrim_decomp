@@ -2,10 +2,12 @@
 // Code origin: declarations after the cited sibling; offsets from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1417f0000_b_o2.cpp:309 hkVtableClassRegistry::merge (CC0-1.0)
+// Adapted bodies: none; the map members have the names the cited body calls, their bodies are written from the pinned image listing
 // hkVtableClassRegistry: EXE_RTTI
 // hkVtableClassRegistry::merge, m_map, hkPointerMap, hkPointerMap::Iterator, getIterator, getNext, isValid, getKey, getValue, insert: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // hkPointerMap::m_elem, hkPointerMap::m_numElems, hkPointerMap::m_hashMod: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); members of hkMapInit there, and of hkMap in the CrashLogger PDB
-// hkVtableClassRegistry::unk00, Pair, Pair::key, Pair::value, kEmptyKey: GUESS(low)
+// firstFilled, Pair, Pair::key, Pair::value, kEmptyKey: GUESS(low)
+// memSizeAndFlags, referenceCount: CRASHLOGGER_PDB(59818@2026.10.24); members of hkReferencedObject, which the class derives from
 // hkContainerHeapAllocator, hkMemoryAllocator: from bshavok/hkContainerHeapAllocator.h
 #pragma once
 
@@ -59,10 +61,13 @@ static_assert(sizeof(hkPointerMap<const void*, const hkClass*>) == 0x10, "hkPoin
 class hkVtableClassRegistry
 {
 public:
+    virtual ~hkVtableClassRegistry();  // 00
+
     // Takes over every entry of another registry; its entries win.
     void merge(const hkVtableClassRegistry& a_mergeFrom);  // compared: 0xbfe550
 
-    std::uint8_t                             unk00[0x10];  // 00
-    hkPointerMap<const void*, const hkClass*> m_map;       // 10
+    std::uint16_t                             memSizeAndFlags;  // 08
+    std::int16_t                              referenceCount;   // 0A
+    hkPointerMap<const void*, const hkClass*> m_map;            // 10
 };
 static_assert(offsetof(hkVtableClassRegistry, m_map) == 0x10, "hkVtableClassRegistry::m_map offset");

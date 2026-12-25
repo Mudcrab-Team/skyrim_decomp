@@ -3,21 +3,14 @@
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141870000_d_o2.cpp:669 (CC0-1.0)
 // hkbGeneratorOutput, m_tracks, m_deleteTracks, Tracks, hkbGeneratorOutputUtils, TrackInfo, m_capacity, m_elementSizeBytes, m_flags, m_type, initTrackInfos, computeTrackBufferSizeBytes, initTracks: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// hkMemoryRouter, unk00, heap, EasyAlloc, a_numBones, a_numRagdollBones, a_numAttributes, a_numHands, a_numTracks, a_numFloatSlots, a_infos, a_size, a_tracks, a_allocator, a_numBytes: GUESS(low)
+// hkMemoryRouter: from hkLocalBuffer_36d590.h, labelled there
+// EasyAlloc, a_numBones, a_numRagdollBones, a_numAttributes, a_numHands, a_numTracks, a_numFloatSlots, a_infos, a_size, a_tracks, a_allocator, a_numBytes: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "hkLocalBuffer_36d590.h"
-
-// A partial view: only the heap allocator is reached here.
-struct hkMemoryRouter
-{
-    std::uint8_t       unk00[0x58];  // 00
-    hkMemoryAllocator* heap;         // 58
-};
-static_assert(offsetof(hkMemoryRouter, heap) == 0x58, "hkMemoryRouter::heap offset");
 
 // Takes a block that remembers its allocator and its size.
 void* EasyAlloc(hkMemoryAllocator* a_allocator, std::int32_t a_numBytes);  // callee at 0xaa3a10

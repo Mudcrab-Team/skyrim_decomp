@@ -6,7 +6,7 @@
 // BSPointerHandleSmartPointer, BSPointerHandleManagerInterface::GetSmartPointer, ObjectRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from the shared header
 // ObjectRefHandlePtr: STANDIN GUESS(low); a local name for the shared smart pointer over the lookup at 0x17ed00
 // BGSAIWorldLocationRefRadius::Function448350: GUESS(low); virtual slot 0x7, declared here as a plain member
-// Unk_01, Unk_02: GUESS(low); virtual slots nothing here uses
+// Unk_01, Unk_02, Unk_05, Unk_06: GUESS(low); virtual slots nothing here uses
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140000000_8_f4.cpp:325 (the slot names, in BGSAIWorldLocationPrimitive)
 // IsRefMeasurable, GetRefDistanceSqFrom: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // TESForm, TESObjectREFR, OBJ_REFR, OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, TESObjectREFR::data, NiPoint3, TESBoundObject, NiPoint3::GetSquaredDistance: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
@@ -79,6 +79,8 @@ public:
     virtual void  Unk_02();                  // 02
     virtual bool  IsRefMeasurable(const TESObjectREFR* a_ref) const;       // 03; a distance to the reference means something
     virtual float GetRefDistanceSqFrom(const TESObjectREFR* a_ref) const;  // 04; compared: 0x448100
+    virtual void  Unk_05();                  // 05
+    virtual void  Unk_06();                  // 06
 
     const NiPoint3* Function448350() const;
 

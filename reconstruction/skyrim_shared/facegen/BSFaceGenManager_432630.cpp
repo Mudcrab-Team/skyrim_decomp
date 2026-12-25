@@ -6,6 +6,7 @@
 // CI hash: 0x432630 ?GetFaceGenModel@BSFaceGenManager@@QEAAXPEBD0AEAV?$NiPointer@VBSFaceGenModel@@@@_N2@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140670000_8_f4.cpp:137 BSFaceGenManager::GetFaceGenModel (CC0-1.0)
 // Adapted bodies: BSFaceGenManager::GetFaceGenModel from momusdigital/f4_decomp@ac7151ed (CC0-1.0)
+// kFaceGenContext: GUESS(low)
 #include "BSFaceGenManager_432630.h"
 
 #include "bscore/AutoMemContext.h"

@@ -2,12 +2,12 @@
 // Code origin: adapted from the cited sibling; checked against the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2.json
-// 0xba65d0 Ownerba65d0::Assign
-// CI hash: 0xba65d0 ?Assign@Ownerba65d0@@QEAAXAEBV1@@Z
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141ee0000_e_o2.cpp:120 Ownerba65d0::Assign (CC0-1.0)
-// Adapted bodies: Ownerba65d0::Assign and CopyHavokArray from momusdigital/f4_decomp@ac7151ed (CC0-1.0)
+// 0xba65d0 hkpPhysicsSystemWithContacts::copy
+// CI hash: 0xba65d0 ?copy@hkpPhysicsSystemWithContacts@@QEAAXAEBV1@@Z
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141ee0000_e_o2.cpp:120 hkpPhysicsSystemWithContacts::copy (CC0-1.0)
+// Adapted bodies: hkpPhysicsSystemWithContacts::copy and CopyHavokArray from momusdigital/f4_decomp@ac7151ed (CC0-1.0)
 // CopyHavokArray, kElementSize: GUESS(low)
-#include "Ownerba65d0.h"
+#include "hkpPhysicsSystemWithContacts_ba65d0.h"
 
 #include "hkArrayUtil.h"
 #include "hkContainerHeapAllocator.h"
@@ -40,9 +40,9 @@ namespace
     }
 }
 
-// Copies the base part and the array.
-void Ownerba65d0::Assign(const Ownerba65d0& a_other)
+// Copies what every system has, then the contacts.
+void hkpPhysicsSystemWithContacts::copy(const hkpPhysicsSystemWithContacts& a_other)
 {
-    Baseba65d0::Assign(a_other);
-    CopyHavokArray(unk68, a_other.unk68);
+    hkpPhysicsSystem::copy(a_other);
+    CopyHavokArray(contacts, a_other.contacts);
 }

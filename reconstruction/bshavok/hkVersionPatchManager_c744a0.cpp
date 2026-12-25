@@ -6,6 +6,7 @@
 // CI hash: 0xc744a0 ?get@UidFromClassVersion@hkVersionPatchManager@@QEBA_KPEBDH@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1417f0000_6_o2.cpp:91 hkVersionPatchManager::UidFromClassVersion::get (CC0-1.0)
 // Adapted bodies: hkVersionPatchManager::UidFromClassVersion::get from momusdigital/f4_decomp@ac7151ed (CC0-1.0)
+// PushBack, a_names, name, index: GUESS(low)
 #include "hkVersionPatchManager_c744a0.h"
 
 #include "hkArrayUtil.h"
@@ -14,7 +15,7 @@
 namespace
 {
     // Appends a name and grows the list first when it is full.
-    void PushBack(hkArray<const char*>& a_names, const char* const& a_name)
+    inline void PushBack(hkArray<const char*>& a_names, const char* const& a_name)
     {
         if (a_names._size == (a_names._capacityAndFlags & hkArrayUtil::kCapacityMask)) {
             hkArrayUtil::_reserveMore(hkContainerHeapAllocator::getAllocator(), &a_names, sizeof(const char*));

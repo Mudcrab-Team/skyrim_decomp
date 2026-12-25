@@ -2,8 +2,9 @@
 // Code origin: declarations after the cited sibling and community headers; offsets from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142870000_d_o2.cpp:18 (the declaration of BSTArray::DestructItems)
+// Adapted bodies: DestructItems follows momusdigital/f4_decomp@ac7151ed (CC0-1.0)
 // DestructItems, a_startIndex, a_count: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// NamedArrayA15a6680, NamedArrayB15a6710, name, items, unk08: GUESS(low) STANDIN; two element types that are told apart by their size, the item type of their arrays is not known
+// NamedArrayA15a6680, NamedArrayB15a6710, name, items, unk08, unk28: GUESS(low) STANDIN; two element types that are told apart by their size, the item type of their arrays is not known
 // BSFixedString, BSTArray: from the included headers, labelled there
 #pragma once
 

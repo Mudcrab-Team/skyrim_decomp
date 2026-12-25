@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkLifoAllocator, hkMemoryAllocator: EXE_RTTI
 // ~hkMemoryAllocator, BlockAlloc, BlockFree: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Implementation, impl, SlabSize, Cur, End, FirstNonLifoEnd, CachedEmptySlab, SlabAllocator, LargeAllocator: CRASHLOGGER_PDB(59818@2026.10.24)
+// Implementation, impl, SlabSize, Cur, End, FirstNonLifoEnd, CachedEmptySlab, SlabAllocator, LargeAllocator, InternalAllocator: CRASHLOGGER_PDB(59818@2026.10.24)
 // Implementation::unk00, largeAllocCount, hkLifoAllocator::unk14, AllocateFromNewSlab, a_numBytes, Functionaa32e0, Functionaa3480, sizeBytes, block, alignedBytes: GUESS(low)
 #pragma once
 
@@ -53,4 +53,7 @@ public:
     hkMemoryAllocator* SlabAllocator;
     // 40
     hkMemoryAllocator* LargeAllocator;
+    // 48
+    hkMemoryAllocator* InternalAllocator;
 };
+static_assert(sizeof(hkLifoAllocator) == 0x50, "hkLifoAllocator size");

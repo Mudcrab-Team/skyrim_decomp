@@ -10,6 +10,7 @@
 // CI hash: 0x11dc8e0 ??_GBSPathingSolution@@QEAAPEAXI@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142490000_c_f4.cpp:168 BSPathingSolution::Clear (CC0-1.0)
 // Adapted bodies: BSPathingSolution::Clear from momusdigital/f4_decomp@ac7151ed (CC0-1.0)
+// kPathingContext, DeletePathingSolution, a_solution: GUESS(low)
 #include "BSPathingSolution_11d7930.h"
 
 #include "bscore/AutoMemContext.h"
@@ -38,5 +39,7 @@ void BSPathingSolution::Clear()
     bRequestGoalUnused = false;
 }
 
-// The shared pointer to a solution deletes it with the last reference.
-template class BSTSmartPointer<BSPathingSolution>;
+void DeletePathingSolution(BSPathingSolution* a_solution)  // emission helper, not compared
+{
+    delete a_solution;
+}

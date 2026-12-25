@@ -4,7 +4,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14249e3b0.cpp:1
 // BSPathingSolution, FindClosestPointOnVirtualPath, GetVirtualNodeCount: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSPathingSolution::Clear: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142490000_c_f4.cpp:168 (the declaration of BSPathingSolution::Clear)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142490000_c_f4.cpp:168 BSPathingSolution::Clear
+// Adapted bodies: VirtualNodeArray::Clear, PathingNodeArray::Clear and the two DestroyItems follow the array members that body calls, momusdigital/f4_decomp@ac7151ed (CC0-1.0)
 // BSVirtualPathingNode, firstLoadedVirtualNodeIndex, lastLoadedVirtualNodeIndex, currentPathingNodes, bIncompletePath, bRequestGoalUnused: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSIntrusiveRefCounted, BSTArrayHeapAllocator: from the included headers, labelled there
 // NiPoint3, BSPathingLocation, BSPathingCell, MovementMessage, BSNavmeshMath: declared in BSPathingNode.h

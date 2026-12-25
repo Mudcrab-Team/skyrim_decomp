@@ -16,8 +16,7 @@ hkbGeneratorOutput::hkbGeneratorOutput(std::int32_t a_numBones, std::int32_t a_n
     hkbGeneratorOutputUtils::TrackInfo* const infos = TakeStackArray<hkbGeneratorOutputUtils::TrackInfo>(a_numTracks);
     hkbGeneratorOutputUtils::initTrackInfos(a_numBones, a_numRagdollBones, a_numAttributes, a_numHands, a_numFloatSlots, a_numTracks, infos);
     const std::int32_t bytes = hkbGeneratorOutputUtils::computeTrackBufferSizeBytes(a_numTracks, infos);
-    auto* const        router = static_cast<hkMemoryRouter*>(TlsGetValue(g_hkMemoryRouterTlsSlot));
-    m_tracks = static_cast<Tracks*>(EasyAlloc(router->heap, bytes & ~0x0F));
+    m_tracks = static_cast<Tracks*>(EasyAlloc(GetMemoryRouter().Heap, bytes & ~0x0F));
     hkbGeneratorOutputUtils::initTracks(bytes, a_numTracks, infos, m_tracks);
     ReleaseStackArray(infos, a_numTracks);
 }

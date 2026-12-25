@@ -6,6 +6,7 @@
 // CI hash: 0xeb8720 ?GetFile@Archive@@QEAAPEAVArchiveFile@@_K00PEBD@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141b5dad0.cpp:366 Archive::GetFile (CC0-1.0)
 // Adapted bodies: Archive::GetFile from momusdigital/f4_decomp@ac7151ed (CC0-1.0)
+// kCompressedFlagBit, kCompressionToggleBit, kSizeMask, kOffsetMask: GUESS(low)
 #include "Archive_eb8720.h"
 
 namespace
@@ -28,7 +29,7 @@ ArchiveFile* Archive::GetFile(std::uint64_t a_dirIndex, std::uint64_t a_fileInde
 {
     ArchiveFile* file = nullptr;
     BSFileEntry* entry = &directories[a_dirIndex].files[a_fileIndex];
-    // the image tests the address of the entry as well, which is never null
+    // NOTE: original also tests the address of the entry
     if (entry && IsFileEntryValid(entry, false)) {
         const std::uint32_t offset = entry->offset & kOffsetMask;
         if (TestBit(flags, kCompressedFlagBit) == TestBit(entry->size, kCompressionToggleBit)) {

@@ -6,7 +6,7 @@
 // 0xfd82b0 EntryCachefd82b0::ReleaseNextBucket
 // CI hash: 0xfd82b0 ?ReleaseNextBucket@EntryCachefd82b0@@QEAAXXZ
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1407c0000_9_o2.cpp:628 EntryCache51f400::ReleaseNextBucket (CC0-1.0)
-// Adapted bodies: EntryCache51f400::ReleaseNextBucket from momusdigital/f4_decomp@ac7151ed (CC0-1.0)
+// Adapted bodies: EntryCache51f400::ReleaseNextBucket and EntryCachefd82b0::ReleaseNextBucket from momusdigital/f4_decomp@ac7151ed (CC0-1.0)
 #include "EntryBucketQueue_51f400.h"
 
 // Works through one bucket.

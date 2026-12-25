@@ -2,10 +2,11 @@
 // Code origin: declarations after the cited sibling; offsets from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1407c0000_9_o2.cpp:628 the bucket queue and the loop over one bucket (CC0-1.0)
+// Adapted bodies: Bucket::Lock, Bucket::Unlock, Bucket::TakeHead, Bucket::Take, EntryBucketQueue::NextBucket and EntryBucketQueue::DrainNextBucket follow momusdigital/f4_decomp@ac7151ed (CC0-1.0)
 // BSResource: SYMBOLS(tesv-2013-map)
 // EntryBucketQueue: SYMBOLS(tesv-2013-map); the bucket and the cursor are not those of bssystem/EntryBucketQueue_5046a0.h, whose queue keeps no lock and no cursor
 // QueuedEntry::next, Bucket, Bucket::lock, Bucket::head, Bucket::tail, EntryBucketQueue::cursor, EntryBucketQueue::TakeHead: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// QueuedEntry, QueuedEntry::unk00, Bucket::unk04, EntryBucketQueue::NextBucket, EntryBucketQueue::DrainNextBucket, Bucket::Lock, Bucket::Unlock, Bucket::Take, EntryCache51f400, EntryCachefd82b0, ReleaseNextBucket, Release, releaseQueue, unk000, a_entry, a_index: GUESS(low)
+// QueuedEntry, buckets, QueuedEntry::unk00, Bucket::unk04, EntryBucketQueue::NextBucket, EntryBucketQueue::DrainNextBucket, Bucket::Lock, Bucket::Unlock, Bucket::Take, EntryCache51f400, EntryCachefd82b0, ReleaseNextBucket, Release, releaseQueue, unk000, a_entry, a_index: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -30,7 +31,7 @@ namespace BSResource
     public:
         struct Bucket
         {
-            // Holds the bucket lock for its lifetime; a waiter gives up its time slice.
+            // Waits until the bucket is free and takes it; a waiter gives up its time slice.
             void Lock()
             {
                 // atomic test and set of the lock word

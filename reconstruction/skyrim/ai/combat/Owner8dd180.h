@@ -2,7 +2,7 @@
 // Code origin: original declarations; offsets from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Owner8dd180, Owner8dd180::Remove, Held8dd180, refCount, lock, held, unk00: GUESS(low); the owner is unknown
-// Held8dd180::unk10: GUESS(low); the image releases it as it releases a BSPathingSolution
+// Held8dd180::unk08, Held8dd180::unk10: GUESS(low); the image releases it as it releases a BSPathingSolution
 // BSTHashMap4b6800, BSReadWriteLock, BSWriteLockGuard: from the included headers, labelled there
 #pragma once
 

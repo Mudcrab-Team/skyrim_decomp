@@ -5,9 +5,11 @@
 // TESForm, TESObjectREFR, TESPackage, ObjectRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members used here are declared
 // ActorProcess::Function720580: GUESS(low); the name the merged header skyrim/ai/ActorProcess.h gives it
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140e70000_0_f4.cpp:231 (the declaration of ActorProcess::SetTarget_MiddleHigh and its callees)
+// Adapted bodies: ActorProcess::GetRunningPackage and ActorPackage::SetTarget follow momusdigital/f4_decomp@ac7151ed (CC0-1.0)
 // ActorProcess::SetTarget_MiddleHigh, ActorProcess::GetRunningPackage, ActorPackage::SetTarget, TESPackage::GetShouldReserveTarget, TESObjectREFR::SetFirstFreeMarkerReserved, MiddleHighProcessData::reservedMarkerIndex: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Actor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); named only
-// ObjectRefHandleValue, ObjectRefHandleValue::handle, ActorProcess::GetRunOncePackage, MiddleHighProcessData::unk88, a_actor, a_target, a_reserve: GUESS(low)
+// ObjectRefHandleValue, ObjectRefHandleValue::handle: STANDIN GUESS(low); BSPointerHandle passed by value, with the copy constructor that the shared declaration lacks
+// ActorProcess::GetRunOncePackage, MiddleHighProcessData::unk88, a_actor, a_target, a_reserve: GUESS(low)
 // ActorProcess::Function71a600, ActorProcess::unk048, ActorPackage::unk1C, MiddleHighProcessData::unk00, TESForm::unk08, a_middleHigh: GUESS(low)
 // g_invalidHandle219e55c: STANDIN GUESS(low); the merged unit bsscript/GlobalRefs3d8900_3d8900.h uses the same name
 // RefPtr17ebe0: STANDIN GUESS(low); a local name for the shared smart pointer over the lookup copy at 0x17ebe0

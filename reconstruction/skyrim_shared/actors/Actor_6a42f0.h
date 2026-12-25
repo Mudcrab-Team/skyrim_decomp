@@ -2,11 +2,15 @@
 // Code origin: declarations after the cited sibling and community headers; offsets from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140da0000_c_f4.cpp:9 Actor::RequestFlight (CC0-1.0)
+// Adapted bodies: PathingRequestFlyTakeOff::Create follows momusdigital/f4_decomp@ac7151ed (CC0-1.0)
 // Actor, TESObjectREFR, TESForm, ActorHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor::RequestFlight, Actor::HasRequestedFlight, Actor::SetPathfindingGoal, TESObjectREFR::GetHandle, ActorMover::BuildRequest, Pathing::MakePathingLocation, PathingRequestFlyTakeOff::Create, hConditionSubject: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSPathingRequest, PathingRequestFlyTakeOff, BSPathingLocation, Pathing, ActorMover: EXE_RTTI
 // BSTSmartPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// _ptr, refCount, unk00, unk08, unk0C, unk010, unk104, a_goalRadius, a_arg5, g_pathing31df208: GUESS(low)
+// BSPathingLocation::location, navMeshInfo, navMeshInfoArray, pathingCell, triangle, flags, clientData, BSPathingCell, BSNavmeshInfo: CRASHLOGGER_PDB(59818@2026.10.24); its record keeps the location as raw bytes
+// NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z, BSTArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// unk2C: GUESS(low)
+// _ptr, refCount, unk08, unk0C, unk010, unk104, a_goalRadius, a_arg5, g_pathing31df208: GUESS(low)
 // MemoryManager: from bscore/MemoryManager.h, labelled there
 // Community source: CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSPointerHandle.h:146 resembles BSPointerHandle::operator= (found by the origin check after drafting; nothing was adapted from it; MIT)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140010000_9_f4_mbstarray.cpp:35 resembles BSPointerHandle::operator= (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -118,14 +122,39 @@ public:
 static_assert(offsetof(PathingRequestFlyTakeOff, hConditionSubject) == 0x100, "hConditionSubject offset");
 static_assert(sizeof(PathingRequestFlyTakeOff) == 0x128, "the allocation size");
 
+class BSPathingCell;
+struct BSNavmeshInfo;
+
+template <class T>
+class BSTArray;
+
+class NiPoint3
+{
+public:
+    float x;  // 00
+    float y;  // 04
+    float z;  // 08
+};
+static_assert(sizeof(NiPoint3) == 0xC, "NiPoint3 size");
+
 // A place on a navigation mesh.
 class BSPathingLocation
 {
 public:
     ~BSPathingLocation();  // callee at 0x11b6ab0
 
-    std::uint8_t unk00[0x30];  // 00
+    NiPoint3                       location;          // 00
+    std::uint32_t                  unk0C;             // 0C
+    BSNavmeshInfo*                 navMeshInfo;       // 10
+    BSTArray<BSNavmeshInfo*>*      navMeshInfoArray;  // 18
+    BSTSmartPointer<BSPathingCell> pathingCell;       // 20
+    std::uint16_t                  triangle;          // 28
+    std::uint8_t                   flags;             // 2A
+    std::uint8_t                   clientData;        // 2B
+    std::uint32_t                  unk2C;             // 2C
 };
+static_assert(offsetof(BSPathingLocation, pathingCell) == 0x20, "BSPathingLocation::pathingCell offset");
+static_assert(sizeof(BSPathingLocation) == 0x30, "BSPathingLocation size");
 
 class Pathing
 {

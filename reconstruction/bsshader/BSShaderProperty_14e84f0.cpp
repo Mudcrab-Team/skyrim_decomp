@@ -5,6 +5,7 @@
 // CI hash: 0x14e84f0 ?ProcessLODFeature@BSShaderProperty@@SA_NMMMAEAH@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1427b0000_c_o2.cpp:718 BSShaderProperty::ProcessLODFeature (CC0-1.0)
 // Adapted bodies: BSShaderProperty::ProcessLODFeature from momusdigital/f4_decomp@ac7151ed (CC0-1.0)
+// kPassStateReset: GUESS(low)
 #include "BSShaderProperty_14e84f0.h"
 
 namespace
