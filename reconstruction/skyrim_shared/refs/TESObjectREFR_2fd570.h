@@ -1,9 +1,10 @@
-// Source exposure: mixed (community headers; the 2013 map and Fallout 4 symbol names; the pinned image listing).
+// Source exposure: mixed (community headers; the 2013 map and Fallout 4 symbol names; CrashLogger PDB slot order; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESObjectREFR::ConstructAnimationGraph: SYMBOLS(tesv-2013-map)
 // TESObjectREFR::ConstructAnimationGraph: SYMBOLS(fo4-pdb)
-// TESForm, BSHandleRefObject, BSTEventSink, IAnimationGraphManagerHolder, BSTSmartPointer, BShkbAnimationGraph, MemoryManager, MemoryManager::GetSingleton, MemoryManager::Allocate, MemoryManager::Deallocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// IAnimationGraphManagerHolder virtual slot order: CRASHLOGGER_PDB(59818@2026.10.24)
+// TESForm, BSHandleRefObject, BSTEventSink, IAnimationGraphManagerHolder, IAnimationGraphManagerHolder::NotifyAnimationGraph, IAnimationGraphManagerHolder::GetAnimationGraphManagerImpl, IAnimationGraphManagerHolder::SetAnimationGraphManagerImpl, IAnimationGraphManagerHolder::PopulateGraphNodesToTarget, BSFixedString, BSAnimationGraphManager, BSScrapArray, NiAVObject, BSTSmartPointer, BShkbAnimationGraph, MemoryManager, MemoryManager::GetSingleton, MemoryManager::Allocate, MemoryManager::Deallocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MemoryManager::InitSingleton, MemoryManager::singleton, MemoryManager::initState, BShkbAnimationGraph::BShkbAnimationGraph, a_arg2, unk08, unk0C, unk00C, unk010, unk00: GUESS(low)
 #pragma once
 
@@ -111,11 +112,21 @@ public:
     virtual ~BSTEventSink();
 };
 
+class BSFixedString;
+class BSAnimationGraphManager;
+class NiAVObject;
+template <class T>
+class BSScrapArray;
+
 class IAnimationGraphManagerHolder
 {
 public:
-    virtual ~IAnimationGraphManagerHolder();
-    virtual bool ConstructAnimationGraph(BSTSmartPointer<BShkbAnimationGraph>& a_out) = 0;
+    virtual ~IAnimationGraphManagerHolder();                                                             // 00
+    virtual bool NotifyAnimationGraph(const BSFixedString& a_eventName) = 0;                             // 01
+    virtual bool GetAnimationGraphManagerImpl(BSTSmartPointer<BSAnimationGraphManager>& a_out) const = 0; // 02
+    virtual bool SetAnimationGraphManagerImpl(BSTSmartPointer<BSAnimationGraphManager>& a_in) = 0;        // 03
+    virtual bool PopulateGraphNodesToTarget(BSScrapArray<NiAVObject*>& a_nodes) = 0;                      // 04
+    virtual bool ConstructAnimationGraph(BSTSmartPointer<BShkbAnimationGraph>& a_out) = 0;               // 05
 };
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventSink, public IAnimationGraphManagerHolder
