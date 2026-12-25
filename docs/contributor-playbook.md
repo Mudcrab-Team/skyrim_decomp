@@ -248,7 +248,21 @@ explaining it away in a comment.
 - Float constants stored into integer fields as raw bits (1.0 written as its integer bit pattern).
   Type the field `float` and write the literal.
 - String literals copied from the game, or placeholder text. Declare an `extern const char` for the
-  referent instead.
+  referent instead; that is the default wherever the code only uses the address. The narrow exception
+  (`docs/authorizations.md`, #4950; `tools/literal_policy.py` checks the added lines):
+  - Allowed: the empty string; an accepted open-source library's own text under its recorded notice; short
+    functional text (keys, identifiers, extensions, path parts, format specifiers) whose characters or length
+    the compiled code itself uses, when the `extern` form was tried and did not match. Say so in the PR text.
+  - Refused: dialogue, book, quest, UI or other prose; script or shader source; string tables and bulk lists;
+    text used only by address; placeholders; disguised spellings (character or integer constants, `\x` escapes,
+    split strings).
+  - At most 32 characters each, 8 distinct and 128 characters in total per function; above that, ask a
+    maintainer. Library text has no limit.
+  - Alone on the line above the literal, one of: `// literal: OBSERVED; length folded`,
+    `; compared inline`, `; copied inline`, `; empty string`, or `// literal: LIBRARY` (a file with a
+    `COMMUNITY` label).
+  - Literals merged before the rule are not precedent; turn an address-only one into an `extern` when you next
+    touch the unit.
 
 **Labels and provenance**
 
