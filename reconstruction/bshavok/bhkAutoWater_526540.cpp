@@ -10,7 +10,7 @@
 
 namespace
 {
-    // The collision layer of water.
+    // The whole collision filter of water; its low seven bits are the layer.
     constexpr std::uint32_t kWaterFilter = 0x2000B;
 }
 

@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // PlayerCharacter, BSEventNotifyControl, kContinue, kStop, BSTEventSource, SendEvent, a_event, LevelIncrease, newLevel, TESTrackedStatsEvent, stat, ScriptEventSourceHolder, GetSingleton, value: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// actor: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// player: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // unk00, a_stat, a_value, unk0000, trackedStats, g_player, g_levelIncreasesStat: GUESS(low)
 // LevelIncreaseToMiscStatHandler: the image keeps the class in an unnamed namespace; here it is declared outside of one, so that this header can declare it
 // sinks, pendingRegisters, pendingUnregisters, lock, notifying: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -54,8 +54,8 @@ static_assert(sizeof(BSTEventSource<LevelIncrease::Event>) == 0x58, "BSTEventSou
 // Tells that a character reached a new level.
 struct LevelIncrease::Event
 {
-    const PlayerCharacter* actor;     // 00
-    std::uint32_t          newLevel;  // 08
+    const PlayerCharacter* player;    // 00
+    std::uint32_t          newLevel;  // 08; read as 32 bits here, 16 bits in the community headers
 };
 
 // Tells scripts and quests that a statistic of the player has a new value.

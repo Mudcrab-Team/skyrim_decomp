@@ -9,6 +9,7 @@
 #include "DispelAliasSpellVisitor_6da820.h"
 
 // Ends the spells that an alias gave to the actor.
+// NOTE: original finds the list with GetSpells twice and then looks it up in the table itself for each spell.
 std::uint32_t DispelAliasSpellVisitor::Visit(BGSRefAlias* a_alias)
 {
     if (a_alias->GetSpells() && actor) {

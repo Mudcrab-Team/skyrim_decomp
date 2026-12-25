@@ -30,7 +30,7 @@ std::uint32_t ApparelUnequipper::Visit(InventoryEntryData* a_entry)
             break;
         }
         if (unequip) {
-            g_actorEquipManager->UnequipObject(g_playerCharacter, object);
+            g_actorEquipManager->UnequipObject(g_playerCharacter, object, nullptr, 1, nullptr, false);
         }
     }
     return kContinue;

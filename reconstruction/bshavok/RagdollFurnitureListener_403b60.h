@@ -4,6 +4,7 @@
 // RagdollFurnitureListener: EXE_RTTI
 // hkpCollisionEvent, hkpContactPointEvent, hkpContactListener, ContactPointCallback, CollisionAddedCallback, CollisionRemovedCallback, hkpEntityListener, EntityAddedCallback, a_entity, EntityRemovedCallback, EntityShapeSetCallback, EntitySetMotionTypeCallback: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_event: GUESS(low)
+// Partial declarations: the listener interfaces have more slots after the last one listed here
 #pragma once
 
 #include "bshavok/bhkRigidBody.h"

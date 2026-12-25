@@ -6,6 +6,8 @@
 // unk80, a_manager, a_unk, a_heap, LoadMaterialBinary, LinkMaterial, a_makeOwn, unk10, operator new, operator delete: GUESS(low)
 // NiSourceTexture, refCount, texCoordOffset, texCoordScale, staticReflectionTexture, normalTexture1, normalTexture2, normalTexture3, normalTexture4, shallowWaterColor, sunSparklePower, deepWaterColor, reflectionColor, sunSpecularPower, reflectionAmount, alpha, refractionMagnitude, specularPower, noiseFalloff, reflectionMagnitude, sunSparkleMagnitude, depthProperties, uvScaleA, amplitudeA, displacementDampener, plane, flowmapScale, aboveWaterFogDistFar, underwaterFogDistFar, underwaterFogAmount, fresnelAmount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // unk0A0, unk0A8, unk0B0, unk0B8, unk0C0, unk0D0, unk0D8, unk0EC, unk100, unk108, unk110, unk118, unk12C, unk150, unk15C, unk160, unk168, unk174, unk178, unk17C: GUESS(low)
+// hashKey: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// unk30, unk34: GUESS(low)
 #pragma once
 
 #include "bssystem/NiStream_ee3980.h"

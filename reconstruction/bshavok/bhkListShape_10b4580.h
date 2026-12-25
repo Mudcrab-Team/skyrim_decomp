@@ -1,7 +1,7 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names and layouts through BhkConvexShape_1083d00.h; sibling decompilation code through AutoMemContext.h; names from a sibling symbol file through bhkShapeCinfo.h; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// a_stream, a_increment, hkpShapeType, kTriangleCollection, kList, kConvexList, GetFirstKey, GetNextKey, a_oldKey, hkpListShape, ChildInfo, shapeSize, a_localToWorld, a_tolerance, a_out, childInfo, bhkListShape: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// a_stream, a_increment, hkpShapeType, kConvexTranslate, kConvexTransform, kTransform, GetFirstKey, GetNextKey, a_oldKey, hkpListShape, ChildInfo, shapeSize, a_localToWorld, a_tolerance, a_out, childInfo, bhkListShape: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // LinkShape, a_shape, AdjustShapeRefCount, Retain, a_object, bhkListShapeCinfo, childShapes, childFilters, hkpShapeKeyContainer, unk40, a_cinfo, a_created, GetNumChildren, GetChild, a_index, child, CheckChild, a_child, single, hasContainerChild: GUESS(low)
 #pragma once
 
@@ -30,12 +30,12 @@ inline void Release(NiRefObject& a_object)
     }
 }
 
-// The kinds of Havok shape that the functions here ask for.
+// The kinds of Havok shape that only move or turn one other shape.
 enum class hkpShapeType : std::uint32_t
 {
-    kTriangleCollection = 11,
-    kList = 12,
-    kConvexList = 15
+    kConvexTranslate = 11,
+    kConvexTransform = 12,
+    kTransform = 15
 };
 
 struct bhkListShapeCinfo : bhkShapeCinfo
@@ -99,11 +99,11 @@ public:
         return child ? reinterpret_cast<bhkShape*>(child->userData) : nullptr;
     }
 
-    // Notes that a child is itself made of several shapes, unless it is of a kind that counts as one.
+    // Notes that a child is itself made of several shapes, unless it only moves or turns one other shape.
     void CheckChild(const hkpShape* a_child)
     {
         const hkpShapeType type = static_cast<hkpShapeType>(a_child->type);
-        const bool         single = type == hkpShapeType::kTriangleCollection || type == hkpShapeType::kList || type == hkpShapeType::kConvexList;
+        const bool         single = type == hkpShapeType::kConvexTranslate || type == hkpShapeType::kConvexTransform || type == hkpShapeType::kTransform;
         hasContainerChild = a_child->GetContainer() && !single;
     }
 

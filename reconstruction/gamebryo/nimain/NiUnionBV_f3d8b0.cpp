@@ -38,6 +38,7 @@ namespace
 }
 
 // Copies the other union with a clone of every volume in it.
+// NOTE: original leaves whichObject unset.
 inline NiUnionBV::NiUnionBV(const NiUnionBV& a_other)
 {
     SetSize(volumes, a_other.volumes._freeIdx);

@@ -2,11 +2,11 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSTask, IOTask, QueuedFile, PostFlushNotify, BSQueuedResourceCollectionBase, IOManager: EXE_RTTI
-// State, kFinished, state, BSResource, IEntryDB: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSResource, IEntryDB: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ProcessStateMachine, refCount, pendingCount: CRASHLOGGER_PDB(59818@2026.10.24)
 // unk18, unk40, kInactive, kQueued, kUnk2, kClaimed, kLoading, kCancelled, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot0A, Slot0B, Slot0C, Slot0D, Slot0E, Slot0F, Slot10, Slot11, key, TryChangeState, a_state, a_from, a_to, changed, _InterlockedCompareExchange, DoOnNotify, DoOnFinalize, IsCancelled, wasQueued, OnTaskFinished, a_task, g_ioManager: GUESS(low)
 // threadDepthMarker, parent, children: CRASHLOGGER_PDB(59818@2026.10.24)
-// unk1C, unk30, unk34: GUESS(low)
+// State, kFinished, state, unk1C, unk30, unk34: GUESS(low)
 #pragma once
 
 #include <cstddef>

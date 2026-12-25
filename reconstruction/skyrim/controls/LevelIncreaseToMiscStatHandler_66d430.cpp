@@ -22,7 +22,7 @@ namespace
 // Records the new level of the player.
 BSEventNotifyControl LevelIncreaseToMiscStatHandler::ProcessEvent(const LevelIncrease::Event* a_event, BSTEventSource<LevelIncrease::Event>*)
 {
-    if (a_event->actor && a_event->actor == g_player) {
+    if (a_event->player && a_event->player == g_player) {
         SendTrackedStat(NonNullFixedString(g_levelIncreasesStat), a_event->newLevel);
     }
     return BSEventNotifyControl::kContinue;
