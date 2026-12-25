@@ -33,7 +33,7 @@ void SendHUDMessage::SetCrosshairTarget(bool a_show, const char* a_text, const R
         HUDData* const data = CreateData();
         if (data) {
             data->show = a_show;
-            data->text.Set(a_show ? a_text : "");
+            data->text.Set(a_show ? a_text : g_emptyText1b58020);
             data->crosshairRef = a_target;
             data->type = a_textOnly ? HUD_MESSAGE_TYPE::kSetCrosshairTargetTextOnly : HUD_MESSAGE_TYPE::kSetCrosshairTarget;
             Send(data);
@@ -76,7 +76,7 @@ void SendHUDMessage::ShowHUDAmmo(const char* a_name, std::int32_t a_count, bool 
         if (a_name && *a_name) {
             data->text.Set(a_name);
         } else {
-            data->text.Set("");
+            data->text.Set(g_emptyText1b58020);
         }
         data->value = a_count;
         data->show = a_show;

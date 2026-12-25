@@ -11,7 +11,7 @@
 // hkReferencedObject::AddReference, hkReferencedObject::RemoveReference: CRASHLOGGER_PDB(59818@2026.10.24)
 // ExtraDataList::GetTeleportName, ExtraDataList::SetWaterEnvMap, ExtraDataList::GetWaterCurrentActionArray: SYMBOLS(tesv-2013-map); candidate names, matched to the functions by the extra-data type they handle
 // BGSMessage::unk00, BGSMessage::fullName, ExtraTeleportName::kType, kWaterEnvMapMemoryContext, ExtraCellWaterEnvMap::kType, ExtraWaterData::kType, ExtraWaterData::unk10, ExtraWaterData::unk18, ExtraDataList::GetWaterDataUnk18: GUESS(low)
-// a_object, a_rhs, a_size, a_path, a_create, record, empty, guard, context: GUESS(low)
+// a_object, a_rhs, a_size, a_path, a_create, record, empty, guard, context, g_emptyText1b58020: GUESS(low)
 #pragma once
 
 #include "../../bscore/BSFixedString.h"
@@ -48,6 +48,8 @@ public:
 
 // The allocation context the texture name is copied under.
 constexpr std::uint32_t kWaterEnvMapMemoryContext = 0x65;
+
+extern const char g_emptyText1b58020[];  // external: 0x1b58020, an empty text
 
 // The environment map of a cell's water.
 class ExtraCellWaterEnvMap : public BSExtraData

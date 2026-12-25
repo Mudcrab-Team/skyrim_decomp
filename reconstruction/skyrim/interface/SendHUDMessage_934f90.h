@@ -7,7 +7,7 @@
 // SendHUDMessage: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views, other headers declare their own
 // HUDData::type, HUDData::text, Setting::name, HUD_MESSAGE_TYPE::kShowArrowCount, HUD_MESSAGE_TYPE::kSetBlinking, HUD_MESSAGE_TYPE::kSetFadeOut, HUD_MESSAGE_TYPE::kCrosshairSneak: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // HUD_MESSAGE_TYPE, HUDData::crosshairRef, HUDData::quest, HUDData::wordOfPower, HUDData::show, SendHUDMessage::ShowHUDAmmo, SendHUDMessage::FlashHudMenuMeter, HUD_MESSAGE_TYPE::kSetCrosshairTarget, HUD_MESSAGE_TYPE::kSetCrosshairTargetTextOnly, HUD_MESSAGE_TYPE::kHeartBeat, HUD_MESSAGE_TYPE::kWordOfPowerLearned, HUD_MESSAGE_TYPE::kDragonSoulAbsorbed, HUD_MESSAGE_TYPE::kUnk25, HUD_MESSAGE_TYPE::kSetDisplayInfo, HUD_MESSAGE_TYPE::kRefreshAll: CRASHLOGGER_PDB(59818@2026.10.24)
-// HUDData::value, TutorialMenu::Open, PlayerCharacter::unk000, PlayerCharacter::unk730, PlayerCharacter::unk734, PlayerCharacter::unkBEC, g_player3230778, g_dragonSoulAcquired20aeeb0, g_compassLocationMaxDist20add88, g_compassLocationMaxDistSquared3257c68, SendHUDMessage::SetCrosshairTarget, SendHUDMessage::SetSneakCrosshair, SendHUDMessage::SetFadeOut, SendHUDMessage::HideChargeAndArrows, SendHUDMessage::RefreshHUD, SendHUDMessage::WordOfPowerLearned, SendHUDMessage::DragonSoulAbsorbed, SendHUDMessage::HeartBeat, SendHUDMessage::CreateData, SendHUDMessage::Send, SendHUDMessage::SendType: GUESS(low)
+// HUDData::value, TutorialMenu::Open, PlayerCharacter::unk000, PlayerCharacter::unk730, PlayerCharacter::unk734, PlayerCharacter::unkBEC, g_player3230778, g_dragonSoulAcquired20aeeb0, g_emptyText1b58020, g_compassLocationMaxDist20add88, g_compassLocationMaxDistSquared3257c68, SendHUDMessage::SetCrosshairTarget, SendHUDMessage::SetSneakCrosshair, SendHUDMessage::SetFadeOut, SendHUDMessage::HideChargeAndArrows, SendHUDMessage::RefreshHUD, SendHUDMessage::WordOfPowerLearned, SendHUDMessage::DragonSoulAbsorbed, SendHUDMessage::HeartBeat, SendHUDMessage::CreateData, SendHUDMessage::Send, SendHUDMessage::SendType: GUESS(low)
 // a_tutorial, f, s, a_show, a_text, a_target, a_textOnly, a_value, a_name, a_count, a_word, a_ref, a_meter, a_data, data, context, maxDistance: GUESS(low)
 #pragma once
 
@@ -85,6 +85,7 @@ public:
 static_assert(offsetof(PlayerCharacter, unkBEC) == 0xBEC, "PlayerCharacter::unkBEC offset");
 
 extern PlayerCharacter* g_player3230778;
+extern const char       g_emptyText1b58020[];
 extern Setting          g_dragonSoulAcquired20aeeb0;
 extern Setting          g_compassLocationMaxDist20add88;
 extern float            g_compassLocationMaxDistSquared3257c68;

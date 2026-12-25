@@ -20,7 +20,7 @@ const BSFixedString& ExtraDataList::GetTeleportName() const
     if (record && record->message) {
         return record->message->fullName;
     }
-    static const BSFixedString empty("");
+    static const BSFixedString empty(g_emptyText1b58020);
     return empty;
 }
 
