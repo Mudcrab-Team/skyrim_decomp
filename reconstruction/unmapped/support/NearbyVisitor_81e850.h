@@ -1,13 +1,14 @@
-// Source exposure: binary-analysis (the pinned image listing and its run-time type information).
+// Source exposure: mixed (the pinned image listing and its run-time type information; through BSTArrayBase_5821b0.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Pathing: EXE_RTTI
-// ScrapPointerArrayStorage, Free, allocator, data, capacity, size, ScrapPointerArray, FindNearby, g_pathing, NearbyVisitor, VisitNearby, Visit, unk000, position, place, radius: GUESS(low); offsets and sizes are from the listing
-// ArraySize: GUESS(low) STANDIN; only what these functions need is declared
+// ScrapPointerArrayStorage, Free, allocator, data, capacity, ScrapPointerArray, FindNearby, g_pathing, NearbyVisitor, VisitNearby, Visit, unk000, position, place, radius: GUESS(low); offsets and sizes are from the listing
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+
+#include "bscore/BSTArrayBase_5821b0.h"
 
 struct ScrapPointerArrayStorage
 {
@@ -18,14 +19,7 @@ struct ScrapPointerArrayStorage
     void**        data;       // 08
     std::uint32_t capacity;   // 10
 };
-struct ArraySize
-{
-    ArraySize();   // callee at 0xce0970
-    ~ArraySize();  // callee at 0xce0ca0
-
-    std::uint32_t size;  // 00
-};
-struct ScrapPointerArray : ScrapPointerArrayStorage, ArraySize
+struct ScrapPointerArray : ScrapPointerArrayStorage, BSTArrayBase
 {
     // Gives the storage back.
     ~ScrapPointerArray()

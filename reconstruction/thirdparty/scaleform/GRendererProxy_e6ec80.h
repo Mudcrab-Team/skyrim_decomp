@@ -1,8 +1,7 @@
-// Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations; through GLock_e6ec80.h, the sources named there).
+// Source exposure: mixed (the pinned image listing; through GLock_e6ec80.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// GLock::lock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GCacheNode, previous, next, GCacheTextures, GetUsedBytes, unk000, textures, unkAE0, GRendererCache, table, GRendererProxy, unk00, cache: GUESS(low); offsets and sizes are from the listing
+// SPDX-License-Identifier: CC0-1.0
+// GCacheNode, previous, next, GCacheTextures, GetUsedBytes, unk000, textures, unkAE0, GRendererCache, table, lock, GRendererProxy, unk00, cache: GUESS(low); offsets and sizes are from the listing
 #pragma once
 
 #include <cstddef>

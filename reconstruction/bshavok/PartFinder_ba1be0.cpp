@@ -14,7 +14,7 @@ NamedPart* PartFinder::FindByName(const char* a_name) const
         PartList* list = lists[i];
         for (std::int32_t j = 0; j < list->numParts; j++) {
             NamedPart*  part = list->parts[j];
-            const char* name = reinterpret_cast<const char*>(part->name & ~static_cast<std::uint64_t>(1));  // the lowest bit is a flag
+            const char* name = part->name.Get();
             if (name && CompareText(name, a_name) == 0) {
                 return part;
             }

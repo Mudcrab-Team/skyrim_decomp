@@ -34,9 +34,8 @@ public:
     // Ends the life of every element.
     static void DestroyItems(T* a_items, std::uint32_t a_count)
     {
-        T* const first = a_items;
         for (std::uint32_t i = 0; i < a_count; i++) {
-            first[i].~T();
+            a_items[i].~T();
         }
     }
 };

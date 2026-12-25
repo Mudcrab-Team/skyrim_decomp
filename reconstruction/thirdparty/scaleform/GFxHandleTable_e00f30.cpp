@@ -11,6 +11,6 @@
 GPtr<GRefCountNTSImpl> GFxHandleTable::Get(std::uint32_t a_index)
 {
     GPtr<GRefCountNTSImpl> object;
-    reinterpret_cast<WeakHandle*>(this)[slots[a_index] + 0x7B].Resolve(object);
+    handles[slots[a_index]].Resolve(object);
     return GPtr<GRefCountNTSImpl>(object);
 }

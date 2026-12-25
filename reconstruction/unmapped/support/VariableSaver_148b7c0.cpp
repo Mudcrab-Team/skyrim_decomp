@@ -13,19 +13,19 @@
 std::int32_t VariableSaver::GetSaveSize(const Variable& a_value) const
 {
     switch (a_value.type.Get()) {
-    case 1:
+    case ValueKind::kObject:
         return 8;
-    case 2:
+    case ValueKind::kString:
         {
             BSFixedString text;
             a_value.GetText(text);
             const std::size_t length = std::strlen(text.data) + 2;
             return static_cast<std::int32_t>(length);
         }
-    case 3:
-    case 4:
+    case ValueKind::kInt:
+    case ValueKind::kFloat:
         return 4;
-    case 5:
+    case ValueKind::kBool:
         return 1;
     default:
         return 0;

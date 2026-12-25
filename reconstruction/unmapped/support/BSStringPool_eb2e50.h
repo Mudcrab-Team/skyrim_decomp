@@ -1,14 +1,14 @@
-// Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations; through AutoMemContext.h, the sources named there).
+// Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations; through AutoMemContext.h, BSTArrayBase_5821b0.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSStringPool: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// PoolBlockAllocator, data, capacity, size, BlockList, RegisterShutdown, RegisterCommand, ShutdownStringPool, PrintStringPool, blocks, g_stringPool, g_isShared: GUESS(low); offsets and sizes are from the listing
-// ArraySize: GUESS(low) STANDIN; only what these functions need is declared
+// PoolBlockAllocator, data, capacity, BlockList, RegisterShutdown, RegisterCommand, ShutdownStringPool, PrintStringPool, blocks, g_stringPool, g_isShared: GUESS(low); offsets and sizes are from the listing
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "bscore/BSTArrayBase_5821b0.h"
 #include "bscore/AutoMemContext.h"
 
 struct PoolBlockAllocator
@@ -17,16 +17,9 @@ struct PoolBlockAllocator
     ~PoolBlockAllocator();  // callee at 0xce0cc0
 
     void*         data;      // 00
-    std::uint64_t capacity;  // 08
+    std::uint32_t capacity;  // 08
 };
-struct ArraySize
-{
-    ArraySize();   // callee at 0xce0970
-    ~ArraySize();  // callee at 0xce0ca0
-
-    std::uint32_t size;  // 00
-};
-struct BlockList : PoolBlockAllocator, ArraySize
+struct BlockList : PoolBlockAllocator, BSTArrayBase
 {
     BlockList() {}
 };

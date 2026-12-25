@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkMemoryAllocator: EXE_RTTI
 // hkMemoryAllocator::BlockAlloc, hkMemoryAllocator::BlockFree, hkMemoryAllocator::BufAlloc, hkMemoryAllocator::BufFree, hkArray, hkArray::_data, hkArray::_size, hkArray::_capacityAndFlags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// g_containerHeapAllocator, ReserveArray, ReserveOneMore, Reserve, ReserveOne, SetSize, PushBack, PushValue, IndexOf, ExpandOne, RemoveAt: GUESS(low); offsets and sizes are from the listing
+// g_containerHeapAllocator, ReserveArray, ReserveOneMore, Reserve, ReserveOne, SetSize, PushBack, CopyItems, PushValue, ExpandOne: GUESS(low); offsets and sizes are from the listing
 // Adapted bodies: none
 #pragma once
 
@@ -52,27 +52,20 @@ struct hkArray
         _size = a_size;
     }
 
-    // Changes the size and gives new elements this value.
-    // Forced, so that every caller gets its own copy.
-    __forceinline void SetSize(std::int32_t a_size, const T& a_fill)
-    {
-        Reserve(a_size);
-        const std::int32_t added = a_size - _size;
-        T*                 place = _data + _size;
-        for (std::int32_t i = 0; i < added; i++) {
-            place[i] = a_fill;
-        }
-        _size = a_size;
-    }
-
     // Adds a copy of an element at the end.
     void PushBack(const T& a_element)
     {
         ReserveOne();
-        T* place = _data + _size;
-        __assume(place != nullptr);  // a new element always has room
-        *place = a_element;
+        CopyItems(_data + _size, &a_element, 1);
         _size++;
+    }
+
+    // Copies a run of elements.
+    static void CopyItems(T* a_to, const T* a_from, std::int32_t a_count)
+    {
+        for (std::int32_t i = 0; i < a_count; i++) {
+            a_to[i] = a_from[i];
+        }
     }
 
     // Adds an element that was read before.
@@ -83,31 +76,11 @@ struct hkArray
         _size++;
     }
 
-    // The index of the first element with this value, or -1.
-    std::int32_t IndexOf(const T& a_element) const
-    {
-        for (std::int32_t i = 0; i < _size; i++) {
-            if (_data[i] == a_element) {
-                return i;
-            }
-        }
-        return -1;
-    }
-
     // Adds an element and leaves its content to the caller.
     T& ExpandOne()
     {
         ReserveOne();
         return _data[_size++];
-    }
-
-    // Takes an element out and moves the last one into its place.
-    void RemoveAt(std::int32_t a_index)
-    {
-        _size--;
-        if (_size != a_index) {
-            std::memcpy(_data + a_index, _data + _size, sizeof(T));
-        }
     }
 
     T*           _data;              // 00

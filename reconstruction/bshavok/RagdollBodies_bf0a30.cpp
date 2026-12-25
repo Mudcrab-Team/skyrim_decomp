@@ -4,8 +4,6 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
 // 0xbf0a30 RagdollBodies::Activate
 // CI hash: 0xbf0a30 ?Activate@RagdollBodies@@QEAAXXZ
-// 0xbf0b00 RagdollBodies::Deactivate
-// CI hash: 0xbf0b00 ?Deactivate@RagdollBodies@@QEAAXXZ
 // Adapted bodies: none
 #include "RagdollBodies_bf0a30.h"
 
@@ -26,29 +24,6 @@ void RagdollBodies::Activate()
                 SetKeyframed(body, constraint, true);
                 SetVelocity(body, g_zeroVector);
                 break;
-            }
-        }
-    }
-}
-
-// Turns the bodies of all bones off.
-void RagdollBodies::Deactivate()
-{
-    const std::int64_t count = bones->numBones;
-    for (std::int64_t i = 0; i < count; i++) {
-        Constraint* constraint = GetConstraint(i);
-        if (constraint) {
-            RigidBody* const* place = &constraint->body;
-            if (*place) {
-                RigidBody* body = *place;
-                switch (body->GetMotionType()) {
-                case 7:
-                    SetKeyframed(body, constraint, false);
-                    break;
-                case 2:
-                    SetDynamic(body, constraint, false);
-                    break;
-                }
             }
         }
     }

@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; through hkArray_ab2a50.h, hkClass_af18b0.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// RegistryEntry, unk00, name, unk58, ClassRegistry, Unk01, Unk02, Unk03, GetClass, Registry, Unk04, GetClassRegistry, g_registry, ClassChecker, CollectMissing: GUESS(low); offsets and sizes are from the listing
+// RegistryEntry, unk00, name, unk58, ClassRegistry, Unk01, Unk02, Unk03, GetClass, Registry, Unk04, GetClassRegistry, g_registry, ClassChecker, CollectParents: GUESS(low); offsets and sizes are from the listing
 #pragma once
 
 #include <cstddef>
@@ -38,5 +38,5 @@ public:
 extern Registry* g_registry;
 struct ClassChecker
 {
-    static void CollectMissing(const hkClass& a_class, const hkArray<RegistryEntry>& a_entries, hkArray<const char*>& a_out);
+    static void CollectParents(const hkClass& a_class, const hkArray<RegistryEntry>& a_entries, hkArray<const char*>& a_out);
 };

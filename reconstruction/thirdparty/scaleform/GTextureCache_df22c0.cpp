@@ -11,9 +11,8 @@
 void GTextureCache::Remove(GCacheEntry* a_entry)
 {
     GCacheBatch* batch = a_entry->batch;
-    // the sibling links point at whole entries
-    reinterpret_cast<GCacheEntry*>(a_entry->siblings.previous)->siblings.next = a_entry->siblings.next;
-    reinterpret_cast<GCacheEntry*>(a_entry->siblings.next)->siblings.previous = a_entry->siblings.previous;
+    a_entry->previousSibling->nextSibling = a_entry->nextSibling;
+    a_entry->nextSibling->previousSibling = a_entry->previousSibling;
     if (--batch->numUsers == 0 && batch != current) {
         GLock::Locker locker(&lock);
         GCacheOwner* const owner = batch->owner;

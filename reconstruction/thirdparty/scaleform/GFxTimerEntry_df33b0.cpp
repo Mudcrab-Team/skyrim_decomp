@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; through GRefCountNTSImpl_d4fb10.h, the sources named there).
+// Source exposure: mixed (the pinned image listing; through ResourceKey_d7ef90.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh-reconstruction.json

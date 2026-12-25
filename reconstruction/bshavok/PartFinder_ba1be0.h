@@ -1,16 +1,23 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// NamedPart, unk00, name, PartList, parts, numParts, CompareText, PartFinder, FindByName, lists, numLists: GUESS(low); offsets and sizes are from the listing
+// Get, text, NamedPart, unk00, name, PartList, parts, numParts, CompareText, PartFinder, FindByName, lists, numLists: GUESS(low); offsets and sizes are from the listing
+// NodeName: GUESS(low) STANDIN; only what these functions need is declared
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+struct NodeName
+{
+    const char* Get() const { return reinterpret_cast<const char*>(reinterpret_cast<std::uintptr_t>(text) & ~static_cast<std::uintptr_t>(1)); }
+
+    const char* text;  // 00
+};
 struct NamedPart
 {
     std::uint8_t  unk00[0xB0];  // 00
-    std::uint64_t name;         // B0
+    NodeName     name;          // B0
 };
 struct PartList
 {

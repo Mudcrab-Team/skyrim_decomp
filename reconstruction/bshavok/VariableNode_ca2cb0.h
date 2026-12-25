@@ -1,15 +1,14 @@
-// Source exposure: mixed (the pinned image listing; through hkReferencedObject_b45aa0.h, the sources named there).
+// Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// CompareNames, NodeName, Get, text, VariableNode, FindByName, unk00, name, unk28, children, numChildren: GUESS(low); offsets and sizes are from the listing
+// CompareText, Get, text, VariableNode, FindByName, unk00, name, unk28, children, numChildren: GUESS(low); offsets and sizes are from the listing
+// NodeName: GUESS(low) STANDIN; only what these functions need is declared
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-#include "hkReferencedObject_b45aa0.h"
-
-std::int32_t CompareNames(const char* a_first, const char* a_second);  // callee at 0xaa5930
+std::int32_t CompareText(const char* a_first, const char* a_second);  // callee at 0xaa5930
 struct NodeName
 {
     const char* Get() const { return reinterpret_cast<const char*>(reinterpret_cast<std::uintptr_t>(text) & ~static_cast<std::uintptr_t>(1)); }

@@ -10,10 +10,10 @@
 // Tells whether a spell is the one in use at a casting source.
 bool ConditionFunctions::IsCurrentSpell(TESObjectREFR* a_ref, void* a_param1, void* a_param2, double& a_result)
 {
-    TESObjectREFR* actor = nullptr;
+    Actor* actor = nullptr;
     a_result = 0.0;
     if (a_ref && a_ref->formType == 0x3E) {
-        actor = a_ref;
+        actor = static_cast<Actor*>(a_ref);
     }
     const std::int32_t source = static_cast<std::int32_t>(reinterpret_cast<std::intptr_t>(a_param1));
     if (source >= 0 && source < 4 && actor && actor->currentSpell[source] == a_param2) {

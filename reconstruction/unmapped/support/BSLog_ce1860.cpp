@@ -14,4 +14,5 @@ void BSLog::PrintFor(std::uint32_t a_channel, const char* a_format, ...)
     std::va_list   arguments;
     va_start(arguments, a_format);
     BSLogSink::Get()->Print(a_format, arguments);
+    va_end(arguments);
 }

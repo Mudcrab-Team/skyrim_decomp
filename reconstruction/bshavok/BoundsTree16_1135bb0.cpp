@@ -7,19 +7,19 @@
 // Adapted bodies: none
 #include "BoundsTree16_1135bb0.h"
 
-// Links a node to its parent and children and refits its box from below.
-void BoundsTree16::UpdateNode(TreeNode16* a_node, std::uint16_t a_index, std::uint16_t a_parent)
+// Links the children to their parent, sets where to go on after each node, and refits the box from below.
+void BoundsTree16::UpdateNode(TreeNode16* a_node, std::uint16_t a_index, std::uint16_t a_skip)
 {
-    a_node->parent = a_parent;
-    if ((a_node->flags & 0x8000) == 0) {
+    a_node->skip = a_skip;
+    if ((a_node->parentAndLeaf & 0x8000) == 0) {
         TreeNode16* left = nodes.Get(a_node->left);
         TreeNode16* right = nodes.Get(a_node->right);
-        left->flags &= 0x8000;
-        left->flags |= a_index;
-        right->flags &= 0x8000;
-        right->flags |= a_index;
+        left->parentAndLeaf &= 0x8000;
+        left->parentAndLeaf |= a_index;
+        right->parentAndLeaf &= 0x8000;
+        right->parentAndLeaf |= a_index;
         UpdateNode(left, a_node->left, a_node->right);
-        UpdateNode(right, a_node->right, a_parent);
+        UpdateNode(right, a_node->right, a_skip);
         a_node->minimum = _mm_min_ps(left->minimum, right->minimum);  // the smaller of each lane
         a_node->maximum = _mm_max_ps(left->maximum, right->maximum);  // the larger of each lane
     }

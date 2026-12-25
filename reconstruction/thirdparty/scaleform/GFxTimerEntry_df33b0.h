@@ -1,24 +1,14 @@
-// Source exposure: mixed (the pinned image listing; through GRefCountNTSImpl_d4fb10.h, the sources named there).
+// Source exposure: mixed (the pinned image listing; through ResourceKey_d7ef90.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// GFxString, data, GFxTimerBase, GFxLinkedObject, unk10, GFxTimerEntry, target, name, id: GUESS(low); offsets and sizes are from the listing
+// GFxLinkedObject, unk10, GFxTimerEntry, target, key, id: GUESS(low); offsets and sizes are from the listing
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-#include "GRefCountNTSImpl_d4fb10.h"
+#include "ResourceKey_d7ef90.h"
 
-struct GFxString
-{
-    GFxString();  // callee at 0xd06980
-
-    void* data[2];  // 00
-};
-class GFxTimerBase : public GRefCountImpl
-{
-};
-class __declspec(novtable) GFxLinkedObject;
 class GFxLinkedObject : public GRefCountNTSImpl
 {
 public:
@@ -34,6 +24,6 @@ public:
     ~GFxTimerEntry() override;
 
     GPtr<GRefCountNTSImpl> target;  // 18
-    GFxString              name;    // 20
+    ResourceKey            key;     // 20
     std::uint32_t          id;      // 30
 };

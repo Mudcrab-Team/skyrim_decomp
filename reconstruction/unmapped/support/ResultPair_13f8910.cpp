@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; through InlineText_13f8910.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh-reconstruction.json
@@ -7,7 +7,6 @@
 // Adapted bodies: none
 #include "ResultPair_13f8910.h"
 
-#include <iterator>
 #include <memory>
 
 // Moves a run of results into new storage.

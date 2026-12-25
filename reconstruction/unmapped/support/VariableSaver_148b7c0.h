@@ -15,13 +15,18 @@ struct BSFixedString
     ~BSFixedString();  // callee at 0xeb1100
     const char* data;  // 00
 };
-enum class ValueKind : std::uint32_t
+enum class ValueKind : std::int32_t
 {
-    kNone
+    kNone,
+    kObject,
+    kString,
+    kInt,
+    kFloat,
+    kBool
 };
 struct PackedType
 {
-    std::int32_t Get() const { return static_cast<std::int32_t>(bits & 0xFFFF); }
+    ValueKind Get() const { return static_cast<ValueKind>(bits & 0xFFFF); }
 
     std::uint32_t bits;  // 00
 };

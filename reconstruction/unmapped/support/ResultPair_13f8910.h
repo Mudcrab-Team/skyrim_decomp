@@ -1,24 +1,14 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; through InlineText_13f8910.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// begin, end, limit, length, buffer, ResultPart, unk18, unk58, unk60, ResultPair, first, second, unk150, MoveAll: GUESS(low); offsets and sizes are from the listing
-// InlineText: GUESS(low) STANDIN; only what these functions need is declared
+// ResultPart, begin, end, limit, unk18, unk58, unk60, ResultPair, first, second, unk150, MoveAll: GUESS(low); offsets and sizes are from the listing
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-template <std::size_t Size>
-struct InlineText
-{
-    InlineText(InlineText&& a_other);  // callee at 0x13f97b0, 0x130c6e0
+#include "InlineText_13f8910.h"
 
-    char*         begin;         // 00
-    char*         end;           // 08
-    char*         limit;         // 10
-    std::uint64_t length;        // 18
-    char          buffer[Size];  // 20
-};
 struct ResultPart
 {
     ResultPart(ResultPart&& a_other);  // callee at 0x13fa520

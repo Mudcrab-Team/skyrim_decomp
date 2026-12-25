@@ -1,8 +1,9 @@
-// Source exposure: mixed (the pinned image listing; through BSString_5821b0.h, the sources named there).
+// Source exposure: mixed (the pinned image listing and its run-time type information; through BSString_5821b0.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// NamedStream, unk00, name, unk20, FunctionBase, Unk00, Unk01, Unk02, Unk03, DeleteThis, Function, storage, target, marketplaceRequest, unk08, MarketplaceStreamRequest, function, unk90: GUESS(low); offsets and sizes are from the listing
-// The type information spells the class marketplaceStreamRequest; the file rules ask for a capital letter.
+// NamedStream, unk00, name, unk20, FunctionBase, Unk00, Unk01, Unk02, Unk03, DeleteThis, Function, storage, target, marketplaceRequest, unk08, function, unk90: GUESS(low); offsets and sizes are from the listing
+// marketplaceStreamRequest: EXE_RTTI; nested there in BSPlatform::BSBNETFile::marketplaceDownload::marketplaceModStream
+// The file name has a capital letter because the file rules ask for it; the class is spelled as in the type information.
 #pragma once
 
 #include <cstddef>
@@ -47,10 +48,10 @@ public:
 
     std::uint8_t unk08[0x40];  // 08
 };
-class MarketplaceStreamRequest : public marketplaceRequest
+class marketplaceStreamRequest : public marketplaceRequest
 {
 public:
-    ~MarketplaceStreamRequest() override;
+    ~marketplaceStreamRequest() override;
 
     Function      function;  // 48
     NamedStream* target;     // 88

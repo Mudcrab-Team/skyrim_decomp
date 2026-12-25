@@ -1,10 +1,10 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names; CommonLibSSE-NG declarations).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESObjectREFR: EXE_RTTI
+// TESObjectREFR, Actor: EXE_RTTI
 // ConsoleLog, ConsoleLog::Print: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::formType: CRASHLOGGER_PDB(59818@2026.10.24)
-// g_consoleLog, __declspec, unk000, unk01B, currentSpell, ConditionFunctions, IsCurrentSpell: GUESS(low); offsets and sizes are from the listing
+// g_consoleLog, g_consoleOutput_tls_0x600, unk000, unk01B, unk098, currentSpell, ConditionFunctions, IsCurrentSpell: GUESS(low); offsets and sizes are from the listing
 #pragma once
 
 #include <cstddef>
@@ -20,9 +20,14 @@ extern __declspec(thread) bool g_consoleOutput_tls_0x600;
 class TESObjectREFR
 {
 public:
-    std::uint8_t unk000[0x1A];     // 000
-    std::uint8_t formType;         // 01A
-    std::uint8_t unk01B[0x1AD];    // 01B
+    std::uint8_t unk000[0x1A];  // 000
+    std::uint8_t formType;      // 01A
+    std::uint8_t unk01B[0x7D];  // 01B
+};
+class Actor : public TESObjectREFR
+{
+public:
+    std::uint8_t unk098[0x130];    // 098
     void*        currentSpell[4];  // 1C8
 };
 struct ConditionFunctions

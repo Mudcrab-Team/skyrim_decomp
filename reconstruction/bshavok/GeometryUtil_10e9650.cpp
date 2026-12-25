@@ -10,18 +10,13 @@
 // Adds a copy of another geometry; its triangles refer to the added vertices.
 void GeometryUtil::Append(void* a_unused, hkGeometry& a_target, const hkGeometry& a_source)
 {
-    std::int32_t       i = a_target.triangles._size;
+    const std::int32_t firstAdded = a_target.triangles._size;
     const std::int32_t offset = a_target.vertices._size;
-    auto& added = a_source.triangles._data;
-    auto count = a_source.triangles._size;
-    auto& numAdded = count;
-    AppendTrianglesTo(a_target.triangles, g_containerHeapAllocator, added, numAdded);
-    for (; i < a_target.triangles._size; i++) {
-        Triangle*& triangles = a_target.triangles._data;
-        triangles[i].a += offset;
-        triangles[i].b += offset;
-        triangles[i].c += offset;
+    AppendTrianglesTo(a_target.triangles, g_containerHeapAllocator, a_source.triangles._data, a_source.triangles._size);
+    for (std::int32_t i = firstAdded; i < a_target.triangles._size; i++) {
+        a_target.triangles._data[i].a += offset;
+        a_target.triangles._data[i].b += offset;
+        a_target.triangles._data[i].c += offset;
     }
-    hkArray<Vector4>& vertices = a_target.vertices;
-    AppendVerticesTo(vertices, g_containerHeapAllocator, a_source.vertices._data, a_source.vertices._size);
+    AppendVerticesTo(a_target.vertices, g_containerHeapAllocator, a_source.vertices._data, a_source.vertices._size);
 }

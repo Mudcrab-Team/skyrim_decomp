@@ -7,7 +7,7 @@
 // Adapted bodies: none
 #include "GFxEnvironment_d4fb10.h"
 
-// Makes an event object and gives it this environment as its argument.
+// Makes an event object and gives it the environment object that this class holds.
 void GFxEnvironment::RaiseEvent()
 {
     EventValue value;

@@ -10,11 +10,9 @@
 // Deletes every object and gives the storage back.
 void IdlePool::ClearAll()
 {
-    if (g_idles.size) {
-        for (IdleObject*& object : g_idles) {
-            if (object) {
-                delete object;
-            }
+    for (IdleObject*& object : g_idles) {
+        if (object) {
+            delete object;
         }
     }
     g_idles.Clear();

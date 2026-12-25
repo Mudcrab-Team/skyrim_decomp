@@ -23,8 +23,8 @@ struct IdleArray
             size = 0;
         }
     }
-    IdleObject** begin() { return data; }
-    IdleObject** end() { return data + size; }
+    IdleObject** begin() { return size ? data : nullptr; }
+    IdleObject** end() { return size ? data + size : nullptr; }
 
     IdleObject**  data;      // 00
     std::uint32_t capacity;  // 08

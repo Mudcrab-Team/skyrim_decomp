@@ -14,6 +14,7 @@ void BlockMatrix::SetSize(std::int32_t a_rows, std::int32_t a_columns)
     const std::int32_t count = stride * a_columns;
     if (count > 0) {
         blocks.SetSize(count);
+        // NOTE: original tests the number of columns, although the padding depends on the number of rows.
         if (a_columns & 3) {
             __m128* const end = blocks._data + count;
             for (__m128* last = blocks._data + stride - 1; last < end; last += stride) {
