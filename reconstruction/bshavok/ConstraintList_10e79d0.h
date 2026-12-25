@@ -15,10 +15,7 @@ template <class T>
 inline void AppendCopy(hkArray<T>& a_array, const T& a_element)
 {
     a_array.ReserveOne();
-    T* place = a_array._data + a_array._size;
-    if (place) {
-        new (place) T(a_element);
-    }
+    new (a_array._data + a_array._size) T(a_element);
     a_array._size++;
 }
 struct RowPart

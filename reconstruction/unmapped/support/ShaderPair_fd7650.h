@@ -1,8 +1,7 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; through NiPointer.h, the sources named there).
+// Source exposure: mixed (the pinned image listing; through NiPointer.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// BSIntrusiveRefCounted: EXE_RTTI
-// unk08, Release, flags, TextureHolder, texture, ShaderPair, Destroy, unk00, object: GUESS(low); offsets and sizes are from the listing
+// CountedTexture, unk08, Release, flags, TextureHolder, texture, ShaderPair, Destroy, unk00, object: GUESS(low); offsets and sizes are from the listing
 #pragma once
 
 #include <cstddef>
@@ -11,10 +10,10 @@
 #include "gamebryo/nimain/NiPointer.h"
 
 void operator delete(void* a_block, std::size_t a_size) noexcept;  // callee at 0x15a743c
-class BSIntrusiveRefCounted
+class CountedTexture
 {
 public:
-    virtual ~BSIntrusiveRefCounted();
+    virtual ~CountedTexture();
 
     std::uint8_t unk08[8];  // 08
     // Gives up one of the owners counted above the low twelve bits.
@@ -47,7 +46,7 @@ struct TextureHolder
         }
     }
 
-    BSIntrusiveRefCounted* texture;  // 00
+    CountedTexture* texture;  // 00
 };
 class ShaderPair
 {
