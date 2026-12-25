@@ -383,8 +383,8 @@ class Board:
         if watcher is None:
             return {'held': 'held on this revision by its operator (`SR_BOT_WATCH_MAIN=0`)',
                     'restart': 'only at a restart'}.get(self.mode, 'automatic updates are not set up on this host')
-        if watcher.testing:
-            return f'testing {link(watcher.testing)} before switching to it'
+        if watcher.checking:
+            return f'switching to {link(watcher.checking)}'
         if watcher.last_result == 'failed':
             return 'the last update failed; it is retried'
         if watcher.last_result == 'unreachable':

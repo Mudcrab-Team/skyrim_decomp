@@ -79,7 +79,7 @@ class FakeGitHub:
 
 class Watcher:
     def __init__(self, pin=OLD):
-        self.pin, self.looks, self.last_result, self.last_error, self.testing, self.retried = pin, 5, 'current', None, None, 0
+        self.pin, self.looks, self.last_result, self.last_error, self.checking, self.retried = pin, 5, 'current', None, None, 0
 
     def pinned(self):
         return self.pin
@@ -234,10 +234,10 @@ class PostTests(BoardCase):
         self.hub.now += 120
         board.tick()
         self.assertEqual(len(writes()), 1)
-        watcher.testing = NEW
+        watcher.checking = NEW
         board.tick()
         self.assertEqual(len(writes()), 2)
-        self.assertIn('testing', self.status())
+        self.assertIn('switching to', self.status())
         self.hub.now += bot_status.POST_EVERY
         board.tick()
         self.assertEqual(len(writes()), 3)
@@ -526,7 +526,7 @@ class WatcherTests(unittest.TestCase):
             pin = Path(tmp) / 'pin'
             pin.write_text(OLD)
             down = []
-            watcher = pr_bot_deploy.MainWatcher(tmp, tmp, sys.executable, pin, deploy_fn=deploy, run=run,
+            watcher = pr_bot_deploy.MainWatcher(tmp, sys.executable, pin, deploy_fn=deploy, run=run,
                                                 log=lambda *a, **k: None)
             for _ in range(3):
                 pr_bot.watch_main(watcher)
@@ -541,7 +541,7 @@ class WatcherTests(unittest.TestCase):
         seen, broken, head = [], [True], [NEW]
 
         def deploy(revision, *args, **options):
-            seen.append((revision, watcher.testing))
+            seen.append((revision, watcher.checking))
             if broken[0]:
                 raise ValueError('dry run failed (KeyError)')
 
@@ -551,11 +551,11 @@ class WatcherTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             pin = Path(tmp) / 'pin'
             pin.write_text(OLD)
-            watcher = pr_bot_deploy.MainWatcher(tmp, tmp, sys.executable, pin, deploy_fn=deploy, run=run,
+            watcher = pr_bot_deploy.MainWatcher(tmp, sys.executable, pin, deploy_fn=deploy, run=run,
                                                 log=lambda *a, **k: None)
             self.assertEqual([pr_bot.watch_main(watcher) for _ in range(2)], ['failed', 'failed'])
             self.assertEqual(seen, [(NEW, NEW)])
-            self.assertIsNone(watcher.testing)
+            self.assertIsNone(watcher.checking)
             self.assertIn('KeyError', watcher.last_error)
             watcher.retry_now()
             broken[0] = False

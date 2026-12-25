@@ -31,9 +31,8 @@ the bot hit an internal error and a maintainer agent will look, never a stack tr
 revision starts the count again. Waiting for CI and verifier-host failures have their own backoff and never count.
 `pr_bot.py --dry-run` replays open PRs with all writes refused (no push, comment, merge,
 label, probe or live state write) and exits non-zero on any exception; a stage that would pay for a compile or a
-review ends that PR's run. `tools/pr_bot_deploy.py SHA` samples recent PRs and saved bot-error heads in a temporary checkout and only on
-success checks the SHA out in the service checkout and restarts the service (see the script header for the
-environment). A service wrapper that refreshes its checkout from main on every restart must honour the pin file
+review ends that PR's run. `tools/pr_bot_deploy.py SHA` checks that this version starts and only then
+checks the SHA out in the service checkout and restarts the service. A service wrapper that refreshes its checkout from main on every restart must honour the pin file
 the deploy writes, or it undoes the deploy. tests/test_pr_bot_replay.py replays the poll, review, hash-check and
 landing paths against scripted GitHub, CI, reviewer and compile-host fakes with real git.
 A PR that conflicts with main is not reviewed. If the contributor allows maintainer edits and only unit header
@@ -11664,6 +11663,9 @@ def dry_run_open_prs(bot, seed=None, sample_limit=None):
     Every skip is temporary, so that last case also sets `bot.replay_ran_nothing`: the deploy tries again later.
     When a sampled replay had no PR to run, or only settled and conflicting ones, `self_test` decides instead.
 
+    Up to December 2026 bots ran a sampled replay of each new version before switching to it, so `--sample-limit` and
+    `--seed-state` must keep working while such a bot may still update.
+
     A sampled replay runs the heads with a saved bot error first and ends once the candidate did real work on
     REPLAY_PRS of them. Once half of the deploy's time limit is gone, or only large PRs are left, one such PR is
     enough. The deploy kills a
@@ -11867,9 +11869,9 @@ def main(argv=None):
                    help='--poll with --restart-on: maximum seconds to wait for running work after a new revision is '
                         'pinned before forcing exit (default: one hour, or longer while a PR is landing)')
     p.add_argument('--watch-main', type=int, metavar='SECONDS',
-                   help='--poll with --restart-on: every SECONDS pin a new origin/main after the deploy replay, '
+                   help='--poll with --restart-on: every SECONDS pin a new origin/main that starts, '
                         'so a merged fix reaches the bot without waiting for the supervisor restart (needs '
-                        'SR_BOT_SRC; SR_BOT_PYTHON and SR_BOT_DRY_RUN_LIMIT are optional)')
+                        'SR_BOT_SRC; SR_BOT_PYTHON is optional)')
     p.add_argument('--dry-run', action='store_true',
                    help='no merge, push, comment, label or live state write; alone, run every open PR once and '
                         'exit non-zero on any exception')
@@ -11921,10 +11923,6 @@ def main(argv=None):
         if a.drain_timeout is not None and a.drain_timeout < 0:
             p.error('--drain-timeout must not be negative')
         watcher = None
-        try:
-            replay_timeout = pr_bot_deploy.dry_run_timeout_from_env()
-        except ValueError as exc:
-            p.error(str(exc))
         if a.watch_main and (not a.restart_on or not os.environ.get('SR_BOT_SRC')):
             p.error('--watch-main needs --restart-on and SR_BOT_SRC')
         # The service wrapper that builds this command line lives in the operator's checkout and can be many
@@ -11938,9 +11936,8 @@ def main(argv=None):
                   'revision stays until the operator deploys another', flush=True)
         elif a.restart_on and os.environ.get('SR_BOT_SRC') and not a.dry_run:
             watcher = pr_bot_deploy.MainWatcher(
-                bot.root, Path(os.environ['SR_BOT_SRC']), os.environ.get('SR_BOT_PYTHON') or sys.executable,
-                a.restart_on.resolve(), int(os.environ.get('SR_BOT_DRY_RUN_LIMIT', '10')), log=print,
-                dry_run_timeout=replay_timeout)
+                Path(os.environ['SR_BOT_SRC']), os.environ.get('SR_BOT_PYTHON') or sys.executable,
+                a.restart_on.resolve(), log=print)
         else:
             print(f'{stamp()} poll: NOT watching origin/main for a new revision (needs --restart-on and '
                   'SR_BOT_SRC); merged bot fixes reach this bot only at its next restart', flush=True)
