@@ -2,8 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // NamedStream, unk00, name, unk20, FunctionBase, Unk00, Unk01, Unk02, Unk03, DeleteThis, Function, storage, target, marketplaceRequest, unk08, function, unk90: GUESS(low); offsets and sizes are from the listing
-// marketplaceStreamRequest: EXE_RTTI; nested there in BSPlatform::BSBNETFile::marketplaceDownload::marketplaceModStream
-// The file name has a capital letter because the file rules ask for it; the class is spelled as in the type information.
+// BSBNETFile, marketplaceDownload, marketplaceModStream, marketplaceStreamRequest: EXE_RTTI; the type information also names the outer scope BSPlatform
 #pragma once
 
 #include <cstddef>
@@ -48,7 +47,20 @@ public:
 
     std::uint8_t unk08[0x40];  // 08
 };
-class marketplaceStreamRequest : public marketplaceRequest
+class BSBNETFile
+{
+public:
+    class marketplaceDownload
+    {
+    public:
+        class marketplaceModStream
+        {
+        public:
+            class marketplaceStreamRequest;
+        };
+    };
+};
+class BSBNETFile::marketplaceDownload::marketplaceModStream::marketplaceStreamRequest : public marketplaceRequest
 {
 public:
     ~marketplaceStreamRequest() override;

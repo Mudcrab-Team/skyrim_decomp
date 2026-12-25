@@ -1,6 +1,6 @@
-// Source exposure: mixed (the pinned image listing; through SpriteDefinition_d5e1a0.h, the sources named there).
+// Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations; through SpriteDefinition_d5e1a0.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0xd5e1a0 GFxSprite::RunFrameOnce
 // CI hash: 0xd5e1a0 ?RunFrameOnce@GFxSprite@@QEAAXI@Z

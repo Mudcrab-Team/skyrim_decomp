@@ -3,8 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GLock, Locker, Locker::lock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CriticalSection, debugInfo, lockCount, recursionCount, owningThread, semaphore, spinCount, section: GUESS(low); offsets and sizes are from the listing
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1422dd320.cpp:189 resembles Locker::Locker (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1422dd320.cpp:190 resembles Locker::~Locker (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142420000_3_f4.cpp:428 resembles Locker::Locker (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142420000_3_f4.cpp:429 resembles Locker::~Locker (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Adapted bodies: none
 #pragma once
 
