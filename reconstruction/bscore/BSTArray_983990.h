@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; through the included headers: sibling game-code names and bodies, 2013 map names, type information of the image, CrashLogger PDB names, community headers).
+// Source exposure: mixed (the pinned image listing; through the included headers: sibling game-code names and bodies, 2013 map names, type information of the image, CrashLogger PDB names, community headers; locations in the FO4 sibling, reported by the origin check and not opened while drafting).
 // Code origin: written from the pinned image listing, except the bodies listed under Adapted bodies; the array comes from the included header.
 // Adapted bodies: GFxValue::GFxValue(const GFxValue&) from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/G/GFxValue.cpp:525 with AcquireManagedValue at :1000 written in place, and GFxValue::IsManaged after IsManagedValue at :995 (MIT)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
@@ -6,6 +6,7 @@
 // GFxValue, GFxValue::ObjectInterface, GFxValue::ObjectInterface::ObjectAddRef: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GFxValue::kManagedBit: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; a mask there, here the index of its bit
 // GFxValue::IsManaged, GFxValue::objectInterface, GFxValue::type, GFxValue::value, the parameters: GUESS(low); the names of bsscaleform/GFxValue.h
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140af0000_a_o2.cpp:198 resembles GFxValue::IsManaged (found by a similarity scan after drafting; that file was not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include "BSTArray_ce0a20.h"

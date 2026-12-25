@@ -1,20 +1,10 @@
 // Source exposure: mixed (the pinned image listing; through the included headers: sibling game-code names and bodies, 2013 map names, type information of the image, CrashLogger PDB names, community headers).
-// Code origin: original; the element is written from the pinned image listing, the array comes from the included header.
+// Code origin: the array and the element come from the included headers.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Element584950, unk00, unk04, unk08, unk18: GUESS(low) STANDIN; only what the compared function shows is known
+// BSTArray: EXE_RTTI; the class is declared in the included header
 #pragma once
 
 #include "BSTArray_ce0a20.h"
-#include "BSString_10d710.h"
+#include "BSUserContent_584ba0.h"
 
-#include <cstdint>
-
-// Two numbers and two texts.
-struct Element584950
-{
-    std::uint32_t unk00;  // 00
-    std::uint32_t unk04;  // 04
-    BSString unk08;       // 08
-    BSString unk18;       // 18
-};
-static_assert(sizeof(Element584950) == 0x28, "the step between two elements");
+// The elements are the pairs of texts in a piece of user content: its copy constructor at 0x584ba0 calls the compared copy for them.
