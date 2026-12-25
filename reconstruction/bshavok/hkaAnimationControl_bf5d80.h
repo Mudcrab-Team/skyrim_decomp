@@ -4,7 +4,7 @@
 // hkaAnimationControl: EXE_RTTI
 // hkaAnimationBinding: EXE_RTTI STANDIN; only what these functions need is declared
 // hkaAnimationControl::binding: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// MapperData, unk10, unk40: GUESS(low); offsets and sizes are from the listing
+// unk10, unk40: GUESS(low); offsets and sizes are from the listing
 // Adapted bodies: none
 #pragma once
 
@@ -14,7 +14,6 @@
 #include "hkpCdBody_b3fce0.h"
 
 class hkaAnimationBinding;
-class MapperData;
 
 class hkaAnimationControl : public hkReferencedObject
 {

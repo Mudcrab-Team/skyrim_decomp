@@ -13,9 +13,9 @@ void hkbCharacter::AllocatePose()
     if (!poseLocal) {
         const std::int32_t numBones = setup->animationSkeleton->numBones;
         numPoseLocal = numBones;
-        poseLocal = GetMemoryRouter().heap->Allocate(numBones * 48);
+        poseLocal = GetMemoryRouter().heap->Allocate(numBones * static_cast<std::int32_t>(sizeof(hkQsTransform)));
         const hkaSkeleton* skeleton = setup->animationSkeleton;
-        CopyMemoryBlock(poseLocal, skeleton->referencePose, skeleton->numReferences * 48);
+        MemCpy(poseLocal, skeleton->referencePose, skeleton->numReferences * static_cast<std::int32_t>(sizeof(hkQsTransform)));
         ownsPose = true;
     }
 }

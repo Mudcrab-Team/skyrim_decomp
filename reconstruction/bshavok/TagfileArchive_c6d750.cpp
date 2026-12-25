@@ -2,13 +2,13 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
-// 0xc6d750 hkBinaryTagfileWriter::WriteObject
-// CI hash: 0xc6d750 ?WriteObject@hkBinaryTagfileWriter@@QEAAHAEBVhkDataObject@@@Z
+// 0xc6d750 TagfileArchive::WriteObject
+// CI hash: 0xc6d750 ?WriteObject@TagfileArchive@@QEAAHAEBVhkDataObject@@@Z
 // Adapted bodies: none
-#include "hkBinaryTagfileWriter_c6d750.h"
+#include "TagfileArchive_c6d750.h"
 
 // Writes the two numbers that mark a tag file, its version, and then everything that the object refers to.
-std::int32_t hkBinaryTagfileWriter::WriteObject(const hkDataObject& a_object)
+std::int32_t TagfileArchive::WriteObject(const hkDataObject& a_object)
 {
     hkDataWorld* world = a_object.GetClass().GetWorld();
     Write32(0xCAB00D1E);

@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpRagdollConstraintData: EXE_RTTI STANDIN; only what these functions need is declared
 // hkpRagdollConstraintData::IsValid: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// unk010, transformA, transformB, unk0B0, unk0B2, unk0B3, twistMinAngle, twistMaxAngle, unk13C, coneMinAngle, coneMaxAngle, unk150, planesMinAngle, planesMaxAngle, unk164, unk16A: GUESS(low); offsets and sizes are from the listing
+// Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, Unk07, Unk08, Unk09, unk010, transformA, transformB, unk0B0, unk0B2, unk0B3, twistMinAngle, twistMaxAngle, unk13C, coneMinAngle, coneMaxAngle, unk150, planesMinAngle, planesMaxAngle, unk164, unk16A: GUESS(low); offsets and sizes are from the listing
 // Bases left out: hkpRagdollConstraintData (hkpConstraintData)
 #pragma once
 
@@ -15,7 +15,16 @@
 class hkpRagdollConstraintData : public hkReferencedObject
 {
 public:
-    hkBool IsValid() const;
+    virtual void   Unk01();
+    virtual void   Unk02();
+    virtual void   Unk03();
+    virtual void   Unk04();
+    virtual void   Unk05();
+    virtual void   Unk06();
+    virtual void   Unk07();
+    virtual void   Unk08();
+    virtual void   Unk09();
+    virtual hkBool IsValid() const;
 
     std::uint8_t unk010[0x20];    // 010
     hkTransform  transformA;      // 030

@@ -10,11 +10,11 @@
 // The characters whose origin is within the radius.
 void hkbCharacter::GetNearbyCharacters(float a_radius, hkArray<hkbCharacter*>& a_charactersOut) const
 {
-    const hkVector4&   origin = *worldFromModel;
+    const hkVector4&   origin = worldFromModel->translation;
     const std::int32_t numCharacters = nearbyCharacters._size;
     for (std::int32_t i = 0; i < numCharacters; i++) {
         hkbCharacter* const& character = nearbyCharacters._data[i];
-        const float distance = Length3(_mm_sub_ps(character->worldFromModel->quad, origin.quad));  // from one origin to the other
+        const float distance = Length3(_mm_sub_ps(character->worldFromModel->translation.quad, origin.quad));  // from one origin to the other
         if (!(distance > a_radius)) {
             a_charactersOut.PushBack(g_containerHeapAllocator, character);
         }

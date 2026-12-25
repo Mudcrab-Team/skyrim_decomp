@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // hkpRagdollLimitsData: EXE_RTTI STANDIN; only what these functions need is declared
-// IsOk, axes, IsValid, unk10, rotationA, rotationB, unk90, twistMinAngle, twistMaxAngle, unkA0, coneMinAngle, coneMaxAngle, unkB4, planesMinAngle, planesMaxAngle: GUESS(low); offsets and sizes are from the listing
+// IsOk, axes, Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, Unk07, Unk08, Unk09, IsValid, unk10, rotationA, rotationB, unk90, twistMinAngle, twistMaxAngle, unkA0, coneMinAngle, coneMaxAngle, unkB4, planesMinAngle, planesMaxAngle: GUESS(low); offsets and sizes are from the listing
 // Rotation: GUESS(low) STANDIN; only what these functions need is declared
 // Bases left out: hkpRagdollLimitsData (hkpConstraintData)
 #pragma once
@@ -23,6 +23,15 @@ struct Rotation
 class hkpRagdollLimitsData : public hkReferencedObject
 {
 public:
+    virtual void   Unk01();
+    virtual void   Unk02();
+    virtual void   Unk03();
+    virtual void   Unk04();
+    virtual void   Unk05();
+    virtual void   Unk06();
+    virtual void   Unk07();
+    virtual void   Unk08();
+    virtual void   Unk09();
     virtual hkBool IsValid() const;
 
     std::uint8_t unk10[0x20];     // 10

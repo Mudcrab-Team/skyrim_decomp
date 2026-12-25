@@ -2,10 +2,9 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // hkDataWorld: EXE_RTTI
-// hkOArchive, hkBinaryTagfileWriter: EXE_RTTI STANDIN; only what these functions need is declared
-// Write8, Write32, RememberedObject, Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, Unk07, Unk08, Unk09, FindObject, GetWorld, impl, GetClass, unk00, index, WriteObject, CollectObjects, WriteObjectNow, objects: GUESS(low); offsets and sizes are from the listing
-// hkDataObject, hkDataClass: GUESS(low) STANDIN; only what these functions need is declared
-// Bases left out: hkOArchive (hkReferencedObject); hkBinaryTagfileWriter (hkTagfileWriter)
+// hkOArchive: EXE_RTTI STANDIN; only what these functions need is declared
+// Write8, Write32, RememberedObject, Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, Unk07, Unk08, Unk09, FindObject, GetWorld, impl, GetClass, unk00, index, WriteObject, CollectObjects, WriteObjectNow, unk10, objects: GUESS(low); offsets and sizes are from the listing
+// hkDataObject, hkDataClass, TagfileArchive: GUESS(low) STANDIN; only what these functions need is declared
 #pragma once
 
 #include <cstddef>
@@ -13,7 +12,7 @@
 
 #include "hkpCdBody_b3fce0.h"
 
-class hkOArchive
+class hkOArchive : public hkReferencedObject
 {
 public:
     void Write8(std::uint8_t a_value);    // callee at 0xab7940
@@ -64,13 +63,14 @@ struct RememberedObject
     std::int32_t index;        // 14
 };
 
-class hkBinaryTagfileWriter : public hkOArchive
+// The archive that writes a tag file. It is a local object of the function that calls it, and nothing names its class.
+class TagfileArchive : public hkOArchive
 {
 public:
     std::int32_t WriteObject(const hkDataObject& a_object);
     void         CollectObjects(hkDataWorld* a_world, const hkDataObject& a_object, void* a_unk3);  // callee at 0xc6c9d0
     void         WriteObjectNow(const hkDataObject& a_object);                                      // callee at 0xc6d530
 
-    std::uint8_t              unk00[0x78];  // 00
+    std::uint8_t              unk10[0x68];  // 10
     hkArray<RememberedObject> objects;      // 78
 };

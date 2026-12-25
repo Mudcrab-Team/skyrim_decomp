@@ -2,9 +2,9 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkbCharacter: EXE_RTTI STANDIN; only what these functions need is declared
-// hkbCharacter::worldFromModel: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// hkbCharacter::worldFromModel, hkQsTransform::translation, hkQsTransform::rotation, hkQsTransform::scale: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkQsTransform: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what these functions need is declared
-// unk00, SetWorldFromModel, unk10, unk90, ownsWorldFromModel: GUESS(low); offsets and sizes are from the listing
+// SetWorldFromModel, unk10, unk90, ownsWorldFromModel: GUESS(low); offsets and sizes are from the listing
 #pragma once
 
 #include <cstddef>
@@ -14,7 +14,9 @@
 
 struct hkQsTransform
 {
-    std::uint8_t unk00[0x30];  // 00
+    hkVector4 translation;  // 00
+    hkVector4 rotation;     // 10
+    hkVector4 scale;        // 20
 };
 
 class hkbCharacter : public hkReferencedObject

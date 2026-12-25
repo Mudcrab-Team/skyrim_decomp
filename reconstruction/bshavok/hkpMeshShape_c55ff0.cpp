@@ -22,7 +22,7 @@ void hkpMeshShape::SetWeldingType(std::int32_t a_type)
     } else {
         weldingInfo._size = 0;
         if (weldingInfo._capacityAndFlags >= 0) {
-            FreeBuffer(g_containerHeapAllocator, weldingInfo._data, (weldingInfo._capacityAndFlags & 0x3FFFFFFF) * 2);
+            FreeBuffer(g_containerHeapAllocator, weldingInfo._data, (weldingInfo._capacityAndFlags & 0x3FFFFFFF) * static_cast<std::int32_t>(sizeof(std::uint16_t)));
         }
         weldingInfo._data = nullptr;
         weldingInfo._capacityAndFlags = 0x80000000;

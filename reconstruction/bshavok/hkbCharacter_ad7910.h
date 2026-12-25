@@ -2,7 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkbCharacter: EXE_RTTI STANDIN; only what these functions need is declared
-// hkbCharacter::nearbyCharacters, hkbCharacter::worldFromModel: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// hkbCharacter::nearbyCharacters, hkbCharacter::worldFromModel, hkQsTransform::translation, hkQsTransform::rotation, hkQsTransform::scale: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// hkQsTransform: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what these functions need is declared
 // Length3, Unk01, Unk02, Unk03, GetNearbyCharacters, unk20: GUESS(low); offsets and sizes are from the listing
 #pragma once
 
@@ -22,6 +23,13 @@ inline float Length3(const __m128& a_vector)
     return length;
 }
 
+struct hkQsTransform
+{
+    hkVector4 translation;  // 00
+    hkVector4 rotation;     // 10
+    hkVector4 scale;        // 20
+};
+
 class hkbCharacter : public hkReferencedObject
 {
 public:
@@ -32,5 +40,5 @@ public:
 
     hkArray<hkbCharacter*> nearbyCharacters;  // 10
     std::uint8_t           unk20[0x68];       // 20
-    hkVector4*             worldFromModel;    // 88
+    hkQsTransform*         worldFromModel;    // 88
 };
