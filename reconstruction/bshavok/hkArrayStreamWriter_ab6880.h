@@ -35,7 +35,8 @@ public:
 };
 
 // Sets the count; new places get a zero.
-// Forced, so that every caller gets its own copy.
+// Forced: the original holds this code in the caller, and with a plain inline helper the compiler
+// makes a separate call instead (tested).
 __forceinline void SetSizeZeroed(hkArray<char>& a_array, std::int32_t a_size)
 {
     const std::int32_t capacity = a_array._capacityAndFlags & 0x3FFFFFFF;

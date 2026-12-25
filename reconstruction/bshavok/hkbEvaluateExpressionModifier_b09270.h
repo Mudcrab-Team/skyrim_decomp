@@ -26,7 +26,8 @@ public:
 
 // Copies the content of another list: over the old elements first, then behind them.
 template <class T>
-// Forced, so that every caller gets its own copy.
+// Forced: the original holds this code in the caller, and with a plain inline helper the compiler
+// makes a separate call instead (tested).
 __forceinline void CopyArray(hkArray<T>& a_to, const hkArray<T>& a_from)
 {
     const std::int32_t size = a_from._size;

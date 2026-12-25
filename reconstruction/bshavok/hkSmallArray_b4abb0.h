@@ -49,7 +49,8 @@ struct hkSmallArray
 
 // Uses an empty place first, so that places stay valid while listeners run.
 template <class T>
-// Forced, so that every caller gets its own copy.
+// Forced: the original holds this code in the caller, and with a plain inline helper the compiler
+// makes a separate call instead (tested).
 __forceinline void AddListener(hkSmallArray<T*>& a_listeners, T* a_listener)
 {
     const std::int32_t place = a_listeners.IndexOf(nullptr);

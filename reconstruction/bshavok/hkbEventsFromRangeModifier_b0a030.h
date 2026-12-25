@@ -25,7 +25,8 @@ struct WasActive
 };
 
 // Sets the count; new elements get this value.
-// Forced, so that every caller gets its own copy.
+// Forced: the original holds this code in the caller, and with a plain inline helper the compiler
+// makes a separate call instead (tested).
 __forceinline void SetArraySizeWithValue(hkArray<WasActive>& a_array, std::int32_t a_size, bool a_value)
 {
     const std::int32_t capacity = a_array._capacityAndFlags & 0x3FFFFFFF;
