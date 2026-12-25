@@ -14,6 +14,7 @@ void BSUtilities_fde930::GenerateConvexHull2D(ScrapHeap_fde930* apScrapHeap, std
 {
     auiOutCount = 0;
     if (auiInCount <= 3) {
+        // NOTE: original leaves the output count at zero here, although it writes every index.
         for (std::uint32_t i = 0; i < auiInCount; ++i) {
             apOut[i] = i;
         }

@@ -3,8 +3,8 @@
 // Code origin: adapted from the sibling momusdigital/f4_decomp@ac7151ed; adapted bodies: Functionf4e6a0.
 // Functionf4e6a0: GUESS(low); the name is our own, the body is adapted from the code the .cpp names
 // box, origin, direction, distance, normal, entry, exit, entryAxis, exitAxis, offset, halfSize, i, projected, slope, inverse, nearTime, farTime, swap, axes: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
-// RayBox_f4e6a0, BoxVector_f4e6a0, BoxFrame_f4e6a0: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
-// world, x, y, z, center, axis, extent, other: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// RayBox_f4e6a0, BoxVector_f4e6a0, BoxFrame_f4e6a0: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the code that the .cpp names, with an address added here
+// world, x, y, z, center, axis, extent, other: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the code that the .cpp names, in a class named here
 // unk00, unk38: GUESS(low); names chosen here: unk and Unk_ names say the place, the others the use
 #pragma once
 

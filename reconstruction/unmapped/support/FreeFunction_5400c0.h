@@ -3,8 +3,8 @@
 // Code origin: adapted from the sibling momusdigital/f4_decomp@ac7151ed; adapted bodies: Function5400c0.
 // Function5400c0: GUESS(low); the name is our own, the body is adapted from the code the .cpp names
 // track, time, out, interpolate, zeroStart, low, high, found, index, end, fraction, start, interval: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
-// PointTrack_5400c0, PointInterpolator_5400c0: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
-// point, startsAtZero, times, points, valid, lastTime, timeAt, add, scale, taggedPoints, count, x, y, z, i, p, n, result, left, right, t: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// PointTrack_5400c0, PointInterpolator_5400c0: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the code that the .cpp names, with an address added here
+// point, startsAtZero, times, points, valid, lastTime, timeAt, add, scale, taggedPoints, count, x, y, z, i, p, n, result, left, right, t: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the code that the .cpp names, in a class named here
 // Point3_5400c0: GUESS(low); the word is from the code the .cpp names, not known as a class of the engine
 // Functionfde8b0: from unmapped/support/FreeFunction_fde8b0.h, labelled there
 // g_object331c458: GUESS(low); the shared origin point, declared here as this unit's own point type

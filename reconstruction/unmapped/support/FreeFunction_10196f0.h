@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling momusdigital/f4_decomp@ac7151ed.
 // auiNumTriangles, apIndices, auiNumVertices, apPositions, apTexCoords, apNormals, apBinormals_out, apTangents_out, heap, bytes, buffer, tangents, i, index, a, b, c, uv0, uv1, uv2, z1, z2, s1, s2, r, tx, ty, tz, tangent, tangentA, tangentB, tangentC, normal, binormal, length, reciprocal: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
-// CreateTangentSpace_10196f0: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
-// Length, Dot, Cross, x, y, z: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
+// CreateTangentSpace_10196f0: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the code that the .cpp names, with an address added here
+// Length, Dot, Cross, x, y, z: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the code that the .cpp names, in a class named here
 // pt, fX, fY, fZ, fScalar: GUESS(low); momusdigital/f4_decomp declares no such name in this class
 // NiPoint3_10196f0: STANDIN GUESS(low); partial view of NiPoint3 (gamebryo/nimain/NiPoint3.h): what the code uses
 // NiPoint2_10196f0: STANDIN GUESS(low); partial view of NiPoint2 (bsshader/BSShaderProperty.h): what the code uses

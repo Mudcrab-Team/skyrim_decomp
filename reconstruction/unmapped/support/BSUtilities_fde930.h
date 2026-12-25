@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling momusdigital/f4_decomp@ac7151ed; adapted bodies: BSUtilities_fde930::GenerateConvexHull2D.
 // i, freehull, kline, set0, set1, uisetCount0, uisetCount1, d, uifreehull, idx: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
-// BSUtilities_fde930::GenerateConvexHull2D, Deallocate, Allocate, apScrapHeap, auiInCount, apIn, auiOutCount, apOut: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, in a class named here
-// BSTPointDefaultOps_fde930, QuickHullList_fde930, BSUtilities_fde930, SignedDistance_fde930, QuickHull2D_fde930: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
+// BSUtilities_fde930::GenerateConvexHull2D, Deallocate, Allocate, apScrapHeap, auiInCount, apIn, auiOutCount, apOut: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the code that the .cpp names, in a class named here
+// BSTPointDefaultOps_fde930, QuickHullList_fde930, BSUtilities_fde930, SignedDistance_fde930, QuickHull2D_fde930: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the code that the .cpp names, with an address added here
 // ScrapHeap_fde930: STANDIN GUESS(low); partial view of ScrapHeap (leaves/ScopedScrapDtor.h): as the code the .cpp names has it
 // BSTPoint2_fde930: STANDIN GUESS(low); partial view of BSTPoint2 (skyrim/camera/TESCamera.h): as the code the .cpp names has it
 // BSTPoint3_fde930: STANDIN GUESS(low); partial view of BSTPoint3 (skyrim/camera/TESCamera.h): as the code the .cpp names has it

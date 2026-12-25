@@ -14,6 +14,7 @@ bool Functionffaa40(const char* path)
     char buf[260];
     strcpy_s(buf, sizeof(buf), path);
     std::size_t len = std::strlen(path);
+    // NOTE: original does not test for an empty path and then reads before the buffer.
     if (buf[len - 1] == kSlash_ffaa40 || buf[len - 1] == kBackslash_ffaa40) {
         buf[len - 1] = 0;
     }

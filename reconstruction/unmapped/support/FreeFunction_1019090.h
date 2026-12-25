@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: adapted from the sibling momusdigital/f4_decomp@ac7151ed; adapted bodies: ConvertFloatToUByteStream_1019090.
 // apDestBuffer, auiDestStride, apSourceBuffer, auiSourceStride, auiCount, afMin, afMax, apVertexMap, i, fScale, uiSrcStride, pDest, uiIndex: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from the file named in the .cpp
-// ConvertFloatToUByteStream_1019090: GUESS(low); as in the momusdigital/f4_decomp code that the .cpp names, with an address added here
+// ConvertFloatToUByteStream_1019090: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the code that the .cpp names, with an address added here
 #pragma once
 
 #include <cstdint>
