@@ -8,6 +8,7 @@
 #include "hkConstraintChainCinfo_10b6df0.h"
 
 // Gives back the list of bodies.
-hkConstraintChainCinfo::~hkConstraintChainCinfo()
+// emission helper, not compared
+hkConstraintChainCinfo::hkConstraintChainCinfo()
 {
 }

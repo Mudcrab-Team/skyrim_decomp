@@ -8,4 +8,5 @@
 #include "hkbHandIkDriver_afbda0.h"
 
 // The members and bases give back what they hold.
-hkbHandIkDriver::~hkbHandIkDriver() {}
+// emission helper, not compared
+hkbHandIkDriver::hkbHandIkDriver() {}

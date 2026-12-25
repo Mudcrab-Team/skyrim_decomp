@@ -20,7 +20,6 @@ public:
     std::uint8_t unk10[0x20];  // 10
 };
 
-class __declspec(novtable) hkbNode;
 class hkbNode : public hkbBindable
 {
 public:
@@ -29,7 +28,6 @@ public:
     std::uint8_t  unk40[0x8];  // 40
 };
 
-class __declspec(novtable) hkbModifier;
 class hkbModifier : public hkbNode
 {
 };

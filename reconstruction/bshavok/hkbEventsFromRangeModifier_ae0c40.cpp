@@ -8,4 +8,5 @@
 #include "hkbEventsFromRangeModifier_ae0c40.h"
 
 // The members and bases give back what they hold.
-hkbEventsFromRangeModifier::~hkbEventsFromRangeModifier() {}
+// emission helper, not compared
+hkbEventsFromRangeModifier::hkbEventsFromRangeModifier() {}

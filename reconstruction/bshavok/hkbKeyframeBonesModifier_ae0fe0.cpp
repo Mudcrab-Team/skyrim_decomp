@@ -8,4 +8,5 @@
 #include "hkbKeyframeBonesModifier_ae0fe0.h"
 
 // The members and bases give back what they hold.
-hkbKeyframeBonesModifier::~hkbKeyframeBonesModifier() {}
+// emission helper, not compared
+hkbKeyframeBonesModifier::hkbKeyframeBonesModifier() {}

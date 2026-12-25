@@ -8,4 +8,5 @@
 #include "hkbFootIkControlsModifier_ae0d50.h"
 
 // The members and bases give back what they hold.
-hkbFootIkControlsModifier::~hkbFootIkControlsModifier() {}
+// emission helper, not compared
+hkbFootIkControlsModifier::hkbFootIkControlsModifier() {}

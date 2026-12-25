@@ -44,11 +44,10 @@ struct HeapList
     std::int32_t capacityAndFlags;  // 0C
 };
 
-class __declspec(novtable) hkConstraintChainCinfo;
 class hkConstraintChainCinfo : public hkConstraintCinfo
 {
 public:
-    ~hkConstraintChainCinfo();
+    hkConstraintChainCinfo();
 
     HeapList<void*> entities;  // 28
 };

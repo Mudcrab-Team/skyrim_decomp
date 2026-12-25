@@ -10,11 +10,10 @@
 
 #include "hkbBindable_ae0c40.h"
 
-class __declspec(novtable) hkbEventsFromRangeModifier;
 class hkbEventsFromRangeModifier : public hkbModifier
 {
 public:
-    ~hkbEventsFromRangeModifier() override;
+    hkbEventsFromRangeModifier();
 
     std::uint8_t                 unk48[0x10];                  // 48
     hkRefPtr<hkReferencedObject> eventRanges;                  // 58
