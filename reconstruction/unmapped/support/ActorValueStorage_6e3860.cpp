@@ -58,6 +58,6 @@ void ActorValueStorage::RemoveModifiers(std::uint32_t a_actorValue)
             updated[i - 1] = modifiers.actorValues.Keys()[i];
         }
         updated[remaining] = 0;
-        modifiers.actorValues.Functioneb1430(reinterpret_cast<const char*>(updated), 0);
+        modifiers.actorValues.Set(reinterpret_cast<const char*>(updated), 0);
     }
 }

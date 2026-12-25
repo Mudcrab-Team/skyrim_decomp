@@ -4,7 +4,8 @@
 // CrossHairPickData: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSTSingletonExplicit, T: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); that the class has this singleton base is a guess
 // BSTSingletonExplicit::~BSTSingletonExplicit, ::singleton: GUESS(low)
-// CrossHairPickData::unk00, CrossHairPickData::unk28: GUESS(low)
+// bhkSimpleShapePhantom, CrossHairPickData::pickCollider: CRASHLOGGER_PDB(59818@2026.10.24); there in the type record CrosshairPickData
+// CrossHairPickData::unk00: GUESS(low)
 // kCameraContext, memContext: GUESS(low)
 // Partial declarations for this unit: other units of these classes still keep their own.
 #pragma once
@@ -24,13 +25,18 @@ struct BSTSingletonExplicit
     static T* singleton;
 };
 
+// Partial: only the counted base is needed here.
+class bhkSimpleShapePhantom : public NiRefObject
+{
+};
+
 // What the player's crosshair rests on.
 class CrossHairPickData : public BSTSingletonExplicit<CrossHairPickData>
 {
 public:
     ~CrossHairPickData();
 
-    std::uint8_t unk00[0x28];      // 00
-    NiPointer<NiRefObject> unk28;  // 28
+    std::uint8_t unk00[0x28];                       // 00
+    NiPointer<bhkSimpleShapePhantom> pickCollider;  // 28
 };
-static_assert(offsetof(CrossHairPickData, unk28) == 0x28, "CrossHairPickData::unk28 offset");
+static_assert(offsetof(CrossHairPickData, pickCollider) == 0x28, "CrossHairPickData::pickCollider offset");

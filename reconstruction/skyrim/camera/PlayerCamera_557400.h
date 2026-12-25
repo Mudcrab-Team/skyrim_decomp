@@ -1,7 +1,7 @@
 // Source exposure: mixed (CrashLogger PDB names; the pinned image listing; through AutoMemContext.h, sibling sources and symbol-file names; through NiPointer.h, community declarations and sibling sources)
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// PlayerCamera, PlayerCamera::Unk120: CRASHLOGGER_PDB(59818@2026.10.24); there Unk120 is not nested, here it is by guess
+// PlayerCamera, PlayerCamera::Unk120, bhkSimpleShapePhantom: CRASHLOGGER_PDB(59818@2026.10.24); there Unk120 is not nested, here it is by guess
 // Unk120::unk00, Unk120::unk08, kCameraContext, memContext: GUESS(low)
 // Partial declarations for this unit: other units of these classes still keep their own.
 #pragma once
@@ -12,6 +12,11 @@
 #include "bscore/AutoMemContext.h"
 #include "gamebryo/nimain/NiPointer.h"
 
+// Partial: only the counted base is needed here.
+class bhkSimpleShapePhantom : public NiRefObject
+{
+};
+
 class PlayerCamera
 {
 public:
@@ -20,8 +25,8 @@ public:
     {
         ~Unk120();
 
-        NiPointer<NiRefObject> unk00;  // 00
-        NiPointer<NiRefObject> unk08;  // 08
+        NiPointer<bhkSimpleShapePhantom> unk00;  // 00
+        NiPointer<bhkSimpleShapePhantom> unk08;  // 08
     };
 };
 static_assert(sizeof(PlayerCamera::Unk120) == 0x10, "PlayerCamera::Unk120 size");

@@ -6,7 +6,7 @@
 // MovementPostUpdateArbiter: EXE_RTTI
 // IMovementState, movementState: CRASHLOGGER_PDB(59818@2026.10.24); as in skyrim/ai/movement/MovementPostUpdateArbiter_121b540.h
 // NiPoint3, ::operator=, ::x, ::y, ::z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// a_rhs, g_zeroPoint331c458, IMovementState::unk00, ::unk01, ::unk02, ::GetPosition, ::GetRotation, a_out, MovementPostUpdateArbiter::Function121bb70, a_value, ::unk18, ::vector20, ::value2C, ::vector30, ::position3C, ::rotation48, ::value54: GUESS(low)
+// a_rhs, g_zeroPoint331c458, IMovementState::~IMovementState, ::unk01, ::unk02, ::GetPosition, ::GetRotation, a_out, MovementPostUpdateArbiter::Function121bb70, a_value, ::unk18, ::vector20, ::value2C, ::vector30, ::position3C, ::rotation48, ::value54: GUESS(low)
 // Partial declarations for this unit: other units of these classes still keep their own.
 #pragma once
 
@@ -34,9 +34,9 @@ extern const NiPoint3 g_zeroPoint331c458;
 class IMovementState
 {
 public:
-    virtual void unk00();
-    virtual void unk01();
-    virtual void unk02();
+    virtual ~IMovementState();                  // 00
+    virtual void unk01();                       // 01
+    virtual void unk02();                       // 02
     virtual void GetPosition(NiPoint3& a_out);  // 03
     virtual void GetRotation(NiPoint3& a_out);  // 04
 };

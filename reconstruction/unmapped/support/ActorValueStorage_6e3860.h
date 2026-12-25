@@ -4,7 +4,7 @@
 // ActorValueStorage, ::LocalMap, ::actorValues, ::entries, ::baseValues, ::modifiers, Modifiers, Modifiers::modifiers: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorValueStorage::RemoveModifiers: CRASHLOGGER_PDB(59818@2026.10.24)
 // ActorValueKeyText: GUESS(low) STANDIN; the community header has BSFixedString here, and the shared BSFixedString.h lacks the two members
-// ActorValueKeyText::Length, ::Functioneb1430, ::Keys: GUESS(low)
+// ActorValueKeyText::Length, ::Set, ::Keys: GUESS(low); Set is named as in unmapped/support/ExtraTextDisplayData_189740.h
 // g_actorValueStorageLock, Modifiers::operator=, ::operator new[], ::operator delete[], a_rhs, a_size, a_block, a_string, a_flags, T, a_actorValue, kActorValueContext, kMaxEntries, key, guard, cursor, current, context, index, count, remaining, replacement, updated, i: GUESS(low)
 // Partial declarations for this unit: other units of these classes still keep their own.
 #pragma once
@@ -21,7 +21,7 @@ class ActorValueKeyText : public BSFixedString
 {
 public:
     std::uint32_t Length() const;
-    void          Functioneb1430(const char* a_string, std::uint32_t a_flags);
+    void          Set(const char* a_string, std::uint32_t a_flags);
 
     const std::uint8_t* Keys() const { return reinterpret_cast<const std::uint8_t*>(value); }
 };

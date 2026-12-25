@@ -4,7 +4,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403c0000_2_o2.cpp:1240 (similar body: TESObjectREFR::AsActor, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
 // TESForm, TESObjectREFR, ExtraDataList, Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only what the compared functions use
 // FormType, ::ActorCharacter, TESForm::~TESForm, TESForm::formType, TESObjectREFR::extraList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ExtraDataList::HasExtraData_Unsafe: CRASHLOGGER_PDB(59818@2026.10.24); there in BSExtraDataList
+// ExtraDataList::HasExtraData_Unsafe: CRASHLOGGER_PDB(59818@2026.10.24); there in BSExtraDataList, with an address after the name
 // ExtraDataList::unk00, ::lock, a_extraType, TESObjectREFR::AsActor, ::Function6d1e90, TESForm::unk08, ::unk1B, TESObjectREFR::unk20, ::unk90: GUESS(low)
 #pragma once
 

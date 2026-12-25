@@ -26,6 +26,7 @@ class MagicTarget;
 class NiNode;
 class NiPoint3;
 
+// Whether the bit with this number is set.
 inline bool TestBit(std::uint32_t a_flags, std::uint32_t a_bit)
 {
     return ((a_flags >> a_bit) & 1) != 0;

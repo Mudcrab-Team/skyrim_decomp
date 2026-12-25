@@ -43,7 +43,9 @@ public:
 };
 static_assert(sizeof(BGSStoryManagerTreeVisitor) == 0x40, "BGSStoryManagerTreeVisitor size");
 
-// The entry block and counters of a hash table; the entry type is not known.
+// The entry block and counters of a hash table; the entry type is not known. The accepted unit of 0x534f60
+// (bsscript/Key534f60.cpp) has the destructor's code as the table's KillTable. It is declared as the destructor
+// here because this class only holds the table, and the compiler calls it when the holder is destroyed.
 class Table534f60
 {
 public:
@@ -52,7 +54,8 @@ public:
     std::uint8_t unk00[0x28];  // 00
 };
 
-// The entry block and counters of another hash table; the entry type is not known.
+// The entry block and counters of another hash table; the entry type is not known. The accepted unit of 0x535020
+// (bscore/KeyTable_14fa20.cpp) has the destructor's code as KillTable too, and it is declared here in the same way.
 class Table535020
 {
 public:

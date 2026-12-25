@@ -17,5 +17,5 @@ namespace
 CrossHairPickData::~CrossHairPickData()
 {
     AutoMemContext memContext(kCameraContext);
-    unk28 = nullptr;
+    pickCollider = nullptr;
 }

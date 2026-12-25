@@ -26,7 +26,7 @@ public:
     TESFile* GetFile(std::int32_t a_idx = -1) const;
     static void AddCompileIndex(FormID& a_id, TESFile* a_file);
     static TESForm* LookupByID(FormID a_formID);
-    void SetFormFlag(bool a_set);
+    void SetFormFlag(bool a_set);  // 0x1e60b0; accepted units also name it SetInitialized
 
     std::uint32_t flags;      // 20
     std::uint32_t unk24;      // 24
