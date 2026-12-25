@@ -1,5 +1,6 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing; community headers; through MemoryManager.h, sibling symbol-file names).
 // Code origin: adapted from the sibling decompilation; adapted bodies are named in the .cpp.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140167660.cpp:1 (adapted: SpellData::operator new, SpellData::operator delete; CC0-1.0)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SpellList_1f18e0::AddShout, SpellData, pSpellsA, pLevSpellsA, pShoutsA, uiNumSpells, uiNumLevSpells, uiNumShouts, pSpellData, apShoutIn: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp; where the sibling only has an address, the name is chosen here
 // SpellList_1f18e0, Shout_1f18e0, Unknown00, bAdded, found, pNewShouts, i: GUESS(low); the spells of a form, to which a shout is added
