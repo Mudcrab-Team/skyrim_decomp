@@ -1,11 +1,11 @@
 // Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing; community headers; through MemoryManager.h, sibling symbol-file names).
-// Code origin: adapted from the sibling decompilation; adapted bodies: SpellList_1f18e0::AddShout.
+// Code origin: adapted from the sibling decompilation; adapted bodies: SpellList_1f18e0::AddShout, SpellData::operator new, SpellData::operator delete.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x1f18e0 SpellList_1f18e0::AddShout
 // CI hash: 0x1f18e0 ?AddShout@SpellList_1f18e0@@QEAA_NPEAVShout_1f18e0@@@Z
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140167660.cpp:1
-// Adapted bodies: SpellList_1f18e0::AddShout.
+// Adapted bodies: SpellList_1f18e0::AddShout, SpellData::operator new, SpellData::operator delete.
 #include "SpellList_1f18e0.h"
 
 // The array forms of new and delete over the game's memory manager.
