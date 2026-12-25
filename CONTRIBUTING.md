@@ -138,7 +138,7 @@ recovered implementations or third-party material.
 python3 tools/check.py --staged
 python3 tools/check.py
 python3 -m unittest discover -s tests -v
-python3 tools/build_site.py
+python3 tools/build_site.py   # only for site changes; needs a clone made without --filter
 ```
 
 Include these results in the PR, along with exact revisions and limitations. Do not attach
