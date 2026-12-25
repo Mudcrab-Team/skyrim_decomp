@@ -1528,7 +1528,11 @@ class PoolTests(WorkDir):
         self.addCleanup(release.set)
         bot = self.pool_bot(lambda *a: self.prs(1), lambda pr, tree: release.wait(10))
         bot.work.mkdir(parents=True, exist_ok=True)
-        ticks, drained_at = [], []
+        ticks, drained_at, looks, read = [], [], [], pr_bot.marker_text
+
+        def sometimes_unreadable(path):
+            looks.append(1)
+            return None if len(looks) % 3 == 0 else read(path)
 
         def sleep(seconds):
             ticks.append(1)
@@ -1539,7 +1543,8 @@ class PoolTests(WorkDir):
                 marker.write_text(str(int(marker.read_text()) + 1))
             self.assertLess(len(ticks), 500)
             time.sleep(0.02)
-        with contextlib.redirect_stdout(io.StringIO()) as out, mock.patch.object(pr_bot, 'UPDATE_EVERY', 3600):
+        with contextlib.redirect_stdout(io.StringIO()) as out, mock.patch.object(pr_bot, 'UPDATE_EVERY', 3600), \
+                mock.patch.object(pr_bot, 'marker_text', sometimes_unreadable):
             self.assertEqual(pr_bot.poll(bot, 0, workers=2, sleep=sleep, restart_on=marker, watcher=object(),
                                          watch_every=10 ** 9, clock=lambda: 0.0), 0)
         self.assertEqual(drained_at[0], 5)

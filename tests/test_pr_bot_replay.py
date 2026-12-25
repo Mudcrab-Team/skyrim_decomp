@@ -1433,6 +1433,8 @@ class StaleRecordedHintTests(Replay):
         (task / 'unit-map.json').write_text(json.dumps(dict(smap, build_id='other')))
         self.assertIsNotNone(self.bot.bind_unit_map(task, info, {0x1000}))
         self.assertEqual(self.w.bound, [self.bot.tree.name])
+        # Binding keeps a copy of what it wrote.
+        self.assertEqual((task / 'unit-map.json').read_bytes(), (self.bot.tree / name).read_bytes())
 
     def test_a_hint_the_unit_itself_states_stays_fatal(self):
         self.w.stale_hints = {self.STATED_NAME}

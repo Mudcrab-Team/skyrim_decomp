@@ -11686,7 +11686,7 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                 maint = None
             tick_now = now_fn()
             pin_now = marker_text(restart_on) if restart_on else None
-            if pin_now != pin_seen:
+            if pin_now is not None and pin_now != pin_seen:  # None: the file could not be read at this look
                 pin_seen, updates = pin_now, updates + 1
             pinned = restart_on and not draining and pin_now != marker_at_start
             urgent = watcher is None or board is not None and board.hurry
@@ -12297,7 +12297,7 @@ def main(argv=None):
     p.add_argument('--interval', type=int, default=60)
     p.add_argument('--restart-after', type=int, help='--poll: exit between cycles after this many seconds')
     p.add_argument('--restart-on', type=Path, help='--poll: marker file a deploy rewrites; when its text changes, '
-                   'at once or, with a watch on main and PRs running, within three hours of the start, take no new work, let the running PRs finish, then exit for the supervisor to restart')
+                   'at once or, with a watch on main and PRs running, within three hours of the start or five new texts, take no new work, let the running PRs finish, then exit for the supervisor to restart')
     p.add_argument('--drain-timeout', type=int,
                    help='--poll with --restart-on: maximum seconds to wait for running work after a new revision is '
                         'pinned before forcing exit (default: one hour, or longer while a PR is landing)')
