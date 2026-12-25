@@ -11316,7 +11316,7 @@ def _poll(bot, interval, restart_after, workers, gh, sleep, rounds, refill_every
                 print(f'{stamp()} poll: drain cap ({cap}s) reached with {len(waiting)} PR(s) still '
                       f'running ({waiting}){tail}; forcing restart', file=sys.stderr, flush=True)
                 forced_restart = True
-                ending += f', cutting off {len(waiting)} {'PR' if len(waiting) == 1 else 'PRs'} after a wait of {round(drained / 60)} min'
+                ending += f', cutting off {len(waiting)} {"PR" if len(waiting) == 1 else "PRs"} after a wait of {round(drained / 60)} min'
                 break
             if (watcher is not None and not draining and (watch_job is None or watch_job.done())
                     and (watched is None or time.time() - watched >= watch_every)):
