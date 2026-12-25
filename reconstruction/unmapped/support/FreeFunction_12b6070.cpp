@@ -9,6 +9,8 @@
 // Adapted bodies: none.
 #include "FreeFunction_12b6070.h"
 
+#include <iterator>
+
 // The name of a result code from the long list; a code that is not in it is looked up as a wide error code.
 const char* FreeFunction12b6070(ResultCode_12b6070 a_code)
 {
@@ -186,7 +188,7 @@ const char* FreeFunction12b6070(ResultCode_12b6070 a_code)
     static bool filled = false;
     if (!filled) {
         filled = true;
-        for (std::size_t i = 0; i < 0xa7; ++i) {
+        for (std::size_t i = 0; i < std::size(names); ++i) {
             NoOpFunctor_12b6070 functor;
             map.table.SetAtImpl(names[i].first, names[i].second, functor);
         }

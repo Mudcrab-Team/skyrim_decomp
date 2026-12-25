@@ -1,10 +1,10 @@
-// Source exposure: mixed (the image's run-time type information; the listing of the pinned image; community declarations; CrashLogger PDB names; sibling game-code names through unmapped/support/ScatterTable_1c5fb0.h, labelled there; what is labelled there in the included bscore/AutoMemContext.h, bscore/BSReadWriteLock_ef20.h, bscore/BSTArray_73c7e0.h, bscore/MemoryManager.h, bsinput/Owner1c8530.h, skyrim_shared/quest/BGSStoryManager_5340e0.h, unmapped/support/FreeFunction_549640.h, unmapped/support/ScatterTable_1c5fb0.h and unmapped/wrappers/BSTArrayEraseOrdered5.h; for the slot list of TESForm, skyrim_shared/world/BGSDefaultObjectManager.h and skyrim_shared/forms/ConcreteFormFactory_535910.h, labelled there; declarations of unmapped/support/TESForm_1b72e0.h, labelled there)
+// Source exposure: mixed (the image's run-time type information; the listing of the pinned image; community declarations; CrashLogger PDB names; sibling game-code names through unmapped/support/ScatterTable_1c5fb0.h, labelled there; what is labelled there in the included bscore/AutoMemContext.h, bscore/BSReadWriteLock_ef20.h, bscore/BSTArray_73c7e0.h, bscore/MemoryManager.h, bsinput/Owner1c8530.h, skyrim_shared/quest/BGSStoryManager_5340e0.h, unmapped/support/ScatterTable_1c5fb0.h and unmapped/wrappers/BSTArrayEraseOrdered5.h; for the slot list of TESForm, skyrim_shared/world/BGSDefaultObjectManager.h and skyrim_shared/forms/ConcreteFormFactory_535910.h, labelled there; declarations of unmapped/support/TESForm_1b72e0.h, labelled there)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing; the slot list of TESForm follows skyrim_shared/world/BGSDefaultObjectManager.h, the story manager nodes follow skyrim_shared/forms/ConcreteFormFactory_535910.h, TESDataHandler::GetFormArray follows CommonLibSSE-NG
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1404b0000_a_f4.cpp:111 resembles TESForm::operator new (operatornew in the origin check) (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1407f0000_1_f4.cpp:194 resembles BGSStoryManagerNodeBase::BGSStoryManagerNodeBase (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // 0x1b72e0 TESDataHandler::CreateHardcodedForms
-// AutoMemContext: from bscore/AutoMemContext.h; g_lock21a3ca0: from bscore/BSReadWriteLock_ef20.h; BSTArray: from bscore/BSTArray_73c7e0.h; MemoryManager, Instance, Allocate: from bscore/MemoryManager.h; Owner1c8530, Function1c8530: from bsinput/Owner1c8530.h; g_instance21a3700, BGSStoryManager: from skyrim_shared/quest/BGSStoryManager_5340e0.h; BSTArrayEraseOrdered5, BSTArrayHeap, Op1c9000, data, size: from unmapped/wrappers/BSTArrayEraseOrdered5.h; BSFixedStringCI: from unmapped/support/FreeFunction_549640.h; FixedString_1c5fb0, NoOpPreviousValueFunctor_1c5fb0, ScatterTable_1c5fb0, SetAtImpl: from unmapped/support/ScatterTable_1c5fb0.h; kFormsContext: from unmapped/support/TESForm_1b72e0.h, labelled there
+// AutoMemContext: from bscore/AutoMemContext.h; g_lock21a3ca0: from bscore/BSReadWriteLock_ef20.h; BSTArray: from bscore/BSTArray_73c7e0.h; MemoryManager, Instance, Allocate: from bscore/MemoryManager.h; Owner1c8530, Function1c8530: from bsinput/Owner1c8530.h; g_instance21a3700, BGSStoryManager: from skyrim_shared/quest/BGSStoryManager_5340e0.h; BSTArrayEraseOrdered5, BSTArrayHeap, Op1c9000, data, size: from unmapped/wrappers/BSTArrayEraseOrdered5.h; FixedString_1c5fb0, NoOpPreviousValueFunctor_1c5fb0, ScatterTable_1c5fb0, SetAtImpl: from unmapped/support/ScatterTable_1c5fb0.h; kFormsContext: from unmapped/support/TESForm_1b72e0.h, labelled there
 // heap, a_list, a_name: GUESS(low)
 // TESForm, TESBoundObject, BGSExplosion, TESObjectWEAP, TESEyes, TESObjectACTI, BGSVoiceType, TESWaterForm, TESObjectSTAT, TESObjectMISC: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // TESWorldSpace, TESObjectDOOR, TESObjectCONT, TESGlobal, TESNPC, TESWeather, TESClimate, Sky, BGSListForm, BGSMessage, TESImageSpace: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
@@ -30,6 +30,7 @@
 // kText_17f6a60, kText_17f6a70, kText_17f6a80, kText_17f6a90, kText_17f6aa0, kText_17f6ab0, kText_17f6ac0, kText_17f6ad8, kText_17f6af0, kText_17f6b10, kText_17f6b2c, kText_17f6b38: GUESS(low)
 // kText_17f6b48, kText_17f6b60, kText_17f6b6c, g_emptyText1b58020: GUESS(low)
 // Adapted bodies: TESDataHandler::GetFormArray follows CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/T/TESDataHandler.cpp:176 (MIT)
+// FixedString_1c5fb0, NoOpPreviousValueFunctor_1c5fb0, ScatterTable_1c5fb0: from unmapped/support/ScatterTable_1c5fb0.h, labelled there
 #pragma once
 
 #include "../../bscore/AutoMemContext.h"
@@ -39,7 +40,6 @@
 #include "../../bsinput/Owner1c8530.h"
 #include "../../skyrim_shared/quest/BGSStoryManager_5340e0.h"
 #include "../wrappers/BSTArrayEraseOrdered5.h"
-#include "FreeFunction_549640.h"
 #include "ScatterTable_1c5fb0.h"
 #include "TESForm_1b72e0.h"
 
@@ -167,12 +167,30 @@ public:
 };
 static_assert(sizeof(BGSStoryManagerBranchNode) == 0x60, "BGSStoryManagerBranchNode size");
 
+// The name a form is stored under in the map of editor names. It stands in for BSFixedStringCI and derives from the
+// string class of the scatter table, so that a name is a key of that table.
+// BSFixedStringCI_1b72e0, BSFixedStringCI_1b72e0::SharedString_17eed0, a_text: GUESS(low)
+class BSFixedStringCI_1b72e0 : public FixedString_1c5fb0
+{
+public:
+    // Pools the text. A name is never null: for a missing text it is the shared empty string.
+    BSFixedStringCI_1b72e0(const char* a_text) :
+        FixedString_1c5fb0(a_text)
+    {
+        if (!a_text) {
+            Copy(SharedString_17eed0());
+        }
+    }
+
+    static const FixedString_1c5fb0& SharedString_17eed0();  // callee at 0x17eed0, declared only
+};
+
 // The forms by editor name.
 class EditorIDMap_1b72e0
 {
 public:
     // Stores a form under its name; the replaced value is not wanted.
-    bool SetAt(const BSFixedStringCI& a_name, void* const& a_form)
+    bool SetAt(const BSFixedStringCI_1b72e0& a_name, void* const& a_form)
     {
         NoOpPreviousValueFunctor_1c5fb0 previousValue;
         return table.SetAtImpl(a_name, a_form, previousValue);

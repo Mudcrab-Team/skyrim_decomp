@@ -21,8 +21,6 @@ public:
     static const BSFixedString& QClassType();  // external: 0x17eed0
 };
 
-struct FixedString_1c5fb0;
-
 // The case-insensitive string handle. The merged headers that declare it bring their own BSFixedString without
 // the constructors used here, so it is declared again on top of the shared BSFixedString.
 class BSFixedStringCI : public BSFixedString
@@ -42,9 +40,6 @@ public:
             Copy(ClassTypeLeaf17eed0::QClassType());
         }
     }
-
-    // The key form of the string that the hash table of ScatterTable_1c5fb0.h takes: both are the one pooled pointer.
-    operator const FixedString_1c5fb0&() const { return reinterpret_cast<const FixedString_1c5fb0&>(value); }
 };
 static_assert(sizeof(BSFixedStringCI) == 0x8, "BSFixedStringCI size");
 

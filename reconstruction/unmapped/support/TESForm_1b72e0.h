@@ -1,4 +1,4 @@
-// Source exposure: mixed (the image's run-time type information; the listing of the pinned image; community declarations; CrashLogger PDB names; sibling game-code names through unmapped/support/ScatterTable_1c5fb0.h, labelled there; what is labelled there in the included bscore/AutoMemContext.h, bscore/BSReadWriteLock_ef20.h, bscore/BSTArray_73c7e0.h, bscore/MemoryManager.h, bsinput/Owner1c8530.h, skyrim_shared/quest/BGSStoryManager_5340e0.h, unmapped/support/FreeFunction_549640.h, unmapped/support/ScatterTable_1c5fb0.h and unmapped/wrappers/BSTArrayEraseOrdered5.h; for the slot list of TESForm, skyrim_shared/world/BGSDefaultObjectManager.h and skyrim_shared/forms/ConcreteFormFactory_535910.h, labelled there)
+// Source exposure: mixed (the image's run-time type information; the listing of the pinned image; community declarations; CrashLogger PDB names; sibling game-code names through unmapped/support/ScatterTable_1c5fb0.h, labelled there; what is labelled there in the included bscore/AutoMemContext.h, bscore/BSReadWriteLock_ef20.h, bscore/BSTArray_73c7e0.h, bscore/MemoryManager.h, bsinput/Owner1c8530.h, skyrim_shared/quest/BGSStoryManager_5340e0.h, bscore/BSFixedString.h, unmapped/support/ScatterTable_1c5fb0.h and unmapped/wrappers/BSTArrayEraseOrdered5.h; for the slot list of TESForm, skyrim_shared/world/BGSDefaultObjectManager.h and skyrim_shared/forms/ConcreteFormFactory_535910.h, labelled there)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing; the slot list of TESForm follows skyrim_shared/world/BGSDefaultObjectManager.h, the bases and members of the form classes follow CommonLibSSE-NG
 // ACTOR_BASE_DATA, ActorValueOwner, AlternateTexture, BGSAttackDataForm, BGSAttackDataMap, BGSDestructibleObjectForm, BGSDirectionalAmbientLightingColors: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
@@ -56,13 +56,15 @@
 // a_group, a_id, a_mod, a_model, a_object, a_rhs, a_set, a_srcForm, a_str, a_tag, a_targetCount, a_targetRef, a_type, a_updateFile: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // boundData, formID, fullName, inGameFormFlags, sourceFiles: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // LocalizedString_20d150, Set, a_climate, a_force, a_size, a_text, text, kFormsContext, unk19E, unk1B, unk20, TESObjectWEAP::unk40, unk90: GUESS(low)
+// SCRNPNT3, BOUND_DATA, boundMin, boundMax, BSTHashMap, CellID, red, green, blue, alpha, MaxMin, max, min, MultAdd, mult, add, MinMax, item: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
+// ColorBytes, FormID_1b72e0, capacity, freeCount, good, sentinel, entries, next: GUESS(low) STANDIN
 #pragma once
 
 #include "../../bscore/BSTArray_73c7e0.h"
 #include "../../bscore/MemoryManager.h"
 #include "../../bscore/AutoMemContext.h"
 #include "../../declarations/BSTEventSink.h"
-#include "FreeFunction_549640.h"
+#include "../../bscore/BSFixedString.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -291,10 +293,25 @@ public:
 };
 static_assert(sizeof(TESModelTextureSwap) == 0x38, "TESModelTextureSwap size");
 
+// The corners of the box around an object.
+struct SCRNPNT3
+{
+    std::int16_t x;  // 0
+    std::int16_t y;  // 2
+    std::int16_t z;  // 4
+};
+struct BOUND_DATA
+{
+    SCRNPNT3 boundMin;  // 0
+    SCRNPNT3 boundMax;  // 6
+};
+static_assert(sizeof(BOUND_DATA) == 0xC, "BOUND_DATA size");
+
 class TESBoundObject : public TESForm
 {
 public:
-    std::uint8_t boundData[0x10];  // 20
+    BOUND_DATA    boundData;  // 20
+    std::uint32_t unk2C;      // 2C
 };
 
 class TESContainer : public BaseFormComponent
@@ -559,7 +576,7 @@ public:
     void InitializeDataComponent() override;  // 01
     void ClearDataComponent() override;       // 02
 
-    std::uint8_t icon[0x10];  // a TESIcon in the community header
+    TESIcon icon;  // 08
 };
 static_assert(sizeof(BGSMessageIcon) == 0x18, "BGSMessageIcon size");
 
@@ -610,11 +627,27 @@ struct NiPoint2
 };
 static_assert(sizeof(NiPoint2) == 0x8, "NiPoint2 size");
 
+// The storage of a hash table of the engine. The class here leaves it as it is when it is built.
+template <class Key, class T>
+struct BSTHashMap
+{
+    std::uint64_t unk00;      // 00
+    std::uint32_t unk08;      // 08
+    std::uint32_t capacity;   // 0C
+    std::uint32_t freeCount;  // 10
+    std::uint32_t good;       // 14
+    const void*   sentinel;   // 18
+    std::uint64_t unk20;      // 20
+    std::uint8_t* entries;    // 28
+};
+struct CellID;
+struct FormID_1b72e0;
+
 struct BGSLargeRefData
 {
-    std::uint8_t cellFormIDMap[0x30];  // a BSTHashMap<CellID,FormID*> in the community header
-    std::uint8_t formIDCellMap[0x30];  // a BSTHashMap<FormID,CellID> in the community header
-    std::uint8_t cellFormIDMapFiltered[0x30];  // a BSTHashMap<CellID,FormID*> in the community header
+    BSTHashMap<CellID, FormID_1b72e0*> cellFormIDMap;          // 00
+    BSTHashMap<FormID_1b72e0, CellID>  formIDCellMap;          // 30
+    BSTHashMap<CellID, FormID_1b72e0*> cellFormIDMapFiltered;  // 60
 };
 static_assert(sizeof(BGSLargeRefData) == 0x90, "BGSLargeRefData size");
 
@@ -683,7 +716,8 @@ static_assert(sizeof(TESSpellList) == 0x10, "TESSpellList size");
 
 struct PackageList
 {
-    std::uint8_t packages[0x10];  // a BSSimpleList<TESPackage*> in the community header
+    class TESPackage* item;  // 00
+    PackageList* next;  // 08
 };
 static_assert(sizeof(PackageList) == 0x10, "PackageList size");
 
@@ -822,11 +856,25 @@ struct FogData
 };
 static_assert(sizeof(FogData) == 0x20, "FogData size");
 
+// One color as four bytes.
+struct ColorBytes
+{
+    std::uint8_t red;    // 0
+    std::uint8_t green;  // 1
+    std::uint8_t blue;   // 2
+    std::uint8_t alpha;  // 3
+};
+struct MaxMin
+{
+    ColorBytes max;  // 0
+    ColorBytes min;  // 4
+};
+
 struct Directional
 {
-    std::uint8_t x[0x8];  // a MaxMin<Color> in the community header
-    std::uint8_t y[0x8];  // a MaxMin<Color> in the community header
-    std::uint8_t z[0x8];  // a MaxMin<Color> in the community header
+    MaxMin x;  // 00
+    MaxMin y;  // 08
+    MaxMin z;  // 10
 };
 static_assert(sizeof(Directional) == 0x18, "Directional size");
 
@@ -929,31 +977,43 @@ struct ImageSpaceBaseData
 };
 static_assert(sizeof(ImageSpaceBaseData) == 0x50, "ImageSpaceBaseData size");
 
+// A factor and an offset for one value over time, each read from an interpolator.
+struct MultAdd
+{
+    NiFloatInterpolator* mult;  // 00, a NiPointer in the community header
+    NiFloatInterpolator* add;   // 08, a NiPointer in the community header
+};
+struct MinMax
+{
+    MultAdd min;  // 00
+    MultAdd max;  // 10
+};
+
 struct TESImageSpaceModifier_HDR
 {
-    std::uint8_t eyeAdaptSpeed[0x10];  // a MultAdd<NiPointer<NiFloatInterpolator>> in the community header
-    std::uint8_t bloomBlurRadius[0x10];  // a MultAdd<NiPointer<NiFloatInterpolator>> in the community header
-    std::uint8_t bloomThreshold[0x10];  // a MultAdd<NiPointer<NiFloatInterpolator>> in the community header
-    std::uint8_t bloomScale[0x10];  // a MultAdd<NiPointer<NiFloatInterpolator>> in the community header
-    std::uint8_t targetLum[0x20];  // a MinMax<NiPointer<NiFloatInterpolator>> in the community header
-    std::uint8_t sunlightScale[0x10];  // a MultAdd<NiPointer<NiFloatInterpolator>> in the community header
-    std::uint8_t skyScale[0x10];  // a MultAdd<NiPointer<NiFloatInterpolator>> in the community header
-    std::uint8_t empty[0x60];  // a MultAdd<NiPointer<NiFloatInterpolator>> in the community header
+    MultAdd eyeAdaptSpeed;    // 00
+    MultAdd bloomBlurRadius;  // 10
+    MultAdd bloomThreshold;   // 20
+    MultAdd bloomScale;       // 30
+    MinMax  targetLum;        // 40
+    MultAdd sunlightScale;    // 60
+    MultAdd skyScale;         // 70
+    MultAdd empty[6];         // 80
 };
 static_assert(sizeof(TESImageSpaceModifier_HDR) == 0xE0, "TESImageSpaceModifier_HDR size");
 
 struct Bloom
 {
-    std::uint8_t empty[0x30];  // a MultAdd<NiPointer<NiFloatInterpolator>> in the community header
+    MultAdd empty[3];  // 00
 };
 static_assert(sizeof(Bloom) == 0x30, "Bloom size");
 
 struct TESImageSpaceModifier_Cinematic
 {
-    std::uint8_t saturation[0x10];  // a MultAdd<NiPointer<NiFloatInterpolator>> in the community header
-    std::uint8_t brightness[0x10];  // a MultAdd<NiPointer<NiFloatInterpolator>> in the community header
-    std::uint8_t contrast[0x10];  // a MultAdd<NiPointer<NiFloatInterpolator>> in the community header
-    std::uint8_t empty[0x10];  // a MultAdd<NiPointer<NiFloatInterpolator>> in the community header
+    MultAdd saturation;  // 00
+    MultAdd brightness;  // 10
+    MultAdd contrast;    // 20
+    MultAdd empty;       // 30
 };
 static_assert(sizeof(TESImageSpaceModifier_Cinematic) == 0x40, "TESImageSpaceModifier_Cinematic size");
 

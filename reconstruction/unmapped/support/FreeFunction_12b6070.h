@@ -429,6 +429,7 @@ extern const char kText_1aecfc8[];
 extern const char kText_1aecfe0[];
 
 // The result codes of the service, as 32-bit values.
+// The other codes have no known names; the table of names lists their numbers.
 enum class ResultCode_12b6070 : std::int32_t
 {
     kNone = 0
